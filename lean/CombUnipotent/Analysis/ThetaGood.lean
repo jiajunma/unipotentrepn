@@ -45,7 +45,7 @@ theorem full_good (a : CasselmanWallach P.source π) :
   obtain ⟨L,l,_⟩ := g.image (r := full P.ω π) ha.strong ha.average q hq he
   exact ⟨L,l⟩
 
-theorem full_admissible (a : CasselmanWallach P.source π) :
+theorem full_admissible_of_good (a : CasselmanWallach P.source π) :
     Admissible S.dk S.native.K.subtype (full P.ω π) := by
   obtain ⟨_, g⟩ := P.full_good a
   have := a.poly
@@ -57,7 +57,7 @@ theorem full_admissible (a : CasselmanWallach P.source π) :
   exact InductionStep.admissible h.complete h.admits.strong
     (g.countableTypes.irreducible h.complete)
 
-theorem full_ascending (a : CasselmanWallach P.source π) :
+theorem full_ascending_of_good (a : CasselmanWallach P.source π) :
     ∃ D : Differential (S.native.paths P.target.finite) (full P.ω π),
       HarishChandra.Stable (π := full P.ω π) S.native.K.subtype D
         (finiteSpace S.native.K.subtype (full P.ω π)) ∧

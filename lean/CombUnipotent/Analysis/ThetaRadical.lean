@@ -29,7 +29,7 @@ variable {S A : ClassicalGroup} (P : SchrödingerPair S A)
 
 theorem full_admissible_acc (a : CasselmanWallach P.source π) :
     AdmissibleACC P.target (full P.ω π) :=
-  ⟨P.full_admissible a, P.full_ascending a⟩
+  ⟨P.full_admissible_of_good a, P.full_ascending_of_good a⟩
 
 include b
 

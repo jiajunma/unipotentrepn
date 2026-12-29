@@ -761,7 +761,9 @@ arbitrary positive constants.
   assertion to $\pi'$ and to $\overline{(\pi')^\vee}$, then apply
   Lemma~\ref{lem:native_radicals}. The only registered input is
   \texttt{howeClosure} for the fixed pair. Its proof is tracked in
-  issue~26.
+  issue~26. Proposition~\ref{prop:native_integral_radicals}
+  below proves all assertions about the integral radicals
+  independently of this stronger assertion about the full lift.
 \end{proof}
 
 \section{Algebraic length for the paired quotients}
@@ -1002,4 +1004,131 @@ arbitrary positive constants.
   adjoint equals the negative of the original map. Lift the inverse
   rotations through the given covers. The two applications of
   Lemma~\ref{lem:native_weyl_chains} now give the result.
+\end{proof}
+
+\section{Passing compact types to the Hausdorff quotient}
+
+\begin{lemma}
+  \label{lem:native_pure_rank}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.transfer_source, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.transfer_target, BMSZ.Analysis.SectionTen.Moment.Fock.pairedInto}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.NoetherianAction.finite_pairs, BMSZ.Analysis.SectionTen.Moment.Fock.NoetherianAction.range, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.fixVector}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.fixModel, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.specialize, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.rank_of_reproduced}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.fix_of_reproduced}
+  \leanok
+  \uses{lem:native_full,lem:native_real_trace,lem:native_compact_types}
+  Write $b(p,x)$ for the class of $x\otimes\phi p$ in the full
+  lift. Write $d'$ and $d$ for the source and target trace
+  operators, $B$ for a source differential and $D$ for the
+  resulting target differential. Then
+  \[
+    b(d'_u p,x)=-b(p,B_u x),\qquad D_v b(p,x)=b(d_v p,x).
+  \]
+  Suppose the source is compactly admissible. For $U$ as in
+  Lemma~\ref{lem:native_compact_types} with a target kernel, the
+  vectors $b(U,\pi')$ lie in a finite-dimensional space. For a
+  fixed compact finite source vector $x$ there is a space $U_x$
+  from the source version of that lemma such that
+  $b(U_x,x)=b(\mathcal P,x)$, where $\mathcal P$ denotes all
+  polynomials. This image is Noetherian for the target action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Move each source group element to its inverse on the other
+  factor. Differentiating gives the negative sign. The target
+  action differentiates on the oscillator factor and descends
+  through the quotient. Reproduce a fixed $\phi p$ by compact
+  convolution on the source and move it to $x$. Admissibility
+  gives finite rank. Sum the images for finitely many generators
+  of $U$. The polynomials mapping all $x$ into this sum are
+  stable under $d'$ by the first identity, so they contain $U$.
+  In the other direction reproduce a fixed $x$ and move its
+  kernel to $\phi p$. Apply Lemma~\ref{lem:native_compact_types}
+  and separate the quotient by continuous functionals. The
+  second identity gives an equivariant image of $U_x$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:native_full_rank}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_admissible, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SmoothModerate.compact_accepts, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SmoothModerate.compact_dense}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.admissible_of_total, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.dense_subspace, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.finite_pure}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.finite_in_subspace, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.full_rank}
+  \leanok
+  \uses{lem:native_pure_rank,lem:native_admissible,lem:native_full_smooth}
+  For any Casselman--Wallach input the full lift is compactly
+  admissible. Its compact finite vectors are the algebraic span
+  of $b(p,x)$ with $x$ compact finite in the source.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each target kernel the first image bound in
+  Lemma~\ref{lem:native_pure_rank} holds on a total set. Any
+  continuous functional vanishing on the finite-dimensional
+  bound vanishes after convolution on this set. The resulting
+  functional is continuous, so it vanishes everywhere. Separation
+  from the finite-dimensional bound proves admissibility.
+  The indicated span is compactly stable, locally finite and
+  dense by compact approximation on the source, density of
+  polynomials and density of tensors. Reproduce each compact
+  finite vector by a compact kernel. Its image on the span lies
+  in the intersection of the span with a finite-dimensional
+  space. That intersection is closed, proving the assertion.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:native_full_acc}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.fixed_noetherian, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_noetherian, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_ascending}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.ThetaDescending, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.closure_iff_descending, BMSZ.Analysis.SectionTen.Moment.Fock.Analytic.source_generators}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Differential.ext_axes, BMSZ.Analysis.SectionTen.HarishChandra.compact_stable, BMSZ.Analysis.SectionTen.HarishChandra.ascending_of_trace}
+  \leanok
+  \uses{lem:native_pure_rank,lem:native_full_rank,lem:native_real_trace,lem:native_length}
+  For any Casselman--Wallach input the compact finite module of
+  the full lift is stable under the real axes and satisfies the
+  ascending chain condition. For the fixed pair, closure of all
+  full lifts in the category is equivalent to the remaining
+  descending chain condition for these modules.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose finitely many generators $x_j$ of the compact finite
+  source module. The sum of the spaces $b(\mathcal P,x_j)$ is
+  Noetherian by Lemmas~\ref{lem:native_real_trace} and
+  \ref{lem:native_pure_rank}. The $x$ with $b(\mathcal P,x)$ in
+  that sum are stable under the compact group by the inverse
+  action formula. They are stable under the real derivatives by
+  the source transfer identity and surjectivity of trace
+  coordinates. Lemma~\ref{lem:native_full_rank} identifies the
+  sum with the entire compact finite module. Restrict the chain
+  condition to Harish-Chandra submodules. Uniqueness of weak
+  derivatives and Lemma~\ref{lem:native_length} give the equivalence.
+  The descending condition for arbitrary full lifts remains
+  open in issue~26.
+\end{proof}
+
+\begin{proposition}[Integral radicals, corrected JAMS 6.12]
+  \label{prop:native_integral_radicals}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_contragredient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.proposition_6_12_intrinsic, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.convergent_quotient}
+  \leanok
+  \uses{lem:native_first,lem:native_chains,lem:native_full_acc,lem:native_full_rank}
+  Fix the normalized pair, a Casselman--Wallach input $\pi'$
+  with its contragredient and any Haar measure. For any extension
+  of the integral (6.7) the left and right radical quotients are
+  contragredient Casselman--Wallach representations. For each
+  witness $\mu$ of Definition~6.9 with $D=\mu+N-\nu'>0$, the
+  integral exists and (6.9) receives a continuous open equivariant
+  surjection from the full lift. Its order is
+  \[
+       N'-\nu-L(D), \qquad L(D)=\max\{\delta-D,0\}.
+  \]
+  This includes $D=\delta$ with the permitted polynomial factor.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Lemmas~\ref{lem:native_full_rank} and
+  \ref{lem:native_full_acc} to $\pi'$ and to
+  $\overline{(\pi')^\vee}$. Lemma~\ref{lem:native_chains} gives
+  both descending conditions on the paired quotients and hence
+  the categorical duality. Use the projection and the bound
+  for the given integral in Proposition~\ref{prop:native_lift}.
+  Definition~6.9 supplies a witness for Lemma~\ref{lem:native_first}.
+  This proof uses no registered theorem about full lifts.
 \end{proof}
