@@ -3134,3 +3134,55 @@ of the calculations below uses a regular section of an orbit map.
   and requires no injectivity of scalar extension on the
   full group.
 \end{proof}
+
+\begin{corollary}[The canonical covers of the two lifts]
+  \label{cor:hom_double_lifts}
+    \lean{BMSZ.Homogeneous.last_valid, BMSZ.Homogeneous.last_classical, BMSZ.Homogeneous.middle_identification}
+  \lean{BMSZ.Homogeneous.double_lifts}
+  \leanok
+  \uses{thm:hom_lemma_10_4,lem:hom_middle_cover,thm:hom_theta_vacua}
+  For valid signatures and the two Howe pairs of Section 10
+  the canonical covers give two geometric maps satisfying
+  Lemma~10.4. Their intermediate covers agree.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Adding the same $\kappa$ to both entries preserves
+  balanced signatures and the parity of the total size.
+  For a last group of type $C^*$ both entries remain even
+  since the intermediate and source dimensions are even.
+  This gives the last classical cover. Use
+  Lemma~\ref{lem:hom_middle_cover} to identify the two
+  occurrences of the intermediate cover, then apply
+  Theorem~\ref{thm:hom_lemma_10_4}.
+\end{proof}
+
+\begin{corollary}[Full classes in a family of geometric lifts]
+  \label{cor:hom_geometric_comparison}
+    \lean{BMSZ.Homogeneous.step_detects, BMSZ.Homogeneous.geometric_comparison, BMSZ.Homogeneous.DoublingStep}
+  \lean{BMSZ.Homogeneous.geometric_steps}
+  \leanok
+  \uses{prop:hom_second_lift,thm:ac_second}
+  In a finite family of these pairs let $I_i$ be the first
+  integral lift class, $P_i$ the first geometric prediction,
+  $J_i$ the second integral lift class and $M_i$ the second
+  geometric map. The second prediction is $M_i I_i$.
+  Suppose $I_i\geq0$ and both chains of upper bounds hold,
+  with the smooth and algebraic classes between the integral
+  and predicted ones. If
+  \[
+    \sum_i J_i^{\mathrm{weak}} =
+    \sum_i (M_i P_i)^{\mathrm{weak}},
+  \]
+  the three lifts and the corresponding prediction agree
+  at each stage at every index.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The geometric construction gives both maps on the full
+  stabilizer groups. Each $M_i$ preserves the order and
+  Proposition~\ref{prop:hom_second_lift} gives detection
+  on $[0,P_i]$. Theorem~\ref{thm:ac_second} now applies.
+  The two upper bounds and the single weak sum remain
+  the representation-theoretic inputs to this deduction.
+\end{proof}
