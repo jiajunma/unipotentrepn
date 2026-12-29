@@ -565,6 +565,12 @@ import CombUnipotent.CountingProof.NeutralDescent
 import CombUnipotent.CountingProof.NeutralDefect
 import CombUnipotent.CountingProof.NeutralCorrection
 import CombUnipotent.CountingProof.NeutralSimilarity
+import CombUnipotent.CountingProof.StringPower
+import CombUnipotent.CountingProof.StringColumns
+import CombUnipotent.CountingProof.StringSumRank
+import CombUnipotent.CountingProof.StringOperators
+import CombUnipotent.CountingProof.StringCoordinates
+import CombUnipotent.CountingProof.NeutralBasis
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
