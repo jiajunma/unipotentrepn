@@ -16,6 +16,12 @@ theorem period_image {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [Com
   unfold periodDefect neutralExp
   rw [map_mul, map_inv, hc, hc, map_smul, map_smul]
 
+theorem neutral_of_period {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) (p h : L) :
+    periodDefect D p ((2 : ℂ)⁻¹ • h) = neutralDefect D p h := by
+  unfold periodDefect neutralDefect neutralExp
+  rw [integral_half h]
+
 theorem period_trivial_iff {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) (p x : L) :
     AnalyticallyIntegral D p x ↔ SemisimpleElement x ∧ periodDefect D p x = 1 := by
@@ -38,6 +44,12 @@ theorem defect_conjugation {G : Type*} [Group G] [TopologicalSpace G] {L : Type*
   simp only [mul_assoc]
   apply congrArg (fun x : G => k * (neutralExp D h * x))
   first | exact hcomm | exact hcomm.symm
+
+theorem principal_even_criterion {G : Type*} [Group G] [TopologicalSpace G] {L : Type*}
+    [ComplexLie L] [FiniteDimensional ℂ L] (D : ExpData G L) {p : L} (hp : PrincipalGenerators p)
+    (h : L) :
+    D.adj (neutralDefect D p h) = 1 ↔ D.adj (neutralExp D h) = 1 := by
+  simp [neutralDefect, map_mul, map_inv, principal_fixed D hp]
 
 theorem defect_choice {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] [PreconnectedSpace G]

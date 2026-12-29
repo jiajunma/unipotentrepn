@@ -8,6 +8,26 @@ namespace BMSZ.Counting.Analytic
 open LieModule Module Filter Topology
 open scoped Real
 
+theorem map_weight_space {L : Type*} [ComplexLie L] {M : Type*} [ComplexLie M] (A : L →ₗ⁅ℂ⁆ M)
+    (h : L) (a : ℂ) :
+    A '' {v : L | ⁅h, v⁆ = a • v} ⊆ {w : M | ⁅A h, w⁆ = a • w} := by
+  rintro w ⟨v, hv, rfl⟩
+  change ⁅h, v⁆ = a • v at hv
+  change ⁅A h, A v⁆ = a • A v
+  rw [← LieHom.map_lie A h v, hv, map_smul]
+
+theorem push_even_bijective {L : Type*} [ComplexLie L] {M : Type*} [ComplexLie M] (A : L →ₗ⁅ℂ⁆ M)
+    (ha : Function.Surjective A) {x : L} (h : EvenWeights x) (hi : Function.Injective A) :
+    EvenWeights (A x) := by
+  rw [even_weight_vectors] at h ⊢
+  intro w hw a hwa
+  obtain ⟨v, rfl⟩ := ha w
+  have hv : v ≠ 0 := fun hv => hw (by rw [hv, map_zero])
+  refine h v hv a ?_
+  apply hi
+  rw [LieHom.map_lie, map_smul]
+  exact hwa
+
 theorem pull_even {L : Type*} [ComplexLie L] {M : Type*} [ComplexLie M] (A : L →ₗ⁅ℂ⁆ M)
     (hi : Function.Injective A) {h : L} (he : EvenWeights (A h)) :
     EvenWeights h := by
@@ -38,6 +58,18 @@ theorem map_triple {L : Type*} [ComplexLie L] {M : Type*} [ComplexLie M] (A : L 
         (smul_eq_zero.mp hf').resolve_left (by norm_num)⟩
     · exact Or.inl ⟨hh, hef, he, hf⟩
   · exact Or.inr ⟨map_zero A, map_zero A, map_zero A⟩
+
+theorem fix_image_inclusion {L : Type*} [ComplexLie L] {M : Type*} [ComplexLie M] (A : L →ₗ⁅ℂ⁆ M)
+    (x : L) :
+    Submodule.map A.toLinearMap (lieFix x) ≤ lieFix (A x) := by
+  rintro _ ⟨v, hv, rfl⟩
+  change v ∈ LinearMap.ker (toEnd ℂ L L x) at hv
+  rw [LinearMap.mem_ker] at hv
+  change ⁅x, v⁆ = 0 at hv
+  change A v ∈ LinearMap.ker (toEnd ℂ M M (A x))
+  rw [LinearMap.mem_ker]
+  change ⁅A x, A v⁆ = 0
+  rw [← A.map_lie x v, hv, map_zero]
 
 theorem fix_preimage {L : Type*} [ComplexLie L] {M : Type*} [ComplexLie M] (A : L →ₗ⁅ℂ⁆ M)
     (ha : Function.Injective A) (x : L) :

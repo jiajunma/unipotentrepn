@@ -33,6 +33,17 @@ theorem hom_ext_exp {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [Comp
   rintro _ ⟨x, rfl⟩
   exact he x
 
+theorem compatible_comp {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
+    [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L →ₗ[ℂ] M)
+    (hc : ExpCompatible D E φ A) {K : Type*} [Group K] [TopologicalSpace K] {N : Type*}
+    [ComplexLie N] [FiniteDimensional ℂ N] (F : ExpData K N) (ψ : H →* K) (B : M →ₗ[ℂ] N)
+    (hd : ExpCompatible E F ψ B) :
+    ExpCompatible D F (ψ.comp φ) (B.comp A) := by
+  intro x
+  change ψ (φ (D.exp x)) = F.exp (B (A x))
+  rw [hc x, hd (A x)]
+
 theorem exp_kernel_criterion {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
     [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L →ₗ[ℂ] M)
@@ -55,5 +66,16 @@ theorem compatible_surjective {G : Type*} [Group G] [TopologicalSpace G] {L : Ty
   rw [exponential_generation E] at h
   intro y
   exact h (Subgroup.mem_top y)
+
+theorem compatible_zero {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
+    [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L →ₗ[ℂ] M)
+    (hc : ExpCompatible D E φ A) [IsTopologicalGroup G] [PreconnectedSpace G] :
+    A = 0 → φ = 1 := by
+  intro hA
+  refine MonoidHom.eq_of_eqOn_dense (exponential_generation D) ?_
+  rintro y ⟨x, rfl⟩
+  rw [hc x, hA]
+  simp [E.exp_zero]
 
 end BMSZ.Counting.Analytic
