@@ -1610,6 +1610,117 @@
   follows from the assumption on individual reflections.
 \end{proof}
 
+\begin{lemma}[Affine reflections on the full complex dual]
+  \label{lem:av_affine_group}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.coroot_sign, BMSZ.Counting.Continuation.AV.Flag.Roots.signed_reflection}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.wallForm, BMSZ.Counting.Continuation.AV.Flag.Roots.mirror, BMSZ.Counting.Continuation.AV.Flag.Roots.mirror_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.mirror_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.wall_change, BMSZ.Counting.Continuation.AV.Flag.Roots.wall_neg, BMSZ.Counting.Continuation.AV.Flag.Roots.mirror_twice}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.mirror_transport}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.atWeight, BMSZ.Counting.Continuation.AV.Flag.Roots.atWeight_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.atWeight_injective, BMSZ.Counting.Continuation.AV.Flag.Roots.through_mirror, BMSZ.Counting.Continuation.AV.Flag.Roots.through_integral}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.mirrorGroup, BMSZ.Counting.Continuation.AV.Flag.Roots.mirror_mem, BMSZ.Counting.Continuation.AV.Flag.Roots.linear_mem, BMSZ.Counting.Continuation.AV.Flag.Roots.translate_mem, BMSZ.Counting.Continuation.AV.Flag.Roots.atWeight_mem}
+  \leanok
+  \uses{lem:av_root_integer,lem:av_root_images,lem:av_finite_weyl,lem:av_distinct}
+  Put $L_{\alpha,k}(x)=x(\check\alpha)-k$ for a positive root
+  and an integer $k$. The transformations
+  $r_{\alpha,k}(x)=x-L_{\alpha,k}(x)\alpha$ are involutions.
+  Pullback carries each $L$ to a signed $L$ and conjugates the
+  corresponding reflections. The generated group contains all
+  root-lattice translations and the linear Weyl group.
+
+  For $wz-z$ in the root lattice the affine map
+  $w_z(x)=w(x-z)+z$ belongs to this group. The map $w\mapsto w_z$
+  is injective. Reflections with $L_{\alpha,k}(z)=0$ lie in the
+  image of the integral reflection subgroup.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $s_\alpha\beta=d\gamma$ with $d=\pm1$.
+  The product $s_\gamma s_\alpha s_\beta s_\alpha$ fixes $\gamma$
+  and sends every weight to itself plus a multiple of $\gamma$.
+  It has finite order, hence this multiple vanishes. This gives
+  $(s_\alpha x)(\check\beta)=d x(\check\gamma)$ on the entire dual.
+  Pullback by $r_{\alpha,k}$ sends $L_{\beta,l}$ to
+  $dL_{\gamma,d(l-k\alpha(\check\beta))}$. The level is integral,
+  and substitution gives the conjugation relation.
+
+  The level zero maps are the original generators. Composing
+  $r_{\alpha,1}$ with $r_{\alpha,0}$ gives translation by $\alpha$.
+  Apply closure under products and inverses. Now $w_z$ is $w$
+  followed by translation by $z-wz$. Evaluating at $x+z$ recovers
+  $wx$. At a wall through $z$, $(s_\alpha)_z=r_{\alpha,k}$
+  and $\alpha$ pairs integrally with $z$.
+\end{proof}
+
+\begin{lemma}[Real tests at a complex weight]
+  \label{lem:av_complex_walls}
+  \lean{BMSZ.Counting.Continuation.AV.RealWall.avoid_slope, BMSZ.Counting.Continuation.AV.RealWall.shift_gap, BMSZ.Counting.Continuation.AV.RealWall.finite_crossings, BMSZ.Counting.Continuation.AV.RealWall.project_change}
+  \lean{BMSZ.Counting.Continuation.AV.RealWall.normal_change, BMSZ.Counting.Continuation.AV.RealWall.normal_transport, BMSZ.Counting.Continuation.AV.RealWall.normal_product, BMSZ.Counting.Continuation.AV.RealWall.next_level}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.wallValue, BMSZ.Counting.Continuation.AV.Flag.Roots.wallValue_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.wallValue_neg, BMSZ.Counting.Continuation.AV.Flag.Roots.wallValue_change, BMSZ.Counting.Continuation.AV.Flag.Roots.wallValue_transport, BMSZ.Counting.Continuation.AV.Flag.Roots.wallValue_finite}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.incident_base, BMSZ.Counting.Continuation.AV.Flag.Roots.wall_increment, BMSZ.Counting.Continuation.AV.Flag.Roots.separate_walls}
+  \leanok
+  \uses{lem:av_affine_group,lem:av_regular_shift,lem:av_distinct}
+  For each complex weight $z$ there are $t\in\mathbb R$ and
+  a weight $o$ such that for $P(u)=\Re u+t\Im u$ all the tests
+  \[
+    v_{\alpha,k}(x)=
+    \frac{P(L_{\alpha,k}(x))}{P(L_{\alpha,k}(o))}
+  \]
+  are defined and pairwise distinct as functions. They are all
+  nonnegative at $z$. Their zeros
+  there are exactly the affine root hyperplanes containing $z$.
+  At every weight only finitely many tests are negative.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Avoid the countably many slopes $-\Re u/\Im u$ with
+  $u=L_{\alpha,k}(z)$ and $\Im u\ne0$. Set
+  $o=z+e\sigma$ for the positive root sum $\sigma$.
+  For each $\alpha$, the number $P(z(\check\alpha))$ increases
+  by $e\sigma(\check\alpha)$, since the latter pairing is integral.
+  Choose $e>0$ small enough that none of these finitely many
+  numbers reaches the next strictly larger integer. The empty
+  root system allows any $e>0$. This proves the sign and zero
+  assertions. A negative test at $x$ has integer level between
+  the two real evaluations at $x$ and $o$.
+
+  Suppose two normalized tests coincide. Subtract their values
+  at zero and evaluate the differences on each of the two roots.
+  Integrality removes the imaginary parts. Multiplying the two
+  resulting equalities gives Cartan product four. The roots
+  agree by Lemma~\ref{lem:av_distinct}, and the denominators
+  agree by evaluation on that root. The levels are then equal.
+\end{proof}
+
+\begin{theorem}[Root geometry for a reductive flag]
+  \label{thm:av_root_geometry}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.incident_system, BMSZ.Counting.Continuation.AV.Flag.Roots.mirror_stabilizer, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_of_root_difference}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.avoid_mirrors, BMSZ.Counting.Continuation.AV.Flag.Roots.regular_fixed, BMSZ.Counting.Continuation.AV.Flag.Roots.regular_action, BMSZ.Counting.Continuation.AV.Flag.Roots.root_geometry}
+  \leanok
+  \uses{lem:av_affine_group,lem:av_complex_walls,thm:av_wall_stabilizer,lem:av_regular_shift,lem:av_finite_weyl}
+  On the full Cartan dual, if $wz-z$ lies in the root lattice,
+  $w$ belongs to the reflection subgroup generated by roots
+  integral at $z$. The Weyl action on a regular weight has
+  trivial stabilizer. Together with finiteness, regularity of the
+  positive root sum and existence of regular dominant shifts,
+  these prove all five assertions of root geometry.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the normalized real tests at $z$. Their reflection formula
+  gives the required difference of tests. The signed transport
+  identity, divided by the base values, supplies the nonzero
+  scale factor and the conjugated reflection. A test vanishing
+  at $z$ gives a reflection fixing $z$. Apply
+  Theorem~\ref{thm:av_wall_stabilizer} to $w_z$ and use injectivity
+  of $w\mapsto w_z$ to deduce membership in the integral subgroup.
+
+  For regular $z$, choose a real $t$ outside the countable set of
+  real parts of $k/z(\check\alpha)$. No affine root hyperplane
+  contains $tz$. Each linear Weyl transformation fixing $z$ fixes
+  $tz$, so regular freeness for the normalized tests makes it the
+  identity. Apply this to the quotient of two transformations
+  with the same image of $z$.
+\end{proof}
+
 \begin{lemma}[Generation by ambient simple reflections]
   \label{lem:av_generated}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_add, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_neg_left, BMSZ.Counting.Continuation.AV.Flag.Roots.extend_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.fixes_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.generated}
@@ -3433,4 +3544,154 @@
   representatives. Shifted generators generate the algebra
   since their span together with the unit contains the Lie
   algebra. Their commutators are unshifted generators.
+\end{proof}
+
+\begin{lemma}[A basis adapted to the flag]
+  \label{lem:av_split_basis}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.outside, BMSZ.Counting.Continuation.AV.Flag.Roots.distinct_negative, BMSZ.Counting.Continuation.AV.Flag.Roots.negative_independent, BMSZ.Counting.Continuation.AV.Word.pair, BMSZ.Counting.Continuation.AV.Word.pair_coeff, BMSZ.Counting.Continuation.AV.Word.pair_bijective, BMSZ.Counting.Continuation.AV.Word.pair_word, BMSZ.Counting.Continuation.AV.Flag.Roots.combined, BMSZ.Counting.Continuation.AV.Flag.Roots.triangularBasis, BMSZ.Counting.Continuation.AV.Flag.Roots.shiftFor, BMSZ.Counting.Continuation.AV.Flag.Roots.upper, BMSZ.Counting.Continuation.AV.Flag.Roots.splitBasis, BMSZ.Counting.Continuation.AV.Flag.Roots.combined_independent, BMSZ.Counting.Continuation.AV.Flag.Roots.combined_span, BMSZ.Counting.Continuation.AV.Flag.Roots.triangular_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.upper_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.split_eq}
+  \leanok
+  \uses{thm:av_direct_generation,thm:av_absolute_height,thm:av_word_basis}
+  The chosen negative vectors give a basis modulo the Borel.
+  With a basis of the Borel they give an enveloping algebra
+  basis indexed by pairs of multisets. The negative letters
+  occur first. The Borel letters carry the shift
+  $(\nu-\rho)\circ\mathrm{pr}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  No negative vector belongs to the Borel by positivity of
+  the chosen direction. To isolate a coefficient in a relation
+  modulo the Borel, remove each other weight by applying a
+  Cartan adjoint operator minus the unwanted eigenvalue.
+  Choose the Cartan element to keep the selected coefficient
+  nonzero at that step. The spanning theorem and this
+  independence give the combined basis. Pair the two
+  multisets to index the shifted PBW basis.
+\end{proof}
+
+\begin{lemma}[The presentation ideal has no empty Borel tail]
+  \label{lem:av_borel_tail}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.tails, BMSZ.Counting.Continuation.AV.Flag.Roots.upper_closed, BMSZ.Counting.Continuation.AV.Flag.Roots.tails_word, BMSZ.Counting.Continuation.AV.Flag.Roots.append_upper, BMSZ.Counting.Continuation.AV.Flag.Roots.relations_subset}
+  \leanok
+  \uses{lem:av_split_basis,thm:av_word_basis}
+  The defining left ideal of the Verma module lies in the span
+  of the basis vectors with nonempty Borel part.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The shift vanishes on brackets, so commutators of shifted
+  Borel letters are linear combinations of shifted Borel
+  letters. After appending one of these letters on the right
+  to any basis vector, reorder the nonempty Borel tail,
+  retaining positive length. Extend by linearity and by the
+  left ideal span induction.
+\end{proof}
+
+\begin{theorem}[Verma monomials at every parameter]
+  \label{thm:av_verma_pbw}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.nonempty_upper, BMSZ.Counting.Continuation.AV.Flag.Roots.tail_relation, BMSZ.Counting.Continuation.AV.Flag.Roots.relations_eq_tails, BMSZ.Counting.Continuation.AV.Flag.Roots.no_constant, BMSZ.Counting.Continuation.AV.Flag.Roots.split_zero, BMSZ.Counting.Continuation.AV.Flag.Roots.proper, BMSZ.Counting.Continuation.AV.Flag.Roots.lowerVector, BMSZ.Counting.Continuation.AV.Flag.Roots.multiplicities, BMSZ.Counting.Continuation.AV.Flag.Roots.lower_independent, BMSZ.Counting.Continuation.AV.Flag.Roots.lower_span, BMSZ.Counting.Continuation.AV.Flag.Roots.counts_toList, BMSZ.Counting.Continuation.AV.Flag.Roots.verma_pbw, BMSZ.Counting.Continuation.AV.Flag.Roots.simple_exists}
+  \leanok
+  \uses{lem:av_borel_tail,lem:av_split_basis,def:av_pbw_verma}
+  The presentation ideal consists precisely of the span of the
+  words with a nonempty Borel tail. It is proper for every
+  parameter. Every cyclic realization with exactly this relation
+  ideal has a basis indexed by all nonnegative exponents on the
+  specified negative root vectors (\#157). A simple quotient
+  exists at every weight.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The last letter of each nonempty Borel tail is a relation.
+  This gives the reverse inclusion. The complementary coordinates
+  on words with empty Borel tail annihilate the whole ideal and
+  detect each negative word separately. This gives properness
+  and independence in any realization. The images of the basis
+  span by cyclicity. Reindex the multisets by their counts
+  and take a maximal submodule in the nonzero cyclic module.
+\end{proof}
+
+\begin{proposition}[The denominator of the actual Verma character]
+  \label{prop:av_absolute_numerator}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.ordinary_profile, BMSZ.Counting.Continuation.AV.Flag.Roots.ordinary_delta, BMSZ.Counting.Continuation.AV.Standards.verma_numerator, BMSZ.Counting.Continuation.AV.Standards.character_moment, BMSZ.Counting.Continuation.AV.Standards.order_by_slices}
+  \leanok
+  \uses{thm:av_verma_pbw,lem:av_verma_profile,prop:av_character_terms,prop:av_orbit_order}
+  The normalized character of any Verma presentation has finite
+  weight multiplicities and denominator product equal to the
+  delta function at its parameter. The character interpretation
+  of (3.10) follows using the coherent bases. Its first degree
+  is the orbital codimension with the primitive orbit, slice
+  and graded leading term inputs.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Supply the monomial basis for the chosen realization in the
+  partition formula and the finite differences. Substitute this
+  identity in the coherent expansion and the degree argument.
+\end{proof}
+
+\begin{lemma}[Change of the highest vector and realization]
+  \label{lem:av_verma_transport}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.lowered_pbw, BMSZ.Counting.Continuation.AV.Flag.Roots.rescale, BMSZ.Counting.Continuation.AV.Flag.Roots.transport}
+  \leanok
+  \uses{thm:av_verma_pbw,lem:av_head_sum,lem:av_verma_generation}
+  In each nonzero cyclic highest weight quotient, changing the
+  highest generator at the same weight rescales all prescribed
+  words by the same nonzero scalar. Between any two Verma
+  realizations there is a unique module equivalence carrying
+  generator to generator. It identifies the negative word vectors
+  term by term. The monomial basis descends to a spanning family
+  for every highest weight quotient.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the highest line calculation to the second generator.
+  The maps from the enveloping algebra sending the unit to the
+  two chosen vectors are surjective with the same kernel.
+  Their quotient identifications give the desired isomorphism.
+  Cyclicity forces its values and gives uniqueness. Use the
+  quotient map also for the spanning assertion.
+\end{proof}
+
+\begin{lemma}[Generalized Cartan weights]
+  \label{lem:av_general_cartan}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.CartanStable, BMSZ.Counting.Continuation.AV.Flag.CartanFinite, BMSZ.Counting.Continuation.AV.Flag.cartanAction, BMSZ.Counting.Continuation.AV.Flag.cartanModule, BMSZ.Counting.Continuation.AV.Flag.general, BMSZ.Counting.Continuation.AV.Flag.general_pow, BMSZ.Counting.Continuation.AV.Flag.general_split}
+  \leanok
+  \uses{lem:av_weight_layer}
+  On a Cartan-locally finite module, each Cartan-stable
+  subspace is the sum of its intersections with the joint
+  generalized weight spaces. The exponents may depend on
+  the vector and the Cartan element.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Intersect the subspace with a finite-dimensional stable
+  space containing the given vector. Apply generalized weight
+  decomposition for a nilpotent Lie algebra to the intersection
+  and map each summand into the ambient module.
+\end{proof}
+
+\begin{lemma}[Exactness with a scalar shift]
+  \label{lem:av_shift_exact}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.ShiftLayer, BMSZ.Counting.Continuation.AV.Flag.unshift, BMSZ.Counting.Continuation.AV.Flag.ShiftLayer.atWeight, BMSZ.Counting.Continuation.AV.Flag.general_functional, BMSZ.Counting.Continuation.AV.Flag.ShiftLayer.label, BMSZ.Counting.Continuation.AV.Flag.ShiftLayer.image, BMSZ.Counting.Continuation.AV.Flag.selector, BMSZ.Counting.Continuation.AV.Flag.ShiftLayer.ker_weight, BMSZ.Counting.Continuation.AV.Flag.EigenBasis.selector_id, BMSZ.Counting.Continuation.AV.Flag.ShiftLayer.other, BMSZ.Counting.Continuation.AV.Flag.ShiftLayer.range_weight, BMSZ.Counting.Continuation.AV.Flag.ShiftLayer.dimension, BMSZ.Counting.Continuation.AV.Flag.DiscreteWeights, BMSZ.Counting.Continuation.AV.Flag.general_series}
+  \leanok
+  \uses{lem:av_general_cartan,lem:av_weight_layer}
+  Suppose $q:V\to N$ is onto with kernel $U$ and
+  $q(Hv)=Hq(v)+\tau(H)q(v)$. Assume $V$ is a Cartan-stable
+  subspace of a locally finite Cartan module and $N$ has a
+  basis of weight vectors. Then the generalized $\mu$-space
+  of $V$ maps onto the ordinary $(\mu-\tau)$-space of $N$
+  with kernel the generalized $\mu$-space of $U$.
+  For finite weight multiplicities this adds the dimensions
+  along a series, including nonsplit extensions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each coordinate of $q$ is an eigenfunctional with eigenvalue
+  shifted by $\tau$. Its value on a generalized weight vector
+  vanishes unless the weights agree at every Cartan element.
+  Project $q(V)$ to the target weight by retaining only its
+  basis coordinates. By the preceding lemma all the other
+  generalized weights disappear, so the projection already
+  comes from the desired subspace. Identify the kernel by
+  restriction and apply rank-nullity inductively.
 \end{proof}

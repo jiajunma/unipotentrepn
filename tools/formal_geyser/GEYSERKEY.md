@@ -200,9 +200,19 @@ attempts, actual clients, task families, original owners and handoffs, and
 rejects inconsistent repair chains. The optional CSV path must be new.
 Use `--mode calibration` to examine commissioning separately.
 
-Use `stats --from-block N --through-block M` for an inclusive cohort of
-initial assignments and all their retries. The unfinished run list still
-covers the whole mode. `by_call` includes transport failures and
+Use `stats --from-block N --through-block M` for an inclusive range of
+initial assignments and all their retries. By default the unfinished run
+list covers the whole mode. When several studies share the queue, pass
+`stats --run-list runs.txt` with one distinct 24-character lowercase hex
+run ID per line. Include each initial run and every retry and handoff.
+Only the listed archives are read. A missing archive, mode mismatch,
+duplicate or broken predecessor chain fails the report. An optional block
+interval narrows this selection. `selected_runs` counts archives before
+the interval filter. The unfinished list is empty for an archive selection.
+Check the expected number of distinct tasks and final verdicts separately
+since a list can omit a whole task or its last attempt.
+
+`by_call` includes transport failures and
 `by_translation` skips calls without a translator response. For each of
 rounds one through four, `conditional` divides successes by the number of
 tasks reaching that round. `cumulative` divides all original-route successes

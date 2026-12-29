@@ -55,7 +55,8 @@ def summarize(rows):
                 price_references=totals_by_currency(rows), estimated_cny=cost,
                 cny_per_verified=(round(cost["known_sum"] / len(passed), 8)
                                   if passed and cost["measured"] == len(rows) else None),
-                worker_s_per_verified=round(effort["known_sum"] / len(passed), 3) if passed else None)
+                worker_s_per_verified=(round(effort["known_sum"] / len(passed), 3)
+                                       if passed and effort["measured"] == len(rows) else None))
 
 
 def finish(run, gen, allocation, checked, clean):
@@ -114,8 +115,20 @@ def finish(run, gen, allocation, checked, clean):
     return record
 
 
+def archived_runs(path):
+    require(path.is_file() and not path.is_symlink(), "Expected a regular run list")
+    ids = [s.strip() for s in path.read_text(encoding="utf8").splitlines() if s.strip()]
+    require(ids and len(set(ids)) == len(ids)
+            and all(RUN.fullmatch(run) for run in ids), "Expected distinct archived run IDs")
+    paths = [METRICS / (run + ".json") for run in ids]
+    require(all(p.is_file() and not p.is_symlink() for p in paths), "Missing archived run")
+    return paths
+
+
 def history(state, args):
-    runs = sorted(p for p in state.glob("*") if RUN.fullmatch(p.name) and not p.is_symlink())
+    selection = getattr(args, "run_list", None)
+    runs = [] if selection else sorted(
+        p for p in state.glob("*") if RUN.fullmatch(p.name) and not p.is_symlink())
     if args.action == "list":
         return [dict(run=p.name, mode=read(p / "request.json")["mode"],
                      issue=read(p / "request.json")["issue"], recorded=(p / "record.json").exists(),
@@ -127,9 +140,14 @@ def history(state, args):
     if args.prices:
         prices.update(read(args.prices))
     rows, unfinished = [], []
-    for path in sorted(METRICS.glob("*.json")):
+    paths = archived_runs(selection) if selection else sorted(METRICS.glob("*.json"))
+    for path in paths:
         if RUN.fullmatch(path.stem):
             record = read(path)
+            if selection:
+                require(record["mode"] == args.mode, "Selected run has a different mode")
+                require(record["rows"] and all(r["run"] == path.stem for r in record["rows"]),
+                        "Selected run has inconsistent rows")
             local = state / path.stem / "record.json"
             require(record["run"] == path.stem and
                     (not local.is_file() or digest(read(local)) == digest(record)),
@@ -162,7 +180,7 @@ def history(state, args):
         groups[f"{row['client']}/{row.get('model', 'unknown')}"].append(row)
     initial = [r for r in rows if r["attempt"] == 1]
     return dict(mode=args.mode, unfinished=unfinished, total=summarize(rows), directory=str(METRICS),
-                from_block=low, through_block=high,
+                from_block=low, through_block=high, selected_runs=len(paths) if selection else None,
                 by_translation=pass_curves(rows), by_call=pass_curves(rows, count_calls=True),
                 parallelism=concurrency(rows), handoffs=pairs,
                 first_attempts={client: summarize([r for r in initial if r["client"] == client])

@@ -1736,3 +1736,117 @@ $X$-valued coefficients without invoking automatic continuity.
   image. Apply Banach--Steinhaus on $W$ and express equicontinuity
   by the continuous seminorms.
 \end{proof}
+
+\section{Reconstruction on the completed tensor}
+
+The scalar formulas alone do not give convergence in the completed
+projective topology. We need one estimate uniform over all finite
+tensor representatives. We prove it for open Schwartz quotients.
+
+\begin{lemma}[An $L^2$ bound for Schwartz seminorms]
+  \label{lem:hw_packet_l2}
+  \lean{BMSZ.Analysis.Heisenberg.Kernel.weight_square, BMSZ.Analysis.Heisenberg.Kernel.product_estimate, BMSZ.Analysis.Heisenberg.Kernel.weighted, BMSZ.Analysis.Heisenberg.Kernel.weighted_norm, BMSZ.Analysis.Heisenberg.Kernel.weighted_bound, BMSZ.Analysis.Heisenberg.Kernel.weighted_square, BMSZ.Analysis.Heisenberg.Kernel.weightedLinear, BMSZ.Analysis.Heisenberg.Kernel.weightedAnalysis, BMSZ.Analysis.Heisenberg.Kernel.hilbert_bound, BMSZ.Analysis.Heisenberg.Kernel.gaussian_bound}
+  \leanok
+  For each continuous seminorm $p$ on $\mathcal S(V)$ there is
+  a continuous linear $T:\mathcal S(V)\to L^2(V\times V)$ with
+  $p(f)\leq\|Tf\|$. Here $V$ is a finite dimensional real inner
+  product space, and the analysis window $g$ satisfies $\int g^2=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take a polynomially weighted wave packet transform. Schwartz
+  decay gives a continuous map to $L^2$ for every weight exponent.
+  Apply a functional dominated by $p$ and norming $f$ to the
+  reconstruction formula. The packet grows at most polynomially
+  for $p$. Choose the exponent to absorb this growth and leave a
+  square integrable reciprocal power. Cauchy--Schwarz gives the
+  result after rescaling the transform.
+\end{proof}
+
+\begin{proposition}[Control after passing to an open quotient]
+  \label{prop:hw_packet_quotient}
+  \lean{BMSZ.Howe.hilbert_lift, BMSZ.Howe.opposite_contraction, BMSZ.Howe.lifted_contraction, BMSZ.Analysis.Heisenberg.Kernel.amplitudeLinear, BMSZ.Analysis.Heisenberg.Kernel.polar_packet, BMSZ.Analysis.Heisenberg.Kernel.packet_pure, BMSZ.Analysis.Heisenberg.Kernel.packet_tensor, BMSZ.Analysis.Heisenberg.Kernel.packet_projective, BMSZ.Analysis.Heisenberg.Kernel.quotient_projective}
+  \leanok
+  \uses{lem:hw_packet_l2}
+  Let $q:\mathcal S(\mathbb R^d)\to Y$ be a continuous linear
+  open surjection. For every continuous seminorm $s$ on
+  $Y\widehat\otimes X$ there are a continuous seminorm $p$ on $X$,
+  a continuous $Q:Y\to H$ into a Hilbert space, and $C\geq 0$
+  such that on any finite family the bounds
+  \[
+    p\left(\sum_i L(Qy_i)x_i\right)\leq r
+       \quad(L\in H',\ \|L\|\leq1)
+  \]
+  imply $s(\sum_i y_i\otimes x_i)\leq Cr$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Bound $s$ on pure tensors by a product of seminorms. Choose a
+  functional dominated by $s$ and norming the finite sum. For
+  lifts $f_i$ of the $y_i$, expand its value as a single packet
+  integral. At each packet one can norm the vector of $X$ formed
+  with the amplitudes by a functional $D$ dominated by $p$.
+  This choice is used only for a pointwise bound. The integrand
+  is dominated by an integrable envelope times a bound on
+  $\|T(\sum_i D(x_i)f_i)\|$ for all such $D$, with $T$ from the
+  preceding lemma. To descend $T$, project orthogonally away from
+  $\overline{T(\ker q)}$ and factor the resulting operator through
+  $q$. This defines $Q$. Given $\epsilon>0$, choose the $f_i$ with
+  $\|Tf_i-Qy_i\|\leq\epsilon/(1+\sum_i p(x_i))$. Testing against
+  the unit ball of $H'$ gives the desired bound with $r+\epsilon$.
+  Let $\epsilon$ decrease to zero.
+\end{proof}
+
+\begin{theorem}[Inverse to contraction]
+  \label{thm:hw_pair_inverse}
+  \lean{BMSZ.Howe.dense_slices, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.dualSlice, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.dualSlice_pure, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.dualSlice_separates, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.dualSlice_act, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.lift_equivariant, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.dense_source_finite, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.dualSlice_sum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.joint_representative, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.joint_finite_tensor, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.scalar_sum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.joint_control, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.joint_lift_of_open, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.joint_lift, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.inverse_contraction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.related_paired, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.paired_iff_related}
+  \leanok
+  \uses{prop:hw_pair_contraction,prop:hw_joint_scalar,prop:hw_joint_uniform,lem:hw_joint_quotient,prop:hw_packet_quotient}
+  Fix a smooth contragredient pairing $J:X\times U\to\mathbb C$.
+  Every joint map $B:U\times W\to Y$ to a simple
+  Casselman--Wallach target arises by contraction of a unique
+  continuous intertwiner $W\to Y\widehat\otimes X$. The lift
+  also exists for an arbitrary Casselman--Wallach target presented
+  as an open quotient of the oscillator space.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A source compact finite vector $w$ has a tensor representative
+  $\sum_i y_i\otimes x_i$ by finite expansion. The $J$-slices
+  determine this representative uniquely. Its contraction against
+  $L\circ Q$ on the first factor is the scalar coefficient
+  $T_{L\circ Q}w$. Apply uniformity on the dual ball and the
+  preceding proposition. This gives a continuous seminorm on
+  $W$ controlling the tensor seminorm independently of the
+  compact type. Extend from the dense subspace of source compact
+  finite vectors to the completed product. The slice identities
+  persist and give equivariance by uniqueness. For a simple
+  target use one nonzero coefficient to supply the open quotient.
+  The zero map lifts to zero.
+\end{proof}
+
+\begin{theorem}[The paired graph and the full lift]
+  \label{thm:hw_paired_head}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.joint_descent, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.joint_open_quotient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.quotient_iff_related, BMSZ.Howe.SmoothTower.simple_kernel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.paired_iff_quotient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.paired_head, BMSZ.Howe.SmoothTower.paired_corresponds, BMSZ.Howe.SmoothTower.paired_row, BMSZ.Howe.SmoothTower.paired_domain, BMSZ.Howe.SmoothTower.paired_graph_value}
+  \leanok
+  \uses{thm:hw_pair_inverse,cor:hw_pair_labels,thm:hw_real_duality,thm:hw_strict}
+  For simple $X,U$ in the specified contragredience, occurrence of
+  $(Y,X)$ for simple $Y$ is equivalent to $Y$ being a quotient of
+  the full lift on $U$. Its kernel there is the unique maximal
+  proper closed invariant subspace. On each chosen real tower the
+  paired row at $X$ is the quotient row at $U$. The paired domain
+  is detected by nonvanishing of the full lift on $U$, and the two
+  graphs agree there on the output label.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Extend $B$ to a continuous linear map on $U\widehat\otimes W$.
+  Invariance kills the closed span of differences, giving a unique
+  intertwiner on the full lift. The image is closed by strictness,
+  so a nonzero map to a simple target is an open surjection.
+  Conversely compose a quotient with the coinvariant projection
+  and apply inverse contraction. Pull back the zero submodule of
+  the simple target and use uniqueness of the maximal submodule.
+  Apply the comparison on each actual tower representative and use
+  the occurrence criterion on the quotient graph.
+\end{proof}

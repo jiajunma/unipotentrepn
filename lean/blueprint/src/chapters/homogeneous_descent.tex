@@ -2720,3 +2720,356 @@ of the calculations below uses a regular section of an orbit map.
   and evaluate the geometric bijection on each of these
   domains. Taking cardinalities gives the formula.
 \end{proof}
+
+\begin{proposition}[Proposition 4.12]
+  \label{prop:hom_412}
+  \lean{BMSZ.Homogeneous.orthogonal_plain, BMSZ.Homogeneous.determinant_recovery, BMSZ.Homogeneous.proposition_4_12}
+  \lean{BMSZ.Homogeneous.paintEpsilon}
+  \leanok
+  \uses{lem:hom_outer_det,thm:det_cancel}
+  In type B and in positive rank D suppose
+  $\mathrm{AC}(\tau_1)\otimes\det^{e_1}
+    =\mathrm{AC}(\tau_2)\otimes\det^{e_2}$.
+  Then $e_1=e_2$ and the two painting signs coincide.
+  No quasi-distinguished hypothesis is needed.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:hom_outer_det}. Both paintings
+  are ordinary and satisfy the tail condition of
+  Proposition~11.12, also for an empty diagram of type B.
+  The determinant comparison in the marked group recovers
+  the two bits and the common untwisted cycle.
+\end{proof}
+
+\begin{lemma}[Descent at the boundary of (3.10)]
+  \label{lem:hom_full_descent}
+  \lean{BMSZ.Homogeneous.projected_descent, BMSZ.Homogeneous.single_painting_domain, BMSZ.Homogeneous.descended_valid}
+  \lean{BMSZ.Homogeneous.root_of_d_lift, BMSZ.Homogeneous.descended_member, BMSZ.Homogeneous.descendedPaint_kind}
+  \lean{BMSZ.Homogeneous.descendedPaint_tail, BMSZ.Homogeneous.descendedPaint_ordinary, BMSZ.Homogeneous.descendedPaint_star}
+  \lean{BMSZ.Homogeneous.descendedPaint_empty_star, BMSZ.Homogeneous.descendStarC, BMSZ.Homogeneous.descendedPaint}
+  \leanok
+  \uses{lem:hom_paint_descent}
+  The descended painting has the dual type on the
+  partition of (3.10). On nonempty input it is the
+  recursive tail. For the empty D and $\mathrm D^*$ inputs
+  the target partition is $[1]$. In the latter case its
+  signature is $(0,0)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the ordinary types descend the primitive selection
+  and the painting. In the exceptional D case the target
+  type is C. Both $[1]$ and the empty diagram have no
+  primitive pair and the corresponding two Weyl shapes
+  are empty. The lists of extended paintings thus agree.
+  For the quaternionic types use the descent of the
+  original paintings. The unique cut at $[1]$ has value
+  zero and gives the asserted signature.
+\end{proof}
+
+\begin{proposition}[Proposition 4.13]
+  \label{prop:hom_413}
+  \lean{BMSZ.Homogeneous.symplectic_plain, BMSZ.Homogeneous.symplectic_recovery, BMSZ.Homogeneous.selectionBit}
+  \lean{BMSZ.Homogeneous.orthogonal_star_paint, BMSZ.Homogeneous.orthogonal_star_recovery, BMSZ.Homogeneous.proposition_4_13}
+  \leanok
+  \uses{lem:hom_outer_det,lem:hom_full_descent,thm:cm_recover,thm:qfull}
+  In C, metaplectic type and $\mathrm D^*$, equality of
+  the geometric cycles implies equality of the ordered
+  signatures of the descended paintings. In C and
+  metaplectic type the two first selection bits also agree.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Read the equality in the marked group with both outer
+  bits zero. In C and metaplectic type the root labels
+  agree, so Proposition~11.17(b) applies to the two
+  descended paintings. For $\mathrm D^*$ forget the
+  canonical markings. Injectivity of the signed diagram
+  map in Proposition~11.18 recovers the entire painting.
+  Apply Lemma~\ref{lem:hom_full_descent}, including on
+  the empty diagram.
+\end{proof}
+
+\begin{corollary}[Recovery on the parameters of (3.8)]
+  \label{cor:hom_label_recovery}
+  \lean{BMSZ.Homogeneous.orthogonal_labels, BMSZ.Homogeneous.descended_labels, BMSZ.Homogeneous.labelClass_recovery}
+  \lean{BMSZ.Homogeneous.twist_trivial, BMSZ.Homogeneous.labelClass_descended}
+  \leanok
+  \uses{prop:hom_412,prop:hom_413,prop:hom_label_reading}
+  The same conclusions hold for the geometric classes
+  on the original fixed-signature label sets.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Separate the underlying extended painting from the
+  final bit. The bit is necessarily zero in the three
+  families of Proposition~\ref{prop:hom_413}. In the
+  two cases of Proposition~\ref{prop:hom_412} its image
+  in $\mathbb Z/2\mathbb Z$ determines the label bit.
+\end{proof}
+
+\subsection{Nonvanishing of the second geometric lift}
+
+\begin{lemma}[A rank test on the interval of (4.9)]
+  \label{lem:hom_rank_detection}
+  \lean{BMSZ.Homogeneous.TestsRanks.vanishes, BMSZ.Homogeneous.integral_detection, BMSZ.Homogeneous.TestsRanks.detects}
+  \lean{BMSZ.Homogeneous.TestsRanks, BMSZ.Homogeneous.rank_eq_of_extension, BMSZ.Homogeneous.complex_detection}
+  \lean{BMSZ.Homogeneous.complex_nonvanishing, BMSZ.Homogeneous.transfer_rank, BMSZ.Homogeneous.transfer_tests}
+  \lean{BMSZ.Homogeneous.transfer_detection}
+  \leanok
+  \uses{prop:hom_complex_order,prop:hom_transfer}
+  Let $p$ be an integral prediction and $L$ the second
+  additive map. Write $r_i$ and $s_j$ for the two sets
+  of orbit ranks. For each $i$ with $r_i(p)\ne 0$ suppose
+  there is a $j$ such that
+  \[
+     s_j(Lp)=r_i(p),\qquad
+     s_j(Lu)\le r_i(u)\quad\text{for every effective }u.
+  \]
+  Then $L$ detects nonzero effective subcycles of $p$.
+  The same holds after complexification, with the order
+  defined by the monoid of actual classes. The criterion
+  transfers from the full stabilizer groups to equivariant
+  bundles.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Suppose $Lx=0$. Choose effective integral representatives
+  $u,v$ of $x,p-x$. After complexification the sum of their
+  classes equals $p$. Applying the rank maps gives integer
+  identities
+  \[
+    r_i(p)=r_i(u)+r_i(v),\qquad s_j(Lp)=s_j(Lv).
+  \]
+  Indeed, the natural map from the free group of rank
+  vectors to its complexification is injective. If
+  $r_i(p)=0$, positivity gives $r_i(u)=0$. Otherwise
+  $r_i(p)=s_j(Lv)\le r_i(v)$ gives the same conclusion.
+  An effective class of zero rank everywhere vanishes.
+  For integral classes take $u=x$ and $v=p-x$ directly.
+  The equivalence with stabilizer representations preserves
+  both the order and the orbit ranks.
+\end{proof}
+
+\begin{lemma}[The rank of an incident quotient]
+  \label{lem:hom_quotient_rank}
+  \lean{BMSZ.Homogeneous.ranks_entry, BMSZ.Homogeneous.ranks_base, BMSZ.Homogeneous.ranks_summand_off}
+  \lean{BMSZ.Homogeneous.ranks_sum, BMSZ.Homogeneous.ranks_zero, BMSZ.Homogeneous.ranks}
+  \lean{BMSZ.Homogeneous.entryClass, BMSZ.Homogeneous.JointQuotient.finrank_le, BMSZ.Homogeneous.JointQuotient.finrank_eq}
+  \lean{BMSZ.Homogeneous.entry_quotient, BMSZ.Homogeneous.entry_rank_le, BMSZ.Homogeneous.entry_rank_eq}
+  \leanok
+  \uses{prop:hom_transfer,prop:hom_transfer_reduction}
+  For any regular finite-dimensional stabilizer representation
+  $A$ on a single orbit, the rank at a target orbit is zero
+  in the absence of an incident joint point. Otherwise it
+  is the dimension of the quotient in (4.19). It is at most
+  $\dim A$ and it equals $\dim A$ if the relations vanish.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The rank of a single entry is supported on its base orbit.
+  At the given target all other summands vanish under
+  evaluation. The remaining summand has the stated quotient
+  presentation. Apply surjectivity, and use the kernel
+  formula when the relation space is zero.
+\end{proof}
+
+\begin{lemma}[The bound for arbitrary effective classes]
+  \label{lem:hom_quotient_bound}
+  \lean{BMSZ.Homogeneous.incident_source_label, BMSZ.Homogeneous.unique_source_orbit, BMSZ.Homogeneous.entry_rank_bound}
+  \lean{BMSZ.Homogeneous.quotient_bound, BMSZ.Homogeneous.regular_rank_bound}
+  \leanok
+  \uses{lem:hom_quotient_rank,lem:hom_marked_summand}
+  In a regular descent an incident target orbit $j$ has
+  just one source orbit $i$. The rank of the lift of any
+  effective class at $j$ is bounded by its rank at $i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The signed diagram of the source is obtained by
+  descending the target diagram to the prescribed ordered
+  signature. Uniqueness of the output as a row function
+  identifies the orbit. A generator at a different orbit
+  therefore contributes zero. Apply the quotient bound at
+  $i$ and add over effective generators.
+\end{proof}
+
+\begin{lemma}[The second kernel and the first partner]
+  \label{lem:hom_kernel_partner}
+  \lean{BMSZ.Homogeneous.incident_moment, BMSZ.Homogeneous.kernel_adjoint, BMSZ.Homogeneous.kernel_partner}
+  \lean{BMSZ.Homogeneous.dual_vacuum_cancels, BMSZ.Homogeneous.kernel_action, BMSZ.Homogeneous.kernel_twisted_action}
+  \lean{BMSZ.Homogeneous.second_relations}
+  \leanok
+  \uses{lem:hom_quotient_rank}
+  Let $f:W\to V$ and $g:U\to W$ be two incident
+  points with the same intermediate representative.
+  Suppose that $f$ or $g$ is onto. Each element of the
+  second kernel has the identity as a partner at $f$.
+  On any first quotient the relations defining the
+  second quotient vanish.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $k$ for the intermediate isometry below a kernel
+  element. It fixes the image of $g$. If $g$ is onto
+  then $k=1$. If $f$ is onto, the moment equality gives
+  \[
+    \mathrm{im}(f^*)=\mathrm{im}(f^*f)
+      =\mathrm{im}(gg^*)\subseteq\mathrm{im}(g).
+  \]
+  Pairing $kw$ and $w$ with all $f^*v$ yields $fkw=fw$
+  by nondegeneracy. Apply the first partner formula with
+  the identity on $V$. Surjectivity of the quotient map
+  shows that the intermediate element acts by its first
+  vacuum character on the whole quotient. The second
+  factor is its inverse, including on the covering kernel.
+  Every generator of the relation space is therefore zero.
+\end{proof}
+
+\begin{lemma}[Conservation of the selected orbit rank]
+  \label{lem:hom_conservation}
+  \lean{BMSZ.Homogeneous.second_off, BMSZ.Homogeneous.second_at, BMSZ.Homogeneous.second_entry}
+  \lean{BMSZ.Homogeneous.no_incidence_rank, BMSZ.Homogeneous.rank_conservation, BMSZ.Homogeneous.testRank}
+  \leanok
+  \uses{lem:hom_kernel_partner,lem:hom_quotient_rank}
+  Suppose a second target $l$ descends only to $j$, and
+  its chosen joint point $g$ satisfies the preceding
+  surjectivity alternative for every first point over $j$.
+  For the first and second lifts $L,M$ and every integral
+  class $x$ one has
+  \[
+    r_l(MLx)=r_j(Lx).
+  \]
+  When $j$ has no incident first point its rank in $Lx$
+  is zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Prove both identities on the generators of the full
+  source group. In the first sum a term based away from
+  $j$ has zero contribution at $l$. At $j$ a missing joint
+  point gives zero. Otherwise the term is the first
+  quotient, whose dimension is unchanged by the second
+  quotient by Lemma~\ref{lem:hom_kernel_partner}. Additivity
+  extends the identities to virtual classes.
+\end{proof}
+
+\begin{lemma}[The intermediate cover in Section 10]
+  \label{lem:hom_middle_cover}
+  \lean{BMSZ.Homogeneous.cover_eq, BMSZ.Homogeneous.dual_cover_power, BMSZ.Homogeneous.middle_cover}
+  \leanok
+  \uses{thm:hom_theta_vacua}
+  When the ordered signature on the last space is
+  $(p'+\kappa,q'+\kappa)$ and the first space has signature
+  $(p',q')$, the output cover for the first lift is the
+  input cover for the second lift, including its vacuum.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The difference of the signature entries is unchanged.
+  The first target uses the negative exponent in correction
+  A02. Passing to the output cover inverts this character,
+  giving precisely the exponent on the second source.
+\end{proof}
+
+\begin{proposition}[Reduction of Lemma 10.4 to incidence]
+  \label{prop:hom_detection_reduction}
+  \lean{BMSZ.Homogeneous.consecutive_tests, BMSZ.Homogeneous.consecutive_detection, BMSZ.Homogeneous.consecutive_complex}
+  \lean{BMSZ.Homogeneous.Consecutive}
+  \leanok
+  \uses{lem:hom_quotient_bound,lem:hom_conservation,lem:hom_rank_detection}
+  Suppose every intermediate orbit incident to the first
+  source admits a second target and a joint point as in
+  Lemma~\ref{lem:hom_conservation}. Then the second lift
+  detects every nonzero effective subcycle of the first
+  lift, integrally and after complexification.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A nonzero intermediate rank implies incidence to the
+  first source. For the selected target apply rank
+  conservation to the prediction and the quotient bound
+  to every effective class. These are the two hypotheses
+  of Lemma~\ref{lem:hom_rank_detection}.
+\end{proof}
+
+\begin{lemma}[A second signed target in Lemma 10.4]
+  \label{lem:hom_second_diagram}
+    \lean{BMSZ.Homogeneous.signed_rows, BMSZ.Homogeneous.signed_tail, BMSZ.Homogeneous.signed_base}
+  \lean{BMSZ.Homogeneous.second_deficit, BMSZ.Homogeneous.second_situation, BMSZ.Homogeneous.last_size}
+  \lean{BMSZ.Homogeneous.second_naive, BMSZ.Homogeneous.second_growth, BMSZ.Homogeneous.above_naive}
+  \lean{BMSZ.Homogeneous.SecondDiagram}
+    \lean{BMSZ.Homogeneous.remove_one, BMSZ.Homogeneous.second_extra, BMSZ.Homogeneous.above_cut}
+  \lean{BMSZ.Homogeneous.one_naive, BMSZ.Homogeneous.second_diagram, BMSZ.Homogeneous.second_of_descent}
+  \leanok
+  \uses{thm:orbit_doubling,def:signed_orbit}
+  Suppose that the intermediate partition is good for
+  descent to dimension $n$ and has size at least two.
+  Let $F$ be a typed signed diagram over this partition,
+  and $q$ a signature of size $n$ dominating the signature
+  of the naive descent $F^-$. Then there is a typed diagram
+  over the induced partition in Lemma~10.3 of signature
+  $q+(\kappa,\kappa)$ descending to $F$. At least one of
+  the two descents is naive. The domination condition holds
+  whenever $F$ descends to a diagram of signature $q$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $x=c_1(F)$, $y=c_2(F)$, $a=q-\mathrm{sig}(F^-)$
+  and $d=a_1+a_2$. Lengthening the rows of $F$ by one
+  gives signature $\mathrm{sig}(F^-)+(x,x)$.
+  For $C,M$ add length-one rows of multiplicities
+  $a+(1-d,1-d)$. Here $d\leq 1$ and $\kappa=x+1-d$.
+  For the quaternionic types the first descent is naive,
+  $a=0$ and $\kappa=x$, so lengthening alone suffices.
+
+  For $B,D$ one has $a=0$ and $x>y$. Remove one of the
+  $x-y$ length-one rows of $F$, of either available sign.
+  Lengthen all remaining rows. This gives the required
+  signature since $\kappa=x-1$. The removed row is
+  restored on descent. In each case the new row groups
+  satisfy the parity conditions and the columns agree
+  with Theorem~\ref{thm:orbit_doubling}. Finally an actual
+  first descent adds a nonnegative pair of length-one
+  multiplicities to $F^-$, giving the claimed domination.
+\end{proof}
+
+\begin{lemma}[The two joint points in Lemma 10.4]
+  \label{lem:hom_two_incident}
+    \lean{BMSZ.Homogeneous.descent_label, BMSZ.Homogeneous.padded_incident, BMSZ.Homogeneous.padded_unique}
+  \lean{BMSZ.Homogeneous.naive_surjective, BMSZ.Homogeneous.either_surjective}
+    \lean{BMSZ.Homogeneous.second_shape_eq, BMSZ.Homogeneous.incident_diagram, BMSZ.Homogeneous.second_target}
+  \lean{BMSZ.Homogeneous.doubling_incidence}
+  \leanok
+  \uses{lem:mark_incidence,lem:hom_second_diagram}
+  Take consecutive dual pairs $(W,V)$ and $(U,W)$ with
+  $W$ of type $s$. Suppose the intermediate partition is
+  good for descent to $\dim V$, its size is at least two
+  and the signature of $U$ is obtained from that of $V$
+  by adding $(\kappa,\kappa)$. Use the descent as the source
+  partition and the induced partition as the last one.
+  Every intermediate orbit $j$ incident to a first point
+  admits a second target $l$ incident precisely to $j$.
+  For any corresponding maps $W\to V$ and $U\to W$ at
+  least one is surjective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Read the diagram of the chosen representative of $j$.
+  First incidence gives the signature inequality for
+  Lemma~\ref{lem:hom_second_diagram}. Its output is realized
+  in the last orbit table since it has the prescribed type,
+  shape and signature. Regular incidence gives a joint
+  point for the two specified representatives. Here the
+  column lists may differ by trailing zeros. Equality of
+  their heights gives equality of the rank conditions on
+  all powers, and descent depends only on positive row
+  multiplicities. Since signed descent is single valued
+  at fixed signature, every source of $l$ equals $j$.
+
+  On a naive descent the rank of $f^*f$ is the sum of all
+  columns after the first, equal to the dimension of the
+  codomain of $f$. Thus $f$ is onto. Apply this to whichever
+  of the two descents is naive.
+\end{proof}

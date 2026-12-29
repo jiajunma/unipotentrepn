@@ -991,6 +991,62 @@ string. In the transposed diagram $\mu$ it is a column.
   the two classes by Lemma~\ref{lem:dual_even_sign}.
 \end{proof}
 
+\begin{lemma}[Restrictions of a triple to its two parity summands]
+  \label{lem:dual_restricted}
+  \lean{BMSZ.Counting.DualGroup.parity_stable, BMSZ.Counting.DualGroup.skew_restrict, BMSZ.Counting.DualGroup.restricted_bracket, BMSZ.Counting.DualGroup.restricted_weight}
+  \lean{BMSZ.Counting.DualGroup.parityModel, BMSZ.Counting.DualGroup.onBlock, BMSZ.Counting.DualGroup.blockTriple, BMSZ.Counting.DualGroup.blockTriple_H}
+  \leanok
+  \uses{prop:dual_summands}
+  Both parity summands are stable under all three operators.
+  Fix a block family with the same kind of bilinear form and
+  the prescribed block dimension, with even rank in the
+  quaternionic linear case. The original form restricts to a
+  model of this family. Restriction gives a triple in that model,
+  whose neutral operator is the original operator on the subspace.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each summand is a sum of stable subspaces, hence stable.
+  The restricted form is zero in the linear case and nondegenerate
+  in the other cases by Proposition~\ref{prop:dual_summands}.
+  The skew-adjoint identity restricts to vectors in the subspace.
+  After applying the inclusion, the three bracket relations on
+  the subspace are exactly the original relations.
+\end{proof}
+
+\begin{lemma}[Representatives in the specified dual factors]
+  \label{lem:dual_represents}
+  \lean{BMSZ.Counting.DualGroup.goodFamily, BMSZ.Counting.DualGroup.badFamily, BMSZ.Counting.DualGroup.good_label, BMSZ.Counting.DualGroup.bad_label}
+  \lean{BMSZ.Counting.DualGroup.BlockRanks, BMSZ.Counting.DualGroup.badModel, BMSZ.Counting.DualGroup.goodModel, BMSZ.Counting.DualGroup.badTriple, BMSZ.Counting.DualGroup.goodTriple}
+  \lean{BMSZ.Counting.DualGroup.skew_by_basis, BMSZ.Counting.DualGroup.paired_opposite, BMSZ.Counting.DualGroup.joined_eigenvectors}
+  \lean{BMSZ.Counting.DualGroup.CartanFrame.element, BMSZ.Counting.DualGroup.CartanFrame.diagonal_element, BMSZ.Counting.DualGroup.Represents, BMSZ.Counting.DualGroup.represents_iff}
+  \leanok
+  \uses{lem:dual_restricted,lem:dual_cartan_conjugacy}
+  The factors in (6.14) and (6.15) retain the form kind.
+  The residual line, when present, belongs to the good factor.
+  The two ambient Weyl groups are the bad group and the original
+  ambient type on the good coordinates. In particular the latter
+  still allows all sign changes for the metaplectic group.
+
+  Given the ranks of the restricted models, consider the actual
+  triples on them. In either factor or the original space let
+  $F$ give a diagonal list $x$ for the neutral element. In any
+  compatible frame $G$, a list $y$ represents the half-neutral
+  class precisely if $x$ and $y$ are Weyl conjugate.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Check the labels by family, switching the covered and ordinary
+  unitary labels where prescribed in odd rank. Restrict the triple
+  by Lemma~\ref{lem:dual_restricted}. On paired basis vectors the
+  form pairs only opposite weights, so the specified diagonal
+  defines a skew operator. The linear case has zero form.
+  Compare its half with the half-neutral element in the actual
+  adjoint action. Cancel the common scalar and apply
+  Lemma~\ref{lem:dual_cartan_conjugacy}. In the linear case the
+  concatenation of the eigenbases has the appended list.
+\end{proof}
+
 \section{The two Weyl groups of a coset}
 
 \begin{lemma}[Counting (6.10)]
