@@ -206,3 +206,106 @@ as the derivative scale grows is a separate step.
   the conjugated axes. Replace the group element by its inverse
   and apply Theorem~\ref{thm:howe_trace_contract}.
 \end{proof}
+
+\section{Frequency support of rescaled coefficients}
+
+Write $\mathcal F$ for the Fourier transform on the real product
+chart, with kernel $\exp(-2\pi i\langle x,\xi\rangle)$.
+We test a scalar limit $M$ on $\mathcal F\psi$, with $\psi$ supported
+near the frequency in question. For the differential equations it
+is convenient to use $M\circ\mathcal F^{-1}$ first.
+
+\begin{lemma}[Localization of ordered equations]
+  \label{lem:howe_trace_localize}
+  \lean{BMSZ.Howe.Scale.phase, BMSZ.Howe.Scale.phase_ne, BMSZ.Howe.Scale.axis_inner}
+  \lean{BMSZ.Howe.Scale.raw_derivative, BMSZ.Howe.Scale.raw_signed, BMSZ.Howe.Scale.test_division}
+  \lean{BMSZ.Howe.Scale.spectral_division, BMSZ.Howe.Scale.power_limit, BMSZ.Howe.Scale.limit_words}
+  \lean{BMSZ.Howe.Scale.frequencies, BMSZ.Howe.Scale.smooth_evalList, BMSZ.Howe.Scale.Expansion.smooth}
+  \lean{BMSZ.Howe.Scale.Expansion.limit, BMSZ.Howe.Scale.Expansion.localized}
+  \lean{BMSZ.Howe.Scale.signedJets, BMSZ.Howe.Scale.raw_jets}
+  \uses{lem:howe_trace_expansion}
+  \leanok
+  Let an ordered sum of words of lengths at most $m$ act by zero
+  and let $p$ be its degree $m$ symbol. Suppose the scalar tests
+  of each word $w$, multiplied by $r^{|w|}$, converge as $r\to0$
+  to $M$ applied to the corresponding signed derivative.
+  Then $M(\varphi)=0$ whenever $\mathcal F\varphi$ has compact
+  support disjoint from the zeros of $p(-2\pi i\xi)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The Fourier transform carries each negative coordinate derivative
+  to multiplication by $-2\pi i\xi_j$. Multiply the ordered
+  equation by $r^m$ before taking the limit. Every term of degree
+  $k<m$ vanishes because of the extra factor $r^{m-k}$. The
+  resulting relation kills the inverse transform of the product
+  of $p(-2\pi i\xi)$ with any Schwartz function. Divide
+  $\mathcal F\varphi$ by this multiplier on its support.
+  Near any zero of the multiplier the numerator vanishes on a
+  neighborhood, so the quotient extends smoothly there by zero.
+  Its support is still compact.
+\end{proof}
+
+\begin{lemma}[Detection of a frequency]
+  \label{lem:howe_trace_detect}
+  \lean{BMSZ.Howe.Scale.localSpectrum, BMSZ.Howe.Scale.trace_localization, BMSZ.Howe.Scale.spectrum_symbol}
+  \lean{BMSZ.Howe.Scale.spectrum_contract, BMSZ.Howe.Scale.onFrequencies, BMSZ.Howe.Scale.on_raw}
+  \lean{BMSZ.Howe.Scale.spectrum_eq, BMSZ.Howe.Scale.compact_frequency_witness, BMSZ.Howe.Scale.compact_test_zero}
+  \lean{BMSZ.Howe.Scale.spectrum_witness, BMSZ.Howe.Scale.spectrum_nonempty}
+  \lean{BMSZ.Howe.Scale.raw_twice, BMSZ.Howe.Scale.derivative_raw_of_eq, BMSZ.Howe.Scale.derivative_raw}
+  \lean{BMSZ.Howe.Scale.reflected_spectrum, BMSZ.Howe.Scale.forward_witness}
+  \uses{lem:howe_trace_localize,thm:howe_trace_chart}
+  \leanok
+  If $M$ is continuous and nonzero, there is a frequency $\xi$
+  such that every neighborhood of $\xi$ supports a Schwartz test
+  $\psi$ with $M(\mathcal F\psi)\ne0$. For the ordered trace
+  equations, the negative $-\xi$ of every such frequency is a common characteristic
+  covector for the inverse transform convention.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The local spectrum is the distributional support of
+  $M\circ\mathcal F^{-1}$. If it is empty, cover the support of
+  each compactly supported test by finitely many neighborhoods of
+  vanishing. Choose nonnegative smooth cutoffs whose sum is
+  positive on the support. Divide the test by this sum and use
+  linearity to reduce to tests on those neighborhoods. By density
+  and continuity the functional vanishes everywhere. Two forward
+  transforms give reflection, so the forward convention reverses
+  the detected frequency. Apply Lemma~\ref{lem:howe_trace_localize}
+  to each ordered trace equation.
+\end{proof}
+
+\begin{theorem}[Contraction for limits of rescaled coefficients]
+  \label{thm:howe_scaled_trace}
+  \lean{BMSZ.Howe.Scale.eval_product, BMSZ.Howe.Scale.testOperator, BMSZ.Howe.Scale.test_product}
+  \lean{BMSZ.Howe.Scale.windowCoefficient, BMSZ.Howe.Scale.limitFunctional, BMSZ.Howe.Scale.window_limit_bound}
+  \lean{BMSZ.Howe.Scale.window_limit_continuous, BMSZ.Howe.Scale.scaled_tests, BMSZ.Howe.Scale.scaled_witness}
+  \lean{BMSZ.Howe.Scale.symbol_reflect, BMSZ.Howe.Scale.coaction_adjoint, BMSZ.Howe.Scale.scaled_trace_symbol}
+  \lean{BMSZ.Howe.Scale.scaled_trace_vanish, BMSZ.Howe.Scale.scaled_trace_contract}
+  \uses{lem:howe_trace_detect,thm:hw_scaled_word,thm:howe_trace_chart}
+  \leanok
+  For a strongly continuous native Casselman--Wallach representation
+  with the coordinate generators, fix a controlled seminorm $q$,
+  vectors $v_i$ with $q(v_i)=1$ and functionals $|L_i|\le q$.
+  Let $r_i$ tend to zero along a nontrivial filter and be eventually
+  nonzero. Suppose the scalar evaluations of the rescaled unit
+  window on each Schwartz test converge to $M$.
+  If $M\ne0$ there is a frequency detected as in
+  Lemma~\ref{lem:howe_trace_detect}. At every detected frequency
+  all positive degree trace symbols at $2\pi i\xi$ vanish.
+  For each $\epsilon>0$ a single group element $g$ satisfies
+  $|\xi(\operatorname{Ad}(g)e_j)|<\epsilon$ for every chart axis $e_j$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The scalar integrals are linear with a common bound by a constant
+  times the $L^1$ norm of the test. Thus $M$ is linear and
+  continuous. Identify multiplication of the coordinate operators
+  with the ordered words and apply Theorem~\ref{thm:hw_scaled_word}
+  to obtain convergence on every word. By the preceding lemmas a
+  nonzero symbol would give a neighborhood on which all forward
+  tests vanish. Reflection changes the sign from $-2\pi i$ to
+  $2\pi i$. Use Theorem~\ref{thm:howe_trace_chart} with this
+  nonzero scalar, writing the transpose action in the chart basis.
+\end{proof}
