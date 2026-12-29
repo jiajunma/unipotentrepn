@@ -837,6 +837,72 @@ component in the odd ordinary case belong to (6.24).
   In rank zero the base is trivial and each sign is isolated.
 \end{proof}
 
+\subsection{The metaplectic block map}
+
+\begin{lemma}[The ordinary symplectic blocks]
+  \label{lem:mp_blocks}
+  \lean{BMSZ.Counting.Metaplectic.cut, BMSZ.Counting.Metaplectic.unitarySum, BMSZ.Counting.Metaplectic.cut_exchange, BMSZ.Counting.Metaplectic.cut_action}
+  \lean{BMSZ.Counting.Metaplectic.sum_real, BMSZ.Counting.Metaplectic.sympSum}
+  \lean{BMSZ.Counting.Metaplectic.sympSum_val, BMSZ.Counting.Metaplectic.sympSum_injective, BMSZ.Counting.Metaplectic.sympSum_range, BMSZ.Counting.Metaplectic.sympSum_closed}
+  \lean{BMSZ.Counting.Metaplectic.sympSum_cont}
+  \lean{BMSZ.Counting.Metaplectic.balanced_dim, BMSZ.Counting.Metaplectic.balanced_even, BMSZ.Counting.Metaplectic.cut_hermitian, BMSZ.Counting.Metaplectic.cut_alternating}
+  \lean{BMSZ.Counting.Metaplectic.symp_product, BMSZ.Counting.Metaplectic.sympSum_apply, BMSZ.Counting.Metaplectic.symp_block_equiv}
+  \uses{lem:mp_symplectic_space, lem:standard_action}
+  \leanok
+  For all $m,n\ge0$ split the positive and negative axes of the
+  rank $m+n$ space after their first $m$ entries. This is an
+  isomorphism with the product of the rank $m$ and rank $n$
+  symplectic spaces. The corresponding homomorphism
+  $S_m\times S_n\to S_{m+n}$ is continuous, injective and has
+  closed image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The identical permutations on both halves commute with the
+  conjugate exchange. The signed Hermitian form splits, so the
+  alternating form splits as well. The two blocks commute with
+  their real structures precisely when the sum commutes with
+  the ambient one. Thus the image is the inverse image of the
+  closed unitary block subgroup. Each diagonal block recovers
+  its input and the action is the ordinary product action.
+\end{proof}
+
+\begin{proposition}[The metaplectic row of (6.19) and (6.23)]
+  \label{prop:mp_product}
+  \lean{BMSZ.Counting.Metaplectic.joined, BMSZ.Counting.Metaplectic.joined_mul, BMSZ.Counting.Metaplectic.mpSum, BMSZ.Counting.Metaplectic.merge_projection}
+  \lean{BMSZ.Counting.Metaplectic.merge_value, BMSZ.Counting.Metaplectic.merge_first_sign, BMSZ.Counting.Metaplectic.merge_last_sign, BMSZ.Counting.Metaplectic.merge_signs}
+  \lean{BMSZ.Counting.Metaplectic.merge_kernel, BMSZ.Counting.Metaplectic.merge_fiber, BMSZ.Counting.Metaplectic.merge_range_iff, BMSZ.Counting.Metaplectic.merge_range_eq}
+  \lean{BMSZ.Counting.Metaplectic.merge_continuous, BMSZ.Counting.Metaplectic.merge_closed, BMSZ.Counting.Metaplectic.merge_finite, BMSZ.Counting.Metaplectic.merge_covering}
+  \lean{BMSZ.Counting.Metaplectic.productCoordinates, BMSZ.Counting.Metaplectic.product_preserves, BMSZ.Counting.Metaplectic.merge_action, BMSZ.Counting.Metaplectic.merge_original_range}
+  \lean{BMSZ.Counting.Metaplectic.symplectic_split, BMSZ.Counting.Metaplectic.metaplectic_ranks, BMSZ.Counting.Metaplectic.metaplectic_6_19}
+  \uses{lem:mp_blocks, prop:mp_connected, lem:mp_frame_sum, prop:standard_replacement}
+  \leanok
+  Multiplying sheet coordinates defines a homomorphism
+  $\operatorname{Mp}_{2m}(\mathbb R)\times\operatorname{Mp}_{2n}(\mathbb R)
+  \to\operatorname{Mp}_{2(m+n)}(\mathbb R)$.
+  It is a double cover of the full preimage of the ordinary
+  block subgroup with kernel $\{(1,1),(-1,-1)\}$. Here the
+  negative signs denote the nontrivial elements above the identity.
+  In the metaplectic row of (6.19), take $m=n_b$ and $n=n_g$.
+  This map acts on the given standard space through the product
+  isomorphism of (6.23).
+\end{proposition}
+\begin{proof}
+  \leanok
+  The base determinants and the multipliers factor under block sum.
+  Projecting a kernel element to the two ordinary factors therefore
+  leaves only two signs, whose product must be positive. Each of
+  the two central involutions maps to the common central involution
+  upstairs. Thus after lifting the two ordinary factors independently,
+  changing one sign supplies the other point of the fibre. The image
+  is closed and the continuous surjection onto it has finite kernel,
+  so the open mapping and covering arguments apply. The two inertia
+  indices of the given space coincide. The dual orbit dimension
+  formula gives the two required ranks and the split first summand.
+  Transport the block action along the form-preserving isomorphism
+  to the given space. This applies also when either rank vanishes.
+\end{proof}
+
 \section{Substitution in the diagonal count}
 
 \begin{proposition}[The full string spectrum in (8.4)--(8.9)]
