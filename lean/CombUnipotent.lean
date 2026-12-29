@@ -2666,6 +2666,8 @@ import CombUnipotent.Annihilator.ComparisonMatrix
 import CombUnipotent.Annihilator.SingularEvaluation
 import CombUnipotent.Annihilator.RealCut
 import CombUnipotent.Annihilator.Localized
+import CombUnipotent.Annihilator.WallOrder
+import CombUnipotent.Annihilator.SingularAV
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
