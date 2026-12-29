@@ -7396,8 +7396,10 @@ import CombUnipotent.AC.PolynomialModel
 import CombUnipotent.AC.CompactVacua
 import CombUnipotent.AC.TraceFiltration
 import CombUnipotent.AC.TraceRelations
+import CombUnipotent.AC.RelativeModel
 import CombUnipotent.AC.SourceVelocity
 import CombUnipotent.AC.NativeSignatures
+import CombUnipotent.AC.SignatureBounds
 import CombUnipotent.AC.StageBound
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
