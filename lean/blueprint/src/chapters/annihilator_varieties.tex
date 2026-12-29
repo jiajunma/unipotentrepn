@@ -856,6 +856,32 @@
   separate obligations in \#157 and \#155.
 \end{proof}
 
+\begin{lemma}[A criterion using only the set of weights]
+  \label{lem:av_finite_support}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.mean_lower, BMSZ.Counting.Continuation.AV.Flag.Roots.weight_ceiling, BMSZ.Counting.Continuation.AV.Flag.Roots.zero_mean_direction, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_of_weyl_weights}
+  \leanok
+  \uses{lem:av_highest_basis,lem:av_weight_linkage,lem:av_finite_weyl,lem:av_regular_shift,lem:av_orbit_average}
+  A simple highest weight quotient with Weyl-stable set of
+  simultaneous weights is finite dimensional. No bound on
+  weight multiplicities is required.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a regular dominant integral direction $q$ by shifting
+  zero. Scale the associated Cartan direction by the sum of the
+  reciprocals of the positive pairings with $q$. The resulting
+  $H$ has $\Re\alpha(H)\geq 1$ for every positive root. The sum
+  $\sum_{w\in W}\Re(w\mu)(H)$ vanishes by Weyl averaging.
+  This also works with no roots, when $H=0$.
+
+  If $\delta$ is the highest weight, negative generation gives
+  $\Re\mu(H)\leq b=\Re\delta(H)$ for every weight. Apply this
+  bound to the entire Weyl orbit. The nonnegative differences
+  $b-\Re(w\mu)(H)$ have sum $|W|b$, so each weight has real
+  part at least $b-|W|b$ on $H$. Now apply the negative word
+  length bound of Lemma~\ref{lem:av_highest_basis}.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}

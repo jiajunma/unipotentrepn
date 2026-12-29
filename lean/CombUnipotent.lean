@@ -3043,6 +3043,8 @@ import CombUnipotent.Annihilator.GeneratorBasis
 import CombUnipotent.Annihilator.FiniteWords
 import CombUnipotent.Annihilator.VermaProper
 import CombUnipotent.Annihilator.HighestBasis
+import CombUnipotent.Annihilator.WeightCeiling
+import CombUnipotent.Annihilator.WeylWeightBound
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar
