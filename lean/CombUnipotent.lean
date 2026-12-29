@@ -2937,6 +2937,10 @@ import CombUnipotent.Annihilator.WeylDifference
 import CombUnipotent.Annihilator.RootSpanFixed
 import CombUnipotent.Annihilator.DualCoroot
 import CombUnipotent.Annihilator.FiniteWeyl
+import CombUnipotent.Annihilator.PositiveBracket
+import CombUnipotent.Annihilator.PositiveSum
+import CombUnipotent.Annihilator.ReflectionSum
+import CombUnipotent.Annihilator.RegularShift
 import CombUnipotent.Annihilator.RootReflection
 import CombUnipotent.Annihilator.RootImages
 import CombUnipotent.Annihilator.WallSystem
