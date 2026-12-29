@@ -3871,3 +3871,80 @@ module $M$.
 The normalized chart computation still has to exhibit the compact
 picture, the finite generating lattice and the full-rank minors
 providing the individual powers at the prescribed parameter.
+
+\subsection{The compact generators and the minor at the symbol point}
+
+\begin{lemma}[Changing parameter charts in a shifted free block]
+  \label{lem:hw_minor}
+  \lean{BMSZ.Theory.LeviExtension.Columns.Scaled, BMSZ.Theory.LeviExtension.Columns.scaling_matrix, BMSZ.Theory.LeviExtension.Columns.minor_ne_zero, BMSZ.Theory.LeviExtension.Columns.Plane, BMSZ.Theory.LeviExtension.Columns.atSymbol, BMSZ.Theory.LeviExtension.Columns.atFibre, BMSZ.Theory.LeviExtension.Columns.eval_symbol, BMSZ.Theory.LeviExtension.Columns.eval_fibre, BMSZ.Theory.LeviExtension.Columns.Graded, BMSZ.Theory.LeviExtension.Columns.scaled_of_graded, BMSZ.Theory.LeviExtension.Columns.choose_minor, BMSZ.Theory.LeviExtension.Columns.clear_graded}
+  \leanok
+  Take finitely many rows with degrees $r_i$, and any family of
+  columns with degrees $d_j$, over $\mathbf C[t,s]$. Suppose
+  $t^{r_i}F_{ij}$ is homogeneous of degree $d_j$. If the columns
+  at $(0,1)$ span all rows, there is a square submatrix whose
+  determinant at $(0,1)$ is nonzero. The determinant of this
+  submatrix at $(1,z)$ is a nonzero polynomial.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a basis among the columns at $(0,1)$ and reindex it
+  by the rows. Let $D(u)=F(u,1)$ and $P(z)=F(1,z)$ on this
+  selection. For $u\ne0$ homogeneity gives
+  \[
+    \operatorname{diag}(u^{r_i})D(u)
+       =P(u^{-1})\operatorname{diag}(u^{d_j}).
+  \]
+  If $\det P$ were zero, then $u\det D(u)$ would vanish at every
+  complex number. This contradicts $\det D(0)\ne0$.
+  In particular no rank condition at $(1,0)$ is required.
+\end{proof}
+
+\begin{lemma}[Clearing a block over the local coefficient ring]
+  \label{lem:hw_column_powers}
+  \lean{BMSZ.Theory.LeviExtension.Columns.origin, BMSZ.Theory.LeviExtension.Columns.origin_prime, BMSZ.Theory.LeviExtension.Columns.Scalars, BMSZ.Theory.LeviExtension.Columns.coeffMap, BMSZ.Theory.LeviExtension.Columns.parameter, BMSZ.Theory.LeviExtension.Columns.unit_at_origin, BMSZ.Theory.LeviExtension.Columns.power_times_unit, BMSZ.Theory.LeviExtension.Columns.residue_at_origin, BMSZ.Theory.LeviExtension.Columns.adjugate_combination, BMSZ.Theory.LeviExtension.Columns.clear_columns, BMSZ.Theory.LeviExtension.Columns.parameter_nonzero, BMSZ.Theory.LeviExtension.Columns.parameter_nonunit, BMSZ.Theory.LeviExtension.Columns.exact_order, BMSZ.Theory.LeviExtension.Columns.empty_minor}
+  \leanok
+  Let $\mathcal O=\mathbf C[z]_{(z)}$, let $v_i$ belong to an
+  $\mathcal O$-module, and let $A$ be a submodule containing
+  every $\sum_i F_{ij}(1,z)v_i$ in the preceding lemma.
+  Some power of $z$ takes every $v_i$ into $A$. Any prescribed
+  order $b\geq0$ occurs for a single column. The empty minor
+  has determinant one.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_minor}
+  \leanok
+  Evaluation at zero gives the residue of a fraction by division
+  by the nonvanishing denominator. Every nonzero polynomial
+  factors as $z^b u$ with $u$ a unit of $\mathcal O$. Multiply
+  the selected columns by the adjugate and use this factorization
+  for the determinant. This gives $z^b v_i\in A$. For sharpness
+  take $F=s^b$, which is $1$ on the symbol chart and $z^b$ on
+  the other chart. The parameter is nonzero and a nonunit, so
+  $z^b$ divides $z^n$ precisely when $b\leq n$.
+\end{proof}
+
+\begin{theorem}[Specialization from homogeneous compact columns]
+  \label{thm:hw_from_columns}
+  \lean{BMSZ.Theory.LeviExtension.ParameterLattice.Axis.Generated, BMSZ.Theory.LeviExtension.ParameterLattice.Axis.auxiliary_generated, BMSZ.Theory.LeviExtension.ParameterLattice.Axis.auxiliary_ascending, BMSZ.Theory.LeviExtension.ParameterLattice.localAxis, BMSZ.Theory.LeviExtension.ParameterLattice.parameter_power, BMSZ.Theory.LeviExtension.ParameterLattice.clear_span, BMSZ.Theory.LeviExtension.ParameterLattice.HasColumns, BMSZ.Theory.LeviExtension.ParameterLattice.clear_of_columns, BMSZ.Theory.LeviExtension.ParameterLattice.finite_of_columns}
+  \leanok
+  Use the two fibres $W=A/zA$ and $I=B/zB$ on a classical
+  cover, with finite compact multiplicities on $I$ and
+  compact-equivariant generators $e(I)$ over $\mathcal O$ in $B$.
+  Suppose a finite compact space generates $A$ under the ring,
+  compact and Lie actions. Suppose each $e(v)$ belongs to the
+  span over $\mathcal O$ of a block as above whose evaluated
+  columns lie in $A$. Then $W$ and $I$ have finite length, one
+  exponent $N$ works for all of $B$, and a finite compact space
+  generates $I$.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_column_powers,thm:hw_constant_sections}
+  \leanok
+  Project the finite compact space to $W$. The inverse image of
+  its Lie hull is stable under the ring since a scalar acts on
+  $W$ by its residue. It contains the generators, so the hull
+  is all of $W$. Its good filtration gives the ascending chain
+  condition. Each section is cleared by the exponent of its
+  own block. Apply the preceding specialization theorem with
+  the ring action and parameter just computed.
+\end{proof}
