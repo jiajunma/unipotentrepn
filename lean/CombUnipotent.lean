@@ -7789,6 +7789,14 @@ import CombUnipotent.AC.ReesOperatorSymbols
 import CombUnipotent.AC.ReesJointSymbols
 import CombUnipotent.AC.ReesOperatorComparison
 import CombUnipotent.AC.ReesEmbeddedComparison
+import CombUnipotent.AC.ReesRestrictGeneration
+import CombUnipotent.AC.ReesRestrictUnits
+import CombUnipotent.AC.ReesRestrictFinite
+import CombUnipotent.AC.ReesRestrictImage
+import CombUnipotent.AC.ReesActionPart
+import CombUnipotent.AC.ReesInsideFinite
+import CombUnipotent.AC.ReesInsideGrading
+import CombUnipotent.AC.ReesAdmissibleFamily
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
