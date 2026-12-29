@@ -853,6 +853,19 @@ has the original conclusion under these reduced inputs, the catalog
 identification, the given wall, Lie models and cycles. An empty category
 at every invalid index reduces the initial scope to Duflo.
 
+## Phased ambient diagrams
+
+For [#374](https://github.com/jiajunma/unipotentrepn/issues/374),
+[the two ambient assertions](../../CombUnipotent/Howe/Ambient.lean)
+use every phased diagram in the definition of the generated category.
+The comparison is the identity on the original oscillator space.
+Projection of the second operator to the matrix source accounts for
+the covering kernel. The filtration and the bilinear graph require no
+choice of an auxiliary test problem. The character argument for closed
+images still uses independence, and the general generated-category
+argument requires smooth finite length. The proof on one flag uses
+scalar length bounds and does not require this general length input.
+
 ## Auxiliary scalar problems on split targets
 
 For [#3](https://github.com/jiajunma/unipotentrepn/issues/3) the

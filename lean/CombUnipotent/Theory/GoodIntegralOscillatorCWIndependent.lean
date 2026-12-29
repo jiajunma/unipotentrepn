@@ -50,22 +50,45 @@ theorem attach (D : LocalData) [a : LocalAssumptions D]
   cases hx with
   | actual S _ => exact automatic_additive S
 
+variable (S : Set ClassicalGroup)
+
+def support : LocalData where
+  characters := fun G _ ↦ {X | TestSpaces S G X}
+
+theorem support_characters (h : R ∈ S) :
+    characters R ∈ (support S).characters R.G := TestSpaces.actual R h
+
+theorem support_iff :
+    LocalAssumptions (support S) ↔ ∀ R ∈ S, (characters R).Independent := by
+  constructor
+  · intro a R h
+    exact a.characterIndependent _ (support_characters S h)
+  intro h
+  have a : LocalAssumptions {} := by constructor <;> simp
+  refine {a with characterIndependent := ?_, characterAdditive := ?_}
+  · intro G _ X hX
+    cases hX with
+    | actual R hR => exact h R hR
+  intro G _ X hX
+  cases hX with
+  | actual R _ => exact automatic_additive R
+
 theorem only_independence (hi : (characters P.R).Independent) (m : LiftMultiplicity P.R)
     (h : SiegelLength.Bounds P)
     (t : ∀ hc : P.s = .Cstar, LowerFamily.Tests P hc) : P.Rallis := by
-  have : LocalAssumptions {} := by constructor <;> simp
-  have := attach {} hi
-  exact comparison P (D := withTests {} P.R) m (.inr (.actual P.R rfl)) h t
+  have : LocalAssumptions (support {P.R}) :=
+    (support_iff _).mpr (by rintro R hr; obtain rfl : R = P.R := hr; exact hi)
+  exact comparison P m (support_characters (R := P.R) {P.R} rfl) h t
 
-theorem from_independence (p : pairs P.R ⊆ D.howePairs)
-    (hi : (characters P.R).Independent) (h : SiegelLength.Bounds P) : P.Rallis := by
-  have := attach D hi
-  exact of_pairs P (D := withTests D P.R) p (.inr (.actual P.R rfl)) h
+theorem from_independence (hi : (characters P.R).Independent)
+    (h : SiegelLength.Bounds P) : P.Rallis :=
+  only_independence P hi (ambient_multiplicity P.R) h (lower_tests P)
 
-theorem star_independent (p : pairs P.R ⊆ D.howePairs)
-    (hi : (characters P.R).Independent) (hc : P.s = .Cstar) : ClosedSum P.factors := by
-  have := attach D hi
-  exact upper_star P (D := withTests D P.R) p (.inr (.actual P.R rfl)) hc
+theorem star_independent (hi : (characters P.R).Independent) (hc : P.s = .Cstar) :
+    ClosedSum P.factors := by
+  have : LocalAssumptions (support {P.R}) :=
+    (support_iff _).mpr (by rintro R hr; obtain rfl : R = P.R := hr; exact hi)
+  exact upper_star P (support_characters (R := P.R) {P.R} rfl) hc
 
 end CW.Images
 end OscillatorChoice.Rallis
