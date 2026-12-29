@@ -1043,3 +1043,74 @@ of coinvariants have the Hausdorff quotient topology.
   The sum with equality forces the equalities in the individual
   comparisons, which give the triples on the actual quotient spaces.
 \end{proof}
+
+\section{One real induction comparison for each character}
+
+\begin{lemma}[Comparison of normalized charts]
+  \label{lem:native_rallis_real_equiv}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.InducedCharts.genuine}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.InducedCharts.strong}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.integral_data_equiv, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.transport_assignment}
+  \leanok
+  \uses{thm:native_rallis_doubling}
+  For the characters in (7.21), the target of the small normalized
+  chart for a smooth pair is genuine and strongly continuous.
+  Two integral presentations with the same source, pairing and
+  scalar target have equivariantly isomorphic induced spaces. Their
+  associated classes agree.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the diagonal transformation law and continuity on the compact
+  realization. The two compact pairings have identical integral
+  radicals. Compare the presentations through the identity on the
+  scalar sections and apply exactness to the resulting equivalence.
+\end{proof}
+
+\begin{theorem}[Real induction on one model]
+  \label{thm:native_rallis_real_charts}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.wave_of_transfer, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.transfer_along, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.transfer_from_chart}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.RealInduction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.of_real_induction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.to_real_induction}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.transfer_iff_real_induction}
+  \leanok
+  \uses{lem:native_rallis_real_equiv,lem:native_rallis_cycles}
+  Assume a smooth paired source in the range of Theorem 7.12 with
+  source ranks in the prescribed fibre span. Parabolic transfer on
+  all normalized charts is equivalent to the existence, for each
+  character, of one chart with the real source and target cycle data
+  and the induction comparison of the appendix.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Encode the given source ranks and apply the source comparison,
+  real induction and target comparison in order. Conversely, genuine
+  strongly continuous actions have the adjoint covariance needed
+  for the comparison on one model. Transport the target assignment
+  to every other model by the preceding lemma.
+\end{proof}
+
+\begin{theorem}[Ranks, weak sums and measured triples]
+  \label{thm:native_rallis_real_outputs}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.source_of_ranks, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.total_of_ranks}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.total_real, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.measured_real, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.marked_real}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_real}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.outputs_real_direct, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_outputs}
+  \leanok
+  \uses{thm:native_rallis_real_charts,thm:native_rallis_dense_actual,thm:native_rallis_filtered}
+  Under the same source and range hypotheses use one real induction
+  comparison per character. Only for $s=C^*$ assume the strict
+  sequence of Lemma 7.9(d). Source ranks suffice for the total weak
+  equality on measured second quotients. For separate determinant
+  tests assume the full lift bounds. These bounds in all types
+  yield the actual triples. On marked sources they follow from the
+  source hypothesis. For the latter result the character assumption
+  on the doubled group need only be supplied if $s=C^*$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the residual case recover an auxiliary measured source from
+  the actual ranks of the genuine representation. Its forgetful image
+  suffices to bound the smaller lifts. In all other cases use the
+  dense injection. Separate the tests by their upper bounds and
+  apply the measured comparison on the actual integral quotients.
+\end{proof}
