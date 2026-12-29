@@ -4002,3 +4002,63 @@
   coordinate of the simple basis. For the final assertion
   first construct the system from the available Verma series.
 \end{proof}
+
+\begin{lemma}[Highest vectors in subquotients]
+  \label{lem:av_highest_modulo}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.BorelStable, BMSZ.Counting.Continuation.AV.Flag.BorelStable.highest, BMSZ.Counting.Continuation.AV.Flag.finite_borel, BMSZ.Counting.Continuation.AV.Flag.Roots.highest_modulo, BMSZ.Counting.Continuation.AV.Flag.Roots.highest_interval}
+  \leanok
+  \uses{lem:av_borel_weight}
+  The image of a prescribed finite-dimensional Borel-stable
+  subspace in a quotient, when nonzero, contains a highest
+  vector with a lift in that subspace. Thus in a Borel-locally
+  finite module every strict interval of submodules contains
+  a vector which is highest modulo the lower endpoint.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply Lie's theorem to the image and identify its Borel
+  character by restriction to the Cartan. For the second
+  assertion intersect a finite-dimensional Borel space
+  containing a witness to strictness with the upper endpoint.
+\end{proof}
+
+\begin{lemma}[The centre on a subquotient]
+  \label{lem:av_central_action}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.central_on_verma, BMSZ.Counting.Continuation.AV.Flag.Roots.central_mod_verma}
+  \leanok
+  \uses{thm:av_normalized_centre}
+  The centre acts by the highest scalar on the whole Verma
+  module. A nonzero highest vector in a quotient has the
+  same central character.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Commute a central element past the generator of a cyclic
+  presentation. Apply the quotient map and use the defining
+  left ideal of the new vector to compare scalars.
+\end{proof}
+
+\begin{theorem}[A finite test for Verma submodules]
+  \label{thm:av_verma_length}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.interval_weight, BMSZ.Counting.Continuation.AV.Flag.Roots.testSpace, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_testSpace, BMSZ.Counting.Continuation.AV.Flag.Roots.strict_test, BMSZ.Counting.Continuation.AV.Flag.Roots.verma_length}
+  \leanok
+  \uses{lem:av_highest_modulo,lem:av_central_action,thm:av_skeleton,thm:av_verma_pbw,thm:av_root_geometry}
+  Suppose equality of central characters detects Weyl orbits
+  as in \#29. For every $\nu$ the map from submodules of
+  $M(\nu)$ to subspaces of
+  $E=\sum_{w\in W} M(\nu)_{w\nu-\rho}$ given by intersection
+  with $E$ is strictly increasing. In particular $M(\nu)$
+  has finite length.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $U<V$ choose a highest vector in $V/U$. Its normalized
+  weight lies in $W\nu$ since the centre acts by the same
+  scalars as on $M(\nu)$. Project a representative to the
+  corresponding Cartan weight by an element of the enveloping
+  algebra which fixes that weight. The new representative
+  still lies in $V$ and its class is unchanged. Thus the
+  intersections are strictly ordered. The space $E$ is finite
+  dimensional by the monomial basis and finiteness of $W$,
+  which gives both chain conditions.
+\end{proof}
