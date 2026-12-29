@@ -1,0 +1,278 @@
+"""Offline checks for the guided translation adapter. No model call or submission."""
+
+import copy
+import json
+import os
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+import fgkey
+from geyserkey import clients, measure, queue, references, report
+
+HERE = Path(__file__).resolve().parent
+
+
+def packet(*ids):
+    return dict(mode="calibration", imports=["Init"],
+                tasks=[dict(id="t" + str(i), family="identity", binders="(x : Nat)",
+                            statement=f"x + {i} = x + {i}", proof_by_gpt="Use reflexivity.")
+                       for i in ids])
+
+
+class Scratch(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+
+
+class ReservationTests(Scratch):
+    def assign(self, numbers, run, **options):
+        return queue.assign(self.root, packet(*numbers), run, **options)
+
+    def test_cross_submission_ratio(self):
+        rows = []
+        for a, b in [(0, 1), (1, 7), (7, 8), (8, 20)]:
+            rows.extend(self.assign(range(a, b), str(a)))
+        for start in range(0, 20, 4):
+            block = rows[start:start + 4]
+            self.assertCountEqual([r["client"] for r in block], queue.BLOCK)
+            self.assertEqual(len({r["seed"] for r in block}), 1)
+            self.assertEqual({r["block"] for r in block}, {start // 4 + 1})
+
+    def test_preflight_has_no_reservations(self):
+        self.assertIsNone(self.assign(range(4), "a", preview=True))
+        self.assertFalse((self.root / "assignments.json").exists())
+        self.assign(range(4), "b")
+        with self.assertRaises(ValueError):
+            self.assign([1], "c", preview=True)
+
+    def test_competing_requests(self):
+        def reserve(i):
+            try:
+                return self.assign([0, i], str(i))
+            except ValueError:
+                return None
+
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            self.assertEqual(sum(bool(v) for v in pool.map(reserve, range(1, 9))), 1)
+        book = queue.read(self.root / "assignments.json")
+        self.assertEqual(len(book["owners"]), 2)
+        self.assertEqual(len(book["pools"]["calibration"]["remaining"]), 2)
+
+    def test_atomic_duplicate_and_alias(self):
+        self.assign([1], "a")
+        snap = (self.root / "assignments.json").read_bytes()
+        other = packet(2, 1)
+        other["tasks"][1].update(id="renamed", statement=" x + 1  =  x + 1 ", proof_by_gpt="Refl.")
+        with self.assertRaises(ValueError):
+            queue.assign(self.root, other, "b")
+        self.assertEqual(snap, (self.root / "assignments.json").read_bytes())
+        self.assign([2], "c")
+
+    def test_transfer_chain(self):
+        rows = self.assign(range(4), "a")
+        for i, row in enumerate(rows):
+            if row["client"] == "codex":
+                with self.assertRaises(ValueError):
+                    self.assign([i], "b", retry="a", handoff=True)
+                continue
+            handed, = self.assign([i], "b", retry="a", handoff=True)
+            self.assertEqual((handed["client"], handed["attempt"]), ("codex", 2))
+            with self.assertRaises(ValueError):
+                self.assign([i], "c", retry="a", handoff=True)
+            repair, = self.assign([i], "d", retry="b")
+            self.assertEqual((repair["client"], repair["attempt"]), ("codex", 3))
+            self.assertEqual(repair["first_client"], row["client"])
+        self.assertEqual(self.assign([4], "e")[0]["block"], 2)
+
+    def test_terminal_receipt_and_identity(self):
+        b = packet(1)
+        r = dict(client="kimi", key=queue.identity(b["tasks"][0]))
+        for status in ("review", "compiled", "verified", "rejected", "checking", "check_error"):
+            with self.assertRaises(ValueError):
+                queue.check_repair(b, {"t1": dict(r, status=status)}, True)
+        queue.check_repair(b, {"t1": dict(r, status="lean_error")}, True)
+        r.update(status="needs_gpt")
+        with self.assertRaises(ValueError):
+            queue.check_repair(b, {"t1": dict(r, client="codex")}, True)
+        with self.assertRaises(ValueError):
+            queue.check_repair(b, {"t1": dict(r, key="different")}, False)
+
+
+class BoundaryTests(Scratch):
+    def test_missing_or_repeated_mathematics(self):
+        for change in [dict(proof_by_gpt=""), dict(statement=""), dict(unreviewed="x"),
+                       dict(id="../bad"), dict(item="unindexed")]:
+            b = packet(1)
+            b["tasks"][0].update(change)
+            with self.assertRaises(ValueError):
+                queue.validate(b)
+        with self.assertRaises(ValueError):
+            queue.validate(packet(1, 1))
+        b = packet(0)
+        queue.validate(b)
+        self.assertIn("NEEDS_GPT", queue.prompt(b, b["tasks"][0]))
+
+    def test_reference_distinct_from_proof(self):
+        b = packet(11)
+        b["setup"] = "variable (s : Nat)"
+        unit, src = queue.candidate(b, b["tasks"][0], "by rfl")
+        self.assertEqual(src.count(b["tasks"][0]["statement"]), 2)
+        spec, theorem = queue.targets(unit)
+        self.assertEqual(spec["theorem"], theorem["statement"])
+        amended = references.explicit_reference(src)
+        self.assertIn("def expected (s : Nat)", amended)
+        self.assertEqual(src.split("theorem candidate")[1], amended.split("theorem candidate")[1])
+
+    def test_output_gate(self):
+        for text in ("by sorry", "by admit", "by native_decide", "by run_tac x", "by rfl\n#check x",
+                     "by trivial\naxiom bad : False", "theorem t : True := by trivial", "reasoning"):
+            self.assertIsNone(queue.proof_term(text)[1])
+        self.assertEqual(queue.proof_term("NEEDS_GPT"), ("needs_gpt", None))
+        self.assertEqual(queue.proof_term("by\n  rfl"), ("review", "by\n  rfl"))
+
+    def test_cpu_only(self):
+        env = dict(SLURM_JOB_ID="1", SLURM_JOB_PARTITION="cpu", SLURMD_NODENAME="cu090",
+                   SLURM_CPUS_PER_TASK="4")
+        with (patch("socket.gethostname", return_value="cu090"),
+              patch("os.sched_getaffinity", return_value={0, 1})):
+            with patch.dict(os.environ, env, clear=True):
+                self.assertEqual(clients.allocation(), 2)
+            for update in [dict(SLURM_JOB_ID=""), dict(SLURM_JOB_PARTITION="gpu"),
+                           dict(SLURMD_NODENAME="mu012"), dict(https_proxy="set")]:
+                with patch.dict(os.environ, {**env, **update}, clear=True), self.assertRaises(ValueError):
+                    clients.allocation()
+
+    def test_short_queue_compatibility(self):
+        with patch.object(clients, "allocation", return_value=2), patch("subprocess.run") as run:
+            run.return_value.returncode = 0
+            for caps, expected in [(b"--qos {cpu-short}", ("--qos", "cpu-short")), (b"", ())]:
+                clients.short_queue.cache_clear()
+                run.return_value.stdout = caps
+                self.assertEqual(clients.short_queue("python"), expected)
+                self.assertEqual(run.call_args.args[0][-2:], ["plan", "--help"])
+        clients.short_queue.cache_clear()
+
+    def test_official_endpoints(self):
+        for client in ("kimi", "codex-kimi"):
+            env = {}
+            args = clients.configuration(client, self.root, env, "codex")
+            cfg = (self.root / "config.toml").read_text()
+            self.assertIn("https://api.moonshot.cn/v1", cfg)
+            self.assertNotIn("clash", cfg.lower())
+            self.assertNotIn("HPC_MOONSHOT_KEY", env)
+            if client == "kimi":
+                self.assertIn("tools: []", (self.root / "translate.md").read_text())
+            else:
+                self.assertIn("--no-subagents", args)
+                self.assertIn("shell_tool = false", cfg)
+
+    def test_invalid_events(self):
+        for raw in ([{"type": "turn.started"}, {"type": "turn.failed"}],
+                    [{"type": "turn.started"}, {"type": "item.completed",
+                                                "item": {"type": "command_execution"}}]):
+            with self.assertRaises(ValueError):
+                clients.parse_events("codex-kimi", "\n".join(map(json.dumps, raw)))
+        with self.assertRaises(ValueError):
+            clients.parse_events("kimi", '{"role":"tool"}')
+
+    def test_usage_buckets(self):
+        data = {"step": 1, "finishReason": "stop", "usage": {
+            "inputCacheRead": 7, "inputOther": 3, "inputCacheCreation": 5, "output": 2}}
+        path = self.root / "wire.jsonl"
+        path.write_text(json.dumps(data) + "\n")
+        self.assertEqual(clients.kimi_usage(self.root)["input_tokens"], 15)
+        path.write_text(path.read_text() * 2)
+        self.assertEqual(clients.kimi_usage(self.root), {})
+        counters = clients.usage(dict(prompt_tokens=20, output_tokens=2,
+                                      input_tokens_details={"cached_tokens": 11}))
+        self.assertEqual(counters["cached_tokens"], 11)
+        self.assertIsNone(counters["write_tokens"])
+        self.assertIsNone(clients.usage(dict(input_tokens=True))["input_tokens"])
+
+
+class EvidenceTests(Scratch):
+    def test_partial_costs(self):
+        row = dict(model=measure.ASTRA, input_tokens=100000, output_tokens=1000)
+        self.assertEqual(measure.reference(row)["uncached_reference"], 0.84)
+        self.assertIsNone(measure.reference(row)["list_estimate"])
+        row.update(cached_tokens=50000)
+        self.assertEqual(measure.reference(row)["read_adjusted_reference"], 0.46)
+        self.assertIsNone(measure.reference(row)["list_estimate"])
+        row.update(write_tokens=5000)
+        self.assertEqual(measure.reference(row)["list_estimate"], 0.47)
+        row.update(model=clients.KMODEL)
+        self.assertEqual(measure.reference(row)["list_estimate"], 0.11)
+        row.update(cached_tokens=100001)
+        self.assertIsNone(measure.reference(row)["list_estimate"])
+        self.assertEqual(measure.reference({}), {})
+
+    def test_concurrency(self):
+        rows = [dict(start=2, dt=1), dict(start=3, dt=1), dict(start=2, dt=0.5), dict()]
+        self.assertEqual(measure.interval_peak(rows, "start", "dt"),
+                         dict(peak=2, measured=3, attempts=4))
+
+    def test_pairing(self):
+        a = dict(run="a", key="key", client="kimi", first_client="kimi", id="task",
+                 status="lean_error", attempt=1, started=0, ended=1, prompt_sha256="x")
+        b = dict(a, run="b", client="codex", previous="a", handoff=True, attempt=2,
+                 started=2, ended=3, status="verified")
+        self.assertTrue(measure.compare([a, b])[0]["same_prompt"])
+        for invalid in [dict(started=0.75), dict(id="different"), dict(handoff=False), dict(attempt=3)]:
+            with self.assertRaises(ValueError):
+                measure.compare([a, {**b, **invalid}])
+        with self.assertRaises(ValueError):
+            measure.compare([a, a, b])
+
+    def test_checked_requires_log_and_source(self):
+        run = self.root
+        req = dict(cpus=4, batch=queue.digest(packet(1)))
+        order = dict(request=queue.digest(req))
+        slurm = dict(state="COMPLETED", exit="0:0", partition="cpu", node="cu001",
+                     account="yushilingroup", cpus=4, job="17", name="fgk-generate-" + run.name)
+        gen = dict(phase="generate", run=run.name, node=slurm["node"], job="17", seal=queue.digest(order))
+        for path, data in [("request.json", req), ("generate.order", order), ("generate.json", gen),
+                           ("batch.json", packet(1))]:
+            queue.save(run / path, data)
+        log = run / "17.log"
+        log.write_text("")
+        with patch.object(fgkey, "state", return_value=slurm):
+            with self.assertRaises(ValueError):
+                fgkey.checked(run, "generate")
+            log.write_text(f"fgkey {run.name} generate 17 {queue.digest(gen)}\n")
+            self.assertEqual(fgkey.checked(run, "generate")[0], gen)
+            queue.save(run / "batch.json", packet(2))
+            with self.assertRaises(ValueError):
+                fgkey.checked(run, "generate")
+
+    def test_cleanup_preserves_separate_archive(self):
+        run = self.root / ("0" * 24)
+        run.mkdir()
+        archive = self.root / "archive"
+        archive.mkdir()
+        queue.save(run / "request.json", dict(mode="calibration", issue=None, revision="a"))
+        for name in ("candidates", "generate-driver", "diagnostics"):
+            (run / name).mkdir()
+        (run / "batch.json").write_text("private")
+        (run / "attempts").symlink_to(archive)
+        gen = dict(admission=dict(), rows=[dict(id="one", key="a", client="kimi", status="timeout")])
+        with patch.object(report, "METRICS", archive):
+            record = report.finish(run, gen, {}, None, True)
+            saved = archive / (run.name + ".json")
+            self.assertEqual(queue.read(saved), record)
+            self.assertFalse((run / "batch.json").exists())
+            self.assertFalse((run / "candidates").exists())
+            self.assertTrue((run / "attempts").is_symlink())
+            changed = copy.deepcopy(gen)
+            changed["rows"][0]["status"] = "verified"
+            with self.assertRaises(ValueError):
+                report.finish(run, changed, {}, None, True)
+            self.assertEqual(queue.read(saved), record)
+
+
+if __name__ == "__main__":
+    unittest.main()

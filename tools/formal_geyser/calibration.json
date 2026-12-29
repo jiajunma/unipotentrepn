@@ -1,0 +1,30 @@
+{
+  "mode": "calibration",
+  "imports": ["Init"],
+  "tasks": [
+    {
+      "id": "pair-witness",
+      "family": "elementary",
+      "statement": "∀ (α : Type) (P Q : α → Prop), (∃ x, P x ∧ Q x) → (∃ x, P x) ∧ (∃ x, Q x)",
+      "proof_by_gpt": "Introduce α, P, Q. Destructure the witness into x and its two proofs. Construct both requested existential proofs with exactly that x, using the corresponding proof, then pair them."
+    },
+    {
+      "id": "fixed-composition",
+      "family": "elementary",
+      "statement": "∀ (α : Type) (f g : α → α) (x : α), f x = x → g x = x → f (g x) = x",
+      "proof_by_gpt": "Introduce the type, maps, point and two fixed point hypotheses. Rewrite the inner g x by the second hypothesis. Close the resulting f x = x with the first hypothesis."
+    },
+    {
+      "id": "invariant-chain",
+      "family": "elementary",
+      "statement": "∀ (α : Type) (f : α → α) (P : α → Prop), (∀ x, P x → P (f x)) → ∀ x, P x → P (f (f x))",
+      "proof_by_gpt": "Introduce the type, map, predicate, invariance h, point x and proof hx. First h x hx gives the predicate at f x. Use that proof as the second argument of h (f x)."
+    },
+    {
+      "id": "kernel-symmetry",
+      "family": "elementary",
+      "statement": "∀ (α β : Type) (f : α → β) (x y : α), (∀ a b, f a = f b → a = b) → f x = f y → y = x",
+      "proof_by_gpt": "After introductions, use the injectivity hypothesis on x and y and the equality of their images. Reverse the resulting equality."
+    }
+  ]
+}
