@@ -1,0 +1,44 @@
+\chapter{The two signs in the genuine condition}
+\label{chap:jams_deck_signs}
+
+We check the sign in (2.2) directly on the original action $\pi$ in issue
+\#552. The two projections here are those used to compute matrix velocities.
+
+\begin{lemma}[The projection kernels]
+  \label{lem:jsg_kernel}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.native_projection_kernel_iff, BMSZ.Theory.Paper.JAMS.Family.unitary_sign_ne, BMSZ.Theory.Paper.JAMS.Family.unitary_projection_deck}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.metaplectic_sign_exists}
+  \leanok
+  \uses{def:jams_action, lem:jun_projection}
+  For each native group the defining representation and the cover projection have
+  the same kernel. In the metaplectic case that kernel contains a nonidentity
+  element. For the unitary double cover the kernel of the matrix projection
+  consists of the identity and the element $(1,-1)$, which are distinct.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The underlying matrix representation is injective. Over the compact identity
+  take phase $-1$, whose square is the required determinant. Lift the pair by the
+  compact comparison. Its phase separates it from the identity even in rank zero.
+  For the covered unitary group compare with the forgetful homomorphism, use its
+  two-element kernel and evaluate the phase.
+\end{proof}
+
+\begin{theorem}[The action on the nontrivial element]
+  \label{thm:jsg_sign}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.metaplectic_deck_unique, BMSZ.Theory.Paper.JAMS.Family.classical_genuine_iff, BMSZ.Theory.Paper.JAMS.Family.unitary_deck_unique}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.unitary_genuine_iff}
+  \leanok
+  \uses{lem:jsg_kernel}
+  In each double cover there is exactly one $z\ne 1$ over the identity. The
+  genuine condition on the given action is equivalent to requiring $\pi(z)v=-v$
+  for all $v$ on the covered rows. It imposes no condition on the ordinary rows.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use uniqueness of the other lift of the identity for the native cover and the
+  explicit kernel for the unitary cover. In each direction reduce the genuine
+  condition to the same nonidentity element. For the native rows the kind of the
+  standard group equals the original signature kind. For the unitary rows the
+  cover flag selects precisely the double cover.
+\end{proof}
