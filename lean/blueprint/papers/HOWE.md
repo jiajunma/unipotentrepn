@@ -11,7 +11,7 @@ nonvanishing of a particular integral.
 |---|---|---|
 | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) | The normalized Schwartz action and its vacuum | Construct and identify the oscillator. Use its actual compact action and derivatives. |
 | [#26](https://github.com/jiajunma/unipotentrepn/issues/26) | [SchrödingerPair.howePair](../../CombUnipotent/Analysis/NativeTheta.lean) and [the smooth category](../../CombUnipotent/Analysis/NativeCategory.lean) | [Full closure](../../CombUnipotent/Analysis/NativeClosure.lean) is proved for every finite-length input and every quotient presentation. The [good filtration](../../CombUnipotent/Analysis/ThetaGood.lean) and [finite length criterion](../../CombUnipotent/Analysis/ThetaLength.lean) include zero and both covering characters. |
-| [#27](https://github.com/jiajunma/unipotentrepn/issues/27) | [Pair.Joint and Pair.Howe](../../CombUnipotent/Theory/GoodCoinvariantHowe.lean) on that same pair | Work in CombUnipotent.Howe on first degree, joint harmonics, two-sided generation, uniqueness and multiplicity. Use the existing [projection](../../CombUnipotent/Theory/GoodCoinvariantJoint.lean). |
+| [#27](https://github.com/jiajunma/unipotentrepn/issues/27) | [Pair.Joint and Pair.Howe](../../CombUnipotent/Theory/GoodCoinvariantHowe.lean) on that same pair | [Real duality](../../CombUnipotent/Howe/RealDuality.lean) proves both directions of uniqueness and multiplicity one on every normalized pair. The [projection](../../CombUnipotent/Theory/GoodCoinvariantJoint.lean) compares joint maps with the full quotient. |
 | [#2](https://github.com/jiajunma/unipotentrepn/issues/2) and [#3](https://github.com/jiajunma/unipotentrepn/issues/3) | The two radical maps and the doubled models | The [paired integral radicals](../../CombUnipotent/Analysis/NativeFirstLift.lean) belong to the category by separation. See also [integral duality](../../CombUnipotent/Analysis/ThetaRadical.lean). The simple head concerns uniqueness. Convergence and positivity have their own hypotheses. |
 | [#19](https://github.com/jiajunma/unipotentrepn/issues/19) | The quotient graph in §5 and the actual joint maps in §10 | Use both directions on faithful labels. Apply the unique-kernel statement to the positive quotient in Theorem 10.9. |
 
@@ -53,9 +53,8 @@ visible in its statement and record accepted checks in the verification ledger.
 
 The [source review](https://github.com/jiajunma/realreductivegroups/blob/main/docs/HOWE-DUALITY-SOURCES.md)
 distinguishes a manuscript proof from a checked Lean result. The source
-project uses Lean 4.38.0-rc2 and this project uses 4.37.1. Adapt and check
-the arguments on this project's actions before using them. The plan alone
-discharges no registered input.
+project uses Lean 4.38.0-rc2 and this project uses 4.37.1. The checked arguments use this project's definitions of the actions,
+compact subgroups, quotient topology and Schwartz space.
 
 ## First degree and the graph
 
@@ -89,9 +88,9 @@ has finite length on its compact finite vectors. The common
 [chain theorem](../../CombUnipotent/Analysis/NativeRallisLength.lean)
 used in [the simple head proof](../../CombUnipotent/Howe/Chains.lean)
 transfers that length to the closed invariant lattice. A nonzero lift
-therefore has a simple quotient. The separate uniqueness
-hypothesis in simple_head and positive_simple is the at-most-one
-maximal kernel statement.
+therefore has a simple quotient. For a simple source, the [joint quotient
+comparison](../../CombUnipotent/Howe/Consequences.lean) supplies uniqueness
+of the maximal kernel and irreducibility of the positive quotient.
 
 ## Positive scalar quotients
 
@@ -158,8 +157,8 @@ tests and identify the harmonic spaces.
 [Strict](../../CombUnipotent/Howe/Strict.lean) lift compact finite vectors
 through a dense projection of a closed invariant relation. For moderate
 Fréchet representations, generation by rapid integrals of those vectors
-then gives an open surjection. This separates the remaining generation
-problem from the use of the open mapping theorem.
+then gives an open surjection. The direct proof of strict projections
+below needs no rapid generation hypothesis.
 
 ## Reuse from realreductivegroups
 
@@ -295,14 +294,14 @@ uses both covers and a single family of identifications. This supplies
 the triangular formulas on the original Schwartz grades for
 [#64](https://github.com/jiajunma/unipotentrepn/issues/64).
 
-## The remaining projection problem
+## Closed images and strict projections
 
 [The projection theorem](https://github.com/jiajunma/unipotentrepn/issues/65)
 concerns a closed invariant relation in a product of two objects of
 the same native category. A dense first projection must be onto and
 open. The rapid generation criterion above gives one sufficient
-condition. The following direct comparison is a proof plan. It does
-not assume the existence part of the general globalization theorem
+condition. The direct proof below works without the existence part
+of the general globalization theorem
 in [#40](https://github.com/jiajunma/unipotentrepn/issues/40).
 
 1. Factor out the vertical subspace. On the resulting graph use
@@ -333,13 +332,16 @@ in [#40](https://github.com/jiajunma/unipotentrepn/issues/40).
    proves contraction in the real group. The [equations in product coordinates](../../CombUnipotent/Howe/TraceFrequency.lean)
    include all classical forms, arbitrary finite covers and zero ranks
    ([#118](https://github.com/jiajunma/unipotentrepn/issues/118)).
-3. Seek a polynomial bound on $C(R)$ by contradiction. At scales
-   where the ratio $C(R)/C(R/2)$ is unbounded, rescale at $h=1/R$.
-   The proposed limit seminorms on test functions should have
-   common Fourier support for all group translates. The derivatives
-   should exclude a neighborhood of zero for every conjugate, while
-   the central equations force support on the common characteristic
-   set ([#119](https://github.com/jiajunma/unipotentrepn/issues/119)).
+3. [Polynomial comparison](../../CombUnipotent/Howe/PolynomialBound.lean)
+   follows by contradiction. A bounded loss on doubling the scale
+   would suffice by induction, so failure gives [normalized witnesses](../../CombUnipotent/Howe/ScaleFailure.lean)
+   with loss at least $2^i$ at scales $R_i$ tending to infinity.
+   Rescale at $h_i=1/R_i$. A norming functional at each vector
+   gives [one common nonzero limit](../../CombUnipotent/Howe/ScaleFunctional.lean)
+   dominated by each translated seminorm up to a translate-dependent
+   constant. The [half-scale comparison](../../CombUnipotent/Howe/ScaleComparison.lean)
+   gives a first derivative inequality for every translate
+   ([#119](https://github.com/jiajunma/unipotentrepn/issues/119)).
 4. Given a polynomial bound of order $N$,
    [uniform induction and closed range](../../CombUnipotent/Howe/InducedTopology.lean)
    now follow by a [dyadic comparison](../../CombUnipotent/Howe/DyadicBound.lean)
@@ -352,8 +354,12 @@ in [#40](https://github.com/jiajunma/unipotentrepn/issues/40).
    with $R=h^{-2}$ on successive differences of $B_h$ leaves a
    summable error, and one fixed initial scale permits absorption.
    This gives the needed cancellation for the dyadic argument.
-   The estimate for arbitrary prescribed moments in #117 and the
-   passage to the quotient of the relation in #120 are separate.
+5. [Take the quotient by the kernel](../../CombUnipotent/Howe/RelationQuotient.lean)
+   of a continuous intertwiner into a Casselman–Wallach object.
+   Smooth moderate growth descends to that quotient, so the injection
+   theorem gives closed range. The first projection on a closed invariant
+   relation has a [smooth moderate growth domain](../../CombUnipotent/Howe/RelationSmooth.lean).
+   Density and open mapping give [strict projections](../../CombUnipotent/Howe/ClosedImages.lean).
 
 ## Frequencies of rescaled windows
 
@@ -366,8 +372,14 @@ The [contraction theorem](../../CombUnipotent/Howe/TraceRescaled.lean)
 uses the forward Fourier convention. Every frequency detected by such a
 limit has all its adjoint coordinates simultaneously smaller in absolute
 value than any prescribed positive tolerance after a suitable conjugation.
-To apply this result to a failure of polynomial comparison one must also
-prove that its limit is nonzero and excludes these frequencies.
+The [witness](../../CombUnipotent/Howe/ScaleWitness.lean) from failure
+of polynomial comparison excludes every such contraction. On a compact
+ball of small multipliers, [bounds for all derivative orders](../../CombUnipotent/Howe/FrequencyOrders.lean)
+give geometric decay in every continuous Schwartz seminorm.
+[Iteration](../../CombUnipotent/Howe/FrequencyBounds.lean) forces the
+limit to vanish on tests there. The [excluded radius](../../CombUnipotent/Howe/FrequencyExclude.lean)
+is independent of the translating element, even though the seminorm
+bounds can depend on it.
 
 ## Joint lowest spaces
 
@@ -393,6 +405,9 @@ irreducibility of a nonzero positive open quotient. The source is a
 nonzero simple object of the native category. For simple objects on
 both sides the multiplicity bound holds for all continuous equivariant
 bilinear maps, with no openness assumption. For those same maps
-the two directions of uniqueness up to topological isomorphism in
-`howe_of_strict` use [#65](https://github.com/jiajunma/unipotentrepn/issues/65)
-on each side. No nonvanishing assertion for a prescribed input follows.
+[SchrödingerPair.howe](../../CombUnipotent/Howe/RealDuality.lean)
+gives both directions of uniqueness up to continuous equivariant
+isomorphism by applying the proof of [#65](https://github.com/jiajunma/unipotentrepn/issues/65)
+on each side. Together with [full closure](../../CombUnipotent/Analysis/NativeClosure.lean)
+this verifies the two Howe fields on the singleton native scope.
+No nonvanishing assertion for a prescribed input follows.
