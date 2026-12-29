@@ -859,6 +859,12 @@ import CombUnipotent.Symmetric.MarkedCrossAction
 import CombUnipotent.Symmetric.MarkedAbstract
 import CombUnipotent.Symmetric.MarkedCrossRule
 import CombUnipotent.Symmetric.MarkedCrossStrings
+import CombUnipotent.Symmetric.MarkedDiagonal
+import CombUnipotent.Symmetric.MarkedDiagonalGroup
+import CombUnipotent.Symmetric.MarkedLinearFrame
+import CombUnipotent.Symmetric.MarkedUnitaryFrame
+import CombUnipotent.Symmetric.MarkedSignatureSubgroup
+import CombUnipotent.Symmetric.MarkedCoverSubgroup
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
