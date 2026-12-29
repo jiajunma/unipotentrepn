@@ -1,0 +1,73 @@
+\chapter{Representatives for the upper triangular weights}
+\label{chap:jams_vectors}
+
+For issue \#434 we compare the pairs of \#416 with entries of the original
+matrix Lie algebras of JAMS Table 2.1. Write $a^*=n-1-a$, and $s_a$ for the
+sign in row $a$ of the form. The alternating form is used in even size.
+
+\begin{definition}[Reflected matrix units and test diagonals]
+  \label{def:jv_units}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.slotVector, BMSZ.Theory.Paper.JAMS.Family.slotProbe}
+  \leanok
+  \uses{def:jl_pairs}
+  Given a pair $(i,j)$ let $E$ have a single unit entry at that position. Put
+  $X_{ab}=E_{ab}-s_a s_b E_{b^*a^*}$. Define
+  $P_i(a)=\delta_{a,i}-\delta_{a,i^*}$.
+\end{definition}
+
+\begin{lemma}[Position of a representative]
+  \label{lem:jv_geometry}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.orthogonal_antidiag_zero, BMSZ.Theory.Paper.JAMS.Family.slot_of_later_entry, BMSZ.Theory.Paper.JAMS.Family.slot_bounds}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.slot_other_side, BMSZ.Theory.Paper.JAMS.Family.slot_of_entry}
+  \leanok
+  \uses{lem:jl_interval}
+  Every nonzero strict upper entry of an element of the Lie algebra gives a
+  canonical pair, either directly or at its reflection. A canonical pair
+  satisfies $i<j\leq i^*$, $i<i^*$ and $i\leq j^*<i^*$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reflect when $i^*<j$. The skew condition for the symmetric form forces
+  $x_{i,i^*}=-x_{i,i^*}$, excluding precisely the unwanted endpoint. The bounds
+  follow from the reversal of order.
+\end{proof}
+
+\begin{theorem}[Occurrence of each pair]
+  \label{thm:jv_witness}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.gram_reflect_product, BMSZ.Theory.Paper.JAMS.Family.slot_support, BMSZ.Theory.Paper.JAMS.Family.slot_interior_entry}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.slot_endpoint_entry, BMSZ.Theory.Paper.JAMS.Family.slot_upper_order, BMSZ.Theory.Paper.JAMS.Family.slotVector_mem}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.slotVector_nonzero, BMSZ.Theory.Paper.JAMS.Family.slotVector_upper, BMSZ.Theory.Paper.JAMS.Family.slot_witness}
+  \leanok
+  \uses{def:jv_units, lem:jv_geometry}
+  Every canonical pair occurs as a nonzero entry of a Lie algebra element in the
+  upper triangular subalgebra supported on the pair and its reflection.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The two signs have the same product after reflection, so $X$ satisfies the skew
+  condition. Both possible entries are strictly above the diagonal. At the
+  selected pair the value is one off the antidiagonal and two at the alternating
+  endpoint.
+\end{proof}
+
+\begin{theorem}[Separation on the diagonal Cartan]
+  \label{thm:jv_unique}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.slotProbe_interior, BMSZ.Theory.Paper.JAMS.Family.slotProbe_detects, BMSZ.Theory.Paper.JAMS.Family.slot_column_unique}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.slotProbe_rev, BMSZ.Theory.Paper.JAMS.Family.slotProbe_later, BMSZ.Theory.Paper.JAMS.Family.diagonal_coordinates}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.slot_separation}
+  \leanok
+  \uses{def:jv_units, lem:jv_geometry, thm:jc_cartan}
+  If $H_{ii}-H_{jj}=H_{kk}-H_{ll}$ for every diagonal $H$ in the Lie algebra and
+  both pairs are canonical, then $(i,j)=(k,l)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each $P_i$ changes sign under reflection and so occurs on the Cartan. At the
+  earlier of two distinct leading indices the test gives a nonzero difference for
+  that pair and zero for the other. With equal leading indices the diagonal
+  coordinates separate the two columns.
+\end{proof}
+
+To identify the half sum one still has to use the positive root criterion for
+the specific matrix flag and transport the finite sum along the resulting
+bijection.
