@@ -486,6 +486,40 @@ These four declarations are outside the analytic counting series.
 | [`finite_jet_closure`](../../CombUnipotent/Howe/HilbertInputs.lean) | kimi | Kimi | 7 | [`a6fae41750`](https://github.com/jiajunma/unipotentrepn/commit/a6fae41750512942c93b9382bc7b9cd01921fe70) | `7fed0594a472e2d4108c61bb5b3c940ba553239443b2c64581f264681a157c8a` |
 | [`cofinal_completion`](../../CombUnipotent/Howe/HilbertCofinal.lean) | kimi to codex | GPT | 9 | [`4d19dda2cc`](https://github.com/jiajunma/unipotentrepn/commit/4d19dda2cc7f430cc239936ceed71cfc6eda3e90) | `76533c617b7721b47d12a09d622452dd32c82ee9893cdb4549f7907d9e346add` |
 
+### The actual projection in Theorem 10.9
+
+For [#316](https://github.com/jiajunma/unipotentrepn/issues/316)
+the [simple head](../../CombUnipotent/Howe/ProjectionHead.lean) uses
+the native theorem on a normalized pair. The [kernel argument](../../CombUnipotent/Howe/ProjectionCycle.lean)
+uses only the ascending chain condition and detection on its simple
+quotients, with exactness in the common orbit bound. The
+[integral projection](../../CombUnipotent/Howe/ProjectionIntegral.lean)
+and its [twisted version](../../CombUnipotent/Howe/ProjectionRow.lean)
+send the class of a tensor to the class of that tensor.
+[Positivity and the reduced pairing](../../CombUnipotent/Howe/ProjectionGrowth.lean)
+are transported along this very map.
+[Compact steps](../../CombUnipotent/Howe/ProjectionCompact.lean) require no
+cycle comparison. The matching vacuum argument in
+[#292](https://github.com/jiajunma/unipotentrepn/issues/292)
+supplies nonvanishing in its stated range.
+
+The [marked statement](../../CombUnipotent/Howe/ProjectionCharacter.lean)
+uses the stabilizer lines for the painted orbit and the half-neutral
+character on the actual row. The [induction](../../CombUnipotent/Howe/ProjectionInduction.lean)
+takes the estimates at noncompact steps with a verified predecessor.
+The geometric readings and bounds
+([#16](https://github.com/jiajunma/unipotentrepn/issues/16),
+[#17](https://github.com/jiajunma/unipotentrepn/issues/17),
+[#307](https://github.com/jiajunma/unipotentrepn/issues/307)),
+the compatible central character
+([#173](https://github.com/jiajunma/unipotentrepn/issues/173))
+and the primitive ideal and open-support hypotheses of 10.8
+([#12](https://github.com/jiajunma/unipotentrepn/issues/12),
+[#151](https://github.com/jiajunma/unipotentrepn/issues/151),
+[#313](https://github.com/jiajunma/unipotentrepn/issues/313))
+remain separate. The full paper assertion stays open in
+[#19](https://github.com/jiajunma/unipotentrepn/issues/19).
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited

@@ -99,3 +99,11 @@ import CombUnipotent.LeviExtension.DenseReadings
 import CombUnipotent.LeviExtension.FibreWeight
 import CombUnipotent.LeviExtension.SectionBounds
 import CombUnipotent.LeviExtension.DenseCriterion
+import CombUnipotent.LeviExtension.FibreMap
+import CombUnipotent.LeviExtension.ScalarRetraction
+import CombUnipotent.LeviExtension.FibreOffQuotient
+import CombUnipotent.LeviExtension.WeightOffQuotient
+import CombUnipotent.LeviExtension.SmallerDisjoint
+import CombUnipotent.LeviExtension.ReadingOnClosed
+import CombUnipotent.LeviExtension.WeightOnKernel
+import CombUnipotent.LeviExtension.WeightSeparation
