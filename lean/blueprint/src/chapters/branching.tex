@@ -890,3 +890,35 @@ $u_M(g)=\prod_{i\in M}\epsilon_i(g)$.
   representatives, hence on all generators. For a surjection
   return $[1,w]$.
 \end{proof}
+
+\begin{lemma}[External tensor products and ordinary induction]
+  \label{lem:weyl_ind_outer}
+  \lean{BMSZ.Counting.Induction.outer_tmul, BMSZ.Counting.Induction.outward, BMSZ.Counting.Induction.outward_mk, BMSZ.Counting.Induction.liftAt, BMSZ.Counting.Induction.liftAt_mk}
+  \lean{BMSZ.Counting.Induction.inward, BMSZ.Counting.Induction.inward_mk, BMSZ.Counting.Induction.outward_inward, BMSZ.Counting.Induction.inward_outward, BMSZ.Counting.Induction.outerInd, BMSZ.Counting.Induction.outerInd_mk}
+  \lean{BMSZ.Counting.Induction.outerCongr, BMSZ.Counting.Induction.outerCongr_tmul, BMSZ.Counting.Induction.outerProd, BMSZ.Counting.Induction.outerProd_tmul, BMSZ.Counting.Induction.indOuter, BMSZ.Counting.Induction.indOuterProd}
+  \leanok
+  For group maps $i:H\to G$ and $j:K\to L$, and complex
+  representations $\sigma$ of $H$ and $\tau$ of $K$, there is
+  an isomorphism of $G\times L$-modules
+  \[
+    \operatorname{Ind}_{i\times j}(\sigma\boxtimes\tau)
+      \simeq
+    (\operatorname{Ind}_i\sigma)\boxtimes
+      (\operatorname{Ind}_j\tau).
+  \]
+  If the two factors on the right are isomorphic to $A$ and
+  $B\oplus C$, the result is $(A\boxtimes B)\oplus(A\boxtimes C)$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:weyl_ind_cosets}
+  \leanok
+  Send $[(g,l),v\otimes w]$ to $[g,v]\otimes[l,w]$.
+  The relation for $(h,k)$ is the tensor of the two separate
+  relations. For the reverse map impose the relation for $(1,k)$
+  and then the one for $(h,1)$. This yields a bilinear map on
+  the two quotients. Its linear extension and the displayed map
+  are inverse on generators. Right translation by $(x,y)^{-1}$
+  acts separately on $g$ and $l$, proving equivariance.
+  Finally tensor the two given isomorphisms and send
+  $a\otimes(b,c)$ to $(a\otimes b,a\otimes c)$.
+\end{proof}
