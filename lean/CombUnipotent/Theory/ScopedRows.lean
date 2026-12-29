@@ -1,3 +1,4 @@
+import CombUnipotent.Howe.SelectedRow
 import CombUnipotent.Theory.TowerPlan
 import CombUnipotent.Theory.OrbitFrameReading
 
@@ -43,9 +44,10 @@ def RegisteredRow (D : LocalData) (t : Theta S X x) : Prop :=
 theorem RegisteredRow.theory [LocalAssumptions D] {t : Theta S X x}
     (h : RegisteredRow D t) (ho : OrbitInput S.rows (root S.sig.kind))
     (w : ∀ u : OrbitFrame S, u.Reads)
-    (f : ∀ r : RowFrame t, r.Filtered) : Nonempty t.Theory := by
+    (f : ∀ r : RowFrame t, r.Filtered) (q : RowFrame.Quotients t) : Nonempty t.Theory := by
   obtain ⟨r,hr,hu⟩ := h
-  exact ⟨r.scopedTheory hr hu ho (w r.tests) (f r)⟩
+  exact ⟨r.theory (LocalAssumptions.primitive _ hu) ho (w r.tests)
+    (LocalAssumptions.przebinda r hr) (f r) q⟩
 
 theorem characterLaw_reset [LocalAssumptions D] (h : background S ∈ D.cycleStages) :
     CharacterLaw S := by
@@ -95,7 +97,9 @@ end
 theorem ModelRow.data [LocalAssumptions D] {p : Paint (x :: xs)} {s : p.Realizes S}
     {a : p.tail.Realizes A} {t : Theta S X x} (d : ModelRow D s a t)
     (hs : background S ∈ D.cycleStages) (ha : background A ∈ D.cycleStages)
-    (prev : Series p.tail X) : t.RowData s a := by
+    (prev : Series p.tail X)
+    (assign : ∃ (d : A.toClassicalGroup.CoverData) (ys : DualPart),
+      A.cycles = FamilyBounds.lines d ys) : t.RowData s a := by
   refine t.row s a d.characters (fun h ↦ ?_) (fun hn ↦ ?_)
   · obtain ⟨u,v,⟨k⟩⟩ := d.small h
     exact ⟨u,v,⟨k.origin (GoodParameter.stageInput s)⟩⟩
@@ -103,9 +107,14 @@ theorem ModelRow.data [LocalAssumptions D] {p : Paint (x :: xs)} {s : p.Realizes
     have hw (u : OrbitFrame S) : u.Reads := by
       rw [SquareRoot.orbit_target s a hn,u.paint s] at e
       exact u.reading k e
+    obtain ⟨_,hp,r⟩ := prev.verified.1.induction
+    obtain ⟨b⟩ := r.unitary
+    have c := d.characters.actions s a hn (characterLaw_reset ha) (characterLaw_reset hs)
+    obtain ⟨_,U,R,F,_,he,_⟩ := hr ⟨b,t.source_data _ b c hp r⟩
+    have hq := Paper.Howe.actual_row s a hn F he assign prev
     exact ⟨characterLaw_reset ha,characterLaw_reset hs,
       ht.theory (GoodParameter.stageInput s) hw
-        (LocalAssumptions.goodFiltration d hn hs ha prev),hr⟩
+        (LocalAssumptions.goodFiltration d hn hs ha prev) hq,hr⟩
 
 /-- A history all of whose doubled steps have actually been registered. -/
 abbrev RegisteredPrefix (D : LocalData) (L : Stages) {xs : DualPart} (p : Paint xs)
@@ -170,7 +179,8 @@ def RegisteredPlan.plan [LocalAssumptions D] (h : RegisteredPlan D L) : LiftPlan
   scope t := RegisteredRow D t
   step p Y hy :=
     ⟨(h.step p Y hy).choose,
-      (h.step p Y hy).choose_spec.data (h.stages p) (h.stages p.tail) hy.series,
+      (h.step p Y hy).choose_spec.data (h.stages p) (h.stages p.tail) hy.series
+        (Paper.Howe.cycle_assignment h hy),
       fun hd ↦ ((h.step p Y hy).choose_spec.large hd).1⟩
 
 end BMSZ.Theory
