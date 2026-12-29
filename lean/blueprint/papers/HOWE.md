@@ -257,6 +257,51 @@ negative initial line. See [#179](https://github.com/jiajunma/unipotentrepn/issu
 Orbit bounds and cycle calculations are separate parts of
 [#19](https://github.com/jiajunma/unipotentrepn/issues/19).
 
+## Maps and quotients of smooth lifts
+
+The [map on the full lift](../../CombUnipotent/Howe/FullTensor.lean)
+sends the class of a tensor to the class of its image under the
+source map tensored with the identity. A [continuous functional](../../CombUnipotent/Howe/FullDescend.lean)
+descends along a lifted quotient precisely when it vanishes on pure
+classes from the original kernel. Those classes generate the kernel
+after closure. The [right exactness theorem](../../CombUnipotent/Howe/FullExact.lean)
+uses closedness of the preceding image. [Compact sources](../../CombUnipotent/Howe/FullCompact.lean)
+also preserve injections by the fixed vector realization.
+
+The [twisted functor](../../CombUnipotent/Howe/FullRows.lean) has the
+same properties. This supplies the preceding quotient map when
+comparing successive full and integral lifts. See [#184](https://github.com/jiajunma/unipotentrepn/issues/184)
+and [#185](https://github.com/jiajunma/unipotentrepn/issues/185).
+
+## Integral steps on smooth rows
+
+The [actual margins](../../CombUnipotent/Howe/StepRange.lean)
+include equal lengths. For [any choice of the smooth dual](../../CombUnipotent/Howe/StepPositive.lean)
+the outputs have the predicted coefficient order, and are
+unitarizable for unitary input. The [twisted map](../../CombUnipotent/Howe/StepComparison.lean)
+is evaluated on every completed tensor. The [two tests](../../CombUnipotent/Howe/StepTest.lean)
+distinguish a nonzero integral on pure tensors from detection of
+every nonzero full class. For [two rows](../../CombUnipotent/Howe/StepTwo.lean)
+the predecessor is simple and unitarizable with the required
+bound. The tests remain separate obligations for the full
+simplicity assertion of Theorem 10.9. See [#185](https://github.com/jiajunma/unipotentrepn/issues/185).
+
+## Iterated integral quotients
+
+The auxiliary [iteration](../../CombUnipotent/Howe/IterateRelation.lean)
+starts at the same line as (3.16) and uses the preceding integral
+quotient as its next source. The [projection from the full iteration](../../CombUnipotent/Howe/IterateProperties.lean)
+uses right exactness. The [tensor comparison](../../CombUnipotent/Howe/IterateTransport.lean)
+allows an equivalent source, an independent smooth dual, a different
+Haar measure and a different normalized frame. It gives
+[unique labels](../../CombUnipotent/Howe/IterateUnique.lean), including
+zero outputs. [Agreement](../../CombUnipotent/Howe/IterateAgreement.lean)
+holds through one row. The [tests on all suffixes](../../CombUnipotent/Howe/IterateAll.lean)
+reduce the full analytic assertions to nonvanishing and injectivity.
+See [#185](https://github.com/jiajunma/unipotentrepn/issues/185) and
+the further comparisons in [#197](https://github.com/jiajunma/unipotentrepn/issues/197)
+and [#198](https://github.com/jiajunma/unipotentrepn/issues/198).
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
@@ -545,3 +590,95 @@ The [application at a good parameter](../../CombUnipotent/Howe/CombinedApplicati
 has the original conclusion under these reduced inputs, the catalog
 identification, the given wall, Lie models and cycles. An empty category
 at every invalid index reduces the initial scope to Duflo.
+
+## Auxiliary scalar problems on split targets
+
+For [#3](https://github.com/jiajunma/unipotentrepn/issues/3) the
+[cover comparison](../../CombUnipotent/Howe/ScalarCover.lean)
+applies to every appearing problem. The split target has imbalance
+zero, so the source contributes exponent zero to the vacuum character.
+The normalized matrix oscillator pulls back along the surjective
+cover projection. The
+[quotient presentations](../../CombUnipotent/Howe/ScalarPresentation.lean)
+therefore use the same closed relation after transport, including the
+trivial tensor factor. This is where the matrix source replaces the
+covered source in the scalar test.
+
+The [filtration](../../CombUnipotent/Howe/ScalarFiltered.lean) on
+the full lift and on all open quotients gives exactly the restricted
+target category. The
+[bilinear graph](../../CombUnipotent/Howe/ScalarGraph.lean)
+uses the actual trivial line on the source. The
+[selected integral tests](../../CombUnipotent/Howe/ScalarProblems.lean)
+follow by applying the existing ordinary criteria to the two selected
+families. This proves the auxiliary cases of the finite list, including
+the change of group on its metaplectic source.
+
+In [#19](https://github.com/jiajunma/unipotentrepn/issues/19)
+the [reduced combined list](../../CombUnipotent/Howe/ScalarRegistry.lean)
+also omits all selected oscillator tests. The
+[finite list](../../CombUnipotent/Howe/ScalarFinite.lean) splits the
+pair membership into its two alternatives and proves both assertions
+on each part. These are conditional applications at the same good
+parameter or orbit as the original statements. The smooth chart
+identification, independent transfer on the given rows and other
+inputs are explicit in the Lean statements.
+
+## The paired Hom space and the source convention
+
+The Hom in the realreductivegroups manuscript at `Tpf-smooth` has
+two outputs. We take the target first to match the action on the
+oscillator. For [#181](https://github.com/jiajunma/unipotentrepn/issues/181)
+[paired_howe](../../CombUnipotent/Howe/PairedDuality.lean) proves
+multiplicity at most one and uniqueness in both directions with
+the completed projective product of the simple factors. The
+[label graph](../../CombUnipotent/Howe/PairedLabels.lean) is a
+bijection on the two projections of the occurrence relation. The
+range includes rank zero and uses the actual two covers.
+
+We retain Howe's first surviving degree and two cyclic generation
+arguments. [Separation](../../CombUnipotent/Howe/TensorDetection.lean)
+uses finite compact convolutions on a single factor. The finite rank
+formula extends from elementary tensors by continuity. The separating
+compact coefficients then recover each value at the identity.
+[Two families of slices](../../CombUnipotent/Howe/PairSlices.lean)
+can therefore detect all maps out of the oscillator. The
+[paired image](../../CombUnipotent/Howe/PairGraph.lean)
+gives a proper closed invariant relation, to which the same strict
+projections as in HW20 apply.
+
+[Contraction](../../CombUnipotent/Howe/PairedContraction.lean)
+with an explicitly specified smooth contragredient gives an injection
+into the invariant bilinear maps used for JAMS (3.16). Associativity of
+completed products gives joint continuity without a topology on the
+whole algebraic dual. Recovering a paired map from a bilinear map
+is the converse question in
+[#186](https://github.com/jiajunma/unipotentrepn/issues/186).
+Single-sided automatic continuity and nonvanishing at a prescribed
+level are separate questions.
+
+## From joint maps to scalar coefficients
+
+The inverse direction of the comparison in
+[#186](https://github.com/jiajunma/unipotentrepn/issues/186)
+starts with a specified smooth contragredient pairing between
+`X` and `U` on the source and a Casselman–Wallach target `Y`.
+The [finite tensor expansion](../../CombUnipotent/Howe/JointExpansion.lean)
+interpolates on a compact average of `U` and returns to `X` with
+the forward average. It is valid on every vector finite under the
+compact source. The [closed graph step](../../CombUnipotent/Howe/DenseGraph.lean)
+only uses smooth moderate growth for the oscillator. It gives
+[continuous scalar coefficients](../../CombUnipotent/Howe/JointScalar.lean)
+on the entire space. This treatment uses the dense projection
+argument from HW20 with the roles of domain and target exchanged
+after dividing out the horizontal part of the relation.
+
+[Uniformity on a dual ball](../../CombUnipotent/Howe/JointUniform.lean)
+holds after composition with any continuous operator from `Y` to a
+normed space. Neither simplicity nor nonvanishing is used for this
+bound. For a nonzero map with simple target,
+[one coefficient](../../CombUnipotent/Howe/JointQuotient.lean)
+presents `Y` as an open quotient of Schwartz space. The
+[phase action on the source](../../CombUnipotent/Howe/SourcePhase.lean)
+and the [two restrictions](../../CombUnipotent/Howe/SourceModerate.lean)
+use the same normalized oscillator as in the graph theorem.

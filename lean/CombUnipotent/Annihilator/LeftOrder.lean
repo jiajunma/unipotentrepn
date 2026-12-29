@@ -102,8 +102,6 @@ theorem left_euler (a : R.simples) (D' : Z.Twisting a) (q : Q.Q)
   rw [StandardBasis.value,StandardBasis.value,D'.on_standard D₁.additivity D₁.verma]
   rfl
 
-variable [E : BMSZ.LocalAssumptions.RootImages R]
-
 include D₁ in
 theorem ideal_stable (q : Q.Q) (J : TwoSidedIdeal D.U) (g : R.weyl) :
     ∀ x : Coh (P.system c.χ lam),
@@ -111,7 +109,7 @@ theorem ideal_stable (q : Q.Q) (J : TwoSidedIdeal D.U) (g : R.weyl) :
       ((Z.basis P c lam).action g x).val q ∈ basal (irrBasis I) {i | J ≤ (Y.obj i).ann} := by
   have := A.geometry.finite
   let U := basal (irrBasis I) {i | J ≤ (Y.obj i).ann}
-  refine Cartans.OrbitTable.generators_induction (R.generated A.geometry E.images)
+  refine Cartans.OrbitTable.generators_induction (R.generated A.geometry)
     (fun g ↦ ∀ x : Coh (P.system c.χ lam), x.val q ∈ U →
       ((Z.basis P c lam).action g x).val q ∈ U) ?_ ?_ ?_ g
   · rintro _ ⟨a,rfl⟩ x hx

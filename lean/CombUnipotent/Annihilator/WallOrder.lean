@@ -66,8 +66,6 @@ theorem wall_test (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u : R.weyl)
       (by simp [simple])⟩
   · exact iff_of_true le_top (Submodule.zero_mem _)
 
-variable [E : BMSZ.LocalAssumptions.RootImages R]
-
 include W H U in
 theorem wall_edge (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl)
     (he : edge (V := Coh (P.system c.χ lam))

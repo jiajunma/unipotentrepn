@@ -18,12 +18,12 @@ variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Wei
   [C : BMSZ.LocalAssumptions.FiniteCharacters T]
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
   [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-  [Tw : BMSZ.LocalAssumptions.Twisting Z] [Rm : BMSZ.LocalAssumptions.RootImages R]
+  [Tw : BMSZ.LocalAssumptions.Twisting Z]
 
 
 abbrev support (u : R.weyl) := P.familyAV c lam (Z.irreducible P c lam u)
 
-omit Tw Rm in
+omit Tw in
 theorem right_AV (u v : R.weyl)
     (h : edge (V := Coh (P.system c.χ lam)) (rightAction P c lam) (Z.irreducible P c lam) u v) :
     Z.support P c lam v ⊆ Z.support P c lam u := by
@@ -39,7 +39,7 @@ theorem right_AV (u v : R.weyl)
   rw [support,Z.family_AV P c lam v q hr hd]
   exact (in_basal _ _ _).mp he v hg
 
-include N Tw Rm in
+include N Tw in
 theorem left_AV (u v : R.weyl)
     (h : edge (V := Coh (P.system c.χ lam)) (Z.basis P c lam).action (Z.irreducible P c lam) u v) :
     Z.support P c lam v ⊆ Z.support P c lam u := by
@@ -55,7 +55,7 @@ abbrev below (u v : R.weyl) :=
 def doubleSpan (u : R.weyl) : Submodule ℂ (Coh (P.system c.χ lam)) :=
   basal (V := Coh (P.system c.χ lam)) (Z.irreducible P c lam) {v | Z.below P c lam u v}
 
-include N Tw Rm in
+include N Tw in
 theorem reach_AV (u v : R.weyl) (h : Z.below P c lam u v) :
     Z.support P c lam v ⊆ Z.support P c lam u := by
   induction h with
@@ -65,7 +65,7 @@ theorem reach_AV (u v : R.weyl) (h : Z.below P c lam u v) :
     · exact (Z.left_AV P c lam _ _ e).trans ih
     exact (Z.right_AV P c lam _ _ e).trans ih
 
-include N Tw Rm in
+include N Tw in
 theorem double_AV (u v : R.weyl) (h : v ∈ Z.doubleCell P c lam u) :
     Z.support P c lam u = Z.support P c lam v :=
   Set.Subset.antisymm (Z.reach_AV P c lam v u h.2) (Z.reach_AV P c lam u v h.1)

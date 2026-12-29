@@ -922,6 +922,75 @@ string. In the transposed diagram $\mu$ it is a column.
   $2(\lfloor m/2\rfloor+n)$, as required.
 \end{proof}
 
+\begin{lemma}[The joined frame in the parity decomposition]
+  \label{lem:dual_joined}
+  \lean{BMSZ.Counting.DualGroup.joinIndex, BMSZ.Counting.DualGroup.join_partner, BMSZ.Counting.DualGroup.join_weight, BMSZ.Counting.DualGroup.join_coefficient, BMSZ.Counting.DualGroup.join_gram}
+  \lean{BMSZ.Counting.DualGroup.joinBasis, BMSZ.Counting.DualGroup.join_left, BMSZ.Counting.DualGroup.join_right, BMSZ.Counting.DualGroup.blockSum, BMSZ.Counting.DualGroup.blockBasis, BMSZ.Counting.DualGroup.block_left, BMSZ.Counting.DualGroup.block_right}
+  \lean{BMSZ.Counting.DualGroup.block_form, BMSZ.Counting.DualGroup.block_diagonal, BMSZ.Counting.DualGroup.frame_cosets}
+  \leanok
+  \uses{prop:dual_summands,lem:dual_paired_gram}
+  Take paired frames in the two actual parity summands, with
+  the residual space on the good side. If their Gram matrices
+  are standard and they diagonalize the neutral element with
+  lists $x,y$, their joined frame has the standard Gram matrix
+  and list $(x,y)$. The lists have the parities of (6.16).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reindex the product of the bases by joining the two positive
+  halves and joining their respective partners in the same order.
+  This preserves partners, coefficients and signed weights.
+  Map the product to the original space by addition. Orthogonality
+  gives the mixed entries of the form. The diagonal identities
+  hold on each half by restriction. Apply the parity calculation
+  to the nonzero basis vectors from the first halves.
+\end{proof}
+
+\begin{lemma}[Comparison with the block volumes in (6.13)]
+  \label{lem:dual_joined_volume}
+  \lean{BMSZ.Counting.DualGroup.ordered_values, BMSZ.Counting.DualGroup.flagOrder, BMSZ.Counting.DualGroup.shuffle_left, BMSZ.Counting.DualGroup.shuffle_right}
+  \lean{BMSZ.Counting.DualGroup.joint_wedge, BMSZ.Counting.DualGroup.blockVolume, BMSZ.Counting.DualGroup.blockVolume_eq, BMSZ.Counting.DualGroup.blockVolume_unit, BMSZ.Counting.DualGroup.blockVolume_change, BMSZ.Counting.DualGroup.shuffle_basis, BMSZ.Counting.DualGroup.oriented_block}
+  \leanok
+  \uses{lem:dual_joined,lem:dual_block_volume,lem:dual_oriented_frame}
+  For orthogonal blocks with even bad dimension, concatenating
+  normalized volume bases gives a normalized volume. When both
+  blocks have even dimension, the flag order of the joined
+  frame realizes the prescribed ambient volume if the two
+  relative determinants are one and the block volumes satisfy
+  the exterior product identity in (6.13).
+\end{lemma}
+\begin{proof}
+  \leanok
+  The Gram matrix is block diagonal, so the top pairing has the
+  asserted value. A change of oriented bases preserves every
+  alternating evaluation by the product formula for the relative
+  determinants. In dimension $2m+2n$ the order of the joined
+  frame moves the second half of the bad basis past all $2n$
+  good vectors. Its sign is one. Evaluate in this order using
+  the equality of the index maps on each block and then apply
+  the exterior product identity.
+\end{proof}
+
+\begin{lemma}[Realizing the two very even half-neutral classes]
+  \label{lem:dual_very_even_partner}
+  \lean{BMSZ.Counting.DualGroup.Triple.change, BMSZ.Counting.DualGroup.rows_change, BMSZ.Counting.DualGroup.exchange_diagonal, BMSZ.Counting.DualGroup.very_even_partner}
+  \leanok
+  \uses{lem:dual_even_sign,lem:dual_oriented_frame}
+  In an even orthogonal model of positive rank with a fixed
+  unit volume, a triple with only even rows has a partner with
+  the same rows and a distinct half-neutral conjugacy class.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a neutral frame of the prescribed orientation.
+  Interchanging the two vectors of any one hyperbolic pair is
+  an isometry by the Gram formula. Transport all three operators
+  by this isometry. Similarity preserves the ranks of powers
+  of the raising operator. In the original frame the new
+  neutral list differs by precisely one sign, which separates
+  the two classes by Lemma~\ref{lem:dual_even_sign}.
+\end{proof}
+
 \section{The two Weyl groups of a coset}
 
 \begin{lemma}[Counting (6.10)]

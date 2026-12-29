@@ -49,10 +49,10 @@ theorem match_reach (hr : R.RegularWeight (lam+q.val))
     (Z.integral_member P c lam v) h₂
 
 variable [D₀ : BMSZ.LocalAssumptions.Duflo Z]
-  [Tw : BMSZ.LocalAssumptions.Twisting Z] [Rm : BMSZ.LocalAssumptions.RootImages R]
+  [Tw : BMSZ.LocalAssumptions.Twisting Z]
 
 omit B₀ in
-include W N Top BG D₀ Tw Rm in
+include W N Top BG D₀ Tw in
 theorem match_regular (hr : R.RegularWeight (lam+q.val))
     (hd : R.DominantWeight (lam+q.val))
     (hp : R.RegularWeight (lam+p.val)) (hdp : R.DominantWeight (lam+p.val))
@@ -68,7 +68,7 @@ theorem match_regular (hr : R.RegularWeight (lam+q.val))
       (Z.live_regular lam q hr hd u.val)⟩
   exact hv.symm.trans (Z.cell_ann P c lam p hp hdp _ _ e).symm
 
-include W N Top BG D₀ Tw Rm in
+include W N Top BG D₀ Tw in
 /-- The regular part of 4.6 with one label for the whole coset. -/
 theorem regular_match (hr : R.RegularWeight (lam+q.val))
     (hd : R.DominantWeight (lam+q.val)) (i : labels X c lam q) :

@@ -2242,3 +2242,481 @@ of the calculations below uses a regular section of an orbit map.
   Theorem~\ref{thm:good_fibre_lift} identifies this map for
   good pairs.
 \end{proof}
+
+\begin{lemma}[The admissible line over the origin]
+  \label{lem:hom_initial_line}
+  \lean{BMSZ.Homogeneous.initial_character, BMSZ.Homogeneous.initial_square, BMSZ.Homogeneous.initial_admissible}
+  \lean{BMSZ.Homogeneous.initialDatum, BMSZ.Homogeneous.initialLine_marks, BMSZ.Homogeneous.initial_orbit}
+  \lean{BMSZ.Homogeneous.initialReading, BMSZ.Homogeneous.initialLine}
+  \leanok
+  \uses{lem:reflection_tiny,lem:hom_fixed_cover,thm:hom_916}
+  Suppose the grading signature is valid and the defining
+  dimension is at most one. Take the trivial polynomial
+  character of the matrix stabilizer. On the fixed cover
+  the corresponding line acts by $\eta$ and is admissible.
+  Its marking has all signs positive.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Dividing by the fixed vacuum leaves $\eta$. In type $M$
+  the two grades have equal dimension, hence both are zero
+  and $\eta^2=1$. In every other case $\eta=1$. By
+  Lemma~\ref{lem:reflection_tiny} the trace on the centralizer
+  is zero, as is the derivative of the square. For the
+  marking use the empty product of primitive determinants.
+  The positive multiplicities have the required absolute
+  values and each retained sign is $+1$. Realization of
+  signed diagrams gives an orbit representative with this
+  reading.
+\end{proof}
+
+\begin{proposition}[Initial value of (4.22), JAMS p.~29]
+  \label{prop:hom_initial}
+  \lean{BMSZ.Homogeneous.initialRows_spec, BMSZ.Homogeneous.initialRows_mark, BMSZ.Homogeneous.initialRows}
+  \lean{BMSZ.Homogeneous.initialShape, BMSZ.Homogeneous.initial_zero, BMSZ.Homogeneous.initial_stabilizer}
+  \lean{BMSZ.Homogeneous.initial_orthogonal, BMSZ.Homogeneous.startingDatum_action, BMSZ.Homogeneous.startingDatum_genuine}
+  \lean{BMSZ.Homogeneous.startingDatum_trivial, BMSZ.Homogeneous.startingDatum, BMSZ.Homogeneous.initial_rep}
+  \lean{BMSZ.Homogeneous.initial_value, BMSZ.Homogeneous.initial_nonneg, BMSZ.Homogeneous.initial_marks}
+  \lean{BMSZ.Homogeneous.initialPoint, BMSZ.Homogeneous.initial}
+  \leanok
+  \uses{lem:hom_initial_line,prop:hom_det_data}
+  On the singleton orbit the initial class has coefficient
+  one. In type $B^-$ its character is the determinant. In
+  type $M$ it is the genuine character of $\{1,-1\}$.
+  All other initial characters are trivial. The marks are
+  respectively $(0,-1)$ in type $B^-$, $(1,0)$ in type
+  $B^+$, and the empty diagram in every other type.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Every nilpotent in dimension at most one is zero since
+  every endomorphism is scalar. Thus the fibre carries the
+  entire covered group. The parity of the signature forces
+  dimension one in type $B$ and zero elsewhere. For the
+  negative one-dimensional space twist the preceding line
+  by the product of the determinants of the two grades.
+  By Proposition~\ref{prop:hom_det_data} this reverses the
+  sole occupied sign. In the metaplectic case $\eta$ takes
+  the value $-1$ on the nonidentity sheet. In all remaining
+  cases the untwisted line has trivial action and positive
+  signs.
+\end{proof}
+
+\begin{lemma}[The orbit of an extended painting]
+  \label{lem:hom_paint_fibre}
+  \lean{BMSZ.Homogeneous.ordinary_shape, BMSZ.Homogeneous.ordinary_input, BMSZ.Homogeneous.paint_input}
+  \lean{BMSZ.Homogeneous.paint_partition, BMSZ.Homogeneous.paint_fibre, BMSZ.Homogeneous.paint_ne}
+  \lean{BMSZ.Homogeneous.paint_multiplicity, BMSZ.Homogeneous.paintShape, BMSZ.Homogeneous.paint_rows}
+  \lean{BMSZ.Homogeneous.paint_dimension, BMSZ.Homogeneous.paint_valid, BMSZ.Homogeneous.paint_empty_shape}
+  \lean{BMSZ.Homogeneous.paint_empty_size, BMSZ.Homogeneous.ordinary_origin, BMSZ.Homogeneous.star_origin}
+  \lean{BMSZ.Homogeneous.paint_origin}
+  \leanok
+  \uses{thm:fixed_form,cor:qreal,prop:hom_initial}
+  Let $\tau$ range over the extended paintings of any
+  good-parity dual partition, in any of the six types.
+  Write $m(\tau)$ for its computed marked cycle. Then
+  $m(\tau)$ is nonzero and multiplicity free in the fibre
+  of the BV columns and the prescribed signature. This
+  signature is valid and its total is the sum of the
+  columns. At the empty partition the computed value agrees
+  with Proposition~\ref{prop:hom_initial}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use Theorem~\ref{thm:fixed_form} in the ordinary types
+  and Corollary~\ref{cor:qreal} in the quaternionic types.
+  The two labels of type $B$ give the same columns. Take
+  any term of the nonempty support and forget its marks.
+  The row conditions give the signature restrictions.
+  Summing its two entries gives the column sum, whose
+  parity follows from twice the area of the two painted
+  diagrams plus the extra box in type $B$. For empty
+  input the ordinary program has depth zero. The
+  quaternionic diagram has zero total size, so all its
+  row multiplicities vanish.
+\end{proof}
+
+\begin{lemma}[Descent for raw painting parameters]
+  \label{lem:hom_paint_descent}
+  \lean{BMSZ.Homogeneous.root_dual, BMSZ.Homogeneous.paint_tail_size, BMSZ.Homogeneous.paint_descent}
+  \lean{BMSZ.Homogeneous.unbalanced_first, BMSZ.Homogeneous.paint_good}
+  \leanok
+  \uses{lem:hom_paint_fibre,thm:ten_ordinary,thm:ten_star}
+  For nonempty input, the BV columns and the dimension of
+  the tail form a good pair in the sense of Definition 10.1.
+  Their moment descent gives exactly the BV columns of the
+  tail.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Removing the first dual row and taking the dual type
+  computes the tail dimension. The column rule now gives
+  the moment descent. In the ordinary types use the
+  good-descent inequalities for the BV columns. In type
+  $C^*$ existence of a painting implies quasi-distinction,
+  excluding equal positive first and second rows. Hence
+  the excess is zero, just as it is in type $D^*$.
+\end{proof}
+
+\begin{proposition}[The marked recursion over the whole parameter set]
+  \label{prop:hom_paint_step}
+  \lean{BMSZ.Homogeneous.zero_shape_input, BMSZ.Homogeneous.zero_C_lift, BMSZ.Homogeneous.empty_ordinary_step}
+  \lean{BMSZ.Homogeneous.before_type, BMSZ.Homogeneous.after_type, BMSZ.Homogeneous.paintMap_apply}
+  \lean{BMSZ.Homogeneous.beforeLift, BMSZ.Homogeneous.afterLift, BMSZ.Homogeneous.paintMap}
+  \lean{BMSZ.Homogeneous.symp_signature, BMSZ.Homogeneous.orth_signature, BMSZ.Homogeneous.paint_step}
+  \leanok
+  \uses{lem:hom_paint_descent,thm:linear_branches,thm:star_mark_program}
+  For every nonempty input and tail $\tau'$,
+  \[
+      m(\tau)=D_{\rm out}\,\widehat\vartheta
+                   \bigl(D_{\rm in}m(\tau')\bigr).
+  \]
+  The input twist is the determinant in types $C,M$
+  when the selection bit is one. The output twist is the
+  negative-grade determinant in types $B,D$ when the
+  painting bit is one. All other twists are the identity.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For positive ordinary painting depth apply the linear
+  cycle step with precisely these two flags. If the depth
+  is zero while the dual input is nonempty, the dimension
+  formula forces type $C$ and the singleton partition $[1]$.
+  Its tail has type $D$. Both signatures are zero. Either
+  input twist fixes the empty marking and the lift inserts
+  just one zero row, leaving the row function unchanged.
+  In the two quaternionic cases reduction of the actual
+  tail gives the row tail of the reduced diagram. The
+  positive marking and the signature-preserving lift
+  recover the original diagram in one step.
+\end{proof}
+
+\begin{lemma}[The choice of spaces along a tail]
+  \label{lem:hom_tail_space}
+  \lean{BMSZ.Homogeneous.moveFixed_marks, BMSZ.Homogeneous.moveFixed_nonneg, BMSZ.Homogeneous.painting_valid}
+  \lean{BMSZ.Homogeneous.painting_size, BMSZ.Homogeneous.moveFixed, BMSZ.Homogeneous.Expansion}
+  \lean{BMSZ.Homogeneous.Factors, BMSZ.Homogeneous.orthogonal_flags, BMSZ.Homogeneous.optionalDet_nonneg}
+  \lean{BMSZ.Homogeneous.optionalDet_marks, BMSZ.Homogeneous.optionalDet_input, BMSZ.Homogeneous.optionalDet_output}
+  \lean{BMSZ.Homogeneous.optionalDet, BMSZ.Homogeneous.paint_space, BMSZ.Homogeneous.dual_spaces}
+  \lean{BMSZ.Homogeneous.tail_realizes, BMSZ.Homogeneous.paint_dual_spaces, BMSZ.Homogeneous.tail_valid}
+  \lean{BMSZ.Homogeneous.tail_good, BMSZ.Homogeneous.tail_descent, BMSZ.Homogeneous.MatchesPaint}
+  \leanok
+  \uses{lem:hom_paint_fibre,lem:hom_paint_descent,prop:hom_det_data}
+  Every extended painting has a classical space realizing
+  its type and grading signature. Take any such space for
+  the painting and any such space for its tail. They form
+  a Howe dual pair, and the orbit of the tail is the
+  moment descent for these spaces. Transport along the type
+  and column identifications preserves marks and positivity.
+  The two twists of (4.22) act on the fixed groups and
+  induce precisely the two marked twists.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Construct the standard space for the signature, using
+  equality of the two entries in the balanced cases and
+  evenness of both in type $C^*$. The two defining signs
+  change to their negatives under duality. The dimension
+  of the chosen source equals the sum of its signature
+  entries, so Lemma~\ref{lem:hom_paint_descent} applies.
+  Transport reduces to the identity by substitution. Each
+  nontrivial twist is on a space with both defining signs
+  positive. Apply Proposition~\ref{prop:hom_det_data} with
+  exponents $(1,1)$ or $(0,1)$.
+\end{proof}
+
+\begin{proposition}[The single geometric step of (4.22)]
+  \label{prop:hom_single_step}
+  \lean{BMSZ.Homogeneous.start_size, BMSZ.Homogeneous.paintStart_nonneg, BMSZ.Homogeneous.paintStart_marks}
+  \lean{BMSZ.Homogeneous.paintStart_single, BMSZ.Homogeneous.paintStart, BMSZ.Homogeneous.paintLift_nonneg}
+  \lean{BMSZ.Homogeneous.paintLift_marks, BMSZ.Homogeneous.paintLift_step, BMSZ.Homogeneous.paintLift_independent}
+  \lean{BMSZ.Homogeneous.paintLift}
+  \leanok
+  \uses{lem:hom_tail_space,prop:hom_initial,thm:hom_fixed_lift,prop:hom_paint_step}
+  At empty input the starting class is a single admissible
+  datum. At nonempty input use the twists and the geometric
+  lift on the chosen spaces. On every virtual sum the
+  marking of this composite is the composite of the marked
+  maps. The output depends only on the input marks and
+  the fixed target. Nonnegative coefficients stay nonnegative.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The initial case follows by identifying the empty-input
+  columns with those of Proposition~\ref{prop:hom_initial}.
+  For the step, transport to the source of the fixed lift,
+  apply the input twist, lift and apply the output twist.
+  Insert Theorem~\ref{thm:hom_fixed_lift} between the two
+  twist identities of Lemma~\ref{lem:hom_tail_space}.
+  Each constituent map preserves nonnegative coefficients.
+  The fixed target marking is injective, so any two
+  sources giving the same marks give the same output.
+\end{proof}
+
+\begin{theorem}[Well-definedness of the geometric recursion]
+  \label{thm:hom_recursive}
+  \lean{BMSZ.Homogeneous.recursive_exists, BMSZ.Homogeneous.recursive_marks, BMSZ.Homogeneous.recursive_nonneg}
+  \lean{BMSZ.Homogeneous.recursive_unique, BMSZ.Homogeneous.recursive_iff, BMSZ.Homogeneous.Recursive}
+  \lean{BMSZ.Homogeneous.geometricTerms_spec, BMSZ.Homogeneous.geometricTerms_marks, BMSZ.Homogeneous.geometricTerms_nonneg}
+  \lean{BMSZ.Homogeneous.geometricTerms_start, BMSZ.Homogeneous.geometricTerms_step, BMSZ.Homogeneous.geometricCycle_start}
+  \lean{BMSZ.Homogeneous.geometricCycle_step, BMSZ.Homogeneous.geometricCycle_test, BMSZ.Homogeneous.geometricTerms}
+  \lean{BMSZ.Homogeneous.geometricCycle}
+  \leanok
+  \uses{prop:hom_single_step,prop:hom_paint_step}
+  For any fixed classical space of the given signature,
+  (4.22) produces a unique integral expansion in admissible
+  orbit data. Its marking is $m(\tau)$. This also
+  characterizes the expansion. Summation in the complexified
+  Grothendieck group gives $\mathrm{AC}(\tau)$, independently
+  of all intermediate spaces.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Define the possible expansions inductively by the initial
+  line and the geometric step, allowing every matching
+  intermediate space. Existence follows by induction on
+  the length of the dual partition. In the induction step,
+  first choose a space for the tail. Apply the induction
+  hypothesis there and the single geometric step on the
+  chosen pair. A second induction on this construction
+  proves the marking formula by
+  Proposition~\ref{prop:hom_paint_step} and gives coefficient
+  nonnegativity at the same time. Injectivity of the
+  marking proves uniqueness. Since geometric summation
+  is also injective, the same comparison tests equality
+  in the complexified group.
+\end{proof}
+
+\begin{corollary}[Corollary 8.24]
+  \label{cor:hom_824}
+  \lean{BMSZ.Homogeneous.fixedValue_sum, BMSZ.Homogeneous.fixedValue_mem, BMSZ.Homogeneous.corollary_8_24}
+  \lean{BMSZ.Homogeneous.geometricCycle_actual, BMSZ.Homogeneous.geometricTerms_ne, BMSZ.Homogeneous.geometricCycle_ne}
+  \leanok
+  \uses{thm:hom_recursive,lem:hom_paint_fibre}
+  For every extended painting $\tau$ of the prescribed
+  signature the class $\mathrm{AC}(\tau)$ is a nonnegative
+  integral linear combination of admissible orbit data
+  in the geometric group. It is effective and nonzero.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Expand the class over the finite support of the
+  coefficients. By Theorem~\ref{thm:hom_recursive} each
+  coefficient is a natural number, so the sum belongs
+  to the additive monoid generated by the actual
+  admissible bundles. Its marking is nonzero by
+  Lemma~\ref{lem:hom_paint_fibre}. Both the expansion
+  and its geometric class are therefore nonzero.
+\end{proof}
+
+\begin{lemma}[From marked coefficients to matrix orbits]
+  \label{lem:hom_geometric_support}
+  \lean{BMSZ.Homogeneous.fixedLabel_injective, BMSZ.Homogeneous.fixedLabel_forget, BMSZ.Homogeneous.fixedMarks_single}
+  \lean{BMSZ.Homogeneous.fixedMarks_coeff, BMSZ.Homogeneous.fixedMarks_support, BMSZ.Homogeneous.fixedMarks_one}
+  \lean{BMSZ.Homogeneous.fixedOrbit_injective, BMSZ.Homogeneous.fixedLabel, BMSZ.Homogeneous.fixedOrbit}
+  \lean{BMSZ.Homogeneous.fixedBase_nonempty, BMSZ.Homogeneous.fixedBase_mem, BMSZ.Homogeneous.fixedBase_rank}
+  \lean{BMSZ.Homogeneous.fixedOrbit_eq, BMSZ.Homogeneous.fixedBase_disjoint, BMSZ.Homogeneous.fixedBase}
+  \leanok
+  \uses{thm:hom_geometric_markings,thm:hom_fixed_lift}
+  A virtual sum whose marks are multiplicity free has
+  coefficient one at each element of its support. The
+  underlying complex compact orbits of these bundle
+  classes are pairwise disjoint nonempty subsets of
+  the prescribed nilpotent slice. Each class has rank
+  one on its own orbit and zero on the others.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By injectivity of the label map a label has exactly the
+  coefficient of its preimage. Forgetting the label gives
+  the signed diagram of the base orbit. Thus multiplicity
+  freeness separates those orbits as well. Conjugation
+  preserves the slice and the column ranks. A point
+  common to two orbits would have two indices, contrary
+  to uniqueness of its signed diagram. The rank assertion
+  follows by evaluating the corresponding orbit line.
+\end{proof}
+
+\begin{proposition}[Proposition 4.10]
+  \label{prop:hom_410}
+  \lean{BMSZ.Homogeneous.geometricTerms_free, BMSZ.Homogeneous.geometricTerms_one, BMSZ.Homogeneous.geometricTerms_distinct}
+  \lean{BMSZ.Homogeneous.geometricCycle_sum, BMSZ.Homogeneous.geometricTerms_disjoint, BMSZ.Homogeneous.proposition_4_10}
+  \leanok
+  \uses{lem:hom_paint_fibre,thm:hom_recursive,cor:hom_824,lem:hom_geometric_support}
+  For every extended painting $\tau$ of the specified
+  classical signature, $\mathrm{AC}(\tau)$ is a nonzero
+  sum of admissible orbit data on pairwise distinct
+  $K_{\mathbb C}$-orbits in the intersection of the
+  BV orbit with $\mathfrak p$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Take the support of the unique geometric expansion.
+  Its marking $m(\tau)$ is nonzero and multiplicity free
+  by Lemma~\ref{lem:hom_paint_fibre}. Apply
+  Lemma~\ref{lem:hom_geometric_support} and sum the
+  resulting classes with unit coefficients. Nonvanishing
+  in the geometric group follows from Corollary~\ref{cor:hom_824}.
+\end{proof}
+
+\begin{corollary}[The weak cycle in the induction of Section 10]
+  \label{cor:hom_weak_cycle}
+  \lean{BMSZ.Homogeneous.fixedClass_read, BMSZ.Homogeneous.fixedValue_read, BMSZ.Homogeneous.fixedClass}
+  \lean{BMSZ.Homogeneous.geometricIntegral_read, BMSZ.Homogeneous.geometricCycle_read, BMSZ.Homogeneous.geometricCycle_weak}
+  \lean{BMSZ.Homogeneous.geometricIntegral_rank, BMSZ.Homogeneous.geometricIntegral_le_one, BMSZ.Homogeneous.geometricIntegral}
+  \leanok
+  \uses{prop:hom_410,prop:hom_geometric_reading}
+  The stabilizer reading of the integral geometric class
+  and that of its complexification are both $m(\tau)$.
+  At any signed diagram the integral rank is the
+  coefficient of that diagram after forgetting the marks.
+  It is at most one.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The pairs of stabilizer classes and readings form a
+  monoid. Each admissible line paired with its marking
+  belongs to it. Sum these pairs with their nonnegative
+  coefficients, then extend scalars. Apply the rank
+  identity of Proposition~\ref{prop:hom_geometric_reading}.
+  The bound follows from distinctness of the underlying
+  signed diagrams.
+\end{proof}
+
+\begin{lemma}[The final determinant on the prescribed form]
+  \label{lem:hom_outer_det}
+  \lean{BMSZ.Homogeneous.matchesAt, BMSZ.Homogeneous.shapeAt, BMSZ.Homogeneous.termsAt_marks}
+  \lean{BMSZ.Homogeneous.termsAt_nonneg, BMSZ.Homogeneous.termsAt_self, BMSZ.Homogeneous.beforeLift_eq}
+  \lean{BMSZ.Homogeneous.afterLift_eq, BMSZ.Homogeneous.AtForm, BMSZ.Homogeneous.termsAt}
+  \lean{BMSZ.Homogeneous.outer_orthogonal, BMSZ.Homogeneous.outerDet_marks, BMSZ.Homogeneous.outerDet_nonneg}
+  \lean{BMSZ.Homogeneous.outerDet_zero, BMSZ.Homogeneous.outerDet_one, BMSZ.Homogeneous.outerDet_involution}
+  \lean{BMSZ.Homogeneous.outerDet, BMSZ.Homogeneous.twistedTerms_marks, BMSZ.Homogeneous.twistedTerms_nonneg}
+  \lean{BMSZ.Homogeneous.cycleAt_eq_iff, BMSZ.Homogeneous.zero_permitted, BMSZ.Homogeneous.plainCycle_eq_iff}
+  \lean{BMSZ.Homogeneous.plainCycle_self, BMSZ.Homogeneous.twistedTerms, BMSZ.Homogeneous.cycleAt}
+  \lean{BMSZ.Homogeneous.plainCycle}
+  \leanok
+  \uses{thm:hom_recursive,prop:hom_det_data}
+  On a space of signature $s$, take the geometric
+  expansion of an extended painting and tensor its terms
+  by $\det^e$. Here $e$ runs through $0,1$ in type B
+  and in positive rank D, and through $0$ elsewhere.
+  This operation preserves nonnegative coefficients
+  and squares to the identity. Equality of the resulting
+  classes is equivalent to equality of the twisted
+  marked cycles, even for two different paintings.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transport the expansion along the equalities of
+  type and dual shape. At $e=0$ the actual class is
+  unchanged. At $e=1$ the permitted range guarantees
+  orthogonal type. Apply Proposition~\ref{prop:hom_det_data}
+  to see the two sign changes in the marking. Tensoring
+  permutes the line classes and its square fixes them.
+  Geometric summation and taking marks are both injective.
+\end{proof}
+
+\begin{proposition}[Geometric interpretation of the labels of (3.8)]
+  \label{prop:hom_label_reading}
+  \lean{BMSZ.Homogeneous.label_source, BMSZ.Homogeneous.label_mark, BMSZ.Homogeneous.label_prediction}
+  \lean{BMSZ.Homogeneous.twist_permitted, BMSZ.Homogeneous.labelExpansion_marks, BMSZ.Homogeneous.labelExpansion_nonneg}
+  \lean{BMSZ.Homogeneous.labelClass_eq, BMSZ.Homogeneous.labelClass_eq_iff, BMSZ.Homogeneous.labelClass_read}
+  \lean{BMSZ.Homogeneous.labelExpansion, BMSZ.Homogeneous.labelClass, BMSZ.Homogeneous.labelExpansion_prediction}
+  \lean{BMSZ.Homogeneous.labelClass_entry, BMSZ.Homogeneous.labelClass_cycle, BMSZ.Homogeneous.labelClass_cycle_eq_iff}
+  \leanok
+  \uses{lem:hom_outer_det,cor:hom_weak_cycle}
+  At each signature the marked expansion of the geometric
+  class attached to a label is the label cycle of the
+  counting program. This is also the prediction in
+  Theorem~3.16(a). Given a tower with the good-parity
+  packet construction, this class reads as the associated
+  cycle of the indicated lift. Two of these readings agree
+  exactly when the geometric classes agree.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In the four ordinary families use the inverse painting
+  parametrization and the outer determinant just computed.
+  In both quaternionic families the final bit is zero
+  and the signed diagram has its canonical marking.
+  These are precisely the two branches of the analytic
+  prediction. Apply the stabilizer reading to the
+  nonnegative expansion. For the last assertion substitute
+  the cycle equality for each entry of the supplied tower
+  and use Lemma~\ref{lem:hom_outer_det}.
+\end{proof}
+
+\begin{lemma}[Recognizing a single geometric datum]
+  \label{lem:hom_singleton}
+  \lean{BMSZ.Homogeneous.fixedMarks_single_mem, BMSZ.Homogeneous.fixedMarks_single_iff, BMSZ.Homogeneous.fixedValue_single_iff}
+  \leanok
+  \uses{lem:hom_geometric_support,thm:hom_geometric_markings}
+  An integral expansion represents one admissible orbit
+  datum if and only if its marking is a single generator
+  of the marked fibre of this shape and signature.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A single class has a mark in that fibre by the support
+  theorem. Conversely a single marked generator is nonzero.
+  Pick a term of the expansion. Its mark occurs in the
+  support of the generator, so it is exactly the prescribed
+  mark. Injectivity of marking then identifies the whole
+  expansion with that term taken once. Injectivity of
+  geometric summation gives the claim.
+\end{proof}
+
+\begin{proposition}[Proposition 4.11]
+  \label{prop:hom_411}
+  \lean{BMSZ.Homogeneous.quasi_marks, BMSZ.Homogeneous.quasi_label_mem, BMSZ.Homogeneous.quasi_label_injective}
+  \lean{BMSZ.Homogeneous.quasi_label_onto, BMSZ.Homogeneous.proposition_4_11, BMSZ.Homogeneous.quasiBijection_apply}
+  \lean{BMSZ.Homogeneous.quasiBijection}
+  \leanok
+  \uses{lem:hom_singleton,prop:hom_label_reading,thm:fixed_form,thm:qfull}
+  For a quasi-distinguished dual orbit the label map on
+  the fixed real form is a bijection onto the admissible
+  orbit data of (4.8).
+\end{proposition}
+\begin{proof}
+  \leanok
+  The marked map is injective with image precisely the
+  marked fibre. For ordinary groups this is the
+  quasi-distinguished parametrization. For the quaternionic
+  groups apply the equivalence with signed diagrams and
+  attach their unique markings. Each label therefore gives
+  a single datum by Lemma~\ref{lem:hom_singleton}. The
+  mark of every geometric datum belongs to the fibre,
+  so it comes from a label. Equality of marks detects
+  equality of the expansions and hence of their geometric
+  classes. This proof also covers empty fibres.
+\end{proof}
+
+\begin{corollary}[The extra bit and the cardinality of (4.8)]
+  \label{cor:hom_411_labels}
+  \lean{BMSZ.Homogeneous.doubleLabels_bit, BMSZ.Homogeneous.singleLabels_trivial, BMSZ.Homogeneous.quasi_count}
+  \lean{BMSZ.Homogeneous.doubleLabels, BMSZ.Homogeneous.singleLabels, BMSZ.Homogeneous.quasiDouble}
+  \lean{BMSZ.Homogeneous.quasiSingle, BMSZ.Homogeneous.extPaint_spec, BMSZ.Homogeneous.source_eq_extPaint}
+  \lean{BMSZ.Homogeneous.labelClass_ext, BMSZ.Homogeneous.extCycle_zero, BMSZ.Homogeneous.extPaint}
+  \lean{BMSZ.Homogeneous.extCycle, BMSZ.Homogeneous.double_permitted, BMSZ.Homogeneous.quasiDouble_apply}
+  \lean{BMSZ.Homogeneous.quasiSingle_apply}
+  \leanok
+  \uses{prop:hom_411,lem:hom_outer_det}
+  Under the same hypotheses the domain in B and in
+  positive rank D is the product of the extended paintings
+  with $\mathbb Z/2\mathbb Z$. The map sends $(\tau,e)$
+  to $\mathrm{AC}(\tau)\otimes\det^e$. In all other cases,
+  including D of rank zero, the domain consists of the
+  extended paintings and the map is $\mathrm{AC}$.
+  The cardinality is the good-parity count at this
+  signature times the number of allowed twists.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The projection to the underlying painting is independent
+  of the outer bit. In the ordinary parametrization only
+  the first component enters this projection. In the
+  quaternionic cases the bit is forced to zero. Identify
+  its parameter set with a two-element set or a singleton
+  and evaluate the geometric bijection on each of these
+  domains. Taking cardinalities gives the formula.
+\end{proof}

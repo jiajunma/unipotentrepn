@@ -1090,14 +1090,13 @@
 
 \begin{definition}[Verma multiplicities and translation]
   \label{def:av_composition}
-  \lean{BMSZ.LocalAssumptions.VermaNumbers, BMSZ.LocalAssumptions.WallNumbers, BMSZ.LocalAssumptions.RootImages, BMSZ.Counting.Continuation.AV.Flag.Roots.PositiveRepresentative, BMSZ.Counting.Continuation.AV.Flag.Roots.Representatives, BMSZ.Counting.Continuation.AV.Flag.Roots.descents, BMSZ.Counting.Continuation.AV.Standards.mult, BMSZ.Counting.Continuation.AV.Standards.Linkage, BMSZ.Counting.Continuation.AV.Standards.RegularTranslation, BMSZ.Counting.Continuation.AV.Standards.BlockComparison, BMSZ.Counting.Continuation.AV.Standards.WallColumn, BMSZ.Counting.Continuation.AV.Standards.WallLift, BMSZ.Counting.Continuation.AV.Flag.Roots.RootImages, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_shift, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.representative_eq, BMSZ.LocalAssumptions.VermaNumbers.linkage, BMSZ.LocalAssumptions.VermaNumbers.translation, BMSZ.LocalAssumptions.VermaNumbers.comparison, BMSZ.LocalAssumptions.WallNumbers.lifting, BMSZ.LocalAssumptions.WallNumbers.column, BMSZ.LocalAssumptions.RootImages.images}
+  \lean{BMSZ.LocalAssumptions.VermaNumbers, BMSZ.LocalAssumptions.WallNumbers, BMSZ.Counting.Continuation.AV.Flag.Roots.PositiveRepresentative, BMSZ.Counting.Continuation.AV.Flag.Roots.Representatives, BMSZ.Counting.Continuation.AV.Flag.Roots.descents, BMSZ.Counting.Continuation.AV.Standards.mult, BMSZ.Counting.Continuation.AV.Standards.Linkage, BMSZ.Counting.Continuation.AV.Standards.RegularTranslation, BMSZ.Counting.Continuation.AV.Standards.BlockComparison, BMSZ.Counting.Continuation.AV.Standards.WallColumn, BMSZ.Counting.Continuation.AV.Standards.WallLift, BMSZ.Counting.Continuation.AV.Flag.Roots.RootImages, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_shift, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.representative_eq, BMSZ.LocalAssumptions.VermaNumbers.linkage, BMSZ.LocalAssumptions.VermaNumbers.translation, BMSZ.LocalAssumptions.VermaNumbers.comparison, BMSZ.LocalAssumptions.WallNumbers.lifting, BMSZ.LocalAssumptions.WallNumbers.column}
   \leanok
   \uses{def:av_character_inputs,thm:av_verma_families}
   Write $d_\nu(u,v)=[M(u\nu):L(v\nu)]$.
   The integral roots of (3.7), their group and the
   representatives of (3.8) are unchanged by the lattice.
-  The external statements concern Weyl invariance of the root system,
-  linkage modulo the root
+  The external statements concern linkage modulo the root
   lattice, invariance of $d$ under regular dominant
   translation, comparison of blocks under a positive
   representative, and the unique surviving lift of a
@@ -1105,15 +1104,39 @@
   claimed identities of the inverse matrix.
 \end{definition}
 
+\begin{lemma}[Images of roots under the Weyl group]
+  \label{lem:av_root_images}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.reflect_hasRoot, BMSZ.Counting.Continuation.AV.Flag.Roots.weyl_hasRoot, BMSZ.Counting.Continuation.AV.Flag.Roots.root_images}
+  \leanok
+  \uses{lem:av_root_integer,lem:av_borel_sign}
+  Every element of the group generated on the full Cartan dual by the
+  given coroot reflections preserves the set of adjoint weights.
+  In particular each positive root goes to a positive root or the
+  negative of a positive root. This proves \#43, including the case
+  of a central torus.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a reflection in $\alpha$ and weight $\beta$, first suppose
+  $m=\beta(\check\alpha)\ge 0$. From a nonzero vector of that weight
+  raise $r$ times to the end of the string. The primitive vector
+  has weight $m+2r$ for the triple. Lowering it $m+r$ times gives
+  a nonzero vector of full Cartan weight $\beta-m\alpha$.
+  For negative $m$ exchange the two root vectors and negate the
+  coroot. Use induction on the generated subgroup, treating a word
+  and its inverse together. A nonzero root remains nonzero, so the
+  Borel sign lemma applies.
+\end{proof}
+
 \begin{lemma}[Right cosets of the integral group]
   \label{lem:av_integral}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.root, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.rootStable, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.root_stabilizer, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.transfer, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.representatives}
   \leanok
-  \uses{def:av_composition,def:av_character_inputs}
+  \uses{def:av_composition,def:av_character_inputs,lem:av_root_images}
   The root lattice is admissible. Its coset stabilizer
   is the integral Weyl group under the stabilizer input of
   \#28. Every right coset has a representative in (3.8)
-  under \#28 and \#43.
+  under the finiteness and dominant direction hypotheses of \#28.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -1390,13 +1413,209 @@
   evaluation at $\alpha$ fixes the coefficient.
 \end{proof}
 
+\begin{lemma}[Generation by the walls of the base chamber]
+  \label{lem:av_wall_word}
+  \lean{BMSZ.Counting.Continuation.AV.WallSystem, BMSZ.Counting.Continuation.AV.WallSystem.Simple, BMSZ.Counting.Continuation.AV.WallSystem.word, BMSZ.Counting.Continuation.AV.WallSystem.crossed}
+  \lean{BMSZ.Counting.Continuation.AV.WallSystem.mem_crossed, BMSZ.Counting.Continuation.AV.WallSystem.word_cons, BMSZ.Counting.Continuation.AV.WallSystem.pull_twice, BMSZ.Counting.Continuation.AV.WallSystem.extreme_test}
+  \lean{BMSZ.Counting.Continuation.AV.WallSystem.exists_word, BMSZ.Counting.Continuation.AV.WallSystem.act_sq, BMSZ.Counting.Continuation.AV.WallSystem.regular_word, BMSZ.Counting.Continuation.AV.WallSystem.crossing_relation, BMSZ.Counting.Continuation.AV.WallSystem.simple_negative}
+  \lean{BMSZ.Counting.Continuation.AV.WallSystem.pull_self, BMSZ.Counting.Continuation.AV.WallSystem.descend_card, BMSZ.Counting.Continuation.AV.WallSystem.descent, BMSZ.Counting.Continuation.AV.WallSystem.generated_step}
+  \lean{BMSZ.Counting.Continuation.AV.WallSystem.group, BMSZ.Counting.Continuation.AV.WallSystem.act_mem, BMSZ.Counting.Continuation.AV.WallSystem.crossed_mem, BMSZ.Counting.Continuation.AV.WallSystem.generated, BMSZ.Counting.Continuation.AV.WallSystem.simple_word, BMSZ.Counting.Continuation.AV.WallSystem.fixed_by_zero}
+  \leanok
+  Consider distinct real functions $a$ on $X$, normalized by $a(o)=1$.
+  An involution $s_a$ negates $a$, and $b-b\circ s_a$ is proportional
+  to $a$. Each $b\circ s_a$ is a nonzero multiple of a test $c$
+  with $s_c=s_as_bs_a$. Suppose that at every point only finitely
+  many tests are negative. Call $a$ simple if $b(s_a o)>0$ for every
+  $b\ne a$. The simple reflections generate the group of all the
+  reflections. No finiteness of the whole system is required.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Given a point $x$ with negative tests, consider the finite set
+  attaining the smallest value at $x$. Pick an extreme member $a$.
+  To do this, restrict to the maximizers of an evaluation distinguishing
+  two members and repeat on the smaller set. A nontrivial convex
+  combination attaining the maximum would have both endpoints
+  in this smaller set. If $b(s_a o)=-t<0$, then
+  $b+t c=(1+t)a$. Evaluation at $x$ forces both endpoints to
+  minimize, so extremality gives $b=a$.
+
+  Thus $a$ is simple. The map $b\mapsto c$ is an involution fixing
+  $a$ by normalization and distinctness. It sends the negative tests
+  at $s_a x$ injectively into those at $x$ with $a$ removed.
+  Induct on their number. The reflection at every negative test
+  $b\ne a$ belongs to the simple subgroup by conjugating the
+  reflection at $c$, which is negative at $s_a x$. Taking $x=s_b o$
+  proves generation. Each word sends $o$ to a point with no zero tests.
+  The reflections at tests vanishing at a prescribed point generate
+  a subgroup fixing it whenever those reflections individually fix it.
+\end{proof}
+
+\begin{lemma}[Inner lifts of the coroot reflections]
+  \label{lem:av_inner_reflection}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.enveloping_equiv, BMSZ.Counting.Continuation.AV.LieData.exponential_lie, BMSZ.Counting.Continuation.AV.LieData.exponential_quadratic}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.ad_nilpotent, BMSZ.Counting.Continuation.AV.Flag.Roots.inner_reflection, BMSZ.Counting.Continuation.AV.Flag.Roots.rootLift_nonempty}
+  \leanok
+  \uses{def:av_highest,lem:neutral_nilpotent,def:av_twist}
+  For every positive root $\alpha$, the reflection on the full Cartan
+  $H\mapsto H-\alpha(H)\check\alpha$ is induced by an inner Lie
+  automorphism. It extends to an automorphism of the enveloping
+  algebra. For each ambient simple root this gives all the data of a
+  root lift, including a negative root vector with nilpotent adjoint.
+  Localization and the composition series remain in issue \#69.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose opposite vectors $e,f$ with bracket $\check\alpha$.
+  Their adjoint operators have nonzero weight under
+  $\operatorname{ad}\check\alpha$, so the commutator criterion
+  gives nilpotence. The finite exponentials of these derivations
+  are Lie automorphisms. Evaluate
+  $\exp(\operatorname{ad}e)\exp(\operatorname{ad}(-f))
+    \exp(\operatorname{ad}e)$
+  on $H$. With $a=\alpha(H)$ the first two steps give $H-ae$ and
+  $H-ae-a\check\alpha$. The last gives $H-a\check\alpha$.
+  All three series on the intermediate vectors terminate after
+  degree two. Extend the Lie automorphism and its inverse by the
+  universal property and check both composites on the generators.
+\end{proof}
+
+\begin{lemma}[Finiteness on the full dual Cartan]
+  \label{lem:av_finite_weyl}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.rootTuples, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_rootTuples, BMSZ.Counting.Continuation.AV.Flag.Roots.tuple_reflection}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.weyl_difference, BMSZ.Counting.Continuation.AV.Flag.Roots.fixed_of_zero_pairing, BMSZ.Counting.Continuation.AV.Flag.Roots.root_span_fixed, BMSZ.Counting.Continuation.AV.Flag.Roots.coroot_action_injective}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.dual_coroot_of_lift, BMSZ.Counting.Continuation.AV.Flag.Roots.dual_coroot, BMSZ.Counting.Continuation.AV.Flag.Roots.weyl_coroot, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_weyl}
+  \leanok
+  \uses{lem:av_root_line,lem:av_root_images,lem:av_inner_reflection}
+  For the given flag and positive roots the generated Weyl group
+  acting on the full complex dual of the Cartan is finite.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The tuples of positive root images form a finite nonempty set
+  by Lemma~\ref{lem:av_root_images}. Choose a representative for
+  each tuple and sum the corresponding operators. On any root
+  the sum vanishes, since right composition with the corresponding
+  reflection permutes the tuples and negates that entry. On fixed
+  weights the sum multiplies by the number of tuples. Hence the
+  root span contains no nonzero fixed weight.
+
+  Transporting a normalized bracket by an inner lift shows that
+  the dual reflection sends a coroot to a signed coroot. Here the
+  uniqueness in Lemma~\ref{lem:av_root_line} compares the full
+  Cartan elements. This gives finitely many possible actions on
+  coroot evaluations. Equal actions give, on any weight, a
+  difference annihilating all coroots and hence fixed by every
+  reflection. This difference lies in the root span by the
+  reflection formula, so it is zero.
+\end{proof}
+
+\begin{lemma}[Strict positivity of the sum of positive roots]
+  \label{lem:av_regular_shift}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.root_vector_mem, BMSZ.Counting.Continuation.AV.Flag.Roots.neg_not_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_add}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.positive_sum_ne_zero, BMSZ.Counting.Continuation.AV.Flag.Roots.reflection_sum}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.positive_sum_mem, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_sum_pair, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_sum_regular, BMSZ.Counting.Continuation.AV.Flag.Roots.regular_dominant_shift}
+  \leanok
+  \uses{lem:av_root_integer,lem:av_root_line,lem:av_root_images}
+  The sum $\sigma$ of all positive roots is in the root lattice
+  and takes a positive integral value on every positive coroot.
+  It is regular. Every complex weight has a regular dominant
+  translate by a nonnegative integer multiple of $\sigma$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every vector of a positive root lies in the Borel, by the root
+  line assertion. Opposite positive roots would place their
+  coroot in the kernel of the Borel projection. If
+  $\beta(\check\alpha)$ has negative real part, a vector of
+  weight $\beta$ cannot be primitive for the $\alpha$ triple.
+  Its bracket with the raising vector gives a positive root
+  $\alpha+\beta$.
+
+  If a nonempty list of positive roots has sum zero, pair it
+  with the coroot of its first term. That term contributes two,
+  so one other term has negative real pairing. Replace the pair
+  by its sum to obtain a shorter counterexample. For the
+  reflection $s_\alpha$, let $J$ be the positive roots sent
+  negative. The map $-s_\alpha$ permutes $J$ and $s_\alpha$
+  permutes the complement. Therefore
+  \[
+    \sigma(\check\alpha)\alpha
+      =\sigma-s_\alpha\sigma=2\sum_{\beta\in J}\beta.
+  \]
+  Here $\alpha\in J$. A nonpositive integral coefficient would
+  give a vanishing nonempty list. Finally choose a uniform
+  integer large enough to make the real part of every translated
+  coroot pairing positive. The empty system needs no shift.
+\end{proof}
+
+\begin{lemma}[The Cartan product separates positive roots]
+  \label{lem:av_distinct}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.no_triple, BMSZ.Counting.Continuation.AV.Flag.Roots.no_double}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.fixed_displacement, BMSZ.Counting.Continuation.AV.Flag.Roots.product_four}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.proportional_pos, BMSZ.Counting.Continuation.AV.Flag.Roots.product_ne_of_ne}
+  \leanok
+  \uses{lem:av_root_integer,lem:av_root_line,lem:av_finite_weyl,lem:av_regular_shift}
+  For distinct positive roots $\alpha,\beta$, the product
+  $\alpha(\check\beta)\beta(\check\alpha)$ cannot equal four.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $3\alpha$ were a positive root, integrality would give
+  $3\alpha((3\alpha)^\vee)=2$ with $\alpha((3\alpha)^\vee)$
+  integral. Thus a vector of weight $2\alpha$ in the Borel
+  would be killed by the raising operator. Lowering it gives
+  zero or a multiple of the raising vector. The bracket of the
+  two operators would kill the original vector, contradicting
+  its eigenvalue four.
+
+  Put $m=\alpha(\check\beta)$ and $n=\beta(\check\alpha)$.
+  For $mn=4$, the product $s_\alpha s_\beta$ adds
+  $z=2\alpha-m\beta$ to $\alpha$ and fixes $z$. Finite order
+  forces $z=0$. The same argument with the roots exchanged
+  gives $2\beta=n\alpha$. Both integers are positive since a
+  nonempty sum of positive roots cannot vanish. Either integer
+  equal to one would give a double root. Thus $m=n=2$, which
+  forces $\alpha=\beta$.
+\end{proof}
+
+\begin{theorem}[Stabilizer of a boundary point]
+  \label{thm:av_wall_stabilizer}
+  \lean{BMSZ.Counting.Continuation.AV.WallSystem.word_append, BMSZ.Counting.Continuation.AV.WallSystem.exchange, BMSZ.Counting.Continuation.AV.WallSystem.delete_crossing, BMSZ.Counting.Continuation.AV.WallSystem.chamber_free}
+  \lean{BMSZ.Counting.Continuation.AV.WallSystem.pull_permutation, BMSZ.Counting.Continuation.AV.WallSystem.fixed_crossing, BMSZ.Counting.Continuation.AV.WallSystem.zero_walls_le, BMSZ.Counting.Continuation.AV.WallSystem.stabilizer, BMSZ.Counting.Continuation.AV.WallSystem.regular_free}
+  \leanok
+  \uses{lem:av_wall_word}
+  Suppose all tests are nonnegative at $z$, and each reflection
+  whose test vanishes there fixes $z$. In the permutation group
+  on $X$ generated by the wall reflections, the stabilizer of $z$
+  is generated by those whose test vanishes there. In particular
+  it is trivial when all tests are positive at $z$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  If $a(wo)<0$ for a word $w$ in simple reflections, pull $a$
+  back across the first letter $s_b$. When $a=b$, that letter
+  cancels in $s_a w$. Otherwise simplicity makes the scale factor
+  positive. Continue with the shorter word and its negative test.
+  Conjugating back shows that $s_a w$ is obtained by deleting a
+  letter. If $wo$ has no negative tests and $w=s_b u$ is nonempty,
+  then $b(uo)<0$ by regularity of the word image. Delete a letter
+  of $u$ to shorten the expression for $w$. It follows that $w=1$.
+
+  For any $g$ fixing $z$, write $a(gx)=a(go)c(x)$ by successive
+  transport. If $a(go)<0$, evaluating at $z$ gives $a(z)=0$.
+  In particular a simple descent fixes $z$. Apply induction on
+  the number of negative tests at $go$, with the preceding
+  freeness argument for the zero case. The reverse inclusion
+  follows from the assumption on individual reflections.
+\end{proof}
+
 \begin{lemma}[Generation by ambient simple reflections]
   \label{lem:av_generated}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_add, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_neg_left, BMSZ.Counting.Continuation.AV.Flag.Roots.extend_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.fixes_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.generated}
   \leanok
-  \uses{lem:av_root_integer,def:av_twist,lem:av_integral,lem:av_dominance}
-  Under the root geometry and root image statements
-  (\#28 and \#43), the simple positive reflections
+  \uses{lem:av_root_integer,def:av_twist,lem:av_integral,lem:av_dominance,lem:av_root_images}
+  Under the root geometry statement (\#28), the simple positive reflections
   generate the ambient Weyl group (\#68).
 \end{lemma}
 \begin{proof}
@@ -2867,4 +3086,309 @@
   invariance moves $h$ to the second variable. To obtain
   the last pairing evaluate the matrix at a Cartan point
   where the leading expression in (3.10) is nonzero.
+\end{proof}
+
+\begin{lemma}[Existence in the first symmetric degree]
+  \label{lem:av_least}
+  \lean{BMSZ.Counting.Continuation.AV.Detects.avoid, BMSZ.Counting.Continuation.AV.Detects.simple, BMSZ.Counting.Continuation.AV.Spread.span, BMSZ.Counting.Continuation.AV.Spread.le, BMSZ.Counting.Continuation.AV.Spread.stable, BMSZ.Counting.Continuation.AV.Spread.minimal, BMSZ.Counting.Continuation.AV.Spread.simple, BMSZ.Counting.Continuation.AV.Spread.containment, BMSZ.Counting.Continuation.AV.Standards.FirstPart, BMSZ.Counting.Continuation.AV.Standards.least_degree, BMSZ.Counting.Continuation.AV.Standards.first_part, BMSZ.Counting.Continuation.AV.Standards.first_order, BMSZ.Counting.Continuation.AV.Standards.no_lower}
+  \leanok
+  \uses{lem:av_rotate,prop:av_orbit_order}
+  Under the order hypotheses the least $d$ such that
+  $\operatorname{Hom}_H(D_u,P_d^*)\ne 0$ is $m_u$.
+  Here $P_d$ denotes degree $d$ polynomial functions on the
+  Cartan. There is a simple $H$-subspace $S\subseteq P_d$
+  with $\operatorname{Hom}_H(D_u,S^*)\ne 0$ in that degree.
+  Call any such pair $(d,S)$ a first occurrence for $D_u$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A nonzero pairing in smaller degree would give a nonzero
+  translated matrix on some row below $u$, contradicting
+  vanishing on that degree. Minimize the dimension of a
+  detected invariant subspace of $P_{m_u}$. A proper
+  nonzero subrepresentation would have zero pairing and
+  admit an equivariant retraction. Its kernel in the
+  minimal subspace would be a smaller detected space.
+\end{proof}
+
+\begin{theorem}[The Weyl span of a first occurrence]
+  \label{thm:av_springer}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.Corresponds, BMSZ.Counting.Continuation.AV.Standards.in_gamma, BMSZ.Counting.Continuation.AV.Standards.orbit_label, BMSZ.Counting.Continuation.AV.Standards.corresponds_iff, BMSZ.Counting.Continuation.AV.Standards.unique_orbit}
+  \leanok
+  \uses{lem:av_least,def:av_orbital_numerators}
+  Assume in addition the polynomial Springer input \#176.
+  For every first occurrence $(d,S)$ of $D_u$,
+  $\mathbb C W S=\Gamma(O)$ for the support orbit $O$.
+  In particular the full Weyl span specifies a unique orbit
+  independently of the choice of $S$. In the notation of
+  (3.15) this is the construction of $j$ when the first
+  constituent is univalent.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By the pairing lemma there are $v$ below $u$ and $p\in S$
+  with $T_vp\ne 0$. It belongs to $S$ by the right coset
+  condition, and to $\Gamma(O)$ by the leading image bound
+  and Weyl stability. Simplicity for $H$ implies
+  $S\subseteq\Gamma(O)$. Simplicity for $W$ gives the
+  asserted equality. Separation gives uniqueness.
+\end{proof}
+
+\begin{theorem}[Primitive varieties and the cutoff]
+  \label{thm:av_labelled}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.LabelAt, BMSZ.Counting.Continuation.AV.Standards.labelled_variety, BMSZ.Counting.Continuation.AV.Standards.unique_label, BMSZ.Counting.Continuation.AV.Standards.primitive_label, BMSZ.Counting.Continuation.AV.Standards.primitive_formula, BMSZ.Counting.Continuation.AV.Standards.selected, BMSZ.Counting.Continuation.AV.Standards.mem_selected, BMSZ.Counting.Continuation.AV.Standards.lemma_3_28, BMSZ.Counting.Continuation.AV.Standards.lemma_3_29, BMSZ.Counting.Continuation.AV.Standards.lemma_3_30}
+  \leanok
+  \uses{thm:av_springer,prop:av_family_orbit,prop:av_strict,prop:av_one_point}
+  With the preceding inputs and the wall hypotheses, every
+  surviving specialized ideal has variety the closure of the
+  orbit selected by the first occurrence. With Duflo this
+  applies to every primitive ideal with dominant parameter.
+  Using these labels gives the membership test in 3.28,
+  strict inclusion in 3.29 under the left order inputs, and
+  the basal basis and stability for $W\times W_\Lambda$ in
+  3.30. Identifying the least type with the named special
+  representation of 3.22 is a separate finite cell question.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pass to a live representative at a dominant point and use
+  equality of the regular and surviving varieties. Equality of
+  closures forces equality of orbits. For the cutoff, substitute
+  the orbit equality at a regular dominant point into the
+  one-point and basal span criteria. Apply strictness to ordered
+  left spans. The left order and the full right action preserve
+  this cutoff.
+\end{proof}
+
+\subsection{Direct generation and linkage}
+
+\begin{lemma}[The adjoint decomposition]
+  \label{lem:av_gen_two}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.ef_preserves, BMSZ.Counting.Continuation.AV.LieData.generalized_two, BMSZ.Counting.Continuation.AV.Flag.in_generalized, BMSZ.Counting.Continuation.AV.Flag.generalized_line, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_in_borel, BMSZ.Counting.Continuation.AV.Flag.Roots.negative_line, BMSZ.Counting.Continuation.AV.Flag.Roots.triangular_span}
+  \leanok
+  \uses{def:av_highest,def:av_orbit_input}
+  Each nonzero generalized adjoint weight lies on the
+  corresponding root line. The Borel and the chosen negative
+  root vectors together span the Lie algebra.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a normalized triple, the operator $ef$ in the adjoint
+  action commutes with $h$. Injectivity on weight two, proved
+  in the root calculations for \#28, implies injectivity on
+  generalized weight two by induction on the exponent of
+  $h-2$. If $x$ has generalized weight $\alpha$, then
+  $[f,x]$ belongs to the generalized zero space, the Cartan.
+  Thus $[e,[f,x]]$ lies on the line of $e$, as does $x$.
+  Apply the reversed triple for negative roots. Each nonzero
+  generalized weight has a genuine eigenvector. The Borel
+  sign theorem puts it or its opposite in the positive system.
+  Sum the generalized weight spaces.
+\end{proof}
+
+\begin{theorem}[Generation by negative words]
+  \label{thm:av_direct_generation}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.negativeSpan, BMSZ.Counting.Continuation.AV.Flag.Roots.self_mem_negative, BMSZ.Counting.Continuation.AV.Flag.Roots.prepend_lower, BMSZ.Counting.Continuation.AV.Flag.Roots.on_highest, BMSZ.Counting.Continuation.AV.Flag.Roots.on_word, BMSZ.Counting.Continuation.AV.Flag.Roots.negative_stable, BMSZ.Counting.Continuation.AV.Flag.Roots.lowered}
+  \leanok
+  \uses{lem:av_gen_two}
+  For every complex weight and every generating vector
+  satisfying the Borel relations, the negative words applied
+  to that vector span the module (\#143).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Their span contains the empty word and is stable under
+  prefixing. The adjoint decomposition gives the action of
+  a Lie generator on the empty word. For a longer word use
+  $Xf=fX+[X,f]$ and apply induction to the remaining word
+  in both terms. The span is therefore stable under the
+  enveloping algebra. Apply cyclicity.
+\end{proof}
+
+\begin{proposition}[Linkage and dimension applications]
+  \label{prop:av_linked}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.linkage, BMSZ.Counting.Continuation.AV.Standards.direct_coset, BMSZ.Counting.Continuation.AV.Standards.numbers, BMSZ.Counting.Continuation.AV.Standards.inverse_coset, BMSZ.Counting.Continuation.AV.Flag.Roots.estimate, BMSZ.Counting.Continuation.AV.Flag.Roots.top_from_slices}
+  \leanok
+  \uses{thm:av_direct_generation,lem:av_weight_linkage,lem:av_inverse,prop:av_cyclic_growth}
+  In any given Verma presentation the label of every
+  constituent differs from the parameter by a root lattice
+  element (\#44). This supplies the linkage input in 3.5.
+  The direct coset test uses only root geometry. The inverse
+  formula retains the basis, translation and block comparison
+  hypotheses. For a cyclic highest quotient a positive direction
+  suffices for the growth inequality. The slice theorem
+  then identifies the top components when the annihilator
+  variety is an orbit closure.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use the generation theorem in weight projection and supply
+  this linkage to the integer inversion argument. For the
+  growth estimate combine generation with the height estimate
+  and cyclic growth. Apply the upper bound on the slice.
+\end{proof}
+
+\begin{lemma}[Perturbing a wall]
+  \label{lem:av_wall_coroot}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.intoBorel, BMSZ.Counting.Continuation.AV.Flag.fixedBorel, BMSZ.Counting.Continuation.AV.Flag.fixedKernel, BMSZ.Counting.Continuation.AV.Flag.cartan_commutes, BMSZ.Counting.Continuation.AV.Flag.fixed_le, BMSZ.Counting.Continuation.AV.Flag.fixed_solvable, BMSZ.Counting.Continuation.AV.Flag.fixed_cartan, BMSZ.Counting.Continuation.AV.Flag.projection_kills, BMSZ.Counting.Continuation.AV.Flag.in_fixed, BMSZ.Counting.Continuation.AV.Flag.fixed_eigen, BMSZ.Counting.Continuation.AV.Flag.fixed_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.annihilates, BMSZ.Counting.Continuation.AV.Flag.Roots.chamber_step}
+  \leanok
+  \uses{def:av_highest,lem:av_gen_two}
+  Suppose some positive root vanishes on $H$ in the Cartan.
+  Among those roots there is a $\beta$ whose coroot evaluates
+  nonnegatively on all of them.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Inside the Borel take the centralizer of $H$ and intersect
+  it with the kernel of the Cartan projection. The latter
+  intersection contains the vanishing positive root spaces.
+  It is stable under the centralizer, a solvable Lie algebra.
+  Lie's theorem gives a common eigenline. Its Cartan weight
+  $\beta$ is nonzero, since a vector centralizing the Cartan
+  belongs to the Cartan, where the projection is injective.
+  Thus $\beta$ is positive and $\beta(H)=0$. Every positive
+  root vector centralizing $H$ kills this line by the weight
+  equation. Conversely the raising operator for $\beta$ kills
+  each of those vectors. Their weights on the coroot of
+  $\beta$ are therefore nonnegative integers by the
+  primitive vector theorem for $\mathfrak{sl}_2$.
+\end{proof}
+
+\begin{theorem}[Height and growth without root geometry]
+  \label{thm:av_absolute_height}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.wallsAt, BMSZ.Counting.Continuation.AV.Flag.Roots.dilate, BMSZ.Counting.Continuation.AV.Flag.Roots.fewer_walls, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_cartan, BMSZ.Counting.Continuation.AV.Flag.Roots.height_all, BMSZ.Counting.Continuation.AV.Flag.Roots.dimension_bound, BMSZ.Counting.Continuation.AV.Flag.Roots.equality_of_slices, BMSZ.Counting.Continuation.AV.Flag.Roots.first_of_slices}
+  \leanok
+  \uses{lem:av_wall_coroot,prop:av_height,prop:av_linked,lem:av_first_orbital}
+  Every flag with the specified root pairs has a positive
+  direction and satisfies the height bound (\#144). Every
+  cyclic highest quotient satisfies the dimension inequality.
+  With the slice hypothesis, if its annihilator variety is an
+  orbit closure then the cyclic support has half its dimension.
+  For a nonzero generator the leading-term result then needs
+  only the additional graded input \#175.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Start at zero. At each step take a large positive real
+  multiple of the current element and add the coroot supplied
+  by the lemma. The previously positive real parts remain
+  positive. Each vanishing root now takes a nonnegative integer
+  value, and $\beta$ takes value two. The set of zeros decreases
+  strictly. Rescale once it is empty. The same construction
+  works when the root system is empty. Apply the spectral
+  height bound and the direct generation theorem in the
+  dimension and first term comparisons.
+\end{proof}
+
+\begin{lemma}[Characters of the Borel]
+  \label{lem:av_borel_weight}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.restrictAction, BMSZ.Counting.Continuation.AV.Flag.commutator_action, BMSZ.Counting.Continuation.AV.Flag.borel_eigen, BMSZ.Counting.Continuation.AV.Flag.borelCartan, BMSZ.Counting.Continuation.AV.Flag.character, BMSZ.Counting.Continuation.AV.Flag.eigen_character}
+  \leanok
+  \uses{def:av_highest,lem:av_wall_coroot}
+  Every nonzero locally Borel-finite representation has a common
+  Borel eigenvector. Its eigencharacter is the restriction to
+  the Cartan composed with the given projection.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply Lie's theorem on a finite-dimensional stable subspace.
+  The eigencharacter kills brackets. Subtract its composite
+  with the projection and inclusion. The difference kills
+  brackets and vanishes on the Cartan, which is the generalized
+  zero space. If $\alpha(H)\ne 0$, applying this difference to
+  $(\operatorname{ad}(H)-\alpha(H))^n x$ multiplies its value
+  by $(-\alpha(H))^n$. Hence it vanishes on every other
+  generalized weight space as well.
+\end{proof}
+
+\begin{lemma}[Uniqueness by scalar projection]
+  \label{lem:av_unique_head}
+  \lean{BMSZ.Counting.Continuation.AV.PBW.generates, BMSZ.Counting.Continuation.AV.PBW.cyclic_equivalent, BMSZ.Counting.Continuation.AV.Flag.Roots.highest_quotient, BMSZ.Counting.Continuation.AV.Flag.Roots.top_scalar, BMSZ.Counting.Continuation.AV.Flag.Roots.relations_le, BMSZ.Counting.Continuation.AV.Flag.Roots.unique_quotient}
+  \leanok
+  \uses{lem:av_borel_weight,thm:av_direct_generation,thm:av_absolute_height,lem:av_weight_layer,lem:av_head_sum}
+  Every simple locally Borel-finite module is a simple highest
+  weight quotient. Two simple quotients of the same Verma
+  presentation are isomorphic.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A nonzero vector in a simple module is cyclic. Given $u\in U$,
+  project $u$ applied to the universal highest vector to its top
+  weight by an element $p\in U$ fixing that weight in every
+  module. The top space is a line, so $pu$ acts on each highest
+  vector by the same scalar. If an element kills one generator
+  and has nonzero image on the other, multiply on the left to
+  return the second image to its generator. Scalar projection
+  now gives both zero and one. The kernels of the two cyclic
+  presentations coincide, giving the isomorphism.
+\end{proof}
+
+\begin{theorem}[Classification for a given Verma system]
+  \label{thm:av_all_weights}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.label_surjective, BMSZ.Counting.Continuation.AV.Standards.classification_all, BMSZ.Counting.Continuation.AV.Standards.triangular_of_centre, BMSZ.Counting.Continuation.AV.Standards.standard_basis, BMSZ.Counting.Continuation.AV.Standards.regularSimples, BMSZ.Counting.Continuation.AV.Standards.regularSimples_apply}
+  \leanok
+  \uses{lem:av_unique_head,prop:av_ordered,thm:av_verma_families}
+  The simple labels are bijective on all normalized weights
+  and carry the character of any given normalized central
+  system (\#34). With root geometry and the orbit criterion,
+  $w\mapsto [L(w\nu)]$ gives a basis of the full central
+  block at a regular $\nu$. Finiteness of $W$ and the centre theorem give
+  triangularity. The Verma basis in (3.4) thus requires only
+  the specified root and centre inputs, the orbit characters
+  and the tensor identity for the given products.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Existence and uniqueness give surjectivity. The order on
+  weights gives injectivity. Central scalars descend to the
+  head. Restrict the simple basis using the orbit criterion
+  and freeness at a regular weight. Apply the ordering theorem to the composition factors
+  and substitute these results into regular evaluation.
+\end{proof}
+
+\begin{lemma}[Faithfulness on a reductive Lie algebra]
+  \label{lem:av_faithful}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.central_of_radical, BMSZ.Counting.Continuation.AV.LieData.central_ad, BMSZ.Counting.Continuation.AV.LieData.represents, BMSZ.Counting.Continuation.AV.LieData.central_error, BMSZ.Counting.Continuation.AV.LieData.on_commutators, BMSZ.Counting.Continuation.AV.LieData.extends_centre, BMSZ.Counting.Continuation.AV.LieData.augmentation, BMSZ.Counting.Continuation.AV.LieData.gen_injective, BMSZ.Counting.Continuation.AV.LieData.augment_gen, BMSZ.Counting.Continuation.AV.LieData.first_jet}
+  \leanok
+  \uses{def:av_highest}
+  For a finite-dimensional complex reductive Lie algebra the
+  canonical map to its enveloping algebra is injective. Every
+  linear functional on the Lie algebra extends to a linear
+  functional on the enveloping algebra killing the unit.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The Killing radical is central by Cartan's solvability
+  criterion. For $f\in\mathfrak g^*$ the form $f([x,y])$
+  factors as $\kappa(Bx,y)$. Invariance of $\kappa$ and Jacobi
+  show that $[B,\mathrm{ad}(x)]-\mathrm{ad}(Bx)$ has central
+  image. Left multiplication by $\mathrm{ad}(y)$ kills this
+  error. Taking traces gives
+  $\mathrm{tr}(B\mathrm{ad}([x,y]))=\kappa(Bx,y)=f([x,y])$.
+  Thus $f-\mathrm{tr}(B\mathrm{ad}(-))$ is a character agreeing
+  with $f$ on the centre. The adjoint action and the characters
+  separate the Lie algebra. Extend linearly and subtract a
+  multiple of the counit.
+\end{proof}
+
+\begin{lemma}[Linear tests on the leading term]
+  \label{lem:av_word_jet}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.primitive, BMSZ.Counting.Continuation.AV.LieData.letter, BMSZ.Counting.Continuation.AV.LieData.onTensors, BMSZ.Counting.Continuation.AV.LieData.convolve, BMSZ.Counting.Continuation.AV.LieData.prefixDual, BMSZ.Counting.Continuation.AV.LieData.primitive_gen, BMSZ.Counting.Continuation.AV.LieData.primitive_letter, BMSZ.Counting.Continuation.AV.LieData.onTensors_pure, BMSZ.Counting.Continuation.AV.LieData.convolve_one, BMSZ.Counting.Continuation.AV.LieData.paired_mul, BMSZ.Counting.Continuation.AV.LieData.convolve_step, BMSZ.Counting.Continuation.AV.LieData.shifted, BMSZ.Counting.Continuation.AV.LieData.convolve_short, BMSZ.Counting.Continuation.AV.LieData.convolve_next, BMSZ.Counting.Continuation.AV.LieData.top_test}
+  \leanok
+  \uses{lem:av_faithful,def:av_pbw_verma}
+  For arbitrary generators $x_i$ and scalar shifts $a_i$,
+  each $f\in\mathfrak g^*$ and each $n\geq 0$ give a linear
+  functional on $U(\mathfrak g)$ killing all shorter words and
+  sending a word of length $n$ in $x_i-a_i$ to $n!$ times the
+  product of its $f(x_i)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Convolve the extension with itself $n$ times, beginning with
+  the counit. In the coproduct of a shifted generator put the
+  whole shift on the right. On words of length less than $n$
+  at least one factor evaluates on the unit. In degree $n$ the
+  new factor can receive exactly one unshifted letter, in any
+  position. Induction gives the factorial, including the empty
+  word. No basis theorem is used.
 \end{proof}
