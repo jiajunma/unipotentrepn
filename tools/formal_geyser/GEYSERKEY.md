@@ -148,6 +148,14 @@ in parallel. The number of proof checks still cannot exceed the number of
 reviewed candidates. Model concurrency is unchanged. Compare the archived
 `timing.dependencies`, `verification.build_cache.hit` and `lean_job.cpus`
 to decide whether this helps the next batch.
+For a large paper import closure, `verify --project-build SHA256` can
+reuse the reviewed project's registered lean4hpc build seed. The CPU worker
+compares the pinned environment and the registered checksum, then lean4hpc
+checks the archive bytes before extraction. The project threshold still
+applies. The receipt records the seed used, or null below the threshold.
+Lake checks the imports against the staged sources. Candidate modules and
+the fresh replay remain separate.
+
 The adapter keeps at most four dependency archives under the private
 `imports` directory. Each request selects a slot by the lean4hpc dependency
 key. Interleaving separate issues and short repair batches can reuse these
@@ -162,6 +170,25 @@ accounting and the job log before treating a delayed job as terminal. Never
 resubmit a pending or unconfirmed job. Each submission snapshots and hashes
 its own worker files. The CLI checks the Slurm exit, CPU allocation, job name,
 node, original request and logged receipt before recording results.
+
+If a verification job fails before it can write a receipt, diagnose the
+failed build and check the original candidates again. For a paper run only,
+pin the reviewed fix to a full commit in the original project. Pass the
+same review digest and the same exclusions to the verification command.
+
+```sh
+"$fg" verify "$id" --reviewed "$digest" --resume-failed-at "$commit"
+```
+
+The scheduler requires a confirmed terminal CPU failure and an unchanged
+generation, candidate set and review. The commit must descend from the last
+verification revision with identical Lean and package pins. Use the original
+revision for a transient node failure. The failed order and allocation remain
+in the history. The result records the original `revision`, the new
+`verification_revision` and `failed_verifications`. No model runs again,
+and the failed job contributes no translation or proof verdict. Check the
+changed dependencies and replay the production declarations independently.
+A pending job, an unknown state or a completed receipt prevents this operation.
 
 To withhold a candidate use `verify --exclude TASK` with the reviewed digest
 and at least one approved candidate. If a run produced no candidate sources,
@@ -251,7 +278,8 @@ python3 tools/formal_geyser/authors.py --git
 python3 tools/formal_geyser/authors.py --series more400 --git
 ```
 
-The audited unit is a top-level theorem in the reviewed Analytic modules.
+The audited unit is a top-level theorem in the reviewed Analytic modules or
+in the JAMS theory modules under `BMSZ.Theory.Paper.JAMS.Family`.
 Count nonblank physical lines of the accepted proof term, stripping line
 comments and omitting lines containing only `by`. The hash retains comments
 and indentation. Ambiguous declaration boundaries and block comments need
