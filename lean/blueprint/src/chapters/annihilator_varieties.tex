@@ -1558,6 +1558,34 @@
   integral simple root, contrary to the wall test.
 \end{proof}
 
+\begin{theorem}[The unique surviving Weyl label]
+  \label{thm:av_wall_lift}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_finite_sum, BMSZ.Counting.Continuation.AV.Flag.Roots.fixed_by_signs, BMSZ.Counting.Continuation.AV.Flag.Roots.wall_unique, BMSZ.Counting.Continuation.AV.Standards.wall_lift}
+  \leanok
+  \uses{lem:av_wall_minimum,lem:av_wall_perturbation,lem:av_wall_signs,thm:av_root_geometry}
+  At every dominant parameter $z=\lambda+q$, each fibre of
+  $w\mapsto wz$ has exactly one label passing the descent test
+  of Counting (3.13 iii). This includes both a regular parameter
+  and one vanishing on every coroot.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take two surviving labels $u,v$ in a common fibre and set
+  $g=v^{-1}u$. This element fixes $z$. If a positive root
+  $\alpha$ vanishes at $z$, then $g\alpha=\pm\beta$ with $\beta$
+  a positive vanishing root. The negative sign would give
+  $u\alpha=-v\beta$, impossible because both images have negative
+  pairing with the same strictly positive direction $x$.
+
+  Sum the inverse iterates of $x$ over a full period of $g$.
+  The resulting weight $p$ is fixed by $g$. Its pairing with
+  any positive vanishing root is positive by invariance and the
+  sign assertion for the powers of $g$. Thus $p$ is nonzero on
+  the corresponding coroots. Choose a regular $z+tp$ as above.
+  Its stabilizer is trivial, so $g=1$. The minimizing representative
+  supplies existence.
+\end{proof}
+
 \begin{lemma}[Evaluation on the wall, Counting 3.15]
   \label{lem:av_singular}
   \lean{BMSZ.Counting.Continuation.AV.Standards.atWall_coord, BMSZ.Counting.Continuation.AV.Standards.live_labels, BMSZ.Counting.Continuation.AV.Standards.simple_block, BMSZ.Counting.Continuation.AV.Standards.lemma_3_15, BMSZ.Counting.Continuation.AV.Standards.killed}
