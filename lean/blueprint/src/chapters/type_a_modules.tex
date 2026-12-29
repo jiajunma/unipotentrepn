@@ -1540,6 +1540,60 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   inverse coordinate maps.
 \end{proof}
 
+\begin{theorem}[Simple actions with a central compact subgroup]
+  \label{thm:am_admissible}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.multiplicity_of_finite, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.rank_of_multiplicity, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.detected_coefficient}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.finite_actionSpan_of_le, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.act_inv_commute, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.character_continuous, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.lineAction_strong, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.character_eq_iff, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.mem_actionSpan, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.actionSpan_stable}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.finite_of_simple_stable, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.finite_average_orbit, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.exists_finite_actionSpan, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.finite_of_admissible, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.finite_of_multiplicity, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.finite_cartan, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.dimension_of_multiplicity}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.continuous_character, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.equiv_character_line, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.simple_line_of_continuous, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.equiv_iff_same_scalar}
+  \leanok
+  \uses{thm:am_irrep_classes}
+  Let $X$ be a topologically simple action of $G$ by
+  continuous linear operators on a Hausdorff locally convex
+  complex space. Let $i:K\to G$ have central image, with
+  $K$ compact Hausdorff and $k\mapsto i(k)^{-1}x$ continuous
+  for every $x$. Give $K$ a finite Borel measure, positive
+  on nonempty opens. Suppose the weak averages
+  \[
+     A_\kappa x=\int_K\kappa(k)i(k)^{-1}x\,dk
+  \]
+  exist and have finite rank for each continuous $\kappa$
+  with finite-dimensional span of right translates. Then
+  $X$ is finite dimensional.
+
+  On a Fréchet space these averaging hypotheses follow
+  from finite multiplicity of the irreducible compact types
+  if $K$ is second countable and the measure is right
+  invariant. If $G$ is a commutative topological group,
+  $i$ is continuous and the action is strongly continuous,
+  such a simple action is a line with a unique continuous
+  character. Equality of characters is equivalent to
+  continuous linear equivalence. Every continuous character
+  on a line satisfies the conditions.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose $x\ne0$. If all averages at $x$ vanish, every
+  coefficient $k\mapsto\ell(i(k)^{-1}x)$ pairs to zero
+  with the compact finite translation algebra. This
+  algebra separates points by the compact group theorem.
+  Scalar detection at $1$ and separation by the continuous
+  dual force $x=0$. Thus $y=A_\kappa x\ne0$ for some
+  $\kappa$. Testing against $\ell\circ g$ gives
+  $g y=A_\kappa(g x)$ by centrality. Hence the full orbit
+  of $y$ spans a nonzero finite-dimensional invariant
+  subspace. It is closed and simplicity makes it all of $X$.
+
+  For the Fréchet assertion use the compact integration
+  theorem, the passage from irreducible multiplicity to
+  finite multiplicity and the finite rank theorem with the
+  separating dual. In the commutative case apply
+  Theorem~\ref{thm:am_irrep_classes}. Evaluation in a
+  fixed frame of the line proves continuity of the character.
+  Conversely on a line the spaces of intertwiners from
+  finite-dimensional compact types are finite dimensional.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}

@@ -1060,6 +1060,13 @@ import CombUnipotent.Symmetric.MarkedWeightSquare
 import CombUnipotent.Symmetric.MarkedWeightGrowth
 import CombUnipotent.Symmetric.MarkedRegularFamily
 import CombUnipotent.Symmetric.MarkedRegularMatrix
+import CombUnipotent.Symmetric.MarkedCompactRank
+import CombUnipotent.Symmetric.MarkedKernelVector
+import CombUnipotent.Symmetric.MarkedSimpleOrbit
+import CombUnipotent.Symmetric.MarkedSimpleStable
+import CombUnipotent.Symmetric.MarkedCentralAverage
+import CombUnipotent.Symmetric.MarkedSimpleMultiplicity
+import CombUnipotent.Symmetric.MarkedSimpleClassification
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
@@ -6053,6 +6060,7 @@ import CombUnipotent.AC.AffineBound
 import CombUnipotent.AC.PBWPower
 import CombUnipotent.AC.WitnessDimension
 import CombUnipotent.AC.TranslateUnion
+import CombUnipotent.AC.FiniteTwists
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open
