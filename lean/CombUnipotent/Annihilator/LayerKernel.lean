@@ -20,4 +20,13 @@ theorem kernel_stable (f : Factor M N U V) (h : U ≤ V) :
   apply (f.kernel ⟨M.d a w, f.stable a w⟩).mp
   rw [f.action, hw, map_zero]
 
+theorem proper (f : Factor M N U V) (h : Nontrivial N.V) :
+  ¬ V ≤ U := by
+  intro hVU
+  obtain ⟨y, hy⟩ := exists_ne (0 : N.V)
+  obtain ⟨v, hv⟩ := f.surj y
+  apply hy
+  rw [← hv]
+  exact (f.kernel v).mpr (hVU v.property)
+
 end BMSZ.Counting.Continuation.AV.Composition
