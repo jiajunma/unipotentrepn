@@ -604,6 +604,14 @@ import CombUnipotent.CountingProof.AnalyticRows
 import CombUnipotent.CountingProof.DualGrading
 import CombUnipotent.CountingProof.OrbitGrading
 import CombUnipotent.CountingProof.CartanOpposite
+import CombUnipotent.CountingProof.StringIntertwiner
+import CombUnipotent.CountingProof.StringSubmodules
+import CombUnipotent.CountingProof.StringIrreducible
+import CombUnipotent.CountingProof.StringSummands
+import CombUnipotent.CountingProof.StringSupport
+import CombUnipotent.CountingProof.NeutralParity
+import CombUnipotent.CountingProof.DualSummands
+import CombUnipotent.CountingProof.NeutralCosets
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
