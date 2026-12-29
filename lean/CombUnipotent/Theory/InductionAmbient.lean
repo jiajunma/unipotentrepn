@@ -16,7 +16,7 @@ open scoped ComplexConjugate
 open _root_.ILS FinalTwist MeasureTheory
 open Analysis.StarExact Analysis.QuotientDual Topology
 
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} {xs : DualPart} {s : Kind}
   {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
 
 /-- Normalized induction into the ambient smooth category, with a
@@ -29,7 +29,7 @@ structure AmbientInduction (D : LocalData) (C : Charts T)
   stage : Stage
   rows : stage.rows = xs
   pos : Position C stage s z
-  block : pos.SmoothBlock D
+  block : pos.SmoothBlock
   ind : L.model.U × C.Residual xs s z → T.A
   cw : ∀ a, ind a ∈ T.cw s z
   normalized : ∀ a, FromLevi s linear a.1
@@ -60,6 +60,8 @@ theorem series (a : L.model.U × C.Residual xs s z) :
 theorem cycle (a : L.model.U × C.Residual xs s z) :
     C.ac xs s z (b.ind a) = (b.multiplicity e a).sum (fun x n ↦ n • C.ac xs s z x.val) :=
   (b.supported e a).choose_spec.2
+
+variable [LocalAssumptions D]
 
 def mixed (r : ReductionIdentity b.bad z (b.multiplicity e)) : MixedModel D C h z L where
   bad := b.bad

@@ -28,7 +28,7 @@ open GoodIntegral
 namespace GoodSiegel
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (m : Data b r)
+  {b : Catalog D M} {r : M.Registered} (m : Data b r)
 
 open MixedParameter
 open GoodSiegel.Data
@@ -39,9 +39,9 @@ inductive Row : {xs : DualPart} → {s : Kind} → DualOrbit xs (root s) → Sig
   | good (k : Parameter) (w : b.Wall r k) : Row k.orbit.dualOrbit k.z
   | mixed (k : Key) {f : Key → Bool} {L : A.Linear}
       {F : TypeAPacket.Linear.Family L} {d : Segment.Data F}
-      {p : Flag (enlarged b) k} (H : Direct (enlarged b) (registration r) f k d p)
-      (o : Second (enlarged b) (registration r) f k
-        (MixedParameter.scope (enlarged b) (registration r)))
+      {p : Flag (enlarged b) k} (H : Direct (enlarged b) r f k d p)
+      (o : Second (enlarged b) r f k
+        (MixedParameter.scope (enlarged b) r))
       (h : OnGroup (enlarged b) k)
       (t : (H.matrix.family m.realized o h).Registered)
       (u : Langlands.BlockData.Models (H.matrix.family m.realized o h).ambient) :

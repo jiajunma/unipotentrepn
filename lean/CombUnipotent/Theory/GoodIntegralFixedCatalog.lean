@@ -24,7 +24,7 @@ open GoodDifferential GoodParabolic
 open GoodCoinvariant GoodParameter GoodOscillator
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (B : Catalog D M)
-  (r : M.Registered D) (u : LieModels B)
+  (r : M.Registered) (u : LieModels B)
 
 /-- The chosen geometric realization may differ from every analytic
 model used in the recursion. Only its predecessor must belong to the

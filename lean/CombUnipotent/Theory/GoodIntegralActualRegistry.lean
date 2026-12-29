@@ -21,7 +21,7 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 Proof irrelevance identifies the data for any two witnesses of the
 preliminary local hypotheses. -/
 abbrev CycleDataAt :=
-  ∀ [LocalAssumptions (core b)],
+  ∀ [LocalAssumptions (core D)],
     CharacterCycles b hAtlas t h (actualChoices b)
 
 variable (c : CycleDataAt b hAtlas t h)
@@ -30,7 +30,7 @@ open GoodIntegral.OscillatorChoice.Rallis.CW
 
 /-- First form the lists on the chosen flags. At this step we use
 neither a theorem on their entries nor a Siegel comparison. -/
-def onFlags [LocalAssumptions (core b)] : LocalData :=
+def onFlags [LocalAssumptions (core D)] : LocalData :=
   Images.Ordinary.onAmbients { SiegelCriterion.empty (scope b hAtlas t h (actualChoices b)) with
     principalGroups := (principalList b).principalGroups
     scalarSeries := (principalList b).scalarSeries
@@ -38,13 +38,13 @@ def onFlags [LocalAssumptions (core b)] : LocalData :=
     characterFamilies := (familyList b hAtlas t h (actualChoices b) c).characterFamilies }
 
 def appears (p : LocalData → Prop) : Prop :=
-  ∃ (a : LocalAssumptions (core b)),
+  ∃ (a : LocalAssumptions (core D)),
     p (@onFlags D M b hAtlas t h c a)
 
 /-- The only preliminary witness is the one that forms the core.
 All subsequent domains are computed on the flags it determines. -/
 def combinedList : LocalData :=
-  Images.Ordinary.onAmbients { core b with
+  Images.Ordinary.onAmbients { core D with
     globalizations := {S | appears b hAtlas t h c (fun l ↦ S ∈ l.globalizations)}
     orbitFrames := fun S ↦ {o | appears b hAtlas t h c (fun l ↦ o ∈ l.orbitFrames S)}
     fullLifts := fun u ↦ {r | appears b hAtlas t h c (fun l ↦ r ∈ l.fullLifts u)}
@@ -55,7 +55,7 @@ def combinedList : LocalData :=
 
 /-- The core has no entries that require previously chosen flags. -/
 theorem combined_core (z : LocalAssumptions (combinedList b hAtlas t h c)) :
-    LocalAssumptions (core b) where
+    LocalAssumptions (core D) where
   __ := z
   primitive := vacant.primitive
   przebinda := vacant.przebinda
@@ -65,7 +65,7 @@ theorem combined_core (z : LocalAssumptions (combinedList b hAtlas t h c)) :
   familySchmidVilonen := vacant.familySchmidVilonen
   topWavefront := vacant.topWavefront
 
-variable [a : LocalAssumptions (core b)]
+variable [a : LocalAssumptions (core D)]
 
 theorem appears_iff (p : LocalData → Prop) :
     appears b hAtlas t h c p ↔ p (onFlags b hAtlas t h c) :=

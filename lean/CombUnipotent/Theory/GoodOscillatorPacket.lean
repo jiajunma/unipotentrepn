@@ -28,7 +28,7 @@ open GoodIntegral
 namespace Geometric
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
-  {r : M.Registered D} {u : LieModels b} (v : Geometric b r u)
+  {r : M.Registered} {u : LieModels b} (v : Geometric b r u)
   (k : Parameter) {Y : Action (M.G k.s k.z)} (hy : Y ∈ (M.atlas k.s k.z).cw)
 
 include v in

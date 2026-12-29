@@ -138,9 +138,11 @@ category. Its proof on a real cover is Theorem~\ref{thm:st_series}.
   \label{prop:gc_verified}
   \lean{BMSZ.Theory.GoodCoinvariant.Models.Registered, BMSZ.Theory.GoodCoinvariant.Models.Registered.stable, BMSZ.Theory.GoodCoinvariant.Models.Registered.howe, BMSZ.Theory.GoodCoinvariant.Models.Registered.finite, BMSZ.Theory.GoodCoinvariant.Models.Registered.related, BMSZ.Theory.GoodCoinvariant.Models.Registered.duality, BMSZ.Theory.GoodCoinvariant.Models.Registered.multiplicity, BMSZ.Theory.Tower.FromPairs, BMSZ.Theory.GoodCoinvariant.Models.Registered.tower}
   \leanok
-  \uses{lem:gc_bilinear,lem:gc_length,lem:hw_real_model}
+  \uses{lem:gc_bilinear,lem:gc_length,lem:hw_real_model,lem:hw_smooth_chart}
   Suppose each allowed pair has the real coordinates of
-  Definition~\ref{def:hw_real_model}.
+  Definition~\ref{def:hw_real_model} and at each valid signature
+  the category has a real chart. Each valid representative there
+  has a composition series.
   The constructed tower satisfies the two directions of Howe
   duality and multiplicity one on the graph used in the induction.
   Its atlas, tensor, and full lift are the ones built from those
@@ -156,20 +158,26 @@ category. Its proof on a real cover is Theorem~\ref{thm:st_series}.
   equality of representative indices. The dimension bound descends
   by the proportionality assertion. The comparison with the
   constructed tower is the identity. This graph argument needs
-  no choice of a composition series.
+  no choice of a composition series. Independently,
+  Lemma~\ref{lem:hw_smooth_chart} gives finite length in the chart.
+  Lemma~\ref{lem:gc_length} selects representatives of its factors
+  and transports the exact sequences while retaining the original
+  label at the top.
 \end{proof}
 
 \begin{lemma}[Inputs used by the quotient tower]
   \label{lem:gc_from_pairs}
   \lean{BMSZ.Theory.Tower.FromPairs.closed, BMSZ.Theory.Tower.FromPairs.source, BMSZ.Theory.Tower.FromPairs.series}
   \leanok
-  \uses{prop:gc_verified,lem:gc_bilinear,lem:gc_length}
+  \uses{prop:gc_verified,lem:gc_bilinear,lem:gc_length,lem:hw_smooth_chart}
   Suppose the given tower is the Hausdorff quotient tower for the
-  indicated categories, representatives and pairs with real
-  coordinates. Full lifting preserves the smooth category, and
-  a common simple target determines the simple source. Finite length
-  in the given categories gives a composition series on the same
-  representative. Each implication uses only its stated input.
+  indicated categories and representatives. Give real coordinates
+  for each allowed pair and an identification of the smooth
+  category with the native one in a real chart at each valid
+  signature. Full lifting preserves the smooth category and a common
+  simple target determines the simple source. At a valid signature
+  every admitted label has a composition series on that very
+  representative. This includes the zero representation.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -179,8 +187,10 @@ category. Its proof on a real cover is Theorem~\ref{thm:st_series}.
   on the two nonzero joint maps. The common
   target gives an isomorphism of the sources. Separation in the
   source atlas gives equality of the labels. For the last assertion
-  take the series in the original category and transport its closed
-  embeddings and open surjections by Lemma~\ref{lem:gc_length}.
+  use the validity witness to select the chart. Apply
+  Lemma~\ref{lem:hw_smooth_chart} and transport the closed embeddings
+  and open surjections by Lemma~\ref{lem:gc_length}. The original
+  label stays at the top. An excluded signature requires no chart.
 \end{proof}
 
 \begin{theorem}[The labels for the actual full lifts]
@@ -191,8 +201,8 @@ category. Its proof on a real cover is Theorem~\ref{thm:st_series}.
   For the six good-parity families the conclusion of
   Theorem~\ref{thm:gt_center} holds with the actual full lift of
   Theorem~\ref{thm:gc_tower} at every row. For the tower input it
-  suffices to give the smooth categories and the real coordinates
-  on every allowed pair.
+  suffices to identify the smooth categories at valid signatures
+  and to supply the real coordinates on every allowed pair.
 \end{theorem}
 \begin{proof}
   \leanok

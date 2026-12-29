@@ -33,37 +33,25 @@ theorem combined_joint {S A : Stage} {x : ℕ} {X : Smooth A} {T : Theta S X x}
   letI := a
   exact joint_howe b hAtlas t h (actualChoices b) r e
 
-/-- The ambient indexing set also lists signatures at which there is
-no parameter. The catalog need not supply charts for those signatures. -/
-def unusedCategories (M : Models) : Set Category :=
-  {C | ∃ s z, ¬ Parameter.Valid s z ∧ C = category (M.atlas s z)}
+/-- Leave precisely the transfer on the actual rows to be proved separately. -/
+def remaining (L : LocalData) : LocalData :=
+  { L with fullLifts := fun _ ↦ ∅ }
 
-def remaining (M : Models) (L : LocalData) : LocalData :=
-  { L with
-    fullLifts := fun _ ↦ ∅
-    smoothCategories := L.smoothCategories ∩ unusedCategories M }
-
-theorem restrict_remaining (M : Models) {L : LocalData} (z : LocalAssumptions L) :
-    LocalAssumptions (remaining M L) where
+theorem restrict_remaining {L : LocalData} (z : LocalAssumptions L) :
+    LocalAssumptions (remaining L) where
   __ := z
   przebinda := vacant.przebinda
-  smoothFinite C hc := z.smoothFinite C hc.1
 
 theorem combined_restore
-    (z : LocalAssumptions (remaining M (combinedList b hAtlas t h c)))
+    (z : LocalAssumptions (remaining (combinedList b hAtlas t h c)))
     (u : Transfers (combinedList b hAtlas t h c)) : LocalAssumptions (combinedList b hAtlas t h c) where
   __ := z
   przebinda := u
-  smoothFinite C hc := by
-    obtain ⟨s,k,rfl⟩ := hc
-    by_cases e : Parameter.Valid s k
-    · exact OscillatorChoice.real_length b hAtlas s k e
-    exact z.smoothFinite _ ⟨⟨s,k,rfl⟩,s,k,e,rfl⟩
 
 theorem combined_iff_real :
     LocalAssumptions (combinedList b hAtlas t h c) ↔
-      LocalAssumptions (remaining M (combinedList b hAtlas t h c)) ∧
+      LocalAssumptions (remaining (combinedList b hAtlas t h c)) ∧
       Transfers (combinedList b hAtlas t h c) :=
-  ⟨fun z ↦ ⟨restrict_remaining M z,z.przebinda⟩,fun ⟨z,u⟩ ↦ combined_restore b hAtlas t h c z u⟩
+  ⟨fun z ↦ ⟨restrict_remaining z,z.przebinda⟩,fun ⟨z,u⟩ ↦ combined_restore b hAtlas t h c z u⟩
 
 end BMSZ.Theory.GoodIntegral.Actual

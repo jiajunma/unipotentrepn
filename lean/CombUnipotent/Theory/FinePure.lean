@@ -35,7 +35,7 @@ structure Data (C : Charts T) (b : BadModel D h L) (r : SmallStandards D q J M G
   registered : family.Registered
   unit : C.Residual (BadGroup.rows xs s) (BadGroup.kind s) (BadGroup.sign xs s)
   setup : Setup r.p.target xs s
-  chart : r.bad.Chart D
+  chart : r.bad.Chart
   split : ∀ a, Split setup chart h (Equiv.cast b.source a) (ind (L.parameter a))
   cartan : SplitX s (nb xs s)
   splitCartan : cartan ∈ D.splitCartans _ _

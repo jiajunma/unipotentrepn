@@ -17,7 +17,7 @@ variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoi
 
 open SiegelRegistered (trim endpoint)
 open SiegelCriterion (empty)
-variable [LocalAssumptions (core b)]
+variable [LocalAssumptions (core D)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
 
@@ -32,7 +32,7 @@ attribute [local instance] SiegelRegistered.assumptions
 /-- The *only* two lists on which classical theorems are invoked in
 this statement both have empty Siegel entries. -/
 theorem empty_lists :
-    (core b).siegel = ∅ ∧ (empty (scope b hAtlas t h F)).siegel = ∅ := ⟨rfl,rfl⟩
+    (core D).siegel = ∅ ∧ (empty (scope b hAtlas t h F)).siegel = ∅ := ⟨rfl,rfl⟩
 
 variable [LocalAssumptions (empty (scope b hAtlas t h F))]
 

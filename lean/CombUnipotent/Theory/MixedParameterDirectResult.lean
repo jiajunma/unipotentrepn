@@ -13,7 +13,7 @@ open scoped Classical ComplexConjugate
 
 namespace Direct
 variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
-  {r : M.Registered D} {f : Key → Bool} {k : Key} {L : A.Linear}
+  {r : M.Registered} {f : Key → Bool} {k : Key} {L : A.Linear}
   {F : TypeAPacket.Linear.Family L} {d : Segment.Data F} {p : Flag b k}
   (H : Direct b r f k d p)
   (v : b.Realized r) (o : Second b r f k (scope b r)) (h : OnGroup b k)

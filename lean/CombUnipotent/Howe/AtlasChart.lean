@@ -1,4 +1,5 @@
 import CombUnipotent.Howe.RealChart
+import CombUnipotent.Theory.GoodCoinvariantLength
 import CombUnipotent.Howe.SmoothSignature
 
 /-! # The real chart of the normalized atlas -/

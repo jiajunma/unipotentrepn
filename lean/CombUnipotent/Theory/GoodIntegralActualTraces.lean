@@ -22,21 +22,21 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 variable (c : CycleDataAt b hAtlas t h) (w : TestsAt b hAtlas t h)
 
 def tracesAt : Set NuclearModel :=
-  {Q | ∃ (a : LocalAssumptions (core b)),
+  {Q | ∃ (a : LocalAssumptions (core D)),
     letI := a
     Q ∈ traceSet b hAtlas t h (actualChoices b) w (canonicalHaar b hAtlas t h (actualChoices b) w)}
 
-theorem tracesAt_eq [a : LocalAssumptions (core b)] :
+theorem tracesAt_eq [a : LocalAssumptions (core D)] :
     tracesAt b hAtlas t h w = traceSet b hAtlas t h (actualChoices b) w (canonicalHaar b hAtlas t h (actualChoices b) w) := by
   ext R
   exact ⟨fun ⟨_,r⟩ ↦ r,fun r ↦ ⟨a,r⟩⟩
 
 def kernelsAt : Set KernelProblem :=
-  {Q | ∃ (a : LocalAssumptions (core b)),
+  {Q | ∃ (a : LocalAssumptions (core D)),
     letI := a
     Q ∈ kernelSet b hAtlas t h (actualChoices b) w (canonicalHaar b hAtlas t h (actualChoices b) w)}
 
-theorem kernelsAt_eq [a : LocalAssumptions (core b)] :
+theorem kernelsAt_eq [a : LocalAssumptions (core D)] :
     kernelsAt b hAtlas t h w = kernelSet b hAtlas t h (actualChoices b) w (canonicalHaar b hAtlas t h (actualChoices b) w) := by
   ext R
   exact ⟨fun ⟨_,r⟩ ↦ r,fun r ↦ ⟨a,r⟩⟩

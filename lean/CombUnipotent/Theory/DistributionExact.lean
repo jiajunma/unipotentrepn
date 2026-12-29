@@ -22,7 +22,7 @@ variable {D : LocalData} [LocalAssumptions D] {G I : Type} [Group G]
     (ha : A ∈ D.characters G) (hc : A.ClosedUnderSubobjects)
 
 theorem of_simple_trace (ha : A ∈ D.characters G) (hc : A.ClosedUnderSubobjects)
-    (hr : A.category ∈ D.smoothCategories) (hx : X ∈ A.cw)
+    (hr : GoodCoinvariant.Length A.category X) (hx : X ∈ A.cw)
     (i : I) (h : A.trace X = A.trace (b.π i)) : Nonempty (Action.Match (b.π i) X) := by
   have e : A.trace X = b.expand (Finsupp.single i 1) := by rw [b.single,one_smul,h]
   obtain ⟨w,hw,he⟩ := b.of_expansion ha hc hr hx e
@@ -38,17 +38,16 @@ theorem of_simple_trace (ha : A ∈ D.characters G) (hc : A.ClosedUnderSubobject
 suffice. Membership of the infinitesimal block is tested solely by
 the zero value of the outside multiplicity. -/
 def characterChart (ha : A ∈ D.characters G) (hc : A.ClosedUnderSubobjects)
-    (hr : A.category ∈ D.smoothCategories)
+    (hr : A.category.FiniteLength)
     (quot : ∀ {U V W : Action G}, ShortExact U V W → V ∈ A.cw → W ∈ A.cw) :
-    b.Chart D where
-  finite := hr
+    b.Chart where
   objects := {Y | Y ∈ A.cw ∧ b.outside ha hc (A.trace Y) = 0}
   cw _ h := h.1
   exact {U V W} e h := by
     have hu := hc e h.1
     have hw := quot e h.1
-    obtain ⟨n,hn,_⟩ := b.outside_length ha hc hu (LocalAssumptions.smoothFinite _ hr U hu)
-    obtain ⟨m,hm,_⟩ := b.outside_length ha hc hw (LocalAssumptions.smoothFinite _ hr W hw)
+    obtain ⟨n,hn,_⟩ := b.outside_length ha hc hu (hr U hu)
+    obtain ⟨m,hm,_⟩ := b.outside_length ha hc hw (hr W hw)
     have H := h.2
     rw [(LocalAssumptions.characterAdditive _ ha).2 _ hu _ h.1 _ hw e,map_add,hn,hm,
       ← Nat.cast_add,Nat.cast_eq_zero,Nat.add_eq_zero_iff] at H
@@ -62,7 +61,7 @@ def characterChart (ha : A ∈ D.characters G) (hc : A.ClosedUnderSubobjects)
       exact ⟨j,simple_match ha h.1 (b.member j) hs (b.simple j) hj.symm⟩
     exact (one_ne_zero H).elim
 
-theorem object_of_expansion (hr : A.category ∈ D.smoothCategories)
+theorem object_of_expansion (hr : A.category.FiniteLength)
     (quot : ∀ {U V W : Action G}, ShortExact U V W → V ∈ A.cw → W ∈ A.cw)
     (hx : X ∈ A.cw) {v : I →₀ ℂ} (h : A.trace X = b.expand v) :
     X ∈ (b.characterChart ha hc hr quot).objects :=

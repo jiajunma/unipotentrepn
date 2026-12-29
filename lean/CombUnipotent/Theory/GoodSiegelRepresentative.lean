@@ -29,7 +29,7 @@ open GoodIntegral
 namespace GoodSiegel.Data
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (m : Data b r) (k : Parameter)
+  {b : Catalog D M} {r : M.Registered} (m : Data b r) (k : Parameter)
 
 set_option maxHeartbeats 1500000 in
 /-- An isomorphism of representations suffices. The plan, the predicted

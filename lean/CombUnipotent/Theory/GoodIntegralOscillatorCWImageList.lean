@@ -35,21 +35,21 @@ inductive TestSpaces (S : Set ClassicalGroup) :
     (G : Type) → [Group G] → CharacterSpace G → Prop
   | actual (R : ClassicalGroup) (r : R ∈ S) : TestSpaces S R.G (characters R)
 
-/-- Only smooth categories and distribution
-characters are added at the ambient groups. -/
+/-- The ambient groups contribute their distribution characters. -/
 def replace (D : LocalData) : LocalData :=
   { D with
     principalGroups := ∅
-    smoothCategories := D.smoothCategories ∪ category '' D.principalGroups
     characters := fun G _ ↦ D.characters G ∪ {X | TestSpaces D.principalGroups G X} }
 
+/-- This general closed-image argument uses length for the category generated
+by the ambient and scalar modules on this group. See #437. -/
 theorem closed (D : LocalData) (a : LocalAssumptions (replace D))
-    (R : ClassicalGroup) (h : R ∈ D.principalGroups) : ClosedAt R :=
-  registered (D := replace D) (.inr ⟨R,h,rfl⟩) (.inr (.actual R h))
+    (R : ClassicalGroup) (h : R ∈ D.principalGroups)
+    (l : (category R).FiniteLength) : ClosedAt R :=
+  derived (D := replace D) (ambient_multiplicity R) (.inr (.actual R h)) l
 
 theorem restore (D : LocalData) (a : LocalAssumptions (replace D)) : LocalAssumptions D :=
   { a with
-    smoothFinite := fun _ h ↦ a.smoothFinite _ (.inl h)
     characterIndependent := fun _ h ↦ a.characterIndependent _ (.inl h)
     characterAdditive := fun _ h ↦ a.characterAdditive _ (.inl h) }
 

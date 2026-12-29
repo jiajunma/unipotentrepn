@@ -16,7 +16,7 @@ open FamilyBounds
 
 namespace Catalog
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  (b : Catalog D M) (r : M.Registered D) (k : Parameter)
+  (b : Catalog D M) (r : M.Registered) (k : Parameter)
 
 /-- The group-theoretic data and the remaining geometric rows.
 The characters, stages, full quotient and seed have all been fixed. -/

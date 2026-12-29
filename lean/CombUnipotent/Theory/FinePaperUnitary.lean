@@ -85,28 +85,28 @@ theorem projected (y : Classes) :
     (Central.Parameters.twice (k.reg y) (k.kill y) (k.nonzero ht))
     (k.nonzero ht) S.add y.property.irr d.tgt k.closed (k.member _ y.property.irr.1)
 
-def comparison : Partial a where
+def comparison (len : d.p.target.category.FiniteLength) : Partial a where
   count := count ht hw
   read := k.read
   Y y := (k.skew ht y).positive
   cw y := (k.projected ht y).1
   simple y := (k.skew ht y).simple y.property.irr
   project y := (k.projected ht y).2
-  compare := k.compare ht
+  compare := k.compare ht len
 
 include hw in
 /-- No ordinary packet count enters here. Counting the full classes
 via an oriented sheet suffices to get actual block membership. -/
-theorem pieces (y : Classes) :
+theorem pieces (len : d.p.target.category.FiniteLength) (y : Classes) :
     ∃! i, Nonempty (Action.Match (d.bad.π i) (k.skew ht y).positive) := by
-  obtain ⟨x,rfl⟩ := (k.comparison ht hw).bijective.2 y
-  let c := k.comparison ht hw
-  exact ⟨Hit.index a x,c.matched x,fun i hi ↦ (c.label x i).mp hi⟩
+  obtain ⟨x,rfl⟩ := ((k.comparison ht hw len).bijective len).2 y
+  let c := k.comparison ht hw len
+  exact ⟨Hit.index a len x,c.matched len x,fun i hi ↦ (c.label len x i).mp hi⟩
 
 include hw in
-theorem selected (y : Classes) :
+theorem selected (len : d.p.target.category.FiniteLength) (y : Classes) :
     ∃! i, i ∈ cut k.pfaffian ∧ Nonempty (Action.Match (d.bad.π i) (k.skew ht y).positive) := by
-  obtain ⟨j,hj,unique⟩ := k.pieces ht hw y
+  obtain ⟨j,hj,unique⟩ := k.pieces ht hw len y
   let l := (k.skew ht y).piece y.property.irr
   let m := hj.some
   have hl : Function.LeftInverse l.project l.embed := l.left
@@ -116,26 +116,26 @@ theorem selected (y : Classes) :
   exact ⟨j,⟨h,hj⟩,fun i hc ↦ unique i hc.2⟩
 
 include ht hw k in
-theorem full_unitary (hu : Unitarizable (T.rep alt (reduced brows alt sig) a.unit.val))
+theorem full_unitary (len : d.p.target.category.FiniteLength) (hu : Unitarizable (T.rep alt (reduced brows alt sig) a.unit.val))
     (y : Classes) : Unitarizable (T.rep alt sig y.val) := by
-  let c := k.comparison ht hw
-  obtain ⟨x,rfl⟩ := c.bijective.2 y
-  have hs := (a.family.ambient.normalized (x,a.unit)).pull (c.full x).some
-  exact hs.unitary a.family.bad a.family.registered hu (c.hit x).property.irr.2
+  let c := k.comparison ht hw len
+  obtain ⟨x,rfl⟩ := (c.bijective len).2 y
+  have hs := (a.family.ambient.normalized (x,a.unit)).pull (c.full len x).some
+  exact hs.unitary a.family.bad a.family.registered hu (c.hit len x).property.irr.2
 
 include hw in
-theorem positive_unitary (hu : Unitarizable (T.rep alt (reduced brows alt sig) a.unit.val))
+theorem positive_unitary (len : d.p.target.category.FiniteLength) (hu : Unitarizable (T.rep alt (reduced brows alt sig) a.unit.val))
     (y : Classes) : Unitarizable (k.skew ht y).positive :=
   piece_unitary ((k.skew ht y).piece y.property.irr) ((k.skew ht y).simple y.property.irr)
-    (k.full_unitary ht hw hu y)
+    (k.full_unitary ht hw len hu y)
 
 include ht hw k in
-theorem unitary [Subsingleton (T.G alt (reduced brows alt sig))] (x : L.model.U) :
+theorem unitary (len : d.p.target.category.FiniteLength) [Subsingleton (T.G alt (reduced brows alt sig))] (x : L.model.U) :
     Unitarizable (a.ind x) := by
-  let c := k.comparison ht hw
-  have m := (c.ordinary x).some.symm.trans (c.matched x).some
-  have hs := TypeAPacket.matched_simple (c.ordinary x).some (d.bad.simple _)
-  exact TypeAPacket.matched_unitary m hs (k.positive_unitary ht hw (origin a.unit.property) _)
+  let c := k.comparison ht hw len
+  have m := (c.ordinary len x).some.symm.trans (c.matched len x).some
+  have hs := TypeAPacket.matched_simple (c.ordinary len x).some (d.bad.simple _)
+  exact TypeAPacket.matched_unitary m hs (k.positive_unitary ht hw len (origin a.unit.property) _)
 
 end BranchData
 
@@ -258,11 +258,11 @@ theorem unitary_of_simple (hu : Unitarizable (T.rep alt (reduced brows alt sig) 
 
 /-- Unitarizability for the literal single-ideal cut, without a
 classification or count of representations of the full group. -/
-theorem single_ideal [Subsingleton (T.G alt (reduced brows alt sig))]
+theorem single_ideal (len : d.p.target.category.FiniteLength) [Subsingleton (T.G alt (reduced brows alt sig))]
     (hc : Connected D (cut k.pfaffian) brows alt sig .I)
     (hs : s = .C ∨ s = .D) (hn : bad xs s ≠ []) (i : cut k.pfaffian) :
     Unitarizable (d.bad.π i.val) := by
-  obtain ⟨f,hf⟩ := k.prop_9_3 hc hs hn
+  obtain ⟨f,hf⟩ := k.prop_9_3 len hc hs hn
   obtain ⟨x,rfl⟩ := f.surjective i
   exact TypeAPacket.matched_unitary (hf x).2.1.some (d.bad.simple _)
     (k.unitary_of_simple (BadGroup.two h hs hn) (origin a.unit.property) x (hf x).1).1

@@ -16,8 +16,8 @@ open scoped Classical ComplexConjugate
 variable {D : LocalData} {M : Models} (b : Catalog D M)
 
 variable {E : LocalData} (env : ∀ s z v, E.enveloping (b s z v).R)
-  [LocalAssumptions D] [LocalAssumptions E] (r : M.Registered D) (u : LieModels b)
-  (r' : M.Registered E)
+  [LocalAssumptions D] [LocalAssumptions E] (r : M.Registered) (u : LieModels b)
+  (r' : M.Registered)
 
 def change : Catalog E M :=
   fun s z v ↦ {b s z v with registered := env s z v}

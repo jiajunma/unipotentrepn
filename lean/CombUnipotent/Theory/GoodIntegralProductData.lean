@@ -38,7 +38,7 @@ end Row
 section Catalog
 open GoodCoinvariant GoodParameter
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (B : Catalog D M)
-  (r : M.Registered D) (u : LieModels B)
+  (r : M.Registered) (u : LieModels B)
 
 /-- No regularity test on any induced representation occurs in this input. -/
 structure ProductData : Prop where
