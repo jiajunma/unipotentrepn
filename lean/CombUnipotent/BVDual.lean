@@ -6,3 +6,6 @@ import CombUnipotent.BVDual.Symbols
 import CombUnipotent.BVDual.Input
 import CombUnipotent.BVDual.Comparison
 import CombUnipotent.BVDual.Application
+import CombUnipotent.BVDual.Registered
+import CombUnipotent.BVDual.Charts
+import CombUnipotent.BVDual.Catalog

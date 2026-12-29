@@ -4439,3 +4439,44 @@
   zero if the negative part is nonempty. Otherwise it is a
   product of affine linear functions of the parameter.
 \end{proof}
+
+\begin{theorem}[The singular vector at integral pairing]
+  \label{thm:av_singular_vector}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.power_ne_zero, BMSZ.Counting.Continuation.AV.Flag.Roots.reflected_relations, BMSZ.Counting.Continuation.AV.Flag.Roots.singular_vector, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_reflection}
+  \leanok
+  \uses{lem:av_simple_rho,lem:av_simple_limit,lem:av_singular_relations,thm:av_verma_pbw,lem:av_central_action}
+  Suppose $\nu(H_\alpha)=m$ is a positive integer for a
+  simple root. For any highest vector $v$ of parameter $\nu$,
+  the vector $f_\alpha^m v$ satisfies the highest relations
+  of parameter $s_\alpha\nu$. In a Verma realization it is
+  nonzero. Thus $\chi_\nu=\chi_{s_\alpha\nu}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The other positive roots kill the whole lowering string.
+  The rank one commutator formula gives zero at step $m$
+  for the remaining positive root, since the original weight
+  there is $m-1$. The Cartan weight follows by subtraction.
+  These tests suffice by decomposing the Borel into generalized
+  weight spaces, whose nonzero parts are root lines.
+  Apply monomial independence and compare the two actions
+  of a central element on the new vector.
+\end{proof}\begin{theorem}[Weyl invariance on the full Cartan dual]
+  \label{thm:av_character_invariant}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.reflection_line, BMSZ.Counting.Continuation.AV.Flag.Roots.character_reflect, BMSZ.Counting.Continuation.AV.Flag.Roots.character_invariant, BMSZ.Counting.Continuation.AV.Flag.Roots.centre_of_separation}
+  \leanok
+  \uses{lem:av_highest_coefficient,thm:av_singular_vector,thm:av_root_geometry,lem:av_string_generators}
+  For all complex parameters and all $w\in W$ we have
+  $\chi_\nu=\chi_{w\nu}$. The only remaining assertion in
+  \#29 is separation of distinct orbits for the canonical
+  central characters.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pass through the parameter along a line in the direction
+  $\alpha/2$, with origin of coroot value $1$. For any
+  central element the two polynomials given by the line and
+  its reflected line agree at every nonnegative integer,
+  hence everywhere. Use generation by simple reflections and
+  uniqueness of the central character at each point.
+\end{proof}
