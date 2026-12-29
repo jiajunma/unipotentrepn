@@ -1443,6 +1443,103 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   required phase precisely when the sign flip acts by $-1$.
 \end{proof}
 
+\begin{theorem}[The compact Cartan tangent space and imaginary roots]
+  \label{thm:am_matrix_tangent}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.MatrixDerivative, BMSZ.Counting.Symmetric.Marked.Cartan.Velocity, BMSZ.Counting.Symmetric.Marked.Cartan.complexTangent, BMSZ.Counting.Symmetric.Marked.Cartan.derivative_basis, BMSZ.Counting.Symmetric.Marked.Cartan.diagonalMap, BMSZ.Counting.Symmetric.Marked.Cartan.diagonalMap_apply, BMSZ.Counting.Symmetric.Marked.Cartan.diagonalMap_injective}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.diagonalMap_coroot, BMSZ.Counting.Symmetric.Marked.constant_pair, BMSZ.Counting.Symmetric.Marked.circle_derivative, BMSZ.Counting.Symmetric.Marked.curve_directions, BMSZ.Counting.Symmetric.Marked.Cartan.ray_derivative, BMSZ.Counting.Symmetric.Marked.Cartan.derivative_of_ray, BMSZ.Counting.Symmetric.Marked.Cartan.derivative_on_lines}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_derivative, BMSZ.Counting.Symmetric.Marked.Cartan.velocity_to_diagonal, BMSZ.Counting.Symmetric.Marked.Cartan.CircleCoordinates, BMSZ.Counting.Symmetric.Marked.Cartan.CircleCoordinates.compact_velocity_iff, BMSZ.Counting.Symmetric.Marked.Cartan.CircleCoordinates.complexTangent_eq, BMSZ.Counting.Symmetric.Marked.Cartan.CircleCoordinates.diagonal_mem_iff, BMSZ.Counting.Symmetric.Marked.Cartan.CircleCoordinates.coroot_mem_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.ray_path, BMSZ.Counting.Symmetric.Marked.Cartan.phase_path, BMSZ.Counting.Symmetric.Marked.Cartan.up_path, BMSZ.Counting.Symmetric.Marked.Cartan.ordinary_coordinates, BMSZ.Counting.Symmetric.Marked.LinearFrame.linear_coordinates, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.unitary_coordinates, BMSZ.Counting.Symmetric.Marked.Cartan.CircleCoordinates.imaginary_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plain_coordinates, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_coordinates}
+  \leanok
+  \uses{thm:am_maximal_compact, thm:am_matrix_compact, thm:am_ordered_roots}
+  In an adapted basis $B$ of any of the linear or unitary
+  real forms, let $K$ be the greatest compact subgroup of
+  the line centralizer, viewed inside the ambient group.
+  Include both unitary sheets. Take the velocities of
+  continuous curves in $K$ through the identity, using
+  derivatives of all matrix coefficients at zero and
+  requiring differentiability of the scalar phase there.
+  Project to the endomorphism coordinate.
+
+  These velocities are exactly the diagonal maps whose
+  entries satisfy the infinitesimal partner equations and
+  have zero real part. Their complex span is the diagonal
+  image of the compact coordinate subspace. In particular
+  the coroot of $e_i-e_j$, for $i\ne j$ in any ordering,
+  belongs to this span precisely for an imaginary pair of
+  the marked involution. The tangent comparison also holds
+  in dimension zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Read the diagonal entries from the coefficient of
+  $B_i$ against the $i$-th coordinate functional. Their
+  derivatives determine every matrix coefficient by
+  linearity and uniqueness of the derivative. Differentiate
+  the equations for conjugate or inverse conjugate
+  partners and the unit norm identities. Conversely, the
+  exponential of each allowed direction stays in the
+  compact torus. Its continuous lift on the determinant
+  sheet has scalar equal to the exponential of half the
+  trace along the ray. This gives all the required curves.
+  Take complex spans and evaluate the coroot by subtracting
+  the two diagonal matrix units.
+\end{proof}
+
+\begin{theorem}[Regularity and growth of the Cartan character families]
+  \label{thm:am_character_regularity}
+  \lean{BMSZ.Counting.Symmetric.Marked.RightEntries, BMSZ.Counting.Symmetric.Marked.right_entries_nhds, BMSZ.Counting.Symmetric.Marked.log_partner, BMSZ.Counting.Symmetric.Marked.logEntries, BMSZ.Counting.Symmetric.Marked.ray_logEntries, BMSZ.Counting.Symmetric.Marked.expLog, BMSZ.Counting.Symmetric.Marked.expLog_one}
+  \lean{BMSZ.Counting.Symmetric.Marked.expLog_contDiff, BMSZ.Counting.Symmetric.Marked.values_continuous, BMSZ.Counting.Symmetric.Marked.values_one, BMSZ.Counting.Symmetric.Marked.phase_continuous, BMSZ.Counting.Symmetric.Marked.Det.ne_other_lift, BMSZ.Counting.Symmetric.Marked.Det.local_lift, BMSZ.Counting.Symmetric.Marked.HasWeight.local_formula}
+  \lean{BMSZ.Counting.Symmetric.Marked.Det.HasLiftWeight.local_formula, BMSZ.Counting.Symmetric.Marked.expLog_derivative, BMSZ.Counting.Symmetric.Marked.weight_curve, BMSZ.Counting.Symmetric.Marked.HasWeight.curve, BMSZ.Counting.Symmetric.Marked.Det.HasLiftWeight.curve, BMSZ.Counting.Symmetric.Marked.EntrySmooth, BMSZ.Counting.Symmetric.Marked.smooth_from_one}
+  \lean{BMSZ.Counting.Symmetric.Marked.EntrySmooth.continuous, BMSZ.Counting.Symmetric.Marked.HasWeight.smooth, BMSZ.Counting.Symmetric.Marked.HasWeight.continuous, BMSZ.Counting.Symmetric.Marked.Det.HasLiftWeight.smooth, BMSZ.Counting.Symmetric.Marked.Det.HasLiftWeight.continuous, BMSZ.Counting.Symmetric.Marked.ray_square, BMSZ.Counting.Symmetric.Marked.exp_derivative_square}
+  \lean{BMSZ.Counting.Symmetric.Marked.HasWeight.square_on_ray, BMSZ.Counting.Symmetric.Marked.HasWeight.norm_square, BMSZ.Counting.Symmetric.Marked.Det.deck_square, BMSZ.Counting.Symmetric.Marked.Det.HasLiftWeight.square, BMSZ.Counting.Symmetric.Marked.Det.HasLiftWeight.norm_square, BMSZ.Counting.Symmetric.Marked.EntryBound, BMSZ.Counting.Symmetric.Marked.zpow_bound}
+  \lean{BMSZ.Counting.Symmetric.Marked.lattice_bound, BMSZ.Counting.Symmetric.Marked.root_bound, BMSZ.Counting.Symmetric.Marked.HasWeight.growth, BMSZ.Counting.Symmetric.Marked.Det.HasLiftWeight.growth, BMSZ.Counting.Symmetric.Marked.RegularWeight, BMSZ.Counting.Symmetric.Marked.HasWeight.regular, BMSZ.Counting.Symmetric.Marked.Det.HasLiftWeight.regular}
+  \lean{BMSZ.Counting.Symmetric.Marked.RegularWeight.comp, BMSZ.Counting.Symmetric.Marked.Ordinary.regular, BMSZ.Counting.Symmetric.Marked.Genuine.regular, BMSZ.Counting.Symmetric.Marked.LinearFrame.regular, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.regular, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plain_regular, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_regular}
+  \leanok
+  \uses{thm:am_ordinary, thm:am_genuine, thm:am_matrix_compact}
+  Let $\chi$ be a scalar character on a coordinate torus
+  or its determinant cover, with prescribed derivatives
+  along the exponential rays of doubled weight
+  $w\in\mathbb Z^n$. On the cover use lifted rays. Write
+  $z_i$ for the diagonal entries of the projection.
+  On every component $\chi$ is continuous and locally
+  admits a smooth extension as a complex function of
+  the $z_i$. On any curve continuous at the identity
+  with differentiable entries of velocities $v_i$, its
+  derivative there is $\sum_i w_i v_i/2$.
+  If $R\geq 1$ bounds all $|z_i|$ and $|z_i^{-1}|$, then
+  \[
+     |\chi|\leq R^{\sum_i|w_i|}.
+  \]
+  These statements apply to every translate on each
+  matrix line group and both unitary sheets, also for
+  the empty torus. No choice of a phase on another
+  component is required.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Near the identity the principal logarithms of the
+  entries satisfy the infinitesimal partner equations.
+  The phase of the lifted exponential is continuous and
+  equals one at the identity. The negative of that phase
+  cannot coincide with the given phase sufficiently near
+  the identity. The ray identities therefore give the
+  local formula $\exp(\sum_i w_i\log z_i/2)$ in both
+  cases. Translate it to any other point and differentiate
+  at the identity.
+
+  Every square in the ordinary group lies in the
+  exponential image, since the signs on the split
+  components square to one. In the covering group every
+  element is either a lifted exponential or its product
+  with the sign flip. Squaring the character on each
+  exponential and taking norms gives
+  $|\chi|^2=|\prod_i z_i^{w_i}|$ throughout the group.
+  Bound the positive and negative powers separately
+  and transport the result through the continuous
+  inverse coordinate maps.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}

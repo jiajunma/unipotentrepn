@@ -22,8 +22,10 @@ return `NEEDS_GPT` if a mathematical step is missing.
    [site limitations](README.md) described for the preview. The adapter makes
    no readiness or peer-acceptance claim. In particular, `accepted_proofs`
    records zero even when the independent verifier passes.
-3. The scheduler shuffles two `codex`, one `kimi` and one `codex-kimi`
-   per block. It preserves an unfinished block across runs under a file lock.
+3. The scheduler shuffles one `codex`, one `kimi` and one `codex-kimi` per
+   new block. It preserves an unfinished block across runs under a file lock.
+   Earlier blocks assigned two Codex tasks per pair of Kimi tasks. Existing
+   reservations, including their pending slots, keep their original policy.
    The paper and calibration populations are separate. It reserves an entire
    batch before the first translation. It keys ownership by the issue and ID
    and by a digest of the binders and proposition with spaces removed. This
@@ -39,8 +41,8 @@ return `NEEDS_GPT` if a mathematical step is missing.
    Single-threaded Lean processes check independent files with read-only imports.
    The shared lean4hpc backend builds and inspects compiled candidates, verifies
    target equivalence, declaration kinds, modules and the axiom allowlist, and
-   performs fresh kernel replay. At most one shared dependency delta is retained.
-   It excludes candidate proofs and replay markers.
+   performs fresh kernel replay. Dependency archives exclude candidate proofs
+   and replay markers.
 6. A passing trial still needs semantic review and integration. Use the project
    workflow for the final file, including a separate fresh lean4hpc replay at
    the production declaration name, source comparison, ledger, blueprint,
@@ -69,13 +71,23 @@ and a runtime environment key. Never source the login proxy in a compute job.
 Only the reviewed translation prompt goes to each service. Issue snapshots,
 project files outside the approved context and credentials stay out of prompts.
 
+Each Kimi client makes its own native HTTPS request through the published
+site proxy. The adapter validates the local site configuration and leaves
+TLS and hostname verification enabled in the client. A separate network
+probe is unnecessary for these clients. A failed connection affects only
+that task, and its service receipt remains visible. Retry affected tasks
+on their assigned route. If the site is congested, limit simultaneous
+Moonshot calls with `--concurrency`, independently of `--cpus`. The Codex
+site worker retains its own mandatory route check.
+
 For [#165](https://github.com/jiajunma/unipotentrepn/issues/165) the translator
 checks Lean elaboration against the supplied proof and signatures before replying.
-The same prompt policy applies on all routes. The Kimi Code model declares its
-[supported efforts](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/config-files)
+The same prompt policy applies on all routes. The temporary Kimi Code profile
+[enables only the maximum level](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/config-files)
 and requests `thinking.effort = max`. The Codex client requests `reasoning.effort = xhigh`
 on the Moonshot Responses endpoint. The [published mapping](https://www.kimi.com/code/docs/en/kimi-code/models)
-maps this to the highest K3.2 Flash setting. The request does not measure server
+maps this to the highest K3.2 Flash setting. The adapter rejects a lower
+effort setting before starting either translator. The request does not measure server
 deliberation. The CSV stores `requested_effort`, `translation_policy` and `timeout_s`.
 Only a separately reported counter populates `reasoning_tokens`. It is part of the
 output total. Do not add it to that total or infer it from response latency.
@@ -120,8 +132,9 @@ Choose limits to match the queue and available CPUs. The two model limits
 bound outstanding site calls and local I/O clients independently per batch.
 `--cpus` bounds the later verification pool. `--timeout` bounds the model
 request or single-file check (600 seconds by default). Lower it for allocations
-of ten minutes or less. For a full batch of 32 distinct goals, the example
-allows sixteen independent site jobs and sixteen clients on the generation node.
+of ten minutes or less. For 24 distinct goals under the equal distribution,
+the example allows eight independent site jobs and sixteen Kimi clients on
+the generation node. A packet of 32 can use all 32 verification cores.
 Reduce the site count to leave room for jobs already in the queue.
 The verification allocation scales down for smaller packets.
 The adapter keeps at most four dependency archives under the private
@@ -150,6 +163,14 @@ handoff never changes the initial allocation. The scheduler stores whether
 the complete prompt changed. For interrupted jobs, inspect all nested job
 receipts before recovering. Ownership stays reserved on ambiguous failures.
 
+In paper mode, record each result before proposing repairs. For a Kimi-owned
+task, try the same client for up to four translations including the original.
+Stop on success. After four unsuccessful translations use a sequential
+Codex handoff. A service failure or a timeout before an answer does not consume
+a translation. Keep these attempts in the time, usage and call statistics.
+Only GPT supplies proof corrections. A request for more guidance consumes
+one translation. Retry Codex-owned tasks on Codex.
+
 A Lean definition can omit section instances retained by a theorem. For that
 specific mismatch, `reconcile RUN TASK -P FROZEN_PROJECT --request REQUEST`
 requires an independent fresh job on the exact same candidate with the
@@ -172,6 +193,30 @@ transcript or proof term belongs in a metrics export.
 attempts, actual clients, task families, original owners and handoffs, and
 rejects inconsistent repair chains. The optional CSV path must be new.
 Use `--mode calibration` to examine commissioning separately.
+
+Use `stats --from-block N --through-block M` for an inclusive cohort of
+initial assignments and all their retries. The unfinished run list still
+covers the whole mode. `by_call` includes transport failures and
+`by_translation` skips calls without a translator response. For each of
+rounds one through four, `conditional` divides successes by the number of
+tasks reaching that round. `cumulative` divides all original-route successes
+through that round by the original task count. Missing follow-up leaves the
+point rate null and gives lower and upper bounds. Transferred successes
+belong to the receiving route. These are observed sequential rates with
+feedback. They do not assume independent samples.
+
+## Commit attribution
+
+Group accepted translations by their final client and keep GPT-written
+infrastructure and mathematics separate. Use local, non-deliverable Git
+author identities `GPT <gpt@formal-geyser.invalid>` and
+`Kimi <kimi@formal-geyser.invalid>`. Mark each proof commit with an
+`FG-Client` trailer (`codex`, `kimi`, or `codex-kimi`). A Kimi attempt
+followed by a successful Codex takeover has GPT as author. Include the
+declaration names and identify the takeover. Record only public mathematical
+metadata in Git. For proof volume, count the final accepted bodies separately
+from the GPT-authored statements, imports, documentation and discarded drafts.
+Git line totals for complete declarations also include their headers.
 
 - Count distinct first assignments. Calculate first-pass rates only over
   those assignments. Group follow-up effort by initial owner when measuring

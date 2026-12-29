@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 12 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 152 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 156 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -99,6 +99,13 @@ applies the result to both inputs of the pairing. The
 [Howe work plan](HOWE.md) separates closure from the graph in
 [#27](https://github.com/jiajunma/unipotentrepn/issues/27).
 
+For [compact sources](../../CombUnipotent/Howe/CompactIntegral.lean)
+the two lift projections have the same kernel. Each such step in
+[the actual recursion](../../CombUnipotent/Howe/CompactRow.lean) gives
+unitarity and the growth order of Theorem 10.9. See [#170](https://github.com/jiajunma/unipotentrepn/issues/170)
+and [#179](https://github.com/jiajunma/unipotentrepn/issues/179) for
+the fixed vector test and its first application.
+
 [Degree zero](../../CombUnipotent/Howe/VacuumGraph.lean) in
 [#105](https://github.com/jiajunma/unipotentrepn/issues/105) gives
 continuous multiplicity one for simple sources containing the inverse
@@ -150,7 +157,8 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 | HCP | P1 | [#24](https://github.com/jiajunma/unipotentrepn/issues/24) | Recover a primitive annihilator for a simple Harish-Chandra pair | [#22](https://github.com/jiajunma/unipotentrepn/issues/22), [#23](https://github.com/jiajunma/unipotentrepn/issues/23) |
 | TS | P1 | [#25](https://github.com/jiajunma/unipotentrepn/issues/25) | Compare PBW symbols before and after a finite tensor product | — |
 | RLI | P1 | [#153](https://github.com/jiajunma/unipotentrepn/issues/153) | Lift every positive root reflection to the adjoint group and the enveloping algebra | — |
-| RG | P1 | [#28](https://github.com/jiajunma/unipotentrepn/issues/28) | Prove the Weyl stabilizer and regular direction facts for reductive flags | [#43](https://github.com/jiajunma/unipotentrepn/issues/43), [#153](https://github.com/jiajunma/unipotentrepn/issues/153) |
+| WST | P1 | [#183](https://github.com/jiajunma/unipotentrepn/issues/183) | Prove the point stabilizer theorem for locally finite systems of reflection hyperplanes | — |
+| RG | P1 | [#28](https://github.com/jiajunma/unipotentrepn/issues/28) | Prove the Weyl stabilizer and regular direction facts for reductive flags | [#43](https://github.com/jiajunma/unipotentrepn/issues/43), [#153](https://github.com/jiajunma/unipotentrepn/issues/153), [#183](https://github.com/jiajunma/unipotentrepn/issues/183) |
 | CTR | P1 | [#29](https://github.com/jiajunma/unipotentrepn/issues/29) | Prove the Harish-Chandra centre theorem in Verma normalization | [#28](https://github.com/jiajunma/unipotentrepn/issues/28) |
 | WCI | P1 | [#30](https://github.com/jiajunma/unipotentrepn/issues/30) | Prove Weyl invariance of finite tensor weight multisets | — |
 | DWM | P1 | [#155](https://github.com/jiajunma/unipotentrepn/issues/155) | Construct the finite simple modules of dominant integral highest weight on reductive flags | — |
@@ -220,12 +228,14 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | HPM | P1 | [#181](https://github.com/jiajunma/unipotentrepn/issues/181) | Prove the paired quotient form of real Howe duality on the completed tensor product | [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#64](https://github.com/jiajunma/unipotentrepn/issues/64), [#65](https://github.com/jiajunma/unipotentrepn/issues/65), [#27](https://github.com/jiajunma/unipotentrepn/issues/27) |
 | HIC | P1 | [#173](https://github.com/jiajunma/unipotentrepn/issues/173) | Prove Przebinda’s central character transfer on the real oscillator rows of JAMS 10.7 | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) |
 | HTR | P1 | [#154](https://github.com/jiajunma/unipotentrepn/issues/154) | Realize the six smooth recursions of JAMS (3.16) on the actual groups | [#145](https://github.com/jiajunma/unipotentrepn/issues/145) |
+| HCS | P1 | [#170](https://github.com/jiajunma/unipotentrepn/issues/170) | Identify the full and integral smooth theta lifts for compact sources | [#154](https://github.com/jiajunma/unipotentrepn/issues/154) |
+| HTO | P1 | [#179](https://github.com/jiajunma/unipotentrepn/issues/179) | Prove nonvanishing, unitarity, decay and simplicity of the one-row smooth theta lifts | [#170](https://github.com/jiajunma/unipotentrepn/issues/170) |
 | ACO | P1 | [#39](https://github.com/jiajunma/unipotentrepn/issues/39) | Prove the closure order for full classical nilpotent orbits | [#51](https://github.com/jiajunma/unipotentrepn/issues/51), [#52](https://github.com/jiajunma/unipotentrepn/issues/52) |
 | ACG | P1 | [#51](https://github.com/jiajunma/unipotentrepn/issues/51) | Port the classical dominance covers and prove generation by five row moves | — |
 | ACD | P1 | [#52](https://github.com/jiajunma/unipotentrepn/issues/52) | Realize the five classical row changes by skew nilpotent specializations | — |
 | TYDEL | P1 | [#79](https://github.com/jiajunma/unipotentrepn/issues/79) | Compute the type A imaginary root shift and the corrected coset tests | — |
 | TYTOR | P1 | [#80](https://github.com/jiajunma/unipotentrepn/issues/80) | Identify the full type A character families on the ordinary Cartan tori | [#79](https://github.com/jiajunma/unipotentrepn/issues/79) |
-| ACV | P1 | [#49](https://github.com/jiajunma/unipotentrepn/issues/49) | Compare the PBW annihilator variety with the good filtration bound | [#149](https://github.com/jiajunma/unipotentrepn/issues/149), [#150](https://github.com/jiajunma/unipotentrepn/issues/150), [#151](https://github.com/jiajunma/unipotentrepn/issues/151) |
+| ACV | P1 | [#49](https://github.com/jiajunma/unipotentrepn/issues/49) | Compare the PBW annihilator variety with the good filtration bound | [#149](https://github.com/jiajunma/unipotentrepn/issues/149), [#150](https://github.com/jiajunma/unipotentrepn/issues/150), [#151](https://github.com/jiajunma/unipotentrepn/issues/151), [#39](https://github.com/jiajunma/unipotentrepn/issues/39) |
 | ACL | P1 | [#50](https://github.com/jiajunma/unipotentrepn/issues/50) | Prove finite length for the full algebraic Fock quotient | — |
 | ACE | P1 | [#53](https://github.com/jiajunma/unipotentrepn/issues/53) | Prove invariant evaluation on every affine homogeneous space of a classical compact cover | [#103](https://github.com/jiajunma/unipotentrepn/issues/103) |
 | ACT | P1 | [#54](https://github.com/jiajunma/unipotentrepn/issues/54) | Prove the smooth reduced fibre criterion by exactness in the middle | — |
@@ -240,7 +250,7 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | ACM | P1 | [#138](https://github.com/jiajunma/unipotentrepn/issues/138) | Compare the actual commutative lift and the good filtration bound on arbitrary central characters | [#56](https://github.com/jiajunma/unipotentrepn/issues/56), [#137](https://github.com/jiajunma/unipotentrepn/issues/137), [#55](https://github.com/jiajunma/unipotentrepn/issues/55), [#53](https://github.com/jiajunma/unipotentrepn/issues/53) |
 | ACX | P1 | [#149](https://github.com/jiajunma/unipotentrepn/issues/149) | Induce good filtrations through exact Harish-Chandra sequences and add their cycles | [#137](https://github.com/jiajunma/unipotentrepn/issues/137) |
 | ACP | P1 | [#150](https://github.com/jiajunma/unipotentrepn/issues/150) | Send the symbol support of every good filtration into the PBW annihilator variety | [#171](https://github.com/jiajunma/unipotentrepn/issues/171), [#149](https://github.com/jiajunma/unipotentrepn/issues/149) |
-| ACY | P1 | [#151](https://github.com/jiajunma/unipotentrepn/issues/151) | Meet the dense annihilator orbit on the slice for an irreducible classical module | – |
+| ACY | P1 | [#151](https://github.com/jiajunma/unipotentrepn/issues/151) | Meet the dense annihilator orbit on the slice for an irreducible classical module | [#150](https://github.com/jiajunma/unipotentrepn/issues/150) |
 | ACJ | P1 | [#156](https://github.com/jiajunma/unipotentrepn/issues/156) | Apply the commutative comparison to the algebraic orbit bundles with complex coefficients | [#138](https://github.com/jiajunma/unipotentrepn/issues/138), [#131](https://github.com/jiajunma/unipotentrepn/issues/131) |
 | ACA | P1 | [#171](https://github.com/jiajunma/unipotentrepn/issues/171) | Compare JAMS Definition 8.1 with modules on the actual affine slice | [#137](https://github.com/jiajunma/unipotentrepn/issues/137) |
 | TYCOV | P1 | [#90](https://github.com/jiajunma/unipotentrepn/issues/90) | Classify genuine families on the determinant covers of type A Cartan tori | [#80](https://github.com/jiajunma/unipotentrepn/issues/80) |

@@ -212,6 +212,8 @@ def main():
     stats.add_argument("--mode", choices=("paper", "calibration"), default="paper")
     stats.add_argument("--prices", type=Path, help="CNY per million tokens, keyed by model")
     stats.add_argument("--csv", type=Path, help="create a new metrics-only CSV")
+    stats.add_argument("--from-block", type=int, default=1, help="first assignment block, inclusive")
+    stats.add_argument("--through-block", type=int, help="last assignment block, inclusive")
     args = parser.parse_args()
     if args.action == "run":
         result = start(args)

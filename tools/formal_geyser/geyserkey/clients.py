@@ -1,9 +1,7 @@
 """One external, tool-free Lean translation per attempt. Never log a CLI transcript."""
 
 from functools import lru_cache
-import http.client
 import socket
-import ssl
 import json
 import os
 import re
@@ -61,25 +59,13 @@ def allocation():
     return min(len(os.sched_getaffinity(0)), int(os.environ["SLURM_CPUS_PER_TASK"]))
 
 
-def kimi_preflight():
-    allocation()
-    _, site = codex_api()
-    site.site_proxy()
-    connection = http.client.HTTPSConnection(*site.SITE_ADDRESS, timeout=12,
-                                              context=ssl.create_default_context())
-    connection.set_tunnel(HOST, 443)
-    try:
-        connection.connect()
-        return "tls_ok"
-    except (OSError, http.client.HTTPException):
-        return "tls_failed"
-    finally:
-        connection.close()
-
-
 def configuration(kind, root, env, codex):
     """Only the model client receives site variables. Tool and model homes are empty."""
     model = KMODEL
+    if kind not in ("kimi", "codex-kimi"):
+        raise ValueError("unknown_client")
+    if EFFORT.get(kind) != ("max" if kind == "kimi" else "xhigh"):
+        raise ValueError("maximum_effort_required")
     if kind == "kimi":
         env["KIMI_CODE_HOME"] = str(root)
         env["KIMI_CODE_DISABLE_TELEMETRY"] = "1"
@@ -93,7 +79,7 @@ provider = "moonshot"
 model = "{model}"
 max_context_size = 262144
 capabilities = ["thinking", "always_thinking", "tool_use"]
-support_efforts = ["low", "high", "max"]
+support_efforts = ["max"]
 default_effort = "{EFFORT[kind]}"
 [thinking]
 enabled = true
@@ -111,8 +97,6 @@ max_steps_per_turn = 1
         )
         return [str(KIMI), "--agent-file", str(agent), "-m", model,
                 "-p", "--stdin", "--output-format", "stream-json"]
-    if kind != "codex-kimi":
-        raise ValueError("unknown_client")
     env["CODEX_HOME"] = str(root)
     env["CODEX_SQLITE_HOME"] = str(root)
     (root / "config.toml").write_text(f"""model = "{model}"
@@ -244,6 +228,8 @@ def moonshot(kind, prompt, timeout):
         if not ver or version.returncode:
             return dict(result, error="cli_version")
         result["version"] = ver[1].decode()
+        # The CLI opens one HTTPS request through the published HTTP proxy.
+        # Certificate and hostname verification stay with the native client.
         env.update(site.site_proxy())
         env["HPC_MOONSHOT_KEY"] = KEY.read_text().strip()
         result["generation_started"] = time.time()

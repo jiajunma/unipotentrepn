@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 
 import fgkey
-from geyserkey import clients, measure, queue, references, report, verify
+from geyserkey import clients, measure, queue, references, report, verify, worker
 
 HERE = Path(__file__).resolve().parent
 
@@ -66,13 +66,63 @@ class ReservationTests(Scratch):
 
     def test_cross_submission_ratio(self):
         rows = []
-        for a, b in [(0, 1), (1, 7), (7, 8), (8, 20)]:
+        for a, b in [(0, 1), (1, 7), (7, 8), (8, 21)]:
             rows.extend(self.assign(range(a, b), str(a)))
-        for start in range(0, 20, 4):
-            block = rows[start:start + 4]
-            self.assertCountEqual([r["client"] for r in block], queue.BLOCK)
+        for start in range(0, 21, 3):
+            block = rows[start:start + 3]
+            self.assertCountEqual([r["client"] for r in block], ["codex", "kimi", "codex-kimi"])
+            self.assertEqual({r["distribution"] for r in block}, {"1:1:1"})
             self.assertEqual(len({r["seed"] for r in block}), 1)
-            self.assertEqual({r["block"] for r in block}, {start // 4 + 1})
+            self.assertEqual({r["block"] for r in block}, {start // 3 + 1})
+
+    def test_policy_transition_finishes_legacy_block(self):
+        ledger = self.root / "assignments.json"
+        old = dict(blocks=5, remaining=["codex"], seed="old")
+        queue.save(ledger, dict(ids={}, owners={}, pools=dict(calibration=old)))
+        last, *fresh = self.assign(range(4), "x")
+        self.assertEqual((last["distribution"], last["block"], last["client"]), ("2:1:1", 5, "codex"))
+        self.assertEqual({r["block"] for r in fresh}, {6})
+        self.assertCountEqual([r["client"] for r in fresh], queue.BLOCK)
+
+    def test_four_translations_before_transfer(self):
+        b = packet(1, 2, 3)
+        b.update(mode="paper", issue=20, revision="a"*40)
+        for task in b["tasks"]:
+            task["item"] = "C-2.5"
+        def reserve(r, **kw):
+            return queue.assign(self.root, b, str(r)*24, **kw)
+        first = reserve(1)
+        pos = next(i for i, t in enumerate(first) if t["client"] == "kimi")
+        b["tasks"] = [b["tasks"][pos]]
+        row = first[pos]
+        for i, reason in enumerate(["lean_error", "service_error", "needs_gpt", "lean_error"], 1):
+            queue.save(self.root / (row["run"] + ".json"),
+                       dict(run=row["run"], rows=[dict(row, status=reason)]))
+            with self.assertRaisesRegex(ValueError, "translation four"):
+                reserve(i+1, retry=row["run"], handoff=True)
+            row, = reserve(i+1, retry=row["run"])
+            self.assertEqual(row["client"], "kimi")
+        queue.save(self.root / (row["run"] + ".json"),
+                   dict(run=row["run"], rows=[dict(row, status="lean_error")]))
+        with self.assertRaisesRegex(ValueError, "Codex handoff"):
+            reserve(6, retry=row["run"])
+        last, = reserve(6, retry=row["run"], handoff=True)
+        self.assertEqual((last["client"], last["attempt"], last["block"]), ("codex", 6, 1))
+
+    def test_sequential_pass_and_censoring(self):
+        def chain(key, *statuses):
+            return [dict(key=key, attempt=i, status=s, first_client="kimi", client="kimi")
+                    for i, s in enumerate(statuses, 1)]
+        rows = (chain("a", "verified") + chain("b", "service_error", "lean_error", "verified")
+                + chain("c", "lean_error", "lean_error", "needs_gpt", "verified"))
+        a, b, c, d = measure.pass_curves(rows)["kimi"]["rounds"]
+        self.assertEqual((a["conditional"], b["conditional"], c["conditional"]), (0.333333, .5, 0))
+        self.assertEqual((b["cumulative"], d["cumulative"]), (0.666667, 1))
+        self.assertEqual(measure.pass_curves(rows, count_calls=True)["kimi"]["rounds"][1]["new_pass"], 0)
+        rows[-1]["client"] = "codex"
+        last = measure.pass_curves(rows)["kimi"]["rounds"][-1]
+        self.assertIsNone(last["cumulative"])
+        self.assertEqual((last["incomplete"], last["lower"], last["upper"]), (1, .666667, 1))
 
     def test_preflight_has_no_reservations(self):
         self.assertIsNone(self.assign(range(4), "a", preview=True))
@@ -92,7 +142,7 @@ class ReservationTests(Scratch):
             self.assertEqual(sum(bool(v) for v in pool.map(reserve, range(1, 9))), 1)
         book = queue.read(self.root / "assignments.json")
         self.assertEqual(len(book["owners"]), 2)
-        self.assertEqual(len(book["pools"]["calibration"]["remaining"]), 2)
+        self.assertEqual(len(book["pools"]["calibration"]["remaining"]), 1)
 
     def test_atomic_duplicate_and_alias(self):
         self.assign([1], "a")
@@ -135,6 +185,32 @@ class ReservationTests(Scratch):
 
 
 class BoundaryTests(Scratch):
+    def test_one_connection_failure_leaves_other_translators_running(self):
+        b = packet(1, 2, 3)
+        schedule = queue.assign(self.root, b, "fake")
+        calls = []
+        def direct(client, prompt, timeout):
+            calls.append(client)
+            if client == "kimi":
+                return dict(complete=False, error="connection_timeout")
+            return dict(complete=True, answer="by rfl")
+        def admit(batch, issues, project, revision, dispatch):
+            return {}, dispatch({})
+        request = dict(timeout=600, python="stub", group="test", revision="a"*40,
+                       project=str(self.root), issues=None, concurrency=2, site_concurrency=1)
+        with patch("geyserkey.intake.admit", side_effect=admit), \
+                patch.object(worker, "assign", return_value=schedule), \
+                patch.object(clients, "moonshot", side_effect=direct), \
+                patch.object(clients, "codex", return_value=dict(complete=True, answer="by rfl")), \
+                patch.object(clients.socket, "create_connection") as probe:
+            gen = worker.generate(self.root, request, b, 2)
+            probe.assert_not_called()
+        self.assertCountEqual(calls, ["kimi", "codex-kimi"])
+        self.assertEqual(gen["route"], "official_proxy")
+        self.assertEqual({r["client"]: r["status"] for r in gen["rows"]},
+                         {"kimi": "service_error", "codex-kimi": "review", "codex": "review"})
+        self.assertEqual(len(list((self.root/"candidates").glob("*.lean"))), 2)
+
     def test_missing_or_repeated_mathematics(self):
         for change in [dict(proof_by_gpt=""), dict(statement=""), dict(unreviewed="x"),
                        dict(id="../bad"), dict(item="unindexed")]:
@@ -188,6 +264,12 @@ class BoundaryTests(Scratch):
                 self.assertEqual(run.call_args.args[0][-2:], ["plan", "--help"])
         clients.short_queue.cache_clear()
 
+    def test_maximum_effort_required(self):
+        for client in clients.EFFORT:
+            with patch.dict(clients.EFFORT, {client: "high"}):
+                with self.assertRaisesRegex(ValueError, "maximum_effort_required"):
+                    clients.configuration(client, self.root, {}, "codex")
+
     def test_official_endpoints(self):
         for client in ("kimi", "codex-kimi"):
             env = {}
@@ -197,7 +279,7 @@ class BoundaryTests(Scratch):
             self.assertNotIn("clash", cfg.lower())
             self.assertNotIn("HPC_MOONSHOT_KEY", env)
             if client == "kimi":
-                self.assertIn('support_efforts = ["low", "high", "max"]', cfg)
+                self.assertIn('support_efforts = ["max"]', cfg)
                 self.assertIn('default_effort = "max"', cfg)
                 self.assertIn('\neffort = "max"', cfg)
                 self.assertIn("tools: []", (self.root / "translate.md").read_text())

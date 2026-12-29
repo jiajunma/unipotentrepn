@@ -1,9 +1,22 @@
 import CombUnipotent.AC.Equivariant
-import CombUnipotent.AC.SliceModules
+import CombUnipotent.Analysis.IntegralCycleComparison
+import CombUnipotent.Analysis.IntegralThetaRegular
 
 /-! # The slice coordinate ring and its conjugation action -/
 
 noncomputable section
+namespace BMSZ.AC.Mixed
+open Analysis.SectionTen.Moment
+
+variable {V : Type} [AddCommGroup V] [Module ℂ V]
+
+/-- Factorization through the coordinate ring of the vector space
+of noncompact directions, with all ambient linear forms as generators. -/
+def OnSlice (Q : ClassicalSpace V) (M : Type) [AddCommGroup M] [Module (Poly V) M] : Prop :=
+  ∀ p : Poly V, (∀ x ∈ Q.p, ev x p = 0) → p ∈ Module.annihilator (Poly V) M
+
+end BMSZ.AC.Mixed
+
 namespace BMSZ.AC.Affine
 open Module Analysis.SectionTen.Moment OrbitFibre OrbitFibre.Polarized
 open ClassicalSpace ClassicalSpace.PolarOrbit Cycle Cayley.KS

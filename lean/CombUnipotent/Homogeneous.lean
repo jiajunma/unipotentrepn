@@ -179,3 +179,15 @@ import CombUnipotent.Homogeneous.StarGenerator
 import CombUnipotent.Homogeneous.FreeMarking
 import CombUnipotent.Homogeneous.DataClasses
 import CombUnipotent.Homogeneous.DataTransfer
+import CombUnipotent.Homogeneous.FreeComparison
+import CombUnipotent.Homogeneous.ThetaVacua
+import CombUnipotent.Homogeneous.VerticalData
+import CombUnipotent.Homogeneous.HorizontalMarks
+import CombUnipotent.Homogeneous.Proposition94
+import CombUnipotent.Homogeneous.DataValue
+import CombUnipotent.Homogeneous.DeterminantDatum
+import CombUnipotent.Homogeneous.DeterminantLabel
+import CombUnipotent.Homogeneous.DeterminantFibre
+import CombUnipotent.Homogeneous.DeterminantData
+import CombUnipotent.Homogeneous.DeterminantSquare
+import CombUnipotent.Homogeneous.DeterminantTransfer

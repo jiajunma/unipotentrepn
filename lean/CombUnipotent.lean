@@ -637,6 +637,9 @@ import CombUnipotent.CountingProof.CartanCentralizer
 import CombUnipotent.CountingProof.CartanDeterminant
 import CombUnipotent.CountingProof.CartanSpecial
 import CombUnipotent.CountingProof.CartanConjugacy
+import CombUnipotent.CountingProof.CartanVeryEven
+import CombUnipotent.CountingProof.BlockShuffle
+import CombUnipotent.CountingProof.BlockVolume
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
@@ -1035,6 +1038,21 @@ import CombUnipotent.Symmetric.MarkedIrrepTwist
 import CombUnipotent.Symmetric.MarkedIrrepCoordinates
 import CombUnipotent.Symmetric.MarkedLineIrrep
 import CombUnipotent.Symmetric.MarkedSimpleAction
+import CombUnipotent.Symmetric.MarkedMatrixVelocity
+import CombUnipotent.Symmetric.MarkedCircleDifferential
+import CombUnipotent.Symmetric.MarkedDiagonalVelocity
+import CombUnipotent.Symmetric.MarkedCircleCoordinates
+import CombUnipotent.Symmetric.MarkedCircleLift
+import CombUnipotent.Symmetric.MarkedMatrixDirections
+import CombUnipotent.Symmetric.MarkedSheetDirections
+import CombUnipotent.Symmetric.MarkedLogEntries
+import CombUnipotent.Symmetric.MarkedLogLift
+import CombUnipotent.Symmetric.MarkedWeightCurve
+import CombUnipotent.Symmetric.MarkedWeightSmooth
+import CombUnipotent.Symmetric.MarkedWeightSquare
+import CombUnipotent.Symmetric.MarkedWeightGrowth
+import CombUnipotent.Symmetric.MarkedRegularFamily
+import CombUnipotent.Symmetric.MarkedRegularMatrix
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
@@ -2904,6 +2922,10 @@ import CombUnipotent.Annihilator.OrbitDrop
 import CombUnipotent.Annihilator.OrbitLeading
 import CombUnipotent.Annihilator.DominantModules
 import CombUnipotent.Annihilator.VermaGenerator
+import CombUnipotent.Annihilator.GeneratorBasis
+import CombUnipotent.Annihilator.FiniteWords
+import CombUnipotent.Annihilator.VermaProper
+import CombUnipotent.Annihilator.HighestBasis
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar
@@ -2945,6 +2967,7 @@ import CombUnipotent.Annihilator.OrbitEquality
 import CombUnipotent.Annihilator.VermaEigen
 import CombUnipotent.Annihilator.WeightLinkage
 import CombUnipotent.Annihilator.VermaTriangle
+import CombUnipotent.Annihilator.SimpleNumerator
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5392,6 +5415,8 @@ import CombUnipotent.Howe.SmoothFinite
 import CombUnipotent.Howe.SmoothScope
 import CombUnipotent.Howe.SmoothLine
 import CombUnipotent.Howe.SmoothRowHead
+import CombUnipotent.Howe.CompactSourceUnitary
+import CombUnipotent.Howe.CompactFixed
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
@@ -5885,6 +5910,7 @@ import CombUnipotent.AC.MixedBound
 import CombUnipotent.AC.BundleBound
 import CombUnipotent.AC.HCBoundedCycles
 import CombUnipotent.AC.AffineBound
+import CombUnipotent.AC.PBWPower
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open
