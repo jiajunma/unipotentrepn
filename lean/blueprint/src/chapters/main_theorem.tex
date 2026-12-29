@@ -2303,6 +2303,97 @@
   coefficient at zero gives $2iL(Dx)=inL(x)$.
 \end{proof}
 
+\section{The gap for dual block weights}
+
+\begin{definition}[Blocks and dual weights]
+  \label{def:jams_dual_weights}
+  \lean{BMSZ.Theory.Paper.JAMS.BlockAdjoints, BMSZ.Theory.Paper.JAMS.Minimal.DualWeight}
+  \leanok
+  Write $a,b$ for disjoint injective indexings of two blocks
+  of sizes $p,q$. Put $D=D_a$ and assume $D_b=-D$.
+  A form has the compact adjoints if within each block
+  $E_{ij}$ is adjoint to $E_{ji}$. A real weight $\lambda$
+  is attained if some nonzero continuous linear functional
+  satisfies $LD=\lambda L$.
+\end{definition}
+
+\begin{theorem}[Exclusion of the open middle interval]
+  \label{thm:jams_block_gap}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.difference_inequality, BMSZ.Theory.Paper.JAMS.Minimal.sum_difference_inequality, BMSZ.Theory.Paper.JAMS.Minimal.sum_form_expansion}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.nonnegative_diagonal_le, BMSZ.Theory.Paper.JAMS.Minimal.adjoint_square_sum, BMSZ.Theory.Paper.JAMS.Minimal.trace_weight_square}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.block_weight_square, BMSZ.Theory.Paper.JAMS.Minimal.casimir_interval, BMSZ.Theory.Paper.JAMS.Minimal.larger_block_ne}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.choose_large_weight, BMSZ.Theory.Paper.JAMS.Minimal.trace_adjoint, BMSZ.Theory.Paper.JAMS.Minimal.opposite_form_weight}
+  \lean{BMSZ.Theory.Paper.JAMS.trace_norm_bound, BMSZ.Theory.Paper.JAMS.one_block_bound, BMSZ.Theory.Paper.JAMS.block_weight_gap}
+  \leanok
+  Assume $p+q\ge3$ and the shifted minors.
+  Let $B$ be a positive semidefinite form with a positive
+  diagonal value, the compact adjoints and
+  $B(x,Dy)=\lambda B(x,y)$ with real $\lambda$.
+  Then $|\lambda|\ge r=\max(p,q)/2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the larger block, of size $m\ge2$. Its trace has
+  weight $\lambda$ or $-\lambda$. Positivity on pairwise
+  differences gives $\|\sum v_i\|^2\le m\sum\|v_i\|^2$ in the
+  seminorm from $B$. Take the diagonal entries applied to a
+  vector of positive norm and add the other squared norms.
+  By the compact adjoints and Theorem~\ref{thm:jams_block_polynomials},
+  after division by the squared norm of the vector,
+  \[
+     \lambda^2\le m\bigl(\lambda^2-m(m-1)/4\bigr).
+  \]
+  Cancel $m-1$ to get the bound.
+\end{proof}
+
+\begin{lemma}[Precomposition in the outer interval]
+  \label{lem:jams_weight_descent}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.block_raises, BMSZ.Theory.Paper.JAMS.Minimal.block_lowers, BMSZ.Theory.Paper.JAMS.Minimal.nonzero_first_factor}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.dual_shift_down, BMSZ.Theory.Paper.JAMS.Minimal.dual_product, BMSZ.Theory.Paper.JAMS.Minimal.dual_product_nonzero}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.half_larger_one, BMSZ.Theory.Paper.JAMS.Minimal.same_outer_interval, BMSZ.Theory.Paper.JAMS.Minimal.descend_interval}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.endpoint_gap, BMSZ.Theory.Paper.JAMS.Minimal.entry_lowers, BMSZ.Theory.Paper.JAMS.Minimal.dual_weight_step}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.endpoint_vanishes, BMSZ.Theory.Paper.JAMS.Minimal.reach_endpoint}
+  \leanok
+  Suppose the entries are continuous, satisfy the matrix
+  brackets and shifted minors, and every attained weight
+  satisfies the gap. From any attained weight $\lambda\ge r$
+  one reaches $r$. Every functional there vanishes on all
+  images of $R_{ij}=E_{a(i)b(j)}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $F_{ij}=E_{b(j)a(i)}$. Since $[D,R_{ij}]=R_{ij}$,
+  nonzero precomposition with $R_{ij}$ lowers the weight by one.
+  Above $r$ some precomposition is nonzero because
+  $\sum R_{ij}F_{ij}$ acts on the functional by
+  $-(\lambda-p/2)(\lambda-q/2)$. The gap and $r\ge1$ keep
+  this step in the positive interval. Induct on an integer
+  strictly greater than $\lambda-r$. At $r$ the next
+  weight is forbidden by the gap.
+\end{proof}
+
+\begin{theorem}[An extremal continuous functional]
+  \label{thm:jams_extremal_weight}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.one_side_weight, BMSZ.Theory.Paper.JAMS.Minimal.opposite_dual_weight, BMSZ.Theory.Paper.JAMS.Minimal.dual_weight_neg}
+  \lean{BMSZ.Theory.Paper.JAMS.reverse_gap, BMSZ.Theory.Paper.JAMS.extremal_block_weight}
+  \leanok
+  Let the entries be continuous and satisfy the matrix
+  brackets and shifted minors. Suppose a real weight is
+  attained and at every attained weight there is a form as
+  in Theorem~\ref{thm:jams_block_gap}. There is a nonzero
+  continuous functional of weight $r$ vanishing on the images
+  of all $R_{ij}$, or one of weight $-r$ vanishing on the
+  images of all $F_{ij}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the gap to the given forms. If the initial weight is
+  negative, exchange the two blocks and replace $D$ by $-D$.
+  Apply Lemma~\ref{lem:jams_weight_descent} and restore the
+  original order. The compact forms on the actual group remain
+  to be supplied in issue 598.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet
