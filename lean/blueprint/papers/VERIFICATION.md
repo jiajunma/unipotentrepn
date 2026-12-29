@@ -14,7 +14,7 @@ are three different measures of progress.
 | [#4](https://github.com/jiajunma/unipotentrepn/issues/4) | Closed | Counting 10.8, including the vacant metaplectic pair and the two quaternionic cell identities. [First two types](../../CombUnipotent/CountingProof/CMImageTotal.lean) and [quaternionic type](../../CombUnipotent/CountingProof/QuaternionicPaperImage.lean). |
 | [#5](https://github.com/jiajunma/unipotentrepn/issues/5) | Closed | Both induction formulas of Counting 8.4 on the specified modules, including the Cartan test and good rank zero. [Proof](../../CombUnipotent/CountingProof/WeylLemma84.lean). |
 | [#21](https://github.com/jiajunma/unipotentrepn/issues/21) | Active | Check the printed examples below against the shared definitions and the corrected descent maps. |
-| [#2](https://github.com/jiajunma/unipotentrepn/issues/2) | Partial | The [classical groups](../../CombUnipotent/Analysis/NativeRadial.lean), [oscillator](../../CombUnipotent/Analysis/NativeOscillator.lean) and [reversed block](../../CombUnipotent/Analysis/NativeStar.lean) give 6.3, 6.4, 6.8, 6.13, 7.1 and 7.3. Complete general 6.16, 6.11, the smooth quotient and positivity, and both double lift tests. |
+| [#2](https://github.com/jiajunma/unipotentrepn/issues/2) | Partial | The [classical estimates](../../CombUnipotent/Analysis/NativeOscillator.lean), [double lift](../../CombUnipotent/Analysis/NativeDouble.lean) and [split tests](../../CombUnipotent/Analysis/NativeSplit.lean) are proved. Finish the single integral, smooth-dual comparison, unitarity and general Gram assertion. |
 | [#3](https://github.com/jiajunma/unipotentrepn/issues/3), #6–#20 | Open | Follow the [individual proof obligations](work.tsv) and the scope column in [entries.tsv](entries.tsv). Existing partial results and external statements remain available. |
 
 ### Worked examples in [#21](https://github.com/jiajunma/unipotentrepn/issues/21)
@@ -60,6 +60,8 @@ kind, statement specification, projection owner, type hash and axioms.
 | I2A | ce4ce03a | 2 | 21 | JAMS 6.3, 6.4, corrected 6.8 and 6.13, and 6.16 on the classical groups. The first radial check was repeated after qualifying a namespace. The final oscillator check uses the corrected weight expansion. |
 | I2B | 38ab292c | 1 | 6 | JAMS 7.1 and 7.3 for the block embeddings and the induced integral on completed projective tensors. |
 | R121 | 3a0de85a | 2 | 11 | Finite test for paper paintings, JAMS 3.2 and 3.4 and Counting 2.10. |
+| I2C | f729eddf | 4 | 29 | The linear descent, scalar lift and identification of both radicals by continuous intertwiners in JAMS 7.4. |
+| I2D | f729eddf | 2 | 11 | JAMS 7.4 and 7.11 with the corrected ordinary, shifted and smaller-summand tests on those blocks. |
 
 The initial eight batches contain 748 distinct declarations, including 20
 matched statement specifications. The four projections are
