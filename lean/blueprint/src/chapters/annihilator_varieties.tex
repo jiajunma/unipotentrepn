@@ -734,6 +734,50 @@
   of every term would contradict vanishing of the sum.
 \end{proof}
 
+\begin{lemma}[An integral height on an intermediate lattice]
+  \label{lem:av_orbit_height}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.pairing_integer, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.pairing_nat, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.orbit_height}
+  \leanok
+  \uses{lem:av_orbit_average}
+  Assume that $W$ is finite. For every admissible lattice $Q$ and
+  $q\in Q$ there is a function $h:Q\to\mathbb N$ satisfying
+  \[
+    h(x)=\max_{w\in W}(wx,q).
+  \]
+  This includes weights with arbitrary central coordinates.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each Weyl translate of either argument belongs to $Q$. Its
+  coroot evaluations are integral, so the sum of the products
+  of the real parts is an integer. Choose a maximizing element
+  for each $x$. The orbit average makes this integer nonnegative.
+\end{proof}
+
+\begin{lemma}[Strict descent away from the leading orbit]
+  \label{lem:av_orbit_leading}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_drop, BMSZ.Counting.Continuation.AV.Tensors.orbitCharacters_of_leading}
+  \leanok
+  \uses{lem:av_orbit_extremal,lem:av_orbit_height,lem:av_dominance,thm:av_invariant}
+  Assume $W$ finite and choose a regular dominant direction $q$
+  in the lattice $Q$. Suppose that for each $\delta\in Q$ some
+  tensor character has a weight $u\delta$ of multiplicity one,
+  $u\in W$, and that each other weight differs from $u\delta$
+  by subtraction of a nonempty sum of positive roots. Then the
+  orbit sums are virtual tensor characters.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Adding one positive root strictly increases the pairing
+  with $q$. Iterate along a list of positive roots. If $\beta$
+  lies outside $W\delta$, choose $w$ attaining $h(\beta)$.
+  Invariance puts $w\beta$ in the same character, still away
+  from $u\delta$. Thus
+  $h(\beta)=(w\beta,q)<(u\delta,q)\le h(\delta)$.
+  Invariance also gives multiplicity one at $\delta$ itself.
+  Apply Lemma~\ref{lem:av_orbit_extremal}.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
@@ -1239,6 +1283,33 @@
   eigenvalues. At the last nonzero step apply the
   primitive-vector theorem and subtract twice the
   number of steps. Pass to the additive subgroup.
+\end{proof}
+
+\begin{lemma}[Root lines and the normalization of the coroot]
+  \label{lem:av_root_line}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.ef_two, BMSZ.Counting.Continuation.AV.Flag.opposite_bracket, BMSZ.Counting.Continuation.AV.Flag.root_line_of_triple}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.root_line, BMSZ.Counting.Continuation.AV.Flag.Roots.bracket_coroot, BMSZ.Counting.Continuation.AV.Flag.Roots.coroot_unique}
+  \leanok
+  \uses{lem:av_root_integer,def:av_highest}
+  All adjoint vectors of a given positive root $\alpha$ lie on a
+  single line. The bracket of any two vectors of opposite roots
+  $\alpha,-\alpha$ is proportional to the specified coroot.
+  Thus the bracket condition and $\alpha(\check\alpha)=2$
+  determine the coroot in the full Cartan.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take a normalized triple and write $E,F$ for the raising
+  and lowering operators. On a vector $x$ of weight two killed
+  by $EF$, the commutator relations give
+  $FE^{i+1}x=-(i+1)(i+2)E^ix$. The last nonzero power would
+  contradict this identity. Now $Fx$ for a vector of root
+  $\alpha$ centralizes the Cartan and therefore lies in it.
+  Hence $EFx$ is a multiple of the raising vector. Subtract
+  the matching multiple of that vector and use injectivity.
+  Exchange the two vectors and negate the coroot for the
+  opposite line. Bilinearity gives proportionality, and
+  evaluation at $\alpha$ fixes the coefficient.
 \end{proof}
 
 \begin{lemma}[Generation by ambient simple reflections]
@@ -2070,4 +2141,140 @@
   forms $g\nu$. Vanishing in the first $|W|$ degrees at such an
   $x$ would force the Verma coefficients to be zero by the
   Vandermonde determinant. A basis vector is nonzero.
+\end{proof}
+
+\begin{lemma}[Harmonicity in both variables of (3.10)]
+  \label{lem:av_harmonic}
+  \lean{BMSZ.Counting.Continuation.AV.Harmonic, BMSZ.Counting.Continuation.AV.Harmonic.smul, BMSZ.Counting.Continuation.AV.Harmonic.expand, BMSZ.Counting.Continuation.AV.Harmonic.of_orbit, BMSZ.Counting.Continuation.AV.Harmonic.pull, BMSZ.Counting.Continuation.AV.Harmonic.test, BMSZ.Counting.Continuation.AV.Flag.Roots.onWeight, BMSZ.Counting.Continuation.AV.Flag.Roots.onPoint, BMSZ.Counting.Continuation.AV.Flag.Roots.weightForm, BMSZ.Counting.Continuation.AV.Flag.Roots.weight_perm, BMSZ.Counting.Continuation.AV.Flag.Roots.point_perm, BMSZ.Counting.Continuation.AV.Flag.Roots.conjugate_integral, BMSZ.Counting.Continuation.AV.Standards.harmonic_left, BMSZ.Counting.Continuation.AV.Standards.harmonic_right}
+  \leanok
+  \uses{lem:av_first_degree,lem:av_inverse,lem:av_integral}
+  Under the hypotheses for the simple coherent basis, each slice
+  of the lowest nonzero term of (3.10) is harmonic. The two groups
+  are $W(w\Lambda)$ on the Cartan and $W(\Lambda)$ on weights.
+  Harmonicity is tested by invariant linear functionals of the
+  displacement in $p(x+t)$ which vanish on constants. This also
+  gives the test on any stable polynomial subspace.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $\sum_i a_i v_i^d$ with all the supported forms in
+  one orbit. Expand at $x$. A test on the terms of degree $k$
+  in the displacement has the same value on each $v_i^k$.
+  The sum over $i$ vanishes by minimality for $k>0$ and the
+  test kills $k=0$. The orbit assertion is 3.5 and root lattice
+  conjugacy. For the test on a stable domain, extend a functional
+  linearly and average the extension over the finite group.
+\end{proof}
+
+\begin{lemma}[Reduction of Counting 3.8 to a line]
+  \label{lem:av_separate}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.row, BMSZ.Counting.Continuation.AV.Standards.rows, BMSZ.Counting.Continuation.AV.Standards.Factors, BMSZ.Counting.Continuation.AV.Standards.row_mem, BMSZ.Counting.Continuation.AV.Standards.row_nonzero, BMSZ.Counting.Continuation.AV.Standards.rows_ne_bot, BMSZ.Counting.Continuation.AV.Standards.row_power, BMSZ.Counting.Continuation.AV.Standards.separate, BMSZ.Counting.Continuation.AV.Standards.rows_eq, BMSZ.Counting.Continuation.AV.Standards.factor_iff}
+  \leanok
+  \uses{lem:av_harmonic,lem:av_first_degree}
+  The span of the slices as functions on weights is nonzero.
+  Counting 3.8 holds if and only if this span is contained in
+  a line. In that case the weight factor spans this very line.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose $(x_0,\mu)$ with $p(x_0,\mu)\ne0$. The slice $p(x_0,-)$
+  is then a basis of the line. Evaluate at $\mu$ to get
+  $p(-,\mu)/p(x_0,\mu)$ as the other factor. Each slice is
+  homogeneous and harmonic by the previous lemma. A product
+  with nonzero factors recovers the line by evaluation.
+\end{proof}
+
+\begin{lemma}[The support on the two-sided order]
+  \label{lem:av_double}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.support, BMSZ.Counting.Continuation.AV.Standards.below, BMSZ.Counting.Continuation.AV.Standards.doubleSpan, BMSZ.Counting.Continuation.AV.Standards.right_AV, BMSZ.Counting.Continuation.AV.Standards.left_AV, BMSZ.Counting.Continuation.AV.Standards.reach_AV, BMSZ.Counting.Continuation.AV.Standards.double_AV}
+  \leanok
+  \uses{prop:av_one_point,lem:av_left_order}
+  Assume the highest weight character, multiplicity, root and
+  twisting inputs. If $c_v$ is in the two-sided basal span of $c_u$,
+  its annihilator variety is contained in that of $c_u$.
+  In particular this variety is constant in a double cell.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At a regular dominant point, a left edge can only increase
+  the ideal by the rank one calculation. For a right edge
+  use the stable cutoff at the support of $c_u$. This cutoff
+  is basal, so each nonzero coordinate stays in it.
+  Compose the inclusions along a path.
+\end{proof}
+
+\begin{lemma}[Detection on the whole Cartan]
+  \label{lem:av_recover}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.difference, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.split_weight, BMSZ.Counting.Continuation.AV.remove_fixed, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.recover, BMSZ.Counting.Continuation.AV.Standards.matrix_fixed, BMSZ.Counting.Continuation.AV.Standards.recover_matrix, BMSZ.Counting.Continuation.AV.Standards.recover_order}
+  \leanok
+  \uses{lem:av_powers,lem:av_numerator,lem:av_first_degree}
+  Under the hypotheses for (3.10), suppose at every regular
+  dominant point of the coset the first $m$ powers give zero
+  and the power of degree $m$ gives an element of a fixed
+  subspace $V$. The same holds on every homogeneous polynomial
+  in the corresponding degrees, including in the presence of a
+  central torus. A single nonzero value in degree $m$ gives
+  the order of the numerator.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each weight is $\beta+\delta$ with $\beta$ in the complex span
+  of the lattice and $\delta$ its Weyl average. Each reflection
+  changes a weight by a root multiple. This proves the assertion
+  about $\beta$ by taking the average. Multiplication by powers of
+  $\delta$ commutes with every Verma matrix. Expand the binomial
+  and use interpolation for the powers of $\beta$. Lower terms
+  vanish, so only the term of degree $m$ in $\beta$ remains.
+\end{proof}
+
+\subsection{Coadjoint geometry in the PBW coordinates}
+
+\begin{lemma}[Dimension by linear projections]
+  \label{lem:av_dimension}
+  \lean{BMSZ.Counting.Continuation.AV.DualSpace.Dense, BMSZ.Counting.Continuation.AV.DualSpace.AtMost, BMSZ.Counting.Continuation.AV.DualSpace.Dimension, BMSZ.Counting.Continuation.AV.DualSpace.Dense.mono, BMSZ.Counting.Continuation.AV.DualSpace.AtMost.mono, BMSZ.Counting.Continuation.AV.DualSpace.Dimension.le, BMSZ.Counting.Continuation.AV.DualSpace.Dimension.mono, BMSZ.Counting.Continuation.AV.DualSpace.Dimension.unique, BMSZ.Counting.Continuation.AV.DualSpace.dim, BMSZ.Counting.Continuation.AV.DualSpace.Dense.independent, BMSZ.Counting.Continuation.AV.DualSpace.finite, BMSZ.Counting.Continuation.AV.DualSpace.dim_spec, BMSZ.Counting.Continuation.AV.DualSpace.dim_le, BMSZ.Counting.Continuation.AV.DualSpace.dim_mono, BMSZ.Counting.Continuation.AV.PBW.represents, BMSZ.Counting.Continuation.AV.PBW.projection_of_dominant, BMSZ.Counting.Continuation.AV.PBW.dominant_of_projection, BMSZ.Counting.Continuation.AV.PBW.dimension_iff, BMSZ.Counting.Continuation.AV.PBW.dimension_eq, BMSZ.Counting.Continuation.AV.PBW.dim_variety}
+  \leanok
+  \uses{lem:av_symbol_dual,prop:av_strict}
+  On a finite dimensional dual take the smallest natural number
+  bounding all dimensions of Zariski dense linear projections.
+  For a two-sided PBW quotient the value on its variety is
+  the least growth exponent of the quotient.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A dense projection requires linearly independent directions.
+  Conversely, a view of a symbol point in the redundant coordinates
+  factors through its Lie functional, because the filtration space
+  of degree one is the sum of the scalars and Lie generators.
+  Every Lie direction has a lift to a symbol coordinate.
+  Thus the two tests for dense projections are equivalent.
+\end{proof}
+
+\begin{definition}[Nilpotent orbits and the orbital slice]
+  \label{def:av_orbits}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.Orbit, BMSZ.Counting.Continuation.AV.DualSpace.Vanishes, BMSZ.Counting.Continuation.AV.DualSpace.Irreducible, BMSZ.Counting.Continuation.AV.LieData.coadjoint, BMSZ.Counting.Continuation.AV.LieData.Orbit.variety, BMSZ.Counting.Continuation.AV.LieData.Orbit.dimension, BMSZ.Counting.Continuation.AV.LieData.Orbit.half, BMSZ.Counting.Continuation.AV.Flag.orthogonal, BMSZ.Counting.Continuation.AV.Flag.slice, BMSZ.Counting.Continuation.AV.Flag.Orbital, BMSZ.Counting.Continuation.AV.DualSpace.closure_mono, BMSZ.Counting.Continuation.AV.DualSpace.closure_closure, BMSZ.Counting.Continuation.AV.LieData.self_mem_coadjoint, BMSZ.Counting.Continuation.AV.LieData.Orbit.closed, BMSZ.Counting.Continuation.AV.LieData.Orbit.nonempty, BMSZ.Counting.Continuation.AV.LieData.Orbit.mono}
+  \leanok
+  \uses{lem:av_dimension}
+  Take an orbit $O$ of pullbacks by the inner group with
+  $0\in\overline O$. Write $d(O)=\lfloor\dim\overline O/2\rfloor$.
+  The orbital slice is $\overline O\cap\mathfrak b^\perp$.
+  A closed orbital piece is a closed irreducible subset of the
+  slice of dimension $d(O)$. Its interpretation as an orbital
+  variety closure uses the half dimension theorem.
+\end{definition}
+
+\begin{lemma}[Support of a highest weight vector]
+  \label{lem:av_borel}
+  \lean{BMSZ.Counting.Continuation.AV.PBW.symbol_relation, BMSZ.Counting.Continuation.AV.PBW.kills_symbol, BMSZ.Counting.Continuation.AV.Flag.Roots.borel_support, BMSZ.Counting.Continuation.AV.Flag.Roots.cyclic_slice}
+  \leanok
+  \uses{def:av_orbits,lem:av_symbol_dual}
+  If $v$ satisfies the defining Borel relations and the variety
+  of its module annihilator is $\overline O$, then the support
+  of the cyclic module on $v$ is contained in the orbital slice.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The degree one symbol of $X-c$ is the symbol of $X$.
+  On the graded quotient by the left ideal of $v$ these symbols
+  vanish for all $X\in\mathfrak b$. The two-sided annihilator
+  belongs to that left ideal.
 \end{proof}

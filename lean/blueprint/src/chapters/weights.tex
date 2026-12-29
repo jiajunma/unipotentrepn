@@ -726,6 +726,48 @@ string. In the transposed diagram $\mu$ it is a column.
   Lemma~\ref{lem:dual_commuting_correction} to the basis vectors.
 \end{proof}
 
+\begin{lemma}[Cartan frames before the orientation choice]
+  \label{lem:dual_cartan_frame}
+  \lean{BMSZ.Counting.DualGroup.residualDim, BMSZ.Counting.DualGroup.gramSign, BMSZ.Counting.DualGroup.linear_dim, BMSZ.Counting.DualGroup.paired_dim, BMSZ.Counting.DualGroup.CartanFrame, BMSZ.Counting.DualGroup.CartanFrame.Diagonal}
+  \lean{BMSZ.Counting.DualGroup.cartan_frame_exists, BMSZ.Counting.DualGroup.CartanFrame.scale, BMSZ.Counting.DualGroup.neutral_frame}
+  \leanok
+  \uses{prop:dual_classical,lem:dual_rows,lem:dual_paired_gram}
+  For every dual model, let $H$ be in its Lie algebra and suppose
+  it admits an integral eigenbasis. The four type A families have
+  a diagonal list $z$ of length $n$. The alternating and symmetric
+  cases have diagonal list $(z,-z)$ in the prescribed Gram basis,
+  with a final zero line precisely in types $C,C^*$. For a triple
+  whose raising operator has the specified rows, the same frame
+  gives coordinates $z$ for $H$ and $z/2$ for $H/2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the linear case reindex the original basis by the dimension
+  equality. Otherwise transfer the model to a classical space with
+  exactly its given bilinear form. Pair opposite eigenspaces and apply
+  Lemma~\ref{lem:dual_paired_gram}. For a triple use the eigenbasis
+  indexed by boxes in the diagram and scale the diagonal equations.
+\end{proof}
+
+\begin{lemma}[Flag order and a single pair exchange]
+  \label{lem:dual_flag_order}
+  \lean{BMSZ.Counting.DualGroup.flipPair, BMSZ.Counting.DualGroup.flipWeight, BMSZ.Counting.DualGroup.flip_pair_weight, BMSZ.Counting.DualGroup.flip_partner, BMSZ.Counting.DualGroup.flip_gram}
+  \lean{BMSZ.Counting.DualGroup.orderedPairs, BMSZ.Counting.DualGroup.ordered_partner, BMSZ.Counting.DualGroup.ordered_gram}
+  \leanok
+  \uses{lem:dual_paired_gram}
+  For the even symmetric model, reversing the second half puts
+  the Gram matrix in the antidiagonal order of (6.7). Exchanging
+  the two vectors of any one pair preserves the form and negates
+  the corresponding coordinate of $z$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the indicated order the partner indices are related by
+  $i\mapsto 2n+1-i$ in one-based notation. The exchange commutes
+  with the partner involution, and all the nonzero coefficients
+  of the symmetric Gram matrix are one.
+\end{proof}
+
 \section{The two Weyl groups of a coset}
 
 \begin{lemma}[Counting (6.10)]

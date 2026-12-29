@@ -1342,3 +1342,146 @@ of the calculations below uses a regular section of an orbit map.
   Proposition~\ref{prop:hom_genuine}. No assumption about
   the dimension of a simple fibre enters this comparison.
 \end{proof}
+
+\begin{proposition}[The bundle of a stabilizer line]
+  \label{prop:hom_orbit_line}
+  \lean{BMSZ.Homogeneous.scalar_half_iff, BMSZ.Homogeneous.line_kernel, BMSZ.Homogeneous.line_half}
+  \lean{BMSZ.Homogeneous.line_admissible, BMSZ.Homogeneous.orbitLine_fibre, BMSZ.Homogeneous.orbitLine_base}
+  \lean{BMSZ.Homogeneous.orbitLine_rank, BMSZ.Homogeneous.orbitLine_action, BMSZ.Homogeneous.orbitLine_admissible}
+  \lean{BMSZ.Homogeneous.orbitLine_genuine, BMSZ.Homogeneous.familyBundles, BMSZ.Homogeneous.orbitLine}
+  \lean{BMSZ.Homogeneous.orbitLine_class, BMSZ.Homogeneous.orbitLine_inverse, BMSZ.Homogeneous.orbitLine_weak}
+  \lean{BMSZ.Homogeneous.orbitLine_trace, BMSZ.Homogeneous.orbitLine_nonneg, BMSZ.Homogeneous.orbitLine_complex}
+  \leanok
+  \uses{thm:hom_admissible_bundle,prop:hom_half,thm:hom_alg_order,prop:hom_complex_order}
+  Given a matrix character $A$ recorded by a datum in
+  Definition~\ref{def:hom_admissible} over $e_i$, the character
+  $\chi=A(p(g))/\omega(g)$ defines an admissible algebraic line
+  bundle on that orbit. Its integral class maps to
+  $\operatorname{atom}(A)$ in the full stabilizer group.
+  It is nonnegative, has rank vector $[i]$ and trace $\chi$
+  on the stabilizer. The same identification holds after
+  extending scalars to $\mathbb C$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On the covering kernel $\omega\chi=1$ and $\omega^2=1$.
+  Thus $\chi=\omega$ there. On a line the coefficient test
+  for the derivative reduces to the scalar test by evaluating
+  on $1$ with the identity functional. Conversely multiply
+  that derivative by $\lambda(v)$ for each coefficient.
+  Proposition~\ref{prop:hom_half} and simplicity of the line
+  give admissibility. Take the associated bundle of the
+  action in coordinates. Evaluation recovers this action,
+  and hence its class, trace and rank vector. Extend the
+  identity on generators by tensoring with $1$.
+\end{proof}
+
+\begin{theorem}[Independence after extension of scalars]
+  \label{thm:hom_line_independence}
+  \lean{BMSZ.Homogeneous.readLine_single, BMSZ.Homogeneous.readLine_other, BMSZ.Homogeneous.linePoint_injective}
+  \lean{BMSZ.Homogeneous.linePoint_ne_zero, BMSZ.Homogeneous.readLine, BMSZ.Homogeneous.linePoint}
+  \lean{BMSZ.Homogeneous.lineCoefficient_self, BMSZ.Homogeneous.lineCoefficient_other, BMSZ.Homogeneous.linePoint_independent}
+  \lean{BMSZ.Homogeneous.line_sum_injective, BMSZ.Homogeneous.lineCoefficient}
+  \leanok
+  \uses{prop:hom_orbit_line,thm:reflection_recover}
+  The classes of the preceding lines, indexed by the disjoint
+  union of the sets of data over the orbit representatives, are
+  linearly independent in the complex Grothendieck group. In
+  particular each is nonzero and determines its orbit and datum.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At each representative use the integral homomorphism giving
+  the coefficients of its stabilizer characters, and extend it
+  linearly to complex coefficients. Compose with evaluation
+  of bundles. The resulting map takes a line over this orbit
+  to the unit vector at its datum, and all lines over other
+  orbits to zero. Evaluating one coordinate extracts the
+  corresponding coefficient in any finite relation.
+\end{proof}
+
+\section{The converse for nilpotent orbits}
+
+\begin{lemma}[Regular functions invariant under the covering kernel]
+  \label{lem:hom_quadratic}
+  \lean{BMSZ.Homogeneous.QuadraticExpansion.matrix, BMSZ.Homogeneous.QuadraticExpansion.vacuum, BMSZ.Homogeneous.QuadraticExpansion.add}
+  \lean{BMSZ.Homogeneous.QuadraticExpansion.mul, BMSZ.Homogeneous.QuadraticExpansion.inverse, BMSZ.Homogeneous.QuadraticExpansion}
+  \lean{BMSZ.Homogeneous.QuadraticExpansion.coord, BMSZ.Homogeneous.QuadraticExpansion.polynomial, BMSZ.Homogeneous.QuadraticExpansion.descend}
+  \leanok
+  \uses{thm:hom_cover,prop:hom_cover_coords}
+  On a subgroup containing the kernel of the projection $p$,
+  every polynomial in the cover coordinates that is constant
+  on the fibres of $p$ is polynomial in the projected matrix.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $\omega(g)^2=R(p(g))$. The adjoint for the form is
+  linear in its matrix argument and equals inversion on the
+  matrix group. Thus
+  $\omega(g)^{-1}=\omega(g)R(p(g)^{-1})$ is the vacuum
+  times a matrix polynomial. Reduce each product using $R$.
+  Every coefficient has the form $A(p(g))+\omega(g)B(p(g))$.
+  If $\omega$ itself is polynomial the claim follows. In the
+  other case multiply by the kernel element of vacuum $-1$.
+  Comparing the two values gives $2\omega(g)B(p(g))=0$.
+\end{proof}
+
+\begin{proposition}[Descent of a genuine stabilizer action]
+  \label{prop:hom_matrix_twist}
+  \lean{BMSZ.Homogeneous.matrixProjection_onto, BMSZ.Homogeneous.twist_kernel, BMSZ.Homogeneous.twist_equal}
+  \lean{BMSZ.Homogeneous.MatrixGroup, BMSZ.Homogeneous.matrixProjection, BMSZ.Homogeneous.vacuumTwist}
+  \lean{BMSZ.Homogeneous.twist_polynomial, BMSZ.Homogeneous.twist_descends, BMSZ.Homogeneous.matrixTwist_apply}
+  \lean{BMSZ.Homogeneous.matrixTwist_regular, BMSZ.Homogeneous.matrixTwist, BMSZ.Homogeneous.matrixTwist_untwist}
+  \lean{BMSZ.Homogeneous.matrixTwist_invariant, BMSZ.Homogeneous.matrixTwist_simple, BMSZ.Homogeneous.matrixTwist_square}
+  \leanok
+  \uses{lem:hom_quadratic,prop:hom_genuine}
+  A regular genuine action $\rho$ of the covering stabilizer
+  descends after twisting to a regular representation $\sigma$
+  of the full matrix stabilizer, with
+  $\sigma(p(g))=\omega(g)\rho(g)$. Both representations have
+  precisely the same invariant subspaces.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The twisted action is trivial on the covering kernel since
+  $\omega^2=1$ there. Each element of the matrix stabilizer
+  has a preimage in the covering stabilizer. Therefore the
+  formula is independent of the preimage and preserves
+  products. Apply Lemma~\ref{lem:hom_quadratic} to each matrix
+  coefficient of the twisted representation. Twisting and
+  untwisting only multiply operators by nonzero scalars.
+\end{proof}
+
+\begin{theorem}[Classification on the classical nilpotent orbits]
+  \label{thm:hom_classify}
+  \lean{BMSZ.Homogeneous.HalfTrace.variation, BMSZ.Homogeneous.HalfTrace.square, BMSZ.Homogeneous.matrixTwist_variation}
+  \lean{BMSZ.Homogeneous.matrixSpace_simple, BMSZ.Homogeneous.admissible_dimension, BMSZ.Homogeneous.matrixSpace_scalar}
+  \lean{BMSZ.Homogeneous.admissible_line, BMSZ.Homogeneous.matrixSpace}
+  \leanok
+  \uses{prop:hom_matrix_twist,thm:hom_admissible_bundle,lem:hom_lift_curve,lem:hom_line}
+  Suppose $e\in\mathfrak p$ is nilpotent in one of the
+  classical realizations. Each admissible stabilizer
+  representation has dimension one. There is a unique
+  datum $A$ for which its action is scalar multiplication by
+  $A(p(g))/\omega(g)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In any finite dimension, on a continuous lift through the
+  identity the derivative of $\rho$ is $t(P)I/2$. The product
+  rule for matrices gives derivative $t(P)I$ for $\rho^2$.
+  But
+  \[
+    \rho(g)^2=\omega(g)^{-2}\sigma(p(g))^2
+  \]
+  depends only on $p(g)$. Replace any lift by a continuous
+  one to get the square variation on every projected curve.
+  Together with Proposition~\ref{prop:hom_matrix_twist}
+  this supplies all hypotheses of the matrix formulation
+  in Definition~\ref{def:hom_admissible}. The classical
+  realization, the minus space condition and nilpotence
+  allow us to apply Lemma~\ref{lem:hom_line} to $\sigma$.
+  Its unique scalar character, divided by the vacuum,
+  gives the asserted action. Multiplying by the vacuum
+  recovers the character on the entire matrix stabilizer.
+\end{proof}
