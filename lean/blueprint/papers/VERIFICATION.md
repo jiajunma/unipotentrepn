@@ -782,6 +782,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | TOP5 | 0131bc5702 | 10 | 31 | New dependent centre and twisting results on a90a8c6c after the import split and removal of the top-column input. CPU job 4892194 checks 31 additional declarations including the two reviewed twisting statements. |
 | TOP6 | a8e299d910 | 10 | 23 | Additional dependents through 43a2847b, including WC1, the gallery argument and the polynomial model. Fresh CPU job 4892377. Total TOP4 to TOP6 coverage is 774 declarations across 175 modules. |
 | DB42 | 42df139d | 13 | 40 | Equivariant projection and section on both full lifts and both radical quotients, preservation of pairings and the two determinant tests, and equivalence of second readings, measurements and outputs. Four Formal Geyser translations in d913bf17. Fresh 4892310 / `77b4665fed294b82b6c3100ca1612b8a` on `45f458419a0a`, no build or replay hit. All 35 theorem paths on 4891988 were empty. The weak section estimate in #17 is independent. |
+| DUF6 | 9c0e69c6e0 | 8 | 11 | Primitive annihilators of filtered quotients occur on individual simple layers. For every central character this makes the Verma quotient criterion equivalent to realization by a Weyl translate. Jobs 4892387 and 4892465, with 4892595 replacing the three Verma applications after the TOP4 import changes. The dominant lifting argument and the two ordinary Verma inputs remain open. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
