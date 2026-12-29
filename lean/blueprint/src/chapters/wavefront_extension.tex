@@ -859,3 +859,113 @@ directly and requires no registration.
   Changing its auxiliary Hilbert completion leaves the two
   actions and the character tests unchanged.
 \end{proof}
+
+\section{What the finite rank trace rule requires}
+
+\begin{lemma}[The trace of a finite presentation]
+  \label{lem:levi_presentation}
+  \lean{BMSZ.Theory.LeviExtension.presentation, BMSZ.Theory.LeviExtension.presentation_apply, BMSZ.Theory.LeviExtension.presentation_range}
+  \lean{BMSZ.Theory.LeviExtension.presentation_finite, BMSZ.Theory.LeviExtension.presentation_trace}
+  \leanok
+  \uses{lem:gi_cw_traces}
+  Let $T x=\sum_i d_i(x)v_i$ on a complex topological vector
+  space, with finitely many continuous linear forms $d_i$.
+  Its image is finite dimensional and
+  \[
+     \operatorname{tr}(T|_{\operatorname{im}T})=\sum_i d_i(v_i).
+  \]
+  Repeated and dependent vectors are allowed.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The image lies in the span of the $v_i$. The trace is unchanged
+  by computing it on this span, since the induced operator on the
+  quotient by the image vanishes. Restrict the functionals to the
+  span and use additivity and the formula for a rank one map.
+\end{proof}
+
+\begin{lemma}[Independence of the separating family]
+  \label{lem:levi_probe_independence}
+  \lean{BMSZ.Theory.LeviExtension.value_on_probes, BMSZ.Theory.LeviExtension.all_probes, BMSZ.Theory.LeviExtension.presentation_independent}
+  \lean{BMSZ.Theory.LeviExtension.convolution_exists}
+  \leanok
+  \uses{lem:levi_presentation,thm:open_frechet_integral}
+  On either action in (7.21), let $f$ be continuous with compact
+  support. Suppose that for all $x$ and a separating family of
+  continuous linear forms $L$ we have
+  \[
+    \int f(g)L(\pi(g)x)\,dg = \sum_i d_i(x)L(v_i).
+  \]
+  Then the formula holds for every $L$, and the trace of
+  Lemma~\ref{lem:levi_presentation} is independent of both the
+  presentation and the separating family.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By Theorem~\ref{thm:open_frechet_integral} the vector integral
+  of $f(g)\pi(g)x$ exists in the original Fréchet topology.
+  Subtract this vector from $\sum_i d_i(x)v_i$. Each probe kills
+  the difference, so the difference is zero. Two presentations
+  give the same operator even if their families of probes are
+  disjoint. Now take the trace on its image.
+\end{proof}
+
+\begin{proposition}[Intrinsic form of the single-group input]
+  \label{prop:levi_density}
+  \lean{BMSZ.Theory.LeviExtension.TraceOnImage, BMSZ.Theory.LeviExtension.trace_on_image, BMSZ.Theory.LeviExtension.finite_rule_of_image, BMSZ.Theory.LeviExtension.finite_rule_iff}
+  \lean{BMSZ.Theory.LeviExtension.compact_trace_iff, BMSZ.Theory.LeviExtension.CharacterDensity, BMSZ.Theory.LeviExtension.density_iff}
+  \leanok
+  \uses{lem:levi_probe_independence,lem:levi_presentation}
+  For a strongly continuous Fréchet action on a second countable
+  locally compact group with Haar measure, use smooth compactly
+  supported tests. The two single-group hypotheses in
+  Lemma~\ref{lem:levi_bifinite} are equivalent to the following
+  assertion. A locally integrable density represents the given
+  character distribution, and its integral against each test
+  whose convolution has finite rank equals the ordinary trace
+  on the image.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For a finite rank continuous convolution, take a basis of
+  its range. The coordinate forms composed with the convolution
+  are continuous. Use the full dual as the separating family
+  and take the diagonal sum in this basis. Conversely apply
+  Lemma~\ref{lem:levi_probe_independence} to the given family
+  and use Lemma~\ref{lem:levi_presentation}. Local integrability
+  gives integrability against each compactly supported test.
+\end{proof}
+
+\begin{theorem}[The Levi and section actions]
+  \label{thm:levi_density_charts}
+  \lean{BMSZ.Theory.LeviExtension.inducing_strong, BMSZ.Theory.LeviExtension.source_density_iff, BMSZ.Theory.LeviExtension.target_density_iff}
+  \lean{BMSZ.Theory.LeviExtension.regular_inputs_iff, BMSZ.Theory.LeviExtension.density_formula, BMSZ.Theory.LeviExtension.density_top}
+  \lean{BMSZ.Theory.LeviExtension.regular_density_iff, BMSZ.Theory.LeviExtension.framed_density_iff}
+  \leanok
+  \uses{prop:levi_density,prop:wf_compact_convolution,lem:levi_single_chart,thm:levi_framed}
+  On the actual Levi image take the Haar measure given by
+  disintegration. On the section representation take the
+  ambient Haar measure. In both Theorems~\ref{thm:levi_regular_transfer}
+  and~\ref{thm:levi_framed} one may use the two density assertions
+  of Proposition~\ref{prop:levi_density} in place of the scalar
+  character rules. This gives the constant term identity and,
+  with the separate limits, the top character identity.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pull the inducing action back through the quotient map onto
+  the Levi image. The weighted linear character is continuous.
+  Divide by the continuous strictly positive half modulus and
+  combine with the continuous orbit maps of the smaller group.
+  The resulting continuous maps descend through the quotient.
+  Strong continuity on the target follows from its section
+  chart. The classical tests have compact support and are
+  continuous by the order zero condition. Apply
+  Proposition~\ref{prop:levi_density} on each group and then
+  Lemma~\ref{lem:levi_single_chart}.
+\end{proof}
+
+Existence of these densities with the stated values is still a
+single-group character theorem. The equality for two presentations
+of one convolution does not identify an arbitrary distribution
+with its trace.
