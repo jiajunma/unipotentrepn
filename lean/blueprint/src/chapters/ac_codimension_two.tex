@@ -1,0 +1,89 @@
+\chapter{Codimension of the full nilpotent boundary}
+\label{chap:ac_codimension_two}
+
+Here we work in the entire complex skew algebra $\mathfrak g$ of a
+nondegenerate symmetric or alternating form. The isometry group is the
+full group. In particular, a very even orthogonal diagram refers to the
+union of its two connected orbits. The proper boundary estimate below
+is needed when choosing two denominators in a finite projection of the
+support of a primitive quotient.
+
+\begin{lemma}[Parity of the full tangent dimension]
+  \label{lem:ac_even_shape}
+  \lean{BMSZ.AC.Boundary.skew_range_even}
+  \lean{BMSZ.AC.Boundary.skew_perfect, BMSZ.AC.Boundary.full_image}
+  \lean{BMSZ.AC.Boundary.mixed_radical, BMSZ.AC.Boundary.full_even}
+  \lean{BMSZ.AC.Boundary.shapeDimension, BMSZ.AC.Boundary.even_shape}
+  \leanok
+  \uses{lem:ac_half_rank,thm:ac_strict_charts}
+  For every $x\in\mathfrak g$ the rank of $\operatorname{ad} x$ on
+  $\mathfrak g$ is even. For a nonempty nilpotent shape $Y$ the
+  dimension $d(Y)$ of its trace image, measured by dominant linear
+  projections, is even and bounds the number of coordinates of every
+  dominant polynomial test on $Y$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The trace form is perfect on $\mathfrak g$. Indeed, for a nonzero
+  skew endomorphism $u$ the Cartan conjugate lies in $\mathfrak g$
+  and its trace pairing with $u$ has strictly negative real part.
+  The skew form
+  \[
+     B_x(u,v)=\operatorname{tr}([x,u]v)
+             =\operatorname{tr}(x[u,v])
+  \]
+  therefore has radical the centralizer of $x$. Its restriction to
+  any complement of this radical is nondegenerate. The complement
+  has even dimension by the determinant of a skew matrix and its
+  dimension equals the rank of $\operatorname{ad} x$. Apply the
+  polynomial and linear projection bounds for the full isometry orbit
+  to any point of $Y$.
+\end{proof}
+
+\begin{lemma}[A finite list for the boundary]
+  \label{lem:ac_boundary_shapes}
+  \lean{BMSZ.AC.Boundary.ProperShape, BMSZ.AC.Boundary.proper_of_point}
+  \lean{BMSZ.AC.Boundary.diagrams, BMSZ.AC.Boundary.diagram_mem}
+  \lean{BMSZ.AC.Boundary.boundaryShapes, BMSZ.AC.Boundary.boundary_shapes}
+  \leanok
+  \uses{thm:ac_reduction}
+  For a nonempty shape $Y$ the difference $\overline{Y}\setminus Y$
+  is a finite union of nonempty full shapes contained in this difference.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $N$ be the length of the defining list of columns. Every point
+  $x$ of the closure satisfies $x^N=0$ by the power rank inequalities.
+  Read its first $N$ Jordan columns, retaining any final zeros.
+  All entries lie between zero and the dimension of the defining space.
+  A second point in the same shape has all the same power ranks, hence
+  belongs to the closure and lies outside $Y$ if $x$ does. Filter the
+  finite list of candidates by nonemptiness and this geometric inclusion.
+  This criterion allows different padded diagrams for the same shape.
+\end{proof}
+
+\begin{theorem}[Codimension at least two]
+  \label{thm:ac_codimension_two}
+  \lean{BMSZ.AC.Boundary.union_relation}
+  \lean{BMSZ.AC.Boundary.finite_tests, BMSZ.AC.Boundary.proper_drop}
+  \lean{BMSZ.AC.Boundary.boundary_tests, BMSZ.AC.Boundary.boundary_codimension}
+  \lean{BMSZ.AC.Boundary.CodimensionTwo, BMSZ.AC.Boundary.codimension_two}
+  \leanok
+  \uses{lem:ac_even_shape,lem:ac_boundary_shapes,lem:ac_strict_drop}
+  Let $Y$ be a nonempty full nilpotent shape of dimension $d$.
+  Every subset $T$ of $\overline{Y}\setminus Y$ has polynomial test
+  bound $\max(d-2,0)$. If $T$ is nonempty then the dimension of its
+  trace image plus two is at most $d$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For every shape $Z$ in the finite list we have $d(Z)<d$ by strict
+  drop. Both dimensions are even, so $d(Z)+2\leq d$. Fix more than
+  $\max(d-2,0)$ polynomial coordinates. Each shape supplies a nonzero
+  polynomial relation among them. Their product is nonzero in the
+  polynomial ring and vanishes on the whole boundary. The empty
+  product is one and works when the boundary is empty. For nonempty
+  $T$, one containing shape for a point of $T$ already gives $d\geq2$.
+  Linear tests on the trace image pull back to polynomial tests, giving
+  the asserted inequality without truncation.
+\end{proof}
