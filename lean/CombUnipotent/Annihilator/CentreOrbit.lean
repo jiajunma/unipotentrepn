@@ -1,5 +1,6 @@
 import CombUnipotent.Annihilator.NestedProof
-import CombUnipotent.Annihilator.SingularAV
+import CombUnipotent.Annihilator.Lift
+import CombUnipotent.Annihilator.VermaTriangle
 
 /-! # Central blocks and Verma spanning at an arbitrary weight -/
 
