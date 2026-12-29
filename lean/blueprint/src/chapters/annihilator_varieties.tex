@@ -754,6 +754,30 @@
   for each $x$. The orbit average makes this integer nonnegative.
 \end{proof}
 
+\begin{lemma}[Strict descent away from the leading orbit]
+  \label{lem:av_orbit_leading}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_drop, BMSZ.Counting.Continuation.AV.Tensors.orbitCharacters_of_leading}
+  \leanok
+  \uses{lem:av_orbit_extremal,lem:av_orbit_height,lem:av_dominance,thm:av_invariant}
+  Assume $W$ finite and choose a regular dominant direction $q$
+  in the lattice $Q$. Suppose that for each $\delta\in Q$ some
+  tensor character has a weight $u\delta$ of multiplicity one,
+  $u\in W$, and that each other weight differs from $u\delta$
+  by subtraction of a nonempty sum of positive roots. Then the
+  orbit sums are virtual tensor characters.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Adding one positive root strictly increases the pairing
+  with $q$. Iterate along a list of positive roots. If $\beta$
+  lies outside $W\delta$, choose $w$ attaining $h(\beta)$.
+  Invariance puts $w\beta$ in the same character, still away
+  from $u\delta$. Thus
+  $h(\beta)=(w\beta,q)<(u\delta,q)\le h(\delta)$.
+  Invariance also gives multiplicity one at $\delta$ itself.
+  Apply Lemma~\ref{lem:av_orbit_extremal}.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}

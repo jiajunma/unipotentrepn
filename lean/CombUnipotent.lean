@@ -2857,6 +2857,8 @@ import CombUnipotent.Annihilator.OrbitExtremal
 import CombUnipotent.Annihilator.OrbitAverage
 import CombUnipotent.Annihilator.OrbitInteger
 import CombUnipotent.Annihilator.OrbitHeight
+import CombUnipotent.Annihilator.OrbitDrop
+import CombUnipotent.Annihilator.OrbitLeading
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar
