@@ -7578,6 +7578,12 @@ import CombUnipotent.AC.ReesOrbitReading
 import CombUnipotent.AC.ReesOrbitLayers
 import CombUnipotent.AC.ReesTopReading
 import CombUnipotent.AC.ReesHomogeneousComparison
+import CombUnipotent.AC.ReesSeparatedCut
+import CombUnipotent.AC.ReesFiniteOrbit
+import CombUnipotent.AC.ReesPowerSpan
+import CombUnipotent.AC.ReesUniformPower
+import CombUnipotent.AC.ReesHighDegree
+import CombUnipotent.AC.ReesInvariantOperator
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent

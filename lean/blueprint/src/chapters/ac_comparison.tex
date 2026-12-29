@@ -1043,6 +1043,30 @@ Issue 16 records the applications to Sections 8 and 10.
   not coincide.
 \end{proof}
 
+\begin{lemma}[Finite compact multiplicities and separated filtrations]
+  \label{lem:ac_rees_compact_cut}
+  \lean{BMSZ.AC.Rees.finite_cut, BMSZ.AC.Rees.orbit_finite, BMSZ.AC.Rees.bounded_powers, BMSZ.AC.Rees.uniform_kill, BMSZ.AC.Rees.locally_nil, BMSZ.AC.Rees.multiply, BMSZ.AC.Rees.invariant_commutes}
+  \leanok
+  \uses{thm:ac_rees_rational}
+  Suppose the compact representation is locally finite with finite
+  multiplicities. Let $T$ commute with it. If $T^n X$ lies in the
+  $n$th step of a separated decreasing filtration, then $T$ is
+  locally nilpotent. For multiplication by a polynomial on a
+  Noetherian module a single power suffices. On a slice module,
+  multiplication by a conjugation invariant polynomial commutes
+  with the full compact action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Saturate the finite orbit span of a vector under commuting
+  endomorphisms. Finite multiplicities keep this saturation finite
+  dimensional. The restricted filtration stabilizes, hence reaches
+  zero, and all powers of the chosen vector belong to the saturation.
+  For a polynomial use the ascending chain of kernels to obtain
+  a uniform exponent. Semilinearity and the vanishing ideal of
+  the slice give the commutation assertion.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}
