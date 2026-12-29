@@ -1,0 +1,56 @@
+\chapter{Extending coordinates across two divisors}
+\label{chap:ac_denominators}
+
+\begin{lemma}[The two powers in Issue 297]
+  \label{lem:ac_two_powers}
+  \lean{BMSZ.AC.Saturation.extend_value, BMSZ.AC.Saturation.unique_value, BMSZ.AC.Saturation.add_values}
+  \lean{BMSZ.AC.Saturation.scale_value}
+  \lean{BMSZ.AC.Saturation.injective_extension}
+  \leanok
+  Let $P$ be a domain with a decomposition monoid, for example
+  a polynomial ring over $\mathbb C$. Let $f,g$ be relatively prime
+  in $P$, with $f\ne0$. Suppose $i:N\hookrightarrow M$ is linear
+  and $j:N\to P^\iota$ is linear. If $i(a)=f^m x$ and
+  $i(b)=g^m x$, there is a unique $v$ with $j(a)=f^m v$,
+  independent of the choice of powers and witnesses.
+  Such values are additive and respect scalar multiplication.
+  If $j$ and multiplication by $f$ on $M$ are injective and a
+  power of $f$ takes every element to the image of $i$, every
+  linear extension of $j$ is injective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Since $i$ is injective, $g^m a=f^m b$. Apply $j$ and evaluate
+  in each coordinate. The two powers are relatively prime,
+  so $f^m$ divides each coordinate of $j(a)$. Cancel nonzero
+  powers of $f$ to compare two choices. For a sum use the sum of
+  the exponents. A vector killed by the extension has a multiple
+  killed by $j$. Cancel $f$ repeatedly to prove injectivity.
+\end{proof}
+
+\begin{theorem}[A fixed finite free module for all layers]
+  \label{thm:ac_layer_stability}
+  \lean{BMSZ.AC.Saturation.Clears, BMSZ.AC.Saturation.Extension, BMSZ.AC.Saturation.extension}
+  \lean{BMSZ.AC.Saturation.extend_embedding, BMSZ.AC.Saturation.compatible, BMSZ.AC.Saturation.stable}
+  \leanok
+  \uses{lem:ac_two_powers}
+  If powers of both $f$ and $g$ take each element into $i(N)$,
+  then $j$ extends uniquely to a linear map on $M$.
+  Suppose $P$ is also Noetherian, $\iota$ finite and $j$ injective.
+  Consider a sequence of modules $D_n$ with embeddings of $N$
+  and linear maps $D_n\to D_{n+1}$ preserving those embeddings.
+  If the same two denominators work in every module, with
+  exponents allowed to depend on the element and layer, and
+  multiplication by $f$ is injective on each $D_n$, the transition
+  maps are eventually surjective.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Define the extension by the value in the lemma. Use exponent
+  zero on $i(N)$. Any extension must have these values by
+  linearity. The resulting embeddings into $P^\iota$ commute
+  with every transition map by uniqueness. Thus their images
+  form an increasing sequence of submodules of one Noetherian
+  module. Once the images agree, injectivity on the next module
+  gives surjectivity of the transition.
+\end{proof}
