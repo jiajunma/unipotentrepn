@@ -7380,6 +7380,7 @@ import CombUnipotent.AC.NoetherianFibre
 import CombUnipotent.AC.SymbolLocalization
 import CombUnipotent.AC.SmallExcess
 import CombUnipotent.AC.PrincipalFlat
+import CombUnipotent.AC.SourceFlat
 import CombUnipotent.AC.GraphCokernel
 import CombUnipotent.AC.LaurentSymbols
 import CombUnipotent.AC.ZeroPrincipal
@@ -7401,6 +7402,7 @@ import CombUnipotent.AC.SourceVelocity
 import CombUnipotent.AC.NativeSignatures
 import CombUnipotent.AC.SignatureBounds
 import CombUnipotent.AC.StageBound
+import CombUnipotent.AC.IntegralCycles
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.ReesAxis
