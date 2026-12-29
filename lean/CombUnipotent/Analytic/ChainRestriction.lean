@@ -133,4 +133,18 @@ theorem chain_map_head_injective {V : Type*} [AddCommGroup V] [Module ℂ V] {H 
     · exact hlow
   exact Subtype.ext hz
 
+theorem chain_map_lower {V : Type*} [AddCommGroup V] [Module ℂ V] {W : Type*} [AddCommGroup W]
+    [Module ℂ W] {T : Module.End ℂ V} {U : Module.End ℂ W} (A : V →ₗ[ℂ] W) (ha : A ∈ ker
+    (Neutral.difference T U)) (i : ℕ) :
+    (Jordan.lower T i).map A ≤ Jordan.lower U i := by
+  rw [Jordan.lower_eq, Jordan.lower_eq]
+  rintro _ ⟨x, ⟨hx, hx2⟩, rfl⟩
+  have h := (Neutral.difference_zero T U A).mp (mem_ker.mp ha)
+  have hk : ∀ (k : ℕ) (v : V), v ∈ ker (T ^ k) → A v ∈ ker (U ^ k) := by
+    intro k v hv
+    rw [mem_ker, HalfFlag.intertwine_pow (f := A) h k v, mem_ker.mp hv, map_zero]
+  refine ⟨hk _ _ hx, ?_⟩
+  obtain ⟨y, hy, w, ⟨z, rfl⟩, rfl⟩ := Submodule.mem_sup.mp hx2
+  exact Submodule.mem_sup.mpr ⟨A y, hk _ _ hy, U (A z), ⟨A z, rfl⟩, by rw [h z, map_add]⟩
+
 end BMSZ.Counting.Analytic
