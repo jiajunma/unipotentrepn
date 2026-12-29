@@ -737,3 +737,82 @@ of coinvariants have the Hausdorff quotient topology.
   convergence for the two integrals and project the full lift bounds
   to their second quotients.
 \end{proof}
+
+\section{The Siegel bound on every split space}
+
+\begin{lemma}[Comparison of Siegel planes]
+  \label{lem:native_rallis_planes}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.rank, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.standard_plane, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.Alignment}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.align}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.Alignment.back, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.Alignment.conjugate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.Alignment.triangular_det}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.exponentOn, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.fromCompact, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.absolute_pk}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.absolute_iwasawa}
+  \leanok
+  \uses{lem:split_maximal,lem:native_rallis_coefficient}
+  Fix a split classical signature and any Siegel plane. One element
+  of the lifted maximal compact group identifies it with the
+  positive eigenspace in the standard split frame. The absolute
+  value of its determinant character in the compact decomposition
+  is the exponential of the corresponding Iwasawa weight.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Splitting excludes zero weights. Use the characterization of the
+  standard plane by its expanding eigenvalue, then compact conjugacy
+  of the two maximal planes. Transport the endomorphism to the
+  standard plane. The triangular determinant computes the absolute
+  value on the noncompact factors. Compact changes of basis have
+  determinant of absolute value one.
+\end{proof}
+
+\begin{lemma}[A uniform positive majorant]
+  \label{lem:native_rallis_mean}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.mean, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.averageMajorant, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.average_on}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.continuous_mean_integrand, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.average_pos, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.average_eq}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.mean_growth}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.mean_bounded}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.compact_coefficient}
+  \leanok
+  \uses{lem:native_rallis_planes,thm:open_wallach_native}
+  Write $m=1$ in the real cases and $m=2$ in the quaternionic
+  cases. For any real $\nu$ the spherical average is positive
+  on the group and is $(m-2|\nu|-|s|/2)$-bounded. The same
+  average controls the compact pairing of a translated normalized
+  section with an arbitrary continuous second factor, with the two
+  compact supremum norms.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the previous lemma for the absolute value of the section.
+  Translate the compact integral by the aligning element and pass
+  to Cartan coordinates. The pushforward of the compact measure
+  supplies the normalization for the spherical estimate. In
+  dimension zero the coordinate space is a singleton, so the
+  value of the positive average at the identity gives the bound.
+\end{proof}
+
+\begin{theorem}[JAMS Lemma 6.7]
+  \label{thm:native_rallis_split}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.evaluate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.section_pk, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.translate_one}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.all_sections, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.lemma_6_7_split}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.transforms, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.onCompact, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.evaluation_transforms}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.lemma_6_7_functions}
+  \leanok
+  \uses{lem:native_rallis_mean}
+  For every split signature and every $\nu$, one positive function
+  $\Psi$ with the preceding bound works for every Siegel plane,
+  every continuous character satisfying (6.5) at $\nu$, and
+  every pair of continuous sections with the normalized laws of
+  $\chi$ and $\chi^{-1}$. In particular, (6.6) holds on the
+  smooth principal series and on every realization with the
+  specified evaluation and translation laws.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Evaluate right translates at the identity. The compact restriction
+  of the resulting function is the compact section of the series.
+  Its parabolic transformation law includes the square root of the
+  modulus. Apply the compact estimate to it and to the restriction of
+  the reciprocal section. The spherical average is independent of
+  the plane and of the two section models.
+\end{proof}
