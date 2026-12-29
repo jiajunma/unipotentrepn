@@ -51,19 +51,20 @@ theorem tensor_8_13 [Module ℂ M] [IsScalarTower ℂ (Poly V) M] [Module.Finite
         (classes s xs).value v = (classes s xs).value w := by
   obtain ⟨hm,hv,hq,he⟩ := restrict_8_13 hx hs d hr h hp ho
   let I := sliceIdeal Q xs
-  let e := TensorProduct.quotTensorEquivQuotSMul M I
+  let e : ((Poly V ⧸ I) ⊗[Poly V] M) ≃ₗ[Poly V] M ⧸ multiple M I :=
+    TensorProduct.quotTensorEquivQuotSMul M I
+  have et (p : Poly V) (x : M) : e (Ideal.Quotient.mk I p ⊗ₜ[Poly V] x) =
+      (multiple M I).mkQ (p • x) :=
+    TensorProduct.quotTensorEquivQuotSMul_mk_tmul I p x
   let w := fun g ↦ e.symm.toLinearMap.toAddMonoidHom.comp
     ((hm.modulo g).comp e.toLinearMap.toAddMonoidHom)
   have hw (g : G) (y) : e.symm (hm.modulo g y) = w g (e.symm y) := by
-    change _ = e.symm (hm.modulo g (e (e.symm y)))
-    rw [e.apply_symm_apply]
+    exact congrArg (fun z ↦ e.symm (hm.modulo g z)) (e.apply_symm_apply y).symm
   obtain ⟨ht,eq⟩ := value_equiv hq e.symm hw
   refine ⟨w,?_,hv,ht,he.trans eq⟩
   intro g p x
-  apply e.injective
-  change e (e.symm (hm.modulo g (e _))) = e _
-  simp only [e,LinearEquiv.apply_symm_apply,TensorProduct.quotTensorEquivQuotSMul_mk_tmul]
-  exact congrArg (multiple M I).mkQ (d.semi g p x)
+  apply e.symm_apply_eq.mpr
+  rw [et,et,Stable.modulo_mk,d.semi]
 
 theorem valid_graded (M : HC s X) (hF : Good F M.K)
     (ha : ∀ u, F.act u = M.D (HC.direction Q u))
