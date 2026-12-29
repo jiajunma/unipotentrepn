@@ -7208,6 +7208,7 @@ import CombUnipotent.AC.NilpotentTorsion
 import CombUnipotent.AC.NoetherianFibre
 import CombUnipotent.AC.SymbolLocalization
 import CombUnipotent.AC.SmallExcess
+import CombUnipotent.AC.PrincipalFlat
 import CombUnipotent.AC.LaurentSymbols
 import CombUnipotent.AC.ZeroPrincipal
 import CombUnipotent.AC.TensorLevels
