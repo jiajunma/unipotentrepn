@@ -1421,3 +1421,177 @@ need not have dense image in the middle term.
 The independent numerical lower estimate is still required.
 The open calculation alone gives neither the general support
 inclusion for arbitrary Levi extensions nor the individual weak cycles of (9.38).
+
+\section{The complex flags over an induced top matrix}
+\label{sec:levi_central_flags}
+
+This is the point calculation in the special fibre of the
+complex incidence for (9.33). Write $B$ for the classical
+form, $x$ for a skew endomorphism, $r_i=\operatorname{rank}x^i$
+and $D_{i+1}=\ker x\cap\operatorname{im}x^i$.
+A flag is an isotropic $\kappa$-plane $P$ killed by $x$.
+Write $r_i(P)$ for the rank of the $i$th power on
+$P^\perp/P$. For source ranks $r'_i$ the central incidence
+allows $r_i(P)\le r'_i$, including the boundary strata.
+
+\begin{lemma}
+  \label{lem:eigenflag_rank}
+  \lean{BMSZ.Orbit.Eigenflag.admissible, BMSZ.Orbit.Eigenflag.lost_rank, BMSZ.Orbit.Eigenflag.forced_lift, BMSZ.Orbit.Eigenflag.forced_bottom}
+  \leanok
+  \uses{prop:levi_bound}
+  If $r_j=r'_j+2\kappa$ then $P\subseteq x^j(P^\perp)$.
+  If $r_{j+2}=r'_j$ then $D_{j+2}\subseteq P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By skew adjunction the loss in passing from $x^j V$ to
+  $x^j(P^\perp)$ is $\dim(x^j V\cap P)$. The loss on taking
+  the quotient by $P$ gives the second intersection in
+  \[
+    r_j=r_j(P)+\dim(x^j V\cap P)+\dim(x^j(P^\perp)\cap P).
+  \]
+  In the first case both dimensions are $\kappa$.
+  In the second case the three-block rank bound with
+  exponents $(1,j,1)$ is sharp since $xP=0$.
+  Its equality criterion gives $D_{j+2}\subseteq P$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_middle}
+  \lean{BMSZ.Orbit.Eigenflag.of_flag, BMSZ.Orbit.Eigenflag.single_pair_iff, BMSZ.Orbit.Eigenflag.single_pair_exact}
+  \lean{BMSZ.Orbit.Eigenflag.top_position, BMSZ.Orbit.Eigenflag.top_columns, BMSZ.Orbit.Eigenflag.top_middle, BMSZ.Orbit.Eigenflag.bottom_three}
+  \leanok
+  \uses{lem:eigenflag_rank,thm:general_gl}
+  Take the top partition obtained by inserting the pair
+  $(\kappa,\kappa)$ and applying classical collapse.
+  Let $j$ be the insertion position, counting strictly taller
+  columns from zero for $\kappa>0$.
+  The flags in the central incidence are exactly the
+  $\kappa$-planes satisfying
+  \[
+     D_{j+2}\subseteq P\subseteq\ker x,\qquad
+     P\subseteq x^j(P^\perp).
+  \]
+  For each one $r_i(P)=r'_i$ for every $i$.
+  Under $\kappa\ge c'_2$ one has $j=0$ or $1$, so
+  $D_3\subseteq P$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The only rank that can change under collapse is $r_{j+1}$.
+  Thus both equalities of Lemma~\ref{lem:eigenflag_rank}
+  hold at $j$. Conversely the displayed conditions are the
+  level conditions of the single-pair construction. They imply
+  isotropy by taking the lift down to power zero. For $i\le j$
+  the two intersections have dimension $\kappa$, giving
+  $r_i(P)=r_i-2\kappa$. For $i>j$ the lower inclusion identifies
+  the loss on the quotient with taking one more power. The
+  dual loss does the same on restriction, giving
+  $r_i(P)=r_{i+2}$. These are exactly the source ranks on
+  the two sides of the insertion. Theorem~\ref{thm:general_gl}
+  identifies the resulting diagram with the corrected (9.35),
+  including possible zero columns.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:eigenflag_gap}
+  \lean{BMSZ.Orbit.Eigenflag.exceptional, BMSZ.Orbit.Eigenflag.gap_pattern, BMSZ.Orbit.Eigenflag.sign_at_gap}
+  \lean{BMSZ.Orbit.Eigenflag.ordinary_flag, BMSZ.Orbit.Eigenflag.exceptional_flag}
+  \leanok
+  \uses{thm:eigenflag_middle}
+  For $\kappa>0$ and $\kappa\ge c'_2$ the ordinary flag is
+  uniquely $D_2$. The exceptional cases are positive odd
+  $\kappa-c'_1$ in orthogonal type and negative odd
+  $\kappa-c'_1$ in symplectic type. In these cases $P/D_{j+2}$
+  is a line in $D_{j+1}/D_{j+2}$ subject to the lift condition,
+  with $\epsilon(-1)^j=1$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The lift implies $P\subseteq D_{j+1}$.
+  Read the two consecutive heights at the insertion from
+  the corrected columns. They are both $\kappa$ in the
+  ordinary case, so the two levels coincide and equal $D_2$.
+  This plane occurs by the single-pair construction.
+  In the two exceptional cases the heights are
+  $\kappa+1,\kappa-1$, with $j=0,1$ respectively.
+  The sign follows in each case.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_level_form}
+  \lean{BMSZ.Orbit.Eigenflag.gap_form, BMSZ.Orbit.Eigenflag.gap_symm, BMSZ.Orbit.Eigenflag.gap_iso, BMSZ.Orbit.Eigenflag.gap_radical}
+  \lean{BMSZ.Orbit.Eigenflag.gap_generator, BMSZ.Orbit.Eigenflag.null_partner, BMSZ.Orbit.Eigenflag.plane_of_null}
+  \leanok
+  \uses{cor:eigenflag_gap,lem:cm_remove}
+  In either exceptional case
+  $\beta(u,v)=B(x^j u,v)$ on $\ker x^{j+1}$
+  induces a nondegenerate symmetric form on the plane
+  $D_{j+1}/D_{j+2}$ via $u\mapsto x^j u$.
+  The flags are the inverse images of the isotropic lines
+  of this plane.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The symmetry factor is $\epsilon(-1)^j=1$. The pairing
+  of $x^j u$ with the whole kernel vanishes precisely when
+  $x^j u$ is in $\operatorname{im}x^{j+1}$, by skew adjunction.
+  This identifies the radical.
+  For a flag the lift condition puts a preimage of each of its
+  vectors in $P^\perp$. Changing that preimage by a vector
+  killed by $x^j$ does not alter the pairing. Hence any two
+  lifts pair to zero. A single vector $x^j u$ outside
+  $D_{j+2}$ now generates $P$ over $D_{j+2}$.
+  Conversely a null lift outside the radical gives the plane
+  $D_{j+2}+\mathbf C x^j u$ of the required dimension with
+  the lift condition, by Lemma~\ref{lem:cm_remove}.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_count}
+  \lean{BMSZ.Orbit.Eigenflag.plane_kernel, BMSZ.Orbit.Eigenflag.null_alternatives, BMSZ.Orbit.Eigenflag.plane_eq, BMSZ.Orbit.Eigenflag.gap_planes}
+  \lean{BMSZ.Orbit.Eigenflag.top_flags, BMSZ.Orbit.Eigenflag.top_flag_count, BMSZ.Orbit.Eigenflag.flags_over_induced}
+  \leanok
+  \uses{lem:eigenflag_level_form,cor:eigenflag_gap,cor:cm_933}
+  For the orbit defined by (9.33), under (9.34), the complex
+  fibre over each top matrix has two distinct flags in the
+  two exceptional cases and one elsewhere. The statement
+  uses the full isometry group.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Corollary~\ref{cor:cm_933} gives the corrected columns.
+  Only the two-dimensional gap remains.
+  Choose a nonzero null vector $u$ in the plane and a vector $v$
+  pairing nontrivially with it. Replace $v$ by
+  \[
+    v-\frac{\beta(v,v)}{2\beta(u,v)}u .
+  \]
+  The new $v$ is null and still pairs nontrivially with $u$.
+  Each of their lines is the kernel of pairing with its
+  generator. On their span the null equation is
+  $2\beta(u,v)ab=0$ in coordinates $(a,b)$.
+  Thus every flag generator lies on one of the lines.
+  The dimension and the common lower level then force equality
+  of the planes upstairs. This counts the complex points.
+  Determining the order of the parameter on each branch
+  requires a separate local calculation.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:eigenflag_examples}
+  \lean{BMSZ.Orbit.Eigenflag.realized, BMSZ.Orbit.Eigenflag.zero_middle, BMSZ.Orbit.Eigenflag.two_chains}
+  \leanok
+  \uses{thm:eigenflag_count}
+  With $\kappa=1$ and zero-dimensional middle there are two
+  flags in an orthogonal plane and one in a symplectic plane.
+  In a symplectic four-space with zero action on a middle plane
+  the two chains of length two give two flags.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Realize the induced partition by a skew matrix using its
+  parity and size. For empty source columns the excess is
+  one. For a single source column of height two the deficit
+  is one. Apply Theorem~\ref{thm:eigenflag_count}.
+\end{proof}
