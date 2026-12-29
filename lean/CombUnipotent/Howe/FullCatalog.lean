@@ -14,7 +14,6 @@ namespace BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog
 open Analysis Analysis.SectionTen.InductionStep ClassicalGroup
 open DualPart Orbit Counting Counting.BlockSigns Construction
 open GoodTower GoodCoinvariant GoodParameter InducedUnitary
-open Langlands (pull)
 open scoped Classical
 
 /-- A local family of representatives and a chart to the fixed group. -/
@@ -61,7 +60,7 @@ def tag (s : Kind) (z : Signs) : (fiber b s z).A ↪ Index b where
 
 def rep (s : Kind) (z : Signs) : Index b → Action (M.G s z) :=
   Function.extend (tag b s z)
-    (fun a ↦ pull (fiber b s z).chart.symm.toMonoidHom ((fiber b s z).rep a))
+    (fun a ↦ Langlands.pull (fiber b s z).chart.symm.toMonoidHom ((fiber b s z).rep a))
     (fun _ ↦ GLUnitary.line 1)
 
 def valid (s : Kind) (z : Signs) : Set (Index b) :=
@@ -70,7 +69,7 @@ def valid (s : Kind) (z : Signs) : Set (Index b) :=
 /-- Transfer the representatives along the chart and attach their signature. -/
 theorem atlas_exists (s : Kind) (z : Signs) :
     ∃ A : Representatives (rep b s z) (valid b s z), ∀ X,
-      X ∈ A.cw ↔ pull (fiber b s z).chart.toMonoidHom X ∈ (fiber b s z).atlas.cw :=
+      X ∈ A.cw ↔ Langlands.pull (fiber b s z).chart.toMonoidHom X ∈ (fiber b s z).atlas.cw :=
   (fiber b s z).atlas.transport (fiber b s z).chart (tag b s z) (rep b s z)
     (fun a _ ↦ Representatives.extend_chart (fiber b s z).rep (fiber b s z).chart
       (tag b s z) (tag b s z).injective (fun _ ↦ GLUnitary.line 1) a)
