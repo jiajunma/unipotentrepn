@@ -1,0 +1,84 @@
+\chapter{Equivariant modules on the affine slice}
+\label{chap:ac_affine}
+
+\begin{lemma}[Tensor condition of Definition 8.1]
+  \label{lem:ac_tensor_action}
+  \lean{BMSZ.AC.Affine.Regular, BMSZ.AC.Affine.multiply, BMSZ.AC.Affine.Equivariant}
+  \lean{BMSZ.AC.Affine.tensor_iff}
+  \leanok
+  Let $C$ be the algebra of regular functions on the complex points
+  of a linear algebraic group $G$. Let $G$ act through algebra
+  automorphisms on a commutative complex algebra $A$ and linearly
+  on an $A$-module $M$. For locally finite actions with regular
+  coefficients, equivariance of $A\otimes_{\mathbb C}M\to M$ is
+  equivalent to $g(am)=(ga)(gm)$ for every $g,a,m$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the equation to a pure tensor. Conversely use linearity
+  and the spanning property of these tensors.
+\end{proof}
+
+\begin{theorem}[The coordinate algebra of the slice]
+  \label{thm:ac_slice_ring}
+  \lean{BMSZ.AC.Affine.vanish, BMSZ.AC.Affine.RingOf, BMSZ.AC.Affine.restrict}
+  \lean{BMSZ.AC.Affine.evaluate, BMSZ.AC.Affine.eval_restrict, BMSZ.AC.Affine.point_ext}
+  \lean{BMSZ.AC.Affine.translate, BMSZ.AC.Affine.translate_apply, BMSZ.AC.Affine.action}
+  \lean{BMSZ.AC.Affine.action_restrict}
+  \lean{BMSZ.AC.Affine.coordinate, BMSZ.AC.Affine.conjugate_regular, BMSZ.AC.Affine.orbit_polynomial}
+  \lean{BMSZ.AC.Affine.regular}
+  \lean{BMSZ.AC.Affine.finite_type, BMSZ.AC.Affine.evaluate_X, BMSZ.AC.Affine.points}
+  \leanok
+  \uses{lem:ac_tensor_action,lem:ac_local}
+  Let $Q$ be a finite-dimensional classical space, $\mathfrak p$
+  its Cartan slice and $P$ the polynomial ring on symbols $X_u$
+  indexed by linear forms on $\operatorname{End}(V)$. Put
+  $A=P/I(\mathfrak p)$. Then $A$ is of finite type, and its
+  complex points are precisely the evaluations on $\mathfrak p$.
+  The pullback action by inverse conjugation of the compact cover
+  is locally finite with regular coefficients.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Evaluations separate elements of $A$. Thus $u\mapsto [X_u]$
+  is linear, so a basis supplies finitely many generators. Composing
+  a character with this linear map gives a matrix by biduality.
+  Linear forms vanishing on the slice force the image of that
+  matrix in the quotient by $\mathfrak p$ to vanish. Equality on
+  coordinates gives equality on all polynomials.
+  Inverse conjugation preserves the slice. On linear forms it
+  factors through a bilinear expression in the matrix and its
+  inverse, both regular by the classical form. Apply the linear
+  map $u\mapsto [X_u]$, then take finite sums and products. This
+  proves the assertion even when the slice has dimension zero.
+\end{proof}
+
+\begin{theorem}[Comparison of the two presentations]
+  \label{thm:ac_affine}
+  \lean{BMSZ.AC.Affine.torsion, BMSZ.AC.Affine.descends, BMSZ.AC.Affine.acts}
+  \lean{BMSZ.AC.Affine.on_slice, BMSZ.AC.Affine.finite_iff, BMSZ.AC.Affine.annihilator}
+  \lean{BMSZ.AC.Affine.power_iff}
+  \lean{BMSZ.AC.Affine.rep, BMSZ.AC.Affine.equivariant_iff, BMSZ.AC.Affine.rep_iff}
+  \lean{BMSZ.AC.Affine.bounded_iff}
+  \leanok
+  \uses{thm:ac_slice_ring,thm:ac_mixed,thm:ac_transport}
+  A polynomial module killed by $I(\mathfrak p)$ descends to $A$.
+  Restriction and descent preserve finite generation and annihilation
+  by any specified power of an ideal. Under this identification
+  the equivariance of Definition 8.1 agrees with the compatible
+  locally algebraic action on the polynomial module. For a classical
+  cover and an occurring shape, the domain of the cycle construction
+  consists exactly of finite equivariant $A$-modules killed by a
+  power of the image of the slice ideal.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Make a coset act by any representative. Surjectivity identifies
+  generators, and the annihilator pulls back under the quotient map.
+  Mapping ideals commutes with powers. Lift each scalar to $P$ in
+  the tensor condition and apply the formula for inverse conjugation.
+  The coefficient criterion works on both sheets by
+  Lemma~\ref{lem:ac_local}. A finite module on the slice is
+  Noetherian and conversely a Noetherian module is finite.
+  Finally identify the rank ideal with the slice ideal.
+\end{proof}

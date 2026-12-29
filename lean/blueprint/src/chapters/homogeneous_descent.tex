@@ -1817,3 +1817,82 @@ of the calculations below uses a regular section of an orbit map.
   the group of integral rank functions. This suffices to
   detect vanishing of the effective class after extension.
 \end{proof}
+
+\section{Reading the quotient in Proposition 9.4}
+
+\begin{lemma}[Support of a single summand]
+  \label{lem:hom_marked_summand}
+  \lean{BMSZ.Homogeneous.paired_span, BMSZ.Homogeneous.marking_orbit, BMSZ.Homogeneous.paired_zero}
+  \lean{BMSZ.Homogeneous.paired_datum, BMSZ.Homogeneous.marked_summand, BMSZ.Homogeneous.marked_summand_off}
+  \lean{BMSZ.Homogeneous.pair_of_entries}
+  \leanok
+  \uses{thm:hom_823,thm:hom_geometric_markings,thm:reflection_decode}
+  Fix an admissible source line. The marking of the summand
+  indexed by the target orbit $j$ is zero or a single marked
+  diagram over $j$. For a proposed answer in the span of the
+  target markings, equality with the marked lift can be tested
+  at each fitted diagram using only its own summand.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply Lemma 8.23 and the uniqueness of the marking attached
+  to an effective class. Forgetting the marks of the resulting
+  line recovers its orbit. Thus in the sum, each other orbit
+  contributes zero to that coefficient. Every allowed diagram
+  fits a chosen representative by the classification of signed
+  diagrams and equality of the graded primitive dimensions.
+  Both expressions belong to the target span, so equality on
+  those diagrams suffices.
+\end{proof}
+
+\begin{proposition}[The two tests on a joint fibre]
+  \label{prop:hom_joint_tests}
+  \lean{BMSZ.Homogeneous.marking_probe_iff, BMSZ.Homogeneous.geom_incident_iff, BMSZ.Homogeneous.marked_readAt}
+  \leanok
+  \uses{lem:hom_marked_summand,prop:hom_quotient_survival,lem:mark_incidence,lem:mark_probe}
+  Let $E,F$ fit the chosen source and target representatives.
+  A joint point exists exactly when the signed diagram underlying
+  $F$ descends to that of $E$. At any such point the coefficient
+  of $F$ is one if both the kernel test and all the component
+  character tests hold, and zero otherwise.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use regularity in the incidence criterion. The kernel test
+  determines whether the quotient vanishes. In the surviving
+  case every target stabilizer test has a matching partner, and
+  the quotient character evaluated on this pair gives the
+  prescribed product of the two vacuum factors and the source
+  character. Divide by the target correction character.
+  The resulting signs determine the marks on every nonempty
+  orthogonal row factor. Conversely, the prescribed marking gives
+  the same product for every partner by its character formula.
+\end{proof}
+
+\begin{theorem}[Ordinary types on one generator]
+  \label{thm:hom_ordinary_line}
+  \lean{BMSZ.Homogeneous.ordinary_readAt, BMSZ.Homogeneous.quotient_table, BMSZ.Homogeneous.ordinary_quotient_entry}
+  \lean{BMSZ.Homogeneous.ordinary_line_pair}
+  \leanok
+  \uses{prop:hom_joint_tests,thm:mark_ordinary,thm:typed_theta,lem:reflection_vacuum}
+  In the ordinary types, take a regular pair of shapes,
+  classical signatures of the prescribed sizes, and the
+  compatible vacuum characters, with the target correction
+  of (4.18). For every admissible source line, the markings
+  of its geometric lift are exactly the output of the corrected
+  ordinary rule in Section 9.5.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Fix a target marking. If its underlying diagram does not
+  descend to the source, both terms vanish. Otherwise use a
+  joint point and apply Proposition~\ref{prop:hom_joint_tests}.
+  On the deleted general linear factor the square condition
+  implies cancellation of the infinitesimal weight. The
+  remaining kernel and character tests are precisely the
+  compatibility conditions of Theorem~\ref{thm:mark_ordinary}.
+  In (9.31) we therefore use the two individual deficits.
+  The coefficient formula for the ordinary marked map gives
+  the same indicator. Its image lies in the target span, so
+  Lemma~\ref{lem:hom_marked_summand} gives the assertion.
+\end{proof}

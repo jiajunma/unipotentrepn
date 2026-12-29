@@ -634,6 +634,9 @@ import CombUnipotent.CountingProof.CartanPermutation
 import CombUnipotent.CountingProof.CartanExchange
 import CombUnipotent.CountingProof.CartanRealization
 import CombUnipotent.CountingProof.CartanCentralizer
+import CombUnipotent.CountingProof.CartanDeterminant
+import CombUnipotent.CountingProof.CartanSpecial
+import CombUnipotent.CountingProof.CartanConjugacy
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
@@ -2940,6 +2943,8 @@ import CombUnipotent.Annihilator.AdjointHeight
 import CombUnipotent.Annihilator.TopPiece
 import CombUnipotent.Annihilator.OrbitEquality
 import CombUnipotent.Annihilator.VermaEigen
+import CombUnipotent.Annihilator.WeightLinkage
+import CombUnipotent.Annihilator.VermaTriangle
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5530,6 +5535,18 @@ import CombUnipotent.Analysis.NativeRallisDilationPoint
 import CombUnipotent.Analysis.NativeRallisDilationDual
 import CombUnipotent.Analysis.NativeRallisDilationRealize
 import CombUnipotent.Analysis.NativeRallisDilationSeed
+import CombUnipotent.Analysis.NativeRallisDilationTest
+import CombUnipotent.Analysis.NativeRallisDilationNear
+import CombUnipotent.Analysis.NativeRallisDilationMargin
+import CombUnipotent.Analysis.NativeRallisDilationEnvelope
+import CombUnipotent.Analysis.NativeRallisDilationPush
+import CombUnipotent.Analysis.NativeRallisDilationTranslated
+import CombUnipotent.Analysis.NativeRallisDilationAbsolute
+import CombUnipotent.Analysis.NativeRallisDilationDenominator
+import CombUnipotent.Analysis.NativeRallisDilationNormalize
+import CombUnipotent.Analysis.NativeRallisDilationConcentrates
+import CombUnipotent.Analysis.NativeRallisDilationDirect
+import CombUnipotent.Analysis.NativeRallisDilationDoubling
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
@@ -5845,6 +5862,7 @@ import CombUnipotent.AC.Native
 import CombUnipotent.AC.MixedBound
 import CombUnipotent.AC.BundleBound
 import CombUnipotent.AC.HCBoundedCycles
+import CombUnipotent.AC.AffineBound
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open
