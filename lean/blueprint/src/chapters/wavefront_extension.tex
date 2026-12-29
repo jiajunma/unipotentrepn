@@ -3934,3 +3934,82 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   two bijections. These statements classify characters
   before passing to completions.
 \end{proof}
+
+\subsection{Comparison with the affine graph chart}
+\label{sec:eigenflag_graph_tensor}
+
+\begin{lemma}
+  \label{lem:eigenflag_bracket_section}
+  \lean{BMSZ.Orbit.Eigenflag.frame_test, BMSZ.Orbit.Eigenflag.separates_plane.section, BMSZ.Orbit.Eigenflag.projection_test}
+  \lean{BMSZ.Orbit.Eigenflag.graph_frame, BMSZ.Orbit.Eigenflag.graph_tensor, BMSZ.Orbit.Eigenflag.graph_frame_test, BMSZ.Orbit.Eigenflag.graph_tensor_test, BMSZ.Orbit.Eigenflag.graph_tensor_line}
+  \leanok
+  \uses{thm:eigenflag_plucker_reconstruction}
+  Suppose $L$ separates the $\kappa$-plane $P$ and choose
+  $v_j\in P$ with $L_i(v_j)=\delta_{ij}$. There exists a
+  section $j:V/P\to V$ of the quotient annihilated by all
+  $L_i$. For $w:P\to V/P$, the graph frame
+  $v_a+jw(v_a)$ has the same test values. Its exterior
+  vector $p(w)$ belongs to the line of the graph and
+  $p(w)(L)=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The projection $H$ given by
+  $H(x)=\sum_a L_a(x)v_a$ fixes $P$ and preserves all
+  tests. Factor $1-H$ through the quotient to obtain the
+  required section. The graph frame therefore has identity
+  test matrix, and the graph has dimension $\kappa$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_tensor_graph_plane}
+  \lean{BMSZ.Orbit.Eigenflag.tensor_frame, BMSZ.Orbit.Eigenflag.tensor_coordinate, BMSZ.Orbit.Eigenflag.tensor_frame_eq, BMSZ.Orbit.Eigenflag.tensor_frame_test, BMSZ.Orbit.Eigenflag.tensor_frame_mem}
+  \lean{BMSZ.Orbit.Eigenflag.tensor_frame_projection, BMSZ.Orbit.Eigenflag.tensor_graph_plane, BMSZ.Orbit.Eigenflag.tensor_coordinate_graph, BMSZ.Orbit.Eigenflag.graph_tensor_coordinate}
+  \leanok
+  \uses{lem:eigenflag_bracket_section,lem:eigenflag_normalized_fibre}
+  On normalized tensors the inverse coordinate is linear.
+  For $p(L)=1$ write $b_a(p)$ for its bracket columns.
+  The corresponding graph map is
+  \[
+     w(p)(x)=\left[\sum_a L_a(x)b_a(p)\right]_{V/P}
+     \qquad(x\in P).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each bracket column is linear in $p$. The vector inside
+  the brackets belongs to the represented plane and projects
+  to $x$ on $P$, since its test values agree with those of $x$.
+  Its image as $x$ varies is the graph of $w(p)$ and has
+  dimension $\kappa$. Thus this graph is the represented
+  plane. Uniqueness of the graph map and of the normalized
+  representative gives both inverse identities.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_graph_slice_equiv}
+  \lean{BMSZ.Orbit.Eigenflag.graph_base, BMSZ.Orbit.Eigenflag.graph_forward, BMSZ.Orbit.Eigenflag.slice_backward, BMSZ.Orbit.Eigenflag.graph_forward_mem, BMSZ.Orbit.Eigenflag.slice_backward_mem}
+  \lean{BMSZ.Orbit.Eigenflag.graph_slice_equiv, BMSZ.Orbit.Eigenflag.graph_forward_left, BMSZ.Orbit.Eigenflag.graph_forward_right}
+  \lean{BMSZ.Orbit.Eigenflag.graph_forward_base, BMSZ.Orbit.Eigenflag.slice_backward_base, BMSZ.Orbit.Eigenflag.graph_forward_zero}
+  \lean{BMSZ.Orbit.Eigenflag.graph_frame_value, BMSZ.Orbit.Eigenflag.graph_tensor_polynomial, BMSZ.Orbit.Eigenflag.graph_base_polynomial}
+  \lean{BMSZ.Orbit.Eigenflag.relative_linear, BMSZ.Orbit.Eigenflag.slice_backward_polynomial}
+  \leanok
+  \uses{lem:eigenflag_tensor_graph_plane,lem:eigenflag_numerator_polynomial}
+  There is a polynomial equivalence between the actual
+  incidence in this graph chart and the entire normalized
+  slice. It fixes the matrix and scalar variables and sends
+  zero in the chart at $P$ to the origin of the base paired
+  with the unique normalized tensor of $P$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the preceding two lemmas, leaving the matrix
+  displacement and the scalar unchanged. Both descriptions
+  therefore impose the same isotropy, eigenvalue and middle
+  conditions. At graph coordinate zero the plane is $P$.
+  Each forward tensor coordinate is polynomial in the affine
+  graph frame by the determinant calculation. Each inverse
+  coordinate splits into a linear form on the base and a
+  linear form on the tensor variables, which gives the
+  relative polynomial explicitly.
+\end{proof}

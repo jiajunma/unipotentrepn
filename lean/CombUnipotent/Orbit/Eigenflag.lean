@@ -253,3 +253,12 @@ import CombUnipotent.Orbit.Eigenflag.SliceCharacter
 import CombUnipotent.Orbit.Eigenflag.CharacterPoint
 import CombUnipotent.Orbit.Eigenflag.IndexCharacters
 import CombUnipotent.Orbit.Eigenflag.CharacterFibre
+import CombUnipotent.Orbit.Eigenflag.BracketSection
+import CombUnipotent.Orbit.Eigenflag.GraphTensor
+import CombUnipotent.Orbit.Eigenflag.TensorFrame
+import CombUnipotent.Orbit.Eigenflag.TensorGraphPlane
+import CombUnipotent.Orbit.Eigenflag.GraphForward
+import CombUnipotent.Orbit.Eigenflag.GraphSliceEquiv
+import CombUnipotent.Orbit.Eigenflag.GraphCentre
+import CombUnipotent.Orbit.Eigenflag.GraphPolynomial
+import CombUnipotent.Orbit.Eigenflag.BackwardPolynomial
