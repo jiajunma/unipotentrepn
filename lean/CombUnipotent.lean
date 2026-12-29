@@ -5182,3 +5182,11 @@ import CombUnipotent.Howe.Relation
 import CombUnipotent.Howe.Chains
 import CombUnipotent.Howe.Finite
 import CombUnipotent.Howe.Zero
+import CombUnipotent.Orbit.ParabolicKernelForm
+import CombUnipotent.Orbit.ParabolicExtendForm
+import CombUnipotent.Orbit.ParabolicQuotient
+import CombUnipotent.Orbit.ParabolicInducedFibre
+import CombUnipotent.Orbit.ParabolicKernelGraph
+import CombUnipotent.Orbit.ParabolicLarge
+import CombUnipotent.Orbit.ParabolicLargeIndex
+import CombUnipotent.Orbit.ParabolicLargeSlice
