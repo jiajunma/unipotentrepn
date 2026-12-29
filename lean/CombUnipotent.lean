@@ -5226,6 +5226,12 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.Native
+import CombUnipotent.Howe.Open
+import CombUnipotent.Howe.Grades
+import CombUnipotent.Howe.Descent
+import CombUnipotent.Howe.Joint
+import CombUnipotent.Howe.Head
 import CombUnipotent.Howe.Fischer
 import CombUnipotent.Howe.Moment
 import CombUnipotent.Howe.Surjective

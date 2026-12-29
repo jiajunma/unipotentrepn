@@ -150,3 +150,17 @@ The hypotheses use the substitution convention $f(X_a z)$, so the
 change of variables on the parameter space absorbs $X_a g$. The
 remaining matrix calculation must implement this convention on the
 creation space and its conjugate for each compact member.
+
+## The raw joint quotient
+
+[Grades](../../CombUnipotent/Howe/Grades.lean) uses the actual
+creation grades and compact actions. Both intertwiner conditions are
+still required to construct the columns. [Native](../../CombUnipotent/Howe/Native.lean)
+gives the bilinear graph from these columns and rapid generation.
+[Descent](../../CombUnipotent/Howe/Descent.lean) obtains smooth moderate
+growth for a Hausdorff open joint quotient without finite length on the
+full lift. [Joint](../../CombUnipotent/Howe/Joint.lean) therefore proves
+the joint uniqueness and multiplicity statements using only columns.
+[Head](../../CombUnipotent/Howe/Head.lean) transfers uniqueness to
+positive joint quotients with length on that quotient. The full lift
+needs nonvanishing and length for existence of its simple head.

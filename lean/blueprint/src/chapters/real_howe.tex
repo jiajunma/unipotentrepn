@@ -299,3 +299,62 @@ separate question.
   vanish under negation. Apply this to
   $\ell(a)=\langle v,X_a z\rangle$ and use Lemma~\ref{lem:hw_fischer}.
 \end{proof}
+
+\section{The normalized joint quotients}
+
+\begin{lemma}[The two compact tests on creation grades]
+  \label{lem:hw_native}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.gradeSource, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.gradeTarget, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.Harmonics, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.Harmonics.column, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.Harmonics.layers, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactColumn.admissible, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.degrees, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RapidGeneration.projections, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.howe}
+  \leanok
+  \uses{lem:hw_compact,lem:hw_lifting,thm:hw_graph}
+  On the actual normalized Schwartz representation, both compact
+  actions preserve each finite creation grade. In each grade $d$
+  choose a common compact invariant subspace $J_d$ which spans that
+  grade modulo the closed span $N_d$ of the earlier group translates.
+  Suppose every intertwiner from $J_d$ to any grade for one compact
+  action sends each $v$ into the closed span of $N_d$ and the opposite
+  group orbit of $v$. Require this for both actions. Then the column
+  conditions hold. With rapid generation in both smooth categories
+  this proves the full bilinear Howe property of the normalized pair.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The actual compact operators are unitary changes of Fock coordinates
+  including the vacuum factors. Apply Lemma~\ref{lem:hw_compact} on
+  the two sides. The source coefficient has finite translation span,
+  so the inverse average on the admissible source has finite rank.
+  The target average needs only strong continuity. Both averages
+  are compatible with the bilinear maps by testing with continuous
+  linear functionals. Use density of the sum of the creation grades
+  and Lemma~\ref{lem:hw_lifting}.
+\end{proof}
+
+\begin{theorem}[Joint quotients and the positive quotient]
+  \label{thm:hw_native_joint}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.JointMap.smooth, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.JointMap.openJoint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.joint_of_open, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.joint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.kernel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.head, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.positive_of_joint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.positive, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.joint_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.kernel_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.head_zero}
+  \leanok
+  \uses{lem:hw_native,lem:hw_head,thm:hw_graph,thm:hw_zero}
+  Let the source be a nonzero simple Casselman--Wallach representation
+  on the given cover. Assume the compact column conditions of the
+  normalized oscillator. Any two open joint surjections with this
+  source and irreducible Hausdorff targets have isomorphic targets.
+  For a fixed target they are proportional. The full lift has at most
+  one maximal proper closed invariant subspace. When it is nonzero
+  and has finite length in the native smooth category, it has a
+  unique such subspace. A joint quotient belonging to that category
+  with an invariant positive definite Hermitian form is irreducible.
+  If either defining dimension is zero the joint uniqueness, kernel
+  and nonzero head assertions hold without the column hypothesis.
+\end{theorem}
+\begin{proof}
+  \leanok
+  An open surjection from the completed tensor induces the topological
+  vector space operations on its image. The diagonal relations lie in
+  its closed kernel. Factor through the full lift and descend smooth
+  moderate growth through the open quotient. Apply the open comparison
+  with this enlarged target category. Taking maximal proper closed
+  invariant subspaces and their simple quotients gives uniqueness of
+  the maximal kernel. Apply Lemma~\ref{lem:hw_head} to the full lift for
+  existence and to the positive quotient for irreducibility. In zero
+  dimension the oscillator line gives the comparison directly.
+\end{proof}
