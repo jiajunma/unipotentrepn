@@ -2969,6 +2969,7 @@ import CombUnipotent.Annihilator.WeightLinkage
 import CombUnipotent.Annihilator.VermaTriangle
 import CombUnipotent.Annihilator.SimpleNumerator
 import CombUnipotent.Annihilator.DoubleDegree
+import CombUnipotent.Annihilator.DetectOrder
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5593,6 +5594,13 @@ import CombUnipotent.Analysis.NativeRallisStarUnitary
 import CombUnipotent.Analysis.NativeRallisStarUpper
 import CombUnipotent.Analysis.NativeRallisStarLower
 import CombUnipotent.Analysis.NativeRallisStarOperators
+import CombUnipotent.Analysis.NativeRallisSpectrumScalar
+import CombUnipotent.Analysis.NativeRallisSpectrumForm
+import CombUnipotent.Analysis.NativeRallisSpectrumProjection
+import CombUnipotent.Analysis.NativeRallisSpectrumDense
+import CombUnipotent.Analysis.NativeRallisSpectrumDiagonal
+import CombUnipotent.Analysis.NativeRallisSpectrumIdentify
+import CombUnipotent.Analysis.NativeRallisSpectrumRange
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
