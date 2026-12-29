@@ -1,5 +1,8 @@
 # Paper concordance and proof status
 
+Start with the [verification ledger](VERIFICATION.md) to find completed work,
+remaining obligations and reusable Lean checks.
+
 Read the scope column before using a result. The [concordance](entries.tsv) records the source number, status, work item, inputs, corrections, blueprint evidence, statement and scope for each entry. The [page index](headings.tsv) lists the page on which each numbered item begins. A refers to the JAMS edition of [Construction and unitarity](../../../papers/BMSZ_construction_unitarity.pdf) and C to [Counting and reduction](../../../papers/BMSZ_counting_reduction_v4.pdf), version 4. A-A.3 is Theorem A.3 in the appendix of the first paper. Restatements such as A-2.4 and A-3.16 keep separate identifiers.
 
 |Paper|Theorems|Propositions|Lemmas|Corollaries|Results|Other entries|Total|

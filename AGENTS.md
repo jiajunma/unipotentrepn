@@ -25,6 +25,22 @@ user's preferred language for conversation.
   result, checks, remaining gaps, and next step to the user immediately.
   Keep issues open until all parts of their corrected statements are covered.
 
+## Reuse completed work
+
+- Start with the [verification ledger](lean/blueprint/papers/VERIFICATION.md),
+  the [paper entries](lean/blueprint/papers/entries.tsv), and the live issue.
+  Identify the remaining cases before editing or scheduling a check.
+- Reuse verified declarations when the source, dependencies, toolchain,
+  statement specification and requested kind are unchanged. Do not repeat
+  a completed proof or replay just because a new session or issue starts.
+  Use the ledger's source review and Lean filter to select new or affected
+  targets. A document edit alone does not require a kernel replay.
+- After each milestone update the ledger with the checked revision, exact
+  scope and remaining obligations. Record new replay evidence once. State
+  the reason for any repeated check, including a changed dependency, a
+  revised statement or incomplete evidence. Distinguish a verified conditional
+  result from a proof of its hypotheses.
+
 ## XMU execution
 
 On a configured checkout, read the site supplement in

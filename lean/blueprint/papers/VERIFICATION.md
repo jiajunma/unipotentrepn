@@ -1,0 +1,103 @@
+# Verification ledger
+
+Read this page before submitting a proof check. The [concordance](entries.tsv)
+records the mathematical scope of each paper entry. The [issue index](issues.md)
+records priorities and dependencies. The [replay ledger](replays.tsv) records
+the exact Lean declarations admitted to completed verification batches. These
+are three different measures of progress.
+
+## Work status
+
+| Issue | State | Verified scope and outstanding work |
+|---|---|---|
+| [#1](https://github.com/jiajunma/unipotentrepn/issues/1) | Closed | JAMS 6.10 on the scalar representation, including the quotient and rank zero. [Proof](../../CombUnipotent/Analysis/ConvergentUnit.lean). |
+| [#4](https://github.com/jiajunma/unipotentrepn/issues/4) | Closed | Counting 10.8, including the vacant metaplectic pair and the two quaternionic cell identities. [First two types](../../CombUnipotent/CountingProof/CMImageTotal.lean) and [quaternionic type](../../CombUnipotent/CountingProof/QuaternionicPaperImage.lean). |
+| [#5](https://github.com/jiajunma/unipotentrepn/issues/5) | Closed | Both induction formulas of Counting 8.4 on the specified modules, including the Cartan test and good rank zero. [Proof](../../CombUnipotent/CountingProof/WeylLemma84.lean). |
+| [#21](https://github.com/jiajunma/unipotentrepn/issues/21) | Active | Check the printed examples below against the shared definitions and the corrected descent maps. |
+| [#2](https://github.com/jiajunma/unipotentrepn/issues/2) | Partial | The [first lift](../../CombUnipotent/Analysis/ConvergentLift.lean) and [two-lift exponent tests](../../CombUnipotent/Analysis/ConvergentDouble.lean) use the same quotients. Connect the estimates to positivity and the specified smooth representations. |
+| [#3](https://github.com/jiajunma/unipotentrepn/issues/3), #6–#20 | Open | Follow the [individual proof obligations](work.tsv) and the scope column in [entries.tsv](entries.tsv). Existing partial results and external statements remain available. |
+
+### Worked examples in [#21](https://github.com/jiajunma/unipotentrepn/issues/21)
+
+| Paper | Example | State | Evidence |
+|---|---|---|---|
+| A-3.2 | Painted diagram example | Open | — |
+| A-3.4 | Painted bipartition example | Open | — |
+| A-3.9 | Naive descent example | Open | — |
+| A-3.11 | Recoloring in B | Open | — |
+| A-3.13 | Recoloring in D | Open | — |
+| A-12.4 | Unitary descent example | Open | — |
+| C-2.10 | Five-color painting example | Open | — |
+| C-2.14 | Unitary painting of signature (6,5) | Open | — |
+| C-2.23 | Primitive pairs and a C bipartition | Open | — |
+| C-2.26 | B⁺ painting for SO(10,9) | Open | — |
+| C-2.28 | Eight labels for Sp₄(ℝ) | Open | — |
+| C-10.6 | Descent for Sp₃₆(ℝ) | Open | — |
+| C-10.7 | Descent for SO(11,13) | Open | — |
+
+The papers share the calculations for A-3.9 and C-10.6, and for A-3.13 and
+C-10.7. Check each paper's group convention separately. A packet size
+deduced from a representation-theoretic counting theorem must state that input.
+
+## Completed kernel replays
+
+Each row names a Git revision containing the verified inputs and an independent
+replay with no replay cache hits. R103 and R111 used frozen inputs matched to the
+listed checkout. The table counts inspections, including definitions, inductive
+types and instances. The declaration ledger preserves the requested kind, actual
+kind, statement specification, projection owner, type hash and axioms.
+
+| Batch | Revision | Modules | Targets | Scope |
+|---|---|---:|---:|---|
+| R103 | 43feabf | 46 | 132 | Integral estimates, their ranges, continuity and registered inputs. Four field projections supply assumptions. |
+| R108 | 32ac3f5 | 1 | 5 | JAMS 6.10. |
+| R109 | 26165ec | 1 | 2 | Definition 6.9 and the first integral quotient. |
+| R110 | 8a324bf | 1 | 4 | Joint convergence and the second quotient. |
+| R111 | 43feabf | 111 | 543 | Combinatorial and counting targets. Supersedes the rejected R104 request. |
+| R114 | 0b0a4af | 2 | 6 | Counting 10.8. |
+| R117 | cba8041 | 3 | 23 | Coset, external tensor and even-subgroup induction. |
+| R120 | 43feabf | 3 | 33 | Diagonal branches, diagram models and Counting 8.4. |
+
+The initial eight batches contain 748 distinct declarations, including 20
+matched statement specifications. The four projections are
+`LocalData.siegel`, `LocalData.globalizations`, `LocalAssumptions.rallis`
+and `LocalAssumptions.smoothVectors`. A successful replay establishes the
+Lean declaration with its binders. It does not discharge an input model or
+certify that a paper statement has the same hypotheses.
+
+## Reusing evidence
+
+1. Check the entry, current issue and replay rows before working. Reuse a
+   proof across restatements and follow the remaining scope. A paper revision
+   calls for a new comparison of the statement and hypotheses. Repeat the
+   kernel check only when its inputs changed or evidence is missing or invalid.
+2. Compare each candidate revision with the current sources, including local
+   edits. Check the toolchain, dependency pins, build options, owning module,
+   transitive imports and any separate specification. Use `lean4hpc impact`
+   on changed modules to obtain their downstream users. Review the result
+   and include affected owners and specification modules. Treat a changed
+   global environment as affecting every batch. A docs-only edit needs only
+   the relevant document and reference checks.
+3. Pass only reviewed batch IDs and the union of affected modules to
+   [Replay.lean](Replay.lean). The program uses this supplied source review.
+   It does not infer freshness from a name or a type hash. Leave a batch out
+   if its inputs cannot be confirmed. For an unchanged checkout at 43feabf
+   with the ledger installed, the command below filters a proposed manifest.
+   Replace `-` with a comma-separated list of affected modules when needed.
+   Run Lean on a CPU node from the Lean project directory.
+
+```sh
+p=blueprint/papers
+lean --run "$p/Replay.lean" pending "$p/replays.tsv" R103,R108,R109,R110,R111,R114,R117,R120 - proposed.json >remaining.json
+```
+
+4. Submit only the remaining targets. An empty array needs no job. Use
+   fresh replay and fresh result review for each new batch. Check the job exit
+   and the input versions. A change to a specification or to the requested
+   declaration kind is a separate check. Retain the original target records.
+5. From an accepted `lean4hpc result` JSON file, generate rows with
+   `lean --run blueprint/papers/Replay.lean record BATCH RESULT.json`.
+   The tool rejects failed jobs, changed sources, cached replays, unconfirmed
+   targets and nonstandard axioms. Review the rows before appending. Record
+   the batch, revision and scope here. Link the proof in the blueprint,
+   update the concordance and issue, and keep missing cases visible.
