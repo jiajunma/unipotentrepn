@@ -5189,6 +5189,14 @@ import CombUnipotent.Analysis.NativeRallisSupport
 import CombUnipotent.Analysis.NativeRallisOrders
 import CombUnipotent.Analysis.NativeRallisRows
 import CombUnipotent.Analysis.NativeRallisAll
+import CombUnipotent.Analysis.NativeRallisIdempotent
+import CombUnipotent.Analysis.NativeRallisCompression
+import CombUnipotent.Analysis.NativeRallisJets
+import CombUnipotent.Analysis.NativeRallisTestBump
+import CombUnipotent.Analysis.NativeRallisDetection
+import CombUnipotent.Analysis.NativeRallisDensity
+import CombUnipotent.Analysis.NativeRallisNonzero
+import CombUnipotent.Analysis.NativeRallisCriterion
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
@@ -5279,6 +5287,13 @@ import CombUnipotent.Analysis.NativePureMajorant
 import CombUnipotent.Analysis.NativeMatchingExtension
 import CombUnipotent.Analysis.NativeMatchingLift
 import CombUnipotent.Analysis.NativePrescribedDual
+import CombUnipotent.Analysis.NativeStarAction
+import CombUnipotent.Analysis.NativeStarIso
+import CombUnipotent.Analysis.NativeReversedStar
+import CombUnipotent.Analysis.NativeScalarStar
+import CombUnipotent.Analysis.NativeScalarMap
+import CombUnipotent.Analysis.NativeScalarOrders
+import CombUnipotent.Analysis.NativeScalarDouble
 import CombUnipotent.CountingProof.CMImageTotal
 import CombUnipotent.CountingProof.QuaternionicPaperImage
 import CombUnipotent.CountingProof.WeylInduction
@@ -5454,3 +5469,8 @@ import CombUnipotent.Homogeneous.ConjugateSpan
 import CombUnipotent.Homogeneous.Denominators
 import CombUnipotent.Homogeneous.MixedSections
 import CombUnipotent.Homogeneous.SectionSpan
+import CombUnipotent.Homogeneous.FrameBasis
+import CombUnipotent.Homogeneous.FibreCocycle
+import CombUnipotent.Homogeneous.PolynomialFrame
+import CombUnipotent.Homogeneous.GenericFrame
+import CombUnipotent.Homogeneous.LiftFrame
