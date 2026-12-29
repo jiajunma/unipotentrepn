@@ -1840,3 +1840,52 @@ This proves the two algebraic implications in
 [#487](https://github.com/jiajunma/unipotentrepn/issues/487).
 The normalized realization and generation of the symbol for the
 actual family are still required in [#335](https://github.com/jiajunma/unipotentrepn/issues/335).
+
+### HW70. Cancellation in the quotient of a compact block
+
+Let $A\subset L\subset M$ be modules over a commutative ring.
+Work on any Noetherian block $B$ in $M$ on which the image of
+$A\cap B$ generates modulo $t$ after inverting $s$.
+[Stabilization](../../CombUnipotent/AC/ReesStabilization.lean)
+applied to $B\cap L$ shows that $t$ is injective on
+$(B/(B\cap L))[s^{-1}]$.
+[The proof](../../CombUnipotent/LeviExtension/AxisBlock.lean)
+lifts a vector through as many powers of $t$ as the block needs.
+A vector in the kernel of $L/tL\to M/tM$ is represented by $ty$
+with $y\in M$. Taking a block containing $y$ proves that a power of
+$s$ takes the representative into $tL$. This works for every
+enlargement, including one that mixes different blocks.
+
+### HW71. The two punctured axes
+
+[Invert the parameter](../../CombUnipotent/LeviExtension/AxisLocalization.lean)
+on each quotient. The [actual map on fractions](../../CombUnipotent/LeviExtension/AxisInclusion.lean)
+comes from the inclusion on representatives. The first generation
+hypothesis on $A$ and the opposite generation hypothesis on $L$
+give both [isomorphisms on the punctured axes](../../CombUnipotent/LeviExtension/AxisOperator.lean).
+After removing power torsion the map on each axis is injective
+and its cokernel is power torsion. These maps commute with every
+coefficient-linear operator preserving $L$.
+[The converse for generation](../../CombUnipotent/LeviExtension/AxisCriterion.lean)
+on a Noetherian block clears the denominator of a preimage.
+The two identifications use no flatness at the origin.
+
+### HW72. From the punctured symbol to homogeneous columns
+
+In each shifted polynomial block use [the degree decomposition](../../CombUnipotent/LeviExtension/ColumnPieces.lean)
+row by row. Given a constant vector, use punctured generation to
+lift a power multiple modulo the transverse parameter. Evaluation
+at the unit point gives the constant vector itself. All
+[the homogeneous pieces](../../CombUnipotent/LeviExtension/ColumnExtraction.lean)
+belong to the graded lattice. This works at $(0,1)$ and also at
+$(1,0)$ with the opposite hypothesis.
+[Applying HW69](../../CombUnipotent/LeviExtension/LatticeFreeBlocks.lean)
+thus requires only surjectivity on the punctured symbol of each
+free block. This is the implication in
+[#504](https://github.com/jiajunma/unipotentrepn/issues/504).
+The action, compact blocks, graded submodule and the actual
+generation on the two axes still need to be constructed for
+[#335](https://github.com/jiajunma/unipotentrepn/issues/335).
+The equivariant class calculation in
+[#336](https://github.com/jiajunma/unipotentrepn/issues/336)
+is a separate step.

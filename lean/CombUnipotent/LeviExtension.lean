@@ -105,6 +105,14 @@ import CombUnipotent.LeviExtension.LatticeGeneration
 import CombUnipotent.LeviExtension.LatticeAxis
 import CombUnipotent.LeviExtension.LatticeColumns
 import CombUnipotent.LeviExtension.ColumnOrders
+import CombUnipotent.LeviExtension.AxisBlock
+import CombUnipotent.LeviExtension.AxisLocalization
+import CombUnipotent.LeviExtension.AxisInclusion
+import CombUnipotent.LeviExtension.AxisOperator
+import CombUnipotent.LeviExtension.AxisCriterion
+import CombUnipotent.LeviExtension.ColumnPieces
+import CombUnipotent.LeviExtension.ColumnExtraction
+import CombUnipotent.LeviExtension.LatticeFreeBlocks
 import CombUnipotent.LeviExtension.SectionMarked
 import CombUnipotent.LeviExtension.NecessarySum
 import CombUnipotent.LeviExtension.SectionCriterion
