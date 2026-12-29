@@ -1186,6 +1186,9 @@ import CombUnipotent.Symmetric.MarkedTopFamilyRead
 import CombUnipotent.Symmetric.MarkedTopFamilyObjects
 import CombUnipotent.Symmetric.MarkedTopFamilyEquiv
 import CombUnipotent.Symmetric.MarkedTopFamilyRegular
+import CombUnipotent.Symmetric.MarkedAxisPeriod
+import CombUnipotent.Symmetric.MarkedAxisEigen
+import CombUnipotent.Symmetric.MarkedAxisWeights
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
