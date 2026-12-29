@@ -46,4 +46,24 @@ theorem root_dagger_nonzero {f : Family} {n : ℕ} {x : f.Lie n} (hx : x ≠ 0) 
   have h'' := congrArg (fun A : Mat n => Aᴴ) h'
   simpa using h''
 
+theorem diagonal_left_bracket {f : Family} {n : ℕ} (H : matrixDiagonal f n) (x : f.Lie n) (i j :
+    Fin n) :
+    (⁅H.val,x⁆ : f.Lie n).val i j = entryWeight f i j H * x.val i j := by
+  rw [← lie_skew]
+  change -((⁅x, H.val⁆ : f.Lie n).val i j) =
+    (H.val.val i i - H.val.val j j) * x.val i j
+  rw [diagonal_bracket_entry x H.val H.property i j, ← neg_mul, neg_sub]
+
+theorem opposite_bracket_diagonal {f : Family} {n : ℕ} {α : Module.Dual ℂ (matrixDiagonal f n)} {x
+    : f.Lie n} {y : f.Lie n} (he : ∀ H : matrixDiagonal f n, ⁅H.val,x⁆ = α H • x) (hy : ∀ H :
+    matrixDiagonal f n, ⁅H.val,y⁆ = (-α) H • y) :
+    ⁅x,y⁆ ∈ matrixDiagonal f n := by
+  let D : matrixDiagonal f n := ⟨regularDiagonal f n, regular_mem_diagonal f n⟩
+  have h : ⁅D.val, ⁅x, y⁆⁆ = 0 := by
+    rw [leibniz_lie, he D, hy D, smul_lie, lie_smul, LinearMap.neg_apply,
+      neg_smul, add_neg_cancel]
+  apply (regular_centralizer ⁅x, y⁆).mp
+  change ⁅⁅x, y⁆, D.val⁆ = 0
+  rw [← lie_skew, h, neg_zero]
+
 end BMSZ.Theory.Paper.JAMS.Family
