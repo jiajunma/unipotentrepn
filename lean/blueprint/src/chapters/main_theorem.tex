@@ -1641,6 +1641,167 @@
   needed for unitarity.
 \end{proof}
 
+\section{The symplectic contraction for the minimal complex orbit}
+
+\begin{definition}[Shifted minors and the signed contraction]
+  \label{def:jams_signed_contraction}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.unshift, BMSZ.Theory.Paper.JAMS.Minimal.Minors, BMSZ.Theory.Paper.JAMS.Minimal.pairingTerm}
+  \leanok
+  In a complex associative algebra let $E_{ij}$ be a family on
+  $N$ indices, $T_{ij}=E_{ij}-\delta_{ij}1/2$.
+  Write the shifted minor equations in the order
+  \[
+    T_{ij}T_{kl}-T_{il}T_{kj}=\delta_{jk}T_{il}-\delta_{lk}T_{ij}.
+  \]
+  Let $b$ be an involution and $s_{b(i)}=-s_i$ with $s_i^2=1$.
+  Write $F_{ij}(X)=s_i s_j X_{ij}X_{b(i)b(j)}$.
+\end{definition}
+
+\begin{lemma}[Contraction of the minor equations]
+  \label{lem:jams_symplectic_contraction}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.sum_pair_duplicate, BMSZ.Theory.Paper.JAMS.Minimal.sum_negative_diagonals, BMSZ.Theory.Paper.JAMS.Minimal.cancel_additive_double}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.signed_diagonal_correction, BMSZ.Theory.Paper.JAMS.Minimal.paired_reversal, BMSZ.Theory.Paper.JAMS.Minimal.paired_diagonal_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.diagonal_subtraction, BMSZ.Theory.Paper.JAMS.Minimal.shifted_trace_sum, BMSZ.Theory.Paper.JAMS.Minimal.diagonal_sum_correction}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.contracted_shift_value, BMSZ.Theory.Paper.JAMS.Minimal.pair_rows, BMSZ.Theory.Paper.JAMS.Minimal.paired_contraction}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.paired_diagonal_change, BMSZ.Theory.Paper.JAMS.Minimal.contraction_change, BMSZ.Theory.Paper.JAMS.Minimal.signed_contraction}
+  \leanok
+  If the shifted minor equations hold and $\sum_i E_{ii}=0$, then
+  $\sum_{i,j} F_{ij}(E)=(N/4)1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Add $F_{ij}(T)$ and $F_{i,b(j)}(T)$. The signs turn the
+  minor with $(k,l)=(b(i),b(j))$ into the sum
+  $-\delta_{j,b(i)}T_{ii}-\delta_{ji}T_{ii}$. Thus
+  $\sum_{i,j}F_{ij}(T)=-\sum_iT_{ii}=(N/2)1$.
+  Replacing $T$ by $E$ adds only the diagonal corrections
+  $(E_{ii}+E_{b(i)b(i)})/2-1/4$. Their sum is $-(N/4)1$.
+\end{proof}
+
+\begin{definition}[The two compact directions]
+  \label{def:jams_compact_directions}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.symplecticEntry, BMSZ.Theory.Paper.JAMS.Minimal.compactP, BMSZ.Theory.Paper.JAMS.Minimal.compactQ}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.contractionTerm, BMSZ.Theory.Paper.JAMS.Minimal.symplecticProduct}
+  \leanok
+  Set $K_{ij}=E_{ij}-s_i s_j E_{b(j)b(i)}$ and
+  $G_{ij}=E_{ij}E_{ji}-F_{ij}(E)$. Use both
+  $P_{ij}=K_{ij}-K_{ji}$ and $Q_{ij}=\mathrm{i}(K_{ij}+K_{ji})$.
+\end{definition}
+
+\begin{theorem}[The scalar of the sum of squares]
+  \label{thm:jams_compact_contraction}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.sum_reverse_duplicate, BMSZ.Theory.Paper.JAMS.Minimal.sum_swap_duplicate, BMSZ.Theory.Paper.JAMS.Minimal.paired_sign_square}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.paired_compact_product, BMSZ.Theory.Paper.JAMS.Minimal.compact_two_squares, BMSZ.Theory.Paper.JAMS.Minimal.contracted_square_value}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.symplectic_expansion, BMSZ.Theory.Paper.JAMS.Minimal.contraction_total, BMSZ.Theory.Paper.JAMS.Minimal.compact_square_sum}
+  \leanok
+  Under the hypotheses of Lemma~\ref{lem:jams_symplectic_contraction}
+  assume $\sum_{i,j} E_{ij}E_{ji}=c1$. Then
+  $\sum_{i,j}(P_{ij}^2+Q_{ij}^2)=(2N-8c)1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Expand the ordered product $K_{ij}K_{ji}$ as
+  $G_{ij}+G_{b(j)b(i)}$. The two summands have identical sums,
+  each $(c-N/4)1$. The two squares add to
+  $-2(K_{ij}K_{ji}+K_{ji}K_{ij})$. Sum and interchange the indices.
+\end{proof}
+
+\begin{corollary}[Strict sign for the quaternionic test]
+  \label{cor:jams_minimal_strict}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.positive_compact_scalar, BMSZ.Theory.Paper.JAMS.Minimal.casimir_endomorphism, BMSZ.Theory.Paper.JAMS.Minimal.compact_action_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.minimal_scalar_positive}
+  \leanok
+  Let $N=2m$ with $m>0$ and take the dual partition $[N-1,1]$.
+  The scalar $2N-8c$ prescribed by the trace Casimir has strictly
+  positive real part. For a differential killed by the specified
+  ideal, the square identity follows if its shifted minors hold.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The central equations give zero trace and the scalar $c$ on
+  the whole space. The partition has two positive rows, so the
+  strict bound for the squared neutral weights gives
+  $\operatorname{Re}c<0$. The application still requires the
+  minor equations for the actual annihilator and the compact
+  quaternionic paths realizing the two directions.
+\end{proof}
+
+\section{Compact paths in the quaternionic group}
+
+\begin{definition}[The two halves of the defining representation]
+  \label{def:jams_quaternion_pairing}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.exchange, BMSZ.Theory.Paper.JAMS.Minimal.polarity, BMSZ.Theory.Paper.JAMS.Minimal.pairedStar}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.singleEntry, BMSZ.Theory.Paper.JAMS.Minimal.QuaternionSquare}
+  \leanok
+  Order the complex basis of $\mathbb H^m$ by its two $m$-dimensional
+  blocks. Write $b$ for the exchange of the blocks and $s_i$ for
+  $1$ on the first and $-1$ on the second. For a complex matrix $Z$
+  put $\tau(Z)_{ij}=s_i s_j\overline{Z_{b(i)b(j)}}$.
+\end{definition}
+
+\begin{lemma}[Recovering the two skew adjoints]
+  \label{lem:jams_quaternion_skew}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.involutive_index_swap, BMSZ.Theory.Paper.JAMS.Minimal.exchanged_sign, BMSZ.Theory.Paper.JAMS.Minimal.exchange_twice}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.exchange_polarity, BMSZ.Theory.Paper.JAMS.Minimal.polarity_real, BMSZ.Theory.Paper.JAMS.Minimal.polarity_square}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.twisted_matrix_unit, BMSZ.Theory.Paper.JAMS.Minimal.signed_unit_adjoint, BMSZ.Theory.Paper.JAMS.Minimal.skew_difference}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.skew_imaginary_sum, BMSZ.Theory.Paper.JAMS.Minimal.fixed_difference, BMSZ.Theory.Paper.JAMS.Minimal.fixed_imaginary_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.twisted_compact_unit, BMSZ.Theory.Paper.JAMS.Minimal.paired_add, BMSZ.Theory.Paper.JAMS.Minimal.paired_sub}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.paired_smul, BMSZ.Theory.Paper.JAMS.Minimal.paired_single, BMSZ.Theory.Paper.JAMS.Minimal.joint_adjoint}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.joint_pairing, BMSZ.Theory.Paper.JAMS.Minimal.compactP_real, BMSZ.Theory.Paper.JAMS.Minimal.compactQ_real}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.quaternion_adjoint, BMSZ.Theory.Paper.JAMS.Minimal.paired_image, BMSZ.Theory.Paper.JAMS.Minimal.paired_skew_lift}
+  \leanok
+  Take $E_{ij}$ in Definition~\ref{def:jams_compact_directions}
+  to be the matrix units. Both $P_{ij}$ and $Q_{ij}$ are complex
+  matrices of skew-adjoint quaternionic matrices, for every pair.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On matrix units $\tau$ exchanges both indices and multiplies by
+  $s_i s_j$. Hence $\tau(K_{ij})=-K_{ji}$ and $K_{ij}^*=K_{ji}$.
+  Conjugate linearity gives $\tau(Z)=Z$ and $Z^*=-Z$ for both
+  directions, including coincident indices. The fixed point equations
+  recover the two lower blocks from the upper ones. In the columns
+  of the given action these four blocks are
+  $(A,-B;\overline B,\overline A)$. The column map is injective and
+  preserves adjoints, so the quaternionic preimage is skew-adjoint.
+\end{proof}
+
+\begin{definition}[Compact set and velocities]
+  \label{def:jams_quaternion_velocities}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.quaternionK, BMSZ.Theory.Paper.JAMS.Minimal.CompactVelocity}
+  \leanok
+  Let $K$ be the image of the quaternionic unitary group in
+  $\mathrm{GL}_m(\mathbb H)$. A velocity for $K$ is given by a
+  continuous one-parameter subgroup preserving $K$ by right
+  multiplication, with the specified complex matrix derivative at zero.
+\end{definition}
+
+\begin{theorem}[A common compact set for the two families]
+  \label{thm:jams_quaternion_paths}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.quaternion_star_norm, BMSZ.Theory.Paper.JAMS.Minimal.quaternion_real_sum, BMSZ.Theory.Paper.JAMS.Minimal.quaternion_unitary_column}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.norm_column_le, BMSZ.Theory.Paper.JAMS.Minimal.compact_matrix_box, BMSZ.Theory.Paper.JAMS.Minimal.compact_unitary_subset}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.unitary_range_mul, BMSZ.Theory.Paper.JAMS.Minimal.skew_real_exponential, BMSZ.Theory.Paper.JAMS.Minimal.quaternion_column_length}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.quaternion_unitary_compact, BMSZ.Theory.Paper.JAMS.Minimal.quaternionK_compact, BMSZ.Theory.Paper.JAMS.Minimal.quaternionK_one}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.quaternionK_right, BMSZ.Theory.Paper.JAMS.Minimal.quaternion_exponential_velocity, BMSZ.Theory.Paper.JAMS.Minimal.compact_velocity_of_paired}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.quaternion_compact_paths}
+  \leanok
+  For every $m$ the set $K$ is compact and contains the identity.
+  All $P_{ij}$ and $Q_{ij}$ are velocities for this same $K$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Taking real parts of the diagonal of $A^*A=1$ shows that the sum
+  of squared entry norms in each column is one. The unitary equations
+  cut out a closed subset of a product of compact quaternionic
+  balls. The inclusion into the group of units is continuous because
+  inversion there is the adjoint. Exponentiate the preimages from
+  Lemma~\ref{lem:jams_quaternion_skew} over the reals. Their
+  exponentials are unitary. Differentiation through the real-linear
+  column map gives exactly the two families in the original basis.
+  To apply the maximum principle the shifted minor relations must
+  still be proved on the given representation.
+\end{proof}
+
 \section{The full result in signature $(1,1)$}
 
 \begin{definition}[Cayley coordinates on the given action]

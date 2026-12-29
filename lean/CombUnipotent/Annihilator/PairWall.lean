@@ -22,7 +22,7 @@ variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     [B₀ : BMSZ.LocalAssumptions.FunctorTest Z P U c]
     [N : BMSZ.LocalAssumptions.VermaNumbers Z]
     [BG : BMSZ.LocalAssumptions.ProjectiveReal Z P U c]
-    [W : BMSZ.LocalAssumptions.WallNumbers Z Q] [D₀ : BMSZ.LocalAssumptions.Duflo Z]
+    [D₀ : BMSZ.LocalAssumptions.Duflo Z]
     [Tw : BMSZ.LocalAssumptions.Twisting Z]
     (q : Q.Q) (hr : R.RegularWeight (lam+q.val)) (hd : R.DominantWeight (lam+q.val))
     [HV : BMSZ.LocalAssumptions.VermaFiltration Z T]
@@ -30,7 +30,7 @@ variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     [K : BMSZ.LocalAssumptions.VermaKernel Z c]
     [A₀ : BMSZ.LocalAssumptions.ExtremalWeights T c]
 
-include W BG HV E K A₀ in
+include BG HV E K A₀ in
 /-- A dichotomy with the actual pair label and its annihilator. -/
 theorem wall_cases (i : labels X c lam q) (p : Q.Q)
     (hp : R.DominantWeight (lam+p.val)) :
@@ -47,7 +47,7 @@ theorem wall_cases (i : labels X c lam q) (p : Q.Q)
   obtain ⟨h₁,h₂⟩ := U.match_wall c lam Z P hr hd hp _ i j hx hj _ ha
   exact Or.inr ⟨h₁,j,hj,h₂⟩
 
-include W BG HV E K A₀ in
+include BG HV E K A₀ in
 theorem lemma_4_7 (i : labels X c lam q) (p : Q.Q)
     (hp : R.DominantWeight (lam+p.val)) :
     let u := matchIndex c lam Z P q hr hd i
@@ -60,7 +60,7 @@ theorem lemma_4_7 (i : labels X c lam q) (p : Q.Q)
   exact ⟨fun _ ↦ ⟨j,e,fun k hk ↦ Subtype.ext ((irrBasis J).injective (hk.symm.trans e))⟩,
     fun hz ↦ ((irrBasis J).ne_zero _ (e.symm.trans hz)).elim,fun hn ↦ (hn h).elim⟩
 
-include W BG HV E K A₀ in
+include BG HV E K A₀ in
 theorem match_ann (i : labels X c lam q) (p : Q.Q)
     (hp : R.DominantWeight (lam+p.val)) (v : R.weyl)
     (hv : v ∈ matchedCell c lam Z P q hr hd i) :
@@ -73,7 +73,7 @@ theorem match_ann (i : labels X c lam q) (p : Q.Q)
   exact hj
 
 omit HV E K A₀ in
-include BG W in
+include BG in
 /-- Equality in the regular fibre is enough to identify the left cell.
 Restrict the simultaneous splitting to its highest weight half. -/
 theorem match_unique (i : labels X c lam q) (v : R.weyl)
@@ -87,7 +87,7 @@ theorem match_unique (i : labels X c lam q) (v : R.weyl)
   exact (Z.regular_cell P c lam q hr hd _ _).mp
     (he.symm.trans (match_ideal c lam Z P q hr hd i))
 
-include W BG HV E K A₀ hd in
+include BG HV E K A₀ hd in
 /-- Counting 4.6, including every singular dominant specialization. -/
 theorem lemma_4_6 (i : labels X c lam q) :
     ∃! L : Set R.weyl, (∃ v, L = Z.leftCell P c lam v) ∧

@@ -20,11 +20,10 @@ variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     [B₀ : BMSZ.LocalAssumptions.FunctorTest Z P U c]
     [N : BMSZ.LocalAssumptions.VermaNumbers Z]
     [BG : BMSZ.LocalAssumptions.ProjectiveReal Z P U c]
-    [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
     {q p : Q.Q}
 
 omit B₀ in
-include W N BG in
+include N BG in
 /-- A match at a second parameter is forced into the left span of any
 given match at the first regular parameter. The second can be singular. -/
 theorem match_reach (hr : R.RegularWeight (lam+q.val))
@@ -50,7 +49,7 @@ variable [D₀ : BMSZ.LocalAssumptions.Duflo Z]
   [Tw : BMSZ.LocalAssumptions.Twisting Z]
 
 omit B₀ in
-include W N BG D₀ Tw in
+include N BG D₀ Tw in
 theorem match_regular (hr : R.RegularWeight (lam+q.val))
     (hd : R.DominantWeight (lam+q.val))
     (hp : R.RegularWeight (lam+p.val)) (hdp : R.DominantWeight (lam+p.val))
@@ -66,7 +65,7 @@ theorem match_regular (hr : R.RegularWeight (lam+q.val))
       (Standards.live_regular (Q := Q) lam q hr hd u.val)⟩
   exact hv.symm.trans (Z.cell_ann P c lam p hp hdp _ _ e).symm
 
-include W N BG D₀ Tw in
+include N BG D₀ Tw in
 /-- The regular part of 4.6 with one label for the whole coset. -/
 theorem regular_match (hr : R.RegularWeight (lam+q.val))
     (hd : R.DominantWeight (lam+q.val)) (i : labels X c lam q) :

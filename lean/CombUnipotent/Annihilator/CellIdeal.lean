@@ -16,7 +16,6 @@ variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Wei
   [A : BMSZ.LocalAssumptions.RootAndCentre R]
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
   [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-  [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
   [Tw : BMSZ.LocalAssumptions.Twisting Z]
   [BG : BMSZ.LocalAssumptions.ProjectiveHigh Z P c]
 
@@ -28,13 +27,13 @@ def liveCells : Set (Set R.weyl) :=
 
 def cellLabel (L : Z.liveCells P c lam q) : R.weyl := Classical.choose L.prop
 
-omit N W Tw BG in
+omit N Tw BG in
 theorem label_spec (L : Z.liveCells P c lam q) :
     L.val = Z.leftCell P c lam (Z.cellLabel P c lam q L) ∧
     Disjoint (R.descents lam (Z.cellLabel P c lam q L)) (Q.wall lam q : Set _) :=
   Classical.choose_spec L.prop
 
-omit N W Tw BG in
+omit N Tw BG in
 theorem left_eq {u v : R.weyl} (h : v ∈ Z.leftCell P c lam u) :
     Z.leftCell P c lam u = Z.leftCell P c lam v :=
   Set.ext fun _ ↦ ⟨fun e ↦ ⟨h.2.trans e.1,e.2.trans h.1⟩,fun e ↦ ⟨h.1.trans e.1,e.2.trans h.2⟩⟩
@@ -45,7 +44,7 @@ def cellIdeal (L : Z.liveCells P c lam q) :
   ⟨Z.ideal (lam+q.val) (Z.cellLabel P c lam q L),Z.primitive c A.centre.2 _ _⟩
 
 omit N BG in
-include W H Tw hd in
+include H Tw hd in
 theorem cellIdeal_eq (L : Z.liveCells P c lam q) (u : R.weyl) (hu : u ∈ L.val) :
     (Z.cellIdeal P c lam q L).val = Z.wallIdeal lam q u := by
   obtain ⟨he,hv⟩ := Z.label_spec P c lam q L
@@ -54,7 +53,7 @@ theorem cellIdeal_eq (L : Z.liveCells P c lam q) (u : R.weyl) (hu : u ∈ L.val)
   rfl
 
 omit N BG in
-include W H Tw hd in
+include H Tw hd in
 theorem cellIdeal_live (L : Z.liveCells P c lam q) (u : R.weyl) (hu : u ∈ L.val) :
     (Z.cellIdeal P c lam q L).val = Z.ideal (lam+q.val) u := by
   rw [Z.cellIdeal_eq P c lam q hd L u hu]
@@ -62,7 +61,7 @@ theorem cellIdeal_live (L : Z.liveCells P c lam q) (u : R.weyl) (hu : u ∈ L.va
   rw [he] at hu
   rw [wallIdeal,ite_eq_left ((Z.survives_cell P c lam q hd _ u hu).mp hv)]
 
-include N W Tw BG hd in
+include N Tw BG hd in
 theorem cellIdeal_injective : Function.Injective (Z.cellIdeal P c lam q) := by
   intro L L' he
   obtain ⟨a,ha⟩ := Z.label_spec P c lam q L
@@ -73,14 +72,14 @@ theorem cellIdeal_injective : Function.Injective (Z.cellIdeal P c lam q) := by
 variable [D₀ : BMSZ.LocalAssumptions.Duflo Z]
 
 omit N BG in
-include D₀ W H Tw hd in
+include D₀ H Tw hd in
 theorem cellIdeal_surjective : Function.Surjective (Z.cellIdeal P c lam q) := by
   intro J
   obtain ⟨u,hu,he⟩ := (Z.primitive_iff_live c lam q hd J.val).mp J.prop
   let L : Z.liveCells P c lam q := ⟨Z.leftCell P c lam u,u,rfl,hu⟩
   exact ⟨L,Subtype.ext ((Z.cellIdeal_live P c lam q hd L u ⟨.refl,.refl⟩).trans he)⟩
 
-include N W Tw BG D₀ hd in
+include N Tw BG D₀ hd in
 /-- Counting Corollary 3.17. Surjectivity uses Duflo. The other
 direction uses the test with one projective summand. -/
 theorem cor_3_17 : Function.Bijective (Z.cellIdeal P c lam q) :=
