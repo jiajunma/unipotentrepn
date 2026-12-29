@@ -116,21 +116,24 @@ of coinvariants have the Hausdorff quotient topology.
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.zero_scalar_source, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.zero_scalar_line, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.zero_scalar_admissible}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.zero_scalar_simple, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.rallis_admissible, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.rallis_simple_unitary}
   \leanok
-  \uses{lem:native_rallis_full,lem:native_rallis_columns,prop:gi_rallis_haar,thm:gi_rallis_unitary}
-  Assume bilinear Howe duality on the specified ordinary pair
-  when $|S|>0$. Each full scalar lift
-  in the two lists is nonzero, irreducible and unitarizable with
-  its Haar form. The term $|S|=0$ is unconditional.
+  \uses{lem:native_rallis_full,lem:native_rallis_columns,prop:gi_rallis_haar,thm:gi_rallis_unitary,thm:theta_scalar_lift}
+  Each full scalar lift in the two lists is nonzero, irreducible
+  and unitarizable with its Haar form. This includes the lower
+  terms at $k=2$.
 \end{theorem}
 \begin{proof}
   \leanok
   The class of the vacuum is nonzero by the positive overlap.
-  The two chain conditions give finite length for the full lift.
-  Bilinear Howe duality applied to simple quotients gives uniqueness
-  of the maximal proper submodule. Compact admissibility and the
-  positive definite Haar form give simplicity. If $|S|=0$ then
-  $s=C^*$, $k=2$ and the position space has dimension zero.
+  Compact admissibility gives positive definiteness of the Haar
+  form. The projection to the Hausdorff quotient intertwines the
+  large group, and the matrix source acts trivially by the equality
+  of closed difference spaces. Theorem~\ref{thm:theta_scalar_lift}
+  proves simplicity. There is also a direct argument if $|S|=0$.
+  Then $s=C^*$, $k=2$ and the position space has dimension zero.
   The quotient is a nonzero image of the scalar line.
+  The separate finite Howe implication for diagrams without the
+  numerical hypothesis is conditional on bilinear duality and is
+  unused here.
 \end{proof}
 
 \begin{theorem}[The canonical projection, corrected JAMS 7.10]
@@ -186,9 +189,7 @@ of coinvariants have the Hausdorff quotient topology.
   \leanok
   \uses{lem:native_rallis_range,thm:native_rallis_simple,thm:gi_cw_admitted_comparison,prop:gi_orbital_tests}
   Fix the blocks and normalized oscillators constructed above.
-  Assume the bilinear Howe hypothesis of
-  Theorem~\ref{thm:native_rallis_simple} at the positive-dimensional
-  sources. Assume also independence of the characters of inequivalent
+  Assume independence of the characters of inequivalent
   simple admissible objects on the large group, on the compact finite
   tests of Definition~\ref{def:gi_cw_admitted}.
   Write $Q_{p,q}$ for the full scalar quotient, and $I(\chi)$
@@ -224,8 +225,9 @@ of coinvariants have the Hausdorff quotient topology.
 
 \section{Both orders of integration on the same family}
 
-\begin{lemma}[The list of inputs]
+\begin{lemma}[The remaining character hypothesis]
   \label{lem:native_rallis_inputs}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.scalarPairs, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.no_pairs, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.of_independent}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.support_closed}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.entry, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lowerPair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.support}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.no_siegel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.upper_mem, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lower_mem}
@@ -234,20 +236,22 @@ of coinvariants have the Hausdorff quotient topology.
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.strict}
   \leanok
   \uses{thm:native_rallis_nine,thm:native_rallis_simple,thm:theta_closure}
-  Fix the two block embeddings. The local assumptions on the resulting
-  list are equivalent to bilinear Howe for the upper pairs
-  and the positive lower pairs, together with character independence
-  on the one large group. The set of registered Siegel problems is empty.
+  Fix the two block embeddings. The local assumptions are
+  equivalent to independence of the characters on the one large
+  group. Both the set of registered Howe pairs and the set of
+  registered Siegel problems are empty.
 \end{lemma}
 \begin{proof}
   \leanok
-  Use the union of the two lists, with the positivity test in the
-  second one. Apply Theorem~\ref{thm:theta_closure} to each
-  normalized matrix pair to supply the closure field. For the
-  character test take the singleton of the given
-  large group. Trace additivity there is a theorem. The other fields
-  have empty support. The lower oscillator chosen before imposing
-  these conditions is the one used in the exact sequence.
+  Record the upper and positive lower pairs as a geometric list.
+  Every pair on this list satisfies Theorem~\ref{thm:theta_closure}.
+  Theorem~\ref{thm:native_rallis_simple} gives the required
+  irreducibility directly, including the zero case outside the
+  positive lower list. For the character test take the singleton
+  of the given large group. Trace additivity there is a theorem.
+  All other fields have empty support. The lower oscillator
+  chosen before imposing independence is the one in the exact
+  sequence.
 \end{proof}
 
 \begin{theorem}[JAMS 7.9--7.11, simultaneous comparisons]
@@ -260,7 +264,7 @@ of coinvariants have the Hausdorff quotient topology.
   \leanok
   \uses{lem:native_rallis_inputs,thm:native_rallis_ten,prop:native_double,lem:native_split}
   For each size and cover in (7.19)--(7.21) one can fix the rows
-  before imposing any of the hypotheses in
+  before imposing the hypothesis in
   Lemma~\ref{lem:native_rallis_inputs}. A prescribed exterior splitting
   of residual size $\kappa>0$ can also be used. For this family let
   $\pi'$ have continuous orbit maps and a $\mu$-bounded pairing, where
@@ -269,7 +273,7 @@ of coinvariants have the Hausdorff quotient topology.
   Rallis quotient with the Haar pairing. For $C^*$ the same conclusion
   holds for each smaller term with the extra overconvergence margin,
   including $k=2$. These row comparisons need no registered input.
-  Under the hypotheses of Lemma~\ref{lem:native_rallis_inputs}
+  Under the hypothesis of Lemma~\ref{lem:native_rallis_inputs}
   the direct sum or strict sequence holds on this same family.
 \end{theorem}
 \begin{proof}
@@ -383,7 +387,7 @@ of coinvariants have the Hausdorff quotient topology.
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.doubling}
   \leanok
   \uses{lem:native_rallis_charts,lem:native_rallis_transport,lem:native_rallis_inputs}
-  Fix the blocks with $\kappa>0$ and assume the three inputs of
+  Fix the blocks with $\kappa>0$ and assume the character hypothesis of
   Lemma~\ref{lem:native_rallis_inputs}. For a pair as in
   Lemma~\ref{lem:native_rallis_charts} with $\mu>-\kappa-1$, one
   family of normalized induced representations works for all choices
@@ -487,4 +491,441 @@ of coinvariants have the Hausdorff quotient topology.
   compact integral. The resulting quotient therefore uses this
   pairing on both sides. Specializing to (7.21) makes $\chi_1$
   trivial and gives Lemma~\ref{lem:native_rallis_charts}.
+\end{proof}
+
+\section{Simultaneous scalar witnesses}
+
+\begin{theorem}[All scalar signatures in 7.9(e) and 7.10]
+  \label{thm:native_rallis_all}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lemma_7_9_e_all}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.scalar_unitary, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.upper_signature, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lower_signature}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.scalar_witness, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lemma_7_10_all}
+  \leanok
+  \uses{lem:native_rallis_range,thm:native_rallis_ten,thm:native_rallis_simple,thm:gi_rallis_unitary}
+  Fix the cover of the split large group and a size allowed by
+  (7.19)--(7.20). There is a common choice of the two exterior blocks
+  for every matrix source in Lemma 7.9, including the smaller sources
+  in (d). Each full scalar quotient is nonzero, irreducible and
+  unitarizable for its Haar form.
+  The scalar line is overconvergent. An integral witness exists and the
+  paired comparison in Theorem~\ref{thm:native_rallis_ten} holds for
+  every such witness.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For the upper row use its two signs with the untwisted index of
+  (7.19). Passing from $M$ to the matrix source $C$ preserves both
+  signs. For a lower row use the two even signs of sum $k-2$,
+  allowing $(0,0)$ when $k=2$. The replacement lemma preserves both
+  block maps. Apply full smooth closure and the Haar form theorem on
+  each of these diagrams. This proves positive definiteness without
+  any uniqueness assumption. Theorem~\ref{thm:native_rallis_simple}
+  gives simplicity for the same diagram. Apply the projection theorem
+  on that very diagram to get the last assertion.
+\end{proof}
+
+\section{Separating the character input}
+
+\begin{lemma}[Detection by compact finite tests]
+  \label{lem:native_rallis_test}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.locally_smooth, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.locally_smooth.cont, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.locally_smooth.jets}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.small_test}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.native_test, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.detect_one}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.test_integrable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.pairing, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.coefficient_bound}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.separates_one}
+  \leanok
+  \uses{lem:gi_cw_hecke_compression}
+  Let $R$ be a classical cover as above. A continuous coefficient
+  annihilated by all compactly supported smooth tests with finite
+  left compact orbit span vanishes at the identity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A function locally pulled back from smooth functions on the matrix
+  algebra has continuous jets in the one-parameter directions.
+  Separate the finitely many kernel elements, and pull back a
+  nonnegative bump on a single sheet about the identity. Its support
+  can be taken inside any prescribed neighbourhood. If $c(1)\ne 0$,
+  keep the real part of $c(g)\overline{c(1)}$ strictly positive on
+  that neighbourhood. Integration against the bump detects $c$.
+  The functional given by $c$ has order zero on each compact support,
+  so the compact finite detection theorem applies.
+\end{proof}
+
+\begin{theorem}[Nonvanishing of each simple character]
+  \label{thm:native_rallis_nonzero}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.partial_identity, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.trace_witness}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.vanishes}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.trivial_of_no_cover, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.evaluation_detects, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.nonzero}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.independence_iff_distinct}
+  \leanok
+  \uses{thm:gi_cw_hecke,lem:native_rallis_test}
+  Every simple admitted action has nonzero character. Thus independence
+  of the characters for $R$ is equivalent to separation of inequivalent
+  simple actions.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compress a test and its right translates to the image of its operator.
+  Suppose the image contains $x\ne 0$. The generated algebra acts
+  cyclically, so some $a$ in it fixes $x$. The ranges of powers of
+  $b\mapsto aba$ stabilize. Hence for some odd $m$ there is $b$ with
+  $a^mba^m=a^m$. The idempotent $a^mb$ fixes $x$, so its trace is
+  nonzero. Vanishing of the character would force every translated
+  compression to have trace zero and hence this idempotent too.
+  Thus vanishing would kill every test operator. Apply the detection
+  lemma to the matrix coefficients and separate vectors by the dual.
+  In the absence of cover data all admitted spaces are zero by induction
+  on their construction. The equivalence now follows from the
+  finite compression criterion.
+\end{proof}
+
+\begin{lemma}[Character separation for Lemma 7.9]
+  \label{lem:native_rallis_distinct}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.support_iff_distinct, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.of_distinct}
+  \leanok
+  \uses{lem:native_rallis_inputs,thm:native_rallis_nine,thm:native_rallis_nonzero}
+  The registered hypothesis for these rows is equivalent to separation
+  of simple admitted characters on the single doubled group. Under
+  this hypothesis both the decomposition and the strict sequence hold.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute the preceding equivalence in the description of the local
+  assumptions. Apply Lemma 7.9 on precisely those rows.
+\end{proof}
+
+\section{Two measured integrals on the same family}
+
+\begin{lemma}[The parabolic comparison in the fixed charts]
+  \label{lem:native_rallis_cycles}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.markedSource, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.cycle_bounds, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.source_assignment}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.induced_cycle}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ParabolicTransfer, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.measured_sections, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.principal_witness}
+  \leanok
+  \uses{prop:family_upper,thm:family_wavefront,thm:family_lower,prop:family_completion_domain,thm:native_rallis_induction}
+  Use the source and target blocks of a normalized problem in the
+  range of Theorem~\ref{thm:native_rallis_doubling}. Suppose the
+  source has an admissible filtration with the given multiplicity-free
+  marking. Require the source and target comparison with real wavefront
+  cycles and the transfer of real multiplicities along the parabolic
+  for the normalized section charts. Then the induced cycle is read
+  on the same sections as the integration pairing. On the actual
+  diagrams, Lemma 7.9 with its strict maps gives the principal
+  comparison for both rows.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the good filtration to read the source ranks. Transport them to
+  the induced sections by the real transfer and use the actual
+  oscillator phases for both upper bounds. For the direct sum, count
+  the inducing characters. In type $C^*$ the preceding filtration gives
+  a good filtration on each lower first full lift. Each lower double
+  lift is in the smaller rank range. Apply the filtered criterion on
+  the target to the strict sequence of Lemma 7.9.
+\end{proof}
+
+\begin{theorem}[The marked case of the doubling argument]
+  \label{thm:native_rallis_measured}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.marked_doubling, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.doubling_outputs}
+  \leanok
+  \uses{lem:native_rallis_cycles,thm:native_rallis_doubling,thm:moment_abc,thm:moment_d}
+  Assume character separation on the doubled group. For these
+  sources with $\mu>-\kappa-1$, on the rows of
+  Theorem~\ref{thm:native_rallis_nine} the two triples of measured
+  classes agree with the successive predictions. Every choice of the
+  integral witnesses gives the same assertions and satisfies the
+  signed double integral comparison.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the previous lemma to the fixed readings of the block diagrams.
+  Both measured triples use the same first radical. Compare their weak
+  sum to the induced class and use the two effective differences to
+  obtain the equalities for every test, including both determinant
+  indices. In type $C^*$ the compact finite comparison on the closure
+  suffices for this cycle statement. It does not assert closed range
+  for the upper map in 7.12(d).
+\end{proof}
+
+\section{Weak classes with arbitrary multiplicities}
+
+\begin{lemma}[The sum over both tests]
+  \label{lem:native_rallis_ranked}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.sourceRanks, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.predicted, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.predicted_sum}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.induced_ranks, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.sum_direct}
+  \leanok
+  \uses{lem:native_rallis_cycles,thm:native_rallis_doubling,thm:moment_abc}
+  Let the source ranks be the forgetful image of a marked cycle in
+  the prescribed fibre span. In the range of the doubling theorem,
+  assume the real transfer on the normalized charts and the direct
+  Rallis decomposition. Outside type $C^*$, the sum of the weak
+  classes of the weighted second quotients equals the sum of the
+  predictions over the test set. There is no restriction on the
+  multiplicities.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the measured ranks to read each induced weak class. Transport
+  the sum through the direct equivalence. The number of characters
+  equals the factor in Proposition 10.5, including the factor two
+  in the two real orthogonal types.
+\end{proof}
+
+\begin{theorem}[The residual term in type $C^*$]
+  \label{thm:native_rallis_filtered}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.closure_of_averages, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.star_closure}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.sourceClass, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.sum_residual}
+  \leanok
+  \uses{lem:native_rallis_ranked,prop:family_completion_domain,thm:family_lower,thm:moment_d}
+  Assume the strict Rallis sequence, the filtered comparison on
+  the target, the transfer and the rank hypotheses of the preceding
+  lemma. In type $C^*$ the same sum formula holds when the source
+  also admits a good filtration with a measured class. This latter
+  class may be chosen independently of the representative of the ranks.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pass to the closure of the image of the injection. Averaging
+  preserves its weak class. The lower full lifts map onto the
+  Hausdorff quotient by this closure. Apply the first lift bound to
+  the auxiliary filtration. The smaller rank bound puts every lower
+  double lift in the boundary, so exactness gives the claimed equality.
+  This argument requires no generation assumption on closed subspaces.
+\end{proof}
+
+\begin{lemma}[Removing the output character and separating the tests]
+  \label{lem:native_rallis_separate}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.secondClass, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.forget_output, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ordinary}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.separate_terms}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.compare_tests, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.projected_bound}
+  \leanok
+  \uses{lem:native_rallis_signed,thm:reflection_det}
+  The weak class of the weighted quotient is the forgetful image of
+  the measured class of the actual second integral quotient. In
+  types $C$ and $\widetilde C$, upper bounds on the full lifts
+  give separate inequalities for the two tests.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The output twist preserves ranks. Project the full lift comparison
+  twice to the quotients defined by the radicals and use the
+  determinant comparison on the input. A sum of nonnegative
+  differences can vanish only if each difference vanishes.
+\end{proof}
+
+\begin{theorem}[Lemma 10.6 on normalized Rallis rows]
+  \label{thm:native_rallis_weak}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lemma_10_6, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.witnessed_weak}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.weak_comparison}
+  \leanok
+  \uses{lem:native_rallis_separate,thm:native_rallis_filtered,thm:native_rallis_nine,thm:native_rallis_doubling}
+  For a smooth paired source with $\mu>-\kappa-1$ and measured
+  class in the indicated fibre span, assume the real transfer and
+  the Rallis hypotheses. For measured second quotients the ordinary
+  weak sum equals the predicted sum. Require the full lift bounds
+  in the two types with an extra determinant test, where the two
+  equalities hold separately. Given the full lift bounds in every
+  type the measured second classes exist for every iteration, and
+  the same iterations satisfy the signed double integral identity.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the source filtration for both rank and lower lift comparisons.
+  Apply the direct or residual sum formula and separate the tests.
+  In the other types every test is ordinary. For existence, use
+  convergence for the two integrals and project the full lift bounds
+  to their second quotients.
+\end{proof}
+
+\section{The Siegel bound on every split space}
+
+\begin{lemma}[Comparison of Siegel planes]
+  \label{lem:native_rallis_planes}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.rank, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.standard_plane, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.Alignment}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.align}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.Alignment.back, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.Alignment.conjugate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.Alignment.triangular_det}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.exponentOn, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.fromCompact, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.absolute_pk}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.absolute_iwasawa}
+  \leanok
+  \uses{lem:split_maximal,lem:native_rallis_coefficient}
+  Fix a split classical signature and any Siegel plane. One element
+  of the lifted maximal compact group identifies it with the
+  positive eigenspace in the standard split frame. The absolute
+  value of its determinant character in the compact decomposition
+  is the exponential of the corresponding Iwasawa weight.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Splitting excludes zero weights. Use the characterization of the
+  standard plane by its expanding eigenvalue, then compact conjugacy
+  of the two maximal planes. Transport the endomorphism to the
+  standard plane. The triangular determinant computes the absolute
+  value on the noncompact factors. Compact changes of basis have
+  determinant of absolute value one.
+\end{proof}
+
+\begin{lemma}[A uniform positive majorant]
+  \label{lem:native_rallis_mean}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.mean, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.averageMajorant, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.average_on}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.continuous_mean_integrand, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.average_pos, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.average_eq}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.mean_growth}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.mean_bounded}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.compact_coefficient}
+  \leanok
+  \uses{lem:native_rallis_planes,thm:open_wallach_native}
+  Write $m=1$ in the real cases and $m=2$ in the quaternionic
+  cases. For any real $\nu$ the spherical average is positive
+  on the group and is $(m-2|\nu|-|s|/2)$-bounded. The same
+  average controls the compact pairing of a translated normalized
+  section with an arbitrary continuous second factor, with the two
+  compact supremum norms.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the previous lemma for the absolute value of the section.
+  Translate the compact integral by the aligning element and pass
+  to Cartan coordinates. The pushforward of the compact measure
+  supplies the normalization for the spherical estimate. In
+  dimension zero the coordinate space is a singleton, so the
+  value of the positive average at the identity gives the bound.
+\end{proof}
+
+\begin{theorem}[JAMS Lemma 6.7]
+  \label{thm:native_rallis_split}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.evaluate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.section_pk, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.translate_one}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.all_sections, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.lemma_6_7_split}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.transforms, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.onCompact, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.evaluation_transforms}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SplitPlane.lemma_6_7_functions}
+  \leanok
+  \uses{lem:native_rallis_mean}
+  For every split signature and every $\nu$, one positive function
+  $\Psi$ with the preceding bound works for every Siegel plane,
+  every continuous character satisfying (6.5) at $\nu$, and
+  every pair of continuous sections with the normalized laws of
+  $\chi$ and $\chi^{-1}$. In particular, (6.6) holds on the
+  smooth principal series and on every realization with the
+  specified evaluation and translation laws.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Evaluate right translates at the identity. The compact restriction
+  of the resulting function is the compact section of the series.
+  Its parabolic transformation law includes the square root of the
+  modulus. Apply the compact estimate to it and to the restriction of
+  the reciprocal section. The spherical average is independent of
+  the plane and of the two section models.
+\end{proof}
+
+\section{The graph of a character comparison}
+
+\begin{lemma}[Matching the two finite images]
+  \label{lem:native_rallis_block_pair}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.off_diagonal_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.commutes_first, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.split_first}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.match_blocks, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.match_generators}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.match_list, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.match_compressions, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.shared_probe}
+  \leanok
+  \uses{thm:native_rallis_nonzero}
+  Let $A$ and $B$ be simple admitted actions of the same group $R$
+  in the Rallis family. If their traces on the test space agree,
+  a common test with nonzero trace has nonzero finite images in
+  both spaces. These images admit a linear isomorphism commuting
+  with every compressed probe.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Nonvanishing supplies a single test. On its two images consider
+  the span of pairs of compressed operators. This span is closed
+  under multiplication. Cyclicity makes each image simple over
+  the multiplier algebra of the span. If they were inequivalent,
+  density on the two finite blocks would separate the identity on
+  the first block from zero on the second. Multiplying by a pair
+  with nonzero trace contradicts equality of traces on the span.
+\end{proof}
+
+\begin{theorem}[Equality of traces and a closed relation]
+  \label{thm:native_rallis_graph}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.dense_of_simple, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.left_dense}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.right_dense}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.probeGraph, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.probeGraph_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.probeGraph_stable}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.has_probe}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.graph_of_trace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.dense_graph}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.preserves}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.left, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.right, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.onGraph}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.dense_left, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.dense_right, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.onGraph_finite}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.trace_eq, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.trace_iff_graph}
+  \leanok
+  \uses{lem:native_rallis_block_pair}
+  For simple admitted $A,B$, equality of the finite rank characters
+  is equivalent to the existence of a nonzero closed invariant
+  subspace $N\subset A\times B$ whose two projections are injective.
+  Each projection has dense range.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Require equality of every translated probe after applying the
+  isomorphism of the preceding lemma. The resulting relation is
+  closed, stable and nonzero. The probes separate points, so both
+  kernels vanish. Simplicity gives density. Conversely, the pair of
+  operators of any test preserves $N$. Its restriction has finite
+  rank and its trace agrees with both traces by the dense injective
+  projections.
+\end{proof}
+
+\begin{lemma}[When the projections are onto]
+  \label{lem:native_rallis_scalar_graph}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.first_injective, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.second_injective, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.match_of_closed}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.test_image, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.right_surjective, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.eigenvector}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.scalar_graph, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.both_onto}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.FullGraphs, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.distinct_iff_fullGraphs, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.independence_iff_fullGraphs}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.of_closed_projections}
+  \leanok
+  \uses{thm:native_rallis_graph,lem:native_rallis_distinct}
+  If $A$ and $B$ are isomorphic, each such relation is the graph of a scalar
+  multiple of the given isomorphism, with nonzero
+  scalar. Conversely, closed ranges of both projections give a
+  topological isomorphism. Thus character independence is equivalent
+  to surjectivity of both projections for every such $N$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Identify the two spaces by the given map. A finite rank test with
+  nonzero trace reduces the relation to an endomorphism of a
+  nonzero finite image. Take an eigenvector over $\mathbb C$.
+  The equation with this eigenvalue defines a nonzero closed
+  invariant subspace, hence the entire space. Injectivity gives
+  equality of the two graphs. In the converse direction use density
+  and the open mapping theorem for Fréchet spaces.
+\end{proof}
+
+\begin{theorem}[Reduction to maps into simple representations]
+  \label{thm:native_rallis_onto}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.module_cover, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.relation_cover}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.DenseInclusion.contains_tests, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.DenseInclusion.reflects_top, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.DenseInclusion.simple_of_injective}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.SimpleOnto, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.simple_onto_of_graphs, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.onto_simple}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.graphs_of_simple_onto, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.independence_iff_simple_onto, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.independence_iff_basic_onto}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.support_iff_graphs, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.support_iff_simple_onto, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.of_simple_onto}
+  \leanok
+  \uses{lem:native_rallis_scalar_graph}
+  For a doubled group $R$ in the prescribed rows, the scoped
+  character input is equivalent to the following assertion.
+  Every injective continuous intertwiner between simple admitted
+  representations of $R$ is surjective. Equivalently, every nonzero
+  continuous intertwiner from a basic module of this family into a
+  simple admitted target is surjective.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the graph of an injection for one implication. For the
+  converse, every object is a quotient of a basic module, since
+  basic modules allow products and closed invariant subspaces.
+  Pull the given relation back along two such quotient maps.
+  For a nonzero map into a simple target, divide out the kernel.
+  The resulting injection gives admissibility and reflects
+  simplicity. Indeed, if a closed invariant subspace has dense
+  image, it contains every test image by finite dimensionality.
+  Tests separate points in the quotient, so the subspace is the
+  whole space. Apply the asserted surjectivity to both projections.
+  This proves the equivalence. The surjectivity assertion itself
+  remains open in issue \#37.
 \end{proof}

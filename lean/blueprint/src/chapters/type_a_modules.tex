@@ -465,6 +465,490 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   coherent continuation open.
 \end{proof}
 
+\begin{proposition}[The cross action on numbered characters]
+  \label{prop:am_cross}
+  \lean{BMSZ.Counting.Symmetric.Marked.arrange, BMSZ.Counting.Symmetric.Marked.arrange_mul, BMSZ.Counting.Symmetric.Marked.baseWeight, BMSZ.Counting.Symmetric.Marked.base_apply, BMSZ.Counting.Symmetric.Marked.actualWeight, BMSZ.Counting.Symmetric.Marked.actual_apply, BMSZ.Counting.Symmetric.Marked.delta_parity}
+  \lean{BMSZ.Counting.Symmetric.Marked.base_parity, BMSZ.Counting.Symmetric.Marked.offset, BMSZ.Counting.Symmetric.Marked.offset_spec, BMSZ.Counting.Symmetric.Marked.crossExponent, BMSZ.Counting.Symmetric.Marked.exponent_spec, BMSZ.Counting.Symmetric.Marked.offset_self, BMSZ.Counting.Symmetric.Marked.offset_add}
+  \lean{BMSZ.Counting.Symmetric.Marked.exponent_add, BMSZ.Counting.Symmetric.Marked.offset_weight, BMSZ.Counting.Symmetric.Marked.exponent_at, BMSZ.Counting.Symmetric.Marked.Layout.cross_displacement, BMSZ.Counting.Symmetric.Marked.Ordinary.cross, BMSZ.Counting.Symmetric.Marked.Ordinary.cross_formula, BMSZ.Counting.Symmetric.Marked.Ordinary.cross_self}
+  \lean{BMSZ.Counting.Symmetric.Marked.Ordinary.cross_mul, BMSZ.Counting.Symmetric.Marked.Genuine.cross, BMSZ.Counting.Symmetric.Marked.Genuine.cross_formula, BMSZ.Counting.Symmetric.Marked.Genuine.deflate_cross, BMSZ.Counting.Symmetric.Marked.Genuine.cross_self, BMSZ.Counting.Symmetric.Marked.Genuine.cross_mul}
+  \lean{BMSZ.Counting.Symmetric.Marked.orderAction, BMSZ.Counting.Symmetric.Marked.Numbered, BMSZ.Counting.Symmetric.Marked.Covered, BMSZ.Counting.Symmetric.Marked.ordinaryAction, BMSZ.Counting.Symmetric.Marked.coveredAction, BMSZ.Counting.Symmetric.Marked.ordinary_smul, BMSZ.Counting.Symmetric.Marked.covered_smul}
+  \lean{BMSZ.Counting.Symmetric.Marked.Crossed, BMSZ.Counting.Symmetric.Marked.crossed_iff, BMSZ.Counting.Symmetric.Marked.Ordinary.cross_iff, BMSZ.Counting.Symmetric.Marked.Genuine.cross_iff, BMSZ.Counting.Symmetric.Marked.Ordinary.cross_unique, BMSZ.Counting.Symmetric.Marked.Genuine.cross_unique, BMSZ.Counting.Symmetric.Marked.OnOrdinary}
+  \lean{BMSZ.Counting.Symmetric.Marked.OnCover, BMSZ.Counting.Symmetric.Marked.cross_coset, BMSZ.Counting.Symmetric.Marked.cross_strings}
+  \leanok
+  \uses{prop:am_delta, thm:am_ordinary, thm:am_genuine}
+  Let $w$ be a doubled base weight of common parity $p$,
+  and let $a$ number the physical lines by abstract letters.
+  Write
+  \[
+    v_a(\nu)_i=w_{a i}+2\nu_{a i}+2\delta(a)_i .
+  \]
+  For each change of numbering from $a$ to $b$, the vector
+  $\beta_{ab}(\nu)=(v_b(\nu)-v_a(\nu))/2$ is integral.
+  At translation $\nu$ there is a unique transport of the
+  whole family satisfying the tensor law preceding (4.5).
+  Its tensor factor is the monomial of exponent
+  $\beta_{ab}(\nu)$, pulled back on a determinant cover.
+  The change $b=ga$ gives a left action of $S_l$.
+  This holds on both cosets of (6.16) for all numberings of
+  their Jordan strings.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The parity of the imaginary correction is independent of
+  the positive system. Thus $\beta_{ab}(0)$ is integral.
+  Reindex the original family by the translation
+  $\beta_{ab}(0)$ in physical coordinates. At abstract
+  translation $\nu$ the correction becomes
+  $\beta_{ab}(0)+\nu\circ b-\nu\circ a$, the displacement in
+  the real torus coordinates. The original translation law
+  proves the formula, and surjectivity of the new numbering
+  on the lattice gives uniqueness. The exponents add along
+  successive changes and vanish for the identity.
+\end{proof}
+
+\begin{corollary}[Transport of the marked involution]
+  \label{cor:am_cross_marks}
+  \lean{BMSZ.Counting.Symmetric.Marked.centralIndex, BMSZ.Counting.Symmetric.Marked.central_weight, BMSZ.Counting.Symmetric.Marked.central_actual, BMSZ.Counting.Symmetric.Marked.single_exponent, BMSZ.Counting.Symmetric.Marked.lattice_sign, BMSZ.Counting.Symmetric.Marked.sign_square, BMSZ.Counting.Symmetric.Marked.sign_cases}
+  \lean{BMSZ.Counting.Symmetric.Marked.Ordinary.cross_sign, BMSZ.Counting.Symmetric.Marked.translate_add, BMSZ.Counting.Symmetric.Marked.Ordinary.reindex, BMSZ.Counting.Symmetric.Marked.Ordinary.marking, BMSZ.Counting.Symmetric.Marked.Ordinary.marking_sign, BMSZ.Counting.Symmetric.Marked.Ordinary.marking_iff, BMSZ.Counting.Symmetric.Marked.Ordinary.markings}
+  \lean{BMSZ.Counting.Symmetric.Marked.Ordinary.cross_marking, BMSZ.Counting.Symmetric.Marked.arrange_coset, BMSZ.Counting.Symmetric.Marked.linearLabels, BMSZ.Counting.Symmetric.Marked.linearLabels_apply, BMSZ.Counting.Symmetric.Marked.linearTag, BMSZ.Counting.Symmetric.Marked.linear_equivariant, BMSZ.Counting.Symmetric.Marked.unitary_equivariant}
+  \lean{BMSZ.Counting.Symmetric.Marked.covered_equivariant, BMSZ.Counting.Symmetric.Marked.perfect_marking, BMSZ.Counting.Symmetric.Marked.quaternionic_tag}
+  \leanok
+  \uses{prop:am_cross, thm:am_ordinary}
+  On a fixed linear torus read the signs of the character
+  at the constant doubled weight $p$. They parametrize
+  all families and are unchanged on physical lines under
+  the cross action. For a quaternionic torus there are no
+  single letters. In the two unitary cases use the Hermitian
+  signs of the fixed lines. In all four cases the tag in
+  abstract coordinates changes by the marked action of $g$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Translation by $-\lfloor w_i/2\rfloor$ reaches the common
+  representative $p$. At that point the correction on every
+  linear single vanishes because the imaginary shift is zero
+  there. Evaluate the tensor factor on the corresponding sign
+  matrix and use the classification at the translated base
+  point. The Hermitian signs are part of the physical data.
+  Changing $a$ to $ga$ transports the resulting marked
+  involution in both cases. This argument precedes the
+  quotient by the ambient matrix group.
+\end{proof}
+
+\begin{theorem}[Line subgroups in the standard spaces]
+  \label{thm:am_diagonal}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.scale, BMSZ.Counting.Symmetric.Marked.Frame.scale_apply, BMSZ.Counting.Symmetric.Marked.Frame.diag, BMSZ.Counting.Symmetric.Marked.Frame.diag_apply, BMSZ.Counting.Symmetric.Marked.Frame.diag_injective, BMSZ.Counting.Symmetric.Marked.Frame.diag_matrix, BMSZ.Counting.Symmetric.Marked.Frame.diag_det}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.lineGroup, BMSZ.Counting.Symmetric.Marked.Frame.mem_lineGroup, BMSZ.Counting.Symmetric.Marked.Frame.diagonalHom, BMSZ.Counting.Symmetric.Marked.Frame.diagonal_bijective, BMSZ.Counting.Symmetric.Marked.Frame.diagonalEquiv, BMSZ.Counting.Symmetric.Marked.Frame.diagonalEquiv_apply}
+  \lean{BMSZ.Counting.Symmetric.Marked.LinearFrame, BMSZ.Counting.Symmetric.Marked.LinearFrame.perfect, BMSZ.Counting.Symmetric.Marked.LinearFrame.diagonal_test, BMSZ.Counting.Symmetric.Marked.LinearFrame.mem_iff, BMSZ.Counting.Symmetric.Marked.LinearFrame.linearEquiv, BMSZ.Counting.Symmetric.Marked.LinearFrame.linear_apply, BMSZ.Counting.Symmetric.Marked.LinearFrame.linear_det}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame, BMSZ.Counting.Symmetric.Marked.unitary_basis_iff, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.mem_iff, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.unitaryEquiv, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.unitary_apply, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.unitary_det, BMSZ.Counting.Symmetric.Marked.Sheet.linear}
+  \lean{BMSZ.Counting.Symmetric.Marked.Sheet.linear_apply, BMSZ.Counting.Symmetric.Marked.Sheet.ext, BMSZ.Counting.Symmetric.Marked.Sheet.Lines, BMSZ.Counting.Symmetric.Marked.Sheet.forget, BMSZ.Counting.Symmetric.Marked.Sheet.forget_onto, BMSZ.Counting.Symmetric.Marked.Sheet.forget_plain, BMSZ.Counting.Symmetric.Marked.Sheet.scalar_plain}
+  \lean{BMSZ.Counting.Symmetric.Marked.Sheet.flip, BMSZ.Counting.Symmetric.Marked.Sheet.forget_flip, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plainEquiv, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plain_action, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plain_apply, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.base, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.base_action}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.base_onto, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.det_base, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.readCover, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.read_project, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.read_phase, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.read_flip, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.read_bijective}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.coverEquiv, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.read_cover, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_action, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_apply, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_phase, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_deck}
+  \leanok
+  \uses{lem:am_torus, thm:am_genuine}
+  Let $B$ be a complex basis numbered by $1,\ldots,l$.
+  In a real or quaternionic space suppose $J$ carries each
+  line to its partner under $\tau$. In a unitary space
+  suppose the nonzero Gram entries are precisely those at
+  $(\tau i,i)$. Then the subgroup of the standard group
+  preserving each individual line is isomorphic to the
+  corresponding numbered torus. The determinant is the
+  product of the coordinates. For both labels in (6.19)
+  the full inverse image in signature coordinates is the
+  ordinary torus or its determinant cover, respectively.
+  On the cover the identification preserves the phase and
+  sends the deck element to the central sign change.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Scale the basis by arbitrary units. The resulting
+  automorphism has the prescribed eigenvalues and its
+  determinant is read in this basis. In the linear case
+  cancel the nonzero coefficient of $J B_i$ to obtain
+  $z_{\tau i}=\overline{z_i}$. A quaternionic $J$ permits
+  no fixed line. In the unitary case cancel the nonzero
+  Gram entry to obtain $z_{\tau i}\overline{z_i}=1$.
+  These identities suffice by extension from the basis.
+  In signature coordinates lift the isometry through the
+  surjective projection. The phase is forced to be one on
+  the ordinary sheet. On the double cover the two possible
+  lifts differ by the central sign change. This argument
+  fixes the adapted basis throughout.
+\end{proof}
+
+\begin{proposition}[Transport between two adapted frames]
+  \label{prop:am_transport}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.Carries, BMSZ.Counting.Symmetric.Marked.Frame.transport, BMSZ.Counting.Symmetric.Marked.Frame.transport_apply, BMSZ.Counting.Symmetric.Marked.Frame.carries_transport, BMSZ.Counting.Symmetric.Marked.Frame.label_eq, BMSZ.Counting.Symmetric.Marked.Frame.Carries.unique, BMSZ.Counting.Symmetric.Marked.Frame.Carries.one}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.Carries.mul, BMSZ.Counting.Symmetric.Marked.Frame.Carries.inv, BMSZ.Counting.Symmetric.Marked.Frame.carries_one_iff, BMSZ.Counting.Symmetric.Marked.Frame.Carries.conjugate_diag, BMSZ.Counting.Symmetric.Marked.Frame.linear_single, BMSZ.Counting.Symmetric.Marked.Frame.linear_scale, BMSZ.Counting.Symmetric.Marked.Frame.semilinear_scale}
+  \lean{BMSZ.Counting.Symmetric.Marked.LinearFrame.coefficient_square, BMSZ.Counting.Symmetric.Marked.LinearFrame.intertwine, BMSZ.Counting.Symmetric.Marked.linear_transport_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.ratio_pos, BMSZ.Counting.Symmetric.Marked.Frame.unitary_single, BMSZ.Counting.Symmetric.Marked.Frame.unitary_scale, BMSZ.Counting.Symmetric.Marked.Matches, BMSZ.Counting.Symmetric.Marked.Matches.symm, BMSZ.Counting.Symmetric.Marked.Matches.point, BMSZ.Counting.Symmetric.Marked.Matches.relabel}
+  \lean{BMSZ.Counting.Symmetric.Marked.Matches.relabel_apply, BMSZ.Counting.Symmetric.Marked.Matches.relabel_det, BMSZ.Counting.Symmetric.Marked.Matches.lift, BMSZ.Counting.Symmetric.Marked.Matches.relabelCover, BMSZ.Counting.Symmetric.Marked.Matches.relabel_project, BMSZ.Counting.Symmetric.Marked.Matches.relabel_phase, BMSZ.Counting.Symmetric.Marked.Matches.relabel_deck}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.signed, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.signed_partner, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.signed_plus, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.signed_frame, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.signed_iff, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.signed_transport, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.pair_ne}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.pair_zero, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.matching_scales, BMSZ.Counting.Symmetric.Marked.unitary_transport_iff, BMSZ.Counting.Symmetric.Marked.LinearFrame.conjugate, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.conjugate, BMSZ.Counting.Symmetric.Marked.sheet_transport_iff, BMSZ.Counting.Symmetric.Marked.Sheet.scalar_conjugate}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plain_conjugate, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_conjugate}
+  \leanok
+  \uses{thm:am_diagonal}
+  Take two adapted bases $B,C$ in the same standard space.
+  A permutation $\sigma$ of their labels is realized by
+  a group element $g$ with $g B_i=t_i C_{\sigma i}$ for
+  units $t_i$ if and only if $\sigma$ intertwines the two
+  partner involutions and, in a unitary space, preserves the
+  signs of the form on single lines. This criterion holds
+  on both signature sheets. Conjugation sends $z$ to
+  $z\circ\sigma^{-1}$ and preserves the phase.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In the linear case apply $J$ to $g B_i$ in two ways.
+  Equality of the resulting lines forces the intertwining
+  condition. Given this condition, let $r_i$ be the ratio
+  of the target and source coefficients of $J$ on line $i$.
+  The square of $J$ gives $\overline{r_i}r_{\tau i}=1$.
+  Solve $t_{\tau i}=\overline{t_i}r_i$ by setting the
+  first scale on each pair to one. On a single take
+  $1+r_i$, or $\sqrt{-1}$ when $r_i=-1$.
+
+  In the unitary case the locations of the nonzero entries
+  are preserved. On a single the value of the form is
+  multiplied by the positive squared norm of the scale.
+  Conversely let $r_i$ be the source Gram entry in position
+  $(i,\tau i)$ divided by its target counterpart. Solve
+  $t_i\overline{t_{\tau i}}=r_i$ using the scales $r_i,1$
+  on pairs and the positive square root on singles.
+  The resulting map preserves every Gram entry. Lift
+  through the surjective signature projection. Evaluation
+  on the basis gives the conjugation formula, and the
+  phase homomorphism has abelian image.
+\end{proof}
+
+\begin{theorem}[Real Weyl groups of the line subgroups]
+  \label{thm:am_real_weyl}
+  \lean{BMSZ.Counting.Symmetric.Marked.probe, BMSZ.Counting.Symmetric.Marked.probe_ne, BMSZ.Counting.Symmetric.Marked.probe_real, BMSZ.Counting.Symmetric.Marked.probe_separates, BMSZ.Counting.Symmetric.Marked.separates, BMSZ.Counting.Symmetric.Marked.Frame.Separates, BMSZ.Counting.Symmetric.Marked.Frame.separates_of_torus}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.coord_diag, BMSZ.Counting.Symmetric.Marked.Frame.coord_eigenvalue, BMSZ.Counting.Symmetric.Marked.Frame.Separates.common_line, BMSZ.Counting.Symmetric.Marked.Frame.Conjugates, BMSZ.Counting.Symmetric.Marked.Frame.Conjugates.inv, BMSZ.Counting.Symmetric.Marked.Frame.Carries.maps, BMSZ.Counting.Symmetric.Marked.Frame.Carries.conjugates}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.Conjugates.eigen, BMSZ.Counting.Symmetric.Marked.Frame.Conjugates.permutation, BMSZ.Counting.Symmetric.Marked.Frame.conjugate_iff_carries, BMSZ.Counting.Symmetric.Marked.Frame.RealWeyl, BMSZ.Counting.Symmetric.Marked.Frame.Separates.normalizes_iff, BMSZ.Counting.Symmetric.Marked.Frame.Separates.permutation, BMSZ.Counting.Symmetric.Marked.Frame.Separates.carries}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.Separates.normalizerAction, BMSZ.Counting.Symmetric.Marked.Frame.Separates.action_eq, BMSZ.Counting.Symmetric.Marked.Frame.Separates.kernel, BMSZ.Counting.Symmetric.Marked.Frame.Separates.image_iff, BMSZ.Counting.Symmetric.Marked.Frame.Separates.quotientEquiv, BMSZ.Counting.Symmetric.Marked.Frame.Separates.quotient_carries}
+  \lean{BMSZ.Counting.Symmetric.Marked.LinearFrame.separates, BMSZ.Counting.Symmetric.Marked.LinearFrame.image, BMSZ.Counting.Symmetric.Marked.LinearFrame.linear_weyl, BMSZ.Counting.Symmetric.Marked.LinearFrame.linear_weyl_apply, BMSZ.Counting.Symmetric.Marked.LinearFrame.linear_weyl_sign, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.separates, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.image}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.unitary_weyl, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.unitary_weyl_apply, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.unitary_weyl_sign, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.sheet_separates, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.sheet_image, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.sheet_weyl, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.sheet_weyl_apply}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.sheet_weyl_sign}
+  \leanok
+  \uses{prop:am_transport, prop:am_imaginary}
+  In each standard group let $H$ be the subgroup preserving
+  the individual lines of an adapted basis. In (6.19) take
+  the full inverse image. Conjugacy between two such groups
+  is equivalent to transport of their lines by a unique
+  permutation. The action on the lines gives
+  \[
+     N_G(H)/H \simeq
+       \begin{cases}
+         Z_{S_l}(\tau) & \text{in the two linear cases},\\
+         (S_l)_{(\tau,+)} & \text{in the unitary cases}.
+       \end{cases}
+  \]
+  Here $+$ denotes the subset of positive single lines.
+  The imaginary character on these quotient elements is
+  computed by the same permutation on the paired or the
+  single letters as in (4.6), respectively.
+\end{theorem}
+\begin{proof}
+  \leanok
+  To separate a letter from all others, change just its
+  sign on a single. On a pair use
+  $(\sqrt{-1},-\sqrt{-1})$ in a linear group and
+  $(2,1/2)$ in a unitary group. The signature projection
+  is onto. A common eigenvector with two nonzero coordinates
+  would give equal eigenvalues for the two corresponding
+  letters, contradicting separation. Thus subgroup conjugacy
+  determines a map of the lines. Invertibility makes the
+  map a permutation, and the converse follows by conjugating
+  diagonal automorphisms. Composition gives an action of the
+  normalizer with kernel exactly $H$. Apply the first
+  isomorphism theorem and the frame transport criterion.
+  The permutation on a quotient class is the one read
+  from any of its representatives, so restriction of the
+  imaginary character gives the stated formula.
+\end{proof}
+
+\begin{theorem}[Existence and conjugacy of adapted frames]
+  \label{thm:am_realize}
+  \lean{BMSZ.Counting.Symmetric.Marked.jfactor, BMSZ.Counting.Symmetric.Marked.jfactor_ne, BMSZ.Counting.Symmetric.Marked.jfactor_square, BMSZ.Counting.Symmetric.Marked.partnerJ, BMSZ.Counting.Symmetric.Marked.partnerJ_square, BMSZ.Counting.Symmetric.Marked.partnerJ_basis, BMSZ.Counting.Symmetric.Marked.linearModel}
+  \lean{BMSZ.Counting.Symmetric.Marked.model_frame, BMSZ.Counting.Symmetric.Marked.LinearFrame.map, BMSZ.Counting.Symmetric.Marked.frame_rank, BMSZ.Counting.Symmetric.Marked.linear_frame_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Hyperbolic.label, BMSZ.Counting.Symmetric.Marked.Hyperbolic.space, BMSZ.Counting.Symmetric.Marked.Hyperbolic.pos, BMSZ.Counting.Symmetric.Marked.Hyperbolic.neg, BMSZ.Counting.Symmetric.Marked.Hyperbolic.gram_axis, BMSZ.Counting.Symmetric.Marked.Hyperbolic.pos_pos, BMSZ.Counting.Symmetric.Marked.Hyperbolic.neg_neg}
+  \lean{BMSZ.Counting.Symmetric.Marked.Hyperbolic.pos_neg, BMSZ.Counting.Symmetric.Marked.Hyperbolic.neg_pos, BMSZ.Counting.Symmetric.Marked.Hyperbolic.vector, BMSZ.Counting.Symmetric.Marked.Hyperbolic.entry, BMSZ.Counting.Symmetric.Marked.Hyperbolic.entry_ne, BMSZ.Counting.Symmetric.Marked.Hyperbolic.gram, BMSZ.Counting.Symmetric.Marked.Hyperbolic.positive}
+  \lean{BMSZ.Counting.Symmetric.Marked.gram_independent, BMSZ.Counting.Symmetric.Marked.Hyperbolic.locate, BMSZ.Counting.Symmetric.Marked.Hyperbolic.locate_partner, BMSZ.Counting.Symmetric.Marked.Hyperbolic.locate_plus, BMSZ.Counting.Symmetric.Marked.Hyperbolic.numbered, BMSZ.Counting.Symmetric.Marked.Hyperbolic.numbered_gram, BMSZ.Counting.Symmetric.Marked.Hyperbolic.numbered_positive}
+  \lean{BMSZ.Counting.Symmetric.Marked.Hyperbolic.dimension, BMSZ.Counting.Symmetric.Marked.Hyperbolic.basis, BMSZ.Counting.Symmetric.Marked.Hyperbolic.basis_apply, BMSZ.Counting.Symmetric.Marked.Hyperbolic.adapted, BMSZ.Counting.Symmetric.Marked.Hyperbolic.marked}
+  \lean{BMSZ.Counting.Symmetric.Marked.preserves_of_basis, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.map, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.signed_map, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.ratio, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.isometric, BMSZ.Counting.Symmetric.Marked.Frame.conjugates_iff_map, BMSZ.Counting.Symmetric.Marked.Frame.conjugate_profile}
+  \lean{BMSZ.Counting.Symmetric.Marked.linear_conjugate_iff, BMSZ.Counting.Symmetric.Marked.unitary_conjugate_iff, BMSZ.Counting.Symmetric.Marked.sheet_conjugate_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.signature, BMSZ.Counting.Symmetric.Marked.unitary_frame_iff, BMSZ.Counting.Symmetric.Marked.sheet_frame_iff}
+  \leanok
+  \uses{prop:am_transport, thm:am_real_weyl}
+  Prescribe a marked involution on $l$ letters with $t$
+  pairs, $c$ negative singles and $d$ positive singles.
+  In either linear form ignore the markings. An adapted
+  basis exists precisely when the complex dimension is
+  $l$ and, in the quaternionic case, $c+d=0$.
+  In a unitary space an adapted basis with the prescribed
+  signs exists precisely at signature $(t+d,t+c)$.
+  Two such line subgroups are conjugate exactly when the
+  profiles agree after forgetting the linear markings
+  or reading the unitary markings from the form.
+  This holds for both labels of (6.19) and for $l=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On the standard complex coordinate space put a conjugate
+  linear map exchanging the paired axes, with coefficient
+  $-1$ at just one end in the quaternionic case. Its square
+  has the prescribed sign, and classification of these
+  structures transports the basis. Necessity follows
+  from dimension and the absence of quaternionic singles.
+
+  In the signature space form the sum and difference of
+  one positive and one negative axis for each pair. Keep
+  the remaining axes. The Gram matrix has paired entries
+  $2$ and single entries $\pm 1$. Pairing with the partner
+  of each vector proves linear independence, and the number
+  of vectors is the dimension. Two spaces with the same
+  signed frame data are isometric by rescaling the vectors
+  as in the transport proof. Thus every such frame recovers
+  the stated signature. Conversely, classification by
+  signature transports the model to the given space.
+  For conjugacy apply the permutation recovery theorem
+  and the marked orbit classification.
+\end{proof}
+
+\begin{theorem}[The Cartan subalgebras of the endomorphism algebra]
+  \label{thm:am_complex_cartan}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.zero_root, BMSZ.Counting.Symmetric.Marked.Cartan.commute_iff, BMSZ.Counting.Symmetric.Marked.Cartan.of_commuting, BMSZ.Counting.Symmetric.Marked.Cartan.part_central, BMSZ.Counting.Symmetric.Marked.Cartan.semisimple_central, BMSZ.Counting.Symmetric.Marked.Cartan.decomposition, BMSZ.Counting.Symmetric.Marked.Cartan.centralizer_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.common_basis, BMSZ.Counting.Symmetric.Marked.Cartan.parts_basis, BMSZ.Counting.Symmetric.Marked.Cartan.Diagonal, BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_commute, BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_lie_zero, BMSZ.Counting.Symmetric.Marked.Cartan.diagonalLie, BMSZ.Counting.Symmetric.Marked.Cartan.mem_diagonal}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.proj, BMSZ.Counting.Symmetric.Marked.Cartan.proj_apply, BMSZ.Counting.Symmetric.Marked.Cartan.proj_self, BMSZ.Counting.Symmetric.Marked.Cartan.proj_mem, BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_of_normalizing, BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_abelian, BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_isCartan}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.commutes_iff, BMSZ.Counting.Symmetric.Marked.Cartan.cartan_eq_of_le, BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_of_cartan, BMSZ.Counting.Symmetric.Marked.Cartan.cartan_iff_diagonal, BMSZ.Counting.Symmetric.Marked.Cartan.cartan_basis_of_rank}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.centralizer, BMSZ.Counting.Symmetric.Marked.Cartan.mem_centralizer, BMSZ.Counting.Symmetric.Marked.Cartan.mem_line_iff, BMSZ.Counting.Symmetric.Marked.Cartan.diag_mem, BMSZ.Counting.Symmetric.Marked.Cartan.centralizer_diagonal, BMSZ.Counting.Symmetric.Marked.Cartan.centralizer_basis}
+  \leanok
+  \uses{thm:am_diagonal}
+  Let $V$ be a finite dimensional vector space over an
+  algebraically closed field. A Lie subalgebra of
+  $\operatorname{End}(V)$ is nilpotent and self-normalizing
+  if and only if it is the whole diagonal Lie algebra
+  in some basis. This includes the zero space. For a
+  complex vector space and any group acting by linear
+  automorphisms the centralizer of this diagonal Lie
+  algebra is exactly the subgroup preserving each basis
+  line. The action may have a kernel.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Let $\mathfrak h$ be a Cartan subalgebra. By the
+  generalized zero root space criterion, $z$ belongs to
+  $\mathfrak h$ precisely when for each $a\in\mathfrak h$
+  some power of $\operatorname{ad}(a)$ kills $z$.
+  In the Jordan decomposition $a=n+s$ the two commuting
+  adjoint actions are respectively nilpotent and semisimple.
+  Hence $\operatorname{ad}(s)$ kills $\mathfrak h$, so
+  $s\in\mathfrak h$. Conversely, commuting with all
+  semisimple members implies the zero root condition.
+  Choose a simultaneous eigenbasis of those members.
+  Their centralizer contains the full diagonal algebra.
+
+  That algebra is abelian. For a map in its Lie normalizer,
+  evaluate the bracket with each coordinate projection
+  on the corresponding basis vector. The result shows
+  that the map itself preserves the line. Thus the
+  diagonal algebra is Cartan. An inclusion between two
+  Cartan subalgebras is equality by the zero root test
+  applied to the smaller algebra. Finally the same
+  projection test identifies the group centralizer.
+\end{proof}
+
+\begin{theorem}[Cartan subalgebras in a real form]
+  \label{thm:am_complexify}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.mix, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.IsForm, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.IsForm.parts, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.IsForm.unique, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.mix_real, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.mix_add, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.mix_lie}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.mix_smul, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.complexify, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.mix_mem, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.mem_iff, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.real_intersection, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.injective, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.mem_normalizer_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.normalizer_eq, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.normalizer_iff, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.joinParts, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.join_surjective, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.join_lie, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.join_zero_iff, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.mem_ucs_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.ucs_top_iff, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.nilpotent_iff, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.cartan_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.realForm_iff, BMSZ.Counting.Symmetric.Marked.Cartan.Complexification.cartan_iff_of_realForm}
+  \leanok
+  Let $R$ be a real Lie subalgebra of a complex Lie algebra
+  $L$ with compatible real scalar action. Assume that
+  $R\times R\to L$, $(x,y)\mapsto x+iy$, is bijective,
+  as in the real form convention of Counting \S4.
+  For each real Lie subalgebra $A$ of $R$ put $A_{\mathbb C}=A+iA$.
+  Then $A_{\mathbb C}\cap R=A$ and
+  $N_L(A_{\mathbb C})=N_R(A)_{\mathbb C}$.
+  At each step $k$ of the upper central series,
+  \[
+      Z_k(A_{\mathbb C})=Z_k(A)+iZ_k(A).
+  \]
+  Consequently $A$ is Cartan in $R$ if and only if
+  $A_{\mathbb C}$ is Cartan in $L$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The bracket has real and imaginary parts
+  $[x,u]-[y,v]$ and $[x,v]+[y,u]$ for arguments
+  $x+iy$ and $u+iv$. This proves bracket closure.
+  Uniqueness of the two parts gives the intersection
+  formula. Bracketing against $u\in A$ tests the two
+  real parts of a normalizing element separately.
+  The full bracket formula proves the converse.
+  For the central series start with zero and apply
+  the same test to the condition that the bracket land
+  in the preceding term. Surjectivity gives equality
+  with the full algebra at exactly the same steps.
+  Thus nilpotence and self-normalization both descend
+  and ascend. The bundled real form hypothesis for
+  finite-dimensional Lie data unfolds to this bijection.
+\end{proof}
+
+\begin{theorem}[The matrix real forms in type A]
+  \label{thm:am_matrix_forms}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.first, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.second, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.first_fixed, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.second_fixed, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.decompose, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.fixed}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.mem_fixed, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.op_mix, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.first_mix, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.isForm, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.intersection, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.mem_intersection, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.intersection_complexify}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.Stable, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.complexify_stable, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.complexify_intersection_iff, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.intersection_cartan}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.jEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.jConj_apply, BMSZ.Counting.Symmetric.Marked.Cartan.jConj_square, BMSZ.Counting.Symmetric.Marked.Cartan.linearConjugation, BMSZ.Counting.Symmetric.Marked.Cartan.linearLie, BMSZ.Counting.Symmetric.Marked.Cartan.linear_isForm, BMSZ.Counting.Symmetric.Marked.Cartan.mem_linearLie}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.linear_conj_mem, BMSZ.Counting.Symmetric.Marked.Cartan.realCentralizer, BMSZ.Counting.Symmetric.Marked.Cartan.mem_centralizer_iff, BMSZ.Counting.Symmetric.Marked.Cartan.realCentralizer_eq, BMSZ.Counting.Symmetric.Marked.Cartan.exists_adjoint, BMSZ.Counting.Symmetric.Marked.Cartan.adj, BMSZ.Counting.Symmetric.Marked.Cartan.adj_apply}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.adj_ext, BMSZ.Counting.Symmetric.Marked.Cartan.adj_add, BMSZ.Counting.Symmetric.Marked.Cartan.adj_smul, BMSZ.Counting.Symmetric.Marked.Cartan.adj_mul, BMSZ.Counting.Symmetric.Marked.Cartan.adj_square, BMSZ.Counting.Symmetric.Marked.Cartan.adjoint, BMSZ.Counting.Symmetric.Marked.Cartan.unitaryConjugation}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.unitaryLie, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_isForm, BMSZ.Counting.Symmetric.Marked.Cartan.mem_unitaryLie, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_conj_mem}
+  \leanok
+  \uses{thm:am_complexify, thm:am_complex_cartan}
+  For either linear structure $J$ the complex endomorphisms
+  commuting with $J$ form a real Lie algebra whose
+  complexification is the full endomorphism algebra.
+  The same holds for the skew adjoints of a regular
+  Hermitian form in any finite dimension. The respective
+  groups act by conjugation on these real Lie algebras.
+  A complex Lie subalgebra descends by real intersection
+  exactly when stable under the corresponding conjugation
+  $a\mapsto JaJ^{-1}$ or $a\mapsto -a^\dagger$.
+  The full group centralizer of a real Lie subalgebra
+  agrees with that of its complexification.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a conjugate-linear Lie involution $\sigma$ split $a$
+  into real and imaginary parts
+  \[
+    \frac{a+\sigma a}{2},\qquad
+    \frac{i(\sigma a-a)}{2}.
+  \]
+  Both are fixed, they reconstruct $a$, and applying
+  the first projection proves uniqueness. They lie in
+  every stable complex Lie subalgebra containing $a$.
+  For the converse use $\sigma(x+iy)=x-iy$ on fixed
+  vectors. Commuting with both parts implies commuting
+  with their complex sum.
+
+  Conjugation by $J$ has square one because $J^2$ is
+  scalar. In the Hermitian case take the adjoint using
+  the dual basis for the second argument. Regularity gives
+  uniqueness, Hermitian symmetry gives involutivity, and
+  reversal of products gives preservation of the bracket
+  after negation. The defining equations for each group
+  preserve the corresponding fixed space.
+\end{proof}
+
+\begin{theorem}[All type A Cartan centralizers in the standard spaces]
+  \label{thm:am_all_cartans}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.unmarked, BMSZ.Counting.Symmetric.Marked.Cartan.common_line, BMSZ.Counting.Symmetric.Marked.Cartan.j_line, BMSZ.Counting.Symmetric.Marked.Cartan.linear_adapted, BMSZ.Counting.Symmetric.Marked.Cartan.linear_stable, BMSZ.Counting.Symmetric.Marked.Cartan.linear_stable_iff, BMSZ.Counting.Symmetric.Marked.Cartan.form_ext}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.exists_pair, BMSZ.Counting.Symmetric.Marked.Cartan.unique_pair, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_adapted, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_stable, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_stable_iff, BMSZ.Counting.Symmetric.Marked.Cartan.cartan_basis, BMSZ.Counting.Symmetric.Marked.Cartan.of_diagonal}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.linear_cartan_iff, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_cartan_iff, BMSZ.Counting.Symmetric.Marked.Cartan.linear_intersection, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_intersection}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.IsCartanGroup, BMSZ.Counting.Symmetric.Marked.Cartan.linear_group_of_frame, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_group_of_frame, BMSZ.Counting.Symmetric.Marked.Cartan.linear_group_iff, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_group_iff, BMSZ.Counting.Symmetric.Marked.Cartan.sheet_group_iff, BMSZ.Counting.Symmetric.Marked.Cartan.LinearType}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.UnitaryType, BMSZ.Counting.Symmetric.Marked.Cartan.SheetType, BMSZ.Counting.Symmetric.Marked.Cartan.LinearType.conjugate_iff, BMSZ.Counting.Symmetric.Marked.Cartan.UnitaryType.conjugate_iff, BMSZ.Counting.Symmetric.Marked.Cartan.SheetType.conjugate_iff, BMSZ.Counting.Symmetric.Marked.Cartan.linear_types, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_types}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.sheet_types}
+  \leanok
+  \uses{thm:am_matrix_forms, thm:am_complex_cartan, thm:am_realize}
+  In each real matrix Lie algebra of type A the Cartan
+  subalgebras are exactly the real intersections with the
+  diagonal algebras of the adapted bases.
+  Their group centralizers are exactly the corresponding
+  line subgroups, including the full lifts on both
+  signature sheets of (6.19). Thus the ranges and conjugacy
+  tests for the adapted frames apply to every such Cartan
+  centralizer. No choice of a compact subgroup is required.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Complexify and take a basis diagonalizing the resulting
+  Cartan subalgebra. Its full diagonal algebra is stable
+  under the real conjugation. In either linear form $J$
+  carries every axis into a common eigenspace. Applying
+  a coordinate projection at a nonzero coefficient shows
+  that the image is a multiple of one basis vector.
+  Since $J^2$ is scalar the resulting permutation squares
+  to the identity. Conversely, such a permutation gives
+  stability by evaluating the conjugated operators on
+  the images of the basis vectors.
+
+  In the Hermitian case regularity supplies a partner for
+  each axis. The adjoint of the projection onto a partner
+  is diagonal and acts as the identity on the original
+  axis. A second partner would force that projection
+  to act as zero there. Hermitian symmetry then gives
+  the involution. Read the sign on each single axis
+  from its length. Conversely, the adjoint of a diagonal
+  operator is diagonal with conjugate entries on partner
+  axes, by testing the form on the basis. Intersect with
+  the real form and take centralizers to finish.
+\end{proof}
+
+\begin{theorem}[Borel subalgebras and ordered diagonals]
+  \label{thm:am_borel}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.entry, BMSZ.Counting.Symmetric.Marked.Cartan.entry_matrix, BMSZ.Counting.Symmetric.Marked.Cartan.entry_ext, BMSZ.Counting.Symmetric.Marked.Cartan.entry_zero, BMSZ.Counting.Symmetric.Marked.Cartan.entry_add, BMSZ.Counting.Symmetric.Marked.Cartan.entry_sub, BMSZ.Counting.Symmetric.Marked.Cartan.entry_smul}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.entry_mul, BMSZ.Counting.Symmetric.Marked.Cartan.entry_lie, BMSZ.Counting.Symmetric.Marked.Cartan.matrixUnit, BMSZ.Counting.Symmetric.Marked.Cartan.matrixUnit_apply, BMSZ.Counting.Symmetric.Marked.Cartan.matrixUnit_self, BMSZ.Counting.Symmetric.Marked.Cartan.matrixUnit_ne_zero, BMSZ.Counting.Symmetric.Marked.Cartan.matrixUnit_entry}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.matrixUnit_diag, BMSZ.Counting.Symmetric.Marked.Cartan.matrixUnit_mul, BMSZ.Counting.Symmetric.Marked.Cartan.matrixUnit_mul_zero, BMSZ.Counting.Symmetric.Marked.Cartan.extract_entry, BMSZ.Counting.Symmetric.Marked.Cartan.proj_mul, BMSZ.Counting.Symmetric.Marked.Cartan.proj_mul_zero, BMSZ.Counting.Symmetric.Marked.Cartan.unit_bracket}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.opposite_bracket, BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_bracket, BMSZ.Counting.Symmetric.Marked.Cartan.double_bracket, BMSZ.Counting.Symmetric.Marked.Cartan.isolate, BMSZ.Counting.Symmetric.Marked.Cartan.extract_unit}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.no_opposites, BMSZ.Counting.Symmetric.Marked.Cartan.finite_numbering, BMSZ.Counting.Symmetric.Marked.Cartan.unit_antisymm, BMSZ.Counting.Symmetric.Marked.Cartan.support_order}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Above, BMSZ.Counting.Symmetric.Marked.Cartan.above_zero, BMSZ.Counting.Symmetric.Marked.Cartan.Above.add, BMSZ.Counting.Symmetric.Marked.Cartan.Above.sub, BMSZ.Counting.Symmetric.Marked.Cartan.Above.smul, BMSZ.Counting.Symmetric.Marked.Cartan.Above.weaken, BMSZ.Counting.Symmetric.Marked.Cartan.Above.mul}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Above.lie, BMSZ.Counting.Symmetric.Marked.Cartan.Above.diag_mul, BMSZ.Counting.Symmetric.Marked.Cartan.Above.lie_succ, BMSZ.Counting.Symmetric.Marked.Cartan.triangular, BMSZ.Counting.Symmetric.Marked.Cartan.mem_triangular, BMSZ.Counting.Symmetric.Marked.Cartan.height, BMSZ.Counting.Symmetric.Marked.Cartan.mem_height}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.derived_le_height, BMSZ.Counting.Symmetric.Marked.Cartan.height_eq_bot, BMSZ.Counting.Symmetric.Marked.Cartan.triangular_solvable, BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_le, BMSZ.Counting.Symmetric.Marked.Cartan.unit_mem_iff, BMSZ.Counting.Symmetric.Marked.Cartan.triangular_inclusion, BMSZ.Counting.Symmetric.Marked.Cartan.IsBorel}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.le_triangular, BMSZ.Counting.Symmetric.Marked.Cartan.triangular_borel, BMSZ.Counting.Symmetric.Marked.Cartan.borel_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.readDiagonal, BMSZ.Counting.Symmetric.Marked.Cartan.readDiagonal_apply, BMSZ.Counting.Symmetric.Marked.Cartan.read_eigenvalue, BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_apply, BMSZ.Counting.Symmetric.Marked.Cartan.diagonalEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.diagonalEquiv_apply, BMSZ.Counting.Symmetric.Marked.Cartan.diagonalEquiv_symm_apply}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.projection, BMSZ.Counting.Symmetric.Marked.Cartan.projection_apply, BMSZ.Counting.Symmetric.Marked.Cartan.projection_fixes, BMSZ.Counting.Symmetric.Marked.Cartan.projection_onto, BMSZ.Counting.Symmetric.Marked.Cartan.projection_zero_iff, BMSZ.Counting.Symmetric.Marked.Cartan.projection_bracket}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.column, BMSZ.Counting.Symmetric.Marked.Cartan.columns_sum, BMSZ.Counting.Symmetric.Marked.Cartan.bracket_column, BMSZ.Counting.Symmetric.Marked.Cartan.derived, BMSZ.Counting.Symmetric.Marked.Cartan.derived_eq_span, BMSZ.Counting.Symmetric.Marked.Cartan.ker_projection, BMSZ.Counting.Symmetric.Marked.Cartan.abelianization}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.abelianization_mk, BMSZ.Counting.Symmetric.Marked.Cartan.abelianization_symm}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.projection_unique, BMSZ.Counting.Symmetric.Marked.Cartan.canonical_projection}
+  \leanok
+  \uses{thm:am_complex_cartan}
+  Fix a basis $B$ of a finite dimensional vector space
+  over a field of characteristic zero. The maximal solvable
+  Lie subalgebras of the endomorphism algebra containing
+  the diagonal are the triangular algebras for unique
+  permutations $a$ of the indices. Position $(i,j)$ is
+  allowed exactly when $a(i)\leq a(j)$. Projection to the
+  diagonal fixes the Cartan and annihilates brackets.
+  These conditions determine it uniquely. Its kernel is
+  the first derived ideal, so it identifies the
+  abelianization with the diagonal algebra in (4.1).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $P_i$ for the coordinate projections.
+  For $i\ne j$ and $z=[[P_i,f],P_j]$ one has
+  $z+[P_i,z]=2f_{ij}E_{ij}$. Thus a nonzero entry
+  forces the corresponding matrix unit. Allowed positions
+  are transitive by the bracket identities and reflexive
+  by the inclusion of the diagonal. Two opposite units
+  and their bracket would survive every derived term.
+  Solvability excludes this, so the positions form
+  a partial order. Extend it to a linear order.
+
+  Conversely the $r$-th derived ideal of an upper
+  triangular algebra is supported at least $r$ steps
+  above the diagonal, by matrix multiplication and
+  commutativity of diagonal entries. Thus the triangular
+  algebras are solvable. An inclusion between two of them
+  gives an increasing permutation of a finite chain
+  and hence equality of the orders. This proves maximality
+  and uniqueness.
+
+  Projection kills brackets by the first step of the
+  derived bound. For a strictly upper triangular $f$ each
+  column satisfies $fP_j=[fP_j,P_j]$. Summing the columns
+  proves the kernel formula. The quotient isomorphism
+  follows, and its inverse sends each diagonal element
+  to its class.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}

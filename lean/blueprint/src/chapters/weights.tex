@@ -113,6 +113,455 @@ string. In the transposed diagram $\mu$ it is a column.
   $e=a$ or $e=1-a$ works, precisely the uniform parity criterion.
 \end{proof}
 
+\subsection{Comparison of arbitrary neutral elements}
+
+\begin{lemma}[The two root operators]
+  \label{lem:neutral_nilpotent}
+  \lean{BMSZ.Counting.Neutral.Triple, BMSZ.Counting.Neutral.triple_or_trivial, BMSZ.Counting.Neutral.ofTriple, BMSZ.Counting.Neutral.difference}
+  \lean{BMSZ.Counting.Neutral.difference_apply, BMSZ.Counting.Neutral.difference_zero, BMSZ.Counting.Neutral.difference_bracket, BMSZ.Counting.Neutral.onMaps}
+  \lean{BMSZ.Counting.Neutral.commute_power, BMSZ.Counting.Neutral.nilpotent_of_commutator, BMSZ.Counting.Neutral.raising_nilpotent, BMSZ.Counting.Neutral.lowering_nilpotent}
+  \leanok
+  Let $(H,E,F)$ satisfy $[E,F]=H$, $[H,E]=2E$, $[H,F]=-2F$
+  on a finite dimensional complex space $V$. This includes the
+  zero representation. Both $E$ and $F$ are nilpotent. Two such
+  triples on $V,W$ induce a triple on $\operatorname{Hom}(V,W)$
+  by $X\cdot T=X_WT-TX_V$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expanding the brackets gives the three identities on the space of
+  maps. For $[H,X]=cX$ and $c\ne0$, each nonzero $X^r$ is an
+  eigenvector of $[H,-]$ of eigenvalue $rc$. These eigenvalues are
+  distinct, so finite dimension forces some power to vanish.
+\end{proof}
+
+\begin{lemma}[Shortening the lowering string]
+  \label{lem:neutral_descent}
+  \lean{BMSZ.Counting.Neutral.pow_step, BMSZ.Counting.Neutral.raise_string, BMSZ.Counting.Neutral.adjust, BMSZ.Counting.Neutral.adjust_highest}
+  \lean{BMSZ.Counting.Neutral.adjust_shortens, BMSZ.Counting.Neutral.highest_and_lowest}
+  \lean{BMSZ.Counting.Neutral.defect_power, BMSZ.Counting.Neutral.defect_level}
+  \lean{BMSZ.Counting.Neutral.injective_of_restriction, BMSZ.Counting.Neutral.correction_injective, BMSZ.Counting.Neutral.adjust_bijective}
+  \uses{lem:neutral_nilpotent}
+  \leanok
+  Suppose $Ex=0$ and $F^{r+1}x=0$, with $r>0$. Then
+  $x'=x-Hx/r$ satisfies $Ex'=0$ and $F^rx'=0$.
+  In the space of maps above this operation preserves invertibility.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Induction gives $EF^{r+1}x=(r+1)F^r(H-r)x$. The relation
+  $[H,E]=2E$ also gives $EHx=0$. Now take an invertible $x=T$
+  and put $a=E_V$, $b=E_W$, $U=F\cdot T$. Then
+  $D=H\cdot T=bU-Ua$ intertwines $a$ and $b$, so
+  \[
+     b^{i+1}U-Ua^{i+1}=(i+1)Da^i .
+  \]
+  Consequently $D$ maps $\ker a\cap\operatorname{im} a^i$ into
+  $\operatorname{im} b^{i+1}$. If $av=0$ and $Tv=Dv/r$,
+  induction gives $v\in\operatorname{im}a^i$ for every $i$, since
+  $T$ identifies the images of corresponding powers. Thus $v=0$.
+  The kernel of $T-D/r$ is $a$-stable. By nilpotence it must vanish,
+  and the two spaces have the same dimension.
+\end{proof}
+
+\begin{proposition}[Simultaneous comparison in the standard representation]
+  \label{prop:neutral_similarity}
+  \lean{BMSZ.Counting.Neutral.descend, BMSZ.Counting.Neutral.intertwine_neutral, BMSZ.Counting.Neutral.neutral_of_ranks}
+  \uses{lem:neutral_descent, lem:jordan_match}
+  \leanok
+  If two such triples have raising operators with equal ranks of
+  all powers, including power zero, there is a linear equivalence
+  intertwining both the raising and the neutral operators.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The rank comparison supplies an invertible map killed by the
+  raising operator on $\operatorname{Hom}(V,W)$. Apply the preceding
+  lemma until the lowering operator also kills the map. The commutator
+  relation then gives the assertion for the neutral operators. This
+  comparison is in the general linear group. It makes no assertion
+  about preserving a form or an orientation.
+\end{proof}
+
+\begin{lemma}[Power ranks and the transpose convention]
+  \label{lem:string_ranks}
+  \lean{BMSZ.Counting.Neutral.shift_power, BMSZ.Counting.Neutral.truncateImage, BMSZ.Counting.Neutral.truncate_injective, BMSZ.Counting.Neutral.truncate_surjective}
+  \lean{BMSZ.Counting.Neutral.shift_rank}
+  \lean{BMSZ.Counting.Neutral.lengths_step, BMSZ.Counting.Neutral.transpose_height, BMSZ.Counting.Neutral.transpose_tail, BMSZ.Counting.Neutral.ranks_of_rows}
+  \lean{BMSZ.Counting.Neutral.sum_over_rows}
+  \lean{BMSZ.Counting.Neutral.sum_power, BMSZ.Counting.Neutral.imageComponents, BMSZ.Counting.Neutral.imageComponents_bijective, BMSZ.Counting.Neutral.sum_powerRank}
+  \lean{BMSZ.Counting.Neutral.rowTriple, BMSZ.Counting.Neutral.row_weight, BMSZ.Counting.Neutral.row_rank, BMSZ.Counting.Neutral.Strings}
+  \lean{BMSZ.Counting.Neutral.strings, BMSZ.Counting.Neutral.string_powerRank, BMSZ.Counting.Neutral.string_columns}
+  \uses{prop:neutral}
+  \leanok
+  Let $d=(d_j)$ be a decreasing finite list of row lengths.
+  The direct sum of the usual strings of lengths $d_j$ gives
+  a triple whose raising operator has power ranks
+  \[
+     \operatorname{rank}(E^r)=\sum_j \max(d_j-r,0).
+  \]
+  The coordinate diagram has column lengths $d_j$, so the
+  column list for the rank filtration is the column list of
+  its transpose. The statement includes the empty list.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The image of the $r$th power of a shift on one string
+  consists of the vectors supported on the first
+  $\max(d_j-r,0)$ coordinates. Truncation has an inverse
+  obtained by padding with zeros. Projection onto the component
+  images gives a linear equivalence for a product of strings.
+  Taking dimensions gives the formula for a finite family.
+  At $r=0$ it counts the cells. Increasing $r$ by one subtracts
+  the number of strings longer than $r$, precisely the next
+  column of the transposed diagram.
+\end{proof}
+
+\begin{proposition}[Neutral weights for an arbitrary triple]
+  \label{prop:neutral_basis}
+  \lean{BMSZ.Counting.Neutral.cell_length, BMSZ.Counting.Neutral.cell, BMSZ.Counting.Neutral.cell_repr, BMSZ.Counting.Neutral.cell_weight}
+  \lean{BMSZ.Counting.Neutral.toStrings, BMSZ.Counting.Neutral.toStrings_injective, BMSZ.Counting.Neutral.strings_dimension, BMSZ.Counting.Neutral.cellEquiv}
+  \lean{BMSZ.Counting.Neutral.cell_diagonal}
+  \lean{BMSZ.Counting.Neutral.compare_strings, BMSZ.Counting.Neutral.neutral_coordinates, BMSZ.Counting.Neutral.neutral_basis, BMSZ.Counting.Neutral.neutral_basis_of_rows}
+  \uses{lem:string_ranks, prop:neutral_similarity}
+  \leanok
+  For any finite dimensional complex triple with these power
+  ranks there is a basis indexed by the cells of the coordinate
+  diagram. In the cell $(i,j)$ the neutral operator has eigenvalue
+  $d_j-1-2i$, using zero-based indices. This applies to either
+  orbit when the diagram is very even.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The simultaneous comparison identifies the raising and neutral
+  operators with those on the canonical strings. Each row position
+  belongs to one cell and every cell is accounted for. Reindexing
+  the strings gives a linear equivalence to functions on the cells.
+  The neutral operator acts by the indicated scalar in each coordinate.
+  Pull back the coordinate basis along the equivalence.
+\end{proof}
+
+\begin{proposition}[Standard representations of the dual groups]
+  \label{prop:dual_group}
+  \lean{BMSZ.Counting.DualGroup.FormKind, BMSZ.Counting.DualGroup.formKind, BMSZ.Counting.DualGroup.dimension, BMSZ.Counting.DualGroup.principal_size}
+  \lean{BMSZ.Counting.DualGroup.Model, BMSZ.Counting.DualGroup.lie, BMSZ.Counting.DualGroup.mem_lie, BMSZ.Counting.DualGroup.lie_linear}
+  \lean{BMSZ.Counting.DualGroup.alternating_dimension, BMSZ.Counting.DualGroup.alternating_form, BMSZ.Counting.DualGroup.symmetric_form, BMSZ.Counting.DualGroup.model_exists_iff}
+  \lean{BMSZ.Counting.DualGroup.linearGroup, BMSZ.Counting.DualGroup.linearGroup_gl, BMSZ.Counting.DualGroup.linearGroup_sp, BMSZ.Counting.DualGroup.linearGroup_so}
+  \lean{BMSZ.Counting.DualGroup.linearGroup_classical, BMSZ.Counting.DualGroup.linearExp_mem}
+  \lean{BMSZ.Counting.DualGroup.signs, BMSZ.Counting.DualGroup.signs_center, BMSZ.Counting.DualGroup.signs_normal, BMSZ.Counting.DualGroup.signs_trivial}
+  \lean{BMSZ.Counting.DualGroup.group, BMSZ.Counting.DualGroup.quotient, BMSZ.Counting.DualGroup.quotient_onto, BMSZ.Counting.DualGroup.quotient_eq_iff}
+  \lean{BMSZ.Counting.DualGroup.quotient_bijective}
+  \leanok
+  Use the rank $n$ and the labels in the table of Counting,
+  Section 2.3. The four linear rows have standard space of
+  dimension $n$, with $n$ even for the quaternionic row.
+  For $\mathrm B$ and $\widetilde{\mathrm C}$ use a nondegenerate
+  alternating form in dimension $2n$. For $\mathrm C,\mathrm C^*$
+  and $\mathrm D,\mathrm D^*$ use a nondegenerate symmetric form
+  in dimension $2n+1$ and $2n$, respectively. These conditions
+  suffice for existence on any complex space of the prescribed
+  dimension. The Lie algebra consists of skew-adjoint endomorphisms
+  for the given form, using the zero form in the linear cases.
+  The group in the standard representation is respectively the full
+  linear, symplectic or special orthogonal group. In the dual of
+  $\widetilde{\mathrm A}$ pass to the quotient by $\{\pm 1\}$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Transport the coordinate symplectic and orthogonal forms by
+  a linear equivalence. A zero form imposes no conditions.
+  For a symmetric form impose determinant one on the isometries.
+  Scalar signs are central. In the nine rows with trivial
+  kernel, projection to the quotient is bijective.
+\end{proof}
+
+\begin{proposition}[Exponential in the dual group]
+  \label{prop:dual_exp}
+  \lean{BMSZ.Counting.DualGroup.operatorExp, BMSZ.Counting.DualGroup.operator_series, BMSZ.Counting.DualGroup.operator_zero, BMSZ.Counting.DualGroup.operator_add}
+  \lean{BMSZ.Counting.DualGroup.operator_inverse, BMSZ.Counting.DualGroup.linearExp, BMSZ.Counting.DualGroup.linearExp_apply}
+  \lean{BMSZ.Counting.DualGroup.operator_transport, BMSZ.Counting.DualGroup.linearExp_equiv, BMSZ.Counting.DualGroup.linearExp_eigen, BMSZ.Counting.DualGroup.linearExp_basis}
+  \lean{BMSZ.Counting.DualGroup.adjoint_powers, BMSZ.Counting.DualGroup.exp_adjoint, BMSZ.Counting.DualGroup.exp_preserves}
+  \lean{BMSZ.Counting.DualGroup.isometry_det_square, BMSZ.Counting.DualGroup.linearExp_double, BMSZ.Counting.DualGroup.exp_det_one}
+  \lean{BMSZ.Counting.DualGroup.expLift, BMSZ.Counting.DualGroup.exponential, BMSZ.Counting.DualGroup.exponential_eq_iff, BMSZ.Counting.DualGroup.exponential_zero}
+  \lean{BMSZ.Counting.DualGroup.exponential_commuting, BMSZ.Counting.DualGroup.exponential_basis, BMSZ.Counting.DualGroup.exponential_intertwine}
+  \lean{BMSZ.Counting.DualGroup.Coordinates, BMSZ.Counting.DualGroup.Coordinates.symm, BMSZ.Counting.DualGroup.conjugate_mem, BMSZ.Counting.DualGroup.changeLinear}
+  \lean{BMSZ.Counting.DualGroup.changeLinear_apply, BMSZ.Counting.DualGroup.change_sign_iff, BMSZ.Counting.DualGroup.change_signs, BMSZ.Counting.DualGroup.changeGroup}
+  \lean{BMSZ.Counting.DualGroup.change_quotient}
+  \lean{BMSZ.Counting.DualGroup.change_lie_mem, BMSZ.Counting.DualGroup.changeLie, BMSZ.Counting.DualGroup.changeLie_apply, BMSZ.Counting.DualGroup.change_expLift}
+  \lean{BMSZ.Counting.DualGroup.change_exponential}
+  \uses{prop:dual_group}
+  \leanok
+  Work on a finite dimensional normed complex space.
+  The exponential of a Lie algebra element lifts to the ordinary
+  operator exponential. It acts on an eigenvector of eigenvalue
+  $z$ by $e^z$. Two exponentials in the dual group are equal
+  precisely when the lifts agree, with one more possibility in
+  the dual of $\widetilde{\mathrm A}$ where the lifts may differ
+  by the same sign $-1$ on the whole space. Changes of coordinates
+  preserving the forms intertwine the two exponential maps.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The exponential series commutes with intertwining maps.
+  Transferring powers to the other argument of the bilinear form
+  replaces a skew-adjoint operator by its negative. The resulting
+  exponentials are inverse, so they preserve the form.
+  Nondegeneracy identifies the space with its dual, giving squared
+  determinant one for any isometry. Apply this to the exponential
+  of half the operator and square to obtain determinant one.
+  Project to the central quotient and use its kernel to test
+  equality. Conjugation preserves the Lie bracket, the determinant
+  and the sign subgroup, so it induces the claimed change of
+  coordinates also on the quotient.
+\end{proof}
+
+\begin{lemma}[The diagram in the dual standard representation]
+  \label{lem:dual_rows}
+  \lean{BMSZ.Counting.DualGroup.Triple, BMSZ.Counting.DualGroup.ofSl2, BMSZ.Counting.DualGroup.trivial, BMSZ.Counting.DualGroup.operators}
+  \lean{BMSZ.Counting.DualGroup.nilpotent, BMSZ.Counting.DualGroup.Rows, BMSZ.Counting.DualGroup.Rows.size, BMSZ.Counting.DualGroup.Rows.columns}
+  \lean{BMSZ.Counting.DualGroup.rows_basis}
+  \lean{BMSZ.Counting.DualGroup.rows_exist, BMSZ.Counting.DualGroup.Rows.unique, BMSZ.Counting.DualGroup.triple_has_rows, BMSZ.Counting.DualGroup.principal_sorted}
+  \lean{BMSZ.Counting.DualGroup.Principal, BMSZ.Counting.DualGroup.principal_iff}
+  \lean{BMSZ.Counting.DualGroup.semisimple_of_basis, BMSZ.Counting.DualGroup.neutral_semisimple, BMSZ.Counting.DualGroup.half_semisimple}
+  \uses{prop:neutral_basis, prop:dual_group}
+  \leanok
+  Let $(H,E,F)$ satisfy the three $\mathfrak{sl}_2$ equations
+  in the Lie algebra of the dual group. Include the zero triple.
+  The endomorphism $E$ is nilpotent. There is a unique decreasing
+  list of positive integers $d_j$ such that
+  $\operatorname{rank}(E^r)=\sum_j\max(d_j-r,0)$ for all $r\geq 0$.
+  Its size is the dimension of the standard representation.
+  Both $H$ and $H/2$ are semisimple.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the three equations to the standard representation.
+  From the nilpotent power filtration take the columns of heights
+  $\dim(\ker E\cap\operatorname{im}E^r)$. Transposing gives the
+  positive rows, dropping any trailing zeros. Successive differences
+  of ranks recover the column heights, so they determine the diagram.
+  In the eigenbasis of Proposition~\ref{prop:neutral_basis} the
+  product of $X-z$ over the distinct eigenvalues $z$ annihilates $H$.
+  That polynomial is squarefree. Semisimplicity passes to $H/2$.
+\end{proof}
+
+\begin{proposition}[Principal exponential and analytic integrality]
+  \label{prop:dual_principal}
+  \lean{BMSZ.Counting.DualGroup.piI, BMSZ.Counting.DualGroup.principalScalar, BMSZ.Counting.DualGroup.scalar_iff, BMSZ.Counting.DualGroup.neutral_exp_iff}
+  \lean{BMSZ.Counting.DualGroup.principal_scalar}
+  \lean{BMSZ.Counting.DualGroup.PrincipalTriple, BMSZ.Counting.DualGroup.principalValue, BMSZ.Counting.DualGroup.principal_independent, BMSZ.Counting.DualGroup.principal_central}
+  \lean{BMSZ.Counting.DualGroup.principal_cover}
+  \lean{BMSZ.Counting.DualGroup.AnalyticallyIntegral, BMSZ.Counting.DualGroup.AnalyticallyEven, BMSZ.Counting.DualGroup.integral_independent, BMSZ.Counting.DualGroup.even_exponential}
+  \lean{BMSZ.Counting.DualGroup.even_scalar_iff, BMSZ.Counting.DualGroup.even_diagonal_iff, BMSZ.Counting.DualGroup.principal_even}
+  \uses{lem:dual_rows, prop:dual_exp, thm:diagonal_even}
+  \leanok
+  Take a principal triple $P$ with the standard principal rows
+  of Theorem~\ref{thm:diagonal_even}. Write $a$ for the common
+  parity of its rows, with the table convention in dimension zero.
+  The lift of $z_P=\exp(\pi\mathrm i H_P)$ acts by $(-1)^{1-a}$.
+  The value $z_P$ is central and independent of $P$, and is the
+  identity in the dual of $\widetilde A$. In Definition 2.4 a
+  semisimple Lie algebra element $s$ is analytically integral
+  when $\exp(2\pi\mathrm i s)=z_P$. For $s=H/2$ this condition
+  reduces to the diagonal exponential test.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On a principal string of length $d$ every weight $d-1-2j$
+  contributes the stated scalar. This includes the singleton
+  string for $\mathrm D$ and $\mathrm D^*$ in positive rank.
+  The lift is determined on a basis and commutes with every
+  linear transformation. Projecting gives centrality and
+  independence. For the given triple the two scalar factors
+  $2$ and $1/2$ cancel. Evaluate the resulting exponential on
+  its own eigenbasis, allowing the common sign precisely in
+  the quotient case.
+\end{proof}
+
+\begin{theorem}[Counting, Lemma 2.7, for representative triples]
+  \label{thm:analytic_parity}
+  \lean{BMSZ.Counting.DualGroup.inner, BMSZ.Counting.DualGroup.inner_apply, BMSZ.Counting.DualGroup.adjointLift, BMSZ.Counting.DualGroup.signs_kernel}
+  \lean{BMSZ.Counting.DualGroup.adjoint, BMSZ.Counting.DualGroup.adjoint_quotient, BMSZ.Counting.DualGroup.adjoint_lie, BMSZ.Counting.DualGroup.Conjugate}
+  \lean{BMSZ.Counting.DualGroup.Conjugate.ranks, BMSZ.Counting.DualGroup.Rows.conjugate}
+  \lean{BMSZ.Counting.DualGroup.analytic_even_iff, BMSZ.Counting.DualGroup.analytic_even_cover_iff, BMSZ.Counting.DualGroup.even_of_same_rows, BMSZ.Counting.DualGroup.even_independent}
+  \lean{BMSZ.Counting.DualGroup.OrbitEven, BMSZ.Counting.DualGroup.orbit_even_iff, BMSZ.Counting.DualGroup.orbit_even_conjugate}
+  \uses{prop:dual_principal, thm:diagonal_even}
+  \leanok
+  For the ten labels and ranks of the dual table, take principal
+  and representative triples as above. The represented orbit
+  is analytically even if and only if every row has good parity,
+  except that for $\widetilde A$ it suffices and is necessary
+  that all rows have the same parity. The result is independent
+  of both choices of triples and has the same value on the two
+  orbits of a very even diagram.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Scalar signs act trivially by conjugation. The adjoint action
+  therefore descends to the dual group. Similarity preserves
+  the ranks of all powers, hence the rows. Apply
+  Proposition~\ref{prop:dual_principal} and the two directions of
+  Theorem~\ref{thm:diagonal_even}. Only the diagram enters this
+  test, so distinct orbits with the same rows give the same answer.
+\end{proof}
+
+\begin{proposition}[An auxiliary classical space with the given dual form]
+  \label{prop:dual_classical}
+  \lean{BMSZ.Counting.DualGroup.formRatio, BMSZ.Counting.DualGroup.formRatio_apply, BMSZ.Counting.DualGroup.formRatio_injective, BMSZ.Counting.DualGroup.formRatio_adjoint}
+  \lean{BMSZ.Counting.DualGroup.form_isometry, BMSZ.Counting.DualGroup.realize_form}
+  \lean{BMSZ.Counting.DualGroup.isOrthogonal, BMSZ.Counting.DualGroup.ClassicalMatch, BMSZ.Counting.DualGroup.classical_realization, BMSZ.Counting.DualGroup.ClassicalMatch.orthogonal_iff}
+  \lean{BMSZ.Counting.DualGroup.classical_lie_iff, BMSZ.Counting.DualGroup.classical_group_iff}
+  \uses{prop:dual_group, lem:commuting_root}
+  \leanok
+  For each symplectic or special orthogonal dual model $D$, its
+  standard space admits auxiliary classical data with the same
+  bilinear form. Specify the sign from the group type even in
+  dimension zero. The skew Lie algebras coincide. The linear group
+  consists of all complex isometries, imposing determinant one
+  precisely in the symmetric case.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use a linear equivalence to put a coordinate model on the given
+  vector space, with form $B_0$ of the required symmetry. The
+  prescribed form $B$ defines an invertible operator $A$ by
+  $B_0(Ax,y)=B(x,y)$. Both forms have the same symmetry, so $A$
+  is self-adjoint for $B_0$. A polynomial square root $S$ of $A$
+  is again self-adjoint. Thus $B_0(Sx,Sy)=B(x,y)$. Transport the
+  auxiliary classical data along $S$. The conditions on the
+  complex group and Lie algebra involve only the form and its
+  sign. For the linear rows the zero form already gives the
+  full endomorphism algebra and the full linear group before
+  any quotient.
+\end{proof}
+
+\begin{theorem}[Completion of a prescribed dual nilpotent]
+  \label{thm:dual_completion}
+  \lean{BMSZ.Counting.DualGroup.inside, BMSZ.Counting.DualGroup.transport, BMSZ.Counting.DualGroup.transport_raising, BMSZ.Counting.DualGroup.linear_completion}
+  \lean{BMSZ.Counting.DualGroup.skew_completion}
+  \lean{BMSZ.Counting.DualGroup.classical_completion, BMSZ.Counting.DualGroup.triple_exists_iff, BMSZ.Counting.DualGroup.rows_triple, BMSZ.Counting.DualGroup.triple_zero}
+  \uses{lem:dual_rows, lem:string_ranks, prop:dual_classical, thm:nilpotent_isometry}
+  \leanok
+  In each dual model a Lie algebra element $X$ is nilpotent if
+  and only if there is a triple in that Lie algebra with raising
+  element $X$. The zero element admits the zero triple.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The raising element of any finite dimensional triple is
+  nilpotent. Conversely recover the Jordan diagram of $X$ from
+  its power ranks. In the linear cases transport all three
+  operators of the string model by a similarity of the raising
+  operators. This includes the quotient by scalar signs.
+  In the other cases, identify the prescribed form by
+  Proposition~\ref{prop:dual_classical}. Skew adjointness gives
+  the parity restriction on the column lengths. Choose signs in
+  an auxiliary real form and use the corresponding family of
+  strings. Its three operators are skew and the bracket equations
+  hold on each summand. Theorem~\ref{thm:nilpotent_isometry}
+  gives a complex isometry intertwining its raising element with
+  $X$. Transport the other two operators by this isometry.
+  This proves the equations at the specified $X$ in either
+  very even orbit without imposing a determinant condition on
+  the auxiliary isometry.
+\end{proof}
+
+\begin{theorem}[Principal nilpotents in the dual table]
+  \label{thm:dual_principal_orbit}
+  \lean{BMSZ.Counting.DualGroup.rank_decrease, BMSZ.Counting.DualGroup.rank_step_bound, BMSZ.Counting.DualGroup.firstBound, BMSZ.Counting.DualGroup.first_bound}
+  \lean{BMSZ.Counting.DualGroup.principal_power, BMSZ.Counting.DualGroup.principal_bound}
+  \lean{BMSZ.Counting.DualGroup.principal_partition, BMSZ.Counting.DualGroup.principal_element, BMSZ.Counting.DualGroup.principal_exists, BMSZ.Counting.DualGroup.principal_ranks_iff}
+  \lean{BMSZ.Counting.DualGroup.conjugate_iff_intertwiner, BMSZ.Counting.DualGroup.Conjugate.trans, BMSZ.Counting.DualGroup.Conjugate.symm, BMSZ.Counting.DualGroup.classical_conjugate_iff}
+  \lean{BMSZ.Counting.DualGroup.principal_odd, BMSZ.Counting.DualGroup.principal_conjugate}
+  \lean{BMSZ.Counting.DualGroup.nilpotentCone, BMSZ.Counting.DualGroup.orbitSet, BMSZ.Counting.DualGroup.orbitSet_eq_of_conjugate, BMSZ.Counting.DualGroup.principal_open}
+  \lean{BMSZ.Counting.DualGroup.principal_of_dense, BMSZ.Counting.DualGroup.dense_eq_principal}
+  \uses{thm:dual_completion, lem:dual_rows, prop:dual_classical, thm:complex_exists, thm:special_classes, lem:rank_open}
+  \leanok
+  There is a principal triple on every dual space. Among nilpotents
+  the principal diagram is characterized by simultaneous maximality
+  of all power ranks. Its elements form a single orbit in the dual
+  group. This orbit is relatively Zariski open in the nilpotent
+  cone, and every dense nilpotent orbit equals it.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On a space of dimension $d$, each positive power rank drops by
+  at least one at the next step. Starting with rank $d$ in degree
+  zero gives the one-row bound. In even orthogonal dimension the
+  first rank is even, so it is at most $\max(d-2,0)$. The bound
+  is attained for every power by the partition $(d-1,1)$ for
+  positive even $d$, including $(1,1)$ when $d=2$. Use the empty
+  diagram in dimension zero and the one-row diagram in the other
+  cases. Realize the linear diagram on the given space by a basis
+  change. For each classical form check the even-rank restrictions
+  on the transpose and apply Theorem~\ref{thm:complex_exists}.
+  Complete the resulting element by Theorem~\ref{thm:dual_completion}.
+  Comparison with this element and uniqueness of the row list give
+  the converse.
+
+  In the linear cases the intertwiner descends through the quotient.
+  In positive orthogonal dimension an odd row gives the determinant
+  correction of Theorem~\ref{thm:special_classes}. In the symplectic
+  case every isometry belongs to the dual group. Thus within the
+  cone the orbit is exactly the locus where the power ranks are
+  bounded below by those of a principal element. Apply
+  Lemma~\ref{lem:rank_open}. Every dense orbit meets this nonempty
+  open set and coincides with the orbit through a point of intersection.
+\end{proof}
+
+\begin{theorem}[Counting, Lemma 2.7 on nilpotent orbits]
+  \label{thm:analytic_orbit}
+  \lean{BMSZ.Counting.DualGroup.AnalyticOrbit, BMSZ.Counting.DualGroup.analyticOrbit_iff, BMSZ.Counting.DualGroup.analyticOrbit_conjugate, BMSZ.Counting.DualGroup.analyticOrbit_representative}
+  \lean{BMSZ.Counting.DualGroup.analyticOrbit_nilpotent, BMSZ.Counting.DualGroup.orbit_parity_iff, BMSZ.Counting.DualGroup.orbit_cover_parity_iff}
+  \lean{BMSZ.Counting.DualGroup.jordanRows, BMSZ.Counting.DualGroup.rows_computed, BMSZ.Counting.DualGroup.analytic_orbit_iff, BMSZ.Counting.DualGroup.analytic_cover_iff}
+  \uses{thm:dual_completion, thm:dual_principal_orbit, thm:analytic_parity}
+  \leanok
+  Let $X$ be any nilpotent element in one of the dual Lie algebras
+  of the table. Quantify over the reference triple and a triple
+  representing the orbit of $X$ in Definition 2.4. For every row
+  except the covered unitary row, the orbit is analytically even
+  exactly when all positive Jordan rows have good parity as in
+  (2.2). In the covered unitary row the criterion is that all
+  positive rows have the same parity. Both tests can use the rows
+  computed from $X$ alone.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a principal triple by Theorem~\ref{thm:dual_principal_orbit}
+  and complete $X$ by Theorem~\ref{thm:dual_completion}. The
+  semisimplicity of the neutral half and the independence of
+  the chosen triples identify the group test with that in
+  Theorem~\ref{thm:analytic_parity}. Apply it to the positive
+  rows of $X$. The kernels of successive powers stabilize by the
+  dimension of the standard space, so the conjugate partition of
+  the column list up to that dimension gives precisely these rows.
+\end{proof}
+
+\begin{proposition}[Evenness of the adjoint grading]
+  \label{prop:dual_grading}
+  \lean{BMSZ.Counting.DualGroup.EvenGrading, BMSZ.Counting.DualGroup.even_of_weights, BMSZ.Counting.DualGroup.weights_of_even_linear, BMSZ.Counting.DualGroup.even_of_cells}
+  \lean{BMSZ.Counting.DualGroup.cells_of_even_linear}
+  \lean{BMSZ.Counting.DualGroup.EvenOrbit, BMSZ.Counting.DualGroup.AnalyticallyEven.even_grading, BMSZ.Counting.DualGroup.AnalyticOrbit.even, BMSZ.Counting.DualGroup.even_cover_iff_grading}
+  \lean{BMSZ.Counting.DualGroup.orbit_cover_even_iff, BMSZ.Counting.DualGroup.cover_grading_independent}
+  \uses{thm:analytic_orbit, lem:dual_rows, thm:diagonal_even}
+  \leanok
+  In the dual table analytic evenness implies evenness of the
+  adjoint grading. For the covered unitary row the converse
+  holds as well, as asserted in Lemma 2.7(b).
+\end{proposition}
+\begin{proof}
+  \leanok
+  In neutral eigenbases, a nonzero entry of an adjoint eigenvector
+  gives its eigenvalue as a difference of two neutral weights.
+  Analytic evenness forces the weights to have one common parity.
+  Conversely the dual Lie algebra of the covered unitary row is
+  the full endomorphism algebra, so every such difference occurs
+  on a matrix unit. An even grading therefore gives a common
+  parity of all neutral weights. Either common sign gives the
+  required equality in the quotient. This also covers the empty
+  diagram.
+\end{proof}
+
 \section{The two Weyl groups of a coset}
 
 \begin{lemma}[Counting (6.10)]
@@ -636,6 +1085,201 @@ component in the odd ordinary case belong to (6.24).
   The frame contraction commutes with this direct sum. The product
   of the two lifts starts at $1$ and lifts the ratio on the sum,
   so uniqueness fixes the sign.
+\end{proof}
+
+\subsection{The metaplectic group of a real symplectic space}
+
+\begin{proposition}
+  \label{prop:mp_half_group}
+  \lean{BMSZ.Counting.Metaplectic.Half, BMSZ.Counting.Metaplectic.half_ext, BMSZ.Counting.Metaplectic.value_ne, BMSZ.Counting.Metaplectic.base_one}
+  \lean{BMSZ.Counting.Metaplectic.halfOne, BMSZ.Counting.Metaplectic.halfMul, BMSZ.Counting.Metaplectic.halfInv, BMSZ.Counting.Metaplectic.half_assoc}
+  \lean{BMSZ.Counting.Metaplectic.half_one_mul, BMSZ.Counting.Metaplectic.half_inv_mul, BMSZ.Counting.Metaplectic.halfGroup, BMSZ.Counting.Metaplectic.project}
+  \lean{BMSZ.Counting.Metaplectic.value_mul, BMSZ.Counting.Metaplectic.project_onto}
+  \lean{BMSZ.Counting.Metaplectic.centralSign, BMSZ.Counting.Metaplectic.sign_ne, BMSZ.Counting.Metaplectic.sign_value, BMSZ.Counting.Metaplectic.sign_central}
+  \lean{BMSZ.Counting.Metaplectic.sign_square, BMSZ.Counting.Metaplectic.projection_kernel, BMSZ.Counting.Metaplectic.projection_fiber, BMSZ.Counting.Metaplectic.sign_free}
+  \lean{BMSZ.Counting.Metaplectic.project_finite}
+  \lean{BMSZ.Counting.Metaplectic.coordinates, BMSZ.Counting.Metaplectic.halfTopology, BMSZ.Counting.Metaplectic.coordinates_embedding, BMSZ.Counting.Metaplectic.coordinates_closed}
+  \lean{BMSZ.Counting.Metaplectic.project_cont, BMSZ.Counting.Metaplectic.value_cont, BMSZ.Counting.Metaplectic.points_cont, BMSZ.Counting.Metaplectic.half_cont}
+  \lean{BMSZ.Counting.Metaplectic.halfTopologicalGroup, BMSZ.Counting.Metaplectic.halfHausdorff, BMSZ.Counting.Metaplectic.half_second_countable, BMSZ.Counting.Metaplectic.half_locally_compact}
+  \lean{BMSZ.Counting.Metaplectic.projection_covering}
+  \leanok
+  Let $S$ be a closed subgroup of the signed unitary group. On
+  $\{(g,z)\in S\times\mathbb C:z^2=b(g)\}$ the product
+  \[
+        (g,z)(h,w)=(gh,zwc(g,h))
+  \]
+  defines a locally compact second countable topological group.
+  The projection is a covering map. Its fibre over $g$ consists
+  of two distinct points interchanged by the central element $(1,-1)$.
+\end{proposition}
+\begin{proof}
+  \uses{lem:mp_frame_root, prop:standard_unitary_cover}
+  \leanok
+  The identities for $b$ and $c$ give closure and associativity.
+  The second coordinate of the inverse is $(zc(g^{-1},g))^{-1}$.
+  The graph of the square equation is closed and $b(g)$ never
+  vanishes. The projection is onto by existence of complex square
+  roots. Apply the finite kernel covering criterion to this projection.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:mp_symplectic_space}
+  \lean{BMSZ.Counting.Metaplectic.balanced, BMSZ.Counting.Metaplectic.exchange, BMSZ.Counting.Metaplectic.exchange_square, BMSZ.Counting.Metaplectic.exchange_cont}
+  \lean{BMSZ.Counting.Metaplectic.exchange_form, BMSZ.Counting.Metaplectic.alternating, BMSZ.Counting.Metaplectic.alternating_apply, BMSZ.Counting.Metaplectic.alternating_swap}
+  \lean{BMSZ.Counting.Metaplectic.alternating_real, BMSZ.Counting.Metaplectic.alternating_regular, BMSZ.Counting.Metaplectic.symplecticForm, BMSZ.Counting.Metaplectic.symplecticSpace}
+  \lean{BMSZ.Counting.Metaplectic.symplectic_hermitian, BMSZ.Counting.Metaplectic.symplectic_indices, BMSZ.Counting.Metaplectic.symplectic_coordinates}
+  \lean{BMSZ.Counting.Metaplectic.ordinary, BMSZ.Counting.Metaplectic.ordinary_apply, BMSZ.Counting.Metaplectic.symp, BMSZ.Counting.Metaplectic.mem_symp}
+  \lean{BMSZ.Counting.Metaplectic.symp_closed, BMSZ.Counting.Metaplectic.symplectic_group, BMSZ.Counting.Metaplectic.symplectic_unitary, BMSZ.Counting.Metaplectic.matrixAction}
+  \lean{BMSZ.Counting.Metaplectic.matrixAction_bijective, BMSZ.Counting.Metaplectic.sympEquiv, BMSZ.Counting.Metaplectic.symp_apply, BMSZ.Counting.Metaplectic.Mp}
+  \lean{BMSZ.Counting.Metaplectic.symplectic_covering, BMSZ.Counting.Metaplectic.rank_zero}
+  \lean{BMSZ.Counting.Metaplectic.units_cont, BMSZ.Counting.Metaplectic.plain_cont, BMSZ.Counting.Metaplectic.into_symp, BMSZ.Counting.Metaplectic.symp_cont}
+  \lean{BMSZ.Counting.Metaplectic.symp_eval_cont}
+  \lean{BMSZ.Counting.Metaplectic.standardProjection, BMSZ.Counting.Metaplectic.standard_onto, BMSZ.Counting.Metaplectic.original, BMSZ.Counting.Metaplectic.original_apply}
+  \lean{BMSZ.Counting.Metaplectic.original_kernel, BMSZ.Counting.Metaplectic.coordinates_preserve, BMSZ.Counting.Metaplectic.original_range, BMSZ.Counting.Metaplectic.change_coordinates}
+  \leanok
+  In signature $(n,n)$ let $J(x,y)=(\overline y,\overline x)$.
+  Let $S_n$ be its centralizer in the ordinary signed unitary group.
+  With $Q$ linear in the first argument, the alternating form
+  $B(v,w)=-\mathrm i Q(v,Jw)$ gives a model of every real
+  symplectic standard space of complex dimension $2n$.
+  The matrix action identifies $S_n$ with its full real symplectic
+  group. The cover acts on the given space with kernel $\{(1,\pm1)\}$.
+  Two choices of coordinates give actions related by inner conjugacy.
+\end{lemma}
+\begin{proof}
+  \uses{prop:standard_unique, lem:standard_unitary_coordinates, prop:mp_half_group}
+  \leanok
+  The involution satisfies
+  $Q(Jv,Jw)=-\overline{Q(v,w)}$. The formula for $B$ recovers
+  the signed Hermitian form with the phase of Counting, Section 6.1.
+  The classification of these spaces gives the coordinate map.
+  An isometry commuting with $J$ preserves $B$ exactly when it
+  preserves $Q$. The commutation equations are closed.
+  The adjugate formula makes inversion continuous in matrix entries.
+  To compare two coordinate maps, lift their transition element
+  through the surjective projection.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:mp_compact}
+  \lean{BMSZ.Counting.Metaplectic.CompactMatrix, BMSZ.Counting.Metaplectic.compactMatrix, BMSZ.Counting.Metaplectic.compactMatrix_one, BMSZ.Counting.Metaplectic.compactMatrix_mul}
+  \lean{BMSZ.Counting.Metaplectic.compactMatrix_cont, BMSZ.Counting.Metaplectic.split_q, BMSZ.Counting.Metaplectic.compact_dot, BMSZ.Counting.Metaplectic.compact_pos}
+  \lean{BMSZ.Counting.Metaplectic.compact_neg, BMSZ.Counting.Metaplectic.compact_unitary, BMSZ.Counting.Metaplectic.compact_exchange, BMSZ.Counting.Metaplectic.compact_exists}
+  \lean{BMSZ.Counting.Metaplectic.symp_ext, BMSZ.Counting.Metaplectic.compactAction, BMSZ.Counting.Metaplectic.compact_matrix, BMSZ.Counting.Metaplectic.compact_injective}
+  \lean{BMSZ.Counting.Metaplectic.compact_cont, BMSZ.Counting.Metaplectic.compact_embedding, BMSZ.Counting.Metaplectic.compact_image, BMSZ.Counting.Metaplectic.compact_move}
+  \lean{BMSZ.Counting.Metaplectic.compact_base, BMSZ.Counting.Metaplectic.compact_multiplier}
+  \lean{BMSZ.Counting.Metaplectic.compactSheets, BMSZ.Counting.Metaplectic.mem_compactSheets, BMSZ.Counting.Metaplectic.compactLift, BMSZ.Counting.Metaplectic.compactLift_projection}
+  \lean{BMSZ.Counting.Metaplectic.compactLift_value, BMSZ.Counting.Metaplectic.compactLift_embedding, BMSZ.Counting.Metaplectic.compactLift_range, BMSZ.Counting.Metaplectic.compactLift_closed}
+  \leanok
+  The map $A\mapsto\operatorname{diag}(A,\overline A)$ embeds
+  $\mathrm U(n)$ as a compact subgroup of $S_n$.
+  Its entire inverse image in the covering group is isomorphic,
+  as a topological group, to
+  $\{(A,z)\in\mathrm U(n)\times\mathbb C^\times:z^2=\det A\}$
+  with coordinatewise multiplication.
+\end{lemma}
+\begin{proof}
+  \uses{lem:mp_symplectic_space, lem:mp_frame_root}
+  \leanok
+  The block matrix commutes with $J$ and preserves both summand forms.
+  It takes $E$ to $EA$. Consequently $b=\det A$ on these elements
+  and $c(g,\operatorname{diag}(A,\overline A))=1$ for all $g$.
+  Reading the positive block and the phase gives a continuous inverse
+  on the full preimage.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:mp_connected}
+  \lean{BMSZ.Counting.Metaplectic.realAction, BMSZ.Counting.Metaplectic.realAction_apply, BMSZ.Counting.Metaplectic.realAction_cont, BMSZ.Counting.Metaplectic.realAction_range}
+  \lean{BMSZ.Counting.Metaplectic.realAction_preconnected, BMSZ.Counting.Metaplectic.realAction_injective, BMSZ.Counting.Metaplectic.realAction_inverse_cont, BMSZ.Counting.Metaplectic.symp_connected}
+  \lean{BMSZ.Counting.Metaplectic.clopen_saturated, BMSZ.Counting.Metaplectic.connected_of_sign}
+  \lean{BMSZ.Counting.Metaplectic.halfTurn, BMSZ.Counting.Metaplectic.halfTurn_cont, BMSZ.Counting.Metaplectic.halfTurn_zero, BMSZ.Counting.Metaplectic.halfTurn_one}
+  \lean{BMSZ.Counting.Metaplectic.halfTurn_unitary, BMSZ.Counting.Metaplectic.rotation, BMSZ.Counting.Metaplectic.rotation_cont, BMSZ.Counting.Metaplectic.rotation_det}
+  \lean{BMSZ.Counting.Metaplectic.rotation_end, BMSZ.Counting.Metaplectic.signPath, BMSZ.Counting.Metaplectic.signPath_cont, BMSZ.Counting.Metaplectic.signPath_zero}
+  \lean{BMSZ.Counting.Metaplectic.signPath_one}
+  \lean{BMSZ.Counting.Metaplectic.connected, BMSZ.Counting.Metaplectic.zero_disconnected, BMSZ.Counting.Metaplectic.connected_iff, BMSZ.Counting.Metaplectic.original_double_cover}
+  \leanok
+  The double cover of $S_n$ above is connected if and only if $n>0$.
+  In rank zero it consists of exactly the two central signs.
+  This realizes the metaplectic group of Counting, Section 6.1.
+\end{proposition}
+\begin{proof}
+  \uses{lem:mp_compact, prop:mp_half_group}
+  \leanok
+  Connectedness of the real symplectic group follows from the
+  connectedness of its realification. Evaluation on the standard
+  basis recovers the complex entries continuously. In positive
+  rank rotate one coordinate of $\mathrm U(n)$ by $e^{2\pi\mathrm i t}$
+  and take $z=e^{\pi\mathrm i t}$. This joins the two signs over
+  the identity. Its translates join every pair in a fibre, so
+  any clopen set is the inverse image of a clopen set in $S_n$.
+  In rank zero the base is trivial and each sign is isolated.
+\end{proof}
+
+\subsection{The metaplectic block map}
+
+\begin{lemma}[The ordinary symplectic blocks]
+  \label{lem:mp_blocks}
+  \lean{BMSZ.Counting.Metaplectic.cut, BMSZ.Counting.Metaplectic.unitarySum, BMSZ.Counting.Metaplectic.cut_exchange, BMSZ.Counting.Metaplectic.cut_action}
+  \lean{BMSZ.Counting.Metaplectic.sum_real, BMSZ.Counting.Metaplectic.sympSum}
+  \lean{BMSZ.Counting.Metaplectic.sympSum_val, BMSZ.Counting.Metaplectic.sympSum_injective, BMSZ.Counting.Metaplectic.sympSum_range, BMSZ.Counting.Metaplectic.sympSum_closed}
+  \lean{BMSZ.Counting.Metaplectic.sympSum_cont}
+  \lean{BMSZ.Counting.Metaplectic.balanced_dim, BMSZ.Counting.Metaplectic.balanced_even, BMSZ.Counting.Metaplectic.cut_hermitian, BMSZ.Counting.Metaplectic.cut_alternating}
+  \lean{BMSZ.Counting.Metaplectic.symp_product, BMSZ.Counting.Metaplectic.sympSum_apply, BMSZ.Counting.Metaplectic.symp_block_equiv}
+  \uses{lem:mp_symplectic_space, lem:standard_action}
+  \leanok
+  For all $m,n\ge0$ split the positive and negative axes of the
+  rank $m+n$ space after their first $m$ entries. This is an
+  isomorphism with the product of the rank $m$ and rank $n$
+  symplectic spaces. The corresponding homomorphism
+  $S_m\times S_n\to S_{m+n}$ is continuous, injective and has
+  closed image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The identical permutations on both halves commute with the
+  conjugate exchange. The signed Hermitian form splits, so the
+  alternating form splits as well. The two blocks commute with
+  their real structures precisely when the sum commutes with
+  the ambient one. Thus the image is the inverse image of the
+  closed unitary block subgroup. Each diagonal block recovers
+  its input and the action is the ordinary product action.
+\end{proof}
+
+\begin{proposition}[The metaplectic row of (6.19) and (6.23)]
+  \label{prop:mp_product}
+  \lean{BMSZ.Counting.Metaplectic.joined, BMSZ.Counting.Metaplectic.joined_mul, BMSZ.Counting.Metaplectic.mpSum, BMSZ.Counting.Metaplectic.merge_projection}
+  \lean{BMSZ.Counting.Metaplectic.merge_value, BMSZ.Counting.Metaplectic.merge_first_sign, BMSZ.Counting.Metaplectic.merge_last_sign, BMSZ.Counting.Metaplectic.merge_signs}
+  \lean{BMSZ.Counting.Metaplectic.merge_kernel, BMSZ.Counting.Metaplectic.merge_fiber, BMSZ.Counting.Metaplectic.merge_range_iff, BMSZ.Counting.Metaplectic.merge_range_eq}
+  \lean{BMSZ.Counting.Metaplectic.merge_continuous, BMSZ.Counting.Metaplectic.merge_closed, BMSZ.Counting.Metaplectic.merge_finite, BMSZ.Counting.Metaplectic.merge_covering}
+  \lean{BMSZ.Counting.Metaplectic.productCoordinates, BMSZ.Counting.Metaplectic.product_preserves, BMSZ.Counting.Metaplectic.merge_action, BMSZ.Counting.Metaplectic.merge_original_range}
+  \lean{BMSZ.Counting.Metaplectic.symplectic_split, BMSZ.Counting.Metaplectic.metaplectic_ranks, BMSZ.Counting.Metaplectic.metaplectic_6_19}
+  \uses{lem:mp_blocks, prop:mp_connected, lem:mp_frame_sum, prop:standard_replacement}
+  \leanok
+  Multiplying sheet coordinates defines a homomorphism
+  $\operatorname{Mp}_{2m}(\mathbb R)\times\operatorname{Mp}_{2n}(\mathbb R)
+  \to\operatorname{Mp}_{2(m+n)}(\mathbb R)$.
+  It is a double cover of the full preimage of the ordinary
+  block subgroup with kernel $\{(1,1),(-1,-1)\}$. Here the
+  negative signs denote the nontrivial elements above the identity.
+  In the metaplectic row of (6.19), take $m=n_b$ and $n=n_g$.
+  This map acts on the given standard space through the product
+  isomorphism of (6.23).
+\end{proposition}
+\begin{proof}
+  \leanok
+  The base determinants and the multipliers factor under block sum.
+  Projecting a kernel element to the two ordinary factors therefore
+  leaves only two signs, whose product must be positive. Each of
+  the two central involutions maps to the common central involution
+  upstairs. Thus after lifting the two ordinary factors independently,
+  changing one sign supplies the other point of the fibre. The image
+  is closed and the continuous surjection onto it has finite kernel,
+  so the open mapping and covering arguments apply. The two inertia
+  indices of the given space coincide. The dual orbit dimension
+  formula gives the two required ranks and the split first summand.
+  Transport the block action along the form-preserving isomorphism
+  to the given space. This applies also when either rank vanishes.
 \end{proof}
 
 \section{Substitution in the diagonal count}

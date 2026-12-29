@@ -1,0 +1,179 @@
+# Guided Lean translations with formal-geyserkey
+
+This XMU adapter implements [#91](https://github.com/jiajunma/unipotentrepn/issues/91).
+It accepts fixed Lean propositions with complete mathematical proofs supplied by GPT.
+The supplied proofs, their source scopes and the resulting Lean terms need review by
+GPT. Kimi Code and Codex with Kimi only translate the given arguments. They can
+return `NEEDS_GPT` if a mathematical step is missing.
+
+## Scope of the checks
+
+1. The operator checks the corrected paper, ledger, live issue, overlaps with
+   other work and prerequisites, claims the issue and saves the issue snapshot.
+   The issue number is that of the parent in the paper index. Track linked
+   proof issues in GitHub. No CLI action edits GitHub.
+2. A CPU job verifies the snapshot against the pinned project tables using
+   [the dependency preview](README.md). It requires an unchecked item on a
+   dependency-clear issue. A second, disposable FormalGeyser 7412b42 TaskHub
+   publishes one general translation contract per goal. The operator starts
+   a run, registers a separate worker per contract and takes a fenced claim.
+   Each worker checkpoints the outcome before the run stops. Receipts include
+   contract, run, worker and attempt IDs. The stock Lean service has the
+   [site limitations](README.md) described for the preview. The adapter makes
+   no readiness or peer-acceptance claim. In particular, `accepted_proofs`
+   records zero even when the independent verifier passes.
+3. The scheduler shuffles two `codex`, one `kimi` and one `codex-kimi`
+   per block. It preserves an unfinished block across runs under a file lock.
+   The paper and calibration populations are separate. It reserves an entire
+   batch before the first translation. It keys ownership by the issue and ID
+   and by a digest of the binders and proposition with spaces removed. This
+   catches a renamed identical text across runs. A reviewer must still check
+   mathematical equivalence, changed notation and section variables. Use a
+   stable name and explicit binders. No second route is sampled for comparison.
+4. Inspect the entire generated Lean source before submitting it. The syntax
+   and secret filters are additional checks. Lean elaboration can run code.
+   Review the fixed imports, section setup, declarations and proof bodies.
+   Each theorem is checked against a separate proposition definition.
+5. An offline CPU job stages the Git import closure, pinned toolchain and
+   dependencies in node-local scratch. One Lake writer builds the imports.
+   Single-threaded Lean processes check independent files with read-only imports.
+   The shared lean4hpc backend builds and inspects compiled candidates, verifies
+   target equivalence, declaration kinds, modules and the axiom allowlist, and
+   performs fresh kernel replay. At most one shared dependency delta is retained.
+   It excludes candidate proofs and replay markers.
+6. A passing trial still needs semantic review and integration. Use the project
+   workflow for the final file, including a separate fresh lean4hpc replay at
+   the production declaration name, source comparison, ledger, blueprint,
+   paper index and issue update.
+
+## Site setup and use
+
+Use the [pinned preview installation](README.md) with the frozen environment at
+`~/.local/share/formal-geyserkey/env`. It uses a clean editable FormalGeyser
+checkout and Python 3.13. The submission CLI uses the available Python 3.
+The commands assume the installed `codex-slurm`, `lean4hpc`, the native Codex
+executable, Kimi Code and the local private Kimi key file. Keep secrets out
+of arguments, input files and logs. The site must have authorized the model
+routes. Run `codex-slurm doctor` and check the user's queue before submitting.
+Install Lean packages and prepare the site archives on the login host.
+
+Only lightweight operations run on the login host. Jobs use the CPU partition
+and the project account. The site runner gives each GPT call a separate CPU
+allocation, an empty project, a verified receipt and zero child agents. It uses
+the approved official proxy and the Codex-specific Clash route. When available,
+the runner selects the site's short CPU queue. Both Kimi routes use only the
+official proxy to `api.moonshot.cn` with TLS. One uses a dedicated Kimi Code
+agent and the other uses the native Codex binary with the Moonshot Responses
+provider. They run with disposable homes, no tools or subagents, a single turn
+and a runtime environment key. Never source the login proxy in a compute job.
+Only the reviewed translation prompt goes to each service. Issue snapshots,
+project files outside the approved context and credentials stay out of prompts.
+
+Use a private work directory and the current issue snapshot from the
+[export procedure](README.md#use-another-snapshot). Create a JSON packet
+with these fields.
+
+| Field | Meaning |
+|---|---|
+| `mode`, `issue`, `revision` | `paper`, positive indexed issue number, full reviewed Git commit at project HEAD |
+| `imports`, optional `setup` | List of Lean module names and fixed section setup |
+| `tasks` | Array of independent items using only already available imports |
+| `id`, `family`, `item` | Stable short name, analysis group and unchecked paper identifier |
+| `binders`, `statement` | Optional explicit Lean parameters and required Lean proposition |
+| `proof_by_gpt`, optional `context` | Complete GPT proof and reviewed supporting definitions or signatures |
+
+[calibration.json](calibration.json) illustrates the simpler calibration format.
+It omits `issue`, `revision` and `item`. Calibration contacts real services when
+submitted. Use each goal once. Offline regression tests use synthetic packets
+and never call the services.
+
+```bash
+umask 077
+fg=tools/formal_geyser/fgkey.py
+"$fg" run "$work/packet.json" -P . --issues "$work/issues.json" \
+  --client-cpus 4 --site-concurrency 10 --concurrency 8 --cpus 12 --minutes 40
+"$fg" list
+"$fg" status "$id"
+"$fg" review "$id"
+# Inspect every file under the returned candidates directory before signing off.
+"$fg" verify "$id" --reviewed "$digest"
+"$fg" status "$id"
+"$fg" result "$id"
+# Save the chosen proofs and their provenance in a separate working tree first.
+"$fg" clean "$id"
+"$fg" stats --mode paper --csv "$work/attempts.csv"
+```
+
+Choose limits to match the queue and available CPUs. The two model limits
+bound outstanding site calls and local I/O clients independently per batch.
+`--cpus` bounds the later verification pool. `--timeout` bounds the model
+request or single-file check. `--minutes` applies to each submitted stage,
+including time waiting for the nested site jobs in generation. Check Slurm
+accounting and the job log before treating a delayed job as terminal. Never
+resubmit a pending or unconfirmed job. Each submission snapshots and hashes
+its own worker files. The CLI checks the Slurm exit, CPU allocation, job name,
+node, original request and logged receipt before recording results.
+
+To withhold a candidate use `verify --exclude TASK` with the reviewed digest
+and at least one approved candidate. If a run produced no candidate sources,
+use `result` directly. Preserve any material needed for repairs before cleaning.
+Only a terminal unsuccessful task can be repaired. Submit a packet containing
+just those tasks, keeping their binders, propositions, IDs, issue and budget
+group. Add `--retry RUN` to repeat on the same route or `--handoff RUN` to
+transfer failed Kimi work to Codex. Use the latest run for that task. A
+handoff never changes the initial allocation. The scheduler stores whether
+the complete prompt changed. For interrupted jobs, inspect all nested job
+receipts before recovering. Ownership stays reserved on ambiguous failures.
+
+A Lean definition can omit section instances retained by a theorem. For that
+specific mismatch, `reconcile RUN TASK -P FROZEN_PROJECT --request REQUEST`
+requires an independent fresh job on the exact same candidate with the
+section binders made explicit on the reference definition only. Run it
+before cleanup. The original rejection is immutable. The linked evidence and
+corrected outcome are shown separately. Other mismatches require review.
+
+## Performance records
+
+Each run has private scratch under `~/.local/state/formal-geyserkey/v1`.
+`result` and `clean` store compact JSON under
+`~/.local/share/formal-geyserkey/metrics/v1`. Cleanup checks the receipts and
+the archived record before deleting this run's inputs, copied drivers,
+candidate files, attempt files and diagnostics. It preserves receipts, the
+assignment ledger, linked reference checks and other runs. The independent
+site runner owns its own audit records. No secret, prompt text, provider
+transcript or proof term belongs in a metrics export.
+
+`stats` reads the durable records, distinguishes unrecorded runs, first
+attempts, actual clients, task families, original owners and handoffs, and
+rejects inconsistent repair chains. The optional CSV path must be new.
+Use `--mode calibration` to examine commissioning separately.
+
+- Count distinct first assignments. Calculate first-pass rates only over
+  those assignments. Group follow-up effort by initial owner when measuring
+  recovery. Outcomes after extra hints do not estimate an independent
+  head-to-head success probability.
+- `generation_s` measures the observed client interval, including startup.
+  The site timestamps have whole-second precision. `wall_s` spans dispatch
+  to response and can include waiting for a nested job. `check_s` and
+  `replay_s` measure the candidate check and module replay. `worker_s` is
+  their sum with `wall_s`, excluding shared setup, human review, final
+  integration and overlapping work on other goals. Use batch timing for
+  build and staging costs. Overlap peaks report observation coverage.
+- Input tokens include cache reads and writes. Use each counter once. A
+  missing counter stays unknown. Report costs by currency and the number
+  of measured records. `--prices` accepts optional CNY rates by model with
+  `input`, `cached`, `write` and `output` fields per million tokens.
+- Reference prices as checked on 2026-12-29 are in
+  [measure.py](geyserkey/measure.py). [Kimi K3.2 Flash](https://www.kimi.com/resources/kimi-k3-2-flash-pricing)
+  uses CNY 2, 0.04, 2 and 8 respectively at the default cache duration.
+  [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
+  uses USD 8, 0.40, 10 and 40 for the observed short inputs.
+  `uncached_reference` treats all input at regular rates.
+  `read_adjusted_reference` discounts known reads and ignores write premiums.
+  `list_estimate` requires the counters needed for all price differences.
+  Subscription charges and credit consumption can differ from API list prices.
+
+Run the offline suite on a CPU node from the project root with the pinned
+environment and `python -I -B -m unittest discover -s tools/formal_geyser`.
+The tests use temporary state, mock model events and scheduler receipts,
+and the published historical preview.

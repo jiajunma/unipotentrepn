@@ -152,20 +152,25 @@ Issue 16 records the applications to Sections 8 and 10.
 
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
-  \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.Model.transport}
+  \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}
+  \lean{BMSZ.AC.polarized_coordinates, BMSZ.AC.slice_transport, BMSZ.AC.commutative_8_8}
   \lean{BMSZ.AC.Model.lemma_8_5, BMSZ.AC.Model.graded_bounded, BMSZ.AC.Model.bounded_of_realizes}
   \lean{BMSZ.AC.Model.polar, BMSZ.AC.regular_inclusion, BMSZ.AC.rank_power, BMSZ.AC.Model.lemma_8_8}
   \leanok
   \uses{thm:ac_image,thm:ac_reduction,thm:ac_weighted,def:ac_support}
   Given the full moment preimage inclusion, one exponent $\ell$
   transports every input bound $m$ to the bound $\ell m$. For
-  regular descent the inclusion needs only target skew
-  specializations. For a finite-length realization, the two PBW
-  comparisons imply boundedness of the algebraic lift.
+  regular descent and an occurring target, the commutative
+  lift preserves boundedness on the actual slice ideals. This is
+  Lemma 8.8. For the separate finite-length assertion of Lemma 8.5
+  use the PBW comparisons on the two spaces.
 \end{theorem}
 \begin{proof}
   \leanok
-  Pull the slice ideals into $A$. The Nullstellensatz and finite
+  Choose a basis of the polarization and compose its coordinate
+  map with the adjoint. The two pullbacks give the algebra structures
+  on $A$. The closure theorem identifies the two slice ideals with
+  the rank ideals. The Nullstellensatz and finite
   generation of the target ideal there give $I^\ell A\subseteq I'A$.
   Pass to the tensor product, the coinvariants and the image of
   the graded map. Use AC08--AC12. The smooth quotient remains in Issue 26.
@@ -176,28 +181,71 @@ Issue 16 records the applications to Sections 8 and 10.
   \lean{BMSZ.AC.HomogeneousEvaluation, BMSZ.AC.fibreIdeal}
   \lean{BMSZ.AC.MiddleExact, BMSZ.AC.TangentCriterion, BMSZ.AC.reduced_exact}
   \leanok
-  In Issue 53 ask for invariant evaluation on any reduced affine
-  homogeneous space of the given complex cover. In Issue 54 assume
-  smooth affine charts and smooth reduced fibre. Ask whether the
-  fibre ideal is radical exactly when every derivation tangent to
-  the scheme fibre annihilates its radical. The forward implication
-  is proved. Neither general statement is used as an input to the
-  existing polynomial calculation. See AC13--AC16.
+  Theorem~\ref{thm:ac_evaluation} proves invariant evaluation on every
+  reduced affine homogeneous space of the given complex cover. For 8.18 write
+  $I=A f^*(\ker p)$ on affine charts. Middle exactness says that
+  each derivation at a closed point above $p$ which vanishes on
+  $f^*(B)$ kills $\sqrt I$, and conversely. If $I$ is radical
+  this follows from the Leibniz rule. See AC13--AC16.
 \end{definition}
+
+\begin{lemma}[Tangent detection of a nilpotent thickening]
+  \label{lem:ac_point}
+  \lean{BMSZ.AC.point_quotient, BMSZ.AC.thickening_direction}
+  \leanok
+  Let $D$ be an affine complex algebra and $J$ a nonzero nil ideal.
+  If $D/J$ is formally smooth, some point derivation of $D$
+  takes the value $1$ on an element of $J$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A simple quotient of the finite module $J$ is the residue field
+  at a closed point $x$, hence $\mathbb C$. Its map $\ell$ kills
+  $J^2$. The ideal is nilpotent by Noetherianity. Split the projection
+  $g$ by a section $s$ using formal smoothness. Expanding a product
+  proves that $a\mapsto\ell(a-sg(a))$ is a derivation at $x$.
+  Its restriction to $J$ is $\ell$.
+\end{proof}
+
+\begin{theorem}[JAMS Lemma 8.18 on affine charts]
+  \label{thm:ac_tangent}
+  \lean{BMSZ.AC.exact_reduced, BMSZ.AC.tangent_criterion}
+  \lean{BMSZ.AC.awayMap, BMSZ.AC.fibreIdeal_away, BMSZ.AC.tangent_on_cover}
+  \leanok
+  \uses{def:ac_geometry,lem:ac_point}
+  For smooth varieties with smooth reduced fibre, the scheme fibre
+  is reduced if and only if (8.4) is exact in the middle at every
+  point of the fibre. The criterion holds on principal covers.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Work on affine opens over an affine neighbourhood of $p$.
+  Apply the lemma to $D=A/I$ and $J=\sqrt I/I$. Pulling back the
+  derivation would contradict exactness, hence $J=0$. This also
+  allows the empty fibre. Extension to a principal open commutes with
+  the fibre ideal and its radical. Equality can be checked after
+  extension on a finite principal cover. The separate proof of
+  8.10 uses polynomial vector fields. See AC13--AC14 and Issue 54.
+\end{proof}
 
 \begin{theorem}[Open restriction in JAMS 8.13 and 8.15]
   \label{thm:ac_restrict}
   \lean{BMSZ.AC.Descends, BMSZ.AC.open_quotient, BMSZ.AC.lemma_8_15}
   \lean{BMSZ.AC.Descends.vanish, BMSZ.AC.lemma_8_13}
+  \lean{BMSZ.AC.DescendsOnOpen, BMSZ.AC.away_iff, BMSZ.AC.descends_iff}
+  \lean{BMSZ.AC.descends_8_15, BMSZ.AC.restrict_8_13}
   \leanok
-  \uses{prop:actual_reduced,lem:actual_fibre,prop:polar_formula}
-  Off the target boundary the ideal kills every localized quotient
+  \uses{prop:actual_reduced,lem:actual_fibre,thm:ac_transport,thm:ac_boundary}
+  Under regular descent, off the target boundary the ideal of the
+  orbit closure on the slice kills every localized quotient
   of the tensor product on reduced input. For a bounded module with
   this property and the equivariant fibre formula, only layer zero
   contributes to the cycle.
 \end{theorem}
 \begin{proof}
   \leanok
+  On the Cartan slice, a point is off the boundary exactly when
+  the rank inequalities imply all the rank equalities at that point.
   Apply local radicality near the top stratum and the power bound
   outside the closed locus. Each section of the first ideal multiple
   is killed by a function nonzero at the point, so every higher layer
@@ -251,7 +299,7 @@ Issue 16 records the applications to Sections 8 and 10.
   the image layers. Each class is nonnegative. The comparison for
   a bounded symbol module on the matching sheet needs no PBW
   assumption. For the annihilator version assume Issue 49 for each
-  side, Issue 50 for the model and Issue 52 for the target. Applying
+  side and Issue 50 for the model. Applying
   a geometric map uses only its reduced formula.
 \end{theorem}
 \begin{proof}

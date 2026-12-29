@@ -1,0 +1,309 @@
+\chapter{Scalar smooth theta lifts and the vacuum}
+\label{chap:theta_scalar}
+
+Let $A$ act on the source side of a normalized Schrödinger pair
+and $S$ on the target side. Write $W$ for the Schwartz model, $e$
+for the vacuum and $\alpha,\beta$ for its two compact characters.
+The following argument gives simplicity of the positive scalar lifts
+in JAMS Lemma 7.9(e). It only needs the two compact types of $e$.
+
+\section{Two tests for closed subspaces}
+
+\begin{lemma}[The compact character and the cyclic vector]
+  \label{lem:theta_scalar_project}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.Unique, BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.project, BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.Cyclic}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.irreducible}
+  \leanok
+  Let $G$ act by continuous linear operators on a complex Fréchet
+  space $E$, with continuous orbit maps on a second countable
+  compact group $K$ mapping to $G$. Let $v$ transform by a continuous
+  character $\chi$ of $K$. Suppose $v$ and all differences
+  $kx-\chi(k)x$ span a dense subspace of $E$. Then the compact
+  $\chi$-average has image in $\mathbb C v$. If $v$ is cyclic for
+  $G$ and $E$ has a continuous invariant positive definite Hermitian
+  form, every proper closed invariant subspace is zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Integrate $k\mapsto\chi(k)k^{-1}x$ against Haar measure.
+  The inverse image of the closed line under this continuous
+  operator contains $v$ and all the differences. For a proper closed
+  invariant subspace $U$, cyclicity gives $v\notin U$. The average
+  preserves $U$, so it vanishes on $U$. Pairing the average with
+  $v$ gives the Haar mass times the pairing with $v$. Thus $U$ is
+  orthogonal to every translate of $v$, and positivity gives $U=0$.
+\end{proof}
+
+\begin{lemma}[Passage to a scalar quotient]
+  \label{lem:theta_scalar_tests}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.Spans, BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.Spans.cyclic, BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.Spans.unique}
+  \leanok
+  For a compact action $r$, a character $\chi$ and a second
+  action $T$, consider the smallest closed $T$-invariant subspace
+  containing $e$ and all $r(k)w-\chi(k)w$. Suppose this space
+  is $W$ both for $(K_A,\alpha,S)$ and for $(K_S,\beta,A)$.
+  Let $q:W\to E$ be a continuous linear surjection respecting $S$
+  on which each element of $A$ acts by a scalar.
+  If $q(e)\ne0$ it is cyclic for $S$. In every case $q(e)$
+  and the $K_S$-differences for $\beta$ span a dense subspace.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $q(e)\ne0$, the scalar of each element of $K_A$ is forced
+  to be $\alpha(k)$ by applying it to $q(e)$. Pull back a closed
+  $S$-invariant subspace containing $q(e)$ and use the first
+  hypothesis. For the second claim the inverse image of any
+  subspace is $A$-invariant, so the second hypothesis applies.
+\end{proof}
+
+\section{Reduction to invariant quadratics}
+
+\begin{lemma}[Raising the degree]
+  \label{lem:theta_scalar_degree}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.symbols, BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.powers_degree, BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.Step}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.lower, BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.all_degrees}
+  \leanok
+  Let $\phi$ map polynomials linearly to $W$, and let $U$ contain
+  $\phi(1)$. Write $Q$ for the span of homogeneous quadratics $q_j$.
+  Suppose that for homogeneous $p$ of degree $d$ with $\phi(p)\in U$
+  there exists $t$ of degree at most $d$ with $\phi(q_j p+t)\in U$,
+  for each $j$. Assume that to put the image of a degree $m$ in $U$
+  it suffices to put $\phi(Q^n)$ in $U$ for all $2n=m$.
+  Then the whole polynomial image lies in $U$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Induct strongly on total degree. Products in $Q^n$ have degree
+  $2n$ when nonzero. For $m=2(n+1)$ apply the hypothesis to
+  $q_j p$ with $p\in Q^n$ and subtract the lower term by induction.
+  Take linear spans. Degree zero uses the unit, odd degrees have
+  no product to check, and homogeneous decomposition finishes the proof.
+\end{proof}
+
+\begin{lemma}[Restriction to the polarization]
+  \label{lem:theta_scalar_restrict}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.homogeneous_mul, BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.homogeneous_pow, BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.evaluate}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.restrict, BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.evaluate_mem, BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.restrict_invariants}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.polarized_retraction, BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.source_symbols, BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.target_symbols}
+  \leanok
+  \uses{lem:hw_rectangular,lem:hw_symbols}
+  On the polarized classical matrix space, an invariant homogeneous
+  polynomial for either compact matrix group is zero in odd degree.
+  In degree $2n$ it belongs to the $n$th power of the span of the
+  quadratic symbols for the opposite action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The complex structure $L$ on the full matrix space commutes with
+  both compact actions. Projection by $(1+iL)/2$ onto the $-i$
+  eigenspace extends a polynomial equivariantly without changing
+  its degree. Apply the homogeneous invariant theorem on the full
+  space, then restrict its products to the polarization. The pure
+  trace formulas identify each restricted quadratic with a moment
+  coordinate. In the second formula cyclicity of the trace moves
+  the product to the other defining space. The signed adjoint is
+  retained in both formulas. Polynomial evaluation is injective
+  over $\mathbb C$, so these are polynomial identities.
+\end{proof}
+
+\begin{lemma}[The character test on a homogeneous space]
+  \label{lem:theta_scalar_grade}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.reduce_grade, BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.grades, BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.Pulls}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.Pulls.grade, BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.Pulls.fixed, BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.Pulls.exhaust}
+  \leanok
+  \uses{lem:theta_scalar_degree,lem:theta_scalar_restrict}
+  Suppose a compact group acts on the embedded polynomials by
+  its vacuum character times linear substitutions covering the
+  compact matrix action. For a closed subspace containing the
+  vacuum and the character differences, it suffices to verify the
+  raising property of Lemma~\ref{lem:theta_scalar_degree} for the
+  opposite symbols.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each homogeneous space is finite-dimensional and stable.
+  Its character average represents the same class modulo the
+  differences, up to the nonzero Haar mass. Cancel the character
+  in the fixed vector equation and use injectivity of the embedding.
+  The resulting invariant polynomials have the required form by
+  Lemma~\ref{lem:theta_scalar_restrict}. Apply degree induction and
+  density of the polynomial image.
+\end{proof}
+
+\begin{theorem}[Positive scalar quotients of a normalized pair]
+  \label{thm:theta_scalar_lift}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.quantized_mem, BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.target_step, BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.source_step}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.targetCharacter, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.target_character_action, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.continuous_sourceCharacter}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.continuous_targetCharacter, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceVariables, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.targetVariables}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceVariables_cover, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.targetVariables_cover, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.polarized_spans}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.vacuum_spans, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.vacuum_cyclic, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.vacuum_unique}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.vacuum_irreducible}
+  \leanok
+  \uses{lem:theta_scalar_project,lem:theta_scalar_tests,lem:theta_scalar_grade,lem:hw_compact}
+  Both closed subspaces in Lemma~\ref{lem:theta_scalar_tests} are
+  the entire Schwartz space for every normalized classical pair.
+  Thus every scalar quotient as there, on a complex Fréchet space
+  with a continuous invariant positive definite Hermitian form
+  and with $q(e)\ne0$, is topologically irreducible. There is no
+  stable range restriction.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take a basis of the polarization and use the corresponding Fock
+  embedding. The actual compact actions on this image have the
+  required substitution formulas. After passage to the inverse
+  matrix they cover both compact matrix groups, including the
+  disconnected components. For the opposite real group, compose
+  with a continuous functional annihilating the given closed
+  invariant subspace and differentiate along each real axis.
+  Separation in the quotient places the quantized operators in
+  the subspace on its polynomial vectors. Their top term is
+  multiplication by the required quadratic, with the source sign
+  absorbed into the operator. The remaining terms have degree
+  at most the input degree. Apply the homogeneous test twice and
+  pass to the quotient. The compact average and cyclicity give
+  irreducibility in the original topology.
+\end{proof}
+
+\section{The inverse vacuum type}
+
+The preceding generation theorem also applies to a nonscalar simple
+Casselman--Wallach source $X$. In the tensor convention of JAMS
+(3.16) use the subspaces
+\[
+ X_{\alpha^{-1}}=\{x\mid \pi(k^{-1})x=\alpha(k)x\},\qquad
+ Y_\beta=\{y\mid \sigma(l)y=\beta(l)y\},
+\]
+where $k$ runs over the source compact group and $l$ over the target
+compact group. All statements below concern actual smooth modules
+with their given topologies.
+
+\begin{lemma}[Detection at degree zero]
+  \label{lem:theta_vacuum_column}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.Spans.column, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.vacuum_column, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.HasVacuumType}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.vacuum_test, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.HasVacuumType.detects}
+  \leanok
+  \uses{thm:theta_scalar_lift,lem:hw_compact}
+  The vacuum $e$ is a compact column with lower space zero.
+  For every nonzero continuous joint map $b:X\times W\to Y$
+  and every $0\ne x\in X_{\alpha^{-1}}$, one has $b(x,e)\ne0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each compact character $\chi$ average with coefficient
+  $\chi(k^{-1})/\operatorname{vol}(K)$. The operator fixes $e$,
+  kills the character differences and commutes with the opposite
+  action. Apply the generation theorem to the inverse image of
+  the closed span of the opposite orbit of $e$. The source
+  coefficient has finite translation span. If $b(x,e)=0$, the
+  closed kernel of $b(x,-)$ contains $e$ and all source character
+  differences by the tensor relation. It is target stable and
+  hence equal to $W$. The left kernel of $b$ is a proper closed
+  subrepresentation of $X$, giving $x=0$.
+\end{proof}
+
+\begin{theorem}[Correspondence of the two compact types]
+  \label{thm:theta_vacuum_equiv}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.VacuumCriterion.average, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.vacuumSource, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.vacuumTarget}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.vacuum_image, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.vacuum_preimage, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.vacuum_finite}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.vacuum_surjective, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.vacuum_equiv, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.vacuum_iff}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.JointMap.vacuum_equiv, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_joint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_vacuum_equiv}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_vacuum_equiv}
+  \leanok
+  \uses{lem:theta_vacuum_column,thm:theta_closure}
+  Suppose $Y$ is smooth of moderate growth and the values of the
+  nonzero joint map span a dense subspace. Evaluation $x\mapsto b(x,e)$
+  is a topological linear isomorphism $X_{\alpha^{-1}}\simeq Y_\beta$.
+  In particular, for the nonzero full lift or any nonzero integral
+  quotient the map is $x\mapsto[x\otimes e]$, including the case
+  where both character spaces vanish.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Projection on $X_{\alpha^{-1}}$ leaves each value $b(x,e)$
+  unchanged, as can be tested by continuous functionals. Admissibility
+  makes their image $R$ finite dimensional. Let $p$ project $Y$ onto
+  $Y_\beta$. The set of $w$ with $p b(x,w)\in R$ for every $x$ is
+  closed, source stable, contains $e$ and contains the target
+  character differences. Thus it contains $W$ by the opposite
+  generation theorem. Density and closedness of $R$ imply $pY=R$.
+  Detection gives injectivity on $X_{\alpha^{-1}}$. Apply this
+  argument to the open quotient of the completed tensor, using
+  density of the algebraic tensor for the spanning hypothesis.
+\end{proof}
+
+\begin{theorem}[Joint maps and the simple head at degree zero]
+  \label{thm:theta_vacuum_head}
+  \lean{BMSZ.Theory.GoodCoinvariant.Pair.Joint.kills_bot, BMSZ.Theory.GoodCoinvariant.Pair.Joint.bottom_multiplicity, BMSZ.Theory.GoodCoinvariant.Pair.Joint.bottom_agreement}
+  \lean{BMSZ.Theory.GoodCoinvariant.Pair.Joint.bottom_target, BMSZ.Theory.GoodCoinvariant.Relation.isomorphic_finite, BMSZ.Theory.GoodCoinvariant.Pair.Joint.source_equalizer}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.HasVacuumType.multiplicity, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.HasVacuumType.targets, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.HasVacuumType.sources}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.HasVacuumType.finite_source, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.HasVacuumType.open_compare, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.HasVacuumType.open_proportional}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.HasVacuumType.joint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.HasVacuumType.head, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.HasVacuumType.positive}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.smoothJoint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.vacuum_related, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.HasVacuumType.howe_multiplicity}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.HasVacuumType.related_targets, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.HasVacuumType.related_sources, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.HasVacuumType.howe_target}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.HasVacuumType.howe_source, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.HasVacuumType.howe_finite_target, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.HasVacuumType.howe_finite_source}
+  \leanok
+  \uses{lem:theta_vacuum_column,thm:theta_vacuum_equiv,lem:hw_multiplicity,thm:hw_graph,lem:hw_head,thm:theta_closure}
+  Suppose $X_{\alpha^{-1}}\ne0$. Continuous joint maps to a
+  simple smooth target of moderate growth have multiplicity at
+  most one. Two occurrences with the same source give a closed
+  relation on the targets. Two with the same simple target give
+  a closed relation on the simple sources. Either relation gives
+  an isomorphism if one of its objects is finite dimensional, or
+  under strictness of the corresponding projections. Open simple
+  quotients of the same tensor have equal kernels and are
+  isomorphic without a strictness hypothesis. The nonzero full
+  lift has a unique maximal proper closed invariant subspace.
+  Every nonzero joint quotient with a continuous invariant positive
+  definite Hermitian form is irreducible.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the first-column comparison at $e$. The two compressed
+  images for a common simple target coincide, and the singular
+  linear combination argument gives proportionality. Averaging
+  the source variables extends agreement at $e$ to all of $W$,
+  giving the source equalizer. For the target relation take the
+  closure of the joint image of the two maps. On simple objects
+  both projections are injective with dense image. If one object
+  is finite dimensional so is the relation, hence both projections
+  are onto. In the open case the joint tensor maps put every
+  simultaneous pair of values in the relation by continuity.
+  Openness gives the isomorphism on quotients. Apply the chain
+  argument using full smooth closure and then the positive
+  quotient criterion.
+\end{proof}
+
+\begin{proposition}[A single test vector in the integral lift]
+  \label{prop:theta_vacuum_integral}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.JointMap.vacuum_nonzero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_vacuum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_joint}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_vacuum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_coefficient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.positive_integral_iff}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.positive_integral, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.vacuum_matching, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.vacuum_simple}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.vacuum_prescribed}
+  \leanok
+  \uses{lem:theta_vacuum_column,thm:theta_vacuum_head,prop:native_integral_radicals,thm:native_prescribed}
+  Fix $0\ne x\in X_{\alpha^{-1}}$. The full or integral quotient
+  is nonzero exactly when its class $[x\otimes e]$ is nonzero.
+  For a given integral of JAMS (6.8) this is equivalent to a
+  nonzero pairing against some opposite pure tensor. For the
+  hypotheses of Theorem~\ref{thm:native_prescribed} there is an
+  invariant inner product $F$ on the source for which the latter
+  condition is equivalent to
+  \[
+    \operatorname{Re}\int_A F(x,\pi(g)x)
+       \,\omega(1,g)(e,\overline e)\,dg>0 .
+  \]
+  Here $\omega(1,g)(e,\overline e)$ denotes the oscillator
+  coefficient in (6.7). The integral quotient is irreducible
+  whenever it is nonzero.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply detection to the quotient map. A continuous linear
+  functional vanishing on pure tensors is zero. In the positive
+  case $x$ is compact finite, so the common matching domain for
+  the prescribed dual and the conjugate realization contains a
+  lift of $x$. The matching identity computes the squared norm
+  of the tensor class by the displayed integral. Apply the
+  positive quotient theorem.
+\end{proof}
