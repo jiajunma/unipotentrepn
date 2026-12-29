@@ -64,4 +64,18 @@ theorem strictLower_star_upper {n : ℕ} (A : Mat n) :
   rw [if_neg (lt_asymm hij)]
   simp
 
+theorem strictLower_zero_iff {n : ℕ} (A : Mat n) :
+    strictLower A = 0 ↔ A.IsUpperTriangular := by
+  constructor
+  · intro h i j hji
+    change j < i at hji
+    have h' : strictLower A i j = 0 := congrArg (fun M : Mat n ↦ M i j) h
+    simpa only [strictLower, Matrix.of_apply, if_pos hji] using h'
+  · intro h
+    apply Matrix.ext
+    intro i j
+    by_cases hji : j < i
+    · simpa only [strictLower, Matrix.of_apply, if_pos hji, Matrix.zero_apply] using h hji
+    · simp only [strictLower, Matrix.of_apply, if_neg hji, Matrix.zero_apply]
+
 end BMSZ.Theory.Paper.JAMS.Family
