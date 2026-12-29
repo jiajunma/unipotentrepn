@@ -1,0 +1,149 @@
+\chapter{Good filtrations and the two-sided annihilator}
+\label{chap:ac_symbols}
+
+Keep the full complex matrix Lie algebra of skew operators
+$\mathfrak g=\mathfrak k\oplus\mathfrak p$ and the covering
+compact group of Definition~\ref{def:ac_module}. In this chapter
+$P$ denotes the ambient polynomial algebra and
+$R=P/I(\mathfrak p)$. We consider arbitrary compatible good
+filtrations without a simplicity hypothesis.
+
+\begin{lemma}[The symbol action factors through the slice]
+  \label{lem:ac_symbol_slice}
+  \lean{BMSZ.AC.Symbols.expand_symbol, BMSZ.AC.Symbols.substitute, BMSZ.AC.Symbols.direction_sum}
+  \lean{BMSZ.AC.Symbols.on_slice}
+  \leanok
+  \uses{thm:ac_filtration,thm:ac_slice_ring}
+  Let $F$ be a filtration with the prescribed trace directions.
+  Every polynomial vanishing on $\mathfrak p$ annihilates
+  $\operatorname{gr}_F M$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take a basis $b_i$ of $\mathfrak p$ and extend the dual
+  basis to matrix coordinates $\ell_i$. The trace direction of
+  $u$ is the sum of the directions of $\ell_i$ with coefficients
+  $u(b_i)$. Thus replacing each $X_u$ by
+  $\sum_i u(b_i) X_{\ell_i}$ preserves its action on symbols.
+  The same holds for every polynomial by addition and
+  multiplication. Evaluation of the substituted polynomial at
+  any assignment $z$ is evaluation of the original polynomial
+  at $\sum_i z(\ell_i)b_i\in\mathfrak p$. Polynomial functions
+  over $\mathbb C$ determine polynomials, giving the result.
+\end{proof}
+
+\begin{theorem}[Closed points and the power condition]
+  \label{thm:ac_support_power}
+  \lean{BMSZ.AC.Symbols.support, BMSZ.AC.Symbols.mem_support, BMSZ.AC.Symbols.mem_slice_support}
+  \lean{BMSZ.AC.Symbols.support_of_power, BMSZ.AC.Symbols.radical, BMSZ.AC.Symbols.power_of_support}
+  \lean{BMSZ.AC.Symbols.support_iff}
+  \leanok
+  \uses{thm:ac_slice_ring,thm:ac_affine,def:ac_support}
+  For a module $N$ on the slice, the closed zero set of its
+  annihilator lies in the given orbit closure if and only if
+  some power of the slice ideal kills $N$. For finite $N$ this
+  zero set is the closed point support.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Descend to $R$. Every maximal ideal of this finite type
+  algebra is the kernel of a complex character, hence evaluation
+  on the slice. The radical of the annihilator is the
+  intersection of the maximal ideals above it. By the containment
+  of zero sets, this radical contains the image of the slice
+  ideal. That image is finitely generated, so a single power is
+  contained in the annihilator. Pull the bound back to $P$.
+  In the other direction evaluate powers at a point of the
+  support and use polynomial separation from the closed orbit
+  closure. The proof also applies to the zero module.
+\end{proof}
+
+\begin{lemma}[Filtered evaluation with a shift]
+  \label{lem:ac_shift}
+  \lean{BMSZ.AC.Symbols.Shift, BMSZ.AC.Symbols.Shift.initial, BMSZ.AC.Symbols.Shift.sections}
+  \lean{BMSZ.AC.Symbols.Shift.graded, BMSZ.AC.Symbols.Shift.mk, BMSZ.AC.Symbols.Shift.term}
+  \lean{BMSZ.AC.Symbols.Shift.kills}
+  \lean{BMSZ.AC.Symbols.Shift.generator, BMSZ.AC.Symbols.Shift.polynomial}
+  \leanok
+  \uses{thm:ac_filtration}
+  Suppose $f(S_n)\subset F_{k+n}$ and $f$ is complex linear.
+  It induces a degree $k$ map on graded spaces. If
+  $f(S(i)y)-F(\sigma i)f(y)\in F_{k+n}$ for $y\in S_n$,
+  this map intertwines the polynomial actions via the variable
+  substitution $i\mapsto\sigma i$. Here $S(i)$ and $F(\sigma i)$
+  denote the raising operators.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Send a finite sequence $z$ to the sequence with entry
+  $f(z_{m-k})$ at $m$, using zero for a negative index.
+  Lower sequences map to lower sequences. At the boundary this
+  uses $S_0=0$. On a homogeneous term the map is represented by
+  $f$, and the displayed discrepancy vanishes one degree higher.
+  Add up the terms and induct on the polynomial.
+\end{proof}
+
+\begin{lemma}[Order one in the enveloping algebra]
+  \label{lem:ac_word}
+  \lean{BMSZ.AC.Symbols.trace_inj, BMSZ.AC.Symbols.algebra, BMSZ.AC.Symbols.pbw}
+  \lean{BMSZ.AC.Symbols.point, BMSZ.AC.Symbols.restrict_point, BMSZ.AC.Symbols.word}
+  \lean{BMSZ.AC.Symbols.at_word}
+  \lean{BMSZ.AC.Symbols.Records, BMSZ.AC.Symbols.records, BMSZ.AC.Symbols.index}
+  \lean{BMSZ.AC.Symbols.index_point, BMSZ.AC.Symbols.lower_order, BMSZ.AC.Symbols.order_one}
+  \leanok
+  \uses{def:ac_support,lem:ac_symbol_slice}
+  The trace map on $\mathfrak g$ is injective. Write
+  $B=\mathbb C1+\iota(\mathfrak g)$ in the enveloping algebra.
+  Every word $w\in B$ has a matrix coordinate $u_w$ such that
+  its action agrees with the raising operator for $u_w$
+  modulo operators preserving the filtration. For $x\in\mathfrak p$
+  the linear functional on $B$ obtained by tracing against $x$
+  in the defining representation sends $w$ to $u_w(x)$ and
+  restricts along $\iota$ to the trace covector of $x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A nonzero skew matrix pairs nontrivially with its conjugate
+  followed by the Cartan involution, by strict negativity of the
+  real part of the trace. Write $w=c1+\iota(a)$ by span
+  induction. Choose a coordinate for the noncompact part of
+  $a$ by trace duality. The scalar and compact parts preserve
+  each filtration piece, the latter by differentiation. In the
+  trace evaluation they vanish by tracelessness and orthogonality
+  of the two Cartan summands.
+\end{proof}
+
+\begin{theorem}[Forward implication of JAMS Lemma 8.2]
+  \label{thm:ac_pbw_forward}
+  \lean{BMSZ.AC.Symbols.atVector, BMSZ.AC.Symbols.at_one, BMSZ.AC.Symbols.at_mul}
+  \lean{BMSZ.AC.Symbols.level_at, BMSZ.AC.Symbols.shifted, BMSZ.AC.Symbols.shifted_act}
+  \lean{BMSZ.AC.Symbols.shifted_unit}
+  \lean{BMSZ.AC.Symbols.annihilator_term, BMSZ.AC.Symbols.annihilator_symbol, BMSZ.AC.Symbols.support_subset}
+  \lean{BMSZ.AC.Symbols.of_bounded}
+  \lean{BMSZ.AC.HC.power_of_bounded}
+  \leanok
+  \uses{lem:ac_shift,lem:ac_word,thm:ac_support_power}
+  For every compatible good filtration on $M$, the trace covector
+  of each point of the graded support lies in the PBW variety of
+  the two-sided annihilator of $M$. Containment of that variety
+  in the trace image of the prescribed closure implies the
+  graded power bound. No finite length or occurrence condition
+  is needed for this implication.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $y\in F_{k+1}$ evaluate $r\in U(\mathfrak g)$ at $y$.
+  Products of $n$ elements of $B$ send $y$ into $F_{k+n+1}$ by
+  the preceding lemma. The PBW level $n+1$ is the space of
+  words of length at most $n$, so evaluation has degree $k$.
+  Its graded map sends the unit symbol to $[y]$ and kills
+  symbols represented by elements of the annihilator in
+  every degree. By Lemma~\ref{lem:ac_shift} each polynomial
+  relation on the unit therefore kills $[y]$ after the indicated
+  substitution. This holds on all homogeneous terms. At a point
+  of the support evaluate these relations using the linear
+  functional of Lemma~\ref{lem:ac_word}. This gives exactly the
+  PBW variety equations. The orbit closure lies in the skew
+  space, so trace injectivity and the power criterion finish
+  the proof.
+\end{proof}

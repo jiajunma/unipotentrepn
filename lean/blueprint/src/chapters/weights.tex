@@ -874,6 +874,54 @@ string. In the transposed diagram $\mu$ it is a column.
   elements.
 \end{proof}
 
+\begin{lemma}[A single sign change for even rows]
+  \label{lem:dual_even_sign}
+  \lean{BMSZ.Counting.DualGroup.flip_not_conjugate, BMSZ.Counting.DualGroup.even_rows_injective, BMSZ.Counting.DualGroup.very_even_separate}
+  \leanok
+  \uses{lem:dual_cartan_conjugacy,lem:string_parity,thm:cartan_split_label,prop:neutral_basis}
+  If the raising operator has only even rows, the neutral
+  operator has zero kernel. In even orthogonal dimension, two
+  triples in frames of the same orientation whose lists differ
+  by changing one sign give distinct conjugacy classes of
+  half-neutral elements.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each cell of an even row has odd neutral weight. In the string
+  coordinates no nonzero vector can therefore be killed by the
+  neutral operator. In particular all paired coordinates are
+  nonzero. An even signed matching to the modified list would
+  combine with the single sign change to give an odd element of
+  the stabilizer, contradicting the evenness of that stabilizer.
+  Apply Lemma~\ref{lem:dual_cartan_conjugacy}.
+\end{proof}
+
+\begin{lemma}[The block sign and the corrected top pairing]
+  \label{lem:dual_block_volume}
+  \lean{BMSZ.Counting.DualGroup.tailSwap, BMSZ.Counting.DualGroup.splitFirst, BMSZ.Counting.DualGroup.blockShuffle, BMSZ.Counting.DualGroup.revPerm_sign_complex, BMSZ.Counting.DualGroup.blockShuffle_sign, BMSZ.Counting.DualGroup.blockShuffle_val}
+  \lean{BMSZ.Counting.DualGroup.joint_det, BMSZ.Counting.DualGroup.blockGram, BMSZ.Counting.DualGroup.block_top}
+  \leanok
+  \uses{prop:top_pairing,prop:dual_summands,lem:dual_flag_order}
+  In the orthogonal decomposition attached to the triple, the
+  corrected top pairing of a concatenated list is the product of
+  the two pairings when the bad list has even length. A change
+  of the two ordered bases multiplies their relative determinants.
+  If their lengths are $2m$ and $2n$, moving the second half of
+  the first list past the second list preserves the top wedge.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Orthogonality gives a block diagonal Gram matrix. Apply the
+  splitting formula of Proposition~\ref{prop:top_pairing}, which
+  permits odd dimension in the second factor. The change on the
+  product basis is the product of the two linear maps. For the
+  permutation, keep the first $m$ places and exchange two lists
+  of lengths $m$ and $2n$ by reversing each and then the whole
+  tail. Reversal of $k$ places has sign $(-1)^{\lfloor k/2\rfloor}$
+  by the antidiagonal determinant. The three exponents sum to
+  $2(\lfloor m/2\rfloor+n)$, as required.
+\end{proof}
+
 \section{The two Weyl groups of a coset}
 
 \begin{lemma}[Counting (6.10)]

@@ -825,6 +825,37 @@
   that the Borel projection fixes the Cartan.
 \end{proof}
 
+\begin{lemma}[The highest vector in a finite weight basis]
+  \label{lem:av_highest_basis}
+  \lean{BMSZ.Counting.Continuation.AV.basis_with_generator, BMSZ.Counting.Continuation.AV.finite_of_bounded_words}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.simple_quotient_of_basis, BMSZ.Counting.Continuation.AV.Flag.Roots.total_counts, BMSZ.Counting.Continuation.AV.Flag.Roots.shifted_word}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.finite_basis_of_lowered, BMSZ.Counting.Continuation.AV.Flag.Roots.word_length_le, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_of_lower_bound}
+  \leanok
+  \uses{lem:av_verma_generator,def:av_pbw_verma,lem:av_verma_eigen,lem:av_positive}
+  An ordinary Verma word basis implies the existence of the cyclic
+  simple quotient at every parameter. Suppose the negative words
+  span such a quotient at $\delta+\rho$. If the quotient is finite
+  dimensional, there is a simultaneous Cartan eigenbasis containing
+  the generating vector of weight $\delta$. Each other entry has
+  weight $\delta$ minus a nonempty sum of positive roots. Finite
+  dimension follows if the real parts of all weights are bounded
+  below on one Cartan element $H$ with
+  $\operatorname{Re}\alpha(H)\geq 1$ for every positive root.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The basis vector at zero exponents prevents the whole presented
+  module from vanishing. Use Lemma~\ref{lem:av_verma_generator}.
+  Extend the singleton consisting of the nonzero cyclic vector to
+  a basis from the spanning family, retaining the empty word as
+  its index. The eigenvalue calculation for a word subtracts the
+  sum of its letters. The real part of this sum at $H$ is at least
+  the length. Thus a uniform lower bound forces all sufficiently
+  long words to vanish. The remaining words form a finite set and
+  span. The ordinary word basis and the lower bound remain
+  separate obligations in \#157 and \#155.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
@@ -2659,4 +2690,67 @@
   The centre places every factor in the Weyl orbit. Rank the
   finite orbit by counting the elements of strictly larger
   real value on the chosen direction.
+\end{proof}
+
+\begin{lemma}[Cancellation of the positive root factors]
+  \label{lem:av_partitions}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Partitions, BMSZ.Counting.Continuation.AV.Flag.Roots.unitExp, BMSZ.Counting.Continuation.AV.Flag.Roots.combine, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_partitions, BMSZ.Counting.Continuation.AV.Flag.Roots.total_unit, BMSZ.Counting.Continuation.AV.Flag.Roots.combine_injective, BMSZ.Counting.Continuation.AV.Flag.Roots.combine_surjective, BMSZ.Counting.Continuation.AV.Flag.Roots.partition_step, BMSZ.Counting.Continuation.AV.Flag.Roots.shiftBy, BMSZ.Counting.Continuation.AV.Flag.Roots.difference, BMSZ.Counting.Continuation.AV.Flag.Roots.denominator, BMSZ.Counting.Continuation.AV.Flag.Roots.partitionFunction, BMSZ.Counting.Continuation.AV.Flag.Roots.difference_step, BMSZ.Counting.Continuation.AV.Flag.Roots.cancellation, BMSZ.Counting.Continuation.AV.Flag.Roots.last_partition, BMSZ.Counting.Continuation.AV.Flag.Roots.denominator_partition}
+  \leanok
+  \uses{lem:av_head_sum}
+  Given a normalized positive direction, write $p_\nu(\mu)$
+  for the number of partitions of $\nu-\mu$ into positive roots.
+  For $D_\alpha f(\mu)=f(\mu)-f(\mu+\alpha)$,
+  the product $\Delta$ of the $D_\alpha$ sends $p_\nu$
+  to the point mass at $\nu$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  After processing a list of distinct roots, count partitions
+  with zero exponents along this list. For a new root $\alpha$
+  remove one copy from the partitions with a positive
+  $\alpha$-exponent. The remainder has total
+  $\nu-(\mu+\alpha)$, which gives the subtraction.
+  After all roots the only possible partition is zero.
+  This argument includes the empty list.
+\end{proof}
+
+\begin{lemma}[Shifted formal characters]
+  \label{lem:av_verma_profile}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.profile, BMSZ.Counting.Continuation.AV.Flag.Roots.weight_indices, BMSZ.Counting.Continuation.AV.Flag.Roots.profile_of_words, BMSZ.Counting.Continuation.AV.Flag.Roots.delta_of_words, BMSZ.Counting.Continuation.AV.Flag.Roots.character, BMSZ.Counting.Continuation.AV.Flag.Roots.character_simple, BMSZ.Counting.Continuation.AV.Flag.Roots.character_class, BMSZ.Counting.Continuation.AV.Standards.verma_profile, BMSZ.Counting.Continuation.AV.Standards.verma_difference}
+  \leanok
+  \uses{lem:av_verma_eigen, lem:av_weight_layer, lem:av_partitions}
+  The profile of $M$ at $\mu$ is the dimension of its
+  $(\mu-\rho)$-weight space. Under \#157 and a positive
+  direction the profile of $M(\nu)$ on the module and on its
+  class equals $p_\nu$. Thus the denominator times this
+  character is the point mass at $\nu$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Count the eigenbasis indices of the specified weight,
+  which are finite by the height estimate. Add the weight
+  dimensions along the actual Verma series to compute the
+  linear map on classes. Apply the preceding cancellation.
+\end{proof}
+
+\begin{proposition}[Character interpretation of (3.10)]
+  \label{prop:av_character_terms}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.moment, BMSZ.Counting.Continuation.AV.Flag.evaluatePowers, BMSZ.Counting.Continuation.AV.Flag.moment_fin, BMSZ.Counting.Continuation.AV.Flag.evaluate_delta, BMSZ.Counting.Continuation.AV.Flag.delta, BMSZ.Counting.Continuation.AV.Standards.coefficients, BMSZ.Counting.Continuation.AV.Standards.simple_expansion, BMSZ.Counting.Continuation.AV.Standards.denominator_simple, BMSZ.Counting.Continuation.AV.Standards.terms, BMSZ.Counting.Continuation.AV.Standards.moment_simple}
+  \leanok
+  \uses{lem:av_verma_profile, lem:av_numerator, thm:av_simple_families}
+  Under the hypotheses for the two bases and \#157, let
+  $\nu\in\Lambda$ be regular dominant. The denominator times
+  the shifted profile of $L(u\nu)$ is a finite sum of point
+  masses at $v\nu$ with coefficients $a_\Lambda(u,v)$.
+  Its $j$th moment, the homogeneous term multiplied by $j!$,
+  is the function of the Cartan variable in (3.10) for every $j$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Evaluate the expansion in Verma families at $\nu$.
+  Apply the linear character and finite differences to this
+  equality of classes. The moment on finitely supported
+  functions is the linear extension of $\mu\mapsto\mu^j$.
+  Apply that map to the point masses and use the matrix
+  formula on pure powers.
 \end{proof}

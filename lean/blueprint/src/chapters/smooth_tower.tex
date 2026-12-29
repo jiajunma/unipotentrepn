@@ -477,3 +477,190 @@ The group at a signature is fixed before any source is chosen.
   by the equivariant isomorphism, then apply the positive quotient
   criterion. This argument requires no associated cycle identity.
 \end{proof}
+
+\section{Full and integral lifts out of compact groups}
+
+Here $G'$ is the source, $G$ the target and $P$ any normalized
+Schrödinger pair on these covers. Let $E$ be the given source,
+$W$ the Schwartz model and $D$ the closed space of differences
+for $T(k)=\pi(k)\otimes\omega(1,k)$. Write $q$ for the projection
+of $E\widehat\otimes W$ onto the full lift.
+
+\begin{lemma}[Coordinates on the tensor product]
+  \label{lem:st_coordinates}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.all_dense, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.orbit_closed_finite, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.compact_finite}
+  \lean{BMSZ.Howe.CompactSource.atIndex, BMSZ.Howe.CompactSource.index_pure, BMSZ.Howe.CompactSource.expansion}
+  \lean{BMSZ.Howe.CompactSource.expansion_injective, BMSZ.Howe.CompactSource.tensor_continuous}
+  \uses{thm:hw_consequences}
+  \leanok
+  If $G'$ is compact then every smooth Casselman--Wallach
+  representation of $G'$ is finite dimensional. In any basis
+  $(b_i)$ of $E$, each completed tensor $z$ has a unique expansion
+  $\sum_i b_i\otimes w_i$ with continuous coordinate maps $z\mapsto w_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The vectors with finite orbit span are dense by compact harmonic
+  analysis. The ascending chain condition gives a maximal finite
+  dimensional invariant subspace. Adding any finite orbit span leaves
+  it unchanged, so it is both dense and closed. Contract the first
+  factor by the dual coordinates and use the completed tensor unit
+  to take values in $W$. The expansion holds on pure tensors and then
+  by continuity on the completion. This also proves continuity of the
+  diagonal orbits there.
+\end{proof}
+
+\begin{theorem}[The invariant realization]
+  \label{thm:st_compact_split}
+  \lean{BMSZ.Howe.CompactSource.normalized_mean, BMSZ.Howe.CompactSource.projection, BMSZ.Howe.CompactSource.mean_eval}
+  \lean{BMSZ.Howe.CompactSource.mean_fixed, BMSZ.Howe.CompactSource.mean_invariant, BMSZ.Howe.CompactSource.mean_test}
+  \lean{BMSZ.Howe.CompactSource.mean_id, BMSZ.Howe.CompactSource.mean_comm, BMSZ.Howe.CompactSource.class_mean}
+  \lean{BMSZ.Howe.CompactSource.mean_kernel, BMSZ.Howe.CompactSource.split, BMSZ.Howe.CompactSource.split_mk}
+  \lean{BMSZ.Howe.CompactSource.right_inverse, BMSZ.Howe.CompactSource.range_split, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.diagonalSource}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.diagonal_pure, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.diagonal_commutes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.diagonal_strong}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_split}
+  \uses{lem:st_coordinates}
+  \leanok
+  Let $G'$ be compact and $m$ any Haar measure on it.
+  The projection $q$ has a continuous $G$-equivariant section $j$
+  with range precisely the $G'$-fixed tensors. For any continuous
+  linear functional $L$,
+  \[
+    \int_{G'}L(T(k)z)\,dm(k)=m(G')L(jqz).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Construct the normalized compact average on a complete locally
+  convex space with a countable neighbourhood basis. Left invariance
+  gives a fixed image and right invariance kills the differences.
+  The average is the identity on fixed vectors and preserves every
+  class by testing the quotient against its continuous dual.
+  Thus its kernel is $D$ and it induces $j$. Commuting operators
+  pass through the average, in particular the target action.
+\end{proof}
+
+\begin{theorem}[The two projections have the same kernel]
+  \label{thm:st_compact_kernel}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.waveTest, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.wave_eval, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.wave_separates}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.matrixTest, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.test_pure, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.test_separates}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_kernel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_equiv}
+  \uses{thm:st_compact_split,prop:native_integral_radicals}
+  \leanok
+  For a compact source, an arbitrary smooth contragredient pairing
+  and any continuous matrix integral of (6.8), its left radical
+  is $D$. The identity on tensors induces the unique equivariant
+  topological isomorphism from the full to the integral lift that
+  commutes with both projections.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The integral kills differences by translation. Conversely, realize
+  each dual coordinate of $E$ by a vector of the given smooth dual.
+  Test the corresponding coordinate of $jqz$ against each conjugate
+  Schwartz function in the Hilbert model. By the average identity,
+  multiplying this test by $m(G')$ gives a matrix integral on $z$.
+  This holds first on elementary tensors and then by continuity.
+  If $z$ belongs to the left radical, all these tests vanish.
+  Pairing each coordinate with itself shows $jqz=0$ and hence $qz=0$.
+\end{proof}
+
+\begin{theorem}[Unitarity for every compact source]
+  \label{thm:st_compact_unitary}
+  \lean{BMSZ.Howe.CompactSource.familyForm, BMSZ.Howe.CompactSource.family_val, BMSZ.Howe.CompactSource.family_unitary}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.target_coordinate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_unitary, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_simple}
+  \uses{thm:st_compact_split,thm:hw_consequences}
+  \leanok
+  The full lift of any smooth Casselman--Wallach representation of
+  a compact member admits a continuous positive definite invariant
+  inner product. For simple input a nonzero full lift is simple.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the Hilbert embedding of the oscillator to the coordinates
+  of the section $j$. These finitely many maps separate points.
+  Sum the pullbacks of the inner products. The target preserves
+  each summand. The uniqueness of the maximal kernel and the
+  positive quotient theorem imply the simplicity assertion.
+\end{proof}
+
+\begin{theorem}[Existence and the exponent in rank zero]
+  \label{thm:st_compact_order}
+  \lean{BMSZ.Howe.CompactSource.uniform_tests, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.oscillator_tests, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.compact_iff_rank}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.compact_tests, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.compact_bound, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.compact_convergent}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.compact_overconvergent, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_integral, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_decay}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_lift, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.coordinates_separate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.compact_form}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.compact_dual}
+  \uses{thm:st_compact_kernel,prop:native_integral_radicals}
+  \leanok
+  Compactness of the source cover is equivalent to real rank zero.
+  Every smooth object then has a smooth contragredient. With any
+  such pairing it is bounded for every real exponent, and in
+  particular it is overconvergent. For any Haar measure $m$ the
+  integral exists with bounding constant $m(G')$ after a suitable
+  choice of continuous seminorms. Its nondegenerate reduction has
+  order $N'-\nu_G$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In positive rank a ray of constant nonnegative Cartan coordinates
+  is unbounded and lifts to the cover. In rank zero the proper
+  Cartan mass is constant. Factor the continuous pairing estimate
+  using two seminorms and apply the uniform boundedness principle
+  on the compact orbit of the first seminorm. This gives a constant
+  majorant on the group. On the empty Cartan tuple the radial factor
+  is positive and independent of the exponent. The same compact
+  argument for the oscillator gives absolute convergence on the
+  completed tensors. For a smooth dual average the sum of the squares
+  of the coordinates in a basis. This produces an invariant form and
+  hence a pairing with the conjugate action. In the corrected
+  Proposition~6.12 choose
+  $\mu=\nu_{G'}-N+|\delta|+1$. Then the margin $D$ is greater
+  than $\delta$ and $L(D)=0$.
+\end{proof}
+
+\begin{theorem}[Compact predecessors in the row recursion]
+  \label{thm:st_compact_rows}
+  \lean{BMSZ.Howe.SmoothTower.unitary_pull, BMSZ.Howe.SmoothTower.unitary_match, BMSZ.Howe.SmoothTower.HasOrder}
+  \lean{BMSZ.Howe.SmoothTower.HasOrder.pull, BMSZ.Howe.SmoothTower.order_match, BMSZ.Howe.SmoothTower.HasOrder.twist}
+  \lean{BMSZ.Howe.SmoothTower.compact_input_order, BMSZ.Howe.SmoothTower.compact_full_order, BMSZ.Howe.SmoothTower.compact_twisted_order}
+  \lean{BMSZ.Howe.SmoothTower.compact_twisted_unitary, BMSZ.Howe.SmoothTower.compact_output, BMSZ.Howe.SmoothTower.compact_partner}
+  \lean{BMSZ.Howe.SmoothTower.source_dimension, BMSZ.Howe.SmoothTower.source_kind, BMSZ.Howe.SmoothTower.target_kind}
+  \lean{BMSZ.Howe.SmoothTower.rowOrder, BMSZ.Howe.SmoothTower.order_formula, BMSZ.Howe.SmoothTower.row_compact_unitary}
+  \lean{BMSZ.Howe.SmoothTower.row_compact_bound, BMSZ.Howe.SmoothTower.row_compact_simple, BMSZ.Howe.SmoothTower.row_compact_iff}
+  \uses{thm:st_compact_order,thm:st_compact_unitary,thm:st_row_head}
+  \leanok
+  For every row of (3.16) with compact source, the actual twisted
+  representation is unitarizable and $(d'_\tau-\nu_s)$-bounded
+  in the sense of JAMS p.~73. For a simple preceding row,
+  simplicity of the current row is equivalent to its nonvanishing.
+  On the untwisted tower the lift of a simple source, if nonzero,
+  already represents the corresponding simple label.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pull the metric and smooth pairing back along the equivariant
+  isomorphism of Theorem~\ref{thm:st_compact_kernel}. On twisting
+  the first representation, twist its dual by the inverse character.
+  The coefficient norms and the metric are unchanged. The source
+  signature gives $N'=d'_\tau$. Finally apply
+  Theorem~\ref{thm:st_row_head} to the identity quotient.
+\end{proof}
+
+\begin{lemma}[A fixed vector test]
+  \label{lem:st_fixed}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_nonzero_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.scalar_diagonal, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.line_nonzero_iff}
+  \uses{thm:st_compact_split}
+  \leanok
+  The full lift out of a compact member is nonzero precisely when
+  some nonzero completed tensor is fixed by the diagonal action.
+  For a line with character $\chi$ this is equivalent to the
+  existence of a nonzero Schwartz function $u$ with
+  $\chi(k)\omega(1,k)u=u$ for every $k$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the image and injectivity of $j$. On a line, multiplication
+  identifies the completed tensor product with the oscillator.
+  Its inverse is $u\mapsto 1\otimes u$.
+\end{proof}
