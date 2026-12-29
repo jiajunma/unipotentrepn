@@ -1576,6 +1576,28 @@
   of the compact orbit span now suffices as generators.
 \end{proof}
 
+\begin{lemma}[Admissibility for arbitrary compact tests]
+  \label{lem:av_all_compact}
+  \lean{BMSZ.Counting.Continuation.AV.compact_maps_equiv, BMSZ.Counting.Continuation.AV.compact_quotient_lift, BMSZ.Counting.Continuation.AV.compact_restriction, BMSZ.Counting.Continuation.AV.compact_extension, BMSZ.Counting.Continuation.AV.compact_tests_of_irreducible, BMSZ.Counting.Continuation.AV.intertwiners_of_compact_tests, BMSZ.Counting.Continuation.AV.HCModule.compact_tests}
+  \leanok
+  \uses{prop:hw_sheet_tests,lem:av_pair_layers}
+  For a representation of an arbitrary group on a complex vector
+  space, finite multiplicity of all finite-dimensional irreducibles
+  is equivalent to the following condition. For each finite-dimensional
+  test representation, the images of all its intertwiners lie in one
+  finite-dimensional subspace. In particular the compact action of every
+  Harish-Chandra pair has this property.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Identify the two descriptions of intertwining maps by their underlying
+  linear maps. Restrict to a nonzero proper subrepresentation of a reducible
+  test. The maps in the kernel factor through the quotient. Induction
+  on dimension gives finiteness of both the range and the kernel. The
+  common image criterion for compact tests then gives the assertion.
+  This argument needs no continuity of the test representation.
+\end{proof}
+
 \begin{definition}[The real category inputs]
   \label{def:av_globalization}
   \lean{BMSZ.Counting.Continuation.AV.SmoothModule, BMSZ.LocalAssumptions.RealCategory, BMSZ.Counting.Continuation.AV.GrowthWeight, BMSZ.Counting.Continuation.AV.Globalization, BMSZ.Counting.Continuation.AV.FiniteReal, BMSZ.Counting.Continuation.AV.RealExistence, BMSZ.Counting.Continuation.AV.RealTensorExistence, BMSZ.Counting.Continuation.AV.HCModule.RepS, BMSZ.Counting.Continuation.AV.HCModule.series_iff, BMSZ.LocalAssumptions.RealCategory.globalization, BMSZ.LocalAssumptions.RealCategory.labels, BMSZ.LocalAssumptions.RealCategory.tensors}
@@ -5540,4 +5562,37 @@
   integral. This contradicts $d\beta<0$. The last assertion
   follows by expanding the invariant quadratic form at the
   two points and cancelling $n$.
+\end{proof}
+
+\begin{lemma}[Finite envelopes along a root string]
+  \label{lem:av_inverse_string}
+  \lean{BMSZ.Counting.Continuation.AV.InverseString.weights, BMSZ.Counting.Continuation.AV.InverseString.raising, BMSZ.Counting.Continuation.AV.InverseString.cutoff, BMSZ.Counting.Continuation.AV.InverseString.off_string, BMSZ.Counting.Continuation.AV.InverseString.saturate, BMSZ.Counting.Continuation.AV.PowerEnvelope.uniform, BMSZ.Counting.Continuation.AV.PowerEnvelope.finite, BMSZ.Counting.Continuation.AV.PowerEnvelope.stable, BMSZ.Counting.Continuation.AV.PowerEnvelope.cartan, BMSZ.Counting.Continuation.AV.PowerEnvelope.nilradical, BMSZ.Counting.Continuation.AV.PowerEnvelope.enclose, BMSZ.Counting.Continuation.AV.InverseString.generates, BMSZ.Counting.Continuation.AV.InverseString.initial}
+  \leanok
+  For a highest vector $x_0$ of weight $h$ for an
+  $\mathfrak{sl}_2$ triple $(H,E,F)$, suppose $F$ is
+  injective and $Fx_{n+1}=x_n$. Then one $x_m$ generates
+  all the $x_n$ under $E,F$. Operators annihilating $x_0$
+  in a family stable and uniformly nilpotent under
+  $\operatorname{ad} F$ kill every $x_n$. After killing
+  $x_0$ an initial segment gives a finite $F$-stable
+  space stable under all operators diagonal on the string.
+  Conversely on a finite space of $F$-power torsion
+  the span of all its $F$-powers is finite, preserving
+  stability under Cartan operators and families closed
+  under commutator with $F$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Cancel $F$ successively to get
+  $Hx_n=(h+2n)x_n$ and $Ex_n=-n(h+n+1)x_{n+1}$.
+  The second coefficient has at most one positive integral
+  zero. Choose $m$ larger and apply $E$ upwards and $F$
+  downwards. For operators off this string commute with
+  $F$, inducting on the index and the nilpotence exponent.
+  After killing the first vector the span of the images
+  through index $m$ is stable by inspection. For the torsion
+  assertion take the maximum of the exponents on a finite
+  generating set. The resulting finite sum of images is
+  stable under the indicated operators by the commutator
+  identity and induction on the power.
 \end{proof}
