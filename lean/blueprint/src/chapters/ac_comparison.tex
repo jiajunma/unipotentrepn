@@ -259,6 +259,170 @@ Issue 16 records the applications to Sections 8 and 10.
   quotient fibre via the surjection, and apply the same calculation.
 \end{proof}
 
+\begin{theorem}[Goodness for the filtration coming from an axis]
+  \label{thm:ac_rees_good}
+  \lean{BMSZ.AC.Rees.obstruction_scalars, BMSZ.AC.Rees.obstruction_hit, BMSZ.AC.Rees.controlled_preimage, BMSZ.AC.Rees.next_bounded, BMSZ.AC.Rees.obstruction_finite, BMSZ.AC.Rees.finite_levels, BMSZ.AC.Rees.finite_next, BMSZ.AC.Rees.good_of_symbol}
+  \leanok
+  \uses{thm:ac_filtration}
+  For a Harish-Chandra module on a finite-dimensional classical space,
+  consider exhaustive increasing layers starting at zero, preserved by the
+  cover, with raising operators the given infinitesimal actions in the
+  coordinate directions. If the symbol module is finite over the
+  polynomial ring then these layers form a good filtration.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At stage $n$ project the next coefficient modulo the space generated
+  by the current stage and its first derivatives. Each coordinate kills
+  this obstruction, so its image is spanned over the ground field by the
+  images of finitely many symbol generators. The derivative space is
+  finite-dimensional whenever the current stage is. Lifting the
+  obstruction image along the quotient proves finiteness of the next
+  stage by induction. Apply the graded criterion for eventual generation.
+\end{proof}
+
+\begin{theorem}[The closed limit on a single axis]
+  \label{thm:ac_rees_limit}
+  \lean{BMSZ.AC.Rees.special_support, BMSZ.AC.Rees.special_points, BMSZ.AC.Rees.cancel_parameter, BMSZ.AC.Rees.punctured_dense, BMSZ.AC.Rees.closed_limit}
+  \leanok
+  \uses{def:ac_orbit_points}
+  Over an algebraically closed field let $B$ be a finite type
+  commutative algebra acting through the operator algebra on $X$.
+  Suppose $X$ is finite over $B$ and $t\in B$ acts by an injective
+  module endomorphism. The support on rational points of $X/tX$
+  equals the intersection of $V(t)$ with the closure of the support
+  over $t\ne0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Nakayama's lemma gives the special support at each prime.
+  If $b$ vanishes on the punctured support then $tb$ vanishes on
+  the full support. By the Nullstellensatz a power of $tb$
+  annihilates the module. Cancel the power of $t$ by injectivity.
+  Thus every equation of the punctured support holds throughout
+  the support, which proves density. The support calculation uses
+  only the module and parameter and applies to each of the lattices
+  in the independence statement.
+\end{proof}
+
+\begin{theorem}[The filtration defined by a Laurent image]
+  \label{thm:ac_rees_laurent}
+  \lean{BMSZ.AC.Rees.laurent_raise, BMSZ.AC.Rees.laurent_operator, BMSZ.AC.Rees.laurent_compact, BMSZ.AC.Rees.laurent_cutoff, BMSZ.AC.Rees.laurentSpace, BMSZ.AC.Rees.laurent_start, BMSZ.AC.Rees.laurent_step, BMSZ.AC.Rees.laurentLayers, BMSZ.AC.Rees.laurent_offset, BMSZ.AC.Rees.laurent_exhaust, BMSZ.AC.Rees.laurent_stable, BMSZ.AC.Rees.laurent_good, BMSZ.AC.Rees.laurentFiltration}
+  \leanok
+  \uses{thm:ac_rees_good}
+  Let $M$ be the given Harish-Chandra module on a finite-dimensional
+  classical space. Suppose $J$ is a linear space of Laurent coefficient
+  sequences on $M$ vanishing through degree $b$ and stable under $t$,
+  $tD(a)$ for every Lie algebra element $a$, and the given compact
+  group. Assume that every $x$ occurs as $xt^i\in J$ for some $i$.
+  Put $F_n=\{x:xt^{n+b}\in J\}$. These are exhaustive stable layers
+  with the prescribed infinitesimal operators. If their symbol module
+  is finite over the polynomial ring then they give a good filtration
+  of $M$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Shift one coefficient at a time. The commutator in degree one
+  follows from the Lie identity of $M$. The cutoff gives $F_0=0$
+  and identifies every coefficient space, including degrees at or
+  below $b$, with $F_{\max(i-b,0)}$. Thus the hypotheses on monomials
+  give exhaustivity and compact stability. Apply the graded criterion.
+\end{proof}
+
+\begin{lemma}[The Laurent image and its lower bound]
+  \label{lem:ac_rees_laurent_image}
+  \lean{BMSZ.AC.Rees.laurent_into, BMSZ.AC.Rees.laurent_from, BMSZ.AC.Rees.laurent_bounds, BMSZ.AC.Rees.laurent_bounded, BMSZ.AC.Rees.laurent_image, BMSZ.AC.Rees.linear_quotient_agreement}
+  \leanok
+  \uses{thm:ac_rees_laurent,lem:ac_laurent_atoms}
+  Assume the hypotheses on the shift, raising operators, cutoff and
+  monomials above. If all sequences of $J$ have finite support and
+  each homogeneous component belongs to $J$, then $J$ equals the
+  delayed Rees space of the resulting layers. A common lower cutoff
+  exists for an additive image of a finitely generated module with
+  finite Laurent supports whenever the ring action preserves every
+  such cutoff. Two surjective linear maps with equal kernels determine
+  a linear equivalence carrying the class of each representative to
+  its other class.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The homogeneous components give the inclusion into the Rees space.
+  For the converse sum the finitely many individual terms. The union
+  of supports of a finite generating set is finite, hence bounded
+  below. A strict lower bound propagates through the span by addition
+  and the operator condition. For the last assertion factor both
+  surjections through the quotient by the common kernel.
+\end{proof}
+
+\begin{theorem}[Reading the symbol of the saturated axis]
+  \label{thm:ac_rees_read}
+  \lean{BMSZ.AC.Rees.axisSequence, BMSZ.AC.Rees.axis_sequence_onto, BMSZ.AC.Rees.readSection, BMSZ.AC.Rees.read_section_apply, BMSZ.AC.Rees.readSymbol, BMSZ.AC.Rees.read_symbol_onto, BMSZ.AC.Rees.read_symbol_zero, BMSZ.AC.Rees.read_equivalence, BMSZ.AC.Rees.read_coordinate, BMSZ.AC.Rees.read_compact}
+  \leanok
+  \uses{lem:ac_rees_laurent_image,lem:ac_laurent_sections}
+  Suppose the image of a coefficient map $j$ is the delayed Rees
+  space of exhaustive layers $F$ with offset $b$. Reading coefficients
+  $n+b$ gives a surjection onto $\operatorname{gr} F$ with kernel
+  exactly $\{x:j(x)=t j(y)\text{ for some }y\}$. Any quotient by this
+  kernel is therefore identified with the symbol module on every
+  representative. A scaled raising operator acts there by its coordinate.
+  A coefficientwise compact operator acts by the graded operator for
+  the corresponding good filtration.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the section isomorphism for the offset. It sends the image of
+  multiplication by $t$ to the lower sequences. The kernel calculation
+  and the equivalence follow by surjectivity. For the coordinate compare
+  the coefficient of degree $n+1$ with the action on degree $n$ and
+  use the zero initial layer. For a compact element compare each
+  coefficient in the same degree before passing to the quotient.
+\end{proof}
+
+\begin{theorem}[Power clearing and the kernel on the Laurent axis]
+  \label{thm:ac_rees_special_shift}
+  \lean{BMSZ.AC.Rees.coordinate_extension, BMSZ.AC.Rees.shifted_kernel, BMSZ.AC.Rees.power_clear, BMSZ.AC.Rees.shift_of_clear, BMSZ.AC.Rees.laurent_saturation, BMSZ.AC.Rees.laurent_power, BMSZ.AC.Rees.special_shift}
+  \leanok
+  \uses{thm:ac_rees_read,lem:ac_rees_identification}
+  Suppose $p,q$ commute, $j$ takes $p$ to the forward Laurent shift
+  and vanishes on $qL$. Assume every $x$ with $j(x)=0$ has some
+  $p^n x\in qL$. Then $\ker j$ is the $p$-saturation of $qL$, and
+  the kernel of specialization in the order $q,p$ consists exactly of
+  $x$ with $j(x)=t j(y)$ for some $y\in L$. Also a linear comparison
+  commuting with coordinate multiplication commutes with every
+  polynomial in these coordinates.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The $i$-th coefficient after applying $p^n$ is the original
+  coefficient at $i-n$. Hence the shift cancels, proving the reverse
+  inclusion for the saturation. Modulo this kernel, membership in the
+  image of $p$ is the equation $j(x-py)=0$. Extend the coordinate
+  comparison by induction on polynomials.
+\end{proof}
+
+\begin{theorem}[An equivariant good filtration from the finite axis]
+  \label{thm:ac_rees_read_filtration}
+  \lean{BMSZ.AC.Rees.read_polynomial, BMSZ.AC.Rees.finite_symbol_of_axis, BMSZ.AC.Rees.read_equivariant, BMSZ.AC.Rees.read_filtration}
+  \leanok
+  \uses{thm:ac_rees_read,thm:ac_rees_special_shift,thm:ac_rees_good}
+  Let the image of $j$ be the delayed Rees space of an exhaustive
+  compact-stable filtration with the given Lie operators. Suppose the
+  surjection onto $W$ has the shifted-image kernel above and $W$ is
+  finite over the coordinate ring. Assume that the coordinate and
+  compact operators on $W$ lift on representatives to the scaled Lie
+  operators and coefficientwise compact operators respectively. Then
+  the filtration is good and reading coefficients identifies $W$ with
+  its associated graded module equivariantly over the coordinate ring.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Read the coefficient equivalence on representatives. The coordinate
+  lifts make this map polynomial-linear, so the associated graded
+  module is finite. Apply the good filtration criterion. Lifting the
+  compact action on each representative proves equivariance for the
+  induced action on all graded pieces.
+\end{proof}
+
 \begin{definition}[The fibre after removing power torsion]
   \label{def:ac_rees_clean}
   \lean{BMSZ.AC.Rees.torsion, BMSZ.AC.Rees.clean, BMSZ.AC.Rees.reduce, BMSZ.AC.Rees.onAxis, BMSZ.AC.Rees.specialize}

@@ -1,4 +1,4 @@
-import CombUnipotent.Annihilator.HighMatrix
+import CombUnipotent.Annihilator.SimpleFamily
 
 /-!
 # Genuine classes in a simple basis

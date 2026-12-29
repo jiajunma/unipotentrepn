@@ -1726,6 +1726,317 @@
   quaternionic paths realizing the two directions.
 \end{proof}
 
+\section{Compact paths in the quaternionic group}
+
+\begin{definition}[The two halves of the defining representation]
+  \label{def:jams_quaternion_pairing}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.exchange, BMSZ.Theory.Paper.JAMS.Minimal.polarity, BMSZ.Theory.Paper.JAMS.Minimal.pairedStar}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.singleEntry, BMSZ.Theory.Paper.JAMS.Minimal.QuaternionSquare}
+  \leanok
+  Order the complex basis of $\mathbb H^m$ by its two $m$-dimensional
+  blocks. Write $b$ for the exchange of the blocks and $s_i$ for
+  $1$ on the first and $-1$ on the second. For a complex matrix $Z$
+  put $\tau(Z)_{ij}=s_i s_j\overline{Z_{b(i)b(j)}}$.
+\end{definition}
+
+\begin{lemma}[Recovering the two skew adjoints]
+  \label{lem:jams_quaternion_skew}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.involutive_index_swap, BMSZ.Theory.Paper.JAMS.Minimal.exchanged_sign, BMSZ.Theory.Paper.JAMS.Minimal.exchange_twice}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.exchange_polarity, BMSZ.Theory.Paper.JAMS.Minimal.polarity_real, BMSZ.Theory.Paper.JAMS.Minimal.polarity_square}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.twisted_matrix_unit, BMSZ.Theory.Paper.JAMS.Minimal.signed_unit_adjoint, BMSZ.Theory.Paper.JAMS.Minimal.skew_difference}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.skew_imaginary_sum, BMSZ.Theory.Paper.JAMS.Minimal.fixed_difference, BMSZ.Theory.Paper.JAMS.Minimal.fixed_imaginary_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.twisted_compact_unit, BMSZ.Theory.Paper.JAMS.Minimal.paired_add, BMSZ.Theory.Paper.JAMS.Minimal.paired_sub}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.paired_smul, BMSZ.Theory.Paper.JAMS.Minimal.paired_single, BMSZ.Theory.Paper.JAMS.Minimal.joint_adjoint}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.joint_pairing, BMSZ.Theory.Paper.JAMS.Minimal.compactP_real, BMSZ.Theory.Paper.JAMS.Minimal.compactQ_real}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.quaternion_adjoint, BMSZ.Theory.Paper.JAMS.Minimal.paired_image, BMSZ.Theory.Paper.JAMS.Minimal.paired_skew_lift}
+  \leanok
+  Take $E_{ij}$ in Definition~\ref{def:jams_compact_directions}
+  to be the matrix units. Both $P_{ij}$ and $Q_{ij}$ are complex
+  matrices of skew-adjoint quaternionic matrices, for every pair.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On matrix units $\tau$ exchanges both indices and multiplies by
+  $s_i s_j$. Hence $\tau(K_{ij})=-K_{ji}$ and $K_{ij}^*=K_{ji}$.
+  Conjugate linearity gives $\tau(Z)=Z$ and $Z^*=-Z$ for both
+  directions, including coincident indices. The fixed point equations
+  recover the two lower blocks from the upper ones. In the columns
+  of the given action these four blocks are
+  $(A,-B;\overline B,\overline A)$. The column map is injective and
+  preserves adjoints, so the quaternionic preimage is skew-adjoint.
+\end{proof}
+
+\begin{definition}[Compact set and velocities]
+  \label{def:jams_quaternion_velocities}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.quaternionK, BMSZ.Theory.Paper.JAMS.Minimal.CompactVelocity}
+  \leanok
+  Let $K$ be the image of the quaternionic unitary group in
+  $\mathrm{GL}_m(\mathbb H)$. A velocity for $K$ is given by a
+  continuous one-parameter subgroup preserving $K$ by right
+  multiplication, with the specified complex matrix derivative at zero.
+\end{definition}
+
+\begin{theorem}[A common compact set for the two families]
+  \label{thm:jams_quaternion_paths}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.quaternion_star_norm, BMSZ.Theory.Paper.JAMS.Minimal.quaternion_real_sum, BMSZ.Theory.Paper.JAMS.Minimal.quaternion_unitary_column}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.norm_column_le, BMSZ.Theory.Paper.JAMS.Minimal.compact_matrix_box, BMSZ.Theory.Paper.JAMS.Minimal.compact_unitary_subset}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.unitary_range_mul, BMSZ.Theory.Paper.JAMS.Minimal.skew_real_exponential, BMSZ.Theory.Paper.JAMS.Minimal.quaternion_column_length}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.quaternion_unitary_compact, BMSZ.Theory.Paper.JAMS.Minimal.quaternionK_compact, BMSZ.Theory.Paper.JAMS.Minimal.quaternionK_one}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.quaternionK_right, BMSZ.Theory.Paper.JAMS.Minimal.quaternion_exponential_velocity, BMSZ.Theory.Paper.JAMS.Minimal.compact_velocity_of_paired}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.quaternion_compact_paths}
+  \leanok
+  For every $m$ the set $K$ is compact and contains the identity.
+  All $P_{ij}$ and $Q_{ij}$ are velocities for this same $K$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Taking real parts of the diagonal of $A^*A=1$ shows that the sum
+  of squared entry norms in each column is one. The unitary equations
+  cut out a closed subset of a product of compact quaternionic
+  balls. The inclusion into the group of units is continuous because
+  inversion there is the adjoint. Exponentiate the preimages from
+  Lemma~\ref{lem:jams_quaternion_skew} over the reals. Their
+  exponentials are unitary. Differentiation through the real-linear
+  column map gives exactly the two families in the original basis.
+  To apply the maximum principle the shifted minor relations must
+  still be proved on the given representation.
+\end{proof}
+
+\section{Two ordinary coordinate circles}
+
+\begin{lemma}[Excluding half weights by a full return]
+  \label{lem:jams_ordinary_shift}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.half_integrating_factor, BMSZ.Theory.Paper.JAMS.Minimal.positive_half_return, BMSZ.Theory.Paper.JAMS.Minimal.negative_half_return}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.return_zero, BMSZ.Theory.Paper.JAMS.Minimal.shifted_factor_injective, BMSZ.Theory.Paper.JAMS.ordinary_shift}
+  \leanok
+  Suppose $iA$ generates a weak flow $u$ with $u(2\pi)=1$
+  on a complex space with separating dual. If
+  $\exp(-2\pi i a)=-1$, then $A-a$ is injective.
+  This applies to $a=\frac12$ and $a=-\frac12$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $Av=av$ and a continuous functional $L$, the right
+  derivative of $f(t)=L(u(t)v)$ is $ia f(t)$. Hence
+  $\exp(-iat) f(t)$ is constant. A full turn gives
+  $-f(0)=f(0)$. Separation gives $v=0$.
+\end{proof}
+
+\begin{theorem}[The shifted product on a finite subspace]
+  \label{thm:jams_ordinary_pair}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.injective_product, BMSZ.Theory.Paper.JAMS.Minimal.left_factor_bijective, BMSZ.Theory.Paper.JAMS.Minimal.conjugate_translation}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.trace_translation_absurd, BMSZ.Theory.Paper.JAMS.ordinary_pair_obstruction}
+  \leanok
+  Suppose $iA$ and $iB$ have the ordinary return of
+  Lemma~\ref{lem:jams_ordinary_shift}. Suppose also
+  $[A,E]=E$ and $EF=(A-\frac12)(B+\frac12)$.
+  There is no nonzero finite-dimensional subspace stable
+  under $A,E,F$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The two shifted factors are injective on the whole space.
+  Thus $EF$ restricts to an injection on the subspace.
+  In finite dimension it is surjective, so $E$ is invertible
+  there. The commutator equation gives $E(A+1)E^{-1}=A$
+  on the subspace. Taking traces contradicts positive dimension.
+  An application has to verify both return values.
+\end{proof}
+
+\section{One finite piece for all compact directions}
+
+\begin{lemma}[A nonzero compact finite vector]
+  \label{lem:jams_compact_finite}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.finite_from_detection, BMSZ.Theory.Paper.JAMS.compact_finite_vector}
+  \leanok
+  Let $K$ be a second countable compact Hausdorff group with a
+  homomorphism into the acting group. Suppose the induced orbit
+  maps are continuous and the nonzero complex space is complete,
+  Hausdorff, first countable and polynormable. Some nonzero vector
+  has finite-dimensional $K$-orbit span.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use normalized Haar measure, right invariant by uniqueness.
+  Completeness gives the averages for all continuous kernels.
+  The algebra of finite translation kernels separates points
+  by the compact Peter--Weyl theorem. The compact detection
+  theorem therefore gives vanishing everywhere for a continuous
+  functional that kills the finite vectors. Apply this to a
+  functional nonzero on a chosen vector.
+\end{proof}
+
+\begin{lemma}[Weak derivatives in a finite piece]
+  \label{lem:jams_finite_weak}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.vanishing_derivative, BMSZ.Theory.Paper.JAMS.Minimal.zero_from_real_bound, BMSZ.Theory.Paper.JAMS.Minimal.separate_finite_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.finite_weak_stable}
+  \leanok
+  A weak generator preserves each finite-dimensional subspace
+  stable under its entire flow on a Hausdorff polynormable space.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A point outside the closed subspace can be strictly separated
+  by the real part of a continuous complex linear functional.
+  Scaling by complex numbers shows that the functional vanishes
+  on the subspace. Its derivative along each orbit in that
+  subspace is zero. This excludes a generator value outside it.
+\end{proof}
+
+\begin{theorem}[Simultaneous stability]
+  \label{thm:jams_compact_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.orbit_in_span, BMSZ.Theory.Paper.JAMS.Minimal.piece_nontrivial, BMSZ.Theory.Paper.JAMS.Minimal.span_stable}
+  \lean{BMSZ.Theory.Paper.JAMS.finite_compact_piece}
+  \leanok
+  In the setting of Lemma~\ref{lem:jams_compact_finite} there
+  exists one nonzero finite-dimensional complex subspace
+  invariant under $K$ and every weak generator for which each
+  flow operator comes from $K$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the span of the orbit given by
+  Lemma~\ref{lem:jams_compact_finite}. The identity puts the
+  nonzero vector in the span. The multiplication law preserves
+  the generating set and hence the span. Now apply
+  Lemma~\ref{lem:jams_finite_weak} to each such flow.
+\end{proof}
+
+\section{The full result in signature $(1,1)$}
+
+\begin{definition}[Cayley coordinates on the given action]
+  \label{def:jams_cayley_full}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.cayleyFull, BMSZ.Theory.Paper.JAMS.RankTwo.splitMatrix}
+  \leanok
+  Regard $C$ as a member of the full linear group using the
+  inverse $D$. For either phase convention put $m'(g)=D m(g) C$,
+  where $m$ is the defining matrix of the projected isometry.
+\end{definition}
+
+\begin{lemma}[Transport of the infinitesimal equations]
+  \label{lem:jams_split_differential}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.transport_conjugated_path, BMSZ.Theory.Paper.JAMS.RankTwo.transport_real_derivative, BMSZ.Theory.Paper.JAMS.RankTwo.transport_original_path}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.split_matrix_lift, BMSZ.Theory.Paper.JAMS.RankTwo.split_differential, BMSZ.Theory.Paper.JAMS.RankTwo.split_matrix_flow}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.lifted_flow, BMSZ.Theory.Paper.JAMS.RankTwo.lifted_transport}
+  \leanok
+  Suppose the given differential for $m$ is killed by the
+  special ideal for $[1,1]$. There is a differential for $m'$
+  killed by the same ideal. Each lifted path has the weak
+  derivative of its real model in these coordinates. In a
+  space with separating dual, the lifted adjoint formula
+  also holds for conjugation by each element of the image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Precompose the differential by the adjoint automorphism
+  attached to $C$. Full group invariance preserves the ideal.
+  On each lift, $D m(g) C$ is the original real matrix.
+  Apply this equality also to the conjugated path and compare
+  all continuous linear functionals on the two derivatives.
+\end{proof}
+
+\begin{theorem}[Both groups in signature $(1,1)$]
+  \label{thm:jams_unitary_one_one}
+  \lean{BMSZ.Theory.Paper.JAMS.unitary_split_singular, BMSZ.Theory.Paper.JAMS.unitary_one_one}
+  \leanok
+  Every special action in signature $(1,1)$ on the ordinary
+  group or its determinant cover is unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $[1,1]$ apply Lemma~\ref{lem:jams_split_differential}
+  to the rotation, dilation and two shears. Conjugation by
+  dilations gives the two root equations. Conjugation by
+  rotations and lower shears supplies the coefficient equations.
+  The height estimate of Lemma~\ref{lem:jams_split_flows}
+  and the single representative of Theorem~\ref{thm:jams_unitary_translates}
+  complete the hypotheses of Lemma~\ref{lem:jams_split_criterion}.
+  Simplicity and growth are those of the given group action.
+  The only other partition is $[2]$, covered by the single row theorem.
+\end{proof}
+
+\begin{definition}[Remaining unitary signatures]
+  \label{def:jams_remaining_unitary}
+  \lean{BMSZ.Theory.Paper.JAMS.RemainingUnitaryStatement}
+  \leanok
+  Retain partitions with at least two rows, $p,q>0$ and
+  $p+q\geq3$. For the genuine case require even $p+q$.
+\end{definition}
+
+\begin{theorem}[Reduction after signature $(1,1)$]
+  \label{thm:jams_reduced_one_one}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.small_indefinite_signature, BMSZ.Theory.Paper.JAMS.RankTwo.cover_even_or_odd, BMSZ.Theory.Paper.JAMS.RankTwo.all_small_and_remaining}
+  \lean{BMSZ.Theory.Paper.JAMS.multirow_unitary_iff_remaining, BMSZ.Theory.Paper.JAMS.reduced_one_one}
+  \leanok
+  Theorem 2.1 is equivalent to the conjunction of the remaining
+  linear cases, Definition~\ref{def:jams_remaining_unitary}
+  and the positive real rank classical cases.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restriction gives necessity. An indefinite signature of size
+  at most two is $(1,1)$. Apply Theorem~\ref{thm:jams_unitary_one_one}
+  there and exclude genuine odd size by Theorem~\ref{thm:jams_odd_genuine}.
+  Combine the resulting equivalence with the reduction for the
+  full real group in size two.
+\end{proof}
+
+\section{Compact pairs in an ordinary unitary signature}
+
+\begin{definition}[Compact flow with a specified return]
+  \label{def:jams_ordinary_flow}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.OrdinaryFlow, BMSZ.Theory.Paper.JAMS.Minimal.blockAction}
+  \leanok
+  In the ordinary group require an actual one-parameter subgroup
+  in the compact part with the stated weak generator. For a
+  coordinate circle also require return to the group identity at
+  $2\pi$. Apply the differential to block matrices by reindexing
+  both axes in the original sum order.
+\end{definition}
+
+\begin{lemma}[From a skew direction to a compact flow]
+  \label{lem:jams_ordinary_flow}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.entry_reindex, BMSZ.Theory.Paper.JAMS.Minimal.block_entry, BMSZ.Theory.Paper.JAMS.Minimal.ordinary_identity}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.positive_skew_line, BMSZ.Theory.Paper.JAMS.Minimal.ordinary_flow_of_skew}
+  \leanok
+  Suppose the given differential differentiates the original
+  matrix action. A skew Hermitian block matrix commuting with the
+  signature matrix gives a compact flow. A return of the matrix
+  exponential gives a return in the ordinary group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Commutation gives the infinitesimal signed form equation.
+  Lift the exponential by the signature path theorem. Positive
+  skew symmetry places each value in the compact part.
+  Differentiate each coordinate after the prescribed reindexing.
+  The ordinary scalar is one, so projection determines the lift.
+\end{proof}
+
+\begin{theorem}[Two indices of the same sign]
+  \label{thm:jams_ordinary_compact_pair}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.two_in_one_block, BMSZ.Theory.Paper.JAMS.Minimal.signed_single_commute, BMSZ.Theory.Paper.JAMS.Minimal.root_difference_skew}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.root_imaginary_skew, BMSZ.Theory.Paper.JAMS.Minimal.imaginary_entry_skew, BMSZ.Theory.Paper.JAMS.Minimal.coordinate_line_diagonal}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.coordinate_diagonal_period, BMSZ.Theory.Paper.JAMS.Minimal.recover_pair_in_span, BMSZ.Theory.Paper.JAMS.ordinary_diagonal}
+  \lean{BMSZ.Theory.Paper.JAMS.ordinary_root_flows, BMSZ.Theory.Paper.JAMS.ordinary_compact_pair}
+  \leanok
+  For each ordinary signature with $p+q\geq3$ there are
+  distinct indices $a,b$ with the same sign and compact flows
+  for $i E_{aa}$, $i E_{bb}$, $E_{ab}-E_{ba}$ and
+  $i(E_{ab}+E_{ba})$ on the given action. Both diagonal flows
+  return at $2\pi$. A complex subspace stable under the last
+  two generators is stable under both opposite root operators.
+\end{theorem}
+\begin{proof}
+  \leanok
+  One block has at least two coordinates. Matrix units in that
+  block commute with the metric and the four combinations are
+  skew Hermitian. Apply Lemma~\ref{lem:jams_ordinary_flow}.
+  Exponentiate the diagonal entries individually and use
+  $\exp(2\pi i)=1$. Recover the two root operators by complex
+  linear combinations of the last two generators.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet
