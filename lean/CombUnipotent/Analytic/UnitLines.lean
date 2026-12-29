@@ -9,6 +9,14 @@ open LieModule Module Filter Topology
 open scoped Real
 attribute [local instance] BMSZ.Counting.Analytic.assocComplexLie
 
+theorem unit_exp_continuous {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R] :
+    Continuous (unitExp : R → Rˣ) := by
+  letI : NormedAlgebra ℚ R := NormedAlgebra.restrictScalars ℚ ℂ R
+  apply Units.continuous_iff.mpr
+  constructor
+  · exact NormedSpace.exp_continuous
+  · exact (NormedSpace.exp_continuous : Continuous (NormedSpace.exp : R → R)).comp continuous_neg
+
 theorem unit_exp_zero {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R] :
     unitExp (0 : R) = 1 := by
   letI : NormedAlgebra ℚ R := NormedAlgebra.restrictScalars ℚ ℂ R
@@ -23,6 +31,14 @@ theorem unit_exp_conjugate {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [Com
   apply Units.ext
   exact NormedSpace.exp_units_conj u x
 
+theorem unit_exp_line {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R] (x : R)
+    (s t : ℂ) :
+    unitExp ((s+t) • x) = unitExp (s • x) * unitExp (t • x) := by
+  letI : NormedAlgebra ℚ R := NormedAlgebra.restrictScalars ℚ ℂ R
+  rw [add_smul]
+  apply Units.ext
+  exact NormedSpace.exp_add_of_commute (((Commute.refl x).smul_left s).smul_right t)
+
 theorem unit_exp_centralizes {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
     {x y : R} (h : Commute x y) :
     unitAdj R (unitExp x) y = y := by
@@ -31,6 +47,12 @@ theorem unit_exp_centralizes {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [C
     SemiconjBy.exp_right h.symm
   change (↑(unitExp x) : R) * y * (↑((unitExp x)⁻¹) : R) = y
   rw [← hc, mul_assoc, Units.mul_inv, mul_one]
+
+theorem unit_exp_intertwine {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
+    {a x y : R} (h : SemiconjBy a x y) :
+    a * ↑(unitExp x) = (↑(unitExp y) : R) * a := by
+  letI : NormedAlgebra ℚ R := NormedAlgebra.restrictScalars ℚ ℂ R
+  exact SemiconjBy.exp_right h
 
 theorem unit_exp_scalar {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R] (z : ℂ) :
     (↑(unitExp (algebraMap ℂ R z)) : R) = algebraMap ℂ R (Complex.exp z) := by

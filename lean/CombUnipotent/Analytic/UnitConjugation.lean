@@ -23,6 +23,10 @@ theorem unit_conjugate_power {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] (u
     unitAdj R u (x^n) = (unitAdj R u x)^n := by
   exact map_pow (MulSemiringAction.toAlgEquiv ℂ R (ConjAct.toConjAct u)) x n
 
+theorem scalar_fixed_units {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] (u : Rˣ) (z : ℂ) :
+    unitAdj R u (algebraMap ℂ R z) = algebraMap ℂ R z := by
+  exact (MulSemiringAction.toAlgEquiv ℂ R (ConjAct.toConjAct u)).commutes z
+
 theorem adjoint_unit_weight {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] (u : Rˣ) (v : R) (a : ℂ) :
     unitAdj R u v = a • v ↔ (u : R) * v = a • (v * (u : R)) := by
   change (u : R) * v * (↑(u⁻¹) : R) = a • v ↔ _

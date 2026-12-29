@@ -15,6 +15,12 @@ theorem leftOp_product {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] (x y : R
   intro v
   exact mul_assoc x y v
 
+theorem rightOp_product {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] (x y : R) :
+    rightOp (x * y) = rightOp y * rightOp x := by
+  apply ContinuousLinearMap.ext
+  intro v
+  exact (mul_assoc v x y).symm
+
 theorem rightOp_pow {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] (x v : R) (n : ℕ) :
     (rightOp x ^ n) v = v * x ^ n := by
   induction n with
@@ -25,6 +31,13 @@ theorem rightOp_pow {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] (x v : R) (
     rw [pow_succ' (rightOp x), pow_succ x]
     change (rightOp x ^ n) v * x = v * (x ^ n * x)
     rw [ih, mul_assoc]
+
+theorem regular_commute {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] (x y : R) :
+    Commute (leftOp x) (rightOp y) := by
+  change leftOp x * rightOp y = rightOp y * leftOp x
+  apply ContinuousLinearMap.ext
+  intro v
+  exact (mul_assoc x v y).symm
 
 theorem regular_exponential_split {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
     (x y : R) :
