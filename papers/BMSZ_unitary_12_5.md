@@ -21,7 +21,7 @@ This issue is independent of the sign issue for $J,L$ in §4. Below we distingui
 
 Take $U(2,1)$ with dual partition $(1,1,1)$. There is exactly one painting $\bullet\bullet r$,
 which descends successively to $sr,r,\varnothing$. The successive groups are
-$U(2,1),\widetilde U(1,1),U(1,0),\widetilde U(0,0)$。
+$U(2,1),\widetilde U(1,1),U(1,0),\widetilde U(0,0)$.
 For admissibility, uniqueness and descent, see [Example.lean](../lean/CombUnipotent/Fock/Example.lean).
 
 Restrict the oscillator representations $X,Y$ used in two successive steps to the common $\widetilde U(1,1)$.
@@ -71,7 +71,7 @@ For the lower-level representation $P$ actually occurring in the recursion, one 
 $E:P\longrightarrow P^\vee$, a complex-linear topological isomorphism satisfying
 $E P(h)=P^\vee(\theta h) E$. One can then specify the action of $g\otimes\bar h$ explicitly and retain the original recursion.
 Indeed, $1\widehat\otimes E$ transforms the diagonal action under the conjugate convention into
-$\omega(g,\theta h)\widehat\otimes P^\vee(\theta h)$。
+$\omega(g,\theta h)\widehat\otimes P^\vee(\theta h)$.
 Since $\theta$ is surjective, the closed subspace of relations generated as $h$ ranges over the smaller group is exactly the closed subspace of relations for the ordinary action paired with the smooth contragredient.
 Thus the two Hausdorff quotients are equivariantly isomorphic, and induction over the steps gives the same recursive result. See
 [closed relations and tensor extension](../lean/CombUnipotent/Fock/CovariantTransfer.lean)

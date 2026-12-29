@@ -75,7 +75,7 @@ In what follows, $a$ denotes `countPBP` and $m$ denotes the total number of prim
 For empty D, calling the function that reads the shape directly fails before the verification loop begins. Using only the dictionary and the package enumeration still gives a unique empty diagram. Failure of the comparison between the two enumerations does not imply an error in the recursive count.
 
 [The original 27 inputs](../../../standalone.py#L3684) have been recorded in their original order in
-[LegacyExamples](../../CombUnipotent/CountingProof/LegacyExamples.lean)。
+[LegacyExamples](../../CombUnipotent/CountingProof/LegacyExamples.lean).
 Lean proves that all these inputs are valid. Comparing the two entry points used in the original test gives 11 matches and 16 discrepancies.
 These 16 cases are precisely the inputs for which at least one primitive pair can be selected. When the package's full enumeration is checked against the dictionary,
 all 27 cases satisfy the verification conditions. This comparison concerns the mathematical results of the branches above. The original script was not run.

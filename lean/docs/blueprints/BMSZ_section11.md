@@ -74,7 +74,7 @@ This is the statement of Lemma 11.3 on page 77 of JAMS. In the example [s,r], th
 The common exponent for the two steps is (p_t − q_t)/2. See [formulas and signs](../../blueprint/src/chapters/lemma_11_5.tex).
 When the first step has multiple branches, the next step acts term by term. If both split branches are nonempty, their first entries have different absolute values.
 The explicit [proof for extended parameters](../../blueprint/src/chapters/nonvanishing.tex) uses
-`DualPart.lemma_11_5_a`、`DualPart.lemma_11_5_b`、`DualPart.prop_11_7_split`
+`DualPart.lemma_11_5_a`, `DualPart.lemma_11_5_b`, `DualPart.prop_11_7_split`
 and `DualPart.prop_11_8`, and handles inputs with fewer than two steps separately.
 
 ## Corrections to Lemmas 11.9–11.10

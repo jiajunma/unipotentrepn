@@ -11,11 +11,11 @@ Reference: [BMSZb] Section 10.2, Lemma 10.3.
 ## 0. Notation
 
 - Type M PBP τ = (P, Q, M), where P has symbols {•, s, c} and Q has symbols {•, r, d}.
-- layerOrd: •=0, s=1, r=2, c=3, d=4。
+- layerOrd: •=0, s=1, r=2, c=3, d=4.
 - translateM: •↔•, s↔r, c↔d. That is, translateM establishes a correspondence between {•,s,c} and {•,r,d}.
 - c_k(X) := X.colLen(k-1) (1-based column numbering). Here we use 0-based indexing, P.colLen(j).
-- PBP axioms: sym_P, sym_Q, dot_match, mono_P, mono_Q, row_s, row_r, col_c_P, col_c_Q, col_d_P, col_d_Q。
-- layerMonotone(D) := ∀ i₁ j₁ i₂ j₂, i₁≤i₂ → j₁≤j₂ → (i₂,j₂) ∈ D.shape → D.paint(i₁,j₁).lo ≤ D.paint(i₂,j₂).lo。
+- PBP axioms: sym_P, sym_Q, dot_match, mono_P, mono_Q, row_s, row_r, col_c_P, col_c_Q, col_d_P, col_d_Q.
+- layerMonotone(D) := ∀ i₁ j₁ i₂ j₂, i₁≤i₂ → j₁≤j₂ → (i₂,j₂) ∈ D.shape → D.paint(i₁,j₁).lo ≤ D.paint(i₂,j₂).lo.
   Note that (i₁,j₁) need not lie in shape. If it lies outside, then paint = •(lo=0), and the condition holds automatically.
 
 ---
@@ -26,8 +26,8 @@ Let τ be a type M PBP with P.shape = μP and Q.shape = μQ.
 
 Let p = P.colLen(0), q = Q.colLen(0). The conditions for both shapes to remain Young diagrams after swapping the first columns are
 
-- q ≥ P.colLen(1)。
-- p ≥ Q.colLen(1)。
+- q ≥ P.colLen(1).
+- p ≥ Q.colLen(1).
 
 The first condition ensures that the first column of the new left diagram is at least as long as the second, and the second condition ensures the same for the new right diagram. The remaining columns retain their original monotonicity on each side.
 For shape shifting over an arbitrary choice set, see [Pairwise Shape Shifting](../../blueprint/src/chapters/pair_shift.tex).
@@ -60,8 +60,8 @@ T(τ).Q.paint(i, j+1) = τ.Q.paint(i, j+1)
 ```
 
 **paint_outside**: If (i,j) ∉ shape, then paint = •.
-- (i,0) ∉ μP' → (i,0) ∉ μQ → τ.Q.paint(i,0) = • → translateM(•) = •。✓
-- (i,j+1) ∉ μP' → (i,j+1) ∉ μP → τ.P.paint(i,j+1) = •。✓
+- (i,0) ∉ μP' → (i,0) ∉ μQ → τ.Q.paint(i,0) = • → translateM(•) = •.✓
+- (i,j+1) ∉ μP' → (i,j+1) ∉ μP → τ.P.paint(i,j+1) = •.✓
 - Similarly for Q'. ✓
 
 ---
@@ -103,8 +103,8 @@ We must prove ∀ i₁ j₁ i₂ j₂, i₁≤i₂ → j₁≤j₂ → (i₂,j�
 T(τ).P(i,j) = P(i,j). This follows from the original mono_P and (i₂,j₂) ∈ μP' ↔ (i₂,j₂) ∈ μP (j₂ ≥ 1). ✓
 
 **Case 2: j₁ = 0, j₂ = 0** (both points in col 0)
-T(τ).P(i₁,0) = translateM(Q(i₁,0))，T(τ).P(i₂,0) = translateM(Q(i₂,0))。
-(i₂,0) ∈ μP' → (i₂,0) ∈ μQ → (i₂,0) ∈ τ.Q.shape。
+T(τ).P(i₁,0) = translateM(Q(i₁,0)), T(τ).P(i₂,0) = translateM(Q(i₂,0)).
+(i₂,0) ∈ μP' → (i₂,0) ∈ μQ → (i₂,0) ∈ τ.Q.shape.
 
 - If (i₁,0) ∈ μQ, then Q(i₁,0), Q(i₂,0) ∈ {•,r,d}.
   The original mono_Q gives Q(i₁,0).lo ≤ Q(i₂,0).lo.
@@ -118,9 +118,9 @@ j₁ ≥ 1 > 0 = j₂ contradicts j₁ ≤ j₂. Impossible.
 
 **Case 4: j₁ = 0, j₂ ≥ 1** (col 0 → col ≥ 1, **key case**)
 
-T(τ).P(i₁,0) = translateM(Q(i₁,0))。
-T(τ).P(i₂,j₂) = P(i₂,j₂)（j₂ ≥ 1）。
-(i₂,j₂) ∈ μP' → (i₂,j₂) ∈ μP → (i₂,j₂) ∈ τ.P.shape。
+T(τ).P(i₁,0) = translateM(Q(i₁,0)).
+T(τ).P(i₂,j₂) = P(i₂,j₂) (j₂ ≥ 1).
+(i₂,j₂) ∈ μP' → (i₂,j₂) ∈ μP → (i₂,j₂) ∈ τ.P.shape.
 
 **Sub-case 4a**: (i₁,0) ∉ μP' (i.e., (i₁,0) ∉ μQ)
 T(τ).P(i₁,0) = • (paint_outside), lo = 0 ≤ any value. ✓
@@ -137,7 +137,7 @@ Q(i₁,0) ∈ {•,r,d}. There are three cases.
 
   For dot_match (original), we have Q(i₁,0) ≠ • and (i₁,0) ∈ μQ. Also, (i₁,0) ∈ μP.
   Hence P(i₁,0) ≠ • (otherwise the LHS of dot_match would hold and the RHS would fail).
-  P(i₁,0) ∈ {s,c}，lo ≥ 1。
+  P(i₁,0) ∈ {s,c}, lo ≥ 1.
   The original mono_P gives P(i₁,0).lo ≤ P(i₂,j₂).lo (since i₁≤i₂, 0≤j₂, (i₂,j₂) ∈ μP).
   Hence P(i₂,j₂).lo ≥ 1 = translateM(r).lo. ✓
 
@@ -151,7 +151,7 @@ Q(i₁,0) ∈ {•,r,d}. There are three cases.
     First prove (i₁,1) ∈ μP. By the lower set property, since (i₁,1) ≤ (i₂,j₂) (i₁≤i₂, 1≤j₂), (i₂,j₂) ∈ μP → (i₁,1) ∈ μP.
 
     The value of P(i₁,1):
-    - P(i₁,1).lo ≥ P(i₁,0).lo = 1（mono_P）
+    - P(i₁,1).lo ≥ P(i₁,0).lo = 1 (mono_P)
     - P(i₁,1) ≠ s (by **row_s**, P(i₁,0) = s and each row contains at most 1 s)
     - P(i₁,1) ∈ {•,s,c} \ {s} and lo ≥ 1.
       • has lo=0 < 1 and is excluded. s has already been excluded. This leaves c(lo=3).
@@ -178,7 +178,7 @@ The argument is completely symmetric to mono_P, with the roles of P↔Q intercha
 - The remaining structure is identical
 
 Specifically, in Case 4b, P(i₁,0) = c → translateM = d(lo=4), and we need Q(i₂,j₂).lo ≥ 4:
-- Q(i₁,0) ∈ {r,d}（dot_match）
+- Q(i₁,0) ∈ {r,d} (dot_match)
 - If Q(i₁,0) = d(lo=4), mono_Q gives the result directly. ✓
 - If Q(i₁,0) = r(lo=2), then (i₁,1) ∈ μQ (lower set). Q(i₁,1) ≠ r (**row_r**), Q(i₁,1).lo ≥ 2, Q(i₁,1) ∈ {•,r,d} \ {r} and lo ≥ 2. • is excluded (lo=0), and r is excluded. This leaves d(lo=4). mono_Q gives the result. ✓
 
@@ -195,18 +195,18 @@ Hence s occurs only in T(τ).P. We must prove that each row of T(τ).P contains 
 Suppose T(τ).P(i,j₁) = s and T(τ).P(i,j₂) = s, with j₁ < j₂.
 
 **Case j₁ = 0, j₂ ≥ 1**:
-- T(τ).P(i,0) = translateM(Q(i,0)) = s → Q(i,0) = r。
-- T(τ).P(i,j₂) = P(i,j₂) = s。
+- T(τ).P(i,0) = translateM(Q(i,0)) = s → Q(i,0) = r.
+- T(τ).P(i,j₂) = P(i,j₂) = s.
 
   By dot_match (original), Q(i,0) = r ≠ • → P(i,0) ≠ • (if (i,0) ∈ μP).
-  P(i,0) ∈ {s,c}。
+  P(i,0) ∈ {s,c}.
 
   - If P(i,0) = s, the original row_s → P(i,j₂) ≠ s (j₂ ≥ 1 ≠ 0). Contradiction. ✓
   - If P(i,0) = c(lo=3), mono_P → P(i,j₂).lo ≥ 3. But s.lo = 1 < 3. Contradiction. ✓
   - If (i,0) ∉ μP (i.e., p ≤ i < q, sub-case 4c), then P(i,j₂) = • (by the same argument as in 4c, i ≥ p ≥ P.colLen(j₂)). s ≠ •. Contradiction. ✓
 
 **Case j₁ ≥ 1, j₂ ≥ 1**:
-T(τ).P(i,j₁) = P(i,j₁) = s，T(τ).P(i,j₂) = P(i,j₂) = s。
+T(τ).P(i,j₁) = P(i,j₁) = s, T(τ).P(i,j₂) = P(i,j₂) = s.
 The original row_s → j₁ = j₂ and side₁ = side₂. ✓
 
 ### 3.7 row_r: At most 1 r per row (across T(τ).P and T(τ).Q)
@@ -216,7 +216,7 @@ The argument uses row_r + mono_Q and is completely symmetric. ✓
 
 ### 3.8 col_c_P: At most 1 c per column of T(τ).P
 
-- **col 0**: T(τ).P(i,0) = translateM(Q(i,0)) = c ↔ Q(i,0) = d。
+- **col 0**: T(τ).P(i,0) = translateM(Q(i,0)) = c ↔ Q(i,0) = d.
   By the original col_d_Q, at most 1 d per column of Q → at most 1 d in col 0 → at most 1 c after translateM. ✓
 
 - **col j ≥ 1**: T(τ).P(i,j) = P(i,j). Use the original col_c_P. ✓
@@ -233,14 +233,14 @@ The range of T(τ).P is {•,s,c} (allowed set on the left in type M). **It cont
 
 ### 3.11 col_d_Q: At most 1 d per column of T(τ).Q
 
-- **col 0**: T(τ).Q(i,0) = translateM(P(i,0)) = d ↔ P(i,0) = c。
+- **col 0**: T(τ).Q(i,0) = translateM(P(i,0)) = d ↔ P(i,0) = c.
   The original col_c_P → at most 1 c in col 0 → at most 1 d after translateM. ✓
 
 - **col j ≥ 1**: T(τ).Q(i,j) = Q(i,j). Use the original col_d_Q. ✓
 
 ---
 
-## 4. Involution（T ∘ T = id）
+## 4. Involution (T ∘ T = id)
 
 Let τ' = T(τ). Then T(τ') satisfies the following:
 - T(τ').P.paint(i,0) = translateM(τ'.Q.paint(i,0)) = translateM(translateM(τ.P.paint(i,0))) = τ.P.paint(i,0)

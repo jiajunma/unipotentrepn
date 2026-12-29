@@ -36,7 +36,7 @@ is equivalent to having four rows of equal positive length starting at $i$. Ever
 In types $C,M$, row 1 does not independently trigger a check.
 
 The Lean theorem stated directly in terms of rows is
-[`ordinaryCycle_injective_iff_rows`](../../CombUnipotent/MYD/ACCollisionIff.lean)。
+[`ordinaryCycle_injective_iff_rows`](../../CombUnipotent/MYD/ACCollisionIff.lean).
 In the [six-type theorem](../../CombUnipotent/MYD/ACUniformLabels.lean),
 `allLabelCycles_injective_iff` handles both ordinary and starred types.
 In the [version with uniform marked diagrams](../../CombUnipotent/MYD/StarMarkLabels.lean),
