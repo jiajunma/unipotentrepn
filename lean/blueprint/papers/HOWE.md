@@ -306,14 +306,22 @@ in [#40](https://github.com/jiajunma/unipotentrepn/issues/40).
    $L_q(v)\le Rq(v)$. The [algebraic injection](../../CombUnipotent/Howe/InjectiveLength.lean)
    preserves the finite length argument before the inverse is known
    to be continuous.
-2. Use products of lifted one-parameter subgroups to smooth at scale
-   $h$. Compute the effect of each rescaled Lie derivative by
-   integration by parts in these coordinates
+2. [Strong line derivatives](../../CombUnipotent/Howe/StrongDerivative.lean)
+   are proved in the lifted coordinates. For every Schwartz test the
+   [smoothing](../../CombUnipotent/Howe/ScaleIntegral.lean) uses a
+   smooth window on the scaled coordinate. The exact [integration by
+   parts formula](../../CombUnipotent/Howe/ScaleParts.lean) gives
+   the [leading term of each word](../../CombUnipotent/Howe/ScaledWord.lean)
+   assuming the zeroth order coefficients converge for all tests
    ([#117](https://github.com/jiajunma/unipotentrepn/issues/117)).
-   Show that invariant trace tensors give operators satisfying monic
-   polynomials on the smooth representation. Every real covector
-   annihilating the leading symbols should have zero in its coadjoint
-   orbit closure ([#118](https://github.com/jiajunma/unipotentrepn/issues/118)).
+   The [ordered trace operators](../../CombUnipotent/Howe/TraceCentral.lean)
+   satisfy monic polynomials on the complete representation.
+   [Their first $d$ symbols](../../CombUnipotent/Howe/TraceSymbol.lean)
+   detect nilpotence, where $d$ is the complex dimension of the
+   defining space. [Minimizing the squared norm](../../CombUnipotent/Howe/TraceMinimum.lean)
+   proves contraction in the real group. The [equations in product coordinates](../../CombUnipotent/Howe/TraceFrequency.lean)
+   include all classical forms, arbitrary finite covers and zero ranks
+   ([#118](https://github.com/jiajunma/unipotentrepn/issues/118)).
 3. Seek a polynomial bound on $C(R)$ by contradiction. At scales
    where the ratio $C(R)/C(R/2)$ is unbounded, rescale at $h=1/R$.
    The proposed limit seminorms on test functions should have
@@ -321,15 +329,20 @@ in [#40](https://github.com/jiajunma/unipotentrepn/issues/40).
    should exclude a neighborhood of zero for every conjugate, while
    the central equations force support on the common characteristic
    set ([#119](https://github.com/jiajunma/unipotentrepn/issues/119)).
-4. Given a bound of order $N$, take a compact smoothing $A_h$ of
-   mass one and use $B_h=1-(1-A_h)^{2N+2}$. Each application of
-   $1-A_h$ should gain a factor $h$ at the cost of passing to another
-   continuous seminorm. This gives the high-order cancellation by
-   iteration. Apply the polynomial comparison with $R=h^{-2}$ to
-   successive differences of $B_h$. The first derivative estimate
-   should give an error $C h q(v)$, allowing absorption after summing
-   at small dyadic scales. This would give continuity in the range
-   topology ([#120](https://github.com/jiajunma/unipotentrepn/issues/120)).
+4. Given a polynomial bound of order $N$,
+   [uniform induction and closed range](../../CombUnipotent/Howe/InducedTopology.lean)
+   now follow by a [dyadic comparison](../../CombUnipotent/Howe/DyadicBound.lean)
+   ([#120](https://github.com/jiajunma/unipotentrepn/issues/120)).
+   Take the [local smoothing](../../CombUnipotent/Howe/SmoothKernel.lean)
+   $A_h$ of mass one and use $B_h=1-(1-A_h)^{2N+1}$.
+   [Iteration](../../CombUnipotent/Howe/PowerApproximation.lean)
+   gains one factor of $h$ for each application of $1-A_h$ at
+   the cost of passing to a larger continuous seminorm. The comparison
+   with $R=h^{-2}$ on successive differences of $B_h$ leaves a
+   summable error, and one fixed initial scale permits absorption.
+   This gives the needed cancellation for the dyadic argument.
+   The estimate for arbitrary prescribed moments in #117 and the
+   passage to the quotient of the relation in #120 are separate.
 
 ## Joint lowest spaces
 

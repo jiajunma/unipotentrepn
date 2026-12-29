@@ -823,3 +823,147 @@ Casselman--Wallach source in the target smooth category.
   kernels separate its limit by Peter--Weyl and Stone--Weierstrass.
   This contradicts absolute value one at the identity.
 \end{proof}
+
+\begin{lemma}[Differentiation on the real cover]
+  \label{lem:hw_coordinate_derivative}
+  \lean{BMSZ.Howe.Scale.coordinate_derivative, BMSZ.Howe.Scale.Coordinates.jac_zero, BMSZ.Howe.Scale.Coordinates.jac_lift, BMSZ.Howe.Scale.Coordinates.chart_line, BMSZ.Howe.Scale.Coordinates.covariance, BMSZ.Howe.Scale.strong_chart_line}
+  \leanok
+  \uses{lem:hw_real_axes}
+  Write $w$ for the ordered exponential coordinates, $P$ for the
+  linear coordinate projection and $D(u)=\sum_j u_jD_j$ for the
+  corresponding differential. For a path through the identity with
+  matrix derivative $Y$, every scalar coefficient has derivative
+  $L(D(PY)v)$ at zero. Let $J(z)$ be the projection of the right
+  logarithmic derivative of the matrix of $w$ at $z$. Then $J(0)=1$.
+  The orbit map $z\mapsto\pi(w(z))v$ has strong line derivative
+  $D(J(z)u)\pi(w(z))v$ in direction $u$. The differentials are
+  covariant under conjugation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the local inverse for the projected product to differentiate
+  a path at the identity. In each product step move the factor at
+  zero into the test functional and use its continuous infinitesimal
+  generator. Right translation reduces a general point to the
+  identity and conjugation gives covariance. The vector representing
+  each weak derivative on a line varies continuously. Apply a norming
+  functional for each seminorm to the difference from the first
+  order approximation and use the scalar mean value bound.
+\end{proof}
+
+\begin{lemma}[Scaled integration by parts]
+  \label{lem:hw_scale_parts}
+  \lean{BMSZ.Howe.Scale.Window.smear, BMSZ.Howe.Scale.Window.applied, BMSZ.Howe.Scale.Window.smear_bound, BMSZ.Howe.Scale.Window.parts, BMSZ.Howe.Scale.Window.scaled_generator}
+  \leanok
+  \uses{lem:hw_coordinate_derivative,lem:hw_controlled}
+  Choose a smooth extension $H$ of the inverse of $J$ near zero.
+  Let $a$ be a smooth compactly supported function with $JH=1$
+  on its support. For a Schwartz test $\varphi$ define
+  \[
+    S_h(a,\varphi)v=\int a(hz)\varphi(z)\pi(w(hz))v\,dz.
+  \]
+  For each controlled seminorm $q$ the result has seminorm at most
+  $C_{a,q}\|\varphi\|_1 q(v)$, uniformly in real $h$. Put
+  $b_j(z)=a(z)(H(z)u)_j$. For $h\ne0$,
+  \[
+    hD(u)S_h(a,\varphi)v
+       =-\sum_j\left(S_h(b_j,\partial_j\varphi)v+
+                      hS_h(\partial_j b_j,\varphi)v\right).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The strong orbit map is bounded in each seminorm on the compact
+  chart support. Integrate in the complete space by scalar tests.
+  Against a continuous functional integrate by parts in each coordinate
+  with weight $b_j(hz)\varphi(z)$. This weight is compactly supported
+  for $h\ne0$. The derivative of the orbit gives the columns of $J$.
+  Their sum with the prescribed weights gives $a(hz)u$ by $JH=1$.
+\end{proof}
+
+\begin{theorem}[Limit of rescaled differential operators]
+  \label{thm:hw_scaled_word}
+  \lean{BMSZ.Howe.Scale.Window.error_limit, BMSZ.Howe.Scale.window_limit, BMSZ.Howe.Scale.product_step, BMSZ.Howe.Scale.scaled_word}
+  \leanok
+  \uses{lem:hw_scale_parts}
+  Along any filter let $h_i\to0$ be eventually nonzero,
+  $q(v_i)=1$, and $|L_i|\leq q$. Suppose the coefficients
+  $L_i S_{h_i}(\chi,\varphi)v_i$ converge to $M(\varphi)$ for
+  each Schwartz test, with a fixed window $\chi=1$ near zero.
+  For every allowed window $a$ and every word $j_1,\ldots,j_m$,
+  \[
+    h_i^m L_i D_{j_m}\cdots D_{j_1}S_{h_i}(a,\varphi)v_i
+       \longrightarrow
+       a(0)(-1)^m M(\partial_{j_m}\cdots\partial_{j_1}\varphi).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  The bound from the preceding lemma dominates the scalar error
+  for $a-a(0)\chi$ by a constant times $|\varphi|$. Dominated
+  convergence in the real scale variable proves the empty word case.
+  Apply the integration formula to the first letter and induct on
+  the rest, varying the window and test. The differentiated window
+  has an extra factor $h_i$ and $H(0)$ is the identity.
+\end{proof}
+
+\begin{lemma}[Local smoothing with arbitrary cancellation order]
+  \label{lem:hw_smoothing}
+  \lean{BMSZ.Howe.Scale.profile, BMSZ.Howe.Scale.first_error, BMSZ.Howe.Scale.Window.uniform_bound, BMSZ.Howe.Scale.Window.natural, BMSZ.Howe.Scale.smoothing, BMSZ.Howe.Scale.Smoothing.intertwines, BMSZ.Howe.Scale.Smoothing.approx_bound, BMSZ.Howe.Scale.moment_estimate}
+  \leanok
+  \uses{lem:hw_controlled,lem:hw_scale_parts,thm:hw_fixed_bound}
+  Let $A_h=S_h(\chi,\varphi)$ for a smooth test of mass and
+  absolute integral one supported in the unit ball. For any integer
+  $k\geq 1$ put $B_h=1-(1-A_h)^k$. This smoothing commutes with
+  continuous intertwiners. Given a controlled seminorm $q$, there
+  are a controlled seminorm $s$ and a constant $C$ such that for
+  all sufficiently small positive $h$ and every vector $x$,
+  \[
+    q(x-B_hx)\leq Ch^ks(x),\qquad q(B_hx)\leq Cq(x),\qquad
+    hq(D_j B_hx)\leq Cq(x).
+  \]
+  For the first order error, tests in a ball of radius $b>0$ with
+  the same two integral conditions give $q(x-A_hx)\leq CbhR$
+  if $q(D_jx)\leq R$ for all $j$ and $R\geq 0$. Here $C$ is
+  independent of $b$ and the scale threshold may depend on $b$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The displacement estimate for the ordered word applies once
+  the scaled support lies where the window is one. This proves the
+  first order estimate. Dominate the finitely many derivative
+  seminorms by a new controlled seminorm and iterate. The derivative
+  estimate for $A_h$ follows from integration by parts. For $B_h$
+  use $1-(1-A_h)^{k+1}=A_h+(1-(1-A_h)^k)(1-A_h)$, applying the
+  derivative only to the outer operators. Naturality follows by
+  applying arbitrary continuous functionals to the integrals.
+\end{proof}
+
+\begin{theorem}[From polynomial comparison to closed range]
+  \label{thm:hw_dyadic}
+  \lean{BMSZ.Howe.Scale.PowerBound, BMSZ.Howe.Scale.ScaleBound.compare, BMSZ.Howe.Scale.dyadic_tail, BMSZ.Howe.Scale.ScaleBound.step, BMSZ.Howe.Scale.absorb, BMSZ.Howe.Scale.dyadic_bound, BMSZ.Howe.Scale.induced_topology, BMSZ.Howe.Scale.closed_range_of_power}
+  \leanok
+  \uses{lem:hw_smoothing}
+  In the setting of Theorem~\ref{thm:hw_fixed_bound}, suppose that
+  for each controlled $q$ the comparison holds with $C(R)=C R^N$
+  for $R\geq 1$, where $C>0$ and $N\geq 0$ is integral.
+  Then $T$ induces the uniformity of its domain and has closed range.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use $R=h^{-2}$ and the preceding lemma with $k=2N+1$. For
+  $z=B_{h/2}x-B_hx$ the target error gives $p(Tz)\leq
+  2Ah^{2N+1}s(Tx)$ and $h q(D_jz)\leq 3Lq(x)$. Apply the comparison
+  if $h^2q(D_jz)\leq q(z)$ for all $j$. Otherwise use a violating
+  derivative. Thus
+  \[
+    q(z)\leq h(2CA s(Tx)+3L q(x)).
+  \]
+  Sum at successive half scales. The tail after the initial
+  smoothing is bounded by twice the right hand side, since the
+  errors tend to zero. The same alternative for $B_hx$ gives
+  $CKh^{-2N}p(Tx)+hLq(x)$. Fix $h$ small enough that $7hL\leq
+  1/2$ and absorb this multiple of $q(x)$. The resulting estimate
+  recovers each continuous seminorm from the target. Completeness
+  now gives closed range.
+\end{proof}
