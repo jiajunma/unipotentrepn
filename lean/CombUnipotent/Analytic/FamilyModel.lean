@@ -7,7 +7,7 @@ import CombUnipotent.Analytic.PrincipalWitness
 noncomputable section
 
 namespace BMSZ.Counting.Analytic
-open BMSZ.Counting BMSZ.Orbit BMSZ.Orbit.StringSpace
+open BMSZ.Counting
 open Module LinearMap LieModule
 open scoped Real Matrix.Norms.Operator
 attribute [local instance] BMSZ.Counting.Analytic.assocComplexLie
