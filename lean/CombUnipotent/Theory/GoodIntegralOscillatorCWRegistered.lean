@@ -1,7 +1,7 @@
 import CombUnipotent.Theory.GoodIntegralOscillatorCWFromClassical
 import CombUnipotent.Theory.GoodIntegralOscillatorLadderLower
 
-/-! # The ambient Howe pairs already include the residual tests -/
+/-! # The residual Howe tests on the actual ambient diagrams -/
 
 noncomputable section
 
@@ -35,28 +35,26 @@ variable {D : LocalData} [LocalAssumptions D] (P : SiegelProblem)
   (h : SiegelLength.Bounds P)
 
 theorem actual_howe {A U S : ClassicalGroup} {l q n : ℕ}
-    (d : ClassicalGroup.Diagram S A U R l q n) (e : d.Phases)
-    (p : pairs R ⊆ D.howePairs) : FiniteHowe d.ambient := by
+    (d : ClassicalGroup.Diagram S A U R l q n) (e : d.Phases) :
+    FiniteHowe d.ambient := by
   let W := ambient d e
-  have h : OrdinaryPair.restricted W ∈ D.howePairs :=
-    p ⟨A,U,S,l,q,n,d,e,rfl⟩
-  exact OrdinaryPair.sufficient W (LocalAssumptions.howeClosure _ h)
-    (LocalAssumptions.howeBilinear _ h)
+  have h := ambient_fields (R := R) (OrdinaryPair.restricted W) ⟨A,U,S,l,q,n,d,e,rfl⟩
+  exact OrdinaryPair.sufficient W h.1 h.2
 
-theorem lower_tests (p : pairs P.R ⊆ D.howePairs) (hc : P.s = .Cstar) :
+theorem lower_tests (hc : P.s = .Cstar) :
     LowerFamily.Tests P hc := by
   let Z := LowerFamily.Z P hc
-  exact LowerFamily.tests_of_ordinary P hc fun _ i ↦ actual_howe (Z.d i) (Z.phase i) p
+  exact LowerFamily.tests_of_ordinary P hc fun _ i ↦ actual_howe (Z.d i) (Z.phase i)
 
-theorem of_pairs (p : pairs P.R ⊆ D.howePairs) (r : characters P.R ∈ D.characters P.R.G)
+theorem of_characters (r : characters P.R ∈ D.characters P.R.G)
     (h : SiegelLength.Bounds P) : P.Rallis :=
-  rallis P p r h (lower_tests P p)
+  rallis P r h (lower_tests P)
 
-theorem of_ordinary (χ : Distribution P.R) (p : pairs P.R ⊆ D.howePairs)
+theorem of_ordinary (χ : Distribution P.R)
     (j : (classical χ).space ∈ D.characters P.R.G)
     (g : ∀ A, Object P.R A → model χ A ∈ D.regularModels)
     (h : SiegelLength.Bounds P) : P.Rallis :=
-  ordinary_rallis P χ p j g h (lower_tests P p)
+  ordinary_rallis P χ j g h (lower_tests P)
 
 end CW.Images
 end OscillatorChoice.Rallis

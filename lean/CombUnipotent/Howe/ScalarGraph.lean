@@ -46,8 +46,10 @@ theorem matrix_related (h : (restricted W).Related (scalar S) Y) :
   exact ⟨scalar_cw S.linear_cover,scalar_simple _,target_smooth W P e he Y hy,sy,
     matrix_joint W P e he f,matrix_nonzero W P e he f hf⟩
 
-theorem restricted_howe (h : Appearing S.sig R.sig) : (restricted W).Howe := by
-  obtain ⟨P,e,he⟩ := matrix_comparison W h
+include he in
+/-- Transfer the two uniqueness implications and the dimension bound to the
+original scalar pair by a continuous equivalence on all oscillator vectors. -/
+theorem howe_of_matrix : (restricted W).Howe := by
   constructor
   · intro X Y Z f g
     obtain rfl : X = scalar S := f.1
@@ -64,5 +66,9 @@ theorem restricted_howe (h : Appearing S.sig R.sig) : (restricted W).Howe := by
   refine ⟨z,fun x w ↦ ?_⟩
   obtain ⟨v,rfl⟩ := e.surjective w
   exact hz x v
+
+theorem restricted_howe (h : Appearing S.sig R.sig) : (restricted W).Howe := by
+  obtain ⟨P,e,he⟩ := matrix_comparison W h
+  exact howe_of_matrix W P e he
 
 end BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair

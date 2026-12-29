@@ -208,3 +208,15 @@ import CombUnipotent.Orbit.Eigenflag.EquationTangent
 import CombUnipotent.Orbit.Eigenflag.EquationChart
 import CombUnipotent.Orbit.Eigenflag.ExpandAtZero
 import CombUnipotent.Orbit.Eigenflag.PolynomialChart
+import CombUnipotent.Orbit.Eigenflag.PowerComparison
+import CombUnipotent.Orbit.Eigenflag.CompletionMaps
+import CombUnipotent.Orbit.Eigenflag.CompleteTarget
+import CombUnipotent.Orbit.Eigenflag.ReduceIdeal
+import CombUnipotent.Orbit.Eigenflag.QuotientPowers
+import CombUnipotent.Orbit.Eigenflag.QuotientCompletion
+import CombUnipotent.Orbit.Eigenflag.CompletionPowers
+import CombUnipotent.Orbit.Eigenflag.TransportPowers
+import CombUnipotent.Orbit.Eigenflag.ExpansionPowers
+import CombUnipotent.Orbit.Eigenflag.PolynomialCompletion
+import CombUnipotent.Orbit.Eigenflag.CompletedEquation
+import CombUnipotent.Orbit.Eigenflag.EquationPoint

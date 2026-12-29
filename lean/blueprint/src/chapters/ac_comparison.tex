@@ -628,6 +628,103 @@ Issue 16 records the applications to Sections 8 and 10.
   test. When this length vanishes, apply the retraction.
 \end{proof}
 
+\begin{definition}[Finite homogeneous cover]
+  \label{def:ac_homogeneous_cover}
+  \lean{BMSZ.AC.Orbit.cutOut, BMSZ.AC.Orbit.homogeneous, BMSZ.AC.Orbit.adjoinPieces, BMSZ.AC.Orbit.residue, BMSZ.AC.Orbit.finiteCover}
+  \leanok
+  \uses{def:ac_generic_length}
+  Work over a finite type coordinate algebra over an algebraically
+  closed field, with the preceding transformations and units.
+  A closed set $T$ is the zero set of its equations. A homogeneous
+  piece is stable under all transformations and any point in it
+  can be moved to any other. A finite cover writes $Z$ as the
+  union of finitely many such pieces. Adjoining a finite family
+  $S$ to $T$ gives $Z_S=T\cup\bigcup_{V\in S} V$. For $U\in S$
+  put $S'=\{V\in S:I(V)\not\subseteq I(U)\}$.
+\end{definition}
+
+\begin{lemma}[Choosing the next piece]
+  \label{lem:ac_next_piece}
+  \lean{BMSZ.AC.Orbit.separate_union, BMSZ.AC.Orbit.move_equations, BMSZ.AC.Orbit.minimal_equations, BMSZ.AC.Orbit.equations_anti, BMSZ.AC.Orbit.eqs_at, BMSZ.AC.Orbit.residue_ssubset, BMSZ.AC.Orbit.residue_bound, BMSZ.AC.Orbit.avoid_residue, BMSZ.AC.Orbit.meets_piece, BMSZ.AC.Orbit.complement_residue, BMSZ.AC.Orbit.select_point}
+  \leanok
+  \uses{def:ac_homogeneous_cover, thm:ac_class_at_point}
+  Suppose $T$ is closed and the finite family $S$ of homogeneous
+  pieces has a member outside $T$. For two modules of equal class
+  in $D(Z_S)$ there are $U\in S$ and $x\in U\setminus T$
+  at which their support tests agree. If both miss $x$, their
+  classes agree in $D(Z_{S'})$ and $S'$ is strictly smaller.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose $U$ with minimal ideal among those pieces not contained
+  in $T$, and take $x\in U\setminus T$. For $V\in S'$ there is
+  a function vanishing on $V$ and nonzero at $x$. Otherwise
+  translating every equation gives $I(V)\subseteq I(U)$. Multiply
+  these functions and one separating $x$ from $T$.
+  By minimality $I(U\cup Z_{S'})\subseteq I(Z_S)$, even if
+  several pieces have the same closure. Thus the separated
+  point test applies. A support meeting a removed piece $V$
+  contains $V$, so its annihilator lies in
+  $I(V)\subseteq I(U)\subseteq\ker x$. This identifies the
+  subclass avoiding $x$ with $D(Z_{S'})$.
+\end{proof}
+
+\begin{theorem}[Closed support injection and detection]
+  \label{thm:ac_closed_injective}
+  \lean{BMSZ.AC.Orbit.onSet_mono, BMSZ.AC.Orbit.closed_pieces, BMSZ.AC.Orbit.finiteCover.adjoin, BMSZ.AC.Orbit.closed_injective, BMSZ.AC.Orbit.cutOut_points, BMSZ.AC.Orbit.cutOut_union, BMSZ.AC.Orbit.finiteCover.restrict, BMSZ.AC.Orbit.finiteCover.supports, BMSZ.AC.Orbit.support_le, BMSZ.AC.Orbit.same_support}
+  \leanok
+  \uses{lem:ac_next_piece, lem:ac_pointwise_bound}
+  Suppose $Z$ has a finite homogeneous cover and $T\subseteq Z$
+  is closed. For modules in $D(T)$, equality of classes in $D(Z)$
+  implies equality in $D(T)$. Moreover any two modules of equal
+  class in $D(Z)$ have the same support.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Adjoin the cover to $T$. As both modules miss every point
+  outside $T$, the lemma proves the first assertion by induction
+  on the size of the family. Apply this to the closed union
+  of their supports, which inherits a finite homogeneous cover.
+  Now take the second support as target. Any piece outside it
+  would give a point in the first support missing from the second,
+  contrary to the lemma. Interchange the modules for the reverse
+  inclusion.
+\end{proof}
+
+\begin{definition}[The two common modules and the final fibre]
+  \label{def:ac_rees_common}
+  \lean{BMSZ.AC.Rees.common, BMSZ.AC.Rees.finalFibre}
+  \leanok
+  \uses{def:ac_rees_axis, def:ac_rees_clean}
+  Let $A$ be an operator ring and let $s,t$ be commuting
+  $A$-linear endomorphisms of $L$. For a class $D$ of $A$-modules
+  require both $L/(sL+tL)$ and $(sL\cap tL)/stL$ to belong to
+  $D$. Write $F(s,t)$ for the actual quotient obtained by reducing
+  modulo $t$, killing all $s$-power torsion and reducing modulo $s$.
+\end{definition}
+
+\begin{theorem}[Class equality for the actual fibres]
+  \label{thm:ac_rees_fibre_class}
+  \lean{BMSZ.AC.Rees.interval_iso, BMSZ.AC.Rees.interval_surj, BMSZ.AC.Rees.surjective_member, BMSZ.AC.Rees.interval_member, BMSZ.AC.Rees.origin_member, BMSZ.AC.Rees.interval_add, BMSZ.AC.Rees.interval_reading, BMSZ.AC.Rees.sup_le_denominator, BMSZ.AC.Rees.fibre_member, BMSZ.AC.Rees.common_symm, BMSZ.AC.Rees.same_fibre_class}
+  \leanok
+  \uses{def:ac_rees_common, lem:ac_rees_identification, thm:ac_rees_interchange, def:ac_orbit_filtration}
+  Suppose $L$ is Noetherian, $s,t$ are individually injective
+  and $D$ is closed under isomorphisms and subquotients and
+  contains the two common modules. Then $F(s,t)$ and $F(t,s)$
+  belong to $D$ and have equal classes there.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Within either common interval, raise the lower endpoint by
+  taking a quotient and lower the upper endpoint by taking a
+  submodule. Thus every interval used by the interchange proof
+  belongs to $D$. A cut at an intermediate submodule identifies
+  the first interval with its image in the whole interval and
+  the second with the quotient. Each additive reading on $D$
+  therefore gives an additive reading on intervals. Apply the
+  interchange formula and the two fibre equivalences.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}
