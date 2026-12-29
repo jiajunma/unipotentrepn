@@ -2463,3 +2463,81 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   Corollary~\ref{cor:eigenflag_polynomial_chart}. Both
   isomorphisms prescribe the images of the generators.
 \end{proof}
+
+\subsection{The incidence in centered plane coordinates}
+\begin{lemma}
+  \label{lem:eigenflag_graph_plane}
+  \lean{BMSZ.Orbit.Eigenflag.quotient_section, BMSZ.Orbit.Eigenflag.section_exists, BMSZ.Orbit.Eigenflag.base_projection, BMSZ.Orbit.Eigenflag.base_fixed, BMSZ.Orbit.Eigenflag.base_zero, BMSZ.Orbit.Eigenflag.base_split}
+  \lean{BMSZ.Orbit.Eigenflag.graph_lift, BMSZ.Orbit.Eigenflag.graph_plane, BMSZ.Orbit.Eigenflag.graph_sq, BMSZ.Orbit.Eigenflag.graph_value, BMSZ.Orbit.Eigenflag.graph_velocity, BMSZ.Orbit.Eigenflag.graph_mem}
+  \lean{BMSZ.Orbit.Eigenflag.graph_projection, BMSZ.Orbit.Eigenflag.graph_injective, BMSZ.Orbit.Eigenflag.graph_dimension, BMSZ.Orbit.Eigenflag.graph_of_frame, BMSZ.Orbit.Eigenflag.graph_chart}
+  \leanok
+  \uses{lem:eigenflag_moving}
+  Let $\pi:V\to V/P$ be the quotient and $r$ any section.
+  For $b=1-r\pi$ with target $P$ and $w:P\to V/P$, put
+  $F=rwb$. Then $F^2=0$ and $\pi F|_P=w$. The graph
+  $P_w=(1+F)P$ runs once over the planes on which $b$ is
+  invertible. For a frame $d$ with $bd$ invertible,
+  the coordinate of its image is $\pi d(bd)^{-1}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A linear section exists by splitting the quotient map.
+  We have $br=0$ and $b|_P=1$. Membership in the graph
+  means $\pi y=wby$, by $y=by+r\pi y$. This proves the
+  formula for the frame, and $b$ on the graph has inverse
+  $x\mapsto x+rwx$. Applying the formula with the inclusion
+  of an arbitrary plane on which $b$ is invertible gives
+  existence and uniqueness.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_graph_middle}
+  \lean{BMSZ.Orbit.Eigenflag.graph_contra, BMSZ.Orbit.Eigenflag.graph_pairing, BMSZ.Orbit.Eigenflag.contra_sq, BMSZ.Orbit.Eigenflag.graph_frames}
+  \lean{BMSZ.Orbit.Eigenflag.shear_inverse, BMSZ.Orbit.Eigenflag.flatten_graph, BMSZ.Orbit.Eigenflag.flatten_plane, BMSZ.Orbit.Eigenflag.graph_perp}
+  \lean{BMSZ.Orbit.Eigenflag.graph_middle, BMSZ.Orbit.Eigenflag.graph_middle_rank, BMSZ.Orbit.Eigenflag.graph_zero, BMSZ.Orbit.Eigenflag.graph_middle_zero}
+  \leanok
+  \uses{lem:eigenflag_graph_plane,lem:eigenflag_rank}
+  Write $G=-F^\ast$ for the negative bilinear adjoint.
+  Then $P_w^\perp=(1+G)P^\perp$. For any endomorphism $Y$,
+  the residual rank of $Y^i$ at $P_w$ equals the rank of
+  \[
+     M_i(Y,w)=\pi(1-F)Y^i(1+G)|_{P^\perp}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Bilinear adjunction gives $G^2=0$ and
+  $B((1+F)x,(1+G)y)=B(x,y)$. Both frames are invertible,
+  with inverse given by changing the sign. This proves the
+  perpendicular formula. Apply $1-F$ simultaneously to
+  $Y^i(P_w^\perp)$ and $P_w$. The dimension of the image
+  modulo the second space is unchanged, and the second
+  space becomes $P$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_graph_incidence}
+  \lean{BMSZ.Orbit.Eigenflag.incidence, BMSZ.Orbit.Eigenflag.incidence_zero, BMSZ.Orbit.Eigenflag.chart_points, BMSZ.Orbit.Eigenflag.chart_origin, BMSZ.Orbit.Eigenflag.graph_incidence}
+  \lean{BMSZ.Orbit.Eigenflag.scalar_minors, BMSZ.Orbit.Eigenflag.minor_coordinates, BMSZ.Orbit.Eigenflag.scalar_minors_iff}
+  \leanok
+  \uses{lem:eigenflag_graph_middle}
+  Center the matrix at $x\in\mathfrak g$, fix $\dim P=\kappa$
+  and use coordinates $(A,s,w)$ with $A\in\mathfrak g$.
+  The rank incidence in this chart is given exactly by
+  \[
+   B((1+F)u,(1+F)v)=0,\qquad
+   (x+A)(1+F)u=s(1+F)u\qquad(u,v\in P)
+  \]
+  and the vanishing of the minors of size $r'_i+1$ of
+  $M_i(x+A,w)$, with $r'_i$ the prescribed middle ranks.
+  At the origin membership means admissibility of $P$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Substitute the two frames from the preceding lemmas.
+  Test the minors on arbitrary source vectors and output
+  covectors. A nonzero determinant gives $r'_i+1$ independent
+  image vectors. Conversely, for that many independent images
+  extend the coordinate functionals on their span to obtain
+  an identity minor. This also works for $r'_i=0$.
+\end{proof}
