@@ -2806,6 +2806,8 @@ import CombUnipotent.Annihilator.ProjectiveValue
 import CombUnipotent.Annihilator.CellOrder
 import CombUnipotent.Annihilator.RegularMatch
 import CombUnipotent.Annihilator.RealEmbedding
+import CombUnipotent.Annihilator.Extremal
+import CombUnipotent.Annihilator.PairWall
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5554,6 +5556,7 @@ import CombUnipotent.Howe.Finite
 import CombUnipotent.Howe.Zero
 import CombUnipotent.AC.Boundary
 import CombUnipotent.AC.Evaluation
+import CombUnipotent.AC.Kernel
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open
