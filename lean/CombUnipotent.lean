@@ -201,6 +201,7 @@ import CombUnipotent.CountingProof.AReal
 import CombUnipotent.CountingProof.PaperPainting
 import CombUnipotent.CountingProof.BadPaperBlocks
 import CombUnipotent.CountingProof.PaperOvercount
+import CombUnipotent.CountingProof.PaperClassical
 import CombUnipotent.CountingProof.LegacyStarCounts
 import CombUnipotent.CountingProof.LegacyOrdinary
 import CombUnipotent.CountingProof.LegacyTagCount

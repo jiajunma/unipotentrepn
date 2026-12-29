@@ -76,6 +76,7 @@ orthogonal group of [BMSZb].
   \label{prop:bad_gl}
   \lean{BMSZ.Counting.Bad.stripEquiv, BMSZ.Counting.Bad.realEquiv, BMSZ.Counting.Bad.bottom_iff, BMSZ.Counting.Bad.quatEquiv}
   \lean{BMSZ.Counting.Bad.glEquiv, BMSZ.Counting.Bad.lemma_9_2, BMSZ.Counting.glProduct_eq}
+  \lean{BMSZ.Counting.Bad.valid_gl, BMSZ.Counting.Bad.uniform, BMSZ.Counting.Bad.card_GL}
   \leanok
   \uses{lem:bad_pair, prop:a_gl}
   The bad paintings are in bijection with the general linear
@@ -211,6 +212,26 @@ orthogonal group of [BMSZb].
   the signature, and only the empty selection survives for the
   quaternionic types by Proposition 10.1. For good parity the bad
   factor is the singleton on the empty diagram.
+\end{proof}
+
+\begin{corollary}[The finite equality in Counting, Theorem 2.27]
+  \label{cor:classical_label_count}
+  \lean{BMSZ.Counting.ClassicalLabels.fixed, BMSZ.Counting.ClassicalLabels.mixed, BMSZ.Counting.ClassicalLabels.reduced}
+  \lean{BMSZ.Counting.ClassicalLabels.count_iff, BMSZ.Counting.ClassicalLabels.bound_iff}
+  \leanok
+  \uses{thm:mixed_indices}
+  At good parity let $X_z$ be the finite index set of
+  Corollary~8.7, and write $S_z$ for the paintings on the special
+  shape. Then $\#X_z=a(g)\#S_z$ for every ordered signature.
+  For any natural number $n$, the equality $n=a(g)\#S_z$ is
+  therefore equivalent to $n=\#X_z$, and the same holds with
+  both equalities replaced by upper bounds.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The general factorization in Theorem~\ref{thm:mixed_indices}
+  reduces to the good factor. Counting its disjoint union over
+  selections gives the result independently of $n$.
 \end{proof}
 
 \begin{corollary}[Counting (9.1), (9.3) and (9.6)]
@@ -644,11 +665,30 @@ orthogonal group of [BMSZb].
   contributes a single choice.
 \end{proof}
 
+\begin{corollary}[Counting, Theorem 2.27 on the actual boxes]
+  \label{cor:paper_count_scope}
+  \lean{BMSZ.Counting.Cells.paper_fixed, BMSZ.Counting.Cells.paper_reduced, BMSZ.Counting.Cells.paper_count_iff}
+  \leanok
+  \uses{thm:paper_family, thm:both_paper_counts, cor:classical_label_count}
+  The equivalence of numerical statements in
+  Corollary~\ref{cor:classical_label_count} holds with the box
+  assignments of Definitions 2.8 and 2.24 on both sides.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Transfer the fixed-signature equivalences on all selections and
+  on the special shape. The empty bad factor has one element.
+  Thus the only additional equality required for $n$ equal to
+  the actual representation count is the comparison of that
+  count with the indices of Corollary~8.7.
+\end{proof}
+
 \begin{corollary}[Effect of Definition 8.5 at one ordered signature]
   \label{cor:paper_overcount}
   \lean{BMSZ.Counting.Cells.Unmatched, BMSZ.Counting.Cells.bad_empty_iff, BMSZ.Counting.Cells.unmatched_card}
   \lean{BMSZ.Counting.Cells.overcount_iff, BMSZ.Counting.Cells.scale_error, BMSZ.Counting.Cells.le_unmatched}
   \lean{BMSZ.Counting.Cells.unaffected_iff, BMSZ.Counting.Cells.unmatched_nonempty}
+  \lean{BMSZ.Counting.Cells.good_unaffected}
   \leanok
   \uses{thm:both_paper_counts, cor:raw_bad_exact}
   Write $N=\#X_i$ and use the three printed tests in Definition 8.5
@@ -660,7 +700,8 @@ orthogonal group of [BMSZb].
   \]
   The inequality is strict exactly when the type is ordinary, the
   bad part is nonempty and the ordered signature satisfies the
-  support test for branch $i$.
+  support test for branch $i$. In particular the missing common-dot
+  condition in Definition~8.5 cannot change the count at good parity.
 \end{corollary}
 \begin{proof}
   \leanok
