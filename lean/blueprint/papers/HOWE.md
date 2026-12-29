@@ -294,13 +294,18 @@ condition. The following direct comparison is a proof plan. It does
 not assume the existence part of the general globalization theorem
 in [#40](https://github.com/jiajunma/unipotentrepn/issues/40).
 
-1. Factor out the vertical subspace. On the resulting graph compare
-   a continuous seminorm $q$ with the pullback $p$ of a continuous
-   norm on the first factor. Both should have locally bounded action
-   constants. Write $L_q(v)$ for the maximum of $q$ on the derivatives
-   along a fixed real basis. Use compact averaging and finite rank
-   to get a finite comparison constant $C(R)$ on $L_q(v)\le Rq(v)$
-   ([#116](https://github.com/jiajunma/unipotentrepn/issues/116)).
+1. Factor out the vertical subspace. On the resulting graph use
+   the [fixed-scale comparison](../../CombUnipotent/Howe/EmbeddingBound.lean)
+   proved for [#116](https://github.com/jiajunma/unipotentrepn/issues/116).
+   For an [orbit norm](../../CombUnipotent/Howe/OrbitNorm.lean) $p$ on
+   the ambient representation and a [controlled seminorm](../../CombUnipotent/Howe/OrbitControl.lean)
+   $q$ on the domain of an injective continuous intertwiner $T$,
+   write $L_q(v)$ for the maximum of $q$ on the derivatives along
+   the [chosen real basis](../../CombUnipotent/Howe/RealCharts.lean).
+   There is a finite $C(R)$ for which $q(v)\le C(R)p(Tv)$ whenever
+   $L_q(v)\le Rq(v)$. The [algebraic injection](../../CombUnipotent/Howe/InjectiveLength.lean)
+   preserves the finite length argument before the inverse is known
+   to be continuous.
 2. Use products of lifted one-parameter subgroups to smooth at scale
    $h$. Compute the effect of each rescaled Lie derivative by
    integration by parts in these coordinates
@@ -316,12 +321,15 @@ in [#40](https://github.com/jiajunma/unipotentrepn/issues/40).
    should exclude a neighborhood of zero for every conjugate, while
    the central equations force support on the common characteristic
    set ([#119](https://github.com/jiajunma/unipotentrepn/issues/119)).
-4. Given a bound of order $N$, apply it with $R=h^{-2}$ to
-   successive differences of smoothings whose first $2N+2$ moments
-   vanish. The derivative error should be bounded by $C h q(v)$,
-   allowing absorption after summing at small dyadic scales. This
-   would give continuity in the range topology
-   ([#120](https://github.com/jiajunma/unipotentrepn/issues/120)).
+4. Given a bound of order $N$, take a compact smoothing $A_h$ of
+   mass one and use $B_h=1-(1-A_h)^{2N+2}$. Each application of
+   $1-A_h$ should gain a factor $h$ at the cost of passing to another
+   continuous seminorm. This gives the high-order cancellation by
+   iteration. Apply the polynomial comparison with $R=h^{-2}$ to
+   successive differences of $B_h$. The first derivative estimate
+   should give an error $C h q(v)$, allowing absorption after summing
+   at small dyadic scales. This would give continuity in the range
+   topology ([#120](https://github.com/jiajunma/unipotentrepn/issues/120)).
 
 ## Joint lowest spaces
 
