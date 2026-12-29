@@ -287,3 +287,8 @@ import CombUnipotent.Orbit.Eigenflag.LocalBranchCount
 import CombUnipotent.Orbit.Eigenflag.PointCongruence
 import CombUnipotent.Orbit.Eigenflag.PointedAgreement
 import CombUnipotent.Orbit.Eigenflag.CompletedPointAgreement
+import CombUnipotent.Orbit.Eigenflag.BoundedRankVelocity
+import CombUnipotent.Orbit.Eigenflag.BoundedTangentSeparation
+import CombUnipotent.Orbit.Eigenflag.EquationTangentTest
+import CombUnipotent.Orbit.Eigenflag.CentralLocus
+import CombUnipotent.Orbit.Eigenflag.CentralLocusTangent

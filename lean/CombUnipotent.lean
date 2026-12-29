@@ -2565,6 +2565,10 @@ import CombUnipotent.Theory.JAMSOrdinaryPeriods
 import CombUnipotent.Theory.JAMSOrdinaryPeriodsProofs
 import CombUnipotent.Theory.JAMSOrdinaryPeriodsIdentities
 import CombUnipotent.Theory.JAMSOrdinaryPair
+import CombUnipotent.Theory.JAMSCompactOrbit
+import CombUnipotent.Theory.JAMSCompactOrbitIdentities
+import CombUnipotent.Theory.JAMSCompactOrbitProofs
+import CombUnipotent.Theory.JAMSFiniteCompactPiece
 import CombUnipotent.Theory.JAMSTwoUnits
 import CombUnipotent.Theory.JAMSTwoUnitsIdentities
 import CombUnipotent.Theory.JAMSTwoUnitsProofs
@@ -2603,6 +2607,12 @@ import CombUnipotent.Theory.JAMSSignatureCoordinatesProofs
 import CombUnipotent.Theory.JAMSSignatureCoordinatesIdentities
 import CombUnipotent.Theory.JAMSCayleyLift
 import CombUnipotent.Theory.JAMSCayleyPaths
+import CombUnipotent.Theory.JAMSLiftedConjugation
+import CombUnipotent.Theory.JAMSLiftedConjugationProofs
+import CombUnipotent.Theory.JAMSLiftedConjugationIdentities
+import CombUnipotent.Theory.JAMSSplitDifferential
+import CombUnipotent.Theory.JAMSUnitarySingular
+import CombUnipotent.Theory.JAMSUnitaryOneOne
 import CombUnipotent.Theory.JAMSCompactSignature
 import CombUnipotent.Theory.JAMSCompactSignatureProofs
 import CombUnipotent.Theory.JAMSDefinite
