@@ -86,4 +86,33 @@ theorem chain_head_second_difference {V : Type*} [AddCommGroup V] [Module ℂ V]
   have h3 := hp.dim
   omega
 
+theorem chain_value_dimension {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] (H
+    : ℕ → Submodule ℂ V) (m : ℕ) {W : Type*} [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
+    (U : Module.End ℂ W) :
+    finrank ℂ (∀ i : Fin m, H i.val →ₗ[ℂ] ker (U ^ (i.val+1))) = ∑ i ∈ Finset.range m, finrank ℂ
+      (H i) * finrank ℂ (ker (U ^ (i+1))) := by
+  rw [finrank_pi_fintype]
+  simp_rw [Module.finrank_linearMap]
+  exact Fin.sum_univ_eq_sum_range
+    (fun i ↦ finrank ℂ (H i) * finrank ℂ (ker (U ^ (i + 1)))) m
+
+theorem chain_column_pair_zero_target {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional
+    ℂ V] {T : Module.End ℂ V} {m : ℕ} (ht : T^m = 0) {W : Type*} [AddCommGroup W] [Module ℂ W]
+    [FiniteDimensional ℂ W] :
+    (∑ i ∈ Finset.range m, column T i * column (0 : Module.End ℂ W) i) = finrank ℂ (ker T) *
+      finrank ℂ W := by
+  choose H hh using Jordan.exists_head T
+  have hcol : column T m = 0 := by
+    rw [column, ht, LinearMap.range_zero, inf_bot_eq, finrank_bot]
+  have hker (i : ℕ) :
+      finrank ℂ (ker ((0 : Module.End ℂ W) ^ (i + 1))) = finrank ℂ W := by
+    rw [zero_pow (Nat.succ_ne_zero i), ker_zero, finrank_top]
+  have hp := chain_column_product_partial hh (0 : Module.End ℂ W) m
+  rw [hcol, zero_mul, add_zero] at hp
+  have hc := chain_head_count hh m
+  rw [hcol, add_zero] at hc
+  simp_rw [hker] at hp
+  rw [← Finset.sum_mul, hc] at hp
+  exact hp.symm
+
 end BMSZ.Counting.Analytic
