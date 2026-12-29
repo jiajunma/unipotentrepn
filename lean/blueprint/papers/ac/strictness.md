@@ -1,0 +1,120 @@
+# Equality for the full algebraic lift at small excess
+
+[AC companion](README.md) · [#363](https://github.com/jiajunma/unipotentrepn/issues/363) · [#364](https://github.com/jiajunma/unipotentrepn/issues/364) · [JAMS 8.4, 8.16, 8.17 and 10.2](https://doi.org/10.1090/jams/1082) · [Loss identity J6](regular.md#j6-the-two-kernels-of-the-upper-bound)
+
+**Claim.** Keep the regularity assumption in 8.6 and assume $d=\dim V-\operatorname{rank} x\le1$ at the target top. This includes every good descent. For all finite equivariant source symbol modules $M$ bounded by $\mathcal O'$ and all finite-length algebraic source modules $E$ bounded by $\mathcal O'$,
+$$
+ \begin{aligned}
+ \operatorname{AC}_{\mathcal O}(C(M))
+   &=\vartheta\operatorname{AC}_{\mathcal O'}(M),\\
+ \operatorname{AC}_{\mathcal O}(A(E))
+   &=\vartheta\operatorname{AC}_{\mathcal O'}(E).
+ \end{aligned}
+ \tag{K}
+$$
+These are **full** classes. Here $C$ is the commutative lift of J5 and $A(E)$ the full algebraic quotient of V5. We make no coefficient or globalization hypothesis on $E$. The claim strengthens the upper bounds in this range. Neither statement identifies a global symbol module with its quotient, and passing to the two analytic quotients still requires control of their kernels. We can prove Theorem 10.2 independently of (K) by using just J6.
+
+## K1. Why excess one is allowed
+
+At a joint point $f$ of [J1](regular.md#j1-rank-transport-on-points), put $U=\operatorname{im}f$, $D=U^\perp$ in $V$. The derivative of the **source** moment $y$ on full Hom is
+$$
+ b\longmapsto b f^*+f b^*=T-T^*,\qquad T=b f^* .
+$$
+Here the adjoint of the product uses $(f^*)^*=-f$. Since $\ker f^*=D$, the operators $T$ are exactly those vanishing on $D$. Indeed factor an arbitrary such map through $f^*$ and extend from its image by a vector-space complement. The image of the derivative comprises all skew block matrices with zero $D,D$ block. For a desired skew matrix take half its $U,U$ block and its entire $D,U$ block as the first block column of $T$, and zero as the second. If $d=0$ this gives everything. If $d=1$ the nondegenerate line is symmetric and has zero skew algebra. Thus again the derivative is onto. The full derivative has no other cokernel.
+
+For the polarization use the involutions $b\mapsto i\eta_W L_V b L_W^{-1}$ and $Z\mapsto -L_V Z L_V^{-1}$. The moment $y$ intertwines them since $(i\eta_W)^2=-1$ and the $L$'s are isometries. At a fixed $f$ the differential intertwines too. Average any preimage of a fixed vector with its transform. This proves surjectivity of
+$$
+ d y_f:X\longrightarrow\mathfrak p_V .
+$$
+The argument works more generally if $\mathfrak p_D=0$ at all relevant joint points, since the only missing skew block is then zero in the required grading. We use only $d\le1$ in (K).
+
+## K2. Exactness at the top for arbitrary nilpotent layers
+
+Fix a point $x_0$ of the target top and choose a product $q$ of minors of the powers of $x$ nonzero there, certifying every required lower bound $r_j$. Use $q=1$ for a vacuous list. In the inverse image of $\{q\ne0\}$ the condition $y\in\overline{\mathcal O'}$ forces the exact target shape by J1. All closed points there with $y$ in the source support satisfy K1. If there are none, every module below supported on that inverse image vanishes there by the maximal ideal test.
+
+Write $R',R,A$ for the three rings of J1. The following two calculations use the same coordinates. At a point $f$ just described, the entries $u_j=y_j-y_j(f)$ for linear coordinates $y_j$ on $\mathfrak p_V$ have independent linear terms. Complete them by linear coordinates $w$ to an invertible linear part. By [formal substitution G5.4](eigenflags.md#g5-elementary-local-algebra-for-the-projection) the completed local map is
+$$
+ \mathbf C[[u]]\longrightarrow \mathbf C[[u,w]] .
+$$
+All completions here are of Noetherian algebras at closed points, exact on finite modules by G5.2. Vanishing of a finite module can be checked after completion there by reduction modulo the maximal ideal and Nakayama.
+
+**Exactness of the tensor product over $R'$.** For an injection $M_1\hookrightarrow M_2$ of finite bounded modules, the completed pullbacks have the form $\widehat M_i[[w]]$, where the coefficients are the source completions at $y(f)$. To see this use a finite presentation on the source and take series coefficientwise in $w$. Relations are given by the same finite matrix in $u$ at every coefficient, and a family of preimages can be chosen one coefficient at a time. The source injection stays injective on completions and then coefficientwise, proving the assertion locally. The kernel before completion is finite over $A$. It vanishes on the indicated open by testing closed points, including those outside the support. Thus $A\otimes_{R'}-$ preserves these injections after inverting $q(x)$. This is a local assertion on the support and does not require a flatness theorem on the whole joint space.
+
+**The first relations on the graph.** Let $M$ be any such finite bounded module and take $\mathcal B=A\otimes_{\mathbf C}R'$. Over this ring consider $A\otimes_{\mathbf C}M$ and the list
+$$
+ a_j=1\otimes y_j - y_j(ff^*)\otimes1 .
+$$
+For this list consider the three terms of the Koszul complex in degrees $2,1,0$. The first differential sends $(m_j)$ to $\sum a_j m_j$, and the preceding image is generated by the pair relations $a_k e_j m-a_j e_k m$. Its homology in degree one is finite over $\mathcal B$. Away from the graph, one $a_j$ is a unit so every relation is a sum of the indicated pairs. The zero list has no degree-one term. On the graph we need only the points over the support of $M$ with $q(x)\ne0$. At each use the preceding completed coordinates and let $u'$ be the independent source coordinates on the second factor of $\mathcal B$. Replace $u$ by $a=u'-u$. The completed module becomes
+$$
+ \widehat M[[a,w]]
+$$
+with coefficients in the source variables $u'$. In particular each $a_j$ acts injectively after setting earlier $a_i$ to zero, even when $\widehat M$ has nilpotent annihilators. If $\sum_{j=1}^l a_j m_j=0$, reduce modulo $a_1,\ldots,a_{l-1}$ to find $m_l$ in the span of the earlier variables. Subtract pair relations to make $m_l=0$ and induct on $l$. This proves vanishing of first homology on the completion. Exactness of completion on finite modules gives the same conclusion before completion. Testing at closed points now gives vanishing after inverting $q(x)$.
+
+Both arguments pass to the vacuum twist and compact coinvariants. The averaging functor is exact on locally algebraic actions by finite spans. Homology commutes with it, and localization at the $K_V$-invariant $q(x)$ commutes with compact coinvariants by the cokernel formula. Thus the images $U_i$ of J6 have their expected successive quotients there. All $D_i$ vanish after this localization. By varying $x_0$ this proves the first equality in (K).
+
+## K3. A filtered cokernel lemma
+
+This is the algebraic step of [#363](https://github.com/jiajunma/unipotentrepn/issues/363). Let $C_2\to C_1\to C_0$ be a complex of modules with exhaustive increasing filtrations, compatible with an action of a filtered ring. Assume the differentials preserve the indicated levels and commute with that action. Write $B$ for the commutative associated graded ring. Give $H_0$ the image filtration. Then
+$$
+ H_1(\operatorname{gr}C_\bullet)_S=0
+ \quad\Longrightarrow\quad
+ H_0(\operatorname{gr}C_\bullet)_S
+ \ \xrightarrow{\ \sim\ }\ (\operatorname{gr} H_0)_S
+ \tag{K3}
+$$
+for every multiplicative subset $S$ of $B$. Subscripts in (K3) denote commutative localization. No finiteness of the $C_j$ is required.
+
+Form the Rees terms $L_i=\sum_n F_nC_i\,t^n\subseteq C_i[t,t^{-1}]$, allowing all integers and only finite Laurent sums. Write $H=\operatorname{coker}(L_1\to L_0)$. The central parameter $t$ is injective on each $L_i$. Reduction modulo $t$ identifies $H/tH=H_0(\operatorname{gr} C_\bullet)$. There are two distinct statements to prove about torsion.
+
+1. $H_1(\operatorname{gr} C_\bullet)$ maps onto $T_1=\ker(t:H\to H)$. For a lifted cycle $z\in L_1$ write $d z=t u$ with $u\in L_0$. Send the cycle to the class of $u$. Changing a lift by $t v$ adds $d v$. Adding a lifted boundary does not affect the value since $d^2=0$. Conversely any class killed by $t$ has such an expression. This is a $B$-linear map, with the evident degree shift, since the differentials commute with the filtered action.
+2. Let $T_j=\ker(t^j:H\to H)$ and $T=\bigcup_j T_j$. The Rees module of $H_0$ with its image filtration is $H/T$. Indeed $H$ maps onto it by the filtration definition. A lifted element mapping to zero is a boundary after inverting $t$, since exhaustion recovers the original modules there. Clearing its finitely many denominators puts it in $T$. The converse holds by injectivity of $t$ on the image Rees module.
+
+The kernel of the map in (K3) before localization is the image of $T$ in $H/tH$. The successive quotients $T_j/T_{j-1}$, $j\ge1$, embed in $T_1$ by multiplication by $t^{j-1}$. They are $B$-modules. Each successive quotient of the images of the $T_j$ in $H/tH$ is a quotient of the corresponding $T_j/T_{j-1}$. These quotients vanish upon localization by step 1. By finite induction the image of each $T_j$ vanishes there, and each element of the union belongs to one such image. This proves (K3) since the comparison is always onto. In particular the argument never localizes the noncommutative Rees ring and never assumes that a single power of $t$ kills $T$.
+
+For a test of the hypothesis take two one-dimensional spaces and the identity differential, with source in filtration degree $1$ and target in degree $0$. Its symbol is zero. The symbol cokernel is a line while the filtered cokernel is zero. The first homology of the symbol complex with $C_2=0$ is precisely the missing line.
+
+## K4. Three terms suffice for the full algebraic lift
+
+For the second assertion in (K), put $M=\operatorname{gr} E$ for a good filtration of $E$, and let $P=\mathbf C[X]\otimes_{\mathbf C} E$ with the vacuum twist in its compact action. For $B\in\mathfrak p_V$ write $\partial_B$ for the **diagonal** Lie action on $P$ in V5. Use the three terms
+$$
+ C_j=(\bigwedge\nolimits^j\mathfrak p_V\otimes P)_{K_V},
+ \qquad j=0,1,2 ,
+$$
+with
+$$
+ \begin{aligned}
+ d_1(B\otimes v)&=\partial_B v,\\
+ d_2(B\wedge D\otimes v)
+      &=B\otimes\partial_D v-D\otimes\partial_B v .
+ \end{aligned}
+$$
+The formulas are equivariant for the diagonal action by covariance, including the adjoint action on the exterior factors. Their composite before quotient is $\partial_{[B,D]}v$. It vanishes in $C_0$ because $[B,D]\in\mathfrak k_V$ and compact derivatives vanish there by V5. Thus this is a complex. Its cokernel is the full algebraic lift $A(E)$ because the missing compact Lie generators already vanish. No assertion about higher relative Lie homology is necessary.
+
+An elementary tensor of polynomial degree $l$ and source filtration level $m$ in $C_j$ is assigned level
+$$
+ \lfloor l/2\rfloor+m+j .
+$$
+Use sums of terms of level at most $n$. Each differential preserves this filtration, and the image filtration on the cokernel is V7. The target Lie algebra commutes with both differentials. Its noncompact operators raise levels by at most one and the compact ones preserve levels. One can use the word filtration of the target enveloping algebra, whose graded ring is commutative since brackets lower word length. Its map from the symmetric algebra is onto. Equivalently in K3 use the symbols of the target Lie generators acting via the polynomial ring, which factors through the slice because the compact operators preserve levels. A polynomial $q$ on the slice lifts by extending linear functions via the trace projection. Only this action of the symbol ring is used for the localization.
+
+Take associated gradeds. For the source factor and the polynomial grading the result before compact coinvariants is the direct sum of homogeneous polynomials tensored with the graded pieces of $E$, placed in the indicated weights. This follows by splitting the tensor sum by polynomial degree, with quotient $F_mE/F_{m-1}E$ in each component. Exactness of compact coinvariants gives the same expression with the compact quotient taken last. The terms of $\partial_B$ raising the original weight by one are precisely
+$$
+  1\otimes B_{\rm sym}-\operatorname{tr}(Bff^*)\otimes1,
+$$
+by [V4](passage.md#v4-the-two-actions-and-the-principal-symbols), where $B_{\rm sym}$ acts on $M$ by the source linear coordinate. This is true in **both** parities since $\lfloor(l+2)/2\rfloor=\lfloor l/2\rfloor+1$. The target symbol is $\operatorname{tr}(Af^*f)$ on every term. Thus the first two symbol differentials are exactly the two Koszul maps of K2, after the vacuum twist and compact coinvariants. Their zeroth homology is $C(M)$ by the balancing relations over $R'$.
+
+K2 kills the first homology after localizing at any target test $q$ as there. By K3 the actual map $C(M)\to\operatorname{gr}A(E)$ is an isomorphism there. Indeed its zeroth map is induced by the same pure tensor class that defines the comparison in 8.4. Consequently $D$ in J6 has zero top class, and K2 has already given the corresponding result for every $D_i$. This proves (K) including the action on every stabilizer, without a choice of basis of that stabilizer's representations. A nonmatching central summand dies throughout the compact quotient by its deck differences, so mixed inputs are harmless. Empty top fibres give zero by the same argument.
+
+The proposed formal targets are `BMSZ.AC.Filtered.symbol_cokernel_of_first_homology`, `BMSZ.AC.Commutative.exact_at_good_top`, `BMSZ.AC.Model.top_symbol_iso` and `BMSZ.AC.Model.algebraic_good_equality`. The proof separates ordinary module localization, grading, the rank test and the two exterior differentials. It requires no general spectral sequence package.
+
+## K5. A regular example with both possible sources of loss
+
+Let the target be $C$ of size zero and the source $D$ with signature $(1,1)$. Both orbit bounds are zero. Here $c_1=c_2=0$ on the target and $d=2$, so 8.6 holds and 10.1 does not. The joint space is zero, and the source vacuum is trivial. The compact group is $\mathrm O(1)\times\mathrm O(1)$, with product character $\chi=\det$. The source noncompact space is spanned by
+$$
+ B=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+$$
+in the form $\operatorname{diag}(1,-1)$. Its compact character is $\chi$. Take $E$ with basis $e_0,e_1$ of characters $\chi,1$ respectively and $D_B e_0=e_1$, $D_B e_1=0$. This is a module of the pair. Covariance holds since $\chi^2=1$, the Lie algebra is abelian and the compact Lie algebra is zero. It is finite dimensional, hence of finite length and bounded by zero. The algebraic lift vanishes since dividing by $D_BE$ leaves just $\chi$, whose compact coinvariants vanish. The geometric prediction is the line contributed by $e_1$ at the zero joint point.
+
+* Use $F_0=\mathbf C e_0$, $F_1=E$ and saturate thereafter. The source graded module is $\mathbf C[u]/(u^2)$ with generator of character $\chi$ and $u$ of character $\chi$. Its reduction at zero has no compact coinvariants. The next layer is trivial and its commutative lift is a line. Thus the defect is in $D_1$, with $D=0$.
+* Use instead $F_0=E$. Now the source graded module is killed by $u$. There is only the reduced layer. Its commutative lift is a line and the map to the symbol of the full algebraic lift kills it. Now $D$ contributes this line and every $D_i$ vanishes.
+
+In both filtrations the geometric class exceeds the algebraic class by the same line. This tests the strict inequality outside the stated range, the need for both kernel terms of J6, and the failure of the source submersion in K1. The unchanged total defect is independent of the chosen good filtration.
