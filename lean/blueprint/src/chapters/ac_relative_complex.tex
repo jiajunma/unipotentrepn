@@ -1,0 +1,124 @@
+\chapter{The first three relative chains of the algebraic lift}
+\label{chap:ac_relative_complex}
+
+The first two differentials are enough to measure failure of
+strictness at the first arrow. We first work before imposing
+any filtration. The compact quotient uses every component of
+the complex compact group, including the deck element on a cover.
+
+\begin{lemma}[Two covariant arrows]
+  \label{lem:ac_relative_operators}
+  \lean{BMSZ.AC.Relative.Operators, BMSZ.AC.Relative.Operators.first}
+  \lean{BMSZ.AC.Relative.Operators.first_apply, BMSZ.AC.Relative.Operators.alternating}
+  \lean{BMSZ.AC.Relative.Operators.second, BMSZ.AC.Relative.Operators.second_apply}
+  \lean{BMSZ.AC.Relative.Operators.commutator}
+  \lean{BMSZ.AC.Relative.Operators.wedge, BMSZ.AC.Relative.Operators.one}
+  \lean{BMSZ.AC.Relative.Operators.two, BMSZ.AC.Relative.Operators.one_apply}
+  \lean{BMSZ.AC.Relative.Operators.two_apply, BMSZ.AC.Relative.Operators.cov_first}
+  \lean{BMSZ.AC.Relative.Operators.wedge_induction, BMSZ.AC.Relative.Operators.cov_second}
+  \lean{BMSZ.AC.Relative.Operators.d₁, BMSZ.AC.Relative.Operators.quotientMap}
+  \lean{BMSZ.AC.Relative.Operators.C₂, BMSZ.AC.Relative.Operators.d₂}
+  \lean{BMSZ.AC.Relative.Operators.d₁_mk, BMSZ.AC.Relative.Operators.d₂_mk}
+  \lean{BMSZ.AC.Relative.Operators.chain_of_commutator}
+  \leanok
+  Let $K$ act on $L,U$ and let $D:L\to\operatorname{End}(U)$
+  be equivariant. On $C_j=(\bigwedge^j L\otimes U)_K$, using
+  $U$ and $L\otimes U$ in degrees zero and one, there are maps
+  \[
+    d_1[B\otimes u]=[D(B)u],\qquad
+    d_2[(B\wedge C)\otimes u]
+       =[B\otimes D(C)u-C\otimes D(B)u].
+  \]
+  If all commutators act by zero after projection to $U_K$,
+  then $d_1d_2=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The second formula is alternating in $B,C$ before passing
+  to the quotient. Extend by the exterior and tensor universal
+  properties. Covariance makes both formulas equivariant on
+  pure generators, hence on their spans. They descend through
+  the compact differences. The composite on each generator is
+  the class of $D(B)D(C)u-D(C)D(B)u$.
+\end{proof}
+
+\begin{lemma}[The first cokernel]
+  \label{lem:ac_relative_presentation}
+  \lean{BMSZ.AC.Relative.Operators.Coker, BMSZ.AC.Relative.Operators.q}
+  \lean{BMSZ.AC.Relative.Operators.onto, BMSZ.AC.Relative.Operators.compact}
+  \lean{BMSZ.AC.Relative.Operators.relation, BMSZ.AC.Relative.Operators.descend}
+  \lean{BMSZ.AC.Relative.Operators.descend_apply, BMSZ.AC.Relative.Operators.comparison}
+  \lean{BMSZ.AC.Relative.Operators.comparison_apply}
+  \leanok
+  \uses{lem:ac_relative_operators}
+  The map $U\to C_0/\operatorname{im} d_1$ is onto and universal
+  for linear maps killing the compact differences and all
+  $D(B)u$. For a subspace $R$ containing those relations,
+  if this map kills $R$ then its codomain identifies with $U/R$
+  on the original classes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  First factor a test map through the compact quotient. To
+  kill the range of $d_1$ it suffices to test pure tensors.
+  Apply this to the quotient by $R$. In the other direction
+  factor the original class map through $U/R$. Both composites
+  are identities on the images of $U$.
+\end{proof}
+
+\begin{lemma}[Modules of the pair]
+  \label{lem:ac_relative_chain}
+  \lean{BMSZ.AC.Relative.axis, BMSZ.AC.Relative.adjoint}
+  \lean{BMSZ.AC.Relative.diagonal, BMSZ.AC.Relative.diagonal_apply}
+  \lean{BMSZ.AC.Relative.pair, BMSZ.AC.Relative.pair_compact}
+  \lean{BMSZ.AC.Relative.pair_lie}
+  \lean{BMSZ.AC.Relative.compact_bracket, BMSZ.AC.Relative.diagonal_lie}
+  \lean{BMSZ.AC.Relative.compact_zero, BMSZ.AC.Relative.chain}
+  \leanok
+  \uses{lem:ac_relative_operators,lem:hw_compact_balance}
+  Use $L=\mathfrak p$ for the source and $U=M\otimes N$
+  for any two modules of this pair on its classical cover.
+  With the diagonal Lie action, the arrows form a complex.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The Cartan grading is preserved by the compact action.
+  Covariance follows by applying it in both factors. The two
+  cross terms cancel in each commutator, leaving the diagonal
+  action of the bracket. Both endomorphisms anticommute with
+  the grading operator, so their bracket commutes with it
+  and belongs to the compact Lie algebra. Apply compact balance
+  to $(m,n)\mapsto[m\otimes n]$. This kills the bracket on
+  every pure tensor, hence on the entire space.
+\end{proof}
+
+\begin{theorem}[The relative cokernel of the oscillator]
+  \label{thm:ac_relative_full}
+  \lean{BMSZ.AC.Model.relative, BMSZ.AC.Model.relative_compact}
+  \lean{BMSZ.AC.Model.relative_lie, BMSZ.AC.Model.relative_chain}
+  \lean{BMSZ.AC.Model.relative_ker, BMSZ.AC.Model.relativeCokernel}
+  \lean{BMSZ.AC.Model.relativeCokernel_apply}
+  \leanok
+  \uses{lem:ac_relative_chain,lem:ac_relative_presentation,thm:ac_trace_equality}
+  For a polynomial model with the two vacuum squares and a
+  classical source cover take $M$ to be its polynomial module
+  and $N$ any module of the source pair. The cokernel of $d_1$
+  in this complex is linearly isomorphic to the full algebraic
+  lift, taking $[p\otimes x]$ to $q(p,x)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The compact action on the first factor is the polynomial
+  action and its differential is the given oscillator action.
+  The full quotient therefore kills both sets of relations of
+  the lemma. Conversely, by Theorem~\ref{thm:ac_trace_equality}
+  it suffices to test its defining relations on the compact
+  differences and the trace directions. Every trace direction
+  belongs to $\mathfrak p$, so the latter relation is in
+  the image of $d_1$. The proof also applies to zero
+  $\mathfrak p$ and to a zero quotient.
+\end{proof}
+
+The result identifies the underlying vector spaces. The symbol
+complex, compact exactness and localization in Issue 364 are
+additional steps.
