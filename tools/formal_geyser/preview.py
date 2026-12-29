@@ -67,6 +67,50 @@ def uid(number):
     return str(uuid5(NAMESPACE_URL, link))
 
 
+def paper_checklist(n, body, work, prereqs, items, pages):
+    mentions = re.findall(r"^.*Prerequisites include ([#0-9, ]+)\.", body, re.MULTILINE)
+    check(
+        [int(x) for x in re.findall(r"#(\d+)", " ".join(mentions))] == prereqs,
+        f"Prerequisite mismatch #{n}",
+    )
+    check(body.startswith(work["acceptance"]), f"Objective differs for #{n}")
+    lines = re.findall(r"^- \[([xX ])\] \[([^,]+), p\. (\d+)\]", body, re.MULTILINE)
+    check(
+        len(lines) == len(re.findall(r"^- \[[xX ]\]", body, re.MULTILINE)),
+        f"Unsupported checkbox #{n}",
+    )
+    check(
+        [(k, p) for _, k, p in lines] == [(e["id"], pages[e["id"]]) for e in items],
+        f"Paper checklist order, IDs or pages differ for #{n}",
+    )
+    return [k for mark, k, _ in lines if mark == " "]
+
+
+def external_checklist(n, body, prereqs, definitions):
+    """Check an external statement independently of the paper numbering."""
+    _, heading, completion = body.partition("### Completion")
+    check(heading and "### Lean statement" in body, f"Missing external issue sections #{n}")
+    links = re.findall(
+        r"\[`(BMSZ\.[\w.]+)`\]\("
+        + re.escape(REPO)
+        + r"/blob/main/lean/(CombUnipotent/[\w/]+)\.lean\)",
+        body,
+    )
+    check(len(links) == 1, f"Expected one Lean statement link #{n}")
+    declaration, path = links[0]
+    module = path.replace("/", ".")
+    check((declaration, module) in definitions, f"Unrecognized statement or module #{n}")
+    # Parent issues and applications also appear in prose. Only work.tsv defines edges.
+    references = {int(k) for k in re.findall(r"#(\d+)", body)}
+    check(set(prereqs) <= references, f"Missing external prerequisite #{n}")
+    steps = re.findall(r"^- \[([xX ])\] (.+)$", completion, re.MULTILINE)
+    check(
+        len(steps) == len(re.findall(r"^- \[[xX ]\]", body, re.MULTILINE)),
+        f"Unsupported completion checklist #{n}",
+    )
+    return declaration, [step for mark, step in steps if mark == " "]
+
+
 def load_issues(revision, issue_bytes):
     raw = json.loads(issue_bytes)
     issues = {i["issue_number"]: i for i in raw}
@@ -85,6 +129,7 @@ def load_issues(revision, issue_bytes):
     check(set(pages) == {e["id"] for e in entries}, "Page and concordance IDs differ")
     check({e["work"] for e in entries} <= set(work_ids) | {"-"}, "Unknown work item")
     result = {}
+    definitions = None
     for w in rows:
         n = work_ids[w["work"]]
         i = issues[n]
@@ -101,23 +146,18 @@ def load_issues(revision, issue_bytes):
             if w["prerequisites"] == "-"
             else [work_ids[k] for k in w["prerequisites"].split(",")]
         )
-        mentions = re.findall(r"^.*Prerequisites include ([#0-9, ]+)\.", i["body"], re.MULTILINE)
-        check(
-            [int(x) for x in re.findall(r"#(\d+)", " ".join(mentions))] == prereqs,
-            f"Prerequisite mismatch #{n}",
-        )
-        check(i["body"].startswith(w["acceptance"]), f"Objective differs for #{n}")
         items = [e for e in entries if e["work"] == w["work"]]
-        lines = re.findall(r"^- \[([xX ])\] \[([^,]+), p\. (\d+)\]", i["body"], re.MULTILINE)
-        check(
-            len(lines) == len(re.findall(r"^- \[[xX ]\]", i["body"], re.MULTILINE)),
-            f"Unsupported checkbox #{n}",
-        )
-        check(
-            [(k, p) for _, k, p in lines] == [(e["id"], pages[e["id"]]) for e in items],
-            f"Paper checklist order, IDs or pages differ for #{n}",
-        )
-        pending = [k for mark, k, _ in lines if mark == " "]
+        statement = None
+        if items:
+            pending = paper_checklist(n, i["body"], w, prereqs, items, pages)
+        else:
+            if definitions is None:
+                definitions = {
+                    (r["declaration"], r["module"])
+                    for r in table(revision, "replays")
+                    if r["kind"] == "definition"
+                }
+            statement, pending = external_checklist(n, i["body"], prereqs, definitions)
         check(pending, f"No unchecked statement in #{n}. Review scope manually.")
         result[n] = {
             "issue": n,
@@ -133,6 +173,8 @@ def load_issues(revision, issue_bytes):
             "entries": items,
             "body": i["body"],
         }
+        if statement:
+            result[n]["external_statement"] = statement
         # GitHub can lag behind a merged proof while its kernel replay is pending.
         proved = [e["id"] for e in items if e["id"] in pending and e["state"] in {"P", "E"}]
         if proved:
@@ -156,6 +198,11 @@ def command(revision, n, info=None):
             + info["body"].replace(f"{REPO}/blob/main/", f"{REPO}/blob/{revision}/")
         )
         title = f"[{info['priority']}] #{n} {info['title']}"
+        if "external_statement" in info:
+            constraints.append(
+                f"{info['external_statement']} records a Lean proposition. "
+                "A checked definition leaves the proof of that proposition open."
+            )
         if review := info.get("review_before_assignment"):
             constraints.append(
                 f"The concordance records proofs for unchecked items {', '.join(review)}. "
@@ -296,6 +343,10 @@ async def preview(workspace, out, revision, issue_bytes):
         for n, i in issues.items()
         if "review_before_assignment" in i
     }
+    external = [i for i in issues.values() if "external_statement" in i]
+    if external:
+        summary["external_issues"] = sorted(i["issue"] for i in external)
+        summary["external_unchecked"] = sum(len(i["unchecked"]) for i in external)
     if review:
         summary["review_before_assignment"] = review
     save(out / "summary.json", summary)
@@ -326,7 +377,7 @@ async def preview(workspace, out, revision, issue_bytes):
                     ",".join(map(str, i["closed_references"])),
                     gates[n],
                     len(i["unchecked"]),
-                    ",".join(i["unchecked"]),
+                    i.get("external_statement") or ",".join(i["unchecked"]),
                     i["title"],
                     i["link"],
                 ]
