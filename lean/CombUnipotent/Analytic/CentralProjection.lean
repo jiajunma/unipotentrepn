@@ -50,6 +50,18 @@ theorem quotient_action_range {G : Type*} [Group G] [TopologicalSpace G] {L : Ty
   · rintro ⟨k, rfl⟩
     exact ⟨QuotientGroup.mk' N k, rfl⟩
 
+theorem quotient_orbit_range {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] (N : Subgroup G) [N.Normal]
+    (hN : N ≤ Subgroup.center G) (e : L) :
+    Set.range (fun g : G ⧸ N => quotientAdj D N hN g e) = adjointOrbit D e := by
+  ext x
+  constructor
+  · rintro ⟨q, rfl⟩
+    obtain ⟨g, rfl⟩ := QuotientGroup.mk'_surjective N q
+    exact ⟨g, rfl⟩
+  · rintro ⟨g, rfl⟩
+    exact ⟨QuotientGroup.mk' N g, rfl⟩
+
 theorem quotient_kernel {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] (N : Subgroup G) [N.Normal]
     (hN : N ≤ Subgroup.center G) [PreconnectedSpace G] :
@@ -83,5 +95,43 @@ theorem quotient_injective {G : Type*} [Group G] [TopologicalSpace G] {L : Type*
     apply h
     apply kernel_center D
     exact hq
+
+theorem neutral_lift_central {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    [PreconnectedSpace G] (N : Subgroup G) [N.Normal] (g : G)
+    (hz : QuotientGroup.mk' N g ∈ Subgroup.center (G ⧸ N)) (hd : IsDiscrete (N : Set G)) :
+    g ∈ Subgroup.center G := by
+  have hmem : ∀ y : G, y * g * y⁻¹ * g⁻¹ ∈ N := by
+    intro y
+    have hcomm :
+        QuotientGroup.mk' N y * QuotientGroup.mk' N g =
+          QuotientGroup.mk' N g * QuotientGroup.mk' N y := by
+      have h := Subgroup.mem_center_iff.mp hz (QuotientGroup.mk' N y)
+      first | exact h | exact h.symm
+    rw [← QuotientGroup.eq_one_iff (N := N)]
+    change QuotientGroup.mk' N (y * g * y⁻¹ * g⁻¹) = 1
+    simp only [map_mul, map_inv]
+    rw [mul_inv_eq_one]
+    rw [hcomm]
+    simp [mul_assoc]
+  have hc : Continuous (fun y : G => y * g * y⁻¹ * g⁻¹) := by
+    fun_prop
+  have hsub : Set.range (fun y : G => y * g * y⁻¹ * g⁻¹) ⊆ (N : Set G) := by
+    intro x hx
+    rcases hx with ⟨y, rfl⟩
+    exact hmem y
+  have hdis : IsDiscrete (Set.range (fun y : G => y * g * y⁻¹ * g⁻¹)) := hd.mono hsub
+  have hrange : (Set.range (fun y : G => y * g * y⁻¹ * g⁻¹)).Subsingleton :=
+    (isPreconnected_range hc).isDiscrete_iff_subsingleton.mp hdis
+  have hcomm1 : ∀ y : G, y * g * y⁻¹ * g⁻¹ = 1 := by
+    intro y
+    have heq : y * g * y⁻¹ * g⁻¹ = (1 : G) * g * (1 : G)⁻¹ * g⁻¹ :=
+      hrange (Set.mem_range_self y) (Set.mem_range_self (1 : G))
+    simpa using heq
+  rw [Subgroup.mem_center_iff]
+  intro y
+  have hyg : y * g * y⁻¹ = g := mul_inv_eq_one.mp (hcomm1 y)
+  have hyg' : y * g = g * y := by
+    simpa [mul_assoc] using congrArg (fun z : G => z * y) hyg
+  first | exact hyg' | exact hyg'.symm
 
 end BMSZ.Counting.Analytic

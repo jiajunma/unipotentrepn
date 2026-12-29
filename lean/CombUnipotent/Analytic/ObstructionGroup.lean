@@ -29,6 +29,29 @@ theorem defect_zpow_mem {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [
   rw [Subgroup.mem_closure_singleton]
   exact exists_congr fun _ => eq_comm
 
+theorem defect_group_map {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
+    [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L →ₗ[ℂ] M)
+    (hc : ExpCompatible D E φ A) (p h : L) :
+    Subgroup.map φ (defectGroup D p h) = defectGroup E (A p) (A h) := by
+  have hgen : φ (neutralDefect D p h) = neutralDefect E (A p) (A h) := by
+    simp only [ExpCompatible] at hc
+    simp only [neutralDefect, neutralExp, map_mul, map_inv, hc, _root_.map_smul]
+  unfold defectGroup
+  first
+  | rw [MonoidHom.map_closure, Set.image_singleton, hgen]
+  | rw [Subgroup.map_closure, Set.image_singleton, hgen]
+  | apply le_antisymm
+    · rw [Subgroup.map_le_iff_le_comap, Subgroup.closure_le, Set.singleton_subset_iff]
+      exact Subgroup.subset_closure (Set.mem_singleton (neutralDefect E (A p) (A h)))
+    · rw [Subgroup.closure_le, Set.singleton_subset_iff, ← hgen]
+      exact Set.mem_image_of_mem φ (Subgroup.subset_closure (Set.mem_singleton (neutralDefect D p h)))
+
+theorem defect_meet {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) (S : Set (Subgroup G)) (p h : L) :
+    killsDefect D (sInf S) p h ↔ ∀ N ∈ S, killsDefect D N p h := by
+  simp only [killsDefect, Subgroup.mem_sInf]
+
 theorem defect_downstairs {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] (N : Subgroup G) [N.Normal]
     (hN : N ≤ Subgroup.center G) [PreconnectedSpace G] {p h : L} (hp : PrincipalGenerators p)
