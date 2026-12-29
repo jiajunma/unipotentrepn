@@ -1,6 +1,6 @@
 import CombUnipotent.Theory.GoodIntegralOscillatorCWImageLength
 
-/-! # Replacing closed ranges by the ordinary character and Howe inputs -/
+/-! # Replacing closed ranges by smooth length and ordinary character inputs -/
 
 noncomputable section
 
@@ -35,24 +35,20 @@ inductive TestSpaces (S : Set ClassicalGroup) :
     (G : Type) → [Group G] → CharacterSpace G → Prop
   | actual (R : ClassicalGroup) (r : R ∈ S) : TestSpaces S R.G (characters R)
 
-/-- Only ordinary dual pairs, smooth categories, and distribution
+/-- Only smooth categories and distribution
 characters are added at the ambient groups. -/
 def replace (D : LocalData) : LocalData :=
   { D with
     principalGroups := ∅
-    howePairs := D.howePairs ∪ {P | ∃ R ∈ D.principalGroups, P ∈ pairs R}
     smoothCategories := D.smoothCategories ∪ category '' D.principalGroups
     characters := fun G _ ↦ D.characters G ∪ {X | TestSpaces D.principalGroups G X} }
 
 theorem closed (D : LocalData) (a : LocalAssumptions (replace D))
     (R : ClassicalGroup) (h : R ∈ D.principalGroups) : ClosedAt R :=
-  registered (D := replace D) (fun _ hp ↦ .inr ⟨R,h,hp⟩)
-    (.inr ⟨R,h,rfl⟩) (.inr (.actual R h))
+  registered (D := replace D) (.inr ⟨R,h,rfl⟩) (.inr (.actual R h))
 
 theorem restore (D : LocalData) (a : LocalAssumptions (replace D)) : LocalAssumptions D :=
   { a with
-    howeBilinear := fun _ h ↦ a.howeBilinear _ (.inl h)
-    howeClosure := fun _ h ↦ a.howeClosure _ (.inl h)
     smoothFinite := fun _ h ↦ a.smoothFinite _ (.inl h)
     characterIndependent := fun _ h ↦ a.characterIndependent _ (.inl h)
     characterAdditive := fun _ h ↦ a.characterAdditive _ (.inl h) }

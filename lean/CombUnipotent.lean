@@ -6965,6 +6965,7 @@ import CombUnipotent.Howe.ScalarRelations
 import CombUnipotent.Howe.ScalarPresentation
 import CombUnipotent.Howe.ScalarFiltered
 import CombUnipotent.Howe.ScalarGraph
+import CombUnipotent.Howe.Ambient
 import CombUnipotent.Howe.ScalarProblems
 import CombUnipotent.Howe.ScalarRegistry
 import CombUnipotent.Howe.ScalarFinite
