@@ -126,6 +126,29 @@ of each block.
   rule of Theorem~\ref{thm:kr_recursion}.
 \end{proof}
 
+\begin{lemma}[Two equal-length imaginary parameters]
+  \label{lem:kr_imaginary}
+  \lean{BMSZ.Counting.CrossAction.Canonical.Simple.imagI_rows, BMSZ.Counting.CrossAction.Canonical.Simple.imagI_equal, BMSZ.Counting.CrossAction.Canonical.Simple.imagI_clear}
+  \leanok
+  \uses{lem:kr_step,def:kr_local}
+  Assume reciprocity for a fixed simple root. Let $i$ have
+  noncompact imaginary type I, with distinct cross mate $x$ of
+  the same length and a longer Cayley transform $y$. The two
+  output coordinates $i,x$ of $H_s z$ agree for every $z$.
+  If $H_s z=(v+w)z$, then $z_i=z_x$. If also $z_y=0$,
+  both coordinates vanish.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Only $i,x,y$ can contribute to either output coordinate.
+  Each of $i,x$ contributes with coefficient $w$ to both
+  outputs. The real type I column at $y$ contributes with
+  coefficient $1-w^2$ to both. Thus $(v+w)(z_i-z_x)=0$.
+  Since $v+w$ is nonzero in the Laurent polynomial ring,
+  the two coordinates agree. When $z_y=0$ the equation at $i$
+  reduces to $(v+w)z_i=2w z_i$. Cancel $v-w\ne0$.
+\end{proof}
+
 \begin{corollary}[Ordinary comparison from root data]
   \label{cor:kr_product}
   \lean{BMSZ.Counting.CrossAction.Canonical.Simple.first, BMSZ.Counting.CrossAction.Canonical.Simple.second, BMSZ.Counting.CrossAction.Canonical.Simple.product, BMSZ.Counting.CrossAction.Canonical.Simple.place_first, BMSZ.Counting.CrossAction.Canonical.Simple.place_second, BMSZ.Counting.CrossAction.Canonical.Simple.matrix_product, BMSZ.Counting.CrossAction.Canonical.Simple.matched, BMSZ.Counting.CrossAction.Canonical.Simple.test}
