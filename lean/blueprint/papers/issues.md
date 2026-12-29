@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 93 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 351 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 352 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -250,7 +250,8 @@ used in [#65](https://github.com/jiajunma/unipotentrepn/issues/65).
 | HAC | P1 | [#499](https://github.com/jiajunma/unipotentrepn/issues/499) | Construct the composition series on the original phased ambient quotient from its two chain conditions | [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#374](https://github.com/jiajunma/unipotentrepn/issues/374) |
 | HSC | P1 | [#500](https://github.com/jiajunma/unipotentrepn/issues/500) | Prove the two chain conditions for each natural or reciprocal scalar generator | [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#365](https://github.com/jiajunma/unipotentrepn/issues/365) |
 | HAGL | P1 | [#437](https://github.com/jiajunma/unipotentrepn/issues/437) | Prove finite length in the generated ambient category used in the alternative closed-image argument | [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#374](https://github.com/jiajunma/unipotentrepn/issues/374), [#365](https://github.com/jiajunma/unipotentrepn/issues/365), [#499](https://github.com/jiajunma/unipotentrepn/issues/499), [#500](https://github.com/jiajunma/unipotentrepn/issues/500) |
-| HDBL | P1 | [#439](https://github.com/jiajunma/unipotentrepn/issues/439) | Establish smooth finite length for the actual distribution character blocks and their restricted groups | [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#436](https://github.com/jiajunma/unipotentrepn/issues/436) |
+| HREST | P1 | [#527](https://github.com/jiajunma/unipotentrepn/issues/527) | Prove both chain conditions on restriction from a full classical cover to the kernel of a sign | [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#389](https://github.com/jiajunma/unipotentrepn/issues/389) |
+| HDBL | P1 | [#439](https://github.com/jiajunma/unipotentrepn/issues/439) | Establish smooth finite length for the actual distribution character blocks and their restricted groups | [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#436](https://github.com/jiajunma/unipotentrepn/issues/436), [#527](https://github.com/jiajunma/unipotentrepn/issues/527) |
 | RCH | P1 | [#37](https://github.com/jiajunma/unipotentrepn/issues/37) | Prove character independence on the admissible modules in the Rallis comparison | — |
 
 ## External proof obligations for Counting
