@@ -3348,6 +3348,7 @@ import CombUnipotent.Annihilator.TwistDiscrete
 import CombUnipotent.Annihilator.EulerAction
 import CombUnipotent.Annihilator.CentreSpecialization
 import CombUnipotent.Annihilator.GalleryInduction
+import CombUnipotent.Annihilator.StringBounds
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
