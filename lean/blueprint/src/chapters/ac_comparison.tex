@@ -1,0 +1,288 @@
+\chapter{Good filtrations and geometric comparison of associated cycles}
+\label{chap:ac_comparison}
+
+Use the published JAMS article with the sign corrections to (4.12), the
+vacuum and Lemma 8.21. Write $P$ on $W$ for the target, $Q$ on $V$ for
+the source, $R,R'$ for the respective slice rings and $A$ for functions
+on the polarization. The step numbers refer to \texttt{papers/AC.md}.
+Issue 16 records the applications to Sections 8 and 10.
+
+\begin{definition}[Algebraic module and a prescribed good filtration]
+  \label{def:ac_module}
+  \lean{BMSZ.AC.Rational, BMSZ.AC.Sheet, BMSZ.AC.ClassicalCover, BMSZ.AC.HC}
+  \lean{BMSZ.AC.HC.Invariant, BMSZ.AC.HC.FiniteLength, BMSZ.AC.HC.direction}
+  \lean{BMSZ.AC.Good, BMSZ.AC.Good.graded, BMSZ.AC.Matched}
+  \leanok
+  \uses{def:moment_layers}
+  Take a complex compact action, including the two sheets when present,
+  and a compatible action of the entire skew Lie algebra. Test the
+  compact differential by scalar matrix coefficients. Finite length
+  means both chain conditions for simultaneous invariant subspaces.
+  In (8.1) read the graded piece as $F_i/F_{i-1}$ and use
+  $F_{i+1}=F_i+\mathfrak g F_i$ in high degree. Shift to $F_0=0$.
+  The matching sheet cancels the vacuum on the covering kernel.
+\end{definition}
+
+\begin{theorem}[Existence and the converse graded criterion]
+  \label{thm:ac_filtration}
+  \lean{BMSZ.AC.HC.compact_stable, BMSZ.AC.HC.direction_onto, BMSZ.AC.HC.generators}
+  \lean{BMSZ.AC.HC.stage_good, BMSZ.AC.HC.exists_good, BMSZ.AC.Good.fg}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Layers.nextSpace}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Layers.obstruction}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Layers.obstruction_X}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Layers.generated_of_finite}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Layers.finite_iff_recurrence}
+  \lean{BMSZ.AC.HC.regular, BMSZ.AC.HC.compatible, BMSZ.AC.HC.noetherian}
+  \leanok
+  \uses{def:ac_module,thm:fock_generation}
+  A finite-length module admits a compatible good filtration. For
+  finite layers the eventual recurrence is equivalent to finite
+  generation over the polynomial symbol algebra. For any such
+  filtration the symbols carry the prescribed action and form a
+  Noetherian module, even in redundant coordinates.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use a finite generating set, take its finite compact span and
+  iterate the Lie directions. For the converse project onto
+  $F_{i+1}/(F_i+\mathfrak p F_i)$. Every variable acts by zero
+  there and finitely many graded generators have bounded support.
+  For Noetherianity restrict to a basis of the image of the linear
+  coordinates. See AC01.
+\end{proof}
+
+\begin{theorem}[JAMS 8.3 on either sheet and their sum]
+  \label{thm:ac_finite}
+  \lean{BMSZ.AC.compactOp, BMSZ.AC.opposite, BMSZ.AC.matched_regular, BMSZ.AC.linear_regular}
+  \lean{BMSZ.AC.plain_deck, BMSZ.AC.kill_opposite, BMSZ.AC.lemma_8_3}
+  \leanok
+  \uses{def:ac_module,thm:fock_algebraic}
+  In the polynomial model, taking the diagonal compact coinvariants
+  after tensoring a finite equivariant $R'$-module with $A$ gives
+  a finite $R$-module. Use the full corrected character.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The deck element acts on the polynomial factor by the character.
+  Kill the differences for its twisted action on the source. The
+  remaining coefficients descend to the matrix group. Apply the
+  invariant-theoretic finiteness argument of AC04.
+\end{proof}
+
+\begin{definition}[The polynomial model and the full quotient]
+  \label{def:ac_model}
+  \lean{BMSZ.AC.Model, BMSZ.AC.Model.omega, BMSZ.AC.Model.omegaLeft}
+  \lean{BMSZ.AC.Model.relations, BMSZ.AC.Model.Full, BMSZ.AC.Model.q}
+  \lean{BMSZ.AC.Model.D, BMSZ.AC.Model.K, BMSZ.AC.Presentation}
+  \lean{BMSZ.AC.WeightedComparison}
+  \leanok
+  \uses{def:ac_module,thm:fock_classical}
+  The quotient of $A\otimes_{\mathbf C}M$ uses all source Lie
+  relations and diagonal compact differences. It precedes the choice
+  of filtration. The polynomial realization and the comparison with
+  the real oscillator in Issue 7 are distinguished in AC02.
+\end{definition}
+
+\begin{theorem}[JAMS 8.4 for every given good filtration]
+  \label{thm:ac_weighted}
+  \lean{BMSZ.AC.Presentation.source_symbol, BMSZ.AC.Presentation.raising}
+  \lean{BMSZ.AC.Presentation.comparison, BMSZ.AC.Presentation.formula}
+  \lean{BMSZ.AC.Presentation.onto, BMSZ.AC.Presentation.lift_of_finite}
+  \lean{BMSZ.AC.Model.lie_relation, BMSZ.AC.Model.compact_relation, BMSZ.AC.Model.presentation}
+  \lean{BMSZ.AC.Model.lift_good, BMSZ.AC.Model.lemma_8_4}
+  \lean{BMSZ.AC.theta_ext, BMSZ.AC.Model.weighted_comparison}
+  \leanok
+  \uses{def:ac_model,thm:ac_filtration,thm:ac_finite,thm:fock_graded}
+  Give the image of $A_d\otimes F_m$ weight $\lfloor d/2\rfloor+m$.
+  The image filtration $T$ is good. There is a unique surjective
+  equivariant $R$-linear map from commutative lifting of
+  $\mathrm{gr}_F M$ to $\mathrm{gr}_T\Theta_{\mathrm{alg}}M$
+  taking every homogeneous tensor to its indicated class.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In weight one higher, the source Lie relation has symbol
+  $-M'^*u+D(u)$, which gives balance. The target symbol is
+  $+M^*v$, giving linearity. Both parities survive. The compact
+  relations give descent, and homogeneous tensors generate in each
+  degree. Finite generation on the source of the surjection implies
+  the recurrence on its target by the converse criterion. This
+  handles zero quotients and mixed actions. See AC03--AC04 and Issue 55.
+\end{proof}
+
+\begin{definition}[PBW bound and the two external inputs]
+  \label{def:ac_support}
+  \lean{BMSZ.AC.matrixLie, BMSZ.AC.HC.lieMap, BMSZ.AC.HC.fibre, BMSZ.AC.HC.generator}
+  \lean{BMSZ.AC.tracePoint, BMSZ.AC.sliceIdeal, BMSZ.AC.HC.bounded}
+  \lean{BMSZ.AC.VoganComparison, BMSZ.LocalAssumptions.GradedSupport}
+  \lean{BMSZ.AC.Model.Realizes, BMSZ.AC.AlgebraicLength, BMSZ.LocalAssumptions.FockLength}
+  \leanok
+  \uses{def:ac_model}
+  Issue 49 asks for the equivalence between containment of the
+  two-sided PBW annihilator variety and nilpotence of the slice ideal
+  on any good graded module for an occurring orbit. Issue 50 asks for
+  a finite-length realization of the induced actions on the full
+  quotient with the specified vacuum squares. These statements are
+  registered separately for each diagram and model. See AC05.
+\end{definition}
+
+\begin{theorem}[Independence on the matching block]
+  \label{thm:ac_independence}
+  \lean{BMSZ.AC.classes, BMSZ.AC.table, BMSZ.AC.table_formula}
+  \lean{BMSZ.AC.HC.matched_graded, BMSZ.AC.HC.matched_algebraic, BMSZ.AC.HC.valid}
+  \lean{BMSZ.AC.Good.related, BMSZ.AC.Good.stable_shift, BMSZ.AC.Good.equiv_opposite}
+  \lean{BMSZ.AC.Good.full_shift, BMSZ.AC.Good.transfer_power}
+  \lean{BMSZ.AC.Good.balance_step, BMSZ.AC.Good.value_eq}
+  \lean{BMSZ.AC.FilterIndependence, BMSZ.AC.filter_independence}
+  \leanok
+  \uses{thm:ac_filtration,prop:orbit_reduced,thm:compare_power}
+  For two good filtrations of one algebraic module, nilpotence of
+  the rank ideal transfers in either direction. For the matching
+  central action the full associated classes are defined and equal
+  under this bound.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Filter each graded module by the images of intersections with
+  shifts of the other filtration. The opposite quotients agree
+  equivariantly. Finite generation bounds the shifts in both
+  directions. Transport the ideal bound through that finite chain
+  and telescope the two additive readings. See AC06--AC07 and Issue 59.
+\end{proof}
+
+\begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
+  \label{thm:ac_transport}
+  \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.Model.transport}
+  \lean{BMSZ.AC.Model.lemma_8_5, BMSZ.AC.Model.graded_bounded, BMSZ.AC.Model.bounded_of_realizes}
+  \lean{BMSZ.AC.Model.polar, BMSZ.AC.regular_inclusion, BMSZ.AC.rank_power, BMSZ.AC.Model.lemma_8_8}
+  \leanok
+  \uses{thm:ac_image,thm:ac_reduction,thm:ac_weighted,def:ac_support}
+  Given the full moment preimage inclusion, one exponent $\ell$
+  transports every input bound $m$ to the bound $\ell m$. For
+  regular descent the inclusion needs only target skew
+  specializations. For a finite-length realization, the two PBW
+  comparisons imply boundedness of the algebraic lift.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pull the slice ideals into $A$. The Nullstellensatz and finite
+  generation of the target ideal there give $I^\ell A\subseteq I'A$.
+  Pass to the tensor product, the coinvariants and the image of
+  the graded map. Use AC08--AC12. The smooth quotient remains in Issue 26.
+\end{proof}
+
+\begin{definition}[General geometric statements of 8.14 and 8.18]
+  \label{def:ac_geometry}
+  \lean{BMSZ.AC.HomogeneousEvaluation, BMSZ.AC.fibreIdeal}
+  \lean{BMSZ.AC.MiddleExact, BMSZ.AC.TangentCriterion, BMSZ.AC.reduced_exact}
+  \leanok
+  In Issue 53 ask for invariant evaluation on any reduced affine
+  homogeneous space of the given complex cover. In Issue 54 assume
+  smooth affine charts and smooth reduced fibre. Ask whether the
+  fibre ideal is radical exactly when every derivation tangent to
+  the scheme fibre annihilates its radical. The forward implication
+  is proved. Neither general statement is used as an input to the
+  existing polynomial calculation. See AC13--AC16.
+\end{definition}
+
+\begin{theorem}[Open restriction in JAMS 8.13 and 8.15]
+  \label{thm:ac_restrict}
+  \lean{BMSZ.AC.Descends, BMSZ.AC.open_quotient, BMSZ.AC.lemma_8_15}
+  \lean{BMSZ.AC.Descends.vanish, BMSZ.AC.lemma_8_13}
+  \leanok
+  \uses{prop:actual_reduced,lem:actual_fibre,prop:polar_formula}
+  Off the target boundary the ideal kills every localized quotient
+  of the tensor product on reduced input. For a bounded module with
+  this property and the equivariant fibre formula, only layer zero
+  contributes to the cycle.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply local radicality near the top stratum and the power bound
+  outside the closed locus. Each section of the first ideal multiple
+  is killed by a function nonzero at the point, so every higher layer
+  has zero fibre. See AC15.
+\end{proof}
+
+\begin{definition}[Geometric lifting on every stabilizer representation]
+  \label{def:ac_geometric_map}
+  \lean{BMSZ.AC.KGroup, BMSZ.AC.Generator, BMSZ.AC.incident, BMSZ.AC.relations}
+  \lean{BMSZ.AC.Summand, BMSZ.AC.OnGenerators, BMSZ.AC.reducedClass}
+  \lean{BMSZ.AC.allLayers, BMSZ.AC.ReducedFormula, BMSZ.AC.GeometricMap}
+  \leanok
+  \uses{def:ac_model,thm:ac_independence}
+  Issue 56 asks for a positive homomorphism sending every regular
+  representation at a source representative to the sum over incident
+  target representatives. Use zero on empty fibres. At each joint
+  point quotient by the differences for the twisted action of the
+  kernel of the target projection. Require the partner equation for
+  every lift, and agreement with the geometric reading of every
+  reduced module and all ideal layers. See AC16--AC17.
+\end{definition}
+
+\begin{theorem}[From the reduced formula to all layers]
+  \label{thm:ac_layers}
+  \lean{BMSZ.AC.regular_fibre, BMSZ.AC.rational_sub, BMSZ.AC.rational_quotient, BMSZ.AC.rational_layer}
+  \lean{BMSZ.AC.reducedClass_eq, BMSZ.AC.allLayers_eq, BMSZ.AC.ReducedFormula.layers}
+  \leanok
+  \uses{def:ac_geometric_map}
+  Any homomorphism satisfying the reduced formula agrees with
+  the geometric sum over all ideal layers, including mixed sheets.
+  On the matching block the source sum equals the full cycle.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use matrix entries, the vacuum and its inverse on each stabilizer.
+  Polynomial coefficients pass to a submodule by a linear retraction,
+  and to a quotient by its projection. Apply the reduced formula
+  to every layer and sum. On the matching block use additivity of
+  the associated class.
+\end{proof}
+
+\begin{theorem}[The two kernel terms and the algebraic bound]
+  \label{thm:ac_upper}
+  \lean{BMSZ.AC.onKernel, BMSZ.AC.exact_value, BMSZ.AC.layerLoss, BMSZ.AC.defect, BMSZ.AC.no_loss}
+  \lean{BMSZ.AC.Model.theorem_8_17, BMSZ.AC.RegularBound, BMSZ.AC.Model.regular_bound}
+  \lean{BMSZ.AC.Model.upper_via}
+  \leanok
+  \uses{thm:ac_weighted,thm:ac_transport,thm:ac_restrict,thm:ac_layers,thm:polar_bound}
+  The geometric sum exceeds the graded image class by the class of
+  the graded kernel and the sum of the classes of the kernels on
+  the image layers. Each class is nonnegative. The comparison for
+  a bounded symbol module on the matching sheet needs no PBW
+  assumption. For the annihilator version assume Issue 49 for each
+  side, Issue 50 for the model and Issue 52 for the target. Applying
+  a geometric map uses only its reduced formula.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Filter commutative lifting by the images of the source powers.
+  Right exactness gives the surjections onto successive images.
+  Apply additivity to their kernels and to the graded surjection.
+  The difference vanishes exactly when every indicated kernel
+  class vanishes. See AC18 and Issue 57.
+\end{proof}
+
+\begin{theorem}[Recovering full classes in JAMS 10.2]
+  \label{thm:ac_second}
+  \lean{BMSZ.AC.Detects, BMSZ.AC.SecondComparison, BMSZ.AC.weak_mono}
+  \lean{BMSZ.AC.recover, BMSZ.AC.second_comparison}
+  \leanok
+  \uses{thm:ac_upper,thm:positive_formula}
+  For a finite family allow different full stabilizer groups at each
+  index and each stage. Assume the two chains of upper bounds, the
+  second prediction given by the lift of the first integral class,
+  and the summed weak identity with the twice-predicted classes.
+  Assume that the second map is positive and detects zero on the
+  effective interval up to the first prediction. Then all three lifts
+  agree with the prediction at each index at both stages.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each second difference is effective, so zero total weak difference
+  forces each second difference to vanish. The first effective
+  difference maps to zero. Apply detection on the interval and use
+  the two chains. The required sum includes both determinant terms
+  for C and M. AC19--AC21 give the remaining group-specific inputs.
+  Issue 58 concerns this order argument.
+\end{proof}

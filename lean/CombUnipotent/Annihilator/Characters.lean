@@ -97,7 +97,6 @@ class RootAndCentre (R : B.Roots) : Prop where
   centre : CentreTheorem R
 
 class FiniteCharacters (T : Tensors Q) : Prop where
-  invariance : InvariantCharacters T
   orbits : OrbitCharacters T
 
 class HighestCategory (R : B.Roots) : Prop where

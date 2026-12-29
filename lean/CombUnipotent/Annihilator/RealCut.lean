@@ -69,7 +69,7 @@ variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
   [H : BMSZ.LocalAssumptions.RootAndCentre R]
   [C : BMSZ.LocalAssumptions.FiniteCharacters T]
 
-abbrev data := U.product.coefficients c lam (U.product.invariant c lam H.centre.2 C.invariance)
+abbrev data := U.product.coefficients c lam (U.product.invariant c lam H.centre.2 T.invariantCharacters)
 
 def irreducibles (X : RealLabels S J) (c : Central R) (lam : B.Weight)
     (L : Set (Dual ℂ D.L)) (μ : Q.Q) : Set J :=
@@ -80,6 +80,7 @@ def fibreBasis :
     Basis (irreducibles X c lam L μ) ℂ ((U.data c lam).fibre L μ) :=
   basalBasis (irrBasis J) _ _ (basal_inf _ _ _)
 
+omit C in
 theorem mem_retained (x : Coh (U.product.system c.χ lam)) :
     x ∈ (U.data c lam).cutoff L ↔ U.product.familyAV c lam x ⊆ L := by
   rw [Coefficients.cutoff,mem_families,Products.familyAV,Set.iUnion_subset_iff]
@@ -95,7 +96,7 @@ theorem finite (h : FiniteReal X) :
   have : FiniteDimensional ℂ W := Module.Finite.of_basis (basalBasis (irrBasis J) s W rfl)
   exact FiniteDimensional.of_injective (K := ℂ) (V := Coh (U.product.system c.χ lam))
     (V₂ := W) ((U.product.system c.χ lam).evaluation q)
-    (U.product.injective c lam H.geometry H.centre.2 C.invariance C.orbits
+    (U.product.injective c lam H.geometry H.centre.2 T.invariantCharacters C.orbits
       (fun i ↦ (X.simple i).1) q hr)
 
 variable (Z : Standards R Y) (P : Products T Y.obj)
@@ -111,7 +112,7 @@ def prop_5_1 (Z : Standards R Y) (P : Products T Y.obj)
   have := H.geometry.finite
   let : Fintype R.weyl := Fintype.ofFinite _
   let : Fintype (Q.stabilizer lam) := Fintype.ofFinite _
-  let w := U.product.invariant c lam H.centre.2 C.invariance
+  let w := U.product.invariant c lam H.centre.2 T.invariantCharacters
   let live := fun i ↦ (X.simple i).1
   let p := (Q.regular lam H.geometry).choose
   have hr := (Q.regular lam H.geometry).choose_spec.1
