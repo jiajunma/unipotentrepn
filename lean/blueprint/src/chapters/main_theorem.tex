@@ -1802,6 +1802,106 @@
   still be proved on the given representation.
 \end{proof}
 
+\section{Two ordinary coordinate circles}
+
+\begin{lemma}[Excluding half weights by a full return]
+  \label{lem:jams_ordinary_shift}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.half_integrating_factor, BMSZ.Theory.Paper.JAMS.Minimal.positive_half_return, BMSZ.Theory.Paper.JAMS.Minimal.negative_half_return}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.return_zero, BMSZ.Theory.Paper.JAMS.Minimal.shifted_factor_injective, BMSZ.Theory.Paper.JAMS.ordinary_shift}
+  \leanok
+  Suppose $iA$ generates a weak flow $u$ with $u(2\pi)=1$
+  on a complex space with separating dual. If
+  $\exp(-2\pi i a)=-1$, then $A-a$ is injective.
+  This applies to $a=\frac12$ and $a=-\frac12$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $Av=av$ and a continuous functional $L$, the right
+  derivative of $f(t)=L(u(t)v)$ is $ia f(t)$. Hence
+  $\exp(-iat) f(t)$ is constant. A full turn gives
+  $-f(0)=f(0)$. Separation gives $v=0$.
+\end{proof}
+
+\begin{theorem}[The shifted product on a finite subspace]
+  \label{thm:jams_ordinary_pair}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.injective_product, BMSZ.Theory.Paper.JAMS.Minimal.left_factor_bijective, BMSZ.Theory.Paper.JAMS.Minimal.conjugate_translation}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.trace_translation_absurd, BMSZ.Theory.Paper.JAMS.ordinary_pair_obstruction}
+  \leanok
+  Suppose $iA$ and $iB$ have the ordinary return of
+  Lemma~\ref{lem:jams_ordinary_shift}. Suppose also
+  $[A,E]=E$ and $EF=(A-\frac12)(B+\frac12)$.
+  There is no nonzero finite-dimensional subspace stable
+  under $A,E,F$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The two shifted factors are injective on the whole space.
+  Thus $EF$ restricts to an injection on the subspace.
+  In finite dimension it is surjective, so $E$ is invertible
+  there. The commutator equation gives $E(A+1)E^{-1}=A$
+  on the subspace. Taking traces contradicts positive dimension.
+  An application has to verify both return values.
+\end{proof}
+
+\section{One finite piece for all compact directions}
+
+\begin{lemma}[A nonzero compact finite vector]
+  \label{lem:jams_compact_finite}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.finite_from_detection, BMSZ.Theory.Paper.JAMS.compact_finite_vector}
+  \leanok
+  Let $K$ be a second countable compact Hausdorff group with a
+  homomorphism into the acting group. Suppose the induced orbit
+  maps are continuous and the nonzero complex space is complete,
+  Hausdorff, first countable and polynormable. Some nonzero vector
+  has finite-dimensional $K$-orbit span.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use normalized Haar measure, right invariant by uniqueness.
+  Completeness gives the averages for all continuous kernels.
+  The algebra of finite translation kernels separates points
+  by the compact Peter--Weyl theorem. The compact detection
+  theorem therefore gives vanishing everywhere for a continuous
+  functional that kills the finite vectors. Apply this to a
+  functional nonzero on a chosen vector.
+\end{proof}
+
+\begin{lemma}[Weak derivatives in a finite piece]
+  \label{lem:jams_finite_weak}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.vanishing_derivative, BMSZ.Theory.Paper.JAMS.Minimal.zero_from_real_bound, BMSZ.Theory.Paper.JAMS.Minimal.separate_finite_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.finite_weak_stable}
+  \leanok
+  A weak generator preserves each finite-dimensional subspace
+  stable under its entire flow on a Hausdorff polynormable space.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A point outside the closed subspace can be strictly separated
+  by the real part of a continuous complex linear functional.
+  Scaling by complex numbers shows that the functional vanishes
+  on the subspace. Its derivative along each orbit in that
+  subspace is zero. This excludes a generator value outside it.
+\end{proof}
+
+\begin{theorem}[Simultaneous stability]
+  \label{thm:jams_compact_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.orbit_in_span, BMSZ.Theory.Paper.JAMS.Minimal.piece_nontrivial, BMSZ.Theory.Paper.JAMS.Minimal.span_stable}
+  \lean{BMSZ.Theory.Paper.JAMS.finite_compact_piece}
+  \leanok
+  In the setting of Lemma~\ref{lem:jams_compact_finite} there
+  exists one nonzero finite-dimensional complex subspace
+  invariant under $K$ and every weak generator for which each
+  flow operator comes from $K$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the span of the orbit given by
+  Lemma~\ref{lem:jams_compact_finite}. The identity puts the
+  nonzero vector in the span. The multiplication law preserves
+  the generating set and hence the span. Now apply
+  Lemma~\ref{lem:jams_finite_weak} to each such flow.
+\end{proof}
+
 \section{The full result in signature $(1,1)$}
 
 \begin{definition}[Cayley coordinates on the given action]

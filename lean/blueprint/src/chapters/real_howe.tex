@@ -4402,3 +4402,104 @@ providing the individual powers at the prescribed parameter.
   unchanged to this initial lattice. Use the local line theorem
   and combine its two finite sets of homogeneous generators.
 \end{proof}
+
+\subsection{Regular functions on the semisimple base}
+
+\begin{lemma}[Exactness on finite vectors]
+  \label{lem:hw_base_convolution}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.left, BMSZ.Theory.LeviExtension.CompactBase.right, BMSZ.Theory.LeviExtension.CompactBase.left_apply, BMSZ.Theory.LeviExtension.CompactBase.right_apply, BMSZ.Theory.LeviExtension.CompactBase.left_continuous, BMSZ.Theory.LeviExtension.CompactBase.right_continuous, BMSZ.Theory.LeviExtension.CompactBase.right_finite, BMSZ.Theory.LeviExtension.CompactBase.in_right_orbit, BMSZ.Theory.LeviExtension.CompactBase.finite_average, BMSZ.Theory.LeviExtension.CompactBase.finite_in_closure}
+  \leanok
+  Let $K$ be compact and second countable with a nonzero finite
+  bi-invariant Borel measure. Suppose a complex subspace $P$ of
+  $C(K,\mathbf C)$ is left invariant and each of its elements
+  has finite left translation span. Every left finite vector
+  in the uniform closure of $P$ lies in $P$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_compact}
+  \leanok
+  For such a vector $f$ choose the reproducing coefficient $b$
+  of Lemma~\ref{lem:hw_compact}. The continuous operator
+  \[
+     A u(x)=\int_K b(k)u(k^{-1}x)\,dk
+           =\int_K b(xh)u(h^{-1})\,dh
+  \]
+  fixes $f$. The second integral takes values in the finite
+  right translation span of $b$, a closed subspace. For $u\in P$
+  the first takes values in the finite left translation span
+  of $u$. Thus $A(P)$ is closed and contained in $P$. Continuity
+  gives $f=Af\in A(P)$.
+\end{proof}
+
+\begin{lemma}[A compact image]
+  \label{lem:hw_base_coordinates}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.values, BMSZ.Theory.LeviExtension.CompactBase.imageMap, BMSZ.Theory.LeviExtension.CompactBase.image_quotient, BMSZ.Theory.LeviExtension.CompactBase.polynomials, BMSZ.Theory.LeviExtension.CompactBase.imageAlgebra, BMSZ.Theory.LeviExtension.CompactBase.separates, BMSZ.Theory.LeviExtension.CompactBase.approximate, BMSZ.Theory.LeviExtension.CompactBase.star_closed, BMSZ.Theory.LeviExtension.CompactBase.left_mul, BMSZ.Theory.LeviExtension.CompactBase.invariant, BMSZ.Theory.LeviExtension.CompactBase.finite_in, BMSZ.Theory.LeviExtension.CompactBase.locally_finite, BMSZ.Theory.LeviExtension.CompactBase.recover}
+  \leanok
+  With $K$ as above, let $q_i$ be continuous left finite
+  complex functions. Suppose their unital algebra contains
+  every $\overline{q_i}$ and every left translate of every $q_i$.
+  Each continuous left finite function constant on the fibres
+  of $q=(q_i)$ belongs to this algebra.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_base_convolution}
+  \leanok
+  The map onto the compact image is a quotient map. The function
+  descends there, and the coordinate algebra is self-adjoint
+  and separates points. Pull back the Stone--Weierstrass
+  approximation. Products of two left finite vectors have
+  translation span contained in the span of the products of
+  their two finite spans. Induction gives the hypotheses of
+  Lemma~\ref{lem:hw_base_convolution}.
+\end{proof}
+
+\begin{lemma}[Removing the sheet coordinate]
+  \label{lem:hw_base_deck}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.matrix_polynomial, BMSZ.Theory.LeviExtension.CompactBase.polynomial_matrix, BMSZ.Theory.LeviExtension.CompactBase.on_compact, BMSZ.Theory.LeviExtension.CompactBase.matrix_regular, BMSZ.Theory.LeviExtension.CompactBase.matrix_dense, BMSZ.Theory.LeviExtension.CompactBase.matrix_finite, BMSZ.Theory.LeviExtension.CompactBase.square_matrix, BMSZ.Theory.LeviExtension.CompactBase.split_sheets, BMSZ.Theory.LeviExtension.CompactBase.equal_matrix, BMSZ.Theory.LeviExtension.CompactBase.matrix_of_invariant}
+  \leanok
+  For a classical cover of the complex compact group on a
+  finite dimensional classical space, each regular function
+  invariant under the kernel of the matrix action is polynomial
+  in the matrix entries. Such polynomials restrict to continuous
+  left finite vectors on the real compact preimage, and this
+  restriction is injective.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_sheet_density}
+  \leanok
+  Write $d$ for the vacuum character. Both $d^2$ and
+  $d^{-2}$ are matrix polynomials, the latter by the formula
+  for the inverse isometry. Use $d^{-1}=d\,d^{-2}$ and
+  reduce every expression to $p+dq$. Either $d$ itself is
+  polynomial or a kernel element negates $d$. In the latter
+  case invariance kills the odd term. The matrix action
+  on the real compact preimage is continuous. Translating a
+  polynomial of bounded degree gives coefficients in a fixed
+  finite span. Use Lemma~\ref{lem:hw_sheet_density} for injectivity.
+\end{proof}
+
+\begin{theorem}[Full stabilizer invariants]
+  \label{thm:hw_base_invariants}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.entry, BMSZ.Theory.LeviExtension.CompactBase.entry_conj, BMSZ.Theory.LeviExtension.CompactBase.entry_matrix, BMSZ.Theory.LeviExtension.CompactBase.entry_left, BMSZ.Theory.LeviExtension.CompactBase.entry_star, BMSZ.Theory.LeviExtension.CompactBase.entries_equal, BMSZ.Theory.LeviExtension.CompactBase.fixes, BMSZ.Theory.LeviExtension.CompactBase.orbit_fibre, BMSZ.Theory.LeviExtension.CompactBase.compactEntry, BMSZ.Theory.LeviExtension.CompactBase.compact_recovery, BMSZ.Theory.LeviExtension.CompactBase.orbitAlgebra, BMSZ.Theory.LeviExtension.CompactBase.orbit_invariant, BMSZ.Theory.LeviExtension.CompactBase.orbit_regular, BMSZ.Theory.LeviExtension.CompactBase.extend_polynomial, BMSZ.Theory.LeviExtension.CompactBase.stabilizer_invariants}
+  \leanok
+  Write $\rho$ for the matrix action of the preceding cover $G$.
+  For any complex linear $a$ commuting with $J$ let $H$ be the
+  full preimage of its centralizer. The right $H$-invariants of
+  the regular ring of $G$ are precisely the algebra generated by
+  the functions
+  \[
+      g\longmapsto B(\rho(g)a\rho(g)^{-1}v,w),\qquad v,w\in V .
+  \]
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_base_coordinates,lem:hw_base_deck}
+  \leanok
+  The entries are regular and invariant. Nondegeneracy of $B$
+  identifies their common fibres with the right cosets of $H$.
+  On the real compact preimage translation changes the two
+  vectors and conjugation replaces them by $Jv,Jw$.
+  An invariant regular function is a matrix polynomial by
+  Lemma~\ref{lem:hw_base_deck}. Apply Lemma~\ref{lem:hw_base_coordinates}
+  to its restriction. Lift the resulting polynomial expression
+  in the entries and use injectivity to conclude on all of $G$.
+\end{proof}
