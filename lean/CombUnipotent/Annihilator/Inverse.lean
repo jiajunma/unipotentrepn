@@ -92,9 +92,9 @@ theorem inverse_span (u : R.weyl) (s : Set R.weyl)
   let p := (Q.regular lam A.geometry).choose
   have hr := (Q.regular lam A.geometry).choose_spec.1
   let ev : Coh (P.system c.χ lam) →ₗ[ℂ] KGroup I :=
-    (chart (P.invariant c lam A.centre.2 C.invariance)).value p
+    (chart (P.invariant c lam A.centre.2 T.invariantCharacters)).value p
   have hi : Function.Injective ev := Chart.injective _
-    (P.injective c lam A.geometry A.centre.2 C.invariance C.orbits
+    (P.injective c lam A.geometry A.centre.2 T.invariantCharacters C.orbits
       (fun i ↦ (Y.simple i).1) p hr)
   let S := Submodule.span ℤ ((Z.basis P c lam).b '' s)
   let U := S.map (ev.restrictScalars ℤ)

@@ -561,6 +561,157 @@ the induction of Section 9.6 from the topology of $\mathcal F$.
   prescribed change of sections.
 \end{proof}
 
+\begin{lemma}[Regularity of the projected plane]
+  \label{lem:quotient_plane}
+  \lean{BMSZ.Orbit.Parabolic.RegularPlane, BMSZ.Orbit.Parabolic.Gr, BMSZ.Orbit.Parabolic.planeOrbits}
+  \lean{BMSZ.Orbit.Parabolic.planeOrbits_iff, BMSZ.Orbit.Parabolic.Reduction.planes_independent, BMSZ.Orbit.Parabolic.Reduction.action_independent}
+  \lean{BMSZ.Orbit.Parabolic.regular_iff_dim}
+  \lean{BMSZ.Orbit.Parabolic.Reduction.Splitting.lift_le, BMSZ.Orbit.Parabolic.Reduction.Splitting.lift_disjoint}
+  \lean{BMSZ.Orbit.Parabolic.Reduction.Splitting.lift_dim, BMSZ.Orbit.Parabolic.Reduction.Splitting.lift_radical}
+  \lean{BMSZ.Orbit.Parabolic.Reduction.Splitting.lift_regular, BMSZ.Orbit.Parabolic.Reduction.Splitting.lift_plane}
+  \lean{BMSZ.Orbit.Parabolic.Reduction.Splitting.project_plane}
+  \lean{BMSZ.Orbit.Parabolic.WittData.leadingKernel, BMSZ.Orbit.Parabolic.WittData.leadingPlane}
+  \lean{BMSZ.Orbit.Parabolic.WittData.maximalEntries, BMSZ.Orbit.Parabolic.WittData.leading_regular}
+  \lean{BMSZ.Orbit.Parabolic.WittData.leading_plane, BMSZ.Orbit.Parabolic.WittData.planeMap}
+  \leanok
+  \uses{lem:kernel_section,prop:leading_open}
+  Let $k<\dim K_0$ and $d=\dim K_0-k$. For a maximal entry $S$ the
+  subspace $V_S=\pi F_S$ lies in $\operatorname{Gr}^{\rm reg}_d(Q)$,
+  the stable regular $d$-planes. Both this set and the classical group
+  acting on it are independent of the model used for $Q$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The space $F_S$ is regular, has dimension $d$ and meets $R_0$
+  trivially. Choose a section $u$ through it. Each section is an
+  isometry on its image, so it preserves dimension and carries the
+  radical on a plane onto the radical of its image. This proves
+  regularity in both directions, including the case of an odd
+  alternating restriction. The descended form and $J_Q$ determine
+  both the set of planes and its isometry group.
+\end{proof}
+
+\begin{proposition}[The smaller block, JAMS A.4(c)]
+  \label{prop:leading_quotient}
+  \lean{BMSZ.Orbit.Parabolic.WittData.same_leading_small, BMSZ.Orbit.Parabolic.WittData.prescribed_leading}
+  \lean{BMSZ.Orbit.Parabolic.WittData.prescribed_plane, BMSZ.Orbit.Parabolic.WittData.planeMap_onto}
+  \lean{BMSZ.Orbit.Parabolic.WittData.planeMap_iff, BMSZ.Orbit.Parabolic.WittData.leadingOrbits}
+  \lean{BMSZ.Orbit.Parabolic.WittData.prop_A_4_c, BMSZ.Orbit.Parabolic.WittData.small_nonempty}
+  \leanok
+  \uses{lem:quotient_plane,lem:kernel_centralizer,lem:leading_fibre,lem:fixed_L0}
+  Suppose $0<k$ and $\dim R_0\leq k<\dim K_0$. The map $S\mapsto V_S$
+  induces a bijection from the $H$-orbits of maximal entries to
+  $G(Q)$-orbits of regular real $d$-planes. Both sets are nonempty.
+\end{proposition}
+\begin{proof}
+  \leanok
+  By Lemmas~\ref{lem:leading_fibre} and~\ref{lem:kernel_centralizer},
+  equality of the plane orbits is equivalent to equality of the leading
+  orbits. To realize a plane $A$, take any real section $u$ and put
+  $F=uA$. Then $F$ is stable, regular, disjoint from $R_0$, and
+  $\dim K_0=k+\dim F$. Choose a real surjection $K_0\to E$ with
+  kernel $F$, extending it by zero on $L_0^\perp$. Its negative
+  adjoint is a maximal $S$ with image in $L_0$ and $V_S=A$.
+  The induced equivalence on quotient sets is uniquely determined
+  by this projection. A sharp block exists in the indicated range
+  and supplies a maximal entry by Proposition~\ref{prop:leading_open}.
+\end{proof}
+
+\begin{lemma}[The admissible choices in (A.10) and (A.11)]
+  \label{lem:permitted_entry}
+  \lean{BMSZ.Orbit.Parabolic.PlaneDecomposition}
+  \lean{BMSZ.Orbit.Parabolic.PlaneDecomposition.span, BMSZ.Orbit.Parabolic.PlaneDecomposition.separate}
+  \lean{BMSZ.Orbit.Parabolic.PlaneDecomposition.le, BMSZ.Orbit.Parabolic.PlaneDecomposition.regular}
+  \lean{BMSZ.Orbit.Parabolic.PlaneDecomposition.exists_decomposition, BMSZ.Orbit.Parabolic.PlaneDecomposition.restriction}
+  \lean{BMSZ.Orbit.Parabolic.WittData.starEntry, BMSZ.Orbit.Parabolic.WittData.starEntry_pair}
+  \lean{BMSZ.Orbit.Parabolic.WittData.leading_slice_iff, BMSZ.Orbit.Parabolic.WittData.Permitted}
+  \lean{BMSZ.Orbit.Parabolic.WittData.permitted_conditions, BMSZ.Orbit.Parabolic.WittData.permitted_iff}
+  \lean{BMSZ.Orbit.Parabolic.WittData.permitted_exists, BMSZ.Orbit.Parabolic.WittData.permitted_plane}
+  \lean{BMSZ.Orbit.Parabolic.WittData.plane_choice}
+  \leanok
+  \uses{lem:quotient_plane,prop:leading_quotient}
+  Let $\dim R_0\leq k<\dim K_0$, and let $A$ be a regular stable
+  $d$-plane in $Q$. There exists a stable direct sum
+  $K_0=R_0\oplus F\oplus F'$ with $\pi F=A$. Fix any such decomposition
+  and any slice $L_0$. A real map $S$ satisfies
+  \[
+      S^*|_{L_0^\perp\oplus F}=0,\qquad
+      S^*|_{R_0\oplus F'}:R_0\oplus F'\longrightarrow E
+      \quad\text{bijective}
+  \]
+  precisely when it is maximal, has image in $L_0$ and $F_S=F$.
+  Such maps exist for each choice and have $V_S=A$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift $A$ through a real section and take a stable complement of
+  $R_0\oplus F$ in $K_0$. Conversely any stipulated $F$ lies in the
+  image of some real section, so it is regular. The block entry is
+  $-S^*$ with $\langle S^*v,w\rangle=\langle v,Sw\rangle$.
+  Taking orthogonal complements converts vanishing on $L_0^\perp$
+  to the image condition. In the displayed direct sum, vanishing
+  on $F$ and bijectivity on the other summands say exactly that
+  $S^*|_{K_0}$ is onto with kernel $F$. This kernel meets $R_0$
+  trivially. The prescribed-kernel construction of
+  Proposition~\ref{prop:leading_quotient} now gives existence.
+\end{proof}
+
+\begin{lemma}[Removing the corner in the smaller range]
+  \label{lem:small_corner}
+  \lean{BMSZ.Orbit.Parabolic.WittData.small_witt, BMSZ.Orbit.Parabolic.WittData.zero_corner_iff}
+  \leanok
+  \uses{prop:fixed_corner,lem:leading_fibre,lem:parabolic_transport}
+  Let $S$ be maximal with image transverse to $\operatorname{im}N$
+  and $k<\dim K_0$. Then $X_{S,0}$ is sharp. A real block
+  $X_{S',T'}$ over $N$ is conjugate to $X_{S,0}$ exactly when
+  $S'$ and $S$ have the same leading orbit.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The small-block rank criterion gives sharpness. An ambient
+  conjugacy between these blocks can therefore be adjusted to
+  preserve the isotropic axis and gives equality of leading orbits.
+  Conversely, lift the leading conjugacy to the fixed fibre. This
+  leaves a possibly nonzero corner over $S$. Surjectivity of
+  $S^*|_{K_0}$ gives $\ker S=0$, so the two corner restrictions
+  coincide. The shear in Proposition~\ref{prop:fixed_corner}
+  removes the entire corner.
+\end{proof}
+
+\begin{proposition}[Small blocks, JAMS A.7]
+  \label{prop:small_plane_orbits}
+  \lean{BMSZ.Orbit.Parabolic.WittData.PlaneGraph, BMSZ.Orbit.Parabolic.WittData.plane_graph_iff}
+  \lean{BMSZ.Orbit.Parabolic.WittData.plane_independent, BMSZ.Orbit.Parabolic.WittData.permitted_induced}
+  \lean{BMSZ.Orbit.Parabolic.WittData.plane_surjective, BMSZ.Orbit.Parabolic.WittData.prop_A_7_a}
+  \lean{BMSZ.Orbit.Parabolic.WittData.small_index, BMSZ.Orbit.Parabolic.WittData.permitted_index}
+  \leanok
+  \uses{lem:permitted_entry,lem:small_corner,lem:induced_fibre,prop:leading_quotient,thm:parabolic_index}
+  Suppose $0<k$ and $\dim R_0\leq k<\dim K_0$. The prescription
+  $A\mapsto G\cdot X_{S_A,0}$ of (A.10)--(A.11) is independent of
+  the slice, the decomposition and the map $S_A$. It induces a
+  bijection
+  \[
+     G(Q)\backslash\operatorname{Gr}^{\rm reg}_d(Q)
+        \longrightarrow \mathcal I_N .
+  \]
+  Its multiplicity is two if $\epsilon=-1$ and $d$ is odd,
+  and one in all other cases.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Each permitted block is sharp and hence belongs to an induced
+  orbit. By Lemma~\ref{lem:small_corner} and
+  Proposition~\ref{prop:leading_quotient}, two such blocks are
+  conjugate precisely when their planes are conjugate. This gives
+  independence and injectivity. By Lemma~\ref{lem:induced_fibre}
+  every induced orbit contains a sharp block over $N$. Project
+  its maximal leading entry to a plane and choose any permitted
+  lift of this plane. Lemma~\ref{lem:small_corner} gives a block
+  of the original orbit with corner zero. This proves surjectivity.
+  Apply Theorem~\ref{thm:parabolic_index} to that representative
+  with residual dimension $d=\dim K_0-k$.
+\end{proof}
+
 \begin{corollary}[Construction (9.38) on real orbit classes]
   \label{cor:open_map}
   \lean{BMSZ.Orbit.Isotropic.GeometricCycle, BMSZ.Orbit.Isotropic.GeometricCycle.unique, BMSZ.Orbit.Isotropic.open_columns, BMSZ.Orbit.Isotropic.geometric_basis, BMSZ.Orbit.Isotropic.geometric_cycle_iff}

@@ -436,14 +436,15 @@
 
 \begin{definition}[External character and category statements]
   \label{def:av_character_inputs}
-  \lean{BMSZ.Counting.Continuation.AV.Standards, BMSZ.LocalAssumptions.RootAndCentre, BMSZ.LocalAssumptions.FiniteCharacters, BMSZ.LocalAssumptions.HighestCategory, BMSZ.LocalAssumptions.HighestCharacters, BMSZ.Counting.Continuation.AV.weightSum, BMSZ.Counting.Continuation.AV.InvariantCharacters, BMSZ.Counting.Continuation.AV.OrbitCharacters, BMSZ.Counting.Continuation.AV.Standards.verma, BMSZ.Counting.Continuation.AV.Standards.simple, BMSZ.Counting.Continuation.AV.Standards.Classification, BMSZ.Counting.Continuation.AV.Standards.Triangular, BMSZ.Counting.Continuation.AV.Standards.TensorIdentity, BMSZ.Counting.Continuation.AV.FiniteHighest, BMSZ.Counting.Continuation.AV.HighestExistence, BMSZ.Counting.Continuation.AV.TensorExistence, BMSZ.LocalAssumptions.RootAndCentre.geometry, BMSZ.LocalAssumptions.RootAndCentre.centre, BMSZ.LocalAssumptions.FiniteCharacters.invariance, BMSZ.LocalAssumptions.FiniteCharacters.orbits, BMSZ.LocalAssumptions.HighestCategory.existence, BMSZ.LocalAssumptions.HighestCategory.tensors, BMSZ.LocalAssumptions.HighestCharacters.classification, BMSZ.LocalAssumptions.HighestCharacters.triangular, BMSZ.LocalAssumptions.HighestCharacters.tensor}
+  \lean{BMSZ.Counting.Continuation.AV.Standards, BMSZ.LocalAssumptions.RootAndCentre, BMSZ.LocalAssumptions.FiniteCharacters, BMSZ.LocalAssumptions.HighestCategory, BMSZ.LocalAssumptions.HighestCharacters, BMSZ.Counting.Continuation.AV.weightSum, BMSZ.Counting.Continuation.AV.InvariantCharacters, BMSZ.Counting.Continuation.AV.OrbitCharacters, BMSZ.Counting.Continuation.AV.Standards.verma, BMSZ.Counting.Continuation.AV.Standards.simple, BMSZ.Counting.Continuation.AV.Standards.Classification, BMSZ.Counting.Continuation.AV.Standards.Triangular, BMSZ.Counting.Continuation.AV.Standards.TensorIdentity, BMSZ.Counting.Continuation.AV.FiniteHighest, BMSZ.Counting.Continuation.AV.HighestExistence, BMSZ.Counting.Continuation.AV.TensorExistence, BMSZ.LocalAssumptions.RootAndCentre.geometry, BMSZ.LocalAssumptions.RootAndCentre.centre, BMSZ.LocalAssumptions.FiniteCharacters.orbits, BMSZ.LocalAssumptions.HighestCategory.existence, BMSZ.LocalAssumptions.HighestCategory.tensors, BMSZ.LocalAssumptions.HighestCharacters.classification, BMSZ.LocalAssumptions.HighestCharacters.triangular, BMSZ.LocalAssumptions.HighestCharacters.tensor}
   \leanok
   \uses{lem:av_centre,def:av_blocks}
   The root geometry statement includes freeness at regular weights,
   regularity of $2\rho$, a regular dominant translate and the
   root-lattice stabilizer. The centre theorem asserts existence,
   uniqueness and Weyl separation in Verma normalization. Finite
-  characters are invariant and span the distinct orbit sums.
+  characters are required to span the distinct orbit sums.
+  Their Weyl invariance is proved below.
   The highest weight inputs specify finite length, independence
   of composition series, tensor realizations, the simple heads
   of the cyclic Verma modules, triangularity in regular blocks
@@ -451,6 +452,52 @@
   The scoped classes register statements only. None assumes a
   basis of coherent families or a continuation isomorphism.
 \end{definition}
+
+\begin{lemma}[Trace along three adjoint paths]
+  \label{lem:av_reflection_path}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.dualReflect, BMSZ.Counting.Continuation.AV.AdPath.trace, BMSZ.Counting.Continuation.AV.AdSteps.trace, BMSZ.Counting.Continuation.AV.LieData.quadratic, BMSZ.Counting.Continuation.AV.Flag.Roots.dual_eval, BMSZ.Counting.Continuation.AV.Flag.Roots.reflection_paths, BMSZ.Counting.Continuation.AV.Triangular, BMSZ.Counting.Continuation.AV.Triangular.scalar, BMSZ.Counting.Continuation.AV.Triangular.add, BMSZ.Counting.Continuation.AV.Triangular.map, BMSZ.Counting.Continuation.AV.Triangular.mul, BMSZ.Counting.Continuation.AV.Triangular.trace, BMSZ.Counting.Continuation.AV.multiset_tests}
+  \leanok
+  \uses{lem:av_inner_stability,def:av_highest}
+  On any finite weight flag one can read the trace of
+  each product from its diagonal. The trace is unchanged
+  upon replacing all Cartan generators $H$ in the product
+  by $H-\alpha(H)h_\alpha$ for a fixed positive root.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $a=\alpha(H)$. The successive root operators
+  $e,-f,e$ carry $H$ to
+  $H-ae$, $H-ae-ah_\alpha$, and finally $H-ah_\alpha$
+  by adjoint exponentials. Each path has degree at
+  most two. The product satisfies the same commutator
+  differential equation. In positive degree each
+  coefficient is a commutator divided by an integer.
+  Its trace vanishes. Triangularity is preserved under
+  addition and multiplication, so the diagonal gives
+  the trace even in the presence of Jordan blocks.
+\end{proof}
+
+\begin{theorem}[Weyl invariance in (3.1)]
+  \label{thm:av_invariant}
+  \lean{BMSZ.Counting.Continuation.AV.PairTest, BMSZ.Counting.Continuation.AV.finite_test, BMSZ.Counting.Continuation.AV.PairTest.scalar, BMSZ.Counting.Continuation.AV.PairTest.add, BMSZ.Counting.Continuation.AV.PairTest.mul, BMSZ.Counting.Continuation.AV.PairTest.same, BMSZ.Counting.Continuation.AV.Flag.Roots.reflect_weights, BMSZ.Counting.Continuation.AV.Flag.Roots.weyl_weights, BMSZ.Counting.Continuation.AV.Tensors.invariantCharacters}
+  \leanok
+  \uses{lem:av_reflection_path,def:av_character_inputs}
+  Every actual finite tensor weight multiset is invariant
+  under the Weyl group. This proves \#30 for every
+  admissible lattice, with no centre or character theorem.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a reflection take the union of the supports before
+  and after reflecting. Fix $\lambda$ in the union.
+  For each other point $\mu$ choose $H$ distinguishing
+  the two weights. Multiply the corresponding functions
+  $(H-\mu(H))/(\lambda(H)-\mu(H))$ in any fixed order.
+  The product has trace equal to the multiplicity of
+  $\lambda$ on each side. Use the three paths and
+  then induction on the subgroup generated by all
+  the root reflections.
+\end{proof}
 
 \begin{lemma}[Two shifts]
   \label{lem:av_two_shifts}
@@ -620,10 +667,10 @@
   \label{thm:av_verma_families}
   \lean{BMSZ.Counting.Continuation.AV.Standards.orbit, BMSZ.Counting.Continuation.AV.Standards.family, BMSZ.Counting.Continuation.AV.Standards.basis, BMSZ.Counting.Continuation.AV.Standards.restriction, BMSZ.Counting.Continuation.AV.Standards.block, BMSZ.Counting.Continuation.AV.Standards.coherent, BMSZ.Counting.Continuation.AV.Standards.value, BMSZ.Counting.Continuation.AV.Standards.span_at, BMSZ.Counting.Continuation.AV.Standards.regular_evaluation, BMSZ.Counting.Continuation.AV.Standards.eq_3_4, BMSZ.Counting.Continuation.AV.Standards.lemma_3_4}
   \leanok
-  \uses{lem:av_scalar,lem:av_lift,prop:av_injective,lem:av_nested}
+  \uses{lem:av_scalar,lem:av_lift,prop:av_injective,lem:av_nested,thm:av_invariant}
   Use a realization by simple labels, cyclic Verma quotients and
   tensor products as above. Assume root geometry, the centre
-  orbit theorem, finite character invariance and orbit sums,
+  orbit theorem, virtual orbit sums,
   highest weight classification, triangularity and the Verma
   tensor identity. Then the families
   $q\mapsto[M(w(\lambda+q))]$ form a basis of the full space
@@ -673,7 +720,7 @@
   Use the specified Harish-Chandra class setting, the lattice
   $Q_\iota$ and a common tensor presentation of the two
   Grothendieck spaces. Assume root geometry, the centre orbit
-  theorem, finite character invariance and orbit sums, the
+  theorem, virtual orbit sums, the
   Verma tensor identity and the dominant Verma test.
   Evaluation is surjective everywhere and bijective at every
   regular point. The image blocks satisfy Definition 3.1.
@@ -1022,4 +1069,163 @@
   on $N$ and kills the image of $M$. Clear denominators
   and use injectivity. This also handles a nonzero
   kernel of the given localization map.
+\end{proof}
+
+\section{Left order on actual annihilators}
+
+\begin{definition}[Two-term complexes and highest weight representatives]
+  \label{def:av_twist}
+  \lean{BMSZ.Counting.Continuation.AV.RootLift, BMSZ.Counting.Continuation.AV.RootComplex, BMSZ.Counting.Continuation.AV.Standards.Twisting, BMSZ.LocalAssumptions.Twisting, BMSZ.LocalAssumptions.Duflo, BMSZ.Counting.Continuation.AV.Flag.Roots.simples, BMSZ.Counting.Continuation.AV.Flag.Roots.Generated, BMSZ.Counting.Continuation.AV.RootComplex.euler, BMSZ.Counting.Continuation.AV.Standards.TwistExistence, BMSZ.Counting.Continuation.AV.Standards.TwistAdditivity, BMSZ.Counting.Continuation.AV.Standards.TwistVerma, BMSZ.Counting.Continuation.AV.Standards.DufloAt, BMSZ.LocalAssumptions.Twisting.existence, BMSZ.LocalAssumptions.Twisting.additivity, BMSZ.LocalAssumptions.Twisting.verma, BMSZ.LocalAssumptions.Duflo.primitive}
+  \leanok
+  \uses{def:av_composition,lem:av_localized}
+  For an ambient simple positive root $\alpha$, choose
+  a negative root vector $f$ and an inner lift of its
+  reflection. For a simple or Verma module $M$ take
+  the kernel and cokernel of $M\to M_f$ and pull both
+  actions back by the lift. Use the class of the
+  cokernel minus that of the kernel.
+  The inputs are existence of these data (\#69), additivity
+  on a Verma composition series (\#70), and the
+  character computation $[M(\nu)]\mapsto[M(s\nu)]$
+  (\#71). These use all complex weights.
+  Duflo's assertion that every primitive ideal at
+  $\chi(\nu)$ is $\operatorname{Ann}L(w\nu)$ for
+  some $w$ is registered separately (\#72).
+\end{definition}
+
+\begin{lemma}[Integrality on the root lattice]
+  \label{lem:av_root_integer}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.integer, BMSZ.Counting.Continuation.AV.Flag.Roots.triple, BMSZ.Counting.Continuation.AV.Flag.Roots.root_integer, BMSZ.Counting.Continuation.AV.Flag.Roots.lattice_integer}
+  \leanok
+  \uses{def:av_highest}
+  Every element of the root lattice has integral pairing
+  with each specified coroot.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the root $\mathfrak{sl}_2$ in the adjoint module
+  to a nonzero eigenvector. Each raising step increases
+  its eigenvalue by two. There are only finitely many
+  eigenvalues. At the last nonzero step apply the
+  primitive-vector theorem and subtract twice the
+  number of steps. Pass to the additive subgroup.
+\end{proof}
+
+\begin{lemma}[Generation by ambient simple reflections]
+  \label{lem:av_generated}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_add, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_neg_left, BMSZ.Counting.Continuation.AV.Flag.Roots.extend_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.fixes_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.generated}
+  \leanok
+  \uses{lem:av_root_integer,def:av_twist,lem:av_integral,lem:av_dominance}
+  Under the root geometry and root image statements
+  (\#28 and \#43), the simple positive reflections
+  generate the ambient Weyl group (\#68).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a regular dominant point $q$ of the root lattice.
+  In a right coset modulo the simple reflections maximize
+  $(dq,q)$ for the averaged form. Multiplication by a
+  simple reflection shows that $(d\alpha,q)$ is positive
+  on every simple root. A counterexample of least
+  $(\alpha,q)$ among positive roots would decompose
+  as a sum of two smaller ones. Hence $d$ preserves
+  the whole positive set and fixes its regular sum.
+  Freeness forces $d=1$. This argument includes the
+  empty root system.
+\end{proof}
+
+\begin{lemma}[Counting 3.12 and 3.30, forward direction and stability]
+  \label{lem:av_left_order}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.ideal, BMSZ.Counting.Continuation.AV.Standards.Twisting.op, BMSZ.Counting.Continuation.AV.RootComplex.kernel_ann, BMSZ.Counting.Continuation.AV.RootComplex.cokernel_ann, BMSZ.Counting.Continuation.AV.RootComplex.euler_support, BMSZ.Counting.Continuation.AV.Standards.primitive, BMSZ.Counting.Continuation.AV.Standards.Twisting.on_standard, BMSZ.Counting.Continuation.AV.Standards.Twisting.stable, BMSZ.Counting.Continuation.AV.Standards.left_euler, BMSZ.Counting.Continuation.AV.Standards.ideal_stable, BMSZ.Counting.Continuation.AV.Standards.left_edge, BMSZ.Counting.Continuation.AV.Standards.left_le, BMSZ.Counting.Continuation.AV.Standards.cell_ann, BMSZ.Counting.Continuation.AV.Standards.stable_left}
+  \leanok
+  \uses{def:av_twist,lem:av_generated,lem:av_inner_stability,thm:av_simple_families,prop:av_one_point}
+  Evaluation of the ambient left action preserves the
+  subspace spanned by simples annihilated by a given
+  two-sided ideal. At a regular dominant parameter
+  left reachability implies inclusion of annihilators,
+  with the source ideal contained in the target.
+  In particular the actual cutoff of 3.27 is stable
+  under the left action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A two-sided ideal annihilating $M$ kills the
+  localization and both twisted terms by localization
+  and inner stability. Hence it kills all their
+  simple constituents. Additivity and the Verma
+  character calculation identify the resulting
+  Euler operator with the left action of the
+  reflection, after evaluation. Compare on the
+  coherent Verma basis and use generation.
+  Read each nonzero simple coefficient at a regular
+  dominant point. Inclusion is transitive and
+  reverses inclusion of the PBW zero sets.
+\end{proof}
+
+\begin{proposition}[Surjectivity in Counting 3.16 and a regular match in 4.6]
+  \label{prop:av_primitive_live}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.primitive_iff_live, BMSZ.Counting.Continuation.AV.Standards.integral_representative, BMSZ.Counting.Continuation.AV.Standards.real_match}
+  \leanok
+  \uses{def:av_twist,lem:av_singular,lem:av_comparison,lem:av_left_order,lem:av_scalar}
+  At a dominant point the primitive ideals over
+  its central character are precisely those of the
+  surviving labels in 3.15. At a regular dominant
+  point one can use an integral Weyl group label,
+  in particular for the annihilator of a simple
+  real pair module of Harish-Chandra class with
+  generalized character.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Duflo and choose the surviving representative
+  of the same weight using \#47. Each image has
+  the correct character and is primitive by simplicity.
+  At a regular point move into the integral summand
+  within a left cell. For the real pair first take a
+  simple differentiated quotient with unchanged ideal.
+  The polynomial criterion of 3.16 is separate.
+\end{proof}
+
+\begin{lemma}[Specialization of left order, Counting 3.17--3.19]
+  \label{lem:av_wall_order}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.wallIdeal, BMSZ.Counting.Continuation.AV.span_reach, BMSZ.Counting.Continuation.AV.Standards.ideal_ne_top, BMSZ.Counting.Continuation.AV.Standards.wall_live, BMSZ.Counting.Continuation.AV.Standards.wall_test, BMSZ.Counting.Continuation.AV.Standards.wall_edge, BMSZ.Counting.Continuation.AV.Standards.wall_le, BMSZ.Counting.Continuation.AV.Standards.span_to_ideal, BMSZ.Counting.Continuation.AV.Standards.wall_ann, BMSZ.Counting.Continuation.AV.Standards.survives_cell, BMSZ.Counting.Continuation.AV.Standards.integral_live}
+  \leanok
+  \uses{lem:av_singular,lem:av_left_order,prop:av_primitive_live}
+  At any dominant parameter put $I_u=\operatorname{Ann}L(u\nu)$
+  for a surviving label and $I_u=U(\mathfrak g)$ otherwise.
+  Inclusion of the left span of $v$ in that of $u$ implies
+  $I_u\subseteq I_v$. This gives a well-defined surjection
+  from surviving cells, including at a singular parameter.
+  The converse inclusion criterion remains to be proved.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Span containment is equivalent to reachability by the
+  basis support test. For an edge out of $u$, evaluation
+  of its left translate lies in the span of simples
+  killed by $I_u$. If $v$ survives, its regular coordinate
+  can still be read on this evaluation by 3.15. Otherwise
+  inclusion is automatic. Iterate. Simplicity makes
+  each live ideal proper, so survival is constant on cells.
+  Every cell meets the integral summand.
+\end{proof}
+
+\begin{lemma}[Annihilator varieties at the wall]
+  \label{lem:av_singular_support}
+  \lean{BMSZ.Counting.Continuation.AV.HighestLabels.lift_AV, BMSZ.Counting.Continuation.AV.Standards.live_coord, BMSZ.Counting.Continuation.AV.Standards.singular_AV, BMSZ.Counting.Continuation.AV.Standards.survives_AV, BMSZ.Counting.Continuation.AV.Standards.support_coord}
+  \leanok
+  \uses{lem:av_singular,lem:av_average,prop:av_one_point}
+  A surviving simple family has the same annihilator
+  variety at a singular dominant point as at every
+  regular dominant point.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $S$ equal to the variety at the singular point.
+  Lift its simple class by the stabilizer average to
+  a family in the cutoff for $S$. Its coefficient
+  on the original regular label is one by the surviving
+  column rule. By the basal description of the cutoff
+  the regular variety lies in $S$. The other inclusion
+  follows from the single-point criterion.
 \end{proof}

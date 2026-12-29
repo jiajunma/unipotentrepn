@@ -53,7 +53,7 @@ theorem cutoff_iff (live : ∀ i, Nontrivial (M i).V) (q : Q.Q)
     P.familyAV c lam x ⊆ S ↔ classAV M (x.val q) ⊆ S := by
   have := A.geometry.finite
   let : Fintype R.weyl := Fintype.ofFinite _
-  let w := P.invariant c lam A.centre.2 C.invariance
+  let w := P.invariant c lam A.centre.2 T.invariantCharacters
   let Y := P.coefficients c lam w
   let U := P.shifts c lam w A.geometry A.centre.2 C.orbits live
   have hd := P.diagonal c lam w A.geometry A.centre.2 C.orbits live
@@ -106,7 +106,7 @@ theorem cutoff_span (S : Set (Dual ℂ D.L)) (q : Q.Q) (hr : R.RegularWeight (la
       {u | D.pbw.av (Y.obj (Z.label (u.val (lam+q.val)))) ⊆ S} := by
   have := A.geometry.finite
   let : Fintype R.weyl := Fintype.ofFinite _
-  let w := P.invariant c lam A.centre.2 C.invariance
+  let w := P.invariant c lam A.centre.2 T.invariantCharacters
   let U := P.coefficients c lam w
   let X := fun u : R.weyl ↦ Y.obj (Z.label (u.val (lam+q.val)))
   let E : U.Regular (Z.irreducible P c lam) q X :=

@@ -7,8 +7,8 @@ and links to merged proofs when the task is closed.
 
 | Priority | Scope | Issues |
 |---|---|---:|
-| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 11 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 51 |
+| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 12 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 66 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -28,11 +28,12 @@ statement and a check of its hypotheses at each use.
 | Task | Priority | Issue | Goal | Prerequisites |
 |---|---|---|---|---|
 | AT | P0 | [#1](https://github.com/jiajunma/unipotentrepn/issues/1) | Deduce convergence of the trivial source in JAMS Example 6.10 | — |
-| AN | P0 | [#2](https://github.com/jiajunma/unipotentrepn/issues/2) | Apply the corrected integral estimates to the smooth representations and their quotients | [#1](https://github.com/jiajunma/unipotentrepn/issues/1) |
+| AN | P0 | [#2](https://github.com/jiajunma/unipotentrepn/issues/2) | Apply the corrected integral estimates to the smooth representations and their quotients | [#1](https://github.com/jiajunma/unipotentrepn/issues/1), [#76](https://github.com/jiajunma/unipotentrepn/issues/76) |
+| AUD | P0 | [#76](https://github.com/jiajunma/unipotentrepn/issues/76) | Prove A-6.15 for an independently prescribed smooth dual | [#1](https://github.com/jiajunma/unipotentrepn/issues/1) |
 | DB | P0 | [#3](https://github.com/jiajunma/unipotentrepn/issues/3) | Identify the doubling comparison, second lift and weak cycle | [#2](https://github.com/jiajunma/unipotentrepn/issues/2), [#37](https://github.com/jiajunma/unipotentrepn/issues/37) |
 | CT | P0 | [#14](https://github.com/jiajunma/unipotentrepn/issues/14) | Deduce the six real group counts from weighted wall specialization | [#12](https://github.com/jiajunma/unipotentrepn/issues/12), [#13](https://github.com/jiajunma/unipotentrepn/issues/13), [#5](https://github.com/jiajunma/unipotentrepn/issues/5) |
 | RE | P0 | [#15](https://github.com/jiajunma/unipotentrepn/issues/15) | Prove parity reduction and the fine constituent comparison for normalized induction | [#14](https://github.com/jiajunma/unipotentrepn/issues/14), [#9](https://github.com/jiajunma/unipotentrepn/issues/9) |
-| CY | P0 | [#16](https://github.com/jiajunma/unipotentrepn/issues/16) | Prove the moment map, graded module and associated cycle comparisons | [#8](https://github.com/jiajunma/unipotentrepn/issues/8), [#3](https://github.com/jiajunma/unipotentrepn/issues/3) |
+| CY | P0 | [#16](https://github.com/jiajunma/unipotentrepn/issues/16) | Prove the moment map, graded module and associated cycle comparisons | [#8](https://github.com/jiajunma/unipotentrepn/issues/8), [#3](https://github.com/jiajunma/unipotentrepn/issues/3), [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#17](https://github.com/jiajunma/unipotentrepn/issues/17), [#39](https://github.com/jiajunma/unipotentrepn/issues/39), [#49](https://github.com/jiajunma/unipotentrepn/issues/49), [#50](https://github.com/jiajunma/unipotentrepn/issues/50), [#53](https://github.com/jiajunma/unipotentrepn/issues/53), [#54](https://github.com/jiajunma/unipotentrepn/issues/54), [#55](https://github.com/jiajunma/unipotentrepn/issues/55), [#56](https://github.com/jiajunma/unipotentrepn/issues/56), [#57](https://github.com/jiajunma/unipotentrepn/issues/57), [#58](https://github.com/jiajunma/unipotentrepn/issues/58), [#59](https://github.com/jiajunma/unipotentrepn/issues/59) |
 | WF | P0 | [#17](https://github.com/jiajunma/unipotentrepn/issues/17) | Apply orbit induction and wavefront cycles from the appendix to 9.5 and 10.5 | [#8](https://github.com/jiajunma/unipotentrepn/issues/8) |
 | MI | P0 | [#18](https://github.com/jiajunma/unipotentrepn/issues/18) | Pass from the connected packet to the full group in mixed parity | [#15](https://github.com/jiajunma/unipotentrepn/issues/15), [#17](https://github.com/jiajunma/unipotentrepn/issues/17) |
 | PA | P0 | [#19](https://github.com/jiajunma/unipotentrepn/issues/19) | Prove the JAMS classification and unitarity theorem on a single real group and parameter | [#2](https://github.com/jiajunma/unipotentrepn/issues/2), [#3](https://github.com/jiajunma/unipotentrepn/issues/3), [#16](https://github.com/jiajunma/unipotentrepn/issues/16), [#17](https://github.com/jiajunma/unipotentrepn/issues/17), [#14](https://github.com/jiajunma/unipotentrepn/issues/14), [#18](https://github.com/jiajunma/unipotentrepn/issues/18), [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#27](https://github.com/jiajunma/unipotentrepn/issues/27) |
@@ -45,7 +46,7 @@ statement and a check of its hypotheses at each use.
 | GE | P1 | [#8](https://github.com/jiajunma/unipotentrepn/issues/8) | Compute orbit data, stabilizer lifts and the two induced orbits in the appendix | [#78](https://github.com/jiajunma/unipotentrepn/issues/78) |
 | GEQ | P1 | [#77](https://github.com/jiajunma/unipotentrepn/issues/77) | Lift the real centralizer action and classify maximal leading entries on the radical quotient | — |
 | GES | P1 | [#78](https://github.com/jiajunma/unipotentrepn/issues/78) | Prove choice independence and the inverse from regular planes to induced orbits in JAMS A.7 | [#77](https://github.com/jiajunma/unipotentrepn/issues/77) |
-| TY | P1 | [#9](https://github.com/jiajunma/unipotentrepn/issues/9) | Prove the type A Cartan decomposition, unitary reduction and recursive unitarity | [#67](https://github.com/jiajunma/unipotentrepn/issues/67), [#79](https://github.com/jiajunma/unipotentrepn/issues/79) |
+| TY | P1 | [#9](https://github.com/jiajunma/unipotentrepn/issues/9) | Prove the type A Cartan decomposition, unitary reduction and recursive unitarity | [#67](https://github.com/jiajunma/unipotentrepn/issues/67), [#79](https://github.com/jiajunma/unipotentrepn/issues/79), [#80](https://github.com/jiajunma/unipotentrepn/issues/80) |
 | MPF | P1 | [#73](https://github.com/jiajunma/unipotentrepn/issues/73) | Construct the continuous determinant square root on positive frames | — |
 | MPS | P1 | [#74](https://github.com/jiajunma/unipotentrepn/issues/74) | Realize the metaplectic double cover on the original symplectic group | [#73](https://github.com/jiajunma/unipotentrepn/issues/73) |
 | MPB | P1 | [#75](https://github.com/jiajunma/unipotentrepn/issues/75) | Lift the two symplectic block actions to the metaplectic group | [#73](https://github.com/jiajunma/unipotentrepn/issues/73), [#74](https://github.com/jiajunma/unipotentrepn/issues/74) |
@@ -58,17 +59,17 @@ statement and a check of its hypotheses at each use.
 
 ## Smooth theta lifts
 
-The [proof of the integral quotients](../../CombUnipotent/Analysis/ThetaRadical.lean)
-in [#2](https://github.com/jiajunma/unipotentrepn/issues/2) uses the two
-ascending chain conditions on the full lifts and the reduced pairing.
-For [#26](https://github.com/jiajunma/unipotentrepn/issues/26) the remaining
-step is the descending chain condition on the ordinary Hausdorff quotient
-before taking either radical. The [Howe work plan](HOWE.md) separates this
-from the irreducible graph assertion.
-The [tensor criterion](../../CombUnipotent/Analysis/ThetaCriterion.lean)
-of [#60](https://github.com/jiajunma/unipotentrepn/issues/60) detects
-each nonzero factor by one convolution. Applying this criterion requires
-the classical trace tensor and the compact chart on the actual cover.
+[Full smooth closure](../../CombUnipotent/Analysis/NativeClosure.lean)
+in [#26](https://github.com/jiajunma/unipotentrepn/issues/26) holds for
+every normalized classical pair and every finite-length source. The
+[descending condition](../../CombUnipotent/Analysis/ThetaLength.lean)
+in [#60](https://github.com/jiajunma/unipotentrepn/issues/60) follows
+from a uniform trace bound and one convolution detecting all nonzero
+algebraic factors. Batches THA–THF and THR are recorded in the
+[ledger](VERIFICATION.md). [JAMS 6.12](../../CombUnipotent/Analysis/NativeLift.lean)
+applies the result to both inputs of the pairing. The
+[Howe work plan](HOWE.md) separates closure from the graph in
+[#27](https://github.com/jiajunma/unipotentrepn/issues/27).
 
 ## External proof obligations for the Rallis decomposition
 
@@ -90,7 +91,7 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 | TS | P1 | [#25](https://github.com/jiajunma/unipotentrepn/issues/25) | Compare PBW symbols before and after a finite tensor product | — |
 | RG | P1 | [#28](https://github.com/jiajunma/unipotentrepn/issues/28) | Prove the Weyl stabilizer and regular direction facts for reductive flags | — |
 | CTR | P1 | [#29](https://github.com/jiajunma/unipotentrepn/issues/29) | Prove the Harish-Chandra centre theorem in Verma normalization | [#28](https://github.com/jiajunma/unipotentrepn/issues/28) |
-| WCI | P1 | [#30](https://github.com/jiajunma/unipotentrepn/issues/30) | Prove Weyl invariance of finite tensor weight multisets | [#28](https://github.com/jiajunma/unipotentrepn/issues/28) |
+| WCI | P1 | [#30](https://github.com/jiajunma/unipotentrepn/issues/30) | Prove Weyl invariance of finite tensor weight multisets | — |
 | OSC | P1 | [#31](https://github.com/jiajunma/unipotentrepn/issues/31) | Write distinct Weyl orbit sums as virtual finite characters | [#30](https://github.com/jiajunma/unipotentrepn/issues/30) |
 | HEX | P1 | [#32](https://github.com/jiajunma/unipotentrepn/issues/32) | Realize the finite length highest weight category and its Verma quotients | — |
 | TEX | P1 | [#33](https://github.com/jiajunma/unipotentrepn/issues/33) | Realize finite tensors and the character algebra action on highest weight classes | [#32](https://github.com/jiajunma/unipotentrepn/issues/32), [#30](https://github.com/jiajunma/unipotentrepn/issues/30) |
@@ -108,6 +109,11 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 | WLIFT | P1 | [#47](https://github.com/jiajunma/unipotentrepn/issues/47) | Choose the unique surviving Weyl label above a dominant singular point | [#28](https://github.com/jiajunma/unipotentrepn/issues/28), [#43](https://github.com/jiajunma/unipotentrepn/issues/43) |
 | WCOL | P1 | [#48](https://github.com/jiajunma/unipotentrepn/issues/48) | Prove the surviving-column formula for singular Verma multiplicities | [#45](https://github.com/jiajunma/unipotentrepn/issues/45), [#47](https://github.com/jiajunma/unipotentrepn/issues/47) |
 | TYIM | P1 | [#67](https://github.com/jiajunma/unipotentrepn/issues/67) | Identify the imaginary Weyl character on type A marked involutions | — |
+| GENS | P1 | [#68](https://github.com/jiajunma/unipotentrepn/issues/68) | Generate the full Weyl group by the simple positive roots | [#28](https://github.com/jiajunma/unipotentrepn/issues/28), [#43](https://github.com/jiajunma/unipotentrepn/issues/43) |
+| RONE | P1 | [#69](https://github.com/jiajunma/unipotentrepn/issues/69) | Construct the rank one localized two-term complexes in the highest weight category | [#32](https://github.com/jiajunma/unipotentrepn/issues/32) |
+| TADD | P1 | [#70](https://github.com/jiajunma/unipotentrepn/issues/70) | Prove additivity of the rank one Euler class along a Verma filtration by simples | [#69](https://github.com/jiajunma/unipotentrepn/issues/69) |
+| TVCH | P1 | [#71](https://github.com/jiajunma/unipotentrepn/issues/71) | Compute the twisted Verma character after localization at one root | [#69](https://github.com/jiajunma/unipotentrepn/issues/69) |
+| DUF | P1 | [#72](https://github.com/jiajunma/unipotentrepn/issues/72) | Prove the highest weight realization of primitive ideals over a character | [#34](https://github.com/jiajunma/unipotentrepn/issues/34) |
 
 ## Real Howe duality
 
@@ -126,3 +132,13 @@ The deductions in [#66](https://github.com/jiajunma/unipotentrepn/issues/66) ret
 | ACG | P1 | [#51](https://github.com/jiajunma/unipotentrepn/issues/51) | Port the classical dominance covers and prove generation by five row moves | — |
 | ACD | P1 | [#52](https://github.com/jiajunma/unipotentrepn/issues/52) | Realize the five classical row changes by skew nilpotent specializations | — |
 | TYDEL | P1 | [#79](https://github.com/jiajunma/unipotentrepn/issues/79) | Compute the type A imaginary root shift and the corrected coset tests | — |
+| TYTOR | P1 | [#80](https://github.com/jiajunma/unipotentrepn/issues/80) | Identify the full type A character families on the ordinary Cartan tori | [#79](https://github.com/jiajunma/unipotentrepn/issues/79) |
+| ACV | P1 | [#49](https://github.com/jiajunma/unipotentrepn/issues/49) | Compare the PBW annihilator variety with the good filtration bound | — |
+| ACL | P1 | [#50](https://github.com/jiajunma/unipotentrepn/issues/50) | Prove finite length for the full algebraic Fock quotient | — |
+| ACE | P1 | [#53](https://github.com/jiajunma/unipotentrepn/issues/53) | Prove invariant evaluation on every affine homogeneous space of a classical compact cover | — |
+| ACT | P1 | [#54](https://github.com/jiajunma/unipotentrepn/issues/54) | Prove the smooth reduced fibre criterion by exactness in the middle | — |
+| ACF | P1 | [#55](https://github.com/jiajunma/unipotentrepn/issues/55) | Lift every good filtration to the full algebraic quotient and identify each graded arrow | — |
+| ACB | P1 | [#56](https://github.com/jiajunma/unipotentrepn/issues/56) | Identify the full stabilizer lift on arbitrary equivariant source layers | [#8](https://github.com/jiajunma/unipotentrepn/issues/8) |
+| ACU | P1 | [#57](https://github.com/jiajunma/unipotentrepn/issues/57) | Deduce the regular algebraic bound and identify the two kinds of cycle loss | [#39](https://github.com/jiajunma/unipotentrepn/issues/39), [#49](https://github.com/jiajunma/unipotentrepn/issues/49), [#50](https://github.com/jiajunma/unipotentrepn/issues/50), [#55](https://github.com/jiajunma/unipotentrepn/issues/55) |
+| ACS | P1 | [#58](https://github.com/jiajunma/unipotentrepn/issues/58) | Recover both full cycle equalities from the weak second lift identity | — |
+| ACI | P1 | [#59](https://github.com/jiajunma/unipotentrepn/issues/59) | Prove independence of the algebraic cycle from the good filtration | — |

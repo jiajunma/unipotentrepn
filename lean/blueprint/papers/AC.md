@@ -1,0 +1,340 @@
+# The geometric comparison for associated cycles
+
+[Proof tasks](https://github.com/jiajunma/unipotentrepn/issues/16) · [Step index](ac_steps.tsv) · [Lean modules](../../CombUnipotent/AC) · [Concordance](entries.tsv) · [Verification ledger](VERIFICATION.md)
+
+The comparison in [JAMS §§8 and 10](https://doi.org/10.1090/jams/1082) has three distinct maps. For a source Harish-Chandra module $M$ choose a good filtration $F$. In the algebraic polynomial realization construct the first arrow
+$$
+\Theta_c(\operatorname{gr}_F M)\twoheadrightarrow
+\operatorname{gr}_T\Theta_{\rm alg}(M)
+\twoheadrightarrow \operatorname{gr}\Theta_{\rm sm}(M)
+\twoheadrightarrow \operatorname{gr}\bar\Theta(M).
+$$
+Here $\Theta_c$ is commutative algebraic lifting and the last two arrows concern the compact-finite vectors of the smooth and integral lifts. Each quotient takes the image filtration. The first arrow is the useful part of 8.4. Its direction explains the upper bound in 8.17. To get equality in 10.2 one must also control what the quotients lose on the top orbits.
+
+The [step index](ac_steps.tsv) separates proved results in explicit models, deductions with inputs and remaining statements. A Lean definition of a proposition records a question. It supplies no witness. The arguments below include proof plans for those questions.
+
+## Conventions
+
+Use the published [article](https://doi.org/10.1090/jams/1082) with the [corrections](../../../papers/BMSZ_correction.pdf) and the sign conventions of the [paper index](README.md). Write $P$ on $W$ for the target with signature $s$ and $Q$ on $V$ for the source with signature $s'$. In Lean the small letters `s` and `t` in [Model](../../CombUnipotent/AC/Full.lean) denote **source and target covers** respectively. Use the full complex isometry groups and the actual compact covers. The following chart dictionary fixes the order of multiplication.
+
+| Object | Formula | Lean |
+|---|---|---|
+| Joint space and polarization | $f:W\to V$, $f=\beta(z)$ on $X$, $\alpha(z)=f^*$ | `P.polarization Q`, `Chart` |
+| Target and source moments | $M(f)=f^*f$, $M'(f)=ff^*$ | `P.momentLeft Q`, `P.momentRight Q` |
+| Coordinate rings | $R=\mathbf C[\mathfrak p]$, $R'=\mathbf C[\mathfrak p']$, $A=\mathbf C[X]$ | `Poly W`, `Poly V` in ambient coordinates, `Pol ι` |
+| Ring maps into $A$ | $v\mapsto\operatorname{tr}(v f^*f)$, $u\mapsto\operatorname{tr}(u ff^*)$ | `Z.tgt`, `Z.src` |
+| Orbit ideal on the slice | functions vanishing on $\overline{\mathcal O}\cap\mathfrak p$ | `sliceIdeal P xs` |
+| Rank presentation | functions vanishing on the slice satisfying all power bounds | `output P xs`, `input Q xs` |
+
+An ambient polynomial presentation uses redundant generators. Relations in degree one act by zero on the symbols via projection to the noncompact summand and the trace form. Use finite linear generators of the actual image to prove Noetherianity of modules. The ambient ring with a variable for **every** linear form need not be Noetherian.
+
+## Good filtrations and the quotient map
+
+### AC01. Source and symbols
+
+For the increasing filtration in (8.1) use $\operatorname{gr}_i F=F_i/F_{i-1}$ and, eventually, $F_{i+1}=F_i+\mathfrak g' F_i$. These are editorial readings of the printed quotient and recurrence. For example a nonzero trivial module with its stationary filtration would fail the recurrence without $F_i$. Shift indices so that the layers at all nonpositive indices are zero. Lean uses `F.space 0 = ⊥`. Compact stability implies $\mathfrak k' F_i\subset F_i$ by differentiation against the annihilator of $F_i$. Thus the recurrence only needs $\mathfrak p'$ in the raising term. The bracket lowers the total order of two operators, so the degree-one symbols commute.
+
+For the [algebraic module](../../CombUnipotent/AC/Module.lean), finite length means both chain conditions on simultaneous invariant subspaces. Local algebraicity puts the compact span of every finite set in a finite-dimensional subspace. By the ascending chain condition a finite set generates under the compact and Lie actions. Start with its compact span, then add the images under a basis of the Lie algebra at each step. Covariance gives compact stability, and generation gives exhaustivity. This proves [`HC.exists_good`](../../CombUnipotent/AC/Source.lean), including the zero module.
+
+There is a useful converse. A bounded-below exhaustive filtration by finite-dimensional spaces with degree-one actions is good exactly when its graded module is finitely generated, given compact stability. For each $i$ project the graded module to
+$$
+F_{i+1}/(F_i+\textstyle\sum_u D(u) F_i).
+$$
+Every positive-degree multiple maps to zero. Finitely many module generators have components in finitely many degrees. Outside those degrees the projection is zero, hence so is the quotient by surjectivity. Conversely a finite sum of initial layers generates by the eventual recurrence. See [`Layers.finite_iff_recurrence`](../../CombUnipotent/AC/Filtration.lean). This converse is needed **after** lifting.
+
+### AC02. Leading terms and the full quotient
+
+On the Fock space put $\delta=P.d$, $\Omega(f,g)=\delta\operatorname{tr}(f^*g)$ and use $X=\ker(L_{\mathbb W}+i)$ with opposite summand $Y$. Thus $fL=i\delta L'f$ and $Lf^*=-i\delta f^*L'$. Fix the corrected vacuum character $\zeta$. Its square is the inverse determinant on the polynomial variable space $X$ in this convention. In the affected C, M and D* cases invert the printed **target** factor and leave the source factor unchanged.
+
+With $c^2=i\delta$, the operators $c\partial_x$ and $2c\delta\Omega(z,y)$ have commutator $2i\Omega(x,y)$. The infinitesimal action of $(a,a')$ on the joint space is $Tf=a'f-fa$. In the quadratic quantization the creation term is $-\delta\Omega(f,Tf)$. Cyclicity of trace gives target symbol $+M^*v$ and source symbol $-M'^*u$. The constant, linear times derivative, and second derivative terms send $A_d$ into degrees at most $d$. This calculation fixes both signs in the balancing relation. Identifying the polynomial realization with the given real oscillator is a separate task [#7](https://github.com/jiajunma/unipotentrepn/issues/7).
+
+Write $q(p,x)$ for the class of $p\otimes x$ modulo the span of
+$$
+\omega'(a')p\otimes x+p\otimes D(a')x,\qquad
+\omega'(k')p\otimes K(k')x-p\otimes x.
+$$
+The compact action on polynomials here includes the vacuum character. All Lie directions occur. The module in the tensor product is $M$ itself. A convention labeling the quotient by its multiplicity space may instead put a contragredient in the label. Compare [Loke–Ma, §3.2, (16)](https://arxiv.org/pdf/1302.1031#page=11) for the filtered construction. We use no stable-range isomorphism. The Lie and compact actions on the target descend by commutation. The [quotient](../../CombUnipotent/AC/Full.lean) is independent of $F$.
+
+### AC03. Lift every compatible good filtration
+
+Define $T_{-1}=0$ and
+$$
+T_n=\sum_{\lfloor d/2\rfloor+m\le n}q(A_d,F_m).
+$$
+For fixed $n$ only degrees $d\le 2n+1$ and $m\le n$ occur. Hence $T_n$ is finite dimensional. The pure tensors span, so the filtration exhausts the quotient. The compact action preserves degree. Target Lie operators raise the level by at most one. Equivalently work with the two parity classes $d+2m=2n,2n+1$. The floor convention need not make the polynomial algebra graded by these levels.
+
+For homogeneous $p\in A_d$, $x\in F_m$ put $n=\lfloor d/2\rfloor+m$. The linear map in level $n$ is
+$$
+p\otimes[x]_m\longmapsto[q(p,x)]_n .
+$$
+Changing $x$ by $F_{m-1}$ changes the answer by $T_{n-1}$. In the next level the source Lie relation and the two symbol computations give
+$$
+q((M'^*u)p,x)-q(p,D(u)x)\in T_n,\qquad
+q((M^*v)p,x)-D_T(v)q(p,x)\in T_n .
+$$
+The first congruence gives $R'$-balance on generators, hence on the ring. The second gives $R$-linearity. The compact relation kills the diagonal differences, including the vacuum twist. The target action intertwines the map. Each class in $T_n/T_{n-1}$ is a sum of the images displayed above since all terms of smaller weight disappear. This proves a surjection
+$$
+(A\otimes_{R'}\operatorname{gr}_F M\otimes\zeta)_{K'_\mathbf C}
+\longrightarrow \operatorname{gr}_T \Theta_{\rm alg}(M).
+$$
+The polynomial quotient uses the complex group. To compare with real compact relations, work on each finite-dimensional algebraic span. A functional annihilating the real differences annihilates all complex differences by Zariski density on every component. The annihilators determine the same subspace. No strictness assertion about the Lie relation complex, or equality of initial ideals, is needed. The implementation separates the [relations on a spanning bilinear map](../../CombUnipotent/AC/Quotient.lean) from their [realization on the full tensor quotient](../../CombUnipotent/AC/Full.lean).
+
+### AC04. Why the image filtration is good
+
+Let $N$ be a finite equivariant $R'$-module. Before coinvariants $A\otimes_{R'} N\otimes\zeta$ is finite over $A$. The covering kernel acts trivially on $A$. Its nonmatching summand vanishes in coinvariants. Indeed if the deck involution acts by $-1$ after twisting, its difference acts by $-2$. This also works for mixed and zero modules. On the quotient the twisted matrix coefficients descend to matrix polynomials by taking the even part. See [`lemma_8_3`](../../CombUnipotent/AC/Sheets.lean).
+
+Here is the finiteness argument on that summand. The group is reductive, so averaging on finite-dimensional spans identifies invariants and coinvariants. In the polynomial ring the common zero set of the target quadrics is $f^*f=0$. Its points have totally isotropic graded image. Extend that image to a Witt decomposition compatible with the compact grading and scale it by $t$, the dual summand by $t^{-1}$. Every positive-degree homogeneous invariant vanishes there, by scaling and evaluation at zero. The Nullstellensatz puts a power of each such invariant in the ideal generated by the target quadrics. Reynolds projection gives an expression with invariant coefficients.
+
+For clarity, finite generation enters twice. Choose homogeneous invariant generators for the ideal of positive invariants in $A$ by Noetherianity. Averaging the coefficients and inducting on degree prove finite generation of the invariant ring. Modulo the target quadrics its positive generators are nilpotent, so the quotient is finite dimensional. Lift a finite homogeneous basis and induct on degree to get finiteness over $R$. Similarly the $A$-span of invariant vectors in the finite module has finitely many invariant generators. Averaging the coefficients expresses every invariant as an invariant linear combination of them. Thus $\Theta_c(N)$ is finite over $R$.
+
+Apply this to $N=\operatorname{gr}_F M$. The surjection gives finite generation on the target, and AC01 gives the eventual recurrence. This order of proof avoids assuming goodness of $T$. [`Model.lift_good`](../../CombUnipotent/AC/Full.lean) specifies the formula for **every** compatible $F$. `Model.lemma_8_4` also constructs the source filtration. Neither argument needs regular descent, a nonzero lift, irreducibility or a stable-range inequality.
+
+## The cycle and its support
+
+### AC05. The two support conditions
+
+For an occurring orbit use the PBW filtration of the **two-sided** ideal $J=\operatorname{Ann}_{U(\mathfrak g)} M$. The annihilator variety is $V(\operatorname{gr}J)$, in the dual of the whole Lie algebra. Good filtration symbols instead give a module on the Cartan slice. The inclusion
+$$
+\operatorname{gr}J \ \subseteq\ \operatorname{Ann}_{S(\mathfrak g)}\operatorname{gr} M
+$$
+and the vanishing of compact symbols imply one direction of 8.2. If the annihilator variety is contained in $\overline{\mathcal O}$, the support of the symbol module is contained in $\overline{\mathcal O}\cap\mathfrak p$. For a finite module over the usual finite-dimensional affine coordinate ring, the Nullstellensatz and finite generation of the vanishing ideal give $I^m\operatorname{gr} M=0$ for some $m$. Pass to ambient coordinates by pullback along the surjection of rings. This last passage accounts for the redundant generators in Lean.
+
+For the reverse direction one needs a result on the **saturation** of the support. For an irreducible module [Vogan, Theorem 8.4](https://www-math.mit.edu/~dav/assocvarunip.pdf#page=47) gives the associated variety as the closure of a union of selected top compact-complex orbits in the annihilator orbit. Saturating any such nonempty open piece by the complex group recovers that orbit. There is no requirement that all the compact-complex orbits in the intersection occur. For the group with components one may restrict to the identity component and take the finite union of conjugates. Include both special orthogonal orbits for a very even diagram. For an exact sequence with submodule $U$ and quotient $V$,
+$$
+J_U J_V\subseteq J_M\subseteq J_U\cap J_V.
+$$
+The product of the two symbol ideals lies in $\operatorname{gr}J_M$, by multiplicativity of the PBW filtration. The opposite inclusions into each symbol ideal follow by restriction of filtration. Thus the annihilator varieties take unions. Intersect and project a good filtration to get an exact graded sequence. The induced filtrations are good by Noetherianity and AC01. This gives the corresponding union of supports. Induction on length, including the zero case, proves the desired comparison given the irreducible theorem and the model identifications. [#49](https://github.com/jiajunma/unipotentrepn/issues/49) tracks this input as [`VoganComparison`](../../CombUnipotent/AC/Annihilator.lean).
+
+### AC06. Top fibres and additivity
+
+For $N$ finite over $R$ with $I^m N=0$ write $N_i=I^i N/I^{i+1}N$. Use one representative $e$ of **each** $K_\mathbf C$-orbit in $\mathcal O\cap\mathfrak p$. The value in the direct sum of representation groups is
+$$
+\operatorname{AC}_{\mathcal O}(N)=
+  \sum_{0\le i<m}\ \sum_e
+   [\,\mathbf C_e\otimes_R N_i\,]_{K_{\mathbf C,e}}.
+$$
+The stabilizer includes the kernel of the cover. Only after taking this class may one forget the representation and keep its dimension. A zero module, an empty list of representatives and an exponent zero all give the zero class. The cyclic module $\mathbf C[x]/(x^2)$ at $x=0$ illustrates why taking just the first fibre gives the wrong multiplicity.
+
+For a module killed by $I$, restriction to each open orbit is locally free. Indeed choose a nonempty open set of freeness on that orbit by generic freeness and translate it over the orbit. In an exact sequence the restricted quotient is locally free, so taking fibres there is exact. For a general bounded module, any finite filtration whose quotients are killed by $I$ gives the same sum. To compare two filtrations, refine by images of intersections. For decreasing filtrations $U_i,V_j$, the common pieces are
+$$
+(U_i\cap V_j)/((U_{i+1}\cap V_j)+(U_i\cap V_{j+1})).
+$$
+All are equivariant and killed by $I$. Use the reduced additivity on each refinement. Now induce a filtration on the submodule and on the quotient of the original exact sequence. Summing the exact sequences of pieces proves additivity. This proof does not require the $I$-adic graded functor to be exact. In Lean [`Stabilizer.reduced`](../../CombUnipotent/Analysis/IntegralCycleReflectionFibre.lean) uses equivariant fibre exactness and [`Stabilizer.associated`](../../CombUnipotent/Analysis/IntegralCycleReflectionWeak.lean) extends the reading to bounded modules on the matching central summand.
+
+### AC07. Independence of the good filtration
+
+Fix the same Lie action and compact group action on $M$. For two good filtrations $F,G$ put
+$$
+U_k=\bigoplus_i\frac{(F_i\cap G_{i+k})+F_{i-1}}{F_{i-1}}
+\ \subseteq\ \operatorname{gr}_F M,\qquad
+V_l=U_l(G,F).
+$$
+These are increasing graded submodules. A degree-one symbol raises both indices by one and hence preserves the shift. A compact group element preserves both indices. Projecting from $F_i\cap G_{i+k}$ on both sides gives the isomorphism
+$$
+U_k/U_{k-1}\simeq V_{-k}/V_{-k-1}
+$$
+after forgetting a degree shift. Both kernels in the common numerator equal $(F_{i-1}\cap G_{i+k})+(F_i\cap G_{i+k-1})$. The same actions on $M$ intertwine the projections.
+
+Every class uses finitely many degrees, so exhaustivity gives $\bigcup_k U_k=\operatorname{gr}_F M$. Choose a common upper shift for finitely many generators. Do this in both directions to find $U_a=\operatorname{gr}_F M$ and $V_b=\operatorname{gr}_G M$. The opposite pieces then give $U_{-b-1}=V_{-a-1}=0$. If $I^m$ kills $\operatorname{gr}_F M$, it lowers $V_l$ by one step. Hence $I^{m\max(0,a+b+1)}$ kills $\operatorname{gr}_G M$. By AC06,
+$$
+\operatorname{AC}(U_k)+\operatorname{AC}(V_{-k-1})
+$$
+is unchanged when $k$ decreases by one. Evaluate at $a$ and $-b-1$ to obtain equality. The [algebraic comparison](../../CombUnipotent/AC/Independence.lean) uses the relation and exact quotient of [`IntegralCompareExact`](../../CombUnipotent/Analysis/IntegralCompareExact.lean). It uses exhaustivity of the whole algebraic module in place of the compact-finite vector condition in [the analytic version](../../CombUnipotent/Analysis/IntegralCompareValues.lean). The proof of the telescoping identity works for any valid equivariant additive reading. Its specialization to `classes` keeps all stabilizer representations on the matching sheet.
+
+## Rank geometry and regular descent
+
+### AC08. Which closure is used
+
+Let $\lambda$ be a row partition and $c_1,c_2,\ldots$ its columns, extended by zeros. Put $r_j=\sum_{i>j}c_i$ for $j\ge0$. Write $S_\lambda$ for the skew matrices with ranks $\operatorname{rank}x^j=r_j$ for all $j$. Assume it occurs. Classification of complex nilpotent isometries identifies it with one orbit of the full group. In even orthogonal type the convention matters for very even partitions. The minors of $x^j$ are polynomial in $x$, so the closure is contained in the rank locus defined by $\le r_j$. Every point of that locus is nilpotent, since eventually $r_j=0$.
+
+For any $k$, the sum of the first $k$ rows of $\lambda$ is
+$$
+\sum_i\min(k,c_i)=\min_{j\ge0}(kj+r_j).
+$$
+Cut after the columns of height greater than $k$ to attain equality. Thus all rank inequalities imply row dominance. In the orthogonal case positive even parts must have even multiplicity, and in the symplectic case odd parts must have even multiplicity. The interval of admissible partitions is finite. Refine a comparison into covers in that interval. The forward implications in [sun123zxy's library, revision `e67911d`](https://github.com/sun123zxy/nilpotent-orbit-classical-formalization/tree/e67911d33af1f99cc17c6c583ff34a138d13c262) imply that each cover is one of the five changes below. See the [port, provenance and Mathlib changes](../../CombUnipotent/ClassicalDominance/README.md). We need no converse about which changes are covers. [`Rows.generation`](../../CombUnipotent/AC/Generation.lean) and [`Rows.closure_of_degenerations`](../../CombUnipotent/AC/Closure.lean) reduce [#39](https://github.com/jiajunma/unipotentrepn/issues/39) to [#52](https://github.com/jiajunma/unipotentrepn/issues/52). The geometric statement is the full-group closure theorem of [Kraft–Procesi, pp. 547–548](https://www.math.utah.edu/~ptrapa/math-library/kraft-procesi/kraft-procesi.pdf#page=10).
+
+### AC09. Realizing one change of rows
+
+Here is a proof at the level of complex vector spaces for the remaining specialization step. The [Lean target](../../CombUnipotent/AC/Rows.lean) fixes the form throughout. It suffices to put one representative of the smaller stratum in the closure since the closure is invariant. Write a single row for one whose parity allows a nondegenerate block on its own. In both partitions remove the unchanged rows as a common orthogonal summand. This is allowed since each active set contains the prohibited parities in pairs. Pad by zero rows for the comparison. Strip $b$ common columns from the active set, where $b$ is its smallest original row length. Each strip switches the sign of the form. With $a$ the difference of the two original lengths, the five possibilities are as follows.
+
+| `Rows.Change` | Form after stripping | Larger rows | Special rows | Range |
+|---|---|---|---|---|
+| `equalize` | alternating | $(2,0)$ | $(1,1)$ | $a=2$ |
+| `two` | alternating | $(a,0)$ | $(a-2,2)$ | $a$ even, $a\ge4$ |
+| `split` | symmetric | $(a,0,0)$ | $(a-2,1,1)$ | $a$ odd, $a\ge3$ |
+| `merge` | alternating | $(a,a,0)$ | $(a-1,a-1,2)$ | $a$ odd, $a\ge3$ |
+| `paired` | symmetric | $(a,a,0,0)$ | $(a-1,a-1,1,1)$ | $a$ even, $a\ge2$ |
+
+Use chains $e_n\mapsto e_{n-1}\mapsto\cdots\mapsto e_1\mapsto0$. A single chain has Gram matrix $B(e_i,e_{n+1-i})=(-1)^{i-1}$ with zero off the antidiagonal. A paired chain has this pairing between $e$ and $f$, zero on each chain and the reverse pairings prescribed by symmetry. These formulas make the shift $D$ skew. All the following families have special member $D$ at $t=0$.
+
+1. In the first row multiply a nonzero skew two-block by $t$.
+2. For `two` use $n=a-2$ and a short chain $b_2\mapsto b_1$. Add $t$ times the operator taking $b_2$ to $e_n$ and $e_1$ to $\gamma b_1$, zero elsewhere. Set $\gamma=-B(e_n,e_1)/B(b_2,b_1)$. Skewness follows by testing the pair $(b_2,e_1)$ and its reverse. The $(n+1)$st power on $b_2$ is $\gamma t^2 b_1$, so for $t\ne0$ there is one chain of length $a$.
+3. For `split` use the same operator with $n=a-2$ odd. The two $b$ vectors are now a symmetric hyperbolic plane on which $D=0$. The same power calculation works even for $n=1$.
+4. For `merge` put $n=a-1$, take the paired chains $e,f$ and the short alternating two-block. Add $t$ times $b_2\mapsto e_n$, $f_1\mapsto\gamma b_1$ with $\gamma=-B(e_n,f_1)/B(b_2,b_1)$. The $n$th powers on $b_2,f_n$ are $t e_1,\gamma t b_1$. Their independence gives two chains of length $a$, exhausting the dimension.
+5. For `paired` on a space of dimension $a$ take a chain of length $a-1$ and an extra vector $u$ with $D_t u=t e_{a-1}$. Use $D_t\oplus(-D_t^\vee)$ on the space plus its dual with the symmetric hyperbolic form. This doubles both partitions and includes $a=2$.
+
+To restore one column, the two shapes before stripping it have the same positive row count. At a special skew matrix $x$ upstairs factor $x=f^*f$ with $f$ **onto** the space of dimension $\operatorname{rank}x$ and with the opposite form, as in AC10. The downstairs matrix $y=ff^*$ has the stripped shape. By the full-group isometry classification the downstairs family can be conjugated to start at $y$. The map $f\mapsto ff^*$ into the skew endomorphisms is a submersion there. Indeed $f^*$ is injective. For a skew $z$ choose $h$ with $hf^*=z/2$. Since $(f^*)^*=-f$, taking adjoints gives $fh^*=z/2$. Their sum is the differential. The complex implicit function theorem gives a local continuous section through $f$ on which surjectivity persists. Lift the family and take $f_t^* f_t$. For $j\ge0$ the rank of its $(j+1)$st power equals that of $(f_t f_t^*)^j$ by surjectivity and injectivity. This restores exactly the required column, including rows which disappeared in the stripping. Iterate and add the unchanged summand. Each step gives a limit in the ordinary complex topology, which suffices because polynomial zero sets are closed there. This argument needs only a local section, with no global algebraic square root.
+
+### AC10. The image of the full moment map
+
+Let $N=\dim W$, $N'=\dim V$, $d=N'-r_1$. The regular range of 8.6 is $d=0$ or $d>0$ with $c_1=c_2$. The descended columns are $(c_2+d,c_3,\ldots)$, adding $d$ to an empty tail if needed. Denote their ranks by $r'_0=N'$ and $r'_j=r_{j+1}$ for $j\ge1$. In the **full** space $\operatorname{Hom}(W,V)$ put $x=f^* f$, $y=ff^*$. Both are skew. The identity $x^{j+1}=f^* y^j f$ gives all required bounds for powers at least two if $y$ satisfies its rank bounds. In degree one use $\operatorname{rank}x\le N'$ for $d=0$. For positive excess,
+$$
+2\operatorname{rank}x\le N+\operatorname{rank} x^2
+\le N+r_2=2r_1
+$$
+by the Sylvester inequality and $c_1=c_2$.
+
+Conversely, if $x$ is in the target rank locus, on $W/\ker x$ use the nondegenerate form $([u],[v])\mapsto B_W(u,xv)$. Its symmetry is opposite to that on $W$. Its dimension is $\operatorname{rank}x\le r_1\le N'$, so it embeds isometrically in $V$. Compose the quotient map with this embedding. Then $x=f^* f$, $\ker f=\ker x$ and $\operatorname{im}f^*=\operatorname{im}x$. It follows from $y^j=f x^{j-1}f^*$ that $\operatorname{rank}y^j=\operatorname{rank}x^{j+1}$ for $j\ge1$. This proves [`rank_image`](../../CombUnipotent/AC/Orbit.lean). With the two closure identifications it gives the equality in [8.7](../../CombUnipotent/AC/Boundary.lean). For the forward inclusion alone, the source needs only the minors and the target needs the reverse closure inclusion. Compare [Daszkiewicz–Kraśkiewicz–Przebinda, Theorems 5.2 and 5.6](https://tomasz.przebinda.com/nilpotent_orbits_complex_1997.pdf).
+
+### AC11. The open joint stratum
+
+Suppose $x$ has exactly the target type and $y$ satisfies the source bounds. For zero excess $f$ is onto by its rank. Otherwise Sylvester gives
+$$
+2\operatorname{rank}f\le N+\operatorname{rank}(ff^*)\le N+r_2=2r_1.
+$$
+Since $\operatorname{rank}x=r_1$, this forces $\ker f=\ker x$. Equivalently $\operatorname{im}f$ is nondegenerate. The reverse-rank calculation in AC10 now gives exactly the source type. At a fixed $x$, two such maps identify the same quotient with nondegenerate subspaces of $V$. Extend their isometry by Witt's theorem. Vary $x$ in its full orbit to get nonemptiness and transitivity for the entire joint stratum. The open-set equality in 8.9 follows by excluding $\overline{\mathcal O}\setminus\mathcal O$ on the target and using the forward inclusion of AC10. This is why it only needs the target instance of #52.
+
+On the polarized space the isometry must also respect the grading. The kernels and the two images are graded. Extend the isometry on their images by the graded complement construction. This gives one source compact-complex orbit **if** the fibre over the chosen target is nonempty. Full Hom nonemptiness alone would not show this for an individual slice orbit.
+
+### AC12. Transport the thickened support
+
+The precise premise in 8.5 is $M'^{-1}\overline{\mathcal O'}\subseteq M^{-1}\overline{\mathcal O}$ on all of Hom. Restrict to $X$ and write $I',I$ for the two radical slice ideals. For every $p\in I$, its pullback vanishes wherever $I'A$ vanishes. Indeed skewness, membership in the slice and all equations of the source closure hold there. By the Nullstellensatz $IA\subseteq\sqrt{I'A}$. Choose finitely many generators of $IA$ in the finite-variable ring $A$. If their powers $e_j\ge1$ lie in $I'A$, take $\ell=1+\sum_j(e_j-1)$. Every monomial of that degree contains one such power. Thus
+$$
+I^\ell A\subseteq I'A,\qquad
+(I')^m N=0\quad\Longrightarrow\quad
+I^{\ell m}(A\otimes_{R'}N)=0 .
+$$
+The same bound holds on any $R$-linear quotient, in particular the coinvariants and the graded image of AC03. [`Model.transport`](../../CombUnipotent/AC/Ideal.lean) uses the slice ideals directly. Applying AC10 to the forward inclusion gives [8.8](../../CombUnipotent/AC/Regular.lean). AC05 on each side gives the annihilator statement provided the algebraic lift is of finite length and carries the specified action. The [finite length question](https://github.com/jiajunma/unipotentrepn/issues/50) is independent of good filtration and of the [smooth quotient](https://github.com/jiajunma/unipotentrepn/issues/26).
+
+## Scheme fibres and the reduced comparison
+
+### AC13. A tangent test with a possible cokernel
+
+Here is an affine proof of 8.18. For $f^*:B\to A$ and $p:B\to\mathbf C$ let $I=A f^*(\ker p)$, $D=A/I$, $J=\sqrt{0_D}$ and $C=D/J$. Tangents at a closed point are derivations into the residue field. The tangent kernel of $df$ consists of those derivations killing $I$. The tangent space of the reduced fibre consists of those killing $\sqrt I$. This proves one implication immediately. Exactness in (8.4) only compares these spaces in the **middle**.
+
+For the converse $D$ is Noetherian and $J$ nilpotent. Smoothness of $C$ gives a $\mathbf C$-algebra section $s:C\to D$ of the quotient $q$ by formal smoothness. If $J\ne0$, choose a simple quotient of the nonzero finite $D$-module $J$. This quotient is $D/\mathfrak m=\mathbf C$ for a closed point by the weak Nullstellensatz. Its quotient map $\ell:J\to\mathbf C$ annihilates $J^2$. Then
+$$
+a\longmapsto \ell(a-s(q(a)))
+$$
+is a derivation of $D$ at that point, by expanding a product and discarding the term in $J^2$. Its pullback to $A$ kills $I$ and is nonzero on $\sqrt I$, a contradiction. This includes the empty fibre, for which $D=0$. Apply on affine opens mapping into an affine neighbourhood of $p$. Reducedness and the tangent condition are local. The [statement and direct implication](../../CombUnipotent/AC/Geometry.lean) are tracked in [#54](https://github.com/jiajunma/unipotentrepn/issues/54).
+
+### AC14. Exactness at the polarized joint point
+
+With $y=ff^*$ fixed, the full tangent map is $b\mapsto bf^*+fb^*$ and the orbit directions are $qf-fp$ with $p,q$ skew and $[q,y]=0$. Such directions are killed by differentiation. In the naive range $f^*$ is injective. For a kernel vector $b$ prescribe $p(f^*v)=b^*v$. The kernel identity makes this prescription skew on the subspace. Extend the corresponding bilinear form to a skew operator on the whole space and take adjoints. This yields $b=-fp$.
+
+In the balanced case use $\ker f=\ker x\subseteq\operatorname{im}x$, where the inclusion follows from absence of length-one blocks. Project $V$ to $\ker f^*$ along $\operatorname{im}f$ by $P_0$. Then $-b^*P_0$ takes values in $\ker f$. Choose an inner inverse $u$ of $x$, meaning $xux=x$, and put $r=-fub^*P_0$. This map kills $\operatorname{im}f$, has image in $\operatorname{im}f\cap\ker y$ and satisfies $f^*r=-b^*P_0$. Hence $q=r-r^*$ commutes with $y$ and $b^*+f^*q$ vanishes on $\ker f^*$. Now $(b-qf)^*$ factors through $f^*$ and the same extension argument applies. See the [correction operator](../../CombUnipotent/Analysis/IntegralTangentCorrection.lean).
+
+For 8.21 use the involutions $\operatorname{Ad}L,\operatorname{Ad}L'$ on the two acting Lie algebras, $b\mapsto i\delta L'bL^{-1}$ on the middle space and $-\operatorname{Ad}L'$ on the target. The corrected middle arrow fixes the polarization by AC02. Equivariance makes averaging by $(1+\sigma)/2$ exact on the fixed parts. The [Lean argument](../../CombUnipotent/Analysis/IntegralTangentPolar.lean) takes compact parts of $p,q$ directly. To allow $y$ to vary in its orbit, first subtract a source orbit direction lifting $[q,y]$. The remaining vector is in the fixed-fibre kernel. Thus the inverse image of the open source orbit has the expected tangent space at every joint point.
+
+By AC11, off the target boundary the inverse image of the source closure has only joint points. Each homogeneous piece is smooth. The tangent test on local orbit charts gives reducedness. In Lean [Proposition 8.10](../../CombUnipotent/Analysis/IntegralInfinitesimalReduced.lean) has a direct proof with polynomial vector fields extending the tangent directions. At each top target take a product of minors nonzero there certifying the lower rank bounds. On this principal open the upper rank bounds force equality. The local Jacobian argument gives radicality of $I'A$ there. This direct proof can be used independently of the general converse in AC13.
+
+### AC15. Restriction, base change and the first layer
+
+Take $I'N=0$. Before taking compact coinvariants the module is a quotient of copies of $A/I'A$. On the principal opens in AC14, the pullback of $I$ vanishes on all points and hence in the reduced ring. Outside the target rank locus a polynomial in $I$ is nonzero, and AC12 annihilates the localized module. Thus away from the target boundary every section of $I\Theta_c(N)$ is locally zero. Equivalently for each point there and each such section $z$, a polynomial $d$ nonzero at the point satisfies $dz=0$. This is [`Descends` and 8.15](../../CombUnipotent/AC/Restriction.lean). It passes to every target-linear quotient. For a general bounded module satisfying this property all higher layers have zero fibre on the top orbits. The first layer has the same top fibres as the original module because $I\subseteq\mathfrak m_e$. AC06 therefore gives 8.13.
+
+For a target representative $e$, tensor with $\mathbf C_e$ over $R$. Both the quotient by compact differences and this tensor product are cokernels. Hence
+$$
+\Theta_c(N)(e)=
+\left(\left(A/(\mathfrak m_e A+I'A)\right)
+\otimes_{R'/I'}N\otimes\zeta\right)_{K'_\mathbf C}.
+$$
+Here the equality means the canonical equivariant isomorphism. [Lemma 8.11](entries.tsv#L78) identifies this coordinate ring with the reduced fibre ring, including the zero ring for an empty fibre. This needs the fixed-fibre argument as well as the preceding open restriction. A quotient of a reduced ring by a point ideal need not be reduced.
+
+### AC16. Evaluation and the stabilizer quotient
+
+If the fibre over $e$ is nonempty, choose $f$ in it and put $e'=M'(f)$. Let $H_f$ be the subgroup of $K_\mathbf C\times K'_\mathbf C$ consisting of pairs $(k,g)$ with $gf=fk$, using the defining actions. Its projection to $K_{\mathbf C,e}$ is surjective by the fixed-fibre transitivity in AC11. Its kernel $L_f=\{g:gf=f\}$ is the preimage of the grading-preserving isometries of the nondegenerate complement of $\operatorname{im} f$. This is the reductive subgroup needed below. The stabilizers of $e,e'$ themselves can have nontrivial unipotent radicals.
+
+For the general evaluation lemma 8.14, let $K$ act transitively on an affine variety $Z$ and let $N$ be a finite equivariant module. As in AC06 the sheaf is locally free. A $K$-invariant section is determined by its value at $z$. Conversely a $K_z$-fixed vector $v$ defines $kz\mapsto kv$. Its pullback to $K$ is regular, and the two pullbacks to $K\times_Z K\simeq K\times K_z$ agree. The orbit map is smooth and surjective in characteristic zero, so faithfully flat descent gives a regular section. Affineness identifies sections with $N$. [#53](https://github.com/jiajunma/unipotentrepn/issues/53) asks for the general argument with [these group coordinates](../../CombUnipotent/AC/Geometry.lean). The [joint-fibre calculation](../../CombUnipotent/Analysis/IntegralPolarSummand.lean) already gives the required evaluation in the application using local polynomial formulae and projection to invariants.
+
+Apply this calculation to AC15. Invariants agree with coinvariants by averaging for $K'_\mathbf C$ and $L_f$. The target fibre is
+$$
+\left(N(e')\otimes\zeta\right)_{L_f},\qquad
+k[v]=[\zeta_t(k)\zeta_s(g)\,g v]\quad ((k,g)\in H_f).
+$$
+Here $\zeta_s,\zeta_t$ use the source and target naming of Lean. Two partners differ by an element of $L_f$, so the action is well defined. Replacing $f$ by a translate transports $e'$, the representation, the partner and the kernel together. If the fibre is empty its contribution is zero. This proves the pointwise version of 8.12.
+
+### AC17. From representations to a geometric map
+
+For an arbitrary finite regular representation of $K'_{\mathbf C,e'}$, perform the same construction at every target representative incident to $e'$. Transport between representatives by conjugation. For fixed $e,e'$ any two joint points are related by an element of the source stabilizer by AC11 and moment equivariance. Restriction to $H_f$, tensor by the corrected character, and taking $L_f$-coinvariants preserve exact sequences. Indeed $L_f$ is linearly reductive. The quotient action is regular by descent through the surjective homomorphism $H_f\to K_{\mathbf C,e}$, whose kernel acts trivially there. This defines a positive additive map $\vartheta$ on the full Grothendieck groups since the defining relations are equivariant exact sequences. The construction kills the opposite central character. A representation containing both characters splits by the two idempotents of the central involution, so no semisimplicity of the whole stabilizer is needed.
+
+The [Lean specification](../../CombUnipotent/AC/Transfer.lean) in [#56](https://github.com/jiajunma/unipotentrepn/issues/56) prescribes the kernel of each quotient, every partner equation and the value on each generator. It also requires agreement with the polynomial fibre formula for every finite reduced module. The polynomiality of the source fibres uses matrix entries and the vacuum and its inverse. Consequently the source class is defined even with both characters. A locally algebraic action restricts to a stable submodule by applying a linear retraction to the polynomial coefficients, and passes to the quotient by composing with the projection. Apply this to every $I'$-adic layer. Summing the reduced formula proves
+$$
+\vartheta\bigg(\sum_i\operatorname{AC}(N_i)\bigg)
+=\sum_i\text{geometric reading of }N_i .
+$$
+On the matching block the left side agrees with the existing `classes` assignment. This reduction leaves the construction on arbitrary stabilizer representations as a separate proof obligation.
+
+### AC18. The two possible losses
+
+For $N=\operatorname{gr}_F M$ put $N_i=(I')^iN/(I')^{i+1}N$, $0\le i<m$, and $U_i=\operatorname{im}(\Theta_c((I')^i N)\to\Theta_c(N))$. Then $U_0=\Theta_c(N)$ and $U_m=0$. Right exactness of tensor and coinvariants gives the canonical surjections
+$$
+p_i:\Theta_c(N_i)\twoheadrightarrow U_i/U_{i+1}.
+$$
+Keep $D_i=\ker p_i$. Write $D$ for the kernel of the surjection $p:\Theta_c(N)\twoheadrightarrow\operatorname{gr}_T\Theta_{\rm alg}(M)$ from AC03. Boundedness passes to subquotients. Additivity in AC06, first applied to $p_i$, then to the image filtration, then to $p$, gives the identity
+$$
+\sum_{i<m}\operatorname{AC}(\Theta_c(N_i)) =
+\operatorname{AC}(\operatorname{gr}_T\Theta_{\rm alg}(M))
++\operatorname{AC}(D)+\sum_{i<m}\operatorname{AC}(D_i).
+$$
+Every term on the right is effective. By AC15–AC17, the left side is the geometric lift of the source cycle. Before assuming a factorization through the source group it is still a well-defined sum of geometric readings. Dropping the $D_i$ terms gives 8.16 for the commutative lift. Dropping $D$ as well gives 8.17. Equality holds precisely when the classes of **all** these kernels vanish. They can be nonzero modules supported on the boundary. In particular the proof of equality need not turn $p$ into an isomorphism. See [`defect` and `no_loss`](../../CombUnipotent/AC/Defect.lean).
+
+[`Model.theorem_8_17`](../../CombUnipotent/AC/Upper.lean) proves the inequality against the geometric sum on the matching block under an ideal-power bound. [`Model.regular_bound`](../../CombUnipotent/AC/Regular.lean) starts with the annihilator bound. Its separate inputs are `GradedSupport` for each side, `FockLength` for this model and `SkewDegenerations` for the target. [`Model.upper_via`](../../CombUnipotent/AC/Transfer.lean) accepts any map with the reduced formula. These distinctions isolate exactly which part of the theorem still depends on each proof issue.
+
+## Equality for the three lifts
+
+### AC19. The range and the quotient chain
+
+Theorem 10.2 assumes a **good** descent, a Casselman–Wallach source $\pi'$ which is $\mathcal O'$-bounded and $\mu$-bounded for some $\mu>-(\kappa+1)$. Keep regularity throughout. The letter M denotes the metaplectic case.
+
+| Target | Extra requirement | $\kappa$ |
+|---|---|---|
+| B, D | $c_1>c_2$, hence $d=0$ | $N-N'-1$ |
+| C, M | $d\in\{0,1\}$ | $N-N'+1$ |
+| C*, D* | $d=0$ | $N-N'$ |
+
+One must use the two quotient maps on compact-finite vectors. The polynomial tensors and source compact-finite vectors have dense span before passing to the smooth quotient. The Lie and compact relations vanish under the quotient map by differentiation and equivariance. Density descends, and projection onto each compact isotypic summand gives surjectivity there because that summand is finite dimensional by admissibility. This passage uses the actual oscillator comparison and the topology of the chosen globalization. For the second map, the integral pairing is invariant under the source relations and factors continuously through the smooth lift. Its separated quotient is the integral lift. Again apply the compact projectors. Use the **image** filtration under each surjection. In each degree its graded map is surjective by the definition of the image. AC01 and the finite generation of the preceding graded module give goodness. Bounds pass to quotients. AC06–AC07 give, for every allowed intermediate signature,
+$$
+0\preceq I_i\preceq S_i\preceq A_i\preceq P_i.
+$$
+Here $I_i,S_i,A_i$ are the integral, smooth and algebraic cycles, and $P_i$ is the predicted geometric class. This step still requires the representation-theoretic identifications in [#7](https://github.com/jiajunma/unipotentrepn/issues/7), [#26](https://github.com/jiajunma/unipotentrepn/issues/26) and [#3](https://github.com/jiajunma/unipotentrepn/issues/3).
+
+For the second lift use the corrected [7.11](entries.tsv) with $D=\mu+N-\nu_{s'}$, $E=N'+N''-2\nu_s$ and $L(D)=\max(\delta-D,0)$ in the estimate notation. The required test before (10.4) is $D>0$ and $E>L(D)$, **ordinary convergence**. In C* the smaller summand has margins $D-2>0$ and $6$. Apply the corresponding test also there. The doubled induction argument uses $N\ge2$. For $N\le1$ check the zero joint space and covering characters separately. In dimension one the skew algebra of the orthogonal line is zero and the good descent has zero partner. In target dimension zero the joint space is zero regardless of the allowed partner. The oscillator is a character, taking the source coinvariants selects the matching multiplicity and the surviving target is finite dimensional. The smooth and integral identifications in these cases still require the compact or zero-space comparison.
+
+### AC20. Which summed identity is needed
+
+Write $L_i$ for the second geometric lifting map. Denote the second three classes by $I_i^{(2)},S_i^{(2)},A_i^{(2)}$. Apply AC19 to the integral lift from the first step, which gives
+$$
+I_i^{(2)}\preceq S_i^{(2)}\preceq A_i^{(2)}
+\preceq L_i(I_i)\preceq L_i(P_i).
+$$
+The last inequality uses positivity of $L_i$. In the common weak cycle group one needs
+$$
+\sum_i\operatorname{wk}(I_i^{(2)})
+ =\sum_i\operatorname{wk}(L_i(P_i)).
+$$
+The comparison is made **after** summing the terms prescribed in the corrections. On the analytic side apply 7.12, and on the geometric side apply 10.5 with its Levi extension and genuineness conditions. Check induction of weak cycles by 9.5. Linear character twists used on the two sides leave ranks unchanged. For a nonmatching covering summand the first lift vanishes.
+
+| Case | Terms that must be compared |
+|---|---|
+| B, D | Sum over the intermediate signatures of size $N$. Both induced terms have the same weak cycle, giving the factor $2$. |
+| C, M | Apply the estimates to both $\pi'$ and $\pi'\otimes\det$. Keep both summands of 7.12(b) and 10.5(b). The outside determinant does not change ranks. |
+| D* | There is a single induced term. |
+| C* | Sum the terms of size $N$. The extra quotient $J$ is supported on the boundary by 8.5 applied twice through size $N-2$. The final moment has rank at most $N-2$, below the prescribed top rank $N$. Thus $J$ contributes zero at the top. |
+
+The last rank test uses that the second target descends naively to the intermediate orbit in the star cases. The doubled orbit and its dimensions must be the ones of 10.3. One cannot discard $J$ on the sole ground that it is a quotient. The two determinant terms in C and M cannot be equated separately before the positivity argument. The analytic and geometric realizations of this table remain explicit tasks in [#3](https://github.com/jiajunma/unipotentrepn/issues/3), [#8](https://github.com/jiajunma/unipotentrepn/issues/8) and [#17](https://github.com/jiajunma/unipotentrepn/issues/17).
+
+### AC21. From zero rank to strong equality
+
+In the full Grothendieck group the weak map is injective on the question of vanishing of an **effective** class. A sum of actual bundles of total rank zero has zero rank on each supporting orbit, so all those fibres vanish. Two inequivalent characters of equal dimension illustrate why this argument does not apply to arbitrary virtual differences. By AC20 all $L_i(P_i)-I_i^{(2)}$ are effective and their weak sum vanishes. Thus each vanishes and all intermediate second inequalities are equalities. In particular $L_i(P_i-I_i)=0$.
+
+For the first stage the precise additional input is detection on $0\preceq E\preceq P_i$. Here is the argument for 10.4. Pass to a simple constituent of an effective nonzero difference on one supporting orbit by finite length. The geometric construction shows that its support descends to a source orbit. The signed-diagram calculation of 9.2 and 10.3 supplies a second target orbit descending to that intermediate one. When this second descent is naive the map to the intermediate space is onto. The kernel in AC16 then consists only of the covering kernel, acting trivially after matching. The fibre survives.
+
+In the remaining B and D case the first descent is naive. At compatible joint points write $f:W\to V$ for the first map and $g:W''\to W$ for the second. Then $f$ is onto and $gg^*=f^*f$. For an intermediate isometry $h$ fixing $\operatorname{im}g$ pointwise,
+$$
+(h-1)W\subseteq(\operatorname{im}g)^\perp
+=\ker g^*\subseteq\ker gg^*
+=\ker f^*f=\ker f.
+$$
+Thus $fh=f$ and the identity is a source partner of $h$ at the first joint point. Both relevant orthogonal vacuum restrictions are trivial. The second kernel therefore acts trivially on the first predicted fibre and on its subquotients, so the constituent survives. This argument only uses simple constituents to detect nonvanishing. It needs no decomposition of arbitrary stabilizer representations into lines.
+
+Consequently the first difference $E=P_i-I_i$ vanishes since $0\preceq E\preceq P_i$. The remaining first inequalities are equalities. [`second_comparison`](../../CombUnipotent/AC/Second.lean) formalizes the order deduction for varying full groups and any finite index set. It leaves the geometric detection and the summed weak identity as separate hypotheses. Specializing to the chosen signature gives 10.2. Applying that equality to the recursive representations in 2.5 still needs the selected descent, source exponent, base representation and the identification of the recursive marked lift.

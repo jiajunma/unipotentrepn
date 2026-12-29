@@ -1,12 +1,14 @@
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeRadicals
+import CombUnipotent.Analysis.ThetaGood
+import CombUnipotent.Analysis.ThetaLength
 
 /-!
-# Reduction of the registered closure statement to algebraic length
+# Finite length and smooth closure of the full lift
 
-For the pair of actual covers in (6.7), smoothness of the full lift is
-already a theorem. The remaining assertion of [How89] is stated on its
-compact finite vectors. This is the obligation tracked in issue 26.
+The input may be reducible and the lift may vanish. The proof works
+on the ordinary Hausdorff quotient before passage to any integral.
+Transport gives closure for all open quotient presentations.
 -/
 
 noncomputable section
@@ -51,10 +53,32 @@ theorem closure_iff_length : P.HoweClosure ↔ P.ThetaLength := by
   obtain ⟨e, he⟩ := P.full_presentation X F i hi Y hy
   exact b.transport (σ := operators Y) e he
 
-/-- The sole registered theorem in the smooth-duality step is closure
-for this particular pair of covers and this particular oscillator. -/
-theorem registered_length {D : LocalData} [LocalAssumptions D]
-    (hp : P.howePair ∈ D.howePairs) : P.ThetaLength :=
-  P.closure_iff_length.mp (LocalAssumptions.howeClosure _ hp)
+/-- The full lift has finite length on its compact finite vectors at every rank. -/
+theorem full_length (a : CasselmanWallach P.source π) :
+    ∃ D : Differential (S.native.paths P.target.finite) (full P.ω π),
+      HarishChandra.FiniteLength (π := full P.ω π) S.native.K.subtype D := by
+  have := a.poly
+  have := a.count
+  obtain ⟨D,hs,hacc⟩ := P.full_ascending_of_good a
+  exact ⟨D,(P.full_smooth π).finiteLength P.target D
+    (P.full_admissible_of_good a) hs hacc⟩
+
+theorem thetaLength : P.ThetaLength := fun _ h ↦ P.full_length h
+
+/-- JAMS, §3.4, p. 20, for all presentations on the specified covers. -/
+theorem howeClosure : P.HoweClosure := P.closure_iff_length.mpr P.thetaLength
+
+theorem full_casselmanWallach (a : CasselmanWallach P.source π) :
+    CasselmanWallach P.target (full P.ω π) :=
+  P.full_of_closure P.howeClosure a
+
+theorem howeData_closed (Q : GoodCoinvariant.Pair) (hq : Q ∈ P.howeData.howePairs) :
+    Q.Closed := by
+  rw [(P.howe_scope Q).mp hq]
+  exact P.howeClosure
+
+/-- The former registry entry needs no assumption on the other pairs in the scope. -/
+theorem registered_length {D : LocalData} (_hp : P.howePair ∈ D.howePairs) : P.ThetaLength :=
+  P.thetaLength
 
 end BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair
