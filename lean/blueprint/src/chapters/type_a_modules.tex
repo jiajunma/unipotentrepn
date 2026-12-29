@@ -316,6 +316,83 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   a further comparison with the tori.
 \end{proof}
 
+\begin{lemma}[Coordinates on the ordinary type A tori]
+  \label{lem:am_torus}
+  \lean{BMSZ.Counting.Symmetric.Marked.Layout, BMSZ.Counting.Symmetric.Marked.Singles, BMSZ.Counting.Symmetric.Marked.coordinates, BMSZ.Counting.Symmetric.Marked.pair_coordinates, BMSZ.Counting.Symmetric.Marked.fixed_coordinates, BMSZ.Counting.Symmetric.Marked.plus_coordinates, BMSZ.Counting.Symmetric.Marked.linearLayout}
+  \lean{BMSZ.Counting.Symmetric.Marked.linear_mark, BMSZ.Counting.Symmetric.Marked.unitaryLayout, BMSZ.Counting.Symmetric.Marked.Layout.mate, BMSZ.Counting.Symmetric.Marked.Layout.moved}
+  \lean{BMSZ.Counting.Symmetric.Marked.Layout.dual, BMSZ.Counting.Symmetric.Marked.Layout.changeSign, BMSZ.Counting.Symmetric.Marked.Layout.change_twice, BMSZ.Counting.Symmetric.Marked.Layout.weight, BMSZ.Counting.Symmetric.Marked.Layout.weight_apply, BMSZ.Counting.Symmetric.Marked.Layout.weight_twice, BMSZ.Counting.Symmetric.Marked.Layout.pair_weight}
+  \lean{BMSZ.Counting.Symmetric.Marked.Layout.compact_weight, BMSZ.Counting.Symmetric.Marked.Layout.pair_even, BMSZ.Counting.Symmetric.Marked.Layout.periodic_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.realForm, BMSZ.Counting.Symmetric.Marked.Layout.toggle, BMSZ.Counting.Symmetric.Marked.Layout.onAxes, BMSZ.Counting.Symmetric.Marked.Layout.onLetters, BMSZ.Counting.Symmetric.Marked.Layout.onLetters_apply, BMSZ.Counting.Symmetric.Marked.Layout.onAxes_onLetters, BMSZ.Counting.Symmetric.Marked.Layout.onLetters_onAxes}
+  \lean{BMSZ.Counting.Symmetric.Marked.Layout.axesForm, BMSZ.Counting.Symmetric.Marked.Layout.form_iff, BMSZ.Counting.Symmetric.Marked.torus, BMSZ.Counting.Symmetric.Marked.values, BMSZ.Counting.Symmetric.Marked.values_ne, BMSZ.Counting.Symmetric.Marked.torus_ext, BMSZ.Counting.Symmetric.Marked.values_partner}
+  \lean{BMSZ.Counting.Symmetric.Marked.latticeChar, BMSZ.Counting.Symmetric.Marked.Layout.double, BMSZ.Counting.Symmetric.Marked.Layout.double_torus, BMSZ.Counting.Symmetric.Marked.Layout.eval_form, BMSZ.Counting.Symmetric.Marked.Layout.toTorus, BMSZ.Counting.Symmetric.Marked.Layout.ofTorus, BMSZ.Counting.Symmetric.Marked.Layout.toTorus_apply}
+  \lean{BMSZ.Counting.Symmetric.Marked.Layout.ofTorus_apply, BMSZ.Counting.Symmetric.Marked.Layout.coordinateEquiv, BMSZ.Counting.Symmetric.Marked.Layout.coordinate_apply, BMSZ.Counting.Symmetric.Marked.Layout.algebraic_eq}
+  \lean{BMSZ.Counting.Symmetric.Marked.motions, BMSZ.Counting.Symmetric.Marked.ray, BMSZ.Counting.Symmetric.Marked.values_ray, BMSZ.Counting.Symmetric.Marked.derivative, BMSZ.Counting.Symmetric.Marked.HasWeight, BMSZ.Counting.Symmetric.Marked.Layout.velocity, BMSZ.Counting.Symmetric.Marked.Layout.velocity_apply}
+  \lean{BMSZ.Counting.Symmetric.Marked.Layout.coordinate_exp, BMSZ.Counting.Symmetric.Marked.Layout.pairing_eq, BMSZ.Counting.Symmetric.Marked.Layout.differential_iff}
+  \leanok
+  \uses{prop:am_delta, prop:real_torus_factor}
+  Let $\tau$ be the partner involution of a marked involution
+  with profile $(t,c,d)$. On numbered eigenlines the linear torus
+  is the subgroup of $(\mathbb C^\times)^l$ given by
+  $z_{\tau i}=\overline{z_i}$. The unitary torus is given by
+  $z_{\tau i}=\overline{z_i}^{-1}$. Each has $t$ complex factors.
+  The other $c+d$ factors are split real in the linear case
+  and compact in the unitary case. These descriptions identify
+  the groups, real Lie algebras, exponentials, integral characters
+  and pairings with those of Chapter~\ref{chap:real_characters}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Number the pairs and singles, preserving the signs of the
+  compact singles. Invert just the second axis of each linear
+  pair. The result obeys the inverse conjugation relation on
+  every complex pair. Complete each axis by its reciprocal to
+  obtain a real diagonal point in hyperbolic coordinates.
+  Evaluation on the first member of every reciprocal pair and
+  the same inversion recover the original point. Negation
+  replaces inversion on velocities and weights, so the two
+  changes of sign cancel in the pairing. Reindex the integral
+  monomial and the sum defining the pairing along the numbering.
+\end{proof}
+
+\begin{theorem}[Ordinary translated characters on numbered tori]
+  \label{thm:am_ordinary}
+  \lean{BMSZ.Counting.Symmetric.Marked.Layout.Families, BMSZ.Counting.Symmetric.Marked.Layout.family_iff, BMSZ.Counting.Symmetric.Marked.Layout.familyEquiv, BMSZ.Counting.Symmetric.Marked.Layout.restriction, BMSZ.Counting.Symmetric.Marked.Layout.mark_test, BMSZ.Counting.Symmetric.Marked.Layout.family_card, BMSZ.Counting.Symmetric.Marked.Layout.unique_of_empty}
+  \lean{BMSZ.Counting.Symmetric.Marked.Layout.shifted_iff, BMSZ.Counting.Symmetric.Marked.real_card, BMSZ.Counting.Symmetric.Marked.perfect.unique_linear, BMSZ.Counting.Symmetric.Marked.unitary_unique_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.translateWeight, BMSZ.Counting.Symmetric.Marked.Ordinary, BMSZ.Counting.Symmetric.Marked.Ordinary.ext, BMSZ.Counting.Symmetric.Marked.Layout.translate_eq, BMSZ.Counting.Symmetric.Marked.Layout.pull, BMSZ.Counting.Symmetric.Marked.Layout.push, BMSZ.Counting.Symmetric.Marked.Layout.ordinaryEquiv}
+  \lean{BMSZ.Counting.Symmetric.Marked.Layout.labels, BMSZ.Counting.Symmetric.Marked.Layout.labels_test, BMSZ.Counting.Symmetric.Marked.ordinary_iff, BMSZ.Counting.Symmetric.Marked.ordinary_shifted}
+  \lean{BMSZ.Counting.Symmetric.Marked.signAt, BMSZ.Counting.Symmetric.Marked.values_signAt, BMSZ.Counting.Symmetric.Marked.singleLetter, BMSZ.Counting.Symmetric.Marked.single_fixed, BMSZ.Counting.Symmetric.Marked.fixed_single, BMSZ.Counting.Symmetric.Marked.single_sign, BMSZ.Counting.Symmetric.Marked.Reads}
+  \lean{BMSZ.Counting.Symmetric.Marked.reads_iff, BMSZ.Counting.Symmetric.Marked.unique_reads}
+  \leanok
+  \uses{lem:am_torus, cor:real_character_family, prop:am_delta}
+  For any integral vector $w$, a family of multiplicative
+  characters with doubled differentials $w+2\nu$ and the
+  integral translation law of Definition~4.2 exists exactly
+  when $w$ passes the circle tests of
+  Proposition~\ref{prop:am_delta}. On a linear torus the
+  admissible families are in bijection with the $2^{c+d}$
+  assignments of signs to the fixed letters. The sign at $i$
+  is the value of the base character on the element with
+  $-1$ at $i$ and $1$ elsewhere. A perfect linear torus
+  and every unitary torus have a unique family whenever
+  admissible. All assertions include rank zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transport every weight in both directions by
+  Lemma~\ref{lem:am_torus}. The integral monomials give
+  translation and the equality along exponential curves
+  preserves the required derivatives. The circle weights
+  are the linear differences, unitary sums and compact single
+  entries. Apply Corollary~\ref{cor:real_character_family}.
+  The sign generator of a split axis maps to the indicated
+  element of the numbered subgroup. Restriction to these
+  generators recovers the unique family realizing any
+  given assignment. Apply this result also to the shifted
+  weights, after removal of the half determinant on covered
+  factors. Lifting back to genuine families requires the
+  comparison with the double cover.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
