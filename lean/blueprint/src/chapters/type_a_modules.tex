@@ -535,6 +535,48 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   quotient by the ambient matrix group.
 \end{proof}
 
+\begin{theorem}[Line subgroups in the standard spaces]
+  \label{thm:am_diagonal}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.scale, BMSZ.Counting.Symmetric.Marked.Frame.scale_apply, BMSZ.Counting.Symmetric.Marked.Frame.diag, BMSZ.Counting.Symmetric.Marked.Frame.diag_apply, BMSZ.Counting.Symmetric.Marked.Frame.diag_injective, BMSZ.Counting.Symmetric.Marked.Frame.diag_matrix, BMSZ.Counting.Symmetric.Marked.Frame.diag_det}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.lineGroup, BMSZ.Counting.Symmetric.Marked.Frame.mem_lineGroup, BMSZ.Counting.Symmetric.Marked.Frame.diagonalHom, BMSZ.Counting.Symmetric.Marked.Frame.diagonal_bijective, BMSZ.Counting.Symmetric.Marked.Frame.diagonalEquiv, BMSZ.Counting.Symmetric.Marked.Frame.diagonalEquiv_apply}
+  \lean{BMSZ.Counting.Symmetric.Marked.LinearFrame, BMSZ.Counting.Symmetric.Marked.LinearFrame.perfect, BMSZ.Counting.Symmetric.Marked.LinearFrame.diagonal_test, BMSZ.Counting.Symmetric.Marked.LinearFrame.mem_iff, BMSZ.Counting.Symmetric.Marked.LinearFrame.linearEquiv, BMSZ.Counting.Symmetric.Marked.LinearFrame.linear_apply, BMSZ.Counting.Symmetric.Marked.LinearFrame.linear_det}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame, BMSZ.Counting.Symmetric.Marked.unitary_basis_iff, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.mem_iff, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.unitaryEquiv, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.unitary_apply, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.unitary_det, BMSZ.Counting.Symmetric.Marked.Sheet.linear}
+  \lean{BMSZ.Counting.Symmetric.Marked.Sheet.linear_apply, BMSZ.Counting.Symmetric.Marked.Sheet.ext, BMSZ.Counting.Symmetric.Marked.Sheet.Lines, BMSZ.Counting.Symmetric.Marked.Sheet.forget, BMSZ.Counting.Symmetric.Marked.Sheet.forget_onto, BMSZ.Counting.Symmetric.Marked.Sheet.forget_plain, BMSZ.Counting.Symmetric.Marked.Sheet.scalar_plain}
+  \lean{BMSZ.Counting.Symmetric.Marked.Sheet.flip, BMSZ.Counting.Symmetric.Marked.Sheet.forget_flip, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plainEquiv, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plain_action, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plain_apply, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.base, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.base_action}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.base_onto, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.det_base, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.readCover, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.read_project, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.read_phase, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.read_flip, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.read_bijective}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.coverEquiv, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.read_cover, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_action, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_apply, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_phase, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_deck}
+  \leanok
+  \uses{lem:am_torus, thm:am_genuine}
+  Let $B$ be a complex basis numbered by $1,\ldots,l$.
+  In a real or quaternionic space suppose $J$ carries each
+  line to its partner under $\tau$. In a unitary space
+  suppose the nonzero Gram entries are precisely those at
+  $(\tau i,i)$. Then the subgroup of the standard group
+  preserving each individual line is isomorphic to the
+  corresponding numbered torus. The determinant is the
+  product of the coordinates. For both labels in (6.19)
+  the full inverse image in signature coordinates is the
+  ordinary torus or its determinant cover, respectively.
+  On the cover the identification preserves the phase and
+  sends the deck element to the central sign change.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Scale the basis by arbitrary units. The resulting
+  automorphism has the prescribed eigenvalues and its
+  determinant is read in this basis. In the linear case
+  cancel the nonzero coefficient of $J B_i$ to obtain
+  $z_{\tau i}=\overline{z_i}$. A quaternionic $J$ permits
+  no fixed line. In the unitary case cancel the nonzero
+  Gram entry to obtain $z_{\tau i}\overline{z_i}=1$.
+  These identities suffice by extension from the basis.
+  In signature coordinates lift the isometry through the
+  surjective projection. The phase is forced to be one on
+  the ordinary sheet. On the double cover the two possible
+  lifts differ by the central sign change. This argument
+  fixes the adapted basis throughout.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
