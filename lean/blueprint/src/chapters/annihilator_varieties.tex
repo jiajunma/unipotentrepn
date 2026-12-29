@@ -946,6 +946,26 @@
   algebra. Simplicity then gives the claim.
 \end{proof}
 
+\begin{lemma}[Other positive roots on a simple string]
+  \label{lem:av_simple_lowering}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.bracket_off_simple, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_projection, BMSZ.Counting.Continuation.AV.Flag.Roots.kills_highest, BMSZ.Counting.Continuation.AV.Flag.Roots.kills_off_simple}
+  \leanok
+  \uses{lem:av_root_nilpotent,lem:av_verma_generator,lem:av_borel_sign,lem:av_distinct}
+  If $v$ satisfies the Verma relations and $\alpha$ is simple,
+  each positive root vector of root $\beta\ne\alpha$ kills
+  $F_\alpha^k v$ for every $k\geq0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The projection from the Borel to the Cartan kills the positive
+  root vectors since they are brackets with half the coroot.
+  This proves the case $k=0$. A nonzero bracket with $F_\alpha$
+  has root $\beta-\alpha$. This root cannot be negative, as then
+  $\alpha$ would be decomposable. It cannot equal $\alpha$ since
+  $2\alpha$ is not a root. Commute past the first lowering factor
+  and apply induction to both terms.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
