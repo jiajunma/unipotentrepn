@@ -5461,3 +5461,8 @@ import CombUnipotent.Homogeneous.ConjugateSpan
 import CombUnipotent.Homogeneous.Denominators
 import CombUnipotent.Homogeneous.MixedSections
 import CombUnipotent.Homogeneous.SectionSpan
+import CombUnipotent.Homogeneous.FrameBasis
+import CombUnipotent.Homogeneous.FibreCocycle
+import CombUnipotent.Homogeneous.PolynomialFrame
+import CombUnipotent.Homogeneous.GenericFrame
+import CombUnipotent.Homogeneous.LiftFrame
