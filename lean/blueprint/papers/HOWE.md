@@ -377,6 +377,17 @@ requires density of both embeddings and the exact estimate on the first.
 The construction of the second embedding for a prescribed first one
 is tracked in [#224](https://github.com/jiajunma/unipotentrepn/issues/224).
 
+For [#224](https://github.com/jiajunma/unipotentrepn/issues/224),
+[powers of the shifted compact Laplacian](../../CombUnipotent/Howe/PrescribedBound.lean)
+have [dense image](../../CombUnipotent/Howe/PrescribedDensity.lean).
+Their [adjoint identity](../../CombUnipotent/Howe/PrescribedEstimate.lean)
+proves the missing estimate on the pairing. The
+[unique dual map](../../CombUnipotent/Howe/PrescribedDual.lean)
+uses exactly the prescribed completion. Its Hilbert coefficient
+occurs in [normalized induction](../../CombUnipotent/Howe/PrescribedInduction.lean),
+[doubling and the marked calculation](../../CombUnipotent/Howe/PrescribedDoubling.lean)
+and the [actual integral steps](../../CombUnipotent/Howe/PrescribedRows.lean).
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
