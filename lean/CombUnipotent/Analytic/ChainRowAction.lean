@@ -133,4 +133,42 @@ theorem chain_shift_full_bound {V : Type*} [AddCommGroup V] [Module ℂ V] {H : 
   rw [hpow m x i]
   simp only [pow_eq_zero_of_le i.isLt (ht i), LinearMap.zero_apply]
 
+theorem chain_row_bottom_defect {V : Type*} [AddCommGroup V] [Module ℂ V] {W : Type*}
+    [AddCommGroup W] [Module ℂ W] (U : Module.End ℂ W) (g : V →ₗ[ℂ] W) {n : ℕ} (v : V) :
+    U (chainRow U g n (slot 0 v)) - chainRow U g n (shift n (slot 0 v)) = (U ^ (n + 1)) (g v) := by
+  rw [StringSpace.first v, map_zero, sub_zero]
+  change U (chainRow U g n (Pi.single (0 : Fin (n + 1)) v)) = _
+  rw [chainRow, LinearMap.lsum_piSingle, LinearMap.comp_apply, Fin.rev_zero,
+    Fin.val_last, pow_succ', Module.End.mul_apply]
+
+theorem chain_row_forces_kernel {V : Type*} [AddCommGroup V] [Module ℂ V] {W : Type*}
+    [AddCommGroup W] [Module ℂ W] (U : Module.End ℂ W) (g : V →ₗ[ℂ] W) {n : ℕ} (h : ∀ x, U
+    (chainRow U g n x) = chainRow U g n (shift n x)) :
+    LinearMap.range g ≤ ker (U ^ (n + 1)) := by
+  rintro _ ⟨v, rfl⟩
+  apply LinearMap.mem_ker.mpr
+  have h0 := h (slot (0 : Fin (n + 1)) v)
+  rw [StringSpace.first v, map_zero] at h0
+  change U (chainRow U g n (Pi.single (0 : Fin (n + 1)) v)) = 0 at h0
+  rw [chainRow, LinearMap.lsum_piSingle, LinearMap.comp_apply, Fin.rev_zero,
+    Fin.val_last] at h0
+  rw [pow_succ', Module.End.mul_apply]
+  exact h0
+
+theorem chain_row_determined {V : Type*} [AddCommGroup V] [Module ℂ V] {W : Type*} [AddCommGroup
+    W] [Module ℂ W] (U : Module.End ℂ W) (g : V →ₗ[ℂ] W) {n : ℕ} (A : (Fin (n+1) → V) →ₗ[ℂ] W) (ha
+    : ∀ x, U (A x) = A (shift n x)) (head : ∀ v, A (slot (Fin.last n) v) = g v) :
+    A = chainRow U g n := by
+  apply LinearMap.pi_ext
+  intro i v
+  change A (slot i v) = chainRow U g n (Pi.single i v)
+  rw [chainRow, LinearMap.lsum_piSingle, LinearMap.comp_apply]
+  refine Fin.reverseInduction
+    (motive := fun j : Fin (n + 1) ↦
+      A (slot j v) = (U ^ j.rev.val) (g v)) ?_ ?_ i
+  · simp [head]
+  · intro j ih
+    rw [← StringSpace.lower j v, ← ha, ih, Fin.rev_castSucc, Fin.rev_succ,
+      Fin.val_succ, Fin.val_castSucc, pow_succ', Module.End.mul_apply]
+
 end BMSZ.Counting.Analytic
