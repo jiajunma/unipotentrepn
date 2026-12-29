@@ -561,6 +561,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | AC43 | a8438ec01d | 6 | 49 | [K4](ac/strictness.md#k4-three-terms-suffice-for-the-full-algebraic-lift), relative chains, the compact bracket and the native cokernel. Fresh job 4894140, request 5c14abc8c1304f5f8d55010e1f558b9b. |
 | AC42 | 963f046f4a | 4 | 22 | [K4](ac/strictness.md#k4-three-terms-suffice-for-the-full-algebraic-lift), comparison of the two symbol conventions at every integer offset and the weighted tensor layers. Fresh job 4893925, request cdf6be15fda843d9bb7c93a301b293a2. |
 | AC41 | 091280ca73 | 3 | 12 | [K1](ac/strictness.md#k1-why-excess-one-is-allowed), the image of the source differential and its restriction to the polarization. Fresh job 4893815, request 8c15eba9757649d6bccef9f6668a75b2. |
+| AC40T | 683eab2072 | 10 | 30 | Transitive import change in the native comparison. Fresh job 4894507, request 4404070afe024513a2cfd1144365fdbf. |
 | AC40R | 85081cf0ad | 10 | 30 | Repeat after removal of the registered oscillator field (#365). Fresh job 4894291, request 1c26172c8729429685c763c583700f2e. |
 | AC40 | f0ad92dd78 | 10 | 30 | [AC12](AC.md#ac12-transport-the-thickened-support) and [AC18](AC.md#ac18-the-two-possible-losses), native support, cycle inequality and all four kernel terms. Fresh job 4894038, request b9615a48190e4abe9bd6dad369cb7c43. |
 | AC39 | 167f5dd73d | 3 | 10 | [AC02–AC04](AC.md#ac02-leading-terms-and-the-full-quotient), source velocity with the inverse sign, equality of tensor relations and transport to the joint quotient. Fresh job 4893594, request 599a6bf134f749c9b33695bb4c4e7f3a. |
@@ -1244,6 +1245,8 @@ The complete AC37 archive at 5afdd924cd passed job 4893572 with Lake, Audit, Rea
 AC40R covers all ten owners affected by the change to LocalAssumptions. The dependency review and ledger filter (job 4894287) retained all 30 targets. The signatures and axiom lists agree with AC40. Receipt 4894457 verified the new records.
 
 AC45 proves the derivation criterion by square-zero lifting and localizes it at the determinant, including a polynomial base in zero variables (#421). The result concerns any finitely presented algebra with the stated derivations. The graph complex and the specialization to the source moment still need #422 and #423.
+
+AC40T follows the extraction of the pullback action from `Theory.InductionCartanPull` into `Theory.ActionPullback`. The import check and declaration filter (4894495) select the ten AC40 owners. The three relative owners in AC43R are unchanged. The thirty reviewed types agree with AC40R. All ten replay reports are fresh.
 
 AC3 follows changes to the two scoped instances and the set difference lemma in the port. The impact review found 25 modules including the root. The two instance requests returned definition bodies. Every one of the 35 previously checked targets in the affected modules retained its type hash and axiom list. Fresh replay and receipt generation (jobs 4883979 and 4884043) both exited successfully. Independent Lake job 4884035 built both cover modules on the same revision with no diagnostics in the port.
 
