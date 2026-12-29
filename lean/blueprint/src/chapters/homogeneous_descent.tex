@@ -394,3 +394,37 @@ of the calculations below uses a regular section of an orbit map.
   Specializing a lift where it survives supplies a point in
   the actual image.
 \end{proof}
+
+\begin{proposition}[A common denominator for invariant fractions]
+  \label{prop:hom_ratios}
+  \lean{BMSZ.Homogeneous.GoodDenominator, BMSZ.Homogeneous.ConstantRatio, BMSZ.Homogeneous.denominator_transfer}
+  \lean{BMSZ.Homogeneous.ratio_transfer, BMSZ.Homogeneous.ratio_equal, BMSZ.Homogeneous.generic_ratio}
+  \lean{BMSZ.Homogeneous.clear_ratios, BMSZ.Homogeneous.spread_ratios, BMSZ.Homogeneous.descend_ratios}
+  \lean{BMSZ.Homogeneous.open_ratios}
+  \leanok
+  \uses{lem:hom_tensor,lem:hom_fixed,prop:hom_poly_solutions,prop:hom_uniform}
+  Take $A\hookrightarrow B$, $k$ and $p$ as in
+  Theorem~\ref{thm:hom_open_frame}. Suppose $a\in A\setminus p$
+  and $d\in B$ is nonzero on every $k$-point over $D(a)$.
+  Suppose finitely many $f_i\in B$ have $f_i/d$ constant on each
+  fibre there. Then there are $b\in A\setminus p$ and $u_i\in A$
+  with $bf_i=u_i d$ at every $k$-point of $B$. The inverse
+  image of $D(b)$ is nonempty and lies over $D(a)$, so the
+  fractions there are given by the $u_i/b$ on the base.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Multiply each cross-product identity by $a$ and transfer it
+  on the tensor product, as in Lemma~\ref{lem:hom_tensor}.
+  Specialization also shows that $d$ is nonzero at every
+  geometric lift of the generic point. Each quotient is
+  therefore unchanged on replacing a lift by a conjugate.
+  The fixed field theorem puts all the values in the residue
+  field at $p$. Clear their denominators simultaneously and
+  spread the resulting identities on a common principal open
+  by Proposition~\ref{prop:hom_uniform}. Multiply numerator
+  and denominator by the defining function of this open and
+  by $a$. The cleared identities now hold on the complement
+  as well. Specialize a generic lift where the new denominator
+  is nonzero to conclude.
+\end{proof}
