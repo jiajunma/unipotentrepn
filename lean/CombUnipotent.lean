@@ -2487,6 +2487,12 @@ import CombUnipotent.Theory.JAMSPositiveCoordinates
 import CombUnipotent.Theory.JAMSRootEnumeration
 import CombUnipotent.Theory.JAMSRootHalfSum
 import CombUnipotent.Theory.JAMSSignatureCriterion
+import CombUnipotent.Theory.JAMSOrbitAnnihilation
+import CombUnipotent.Theory.JAMSOrbitCharacter
+import CombUnipotent.Theory.JAMSOrbitGreatest
+import CombUnipotent.Theory.JAMSOrbitIdeal
+import CombUnipotent.Theory.JAMSOrbitOrder
+import CombUnipotent.Theory.JAMSOrbitTests
 import CombUnipotent.Theory.JAMSSlotWeights
 import CombUnipotent.Theory.JAMSOppositeWeight
 import CombUnipotent.Theory.JAMSPositiveSystem
