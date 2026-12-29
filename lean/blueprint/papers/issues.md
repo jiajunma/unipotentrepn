@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 12 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 154 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 158 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -205,6 +205,8 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 | LOW | P1 | [#143](https://github.com/jiajunma/unipotentrepn/issues/143) | Span a highest weight cyclic module by words in the negative root directions | — |
 | AHT | P1 | [#144](https://github.com/jiajunma/unipotentrepn/issues/144) | Bound iterated commutators with negative roots linearly in the PBW degree | — |
 | VPB | P1 | [#157](https://github.com/jiajunma/unipotentrepn/issues/157) | Construct a weight basis of negative monomials in each ordinary Verma module | — |
+| HIL | P1 | [#175](https://github.com/jiajunma/unipotentrepn/issues/175) | Compute the first numerator term from the top components of a cyclic support | [#157](https://github.com/jiajunma/unipotentrepn/issues/157) |
+| HOT | P1 | [#176](https://github.com/jiajunma/unipotentrepn/issues/176) | Establish the polynomial Springer realization for the orbital multidegrees | [#141](https://github.com/jiajunma/unipotentrepn/issues/141) |
 
 ## Real Howe duality
 

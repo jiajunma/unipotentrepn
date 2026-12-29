@@ -50,6 +50,26 @@ theorem denominator_test (hc : Continuous ψ) (m : ℕ) (f : C(R.native.K,ℂ))
   rw [denominator_eq B y B' b hc n]
   exact integral_congr_ae (ae_of_all _ fun x ↦ by dsimp only; rw [ht,test]; ring)
 
+section
+variable {t : ℝ} (hψ : PowerControl ψ t)
+
+include hψ e in
+theorem estimates_of_control (hb : B'.compact b 1 = 1) :
+    ∃ (z : Y.X) (c H : ℝ), FiniteOrbit R.native.K.subtype Y.τ z ∧ 0 < c ∧ 0 ≤ H ∧
+      ∀ n, c ≤ ‖denominator B z B' b n‖ ∧ (∫ x, ‖scaled B z n x‖ ∂R.dk) ≤ H ∧
+        (∫ x, ‖scaled B z n x‖ * displacement e x ∂R.dk) ≤ (1/2:ℝ)^n * H := by
+  obtain ⟨f,hf,ht,hi⟩ := compact_point (u := u) hψ.continuous
+  obtain ⟨N,hN⟩ := even_degree t
+  obtain ⟨D,E,j,c,_,hc,h⟩ := normalized_lower_of_control B' b f e hψ hN hb hi ht
+  obtain ⟨z,hz,he⟩ := seed e B f hf ht N D E j
+  have ha := attenuated_seed B z e (2*N) f D E j he
+  obtain ⟨H,hH,h'⟩ := absolute_bounds_of_control B z e hψ hN ha
+  refine ⟨z,c,H,hz,hc,hH,fun n ↦ ⟨?_,h' n⟩⟩
+  rw [denominator_test B z B' b e hψ.continuous _ f D E j he]
+  exact h n
+
+end
+
 variable {v : MarkedCycle} (hs : Setup s xs q)
   (hv : v ∈ fibreSpan s.dual (DualPart.momentDescent xs (q.1+q.2)) q)
   (hψ : u.frame.native.Natural ψ)
@@ -58,16 +78,8 @@ include hs hv hψ e in
 theorem estimates (hb : B'.compact b 1 = 1) :
     ∃ (z : Y.X) (c H : ℝ), FiniteOrbit R.native.K.subtype Y.τ z ∧ 0 < c ∧ 0 ≤ H ∧
       ∀ n, c ≤ ‖denominator B z B' b n‖ ∧ (∫ x, ‖scaled B z n x‖ ∂R.dk) ≤ H ∧
-        (∫ x, ‖scaled B z n x‖ * displacement e x ∂R.dk) ≤ (1/2:ℝ)^n * H := by
-  obtain ⟨f,hf,ht,hi⟩ := compact_point (u := u) hψ.continuous
-  obtain ⟨N,hN⟩ := even_degree (dualPower s xs)
-  obtain ⟨D,E,j,c,_,hc,h⟩ := normalized_lower B' b f e hs hv hψ hN hb hi ht
-  obtain ⟨z,hz,he⟩ := seed e B f hf ht N D E j
-  have ha := attenuated_seed B z e (2*N) f D E j he
-  obtain ⟨H,hH,h'⟩ := absolute_bounds B z e hs hv hψ hN ha
-  refine ⟨z,c,H,hz,hc,hH,fun n ↦ ⟨?_,h' n⟩⟩
-  rw [denominator_test B z B' b e hψ.continuous _ f D E j he]
-  exact h n
+        (∫ x, ‖scaled B z n x‖ * displacement e x ∂R.dk) ≤ (1/2:ℝ)^n * H :=
+  estimates_of_control B B' b e (power_control hs hv hψ) hb
 
 end DilationCoordinates
 end BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange
