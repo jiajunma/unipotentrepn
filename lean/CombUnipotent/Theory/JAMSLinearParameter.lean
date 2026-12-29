@@ -39,4 +39,13 @@ theorem linear_killed_central {n : ℕ} {l : List ℤ} (hl : l.length = n) {V : 
   rw [map_sub, AlgHom.commutes, LinearMap.sub_apply] at hzero
   simpa using sub_eq_zero.mp hzero
 
+theorem linear_over_difference {n : ℕ} {l : List ℤ} (hl : l.length = n) {I : TwoSidedIdeal
+    (Family.linear.U n)} (hI : Over l I) (z : Subalgebra.center ℂ (Family.linear.U n)) :
+    z.val - algebraMap ℂ (Family.linear.U n) (linearChar n l z) ∈ I := by
+  let w := z - algebraMap ℂ (Subalgebra.center ℂ (Family.linear.U n)) (linearChar n l z)
+  have hw : linearChar n l w = 0 := by
+    change linearChar n l (z - algebraMap ℂ (Subalgebra.center ℂ (Family.linear.U n)) (linearChar n l z)) = 0
+    rw [map_sub, (linearChar n l).commutes] <;> simp
+  exact hI.2.1 ((linear_kernel_character hl w).mpr hw)
+
 end BMSZ.Theory.Paper.JAMS.Family
