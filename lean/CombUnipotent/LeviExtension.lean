@@ -72,3 +72,17 @@ import CombUnipotent.LeviExtension.WeightedTarget
 import CombUnipotent.LeviExtension.WeightedComparison
 import CombUnipotent.LeviExtension.WeightedMeasurement
 import CombUnipotent.LeviExtension.WeightedOutput
+import CombUnipotent.LeviExtension.SectionClasses
+import CombUnipotent.LeviExtension.DenseSectionSum
+import CombUnipotent.LeviExtension.SmallerQuotient
+import CombUnipotent.LeviExtension.SectionBoundary
+import CombUnipotent.LeviExtension.CompareClosure
+import CombUnipotent.LeviExtension.BoundaryEquality
+import CombUnipotent.LeviExtension.ResidualSectionSum
+import CombUnipotent.LeviExtension.SectionSum
+import CombUnipotent.LeviExtension.OutputSections
+import CombUnipotent.LeviExtension.SectionLower
+import CombUnipotent.LeviExtension.SectionMarked
+import CombUnipotent.LeviExtension.NecessarySum
+import CombUnipotent.LeviExtension.SectionCriterion
+import CombUnipotent.LeviExtension.SectionOrdinary
