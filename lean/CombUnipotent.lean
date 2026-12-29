@@ -3125,6 +3125,7 @@ import CombUnipotent.Annihilator.GeneralSeries
 import CombUnipotent.Annihilator.TensorMultiplicity
 import CombUnipotent.Annihilator.VermaCoherence
 import CombUnipotent.Annihilator.VermaCentral
+import CombUnipotent.Annihilator.SeriesCharacters
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
