@@ -35,4 +35,28 @@ theorem linear_full_group {n : ℕ} (g : (Mat n)ˣ) :
     simp [Family.gram]
   simp [h]
 
+theorem exp_inverse_deriv {n : ℕ} (A : Mat n) :
+    HasDerivAt (fun t : ℂ ↦ (unitExp (t • A)).inv) (-A) 0 := by
+  have h : (fun t : ℂ ↦ (unitExp (t • A)).inv) =
+      (fun t : ℂ ↦ (unitExp (t • (-A))).val) := by
+    funext t
+    rw [exp_negative_inverse, smul_neg]
+  rw [h]
+  exact unit_exp_deriv_line (-A)
+
+theorem conjugate_deriv {n : ℕ} (A B : Mat n) {p q : ℂ → Mat n} (hp : HasDerivAt p A 0) (hq :
+    HasDerivAt q (-A) 0) (hp0 : p 0 = 1) (hq0 : q 0 = 1) :
+    HasDerivAt (fun t ↦ p t * B * q t) (A * B - B * A) 0 := by
+  simpa only [hp0, hq0, mul_one, one_mul, mul_neg, sub_eq_add_neg] using!
+    (hp.mul_const B).fun_mul hq
+
+theorem linear_full_matrix {n : ℕ} (x : Mat n) :
+    x ∈ skewAdjointMatricesLieSubalgebra (Family.linear.gram n) := by
+  have hg : Family.linear.gram n = 0 := by
+    ext i j
+    simp [Family.gram]
+  rw [mem_skewAdjointMatricesLieSubalgebra, mem_skewAdjointMatricesSubmodule]
+  change xᵀ * Family.linear.gram n = Family.linear.gram n * (-x)
+  rw [hg, mul_zero, zero_mul]
+
 end BMSZ.Theory.Paper.JAMS.Family
