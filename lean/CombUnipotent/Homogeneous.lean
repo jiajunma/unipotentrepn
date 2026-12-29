@@ -151,3 +151,11 @@ import CombUnipotent.Homogeneous.BundleMarking
 import CombUnipotent.Homogeneous.MarkingRanks
 import CombUnipotent.Homogeneous.MarkingSpan
 import CombUnipotent.Homogeneous.MarkingIntegral
+import CombUnipotent.Homogeneous.SquareEntry
+import CombUnipotent.Homogeneous.PartnerAction
+import CombUnipotent.Homogeneous.PartnerSquare
+import CombUnipotent.Homogeneous.QuotientLine
+import CombUnipotent.Homogeneous.QuotientRank
+import CombUnipotent.Homogeneous.QuotientSurvival
+import CombUnipotent.Homogeneous.SummandLine
+import CombUnipotent.Homogeneous.OrbitAdmissibility
