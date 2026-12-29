@@ -373,6 +373,101 @@ string. In the transposed diagram $\mu$ it is a column.
   the order of the pairs in (6.5).
 \end{proof}
 
+\subsection{Replacing the bad block}
+
+\begin{lemma}[Standard models in (6.19)]
+  \label{lem:standard_models}
+  \lean{BMSZ.Counting.Standard.Volume.normalized, BMSZ.Counting.Standard.Volume.slot, BMSZ.Counting.Standard.Volume.slot_bijective, BMSZ.Counting.Standard.Volume.interleave, BMSZ.Counting.Standard.Volume.paired_list, BMSZ.Counting.Standard.Volume.exists_of_basis, BMSZ.Counting.Standard.FormSpace.orient}
+  \lean{BMSZ.Counting.Standard.forget, BMSZ.Counting.Standard.forget_indices, BMSZ.Counting.Standard.model, BMSZ.Counting.Standard.model_indices, BMSZ.Counting.Standard.real_ok}
+  \lean{BMSZ.Counting.Standard.unitaryModel, BMSZ.Counting.Standard.unitary_indices, BMSZ.Counting.Standard.unitary_dimension, BMSZ.Counting.Standard.realModel, BMSZ.Counting.Standard.quaternionicModel, BMSZ.Counting.Standard.quaternionic_dimension}
+  \leanok
+  \uses{lem:standard_polar, lem:standard_orientation, prop:preferred_orientation}
+  Every admissible signature has a representative with the
+  prescribed form, real or quaternionic structure and, where
+  required, normalized top wedge. The real and quaternionic
+  linear models of rank $m$ have complex dimensions $m$ and $2m$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Forget the Cartan operator in the row model of length one.
+  Reconstructing it leaves the indices unchanged by transport
+  along the identity. In positive dimension, rescale one vector
+  by a square root of the inverse of the reversed Gram determinant.
+  In dimension zero use the empty basis. For $D^*$ instead
+  interleave the lists $iu_j$ and $Ju_j$ so that the orientation
+  also has the prescribed quaternionic form.
+\end{proof}
+
+\begin{proposition}[Counting 6.9 and (6.23) on standard spaces]
+  \label{prop:standard_replacement}
+  \lean{BMSZ.Counting.Standard.badKind, BMSZ.Counting.Standard.badIndices, BMSZ.Counting.Standard.bad_ok, BMSZ.Counting.Standard.balanced_ok, BMSZ.Counting.Standard.replacement, BMSZ.Counting.Standard.replacement_dim, BMSZ.Counting.Standard.replacement_split, BMSZ.Counting.Standard.original_dim, BMSZ.Counting.Standard.modified_dim}
+  \lean{BMSZ.Counting.Standard.classical_6_23, BMSZ.Counting.Standard.classical_blocks}
+  \lean{BMSZ.Counting.Standard.LinearData.even, BMSZ.Counting.Standard.linear_6_23, BMSZ.Counting.Standard.real_blocks, BMSZ.Counting.Standard.quaternionic_blocks}
+  \lean{BMSZ.Counting.Standard.unitary_6_23, BMSZ.Counting.Standard.unitary_necessary, BMSZ.Counting.Standard.odd_cover_impossible, BMSZ.Counting.Standard.unitary_blocks}
+  \leanok
+  \uses{lem:standard_models, prop:standard_split, prop:standard_unique, lem:standard_product, lem:a_rank, prop:a_relevance, prop:residual_form}
+  In each of the ten cases take an admissible dual orbit of the
+  required dimension and impose (6.17)--(6.18). There are standard
+  models of the ranks in (6.19) and a split space $\widetilde V_b$
+  of the ambient type with
+  \[
+    \dim \widetilde V_b + \mathbf{1}_{\star=B}=\dim V_b,\qquad
+    \widetilde V_b\times V_g \simeq V.
+  \]
+  The isomorphism respects all the prescribed structures.
+  In the two unitary cases the existence of such a product
+  with the specified bad dimension also implies (6.17)--(6.18).
+\end{proposition}
+\begin{proof}
+  \leanok
+  In the linear cases add dimensions. The real case uses the
+  parity of the ambient rank to select the rows. In the quaternionic
+  case the determinant of minus the identity is positive, so the
+  ambient dimension is even and both block ranks are even.
+  In the unitary cases use $k=n_b/2$. Evenness and the bounds
+  allow subtraction of $(k,k)$ from the signature. Conversely a
+  split Hermitian factor has equal indices, so its dimension is even
+  and both ambient indices are at least its half-dimension. In
+  particular an odd-rank unitary cover cannot occur here.
+  In the bilinear cases put $k=n_b$. The initial bad block has
+  indices $(k,k+\mathbf{1}_{\star=B})$ and is of type $D,D^*$
+  for $C,C^*$ respectively. Use $(k,k)$ in the ambient type
+  for the new block. The row conditions give even $k$ in the
+  quaternionic cases. Inertia adds back to the original signature,
+  and the new first factor has even dimension, so the product
+  orientation applies. Classification gives the isomorphism.
+\end{proof}
+
+\begin{lemma}[Block action and the extra direction in type B]
+  \label{lem:standard_action}
+  \lean{BMSZ.Counting.Standard.blockMap, BMSZ.Counting.Standard.block_apply, BMSZ.Counting.Standard.block_injective, BMSZ.Counting.Standard.block_det}
+  \lean{BMSZ.Counting.Standard.LinearData.group, BMSZ.Counting.Standard.UnitaryData.group, BMSZ.Counting.Standard.Volume.self_iff, BMSZ.Counting.Standard.ClassicalData.group, BMSZ.Counting.Standard.ClassicalData.mem_group}
+  \lean{BMSZ.Counting.Standard.blockHom, BMSZ.Counting.Standard.blockHom_injective, BMSZ.Counting.Standard.blockHom_apply, BMSZ.Counting.Standard.block_commute, BMSZ.Counting.Standard.LinearData.blocks, BMSZ.Counting.Standard.UnitaryData.blocks, BMSZ.Counting.Standard.ClassicalData.blocks}
+  \lean{BMSZ.Counting.Standard.Line, BMSZ.Counting.Standard.negativeLine, BMSZ.Counting.Standard.negative_indices, BMSZ.Counting.Standard.line_dimension, BMSZ.Counting.Standard.typeB_line}
+  \leanok
+  \uses{prop:standard_replacement, lem:standard_product}
+  The two ordinary groups of the modified product embed in
+  the ordinary group of $V$. The determinant of this action
+  is the product of the determinants. In type $B$ the group
+  of the modified block also embeds in the group of the old
+  block, acting trivially on a negative line.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transport the componentwise action along the isomorphism.
+  Restrictions to the two summands recover the factors.
+  The determinant formula follows by conjugation and the
+  block diagonal formula. In orthogonal type fixing the
+  normalized wedge is precisely the determinant-one condition.
+  For the final assertion add a line of signature $(0,1)$ to
+  the balanced block and act by the identity on the line.
+  The resulting product has signature $(k,k+1)$ even for $k=0$.
+\end{proof}
+
+These assertions concern the spaces and their ordinary groups.
+The lift to covering groups and the matching of relevant Cartans
+in Section~6.4 are separate questions.
+
 \section{Substitution in the diagonal count}
 
 \begin{proposition}[The full string spectrum in (8.4)--(8.9)]
