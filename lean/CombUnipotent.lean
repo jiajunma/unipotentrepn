@@ -5088,3 +5088,9 @@ import CombUnipotent.Orbit.ParabolicCornerOrbit
 import CombUnipotent.Orbit.ParabolicLift
 import CombUnipotent.Orbit.ParabolicLevi
 import CombUnipotent.Orbit.ParabolicFixed
+import CombUnipotent.Orbit.LevelTransport
+import CombUnipotent.Orbit.ParabolicTransport
+import CombUnipotent.Orbit.ParabolicRegular
+import CombUnipotent.Orbit.ParabolicLocus
+import CombUnipotent.Orbit.ParabolicStabilizer
+import CombUnipotent.Orbit.ParabolicAction
