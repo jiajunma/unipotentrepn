@@ -1,4 +1,5 @@
-import CombUnipotent.Theory.GoodIntegralSliceOpenCells
+import CombUnipotent.Theory.GoodIntegralSliceBundles
+import CombUnipotent.Theory.GoodIntegralVectorSections
 
 /-!
 # The two normalized inductions on the smaller group

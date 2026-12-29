@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.WavefrontColumnKernel
 import CombUnipotent.Theory.GoodIntegralOscillatorCWFiniteRule
 import CombUnipotent.Theory.WavefrontColumnJets
 

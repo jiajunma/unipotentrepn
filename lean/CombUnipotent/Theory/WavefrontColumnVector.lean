@@ -1,4 +1,5 @@
 import CombUnipotent.Theory.WavefrontColumnJets
+import CombUnipotent.Theory.WavefrontGermHaarTables
 
 /-! # Fréchet-valued columns of a compactly supported convolution -/
 

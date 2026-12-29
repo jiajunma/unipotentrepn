@@ -1,4 +1,5 @@
-import CombUnipotent.Theory.WavefrontGermHaarTables
+import CombUnipotent.Analysis.OpenCellCompactExtensionSmooth
+import CombUnipotent.Analysis.OpenCellCompactDirection
 
 /-! # Support of translated test functions and of invariant derivatives -/
 

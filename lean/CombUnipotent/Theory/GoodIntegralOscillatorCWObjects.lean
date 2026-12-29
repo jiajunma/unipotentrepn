@@ -1,6 +1,6 @@
 import CombUnipotent.Theory.ClosedSubquotient
 import CombUnipotent.Theory.GoodIntegralOscillatorCWAmbient
-import CombUnipotent.Theory.WavefrontGermActions
+import CombUnipotent.Theory.OperatorAction
 
 /-! # The generated ambient actions and their actual Hausdorff subquotients -/
 

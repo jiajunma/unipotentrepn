@@ -1,5 +1,5 @@
 import CombUnipotent.Theory.GoodIntegralOscillatorCWFiniteTest
-import CombUnipotent.Theory.WavefrontColumnExtend
+import CombUnipotent.Theory.WavefrontColumnProfiles
 
 /-! # All compact bifinite tests belong to the common test space -/
 

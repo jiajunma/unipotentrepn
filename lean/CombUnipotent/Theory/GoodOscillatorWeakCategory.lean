@@ -1,5 +1,5 @@
 import CombUnipotent.Theory.GoodOscillatorWeakAction
-import CombUnipotent.Theory.GoodOscillatorSections
+import CombUnipotent.Theory.GoodOscillatorCatalog
 
 /-! # The same Lie action on the ordinary smooth category from weak scalar tests -/
 
