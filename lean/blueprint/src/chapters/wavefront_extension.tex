@@ -4186,3 +4186,307 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   agree over the infinite field $\mathbf C$. The scalar
   variable has order one by its monomial expansion.
 \end{proof}
+
+\section{The branches of the reduced image}
+\label{sec:eigenflag_local_branches}
+
+\begin{lemma}
+  \label{lem:eigenflag_open_graph_inclusion}
+  \lean{BMSZ.Orbit.Eigenflag.geometric_coordinate_family}
+  \lean{BMSZ.Orbit.Eigenflag.open_graph_inclusion}
+  \leanok
+  \uses{thm:eigenflag_completed_geometric_branch,thm:eigenflag_character_fibre,thm:eigenflag_graph_components}
+  Write $D=\mathbf C[[w,s]]$ in the chosen orbit coordinates
+  and scalar. Complete the image on the separating open at
+  the centre. The result injects into the product of copies
+  of $D$ indexed by the admissible planes. The coordinates
+  map to the same variables on each factor and some power
+  of $s$ times the entire product lies in the image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Index the characters above the centre by the planes,
+  using their normalized tensors. The separating tests
+  apply to every one of these planes. The same orbit
+  retraction therefore gives the formal coordinates on all
+  the factors. These functions vanish at the centre and
+  the distinguished variable is nonzero on every factor,
+  as its linear coefficient is one. Apply the finite
+  inclusion comparison to obtain injectivity and the
+  uniform power bound.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_image_graph_inclusion}
+  \lean{BMSZ.Orbit.Eigenflag.image_origin, BMSZ.Orbit.Eigenflag.image_class, BMSZ.Orbit.Eigenflag.image_completion, BMSZ.Orbit.Eigenflag.image_origin_contraction, BMSZ.Orbit.Eigenflag.image_completion_open}
+  \lean{BMSZ.Orbit.Eigenflag.image_graph_inclusion}
+  \leanok
+  \uses{lem:eigenflag_open_graph_inclusion,thm:eigenflag_finite_image_inclusion,thm:eigenflag_localized_completion_equiv}
+  The same inclusion, power bound and coordinate formulas
+  hold for the completion $\widehat Z$ of the full reduced
+  image at its central point.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the translated coordinates the contraction of the
+  origin character is the image of the ideal of the
+  variables. The comparison of completions identifies
+  the class of each ambient polynomial before and after
+  restriction. Choose the finite chart and apply the
+  preceding lemma. The polynomial representing the scalar
+  equals the prescribed scalar coordinate by evaluation
+  on all ambient points. Compose with the comparison
+  isomorphism, using its inverse on numerators in the
+  power bound.
+\end{proof}
+
+\begin{definition}
+  \label{def:eigenflag_graph_family}
+  \lean{BMSZ.Orbit.Eigenflag.GraphFamily}
+  \leanok
+  A family of graphs over the specified coordinates consists
+  of an inclusion into the product of the series rings
+  with a uniform scalar power bound, bijective after
+  inverting the scalar. Its projections are surjective.
+  Their kernels are the distinct minimal primes with zero
+  intersection. A single finite ring map from the series
+  ring is a section of every projection and sends each
+  variable to its specified coordinate.
+\end{definition}
+
+\begin{theorem}
+  \label{thm:eigenflag_local_branches}
+  \lean{BMSZ.Orbit.Eigenflag.graph_family}
+  \lean{BMSZ.Orbit.Eigenflag.local_branches_in_coordinates, BMSZ.Orbit.Eigenflag.local_branches}
+  \lean{BMSZ.Orbit.Eigenflag.local_branch_count}
+  \leanok
+  \uses{lem:eigenflag_image_graph_inclusion,def:eigenflag_graph_family,thm:eigenflag_graph_components,thm:eigenflag_count}
+  Let $\kappa>0$, $\kappa\ge c'_2$, and let $T$ have the
+  induced columns. The completion $\widehat Z$ is a family
+  of graphs indexed by the central flags, over any specified
+  projection onto the orbit directions and the original
+  scalar. Such projections exist. The number of minimal
+  primes is two in the exceptional cases of the flag table
+  and one otherwise.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the component calculation to the preceding inclusion.
+  The orbit and scalar polynomials vanish at the centre,
+  so evaluating series in their completed classes gives
+  the common section. The uniform power bound separates
+  the components over the nonzero scalar and the
+  intersection of the kernels is zero by injectivity.
+  A linear retraction gives the required projection.
+  Finally count the range of the injective kernel map
+  by the central flag formula. This counts minimal primes.
+  The length at specialization requires a further argument.
+\end{proof}
+
+\section{Agreement at scalar zero}
+\label{sec:eigenflag_agreement}
+
+\begin{lemma}
+  \label{lem:eigenflag_point_congruence}
+  \lean{BMSZ.Orbit.Eigenflag.square_congruence, BMSZ.Orbit.Eigenflag.mapped_congruence}
+  \leanok
+  Let $u,v:B\to D$ be algebra maps over a field, carrying
+  an ideal $I$ into $J$ and congruent modulo $J^n$. Assume
+  $uf=vf$ for $f:A\to B$. Then $u$ and $v$ agree modulo
+  $J^{n+1}$ on $I^2$ and on the ideal generated by $f(H)$
+  whenever $H$ is an ideal of $A$ with $f(H)\subseteq I$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On products $ab$ in the first ideal use
+  $(u(a)-v(a))u(b)+(u(b)-v(b))v(a)$. Both terms belong to
+  $J^{n+1}$. For $cf(a)$ in the second ideal the difference
+  is $(u(c)-v(c))u(f(a))$. Extend by addition.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_pointed_agreement}
+  \lean{BMSZ.Orbit.Eigenflag.equal_of_all_orders, BMSZ.Orbit.Eigenflag.tangent_injective.agree}
+  \leanok
+  \uses{lem:eigenflag_point_congruence}
+  Suppose $I$ is the ideal at a rational point $p$ of $B$,
+  and restriction along $f$ is injective on its dual-number
+  tangent vectors. If $D$ is $J$-adically separated,
+  the maps in the lemma agree on $B$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For every $b$, subtract the constant $p(b)$. The
+  cotangent criterion puts the difference in the sum of
+  $I^2$ and the extension of $\ker(pf)$. Starting at order
+  zero, the lemma raises the order of agreement by one.
+  The maps agree on constants, so this induction applies
+  to all $b$. Separatedness gives equality.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_completed_point_agreement}
+  \lean{BMSZ.Orbit.Eigenflag.completed_point_order, BMSZ.Orbit.Eigenflag.completed_point_agreement}
+  \leanok
+  If $I$ is finitely generated and two algebra maps
+  $\widehat B_I\to D$ agree on $B$ and send $I$ into $J$,
+  they agree on the completion whenever $D$ is separated
+  for the $J$-adic filtration.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Both maps send the $n$-th power of the extended ideal
+  into $J^n$. Lift the residue of any completed element
+  modulo $I^n$ to an ordinary element. The error is in
+  the $n$-th power of the extended ideal by finite
+  generation. Subtract the two images and vary $n$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_bounded_tangent}
+  \lean{BMSZ.Orbit.Eigenflag.bounded_rank_velocity, BMSZ.Orbit.Eigenflag.bounded_orbit_velocity}
+  \lean{BMSZ.Orbit.Eigenflag.bounded_tangent_separation}
+  \leanok
+  Consider any reduced locus in the translated base on
+  which the power ranks of the matrix are bounded by
+  those of a fixed nilpotent matrix $T$. At the origin,
+  projection to the orbit directions paired with the
+  scalar separates the dual-number points.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each exponent $n$, the minors of size
+  $1+\operatorname{rank}(T^n)$ of the $n$-th power
+  vanish on this locus. Evaluating these equations on
+  a dual-number point gives the power-rank velocity
+  conditions. The classical commutator criterion puts
+  its matrix velocity in the orbit directions.
+  The chosen projection is the identity on that space,
+  and the scalar coordinate is unchanged. This recovers
+  the full velocity, hence the dual-number point.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_central_locus_tangent}
+  \lean{BMSZ.Orbit.Eigenflag.equation_coordinates, BMSZ.Orbit.Eigenflag.equation_dual_point, BMSZ.Orbit.Eigenflag.equation_tangent_injective}
+  \lean{BMSZ.Orbit.Eigenflag.central_locus, BMSZ.Orbit.Eigenflag.central_locus_bound, BMSZ.Orbit.Eigenflag.vanishing_point}
+  \lean{BMSZ.Orbit.Eigenflag.central_locus_origin, BMSZ.Orbit.Eigenflag.central_locus_tangent}
+  \leanok
+  \uses{lem:eigenflag_bounded_tangent,thm:eigenflag_central_maximum}
+  Take the reduced central locus of the image at a matrix
+  with the collapsed induced columns. Its coordinate
+  algebra at the centre satisfies the tangent injectivity
+  criterion for the projected coordinates at every
+  insertion depth.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The centre belongs to the image by attainment of the
+  induced columns. On the entire central locus the maximal
+  rank bounds are those of this matrix. An algebra map
+  from the reduced coordinate ring to the dual numbers
+  reducing to the origin gives a dual-number point by
+  evaluation on the ambient variables. Its polynomial
+  relations hold since their classes vanish. Equality
+  on the projected coordinates gives equality on these
+  points by the lemma, hence equality on all polynomial
+  classes.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_central_equations_radical}
+  \lean{BMSZ.Orbit.Eigenflag.central_equations_radical, BMSZ.Orbit.Eigenflag.central_equations_le_ker}
+  \leanok
+  \uses{thm:eigenflag_incidence_image_closed}
+  Let $I$ be the vanishing ideal of the full image and
+  $s$ the scalar polynomial. The vanishing ideal of its
+  central locus lies in $\sqrt{I+(s)}$. Every map to a
+  reduced algebra killing $I$ and $s$ kills all these
+  central equations.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By closedness, every complex point of $I$ is in the
+  image. Those annihilating $s$ therefore lie in the central
+  locus. Apply the Nullstellensatz. A power of each central
+  equation maps to zero, so its image is zero by reducedness.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_completed_central_agreement}
+  \lean{BMSZ.Orbit.Eigenflag.pointed_pullback, BMSZ.Orbit.Eigenflag.central_polynomial_agreement}
+  \lean{BMSZ.Orbit.Eigenflag.completed_image_equations, BMSZ.Orbit.Eigenflag.pointed_image_class, BMSZ.Orbit.Eigenflag.completed_central_agreement}
+  \leanok
+  \uses{lem:eigenflag_central_equations_radical,thm:eigenflag_central_locus_tangent,thm:eigenflag_pointed_agreement,lem:eigenflag_completed_point_agreement}
+  Let $T$ have the collapsed induced columns. Let $D$ be a
+  reduced complex algebra separated for an ideal $J$.
+  Two maps $\widehat Z\to D$ sending the ordinary point
+  ideal into $J$, killing $s$ and agreeing on the orbit
+  coordinates coincide.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compose with the ordinary polynomial maps. The preceding
+  lemma factors both composites through the reduced central
+  coordinate algebra. They send its point ideal into $J$,
+  since vanishing at this point means vanishing of the
+  constant term. Apply the tangent test for the reduced
+  central locus and the pointed agreement theorem.
+  Agreement on polynomial classes implies agreement on the
+  entire completion by the density lemma.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_scalar_zero}
+  \lean{BMSZ.Orbit.Eigenflag.scalar_part, BMSZ.Orbit.Eigenflag.scalar_zero, BMSZ.Orbit.Eigenflag.coeff_scalar_zero, BMSZ.Orbit.Eigenflag.scalar_zero_iff, BMSZ.Orbit.Eigenflag.ker_scalar_zero, BMSZ.Orbit.Eigenflag.scalar_prime, BMSZ.Orbit.Eigenflag.scalar_zero_sub}
+  \leanok
+  In $D=K[[X_i:i\in\Sigma]]$, setting $X_j$ to zero and
+  retaining the other variables defines a $K$-algebra
+  endomorphism. Its kernel is the prime ideal $(X_j)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Keep precisely the coefficients whose exponent at $j$ is
+  zero. In the coefficient of a product, two exponents add to
+  zero at $j$ exactly when both vanish there. This proves
+  multiplicativity. The coefficients removed are precisely
+  those of a multiple of $X_j$. The target is a domain.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_completion_pointed}
+  \lean{BMSZ.Orbit.Eigenflag.completion_pointed}
+  \leanok
+  For a finitely generated ideal $I$ in a $K$-algebra $A$,
+  every $K$-algebra map from its $I$-adic completion into a
+  $K$-algebra with a rational point carries $I$ into the
+  point ideal.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compose with the rational point. The resulting map is
+  surjective since it fixes the scalars. Its maximal kernel
+  contains the Jacobson radical, which contains the extended
+  ideal by adic completeness.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_branches_specialize}
+  \lean{BMSZ.Orbit.Eigenflag.branches_specialize, BMSZ.Orbit.Eigenflag.branches_agree_mod_scalar}
+  \leanok
+  \uses{lem:eigenflag_scalar_zero,lem:eigenflag_completion_pointed,thm:eigenflag_completed_central_agreement,thm:eigenflag_local_branches}
+  At a matrix with the collapsed induced columns, all graphs
+  in common orbit and scalar coordinates have identical
+  restrictions at $s=0$. For every $z\in\widehat Z$ and any
+  two components $P,Q$ we have $v_P(z)-v_Q(z)\in(s)$ in
+  $\mathbf C[[w,s]]$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Follow each component by setting the scalar variable to
+  zero in the series ring. This ring is reduced and separated
+  at the origin. Both composites preserve the point by the
+  preceding lemma, annihilate the scalar and agree on the
+  orbit coordinates. Apply the comparison on the completed
+  image, then the description of the kernel of restriction.
+\end{proof}
