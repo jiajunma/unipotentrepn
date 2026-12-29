@@ -1210,6 +1210,10 @@ import CombUnipotent.Symmetric.MarkedEigenlineComparison
 import CombUnipotent.Symmetric.MarkedClassConjugacyTests
 import CombUnipotent.Symmetric.MarkedClassConjugacyPullback
 import CombUnipotent.Symmetric.MarkedClassConjugacyTriple
+import CombUnipotent.Symmetric.MarkedIntegrateForm
+import CombUnipotent.Symmetric.MarkedIntegrateBases
+import CombUnipotent.Symmetric.MarkedIntegrateGenerators
+import CombUnipotent.Symmetric.MarkedIntegrateWeights
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
