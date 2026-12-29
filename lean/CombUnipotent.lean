@@ -5015,6 +5015,9 @@ import CombUnipotent.Analysis.NativeOrbit
 import CombUnipotent.Analysis.NativePhase
 import CombUnipotent.Analysis.NativeSmooth
 import CombUnipotent.Analysis.NativeRadicals
+import CombUnipotent.Analysis.NativePresentation
+import CombUnipotent.Analysis.NativeClosure
+import CombUnipotent.Analysis.NativeLift
 import CombUnipotent.CountingProof.CMImageTotal
 import CombUnipotent.CountingProof.QuaternionicPaperImage
 import CombUnipotent.CountingProof.WeylInduction
