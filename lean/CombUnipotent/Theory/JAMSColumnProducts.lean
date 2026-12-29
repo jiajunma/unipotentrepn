@@ -62,4 +62,22 @@ theorem quaternion_blocks_mul {n : ℕ} (a b c d : Mat n) :
         ((a * c - b * d.map conj).map conj))
   rw [← map_mul E, h]
 
+theorem first_quaternion_matrix_mul {n : ℕ} (x y : Matrix (Fin n) (Fin n) (Quaternion ℝ)) :
+    (x * y).map Scalar.first = x.map Scalar.first * y.map Scalar.first - x.map Scalar.second *
+      (y.map Scalar.second).map conj := by
+  apply Matrix.ext
+  intro i j
+  simp only [Matrix.map_apply, Matrix.sub_apply, Matrix.mul_apply]
+  let f : Quaternion ℝ →+ ℂ :=
+    { toFun := Scalar.first
+      map_zero' := by apply Complex.ext <;> simp [Scalar.first]
+      map_add' := by
+        intro a b
+        apply Complex.ext <;> simp [Scalar.first] }
+  change f (∑ k, x i k * y k j) = _
+  rw [map_sum]
+  change (∑ k, Scalar.first (x i k * y k j)) = _
+  simp_rw [Scalar.first_mul]
+  rw [Finset.sum_sub_distrib]
+
 end BMSZ.Theory.Paper.JAMS.Family
