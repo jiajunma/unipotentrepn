@@ -809,6 +809,13 @@ import CombUnipotent.Symmetric.MarkedCoordinateEquiv
 import CombUnipotent.Symmetric.MarkedVelocity
 import CombUnipotent.Symmetric.MarkedOrdinary
 import CombUnipotent.Symmetric.MarkedSignAt
+import CombUnipotent.Symmetric.MarkedDetCover
+import CombUnipotent.Symmetric.MarkedRays
+import CombUnipotent.Symmetric.MarkedDescent
+import CombUnipotent.Symmetric.MarkedGenuine
+import CombUnipotent.Symmetric.MarkedUnitaryFamilies
+import CombUnipotent.Symmetric.MarkedGenuineBlocks
+import CombUnipotent.Symmetric.MarkedSignatureFamilies
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
