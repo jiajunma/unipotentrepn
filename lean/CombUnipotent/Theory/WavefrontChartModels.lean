@@ -24,7 +24,7 @@ open GoodDifferential GoodParabolic
 open GoodCoinvariant GoodParameter GoodOscillator
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (B : Catalog D M)
-  (r : M.Registered D) (u : LieModels B)
+  (r : M.Registered) (u : LieModels B)
 
 theorem Realizations.catalog (groups : Groups B)
     (stages : ∀ {xs : DualPart} (p : Paint xs), B.stages.obj p ∈ D.globalizations)

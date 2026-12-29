@@ -26,7 +26,7 @@ def RealForm.chart (F : RealForm D M s z) : F.base.G ≃* M.G s z :=
 
 namespace Catalog
 variable [LocalAssumptions D]
-  (b : Catalog D M) (r : M.Registered D) (k : Parameter)
+  (b : Catalog D M) (r : M.Registered) (k : Parameter)
   (c : ILS.MarkedCycle)
 
 def marked : Stage := {b.stage k with cycle := c}

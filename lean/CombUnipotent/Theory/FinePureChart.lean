@@ -25,14 +25,14 @@ variable {D : LocalData} [LocalAssumptions D] {P : WallProduct} {q : Standards P
 
 /-- The ambient category is independent of the signs and of both
 induction stages. -/
-structure Category (D : LocalData) (A : CharacterSpace G) : Prop where
-  registered : A.category ∈ D.smoothCategories
+structure Category (A : CharacterSpace G) : Prop where
   closed : A.ClosedUnderSubobjects
   quotient : ∀ {U V W : Action G}, UnitaryLift.ShortExact U V W → V ∈ A.cw → W ∈ A.cw
 
-def Category.chart (r : SmallStandards D q J M G) (c : Category D r.p.target) :
-    r.bad.Chart D :=
-  r.bad.characterChart r.tgt c.closed c.registered c.quotient
+def Category.chart (r : SmallStandards D q J M G) (c : Category r.p.target)
+    (len : r.p.target.category.FiniteLength) :
+    r.bad.Chart :=
+  r.bad.characterChart r.tgt c.closed len c.quotient
 
 /-- The actual inducing action on the full series side, in the Levi
 coordinates used for normalized transfer on the wall. -/
@@ -41,24 +41,26 @@ def source (U : GLPrincipal.Stages h a Y Z) (μ : letI := U.group; M ≃* U.H) :
   pull μ.toMonoidHom (GLUnitary.twist U.u U.τ U.X)
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] in
-theorem inChart (c : Category D r.p.target) (hy : Y ∈ r.p.target.cw)
+theorem inChart (c : Category r.p.target)
+    (len : r.p.target.category.FiniteLength) (hy : Y ∈ r.p.target.cw)
     {X : Action M} (ind : (X,Y) ∈ r.p.models)
     {w : J →₀ ℂ} (hx : r.p.source.trace X = r.linear.expand w) :
-    Y ∈ (c.chart r).objects := by
-  apply r.bad.object_of_expansion r.tgt c.closed c.registered c.quotient hy
+    Y ∈ (c.chart r len).objects := by
+  apply r.bad.object_of_expansion r.tgt c.closed len c.quotient hy
     (v := P.b.irr.repr (r.transfer w))
   rw [← r.first_eq,← hx,Parabolic.transfer_trace r.registered ind]
 
 /-- A single Levi expansion gives chart membership for the *full*
 series and hence both compact models. No expansion is requested
 for the kernel or the quotient. -/
-def ofLevi (t : Setup r.p.target xs s) (c : Category D r.p.target)
+def ofLevi (t : Setup r.p.target xs s) (c : Category r.p.target)
+    (len : r.p.target.category.FiniteLength)
     (U : GLPrincipal.Stages h a Y Z)
     (geometry : FineMaximal.Geometry t.model t.frame t.order t.twist.phase U)
     (μ : letI := U.group; M ≃* U.H)
     (hy : Y ∈ r.p.target.cw) (ind : (source U μ,Y) ∈ r.p.models)
     {w : J →₀ ℂ} (hx : r.p.source.trace (source U μ) = r.linear.expand w) :
-    Split t (c.chart r) h a Z :=
-  ⟨Y,inChart c hy ind hx,U,geometry⟩
+    Split t (c.chart r len) h a Z :=
+  ⟨Y,inChart c len hy ind hx,U,geometry⟩
 
 end BMSZ.Theory.FinePure

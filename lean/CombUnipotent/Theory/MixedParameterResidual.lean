@@ -35,7 +35,7 @@ theorem full_transfer {D : LocalData} {U V : Type} {xs : DualPart} {s : Kind} {z
 
 namespace Sections
 variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
-  {r : M.Registered D} {f : Key → Bool} {k : Key} {L : A.Linear}
+  {r : M.Registered} {f : Key → Bool} {k : Key} {L : A.Linear}
   (q : Sections b r f k L)
   (a : SmoothCategory (M.representatives r.stable) (b.charts r))
   (g : ConstructionModel (b.scopeData r) (b.charts r))

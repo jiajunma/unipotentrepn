@@ -16,7 +16,7 @@ open FamilyBounds
 
 namespace Catalog
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  (b : Catalog D M) (r : M.Registered D) (k : Parameter)
+  (b : Catalog D M) (r : M.Registered) (k : Parameter)
 
 /-- Duflo alone suffices to carry out the comparison of membership
 tests. The counting problem has not yet been introduced. -/

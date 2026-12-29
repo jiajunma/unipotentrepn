@@ -28,20 +28,15 @@ open GoodIntegral
 namespace GoodSiegel.Data
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (m : Data b r)
+  {b : Catalog D M} {r : M.Registered} (m : Data b r)
 
 /-- The new tests concern only characters or small primitive ideals.
 The groups and their coordinates are preserved. -/
 abbrev enlarged (b : Catalog D M) :=
   GoodCharacter.catalog (GoodPrimitive.catalog b)
 
-omit [LocalAssumptions D] in
-theorem registration (r : M.Registered D) :
-    M.Registered (GoodCharacter.expanded (GoodPrimitive.expanded D)) :=
-  GoodCharacter.registered (GoodPrimitive.registered r)
-
 include m in
-theorem realized : (enlarged b).Realized (registration r) := by
+theorem realized : (enlarged b).Realized r := by
   let q := (m.parabolic.groups.rows m.parabolic.families).rows.rows.rows
   exact ⟨q.smooth,q.pairs,q.spaces,q.rows⟩
 

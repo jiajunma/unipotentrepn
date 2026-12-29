@@ -19,7 +19,7 @@ open scoped ContDiff
 open _root_.ACResult _root_.ILS Orbit.MYD
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
-  (r : M.Registered D)
+  (r : M.Registered)
 
 /-- Global inputs on the real forms. None depends on a source
 representation of a particular row. -/
@@ -32,7 +32,7 @@ structure Groups : Prop where
 namespace Groups
 variable {b r} (g : Groups b)
 
-def Families (r : M.Registered D) (g : Groups b) : Prop :=
+def Families (r : M.Registered) (g : Groups b) : Prop :=
   ∀ {xs : DualPart} {x : ℕ} (t : Paint (x :: xs)) (hd : 2 ≤ (b.stages.obj t).sig.dim),
     Nonempty (Family D (M.tensors r.stable) (b.coordinates r g.pairs)
       ((Catalog.category r g.smooth).continuous_neg (Catalog.components r g.smooth)) t hd)

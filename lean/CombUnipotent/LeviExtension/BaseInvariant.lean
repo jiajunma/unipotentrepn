@@ -58,6 +58,26 @@ theorem extend_polynomial [TopologicalSpace s.realCompact]
     obtain ⟨y,hy,ey⟩ := hy
     exact ⟨_,(orbitAlgebra s a).mul_mem hx hy,fun k ↦ congrArg₂ (· * ·) (ex k) (ey k)⟩
 
+/-- Invariance on the real compact part of the right stabilizer is
+enough, including when that stabilizer has several components. -/
+theorem polynomial_of_compact (hs : ClassicalCover s)
+    (a : End ℂ V) (ha : ∀ x, Q.J (a x) = a (Q.J x)) {f : G → ℂ}
+    (hf : f ∈ CoverRing.ring s)
+    (hr : ∀ g h, h ∈ s.realCompact → fixes s a h → f (g*h) = f g) :
+    f ∈ orbitAlgebra s a := by
+  have hm : MatrixMap s f := by
+    apply matrix_of_invariant hs hf
+    intro g c e
+    have hc : s.rep c ∈ Q.compactGroup := by rw [e]; exact Q.compactGroup.one_mem
+    exact hr g c hc (by intro v; rw [e]; rfl)
+  obtain ⟨_,_,_,_,_,hc⟩ := hs.topology
+  let u : C(s.realCompact,ℂ) := ⟨_,on_compact hc hm⟩
+  have hp := compact_recovery hc a ha u (matrix_finite hm u (fun _ ↦ rfl))
+    (fun k l h ↦ hr k.val l.val l.prop h)
+  obtain ⟨p,he,hp⟩ := extend_polynomial hc a hp
+  rw [matrix_dense hs hm (orbit_regular s a he) (fun k ↦ (hp k).symm)]
+  exact he
+
 /-- For every real endomorphism, regular functions invariant under
 its entire right stabilizer are precisely the orbit polynomials. -/
 theorem stabilizer_invariants (hs : ClassicalCover s)
@@ -66,16 +86,6 @@ theorem stabilizer_invariants (hs : ClassicalCover s)
       f ∈ CoverRing.ring s ∧ ∀ g h, fixes s a h → f (g*h) = f g := by
   refine ⟨fun hf ↦ ⟨matrix_regular (orbit_regular s a hf),orbit_invariant s a hf⟩,?_⟩
   rintro ⟨hf,hr⟩
-  have hm : MatrixMap s f := by
-    apply matrix_of_invariant hs hf
-    intro g c e
-    exact hr g c (by intro v; rw [e]; rfl)
-  obtain ⟨_,_,_,_,_,hc⟩ := hs.topology
-  let u : C(s.realCompact,ℂ) := ⟨_,on_compact hc hm⟩
-  have hp := compact_recovery hc a ha u (matrix_finite hm u (fun _ ↦ rfl))
-    (fun k l h ↦ hr k.val l.val h)
-  obtain ⟨p,he,hp⟩ := extend_polynomial hc a hp
-  rw [matrix_dense hs hm (orbit_regular s a he) (fun k ↦ (hp k).symm)]
-  exact he
+  exact polynomial_of_compact hs a ha hf fun g h _ ↦ hr g h
 
 end BMSZ.Theory.LeviExtension.CompactBase
