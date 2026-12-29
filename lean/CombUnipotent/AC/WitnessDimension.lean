@@ -1,4 +1,4 @@
-import CombUnipotent.AC.DimensionInputs
+import CombUnipotent.AC.LinearDetection
 import CombUnipotent.AC.SupportNonempty
 import CombUnipotent.AC.SupportInduction
 
@@ -31,15 +31,14 @@ theorem AC.dense_of_bounds (ho : TopStratum s) (hg : SymbolGrowth s)
   obtain ⟨x,hx,he⟩ := Set.not_disjoint_iff.mp h
   exact ⟨x,hx,ys,he,hm⟩
 
-/-- Construct the previous interface from three separately scoped statements. -/
+/-- Use the growth theorem on this cover. Two orbit estimates remain. -/
 theorem LocalAssumptions.DenseOrbit.of_bounds
-    [LocalAssumptions.MaximalStratum s] [LocalAssumptions.GrowthOnSymbols s]
-    [LocalAssumptions.CartanBoundary Q] : LocalAssumptions.DenseOrbit s :=
+    [LocalAssumptions.MaximalStratum s] [LocalAssumptions.CartanBoundary Q] : LocalAssumptions.DenseOrbit s :=
   ⟨dense_of_bounds LocalAssumptions.MaximalStratum.stratum
-    LocalAssumptions.GrowthOnSymbols.growth LocalAssumptions.CartanBoundary.strict⟩
+    (Growth.symbol_growth s) LocalAssumptions.CartanBoundary.strict⟩
 
 theorem AC.comparison_of_bounds [LocalAssumptions.MaximalStratum s]
-    [LocalAssumptions.GrowthOnSymbols s] [LocalAssumptions.CartanBoundary Q]
+    [LocalAssumptions.CartanBoundary Q]
     (ys : DualPart) : VoganComparison s ys := by
   let : LocalAssumptions.DenseOrbit s := LocalAssumptions.DenseOrbit.of_bounds
   exact HC.vogan_comparison ys
