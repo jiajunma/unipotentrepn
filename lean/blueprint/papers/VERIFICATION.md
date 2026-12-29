@@ -10,6 +10,9 @@ are three different measures of progress.
 
 | Issue | State | Verified scope and outstanding work |
 |---|---|---|
+| [#20](https://github.com/jiajunma/unipotentrepn/issues/20) | Partial | Counting 2.5 is proved for [the stated group and Lie algebra data](../src/chapters/analytic_evenness.tex). The uniform realization on connected complex reductive groups and the other background statements remain open. |
+| [#97](https://github.com/jiajunma/unipotentrepn/issues/97) | Proved at the specified scope | [Independence](../../CombUnipotent/Analytic/Independent.lean), ordinary evenness and the [faithful converse](../../CombUnipotent/Analytic/Consequences.lean) for represented orbits, including the zero triple. |
+| [#107](https://github.com/jiajunma/unipotentrepn/issues/107) | Proved at the specified scope | [Principal centrality](../../CombUnipotent/Analytic/Criterion.lean) from generating root spaces. [Invariance](../../CombUnipotent/Analytic/OrbitCriteria.lean) assumes a compatible pair preserving the principal orbit. |
 | [#1](https://github.com/jiajunma/unipotentrepn/issues/1) | Closed | JAMS 6.10 on the scalar representation, including the quotient and rank zero. [Proof](../../CombUnipotent/Analysis/ConvergentUnit.lean). |
 | [#4](https://github.com/jiajunma/unipotentrepn/issues/4) | Closed | Counting 10.8, including the vacant metaplectic pair and the two quaternionic cell identities. [First two types](../../CombUnipotent/CountingProof/CMImageTotal.lean) and [quaternionic type](../../CombUnipotent/CountingProof/QuaternionicPaperImage.lean). |
 | [#5](https://github.com/jiajunma/unipotentrepn/issues/5) | Closed | Both induction formulas of Counting 8.4 on the specified modules, including the Cartan test and good rank zero. [Proof](../../CombUnipotent/CountingProof/WeylLemma84.lean). |
@@ -59,6 +62,16 @@ The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
 
+GA1b through GA7 cover 100 theorems, 15 definitions and two structural
+types. The scoped reader and axiom audit at 19a6186c2e checked the new
+chapter against all 117 declarations and its import closure. These
+deductions have no registered input. They quantify over a finite-dimensional
+complex Lie algebra, a compatible adjoint action and exponential chart,
+generating principal grading spaces and triples on the specified orbits.
+The principal automorphism result requires exponential compatibility and
+preservation of the principal orbit. Applying this to all holomorphic
+automorphisms still requires the corresponding realization.
+
 Each row names a Git revision containing the verified inputs and an independent
 replay with no replay cache hits. R103 and R111 used frozen inputs matched to the
 listed checkout. The table counts inspections, including definitions, inductive
@@ -67,6 +80,13 @@ kind, statement specification, projection owner, type hash and axioms.
 
 | Batch | Revision | Modules | Targets | Scope |
 |---|---|---:|---:|---|
+| GA1b | 05d9d4935b | 3 | 18 | Adjoint action, triples and weight strings. Corrected the scalar form of the bracket in the action before the successful check. |
+| GA2b | c7c7c4c9f8 | 3 | 26 | Positive spaces, the scalar exponential and the group predicates. Replaced an inapplicable field notation before the successful check. |
+| GA3 | 6158c3b0c4 | 2 | 16 | Integral weights, local exponential charts, generation and transport of weights. |
+| GA4 | e24fcdb498 | 3 | 18 | Highest-weight induction, disjointness, positive contraction and orbit transport. |
+| GA5 | b3987af1ea | 4 | 12 | Semisimplicity, positive highest weights, principal root generators and orbit predicates. |
+| GA6 | 202e0d5a93 | 2 | 17 | Centrality, the obstruction, convergence and the faithful converse in Counting 2.5. |
+| GA7 | 19a6186c2e | 4 | 10 | Independence of both triples and compatible automorphisms. The two structural types in Data are new inductive targets. GA2b checked only the six definitions there. |
 | AC9 | 2f76f5fc77 | 5 | 35 | [AC17](AC.md#ac17-from-representations-to-a-geometric-map). Exactness after taking twisted kernel coinvariants at every incident point. Fresh job 4884822, request 119a746acb284823a0912886d2649e89. |
 | AC8 | b1a990e207 | 8 | 86 | [AC16](AC.md#ac16-evaluation-and-the-stabilizer-quotient). Invariant evaluation at an arbitrary point in JAMS 8.14 and rechecks of the geometric statements, tangent criterion and open sets. Fresh job 4884744, request 3fce3f047b7843b38f35b08ec4df757f. |
 | AC7 | 384413ad24 | 20 | 186 | [AC08–AC12 and AC15](AC.md#ac08-which-closure-is-used). Full closure criterion, JAMS 8.7, 8.8, 8.9, 8.15 and the affected regular comparison and stabilizer classes. Fresh job 4884386, request d0289b3496a349128f16a46f896b8509. |
