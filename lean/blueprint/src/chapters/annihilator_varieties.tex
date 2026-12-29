@@ -3586,3 +3586,155 @@
   retaining positive length. Extend by linearity and by the
   left ideal span induction.
 \end{proof}
+
+\begin{theorem}[Verma monomials at every parameter]
+  \label{thm:av_verma_pbw}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.nonempty_upper, BMSZ.Counting.Continuation.AV.Flag.Roots.tail_relation, BMSZ.Counting.Continuation.AV.Flag.Roots.relations_eq_tails, BMSZ.Counting.Continuation.AV.Flag.Roots.no_constant, BMSZ.Counting.Continuation.AV.Flag.Roots.split_zero, BMSZ.Counting.Continuation.AV.Flag.Roots.proper, BMSZ.Counting.Continuation.AV.Flag.Roots.lowerVector, BMSZ.Counting.Continuation.AV.Flag.Roots.multiplicities, BMSZ.Counting.Continuation.AV.Flag.Roots.lower_independent, BMSZ.Counting.Continuation.AV.Flag.Roots.lower_span, BMSZ.Counting.Continuation.AV.Flag.Roots.counts_toList, BMSZ.Counting.Continuation.AV.Flag.Roots.verma_pbw, BMSZ.Counting.Continuation.AV.Flag.Roots.simple_exists}
+  \leanok
+  \uses{lem:av_borel_tail,lem:av_split_basis,def:av_pbw_verma}
+  The presentation ideal consists precisely of the span of the
+  words with a nonempty Borel tail. It is proper for every
+  parameter. Every cyclic realization with exactly this relation
+  ideal has a basis indexed by all nonnegative exponents on the
+  specified negative root vectors (\#157). A simple quotient
+  exists at every weight.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The last letter of each nonempty Borel tail is a relation.
+  This gives the reverse inclusion. The complementary coordinates
+  on words with empty Borel tail annihilate the whole ideal and
+  detect each negative word separately. This gives properness
+  and independence in any realization. The images of the basis
+  span by cyclicity. Reindex the multisets by their counts
+  and take a maximal submodule in the nonzero cyclic module.
+\end{proof}
+
+\begin{proposition}[The denominator of the actual Verma character]
+  \label{prop:av_absolute_numerator}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.ordinary_profile, BMSZ.Counting.Continuation.AV.Flag.Roots.ordinary_delta, BMSZ.Counting.Continuation.AV.Standards.verma_numerator, BMSZ.Counting.Continuation.AV.Standards.character_moment, BMSZ.Counting.Continuation.AV.Standards.order_by_slices}
+  \leanok
+  \uses{thm:av_verma_pbw,lem:av_verma_profile,prop:av_character_terms,prop:av_orbit_order}
+  The normalized character of any Verma presentation has finite
+  weight multiplicities and denominator product equal to the
+  delta function at its parameter. The character interpretation
+  of (3.10) follows using the coherent bases. Its first degree
+  is the orbital codimension with the primitive orbit, slice
+  and graded leading term inputs.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Supply the monomial basis for the chosen realization in the
+  partition formula and the finite differences. Substitute this
+  identity in the coherent expansion and the degree argument.
+\end{proof}
+
+\begin{lemma}[Change of the highest vector and realization]
+  \label{lem:av_verma_transport}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.lowered_pbw, BMSZ.Counting.Continuation.AV.Flag.Roots.rescale, BMSZ.Counting.Continuation.AV.Flag.Roots.transport}
+  \leanok
+  \uses{thm:av_verma_pbw,lem:av_head_sum,lem:av_verma_generation}
+  In each nonzero cyclic highest weight quotient, changing the
+  highest generator at the same weight rescales all prescribed
+  words by the same nonzero scalar. Between any two Verma
+  realizations there is a unique module equivalence carrying
+  generator to generator. It identifies the negative word vectors
+  term by term. The monomial basis descends to a spanning family
+  for every highest weight quotient.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the highest line calculation to the second generator.
+  The maps from the enveloping algebra sending the unit to the
+  two chosen vectors are surjective with the same kernel.
+  Their quotient identifications give the desired isomorphism.
+  Cyclicity forces its values and gives uniqueness. Use the
+  quotient map also for the spanning assertion.
+\end{proof}
+
+\begin{lemma}[Generalized Cartan weights]
+  \label{lem:av_general_cartan}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.CartanStable, BMSZ.Counting.Continuation.AV.Flag.CartanFinite, BMSZ.Counting.Continuation.AV.Flag.cartanAction, BMSZ.Counting.Continuation.AV.Flag.cartanModule, BMSZ.Counting.Continuation.AV.Flag.general, BMSZ.Counting.Continuation.AV.Flag.general_pow, BMSZ.Counting.Continuation.AV.Flag.general_split}
+  \leanok
+  \uses{lem:av_weight_layer}
+  On a Cartan-locally finite module, each Cartan-stable
+  subspace is the sum of its intersections with the joint
+  generalized weight spaces. The exponents may depend on
+  the vector and the Cartan element.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Intersect the subspace with a finite-dimensional stable
+  space containing the given vector. Apply generalized weight
+  decomposition for a nilpotent Lie algebra to the intersection
+  and map each summand into the ambient module.
+\end{proof}
+
+\begin{lemma}[Exactness with a scalar shift]
+  \label{lem:av_shift_exact}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.ShiftLayer, BMSZ.Counting.Continuation.AV.Flag.unshift, BMSZ.Counting.Continuation.AV.Flag.ShiftLayer.atWeight, BMSZ.Counting.Continuation.AV.Flag.general_functional, BMSZ.Counting.Continuation.AV.Flag.ShiftLayer.label, BMSZ.Counting.Continuation.AV.Flag.ShiftLayer.image, BMSZ.Counting.Continuation.AV.Flag.selector, BMSZ.Counting.Continuation.AV.Flag.ShiftLayer.ker_weight, BMSZ.Counting.Continuation.AV.Flag.EigenBasis.selector_id, BMSZ.Counting.Continuation.AV.Flag.ShiftLayer.other, BMSZ.Counting.Continuation.AV.Flag.ShiftLayer.range_weight, BMSZ.Counting.Continuation.AV.Flag.ShiftLayer.dimension, BMSZ.Counting.Continuation.AV.Flag.DiscreteWeights, BMSZ.Counting.Continuation.AV.Flag.general_series}
+  \leanok
+  \uses{lem:av_general_cartan,lem:av_weight_layer}
+  Suppose $q:V\to N$ is onto with kernel $U$ and
+  $q(Hv)=Hq(v)+\tau(H)q(v)$. Assume $V$ is a Cartan-stable
+  subspace of a locally finite Cartan module and $N$ has a
+  basis of weight vectors. Then the generalized $\mu$-space
+  of $V$ maps onto the ordinary $(\mu-\tau)$-space of $N$
+  with kernel the generalized $\mu$-space of $U$.
+  For finite weight multiplicities this adds the dimensions
+  along a series, including nonsplit extensions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each coordinate of $q$ is an eigenfunctional with eigenvalue
+  shifted by $\tau$. Its value on a generalized weight vector
+  vanishes unless the weights agree at every Cartan element.
+  Project $q(V)$ to the target weight by retaining only its
+  basis coordinates. By the preceding lemma all the other
+  generalized weights disappear, so the projection already
+  comes from the desired subspace. Identify the kernel by
+  restriction and apply rank-nullity inductively.
+\end{proof}
+
+\begin{lemma}[Tensor action in a new basis]
+  \label{lem:av_tensor_basis}
+  \lean{BMSZ.Counting.Continuation.AV.TensorCoordinates.collect, BMSZ.Counting.Continuation.AV.TensorCoordinates.changeBasis, BMSZ.Counting.Continuation.AV.TensorCoordinates.collect_coord, BMSZ.Counting.Continuation.AV.TensorCoordinates.resolve, BMSZ.Counting.Continuation.AV.TensorCoordinates.contraction, BMSZ.Counting.Continuation.AV.TensorCoordinates.expand, BMSZ.Counting.Continuation.AV.TensorCoordinates.transport, BMSZ.Counting.Continuation.AV.Products.tuple, BMSZ.Counting.Continuation.AV.Products.given_coordinates, BMSZ.Counting.Continuation.AV.Products.tuple_action, BMSZ.Counting.Continuation.AV.Products.finite_coordinates, BMSZ.Counting.Continuation.AV.Products.cartan_finite}
+  \leanok
+  \uses{def:av_blocks,lem:av_general_cartan}
+  For a tensor realization supplied in any basis, the product
+  rule on generators holds in every basis of the finite
+  factor. Local finiteness for the Borel in the second factor
+  implies local finiteness for the Cartan on the product.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Contract the finite factor against an arbitrary linear form.
+  Expanding by a second basis and reversing the two finite sums
+  leaves the contraction unchanged. Apply this also to the
+  composite of the form with the action of a Lie algebra element.
+  Finally sum finite stable spaces of the finitely many vector
+  coordinates and take all tuples in this sum.
+\end{proof}
+
+\begin{proposition}[Two filtrations of a tensor product]
+  \label{prop:av_tensor_layers}
+  \lean{BMSZ.Counting.Continuation.AV.Products.prefix, BMSZ.Counting.Continuation.AV.Products.prefix_zero, BMSZ.Counting.Continuation.AV.Products.prefix_full, BMSZ.Counting.Continuation.AV.Products.prefix_le, BMSZ.Counting.Continuation.AV.Products.leading_coord, BMSZ.Counting.Continuation.AV.Products.coord_layer, BMSZ.Counting.Continuation.AV.Products.prefix_stable, BMSZ.Counting.Continuation.AV.Products.prefix_sum, BMSZ.Counting.Continuation.AV.Products.prefix_dim, BMSZ.Counting.Continuation.AV.Products.tensor_multiplicity}
+  \leanok
+  \uses{lem:av_tensor_basis,lem:av_shift_exact}
+  Suppose the simple modules have diagonalizable Cartan action
+  with finite weight multiplicities. For a Borel-locally finite
+  one of them, the sum of the $\mu$-multiplicities over the
+  composition factors of its tensor product equals the sum
+  of its $(\mu-\beta)$-multiplicities for the weights $\beta$
+  of the finite factor, repeated with multiplicity.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Filter the tuples by the allowed initial segment of the
+  triangular basis. The last coordinate projects onto the
+  second factor with scalar shift the corresponding diagonal
+  weight. The preceding segment is the kernel. Add the
+  dimensions of generalized weight spaces along these
+  layers and along the given composition series, starting
+  in both cases with the zero subspace.
+\end{proof}

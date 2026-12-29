@@ -2229,3 +2229,85 @@ of coinvariants have the Hausdorff quotient topology.
   regularity conditions of Lemma~\ref{lem:native_rallis_jet_bound}.
   No finite length assertion on the induced representation is used.
 \end{proof}
+
+\section{The upper integral sum and the residual quotient}
+
+\begin{lemma}[Finite sums in the smooth category]
+  \label{lem:native_rallis_sum_length}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.Slices, BMSZ.Analysis.SectionTen.HarishChandra.LengthOn, BMSZ.Analysis.SectionTen.HarishChandra.Stable.inter}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.Stable.join, BMSZ.Analysis.SectionTen.HarishChandra.LengthOn.sup}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.LengthOn.finite_sum, BMSZ.Analysis.SectionTen.HarishChandra.LengthOn.full, BMSZ.Analysis.SectionTen.HarishChandra.FiniteLength.image}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.sum_growth}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.familyAction, BMSZ.Analysis.SectionTen.HarishChandra.single_action, BMSZ.Analysis.SectionTen.HarishChandra.sum_smooth}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.family_length}
+  \leanok
+  Let $G$ be one of the real groups with the given finite cover.
+  A finite family of Casselman--Wallach representations of $G$
+  with componentwise action is again Casselman--Wallach.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict a seminorm to each summand, take the largest growth
+  exponent and add the resulting continuous seminorms. A scalar
+  orbit test is a finite sum of tests on the summands. The compact
+  finite vectors are exactly the sum of the images of the compact
+  finite vectors, by the projections and inclusions.
+  For invariant submodules of $U+W$ use the two coordinates
+  $M\cap U$ and $(M+U)\cap W$. A strict inclusion increases
+  the pair in lexicographic order. This proves both chain conditions
+  by induction on the index set, including the empty family.
+\end{proof}
+
+\begin{lemma}[Closed images of the actual outputs]
+  \label{lem:native_rallis_output_images}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.InducedCharts.closed_images}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.targetTwist, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.outputAction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.outputAction_apply}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.output_cw}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.family_images, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.sum_images}
+  \leanok
+  \uses{lem:native_rallis_sum_length,thm:native_rallis_jet_strict}
+  Suppose that the source and its paired dual are in the smooth
+  category. Every continuous equivariant map from the sum of the
+  upper iterated integral lifts to the small induced sections has
+  closed image. Here the two integral forms are the prescribed ones
+  and the last action includes the restriction of the determinant
+  character on each signed row.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the two integral contragredient theorems successively on the
+  chosen oscillator blocks, then twist by the unitary character on
+  the final group. Use Lemma~\ref{lem:native_rallis_sum_length}.
+  Divide the finite sum by the closed kernel of the map. The
+  quotient is Casselman--Wallach, so the resulting injection has
+  closed image by Theorem~\ref{thm:native_rallis_jet_strict}.
+\end{proof}
+
+\begin{theorem}[Theorem 7.12 on the fixed blocks]
+  \label{thm:native_rallis_doubling_cw}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.star_sequence_closed}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.induced_residual_closed}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.theorem_7_12_cw}
+  \leanok
+  \uses{thm:native_rallis_complete,thm:native_rallis_doubling,lem:native_rallis_output_images,thm:star_exact}
+  In the fixed block setup, let the genuine Casselman--Wallach
+  source and its contragredient have the common compact Hilbert
+  realization and the two smooth topologies of the smooth pair.
+  Assume $\kappa>0$ and the stated coefficient bound with
+  $\mu>-\kappa-1$. The direct cases of Theorem 7.12 give the
+  normalized topological isomorphisms. In the residual case
+  the sum of upper integral lifts embeds as a closed subspace.
+  The smaller full lifts map continuously, openly and surjectively
+  to its Hausdorff cokernel. There is no generation hypothesis on
+  any subspace of the induced target.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the normalized sections and the strict scalar decomposition.
+  On the residual row, compare the compact averages on the whole
+  upper sum. The closed image test of
+  Lemma~\ref{lem:native_rallis_output_images} applies to the map
+  supplied by the integral tests. Descend through the scalar
+  quotient and use the smaller full lift identification. The same
+  upper map defines the denominator of the topological cokernel.
+\end{proof}

@@ -45,9 +45,6 @@ def AC.StrictBoundary (Q : ClassicalSpace V) : Prop :=
 class LocalAssumptions.MaximalStratum (s : Cover G Q) : Prop where
   stratum : TopStratum s
 
-class LocalAssumptions.GrowthOnSymbols (s : Cover G Q) : Prop where
-  growth : SymbolGrowth s
-
 class LocalAssumptions.CartanBoundary (Q : ClassicalSpace V) : Prop where
   strict : StrictBoundary Q
 

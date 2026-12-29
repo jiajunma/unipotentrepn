@@ -261,3 +261,15 @@ import CombUnipotent.Homogeneous.SecondSummand
 import CombUnipotent.Homogeneous.RankConservation
 import CombUnipotent.Homogeneous.IntermediateCover
 import CombUnipotent.Homogeneous.ConsecutiveIncidence
+import CombUnipotent.Homogeneous.SecondShape
+import CombUnipotent.Homogeneous.SecondGrowth
+import CombUnipotent.Homogeneous.SecondCut
+import CombUnipotent.Homogeneous.SecondDiagram
+import CombUnipotent.Homogeneous.PaddedIncidence
+import CombUnipotent.Homogeneous.NaiveSurjection
+import CombUnipotent.Homogeneous.SecondTarget
+import CombUnipotent.Homogeneous.DoublingIncidence
+import CombUnipotent.Homogeneous.EqualColumnsLift
+import CombUnipotent.Homogeneous.UniqueComplexLift
+import CombUnipotent.Homogeneous.SecondGeometric
+import CombUnipotent.Homogeneous.Lemma104

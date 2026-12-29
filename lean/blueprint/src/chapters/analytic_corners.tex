@@ -1,0 +1,42 @@
+\chapter{The neutral exponential in a matrix corner}
+\label{chap:analytic_corners}
+
+The ambient algebra $R$ is unital, complex and normed. The
+two-by-two matrices carry the operator norm. Completeness is used
+for the exponential and its chart. The corner inclusion preserves
+brackets but need not preserve the identity.
+
+\begin{definition}[The corner]
+  \label{def:acorner_corner}
+  \lean{BMSZ.Counting.Analytic.unitCorner}
+  \leanok
+  \uses{def:au_model}
+  Put $\iota(x)=\operatorname{diag}(x,0)$ in $M_2(R)$.
+\end{definition}
+
+\begin{lemma}[The bracket in the corner]
+  \label{lem:acorner_linear}
+  \lean{BMSZ.Counting.Analytic.unit_corner_add, BMSZ.Counting.Analytic.unit_corner_smul, BMSZ.Counting.Analytic.unit_corner_bracket}
+  \lean{BMSZ.Counting.Analytic.unit_matrix_complete}
+  \leanok
+  \uses{def:acorner_corner}
+  The corner map is complex linear and preserves brackets.
+  For a complete normed ring the matrix algebra on a finite index
+  type is complete.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Addition and scalar multiplication can be checked on entries.
+  Multiplication of diagonal matrices gives the commutator identity.
+  For completeness use the product uniformity on the finitely many
+  entries.
+\end{proof}
+
+\begin{definition}[The corner Lie homomorphism]
+  \label{def:acorner_lie}
+  \lean{BMSZ.Counting.Analytic.unitCornerLie}
+  \leanok
+  \uses{lem:acorner_linear}
+  Equip $\iota$ with the proved linear and commutator identities
+  to obtain the Lie homomorphism $R\to M_2(R)$.
+\end{definition}
