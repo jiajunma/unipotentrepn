@@ -113,9 +113,6 @@ open Counting.Continuation.AV
 
 variable {D : LieData} {B : Flag D} {R : B.Roots} {I : Type} {Y : HighestLabels B I}
 
-class RootImages (R : B.Roots) : Prop where
-  images : R.RootImages
-
 class VermaNumbers (Z : Standards R Y) : Prop where
   linkage : Z.Linkage
   translation : Z.RegularTranslation

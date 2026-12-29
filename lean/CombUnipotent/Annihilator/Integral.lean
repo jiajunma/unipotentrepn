@@ -1,3 +1,4 @@
+import CombUnipotent.Annihilator.RootImages
 import CombUnipotent.Annihilator.Multiplicities
 import CombUnipotent.Annihilator.Dominance
 
@@ -63,7 +64,7 @@ include Q in
 /-- Choose d in wW(Λ) maximizing the invariant pairing of d(q) with
 a regular dominant integral direction q. Each negative image of an
 integral positive root would strictly improve the value. -/
-theorem representatives (hg : RootGeometry R) (hi : R.RootImages) :
+theorem representatives (hg : RootGeometry R) :
     R.Representatives := by
   have := hg.finite
   let : Fintype R.weyl := Fintype.ofFinite _
@@ -78,7 +79,7 @@ theorem representatives (hg : RootGeometry R) (hi : R.RootImages) :
   refine ⟨d,?_,u⁻¹,by simp [d,mul_assoc]⟩
   intro α hα ha
   let a : R.positive := ⟨α,hα⟩
-  rcases hi d a with hp | hn
+  rcases R.root_images d a with hp | hn
   · exact hp
   exfalso
   let s : R.integralGroup lam :=

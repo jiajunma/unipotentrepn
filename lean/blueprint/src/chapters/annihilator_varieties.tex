@@ -1090,14 +1090,13 @@
 
 \begin{definition}[Verma multiplicities and translation]
   \label{def:av_composition}
-  \lean{BMSZ.LocalAssumptions.VermaNumbers, BMSZ.LocalAssumptions.WallNumbers, BMSZ.LocalAssumptions.RootImages, BMSZ.Counting.Continuation.AV.Flag.Roots.PositiveRepresentative, BMSZ.Counting.Continuation.AV.Flag.Roots.Representatives, BMSZ.Counting.Continuation.AV.Flag.Roots.descents, BMSZ.Counting.Continuation.AV.Standards.mult, BMSZ.Counting.Continuation.AV.Standards.Linkage, BMSZ.Counting.Continuation.AV.Standards.RegularTranslation, BMSZ.Counting.Continuation.AV.Standards.BlockComparison, BMSZ.Counting.Continuation.AV.Standards.WallColumn, BMSZ.Counting.Continuation.AV.Standards.WallLift, BMSZ.Counting.Continuation.AV.Flag.Roots.RootImages, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_shift, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.representative_eq, BMSZ.LocalAssumptions.VermaNumbers.linkage, BMSZ.LocalAssumptions.VermaNumbers.translation, BMSZ.LocalAssumptions.VermaNumbers.comparison, BMSZ.LocalAssumptions.WallNumbers.lifting, BMSZ.LocalAssumptions.WallNumbers.column, BMSZ.LocalAssumptions.RootImages.images}
+  \lean{BMSZ.LocalAssumptions.VermaNumbers, BMSZ.LocalAssumptions.WallNumbers, BMSZ.Counting.Continuation.AV.Flag.Roots.PositiveRepresentative, BMSZ.Counting.Continuation.AV.Flag.Roots.Representatives, BMSZ.Counting.Continuation.AV.Flag.Roots.descents, BMSZ.Counting.Continuation.AV.Standards.mult, BMSZ.Counting.Continuation.AV.Standards.Linkage, BMSZ.Counting.Continuation.AV.Standards.RegularTranslation, BMSZ.Counting.Continuation.AV.Standards.BlockComparison, BMSZ.Counting.Continuation.AV.Standards.WallColumn, BMSZ.Counting.Continuation.AV.Standards.WallLift, BMSZ.Counting.Continuation.AV.Flag.Roots.RootImages, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_shift, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.representative_eq, BMSZ.LocalAssumptions.VermaNumbers.linkage, BMSZ.LocalAssumptions.VermaNumbers.translation, BMSZ.LocalAssumptions.VermaNumbers.comparison, BMSZ.LocalAssumptions.WallNumbers.lifting, BMSZ.LocalAssumptions.WallNumbers.column}
   \leanok
   \uses{def:av_character_inputs,thm:av_verma_families}
   Write $d_\nu(u,v)=[M(u\nu):L(v\nu)]$.
   The integral roots of (3.7), their group and the
   representatives of (3.8) are unchanged by the lattice.
-  The external statements concern Weyl invariance of the root system,
-  linkage modulo the root
+  The external statements concern linkage modulo the root
   lattice, invariance of $d$ under regular dominant
   translation, comparison of blocks under a positive
   representative, and the unique surviving lift of a
@@ -1105,15 +1104,39 @@
   claimed identities of the inverse matrix.
 \end{definition}
 
+\begin{lemma}[Images of roots under the Weyl group]
+  \label{lem:av_root_images}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.reflect_hasRoot, BMSZ.Counting.Continuation.AV.Flag.Roots.weyl_hasRoot, BMSZ.Counting.Continuation.AV.Flag.Roots.root_images}
+  \leanok
+  \uses{lem:av_root_integer,lem:av_borel_sign}
+  Every element of the group generated on the full Cartan dual by the
+  given coroot reflections preserves the set of adjoint weights.
+  In particular each positive root goes to a positive root or the
+  negative of a positive root. This proves \#43, including the case
+  of a central torus.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a reflection in $\alpha$ and weight $\beta$, first suppose
+  $m=\beta(\check\alpha)\ge 0$. From a nonzero vector of that weight
+  raise $r$ times to the end of the string. The primitive vector
+  has weight $m+2r$ for the triple. Lowering it $m+r$ times gives
+  a nonzero vector of full Cartan weight $\beta-m\alpha$.
+  For negative $m$ exchange the two root vectors and negate the
+  coroot. Use induction on the generated subgroup, treating a word
+  and its inverse together. A nonzero root remains nonzero, so the
+  Borel sign lemma applies.
+\end{proof}
+
 \begin{lemma}[Right cosets of the integral group]
   \label{lem:av_integral}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.root, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.rootStable, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.root_stabilizer, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.transfer, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.representatives}
   \leanok
-  \uses{def:av_composition,def:av_character_inputs}
+  \uses{def:av_composition,def:av_character_inputs,lem:av_root_images}
   The root lattice is admissible. Its coset stabilizer
   is the integral Weyl group under the stabilizer input of
   \#28. Every right coset has a representative in (3.8)
-  under \#28 and \#43.
+  under the finiteness and dominant direction hypotheses of \#28.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -1394,9 +1417,8 @@
   \label{lem:av_generated}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_add, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_neg_left, BMSZ.Counting.Continuation.AV.Flag.Roots.extend_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.fixes_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.generated}
   \leanok
-  \uses{lem:av_root_integer,def:av_twist,lem:av_integral,lem:av_dominance}
-  Under the root geometry and root image statements
-  (\#28 and \#43), the simple positive reflections
+  \uses{lem:av_root_integer,def:av_twist,lem:av_integral,lem:av_dominance,lem:av_root_images}
+  Under the root geometry statement (\#28), the simple positive reflections
   generate the ambient Weyl group (\#68).
 \end{lemma}
 \begin{proof}

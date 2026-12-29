@@ -19,7 +19,7 @@ variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Wei
   [N : BMSZ.LocalAssumptions.VermaNumbers Z]
   [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
   [Top : BMSZ.LocalAssumptions.VermaTop Z]
-  [Tw : BMSZ.LocalAssumptions.Twisting Z] [Rm : BMSZ.LocalAssumptions.RootImages R]
+  [Tw : BMSZ.LocalAssumptions.Twisting Z]
   [BG : BMSZ.LocalAssumptions.ProjectiveHigh Z P c]
 
 variable (q : Q.Q) (hd : R.DominantWeight (lam+q.val))
@@ -30,13 +30,13 @@ def liveCells : Set (Set R.weyl) :=
 
 def cellLabel (L : Z.liveCells P c lam q) : R.weyl := Classical.choose L.prop
 
-omit N W Top Tw Rm BG in
+omit N W Top Tw BG in
 theorem label_spec (L : Z.liveCells P c lam q) :
     L.val = Z.leftCell P c lam (Z.cellLabel P c lam q L) ∧
     Disjoint (R.descents lam (Z.cellLabel P c lam q L)) (Q.wall lam q : Set _) :=
   Classical.choose_spec L.prop
 
-omit N W Top Tw Rm BG in
+omit N W Top Tw BG in
 theorem left_eq {u v : R.weyl} (h : v ∈ Z.leftCell P c lam u) :
     Z.leftCell P c lam u = Z.leftCell P c lam v :=
   Set.ext fun _ ↦ ⟨fun e ↦ ⟨h.2.trans e.1,e.2.trans h.1⟩,fun e ↦ ⟨h.1.trans e.1,e.2.trans h.2⟩⟩
@@ -64,7 +64,7 @@ theorem cellIdeal_live (L : Z.liveCells P c lam q) (u : R.weyl) (hu : u ∈ L.va
   rw [he] at hu
   rw [wallIdeal,ite_eq_left ((Z.survives_cell P c lam q hd _ u hu).mp hv)]
 
-include N W Top Tw Rm BG hd in
+include N W Top Tw BG hd in
 theorem cellIdeal_injective : Function.Injective (Z.cellIdeal P c lam q) := by
   intro L L' he
   obtain ⟨a,ha⟩ := Z.label_spec P c lam q L
@@ -82,7 +82,7 @@ theorem cellIdeal_surjective : Function.Surjective (Z.cellIdeal P c lam q) := by
   let L : Z.liveCells P c lam q := ⟨Z.leftCell P c lam u,u,rfl,hu⟩
   exact ⟨L,Subtype.ext ((Z.cellIdeal_live P c lam q hd L u ⟨.refl,.refl⟩).trans he)⟩
 
-include N W Top Tw Rm BG D₀ hd in
+include N W Top Tw BG D₀ hd in
 /-- Counting Corollary 3.17. Surjectivity uses Duflo. The other
 direction uses the test with one projective summand. -/
 theorem cor_3_17 : Function.Bijective (Z.cellIdeal P c lam q) :=
