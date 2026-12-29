@@ -1318,3 +1318,136 @@ be reducible or zero.
   by surjectivity of the quotient map. Pairing with all left
   classes identifies the right class by nondegeneracy.
 \end{proof}
+
+\subsection{Intertwiners of the integral lifts}
+
+Use one normalized Schr\"odinger pair. For two sources $X,Y$
+let $I_m,I_n$ be any matrix integrals for (6.8) with the smooth
+duals $U,V$ and Haar measures $m,n$. Put $n=c m$ with $c>0$.
+Denote the left integral quotient by $L_m X$ and write $P_X$
+for its projection from the full lift.
+
+\begin{theorem}[Induced map and transpose on integral classes]
+  \label{thm:st_induced}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.move_pure, BMSZ.Howe.SmoothTower.IntegralModel.move_integral, BMSZ.Howe.SmoothTower.IntegralModel.maps_radical}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.integralMap, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_class, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_pure}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.integralMap_projection, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_intertwines, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_unique}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.integralMap_closed, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_surjective, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_ext}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.integralMap_id, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_zero, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_comp}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.integralMap_add, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_smul, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_transpose}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.integralMap_injective, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_bijective}
+  \uses{thm:st_dual_transpose,thm:st_functor,thm:st_step_analytic}
+  \leanok
+  Every continuous intertwiner $f:X\to Y$ induces a continuous
+  intertwiner $Lf:L_m X\to L_n Y$ with closed range. On classes
+  and on the two right quotients it satisfies
+  \[
+    Lf[z]=[(f\widehat\otimes 1)z],\qquad
+    (Lf)^t[w]=c[(f^t\widehat\otimes 1)w].
+  \]
+  It is characterized by $Lf\,P_X=P_Y\,\Theta(f)$.
+  These maps respect identity, composition and linear combinations,
+  injections and open surjections.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Move $f$ across the coefficient pairing on pure tensors and
+  change Haar measure. By continuity in each argument this gives
+  \[
+    I_n((f\widehat\otimes 1)z,w)
+     = c I_m(z,(f^t\widehat\otimes 1)w)
+  \]
+  on completed tensors. This proves descent and the transpose
+  formula. The full projections are open and onto, so the
+  equivariance, map laws and open surjection assertion follow
+  from their full counterparts. If $f$ is injective, $f^t$
+  is an open surjection and so is its completed tensor map.
+  The nonzero factor leaves the lifted transpose surjective.
+\end{proof}
+
+\begin{theorem}[Adjoints and Haar normalization]
+  \label{thm:st_induced_adjoint}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.adjoint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.adjoint_pair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.adjoint_intertwines}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.form_separates, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.adjoint_unique, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.adjoint_twice}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.adjoint_left_inverse, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.transpose_realize, BMSZ.Howe.SmoothTower.IntegralModel.tensorMap_adjoint}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.integralMap_adjoint_factor, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_adjoint}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.integralMap_leftInverse, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_scale, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_isometry}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.metric_change_dual}
+  \uses{thm:st_dual_metric,thm:st_induced}
+  \leanok
+  For invariant positive definite forms $H,K$ on the two sources
+  there is a unique smooth adjoint $f^*$ with
+  $H(f^*y,x)=K(y,fx)$. Under the analytic step hypotheses for
+  the two sources the lifted forms satisfy
+  \[
+       K_{I_n}(w,Lf\,z)=c H_{I_m}(L(f^*)w,z).
+  \]
+  For $m=n$ the lift preserves adjoints and isometries.
+  In particular changing the smooth dual alone is isometric.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the transpose between the two smooth conjugates. The
+  pairing identity gives the adjoint on smooth vectors and
+  $f^t j_K=j_H f^*$. Tensor this identity with oscillator
+  conjugation and use the integral identity above. The adjoint
+  of an isometry is a left inverse and the induced maps preserve
+  left inverses.
+\end{proof}
+
+\begin{theorem}[Short exact sequences with unitarizable middle]
+  \label{thm:st_induced_exact}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.pulledForm, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.pulledForm_unitary, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.smooth_retraction}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.section_of_retraction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.smooth_split, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_complex}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.integralMap_decomposition, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_exact_of_split, BMSZ.Howe.SmoothTower.IntegralModel.integralMap_short_exact}
+  \uses{thm:st_induced_adjoint,thm:st_induced}
+  \leanok
+  Given a short exact sequence of smooth Casselman--Wallach
+  representations with unitarizable middle term, any three
+  specified integral lifts as above form a short exact sequence.
+  The last arrow is open. This also holds for any equivariantly
+  split short exact sequence. No unitarity hypothesis on the
+  lifted forms is needed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write the arrows as $f,g$. Pull the middle form back along
+  the injection $f$. Its smooth adjoint $r$ is a retraction.
+  The operator $1-fr$ annihilates $\ker g$ and descends through
+  the open surjection $g$ to an equivariant section $s$.
+  This section has image orthogonal to the image of $f$.
+  Apply linearity and composition to $gf=0$ and $fr+sg=1$.
+  The second identity writes every class killed by $Lg$ in the
+  image of $Lf$. This argument uses the splitting and gives no
+  assertion about a general nonsplit middle term.
+\end{proof}
+
+\begin{corollary}[Maps, duals and forms in a twisted row]
+  \label{cor:st_induced_row}
+  \lean{BMSZ.Howe.SmoothTower.before_intertwines, BMSZ.Howe.SmoothTower.stepMap, BMSZ.Howe.SmoothTower.stepMap_intertwines}
+  \lean{BMSZ.Howe.SmoothTower.stepMap_class, BMSZ.Howe.SmoothTower.stepMap_projection, BMSZ.Howe.SmoothTower.stepMap_injective}
+  \lean{BMSZ.Howe.SmoothTower.stepMap_surjective, BMSZ.Howe.SmoothTower.stepMap_short_exact, BMSZ.Howe.SmoothTower.rightStep}
+  \lean{BMSZ.Howe.SmoothTower.step_dual, BMSZ.Howe.SmoothTower.stepMap_transpose, BMSZ.Howe.SmoothTower.before_unitary}
+  \lean{BMSZ.Howe.SmoothTower.stepMetric, BMSZ.Howe.SmoothTower.stepMetric_unitary, BMSZ.Howe.SmoothTower.stepMetric_class}
+  \lean{BMSZ.Howe.SmoothTower.stepMetric_pure, BMSZ.Howe.SmoothTower.stepMetric_conjugation, BMSZ.Howe.SmoothTower.stepMetric_bijective}
+  \lean{BMSZ.Howe.SmoothTower.stepMetric_scale}
+  \uses{thm:st_induced,thm:st_induced_exact,thm:st_induced_adjoint,thm:st_step_twisted}
+  \leanok
+  For every nonempty extended painting the induced map acts on
+  integral representatives by the original first-factor map.
+  It commutes with the projection, preserves injections and
+  open surjections, and preserves short exact sequences with
+  unitarizable middle. The smooth dual is the right quotient
+  twisted by the inverse final character. The normalized inner
+  product for each fixed source form under the preceding order
+  hypothesis gives an antilinear bijection with this right
+  quotient and the same change of scale for isometries.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The initial twist preserves intertwiners and the unitary
+  structure. Use the margin for this row. On the output twist
+  the left and right actions by opposite characters. They
+  cancel in the pairing and have modulus one in the metric.
+  Thus the formulas hold on the same tensor representatives.
+\end{proof}

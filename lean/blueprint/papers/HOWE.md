@@ -314,6 +314,19 @@ identifies the prescribed smooth dual. The [metric formula](../../CombUnipotent/
 keeps this inner product, both quotient spaces and the Haar normalization
 fixed. See [#197](https://github.com/jiajunma/unipotentrepn/issues/197).
 
+## Maps of integral lifts
+
+The [matrix identity](../../CombUnipotent/Howe/IntegralTranspose.lean)
+constructs the [induced map](../../CombUnipotent/Howe/IntegralInduced.lean)
+and determines its [transpose](../../CombUnipotent/Howe/IntegralStrict.lean).
+The [adjoint formula](../../CombUnipotent/Howe/IntegralAdjointLift.lean)
+and [isometry calculation](../../CombUnipotent/Howe/IntegralIsometry.lean)
+keep track of the two Haar choices. The [smooth splitting](../../CombUnipotent/Howe/IntegralSplit.lean)
+gives [exactness for a unitarizable middle term](../../CombUnipotent/Howe/IntegralExact.lean).
+See the [row maps](../../CombUnipotent/Howe/IntegralRowMap.lean)
+and [twisted metric and dual](../../CombUnipotent/Howe/IntegralRowMetric.lean)
+for the application to extended paintings.
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
