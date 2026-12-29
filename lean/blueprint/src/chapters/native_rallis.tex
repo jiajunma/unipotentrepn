@@ -1043,3 +1043,188 @@ of coinvariants have the Hausdorff quotient topology.
   The sum with equality forces the equalities in the individual
   comparisons, which give the triples on the actual quotient spaces.
 \end{proof}
+
+\section{One real induction comparison for each character}
+
+\begin{lemma}[Comparison of normalized charts]
+  \label{lem:native_rallis_real_equiv}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.InducedCharts.genuine}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.InducedCharts.strong}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.integral_data_equiv, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.transport_assignment}
+  \leanok
+  \uses{thm:native_rallis_doubling}
+  For the characters in (7.21), the target of the small normalized
+  chart for a smooth pair is genuine and strongly continuous.
+  Two integral presentations with the same source, pairing and
+  scalar target have equivariantly isomorphic induced spaces. Their
+  associated classes agree.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the diagonal transformation law and continuity on the compact
+  realization. The two compact pairings have identical integral
+  radicals. Compare the presentations through the identity on the
+  scalar sections and apply exactness to the resulting equivalence.
+\end{proof}
+
+\begin{theorem}[Real induction on one model]
+  \label{thm:native_rallis_real_charts}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.wave_of_transfer, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.transfer_along, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.transfer_from_chart}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.RealInduction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.of_real_induction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.to_real_induction}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.transfer_iff_real_induction}
+  \leanok
+  \uses{lem:native_rallis_real_equiv,lem:native_rallis_cycles}
+  Assume a smooth paired source in the range of Theorem 7.12 with
+  source ranks in the prescribed fibre span. Parabolic transfer on
+  all normalized charts is equivalent to the existence, for each
+  character, of one chart with the real source and target cycle data
+  and the induction comparison of the appendix.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Encode the given source ranks and apply the source comparison,
+  real induction and target comparison in order. Conversely, genuine
+  strongly continuous actions have the adjoint covariance needed
+  for the comparison on one model. Transport the target assignment
+  to every other model by the preceding lemma.
+\end{proof}
+
+\begin{theorem}[Ranks, weak sums and measured triples]
+  \label{thm:native_rallis_real_outputs}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.source_of_ranks, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.total_of_ranks}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.total_real, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.measured_real, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.marked_real}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_real}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.outputs_real_direct, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_outputs}
+  \leanok
+  \uses{thm:native_rallis_real_charts,thm:native_rallis_dense_actual,thm:native_rallis_filtered}
+  Under the same source and range hypotheses use one real induction
+  comparison per character. Only for $s=C^*$ assume the strict
+  sequence of Lemma 7.9(d). Source ranks suffice for the total weak
+  equality on measured second quotients. For separate determinant
+  tests assume the full lift bounds. These bounds in all types
+  yield the actual triples. On marked sources they follow from the
+  source hypothesis. For the latter result the character assumption
+  on the doubled group need only be supplied if $s=C^*$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the residual case recover an auxiliary measured source from
+  the actual ranks of the genuine representation. Its forgetful image
+  suffices to bound the smaller lifts. In all other cases use the
+  dense injection. Separate the tests by their upper bounds and
+  apply the measured comparison on the actual integral quotients.
+\end{proof}
+
+\section{A sufficient estimate for the direct Rallis sums}
+
+\begin{lemma}[Summing successive corrections]
+  \label{lem:native_rallis_dilation_series}
+  \lean{BMSZ.Analysis.StarExact.Dilation.psum, BMSZ.Analysis.StarExact.Dilation.partial_bound, BMSZ.Analysis.StarExact.Dilation.convergent}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Estimates, BMSZ.Analysis.StarExact.Dilation.rest, BMSZ.Analysis.StarExact.Dilation.rescale}
+  \lean{BMSZ.Analysis.StarExact.Dilation.rapid}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Lifts, BMSZ.Analysis.StarExact.Dilation.corrections, BMSZ.Analysis.StarExact.Dilation.lift}
+  \leanok
+  Let $Q_n$ be residual operators on a normed space. Suppose they
+  preserve bounds of every order with the same factor $c$, and
+  improve a bound of order $m+1$ to one of order $m$ with factor
+  $2^{-n}c$. The bound of order zero dominates the norm. If $x$ has
+  bounds of all orders, set $x_0=x$ and $x_{n+1}=Q_n x_n$. Then
+  $\sum_n r^n\lVert x_n\rVert$ converges for every $r\geq 0$.
+  If $L b_n(v)=j(v-Q_n v)$ for continuous linear maps $L,j$, and
+  each continuous seminorm of $b_n(v)$ is bounded by
+  $A r^n\lVert v\rVert$, then $j(x)$ belongs to the range of $L$,
+  provided its domain is complete and polynormable and its target
+  Hausdorff.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose $k$ such that $2^{-k}rc<1$. The fixed order estimate gives
+  geometric convergence with weight $2^{-k}r$ at order $k$. Each
+  application of the gain doubles the allowed weight and lowers the
+  order by one. The series of lifts is Cauchy in every seminorm.
+  Its image telescopes to $j(x)$.
+\end{proof}
+
+\begin{lemma}[Compact convolution]
+  \label{lem:native_rallis_dilation_kernel}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Covariant, BMSZ.Analysis.StarExact.Dilation.Derivative, BMSZ.Analysis.StarExact.Dilation.Bound}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Bound.zero, BMSZ.Analysis.StarExact.Dilation.Bound.one, BMSZ.Analysis.StarExact.Dilation.Bound.mono}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Derivative.covariant, BMSZ.Analysis.StarExact.Dilation.initial}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Step, BMSZ.Analysis.StarExact.Dilation.Step.estimates, BMSZ.Analysis.StarExact.Dilation.Step.onto}
+  \lean{BMSZ.Analysis.StarExact.Dilation.convolve, BMSZ.Analysis.StarExact.Dilation.convolve_apply, BMSZ.Analysis.StarExact.Dilation.Covariant.convolve}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Derivative.convolve}
+  \lean{BMSZ.Analysis.StarExact.Dilation.error, BMSZ.Analysis.StarExact.Dilation.Moments, BMSZ.Analysis.StarExact.Dilation.sup_bound}
+  \lean{BMSZ.Analysis.StarExact.Dilation.error_formula}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Variation, BMSZ.Analysis.StarExact.Dilation.Moments.approximate, BMSZ.Analysis.StarExact.Dilation.Moments.step}
+  \leanok
+  \uses{lem:native_rallis_dilation_series}
+  On a compact group $K$ fix a stabilizer character, a finite set of
+  one-parameter subgroups and a continuous displacement function $\delta$.
+  Suppose the functions $\phi_n$ have the section transformation law,
+  uniformly bounded absolute integrals and
+  \[
+    \int_K\phi_n(k)b(k)\,dk=1,\qquad
+    \int_K|\phi_n(k)|\delta(k)\,dk\leq C2^{-n}.
+  \]
+  If $|b(k)f(z)-f(k^{-1}z)|\leq A\delta(k)a$ for all sections with
+  their values and indicated first derivatives bounded by $a$, then
+  $Q_n f=f-\phi_n*f$ satisfy the preceding estimates on smooth sections.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the displayed normalization to subtract inside the integral.
+  The first moment gives the gain in the supremum norm. Differentiate
+  under the integral in the right directions. Each derivative has the
+  original transformation law and the convolution commutes with it.
+  Iterate over the fixed finite set of directions.
+\end{proof}
+
+\begin{lemma}[Lifts of compact translates]
+  \label{lem:native_rallis_dilation_lift}
+  \lean{BMSZ.Analysis.StarExact.Dilation.move, BMSZ.Analysis.StarExact.Dilation.move_continuous, BMSZ.Analysis.StarExact.Dilation.compact_integrable}
+  \lean{BMSZ.Analysis.StarExact.Dilation.integral_move, BMSZ.Analysis.StarExact.Dilation.lift_move}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Translates, BMSZ.Analysis.StarExact.Dilation.Translates.lifts, BMSZ.Analysis.StarExact.Dilation.lift_sections}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.power_cost, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.dilated_cost}
+  \leanok
+  \uses{lem:native_rallis_dilation_kernel}
+  Suppose the compact translates of the kernels lift continuously in
+  the compact parameter, with at most exponential growth in $n$ for
+  each seminorm of the source Fr\'echet space. Then every smooth
+  section lifts. In a moderate representation of the doubled group
+  the stated growth bound holds for compact translates of
+  $w_n\pi(g^n)v$ with $|w_n|\leq A r^n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Integrate the lifted translates against the continuous section on
+  $K$. The resulting corrections have the required cost in each
+  seminorm. For powers of a fixed element use the Cartan mass
+  triangle inequality, allowing its fixed additive error at each step.
+\end{proof}
+
+\begin{theorem}[Concentration in the scalar model]
+  \label{thm:native_rallis_dilation}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Concentrates, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.move_formula, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lift_scalar}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.onto_of_concentration}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.of_concentration}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.doubling_of_concentration}
+  \leanok
+  \uses{lem:native_rallis_dilation_lift,thm:native_rallis_compact,thm:native_rallis_dense_doubling}
+  For $s\ne C^*$ assume for each normalized scalar series that a
+  compact-finite section $v$ has normalized translates
+  $\phi_n=w_n\pi(g^n)v$ with the compact estimates above and
+  $|w_n|\leq A r^n$. These are estimates on the scalar series alone.
+  They suffice for the full direct isomorphism of Lemma 7.9 and hence
+  for Theorem 7.12 on the fixed blocks with a smooth pair, the
+  coefficient bound and $\mu>-\kappa-1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In each summand lift the one compact-finite vector through the
+  joint Frobenius map. Equivariance lifts its translates, and the
+  upper oscillator quotients have moderate growth. The preceding
+  lemma gives a preimage of every smooth section in each summand.
+  Add the finitely many lifts, use injectivity and apply the direct
+  integral comparison. The concentration estimates must still be
+  verified in the scalar models.
+\end{proof}

@@ -1,0 +1,106 @@
+\chapter{Associated cycles for both central characters}
+\label{chap:ac_mixed}
+
+Fix a classical compact cover and a nilpotent partition. Write $R$
+for the polynomial ring with a variable for each ambient linear
+form and $I$ for the orbit rank ideal on the Cartan slice. The
+stabilizer presentation retains the action of the whole cover.
+
+\begin{lemma}[The complex action]
+  \label{lem:ac_local}
+  \lean{BMSZ.AC.Mixed.LocallyAlgebraic, BMSZ.AC.Mixed.local_of_rational, BMSZ.AC.Mixed.vector_expansion}
+  \lean{BMSZ.AC.Mixed.local_iff}
+  \lean{BMSZ.AC.Mixed.compatible_left, BMSZ.AC.Mixed.compatible_right, BMSZ.AC.Mixed.rational_left}
+  \lean{BMSZ.AC.Mixed.rational_right}
+  \lean{BMSZ.AC.Mixed.Domain, BMSZ.AC.Mixed.domain_iff, BMSZ.AC.Mixed.domain_zero}
+  \lean{BMSZ.AC.Mixed.domain_stable, BMSZ.AC.Mixed.domain_short}
+  \leanok
+  \uses{def:ac_module,lem:ac_kernel_sheets}
+  A compatible action on a complex module is rational in the two
+  cover coordinates exactly when each vector has finite-dimensional
+  orbit span and regular scalar coefficients. The class of Noetherian
+  equivariant modules killed by some power of $I$ with such an action
+  is closed under equivariant submodules and quotients.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two polynomial coefficient vectors take values in fixed
+  finite-dimensional spaces. Conversely take a basis of the orbit
+  span, extend each coordinate linearly and multiply by the vacuum
+  character. Expand each resulting scalar function into its matrix
+  and vacuum parts and recombine the coordinates. Under an injection
+  compose both coefficient vectors with a linear retraction. Under a
+  surjection apply the two expansions to any lift. The group laws and
+  semilinearity follow from the given equivariant maps. A common
+  annihilating power passes to each term.
+\end{proof}
+
+\begin{theorem}[The additive assignment in Section 8.1]
+  \label{thm:ac_mixed}
+  \lean{BMSZ.AC.Mixed.OnSlice, BMSZ.AC.Mixed.onSlice_of_reduced, BMSZ.AC.Mixed.OnSlice.noetherian}
+  \lean{BMSZ.AC.Mixed.onSlice_valid, BMSZ.AC.Mixed.reduced_valid}
+  \lean{BMSZ.AC.Mixed.reduced_zero, BMSZ.AC.Mixed.reduced_pos, BMSZ.AC.Mixed.reduced_add}
+  \lean{BMSZ.AC.Mixed.read, BMSZ.AC.Mixed.read_eq, BMSZ.AC.Mixed.read_zero}
+  \lean{BMSZ.AC.Mixed.read_pos, BMSZ.AC.Mixed.read_add, BMSZ.AC.Mixed.data}
+  \lean{BMSZ.AC.Mixed.classes, BMSZ.AC.Mixed.domain, BMSZ.AC.Mixed.thin}
+  \lean{BMSZ.AC.Mixed.exact, BMSZ.AC.Mixed.layers, BMSZ.AC.Mixed.source_layers}
+  \lean{BMSZ.AC.Mixed.matching}
+  \leanok
+  \uses{lem:ac_local,thm:ac_layers,prop:orbit_reduced,lem:ac_fibre_move}
+  Every finite module over the actual slice ring with a rational
+  compatible action and $I^mN=0$ has a valid positive class
+  \[
+     C(N)=\sum_{i=0}^{m-1}\sum_e
+     [ (I^iN/I^{i+1}N)\otimes_R\mathbf C_e ].
+  \]
+  The sum is additive on short exact sequences, independent of the
+  killing exponent and equal to the former assignment on the matching
+  character. The formula includes zero exponents and empty lists.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The slice equations turn the action of every variable into a linear
+  combination of the actions of one finite basis of variables. This
+  gives Noetherianity. On a module killed by $I$, the fibre actions are
+  regular and the exact sequence on an open orbit gives exactly a
+  defining relation in the stabilizer group. For $L\subset N$ put
+  $U=L\cap IN$. In the sequence for $IN$ the left term is $U$, and
+  in the sequence for $N/IN$ it is $L/U$. Compare the former with
+  $IL$ and the latter with $L/IL$. The correction $U/IL$ is killed
+  by $I$ and cancels by reduced additivity. Induction on the bound
+  now gives additivity. Expanding along the powers gives the formula
+  for every bound. Compare the reduced class on each layer to recover
+  the matching formula.
+\end{proof}
+
+\begin{theorem}[Restriction and good filtrations]
+  \label{thm:ac_mixed_restrict}
+  \lean{BMSZ.AC.Mixed.value_equiv, BMSZ.AC.Mixed.zeroth, BMSZ.AC.Mixed.zeroth_apply}
+  \lean{BMSZ.AC.Mixed.reduction, BMSZ.AC.Mixed.first_fibres}
+  \lean{BMSZ.AC.Mixed.collapse, BMSZ.AC.Mixed.ordinary, BMSZ.AC.Mixed.lemma_8_13}
+  \lean{BMSZ.AC.Mixed.restrict_8_13, BMSZ.AC.Mixed.tensor_8_13, BMSZ.AC.Mixed.valid_graded}
+  \lean{BMSZ.AC.Mixed.independent}
+  \leanok
+  \uses{thm:ac_mixed,thm:ac_restrict,thm:ac_boundary,thm:ac_independence}
+  For every occurring shape let $I$ now denote the actual slice
+  ideal. Suppose that $N$ is a bounded finite equivariant module on
+  the slice and $IN$ vanishes off the orbit boundary. Then
+  $C(N)=C(N/IN)=C((R/I)\otimes_R N)$, as in Lemma 8.13. For two compatible good
+  filtrations of the same algebraic module, boundedness for one
+  implies boundedness and equality of the graded classes for both.
+  The two characters of the covering kernel may occur simultaneously.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Identify the rank and slice ideals. At every top orbit representative
+  a denominator invertible at the point kills each given element of
+  $IN$, so every positive layer has zero fibre. Identify $I^0N$ with
+  $N$ and pass to the quotient, with the same action on representatives.
+  The canonical tensor quotient
+  map takes $\bar p\otimes z$ to $[pz]$. Semilinearity gives the
+  diagonal action under this map.
+  For two good filtrations the comparison of the intersections transfers
+  the support power. Both graded actions are rational and their modules
+  are Noetherian. Apply the additive comparison of good filtrations
+  with the full assignment just constructed.
+\end{proof}
