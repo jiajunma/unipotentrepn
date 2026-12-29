@@ -985,6 +985,37 @@
   since a second application of a generator undoes the first.
 \end{proof}
 
+\begin{lemma}[Singular vectors and root operators in a highest quotient]
+  \label{lem:av_singular_relations}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.borel_span, BMSZ.Counting.Continuation.AV.Flag.Roots.singular_relations}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.root_action, BMSZ.Counting.Continuation.AV.Flag.Roots.pair_action, BMSZ.Counting.Continuation.AV.Flag.Roots.coroot_steps}
+  \lean{BMSZ.Counting.Continuation.AV.StringOperator.weight_after_string, BMSZ.Counting.Continuation.AV.StringOperator.nonnegative_integral, BMSZ.Counting.Continuation.AV.StringOperator.descending_weight_lt}
+  \leanok
+  \uses{lem:av_borel_sign,lem:av_simple_lowering,lem:av_root_string,lem:av_verma_generator}
+  In any module for the enveloping algebra, a weight vector of
+  weight $\mu$ killed by every positive root line satisfies all
+  the defining Verma relations at parameter $\mu+\rho$.
+  For a normalized pair of root operators $E,F$, first applying
+  $E^k$ and then $F^{k+m}$ shifts the Cartan weight by $-m\alpha$.
+  At an integral dominant weight the coroot value is a natural
+  number $m$. Subtracting $(m+1)\alpha$ strictly decreases the
+  real part on every Cartan direction with
+  $\operatorname{Re}\alpha(H)\ge 1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The Cartan and the positive root lines span the Borel.
+  Indeed their span together with the negative lines is the whole
+  Lie algebra by the generalized weight decomposition. Independence
+  of the negative lines modulo the Borel gives the assertion.
+  The relations on a given vector form a linear subspace of the
+  Borel, so it suffices to test those spanning vectors.
+  Apply the module action to the Cartan and root brackets,
+  and apply the weight shift formula to the two powers in order.
+  A negative integer would violate dominance. The strict decrease
+  follows by multiplying the positive real part by $m+1$.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
