@@ -2556,6 +2556,17 @@ import CombUnipotent.Cartans.RealMatrixPacketRestrictions
 import CombUnipotent.Cartans.RealMatrixPacketRows
 import CombUnipotent.Cartans.RealMatrixPacketSingular
 import CombUnipotent.Cartans.RealMatrixPacketWallEvaluation
+import CombUnipotent.Cartans.PacketSourceDegree
+import CombUnipotent.Cartans.PacketSourceThreshold
+import CombUnipotent.Cartans.PacketSourceProjection
+import CombUnipotent.Cartans.PacketSourceReturn
+import CombUnipotent.Cartans.PacketSourceCells
+import CombUnipotent.Cartans.PacketSource
+import CombUnipotent.Cartans.PacketSourceJ
+import CombUnipotent.Cartans.PacketSourceLeft
+import CombUnipotent.Cartans.PacketSourceTrace
+import CombUnipotent.Cartans.PacketSourceTensor
+import CombUnipotent.Cartans.PacketSourceReal
 import CombUnipotent.Cartans.RealParameterCasian
 import CombUnipotent.Cartans.RealParameterCoherentChart
 import CombUnipotent.Cartans.RealParameterComparison

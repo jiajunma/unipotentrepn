@@ -1,0 +1,456 @@
+\chapter{The maximal primitive ideal and the classical packet cutoff}
+\label{chap:packet_source}
+
+Fix a packet as in Definition~\ref{def:packet}. Here $W$ is the ambient
+Weyl group on the highest weight side, $G=W(\Lambda)$ the integral
+group, $H=W_\nu$ the weight stabilizer and $\phi:H\hookrightarrow G$
+its inclusion. Put
+\[
+   m_l=\dim(\sigma_l^H),\qquad
+   f_l=[\sigma_l]_{\rm LR},\qquad
+   l^-=\text{the label of }\sigma_l\otimes{\rm sgn}_G .
+\]
+Write $b(l)$ for the first polynomial degree of $\sigma_l$
+(the $a$ of Counting v4 (3.14)), and $s(f)$ for the unique special
+label of family $f$. Thus $b(s(f_l))$ need not equal $b(l)$.
+An allowed label satisfies the orbit condition of Counting
+Definition 3.31. An active one also satisfies $m_l\ne0$.
+
+Use the two regular continuation modules and singular
+highest weight values of Proposition~\ref{prop:matrix_full_input},
+and the regular highest weight order comparison of
+Barbasch--Vogan, Proposition 2.9, as in
+Proposition~\ref{prop:matrix_double_order}.
+The symbol arguments use the classical orthogonal and symplectic
+packet coordinates, including the specified covering
+and quaternionic cases. They give no assertion of multiplicity
+one for exceptional Weyl groups.
+
+\section{The numerical minimum before imposing an orbit condition}
+
+\begin{lemma}[Absolute symbol degrees]
+  \label{lem:packet_symbol_degree}
+  \lean{BMSZ.Theory.Packet.Source.degree, BMSZ.Theory.Packet.Source.pad, BMSZ.Theory.Packet.Source.pad_min, BMSZ.Theory.Packet.Source.step, BMSZ.Theory.Packet.Source.stable, BMSZ.Theory.Packet.Source.degree_eq, BMSZ.Theory.Packet.Source.gap_eq, BMSZ.Theory.Packet.Source.degree_swap, BMSZ.Theory.Packet.Source.floor, BMSZ.Theory.Packet.Source.floor_iff, BMSZ.Theory.Packet.Source.direct_bound}
+  \lean{BMSZ.Theory.Packet.Source.twice_sorted, BMSZ.Theory.Packet.Source.degree_seed, BMSZ.Theory.Packet.Source.floor_formula}
+  \leanok
+  \uses{thm:cut_once,lem:both_orders}
+  In one integral factor with defect $e\in\{0,1\}$, pad the symbol
+  of a bipartition $p$ to length $2w+e$, where $w$ is its larger
+  first row length. Subtract the doubled degree of the empty symbol
+  with the same padding, and call the result $d(p)$. For every
+  bipartition with positive stabilizer multiplicity before truncation,
+  \[
+    d(p)\ \geq\ d(p_0)+\sum_t m_t(m_t-1)=:d_0 ,
+  \]
+  with $p_0$ the initial symbol of signed rank $k$,
+  $d(p_0)=2k(k-1+e)$, and $m_t$ the symmetric block sizes
+  of Theorem~\ref{thm:cut_once}. The eventual truncation test is
+  equivalent to equality here.
+\end{lemma}
+\begin{proof}
+  \leanok
+  After position $2w-1$, entry $n$ equals
+  $-\lfloor(n+e)/2\rfloor$ and is minimal among the first $n+1$
+  entries. Adjoining it adds $2n$ times this entry to the doubled
+  degree. These increments cancel for any two sufficiently padded
+  symbols. Thus a difference of degrees at a common large padding
+  is $d(p)-d(q)$. Apply the walk bound to a walk witnessing the
+  multiplicity. For a restriction of type $D$ the reversed order
+  can supply the witness. The two degrees agree by row interchange
+  at a common even padding. For the initial symbol and the empty
+  symbol the entries are already weakly decreasing. The doubled
+  degree of such a list $f$ is $2\sum_i i f_i$. The initial
+  symbol raises exactly the entries $2j+e$ for $0\le j<k$,
+  giving $2k(k-1+e)$. This also treats an empty factor.
+\end{proof}
+
+\begin{lemma}[The sharp minimum for the actual stabilizer]
+  \label{lem:packet_minimum}
+  \lean{BMSZ.Theory.Packet.Source.threshold, BMSZ.Theory.Packet.Source.score, BMSZ.Theory.Packet.Source.positive, BMSZ.Theory.Packet.Source.attained}
+  \leanok
+  \uses{lem:packet_symbol_degree,def:cc_catalogue,thm:direct_cell}
+  Let $q(l)$ denote the sum of the two symbol degrees in the code
+  of $l$, before the final sign twist. Let $q_0$ be the sum of
+  the two lower bounds $d_0$. If $m_l\ne0$, then $q(l)\ge q_0$,
+  and the two truncation tests hold exactly when $q(l)=q_0$.
+  This minimum is attained by some label with $m_l\ne0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The restriction of the given constituent embeds in the
+  restriction of the ordered pair. Both factors of the resulting
+  multiplicity product are positive. Their two nonnegative
+  excesses sum to zero precisely when each is zero.
+  For attainment take the special direct label of
+  Theorem~\ref{thm:direct_cell}. Use the catalogue in the reverse
+  direction with the prescribed branches. Its multiplicity is
+  one and it passes both tests. This keeps track of the
+  chosen constituent on a split diagonal.
+\end{proof}
+
+\section{Translation and the primitive ideal comparison}
+
+\begin{lemma}[The exact matrix of translation out]
+  \label{lem:packet_regular_projection}
+  \lean{BMSZ.Theory.Packet.Source.Nearest, BMSZ.Theory.Packet.Source.nearest, BMSZ.Theory.Packet.Source.Extremes, BMSZ.Theory.Packet.Source.difference, BMSZ.Theory.Packet.Source.Extremes.inj, BMSZ.Theory.Packet.Source.Extremes.multiplicity, BMSZ.Theory.Packet.Source.Extremes.outside, BMSZ.Theory.Packet.Source.Extremes.projection, BMSZ.Theory.Packet.Source.Extremes.formula}
+  \leanok
+  \uses{lem:matrix_extremal,lem:matrix_return}
+  Write $v(\lambda)$ for evaluation of a coherent family $v$.
+  Suppose $\mu=\nu+\eta$ is regular and satisfies the separation
+  inequality in Lemma~\ref{lem:matrix_distant}. Use the faithful
+  stabilizer action on the coset and a finite-dimensional tensor
+  factor $F_\eta$ of extremal weight $\eta$ in which all extremal
+  weights have multiplicity one. Then
+  \[
+    {\rm pr}_{\mu}(F_\eta\otimes v(\nu))
+       = \left(\sum_{s\in H}\phi(s)v\right)(\mu).
+  \]
+  Consequently the matrix of projected composition multiplicities
+  in the regular basis is the unnormalized stabilizer sum.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand by the coherent tensor equation. The norm bound and
+  separation show that a surviving weight has the form
+  $\phi(s)^{-1}\mu-\nu$. These weights are distinct by regularity
+  and faithfulness. They are the stabilizer translates of $\eta$,
+  each occurring once. Reindex by $s$ and apply equivariance of
+  evaluation. Additivity on a composition series and injectivity
+  of regular evaluation give the second statement. Existence of
+  a regular separated point uses Lemma~\ref{lem:matrix_distant}.
+  To interpret a particular composition series the regular
+  evaluation and its chosen basis must refer to that same point.
+\end{proof}
+
+\begin{lemma}[Return at the greatest annihilator]
+  \label{lem:packet_greatest}
+  \lean{BMSZ.Theory.Packet.Source.Out, BMSZ.Theory.Packet.Source.Out.Maximal, BMSZ.Theory.Packet.Source.detects, BMSZ.Theory.Packet.Source.occurs, BMSZ.Theory.Packet.Source.Out.mem, BMSZ.Theory.Packet.Source.Out.alive, BMSZ.Theory.Packet.Source.Out.transfer, BMSZ.Theory.Packet.Source.Out.Maximal.reaches_top, BMSZ.Theory.Packet.Source.Out.Maximal.inside, BMSZ.Theory.Packet.Source.Out.Maximal.top_label, BMSZ.Theory.Packet.Source.Out.lift}
+  \leanok
+  \uses{lem:packet_regular_projection,lem:matrix_wall_tensor,lem:matrix_wall_transfer,lem:matrix_double_rows}
+  Let $Y_k$ be the singular highest weight values, and call $k$
+  live if $Y_k\ne0$. Choose $t$ at the greatest primitive ideal
+  $I_\nu$. Use the usual adjunction surjection of the tensor
+  product out of $Y_t$ onto the corresponding regular simple.
+  Every live $k$ reaches $t$ in the double order.
+  The stabilizer sum at $t$ has a nonzero entry within its own
+  double cell. Every constituent with $m_l\ne0$ occurs in a
+  double cell with a live index, provided every constituent occurs
+  somewhere on the regular side.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $\operatorname{Ann}Y_k\subseteq\operatorname{Ann}Y_t$,
+  the matrix entries of the tensor algebra map give the same
+  inclusion after tensoring. The annihilator of the whole tensor
+  product at $k$ is therefore contained in that of the regular
+  simple at $t$. Primeness applied to a composition series
+  supplies a factor with this inclusion. Separation by central
+  characters excludes discarded factors. Its index $u$ reaches
+  $t$ on the left by the regular primitive ideal order, and the
+  nonzero projected coefficient gives a right step from $k$
+  to $u$. With $k=t$ this gives a return in the same double cell.
+
+  A stabilizer sum on a double cell is nonzero exactly when
+  there is an invariant vector, since it sends an invariant
+  vector to $|H|$ times that vector. Decompose the multiplicity
+  of invariants by irreducible constituents. Restriction of a
+  matrix entry to indices within the cell commutes with summing.
+  Such a nonzero entry requires a nonzero source $Y_k$.
+\end{proof}
+
+\section{Family order and the sharp geometric condition}
+
+\begin{lemma}[Comparison of special degrees]
+  \label{lem:packet_compare}
+  \lean{BMSZ.Theory.Packet.Source.Cells, BMSZ.Theory.Packet.Source.Cells.cover, BMSZ.Theory.Packet.Source.Cells.separate, BMSZ.Theory.Packet.Source.Cells.families, BMSZ.Theory.Packet.Source.Cells.occurs_above, BMSZ.Theory.Packet.Source.Cells.strict, BMSZ.Theory.Packet.Source.Cells.compare}
+  \leanok
+  \uses{lem:cc_goldie,lem:matrix_double_rows,lem:packet_minimum}
+  Use the two directions of Definition 3.20 to read the family
+  order on double cells. Use the unique special label and the
+  lowest degree in a generated span of Joseph and Barbasch--Vogan
+  (Counting Proposition 3.22), the Goldie map of
+  Lemma~\ref{lem:cc_goldie}, separation of classical double cells
+  by descent sets as in FJMN, and reversal of order under sign
+  from Barbasch--Vogan, Proposition 2.25.
+  The classical symbol input on \emph{all} labels is
+  \[
+        q(l)=2b\bigl(s(f_{l^-})\bigr).
+  \]
+  This is the symbol formula for the family degree in the
+  convention of Chapter~\ref{chap:cell_symbols}, with the sign
+  in the packet labelling removed. Then $f_l\le f_m$
+  implies $q(l)\ge q(m)$, with equality exactly if $f_l=f_m$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The Goldie map identifies the descent sets with the
+  $\tau$-invariant, so equality of these invariants separates
+  the special representations. Sign acts involutively, by
+  generation by simple reflections and the character identity.
+  If $f_l<f_m$ and $l$ is special, choose witnessing cells.
+  Restriction of the filtration of the generated span to $G$
+  shows that $\sigma_m$ occurs there. As it is distinct from
+  $\sigma_l$, the lowest degree property gives $b(l)<b(m)$.
+  Apply this to the special representatives after the sign twist
+  and use reversal twice.
+\end{proof}
+
+\begin{proposition}[The family order input]
+  \label{prop:packet_source_order}
+  \lean{BMSZ.Theory.Packet.Source.zeros, BMSZ.Theory.Packet.Source.reverse, BMSZ.Theory.Packet.Source.Geometry, BMSZ.Theory.Packet.Source.Geometry.cut_iff, BMSZ.Theory.Packet.Source.Geometry.simple_step, BMSZ.Theory.Packet.Source.Geometry.right_step, BMSZ.Theory.Packet.Source.Geometry.monotone, BMSZ.Theory.Packet.Source.Geometry.familyOrder}
+  \leanok
+  \uses{lem:packet_compare,lem:matrix_wall_transfer,prop:matrix_double_order}
+  Write $X(f)$ for the closure of the Springer orbit of $s(f)$
+  after induction to $W$. Use Joseph's theorem (Counting
+  Proposition 3.26) on the regular modules and the nonzero
+  simple wall values. Assume the usual associated variety
+  inclusion for tensoring the whole module by a finite-dimensional
+  factor. Then $f_l\le f_m$ implies $X(f_m)\subseteq X(f_l)$.
+  In particular the packet satisfies the family order condition.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The common zero set of principal symbols reverses inclusion of
+  ideals. This handles a left arrow by the regular primitive ideal
+  order. For a simple right reflection a vanishing wall value
+  gives only the negative diagonal. Otherwise use the projected
+  tensor series. Every nonzero entry gives a regular composition
+  factor whose annihilator contains that of the tensor product.
+  Hence its variety lies in the variety of the singular source,
+  which Joseph identifies with the initial closure. The span
+  of indices whose closures lie in a prescribed closure is stable
+  under every such reflection, hence under $G$. Follow the two
+  kinds of arrows and read the family order. The allowed set is
+  given by inclusion in $\operatorname{AV}(I_\nu)$ and is therefore
+  upward closed.
+\end{proof}
+
+\begin{theorem}[Geometric cutoff and counting]
+  \label{thm:packet_source_count}
+  \lean{BMSZ.Theory.Packet.Source.Geometry.Hotta, BMSZ.Theory.Packet.Source.Geometry.maximum, BMSZ.Theory.Packet.Source.Geometry.top_iff, BMSZ.Theory.Packet.Source.Geometry.top_degree, BMSZ.Theory.Packet.Source.Geometry.geometricCut, BMSZ.Theory.Packet.Source.Geometry.count}
+  \leanok
+  \uses{lem:packet_minimum,lem:packet_greatest,lem:packet_compare,prop:packet_source_order,prop:matrix_regular_characters}
+  Assume Joseph's formula $\operatorname{AV}(I_\nu)=X(f_t)$,
+  where $f_t$ is the family of the double cell through $t$,
+  and Hotta's dimension formula
+  $\dim X(f)+2b(s(f))=2|\Delta^+|$, with dimension monotone
+  for inclusion. For every $m_l\ne0$,
+  \[
+    l\text{ is allowed}
+       \quad\Longleftrightarrow\quad f_l=f_t
+       \quad\Longleftrightarrow\quad q(l)=q_0 .
+  \]
+  With the weak dual cells and regular character restrictions of
+  Proposition~\ref{prop:matrix_regular_characters} this yields
+  $|U|$ equal to the computed count for the prescribed real form
+  and branch.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By Lemma~\ref{lem:packet_greatest}, $f_l\le f_t$.
+  If the inequality is strict, $b(s(f_l))<b(s(f_t))$.
+  Hotta's formula forbids $X(f_l)\subseteq X(f_t)$.
+  Equality of families plainly suffices. Some label with nonzero
+  stabilizer multiplicity has family $f_t$ by the return argument.
+  Its score is minimal by Lemma~\ref{lem:packet_compare}, hence
+  equals $q_0$ by Lemma~\ref{lem:packet_minimum}. Apply the
+  equality test of Lemma~\ref{lem:packet_compare} to this label
+  and $l$. This proves the geometric cutoff required in the
+  regular character count. Use Proposition~\ref{prop:packet_source_order}
+  for the family order in that same count.
+\end{proof}
+
+\section{The three assertions of Proposition 3.33}
+
+\begin{lemma}[The two inductions]
+  \label{lem:packet_source_j}
+  \lean{BMSZ.Theory.Packet.Source.survives, BMSZ.Theory.Packet.Source.ambient, BMSZ.Theory.Packet.Source.Cells.Polynomial, BMSZ.Theory.Packet.Source.Cells.twist_mult, BMSZ.Theory.Packet.Source.Cells.special_weight, BMSZ.Theory.Packet.Source.Geometry.prop_3_33_mult, BMSZ.Theory.Packet.Source.Geometry.unique_special, BMSZ.Theory.Packet.Source.Geometry.special_degree, BMSZ.Theory.Packet.Source.Geometry.only_path, BMSZ.Theory.Packet.Source.Geometry.first, BMSZ.Theory.Packet.Source.Geometry.prop_3_33_j}
+  \leanok
+  \uses{thm:packet_source_count,lem:cc_goldie,prop:cc_thin}
+  Write $u=s(f_t)$. Truncating the induction of
+  $\operatorname{sgn}_G|_H$ to the families of doubled degree $q_0$
+  and twisting by $\operatorname{sgn}_G$ gives multiplicity one on
+  active labels and zero elsewhere. The unique special label in this
+  support is $u$. Interpret $b$ by first occurrence in the
+  common polynomial algebra and use univalence of special
+  representations as in Counting Section 3.6. Then
+  \[
+      j_H^G({\rm sgn}_G|_H)=\sigma_{u^-},
+      \qquad 2b(u^-)=q_0 .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The nonzero return column at $t$ cannot be negated by any
+  simple generator of $H$. The same descents are read on its
+  Goldie basis vector. The corresponding Goldie coordinate
+  is fixed, so averaging that vector has a nonzero coordinate.
+  This proves $m_u>0$. Use Theorem~\ref{thm:packet_source_count}
+  and Proposition~\ref{prop:cc_thin} to get $m_u=1$ and special
+  uniqueness. Tensoring both arguments in the character pairing
+  by sign identifies the multiplicity of $\sigma_{l^-}$ in the
+  induction with $m_l$, proving the truncated assertion.
+
+  In degree $d\le b(u^-)$ an intermediate label $a$ through
+  which the stabilizer sign occurs must satisfy
+  \[
+        q_0\le q(a^-)=2b(s(f_a))\le 2b(a)\le 2d\le q_0 .
+  \]
+  Equality forces $a$ to be special by the lowest degree
+  property. Then $a^-$ is special and active, hence $a=u^-$.
+  Resolving the degree $d$ polynomial module into simples shows
+  that the stabilizer sign first occurs once in degree $b(u^-)$.
+  The embeddings and the computed restriction multiplicity give
+  the defining conditions of $j$-induction.
+\end{proof}
+
+\begin{proposition}[No loss on the classical support]
+  \label{prop:packet_source_support}
+  \lean{BMSZ.Theory.Packet.Source.Geometry.jSupport, BMSZ.Theory.Packet.Source.Geometry.mem_jSupport, BMSZ.Theory.Packet.Source.Geometry.thin_on_support, BMSZ.Theory.Packet.Source.Geometry.weighted_eq_jSupport}
+  \leanok
+  \uses{lem:packet_source_j,prop:cc_retained_loss}
+  Define $T$ by the two tests in the truncated character, before
+  applying any associated-variety condition. A label $l$ belongs to
+  $T$ when the family of $l^-$ has doubled degree $q_0$ and
+  $\operatorname{sgn}_G|_H$ occurs in $\sigma_{l^-}|_H$.
+  Under the preceding classical hypotheses, membership in $T$
+  is equivalent to being active. The weight $m_l$ of each
+  member is one. For every choice of nonnegative integers $n_l$,
+  \[
+     \sum_{l\ \mathrm{allowed}} n_l m_l=\sum_{l\in T} n_l .
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The truncated multiplicity in Lemma~\ref{lem:packet_source_j} is
+  nonzero precisely on $T$, by its degree test and the parabolic
+  restriction test. That lemma computes this multiplicity as the
+  indicator of activity. On the active labels, the joint branching
+  computation gives $m_l=1$. The two excess terms of
+  Proposition~\ref{prop:cc_retained_loss} both vanish. This uses
+  the classical degree and branching formulae and makes no appeal
+  to the unrestricted assertion in the printed Proposition 3.33.
+\end{proof}
+
+\begin{lemma}[The strict inclusion step in Lemma 3.35]
+  \label{lem:packet_source_left}
+  \lean{BMSZ.Theory.Packet.Source.Into, BMSZ.Theory.Packet.Source.Into.down, BMSZ.Theory.Packet.Source.Into.node, BMSZ.Theory.Packet.Source.Into.coord, BMSZ.Theory.Packet.Source.Into.coeff, BMSZ.Theory.Packet.Source.Into.self, BMSZ.Theory.Packet.Source.Into.up, BMSZ.Theory.Packet.Source.Into.lemma_3_35, BMSZ.Theory.Packet.Source.Into.maximal_iff_label, BMSZ.Theory.Packet.Source.Into.left_iff, BMSZ.Theory.Packet.Source.Into.lemma_3_35_j}
+  \leanok
+  \uses{lem:packet_greatest,lem:packet_source_j,lem:packet_compare}
+  Use Jantzen translation into the wall, the simple descent
+  criterion and Joseph's formula for all live indices. Use the
+  strict drop of associated variety under strict inclusion of
+  primitive ideals (Borho--Kraft, Korollar 3.6). For every
+  live $k$ the three conditions below are equivalent.
+  \[
+    \operatorname{Ann}Y_k=I_\nu,\qquad D_k=D_t,\qquad
+    \sigma_{D_k}=\sigma_{D_t}.
+  \]
+  Equivalently, $\sigma_{D_k}\otimes{\rm sgn}_G$ is the
+  $j$-induction of $\operatorname{sgn}_G|_H$ in the same
+  reflection space. The left cell through $t$ consists of the
+  live indices of $D_t$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $k$ reaches $l$ on the left and $l$ is live, translate
+  the inclusion of regular annihilators into the wall. Primeness,
+  central separation, and the single projected factor at a live
+  index give survival of $k$ and inclusion of singular
+  annihilators. Conversely, the coordinate of a live index
+  in its double cell is fixed by the stabilizer. In the
+  stabilizer sum its row is $|H|$ on the diagonal and zero off
+  it. For two indices in the same double cell, apply translation
+  out to an inclusion of singular annihilators with live target.
+  The intermediate regular index is in that double cell and is
+  live by the left reach just proved. Its fixed row forces it
+  to coincide with the source.
+
+  Equality with $I_\nu$ gives double reachability both ways by
+  translation out. In the converse direction the two varieties
+  coincide by Joseph's formula. A proper inclusion in $I_\nu$
+  would contradict the strict drop theorem. This is the
+  additional strictness needed in the last sentence of the
+  printed proof. Equality of special labels recovers the
+  double cell by its descent sets. For the induction criterion,
+  the first degree of the stabilizer sign is unique. In that
+  degree its multiplicity is one, so any two intermediate
+  irreducibles giving the induction are isomorphic. Apply
+  Lemma~\ref{lem:packet_source_j}. Apply both directions of
+  the left reach comparison to obtain the last statement.
+\end{proof}
+
+\begin{proposition}[Character of the maximal left cell]
+  \label{prop:packet_source_trace}
+  \lean{BMSZ.Theory.Packet.Source.restrictedCell, BMSZ.Theory.Packet.Source.trace_cell, BMSZ.Theory.Packet.Source.Into.range_live, BMSZ.Theory.Packet.Source.Into.left, BMSZ.Theory.Packet.Source.Geometry.negative, BMSZ.Theory.Packet.Source.Geometry.dead, BMSZ.Theory.Packet.Source.Into.live, BMSZ.Theory.Packet.Source.Into.left_trace, BMSZ.Theory.Packet.Source.decomposition, BMSZ.Theory.Packet.Source.Into.weighted, BMSZ.Theory.Packet.Source.Into.prop_3_33_left}
+  \leanok
+  \uses{lem:packet_source_left,thm:packet_source_count,prop:cc_thin}
+  Assume the classical decomposition of the double cell $D_t$
+  in Counting Proposition 3.22(c). The character of the $W$-module
+  of its maximal left cell is
+  \[
+     \sum_{f_l=f_t}m_l\chi_{\operatorname{Ind}_G^W\sigma_l}
+     =\sum_{l\text{ active}}\chi_{\operatorname{Ind}_G^W\sigma_l}.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  On the generated basal span an index outside the cell cannot
+  return. Projection to the cell coordinates therefore realizes
+  the subquotient, with trace the sum of its diagonal entries.
+  Compute the trace of $(w,\phi(s))$ on the double cell and
+  average over $s$. At a dead column there is a simple stabilizer
+  reflection acting by negation. Right multiplication by this
+  reflection pairs the summands with their negatives. At a live
+  index the row functional is fixed by the stabilizer. The result
+  is the left cell trace by Lemma~\ref{lem:packet_source_left}.
+  Evaluating the same average on the decomposition gives the
+  weighted formula. Only for the second equality do we invoke
+  the geometric cutoff and the classical multiplicity bound.
+\end{proof}
+
+\section{Recognizing the selected real block}
+
+\begin{proposition}[Construction from the full block and additive classes]
+  \label{prop:packet_source_real}
+  \lean{BMSZ.Theory.Packet.Source.Classes, BMSZ.Theory.Packet.Source.Classes.projected, BMSZ.Theory.Packet.Source.Translation, BMSZ.Theory.Packet.Source.Translation.out, BMSZ.Theory.Packet.Source.Translation.count, BMSZ.Theory.Packet.Source.Uncut, BMSZ.Theory.Packet.Source.Uncut.variety, BMSZ.Theory.Packet.Source.Uncut.square, BMSZ.Theory.Packet.Source.Uncut.input, BMSZ.Theory.Packet.Source.Uncut.RegularFacts, BMSZ.Theory.Packet.Source.Uncut.geometry, BMSZ.Theory.Packet.Source.Uncut.count}
+  \leanok
+  \uses{lem:packet_regular_projection,prop:matrix_full_input,thm:packet_source_count}
+  On the highest weight side, give the unprojected finite tensor
+  series, with additive classes of its submodules projected to the
+  regular character. The projected class of a retained simple is
+  its regular evaluation, and a discarded simple projects to zero.
+  Identify the class of the entire product with the tensor action
+  in the coherent chart followed by projection.
+
+  On the real side start with the full singular block. Identify
+  $U$ with the irreducibles whose actual annihilator variety is
+  contained in $S=\operatorname{AV}(I_\nu)$. Define the packet
+  evaluation by reading those coordinates of full evaluation.
+  Use equality of the real and matched singular highest weight
+  annihilators, Joseph's formula for nonzero highest weight values,
+  and the remaining unrestricted block, simple wall, cell and
+  regular character inputs above. Then the count of
+  Theorem~\ref{thm:packet_source_count} holds without separate
+  assumptions identifying the projected translation matrix or
+  identifying the nonzero selected values with the target indices.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Additivity at each step of the composition series gives the
+  projected sum of regular evaluations by induction, including
+  the steps outside the block. Apply Lemma~\ref{lem:packet_regular_projection}.
+
+  If the value at a real index is the simple indexed by $u$, its
+  annihilator is that of the matched singular highest weight
+  module. This module is nonzero, and Joseph's formula identifies
+  its variety with the closure of the family of the matching index.
+  Thus $u$ belongs to the target if and only if this family passes
+  the orbit condition. On the basis of the selected span, either
+  the value is zero or it is a simple in the target. Hence projecting
+  to target coordinates and including back leaves evaluation
+  unchanged. Extend linearly to recover the evaluation square.
+  Apply Joseph's formula once more at the greatest annihilator
+  to use the same closure in the geometric cutoff and the real
+  count.
+\end{proof}
