@@ -509,6 +509,59 @@ string. In the transposed diagram $\mu$ it is a column.
   open set and coincides with the orbit through a point of intersection.
 \end{proof}
 
+\begin{theorem}[Counting, Lemma 2.7 on nilpotent orbits]
+  \label{thm:analytic_orbit}
+  \lean{BMSZ.Counting.DualGroup.AnalyticOrbit, BMSZ.Counting.DualGroup.analyticOrbit_iff, BMSZ.Counting.DualGroup.analyticOrbit_conjugate, BMSZ.Counting.DualGroup.analyticOrbit_representative}
+  \lean{BMSZ.Counting.DualGroup.analyticOrbit_nilpotent, BMSZ.Counting.DualGroup.orbit_parity_iff, BMSZ.Counting.DualGroup.orbit_cover_parity_iff}
+  \lean{BMSZ.Counting.DualGroup.jordanRows, BMSZ.Counting.DualGroup.rows_computed, BMSZ.Counting.DualGroup.analytic_orbit_iff, BMSZ.Counting.DualGroup.analytic_cover_iff}
+  \uses{thm:dual_completion, thm:dual_principal_orbit, thm:analytic_parity}
+  \leanok
+  Let $X$ be any nilpotent element in one of the dual Lie algebras
+  of the table. Quantify over the reference triple and a triple
+  representing the orbit of $X$ in Definition 2.4. For every row
+  except the covered unitary row, the orbit is analytically even
+  exactly when all positive Jordan rows have good parity as in
+  (2.2). In the covered unitary row the criterion is that all
+  positive rows have the same parity. Both tests can use the rows
+  computed from $X$ alone.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a principal triple by Theorem~\ref{thm:dual_principal_orbit}
+  and complete $X$ by Theorem~\ref{thm:dual_completion}. The
+  semisimplicity of the neutral half and the independence of
+  the chosen triples identify the group test with that in
+  Theorem~\ref{thm:analytic_parity}. Apply it to the positive
+  rows of $X$. The kernels of successive powers stabilize by the
+  dimension of the standard space, so the conjugate partition of
+  the column list up to that dimension gives precisely these rows.
+\end{proof}
+
+\begin{proposition}[Evenness of the adjoint grading]
+  \label{prop:dual_grading}
+  \lean{BMSZ.Counting.DualGroup.EvenGrading, BMSZ.Counting.DualGroup.even_of_weights, BMSZ.Counting.DualGroup.weights_of_even_linear, BMSZ.Counting.DualGroup.even_of_cells}
+  \lean{BMSZ.Counting.DualGroup.cells_of_even_linear}
+  \lean{BMSZ.Counting.DualGroup.EvenOrbit, BMSZ.Counting.DualGroup.AnalyticallyEven.even_grading, BMSZ.Counting.DualGroup.AnalyticOrbit.even, BMSZ.Counting.DualGroup.even_cover_iff_grading}
+  \lean{BMSZ.Counting.DualGroup.orbit_cover_even_iff, BMSZ.Counting.DualGroup.cover_grading_independent}
+  \uses{thm:analytic_orbit, lem:dual_rows, thm:diagonal_even}
+  \leanok
+  In the dual table analytic evenness implies evenness of the
+  adjoint grading. For the covered unitary row the converse
+  holds as well, as asserted in Lemma 2.7(b).
+\end{proposition}
+\begin{proof}
+  \leanok
+  In neutral eigenbases, a nonzero entry of an adjoint eigenvector
+  gives its eigenvalue as a difference of two neutral weights.
+  Analytic evenness forces the weights to have one common parity.
+  Conversely the dual Lie algebra of the covered unitary row is
+  the full endomorphism algebra, so every such difference occurs
+  on a matrix unit. An even grading therefore gives a common
+  parity of all neutral weights. Either common sign gives the
+  required equality in the quotient. This also covers the empty
+  diagram.
+\end{proof}
+
 \section{The two Weyl groups of a coset}
 
 \begin{lemma}[Counting (6.10)]

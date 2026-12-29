@@ -1,0 +1,170 @@
+\chapter{Canonical comparison of integral theta lifts}
+\label{chap:theta_comparison}
+
+Fix a normalized classical pair with source $A$, target $S$ and
+Schwartz model $W$. Let $\pi$ on $E$ be Casselman--Wallach and put
+$T=E\widehat\otimes W$. In JAMS (6.7)--(6.9) one uses a smooth
+contragredient pairing $J:E\times V\to\mathbb C$ and Haar measure
+$dg$ on $A$. Denote the integrated pairing by $I$ and its left
+radical by $R_I\subset T$. The second choice $J',dg',I'$ can have
+a different space $V'$, action, seminorms and bound. Each integral
+is assumed to exist with the continuity and absolute convergence
+in the definition of a matrix integral.
+
+\section{The quotient with fixed source}
+
+\begin{lemma}[Matching compact finite functionals]
+  \label{lem:theta_dual_matching}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.match_finite, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_matching}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.finite_match, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.compact_equiv}
+  \leanok
+  \uses{prop:native_integral_radicals}
+  The two spaces of compact finite dual vectors are uniquely
+  linearly isomorphic by equality of the functionals on $E$.
+  Write $dg'=a\,dg$. If $J(-,v)=J'(-,v')$ then for all $z\in T$
+  and $f\in W$,
+  \[
+     I'(z,v'\otimes f)=a I(z,v\otimes f).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a compact finite vector in $V'$ take a reproducing compact
+  coefficient. The corresponding operator on $E$ has finite rank.
+  Match the functional on that finite range by nondegeneracy and
+  average the matching vector in $V$ with the same coefficient.
+  The resulting vector is compact finite since the compact orbit
+  span embeds in the span of the translated functionals from $V'$.
+  Separation gives uniqueness and linearity, and the same argument
+  in the other direction gives surjectivity. The formula follows
+  from (6.7) and the Haar scalar on pure tensors. Extend by
+  continuity in the first variable.
+\end{proof}
+
+\begin{theorem}[Independence of the left radical]
+  \label{thm:theta_integral_comparison}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_kernel_le, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_kernel_eq, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.quotient_identity}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_equiv, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_projections, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_nonzero_iff}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.quotient_action_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_property_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_unitary_iff}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_simple_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.unitary_change_pairing}
+  \leanok
+  \uses{lem:theta_dual_matching,prop:native_integral_radicals,thm:native_prescribed}
+  One has $R_I=R_{I'}$ in the original completed tensor. There
+  is a unique equivariant topological isomorphism of the two
+  quotients sending each representative to its own class. It
+  commutes with the projections of Proposition 6.12 from the full
+  smooth lift. This includes reducible sources and zero quotients.
+  If the unitarity and overconvergence conditions of Theorem 6.15
+  are known for one choice, the other integral quotient also has
+  an invariant positive definite form.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $z\in R_I$, Lemma~\ref{lem:theta_dual_matching} gives zero
+  against the pure tensors with compact finite first factor in
+  $V'$. These vectors are dense in $V'$. Continuity in the second
+  variable and the universal property of the completed tensor
+  imply $z\in R_{I'}$. Interchange the two choices. Both actions
+  come from the same action on $T$, so they agree on the common
+  quotient. All comparison and projection identities follow on
+  representatives. Apply Theorem~\ref{thm:native_prescribed} to
+  the choice with the required estimate and transfer its conclusion.
+\end{proof}
+
+\section{Irreducible sources}
+
+\begin{theorem}[The positive integral lift is the simple head]
+  \label{thm:theta_integral_head}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.JointMap.full_nonzero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.JointMap.full_head, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_simple_head}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_change_head}
+  \leanok
+  \uses{thm:hw_consequences,thm:theta_integral_comparison}
+  Let $E$ be nonzero and irreducible. Suppose $T/R_I$ is nonzero
+  and carries a continuous invariant positive definite Hermitian
+  form. Then it is irreducible. The kernel of the open projection
+  from the full lift is its largest proper closed invariant
+  subspace $M$. A tensor $z$ belongs to $R_I$ exactly when its
+  class in the full lift belongs to $M$. The positivity hypothesis
+  holds, in particular, under JAMS 6.15 for any one smooth dual
+  of the source.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The projection makes the full lift nonzero. Theorem~\ref{thm:hw_consequences}
+  proves simplicity of the positive joint image. Take the unique
+  maximal proper closed invariant subspace of the full lift.
+  The ascending chain condition puts every proper one inside it.
+  Its simple quotient is also an open joint quotient, so comparison
+  in both directions gives the same kernel on $T$. This proves
+  the claimed equality for every projection with the prescribed
+  effect on representatives.
+\end{proof}
+
+\begin{theorem}[Normalizing the integral metric]
+  \label{thm:theta_integral_metric}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.prescribed_diagonal, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.prescribed_matching, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.matching_finite}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_evaluation, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_change_evaluation}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_absolute}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.compare_tensor_forms, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_metric_scale, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_metric_unique}
+  \leanok
+  \uses{thm:theta_integral_comparison,thm:native_prescribed,lem:native_all_diagonal}
+  Let $E$ be nonzero and irreducible with a prescribed continuous
+  invariant positive definite Hermitian form $F$.
+  Assume $N\geq\nu_{s'}^+$ and overconvergence of one prescribed
+  contragredient pairing as in JAMS 6.14. For each smooth dual
+  carrying an integral $I$ there is a unique continuous invariant
+  inner product $K_I$ on $T/R_I$ with
+  \[
+   K_I([x\otimes u],[y\otimes v])
+      =\int_A F(x,\pi(g)y)\,\omega(1,g)(v,\overline u)\,dg
+  \]
+  for every compact finite $x\in E$, every $y\in E$ and all
+  $u,v\in W$. The integral is absolutely convergent. The canonical
+  isomorphism pulls $K_{I'}$ back to $aK_I$ when $dg'=a\,dg$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The source inner product obtained from the diagonal estimate
+  is proportional to $F$ by Schur uniqueness on a finite compact
+  block and irreducibility. Divide the representing dual vector
+  by the proportionality scalar and multiply the diagonal bound
+  by its absolute value. This gives the matching-domain estimate
+  for $F$ itself. Every compact finite $x$ belongs to that domain
+  by Lemma~\ref{lem:theta_dual_matching}, applied to the conjugate
+  realization. Its dual representative gives absolute convergence.
+  The matching formula extends to all $y$ by density in the
+  original topology. Compare the radicals with an integral for
+  the pairing satisfying the bound, taking the same Haar measure.
+  Finally test two forms on these tensors and extend by density
+  on the first factor and additivity and continuity on both
+  completions. This proves uniqueness and the scaling law.
+\end{proof}
+
+\begin{theorem}[A test on creation words]
+  \label{thm:theta_integral_words}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.JointMap.word_nonzero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_word, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_word}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_diagonal_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_word_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_vacuum_iff}
+  \leanok
+  \uses{thm:theta_integral_metric,lem:theta_vacuum_column,thm:hw_grade_model}
+  For a simple source and any fixed $x\ne0$, the full lift
+  or the integral lift is nonzero exactly when at least one
+  class $[x\otimes w]$ is nonzero, with $w$ obtained by applying
+  a finite word of coordinate creation operators to the vacuum.
+  This includes the empty word. Under the hypotheses of
+  Theorem~\ref{thm:theta_integral_metric} and for compact finite $x$,
+  the integral lift is nonzero if and only if some such word satisfies
+  \[
+      \operatorname{Re}\int_A F(x,\pi(g)x)
+                \,\omega(1,g)(w,\overline w)\,dg>0 .
+  \]
+  For $x$ in the inverse vacuum type the empty word alone suffices.
+\end{theorem}
+\begin{proof}
+  \leanok
+  If a nonzero joint quotient kills every such tensor with fixed
+  $x$, it kills $x\otimes W$ by density of the creation grades.
+  Its source kernel is proper, closed and invariant, so simplicity
+  gives $x=0$. With a normalized positive form the diagonal is the
+  squared norm of the class. At degree zero use the detection
+  lemma for the inverse character.
+\end{proof}
