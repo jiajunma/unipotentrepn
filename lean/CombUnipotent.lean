@@ -2220,6 +2220,12 @@ import CombUnipotent.Theory.PaperRepresentatives
 import CombUnipotent.Theory.PaperRow
 import CombUnipotent.Theory.PaperTheorem
 import CombUnipotent.Theory.JAMSUnitarity
+import CombUnipotent.Theory.JAMSCompactCoefficient
+import CombUnipotent.Theory.JAMSCompactAction
+import CombUnipotent.Theory.JAMSCompactSignature
+import CombUnipotent.Theory.JAMSCompactSignatureProofs
+import CombUnipotent.Theory.JAMSDefinite
+import CombUnipotent.Theory.JAMSCompact
 import CombUnipotent.Analysis.IntegralCycleFamilyLower
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerCompact
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerFock
