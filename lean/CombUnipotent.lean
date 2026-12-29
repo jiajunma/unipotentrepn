@@ -5227,6 +5227,13 @@ import CombUnipotent.Analysis.NativePureMajorant
 import CombUnipotent.Analysis.NativeMatchingExtension
 import CombUnipotent.Analysis.NativeMatchingLift
 import CombUnipotent.Analysis.NativePrescribedDual
+import CombUnipotent.Analysis.NativeStarAction
+import CombUnipotent.Analysis.NativeStarIso
+import CombUnipotent.Analysis.NativeReversedStar
+import CombUnipotent.Analysis.NativeScalarStar
+import CombUnipotent.Analysis.NativeScalarMap
+import CombUnipotent.Analysis.NativeScalarOrders
+import CombUnipotent.Analysis.NativeScalarDouble
 import CombUnipotent.CountingProof.CMImageTotal
 import CombUnipotent.CountingProof.QuaternionicPaperImage
 import CombUnipotent.CountingProof.WeylInduction
