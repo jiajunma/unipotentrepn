@@ -599,6 +599,10 @@ import CombUnipotent.CountingProof.PrincipalBound
 import CombUnipotent.CountingProof.PrincipalElement
 import CombUnipotent.CountingProof.PrincipalConjugacy
 import CombUnipotent.CountingProof.PrincipalOpen
+import CombUnipotent.CountingProof.AnalyticOrbit
+import CombUnipotent.CountingProof.AnalyticRows
+import CombUnipotent.CountingProof.DualGrading
+import CombUnipotent.CountingProof.OrbitGrading
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
