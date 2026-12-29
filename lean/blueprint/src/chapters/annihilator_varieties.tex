@@ -1610,6 +1610,117 @@
   follows from the assumption on individual reflections.
 \end{proof}
 
+\begin{lemma}[Affine reflections on the full complex dual]
+  \label{lem:av_affine_group}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.coroot_sign, BMSZ.Counting.Continuation.AV.Flag.Roots.signed_reflection}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.wallForm, BMSZ.Counting.Continuation.AV.Flag.Roots.mirror, BMSZ.Counting.Continuation.AV.Flag.Roots.mirror_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.mirror_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.wall_change, BMSZ.Counting.Continuation.AV.Flag.Roots.wall_neg, BMSZ.Counting.Continuation.AV.Flag.Roots.mirror_twice}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.mirror_transport}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.atWeight, BMSZ.Counting.Continuation.AV.Flag.Roots.atWeight_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.atWeight_injective, BMSZ.Counting.Continuation.AV.Flag.Roots.through_mirror, BMSZ.Counting.Continuation.AV.Flag.Roots.through_integral}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.mirrorGroup, BMSZ.Counting.Continuation.AV.Flag.Roots.mirror_mem, BMSZ.Counting.Continuation.AV.Flag.Roots.linear_mem, BMSZ.Counting.Continuation.AV.Flag.Roots.translate_mem, BMSZ.Counting.Continuation.AV.Flag.Roots.atWeight_mem}
+  \leanok
+  \uses{lem:av_root_integer,lem:av_root_images,lem:av_finite_weyl,lem:av_distinct}
+  Put $L_{\alpha,k}(x)=x(\check\alpha)-k$ for a positive root
+  and an integer $k$. The transformations
+  $r_{\alpha,k}(x)=x-L_{\alpha,k}(x)\alpha$ are involutions.
+  Pullback carries each $L$ to a signed $L$ and conjugates the
+  corresponding reflections. The generated group contains all
+  root-lattice translations and the linear Weyl group.
+
+  For $wz-z$ in the root lattice the affine map
+  $w_z(x)=w(x-z)+z$ belongs to this group. The map $w\mapsto w_z$
+  is injective. Reflections with $L_{\alpha,k}(z)=0$ lie in the
+  image of the integral reflection subgroup.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $s_\alpha\beta=d\gamma$ with $d=\pm1$.
+  The product $s_\gamma s_\alpha s_\beta s_\alpha$ fixes $\gamma$
+  and sends every weight to itself plus a multiple of $\gamma$.
+  It has finite order, hence this multiple vanishes. This gives
+  $(s_\alpha x)(\check\beta)=d x(\check\gamma)$ on the entire dual.
+  Pullback by $r_{\alpha,k}$ sends $L_{\beta,l}$ to
+  $dL_{\gamma,d(l-k\alpha(\check\beta))}$. The level is integral,
+  and substitution gives the conjugation relation.
+
+  The level zero maps are the original generators. Composing
+  $r_{\alpha,1}$ with $r_{\alpha,0}$ gives translation by $\alpha$.
+  Apply closure under products and inverses. Now $w_z$ is $w$
+  followed by translation by $z-wz$. Evaluating at $x+z$ recovers
+  $wx$. At a wall through $z$, $(s_\alpha)_z=r_{\alpha,k}$
+  and $\alpha$ pairs integrally with $z$.
+\end{proof}
+
+\begin{lemma}[Real tests at a complex weight]
+  \label{lem:av_complex_walls}
+  \lean{BMSZ.Counting.Continuation.AV.RealWall.avoid_slope, BMSZ.Counting.Continuation.AV.RealWall.shift_gap, BMSZ.Counting.Continuation.AV.RealWall.finite_crossings, BMSZ.Counting.Continuation.AV.RealWall.project_change}
+  \lean{BMSZ.Counting.Continuation.AV.RealWall.normal_change, BMSZ.Counting.Continuation.AV.RealWall.normal_transport, BMSZ.Counting.Continuation.AV.RealWall.normal_product, BMSZ.Counting.Continuation.AV.RealWall.next_level}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.wallValue, BMSZ.Counting.Continuation.AV.Flag.Roots.wallValue_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.wallValue_neg, BMSZ.Counting.Continuation.AV.Flag.Roots.wallValue_change, BMSZ.Counting.Continuation.AV.Flag.Roots.wallValue_transport, BMSZ.Counting.Continuation.AV.Flag.Roots.wallValue_finite}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.incident_base, BMSZ.Counting.Continuation.AV.Flag.Roots.wall_increment, BMSZ.Counting.Continuation.AV.Flag.Roots.separate_walls}
+  \leanok
+  \uses{lem:av_affine_group,lem:av_regular_shift,lem:av_distinct}
+  For each complex weight $z$ there are $t\in\mathbb R$ and
+  a weight $o$ such that for $P(u)=\Re u+t\Im u$ all the tests
+  \[
+    v_{\alpha,k}(x)=
+    \frac{P(L_{\alpha,k}(x))}{P(L_{\alpha,k}(o))}
+  \]
+  are defined and pairwise distinct as functions. They are all
+  nonnegative at $z$. Their zeros
+  there are exactly the affine root hyperplanes containing $z$.
+  At every weight only finitely many tests are negative.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Avoid the countably many slopes $-\Re u/\Im u$ with
+  $u=L_{\alpha,k}(z)$ and $\Im u\ne0$. Set
+  $o=z+e\sigma$ for the positive root sum $\sigma$.
+  For each $\alpha$, the number $P(z(\check\alpha))$ increases
+  by $e\sigma(\check\alpha)$, since the latter pairing is integral.
+  Choose $e>0$ small enough that none of these finitely many
+  numbers reaches the next strictly larger integer. The empty
+  root system allows any $e>0$. This proves the sign and zero
+  assertions. A negative test at $x$ has integer level between
+  the two real evaluations at $x$ and $o$.
+
+  Suppose two normalized tests coincide. Subtract their values
+  at zero and evaluate the differences on each of the two roots.
+  Integrality removes the imaginary parts. Multiplying the two
+  resulting equalities gives Cartan product four. The roots
+  agree by Lemma~\ref{lem:av_distinct}, and the denominators
+  agree by evaluation on that root. The levels are then equal.
+\end{proof}
+
+\begin{theorem}[Root geometry for a reductive flag]
+  \label{thm:av_root_geometry}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.incident_system, BMSZ.Counting.Continuation.AV.Flag.Roots.mirror_stabilizer, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_of_root_difference}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.avoid_mirrors, BMSZ.Counting.Continuation.AV.Flag.Roots.regular_fixed, BMSZ.Counting.Continuation.AV.Flag.Roots.regular_action, BMSZ.Counting.Continuation.AV.Flag.Roots.root_geometry}
+  \leanok
+  \uses{lem:av_affine_group,lem:av_complex_walls,thm:av_wall_stabilizer,lem:av_regular_shift,lem:av_finite_weyl}
+  On the full Cartan dual, if $wz-z$ lies in the root lattice,
+  $w$ belongs to the reflection subgroup generated by roots
+  integral at $z$. The Weyl action on a regular weight has
+  trivial stabilizer. Together with finiteness, regularity of the
+  positive root sum and existence of regular dominant shifts,
+  these prove all five assertions of root geometry.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the normalized real tests at $z$. Their reflection formula
+  gives the required difference of tests. The signed transport
+  identity, divided by the base values, supplies the nonzero
+  scale factor and the conjugated reflection. A test vanishing
+  at $z$ gives a reflection fixing $z$. Apply
+  Theorem~\ref{thm:av_wall_stabilizer} to $w_z$ and use injectivity
+  of $w\mapsto w_z$ to deduce membership in the integral subgroup.
+
+  For regular $z$, choose a real $t$ outside the countable set of
+  real parts of $k/z(\check\alpha)$. No affine root hyperplane
+  contains $tz$. Each linear Weyl transformation fixing $z$ fixes
+  $tz$, so regular freeness for the normalized tests makes it the
+  identity. Apply this to the quotient of two transformations
+  with the same image of $z$.
+\end{proof}
+
 \begin{lemma}[Generation by ambient simple reflections]
   \label{lem:av_generated}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_add, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_neg_left, BMSZ.Counting.Continuation.AV.Flag.Roots.extend_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.fixes_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.generated}
