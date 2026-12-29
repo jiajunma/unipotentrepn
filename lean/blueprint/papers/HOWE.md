@@ -2163,3 +2163,58 @@ The first point is treated in
 [#541](https://github.com/jiajunma/unipotentrepn/issues/541).
 Realization of the family and its symbol on the original
 sections remains part of [#335](https://github.com/jiajunma/unipotentrepn/issues/335).
+
+### HW83. One semisimple point as an operator module
+
+For [#541](https://github.com/jiajunma/unipotentrepn/issues/541)
+take the algebra $U$ of HW76 acting on the family $Y$.
+[The point quotient](../../CombUnipotent/LeviExtension/SymbolPoint.lean)
+$$
+ Q=Y/(tY+(s-1)Y)
+$$
+is a $U$-module because the scaled Lie operators commute with the
+coefficient ring. Suppose $\sigma:Y\to N$ is onto with that
+kernel and each polynomial coordinate on $N$ acts via one
+of the scaled operators. Then [finite generation over these
+coordinates implies finite generation of $Q$ over $U$](../../CombUnipotent/LeviExtension/SymbolCoordinates.lean).
+Indeed lift polynomial generators and take their $U$-span.
+Its image is stable under the coordinates. Polynomial induction
+gives all of $N$, and the kernel identity gives all of $Q$.
+
+### HW84. One set of lifts for every compact type
+
+Choose representatives of finite generators of $Q$. If homogeneous
+vectors span $Y$ over $\mathbf C$, finitely many suffice to
+express those representatives. The [resulting finite hull](../../CombUnipotent/LeviExtension/SymbolLifts.lean)
+surjects onto $Q$. For any surjective projection to a free block
+and any vector of desired values, lift the constant polynomial
+vector. Changing the lift by a relation in $tY+(s-1)Y$ preserves
+its evaluation there. This proves the first point condition for
+all blocks with a single finite choice of lifts.
+
+### HW85. Compact stability at the first point
+
+Use HW77 on these homogeneous lifts. The [compact enlargement](../../CombUnipotent/LeviExtension/SymbolCompact.lean)
+retains every chosen representative in its span. Starting with
+the zero lattice gives a graded, stable initial lattice whenever
+the operators and the two parameters raise the grading and the
+compact action has the stated finiteness and covariance properties.
+
+### HW86. One finite family from the point quotient
+
+[LocalEvaluation.family_of_symbol](../../CombUnipotent/LeviExtension/SymbolFamily.lean)
+takes the ambient data independently of the choice of initial
+lattice. The large fibre and constant sections carry over unchanged
+to the lattice of HW85. Each projected block has the required
+surjection because the projection splits. Apply HW82 and combine
+the two finite sets of generators. This proves finite length of
+the full fibre and both punctured isomorphisms on one finite
+graded compact lattice. The argument includes the zero module.
+No simultaneous generators over all inducing parameters are used.
+
+The geometric argument of [C5](ac/compact.md#c5-finiteness-away-from-zero)
+must still give the coordinate action, the kernel calculation
+and finiteness on the actual symbol. The support and stabilizer
+calculation of [#336](https://github.com/jiajunma/unipotentrepn/issues/336)
+also uses information on the punctured family beyond generation
+in one fibre.

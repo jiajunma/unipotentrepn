@@ -3741,3 +3741,130 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   where $d$ vanishes. Its coordinate equations thus belong
   to the vanishing ideal defining the ring.
 \end{proof}
+
+\subsection{Surjectivity away from the central fibre}
+\label{sec:eigenflag_scalar_open}
+
+\begin{lemma}
+  \label{lem:eigenflag_clearing_ideal}
+  \lean{BMSZ.Orbit.Eigenflag.clearing_ideal, BMSZ.Orbit.Eigenflag.mem_clearing_ideal, BMSZ.Orbit.Eigenflag.ker_le_clearing, BMSZ.Orbit.Eigenflag.clear_by_power}
+  \lean{BMSZ.Orbit.Eigenflag.onto_away, BMSZ.Orbit.Eigenflag.away_surjective_of_coordinates, BMSZ.Orbit.Eigenflag.slice_away_of_coordinates}
+  \leanok
+  For a homomorphism $f:R\to A$ and $a\in A$ the elements
+  $u\in R$ with $f(u)a\in f(R)$ form an ideal $D_a$
+  containing $\ker f$. Suppose $R$ is of finite type over
+  an algebraically closed field. If $D_a$ has no common
+  zero on $D(t)$, some power of $f(t)$ brings $a$ into
+  the image. For a polynomial quotient over $R$ it is enough
+  to verify this on the relative variables to obtain
+  surjectivity after inverting $t$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The ideal properties follow by addition and multiplication
+  by base elements. The radical criterion gives $t\in\sqrt{D_a}$.
+  For two elements with exponents $m,n$ the exponent $m+n$
+  works for the sum and product. Induct on relative polynomials
+  and apply the criterion for surjectivity on a principal open.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_slice_kernel}
+  \lean{BMSZ.Orbit.Eigenflag.base_linear_exists, BMSZ.Orbit.Eigenflag.base_scalar_exists, BMSZ.Orbit.Eigenflag.mem_slice_kernel}
+  \lean{BMSZ.Orbit.Eigenflag.image_equations, BMSZ.Orbit.Eigenflag.mem_image_equations, BMSZ.Orbit.Eigenflag.image_le_slice_kernel, BMSZ.Orbit.Eigenflag.image_point}
+  \lean{BMSZ.Orbit.Eigenflag.separates_over, BMSZ.Orbit.Eigenflag.separates_over.mul_mem}
+  \leanok
+  \uses{thm:eigenflag_incidence_image_closed,thm:eigenflag_finite_top_chart}
+  Let $R$ be the polynomial ring of the base, $A$ the
+  reduced coordinate algebra of the normalized slice and
+  $I$ the vanishing ideal of $Z$. For $f:R\to A$ the pullback,
+  \[
+    I\subseteq\ker f,\qquad r\ker f\subseteq I .
+  \]
+  The common complex zeros of $I$ are exactly $Z$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every slice point projects to $Z$, and the actual image
+  is closed. Conversely a polynomial in $\ker f$ vanishes
+  on every projected slice point. On $D(r)$ these include
+  all points of $Z$. Multiplication by $r$ gives vanishing
+  also at the remaining points.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_slice_away}
+  \lean{BMSZ.Orbit.Eigenflag.coordinate_denominator}
+  \lean{BMSZ.Orbit.Eigenflag.separates_over.clear, BMSZ.Orbit.Eigenflag.slice_away_surjective}
+  \leanok
+  \uses{lem:eigenflag_clearing_ideal,lem:eigenflag_slice_kernel,thm:eigenflag_recover_slice}
+  With $s$ the original scalar coordinate, the pullback
+  $R_{rs}\longrightarrow A_{rs}$ is surjective.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a relative variable $a$, a common zero of $D_a$
+  lies in $Z$ since $I\subseteq D_a$. If it belonged to
+  $D(rs)$ it would have a point of the normalized slice
+  above it. Theorem~\ref{thm:eigenflag_recover_slice} gives
+  an element of $D_a$ evaluating to one there. This is a
+  contradiction. Apply Lemma~\ref{lem:eigenflag_clearing_ideal}
+  with $t=rs$.
+\end{proof}
+
+\subsection{The finite inclusion for the actual image}
+\label{sec:eigenflag_image_inclusion}
+
+\begin{lemma}
+  \label{lem:eigenflag_restricted_pullback}
+  \lean{BMSZ.Orbit.Eigenflag.away_numerator, BMSZ.Orbit.Eigenflag.away_comp, BMSZ.Orbit.Eigenflag.finite_over.of_comp, BMSZ.Orbit.Eigenflag.onto_away.of_comp}
+  \lean{BMSZ.Orbit.Eigenflag.onto_away.localize_left}
+  \lean{BMSZ.Orbit.Eigenflag.image_pullback, BMSZ.Orbit.Eigenflag.image_pullback_mk, BMSZ.Orbit.Eigenflag.image_pullback_finite, BMSZ.Orbit.Eigenflag.image_pullback_injective, BMSZ.Orbit.Eigenflag.image_pullback_onto}
+  \lean{BMSZ.Orbit.Eigenflag.restrict_open, BMSZ.Orbit.Eigenflag.onto_away.bijective, BMSZ.Orbit.Eigenflag.restrict_open_apply, BMSZ.Orbit.Eigenflag.finite_restricted_pullback}
+  \leanok
+  Suppose $f:R\to A$ is a homomorphism of affine algebras,
+  $I\subseteq\ker f$ and $r\ker f\subseteq I$. If the map
+  is finite over $D(r)$ and surjective over $D(rs)$, the
+  induced map $(R/I)_r\to A_r$ is finite and injective.
+  After additionally inverting the class of $s$ it is bijective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The localized map factors through $(R/I)_r$ since this
+  holds on ordinary numerators. Generators over the smaller
+  image suffice over the intermediate ring. A kernel element
+  before inverting $r$ is annihilated by $r$, proving the
+  injection. The surjection over $D(rs)$ also factors.
+  Explicitly, for $a/r^n$ choose $b$ with $f(b)=(rs)^m a$,
+  writing $r,s$ also for their images. The class of
+  $b/r^{m+n}$ maps to $s^m a/r^n$. This gives the claimed
+  surjection, and further localization preserves the injection.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_finite_image_inclusion}
+  \lean{BMSZ.Orbit.Eigenflag.projection_pullback, BMSZ.Orbit.Eigenflag.projected_ring, BMSZ.Orbit.Eigenflag.base_to_slice, BMSZ.Orbit.Eigenflag.projected_open, BMSZ.Orbit.Eigenflag.slice_open, BMSZ.Orbit.Eigenflag.open_pullback, BMSZ.Orbit.Eigenflag.projection_pullback_mk}
+  \lean{BMSZ.Orbit.Eigenflag.projected_class, BMSZ.Orbit.Eigenflag.restrict_slice, BMSZ.Orbit.Eigenflag.bijective_over, BMSZ.Orbit.Eigenflag.open_pullback_class, BMSZ.Orbit.Eigenflag.projected_restriction}
+  \lean{BMSZ.Orbit.Eigenflag.finite_image_inclusion}
+  \leanok
+  \uses{thm:eigenflag_finite_top_chart,lem:eigenflag_slice_kernel,thm:eigenflag_slice_away,lem:eigenflag_restricted_pullback}
+  For $T$ with the collapsed induced columns and
+  $\kappa\ge c'_2$, choose $L$ and $r$ as in
+  Theorem~\ref{thm:eigenflag_finite_top_chart}. Pullback
+  from the reduced image to the normalized incidence gives
+  a finite injection
+  \[
+     \mathbf C[Z]_r\longrightarrow A_r .
+  \]
+  It respects every ambient polynomial and becomes an
+  isomorphism upon inverting the original scalar $s$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the full vanishing ideal $I(Z)$ and the pullback from
+  the ambient polynomial ring. The two kernel containments
+  are Lemma~\ref{lem:eigenflag_slice_kernel}. The finite
+  chart theorem gives finiteness before passing to the
+  quotient. Theorem~\ref{thm:eigenflag_slice_away} supplies
+  surjectivity over $D(rs)$. Apply the preceding lemma.
+\end{proof}

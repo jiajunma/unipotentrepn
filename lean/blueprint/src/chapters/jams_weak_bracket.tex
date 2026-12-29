@@ -1,0 +1,64 @@
+\chapter{The Lie bracket on the original smooth space}
+\label{chap:jams_weak_bracket}
+
+For issue \#530 write $T$ for the real matrix representation of a topological
+group and $V$ for the velocity submodule. Assume that the differences
+$T(g)-T(g^{-1})$ lie in $V$ and that every exponential line from $V$ lifts.
+Write $\pi$ for the action on a polynormable complex space $E$. Suppose first
+that a real-linear family $A$ of continuous complex-linear operators realizes
+all scalar path derivatives.
+
+\begin{lemma}[Conjugation on the given space]
+  \label{lem:jwb_conjugate}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.velocity_operator_conjugate}
+  \leanok
+  \uses{lem:jw_laws, lem:jh_conjugate}
+  For $g$ in the group, $x\in V$ and $u\in E$ one has
+  \[
+  A(\operatorname{Ad}_g x)\pi(g)u=\pi(g)A(x)u.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift the exponential of $x$ and conjugate the resulting path by $g$. Compute
+  its weak derivative by both the matrix velocity law and the conjugation formula
+  for path operators. Uniqueness gives the identity on evaluating at $\pi(g)u$.
+\end{proof}
+
+\begin{theorem}[The commutator on every vector]
+  \label{thm:jwb_bracket}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.velocity_operator_bracket}
+  \leanok
+  \uses{lem:jwb_conjugate, thm:jh_derivative}
+  For all $x,y\in V$ and $u\in E$,
+  \[
+  A([x,y])u=A(x)A(y)u-A(y)A(x)u.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Differentiate the conjugation identity for $y$ along a path with velocity $x$
+  after applying an arbitrary continuous functional. A finite basis of $V$ gives
+  the product rule on the variable-operator side. The two terms are the
+  coefficients of $A([x,y])u$ and $A(y)A(x)u$. The other side gives the
+  coefficient of $A(x)A(y)u$. The continuous dual separates vectors.
+\end{proof}
+
+\begin{theorem}[Real Lie action on a finite-kernel chart]
+  \label{thm:jwb_action}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrix_real_action}
+  \leanok
+  \uses{thm:jwb_bracket, thm:jwa_unique, lem:jh_velocity}
+  Assume in addition that the group is $T_1$, that $T$ is continuous with finite
+  kernel, that $\pi$ is strongly continuous, and that every continuous
+  one-parameter subgroup has a continuous path operator. There exists a real Lie
+  homomorphism $d$ from the velocity Lie algebra to $\operatorname{End}_{\mathbb
+  C}(E)$ which gives every scalar path derivative at the corresponding matrix
+  velocity.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Construct $A$ by the real-linear velocity theorem. Forget the topology of its
+  individual operators and use the commutator formula for the Lie law. Every path
+  has a velocity in $V$, and the derivative tests survive unchanged.
+\end{proof}

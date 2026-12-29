@@ -2393,6 +2393,9 @@ import CombUnipotent.Theory.JAMSUnitaryTangent
 import CombUnipotent.Theory.JAMSWeakDerivative
 import CombUnipotent.Theory.JAMSPathCategory
 import CombUnipotent.Theory.JAMSLinearVelocity
+import CombUnipotent.Theory.JAMSMatrixRealAction
+import CombUnipotent.Theory.JAMSVelocityBracket
+import CombUnipotent.Theory.JAMSVelocityConjugacy
 import CombUnipotent.Theory.JAMSScalarVelocities
 import CombUnipotent.Theory.JAMSVelocityCoefficients
 import CombUnipotent.Theory.JAMSPathExistence
@@ -2416,6 +2419,10 @@ import CombUnipotent.Theory.JAMSNativeComplexification
 import CombUnipotent.Theory.JAMSNativeColumnLaws
 import CombUnipotent.Theory.JAMSNativeColumns
 import CombUnipotent.Theory.JAMSNativeRealAction
+import CombUnipotent.Theory.JAMSNativeDerived
+import CombUnipotent.Theory.JAMSNativeDerivedLaws
+import CombUnipotent.Theory.JAMSNativeLength
+import CombUnipotent.Theory.JAMSNativeUnique
 import CombUnipotent.Theory.JAMSNativeVelocities
 import CombUnipotent.Theory.JAMSNativeOperator
 import CombUnipotent.Theory.JAMSNativeTangent
@@ -2653,6 +2660,15 @@ import CombUnipotent.Theory.JAMSCompactProductsIdentities
 import CombUnipotent.Theory.JAMSSignedContraction
 import CombUnipotent.Theory.JAMSCompactContraction
 import CombUnipotent.Theory.JAMSCompactScalar
+import CombUnipotent.Theory.JAMSSymplecticReality
+import CombUnipotent.Theory.JAMSSymplecticRealityProofs
+import CombUnipotent.Theory.JAMSSymplecticRealityIdentities
+import CombUnipotent.Theory.JAMSQuaternionReality
+import CombUnipotent.Theory.JAMSQuaternionSkew
+import CombUnipotent.Theory.JAMSQuaternionBounds
+import CombUnipotent.Theory.JAMSQuaternionBoundsProofs
+import CombUnipotent.Theory.JAMSQuaternionBoundsIdentities
+import CombUnipotent.Theory.JAMSQuaternionCompact
 import CombUnipotent.Theory.JAMSCommonWeight
 import CombUnipotent.Theory.JAMSCommonWeightProofs
 import CombUnipotent.Theory.JAMSCommonWeightIdentities
