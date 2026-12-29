@@ -3111,6 +3111,11 @@ import CombUnipotent.Annihilator.NaturalHighest
 import CombUnipotent.Annihilator.StringShift
 import CombUnipotent.Annihilator.StringDescent
 import CombUnipotent.Annihilator.RootAction
+import CombUnipotent.Annihilator.SimpleSingular
+import CombUnipotent.Annihilator.SimpleRootLimit
+import CombUnipotent.Annihilator.WeightDifference
+import CombUnipotent.Annihilator.IntegralSupport
+import CombUnipotent.Annihilator.SimpleSupport
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar
@@ -3122,6 +3127,7 @@ import CombUnipotent.Annihilator.Evaluation
 import CombUnipotent.Annihilator.Sublattice
 import CombUnipotent.Annihilator.RealCategory
 import CombUnipotent.Annihilator.Multiplicities
+import CombUnipotent.Annihilator.WallMinimum
 import CombUnipotent.Annihilator.SimpleFamily
 import CombUnipotent.Annihilator.Integral
 import CombUnipotent.Annihilator.ComparisonMatrix

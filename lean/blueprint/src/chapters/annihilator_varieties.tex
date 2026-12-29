@@ -1016,6 +1016,54 @@
   follows by multiplying the positive real part by $m+1$.
 \end{proof}
 
+\begin{lemma}[Termination of strings at simple roots]
+  \label{lem:av_simple_limit}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.lower_power_weight, BMSZ.Counting.Continuation.AV.Flag.Roots.lower_power_singular}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.simple_limit, BMSZ.Counting.Continuation.AV.Flag.Roots.integrable_pair}
+  \leanok
+  \uses{lem:av_singular_relations,lem:av_string_generators,lem:av_simple_lowering,lem:av_finite_support,lem:av_root_string,lem:av_root_nilpotent}
+  Let $v$ be a highest vector in the simple quotient at
+  $\delta+\rho$. For a simple root $\alpha$ with
+  $\delta(\alpha^\vee)=m\in\mathbb N$, one has $F_\alpha^{m+1}v=0$.
+  When $\delta$ is integral dominant, both operators in every
+  normalized simple root pair act locally nilpotently.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The candidate $w=F_\alpha^{m+1}v$ has weight
+  $\mu=\delta-(m+1)\alpha$. The primitive string calculation kills
+  $w$ under $E_\alpha$ and hence under the whole positive root line.
+  Every other positive root line kills $w$ by simple lowering.
+  If $w$ were nonzero, simplicity would make it cyclic, and its
+  Verma relations would present the same simple module as a
+  quotient at $\mu+\rho$. On a strictly positive Cartan direction
+  the weight bound of this quotient excludes $\delta$, a contradiction.
+  For integral dominant $\delta$ each simple coroot has a natural
+  value, and both root operators kill $v$ after taking suitable
+  powers. Local nilpotence extends from $v$ to the module by the
+  root commutator argument.
+\end{proof}
+
+\begin{lemma}[Integral support and reduction to simple reflections]
+  \label{lem:av_integral_support}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.difference_lattice, BMSZ.Counting.Continuation.AV.Flag.Roots.sub_integral_lattice, BMSZ.Counting.Continuation.AV.Flag.Roots.support_of_simple}
+  \leanok
+  \uses{lem:av_string_generators,lem:av_root_integer,lem:av_finite_support}
+  In the simple highest quotient at $\delta+\rho$, every weight
+  differs from $\delta$ by a root lattice element. Thus for integral
+  $\delta$ all weights are integral. To prove that the support is
+  stable under the Weyl group it suffices to prove stability under
+  each ordinary simple reflection.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A lowering monomial gives the difference of weights as a sum
+  of positive roots. On any coroot, subtract the resulting integer
+  from the value of $\delta$. For the last assertion apply subgroup
+  induction to the stabilizing property, using simple generation
+  on the full Cartan dual and involutivity of each reflection.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
@@ -1370,6 +1418,31 @@
   argument extends this equality to each simple of the
   block. Read its Verma coefficients. Both $d$ and its
   inverse now give edges in the left cell relation.
+\end{proof}
+
+\begin{lemma}[Existence of a surviving lift]
+  \label{lem:av_wall_minimum}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.on_wall, BMSZ.Counting.Continuation.AV.Flag.Roots.wall_minimum, BMSZ.Counting.Continuation.AV.Flag.Roots.negative_on_simples}
+  \leanok
+  \uses{def:av_composition,lem:av_root_images,lem:av_dominance,thm:av_root_geometry}
+  For $\nu=\lambda+q$ in any of the prescribed lattices translated
+  by $\lambda$, every fibre of $w\mapsto w\nu$ contains an element
+  $v$ whose descent set is disjoint from the wall group. Such a
+  $v$ sends each vanishing simple integral root to a negative root.
+  Existence holds without assuming dominance of $\nu$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take a regular dominant root lattice direction $x$. In a fixed
+  fibre minimize the real invariant pairing of $vx$ with $x$.
+  A reflection about $\alpha$ fixes $\nu$ exactly when
+  $\nu(\alpha^\vee)=0$, since $\alpha$ is nonzero. In that case
+  replacing $v$ with $vs_\alpha$ stays in the fibre and subtracts
+  $x(\alpha^\vee)$ times the pairing of $v\alpha$ with $x$.
+  For positive $\alpha$ this integer is positive, so $v\alpha$
+  cannot be positive. Conversely, disjointness applied to a
+  vanishing simple integral reflection excludes its positive
+  image, and the root image theorem gives the negative sign.
 \end{proof}
 
 \begin{lemma}[Evaluation on the wall, Counting 3.15]
