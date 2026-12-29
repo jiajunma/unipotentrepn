@@ -946,6 +946,45 @@ Issue 16 records the applications to Sections 8 and 10.
   the assignment of Theorem~\ref{thm:ac_mixed}.
 \end{proof}
 
+\begin{lemma}[Finite orbit cover of a bounded nilpotent slice]
+  \label{lem:ac_rees_nil_cover}
+  \lean{BMSZ.AC.Rees.point_orbit, BMSZ.AC.Rees.point_transform, BMSZ.AC.Rees.lift_conjugacy, BMSZ.AC.Rees.point_power, BMSZ.AC.Rees.point_covers, BMSZ.AC.Rees.nilpotentPoints, BMSZ.AC.Rees.nilpotent_cover}
+  \leanok
+  \uses{lem:ac_finite_pieces, def:ac_homogeneous_cover}
+  For any $n$, slice points represented by $x^n=0$ admit a finite
+  cover by homogeneous sets for the given compact cover.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluation intertwines the action on functions with inverse
+  conjugation on matrices. Lift conjugating elements to the cover
+  by surjectivity. Conjugation preserves the power bound, so the
+  translates of the finite list of representatives give exactly
+  the required set of points.
+\end{proof}
+
+\begin{theorem}[Integral comparison on a nilpotent slice]
+  \label{thm:ac_rees_nil}
+  \lean{BMSZ.AC.Rees.nilpotent_specialization, BMSZ.AC.Rees.top_specialization}
+  \leanok
+  \uses{lem:ac_rees_nil_cover, thm:ac_rees_rational, thm:ac_rees_reading}
+  In the rational two-parameter comparison suppose the zero algebra
+  receives the coordinate ring of the slice equivariantly. Assume
+  the ordinary origin quotient is finite over that ring and supported
+  on $x^n=0$. The two iterated specializations with first-axis torsion removed have
+  equal symbol support and the same equivariant class on their common
+  support. For each partition closure containing the first symbol
+  support, both integral cycles are defined and equal. No such partition
+  bound on the ordinary quotient is required.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the rational comparison to the finite orbit cover. Restriction
+  of the point support to ambient polynomial coordinates gives the two
+  inclusions of symbol supports. Use the common support to read the
+  mixed integral class on either module.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}

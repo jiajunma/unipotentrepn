@@ -7407,6 +7407,11 @@ import CombUnipotent.AC.ReesSliceSupport
 import CombUnipotent.AC.ReesSliceAction
 import CombUnipotent.AC.ReesSliceDomain
 import CombUnipotent.AC.ReesSliceReading
+import CombUnipotent.AC.ReesPointOrbit
+import CombUnipotent.AC.ReesPointCover
+import CombUnipotent.AC.ReesNilpotentCover
+import CombUnipotent.AC.ReesNilpotentComparison
+import CombUnipotent.AC.ReesTopComparison
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
