@@ -1,0 +1,159 @@
+\chapter{Real Howe duality on the smooth quotient}
+\label{chap:real_howe}
+
+Use the joint maps of Definition~\ref{def:gc_howe}. The given source
+occurs in $X\widehat\otimes W$. This puts its contragredient in the
+first factor of Howe's quotient convention. We follow the first degree
+argument of Howe, \emph{Transcending classical invariant theory},
+JAMS 2 (1989), Sections 3--5. In the notation of Theorem~1A we need
+both the graph and the multiplicity bound. Neither gives nonvanishing
+at a prescribed level of the tower.
+
+\begin{definition}[Columns at first occurrence]
+  \label{def:hw_columns}
+  \lean{BMSZ.Theory.GoodCoinvariant.Pair.lower, BMSZ.Theory.GoodCoinvariant.Pair.Column, BMSZ.Theory.GoodCoinvariant.Pair.Column.OnSource, BMSZ.Theory.GoodCoinvariant.Pair.Column.OnTarget, BMSZ.Theory.GoodCoinvariant.Pair.Column.Admissible, BMSZ.Theory.GoodCoinvariant.Pair.DegreeSpaces}
+  \leanok
+  \uses{def:gc_howe}
+  Let $D_d$ have dense sum in $W$ and let $N_d$ be the span of the
+  translates of all $D_i$ for $i<d$ under $G\times H$. A column consists
+  of $v\in W$ and linear operators $p,q$ fixing $v$, with
+  \[
+    pW\subseteq\overline{N_d+\mathbf C[G]v},\qquad
+    qW\subseteq\overline{N_d+\mathbf C[H]v}.
+  \]
+  For every source $X$ there is a finite rank operator $e$ with
+  $(ex,pw)$ in the closed span of $(X(h^{-1})x,W(1,h)w)$ for all $x,w$.
+  For every target $Y$ there is a continuous operator $r$ with
+  $(ry,qw)$ in the closed span of $(Y(g)y,W(g,1)w)$ for all $y,w$.
+  Require $D_d$ to lie in the closed span of $N_d$ and these vectors $v$.
+\end{definition}
+
+\begin{lemma}[Multiplicity at a common first degree]
+  \label{lem:hw_multiplicity}
+  \lean{BMSZ.Theory.GoodCoinvariant.Pair.Joint.first, BMSZ.Howe.singular_combination, BMSZ.Theory.GoodCoinvariant.Pair.DegreeSpaces.multiplicity}
+  \leanok
+  \uses{def:hw_columns}
+  Under the column conditions, every joint map between the same
+  two simple labels is proportional to any given nonzero joint map.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For two maps take the least $d$ detected by either and a column
+  detected there. Both maps kill $N_d$. Applying the source operators
+  makes evaluation at $v$ finite rank. The two cyclicity conditions
+  and simplicity give the same kernel and the same image for the
+  evaluations of any two nonzero maps. On the nonzero image take an
+  eigenvalue of the induced endomorphism. Subtracting that multiple
+  makes the kernel strictly larger. Therefore the difference is zero.
+\end{proof}
+
+\begin{theorem}[The graph and the open quotients]
+  \label{thm:hw_graph}
+  \lean{BMSZ.Theory.GoodCoinvariant.Category.StrictProjections, BMSZ.Theory.GoodCoinvariant.Pair.Joint.source_relation, BMSZ.Theory.GoodCoinvariant.Pair.Joint.target_relation, BMSZ.Theory.GoodCoinvariant.Pair.DegreeSpaces.howe, BMSZ.Theory.GoodCoinvariant.Pair.OpenJoint.compare, BMSZ.Theory.GoodCoinvariant.Pair.OpenJoint.proportional}
+  \leanok
+  \uses{lem:hw_multiplicity}
+  Assume the column conditions. Suppose that a dense projection of
+  any closed invariant linear relation between two objects of either
+  category is open and onto. Then the two simple labels determine
+  each other and multiplicity is at most one. Even without the
+  projection hypothesis, two open surjective joint maps from the
+  completed tensor of a fixed simple input onto simple targets differ
+  by a continuous equivariant isomorphism of targets. In particular
+  their kernels agree.
+\end{theorem}
+\begin{proof}
+  \leanok
+  With a common target take the equalizer on the two sources tested
+  against every oscillator vector. With a common source take the closed
+  span of the paired values in the two targets. The first surviving
+  column gives a proper closed invariant relation projecting nontrivially
+  to both factors. Simplicity kills its two axes and makes the two
+  projections dense. Open surjectivity identifies the relation with
+  the graph of a topological isomorphism. For completed tensor
+  quotients one can use the two given open projections directly.
+\end{proof}
+
+\begin{lemma}[One-dimensional oscillator]
+  \label{lem:hw_line}
+  \lean{BMSZ.Theory.GoodCoinvariant.Pair.howe_of_line}
+  \leanok
+  \uses{def:gc_howe}
+  If one vector spans the oscillator, the graph and multiplicity
+  assertions hold for every coefficient category.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluation at a generator of the line separates the source and
+  has dense image in the target by simplicity. Equivariance forces
+  the actions on both simple labels to be scalar. A nonzero orbit
+  then spans a closed line, so each label is a line. The characters
+  are fixed by the oscillator, including their values on covering kernels.
+\end{proof}
+
+For a positive dimensional symplectic space the column conditions
+and the projection theorem still need to be verified in the native
+models. The full lift's membership in the smooth category is a
+separate question.
+
+\section{The classical pair and the zero symplectic space}
+
+\begin{lemma}[Finite columns of the full lift]
+  \label{lem:hw_full}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.finite_column, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.full_differential}
+  \leanok
+  \uses{def:gc_howe,lem:native_full,lem:native_full_smooth}
+  For any normalized classical pair and any smooth source of moderate
+  growth and finite length in the native category, fix a Schwartz vector
+  $w$ finite under the source compact group. The map $x\mapsto[x\otimes w]$
+  has finite-dimensional image. The prescribed real derivatives exist
+  on the full lift in every dimension.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reproduce $w$ by a continuous compact coefficient with finite
+  translation span. The source acts trivially in the coinvariants.
+  Moving its compact action across the tensor replaces $x$ by the
+  inverse average. The latter has finite rank by admissibility. The
+  target derivatives descend from the smooth oscillator along the
+  quotient.
+\end{proof}
+
+\begin{theorem}[Zero member of a classical pair]
+  \label{thm:hw_zero}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.twice_dim, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.dim_zero_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howe_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.finite_full_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.thetaLength_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.closure_zero}
+  \leanok
+  \uses{lem:hw_line,lem:hw_full,lem:native_length}
+  Let either defining space have dimension zero. The graph and
+  multiplicity assertion holds on the normalized pair. For every
+  finite length source in the native category, the Hausdorff full
+  lift is finite-dimensional and belongs to the target category.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The adapted frame gives $2l=\dim_{\mathbf C}(V)\dim_{\mathbf C}(V')$
+  for the number $l$ of real Schrödinger variables. At $l=0$ evaluation
+  identifies the Schwartz representation with a line. Apply
+  Lemma~\ref{lem:hw_line}. Its generator is compact finite. The image
+  of the associated column is closed and contains the classes of the
+  pure tensors, so it is the entire full lift. Finite dimension gives
+  both chain conditions, also when the lift is zero.
+\end{proof}
+
+\begin{lemma}[From compact finite length to a simple head]
+  \label{lem:hw_head}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.chains, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.simple_head, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.positive_simple}
+  \leanok
+  In the native smooth category both chain conditions hold on closed
+  invariant subspaces. If there is at most one maximal proper closed
+  invariant subspace, a nonzero object has a unique simple head. With
+  a continuous invariant positive definite form it is irreducible.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Intersect closed invariant subspaces with the compact finite vectors.
+  The intersections are stable under the prescribed derivatives.
+  Compact approximation detects strict inclusion. Transfer the two
+  chain conditions and use the ascending condition for existence.
+  The positive quotient argument uses admissibility and uniqueness
+  of the maximal kernel.
+\end{proof}
