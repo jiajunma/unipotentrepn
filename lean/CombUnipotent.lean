@@ -2474,6 +2474,15 @@ import CombUnipotent.Theory.JAMSStringSquaresProofs
 import CombUnipotent.Theory.JAMSStringSquaresIdentities
 import CombUnipotent.Theory.JAMSNeutralNorm
 import CombUnipotent.Theory.JAMSNeutralSquare
+import CombUnipotent.Theory.JAMSExpEstimate
+import CombUnipotent.Theory.JAMSExpEstimateProofs
+import CombUnipotent.Theory.JAMSExpEstimateIdentities
+import CombUnipotent.Theory.JAMSRadialEstimate
+import CombUnipotent.Theory.JAMSModeEnergy
+import CombUnipotent.Theory.JAMSModeEnergyProofs
+import CombUnipotent.Theory.JAMSModeEnergyIdentities
+import CombUnipotent.Theory.JAMSEnergyPropagation
+import CombUnipotent.Theory.JAMSRadialMode
 import CombUnipotent.Analysis.IntegralCycleFamilyLower
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerCompact
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerFock
@@ -7224,6 +7233,7 @@ import CombUnipotent.AC.NilpotentTorsion
 import CombUnipotent.AC.NoetherianFibre
 import CombUnipotent.AC.SymbolLocalization
 import CombUnipotent.AC.SmallExcess
+import CombUnipotent.AC.PrincipalFlat
 import CombUnipotent.AC.LaurentSymbols
 import CombUnipotent.AC.ZeroPrincipal
 import CombUnipotent.AC.TensorLevels
@@ -7242,6 +7252,7 @@ import CombUnipotent.AC.TraceRelations
 import CombUnipotent.AC.RelativeModel
 import CombUnipotent.AC.SourceVelocity
 import CombUnipotent.AC.NativeSignatures
+import CombUnipotent.AC.SignatureBounds
 import CombUnipotent.AC.StageBound
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
@@ -7394,6 +7405,12 @@ import CombUnipotent.AC.OrbitStableDomain
 import CombUnipotent.AC.OrbitStableRemoval
 import CombUnipotent.AC.OrbitWithinClosed
 import CombUnipotent.AC.ReesEquivariantDomain
+import CombUnipotent.AC.ReesRestriction
+import CombUnipotent.AC.ReesRestrictionZero
+import CombUnipotent.AC.ReesRationalImage
+import CombUnipotent.AC.ReesRationalParts
+import CombUnipotent.AC.ReesRationalDomain
+import CombUnipotent.AC.ReesRationalComparison
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
