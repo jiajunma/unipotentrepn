@@ -2001,3 +2001,73 @@
   reverse of the left span order. Use the regular evaluation
   formula for the variety of a family.
 \end{proof}
+
+\subsection{Recovering the polynomial on the Cartan}
+
+\begin{lemma}[Interpolation of the homogeneous expressions]
+  \label{lem:av_powers}
+  \lean{BMSZ.Counting.Continuation.AV.Powers.space, BMSZ.Counting.Continuation.AV.Powers.line_polynomial, BMSZ.Counting.Continuation.AV.Powers.line, BMSZ.Counting.Continuation.AV.Powers.direction, BMSZ.Counting.Continuation.AV.Powers.pure, BMSZ.Counting.Continuation.AV.Powers.finite, BMSZ.Counting.Continuation.AV.Powers.move, BMSZ.Counting.Continuation.AV.Powers.span_le, BMSZ.Counting.Continuation.AV.Powers.affine, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.samples, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_integer, BMSZ.Counting.Continuation.AV.Flag.Roots.along, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.powers}
+  \leanok
+  \uses{lem:av_two_shifts}
+  In degree $d$, take the span of powers $x\mapsto\nu(x)^d$
+  at all regular dominant $\nu\in\lambda+Q$. Under the root
+  geometry hypotheses it contains the powers of every element
+  of the complex span of $Q$. The latter homogeneous space is
+  finite dimensional.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Membership in a subspace on an affine line of powers can be
+  tested by every functional killing that subspace. Each gives
+  a polynomial in one variable. Thus the nonnegative integers
+  suffice, and by homogeneity the direction itself can be used.
+  A strictly dominant integral direction from the root lattice
+  takes every point of the coset to a regular dominant point
+  for all sufficiently large integral translates. Interpolation
+  recovers all powers on the coset and then all lattice directions.
+  Repeat this argument with a moving base point to pass to the
+  complex span. All powers lie in the degree $d$ product of
+  the finite dimensional space of linear forms.
+\end{proof}
+
+\begin{lemma}[Counting (3.10), (3.17) and their equivariance]
+  \label{lem:av_numerator}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.transpose, BMSZ.Counting.Continuation.AV.Flag.Roots.onCartan, BMSZ.Counting.Continuation.AV.Flag.Roots.symmetric, BMSZ.Counting.Continuation.AV.Flag.Roots.transpose_eval, BMSZ.Counting.Continuation.AV.Flag.Roots.transpose_mul, BMSZ.Counting.Continuation.AV.Flag.Roots.transpose_one, BMSZ.Counting.Continuation.AV.Flag.Roots.on_power, BMSZ.Counting.Continuation.AV.Flag.Roots.on_homogeneous, BMSZ.Counting.Continuation.AV.Standards.matrix, BMSZ.Counting.Continuation.AV.Standards.numerator, BMSZ.Counting.Continuation.AV.Standards.FirstDegree, BMSZ.Counting.Continuation.AV.Standards.matrix_verma, BMSZ.Counting.Continuation.AV.Standards.matrix_left, BMSZ.Counting.Continuation.AV.Standards.matrix_right, BMSZ.Counting.Continuation.AV.Standards.matrix_power, BMSZ.Counting.Continuation.AV.Standards.eq_3_10}
+  \leanok
+  \uses{lem:av_powers,lem:av_inverse,prop:av_action}
+  Write $M_g$ for the Verma basis and $R$ for the polynomial
+  action of the Weyl group. For $v=\sum a_gM_g$ put
+  $A_v=\sum a_g R(g)$. Under the hypotheses for the Verma
+  and simple bases we have
+  \[
+    A_{(u,h)v}=R(u)A_vR(h^{-1}),\qquad
+    (A_{c_w}\nu^d)(x)=\sum_g a_\Lambda(w,g)(g\nu)(x)^d .
+  \]
+  The first nonzero degree is defined by vanishing for all
+  $\nu$ in every smaller degree.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use transpose on the arguments of a function on the Cartan.
+  This carries pure powers to pure powers. The two identities
+  follow on the Verma basis from (3.6) and on simple families
+  by the integer expansion.
+\end{proof}
+
+\begin{lemma}[Existence of the first degree]
+  \label{lem:av_first_degree}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.order, BMSZ.Counting.Continuation.AV.separate_forms, BMSZ.Counting.Continuation.AV.vandermonde, BMSZ.Counting.Continuation.AV.Standards.nonzero_at, BMSZ.Counting.Continuation.AV.Standards.first_exists, BMSZ.Counting.Continuation.AV.Standards.first, BMSZ.Counting.Continuation.AV.Standards.first_unique}
+  \leanok
+  \uses{lem:av_numerator}
+  Under the same hypotheses, the order $m_{\Lambda,w}$ exists
+  uniquely and is strictly smaller than $|W|$. Even for a fixed
+  regular $\nu$, some degree below $|W|$ gives a nonzero function
+  of $x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Avoid the finitely many kernels of differences of the distinct
+  forms $g\nu$. Vanishing in the first $|W|$ degrees at such an
+  $x$ would force the Verma coefficients to be zero by the
+  Vandermonde determinant. A basis vector is nonzero.
+\end{proof}
