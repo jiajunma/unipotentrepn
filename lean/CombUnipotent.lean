@@ -5381,6 +5381,7 @@ import CombUnipotent.Howe.SmoothFinite
 import CombUnipotent.Howe.SmoothScope
 import CombUnipotent.Howe.SmoothLine
 import CombUnipotent.Howe.SmoothRowHead
+import CombUnipotent.Howe.CompactSourceUnitary
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
