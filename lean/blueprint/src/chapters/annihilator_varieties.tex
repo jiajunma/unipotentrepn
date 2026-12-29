@@ -1871,6 +1871,37 @@
   of that label by equality of multiplicities.
 \end{proof}
 
+\begin{lemma}[Separation of simple images at a wall]
+  \label{lem:av_wall_separation}
+  \lean{BMSZ.Counting.Continuation.AV.Translation.lift_support, BMSZ.Counting.Continuation.AV.Translation.back_support, BMSZ.Counting.Continuation.AV.Translation.one_or_none, BMSZ.Counting.Continuation.AV.Translation.of_separation}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.wall_component, BMSZ.Counting.Continuation.AV.Standards.wall_separation, BMSZ.Counting.Continuation.AV.Standards.wall_factor_orbit, BMSZ.Counting.Continuation.AV.Standards.wall_simple_image}
+  \leanok
+  \uses{lem:av_wall_ray,def:av_composition,thm:av_regular_translation}
+  Let $p$ be regular dominant and $z$ dominant in the same lattice coset.
+  Suppose two substitutions $A,B$ of lists of labels have the following
+  properties, with order in a list ignored.
+  The image of the factors of $M(up)$ under $A$ is the list for $M(uz)$.
+  The image of the factors of $M(uz)$ under $B$ contains $L(up)$ and
+  consists of factors of modules $M(vp)$ with $vz=uz$.
+  The composite $AB$ on $L(uz)$ has no label except $L(uz)$.
+  Then $A$ takes $L(up)$ to the empty list or to the singleton $L(uz)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $j$ occur in the image of $L(up)$. Some factor $i$ of
+  $M(uz)$ has $L(up)$ in its reverse image. The factors of this
+  row are in the orbit of $z$, so the composite condition gives $j=i$.
+  Apply the reverse support condition to a row with head $j$.
+  This yields a $v$ with $L(up)$ occurring in $M(vp)$ and $j=L(vz)$.
+  Linkage puts the relative Weyl element in the integral group.
+  The weak order lemma then gives $(uz,x)\leq(vz,x)$ for a strictly
+  positive test direction. A proper factor $L(vz)$ of $M(uz)$
+  would give the opposite strict inequality. Thus $vz=uz$ and the
+  multiplicity of the head bounds the length by one. The construction
+  of these substitutions and vanishing for the other lifts are separate
+  steps of Issue 48.
+\end{proof}
+
 \begin{lemma}[Evaluation on the wall, Counting 3.15]
   \label{lem:av_singular}
   \lean{BMSZ.Counting.Continuation.AV.Standards.atWall_coord, BMSZ.Counting.Continuation.AV.Standards.live_labels, BMSZ.Counting.Continuation.AV.Standards.simple_block, BMSZ.Counting.Continuation.AV.Standards.lemma_3_15, BMSZ.Counting.Continuation.AV.Standards.killed}
