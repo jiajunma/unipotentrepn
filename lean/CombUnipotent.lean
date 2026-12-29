@@ -5536,3 +5536,12 @@ import CombUnipotent.Homogeneous.RatioTransfer
 import CombUnipotent.Homogeneous.GenericRatios
 import CombUnipotent.Homogeneous.ClearRatios
 import CombUnipotent.Homogeneous.RatioDescent
+import CombUnipotent.Homogeneous.CoordinateProduct
+import CombUnipotent.Homogeneous.ProductPoints
+import CombUnipotent.Homogeneous.RegularPull
+import CombUnipotent.Homogeneous.ProductPull
+import CombUnipotent.Homogeneous.GroupCoordinates
+import CombUnipotent.Homogeneous.OrbitCoordinates
+import CombUnipotent.Homogeneous.RegularAt
+import CombUnipotent.Homogeneous.RegularOperations
+import CombUnipotent.Homogeneous.GlobalPolynomial
