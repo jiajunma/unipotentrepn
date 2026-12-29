@@ -6489,6 +6489,7 @@ import CombUnipotent.Howe.SignedSquares
 import CombUnipotent.Howe.HarishCharacter
 import CombUnipotent.Howe.HarishProjection
 import CombUnipotent.Howe.CoreLifts
+import CombUnipotent.Howe.PacketZero
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure

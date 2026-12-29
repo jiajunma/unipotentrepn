@@ -4723,3 +4723,53 @@ $d(J)=\dim V(\operatorname{gr}J)$ in the PBW filtration.
   In the last case the projection comparison gives simplicity
   and equality of cycles.
 \end{proof}
+
+\section{Membership on the actual classical group}
+
+\begin{theorem}[The special packet on a smooth quotient]
+  \label{thm:st_packet_action}
+  \lean{BMSZ.Theory.Paper.Howe.quotient_genuine, BMSZ.Theory.Paper.Howe.special_of_killed, BMSZ.Theory.Paper.Howe.quotient_special}
+  \lean{BMSZ.Theory.Paper.Howe.full_special, BMSZ.Theory.Paper.Howe.iterated_special, BMSZ.Theory.Paper.Howe.terminal_special}
+  \leanok
+  Fix a nonempty good painting in any of the six classical families.
+  Assume $d(I)\geq\dim\mathcal O$ for the greatest stable ideal in
+  Theorem~\ref{thm:st_ideal_minimum}. Every simple open quotient of
+  the smooth row belongs to the independent packet (2.2). This
+  includes each simple integral iterate and the smooth row itself
+  whenever simple. The marked point test on an integral iterate
+  suffices for the full row and also gives unitarity, the stated
+  order, and the prescribed cycle.
+\end{theorem}
+\begin{proof}
+  \uses{def:jams_action,cor:st_ideal_lifts,cor:st_ideal_projection}
+  \leanok
+  Validity of the paint fixes the signature, dual orbit and dimension.
+  Apply the ideal assertion in an adapted basis. Its differential
+  differentiates the original smooth action. For each vector in the
+  quotient lift it through the intertwiner and apply the deck
+  transformation upstairs. Thus the quotient retains genuineness.
+  Take the identity quotient or the integral projection, and use
+  terminal agreement for the last assertion.
+\end{proof}
+
+\begin{corollary}[Unconditional membership at the zero orbit]
+  \label{cor:st_packet_zero}
+  \lean{BMSZ.Theory.Paper.Howe.origin_dimension, BMSZ.Theory.Paper.Howe.zero_trace_dimension, BMSZ.Theory.Paper.Howe.zero_dimension}
+  \lean{BMSZ.Theory.Paper.Howe.zero_special, BMSZ.Theory.Paper.Howe.linear_first_special}
+  \leanok
+  If the predicted columns are the columns of zero, then
+  $d(I)\geq\dim\mathcal O$. For every choice in (3.16) the
+  full smooth row lies in (2.2), is unitarizable, has the specified
+  order, agrees with the integral history and has cycle (4.22).
+  This includes all one-row paintings outside type M.
+\end{corollary}
+\begin{proof}
+  \uses{thm:st_packet_action,thm:st_zero_cycle,thm:st_first_cycle}
+  \leanok
+  Rank at the first power forces every matrix of the stratum to
+  vanish. A projection onto a positive number of coordinates cannot
+  be dense since its first coordinate polynomial vanishes on the image.
+  The required lower estimate is therefore the natural number bound
+  $0\leq d(I)$. Apply the zero-orbit history and the preceding theorem.
+  The five stated one-row cases have source dimension zero.
+\end{proof}

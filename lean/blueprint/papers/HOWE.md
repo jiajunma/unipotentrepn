@@ -1263,6 +1263,21 @@ calculation in [#386](https://github.com/jiajunma/unipotentrepn/issues/386)
 and the general recovery of all marked points in
 [#368](https://github.com/jiajunma/unipotentrepn/issues/368) remain open.
 
+## The actual packet on a smooth quotient
+
+For [#606](https://github.com/jiajunma/unipotentrepn/issues/606)
+[the original action](../../CombUnipotent/Howe/PacketAction.lean)
+is used in all clauses of
+[the packet predicate](../../CombUnipotent/Theory/JAMSPacket.lean).
+The central kernel, smoothness and the genuine condition pass to each
+simple open quotient. Membership follows under the dimension bound.
+For [the zero orbit](../../CombUnipotent/Howe/PacketZero.lean)
+the inequality and the full conclusion are unconditional. The first
+metaplectic row has a different orbit, treated in
+[#608](https://github.com/jiajunma/unipotentrepn/issues/608).
+The converse, accounting for all special representations, remains in
+[#322](https://github.com/jiajunma/unipotentrepn/issues/322).
+
 ## Auxiliary scalar problems on split targets
 
 For [#3](https://github.com/jiajunma/unipotentrepn/issues/3) the
