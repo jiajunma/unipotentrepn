@@ -1403,6 +1403,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS29 | ad7aaf50a4 | 6 | 6 | S4 identifies the Laurent image with the delayed Rees space and proves a uniform cutoff from finite generation. The image comparison was replayed with the generalized raising lemma. Fresh worker 4896079, paired sources 4896169, ledger 4896216. |
 | RS30 | ef035943b6 | 4 | 10 | S4 quotient kernel and intertwining at each representative for a coefficient map onto the delayed Rees space. Identification with the algebraic saturated fibre remains. Fresh worker 4896079, paired sources 4896190, ledger 4896218. |
 | JOP1 | 0d4b0c75fe | 4 | 11 | JAMS (2.2), #557 for #321. For arbitrary weak flows with full return at two pi, exclude the two half weights and rule out the shifted product on a common nonzero finite subspace. Stability under B is unnecessary. No application to genuine lifts without the return hypothesis. Fresh job 4896200. No imports of registered assumptions. Ledger 4896221. |
+| WZ9 | 41e49fbc | 5 | 15 | Checked all 15 declarations in five further downstream modules on classical and signature character kernels added while WZ8 was running. Fresh worker 4896161, paired sources 4896159 and ledger 4896266. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
