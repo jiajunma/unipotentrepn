@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.ActionPullback
 import CombUnipotent.Theory.TypeAPacketMatch
 import CombUnipotent.Theory.GoodTowerAtlas
 import CombUnipotent.Theory.InducedUnitaryTensor
@@ -22,11 +23,6 @@ open InducedUnitary
 namespace Langlands
 
 variable {G H K : Type} [Group G] [Group H] [Group K]
-
-def pull (f : G →* H) (X : Action H) : Action G where
-  V := X.V
-  act := X.act.comp f
-  cont g := X.cont (f g)
 
 def descend {f : G →* H} (hf : Function.Surjective f) {X Y : Action H}
     (m : Action.Match (pull f X) (pull f Y)) : Action.Match X Y where

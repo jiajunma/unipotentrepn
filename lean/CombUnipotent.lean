@@ -2363,6 +2363,12 @@ import CombUnipotent.Theory.JAMSFlagRelations
 import CombUnipotent.Theory.JAMSLowerTrace
 import CombUnipotent.Theory.JAMSMatrixFlag
 import CombUnipotent.Theory.JAMSMatrixVerma
+import CombUnipotent.Theory.JAMSClassicalCoefficients
+import CombUnipotent.Theory.JAMSClassicalSlots
+import CombUnipotent.Theory.JAMSReflectedIntervals
+import CombUnipotent.Theory.JAMSReflectedRows
+import CombUnipotent.Theory.JAMSReflectedSum
+import CombUnipotent.Theory.JAMSWeightSplit
 import CombUnipotent.Theory.JAMSProjectionLaws
 import CombUnipotent.Theory.JAMSUpperEntries
 import CombUnipotent.Theory.JAMSUpperMatrices
@@ -2503,6 +2509,7 @@ import CombUnipotent.Theory.GoodTowerTensor
 import CombUnipotent.Theory.GoodTowerTwist
 import CombUnipotent.Theory.InductionCartanMatch
 import CombUnipotent.Theory.InductionCartanPull
+import CombUnipotent.Theory.ActionPullback
 import CombUnipotent.Theory.InductionCoherent
 import CombUnipotent.Theory.InductionWallSquare
 import CombUnipotent.Analysis.IntegralCycleFamilyWeakActual
@@ -7087,6 +7094,8 @@ import CombUnipotent.Howe.TaylorDilation
 import CombUnipotent.Howe.TaylorExistence
 import CombUnipotent.Howe.TaylorNative
 import CombUnipotent.Howe.ChangeGroups
+import CombUnipotent.Howe.RealModel
+import CombUnipotent.Howe.RealTransport
 import CombUnipotent.Howe.RealCatalog
 import CombUnipotent.Howe.Registered
 import CombUnipotent.Howe.AdmissibleSource
@@ -7236,9 +7245,11 @@ import CombUnipotent.AC.NilpotentTorsion
 import CombUnipotent.AC.NoetherianFibre
 import CombUnipotent.AC.SymbolLocalization
 import CombUnipotent.AC.SmallExcess
+import CombUnipotent.AC.PrincipalFlat
 import CombUnipotent.AC.LaurentSymbols
 import CombUnipotent.AC.ZeroPrincipal
 import CombUnipotent.AC.TensorLevels
+import CombUnipotent.AC.TensorPrincipal
 import CombUnipotent.AC.CompactRank
 import CombUnipotent.AC.CartanEstimate
 import CombUnipotent.AC.CodimensionTwo
@@ -7400,6 +7411,10 @@ import CombUnipotent.AC.ReesLayerExtension
 import CombUnipotent.AC.ReesFilteredCorrection
 import CombUnipotent.AC.ReesCommonFromFibre
 import CombUnipotent.AC.ReesOriginComparison
+import CombUnipotent.AC.OrbitStableDomain
+import CombUnipotent.AC.OrbitStableRemoval
+import CombUnipotent.AC.OrbitWithinClosed
+import CombUnipotent.AC.ReesEquivariantDomain
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
