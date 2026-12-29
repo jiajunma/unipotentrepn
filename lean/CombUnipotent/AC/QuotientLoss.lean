@@ -29,11 +29,11 @@ variable
 
 
 variable (Z : Model s t α β b) (hs : ClassicalCover s) (ht : ClassicalCover t)
-  {X : Type} [AddCommGroup X] [Module ℂ X] (M : HC s X) (T : HC t (Z.Full M))
-  {Y J : Type} [AddCommGroup Y] [Module ℂ Y] [AddCommGroup J] [Module ℂ J]
-  {S : HC t Y} {I : HC t J} (p : HC.Projection T S) (q : HC.Projection S I)
-  (F : HC.Filtration M) (U : HC.Filtration T) (A : HC.Filtration S) (B : HC.Filtration I)
-  (K : HC.Filtration (HC.sub p.respects.ker)) (N : HC.Filtration (HC.sub q.respects.ker))
+  {X : Type} [AddCommGroup X] [Module ℂ X] (M : HC s X)
+
+section
+
+variable (T : HC t (Z.Full M)) (F : HC.Filtration M) (U : HC.Filtration T)
 
 /-- Work on the prescribed action of the full quotient. Only a change of
 compact action along an equality precedes filtration independence. -/
@@ -54,6 +54,16 @@ theorem realized_cycle (hr : Z.Realizes M T) (hx : (shape P xs).Nonempty)
     rwa [slice_rank hx]
   · rw [e]
     exact congrArg (extend (dual_classical ht) xs) eq
+
+end
+
+section
+
+variable {R : Type} [AddCommGroup R] [Module ℂ R] (T : HC t R)
+  {Y J : Type} [AddCommGroup Y] [Module ℂ Y] [AddCommGroup J] [Module ℂ J]
+  {S : HC t Y} {I : HC t J} (p : HC.Projection T S) (q : HC.Projection S I)
+  (F : HC.Filtration M) (U : HC.Filtration T) (A : HC.Filtration S) (B : HC.Filtration I)
+  (K : HC.Filtration (HC.sub p.respects.ker)) (N : HC.Filtration (HC.sub q.respects.ker))
 
 /-- The classes used here are those of the five specified target
 filtrations, including independently chosen filtrations on the kernels.
@@ -77,20 +87,40 @@ def Measurements (xs : DualPart)
       (U.targetCycle ht xs) (A.targetCycle ht xs) (B.targetCycle ht xs)
       (K.targetCycle ht xs) (N.targetCycle ht xs) (cycle h xs (onKernel f e)) loss
 
-theorem measurements (hr : Z.Realizes M T) (hL : OnGenerators L)
+/-- Change the realization of the first term without changing the two
+projections or the filtrations on their kernels. -/
+theorem measurements_of_cycle (T₀ : HC t (Z.Full M)) (U₀ : HC.Filtration T₀)
+    (hr : Z.Realizes M T₀)
+    (he : U₀.Supported xs → U.Supported xs ∧ U₀.targetCycle ht xs = U.targetCycle ht xs)
+    (hL : OnGenerators L)
     (h : DualPart.RegularDescent xs (finrank ℂ V)) (hx : (shape P xs).Nonempty)
     (hp : F.Supported (DualPart.momentDescent xs (finrank ℂ V))) :
     Measurements Z hs ht M T p q F U A B K N xs (transferComplex hs ht L) := by
   have pow := rank_power hp.choose_spec
   obtain ⟨g,e,hf,hv,hw,hd,hl,eq⟩ :=
     graded_loss Z hs ht (Z.polar h hx) hL M F.good F.agrees pow
-  obtain ⟨hu,ea⟩ := realized_cycle Z ht M T F U hr hx g hw
+  obtain ⟨hu₀,ea⟩ := realized_cycle Z ht M T₀ F U₀ hr hx g hw
+  obtain ⟨hu,ec⟩ := he hu₀
   obtain ⟨hk,ha,ep⟩ := p.formula ht hx U hu A K
   obtain ⟨hn,hb,eq'⟩ := q.formula ht hx A ha B N
-  rw [ea] at eq
+  rw [ea,ec] at eq
   exact ⟨hp,cycle_actual hs hv,hu,ha,hb,hk,hn,hp.choose,pow,g,e,hf,
     chain (B.actual_target ht hb) (K.actual_target ht hk) (N.actual_target ht hn)
       hd hl ep eq' eq⟩
+
+end
+
+variable (T : HC t (Z.Full M))
+  {Y J : Type} [AddCommGroup Y] [Module ℂ Y] [AddCommGroup J] [Module ℂ J]
+  {S : HC t Y} {I : HC t J} (p : HC.Projection T S) (q : HC.Projection S I)
+  (F : HC.Filtration M) (U : HC.Filtration T) (A : HC.Filtration S) (B : HC.Filtration I)
+  (K : HC.Filtration (HC.sub p.respects.ker)) (N : HC.Filtration (HC.sub q.respects.ker))
+
+theorem measurements (hr : Z.Realizes M T) (hL : OnGenerators L)
+    (h : DualPart.RegularDescent xs (finrank ℂ V)) (hx : (shape P xs).Nonempty)
+    (hp : F.Supported (DualPart.momentDescent xs (finrank ℂ V))) :
+    Measurements Z hs ht M T p q F U A B K N xs (transferComplex hs ht L) :=
+  measurements_of_cycle Z hs ht M T p q F U A B K N T U hr (fun hu ↦ ⟨hu,rfl⟩) hL h hx hp
 
 end Bundles
 
