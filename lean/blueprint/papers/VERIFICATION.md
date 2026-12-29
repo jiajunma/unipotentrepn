@@ -347,6 +347,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | CC3 | 37fcd19385 | 3 | 12 | Even rows force zero kernel and one sign change separates the two half-neutral lists. The corrected pairing and block sign hold for (6.13). Still to relate the actual ordered frames and construct both triples. |
 | TY26 | 8dc1077089 | 7 | 30 | Counting §4.1 before (4.1), (4.2), (4.6) and 7.1–7.3, #169. Characterization of projected velocities from compact Cartan curves in each adapted basis, the lifted phase, complex span and the coroot test for every order. Fresh CPU job 4886055 after introducing the matrix derivative. |
 | DWM3 | 88ae993570 | 4 | 8 | Cyclic simple quotients from a Verma word basis, finite dimension from a weight bound, and a basis retaining the generator. Requires #157 and the lower bound in #155. |
+| RIM1 | 0ba2a5310b | 82 | 546 | Proved the Weyl action on all adjoint roots without inputs. Removed the RootImages class. Rechecked 543 prior declarations after the dependency change through Verma triangularity, including 71 changed types. Applications retain separate geometry, centre and twisting inputs. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
