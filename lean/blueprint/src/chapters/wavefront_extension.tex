@@ -2144,3 +2144,596 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   Each frame separately already has at least that many columns,
   independent at zero, so the two special planes coincide.
 \end{proof}
+
+\subsection{Identifying the special flag}
+\begin{lemma}
+  \label{lem:eigenflag_null_limit}
+  \lean{BMSZ.Orbit.Eigenflag.negative_chain, BMSZ.Orbit.Eigenflag.direction_on_kernel, BMSZ.Orbit.Eigenflag.negative_pairing, BMSZ.Orbit.Eigenflag.negative_first_level}
+  \lean{BMSZ.Orbit.Eigenflag.negative_null_zero, BMSZ.Orbit.Eigenflag.negative_null_one, BMSZ.Orbit.Eigenflag.negative_null_lift}
+  \lean{BMSZ.Orbit.Eigenflag.negative_deep, BMSZ.Orbit.Eigenflag.negative_intersection}
+  \leanok
+  \uses{lem:eigenflag_tails,lem:eigenflag_level_form}
+  Let $Q$ be the special negative plane for $x+sH$.
+  If $P\subset D_2$, then $Q\subset D_2$. At either
+  exceptional gap each $z\in Q$ has a lift $x^ju=z$
+  with $\beta(u,u)=0$, and $Q\cap P\subset D_{j+2}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By stabilization take $y,w$ with $xy=Hz+z$ and
+  $xw=Hy+y$. If $P\subset D_2$, then
+  $\ker x\subset P^\perp$ and $H(\ker x)\subset P$.
+  Thus $z=xy-Hz$ belongs to $D_2$.
+  For $j=0$ the form is symmetric and
+  $B(z,z)=B(z,xy)-B(z,Hz)=0$.
+  For $j=1$ put $p=Hz$ and choose $b\in P^\perp$ with
+  $xb=p$ by the lift condition. Pairing the second
+  coefficient relation with $z$ gives
+  \[
+    B(z,y)=B(Hz,y)=B(xb,y)=B(xy,b)=B(z,b),
+  \]
+  where the middle equality uses symmetry of $\beta$.
+  Take $u=y-b$.
+
+  Now suppose also $z\in P$, so $xy=2z$. This gives
+  $z\in D_2$ in the first case. In the second, for
+  every $v\in D_2$ the second coefficient relation gives
+  $B(v,y)=B(Hv,y)$. This vanishes since $Hv,xy\in P$
+  and the lifts of $P$ are mutually orthogonal for $\beta$.
+  Thus $y$ is in the radical and $2z\in D_3$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_opposite_limit}
+  \lean{BMSZ.Orbit.Eigenflag.opposite_unique, BMSZ.Orbit.Eigenflag.has_opposite, BMSZ.Orbit.Eigenflag.negative_in_gap}
+  \lean{BMSZ.Orbit.Eigenflag.opposite_limit, BMSZ.Orbit.Eigenflag.opposite_plane_iff}
+  \leanok
+  \uses{lem:eigenflag_null_limit,thm:eigenflag_regular,def:eigenflag_opposite,thm:eigenflag_count}
+  For every flag over a top matrix and every parameter
+  direction at that flag the special negative plane is
+  precisely the opposite choice.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each flag has a unique opposite $R$. In the ordinary
+  case $P=R=D_2$, so $Q\subset R$. In a gap take $z\in Q$.
+  If $z\in P$, it belongs to $D_{j+2}\subset R$ by
+  Lemma~\ref{lem:eigenflag_null_limit}. Otherwise the null
+  lift generates a flag over $D_{j+2}$ different from $P$,
+  necessarily $R$. Hence again $Q\subset R$.
+  Equality follows from the dimension calculation and
+  characterizes the limit by Theorem~\ref{thm:eigenflag_regular}.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:eigenflag_stable}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_negative, BMSZ.Orbit.Eigenflag.cartan_frame, BMSZ.Orbit.Eigenflag.cartan_limit}
+  \lean{BMSZ.Orbit.Eigenflag.stable_limit, BMSZ.Orbit.Eigenflag.stable_limit_iff, BMSZ.Orbit.Eigenflag.stable_criterion}
+  \lean{BMSZ.Orbit.Eigenflag.stable_count, BMSZ.Orbit.Eigenflag.stable_cycle_count}
+  \leanok
+  \uses{thm:eigenflag_opposite_limit,lem:eigenflag_cartan,cor:eigenflag_term,thm:eigenflag_frame}
+  For $x\in\mathfrak p$ apply $A\mapsto-\theta(A)$
+  to the pencil. The flags $P$ for which the new positive
+  plane specializes to $P$ form exactly $F_L(x)$.
+  In particular the number of such flags times $m(E)$
+  gives the coefficient in Corollary~\ref{cor:eigenflag_term}.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The positive eigenspace of $-\theta(A)$ is the $L$-image
+  of the negative eigenspace of $A$. Applying the normalized
+  involution $S$ to the frame and using $S$ on its source
+  gives a frame specializing to the inclusion of $LQ$.
+  The preceding theorem identifies $Q$ independently of $H$,
+  which exists by Theorem~\ref{thm:eigenflag_frame}.
+  Apply Theorem~\ref{thm:eigenflag_fixed}. This counts special
+  flags. The comparison with lengths of modules on the branches
+  is a separate step.
+\end{proof}
+
+\subsection{A formal coordinate criterion}
+\begin{lemma}
+  \label{lem:eigenflag_complete_surjection}
+  \lean{BMSZ.Orbit.Eigenflag.tangent_injective, BMSZ.Orbit.Eigenflag.dual_point, BMSZ.Orbit.Eigenflag.tangent_injective.cotangent}
+  \lean{BMSZ.Orbit.Eigenflag.tangent_injective.map_ker, BMSZ.Orbit.Eigenflag.tangent_injective.surjective}
+  \leanok
+  Let $f:A\to B$ be a homomorphism of commutative algebras
+  over a field $k$ and $p:B\to k$ a rational point. Write
+  $\mathfrak m=\ker p$ and $\mathfrak n=\ker(pf)$.
+  Suppose $B$ is Noetherian and complete and separated at
+  $\mathfrak m$, and $A$ is precomplete at $\mathfrak n$.
+  If precomposition by $f$ is injective on maps from $B$
+  to $k[\epsilon]/(\epsilon^2)$ reducing to $p$, then $f$
+  is surjective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $J=B f(\mathfrak n)$. For every $k$-linear functional
+  $\ell$ on $B$ annihilating $J+\mathfrak m^2$, the map
+  \[
+    b\longmapsto p(b)+\epsilon\ell(b-p(b))
+  \]
+  is multiplicative because the product of two centered
+  elements belongs to $\mathfrak m^2$. Its restriction to
+  $A$ agrees with the constant lift of $pf$. Hence this map
+  equals the constant lift of $p$, so $\ell$ kills $\mathfrak m$.
+  Linear duality yields $\mathfrak m=J+\mathfrak m^2$.
+  Completeness places $\mathfrak m$ in the Jacobson radical.
+  Apply Nakayama to $\mathfrak m/J$ to obtain $J=\mathfrak m$.
+  Constants now give surjectivity modulo $J$. Adic lifting
+  gives surjectivity on $B$, using precompleteness in the
+  source and separatedness in the target.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_formal_coordinates}
+  \lean{BMSZ.Orbit.Eigenflag.noetherian_inverse, BMSZ.Orbit.Eigenflag.endomorphism_inverse, BMSZ.Orbit.Eigenflag.coordinate_isomorphism}
+  \leanok
+  \uses{lem:eigenflag_complete_surjection}
+  Let $A$ and $B$ be Noetherian $k$-algebras complete and
+  separated at their rational points, with pointed maps
+  $f:A\to B$ and $g:B\to A$. If both $f$ and $gf$ induce
+  injections on tangent vectors, then $f$ is an isomorphism.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Both maps are surjective by
+  Lemma~\ref{lem:eigenflag_complete_surjection}. Set $u=gf$.
+  The kernels of the powers of $u$ stabilize, say at $n$.
+  Given $a\in\ker u$, choose $c$ with $u^n(c)=a$. Then
+  $c\in\ker u^{n+1}=\ker u^n$ and $a=0$. This proves
+  injectivity of $u$ and thus of $f$.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:eigenflag_series}
+  \lean{BMSZ.Orbit.Eigenflag.origin, BMSZ.Orbit.Eigenflag.origin_image, BMSZ.Orbit.Eigenflag.origin_ker, BMSZ.Orbit.Eigenflag.origin_complete}
+  \lean{BMSZ.Orbit.Eigenflag.series_inverse, BMSZ.Orbit.Eigenflag.series_coordinates, BMSZ.Orbit.Eigenflag.series_tangent, BMSZ.Orbit.Eigenflag.series_linear_inverse}
+  \leanok
+  \uses{thm:eigenflag_formal_coordinates}
+  The test applies to $A=k[[X_i:i\in I]]$ at its origin for
+  any finite set $I$. In particular a pointed endomorphism
+  with injective linear action on the first-order coordinates
+  is invertible.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Under the polynomial completion description of $A$, the
+  first quotient reads the constant term by truncation in
+  total degrees below one. Its kernel is the extension of
+  the ideal of variables, since that ideal is finitely generated.
+  Transporting this identity to $A$ gives
+  $\ker(\mathrm{const})=(X_i:i\in I)$. The power series
+  ring is Noetherian and complete at this ideal. Two lifts
+  of the origin agreeing on the variables agree on the
+  ideal, since each variable times the infinitesimal part
+  of a coefficient maps to zero. Adding constants gives
+  agreement on all series. Thus the coordinate test is
+  sufficient for the tangent test.
+\end{proof}
+
+\subsection{Formal coordinates from equations}
+\begin{lemma}
+  \label{lem:eigenflag_equation_point}
+  \lean{BMSZ.Orbit.Eigenflag.quotient_complete, BMSZ.Orbit.Eigenflag.quotient_point_complete, BMSZ.Orbit.Eigenflag.series_point}
+  \lean{BMSZ.Orbit.Eigenflag.centered_subst, BMSZ.Orbit.Eigenflag.centered_subst_X, BMSZ.Orbit.Eigenflag.through_equations, BMSZ.Orbit.Eigenflag.through_equations_comp, BMSZ.Orbit.Eigenflag.equations_complete}
+  \leanok
+  \uses{cor:eigenflag_series}
+  A quotient of a complete Noetherian ring is complete at
+  the image of its ideal of definition. Write $R=k[[X]]$ and
+  $A=k[[T]]$ with both variable sets finite. If a tuple
+  $z(T)$ in $A$ has zero constant terms and solves
+  $E\subset R$, substitution gives a pointed map
+  $G:R/(E)\to A$. Its source is complete at its point.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Completion preserves surjections, so the quotient is
+  precomplete. It is separated by the intersection theorem
+  for finite modules since the ideal of definition lies in
+  the Jacobson radical. Powers act on the quotient through
+  their images. Substitution is defined since all $z_i$
+  are centered, and kills the ideal generated by $E$.
+  Any rational point of $R$ is its constant term, since
+  subtracting any other scalar from a series gives a unit.
+  Pull back the origin along $G$. Its ideal is precisely the
+  image of the origin ideal in $R$ by surjectivity.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_equation_chart}
+  \lean{BMSZ.Orbit.Eigenflag.solves_dual, BMSZ.Orbit.Eigenflag.quotient_solves, BMSZ.Orbit.Eigenflag.tangent_coordinates_quotient, BMSZ.Orbit.Eigenflag.equation_chart}
+  \leanok
+  \uses{lem:eigenflag_equation_point,thm:eigenflag_formal_coordinates}
+  In this setting let $w(X)$ be a centered tuple indexed
+  by the $T$ variables. Suppose two dual-number solutions
+  of $E$ at zero agreeing on $w$ agree on all $X_i$.
+  Suppose also that two tangent vectors at the origin of
+  $A$ agreeing on $w(z(T))$ agree on all $T_j$. Then
+  \[
+    k[[T]]\longrightarrow k[[X]]/(E),\qquad
+    T_j\longmapsto [w_j(X)]
+  \]
+  is an isomorphism.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compose the substitution $T\mapsto w$ with the quotient
+  to get $F$. Pulling tangent vectors of the quotient back
+  to $R$ gives dual-number solutions of $E$. By the first
+  hypothesis, equality on $F$ gives equality on $X$, hence
+  on $R$ by Corollary~\ref{cor:eigenflag_series} and then
+  on the quotient. The second hypothesis proves the same
+  tangent injection for $GF$. Apply
+  Theorem~\ref{thm:eigenflag_formal_coordinates}.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:eigenflag_polynomial_chart}
+  \lean{BMSZ.Orbit.Eigenflag.expand_at_zero, BMSZ.Orbit.Eigenflag.expand_apply, BMSZ.Orbit.Eigenflag.expand_point, BMSZ.Orbit.Eigenflag.expand_solution}
+  \lean{BMSZ.Orbit.Eigenflag.polynomial_velocity, BMSZ.Orbit.Eigenflag.polynomial_velocity_of_dual, BMSZ.Orbit.Eigenflag.polynomial_chart}
+  \leanok
+  \uses{thm:eigenflag_equation_chart}
+  For polynomial $E,w$ the first test may be performed on
+  tuples of dual numbers with zero residues satisfying the
+  original polynomial equations. The solution identity for
+  $z$ and the second test use ordinary polynomial evaluation
+  in $A$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Composing the inclusion $k[X]\to R$ with any algebra
+  homomorphism evaluates polynomials on the images of the
+  variables. Apply this to the constant term, substitution
+  of $z$, and the two dual-number points. The ideal in
+  the quotient remains the ideal generated by the equations.
+\end{proof}
+
+\subsection{The completed equation ring}
+\begin{lemma}
+  \label{lem:eigenflag_compare_powers}
+  \lean{BMSZ.Orbit.Eigenflag.agrees_mod_powers, BMSZ.Orbit.Eigenflag.agrees_mod_powers.equivalence, BMSZ.Orbit.Eigenflag.completion_transition}
+  \lean{BMSZ.Orbit.Eigenflag.compatible_lift, BMSZ.Orbit.Eigenflag.compatible_equiv, BMSZ.Orbit.Eigenflag.agrees_mod_powers.completion}
+  \lean{BMSZ.Orbit.Eigenflag.agrees_mod_powers.complete_equiv, BMSZ.Orbit.Eigenflag.algebra_completion}
+  \leanok
+  Suppose $f:A\to B$ identifies $A/I^n$ with $B/(IB)^n$
+  for every $n$. The completions are isomorphic compatibly
+  with $f$. If $B$ is complete and separated this identifies
+  it with $\widehat A$ as an algebra over any common base.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift representatives at each level. Contraction of the
+  extended powers gives injectivity and the residue lifting
+  property gives surjectivity. The maps commute with all
+  transitions by evaluation on representatives, hence so do
+  their inverses. Passing to compatible families on both sides
+  gives inverse ring maps. They agree with $f$ on $A$ and
+  in particular respect the common scalars.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_quotient_completion}
+  \lean{BMSZ.Orbit.Eigenflag.agrees_mod_powers.reduce_ideal, BMSZ.Orbit.Eigenflag.agrees_mod_powers.recover_ideal}
+  \lean{BMSZ.Orbit.Eigenflag.map_quotient_ideal, BMSZ.Orbit.Eigenflag.agrees_mod_powers.quotient, BMSZ.Orbit.Eigenflag.quotient_completion}
+  \leanok
+  \uses{lem:eigenflag_compare_powers,lem:eigenflag_equation_point}
+  If also $B$ is Noetherian, complete and separated, then for
+  any ideal $J$ of $A$ the completion of $A/J$ in the image
+  of $I$ identifies with $B/JB$. The image of $[a]$ is
+  $[f(a)]$ for every $a\in A$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The image of $JB$ modulo $(IB)^n$ is the image of $J$,
+  since reduction of $f$ is surjective. Thus if
+  $f(a)\in JB+(IB)^n$, there is $c\in J$ such that
+  $f(a-c)\in(IB)^n$. Hence $a-c\in I^n$ by contraction.
+  Surjectivity also passes to these further quotients.
+  Apply Lemma~\ref{lem:eigenflag_compare_powers} to the
+  induced map, using completeness of $B/JB$ from
+  Lemma~\ref{lem:eigenflag_equation_point}.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:eigenflag_completed_chart}
+  \lean{BMSZ.Orbit.Eigenflag.completion_zero, BMSZ.Orbit.Eigenflag.completion_powers, BMSZ.Orbit.Eigenflag.agrees_mod_powers.transport}
+  \lean{BMSZ.Orbit.Eigenflag.expansion_map, BMSZ.Orbit.Eigenflag.expansion_powers, BMSZ.Orbit.Eigenflag.expansion_ideal}
+  \lean{BMSZ.Orbit.Eigenflag.variable_ideal, BMSZ.Orbit.Eigenflag.variables_test, BMSZ.Orbit.Eigenflag.equation_point}
+  \lean{BMSZ.Orbit.Eigenflag.polynomial_completion, BMSZ.Orbit.Eigenflag.completed_equation_chart}
+  \leanok
+  \uses{thm:eigenflag_quotient_completion,cor:eigenflag_polynomial_chart}
+  Under the hypotheses of Corollary~\ref{cor:eigenflag_polynomial_chart},
+  the completion of $k[X]/(E)$ at the centered point is
+  $k[[T]]$. Each $T_j$ corresponds to the original class of
+  the polynomial $w_j$ in the completion.
+\end{corollary}
+\begin{proof}
+  \leanok
+  For a finitely generated ideal the kernel of projection
+  from the completion to the $n$th quotient equals the $n$th
+  power of the extended ideal. Thus the canonical map gives
+  the required finite comparisons. Transport them to the
+  power series description for the ideal of variables. Its
+  extension is generated by the same variables. The centered
+  solution gives a rational point by reduction modulo $(T)$,
+  with kernel the image of the variable ideal by the first
+  comparison. Apply Theorem~\ref{thm:eigenflag_quotient_completion}
+  with the ideal of equations, followed by
+  Corollary~\ref{cor:eigenflag_polynomial_chart}. Both
+  isomorphisms prescribe the images of the generators.
+\end{proof}
+
+\subsection{The incidence in centered plane coordinates}
+\begin{lemma}
+  \label{lem:eigenflag_graph_plane}
+  \lean{BMSZ.Orbit.Eigenflag.quotient_section, BMSZ.Orbit.Eigenflag.section_exists, BMSZ.Orbit.Eigenflag.base_projection, BMSZ.Orbit.Eigenflag.base_fixed, BMSZ.Orbit.Eigenflag.base_zero, BMSZ.Orbit.Eigenflag.base_split}
+  \lean{BMSZ.Orbit.Eigenflag.graph_lift, BMSZ.Orbit.Eigenflag.graph_plane, BMSZ.Orbit.Eigenflag.graph_sq, BMSZ.Orbit.Eigenflag.graph_value, BMSZ.Orbit.Eigenflag.graph_velocity, BMSZ.Orbit.Eigenflag.graph_mem}
+  \lean{BMSZ.Orbit.Eigenflag.graph_projection, BMSZ.Orbit.Eigenflag.graph_injective, BMSZ.Orbit.Eigenflag.graph_dimension, BMSZ.Orbit.Eigenflag.graph_of_frame, BMSZ.Orbit.Eigenflag.graph_chart}
+  \leanok
+  \uses{lem:eigenflag_moving}
+  Let $\pi:V\to V/P$ be the quotient and $r$ any section.
+  For $b=1-r\pi$ with target $P$ and $w:P\to V/P$, put
+  $F=rwb$. Then $F^2=0$ and $\pi F|_P=w$. The graph
+  $P_w=(1+F)P$ runs once over the planes on which $b$ is
+  invertible. For a frame $d$ with $bd$ invertible,
+  the coordinate of its image is $\pi d(bd)^{-1}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A linear section exists by splitting the quotient map.
+  We have $br=0$ and $b|_P=1$. Membership in the graph
+  means $\pi y=wby$, by $y=by+r\pi y$. This proves the
+  formula for the frame, and $b$ on the graph has inverse
+  $x\mapsto x+rwx$. Applying the formula with the inclusion
+  of an arbitrary plane on which $b$ is invertible gives
+  existence and uniqueness.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_graph_middle}
+  \lean{BMSZ.Orbit.Eigenflag.graph_contra, BMSZ.Orbit.Eigenflag.graph_pairing, BMSZ.Orbit.Eigenflag.contra_sq, BMSZ.Orbit.Eigenflag.graph_frames}
+  \lean{BMSZ.Orbit.Eigenflag.shear_inverse, BMSZ.Orbit.Eigenflag.flatten_graph, BMSZ.Orbit.Eigenflag.flatten_plane, BMSZ.Orbit.Eigenflag.graph_perp}
+  \lean{BMSZ.Orbit.Eigenflag.graph_middle, BMSZ.Orbit.Eigenflag.graph_middle_rank, BMSZ.Orbit.Eigenflag.graph_zero, BMSZ.Orbit.Eigenflag.graph_middle_zero}
+  \leanok
+  \uses{lem:eigenflag_graph_plane,lem:eigenflag_rank}
+  Write $G=-F^\ast$ for the negative bilinear adjoint.
+  Then $P_w^\perp=(1+G)P^\perp$. For any endomorphism $Y$,
+  the residual rank of $Y^i$ at $P_w$ equals the rank of
+  \[
+     M_i(Y,w)=\pi(1-F)Y^i(1+G)|_{P^\perp}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Bilinear adjunction gives $G^2=0$ and
+  $B((1+F)x,(1+G)y)=B(x,y)$. Both frames are invertible,
+  with inverse given by changing the sign. This proves the
+  perpendicular formula. Apply $1-F$ simultaneously to
+  $Y^i(P_w^\perp)$ and $P_w$. The dimension of the image
+  modulo the second space is unchanged, and the second
+  space becomes $P$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_graph_incidence}
+  \lean{BMSZ.Orbit.Eigenflag.incidence, BMSZ.Orbit.Eigenflag.incidence_zero, BMSZ.Orbit.Eigenflag.chart_points, BMSZ.Orbit.Eigenflag.chart_origin, BMSZ.Orbit.Eigenflag.graph_incidence}
+  \lean{BMSZ.Orbit.Eigenflag.scalar_minors, BMSZ.Orbit.Eigenflag.minor_coordinates, BMSZ.Orbit.Eigenflag.scalar_minors_iff}
+  \leanok
+  \uses{lem:eigenflag_graph_middle}
+  Center the matrix at $x\in\mathfrak g$, fix $\dim P=\kappa$
+  and use coordinates $(A,s,w)$ with $A\in\mathfrak g$.
+  The rank incidence in this chart is given exactly by
+  \[
+   B((1+F)u,(1+F)v)=0,\qquad
+   (x+A)(1+F)u=s(1+F)u\qquad(u,v\in P)
+  \]
+  and the vanishing of the minors of size $r'_i+1$ of
+  $M_i(x+A,w)$, with $r'_i$ the prescribed middle ranks.
+  At the origin membership means admissibility of $P$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Substitute the two frames from the preceding lemmas.
+  Test the minors on arbitrary source vectors and output
+  covectors. A nonzero determinant gives $r'_i+1$ independent
+  image vectors. Conversely, for that many independent images
+  extend the coordinate functionals on their span to obtain
+  an identity minor. This also works for $r'_i=0$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_dual_value}
+  \lean{BMSZ.Orbit.Eigenflag.vanishing_set, BMSZ.Orbit.Eigenflag.dual_value, BMSZ.Orbit.Eigenflag.dual_value.zero_on, BMSZ.Orbit.Eigenflag.dual_value.constant, BMSZ.Orbit.Eigenflag.dual_value.coord, BMSZ.Orbit.Eigenflag.dual_value.add, BMSZ.Orbit.Eigenflag.dual_value.mul}
+  \lean{BMSZ.Orbit.Eigenflag.dual_value.sub, BMSZ.Orbit.Eigenflag.dual_value.sum, BMSZ.Orbit.Eigenflag.dual_value.det}
+  \lean{BMSZ.Orbit.Eigenflag.affine_direction, BMSZ.Orbit.Eigenflag.affine_direction_injective, BMSZ.Orbit.Eigenflag.linear_coordinate_sum, BMSZ.Orbit.Eigenflag.dual_value.linear}
+  \leanok
+  \uses{lem:eigenflag_equation_point}
+  Let $S\subset E$ be a subset of a complex vector space with
+  finite linear coordinates $e$. Write $I(S)$ for all polynomials
+  vanishing on $S$. A centered dual point $a$ killing $I(S)$
+  determines a direction $d$ in $E$ by its coefficients of
+  $\epsilon$, where $\epsilon^2=0$. Evaluation at $a$ preserves
+  sums, products and determinants of polynomial functions,
+  takes each linear form $\ell$ to $\epsilon\ell(d)$, and
+  kills any polynomial function vanishing on $S$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each function take a representing polynomial, evaluating
+  it both on ordinary points and at $a$. The evaluation maps
+  are algebra homomorphisms, and the defining formula for a
+  determinant commutes with these maps. Expand a linear form
+  in the coordinate basis. Its dual value follows by replacing
+  each variable by its value at $a$. A representative vanishing
+  on $S$ belongs to $I(S)$ by definition.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_vector_value}
+  \lean{BMSZ.Orbit.Eigenflag.vector_value, BMSZ.Orbit.Eigenflag.vector_value.zero_on, BMSZ.Orbit.Eigenflag.vector_value.const, BMSZ.Orbit.Eigenflag.vector_value.linear, BMSZ.Orbit.Eigenflag.vector_value.map, BMSZ.Orbit.Eigenflag.vector_value.add, BMSZ.Orbit.Eigenflag.vector_value.sub}
+  \lean{BMSZ.Orbit.Eigenflag.vector_value.smul, BMSZ.Orbit.Eigenflag.vector_value.sum, BMSZ.Orbit.Eigenflag.vector_value.bilinear}
+  \lean{BMSZ.Orbit.Eigenflag.vector_value.apply, BMSZ.Orbit.Eigenflag.vector_value.mul, BMSZ.Orbit.Eigenflag.vector_value.pow, BMSZ.Orbit.Eigenflag.vector_value.minors}
+  \leanok
+  \uses{lem:eigenflag_dual_value,thm:eigenflag_graph_incidence}
+  For a polynomial map $F$ with values in a finite-dimensional
+  complex vector space write $F(0)+\epsilon F'$ for its value
+  at $a$, tested by all linear forms. Bilinear operations have
+  the product rule, including application and composition of
+  operators. If an operator $M$ has rank at most $n$ on $S$,
+  all minors of order $n+1$ vanish on $M(0)+\epsilon M'$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Linear forms detect zero. Express a bilinear operation as a
+  sum of products of coordinates in the first variable with
+  linear maps of the second. Multiply modulo $\epsilon^2$ and
+  sum. Induction on the power gives the variation of $M^i$.
+  For the rank test fix any $n+1$ source vectors and output
+  covectors. Their determinant is a polynomial vanishing on $S$,
+  so the preceding lemma gives the asserted dual determinant.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_linear_model}
+  \lean{BMSZ.Orbit.Eigenflag.linear_model, BMSZ.Orbit.Eigenflag.polynomial_ext, BMSZ.Orbit.Eigenflag.dual_value.unique, BMSZ.Orbit.Eigenflag.linear_model_exists, BMSZ.Orbit.Eigenflag.linear_model.origin, BMSZ.Orbit.Eigenflag.linear_model.direction, BMSZ.Orbit.Eigenflag.linear_model.projected}
+  \leanok
+  \uses{lem:eigenflag_dual_value}
+  A linear projection $p$ to a vector space with coordinates $v$
+  has coordinate polynomials centered at zero. Equality of their
+  values at centered dual points implies equality of the two
+  projected directions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take polynomials representing the linear forms $(vp)_i$.
+  Such representatives are unique since $\mathbb C$ is infinite
+  and $e$ is surjective. Compare the coefficients of $\epsilon$
+  and use injectivity of $v$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_chart_tangent}
+  \lean{BMSZ.Orbit.Eigenflag.chart_projection, BMSZ.Orbit.Eigenflag.ChartSpace, BMSZ.Orbit.Eigenflag.chart_matrix, BMSZ.Orbit.Eigenflag.chart_scalar, BMSZ.Orbit.Eigenflag.chart_graph, BMSZ.Orbit.Eigenflag.chart_lift}
+  \lean{BMSZ.Orbit.Eigenflag.middle_linear, BMSZ.Orbit.Eigenflag.chart_middle, BMSZ.Orbit.Eigenflag.chart_minors}
+  \lean{BMSZ.Orbit.Eigenflag.chart_isotropic, BMSZ.Orbit.Eigenflag.chart_eigen, BMSZ.Orbit.Eigenflag.chart_tangent}
+  \leanok
+  \uses{lem:eigenflag_vector_value,thm:eigenflag_graph_incidence}
+  Fix $x\in\mathfrak g$ and a $\kappa$-plane $P$.
+  Every centered dual point of the vanishing ideal of the graph
+  incidence gives a solution $(A,s,w)$ of the linearized
+  incidence equations. In particular the dual middle map has
+  constant term $\pi x^i|_{P^\perp}$ and coefficient of $\epsilon$
+  \[
+     \pi\left(\sum_{a+b=i-1} x^a A x^b + x^iG-Fx^i\right)
+       \big|_{P^\perp},
+     \qquad F=F(w),\quad G=-F^\ast .
+  \]
+  The sum for $i=0$ is empty.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The displacements of the two frames are linear in the graph
+  coordinate. Differentiate the null equation and the eigenvalue
+  equation by the product rule. The mixed pairing has zero
+  variation by bilinear adjunction. For the middle map apply the
+  same rule to $(1-F)Y^i(1+G)$, then restrict and project.
+  The rank test gives all the required dual minors since each
+  determinant vanishes at every ordinary point of the incidence.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_chart_separation}
+  \lean{BMSZ.Orbit.Eigenflag.chart_unique, BMSZ.Orbit.Eigenflag.chart_separation}
+  \leanok
+  \uses{lem:eigenflag_chart_tangent,lem:eigenflag_linear_model,thm:eigenflag_differential,cor:eigenflag_completed_chart}
+  At each admissible flag over the induced top columns, assume
+  the parity of the form agrees with the induction rule and
+  $0<\kappa$ with second source column at most $\kappa$.
+  Let $p$ be any projection onto $[\mathfrak g,x]$ restricting
+  to the identity there. The coordinate polynomials of $(pA,s)$
+  separate all centered dual points of the reduced incidence.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Equality of the polynomial values implies equality of $pA$
+  and $s$ on the two directions. By the preceding lemma both
+  directions solve the linearized equations. Uniqueness in the
+  differential theorem identifies their matrix and plane
+  components. Since each dual point is centered, its direction
+  determines the entire tuple. This verifies the separation
+  hypothesis of the completed chart theorem.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_regular_value}
+  \lean{BMSZ.Orbit.Eigenflag.near_zero, BMSZ.Orbit.Eigenflag.near_zero.all, BMSZ.Orbit.Eigenflag.near_zero.origin, BMSZ.Orbit.Eigenflag.near_zero.mono, BMSZ.Orbit.Eigenflag.near_zero.and, BMSZ.Orbit.Eigenflag.near_zero.polynomial}
+  \lean{BMSZ.Orbit.Eigenflag.local_point, BMSZ.Orbit.Eigenflag.rational_value, BMSZ.Orbit.Eigenflag.local_point.map, BMSZ.Orbit.Eigenflag.rational_value.congr, BMSZ.Orbit.Eigenflag.rational_value.map, BMSZ.Orbit.Eigenflag.rational_value.unique}
+  \lean{BMSZ.Orbit.Eigenflag.rational_value.polynomial, BMSZ.Orbit.Eigenflag.rational_value.constant, BMSZ.Orbit.Eigenflag.rational_value.coord, BMSZ.Orbit.Eigenflag.rational_value.zero_on, BMSZ.Orbit.Eigenflag.rational_value.add, BMSZ.Orbit.Eigenflag.rational_value.mul}
+  \lean{BMSZ.Orbit.Eigenflag.regular, BMSZ.Orbit.Eigenflag.rational_value.substitute, BMSZ.Orbit.Eigenflag.rational_value.origin, BMSZ.Orbit.Eigenflag.rational_value.regular, BMSZ.Orbit.Eigenflag.regular.evaluate, BMSZ.Orbit.Eigenflag.regular.nonzero}
+  \leanok
+  \uses{lem:eigenflag_linear_model}
+  Call a function regular at zero if on a principal neighborhood
+  it satisfies $qf=p$ for polynomials $p,q$ with $q(0)\ne0$.
+  Suppose a tuple in a commutative complex algebra makes every
+  polynomial nonzero at the origin a unit upon evaluation. Then
+  regular functions have well-defined values at this tuple.
+  Evaluation preserves polynomial substitutions and vanishing
+  near zero, and commutes with algebra homomorphisms.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Intersect principal neighborhoods by multiplying their defining
+  polynomials. A polynomial vanishing where $d\ne0$, with $d(0)\ne0$,
+  gives the zero polynomial after multiplication by $d$, by
+  polynomial identity over the infinite field $\mathbb C$.
+  Cancel $d$. Thus two fractions giving the same germ have
+  identical cross products. Evaluation followed by cancellation
+  of the two units proves uniqueness. A common denominator handles
+  addition and multiplication, and induction handles arbitrary
+  polynomial substitutions. If $f(0)\ne0$ we may further intersect
+  with the open set $p\ne0$ to ensure $f\ne0$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_regular_expansion}
+  \lean{BMSZ.Orbit.Eigenflag.local_point.series, BMSZ.Orbit.Eigenflag.rational_value.constantCoeff, BMSZ.Orbit.Eigenflag.regular_expansion}
+  \leanok
+  \uses{lem:eigenflag_regular_value}
+  Let $F$ be a map between complex affine spaces with chosen
+  linear coordinates. Suppose $F(0)=0$, each coordinate is regular
+  at zero, and $F$ lands in $S$ on a principal neighborhood of
+  zero. Then the formal expansion of $F$ is centered and satisfies
+  every equation of $I(S)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The formal variables form a tuple as above because a series
+  with nonzero constant term is a unit. Evaluating each coordinate
+  at this tuple gives its expansion. The constant coefficient map
+  gives evaluation at zero. For $p\in I(S)$, substitution yields
+  the value of $p\circ F$, which vanishes on the given neighborhood.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:eigenflag_regular_chart}
+  \lean{BMSZ.Orbit.Eigenflag.first_variation, BMSZ.Orbit.Eigenflag.projected_value, BMSZ.Orbit.Eigenflag.variation_on_series}
+  \lean{BMSZ.Orbit.Eigenflag.regular_chart}
+  \leanok
+  \uses{thm:eigenflag_regular_expansion,cor:eigenflag_completed_chart}
+  Suppose a linear projection to the source of $F$ separates
+  centered dual points of $I(S)$ and its composite with $F$ has
+  injective first variation. The completion of the coordinate
+  ring of $S$ at zero is the power series ring on the source.
+  The variables correspond to the proposed projected coordinates.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Compose expansion with any centered map from power series to
+  the dual numbers. The images of the variables still invert
+  all denominators, so uniqueness identifies the projected
+  values with the given first variation. Equal projected values
+  then give equal source directions, hence equal images of the
+  variables. This verifies the remaining hypothesis of the
+  completed chart theorem.
+\end{proof}

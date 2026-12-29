@@ -1,5 +1,4 @@
 import CombUnipotent.Howe.ScalarGraph
-import CombUnipotent.Theory.GoodIntegralActualRegistry
 
 /-!
 # Discharging the auxiliary pair list in the integral argument
@@ -23,31 +22,4 @@ theorem Problem.scalar_ordinary (P : Problem) : P.Ordinary :=
 
 end OscillatorChoice.Rallis
 
-namespace Actual
-open GoodParameter GoodCoinvariant GoodOscillator
-open OscillatorChoice.Rallis
-
-variable {D : LocalData} {M : Models} (b : Catalog D M)
-
-theorem scalar_inputs [LocalAssumptions (core b)] : LocalAssumptions (scalarPairs b) where
-  __ := vacant
-  howeBilinear := by
-    rintro _ ⟨P,_,rfl⟩
-    exact P.scalar_fields.1
-  howeClosure := by
-    rintro _ ⟨P,_,rfl⟩
-    exact P.scalar_fields.2
-
-theorem real_tests [LocalAssumptions (core b)] : LocalAssumptions (testList b) :=
-  testList_of_ordinary b (fun P _ ↦ P.scalar_ordinary)
-
-variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (c : CycleDataAt b t h)
-
-theorem combined_models (P : Problem) (hp : P ∈ (combinedList b t h c).oscillatorTests) :
-    P.Model := by
-  obtain ⟨a,hp⟩ := hp
-  let _ := a
-  exact (real_tests b).oscillatorModel P hp
-
-end Actual
 end BMSZ.Theory.GoodIntegral

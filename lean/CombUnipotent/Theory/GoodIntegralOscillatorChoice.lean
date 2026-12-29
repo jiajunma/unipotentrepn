@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.NormalizedOscillator
 import CombUnipotent.Theory.GoodParameterPosition
 import CombUnipotent.Analysis.IntegralFockFrameCriterion
 import CombUnipotent.Analysis.IntegralFockDoublePair
@@ -22,15 +23,6 @@ namespace OscillatorChoice
 attribute [local instance] ClassicalGroup.locally
 
 variable {S A U R : ClassicalGroup}
-
-/-- Normalization on both compact subgroups, before any painting or row is fixed. -/
-structure Standard (S A : ClassicalGroup) where
-  l : ℕ
-  Ω : Oscillator (S.G × A.G) l
-  pair : DualPair S.native.defining A.native.defining Ω
-  cover : S.CoverData
-  source : A.CoverData
-  normalized : Two.Normalized Ω cover.standard.line source.standard.line
 
 theorem exists_standard (s : S.CoverData) (a : A.CoverData)
     (h : Two.Fock.Matching S.sig A.sig) : Nonempty (Standard S A) := by

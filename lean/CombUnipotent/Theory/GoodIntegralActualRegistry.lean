@@ -21,7 +21,7 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 Proof irrelevance identifies the data for any two witnesses of the
 preliminary local hypotheses. -/
 abbrev CycleDataAt :=
-  ∀ [LocalAssumptions (core b)] [LocalAssumptions (testList b)],
+  ∀ [LocalAssumptions (core b)],
     CharacterCycles b t h (actualChoices b)
 
 variable (c : CycleDataAt b t h)
@@ -30,25 +30,21 @@ open GoodIntegral.OscillatorChoice.Rallis.CW
 
 /-- First form the lists on the chosen flags. At this step we use
 neither a theorem on their entries nor a Siegel comparison. -/
-def onFlags [LocalAssumptions (core b)] [LocalAssumptions (testList b)] : LocalData :=
+def onFlags [LocalAssumptions (core b)] : LocalData :=
   Images.Ordinary.onAmbients { SiegelCriterion.empty (scope b t h (actualChoices b)) with
-    oscillatorTests := (testList b).oscillatorTests
     principalGroups := (principalList b).principalGroups
     scalarSeries := (principalList b).scalarSeries
     topFamilies := (familyList b t h (actualChoices b) c).topFamilies
     characterFamilies := (familyList b t h (actualChoices b) c).characterFamilies }
 
 def appears (p : LocalData → Prop) : Prop :=
-  ∃ (a : LocalAssumptions (core b)) (w : LocalAssumptions (@testList D M b a)),
-    p (@onFlags D M b t h c a w)
+  ∃ (a : LocalAssumptions (core b)),
+    p (@onFlags D M b t h c a)
 
-/-- Form all domains before requesting the sole instance of
-`LocalAssumptions`. The covering-pair list is indexed by the core
-alone. Subsequent domains may use both preliminary witnesses. -/
+/-- The only preliminary witness is the one that forms the core.
+All subsequent domains are computed on the flags it determines. -/
 def combinedList : LocalData :=
   Images.Ordinary.onAmbients { core b with
-    oscillatorTests := {P | ∃ a : LocalAssumptions (core b),
-      P ∈ (@testList D M b a).oscillatorTests}
     globalizations := {S | appears b t h c (fun l ↦ S ∈ l.globalizations)}
     orbitFrames := fun S ↦ {o | appears b t h c (fun l ↦ o ∈ l.orbitFrames S)}
     fullLifts := fun u ↦ {r | appears b t h c (fun l ↦ r ∈ l.fullLifts u)}
@@ -63,39 +59,25 @@ theorem combined_core (z : LocalAssumptions (combinedList b t h c)) :
   __ := z
   primitive := vacant.primitive
   przebinda := vacant.przebinda
-  jointHowe := vacant.jointHowe
   smoothVectors := vacant.smoothVectors
   characterIndependent _ e := z.characterIndependent _ (.inl e)
   characterAdditive _ e := z.characterAdditive _ (.inl e)
-  oscillatorModel := vacant.oscillatorModel
   familySchmidVilonen := vacant.familySchmidVilonen
   topWavefront := vacant.topWavefront
 
-theorem combined_tests (z : LocalAssumptions (combinedList b t h c))
-    [a : LocalAssumptions (core b)] : LocalAssumptions (testList b) where
-  __ := vacant
-  oscillatorModel P hP := z.oscillatorModel P ⟨a,hP⟩
-
-variable [a : LocalAssumptions (core b)] [w : LocalAssumptions (testList b)]
+variable [a : LocalAssumptions (core b)]
 
 theorem appears_iff (p : LocalData → Prop) :
     appears b t h c p ↔ p (onFlags b t h c) :=
-  ⟨fun ⟨_,_,r⟩ ↦ r, fun r ↦ ⟨a,w,r⟩⟩
+  ⟨fun ⟨_,r⟩ ↦ r, fun r ↦ ⟨a,r⟩⟩
 
-omit w in
-theorem tests_iff_mem (P : OscillatorChoice.Rallis.Problem) :
-    (∃ e : LocalAssumptions (core b), P ∈ (@testList D M b e).oscillatorTests) ↔
-      P ∈ (testList b).oscillatorTests :=
-  ⟨fun ⟨_,r⟩ ↦ r,fun r ↦ ⟨a,r⟩⟩
-
-/-- Once both preliminary hypotheses hold, the domain computed before
-the flags were chosen is exactly the one for the chosen flags. -/
+/-- With a witness for the core, the indexed domain is the one on the actual flags. -/
 theorem combined_eq : combinedList b t h c = onFlags b t h c := by
   unfold combinedList
-  simp only [appears_iff b t h c,tests_iff_mem b,doubled_eq b]
+  simp only [appears_iff b t h c,doubled_eq b]
   rfl
 
-omit a w in
+omit a in
 theorem no_comparison : (combinedList b t h c).siegel = ∅ := rfl
 
 end BMSZ.Theory.GoodIntegral.Actual

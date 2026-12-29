@@ -73,7 +73,6 @@ structure LocalData where
   globalizations : Set Stage := ∅
   /-- Index set of the doubled groups for ordinary Howe and character registrations. -/
   principalGroups : Set Analysis.SectionTen.InductionStep.ClassicalGroup := ∅
-  oscillatorTests : Set GoodIntegral.OscillatorChoice.Rallis.Problem := ∅
   characterFamilies : Set ParabolicModel := ∅
   topFamilies : Set ParabolicModel := ∅
   germs : Set WavefrontRow.Incidence.Germs.ScopedCharacter := ∅
@@ -118,8 +117,6 @@ class LocalAssumptions (D : LocalData) : Prop where
   inducedSupport : ∀ {S} (r : InductionFrame S), r ∈ D.inductionFrames S → r.SupportInduction
   przebinda : ∀ {S A : Stage} {x} {X : Smooth A} {t : Theta S X x} (r : RowFrame t),
     r ∈ D.fullLifts t → r.Transfer
-  jointHowe : ∀ {S A : Stage} {x} {X : Smooth A} {t : Theta S X x} (r : RowFrame t),
-    r ∈ D.fullLifts t → RowFrame.Quotients t
   cartan : ∀ R ∈ D.groups, R.CartanFormula
   jacobian : ∀ R ∈ D.groups, R.JacobianBound
   harishChandra : ∀ R ∈ D.groups, R.HarishChandra
@@ -154,9 +151,6 @@ class LocalAssumptions (D : LocalData) : Prop where
   rallis : ∀ P ∈ D.siegel, P.Rallis
   /-- Smooth vectors of a given unitary globalization on this real group. -/
   smoothVectors : ∀ S ∈ D.globalizations, GoodSobolev.Globalization S
-  /-- The compact test for one specified pair of covers. The positivity
-  of the Haar quotient, its kernel and Lemma 7.9(e) are derived separately. -/
-  oscillatorModel : ∀ P ∈ D.oscillatorTests, P.Model
   /-- Comparison on each specified character family, at bounded members. -/
   familySchmidVilonen : ∀ J ∈ D.characterFamilies, J.SchmidVilonen
   /-- The character formula only. The integral proof supplies boundedness. -/
@@ -243,13 +237,6 @@ noncomputable def OrbitFrame.scopedCategory {S : Stage} (u : OrbitFrame S) (h : 
     (ho : DualPart.OrbitInput S.rows (Counting.root S.sig.kind)) (hw : u.Reads) :
     Analysis.SectionTen.InductionStep.Category S :=
   u.category (LocalAssumptions.primitive u h) ho hw
-
-noncomputable def RowFrame.scopedTheory {S A : Stage} {x} {X : Smooth A} {t : Theta S X x}
-    (r : RowFrame t) (hr : r ∈ D.fullLifts t) (hu : r.tests ∈ D.orbitFrames S)
-    (ho : DualPart.OrbitInput S.rows (Counting.root S.sig.kind))
-    (hw : r.tests.Reads) (hg : r.Filtered) : t.Theory :=
-  r.theory (LocalAssumptions.primitive _ hu) ho hw (LocalAssumptions.przebinda r hr)
-    hg (LocalAssumptions.jointHowe r hr)
 
 theorem ParabolicModel.comparisons {J : ParabolicModel} (h : J ∈ D.parabolics) :
     J.SchmidVilonen ∧ J.Barbasch :=

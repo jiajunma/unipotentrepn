@@ -520,6 +520,308 @@ Issue 16 records the applications to Sections 8 and 10.
   constructed for the orbit being removed.
 \end{proof}
 
+\begin{definition}[Coordinate support and generic length]
+  \label{def:ac_generic_length}
+  \lean{BMSZ.AC.Orbit.coordinateIdeal, BMSZ.AC.Orbit.equations, BMSZ.AC.Orbit.lengthAt, BMSZ.AC.Orbit.finiteLengthAt}
+  \leanok
+  Let $B$ be a commutative coordinate algebra over a field $k$
+  acting through a homomorphism $\iota:B\to R$ of $k$-algebras.
+  For a left $R$-module $X$ let $J_X$ be its annihilator over $B$.
+  Write $I(Z)$ for the functions vanishing on a set $Z$ of $k$-points.
+  At a prime $P$ use the length of $X_P$ over $B_P$, recording
+  finiteness separately when converting this length to a natural number.
+\end{definition}
+
+\begin{lemma}[Length on one component]
+  \label{lem:ac_minimal_length}
+  \lean{BMSZ.AC.Orbit.localized_length_add, BMSZ.AC.Orbit.localized_length_zero, BMSZ.AC.Orbit.localized_length_nat, BMSZ.AC.Orbit.length_add, BMSZ.AC.Orbit.length_zero, BMSZ.AC.Orbit.quotient_artinian, BMSZ.AC.Orbit.finite_local, BMSZ.AC.Orbit.map_annihilator, BMSZ.AC.Orbit.minimal_radical, BMSZ.AC.Orbit.coordinate_mem, BMSZ.AC.Orbit.minimal_length, BMSZ.AC.Orbit.zero_at_prime, BMSZ.AC.Orbit.normalized_kill, BMSZ.AC.Orbit.vanishes_iff}
+  \leanok
+  \uses{def:ac_generic_length}
+  Suppose $B$ is Noetherian, $X$ is finite over $B$ and
+  $I\subseteq\sqrt{J_X}$. At any prime $P$ minimal over $I$
+  the length is finite, additive on submodule sequences and zero
+  exactly when $J_X\not\subseteq P$. Vanishing at a point $x$
+  is equivalent to $J_X\not\subseteq\ker x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The localized annihilator contains the extension of $J_X$.
+  Its radical contains the maximal ideal by minimality. The
+  quotient is Artinian, and the localized finite module has
+  finite length. Localize the exact sequence and apply additivity.
+  For the zero test use the support criterion for finite modules.
+  At a point normalize a function nonzero there to have value one.
+\end{proof}
+
+\begin{theorem}[Removal at a separated orbit]
+  \label{thm:ac_separated_orbit}
+  \lean{BMSZ.AC.Orbit.mem_equations, BMSZ.AC.Orbit.conjugate_mem, BMSZ.AC.Orbit.generic_support, BMSZ.AC.Orbit.generic_length, BMSZ.AC.Orbit.remove_separated_orbit}
+  \leanok
+  \uses{lem:ac_minimal_length, thm:ac_remove_open}
+  Suppose $k$ is algebraically closed and $D$ consists of modules
+  finite over $B$ with $I(Z)\subseteq\sqrt{J_X}$. Assume $D$
+  contains the zero modules and is stable under isomorphisms,
+  subquotients and binary products. Fix $x\in Z$. Suppose $b(x)\ne0$
+  and every point of $Z$ where $b$ is nonzero has the form
+  $x\circ\rho_g$, with $\iota\circ\rho_g$ conjugate to $\iota$
+  by a prescribed unit of $R$. Equality of classes in $D$ for two
+  modules vanishing at $x$ holds in the subclass vanishing there.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pick one prime $P$ minimal over $I(Z)$ inside $\ker x$.
+  If $J_X\subseteq\ker x$, conjugation shows that every
+  $a\in J_X$ vanishes at each $x\circ\rho_g$. Hence $ba\in I(Z)$
+  and $a\in P$. The converse follows from $P\subseteq\ker x$.
+  Thus the length at this single prime is an open length, so
+  the preceding retraction applies.
+\end{proof}
+
+\begin{definition}[Support on points]
+  \label{def:ac_orbit_points}
+  \lean{BMSZ.AC.Orbit.onSet, BMSZ.AC.Orbit.points}
+  \leanok
+  \uses{def:ac_generic_length}
+  Write $\operatorname{Supp}(X)$ for the set of points where
+  $X$ does not vanish. Let $D(Z)$ consist of all $R$-modules
+  finite over $B$ with point support contained in $Z$.
+\end{definition}
+
+\begin{lemma}[Pointwise support gives the radical bound]
+  \label{lem:ac_pointwise_bound}
+  \lean{BMSZ.AC.Orbit.finite_image, BMSZ.AC.Orbit.denominator_product, BMSZ.AC.Orbit.finite_subobject, BMSZ.AC.Orbit.finite_product, BMSZ.AC.Orbit.point_of_maximal, BMSZ.AC.Orbit.onSet_parts, BMSZ.AC.Orbit.onSet_product, BMSZ.AC.Orbit.onSet_zero, BMSZ.AC.Orbit.mem_points, BMSZ.AC.Orbit.onSet_iff, BMSZ.AC.Orbit.points_stable, BMSZ.AC.Orbit.radical_bound}
+  \leanok
+  \uses{def:ac_orbit_points, lem:ac_minimal_length}
+  Suppose $B$ is of finite type over an algebraically closed
+  field. Then $D(Z)$ contains the zero modules and is stable
+  under isomorphisms, subquotients and finite products.
+  Its members satisfy $I(Z)\subseteq\sqrt{J_X}$. Their support
+  is stable under the given coordinate transformations implemented
+  by conjugation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use Noetherianity for submodules, and multiply normalized
+  denominators in a product. The support test is $J_X\subseteq\ker x$,
+  which passes to translated points by conjugation. Every maximal
+  ideal is the kernel of a point by the residue field theorem.
+  Intersect the maximal ideals containing $J_X$ and use the
+  Jacobson property.
+\end{proof}
+
+\begin{theorem}[Detection at a separated point]
+  \label{thm:ac_class_at_point}
+  \lean{BMSZ.AC.Orbit.localized_length_iso, BMSZ.AC.Orbit.length_iso, BMSZ.AC.Orbit.same_length, BMSZ.AC.Orbit.class_at_point}
+  \leanok
+  \uses{lem:ac_pointwise_bound, thm:ac_separated_orbit}
+  Let $I(Z')\subseteq I(Z)$ and let $x\in Z'$ admit a principal
+  open neighbourhood in $Z'$ contained in its orbit as above.
+  Two modules of equal class in $D(Z)$ have the same support
+  test at $x$. If they avoid $x$, their classes are equal
+  in the subclass avoiding $x$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Localization takes isomorphisms to isomorphisms. The generic
+  length through $x$ thus gives an integer valued additive reading.
+  Equal classes have equal length and in particular the same zero
+  test. When this length vanishes, apply the retraction.
+\end{proof}
+
+\begin{definition}[Finite homogeneous cover]
+  \label{def:ac_homogeneous_cover}
+  \lean{BMSZ.AC.Orbit.cutOut, BMSZ.AC.Orbit.homogeneous, BMSZ.AC.Orbit.adjoinPieces, BMSZ.AC.Orbit.residue, BMSZ.AC.Orbit.finiteCover}
+  \leanok
+  \uses{def:ac_generic_length}
+  Work over a finite type coordinate algebra over an algebraically
+  closed field, with the preceding transformations and units.
+  A closed set $T$ is the zero set of its equations. A homogeneous
+  piece is stable under all transformations and any point in it
+  can be moved to any other. A finite cover writes $Z$ as the
+  union of finitely many such pieces. Adjoining a finite family
+  $S$ to $T$ gives $Z_S=T\cup\bigcup_{V\in S} V$. For $U\in S$
+  put $S'=\{V\in S:I(V)\not\subseteq I(U)\}$.
+\end{definition}
+
+\begin{lemma}[Choosing the next piece]
+  \label{lem:ac_next_piece}
+  \lean{BMSZ.AC.Orbit.separate_union, BMSZ.AC.Orbit.move_equations, BMSZ.AC.Orbit.minimal_equations, BMSZ.AC.Orbit.equations_anti, BMSZ.AC.Orbit.eqs_at, BMSZ.AC.Orbit.residue_ssubset, BMSZ.AC.Orbit.residue_bound, BMSZ.AC.Orbit.avoid_residue, BMSZ.AC.Orbit.meets_piece, BMSZ.AC.Orbit.complement_residue, BMSZ.AC.Orbit.select_point}
+  \leanok
+  \uses{def:ac_homogeneous_cover, thm:ac_class_at_point}
+  Suppose $T$ is closed and the finite family $S$ of homogeneous
+  pieces has a member outside $T$. For two modules of equal class
+  in $D(Z_S)$ there are $U\in S$ and $x\in U\setminus T$
+  at which their support tests agree. If both miss $x$, their
+  classes agree in $D(Z_{S'})$ and $S'$ is strictly smaller.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose $U$ with minimal ideal among those pieces not contained
+  in $T$, and take $x\in U\setminus T$. For $V\in S'$ there is
+  a function vanishing on $V$ and nonzero at $x$. Otherwise
+  translating every equation gives $I(V)\subseteq I(U)$. Multiply
+  these functions and one separating $x$ from $T$.
+  By minimality $I(U\cup Z_{S'})\subseteq I(Z_S)$, even if
+  several pieces have the same closure. Thus the separated
+  point test applies. A support meeting a removed piece $V$
+  contains $V$, so its annihilator lies in
+  $I(V)\subseteq I(U)\subseteq\ker x$. This identifies the
+  subclass avoiding $x$ with $D(Z_{S'})$.
+\end{proof}
+
+\begin{theorem}[Closed support injection and detection]
+  \label{thm:ac_closed_injective}
+  \lean{BMSZ.AC.Orbit.onSet_mono, BMSZ.AC.Orbit.closed_pieces, BMSZ.AC.Orbit.finiteCover.adjoin, BMSZ.AC.Orbit.closed_injective, BMSZ.AC.Orbit.cutOut_points, BMSZ.AC.Orbit.cutOut_union, BMSZ.AC.Orbit.finiteCover.restrict, BMSZ.AC.Orbit.finiteCover.supports, BMSZ.AC.Orbit.support_le, BMSZ.AC.Orbit.same_support}
+  \leanok
+  \uses{lem:ac_next_piece, lem:ac_pointwise_bound}
+  Suppose $Z$ has a finite homogeneous cover and $T\subseteq Z$
+  is closed. For modules in $D(T)$, equality of classes in $D(Z)$
+  implies equality in $D(T)$. Moreover any two modules of equal
+  class in $D(Z)$ have the same support.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Adjoin the cover to $T$. As both modules miss every point
+  outside $T$, the lemma proves the first assertion by induction
+  on the size of the family. Apply this to the closed union
+  of their supports, which inherits a finite homogeneous cover.
+  Now take the second support as target. Any piece outside it
+  would give a point in the first support missing from the second,
+  contrary to the lemma. Interchange the modules for the reverse
+  inclusion.
+\end{proof}
+
+\begin{definition}[The two common modules and the final fibre]
+  \label{def:ac_rees_common}
+  \lean{BMSZ.AC.Rees.common, BMSZ.AC.Rees.finalFibre}
+  \leanok
+  \uses{def:ac_rees_axis, def:ac_rees_clean}
+  Let $A$ be an operator ring and let $s,t$ be commuting
+  $A$-linear endomorphisms of $L$. For a class $D$ of $A$-modules
+  require both $L/(sL+tL)$ and $(sL\cap tL)/stL$ to belong to
+  $D$. Write $F(s,t)$ for the actual quotient obtained by reducing
+  modulo $t$, killing all $s$-power torsion and reducing modulo $s$.
+\end{definition}
+
+\begin{theorem}[Class equality for the actual fibres]
+  \label{thm:ac_rees_fibre_class}
+  \lean{BMSZ.AC.Rees.interval_iso, BMSZ.AC.Rees.interval_surj, BMSZ.AC.Rees.surjective_member, BMSZ.AC.Rees.interval_member, BMSZ.AC.Rees.origin_member, BMSZ.AC.Rees.interval_add, BMSZ.AC.Rees.interval_reading, BMSZ.AC.Rees.sup_le_denominator, BMSZ.AC.Rees.fibre_member, BMSZ.AC.Rees.common_symm, BMSZ.AC.Rees.same_fibre_class}
+  \leanok
+  \uses{def:ac_rees_common, lem:ac_rees_identification, thm:ac_rees_interchange, def:ac_orbit_filtration}
+  Suppose $L$ is Noetherian, $s,t$ are individually injective
+  and $D$ is closed under isomorphisms and subquotients and
+  contains the two common modules. Then $F(s,t)$ and $F(t,s)$
+  belong to $D$ and have equal classes there.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Within either common interval, raise the lower endpoint by
+  taking a quotient and lower the upper endpoint by taking a
+  submodule. Thus every interval used by the interchange proof
+  belongs to $D$. A cut at an intermediate submodule identifies
+  the first interval with its image in the whole interval and
+  the second with the quotient. Each additive reading on $D$
+  therefore gives an additive reading on intervals. Apply the
+  interchange formula and the two fibre equivalences.
+\end{proof}
+
+\begin{definition}[Specialized operators at the origin]
+  \label{def:ac_rees_descend}
+  \lean{BMSZ.AC.Rees.killed, BMSZ.AC.Rees.actionAtZero, BMSZ.AC.Rees.atZero, BMSZ.AC.Rees.mapAtZero, BMSZ.AC.Rees.isoAtZero, BMSZ.AC.Rees.overZero, BMSZ.AC.Rees.valueAtZero}
+  \leanok
+  Let $\sigma:A\twoheadrightarrow R$ be the quotient of the operator
+  ring at the origin. An $A$-module $X$ killed by $\ker\sigma$ carries
+  a unique $R$-action inducing its original action. Denote the resulting
+  module by $X_0$. Pull a class of $R$-modules back to the corresponding
+  class of killed $A$-modules. Pull an additive reading back along
+  $X\mapsto X_0$, extending its values by zero off the killed modules.
+\end{definition}
+
+\begin{lemma}[Exactness at the origin]
+  \label{lem:ac_rees_exact}
+  \lean{BMSZ.AC.Rees.annihilates_subquotients, BMSZ.AC.Rees.annihilates_transfer, BMSZ.AC.Rees.quotient_action, BMSZ.AC.Rees.killed_parts, BMSZ.AC.Rees.smul_zero_action, BMSZ.AC.Rees.exact_at_zero, BMSZ.AC.Rees.over_zero_parts, BMSZ.AC.Rees.value_eq, BMSZ.AC.Rees.additive_zero, BMSZ.AC.Rees.same_at_zero}
+  \leanok
+  \uses{def:ac_rees_descend}
+  This pullback preserves stability under isomorphisms and subquotients
+  and preserves additive readings. Equality of classes on the pullback
+  implies equality of the corresponding classes over $R$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Factor the action map through $\sigma$. Every $A$-linear map of
+  killed modules is $R$-linear by lifting each scalar. The submodule
+  inclusion and quotient projection thus remain an injection and a
+  surjection with image equal to kernel. Apply additivity to the image.
+  Isomorphic modules are either both killed or both outside the domain.
+\end{proof}
+
+\begin{theorem}[The class on the actual support]
+  \label{thm:ac_rees_detect}
+  \lean{BMSZ.AC.Rees.descended_classes, BMSZ.AC.Rees.detect_support}
+  \leanok
+  \uses{lem:ac_rees_exact, thm:ac_rees_fibre_class, thm:ac_closed_injective, def:ac_orbit_points}
+  Assume the two commuting parameters on a Noetherian $A$-module are
+  injective. Suppose the two common modules in
+  Definition~\ref{def:ac_rees_common} are killed by $\ker\sigma$ and
+  descend to a class stable under isomorphisms and subquotients.
+  Then $F(s,t)_0$ and $F(t,s)_0$ belong to that class and have equal
+  classes there. Suppose in particular the class consists of modules
+  finite over a finite type commutative coordinate algebra over an
+  algebraically closed field, supported in a fixed finite union of
+  homogeneous pieces. Assume conjugation by units in $R$ implements
+  the coordinate transformations. The two modules have equal point
+  supports and equal classes on this common support.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the preceding lemma to descend the equality of fibre classes.
+  Support detection gives the equality of point sets. Apply closed
+  injectivity to that set, which is cut out by the annihilator.
+  The bound on the initial support can be larger.
+\end{proof}
+
+\begin{lemma}[The correction is controlled by the ordinary origin]
+  \label{lem:ac_rees_correction}
+  \lean{BMSZ.AC.Rees.origin_relation, BMSZ.AC.Rees.layer_relation, BMSZ.AC.Rees.intersection_relation, BMSZ.AC.Rees.kernel_of_parameters, BMSZ.AC.Rees.killed_common, BMSZ.AC.Rees.killed_parameters, BMSZ.AC.Rees.finite_extension, BMSZ.AC.Rees.on_set_extensions, BMSZ.AC.Rees.zero_extensions, BMSZ.AC.Rees.zero_small, BMSZ.AC.Rees.layer_extension, BMSZ.AC.Rees.trivial_layer, BMSZ.AC.Rees.recover_layers, BMSZ.AC.Rees.recover_correction, BMSZ.AC.Rees.top_layer, BMSZ.AC.Rees.common_from_fibre}
+  \leanok
+  \uses{lem:ac_rees_exact, def:ac_rees_common, thm:ac_rees_interchange}
+  Let $L$ be Noetherian over $A$. Suppose $s,t$ are commuting
+  $A$-linear operators, $s$ is injective and $\sigma:A\twoheadrightarrow R$
+  is a ring map. Suppose every element of its kernel acts on $L$
+  as $bs+ct$ with $b,c\in A$. If $C=L/(sL+tL)$ descends to a
+  module finite over the Noetherian coordinate ring with support
+  in $Z$, then so does $K=(sL\cap tL)/stL$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the intersection, each parameter maps to $stL$ by commutation.
+  Thus $\ker\sigma$ kills both modules. In the two opposite
+  filtrations from the interchange calculation every successive
+  factor of $K$ is isomorphic to a subquotient of $C$. The filtration
+  terminates by the ascending chain condition. Reassemble its layers
+  inside the killed category. Coordinate finiteness is preserved
+  under extensions by lifting generators. For vanishing at a point
+  first kill the image by one denominator and then kill its lift
+  in the submodule by a second denominator.
+\end{proof}
+
+\begin{theorem}[Comparison from the unsaturated origin]
+  \label{thm:ac_rees_origin}
+  \lean{BMSZ.AC.Rees.origin_comparison}
+  \leanok
+  \uses{lem:ac_rees_correction, thm:ac_rees_detect}
+  In the setting of Theorem~\ref{thm:ac_rees_detect}, suppose $s,t$
+  act by elements $p,q\in A$ and $\ker\sigma\subseteq Ap+Aq$.
+  It suffices to impose the finiteness and support conditions on
+  $L/(sL+tL)$ alone. The two corrected fibres have the same
+  support and give equal classes on that support.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the lemma to the common intersection term, then apply
+  Theorem~\ref{thm:ac_rees_detect} to the two final quotients.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}

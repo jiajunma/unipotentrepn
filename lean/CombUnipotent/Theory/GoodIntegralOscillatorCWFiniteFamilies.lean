@@ -54,15 +54,15 @@ theorem independent_of_families (m : LiftMultiplicity R) (h : finiteFamilies D R
       LocalAssumptions.regularTrace _ (q _ (Set.mem_range_self i)).2⟩
   exact LocalAssumptions.characterIndependent _ hX
 
-theorem families (P : SiegelProblem) (p : pairs P.R ⊆ D.howePairs)
+theorem families (P : SiegelProblem)
     (h : finiteFamilies D P.R) (l : SiegelLength.Bounds P) : P.Rallis :=
-  from_independence P p (independent_of_families
-    (rank_of_closure fun Q hQ ↦ LocalAssumptions.howeClosure Q (p hQ)) h) l
+  from_independence P (independent_of_families
+    (ambient_multiplicity P.R) h) l
 
-theorem families_star (P : SiegelProblem) (p : pairs P.R ⊆ D.howePairs)
+theorem families_star (P : SiegelProblem)
     (h : finiteFamilies D P.R) (hP : P.s = .Cstar) : SiegelFrobenius.ClosedSum P.factors :=
-  star_independent P p (independent_of_families
-    (rank_of_closure fun Q hQ ↦ LocalAssumptions.howeClosure Q (p hQ)) h) hP
+  star_independent P (independent_of_families
+    (ambient_multiplicity P.R) h) hP
 
 end CW.Images
 end OscillatorChoice.Rallis

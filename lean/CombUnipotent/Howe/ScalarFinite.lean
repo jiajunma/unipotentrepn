@@ -1,13 +1,10 @@
-import CombUnipotent.Howe.ScalarRegistry
+import CombUnipotent.Howe.CombinedApplication
 import CombUnipotent.Theory.GoodIntegralActualFinite
 
-/-!
-# Real Howe duality for the full finite list
+/-! # Real Howe duality for the matched character list
 
-The second part of the pair domain consists of the restricted scalar
-pairs of the doubled problems. Its target category is defined by open
-quotients of the scalar lift. The proof therefore uses the comparison
-of the two coinvariant presentations.
+The scalar tests have already been proved on their two families.
+The pair domain now consists of the original catalog pairs.
 -/
 
 noncomputable section
@@ -25,11 +22,8 @@ variable {D : LocalData} {M : Models} (b : Catalog D M)
   (w : ClassicalAt b t h) (r : FactorModels (ordinaryList b t h c w))
 
 theorem finite_howe (a : SmoothAtlas b) (P : Pair)
-    (hp : P ∈ (finiteInputs b t h c w r).howePairs) : P.Howe ∧ P.Closed := by
-  rw [(finite_domains b t h c w r).1] at hp
-  rcases hp with hp | ⟨Q,_,rfl⟩
-  · exact combined_howe b t h c a P hp
-  · exact Q.scalar_fields
+    (hp : P ∈ (finiteInputs b t h c w r).howePairs) : P.Howe ∧ P.Closed :=
+  combined_howe b t h c a P hp
 
 theorem finite_restore_real (a : SmoothAtlas b)
     (z : LocalAssumptions (remaining M (finiteInputs b t h c w r)))
@@ -37,7 +31,6 @@ theorem finite_restore_real (a : SmoothAtlas b)
   __ := z
   howeBilinear P hp := (finite_howe b t h c w r a P hp).1
   howeClosure P hp := (finite_howe b t h c w r a P hp).2
-  jointHowe := combined_joint b t h c
   przebinda := u
   smoothFinite C hc := by
     obtain ⟨s,k,rfl⟩ := hc

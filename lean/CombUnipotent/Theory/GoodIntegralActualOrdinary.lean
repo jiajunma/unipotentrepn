@@ -27,14 +27,14 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 /-- Test data for the actual flags consist of two ordinary character
 theories and a measure on the radical. -/
 abbrev ClassicalAt :=
-  ∀ [LocalAssumptions (core b)] [LocalAssumptions (testList b)],
+  ∀ [LocalAssumptions (core b)],
     ClassicalSystems b t h (actualChoices b)
 
 variable (c : CycleDataAt b t h) (w : ClassicalAt b t h)
 
 def ordinaryTests : CharacterTests b t h where
-  tests := fun {_ _} ↦ ClassicalSystems.tests w
-  averages := fun {_ _} ↦ ClassicalSystems.convention w
+  tests := fun {_} ↦ ClassicalSystems.tests w
+  averages := fun {_} ↦ ClassicalSystems.convention w
 
 def ordinaryList : LocalData := regularList b t h c (ordinaryTests b t h w)
 

@@ -24,19 +24,18 @@ variable {D : LocalData} {M : Models} (b : Catalog D M)
   [LocalAssumptions (core b)]
 
 variable {E : LocalData} [LocalAssumptions E]
-  (p : ∀ i, pairs (doubledGroup b i) ⊆ E.howePairs)
   (r : ∀ i, characters (doubledGroup b i) ∈ E.characters (doubledGroup b i).G)
   (u : Tests b) (i : Index (forms b).stages)
 
-include p r
+include r
 
 theorem raw_comparison (h : SiegelLength.Bounds (Actual.standard b u i).problem) :
     (Actual.standard b u i).problem.Rallis :=
-  of_pairs (Actual.standard b u i).problem (p i) (r i) h
+  of_characters (Actual.standard b u i).problem (r i) h
 
 theorem raw_closed_upper (hc : (Actual.standard b u i).problem.s = .Cstar) :
     SiegelFrobenius.ClosedSum (Actual.standard b u i).problem.factors :=
-  upper_star (Actual.standard b u i).problem (p i) (r i) hc
+  upper_star (Actual.standard b u i).problem (r i) hc
 
 end OscillatorChoice.Rallis.CW.Images
 

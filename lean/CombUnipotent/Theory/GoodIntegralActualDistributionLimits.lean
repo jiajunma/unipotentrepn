@@ -31,12 +31,12 @@ def orderInputs := noLimits (omitLengths (orderList (beforeAmbients b t h c w r)
 
 theorem order_domains :
     let E := orderInputs b t h c w r χ
-    E.oscillatorTests = ∅ ∧ E.principalGroups = ∅ ∧ E.scalarSeries = ∅ ∧ E.siegel = ∅ ∧
+    E.principalGroups = ∅ ∧ E.scalarSeries = ∅ ∧ E.siegel = ∅ ∧
     E.germs = ∅ ∧ E.matchedModels = ∅ ∧ E.expansionModels = ∅ ∧ E.topFamilies = ∅ ∧
     E.regularModels = (singleInputs b t h c w r).regularModels ∧
     E.howePairs = (singleInputs b t h c w r).howePairs ∧
     E.smoothCategories = (singleInputs b t h c w r).smoothCategories :=
-  ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
+  ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 theorem order_recover (a : LocalAssumptions (orderInputs b t h c w r χ))
     (j : orderTraces (beforeAmbients b t h c w r) χ) (l : SingleAt b t h c w) :
