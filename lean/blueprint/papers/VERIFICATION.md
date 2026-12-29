@@ -185,6 +185,8 @@ The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
 
+In #436 the category, length predicate, real chart and two further classes of objects were checked before splitting their proofs. HWV1 records definitions only. It supplies no length proof for the generated ambient category (#437) or an arbitrary distribution character space (#439, #453).
+
 For #389, pull a source object back to the native cover and use both directions of the comparison on the target. The identity charts work for every normalized smooth tower pair. For a catalog, its two validity proofs select the covers, and the normalization comparison supplies the intertwiner. Four [translations](howe_authors.tsv) passed jobs 4893702 and 4893730. All 39 distinct declarations passed fresh kernel replay with only the permitted axioms. On d09222d6b0, job 4893952 audited 144,450 declarations in 10,997 modules and checked 5,606 tags in 571 chapters. None of its 26 theorem types or dependency paths requires `LocalAssumptions`. After #365 changed `LocalAssumptions`, HWN3 repeated the 26 affected declarations on dc003d7bb6, with no change to the pullback and model files in the other 13 checks. Job 4894131 examined the 17 affected theorem types and found no field paths. These checks do not construct an arbitrary atlas, identify primitive ideals or remove the registered pair fields from downstream callers. See #391 and #393.
 
 For #381, the full group acts on the original enveloping algebra,
@@ -823,6 +825,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | HWN1 | d029aedfc1 | 4 | 16 | Pullback, coordinate transport, the comparison predicate and its identity witness. Fresh, job 4893877, request `2fb489e18200429b824e66684874d481`. |
 | HWN2 | d029aedfc1 | 3 | 23 | Duality and closure from a real model, normalized catalog and smooth tower applications. Fresh, job 4893877, request `9f5742f6a77949cbbe570203bd77dab3`. |
 | HWN3 | dc003d7bb6 | 4 | 26 | Cartan pullback and HWN2 after the scalar scope migration. Fresh, job 4894141, request `bcd865a227834de48eabca0a896a11a7`. |
+| HWV1 | fe1edfc811 | 6 | 9 | Category, length, real chart, generated modules and distribution character spaces. Fresh, job 4894441, request `a34d03bf3bdb40339d3a1a96d333b1d8`. |
 | JAM1 | 40c060faaf | 1 | 12 | The three complex matrix families, upper triangular Verma ideal, invariant center and proper maximal stable ideal test. Fresh, job 4892046, request `50d625987b35487d81475c9104c9ff51`. |
 | JAM2 | 40c060faaf | 1 | 7 | The derived action along real subgroups and the smooth moderate-growth and compact-finite length tests in type A. Fresh, job 4892046, request `8bc9abf019874f2889025149f790f03d`. |
 | JAM3 | 40c060faaf | 2 | 21 | Table 2.1, special actions, the closed proposition, the split by real form and the invariant form equivalence. The three unitarity obligations are open. Fresh, job 4892046, request `f7047db14ca240748c25425c5705bb18`. |
