@@ -331,3 +331,100 @@ of the calculations below uses a regular section of an orbit map.
   $D(x,z)D(z,x)=1$, so $x(U)=D(x,z)z(U)$ is invertible for
   every $x$. The argument includes the empty basis in rank zero.
 \end{proof}
+
+\begin{lemma}[Closed-fibre identities determine the generic cocycle]
+  \label{lem:hom_tensor}
+  \lean{BMSZ.Homogeneous.pairEval, BMSZ.Homogeneous.pair_tmul, BMSZ.Homogeneous.pair_left}
+  \lean{BMSZ.Homogeneous.pair_right, BMSZ.Homogeneous.pair_comp, BMSZ.Homogeneous.pair_unique}
+  \lean{BMSZ.Homogeneous.evaluated, BMSZ.Homogeneous.eval_comp, BMSZ.Homogeneous.split_column}
+  \lean{BMSZ.Homogeneous.separated, BMSZ.Homogeneous.finite_pair, BMSZ.Homogeneous.scalar_transfer}
+  \lean{BMSZ.Homogeneous.matrix_transfer, BMSZ.Homogeneous.pair_transfer, BMSZ.Homogeneous.triple_points}
+  \lean{BMSZ.Homogeneous.PointCocycle, BMSZ.Homogeneous.cocycle_diagonal, BMSZ.Homogeneous.cocycle_transfer}
+  \lean{BMSZ.Homogeneous.fibre_cocycle}
+  \leanok
+  \uses{lem:hom_specialization}
+  Let $k$ be algebraically closed and $B$ a finitely generated
+  commutative $k$-algebra over $A$. Suppose a matrix
+  $T\in M_n(B\otimes_k B)$ evaluates to a normalized cocycle
+  on the $k$-points in each fibre. The same equations hold over
+  every extension field. Each column has the separated form
+  required in Theorem~\ref{thm:hom_generic_frame}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate a tensor by $b\otimes c\mapsto x(b)y(c)$. Expand each
+  entry as a finite sum of pure tensors and collect the sums in
+  a column, inserting zeros in the other rows. The identity
+  equation can be tested in $B$. For composition use the triple
+  tensor product over $k$ and evaluate at $(x,y,z)$.
+  A nonzero difference of entries would specialize to a nonzero
+  difference at a $k$-point by Lemma~\ref{lem:hom_specialization}.
+  All equalities of restrictions to $A$ survive, and the middle
+  point occurs in both factors. This contradicts the assumed
+  identities on the original fibres.
+\end{proof}
+
+\begin{theorem}[Polynomial frame over a nonempty open subset]
+  \label{thm:hom_open_frame}
+  \lean{BMSZ.Homogeneous.spread_pair, BMSZ.Homogeneous.frame_equation, BMSZ.Homogeneous.spread_frame}
+  \lean{BMSZ.Homogeneous.point_on_image, BMSZ.Homogeneous.extend_frame, BMSZ.Homogeneous.uniform_frame}
+  \lean{BMSZ.Homogeneous.has_component, BMSZ.Homogeneous.open_frame}
+  \leanok
+  \uses{lem:hom_tensor,thm:hom_generic_frame,prop:hom_uniform}
+  Suppose in addition that $k$ has characteristic zero and
+  $A\to B$ is injective. Given any minimal prime $p$ of $A$,
+  there are $a\in A\setminus p$ and $M\in M_n(B)$ such that
+  \[
+     T(x,y)y(M)=x(M)
+  \]
+  on every pair of $k$-points over the same base point, and
+  $\det x(M)\ne0$ whenever $x(a)\ne0$. Such a point $x$ exists.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:hom_generic_frame} over the algebraic
+  closure of the residue field at $p$. Spread the determinant
+  condition by Proposition~\ref{prop:hom_uniform}. Apply the
+  same proposition in $B\otimes_k B$ to the matrix identity,
+  imposing $c\otimes1-1\otimes c=0$ for every $c$ from the base.
+  Multiply the frame by the base function defining this second
+  open. On its complement both sides now vanish, and the new
+  frame stays invertible over the intersection. The product
+  defining that intersection survives at the generic point.
+  Specializing a lift where it survives supplies a point in
+  the actual image.
+\end{proof}
+
+\begin{proposition}[A common denominator for invariant fractions]
+  \label{prop:hom_ratios}
+  \lean{BMSZ.Homogeneous.GoodDenominator, BMSZ.Homogeneous.ConstantRatio, BMSZ.Homogeneous.denominator_transfer}
+  \lean{BMSZ.Homogeneous.ratio_transfer, BMSZ.Homogeneous.ratio_equal, BMSZ.Homogeneous.generic_ratio}
+  \lean{BMSZ.Homogeneous.clear_ratios, BMSZ.Homogeneous.spread_ratios, BMSZ.Homogeneous.descend_ratios}
+  \lean{BMSZ.Homogeneous.open_ratios}
+  \leanok
+  \uses{lem:hom_tensor,lem:hom_fixed,prop:hom_poly_solutions,prop:hom_uniform}
+  Take $A\hookrightarrow B$, $k$ and $p$ as in
+  Theorem~\ref{thm:hom_open_frame}. Suppose $a\in A\setminus p$
+  and $d\in B$ is nonzero on every $k$-point over $D(a)$.
+  Suppose finitely many $f_i\in B$ have $f_i/d$ constant on each
+  fibre there. Then there are $b\in A\setminus p$ and $u_i\in A$
+  with $bf_i=u_i d$ at every $k$-point of $B$. The inverse
+  image of $D(b)$ is nonempty and lies over $D(a)$, so the
+  fractions there are given by the $u_i/b$ on the base.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Multiply each cross-product identity by $a$ and transfer it
+  on the tensor product, as in Lemma~\ref{lem:hom_tensor}.
+  Specialization also shows that $d$ is nonzero at every
+  geometric lift of the generic point. Each quotient is
+  therefore unchanged on replacing a lift by a conjugate.
+  The fixed field theorem puts all the values in the residue
+  field at $p$. Clear their denominators simultaneously and
+  spread the resulting identities on a common principal open
+  by Proposition~\ref{prop:hom_uniform}. Multiply numerator
+  and denominator by the defining function of this open and
+  by $a$. The cleared identities now hold on the complement
+  as well. Specialize a generic lift where the new denominator
+  is nonzero to conclude.
+\end{proof}
