@@ -354,6 +354,16 @@ restrictions of the two printed twists. The
 for every passing painting. Agreement of the labels requires an
 additional argument.
 
+The [first row](../../CombUnipotent/Howe/PolarStart.lean) and
+[adjacent exponents](../../CombUnipotent/Howe/PolarAdjacent.lean)
+reduce the test to signatures and compact signs. It holds on
+[all two-row D* paintings](../../CombUnipotent/Howe/PolarTwo.lean).
+For example, [the explicit family](../../CombUnipotent/Howe/PolarFamily.lean)
+with odd rows $2(r+s+t)+1$ and $2(r+s)+1$ has source signature
+$(2r,2s)$ and target signature $(d,d)$ with $d=2(r+s)+t+1$.
+[Both real ranks are positive](../../CombUnipotent/Howe/PolarNoncompact.lean)
+when $r,s$ are positive, for every nonnegative $t$.
+
 ## Smooth duals and prescribed forms
 
 The [compact interpolation argument](../../CombUnipotent/Howe/DualFinite.lean)
@@ -1057,3 +1067,17 @@ the [full lift](../../CombUnipotent/AC/RealizedLength.lean) has finite
 length by the finite compact multiplicities proved in [#237](https://github.com/jiajunma/unipotentrepn/issues/237) using
 the nilpotence results of [#235](https://github.com/jiajunma/unipotentrepn/issues/235)
 and [#236](https://github.com/jiajunma/unipotentrepn/issues/236).
+
+### HW35. Uniformity on all algebraic factors
+
+The three [compact](../../CombUnipotent/Howe/CompactDirectionStatement.lean),
+[tensor](../../CombUnipotent/Howe/AlgebraicTensorStatement.lean) and
+[convolution](../../CombUnipotent/Howe/AlgebraicAveragesStatement.lean)
+statements in [#238](https://github.com/jiajunma/unipotentrepn/issues/238)
+make the order of the choices explicit. A single topology and lifted
+chart work for all actions. After fixing the spectral scale and the
+ambient module, choose one polynomial before taking any subquotient.
+Even equal invariant subspaces are allowed. The arbitrary compact
+group result uses scalar integration against the algebraic dual,
+without any topology on the representation space. The application
+to the full polynomial quotient is in HW34.
