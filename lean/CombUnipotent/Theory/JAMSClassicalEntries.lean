@@ -40,4 +40,12 @@ theorem coordinate_diagonal_commutes {f : Family} {n : ℕ} {x y : f.Lie n} (hx 
   · rw [hx hij]
     simp
 
+theorem diagonal_detects {f : Family} {n : ℕ} {x y : f.Lie n} (hy : y.val.IsDiag) (hs :
+    Function.Injective (fun i ↦ y.val i i)) (hb : (⁅x,y⁆ : f.Lie n).val.IsDiag) :
+    x.val.IsDiag := by
+  intro i j hij
+  have h : (⁅x,y⁆ : f.Lie n).val i j = 0 := hb hij
+  rw [diagonal_bracket_entry x y hy i j] at h
+  exact (mul_eq_zero.mp h).resolve_left (fun hz ↦ hij (hs (sub_eq_zero.mp hz)).symm)
+
 end BMSZ.Theory.Paper.JAMS.Family
