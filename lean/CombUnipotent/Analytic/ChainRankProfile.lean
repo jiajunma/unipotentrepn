@@ -108,4 +108,62 @@ theorem chain_zero_profile {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDi
   · have h1i : 1 ≤ i := by omega
     simp [hi, chain_column_vanish hT h1i]
 
+theorem chain_principal_kernel_criterion {V : Type*} [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] (T : Module.End ℂ V) :
+    (∀ i, powerRank T i = finrank ℂ V - i) ↔ IsNilpotent T ∧ finrank ℂ (ker T) ≤ 1 := by
+  constructor
+  · intro h
+    constructor
+    · refine ⟨finrank ℂ V, ?_⟩
+      apply LinearMap.range_eq_bot.mp
+      apply Submodule.finrank_eq_zero.mp
+      change powerRank T (finrank ℂ V) = 0
+      rw [h, Nat.sub_self]
+    · have h₁ := h 1
+      unfold powerRank at h₁
+      have he : T ^ 1 = T := pow_one T
+      rw [he] at h₁
+      have hr := T.finrank_range_add_finrank_ker
+      omega
+  · rintro ⟨hn, hk⟩ i
+    exact chain_maximal_rank hn hk i
+
+theorem chain_principal_longest {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    {T : Module.End ℂ V} (hn : IsNilpotent T) (hp : 0 < finrank ℂ V) :
+    T ^ (finrank ℂ V - 1) ≠ 0 ↔ finrank ℂ (ker T) ≤ 1 := by
+  constructor
+  · intro h
+    have hc : ∀ i : ℕ, i < finrank ℂ V → 1 ≤ column T i := by
+      intro i hi
+      by_contra! hz
+      have he : T ^ i = 0 := chain_column_gap hn (by omega : column T i = 0)
+      exact h (pow_eq_zero_of_le (by omega : i ≤ finrank ℂ V - 1) he)
+    have hb : ∀ i : ℕ, 1 ≤ i → i ≤ finrank ℂ V →
+        finrank ℂ (ker T) + (i - 1) ≤ finrank ℂ (ker (T ^ i)) := by
+      intro i
+      induction i with
+      | zero =>
+        intro hi
+        omega
+      | succ i ih =>
+        intro hi hd
+        by_cases hz : i = 0
+        · subst i
+          have he : T ^ 1 = T := pow_one T
+          change finrank ℂ (ker T) + (1 - 1) ≤ finrank ℂ (ker (T ^ 1))
+          rw [he]
+          omega
+        · have hi' := ih (by omega) (by omega)
+          have hc' := hc i (by omega)
+          rw [chain_nullity_step T i]
+          omega
+    have h₁ := hb (finrank ℂ V) hp le_rfl
+    have h₂ := (ker (T ^ finrank ℂ V)).finrank_le
+    omega
+  · intro hk hz
+    have hr := chain_maximal_rank hn hk (finrank ℂ V - 1)
+    unfold powerRank at hr
+    rw [hz, LinearMap.range_zero, finrank_bot] at hr
+    omega
+
 end BMSZ.Counting.Analytic
