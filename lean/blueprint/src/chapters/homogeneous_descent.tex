@@ -2993,3 +2993,44 @@ of the calculations below uses a regular section of an orbit map.
   to every effective class. These are the two hypotheses
   of Lemma~\ref{lem:hom_rank_detection}.
 \end{proof}
+
+\begin{lemma}[A second signed target in Lemma 10.4]
+  \label{lem:hom_second_diagram}
+    \lean{BMSZ.Homogeneous.signed_rows, BMSZ.Homogeneous.signed_tail, BMSZ.Homogeneous.signed_base}
+  \lean{BMSZ.Homogeneous.second_deficit, BMSZ.Homogeneous.second_situation, BMSZ.Homogeneous.last_size}
+  \lean{BMSZ.Homogeneous.second_naive, BMSZ.Homogeneous.second_growth, BMSZ.Homogeneous.above_naive}
+  \lean{BMSZ.Homogeneous.SecondDiagram}
+    \lean{BMSZ.Homogeneous.remove_one, BMSZ.Homogeneous.second_extra, BMSZ.Homogeneous.above_cut}
+  \lean{BMSZ.Homogeneous.one_naive, BMSZ.Homogeneous.second_diagram, BMSZ.Homogeneous.second_of_descent}
+  \leanok
+  \uses{thm:orbit_doubling,def:signed_orbit}
+  Suppose that the intermediate partition is good for
+  descent to dimension $n$ and has size at least two.
+  Let $F$ be a typed signed diagram over this partition,
+  and $q$ a signature of size $n$ dominating the signature
+  of the naive descent $F^-$. Then there is a typed diagram
+  over the induced partition in Lemma~10.3 of signature
+  $q+(\kappa,\kappa)$ descending to $F$. At least one of
+  the two descents is naive. The domination condition holds
+  whenever $F$ descends to a diagram of signature $q$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $x=c_1(F)$, $y=c_2(F)$, $a=q-\mathrm{sig}(F^-)$
+  and $d=a_1+a_2$. Lengthening the rows of $F$ by one
+  gives signature $\mathrm{sig}(F^-)+(x,x)$.
+  For $C,M$ add length-one rows of multiplicities
+  $a+(1-d,1-d)$. Here $d\leq 1$ and $\kappa=x+1-d$.
+  For the quaternionic types the first descent is naive,
+  $a=0$ and $\kappa=x$, so lengthening alone suffices.
+
+  For $B,D$ one has $a=0$ and $x>y$. Remove one of the
+  $x-y$ length-one rows of $F$, of either available sign.
+  Lengthen all remaining rows. This gives the required
+  signature since $\kappa=x-1$. The removed row is
+  restored on descent. In each case the new row groups
+  satisfy the parity conditions and the columns agree
+  with Theorem~\ref{thm:orbit_doubling}. Finally an actual
+  first descent adds a nonnegative pair of length-one
+  multiplicities to $F^-$, giving the claimed domination.
+\end{proof}
