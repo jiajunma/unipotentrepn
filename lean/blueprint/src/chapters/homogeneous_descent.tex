@@ -2720,3 +2720,91 @@ of the calculations below uses a regular section of an orbit map.
   and evaluate the geometric bijection on each of these
   domains. Taking cardinalities gives the formula.
 \end{proof}
+
+\begin{proposition}[Proposition 4.12]
+  \label{prop:hom_412}
+  \lean{BMSZ.Homogeneous.orthogonal_plain, BMSZ.Homogeneous.determinant_recovery, BMSZ.Homogeneous.proposition_4_12}
+  \lean{BMSZ.Homogeneous.paintEpsilon}
+  \leanok
+  \uses{lem:hom_outer_det,thm:det_cancel}
+  In type B and in positive rank D suppose
+  $\mathrm{AC}(\tau_1)\otimes\det^{e_1}
+    =\mathrm{AC}(\tau_2)\otimes\det^{e_2}$.
+  Then $e_1=e_2$ and the two painting signs coincide.
+  No quasi-distinguished hypothesis is needed.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:hom_outer_det}. Both paintings
+  are ordinary and satisfy the tail condition of
+  Proposition~11.12, also for an empty diagram of type B.
+  The determinant comparison in the marked group recovers
+  the two bits and the common untwisted cycle.
+\end{proof}
+
+\begin{lemma}[Descent at the boundary of (3.10)]
+  \label{lem:hom_full_descent}
+  \lean{BMSZ.Homogeneous.projected_descent, BMSZ.Homogeneous.single_painting_domain, BMSZ.Homogeneous.descended_valid}
+  \lean{BMSZ.Homogeneous.root_of_d_lift, BMSZ.Homogeneous.descended_member, BMSZ.Homogeneous.descendedPaint_kind}
+  \lean{BMSZ.Homogeneous.descendedPaint_tail, BMSZ.Homogeneous.descendedPaint_ordinary, BMSZ.Homogeneous.descendedPaint_star}
+  \lean{BMSZ.Homogeneous.descendedPaint_empty_star, BMSZ.Homogeneous.descendStarC, BMSZ.Homogeneous.descendedPaint}
+  \leanok
+  \uses{lem:hom_paint_descent}
+  The descended painting has the dual type on the
+  partition of (3.10). On nonempty input it is the
+  recursive tail. For the empty D and $\mathrm D^*$ inputs
+  the target partition is $[1]$. In the latter case its
+  signature is $(0,0)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the ordinary types descend the primitive selection
+  and the painting. In the exceptional D case the target
+  type is C. Both $[1]$ and the empty diagram have no
+  primitive pair and the corresponding two Weyl shapes
+  are empty. The lists of extended paintings thus agree.
+  For the quaternionic types use the descent of the
+  original paintings. The unique cut at $[1]$ has value
+  zero and gives the asserted signature.
+\end{proof}
+
+\begin{proposition}[Proposition 4.13]
+  \label{prop:hom_413}
+  \lean{BMSZ.Homogeneous.symplectic_plain, BMSZ.Homogeneous.symplectic_recovery, BMSZ.Homogeneous.selectionBit}
+  \lean{BMSZ.Homogeneous.orthogonal_star_paint, BMSZ.Homogeneous.orthogonal_star_recovery, BMSZ.Homogeneous.proposition_4_13}
+  \leanok
+  \uses{lem:hom_outer_det,lem:hom_full_descent,thm:cm_recover,thm:qfull}
+  In C, metaplectic type and $\mathrm D^*$, equality of
+  the geometric cycles implies equality of the ordered
+  signatures of the descended paintings. In C and
+  metaplectic type the two first selection bits also agree.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Read the equality in the marked group with both outer
+  bits zero. In C and metaplectic type the root labels
+  agree, so Proposition~11.17(b) applies to the two
+  descended paintings. For $\mathrm D^*$ forget the
+  canonical markings. Injectivity of the signed diagram
+  map in Proposition~11.18 recovers the entire painting.
+  Apply Lemma~\ref{lem:hom_full_descent}, including on
+  the empty diagram.
+\end{proof}
+
+\begin{corollary}[Recovery on the parameters of (3.8)]
+  \label{cor:hom_label_recovery}
+  \lean{BMSZ.Homogeneous.orthogonal_labels, BMSZ.Homogeneous.descended_labels, BMSZ.Homogeneous.labelClass_recovery}
+  \lean{BMSZ.Homogeneous.twist_trivial, BMSZ.Homogeneous.labelClass_descended}
+  \leanok
+  \uses{prop:hom_412,prop:hom_413,prop:hom_label_reading}
+  The same conclusions hold for the geometric classes
+  on the original fixed-signature label sets.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Separate the underlying extended painting from the
+  final bit. The bit is necessarily zero in the three
+  families of Proposition~\ref{prop:hom_413}. In the
+  two cases of Proposition~\ref{prop:hom_412} its image
+  in $\mathbb Z/2\mathbb Z$ determines the label bit.
+\end{proof}

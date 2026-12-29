@@ -3392,3 +3392,86 @@
   position. Induction gives the factorial, including the empty
   word. No basis theorem is used.
 \end{proof}
+
+\begin{lemma}[Independence of shifted words]
+  \label{lem:av_word_independent}
+  \lean{BMSZ.Counting.Continuation.AV.Word.eval_counts, BMSZ.Counting.Continuation.AV.Word.separate, BMSZ.Counting.Continuation.AV.Word.leading_relation, BMSZ.Counting.Continuation.AV.Word.independent}
+  \leanok
+  \uses{lem:av_word_jet}
+  For a basis of a reductive Lie algebra with arbitrary scalar
+  shifts, any collection of words with distinct multisets of
+  letters is linearly independent in its enveloping algebra.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the largest length with a nonzero coefficient in a
+  finite relation. Test the relation against all linear
+  functionals in that degree and cancel the nonzero factorial.
+  The values on the basis are arbitrary, so this gives an
+  identically zero polynomial in independent variables. The
+  multisets are its distinct monomials. This contradicts the
+  choice of length.
+\end{proof}
+
+\begin{theorem}[Shifted PBW basis]
+  \label{thm:av_word_basis}
+  \lean{BMSZ.Counting.Continuation.AV.Word.interval, BMSZ.Counting.Continuation.AV.Word.member, BMSZ.Counting.Continuation.AV.Word.prepend, BMSZ.Counting.Continuation.AV.Word.postpend, BMSZ.Counting.Continuation.AV.Word.swap_error, BMSZ.Counting.Continuation.AV.Word.rearrange, BMSZ.Counting.Continuation.AV.Word.basis, BMSZ.Counting.Continuation.AV.Word.generators, BMSZ.Counting.Continuation.AV.Word.letters, BMSZ.Counting.Continuation.AV.Word.swap_letters, BMSZ.Counting.Continuation.AV.Word.all_words, BMSZ.Counting.Continuation.AV.Word.spans, BMSZ.Counting.Continuation.AV.Word.basis_eq}
+  \leanok
+  \uses{lem:av_word_independent}
+  Choosing one word per multiset gives a basis of the
+  enveloping algebra. For an arbitrary alphabet in an algebra,
+  if the commutators lie in the linear span of the letters
+  then each nonempty word lies in the span of the nonempty
+  representatives.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A permutation changes a word by shorter terms. Prove this by
+  induction on permutations, allowing the empty word in the
+  error exactly when the commutator may have a constant term.
+  Induction on length now proves spanning by the chosen
+  representatives. Shifted generators generate the algebra
+  since their span together with the unit contains the Lie
+  algebra. Their commutators are unshifted generators.
+\end{proof}
+
+\begin{lemma}[A basis adapted to the flag]
+  \label{lem:av_split_basis}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.outside, BMSZ.Counting.Continuation.AV.Flag.Roots.distinct_negative, BMSZ.Counting.Continuation.AV.Flag.Roots.negative_independent, BMSZ.Counting.Continuation.AV.Word.pair, BMSZ.Counting.Continuation.AV.Word.pair_coeff, BMSZ.Counting.Continuation.AV.Word.pair_bijective, BMSZ.Counting.Continuation.AV.Word.pair_word, BMSZ.Counting.Continuation.AV.Flag.Roots.combined, BMSZ.Counting.Continuation.AV.Flag.Roots.triangularBasis, BMSZ.Counting.Continuation.AV.Flag.Roots.shiftFor, BMSZ.Counting.Continuation.AV.Flag.Roots.upper, BMSZ.Counting.Continuation.AV.Flag.Roots.splitBasis, BMSZ.Counting.Continuation.AV.Flag.Roots.combined_independent, BMSZ.Counting.Continuation.AV.Flag.Roots.combined_span, BMSZ.Counting.Continuation.AV.Flag.Roots.triangular_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.upper_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.split_eq}
+  \leanok
+  \uses{thm:av_direct_generation,thm:av_absolute_height,thm:av_word_basis}
+  The chosen negative vectors give a basis modulo the Borel.
+  With a basis of the Borel they give an enveloping algebra
+  basis indexed by pairs of multisets. The negative letters
+  occur first. The Borel letters carry the shift
+  $(\nu-\rho)\circ\mathrm{pr}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  No negative vector belongs to the Borel by positivity of
+  the chosen direction. To isolate a coefficient in a relation
+  modulo the Borel, remove each other weight by applying a
+  Cartan adjoint operator minus the unwanted eigenvalue.
+  Choose the Cartan element to keep the selected coefficient
+  nonzero at that step. The spanning theorem and this
+  independence give the combined basis. Pair the two
+  multisets to index the shifted PBW basis.
+\end{proof}
+
+\begin{lemma}[The presentation ideal has no empty Borel tail]
+  \label{lem:av_borel_tail}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.tails, BMSZ.Counting.Continuation.AV.Flag.Roots.upper_closed, BMSZ.Counting.Continuation.AV.Flag.Roots.tails_word, BMSZ.Counting.Continuation.AV.Flag.Roots.append_upper, BMSZ.Counting.Continuation.AV.Flag.Roots.relations_subset}
+  \leanok
+  \uses{lem:av_split_basis,thm:av_word_basis}
+  The defining left ideal of the Verma module lies in the span
+  of the basis vectors with nonempty Borel part.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The shift vanishes on brackets, so commutators of shifted
+  Borel letters are linear combinations of shifted Borel
+  letters. After appending one of these letters on the right
+  to any basis vector, reorder the nonempty Borel tail,
+  retaining positive length. Extend by linearity and by the
+  left ideal span induction.
+\end{proof}
