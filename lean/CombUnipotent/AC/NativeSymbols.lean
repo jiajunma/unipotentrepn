@@ -47,20 +47,24 @@ def Graded (b : TargetMove (Poly A.V) (Poly S.V) (ClassicalLift.Points S) a)
 
 /-- The unfiltered action and the comparison with the full polynomial
 quotient are independent of the input filtration. -/
-def Result (R : Submodule ℂ (vacuumPart P ⊗[ℂ] X)) : Prop :=
+def Action (R : Submodule ℂ (vacuumPart P ⊗[ℂ] X))
+    (T : HC (ClassicalLift.target S A) ((vacuumPart P ⊗[ℂ] X) ⧸ R)) : Prop :=
   let q := (TensorProduct.mk ℂ (vacuumPart P) X).compr₂ R.mkQ
-  ∃ T : HC (ClassicalLift.target S A) ((vacuumPart P ⊗[ℂ] X) ⧸ R),
-    T.FiniteLength ∧
-    (∃ (T₀ : HC (ClassicalLift.target S A) (Z.Full M))
-       (E : Z.Full M ≃ₗ[ℂ] ((vacuumPart P ⊗[ℂ] X) ⧸ R)),
-      Z.Realizes M T₀ ∧ HC.Respects T₀ T E.toLinearMap ∧
-      ∀ p x, E (Z.q M p x) = q (e p) x) ∧
-    (∀ k : S.native.K, ∀ u : vacuumPart P, ∃ v : vacuumPart P,
-      v.val = (P.ω.atPoint (k.val,1)).op u.val ∧
-      ∀ x, T.K (ClassicalLift.compactLift P.target.standard.line k) (q u x) = q v x) ∧
-    (∀ (B : S.space.g) u x, T.D B (q u x) = q (Z.vacuumTargetLie B u) x) ∧
-    (∀ F : HC.Filtration M, Graded P e M b T q F) ∧
-    ∃ F : HC.Filtration M, Graded P e M b T q F
+  T.FiniteLength ∧
+  (∃ (T₀ : HC (ClassicalLift.target S A) (Z.Full M))
+     (E : Z.Full M ≃ₗ[ℂ] ((vacuumPart P ⊗[ℂ] X) ⧸ R)),
+    Z.Realizes M T₀ ∧ HC.Respects T₀ T E.toLinearMap ∧
+    ∀ p x, E (Z.q M p x) = q (e p) x) ∧
+  (∀ k : S.native.K, ∀ u : vacuumPart P, ∃ v : vacuumPart P,
+    v.val = (P.ω.atPoint (k.val,1)).op u.val ∧
+    ∀ x, T.K (ClassicalLift.compactLift P.target.standard.line k) (q u x) = q v x) ∧
+  (∀ (B : S.space.g) u x, T.D B (q u x) = q (Z.vacuumTargetLie B u) x) ∧
+  (∀ F : HC.Filtration M, Graded P e M b T q F) ∧
+  ∃ F : HC.Filtration M, Graded P e M b T q F
+
+/-- Existence on the specified quotient before an orbit is chosen. -/
+def Result (R : Submodule ℂ (vacuumPart P ⊗[ℂ] X)) : Prop :=
+  ∃ T : HC (ClassicalLift.target S A) ((vacuumPart P ⊗[ℂ] X) ⧸ R), Action P Z e M R T
 
 end Native
 
