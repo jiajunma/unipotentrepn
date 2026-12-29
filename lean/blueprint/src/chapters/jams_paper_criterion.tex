@@ -1,0 +1,84 @@
+\chapter{The annihilator test on the original action}
+\label{chap:jams_paper_criterion}
+
+We compare the predicate used for Construction and Unitarity, Theorem 2.1,
+with (2.1)--(2.2) in all rows of Table 2.1. Issue \#313 concerns membership.
+In particular this argument does not deduce unitarity from a central
+character. The further characterization by associated varieties after (2.2)
+has a different role in the classification.
+
+\begin{definition}[Membership by the invariant ideal]
+  \label{def:jfn_rows}
+  \lean{BMSZ.Theory.Paper.JAMS.PaperA, BMSZ.Theory.Paper.JAMS.PaperUnitary, BMSZ.Theory.Paper.JAMS.PaperClassical}
+  \lean{BMSZ.Theory.Paper.JAMS.PaperSpecial}
+  \leanok
+  \uses{thm:jns_parameters, thm:jmt_pairing, thm:joi_greatest, thm:jad_category, thm:jnd_length, thm:jsg_sign}
+  Use the given simple smooth representation $X$ in the category of its row.
+  For the dual partition in that row, restrict the Harish-Chandra character
+  at half the neutral element to the full fixed algebra. Let $I$ be the
+  greatest proper stable ideal above its kernel. Require
+  $I\subseteq\ker dX$ on the original space. In the six classical rows
+  test this in every adapted basis. On either double cover require the
+  nonidentity lift over the identity to act by $-1$. The orbit and size
+  conditions are part of the predicate.
+\end{definition}
+
+\begin{lemma}[Independence of the adapted basis]
+  \label{lem:jfn_coordinates}
+  \lean{BMSZ.Theory.Paper.JAMS.classical_ideal_basis_iff}
+  \leanok
+  \uses{def:jfn_rows, thm:jnd_change, thm:joi_greatest}
+  For a fixed smooth moderate action and any central character the containment
+  for one adapted basis is equivalent to the containment for any other.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A change of basis precomposes the enveloping action by the automorphism
+  given by the transition matrix. Stability sends each element of $I$ back
+  into $I$. Reverse the two bases to get the converse. This uses the whole
+  orthogonal group, including transitions of determinant $-1$.
+\end{proof}
+
+\begin{theorem}[Comparison on each row]
+  \label{thm:jfn_comparison}
+  \lean{BMSZ.Theory.Paper.JAMS.typeA_ideal_iff, BMSZ.Theory.Paper.JAMS.unitary_ideal_iff, BMSZ.Theory.Paper.JAMS.classical_ideal_iff}
+  \leanok
+  \uses{lem:jfn_coordinates, thm:joi_test, thm:jad_rows, thm:jad_category, thm:jt_basis, thm:ju_basis, thm:jnd_unique, thm:jsg_sign}
+  For real and quaternionic general linear groups, both unitary groups,
+  and the six classical rows, the cyclic highest weight criterion for
+  a special representation agrees with the invariant ideal criterion.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a type A chart, uniqueness identifies the derivative used for finite
+  length with the one tested on the ideal. The comparison of the two central
+  kernels gives the desired inclusion in either direction. On the two
+  unitary rows retain the extra sign precisely when the cover is present.
+  For a classical signature pass from the original witness to any adapted
+  basis. Uniqueness identifies the action there with the derivative of the
+  given Casselman--Wallach representation. Use the kernel comparison for
+  this signature and the sign test on the covering projection. Conversely,
+  choose an existing adapted basis and take its canonical derivative as
+  the witness. This also works in dimension zero.
+\end{proof}
+
+\begin{theorem}[The test in (2.2) and the unitarity target]
+  \label{thm:jfn_equivalence}
+  \lean{BMSZ.Theory.Paper.JAMS.annihilator_iff, BMSZ.Theory.Paper.JAMS.theorem21_ideal_iff}
+  \leanok
+  \uses{thm:jfn_comparison}
+  For every dual partition and every action $X$ on a group in Table 2.1,
+  the two membership predicates agree. Consequently Theorem 2.1 is
+  equivalent to the assertion that each action satisfying the invariant
+  ideal criterion is unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Split each predicate into its four constructors. Apply the row comparison
+  in the required direction and restore the corresponding constructor.
+  For the statement about unitarity apply the implication for one predicate
+  to the very same $X$ with its membership transported by the equivalence.
+\end{proof}
+
+This completes the comparison of tests in \#313. The assertions of
+unitarity for the three families remain in \#320, \#321 and \#322.

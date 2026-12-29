@@ -1,0 +1,59 @@
+\chapter{Detecting the derivative by one-parameter subgroups}
+\label{chap:jams_trivial_paths}
+
+Issue \#607 concerns the group operators themselves. Fix a native
+group of any signature and a smooth moderate representation on $V$.
+Suppose $X(c(t))=1$ for every continuous one-parameter subgroup $c$
+and every real $t$. No irreducibility assumption enters the derivative
+calculation.
+
+\begin{lemma}[Differentiation by the augmentation]
+  \label{lem:jza_path}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.augmentation_differentiates}
+  \leanok
+  \uses{thm:jnd_unique, def:jb_flag}
+  In any adapted basis the augmentation followed by the scalar action
+  on $V$ satisfies the matrix and coefficient derivative tests for $X$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the matrix velocity of the given path from the existence theorem.
+  Each coefficient is constant on the path. Its derivative is zero,
+  which is also the result of applying the scalar composite to the
+  generator associated to this velocity.
+\end{proof}
+
+\begin{theorem}[The entire enveloping action]
+  \label{thm:jza_derivative}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.native_trivial_derived, BMSZ.Theory.Paper.JAMS.Family.native_trivial_zero}
+  \leanok
+  \uses{lem:jza_path, thm:jnd_unique}
+  The canonical enveloping action of $X$ is the scalar composite.
+  In particular every Lie generator acts by zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The canonical and scalar actions satisfy the same derivative criterion.
+  Apply uniqueness on the original space. The augmentation vanishes
+  on Lie generators.
+\end{proof}
+
+\begin{lemma}[The actual scalar example]
+  \label{lem:jza_scalar}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.native_scalar_example}
+  \leanok
+  The scalar action used as the source in the full lift is simple,
+  is Casselman--Wallach on the standard group with its cover data,
+  and acts trivially on every one-parameter subgroup.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use simplicity of the submodule lattice of the complex line.
+  Its family of continuous operators is the unit representation, for
+  which smoothness, moderate growth and finite length are already
+  proved. Every operator on this line is the identity in this action.
+\end{proof}
+
+For \#605 the example supplies a nonempty case on each of five rows.
+The scalar action of the metaplectic group is trivial on the covering
+kernel, so it cannot supply a genuine example there.
