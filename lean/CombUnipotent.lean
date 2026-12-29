@@ -3290,6 +3290,11 @@ import CombUnipotent.Annihilator.OneLabel
 import CombUnipotent.Annihilator.WallSlope
 import CombUnipotent.Annihilator.OrbitScale
 import CombUnipotent.Annihilator.WallRayOrder
+import CombUnipotent.Annihilator.WallLiftSupport
+import CombUnipotent.Annihilator.WallSingleton
+import CombUnipotent.Annihilator.WallFibreOrder
+import CombUnipotent.Annihilator.WallFactorOrbit
+import CombUnipotent.Annihilator.WallSimpleImage
 import CombUnipotent.Annihilator.SimpleFamily
 import CombUnipotent.Annihilator.Integral
 import CombUnipotent.Annihilator.ComparisonMatrix
