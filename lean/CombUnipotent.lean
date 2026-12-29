@@ -3165,6 +3165,9 @@ import CombUnipotent.Annihilator.RealPermutation
 import CombUnipotent.Annihilator.PairTrans
 import CombUnipotent.Annihilator.PairRelabel
 import CombUnipotent.Annihilator.PairTransport
+import CombUnipotent.Annihilator.TestLength
+import CombUnipotent.Annihilator.CoverQuotient
+import CombUnipotent.Annihilator.CoverSeries
 import CombUnipotent.Annihilator.Multiplicities
 import CombUnipotent.Annihilator.WallMinimum
 import CombUnipotent.Annihilator.CyclicWeightSum

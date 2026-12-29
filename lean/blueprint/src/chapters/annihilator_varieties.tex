@@ -1468,6 +1468,28 @@
   image of the corresponding old block.
 \end{proof}
 
+\begin{lemma}[Detecting length and labelling the layers]
+  \label{lem:av_test_length}
+  \lean{BMSZ.Counting.Continuation.AV.Composition.of_test_space, BMSZ.Counting.Continuation.AV.Composition.cover_factor, BMSZ.Counting.Continuation.AV.Composition.series_of_covers}
+  \leanok
+  \uses{prop:av_series,lem:av_simple_quotient}
+  Let $V$ be a module over a complex algebra. If a finite-dimensional
+  complex subspace meets $T\setminus U$ for every pair of submodules
+  $U\subsetneq T$, then $V$ has finite length.
+  For a cover $U\lessdot T$, the projection to the simple quotient
+  is a layer map. If $V$ has finite length and every cover has a
+  layer map to one of the prescribed labels, then $V$ has a
+  composition series with these labels.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Intersection with the given subspace strictly preserves inclusions,
+  so its two chain conditions pass to the module. For a cover take the
+  quotient of $T$ by the inverse image of $U$ under the inclusion.
+  Starting at zero, append the specified layer map at every step of a
+  finite composition series.
+\end{proof}
+
 \begin{definition}[The real category inputs]
   \label{def:av_globalization}
   \lean{BMSZ.Counting.Continuation.AV.SmoothModule, BMSZ.LocalAssumptions.RealCategory, BMSZ.Counting.Continuation.AV.GrowthWeight, BMSZ.Counting.Continuation.AV.Globalization, BMSZ.Counting.Continuation.AV.FiniteReal, BMSZ.Counting.Continuation.AV.RealExistence, BMSZ.Counting.Continuation.AV.RealTensorExistence, BMSZ.Counting.Continuation.AV.HCModule.RepS, BMSZ.Counting.Continuation.AV.HCModule.series_iff, BMSZ.LocalAssumptions.RealCategory.globalization, BMSZ.LocalAssumptions.RealCategory.labels, BMSZ.LocalAssumptions.RealCategory.tensors}
