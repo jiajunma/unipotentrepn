@@ -891,6 +891,13 @@ import CombUnipotent.Symmetric.MarkedGroupTransport
 import CombUnipotent.Symmetric.MarkedNormalizer
 import CombUnipotent.Symmetric.MarkedStandardWeyl
 import CombUnipotent.Symmetric.MarkedSheetWeyl
+import CombUnipotent.Symmetric.MarkedLinearModel
+import CombUnipotent.Symmetric.MarkedLinearExistence
+import CombUnipotent.Symmetric.MarkedUnitaryModel
+import CombUnipotent.Symmetric.MarkedHyperbolicBasis
+import CombUnipotent.Symmetric.MarkedFrameIsometry
+import CombUnipotent.Symmetric.MarkedLineConjugacy
+import CombUnipotent.Symmetric.MarkedUnitaryExistence
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
