@@ -2781,6 +2781,7 @@ import CombUnipotent.Annihilator.Foundations
 import CombUnipotent.Annihilator.AmbientTrace
 import CombUnipotent.Annihilator.Eigenfunctional
 import CombUnipotent.Annihilator.Characters
+import CombUnipotent.Annihilator.OrbitPartition
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar
