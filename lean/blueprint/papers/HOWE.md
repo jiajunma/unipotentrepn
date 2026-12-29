@@ -744,3 +744,36 @@ identifies the occurrence row, domain and graph value for every
 choice of normalized real models. The source isotypic quotient of
 the entire oscillator is addressed by
 [#200](https://github.com/jiajunma/unipotentrepn/issues/200).
+
+## The full source isotypic quotient
+
+For [#200](https://github.com/jiajunma/unipotentrepn/issues/200) compare
+[Howe, Theorems 1 and 1A and (2.6)](https://doi.org/10.2307/1990942),
+the smooth Hom convention of [Bao–Sun](https://arxiv.org/abs/1611.06298)
+and Tpf-smooth with JAMS (3.16). Use target-first order. For simple
+source factors `X` and `U` in a given smooth contragredient pairing
+`J`, the [isotypic quotient](../../CombUnipotent/Howe/Isotypic.lean)
+of the oscillator at `X` is topologically and equivariantly isomorphic
+to the completed projective tensor of the full lift at `U` with `X`.
+Contraction by `J(-,u)` on the class of `w` gives the class of
+`u ⊗ w`. This normalization determines the isomorphism. The full lift
+can be reducible or zero.
+
+The [open coefficient](../../CombUnipotent/Howe/OpenCoefficient.lean)
+supplies a Schwartz presentation for the lift in HW27. To prove
+surjectivity on the completed product, first use a
+[rank one operator](../../CombUnipotent/Howe/RankOneImage.lean)
+preserving the image on the source factor. Then
+[closed projections](../../CombUnipotent/Howe/PureRange.lean)
+give preimages of all pure tensors. The
+[continuous bilinear inverse](../../CombUnipotent/Howe/PureInverse.lean)
+modulo the kernel extends to the completion.
+[Source coefficient duality](../../CombUnipotent/Howe/SourceCoefficients.lean)
+identifies all continuous source maps with the continuous dual of
+the full lift. Their common kernel is the kernel of the open map.
+[Source occurrence](../../CombUnipotent/Howe/SourceOccurrence.lean)
+is equivalent to a unique row in either smooth graph with the indicated
+change of input. These statements concern smooth quotients. The
+one-sided automatic continuity problem compares a further algebraic
+Hom space. [#208](https://github.com/jiajunma/unipotentrepn/issues/208)
+tracks existence of the smooth dual used in this comparison.
