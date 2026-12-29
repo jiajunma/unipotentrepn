@@ -191,6 +191,16 @@ import CombUnipotent.LeviExtension.EffectiveFinite
 import CombUnipotent.LeviExtension.EffectiveOrbit
 import CombUnipotent.LeviExtension.EffectiveSource
 import CombUnipotent.LeviExtension.EffectiveTheorem
+import CombUnipotent.LeviExtension.EffectiveQuotient
+import CombUnipotent.LeviExtension.EffectiveLaurent
+import CombUnipotent.LeviExtension.EffectiveStable
+import CombUnipotent.LeviExtension.EffectivePullback
+import CombUnipotent.LeviExtension.EffectiveCoordinates
+import CombUnipotent.LeviExtension.EffectivePoint
+import CombUnipotent.LeviExtension.EffectiveUnit
+import CombUnipotent.LeviExtension.EffectiveOperator
+import CombUnipotent.LeviExtension.EffectivePunctured
+import CombUnipotent.LeviExtension.EffectiveLaurentAction
 import CombUnipotent.LeviExtension.SectionMarked
 import CombUnipotent.LeviExtension.NecessarySum
 import CombUnipotent.LeviExtension.SectionCriterion
