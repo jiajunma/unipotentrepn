@@ -1160,6 +1160,12 @@ import CombUnipotent.Symmetric.MarkedLineScalars
 import CombUnipotent.Symmetric.MarkedLineDifferential
 import CombUnipotent.Symmetric.MarkedLineLength
 import CombUnipotent.Symmetric.MarkedLineDiagonal
+import CombUnipotent.Symmetric.MarkedShiftDefinition
+import CombUnipotent.Symmetric.MarkedShiftPositive
+import CombUnipotent.Symmetric.MarkedShiftPullback
+import CombUnipotent.Symmetric.MarkedShiftCoordinates
+import CombUnipotent.Symmetric.MarkedShiftLinear
+import CombUnipotent.Symmetric.MarkedShiftSheets
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
@@ -3185,6 +3191,7 @@ import CombUnipotent.Annihilator.VermaCentral
 import CombUnipotent.Annihilator.SeriesCharacters
 import CombUnipotent.Annihilator.VermaLength
 import CombUnipotent.Annihilator.HighestLength
+import CombUnipotent.Annihilator.TensorExistence
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5647,6 +5654,7 @@ import CombUnipotent.Howe.SobolevResidual
 import CombUnipotent.Howe.CompactJetRange
 import CombUnipotent.Howe.CompactJetRows
 import CombUnipotent.Howe.ModeratePair
+import CombUnipotent.Howe.PrescribedRows
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
@@ -6106,6 +6114,8 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.GoodAscending
+import CombUnipotent.Howe.FullAscending
 import CombUnipotent.Howe.VacuumContraction
 import CombUnipotent.Howe.VacuumScalar
 import CombUnipotent.Howe.VacuumCurve

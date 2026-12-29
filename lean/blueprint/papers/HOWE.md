@@ -377,6 +377,17 @@ requires density of both embeddings and the exact estimate on the first.
 The construction of the second embedding for a prescribed first one
 is tracked in [#224](https://github.com/jiajunma/unipotentrepn/issues/224).
 
+For [#224](https://github.com/jiajunma/unipotentrepn/issues/224),
+[powers of the shifted compact Laplacian](../../CombUnipotent/Howe/PrescribedBound.lean)
+have [dense image](../../CombUnipotent/Howe/PrescribedDensity.lean).
+Their [adjoint identity](../../CombUnipotent/Howe/PrescribedEstimate.lean)
+proves the missing estimate on the pairing. The
+[unique dual map](../../CombUnipotent/Howe/PrescribedDual.lean)
+uses exactly the prescribed completion. Its Hilbert coefficient
+occurs in [normalized induction](../../CombUnipotent/Howe/PrescribedInduction.lean),
+[doubling and the marked calculation](../../CombUnipotent/Howe/PrescribedDoubling.lean)
+and the [actual integral steps](../../CombUnipotent/Howe/PrescribedRows.lean).
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
@@ -918,3 +929,17 @@ It uses the classical target cover and vacuum squares, allows arbitrary
 source modules and does not need a chain condition on either module.
 The length question in [#50](https://github.com/jiajunma/unipotentrepn/issues/50)
 therefore reduces to the two chain conditions on this action.
+
+### HW32. Ascending chains on algebraic lifts
+
+The [leading-term map](../../CombUnipotent/Howe/GoodAscending.lean)
+strictly preserves inclusion of invariant subspaces in every
+compatible good filtration. It takes values in the fixed Noetherian
+graded module. The proof of [#233](https://github.com/jiajunma/unipotentrepn/issues/233)
+uses filtered induction without a length assumption on either
+subspace. The [application to the full lift](../../CombUnipotent/Howe/FullAscending.lean)
+uses the source sheet condition, finite length of the source and the
+realization identities. It applies even when the quotient vanishes.
+Both scalar towers and commutation of the two polynomial actions
+follow from the prescribed substitutions. For [#50](https://github.com/jiajunma/unipotentrepn/issues/50)
+the chain condition still to prove is descending.
