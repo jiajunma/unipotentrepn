@@ -1291,6 +1291,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS15SYNC | b32e24c014 | 20 | 26 | After integrating #391 and IntegralCycleReflectionTwists, rechecked the 26 affected targets in RS10B through RS15. Fresh worker 4895354, paired sources 4895348 and ledger 4895741. |
 | RS16 | e60800de8c | 13 | 21 | Use the common annihilator of the ordinary origin and intersection correction. A compact lowering operator need only factor on the family, and vanishes on both terms. The comparison on these terms retains supported classes and homogeneous realizations without a generation condition on the kernel. First four targets checked on 4895282. Fresh worker 4895354, paired sources 4895641, ledger 4895742. |
 | RS17 | b03b3c9806 | 7 | 10 | Construct the equivariant coordinate algebra action from the scaled commutator, compact lowering and cover covariance, and prove generation of the joint quotient. Fresh worker 4895354, paired sources 4895694, ledger 4895737. |
+| RS17SYNC | deb6ebfc53 | 8 | 10 | The import refactoring for oscillator directions and the quaternionic line affected ten declarations in RS10B–RS17. Fresh worker 4895765, paired sources 4895762 and ledger 4895823. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
