@@ -137,4 +137,38 @@ theorem chain_uniform_transport {V : Type*} [AddCommGroup V] [Module ℂ V] [Fin
   · intro h i hi
     exact h i.val hi
 
+theorem matrix_sign_on_row {ι : Type*} [Fintype ι] [DecidableEq ι] (h : Matrix ι ι ℂ) (H : ℕ →
+    Submodule ℂ (ι → ℂ)) (m : ℕ) (A : ChainSpace H m ≃ₗ[ℂ] (ι → ℂ)) (hw : ∀ (i : Fin m) (j : Fin
+    (i.val+1)) (v : H i.val), Matrix.toLin' h (A (chainInclude H m i (slot j v))) = (twice j : ℂ)
+    • A (chainInclude H m i (slot j v))) (i : Fin m) (x : Fin (i.val+1) → H i.val) :
+    Matrix.toLin' (neutralExp (unitData (Matrix ι ι ℂ)) h).val (A (chainInclude H m i x)) = (-1
+      : ℂ)^i.val • A (chainInclude H m i x) := by
+  rw [chain_slot_decomposition i.val x]
+  simp only [map_sum, Finset.smul_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  exact matrix_phase_on_string h _ i.val j (hw i j (x j))
+
+theorem matrix_sign_conjugation {ι : Type*} [Fintype ι] [DecidableEq ι] (h : Matrix ι ι ℂ) (H : ℕ
+    → Submodule ℂ (ι → ℂ)) (m : ℕ) (A : ChainSpace H m ≃ₗ[ℂ] (ι → ℂ)) (hw : ∀ (i : Fin m) (j : Fin
+    (i.val+1)) (v : H i.val), Matrix.toLin' h (A (chainInclude H m i (slot j v))) = (twice j : ℂ)
+    • A (chainInclude H m i (slot j v))) :
+    A.conj (chainSign H m) = Matrix.toLin' (neutralExp (unitData (Matrix ι ι ℂ)) h).val := by
+  have hcomp :
+      (Matrix.toLin' (neutralExp (unitData (Matrix ι ι ℂ)) h).val).comp
+        A.toLinearMap = A.toLinearMap.comp (chainSign H m) := by
+    apply chain_slot_ext H m
+    intro i j v
+    change
+      Matrix.toLin' (neutralExp (unitData (Matrix ι ι ℂ)) h).val
+        (A (chainInclude H m i (slot j v))) =
+      A (chainSign H m (chainInclude H m i (slot j v)))
+    rw [matrix_phase_on_string h _ i.val j (hw i j v),
+      chain_sign_include, map_smul]
+  apply LinearMap.ext
+  intro y
+  obtain ⟨x, rfl⟩ := A.surjective y
+  rw [LinearEquiv.conj_apply_apply, A.symm_apply_apply]
+  exact (DFunLike.congr_fun hcomp x).symm
+
 end BMSZ.Counting.Analytic
