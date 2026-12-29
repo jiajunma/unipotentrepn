@@ -6836,6 +6836,14 @@ import CombUnipotent.AC.ReesStable
 import CombUnipotent.AC.ReesProduct
 import CombUnipotent.AC.ReesDifference
 import CombUnipotent.AC.ReesInterchange
+import CombUnipotent.AC.ReesPowers
+import CombUnipotent.AC.ReesInvariant
+import CombUnipotent.AC.ReesMembership
+import CombUnipotent.AC.ReesTorsion
+import CombUnipotent.AC.ReesFibre
+import CombUnipotent.AC.ReesPreimage
+import CombUnipotent.AC.ReesIterated
+import CombUnipotent.AC.ReesIdentification
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
