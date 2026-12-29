@@ -41,21 +41,31 @@
   \label{thm:counting_cm_image}
   \lean{DualPart.Counting.cmTargets, DualPart.Counting.mem_cmTargets, DualPart.Counting.cmTargets_length, DualPart.Counting.cmDescend_image, DualPart.Counting.prop_10_8}
   \lean{PBP.selected_no_dot, DualPart.Counting.class_eq_selected, DualPart.Counting.prop_10_8_selected}
+  \lean{DualPart.Counting.cmDescend_zero, DualPart.Counting.prop_10_8_total, DualPart.Counting.cmDescend_range}
   \leanok
-  \uses{lem:counting_cm_inj, thm:all_recurrences, lem:selected_class}
-  For every nonempty good-parity $C,\widetilde C$ input and
+  \uses{lem:counting_cm_inj, thm:all_recurrences, lem:selected_class, thm:cm_descent_total}
+  For every good-parity $C,\widetilde C$ input and
   every admissible selection the descent has exactly one preimage
   over each painting of the descended family if $r_1>r_2$.
   At a tie this holds exactly over the paintings with $x_{\tau'}\ne s$.
+  Absent rows have length zero. At the empty input the unique
+  descended painting has label $B^+$.
 \end{theorem}
 \begin{proof}
   \leanok
-  Form the target list by keeping all paintings in the strict case,
+  For a nonempty input form the target list by keeping all paintings in the strict case,
   and concatenating classes $\{d\}$ and $\{r,c\}$ in the equal case.
   Each painting occurs at most once. Theorem~\ref{thm:all_recurrences}
   gives its length, equal to the size of the source. Thus the
   injection is onto this list. The corrected tail contains no dots,
   so class $\{s\}$ is equivalent to $x_{\tau'}=s$.
+
+  At the empty input the odd length condition rules out type $C$.
+  For $\widetilde C$ the primitive set and its descent are both empty.
+  The two empty $B$ paintings have final letters $c$ and $s$ for
+  $B^+$ and $B^-$ respectively. The first column contains no $c$,
+  so (10.5) chooses $B^+$. This gives the stated range and the
+  unique preimage by Theorem~\ref{thm:cm_descent_total}.
 \end{proof}
 
 \section{The primitive pair and the fibres in Proposition 10.12}

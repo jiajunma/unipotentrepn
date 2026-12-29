@@ -4985,3 +4985,4 @@ import CombUnipotent.Theory.WavefrontExponentialSeries
 import CombUnipotent.Analysis.ConvergentUnit
 import CombUnipotent.Analysis.ConvergentLift
 import CombUnipotent.Analysis.ConvergentDouble
+import CombUnipotent.CountingProof.CMImageTotal
