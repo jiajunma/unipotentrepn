@@ -34,9 +34,9 @@ theorem filtered_lift [SMulCommClass (Poly V) (Poly W) (Pol ι)]
         ∀ g z, f (b.action hF.graded g z) = hT.graded g (f z)) ∧
       ((∀ y ∈ Symbols.support Q F.Gr, IsNilpotent y) →
         ∀ y ∈ Symbols.support P T.Gr, IsNilpotent y) := by
-  letI := moment_tower (of_pullback α β Z.src)
-  letI := moment_tower (of_pullback β α Z.tgt)
-  letI := moment_scalar (V := V) (ι := ι)
+  let := moment_tower (of_pullback α β Z.src)
+  let := moment_tower (of_pullback β α Z.tgt)
+  let := moment_scalar (V := V) (ι := ι)
   obtain ⟨hT,hf,he,_⟩ := Z.lift_good M hs hF ha
   refine ⟨_,hT,fun _ ↦ rfl,rfl,⟨_,hf,he⟩,fun hn ↦ ?_⟩
   obtain ⟨n,hm⟩ := Symbols.power_of_nil (Symbols.on_slice ha) hn
@@ -46,7 +46,7 @@ theorem filtered_lift [SMulCommClass (Poly V) (Poly W) (Pol ι)]
 /-- Issue 236 with only the sheet condition on the source. -/
 theorem nilpotent_transfer : Z.NilpotentTransfer := by
   intro hs X _ _ M F hF ha hn
-  letI := moment_comm (V := V) (W := W) (ι := ι)
+  let := moment_comm (V := V) (W := W) (ι := ι)
   obtain ⟨T,hT,he,hs,_,hp⟩ := Z.filtered_lift M hs hF ha
   exact ⟨T,hT,he,hs,hp hn⟩
 

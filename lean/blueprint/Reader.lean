@@ -72,13 +72,31 @@ theorem mem_withProof (i p : Item) (hp : p.kind = "proof") (t : String) :
     t ∈ (withProof i (some p)).uses ↔ t ∈ i.uses ∨ t ∈ p.uses := by
   simp [withProof,hp]
 
+/-- Match the ordered inputs against the chapter directory before checking
+the statements. A skipped file otherwise leaves no declarations to check. -/
+def chapterFiles (src : String) (available : Array String) : Except String (Array String) := do
+  let mut files := #[]
+  let mut seen : Std.HashSet String := {}
+  for row in src.splitOn "\n" do
+    let l := trim row
+    if !l.startsWith "\\input{" then continue
+    let file := inside l ++ ".tex"
+    if seen.contains file then throw s!"Repeated blueprint input {file}"
+    seen := seen.insert file
+    files := files.push file
+  for name in available do
+    if name.endsWith ".tex" && !seen.contains ("chapters/" ++ name) then
+      throw s!"Missing blueprint input for chapters/{name} in content.tex"
+  return files
+
 def readItems : IO (Array Item) := do
   let mut all := #[]
   let src ← IO.FS.readFile "blueprint/src/content.tex"
-  for l in src.splitOn "\n" do
-    if l.startsWith "\\input{" then
-      let file := "blueprint/src/" ++ inside l ++ ".tex"
-      all := all ++ parseChapter file (← IO.FS.readFile file)
+  let dir : System.FilePath := "blueprint/src/chapters"
+  let names := (← dir.readDir).map (·.fileName)
+  for input in ← IO.ofExcept (chapterFiles src names) do
+    let file := "blueprint/src/" ++ input
+    all := all ++ parseChapter file (← IO.FS.readFile file)
   return all.mapIdx fun j i => withProof i all[j+1]?
 
 def html (s : String) :=
