@@ -526,15 +526,15 @@
 
 \begin{definition}[External character and category statements]
   \label{def:av_character_inputs}
-  \lean{BMSZ.Counting.Continuation.AV.Standards, BMSZ.LocalAssumptions.RootAndCentre, BMSZ.LocalAssumptions.FiniteCharacters, BMSZ.LocalAssumptions.HighestCategory, BMSZ.LocalAssumptions.HighestCharacters, BMSZ.Counting.Continuation.AV.weightSum, BMSZ.Counting.Continuation.AV.InvariantCharacters, BMSZ.Counting.Continuation.AV.OrbitCharacters, BMSZ.Counting.Continuation.AV.Standards.verma, BMSZ.Counting.Continuation.AV.Standards.simple, BMSZ.Counting.Continuation.AV.Standards.Classification, BMSZ.Counting.Continuation.AV.Standards.Triangular, BMSZ.Counting.Continuation.AV.Standards.TensorIdentity, BMSZ.Counting.Continuation.AV.FiniteHighest, BMSZ.Counting.Continuation.AV.HighestExistence, BMSZ.Counting.Continuation.AV.TensorExistence, BMSZ.LocalAssumptions.RootAndCentre.centre, BMSZ.LocalAssumptions.FiniteCharacters.orbits, BMSZ.LocalAssumptions.HighestCategory.existence, BMSZ.LocalAssumptions.HighestCategory.tensors, BMSZ.LocalAssumptions.HighestCharacters.classification, BMSZ.LocalAssumptions.HighestCharacters.triangular, BMSZ.LocalAssumptions.HighestCharacters.tensor}
+  \lean{BMSZ.Counting.Continuation.AV.Standards, BMSZ.LocalAssumptions.RootAndCentre, BMSZ.LocalAssumptions.HighestCategory, BMSZ.LocalAssumptions.HighestCharacters, BMSZ.Counting.Continuation.AV.weightSum, BMSZ.Counting.Continuation.AV.InvariantCharacters, BMSZ.Counting.Continuation.AV.OrbitCharacters, BMSZ.Counting.Continuation.AV.Standards.verma, BMSZ.Counting.Continuation.AV.Standards.simple, BMSZ.Counting.Continuation.AV.Standards.Classification, BMSZ.Counting.Continuation.AV.Standards.Triangular, BMSZ.Counting.Continuation.AV.Standards.TensorIdentity, BMSZ.Counting.Continuation.AV.FiniteHighest, BMSZ.Counting.Continuation.AV.HighestExistence, BMSZ.Counting.Continuation.AV.TensorExistence, BMSZ.LocalAssumptions.RootAndCentre.centre, BMSZ.LocalAssumptions.HighestCategory.existence, BMSZ.LocalAssumptions.HighestCategory.tensors, BMSZ.LocalAssumptions.HighestCharacters.classification, BMSZ.LocalAssumptions.HighestCharacters.triangular, BMSZ.LocalAssumptions.HighestCharacters.tensor}
   \leanok
   \uses{lem:av_centre,def:av_blocks}
   Theorem~\ref{thm:av_root_geometry} supplies all five root geometry
   conclusions on the given flag. The registered input
   \texttt{RootAndCentre} now has just the centre field. It asserts existence,
-  uniqueness and Weyl separation in Verma normalization. Finite
-  characters are required to span the distinct orbit sums.
-  Their Weyl invariance is proved below.
+  uniqueness and Weyl separation in Verma normalization.
+  Finite characters are Weyl invariant. Their span contains
+  every distinct orbit sum by Theorem~\ref{thm:av_orbit_characters}.
   The highest weight inputs specify finite length, independence
   of composition series, tensor realizations, the simple heads
   of the cyclic Verma modules, triangularity in regular blocks
@@ -1133,10 +1133,11 @@
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
   \leanok
-  \uses{def:av_character_inputs,lem:av_two_shifts,lem:av_centre,prop:av_regular_cut}
+  \uses{def:av_character_inputs,lem:av_two_shifts,lem:av_centre,prop:av_regular_cut,thm:av_orbit_characters}
   For a product presentation by nonzero modules,
-  assume central orbit separation, character invariance and
-  virtual orbit sums. Evaluation on the space of solutions of
+  assume central orbit separation. Character invariance and the
+  virtual orbit sums hold for the given tensor system.
+  Evaluation on the space of solutions of
   (3.1) and the tensor equations is injective at every regular
   point, on any allowed lattice.
 \end{proposition}
@@ -1195,8 +1196,8 @@
   \uses{lem:av_scalar,lem:av_lift,prop:av_injective,lem:av_nested,thm:av_invariant}
   Use a realization by simple labels, cyclic Verma quotients and
   tensor products as above. Assume the centre
-  orbit theorem, virtual orbit sums,
-  highest weight classification, triangularity and the Verma
+  orbit theorem, highest weight classification,
+  triangularity and the Verma
   tensor identity. Then the families
   $q\mapsto[M(w(\lambda+q))]$ form a basis of the full space
   of coherent families, as in (3.4). Evaluation at every regular
@@ -1245,8 +1246,7 @@
   Use the specified Harish-Chandra class setting, the lattice
   $Q_\iota$ and a common tensor presentation of the two
   Grothendieck spaces. Assume the centre orbit
-  theorem, virtual orbit sums, the
-  Verma tensor identity and the dominant Verma test.
+  theorem, the Verma tensor identity and the dominant Verma test.
   Evaluation is surjective everywhere and bijective at every
   regular point. The image blocks satisfy Definition 3.1.
 \end{theorem}
@@ -1363,18 +1363,18 @@
 
 \begin{definition}[Verma multiplicities and translation]
   \label{def:av_composition}
-  \lean{BMSZ.LocalAssumptions.VermaNumbers, BMSZ.LocalAssumptions.WallNumbers, BMSZ.Counting.Continuation.AV.Flag.Roots.PositiveRepresentative, BMSZ.Counting.Continuation.AV.Flag.Roots.Representatives, BMSZ.Counting.Continuation.AV.Flag.Roots.descents, BMSZ.Counting.Continuation.AV.Standards.mult, BMSZ.Counting.Continuation.AV.Standards.Linkage, BMSZ.Counting.Continuation.AV.Standards.RegularTranslation, BMSZ.Counting.Continuation.AV.Standards.BlockComparison, BMSZ.Counting.Continuation.AV.Standards.WallColumn, BMSZ.Counting.Continuation.AV.Standards.WallLift, BMSZ.Counting.Continuation.AV.Flag.Roots.RootImages, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_shift, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.representative_eq, BMSZ.LocalAssumptions.VermaNumbers.linkage, BMSZ.LocalAssumptions.VermaNumbers.translation, BMSZ.LocalAssumptions.VermaNumbers.comparison, BMSZ.LocalAssumptions.WallNumbers.lifting, BMSZ.LocalAssumptions.WallNumbers.column}
+  \lean{BMSZ.LocalAssumptions.VermaNumbers, BMSZ.LocalAssumptions.WallNumbers, BMSZ.Counting.Continuation.AV.Flag.Roots.PositiveRepresentative, BMSZ.Counting.Continuation.AV.Flag.Roots.Representatives, BMSZ.Counting.Continuation.AV.Flag.Roots.descents, BMSZ.Counting.Continuation.AV.Standards.mult, BMSZ.Counting.Continuation.AV.Standards.Linkage, BMSZ.Counting.Continuation.AV.Standards.RegularTranslation, BMSZ.Counting.Continuation.AV.Standards.BlockComparison, BMSZ.Counting.Continuation.AV.Standards.WallColumn, BMSZ.Counting.Continuation.AV.Standards.WallLift, BMSZ.Counting.Continuation.AV.Flag.Roots.RootImages, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_shift, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.representative_eq, BMSZ.LocalAssumptions.VermaNumbers.translation, BMSZ.LocalAssumptions.VermaNumbers.comparison, BMSZ.LocalAssumptions.WallNumbers.column}
   \leanok
   \uses{def:av_character_inputs,thm:av_verma_families}
   Write $d_\nu(u,v)=[M(u\nu):L(v\nu)]$.
   The integral roots of (3.7), their group and the
   representatives of (3.8) are unchanged by the lattice.
-  The external statements concern linkage modulo the root
-  lattice, invariance of $d$ under regular dominant
-  translation, comparison of blocks under a positive
-  representative, and the unique surviving lift of a
-  singular column with its multiplicities. None assumes the
-  claimed identities of the inverse matrix.
+  The remaining external statements concern invariance of $d$
+  under regular dominant translation, comparison of blocks under
+  a positive representative, and the multiplicities in a singular
+  column. Lemma~\ref{lem:av_weight_linkage} supplies linkage.
+  Theorem~\ref{thm:av_wall_lift} supplies the unique surviving lift.
+  The column formula remains a separate input.
 \end{definition}
 
 \begin{lemma}[Images of roots under the Weyl group]
@@ -1443,12 +1443,12 @@
   \label{lem:av_inverse}
   \lean{BMSZ.Counting.Continuation.AV.Standards.jantzen, BMSZ.Counting.Continuation.AV.triangular_int, BMSZ.Counting.Continuation.AV.integer_coordinates, BMSZ.Counting.Continuation.AV.Standards.direct_support, BMSZ.Counting.Continuation.AV.Standards.inverse_span, BMSZ.Counting.Continuation.AV.Standards.integer, BMSZ.Counting.Continuation.AV.Standards.jantzen_cast, BMSZ.Counting.Continuation.AV.Standards.expansion, BMSZ.Counting.Continuation.AV.Standards.lemma_3_5}
   \leanok
-  \uses{lem:av_integral,thm:av_simple_families}
+  \uses{lem:av_integral,thm:av_simple_families,lem:av_weight_linkage}
   The change from the simple to the Verma basis has integral
   coefficients $a_\Lambda(u,v)$. A nonzero coefficient
   requires $u^{-1}v\in W(\Lambda)$. At a single regular
-  dominant anchor the proof needs linkage (\#44) and
-  triangularity (\#35).
+  dominant anchor, use the proved linkage and triangularity
+  for the given presentations.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -1590,7 +1590,7 @@
   \label{lem:av_singular}
   \lean{BMSZ.Counting.Continuation.AV.Standards.atWall_coord, BMSZ.Counting.Continuation.AV.Standards.live_labels, BMSZ.Counting.Continuation.AV.Standards.simple_block, BMSZ.Counting.Continuation.AV.Standards.lemma_3_15, BMSZ.Counting.Continuation.AV.Standards.killed}
   \leanok
-  \uses{thm:av_simple_families,def:av_composition}
+  \uses{thm:av_simple_families,def:av_composition,thm:av_wall_lift}
   For a dominant $\nu$, the simple coherent family indexed
   by $w$ has value $L(w\nu)$ if $w$ sends the simple
   stabilizer roots to negative roots and zero otherwise.
@@ -1599,7 +1599,7 @@
 \begin{proof}
   \leanok
   Each simple at the singular character has a unique
-  live lift $v$ by \#47. Read this singular coordinate on
+  live lift $v$ by Theorem~\ref{thm:av_wall_lift}. Read this singular coordinate on
   every standard family. By \#48 its values are the
   regular $v$-column, hence this functional is the
   $v$-coordinate in the simple basis. The values on
@@ -2162,7 +2162,7 @@
 \begin{proof}
   \leanok
   Apply Duflo and choose the surviving representative
-  of the same weight using \#47. Each image has
+  of the same weight using Theorem~\ref{thm:av_wall_lift}. Each image has
   the correct character and is primitive by simplicity.
   At a regular point move into the integral summand
   within a left cell. For the real pair first take a
@@ -2270,9 +2270,10 @@
   \label{lem:av_tensor_column}
   \lean{BMSZ.Counting.Continuation.AV.SeparatingRows, BMSZ.Counting.Continuation.AV.sum_delta, BMSZ.Counting.Continuation.AV.weightSum_coord, BMSZ.Counting.Continuation.AV.sum_hits, BMSZ.Counting.Continuation.AV.sum_over_labels, BMSZ.Counting.Continuation.AV.SeparatingRows.kernel, BMSZ.Counting.Continuation.AV.cancel_rows, BMSZ.Counting.Continuation.AV.cancel_classes, BMSZ.Counting.Continuation.AV.Standards.pointLabel, BMSZ.Counting.Continuation.AV.Standards.point_injective, BMSZ.Counting.Continuation.AV.Standards.factor_label, BMSZ.Counting.Continuation.AV.Standards.verma_points, BMSZ.Counting.Continuation.AV.Standards.top_read, BMSZ.Counting.Continuation.AV.Standards.weight_entry, BMSZ.Counting.Continuation.AV.Standards.tensor_column}
   \leanok
-  \uses{def:av_splitting,def:av_character_inputs}
+  \uses{def:av_splitting,def:av_character_inputs,lem:av_weight_linkage}
   Assume the central orbit theorem,
-  the highest weight character results, linkage and \#85.
+  the highest weight character results and \#85.
+  Use linkage from Lemma~\ref{lem:av_weight_linkage}.
   With $d(z,y)=[M(z):L(y)]$ one has
   \[
     w(F,z):=\dim F_{\eta-z}
@@ -2347,7 +2348,7 @@
   \lean{BMSZ.Counting.Continuation.AV.Products.integralAction, BMSZ.Counting.Continuation.AV.Standards.integralBlock, BMSZ.Counting.Continuation.AV.Standards.integralTest, BMSZ.Counting.Continuation.AV.integral_span, BMSZ.Counting.Continuation.AV.Standards.integral_member, BMSZ.Counting.Continuation.AV.Standards.off_block, BMSZ.Counting.Continuation.AV.Standards.test_column, BMSZ.Counting.Continuation.AV.Standards.integral_test}
   \leanok
   \uses{lem:av_coeff,lem:av_inverse,lem:av_comparison,lem:av_singular,lem:av_projective_value}
-  Under the regular character, linkage and wall inputs, for
+  Under the regular character and wall column inputs, for
   a live $v\in W(\Lambda)$ the test with column $v\nu$ is
   \[
     T_v=\sum_{g\in W(\Lambda)}
@@ -2792,7 +2793,7 @@
   For the real coherent representation $B$ the preceding bound
   holds for the number of simple pairs over $\chi_\nu$ killed by $J$.
   Assume finite real blocks, the hypotheses of 4.1, the simultaneous
-  matrix, Verma top, linkage and wall inputs. An arbitrary primitive
+  matrix, Verma top and wall column inputs. An arbitrary primitive
   $J$ admits such a $k$ by the additional hypotheses of 3.17.
   This is the representation theoretic estimate before the
   classical calculation in JAMS Proposition 3.6.
@@ -3360,10 +3361,10 @@
 
 \begin{lemma}[Linkage from negative generation]
   \label{lem:av_weight_linkage}
-  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.total_lattice, BMSZ.Counting.Continuation.AV.Flag.Roots.weight_basis, BMSZ.Counting.Continuation.AV.Flag.Roots.weight_le, BMSZ.Counting.Continuation.AV.Standards.label_le, BMSZ.Counting.Continuation.AV.Standards.linkage_of_lowered}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.total_lattice, BMSZ.Counting.Continuation.AV.Flag.Roots.weight_basis, BMSZ.Counting.Continuation.AV.Flag.Roots.weight_le, BMSZ.Counting.Continuation.AV.Standards.label_le, BMSZ.Counting.Continuation.AV.Standards.linkage_of_lowered, BMSZ.Counting.Continuation.AV.Standards.linkage}
   \leanok
-  \uses{lem:av_weight_layer, lem:av_verma_generation}
-  Under negative generation (\#143), if $L(\mu)$ occurs
+  \uses{lem:av_weight_layer, lem:av_verma_generation,thm:av_direct_generation}
+  By negative generation (\#143), if $L(\mu)$ occurs
   in $M(\nu)$ then $\nu-\mu$ is a sum of positive roots,
   for arbitrary complex parameters. In particular the
   composition support satisfies \#44.
@@ -3717,7 +3718,7 @@
 
 \begin{proposition}[Linkage and dimension applications]
   \label{prop:av_linked}
-  \lean{BMSZ.Counting.Continuation.AV.Standards.linkage, BMSZ.Counting.Continuation.AV.Standards.direct_coset, BMSZ.Counting.Continuation.AV.Standards.numbers, BMSZ.Counting.Continuation.AV.Standards.inverse_coset, BMSZ.Counting.Continuation.AV.Flag.Roots.estimate, BMSZ.Counting.Continuation.AV.Flag.Roots.top_from_slices}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.direct_coset, BMSZ.Counting.Continuation.AV.Standards.numbers, BMSZ.Counting.Continuation.AV.Standards.inverse_coset, BMSZ.Counting.Continuation.AV.Flag.Roots.estimate, BMSZ.Counting.Continuation.AV.Flag.Roots.top_from_slices}
   \leanok
   \uses{thm:av_direct_generation,lem:av_weight_linkage,lem:av_inverse,prop:av_cyclic_growth}
   In any given Verma presentation the label of every
@@ -4185,12 +4186,12 @@
   \label{thm:av_coherence}
   \lean{BMSZ.Counting.Continuation.AV.descend_generator, BMSZ.Counting.Continuation.AV.action_descent, BMSZ.Counting.Continuation.AV.Standards.module_law, BMSZ.Counting.Continuation.AV.Standards.verma_coherent, BMSZ.Counting.Continuation.AV.Standards.triangular_centre, BMSZ.Counting.Continuation.AV.Standards.highest_characters, BMSZ.Counting.Continuation.AV.Standards.verma_basis, BMSZ.Counting.Continuation.AV.Standards.evaluate_regular}
   \leanok
-  \uses{thm:av_tensor_identity,thm:av_verma_families,thm:av_all_weights,thm:av_root_geometry}
+  \uses{thm:av_tensor_identity,thm:av_verma_families,thm:av_all_weights,thm:av_root_geometry,thm:av_orbit_characters}
   For each supplied system the tensor operators descend to
   the character algebra. Under the centre orbit criterion the
   Verma functions are coherent. The centre theorem alone yields
-  the three highest weight character inputs. With the
-  virtual orbit characters we obtain the basis of (3.4)
+  the three highest weight character inputs. Apply the proved
+  virtual orbit character formula to obtain the basis of (3.4)
   and bijectivity of evaluation at every regular parameter.
 \end{theorem}
 \begin{proof}
