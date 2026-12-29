@@ -1604,3 +1604,160 @@ estimate controlled by the original topology of $x$ alone.
   convergence tests is independent of the excess in the second
   test, so it applies to each of the stated levels separately.
 \end{proof}
+
+\section{The given smooth duals in (7.5) and (7.7)}
+
+\begin{lemma}[The second block action on (7.5)]
+  \label{lem:native_star_smooth}
+  \lean{BMSZ.Analysis.ActualExtension.Ambient.second_rank, BMSZ.Analysis.ActualExtension.Ambient.second_moments, BMSZ.Analysis.Sharp.gram_second}
+  \lean{BMSZ.Analysis.Sharp.gram_second_trace, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.System.coord_second, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.System.weight_second}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SmoothModerate.on_tensor, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.System.restrict_second, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.System.star_smooth}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.System.star_lift}
+  \leanok
+  \uses{lem:native_restriction,lem:native_star,lem:native_star_iso,lem:native_full_smooth}
+  Let $j$ and $\iota$ be the two blocks of (7.1). Suppose the
+  source and the ambient representation are smooth Fr\'echet
+  representations of moderate growth and the ambient pairing
+  is continuous, invariant and separating. For every continuous matrix
+  integral extending (7.3), the action through $\iota$ on the
+  left radical quotient (7.5) is smooth Fr\'echet of moderate
+  growth. Under Definition~7.2 such an integral exists for
+  every Haar measure on the source group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The polar Gram operator of $\iota(y)$ is the direct sum of
+  the identity on the first block and the polar Gram operator
+  of $y$. Its $r$th power therefore has trace $N'$ plus the
+  trace on the second block, also for $r=0$. The moment formula
+  and uniqueness in the closed chamber recover the coordinates
+  of $y$ padded with zeros. In particular the exponential weight
+  in Lemma~\ref{lem:native_full_smooth} is unchanged.
+  A one-parameter subgroup maps to a one-parameter subgroup under
+  $\iota$. Thus restriction preserves smoothness and moderate
+  growth. Tensor with the idle source factor and descend through
+  the open projection by the closed left radical. The resulting
+  quotient is complete. Apply Lemma~\ref{lem:native_star} for
+  existence. No finite length hypothesis enters this argument.
+\end{proof}
+
+\begin{lemma}[Arbitrary continuous unitary twists]
+  \label{lem:native_twist}
+  \lean{BMSZ.Analysis.Symplectic.UnitaryCharacter.inverse, BMSZ.Analysis.Symplectic.UnitaryCharacter.smooth, BMSZ.Analysis.Symplectic.UnitaryCharacter.twist_mem}
+  \lean{BMSZ.Analysis.Symplectic.UnitaryCharacter.twist_finite, BMSZ.Analysis.SectionTen.HarishChandra.twistDifferential, BMSZ.Analysis.SectionTen.HarishChandra.twist_stable}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.FiniteLength.twist, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SmoothModerate.twist, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.twist}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.twist}
+  \leanok
+  \uses{def:native_category,lem:open_parameter_direction}
+  For a contragredient Casselman--Wallach pair $(\pi,\sigma,J)$
+  and a continuous unitary character $\chi$, the representations
+  $\chi\pi$ and $\chi^{-1}\sigma$ form a contragredient
+  Casselman--Wallach pair for the same $J$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply smoothness of continuous one-parameter groups to the
+  action of $\chi$ on the real plane $\mathbb C$. The product
+  rule for the line $p$ adds the scalar
+  $(\chi\circ p)'(0)$ times the identity to the infinitesimal
+  operator. Each compact orbit spans the same subspace after
+  twisting. The scalar summand preserves every subspace, so the
+  two Harish-Chandra modules have the same lattice of stable
+  subspaces and the same chain conditions. The seminorm bounds
+  are unchanged since $|\chi|=1$. The two characters cancel in
+  the bilinear pairing.
+\end{proof}
+
+\begin{lemma}[The smooth dual at each integral]
+  \label{lem:native_both_duals}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integral_of_coefficient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.startPair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.finishPair}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_contragredient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.IteratedDuals, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.iterated_duals}
+  \leanok
+  \uses{prop:native_integral_radicals,lem:native_twist,lem:native_linear,prop:native_double}
+  For a contragredient Casselman--Wallach input, each of the
+  two successive integrals starting with $\chi\pi$ gives a
+  contragredient Casselman--Wallach pair on the two radical
+  quotients with the reduced form. The same holds for the
+  scalar integral on $G_{[s]}$. These assertions apply to
+  every realization of the indicated integrals.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the normalized first and second pairs in the fixed
+  diagram. Apply Proposition~\ref{prop:native_integral_radicals}
+  first to the twisted pair. In the outer integral the coefficient
+  is exactly the first reduced form evaluated on a translate
+  and a dual vector. Substituting this equality allows a second
+  application of the proposition to the given integral.
+  On the linear group use the trivial line, its multiplication
+  pairing and the descended normalized oscillator.
+\end{proof}
+
+\begin{proposition}[Preservation of the pairing in (7.7)]
+  \label{prop:native_star_dual}
+  \lean{BMSZ.Analysis.QuotientDual.PairedEquiv.star_value, BMSZ.Analysis.Iterations.open_left_dual, BMSZ.Analysis.Iterations.open_right_dual}
+  \lean{BMSZ.Analysis.Symplectic.Two.Averages.paired_star, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.ScalarDualMap, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.scalar_dual_map}
+  \leanok
+  \uses{prop:native_scalar_map,lem:native_scalar,thm:native_rallis_ten}
+  In Proposition~\ref{prop:native_scalar_map}, assume both input
+  spaces are first countable and polynormable. The isomorphism
+  $\psi$ can be chosen together with a topological equivariant
+  isomorphism $\psi^\vee$ between the right radical quotients.
+  Write $p_L^\vee,p_R^\vee$ for the corresponding maps on the
+  dual triple tensor and $X^\vee$ for the dual splitting.
+  With $g([v])=[1\otimes X^\vee v]_I$, one has
+  \[
+    \psi^\vee([p_L^\vee w])
+      =[(1\widehat\otimes g)p_R^\vee w]_L,\qquad
+    B_L(\psi x,\psi^\vee y)=B_{\rm it}(x,y),
+  \]
+  where $B_L$ and $B_{\rm it}$ are the reduced forms of the
+  scalar star integral and the iterated lift.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On pure tensors, applying the two ambient maps $f,g$ leaves
+  the reverse integrand unchanged by equivariance and preservation
+  of the scalar pairing. Joint continuity gives the same identity
+  on completed tensors. Both maps from the dual triple tensor
+  to the right quotients are open surjections by the open tensor
+  maps and quotient projections. Lift $x$ to a triple tensor and
+  use the equality of the two orders to match the pairings on
+  these representatives. Separation gives equal kernels on the
+  dual triple tensor. The right quotient argument of
+  Theorem~\ref{thm:native_rallis_ten} now gives the claimed
+  equivariant homeomorphism and both formulas.
+\end{proof}
+
+\begin{theorem}[Corrected JAMS 7.4 and 7.11 on the smooth quotients]
+  \label{thm:native_smooth_orders}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.star_contragredient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.SmoothOrders, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.smooth_orders}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.proposition_7_4_smooth, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.shifted_smooth, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.lemma_7_11_smooth}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.System.all_summands_smooth}
+  \leanok
+  \uses{prop:native_star_dual,lem:native_both_duals,lem:native_presentation,lem:native_split,lem:native_star_smooth}
+  Assume the source and its prescribed smooth dual form a
+  contragredient Casselman--Wallach pair. For $D>0$, $E>0$ and
+  $D+E>\delta$, (7.7) identifies the two contragredient pairs
+  for every continuous unitary twist and every choice of the
+  integrals in Proposition~\ref{prop:native_scalar_map}.
+  For $\epsilon\ge0$ the same holds with excess $\epsilon$ when
+  $E>\epsilon$ and a source bound gives $D>L(E-\epsilon)$.
+  For each signature in Lemma~\ref{lem:native_split} the
+  prescribed blocks admit one normalized diagram giving these
+  conclusions in the ordinary and extra ranges stated there.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The iterated and scalar pairs are those of
+  Lemma~\ref{lem:native_both_duals}. Transport both actions
+  and both finite length conditions along the equivalences of
+  Proposition~\ref{prop:native_star_dual}. The two radicals are
+  closed by continuity of the star form. Invariance, separation
+  and the pairing identity identify the resulting dual with
+  the specified right quotient. This argument preserves the
+  exponent chosen for the four tests. Apply it to both levels
+  on the diagram of Lemma~\ref{lem:native_split}. In particular,
+  the smaller $C^*$ term needs only $\mu>-\kappa-1$ for both
+  levels.
+\end{proof}
