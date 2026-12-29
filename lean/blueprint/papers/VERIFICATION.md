@@ -14,6 +14,9 @@ are three different measures of progress.
 | [#321](https://github.com/jiajunma/unipotentrepn/issues/321) | Definite signatures proved | [Theorem 2.1 on the compact groups](../../CombUnipotent/Theory/JAMSCompact.lean) covers every partition for both phases when either index vanishes (#339). The verified equivalence leaves exactly the signatures with both indices positive. The general ideal comparison remains in #313. |
 | [#316](https://github.com/jiajunma/unipotentrepn/issues/316) | Head, projection and upper estimates checked | The [native head](../../CombUnipotent/Howe/ProjectionHead.lean), [kernel and transport](../../CombUnipotent/Howe/ProjectionIntegral.lean) and [twists](../../CombUnipotent/Howe/ProjectionPainted.lean) apply to the actual projection. [Stabilizer upper bounds](../../CombUnipotent/Howe/ProjectionEstimate.lean) hold throughout the full and integral towers, including zero outputs. [Initial cycles](../../CombUnipotent/Howe/ProjectionTiny.lean) and [differentiation](../../CombUnipotent/Howe/ProjectionDerivatives.lean) are proved. The [marked conclusion](../../CombUnipotent/Howe/ProjectionCharacter.lean) still needs the lower estimate, central character and primitive ideal and support inputs. See #16, #17, #173 and #19. |
 | [#20](https://github.com/jiajunma/unipotentrepn/issues/20) | Partial | Counting 2.5 is proved for [the stated group and Lie algebra data](../src/chapters/analytic_evenness.tex). The [full matrix and product criteria](../src/chapters/analytic_products.tex) include discrete central quotients. Uniform realization for connected complex reductive groups and the other background statements remain open. |
+| [#309](https://github.com/jiajunma/unipotentrepn/issues/309) | Proved | [Determinant exponential](../../CombUnipotent/Analytic/DeterminantCharacter.lean) and [both line tests](../../CombUnipotent/Analytic/DeterminantLines.lean) for every finite complex matrix, including size zero. |
+| [#310](https://github.com/jiajunma/unipotentrepn/issues/310) | Partial | The [scalar splitting of centralizers](../../CombUnipotent/Analytic/SpecialFixSpace.lean), triples, weight comparison and nilpotent completion are proved. The intrinsic minimum criterion is still needed. |
+| [#311](https://github.com/jiajunma/unipotentrepn/issues/311) | Partial | [Conjugation and normalization](../../CombUnipotent/Analytic/SpecialAdjointImage.lean), row coordinates, connectivity and the restricted adjoint exponential are proved. The local chart and the orbit test in the bundled model remain open. |
 | [#97](https://github.com/jiajunma/unipotentrepn/issues/97) | Proved at the specified scope | [Independence](../../CombUnipotent/Analytic/Independent.lean), ordinary evenness and the [faithful converse](../../CombUnipotent/Analytic/Consequences.lean) for represented orbits, including the zero triple. |
 | [#107](https://github.com/jiajunma/unipotentrepn/issues/107) | Proved at the specified scope | [Principal centrality](../../CombUnipotent/Analytic/Criterion.lean) from generating root spaces. [Invariance](../../CombUnipotent/Analytic/OrbitCriteria.lean) assumes a compatible pair preserving the principal orbit. |
 | [#167](https://github.com/jiajunma/unipotentrepn/issues/167) | Proved at the specified scope | [Compatible maps](../src/chapters/analytic_comparison.tex) and represented orbits. Automorphism invariance uses a principal witness and a unique orbit of minimal centralizer. |
@@ -129,6 +132,24 @@ are unconditional. The representation count requires the hypotheses of C-2.27.
 The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
+
+At 92b70acf65f0, GZ01b through GZ09 cover the [traceless comparison](../src/chapters/analytic_special.tex).
+There are 171 theorem bodies and 23 definitions across 31 modules. Job
+4892920 matched all nine fresh receipts to the integration checkout and
+audited the authors and proof digests. The earlier GZ01 stopped at an
+inherited norm instance. GZ01b specifies its type. Job 4892911 at f987fa83918a
+checked the 171 independently supplied propositions and all 6,012 declarations
+in the 210-module import closure against the three permitted axioms.
+Its reader then found a cycle among the existing annihilator tags. The
+upstream merge resolved it without changing the import closure. Job 4892971
+checked those input bytes again, the 194 references in the new chapter and
+the global dependency graph. All 10,749 library modules were reachable in
+the static coverage plan. That plan covers imports only.
+
+The [author ledger](translation_authors.tsv) records 150 Kimi proofs
+(844 nonblank proof lines) and 21 Codex takeovers (106 lines) for the
+special series. The original commit identifiers and the literal proof
+hashes are preserved. These counts concern the 171 checked bodies.
 
 At 40c060faaf, JAM1–JAM3 check the [independent statement](../src/chapters/main_theorem.tex)
 of JAMS Theorem 2.1. All four modules had fresh kernel replays and all
@@ -333,6 +354,15 @@ kind, statement specification, projection owner, type hash and axioms.
 | GY16 | ee62fc83a7dc | 8 | 35 | Principal references, GL parity, product witnesses, the center and discreteness. Fresh job 4891446, request adc86c2e9f204b11b686e351ae71f3d0. |
 | GY17 | 30d25d621355 | 8 | 25 | Coordinate transport, generation, analytic periods and the product quotient criterion. Fresh job 4891585, request fbb896aeaf1a4bfe8e8fff69bd4f9676. |
 | GY18 | 584f5aa07138 | 1 | 8 | Finite tests, dependence on the intersection with signs and concrete kernels. Fresh job 4891635, request 314d83b91b644427a9bf4464b37e24d4. |
+| GZ01b | e45d6e5c459d | 1 | 5 | The inherited traceless Lie algebra, inclusion, scalar part and projection. Fresh job 4892021, request d8f7c04e522845059c2fa1bcdbae4e22. |
+| GZ02 | d49329322846 | 4 | 18 | Determinant tangent terms, conjugation, row normalization and trace constraints. Fresh job 4892108, request f8e55d83cc204839b066d96e9d3baf07. |
+| GZ03 | 63451ad96ea7 | 5 | 38 | Center, coordinates, scaling, projection and row identities. Fresh job 4892213, request 775f0a7e9e674fa2a1b3d09ba5b7e297. |
+| GZ04 | 77562806c198 | 5 | 33 | Adjoint series, completion, inclusion, standard triples and splitting. Fresh job 4892283, request 29d553e91fa549d68929ceaf23b6a7c4. |
+| GZ05 | 50b7cc89a310 | 5 | 31 | Restricted conjugation, weights, row units and topology. Fresh job 4892283, request 4882116efaf44569b8080be930473515. |
+| GZ06 | eb1769a63b88 | 5 | 31 | Determinant differential, Lie centralizers and direct sum comparisons. Fresh job 4892397, request 341608ec9eb34d3cb10311fc6be6bb4e. |
+| GZ07 | 45f68e12d1aa | 3 | 28 | Exponential character, intertwining and connectivity. Fresh job 4892505, request 32efc0bbcb1b43169e9cf073569a4af5. |
+| GZ08 | 9ae44a74a3e1 | 2 | 8 | Adjoint exponential and principal projection. Fresh job 4892680, request 91ff6571fd5f40c59fbc70de2c7b0061. |
+| GZ09 | 8cfd8979e5d9 | 1 | 2 | The global and local determinant-one criteria. Fresh job 4892879, request cbff8f1afa4d4f9a8081a6f71c52cc1b. |
 | AC32R | 9f275c070d | 2 | 11 | [AC02–AC04](AC.md#ac04-why-the-image-filtration-is-good), affected part of AC32 after TOP4. Fresh job 4892610, request 1d84ee0e39454f5482d870f48028831a. |
 | AC32 | e01d4e8d9a | 3 | 16 | [AC02–AC04](AC.md#ac02-leading-terms-and-the-full-quotient), both prescribed vacuum restrictions, Lemma 8.3 and the image filtration on these models. Fresh job 4892237, request c03bfbed8f5248a9883262ba7e442550. |
 | AC31 | 9a1594aa7e | 12 | 88 | [AC05](AC.md#ac05-the-two-support-conditions), saturation, separation and nilpotent boundary torsion in a graded prime ring. Fresh job 4891961, request 6ba5b53d01744ff6ab31dcf2b8f0e196. |
