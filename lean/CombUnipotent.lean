@@ -765,6 +765,11 @@ import CombUnipotent.Symmetric.MarkedInvolution
 import CombUnipotent.Symmetric.MarkedStabilizer
 import CombUnipotent.Symmetric.MarkedProfile
 import CombUnipotent.Symmetric.MarkedNormal
+import CombUnipotent.Symmetric.MarkedCharts
+import CombUnipotent.Symmetric.MarkedFactors
+import CombUnipotent.Symmetric.MarkedModules
+import CombUnipotent.Symmetric.MarkedRoots
+import CombUnipotent.Symmetric.MarkedWeyl
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
