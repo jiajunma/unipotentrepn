@@ -3096,6 +3096,8 @@ import CombUnipotent.Annihilator.NaturalHighest
 import CombUnipotent.Annihilator.StringShift
 import CombUnipotent.Annihilator.StringDescent
 import CombUnipotent.Annihilator.RootAction
+import CombUnipotent.Annihilator.SimpleSingular
+import CombUnipotent.Annihilator.SimpleRootLimit
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar

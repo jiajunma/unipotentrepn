@@ -1016,6 +1016,34 @@
   follows by multiplying the positive real part by $m+1$.
 \end{proof}
 
+\begin{lemma}[Termination of strings at simple roots]
+  \label{lem:av_simple_limit}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.lower_power_weight, BMSZ.Counting.Continuation.AV.Flag.Roots.lower_power_singular}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.simple_limit, BMSZ.Counting.Continuation.AV.Flag.Roots.integrable_pair}
+  \leanok
+  \uses{lem:av_singular_relations,lem:av_string_generators,lem:av_simple_lowering,lem:av_finite_support,lem:av_root_string,lem:av_root_nilpotent}
+  Let $v$ be a highest vector in the simple quotient at
+  $\delta+\rho$. For a simple root $\alpha$ with
+  $\delta(\alpha^\vee)=m\in\mathbb N$, one has $F_\alpha^{m+1}v=0$.
+  When $\delta$ is integral dominant, both operators in every
+  normalized simple root pair act locally nilpotently.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The candidate $w=F_\alpha^{m+1}v$ has weight
+  $\mu=\delta-(m+1)\alpha$. The primitive string calculation kills
+  $w$ under $E_\alpha$ and hence under the whole positive root line.
+  Every other positive root line kills $w$ by simple lowering.
+  If $w$ were nonzero, simplicity would make it cyclic, and its
+  Verma relations would present the same simple module as a
+  quotient at $\mu+\rho$. On a strictly positive Cartan direction
+  the weight bound of this quotient excludes $\delta$, a contradiction.
+  For integral dominant $\delta$ each simple coroot has a natural
+  value, and both root operators kill $v$ after taking suitable
+  powers. Local nilpotence extends from $v$ to the module by the
+  root commutator argument.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
