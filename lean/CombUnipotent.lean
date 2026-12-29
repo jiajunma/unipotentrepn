@@ -3130,6 +3130,9 @@ import CombUnipotent.Annihilator.SimpleSupport
 import CombUnipotent.Annihilator.ReflectedWeight
 import CombUnipotent.Annihilator.FiniteDominant
 import CombUnipotent.Annihilator.DominantFlag
+import CombUnipotent.Annihilator.OrbitCharacters
+import CombUnipotent.Annihilator.OrbitAlgebra
+import CombUnipotent.Annihilator.VirtualAction
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar
@@ -3207,6 +3210,7 @@ import CombUnipotent.Annihilator.HighestLength
 import CombUnipotent.Annihilator.TensorExistence
 import CombUnipotent.Annihilator.SimpleSigns
 import CombUnipotent.Annihilator.CharacterPolynomial
+import CombUnipotent.Annihilator.CharacterInvariant
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5595,6 +5599,7 @@ import CombUnipotent.Theory.ClassicalBridgePrimitive
 import CombUnipotent.Theory.GoodIntegralOscillatorCWHeckeCriterion
 import CombUnipotent.Theory.MixedBoundOrbitStage
 import CombUnipotent.BVDual
+import CombUnipotent.LeviExtension
 import CombUnipotent.Theory.TypeAPaperRank
 import CombUnipotent.Theory.WavefrontBoundaryStrict
 import CombUnipotent.Theory.WavefrontExponentialCommon
@@ -6156,6 +6161,10 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.SheetDensity
+import CombUnipotent.Howe.SheetSubspaces
+import CombUnipotent.Howe.CompactTests
+import CombUnipotent.Howe.SheetTests
 import CombUnipotent.Howe.GoodAscending
 import CombUnipotent.Howe.FullAscending
 import CombUnipotent.Howe.VacuumContraction

@@ -1103,6 +1103,32 @@
   system, where there are no nonempty lowering words.
 \end{proof}
 
+\begin{theorem}[Distinct orbit sums and virtual shifts]
+  \label{thm:av_orbit_characters}
+  \lean{BMSZ.Counting.Continuation.AV.Tensors.orbit_characters, BMSZ.Counting.Continuation.AV.Tensors.orbit_in_algebra, BMSZ.Counting.Continuation.AV.Tensors.virtual_action}
+  \leanok
+  \uses{thm:av_dominant_modules,thm:av_root_geometry,lem:av_orbit_dominant,def:av_character_inputs}
+  For any allowed lattice $Q$ and exhaustive tensor system, the
+  sum over the distinct weights in the Weyl orbit of any $\delta$
+  in $Q$ is a finite complex linear combination of tensor
+  characters. The sum lies in the character subalgebra of
+  $\mathbb C[Q]$. The same combination gives a virtual shift on
+  every coefficient module with an invariant action system.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the triangular orbit reduction to the proved root
+  geometry and the finite dominant modules. This gives one
+  coefficient for each of finitely many genuine tensors and an
+  identity in the vector space with basis indexed by the lattice.
+  Extending $\beta\mapsto e^\beta$ linearly sends a weight
+  multiset to its tensor character, which belongs to the
+  character algebra by construction. Instead extending a test
+  function on $Q$ with values in the coefficient module gives
+  the defining equality of the virtual shift. The orbit is a
+  finite set, so stabilizers introduce no extra multiplicity.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
@@ -4412,4 +4438,45 @@
   the fixed unshifted basis obtained at $\rho$. Each term is
   zero if the negative part is nonempty. Otherwise it is a
   product of affine linear functions of the parameter.
+\end{proof}
+
+\begin{theorem}[The singular vector at integral pairing]
+  \label{thm:av_singular_vector}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.power_ne_zero, BMSZ.Counting.Continuation.AV.Flag.Roots.reflected_relations, BMSZ.Counting.Continuation.AV.Flag.Roots.singular_vector, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_reflection}
+  \leanok
+  \uses{lem:av_simple_rho,lem:av_simple_limit,lem:av_singular_relations,thm:av_verma_pbw,lem:av_central_action}
+  Suppose $\nu(H_\alpha)=m$ is a positive integer for a
+  simple root. For any highest vector $v$ of parameter $\nu$,
+  the vector $f_\alpha^m v$ satisfies the highest relations
+  of parameter $s_\alpha\nu$. In a Verma realization it is
+  nonzero. Thus $\chi_\nu=\chi_{s_\alpha\nu}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The other positive roots kill the whole lowering string.
+  The rank one commutator formula gives zero at step $m$
+  for the remaining positive root, since the original weight
+  there is $m-1$. The Cartan weight follows by subtraction.
+  These tests suffice by decomposing the Borel into generalized
+  weight spaces, whose nonzero parts are root lines.
+  Apply monomial independence and compare the two actions
+  of a central element on the new vector.
+\end{proof}\begin{theorem}[Weyl invariance on the full Cartan dual]
+  \label{thm:av_character_invariant}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.reflection_line, BMSZ.Counting.Continuation.AV.Flag.Roots.character_reflect, BMSZ.Counting.Continuation.AV.Flag.Roots.character_invariant, BMSZ.Counting.Continuation.AV.Flag.Roots.centre_of_separation}
+  \leanok
+  \uses{lem:av_highest_coefficient,thm:av_singular_vector,thm:av_root_geometry,lem:av_string_generators}
+  For all complex parameters and all $w\in W$ we have
+  $\chi_\nu=\chi_{w\nu}$. The only remaining assertion in
+  \#29 is separation of distinct orbits for the canonical
+  central characters.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pass through the parameter along a line in the direction
+  $\alpha/2$, with origin of coroot value $1$. For any
+  central element the two polynomials given by the line and
+  its reflected line agree at every nonnegative integer,
+  hence everywhere. Use generation by simple reflections and
+  uniqueness of the central character at each point.
 \end{proof}
