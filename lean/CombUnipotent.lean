@@ -5274,3 +5274,8 @@ import CombUnipotent.Orbit.ParabolicChangeSection
 import CombUnipotent.Orbit.ParabolicCentralizerLift
 import CombUnipotent.Orbit.ParabolicCentralizerDescent
 import CombUnipotent.Orbit.ParabolicResidualOrbits
+import CombUnipotent.Orbit.ParabolicRegularPlanes
+import CombUnipotent.Orbit.ParabolicPlaneLift
+import CombUnipotent.Orbit.ParabolicLeadingPlanes
+import CombUnipotent.Orbit.ParabolicPrescribedPlane
+import CombUnipotent.Orbit.ParabolicLeadingQuotient
