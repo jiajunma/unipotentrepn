@@ -418,6 +418,10 @@ kind, statement specification, projection owner, type hash and axioms.
 | AV35 | 0d600e1fbf | 5 | 21 | Positive direction and height bound at the original named statements. The dimension inequality is unconditional for the stated flag and generator. Slice dimension gives equality on an orbit closure. The leading-term application also needs the graded input. Fresh job 4887097, request 6802240adbbd4a7a8b8e9398343076c6. Field checks 4887268. Record 4887286. |
 | RIM1 | 0ba2a5310b | 82 | 546 | Proved the Weyl action on all adjoint roots without inputs. Removed the RootImages class. Rechecked 543 prior declarations after the dependency change through Verma triangularity, including 71 changed types. Applications retain separate geometry, centre and twisting inputs. |
 | RIM2 | 8ea4d9aeaa | 5 | 25 | Rechecked all 25 previously recorded declarations in five concurrent downstream modules from AV31 and AV33 after removing the RootImages assumption. No new registered input. Other registered inputs remain separate. |
+| RLI1 | 411f628be4 | 6 | 6 | All positive roots on the full reductive Cartan have an inner Lie lift. Enveloping automorphisms and simple root denominators are proved. Localization remains in #69. |
+| RG2 | 997e5f6783 | 5 | 11 | Proved finiteness on the full Cartan dual using the coroot transport and finite tuples of signed roots. RootGeometry still requires regularity, a dominant shift, freeness and integral stabilizers. |
+| RG3 | 78f3d1853f | 4 | 9 | Proved regularity of the sum of positive roots and regular dominant root-lattice shifts for arbitrary complex weights. Freeness and integral stabilizers remain in RootGeometry. |
+| RG4 | a5b59c9203 | 3 | 6 | Proved reducedness and separation of positive root directions by Cartan products. Freeness and the integral stabilizer in RootGeometry still need the wall action. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.

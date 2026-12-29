@@ -1451,6 +1451,134 @@
   a subgroup fixing it whenever those reflections individually fix it.
 \end{proof}
 
+\begin{lemma}[Inner lifts of the coroot reflections]
+  \label{lem:av_inner_reflection}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.enveloping_equiv, BMSZ.Counting.Continuation.AV.LieData.exponential_lie, BMSZ.Counting.Continuation.AV.LieData.exponential_quadratic}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.ad_nilpotent, BMSZ.Counting.Continuation.AV.Flag.Roots.inner_reflection, BMSZ.Counting.Continuation.AV.Flag.Roots.rootLift_nonempty}
+  \leanok
+  \uses{def:av_highest,lem:neutral_nilpotent,def:av_twist}
+  For every positive root $\alpha$, the reflection on the full Cartan
+  $H\mapsto H-\alpha(H)\check\alpha$ is induced by an inner Lie
+  automorphism. It extends to an automorphism of the enveloping
+  algebra. For each ambient simple root this gives all the data of a
+  root lift, including a negative root vector with nilpotent adjoint.
+  Localization and the composition series remain in issue \#69.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose opposite vectors $e,f$ with bracket $\check\alpha$.
+  Their adjoint operators have nonzero weight under
+  $\operatorname{ad}\check\alpha$, so the commutator criterion
+  gives nilpotence. The finite exponentials of these derivations
+  are Lie automorphisms. Evaluate
+  $\exp(\operatorname{ad}e)\exp(\operatorname{ad}(-f))
+    \exp(\operatorname{ad}e)$
+  on $H$. With $a=\alpha(H)$ the first two steps give $H-ae$ and
+  $H-ae-a\check\alpha$. The last gives $H-a\check\alpha$.
+  All three series on the intermediate vectors terminate after
+  degree two. Extend the Lie automorphism and its inverse by the
+  universal property and check both composites on the generators.
+\end{proof}
+
+\begin{lemma}[Finiteness on the full dual Cartan]
+  \label{lem:av_finite_weyl}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.rootTuples, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_rootTuples, BMSZ.Counting.Continuation.AV.Flag.Roots.tuple_reflection}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.weyl_difference, BMSZ.Counting.Continuation.AV.Flag.Roots.fixed_of_zero_pairing, BMSZ.Counting.Continuation.AV.Flag.Roots.root_span_fixed, BMSZ.Counting.Continuation.AV.Flag.Roots.coroot_action_injective}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.dual_coroot_of_lift, BMSZ.Counting.Continuation.AV.Flag.Roots.dual_coroot, BMSZ.Counting.Continuation.AV.Flag.Roots.weyl_coroot, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_weyl}
+  \leanok
+  \uses{lem:av_root_line,lem:av_root_images,lem:av_inner_reflection}
+  For the given flag and positive roots the generated Weyl group
+  acting on the full complex dual of the Cartan is finite.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The tuples of positive root images form a finite nonempty set
+  by Lemma~\ref{lem:av_root_images}. Choose a representative for
+  each tuple and sum the corresponding operators. On any root
+  the sum vanishes, since right composition with the corresponding
+  reflection permutes the tuples and negates that entry. On fixed
+  weights the sum multiplies by the number of tuples. Hence the
+  root span contains no nonzero fixed weight.
+
+  Transporting a normalized bracket by an inner lift shows that
+  the dual reflection sends a coroot to a signed coroot. Here the
+  uniqueness in Lemma~\ref{lem:av_root_line} compares the full
+  Cartan elements. This gives finitely many possible actions on
+  coroot evaluations. Equal actions give, on any weight, a
+  difference annihilating all coroots and hence fixed by every
+  reflection. This difference lies in the root span by the
+  reflection formula, so it is zero.
+\end{proof}
+
+\begin{lemma}[Strict positivity of the sum of positive roots]
+  \label{lem:av_regular_shift}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.root_vector_mem, BMSZ.Counting.Continuation.AV.Flag.Roots.neg_not_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_add}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.positive_sum_ne_zero, BMSZ.Counting.Continuation.AV.Flag.Roots.reflection_sum}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.positive_sum_mem, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_sum_pair, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_sum_regular, BMSZ.Counting.Continuation.AV.Flag.Roots.regular_dominant_shift}
+  \leanok
+  \uses{lem:av_root_integer,lem:av_root_line,lem:av_root_images}
+  The sum $\sigma$ of all positive roots is in the root lattice
+  and takes a positive integral value on every positive coroot.
+  It is regular. Every complex weight has a regular dominant
+  translate by a nonnegative integer multiple of $\sigma$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every vector of a positive root lies in the Borel, by the root
+  line assertion. Opposite positive roots would place their
+  coroot in the kernel of the Borel projection. If
+  $\beta(\check\alpha)$ has negative real part, a vector of
+  weight $\beta$ cannot be primitive for the $\alpha$ triple.
+  Its bracket with the raising vector gives a positive root
+  $\alpha+\beta$.
+
+  If a nonempty list of positive roots has sum zero, pair it
+  with the coroot of its first term. That term contributes two,
+  so one other term has negative real pairing. Replace the pair
+  by its sum to obtain a shorter counterexample. For the
+  reflection $s_\alpha$, let $J$ be the positive roots sent
+  negative. The map $-s_\alpha$ permutes $J$ and $s_\alpha$
+  permutes the complement. Therefore
+  \[
+    \sigma(\check\alpha)\alpha
+      =\sigma-s_\alpha\sigma=2\sum_{\beta\in J}\beta.
+  \]
+  Here $\alpha\in J$. A nonpositive integral coefficient would
+  give a vanishing nonempty list. Finally choose a uniform
+  integer large enough to make the real part of every translated
+  coroot pairing positive. The empty system needs no shift.
+\end{proof}
+
+\begin{lemma}[The Cartan product separates positive roots]
+  \label{lem:av_distinct}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.no_triple, BMSZ.Counting.Continuation.AV.Flag.Roots.no_double}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.fixed_displacement, BMSZ.Counting.Continuation.AV.Flag.Roots.product_four}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.proportional_pos, BMSZ.Counting.Continuation.AV.Flag.Roots.product_ne_of_ne}
+  \leanok
+  \uses{lem:av_root_integer,lem:av_root_line,lem:av_finite_weyl,lem:av_regular_shift}
+  For distinct positive roots $\alpha,\beta$, the product
+  $\alpha(\check\beta)\beta(\check\alpha)$ cannot equal four.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $3\alpha$ were a positive root, integrality would give
+  $3\alpha((3\alpha)^\vee)=2$ with $\alpha((3\alpha)^\vee)$
+  integral. Thus a vector of weight $2\alpha$ in the Borel
+  would be killed by the raising operator. Lowering it gives
+  zero or a multiple of the raising vector. The bracket of the
+  two operators would kill the original vector, contradicting
+  its eigenvalue four.
+
+  Put $m=\alpha(\check\beta)$ and $n=\beta(\check\alpha)$.
+  For $mn=4$, the product $s_\alpha s_\beta$ adds
+  $z=2\alpha-m\beta$ to $\alpha$ and fixes $z$. Finite order
+  forces $z=0$. The same argument with the roots exchanged
+  gives $2\beta=n\alpha$. Both integers are positive since a
+  nonempty sum of positive roots cannot vanish. Either integer
+  equal to one would give a double root. Thus $m=n=2$, which
+  forces $\alpha=\beta$.
+\end{proof}
+
 \begin{lemma}[Generation by ambient simple reflections]
   \label{lem:av_generated}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_add, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_neg_left, BMSZ.Counting.Continuation.AV.Flag.Roots.extend_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.fixes_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.generated}

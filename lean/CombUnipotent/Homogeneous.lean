@@ -225,3 +225,8 @@ import CombUnipotent.Homogeneous.PaintLift
 import CombUnipotent.Homogeneous.RecursiveCycle
 import CombUnipotent.Homogeneous.GeometricCycle
 import CombUnipotent.Homogeneous.Corollary824
+import CombUnipotent.Homogeneous.FixedPoints
+import CombUnipotent.Homogeneous.FixedBase
+import CombUnipotent.Homogeneous.Proposition410
+import CombUnipotent.Homogeneous.GeometricReading
+import CombUnipotent.Homogeneous.GeometricWeak
