@@ -423,6 +423,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RG4 | a5b59c9203 | 3 | 6 | Proved reducedness and separation of positive root directions by Cartan products. Freeness and the integral stabilizer in RootGeometry still need the wall action. |
 | WST2 | 9043e5308a | 3 | 9 | Proved the stabilizer and regular freeness in the original group of permutations, using word deletion and finite descent. The comparison with affine reflections on the full weight space is in #28. |
 | DB22 | 12fb8a6e | 17 | 57 | Prove a Haar projection bound, polynomial type dimension, rapid decay from compact frequencies and smooth synthesis by absolute convergence in every derivative. Strictness of 7.9(d) now reduces to realizing these frequencies. Fresh 4887324 / `f932d0ac4c0143469e15f59d771feda9` on `ac2800766a31`, no build or replay hit. All 45 theorem probes on 4887003 had empty paths. |
+| CC4 | b9fad15163 | 7 | 30 | Proved the parity-frame comparison, volume identity for the ordered frame, and existence of a second triple of the same very even rows with distinct half-neutral class. The choice of block frames for arbitrary given data is treated separately. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
