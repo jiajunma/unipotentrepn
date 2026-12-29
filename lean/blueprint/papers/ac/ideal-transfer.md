@@ -38,6 +38,8 @@ $$
 $$
 Indeed move the leftmost Lie letter first and continue with the remaining word. Hence a product $\mu'(S j)w$ annihilates every such tensor class after its action on the representative, for $j\in J$, since the moved word is $j$. The element $w$ need not descend to coinvariants. The operators from $U$ do descend and therefore $I_J$ kills the Lie coinvariants and every further $U$-quotient.
 
+**Lean proof for arbitrary Lie algebras.** The [word identity](../../../CombUnipotent/AC/TransferDiagonal.lean) uses a bilinear map with the diagonal relation. The [incoming ideal](../../../CombUnipotent/AC/TransferIdeals.lean) is a submodule over the opposite algebra. [Equivariance](../../../CombUnipotent/AC/TransferStability.lean) is proved even for endomorphisms preserving the Lie letters and carrying one ideal into another. [Annihilation](../../../CombUnipotent/AC/TransferRelations.lean) requires only that the bilinear values span the target module and give the indicated action. In particular no Weyl action on the quotient occurs among the hypotheses.
+
 One can implement the same calculation with a tensor algebra as in [SR1](single-reduction.md#sr1-the-step-and-its-classical-equations). Put $B'=U'/J$, $A=\mathcal W\otimes B'$ and $j(Z)=\mu'(Z)\otimes1+1\otimes[Z]$. There are inverse filtered right $\mathcal W$-module maps
 $$
  \begin{aligned}
