@@ -94,6 +94,19 @@ and the extra strict inequality for [Proposition 7.4](https://jiajunma.github.io
 The [quaternionic example](https://jiajunma.github.io/unipotentrepn/reader.html#thm:quaternion_exception)
 and the [boundary calculation before (10.4)](https://jiajunma.github.io/unipotentrepn/reader.html#thm:wall_sharp)
 explain why the stronger assertions require correction.
+
+The [first lift](lean/CombUnipotent/Analysis/NativeFirstLift.lean)
+uses the two radical quotients of the same integral. For a unitarizable
+source satisfying Definition 6.14 and $N\geq\nu_{s'}^+$,
+[Theorem 6.15](lean/CombUnipotent/Analysis/NativePrescribedDual.lean)
+gives a unitary form on the quotient for the prescribed smooth dual
+and any Haar normalization.
+The [two maps in (7.7)](lean/CombUnipotent/Analysis/NativePairedStar.lean)
+preserve the reduced pairing. The [smooth comparison](lean/CombUnipotent/Analysis/NativeSmoothDouble.lean)
+covers the ordinary and overconvergent ranges of Lemma 7.11, including
+the smaller quaternionic summand. The [Lean tests](lean/test.lean) check
+both strict endpoints and the two summands at $k=2$.
+
 The [last use of the estimate in Theorem 10.9](https://jiajunma.github.io/unipotentrepn/reader.html#thm:induction_margin)
 has zero loss. The [comparison of lifts](https://jiajunma.github.io/unipotentrepn/reader.html#thm:ten_10_9)
 retains explicit representation-theoretic hypotheses.
