@@ -640,6 +640,13 @@ import CombUnipotent.CountingProof.CartanConjugacy
 import CombUnipotent.CountingProof.CartanVeryEven
 import CombUnipotent.CountingProof.BlockShuffle
 import CombUnipotent.CountingProof.BlockVolume
+import CombUnipotent.CountingProof.CartanJoin
+import CombUnipotent.CountingProof.BlockFrame
+import CombUnipotent.CountingProof.BlockOrder
+import CombUnipotent.CountingProof.TripleChange
+import CombUnipotent.CountingProof.BlockWedge
+import CombUnipotent.CountingProof.BlockOrientation
+import CombUnipotent.CountingProof.VeryEvenPartner
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
