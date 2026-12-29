@@ -19,4 +19,40 @@ theorem path_operator_conjugate {G : Type} [Group G] {X : Action G} {c : ℝ →
   simp only [map_mul]
   exact hD (operators X g⁻¹ v) (L.comp (operators X g))
 
+theorem path_operator_translate {G : Type} [Group G] {X : Action G} [TopologicalSpace G] {c : ℝ →
+    G} (hc : OpenCell.Compact.Direction c) {D : X.V →L[ℂ] X.V} (hD : PathOperator X c D) (u : ℝ) (v
+    : X.V) (L : X.V →L[ℂ] ℂ) :
+    HasDerivAt (fun t ↦ L (X.act (c t) v)) (L (X.act (c u) (D v))) u := by
+  have h : HasDerivAt (fun t ↦ L (X.act (c u) (X.act (c t) v)))
+      (L (X.act (c u) (D v))) 0 :=
+    hD v (L.comp (operators X (c u)))
+  have h' : HasDerivAt (fun t ↦ L (X.act (c u) (X.act (c t) v)))
+      (L (X.act (c u) (D v))) (u - u) := by
+    rw [sub_self]
+    exact h
+  have h'' := h'.comp_sub_const u u
+  have heq : (fun t ↦ L (X.act (c u) (X.act (c (t - u)) v))) =
+      (fun t ↦ L (X.act (c t) v)) := by
+    funext t
+    have ht : c u * c (t - u) = c t := by
+      rw [← hc.add, add_comm, sub_add_cancel]
+    calc
+      L (X.act (c u) (X.act (c (t - u)) v)) =
+          L (X.act (c u * c (t - u)) v) := by
+            rw [map_mul] <;> rfl
+      _ = L (X.act (c t) v) := by rw [ht]
+  rw [← heq]
+  exact h''
+
+theorem generator_path_operator {G : Type} [Group G] {X : Action G} [TopologicalSpace G]
+    [PolynormableSpace ℂ X.V] {c : ℝ → G} (hc : OpenCell.Compact.Direction c) {D : X.V →L[ℂ] X.V}
+    (hD : PathOperator X c D) {n : ℕ} {f : Family} {m : G → Mat n} {d : f.U n →ₐ[ℂ] Module.End ℂ
+    X.V} (hd : Differentiates m X d) (x : f.Lie n) (hx : ∀ i j, HasDerivAt (fun t ↦ m (c t) i j)
+    (x.val i j) 0) :
+    linearGenerator X d x = D.toLinearMap := by
+  apply LinearMap.ext
+  intro v
+  exact weak_derivative_unique (n := n) X (fun t ↦ X.act (c t) v)
+    (path_derivative hd c hc x hx v) (hD v)
+
 end BMSZ.Theory.Paper.JAMS.Family
