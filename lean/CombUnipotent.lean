@@ -2436,6 +2436,9 @@ import CombUnipotent.Theory.JAMSNativeLength
 import CombUnipotent.Theory.JAMSNativeCompactImage
 import CombUnipotent.Theory.JAMSNativePolarPath
 import CombUnipotent.Theory.JAMSNativeZeroUnitary
+import CombUnipotent.Theory.JAMSNativeScalar
+import CombUnipotent.Theory.JAMSTrivialDerived
+import CombUnipotent.Theory.JAMSTrivialPaths
 import CombUnipotent.Theory.JAMSNativeUnique
 import CombUnipotent.Theory.JAMSNativeVelocities
 import CombUnipotent.Theory.JAMSNativeOperator
