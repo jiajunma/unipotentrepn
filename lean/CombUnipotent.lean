@@ -2830,6 +2830,9 @@ import CombUnipotent.Annihilator.BorelTrace
 import CombUnipotent.Annihilator.BorelSign
 import CombUnipotent.Annihilator.Characters
 import CombUnipotent.Annihilator.OrbitPartition
+import CombUnipotent.Annihilator.OrbitElimination
+import CombUnipotent.Annihilator.OrbitExtremal
+import CombUnipotent.Annihilator.OrbitAverage
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar

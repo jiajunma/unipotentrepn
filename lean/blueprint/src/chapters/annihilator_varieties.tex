@@ -694,6 +694,46 @@
   would strictly increase it after reflection.
 \end{proof}
 
+\begin{lemma}[Elimination of lower orbits]
+  \label{lem:av_orbit_extremal}
+  \lean{BMSZ.Counting.Continuation.AV.Tensors.orbitCharacters_of_triangular, BMSZ.Counting.Continuation.AV.Tensors.orbitCharacters_of_extremal}
+  \leanok
+  \uses{thm:av_invariant,lem:av_orbit_partition}
+  Let $Q$ be any admissible lattice and fix a function $h:Q\to\mathbb N$.
+  Suppose that for each $\delta\in Q$ there is a tensor character with
+  multiplicity one at $\delta$, and that each weight $\beta$ of this
+  character outside $W\delta$ satisfies $h(\beta)<h(\delta)$.
+  Then the sum of the distinct weights of $W\delta$ in the group
+  algebra is a finite complex linear combination of tensor characters.
+  This reduces \#31 to finding suitable characters and a decreasing rank.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By Weyl invariance the leading orbit lies in the finite support with
+  multiplicity one. Split off that orbit and group the remaining terms
+  by their orbits. Use strong induction on $h(\delta)$ to subtract their
+  sums in the span of the characters. A second induction on membership
+  in the span gives a finite list of coefficients and tensor indices.
+\end{proof}
+
+\begin{lemma}[A lower bound for the orbit maximum]
+  \label{lem:av_orbit_average}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.sum_coroot_orbit, BMSZ.Counting.Continuation.AV.Flag.Roots.sum_pairing_orbit, BMSZ.Counting.Continuation.AV.Flag.Roots.exists_nonneg_pairing}
+  \leanok
+  \uses{lem:av_dominance}
+  Assume $W$ finite. For the averaged pairing above and arbitrary
+  weights $x,q$, the sum of $(wx,q)$ over $w\in W$ vanishes.
+  In particular at least one such pairing is nonnegative.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a positive root $\alpha$, left multiplication by its reflection
+  negates the evaluation of $wx$ at $\check\alpha$. Thus these real
+  parts sum to zero. Exchange the finite sums in the pairing and
+  translate the inner sum by the averaging element. Strict negativity
+  of every term would contradict vanishing of the sum.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
