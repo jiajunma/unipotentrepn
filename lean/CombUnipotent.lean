@@ -3264,6 +3264,9 @@ import CombUnipotent.Annihilator.CentreReduction
 import CombUnipotent.Annihilator.NestedProof
 import CombUnipotent.Annihilator.IsolatedProjection
 import CombUnipotent.Annihilator.TranslationReduction
+import CombUnipotent.Annihilator.SingleDifference
+import CombUnipotent.Annihilator.ReflectedPartitions
+import CombUnipotent.Annihilator.WeightMultiplicity
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
