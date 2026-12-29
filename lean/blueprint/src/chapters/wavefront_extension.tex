@@ -1517,3 +1517,229 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   $\kappa+1,\kappa-1$, with $j=0,1$ respectively.
   The sign follows in each case.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_level_form}
+  \lean{BMSZ.Orbit.Eigenflag.gap_form, BMSZ.Orbit.Eigenflag.gap_symm, BMSZ.Orbit.Eigenflag.gap_iso, BMSZ.Orbit.Eigenflag.gap_radical}
+  \lean{BMSZ.Orbit.Eigenflag.gap_generator, BMSZ.Orbit.Eigenflag.null_partner, BMSZ.Orbit.Eigenflag.plane_of_null}
+  \leanok
+  \uses{cor:eigenflag_gap,lem:cm_remove}
+  In either exceptional case
+  $\beta(u,v)=B(x^j u,v)$ on $\ker x^{j+1}$
+  induces a nondegenerate symmetric form on the plane
+  $D_{j+1}/D_{j+2}$ via $u\mapsto x^j u$.
+  The flags are the inverse images of the isotropic lines
+  of this plane.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The symmetry factor is $\epsilon(-1)^j=1$. The pairing
+  of $x^j u$ with the whole kernel vanishes precisely when
+  $x^j u$ is in $\operatorname{im}x^{j+1}$, by skew adjunction.
+  This identifies the radical.
+  For a flag the lift condition puts a preimage of each of its
+  vectors in $P^\perp$. Changing that preimage by a vector
+  killed by $x^j$ does not alter the pairing. Hence any two
+  lifts pair to zero. A single vector $x^j u$ outside
+  $D_{j+2}$ now generates $P$ over $D_{j+2}$.
+  Conversely a null lift outside the radical gives the plane
+  $D_{j+2}+\mathbf C x^j u$ of the required dimension with
+  the lift condition, by Lemma~\ref{lem:cm_remove}.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_count}
+  \lean{BMSZ.Orbit.Eigenflag.plane_kernel, BMSZ.Orbit.Eigenflag.null_alternatives, BMSZ.Orbit.Eigenflag.plane_eq, BMSZ.Orbit.Eigenflag.gap_planes}
+  \lean{BMSZ.Orbit.Eigenflag.top_flags, BMSZ.Orbit.Eigenflag.top_flag_count, BMSZ.Orbit.Eigenflag.flags_over_induced}
+  \leanok
+  \uses{lem:eigenflag_level_form,cor:eigenflag_gap,cor:cm_933}
+  For the orbit defined by (9.33), under (9.34), the complex
+  fibre over each top matrix has two distinct flags in the
+  two exceptional cases and one elsewhere. The statement
+  uses the full isometry group.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Corollary~\ref{cor:cm_933} gives the corrected columns.
+  Only the two-dimensional gap remains.
+  Choose a nonzero null vector $u$ in the plane and a vector $v$
+  pairing nontrivially with it. Replace $v$ by
+  \[
+    v-\frac{\beta(v,v)}{2\beta(u,v)}u .
+  \]
+  The new $v$ is null and still pairs nontrivially with $u$.
+  Each of their lines is the kernel of pairing with its
+  generator. On their span the null equation is
+  $2\beta(u,v)ab=0$ in coordinates $(a,b)$.
+  Thus every flag generator lies on one of the lines.
+  The dimension and the common lower level then force equality
+  of the planes upstairs. This counts the complex points.
+  Determining the order of the parameter on each branch
+  requires a separate local calculation.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:eigenflag_examples}
+  \lean{BMSZ.Orbit.Eigenflag.realized, BMSZ.Orbit.Eigenflag.zero_middle, BMSZ.Orbit.Eigenflag.two_chains}
+  \leanok
+  \uses{thm:eigenflag_count}
+  With $\kappa=1$ and zero-dimensional middle there are two
+  flags in an orthogonal plane and one in a symplectic plane.
+  In a symplectic four-space with zero action on a middle plane
+  the two chains of length two give two flags.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Realize the induced partition by a skew matrix using its
+  parity and size. For empty source columns the excess is
+  one. For a single source column of height two the deficit
+  is one. Apply Theorem~\ref{thm:eigenflag_count}.
+\end{proof}
+
+\subsection{The normalized grading on the two complex flags}
+\begin{lemma}
+  \label{lem:eigenflag_cartan}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_image, BMSZ.Orbit.Eigenflag.cartan_square, BMSZ.Orbit.Eigenflag.graded_level, BMSZ.Orbit.Eigenflag.gap_multiplier}
+  \lean{BMSZ.Orbit.Eigenflag.graded_orthogonal, BMSZ.Orbit.Eigenflag.cartan_pair, BMSZ.Orbit.Eigenflag.cartan_dim, BMSZ.Orbit.Eigenflag.cartan_flag}
+  \leanok
+  \uses{thm:eigenflag_middle,lem:eigenflag_level_form}
+  Let $x\in\mathfrak p$ have the induced shape.
+  Write $L=\alpha S$ with $\alpha=1$ for $\eta=1$ and
+  $\alpha=i$ for $\eta=-1$. The action of $L$ on admissible
+  planes is an involution. The multiplier of $S$ on the
+  pairing of the exceptional layer is $\eta(-1)^j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The scalar $\alpha$ is nonzero, so $LP=SP$ and
+  $L(LP)=P$. The identity $Sx^j=(-1)^jx^j S$
+  preserves the filtration $D_{j+1}$ and gives the
+  factor $(-1)^j$ in the pairing. The identity
+  $B(Su,Sv)=\eta B(u,v)$ supplies the other factor
+  and carries $P^\perp$ to $(SP)^\perp$. A lift $v$
+  for $u=x^jv$ therefore gives the lift $(-1)^j Sv$ for
+  $Su$. Theorem~\ref{thm:eigenflag_middle} applies.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_grades}
+  \lean{BMSZ.Orbit.Eigenflag.graded_end, BMSZ.Orbit.Eigenflag.end_project, BMSZ.Orbit.Eigenflag.graded_column, BMSZ.Orbit.Eigenflag.gap_grades}
+  \lean{BMSZ.Orbit.Eigenflag.split_sign, BMSZ.Orbit.Eigenflag.grade_absent, BMSZ.Orbit.Eigenflag.cartan_scalar, BMSZ.Orbit.Eigenflag.split_of_moved}
+  \leanok
+  \uses{lem:eigenflag_cartan,cor:eigenflag_gap}
+  If $L$ moves a flag in the exceptional fibre, the two
+  bottom sign dimensions of length $j+1$ are $(1,1)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Split each level by $u\mapsto (u\pm Su)/2$. The dimensions
+  of the two primitive pieces sum to the column difference,
+  which is two. If sign $a$ is absent, $u+aSu$ belongs to
+  $D_{j+2}$ for all $u\in D_{j+1}$. Every intermediate plane
+  is then stable. For a moved flag both dimensions must be
+  positive, which determines them.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_split}
+  \lean{BMSZ.Orbit.Eigenflag.stable_sign, BMSZ.Orbit.Eigenflag.sign_in_plane, BMSZ.Orbit.Eigenflag.sign_not_null, BMSZ.Orbit.Eigenflag.moved_of_split}
+  \leanok
+  \uses{lem:eigenflag_grades,lem:eigenflag_level_form,lem:mark_probe}
+  If the level pairing is symmetric, $S$ has multiplier one
+  and the bottom dimensions are $(1,1)$, then $L$ interchanges
+  the two flags.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Suppose $P$ is stable. Project a generator of $P/D_{j+2}$
+  to its signs. At least one component survives, say of
+  sign $a$. Since its primitive space has dimension one,
+  every bottom vector of that sign lies in $P$ after adding
+  a vector from $D_{j+2}\subseteq P$. The equalities
+  $\epsilon=\eta=(-1)^j$ allow us to apply
+  Lemma~\ref{lem:mark_probe}. It supplies a vector $v$
+  with $x^jv$ of sign $a$ in the level and $B(v,x^jv)\ne0$.
+  This contradicts the null condition on $P$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_cartan}
+  \lean{BMSZ.Orbit.Eigenflag.quaternionic_ordinary, BMSZ.Orbit.Eigenflag.permitted_second}
+  \lean{BMSZ.Orbit.Eigenflag.exceptional_multipliers, BMSZ.Orbit.Eigenflag.cartan_exchange_iff}
+  \leanok
+  \uses{lem:eigenflag_split,thm:signed_induction}
+  For a permitted source in any of the six rows, $L$
+  interchanges the flags in an exceptional fibre exactly
+  when the bottom pair at length $j+1$ is $(1,1)$.
+  Neither quaternionic row has an exceptional fibre.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In either quaternionic row $\kappa$ and the number of
+  source rows are even. In the other rows $\epsilon\eta=1$.
+  In an exceptional case $\epsilon(-1)^j=1$ by
+  Corollary~\ref{cor:eigenflag_gap}, hence $\eta(-1)^j=1$
+  as well. Apply Lemmas~\ref{lem:eigenflag_grades}
+  and~\ref{lem:eigenflag_split}.
+\end{proof}
+
+\begin{definition}
+  \label{def:eigenflag_opposite}
+  \lean{BMSZ.Orbit.Eigenflag.opposite, BMSZ.Orbit.Eigenflag.fixed_choice}
+  \leanok
+  \uses{thm:eigenflag_count}
+  Say $Q$ is the opposite choice to $P$ if both are flags
+  over the same matrix and they exhaust its fibre.
+  Write $F_L(x)$ for the set of flags $P$ such that
+  $LQ=P$ for an opposite choice $Q$.
+\end{definition}
+
+\begin{theorem}
+  \label{thm:eigenflag_fixed}
+  \lean{BMSZ.Orbit.Eigenflag.opposite_iff, BMSZ.Orbit.Eigenflag.fixed_choice_iff}
+  \lean{BMSZ.Orbit.Eigenflag.fixed_count, BMSZ.Orbit.Eigenflag.split_sign_iff, BMSZ.Orbit.Eigenflag.marked_count}
+  \leanok
+  \uses{def:eigenflag_opposite,thm:eigenflag_cartan}
+  On an ordinary fibre $|F_L(x)|=1$. On an exceptional
+  fibre it equals two for the pair $(1,1)$ and zero for
+  either of the other pairs. These are the unmarked
+  bottom signs of (9.8).
+\end{theorem}
+\begin{proof}
+  \leanok
+  The opposite choice is the same flag on a singleton and
+  the other flag on a pair. Since $L^2$ acts trivially on
+  planes, $LQ=P$ is equivalent to $Q=LP$. In the second
+  case we therefore need $LP\ne P$. Theorem~\ref{thm:eigenflag_cartan}
+  gives the test independently of $P$. The two dimensions
+  are read from the marked diagram by forgetting its markings.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:eigenflag_term}
+  \lean{BMSZ.Orbit.Eigenflag.multiplicity_eq, BMSZ.Orbit.Eigenflag.exceptional_term, BMSZ.Orbit.Eigenflag.term_count}
+  \lean{BMSZ.Orbit.Eigenflag.signed_term_count, BMSZ.Orbit.Eigenflag.signed_cycle_count}
+  \leanok
+  \uses{thm:eigenflag_fixed,thm:signed_induction,thm:induction_cycle}
+  Suppose $E$ is permitted and $x\in\mathfrak p$ is nilpotent
+  with the signed diagram of an allowed term $D$ of $E$.
+  For every integral cycle $m$ over the source shape with
+  prescribed signature,
+  \[
+      (\operatorname{Ind}_{\kappa}m)(D)=m(E)\,|F_L(x)|
+  \]
+  for the combinatorial induction of (9.36)--(9.38).
+\end{corollary}
+\begin{proof}
+  \leanok
+  The columns read from the primitive pieces coincide with
+  those of the allowed term, even with trailing zero rows.
+  For positive odd excess the length-one pair is $(1,1)$.
+  For negative odd excess the length-two pair is $(1,1)$,
+  independently of the corrected truncation in (9.37).
+  Theorem~\ref{thm:eigenflag_fixed} gives precisely the
+  coefficient of Theorem~\ref{thm:induction_cycle}.
+  This calculation concerns the central flags. It leaves the
+  opposite eigenspace limit and the local length of each
+  surviving branch to be proved in the family.
+\end{proof}

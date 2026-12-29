@@ -43,12 +43,12 @@ variable {T : Tower} (r : Recursion T)
 
 /-- The only inputs about the lift itself are irreducibility, the
 cycle formula and the given factorization through the target packet. -/
-theorem exhaust (ht : T ∈ D.towers) (hc : r.Cycles ac)
+theorem exhaust (hs : T.SourceUnique) (hc : r.Cycles ac)
     (a : Full D U xs s z) (h : OrbitInput xs (root s)) (hr : quaternionic s = false)
     (f : Construction.Labels xs s z → U) (incl : U → T.A)
     (hi : ∀ t, incl (f t) = r.parameter h hr z t) :
     Function.Bijective f ∧ Construction.count? xs s z = some (Nat.card U) :=
-  a.exhaust h (Or.inl ⟨hr,T.A,r.comparison ht hc,incl,hi⟩)
+  a.exhaust h (Or.inl ⟨hr,T.A,r.comparison hs hc,incl,hi⟩)
 
 end Recursion
 

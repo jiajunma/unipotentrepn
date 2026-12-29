@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.TowerFromPairs
 import CombUnipotent.Theory.ScopedRows
 
 /-! # Good-parity packets from the registered analytic and group models -/
@@ -18,7 +19,7 @@ variable {D : LocalData} [LocalAssumptions D] {T : Tower} {C : Charts T}
 
 /-- The actual row construction gives the realization used on the
 good side of the Clifford-theoretic induction diagram. -/
-theorem GoodPacket.realized (g : GoodPacket M C) (ht : T ∈ D.towers)
+theorem GoodPacket.realized (g : GoodPacket M C) (hs : T.SourceUnique)
     (h : OrbitInput xs (root s)) (z : Signs) :
     Realized h z (g.lift h z) := by
   unfold GoodPacket.lift
@@ -27,7 +28,7 @@ theorem GoodPacket.realized (g : GoodPacket M C) (ht : T ∈ D.towers)
     exact Or.inr ⟨hq,StarSeries.weak C,g.star.diagram h hq z⟩
   · rename_i hq
     have hr := Bool.eq_false_iff.mpr hq
-    exact Or.inl ⟨hr,T.A,g.r.comparison ht g.ordinary.cycles,Subtype.val,
+    exact Or.inl ⟨hr,T.A,g.r.comparison hs g.ordinary.cycles,Subtype.val,
       g.ordinary.formula h hr z⟩
 
 /-- Stages, local models of the doubled integrals and the oscillator
@@ -36,7 +37,7 @@ No field prescribes an output class for a nonempty diagram. -/
 structure ConstructionModel (D : LocalData) [LocalAssumptions D] (C : Charts T) where
   stages : Stages
   rows : RegisteredPlan D stages
-  tower : T ∈ D.towers
+  tower : T.FromPairs D
   scope : C.models ⊆ D.cycleStages
   comparison : TowerPlan rows.plan C
 
@@ -44,16 +45,16 @@ namespace ConstructionModel
 variable (g : ConstructionModel D C) (h : OrbitInput xs (root s)) (z : Signs)
 
 def packet : GoodPacket g.rows.plan C :=
-  g.comparison.packet g.tower (fun hu ↦ characterLaw_reset (g.scope hu))
+  g.comparison.packet g.tower.closed (fun hu ↦ characterLaw_reset (g.scope hu))
 
 def lift := g.packet.lift h z
 
 theorem realized : Realized h z (g.lift h z) :=
-  g.packet.realized g.tower h z
+  g.packet.realized (g.tower.source (LocalAssumptions.howeBilinear (D := D))) h z
 
 theorem theorem_3_16 (a : Full D (C.Unip xs s z) xs s z) :
     C.Classification xs s z (g.lift h z) (GoodPacket.prediction h z) :=
-  g.packet.theorem_3_16 h z g.tower a
+  g.packet.theorem_3_16 h z (g.tower.source (LocalAssumptions.howeBilinear (D := D))) a
 
 theorem theorem_2_4 (a : Full D (C.Unip xs s z) xs s z) :
     Function.Bijective (g.lift h z) :=

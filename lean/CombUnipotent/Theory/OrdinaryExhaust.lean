@@ -67,10 +67,10 @@ theorem formula (t : Labels xs s z) : (m.lift h hr z t).val = r.parameter h hr z
 
 variable {D : LocalData} [LocalAssumptions D]
 
-theorem theorem_3_16 (ht : T ∈ D.towers) (a : Full D (C.Unip xs s z) xs s z) :
+theorem theorem_3_16 (hs : T.SourceUnique) (a : Full D (C.Unip xs s z) xs s z) :
     C.Classification xs s z (m.lift h hr z) (prediction h hr z) :=
   Charts.classify
-    (r.exhaust ht m.cycles a h hr (m.lift h hr z) Subtype.val (m.formula h hr z))
+    (r.exhaust hs m.cycles a h hr (m.lift h hr z) Subtype.val (m.formula h hr z))
     (m.entry_at h hr z)
 
 end OrdinarySeries

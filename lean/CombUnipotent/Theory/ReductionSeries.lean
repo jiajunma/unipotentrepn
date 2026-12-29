@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.ActionIdentification
 import CombUnipotent.Theory.ReductionIdentity
 import CombUnipotent.Unitary.Series
 
@@ -16,18 +17,6 @@ open scoped ComplexConjugate
 
 open PacketWeight
 open Topology
-
-namespace Action
-variable {G : Type} [Group G] {X Y Z : Action G}
-
-/-- A topological, equivariant identification. -/
-structure Match (Y X : Action G) where
-  f : Y.V →L[ℂ] X.V
-  intertwines : Y.Intertwines X f
-  top : IsEmbedding f
-  onto : Function.Surjective f
-
-end Action
 
 /-- Invert the projection in the short exact sequence when the
 previous term is zero. Openness gives continuity of the inverse. -/

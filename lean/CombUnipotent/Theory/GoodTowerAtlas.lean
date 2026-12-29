@@ -1,4 +1,5 @@
-import CombUnipotent.Theory.TypeAPacketMatch
+import CombUnipotent.Theory.Howe
+import CombUnipotent.Theory.ActionIdentification
 
 /-! # Representatives of the smooth category in a Howe tower -/
 
@@ -6,10 +7,8 @@ noncomputable section
 
 namespace BMSZ.Theory.GoodTower
 open Analysis (Kind)
-open DualPart Orbit Counting Counting.BlockSigns
-open Construction
-open Analysis.SectionTen.InductionStep Analysis.Positive Analysis.Symplectic
-open scoped Classical ComplexConjugate
+open Orbit
+open scoped Classical
 
 variable {G α : Type} [Group G] {X Y : Action G}
 

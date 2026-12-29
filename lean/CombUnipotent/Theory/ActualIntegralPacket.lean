@@ -52,7 +52,7 @@ very source used to compute the packet. -/
 theorem all_charts (q : m.DoubledChart p hd) :
     q.OnPlan
       (c := (Catalog.category r m.groups.smooth).continuous_neg (Catalog.components r m.groups.smooth))
-      (D₀ := verified (GoodCharacter.expanded (GoodPrimitive.expanded D))) m.registered :=
+      (D₀ := GoodCharacter.expanded (GoodPrimitive.expanded D)) m.registered :=
   q.on_plan
     (c := (Catalog.category r m.groups.smooth).continuous_neg (Catalog.components r m.groups.smooth))
     (b.covers p.tail) (b.cycles p.tail)
@@ -63,7 +63,7 @@ theorem chart_exists :
     ∃ q : m.DoubledChart p hd,
       q.OnPlan
         (c := (Catalog.category r m.groups.smooth).continuous_neg (Catalog.components r m.groups.smooth))
-        (D₀ := verified (GoodCharacter.expanded (GoodPrimitive.expanded D))) m.registered := by
+        (D₀ := GoodCharacter.expanded (GoodPrimitive.expanded D)) m.registered := by
   obtain ⟨q⟩ := m.charts p hd
   exact ⟨q,m.all_charts p hd q⟩
 
