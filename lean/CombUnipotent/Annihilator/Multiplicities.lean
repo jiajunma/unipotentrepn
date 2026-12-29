@@ -114,7 +114,4 @@ class VermaNumbers (Z : Standards R Y) : Prop where
   translation : Z.RegularTranslation
   comparison : Z.BlockComparison
 
-class WallNumbers (Z : Standards R Y) (Q : R.Lattice) : Prop where
-  column : Z.WallColumn Q
-
 end BMSZ.LocalAssumptions

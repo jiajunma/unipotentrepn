@@ -1,4 +1,5 @@
 import CombUnipotent.Annihilator.Representative
+import CombUnipotent.Annihilator.SingularEvaluation
 
 /-!
 # The left order at arbitrary dominant parameters
@@ -29,7 +30,6 @@ namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
   [A : BMSZ.LocalAssumptions.RootAndCentre R]
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
-  [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
   [U : BMSZ.LocalAssumptions.Twisting Z]
 
 /-- Counting 3.18 on a representative, using the root test of 3.13. -/
@@ -45,7 +45,7 @@ theorem ideal_ne_top (ν : B.Weight) (u : R.weyl) : Z.ideal ν u ≠ ⊤ := by
   have h1 : (1 : D.U) ∈ M.ann := by change (1 : D.U) ∈ Z.ideal ν u; rw [h]; trivial
   exact hx (by simpa using mem.mp h1 x)
 
-omit A H W U in
+omit A H U in
 theorem wall_live (q : Q.Q) (u : R.weyl) :
     Z.wallIdeal lam q u ≠ ⊤ ↔ Disjoint (R.descents lam u) (Q.wall lam q : Set _) := by
   unfold wallIdeal
@@ -54,7 +54,7 @@ theorem wall_live (q : Q.Q) (u : R.weyl) :
   · next h => exact iff_of_false (not_not.mpr rfl) h
 
 omit U in
-include W H in
+include H in
 theorem wall_test (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u : R.weyl)
     (J : TwoSidedIdeal D.U) :
     J ≤ Z.wallIdeal lam q u ↔
@@ -65,7 +65,7 @@ theorem wall_test (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u : R.weyl)
       (by simp [simple])⟩
   · exact iff_of_true le_top (Submodule.zero_mem _)
 
-include W H U in
+include H U in
 theorem wall_edge (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl)
     (he : edge (V := Coh (P.system c.χ lam))
       (Z.basis P c lam).action (Z.irreducible P c lam) u v) :
@@ -84,7 +84,7 @@ theorem wall_edge (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl)
     exact (in_basal (irrBasis I) _ _).mp hy (Z.label (v.val (lam+q.val))) hc
   · exact le_top
 
-include W H U in
+include H U in
 theorem wall_le (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl)
     (he : reach (V := Coh (P.system c.χ lam))
       (Z.basis P c lam).action (Z.irreducible P c lam) u v) :
@@ -93,7 +93,7 @@ theorem wall_le (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl)
   | refl => exact le_rfl
   | tail _ e h => exact h.trans (Z.wall_edge P c lam q hd _ _ e)
 
-include W H U in
+include H U in
 /-- The implication from spans to ideals in 3.19, including the wall. -/
 theorem span_to_ideal (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl)
     (h : Z.leftSpan P c lam v ≤ Z.leftSpan P c lam u) :
@@ -101,21 +101,21 @@ theorem span_to_ideal (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.wey
   rw [leftSpan,leftSpan,span_reach] at h
   exact Z.wall_le P c lam q hd u v h
 
-include W H U in
+include H U in
 /-- In particular the ideal is independent of the representative in 3.17. -/
 theorem wall_ann (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl)
     (h : v ∈ Z.leftCell P c lam u) :
     Z.wallIdeal lam q u = Z.wallIdeal lam q v :=
   le_antisymm (Z.wall_le P c lam q hd _ _ h.1) (Z.wall_le P c lam q hd _ _ h.2)
 
-include W H U in
+include H U in
 theorem survives_cell (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl)
     (h : v ∈ Z.leftCell P c lam u) :
     Disjoint (R.descents lam u) (Q.wall lam q : Set _) ↔
       Disjoint (R.descents lam v) (Q.wall lam q : Set _) := by
   rw [← Z.wall_live,← Z.wall_live,Z.wall_ann P c lam q hd u v h]
 
-include W H U P in
+include H U P in
 theorem integral_live
     [D₀ : BMSZ.LocalAssumptions.Duflo Z] [N : BMSZ.LocalAssumptions.VermaNumbers Z]
     (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (J : TwoSidedIdeal D.U)

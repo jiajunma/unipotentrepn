@@ -4313,3 +4313,92 @@ providing the individual powers at the prescribed parameter.
   finite family theorem, retaining $A_1/zA_1$ as a separate
   auxiliary module throughout.
 \end{proof}
+
+\subsection{Lifting the single semisimple fibre}
+
+\begin{lemma}[The operator module at the first point]
+  \label{lem:hw_point_module}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.pointRelations, BMSZ.Theory.LeviExtension.CompactLift.mem_point, BMSZ.Theory.LeviExtension.CompactLift.point_stable, BMSZ.Theory.LeviExtension.CompactLift.relations, BMSZ.Theory.LeviExtension.CompactLift.symbolPoint, BMSZ.Theory.LeviExtension.CompactLift.point_eq, BMSZ.Theory.LeviExtension.CompactLift.point_eval, BMSZ.Theory.LeviExtension.CompactLift.polynomial_stable, BMSZ.Theory.LeviExtension.CompactLift.polynomial_image, BMSZ.Theory.LeviExtension.CompactLift.span_onto, BMSZ.Theory.LeviExtension.CompactLift.finite_of_polynomial}
+  \leanok
+  Write $U$ for the operator algebra of
+  Lemma~\ref{lem:hw_scaled_module}. The quotient
+  $Q=Y/(tY+(s-1)Y)$ is a $U$-module. Suppose a surjective
+  complex linear map $\sigma:Y\to N$ has kernel $tY+(s-1)Y$
+  and $N$ is a finite module over a polynomial algebra over
+  $\mathbf C$. If for every variable $x_i$ some $D(z_i)$
+  satisfies $\sigma(D(z_i)y)=x_i\sigma(y)$, then $Q$ is a
+  finite $U$-module.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_scaled_module}
+  \leanok
+  The defining relations are stable because every $D(z)$ is
+  coefficient linear. Lift polynomial generators of $N$ and
+  take their $U$-span. Its image is a complex subspace stable
+  under every $x_i$, hence under all polynomials by induction.
+  It maps onto $N$. The kernel identity now gives generation
+  in the quotient.
+\end{proof}
+
+\begin{lemma}[Lifts independent of the compact block]
+  \label{lem:hw_point_lifts}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.finite_point_lifts, BMSZ.Theory.LeviExtension.CompactLift.point_blocks}
+  \leanok
+  Suppose $Q$ is finite over $U$ and $\Omega$ spans $Y$ over
+  $\mathbf C$. Some finite subset of $\Omega$ generates under
+  $U$ a submodule surjecting onto $Q$. Its image in every
+  surjective coefficient projection to a free block generates
+  that block at $(0,1)$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_point_module}
+  \leanok
+  Lift a finite generating set and take the union of finite
+  subsets of $\Omega$ needed to express those lifts. To hit
+  given coordinates, first lift the constant polynomial vector
+  through the projection. Replace this lift by a representative
+  in the generated submodule. Their difference is zero after
+  evaluation at $(0,1)$.
+\end{proof}
+
+\begin{lemma}[An initial graded compact lattice]
+  \label{lem:hw_point_compact}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.stable_bot, BMSZ.Theory.LeviExtension.CompactLift.graded_bot, BMSZ.Theory.LeviExtension.CompactLift.compact_point_lifts}
+  \leanok
+  If homogeneous vectors span, the two parameters and scaled
+  operators raise the grading and the conditions of
+  Lemma~\ref{lem:hw_scaled_translates} hold, this initial finite
+  set may be taken homogeneous and its enlargement of zero
+  graded and compact stable.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_point_lifts,lem:hw_scaled_translates,lem:hw_enlargement}
+  \leanok
+  Apply the lifting result to the homogeneous vectors, then
+  include finitely many translates spanning each orbit. The
+  original images still generate the quotient. The grade
+  projections and compact action preserve the resulting hull.
+\end{proof}
+
+\begin{theorem}[From one symbol fibre to both punctured maps]
+  \label{thm:hw_symbol_family}
+  \lean{BMSZ.Theory.LeviExtension.LocalEvaluation.ambient, BMSZ.Theory.LeviExtension.LocalEvaluation.constants, BMSZ.Theory.LeviExtension.LocalEvaluation.family_of_symbol}
+  \leanok
+  Retain the local evaluation, compact actions, multiplicities,
+  polynomial grading and split block coordinates of
+  Theorem~\ref{thm:hw_local_family}. In place of an initial
+  lattice and the tests at $(0,1)$ assume finite generation of
+  $Q$ over $U$. The full fibre at the specified inducing
+  parameter has finite length. One graded compact lattice,
+  generated over $U$ by a finite homogeneous set and Noetherian
+  over $U$, gives both punctured bijections for every block.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_point_compact,lem:hw_point_lifts,thm:hw_local_family}
+  \leanok
+  Apply the two preceding lemmas. Each block projection is
+  surjective by its splitting. The constant sections and full
+  quotient depend only on the ambient family, so they apply
+  unchanged to this initial lattice. Use the local line theorem
+  and combine its two finite sets of homogeneous generators.
+\end{proof}

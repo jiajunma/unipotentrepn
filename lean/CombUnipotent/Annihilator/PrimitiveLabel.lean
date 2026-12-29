@@ -33,15 +33,13 @@ variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Wei
 
 open Flag.Roots
 
-variable [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
-
 /-- A test for a primitive label made from an actual annihilator, a
 surviving specialization and a Weyl span. No variety enters the test. -/
 def LabelAt (q : Q.Q) (J : TwoSidedIdeal D.U) (O : D.Orbit) : Prop :=
   ∃ u : R.weyl, Disjoint (R.descents lam u) (Q.wall lam q : Set _) ∧
     Z.ideal (lam+q.val) u = J ∧ Z.Corresponds P c lam u O
 
-include W Tw Sl PB Gr Pr Ht in
+include Tw Sl PB Gr Pr Ht in
 theorem labelled_variety (q : Q.Q) (hd : R.DominantWeight (lam+q.val))
     (J : TwoSidedIdeal D.U) (O : D.Orbit) (h : Z.LabelAt P c lam q J O) :
     D.pbw.variety J = O.variety := by
@@ -49,7 +47,7 @@ theorem labelled_variety (q : Q.Q) (hd : R.DominantWeight (lam+q.val))
   rw [(Z.corresponds_iff P c lam u O).mp he]
   exact Z.singular_support P c lam q hd u hu
 
-include W Tw Sl PB Gr Pr Ht in
+include Tw Sl PB Gr Pr Ht in
 theorem unique_label (q : Q.Q) (hd : R.DominantWeight (lam+q.val))
     (J : TwoSidedIdeal D.U) {O O' : D.Orbit}
     (h : Z.LabelAt P c lam q J O) (h' : Z.LabelAt P c lam q J O') : O = O' := by
@@ -57,7 +55,7 @@ theorem unique_label (q : Q.Q) (hd : R.DominantWeight (lam+q.val))
     (Z.labelled_variety P c lam q hd J O' h')
   exact Sl.separation B.reductive O O' he.le (congrArg DualSpace.dim he)
 
-include W Tw Sl PB Gr Pr Ht in
+include Tw Sl PB Gr Pr Ht in
 theorem primitive_label [Du : BMSZ.LocalAssumptions.Duflo Z]
     (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (J : TwoSidedIdeal D.U)
     (h : PrimitiveAt (c.χ (lam+q.val)) J) : ∃! O, Z.LabelAt P c lam q J O := by
@@ -66,7 +64,7 @@ theorem primitive_label [Du : BMSZ.LocalAssumptions.Duflo Z]
   have hL : Z.LabelAt P c lam q J O := ⟨u,hu,he,hO⟩
   exact ⟨O,hL,fun O' h' ↦ Z.unique_label P c lam q hd J h' hL⟩
 
-include W Tw Sl PB Gr Pr Ht in
+include Tw Sl PB Gr Pr Ht in
 /-- The primitive ideal formula with the least-degree description
 of the label. It applies to arbitrary dominant points in the coset. -/
 theorem primitive_formula [Du : BMSZ.LocalAssumptions.Duflo Z]
