@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 134 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 388 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 389 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -406,6 +406,7 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | HCSEP | P1 | [#529](https://github.com/jiajunma/unipotentrepn/issues/529) | Separate central elements by the Verma evaluations used on the smooth tower | [#29](https://github.com/jiajunma/unipotentrepn/issues/29) |
 | HCSIGN | P1 | [#536](https://github.com/jiajunma/unipotentrepn/issues/536) | Prove signed symmetry of the actual matrix characters for the smooth tower | [#529](https://github.com/jiajunma/unipotentrepn/issues/529), [#387](https://github.com/jiajunma/unipotentrepn/issues/387), [#416](https://github.com/jiajunma/unipotentrepn/issues/416), [#466](https://github.com/jiajunma/unipotentrepn/issues/466), [#449](https://github.com/jiajunma/unipotentrepn/issues/449) |
 | HCNAT | P1 | [#548](https://github.com/jiajunma/unipotentrepn/issues/548) | Construct the actual Harish-Chandra charts on the smooth theta tower from matrix Verma coefficients | [#491](https://github.com/jiajunma/unipotentrepn/issues/491), [#536](https://github.com/jiajunma/unipotentrepn/issues/536), [#449](https://github.com/jiajunma/unipotentrepn/issues/449) |
+| HCPAP | P1 | [#563](https://github.com/jiajunma/unipotentrepn/issues/563) | Identify the invariant central kernel on the full smooth lift and its quotients in the original JAMS coordinates | [#548](https://github.com/jiajunma/unipotentrepn/issues/548), [#449](https://github.com/jiajunma/unipotentrepn/issues/449), [#535](https://github.com/jiajunma/unipotentrepn/issues/535), [#386](https://github.com/jiajunma/unipotentrepn/issues/386), [#368](https://github.com/jiajunma/unipotentrepn/issues/368) |
 | HTR | P1 | [#154](https://github.com/jiajunma/unipotentrepn/issues/154) | Realize the six smooth recursions of JAMS (3.16) on the actual groups | [#145](https://github.com/jiajunma/unipotentrepn/issues/145) |
 | HCS | P1 | [#170](https://github.com/jiajunma/unipotentrepn/issues/170) | Identify the full and integral smooth theta lifts for compact sources | [#154](https://github.com/jiajunma/unipotentrepn/issues/154) |
 | HTO | P1 | [#179](https://github.com/jiajunma/unipotentrepn/issues/179) | Prove nonvanishing, unitarity, decay and simplicity of the one-row smooth theta lifts | [#170](https://github.com/jiajunma/unipotentrepn/issues/170) |

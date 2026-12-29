@@ -1203,6 +1203,30 @@ Conjugating by the Gram matrix gives the
 hold with the first orthogonal half and the second symplectic half.
 These are statements on the matrix enveloping algebra.
 
+## The invariant kernel on the full smooth tower
+
+[Column coordinates](../../CombUnipotent/Howe/HarishColumns.lean)
+identify skew maps and transport [every complex isometry](../../CombUnipotent/Howe/HarishGroup.lean).
+This gives the [standard charts and character](../../CombUnipotent/Howe/HarishNative.lean)
+of [#548](https://github.com/jiajunma/unipotentrepn/issues/548) for
+the native real groups. The last basis is arbitrary.
+
+For [#563](https://github.com/jiajunma/unipotentrepn/issues/563)
+the [weak derivative test](../../CombUnipotent/Howe/HarishDerived.lean)
+uses every defining path on the original representation. The
+[half-neutral evaluation](../../CombUnipotent/Howe/HarishNeutral.lean)
+and [annihilation statement](../../CombUnipotent/Howe/HarishLift.lean)
+therefore use the differential of the paper. They hold on zero
+outputs too. They concern the invariant central kernel.
+The greatest stable two-sided ideal requires further proof.
+
+The [projection equations](../../CombUnipotent/Howe/HarishEquations.lean)
+are precisely its inverse image in the enveloping algebra of skew maps.
+The [projection and metric theorems](../../CombUnipotent/Howe/HarishProjection.lean)
+still need the lower bound of [#386](https://github.com/jiajunma/unipotentrepn/issues/386).
+For a general step they also use the marked point test of
+[#368](https://github.com/jiajunma/unipotentrepn/issues/368).
+
 ## Auxiliary scalar problems on split targets
 
 For [#3](https://github.com/jiajunma/unipotentrepn/issues/3) the

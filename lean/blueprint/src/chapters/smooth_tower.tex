@@ -4362,3 +4362,151 @@ every matching pair from triangular coefficients on the oscillator.
   evaluation. The two stated formulas follow, including the
   empty list.
 \end{proof}
+
+\section{The invariant kernel on the given smooth spaces}
+
+\begin{lemma}[Column matrices and the full isometry group]
+  \label{lem:st_harish_columns}
+  \lean{BMSZ.Howe.JointTest.Adaptation.columns, BMSZ.Howe.JointTest.Adaptation.columns_entry, BMSZ.Howe.JointTest.Adaptation.pullForm}
+  \lean{BMSZ.Howe.JointTest.Adaptation.pullForm_matrix, BMSZ.Howe.JointTest.Adaptation.column, BMSZ.Howe.JointTest.Adaptation.column_apply}
+  \lean{BMSZ.Howe.JointTest.Adaptation.columns_skew, BMSZ.Howe.JointTest.Adaptation.columns_isometry, BMSZ.Howe.JointTest.Adaptation.matrixAxis}
+  \lean{BMSZ.Howe.JointTest.Adaptation.matrixAxis_bijective, BMSZ.Howe.JointTest.Adaptation.matrixAxis_read, BMSZ.Howe.JointTest.Adaptation.columnEnvelope}
+  \lean{BMSZ.Howe.JointTest.Adaptation.columnEnvelope_gen, BMSZ.Howe.JointTest.Adaptation.isometryMatrix, BMSZ.Howe.JointTest.Adaptation.isometryMatrix_surjective}
+  \lean{BMSZ.Howe.JointTest.Adaptation.matrixAxis_adjoint, BMSZ.Howe.JointTest.Adaptation.columnEnvelope_twist, BMSZ.Howe.JointTest.Adaptation.columnEnvelope_fixed}
+  \leanok
+  In any basis adapted to the defining form the column convention
+  identifies the complex skew algebra with the corresponding matrix
+  Lie algebra. The induced isomorphism of enveloping algebras
+  identifies the two full-group invariant subalgebras.
+\end{lemma}
+\begin{proof}
+  \uses{lem:st_space_change}
+  \leanok
+  Pull the form back by the basis. Its Gram matrix gives exactly
+  the skew and isometry equations in the matrix model. Change of
+  coordinates preserves composition and hence brackets. Every
+  matrix isometry has a preimage by the same change of coordinates.
+  On skew generators the two conjugations agree, so they agree on
+  the whole enveloping algebra. Surjectivity on isometries now
+  gives the claim for fixed elements in both directions, including
+  the other component in orthogonal type.
+\end{proof}
+
+\begin{theorem}[Standard charts at all six sorts of real signatures]
+  \label{thm:st_harish_native}
+  \lean{BMSZ.Theory.Paper.Howe.matrixComparison, BMSZ.Theory.Paper.Howe.matrixComparison_axis, BMSZ.Theory.Paper.Howe.matrixComparison_tangent}
+  \lean{BMSZ.Theory.Paper.Howe.matrixComparison_fixed, BMSZ.Theory.Paper.Howe.realTriangle, BMSZ.Theory.Paper.Howe.realTriangle_matrix}
+  \lean{BMSZ.Theory.Paper.Howe.realTriangle_read, BMSZ.Theory.Paper.Howe.matrixIndex, BMSZ.Theory.Paper.Howe.matrixIndex_range}
+  \lean{BMSZ.Theory.Paper.Howe.matrixHarish, BMSZ.Theory.Paper.Howe.realTriangle_orthogonal, BMSZ.Theory.Paper.Howe.realTriangle_symplectic}
+  \lean{BMSZ.Theory.Paper.Howe.matrixHarish_standard, BMSZ.Theory.Paper.Howe.DefiningBasis, BMSZ.Theory.Paper.Howe.invariantElements}
+  \lean{BMSZ.Theory.Paper.Howe.definingCenter, BMSZ.Theory.Paper.Howe.definingHarish, BMSZ.Theory.Paper.Howe.defining_standard}
+  \lean{BMSZ.Theory.Paper.Howe.native_charts}
+  \leanok
+  For every admissible group of the smooth tower there exists
+  a standard full Harish-Chandra chart for the native cover.
+  The assertion holds in every adapted basis and in rank zero.
+\end{theorem}
+\begin{proof}
+  \uses{lem:st_harish_columns,lem:st_weyl_chart,thm:st_harish_values,thm:st_signed_squares}
+  \leanok
+  Compose the native complexification with the column map.
+  It carries the tangent space onto the image of the Lie algebra.
+  Index by all invariant elements in the matrix algebra and use
+  the inverse map for their inclusion. The symmetric evaluation
+  on squares separates these elements. Pull back the two projections
+  and the upper flag. Its half sum is the specified one on the
+  first half of the orthogonal diagonal and the second half of
+  the symplectic diagonal. The signature conditions give even
+  dimension in the latter case. Choosing an adapted basis on
+  each defining space gives the required charts.
+\end{proof}
+
+\begin{lemma}[The paper differential and its central equations]
+  \label{lem:st_harish_derived}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.neutral_spectral, BMSZ.Theory.Paper.JAMS.Family.neutral_value, BMSZ.Theory.Paper.JAMS.Family.invariant_equations}
+  \lean{BMSZ.Theory.Paper.Howe.columnBasis, BMSZ.Theory.Paper.Howe.paperChange, BMSZ.Theory.Paper.Howe.paperChange_gen}
+  \lean{BMSZ.Theory.Paper.Howe.paper_differentiates, BMSZ.Theory.Paper.Howe.paper_derived, BMSZ.Theory.Paper.Howe.paintedSig}
+  \lean{BMSZ.Theory.Paper.Howe.paint_length, BMSZ.Theory.Paper.Howe.painted_length, BMSZ.Theory.Paper.Howe.native_index_eq}
+  \lean{BMSZ.Theory.Paper.Howe.paintedInvariants, BMSZ.Theory.Paper.Howe.paintedCharacter, BMSZ.Theory.Paper.Howe.paper_character_of}
+  \lean{BMSZ.Theory.Paper.Howe.paintedKernel, BMSZ.Theory.Paper.Howe.paper_kernel_of}
+  \leanok
+  On a smooth Casselman--Wallach action of any native standard
+  group the transported enveloping action is the differential
+  tested by all paths in the defining matrices. For a painting
+  of partition $\mathbf d$ the value assigned to each invariant
+  element is the Verma character at the half-neutral parameter.
+  Its kernel on the fixed algebra is precisely the set
+  $\{z-\chi(z)1\mid z\ \text{fixed}\}$.
+\end{lemma}
+\begin{proof}
+  \uses{thm:st_harish_native,thm:jnd_unique,def:jnd_derived,thm:je_kernel}
+  \leanok
+  Each admissible path has a real velocity. Differentiate each
+  matrix entry in the chosen basis. On the resulting generator
+  the inverse coordinate change reproduces the original velocity,
+  so every continuous linear functional gives the required weak
+  derivative. Uniqueness identifies the two actions.
+  The rank formula for the painting gives the required length.
+  The first half of the diagonal paired with the list divided by
+  two gives the neutral functional. The central coefficient is
+  therefore exactly the half-neutral Verma evaluation. Subtracting
+  this value times the unit preserves invariance and gives value
+  zero. An element already in the kernel is its own such difference.
+\end{proof}
+
+\begin{theorem}[The invariant kernel on every full smooth row]
+  \label{thm:st_harish_lift}
+  \lean{BMSZ.Theory.Paper.Howe.native_history, BMSZ.Theory.Paper.Howe.native_character, BMSZ.Theory.Paper.Howe.native_quotient_character}
+  \lean{BMSZ.Theory.Paper.Howe.native_iterated_character}
+  \lean{BMSZ.Theory.Paper.Howe.native_paper_character, BMSZ.Theory.Paper.Howe.native_paper_kernel, BMSZ.Theory.Paper.Howe.native_quotient_paper}
+  \lean{BMSZ.Theory.Paper.Howe.native_quotient_kernel, BMSZ.Theory.Paper.Howe.native_iterated_paper, BMSZ.Theory.Paper.Howe.native_iterated_kernel}
+  \leanok
+  For every admissible painting and every system of normalized
+  choices, the original smooth row, each of its open quotients
+  and each iterated integral realization have this character
+  on the full invariant center in every adapted basis. In
+  particular their differentials kill the invariant kernel of
+  (2.1). The assertions include the empty history and zero actions.
+\end{theorem}
+\begin{proof}
+  \uses{thm:st_harish_native,lem:st_harish_derived,thm:st_native_history}
+  \leanok
+  Choose the final chart in the prescribed basis. The remaining
+  charts exist independently. Apply the successive transfer and
+  quotient formulas of Theorem~\ref{thm:st_native_history}. In
+  the final coordinates the preceding lemma identifies each
+  scalar and the differential on the given space. Evaluating
+  at a fixed element of value zero gives the last assertion.
+\end{proof}
+
+\begin{corollary}[Projection test over the matrix kernel]
+  \label{cor:st_harish_projection}
+  \lean{BMSZ.Theory.Paper.Howe.defining_incl, BMSZ.Theory.Paper.Howe.definingKernel, BMSZ.Theory.Paper.Howe.defining_equations}
+  \lean{BMSZ.Theory.Paper.Howe.rowEquations_kernel, BMSZ.Theory.Paper.Howe.native_detects, BMSZ.Theory.Paper.Howe.native_terminal}
+  \lean{BMSZ.Theory.Paper.Howe.native_projection, BMSZ.Theory.Paper.Howe.native_metric, BMSZ.Theory.Paper.Howe.native_two}
+  \lean{BMSZ.Theory.Paper.Howe.native_two_projection}
+  \leanok
+  Let the painting be nonempty. For every proper two-sided
+  ideal containing the inverse image of the invariant kernel
+  under the terminal column map, assume that the PBW variety
+  has dimension at least that of the trace image of the prescribed
+  stratum. If the integral target meets the marked points, the
+  projection has zero kernel, and its radical upstairs consists
+  precisely of the closed coinvariant relations. The full row
+  agrees with the iterated terminal action under the same point
+  test. The metric comparison holds given a unitary form and
+  the stated order on the input. At height two in type
+  $\mathrm D^*$, balanced $\mathrm D$, and $\mathrm M$ with
+  distinct lengths and the adjacent sign condition the dimension
+  hypothesis suffices for the projection and terminal conclusions.
+\end{corollary}
+\begin{proof}
+  \uses{thm:st_harish_lift,thm:st_lower_application,cor:st_two_head}
+  \leanok
+  The column map following complexification sends the inclusion of
+  each index back to that same invariant. It commutes with scalars,
+  so the equations are exactly the inverse image in the statement
+  by Lemma~\ref{lem:st_harish_derived}. Apply the detection and
+  projection tests to this center. The height-two point theorem
+  supplies the remaining geometric test in the three stated cases.
+\end{proof}
