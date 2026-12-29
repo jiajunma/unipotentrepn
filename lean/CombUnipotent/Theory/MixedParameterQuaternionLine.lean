@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.MixedParameterQuaternionParts
 import CombUnipotent.Theory.MixedParameterRealLine
 
 /-! # The quaternionic line in complex coordinates -/
@@ -23,17 +24,6 @@ theorem quaternion_square : JSquare true quaternionJ := by
   change (-conj (conj x.1),conj (-conj x.2)) = (-1 : ℂ) • x
   simp
   rfl
-
-def first (a : Quaternion ℝ) : ℂ := ⟨a.re,a.imI⟩
-def second (a : Quaternion ℝ) : ℂ := ⟨a.imJ,a.imK⟩
-
-theorem first_mul (a b : Quaternion ℝ) :
-    first (a*b) = first a * first b - second a * conj (second b) := by
-  apply Complex.ext <;> simp [first,second] <;> ring
-
-theorem second_mul (a b : Quaternion ℝ) :
-    second (a*b) = first a * second b + second a * conj (first b) := by
-  apply Complex.ext <;> simp [first,second] <;> ring
 
 def left (a : Quaternion ℝ) : Module.End ℂ (ℂ × ℂ) where
   toFun x := (first a * x.1 - second a * x.2,conj (second a) * x.1 + conj (first a) * x.2)
