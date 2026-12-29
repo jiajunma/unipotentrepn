@@ -247,6 +247,8 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | HTO | P1 | [#179](https://github.com/jiajunma/unipotentrepn/issues/179) | Prove nonvanishing, unitarity, decay and simplicity of the one-row smooth theta lifts | [#170](https://github.com/jiajunma/unipotentrepn/issues/170) |
 | HEQ | P1 | [#184](https://github.com/jiajunma/unipotentrepn/issues/184) | Prove right exactness of the full smooth theta lift on the real covers | [#179](https://github.com/jiajunma/unipotentrepn/issues/179) |
 | HIQ | P1 | [#185](https://github.com/jiajunma/unipotentrepn/issues/185) | Construct positive integral quotients along the actual smooth theta tower | [#184](https://github.com/jiajunma/unipotentrepn/issues/184) |
+| HIT | P1 | [#197](https://github.com/jiajunma/unipotentrepn/issues/197) | Construct the smooth transpose and induced maps of integral theta lifts | [#185](https://github.com/jiajunma/unipotentrepn/issues/185) |
+| HST | P1 | [#198](https://github.com/jiajunma/unipotentrepn/issues/198) | Establish compact Sobolev topology for the unitary sources and integral theta quotients | [#197](https://github.com/jiajunma/unipotentrepn/issues/197) |
 | ACO | P1 | [#39](https://github.com/jiajunma/unipotentrepn/issues/39) | Prove the closure order for full classical nilpotent orbits | [#51](https://github.com/jiajunma/unipotentrepn/issues/51), [#52](https://github.com/jiajunma/unipotentrepn/issues/52) |
 | ACG | P1 | [#51](https://github.com/jiajunma/unipotentrepn/issues/51) | Port the classical dominance covers and prove generation by five row moves | — |
 | ACD | P1 | [#52](https://github.com/jiajunma/unipotentrepn/issues/52) | Realize the five classical row changes by skew nilpotent specializations | — |
