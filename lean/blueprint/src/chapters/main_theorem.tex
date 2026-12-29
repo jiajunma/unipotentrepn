@@ -590,6 +590,218 @@
   original space and respects the genuine condition.
 \end{proof}
 
+\section{The quadratic character on the linear Lie algebra}
+
+\begin{definition}[The trace pairing and doubled coordinates]
+  \label{def:jams_quadratic}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.matrixLie, BMSZ.Theory.Paper.JAMS.Quadratic.entry, BMSZ.Theory.Paper.JAMS.Quadratic.generator}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.casimir, BMSZ.Theory.Paper.JAMS.Quadratic.shifted, BMSZ.Theory.Paper.JAMS.Quadratic.eigenvalue}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.scalar}
+  \leanok
+  Write $E_{ij}$ for the matrix units and their images in the
+  enveloping algebra of $\mathfrak{gl}_n(\mathbb C)$. The
+  Casimir element for the trace pairing is
+  $C=\sum_{i,j}E_{ij}E_{ji}$. For a list $l$ of $n$ integers
+  set $r_i=n-1-2i$ and $\mu_i=(l_i-r_i)/2$, starting at
+  $i=0$. Define
+  \[
+    b(\mu)=\sum_i\mu_i^2+\sum_{i<j}(\mu_i-\mu_j),
+    \qquad c(l)=\tfrac14\left(\sum_i l_i^2-\sum_i r_i^2\right).
+  \]
+\end{definition}
+
+\begin{lemma}[Centrality on the full matrix algebra]
+  \label{lem:jams_casimir_central}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.matrix_unit_product, BMSZ.Theory.Paper.JAMS.Quadratic.matrix_unit_expansion, BMSZ.Theory.Paper.JAMS.Quadratic.diagonal_unit_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.commutator_product, BMSZ.Theory.Paper.JAMS.Quadratic.row_contraction, BMSZ.Theory.Paper.JAMS.Quadratic.column_contraction}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.commute_sum_of_differences, BMSZ.Theory.Paper.JAMS.Quadratic.commute_linear_combination, BMSZ.Theory.Paper.JAMS.Quadratic.lie_expansion}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.diagonal_expansion, BMSZ.Theory.Paper.JAMS.Quadratic.entry_bracket, BMSZ.Theory.Paper.JAMS.Quadratic.generator_bracket}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.unit_commutes, BMSZ.Theory.Paper.JAMS.Quadratic.casimir_central}
+  \leanok
+  The element $C$ is central in the actual enveloping algebra.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Matrix multiplication and the defining Lie relation give
+  $[E_{ab},E_{ij}]=\delta_{bi}E_{aj}-\delta_{ja}E_{ib}$.
+  In the commutator with $C$, acting on the first factor
+  contributes $\sum_j E_{aj}E_{jb}-\sum_i E_{ib}E_{ai}$.
+  Acting on the second gives its negative. The matrix units
+  span the Lie algebra, whose image generates the enveloping
+  algebra.
+\end{proof}
+
+\begin{lemma}[Evaluation on the highest line]
+  \label{lem:jams_casimir_weight}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.unit_triangular, BMSZ.Theory.Paper.JAMS.Quadratic.upper_triangle_sum, BMSZ.Theory.Paper.JAMS.Quadratic.left_product}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.left_scalar_square, BMSZ.Theory.Paper.JAMS.Quadratic.left_raise_lower, BMSZ.Theory.Paper.JAMS.Quadratic.left_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.diagonal_weight, BMSZ.Theory.Paper.JAMS.Quadratic.raising_weight, BMSZ.Theory.Paper.JAMS.Quadratic.diagonal_relation}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.raising_relation, BMSZ.Theory.Paper.JAMS.Quadratic.pair_relation, BMSZ.Theory.Paper.JAMS.Quadratic.quadratic_relation}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.earlier_diagonal, BMSZ.Theory.Paper.JAMS.Quadratic.later_diagonal, BMSZ.Theory.Paper.JAMS.Quadratic.weighted_differences}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.difference_sum, BMSZ.Theory.Paper.JAMS.Quadratic.shifted_square, BMSZ.Theory.Paper.JAMS.Quadratic.eigenvalue_shift}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.scalar_kernel}
+  \leanok
+  For every integral list $l$ of length $n$, including singular
+  parameters, $C-c(l)$ belongs to the invariant central kernel
+  of (2.1).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reduce modulo the left ideal of the upper triangular Verma
+  relations. The diagonal square at $i$ contributes $\mu_i^2$.
+  For $i<j$ the product $E_{ji}E_{ij}$ is in the left ideal,
+  so the two terms for this pair give the diagonal difference
+  $E_{ii}-E_{jj}$, hence $\mu_i-\mu_j$. The coefficient of
+  $\mu_i$ in the sum over pairs is the number of later indices
+  minus the number of earlier ones, which is $r_i$. Completing
+  the square gives $\mu_i^2+r_i\mu_i=(l_i^2-r_i^2)/4$.
+  Thus $b(\mu)=c(l)$. By Lemma~\ref{lem:jams_casimir_central}
+  the difference is central. The full complex linear group
+  fixes the center by the invariant comparison in (2.1).
+\end{proof}
+
+\begin{theorem}[Quadratic equation on the original action]
+  \label{thm:jams_quadratic_scalar}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.ideal_scalar_action, BMSZ.Theory.Paper.JAMS.quadratic_scalar}
+  \leanok
+  For any complex vector space $V$ with an enveloping action
+  $d$ satisfying the annihilator test of (2.2) at $l$,
+  one has $d(C)v=c(l)v$ for every $v\in V$. This includes
+  matrix size zero and has no finiteness hypothesis on $V$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The proper maximal stable ideal in the test contains the
+  kernel of (2.1). Apply its annihilation property to
+  $C-c(l)$ from Lemma~\ref{lem:jams_casimir_weight}.
+\end{proof}
+
+\section{The quadratic estimate for a type A partition}
+
+\begin{lemma}[The contribution of a neutral string]
+  \label{lem:jams_neutral_row}
+  \lean{BMSZ.Theory.Paper.JAMS.NeutralSquare.rhoNorm, BMSZ.Theory.Paper.JAMS.NeutralSquare.norm, BMSZ.Theory.Paper.JAMS.NeutralSquare.row_merge_difference}
+  \lean{BMSZ.Theory.Paper.JAMS.NeutralSquare.rho_square_shift, BMSZ.Theory.Paper.JAMS.NeutralSquare.square_tail, BMSZ.Theory.Paper.JAMS.NeutralSquare.row_as_rho}
+  \lean{BMSZ.Theory.Paper.JAMS.NeutralSquare.sorted_squares, BMSZ.Theory.Paper.JAMS.NeutralSquare.getD_squares, BMSZ.Theory.Paper.JAMS.NeutralSquare.row_merge_strict}
+  \lean{BMSZ.Theory.Paper.JAMS.NeutralSquare.scalar_sign, BMSZ.Theory.Paper.JAMS.NeutralSquare.cube_induction, BMSZ.Theory.Paper.JAMS.NeutralSquare.index_square_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.NeutralSquare.positive_tail, BMSZ.Theory.Paper.JAMS.NeutralSquare.rho_succ, BMSZ.Theory.Paper.JAMS.NeutralSquare.rho_cube}
+  \lean{BMSZ.Theory.Paper.JAMS.NeutralSquare.norm_nil, BMSZ.Theory.Paper.JAMS.NeutralSquare.norm_cons, BMSZ.Theory.Paper.JAMS.NeutralSquare.norm_cube}
+  \lean{BMSZ.Theory.Paper.JAMS.NeutralSquare.rho_merge, BMSZ.Theory.Paper.JAMS.NeutralSquare.norm_le, BMSZ.Theory.Paper.JAMS.NeutralSquare.norm_lt}
+  \leanok
+  The doubled neutral string of size $a$ has squared length
+  $R(a)=(a^3-a)/3$. The sum $N(x)$ of the squared lengths of
+  the strings of a list $x$ of natural numbers is at most
+  $R(\sum_{a\in x}a)$. The inequality is strict for a list
+  of at least two positive entries.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Index the string by $0\leq i<a$, with value $a-1-2i$.
+  Passing from $a$ to $a+1$ inserts $a$ and subtracts one
+  from each old entry. The old entries sum to zero. Thus
+  $R(a+1)-R(a)=a^2+a$ and $R(0)=0$, which gives the formula.
+  Joining strings of lengths $a,b$ into one changes the
+  squared length by $ab(a+b)$. This is nonnegative and is
+  positive if both strings have positive length. Apply this
+  calculation to the first entry and the total of the tail.
+\end{proof}
+
+\begin{theorem}[Equality for the actual doubled parameter]
+  \label{thm:jams_neutral_square}
+  \lean{BMSZ.Theory.Paper.JAMS.linear_values_square, BMSZ.Theory.Paper.JAMS.neutral_square_bound, BMSZ.Theory.Paper.JAMS.neutral_square_lt}
+  \lean{BMSZ.Theory.Paper.JAMS.neutral_square_eq_iff}
+  \leanok
+  Suppose $x$ is a list of positive parts of total size $n$
+  and $l$ is its sorted doubled neutral parameter. Then
+  $\sum_{i=0}^{n-1}l_i^2\leq\sum_{i=0}^{n-1}(n-1-2i)^2$,
+  with equality precisely for the empty list and single rows.
+  Thus the scalar of Theorem~\ref{thm:jams_quadratic_scalar}
+  has strictly negative real part on every multirow partition.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Sorting the multiset preserves the sum of squares. Its
+  cardinality is $n$, so indexing by the same finite set
+  as the Verma relation gives exactly $N(x)$. The right side
+  is $R(n)$. Apply Lemma~\ref{lem:jams_neutral_row} and use
+  $N([])=0$ and $N([n])=R(n)$ for the equality cases. The
+  scalar is $(N(x)-R(n))/4$.
+\end{proof}
+
+\section{The annihilator of a single dual row}
+
+\begin{lemma}[The Verma relation at zero weight]
+  \label{lem:jams_zero_weight}
+  \lean{BMSZ.Theory.Paper.JAMS.TrivialWeight.parameter_one_row, BMSZ.Theory.Paper.JAMS.TrivialWeight.ordered_string, BMSZ.Theory.Paper.JAMS.TrivialWeight.string_entry}
+  \lean{BMSZ.Theory.Paper.JAMS.TrivialWeight.zero_weight, BMSZ.Theory.Paper.JAMS.TrivialWeight.verma_le_augmentation, BMSZ.Theory.Paper.JAMS.TrivialWeight.augmentation}
+  \lean{BMSZ.Theory.Paper.JAMS.TrivialWeight.augmentation_gen, BMSZ.Theory.Paper.JAMS.TrivialWeight.ordered_weight_zero}
+  \leanok
+  Let $x$ be a list of total size $n$ with at most one part.
+  The ordered doubled parameter for the linear Lie algebra is
+  $2\rho$. The highest weight is zero, and the upper triangular
+  Verma left ideal is contained in the kernel of the augmentation
+  $\varepsilon:U(\mathfrak{gl}_n(\mathbb C))\to\mathbb C$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The empty list gives the empty string. A single part gives
+  the string $n-1,n-3,\ldots,1-n$ in decreasing order.
+  Subtracting twice rho therefore gives zero on every diagonal
+  entry. The zero Lie map induces $\varepsilon$. Each defining
+  Verma generator maps to zero, as does the entire left ideal.
+\end{proof}
+
+\begin{theorem}[The full annihilator test at a single row]
+  \label{thm:jams_augmentation}
+  \lean{BMSZ.Theory.Paper.JAMS.TrivialWeight.proper_over_character, BMSZ.Theory.Paper.JAMS.TrivialWeight.character_proper, BMSZ.Theory.Paper.JAMS.TrivialWeight.scalar_kernel}
+  \lean{BMSZ.Theory.Paper.JAMS.TrivialWeight.action_of_zero_lie, BMSZ.Theory.Paper.JAMS.TrivialWeight.maximal_augmentation, BMSZ.Theory.Paper.JAMS.TrivialWeight.killed_at_zero}
+  \lean{BMSZ.Theory.Paper.JAMS.single_row_killed_iff, BMSZ.Theory.Paper.JAMS.single_row_differential}
+  \leanok
+  Under the hypotheses of Lemma~\ref{lem:jams_zero_weight} the
+  maximal ideal in the type A test is $\ker\varepsilon$. On a
+  nonzero complex vector space the test in (2.2) is equivalent
+  to vanishing of every Lie generator on that same space.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The actual linear character identifies the invariant kernel
+  in (2.1) with its full central kernel. By the preceding lemma
+  this kernel lies in the proper two-sided ideal
+  $\ker\varepsilon$. The greatest-ideal property for the full
+  center puts $\ker\varepsilon$ inside the Duflo ideal. Any
+  proper ideal containing $\ker\varepsilon$ is equal to it,
+  since the quotient is $\mathbb C$. The invariant comparison
+  identifies this ideal with the one in (2.2). Every Lie
+  generator lies in it. Conversely, an action vanishing on the
+  generators is the scalar action through $\varepsilon$ by
+  the enveloping algebra universal property. Scalar action on
+  a nonzero space is faithful, so its kernel is exactly
+  $\ker\varepsilon$. Apply the equivalence to the differential
+  in the original witness.
+\end{proof}
+
+\begin{theorem}[The remaining signatures and partitions]
+  \label{thm:jams_multirow}
+  \lean{BMSZ.Theory.Paper.JAMS.real_single_row, BMSZ.Theory.Paper.JAMS.quaternion_single_row, BMSZ.Theory.Paper.JAMS.unitary_single_row}
+  \lean{BMSZ.Theory.Paper.JAMS.MultirowLinearStatement, BMSZ.Theory.Paper.JAMS.MultirowUnitaryStatement, BMSZ.Theory.Paper.JAMS.higher_iff_multirow}
+  \lean{BMSZ.Theory.Paper.JAMS.indefinite_iff_multirow, BMSZ.Theory.Paper.JAMS.reduced_multirow}
+  \leanok
+  Theorem 2.1 is equivalent to its two linear assertions in
+  ranks at least two for partitions with at least two rows,
+  its two indefinite unitary assertions for such partitions,
+  and its six classical assertions in positive real rank.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restriction gives one implication. For the converse, retain
+  the compact and low rank cases already proved. In each
+  remaining linear or unitary case of length at most one,
+  Theorem~\ref{thm:jams_augmentation} gives zero differential.
+  Apply the zero Lie action result on the given real,
+  quaternionic or unitary action. The latter covers both
+  choices of phase. All other cases are the stated restrictions.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet

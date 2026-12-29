@@ -1162,15 +1162,48 @@ Casselman--Wallach source in the target smooth category.
   tensors and retain the given open quotient with the same kernel.
 \end{proof}
 
+\begin{definition}[Real coordinates of a smooth pair]
+  \label{def:hw_real_model}
+  \lean{BMSZ.Theory.GoodCoinvariant.Pair.RealModel}
+  \uses{lem:hw_change}
+  \leanok
+  A smooth pair has real coordinates if there are two real classical
+  groups, a normalized Schrödinger pair on their covers and a change
+  of coordinates as in Lemma~\ref{lem:hw_change} from that pair.
+  The source comparison is an inclusion after pullback. Membership
+  on the target side must hold in both directions.
+\end{definition}
+
+\begin{lemma}[Howe duality in real coordinates]
+  \label{lem:hw_real_model}
+  \uses{def:hw_real_model,lem:hw_change,thm:hw_real_duality,thm:theta_closure}
+  \lean{BMSZ.Theory.GoodCoinvariant.Pair.RealModel.native, BMSZ.Theory.GoodCoinvariant.Pair.RealModel.duality, BMSZ.Theory.GoodCoinvariant.Pair.RealModel.closed}
+  \leanok
+  Every normalized Schrödinger pair has real coordinates. Every
+  pair with such coordinates satisfies bilinear Howe duality and
+  closure under the full smooth quotient.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The original pair has identity group charts and the identity
+  intertwining operator on the oscillator space. Given real
+  coordinates, choose the indicated pair and apply
+  Lemma~\ref{lem:hw_change} to the native graph and closure theorems.
+  The forward source comparison suffices to form the original
+  coinvariants. The reverse target implication puts the resulting
+  quotient back in the prescribed category.
+\end{proof}
+
 \begin{theorem}[The real form catalog]
   \label{thm:hw_catalog}
-  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.SmoothAtlas, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_howe, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_duality, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_multiplicity}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.SmoothAtlas, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_model, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_howe, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_duality, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_multiplicity}
   \leanok
-  \uses{lem:hw_change,thm:hw_real_duality,prop:gi_oscillator_models,prop:gc_verified}
+  \uses{lem:hw_real_model,prop:gi_oscillator_models,prop:gc_verified}
   On every valid signature of the parameter catalog suppose membership
   in the atlas is equivalent, in the given group chart, to the native
-  Casselman--Wallach conditions. Then the normalized catalog satisfies
-  bilinear Howe duality and closure at every valid pair. The resulting
+  Casselman--Wallach conditions. For each valid target $(s,z)$ and
+  valid source $(s^\vee,w)$ this gives real coordinates on the
+  normalized catalog pair, hence bilinear Howe duality and closure. The resulting
   tower has multiplicity at most one and both directions of uniqueness
   as equalities of labels.
 \end{theorem}
@@ -1451,13 +1484,12 @@ Casselman--Wallach source in the target smooth category.
 
 \begin{theorem}[Howe duality for the restricted scalar pairs]
   \label{thm:hw_scalar_graph}
-  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.full_filtered, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.restricted_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.matrix_joint, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.matrix_nonzero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.matrix_related, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.restricted_howe, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Problem.scalar_fields, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Problem.scalar_ordinary, BMSZ.Theory.GoodIntegral.Actual.scalar_inputs, BMSZ.Theory.GoodIntegral.Actual.real_tests, BMSZ.Theory.GoodIntegral.Actual.combined_models}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.full_filtered, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.restricted_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.matrix_joint, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.matrix_nonzero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.matrix_related, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.restricted_howe, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Problem.scalar_fields, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Problem.scalar_ordinary}
   \leanok
   \uses{lem:hw_scalar_matrix,thm:hw_real_duality,thm:gi_ordinary_registered,thm:gi_ordinary_list}
-  For the pair of every appearing auxiliary problem the two
-  registered assertions of bilinear duality and closure hold.
-  Every selected oscillator test on the combined list has its
-  required model.
+  For every appearing auxiliary problem its restricted pair
+  satisfies bilinear duality and is closed under the required
+  open quotients. The ordinary scalar Howe criterion holds.
 \end{theorem}
 \begin{proof}
   \leanok
@@ -1469,31 +1501,55 @@ Casselman--Wallach source in the target smooth category.
   The resulting map is a matrix joint map and is nonzero when
   the original map is nonzero. Apply target uniqueness there.
   The source is the trivial line. Multiplicity one descends by
-  surjectivity of the comparison. Apply the ordinary criterion
-  for the prescribed upper and lower problems to the witnesses
-  of membership in the combined list.
+  surjectivity of the comparison. Apply the restricted criterion
+  to the normalized oscillator of the problem.
 \end{proof}
 
-\begin{corollary}[The two reduced integral applications]
+\begin{theorem}[The scalar models on both families]
+  \label{thm:hw_scalar_families}
+  \lean{BMSZ.Theory.Paper.Howe.actual_upper, BMSZ.Theory.Paper.Howe.actual_lower, BMSZ.Theory.Paper.Howe.actual_tests}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.upper_models, BMSZ.Theory.GoodIntegral.Actual.lower_models}
+  \leanok
+  \uses{thm:hw_scalar_graph,thm:gi_ordinary_list,prop:gi_pair_list}
+  Fix the stages and a simultaneous raw diagram for each index.
+  Every upper member admits the required compact model.
+  For a Siegel problem of type $C^*$ the same holds for all
+  lower members of total size strictly greater than two.
+  Consequently the model condition holds throughout the union
+  for any choice of the flags. For a real form catalog one may
+  use the initial diagrams and the flags they determine.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:hw_scalar_graph} to each member of the
+  raw diagram. Use its common normalized family, the selected
+  source and the corresponding coordinates to obtain a flag.
+  The ordinary flag theorem supplies the model at the given
+  source index. On a lower family of total size two the strict
+  inequality excludes every index. At each allowed larger size,
+  apply the same scalar criterion to the smaller problem and
+  use the lower implication of Theorem~\ref{thm:gi_ordinary_list}.
+  An element of the union has an upper or lower witness.
+  Substitution of this witness proves the last assertion.
+\end{proof}
+
+\begin{corollary}[Matched limits on the original pair domain]
   \label{cor:hw_scalar_application}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.residual, BMSZ.Theory.GoodIntegral.Actual.restrict_residual, BMSZ.Theory.GoodIntegral.Actual.actual_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.actual_inputs_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_actual, BMSZ.Theory.GoodIntegral.Actual.finite_howe, BMSZ.Theory.GoodIntegral.Actual.finite_restore_real, BMSZ.Theory.GoodIntegral.Actual.finite_iff_real, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_finite_real}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.finite_howe, BMSZ.Theory.GoodIntegral.Actual.finite_restore_real, BMSZ.Theory.GoodIntegral.Actual.finite_iff_real, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_finite_real}
   \leanok
   \uses{thm:hw_scalar_graph,thm:hw_combined,cor:hw_real_application,thm:gi_by_characters}
-  Under the same real atlas identification, the combined
-  criterion may also omit every selected oscillator test.
-  On the alternative finite list both parts of the pair domain
-  are discharged. The good parameter and orbit applications
-  retain their respective other inputs and the central character
+  Under the same real atlas identification, the matched-limit
+  list uses only the original catalog pairs. Its orbit application
+  retains the other local inputs and the central character
   transfer on the original rows.
 \end{corollary}
 \begin{proof}
   \leanok
-  Restore the deleted tests by the preceding theorem. For the
-  finite list split the union into catalog pairs and images of
-  auxiliary problems. Use the native comparison on the former
-  and the restricted comparison on the latter. The full lifts
-  and smooth categories have not changed. Reconstruct the
-  original lists and specialize the two application theorems.
+  The scalar models follow from Theorem~\ref{thm:hw_scalar_families}.
+  Replacing expansions by matched limits leaves the catalog pair
+  domain unchanged. Apply the real comparison on that domain and
+  the finite length argument on the original smooth categories.
+  Restore the character limits and specialize the orbit application.
 \end{proof}
 
 \section{Paired quotients of the oscillator}

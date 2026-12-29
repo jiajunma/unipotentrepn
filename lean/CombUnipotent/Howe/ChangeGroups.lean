@@ -1,5 +1,6 @@
 import CombUnipotent.Theory.GoodCoinvariantHowe
-import CombUnipotent.Theory.InductionCartanPull
+import CombUnipotent.Theory.ActionPullback
+import CombUnipotent.Analysis.TensorCongr
 
 /-!
 # Changing group coordinates and the oscillator model

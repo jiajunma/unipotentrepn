@@ -35,6 +35,9 @@ theorem smaller_iff : SmallerSimple b ↔ SmallerFinite b := by
   intro a z u i P hc
   exact LowerFamily.simple_of_ordinary P hc (a u i hc)
 
+theorem smaller_finite : SmallerFinite b :=
+  (smaller_iff b).mp (smaller_simple b)
+
 def omitExpansions (E : LocalData) : LocalData := {E with expansionModels := ∅}
 
 theorem restore_matched {E : LocalData} (a : LocalAssumptions (omitExpansions E))
@@ -47,9 +50,7 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 
 variable {xs : DualPart} {s : Kind} {z : Signs} {q : DualOrbit xs (root s)}
 
-def transitionList := upperList b (expansionList b t h c w r)
-
-def ordinaryInputs := omitExpansions (omitLengths (transitionList b t h c w r))
+def ordinaryInputs := omitExpansions (omitLengths (expansionList b t h c w r))
 
 theorem ordinary_empty :
     (ordinaryInputs b t h c w r).expansionModels = ∅ ∧
@@ -59,17 +60,17 @@ theorem ordinary_empty :
 
 variable [a : LocalAssumptions (ordinaryInputs b t h c w r)]
     (v : ∀ R ∈ flagGerms b t h c w, R.Matched)
-    (g : Edges (transitionList b t h c w r)) (u : SmallerFinite b)
+    (g : Edges (expansionList b t h c w r))
 
-include a v g u in
+include a v g in
 theorem from_matched : LocalAssumptions (combinedList b t h c) :=
   from_expansions b t h c w r
-    (restore_matched (E := omitLengths (transitionList b t h c w r)) a v)
-    g ((smaller_iff b).mpr u)
+    (restore_matched (E := omitLengths (expansionList b t h c w r)) a v)
+    g
 
 theorem theorem_2_1_at_matched (hz : Counting.Form xs s z)
-    (d : AtOrbit b t h c q z (localProof := from_matched b t h c w r v g u)) :
-    Application b t h c hz d (localProof := from_matched b t h c w r v g u) :=
-  theorem_2_1_at b t h c hz d (localProof := from_matched b t h c w r v g u)
+    (d : AtOrbit b t h c q z (localProof := from_matched b t h c w r v g)) :
+    Application b t h c hz d (localProof := from_matched b t h c w r v g) :=
+  theorem_2_1_at b t h c hz d (localProof := from_matched b t h c w r v g)
 
 end BMSZ.Theory.GoodIntegral.Actual

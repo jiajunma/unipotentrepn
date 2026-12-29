@@ -1,6 +1,8 @@
+import CombUnipotent.Theory.GoodIntegralOscillatorOrdinaryLower
+import CombUnipotent.Theory.GoodIntegralOscillatorOrdinaryWitness
 import CombUnipotent.Theory.GoodIntegralOscillatorOrdinaryUpper
 
-/-! # Restoring the former oscillator test list from ordinary pairwise finiteness -/
+/-! # Comparing ordinary finiteness and the criterion on the indicated families -/
 
 noncomputable section
 
@@ -21,28 +23,20 @@ open ClassicalGroup.Family ClassicalGroup.Family.SiegelFactors
 variable {D : LocalData} {M : Models} (b : Catalog D M)
   [LocalAssumptions (core b)]
 
-theorem lower_of_ordinary (P : SiegelProblem) (hc : P.s = .Cstar)
-    (h : ∀ hk j, (LowerFamily.problem P hc hk j).Ordinary) :
-    LowerFamily.Tests P hc := by
-  apply LowerFamily.tests_of_ordinary
-  intro hk j
-  exact h hk j _ _ (((LowerFamily.Z P hc).d j).D₀)
-    (((LowerFamily.Z P hc).phase j).ambient.normalized _ _
-      (LowerFamily.problem P hc hk j).appears.matching)
-
 /-- The smaller list contains only full theta finiteness and Howe
 uniqueness on the original normalized pairs. -/
-theorem testList_of_ordinary (h : ∀ P ∈ (testList b).oscillatorTests, P.Ordinary) :
-    LocalAssumptions (testList b) := by
+theorem restore_models (h : ∀ P ∈ testList b, P.Ordinary) :
+    ∀ P ∈ testList b, P.Model := by
   apply (test_list_iff b).mpr
   refine ⟨tests_of_ordinary b (fun P hp ↦ h P (.inl hp)),?_⟩
   intro u i hc
   exact lower_of_ordinary (standard b u i).problem hc fun hk j ↦
     h _ (.inr ⟨u,i,hc,hk,j,rfl⟩)
 
-theorem restore_models (h : ∀ P ∈ (testList b).oscillatorTests, P.Ordinary) :
-    ∀ P ∈ (testList b).oscillatorTests, P.Model :=
-  (testList_of_ordinary b h).oscillatorModel
+theorem ordinary_models_iff :
+    (∀ P ∈ testList b, P.Model) ↔
+      (∀ P ∈ testList b, P.Ordinary) :=
+  ⟨fun h P hp ↦ (h P hp).ordinary,restore_models b⟩
 
 end Actual
 

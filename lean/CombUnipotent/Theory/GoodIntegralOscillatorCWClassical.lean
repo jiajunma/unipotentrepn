@@ -60,8 +60,7 @@ theorem full_independent {G : Type} [Group G] (X : CharacterSpace G)
   · exact a.characterIndependent X (.inl h)
   cases h with
   | actual R r =>
-    have m : LiftMultiplicity R :=
-      rank_of_closure fun P hp ↦ a.howeClosure _ (.inr ⟨R,r,hp⟩)
+    have m : LiftMultiplicity R := ambient_multiplicity R
     exact independent (χ R r) (valid_full D χ a R r) m
       (a.characterIndependent _ (.inr (.actual R r)))
 

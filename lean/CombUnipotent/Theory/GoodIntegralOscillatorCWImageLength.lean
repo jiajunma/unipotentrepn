@@ -1,3 +1,4 @@
+import CombUnipotent.Howe.Ambient
 import CombUnipotent.Theory.GoodIntegralOscillatorCWImageStep
 
 /-! # Closed images on the actual generated family from finite length and characters -/
@@ -57,9 +58,9 @@ theorem derived (l : (category R).FiniteLength) : ClosedAt R := by
   have b : Object R B := .base B hu
   exact length_closed m r (l A a) b p he
 
-theorem registered (p : pairs R ⊆ D.howePairs) (c : category R ∈ D.smoothCategories)
+theorem registered (c : category R ∈ D.smoothCategories)
     (d : characters R ∈ D.characters R.G) : ClosedAt R :=
-  derived (rank_of_closure fun Q h ↦ LocalAssumptions.howeClosure Q (p h)) d
+  derived (ambient_multiplicity R) d
     (LocalAssumptions.smoothFinite _ c)
 
 end CW.Images
