@@ -15,8 +15,10 @@ are three different measures of progress.
 | [#107](https://github.com/jiajunma/unipotentrepn/issues/107) | Proved at the specified scope | [Principal centrality](../../CombUnipotent/Analytic/Criterion.lean) from generating root spaces. [Invariance](../../CombUnipotent/Analytic/OrbitCriteria.lean) assumes a compatible pair preserving the principal orbit. |
 | [#167](https://github.com/jiajunma/unipotentrepn/issues/167) | Proved at the specified scope | [Compatible maps](../src/chapters/analytic_comparison.tex) and represented orbits. Automorphism invariance uses a principal witness and a unique orbit of minimal centralizer. |
 | [#168](https://github.com/jiajunma/unipotentrepn/issues/168) | Proved at the specified scope | [Discrete central quotients](../src/chapters/analytic_quotients.tex), including the center and lifting test in a tower. Quotients by tori require a separate Lie algebra comparison. |
-| [#172](https://github.com/jiajunma/unipotentrepn/issues/172) | Partial | [Unit exponentials](../src/chapters/analytic_units.tex) and the inverse function chart. The adjoint exponential and matrix applications remain. |
-| [#182](https://github.com/jiajunma/unipotentrepn/issues/182) | Partial | [Regular parameters and extension germs](../src/chapters/analytic_units.tex). The global path and differentiation arguments remain. |
+| [#172](https://github.com/jiajunma/unipotentrepn/issues/172) | Proved at the specified scope | [The unit model](../src/chapters/analytic_unit_maps.tex) includes the adjoint exponential identity, algebra maps, integrality and neutral equations. Other reductive subgroups still need the corresponding Lie and exponential data. |
+| [#182](https://github.com/jiajunma/unipotentrepn/issues/182) | Proved at the specified scope | [Differentiable homomorphisms](../src/chapters/analytic_unit_maps.tex) on unit groups. Automorphism invariance in general algebras uses a principal witness and uniqueness of its orbit. |
+| [#193](https://github.com/jiajunma/unipotentrepn/issues/193) | Proved at the specified scope | [Matrix tests](../src/chapters/analytic_matrices.tex) on the full algebra for all sizes with the specified grading. No classification of principal triples is used. |
+| [#201](https://github.com/jiajunma/unipotentrepn/issues/201) | Partial | [The corner Lie homomorphism](../src/chapters/analytic_corners.tex) and matrix completeness. The neutral square and the signed quotient tests remain. |
 | [#1](https://github.com/jiajunma/unipotentrepn/issues/1) | Closed | JAMS 6.10 on the scalar representation, including the quotient and rank zero. [Proof](../../CombUnipotent/Analysis/ConvergentUnit.lean). |
 | [#4](https://github.com/jiajunma/unipotentrepn/issues/4) | Closed | Counting 10.8, including the vacant metaplectic pair and the two quaternionic cell identities. [First two types](../../CombUnipotent/CountingProof/CMImageTotal.lean) and [quaternionic type](../../CombUnipotent/CountingProof/QuaternionicPaperImage.lean). |
 | [#5](https://github.com/jiajunma/unipotentrepn/issues/5) | Closed | Both induction formulas of Counting 8.4 on the specified modules, including the Cartan test and good rank zero. [Proof](../../CombUnipotent/CountingProof/WeylLemma84.lean). |
@@ -99,18 +101,23 @@ Job 4887270 matched all input paths and bytes for the first 18 GX
 batches (272 targets) to their publication checkout with fresh receipts.
 These checks cover the indicated imports.
 
-The GX batches record 251 further theorems and 21 definitions.
+The GX batches record 394 further theorems and 29 definitions.
 Each revision contains the exact replayed modules. The verification
 used private snapshots so that publication could separate proof bodies
 by author. The [translation ledger](translation_authors.tsv) links each
 proof to its publishing commit and digest. The first 100 entries preserve
 their original Git history.
 
-For Counting 2.5 the comparison uses compatibility on exponentials.
-The principal case assumes generation and the specified uniqueness of
-the minimal centralizer orbit. Discrete quotients inherit the chart.
-The concrete unit model here establishes the chart in Banach algebras.
-No external assumption is registered for these conditional deductions.
+The comparison for Counting 2.5 uses compatible exponentials and
+explicit hypotheses on the principal orbit. The complete normed
+algebra model has an exponential chart. In finite dimension the unit
+group is path connected and its adjoint action has the required
+exponential identity. The full general linear group has a specified
+grading and scalar reference, so its invariance test needs no orbit
+uniqueness hypothesis. This does not identify an arbitrary principal
+triple, supply triples on all nilpotent orbits, or construct the data
+on a general reductive subgroup. No external input is registered by
+these deductions.
 
 Each row names a Git revision containing the verified inputs and an independent
 replay with no replay cache hits. R103 and R111 used frozen inputs matched to the
@@ -145,6 +152,21 @@ kind, statement specification, projection owner, type hash and axioms.
 | GX12 | 2d73f7c067e4 | 3 | 9 | Principal and represented orbit comparisons. Fresh job 4886934, request 2976a9ce59f14a67a499964d93db5cca. |
 | GX13 | 569da7129e93 | 2 | 11 | Unit curves and the regular module. Fresh job 4886934, request 0a6cb2fe28bb4406ae533a0bb1ef6b2c. |
 | GX14 | 6bc0e274228c | 2 | 13 | Scalar periods and algebra transport. Fresh job 4886934, request aecbe71c56a7417a80b4f30d0363b7be. |
+| GXM | 321859dfaebf | 1 | 3 | The standard matrix grading. Fresh job 4886866, request 88988fd6cfd14904ba6200246c96749c. |
+| GXM1 | f55180f73598 | 2 | 8 | Matrix weights and phases. Fresh job 4886934, request 3ac8ed84356744d7860db4c322b8355b. |
+| GX15 | 3169b83e54de | 3 | 10 | Diagonal signs, exceptional parameters and operator exponentials. Fresh job 4887172, request 27119a1940ef4319be818f9d4b3acc21. |
+| GX16 | 6ab6df721ab4 | 4 | 17 | Regular actions, derivatives and the adjacent matrix weights. Fresh job 4887287, request 067c7706095c4c1fa5a67da116597eb9. |
+| GX17 | cacb089167e7 | 6 | 15 | Unit group data and elementary matrix generation. Fresh job 4887453, request dd486c1be3ba47ff94d19bd2cc4eeac3. |
+| GX18 | 205b4312fd06 | 6 | 26 | Algebra equations, unit germs and matrix signs. Fresh job 4887560, request d48821fcd2a14a8ab540bb41c32af74f. |
+| GX19 | 105b05b2a351 | 4 | 13 | Derivatives, reference detection and the standard grading. Fresh job 4887560, request 6424231d98d3422e999164b49a00a64c. |
+| GX20 | 258f0e5bd862 | 3 | 8 | Logarithmic coordinates, diagonal phases and the corner map. Fresh job 4887560, request de1fe6869e3c4dcd9e4ab51634cc8db1. |
+| GX21 | a474b8bc9617 | 5 | 12 | Transport of neutral values and exponential comparison. Fresh job 4887560, request 2f492f996d74425cb47568bd4e4dec6b. |
+| GX22 | bfa1c3866ab8 | 5 | 14 | Unit kernels, bracket preservation and the standard lattices. Fresh job 4887786, request 8cda82c33ade462fa8d5363d3be00758. |
+| GX23 | 7a68253d30c4 | 2 | 3 | Differentials as lie maps and the corner inclusion. Fresh job 4887786, request 38c53624cbd14822b8625d097c26a9b8. |
+| GX24 | 908c6ef37095 | 5 | 10 | Principal stabilizers, matrix completeness and unit automorphisms. Fresh job 4887953, request 9870789afa2642f68e2b6fcf387c5836. |
+| GX25 | 1d13fb12cc9f | 1 | 4 | Natural signs under matrix symmetries. Fresh job 4887953, request f2bfd914ac54448d96fb2399694fd290. |
+| GX26 | a51e3785a9d4 | 1 | 2 | The local logarithm at one and germ rigidity. Fresh job 4887953, request 808fb6e4db0b43a6b8ba6fd4beaf9bf5. |
+| GX27 | 6be07e187867 | 2 | 6 | Exponential germs, inverse differentials and matrix orbit invariance. Fresh job 4888090, request a6b84f02821248fcaa07b51b502c9bb5. |
 | AC20 | 4c671467d5 | 13 | 50 | [AC05](AC.md#ac05-the-two-support-conditions), finite conjugacy and the component formula. Fresh job 4887569, request 778fd1487fdf4a2490fd59a1f14bfb67. |
 | AC19 | 0030d4de63 | 9 | 41 | [AC05](AC.md#ac05-the-two-support-conditions), dimension reduction and simple differentiated quotients. Fresh job 4887149, request 14c4b3c4c904493ca11e361bc2bdadd1. |
 | AC18 | ec64208382 | 12 | 26 | [AC05](AC.md#ac05-the-two-support-conditions) and its applications to 8.5 and 8.17. Fresh job 4886662, request d124f72acaae4061b46fe6b607ee3e51. |
