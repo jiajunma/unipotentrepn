@@ -75,9 +75,6 @@ open Counting.Continuation.AV
 variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
     {T : Tensors Q} {I J : Type} {Y : HighestLabels B I}
 
-class VermaTop (Z : Standards R Y) : Prop where
-  top : Z.TopColumn
-
 class ProjectiveHigh (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) : Prop where
   decomposition : Z.HighestSplitting P c
 

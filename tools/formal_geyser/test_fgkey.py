@@ -17,6 +17,80 @@ from geyserkey import clients, measure, queue, references, report, verify, worke
 HERE = Path(__file__).resolve().parent
 
 
+class ResumeVerificationTests(unittest.TestCase):
+    def setUp(self):
+        d = TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        self.run = Path(d.name) / ("a" * 24)
+        for folder in ("candidates", "diagnostics", "verify-driver"):
+            (self.run / folder).mkdir(parents=True)
+        self.req = dict(project=d.name, revision="1" * 40, mode="paper", batch=queue.digest({}))
+        self.rev = "2" * 40
+        self.file = self.run / "candidates" / "lemma.lean"
+        self.file.write_bytes(b"checked")
+        gen = dict(rows=[dict(id="lemma", source=queue.sha(self.file.read_bytes()))])
+        self.extra = dict(generation=queue.digest(gen), exclude=[], review="3" * 64)
+        self.old = dict(run=self.run.name, phase="verify", request=queue.digest(self.req), **self.extra)
+        for name, data in [("verify.order", self.old), ("verify.job", {"job": "51"}),
+                           ("batch.json", {}), ("generate.json", gen)]:
+            queue.save(self.run / name, data)
+        self.job = dict(job="51", state="FAILED", partition="cpu", account="yushilingroup",
+                        name="fgk-verify-" + self.run.name)
+        self.enterContext(patch.object(fgkey, "state", return_value=self.job))
+        self.git = self.enterContext(patch.object(fgkey.subprocess, "run", return_value=SimpleNamespace(returncode=0)))
+
+    def resume(self):
+        fgkey.resume_verification(self.run, self.req, self.rev, self.extra)
+
+    def test_build_pin(self):
+        seed = dict(path="registered", sha256="a" * 64)
+        staged = dict(env="same", build=None)
+        original = dict(env="same", build=seed)
+        self.assertEqual(verify.project_build(staged, original, "a" * 64), original)
+        self.assertIsNone(staged["build"])
+        for invalid in (staged, dict(original, env="different"), dict(original, build=dict(seed, sha256="b"*64))):
+            with self.assertRaisesRegex(ValueError, "Unregistered"):
+                verify.project_build(staged, invalid, "a" * 64)
+
+    def test_preserves_failure(self):
+        self.resume()
+        saved = self.run / "failed-verifications/51"
+        self.assertEqual(queue.read(saved / "verify.order"), self.old)
+        self.assertEqual(self.extra["failures"][0]["order"], queue.digest(self.old))
+        self.assertEqual(self.extra["failures"][0]["revision"], self.req["revision"])
+        self.assertEqual(self.extra["verify_revision"], self.rev)
+        self.assertEqual(self.file.read_bytes(), b"checked")
+        self.assertFalse((self.run / "verify.job").exists())
+        self.assertEqual(self.git.call_count, 2)
+
+    def test_refuse_unconfirmed_or_finished(self):
+        for state in ("unconfirmed", "absent", "RUNNING", "PENDING", "COMPLETED"):
+            self.job["state"] = state
+            with self.subTest(state=state), self.assertRaises(ValueError):
+                self.resume()
+        self.job["state"] = "FAILED"
+        queue.save(self.run / "verify.json", {})
+        with self.assertRaises(ValueError):
+            self.resume()
+        self.assertTrue((self.run / "verify.job").is_file())
+
+    def test_reject_changed_inputs(self):
+        for key, value in (("generation", "changed"), ("review", "changed"), ("exclude", ["lemma"])):
+            with patch.dict(self.extra, {key: value}), self.assertRaises(ValueError):
+                self.resume()
+        self.rev = "HEAD"
+        with self.assertRaises(ValueError):
+            self.resume()
+        self.rev = "4" * 40
+        self.git.return_value = SimpleNamespace(returncode=1)
+        with self.assertRaisesRegex(ValueError, "descendant"):
+            self.resume()
+        self.file.write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "Candidate"):
+            self.resume()
+        self.assertTrue((self.run / "verify.order").exists())
+
+
 def packet(*ids):
     return dict(mode="calibration", imports=["Init"],
                 tasks=[dict(id="t" + str(i), family="identity", binders="(x : Nat)",

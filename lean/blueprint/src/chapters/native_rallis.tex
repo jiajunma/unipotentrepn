@@ -3725,3 +3725,227 @@ of coinvariants have the Hausdorff quotient topology.
   is the identity. The full determinant is one above the
   identity. Apply the source relation on pure tensors.
 \end{proof}
+
+\begin{lemma}[Full lifts and ordinary integral quotients]
+  \label{lem:native_rallis_deck_integrals}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.section_open, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.quotient_inverse, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.quotient_intertwines}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.quotient_value}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.along, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.along_pure, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.section_tensor}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.quotient_tensor}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.full_equiv}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.along_open, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.along_commutes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.along_pull}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.LiftEquiv, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.radical_equiv}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.integral_projection, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.projected_coefficient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.first_equiv}
+  \leanok
+  \uses{lem:native_rallis_deck_twist}
+  Let $(P,Q)$ be the genuine projections and twist the first
+  representation by a unitary character trivial on the defining
+  kernel. For the prescribed normalized oscillator the full
+  lifts before and after projection are topologically equivalent.
+  For any two ordinary matrix integrals for these respective
+  pairs, the maps induced by $P\otimes 1$ and $Q\otimes 1$ on
+  the two radical quotients are equivariant topological
+  equivalences preserving the reduced pairing.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On full lifts take the maps induced by projection and
+  inclusion. The vacuum calculation proves one inverse identity
+  on pure tensors, and the section identity proves the other.
+  The first integral factors through the full lift. Insert $P$
+  in the first variable and move it across the pairing using
+  adjointness. On pure tensors the resulting value is exactly
+  that of the restricted integral at the two projections.
+  Extend by continuity. Both tensor maps have continuous
+  linear sections, hence are open surjections. Each radical is
+  the inverse image of the reduced radical. Apply the quotient
+  isomorphism on both sides and commute the tensor maps with
+  the target action.
+\end{proof}
+
+\begin{theorem}[Two successive integrations on the original source]
+  \label{thm:native_rallis_deck_outputs}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.First, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.first_comparison, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.Second}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.second_comparison, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.second_equiv}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.class_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.LiftEquiv.classes}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.along_symm, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.change_full}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.reading_iff}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.separated, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.full_classes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.first_reading}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.second_classes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.second_reading}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.uniform_sub, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.sourceCover, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.test}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.second_class, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.measurements}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.count_sub, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.exact_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.outputs}
+  \leanok
+  \uses{lem:native_rallis_deck_integrals}
+  On every normalized doubling diagram the second integral
+  quotients and their duals are identified under the two
+  equivalences of the first quotients. The full and integral
+  classes and the two measured triples agree in both directions.
+  For the simultaneous family, strong continuity and the
+  ordinary bound $\mu>-\kappa-1$ give equivalence of the output
+  assertions on all integral choices.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The coefficient for the outer integration is the reduced
+  pairing of the first integral with the first action.
+  Consequently it agrees on corresponding representatives.
+  Apply the two radical comparisons again, with the inverse
+  equivalences as sections. Functoriality also identifies the
+  full lift of the first quotient. Exactness and the zero class
+  of the zero module transport the assigned classes. This
+  transports the inequalities and the readings on one common
+  iteration. Use the ordinary estimates separately on each
+  family. No choice of majorants or seminorms needs to agree.
+\end{proof}
+
+\begin{lemma}[Filtration of the genuine direct summand]
+  \label{lem:native_rallis_deck_bound}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.projected_image}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.class_of_bound, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.projected_class, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.projected_of_ranks}
+  \leanok
+  \uses{lem:native_rallis_deck_twist}
+  Let a Casselman--Wallach representation have a good filtration
+  whose symbols are killed by the $n$-th power of the orbit ideal.
+  Its genuine projection admits a good filtration with the same
+  bound. There is a unique assigned class on this summand.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the image filtration under the equivariant projection.
+  The section gives surjectivity and compact averaging lifts the
+  compact finite vectors. The induced graded map is onto, so the
+  same ideal power kills the image. Covariance and the genuine
+  sign give the required algebraic action on its symbols.
+  Apply the actual assignment and its independence of filtration.
+\end{proof}
+
+\begin{theorem}[The mixed source in Lemma 10.6]
+  \label{thm:native_rallis_deck_mixed}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.mixed_total, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_mixed}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_mixed_outputs, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_mixed_orbit}
+  \leanok
+  \uses{thm:native_rallis_deck_outputs,lem:native_rallis_deck_bound}
+  Take the prescribed rows at $\mu>-\kappa-1$. For a bounded
+  contragredient pair use the ranks, source span and real
+  induction comparison on the genuine summand. Then the original
+  second quotients give the weak sum over ordinary signatures,
+  provided their classes have been measured and, in types $C$
+  and $\widetilde C$, each second weak class is bounded by the
+  corresponding prediction. The ranks may have multiplicities.
+  A marked orbit reading on the genuine summand supplies both
+  actual triples and their equalities under the same real
+  induction hypothesis.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the total comparison on the projected pair. Equivalence
+  of the actual second readings transfers the total to the original
+  integrals. Separate the two determinant tests with their
+  respective upper estimates. In the marked case use the bounds
+  on both full lifts on the projected pair, then transport the
+  measurements and outputs back. The normalized induction
+  comparison remains a hypothesis.
+\end{proof}
+
+\begin{lemma}[The smaller oscillator quotient in type $C^*$]
+  \label{lem:native_rallis_boundary_support}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.shift_tails, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.shift_strict, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.extension_exponent}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.common_exponent}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.Supported}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.middle, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.outer, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.descent}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.spare, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.sizes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.doubled_tails}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.Supported.mono, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.Supported.ranks, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.Supported.zero}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.smaller_ranks}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.lower_bound, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.lower_strict}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.supported_sum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.quotient_bound, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.quotient_strict}
+  \leanok
+  \uses{thm:native_rallis_complete}
+  In the regular descent of Lemma 10.6 let the columns be
+  $(\kappa,\lambda)$, with $\lambda$ the list of remaining
+  columns. Assume an assigned class on the source. On the smaller
+  pair in Theorem 7.12(d), both the iterated full lifts and their
+  joint quotient satisfy the rank bounds of
+  $(\kappa+2,\kappa-2,\lambda)$. A power of the ideal of these
+  bounds annihilates their symbols. Every weak reading at the
+  doubled orbit vanishes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Quaternionic parity and regular descent give $\kappa\ge2$.
+  The first dimension difference is $\kappa-2$ and the second
+  is $\kappa+2$. Apply the two full lift power bounds in this
+  order. The ranks are sums of tails, so the intermediate lists
+  need no sorting. The doubled list has the tail sums of
+  $(\kappa,\kappa,\lambda)$. The first power has a strict gap
+  of two and every other power has the same bound. This includes
+  a smaller space of dimension zero. Embed the graded module of
+  a finite product in the product of the graded modules and take
+  a common exponent. The symbol map for the quotient filtration
+  is surjective. The first rank bound now excludes every point
+  of the doubled orbit from the support.
+\end{proof}
+
+\begin{lemma}[Constructing the middle filtration]
+  \label{lem:native_rallis_boundary_middle}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.InducedCharts.weak_action, BMSZ.Theory.GoodIntegral.Directional.InducedCharts.differential}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.Supported.all, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.extension_power}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.supported_extension, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.reading}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.marked_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.assigned_extension}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.compare_marked, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.compare_weak}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.third_assigned, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.third_reading}
+  \leanok
+  \uses{lem:native_rallis_boundary_support,lem:native_rallis_star_images}
+  Suppose that the upper action has an assigned class and the
+  third term is a quotient as above. On a genuine middle section
+  space with the indicated weak derivatives there is a good
+  filtration, and the entire marked class agrees with that of
+  the upper action. The same assertion holds for weak readings.
+  A normalized chart supplies the required derivatives.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differentiate the smooth profiles in the compact chart topology.
+  Lift a finite generating space of the quotient by compact
+  averaging and adjoin the generators of the upper action.
+  On a good filtration of the middle term take the intersection
+  filtration on the kernel and the image filtration on the
+  quotient. The graded maps are exact. If the two exponents are
+  $a,b$, the $b$-th power sends the middle module into the
+  kernel, which the $a$-th power kills. Independence of the
+  power condition under change of good filtration applies on
+  both ends. The genuine sign gives the graded extension on the
+  middle term. Its class minus the upper class is the class of
+  the cokernel. This effective class has zero weak image, hence
+  empty support even before forgetting the marks.
+\end{proof}
+
+\begin{theorem}[Normalized sections in the quaternionic case of Lemma 10.6]
+  \label{thm:native_rallis_boundary_sections}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.star_chart}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.star_of_bounds, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.star_section_readings}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.of_reading, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Boundary.every_filtration}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.star_power, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.star_test}
+  \leanok
+  \uses{lem:native_rallis_boundary_middle,thm:native_rallis_all_blocks,thm:levi_section_lower}
+  Take the prescribed $C^*$ rows with regular descent and a
+  Casselman--Wallach contragredient pair at $\mu>-\kappa-1$.
+  For an assigned source and measured second lifts the single
+  normalized section has the sum of the second weak classes.
+  For a multiplicity-free marked orbit source the readings exist
+  and every good filtration of the section satisfies the doubled
+  orbit ideal power bound. For any strictly positive weight the
+  lower estimate on this section is then equivalent to the
+  asserted outputs of the two lifts.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the genuine sign from the source assignment. The integral
+  realization and closed image theorem give the strict sequence
+  on the chosen chart. Apply the preceding lemma to the sum of
+  the upper images. For a marked orbit source the two full lift
+  bounds provide those measurements. Compare filtrations on the
+  section and specialize the positive weight test to the unique
+  character. The numerical lower estimate is still required for
+  the unconditional equality in Lemma 10.6.
+\end{proof}

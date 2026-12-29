@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT = ROOT / "lean/blueprint/papers/translation_authors.tsv"
 NAMESPACE = "BMSZ.Counting.Analytic."
 MODULE = "CombUnipotent.Analytic."
+SCOPES = ((MODULE, NAMESPACE), ("CombUnipotent.Theory.JAMS", "BMSZ.Theory.Paper.JAMS.Family."))
 AUTHORS = {"codex": "GPT", "kimi": "Kimi", "codex-kimi": "Kimi"}
 FIELDS = ("series", "module", "declaration", "first_client", "final_client", "commit",
           "proof_sha256", "proof_lines")
@@ -84,14 +85,17 @@ def audit(rows, *, root=ROOT, git=False):
         first, client = row["first_client"], row["final_client"]
         check(client in AUTHORS and first in AUTHORS and (first == client or client == "codex"),
               "Unknown attribution")
-        check(module.startswith(MODULE) and ID.fullmatch(module[len(MODULE):])
-              and declaration.startswith(NAMESPACE), "Unexpected module or namespace")
+        # Each module prefix is paired with its own declaration namespace.
+        namespace = next((ns for prefix, ns in SCOPES
+                          if module.startswith(prefix) and ID.fullmatch(module[len(prefix):])
+                          and declaration.startswith(ns)), None)
+        check(namespace is not None, "Unexpected module or namespace")
         check(declaration not in seen, "Duplicate theorem " + declaration)
         seen.add(declaration)
         path = Path("lean", *module.split(".")).with_suffix(".lean")
         if path not in files:
             files[path] = (root / path).read_text(encoding="utf8")
-        name = declaration[len(NAMESPACE):]
+        name = declaration[len(namespace):]
         record = proof_record(files[path], name)
         check(record["proof_sha256"] == row["proof_sha256"]
               and record["proof_lines"] == int(row["proof_lines"]), "Changed proof " + name)

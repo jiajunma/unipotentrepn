@@ -2614,6 +2614,124 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   the compact subgroups and measures. A continuous homomorphism
   preserves each one-parameter subgroup, also on the cover.
 \end{proof}
+\begin{theorem}[The two real velocities of a complex test curve]
+  \label{thm:am_test_curve}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.complex_real_expansion, BMSZ.Counting.Symmetric.Marked.Cartan.complex_times_scalar, BMSZ.Counting.Symmetric.Marked.Cartan.real_derivative_values, BMSZ.Counting.Symmetric.Marked.Cartan.complex_of_real_derivative, BMSZ.Counting.Symmetric.Marked.Cartan.complex_test_apply, BMSZ.Counting.Symmetric.Marked.Cartan.map_test_velocity, BMSZ.Counting.Symmetric.Marked.Cartan.imaginary_coefficient}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.real_test_cast, BMSZ.Counting.Symmetric.Marked.Cartan.complex_test_join, BMSZ.Counting.Symmetric.Marked.Cartan.ComplexTestCurve, BMSZ.Counting.Symmetric.Marked.Cartan.map_test_curve, BMSZ.Counting.Symmetric.Marked.Cartan.real_coefficient_velocities, BMSZ.Counting.Symmetric.Marked.Cartan.coefficient_derivative_iff, BMSZ.Counting.Symmetric.Marked.Cartan.integrated_curve_derivative}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.integrates_curve_derivative}
+  \leanok
+  Let $p\colon\mathbb C\to A$ pass through the identity at zero.
+  Suppose that for every smooth real test $u$, $u\circ p$ is
+  real differentiable at zero, with derivative on $1,i$ given
+  by $(Xu)(1),(Yu)(1)$ for two left invariant derivations $X,Y$.
+  This condition is preserved under smooth group maps, with
+  the two derivations mapped by the differential.
+  If a complex coefficient $f$ has differentials $z,w$ along
+  $X,Y$, then $f\circ p$ has complex derivative $d$ at zero
+  precisely when $z=d$ and $w=i\,d$.
+
+  In the complex group of a real setting, suppose $Y$ corresponds
+  to $i$ times the image of $X$ under the Lie identification.
+  A representation whose coefficient differential is given by
+  a complex linear operator map then has the predicted complex
+  derivatives on this curve. This applies to every integration
+  witness in the analytic lattice test.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pull back each real test by the smooth group map and apply
+  the chain identity at one. For the coefficient, write
+  $f=u+iv$ using global real smooth tests. Uniqueness of the
+  two parts permits using the same $u,v$ for both velocities.
+  Their derivatives give a real linear map taking $1,i$ to
+  $z,w$. The map is multiplication by $d$ exactly for the
+  two stated values, by expansion in this real basis.
+  Restriction of scalars and uniqueness of derivatives prove
+  both directions. Complex linearity gives the second value
+  for every coefficient of the representation.
+\end{proof}
+\begin{theorem}[The matrix class equations on the full coset]
+  \label{thm:am_coset_classes}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.lattice_tensor_pull, BMSZ.Counting.Symmetric.Marked.Cartan.lattice_tensor_derivative, BMSZ.Counting.Symmetric.Marked.Cartan.lattice_tensor_add, BMSZ.Counting.Symmetric.Marked.Cartan.lattice_tensor_zero, BMSZ.Counting.Symmetric.Marked.Cartan.coset_class_read, BMSZ.Counting.Symmetric.Marked.Cartan.matrix_shift_rebase, BMSZ.Counting.Symmetric.Marked.Cartan.cosetTensor}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.cosetTensor_label, BMSZ.Counting.Symmetric.Marked.Cartan.cosetTensor_add, BMSZ.Counting.Symmetric.Marked.Cartan.cosetTensor_zero, BMSZ.Counting.Symmetric.Marked.Cartan.cosetTensorTest, BMSZ.Counting.Symmetric.Marked.Cartan.cosetMatrixTest, BMSZ.Counting.Symmetric.Marked.Cartan.MatrixCosetFamily, BMSZ.Counting.Symmetric.Marked.Cartan.matrix_test_label}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.matrix_test_translate, BMSZ.Counting.Symmetric.Marked.Cartan.matrix_central_test, BMSZ.Counting.Symmetric.Marked.Cartan.matrixGrid_iff, BMSZ.Counting.Symmetric.Marked.Cartan.matrixCoset_iff, BMSZ.Counting.Symmetric.Marked.Cartan.matrixCosetEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.matrixCosetEquiv_apply, BMSZ.Counting.Symmetric.Marked.Cartan.matrixCosetEquiv_symm}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.matrixFamily_rebase}
+  \leanok
+  \uses{thm:am_coset_chart,thm:am_class_family,thm:am_root_correction,thm:am_monomial}
+  Fix a complex basis $B$, a numbering $a$, a doubled origin
+  $w$ and a linear group action. Take the actual line
+  centralizer, any choice of test directions and phase,
+  a subgroup for the compact root test and a specified
+  scalar condition. At a point $\mu$ of the full integral
+  coset require the coefficient differential $\mu+\Delta$,
+  where $\Delta$ is the matrix correction from the two root
+  sums. For each $b\in Q$ require the class at $\mu+b$ to
+  be the tensor twist by the restriction of the integral
+  character of $b$. These equations, together with the
+  scalar test on all representatives, give exactly the
+  integer-indexed class families. Changing $w$ to $w+2b_0$
+  replaces the class at index $\nu$ by that at $b_0+\nu$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Invert the integral label equivalence to define the tensor
+  character for every $b$. Its restriction is multiplicative
+  under addition of lattice elements and has the prescribed
+  differential on the complex Cartan. On $c_{a,w}(\nu)$ the
+  differential test is the matrix shift. At the translated
+  point it changes by the functional $b$ since the two root
+  sums are fixed. The scalar test is unchanged.
+  Pull back by $c_{a,w}$ and reconstruct by its inverse.
+  The two translation identities for this chart give the
+  tensor equation and the asserted change of origin.
+\end{proof}
+\begin{theorem}[Derivatives of regular matrix coefficients]
+  \label{thm:am_regular_entry}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.complex_differential_sum, BMSZ.Counting.Symmetric.Marked.Cartan.complex_differential_sub, BMSZ.Counting.Symmetric.Marked.Cartan.complex_smooth_inverse, BMSZ.Counting.Symmetric.Marked.Cartan.differential_vanishing_factor, BMSZ.Counting.Symmetric.Marked.Cartan.matrix_dual_expansion, BMSZ.Counting.Symmetric.Marked.Cartan.matrix_inverse_difference, BMSZ.Counting.Symmetric.Marked.Cartan.product_on_end}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.matrixAlgebra_induction, BMSZ.Counting.Symmetric.Marked.Cartan.entry_on_end, BMSZ.Counting.Symmetric.Marked.Cartan.EntryDifferentials, BMSZ.Counting.Symmetric.Marked.Cartan.entry_difference_differential, BMSZ.Counting.Symmetric.Marked.Cartan.inverse_entry_differential, BMSZ.Counting.Symmetric.Marked.Cartan.MatrixDifferential, BMSZ.Counting.Symmetric.Marked.Cartan.matrix_differential_add}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.matrix_differential_mul, BMSZ.Counting.Symmetric.Marked.Cartan.matrix_generator_differential, BMSZ.Counting.Symmetric.Marked.Cartan.matrixAlgebra_differential, BMSZ.Counting.Symmetric.Marked.Cartan.regular_coefficient_differential}
+  \leanok
+  Let $g$ be a homomorphism from a smooth group to
+  $\mathrm{GL}(V)$ for a finite dimensional complex vector space.
+  Assume every matrix entry has differential $L(T(X)v)$ at the
+  identity in every real direction $X$. The inverse entry has
+  differential $-L(T(X)v)$. For each coefficient of a representation
+  regular in the entries and inverse entries there is a single
+  complex linear form $P$ on $\operatorname{End}(V)$ giving its
+  differential $P(T(X))$ in every direction.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Expand $L((g-1)g^{-1}v)$ in a finite basis. In each summand the
+  factor from $g-1$ vanishes at the identity. The product rule leaves
+  the expansion of $L(T(X)v)$. Subtract from $L(v)$ for the inverse.
+  The constant, sum and product rules now give the result by
+  induction on the algebra generated by the two sets of entries.
+\end{proof}
+\begin{theorem}[Real Lie algebra equations from matrix coefficients]
+  \label{thm:am_real_equation}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.complex_differential_conj, BMSZ.Counting.Symmetric.Marked.Cartan.differential_form_product}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.semilinear_conjugate_dual, BMSZ.Counting.Symmetric.Marked.Cartan.differential_conjugate_equation, BMSZ.Counting.Symmetric.Marked.Cartan.centralizer_equation, BMSZ.Counting.Symmetric.Marked.Cartan.differential_hermitian_right, BMSZ.Counting.Symmetric.Marked.Cartan.differential_form_sum, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_form_constant, BMSZ.Counting.Symmetric.Marked.Cartan.sheet_linear_preserves}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.differential_semilinear, BMSZ.Counting.Symmetric.Marked.Cartan.linear_differential_mem, BMSZ.Counting.Symmetric.Marked.Cartan.differential_hermitian, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_differential_mem, BMSZ.Counting.Symmetric.Marked.Cartan.sheet_differential_mem}
+  \leanok
+  Suppose the coefficients of a group homomorphism into
+  $\mathrm{GL}(V)$ have differential given by an endomorphism $T$
+  in one real direction. If the homomorphism commutes with a fixed
+  conjugate linear map $J$, then $T$ commutes with $J$. If it preserves
+  a Hermitian form on a finite dimensional $V$, then
+  $B(Tv,w)+B(v,Tw)=0$. This applies to the real and quaternionic
+  models and the matrix projections of both unitary groups.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pair the equation for $J$ with a linear functional and use the
+  conjugate of the composite as a complex linear functional.
+  In the Hermitian case expand the first vector in a basis,
+  differentiate the products of its coordinates with the conjugate
+  linear coefficients of the second vector, and sum. Equate the
+  result with the zero differential of the constant pairing.
+  Apply this to the preservation equation on the defining group.
+\end{proof}
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}

@@ -19,12 +19,11 @@ variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Wei
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
   [N : BMSZ.LocalAssumptions.VermaNumbers Z]
   [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
-  [Top : BMSZ.LocalAssumptions.VermaTop Z]
   [Tw : BMSZ.LocalAssumptions.Twisting Z]
   [BG : BMSZ.LocalAssumptions.ProjectiveHigh Z P c]
 
 
-include N W Top Tw BG in
+include N W Tw BG in
 theorem strict_ideal (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl)
     (hu : Disjoint (R.descents lam u) (Q.wall lam q : Set _))
     (hv : Disjoint (R.descents lam v) (Q.wall lam q : Set _))
@@ -35,7 +34,7 @@ theorem strict_ideal (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl
       (fun he ↦ h.not_ge ((Z.wall_order P c lam q hd v u hu).mp he))
   simpa only [wallIdeal,ite_eq_left hu,ite_eq_left hv] using e
 
-include N W Top Tw BG in
+include N W Tw BG in
 theorem strict_AV (u v : R.weyl) (h : Z.leftSpan P c lam v < Z.leftSpan P c lam u) :
     P.familyAV c lam (Z.irreducible P c lam v) ⊂ P.familyAV c lam (Z.irreducible P c lam u) := by
   obtain ⟨p,hr,hd⟩ := Q.regular lam R.root_geometry

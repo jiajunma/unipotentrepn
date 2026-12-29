@@ -77,6 +77,159 @@
   Expand the definition of unitarizability to obtain the form.
 \end{proof}
 
+\section{Definite signatures in the two unitary rows}
+
+\begin{theorem}[The compact image of a simple action]
+  \label{thm:jams_compact_image}
+  \lean{BMSZ.Theory.Paper.JAMS.CompactRow.inverse_coefficient_continuous, BMSZ.Theory.Paper.JAMS.CompactRow.coefficient_map_exists, BMSZ.Theory.Paper.JAMS.CompactRow.coefficient_at_one}
+  \lean{BMSZ.Theory.Paper.JAMS.CompactRow.coefficient_translate, BMSZ.Theory.Paper.JAMS.CompactRow.compact_l2_pair, BMSZ.Theory.Paper.JAMS.CompactRow.compact_l2_detect}
+  \lean{BMSZ.Theory.Paper.JAMS.CompactRow.compact_translate_pair, BMSZ.Theory.Paper.JAMS.CompactRow.compact_image_unitary}
+  \lean{BMSZ.Theory.Paper.JAMS.specialA_compact_image}
+  \leanok
+  Let $X$ be a topologically simple representation of $G$ on a
+  complex Fr\'echet space, with each operator continuous. Suppose
+  $i\colon K\to G$ is a homomorphism from a compact Hausdorff group,
+  all $K$-orbits are continuous and each operator of $G$ is the
+  operator of some $i(k)$. There is a continuous positive definite
+  invariant Hermitian form on $X$. For a special action of type A
+  the orbit condition follows from continuity of $i$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a vector $v\ne0$ and a continuous linear functional $L$
+  with $L(v)\ne0$. The compact family of operators is pointwise
+  bounded by continuity of each orbit. Uniform boundedness gives
+  joint continuity of the action. Hence
+  \[
+    (Tx)(k)=L(X(i(k^{-1}))x)
+  \]
+  defines a continuous linear map to $C(K,\mathbb C)$. Compose it
+  with the canonical map to $L^2(K)$ for left Haar measure.
+  The image of $v$ is nonzero since $(Tv)(1)\ne0$ and Haar measure
+  is positive on every nonempty open set. Acting by $i(a)$ replaces
+  $k$ by $a^{-1}k$. Thus the pulled back inner product is invariant
+  under $K$ and hence under $G$. Its radical is the kernel of the
+  Hilbert space map, a proper closed invariant subspace. Simplicity
+  makes it zero. The Fr\'echet and orbit conditions for type A
+  occur in the smoothness test of Definition~\ref{def:jams_action}.
+\end{proof}
+
+\begin{theorem}[Compactness for both determinant phases]
+  \label{thm:jams_definite_group}
+  \lean{BMSZ.Theory.Paper.JAMS.CompactRow.definite_sign, BMSZ.Theory.Paper.JAMS.CompactRow.definite_gram, BMSZ.Theory.Paper.JAMS.CompactRow.phase_unitary}
+  \lean{BMSZ.Theory.Paper.JAMS.CompactRow.form_continuous, BMSZ.Theory.Paper.JAMS.CompactRow.isometry_closed, BMSZ.Theory.Paper.JAMS.CompactRow.phase_closed}
+  \lean{BMSZ.Theory.Paper.JAMS.CompactRow.ambient_compact, BMSZ.Theory.Paper.JAMS.CompactRow.in_unitary_range, BMSZ.Theory.Paper.JAMS.CompactRow.positive_columns}
+  \lean{BMSZ.Theory.Paper.JAMS.CompactRow.definite_matrix, BMSZ.Theory.Paper.JAMS.CompactRow.signature_group_closed, BMSZ.Theory.Paper.JAMS.CompactRow.signature_group_compact}
+  \leanok
+  For $p=0$ or $q=0$ the matrix group in
+  Definition~\ref{def:jams_action} is compact for either phase
+  condition, including $p=q=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  All basis vectors have the same sign. Cancel that sign from the
+  form identity and test on pairs of coordinate vectors to obtain
+  $A^*A=1$. The determinant has modulus one, so both the ordinary
+  phase $1$ and every solution of $z^2=\det A$ lie in the circle.
+  The form and phase equations define a closed subset in the product
+  of matrix units and scalar units. It lies in the compact image of
+  the unitary matrices times the circle, since taking a unitary
+  element to its unit uses the continuous adjoint for the inverse.
+  The argument needs no basis vector when the index set is empty.
+\end{proof}
+
+\begin{definition}[The two remaining unitary assertions]
+  \label{def:jams_indefinite}
+  \lean{BMSZ.Theory.Paper.JAMS.IndefiniteUnitaryStatement}
+  \leanok
+  \uses{def:jams_target}
+  Restrict the unitary assertion to $p,q>0$, retaining both
+  phase conditions, all dual partitions and the genuine test on
+  the determinant cover.
+\end{definition}
+
+\begin{theorem}[Theorem 2.1 for definite unitary signatures]
+  \label{thm:jams_compact_unitary}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_unitary, BMSZ.Theory.Paper.JAMS.unitary_iff_indefinite}
+  \leanok
+  \uses{thm:jams_compact_image,thm:jams_definite_group,def:jams_indefinite}
+  Every special action in (2.2) on $\mathrm U(p,0)$ or
+  $\mathrm U(0,q)$, and every genuine special action on either
+  determinant cover, is unitarizable. The full unitary assertion is
+  equivalent to Definition~\ref{def:jams_indefinite}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the definite cases take the compact group to be the original
+  group and $i$ the identity. Apply the compact image theorem to the
+  given simple action itself. For all other signatures both indices
+  are positive. Conversely, restrict the full assertion to this
+  range. The argument does not require a choice of representatives
+  or a count of nonempty packets.
+\end{proof}
+
+\section{Real rank zero in the six classical rows}
+
+\begin{lemma}[The full compact inverse image]
+  \label{lem:jams_classical_compact}
+  \lean{BMSZ.Theory.Paper.JAMS.CompactRow.rank_zero_iff, BMSZ.Theory.Paper.JAMS.CompactRow.coord_vanishes, BMSZ.Theory.Paper.JAMS.CompactRow.compact_preimage_iff}
+  \lean{BMSZ.Theory.Paper.JAMS.CompactRow.compact_of_full_subgroup, BMSZ.Theory.Paper.JAMS.rank_zero_compact}
+  \leanok
+  In the conventions for $p,q$ of Table 2.1, the real rank of
+  a valid classical signature is zero precisely when $p=0$ or
+  $q=0$, or the kind is $\mathrm D^*$ with $p=q=1$.
+  The standard group is then compact, including the full kernel
+  of its projection to the matrix group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In types $\mathrm B,\mathrm D$ take the minimum of the two
+  indices. For $\mathrm C$ and the metaplectic group the rank is
+  $p=q$. In $\mathrm C^*$ it is the minimum of the two halved
+  even indices. In $\mathrm D^*$ it is $\lfloor p/2\rfloor$ with
+  $p=q$. At rank zero every Cartan coordinate is the empty tuple.
+  The zero fibre on the matrix group is its compact subgroup.
+  The compact subgroup of the standard group is the inverse
+  image of that subgroup. Its continuous inclusion is therefore
+  surjective and its image is compact.
+\end{proof}
+
+\begin{definition}[Positive real rank]
+  \label{def:jams_positive_classical}
+  \lean{BMSZ.Theory.Paper.JAMS.PositiveRankClassicalStatement}
+  \leanok
+  Restrict the six classical assertions of Theorem~\ref{thm:jams_families}
+  to signatures of strictly positive real rank. Keep the entire
+  dual orbit condition, the same action and the genuine condition.
+\end{definition}
+
+\begin{theorem}[Classical unitarity at real rank zero]
+  \label{thm:jams_classical_rank}
+  \lean{BMSZ.Theory.Paper.JAMS.CompactRow.unitary_on_compact_classical, BMSZ.Theory.Paper.JAMS.compact_classical, BMSZ.Theory.Paper.JAMS.classical_iff_positive_rank}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_reduction}
+  \leanok
+  \uses{lem:jams_classical_compact,def:jams_positive_classical,thm:jams_compact_image,thm:jams_compact_unitary,thm:jams_families}
+  For every partition in the domain of (2.2), each special
+  action on one of the six standard groups at real rank zero
+  is unitarizable. The full classical assertion is equivalent to
+  Definition~\ref{def:jams_positive_classical}. Consequently the
+  independent Theorem 2.1 is equivalent to the linear assertions,
+  the two indefinite unitary assertions and this positive-rank
+  classical assertion together.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:jams_classical_compact}. The given
+  Casselman--Wallach hypothesis supplies the complete metrizable
+  locally convex space and continuous vector orbits. Use the
+  identity homomorphism in the compact coefficient construction
+  of the preceding section. It gives a continuous invariant
+  positive definite form on the given simple action. Restricting
+  to positive rank gives one implication. For the converse split
+  at rank zero and use this form there. Combine with
+  Theorem~\ref{thm:jams_compact_unitary} and the family split.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet

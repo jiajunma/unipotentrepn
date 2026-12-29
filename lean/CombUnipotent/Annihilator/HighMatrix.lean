@@ -22,11 +22,10 @@ variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Wei
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
   [N : BMSZ.LocalAssumptions.VermaNumbers Z]
   [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
-  [Top : BMSZ.LocalAssumptions.VermaTop Z]
   [Fintype (R.integralGroup lam)]
   {q p : Q.Q} {s : Finset Q.Q} {E : s → MatrixLift D.U}
 
-include W H N Top in
+include W H N in
 theorem integral_value {J : Type} {M : J → Fibre D.U} (U : Products T M)
     (hs : Points lam q s) (hd : R.DominantWeight (lam+q.val))
     (hr : R.RegularWeight (lam+p.val)) (hdp : R.DominantWeight (lam+p.val))
@@ -42,14 +41,14 @@ theorem integral_value {J : Type} {M : J → Fibre D.U} (U : Products T M)
   rw [Z.integral_test P c lam U hs hd _ hv]
   exact Z.projective_value P c lam hs U hr hdp sep split live j hj x hx _
 
-omit W N Top in
+omit W N in
 include H A in
 theorem generalized_orbit (ν : B.Weight) (u : R.weyl) :
     Generalized (c.χ ν) (Y.obj (Z.label (u.val ν))) := by
   rw [(A.centre.2 c ν (u.val ν)).mpr ⟨u,rfl⟩]
   exact (H.classification c).2 _
 
-include W H N Top in
+include W H N in
 /-- The image on a highest weight simple is the regular evaluation of
 the corresponding integral test. -/
 theorem high_value (hs : Points lam q s) (hd : R.DominantWeight (lam+q.val))
@@ -65,7 +64,7 @@ theorem high_value (hs : Points lam q s) (hd : R.DominantWeight (lam+q.val))
   rw [Z.lemma_3_15 P c lam q hd,ite_eq_left hu]
   rfl
 
-omit W Top in
+omit W in
 include N in
 theorem detect_at (hr : R.RegularWeight (lam+p.val)) (v : R.integralGroup lam) :
     (Z.integralTest P c lam P v.val (Z.irreducible P c lam v.val)).val p ≠ 0 := by
@@ -75,7 +74,7 @@ theorem detect_at (hr : R.RegularWeight (lam+p.val)) (v : R.integralGroup lam) :
     (fun i ↦ (Y.simple i).1) p hr
   exact Subtype.ext he
 
-omit W Top in
+omit W in
 include N in
 theorem vanish_integral (u : R.integralGroup lam) (v : R.weyl)
     (hn : ¬ reach (V := Coh (P.system c.χ lam)) (Z.basis P c lam).action
@@ -83,7 +82,7 @@ theorem vanish_integral (u : R.integralGroup lam) (v : R.weyl)
     Z.integralTest P c lam P v (Z.irreducible P c lam u.val) = 0 :=
   (Z.integralBlock P c lam).vanish (Z.irreducible P c lam) (Z.integral_member P c lam u) hn
 
-include W H N Top in
+include W H N in
 /-- An inclusion of ideals forces the second integral label to be
 in the left span of the first. No real group hypothesis is used. -/
 theorem integral_converse [BG : BMSZ.LocalAssumptions.ProjectiveHigh Z P c]

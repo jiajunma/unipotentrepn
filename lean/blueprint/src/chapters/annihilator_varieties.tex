@@ -1598,6 +1598,46 @@
   This argument needs no continuity of the test representation.
 \end{proof}
 
+\begin{lemma}[Admissibility on every joint layer]
+  \label{lem:av_layer_admissible}
+  \lean{BMSZ.Counting.Continuation.AV.HCModule.compact_continuous, BMSZ.Counting.Continuation.AV.Composition.extend_factor, BMSZ.Counting.Continuation.AV.Composition.compact_respects, BMSZ.Counting.Continuation.AV.Composition.induced_compact, BMSZ.Counting.Continuation.AV.Composition.layer_tests, BMSZ.Counting.Continuation.AV.Composition.layer_admissible}
+  \leanok
+  \uses{lem:av_all_compact,lem:av_pair_layers,lem:av_layer_generated}
+  For any joint subquotient of a Harish-Chandra pair, every finite-dimensional
+  compact test has a finite-dimensional space of intertwiners into the layer.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The differential condition at the zero compact Lie vector gives continuous
+  matrix coefficients. Extend the quotient map of the numerator linearly and
+  choose a section valued in the numerator. Its kernel there is the intersection
+  of the two subspaces. Both the numerator and this intersection are invariant
+  under the compact group. The induced action agrees on projected vectors
+  with the compact generators of the joint quotient. Compact averaging now
+  passes the finite image bound to the quotient. Apply the finite test criterion.
+\end{proof}
+
+\begin{proposition}[Simple layers and detection in a real pair]
+  \label{prop:av_simple_pair_detection}
+  \lean{BMSZ.Counting.Continuation.AV.Composition.simplePair, BMSZ.Counting.Continuation.AV.Composition.simplePair_joint, BMSZ.Counting.Continuation.AV.Composition.simplePair_simple, BMSZ.Counting.Continuation.AV.RealLabels.simple_layer, BMSZ.Counting.Continuation.AV.RealLabels.series_of_detection}
+  \leanok
+  \uses{lem:av_layer_admissible,lem:av_layer_generated,lem:av_pair_differential,lem:av_pair_layers,lem:av_test_length,prop:av_pair_labels}
+  Every simple joint layer is a simple Harish-Chandra pair with the original
+  joint algebra action. Suppose a real pair has a finite-dimensional subspace
+  meeting every strict interval of joint invariant subspaces in a vector
+  of the upper space outside the lower one. It then has a finite pair
+  composition series for any exhaustive distinct simple labels.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Combine finite generation and local compact finiteness with admissibility
+  and the differential comparison. Equality on the two sets of generators
+  identifies the joint actions. Simplicity and exhaustivity identify every
+  simple layer. Joint invariance is equivalent to invariance under both
+  actions, so the detection lemma supplies a labelled series, which gives
+  the required pair series.
+\end{proof}
+
 \begin{definition}[The real category inputs]
   \label{def:av_globalization}
   \lean{BMSZ.Counting.Continuation.AV.SmoothModule, BMSZ.LocalAssumptions.RealCategory, BMSZ.Counting.Continuation.AV.GrowthWeight, BMSZ.Counting.Continuation.AV.Globalization, BMSZ.Counting.Continuation.AV.FiniteReal, BMSZ.Counting.Continuation.AV.RealExistence, BMSZ.Counting.Continuation.AV.RealTensorExistence, BMSZ.Counting.Continuation.AV.HCModule.RepS, BMSZ.Counting.Continuation.AV.HCModule.series_iff, BMSZ.LocalAssumptions.RealCategory.globalization, BMSZ.LocalAssumptions.RealCategory.labels, BMSZ.LocalAssumptions.RealCategory.tensors}
@@ -1869,6 +1909,72 @@
   Substitution and counting follow by induction on a list of factors.
   A class supported on one label is compared with a list of copies
   of that label by equality of multiplicities.
+\end{proof}
+
+\begin{lemma}[Separation of simple images at a wall]
+  \label{lem:av_wall_separation}
+  \lean{BMSZ.Counting.Continuation.AV.Translation.lift_support, BMSZ.Counting.Continuation.AV.Translation.back_support, BMSZ.Counting.Continuation.AV.Translation.one_or_none, BMSZ.Counting.Continuation.AV.Translation.of_separation}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.wall_component, BMSZ.Counting.Continuation.AV.Standards.wall_separation, BMSZ.Counting.Continuation.AV.Standards.wall_factor_orbit, BMSZ.Counting.Continuation.AV.Standards.wall_simple_image}
+  \leanok
+  \uses{lem:av_wall_ray,def:av_composition,thm:av_regular_translation}
+  Let $p$ be regular dominant and $z$ dominant in the same lattice coset.
+  Suppose two substitutions $A,B$ of lists of labels have the following
+  properties, with order in a list ignored.
+  The image of the factors of $M(up)$ under $A$ is the list for $M(uz)$.
+  The image of the factors of $M(uz)$ under $B$ contains $L(up)$ and
+  consists of factors of modules $M(vp)$ with $vz=uz$.
+  The composite $AB$ on $L(uz)$ has no label except $L(uz)$.
+  Then $A$ takes $L(up)$ to the empty list or to the singleton $L(uz)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $j$ occur in the image of $L(up)$. Some factor $i$ of
+  $M(uz)$ has $L(up)$ in its reverse image. The factors of this
+  row are in the orbit of $z$, so the composite condition gives $j=i$.
+  Apply the reverse support condition to a row with head $j$.
+  This yields a $v$ with $L(up)$ occurring in $M(vp)$ and $j=L(vz)$.
+  Linkage puts the relative Weyl element in the integral group.
+  The weak order lemma then gives $(uz,x)\leq(vz,x)$ for a strictly
+  positive test direction. A proper factor $L(vz)$ of $M(uz)$
+  would give the opposite strict inequality. Thus $vz=uz$ and the
+  multiplicity of the head bounds the length by one. The construction
+  of these substitutions and vanishing for the other lifts are separate
+  steps of Issue 48.
+\end{proof}
+
+\begin{lemma}[Returning weights over a wall]
+  \label{lem:av_back_fixes}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.distance_symm, BMSZ.Counting.Continuation.AV.Flag.Roots.distance_back, BMSZ.Counting.Continuation.AV.Flag.Roots.back_component, BMSZ.Counting.Continuation.AV.Flag.Roots.back_fixes}
+  \leanok
+  \uses{thm:av_regular_translation}
+  Suppose $p$ is regular dominant, $z$ is dominant and $z-p$ belongs
+  to the weight group. If $wp-p$ lies in the root lattice and
+  $\|wp-z\|^2\leq\|p-z\|^2$, then $wz=z$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The root lattice test puts $w^{-1}$ in the integral Weyl group at $p$.
+  If $w^{-1}z\neq z$, strict nearest-point comparison gives
+  $\|z-p\|^2<\|w^{-1}z-p\|^2=\|z-wp\|^2$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Projection of the tensor identity]
+  \label{lem:av_wall_projection}
+  \lean{BMSZ.Counting.Continuation.AV.Products.project_off, BMSZ.Counting.Continuation.AV.Products.project_on, BMSZ.Counting.Continuation.AV.Products.project_lists, BMSZ.Counting.Continuation.AV.Products.project_weights}
+  \leanok
+  \uses{def:av_composition}
+  A tensor operator followed by projection onto a central block
+  acts by a list of factors on each simple basis element. On a
+  coherent family of nonzero simple labels it sums the translates
+  whose parameters have the specified central character, with the
+  original weight multiplicities.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The tensor of a simple has a composition list. Projection keeps
+  or deletes each entry. Split the character multiset in the
+  coherence identity by the target central character. On these
+  two sums projection acts respectively by the identity and zero.
 \end{proof}
 
 \begin{lemma}[Evaluation on the wall, Counting 3.15]
@@ -2509,6 +2615,51 @@
   every primitive ideal has such a witness remains open.
 \end{proof}
 
+\begin{lemma}[Extracting a primitive ideal from a filtration]
+  \label{lem:av_primitive_layer}
+  \lean{BMSZ.Counting.Continuation.AV.Composition.prime_element, BMSZ.Counting.Continuation.AV.Composition.factor_intersection, BMSZ.Counting.Continuation.AV.Composition.factor_contains, BMSZ.Counting.Continuation.AV.Composition.primitive_layer}
+  \leanok
+  Let $M$ be a module over a complex algebra, $V$ a submodule with a
+  finite simple filtration and $W$ any submodule of $M$. Let $J$ be
+  the annihilator of a simple module. Suppose $JM\subseteq W$ and
+  every element carrying $V$ into $W$ belongs to $J$. Then some
+  filtration factor of $V$ has annihilator $J$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The zero module cannot satisfy the test. Remove the last factor
+  if the test still holds for its predecessor $U$. Otherwise take
+  $r\notin J$ with $rU\subseteq W$. The image of $V\cap W$ in
+  $V/U$ must vanish, since a nonzero image generates that factor
+  and would force $rV\subseteq W$. Hence $J$ kills the factor.
+  If $a$ kills it, then $rba\in J$ for every $b$. Acting on the
+  simple witness of $J$, a nonzero image of $a$ would generate
+  the witness and force $r\in J$. Thus $a\in J$.
+\end{proof}
+
+\begin{proposition}[The Verma quotient test for a primitive ideal]
+  \label{prop:av_verma_ideal_test}
+  \lean{BMSZ.Counting.Continuation.AV.Composition.idealImage, BMSZ.Counting.Continuation.AV.Composition.ideal_apply, BMSZ.Counting.Continuation.AV.Composition.ideal_stable, BMSZ.Counting.Continuation.AV.Composition.ideal_to_kernel, BMSZ.Counting.Continuation.AV.Standards.ideal_of_verma_quotient, BMSZ.Counting.Continuation.AV.Standards.head_ideal_test, BMSZ.Counting.Continuation.AV.Standards.ideal_iff_verma_quotient}
+  \leanok
+  \uses{lem:av_primitive_layer,thm:av_centre_theorem,thm:av_duflo_criterion}
+  For a primitive ideal $J$ at $\chi(\nu)$, the existence of a Weyl
+  representative with annihilator $J$ is equivalent to the existence
+  of a shifted weight $\eta$ for which every element sending
+  $M(\eta)$ into $JM(\eta)$ belongs to $J$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use the span of the ideal action as $W$ in the preceding lemma.
+  The composition series of the Verma module gives a label and the
+  centre identifies its orbit. Conversely take the weight of the
+  simple head with annihilator $J$. The maps on the two cyclic
+  generators induce the quotient since the relations of the first
+  generator kill the second. The span of the ideal action maps to
+  zero there. An element satisfying the test therefore kills the head.
+  The existence of a suitable Verma quotient for arbitrary $J$ is
+  still required in Issue 72.
+\end{proof}
+
 \begin{proposition}[The surviving Weyl representative for real pairs]
   \label{prop:av_duflo_real}
   \lean{BMSZ.Counting.Continuation.AV.ann_quotient_finite, BMSZ.Counting.Continuation.AV.finite_iff_ann_quotient, BMSZ.Counting.Continuation.AV.Standards.real_borel_iff, BMSZ.Counting.Continuation.AV.Standards.finite_live, BMSZ.Counting.Continuation.AV.Standards.finite_real_live, BMSZ.Counting.Continuation.AV.Standards.abelian_real_live}
@@ -2605,7 +2756,7 @@
 
 \begin{definition}[Block splittings]
   \label{def:av_splitting}
-  \lean{BMSZ.LocalAssumptions.VermaTop, BMSZ.LocalAssumptions.ProjectiveHigh, BMSZ.LocalAssumptions.ProjectiveReal, BMSZ.Counting.Continuation.AV.Points, BMSZ.Counting.Continuation.AV.Standards.TopColumn, BMSZ.Counting.Continuation.AV.Standards.multiplicity, BMSZ.Counting.Continuation.AV.Standards.Splits, BMSZ.Counting.Continuation.AV.Standards.HighestSplitting, BMSZ.Counting.Continuation.AV.Standards.SimultaneousSplitting, BMSZ.LocalAssumptions.VermaTop.top, BMSZ.LocalAssumptions.ProjectiveHigh.decomposition, BMSZ.LocalAssumptions.ProjectiveReal.simultaneous}
+  \lean{BMSZ.LocalAssumptions.ProjectiveHigh, BMSZ.LocalAssumptions.ProjectiveReal, BMSZ.Counting.Continuation.AV.Points, BMSZ.Counting.Continuation.AV.Standards.TopColumn, BMSZ.Counting.Continuation.AV.Standards.multiplicity, BMSZ.Counting.Continuation.AV.Standards.Splits, BMSZ.Counting.Continuation.AV.Standards.HighestSplitting, BMSZ.Counting.Continuation.AV.Standards.SimultaneousSplitting, BMSZ.LocalAssumptions.ProjectiveHigh.decomposition, BMSZ.LocalAssumptions.ProjectiveReal.simultaneous}
   \leanok
   \uses{lem:av_matrix,def:av_composition}
   Fix a dominant input $\nu$ and a regular dominant output $\eta$
@@ -2625,7 +2776,7 @@
   They concern modules individually. One uses the adjoints of the
   projective functors from the regular block, tested on $M(\eta)$.
   Compatibility with the full compact action is part of \#87.
-  A separate input \#85 says that
+  Theorem~\ref{thm:av_top_column} below proves that
   $[M(\xi):L(\eta)]=\delta_{\xi,\eta}$.
 \end{definition}
 
@@ -2700,9 +2851,9 @@
   \label{lem:av_tensor_column}
   \lean{BMSZ.Counting.Continuation.AV.SeparatingRows, BMSZ.Counting.Continuation.AV.sum_delta, BMSZ.Counting.Continuation.AV.weightSum_coord, BMSZ.Counting.Continuation.AV.sum_hits, BMSZ.Counting.Continuation.AV.sum_over_labels, BMSZ.Counting.Continuation.AV.SeparatingRows.kernel, BMSZ.Counting.Continuation.AV.cancel_rows, BMSZ.Counting.Continuation.AV.cancel_classes, BMSZ.Counting.Continuation.AV.Standards.pointLabel, BMSZ.Counting.Continuation.AV.Standards.point_injective, BMSZ.Counting.Continuation.AV.Standards.factor_label, BMSZ.Counting.Continuation.AV.Standards.verma_points, BMSZ.Counting.Continuation.AV.Standards.top_read, BMSZ.Counting.Continuation.AV.Standards.weight_entry, BMSZ.Counting.Continuation.AV.Standards.tensor_column}
   \leanok
-  \uses{def:av_splitting,def:av_character_inputs,lem:av_weight_linkage}
-  Assume the central orbit theorem,
-  the highest weight character results and \#85.
+  \uses{def:av_splitting,def:av_character_inputs,lem:av_weight_linkage,thm:av_top_column}
+  Use the central orbit theorem and the highest weight character results.
+  The top coordinate is computed by Theorem~\ref{thm:av_top_column}.
   Use linkage from Lemma~\ref{lem:av_weight_linkage}.
   With $d(z,y)=[M(z):L(y)]$ one has
   \[
@@ -2803,8 +2954,9 @@
   \leanok
   \uses{lem:av_integral_test,lem:av_wall_order,lem:av_projective_value}
   In addition to the hypotheses of the forward implication,
-  assume the highest weight block splitting \#86, the top column
-  \#85 and the integral block comparisons. At any dominant point,
+  assume the highest weight block splitting \#86 and the integral
+  block comparisons. The tensor calculation uses the proved highest
+  column. At any dominant point,
   if $v$ survives, then
   $I_u\subseteq I_v$ if and only if the left span of $v$
   is contained in that of $u$. Equality for two live labels
@@ -3287,11 +3439,29 @@
   ideal image in a simple module generates it.
 \end{proof}
 
+\begin{lemma}[Growth and inclusion of PBW supports]
+  \label{lem:av_pbw_growth}
+  \lean{BMSZ.Counting.Continuation.AV.PBW.dimension, BMSZ.Counting.Continuation.AV.PBW.growth_of_subset, BMSZ.Counting.Continuation.AV.PBW.dimension_le, BMSZ.Counting.Continuation.AV.PBW.dimension_mono}
+  \leanok
+  \uses{lem:av_symbol_dual,lem:av_detect_growth}
+  For every two-sided ideal $I$ let $d(I)$ be the least growth
+  exponent of the filtered quotient. Then $d(I)\leq n$ exactly
+  when the quotient has growth bounded by degree $n$. Inclusion
+  $\mathrm{AV}(I)\subseteq\mathrm{AV}(J)$ implies $d(I)\leq d(J)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The existence of a finite growth bound and monotonicity in the
+  exponent give the first assertion. Every dominant linear projection
+  of the smaller symbol support is dominant on the larger one.
+  Apply the growth criterion for these projections to the two supports.
+\end{proof}
+
 \begin{proposition}[Strictness in Counting 3.29]
   \label{prop:av_strict}
-  \lean{BMSZ.Counting.Continuation.AV.PBW.dimension, BMSZ.Counting.Continuation.AV.PBW.growth_of_subset, BMSZ.Counting.Continuation.AV.PBW.dimension_le, BMSZ.Counting.Continuation.AV.PBW.dimension_mono, BMSZ.Counting.Continuation.AV.PBW.dimension_lt, BMSZ.Counting.Continuation.AV.PBW.strict_variety, BMSZ.Counting.Continuation.AV.Standards.strict_ideal, BMSZ.Counting.Continuation.AV.Standards.strict_AV}
+  \lean{BMSZ.Counting.Continuation.AV.PBW.dimension_lt, BMSZ.Counting.Continuation.AV.PBW.strict_variety, BMSZ.Counting.Continuation.AV.Standards.strict_ideal, BMSZ.Counting.Continuation.AV.Standards.strict_AV}
   \leanok
-  \uses{lem:av_symbol_dual,lem:av_detect_growth,lem:av_converse}
+  \uses{lem:av_pbw_growth,lem:av_converse}
   For any prime $I$ and proper ideal $J$ in the filtered algebra
   with $I\subsetneq J$ one has $\mathrm{AV}(J)\subsetneq
   \mathrm{AV}(I)$. Consequently, under the hypotheses of the
@@ -3471,7 +3641,7 @@
   \label{lem:av_dimension}
   \lean{BMSZ.Counting.Continuation.AV.DualSpace.Dense, BMSZ.Counting.Continuation.AV.DualSpace.AtMost, BMSZ.Counting.Continuation.AV.DualSpace.Dimension, BMSZ.Counting.Continuation.AV.DualSpace.Dense.mono, BMSZ.Counting.Continuation.AV.DualSpace.AtMost.mono, BMSZ.Counting.Continuation.AV.DualSpace.Dimension.le, BMSZ.Counting.Continuation.AV.DualSpace.Dimension.mono, BMSZ.Counting.Continuation.AV.DualSpace.Dimension.unique, BMSZ.Counting.Continuation.AV.DualSpace.dim, BMSZ.Counting.Continuation.AV.DualSpace.Dense.independent, BMSZ.Counting.Continuation.AV.DualSpace.finite, BMSZ.Counting.Continuation.AV.DualSpace.dim_spec, BMSZ.Counting.Continuation.AV.DualSpace.dim_le, BMSZ.Counting.Continuation.AV.DualSpace.dim_mono, BMSZ.Counting.Continuation.AV.PBW.represents, BMSZ.Counting.Continuation.AV.PBW.projection_of_dominant, BMSZ.Counting.Continuation.AV.PBW.dominant_of_projection, BMSZ.Counting.Continuation.AV.PBW.dimension_iff, BMSZ.Counting.Continuation.AV.PBW.dimension_eq, BMSZ.Counting.Continuation.AV.PBW.dim_variety}
   \leanok
-  \uses{lem:av_symbol_dual,prop:av_strict}
+  \uses{lem:av_symbol_dual,lem:av_pbw_growth}
   On a finite dimensional dual take the smallest natural number
   bounding all dimensions of Zariski dense linear projections.
   For a two-sided PBW quotient the value on its variety is

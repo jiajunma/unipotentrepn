@@ -20,14 +20,13 @@ variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     [V : BMSZ.LocalAssumptions.HighestCharacters Z]
     [B₀ : BMSZ.LocalAssumptions.FunctorTest Z P U c]
     [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-    [Top : BMSZ.LocalAssumptions.VermaTop Z]
     [BG : BMSZ.LocalAssumptions.ProjectiveReal Z P U c]
     [W : BMSZ.LocalAssumptions.WallNumbers Z Q] [D₀ : BMSZ.LocalAssumptions.Duflo Z]
     [Tw : BMSZ.LocalAssumptions.Twisting Z]
     {q p : Q.Q}
 
 omit B₀ D₀ Tw in
-include W N Top BG in
+include W N BG in
 theorem zero_not_live (hr : R.RegularWeight (lam+q.val))
     (hd : R.DominantWeight (lam+q.val)) (hp : R.DominantWeight (lam+p.val))
     (x : Coh (U.product.system c.χ lam)) (i : labels X c lam q)
@@ -43,7 +42,7 @@ theorem zero_not_live (hr : R.RegularWeight (lam+q.val))
     (Z.integral_member P c lam u) ht
 
 omit B₀ in
-include W N Top BG D₀ Tw in
+include W N BG D₀ Tw in
 theorem match_wall (hr : R.RegularWeight (lam+q.val))
     (hd : R.DominantWeight (lam+q.val)) (hp : R.DominantWeight (lam+p.val))
     (x : Coh (U.product.system c.χ lam)) (i : labels X c lam q) (j : labels X c lam p)

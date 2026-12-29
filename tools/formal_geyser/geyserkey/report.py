@@ -73,6 +73,13 @@ def finish(run, gen, allocation, checked, clean):
                       source=audited["source"], parallel=audited["parallel"])
         if "submitted" in gen and "submitted" in audited:
             record["verification"] = {k: audited[k] for k in ("submitted", "started", "ended", "build_cache")}
+        if "project_build" in order:
+            require(audited["project_build"] in (None, order["project_build"]), "Wrong build seed")
+            record["project_build"] = audited["project_build"]
+        if "verify_revision" in order:
+            require(audited["revision"] == order["verify_revision"], "Wrong verification revision")
+            record["verification_revision"] = audited["revision"]
+            record["failed_verifications"] = order["failures"]
         rows = audited["rows"]
     else:
         rows = gen["rows"]
@@ -104,6 +111,12 @@ def finish(run, gen, allocation, checked, clean):
                 target = run / folder
                 if target.is_dir() and not target.is_symlink():
                     shutil.rmtree(target)
+            for failure in record.get("failed_verifications", []):
+                parent = run / "failed-verifications" / failure["allocation"]["job"]
+                for folder in ("verify-driver", "diagnostics"):
+                    target = parent / folder
+                    if target.is_dir() and not target.is_symlink():
+                        shutil.rmtree(target)
             for row in gen["rows"]:
                 if row["client"] == "codex":
                     (run / (row["id"] + ".codex.json")).unlink(missing_ok=True)

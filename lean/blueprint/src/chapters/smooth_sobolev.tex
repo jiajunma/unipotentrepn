@@ -819,3 +819,131 @@ action in the completion.
   second continuous cost as well. Finally apply finite differences
   to compact invariance of the inner product and pass to the limit.
 \end{proof}
+
+\section{Smooth vectors of the bounded extension}
+
+\begin{lemma}[Prescribed Hilbert norms and compact jets]
+  \label{lem:ss_preset_jet}
+  \lean{BMSZ.Howe.HilbertOrbit.embedded_direction, BMSZ.Howe.HilbertOrbit.compact_word_bound, BMSZ.Howe.HilbertOrbit.finite_jet_closure}
+  \lean{BMSZ.Howe.HilbertOrbit.cofinal_completion}
+  \uses{lem:ss_projection,thm:ss_any_norm,thm:ss_bounded_pair,thm:native_rallis_source_majorant}
+  \leanok
+  For a Casselman--Wallach representation $E$ of the native cover,
+  continuous Hilbert norms satisfying the exact translation bound
+  are cofinal among continuous seminorms up to positive constants.
+  For each such embedding $j:E\to Q$ with dense image,
+  every real one-parameter derivative commutes with the embedding.
+  Every continuous seminorm on $E$ is bounded by a multiple of a
+  finite sum of compact jet norms. The closure of the compact jet
+  image is the space of weak jets in $Q$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the exact-cost Hilbert majorant of a prescribed seminorm and
+  realize its completion. For any such $j$, apply the weak directional
+  formula to $x\mapsto\langle jy,jx\rangle$ for each $y\in E$.
+  The proposed derivative $j\pi(p(t))D_px$ is continuous in norm.
+  Integration against the dense family $jy$ gives the strong derivative.
+  The compact estimate applies by local growth and compact isometry.
+  Reverse every word to match the order of jet composition.
+  The finite compact types have dense image in $Q$. Any finite set
+  of these vectors lies in a common finite-dimensional invariant
+  subspace stable under the compact generators by differentiation.
+  The finite projection lemma gives the asserted closure.
+\end{proof}
+
+\begin{theorem}[Recovery in every prescribed completion]
+  \label{thm:ss_preset_vectors}
+  \lean{BMSZ.Howe.HilbertOrbit.Model.by_op, BMSZ.Howe.HilbertOrbit.Model.inducing, BMSZ.Howe.HilbertOrbit.Model.range_eq_domain}
+  \lean{BMSZ.Howe.HilbertOrbit.Model.weak_unique, BMSZ.Howe.HilbertOrbit.Model.bijective, BMSZ.Howe.HilbertOrbit.Model.weakEquiv}
+  \lean{BMSZ.Howe.HilbertOrbit.Model.weakEquiv_apply, BMSZ.Howe.HilbertOrbit.Model.direction, BMSZ.Howe.HilbertOrbit.Model.direction_zero}
+  \lean{BMSZ.Howe.HilbertOrbit.Model.axis, BMSZ.Howe.HilbertOrbit.Model.mixed_iff, BMSZ.Howe.HilbertOrbit.Model.unique_jet}
+  \lean{BMSZ.Howe.HilbertOrbit.Model.vector_iff, BMSZ.Howe.HilbertOrbit.Model.real_derivatives, BMSZ.Howe.HilbertOrbit.Model.mixed_real}
+  \lean{BMSZ.Howe.HilbertOrbit.Model.all_iff, BMSZ.Howe.HilbertOrbit.Model.compact_iff_all, BMSZ.Howe.HilbertOrbit.Model.real_unique}
+  \lean{BMSZ.Howe.HilbertOrbit.Model.restrict_real, BMSZ.Howe.HilbertOrbit.Model.real_embedding}
+  \uses{lem:ss_preset_jet,lem:ss_bounded_mixed,thm:ss_domain}
+  \leanok
+  For each of the preceding continuous dense injections $j$ with
+  exact translation bound, let $U$ denote its bounded extension.
+  Compact jets give a continuous linear isomorphism from $E$ onto
+  the weak domain. A family belongs to that domain exactly when
+  it satisfies the strong mixed derivative equations for $U$ on
+  the chosen compact axes. In particular
+  \[
+    jE=\{y:y\text{ has all mixed derivatives on the axes}\}
+       =\{y:y\text{ has all mixed derivatives along real lines}\}.
+  \]
+  Real lines here are all continuous one-parameter subgroups.
+  Each mixed jet has a unique preimage and the full real jet
+  map is a closed embedding.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The finite seminorm bounds imply that the compact jet map induces
+  the original topology. Its image is complete for the additive
+  uniformity, hence closed. The closure formula proves surjectivity,
+  and the empty word gives injectivity. For a strong jet, differentiate
+  compact inner-product invariance against the embedded vectors to
+  obtain the weak equations. Conversely lift a weak jet and apply
+  the derivative formula to each of its coordinates. A vector with
+  all real derivatives has compact derivatives by restriction.
+  Every $jx$ has all real derivatives by the same formula. Uniqueness
+  of derivatives identifies the restriction of its full jet with
+  its compact jet, so the full jet induces the topology as well.
+  Apply completeness once more.
+\end{proof}
+
+\begin{theorem}[The contragredient on the same Hilbert space]
+  \label{thm:ss_preset_dual}
+  \lean{BMSZ.Howe.HilbertOrbit.locus, BMSZ.Howe.HilbertOrbit.original_locus, BMSZ.Howe.HilbertOrbit.dual_locus}
+  \lean{BMSZ.Howe.HilbertOrbit.smooth_pair, BMSZ.Howe.HilbertOrbit.Completion, BMSZ.Howe.HilbertOrbit.Completion.act}
+  \lean{BMSZ.Howe.HilbertOrbit.Completion.extends_act, BMSZ.Howe.HilbertOrbit.Completion.cofinal, BMSZ.Howe.HilbertOrbit.Completion.exists_completion}
+  \lean{BMSZ.Howe.HilbertOrbit.Completion.images, BMSZ.Howe.HilbertOrbit.Completion.pair, BMSZ.Howe.HilbertOrbit.Completion.canonical}
+  \uses{thm:ss_preset_vectors,thm:ss_prescribed,thm:ss_bounded_pair}
+  \leanok
+  Let $B$ be a smooth contragredient pairing of $E$ with $V$.
+  For every completion as above there is a unique continuous
+  conjugate-linear $v:V\to Q$ with $B(x,y)=\langle vy,jx\rangle$.
+  This map is injective with dense image, intertwines the action
+  on $V$ with $U(g^{-1})^*$, and has image equal to the smooth
+  vectors of this action in both derivative conventions.
+  This applies in particular to the canonical smooth dual.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the prescribed realization of the pairing. The inverse
+  adjoint on $Q$ becomes a complex linear action on the
+  continuous dual under the Riesz anti-isometry. The compact
+  word argument uses compact isometry and local growth along
+  real lines, both valid for the transported action. Apply
+  recovery there and transport each real derivative back.
+  Density of $jE$ gives uniqueness by testing the pairing.
+\end{proof}
+
+\begin{theorem}[The full and integral smooth lifts]
+  \label{thm:ss_preset_lifts}
+  \lean{BMSZ.Howe.HilbertOrbit.recovery, BMSZ.Howe.HilbertOrbit.full_recovery, BMSZ.Howe.HilbertOrbit.occurrence_recovery}
+  \lean{BMSZ.Howe.SmoothTower.row_recovery, BMSZ.Howe.SmoothTower.integral_recovery, BMSZ.Howe.SmoothTower.IntegralModel.right_recovery}
+  \lean{BMSZ.Howe.SmoothTower.step_right_recovery}
+  \uses{thm:ss_preset_dual,thm:st_projection,thm:st_occurrence,thm:st_rows,thm:st_iteration,thm:st_duality}
+  \leanok
+  For every normalized Schrödinger pair and every Casselman--Wallach
+  source, both full lifts, with the source or its smooth dual in
+  the tensor product, admit the preceding completions. Each recovers
+  the corresponding smooth representation and its smooth dual.
+  This holds for the full and integral iterates on every painted row,
+  including zero representations. On an integral step the second
+  smooth locus identifies with the right quotient via the reduced
+  matrix pairing, also after the prescribed twists.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply cofinality at the zero seminorm and then the recovery
+  theorem to each of the two full Casselman--Wallach quotients.
+  The smooth row and integral iteration theorems supply that
+  hypothesis at every step without a nonvanishing condition.
+  Use the reduced matrix pairing as the contragredient pairing,
+  first on an arbitrary integral model and then on its twisted
+  realization. Uniqueness identifies the two descriptions of
+  the right smooth image.
+\end{proof}

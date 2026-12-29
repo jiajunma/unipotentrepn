@@ -1,0 +1,86 @@
+\chapter{The prescribed vacuum on the full polynomial quotient}
+\label{chap:ac_compact_vacua}
+
+\begin{lemma}[Matrix entries on both sheets]
+  \label{lem:ac_classical_vacuum}
+  \lean{BMSZ.AC.CompactVacuum.linear_vacuum, BMSZ.AC.CompactVacuum.deck_square}
+  \lean{BMSZ.AC.CompactVacuum.metaplectic_square, BMSZ.AC.CompactVacuum.classical_cover}
+  \lean{BMSZ.AC.CompactVacuum.odd_cover}
+  \leanok
+  \uses{prop:reflection_cover,lem:reflection_change,prop:reflection_law}
+  Take the square-root cover associated to a finite classical space
+  with kind $k$ and exponent $e\in\mathbb Z$. For $k=\mathrm M$
+  suppose $e$ is odd. The cover satisfies the classical sheet condition.
+  The matrix and vacuum together separate points and the square of the
+  vacuum is a polynomial in the matrix entries.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $\pi$ for projection and $\delta$ for the determinant on
+  the positive graded space. For $k\ne\mathrm M$ the projection
+  is injective and the vacuum is $\delta(\pi x)^e$.
+  Negative powers use the same determinant applied to the inverse,
+  whose entries on the isometry group are given by the bilinear adjoint.
+  For $k=\mathrm M$ use the root coordinate $u$ with $u^2=\delta(\pi x)$.
+  Then $(u^e)^2=\delta(\pi x)^e$. The central deck element has matrix
+  identity and root $-1$, has order two and acts by $-1$. If two points
+  have the same matrix and vacuum, their quotient lies in the kernel
+  of $\pi$ and has vacuum one. It must be the identity. This works also
+  when both graded spaces have dimension zero.
+\end{proof}
+
+\begin{proposition}[Application to all source filtrations]
+  \label{prop:ac_applied_model}
+  \lean{BMSZ.AC.Model.Applied, BMSZ.AC.Model.apply_results}
+  \lean{BMSZ.AC.AppliedModel, BMSZ.AC.applied_model}
+  \leanok
+  \uses{thm:ac_polynomial_model,lem:ac_local}
+  Fix a Howe pair and two classical covers satisfying the two vacuum
+  square identities. A single model gives the finite generation
+  assertion of 8.3 for every locally algebraic source, a unique action on each full polynomial quotient,
+  finite length for every finite length input, and a unique graded
+  comparison for each compatible good filtration of the source.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Instantiate the source sheet and both classical cover hypotheses
+  of Theorem~\ref{thm:ac_polynomial_model} and the two vacuum identities.
+  Apply Lemma~\ref{lem:ac_local} to the source action. This allows both
+  central characters at once. Use the same two moment pullbacks. For input symbol degree $m$ and
+  polynomial degree $d$ the image has degree $m+\lfloor d/2\rfloor$.
+  Each graded map is onto, even for the zero quotient.
+\end{proof}
+
+\begin{theorem}[Vacuum restrictions on every pair of stages]
+  \label{thm:ac_compact_vacua}
+  \lean{BMSZ.AC.CompactVacuum.source, BMSZ.AC.CompactVacuum.target}
+  \lean{BMSZ.AC.CompactVacuum.squares, BMSZ.AC.CompactVacuum.dual}
+  \lean{BMSZ.AC.CompactVacua, BMSZ.AC.compact_vacua, BMSZ.AC.lemma_8_3_stages}
+  \leanok
+  \uses{lem:ac_classical_vacuum,prop:ac_applied_model,lem:reflection_vacuum,prop:reflection_initial,lem:hom_tail_space}
+  For target stage $S$ and source stage $A$ of the dual kind,
+  the source and target square-root covers with the prescribed
+  exponents satisfy Proposition~\ref{prop:ac_applied_model}.
+  The characters restrict along the actual compact lifts to
+  $\zeta(1,y)$ and $\zeta(z,1)$ respectively. For every full chart
+  the coinvariants in 8.3 are finite over the target polynomial ring
+  for every finite equivariant source module with locally algebraic action.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the signed kernel identities for both stages. The source exponent
+  comes from the target imbalance. The target uses the negative exponent
+  from the source imbalance. The ordinary vacuum law covers
+  $\mathrm B,\mathrm C,\mathrm D,\mathrm M$, including both choices
+  for $\mathrm B$. The star law covers $\mathrm C^*,\mathrm D^*$.
+  The signature conditions of each stage give the two determinant
+  square identities. The restriction equations follow from the compact
+  lift on the chosen lines. The dual-kind condition gives the Howe pair,
+  so the preceding proposition applies. For an arbitrary full chart take
+  the two moment pullbacks and the inverse substitutions multiplied by
+  these same characters. The first part of the proposition applies
+  to this chart and proves the last assertion.
+\end{proof}
+
+For 8.4 the remaining identification with the Heisenberg submodule
+of the given smooth oscillator is tracked by Issue 264.

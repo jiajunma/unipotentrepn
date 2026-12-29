@@ -2004,3 +2004,257 @@ for its projection from the full lift.
   Hence the real ranks are $\min(r,s)$ and $\lfloor d/2\rfloor$,
   both positive. Apply Theorem~\ref{thm:st_polar_kinds}.
 \end{proof}
+
+\section{The projection used in Theorem 10.9}
+
+\begin{lemma}[Detection on the actual kernel]
+  \label{lem:st_projection_kernel}
+  \lean{BMSZ.Theory.Paper.Howe.Visible, BMSZ.Theory.Paper.Howe.zero_of_invisible, BMSZ.Theory.Paper.Howe.cycle_order}
+  \lean{BMSZ.Theory.Paper.Howe.kernel_detected, BMSZ.Theory.Paper.Howe.projection_iso, BMSZ.Theory.Paper.Howe.visible_of_primitive}
+  \lean{BMSZ.Theory.Paper.Howe.visible_character}
+  \uses{thm:ten_kernel,thm:ten_10_8}
+  \leanok
+  Let $q:X\to Y$ be an open continuous surjective intertwiner.
+  Suppose $X$ satisfies the ascending chain condition on closed
+  invariant subspaces. Read $v$ and $w$, respectively, in the same
+  orbit-bounded category with effective additive cycles. Then $w\le v$.
+  Suppose each simple quotient of $\ker q$ has nonzero top cycle.
+  If $v\le w$, the map $q$ is a topological isomorphism.
+  For a polynormable action with compatible infinitesimal action and
+  the prescribed infinitesimal character, the primitive ideal and
+  open-support hypotheses of Lemma 10.8 imply this detection test.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The difference is the effective cycle of the kernel. When it is
+  zero, any maximal proper closed invariant subspace of the kernel
+  gives a simple quotient with cycle between zero and zero.
+  Such a subspace exists for every nonzero kernel by the chain
+  condition. This proves injectivity, and openness gives the inverse.
+  For the last assertion pass the scalar central action to this
+  layer, then apply the algebraic part of Lemma 10.8 there.
+\end{proof}
+
+\begin{theorem}[The simple head and the integral projection]
+  \label{thm:st_integral_projection}
+  \lean{BMSZ.Theory.Paper.Howe.integral_head, BMSZ.Theory.Paper.Howe.integral_kernel_unique, BMSZ.Theory.Paper.Howe.positive_head}
+  \lean{BMSZ.Theory.Paper.Howe.same_form, BMSZ.Theory.Paper.Howe.same_bound, BMSZ.Theory.Paper.Howe.integral_bound}
+  \lean{BMSZ.Theory.Paper.Howe.integralKernel, BMSZ.Theory.Paper.Howe.integralKernel_val, BMSZ.Theory.Paper.Howe.integral_injective}
+  \lean{BMSZ.Theory.Paper.Howe.integral_iso, BMSZ.Theory.Paper.Howe.integral_projection}
+  \uses{lem:st_projection_kernel,thm:st_step_analytic,thm:st_step_tests,prop:native_integral_radicals}
+  \leanok
+  Fix a normalized real Schrödinger pair and an integral model
+  for a simple source $X$, including the pairing and Haar measure.
+  Write $q:F\to Y$ for the projection from the full smooth lift.
+  If $Y$ is nonzero and unitarizable, $Y$ is simple and every
+  simple quotient of $F$ has kernel $\ker q$. Independently, if the
+  two cycles agree and the detection hypothesis of
+  Lemma~\ref{lem:st_projection_kernel} holds, then $q$ is an
+  isomorphism and the left integral radical equals the closed span
+  of the source differences.
+
+  More precisely, assume $X$ unitarizable, the dimension inequality
+  $N\ge\nu_{s'}^+$ for positivity, overconvergence
+  for the chosen pairing and an ordinary input bound of order $\mu$
+  with strictly positive first margin. Assume $v\le w$, $w\ne0$,
+  and detection as above. Then $F$ is simple and carries the
+  pulled-back positive form and the contragredient pairing of
+  corrected order from Proposition 6.12.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The native full lift has finite length. For a simple source it
+  has at most one maximal kernel. The native Howe theorem makes
+  the nonzero positive quotient simple. Openness identifies its
+  closed kernel with the unique maximal one. On the completed tensor
+  product $q$ sends the class modulo differences to the class of
+  the same tensor modulo the radical. Apply the detection lemma
+  to this map. Positivity uses Theorem 6.15 with overconvergence.
+  Pull back the form through the injection and compose the reduced
+  matrix pairing with the isomorphism on the left. The coefficient
+  estimate uses only ordinary convergence and retains the correction
+  loss.
+\end{proof}
+
+\begin{theorem}[Both characters and the marked cycle]
+  \label{thm:st_painted_projection}
+  \lean{BMSZ.Theory.Paper.Howe.project, BMSZ.Theory.Paper.Howe.fullClass, BMSZ.Theory.Paper.Howe.project_class}
+  \lean{BMSZ.Theory.Paper.Howe.project_equivariant, BMSZ.Theory.Paper.Howe.project_onto, BMSZ.Theory.Paper.Howe.project_open}
+  \lean{BMSZ.Theory.Paper.Howe.project_injective, BMSZ.Theory.Paper.Howe.rowKernel, BMSZ.Theory.Paper.Howe.rowKernel_val}
+  \lean{BMSZ.Theory.Paper.Howe.project_head, BMSZ.Theory.Paper.Howe.row_le, BMSZ.Theory.Paper.Howe.row_cycle_of_injective}
+  \lean{BMSZ.Theory.Paper.Howe.row_zero, BMSZ.Theory.Paper.Howe.row_cycle_iff, BMSZ.Theory.Paper.Howe.row_radical_iff}
+  \lean{BMSZ.Theory.Paper.Howe.row_pure_iff, BMSZ.Theory.Paper.Howe.row_iso, BMSZ.Theory.Paper.Howe.prior_bounds}
+  \lean{BMSZ.Theory.Paper.Howe.right_bound, BMSZ.Theory.Paper.Howe.full_bound, BMSZ.Theory.Paper.Howe.fullMetric}
+  \lean{BMSZ.Theory.Paper.Howe.fullMetric_unitary, BMSZ.Theory.Paper.Howe.fullMetric_class, BMSZ.Theory.Paper.Howe.fullMetric_pure}
+  \lean{BMSZ.Theory.Paper.Howe.painted_projection, BMSZ.Theory.Paper.Howe.painted_metric, BMSZ.Theory.Paper.Howe.painted_label}
+  \lean{BMSZ.Theory.Paper.Howe.rowCycles, BMSZ.Theory.Paper.Howe.painted_bounds, BMSZ.Theory.Paper.Howe.painted_character}
+  \uses{thm:st_integral_projection,thm:st_step_twisted,thm:st_row_head,thm:ten_10_8}
+  \leanok
+  Fix a nonempty extended painting $p$ in any of the six families.
+  Use the actual preceding smooth action, twisted before lifting,
+  and the prescribed character after lifting. Assume the preceding
+  row simple, unitarizable and of the prescribed order. Over the
+  orbit of $p$ read the two marked cycles $v,w$ on the stabilizer
+  lines. Suppose $v\le c_p\le w$ and assume detection on the kernel.
+  Then $v=w=c_p$. The projection identifies the two twisted actions,
+  with a simple genuine unitary full row of the prescribed order.
+  With a compatible action having the half-neutral central character
+  and the hypotheses of Lemma 10.8, detection follows and the smooth
+  annihilator is the specified ideal. For a given unitary form on
+  the predecessor the identification realizes the integral form on
+  completed tensors and the reduced pairing with inverse right twist.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The order of the preceding row gives the ordinary margin,
+  the extra margin and the dimension inequality by the deletion
+  formulas. The matrix projection remains open, equivariant and
+  onto after both twists. Exactness gives $w\le v$ and the painting
+  gives $c_p\ne0$. This supplies nonvanishing on the integral side.
+  Apply the preceding two arguments to the same map. On pure tensors
+  the matrix integral contains the source character in the first
+  coefficient. The two target characters cancel in the pairing.
+  For the annihilator use Lemma 10.8 first on kernel layers and then
+  on the full simple action, using compact density for its smooth
+  annihilator.
+\end{proof}
+
+\begin{corollary}[The projection along a history]
+  \label{cor:st_projection_history}
+  \lean{BMSZ.Theory.Paper.Howe.passes_projection, BMSZ.Theory.Paper.Howe.compact_projection, BMSZ.Theory.Paper.Howe.aligned_head}
+  \lean{BMSZ.Theory.Paper.Howe.passes_of_bounds, BMSZ.Theory.Paper.Howe.projection_induction}
+  \uses{thm:st_painted_projection,thm:st_compact_analytic,thm:st_polar_tower,thm:st_iteration_tests}
+  \leanok
+  If either group at this step is compact, every integral model on
+  the preceding full action has the indicated isomorphism and simple
+  target. For matching vacuum characters and a predecessor passing
+  the integral tests the head is simple, and unitarizability of the
+  full row is equivalent to injectivity. In a family closed under
+  deletion the two estimates and detection are needed only at pairs
+  of noncompact groups. It suffices to establish them on one choice
+  of normalized pairs and the fixed group Haar measures. The analytic
+  assertions and equality with the integral label then hold for every
+  normalized choice.
+\end{corollary}
+\begin{proof}
+  \leanok
+  At compact steps use the two compact tests. For matching characters
+  use the nonzero vacuum integral on the agreed preceding action.
+  In the induction start with the initial character. Use the
+  preceding order to construct integral data. The two estimates
+  and detection give a simple full row and transfer agreement of
+  labels to the current row. Thus both integral tests pass on the
+  canonical integral predecessor. Their independence of choices
+  gives the result for every normalization.
+\end{proof}
+
+\section{Upper bounds independent of the lower estimate}
+
+\begin{lemma}[The differential and the two characters]
+  \label{lem:st_orbit_data}
+  \lean{BMSZ.Theory.Paper.Howe.atCover, BMSZ.Theory.Paper.Howe.rowAlgebra, BMSZ.Theory.Paper.Howe.rowDiff}
+  \lean{BMSZ.Theory.Paper.Howe.row_compatible, BMSZ.Theory.Paper.Howe.row_annihilator, BMSZ.Theory.Paper.Howe.diagramCycles}
+  \lean{BMSZ.Theory.Paper.Howe.diagramStage, BMSZ.Theory.Paper.Howe.diagram_realizes, BMSZ.Theory.Paper.Howe.diagram_characters}
+  \lean{BMSZ.Theory.Paper.Howe.input_characters, BMSZ.Theory.Paper.Howe.output_characters, BMSZ.Theory.Paper.Howe.match_reading}
+  \lean{BMSZ.Theory.Paper.Howe.match_cycle_iff, BMSZ.Theory.Paper.Howe.output_strict, BMSZ.Theory.Paper.Howe.forget_output}
+  \lean{BMSZ.Theory.Paper.Howe.total_output}
+  \uses{thm:st_tower,prop:go_enveloping,prop:gg_twist}
+  \leanok
+  On each full row use the enveloping algebra of the real matrix
+  velocities on the chosen cover. Its action is compatible with
+  differentiation. Its annihilator on the smooth space equals its
+  annihilator on the compact-finite vectors. Read cycles on the
+  painted orbit using the stabilizer lines. Isomorphic actions give
+  identical readings. The two characters act by the indicated
+  changes of marking. The output twist preserves the weak cycle
+  and its degree.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differentiate the smooth action along the generating paths.
+  Compact approximation and continuity of each differentiated
+  operator give the assertion on annihilators. To use the existing
+  diagram and character lemmas, equip the stage with the scalar
+  subalgebra and the ideal generated by the directions. Only the
+  group, the paths, the rows and the cycle data enter this use of
+  the stage. No assertion on its central character or primitive
+  ideal follows. Exactness with zero kernel proves invariance under
+  isomorphisms. Apply the determinant and grading comparison on
+  the cover. The latter only permutes the markings over each point.
+\end{proof}
+
+\begin{lemma}[Propagation from a subcycle]
+  \label{lem:st_orbit_propagate}
+  \lean{BMSZ.Theory.Paper.Howe.rowProgram, BMSZ.Theory.Paper.Howe.row_program_orbit, BMSZ.Theory.Paper.Howe.row_descent}
+  \lean{BMSZ.Theory.Paper.Howe.row_partition, BMSZ.Theory.Paper.Howe.row_regular, BMSZ.Theory.Paper.Howe.row_size}
+  \lean{BMSZ.Theory.Paper.Howe.rawCycle, BMSZ.Theory.Paper.Howe.raw_formula, BMSZ.Theory.Paper.Howe.free_nonneg}
+  \lean{BMSZ.Theory.Paper.Howe.subcycle_formula, BMSZ.Theory.Paper.Howe.input_strict, BMSZ.Theory.Paper.Howe.rawLift}
+  \lean{BMSZ.Theory.Paper.Howe.raw_dominance, BMSZ.Theory.Paper.Howe.paintCycles, BMSZ.Theory.Paper.Howe.prior_cycle}
+  \lean{BMSZ.Theory.Paper.Howe.pre_cycle, BMSZ.Theory.Paper.Howe.full_dominated, BMSZ.Theory.Paper.Howe.raw_upper}
+  \lean{BMSZ.Theory.Paper.Howe.propagate_upper}
+  \uses{lem:st_orbit_data,prop:family_leg,prop:reflection_multiplicity}
+  \leanok
+  Let the target have dimension at least two. If the actual
+  preceding full row has marked cycle $u$ bounded above by the
+  preceding painted cycle, the current full row has a marked cycle
+  bounded above by its painted cycle. The estimate holds also for
+  $u=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The painted program gives the partition, dimension and regular
+  descent with the required source orbit. Apply the geometric
+  upper bound to the normalized oscillator after the input twist.
+  To compare the resulting formula with its predicted value,
+  subtract the actual twisted input from the predicted one. The
+  difference is effective and dominated by the multiplicity-free
+  predicted input, so it is multiplicity free and in the same
+  fibre. The diagram formula preserves multiplicity freeness on
+  this fibre. Every nonzero coefficient of the image of the
+  difference is therefore one. Linearity proves the inequality.
+  Both character maps preserve order since they permute the
+  marked generators. Apply the output twist, the program identity
+  and the comparison with the chosen row.
+\end{proof}
+
+\begin{lemma}[Initial and small cycles]
+  \label{lem:st_orbit_origin}
+  \lean{BMSZ.Theory.Paper.Howe.diagramAction, BMSZ.Theory.Paper.Howe.originModel, BMSZ.Theory.Paper.Howe.originLine}
+  \lean{BMSZ.Theory.Paper.Howe.origin_read, BMSZ.Theory.Paper.Howe.seed_cycle, BMSZ.Theory.Paper.Howe.tiny_target}
+  \lean{BMSZ.Theory.Paper.Howe.tiny_cycle, BMSZ.Theory.Paper.Howe.small_cycle}
+  \uses{lem:st_orbit_data,thm:gf_rows,thm:st_seed,cor:st_projection_history}
+  \leanok
+  The empty row and every row of target dimension at most one
+  have exactly their painted cycle.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the origin filtration of the initial character, including
+  the odd line and the genuine character in metaplectic dimension
+  zero. In a nonempty row the first column is positive. The
+  dimension formula excludes the odd orthogonal case, and parity
+  then forces dimension zero. The same formula excludes the
+  metaplectic case. The cover is linear and the group trivial.
+  Compact simplicity identifies the row with the trivial line.
+\end{proof}
+
+\begin{theorem}[Full and integral histories]
+  \label{thm:st_orbit_upper}
+  \lean{BMSZ.Theory.Paper.Howe.full_upper, BMSZ.Theory.Paper.Howe.quotient_comparison, BMSZ.Theory.Paper.Howe.quotient_upper}
+  \lean{BMSZ.Theory.Paper.Howe.iterates_upper, BMSZ.Theory.Paper.Howe.integral_upper}
+  \uses{lem:st_orbit_origin,lem:st_orbit_propagate,thm:st_iteration}
+  \leanok
+  For every painting and every normalized choice, the full
+  smooth row, every equivariant open quotient of it and every
+  iterated integral row have stabilizer readings on the prescribed
+  orbit bounded above by the painted cycle. No nonvanishing,
+  infinitesimal character or lower estimate is assumed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Induct on the columns. Use the preceding two lemmas for the
+  small and regular cases. Exactness gives the cycle of each open
+  quotient, and the discarded kernel contributes an effective
+  cycle. Every iterated integral history is such a quotient, even
+  if it has already vanished.
+\end{proof}

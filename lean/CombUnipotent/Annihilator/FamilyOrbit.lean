@@ -78,7 +78,6 @@ theorem orbit_equal (u v : R.weyl) (h : v ∈ Z.doubleCell P c lam u) :
 
 include Tw Sl in
 theorem strict_half [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
-    [Top : BMSZ.LocalAssumptions.VermaTop Z]
     [BG : BMSZ.LocalAssumptions.ProjectiveHigh Z P c]
     (u v : R.weyl) (h : Z.leftSpan P c lam v < Z.leftSpan P c lam u) :
     (Z.supportOrbit P c lam v).half < (Z.supportOrbit P c lam u).half := by

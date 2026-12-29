@@ -50,7 +50,7 @@ theorem lemma_3_28 (S : Set (Dual ℂ D.L)) (u : R.weyl)
 
 include Tw Sl PB Gr Pr Ht in
 theorem lemma_3_29 [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
-    [Top : BMSZ.LocalAssumptions.VermaTop Z] [BG : BMSZ.LocalAssumptions.ProjectiveHigh Z P c]
+    [BG : BMSZ.LocalAssumptions.ProjectiveHigh Z P c]
     (u v : R.weyl) (h : Z.leftSpan P c lam v < Z.leftSpan P c lam u)
     (O T' : D.Orbit) (hu : Z.Corresponds P c lam u O) (hv : Z.Corresponds P c lam v T') :
     T'.variety ⊂ O.variety := by

@@ -460,6 +460,88 @@ transports the real mixed derivatives. The resulting
 [two linear models](../../CombUnipotent/Howe/HilbertModel.lean)
 satisfy the same local hypotheses.
 
+### Smooth vectors in prescribed completions
+
+The [compact jet homeomorphism](../../CombUnipotent/Howe/HilbertDomain.lean)
+and [strong derivative equations](../../CombUnipotent/Howe/HilbertCompact.lean)
+give [recovery along all lines](../../CombUnipotent/Howe/HilbertReal.lean)
+for [#270](https://github.com/jiajunma/unipotentrepn/issues/270).
+The [two smooth loci](../../CombUnipotent/Howe/HilbertPair.lean) recover
+the source and contragredient on [each completion](../../CombUnipotent/Howe/HilbertCompletion.lean).
+This applies to [both full lifts](../../CombUnipotent/Howe/HilbertFull.lean),
+[all painted iterates](../../CombUnipotent/Howe/HilbertRows.lean)
+and the [reduced integral pairing](../../CombUnipotent/Howe/HilbertIntegral.lean).
+
+The following proof bodies in `BMSZ.Howe.HilbertOrbit` were translated
+from supplied arguments in Formal Geyser. The hashes and nonblank
+proof line counts use `proof_record` in
+[the authorship checker](../../../tools/formal_geyser/authors.py).
+The Git attribution was verified with `check_git`.
+These four declarations are outside the analytic counting series.
+
+| Theorem | Route | Author | Lines | Commit | Proof SHA-256 |
+| --- | --- | --- | ---: | --- | --- |
+| [`compact_word_bound`](../../CombUnipotent/Howe/HilbertInputs.lean) | kimi | Kimi | 5 | [`a6fae41750`](https://github.com/jiajunma/unipotentrepn/commit/a6fae41750512942c93b9382bc7b9cd01921fe70) | `543e317661c7fecc77f752609c39df6eabd3c5e5068c35cbe1cedfa27ae956e2` |
+| [`embedded_direction`](../../CombUnipotent/Howe/HilbertInputs.lean) | kimi | Kimi | 5 | [`a6fae41750`](https://github.com/jiajunma/unipotentrepn/commit/a6fae41750512942c93b9382bc7b9cd01921fe70) | `a02b691fef708acc00f51116c6bf82e76b68c4875d9d3628ff58ed0081fa949b` |
+| [`finite_jet_closure`](../../CombUnipotent/Howe/HilbertInputs.lean) | kimi | Kimi | 7 | [`a6fae41750`](https://github.com/jiajunma/unipotentrepn/commit/a6fae41750512942c93b9382bc7b9cd01921fe70) | `7fed0594a472e2d4108c61bb5b3c940ba553239443b2c64581f264681a157c8a` |
+| [`cofinal_completion`](../../CombUnipotent/Howe/HilbertCofinal.lean) | kimi to codex | GPT | 9 | [`4d19dda2cc`](https://github.com/jiajunma/unipotentrepn/commit/4d19dda2cc7f430cc239936ceed71cfc6eda3e90) | `76533c617b7721b47d12a09d622452dd32c82ee9893cdb4549f7907d9e346add` |
+
+### The actual projection in Theorem 10.9
+
+For [#316](https://github.com/jiajunma/unipotentrepn/issues/316)
+the [simple head](../../CombUnipotent/Howe/ProjectionHead.lean) uses
+the native theorem on a normalized pair. The [kernel argument](../../CombUnipotent/Howe/ProjectionCycle.lean)
+uses only the ascending chain condition and detection on its simple
+quotients, with exactness in the common orbit bound. The
+[integral projection](../../CombUnipotent/Howe/ProjectionIntegral.lean)
+and its [twisted version](../../CombUnipotent/Howe/ProjectionRow.lean)
+send the class of a tensor to the class of that tensor.
+[Positivity and the reduced pairing](../../CombUnipotent/Howe/ProjectionGrowth.lean)
+are transported along this very map.
+[Compact steps](../../CombUnipotent/Howe/ProjectionCompact.lean) require no
+cycle comparison. The matching vacuum argument in
+[#292](https://github.com/jiajunma/unipotentrepn/issues/292)
+supplies nonvanishing in its stated range.
+
+The [marked statement](../../CombUnipotent/Howe/ProjectionCharacter.lean)
+uses the stabilizer lines for the painted orbit and the half-neutral
+character on the actual row. The [induction](../../CombUnipotent/Howe/ProjectionInduction.lean)
+takes the estimates at noncompact steps with a verified predecessor.
+The remaining geometric comparisons for the lower bound
+([#16](https://github.com/jiajunma/unipotentrepn/issues/16),
+[#17](https://github.com/jiajunma/unipotentrepn/issues/17),
+[#307](https://github.com/jiajunma/unipotentrepn/issues/307)),
+the compatible central character
+([#173](https://github.com/jiajunma/unipotentrepn/issues/173))
+and the primitive ideal and open-support hypotheses of 10.8
+([#12](https://github.com/jiajunma/unipotentrepn/issues/12),
+[#151](https://github.com/jiajunma/unipotentrepn/issues/151),
+[#313](https://github.com/jiajunma/unipotentrepn/issues/313))
+remain separate. The full paper assertion stays open in
+[#19](https://github.com/jiajunma/unipotentrepn/issues/19).
+
+### The upper estimate along an entire history
+
+[Full and integral upper bounds](../../CombUnipotent/Howe/ProjectionEstimate.lean)
+now hold for every painting. The proof starts at the [actual character
+line](../../CombUnipotent/Howe/ProjectionOrigin.lean) and includes
+[nonempty small targets](../../CombUnipotent/Howe/ProjectionTiny.lean).
+For each larger target it uses the [normalized geometric
+bound](../../CombUnipotent/Howe/ProjectionUpper.lean) on the actual
+preceding cycle. It suffices that this cycle lie below the prediction.
+The [subtraction argument](../../CombUnipotent/Howe/ProjectionSubcycle.lean)
+works inside the prescribed multiplicity-free fibre. No global
+monotonicity of a virtual formula is assumed.
+
+[The differential](../../CombUnipotent/Howe/ProjectionDerivatives.lean)
+acts on the actual smooth row. The auxiliary
+[diagram stage](../../CombUnipotent/Howe/ProjectionDiagram.lean)
+uses scalar central data and the ideal generated by the directions
+solely to instantiate the diagram, character and origin lemmas.
+The infinitesimal character and primitive ideal at issue in 10.7
+and 10.8 still require their own comparisons. The upper estimate
+allows the zero cycle and does not supply the lower estimate.
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
@@ -1081,3 +1163,138 @@ Even equal invariant subspaces are allowed. The arbitrary compact
 group result uses scalar integration against the algebraic dual,
 without any topology on the representation space. The application
 to the full polynomial quotient is in HW34.
+
+### HW36. Both occurrence sets of the real correspondence
+
+[Howe, Theorems 1 and 1A](https://doi.org/10.2307/1990942) and
+[Bao–Sun, (1.2)–(1.5)](https://arxiv.org/abs/1611.06298) use the two
+individual projections of the correspondence. On the native real
+classical covers we have now identified both with the sets defined
+by individual nonzero smooth maps. See [#265](https://github.com/jiajunma/unipotentrepn/issues/265).
+
+Reversing the pair reverses the sign of the symplectic form.
+[Reverse the centre and conjugate the oscillator](../../CombUnipotent/Howe/ReversedOscillator.lean)
+on the same Schwartz functions. The inverse vacuum scalar gives the
+normalization on the reversed pair. Apply HW29 to a conjugate
+representation and [restore the factors](../../CombUnipotent/Howe/PairedExchange.lean).
+This proves the [target occurrence theorem](../../CombUnipotent/Howe/TargetDuality.lean)
+on each given model. The [bijection](../../CombUnipotent/Howe/OccurrenceGraph.lean)
+uses the existing labels of the smooth tower, and its graph is
+characterized by the actual paired Hom space. Each nonzero map in that
+space is an [open surjection](../../CombUnipotent/Howe/PairedOpen.lean).
+The calculation is valid at rank zero. It uses no extension theorem
+for algebraic intertwiners.
+
+### HW37. Algebraic joint maps and simple heads
+
+For [Howe's algebraic correspondence](https://doi.org/10.2307/1990942)
+and JAMS §8.2, use the exact [tensor relations](../../CombUnipotent/AC/Full.lean).
+[Descent](../../CombUnipotent/Howe/AlgebraicDescent.lean) works for any
+source and target, including zero. The
+[column criterion](../../CombUnipotent/Howe/AlgebraicColumns.lean)
+uses ordinary finite spans. Under that condition the
+[algebraic graph argument](../../CombUnipotent/Howe/HoweOfColumns.lean)
+identifies the two values on every tensor, even for two isomorphic
+simple targets. The [simple head](../../CombUnipotent/Howe/AlgebraicHead.lean)
+uses HW32 and equality of the two kernels. These are
+[#272](https://github.com/jiajunma/unipotentrepn/issues/272) and
+[#275](https://github.com/jiajunma/unipotentrepn/issues/275).
+The column condition is a separate obligation of
+[#271](https://github.com/jiajunma/unipotentrepn/issues/271).
+
+### HW38. Algebraic compact averages
+
+[Reproduction](../../CombUnipotent/Howe/AlgebraicCoefficient.lean)
+uses a basis of a finite-dimensional orbit span and right translation.
+The two [simultaneous averages](../../CombUnipotent/Howe/AlgebraicWeight.lean)
+lie in the actual span by double annihilation.
+[Transport](../../CombUnipotent/Howe/AlgebraicTransport.lean)
+proves HW37's column condition for classical compact covers subject to
+the [lowest-degree generation statement](../../CombUnipotent/Howe/AlgebraicGeneration.lean).
+The source test uses the inverse action, and the target test uses the
+forward action. This proves the reduction in
+[#273](https://github.com/jiajunma/unipotentrepn/issues/273).
+The remaining generation step is
+[#274](https://github.com/jiajunma/unipotentrepn/issues/274).
+
+### HW39. Generation and the algebraic Howe relation
+
+[AlgebraicHarmonics](../../CombUnipotent/Howe/AlgebraicHarmonics.lean)
+verifies the remaining hypothesis of HW38. In the first degree surviving
+modulo the invariant subspace, average a retraction for the product of
+the real compact groups. This works in the finite homogeneous piece.
+The weak topology for algebraic scalar tests allows the compact
+polynomial actions to use the two invariant calculations of HW15.
+Each quadratic leading term has its lower equivariant corrections.
+Degree induction proves vanishing below the first degree and propagates
+from that degree in both directions. See
+[#274](https://github.com/jiajunma/unipotentrepn/issues/274).
+
+The resulting [algebraic Howe theorem](../../CombUnipotent/Howe/AlgebraicHowe.lean)
+holds on classical covers. For a simple source, the realized full
+quotient is zero or has a unique maximal proper submodule. With the
+vacuum squares, the action is uniquely determined, and the simple
+quotients are exactly the joint partners. This proves
+[#271](https://github.com/jiajunma/unipotentrepn/issues/271).
+
+### HW40. Algebraic duality
+
+The [restricted dual](../../CombUnipotent/Howe/RestrictedDual.lean)
+uses finite orbits for the entire algebraic compact cover. Matrix
+inversion, the vacuum square and finite-dimensional scalar tests give
+regularity. Compact averaging separates vectors. One finite kernel
+reproduces each vector of the restricted bidual and has image in a
+common finite-dimensional space on the original module by finite
+multiplicities. This proves
+[biduality](../../CombUnipotent/Howe/RestrictedBidual.lean).
+Strict reversal of invariant inclusions gives finite length and
+simplicity on duals. See
+[#296](https://github.com/jiajunma/unipotentrepn/issues/296).
+
+### HW41. Paired algebraic maps
+
+The [contraction equivalence](../../CombUnipotent/Howe/PairedEquivalence.lean)
+uses the restricted dual of the source. For each polynomial, finite
+source multiplicities put every scalar slice of a joint map in a
+single finite-dimensional subspace of the source. This supplies a
+finite tensor in the inverse construction. For simple factors the
+paired Hom space has dimension zero or one, with each partner
+determining the other up to isomorphism. A
+[source occurrence](../../CombUnipotent/Howe/PolynomialOccurrence.lean)
+gives a nonzero functional on the full algebraic lift of the restricted
+dual. Its simple head gives the partner. See
+[#298](https://github.com/jiajunma/unipotentrepn/issues/298).
+
+### HW42. Both projections of the polynomial graph
+
+The [exchanged model](../../CombUnipotent/Howe/OppositeModel.lean)
+uses the same polynomials with the exchanged chart scaled by the
+imaginary unit, the opposite source space and the two new moment
+pullbacks. The proof compares the determinant factors and the
+quadratic quantizations, allowing independent basis choices.
+Flipping the tensor factors then gives the
+[target occurrence](../../CombUnipotent/Howe/PolynomialTarget.lean)
+theorem. On the two actual one-sided occurrence sets,
+[polynomial duality](../../CombUnipotent/Howe/PolynomialGraph.lean)
+is a bijection. The paired dimension is one exactly on this graph.
+See [#308](https://github.com/jiajunma/unipotentrepn/issues/308).
+These algebraic conclusions do not assume automatic continuity.
+
+### HW43. The normalized oscillator and its weighted quotient
+
+The [common family covers](../../CombUnipotent/Analysis/IntegralCycleFamilyCover.lean)
+give both real lifts. The [vacuum model](../../CombUnipotent/Howe/VacuumModel.lean)
+uses the prescribed Gaussian, the given Heisenberg basis and the
+polynomial model of [#262](https://github.com/jiajunma/unipotentrepn/issues/262).
+One identification works for all source modules, including at rank
+zero. It is unique by cyclicity and has dense image in Schwartz space.
+The two compact actions and both sets of weak derivatives agree.
+Two-sheet density identifies the
+[relation subspaces](../../CombUnipotent/Howe/VacuumPresentation.lean)
+before passing to the quotient. The weighted image filtration and
+the unique [graded surjection](../../CombUnipotent/Howe/VacuumWeighted.lean)
+on pure terms transport in degrees $\lfloor d/2\rfloor+m$.
+This proves [#264](https://github.com/jiajunma/unipotentrepn/issues/264).
+Passing to compact-finite vectors of the separated smooth quotient
+is the further projection in
+[#342](https://github.com/jiajunma/unipotentrepn/issues/342).

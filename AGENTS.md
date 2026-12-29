@@ -1,211 +1,192 @@
 # Project instructions
 
-## Language
+Use the user's language in conversation. Write GitHub issues, checklists,
+progress notes, project documentation and Lean doc comments in English.
+Preserve notation, paper identifiers and links.
 
-Write all GitHub issues and project documentation in English. This includes
-issue titles, bodies, checklists, priority descriptions, progress notes,
-the blueprint, the paper concordance, correction notes, and Lean doc comments.
-Preserve mathematical notation, source identifiers, and links. Use the
-user's preferred language for conversation.
+## Commit and push major changes to `main`
 
-## Proof work
+**After every major change, run the relevant checks, commit the change and
+push it to `main`.** This applies across the repository, including proof
+milestones, code and tooling changes, revisions to project instructions
+and substantial documentation updates such as a README rewrite.
 
-- Check statements against the corrected papers. Use the published JAMS
-  version of Construction and Unitarity and v4 of Counting and Reduction.
-  Specify the admissible range and all hypotheses in each Lean statement.
-- Distinguish proved results, conditional deductions, formal statements,
-  and open questions. State external theorems explicitly in Lean and identify
-  their scope in the blueprint. Gradually eliminate `LocalAssumptions` as
-  described below.
-- Use Lean for mathematical code and verification. Keep the proof, blueprint,
-  paper index and GitHub issue in sync.
-- The blueprint reader checks each statement and its proof separately.
-  For a verified result, include `\leanok` in both environments. For a
-  conditional proof, name the hypotheses in the statement and retain the
-  corresponding status in the paper index. The marker alone never discharges
-  an external input.
-- Check the current upstream `main` of
-  [Lean 4 Skills](https://github.com/cameronfreer/lean4-skills/tree/main)
-  and use `lean4:lean4` before editing Lean.
-- Verify each milestone, merge it into `main`, and push it. Report the
-  result, checks, remaining gaps, and next step to the user immediately.
-  Keep issues open until all parts of their corrected statements are covered.
+- Check `git status --short --branch` and the relevant diffs first. Preserve
+  other sessions' files, staged changes and jobs. Isolate overlapping work
+  in a separate worktree when needed. Stage only the intended changes and
+  review the exact diff before committing.
+- Integrate with the latest `origin/main`, rerun any checks affected by
+  integration and review all outgoing commits. Respect explicit user limits
+  and branch protections. Never force-push or publish unrelated changes.
+- Confirm that the remote `main` contains the commit and report its hash and
+  the checks performed. If publication is blocked, report the blocker and
+  what remains unpublished.
 
-## Issue-first workflow
+## Choose the checks for the task
 
-Before implementing a proof, port or comparison, open or link the GitHub
-issue that specifies the work. Split a larger argument into independently
-checkable tasks and link their prerequisites to the parent. Give each task
-a source, a precise statement, its intended Lean declaration and completion
-checks. Formalize the statement as part of the decomposition, then solve the
-issue. Record the proof, verified scope, remaining inputs and merged commit
-on that issue. Reuse a matching issue instead of creating a duplicate.
+- For documentation, check links, examples and changed claims against their
+  sources. Editing prose alone needs no proof issue or kernel replay.
+- For Python and tooling, run the relevant tests. Historical computations
+  can illustrate a claim but cannot establish a Lean result.
+- Before editing Lean, use `lean4:lean4` and check the current
+  [Lean 4 Skills main](https://github.com/cameronfreer/lean4-skills/tree/main)
+  once per session from a networked host. If offline, report the missing
+  comparison and use the installed skill. Keep the project's Lean and
+  Mathlib pins. Do not add global `@[simp]` rules to project declarations.
+  Prefer explicit rewrites or `simp only` for project lemmas.
+- On XMU, follow [the cluster rules](#xmu-execution) for all of these tasks.
 
-## Formalization order
+## Paper proofs
 
-Follow these steps for each chain of results, including the coherent
-continuation and annihilator variety arguments.
+1. **Identify the remaining claim.** Read the relevant rows of the
+   [verification ledger](lean/blueprint/papers/VERIFICATION.md),
+   [concordance](lean/blueprint/papers/entries.tsv) and
+   [issue index](lean/blueprint/papers/issues.md), then check the live issue.
+   Follow the [editions and corrections](papers/README.md) for the published
+   JAMS *Construction and unitarity* and v4 of *Counting and reduction*.
+   Trace the application back to the hypotheses it actually needs.
+2. **Link the issue before implementation.** Reuse or open a GitHub issue
+   for each proof, port or comparison. Split large arguments into checkable
+   tasks. Link prerequisites and the parent application. Give the source,
+   corrected statement, intended Lean declaration and completion checks.
+   Update the [work table](lean/blueprint/papers/work.tsv) and issue index
+   when tracked tasks or their dependencies change.
+3. **Define the objects, then state the claim in Lean.** Specify the groups,
+   modules, representations, maps, parameter ranges and boundary cases.
+   Prove comparisons between models. Reuse project and Mathlib results first.
+   When another library supplies a needed proof, port the relevant definitions
+   and proof directly under compatible terms. Adapt the port to the project's
+   current Mathlib version and fix routine compatibility issues in the same
+   change. Record the source, revision, license or permission, attribution
+   and changes. Check the port and its applications with the pinned toolchain,
+   including the hypotheses, conventions and axioms.
+4. **Make external inputs explicit.** Give each needed external theorem a
+   named Lean statement on the intended objects with all hypotheses. Link
+   each unproved input to its own proof issue before use. Prove conditional
+   deductions from explicit, minimal hypotheses and show how they apply.
+   Never assume the paper's conclusion through a definition, model field,
+   instance or new axiom.
+5. **Discharge inputs in dependency order.** Apply each proof at its call
+   sites, recheck affected results and update the outstanding hypotheses.
+   Keep restricted cases, conditional deductions, statements and open
+   questions distinct in the [paper index](lean/blueprint/papers/README.md).
 
-1. Read the corrected statements and trace the dependencies from the paper's
-   application. Define the mathematical objects and their operations in Lean
-   first. Reuse existing definitions and identify the actual groups, modules,
-   parameter ranges and maps. Prove the comparison when changing models.
-2. Give every external theorem a named, independently readable Lean statement
-   with its full hypotheses and conclusion on the intended objects. Open or
-   link a GitHub proof issue for each unproved statement before using it in
-   the paper proof. Include its source, Lean declaration, prerequisites,
-   intended applications and completion checks.
-3. Prove the paper's results in Lean from those explicit statements. Show
-   how each hypothesis is met. Record the remaining inputs and the conditional
-   scope in the blueprint, concordance, verification ledger and issue.
-   Keep the paper's conclusion out of definitions and input fields.
-4. Work through the external proof issues in dependency order. Replace each
-   discharged assumption with its proof, recheck affected paper results and
-   review their remaining assumptions. Close the issue only when the entire
-   specified range has been proved and verified. Apply the same process to
-   any further external results needed along the way.
+### Retiring `LocalAssumptions`
 
-## Phase out `LocalAssumptions`
+- Treat [`LocalAssumptions`](lean/CombUnipotent/LocalAssumptions.lean) as
+  temporary. Add no fields, new dependencies, replacement bundles or blanket
+  instances. Membership in an arbitrary `LocalData` set cannot justify a
+  mathematical hypothesis. Trace each field to the concrete application,
+  reuse proved cases and state the remaining cases separately.
+- Keep any temporary `by sorry` draft outside verified import paths. Mark
+  the draft and all its dependents unfinished. Preserve existing conditional
+  proofs while replacing callers incrementally. Remove unused parameters,
+  then obsolete fields, registrations and forwarding code after the last use.
+  Delete the class when its last caller has migrated.
+- Before claiming an end-to-end proof, inspect the statement, instances,
+  model constructions, comparisons and transitive dependencies. Rule out
+  empty registrations and hidden assumptions. Require the full corrected
+  range, no `LocalAssumptions` dependency and only the paper's hypotheses.
+  Require fresh kernel replay evidence and `#print axioms` or its equivalent.
+  Only `propext`, `Classical.choice` and `Quot.sound` are allowed. A clean
+  axiom list alone cannot discharge hypotheses.
 
-The goal is an end-to-end Lean proof of each corrected paper theorem from
-its stated mathematical hypotheses alone. Treat `LocalAssumptions` as a
-temporary interface for existing proofs. Do not add fields, introduce new
-dependencies on it, or move the same obligations into another bundle.
+## Proof verification and delivery
 
-1. Start at the paper theorem and follow its actual applications. For each
-   field in use, identify the groups, representations, maps and parameter
-   range that justify the claim. Membership in an arbitrary `LocalData` set
-   alone does not establish these hypotheses. Reuse proved cases and state
-   the remaining cases as separate named theorems linked to their issues.
-2. To check an unfinished proof chain, a named theorem may temporarily use
-   `by sorry`. Mark it and every dependent result as unfinished. Keep these
-   drafts outside verified import paths. Never supply a blanket instance
-   for arbitrary `LocalData`. Preserve verified conditional deductions with
-   explicit, minimal hypotheses until the proofs are ready.
-3. As each case is proved, apply the theorem directly and discharge its
-   hypotheses at the call site. Remove unused instance parameters. Migrate
-   shared callers incrementally, then delete the obsolete field, registration
-   and forwarding code once no caller needs them. Retire the class when its
-   last use is gone. Recheck affected results and update the blueprint,
-   paper index, verification ledger and issue.
-4. Before reporting end-to-end completion, inspect the final statement,
-   model data and transitive dependencies. The final paper theorem must
-   have no `LocalAssumptions` parameter. Construct the required models and
-   prove their comparisons. Rule out hidden assumptions and vacuous cases
-   from empty registrations. Require a fresh kernel replay and audit the
-   theorem with `#print axioms` or the equivalent `lean4hpc` check. Only
-   `propext`, `Classical.choice` and `Quot.sound` are allowed. A theorem
-   depending on `sorryAx` or an unproved input, including through an
-   instance, remains unfinished.
-
-## Reuse completed work
-
-- Start with the [verification ledger](lean/blueprint/papers/VERIFICATION.md),
-  the [paper entries](lean/blueprint/papers/entries.tsv), and the live issue.
-  Identify the remaining cases before editing or scheduling a check.
-- When an upstream Lean library already proves a needed result, port the
-  relevant definitions and proofs directly into this project. Adapt them
-  to the current Mathlib version used here and fix routine compatibility
-  problems as part of the port. Reuse Mathlib declarations when available.
-  Record the source, revision, attribution, license information and changes.
-  Check the ported declarations and their applications with the project
-  toolchain, including the hypotheses, conventions and axioms.
-- Reuse verified declarations when the source, dependencies, toolchain,
-  statement specification and requested kind are unchanged. Do not repeat
-  a completed proof or replay just because a new session or issue starts.
-  Use the ledger's source review and Lean filter to select new or affected
-  targets. A document edit alone does not require a kernel replay.
-- After each milestone update the ledger with the checked revision, exact
-  scope and remaining obligations. Record new replay evidence once. State
-  the reason for any repeated check, including a changed dependency, a
-  revised statement or incomplete evidence. Distinguish a verified conditional
-  result from a proof of its hypotheses.
+- [Reuse verified work](lean/blueprint/papers/VERIFICATION.md#reusing-evidence)
+  when the source, imports, build options, pins, declaration kind and statement
+  specification match the checked revision. Include local changes in the
+  comparison. Pass reviewed batch IDs and affected modules to
+  [`Replay.lean pending`](lean/blueprint/papers/Replay.lean). Recheck affected
+  targets and any with missing or invalid evidence. A revised paper also
+  requires a new mathematical comparison.
+- For each new verified batch, review `Replay.lean record` output before
+  appending it once to [`replays.tsv`](lean/blueprint/papers/replays.tsv).
+  Record the checked revision, scope, reason for any repeat and open inputs
+  in the ledger. Keep raw receipts, private manifests and caches out of Git.
+- Ensure [the root import](lean/CombUnipotent.lean) reaches every library
+  module and [the chapter list](lean/blueprint/src/content.tex) includes
+  each chapter exactly once.
+  [The reader](lean/blueprint/Reader.lean) requires a unique `\label`, a
+  `\lean` reference and a standalone `\leanok` for each definition and
+  theorem-like statement. Follow each theorem, lemma, proposition or corollary
+  immediately with a proof containing its own `\leanok`. Name any remaining
+  hypotheses and retain the conditional status. Keep unfinished work out of
+  these verified environments.
+- For each proof milestone, update the affected blueprint and paper entries
+  before committing. After pushing to `main`, record the commit, proof scope
+  and remaining inputs on the issue. Close it only after verifying its full
+  corrected scope. Promptly report any gaps and the next step to the user.
 
 ## XMU execution
 
-On a configured checkout, read the site supplement in
-`$(git rev-parse --git-path info/AGENTS-hpc.md)` if present. It gives local
-commands, allocation details, and the restrictions on delegated work.
+Read the local supplement at `$(git rev-parse --git-path info/AGENTS-hpc.md)`
+when present. Use the login node for editing, synchronization, dependency
+preparation, planning and job submission. Run Lean, Lake, LSP, replay,
+substantial tests and benchmarks on Slurm CPU nodes. Prepare the pinned
+toolchain and caches in advance. Unset `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`
+and their lowercase forms in jobs. Keep builds and checks offline. Never
+print, log or commit credentials. For every job check the log and
+`sacct -j JOB -o JobID,State,ExitCode,Elapsed`. Require `COMPLETED` and `0:0`
+before reporting success.
 
-Use the login node for editing, synchronization, cache preparation, and job
-submission. Run Lean, the language server, Lake, kernel replays, and substantial
-tests on Slurm CPU nodes. Follow the local site instructions for the allocation
-and authorized network access. Compute jobs must use local toolchains and
-caches. Clear all proxy variables in the job environment.
+The project exempts **all CPU time**, including non-Lean work and delegated
+reviews, from rate lookups, estimates, approval requests and cost reports.
+Separate rules for other resources and external model services still apply.
 
-For all CPU-node jobs in this project, including non-Lean jobs and delegated
-reviews, skip CPU rate lookups, cost estimates, cost approval requests and
-post-job cost reports. This overrides the general HPC cost rules for CPU time.
-Still check job status, exit codes, logs and results. Separate rules for other
-resources and external model services remain in force.
+### Lean checks on XMU
 
-Use the shared `lean4hpc` installation for dependency planning, batch verification,
-and final review. Read its skill and the operational and portable references first.
-Check the queue, reuse compatible workers, and avoid concurrent writes to a Lake
-build tree. Inspect downstream uses before changing shared declarations.
-Do not resubmit pending work. Run these commands from the repository root with
-the appropriate modules and local target files.
+Check `squeue --me` and reuse compatible workers. Allow one writer per
+Lake tree across all queues. Use a stable copy or compare the inputs
+before submission and after completion.
 
-```sh
-H="$HOME/.local/bin/lean4hpc"
-squeue -u "$USER" -o '%i %j %t %R %Z'
-"$H" -P lean diagnose
-"$H" -P lean status
-"$H" -P lean coverage CombUnipotent --strict
-"$H" -P lean impact CombUnipotent CombUnipotent.Analysis.Joint
-"$H" -P lean locate CombUnipotent BMSZ.Analysis.mixed_bound
-"$H" -P lean plan lean/hpc/integrals.json
-"$H" -P lean run lean/hpc/integrals.json --fresh
-"$H" -P lean stats --limit 5
-sacct -j "$JOB" -o JobID,State,ExitCode,Elapsed
-"$H" -P lean result "$ID" --fresh
-```
+For a **single file**, work in `lean/`. Preview
+`~/.local/bin/lean-cpu --dry-run check File.lean` and omit `--dry-run` to
+submit. Build changed imports first with `lean-cpu build +CombUnipotent.Module:olean`.
 
-- Review the declaration locations suggested by `impact` and `locate`.
-  Preserve any reviewed statement specifications. Check named instances
-  with `kind` set to `instance`. Inspect `evidence.kind` for the actual
-  declaration type and `projection_of` for projection proofs.
-- Use `field-paths` to inspect registered inputs on a CPU node. Review the
-  theorem statements and model data independently of the dependency paths.
-  A missing field path does not settle whether an assumption is needed.
-- Run strict coverage before library-wide verification. Plans include local
-  changes. Check additional roots in independent copies and confirm the
-  modules that Lean actually loaded. A target batch covers only its own list.
-- Use fully qualified names and group targets by owning module. The local
-  `lean/hpc` manifests cover foundation results, integral estimates, corrections,
-  parameter ranges, matrix heights, coefficient bounds, continuity, and
-  registered inputs. Use `blueprint` with `--specs` for reviewed statements.
-  The name filter `--exclude-index` does not detect a change in a declaration.
-- Use `run` for automatic submission and worker reuse. The default request
-  uses one node, four cores, fifteen minutes and a sixty-second idle timeout.
-  Resume an interrupted queue with `submit` only after confirming that the
-  previous worker has exited. Check the job log, accounting record, exit code,
-  request identifier, source revision, declarations and axioms.
-- During development a shared dependency cache is useful. For the final
-  review use `--fresh` on both `run` and `result`. Check `build_cache.hit`
-  separately from `replay.cache_hit`. Every final replay must be fresh.
-  Wait for the original job to exit on `job-unconfirmed`.
-- If several contributors are editing shared inputs, use `freeze`, then run
-  on the returned project and target file. Use `result ID --fresh --compare-with`
-  against the working tree and inspect any changes. State which snapshot passed.
-- Single-file CPU jobs may use `lean-cpu check File.lean` in `lean/` and
-  `lean-cpu build +CombUnipotent.Module:olean` for dependencies. Inspect
-  `--dry-run` first. Use the project batch procedure for large rebuilds.
-  Keep legacy and shared request identifiers separate.
-- Implement general scheduling improvements in the shared `lean4hpc` project.
-  Update documentation and tests and check compatibility in another workspace.
+For **planning and verification**, read the shared `lean4hpc` skill,
+`references/operations.md` and `references/portable.md`. Run its subcommands
+with `~/.local/bin/lean4hpc -P lean` from the repository root. Manifest paths
+are relative to the current directory. Local `lean/hpc/` examples may be absent.
 
-## Delegated reviews
+1. Check `diagnose` and `status`. Run `impact CombUnipotent MODULE` before
+   shared changes. Review `locate CombUnipotent NAME` suggestions and group
+   fully qualified names by owner in a private JSON target list.
+2. Preserve independent `statement` specifications and `projection_of` checks.
+   For named instances request `"kind": "instance"` and inspect
+   `evidence.is_instance` and `evidence.kind`. Use `blueprint` with `--specs`
+   for reviewed statements. `--exclude-index` filters only names. Compile
+   `field-paths` probes on CPU nodes and inspect hypotheses and models
+   even when no path appears.
+3. Review `plan TARGETS`. Skip empty batches. For changing inputs use
+   `freeze TARGETS`, then pass its `project` to `-P` and `targets_file` to
+   `run`. Both `run TARGETS` for development and `run TARGETS --fresh` for
+   final verification may submit a job. Never duplicate a pending request.
+   Resume with `submit` only if work remains and the previous worker has exited.
+4. Match the request ID, job log and input revision. For final checks require
+   `result REQUEST --fresh` on the same project. On `job-unconfirmed` check
+   the original job. For a frozen run add `--compare-with /path/to/original/lean`
+   before claiming the live sources passed. Verify each declaration, specification
+   and axiom list. Every final `replay.cache_hit` must be false even when
+   `build_cache.hit` is true.
 
-Follow the machine-specific instructions for authorized `codex-slurm` work.
-Read its skill, check `doctor` and the queue, and use `plan`, `submit`,
-`status` and `result`. Keep the same budget group for related work. Only use
-the CPU partition and the authorized external model service. Keep credentials
-out of logs. Do not launch local models or additional clients on the login node.
+A batch covers only its listed targets. Before **library-wide verification**,
+run `coverage CombUnipotent --strict`. The scan includes untracked sources.
+Investigate missing imports and check extra roots separately. Confirm the
+modules loaded by Lean with [the audit](lean/blueprint/Audit.lean). See the
+[build and blueprint checks](.github/workflows/blueprint.yml).
 
-For shared reviews, give the children only reviewed, read-only attachments.
-Record the actual number of replies, attachment reads and peak concurrency.
-Verify `external_turn_completed` and `children_with_reply`. For an exact
-single-child quotation check `child_matches_answer` too. Review the attachment
-scope and hashes. Use `--compare-with` and the original relative paths for
-historical snapshots. Verify all mathematical drafts independently with Lean.
+### Delegated reviews
+
+Only delegate when authorized. Follow the site supplement for approved
+client-specific network access. For `codex-slurm`, read its skill, check
+`doctor` and the queue, then use `plan`, `submit`, `status` and `result`.
+Keep one budget group across related requests and retries. Run additional
+clients only on Slurm CPU nodes using the approved external service.
+Never run local models.
+
+Share only reviewed read-only attachments. Check hashes and scope, using
+`--compare-with` and original relative paths for archived inputs. Verify
+`external_turn_completed`, actual replies (`children_with_reply`), attachment
+reads and peak concurrency. Check `child_matches_answer` for an exact
+single-child quotation. Independently verify mathematical drafts in Lean.
