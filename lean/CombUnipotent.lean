@@ -1203,6 +1203,13 @@ import CombUnipotent.Symmetric.MarkedPathTranslation
 import CombUnipotent.Symmetric.MarkedPathInvariance
 import CombUnipotent.Symmetric.MarkedPathTests
 import CombUnipotent.Symmetric.MarkedPathDerivation
+import CombUnipotent.Symmetric.MarkedEigenlineCoordinates
+import CombUnipotent.Symmetric.MarkedEigenlineScalar
+import CombUnipotent.Symmetric.MarkedEigenlineRays
+import CombUnipotent.Symmetric.MarkedEigenlineComparison
+import CombUnipotent.Symmetric.MarkedClassConjugacyTests
+import CombUnipotent.Symmetric.MarkedClassConjugacyPullback
+import CombUnipotent.Symmetric.MarkedClassConjugacyTriple
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
