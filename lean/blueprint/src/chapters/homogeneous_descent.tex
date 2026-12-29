@@ -1896,3 +1896,143 @@ of the calculations below uses a regular section of an orbit map.
   the same indicator. Its image lies in the target span, so
   Lemma~\ref{lem:hom_marked_summand} gives the assertion.
 \end{proof}
+
+\begin{theorem}[Quaternionic types on one generator]
+  \label{thm:hom_star_line}
+  \lean{BMSZ.Homogeneous.star_survival, BMSZ.Homogeneous.star_marking, BMSZ.Homogeneous.star_quotient_entry}
+  \lean{BMSZ.Homogeneous.star_line_pair}
+  \leanok
+  \uses{prop:hom_joint_tests,lem:hom_marked_summand,thm:mark_star,thm:star_mark_program}
+  Under the corresponding hypotheses for $C^*$ and $D^*$,
+  the coefficient at a target marking is one exactly when its
+  signed diagram descends to the source diagram. The geometric
+  lift therefore agrees with the quaternionic marked formula
+  on each line.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Incidence is necessary. At a joint point the kernel character
+  is trivial by the quaternionic calculation of
+  Theorem~\ref{thm:mark_star} applied to the actual admissible
+  line. Thus the quotient survives. The signs on every row are
+  positive in these types, so two allowed markings of the same
+  signed diagram agree. This proves the coefficient criterion.
+  The marked formula has the same coefficients and its image
+  lies in the prescribed target span.
+\end{proof}
+
+\begin{lemma}[Effective integral representatives]
+  \label{lem:hom_free_effective}
+  \lean{BMSZ.Homogeneous.integralLabels_single, BMSZ.Homogeneous.integralLine_datum, BMSZ.Homogeneous.paired_decompose}
+  \lean{BMSZ.Homogeneous.dataClass_injective, BMSZ.Homogeneous.dataClass_single, BMSZ.Homogeneous.dataMarks_single}
+  \lean{BMSZ.Homogeneous.data_lift_line, BMSZ.Homogeneous.DataGroup, BMSZ.Homogeneous.dataClass}
+  \lean{BMSZ.Homogeneous.dataMarks}
+  \leanok
+  \uses{thm:hom_geometric_span,thm:hom_lift_cone,prop:hom_geometric_reading}
+  Let $A$ be the free abelian group on the actual admissible
+  bundle classes for a fixed shape. The class map from $A$ to
+  the integral bundle group is injective. Each pair consisting
+  of an effective sum of admissible lines and its marking comes
+  from a nonnegative element of $A$. In particular this applies
+  to the lift of any admissible line.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Injectivity follows from independence of the complex classes.
+  For a pair arising from a single datum, take the generator
+  corresponding to that datum. Evaluation gives its original
+  stabilizer line and its label agrees with the given marking.
+  The empty sum and addition preserve the assertion.
+  Finally use the preservation of effective sums in
+  Theorem~\ref{thm:hom_lift_cone}.
+\end{proof}
+
+\begin{proposition}[The top map of Proposition 9.4]
+  \label{prop:hom_free_transfer}
+  \lean{BMSZ.Homogeneous.dataTransfer_single, BMSZ.Homogeneous.dataTransfer_class, BMSZ.Homogeneous.dataTransfer_unique}
+  \lean{BMSZ.Homogeneous.dataTransfer_nonneg, BMSZ.Homogeneous.dataTransfer}
+  \leanok
+  \uses{lem:hom_free_effective}
+  For regular descent and compatible characters, the geometric
+  map on the integral bundle groups induces a unique
+  homomorphism on the free abelian groups of admissible data
+  commuting with the two class maps. It preserves nonnegative
+  coefficients.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Lift each generator in the integral bundle group and take
+  its nonnegative representative from
+  Lemma~\ref{lem:hom_free_effective}. Extend by linearity.
+  Injectivity of the target class map gives uniqueness.
+  Every coefficient of the image of a nonnegative input is a
+  finite sum of products of nonnegative integers.
+\end{proof}
+
+\begin{lemma}[The maps on the marked groups]
+  \label{lem:hom_vertical_horizontal}
+  \lean{BMSZ.Homogeneous.ThetaVacua.left, BMSZ.Homogeneous.ThetaVacua.right, BMSZ.Homogeneous.ThetaVacua.squares}
+  \lean{BMSZ.Homogeneous.ThetaVacua.line, BMSZ.Homogeneous.ThetaVacua, BMSZ.Homogeneous.dataMarks_fibre}
+  \lean{BMSZ.Homogeneous.vertical_injective, BMSZ.Homogeneous.vertical, BMSZ.Homogeneous.marked_fibre_map}
+  \lean{BMSZ.Homogeneous.horizontal}
+  \leanok
+  \uses{thm:hom_geometric_markings,thm:hom_ordinary_line,thm:hom_star_line}
+  Take the two vacuum characters for the indicated classical
+  signatures, with the target action on the dual cover. They
+  supply both correction characters and the vacuum squares.
+  The map of (9.16) induces an injection into the integral
+  span of the markings of (9.30). The corrected formulas of
+  (9.31) and (9.32) carry the entire source span into the
+  target span.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The vacuum identities follow by taking squares and using
+  the signature parities. Each label fits a representative of
+  the required shape, and its signed rows give the required
+  signature. Extend by linearity and use the injectivity of
+  the labeling. For the last assertion apply the ordinary
+  coefficient calculation or the quaternionic image theorem
+  to the full span of allowed diagrams, including markings on
+  orbits with no admissible line.
+\end{proof}
+
+\begin{theorem}[Construction, Proposition 9.4]
+  \label{thm:hom_94}
+  \lean{BMSZ.Homogeneous.dataTransfer_marks, BMSZ.Homogeneous.marked_transfer}
+  \lean{BMSZ.Homogeneous.proposition_9_4, BMSZ.Homogeneous.liftData_marks, BMSZ.Homogeneous.liftData_class}
+  \lean{BMSZ.Homogeneous.liftData, BMSZ.Homogeneous.dataValue_single, BMSZ.Homogeneous.dataValue_eq}
+  \lean{BMSZ.Homogeneous.dataValue_lift, BMSZ.Homogeneous.liftData_nonneg, BMSZ.Homogeneous.dataValue}
+  \leanok
+  \uses{prop:hom_free_transfer,lem:hom_vertical_horizontal,thm:hom_ordinary_line,thm:hom_star_line}
+  For a regular descent of a classical partition, with the
+  matching classical spaces, covers and vacuum characters,
+  the square
+  \[
+  \begin{array}{ccc}
+    \mathbb Z[\mathrm{AOD}_{s'}(\mathcal O')] &
+      \xrightarrow{\ \check\theta\ } & \mathbb Z[\mathrm{AOD}_{s}(\mathcal O)] \\
+    \downarrow && \downarrow\\
+    \mathbb Z[\mathrm{MYD}_{s'}(\mathcal O')] &
+      \xrightarrow{\ \check\theta_{\mathrm{marked}}\ } &
+      \mathbb Z[\mathrm{MYD}_{s}(\mathcal O)]
+  \end{array}
+  \]
+  commutes. The top homomorphism of
+  Proposition~\ref{prop:hom_free_transfer} agrees, after
+  summing the actual classes in the complex orbit groups,
+  with the geometric lift of Section 4.3.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On a generator, Theorems~\ref{thm:hom_ordinary_line}
+  and~\ref{thm:hom_star_line} pair the geometric class with
+  the output of the marked formula. Represent this pair by
+  an effective sum using Lemma~\ref{lem:hom_free_effective}.
+  Its class is that of the top arrow by construction, so
+  injectivity of the class map identifies the two sums.
+  Reading the labels proves the square on the generator.
+  Both composites are integral homomorphisms, giving equality
+  also on virtual sums. The assertion for complex classes
+  follows by extension of coefficients on each generator.
+\end{proof}

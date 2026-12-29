@@ -637,6 +637,9 @@ import CombUnipotent.CountingProof.CartanCentralizer
 import CombUnipotent.CountingProof.CartanDeterminant
 import CombUnipotent.CountingProof.CartanSpecial
 import CombUnipotent.CountingProof.CartanConjugacy
+import CombUnipotent.CountingProof.CartanVeryEven
+import CombUnipotent.CountingProof.BlockShuffle
+import CombUnipotent.CountingProof.BlockVolume
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
@@ -2952,6 +2955,7 @@ import CombUnipotent.Annihilator.OrbitEquality
 import CombUnipotent.Annihilator.VermaEigen
 import CombUnipotent.Annihilator.WeightLinkage
 import CombUnipotent.Annihilator.VermaTriangle
+import CombUnipotent.Annihilator.SimpleNumerator
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5554,6 +5558,13 @@ import CombUnipotent.Analysis.NativeRallisDilationNormalize
 import CombUnipotent.Analysis.NativeRallisDilationConcentrates
 import CombUnipotent.Analysis.NativeRallisDilationDirect
 import CombUnipotent.Analysis.NativeRallisDilationDoubling
+import CombUnipotent.Analysis.NativeRallisStarLift
+import CombUnipotent.Analysis.NativeRallisStarTest
+import CombUnipotent.Analysis.NativeRallisStarProjection
+import CombUnipotent.Analysis.NativeRallisStarDense
+import CombUnipotent.Analysis.NativeRallisStarFinite
+import CombUnipotent.Analysis.NativeRallisStarCompact
+import CombUnipotent.Analysis.NativeRallisStarEndpoint
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
@@ -5722,6 +5733,10 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.ChartCategory
+import CombUnipotent.Howe.ChartLength
+import CombUnipotent.Howe.Combined
+import CombUnipotent.Howe.CombinedApplication
 import CombUnipotent.Howe.TaylorAxis
 import CombUnipotent.Howe.TaylorEstimate
 import CombUnipotent.Howe.TaylorWord

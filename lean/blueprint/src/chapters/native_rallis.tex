@@ -1606,3 +1606,77 @@ of coinvariants have the Hausdorff quotient topology.
   proved. The open mapping theorem supplies the continuous inverse.
   Apply the doubling comparison to the resulting isomorphism.
 \end{proof}
+
+\section{The maps in the quaternionic exact sequence}
+
+\begin{lemma}[Representation of the transpose]
+  \label{lem:native_rallis_star_projection}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.finite_transpose, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.continuous_dual}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.compact_functionals}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lower_projection}
+  \leanok
+  \uses{thm:native_rallis_dilation_concentrates,lem:native_rallis_dilation_lift}
+  For $s=C^*$ and each lower signature $j$ let $W$ be the lift
+  for the opposite signature and $X$ the lift for $j$. The compact
+  integral against the specified copy of $W$ in the reciprocal series
+  gives a continuous equivariant map $p_j:I\to X$. Its pairing with
+  $W$ is the original integral.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a compact-finite section $v$ choose a continuous finite kernel
+  reproducing $v$. Apply compact smoothing to the functional on $W$
+  defined by $v$ and use adjointness. This represents the functional
+  by a vector of $X$. Use the vector of values on all $w\in W$ as
+  the target of the lifting theorem. Each coordinate of the integral
+  is continuous for the uniform topology on the compact picture.
+  Moderate growth of the lower lift and scalar concentration extend
+  representability to every section. Nondegeneracy, the closed graph
+  theorem and adjointness give continuity and equivariance.
+\end{proof}
+
+\begin{theorem}[Lemma 7.9(d) on compact-finite vectors]
+  \label{thm:native_rallis_star_compact}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lower_single_dense, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lower_dense}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.finite_lift_dense}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.CompactExact, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lemma_7_9_d_compact}
+  \leanok
+  \uses{lem:native_rallis_star_projection,thm:native_rallis_simple}
+  Let $f$ be the sum of any nonzero upper copies. With the actual
+  family at $k-2$ there is a continuous equivariant $p$ with dense
+  image and $\ker p=\overline{\mathrm{im}\,f}$. The sequence of
+  compact-finite vectors is short exact. This includes $k=2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For each $j$ restrict $p_j$ to the annihilator of all the other
+  reciprocal copies. Strict increase in the annihilator chain
+  makes this image nonzero. Its closure is invariant and hence
+  is the whole simple row. The single-coordinate maps give density
+  in the finite sum. The kernel formula follows by saturation of
+  the two chains. Finite-rank convolution lifts compact-finite
+  vectors through a dense image. Applying a reproducing kernel
+  to each lift gives a compact-finite preimage. Upper injectivity
+  gives uniqueness in the middle.
+\end{proof}
+
+\begin{lemma}[The quotient at the endpoint]
+  \label{lem:native_rallis_star_endpoint}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.CompactExact.strict, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.CompactExact.lower_endpoint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.CompactExact.zero_mean}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.CompactExact.endpoint_quotient}
+  \leanok
+  \uses{thm:native_rallis_star_compact}
+  For $k=2$ the projection is open and surjective. The quotient
+  by the closure of the upper image is the one-dimensional lower
+  lift and the closure is the space of sections of compact mean zero.
+  At any $k$, closedness of the upper image and surjectivity of $p$
+  imply the strict sequence with the prescribed signatures.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The entire lower line at $k=2$ is compact-finite. Apply the
+  preceding theorem, the compact average kernel identity and the
+  open mapping theorem. In the general case closedness removes
+  the closure in the kernel identity, so the two maps give the
+  required topological sequence.
+\end{proof}
