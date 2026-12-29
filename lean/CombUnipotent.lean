@@ -3874,6 +3874,11 @@ import CombUnipotent.Annihilator.Integral
 import CombUnipotent.Annihilator.ComparisonMatrix
 import CombUnipotent.Annihilator.SingularEvaluation
 import CombUnipotent.Annihilator.JantzenEvaluation
+import CombUnipotent.Annihilator.DescentIndependent
+import CombUnipotent.Annihilator.DescentSpan
+import CombUnipotent.Annihilator.DescentSkew
+import CombUnipotent.Annihilator.DescentLive
+import CombUnipotent.Annihilator.DescentPaired
 import CombUnipotent.Annihilator.RealCut
 import CombUnipotent.Annihilator.Localized
 import CombUnipotent.Annihilator.WallOrder
