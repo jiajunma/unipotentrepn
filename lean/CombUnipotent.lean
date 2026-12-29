@@ -3243,6 +3243,7 @@ import CombUnipotent.Annihilator.CorootSpan
 import CombUnipotent.Annihilator.TraceSymbol
 import CombUnipotent.Annihilator.CentreReduction
 import CombUnipotent.Annihilator.NestedProof
+import CombUnipotent.Annihilator.IsolatedProjection
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5710,6 +5711,7 @@ import CombUnipotent.Howe.PrescribedRows
 import CombUnipotent.Howe.CompactTwo
 import CombUnipotent.Howe.CompactAll
 import CombUnipotent.Howe.CompactCompletions
+import CombUnipotent.Howe.HilbertModel
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
@@ -6096,6 +6098,15 @@ import CombUnipotent.Analysis.NativeRallisCellNative
 import CombUnipotent.Analysis.NativeRallisCellSchwartz
 import CombUnipotent.Analysis.NativeRallisCellComparison
 import CombUnipotent.Analysis.NativeRallisCellTheorem
+import CombUnipotent.Analysis.NativeRallisReductiveTrace
+import CombUnipotent.Analysis.NativeRallisReductiveFrame
+import CombUnipotent.Analysis.NativeRallisReductiveDual
+import CombUnipotent.Analysis.NativeRallisReductiveModel
+import CombUnipotent.Analysis.NativeRallisReductiveAdjoint
+import CombUnipotent.Analysis.NativeRallisReductiveVariation
+import CombUnipotent.Analysis.NativeRallisReductiveStationary
+import CombUnipotent.Analysis.NativeRallisReductivePaths
+import CombUnipotent.Analysis.NativeRallisReductiveMinimum
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
