@@ -3263,6 +3263,10 @@ import CombUnipotent.Annihilator.TopPairing
 import CombUnipotent.Annihilator.TopOrbit
 import CombUnipotent.Annihilator.TopMaximum
 import CombUnipotent.Annihilator.TopBound
+import CombUnipotent.Annihilator.TopAscent
+import CombUnipotent.Annihilator.TopFinite
+import CombUnipotent.Annihilator.TopRegular
+import CombUnipotent.Annihilator.TopProof
 import CombUnipotent.Annihilator.VermaTriangle
 import CombUnipotent.Annihilator.SimpleNumerator
 import CombUnipotent.Annihilator.DoubleDegree
