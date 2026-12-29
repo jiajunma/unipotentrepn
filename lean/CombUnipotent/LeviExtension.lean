@@ -65,3 +65,10 @@ import CombUnipotent.LeviExtension.LeviStrong
 import CombUnipotent.LeviExtension.ChartDensity
 import CombUnipotent.LeviExtension.DensityFormula
 import CombUnipotent.LeviExtension.DensityCharts
+import CombUnipotent.LeviExtension.OrbitWeight
+import CombUnipotent.LeviExtension.PositiveSums
+import CombUnipotent.LeviExtension.WeightedGeometric
+import CombUnipotent.LeviExtension.WeightedTarget
+import CombUnipotent.LeviExtension.WeightedComparison
+import CombUnipotent.LeviExtension.WeightedMeasurement
+import CombUnipotent.LeviExtension.WeightedOutput
