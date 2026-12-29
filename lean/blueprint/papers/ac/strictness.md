@@ -82,6 +82,10 @@ $$
 $$
 Consequently a relation maps to zero in $Q$. The reverse inclusion follows from commutativity of the $D_i$. Evaluation at the action of the variables gives the cokernel $M$ by the balancing relations. Tensor this exact presentation over the first $R'$ with the flat algebra $B$. It remains exact on $B\otimes_k M$.
 
+The [universal graph theorem](../../../CombUnipotent/AC/GraphExact.lean) and its [flat extension](../../../CombUnipotent/AC/GraphFlat.lean) hold for any index set and any coefficient module, including an empty family of variables. The [cokernel isomorphism](../../../CombUnipotent/AC/GraphCokernel.lean) sends the class of $a\otimes_k m$ to $a\otimes_{R'} m$ over any target algebra. Only the first homology assertion uses flatness.
+
+The application splits into three steps. In [#450](https://github.com/jiajunma/unipotentrepn/issues/450) test the annihilator of an individual kernel or homology class against closed points of the principal open. This gives a power of the target polynomial for that class. In [#451](https://github.com/jiajunma/unipotentrepn/issues/451) identify $R'$ with the coordinate ring of the slice in a basis, differentiate the chart and apply the determinant test. In [#452](https://github.com/jiajunma/unipotentrepn/issues/452) choose target power minors with simultaneous maximal rank. These are combined as follows.
+
 **The rank open in [#423](https://github.com/jiajunma/unipotentrepn/issues/423).** On the principal open of the first paragraph of K2, use these two tests at every closed point above the source support. Elsewhere choose an element of the source annihilator whose value on the moment is nonzero. Its action on graph homology is zero. Indeed, for a cycle $(u_i)$ the tuple $(D_j u_i)$ is a sum of pair relations since $\sum_i D_i u_i=0$. Thus the two polynomial actions agree on homology. This also covers an empty joint fibre. These arguments take place before the compact quotient. The claims about compact coinvariants and the filtration in K4 require separate comparisons.
 
 ## K3. A filtered cokernel lemma
