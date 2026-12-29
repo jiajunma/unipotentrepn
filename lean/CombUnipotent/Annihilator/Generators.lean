@@ -1,6 +1,7 @@
 import CombUnipotent.Annihilator.RootImages
-import CombUnipotent.Annihilator.Twist
+import CombUnipotent.Annihilator.SimpleSystem
 import CombUnipotent.Annihilator.RootInteger
+import CombUnipotent.Annihilator.Dominance
 
 /-!
 # Generation by simple reflections on the whole Cartan dual

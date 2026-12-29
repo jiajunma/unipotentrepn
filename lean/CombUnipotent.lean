@@ -3155,6 +3155,8 @@ import CombUnipotent.Annihilator.RealCut
 import CombUnipotent.Annihilator.Localized
 import CombUnipotent.Annihilator.WallOrder
 import CombUnipotent.Annihilator.SingularAV
+import CombUnipotent.Annihilator.SimpleSystem
+import CombUnipotent.Annihilator.CartanTranspose
 import CombUnipotent.Annihilator.Generators
 import CombUnipotent.Annihilator.Invariant
 import CombUnipotent.Annihilator.ProjectiveValue
@@ -3175,6 +3177,7 @@ import CombUnipotent.Annihilator.AdjointHeight
 import CombUnipotent.Annihilator.TopPiece
 import CombUnipotent.Annihilator.OrbitEquality
 import CombUnipotent.Annihilator.VermaEigen
+import CombUnipotent.Annihilator.WeightOrder
 import CombUnipotent.Annihilator.WeightLinkage
 import CombUnipotent.Annihilator.VermaTriangle
 import CombUnipotent.Annihilator.SimpleNumerator
