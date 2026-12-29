@@ -981,3 +981,48 @@ $u_M(g)=\prod_{i\in M}\epsilon_i(g)$.
   The paired character in these coordinates agrees with that
   of $V_{P,P}$, giving the asserted identification.
 \end{proof}
+
+\begin{definition}[The two models of a diagram pair]
+  \label{def:weyl_pair_models}
+  \lean{BMSZ.Counting.Induction.chart, BMSZ.Counting.Induction.ordered, BMSZ.Counting.Induction.component, BMSZ.Counting.Induction.outerUnit}
+  \leanok
+  Let $p=(P,Q)$ and choose coordinates on a set of size $|P|+|Q|$.
+  Write $V_p$ for the ordered Specht label and $U_p^i$ for the
+  even-group label in (8.10), with $i=\mathrm{I},\mathrm{II}$.
+  At rank zero or for $P\ne Q$ take $U_p^i$ to be the restriction
+  of $V_p$. For $P=Q$ in positive rank use the paired model
+  with the same coordinates. For type I use the exchange
+  eigenspace with eigenvalue $(-1)^{|P|}$, and for type II
+  use the opposite eigenspace.
+\end{definition}
+
+\begin{proposition}[The Cartan test and induction for diagram pairs]
+  \label{prop:weyl_pair_models}
+  \lean{BMSZ.Counting.Induction.ordered_simple, BMSZ.Counting.Induction.component_simple, BMSZ.Counting.Induction.component_test, BMSZ.Counting.Induction.rank_swap, BMSZ.Counting.Induction.component_swap, BMSZ.Counting.Induction.nonempty_of_distinct}
+  \lean{BMSZ.Counting.Induction.component_zero, BMSZ.Counting.Induction.component_diagonal, BMSZ.Counting.Induction.component_pair, BMSZ.Counting.Induction.component_twist}
+  \lean{BMSZ.Counting.Induction.zero_letter, BMSZ.Counting.Induction.ordered_zero, BMSZ.Counting.Induction.component_unit, BMSZ.Counting.Induction.outerUnit_apply}
+  \leanok
+  Both models are irreducible and $U_{Q,P}^i\simeq U_{P,Q}^i$.
+  For $P=Q\ne\varnothing$ the corrected paired subgroup tests
+  $U_p^{\mathrm{I}}$ with multiplicity one and $U_p^{\mathrm{II}}$
+  with multiplicity zero. The induction of $U_p^i$ is $V_p$
+  if $P=Q$, and $V_p\oplus V_{Q,P}$ otherwise. In the latter
+  formula the second summand may equally be written as
+  $V_p\otimes\epsilon$.
+\end{proposition}
+\begin{proof}
+  \uses{def:weyl_pair_models,prop:lift_trace,lem:weyl_ind_branch,lem:weyl_ind_even,lem:even_pair,thm:paired_sums}
+  \leanok
+  The Cartan conjugation changes the exchange sign by
+  $(-1)^{|P|}$. Pulling back the paired subgroup and the
+  eigenspace by the same coordinate permutation preserves the
+  character pairing. This gives the stated test. For unequal
+  diagrams the ordered restrictions are irreducible and
+  equivalent by the two-term intertwining formula. Apply
+  Lemma~\ref{lem:weyl_ind_branch} in positive rank.
+  At rank zero every signed permutation is the identity.
+  A nonzero vector in the irreducible ordered model defines
+  an injective map from the trivial line, surjective by
+  irreducibility. Induction is along the whole group and
+  $v\otimes z\mapsto zv$ removes this line from an outer product.
+\end{proof}

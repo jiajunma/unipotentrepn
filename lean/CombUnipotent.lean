@@ -4991,3 +4991,4 @@ import CombUnipotent.CountingProof.WeylInduction
 import CombUnipotent.CountingProof.WeylOuterInduction
 import CombUnipotent.CountingProof.WeylEvenInduction
 import CombUnipotent.CountingProof.WeylBranchInduction
+import CombUnipotent.CountingProof.WeylDiagramInduction
