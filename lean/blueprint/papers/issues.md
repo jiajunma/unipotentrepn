@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 143 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 396 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 397 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -513,6 +513,7 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | ACUE | P1 | [#567](https://github.com/jiajunma/unipotentrepn/issues/567) | Determine the paired bad unitary tail by exchanging one sign at the split endpoint | [#565](https://github.com/jiajunma/unipotentrepn/issues/565), [#418](https://github.com/jiajunma/unipotentrepn/issues/418) |
 | ACUB | P1 | [#568](https://github.com/jiajunma/unipotentrepn/issues/568) | Deduce the smooth unitary reduction bijection and the complete mixed AC from the signed upper bound | [#567](https://github.com/jiajunma/unipotentrepn/issues/567), [#406](https://github.com/jiajunma/unipotentrepn/issues/406), [#411](https://github.com/jiajunma/unipotentrepn/issues/411), [#562](https://github.com/jiajunma/unipotentrepn/issues/562), [#571](https://github.com/jiajunma/unipotentrepn/issues/571) |
 | ACLGU | P1 | [#571](https://github.com/jiajunma/unipotentrepn/issues/571) | Recover the complex and quaternionic general linear packets by the codimension of the signed boundary | [#551](https://github.com/jiajunma/unipotentrepn/issues/551), [#406](https://github.com/jiajunma/unipotentrepn/issues/406), [#435](https://github.com/jiajunma/unipotentrepn/issues/435) |
+| ACAMP | P1 | [#586](https://github.com/jiajunma/unipotentrepn/issues/586) | Read the type A maximal PBW ideal at the transpose orbit from rectangular power minors | [#405](https://github.com/jiajunma/unipotentrepn/issues/405), [#407](https://github.com/jiajunma/unipotentrepn/issues/407), [#419](https://github.com/jiajunma/unipotentrepn/issues/419) |
 | ACX | P1 | [#149](https://github.com/jiajunma/unipotentrepn/issues/149) | Induce good filtrations through exact Harish-Chandra sequences and add their cycles | [#137](https://github.com/jiajunma/unipotentrepn/issues/137) |
 | ACP | P1 | [#150](https://github.com/jiajunma/unipotentrepn/issues/150) | Send the symbol support of every good filtration into the PBW annihilator variety | [#171](https://github.com/jiajunma/unipotentrepn/issues/171), [#149](https://github.com/jiajunma/unipotentrepn/issues/149) |
 | ACY | P1 | [#151](https://github.com/jiajunma/unipotentrepn/issues/151) | Meet the dense annihilator orbit on the slice for an irreducible classical module | [#150](https://github.com/jiajunma/unipotentrepn/issues/150), [#190](https://github.com/jiajunma/unipotentrepn/issues/190), [#191](https://github.com/jiajunma/unipotentrepn/issues/191), [#192](https://github.com/jiajunma/unipotentrepn/issues/192) |
