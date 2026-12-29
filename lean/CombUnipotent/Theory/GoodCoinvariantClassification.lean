@@ -1,4 +1,5 @@
-import CombUnipotent.Theory.GoodCoinvariantTransfer
+import CombUnipotent.Theory.QuotientTowers
+import CombUnipotent.Theory.GoodTowerCenter
 
 /-! # The good-parity map constructed using actual Howe inputs -/
 
@@ -27,7 +28,7 @@ variable {D : LocalData} [LocalAssumptions D] {M : Models} (r : M.Registered D)
   (q : P.Chart B u) (j : P.Action) (hK : Maximal (B.Admissible P.χ) K)
 
 def label (t : Labels S.rows s z) : M.A :=
-  ((transfer_families m).lift a hc (r.tower r.stable) h₀ o z t).val
+  (m.lift a hc (r.tower r.stable) h₀ o z t).val
 
 include f q j hK in
 /-- The quotient in (2.2) uses continuous equivariant isomorphism of
@@ -42,11 +43,10 @@ theorem classification :
       Construction.count? S.rows s z =
         some (Nat.card (Paper.Classes (Paper.Special u (M.atlas s z).cw K))) ∧
       ∀ X, Paper.Special u (M.atlas s z).cw K X → UnitaryLift.Unitarizable X := by
-  have k := transfer_ideal (GoodTower.ideal o f q j hK)
-  have p := transfer_families m
-  obtain ⟨he,hn,hu⟩ := p.actual a hc (r.tower r.stable) h₀ o k f
+  have k := GoodTower.ideal o f q j hK
+  obtain ⟨he,hn,hu⟩ := m.actual a hc (r.tower r.stable) h₀ o k f
   refine ⟨Equiv.ofBijective _ he, fun t ↦ ?_,hn,hu⟩
-  obtain ⟨w,h⟩ := p.entry a hc (r.tower r.stable) h₀ o k t
+  obtain ⟨w,h⟩ := m.entry a hc (r.tower r.stable) h₀ o k t
   exact ⟨w.cycle,h⟩
 
 end Models.Registered

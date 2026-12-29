@@ -50,7 +50,6 @@ structure LocalData where
   unitaryLifts : Set UnitaryLift.Data := ∅
   unitaryPackets : Set UnitaryLift.Data := ∅
   splitModels : ∀ s n, Set (SplitVogan.System s n) := fun _ _ ↦ ∅
-  towers : Set Tower := ∅
   cycleStages : Set Stage := ∅
   dualityModels : ∀ S : Stage, Set (BVDual.Datum S) := fun _ ↦ ∅
   orbitFrames : ∀ S, Set (OrbitFrame S) := fun _ ↦ ∅
@@ -113,11 +112,6 @@ class LocalAssumptions (D : LocalData) : Prop where
   unitaryDuality : ∀ C ∈ D.unitaryLifts, C.Duality
   unitaryTheta : ∀ C ∈ D.unitaryLifts, C.Theta
   splitSeparation : ∀ {s n} (M : SplitVogan.System s n), M ∈ D.splitModels s n → M.Separates
-  howeCW : ∀ T ∈ D.towers, T.HoweCW
-  howeDuality : ∀ T ∈ D.towers, T.HoweDuality
-  howeMultiplicity : ∀ T ∈ D.towers, T.HoweMultiplicity
-  finiteLength : ∀ T ∈ D.towers, ∀ s z a, a ∈ T.cw s z →
-    UnitaryLift.Series (T.rep s z) (T.cw s z) a
   characterAction : ∀ S ∈ D.cycleStages, CharacterLaw S
   primitive : ∀ {S} (u : OrbitFrame S), u ∈ D.orbitFrames S → u.PrimitiveTheory
   normalizedCenter : ∀ {S} (r : InductionFrame S), r ∈ D.inductionFrames S → r.CenterFormula
@@ -266,15 +260,6 @@ theorem UnitaryLift.Data.inputs {C : UnitaryLift.Data} (h : C ∈ D.unitaryLifts
   ⟨LocalAssumptions.unitaryTensors _ hM, LocalAssumptions.unitaryOrigin _ h,
     LocalAssumptions.unitaryClassical _ h, LocalAssumptions.unitaryDuality _ h,
     LocalAssumptions.unitaryTheta _ h⟩
-
-theorem Tower.howeCW {T : Tower} (h : T ∈ D.towers) : T.HoweCW :=
-  LocalAssumptions.howeCW T h
-
-theorem Tower.howeDuality {T : Tower} (h : T ∈ D.towers) : T.HoweDuality :=
-  LocalAssumptions.howeDuality T h
-
-theorem Tower.howeMultiplicity {T : Tower} (h : T ∈ D.towers) : T.HoweMultiplicity :=
-  LocalAssumptions.howeMultiplicity T h
 
 theorem RealGroup.cartanFormula {R : RealGroup} (h : R ∈ D.groups) : R.CartanFormula :=
   LocalAssumptions.cartan R h

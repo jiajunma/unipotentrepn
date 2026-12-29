@@ -336,6 +336,130 @@ Issue 16 records the applications to Sections 8 and 10.
   to $Y$. The automorphism hypothesis still requires a fibre argument.
 \end{proof}
 
+\begin{definition}[Denominators and point fibre]
+  \label{def:ac_point_fibre}
+  \lean{BMSZ.AC.Orbit.vanishes, BMSZ.AC.Orbit.pointKernel, BMSZ.AC.Orbit.fibreMap}
+  \leanok
+  \uses{def:ac_open_compare}
+  Let $R$ be an operator algebra over a field $k$ and $J$ a
+  multiplicative submonoid of $R$. A module vanishes at the point
+  if every vector is killed by some member of $J$. Its fibre is
+  the $k$-linear quotient by the span of $rx-x$ for $r\in J$.
+  In the geometric application the denominators are functions
+  normalized to have value one at the point.
+\end{definition}
+
+\begin{lemma}[Fibre isomorphisms]
+  \label{lem:ac_point_iso}
+  \lean{BMSZ.AC.Orbit.vanish_sub, BMSZ.AC.Orbit.vanish_quot, BMSZ.AC.Orbit.vanish_extension, BMSZ.AC.Orbit.vanishes_parts, BMSZ.AC.Orbit.vanishes_extensions, BMSZ.AC.Orbit.vanishes_zero, BMSZ.AC.Orbit.point_relation, BMSZ.AC.Orbit.point_stable, BMSZ.AC.Orbit.point_map, BMSZ.AC.Orbit.fibre_apply, BMSZ.AC.Orbit.lift_after_scaling, BMSZ.AC.Orbit.fibre_onto, BMSZ.AC.Orbit.lift_relation, BMSZ.AC.Orbit.fibre_injective, BMSZ.AC.Orbit.fibre_bijective}
+  \leanok
+  \uses{def:ac_point_fibre, def:ac_subquotients}
+  Vanishing is preserved by subquotients and extensions. When the
+  denominators commute with one another, an $R$-linear map whose
+  kernel and cokernel vanish induces an isomorphism on fibres.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift a vector after multiplying by a denominator killing its
+  cokernel class. The denominator acts as the identity on the fibre.
+  Lift relations in the target by the same procedure, multiplying
+  the denominators for a sum. Commutation preserves the form of a
+  relation. The remaining error is in the kernel, so one further
+  denominator kills it. Multiplication of denominators also proves
+  the extension assertion.
+\end{proof}
+
+\begin{lemma}[Scalar comparison on a point fibre]
+  \label{lem:ac_point_scalar}
+  \lean{BMSZ.AC.Orbit.same_direction, BMSZ.AC.Orbit.singular_pencil, BMSZ.AC.Orbit.scalar_lift, BMSZ.AC.Orbit.fibre_scalar, BMSZ.AC.Orbit.elementary_comparison}
+  \leanok
+  \uses{lem:ac_point_iso, lem:ac_open_compare}
+  Suppose $k$ is algebraically closed, the denominators commute
+  and smallness means vanishing. Let $f,g:M\to N$ be open
+  isomorphisms between modules with finite-dimensional fibres.
+  If $N$ is elementary with nonzero fibre, there is a global
+  automorphism $a$ of $N$ for which $f-ag$ has small image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the fibre choose an eigenvalue $c$ of $\bar f\bar g^{-1}$.
+  It is nonzero, so $a=c\,\mathrm{id}_N$ is an automorphism.
+  The fibre map of $f-ag$ is singular and hence fails to be
+  surjective. Its cokernel upstairs cannot be small by the lifting
+  argument. Elementarity therefore forces the image to be small.
+\end{proof}
+
+\begin{definition}[The closed complement of a point orbit]
+  \label{def:ac_orbit_complement}
+  \lean{BMSZ.AC.Orbit.denominators, BMSZ.AC.Orbit.finiteOver, BMSZ.AC.Orbit.complement, BMSZ.AC.Orbit.scalarComparison}
+  \leanok
+  \uses{def:ac_point_fibre, def:ac_open_compare}
+  Let $B$ be a commutative $k$-algebra acting through a homomorphism
+  to the operator algebra $R$, and let $x:B\to k$ be a point.
+  Use the images of the $b$ with $x(b)=1$ as denominators. Inside
+  the ambient class $D$, use vanishing there as the small class.
+  Finiteness is over $B$. Scalar comparison asks that the two maps
+  in Lemma~\ref{lem:ac_point_scalar} agree up to an automorphism
+  and a difference of small image.
+\end{definition}
+
+\begin{lemma}[Finite modules at a point]
+  \label{lem:ac_finite_at_point}
+  \lean{BMSZ.AC.Orbit.commute_at, BMSZ.AC.Orbit.point_nakayama, BMSZ.AC.Orbit.point_normalized, BMSZ.AC.Orbit.point_finite, BMSZ.AC.Orbit.finite_at, BMSZ.AC.Orbit.nonzero_at, BMSZ.AC.Orbit.geometric_scalar, BMSZ.AC.Orbit.intersection_parts, BMSZ.AC.Orbit.intersection_extensions, BMSZ.AC.Orbit.intersection_elementary, BMSZ.AC.Orbit.intersection_away, BMSZ.AC.Orbit.complement_parts, BMSZ.AC.Orbit.complement_extensions, BMSZ.AC.Orbit.complement_zero, BMSZ.AC.Orbit.complement_comparison, BMSZ.AC.Orbit.scalar_at, BMSZ.AC.Orbit.unique_at}
+  \leanok
+  \uses{def:ac_orbit_complement, lem:ac_point_scalar, lem:ac_open_compare}
+  Suppose $D$ is closed under subquotients, consists of modules
+  finite over $B$, and $k$ is algebraically closed. Then scalar
+  comparison holds. If $D$ also contains the zero objects and is
+  closed under binary products, comparison values for an additive
+  reading on the complement are unique at an elementary target.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The denominators commute. Apply the relation for
+  $1+b-x(b)$ to see that $b$ acts on the fibre as $x(b)$.
+  The images of a finite generating set therefore span. A zero
+  fibre puts the whole module inside its product with $\ker x$.
+  Nakayama's determinant argument gives one normalized denominator
+  annihilating it. An elementary target therefore has nonzero
+  fibre. The scalar comparison applies to the vanishing condition,
+  and the image still belongs to $D$ by closure under subobjects.
+  Vanishing inside $D$ is stable under subquotients and under
+  extensions whose middle term belongs to $D$. The comparison
+  lemma now gives uniqueness.
+\end{proof}
+
+\begin{definition}[Relative value of an elementary factor]
+  \label{def:ac_factor_value}
+  \lean{BMSZ.AC.Orbit.sources, BMSZ.AC.Orbit.representative, BMSZ.AC.Orbit.distance, BMSZ.AC.Orbit.factorValue}
+  \leanok
+  \uses{def:ac_open_compare}
+  For each set of possible sources of comparisons in $D$ choose
+  one representative. Give an elementary object the comparison
+  value from that representative. Keep the original reading $v$
+  on small objects.
+\end{definition}
+
+\begin{lemma}[Refining one elementary factor]
+  \label{lem:ac_elementary_split}
+  \lean{BMSZ.AC.Orbit.representative_mem, BMSZ.AC.Orbit.compares.sources_eq, BMSZ.AC.Orbit.distance_spec, BMSZ.AC.Orbit.compares.distance_add, BMSZ.AC.Orbit.elementary_split}
+  \leanok
+  \uses{def:ac_factor_value, lem:ac_open_compare, lem:ac_finite_at_point}
+  Under the closure and scalar comparison hypotheses, the value
+  of an elementary module is the sum of the values of any submodule
+  and the corresponding quotient.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A comparison identifies the two sets of possible sources by
+  composition in both directions. Thus it preserves the choice
+  of representative. Uniqueness at an elementary target gives
+  the change of value along any comparison. For a small submodule
+  reverse the comparison given by projection, of index minus its
+  value. For a small quotient use inclusion, of index its value.
+  The two pieces cannot both be small by stability under extensions.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}
