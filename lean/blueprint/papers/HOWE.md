@@ -302,6 +302,18 @@ See [#185](https://github.com/jiajunma/unipotentrepn/issues/185) and
 the further comparisons in [#197](https://github.com/jiajunma/unipotentrepn/issues/197)
 and [#198](https://github.com/jiajunma/unipotentrepn/issues/198).
 
+## Smooth duals and prescribed forms
+
+The [compact interpolation argument](../../CombUnipotent/Howe/DualFinite.lean)
+and [strict projection](../../CombUnipotent/Howe/DualGraph.lean)
+give a continuous [transpose](../../CombUnipotent/Howe/DualTranspose.lean).
+Its [range and exactness](../../CombUnipotent/Howe/DualExact.lean)
+apply to all smooth contragredients in the category. With an invariant
+inner product the [conjugate](../../CombUnipotent/Howe/DualConjugate.lean)
+identifies the prescribed smooth dual. The [metric formula](../../CombUnipotent/Howe/DualMetric.lean)
+keeps this inner product, both quotient spaces and the Haar normalization
+fixed. See [#197](https://github.com/jiajunma/unipotentrepn/issues/197).
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
