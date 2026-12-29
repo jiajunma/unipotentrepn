@@ -6711,6 +6711,7 @@ import CombUnipotent.AC.NilpotentLift
 import CombUnipotent.AC.LiftMultiplicity
 import CombUnipotent.AC.RealizedLength
 import CombUnipotent.AC.PolynomialModel
+import CombUnipotent.AC.CompactVacua
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open
