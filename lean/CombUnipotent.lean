@@ -5113,7 +5113,7 @@ import CombUnipotent.Analysis.ThetaGood
 import CombUnipotent.Analysis.ThetaRadical
 import CombUnipotent.Analysis.ThetaCriterion
 import CombUnipotent.Analysis.ThetaLength
-import CombUnipotent.Analysis.ThetaScalarDerivative
+import CombUnipotent.Analysis.ThetaScalarLift
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
