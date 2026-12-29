@@ -1103,6 +1103,32 @@
   system, where there are no nonempty lowering words.
 \end{proof}
 
+\begin{theorem}[Distinct orbit sums and virtual shifts]
+  \label{thm:av_orbit_characters}
+  \lean{BMSZ.Counting.Continuation.AV.Tensors.orbit_characters, BMSZ.Counting.Continuation.AV.Tensors.orbit_in_algebra, BMSZ.Counting.Continuation.AV.Tensors.virtual_action}
+  \leanok
+  \uses{thm:av_dominant_modules,thm:av_root_geometry,lem:av_orbit_dominant,def:av_character_inputs}
+  For any allowed lattice $Q$ and exhaustive tensor system, the
+  sum over the distinct weights in the Weyl orbit of any $\delta$
+  in $Q$ is a finite complex linear combination of tensor
+  characters. The sum lies in the character subalgebra of
+  $\mathbb C[Q]$. The same combination gives a virtual shift on
+  every coefficient module with an invariant action system.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the triangular orbit reduction to the proved root
+  geometry and the finite dominant modules. This gives one
+  coefficient for each of finitely many genuine tensors and an
+  identity in the vector space with basis indexed by the lattice.
+  Extending $\beta\mapsto e^\beta$ linearly sends a weight
+  multiset to its tensor character, which belongs to the
+  character algebra by construction. Instead extending a test
+  function on $Q$ with values in the coefficient module gives
+  the defining equality of the virtual shift. The orbit is a
+  finite set, so stabilizers introduce no extra multiplicity.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}

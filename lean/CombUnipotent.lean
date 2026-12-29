@@ -3130,6 +3130,9 @@ import CombUnipotent.Annihilator.SimpleSupport
 import CombUnipotent.Annihilator.ReflectedWeight
 import CombUnipotent.Annihilator.FiniteDominant
 import CombUnipotent.Annihilator.DominantFlag
+import CombUnipotent.Annihilator.OrbitCharacters
+import CombUnipotent.Annihilator.OrbitAlgebra
+import CombUnipotent.Annihilator.VirtualAction
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar
