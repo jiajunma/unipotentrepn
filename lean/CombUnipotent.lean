@@ -1218,6 +1218,12 @@ import CombUnipotent.Symmetric.MarkedSmoothActionTests
 import CombUnipotent.Symmetric.MarkedSmoothActionDerivatives
 import CombUnipotent.Symmetric.MarkedSmoothActionPair
 import CombUnipotent.Symmetric.MarkedSmoothActionReal
+import CombUnipotent.Symmetric.MarkedLengthClassMaps
+import CombUnipotent.Symmetric.MarkedLengthClassTransport
+import CombUnipotent.Symmetric.MarkedLengthClassInclusion
+import CombUnipotent.Symmetric.MarkedLengthClassCharacters
+import CombUnipotent.Symmetric.MarkedLengthClassCoordinates
+import CombUnipotent.Symmetric.MarkedLengthClassMatrix
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
