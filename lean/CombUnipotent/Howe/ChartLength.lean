@@ -26,8 +26,14 @@ variable {D : LocalData} {M : Models} (b : Catalog D M)
 
 theorem real_length (a : SmoothAtlas b) (s z) (v : Parameter.Valid s z) :
     (category (M.atlas s z)).FiniteLength :=
-  chart_length (C := smoothCategory (b s z v).cover)
-    (b s z v).chart (a s z v) (BMSZ.Howe.SmoothTower.finite _)
+  (real_chart b a s z v).finite
+
+/-- Use the prescribed representative at the top and the atlas at every other term. -/
+theorem real_series {D : LocalData} {M : GoodCoinvariant.Models} (b : GoodParameter.Catalog D M)
+    (a : SmoothAtlas b) (s : Kind) (z : Signs) (v : Parameter.Valid s z)
+    (x : M.A) (hx : x ∈ M.valid s z) :
+  UnitaryLift.Series (M.rep s z) (M.valid s z) x := by
+  exact GoodCoinvariant.series (M.atlas s z) (real_length b a s z v) x hx
 
 end GoodIntegral.OscillatorChoice
 end BMSZ.Theory

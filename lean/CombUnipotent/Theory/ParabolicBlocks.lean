@@ -54,12 +54,13 @@ inductive Models (u : AmbientInduction D C h z L) : Prop where
       (d : HalfFlag p a b) (ht : TwoOrbits xs s)
       (hc : Connected D {y // a.first y} xs s z .I)
       (hr : Connected D (C.Residual xs s z) (good xs s) s (reduced xs s z) .I)
+      (len : ∀ x v, GoodCoinvariant.Length b.p.target.category (d.ind x v).Y)
 
 theorem Models.cases (d : Models u) : TraceCases u := by
   cases d with
   | direct m ht hc hr => exact m.cases ht hc hr
   | double m ht hc hr => exact m.cases ht hc hr
-  | oriented m ht hc hr => exact m.cases ht hc hr
+  | oriented m ht hc hr len => exact m.cases ht hc hr len
 
 structure Family (D : LocalData) [LocalAssumptions D] (C : Charts T)
     (h : DualOrbit xs (root s)) (z : Signs) : Prop where

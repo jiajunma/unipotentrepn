@@ -47,13 +47,14 @@ theorem kill (w : I →₀ ℂ) :
     projector_zero hx hc b (stable _ (b.member i)) (simplePull f onto (b.simple i))
       (fun j ↦ dis j i),smul_zero]
 
-theorem select (r : X.category ∈ D.smoothCategories)
-    {V W : Action G} (v : V ∈ X.cw) (h : W ∈ X.cw)
+/-- A trace expansion can be used when the indicated quotient has finite length. -/
+theorem select {V W : Action G} (len : GoodCoinvariant.Length X.category W)
+    (v : V ∈ X.cw) (h : W ∈ X.cw)
     (u : ShortExact (pull f W) V W)
     {w : I →₀ ℂ} (e : X.trace W = b.expand w) :
     projector b hx hc (X.trace V) = X.trace W := by
   rw [(LocalAssumptions.characterAdditive X hx).2 _ (stable _ h) _ v _ h u,
-    ← transport_trace hx hc f stable r h,e,map_add,
+    ← transport_finite hx hc f stable h len,e,map_add,
     b.kill hx hc f onto stable dis,b.fixed hx hc,zero_add]
 
 end Block

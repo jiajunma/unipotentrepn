@@ -79,9 +79,10 @@ theorem disjoint (A : F.Action) (b : PfaffianBlock F (inclusion (d := d) v) d.ba
 include r det line in
 theorem oriented (A : F.Action) (b : PfaffianBlock F (inclusion (d := d) v) d.basis)
     (ht : TwoOrbits xs s) (hc : Connected D {y // a.first y} xs s z .I)
-    (hr : Connected D (C.Residual xs s z) (good xs s) s (reduced xs s z) .I) :
+    (hr : Connected D (C.Residual xs s z) (good xs s) s (reduced xs s z) .I)
+    (len : ∀ x v, GoodCoinvariant.Length d.p.target.category (j.ind x v).Y) :
     TraceCases u :=
-  .oriented ht p a hc hr d (fun x y ↦ j.model (j.disjoint v r F det line A b ht x y) x y)
+  .oriented ht p a hc hr d (fun x y ↦ j.model (j.disjoint v r F det line A b ht x y) x y (len x y))
 
 end OrientedSections
 end Langlands

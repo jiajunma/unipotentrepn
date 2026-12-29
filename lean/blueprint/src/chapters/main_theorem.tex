@@ -1099,6 +1099,86 @@
   invariant and proper, so simplicity makes the map injective.
 \end{proof}
 
+\section{From the singular Casimir to a lower triangular functional}
+
+\begin{definition}[Weak flow and root identities]
+  \label{def:jams_weak_flow}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.WeakFlow, BMSZ.Theory.Paper.JAMS.RankTwo.RootIdentities, BMSZ.Theory.Paper.JAMS.RankTwo.radialForm}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.shifted, BMSZ.Theory.Paper.JAMS.RankTwo.shiftedD}
+  \leanok
+  A one-parameter action $A(t)$ by continuous linear operators on a
+  complex vector space has weak generator $H$ if for every vector $v$
+  and continuous linear form $\ell$ the derivative of $\ell(A(t)v)$
+  at zero is $\ell(Hv)$. Write $K$ for the rotation generator and let
+  $E,F$ be linear operators. The required identities are
+  \[
+  K=E-F,\quad [K,E]=H,\quad H^2+2H+4FE=-I,\qquad
+  EA(t)=b(t)A(t)E,\quad A(t)F=b(t)FA(t).
+  \]
+  Put $Y_v(t)=e^t\ell(A(t)v)$ and $D_v=Y_v+Y_{Hv}$.
+\end{definition}
+
+\begin{lemma}[The radial equations]
+  \label{lem:jams_radial_equations}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.radial_apply, BMSZ.Theory.Paper.JAMS.RankTwo.shift_from_zero, BMSZ.Theory.Paper.JAMS.RankTwo.weak_left}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.weak_right, BMSZ.Theory.Paper.JAMS.RankTwo.root_transport, BMSZ.Theory.Paper.JAMS.RankTwo.lower_coefficient}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.radial_second, BMSZ.Theory.Paper.JAMS.RankTwo.mode_first, BMSZ.Theory.Paper.JAMS.RankTwo.mode_second}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.sum_derivative, BMSZ.Theory.Paper.JAMS.RankTwo.weighted_derivative, BMSZ.Theory.Paper.JAMS.RankTwo.shifted_derivative}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.shifted_lower, BMSZ.Theory.Paper.JAMS.RankTwo.shifted_second, BMSZ.Theory.Paper.JAMS.RankTwo.shifted_mode}
+  \leanok
+  Assume the weak flow and root identities and let $\ell K=z\ell$.
+  Then $Y_v'=D_v$, $Y_{Fv}=b^2 Y_{Ev}-bzY_v$, and
+  $D_v'=4bzY_{Ev}-4b^2Y_{E^2v}$. If $Kw=zw$, then
+  $D_w'=p_zY_w+q(Y_w-D_w)$ on the open positive ray.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Translate a coefficient to zero on either side of the orbit. Moving
+  the group element onto the dual form is allowed by continuity.
+  The two root identities give
+  $A(t)F=b^2 A(t)E-b K A(t)$. Evaluate with $\ell$ and substitute
+  in the Casimir relation. For $w$ evaluate $Kw$ and $KEw$ to find
+  \[
+    (1-b^2)Y_{Ew}=(1-b)zY_w,\qquad
+    (1-b^2)Y_{E^2w}=(1-b)zY_{Ew}+D_w-Y_w.
+  \]
+  Eliminate the two terms when $t>0$, so $1-b^2\ne0$.
+\end{proof}
+
+\begin{theorem}[Existence of the lower triangular functional]
+  \label{thm:jams_boundary_form}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.inverse_time_limit, BMSZ.Theory.Paper.JAMS.RankTwo.slope_limit, BMSZ.Theory.Paper.JAMS.RankTwo.constant_limit}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.slope_of_bounded, BMSZ.Theory.Paper.JAMS.RankTwo.continuous_limit_form, BMSZ.Theory.Paper.JAMS.RankTwo.character_derivative_zero}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.integrate_diagonal, BMSZ.Theory.Paper.JAMS.RankTwo.leading_relation, BMSZ.Theory.Paper.JAMS.RankTwo.dual_separates_mode}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.contracting_limit, BMSZ.Theory.Paper.JAMS.RankTwo.limit_kills_lower, BMSZ.Theory.Paper.JAMS.RankTwo.lower_tends}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.leading_limits, BMSZ.Theory.Paper.JAMS.RankTwo.normalize, BMSZ.Theory.Paper.JAMS.RankTwo.form_of_limits}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.form_of_mode, BMSZ.Theory.Paper.JAMS.RankTwo.matched_derivative, BMSZ.Theory.Paper.JAMS.RankTwo.boundary_form}
+  \leanok
+  Let a nonzero complex Fr\'echet action with continuous orbits have
+  a continuous rotation subgroup of period $2\pi$ and a diagonal
+  one-parameter subgroup with the above generators and identities.
+  Assume that for each continuous $\ell$ the $Y_v$ have an exponential
+  bound with exponent independent of $v$. There is a nonzero continuous
+  linear functional $L$ with
+  \[
+      LF=0,\qquad LH=-L,\qquad LA(t)=e^{-t}L .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Differentiate the two equations of Theorem~\ref{thm:jams_matched_mode}.
+  This gives $Kw=zw$ and $\ell K=z\ell$ for $z=in$. Apply
+  Lemma~\ref{lem:jams_radial_equations} and
+  Theorems~\ref{thm:jams_radial_asymptotic}
+  and~\ref{thm:jams_boundary_nonzero}. If some slope is nonzero,
+  divide all coefficients by $t$. Otherwise use the unscaled
+  coefficients. In either case the pointwise limit is nonzero and
+  continuous by the uniform boundedness principle. The formula for
+  $Y_{Fv}$ and the improved exponent $1/2$ give $LF=0$. The normalized
+  $D_v$ tend to zero, so $LH=-L$. Differentiate $e^t L(A(t)v)$
+  using the left weak derivative to obtain the final equality.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet
