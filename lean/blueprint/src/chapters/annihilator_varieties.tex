@@ -3434,3 +3434,44 @@
   since their span together with the unit contains the Lie
   algebra. Their commutators are unshifted generators.
 \end{proof}
+
+\begin{lemma}[A basis adapted to the flag]
+  \label{lem:av_split_basis}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.outside, BMSZ.Counting.Continuation.AV.Flag.Roots.distinct_negative, BMSZ.Counting.Continuation.AV.Flag.Roots.negative_independent, BMSZ.Counting.Continuation.AV.Word.pair, BMSZ.Counting.Continuation.AV.Word.pair_coeff, BMSZ.Counting.Continuation.AV.Word.pair_bijective, BMSZ.Counting.Continuation.AV.Word.pair_word, BMSZ.Counting.Continuation.AV.Flag.Roots.combined, BMSZ.Counting.Continuation.AV.Flag.Roots.triangularBasis, BMSZ.Counting.Continuation.AV.Flag.Roots.shiftFor, BMSZ.Counting.Continuation.AV.Flag.Roots.upper, BMSZ.Counting.Continuation.AV.Flag.Roots.splitBasis, BMSZ.Counting.Continuation.AV.Flag.Roots.combined_independent, BMSZ.Counting.Continuation.AV.Flag.Roots.combined_span, BMSZ.Counting.Continuation.AV.Flag.Roots.triangular_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.upper_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.split_eq}
+  \leanok
+  \uses{thm:av_direct_generation,thm:av_absolute_height,thm:av_word_basis}
+  The chosen negative vectors give a basis modulo the Borel.
+  With a basis of the Borel they give an enveloping algebra
+  basis indexed by pairs of multisets. The negative letters
+  occur first. The Borel letters carry the shift
+  $(\nu-\rho)\circ\mathrm{pr}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  No negative vector belongs to the Borel by positivity of
+  the chosen direction. To isolate a coefficient in a relation
+  modulo the Borel, remove each other weight by applying a
+  Cartan adjoint operator minus the unwanted eigenvalue.
+  Choose the Cartan element to keep the selected coefficient
+  nonzero at that step. The spanning theorem and this
+  independence give the combined basis. Pair the two
+  multisets to index the shifted PBW basis.
+\end{proof}
+
+\begin{lemma}[The presentation ideal has no empty Borel tail]
+  \label{lem:av_borel_tail}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.tails, BMSZ.Counting.Continuation.AV.Flag.Roots.upper_closed, BMSZ.Counting.Continuation.AV.Flag.Roots.tails_word, BMSZ.Counting.Continuation.AV.Flag.Roots.append_upper, BMSZ.Counting.Continuation.AV.Flag.Roots.relations_subset}
+  \leanok
+  \uses{lem:av_split_basis,thm:av_word_basis}
+  The defining left ideal of the Verma module lies in the span
+  of the basis vectors with nonempty Borel part.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The shift vanishes on brackets, so commutators of shifted
+  Borel letters are linear combinations of shifted Borel
+  letters. After appending one of these letters on the right
+  to any basis vector, reorder the nonempty Borel tail,
+  retaining positive length. Extend by linearity and by the
+  left ideal span induction.
+\end{proof}
