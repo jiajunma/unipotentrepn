@@ -38,6 +38,16 @@ theorem unit_hom_continuous {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [Co
     h.continuousAt
   exact ht.comp Units.continuous_val.continuousAt
 
+theorem unit_hom_injective_derivative {R : Type*} [NormedRing R] [NormedAlgebra ℂ R]
+    [CompleteSpace R] {S : Type*} [NormedRing S] [NormedAlgebra ℂ S] [CompleteSpace S] (φ : Rˣ →* Sˣ)
+    (A : R →L[ℂ] S) (ha : ∀ x, φ (unitExp x) = unitExp (A x)) (hi : Function.Injective φ) :
+    Function.Injective A := by
+  intro x y hxy
+  apply unit_exp_line_unique
+  refine Filter.Eventually.of_forall fun t => ?_
+  apply hi
+  simp only [ha, map_smul, hxy]
+
 theorem unit_extension_differentiable {R : Type*} [NormedRing R] [NormedAlgebra ℂ R]
     [CompleteSpace R] {S : Type*} [NormedRing S] [NormedAlgebra ℂ S] [CompleteSpace S] (φ : Rˣ →* Sˣ)
     (A : R →L[ℂ] S) (h : UnitDerivative φ A) (u : Rˣ) :
@@ -67,6 +77,16 @@ theorem unit_exp_algebra_center {R : Type*} [NormedRing R] [NormedAlgebra ℂ R]
   rw [(fixed_unit_iff u x).mpr (hx (u : R)).symm] at h
   simpa only [mul_assoc, inv_mul_cancel, mul_one] using
     congrArg (fun z : Rˣ => z * u) h.symm
+
+theorem unit_hom_curve_unique {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
+    {S : Type*} [NormedRing S] [NormedAlgebra ℂ S] [CompleteSpace S] (φ : Rˣ →* Sˣ) (x : R) {v : S}
+    (he : ∀ᶠ z : ℂ in 𝓝 0, φ (unitExp (z • x)) = unitExp (z • v)) :
+    HasDerivAt (unitCurve φ x) v 0 := by
+  apply (unit_exp_deriv_line v).congr_of_eventuallyEq
+  filter_upwards [he] with z hz
+  first
+  | exact congrArg Units.val hz
+  | exact (congrArg Units.val hz).symm
 
 theorem extension_left_germ {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
     {S : Type*} [NormedRing S] [NormedAlgebra ℂ S] [CompleteSpace S] (φ : Rˣ →* Sˣ) (u : Rˣ) :
