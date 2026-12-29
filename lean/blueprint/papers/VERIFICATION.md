@@ -1343,6 +1343,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | JSQ1 | a2c367c5f3 | 9 | 36 | JAMS (2.1)–(2.2), #518 for #320. Contract all shifted minor equations, prove the scalar identity under those relations and verify the strict sign for positive quaternionic rank. The actual minor relations and compact paths remain separate. Fresh job 4895843, with the last three targets checked after resolving the length of the parameter list. No import of the registered assumptions. Ledger 4895911. |
 | RS21 | c1a4408206 | 2 | 2 | For a finite graded operator family with classical cover, prove the two supported class equalities, detected support, and the same integral realizations on every allowed closure. Derive the compact conditions from the polynomial embedding. Fresh worker 4895851, paired sources 4895874, ledger 4895952. |
 | RS22 | 647e725c01 | 8 | 11 | Admissible families in an arbitrary ambient operator algebra. Pass to the generated action retaining all cover elements and transporting the Lie-part generators and the grading. The actual compact enlargement is tracked in #524. Fresh worker 4895851, paired sources 4895928, ledger 4895953. |
+| RS22SYNC | 1699eae5c2 | 3 | 3 | After integrating the parabolic, section and distribution import changes, rechecked the three affected comparisons in RS21–RS22. Fresh worker 4895968, paired sources 4895967 and ledger 4896038. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
