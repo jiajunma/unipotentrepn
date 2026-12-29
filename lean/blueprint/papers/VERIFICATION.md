@@ -446,6 +446,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RG5 | 303b96c9df | 5 | 20 | Affine mirrors on the full dual, coroot signs, integral transport, recentering and root translations (#28) |
 | RG6 | d979b7d445 | 6 | 17 | Real projections, shift bounds, scaled transport, finiteness and separation of complex wall tests (#28) |
 | RG7 | d765f93f2b | 3 | 7 | Incident systems, integral stabilizer, regular freeness and all five root geometry properties for reductive flags (#28) |
+| CC5 | 3bee549e3b | 2 | 8 | Stability under the operators, skew restriction, parity models and their actual triples in all form types (#135) |
 | DB24 | a72c1adb | 11 | 13 | The compact restriction norm, matrix factor estimates, weak derivatives and dyadic comparison give closed image for injective maps from a Casselman–Wallach representation into the actual induced charts with Casselman–Wallach inducing space. No generation is required for this theorem. Application to the upper integral sum in 7.12(d) remains. Fresh 4887964 / `f018e30b6b8d4b9abf6faf561bb185c9` on `59fee796328c`, no build or replay hit. All 12 theorem probes on 4887645 had empty paths. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
