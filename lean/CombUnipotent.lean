@@ -2556,6 +2556,12 @@ import CombUnipotent.Theory.JAMSSignatureCoordinatesProofs
 import CombUnipotent.Theory.JAMSSignatureCoordinatesIdentities
 import CombUnipotent.Theory.JAMSCayleyLift
 import CombUnipotent.Theory.JAMSCayleyPaths
+import CombUnipotent.Theory.JAMSLiftedConjugation
+import CombUnipotent.Theory.JAMSLiftedConjugationProofs
+import CombUnipotent.Theory.JAMSLiftedConjugationIdentities
+import CombUnipotent.Theory.JAMSSplitDifferential
+import CombUnipotent.Theory.JAMSUnitarySingular
+import CombUnipotent.Theory.JAMSUnitaryOneOne
 import CombUnipotent.Theory.JAMSCompactSignature
 import CombUnipotent.Theory.JAMSCompactSignatureProofs
 import CombUnipotent.Theory.JAMSDefinite
