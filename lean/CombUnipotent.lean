@@ -5828,6 +5828,7 @@ import CombUnipotent.Howe.HilbertModel
 import CombUnipotent.Howe.PolarTower
 import CombUnipotent.Howe.PolarNoncompact
 import CombUnipotent.Howe.HilbertIntegral
+import CombUnipotent.Howe.ProjectionInduction
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
