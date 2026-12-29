@@ -1145,6 +1145,10 @@ import CombUnipotent.Symmetric.MarkedHaarCharacter
 import CombUnipotent.Symmetric.MarkedHaarTori
 import CombUnipotent.Symmetric.MarkedHaarMatrix
 import CombUnipotent.Symmetric.MarkedHaarSheets
+import CombUnipotent.Symmetric.MarkedClassRepresentatives
+import CombUnipotent.Symmetric.MarkedClassTests
+import CombUnipotent.Symmetric.MarkedClassFamilies
+import CombUnipotent.Symmetric.MarkedClassCoordinates
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
