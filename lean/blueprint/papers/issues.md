@@ -4,6 +4,18 @@
 
 P0 先推进主定理直接调用的积分估计、计数与归约。P1 是这些证明依赖的专题，P0 用到时优先补入。P2 用于核对背景定理和图例。HC、Howe 与退化主系列按允许的外部定理列陈述。实际群、参数范围与模型匹配须另查。
 
+[P0 · 9 项](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) ｜ [P1 · 10 项](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) ｜ [P2 · 2 项](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2)
+
+## 执行顺序
+
+1. #1 已在 [32ac3f5](https://github.com/jiajunma/unipotentrepn/commit/32ac3f5) 合入并独立复核。#2 已合入 [第一次提升](https://github.com/jiajunma/unipotentrepn/commit/26165ec) 和 [两次积分的共同指数](https://github.com/jiajunma/unipotentrepn/commit/8a324bf)。
+2. 组合部分依次核对 #4 的端点、#5 的诱导表示和 #21 的逐图计算。#5 是 #14 的前提。
+3. 积分部分沿 #2、#3 处理同一表示上的比较。同步落实 #6、#7 及 #10 中实际调用的外部输入。
+4. 计数证明按 #11、#12、#13、#14 推进，完成 #9 后接续 #15。轨道与关联圈按 #8、#16、#17 推进。
+5. #18 需要 #15、#17。#19 汇集两篇论文的结果。#20 按被引用的位置逐条陈述，独立背景另列。
+
+优先级表示对主定理的影响。每项的依赖决定先后次序。完成状态以对应 issue 和目录中的逐条证据为准。
+
 |任务|级别|GitHub|目标|依赖|
 |---|---|---|---|---|
 |AT|P0|[#1](https://github.com/jiajunma/unipotentrepn/issues/1)|A-6.10 从 HC 下界推出平凡源的收敛条件|—|
