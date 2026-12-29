@@ -93,6 +93,20 @@ therefore has a simple quotient. The separate uniqueness
 hypothesis in simple_head and positive_simple is the at-most-one
 maximal kernel statement.
 
+## Positive scalar quotients
+
+The [vacuum criterion](../../CombUnipotent/Analysis/ThetaScalarLift.lean)
+proves irreducibility for a scalar quotient on which the vacuum survives,
+provided the quotient has an invariant positive definite form. In the
+two Fock actions, compact averaging after removal of the vacuum character
+reduces to invariants in a fixed degree. The leading quadratic terms of
+the opposite infinitesimal action generate these invariants. One direction
+gives cyclicity, the other gives compact multiplicity at most one.
+The [application](../../CombUnipotent/Analysis/NativeRallisAll.lean)
+proves JAMS 7.9(e) for every scalar size, including the zero lower row
+([#93](https://github.com/jiajunma/unipotentrepn/issues/93)). Neither
+a general simple head nor a bilinear graph is used in this argument.
+
 ## Compact averages and closed relations
 
 [Coefficient](../../CombUnipotent/Howe/Coefficient.lean) produces a
