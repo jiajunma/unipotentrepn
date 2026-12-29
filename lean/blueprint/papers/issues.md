@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 12 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 90 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 95 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -144,7 +144,12 @@ The deductions in [#66](https://github.com/jiajunma/unipotentrepn/issues/66) ret
 | HCLM | P1 | [#62](https://github.com/jiajunma/unipotentrepn/issues/62) | Compute the compact commutants and pure quadratic directions in an adapted pair | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) |
 | HFK | P1 | [#63](https://github.com/jiajunma/unipotentrepn/issues/63) | Identify the two triangular intertwiner formulas for finite oscillator grades | [#61](https://github.com/jiajunma/unipotentrepn/issues/61), [#62](https://github.com/jiajunma/unipotentrepn/issues/62) |
 | HCO | P1 | [#64](https://github.com/jiajunma/unipotentrepn/issues/64) | Prove two-sided generation in the first surviving oscillator grade | [#7](https://github.com/jiajunma/unipotentrepn/issues/7), [#63](https://github.com/jiajunma/unipotentrepn/issues/63) |
-| HSP | P1 | [#65](https://github.com/jiajunma/unipotentrepn/issues/65) | Prove strictness of the projections needed by the smooth Howe graph | [#40](https://github.com/jiajunma/unipotentrepn/issues/40) |
+| HBN | P1 | [#116](https://github.com/jiajunma/unipotentrepn/issues/116) | Control seminorms at a fixed derivative bound in the real smooth category | [#26](https://github.com/jiajunma/unipotentrepn/issues/26) |
+| HLI | P1 | [#117](https://github.com/jiajunma/unipotentrepn/issues/117) | Construct the rescaled test operators on the real classical covers | [#7](https://github.com/jiajunma/unipotentrepn/issues/7), [#26](https://github.com/jiajunma/unipotentrepn/issues/26) |
+| HCE | P1 | [#118](https://github.com/jiajunma/unipotentrepn/issues/118) | Control the real characteristic covectors using invariant differential operators | [#117](https://github.com/jiajunma/unipotentrepn/issues/117) |
+| HFR | P1 | [#119](https://github.com/jiajunma/unipotentrepn/issues/119) | Exclude slow comparison by localization of the limiting seminorms | [#116](https://github.com/jiajunma/unipotentrepn/issues/116), [#117](https://github.com/jiajunma/unipotentrepn/issues/117), [#118](https://github.com/jiajunma/unipotentrepn/issues/118) |
+| HDY | P1 | [#120](https://github.com/jiajunma/unipotentrepn/issues/120) | Recover the Fréchet topology from polynomial derivative bounds | [#117](https://github.com/jiajunma/unipotentrepn/issues/117), [#119](https://github.com/jiajunma/unipotentrepn/issues/119) |
+| HSP | P1 | [#65](https://github.com/jiajunma/unipotentrepn/issues/65) | Prove strictness of the projections needed by the smooth Howe graph | [#120](https://github.com/jiajunma/unipotentrepn/issues/120) |
 | HQT | P1 | [#66](https://github.com/jiajunma/unipotentrepn/issues/66) | Apply the open quotient comparison to the smooth tower and the positive quotient | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) |
 | ACO | P1 | [#39](https://github.com/jiajunma/unipotentrepn/issues/39) | Prove the closure order for full classical nilpotent orbits | [#51](https://github.com/jiajunma/unipotentrepn/issues/51), [#52](https://github.com/jiajunma/unipotentrepn/issues/52) |
 | ACG | P1 | [#51](https://github.com/jiajunma/unipotentrepn/issues/51) | Port the classical dominance covers and prove generation by five row moves | — |
