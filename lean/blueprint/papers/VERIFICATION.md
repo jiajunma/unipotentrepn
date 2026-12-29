@@ -1186,6 +1186,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS10 | b3f60356b7 | 6 | 12 | Projection to each full stabilizer reads all the ideal layers, including the nonreduced contribution. Joint detection applies to the integral mixed class. Fresh job 4894489, paired sources 4894791 and ledger 4894799. |
 | WZ1 | a4e1ee2d | 273 | 1121 | Removed WallNumbers and its projection throughout the downstream closure. The first build exposed a missing CentreSpecialization import, fixed before replay. The wall and inverse-basis formulas use proved centre and highest-character instances. Field paths on 4894530 still find translation in singular_AV and comparison and decomposition in lemma_3_19. Fresh job 4894461, paired sources 4894535 and ledger 4894729. |
 | WZ2 | a4e1ee2d | 1 | 2 | One dominant regular simple value determines the values at every dominant parameter, including repeated wall rows, simultaneously for a basis. The descent test uses 3.13(iii). Its comparison with the polynomial definition is separate. Fresh job 4894461, paired sources 4894654 and ledger 4894734. |
+| WZ3 | 5c13c2cb | 20 | 69 | Twenty additional Howe dependents of Multiplicities were merged during WZ1. Fresh job 4894684, paired sources 4894679 and ledger 4894961. The later QuotientLoss dependency change is reviewed in WZ4. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
