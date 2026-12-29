@@ -2952,6 +2952,9 @@ import CombUnipotent.Annihilator.WallGeneration
 import CombUnipotent.Annihilator.WallSimple
 import CombUnipotent.Annihilator.WallDescent
 import CombUnipotent.Annihilator.WallGenerators
+import CombUnipotent.Annihilator.WallExchange
+import CombUnipotent.Annihilator.WallTransport
+import CombUnipotent.Annihilator.WallStabilizer
 import CombUnipotent.Annihilator.Characters
 import CombUnipotent.Annihilator.OrbitPartition
 import CombUnipotent.Annihilator.OrbitElimination
