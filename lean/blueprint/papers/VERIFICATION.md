@@ -1233,6 +1233,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS14 | 2af67ef8e0 | 7 | 8 | Algebraic averaging of conjugates for the full cover on locally finite rational spaces. No splitting or multiplicity hypothesis is used. Fresh worker 4894839, paired sources 4895117, ledger 4895272. |
 | RS15 | 4ad63c2f29 | 10 | 11 | Average a section over the whole cover to bound compact types on the origin. The family comparison still needs the degree projections, generator and kernel hypotheses. Fresh workers 4894839 and 4895282, paired sources 4895323, ledger 4895338. |
 | RS15SYNC | b32e24c014 | 20 | 26 | After integrating #391 and IntegralCycleReflectionTwists, rechecked the 26 affected targets in RS10B through RS15. Fresh worker 4895354, paired sources 4895348 and ledger 4895741. |
+| RS16 | e60800de8c | 13 | 21 | Use the common annihilator of the ordinary origin and intersection correction. A compact lowering operator need only factor on the family, and vanishes on both terms. The comparison on these terms retains supported classes and homogeneous realizations without a generation condition on the kernel. First four targets checked on 4895282. Fresh worker 4895354, paired sources 4895641, ledger 4895742. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
