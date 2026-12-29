@@ -24,7 +24,6 @@ variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     [H : BMSZ.LocalAssumptions.RootAndCentre R]
     [V : BMSZ.LocalAssumptions.HighestCharacters Z]
     [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-    [Top : BMSZ.LocalAssumptions.VermaTop Z]
     [BG : BMSZ.LocalAssumptions.ProjectiveReal Z P U c]
     [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
     [B₀ : BMSZ.LocalAssumptions.FunctorTest Z P U c]
@@ -35,7 +34,7 @@ variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
 def over (X : RealLabels S J) (L : TwoSidedIdeal D.U) : Set J :=
   {i | i ∈ labels X c lam q ∧ L ≤ (X.obj i).M.ann}
 
-omit H V N Top BG W B₀ in
+omit H V N BG W B₀ in
 theorem finite_over (f : FiniteReal X) (L : TwoSidedIdeal D.U) :
     Finite (over c lam q X L) := by
   have : Finite (labels X c lam q) := (f.2.2 _).to_subtype
@@ -50,7 +49,7 @@ def factors (k : R.weyl) : Set K :=
   highFactors (W := Coh (P.system c.χ lam)) E (Z.basis P c lam).action
     (Standards.rightAction P c lam) (Z.irreducible P c lam) k
 
-include Top BG W B₀ hd hu in
+include BG W B₀ hd hu in
 theorem measured_exists (L : TwoSidedIdeal D.U) (h : Z.ideal (lam+q.val) u.val ≤ L)
     (i : over c lam q X L) :
     ∃ x, U.product.evalAt c lam q x = irrBasis J i.val ∧
@@ -61,7 +60,7 @@ theorem measured_exists (L : TwoSidedIdeal D.U) (h : Z.ideal (lam+q.val) u.val �
   have e : x.val q = irrBasis J i.val := congrArg Subtype.val hx
   exact ⟨x,e,U.measured c lam Z P q hd u hu ⟨i.val,i.prop.1⟩ (h.trans i.prop.2) x e⟩
 
-include Top BG W B₀ hd hu in
+include BG W B₀ hd hu in
 theorem weighted_upper (f : FiniteReal X) (L : TwoSidedIdeal D.U)
     (h : Z.ideal (lam+q.val) u.val ≤ L) (A' : K → Prop)
     (hs : Verma.Admissible (W := Coh (P.system c.χ lam)) (Z.basis P c lam).action
@@ -83,7 +82,7 @@ theorem weighted_upper (f : FiniteReal X) (L : TwoSidedIdeal D.U)
     ((irrBasis J).linearIndependent.comp (fun i : over c lam q X L ↦ i.val) Subtype.val_injective)
     (U.measured_exists c lam Z P q hd u hu L h)
 
-include Top BG W B₀ hd in
+include BG W B₀ hd in
 /-- A version quantified over primitive ideals. This last corollary uses Duflo
 and the transport of left cells. They can be avoided for a specified representative. -/
 theorem primitive_upper [D₀ : BMSZ.LocalAssumptions.Duflo Z]

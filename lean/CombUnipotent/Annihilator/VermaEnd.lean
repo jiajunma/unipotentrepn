@@ -1,4 +1,4 @@
-import CombUnipotent.Annihilator.CellOrder
+import CombUnipotent.Annihilator.ProjectiveInput
 
 /-!
 # Ordinary Verma modules and translation to a singular character

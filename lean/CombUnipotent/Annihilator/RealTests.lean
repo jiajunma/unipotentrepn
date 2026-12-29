@@ -24,7 +24,6 @@ variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     [V : BMSZ.LocalAssumptions.HighestCharacters Z]
     [B₀ : BMSZ.LocalAssumptions.FunctorTest Z P U c]
     [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-    [Top : BMSZ.LocalAssumptions.VermaTop Z]
     [BG : BMSZ.LocalAssumptions.ProjectiveReal Z P U c]
     [W : BMSZ.LocalAssumptions.WallNumbers Z Q] [D₀ : BMSZ.LocalAssumptions.Duflo Z]
     [Tw : BMSZ.LocalAssumptions.Twisting Z]
@@ -34,7 +33,7 @@ variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
 def matchLabel (i : labels X c lam q) : R.integralGroup lam :=
   Classical.choose (Z.real_match P c lam q hr hd (X.simple i.val) i.prop)
 
-omit W Top BG B₀ in
+omit W BG B₀ in
 theorem match_ideal (i : labels X c lam q) :
     (X.obj i.val).M.ann = Z.ideal (lam+q.val) (matchLabel c lam Z P q hr hd i).val :=
   (Classical.choose_spec (Z.real_match P c lam q hr hd (X.simple i.val) i.prop)).symm
@@ -45,7 +44,7 @@ def matchIndex (i : labels X c lam q) : R.weyl := (matchLabel c lam Z P q hr hd 
 def matchedCell (i : labels X c lam q) : Set R.weyl :=
   Z.leftCell P c lam (matchIndex c lam Z P q hr hd i)
 
-include W Top BG in
+include W BG in
 theorem matchedCell_regular (i : labels X c lam q) (u : R.weyl)
     (hu : u ∈ matchedCell c lam Z P q hr hd i)
     (p : Q.Q) (hp : R.RegularWeight (lam+p.val)) (hdp : R.DominantWeight (lam+p.val)) :
@@ -58,7 +57,7 @@ theorem matchedCell_regular (i : labels X c lam q) (u : R.weyl)
 
 variable [Fintype (R.integralGroup lam)]
 
-include W Top BG in
+include W BG in
 theorem projectives :
     Projectives (V := Coh (U.product.system c.χ lam)) (W := Coh (P.system c.χ lam))
       (D := Z.integralBlock P c lam) (U.product.integralAction c lam)
@@ -69,7 +68,7 @@ theorem projectives :
       _ (match_ideal c lam Z P q hr hd i) y
   · exact fun y i ↦ U.positive_test c lam Z P hr hd y i
 
-include W Top BG hd in
+include W BG hd in
 /-- For every ideal, all the coefficient maps respect the corresponding
 subspaces at this regular parameter. -/
 theorem ideal_coefficient (L : TwoSidedIdeal D.U)
