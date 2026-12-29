@@ -5277,6 +5277,16 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.Homogeneous
+import CombUnipotent.Howe.UnitaryExtension
+import CombUnipotent.Howe.HomAction
+import CombUnipotent.Howe.Rectangular
+import CombUnipotent.Howe.Mixed
+import CombUnipotent.Howe.QuadraticMap
+import CombUnipotent.Howe.LieComponent
+import CombUnipotent.Howe.PhaseFunctionals
+import CombUnipotent.Howe.InvariantSymbols
+import CombUnipotent.Howe.CreationSpan
 import CombUnipotent.Howe.Products
 import CombUnipotent.Howe.CompactAlgebra
 import CombUnipotent.Howe.MatrixSpectrum
