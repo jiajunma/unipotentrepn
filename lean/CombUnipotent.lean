@@ -3025,6 +3025,8 @@ import CombUnipotent.Annihilator.OrbitCut
 import CombUnipotent.Annihilator.DirectLinkage
 import CombUnipotent.Annihilator.CyclicSlice
 import CombUnipotent.Annihilator.AbsoluteGrowth
+import CombUnipotent.Annihilator.AllWeights
+import CombUnipotent.Annihilator.RegularSimples
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
