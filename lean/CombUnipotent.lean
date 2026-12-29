@@ -3102,6 +3102,9 @@ import CombUnipotent.Annihilator.StringDescent
 import CombUnipotent.Annihilator.RootAction
 import CombUnipotent.Annihilator.SimpleSingular
 import CombUnipotent.Annihilator.SimpleRootLimit
+import CombUnipotent.Annihilator.WeightDifference
+import CombUnipotent.Annihilator.IntegralSupport
+import CombUnipotent.Annihilator.SimpleSupport
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar
