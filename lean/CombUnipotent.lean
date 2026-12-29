@@ -794,6 +794,12 @@ import CombUnipotent.Symmetric.MarkedOrientation
 import CombUnipotent.Symmetric.MarkedSplitting
 import CombUnipotent.Symmetric.MarkedSign
 import CombUnipotent.Symmetric.MarkedSignUnits
+import CombUnipotent.Symmetric.MarkedDelta
+import CombUnipotent.Symmetric.MarkedUnitaryDelta
+import CombUnipotent.Symmetric.MarkedPeriods
+import CombUnipotent.Symmetric.MarkedBlocks
+import CombUnipotent.Symmetric.MarkedStrings
+import CombUnipotent.Symmetric.MarkedRelevant
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
