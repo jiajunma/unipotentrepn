@@ -2408,6 +2408,7 @@ import CombUnipotent.Theory.FinePureGeometry
 import CombUnipotent.Theory.FinePureNative
 import CombUnipotent.Theory.FinePureSeries
 import CombUnipotent.Theory.FinePureSetup
+import CombUnipotent.Theory.FinePaperPacket
 import CombUnipotent.Theory.FineQuaternion
 import CombUnipotent.Theory.FineQuaternionGeometry
 import CombUnipotent.Theory.FineQuaternionLinear

@@ -1,0 +1,181 @@
+\chapter{The Pfaffian summand in the proof of Counting 9.3}
+\label{chap:fine_paper}
+
+Suppose that the ambient type is $C$ or $D$ and the bad part is nonempty.
+In both cases the isolated factor is split orthogonal. Write $G$ for
+the full group, $H$ for the determinant kernel and $t$ for an element
+of determinant $-1$. Thus $H$ is the full special orthogonal group.
+Use $Y_x$ and $X_x$ for the full and ordinary normalized inductions of
+Definition~\ref{def:pc_realizations}. In the two-flag case one can
+derive the required restriction statement before counting constituents.
+
+\begin{definition}[Data before comparison]
+  \label{def:fpp_data}
+  \lean{BMSZ.Theory.FinePaper.BranchData,BMSZ.Theory.FinePaper.cut}
+  \leanok
+  \uses{def:pc_realizations,thm:central_core,prop:par_tests}
+  Take the ordinary character coordinates $\pi_i$, the compact and
+  principal series models, the registered parabolic family, and its two
+  compatible section spaces for a half-dimensional flag. Use the smooth
+  category on $H$ containing restrictions and closed under subobjects
+  and odd conjugation. Fix an infinitesimal character $\chi$ on the
+  full center and the two maximal ideals $I_+,I_-$ over $\chi$ and
+  its conjugate. Use $I_+\cap I_-$ for the full-group ideal and the
+  determinant covariance of the Pfaffian $w$. On $\pi_i$ the
+  differentiated action of $w$ is $\chi(w)$. Define
+  \[
+     J_+=\{i\mid I_+\subseteq \operatorname{Ann}(\pi_i)\}.
+  \]
+  The full-group ideal identity follows from maximality for the complex
+  adjoint action by Theorem~\ref{thm:central_core}. We still use the
+  classical character theorems, the geometric bound for registered
+  inductions, and the split principal-series separation at the given
+  parameters. The input includes no constituent of any full-group
+  restriction.
+  The packet field in the original section data may be replaced by
+  $J_+$ when its connected count is available.
+\end{definition}
+
+\begin{lemma}[The two summands on smooth vectors]
+  \label{lem:fpp_split}
+  \lean{BMSZ.Theory.FinePaper.Skew.simple,BMSZ.Theory.FinePaper.Skew.sum,BMSZ.Theory.FinePaper.quotient_pair,BMSZ.Theory.FinePaper.pfaffian}
+  \leanok
+  \uses{thm:central_bad,prop:central_real,def:orthogonal_piece}
+  Let $V$ be an irreducible full packet member. The positive eigenspace
+  $V_+$ of the normalized Pfaffian $J=d_V(w)/\chi(w)$ is a nonzero
+  simple $H$-module. Restriction splits continuously as
+  $V_+\oplus V_+^t$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The bad partition gives $\chi(w)\ne0$ and $J^2=1$.
+  The projection $P=(1+J)/2$ commutes with $H$, and $t^{-1}Pt=1-P$.
+  Thus $P$ is nonzero and the two projections give the stated sum.
+  For a closed invariant $W\subseteq V_+$ put
+  \[
+     U=\bigcap_{g\in G}\{v\mid P(gv)\in W\}.
+  \]
+  This is closed, $G$-invariant and contains $W$, since odd translates
+  of $V_+$ are killed by $P$. If $U=0$ then $W=0$. If $U=V$, taking
+  $g=1$ shows $W=V_+$.
+\end{proof}
+
+\begin{proposition}[Support at one maximal ideal]
+  \label{prop:fpp_support}
+  \lean{BMSZ.Theory.FinePaper.derivative,BMSZ.Theory.FinePaper.excludes,BMSZ.Theory.FinePaper.project_positive}
+  \lean{BMSZ.Theory.FinePaper.cut_iff,BMSZ.Theory.FinePaper.divide,BMSZ.Theory.FinePaper.enters,BMSZ.Theory.FinePaper.BranchData.support,BMSZ.Theory.FinePaper.BranchData.incidence}
+  \leanok
+  \uses{def:fpp_data,lem:fpp_split,lem:primitive_blocks,lem:primitive_transport,prop:ve_sequence,prop:ve_separate,lem:ve_project,lem:fp_support}
+  In any ordinary filtration of $X_x$, every constituent has annihilator
+  exactly $I_+$. No comparison of the number of full and ordinary
+  classes is required.
+\end{proposition}
+\begin{proof}
+  \leanok
+  All generating curves lie in $H$ by taking their values at half the
+  argument and squaring. Differentiating an $H$-embedding
+  $\pi_i\to V$ shows that its image lies in $V_+$, and that
+  $I_+\cap I_-$ annihilates $\pi_i$. On $\pi_i$ the element
+  $w+\chi(w)\in I_-$ acts by the nonzero scalar $2\chi(w)$.
+  Multiplication by this element shows that $I_+$ already annihilates
+  $\pi_i$. Maximality gives equality.
+
+  Project the restricted character onto the ordinary coordinates.
+  The conjugate summand vanishes there. The positive summand contributes
+  either zero or a single label in $J_+$. On $Y_x$ the two-flag sequence
+  has end terms $X_x^t,X_x$, and the first is killed by projection.
+  The orbit bound puts every full constituent in the full packet.
+  Character additivity and independence now give, for every $i$,
+  \[
+    [X_x:\pi_i]=\sum_V [Y_x:V]\,\mathbf 1_{V_+\simeq\pi_i}.
+  \]
+  In particular all labels outside $J_+$ have coefficient zero.
+\end{proof}
+
+\begin{theorem}[Ordinary classification and unitarity]
+  \label{thm:fpp_ordinary}
+  \lean{BMSZ.Theory.FinePaper.BranchData.prop_9_3,BMSZ.Theory.FinePaper.Length.simple,BMSZ.Theory.FinePaper.BranchData.full_simple}
+  \lean{BMSZ.Theory.FinePaper.origin,BMSZ.Theory.FinePaper.BranchData.unitary_of_simple,BMSZ.Theory.FinePaper.BranchData.single_ideal}
+  \leanok
+  \uses{prop:fpp_support,thm:fine_pure,thm:fe_mass,lem:distribution_coordinates,thm:induced_unitarity}
+  Assume the connected count for $J_+$. Then $x\mapsto X_x$ gives
+  a bijection onto $J_+$, the first transfer sends each input to its
+  single irreducible character, and $Y_x$ is simple. If the residual
+  representation is unitarizable, so are both inductions. For the
+  trivial residual group this holds automatically.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the compact multiplicity-one argument to the established
+  support. The fine parameters distinguish the inputs and exhaust
+  $J_+$ by counting, so the ordinary filtrations have length one.
+
+  Give every simple character of $H$ weight $1/2$ and extend linearly
+  on the span of the characters. On restriction of $Y_x$ this functional
+  gives $1$ by the two-flag sequence. By Lemma~\ref{lem:fpp_split} it
+  gives $1$ on restriction of each possible simple factor of $Y_x$.
+  Additivity forces the full multiplicity vector to be a unit vector.
+  Apply normalized unitary induction. Pull back its form along
+  $X_x^t\hookrightarrow \operatorname{Res}Y_x$ and undo conjugation.
+  At rank zero a nonzero continuous functional intertwines the simple
+  residual action with a unitary line, so its pullback is definite.
+\end{proof}
+
+\begin{proposition}[Starting from the oriented count]
+  \label{prop:fpp_count}
+  \lean{BMSZ.Theory.FinePaper.Hit.injective,BMSZ.Theory.FinePaper.Partial.bijective,BMSZ.Theory.FinePaper.Partial.full,BMSZ.Theory.FinePaper.Partial.transfer}
+  \lean{BMSZ.Theory.FinePaper.BranchData.pieces,BMSZ.Theory.FinePaper.BranchData.selected,BMSZ.Theory.FinePaper.BranchData.unitary}
+  \leanok
+  \uses{prop:fpp_support,prop:fp_selection,lem:fine_bound,lem:distribution_coordinates}
+  Alternatively, assume the oriented full-group count. Every $V_+$
+  then has a unique ordinary coordinate, necessarily in $J_+$.
+  The linear inputs parametrize all full classes by $Y_x$ and all
+  occurring positive summands by $X_x$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  First choose a fine constituent $i(x)$ of each $X_x$ using its
+  compact multiplicity. The split principal-series parameter separates
+  these choices. Reading the coefficient at $i(x)$ on the restricted
+  full induction produces a full class $V(x)$ with this positive
+  summand. Different choices $i(x)$ require different classes. The
+  count on one orientation makes $x\mapsto V(x)$ bijective.
+  Thus every positive summand occurs in the list. Apply the fine
+  argument to this list, and read each coefficient again. The resulting
+  ordinary and full multiplicities are both Kronecker deltas.
+\end{proof}
+
+\begin{theorem}[Full classification from the ordinary block]
+  \label{thm:fpp_both}
+  \lean{BMSZ.Theory.FinePaper.BranchData.Spans,BMSZ.Theory.FinePaper.BranchData.spans_of_chart,BMSZ.Theory.FinePaper.BranchData.diff,BMSZ.Theory.FinePaper.BranchData.central}
+  \lean{BMSZ.Theory.FinePaper.BranchData.in_block,BMSZ.Theory.FinePaper.BranchData.unique_above,BMSZ.Theory.FinePaper.BranchData.all_below,BMSZ.Theory.FinePaper.BranchData.correspond,BMSZ.Theory.FinePaper.BranchData.both}
+  \leanok
+  \uses{thm:fpp_ordinary,prop:fpp_count,lem:orthogonal_three,lem:distribution_coordinates}
+  Use the connected count for $J_+$ instead. Assume the ordinary
+  characters span the characters of all simple smooth $H$-modules
+  at $\chi$, and that distinct full parameters have no nonzero
+  intertwiner. Then $V\mapsto V_+$ gives a bijection from the full
+  packet to $J_+$. The two normalized inductions agree under this
+  bijection. At trivial residual group both packets are unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Centrality of $w$ lets the enveloping algebra act on $V_+$.
+  Differentiate after composing a functional with $P$. The invariant
+  central equations on $V$ and the eigenvalue of $w$ give all
+  equations at $\chi$ on $V_+$. The spanning hypothesis follows by
+  filtration if the ordinary infinitesimal chart contains every simple
+  with this central character. Spanning now puts its character in
+  the ordinary block. Applying the functional counting simple
+  constituents outside that block, followed by character independence,
+  gives an actual isomorphism with one $\pi_i$.
+
+  If two full classes shared this summand, projection and inclusion
+  would give a nonzero $H$-map. For separated full parameters such
+  a map is odd. Composing with the invertible normalized Pfaffian
+  yields a nonzero $G$-map, a contradiction. Conversely each
+  $i\in J_+$ is a full coefficient after restriction, since its
+  ordinary induction has that character. This proves surjectivity.
+  Transport the connected count along this bijection and use the
+  coefficient argument of Proposition~\ref{prop:fpp_count}.
+\end{proof}
