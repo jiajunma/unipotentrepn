@@ -1,6 +1,7 @@
 import CombUnipotent.Howe.SmoothSignature
 import CombUnipotent.Howe.Consequences
 import CombUnipotent.Analysis.NativeClosure
+import CombUnipotent.Howe.RealModel
 
 /-!
 # The tower of the normalized smooth oscillators
@@ -50,6 +51,12 @@ theorem native_pair (h : dual s z w) : (models P).dualPair s z w = (P h).howePai
   unfold Models.dualPair
   rw [oscillator P h]
   rfl
+
+/-- All pairs of the smooth tower have real coordinates, for every choice of
+normalized oscillators. No comparison of an abstract catalog is required here. -/
+theorem real_model (h : dual s z w) : ((models P).dualPair s z w).RealModel := by
+  rw [native_pair P h]
+  exact Pair.RealModel.native (P h)
 
 theorem stable : (models P).Stable := by
   intro s z w h
