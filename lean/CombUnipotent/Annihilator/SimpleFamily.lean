@@ -14,7 +14,6 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
   [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [C : BMSZ.LocalAssumptions.FiniteCharacters T]
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
 
 /-- Take the coefficient of L(vν) after evaluation, at any parameter. -/
@@ -35,7 +34,7 @@ def atRegular (p : Q.Q) (hr : R.RegularWeight (lam+p.val)) :
   let ev : Coh (P.system c.χ lam) →ₗ[ℂ] KGroup I :=
     (chart (P.invariant c lam A.centre.2 T.invariantCharacters)).value p
   have hb := Z.regular_evaluation P c lam A.centre.2 T.invariantCharacters (H.tensor P)
-    R.root_geometry (H.classification c) H.triangular C.orbits p hr
+    R.root_geometry (H.classification c) H.triangular T.orbit_characters p hr
   have hi : Function.Injective ev := Chart.injective _ hb.1
   let j := Z.orbit c R.root_geometry (H.classification c) _ hr
   have he : LinearMap.range ev = basal (irrBasis I) (Set.range j) := by
@@ -113,7 +112,7 @@ theorem unique_3_5 (u : R.weyl) (x : Coh (P.system c.χ lam))
       x.val q = Z.simple (u.val (lam+q.val))) :
     x = Z.irreducible P c lam u := by
   obtain ⟨q,hr,hd⟩ := Q.regular lam R.root_geometry
-  apply P.injective c lam R.root_geometry A.centre.2 T.invariantCharacters C.orbits
+  apply P.injective c lam R.root_geometry A.centre.2 T.invariantCharacters T.orbit_characters
     (fun i ↦ (Y.simple i).1) q hr
   exact Subtype.ext ((hx q hr hd).trans (Z.eq_3_5 P c lam u q hr hd).symm)
 

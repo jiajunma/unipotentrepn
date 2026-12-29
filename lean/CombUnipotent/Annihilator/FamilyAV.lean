@@ -45,7 +45,6 @@ variable (P : Products T M) (c : Central R) (lam : B.Weight)
 def familyAV : Set (Dual ℂ D.L) := ⋃ q, classAV M (x.val q)
 
 variable [A : BMSZ.LocalAssumptions.RootAndCentre R]
-    [C : BMSZ.LocalAssumptions.FiniteCharacters T]
 
 /-- No positivity assumption on x and no condition on the other points. -/
 theorem cutoff_iff (live : ∀ i, Nontrivial (M i).V) (q : Q.Q)
@@ -55,8 +54,8 @@ theorem cutoff_iff (live : ∀ i, Nontrivial (M i).V) (q : Q.Q)
   let : Fintype R.weyl := Fintype.ofFinite _
   let w := P.invariant c lam A.centre.2 T.invariantCharacters
   let Y := P.coefficients c lam w
-  let U := P.shifts c lam w R.root_geometry A.centre.2 C.orbits live
-  have hd := P.diagonal c lam w R.root_geometry A.centre.2 C.orbits live
+  let U := P.shifts c lam w R.root_geometry A.centre.2 T.orbit_characters live
+  have hd := P.diagonal c lam w R.root_geometry A.centre.2 T.orbit_characters live
   rw [familyAV,Set.iUnion_subset_iff]
   simp_rw [classAV_subset]
   exact (mem_families (P := chart w) (Y.space S) x).symm.trans
@@ -79,7 +78,6 @@ end Products
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
   [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [C : BMSZ.LocalAssumptions.FiniteCharacters T]
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
   [N : BMSZ.LocalAssumptions.VermaNumbers Z]
 
@@ -118,7 +116,7 @@ theorem cutoff_span (S : Set (Dual ℂ D.L)) (q : Q.Q) (hr : R.RegularWeight (la
     ext x
     rw [Y.mem_CohS,Coefficients.cutoff,mem_families,Y.KS_eq]
     rfl
-  exact he.trans (E.criterion S _ (P.diagonal c lam w R.root_geometry A.centre.2 C.orbits
+  exact he.trans (E.criterion S _ (P.diagonal c lam w R.root_geometry A.centre.2 T.orbit_characters
     (fun i ↦ (Y.simple i).1)))
 
 

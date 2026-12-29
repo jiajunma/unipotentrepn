@@ -1,3 +1,4 @@
+import CombUnipotent.Annihilator.WallLift
 import CombUnipotent.Annihilator.SimpleFamily
 
 /-! # Counting 3.15 by reading the surviving columns of the direct matrix -/
@@ -14,7 +15,6 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
   [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [C : BMSZ.LocalAssumptions.FiniteCharacters T]
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
   [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
 
@@ -27,7 +27,8 @@ theorem atWall_coord (q : Q.Q) (hd : R.DominantWeight (lam+q.val))
   exact Z.read_equal P c lam q _ v (W.column lam _ _
     (Q.regular lam R.root_geometry).choose_spec.1 (Q.regular lam R.root_geometry).choose_spec.2 hd v hv)
 
-include W H A in
+omit W in
+include H A in
 /-- The simple classes at the wall are indexed without repetitions by
 the live Weyl labels. -/
 theorem live_labels (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (i : I)
@@ -38,7 +39,7 @@ theorem live_labels (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (i : I)
   have he := hi.unique ((H.classification c).2 μ) (Y.simple _).1
   obtain ⟨w,rfl⟩ := (A.centre.2 c _ μ).mp he
   simp_rw [(H.classification c).1.1.eq_iff]
-  exact W.lifting lam q hd w
+  exact Standards.wall_lift Q lam q hd w
 
 omit W in
 include H A in

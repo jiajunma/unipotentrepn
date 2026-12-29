@@ -67,7 +67,6 @@ namespace RealProducts
 variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
   (L : Set (Dual ℂ D.L)) (μ : Q.Q)
   [H : BMSZ.LocalAssumptions.RootAndCentre R]
-  [C : BMSZ.LocalAssumptions.FiniteCharacters T]
 
 abbrev data := U.product.coefficients c lam (U.product.invariant c lam H.centre.2 T.invariantCharacters)
 
@@ -80,7 +79,6 @@ def fibreBasis :
     Basis (irreducibles X c lam L μ) ℂ ((U.data c lam).fibre L μ) :=
   basalBasis (irrBasis J) _ _ (basal_inf _ _ _)
 
-omit C in
 theorem mem_retained (x : Coh (U.product.system c.χ lam)) :
     x ∈ (U.data c lam).cutoff L ↔ U.product.familyAV c lam x ⊆ L := by
   rw [Coefficients.cutoff,mem_families,Products.familyAV,Set.iUnion_subset_iff]
@@ -96,7 +94,7 @@ theorem finite (h : FiniteReal X) :
   have : FiniteDimensional ℂ W := Module.Finite.of_basis (basalBasis (irrBasis J) s W rfl)
   exact FiniteDimensional.of_injective (K := ℂ) (V := Coh (U.product.system c.χ lam))
     (V₂ := W) ((U.product.system c.χ lam).evaluation q)
-    (U.product.injective c lam R.root_geometry H.centre.2 T.invariantCharacters C.orbits
+    (U.product.injective c lam R.root_geometry H.centre.2 T.invariantCharacters T.orbit_characters
       (fun i ↦ (X.simple i).1) q hr)
 
 variable (Z : Standards R Y) (P : Products T Y.obj)
@@ -117,10 +115,10 @@ def prop_5_1 (Z : Standards R Y) (P : Products T Y.obj)
   let p := (Q.regular lam R.root_geometry).choose
   have hr := (Q.regular lam R.root_geometry).choose_spec.1
   refine (U.data c lam).descend L
-    (U.product.shifts c lam w R.root_geometry H.centre.2 C.orbits live)
+    (U.product.shifts c lam w R.root_geometry H.centre.2 T.orbit_characters live)
     (Q.free lam R.root_geometry (q := p) hr) μ (Q.wallIn lam μ)
     (Q.stabilizes lam μ R.root_geometry)
-    (U.product.diagonal c lam w R.root_geometry H.centre.2 C.orbits live) ?_
+    (U.product.diagonal c lam w R.root_geometry H.centre.2 T.orbit_characters live) ?_
   intro y hy
   obtain ⟨x,hx⟩ := (U.theorem_4_1 c lam Z P μ).1 ⟨y,hy⟩
   exact ⟨x,congrArg Subtype.val hx⟩

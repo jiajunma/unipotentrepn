@@ -82,7 +82,6 @@ theorem Twisting.stable {Z : Standards R Y} {a : R.simples} (C : Z.Twisting a)
 
 variable (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
   [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [C : BMSZ.LocalAssumptions.FiniteCharacters T]
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
   [D₁ : BMSZ.LocalAssumptions.Twisting Z]
 
