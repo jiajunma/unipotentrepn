@@ -1,6 +1,7 @@
+import CombUnipotent.Howe.Ambient
 import CombUnipotent.Theory.GoodIntegralOscillatorCWSeries
 
-/-! # The comparison from scalar length and ordinary Howe and character data -/
+/-! # The comparison from scalar length and characters on phased diagrams -/
 
 noncomputable section
 
@@ -49,10 +50,10 @@ theorem comparison (tests : ∀ hc : P.s = .Cstar, LowerFamily.Tests P hc) : P.R
   exact (SiegelTypes.by_length P hc high (SiegelPowers.upper P)
     (SiegelLength.product P (coordinates P m r h) h)).rallis
 
-theorem rallis (p : pairs P.R ⊆ D.howePairs) (r : characters P.R ∈ D.characters P.R.G)
+theorem rallis (r : characters P.R ∈ D.characters P.R.G)
     (h : SiegelLength.Bounds P)
     (tests : ∀ hc : P.s = .Cstar, LowerFamily.Tests P hc) : P.Rallis :=
-  comparison P (rank_of_closure fun Q hQ ↦ LocalAssumptions.howeClosure Q (p hQ)) r h tests
+  comparison P (ambient_multiplicity P.R) r h tests
 
 end CW.Images
 end OscillatorChoice.Rallis
