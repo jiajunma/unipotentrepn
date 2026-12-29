@@ -110,20 +110,20 @@ Issue 16 records the applications to Sections 8 and 10.
   handles zero quotients and mixed actions. See AC03--AC04 and Issue 55.
 \end{proof}
 
-\begin{definition}[PBW bound and the length input]
+\begin{definition}[PBW bound and algebraic length]
   \label{def:ac_support}
   \lean{BMSZ.AC.matrixLie, BMSZ.AC.HC.lieMap, BMSZ.AC.HC.fibre, BMSZ.AC.HC.generator}
   \lean{BMSZ.AC.tracePoint, BMSZ.AC.sliceIdeal, BMSZ.AC.HC.bounded}
   \lean{BMSZ.AC.VoganComparison}
-  \lean{BMSZ.AC.Model.Realizes, BMSZ.AC.AlgebraicLength, BMSZ.LocalAssumptions.FockLength}
+  \lean{BMSZ.AC.Model.Realizes, BMSZ.AC.AlgebraicLength}
   \leanok
   \uses{def:ac_model}
   Issue 49 asks for the equivalence between containment of the
   two-sided PBW annihilator variety and nilpotence of the slice ideal
-  on any good graded module for an occurring orbit. Issue 50 asks for
+  on any good graded module for an occurring orbit. Theorem~\ref{thm:ac_full_length} gives
   a finite-length realization of the induced actions on the full
   quotient with the specified vacuum squares. The forward
-  implication of 8.2 holds without these inputs. The reverse
+  implication of 8.2 is unconditional. The reverse
   uses the irreducible witness of Issue 151. See AC05.
 \end{definition}
 
@@ -294,13 +294,14 @@ Issue 16 records the applications to Sections 8 and 10.
   \lean{BMSZ.AC.Model.theorem_8_17, BMSZ.AC.RegularBound, BMSZ.AC.Model.regular_bound}
   \lean{BMSZ.AC.Model.upper_via}
   \leanok
-  \uses{thm:ac_weighted,thm:ac_transport,thm:ac_restrict,thm:ac_layers,thm:polar_bound,thm:ac_realized}
+  \uses{thm:ac_weighted,thm:ac_transport,thm:ac_restrict,thm:ac_layers,thm:polar_bound,thm:ac_full_length}
   The geometric sum exceeds the graded image class by the class of
   the graded kernel and the sum of the classes of the kernels on
   the image layers. Each class is nonnegative. The comparison for
   a bounded symbol module on the matching sheet needs no PBW
   assumption. For the annihilator version assume the witness
-  of Issue 151 on the target and Issue 50 for the model. Applying
+  of Issue 151 on the target. Finite length follows from
+  Theorem~\ref{thm:ac_full_length}. Applying
   a geometric map uses only its reduced formula.
 \end{theorem}
 \begin{proof}

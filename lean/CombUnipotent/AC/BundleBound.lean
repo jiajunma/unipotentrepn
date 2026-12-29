@@ -69,8 +69,7 @@ def FullBound (xs : DualPart) : Prop :=
               (classOrder (orbitBundles (dualCover t) xs)).le
                 (cycle (dual_classical ht) xs hU.graded) (L (cycle hs ys hF.graded))
 
-theorem theorem_8_17 [FockLength Z]
-    [DenseOrbit t] :
+theorem theorem_8_17 [DenseOrbit t] :
     FullBound Z xs := by
   intro hs ht hv h hx
   obtain ⟨L,hl,hL,up⟩ := Z.full_bound hs ht hv h hx
