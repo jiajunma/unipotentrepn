@@ -3218,6 +3218,8 @@ import CombUnipotent.Annihilator.LayerActions
 import CombUnipotent.Annihilator.LayerPair
 import CombUnipotent.Annihilator.TestSeries
 import CombUnipotent.Annihilator.PairFiniteSeries
+import CombUnipotent.Annihilator.OrbitGenerators
+import CombUnipotent.Annihilator.LayerOrbit
 import CombUnipotent.Annihilator.Multiplicities
 import CombUnipotent.Annihilator.WallMinimum
 import CombUnipotent.Annihilator.CyclicWeightSum
