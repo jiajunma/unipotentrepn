@@ -2134,6 +2134,67 @@
   finite sum in the given family and use linear independence.
 \end{proof}
 
+\begin{lemma}[Negative simple string descent]
+  \label{lem:av_negative_string}
+  \lean{BMSZ.Counting.Continuation.AV.StringOperator.string_descent, BMSZ.Counting.Continuation.AV.StringOperator.negative_step, BMSZ.Counting.Continuation.AV.StringOperator.power_into, BMSZ.Counting.Continuation.AV.StringOperator.range_stable, BMSZ.Counting.Continuation.AV.StringOperator.pull_primitive, BMSZ.Counting.Continuation.AV.StringOperator.compose_primitive, BMSZ.Counting.Continuation.AV.StringOperator.negative_entry, BMSZ.Counting.Continuation.AV.Flag.Roots.lower_ad_nil, BMSZ.Counting.Continuation.AV.Flag.Roots.in_lower_image, BMSZ.Counting.Continuation.AV.Flag.Roots.primitive_trans, BMSZ.Counting.Continuation.AV.Flag.Roots.primitive_descent}
+  \leanok
+  \uses{def:av_primitive_in, lem:av_primitive_embedding}
+  Let $\alpha$ be simple and $\nu(\alpha^\vee)=m+1$ with
+  $m\geq0$ integral. A primitive vector of shifted parameter $\mu$
+  in $M(\nu)$ comes from $M(s_\alpha\nu)$ if
+  $(\mu-\rho)(\alpha^\vee)$ is not a nonnegative integer.
+  The preimage is a primitive vector.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The simple image contains $F_\alpha^{m+1}$ applied to the
+  highest vector. Local nilpotence of $\operatorname{ad} F_\alpha$
+  lets a sufficiently high power of $F_\alpha$ move each vector
+  of the cyclic module into this image. For a highest string
+  starting at the indicated weight the raising coefficients
+  $(i+1)((\mu-\rho)(\alpha^\vee)-i)$ never vanish. Raise back to
+  its initial vector and use injectivity to pull back all relations.
+\end{proof}
+
+\begin{definition}[Integral root criterion]
+  \label{def:av_integral_primitive}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.integralPrimitive}
+  \leanok
+  \uses{def:av_primitive_in}
+  For a positive root $\beta$ ask for a primitive vector of
+  shifted weight $s_\beta\nu$ in $M(\nu)$ whenever
+  $\nu(\beta^\vee)$ is a positive integer.
+\end{definition}
+
+\begin{lemma}[Reduction to infinitely many slices]
+  \label{lem:av_primitive_slices}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.induct_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.reflect_negative_pair, BMSZ.Counting.Continuation.AV.Flag.Roots.reflect_transport, BMSZ.Counting.Continuation.AV.StringOperator.parallel_slice, BMSZ.Counting.Continuation.AV.StringOperator.integer_slices, BMSZ.Counting.Continuation.AV.StringOperator.negative_weight, BMSZ.Counting.Continuation.AV.Flag.Roots.negative_step, BMSZ.Counting.Continuation.AV.Flag.Roots.infinite_primitive}
+  \leanok
+  \uses{def:av_integral_primitive, lem:av_negative_string}
+  Suppose $\alpha$ is simple, $\beta$ is positive and distinct
+  from $\alpha$, and the integral root criterion holds for
+  $s_\alpha\beta$. For every $\nu(\beta^\vee)=k+1$ with $k\ge0$
+  integral, some line through $\nu$ in this hyperplane has
+  infinitely many distinct parameter values $z$ at which
+  $M(\nu+zd)$ contains a primitive vector of shifted weight
+  $\nu+zd-(k+1)\beta$. The simple cases and the step from
+  $s_\alpha\beta$ to $\beta$ suffice for all positive roots.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose $d(\alpha^\vee)=1$ and $d(\beta^\vee)=0$ using the
+  nonsingular two by two Cartan pairing. Since
+  $\beta(\alpha^\vee)$ is integral, for infinitely many $z$
+  both $\eta=\nu+zd$ and $s_\beta\eta$ pair with $\alpha^\vee$
+  in negative integers. Reflect to the positive side. Compose
+  the embedding for $s_\alpha\beta$ with a simple embedding and
+  descend by Lemma~\ref{lem:av_negative_string}. For the last
+  assertion, positive roots missing from any property closed
+  under this step and containing all simple roots form a set
+  stable under every simple reflection. A nonempty such set
+  would contain both a root and its negative.
+\end{proof}
+
 \begin{lemma}[Evaluation on the wall, Counting 3.15]
   \label{lem:av_singular}
   \lean{BMSZ.Counting.Continuation.AV.Standards.atWall_coord, BMSZ.Counting.Continuation.AV.Standards.live_labels, BMSZ.Counting.Continuation.AV.Standards.simple_block, BMSZ.Counting.Continuation.AV.Standards.lemma_3_15, BMSZ.Counting.Continuation.AV.Standards.killed}
