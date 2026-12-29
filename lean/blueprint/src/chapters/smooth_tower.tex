@@ -2390,3 +2390,107 @@ for its projection from the full lift.
   projection. Pull back the integral action and apply the
   annihilator test on the resulting simple full row.
 \end{proof}
+
+\section{The marked cycle in the first row}
+
+\begin{lemma}[The two parity spaces]
+  \label{lem:st_momentum}
+  \lean{BMSZ.Theory.Paper.Howe.squareMomentum, BMSZ.Theory.Paper.Howe.square_level, BMSZ.Theory.Paper.Howe.momentum_no_eigen}
+  \lean{BMSZ.Theory.Paper.Howe.momentum_range, BMSZ.Theory.Paper.Howe.line_commutes, BMSZ.Theory.Paper.Howe.square_parity}
+  \lean{BMSZ.Theory.Paper.Howe.first_infinite}
+  \uses{thm:st_first_row,thm:st_first_space,lem:st_source_reflection}
+  \leanok
+  For a one-row painting of type $\mathrm M$ the smooth
+  representation obtained with any of the specified oscillators
+  is infinite-dimensional, including either allowed scalar action
+  of the orthogonal line after the determinant twist.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The tensor phase space has positive dimension. Write $a$ for the
+  coordinate vector all of whose entries are one. The square of
+  momentum in direction $a$ acts on the Schwartz model by
+  multiplication by $-2\langle a,x\rangle^2$. A nonzero eigenvector
+  would make this polynomial constant in a neighborhood of some
+  $x$. Adding the identities at $x+ta$ and $x-ta$ for small
+  $t>0$ contradicts $\langle a,a\rangle>0$.
+  The nonidentity orthogonal element reverses momentum, so
+  squared momentum preserves the image of the scalar section. A nonzero
+  finite-dimensional complex image would have an eigenvector.
+\end{proof}
+
+\begin{lemma}[A nonzero matrix in the support]
+  \label{lem:st_nonzero_matrix}
+  \lean{BMSZ.Theory.Paper.Howe.finite_of_point_power, BMSZ.Theory.Paper.Howe.finite_of_origin, BMSZ.Theory.Paper.Howe.layerValue}
+  \lean{BMSZ.Theory.Paper.Howe.layers_stop, BMSZ.Theory.Paper.Howe.finite_of_graded, BMSZ.Theory.Paper.Howe.nonzero_support}
+  \uses{thm:family_parabolic_support,lem:st_support_test}
+  \leanok
+  For an infinite-dimensional smooth action with a marked reading,
+  every good filtration has a nonzero complex matrix in its support.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Suppose that every complex point of the support is the origin.
+  The linear symbol comparison and the vanishing-ideal test
+  put the entire prime support in the zero set of the point ideal
+  $I$. Noetherianity of the graded module $E$ gives $I^nE=0$.
+  Each $I^kE/I^{k+1}E$ is the fibre at zero of the finitely
+  generated module $I^kE$, hence finite-dimensional over $\mathbb C$.
+  Descending induction proves the same for $E$.
+  Lift a finite spanning set over $\mathbb C$ to finite sections.
+  Evaluating in degree $d+1$ modulo filtration degree $d$ kills
+  all those sections for $d$ large. Applying this to pure terms
+  shows that the filtration stabilizes. Its union is dense and
+  is now a closed finite-dimensional subspace, a contradiction.
+\end{proof}
+
+\begin{lemma}[Rank at most one]
+  \label{lem:st_rank_one}
+  \lean{BMSZ.Theory.Paper.Howe.rank_one_columns, BMSZ.Theory.Paper.Howe.rank_one_support, BMSZ.Theory.Paper.Howe.rank_one_positive}
+  \lean{BMSZ.Theory.Paper.Howe.singleton_squeeze, BMSZ.Theory.Paper.Howe.quasi_generator, BMSZ.Theory.Paper.Howe.first_quasi}
+  \lean{BMSZ.Theory.Paper.Howe.metaplectic_generator, BMSZ.Theory.Paper.Howe.rank_one_cycle}
+  \uses{lem:st_nonzero_matrix,lem:mixed_bound_polar,lem:quasi_single,thm:st_orbit_upper}
+  \leanok
+  Suppose that the source dimension is at most one more than the
+  extra box count in the dual partition step. An infinite-dimensional
+  action with a marked reading has a positive weak coefficient on the
+  specified orbit. If its marked reading is bounded above by a single
+  marked generator, the reading equals that generator.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The sum of the columns after the first is at most one. The rank
+  inequalities therefore give equality at the first power of any
+  nonzero matrix in the support, and all higher powers vanish.
+  The zeroth rank is the dimension. The compact symbols put the
+  matrix in the Cartan summand. Move it by the complexified compact
+  group to the chosen representative and use positivity of its
+  fibre rank. An effective nonzero integral subcycle of a single
+  generator must contain that generator with coefficient one.
+  For a one-row ordinary painting the paired rows cannot tie at
+  a positive length. The quasi-distinguished formula thus supplies
+  a single generator, with the original marking.
+\end{proof}
+
+\begin{theorem}[Theorem 10.9 at height one]
+  \label{thm:st_first_cycle}
+  \lean{BMSZ.Theory.Paper.Howe.metaplectic_first, BMSZ.Theory.Paper.Howe.first_cycle, BMSZ.Theory.Paper.Howe.first_integral_cycle}
+  \lean{BMSZ.Theory.Paper.Howe.first_open_points, BMSZ.Theory.Paper.Howe.first_history}
+  \uses{lem:st_momentum,lem:st_rank_one,thm:st_zero_cycle,thm:st_iteration_tests,lem:st_support_test}
+  \leanok
+  For every admissible one-row painting, the full smooth lift is
+  simple, genuine and unitarizable, has the prescribed growth order,
+  and has exactly the predicted marked associated cycle. The same
+  cycle occurs on every integral realization. Every good filtration
+  there meets all the predicted signed open points.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The metaplectic case has orthogonal source of dimension one.
+  Apply the two preceding tests and the full upper estimate to
+  the infinite-dimensional lift. The other five cases use the
+  zero orbit. The compact predecessor gives simplicity, unitarity,
+  the growth estimate and agreement with the integral history.
+  Transport the marked cycle along this isomorphism and apply the
+  equivalence for arbitrary good filtrations.
+\end{proof}

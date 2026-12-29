@@ -564,6 +564,23 @@ proved rank comparison on all filtrations. The BK and Vogan hypotheses,
 the infinitesimal character on the full row and the general support
 lower bound still require proofs.
 
+### The two parity spaces and the first marked cycle
+
+For the orthogonal line, [squared momentum](../../CombUnipotent/Howe/ProjectionParity.lean)
+preserves the image of the actual section for either sign. The lift
+cannot be finite-dimensional. On [every good filtration](../../CombUnipotent/Howe/ProjectionEscape.lean)
+the support therefore contains a nonzero matrix. The
+[rank-one test](../../CombUnipotent/Howe/ProjectionMinimal.lean)
+puts this matrix on the required complex orbit. The actual reading
+has a nonzero weak coefficient there. Since the upper bound is a
+single marked generator by the quasi-distinguished formula, it fixes
+both the multiplicity and the marking.
+
+The [first-row theorem](../../CombUnipotent/Howe/ProjectionFirstCycle.lean)
+holds for all six kinds and every iterated integral realization. It
+uses neither a transfer of infinitesimal character nor any primitive
+ideal comparison. It gives no identification of the annihilator.
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
