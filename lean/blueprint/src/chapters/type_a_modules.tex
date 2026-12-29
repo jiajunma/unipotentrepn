@@ -669,6 +669,54 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   imaginary character gives the stated formula.
 \end{proof}
 
+\begin{theorem}[Existence and conjugacy of adapted frames]
+  \label{thm:am_realize}
+  \lean{BMSZ.Counting.Symmetric.Marked.jfactor, BMSZ.Counting.Symmetric.Marked.jfactor_ne, BMSZ.Counting.Symmetric.Marked.jfactor_square, BMSZ.Counting.Symmetric.Marked.partnerJ, BMSZ.Counting.Symmetric.Marked.partnerJ_square, BMSZ.Counting.Symmetric.Marked.partnerJ_basis, BMSZ.Counting.Symmetric.Marked.linearModel}
+  \lean{BMSZ.Counting.Symmetric.Marked.model_frame, BMSZ.Counting.Symmetric.Marked.LinearFrame.map, BMSZ.Counting.Symmetric.Marked.frame_rank, BMSZ.Counting.Symmetric.Marked.linear_frame_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Hyperbolic.label, BMSZ.Counting.Symmetric.Marked.Hyperbolic.space, BMSZ.Counting.Symmetric.Marked.Hyperbolic.pos, BMSZ.Counting.Symmetric.Marked.Hyperbolic.neg, BMSZ.Counting.Symmetric.Marked.Hyperbolic.gram_axis, BMSZ.Counting.Symmetric.Marked.Hyperbolic.pos_pos, BMSZ.Counting.Symmetric.Marked.Hyperbolic.neg_neg}
+  \lean{BMSZ.Counting.Symmetric.Marked.Hyperbolic.pos_neg, BMSZ.Counting.Symmetric.Marked.Hyperbolic.neg_pos, BMSZ.Counting.Symmetric.Marked.Hyperbolic.vector, BMSZ.Counting.Symmetric.Marked.Hyperbolic.entry, BMSZ.Counting.Symmetric.Marked.Hyperbolic.entry_ne, BMSZ.Counting.Symmetric.Marked.Hyperbolic.gram, BMSZ.Counting.Symmetric.Marked.Hyperbolic.positive}
+  \lean{BMSZ.Counting.Symmetric.Marked.gram_independent, BMSZ.Counting.Symmetric.Marked.Hyperbolic.locate, BMSZ.Counting.Symmetric.Marked.Hyperbolic.locate_partner, BMSZ.Counting.Symmetric.Marked.Hyperbolic.locate_plus, BMSZ.Counting.Symmetric.Marked.Hyperbolic.numbered, BMSZ.Counting.Symmetric.Marked.Hyperbolic.numbered_gram, BMSZ.Counting.Symmetric.Marked.Hyperbolic.numbered_positive}
+  \lean{BMSZ.Counting.Symmetric.Marked.Hyperbolic.dimension, BMSZ.Counting.Symmetric.Marked.Hyperbolic.basis, BMSZ.Counting.Symmetric.Marked.Hyperbolic.basis_apply, BMSZ.Counting.Symmetric.Marked.Hyperbolic.adapted, BMSZ.Counting.Symmetric.Marked.Hyperbolic.marked}
+  \lean{BMSZ.Counting.Symmetric.Marked.preserves_of_basis, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.map, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.signed_map, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.ratio, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.isometric, BMSZ.Counting.Symmetric.Marked.Frame.conjugates_iff_map, BMSZ.Counting.Symmetric.Marked.Frame.conjugate_profile}
+  \lean{BMSZ.Counting.Symmetric.Marked.linear_conjugate_iff, BMSZ.Counting.Symmetric.Marked.unitary_conjugate_iff, BMSZ.Counting.Symmetric.Marked.sheet_conjugate_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.signature, BMSZ.Counting.Symmetric.Marked.unitary_frame_iff, BMSZ.Counting.Symmetric.Marked.sheet_frame_iff}
+  \leanok
+  \uses{prop:am_transport, thm:am_real_weyl}
+  Prescribe a marked involution on $l$ letters with $t$
+  pairs, $c$ negative singles and $d$ positive singles.
+  In either linear form ignore the markings. An adapted
+  basis exists precisely when the complex dimension is
+  $l$ and, in the quaternionic case, $c+d=0$.
+  In a unitary space an adapted basis with the prescribed
+  signs exists precisely at signature $(t+d,t+c)$.
+  Two such line subgroups are conjugate exactly when the
+  profiles agree after forgetting the linear markings
+  or reading the unitary markings from the form.
+  This holds for both labels of (6.19) and for $l=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On the standard complex coordinate space put a conjugate
+  linear map exchanging the paired axes, with coefficient
+  $-1$ at just one end in the quaternionic case. Its square
+  has the prescribed sign, and classification of these
+  structures transports the basis. Necessity follows
+  from dimension and the absence of quaternionic singles.
+
+  In the signature space form the sum and difference of
+  one positive and one negative axis for each pair. Keep
+  the remaining axes. The Gram matrix has paired entries
+  $2$ and single entries $\pm 1$. Pairing with the partner
+  of each vector proves linear independence, and the number
+  of vectors is the dimension. Two spaces with the same
+  signed frame data are isometric by rescaling the vectors
+  as in the transport proof. Thus every such frame recovers
+  the stated signature. Conversely, classification by
+  signature transports the model to the given space.
+  For conjugacy apply the permutation recovery theorem
+  and the marked orbit classification.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
