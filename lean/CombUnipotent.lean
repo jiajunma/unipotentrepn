@@ -7615,6 +7615,12 @@ import CombUnipotent.AC.ReesFiniteOrbit
 import CombUnipotent.AC.ReesPowerSpan
 import CombUnipotent.AC.ReesUniformPower
 import CombUnipotent.AC.ReesHighDegree
+import CombUnipotent.AC.ReesDegreeDescent
+import CombUnipotent.AC.ReesDegreeSeparation
+import CombUnipotent.AC.ReesDegreeAction
+import CombUnipotent.AC.ReesDegreeKernel
+import CombUnipotent.AC.ReesFamilyGrading
+import CombUnipotent.AC.ReesOriginGrading
 import CombUnipotent.AC.ReesInvariantOperator
 import CombUnipotent.AC.ReesLeading
 import CombUnipotent.AC.ReesGradedSeparation
