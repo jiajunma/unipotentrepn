@@ -1067,6 +1067,15 @@ import CombUnipotent.Symmetric.MarkedSimpleStable
 import CombUnipotent.Symmetric.MarkedCentralAverage
 import CombUnipotent.Symmetric.MarkedSimpleMultiplicity
 import CombUnipotent.Symmetric.MarkedSimpleClassification
+import CombUnipotent.Symmetric.MarkedRealSpan
+import CombUnipotent.Symmetric.MarkedVelocityBase
+import CombUnipotent.Symmetric.MarkedVelocityCoefficients
+import CombUnipotent.Symmetric.MarkedVelocityProduct
+import CombUnipotent.Symmetric.MarkedVelocitySpace
+import CombUnipotent.Symmetric.MarkedVelocityEquations
+import CombUnipotent.Symmetric.MarkedVelocityMaximum
+import CombUnipotent.Symmetric.MarkedVelocityGroup
+import CombUnipotent.Symmetric.MarkedVelocitySheet
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74

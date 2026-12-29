@@ -1594,6 +1594,52 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   finite-dimensional compact types are finite dimensional.
 \end{proof}
 
+\begin{theorem}[Real eigenvalues of compact tangent directions]
+  \label{thm:am_no_expansion}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.span_parts, BMSZ.Counting.Symmetric.Marked.Cartan.span_real_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.velocity_zero, BMSZ.Counting.Symmetric.Marked.Cartan.MatrixDerivative.form_right, BMSZ.Counting.Symmetric.Marked.Cartan.Velocity.rescale, BMSZ.Counting.Symmetric.Marked.Cartan.matrix_continuousMul_of_formula, BMSZ.Counting.Symmetric.Marked.Cartan.dual_normalize, BMSZ.Counting.Symmetric.Marked.Cartan.MatrixDerivative.intertwine_apply, BMSZ.Counting.Symmetric.Marked.Cartan.MatrixDerivative.product}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.product_curve, BMSZ.Counting.Symmetric.Marked.Cartan.matrix_coordinates_mul, BMSZ.Counting.Symmetric.Marked.Cartan.continuous_coefficient, BMSZ.Counting.Symmetric.Marked.Cartan.exists_positive_max, BMSZ.Counting.Symmetric.Marked.Cartan.real_deriv_zero, BMSZ.Counting.Symmetric.Marked.Cartan.Velocity.smul, BMSZ.Counting.Symmetric.Marked.Cartan.Velocity.add}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.realTangent, BMSZ.Counting.Symmetric.Marked.Cartan.mem_realTangent, BMSZ.Counting.Symmetric.Marked.Cartan.real_velocity_iff, BMSZ.Counting.Symmetric.Marked.Cartan.MatrixDerivative.intertwine, BMSZ.Counting.Symmetric.Marked.Cartan.form_expansion, BMSZ.Counting.Symmetric.Marked.Cartan.MatrixDerivative.form, BMSZ.Counting.Symmetric.Marked.Cartan.Velocity.linear}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Velocity.unitary, BMSZ.Counting.Symmetric.Marked.Cartan.compact_no_expansion, BMSZ.Counting.Symmetric.Marked.Cartan.compact_real_eigenvalue, BMSZ.Counting.Symmetric.Marked.Cartan.compact_real_form, BMSZ.Counting.Symmetric.Marked.Cartan.matrix_continuousMul, BMSZ.Counting.Symmetric.Marked.Cartan.tangent_intersection, BMSZ.Counting.Symmetric.Marked.Cartan.subgroup_coordinates}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.linear_tangent_intersection, BMSZ.Counting.Symmetric.Marked.Cartan.linear_no_expansion, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_tangent_intersection, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_no_expansion, BMSZ.Counting.Symmetric.Marked.Cartan.sheet_coordinates, BMSZ.Counting.Symmetric.Marked.Cartan.sheet_tangent_intersection, BMSZ.Counting.Symmetric.Marked.Cartan.sheet_no_expansion}
+  \leanok
+  \uses{thm:am_matrix_forms,thm:am_matrix_tangent}
+  In the real and quaternionic linear models, the
+  unitary model of any signature and either signature
+  sheet, let $K$ be a subgroup. Write $T$ for the
+  projected velocities of curves in $K$ through the identity
+  with the differentiability requirements of
+  Theorem~\ref{thm:am_matrix_tangent}. Then $T$ is a
+  real vector subspace of the matrix real form $\mathfrak g$
+  and
+  \[
+       \mathfrak g\cap\operatorname{span}_{\mathbb C}T=T.
+  \]
+  If $K$ is compact and $X$ belongs to this intersection,
+  $Xv=rv$ with $r$ real and nonzero implies $v=0$.
+  This includes rank zero and disconnected subgroups.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The constant curve gives zero. Reparametrization and
+  multiplication of curves give scaling and addition.
+  For the product rule expand each coefficient in a
+  finite basis. On a sheet the phase also satisfies the
+  product rule. Differentiation of the intertwining
+  identity or of the Hermitian form gives the real Lie
+  equation. Every element in the complex span is $A+iB$
+  with $A,B\in T$. Uniqueness for the ambient real form
+  forces $B=0$ on the intersection.
+
+  Rescale to $r=1$. If $v\ne0$, take a complex linear
+  functional $\ell$ with $\ell(v)=1$. The real part of
+  $\ell(\rho(g)v)$ has a positive maximum on $K$, say at
+  $g_0$. Along $g_0 c(t)$ with $c'(0)$ projecting to
+  $X$, its derivative at zero must vanish. The derivative
+  equals $\operatorname{Re}\ell(\rho(g_0)Xv)$, the
+  positive maximum itself. The coefficient argument uses
+  the continuous matrix projection on both sheets.
+\end{proof}
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
