@@ -20,8 +20,12 @@ attribute [local instance] dk_compact dk_count dk_right dk_inv dk_finite dk_open
 
 variable {S R : ClassicalGroup} (W : Standard R S)
 
-theorem full_filtered (h : Appearing S.sig R.sig) : Filtered W.cover (full W) := by
-  obtain ⟨P,e,he⟩ := matrix_comparison W h
+/-- A matrix-source comparison transports the full filtration, even when
+the scalar quotient is zero. Only the operator equality is needed. -/
+theorem filtered_of_matrix (P : SchrödingerPair R S.linearPart)
+    (e : Model P.dim ≃L[ℂ] Model W.l)
+    (he : ∀ g k x, e ((P.ω.atPoint (g,S.native.cover.proj k)).op x) =
+      (W.Ω.atPoint (g,k)).op (e x)) : Filtered W.cover (full W) := by
   obtain ⟨i,hi⟩ := matrix_presentation W P e he
   let π := operators (scalar S.linearPart)
   have a : CasselmanWallach P.source π := scalar_cw S.linear_cover
@@ -41,11 +45,19 @@ theorem full_filtered (h : Appearing S.sig R.sig) : Filtered W.cover (full W) :=
     b.admits.average i.toContinuousLinearMap i.surjective hi
   exact ⟨G,hG⟩
 
-theorem restricted_closed (h : Appearing S.sig R.sig) : (restricted W).Closed := by
+theorem full_filtered (h : Appearing S.sig R.sig) : Filtered W.cover (full W) := by
+  obtain ⟨P,e,he⟩ := matrix_comparison W h
+  exact filtered_of_matrix W P e he
+
+/-- The original quotient filtration descends to every open quotient. -/
+theorem closed_of_filtered (hf : Filtered W.cover (full W)) : (restricted W).Closed := by
   intro X hx F hi Y hy
   obtain rfl : X = scalar S := hx
   obtain ⟨i,hi⟩ := hi
   have q := from_tensor W F i hi Y hy
-  exact ⟨q,quotient_filtered W (full_filtered W h) Y q⟩
+  exact ⟨q,quotient_filtered W hf Y q⟩
+
+theorem restricted_closed (h : Appearing S.sig R.sig) : (restricted W).Closed :=
+  closed_of_filtered W (full_filtered W h)
 
 end BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair
