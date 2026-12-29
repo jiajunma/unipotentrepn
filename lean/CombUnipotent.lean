@@ -986,6 +986,12 @@ import CombUnipotent.Symmetric.MarkedIntegralWeight
 import CombUnipotent.Symmetric.MarkedParityWeight
 import CombUnipotent.Symmetric.MarkedIntegralWeyl
 import CombUnipotent.Symmetric.MarkedLatticeAction
+import CombUnipotent.Symmetric.MarkedTriple
+import CombUnipotent.Symmetric.MarkedQuotient
+import CombUnipotent.Symmetric.MarkedLinearParameter
+import CombUnipotent.Symmetric.MarkedLinearQuotient
+import CombUnipotent.Symmetric.MarkedLinearCross
+import CombUnipotent.Symmetric.MarkedLinearSign
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
