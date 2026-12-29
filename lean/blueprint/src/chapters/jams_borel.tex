@@ -1,0 +1,142 @@
+\chapter{The Borel and the shifted cyclic relations}
+\label{chap:jams_borel}
+
+The matrix definition of the central kernel in JAMS (2.1) uses a particular
+order of the defining columns. We construct the flag in that order. For the
+orthogonal rows the form is symmetric, and for the symplectic rows it is
+alternating in even dimension. The construction also applies to the linear row.
+
+\begin{definition}[Upper matrices and the defining representation]
+  \label{def:jb_upper}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrixUpper, BMSZ.Theory.Paper.JAMS.Family.strictLower, BMSZ.Theory.Paper.JAMS.Family.definingColumns}
+  \leanok
+  \uses{def:jc_cartan}
+  Write $\mathfrak b$ for the elements of the given Lie algebra with upper
+  triangular matrix and $L(A)$ for the strictly lower part of a matrix. Let the
+  matrices act on the coordinate columns in the given order.
+\end{definition}
+
+\begin{lemma}[The two triangular parts]
+  \label{lem:jb_lower}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.upper_iff_entries, BMSZ.Theory.Paper.JAMS.Family.diagonal_le_upper, BMSZ.Theory.Paper.JAMS.Family.upper_bracket_diagonal}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.strictLower_mem, BMSZ.Theory.Paper.JAMS.Family.strictLower_star_upper, BMSZ.Theory.Paper.JAMS.Family.strictLower_zero_iff}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.strictLower_trace_pair, BMSZ.Theory.Paper.JAMS.Family.lower_adjoint_witness, BMSZ.Theory.Paper.JAMS.Family.regular_bracket_upper}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.trace_pair_detects_zero}
+  \leanok
+  \uses{def:jb_upper, lem:jc_entries, lem:jc_separation}
+  The diagonal Cartan lies in $\mathfrak b$. The diagonal of a bracket in
+  $\mathfrak b$ vanishes. For $X$ in the Lie algebra, $L(X)$ also lies there, and
+  $L(X)^*$ lies in $\mathfrak b$. We have
+  \[
+   \operatorname{tr}(L(X)^*X)=\operatorname{tr}(L(X)^*L(X)).
+  \]
+  Vanishing of this trace is equivalent to upper triangularity. If $[X,D]$ is
+  upper triangular for the separating diagonal $D$, then so is $X$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The reflection $(i,j)\mapsto(j^\vee,i^\vee)$ across the antidiagonal preserves
+  the strict lower region. The reflected equations thus survive truncation. The
+  Lie algebra is closed under conjugate transpose. In the trace sum, the nonzero
+  entries of the lower part select precisely the same entries of $X$. The
+  resulting sum of squared absolute values detects every lower entry. The bracket
+  with $D$ multiplies each such entry by a nonzero difference. For upper
+  triangular products, the diagonal is the product of diagonals in either order.
+\end{proof}
+
+\begin{lemma}[The trace obstruction on a solvable subalgebra]
+  \label{lem:jb_solvable}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.defining_injective, BMSZ.Theory.Paper.JAMS.Family.defining_triangular, BMSZ.Theory.Paper.JAMS.Family.defining_trace_mul}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.solvable_column_trace, BMSZ.Theory.Paper.JAMS.Family.upper_solvable, BMSZ.Theory.Paper.JAMS.Family.solvable_matrix_trace}
+  \leanok
+  \uses{def:jb_upper}
+  The column action is faithful and carries $\mathfrak b$ into the solvable
+  algebra of triangular operators. Thus $\mathfrak b$ is solvable. For each
+  solvable subalgebra $\mathfrak c$ in the given matrices and each
+  $U,V,W\in\mathfrak c$,
+  \[
+   \operatorname{tr}(U[V,W])=0.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Recover every matrix coefficient in the standard basis. Matrix multiplication
+  and trace agree with composition and operator trace. Restrict the defining
+  representation to $\mathfrak c$ and use the trace identity for a
+  finite-dimensional representation of a complex solvable Lie algebra.
+\end{proof}
+
+\begin{theorem}[Maximal solvability]
+  \label{thm:jb_borel}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.upper_maximal}
+  \leanok
+  \uses{lem:jb_lower, lem:jb_solvable}
+  Every solvable subalgebra containing $\mathfrak b$ equals $\mathfrak b$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take $X$ in such an enlargement and let $Y=[X,D]$. Both $D$ and $L(Y)^*$ belong
+  to $\mathfrak b$. The solvable trace identity kills
+  $\operatorname{tr}(L(Y)^*[X,D])$. Hence $Y$ is upper triangular, and the
+  separating diagonal forces $X$ to be upper triangular as well. This proof
+  includes empty and abelian cases.
+\end{proof}
+
+\begin{definition}[Diagonal projection]
+  \label{def:jb_projection}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.upperProjection}
+  \leanok
+  \uses{lem:jb_lower, thm:jc_cartan}
+  Send an upper triangular matrix to the matrix having the same diagonal and all
+  other entries zero.
+\end{definition}
+
+\begin{lemma}[Retraction on the given Cartan]
+  \label{lem:jb_projection}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.upperProjection_fixes, BMSZ.Theory.Paper.JAMS.Family.upperProjection_diag, BMSZ.Theory.Paper.JAMS.Family.upperProjection_bracket}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.upperProjection_kernel}
+  \leanok
+  \uses{def:jb_projection}
+  The projection fixes every Cartan element and kills brackets in $\mathfrak b$.
+  Its kernel is the strictly upper triangular subspace.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compute the diagonal entries of the image. A diagonal matrix with zero diagonal
+  vanishes. Apply this to the bracket, whose diagonal is zero.
+\end{proof}
+
+\begin{definition}[The actual flag]
+  \label{def:jb_flag}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrixData, BMSZ.Theory.Paper.JAMS.Family.matrixFlag, BMSZ.Theory.Paper.JAMS.Family.upperRelation}
+  \leanok
+  \uses{thm:jb_borel, thm:jc_reductive, thm:jc_cartan, lem:jb_projection}
+  Use the given Lie algebra, $\mathfrak b$, its Cartan and the projection
+  $\operatorname{pr}$ as the flag of the center theorem. For a Cartan weight
+  $\mu$, take the relation $\iota(X)-\mu(\operatorname{pr}X)1$ for every
+  $X\in\mathfrak b$.
+\end{definition}
+
+\begin{theorem}[Identification of the cyclic left ideal]
+  \label{thm:jb_verma}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.flag_upper_iff, BMSZ.Theory.Paper.JAMS.Family.projected_weight, BMSZ.Theory.Paper.JAMS.Family.relation_range}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrix_root_relations, BMSZ.Theory.Paper.JAMS.Family.matrix_verma}
+  \leanok
+  \uses{def:jb_flag, def:jams_character}
+  Let $R$ be root data for this flag and $\nu$ a Cartan weight. Suppose
+  $(\nu-\rho_R)(H)$ equals the prescribed matrix weight of the list $l$ on every
+  diagonal $H$. Then the relations of the flag at $\nu$ generate precisely the
+  left ideal used in the matrix definition of the Verma module at $l$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The scalar computed from $l$ is unchanged by projection since it reads only
+  diagonal entries. The upper triangular condition on a matrix is exactly
+  membership in this flag's Borel. Thus each relation on one side is a generator
+  on the other side with the same matrix, and the two left spans coincide.
+\end{proof}
+
+The flag construction uses no choice of positive roots. The last comparison
+states its shift hypothesis explicitly. Constructing the normalized pairs
+(\#413) and computing the half sum are needed to discharge it for the six
+classical rows.

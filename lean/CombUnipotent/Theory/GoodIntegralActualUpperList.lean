@@ -1,6 +1,6 @@
 import CombUnipotent.Theory.GoodIntegralActualLowerSimple
 
-/-! # Removing lower oscillator models from a list of local hypotheses -/
+/-! # Simplicity of the smaller quotients on the actual flags -/
 
 noncomputable section
 
@@ -18,49 +18,14 @@ variable {D : LocalData} {M : Models} (b : Catalog D M)
 
 open OscillatorChoice.Rallis
 
-/-- Only the covering pairs of the original upper-family construction. -/
-def upperList (E : LocalData) : LocalData :=
-  { E with oscillatorTests := {P | ∃ a : LocalAssumptions (core b),
-      P ∈ @Problems D M b a} }
-
-/-- The smaller quotients are indexed by the same upper construction.
-No smaller quotient with unrelated ranks is tested here. -/
+/-- The lower family belongs to the same chosen upper diagram. -/
 def SmallerSimple : Prop :=
   ∀ [LocalAssumptions (core b)], ∀ u : Tests b, LowerSimple b u
 
-def flagDomain : Set OscillatorChoice.Rallis.Problem :=
-  {P | ∃ a : LocalAssumptions (core b), P ∈ (@testList D M b a).oscillatorTests}
-
-variable {E : LocalData} (hE : E.oscillatorTests = flagDomain b)
-include hE
-
-theorem upper_iff :
-    LocalAssumptions E ↔ LocalAssumptions (upperList b E) ∧ SmallerSimple b := by
-  constructor
-  · intro a
-    constructor
-    · refine {a with oscillatorModel := ?_}
-      rintro P ⟨u,hP⟩
-      apply a.oscillatorModel
-      rw [hE]
-      exact ⟨u,.inl hP⟩
-    intro u e
-    apply (lower_simple_iff b e).mp
-    intro P hP
-    apply a.oscillatorModel
-    rw [hE]
-    exact ⟨u,.inr ⟨e,hP⟩⟩
-  rintro ⟨a,s⟩
-  refine {a with oscillatorModel := ?_}
-  intro P hp
-  rw [hE] at hp
-  obtain ⟨u,hp⟩ := hp
-  let _ := u
-  rcases hp with h|⟨e,h⟩
-  · exact a.oscillatorModel _ ⟨u,h⟩
-  exact (lower_simple_iff b e).mpr (s e) P h
-
-theorem restore (a : LocalAssumptions (upperList b E)) (s : SmallerSimple b) :
-    LocalAssumptions E := (upper_iff b hE).mpr ⟨a,s⟩
+theorem smaller_simple : SmallerSimple b := by
+  intro _ u i
+  dsimp only
+  intro hc
+  exact (LowerFamily.tests_iff _ hc).mp (lower_models b u i hc)
 
 end BMSZ.Theory.GoodIntegral.Actual

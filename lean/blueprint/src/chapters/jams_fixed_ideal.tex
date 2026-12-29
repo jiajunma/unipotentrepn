@@ -1,0 +1,169 @@
+\chapter{The greatest ideal over the invariant character}
+\label{chap:jams_fixed_ideal}
+
+In JAMS (2.1) we must restrict a character of the full center to elements fixed
+by the entire complex group. In particular the orthogonal group acts through
+both components. Let $G$ be the full group in each of the three matrix
+families, let $U$ be its matrix Lie algebra's enveloping algebra and write
+$a_g$ for conjugation on $U$.
+
+\begin{definition}[Finite-dimensional sources]
+  \label{def:jf_source}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.FullModel, BMSZ.Theory.Paper.JAMS.Family.represented}
+  \leanok
+  \uses{prop:ji_action, def:jams_adjoint_model}
+  Fix a map $s:G\to G$. A source consists of a finite-dimensional Hermitian space
+  $P$, a linear map $q:P\to U$, and linear operators $d_g$ with $d_g^*=d_{s(g)}$
+  and $q d_g=a_g q$. Call an element represented if it is in the image of such a
+  map. Injectivity of $q$ is unnecessary.
+\end{definition}
+
+\begin{lemma}[Adjoints of the actual conjugations]
+  \label{lem:jf_star}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.trace_conjugation_adjoint, BMSZ.Theory.Paper.JAMS.Family.conjugate_transpose_inverse, BMSZ.Theory.Paper.JAMS.Family.isometry_star_mem}
+  \leanok
+  \uses{lem:ji_isometry}
+  Conjugate transpose preserves the full isometry group. For its action on
+  matrices, the Hilbert adjoint of conjugation by $g$ is conjugation by $g^*$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the form equation, its conjugate transpose and $(g^*)^{-1}=(g^{-1})^*$. In
+  the trace inner product cycle the factor $g^*$ to the other end.
+\end{proof}
+
+\begin{definition}[The adjoint index]
+  \label{def:jf_star}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.starIsometry}
+  \leanok
+  \uses{lem:jf_star}
+  Set $s(g)=g^*$ as an element of the same group.
+\end{definition}
+
+\begin{lemma}[Representing every element]
+  \label{lem:jf_cover}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.represented_scalar, BMSZ.Theory.Paper.JAMS.Family.represented_add, BMSZ.Theory.Paper.JAMS.Family.full_tensor_adjoint}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.full_tensor_equivariant, BMSZ.Theory.Paper.JAMS.Family.represented_mul, BMSZ.Theory.Paper.JAMS.Family.represented_generator}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.starIsometry_involutive, BMSZ.Theory.Paper.JAMS.Family.fullAction_star_gen, BMSZ.Theory.Paper.JAMS.Family.represented_all}
+  \leanok
+  \uses{def:jf_star, def:jf_source}
+  The adjoint index is involutive. The Lie generators, scalars, sums and products
+  all admit finite sources for this index. Every element of $U$ is therefore
+  represented.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the matrix Lie algebra take the defining trace inner product and the
+  generator map. The conjugation formula gives the required adjoint and
+  intertwining identities. Use the trivial action for scalars, an orthogonal sum
+  for addition, and the tensor product followed by multiplication for products.
+  Check the tensor identities first on pure tensors and extend linearly. Induct
+  on algebra generation by the Lie algebra.
+\end{proof}
+
+\begin{theorem}[Lifting a fixed coset]
+  \label{thm:jf_lift}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.fixed_modulo_orthogonal, BMSZ.Theory.Paper.JAMS.Family.represented_lift, BMSZ.Theory.Paper.JAMS.Family.fixed_mod_ideal}
+  \leanok
+  \uses{lem:jf_cover, lem:jams_adjoint_lift}
+  Let $K\subset U$ be a stable complex subspace. If $a_g x-x\in K$ for all $g$,
+  then some $z\in U^G$ satisfies $x-z\in K$. In particular this holds for a
+  stable two-sided ideal.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose $v$ with $qv=x$ in a finite source. The inverse image of $K$ is
+  preserved by all $d_g$ and their adjoints. Split $v$ orthogonally and let $w$
+  be the component in the orthogonal complement. Then $d_g w-w$ lies in both
+  summands and vanishes. Take $z=qw$.
+\end{proof}
+
+\begin{definition}[The stable part and the restricted kernel]
+  \label{def:jf_stable}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.stablePart, BMSZ.Theory.Paper.JAMS.Family.fixedKernel, BMSZ.Theory.Paper.JAMS.Family.OverFixed}
+  \leanok
+  \uses{def:jams_character, thm:ji_fixed}
+  For a two-sided ideal $I$, put $S(I)=\bigcap_g a_g^{-1}(I)$. For a full central
+  character $\chi$, let $K_\chi$ be its kernel restricted to the fixed algebra.
+  Consider the proper stable two-sided ideals containing $K_\chi$.
+\end{definition}
+
+\begin{lemma}[The largest stable subideal]
+  \label{lem:jf_stable}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.mem_stablePart, BMSZ.Theory.Paper.JAMS.Family.stablePart_le, BMSZ.Theory.Paper.JAMS.Family.stablePart_stable}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.le_stablePart, BMSZ.Theory.Paper.JAMS.Family.fixed_nonempty, BMSZ.Theory.Paper.JAMS.Family.over_fixed_iff}
+  \leanok
+  \uses{def:jf_stable, thm:jams_duflo}
+  The ideal $S(I)$ is the largest stable ideal in $I$. The family over $K_\chi$
+  is nonempty. It agrees with the family in (2.2) when the cyclic kernel in (2.1)
+  is $K_\chi$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate at the identity for containment and use multiplication in $G$ for
+  stability. A stable subideal already contains the orbit of each of its
+  elements. Apply this to the maximal two-sided ideal over the full character,
+  whose stable part still contains the fixed kernel.
+\end{proof}
+
+\begin{lemma}[Properness of a sum]
+  \label{lem:jf_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.fixed_character_zero, BMSZ.Theory.Paper.JAMS.Family.orbit_difference, BMSZ.Theory.Paper.JAMS.Family.fixed_transfer}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.fixed_decomposition, BMSZ.Theory.Paper.JAMS.Family.fixed_sup_proper, BMSZ.Theory.Paper.JAMS.Family.stable_sup}
+  \leanok
+  \uses{thm:jf_lift, lem:jf_stable, thm:ji_fixed}
+  If $I,J$ are in the family over $K_\chi$, so is $I+J$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a fixed element $z\in I$, centrality and the kernel condition give
+  $z-\chi(z)1\in I$. Properness forces $\chi(z)=0$, so $z\in J$. If $x+y=1$ for
+  $x\in I$ and $y\in J$, the differences $a_g x-x=y-a_g y$ lie in $I\cap J$. Lift
+  $x$ modulo this intersection to a fixed $z$. It is in $I$, hence in $J$,
+  forcing $x\in J$ and then $1\in J$. This contradiction proves properness.
+  Stability and kernel containment pass to sums.
+\end{proof}
+
+\begin{theorem}[Greatest stable ideal]
+  \label{thm:jf_greatest}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.fixed_union, BMSZ.Theory.Paper.JAMS.Family.fixed_greatest, BMSZ.Theory.Paper.JAMS.Family.fixed_unique_maximal}
+  \leanok
+  \uses{lem:jf_stable, lem:jf_sum}
+  For every full character there is a greatest proper stable ideal $M$ over its
+  restricted kernel. It is the unique maximal member of this family.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the union. It contains zero by nonemptiness and is closed under addition
+  by the sum lemma. Each other ideal operation preserves the witness ideal. The
+  union is stable and does not contain one. It contains every member by
+  construction, so maximality is equivalent to greatestness.
+\end{proof}
+
+\begin{theorem}[Comparison on the original action]
+  \label{thm:jf_action}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.kernel_eq_fixedKernel, BMSZ.Theory.Paper.JAMS.Family.stablePart_vectors, BMSZ.Theory.Paper.JAMS.Family.killed_iff_stablePart}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.stable_annihilator_iff, BMSZ.Theory.Paper.JAMS.Family.stable_annihilator_eq}
+  \leanok
+  \uses{thm:jf_greatest, def:ji_cyclic}
+  Let $d$ be the enveloping action on a nonzero complex vector space. Suppose the
+  kernel read from the cyclic vector is $K_\chi$. Then (2.2) is equivalent to
+  $S(\operatorname{Ann}d)=M$, equivalently this stable part is greatest over
+  $K_\chi$. The kernel hypothesis follows whenever the relations generate a
+  proper left ideal and $\chi$ gives the scalar action of the center on the
+  generator.
+\end{theorem}
+\begin{proof}
+  \leanok
+  An ideal witnessing (2.2) equals $M$. Its elements and all their translates
+  kill every vector, so $M$ lies in the stable part of the annihilator. The
+  latter is proper since $1$ acts on a nonzero space. It contains the restricted
+  kernel, hence is contained in $M$. Conversely equality makes $M$ a witness. For
+  the cyclic comparison, a scalar kills a nonzero generator exactly when it is
+  zero. Restrict the resulting kernel equality to fixed elements.
+\end{proof}
+
+No connectedness assumption enters the argument. On the orthogonal rows one
+must retain the stable part of the annihilator. Identifying the half-neutral
+character in each classical row and constructing the analytic differential
+remain separate steps in \#313.
