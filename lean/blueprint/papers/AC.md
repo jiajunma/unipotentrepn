@@ -336,6 +336,8 @@ The second and third assertions of **8.5** concern representations. For the seco
 
 For the normalized oscillator the [vacuum quotient](../../CombUnipotent/AC/NativeBounds.lean) has this support bound for **every** compatible good target filtration. Use the polynomial realization and the intertwiner on the quotient of the vacuum tensors, with its two actions fixed on pure tensors. Regard the intertwiner as an exact projection. Its kernel is zero, so each kernel symbol and its class vanish. The [exact projection formula](../../CombUnipotent/AC/EquivSymbols.lean) transfers support and identifies the two classes with no compatibility imposed between the two chosen filtrations. This works under the general moment preimage inclusion of 8.5. Regular descent provides that inclusion by AC10.
 
+On the full Hom hypothesis consider [the direct upper bound](ac/ideal-transfer.md). In [IT1](ac/ideal-transfer.md#it1-which-right-ideal-acts-by-relations) a diagonal Lie relation moves the negative of one letter to the second tensor factor. [Reversal](../../CombUnipotent/AC/TransferAntipode.lean) and [induction on words](../../CombUnipotent/AC/TransferDiagonal.lean) move a whole source word. For any two-sided annihilating ideal $J$ multiply the reversed words on the **right** by arbitrary Weyl operators. Only the inverse image of this span in the target algebra must act on the quotient. This [two-sided ideal](../../CombUnipotent/AC/TransferIdeals.lean) [kills every further equivariant quotient](../../CombUnipotent/AC/TransferRelations.lean). The PBW variety containment and the identification on the native action still require IT2 and IT3.
+
 ## Scheme fibres and the reduced comparison
 
 ### AC13. A tangent test with a possible cokernel
