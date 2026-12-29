@@ -783,6 +783,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | TOP6 | a8e299d910 | 10 | 23 | Additional dependents through 43a2847b, including WC1, the gallery argument and the polynomial model. Fresh CPU job 4892377. Total TOP4 to TOP6 coverage is 774 declarations across 175 modules. |
 | DB42 | 42df139d | 13 | 40 | Equivariant projection and section on both full lifts and both radical quotients, preservation of pairings and the two determinant tests, and equivalence of second readings, measurements and outputs. Four Formal Geyser translations in d913bf17. Fresh 4892310 / `77b4665fed294b82b6c3100ca1612b8a` on `45f458419a0a`, no build or replay hit. All 35 theorem paths on 4891988 were empty. The weak section estimate in #17 is independent. |
 | FP12 | 234cdf0e05 | 5 | 11 | Admissibility of arbitrary joint layers, recovery of every simple joint layer as a Harish-Chandra pair and finite series under detection of strict invariant intervals. CPU jobs 4892289 and 4892463. General detection and finiteness at a character remain open. |
+| RS1 | 93f8289404 | 1 | 6 | Six definitions for the two parameter comparison in S3 of the specialization note. A possibly noncommutative ring acts on the original module. The interchange identity is stated, its proof and the geometric application remain open. CPU job 4892599. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
