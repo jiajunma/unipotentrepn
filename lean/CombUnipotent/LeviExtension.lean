@@ -131,3 +131,14 @@ import CombUnipotent.Orbit.Eigenflag.GapPlanes
 import CombUnipotent.Orbit.Eigenflag.TopFlags
 import CombUnipotent.Orbit.Eigenflag.InducedFibre
 import CombUnipotent.Orbit.Eigenflag.Realization
+import CombUnipotent.Orbit.Eigenflag.CartanLevels
+import CombUnipotent.Orbit.Eigenflag.CartanFlags
+import CombUnipotent.Orbit.Eigenflag.GradedColumns
+import CombUnipotent.Orbit.Eigenflag.MissingSign
+import CombUnipotent.Orbit.Eigenflag.StableSign
+import CombUnipotent.Orbit.Eigenflag.SplitSign
+import CombUnipotent.Orbit.Eigenflag.CartanExchange
+import CombUnipotent.Orbit.Eigenflag.Opposite
+import CombUnipotent.Orbit.Eigenflag.CartanCount
+import CombUnipotent.Orbit.Eigenflag.TermCount
+import CombUnipotent.Orbit.Eigenflag.SignedTerms
