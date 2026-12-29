@@ -604,6 +604,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | AV51 | c5bc8278a1 | 13 | 64 | Invariant form on a reductive flag, Cartan projection and coroot span, central traces of powers, leading PBW symbol, trace moments with multiplicity. Rechecked with the updated global input file. CPU job 4890060, request 3b235af92158429bb8ef4b8a6b7c0e67. Field paths on job 4890726 for LocalAssumptions, RootAndCentre and FiniteCharacters. |
 | FP1 | 51327d84f5 | 3 | 15 | For every real setting, model the joint action of the enveloping algebra and all of K by a free algebra. Stability, simplicity and isomorphism agree with the pair conditions. Cyclic relations give exhaustive distinct simple labels. Finite length and block finiteness remain open (C-4.1, #41). |
 | FP2 | 24e80e188f | 2 | 7 | For equivariant layer maps over a complex algebra, equal kernels give equivalent targets. Kernels of simple quotients of the same domain agree when comparable. Otherwise restriction to each competing kernel is onto with kernel the intersection. No chain condition is assumed (C-4.1, #41). |
+| FP3 | 9c0c6f0262 | 1 | 2 | Jordan–Hölder for the actual Wall.Series over any complex algebra. Move an arbitrary simple quotient to the end and compare series by permutation for pairwise inequivalent simple targets. Application to full pair filtrations and existence of series are separate (C-4.1, #41). |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
