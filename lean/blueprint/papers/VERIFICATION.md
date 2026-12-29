@@ -257,6 +257,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | DCF1 | 639b1168cf | 1 | 2 | Opposite eigenspaces of any diagonalizable skew operator pair perfectly. No symmetry assumption on the form is needed. Cartan frames and orientations remain in #134. |
 | AV18 | 586319f9e0 | 4 | 31 | One-ideal estimates for JAMS 3.6 and the weighted count in Counting 5.3. Fresh job 4885150, request bcb4e3ffadd0489c9dbe3521a6b10a44. The field checks in 4885235 trace the matrix test to simultaneous splitting and the wall rule. The bound adds the lifting input. Only the primitive-ideal corollary uses Duflo and twisting. No real cell classification or specialization to classical multiplicities is claimed. |
 | WD17 | 3e4e341e1f | 8 | 43 | Counting (6.12) and the doubled coordinates of (6.16), #133. All finite complex triples, irreducible summands, neutral support, opposite parities, orthogonality and both block cosets. The orientation and signed conjugacy steps for Lemma 6.6 remain open. |
+| DCF2 | f1aa89d0a2 | 4 | 9 | Diagonal multiplicities, paired reindexing with the zero line in odd dimension and a form correction preserving the skew operator. The prescribed Gram matrix and orientation remain in #134. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
