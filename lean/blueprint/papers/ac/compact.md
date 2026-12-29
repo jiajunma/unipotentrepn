@@ -162,6 +162,8 @@ $$
 $$
 is finite over $S(\mathfrak p)[s,s^{-1}]$ and has support $Z^\times(Y')$. At a source open orbit the sum of the ranks of these reduced pieces is its weak cycle coefficient by [AC06](../AC.md#ac06-top-fibres-and-additivity). The polynomial formula for $q$ was used only after reduction, so no nilpotence assumption on an unreduced coordinate ring has entered.
 
+[HW98–101](../HOWE.md#hw98-reading-matrix-entries-over-the-coefficient-algebra) give [one exponent](../../../CombUnipotent/LeviExtension/EffectiveCone.lean) on the full effective ring of the source. [witt_recovery](../../../CombUnipotent/LeviExtension/EffectiveWitt.lean) recovers the grading coordinates from the total matrix with the inverse parameter, including all nilpotent layers in [CF1](compact-generation.md#cf1-the-effective-matrix).
+
 ## C6. Finite generation at a possibly singular parameter
 
 We now pass from the large space $\mathcal M$ to a finite $A=U_t[s]$-submodule. There is a small difficulty here. Generation for generic twisting parameter need not give generation after evaluating at a reducibility point. The following argument uses finite length only for an auxiliary module where it is already available.

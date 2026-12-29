@@ -4822,3 +4822,107 @@ providing the individual powers at the prescribed parameter.
   them by $\bar b_i$ and preserves the left side. Linear
   functionals separate vectors, also in infinite dimension.
 \end{proof}
+
+\subsection{Recovering the compact orbit on every nilpotent layer}
+
+\begin{lemma}[Matrix coefficients over the effective ring]
+  \label{lem:hw_effective_entries}
+  \lean{BMSZ.Theory.LeviExtension.Effective.read, BMSZ.Theory.LeviExtension.Effective.read_pure, BMSZ.Theory.LeviExtension.Effective.read_smul, BMSZ.Theory.LeviExtension.Effective.read_map, BMSZ.Theory.LeviExtension.Effective.expand, BMSZ.Theory.LeviExtension.Effective.read_ext, BMSZ.Theory.LeviExtension.Effective.read_left, BMSZ.Theory.LeviExtension.Effective.read_product, BMSZ.Theory.LeviExtension.Effective.power_entries, BMSZ.Theory.LeviExtension.Effective.specialize, BMSZ.Theory.LeviExtension.Effective.read_specialize, BMSZ.Theory.LeviExtension.Effective.atCharacter, BMSZ.Theory.LeviExtension.Effective.read_at}
+  \leanok
+  Let $S$ be a commutative complex algebra and $X$ a finite
+  dimensional complex algebra. Pairing $u\in S\otimes X$
+  with linear forms on $X$ determines $u$ and commutes with
+  scalar extension. If all the pairings lie in an ideal $I$
+  of $S$, then the pairings of $u^d$ lie in $I^d$ for every
+  $d\geq 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $u=\sum_i u_i\otimes b_i$ using a basis and its dual.
+  A pairing of $uv$ is the sum of the $u_i$ times the pairings
+  of $v$ with the forms $x\mapsto\ell(b_i x)$. Induct on $d$
+  and use the product of ideals. The same expansion proves
+  the separation and scalar extension assertions.
+\end{proof}
+
+\begin{theorem}[One power for all scalar specializations]
+  \label{thm:hw_effective_power}
+  \lean{BMSZ.Theory.LeviExtension.Effective.character, BMSZ.Theory.LeviExtension.Effective.character_apply, BMSZ.Theory.LeviExtension.Effective.universal, BMSZ.Theory.LeviExtension.Effective.universal_at, BMSZ.Theory.LeviExtension.Effective.universal_power, BMSZ.Theory.LeviExtension.Effective.matrixAt, BMSZ.Theory.LeviExtension.Effective.matrixAt_entry, BMSZ.Theory.LeviExtension.Effective.entries_nil, BMSZ.Theory.LeviExtension.Effective.matrixAt_power, BMSZ.Theory.LeviExtension.Effective.uniform_power}
+  \leanok
+  Write $P'$ for the ambient polynomial algebra on the
+  middle matrices. Let $N$ satisfy the equations of the source
+  slice and have nilpotent support on it. For some $n>0$
+  the tautological matrix $y$ has $y^n=0$ after any complex
+  algebra homomorphism $\varphi:P'\to S$ annihilating
+  $\operatorname{Ann}(N)$. Its entries are the images under
+  $\varphi$ of the corresponding linear variables.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_effective_entries,lem:ac_nil_ideal}
+  \leanok
+  Form the universal matrix by pairing a basis with its
+  coordinate variables. Evaluation at $z$ gives $z$, so a
+  linear pairing coincides with the corresponding variable
+  modulo the ideal of polynomials vanishing at all matrices.
+  With $r=\dim V'+1$ every entry of the $r$th power vanishes
+  on the nilpotent slice. If $I$ is its vanishing ideal, choose
+  $d$ with $I^dN=0$ by Lemma~\ref{lem:ac_nil_ideal}.
+  Lemma~\ref{lem:hw_effective_entries} puts the entries of
+  the $rd$th power in $I^d$. Specialize, use separation and
+  take $n=rd+1$, which also covers the zero module.
+\end{proof}
+
+\begin{lemma}[Split projection with coefficients]
+  \label{lem:hw_effective_split}
+  \lean{BMSZ.Theory.LeviExtension.Effective.lift_mul, BMSZ.Theory.LeviExtension.Effective.lift_power, BMSZ.Theory.LeviExtension.Effective.lift_left, BMSZ.Theory.LeviExtension.Effective.lift_right, BMSZ.Theory.LeviExtension.Effective.cubic_pure, BMSZ.Theory.LeviExtension.Effective.split_scalar, BMSZ.Theory.LeviExtension.Effective.inside, BMSZ.Theory.LeviExtension.Effective.inside.add, BMSZ.Theory.LeviExtension.Effective.inside.sub, BMSZ.Theory.LeviExtension.Effective.inside.scalar, BMSZ.Theory.LeviExtension.Effective.inside.basic, BMSZ.Theory.LeviExtension.Effective.inside.post, BMSZ.Theory.LeviExtension.Effective.inside.mono, BMSZ.Theory.LeviExtension.Effective.inside.mul, BMSZ.Theory.LeviExtension.Effective.inside.pow, BMSZ.Theory.LeviExtension.Effective.act, BMSZ.Theory.LeviExtension.Effective.act_pure, BMSZ.Theory.LeviExtension.Effective.act_inverse, BMSZ.Theory.LeviExtension.Effective.act_smul, BMSZ.Theory.LeviExtension.Effective.read_act, BMSZ.Theory.LeviExtension.Effective.inside.act}
+  \leanok
+  A complex linear multiplicative map $j:X\to Y$ of
+  algebras extends multiplicatively to $S$ and preserves
+  positive powers. If $a^3=a$ and $a$ annihilates $j(X)$
+  on both sides, these identities persist after extension.
+  Families in $S\otimes Y$ whose entries belong to a given
+  complex subalgebra $T$ of $S$-valued functions are closed
+  under addition, subtraction, multiplication, powers,
+  scalars in $T$ and changes of basis with entries in $T$.
+  Here $Y$ is finite dimensional.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_effective_entries,thm:hw_split_recovery}
+  \leanok
+  Check the identities on pure tensors, then use bilinearity.
+  The unit need not be preserved by the middle inclusion.
+  Expand the left factor of a product in a fixed basis of $Y$.
+  Each coefficient is a sum of products in $T$. The change of
+  basis formula is the same finite sum with the matrix of the
+  change in place of the left multiplication operator.
+\end{proof}
+
+\begin{theorem}[Recovery on the entire source module]
+  \label{thm:hw_effective_witt}
+  \lean{BMSZ.Theory.LeviExtension.Effective.symbol, BMSZ.Theory.LeviExtension.Effective.symbol_power, BMSZ.Theory.LeviExtension.Effective.source_formula, BMSZ.Theory.LeviExtension.Effective.base_in_symbol, BMSZ.Theory.LeviExtension.Effective.source_in_symbol, BMSZ.Theory.LeviExtension.Effective.wittSymbol, BMSZ.Theory.LeviExtension.Effective.witt_entry, BMSZ.Theory.LeviExtension.Effective.witt_recovery}
+  \leanok
+  On the real Witt decomposition let $a$ be the grading, $j$
+  the middle inclusion and $c,d\in S$ with $dc=1$. On any
+  compact cover set
+  \[
+       x(k)=\operatorname{Ad}(k)(ca+j(y)).
+  \]
+  Under Theorem~\ref{thm:hw_effective_power}, every algebra
+  containing $d$ and the entries of $x$ contains the entries
+  of $\operatorname{Ad}(k)a$. An algebra containing $c$, the
+  entries of $x$ and the inverse conjugation coefficients
+  also contains the entries of $y$ as constant functions.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_split_grading,lem:hw_split_middle,thm:hw_effective_power,lem:hw_effective_split}
+  \leanok
+  A linear pairing of $x(k)$ is $c$ times the corresponding
+  pairing of the conjugated grading plus the image of the
+  variable obtained by restricting along $\operatorname{Ad}(k)j$.
+  For the common exponent $n$ all mixed terms in the power
+  vanish by orthogonality, while $j(y)^{2n+1}=0$. Hence
+  $d^{2n+1}x(k)^{2n+1}=\operatorname{Ad}(k)a$.
+  Conversely conjugate back, subtract $ca$ and apply a linear
+  left inverse of $j$. These identities hold in the coefficient
+  algebra itself and include the cases of empty blocks.
+\end{proof}

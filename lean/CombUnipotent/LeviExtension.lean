@@ -170,6 +170,17 @@ import CombUnipotent.LeviExtension.MeanRegular
 import CombUnipotent.LeviExtension.MeanLevi
 import CombUnipotent.LeviExtension.MeanRelation
 import CombUnipotent.LeviExtension.MeanCovariance
+import CombUnipotent.LeviExtension.EffectiveEntry
+import CombUnipotent.LeviExtension.EffectiveProduct
+import CombUnipotent.LeviExtension.EffectiveScalar
+import CombUnipotent.LeviExtension.EffectiveUniversal
+import CombUnipotent.LeviExtension.EffectiveCone
+import CombUnipotent.LeviExtension.EffectiveLift
+import CombUnipotent.LeviExtension.EffectiveSplit
+import CombUnipotent.LeviExtension.EffectiveColumns
+import CombUnipotent.LeviExtension.EffectiveAction
+import CombUnipotent.LeviExtension.EffectiveFamily
+import CombUnipotent.LeviExtension.EffectiveWitt
 import CombUnipotent.LeviExtension.SectionMarked
 import CombUnipotent.LeviExtension.NecessarySum
 import CombUnipotent.LeviExtension.SectionCriterion
