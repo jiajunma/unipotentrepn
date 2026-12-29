@@ -1303,6 +1303,100 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   the normalizer computation and sign transport apply.
 \end{proof}
 
+\begin{theorem}[Topological comparison for the matrix line centralizers]
+  \label{thm:am_matrix_compact}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.coordinates, BMSZ.Counting.Symmetric.Marked.Frame.coordinates_injective, BMSZ.Counting.Symmetric.Marked.Frame.coordinates_change, BMSZ.Counting.Symmetric.Marked.Frame.continuous_change, BMSZ.Counting.Symmetric.Marked.Frame.matrixTopology, BMSZ.Counting.Symmetric.Marked.Frame.coordinates_continuous, BMSZ.Counting.Symmetric.Marked.Frame.matrixTopology_le}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.matrixTopology_eq, BMSZ.Counting.Symmetric.Marked.Frame.continuous_torus, BMSZ.Counting.Symmetric.Marked.Frame.diagonal_coordinates, BMSZ.Counting.Symmetric.Marked.Frame.diagonal_read, BMSZ.Counting.Symmetric.Marked.Frame.continuous_diagonal, BMSZ.Counting.Symmetric.Marked.Frame.continuous_read, BMSZ.Counting.Symmetric.Marked.Frame.diagonal_homeomorph}
+  \lean{BMSZ.Counting.Symmetric.Marked.greatest_compact_map, BMSZ.Counting.Symmetric.Marked.LinearFrame.linear_homeomorph, BMSZ.Counting.Symmetric.Marked.LinearFrame.maximal_compact, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.unitary_homeomorph, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.maximal_compact, BMSZ.Counting.Symmetric.Marked.Sheet.projection_coordinates, BMSZ.Counting.Symmetric.Marked.Sheet.matrix_continuous}
+  \lean{BMSZ.Counting.Symmetric.Marked.Sheet.forget_continuous, BMSZ.Counting.Symmetric.Marked.Sheet.into_lines, BMSZ.Counting.Symmetric.Marked.Sheet.into_lines_of_base, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plain_continuous, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plain_symm_continuous, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plain_homeomorph, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plain_maximal_compact}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_continuous, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.read_continuous, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_homeomorph, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_maximal_compact, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.flip_mem_compact}
+  \leanok
+  \uses{thm:am_diagonal, thm:am_maximal_compact}
+  Give the automorphism group the topology induced by
+  the matrix entries in any finite basis. This topology
+  is independent of that choice. The diagonal group
+  isomorphisms for the linear and unitary real forms
+  are homeomorphisms onto the corresponding line
+  centralizers. On either unitary sheet the same
+  conclusion holds for the original topology from the
+  matrix and scalar units, with the determinant cover
+  of the torus on the genuine sheet.
+
+  Consequently the compact groups computed above map
+  onto the greatest compact subgroups of the actual
+  centralizers. The compact group on the determinant
+  sheet contains the sign flip, including in rank zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Changing basis multiplies by two fixed matrices, so
+  continuity in one set of entries implies continuity
+  in every other. In the adapted basis the forward map
+  inserts the tuple on the diagonal and its inverse
+  reads these entries. For the signature sheets compare
+  with the standard matrix projection in the coordinate
+  basis. The remaining scalar is constant one on the
+  ordinary group and is the phase of the torus cover
+  upstairs. Reading the phase is continuous in the
+  inherited topology. Transport compact subgroups by
+  the two continuous homomorphisms in opposite
+  directions to preserve the greatest one.
+\end{proof}
+
+\begin{theorem}[The four induced sums on matrix parameters]
+  \label{thm:am_matrix_orbit_sums}
+  \lean{BMSZ.Counting.Symmetric.Marked.orbit_compare, BMSZ.Counting.Symmetric.Marked.orbitEquiv, BMSZ.Counting.Symmetric.Marked.orbitEquiv_mk, BMSZ.Counting.Symmetric.Marked.Represents, BMSZ.Counting.Symmetric.Marked.represents_iff, BMSZ.Counting.Symmetric.Marked.representatives_exist, BMSZ.Counting.Symmetric.Marked.Represents.move}
+  \lean{BMSZ.Counting.Symmetric.Marked.imSign_congr, BMSZ.Counting.Symmetric.Marked.summand_move, BMSZ.Counting.Symmetric.Marked.induced_eq_summand, BMSZ.Counting.Symmetric.Marked.inducedSum, BMSZ.Counting.Symmetric.Marked.inducedSum_standard, BMSZ.Counting.Symmetric.Marked.inducedSum_iso, BMSZ.Counting.Symmetric.Marked.LinearParameter.stabilizerAt}
+  \lean{BMSZ.Counting.Symmetric.Marked.LinearParameter.stabilizerAt_eq, BMSZ.Counting.Symmetric.Marked.LinearParameter.stabilizerSign, BMSZ.Counting.Symmetric.Marked.LinearParameter.stabilizerSign_eq, BMSZ.Counting.Symmetric.Marked.LinearParameter.same_sign, BMSZ.Counting.Symmetric.Marked.LinearParameter.Index, BMSZ.Counting.Symmetric.Marked.LinearParameter.orbitEquiv, BMSZ.Counting.Symmetric.Marked.LinearParameter.represents_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.LinearParameter.representatives, BMSZ.Counting.Symmetric.Marked.LinearParameter.orbitSum, BMSZ.Counting.Symmetric.Marked.LinearParameter.orbitSum_standard, BMSZ.Counting.Symmetric.Marked.LinearParameter.orbitSum_iso, BMSZ.Counting.Symmetric.Marked.LinearParameter.orbitSum_independent, BMSZ.Counting.Symmetric.Marked.LinearParameter.real_sum, BMSZ.Counting.Symmetric.Marked.LinearParameter.quaternionic_sum}
+  \lean{BMSZ.Counting.Symmetric.Marked.LinearParameter.real_formula, BMSZ.Counting.Symmetric.Marked.LinearParameter.quaternionic_formula, BMSZ.Counting.Symmetric.Marked.SheetParameter.stabilizerAt, BMSZ.Counting.Symmetric.Marked.SheetParameter.stabilizerAt_eq, BMSZ.Counting.Symmetric.Marked.SheetParameter.stabilizerSign, BMSZ.Counting.Symmetric.Marked.SheetParameter.stabilizerSign_eq, BMSZ.Counting.Symmetric.Marked.SheetParameter.same_sign}
+  \lean{BMSZ.Counting.Symmetric.Marked.SheetParameter.identify, BMSZ.Counting.Symmetric.Marked.SheetParameter.identify_equivariant, BMSZ.Counting.Symmetric.Marked.SheetParameter.orbitEquiv, BMSZ.Counting.Symmetric.Marked.SheetParameter.represents_iff, BMSZ.Counting.Symmetric.Marked.SheetParameter.representatives, BMSZ.Counting.Symmetric.Marked.SheetParameter.orbitSum, BMSZ.Counting.Symmetric.Marked.SheetParameter.orbitSum_standard}
+  \lean{BMSZ.Counting.Symmetric.Marked.SheetParameter.orbitSum_iso, BMSZ.Counting.Symmetric.Marked.SheetParameter.orbitSum_independent, BMSZ.Counting.Symmetric.Marked.SheetParameter.good_sum, BMSZ.Counting.Symmetric.Marked.SheetParameter.bad_sum}
+  \leanok
+  \uses{thm:am_linear_quotient, thm:am_sheet_quotient, thm:am_integral_weyl, prop:am_marked_sums}
+  Work in the symmetric group coordinates of either
+  uniform residue in the matrix models above. Form
+  the right side of Theorem~4.5 on the cross orbits of
+  the matrix conjugacy quotient. Use the sign pulled
+  back from the real normalizer quotient on each actual
+  stabilizer. Representatives exist and their choice
+  does not affect the isomorphism class. The resulting
+  modules are as follows.
+  \begin{itemize}
+    \item For real linear rank $n$ take the sum over $2t+c+d=n$
+      of the modules induced from
+      $\epsilon\boxtimes1\boxtimes1$ on
+      $W_t\times S_c\times S_d$.
+    \item For quaternionic groups in complex dimension $2t$ take
+      induction of $\epsilon$ from $W_t$.
+    \item A unitary sheet with $r=b$, rank $2t$ and signature
+      $(t,t)$ gives induction of the trivial character from $W_t$.
+    \item A unitary sheet with $r\ne b$ and signature $(p,q)$ gives
+      the sum over $t+d=p$, $t+c=q$ of the modules
+      induced from $1\boxtimes\operatorname{sgn}\boxtimes
+      \operatorname{sgn}$ on $W_t\times S_c\times S_d$.
+  \end{itemize}
+  Here $b$ is the sheet-dependent residue of the preceding
+  unitary quotient theorem. The compactness predicates
+  are those of the matrix models. Identifying the sum
+  with the coherent continuation representation still
+  requires the analytic comparisons and Theorem~4.5.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Equivariance gives a bijection from cross orbits on
+  the actual quotient to the orbits of the admissible
+  markings. Choose a matrix lift of the specified marking
+  in each orbit. More generally any lift with the same
+  profile gives a system of representatives, and conversely.
+  The pullback character on each stabilizer agrees with
+  the marked sign, independently of the matrix lift.
+  Moving to another marking in the orbit conjugates
+  both the subgroup and its character. Induction then
+  preserves the character of the summand. Sum these
+  identities and apply the marked orbit comparisons.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
