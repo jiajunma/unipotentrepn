@@ -117,7 +117,33 @@ def external_checklist(n, body, prereqs, declarations):
     return ",".join(names), [step for mark, step in steps if mark == " "]
 
 
-def load_issues(revision, issue_bytes):
+def prerequisite_numbers(row, work_ids):
+    if row["prerequisites"] == "-":
+        return []
+    return [work_ids[k] for k in row["prerequisites"].split(",")]
+
+
+def dependency_scope(focus, rows, work_ids, issues):
+    """Follow every open prerequisite and keep closed references for review."""
+    if not focus:
+        return set(issues)
+    by_number = {int(w["issue"]): w for w in rows}
+    for n in focus:
+        check(n in issues, f"Unindexed focus issue #{n}")
+        check(issues[n]["state"] == "open", f"Focus issue #{n} is closed")
+    pending = list(focus)
+    selected = set()
+    while pending:
+        n = pending.pop()
+        if n in selected:
+            continue
+        selected.add(n)
+        if issues[n]["state"] == "open":
+            pending.extend(prerequisite_numbers(by_number[n], work_ids))
+    return selected
+
+
+def load_issues(revision, issue_bytes, focus=()):
     raw = json.loads(issue_bytes)
     issues = {i["issue_number"]: i for i in raw}
     rows = table(revision, "work")
@@ -134,10 +160,13 @@ def load_issues(revision, issue_bytes):
     )
     check(set(pages) == {e["id"] for e in entries}, "Page and concordance IDs differ")
     check({e["work"] for e in entries} <= set(work_ids) | {"-"}, "Unknown work item")
+    selected = dependency_scope(focus, rows, work_ids, issues)
     result = {}
     declarations = None
     for w in rows:
         n = work_ids[w["work"]]
+        if n not in selected:
+            continue
         i = issues[n]
         check(i["display_url"] == f"{REPO}/issues/{n}", f"Wrong issue URL for {n}")
         check(i["title"] == f"[{w['priority']}] {w['title']}", f"Title mismatch #{n}")
@@ -147,11 +176,7 @@ def load_issues(revision, issue_bytes):
         )
         if i["state"] == "closed":
             continue
-        prereqs = (
-            []
-            if w["prerequisites"] == "-"
-            else [work_ids[k] for k in w["prerequisites"].split(",")]
-        )
+        prereqs = prerequisite_numbers(w, work_ids)
         items = [e for e in entries if e["work"] == w["work"]]
         statement = None
         if items:
@@ -244,8 +269,8 @@ def command(revision, n, info=None):
     )
 
 
-async def preview(workspace, out, revision, issue_bytes):
-    issues = load_issues(revision, issue_bytes)
+async def preview(workspace, out, revision, issue_bytes, focus=()):
+    issues = load_issues(revision, issue_bytes, focus)
     depends = {n: i["unmet"] for n, i in issues.items()}
     order = list(TopologicalSorter(depends).static_order())
     items = [command(revision, 0)] + [command(revision, n, issues[n]) for n in order]
@@ -354,6 +379,11 @@ async def preview(workspace, out, revision, issue_bytes):
         "workers": 0,
         "accepted_proofs": 0,
     }
+    if focus:
+        summary["focus"] = sorted(set(focus))
+        summary["scoped_issues"] = sorted(set(issues).union(
+            n for i in issues.values() for n in i["closed_references"]
+        ))
     review = {
         n: i["review_before_assignment"]
         for n, i in issues.items()
@@ -406,9 +436,15 @@ def main():
     parser.add_argument("output", type=Path, help="New directory for exported task drafts")
     parser.add_argument("--issues", type=Path, help="JSON snapshot of the indexed GitHub issues")
     parser.add_argument("--revision", help="Matching unipotentrepn commit or ref")
+    parser.add_argument(
+        "--focus", type=int, action="append", default=[],
+        help="An open issue and its prerequisites. Repeat to combine scopes.",
+    )
     args = parser.parse_args()
     if (args.issues is None) != (args.revision is None):
         parser.error("Supply --issues and --revision together.")
+    if args.focus and args.issues is None:
+        parser.error("A focused preview requires --issues and --revision.")
     if args.output.exists():
         parser.error("Use a new output directory.")
     # The preview calls internal TaskHub checks. Require the reviewed editable checkout.
@@ -419,7 +455,7 @@ def main():
     revision = git(BASE, "rev-parse", "--verify", "--end-of-options", ref + "^{commit}").strip()
     issues = (args.issues or SNAPSHOT / "issues.json").read_bytes()
     with TemporaryDirectory(prefix="bmsz-taskhub-") as d:
-        summary = asyncio.run(preview(Path(d) / "drafts", args.output, revision, issues))
+        summary = asyncio.run(preview(Path(d) / "drafts", args.output, revision, issues, args.focus))
     if args.issues is None:
         expected = {}
         for row in (SNAPSHOT / "SHA256SUMS").read_text(encoding="utf8").splitlines():
