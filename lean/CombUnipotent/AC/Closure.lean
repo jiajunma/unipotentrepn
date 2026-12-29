@@ -6,7 +6,7 @@ import CombUnipotent.AC.Rows
 noncomputable section
 namespace BMSZ.AC.Rows
 
-/-- The only remaining input is a specialization for each of the five
+/-- Use the specializations proved in `Rows.degenerations` for the five
 changes of rows. The choice of sign is made from the space itself. -/
 theorem closure_of_degenerations {V : Type*} [AddCommGroup V] [Module ℂ V]
     [FiniteDimensional ℂ V] {P : ClassicalSpace V} {xs : DualPart}
