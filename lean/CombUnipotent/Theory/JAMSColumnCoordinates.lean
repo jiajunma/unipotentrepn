@@ -1,6 +1,6 @@
 import CombUnipotent.Theory.JAMSChangeIdentities
 import CombUnipotent.Theory.JAMSStarForm
-import CombUnipotent.Theory.GoodOscillatorNative
+import CombUnipotent.Analysis.IntegralFockNative
 
 /-! # Column coordinates of the native endomorphism algebra -/
 
