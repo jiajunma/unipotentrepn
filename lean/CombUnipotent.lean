@@ -2610,6 +2610,7 @@ import CombUnipotent.Theory.JAMSCentralTest
 import CombUnipotent.Theory.JAMSCentralTestProofs
 import CombUnipotent.Theory.JAMSAdjointIdeal
 import CombUnipotent.Theory.JAMSDuflo
+import CombUnipotent.Theory.DufloMatrix
 import CombUnipotent.Theory.JAMSFullKernel
 import CombUnipotent.Theory.JAMSZeroDirection
 import CombUnipotent.Theory.JAMSColumnShear
