@@ -2668,6 +2668,8 @@ import CombUnipotent.Annihilator.RealCut
 import CombUnipotent.Annihilator.Localized
 import CombUnipotent.Annihilator.WallOrder
 import CombUnipotent.Annihilator.SingularAV
+import CombUnipotent.Annihilator.Generators
+import CombUnipotent.Annihilator.Invariant
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5094,6 +5096,7 @@ import CombUnipotent.Analysis.NativeSmooth
 import CombUnipotent.Analysis.ThetaGood
 import CombUnipotent.Analysis.ThetaRadical
 import CombUnipotent.Analysis.ThetaCriterion
+import CombUnipotent.Analysis.ThetaLength
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
@@ -5168,6 +5171,19 @@ import CombUnipotent.Analysis.NativeFullChains
 import CombUnipotent.Analysis.NativeAscending
 import CombUnipotent.Analysis.NativeDescending
 import CombUnipotent.Analysis.NativeFirstLift
+import CombUnipotent.Analysis.NativeDetBound
+import CombUnipotent.Analysis.NativePolarTriangle
+import CombUnipotent.Analysis.NativeMass
+import CombUnipotent.Analysis.NativeSchwarz
+import CombUnipotent.Analysis.NativeDoubleMean
+import CombUnipotent.Analysis.NativeAverageSquare
+import CombUnipotent.Analysis.NativeMeanBound
+import CombUnipotent.Analysis.NativeMeanIntegral
+import CombUnipotent.Analysis.NativeSphericalWeight
+import CombUnipotent.Analysis.NativeWeightIntegral
+import CombUnipotent.Analysis.NativeSphericalMean
+import CombUnipotent.Analysis.NativeDiagonal
+import CombUnipotent.Analysis.NativeSphericalConvolution
 import CombUnipotent.CountingProof.CMImageTotal
 import CombUnipotent.CountingProof.QuaternionicPaperImage
 import CombUnipotent.CountingProof.WeylInduction
@@ -5285,3 +5301,9 @@ import CombUnipotent.Orbit.ParabolicPlaneLift
 import CombUnipotent.Orbit.ParabolicLeadingPlanes
 import CombUnipotent.Orbit.ParabolicPrescribedPlane
 import CombUnipotent.Orbit.ParabolicLeadingQuotient
+import CombUnipotent.Orbit.ParabolicSmallDecomposition
+import CombUnipotent.Orbit.ParabolicSmallRestriction
+import CombUnipotent.Orbit.ParabolicPermitted
+import CombUnipotent.Orbit.ParabolicSmallCorner
+import CombUnipotent.Orbit.ParabolicPlaneGraph
+import CombUnipotent.Orbit.ParabolicSmall

@@ -5,9 +5,9 @@ import CombUnipotent.Analysis.NativeClosure
 
 The exponent is attached to the chosen witness of convergence. The
 numerical bound is independent of the seminorms in the integral estimate.
-This stronger version also includes the full lift, using the length
-assertion of [How89]. NativeFirstLift proves the paper assertion
-for both integral radicals without this input.
+The full lift and both integral radicals belong to the smooth
+category. NativeFirstLift gives a second proof for the two radicals
+by mutual separation.
 -/
 
 noncomputable section
@@ -64,8 +64,8 @@ theorem dual_of_length (hl : P.ThetaLength) :
     (project_input P.ω I) (QuotientDual.paired _ _)⟩
 
 /-- Corrected Proposition 6.12 for every convergence exponent and every
-extension of the prescribed integral, relative to [How89] for this pair. -/
-theorem proposition_6_12 [LocalAssumptions P.howeData] (hD : 0 < first S.sig A.sig μ)
+extension of the prescribed integral on this pair of covers. -/
+theorem proposition_6_12 (hD : 0 < first S.sig A.sig μ)
     (hb : Bounded A.native.geometry A.sig.kind.mult μ A.native.profile π J) :
     CasselmanWallach P.target (full P.ω π) ∧ Projects P.ω I π ∧
     Contragredient P.target ((Symplectic.target P.ω).onQuotient I)
@@ -73,13 +73,12 @@ theorem proposition_6_12 [LocalAssumptions P.howeData] (hD : 0 < first S.sig A.s
     Bounded S.native.geometry S.sig.kind.mult (corrected S.sig A.sig μ) S.native.profile
       ((Symplectic.target P.ω).onQuotient I) (Pairing.reduce I.form) := by
   obtain ⟨hp, _, hm⟩ := P.prescribed_bound I b.left.strong hD hb
-  obtain ⟨ha, hd⟩ := P.dual_of_length I b
-    (P.registered_length (D := P.howeData) ((P.howe_scope _).mpr rfl))
+  obtain ⟨ha, hd⟩ := P.dual_of_length I b P.thetaLength
   exact ⟨ha, hp, hd, hm⟩
 
 /-- Start at Definition 6.9. This produces the extension, the full
 projection and the contragredient with the *same* integral and witness. -/
-theorem lift_of_convergent [LocalAssumptions P.howeData] (m : Measure A.G) [m.IsHaarMeasure]
+theorem lift_of_convergent (m : Measure A.G) [m.IsHaarMeasure]
     (h : Convergent A.native.geometry A.sig.kind.mult (A.sig.kind.nu A.sig.dim)
       S.sig.dim A.native.profile π J) :
     CasselmanWallach P.target (full P.ω π) ∧

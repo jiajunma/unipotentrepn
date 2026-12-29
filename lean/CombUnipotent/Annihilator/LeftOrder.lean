@@ -1,4 +1,4 @@
-import CombUnipotent.Annihilator.Twist
+import CombUnipotent.Annihilator.Generators
 import CombUnipotent.Annihilator.FamilyAV
 
 /-!
@@ -92,7 +92,7 @@ theorem left_euler (a : R.simples) (D' : Z.Twisting a) (q : Q.Q)
     (x : Coh (P.system c.χ lam)) :
     ((Z.basis P c lam).action (R.reflection a.val) x).val q = D'.op (x.val q) := by
   let ev : Coh (P.system c.χ lam) →ₗ[ℂ] KGroup I :=
-    (chart (P.invariant c lam A.centre.2 C.invariance)).value q
+    (chart (P.invariant c lam A.centre.2 T.invariantCharacters)).value q
   suffices ev.comp ((Z.basis P c lam).action (R.reflection a.val)) = D'.op.comp ev from
     DFunLike.congr_fun this x
   apply (Z.basis P c lam).b.ext
@@ -102,6 +102,8 @@ theorem left_euler (a : R.simples) (D' : Z.Twisting a) (q : Q.Q)
   rw [StandardBasis.value,StandardBasis.value,D'.on_standard D₁.additivity D₁.verma]
   rfl
 
+variable [E : BMSZ.LocalAssumptions.RootImages R]
+
 include D₁ in
 theorem ideal_stable (q : Q.Q) (J : TwoSidedIdeal D.U) (g : R.weyl) :
     ∀ x : Coh (P.system c.χ lam),
@@ -109,7 +111,7 @@ theorem ideal_stable (q : Q.Q) (J : TwoSidedIdeal D.U) (g : R.weyl) :
       ((Z.basis P c lam).action g x).val q ∈ basal (irrBasis I) {i | J ≤ (Y.obj i).ann} := by
   have := A.geometry.finite
   let U := basal (irrBasis I) {i | J ≤ (Y.obj i).ann}
-  refine Cartans.OrbitTable.generators_induction D₁.generation
+  refine Cartans.OrbitTable.generators_induction (R.generated A.geometry E.images)
     (fun g ↦ ∀ x : Coh (P.system c.χ lam), x.val q ∈ U →
       ((Z.basis P c lam).action g x).val q ∈ U) ?_ ?_ ?_ g
   · rintro _ ⟨a,rfl⟩ x hx
