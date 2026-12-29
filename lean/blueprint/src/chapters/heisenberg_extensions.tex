@@ -1,0 +1,130 @@
+\chapter{The Heisenberg action and its extension}
+\label{chap:heisenberg_extensions}
+
+\section{Irreducibility on Schwartz space}
+
+We use the central character $t\mapsto e^{it}$ and the group law of
+Theorem~\ref{thm:heisenberg_model}. Write $E=\mathbb R^l$, let $H$ be its
+Heisenberg group and use the inner product linear in the first variable.
+The space $\mathcal S(E)$ carries its Schwartz topology throughout.
+
+\begin{lemma}[Averages giving rank-one operators]
+  \label{lem:heisenberg_averages}
+  \lean{BMSZ.Analysis.Heisenberg.Kernel.displacement, BMSZ.Analysis.Heisenberg.Kernel.displacement_apply}
+  \lean{BMSZ.Analysis.Heisenberg.Kernel.mixed_frequency, BMSZ.Analysis.Heisenberg.Kernel.rank_one}
+  \lean{BMSZ.Analysis.Heisenberg.rank_one_integral}
+  \leanok
+  \uses{thm:heisenberg_model,lem:schwartz_window,lem:schwartz_synthesis}
+  For $z,\xi\in E$ set
+  \[
+    q=-z/\sqrt 2,\qquad p=2\pi\xi/\sqrt 2,\qquad
+    d(z,\xi)=(q,p,-p\cdot q).
+  \]
+  Given Schwartz functions $u,v,f$ and a continuous linear functional $L$,
+  the window transform of Lemma~\ref{lem:schwartz_window} satisfies
+  \[
+    \int_{E^2} a_{\bar v,f}(z,\xi)\,L(\rho(d(z,\xi))u)\,dz\,d\xi
+       = \langle u,v\rangle L(f).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The central term cancels $p\cdot q$ in the phase, leaving
+  $e^{2\pi i\xi\cdot x}u(x-z)$. By the synthesis lemma the integral
+  defines a Schwartz function before applying $L$. Evaluate it at $x$.
+  The decay of the window transform justifies integrating in $\xi$ first.
+  Fourier inversion gives $f(x)\overline{v(x-z)}u(x-z)$.
+  Integration in $z$ gives $\langle u,v\rangle f(x)$.
+\end{proof}
+
+\begin{theorem}[Irreducibility and the continuous commutant, JAMS 6.1]
+  \label{thm:heisenberg_irreducible}
+  \lean{BMSZ.Analysis.Heisenberg.cyclic, BMSZ.Analysis.Heisenberg.irreducible, BMSZ.Analysis.Heisenberg.continuous_commutant}
+  \leanok
+  \uses{lem:heisenberg_averages,thm:heisenberg_vacuum}
+  Every nonzero Schwartz vector is cyclic for $H$. The only closed
+  invariant subspaces are zero and the whole space. Every continuous
+  complex-linear endomorphism commuting with $\rho$ is a scalar.
+\end{theorem}
+\begin{proof}
+  \leanok
+  If $L$ kills the orbit of $u\ne0$, use $v=u$ in
+  Lemma~\ref{lem:heisenberg_averages}. Then $\|u\|_2^2 L(f)=0$ for
+  every $f$. Apply this to functionals on the Hausdorff quotient by
+  any closed invariant subspace containing $u$. They separate points.
+  For a commuting operator $T$ take the unit Gaussian $e$. Apply the
+  lemma first to $(e,e,f,L\circ T)$ and then to $(Te,e,f,L)$.
+  The integrands agree, giving $Tf=\langle Te,e\rangle f$.
+\end{proof}
+
+\section{The extension on the prescribed classical groups}
+
+\begin{lemma}[Comparison of extensions]
+  \label{lem:heisenberg_character}
+  \lean{BMSZ.Analysis.Heisenberg.schrodinger, BMSZ.Analysis.Heisenberg.Extension.Covariant, BMSZ.Analysis.Heisenberg.Extension.extend}
+  \lean{BMSZ.Analysis.Heisenberg.Extension.Covariant.scalar, BMSZ.Analysis.Heisenberg.Extension.Covariant.character}
+  \lean{BMSZ.Analysis.Heisenberg.Extension.Covariant.unique, BMSZ.Analysis.Heisenberg.Extension.Covariant.conj}
+  \lean{BMSZ.Analysis.Heisenberg.Extension.covariance, BMSZ.Analysis.Heisenberg.Extension.unique}
+  \leanok
+  \uses{thm:heisenberg_irreducible,thm:schwartz_motion}
+  Let $\alpha:G\to\operatorname{Aut}(H)$ and let $K\subset G$ detect
+  characters, so every complex character trivial on $K$ is trivial on $G$.
+  For an action $\pi$ by continuous linear automorphisms with
+  $\pi(g)\rho(a)=\rho(\alpha(g)a)\pi(g)$, the formula
+  \[
+     (a,g)\longmapsto\rho(a)\pi(g)
+  \]
+  gives the unique extension of $\rho$ to $H\rtimes_\alpha G$ with
+  prescribed eigenvalue $\zeta(k)$ on a fixed nonzero vector $v$,
+  provided $\pi(k)v=\zeta(k)v$ for $k\in K$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The covariance identity is precisely the relation in the semidirect
+  product. For any other extension with restriction $\tau$ to $G$,
+  $\tau(g)^{-1}\pi(g)$ commutes with $\rho$. It is therefore scalar.
+  The relation $\pi(g)=c(g)\tau(g)$ shows that $c$ is multiplicative,
+  since $\tau(gh)v\ne0$. The prescribed action gives $c|_K=1$.
+  Character detection proves equality. This argument needs no assumption
+  of unitarity on the competing extensions.
+\end{proof}
+
+\begin{theorem}[Normalized extension on the semidirect product, JAMS 6.2]
+  \label{thm:heisenberg_extension}
+  \lean{BMSZ.Analysis.Symplectic.Adapted.heisenbergAction}
+  \lean{BMSZ.Analysis.Symplectic.Adapted.heisenbergAction_point}
+  \lean{BMSZ.Analysis.Heisenberg.Oscillator.operators}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.motion, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compactPair}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.covariant, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.extended}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.extended_apply, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.extended_unitary}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.extended_irreducible, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.unique_extension}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.vacuum_unique_extension}
+  \leanok
+  \uses{lem:positive_auxiliary,thm:heisenberg_vacuum,thm:native_oscillator,thm:general_zeta,lem:heisenberg_character}
+  Use the adapted frame of the normalized pair and put
+  $G=G_s\times G_{s'}$ and $K=K_s\times K_{s'}$. On the real space
+  fixed by $J_W$ the action is $X\mapsto g'Xg^{-1}$ through the two
+  projections. It fixes the central coordinate of $H$.
+  There is exactly one representation of $H\rtimes G$ by continuous
+  linear automorphisms extending $\rho$ on which $K$ acts on the
+  common kernel of Theorem~\ref{thm:heisenberg_vacuum} by the corrected
+  $\zeta_{s,s'}$. It is irreducible and preserves the given inner product.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The adapted frame transports the real symplectic action to Heisenberg
+  automorphisms. This defines the semidirect product before the choice of
+  operators. The operators from the normalized pair satisfy covariance
+  for this action. The target factor in $\zeta_{s,s'}$ is inverted and
+  the source factor is unchanged. The common kernel is spanned by the
+  unit Gaussian. Surjectivity of both projections and
+  Theorem~\ref{thm:schwartz_motion} give character detection for both
+  factors and hence for their product. Apply
+  Lemma~\ref{lem:heisenberg_character}. Each operator is a product of
+  two isometries, and any closed invariant subspace is $H$-invariant.
+\end{proof}
+
+This proves uniqueness even among all extensions by continuous linear
+automorphisms on the fixed model. Smoothness of the orbit maps and the
+classification of arbitrary irreducible smooth Fréchet representations
+of moderate growth are separate obligations in JAMS 6.1 and 6.2.

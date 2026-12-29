@@ -5013,3 +5013,6 @@ import CombUnipotent.PaperExamples.Unitary
 import CombUnipotent.Orbit.MaximalIsotropic
 import CombUnipotent.Theory.SiegelSplit
 import CombUnipotent.Theory.SiegelSplitPlane
+import CombUnipotent.Analysis.HeisenbergAverages
+import CombUnipotent.Analysis.HeisenbergExtension
+import CombUnipotent.Analysis.NativeHeisenberg
