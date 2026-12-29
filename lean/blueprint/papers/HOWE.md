@@ -915,6 +915,37 @@ coordinates [#327](https://github.com/jiajunma/unipotentrepn/issues/327).
 A triangular decomposition alone does not identify the standard
 orthogonal or symplectic coordinates.
 
+## From the invariant center to the smooth tower
+
+The [two weak derivatives](../../CombUnipotent/Howe/CenterNative.lean)
+use exactly the normalized pair and the finite charts on its two
+covers. The [one-step argument](../../CombUnipotent/Howe/CenterStep.lean)
+handles both signs. The predicate
+[AlongCenters](../../CombUnipotent/Howe/CenterSeries.lean) requires
+a choice of triangular realizations, simultaneous coefficients
+and image containment along the deletions of one painting.
+The two comparison problems remain open under #327 and #324.
+All choices of the full tower and all its
+[open quotients](../../CombUnipotent/Howe/CenterQuotient.lean)
+then have the indicated character, even if zero.
+
+The [singleton argument](../../CombUnipotent/Howe/CenterSingleton.lean)
+uses the actual map onto a maximal layer. If every simple factor is
+detected then any nonzero full object with a singleton cycle bound
+is simple. For the [integral projection](../../CombUnipotent/Howe/CenterPoint.lean)
+the sole additional test is nonvanishing of its target. The two
+primitive ideal hypotheses of Lemma 10.8 and the above character
+supply [detection](../../CombUnipotent/Howe/CenterBound.lean).
+The hypotheses in the primitive ideal argument remain explicit.
+
+All [quaternionic markings](../../CombUnipotent/Howe/CenterStar.lean)
+are singletons. At [height two](../../CombUnipotent/Howe/CenterTwo.lean)
+the phase calculation supplies nonvanishing in type D*, balanced D
+and type M with unequal lengths and the indicated adjacent signs.
+In these ranges the separate lower bound from #368 is unnecessary
+for this deduction. The open detection problem still prevents
+an unconditional identification.
+
 ## Auxiliary scalar problems on split targets
 
 For [#3](https://github.com/jiajunma/unipotentrepn/issues/3) the
