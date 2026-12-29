@@ -1693,3 +1693,56 @@ forces equality and [zero top classes for both kernels](../../CombUnipotent/Howe
 [#430](https://github.com/jiajunma/unipotentrepn/issues/430)
 concerns how to obtain the lower bound. Injectivity also requires
 a detection argument.
+
+### HW63. The two fibres in C6
+
+For the lattice argument in
+[the compact realization](ac/compact.md#c6-finite-generation-at-a-possibly-singular-parameter),
+[the central parameter](../../CombUnipotent/LeviExtension/LatticeFibre.lean)
+acts on a pair module and a stable submodule on the same cover.
+The smaller and larger fibres are their actual quotients by the
+parameter. [The comparison layers](../../CombUnipotent/LeviExtension/LatticeLayers.lean)
+take powers of the preimage of an arbitrary submodule in the
+larger fibre before intersecting the lattice and reducing in the
+smaller fibre. They retain the kernel of the reduction map.
+
+### HW64. From separate powers to a uniform denominator
+
+[An operator fixing a specified vector](../../CombUnipotent/LeviExtension/LatticePieces.lean)
+can use a different exponent at each finite collection of compact
+types. [Finite generation of the block](../../CombUnipotent/LeviExtension/LatticeBlocks.lean)
+supplies this exponent from individual powers.
+[Separation and cancellation](../../CombUnipotent/LeviExtension/LatticePower.lean)
+give a uniform exponent by the descending chain condition on the
+smaller fibre.
+
+### HW65. Transferring both chain conditions
+
+[Successive subtraction](../../CombUnipotent/LeviExtension/LatticeReflection.lean)
+recovers a comparable pair of submodules from finitely many layers.
+[Stabilize each of these chains](../../CombUnipotent/LeviExtension/LatticeLength.lean)
+and take the largest stabilization index.
+[The length criterion of HW34](../../CombUnipotent/LeviExtension/LatticeCriterion.lean)
+now applies just to the smaller fibre. Both chain conditions and a
+finite generating compact space follow for the desired fibre,
+including at reducibility points and for the zero module.
+
+### HW66. Compact multiplicities on the auxiliary fibre
+
+[Reduce the coefficient ring](../../CombUnipotent/LeviExtension/LatticeCoefficients.lean)
+at the specified point. An intersection with a finite coefficient
+block then has finite-dimensional image.
+[Compact averages](../../CombUnipotent/LeviExtension/LatticeAverage.lean)
+commute with the central parameter and preserve the lattice.
+[Constant sections](../../CombUnipotent/LeviExtension/LatticeSpan.lean)
+and finite multiplicities on the original inducing module bound
+their ranges over the coefficient ring.
+[A single compact test](../../CombUnipotent/LeviExtension/LatticeTests.lean)
+reproduces every image of its finite-dimensional representation in
+the auxiliary fibre. The proof only integrates continuous coefficients.
+This gives [the required auxiliary multiplicities and separate powers](../../CombUnipotent/LeviExtension/LatticeCompact.lean).
+[The specialization theorem](../../CombUnipotent/LeviExtension/LatticeSpecialization.lean)
+uses ascending chains on the auxiliary fibre and individual powers
+on the constant sections. The compact realization, the construction
+of the finite lattice and the homogeneous minors remain in
+[#335](https://github.com/jiajunma/unipotentrepn/issues/335).

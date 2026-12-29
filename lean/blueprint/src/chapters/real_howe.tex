@@ -3740,3 +3740,155 @@ module $M$.
   each exact sequence gives the two vanishing statements. This
   calculation does not infer injectivity of either projection.
 \end{proof}
+
+\subsection{The lattice at a singular induction parameter}
+
+\begin{lemma}[The two fibres on the same cover]
+  \label{lem:hw_two_fibres}
+  \lean{BMSZ.Theory.LeviExtension.ParameterLattice, BMSZ.Theory.LeviExtension.ParameterLattice.restricted, BMSZ.Theory.LeviExtension.ParameterLattice.restricted_respects, BMSZ.Theory.LeviExtension.ParameterLattice.auxiliary, BMSZ.Theory.LeviExtension.ParameterLattice.fibre, BMSZ.Theory.LeviExtension.ParameterLattice.power_respects, BMSZ.Theory.LeviExtension.ParameterLattice.in_auxiliary_kernel, BMSZ.Theory.LeviExtension.ParameterLattice.clear_mono, BMSZ.Theory.LeviExtension.ParameterLattice.layer, BMSZ.Theory.LeviExtension.ParameterLattice.mem_layer, BMSZ.Theory.LeviExtension.ParameterLattice.layer_mono, BMSZ.Theory.LeviExtension.ParameterLattice.full, BMSZ.Theory.LeviExtension.ParameterLattice.depth, BMSZ.Theory.LeviExtension.ParameterLattice.depth_antitone, BMSZ.Theory.LeviExtension.ParameterLattice.depth_of_mem}
+  \leanok
+  Let $B$ be an algebraic pair module on the classical space
+  with a specified cover and an injective endomorphism $z$
+  commuting with the Lie and compact actions. Let $A\subset B$
+  be a pair submodule stable under $z$. Form
+  $W=A/zA$ and $I=B/zB$, with quotient maps denoted by $q_A,q_B$.
+  For each pair submodule $T\subset I$ and $n\geq 0$ the subspace
+  \[
+    P_n(T)=q_A\bigl(A\cap z^n q_B^{-1}(T)\bigr)
+  \]
+  is a pair submodule of $W$. It is increasing in $T$.
+  The submodules $W_n=P_n(I)$ decrease with $n$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:ac_rees_steps}
+  \leanok
+  Restrict the parameter to $A$ and quotient both modules by
+  its respective images. Commutation is preserved under powers.
+  Take the preimage under $q_B$, image under $z^n$, preimage
+  under inclusion and image under $q_A$, in that order. These
+  operations preserve simultaneous invariance and inclusion.
+  For $T=I$, use $z^{n+1}x=z^n(zx)$.
+\end{proof}
+
+\begin{lemma}[Separation and a single exponent]
+  \label{lem:hw_lattice_power}
+  \lean{BMSZ.Theory.LeviExtension.ParameterLattice.Pieces, BMSZ.Theory.LeviExtension.ParameterLattice.pointwise, BMSZ.Theory.LeviExtension.ParameterLattice.separates, BMSZ.Theory.LeviExtension.ParameterLattice.zero_depth, BMSZ.Theory.LeviExtension.ParameterLattice.cancel_power, BMSZ.Theory.LeviExtension.ParameterLattice.bound_at_depth, BMSZ.Theory.LeviExtension.ParameterLattice.bounded_of_length, BMSZ.Theory.LeviExtension.ParameterLattice.clear_block, BMSZ.Theory.LeviExtension.ParameterLattice.pieces_of_blocks}
+  \leanok
+  Suppose every $x\in B$ is fixed by some linear operator $P$
+  preserving $A$ and commuting with $z$, such that $z^b P(B)$
+  lies in $A$ for an exponent depending on $P$. Then
+  $\bigcap W_n=0$. If $W$ has finite length, a single exponent
+  satisfies $z^N B\subset A$.
+  For a coefficient ring preserving $A$ and commuting with $z$,
+  the condition on $P(B)$ follows from inclusion in a finitely
+  generated block whose vectors individually have clearing powers.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_two_fibres}
+  \leanok
+  For $q_A(a)$ in every $W_n$, choose $P$ fixing $a$.
+  Write $a=z^{b+1}x+zc$ with $c\in A$ and apply $P$.
+  Then $a=z(z^bPx+Pc)$ is in $zA$. The descending chain on
+  $W$ reaches zero, say at $n$. For every $x$ some $z^m x$
+  lies in $A$. If $m\geq n$ and $m>0$, this multiple is in
+  $zA$, so cancellation lowers $m$ by one. This gives the
+  uniform exponent $\max(n-1,0)$. On a finitely generated
+  block the intersections with the preimages of $A$ under
+  $z^m$ are increasing and exhaust the block. A finite set of
+  generators belongs to a single stage.
+\end{proof}
+
+\begin{theorem}[Finite length by comparing layers]
+  \label{thm:hw_singular_length}
+  \lean{BMSZ.Theory.LeviExtension.ParameterLattice.subtract_layer, BMSZ.Theory.LeviExtension.ParameterLattice.detect_at_power, BMSZ.Theory.LeviExtension.ParameterLattice.reflect_layers, BMSZ.Theory.LeviExtension.ParameterLattice.transfer_acc, BMSZ.Theory.LeviExtension.ParameterLattice.length_at_power, BMSZ.Theory.LeviExtension.ParameterLattice.length_of_pieces, BMSZ.Theory.LeviExtension.uniform_power, BMSZ.Theory.LeviExtension.induced_finite}
+  \leanok
+  On a classical cover assume the ascending chain condition
+  and finite compact multiplicities on $W$ and the separate
+  power condition of Lemma~\ref{lem:hw_lattice_power}. Then
+  $I$ has finite length and a finite-dimensional stable compact
+  space generating it under the Lie action. This includes $I=0$.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_algebraic_criterion,lem:hw_lattice_power}
+  \leanok
+  Apply the algebraic length criterion to $W$, then choose
+  $N$ with $z^N B\subset A$. Suppose $T\subset U\subset I$ and
+  $P_k(T)=P_k(U)$ for $0\leq k\leq N$. For $q_B(x)\in U$
+  with $z^k x\in A$, find $y$ with $q_B(y)\in T$ and
+  $z^k(x-y)\in zA$. At $k=0$ the two classes in $I$ agree.
+  Otherwise cancel $z$ and apply induction to $x-y$, whose
+  class still belongs to $U$. Thus $T=U$ by taking $k=N$.
+  For a chain in $I$, each of the finitely many image chains
+  stabilizes in $W$. Take the maximum of the stabilization
+  indices and use the comparison for comparable submodules.
+  This proves both chain conditions. Apply the generator theorem
+  for algebraic pair modules.
+\end{proof}
+
+\begin{lemma}[Finite coefficient blocks]
+  \label{lem:hw_coefficient_blocks}
+  \lean{BMSZ.Theory.LeviExtension.ParameterLattice.Axis, BMSZ.Theory.LeviExtension.ParameterLattice.Axis.lattice, BMSZ.Theory.LeviExtension.ParameterLattice.Axis.extension, BMSZ.Theory.LeviExtension.ParameterLattice.Axis.scalar_at_zero, BMSZ.Theory.LeviExtension.ParameterLattice.Axis.image_finite, BMSZ.Theory.LeviExtension.ParameterLattice.ConstantSections, BMSZ.Theory.LeviExtension.ParameterLattice.weighted_intertwines, BMSZ.Theory.LeviExtension.ParameterLattice.weighted_stable, BMSZ.Theory.LeviExtension.ParameterLattice.weighted_commutes, BMSZ.Theory.LeviExtension.ParameterLattice.weighted_coefficient, BMSZ.Theory.LeviExtension.ParameterLattice.weighted_block}
+  \leanok
+  Let $R$ be a commutative Noetherian complex algebra acting on
+  $B$, preserving $A$ and commuting with $z$. For every $r\in R$
+  assume $rx=cx+z(tx)$ for all $x$, for some $c\in\mathbf C$
+  and $t\in R$. For a finite $R$-submodule $D$ of $B$, the image
+  of $A\cap D$ in $W$ is finite-dimensional.
+  Suppose also that $R$ commutes with the compact action, that
+  $I$ has finite compact multiplicities, and that $B$ is generated
+  over $R$ by the image of a compact-equivariant linear map
+  $e:I\to B$. The image in $B$ of every continuous finite
+  convolution on the compact real form is contained in a
+  finite $R$-submodule. The convolution preserves $A$ and commutes
+  with $z$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_algebraic_detection,lem:hw_algebraic_average,prop:hw_sheet_tests}
+  \leanok
+  As a submodule of $D$, the intersection is finitely generated.
+  On reducing in $W$, its generators span over $\mathbf C$ by
+  the residue property. For the second assertion use a normalized
+  Haar measure on the compact inverse image. Pair with arbitrary
+  linear functionals to commute the average with each intertwiner,
+  in particular $e$, multiplication by scalars from $R$ and $z$.
+  The average of a vector lies in its finite orbit span, giving
+  invariance of $A$. On $I$ the given kernel has finite-dimensional
+  image by the compact multiplicities and restriction to the
+  real form. Take its image by $e$ and then its $R$-span.
+  Generation over $R$ gives the assertion on all of $B$.
+\end{proof}
+
+\begin{theorem}[The constant sections at the chosen parameter]
+  \label{thm:hw_constant_sections}
+  \lean{BMSZ.Theory.LeviExtension.ParameterLattice.return_vector, BMSZ.Theory.LeviExtension.ParameterLattice.return_test, BMSZ.Theory.LeviExtension.ParameterLattice.auxiliary_tests, BMSZ.Theory.LeviExtension.ParameterLattice.pieces_from_sections, BMSZ.Theory.LeviExtension.ParameterLattice.clear_sections, BMSZ.Theory.LeviExtension.ParameterLattice.constant_sections_finite}
+  \leanok
+  Under the hypotheses of Lemma~\ref{lem:hw_coefficient_blocks}
+  on a classical cover, suppose that $W$ satisfies the ascending
+  chain condition and every constant section $e(v)$ has some
+  power of $z$ in $A$. Then $W$ and $I$ have finite length,
+  $z^N B\subset A$ for one $N$, and $I$ is generated by a
+  finite-dimensional stable compact space. This is the lattice
+  implication in C6 of the direct approach to (9.38).
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_coefficient_blocks,thm:hw_singular_length,lem:theta_types,lem:hw_compact_preimage}
+  \leanok
+  Extend the pointwise power condition by sums and scalars.
+  For each vector of $B$ use the reproducing kernel of its
+  finite compact orbit. The finite block of the preceding
+  lemma and Lemma~\ref{lem:hw_lattice_power} give separation.
+  For a fixed finite-dimensional compact test choose one kernel
+  reproducing its continuous coefficients. Any image of the
+  test in $W$ is reproduced by averaging a representative in
+  $A$ and then reducing. Indeed, compose a functional on $W$
+  with the quotient and extend it to $B$. The resulting orbit
+  coefficient is continuous by the regularity of the given
+  action. Thus every such image is in the reduction of
+  $A\cap D$ for the same finite block $D$. This proves finite
+  compact multiplicities for $W$. Apply
+  Theorem~\ref{thm:hw_singular_length}.
+\end{proof}
+
+The normalized chart computation still has to exhibit the compact
+picture, the finite generating lattice and the full-rank minors
+providing the individual powers at the prescribed parameter.
