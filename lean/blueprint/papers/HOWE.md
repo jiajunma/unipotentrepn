@@ -107,6 +107,29 @@ proves JAMS 7.9(e) for every scalar size, including the zero lower row
 ([#93](https://github.com/jiajunma/unipotentrepn/issues/93)). Neither
 a general simple head nor a bilinear graph is used in this argument.
 
+## Simple sources containing the inverse vacuum character
+
+For every normalized pair, [the vacuum column](../../CombUnipotent/Howe/VacuumNative.lean)
+detects continuous joint maps whenever the simple source contains
+the inverse source vacuum character. On any nonzero open image, including
+the full or integral lift, [evaluation](../../CombUnipotent/Howe/VacuumOpenEquiv.lean)
+identifies this entire space with the target vacuum character space.
+The isomorphism sends a vector to the class of its tensor with the vacuum.
+It holds for reducible targets as well.
+
+[Multiplicity and the two relations](../../CombUnipotent/Howe/VacuumGraph.lean)
+hold on the original smooth pair. For a finite-dimensional object on
+one side of a relation the two objects are isomorphic. Turning an arbitrary
+closed relation into an isomorphism still uses the corresponding
+projection hypothesis. [Open quotients](../../CombUnipotent/Howe/VacuumOpen.lean)
+give kernel equality, the unique simple head of the nonzero full lift
+and simplicity of positive quotients without that hypothesis.
+[The integral test](../../CombUnipotent/Howe/VacuumPrescribed.lean)
+applies under JAMS 6.15 with the prescribed contragredient.
+This proves [#105](https://github.com/jiajunma/unipotentrepn/issues/105).
+For a source missing this type, [joint harmonics](../../CombUnipotent/Howe/Harmonics.lean)
+provide the higher-degree argument.
+
 ## Compact averages and closed relations
 
 [Coefficient](../../CombUnipotent/Howe/Coefficient.lean) produces a
