@@ -30,10 +30,9 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice} {T : Tensors Q
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
     [A : BMSZ.LocalAssumptions.RootAndCentre R]
-    [C : BMSZ.LocalAssumptions.FiniteCharacters T]
     (U : Products T M) (live : ∀ j, Nontrivial (M j).V)
 
-include live C in
+include live in
 theorem full_zero [Fintype (Q.stabilizer lam)] {q : Q.Q} {s : Finset Q.Q}
     (hs : Points lam q s) (x : Coh (U.system c.χ lam)) (hx : x.val q = 0) (y : s) :
     Z.testAt c lam (q := q) U y x = 0 := by
@@ -41,7 +40,7 @@ theorem full_zero [Fintype (Q.stabilizer lam)] {q : Q.Q} {s : Finset Q.Q}
   let : Fintype R.weyl := Fintype.ofFinite _
   obtain ⟨p,hp,_,sep⟩ := Q.auxiliary lam R.root_geometry q
   rw [U.regular_zero c lam live hp,Z.testAt_val]
-  refine (hs.separate_rows C.orbits sep).combine_zero hs.index
+  refine (hs.separate_rows T.orbit_characters sep).combine_zero hs.index
     (fun g ↦ x.val ((Q.action lam).act g⁻¹ p)) ?_
     (fun z ↦ ((Z.factors (lam+z.val.val)).count (Z.pointLabel lam y) : ℂ))
   intro f
@@ -54,7 +53,7 @@ variable [H : BMSZ.LocalAssumptions.HighestCharacters Z]
     [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
     [Fintype (R.integralGroup lam)]
 
-include live C H N W in
+include live H N W in
 theorem test_zero {q : Q.Q} (hd : R.DominantWeight (lam+q.val))
     (x : Coh (U.system c.χ lam)) (hx : x.val q = 0)
     (v : R.integralGroup lam)

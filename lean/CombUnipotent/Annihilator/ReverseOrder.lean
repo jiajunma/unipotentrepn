@@ -20,7 +20,6 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
   [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [C : BMSZ.LocalAssumptions.FiniteCharacters T]
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
   [N : BMSZ.LocalAssumptions.VermaNumbers Z]
   [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
@@ -72,12 +71,11 @@ theorem ideal_cell (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl)
       Z.ideal_reach P c lam q hd v u hu h.ge⟩,Z.wall_ann P c lam q hd u v⟩
   simpa only [wallIdeal,ite_eq_left hu,ite_eq_left hv] using e
 
-omit N C Top Tw BG H in
-include A W in
+omit A N Top Tw BG H W in
 theorem live_regular (q : Q.Q) (hr : R.RegularWeight (lam+q.val))
     (hd : R.DominantWeight (lam+q.val)) (u : R.weyl) :
     Disjoint (R.descents lam u) (Q.wall lam q : Set _) := by
-  obtain ⟨v,⟨hv,he⟩,_⟩ := W.lifting lam q hd u
+  obtain ⟨v,⟨hv,he⟩,_⟩ := Standards.wall_lift Q lam q hd u
   exact (R.root_geometry.free _ hr (show v.val (lam+q.val) = u.val (lam+q.val) from he) :
     v = u) ▸ hv
 
@@ -85,7 +83,7 @@ include N W Top Tw BG in
 theorem regular_cell (q : Q.Q) (hr : R.RegularWeight (lam+q.val))
     (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl) :
     Z.ideal (lam+q.val) u = Z.ideal (lam+q.val) v ↔ v ∈ Z.leftCell P c lam u :=
-  Z.ideal_cell P c lam q hd u v (Z.live_regular lam q hr hd u) (Z.live_regular lam q hr hd v)
+  Z.ideal_cell P c lam q hd u v (Standards.live_regular (Q := Q) lam q hr hd u) (Standards.live_regular (Q := Q) lam q hr hd v)
 
 include N W Top Tw BG in
 /-- Counting 3.12 (i)–(iii), independently of the polynomial assertion. -/

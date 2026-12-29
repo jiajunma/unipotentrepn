@@ -22,7 +22,6 @@ namespace RealProducts
 variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     (Z : Standards R Y) (P : Products T Y.obj)
     [H : BMSZ.LocalAssumptions.RootAndCentre R]
-    [C : BMSZ.LocalAssumptions.FiniteCharacters T]
     [V : BMSZ.LocalAssumptions.HighestCharacters Z]
     [N : BMSZ.LocalAssumptions.VermaNumbers Z]
     [Top : BMSZ.LocalAssumptions.VermaTop Z]
@@ -36,7 +35,7 @@ variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
 def over (X : RealLabels S J) (L : TwoSidedIdeal D.U) : Set J :=
   {i | i ∈ labels X c lam q ∧ L ≤ (X.obj i).M.ann}
 
-omit H C V N Top BG W B₀ in
+omit H V N Top BG W B₀ in
 theorem finite_over (f : FiniteReal X) (L : TwoSidedIdeal D.U) :
     Finite (over c lam q X L) := by
   have : Finite (labels X c lam q) := (f.2.2 _).to_subtype

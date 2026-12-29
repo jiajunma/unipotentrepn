@@ -17,7 +17,7 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 specified evaluation. The initial vector need not be a basis vector. -/
 theorem HighestLabels.lift_AV (Y : HighestLabels B I) (P : Products T Y.obj)
     (c : Central R) (lam : B.Weight) [A : BMSZ.LocalAssumptions.RootAndCentre R]
-    [C : BMSZ.LocalAssumptions.FiniteCharacters T] (q : Q.Q)
+    (q : Q.Q)
     (z : Coh (P.system c.χ lam)) (S : Set (Dual ℂ D.L)) (h : classAV Y.obj (z.val q) ⊆ S) :
     ∃ x ∈ Y.CohS S P c lam, x.val q = z.val q := by
   have := R.root_geometry.finite
@@ -25,9 +25,9 @@ theorem HighestLabels.lift_AV (Y : HighestLabels B I) (P : Products T Y.obj)
   let : Fintype (Q.stabilizer lam) := Fintype.ofFinite _
   obtain ⟨p,hr,_⟩ := Q.regular lam R.root_geometry
   let w := P.invariant c lam A.centre.2 T.invariantCharacters
-  let U := P.shifts c lam w R.root_geometry A.centre.2 C.orbits (fun j ↦ (Y.simple j).1)
+  let U := P.shifts c lam w R.root_geometry A.centre.2 T.orbit_characters (fun j ↦ (Y.simple j).1)
   let M := P.coefficients c lam w
-  have dt := P.diagonal c lam w R.root_geometry A.centre.2 C.orbits (fun j ↦ (Y.simple j).1)
+  have dt := P.diagonal c lam w R.root_geometry A.centre.2 T.orbit_characters (fun j ↦ (Y.simple j).1)
   have hx : (chart w).value q z ∈ M.space S := (classAV_subset _ _).mp h
   obtain ⟨x,he,hxS⟩ := U.average (M.space S) (M.tensor_stable S)
     (M.projection_stable S U dt) (Q.free lam R.root_geometry hr) q z hx
@@ -38,7 +38,6 @@ theorem HighestLabels.lift_AV (Y : HighestLabels B I) (P : Products T Y.obj)
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
   [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [C : BMSZ.LocalAssumptions.FiniteCharacters T]
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
   [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
 

@@ -16,7 +16,6 @@ namespace RealProducts
 variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     (Z : Standards R Y) (P : Products T Y.obj)
     [H : BMSZ.LocalAssumptions.RootAndCentre R]
-    [C : BMSZ.LocalAssumptions.FiniteCharacters T]
     [V : BMSZ.LocalAssumptions.HighestCharacters Z]
     [B₀ : BMSZ.LocalAssumptions.FunctorTest Z P U c]
     [N : BMSZ.LocalAssumptions.VermaNumbers Z]
@@ -63,9 +62,9 @@ theorem match_regular (hr : R.RegularWeight (lam+q.val))
   obtain ⟨v,hv⟩ := Z.real_match P c lam p hp hdp (X.simple j.val) j.prop
   have e : v.val ∈ Z.leftCell P c lam u.val :=
     ⟨U.match_reach c lam Z P hr hd hdp x i j hx hy u v ha hv.symm
-      (Z.live_regular lam p hp hdp v.val),
+      (Standards.live_regular (Q := Q) lam p hp hdp v.val),
      U.match_reach c lam Z P hp hdp hd x j i hy hx v u hv.symm ha
-      (Z.live_regular lam q hr hd u.val)⟩
+      (Standards.live_regular (Q := Q) lam q hr hd u.val)⟩
   exact hv.symm.trans (Z.cell_ann P c lam p hp hdp _ _ e).symm
 
 include W N Top BG D₀ Tw in

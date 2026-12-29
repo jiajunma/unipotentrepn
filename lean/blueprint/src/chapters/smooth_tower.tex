@@ -1783,3 +1783,126 @@ for its projection from the full lift.
   form and to the induced metric. Apply dual transfer at the same
   order. No associated cycle identity is used in this argument.
 \end{proof}
+
+\section{Nonvanishing from compact characters}
+
+\begin{lemma}[Phase on the two polar decompositions]
+  \label{lem:st_polar_product}
+  \lean{BMSZ.Howe.SmoothTower.PolarPositive, BMSZ.Howe.SmoothTower.HasPolar, BMSZ.Howe.SmoothTower.MatchesVacuum}
+  \lean{BMSZ.Howe.SmoothTower.PolarPositive.nonzero, BMSZ.Howe.SmoothTower.HasPolar.nontrivial, BMSZ.Howe.SmoothTower.character_ne_zero}
+  \lean{BMSZ.Howe.SmoothTower.source_phase, BMSZ.Howe.SmoothTower.target_phase, BMSZ.Howe.SmoothTower.polar_vacuum}
+  \lean{BMSZ.Howe.SmoothTower.polar_product, BMSZ.Howe.SmoothTower.ray_integral, BMSZ.Howe.SmoothTower.polar_average}
+  \uses{lem:sharp_phase}
+  \leanok
+  For a native pair $(S,A)$ write $\alpha,\beta$ for the target
+  and source compact vacuum characters, and $B$ for the joint vacuum
+  coefficient. Say that $f$ has phase $\chi$ if
+  $f(v y^2)\in\chi(v)\mathbb R_{>0}$ for every $v\in K_A$
+  and every lifted half factor $y$ of Lemma~\ref{lem:sharp_phase}.
+  If $\chi\beta=1$, then for $u\in K_S$ and a target half factor $x$,
+  \[
+    f(g)B(u x^2,g)\in\alpha(u)\mathbb R_{>0}\quad(g\in A).
+  \]
+  Its ordinary integral has the same property whenever integrable
+  against a Haar measure.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $g=v y^2$. The joint compact factor is
+  $\alpha(u)\beta(v)$ by the two vacuum actions. The vacuum value
+  on $(x^2,y^2)$ is strictly positive. Cancelling the two factors
+  on $v$ leaves a positive multiple of $\alpha(u)$. Since
+  $|\alpha(u)|=1$, that multiple is the norm of the integrand.
+  Its integral is positive by strict positivity everywhere and
+  nontriviality of the measure.
+\end{proof}
+
+\begin{theorem}[Propagation on the two smooth quotients]
+  \label{thm:st_polar_integral}
+  \lean{BMSZ.Howe.SmoothTower.vacuum_translation, BMSZ.Howe.SmoothTower.IntegralModel.vacuumLeft, BMSZ.Howe.SmoothTower.IntegralModel.vacuumRight}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.vacuum_integrable, BMSZ.Howe.SmoothTower.IntegralModel.vacuum_formula, BMSZ.Howe.SmoothTower.IntegralModel.vacuum_coefficient}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.vacuum_propagation, BMSZ.Howe.SmoothTower.IntegralModel.vacuum_nonzero, BMSZ.Howe.SmoothTower.axis_character}
+  \lean{BMSZ.Howe.SmoothTower.HasPolar.twist, BMSZ.Howe.SmoothTower.HasPolar.pull, BMSZ.Howe.SmoothTower.HasPolar.transport}
+  \lean{BMSZ.Howe.SmoothTower.line_polar}
+  \uses{lem:st_polar_product,thm:st_step_analytic,thm:st_dual_choice,thm:st_dual_transpose}
+  \leanok
+  Suppose the source $X$ has a smooth contragredient and vectors
+  with coefficient $f$ as in Lemma~\ref{lem:st_polar_product}.
+  In any integral model of this pair and $X$, the reduced pairing
+  has a coefficient of phase $\alpha$. In particular the left
+  quotient is nonzero. An isomorphism preserves the phase of a
+  coefficient and a unitary twist multiplies it by the restriction
+  of that twist to the compact subgroup.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Move the second vector to the given contragredient by the
+  pairing comparison. Take both pure tensors with the normalized
+  vacuum, using the right quotient for the dual vector. The first
+  tensor translated by $s$ replaces the source vacuum coefficient
+  by $B(s,g)$, since the two actions commute. The defining integral
+  formula gives absolute integrability and identifies the reduced
+  coefficient with the preceding integral. A nonzero value separates
+  the two classes from zero. For an isomorphism use the smooth
+  transpose on the second argument. For a character $\tau$, each
+  half factor $y$ is conjugate to $y^{-1}$, so $\tau(y^2)=1$.
+  In particular the initial line has phase equal to its character
+  on the compact subgroup, by normalizing a nonzero dual vector.
+\end{proof}
+
+\begin{theorem}[Matching along a painting]
+  \label{thm:st_polar_iteration}
+  \lean{BMSZ.Howe.SmoothTower.rowPhase, BMSZ.Howe.SmoothTower.changeKind, BMSZ.Howe.SmoothTower.priorPhase}
+  \lean{BMSZ.Howe.SmoothTower.inputPhase, BMSZ.Howe.SmoothTower.Aligned, BMSZ.Howe.SmoothTower.rowPhase_ne}
+  \lean{BMSZ.Howe.SmoothTower.prior_polar, BMSZ.Howe.SmoothTower.rowPhase_independent, BMSZ.Howe.SmoothTower.inputPhase_independent}
+  \lean{BMSZ.Howe.SmoothTower.aligned_independent, BMSZ.Howe.SmoothTower.polar_start, BMSZ.Howe.SmoothTower.polar_prior_rep}
+  \lean{BMSZ.Howe.SmoothTower.polar_step, BMSZ.Howe.SmoothTower.aligned_polar}
+  \uses{thm:st_polar_integral,thm:st_iteration_label,thm:st_origin,lem:st_op}
+  \leanok
+  Start with the compact restriction $\eta_0$ of the prescribed
+  initial character. At each step identify the preceding target
+  group with the source using the kind of the deleted painting.
+  For the two actual twists $\tau_-,\tau_+$ require
+  \[
+     \tau_-|_{K_A}\,\eta_{\rm prev}\,\beta=1,\qquad
+     \eta_{\rm new}=\tau_+|_{K_S}\,\alpha .
+  \]
+  This recursive test is independent of normalized oscillator
+  choices. When it holds, the iterated integral representation has
+  a coefficient of the indicated phase at every stage.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The compact vacuum characters factor through the fixed compact
+  lines of the two covers. The labels of the integral iteration
+  identify any chosen preceding representative by a continuous
+  equivariant isomorphism. Transport the preceding coefficient,
+  twist at the source, apply Theorem~\ref{thm:st_polar_integral}
+  and twist at the target. Transport back to the representative
+  of the new label. This gives the induction including the initial
+  line and both changes of model.
+\end{proof}
+
+\begin{theorem}[Nonzero full row and simple integral quotient]
+  \label{thm:st_polar_tower}
+  \lean{BMSZ.Howe.SmoothTower.aligned_integral_nonzero, BMSZ.Howe.SmoothTower.aligned_integral_simple, BMSZ.Howe.SmoothTower.aligned_full_nonzero}
+  \lean{BMSZ.Howe.SmoothTower.aligned_quotient, BMSZ.Howe.SmoothTower.aligned_full_simple_iff, BMSZ.Howe.SmoothTower.aligned_step_coefficient}
+  \lean{BMSZ.Howe.SmoothTower.aligned_integral_test}
+  \uses{thm:st_polar_iteration,thm:st_iteration,thm:st_iteration_tests}
+  \leanok
+  For every painting passing the compact test, the integral row
+  is simple, unitarizable, genuine and of the prescribed order.
+  It is a quotient of every normalized full row, so the full
+  row is nonzero. The latter is simple if and only if the labels
+  agree.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A compact character has no zero since its values at inverse
+  elements multiply to one. The coefficient supplied by the
+  induction is nonzero, and the integral row was already known
+  to be zero or simple. Apply the quotient and comparison
+  theorems of the integral iteration. This proves the nonzero
+  integral test for every representative, leaving injectivity
+  of the projection as a separate question.
+\end{proof}

@@ -14,7 +14,7 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
   {T : Tensors Q} {I : Type} {Y : HighestLabels B I}
 
 
-attribute [local instance] Flag.Roots.centre_input Tensors.finite_input Standards.highest_input
+attribute [local instance] Flag.Roots.centre_input Standards.highest_input
 
 namespace Standards
 variable (Z : Standards R Y)

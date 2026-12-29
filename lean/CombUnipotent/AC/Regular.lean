@@ -6,8 +6,8 @@ import CombUnipotent.AC.Upper
 
 The source uses only the easy closure inclusion. The reverse closure
 inclusion is required on the target. The forward PBW comparison is proved
-on the source. The converse on the target and the full quotient length
-input remain separate.
+on the source. RealizedLength proves the finite length assertion and
+the bound with the witness on the target.
 -/
 
 noncomputable section
@@ -23,10 +23,6 @@ variable {V W X G H ι : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] 
   [Algebra (Poly V) (Pol ι)] [Algebra (Poly W) (Pol ι)]
   {α : (ι → ℂ) →ₗ[ℂ] (V →ₗ[ℂ] W)} {β : (ι → ℂ) →ₗ[ℂ] (W →ₗ[ℂ] V)}
   {a : G → Pol ι → Pol ι} {b : TargetMove (Poly V) (Poly W) H a}
-
-/-- Howe's algebraic finite length assertion on this polynomial model, issue 50. -/
-class LocalAssumptions.FockLength (Z : AC.Model s t α β b) : Prop where
-  finite : AC.AlgebraicLength Z
 
 namespace AC
 variable {xs : DualPart} (Z : Model s t α β b)
@@ -99,20 +95,6 @@ def RegularBound (xs : DualPart) : Prop :=
               (∃ n, power B.layers.Gr (output P xs) n = ⊥) ∧ E.valid hT.graded ∧
               E.value hT.graded ≤
                 (table t xs).upper Z.actions (Z.polar h hx) (M.compatible hF ha) m)
-
-theorem Model.regular_bound [FockLength Z]
-    [DenseOrbit t] :
-    RegularBound Z xs := by
-  intro hs ht hv h hx X _ _ M hl hm
-  have hy := descent_nonempty Z.chart.dual h hx
-  constructor
-  · obtain ⟨T,hr,hT⟩ := FockLength.finite (Z := Z) hs ht hv X M hl
-    exact ⟨T,hr,hT,Z.bounded_of_realizes hs ht hx (regular_inclusion Z.chart.dual h hx)
-      M hl hm T hr hT⟩
-  intro hk F hF ha
-  obtain ⟨m,hp⟩ := HC.power_of_bounded hF ha hm
-  rw [slice_rank hy] at hp
-  exact ⟨m,hp,Model.theorem_8_17 M hF ha Z (Z.polar h hx) hs.sheets hk hp⟩
 
 end AC
 end BMSZ

@@ -16,7 +16,6 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
   [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [C : BMSZ.LocalAssumptions.FiniteCharacters T]
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
   [N : BMSZ.LocalAssumptions.VermaNumbers Z]
   [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
@@ -40,8 +39,8 @@ include N W Top Tw BG in
 theorem strict_AV (u v : R.weyl) (h : Z.leftSpan P c lam v < Z.leftSpan P c lam u) :
     P.familyAV c lam (Z.irreducible P c lam v) ⊂ P.familyAV c lam (Z.irreducible P c lam u) := by
   obtain ⟨p,hr,hd⟩ := Q.regular lam R.root_geometry
-  have hi := Z.strict_ideal P c lam p hd u v (Z.live_regular lam p hr hd u)
-    (Z.live_regular lam p hr hd v) h
+  have hi := Z.strict_ideal P c lam p hd u v (Standards.live_regular (Q := Q) lam p hr hd u)
+    (Standards.live_regular (Q := Q) lam p hr hd v) h
   rw [Z.family_AV P c lam v p hr hd,Z.family_AV P c lam u p hr hd]
   exact D.pbw.strict_variety (prime (Z.primitive c A.centre.2 _ u)) hi (Z.ideal_ne_top _ v)
 

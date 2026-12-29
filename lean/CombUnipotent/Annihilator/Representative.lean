@@ -19,13 +19,12 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
   [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [C : BMSZ.LocalAssumptions.FiniteCharacters T]
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
   [D₀ : BMSZ.LocalAssumptions.Duflo Z]
 
 omit H in
 include A D₀ in
-theorem primitive_iff_live [W : BMSZ.LocalAssumptions.WallNumbers Z Q] (q : Q.Q)
+theorem primitive_iff_live (q : Q.Q)
     (hd : R.DominantWeight (lam+q.val)) (J : TwoSidedIdeal D.U) :
     PrimitiveAt (c.χ (lam+q.val)) J ↔
       ∃ w : R.weyl, Disjoint (R.descents lam w) (Q.wall lam q : Set _) ∧
@@ -33,7 +32,7 @@ theorem primitive_iff_live [W : BMSZ.LocalAssumptions.WallNumbers Z Q] (q : Q.Q)
   constructor
   · intro h
     obtain ⟨w,hw⟩ := D₀.primitive c _ J h
-    obtain ⟨v,⟨hv,ev⟩,_⟩ := W.lifting lam q hd w
+    obtain ⟨v,⟨hv,ev⟩,_⟩ := Standards.wall_lift Q lam q hd w
     exact ⟨v,hv,by rw [ideal,ev,hw]⟩
   · rintro ⟨w,_,rfl⟩
     exact Z.primitive c A.centre.2 _ w
