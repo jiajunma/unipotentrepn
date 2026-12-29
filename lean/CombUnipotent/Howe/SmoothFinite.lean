@@ -30,16 +30,4 @@ theorem lift_series {s : Kind} {z w : Signs} {x : Index}
     UnitaryLift.Series ((tower P).rep s z) ((tower P).cw s z) ((tower P).lift s z w x) :=
   series P _ _ _ (closed P h a)
 
-/-- All native smooth categories on the given classical covers. -/
-def smoothScope : LocalData where
-  smoothCategories := {C | ∃ (S : ClassicalGroup) (d : S.CoverData), C = smoothCategory d}
-
-theorem smooth_finite : ∀ C ∈ smoothScope.smoothCategories, C.FiniteLength := by
-  rintro _ ⟨S,d,rfl⟩
-  exact finite d
-
-theorem smooth_inputs : LocalAssumptions smoothScope := by
-  constructor <;> simp [smoothScope]
-  exact fun _ d ↦ finite d
-
 end BMSZ.Howe.SmoothTower

@@ -20,7 +20,7 @@ open GoodSiegel _root_.ACResult
 open SiegelRegistered (trim reduced)
 open MixedParameter (Key)
 
-variable [LocalAssumptions (core b)]
+variable [LocalAssumptions (core D)]
     (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (F : Choices (forms b).stages)
     [LocalAssumptions (trim (scope b hAtlas t h F))]
     (e : Assembly b hAtlas t h F)

@@ -164,6 +164,12 @@ import CombUnipotent.LeviExtension.WittPower
 import CombUnipotent.LeviExtension.WittPunctured
 import CombUnipotent.LeviExtension.WittEntries
 import CombUnipotent.LeviExtension.WittLaurent
+import CombUnipotent.LeviExtension.MeanCompact
+import CombUnipotent.LeviExtension.MeanClosed
+import CombUnipotent.LeviExtension.MeanRegular
+import CombUnipotent.LeviExtension.MeanLevi
+import CombUnipotent.LeviExtension.MeanRelation
+import CombUnipotent.LeviExtension.MeanCovariance
 import CombUnipotent.LeviExtension.SectionMarked
 import CombUnipotent.LeviExtension.NecessarySum
 import CombUnipotent.LeviExtension.SectionCriterion

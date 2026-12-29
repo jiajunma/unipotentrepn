@@ -16,7 +16,7 @@ open GoodTower
 variable (D : LocalData) {M : Models}
 attribute [local instance] assumptions
 variable [LocalAssumptions (trim D)] (b : Catalog (reduced D) M)
-  (r : M.Registered (reduced D)) (t : LieModels b)
+  (r : M.Registered) (t : LieModels b)
 open Directional WavefrontRow
 open Analysis.Positive Analysis.Symplectic Analysis.Heisenberg Analysis.SectionTen.Moment
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds

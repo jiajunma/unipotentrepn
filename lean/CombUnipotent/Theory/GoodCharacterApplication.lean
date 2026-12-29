@@ -19,7 +19,7 @@ open _root_.ACResult _root_.ILS Orbit.MYD
 namespace Data
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (m : Data b r) (k : Parameter)
+  {b : Catalog D M} {r : M.Registered} (m : Data b r) (k : Parameter)
 
 /-- The selected label is a representation of the original group. -/
 def label : Labels k.xs k.s k.z → M.A := m.rows.label k
@@ -33,7 +33,7 @@ theorem member (t : Labels k.xs k.s k.z) :
   m.rows.member k t
 
 theorem row (w : b.Wall r k) :
-    Paper.Row ((catalog b).scopeData (registered r)) (b.Special r k)
+    Paper.Row ((catalog b).scopeData r) (b.Special r k)
       (Construction.count k.xs k.s k.z) :=
   m.rows.row k w
 

@@ -51,7 +51,7 @@ theorem summands : SummandPlan (W.bind C D) L .fixed where
     exact ⟨t,small_signs (L.labels p) t (m.covers p).linear (m.covers p.tail).linear h⟩
   large p h X r := ⟨(m.large p h).some.summand X (Tensors.admits r)⟩
 
-variable [LocalAssumptions D] (ht : T.FromPairs D) (l : Lines A C) (h : W.ZeroSpace C)
+variable [LocalAssumptions D] (ht : T.FromPairs) (l : Lines A C) (h : W.ZeroSpace C)
 
 def model : ConstructionModel (W.bind C D) C :=
   let r := (m.summands hc).register

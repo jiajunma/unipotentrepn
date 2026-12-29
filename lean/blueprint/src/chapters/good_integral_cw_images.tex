@@ -61,18 +61,84 @@
   Thus the map is onto its image closure.
 \end{proof}
 
+\begin{lemma}[A series in the generated category]
+  \label{lem:hw_generated_series}
+  \uses{def:gi_cw_subquotients,lem:gi_cw_subquotients}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.embedded_chains, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.generated_step, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Object.length_of_chains}
+  \leanok
+  Let $X$ belong to the category generated on the doubled group $R$.
+  If its closed invariant subspaces satisfy the ascending and descending
+  chain conditions, then $X$ has a composition series in that category.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A closed equivariant embedding takes the closed invariant subspaces
+  of its source to those of the target and preserves strict inclusion
+  by injectivity. Induct on the image of such an embedding into $X$.
+  The zero space has the empty series. In the nonzero case take a
+  maximal proper closed invariant subspace of the source by the
+  ascending chain condition. The subspace and the quotient both
+  belong to the category. The quotient is simple, and the composite
+  embedding of the subspace has strictly smaller range in $X$.
+  Append this exact sequence to the series given by induction.
+  Start with the identity embedding of $X$.
+\end{proof}
+
+\begin{theorem}[A series for each original ambient quotient]
+  \label{thm:hw_ambient_series}
+  \uses{lem:hw_generated_series,thm:hw_ambient_fields}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.ambient_length}
+  \leanok
+  For every doubled diagram with a choice of phases, the residual
+  action on its original ambient quotient has a composition series
+  in the generated category on $R$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose the standard oscillator for the given phases. Its lift of
+  the trivial representation of the linear source is the same
+  residual action. The Casselman--Wallach theorem for that full
+  lift gives both chain conditions. This action is a generator,
+  so Lemma~\ref{lem:hw_generated_series} applies directly.
+\end{proof}
+
+\begin{lemma}[Natural scalar sections on an actual Siegel plane]
+  \label{lem:hw_natural_chains}
+  \lean{BMSZ.Theory.SiegelResidual.chains_of_bound, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.actual_scalar_chains}
+  \leanok
+  A uniform bound on lengths of strict chains from zero to the
+  whole representation implies both chain conditions. In particular,
+  take the plane of a Siegel problem with its setup, support and
+  determinant twists. Every full scalar section for a natural
+  character on this plane satisfies both conditions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each closed invariant subspace take the greatest length
+  of a chain from zero to that subspace. The length exists since
+  each chain extends to the top and at least one chain reaches
+  the subspace. Strict inclusion increases this height, and
+  subtracting it from the uniform bound reverses the inequality.
+  This includes the case of bound zero. On the given plane,
+  positivity of the dimension identifies the compact realization.
+  The naturality criterion then transfers the six-family bound to
+  this realization. The reciprocal character and the more general
+  scalar generators in issue \#500 require separate comparisons.
+\end{proof}
+
 \begin{theorem}[The closed images used in the Siegel comparison]
   \label{thm:gi_cw_images_derived}
   \uses{prop:gi_cw_simple_image,def:gc_howe,def:gi_cw}
-  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.descends, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.image_preimage, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.step_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.length_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.derived, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.registered}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.descends, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.image_preimage, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.step_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.length_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.derived}
   \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.TestSpaces, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.replace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.restore, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.no_closed}
   \leanok
   Assume in addition finite length in the generated smooth category.
   Then every continuous intertwiner between the actual ambient
   modules of Definition~\ref{def:gi_cw} has closed image.
-  The separate closed-range entry can be removed from the list of
-  external inputs by registering the smooth categories and
-  characters on each ambient group.
+  Apply this argument with the given length proof for each
+  ambient group and the character hypotheses on that group.
+  Length for the entire generated category remains an independent
+  question (issue \#437).
 \end{theorem}
 \begin{proof}
   \leanok

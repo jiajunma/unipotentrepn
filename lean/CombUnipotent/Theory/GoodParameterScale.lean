@@ -27,7 +27,7 @@ theorem vacant {T : Tower} {C : Charts T} {S : Stage} {s z}
 
 namespace Catalog
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  (b : Catalog D M) (r : M.Registered D) (k : Parameter)
+  (b : Catalog D M) (r : M.Registered) (k : Parameter)
 
 theorem zeroSpace (h : Zero M) : (M.tensors r.stable).ZeroSpace (b.charts r) := by
   intro S A s z w u v hp hs ha

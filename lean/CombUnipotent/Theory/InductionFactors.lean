@@ -33,20 +33,21 @@ theorem PrimitiveCut.of_frame {D : LocalData} [LocalAssumptions D] {r : OrbitFra
     (hr : r ∈ D.orbitFrames S) : u.PrimitiveCut :=
   fun q h hi ↦ (q.belongs_iff.mp (h.belongs hr hi)).2.2
 
-/-- The smooth category at one infinitesimal parameter. Neither
-the constituents nor a subcategory cut out by a nilpotent orbit
-enter the finite length hypothesis. -/
-structure SmoothBlock (D : LocalData) (u : Position C S s z) where
+/-- The ambient smooth category at a valid signature. The series comes from
+the quotient tower before imposing the infinitesimal and orbit conditions. -/
+structure SmoothBlock (u : Position C S s z) where
   tests : OrbitFrame S
   cut : u.PrimitiveCut
   reg : ∀ a, a ∈ T.cw s z → u.Regular a
-  tower : T.FromPairs D
+  tower : T.FromPairs
+  valid : GoodParameter.Parameter.Valid s z
 
-variable {D : LocalData} [LocalAssumptions D] (j : SmoothBlock D u)
+variable {D : LocalData} [LocalAssumptions D] (j : SmoothBlock u)
 
 def SmoothBlock.of_frame (r : OrbitFrame S) (hr : r ∈ D.orbitFrames S)
-    (reg : ∀ a, a ∈ T.cw s z → u.Regular a) (tower : T.FromPairs D) : SmoothBlock D u :=
-  ⟨r,PrimitiveCut.of_frame (u := u) hr,reg,tower⟩
+    (reg : ∀ a, a ∈ T.cw s z → u.Regular a) (tower : T.FromPairs)
+    (v : GoodParameter.Parameter.Valid s z) : SmoothBlock u :=
+  ⟨r,PrimitiveCut.of_frame (u := u) hr,reg,tower,v⟩
 
 /-- Cut the composition series of a smooth representative by the
 primitive ideal. Coefficients are computed in the ambient category.
@@ -56,7 +57,7 @@ theorem SmoothBlock.factors (ha : a ∈ T.cw s z)
     ∃ w : C.Unip S.rows s z →₀ ℕ,
       T.Factors s z (T.rep s z a) (Finsupp.mapDomain Subtype.val w) ∧
       C.ac S.rows s z a = w.sum (fun x n ↦ n • C.ac S.rows s z x.val) := by
-  have ser := j.tower.series (LocalAssumptions.smoothFinite (D := D)) s z a ha
+  have ser := j.tower.series s z j.valid a ha
   induction ser with
   | zero hx =>
     obtain ⟨v,hv⟩ := hb.bounded

@@ -29,7 +29,7 @@ def intrinsic (X : Action (M.G k.s k.z)) : Prop :=
     ∃ d : (model b k).R →ₐ[ℂ] Module.End ℂ X.V,
       Compatible (model b k).dirs (pull b k X) d ∧ ∀ t ∈ core b k, ∀ v, d t v = 0
 
-variable (r : M.Registered D) (f : Key → Bool)
+variable (r : M.Registered) (f : Key → Bool)
 
 theorem stable_eq : stable b r f k = core b k := by
   let d : TypeAPacket.Duflo (model b k).R := LocalAssumptions.duflo _ (model b k).registered

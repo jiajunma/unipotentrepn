@@ -26,7 +26,7 @@ open GoodDifferential
 namespace GoodSiegel
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
-  (r : M.Registered D)
+  (r : M.Registered)
 
 /-- Each doubled oscillator family has one registered set of ordinary
 principal series. Only the accompanying sections vary with the

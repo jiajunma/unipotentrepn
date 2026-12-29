@@ -27,7 +27,7 @@ open GoodIntegral
 namespace GoodSiegel.Data
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (m : Data b r) (k : Parameter)
+  {b : Catalog D M} {r : M.Registered} (m : Data b r) (k : Parameter)
 
 /-- All rows, including the terminal low-dimensional lifts, have the
 claimed integral quotient. The comparison via Lemma 7.9 uses the rows

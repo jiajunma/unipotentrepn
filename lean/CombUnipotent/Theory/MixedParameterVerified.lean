@@ -19,9 +19,6 @@ variable {D : LocalData} {M : Models}
 def catalog (b : Catalog D M) : Catalog (TypeAPacket.verified D) M := fun s z h ↦
   {b s z h with registered := (b s z h).registered}
 
-theorem registration (r : M.Registered D) : M.Registered (TypeAPacket.verified D) :=
-  ⟨r.categories,r.pairs⟩
-
 theorem categories {b : Catalog D M} (h : b.Categories) : (catalog b).Categories := by
   intro s z v
   exact ⟨(h s z v).poly,(h s z v).count,(h s z v).complete,(h s z v).strong,
@@ -34,11 +31,11 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
 def family (m : Doubled D W c η p hd) : Doubled (TypeAPacket.verified D) W c η p hd :=
   {m with scope := m.scope}
 
-variable [LocalAssumptions D] {b : Catalog D M} {r : M.Registered D}
+variable [LocalAssumptions D] {b : Catalog D M} {r : M.Registered}
   {u : Catalog.Pairs M} {a : SmoothCategory (M.representatives r.stable) (b.charts r)}
   {d : Components (b.charts r) (M.representatives r.stable)}
 
-theorem rows (l : b.Local r u a d) : (catalog b).Local (registration r) u a d where
+theorem rows (l : b.Local r u a d) : (catalog b).Local r u a d where
   constants := l.constants
   actions := l.actions
   origin t h := by
@@ -47,7 +44,7 @@ theorem rows (l : b.Local r u a d) : (catalog b).Local (registration r) u a d wh
   tiny := l.tiny
   doubled t h := ⟨family (l.doubled t h).some⟩
 
-theorem realized (v : b.Realized r) : (catalog b).Realized (registration r) where
+theorem realized (v : b.Realized r) : (catalog b).Realized r where
   smooth := categories v.smooth
   pairs := v.pairs
   spaces := v.spaces

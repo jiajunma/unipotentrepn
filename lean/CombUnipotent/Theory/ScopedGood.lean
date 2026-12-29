@@ -37,7 +37,7 @@ No field prescribes an output class for a nonempty diagram. -/
 structure ConstructionModel (D : LocalData) [LocalAssumptions D] (C : Charts T) where
   stages : Stages
   rows : RegisteredPlan D stages
-  tower : T.FromPairs D
+  tower : T.FromPairs
   scope : C.models ⊆ D.cycleStages
   comparison : TowerPlan rows.plan C
 

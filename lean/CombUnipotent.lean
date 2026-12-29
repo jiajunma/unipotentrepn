@@ -2687,6 +2687,10 @@ import CombUnipotent.Theory.JAMSCompactProducts
 import CombUnipotent.Theory.JAMSCompactProductsProofs
 import CombUnipotent.Theory.JAMSCompactProductsIdentities
 import CombUnipotent.Theory.JAMSSignedContraction
+import CombUnipotent.Theory.JAMSBlockProducts
+import CombUnipotent.Theory.JAMSBlockProductsProofs
+import CombUnipotent.Theory.JAMSBlockProductsIdentities
+import CombUnipotent.Theory.JAMSBlockCasimir
 import CombUnipotent.Theory.JAMSCompactContraction
 import CombUnipotent.Theory.JAMSCompactScalar
 import CombUnipotent.Theory.JAMSSymplecticReality
@@ -2839,6 +2843,7 @@ import CombUnipotent.Theory.DistributionCoordinates
 import CombUnipotent.Theory.DistributionIsomorphism
 import CombUnipotent.Theory.DistributionWall
 import CombUnipotent.Theory.GoodParameterParity
+import CombUnipotent.Theory.ParameterValidity
 import CombUnipotent.Analysis.IntegralCycleFamilyDualRow
 import CombUnipotent.Analysis.IntegralCycleFamilyDualSeries
 import CombUnipotent.Analysis.IntegralCycleFamilyDualSobolev
@@ -4665,6 +4670,7 @@ import CombUnipotent.Theory.GoodIntegralOscillatorChange
 import CombUnipotent.Theory.NormalizedOscillator
 import CombUnipotent.Theory.NormalizedComparison
 import CombUnipotent.Theory.OperatorAction
+import CombUnipotent.Theory.ClosedSubquotient
 import CombUnipotent.Theory.GoodIntegralOscillatorChoice
 import CombUnipotent.Theory.GoodIntegralOscillatorChoices
 import CombUnipotent.Theory.GoodIntegralOscillatorCriterion
@@ -7138,6 +7144,15 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.InducedReading
+import CombUnipotent.Howe.PaintedBlocks
+import CombUnipotent.Howe.PaintedEntry
+import CombUnipotent.Howe.ActionReading
+import CombUnipotent.Howe.PaintedSource
+import CombUnipotent.Howe.PaintedStep
+import CombUnipotent.Howe.IntegralInduction
+import CombUnipotent.Howe.BetweenCycles
+import CombUnipotent.Howe.PaintedEquality
 import CombUnipotent.Howe.RowCover
 import CombUnipotent.Howe.ProjectsFinite
 import CombUnipotent.Howe.HistoryArrow
@@ -7425,6 +7440,8 @@ import CombUnipotent.Howe.ScalarPresentation
 import CombUnipotent.Howe.ScalarFiltered
 import CombUnipotent.Howe.ScalarGraph
 import CombUnipotent.Howe.Ambient
+import CombUnipotent.Howe.GeneratedAmbient
+import CombUnipotent.Howe.ScalarChains
 import CombUnipotent.Howe.ScalarProblems
 import CombUnipotent.Howe.ScalarFamilyTests
 import CombUnipotent.Howe.ScalarFinite

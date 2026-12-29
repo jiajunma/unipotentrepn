@@ -24,7 +24,7 @@ variable {T : Tower} {C : Charts T} {S : Stage} {xs : DualPart} {s : Kind}
     (d : S.toClassicalGroup.CoverData) (hs : s = .B ∨ s = .C ∨ s = .D)
 
 variable {D : LocalData} {I J : Type} {A : CharacterSpace (Orthogonal.SpecialGroup S)}
-    {b : A.Block I} {c : CharacterSpace.Block.Chart D b}
+    {b : A.Block I} {c : CharacterSpace.Block.Chart b}
     {h : DualOrbit xs (root s)} {a : J → Bad.PAP (badDiagram h) s}
     {X : J → Action (Orthogonal.SpecialGroup S)}
     {reg : ∀ Y ∈ A.cw, FineExterior.Regular (restricted S.toClassicalGroup).compact.subtype Y}

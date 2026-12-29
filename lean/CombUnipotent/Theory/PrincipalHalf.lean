@@ -93,12 +93,12 @@ theorem restricts (ht : TwoOrbits brows alt) :
       (simplePull (outer k.t) (outer_onto _) (d.bad.simple _))
       (fun i ↦ k.disjoint ht i j),projector_fixed,zero_add]
 
-theorem compare (ht : TwoOrbits brows alt) (x : L.model.U) :
+theorem compare (len : d.p.target.category.FiniteLength) (ht : TwoOrbits brows alt) (x : L.model.U) :
     k.read.trace (T.rep alt sig (a.family.ind (x,a.unit))) =
     d.p.target.trace (a.ind x) := by
   obtain ⟨u⟩ := (k.flag x).sequence (k.maximal x)
     ((k.det _).trans k.odd) (outer_position v k.t)
-  obtain ⟨w,hw⟩ := a.series x
+  obtain ⟨w,hw⟩ := a.series len x
   refine d.bad.select_filtered (LocalAssumptions.characterAdditive _ d.tgt)
     (outer k.t) k.stable (projector d.bad d.tgt k.closed)
     (projector_fixed d.tgt k.closed d.bad) ?_ (k.member _ (a.family.cw _)) hw u
@@ -107,11 +107,11 @@ theorem compare (ht : TwoOrbits brows alt) (x : L.model.U) :
     (k.stable _ (d.bad.member i))
     (simplePull _ (outer_onto _) (d.bad.simple i)) (fun j ↦ k.disjoint ht j i)
 
-def models (ht : TwoOrbits brows alt) : PureModels C b d where
+def models (len : d.p.target.category.FiniteLength) (ht : TwoOrbits brows alt) : PureModels C b d where
   toPureSections := a
   read := k.read
   restricts := k.restricts ht
-  compare := k.compare ht
+  compare := k.compare len ht
 
 end Half
 end PureSections

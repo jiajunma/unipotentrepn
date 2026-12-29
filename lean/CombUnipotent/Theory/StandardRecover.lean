@@ -28,7 +28,7 @@ variable {xs : DualPart} {s : Kind} {z : Signs} {h : DualOrbit xs (root s)}
 
 namespace OrdinaryStandards
 namespace Family
-variable (v : Family u a m B)
+variable (v : Family u a m B) (len : r.p.target.category.FiniteLength)
 
 variable (e : u.Tested) (hf : Fits xs s z)
     (hc : Connected D (C.Unip xs s z) xs s z .I)
@@ -38,25 +38,25 @@ def realized : Realized u a m B where
   method := v.method
   atlas := v.atlas
   right := v.right
-  whole := v.whole e hf hc hr
+  whole := v.whole len e hf hc hr
   ind := v.ind
   member := v.member
   ordinary := v.ordinary
   iso := v.iso
 
-include v e hf hc hr in
+include v len e hf hc hr in
 theorem models (ht : twists (good xs s) s = 1) : StandardSections.Models u :=
-  (v.realized e hf hc hr).models ht hc hr
+  (v.realized len e hf hc hr).models len ht hc hr
 
 /-- The character-theoretic target and the class obtained by cutting
 the actual induction have the same label in the entire block. -/
 theorem read (t : L.model.U × C.Residual xs s z) :
-    (v.whole e hf hc hr).index (v.atlas s z) (v.output e t) = v.label t :=
-  ((v.whole e hf hc hr).index_iff _ _ _).mpr ⟨v.identifies t⟩
+    (v.whole len e hf hc hr).index (v.atlas s z) (v.output len e t) = v.label len t :=
+  ((v.whole len e hf hc hr).index_iff _ _ _).mpr ⟨v.identifies len t⟩
 
 theorem graph (t : L.model.U × C.Residual xs s z) (b : C.Unip xs s z) :
-    (v.whole e hf hc hr).index (v.atlas s z) b = v.label t ↔ b.val = u.ind t := by
-  rw [← v.read e hf hc hr,((v.whole e hf hc hr).index (v.atlas s z)).injective.eq_iff]
+    (v.whole len e hf hc hr).index (v.atlas s z) b = v.label len t ↔ b.val = u.ind t := by
+  rw [← v.read len e hf hc hr,((v.whole len e hf hc hr).index (v.atlas s z)).injective.eq_iff]
   exact Subtype.ext_iff
 
 end Family
