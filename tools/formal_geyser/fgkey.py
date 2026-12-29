@@ -65,6 +65,14 @@ def cpu_count(request, phase):
     return request["cpus"]
 
 
+def verification_cpus(request, tasks):
+    """Lake can build many prerequisites even for a single changed goal."""
+    limit = request["cpus"]
+    floor = request.get("build_cpus", 1)
+    require(1 <= floor <= limit <= 32, "Build CPUs must be within the verification limit")
+    return min(limit, max(4, tasks, floor))
+
+
 def checked(run, phase):
     slurm = state(run, phase)
     require(slurm["state"] == "COMPLETED" and slurm["exit"] == "0:0",
@@ -102,7 +110,7 @@ def submit(run, phase, **extra):
         inputs = {str(p.relative_to(driver)): sha(p.read_bytes()) for p in driver.rglob("*.py")}
         cpus = cpu_count(request, phase)
         if phase == "verify":
-            cpus = min(cpus, max(4, len(read(run / "batch.json")["tasks"])))
+            cpus = verification_cpus(request, len(read(run / "batch.json")["tasks"]))
         order = dict(run=run.name, request=digest(request), phase=phase, sources=inputs, cpus=cpus,
                      submitted=time.time(), **extra)
         save(path, order)
@@ -132,7 +140,7 @@ def start(args):
     batch = read(args.packet)
     validate(batch)
     require((batch["mode"] == "paper") == bool(args.issues), "Paper runs need --issues")
-    require(1 <= args.cpus <= 32 and 1 <= args.minutes <= 60 and 1 <= args.concurrency <= 16
+    require(1 <= args.build_cpus <= args.cpus <= 32 and 1 <= args.minutes <= 60 and 1 <= args.concurrency <= 16
             and 1 <= args.client_cpus <= 16 and 1 <= args.site_concurrency <= 16 and 30 <= args.timeout < args.minutes * 60 and re.fullmatch(r"[\w.-]{1,64}", args.group),
             "Check job limits and group")
     project = args.project.resolve()
@@ -163,7 +171,8 @@ def start(args):
         issues = sha(raw)
         (run / "issues.json").write_bytes(raw)
     request = dict(batch=digest(batch), issues=issues, project=str(project), revision=rev,
-                   python=sys.executable, cpus=args.cpus, client_cpus=args.client_cpus, minutes=args.minutes, timeout=args.timeout,
+                   python=sys.executable, cpus=args.cpus, build_cpus=args.build_cpus,
+                   client_cpus=args.client_cpus, minutes=args.minutes, timeout=args.timeout,
                    group=args.group, site_concurrency=args.site_concurrency, concurrency=args.concurrency, retry=args.retry, handoff=bool(args.handoff),
                    mode=batch["mode"], issue=batch.get("issue"), policy=policy)
     save(run / "request.json", request)
@@ -188,6 +197,8 @@ def main():
     job.add_argument("--project", "-P", type=Path, default=Path.cwd())
     job.add_argument("--issues", type=Path, help="saved issues matching the pinned paper revision")
     job.add_argument("--cpus", type=int, default=4, help="Lean verification cores")
+    job.add_argument("--build-cpus", type=int, default=1,
+                     help="minimum allocation for Lean dependencies, at most --cpus")
     job.add_argument("--client-cpus", type=int, default=2, help="I/O and Moonshot cores")
     job.add_argument("--minutes", type=int, default=15)
     job.add_argument("--concurrency", type=int, default=3, help="maximum local model clients")
