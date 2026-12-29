@@ -38,6 +38,9 @@ class ProofIndex(unittest.TestCase):
     def test_short_routes(self):
         for goal, expected, excluded in (
             ("B7z", ("P1", "B6"), ("P5", "P7")),
+            ("CF3", ("CF1", "CF2"), ("C3", "C4", "C5", "S1", "B4")),
+            ("C6", ("CF3r", "C4"), ("CF4", "C5m", "S3")),
+            ("C7", ("C6", "CF4", "S4"), ("G2", "Y1", "P7")),
             ("Y7f", ("C7", "I2"), ("P7", "G2", "Y3")),
             ("Y7w", ("Y3", "C7"), ("P7", "R4", "I3")),
             ("I5p", ("Y7w", "PJ6b", "PS3"), ("P7", "G2", "G5", "PJ5", "I3", "R4")),
@@ -55,6 +58,11 @@ class ProofIndex(unittest.TestCase):
              ("P7", "P6", "K4", "K4c", "K4g", "N2", "M4")),
             ("W2", ("O6a", "K4"), ("V6", "E6", "W6")),
             ("AD8", ("AI5", "AD7"), ("AQ6", "AS6")),
+            ("UR6", ("A4d", "UR2", "UR5"), ("PS3", "PB3", "A6", "X7")),
+            ("UE4", ("UD5", "UE2", "UR6"), ("AQ5", "AI6", "AD8", "AH6", "AS3")),
+            ("LR1", ("RT4a", "A6"), ("AQ6", "X7", "AD8", "AS6")),
+            ("UB3p", ("UE4", "LR2p", "UB2", "AH6"), ("AQ7", "AD8", "AS3")),
+            ("UB3", ("AS6", "AD8", "UB3p", "LR3", "UJ3p"), ("AQ7", "AS7")),
             ("OD1", ("GC5", "SC3"), ("GR5", "PC6")),
             ("SR5", ("O5", "K1", "K3", "L5g", "OC2i"),
              ("V3", "C7", "P7", "E6", "K4", "OC1", "OC3", "W2", "W6")),
