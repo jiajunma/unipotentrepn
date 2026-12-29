@@ -2496,6 +2496,10 @@ import CombUnipotent.Theory.JAMSLeadingLimits
 import CombUnipotent.Theory.JAMSBoundaryLimit
 import CombUnipotent.Theory.JAMSBoundaryForm
 import CombUnipotent.Theory.JAMSMatrixFlow
+import CombUnipotent.Theory.JAMSCoefficientMaximum
+import CombUnipotent.Theory.JAMSCoefficientMaximumIdentities
+import CombUnipotent.Theory.JAMSCoefficientMaximumProofs
+import CombUnipotent.Theory.JAMSCompactSquares
 import CombUnipotent.Theory.JAMSTwoUnits
 import CombUnipotent.Theory.JAMSTwoUnitsIdentities
 import CombUnipotent.Theory.JAMSTwoUnitsProofs
