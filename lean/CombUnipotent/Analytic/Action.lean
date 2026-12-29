@@ -24,7 +24,7 @@ def adjointAction (t : IsSl2Triple h e f) : BMSZ.Cayley.Action L where
     change ⁅h, ⁅e, x⁆⁆ - ⁅e, ⁅h, x⁆⁆ = (2 : ℂ) • ⁅e, x⁆
     rw [← lie_lie, t.lie_h_e_smul ℂ, smul_lie]
   hf x := by
-    change ⁅h, ⁅f, x⁆⁆ - ⁅f, ⁅h, x⁆⁆ = -((2 : ℂ) • ⁅f, x⁆)
-    rw [← lie_lie, t.lie_lie_smul_f ℂ, neg_lie, smul_lie]
+    change ⁅h, ⁅f, x⁆⁆ - ⁅f, ⁅h, x⁆⁆ = (-2 : ℂ) • ⁅f, x⁆
+    rw [← lie_lie, t.lie_lie_smul_f ℂ, neg_lie, smul_lie, neg_smul]
 
 end BMSZ.Counting.Analytic
