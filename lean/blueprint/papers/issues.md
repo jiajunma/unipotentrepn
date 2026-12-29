@@ -63,6 +63,10 @@ For [#26](https://github.com/jiajunma/unipotentrepn/issues/26) the remaining
 step is the descending chain condition on the ordinary Hausdorff quotient
 before taking either radical. The [Howe work plan](HOWE.md) separates this
 from the irreducible graph assertion.
+The [tensor criterion](../../CombUnipotent/Analysis/ThetaCriterion.lean)
+of [#60](https://github.com/jiajunma/unipotentrepn/issues/60) detects
+each nonzero factor by one convolution. Applying this criterion requires
+the classical trace tensor and the compact chart on the actual cover.
 
 ## External proof obligations for the Rallis decomposition
 
