@@ -79,11 +79,10 @@ theorem off_block (y : R.weyl) (hy : y ∉ R.integralGroup lam) :
     exact hy (by simpa using ht)
   rw [Z.direct,hz,Nat.cast_zero,zero_smul]
 
-variable [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
-    [Fintype (Q.stabilizer lam)] {q : Q.Q} {s : Finset Q.Q} (hs : Points lam q s)
+variable [Fintype (Q.stabilizer lam)] {q : Q.Q} {s : Finset Q.Q} (hs : Points lam q s)
 
 omit N [Fintype (R.integralGroup lam)] [Fintype (Q.stabilizer lam)] in
-include W H in
+include H in
 theorem test_column (hd : R.DominantWeight (lam+q.val)) (v : R.integralGroup lam)
     (hv : Disjoint (R.descents lam v.val) (Q.wall lam q : Set _)) (g : Q.stabilizer lam) :
     ((Z.factors (lam+((Q.action lam).act g q).val)).count
@@ -94,7 +93,7 @@ theorem test_column (hd : R.DominantWeight (lam+q.val)) (v : R.integralGroup lam
   simp only [Q.shift]
   rfl
 
-include W N H in
+include N H in
 theorem integral_test (hd : R.DominantWeight (lam+q.val)) (v : R.integralGroup lam)
     (hv : Disjoint (R.descents lam v.val) (Q.wall lam q : Set _))
     (x : Coh (U.system c.χ lam)) :

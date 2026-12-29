@@ -3868,3 +3868,321 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   quotient. Theorem~\ref{thm:eigenflag_slice_away} supplies
   surjectivity over $D(rs)$. Apply the preceding lemma.
 \end{proof}
+
+\subsection{The complex characters above the top point}
+\label{sec:eigenflag_character_fibre}
+
+\begin{lemma}
+  \label{lem:eigenflag_normalized_fibre}
+  \lean{BMSZ.Orbit.Eigenflag.separates_plane.unique_tensor, BMSZ.Orbit.Eigenflag.plane_line.unique_normalized, BMSZ.Orbit.Eigenflag.plane_line.unique_plane}
+  \lean{BMSZ.Orbit.Eigenflag.central_planes, BMSZ.Orbit.Eigenflag.separates_over.centre, BMSZ.Orbit.Eigenflag.flag_slice_centre, BMSZ.Orbit.Eigenflag.normalized_fibre}
+  \leanok
+  \uses{thm:eigenflag_finite_top_chart,thm:eigenflag_plucker_reconstruction}
+  Over the centred matrix at scalar zero the normalized tensors
+  are in bijection with the actual admissible planes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For every such plane the tests $L$ are a basis of its dual.
+  Take the exterior vector of the dual frame. The bracket at
+  $L$ is one. Change of frame gives uniqueness on the plane
+  and the column reconstruction determines the plane uniquely.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_open_characters}
+  \lean{BMSZ.Orbit.Eigenflag.quotient_character, BMSZ.Orbit.Eigenflag.character_open_ext, BMSZ.Orbit.Eigenflag.character_quotient_open_ext, BMSZ.Orbit.Eigenflag.quotient_character_apply}
+  \lean{BMSZ.Orbit.Eigenflag.projected_character, BMSZ.Orbit.Eigenflag.projected_character_apply, BMSZ.Orbit.Eigenflag.projected_character_ext, BMSZ.Orbit.Eigenflag.centre_character}
+  \lean{BMSZ.Orbit.Eigenflag.slice_class, BMSZ.Orbit.Eigenflag.slice_class_C, BMSZ.Orbit.Eigenflag.slice_character_ext, BMSZ.Orbit.Eigenflag.slice_character_exists}
+  \lean{BMSZ.Orbit.Eigenflag.slice_character_projects, BMSZ.Orbit.Eigenflag.slice_character_point}
+  \lean{BMSZ.Orbit.Eigenflag.tensor_character_unique, BMSZ.Orbit.Eigenflag.index_characters}
+  \leanok
+  \uses{lem:eigenflag_reduced_slice,lem:eigenflag_slice_kernel,thm:eigenflag_finite_image_inclusion}
+  For a complex point of the projected open, the characters
+  of $A_r$ above its evaluation character are exactly the
+  evaluations at normalized tensors in the fibre.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluation descends modulo the vanishing ideal and extends
+  uniquely after inversion of a polynomial nonzero at the
+  point. Conversely a character restricts to evaluation at
+  the prescribed base point. Read its values on the relative
+  variables. The resulting tuple satisfies the vanishing
+  ideal of the normalized incidence, hence belongs to the
+  incidence by closedness. Polynomial evaluation and the
+  uniqueness of extension give back the character.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_character_fibre}
+  \lean{BMSZ.Orbit.Eigenflag.central_planes_nonempty_finite, BMSZ.Orbit.Eigenflag.character_fibre}
+  \leanok
+  \uses{lem:eigenflag_normalized_fibre,lem:eigenflag_open_characters,thm:eigenflag_count}
+  For $\kappa>0$, $\kappa\ge c'_2$, and $T$ with the induced
+  columns, the character fibre over $(0,0)$ is finite,
+  nonempty and indexed without repetition by the planes
+  in Theorem~\ref{thm:eigenflag_count}. For a plane $P$ the
+  corresponding character sends every relative polynomial
+  to its value at $(0,0)$ and the normalized tensor of $P$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The positive cardinality formula gives finiteness and
+  nonemptiness of the indexing set. Use any such plane
+  to place the origin in $Z$, then compose the preceding
+  two bijections. These statements classify characters
+  before passing to completions.
+\end{proof}
+
+\subsection{Comparison with the affine graph chart}
+\label{sec:eigenflag_graph_tensor}
+
+\begin{lemma}
+  \label{lem:eigenflag_bracket_section}
+  \lean{BMSZ.Orbit.Eigenflag.frame_test, BMSZ.Orbit.Eigenflag.separates_plane.section, BMSZ.Orbit.Eigenflag.projection_test}
+  \lean{BMSZ.Orbit.Eigenflag.graph_frame, BMSZ.Orbit.Eigenflag.graph_tensor, BMSZ.Orbit.Eigenflag.graph_frame_test, BMSZ.Orbit.Eigenflag.graph_tensor_test, BMSZ.Orbit.Eigenflag.graph_tensor_line}
+  \leanok
+  \uses{thm:eigenflag_plucker_reconstruction}
+  Suppose $L$ separates the $\kappa$-plane $P$ and choose
+  $v_j\in P$ with $L_i(v_j)=\delta_{ij}$. There exists a
+  section $j:V/P\to V$ of the quotient annihilated by all
+  $L_i$. For $w:P\to V/P$, the graph frame
+  $v_a+jw(v_a)$ has the same test values. Its exterior
+  vector $p(w)$ belongs to the line of the graph and
+  $p(w)(L)=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The projection $H$ given by
+  $H(x)=\sum_a L_a(x)v_a$ fixes $P$ and preserves all
+  tests. Factor $1-H$ through the quotient to obtain the
+  required section. The graph frame therefore has identity
+  test matrix, and the graph has dimension $\kappa$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_tensor_graph_plane}
+  \lean{BMSZ.Orbit.Eigenflag.tensor_frame, BMSZ.Orbit.Eigenflag.tensor_coordinate, BMSZ.Orbit.Eigenflag.tensor_frame_eq, BMSZ.Orbit.Eigenflag.tensor_frame_test, BMSZ.Orbit.Eigenflag.tensor_frame_mem}
+  \lean{BMSZ.Orbit.Eigenflag.tensor_frame_projection, BMSZ.Orbit.Eigenflag.tensor_graph_plane, BMSZ.Orbit.Eigenflag.tensor_coordinate_graph, BMSZ.Orbit.Eigenflag.graph_tensor_coordinate}
+  \leanok
+  \uses{lem:eigenflag_bracket_section,lem:eigenflag_normalized_fibre}
+  On normalized tensors the inverse coordinate is linear.
+  For $p(L)=1$ write $b_a(p)$ for its bracket columns.
+  The corresponding graph map is
+  \[
+     w(p)(x)=\left[\sum_a L_a(x)b_a(p)\right]_{V/P}
+     \qquad(x\in P).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each bracket column is linear in $p$. The vector inside
+  the brackets belongs to the represented plane and projects
+  to $x$ on $P$, since its test values agree with those of $x$.
+  Its image as $x$ varies is the graph of $w(p)$ and has
+  dimension $\kappa$. Thus this graph is the represented
+  plane. Uniqueness of the graph map and of the normalized
+  representative gives both inverse identities.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_graph_slice_equiv}
+  \lean{BMSZ.Orbit.Eigenflag.graph_base, BMSZ.Orbit.Eigenflag.graph_forward, BMSZ.Orbit.Eigenflag.slice_backward, BMSZ.Orbit.Eigenflag.graph_forward_mem, BMSZ.Orbit.Eigenflag.slice_backward_mem}
+  \lean{BMSZ.Orbit.Eigenflag.graph_slice_equiv, BMSZ.Orbit.Eigenflag.graph_forward_left, BMSZ.Orbit.Eigenflag.graph_forward_right}
+  \lean{BMSZ.Orbit.Eigenflag.graph_forward_base, BMSZ.Orbit.Eigenflag.slice_backward_base, BMSZ.Orbit.Eigenflag.graph_forward_zero}
+  \lean{BMSZ.Orbit.Eigenflag.graph_frame_value, BMSZ.Orbit.Eigenflag.graph_tensor_polynomial, BMSZ.Orbit.Eigenflag.graph_base_polynomial}
+  \lean{BMSZ.Orbit.Eigenflag.relative_linear, BMSZ.Orbit.Eigenflag.slice_backward_polynomial}
+  \leanok
+  \uses{lem:eigenflag_tensor_graph_plane,lem:eigenflag_numerator_polynomial}
+  There is a polynomial equivalence between the actual
+  incidence in this graph chart and the entire normalized
+  slice. It fixes the matrix and scalar variables and sends
+  zero in the chart at $P$ to the origin of the base paired
+  with the unique normalized tensor of $P$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the preceding two lemmas, leaving the matrix
+  displacement and the scalar unchanged. Both descriptions
+  therefore impose the same isotropy, eigenvalue and middle
+  conditions. At graph coordinate zero the plane is $P$.
+  Each forward tensor coordinate is polynomial in the affine
+  graph frame by the determinant calculation. Each inverse
+  coordinate splits into a linear form on the base and a
+  linear form on the tensor variables, which gives the
+  relative polynomial explicitly.
+\end{proof}
+
+
+\begin{lemma}
+  \label{lem:eigenflag_evaluation_quotient}
+  \lean{BMSZ.Orbit.Eigenflag.evaluation_quotient_equiv}
+  \lean{BMSZ.Orbit.Eigenflag.relative_substitution, BMSZ.Orbit.Eigenflag.relative_substitution_C, BMSZ.Orbit.Eigenflag.relative_substitution_X, BMSZ.Orbit.Eigenflag.relative_substitution_eval, BMSZ.Orbit.Eigenflag.eval_substitution}
+  \leanok
+  Suppose that the two ideals are precisely the kernels of
+  evaluation on two sets of points. Polynomial substitutions
+  inducing inverse bijections on these sets descend to inverse
+  algebra isomorphisms of the quotients. A substitution on
+  the base coefficients together with images of the extra
+  variables suffices for a relative polynomial algebra.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate each substituted relation at an arbitrary point.
+  It vanishes by the assumed evaluation rule, so the
+  substitution factors through the quotient. The composites
+  agree with the identity on evaluations and hence in the
+  quotient. The formula for a relative substitution follows
+  from the universal property of the polynomial algebra.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_graph_ring_equiv}
+  \lean{BMSZ.Orbit.Eigenflag.graph_substitution, BMSZ.Orbit.Eigenflag.tensor_substitution}
+  \lean{BMSZ.Orbit.Eigenflag.graph_ring, BMSZ.Orbit.Eigenflag.mem_graph_ideal, BMSZ.Orbit.Eigenflag.mem_slice_ideal}
+  \lean{BMSZ.Orbit.Eigenflag.graph_ring_equiv}
+  \leanok
+  \uses{lem:eigenflag_evaluation_quotient,thm:eigenflag_graph_slice_equiv}
+  The coordinate ring of the normalized slice is isomorphic
+  to the graph coordinate ring modulo the ideal of all
+  polynomials vanishing on the incidence. The image of a
+  polynomial class is represented by its substitution along
+  the graph parametrization.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the polynomial descriptions in both directions of the
+  preceding chart equivalence. For the base coefficients
+  use the matrix and scalar components of the graph, then
+  substitute the polynomial coordinates of the tensor.
+  In the other direction use the polynomial inverse
+  coordinates. Each ideal is characterized by vanishing on
+  the corresponding set of points, so the lemma applies.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_based_graph_equiv}
+  \lean{BMSZ.Orbit.Eigenflag.graph_origin_character, BMSZ.Orbit.Eigenflag.graph_origin_of_flag}
+  \lean{BMSZ.Orbit.Eigenflag.based_graph_equiv}
+  \leanok
+  \uses{thm:eigenflag_graph_ring_equiv}
+  At a central admissible plane $P$, the ideal of its
+  normalized tensor over the base origin corresponds to the
+  ideal generated by the graph variables. Every base
+  polynomial is carried to its restriction along the graph.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose the frame of $P$ dual to the separating bracket.
+  The graph origin then maps to the given normalized tensor
+  and the base origin. Evaluation at zero on the graph
+  quotient has kernel the variable ideal. Evaluate the
+  substitution rule on polynomial representatives to
+  identify the two kernels. Applying the same rule to a
+  coefficient polynomial proves the last assertion.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_localization_mod_powers}
+  \lean{BMSZ.Orbit.Eigenflag.localization_mod_powers}
+  \leanok
+  Let $\mathfrak m$ be a maximal ideal of a commutative ring
+  $R$ and let $M$ be a multiplicative set disjoint from it.
+  Write $A=M^{-1}R$. For every $n\geq 0$ the natural map
+  \[
+    R/\mathfrak m^n \longrightarrow
+    A/(\mathfrak m A)^n
+  \]
+  is an isomorphism.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $a$ maps to zero, then $sa\in\mathfrak m^n$ for some
+  $s\in M$. The class of $s$ is a unit modulo
+  $\mathfrak m^n$ by maximality, so $a\in\mathfrak m^n$.
+  For surjectivity, lift an inverse of $s$ from the same
+  quotient to $c\in R$. The class of $b/s$ then comes from
+  $bc$. At $n=0$ both quotients are zero.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_localized_completion_equiv}
+  \lean{BMSZ.Orbit.Eigenflag.completion_of_powers, BMSZ.Orbit.Eigenflag.completion_of_chart}
+  \lean{BMSZ.Orbit.Eigenflag.completion_of_localization, BMSZ.Orbit.Eigenflag.localized_completion_equiv}
+  \leanok
+  \uses{lem:eigenflag_localization_mod_powers}
+  Let $y$ be a $K$-valued point of $A=M^{-1}R$, where $R$
+  is a $K$-algebra. Let $e:R\to B$ be a $K$-algebra
+  isomorphism identifying the contraction of $\ker y$ with
+  an ideal $J$ of $B$. The completion of $A$ at $\ker y$
+  is isomorphic as a $K$-algebra to the $J$-adic completion
+  of $B$. This isomorphism sends the image of every $a\in R$
+  to the image of $e(a)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The restriction of $y$ to $R$ is onto since it preserves
+  constants. Its kernel misses $M$ and extends to $\ker y$.
+  Apply the preceding lemma and the analogous quotient
+  isomorphisms induced by $e$. On representatives these
+  maps commute with the transition maps, so passing to the
+  inverse limits gives two isomorphisms from the completion
+  of $R$ at the contracted ideal. Both preserve the images
+  of constants. Compose the inverse of the first with the
+  second to obtain the asserted formula.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_branch_graph_equiv}
+  \lean{BMSZ.Orbit.Eigenflag.branch_graph_equiv}
+  \leanok
+  \uses{thm:eigenflag_localized_completion_equiv,thm:eigenflag_based_graph_equiv}
+  The completion of the actual normalized slice on the
+  principal open at the character of a flag $P$ is isomorphic
+  to the completed incidence in its graph chart. For any
+  base polynomial $f$, the completed pullback corresponds to
+  the class of any polynomial representing $f$ on the graph.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the given character to the unlocalized slice.
+  The evaluation on each relative polynomial gives the
+  normalized tensor of $P$ above the origin. The isomorphism
+  of chart rings identifies the contracted ideal with the
+  graph variable ideal. Apply the comparison of completions
+  to the powers of the polynomial defining the open and use
+  the substitution formula on base polynomials.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_completed_geometric_branch}
+  \lean{BMSZ.Orbit.Eigenflag.orbit_base_projection, BMSZ.Orbit.Eigenflag.orbit_base_projection_chart, BMSZ.Orbit.Eigenflag.orbit_base_projection_exists}
+  \lean{BMSZ.Orbit.Eigenflag.completed_branch_model}
+  \lean{BMSZ.Orbit.Eigenflag.base_model_scalar, BMSZ.Orbit.Eigenflag.base_model_orbit, BMSZ.Orbit.Eigenflag.base_model_zero}
+  \lean{BMSZ.Orbit.Eigenflag.completed_geometric_branch}
+  \leanok
+  \uses{lem:eigenflag_branch_graph_equiv,thm:eigenflag_completed_incidence}
+  Assume $\kappa>0$ and $\kappa\ge c'_2$. At every flag
+  over the central top matrix, the completed localized slice
+  is a power series ring in the projected orbit directions
+  and the original scalar. One projection works for all the
+  flags. Each representative of the scalar maps to the
+  designated variable of order one and each orbit polynomial
+  maps to its own coordinate variable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restrict a linear retraction onto the orbit directions
+  to the ambient Lie algebra and adjoin the scalar coordinate.
+  Fix polynomial representatives of these linear functions.
+  At $P$ choose a section of the quotient by $P$ in the
+  common kernel of the bracket tests. Pulling back the
+  chosen polynomials gives the projected graph coordinates.
+  Compose the preceding comparison with the inverse of the
+  formal incidence parametrization. The resulting map sends
+  each chosen polynomial to its variable. Polynomial
+  representatives giving the same function on the whole base
+  agree over the infinite field $\mathbf C$. The scalar
+  variable has order one by its monomial expansion.
+\end{proof}

@@ -1,0 +1,64 @@
+\chapter{The half-neutral parameter on the given dual space}
+\label{chap:jams_triple_parameters}
+
+For issue \#544 fix a dual model, an element $E$ of its Lie algebra and a
+partition $\mathbf d$ giving the ranks of the powers of $E$. We compare the
+operator attached to a triple with the two lists in the special action tests.
+The lists store twice the eigenvalues of $H/2$.
+
+\begin{lemma}[One string and its multiplicities]
+  \label{lem:jns_row}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.neutral_row_list, BMSZ.Theory.Paper.JAMS.Family.neutral_row_term, BMSZ.Theory.Paper.JAMS.Family.spectrum_multiset_sum}
+  \leanok
+  \uses{lem:ten_neutral}
+  The entry at $0\le i<m$ of the string $S_m$ is $m-1-2i$. The multiset of this
+  list is the row multiset used in type A. Concatenation over $\mathbf d$ adds
+  the row multisets.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $m=0$ both lists are empty. For positive $m$, enumerate the finite index
+  set in order and compare its entries with the list on the range of length $m$.
+  Induct on $\mathbf d$ to sum the multisets.
+\end{proof}
+
+\begin{lemma}[Coordinates of a given completion]
+  \label{lem:jns_lists}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.linear_string_spectrum, BMSZ.Theory.Paper.JAMS.Family.triple_half_coordinates, BMSZ.Theory.Paper.JAMS.Family.paired_string_spectrum}
+  \leanok
+  \uses{lem:jns_row, thm:jmt_strings}
+  Let $S$ be the concatenation of the $S_m$. The sorted type A list is a
+  permutation of $S$. The other list, expanded by replacing each $a$ by $(a,-a)$
+  and appending a zero in odd dual dimension, is also a permutation of $S$. For
+  every triple with raising element $E$ there is an isomorphism from the given
+  standard space to the row spaces in which $H/2$ acts at $(m,i)$ by the
+  corresponding entry of $S_m$ divided by two.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Sorting preserves the multiset. Pair opposite entries in each string and pair
+  the resulting zero entries, leaving one exactly in odd total dimension. Use the
+  string intertwiner of the given triple and evaluate it at each row and
+  position. Linearity moves the factor $1/2$ through this map.
+\end{proof}
+
+\begin{theorem}[The parameter of the given nilpotent]
+  \label{thm:jns_parameters}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.triple_packet_parameter, BMSZ.Theory.Paper.JAMS.Family.nilpotent_packet_parameter, BMSZ.Theory.Paper.JAMS.Family.linear_triple_parameter}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_triple_parameter}
+  \leanok
+  \uses{lem:jns_lists, thm:dual_completion, lem:jn_signature, def:jams_action}
+  There is such a triple with raising operator exactly $E$. Every completion
+  gives these coordinates and both list comparisons. For a valid type A partition
+  of size $n$ the first list has length $n$. For a native signature of dimension
+  $d$ with its dual orbit and dimension conditions the second list has length
+  $\lfloor d/2\rfloor$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Complete $E$ in the original dual Lie algebra and apply the preceding
+  comparison. The sum of the row lengths gives the linear dimension. The parity
+  and dimension formulas of the signature give the rank for the paired list. The
+  argument uses only the prescribed ranks and applies to both orientations of a
+  very even partition as well as to the zero operator.
+\end{proof}

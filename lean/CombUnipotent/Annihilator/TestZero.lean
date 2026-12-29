@@ -50,10 +50,9 @@ theorem full_zero [Fintype (Q.stabilizer lam)] {q : Q.Q} {s : Finset Q.Q}
 
 variable [H : BMSZ.LocalAssumptions.HighestCharacters Z]
     [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-    [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
     [Fintype (R.integralGroup lam)]
 
-include live H N W in
+include live H N in
 theorem test_zero {q : Q.Q} (hd : R.DominantWeight (lam+q.val))
     (x : Coh (U.system c.χ lam)) (hx : x.val q = 0)
     (v : R.integralGroup lam)
