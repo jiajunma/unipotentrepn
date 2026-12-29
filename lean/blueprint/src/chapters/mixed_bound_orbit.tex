@@ -252,3 +252,64 @@
   by Lemma~\ref{lem:scoped_columns}. Uniqueness makes the result
   valid for every presentation of the maximal stable ideal.
 \end{proof}
+
+\begin{lemma}[JAMS Lemma 4.6 on registered models]
+  \label{lem:bv_registered}
+  \lean{BMSZ.LocalData.dualityModels, BMSZ.LocalAssumptions.barbaschVogan, BMSZ.LocalAssumptions.metaplecticDuality}
+  \lean{BMSZ.Theory.BVDual.Datum.ordinary, BMSZ.Theory.BVDual.Datum.metaplectic, BMSZ.Theory.BVDual.full_formula}
+  \lean{BMSZ.Theory.BVDual.lemma_4_6, BMSZ.Theory.BVDual.any_maximal, BMSZ.Theory.BVDual.registered_ranks}
+  \lean{BMSZ.Theory.BVDual.registered_lower, BMSZ.Theory.BVDual.registered_dimension}
+  \leanok
+  \uses{lem:bv_application,cor:bv_lower}
+  Let the dual partition of the stage have good parity.
+  Assume Duflo uniqueness and register its PBW presentation,
+  complex group action and central character for the two
+  external assertions of Definition~\ref{def:bv_inputs}.
+  Then for the maximal proper stable ideal $I$ of Section~2.1
+  \[
+        \mathcal V(I)=\overline{\mathcal O}
+        =\{x\in\mathfrak g\mid
+             \operatorname{rank} x^i\leq
+             \textstyle\sum_{j>i} c_j(\mathcal O)
+             \text{ for all }i\geq 0\}.
+  \]
+  Here $\mathcal O$ is the orbit of Definition~4.5.
+  Its special orbit supplies the lower inclusion needed for
+  Theorem~\ref{thm:mixed_bound_orbit}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Read the two separately named assertions only on this datum.
+  Lemma~\ref{lem:bv_application} gives the first equality.
+  Lemma~\ref{lem:bv_component} supplies the second, including the
+  empty diagram. Apply Corollary~\ref{cor:bv_lower}. Only the
+  further numerical dimension estimate uses the orbit dimension
+  formula.
+\end{proof}
+
+\begin{corollary}[The ideal on the actual good-parity stage]
+  \label{cor:bv_catalog}
+  \lean{BMSZ.Theory.BVDual.on_chart, BMSZ.Theory.BVDual.chart_formula, BMSZ.Theory.BVDual.registered_estimates}
+  \lean{BMSZ.Theory.BVDual.chosen_core, BMSZ.Theory.BVDual.catalog_formula, BMSZ.Theory.BVDual.catalog_lower}
+  \lean{BMSZ.Theory.BVDual.catalog_bounded}
+  \leanok
+  \uses{lem:bv_registered,lem:bv_stable,thm:mixed_bound_orbit,thm:mixed_bound_geometry}
+  The same formula holds for the ideal of a Harish-Chandra chart
+  and for the chosen ideal in the catalog of good-parity parameters,
+  under the registration of Lemma~\ref{lem:bv_registered}.
+  With the orbit dimension bounds and the compact-finite
+  saturation inclusion, the catalog satisfies the annihilator
+  criterion for bounded irreducible representations.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Good parity retains all rows. The chart therefore uses its
+  ordinary branch, whose maximal ideal is the stable core.
+  For the catalog the chosen ideal is the first extension
+  by construction. Lemma~\ref{lem:bv_stable} identifies the
+  two descriptions. Apply Lemma~\ref{lem:bv_registered} at
+  the catalog parameter. Its lower inclusion supplies precisely
+  the remaining geometric hypothesis of the good case of
+  Theorem~\ref{thm:mixed_bound_orbit}, giving the criterion
+  by Theorem~\ref{thm:mixed_bound_geometry}.
+\end{proof}
