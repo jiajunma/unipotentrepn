@@ -779,6 +779,13 @@ import CombUnipotent.Symmetric.MarkedFactors
 import CombUnipotent.Symmetric.MarkedModules
 import CombUnipotent.Symmetric.MarkedRoots
 import CombUnipotent.Symmetric.MarkedWeyl
+import CombUnipotent.Symmetric.MarkedImaginary
+import CombUnipotent.Symmetric.MarkedChamber
+import CombUnipotent.Symmetric.MarkedReflections
+import CombUnipotent.Symmetric.MarkedOrientation
+import CombUnipotent.Symmetric.MarkedSplitting
+import CombUnipotent.Symmetric.MarkedSign
+import CombUnipotent.Symmetric.MarkedSignUnits
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
