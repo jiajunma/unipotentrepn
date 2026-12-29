@@ -51,17 +51,17 @@ variable [A : BMSZ.LocalAssumptions.RootAndCentre R]
 theorem cutoff_iff (live : ∀ i, Nontrivial (M i).V) (q : Q.Q)
     (hr : R.RegularWeight (lam+q.val)) (S : Set (Dual ℂ D.L)) :
     P.familyAV c lam x ⊆ S ↔ classAV M (x.val q) ⊆ S := by
-  have := A.geometry.finite
+  have := R.root_geometry.finite
   let : Fintype R.weyl := Fintype.ofFinite _
   let w := P.invariant c lam A.centre.2 T.invariantCharacters
   let Y := P.coefficients c lam w
-  let U := P.shifts c lam w A.geometry A.centre.2 C.orbits live
-  have hd := P.diagonal c lam w A.geometry A.centre.2 C.orbits live
+  let U := P.shifts c lam w R.root_geometry A.centre.2 C.orbits live
+  have hd := P.diagonal c lam w R.root_geometry A.centre.2 C.orbits live
   rw [familyAV,Set.iUnion_subset_iff]
   simp_rw [classAV_subset]
   exact (mem_families (P := chart w) (Y.space S) x).symm.trans
     (U.all_iff (Y.space S) (Y.tensor_stable S) (Y.projection_stable S U hd)
-      (Q.free lam A.geometry hr) x)
+      (Q.free lam R.root_geometry hr) x)
 
 theorem regular_AV (live : ∀ i, Nontrivial (M i).V)
     (q : Q.Q) (hr : R.RegularWeight (lam+q.val)) :
@@ -104,21 +104,21 @@ theorem cutoff_span (S : Set (Dual ℂ D.L)) (q : Q.Q) (hr : R.RegularWeight (la
     (hd : R.DominantWeight (lam+q.val)) :
     Y.CohS S P c lam = basal (V := Coh (P.system c.χ lam)) (Z.irreducible P c lam)
       {u | D.pbw.av (Y.obj (Z.label (u.val (lam+q.val)))) ⊆ S} := by
-  have := A.geometry.finite
+  have := R.root_geometry.finite
   let : Fintype R.weyl := Fintype.ofFinite _
   let w := P.invariant c lam A.centre.2 T.invariantCharacters
   let U := P.coefficients c lam w
   let X := fun u : R.weyl ↦ Y.obj (Z.label (u.val (lam+q.val)))
   let E : U.Regular (Z.irreducible P c lam) q X :=
-    { regular := Q.free lam A.geometry hr
-      label := Z.orbit c A.geometry (H.classification c) _ hr
+    { regular := Q.free lam R.root_geometry hr
+      label := Z.orbit c R.root_geometry (H.classification c) _ hr
       hit := fun u ↦ Z.eq_3_5 P c lam u q hr hd
       agrees := fun _ ↦ rfl }
   have he : Y.CohS S P c lam = U.cutoff S := by
     ext x
     rw [Y.mem_CohS,Coefficients.cutoff,mem_families,Y.KS_eq]
     rfl
-  exact he.trans (E.criterion S _ (P.diagonal c lam w A.geometry A.centre.2 C.orbits
+  exact he.trans (E.criterion S _ (P.diagonal c lam w R.root_geometry A.centre.2 C.orbits
     (fun i ↦ (Y.simple i).1)))
 
 

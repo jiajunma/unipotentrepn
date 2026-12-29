@@ -68,7 +68,7 @@ theorem occurs_iff (u : R.weyl) (S : Submodule ℂ (B.h → ℂ))
     Z.occursIn P c lam u S ↔
     ∃ f : ((rightAction P c lam).subrepresentation _ (Z.double_stable P c lam u)).IntertwiningMap
       ((integralPolys R lam).subrepresentation S hs).dual, f ≠ 0 := by
-  have := A.geometry.finite
+  have := R.root_geometry.finite
   exact Detects.iff_hom (E := Coh (P.system c.χ lam)) (Z.double_stable P c lam u) hs
 
 /-- The d-th symmetric power has nonzero Hom from the span to its dual. -/

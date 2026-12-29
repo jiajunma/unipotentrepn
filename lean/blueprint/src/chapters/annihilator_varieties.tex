@@ -526,12 +526,12 @@
 
 \begin{definition}[External character and category statements]
   \label{def:av_character_inputs}
-  \lean{BMSZ.Counting.Continuation.AV.Standards, BMSZ.LocalAssumptions.RootAndCentre, BMSZ.LocalAssumptions.FiniteCharacters, BMSZ.LocalAssumptions.HighestCategory, BMSZ.LocalAssumptions.HighestCharacters, BMSZ.Counting.Continuation.AV.weightSum, BMSZ.Counting.Continuation.AV.InvariantCharacters, BMSZ.Counting.Continuation.AV.OrbitCharacters, BMSZ.Counting.Continuation.AV.Standards.verma, BMSZ.Counting.Continuation.AV.Standards.simple, BMSZ.Counting.Continuation.AV.Standards.Classification, BMSZ.Counting.Continuation.AV.Standards.Triangular, BMSZ.Counting.Continuation.AV.Standards.TensorIdentity, BMSZ.Counting.Continuation.AV.FiniteHighest, BMSZ.Counting.Continuation.AV.HighestExistence, BMSZ.Counting.Continuation.AV.TensorExistence, BMSZ.LocalAssumptions.RootAndCentre.geometry, BMSZ.LocalAssumptions.RootAndCentre.centre, BMSZ.LocalAssumptions.FiniteCharacters.orbits, BMSZ.LocalAssumptions.HighestCategory.existence, BMSZ.LocalAssumptions.HighestCategory.tensors, BMSZ.LocalAssumptions.HighestCharacters.classification, BMSZ.LocalAssumptions.HighestCharacters.triangular, BMSZ.LocalAssumptions.HighestCharacters.tensor}
+  \lean{BMSZ.Counting.Continuation.AV.Standards, BMSZ.LocalAssumptions.RootAndCentre, BMSZ.LocalAssumptions.FiniteCharacters, BMSZ.LocalAssumptions.HighestCategory, BMSZ.LocalAssumptions.HighestCharacters, BMSZ.Counting.Continuation.AV.weightSum, BMSZ.Counting.Continuation.AV.InvariantCharacters, BMSZ.Counting.Continuation.AV.OrbitCharacters, BMSZ.Counting.Continuation.AV.Standards.verma, BMSZ.Counting.Continuation.AV.Standards.simple, BMSZ.Counting.Continuation.AV.Standards.Classification, BMSZ.Counting.Continuation.AV.Standards.Triangular, BMSZ.Counting.Continuation.AV.Standards.TensorIdentity, BMSZ.Counting.Continuation.AV.FiniteHighest, BMSZ.Counting.Continuation.AV.HighestExistence, BMSZ.Counting.Continuation.AV.TensorExistence, BMSZ.LocalAssumptions.RootAndCentre.centre, BMSZ.LocalAssumptions.FiniteCharacters.orbits, BMSZ.LocalAssumptions.HighestCategory.existence, BMSZ.LocalAssumptions.HighestCategory.tensors, BMSZ.LocalAssumptions.HighestCharacters.classification, BMSZ.LocalAssumptions.HighestCharacters.triangular, BMSZ.LocalAssumptions.HighestCharacters.tensor}
   \leanok
   \uses{lem:av_centre,def:av_blocks}
-  The root geometry statement includes freeness at regular weights,
-  regularity of $2\rho$, a regular dominant translate and the
-  root-lattice stabilizer. The centre theorem asserts existence,
+  Theorem~\ref{thm:av_root_geometry} supplies all five root geometry
+  conclusions on the given flag. The registered input
+  \texttt{RootAndCentre} now has just the centre field. It asserts existence,
   uniqueness and Weyl separation in Verma normalization. Finite
   characters are required to span the distinct orbit sums.
   Their Weyl invariance is proved below.
@@ -679,7 +679,7 @@
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_pos, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_inv, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_sub, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_neg, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_reflect, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_comm, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_dom, BMSZ.Counting.Continuation.AV.RootGeometry.hasDominant}
   \leanok
   \uses{lem:av_centre,lem:av_groups}
-  Assuming the root geometry statement and given an admissible
+  By Theorem~\ref{thm:av_root_geometry}, given an admissible
   lattice, every complex weight has a dominant Weyl translate
   in the sense of (3.3).
 \end{lemma}
@@ -784,7 +784,7 @@
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.DominantModules.weight_flag, BMSZ.Counting.Continuation.AV.Tensors.orbitCharacters_of_dominantModules}
   \leanok
   \uses{def:av_highest,lem:av_orbit_leading}
-  Assume the root geometry of issue \#28 and the following finite
+  Use Theorem~\ref{thm:av_root_geometry} and assume the following finite
   highest weight theorem of issue \#155. For each integral dominant
   $\delta$ there is a simple quotient at Verma parameter
   $\delta+\rho$ with a finite simultaneous Cartan eigenbasis.
@@ -1016,13 +1016,61 @@
   follows by multiplying the positive real part by $m+1$.
 \end{proof}
 
+\begin{lemma}[Termination of strings at simple roots]
+  \label{lem:av_simple_limit}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.lower_power_weight, BMSZ.Counting.Continuation.AV.Flag.Roots.lower_power_singular}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.simple_limit, BMSZ.Counting.Continuation.AV.Flag.Roots.integrable_pair}
+  \leanok
+  \uses{lem:av_singular_relations,lem:av_string_generators,lem:av_simple_lowering,lem:av_finite_support,lem:av_root_string,lem:av_root_nilpotent}
+  Let $v$ be a highest vector in the simple quotient at
+  $\delta+\rho$. For a simple root $\alpha$ with
+  $\delta(\alpha^\vee)=m\in\mathbb N$, one has $F_\alpha^{m+1}v=0$.
+  When $\delta$ is integral dominant, both operators in every
+  normalized simple root pair act locally nilpotently.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The candidate $w=F_\alpha^{m+1}v$ has weight
+  $\mu=\delta-(m+1)\alpha$. The primitive string calculation kills
+  $w$ under $E_\alpha$ and hence under the whole positive root line.
+  Every other positive root line kills $w$ by simple lowering.
+  If $w$ were nonzero, simplicity would make it cyclic, and its
+  Verma relations would present the same simple module as a
+  quotient at $\mu+\rho$. On a strictly positive Cartan direction
+  the weight bound of this quotient excludes $\delta$, a contradiction.
+  For integral dominant $\delta$ each simple coroot has a natural
+  value, and both root operators kill $v$ after taking suitable
+  powers. Local nilpotence extends from $v$ to the module by the
+  root commutator argument.
+\end{proof}
+
+\begin{lemma}[Integral support and reduction to simple reflections]
+  \label{lem:av_integral_support}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.difference_lattice, BMSZ.Counting.Continuation.AV.Flag.Roots.sub_integral_lattice, BMSZ.Counting.Continuation.AV.Flag.Roots.support_of_simple}
+  \leanok
+  \uses{lem:av_string_generators,lem:av_root_integer,lem:av_finite_support}
+  In the simple highest quotient at $\delta+\rho$, every weight
+  differs from $\delta$ by a root lattice element. Thus for integral
+  $\delta$ all weights are integral. To prove that the support is
+  stable under the Weyl group it suffices to prove stability under
+  each ordinary simple reflection.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A lowering monomial gives the difference of weights as a sum
+  of positive roots. On any coroot, subtract the resulting integer
+  from the value of $\delta$. For the last assertion apply subgroup
+  induction to the stabilizing property, using simple generation
+  on the full Cartan dual and involutivity of each reflection.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
   \leanok
   \uses{def:av_character_inputs,lem:av_two_shifts,lem:av_centre,prop:av_regular_cut}
-  For a product presentation by nonzero modules, assume root
-  geometry, central orbit separation, character invariance and
+  For a product presentation by nonzero modules,
+  assume central orbit separation, character invariance and
   virtual orbit sums. Evaluation on the space of solutions of
   (3.1) and the tensor equations is injective at every regular
   point, on any allowed lattice.
@@ -1081,7 +1129,7 @@
   \leanok
   \uses{lem:av_scalar,lem:av_lift,prop:av_injective,lem:av_nested,thm:av_invariant}
   Use a realization by simple labels, cyclic Verma quotients and
-  tensor products as above. Assume root geometry, the centre
+  tensor products as above. Assume the centre
   orbit theorem, virtual orbit sums,
   highest weight classification, triangularity and the Verma
   tensor identity. Then the families
@@ -1131,7 +1179,7 @@
   \uses{thm:av_verma_families,lem:av_dominance,def:av_verma_test,lem:av_average}
   Use the specified Harish-Chandra class setting, the lattice
   $Q_\iota$ and a common tensor presentation of the two
-  Grothendieck spaces. Assume root geometry, the centre orbit
+  Grothendieck spaces. Assume the centre orbit
   theorem, virtual orbit sums, the
   Verma tensor identity and the dominant Verma test.
   Evaluation is surjective everywhere and bijective at every
@@ -1294,9 +1342,8 @@
   \leanok
   \uses{def:av_composition,def:av_character_inputs,lem:av_root_images}
   The root lattice is admissible. Its coset stabilizer
-  is the integral Weyl group under the stabilizer input of
-  \#28. Every right coset has a representative in (3.8)
-  under the finiteness and dominant direction hypotheses of \#28.
+  is the integral Weyl group by Theorem~\ref{thm:av_root_geometry}.
+  Every right coset has a representative in (3.8).
 \end{lemma}
 \begin{proof}
   \leanok
@@ -1371,6 +1418,54 @@
   argument extends this equality to each simple of the
   block. Read its Verma coefficients. Both $d$ and its
   inverse now give edges in the left cell relation.
+\end{proof}
+
+\begin{lemma}[Existence of a surviving lift]
+  \label{lem:av_wall_minimum}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.on_wall, BMSZ.Counting.Continuation.AV.Flag.Roots.wall_minimum, BMSZ.Counting.Continuation.AV.Flag.Roots.negative_on_simples}
+  \leanok
+  \uses{def:av_composition,lem:av_root_images,lem:av_dominance,thm:av_root_geometry}
+  For $\nu=\lambda+q$ in any of the prescribed lattices translated
+  by $\lambda$, every fibre of $w\mapsto w\nu$ contains an element
+  $v$ whose descent set is disjoint from the wall group. Such a
+  $v$ sends each vanishing simple integral root to a negative root.
+  Existence holds without assuming dominance of $\nu$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take a regular dominant root lattice direction $x$. In a fixed
+  fibre minimize the real invariant pairing of $vx$ with $x$.
+  A reflection about $\alpha$ fixes $\nu$ exactly when
+  $\nu(\alpha^\vee)=0$, since $\alpha$ is nonzero. In that case
+  replacing $v$ with $vs_\alpha$ stays in the fibre and subtracts
+  $x(\alpha^\vee)$ times the pairing of $v\alpha$ with $x$.
+  For positive $\alpha$ this integer is positive, so $v\alpha$
+  cannot be positive. Conversely, disjointness applied to a
+  vanishing simple integral reflection excludes its positive
+  image, and the root image theorem gives the negative sign.
+\end{proof}
+
+\begin{lemma}[Detecting and leaving the singular walls]
+  \label{lem:av_wall_perturbation}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.wall_pairing_test, BMSZ.Counting.Continuation.AV.Flag.Roots.regular_perturbation, BMSZ.Counting.Continuation.AV.Flag.Roots.cyclic_sum_fixed}
+  \leanok
+  \uses{lem:av_dominance,lem:av_singular_relations}
+  At a dominant parameter $z$, the real pairing with an integral
+  positive root is nonnegative and vanishes exactly when the
+  coroot value vanishes. If $p$ is nonzero on all such vanishing
+  coroots, some $z+tp$ with $t\in\mathbb C$ is regular.
+  For $g^n=1$, the sum of the first $n$ iterates of any weight is
+  fixed by $g$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Dominance makes the integral coroot value a natural number.
+  Twice the real pairing is this number times the positive squared
+  length of the root. For the perturbation avoid the finitely many
+  ratios $-z(\alpha^\vee)/p(\alpha^\vee)$ with nonzero denominator.
+  If the denominator vanishes, the numerator does not.
+  The cyclic sum is invariant because the last term after shifting
+  the indices equals the original first term.
 \end{proof}
 
 \begin{lemma}[Evaluation on the wall, Counting 3.15]
@@ -1886,8 +1981,10 @@
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_add, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_neg_left, BMSZ.Counting.Continuation.AV.Flag.Roots.extend_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.fixes_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.generated}
   \leanok
   \uses{lem:av_root_integer,def:av_twist,lem:av_integral,lem:av_dominance,lem:av_root_images}
-  Under the root geometry statement (\#28), the simple positive reflections
-  generate the ambient Weyl group (\#68).
+  The simple positive reflections generate the ambient Weyl
+  group on the full Cartan dual (\#68). This includes the empty
+  root system. Theorem~\ref{thm:av_root_geometry} supplies the
+  geometric hypotheses in the generation argument.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -2032,7 +2129,7 @@
   \lean{BMSZ.Counting.Continuation.AV.SeparatingRows, BMSZ.Counting.Continuation.AV.sum_delta, BMSZ.Counting.Continuation.AV.weightSum_coord, BMSZ.Counting.Continuation.AV.sum_hits, BMSZ.Counting.Continuation.AV.sum_over_labels, BMSZ.Counting.Continuation.AV.SeparatingRows.kernel, BMSZ.Counting.Continuation.AV.cancel_rows, BMSZ.Counting.Continuation.AV.cancel_classes, BMSZ.Counting.Continuation.AV.Standards.pointLabel, BMSZ.Counting.Continuation.AV.Standards.point_injective, BMSZ.Counting.Continuation.AV.Standards.factor_label, BMSZ.Counting.Continuation.AV.Standards.verma_points, BMSZ.Counting.Continuation.AV.Standards.top_read, BMSZ.Counting.Continuation.AV.Standards.weight_entry, BMSZ.Counting.Continuation.AV.Standards.tensor_column}
   \leanok
   \uses{def:av_splitting,def:av_character_inputs}
-  Assume root geometry, the central orbit theorem,
+  Assume the central orbit theorem,
   the highest weight character results, linkage and \#85.
   With $d(z,y)=[M(z):L(y)]$ one has
   \[
@@ -2060,7 +2157,7 @@
   \lean{BMSZ.Counting.Continuation.AV.Points.index, BMSZ.Counting.Continuation.AV.Points.exists_points, BMSZ.Counting.Continuation.AV.Points.mem, BMSZ.Counting.Continuation.AV.Points.separated, BMSZ.Counting.Continuation.AV.Points.separate_rows, BMSZ.Counting.Continuation.AV.Tensors.count_translate, BMSZ.Counting.Continuation.AV.Products.project_tensor, BMSZ.Counting.Continuation.AV.Flag.Roots.strictly_dominant, BMSZ.Counting.Continuation.AV.Flag.Roots.dominant_shift, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular_ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.auxiliary}
   \leanok
   \uses{lem:av_two_shifts,lem:av_dominance,thm:av_invariant}
-  Assume root geometry, the central orbit theorem and virtual
+  Assume the central orbit theorem and virtual
   orbit characters. One can choose $\eta$ regular dominant
   with the rows $w$ separating. For a coherent family $\Psi$,
   at every regular output one has
@@ -2231,8 +2328,8 @@
   \lean{BMSZ.Counting.Continuation.AV.Products.regular_zero, BMSZ.Counting.Continuation.AV.RealProducts.transfer_test, BMSZ.Counting.Continuation.AV.RealProducts.regular_transfer, BMSZ.Counting.Continuation.AV.RealProducts.positive_test, BMSZ.Counting.Continuation.AV.RealProducts.match_reach, BMSZ.Counting.Continuation.AV.RealProducts.match_regular, BMSZ.Counting.Continuation.AV.RealProducts.regular_match}
   \leanok
   \uses{lem:av_regular_simple,lem:av_integral_test,prop:av_primitive_live}
-  Assume in addition the wall and comparison inputs, root
-  images, twisting and Duflo. For each regular simple family
+  Use Lemma~\ref{lem:av_root_images} and assume in addition
+  the wall and comparison inputs, twisting and Duflo. For each regular simple family
   a single integral highest weight label matches the pair
   annihilator at every regular dominant point in $\Lambda$.
   The integral tests take each basis element to a genuine class
@@ -2649,8 +2746,8 @@
   \leanok
   \uses{lem:av_two_shifts}
   In degree $d$, take the span of powers $x\mapsto\nu(x)^d$
-  at all regular dominant $\nu\in\lambda+Q$. Under the root
-  geometry hypotheses it contains the powers of every element
+  at all regular dominant $\nu\in\lambda+Q$. By
+  Theorem~\ref{thm:av_root_geometry} this span contains the powers of every element
   of the complex span of $Q$. The latter homogeneous space is
   finite dimensional.
 \end{lemma}
@@ -2877,7 +2974,8 @@
   Let $X$ be generated by a highest weight vector $v$ with the
   stipulated Borel relations. If the annihilator variety is
   $\overline O$, the dimension of the cyclic support on $v$ is
-  $d(O)$ under the four slice, filtration and root inputs.
+  $d(O)$ under the four hypotheses on slices, cyclic growth,
+  negative generation and the height bound.
   Every closed irreducible subset of maximal dimension in the
   cyclic support is a closed orbital piece for $O$.
 \end{lemma}
@@ -2896,7 +2994,7 @@
   \lean{BMSZ.Counting.Continuation.AV.Standards.supportOrbit, BMSZ.Counting.Continuation.AV.Standards.hasOrbit, BMSZ.Counting.Continuation.AV.Standards.orbit_spec, BMSZ.Counting.Continuation.AV.Standards.regular_support, BMSZ.Counting.Continuation.AV.Standards.singular_support, BMSZ.Counting.Continuation.AV.Standards.orbit_below, BMSZ.Counting.Continuation.AV.Standards.half_mono, BMSZ.Counting.Continuation.AV.Standards.orbit_of_half, BMSZ.Counting.Continuation.AV.Standards.orbit_equal, BMSZ.Counting.Continuation.AV.Standards.strict_half}
   \leanok
   \uses{def:av_orbit_input,lem:av_double,lem:av_singular_support,prop:av_strict}
-  Under the highest weight, root, centre and primitive orbit
+  Under the highest weight, centre and primitive orbit
   inputs the support of a simple coherent family is the closure
   of a nilpotent orbit. Its regular values have this variety,
   as do surviving singular values under the wall inputs.
@@ -2941,7 +3039,7 @@
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.PositiveDirection, BMSZ.Counting.Continuation.AV.Flag.Roots.direction, BMSZ.Counting.Continuation.AV.Flag.Roots.direction_eval, BMSZ.Counting.Continuation.AV.Flag.Roots.normalized, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_direction, BMSZ.Counting.Continuation.AV.Flag.Roots.rightBracket, BMSZ.Counting.Continuation.AV.Flag.Roots.right_weight, BMSZ.Counting.Continuation.AV.Flag.Roots.iter_gen, BMSZ.Counting.Continuation.AV.Flag.Roots.height_of_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.height_bound}
   \leanok
   \uses{lem:av_iter_degree,def:av_orbit_input}
-  Under the root geometry input and with the given intermediate
+  By Theorem~\ref{thm:av_root_geometry}, for the given intermediate
   lattice, the height assertion of \#144 holds on all of $U$,
   including the centre. Only the existence of a Cartan direction
   positive on the positive roots is needed for the operator step.
@@ -3012,8 +3110,7 @@
   of the cyclic module grows at most as $(n+1)^d$, where $d$
   is the dimension of the cyclic support (\#142). Consequently
   the top component result needs only negative word generation
-  and the orbital slice theorem, given the root geometry and
-  the intermediate lattice.
+  and the orbital slice theorem for the given intermediate lattice.
 \end{proposition}
 \begin{proof}
   \leanok
@@ -3143,7 +3240,7 @@
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.positive_of_geometry, BMSZ.Counting.Continuation.AV.Flag.Roots.total_zero, BMSZ.Counting.Continuation.AV.Flag.Roots.total_add, BMSZ.Counting.Continuation.AV.Flag.Roots.total_re, BMSZ.Counting.Continuation.AV.Flag.Roots.exponent_le, BMSZ.Counting.Continuation.AV.Flag.Roots.total_pos, BMSZ.Counting.Continuation.AV.Flag.Roots.total_eq_zero, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_exponents, BMSZ.Counting.Continuation.AV.Flag.Roots.antisymm_total, BMSZ.Counting.Continuation.AV.Flag.Roots.empty_of_zero, BMSZ.Counting.Continuation.AV.Flag.Roots.line, BMSZ.Counting.Continuation.AV.Flag.Roots.simple_line, BMSZ.Counting.Continuation.AV.Standards.generator_ne, BMSZ.Counting.Continuation.AV.Standards.head_sum}
   \leanok
   \uses{lem:av_weight_layer, lem:av_weight_linkage}
-  A normalized positive direction exists under root geometry,
+  A normalized positive direction exists by Theorem~\ref{thm:av_root_geometry},
   independently of a choice of lattice. Each fibre of the
   positive root sum map on exponents is finite. Under negative
   generation the highest weight space of a nonzero cyclic highest
@@ -3484,7 +3581,7 @@
   In any given Verma presentation the label of every
   constituent differs from the parameter by a root lattice
   element (\#44). This supplies the linkage input in 3.5.
-  The direct coset test uses only root geometry. The inverse
+  The direct coset test uses Theorem~\ref{thm:av_root_geometry}. The inverse
   formula retains the basis, translation and block comparison
   hypotheses. For a cyclic highest quotient a positive direction
   suffices for the growth inequality. The slice theorem
@@ -3601,11 +3698,11 @@
   \uses{lem:av_unique_head,prop:av_ordered,thm:av_verma_families}
   The simple labels are bijective on all normalized weights
   and carry the character of any given normalized central
-  system (\#34). With root geometry and the orbit criterion,
+  system (\#34). With the orbit criterion,
   $w\mapsto [L(w\nu)]$ gives a basis of the full central
   block at a regular $\nu$. Finiteness of $W$ and the centre theorem give
   triangularity. The Verma basis in (3.4) thus requires only
-  the specified root and centre inputs, the orbit characters
+  the specified centre input, the orbit characters
   and the tensor identity for the given products.
 \end{theorem}
 \begin{proof}
@@ -3976,7 +4073,7 @@
   ideal of the Verma module of highest weight $\nu-\rho$.
   Hence the centre theorem is equivalent to its Weyl orbit
   criterion. Under this criterion the highest character
-  inputs hold. With root geometry and orbit characters one
+  inputs hold. With orbit characters one
   gets (3.4) for the resulting canonical system.
 \end{theorem}
 \begin{proof}

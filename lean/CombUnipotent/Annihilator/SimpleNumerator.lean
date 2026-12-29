@@ -49,7 +49,7 @@ theorem denominator_simple [L : BMSZ.LocalAssumptions.OrdinaryBasis R]
   funext μ
   rw [Finset.sum_apply,sum_apply]
   exact Finset.sum_congr rfl fun v _ ↦ by
-    rw [map_smul,map_smul,Pi.smul_apply,Z.verma_difference (R.positive_of_geometry A.geometry),
+    rw [map_smul,map_smul,Pi.smul_apply,Z.verma_difference (R.positive_of_geometry R.root_geometry),
       Finsupp.smul_apply,B.delta]
 
 theorem terms (u : R.weyl) (ν : B.Weight) (d : ℕ) :
@@ -66,7 +66,7 @@ theorem moment_simple [L : BMSZ.LocalAssumptions.OrdinaryBasis R]
     (hd : R.DominantWeight (lam+q.val)) (d : ℕ) :
     B.moment (R.denominator (R.profile (Y.obj (Z.label (u.val (lam+q.val)))))) d =
       Z.numerator P c lam u d (lam+q.val) := by
-  have := A.geometry.finite
+  have := R.root_geometry.finite
   let : Fintype R.weyl := Fintype.ofFinite _
   rw [Z.denominator_simple P c lam u q hr hd,B.moment_fin,Z.terms]
 
