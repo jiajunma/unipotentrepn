@@ -136,6 +136,71 @@ multiplicities on the entire set of irreducibles.
   The same argument allows empty blocks.
 \end{proof}
 
+\begin{lemma}[The compact subspace in eigenline coordinates]
+  \label{lem:am_compact}
+  \lean{BMSZ.Counting.Symmetric.Marked.compactPart, BMSZ.Counting.Symmetric.Marked.mem_compactPart, BMSZ.Counting.Symmetric.Marked.axis, BMSZ.Counting.Symmetric.Marked.coroot, BMSZ.Counting.Symmetric.Marked.imaginary, BMSZ.Counting.Symmetric.Marked.partner_eq, BMSZ.Counting.Symmetric.Marked.axis_partner}
+  \lean{BMSZ.Counting.Symmetric.Marked.axis_mem, BMSZ.Counting.Symmetric.Marked.coroot_one, BMSZ.Counting.Symmetric.Marked.coroot_neg, BMSZ.Counting.Symmetric.Marked.linear_iff, BMSZ.Counting.Symmetric.Marked.unitary_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.bare, BMSZ.Counting.Symmetric.Marked.mem_bare, BMSZ.Counting.Symmetric.Marked.stab_le, BMSZ.Counting.Symmetric.Marked.axis_pull, BMSZ.Counting.Symmetric.Marked.coroot_pull, BMSZ.Counting.Symmetric.Marked.pair_sum_mem, BMSZ.Counting.Symmetric.Marked.linear_transport}
+  \lean{BMSZ.Counting.Symmetric.Marked.unitary_transport, BMSZ.Counting.Symmetric.Marked.compact_transport_iff, BMSZ.Counting.Symmetric.Marked.compact_stabilizer, BMSZ.Counting.Symmetric.Marked.sign_restrict}
+  \leanok
+  \uses{def:am_marked}
+  Let $\tau$ denote the involution. In the linear case take the
+  subspace $v_{\tau i}=-v_i$ and in the unitary case take
+  $v_{\tau i}=v_i$. A coroot $e_i-e_j$, $i\ne j$, belongs to the
+  first subspace precisely when $j=\tau i$, and to the second
+  precisely when both indices are fixed. In either case a
+  permutation carries one such subspace to another exactly when
+  it intertwines their involutions. In particular the stabilizer
+  of the subspace is the centralizer of $\tau$ before marking.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the relations on the two nonzero entries of the coroot.
+  This recovers each nontrivial pair in the linear case. In the
+  unitary case the coordinate vectors in the subspace recover the
+  fixed letters. For a moved letter $i$ transport
+  $e_i+e_{\tau i}$ to recover its partner. Conversely, an
+  intertwining permutation preserves the defining relations.
+\end{proof}
+
+\begin{proposition}[The marked orbit sums in Counting 7.1--7.3]
+  \label{prop:am_marked_sums}
+  \lean{BMSZ.Counting.Symmetric.Marked.finite, BMSZ.Counting.Symmetric.Marked.restrict_transport, BMSZ.Counting.Symmetric.Marked.sign_transport, BMSZ.Counting.Symmetric.Marked.Realizes.equiv, BMSZ.Counting.Symmetric.Marked.Realizes.equiv_val, BMSZ.Counting.Symmetric.Marked.Realizes.equiv_sign, BMSZ.Counting.Symmetric.Marked.Classes}
+  \lean{BMSZ.Counting.Symmetric.Marked.orbitClass, BMSZ.Counting.Symmetric.Marked.class_eq, BMSZ.Counting.Symmetric.Marked.representative, BMSZ.Counting.Symmetric.Marked.table, BMSZ.Counting.Symmetric.Marked.indices, BMSZ.Counting.Symmetric.Marked.charts}
+  \lean{BMSZ.Counting.Symmetric.Marked.unrestricted, BMSZ.Counting.Symmetric.Marked.atSignature, BMSZ.Counting.Symmetric.Marked.perfect, BMSZ.Counting.Symmetric.Marked.perfect.no_solo, BMSZ.Counting.Symmetric.Marked.perfect.rank, BMSZ.Counting.Symmetric.Marked.perfect.signature, BMSZ.Counting.Symmetric.Marked.perfect.same}
+  \lean{BMSZ.Counting.Symmetric.Marked.perfect_paired, BMSZ.Counting.Symmetric.Marked.perfect_iff_even, BMSZ.Counting.Symmetric.Marked.signature_iff, BMSZ.Counting.Symmetric.Marked.realCharts, BMSZ.Counting.Symmetric.Marked.unitaryCharts, BMSZ.Counting.Symmetric.Marked.pairedCharts, BMSZ.Counting.Symmetric.Marked.evenCharts}
+  \lean{BMSZ.Counting.Symmetric.Marked.summand, BMSZ.Counting.Symmetric.Marked.orbitRep, BMSZ.Counting.Symmetric.Marked.orbitRep_standard, BMSZ.Counting.Symmetric.Marked.standard_iff, BMSZ.Counting.Symmetric.Marked.factor, BMSZ.Counting.Symmetric.Marked.real_iso, BMSZ.Counting.Symmetric.Marked.quaternionic_iso}
+  \lean{BMSZ.Counting.Symmetric.Marked.bad_unitary_iso, BMSZ.Counting.Symmetric.Marked.good_unitary_iso}
+  \leanok
+  \uses{prop:am_marked, lem:cross_ind}
+  Form a representation of $S_l$ by choosing one marked involution
+  per orbit and inducing its stabilizer character. For the character
+  on moved letters, the sum over all orbits gives the real linear
+  module of Proposition 7.1. For $l=2t$, restricting to perfect
+  matchings gives $\mathrm{Ind}_{W_t}^{S_l}\epsilon$ with the moved
+  sign and $\mathrm{Ind}_{W_t}^{S_l}1$ with the fixed sign. These are
+  the modules in Proposition 7.2 and the bad part of Proposition 7.3.
+  In odd rank the perfect family is empty. For the good unitary
+  part the fixed sign and signature $(p,q)$ give exactly the sum
+  with $t+d=p$ and $t+c=q$. This family is nonempty exactly when
+  $p+q=l$. A perfect matching has signature $(t,t)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The quotient of each family by relabelling is indexed by its
+  profiles. Choose a permutation taking each standard representative
+  to the representative selected by the quotient. Conjugation by
+  that permutation transports the restricted permutations and hence
+  both signs. Transport induction across each square and sum the
+  characters. The orbit formula for a given finite-dimensional
+  representation is consequently equivalent to an isomorphism with
+  the specified module.
+\end{proof}
+
+This calculation starts with the marked orbit sum. Applying it to
+coherent continuation requires the comparison with the Cartan triples
+of Definition 4.2 and the character formula of Theorem 4.5.
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
