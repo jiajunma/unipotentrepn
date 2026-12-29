@@ -5,9 +5,9 @@ import CombUnipotent.Analysis.NativeRallisZero
 /-!
 # Corrected JAMS 7.10 on every summand
 
-Overconvergence and the positive test are unconditional. The equality of the two
-quotients uses only compact admissibility. For a nonzero source the registered
-version obtains this from closure of the smooth category under full lifting.
+Overconvergence and the positive test hold throughout the range. Full
+smooth closure gives the compact admissibility needed for equality of
+the two quotients, independently of bilinear Howe duality.
 -/
 
 noncomputable section
@@ -58,12 +58,15 @@ theorem scalar_exists :
     (d.scalar_size (h.margins hμ).1.middle)
   exact ⟨d.scalar_overconvergent h,a,b,c,I,hc,hp,d.scalar_positive p h I⟩
 
-theorem lemma_7_10 {L : LocalData} [LocalAssumptions L]
-    (hd : 0 < S.sig.dim → (d.scalarPair p).howePair ∈ L.howePairs) :
+theorem scalar_comparison_all {a b c} (I : d.ScalarIntegral p a b c) :
+    d.ScalarComparison p h I :=
+  d.scalar_comparison p h I (d.rallis_admissible p h)
+
+theorem lemma_7_10 :
     Overconvergent R S.linearPart (unitRep S.linearPart) (LinearMap.mul ℂ ℂ) ∧
     ∃ a b c, ∃ I : d.ScalarIntegral p a b c, 0 < c ∧
       Projects (d.linearOscillator p) I (unitRep S.linearPart) ∧ d.ScalarComparison p h I := by
   obtain ⟨ho,a,b,c,I,hc,hp,_⟩ := d.scalar_exists p h
-  exact ⟨ho,a,b,c,I,hc,hp,d.scalar_comparison p h I (d.rallis_admissible p h hd)⟩
+  exact ⟨ho,a,b,c,I,hc,hp,d.scalar_comparison_all p h I⟩
 
 end BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram
