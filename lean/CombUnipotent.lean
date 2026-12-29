@@ -5518,6 +5518,7 @@ import CombUnipotent.Howe.IterateAll
 import CombUnipotent.Howe.DualMetric
 import CombUnipotent.Howe.IntegralRowMetric
 import CombUnipotent.Howe.SobolevTopology
+import CombUnipotent.Howe.SobolevDoubling
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
