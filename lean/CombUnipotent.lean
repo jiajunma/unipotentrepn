@@ -2505,6 +2505,10 @@ import CombUnipotent.Theory.JAMSOrbitGreatest
 import CombUnipotent.Theory.JAMSOrbitIdeal
 import CombUnipotent.Theory.JAMSOrbitOrder
 import CombUnipotent.Theory.JAMSOrbitTests
+import CombUnipotent.Theory.JAMSAugmentationGreatest
+import CombUnipotent.Theory.JAMSAugmentationKernel
+import CombUnipotent.Theory.JAMSMatrixAugmentation
+import CombUnipotent.Theory.JAMSZeroWeightCriterion
 import CombUnipotent.Theory.JAMSSlotWeights
 import CombUnipotent.Theory.JAMSOppositeWeight
 import CombUnipotent.Theory.JAMSPositiveSystem
