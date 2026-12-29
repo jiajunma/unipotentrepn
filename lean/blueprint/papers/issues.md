@@ -59,17 +59,17 @@ statement and a check of its hypotheses at each use.
 
 ## Smooth theta lifts
 
-The [proof of the integral quotients](../../CombUnipotent/Analysis/ThetaRadical.lean)
-in [#2](https://github.com/jiajunma/unipotentrepn/issues/2) uses the two
-ascending chain conditions on the full lifts and the reduced pairing.
-For [#26](https://github.com/jiajunma/unipotentrepn/issues/26) the remaining
-step is the descending chain condition on the ordinary Hausdorff quotient
-before taking either radical. The [Howe work plan](HOWE.md) separates this
-from the irreducible graph assertion.
-The [tensor criterion](../../CombUnipotent/Analysis/ThetaCriterion.lean)
-of [#60](https://github.com/jiajunma/unipotentrepn/issues/60) detects
-each nonzero factor by one convolution. Applying this criterion requires
-the classical trace tensor and the compact chart on the actual cover.
+[Full smooth closure](../../CombUnipotent/Analysis/NativeClosure.lean)
+in [#26](https://github.com/jiajunma/unipotentrepn/issues/26) holds for
+every normalized classical pair and every finite-length source. The
+[descending condition](../../CombUnipotent/Analysis/ThetaLength.lean)
+in [#60](https://github.com/jiajunma/unipotentrepn/issues/60) follows
+from a uniform trace bound and one convolution detecting all nonzero
+algebraic factors. Batches THA–THF and THR are recorded in the
+[ledger](VERIFICATION.md). [JAMS 6.12](../../CombUnipotent/Analysis/NativeLift.lean)
+applies the result to both inputs of the pairing. The
+[Howe work plan](HOWE.md) separates closure from the graph in
+[#27](https://github.com/jiajunma/unipotentrepn/issues/27).
 
 ## External proof obligations for the Rallis decomposition
 
