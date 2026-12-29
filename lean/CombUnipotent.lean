@@ -3263,6 +3263,7 @@ import CombUnipotent.Annihilator.TraceSymbol
 import CombUnipotent.Annihilator.CentreReduction
 import CombUnipotent.Annihilator.NestedProof
 import CombUnipotent.Annihilator.IsolatedProjection
+import CombUnipotent.Annihilator.TranslationReduction
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection

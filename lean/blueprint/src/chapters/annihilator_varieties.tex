@@ -4965,3 +4965,54 @@
   integrated representative with the same weights, and apply
   the corner argument to this representative.
 \end{proof}
+
+\begin{lemma}[Positive changes of regular simple basis]
+  \label{lem:av_change_regular}
+  \lean{BMSZ.Counting.Continuation.AV.Genuine.same_coordinate, BMSZ.Counting.Continuation.AV.Genuine.same_basis, BMSZ.Counting.Continuation.AV.Products.positive_value, BMSZ.Counting.Continuation.AV.Standards.positive_translation}
+  \leanok
+  \uses{lem:av_positive,lem:av_corner,thm:av_simple_families}
+  A tensor isolating a dominant target from a regular dominant
+  source preserves genuine classes after projection. With
+  isolation in both directions the regular simple bases differ
+  by a permutation. A common list of standards with nonzero
+  heads in the first basis and rank triangular support in the
+  second forces the permutation to be the identity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Tensor products have nonnegative integral multiplicities and
+  the projection deletes simple classes outside the specified
+  central block. Use coherence to identify the composite with
+  evaluation at the target. At a regular target evaluation
+  identifies the lifted basis with simple classes.
+  The two positive changes of basis preserve the indecomposable
+  elements of the integral cone. If $i$ goes to $j$, the nonzero
+  head at $i$ gives a nonzero $j$-coordinate in the $i$-th
+  standard. Thus $j=i$ or the rank strictly increases. Descending
+  induction on the finite set of ranks fixes every label.
+\end{proof}
+
+\begin{theorem}[Regular translation and (3.5)]
+  \label{thm:av_regular_translation}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.same_of_isolating, BMSZ.Counting.Continuation.AV.Standards.mult_of_isolating, BMSZ.Counting.Continuation.AV.Standards.eq_3_5_of_isolating, BMSZ.Counting.Continuation.AV.Standards.regular_translation, BMSZ.Counting.Continuation.AV.Standards.eq_3_5_full, BMSZ.Counting.Continuation.AV.Standards.unique_3_5_full, BMSZ.Counting.Continuation.AV.Standards.direct_full}
+  \leanok
+  \uses{lem:av_change_regular,thm:av_isolating,thm:av_centre_theorem,thm:av_root_geometry,thm:av_highest_full}
+  The direct Verma multiplicities coincide for all pairs
+  of regular dominant parameters differing by an integral
+  weight. The simple family at one regular dominant point
+  evaluates to the corresponding simple at every other, and
+  is uniquely determined by those evaluations.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the Verma families as common standards. Composition
+  series supply a head at the first parameter and strict rank
+  growth after the head at the second. The preceding lemma
+  therefore identifies the two bases and hence the coordinates
+  of every standard. Apply this calculation in the full group
+  of integral weights. The Weyl group preserves this group by
+  its signed action on the coroots. The category and tensor
+  products exist by the earlier results, and finite highest
+  weight modules give orbit characters, central separation
+  and the required isolating tensors.
+\end{proof}
