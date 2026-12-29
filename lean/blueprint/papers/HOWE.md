@@ -870,6 +870,27 @@ and categories and the singleton scope have been removed.
 The [generated ambient category](../../CombUnipotent/Theory/GoodIntegralOscillatorCWObjects.lean)
 has separate length questions in [#437](https://github.com/jiajunma/unipotentrepn/issues/437).
 
+For [#560](https://github.com/jiajunma/unipotentrepn/issues/560)
+the [complete catalog](../../CombUnipotent/Howe/FullCatalog.lean)
+chooses one representative of every smooth class on each valid real
+chart. It keeps both original oscillator actions and the given groups.
+Outside that domain it retains the original labels. On the valid
+domain an [old label](../../CombUnipotent/Howe/OriginalLabel.lean)
+has a unique matching class precisely when pullback along the chart
+is Casselman–Wallach. This includes the zero object. The
+[quotient theorem](../../CombUnipotent/Howe/FullTower.lean)
+uses a single tower for closure, the graph in both directions and
+multiplicity one. Identifying the paper's particular packet labels
+still requires the corresponding pullback checks.
+
+For [#500](https://github.com/jiajunma/unipotentrepn/issues/500)
+swap the conjugate factors of the compact kernel and take the adjoint.
+This transports the finite rank bound to the reciprocal character.
+The [two chain conditions](../../CombUnipotent/Howe/ActualScalarChains.lean)
+now hold for both choices on a specified Siegel problem. A plane in
+the scalar constructor of the generated category can still lack the
+additional data of such a problem.
+
 The [joint quotient theorem](../../CombUnipotent/Howe/AdmissibleSource.lean)
 also works for a nonzero topologically simple Fréchet source with
 continuous orbits and finite compact multiplicities. The proof only
