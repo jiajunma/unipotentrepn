@@ -1040,10 +1040,29 @@ within the same PBW degree. This keeps both orthogonal components.
 
 The [intersection theorem](../../CombUnipotent/Howe/WeylIntersection.lean)
 and [its Schwartz instance](../../CombUnipotent/Howe/WeylSchwartz.lean)
-compare the quadratic images before any quotient. To use this in #173,
-compare with the real actions in [CenterNative](../../CombUnipotent/Howe/CenterNative.lean)
-and identify the specified center coordinates. The joint highest weight
-tests of #327 concern the eigenvalues of these common operators.
+compare the quadratic images before any quotient. [The real actions](../../CombUnipotent/Howe/WeylActual.lean)
+agree on every Schwartz vector by [the compact derivative](../../CombUnipotent/Howe/WeylVacuumMotion.lean),
+density, and the noncompact basis calculation. The [chart isomorphism](../../CombUnipotent/Howe/WeylChartEquiv.lean)
+pulls both full complex invariant centers back to the actual real presentations.
+
+[Every registered history](../../CombUnipotent/Howe/WeylHistory.lean) has
+both fixed vacuum lines. The six catalog specializations pass through
+the closure and Duflo fields in the construction of the histories and
+stages. The [row-frame proof](../../CombUnipotent/Howe/WeylFrame.lean)
+has neither dependency. [The common image](../../CombUnipotent/Howe/WeylCatalog.lean)
+on the actual row operators uses no spectral input. To get the indexed
+lifts, compare the single-group center indices with [the full isometry
+test](../../CombUnipotent/Howe/WeylCenterTest.lean). The general full
+center interface permits an unspecified set of extra automorphisms.
+
+For #327 the [flag polynomials](../../CombUnipotent/Howe/JointFlagWeight.lean)
+give a normalized [common coefficient](../../CombUnipotent/Howe/JointBlockTest.lean)
+under explicit [matrix conditions](../../CombUnipotent/Howe/JointTriangular.lean).
+The [operator calculation](../../CombUnipotent/Howe/JointNormal.lean)
+keeps the half trace, including on the constant vector.
+[Changing models](../../CombUnipotent/Howe/JointChangeModel.lean)
+preserves both restrictions. To use this for #173, check the matrix
+conditions and shifted coordinates on the given triangles.
 
 ## Auxiliary scalar problems on split targets
 
