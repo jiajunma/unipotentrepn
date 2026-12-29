@@ -7298,6 +7298,8 @@ import CombUnipotent.Howe.ScalarPresentation
 import CombUnipotent.Howe.ScalarFiltered
 import CombUnipotent.Howe.ScalarGraph
 import CombUnipotent.Howe.Ambient
+import CombUnipotent.Howe.GeneratedAmbient
+import CombUnipotent.Howe.ScalarChains
 import CombUnipotent.Howe.ScalarProblems
 import CombUnipotent.Howe.ScalarFamilyTests
 import CombUnipotent.Howe.ScalarFinite
