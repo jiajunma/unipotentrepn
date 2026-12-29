@@ -176,14 +176,52 @@ Issue 16 records the applications to Sections 8 and 10.
   \lean{BMSZ.AC.HomogeneousEvaluation, BMSZ.AC.fibreIdeal}
   \lean{BMSZ.AC.MiddleExact, BMSZ.AC.TangentCriterion, BMSZ.AC.reduced_exact}
   \leanok
-  In Issue 53 ask for invariant evaluation on any reduced affine
-  homogeneous space of the given complex cover. In Issue 54 assume
-  smooth affine charts and smooth reduced fibre. Ask whether the
-  fibre ideal is radical exactly when every derivation tangent to
-  the scheme fibre annihilates its radical. The forward implication
-  is proved. Neither general statement is used as an input to the
-  existing polynomial calculation. See AC13--AC16.
+  Issue 53 asks for invariant evaluation on every reduced affine
+  homogeneous space of the given complex cover. For 8.18 write
+  $I=A f^*(\ker p)$ on affine charts. Middle exactness says that
+  each derivation at a closed point above $p$ which vanishes on
+  $f^*(B)$ kills $\sqrt I$, and conversely. If $I$ is radical
+  this follows from the Leibniz rule. See AC13--AC16.
 \end{definition}
+
+\begin{lemma}[Tangent detection of a nilpotent thickening]
+  \label{lem:ac_point}
+  \lean{BMSZ.AC.point_quotient, BMSZ.AC.thickening_direction}
+  \leanok
+  Let $D$ be an affine complex algebra and $J$ a nonzero nil ideal.
+  If $D/J$ is formally smooth, some point derivation of $D$
+  takes the value $1$ on an element of $J$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A simple quotient of the finite module $J$ is the residue field
+  at a closed point $x$, hence $\mathbb C$. Its map $\ell$ kills
+  $J^2$. The ideal is nilpotent by Noetherianity. Split the projection
+  $g$ by a section $s$ using formal smoothness. Expanding a product
+  proves that $a\mapsto\ell(a-sg(a))$ is a derivation at $x$.
+  Its restriction to $J$ is $\ell$.
+\end{proof}
+
+\begin{theorem}[JAMS Lemma 8.18 on affine charts]
+  \label{thm:ac_tangent}
+  \lean{BMSZ.AC.exact_reduced, BMSZ.AC.tangent_criterion}
+  \lean{BMSZ.AC.awayMap, BMSZ.AC.fibreIdeal_away, BMSZ.AC.tangent_on_cover}
+  \leanok
+  \uses{def:ac_geometry,lem:ac_point}
+  For smooth varieties with smooth reduced fibre, the scheme fibre
+  is reduced if and only if (8.4) is exact in the middle at every
+  point of the fibre. The criterion holds on principal covers.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Work on affine opens over an affine neighbourhood of $p$.
+  Apply the lemma to $D=A/I$ and $J=\sqrt I/I$. Pulling back the
+  derivation would contradict exactness, hence $J=0$. This also
+  allows the empty fibre. Extension to a principal open commutes with
+  the fibre ideal and its radical. Equality can be checked after
+  extension on a finite principal cover. The separate proof of
+  8.10 uses polynomial vector fields. See AC13--AC14 and Issue 54.
+\end{proof}
 
 \begin{theorem}[Open restriction in JAMS 8.13 and 8.15]
   \label{thm:ac_restrict}

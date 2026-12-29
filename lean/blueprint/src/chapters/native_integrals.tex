@@ -1526,3 +1526,81 @@ estimate controlled by the original topology of $x$ alone.
   either representation or closure theorem for unpaired full
   lifts is required. The proof includes rank zero.
 \end{proof}
+
+\section{The scalar star quotient in (7.7)}
+
+\begin{lemma}[Transporting the ambient representation through the integral]
+  \label{lem:native_star_iso}
+  \lean{BMSZ.Analysis.QuotientDual.Paired.starTarget, BMSZ.Analysis.QuotientDual.PairedEquiv.exhausts, BMSZ.Analysis.QuotientDual.PairedEquiv.star_iso}
+  \lean{BMSZ.Analysis.QuotientDual.PairedEquiv.star_iso_on, BMSZ.Analysis.Symplectic.Two.Averages.reverse_star}
+  \leanok
+  \uses{lem:tests_functor,lem:native_scalar,thm:general_double}
+  Let $j:G_{s'}\to G_{\dot s}$ and
+  $\iota:G_{s''}\to G_{\dot s}$ be commuting block embeddings.
+  Fix an input coefficient pairing $A(g)$. If an equivalence of
+  ambient representations $f$ and an equivalence of their duals
+  preserve the ambient pairing, $1\widehat\otimes f$ induces a
+  topological $G_{s''}$-equivariant isomorphism of the two left
+  radical quotients of (7.4) for the same $A$ and Haar measure.
+  The induced map on classes is $[z]\mapsto
+  [(1\widehat\otimes f)z]$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Adjointness and commutation show that simultaneous translation
+  by $\iota(k)$ preserves the coefficient at $j(g)$. The action
+  on a quotient class therefore sends $[z]$ to
+  $[(1\widehat\otimes \rho(\iota(k)))z]$, with $\rho$ the
+  ambient action. The two families of tests match in both
+  directions by surjectivity of the dual equivalence. Apply
+  Lemma~\ref{lem:tests_functor} to the two matrix integrals.
+  If one quotient is already given by a topological isomorphism,
+  compose with that identification. Substitution of any family
+  of representatives into the resulting identity gives the same
+  formula. In particular it applies to the reverse order of the
+  double integral.
+\end{proof}
+
+\begin{proposition}[The map in corrected JAMS 7.4 on representatives]
+  \label{prop:native_scalar_map}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.scalarAction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.scalarStarTarget, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.ScalarStar}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.scalar_star_exists, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.ScalarMap, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.scalar_map}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.ScalarOrders, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.scalar_orders, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.proposition_7_4_scalar}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.shifted_scalar, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.lemma_7_11_scalar}
+  \leanok
+  \uses{lem:native_star_iso,lem:native_star,prop:native_double,lem:native_split}
+  Keep the prescribed normalized oscillators, Haar measures,
+  reversed block $j$ and second block $\iota$. Assume $D>0$,
+  $E>0$ and $D+E>\delta$. For every unitary twist of the input
+  and every scalar integral $I$ for the trivial representation
+  on $G_{[s]}$, the star integral (7.3) with the scalar lift
+  $\bar\Theta_{[s]}^{\dot s}(1)$ exists. For every choice $L$
+  of its extension and every realization of the two iterated
+  integrals there is a continuous $G_{s''}$-equivariant
+  isomorphism $\psi$ from the iterated lift onto the left
+  radical quotient for $L$.
+  Let $p_L,p_R$ map the triple tensor to the two outer tensor
+  spaces by taking the inner quotient in the indicated order.
+  With brackets denoting the appropriate quotient maps,
+  \[
+      f([u])=[1\otimes Xu]_I,\qquad
+      \psi([p_L z])=[(1\widehat\otimes f)p_R z]_L ,
+  \]
+  where $X$ splits the doubled oscillator. These conclusions also
+  hold for the shifted test of Proposition~\ref{prop:native_double}
+  and at the ordinary and overconvergent levels of
+  Lemma~\ref{lem:native_split} under their respective hypotheses.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The inner ambient representation in the reversed integral has
+  the scalar model of Lemma~\ref{lem:native_scalar} for any $I$.
+  Its pairing equivalence transfers the fourth convergence test.
+  Apply Lemma~\ref{lem:native_star} to the twisted source and
+  the scalar quotient, whose action is strongly continuous.
+  Fubini identifies the two classes $[p_L z]$ and $[p_R z]$.
+  Apply Lemma~\ref{lem:native_star_iso} with the scalar model
+  to get the displayed formula. The argument after the four
+  convergence tests is independent of the excess in the second
+  test, so it applies to each of the stated levels separately.
+\end{proof}

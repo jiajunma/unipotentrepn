@@ -465,6 +465,118 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   coherent continuation open.
 \end{proof}
 
+\begin{proposition}[The cross action on numbered characters]
+  \label{prop:am_cross}
+  \lean{BMSZ.Counting.Symmetric.Marked.arrange, BMSZ.Counting.Symmetric.Marked.arrange_mul, BMSZ.Counting.Symmetric.Marked.baseWeight, BMSZ.Counting.Symmetric.Marked.base_apply, BMSZ.Counting.Symmetric.Marked.actualWeight, BMSZ.Counting.Symmetric.Marked.actual_apply, BMSZ.Counting.Symmetric.Marked.delta_parity}
+  \lean{BMSZ.Counting.Symmetric.Marked.base_parity, BMSZ.Counting.Symmetric.Marked.offset, BMSZ.Counting.Symmetric.Marked.offset_spec, BMSZ.Counting.Symmetric.Marked.crossExponent, BMSZ.Counting.Symmetric.Marked.exponent_spec, BMSZ.Counting.Symmetric.Marked.offset_self, BMSZ.Counting.Symmetric.Marked.offset_add}
+  \lean{BMSZ.Counting.Symmetric.Marked.exponent_add, BMSZ.Counting.Symmetric.Marked.offset_weight, BMSZ.Counting.Symmetric.Marked.exponent_at, BMSZ.Counting.Symmetric.Marked.Layout.cross_displacement, BMSZ.Counting.Symmetric.Marked.Ordinary.cross, BMSZ.Counting.Symmetric.Marked.Ordinary.cross_formula, BMSZ.Counting.Symmetric.Marked.Ordinary.cross_self}
+  \lean{BMSZ.Counting.Symmetric.Marked.Ordinary.cross_mul, BMSZ.Counting.Symmetric.Marked.Genuine.cross, BMSZ.Counting.Symmetric.Marked.Genuine.cross_formula, BMSZ.Counting.Symmetric.Marked.Genuine.deflate_cross, BMSZ.Counting.Symmetric.Marked.Genuine.cross_self, BMSZ.Counting.Symmetric.Marked.Genuine.cross_mul}
+  \lean{BMSZ.Counting.Symmetric.Marked.orderAction, BMSZ.Counting.Symmetric.Marked.Numbered, BMSZ.Counting.Symmetric.Marked.Covered, BMSZ.Counting.Symmetric.Marked.ordinaryAction, BMSZ.Counting.Symmetric.Marked.coveredAction, BMSZ.Counting.Symmetric.Marked.ordinary_smul, BMSZ.Counting.Symmetric.Marked.covered_smul}
+  \lean{BMSZ.Counting.Symmetric.Marked.Crossed, BMSZ.Counting.Symmetric.Marked.crossed_iff, BMSZ.Counting.Symmetric.Marked.Ordinary.cross_iff, BMSZ.Counting.Symmetric.Marked.Genuine.cross_iff, BMSZ.Counting.Symmetric.Marked.Ordinary.cross_unique, BMSZ.Counting.Symmetric.Marked.Genuine.cross_unique, BMSZ.Counting.Symmetric.Marked.OnOrdinary}
+  \lean{BMSZ.Counting.Symmetric.Marked.OnCover, BMSZ.Counting.Symmetric.Marked.cross_coset, BMSZ.Counting.Symmetric.Marked.cross_strings}
+  \leanok
+  \uses{prop:am_delta, thm:am_ordinary, thm:am_genuine}
+  Let $w$ be a doubled base weight of common parity $p$,
+  and let $a$ number the physical lines by abstract letters.
+  Write
+  \[
+    v_a(\nu)_i=w_{a i}+2\nu_{a i}+2\delta(a)_i .
+  \]
+  For each change of numbering from $a$ to $b$, the vector
+  $\beta_{ab}(\nu)=(v_b(\nu)-v_a(\nu))/2$ is integral.
+  At translation $\nu$ there is a unique transport of the
+  whole family satisfying the tensor law preceding (4.5).
+  Its tensor factor is the monomial of exponent
+  $\beta_{ab}(\nu)$, pulled back on a determinant cover.
+  The change $b=ga$ gives a left action of $S_l$.
+  This holds on both cosets of (6.16) for all numberings of
+  their Jordan strings.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The parity of the imaginary correction is independent of
+  the positive system. Thus $\beta_{ab}(0)$ is integral.
+  Reindex the original family by the translation
+  $\beta_{ab}(0)$ in physical coordinates. At abstract
+  translation $\nu$ the correction becomes
+  $\beta_{ab}(0)+\nu\circ b-\nu\circ a$, the displacement in
+  the real torus coordinates. The original translation law
+  proves the formula, and surjectivity of the new numbering
+  on the lattice gives uniqueness. The exponents add along
+  successive changes and vanish for the identity.
+\end{proof}
+
+\begin{corollary}[Transport of the marked involution]
+  \label{cor:am_cross_marks}
+  \lean{BMSZ.Counting.Symmetric.Marked.centralIndex, BMSZ.Counting.Symmetric.Marked.central_weight, BMSZ.Counting.Symmetric.Marked.central_actual, BMSZ.Counting.Symmetric.Marked.single_exponent, BMSZ.Counting.Symmetric.Marked.lattice_sign, BMSZ.Counting.Symmetric.Marked.sign_square, BMSZ.Counting.Symmetric.Marked.sign_cases}
+  \lean{BMSZ.Counting.Symmetric.Marked.Ordinary.cross_sign, BMSZ.Counting.Symmetric.Marked.translate_add, BMSZ.Counting.Symmetric.Marked.Ordinary.reindex, BMSZ.Counting.Symmetric.Marked.Ordinary.marking, BMSZ.Counting.Symmetric.Marked.Ordinary.marking_sign, BMSZ.Counting.Symmetric.Marked.Ordinary.marking_iff, BMSZ.Counting.Symmetric.Marked.Ordinary.markings}
+  \lean{BMSZ.Counting.Symmetric.Marked.Ordinary.cross_marking, BMSZ.Counting.Symmetric.Marked.arrange_coset, BMSZ.Counting.Symmetric.Marked.linearLabels, BMSZ.Counting.Symmetric.Marked.linearLabels_apply, BMSZ.Counting.Symmetric.Marked.linearTag, BMSZ.Counting.Symmetric.Marked.linear_equivariant, BMSZ.Counting.Symmetric.Marked.unitary_equivariant}
+  \lean{BMSZ.Counting.Symmetric.Marked.covered_equivariant, BMSZ.Counting.Symmetric.Marked.perfect_marking, BMSZ.Counting.Symmetric.Marked.quaternionic_tag}
+  \leanok
+  \uses{prop:am_cross, thm:am_ordinary}
+  On a fixed linear torus read the signs of the character
+  at the constant doubled weight $p$. They parametrize
+  all families and are unchanged on physical lines under
+  the cross action. For a quaternionic torus there are no
+  single letters. In the two unitary cases use the Hermitian
+  signs of the fixed lines. In all four cases the tag in
+  abstract coordinates changes by the marked action of $g$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Translation by $-\lfloor w_i/2\rfloor$ reaches the common
+  representative $p$. At that point the correction on every
+  linear single vanishes because the imaginary shift is zero
+  there. Evaluate the tensor factor on the corresponding sign
+  matrix and use the classification at the translated base
+  point. The Hermitian signs are part of the physical data.
+  Changing $a$ to $ga$ transports the resulting marked
+  involution in both cases. This argument precedes the
+  quotient by the ambient matrix group.
+\end{proof}
+
+\begin{theorem}[Line subgroups in the standard spaces]
+  \label{thm:am_diagonal}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.scale, BMSZ.Counting.Symmetric.Marked.Frame.scale_apply, BMSZ.Counting.Symmetric.Marked.Frame.diag, BMSZ.Counting.Symmetric.Marked.Frame.diag_apply, BMSZ.Counting.Symmetric.Marked.Frame.diag_injective, BMSZ.Counting.Symmetric.Marked.Frame.diag_matrix, BMSZ.Counting.Symmetric.Marked.Frame.diag_det}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.lineGroup, BMSZ.Counting.Symmetric.Marked.Frame.mem_lineGroup, BMSZ.Counting.Symmetric.Marked.Frame.diagonalHom, BMSZ.Counting.Symmetric.Marked.Frame.diagonal_bijective, BMSZ.Counting.Symmetric.Marked.Frame.diagonalEquiv, BMSZ.Counting.Symmetric.Marked.Frame.diagonalEquiv_apply}
+  \lean{BMSZ.Counting.Symmetric.Marked.LinearFrame, BMSZ.Counting.Symmetric.Marked.LinearFrame.perfect, BMSZ.Counting.Symmetric.Marked.LinearFrame.diagonal_test, BMSZ.Counting.Symmetric.Marked.LinearFrame.mem_iff, BMSZ.Counting.Symmetric.Marked.LinearFrame.linearEquiv, BMSZ.Counting.Symmetric.Marked.LinearFrame.linear_apply, BMSZ.Counting.Symmetric.Marked.LinearFrame.linear_det}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame, BMSZ.Counting.Symmetric.Marked.unitary_basis_iff, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.mem_iff, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.unitaryEquiv, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.unitary_apply, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.unitary_det, BMSZ.Counting.Symmetric.Marked.Sheet.linear}
+  \lean{BMSZ.Counting.Symmetric.Marked.Sheet.linear_apply, BMSZ.Counting.Symmetric.Marked.Sheet.ext, BMSZ.Counting.Symmetric.Marked.Sheet.Lines, BMSZ.Counting.Symmetric.Marked.Sheet.forget, BMSZ.Counting.Symmetric.Marked.Sheet.forget_onto, BMSZ.Counting.Symmetric.Marked.Sheet.forget_plain, BMSZ.Counting.Symmetric.Marked.Sheet.scalar_plain}
+  \lean{BMSZ.Counting.Symmetric.Marked.Sheet.flip, BMSZ.Counting.Symmetric.Marked.Sheet.forget_flip, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plainEquiv, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plain_action, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plain_apply, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.base, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.base_action}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.base_onto, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.det_base, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.readCover, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.read_project, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.read_phase, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.read_flip, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.read_bijective}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.coverEquiv, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.read_cover, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_action, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_apply, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_phase, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_deck}
+  \leanok
+  \uses{lem:am_torus, thm:am_genuine}
+  Let $B$ be a complex basis numbered by $1,\ldots,l$.
+  In a real or quaternionic space suppose $J$ carries each
+  line to its partner under $\tau$. In a unitary space
+  suppose the nonzero Gram entries are precisely those at
+  $(\tau i,i)$. Then the subgroup of the standard group
+  preserving each individual line is isomorphic to the
+  corresponding numbered torus. The determinant is the
+  product of the coordinates. For both labels in (6.19)
+  the full inverse image in signature coordinates is the
+  ordinary torus or its determinant cover, respectively.
+  On the cover the identification preserves the phase and
+  sends the deck element to the central sign change.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Scale the basis by arbitrary units. The resulting
+  automorphism has the prescribed eigenvalues and its
+  determinant is read in this basis. In the linear case
+  cancel the nonzero coefficient of $J B_i$ to obtain
+  $z_{\tau i}=\overline{z_i}$. A quaternionic $J$ permits
+  no fixed line. In the unitary case cancel the nonzero
+  Gram entry to obtain $z_{\tau i}\overline{z_i}=1$.
+  These identities suffice by extension from the basis.
+  In signature coordinates lift the isometry through the
+  surjective projection. The phase is forced to be one on
+  the ordinary sheet. On the double cover the two possible
+  lifts differ by the central sign change. This argument
+  fixes the adapted basis throughout.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}

@@ -1,0 +1,91 @@
+\chapter{Skew specializations by changes of rows}
+\label{chap:ac_lines}
+
+For Issue 52 the construction in AC09 uses a line through each
+prescribed special point. Indices in the Lean code start at zero
+at the end of a chain killed by the shift.
+
+\begin{lemma}[Rank contributions and common rows]
+  \label{lem:ac_profile}
+  \lean{BMSZ.AC.Rows.residual, BMSZ.AC.Rows.residual_step, BMSZ.AC.Rows.width_rows}
+  \lean{BMSZ.AC.Rows.residual_rows, BMSZ.AC.Rows.residual_parts, BMSZ.AC.Rows.pairedParts}
+  \lean{BMSZ.AC.Rows.pairedParts.cancel, BMSZ.AC.Rows.padded_parts, BMSZ.AC.Rows.split_parts}
+  \leanok
+  \uses{def:ac_closure}
+  The rank of the $j$th power for a row multiset $s$ is
+  $R_j(s)=\sum_{a\in s}\max(a-j,0)$. Removing the same set of
+  active indices from both shapes leaves the same admissible
+  multiset if the active rows in the special shape are admissible.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The difference $R_j-R_{j+1}$ counts the rows strictly longer
+  than $j$. This is the height of the next column. Pad to any
+  common finite set of indices containing all positive rows.
+  Zeros have no effect. Cancel the even multiplicities of the
+  prohibited positive lengths.
+\end{proof}
+
+\begin{theorem}[Specialization from a single skew line]
+  \label{thm:ac_family}
+  \lean{BMSZ.AC.Rows.Profile, BMSZ.AC.Rows.Family, BMSZ.AC.Rows.skew_sum}
+  \lean{BMSZ.AC.Rows.Profile.sum, BMSZ.AC.Rows.Family.add, BMSZ.AC.Rows.Family.relabel}
+  \lean{BMSZ.AC.Rows.Family.closure}
+  \leanok
+  \uses{lem:ac_profile}
+  Suppose a fixed form of the required symmetry admits a line
+  $x+zd$ of skew operators with profiles $s$ at zero and $t$
+  for every $z\ne0$. Such families are closed under direct sum.
+  Every point of the full $s$-stratum on the given classical
+  space lies in the Zariski closure of its $t$-stratum.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the signed orthogonal sum. The image of each power is
+  the product of its two images. Match the special operator to
+  the prescribed point by a complex isometry and conjugate the
+  direction by the same isometry. Any polynomial nonzero there
+  remains nonzero for some nonzero line parameter.
+\end{proof}
+
+\begin{lemma}[Independent ends certify a rank profile]
+  \label{lem:ac_ends}
+  \lean{BMSZ.AC.Rows.EndAt, BMSZ.AC.Rows.Ends, BMSZ.AC.Rows.Ends.nil}
+  \lean{BMSZ.AC.Rows.Ends.cons, BMSZ.AC.Rows.Ends.profile}
+  \leanok
+  \uses{lem:ac_profile}
+  For each positive length $r$ choose an end in
+  $\ker T\cap\operatorname{im}T^{r-1}$. If these ends are independent
+  and the sum of the lengths equals the dimension, all power ranks
+  are prescribed. No witnesses are required for zero lengths.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Separate each end from the later ones by a linear functional.
+  Intersect with its kernel to count how many independent ends
+  occur in each column. These lower bounds on successive rank
+  drops exhaust the dimension. Hence every bound is exact.
+\end{proof}
+
+\begin{theorem}[Single and paired strings]
+  \label{thm:ac_block}
+  \lean{BMSZ.AC.Rows.Ladder, BMSZ.AC.Rows.Ladder.bottom, BMSZ.AC.Rows.Ladder.tail}
+  \lean{BMSZ.AC.Rows.sign, BMSZ.AC.Rows.sign_sq, BMSZ.AC.Rows.single_iff, BMSZ.AC.Rows.Block}
+  \lean{BMSZ.AC.Rows.Block.peak_ne, BMSZ.AC.Rows.Block.other_ne}
+  \lean{BMSZ.AC.Rows.Block.lengths, BMSZ.AC.Rows.Block.profile}
+  \lean{BMSZ.AC.Rows.Coordinates.atHeight, BMSZ.AC.Rows.Coordinates.ladder}
+  \lean{BMSZ.AC.Rows.Coordinates.zero, BMSZ.AC.Rows.Coordinates.entry}
+  \lean{BMSZ.AC.Rows.Coordinates.make, BMSZ.AC.Rows.block_exists}
+  \leanok
+  \uses{lem:ac_ends}
+  A single skew string of length $n+1$ exists when
+  $\varepsilon=(-1)^n$. Two paired strings exist at either sign.
+  The form pairs opposite ends with ratio $(-1)^n$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the string construction on a symmetric line or on a
+  hyperbolic plane of symmetry $\varepsilon(-1)^n$. Its form
+  pairs heights $i$ and $n-i$. The divided-power shift gives
+  the required chains. Apply the preceding lemma.
+\end{proof}
