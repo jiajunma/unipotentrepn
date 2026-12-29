@@ -2894,3 +2894,102 @@ of the calculations below uses a regular section of an orbit map.
   therefore contributes zero. Apply the quotient bound at
   $i$ and add over effective generators.
 \end{proof}
+
+\begin{lemma}[The second kernel and the first partner]
+  \label{lem:hom_kernel_partner}
+  \lean{BMSZ.Homogeneous.incident_moment, BMSZ.Homogeneous.kernel_adjoint, BMSZ.Homogeneous.kernel_partner}
+  \lean{BMSZ.Homogeneous.dual_vacuum_cancels, BMSZ.Homogeneous.kernel_action, BMSZ.Homogeneous.kernel_twisted_action}
+  \lean{BMSZ.Homogeneous.second_relations}
+  \leanok
+  \uses{lem:hom_quotient_rank}
+  Let $f:W\to V$ and $g:U\to W$ be two incident
+  points with the same intermediate representative.
+  Suppose that $f$ or $g$ is onto. Each element of the
+  second kernel has the identity as a partner at $f$.
+  On any first quotient the relations defining the
+  second quotient vanish.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $k$ for the intermediate isometry below a kernel
+  element. It fixes the image of $g$. If $g$ is onto
+  then $k=1$. If $f$ is onto, the moment equality gives
+  \[
+    \mathrm{im}(f^*)=\mathrm{im}(f^*f)
+      =\mathrm{im}(gg^*)\subseteq\mathrm{im}(g).
+  \]
+  Pairing $kw$ and $w$ with all $f^*v$ yields $fkw=fw$
+  by nondegeneracy. Apply the first partner formula with
+  the identity on $V$. Surjectivity of the quotient map
+  shows that the intermediate element acts by its first
+  vacuum character on the whole quotient. The second
+  factor is its inverse, including on the covering kernel.
+  Every generator of the relation space is therefore zero.
+\end{proof}
+
+\begin{lemma}[Conservation of the selected orbit rank]
+  \label{lem:hom_conservation}
+  \lean{BMSZ.Homogeneous.second_off, BMSZ.Homogeneous.second_at, BMSZ.Homogeneous.second_entry}
+  \lean{BMSZ.Homogeneous.no_incidence_rank, BMSZ.Homogeneous.rank_conservation, BMSZ.Homogeneous.testRank}
+  \leanok
+  \uses{lem:hom_kernel_partner,lem:hom_quotient_rank}
+  Suppose a second target $l$ descends only to $j$, and
+  its chosen joint point $g$ satisfies the preceding
+  surjectivity alternative for every first point over $j$.
+  For the first and second lifts $L,M$ and every integral
+  class $x$ one has
+  \[
+    r_l(MLx)=r_j(Lx).
+  \]
+  When $j$ has no incident first point its rank in $Lx$
+  is zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Prove both identities on the generators of the full
+  source group. In the first sum a term based away from
+  $j$ has zero contribution at $l$. At $j$ a missing joint
+  point gives zero. Otherwise the term is the first
+  quotient, whose dimension is unchanged by the second
+  quotient by Lemma~\ref{lem:hom_kernel_partner}. Additivity
+  extends the identities to virtual classes.
+\end{proof}
+
+\begin{lemma}[The intermediate cover in Section 10]
+  \label{lem:hom_middle_cover}
+  \lean{BMSZ.Homogeneous.cover_eq, BMSZ.Homogeneous.dual_cover_power, BMSZ.Homogeneous.middle_cover}
+  \leanok
+  \uses{thm:hom_theta_vacua}
+  When the ordered signature on the last space is
+  $(p'+\kappa,q'+\kappa)$ and the first space has signature
+  $(p',q')$, the output cover for the first lift is the
+  input cover for the second lift, including its vacuum.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The difference of the signature entries is unchanged.
+  The first target uses the negative exponent in correction
+  A02. Passing to the output cover inverts this character,
+  giving precisely the exponent on the second source.
+\end{proof}
+
+\begin{proposition}[Reduction of Lemma 10.4 to incidence]
+  \label{prop:hom_detection_reduction}
+  \lean{BMSZ.Homogeneous.consecutive_tests, BMSZ.Homogeneous.consecutive_detection, BMSZ.Homogeneous.consecutive_complex}
+  \lean{BMSZ.Homogeneous.Consecutive}
+  \leanok
+  \uses{lem:hom_quotient_bound,lem:hom_conservation,lem:hom_rank_detection}
+  Suppose every intermediate orbit incident to the first
+  source admits a second target and a joint point as in
+  Lemma~\ref{lem:hom_conservation}. Then the second lift
+  detects every nonzero effective subcycle of the first
+  lift, integrally and after complexification.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A nonzero intermediate rank implies incidence to the
+  first source. For the selected target apply rank
+  conservation to the prediction and the quotient bound
+  to every effective class. These are the two hypotheses
+  of Lemma~\ref{lem:hom_rank_detection}.
+\end{proof}
