@@ -7140,6 +7140,15 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.InducedReading
+import CombUnipotent.Howe.PaintedBlocks
+import CombUnipotent.Howe.PaintedEntry
+import CombUnipotent.Howe.ActionReading
+import CombUnipotent.Howe.PaintedSource
+import CombUnipotent.Howe.PaintedStep
+import CombUnipotent.Howe.IntegralInduction
+import CombUnipotent.Howe.BetweenCycles
+import CombUnipotent.Howe.PaintedEquality
 import CombUnipotent.Howe.RowCover
 import CombUnipotent.Howe.ProjectsFinite
 import CombUnipotent.Howe.HistoryArrow

@@ -3768,6 +3768,156 @@ module $M$.
   calculation does not infer injectivity of either projection.
 \end{proof}
 
+\subsection{Reading the integral history from normalized parabolic induction}
+
+\begin{theorem}[From induced sections to a specified entry]
+  \label{thm:hw_chart_ranks}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ChartRanks, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ranks_of_transfer, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SectionEstimate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.estimate_of_ranks, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.ranks_of_real, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.measurements_of_estimate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.entry_of_estimate}
+  \leanok
+  Take the normalized Rallis problem for a doubled family with
+  source a smooth unitary pair of exponent $\mu>-\kappa-1$ and
+  assigned mark $v$ over the prescribed descent.
+  The real comparison on one chart for each character implies that
+  every normalized chart for that character has weak class
+  $\operatorname{InducedWeak}(v)$. This in turn implies the existence
+  of one chart per character with weak classes $y_j$ and a strictly
+  positive integer weight $w$ on signed orbits satisfying
+  \[
+    \langle w,d\,\operatorname{InducedWeak}(v)\rangle
+       \ \leq\ \langle w,\sum_j y_j\rangle ,
+    \qquad d=\#\{j\}.
+  \]
+  This last condition already suffices for the family equalities.
+  In particular the integral, full and algebraic coordinates at every
+  allowed entry agree with its geometric formula.
+\end{theorem}
+\begin{proof}
+  \uses{thm:native_rallis_real_charts,lem:native_rallis_cycles,thm:levi_section_lower}
+  \leanok
+  Transfer the real comparison across the equivalence of two
+  normalized section models and evaluate it on the given source
+  assignment. For the numerical estimate take any model provided
+  by the chart construction and weight every orbit by one. The
+  sum is $d$ times the common class, with the character count
+  of the given family. For the last implication apply the
+  section lower bound to the actual measurements and the two
+  cycle bounds. It treats the direct and residual sequences
+  separately. In the resulting agreement of readings substitute
+  the chosen case, retaining the witness for its integral.
+\end{proof}
+
+\begin{lemma}[A block system on the preceding group]
+  \label{lem:hw_painted_entry}
+  \lean{BMSZ.Theory.Paper.Howe.bigSignature, BMSZ.Theory.Paper.Howe.bigSignature_large, BMSZ.Theory.Paper.Howe.rowsOn, BMSZ.Theory.Paper.Howe.row_start, BMSZ.Theory.Paper.Howe.rowRows, BMSZ.Theory.Paper.Howe.rowCase, BMSZ.Theory.Paper.Howe.case_group, BMSZ.Theory.Paper.Howe.case_bit, BMSZ.Theory.Paper.Howe.placedPair, BMSZ.Theory.Paper.Howe.placed_entry, BMSZ.Theory.Paper.Howe.rowOscillator, BMSZ.Theory.Paper.Howe.case_character, BMSZ.Theory.Paper.Howe.case_entry, BMSZ.Theory.Paper.Howe.case_formula}
+  \leanok
+  Let $p$ be a nonempty extended good-parity painting in any
+  of the six families with target dimension at least two.
+  There are normalized doubled rows on the original source
+  cover, with a selected entry on the prescribed target.
+  Its oscillator is the transported Schr\"odinger pair, its
+  character is the pre-lift character of $p$, and its predicted
+  mark before the output twist is the raw mark of $p$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:st_step_margin,thm:native_rallis_doubling}
+  \leanok
+  The parity test gives a valid split signature for the ambient
+  group. Keep the first cover and form the other two standard
+  groups at the terminal and split signatures. Match the starting
+  signature using the duality of the two kinds and the two
+  individual ranks. The signature selected in the row program
+  gives the target group equality. Transport the pair along that
+  equality and use the first oscillator of its doubling.
+  Test the character on the chosen bit in both cases. Substitution
+  in the signed source and the orbit identity gives the raw formula.
+\end{proof}
+
+\begin{theorem}[Applying the numerical estimate on the preceding integral row]
+  \label{thm:hw_painted_step}
+  \lean{BMSZ.Theory.Paper.Howe.actionRanks, BMSZ.Theory.Paper.Howe.actionEstimate, BMSZ.Theory.Paper.Howe.actionInduction, BMSZ.Theory.Paper.Howe.action_ranks_of_real, BMSZ.Theory.Paper.Howe.action_estimate_of_ranks, BMSZ.Theory.Paper.Howe.action_reading, BMSZ.Theory.Paper.Howe.preceding_genuine, BMSZ.Theory.Paper.Howe.preceding_cycle, BMSZ.Theory.Paper.Howe.preceding_orbit, BMSZ.Theory.Paper.Howe.selected_margin, BMSZ.Theory.Paper.Howe.entry_integral, BMSZ.Theory.Paper.Howe.painted_ranks, BMSZ.Theory.Paper.Howe.painted_entry, BMSZ.Theory.Paper.Howe.painted_integral, BMSZ.Theory.Paper.Howe.painted_step}
+  \leanok
+  In the situation of Lemma~\ref{lem:hw_painted_entry}, take any
+  iterated integral realization of the preceding painting with
+  its prescribed marked cycle. Fix its contragredient with the
+  coefficient bound at the preceding order.
+  The section estimate of Theorem~\ref{thm:hw_chart_ranks} on
+  these actions gives the assigned painted class on every
+  iterated integral realization of $p$.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_chart_ranks,lem:hw_painted_entry,thm:ss_pair,lem:st_step_margin,thm:st_iteration}
+  \leanok
+  The preceding integral supplies genuineness and the unitary
+  realization. Give both spaces the right uniformity and use the
+  actual bounded pairing to make the smooth pair. The descent
+  identity puts the previous cycle on the required orbit.
+  On the selected entry $\kappa$ is exactly the corrected
+  threshold parameter $p_0$. The strict inequality at the preceding
+  order is therefore the last margin of the step range.
+  Read the integral witness of the selected entry and use the
+  inverse pre-lift character on the contragredient. This gives
+  step data on the actual pair. The output character changes
+  the raw mark to the painted mark. Uniqueness of the iterated
+  index and transport of the reading along the chosen step
+  give the assertion for every choice.
+\end{proof}
+
+\begin{theorem}[Induction along the integral history]
+  \label{thm:hw_integral_induction}
+  \lean{BMSZ.Theory.Paper.Howe.alongIntegral, BMSZ.Theory.Paper.Howe.SignedInduction, BMSZ.Theory.Paper.Howe.WeightedInduction, BMSZ.Theory.Paper.Howe.RealComparisons, BMSZ.Theory.Paper.Howe.signed_of_real, BMSZ.Theory.Paper.Howe.weighted_of_signed, BMSZ.Theory.Paper.Howe.second_size, BMSZ.Theory.Paper.Howe.integral_cycle_of_weight, BMSZ.Theory.Paper.Howe.integral_cycle_of_induction}
+  \leanok
+  For each suffix with two or more rows, require the signed
+  chart identity on the previous integral action when its
+  cycle is the previous painted mark, with any contragredient
+  satisfying the coefficient estimate at its prescribed order.
+  The real chart comparison along these suffixes implies this
+  hypothesis. Either the signed hypothesis or the weaker positive
+  weighted estimate implies the painted integral class for
+  every iterated realization.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_painted_step,thm:st_first_cycle,lem:hw_mark_tiny,thm:st_iteration}
+  \leanok
+  Induct on the diagram. The initial line has the asserted
+  class and the one-row calculation uses no induced chart.
+  A target of dimension below two would force an empty tail.
+  On a longer diagram extract the actual previous index.
+  Apply induction there and take the bounded contragredient
+  supplied by the preceding integral estimate. The preceding
+  theorem applies at exactly this suffix and to the given
+  iterated realization. The two implications among the inputs
+  follow pointwise from Theorem~\ref{thm:hw_chart_ranks}.
+\end{proof}
+
+\begin{theorem}[Intermediate actions and the kernels at the top orbit]
+  \label{thm:hw_painted_equality}
+  \lean{BMSZ.Theory.Paper.Howe.between_cycles, BMSZ.Theory.Paper.Howe.between_kernel, BMSZ.Theory.Paper.Howe.row_endpoint, BMSZ.Theory.Paper.Howe.full_cycle_of_induction, BMSZ.Theory.Paper.Howe.integral_nonzero_of_induction, BMSZ.Theory.Paper.Howe.between_of_induction, BMSZ.Theory.Paper.Howe.algebraic_cycle_of_induction, BMSZ.Theory.Paper.Howe.algebraic_kernels_of_induction}
+  \leanok
+  Under the weighted hypothesis of Theorem~\ref{thm:hw_integral_induction}
+  the three histories have the prescribed painted class and
+  are nonzero. The integral realization is simple. Every
+  intermediate action between the chosen full smooth row and
+  an iterated integral realization by open equivariant surjections
+  has that same class. Every such intermediate arrow has zero
+  kernel class at the specified orbit. Both compact-finite
+  projection kernels have zero class for every compatible
+  filtration.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_integral_induction,thm:st_orbit_upper,thm:ten_kernel,thm:hw_history_weak}
+  \leanok
+  Bound an intermediate quotient from above by the full
+  estimate and from below by its integral quotient.
+  Antisymmetry proves equality and kernel additivity gives
+  the zero class. The painted mark is nonzero. Apply the
+  integral simplicity criterion and use density of the
+  compact-finite vectors of the smooth row and the polynomial
+  projection to obtain nonvanishing of the algebraic row.
+  Use the marked history comparison on the two prescribed
+  projections. An additional detector is needed to conclude
+  that either kernel vanishes.
+\end{proof}
+
 \subsection{The lattice at a singular induction parameter}
 
 \begin{lemma}[The two fibres on the same cover]
