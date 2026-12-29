@@ -27,9 +27,6 @@ theorem reduced_mem (P : Family.SiegelProblem) : P ∈ (reduced D).siegel ↔
 theorem assumptions [LocalAssumptions (trim D)] : LocalAssumptions (reduced D) :=
   extended (trim D)
 
-theorem registered : M.Registered (reduced D) ↔ M.Registered (trim D) :=
-  ⟨fun r ↦ ⟨r.categories,r.pairs⟩,fun r ↦ ⟨r.categories,r.pairs⟩⟩
-
 def catalog (b : Catalog (trim D) M) : Catalog (reduced D) M :=
   fun s z h ↦ {b s z h with registered := (b s z h).registered}
 

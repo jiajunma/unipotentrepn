@@ -21,7 +21,7 @@ variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoi
 open WavefrontRow.Incidence.Germs
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 
-theorem realized_germ [LocalAssumptions (core b)] (F : Choices (forms b).stages)
+theorem realized_germ [LocalAssumptions (core D)] (F : Choices (forms b).stages)
     (c : CharacterCycles b hAtlas t h F) (w : TestSystems b hAtlas t h F)
     (i : Available b hAtlas t h F) (f : GoodAt b hAtlas t h F i) :
     Realized (germAt b hAtlas t h F c w i f) := by
@@ -32,17 +32,17 @@ theorem realized_germ [LocalAssumptions (core b)] (F : Choices (forms b).stages)
 /-- Test functions and Haar measures for the actual sections.
 They can be specified before asking for any character identity. -/
 abbrev TestsAt :=
-  ∀ [LocalAssumptions (core b)],
+  ∀ [LocalAssumptions (core D)],
     TestSystems b hAtlas t h (actualChoices b)
 
 variable (c : CycleDataAt b hAtlas t h) (w : TestsAt b hAtlas t h)
 
 def germEntries : Set ScopedCharacter :=
-  {R | ∃ (a : LocalAssumptions (core b)),
+  {R | ∃ (a : LocalAssumptions (core D)),
     letI := a
     R ∈ germSet b hAtlas t h (actualChoices b) c w}
 
-theorem entries_eq [a : LocalAssumptions (core b)] :
+theorem entries_eq [a : LocalAssumptions (core D)] :
     germEntries b hAtlas t h c w = germSet b hAtlas t h (actualChoices b) c w := by
   ext R
   exact ⟨fun ⟨_,r⟩ ↦ r,fun r ↦ ⟨a,r⟩⟩

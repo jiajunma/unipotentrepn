@@ -28,7 +28,7 @@ open GoodIntegral
 namespace GoodSiegel.Data
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (m : Data b r) (k : Parameter)
+  {b : Catalog D M} {r : M.Registered} (m : Data b r) (k : Parameter)
 
 variable {x : ℕ} {xs : DualPart} (p : Paint (x :: xs)) (hd : 2 ≤ (b.stages.obj p).sig.dim)
 

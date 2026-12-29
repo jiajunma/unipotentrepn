@@ -15,11 +15,11 @@ open scoped Classical
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {A : CharacterSpace G}
     {xs : DualPart} {s : Analysis.Kind} {h : DualOrbit xs (root s)}
     {a : Bad.PAP (badDiagram h) s} {Y Z : Action G}
-variable {D : LocalData} {I : Type} {b : A.Block I} {t : Setup A xs s}
+variable {I : Type} {b : A.Block I} {t : Setup A xs s}
 
 /-- The two actions in the given section realization with their
 actual shared coordinates. The chart only concerns the full series. -/
-structure Split (t : Setup A xs s) (c : b.Chart D)
+structure Split (t : Setup A xs s) (c : b.Chart)
     (h : DualOrbit xs (root s)) (a : Bad.PAP (badDiagram h) s) (Z : Action G) where
   full : Action G
   member : full ∈ c.objects
@@ -27,9 +27,9 @@ structure Split (t : Setup A xs s) (c : b.Chart D)
   geometry : FineMaximal.Geometry t.model t.frame t.order t.twist.phase stages
 
 namespace Split
-variable {c : b.Chart D} (d : Split t c h a Z)
+variable {c : b.Chart} (d : Split t c h a Z)
 
-def series : CharacterSpace.SplitSeries D b t.family h a Z where
+def series : CharacterSpace.SplitSeries b t.family h a Z where
   chart := c
   full := d.full
   inBlock := d.member

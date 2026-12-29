@@ -16,7 +16,7 @@ variable {D : LocalData} [LocalAssumptions D] {M : Models}
   {L : A.Linear} {F : TypeAPacket.Linear.Family L}
 
 namespace Flag
-variable {b : Catalog D M} {k : Key} (p : Flag b k) (r : M.Registered D) (f : Key → Bool)
+variable {b : Catalog D M} {k : Key} (p : Flag b k) (r : M.Registered) (f : Key → Bool)
 
 abbrev direct (d : Segment.Data F) (rows : L.rows = bad k.xs k.s)
     (field : L.quaternionic = quaternionic k.s) (A : Integration (position b r f k) p.P)
@@ -33,7 +33,7 @@ end Flag
 
 /-- Give the actual outer actions on paintings of the linear diagram
 and original residual classes. No ambient labels are needed. -/
-structure Direct (b : Catalog D M) (r : M.Registered D) (f : Key → Bool) (k : Key)
+structure Direct (b : Catalog D M) (r : M.Registered) (f : Key → Bool) (k : Key)
     (d : Segment.Data F) (p : Flag b k) where
   rows : L.rows = bad k.xs k.s
   field : L.quaternionic = quaternionic k.s
@@ -43,7 +43,7 @@ structure Direct (b : Catalog D M) (r : M.Registered D) (f : Key → Bool) (k : 
 
 namespace Direct
 variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
-  {r : M.Registered D} {f : Key → Bool} {k : Key} {L : A.Linear}
+  {r : M.Registered} {f : Key → Bool} {k : Key} {L : A.Linear}
   {F : TypeAPacket.Linear.Family L} {d : Segment.Data F} {p : Flag b k}
   (H : Direct b r f k d p)
 

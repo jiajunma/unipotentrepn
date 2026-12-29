@@ -16,7 +16,7 @@ open FamilyBounds
 
 namespace Catalog
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  (b : Catalog D M) (r : M.Registered D) (k : Parameter)
+  (b : Catalog D M) (r : M.Registered) (k : Parameter)
 
 /-- A cutoff is sufficient if the ordinary connected translation
 problem and, when needed, the Clifford problem have been registered

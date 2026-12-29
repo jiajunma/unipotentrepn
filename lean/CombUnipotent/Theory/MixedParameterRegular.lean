@@ -12,7 +12,7 @@ open GoodTower GoodCoinvariant GoodParameter
 open scoped Classical ComplexConjugate
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
-  (r : M.Registered D) (f : Key → Bool) (k : Key)
+  (r : M.Registered) (f : Key → Bool) (k : Key)
 variable (a : SmoothCategory (M.representatives r.stable) (b.charts r))
 
 include a in
@@ -43,12 +43,11 @@ variable {E : LocalData} [LocalAssumptions E] (g : ConstructionModel E (b.charts
 
 /-- The tests and the differentiated action in the parabolic family
 come from the common real form and its original smooth category. -/
-def block : Position.SmoothBlock (extendScope E) (position b r f k) where
+def block : Position.SmoothBlock (position b r f k) where
   tests := frame b k (f k)
   cut := h
   reg i hi := ((category b r f a).differentiated (position b r f k) i hi).some
-  tower := by
-    obtain ⟨N,k',v,e⟩ := g.tower
-    exact ⟨N,k',⟨v.categories,v.pairs⟩,e⟩
+  tower := g.tower
+  valid := k.valid
 
 end BMSZ.Theory.MixedParameter

@@ -28,7 +28,7 @@ namespace GoodIntegral
 open Directional WavefrontRow
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (d : GoodSiegel.Data b r)
+  {b : Catalog D M} {r : M.Registered} (d : GoodSiegel.Data b r)
 
 set_option maxHeartbeats 2600000 in
 def FixedFlags : Prop :=

@@ -28,7 +28,7 @@ variable [LocalAssumptions D]
 
 /-- Reduce any assertion about a realized group and its coordinates to
 the corresponding assertion for the single catalog entry. -/
-theorem at_position (r : M.Registered D) (x : Position (b.charts r) X s z)
+theorem at_position (r : M.Registered) (x : Position (b.charts r) X s z)
     (P : ∀ S : ClassicalGroup, (S.G ≃* M.G s z) → Prop)
     (h : ∀ e, P (b s z e).base (b s z e).chart) :
     P X.toClassicalGroup x.group := by
@@ -40,7 +40,7 @@ theorem at_position (r : M.Registered D) (x : Position (b.charts r) X s z)
   rw [b.sameGroup]
   exact h k.valid
 
-variable (r : (models b).Registered D)
+variable (r : (models b).Registered)
   (x : Position ((catalog b).charts r) X s z)
   (y : Position ((catalog b).charts r) Y s.dual w)
 

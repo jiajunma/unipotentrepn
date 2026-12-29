@@ -33,33 +33,4 @@ theorem combined_joint {S A : Stage} {x : ℕ} {X : Smooth A} {T : Theta S X x}
   let := a
   exact joint_howe b hAtlas t h (actualChoices b) r e
 
-/-- The ambient indexing set also lists signatures at which there is
-no parameter. The catalog need not supply charts for those signatures. -/
-def unusedCategories (M : Models) : Set Category :=
-  {C | ∃ s z, ¬ Parameter.Valid s z ∧ C = category (M.atlas s z)}
-
-def remaining (M : Models) (L : LocalData) : LocalData :=
-  { L with
-    smoothCategories := L.smoothCategories ∩ unusedCategories M }
-
-theorem restrict_remaining (M : Models) {L : LocalData} (z : LocalAssumptions L) :
-    LocalAssumptions (remaining M L) where
-  __ := z
-  smoothFinite C hc := z.smoothFinite C hc.1
-
-theorem combined_restore
-    (z : LocalAssumptions (remaining M (combinedList b hAtlas t h c))) :
-    LocalAssumptions (combinedList b hAtlas t h c) where
-  __ := z
-  smoothFinite C hc := by
-    obtain ⟨s,k,rfl⟩ := hc
-    by_cases e : Parameter.Valid s k
-    · exact OscillatorChoice.real_length b hAtlas s k e
-    exact z.smoothFinite _ ⟨⟨s,k,rfl⟩,s,k,e,rfl⟩
-
-theorem combined_iff_real :
-    LocalAssumptions (combinedList b hAtlas t h c) ↔
-      LocalAssumptions (remaining M (combinedList b hAtlas t h c)) :=
-  ⟨restrict_remaining M,combined_restore b hAtlas t h c⟩
-
 end BMSZ.Theory.GoodIntegral.Actual

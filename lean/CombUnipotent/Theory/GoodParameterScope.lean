@@ -16,7 +16,7 @@ open FamilyBounds
 
 namespace Catalog
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  (b : Catalog D M) (r : M.Registered D) (k : Parameter)
+  (b : Catalog D M) (r : M.Registered) (k : Parameter)
 
 /-- Retain the prescribed oscillator realization in the analytic rows. -/
 abbrev scopeData : LocalData :=

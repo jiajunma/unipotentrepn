@@ -1,3 +1,4 @@
+import CombUnipotent.Howe.SmoothSubmodule
 import CombUnipotent.Theory.GoodIntegralOscillatorOrdinaryQuotient
 import CombUnipotent.Howe.SmoothLift
 
@@ -30,15 +31,6 @@ theorem quotient_nonzero (q : X.Quotient Y) (s : Y.Simple) : Nontrivial X.V := b
   obtain ⟨f,_,hs,_⟩ := q
   have := s.1
   exact hs.nontrivial
-
-theorem maximal_exists {E : Type} [AddCommGroup E] [Module ℂ E]
-    [TopologicalSpace E] [T2Space E] {π : G →* (E →L[ℂ] E)} (h : ACC π) [Nontrivial E] :
-    ∃ N : Invariant π, MaximalIn (whole π) N := by
-  let T : Invariant π := ⟨⊥,by simp,
-    fun _ x hx ↦ by rw [show x = 0 from hx,map_zero]; exact Submodule.zero_mem _⟩
-  obtain ⟨N,_,hN⟩ := maximal_in h (show T < whole π from
-    (show (⊥ : Submodule ℂ E) < ⊤ from bot_lt_top))
-  exact ⟨N,hN⟩
 
 theorem simple_factor {S : ClassicalGroup} {d : S.CoverData} {X : Action S.G}
     (a : CasselmanWallach d (operators X)) [Nontrivial X.V] :

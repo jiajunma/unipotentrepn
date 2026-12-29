@@ -2839,6 +2839,7 @@ import CombUnipotent.Theory.DistributionCoordinates
 import CombUnipotent.Theory.DistributionIsomorphism
 import CombUnipotent.Theory.DistributionWall
 import CombUnipotent.Theory.GoodParameterParity
+import CombUnipotent.Theory.ParameterValidity
 import CombUnipotent.Analysis.IntegralCycleFamilyDualRow
 import CombUnipotent.Analysis.IntegralCycleFamilyDualSeries
 import CombUnipotent.Analysis.IntegralCycleFamilyDualSobolev
@@ -4665,6 +4666,7 @@ import CombUnipotent.Theory.GoodIntegralOscillatorChange
 import CombUnipotent.Theory.NormalizedOscillator
 import CombUnipotent.Theory.NormalizedComparison
 import CombUnipotent.Theory.OperatorAction
+import CombUnipotent.Theory.ClosedSubquotient
 import CombUnipotent.Theory.GoodIntegralOscillatorChoice
 import CombUnipotent.Theory.GoodIntegralOscillatorChoices
 import CombUnipotent.Theory.GoodIntegralOscillatorCriterion
@@ -6972,6 +6974,11 @@ import CombUnipotent.Analysis.NativeRallisQuotientSecond
 import CombUnipotent.Analysis.NativeRallisQuotientRows
 import CombUnipotent.Analysis.NativeRallisQuotientSum
 import CombUnipotent.Analysis.NativeRallisQuotientMixed
+import CombUnipotent.Analysis.NativeRallisQuotientFibre
+import CombUnipotent.Analysis.NativeRallisQuotientZero
+import CombUnipotent.Analysis.NativeRallisQuotientVanishing
+import CombUnipotent.Analysis.NativeRallisQuotientProjected
+import CombUnipotent.Analysis.NativeRallisQuotientEmpty
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
@@ -7140,6 +7147,15 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.InducedReading
+import CombUnipotent.Howe.PaintedBlocks
+import CombUnipotent.Howe.PaintedEntry
+import CombUnipotent.Howe.ActionReading
+import CombUnipotent.Howe.PaintedSource
+import CombUnipotent.Howe.PaintedStep
+import CombUnipotent.Howe.IntegralInduction
+import CombUnipotent.Howe.BetweenCycles
+import CombUnipotent.Howe.PaintedEquality
 import CombUnipotent.Howe.RowCover
 import CombUnipotent.Howe.ProjectsFinite
 import CombUnipotent.Howe.HistoryArrow
@@ -7427,6 +7443,8 @@ import CombUnipotent.Howe.ScalarPresentation
 import CombUnipotent.Howe.ScalarFiltered
 import CombUnipotent.Howe.ScalarGraph
 import CombUnipotent.Howe.Ambient
+import CombUnipotent.Howe.GeneratedAmbient
+import CombUnipotent.Howe.ScalarChains
 import CombUnipotent.Howe.ScalarProblems
 import CombUnipotent.Howe.ScalarFamilyTests
 import CombUnipotent.Howe.ScalarFinite
@@ -7925,6 +7943,13 @@ import CombUnipotent.AC.ReesLaurentReduction
 import CombUnipotent.AC.ReesReadPolynomial
 import CombUnipotent.AC.ReesReadEquivariant
 import CombUnipotent.AC.ReesReadFiltration
+import CombUnipotent.AC.ReesAxisProjection
+import CombUnipotent.AC.ReesAxisProjectionKernel
+import CombUnipotent.AC.ReesAxisCoordinate
+import CombUnipotent.AC.ReesAxisCompact
+import CombUnipotent.AC.ReesAxisFinite
+import CombUnipotent.AC.ReesAxisRead
+import CombUnipotent.AC.ReesAxisFiltration
 import CombUnipotent.AC.ReesLaurentBounded
 import CombUnipotent.AC.ReesAverageSection
 import CombUnipotent.AC.ReesAverageIntertwines

@@ -34,9 +34,6 @@ variable (a : Object R A) (b : Object R B) (m : LiftMultiplicity R)
 
 variable {l : ℕ}
 
-def ProperMax (A : Theory.Action R.G) (M : Submodule ℂ A.V) :=
-  M < ⊤ ∧ ∀ N, Subrepresentation (operators A) N → M < N → N = ⊤
-
 theorem last_proper [Nontrivial A.V] (h : AtMost (operators A) l) :
     ∃ M, Subrepresentation (operators A) M ∧ ProperMax A M := by
   let P (n : ℕ) := ∃ M, Chain (operators A) ⊥ M n ∧ M < ⊤
@@ -50,46 +47,6 @@ theorem last_proper [Nontrivial A.V] (h : AtMost (operators A) l) :
   have hP : P (d+1) := ⟨N,t.step he s,u⟩
   have : d+1 ≤ d := Nat.le_findGreatest (by omega : d+1 ≤ l) hP
   omega
-
-variable {M : Submodule ℂ A.V} (c : IsClosed (M : Set A.V)) (s : Stable A M)
-
-def exact_cut : UnitaryLift.ShortExact (cut A M s) A (out A M c s) where
-  i := M.subtypeL
-  q := M.mkQL
-  inc _ _ := rfl
-  proj _ _ := rfl
-  closed := c.isClosedEmbedding_subtypeVal
-  openMap := M.isOpenMap_mkQ
-  onto := M.mkQ_surjective
-  exactness := by
-    change M.mkQ.ker = M.subtype.range
-    rw [Submodule.ker_mkQ,Submodule.range_subtype]
-
-theorem simple_quotient (h : ProperMax A M) : (out A M c s).Simple := by
-  constructor
-  · change Nontrivial (A.V ⧸ M)
-    exact (Submodule.Quotient.nontrivial_iff).mpr h.1.ne
-  intro N hc hs
-  let K := N.comap M.mkQ
-  have hk : Subrepresentation (operators A) K :=
-    ⟨hc.preimage M.continuous_mkQ,fun g x hx ↦ hs g (M.mkQ x) hx⟩
-  have hm : M ≤ K := by
-    intro x hx
-    change M.mkQ x ∈ N
-    exact (show M.mkQ x = 0 from (Submodule.Quotient.mk_eq_zero M).mpr hx) ▸ N.zero_mem
-  rcases hm.eq_or_lt with e|e
-  · left
-    apply bot_unique
-    intro y hy
-    obtain ⟨x,rfl⟩ := M.mkQ_surjective y
-    exact (Submodule.mem_bot ℂ).mpr ((Submodule.Quotient.mk_eq_zero _).mpr
-      (show x ∈ M from e.symm ▸ (show x ∈ K from hy)))
-  right
-  have he := h.2 K hk e
-  apply eq_top_iff.mpr
-  intro y _
-  obtain ⟨x,rfl⟩ := M.mkQ_surjective y
-  exact show x ∈ K from he.symm ▸ Submodule.mem_top
 
 end CW.Images
 end OscillatorChoice.Rallis

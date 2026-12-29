@@ -24,7 +24,7 @@ open GoodDifferential GoodParabolic
 open GoodCoinvariant GoodParameter
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (m : GoodParabolic.Data b r)
+  {b : Catalog D M} {r : M.Registered} (m : GoodParabolic.Data b r)
   {xs : DualPart} {x : ℕ} (p : Paint (x :: xs)) (hd : 2 ≤ (b.stages.obj p).sig.dim)
 
 def PacketComparison (q : m.DoubledChart p hd) : Prop :=

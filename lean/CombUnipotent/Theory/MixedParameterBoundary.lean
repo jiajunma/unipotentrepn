@@ -44,7 +44,7 @@ theorem Boundary.missing (t : Boundary D k U) (hn : ¬Fits k.xs k.s k.z) :
     IsEmpty U ∧ Construction.count? k.xs k.s k.z = some 0 :=
   t.whole.missing hn
 
-variable {M : Models} (b : Catalog D M) (r : M.Registered D) (f : Key → Bool)
+variable {M : Models} (b : Catalog D M) (r : M.Registered) (f : Key → Bool)
 
 theorem outside_evaluation (hn : ¬Fits k.xs k.s k.z)
     (t : Boundary (scope b r) k ((charts b r f).Unip k.xs k.s k.z)) :

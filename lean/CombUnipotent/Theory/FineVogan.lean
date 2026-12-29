@@ -22,16 +22,16 @@ variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 /-- A collision of fine constituents would already identify the two
 GL paintings, before either parabolic series has been proved simple. -/
-theorem Registered.unique (u : Registered C b r)
+theorem Registered.unique (u : Registered C b r) (len : r.p.target.category.FiniteLength)
     {x y : A.Paint L.quaternionic (diagram L.rows L.sorted)} {i : P.U}
-    (hx : (u.split x).series.comparison.carries i)
-    (hy : (u.split y).series.comparison.carries i) : x = y := by
+    (hx : ((u.split x).series.comparison len).carries i)
+    (hy : ((u.split y).series.comparison len).carries i) : x = y := by
   have hs : (geometric u.split).Separates := LocalAssumptions.splitSeparation _ u.triples
   rw [← principal_eq u.split] at hs
   apply (Equiv.cast b.source).injective
   exact recover (fun j ↦ (u.split j).series) hs (j := x) (k := y) (i := i)
-    ⟨_,(u.split x).series.comparison.principal,hx⟩
-    ⟨_,(u.split y).series.comparison.principal,hy⟩
+    ⟨_,((u.split x).series.comparison len).principal,hx⟩
+    ⟨_,((u.split y).series.comparison len).principal,hy⟩
 
 namespace Collision
 

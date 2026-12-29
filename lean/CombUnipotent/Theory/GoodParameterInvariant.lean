@@ -18,7 +18,7 @@ open Analysis.SectionTen Annihilator
 
 namespace Catalog
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  (b : Catalog D M) (r : M.Registered D) (k : Parameter)
+  (b : Catalog D M) (r : M.Registered) (k : Parameter)
   (cut : TwoSidedIdeal (b.stage k).R → Prop)
 
 /-- The translation problem for the invariant center. In particular the

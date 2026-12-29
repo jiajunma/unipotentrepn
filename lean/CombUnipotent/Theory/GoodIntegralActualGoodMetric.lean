@@ -18,7 +18,7 @@ variable {D : LocalData} {M : Models} (b : Catalog D M)
 
 open GoodSiegel _root_.ACResult
 
-variable {b} [LocalAssumptions D] {r : M.Registered D} (d : GoodSiegel.Data b r)
+variable {b} [LocalAssumptions D] {r : M.Registered} (d : GoodSiegel.Data b r)
     (k : Parameter)
 
 /-- The index set is obtained by the Pieri calculation. -/

@@ -166,15 +166,15 @@ The group at a signature is fixed before any source is chosen.
   \lean{BMSZ.Howe.SmoothTower.growth_sub, BMSZ.Howe.SmoothTower.moderate_sub, BMSZ.Howe.SmoothTower.smooth_sub}
   \lean{BMSZ.Howe.SmoothTower.proper_max, BMSZ.Howe.SmoothTower.range_invariant, BMSZ.Howe.SmoothTower.strict_step}
   \lean{BMSZ.Howe.SmoothTower.simple_step, BMSZ.Howe.SmoothTower.length, BMSZ.Howe.SmoothTower.finite}
-  \lean{BMSZ.Howe.SmoothTower.series, BMSZ.Howe.SmoothTower.lift_series, BMSZ.Howe.SmoothTower.smoothScope}
-  \lean{BMSZ.Howe.SmoothTower.smooth_finite, BMSZ.Howe.SmoothTower.smooth_inputs}
+  \lean{BMSZ.Howe.SmoothTower.series, BMSZ.Howe.SmoothTower.lift_series}
   \uses{lem:hw_head,thm:st_tower}
   \leanok
   Every object of the native smooth category has a finite
   composition series with closed embeddings and open quotient
   maps. The series transports to every admitted label and in
-  particular to every full lift. This discharges the smooth
-  finite length input on the scope of all these covers.
+  particular to every full lift. The construction applies at
+  every entry of the normalized family, including the auxiliary
+  entries used to make the family total.
 \end{theorem}
 \begin{proof}
   \leanok
@@ -217,9 +217,9 @@ The group at a signature is fixed before any source is chosen.
 
 \begin{theorem}[Simultaneous quotient towers]
   \label{thm:st_inputs}
-  \lean{BMSZ.Howe.SmoothTower.scope, BMSZ.Howe.SmoothTower.in_scope, BMSZ.Howe.SmoothTower.registered}
-  \lean{BMSZ.Howe.SmoothTower.inputs}
-  \uses{thm:st_duality,thm:st_series,thm:theta_closure,thm:hw_real_duality,lem:hw_real_model}
+  \lean{BMSZ.Howe.SmoothTower.registered}
+  \lean{BMSZ.Howe.SmoothTower.from_pairs}
+  \uses{thm:st_duality,thm:st_series,thm:theta_closure,thm:hw_real_duality,lem:hw_real_model,lem:hw_smooth_chart}
   \leanok
   Each simultaneous choice of normalized Schrödinger pairs
   gives a quotient tower in real coordinates. Its objects have
@@ -228,8 +228,10 @@ The group at a signature is fixed before any source is chosen.
 \begin{proof}
   \leanok
   On each allowed pair use the identity charts and the identity
-  on the oscillator as in Lemma~\ref{lem:hw_real_model}. On a native category use the submodule and quotient
-  argument of Theorem~\ref{thm:st_series}. Identify the tower
+  on the oscillator as in Lemma~\ref{lem:hw_real_model}. The
+  identity chart on each native category gives the hypothesis
+  of Lemma~\ref{lem:hw_smooth_chart}. Use the submodule and
+  quotient argument of Theorem~\ref{thm:st_series}. Identify the tower
   of each simultaneous choice by its actual quotient construction.
   This requires no painting or orbit hypothesis.
 \end{proof}
@@ -3904,7 +3906,7 @@ every matching pair from triangular coefficients on the oscillator.
 
 \begin{corollary}[Integral application on a normalized catalog]
   \label{cor:st_normalized_application}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.normalized_wall, BMSZ.Theory.GoodIntegral.Actual.GoodRows.wall_transfer, BMSZ.Theory.GoodIntegral.Actual.GoodRows.normalized_inputs_iff}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.normalized_wall, BMSZ.Theory.GoodIntegral.Actual.GoodRows.wall_transfer}
   \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_normalized}
   \leanok
   For a smooth real atlas with normalized Lie charts the good

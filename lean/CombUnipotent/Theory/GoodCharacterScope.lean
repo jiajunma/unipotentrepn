@@ -35,10 +35,7 @@ instance expandedAssumptions [a : LocalAssumptions D] : LocalAssumptions (expand
 def catalog (b : Catalog D M) : Catalog (expanded D) M := fun s z h ↦
   {b s z h with registered := (b s z h).registered}
 
-theorem registered (r : M.Registered D) : M.Registered (expanded D) :=
-  ⟨r.categories,r.pairs⟩
-
-variable [LocalAssumptions D] (b : Catalog D M) (r : M.Registered D) (k : Parameter)
+variable [LocalAssumptions D] (b : Catalog D M) (r : M.Registered) (k : Parameter)
 
 theorem stage : (catalog b).stage k = b.stage k := rfl
 
@@ -51,6 +48,6 @@ theorem smoothness (h : b.Categories) : (catalog b).Categories := by
   exact ⟨(h s z v).poly,(h s z v).count,(h s z v).complete,(h s z v).strong,
     (h s z v).derived,(h s z v).lines,(h s z v).twists⟩
 
-theorem special : (catalog b).Special (registered r) k = b.Special r k := rfl
+theorem special : (catalog b).Special r k = b.Special r k := rfl
 
 end BMSZ.Theory.GoodCharacter
