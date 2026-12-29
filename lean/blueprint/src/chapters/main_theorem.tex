@@ -2246,6 +2246,62 @@
   functional. Compare the two scalar derivatives at zero.
 \end{proof}
 
+\section{A block weight on the unitary group and its determinant cover}
+
+\begin{definition}[The block and its velocity]
+  \label{def:jams_first_block}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.signedAction, BMSZ.Theory.Paper.JAMS.Minimal.firstVelocity, BMSZ.Theory.Paper.JAMS.Minimal.firstTrace}
+  \leanok
+  Reindex both axes of a matrix by the prescribed equivalence
+  from the signature order to the linear order, then apply the
+  given differential. Let $P$ be the first block projector,
+  $J$ the signed metric and $D=\sum_{j\le p}d(E_{jj})$.
+  The chosen velocity is $2iP=i(1+J)$.
+\end{definition}
+
+\begin{lemma}[The period on both groups]
+  \label{lem:jams_first_circle}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.first_projector, BMSZ.Theory.Paper.JAMS.Minimal.first_singles, BMSZ.Theory.Paper.JAMS.Minimal.first_phase}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.circle_winding_return, BMSZ.Theory.Paper.JAMS.Minimal.first_projector_return, BMSZ.Theory.Paper.JAMS.Minimal.compact_commutes_metric}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.imaginary_projector_skew, BMSZ.Theory.Paper.JAMS.Minimal.commute_projector, BMSZ.Theory.Paper.JAMS.Minimal.commute_projector_exp}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.signed_entry, BMSZ.Theory.Paper.JAMS.Minimal.compact_signed_line, BMSZ.Theory.Paper.JAMS.Minimal.compact_metric}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.first_metric, BMSZ.Theory.Paper.JAMS.Minimal.first_exp_phase, BMSZ.Theory.Paper.JAMS.Minimal.first_action}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.first_circle}
+  \leanok
+  For every signature, including empty blocks, the first block
+  circle at double speed lifts to a one-parameter group with
+  period $2\pi$ commuting with the full compact part.
+  It induces a weak flow with generator $2iD$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The velocity is skew for both forms. On the cover the
+  half trace is $ip$, so the phase is $\exp(ipt)$.
+  On the ordinary group it is one. Both the matrix and phase
+  return at $2\pi$. A compact matrix preserves the two forms,
+  hence commutes with $J$ and the circle. The phase is central.
+  Differentiate the prescribed matrix columns and reindex the
+  diagonal entries.
+\end{proof}
+
+\begin{theorem}[A nonzero dual block weight]
+  \label{thm:jams_unitary_block_mode}
+  \lean{BMSZ.Theory.Paper.JAMS.first_commutes, BMSZ.Theory.Paper.JAMS.half_block_weight, BMSZ.Theory.Paper.JAMS.unitary_block_mode}
+  \leanok
+  On a nonzero action with continuous orbits, complete
+  Fréchet space and specified differential, $D$ commutes
+  with the compact part. There exist $n\in\mathbb Z$ and
+  a nonzero continuous linear functional $L$ with
+  $L(Dx)=(n/2)L(x)$ for every $x$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Conjugate the weak flow by a compact element and compare
+  derivatives against the separating dual. Take a matched
+  Fourier mode of the circle. Differentiating its dual
+  coefficient at zero gives $2iL(Dx)=inL(x)$.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet
