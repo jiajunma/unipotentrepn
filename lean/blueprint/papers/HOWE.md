@@ -306,9 +306,13 @@ in [#40](https://github.com/jiajunma/unipotentrepn/issues/40).
    $L_q(v)\le Rq(v)$. The [algebraic injection](../../CombUnipotent/Howe/InjectiveLength.lean)
    preserves the finite length argument before the inverse is known
    to be continuous.
-2. Use products of lifted one-parameter subgroups to smooth at scale
-   $h$. Compute the effect of each rescaled Lie derivative by
-   integration by parts in these coordinates
+2. [Strong line derivatives](../../CombUnipotent/Howe/StrongDerivative.lean)
+   are proved in the lifted coordinates. For every Schwartz test the
+   [smoothing](../../CombUnipotent/Howe/ScaleIntegral.lean) uses a
+   smooth window on the scaled coordinate. The exact [integration by
+   parts formula](../../CombUnipotent/Howe/ScaleParts.lean) gives
+   the [leading term of each word](../../CombUnipotent/Howe/ScaledWord.lean)
+   assuming the zeroth order coefficients converge for all tests
    ([#117](https://github.com/jiajunma/unipotentrepn/issues/117)).
    The [ordered trace operators](../../CombUnipotent/Howe/TraceCentral.lean)
    satisfy monic polynomials on the complete representation.

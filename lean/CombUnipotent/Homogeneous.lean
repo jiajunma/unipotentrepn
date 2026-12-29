@@ -98,3 +98,9 @@ import CombUnipotent.Homogeneous.ExtendMap
 import CombUnipotent.Homogeneous.FullFaithful
 import CombUnipotent.Homogeneous.TransportExact
 import CombUnipotent.Homogeneous.BundleExact
+import CombUnipotent.Homogeneous.BundleClasses
+import CombUnipotent.Homogeneous.BundleOrder
+import CombUnipotent.Homogeneous.AlgebraicEquivalence
+import CombUnipotent.Homogeneous.AlgebraicComplex
+import CombUnipotent.Homogeneous.PositiveClasses
+import CombUnipotent.Homogeneous.ActualGenerators

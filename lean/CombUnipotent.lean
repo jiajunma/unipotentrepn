@@ -603,6 +603,7 @@ import CombUnipotent.CountingProof.AnalyticOrbit
 import CombUnipotent.CountingProof.AnalyticRows
 import CombUnipotent.CountingProof.DualGrading
 import CombUnipotent.CountingProof.OrbitGrading
+import CombUnipotent.CountingProof.CartanOpposite
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
@@ -5505,6 +5506,15 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.CoordinateDerivative
+import CombUnipotent.Howe.MatrixJacobian
+import CombUnipotent.Howe.VariableOrbit
+import CombUnipotent.Howe.StrongDerivative
+import CombUnipotent.Howe.ScaleWindow
+import CombUnipotent.Howe.ScaleIntegral
+import CombUnipotent.Howe.ScaleParts
+import CombUnipotent.Howe.WindowLimit
+import CombUnipotent.Howe.ScaledWord
 import CombUnipotent.Howe.OrbitControl
 import CombUnipotent.Howe.OrbitNorm
 import CombUnipotent.Howe.UniformDetection
