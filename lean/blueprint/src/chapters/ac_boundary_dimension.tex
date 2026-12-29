@@ -1,0 +1,177 @@
+\chapter{Dimension on the Cartan boundary}
+\label{chap:ac_boundary_dimension}
+
+\begin{definition}[Polynomial tests on matrices]
+  \label{def:ac_polynomial_tests}
+  \lean{BMSZ.AC.Boundary.Dominant, BMSZ.AC.Boundary.TestBound, BMSZ.AC.Boundary.tangent}
+  \lean{BMSZ.AC.Boundary.rankAt, BMSZ.AC.Boundary.matrices, BMSZ.AC.Boundary.coset}
+  \lean{BMSZ.AC.Boundary.FinitePieces, BMSZ.AC.Boundary.HalfRank, BMSZ.AC.Boundary.GroupBound}
+  \lean{BMSZ.AC.Boundary.TangentCoordinates, BMSZ.AC.Boundary.OrbitDimension, BMSZ.AC.Boundary.DimensionDrop}
+  \leanok
+  \uses{def:ac_dimensions,lem:av_dimension}
+  Work over $\mathbb C$ with the actual classical form on $V$.
+  Write $H$ for its full isometry group, $K$ for the subgroup
+  preserving the grading and $\mathfrak g=\mathfrak k\oplus\mathfrak p$
+  for the Cartan decomposition. For a set $S$ of matrices, tests
+  $f_1,\ldots,f_n$ are dominant on $S$ if no nonzero polynomial
+  in their values vanishes there. Say that $S$ has test bound $d$
+  if every dominant family of polynomial tests has size at most $d$.
+  Write $r_U(x)=\dim[U,x]$ and $K_x$ for the centralizer of $x$ in $K$.
+
+  The group bound of Issue 211 is the test bound $\dim\mathfrak k$
+  on all of $K$. The coordinate assertion of Issue 212 asks for
+  $\dim\operatorname{tr}(Kx\cdot)\ge r_{\mathfrak k}(x)$ and
+  dominance on $gK_x$ of any linear tests surjective on
+  $g\mathfrak k_x$. Here $Kx$ denotes conjugation, $gK_x$ denotes
+  left translation and $x$ ranges over $\mathfrak g$.
+  Use both assertions also with the trivial grading.
+\end{definition}
+
+\begin{lemma}[Finitely many graded pieces]
+  \label{lem:ac_finite_pieces}
+  \lean{BMSZ.AC.Boundary.endRanks, BMSZ.AC.Boundary.rows_of_endRanks, BMSZ.AC.Boundary.finite_pieces}
+  \leanok
+  For any $n\ge0$, every subset $S$ of $\mathfrak p$ satisfying
+  $x^n=0$ for all $x\in S$ is covered by finitely many $K$-orbits
+  of elements of $S$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Record for each sign the dimension of its part of
+  $\ker x\cap\operatorname{im}x^j$ for $0\le j<n$.
+  All subsequent dimensions are zero. Consecutive differences
+  determine the end signs of the rows of each exact length.
+  Use graded conjugacy for identical rows. The entries are between
+  zero and $\dim V$, so one representative of each attained array
+  suffices. The array may be empty.
+\end{proof}
+
+\begin{lemma}[The two commutator blocks]
+  \label{lem:ac_half_rank}
+  \lean{BMSZ.AC.Boundary.compact_image, BMSZ.AC.Boundary.noncompact_image, BMSZ.AC.Boundary.noncompact_perfect}
+  \lean{BMSZ.AC.Boundary.mixed, BMSZ.AC.Boundary.mixed_apply, BMSZ.AC.Boundary.mixed_skew}
+  \lean{BMSZ.AC.Boundary.paired_rank, BMSZ.AC.Boundary.blocks, BMSZ.AC.Boundary.half_rank}
+  \leanok
+  For every $x\in\mathfrak p$, the two maps from the summands
+  of $\mathfrak g$ to the opposite summands given by commutation
+  with $x$ have equal rank. Hence $r_{\mathfrak g}(x)=2r_{\mathfrak k}(x)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The trace form on $\mathfrak g$ is perfect and the summands
+  are orthogonal. Thus the two restrictions are perfect.
+  Under these identifications the mixed pairing
+  $\operatorname{tr}([u,x]v)$ identifies the two maps as negative
+  transposes by cyclicity. Their images lie in disjoint summands
+  and together span the full commutator image.
+\end{proof}
+
+\begin{lemma}[Finite covers and coordinates along fibres]
+  \label{lem:ac_joint_tests}
+  \lean{BMSZ.AC.Boundary.Dominant.mono, BMSZ.AC.Boundary.Dominant.cover, BMSZ.AC.Boundary.Dominant.extend}
+  \lean{BMSZ.AC.Boundary.Dominant.joint, BMSZ.AC.Boundary.Dominant.reindex}
+  \lean{BMSZ.AC.Boundary.finite_opens, BMSZ.AC.Boundary.leftMap, BMSZ.AC.Boundary.openDet}
+  \lean{BMSZ.AC.Boundary.finite_splits}
+  \leanok
+  In a finite cover of a set with dominant tests, some member has
+  dominant tests. If $f$ is dominant on a set of representatives
+  and $l$ is dominant on the fibre in $S$ over each of their
+  $f$-values, then $(f,l)$ is dominant on $S$.
+  For a fixed matrix subspace $U$, finitely many linear maps to $U$
+  suffice to give an isomorphism on $gU$ for every invertible $g$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Multiply the nonzero relations on a finite cover to obtain a
+  nonzero relation on the union. For a joint relation, fix a base
+  value and vary the fibre coordinates, then hold their arbitrary
+  values fixed and vary the base. For each invertible $g$, choose
+  a left inverse $l$ for $u\mapsto gu$ on $U$. The determinant
+  of $u\mapsto l(gu)$ is polynomial in $g$. Noetherianity of
+  the polynomial functions on matrices gives a finite subfamily
+  generating the same ideal, hence the same union of principal opens.
+\end{proof}
+
+\begin{proposition}[Orbit dimensions from the two coordinate assertions]
+  \label{prop:ac_test_upper}
+  \lean{BMSZ.AC.Boundary.action, BMSZ.AC.Boundary.regular_action, BMSZ.AC.Boundary.regular_pull}
+  \lean{BMSZ.AC.Boundary.actual, BMSZ.AC.Boundary.pull_action, BMSZ.AC.Boundary.coset_fibre}
+  \lean{BMSZ.AC.Boundary.joint_bound, BMSZ.AC.Boundary.rank_null, BMSZ.AC.Boundary.orbit_test}
+  \leanok
+  \uses{def:ac_polynomial_tests,lem:ac_joint_tests}
+  Under the group bound and the translated-centralizer assertion,
+  $Kx$ has test bound $r_{\mathfrak k}(x)$ for every $x\in\mathfrak g$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Pull $n$ dominant tests on the orbit back to $K$ by the polynomial
+  $g\mapsto gxg^\ast$, with adjoint taken for the bilinear form.
+  Apply the finite projection construction with $U=\mathfrak k_x$.
+  One choice $l$ works on a piece on which the pulled back tests
+  are dominant. Each corresponding fibre in $K$ contains $gK_x$,
+  on which the $\dim U$ coordinates of $l$ are dominant.
+  Joint dominance gives $n+\dim U\le\dim\mathfrak k$ by the group
+  bound. Subtract $\dim U$ by rank-nullity.
+\end{proof}
+
+\begin{lemma}[Strict drop on an arbitrary part of the boundary]
+  \label{lem:ac_strict_drop}
+  \lean{BMSZ.AC.Boundary.lt_of_dense, BMSZ.AC.Boundary.test, BMSZ.AC.Boundary.regular_test}
+  \lean{BMSZ.AC.Boundary.test_iff, BMSZ.AC.Boundary.TestBound.dim_le}
+  \lean{BMSZ.AC.Boundary.cancel_test, BMSZ.AC.Boundary.substitute}
+  \lean{BMSZ.AC.Boundary.certificate, BMSZ.AC.Boundary.boundary_cover}
+  \lean{BMSZ.AC.Boundary.open_relation, BMSZ.AC.Boundary.vanish_closure, BMSZ.AC.Boundary.no_dominant}
+  \leanok
+  \uses{def:ac_polynomial_tests,thm:ac_reduction,lem:ac_joint_tests}
+  Let $P$ be an occurring full nilpotent stratum with test bound
+  $d=\dim\operatorname{tr}(P\cdot)$. For every nonempty subset $T$
+  of $\overline P\setminus P$ the trace image has dimension less than $d$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Suppose $n\ge d$ linear trace coordinates $f$ are dominant on $T$.
+  At each point of $P$ choose a product $p$ of rank minors nonzero
+  there and enforcing all the ranks of $P$ on its closure. Thus $p$
+  vanishes on $T$. Keep finitely many such principal opens covering $P$.
+  For each, $(p,f)$ has a nonzero polynomial relation on $P$.
+  Cancel the highest common power of the first variable from the
+  relation. The remaining polynomial still vanishes after substitution
+  on the open and specializes at zero to a nonzero polynomial in $f$.
+  Multiply the resulting substituted relations. The product vanishes
+  on $P$, hence on $T$, contradicting dominance there since the product
+  of the specializations is nonzero. Nonemptiness of $T$ makes even
+  the empty family dominant, so this argument also excludes $d=0$.
+  The projection definition of dimension now gives the strict bound.
+\end{proof}
+
+\begin{theorem}[The Cartan boundary estimate from coordinate bounds]
+  \label{thm:ac_strict_charts}
+  \lean{BMSZ.AC.Boundary.small_full, BMSZ.AC.Boundary.single_piece, BMSZ.AC.Boundary.strict_of_finite}
+  \lean{BMSZ.AC.Boundary.drop, BMSZ.AC.Boundary.strict_of_dimensions}
+  \lean{BMSZ.AC.Boundary.trivial_rank, BMSZ.AC.Boundary.trivial_orbit, BMSZ.AC.Boundary.formula}
+  \lean{BMSZ.AC.Boundary.orbit_dimensions, BMSZ.AC.Boundary.strict_of_charts}
+  \leanok
+  \uses{lem:ac_finite_pieces,lem:ac_half_rank,lem:ac_dual_union,lem:ac_full_chart}
+  \uses{prop:ac_test_upper,lem:ac_strict_drop}
+  Assume both coordinate assertions for the original and trivial
+  gradings. For every occurring full nilpotent stratum $P$ and
+  every nonempty $S\subseteq\mathfrak p\cap(\overline P\setminus P)$,
+  \[
+    2\dim\operatorname{tr}(S\cdot)<\dim\operatorname{tr}(P\cdot).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Linear trace coordinates are polynomial. The orbit upper and lower
+  bounds therefore identify the dimension for $K$. Change the real
+  structure and give the same bilinear space the trivial grading.
+  Its grading-preserving group is $H$ and its compact Lie algebra
+  is all of $\mathfrak g$, giving the corresponding full formula.
+  This proves the test bound required for strict drop.
+  For $x\in S$ the whole $Hx$ is in the boundary by invariance
+  and continuity. Thus twice the dimension of $Kx$ equals the
+  dimension of $Hx$ and is strictly below that of $P$.
+  The closure rank bounds give a common nilpotence exponent.
+  Apply the finite cover and the finite union bound to the trace
+  images. No invariance or closedness of $S$ is required.
+\end{proof}

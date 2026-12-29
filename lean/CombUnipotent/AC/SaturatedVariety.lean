@@ -19,7 +19,7 @@ variable {V : Type} [AddCommGroup V] [Module ℂ V] {Q : ClassicalSpace V}
   [FiniteDimensional ℂ V]
 
 
-open Isometry Symbols DualSpace
+open BMSZ.AC.Isometry Symbols DualSpace
 
 theorem finite_varieties (J : TwoSidedIdeal (algebra Q)) :
     (Set.range fun g : Q.isometryGroup ↦
