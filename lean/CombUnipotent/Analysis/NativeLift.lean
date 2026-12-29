@@ -5,7 +5,9 @@ import CombUnipotent.Analysis.NativeClosure
 
 The exponent is attached to the chosen witness of convergence. The
 numerical bound is independent of the seminorms in the integral estimate.
-Only the categorical conclusion uses the length assertion of [How89].
+This stronger version also includes the full lift, using the length
+assertion of [How89]. NativeFirstLift proves the paper assertion
+for both integral radicals without this input.
 -/
 
 noncomputable section
