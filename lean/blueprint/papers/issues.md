@@ -7,7 +7,7 @@ and links to merged proofs when the task is closed.
 
 | Priority | Scope | Issues |
 |---|---|---:|
-| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 9 |
+| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 11 |
 | [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 33 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
@@ -35,7 +35,9 @@ statement and a check of its hypotheses at each use.
 | CY | P0 | [#16](https://github.com/jiajunma/unipotentrepn/issues/16) | Prove the moment map, graded module and associated cycle comparisons | [#8](https://github.com/jiajunma/unipotentrepn/issues/8), [#3](https://github.com/jiajunma/unipotentrepn/issues/3) |
 | WF | P0 | [#17](https://github.com/jiajunma/unipotentrepn/issues/17) | Apply orbit induction and wavefront cycles from the appendix to 9.5 and 10.5 | [#8](https://github.com/jiajunma/unipotentrepn/issues/8) |
 | MI | P0 | [#18](https://github.com/jiajunma/unipotentrepn/issues/18) | Pass from the connected packet to the full group in mixed parity | [#15](https://github.com/jiajunma/unipotentrepn/issues/15), [#17](https://github.com/jiajunma/unipotentrepn/issues/17) |
-| PA | P0 | [#19](https://github.com/jiajunma/unipotentrepn/issues/19) | Prove the JAMS classification and unitarity theorem on a single real group and parameter | [#2](https://github.com/jiajunma/unipotentrepn/issues/2), [#3](https://github.com/jiajunma/unipotentrepn/issues/3), [#16](https://github.com/jiajunma/unipotentrepn/issues/16), [#17](https://github.com/jiajunma/unipotentrepn/issues/17), [#14](https://github.com/jiajunma/unipotentrepn/issues/14), [#18](https://github.com/jiajunma/unipotentrepn/issues/18) |
+| PA | P0 | [#19](https://github.com/jiajunma/unipotentrepn/issues/19) | Prove the JAMS classification and unitarity theorem on a single real group and parameter | [#2](https://github.com/jiajunma/unipotentrepn/issues/2), [#3](https://github.com/jiajunma/unipotentrepn/issues/3), [#16](https://github.com/jiajunma/unipotentrepn/issues/16), [#17](https://github.com/jiajunma/unipotentrepn/issues/17), [#14](https://github.com/jiajunma/unipotentrepn/issues/14), [#18](https://github.com/jiajunma/unipotentrepn/issues/18), [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#27](https://github.com/jiajunma/unipotentrepn/issues/27) |
+| TLF | P0 | [#26](https://github.com/jiajunma/unipotentrepn/issues/26) | Prove smooth closure and finite length for full theta on the classical covers | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) |
+| HD | P0 | [#27](https://github.com/jiajunma/unipotentrepn/issues/27) | Prove the real Howe graph, multiplicity one and the unique simple head | [#7](https://github.com/jiajunma/unipotentrepn/issues/7), [#26](https://github.com/jiajunma/unipotentrepn/issues/26) for existence of the head |
 | DS | P1 | [#4](https://github.com/jiajunma/unipotentrepn/issues/4) | Prove the full image of descent at rank zero in Counting 10.8 | — |
 | WL | P1 | [#5](https://github.com/jiajunma/unipotentrepn/issues/5) | Construct the induced representation isomorphisms of Counting 8.4 | — |
 | FL | P1 | [#6](https://github.com/jiajunma/unipotentrepn/issues/6) | Construct complementary totally isotropic subspaces of a split standard space | — |

@@ -56,3 +56,19 @@ distinguishes a manuscript proof from a checked Lean result. The source
 project uses Lean 4.38.0-rc2 and this project uses 4.37.1. Adapt and check
 the arguments on this project's actions before using them. The plan alone
 discharges no registered input.
+
+## First degree and the graph
+
+[The chapter](../src/chapters/real_howe.tex) gives the joint map
+convention and the hypotheses of each implication. The
+[first degree](../../CombUnipotent/Howe/FirstDegree.lean) may depend on
+both maps under comparison. The finite rank of the surviving column
+allows the [multiplicity proof](../../CombUnipotent/Howe/Multiplicity.lean)
+to use an eigenvalue on its image. The
+[graph construction](../../CombUnipotent/Howe/Graph.lean) gives a closed
+relation, with dense projections in both directions. For arbitrary simple
+labels, [DegreeSpaces.howe](../../CombUnipotent/Howe/Quotients.lean)
+uses strictness of projections. For two open surjections from the same
+completed tensor, OpenJoint.compare uses those surjections themselves.
+[Pair.howe_of_line](../../CombUnipotent/Howe/Line.lean) covers the
+one-dimensional oscillator independently of either condition.

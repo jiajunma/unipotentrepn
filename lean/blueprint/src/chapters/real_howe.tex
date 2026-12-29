@@ -1,0 +1,96 @@
+\chapter{Real Howe duality on the smooth quotient}
+\label{chap:real_howe}
+
+Use the joint maps of Definition~\ref{def:gc_howe}. The given source
+occurs in $X\widehat\otimes W$. This puts its contragredient in the
+first factor of Howe's quotient convention. We follow the first degree
+argument of Howe, \emph{Transcending classical invariant theory},
+JAMS 2 (1989), Sections 3--5. In the notation of Theorem~1A we need
+both the graph and the multiplicity bound. Neither gives nonvanishing
+at a prescribed level of the tower.
+
+\begin{definition}[Columns at first occurrence]
+  \label{def:hw_columns}
+  \lean{BMSZ.Theory.GoodCoinvariant.Pair.lower, BMSZ.Theory.GoodCoinvariant.Pair.Column, BMSZ.Theory.GoodCoinvariant.Pair.Column.OnSource, BMSZ.Theory.GoodCoinvariant.Pair.Column.OnTarget, BMSZ.Theory.GoodCoinvariant.Pair.Column.Admissible, BMSZ.Theory.GoodCoinvariant.Pair.DegreeSpaces}
+  \leanok
+  \uses{def:gc_howe}
+  Let $D_d$ have dense sum in $W$ and let $N_d$ be the span of the
+  translates of all $D_i$ for $i<d$ under $G\times H$. A column consists
+  of $v\in W$ and linear operators $p,q$ fixing $v$, with
+  \[
+    pW\subseteq\overline{N_d+\mathbf C[G]v},\qquad
+    qW\subseteq\overline{N_d+\mathbf C[H]v}.
+  \]
+  For every source $X$ there is a finite rank operator $e$ with
+  $(ex,pw)$ in the closed span of $(X(h^{-1})x,W(1,h)w)$ for all $x,w$.
+  For every target $Y$ there is a continuous operator $r$ with
+  $(ry,qw)$ in the closed span of $(Y(g)y,W(g,1)w)$ for all $y,w$.
+  Require $D_d$ to lie in the closed span of $N_d$ and these vectors $v$.
+\end{definition}
+
+\begin{lemma}[Multiplicity at a common first degree]
+  \label{lem:hw_multiplicity}
+  \lean{BMSZ.Theory.GoodCoinvariant.Pair.Joint.first, BMSZ.Howe.singular_combination, BMSZ.Theory.GoodCoinvariant.Pair.DegreeSpaces.multiplicity}
+  \leanok
+  \uses{def:hw_columns}
+  Under the column conditions, every joint map between the same
+  two simple labels is proportional to any given nonzero joint map.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For two maps take the least $d$ detected by either and a column
+  detected there. Both maps kill $N_d$. Applying the source operators
+  makes evaluation at $v$ finite rank. The two cyclicity conditions
+  and simplicity give the same kernel and the same image for the
+  evaluations of any two nonzero maps. On the nonzero image take an
+  eigenvalue of the induced endomorphism. Subtracting that multiple
+  makes the kernel strictly larger. Therefore the difference is zero.
+\end{proof}
+
+\begin{theorem}[The graph and the open quotients]
+  \label{thm:hw_graph}
+  \lean{BMSZ.Theory.GoodCoinvariant.Category.StrictProjections, BMSZ.Theory.GoodCoinvariant.Pair.Joint.source_relation, BMSZ.Theory.GoodCoinvariant.Pair.Joint.target_relation, BMSZ.Theory.GoodCoinvariant.Pair.DegreeSpaces.howe, BMSZ.Theory.GoodCoinvariant.Pair.OpenJoint.compare, BMSZ.Theory.GoodCoinvariant.Pair.OpenJoint.proportional}
+  \leanok
+  \uses{lem:hw_multiplicity}
+  Assume the column conditions. Suppose that a dense projection of
+  any closed invariant linear relation between two objects of either
+  category is open and onto. Then the two simple labels determine
+  each other and multiplicity is at most one. Even without the
+  projection hypothesis, two open surjective joint maps from the
+  completed tensor of a fixed simple input onto simple targets differ
+  by a continuous equivariant isomorphism of targets. In particular
+  their kernels agree.
+\end{theorem}
+\begin{proof}
+  \leanok
+  With a common target take the equalizer on the two sources tested
+  against every oscillator vector. With a common source take the closed
+  span of the paired values in the two targets. The first surviving
+  column gives a proper closed invariant relation projecting nontrivially
+  to both factors. Simplicity kills its two axes and makes the two
+  projections dense. Open surjectivity identifies the relation with
+  the graph of a topological isomorphism. For completed tensor
+  quotients one can use the two given open projections directly.
+\end{proof}
+
+\begin{lemma}[One-dimensional oscillator]
+  \label{lem:hw_line}
+  \lean{BMSZ.Theory.GoodCoinvariant.Pair.howe_of_line}
+  \leanok
+  \uses{def:gc_howe}
+  If one vector spans the oscillator, the graph and multiplicity
+  assertions hold for every coefficient category.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluation at a generator of the line separates the source and
+  has dense image in the target by simplicity. Equivariance forces
+  the actions on both simple labels to be scalar. A nonzero orbit
+  then spans a closed line, so each label is a line. The characters
+  are fixed by the oscillator, including their values on covering kernels.
+\end{proof}
+
+For a positive dimensional symplectic space the column conditions
+and the projection theorem still need to be verified in the native
+models. The full lift's membership in the smooth category is a
+separate question.
