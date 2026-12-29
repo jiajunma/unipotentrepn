@@ -1,4 +1,4 @@
-\chapter{Howe input and the actual Hausdorff quotient}
+\chapter{Howe duality and the actual Hausdorff quotient}
 \label{chap:good_coinvariant}
 
 We give the tower of Chapter~\ref{chap:good_tower} directly in terms
@@ -6,7 +6,7 @@ of its smooth categories and oscillators. Let $H$ be the source
 group, $G$ the target, and $W$ the fixed oscillator of $G\times H$,
 with the central normalization of the chosen pair.
 
-\section{Input before the choice of representatives}
+\section{Statements before the choice of representatives}
 
 \begin{definition}[Classical theorems for a fixed pair]
   \label{def:gc_howe}
@@ -21,8 +21,8 @@ with the central normalization of the chosen pair.
   \]
   In the quotient convention of (3.16) the given source $X$
   occurs in this tensor product. The corresponding factor on the
-  Hom side is contragredient. The following are precisely the
-  external inputs here.
+  Hom side is contragredient. We distinguish three assertions about the
+  chosen categories and pairs.
   \begin{enumerate}
     \item For simple objects $X,Y$, nonvanishing of $J(X,Y)$
       determines either isomorphism class from the other, and
@@ -37,10 +37,10 @@ with the central normalization of the chosen pair.
   \end{enumerate}
 \end{definition}
 
-The three statements are registered in \texttt{LocalAssumptions} as
-\texttt{howeBilinear}, \texttt{howeClosure} and \texttt{smoothFinite}.
-The first two concern only the specified dual pairs. They allow
-the full lift to vanish and to be reducible.
+Lemma~\ref{lem:hw_real_model} proves the first two assertions in
+real coordinates. They allow the full lift to vanish or to be
+reducible. The composition series assertion concerns a single
+category. Its proof on a real cover is Theorem~\ref{thm:st_series}.
 
 \begin{lemma}[Transport of composition series]
   \label{lem:gc_length}
@@ -95,7 +95,7 @@ the full lift to vanish and to be reducible.
   \leanok
   \uses{prop:gc_quotient,lem:gt_tensor,lem:gt_index,def:gc_howe}
   Given the smooth categories, their representatives and the
-  specified oscillator for each pair, assume the closure input of
+  specified oscillator for each pair, assume the closure assertion of
   Definition~\ref{def:gc_howe}. These data determine the full-lift
   operation and a tower realizing it. The tensor comparison to its
   chosen oscillator is the identity.
@@ -138,8 +138,9 @@ the full lift to vanish and to be reducible.
   \label{prop:gc_verified}
   \lean{BMSZ.Theory.GoodCoinvariant.Models.Registered, BMSZ.Theory.GoodCoinvariant.Models.Registered.stable, BMSZ.Theory.GoodCoinvariant.Models.Registered.howe, BMSZ.Theory.GoodCoinvariant.Models.Registered.finite, BMSZ.Theory.GoodCoinvariant.Models.Registered.related, BMSZ.Theory.GoodCoinvariant.Models.Registered.duality, BMSZ.Theory.GoodCoinvariant.Models.Registered.multiplicity, BMSZ.Theory.Tower.FromPairs, BMSZ.Theory.GoodCoinvariant.Models.Registered.tower}
   \leanok
-  \uses{lem:gc_bilinear,lem:gc_length,def:howe_input}
-  Assume the three inputs of Definition~\ref{def:gc_howe}.
+  \uses{lem:gc_bilinear,lem:gc_length,lem:hw_real_model}
+  Suppose each allowed pair has the real coordinates of
+  Definition~\ref{def:hw_real_model}.
   The constructed tower satisfies the two directions of Howe
   duality and multiplicity one on the graph used in the induction.
   Its atlas, tensor, and full lift are the ones built from those
@@ -147,24 +148,26 @@ the full lift to vanish and to be reducible.
 \end{proposition}
 \begin{proof}
   \leanok
-  A quotient map to a simple object is nonzero. Restricting it
+  For every allowed pair, Lemma~\ref{lem:hw_real_model} supplies
+  closure and the bilinear graph. A quotient map to a simple
+  object is nonzero. Restricting it
   as in Lemma~\ref{lem:gc_bilinear} gives the required nonzero
   joint map. The two uniqueness statements give isomorphisms, hence
   equality of representative indices. The dimension bound descends
-  by the proportionality assertion. Combine this with closure and
-  Lemma~\ref{lem:gc_length}. The identification of the constructed
-  tower with itself is the identity.
+  by the proportionality assertion. The comparison with the
+  constructed tower is the identity. This graph argument needs
+  no choice of a composition series.
 \end{proof}
 
 \begin{lemma}[Inputs used by the quotient tower]
   \label{lem:gc_from_pairs}
   \lean{BMSZ.Theory.Tower.FromPairs.closed, BMSZ.Theory.Tower.FromPairs.source, BMSZ.Theory.Tower.FromPairs.series}
   \leanok
-  \uses{lem:gc_bilinear,lem:gc_length,def:howe_input}
+  \uses{prop:gc_verified,lem:gc_bilinear,lem:gc_length}
   Suppose the given tower is the Hausdorff quotient tower for the
-  indicated categories, representatives and stable pairs. Full
-  lifting preserves its smooth category. The bilinear Howe theorem
-  for those pairs implies uniqueness of the source. Finite length
+  indicated categories, representatives and pairs with real
+  coordinates. Full lifting preserves the smooth category, and
+  a common simple target determines the simple source. Finite length
   in the given categories gives a composition series on the same
   representative. Each implication uses only its stated input.
 \end{lemma}
@@ -172,8 +175,8 @@ the full lift to vanish and to be reducible.
   \leanok
   Identify the tower with the one obtained from the models.
   For closure, the quotient label belongs to the target category
-  by its construction. For uniqueness, restrict both quotient maps
-  to pure tensors as in Lemma~\ref{lem:gc_bilinear}. The common
+  by its construction. For uniqueness, use Proposition~\ref{prop:gc_verified}
+  on the two nonzero joint maps. The common
   target gives an isomorphism of the sources. Separation in the
   source atlas gives equality of the labels. For the last assertion
   take the series in the original category and transport its closed
@@ -188,7 +191,8 @@ the full lift to vanish and to be reducible.
   For the six good-parity families the conclusion of
   Theorem~\ref{thm:gt_center} holds with the actual full lift of
   Theorem~\ref{thm:gc_tower} at every row. For the tower input it
-  suffices to register the specified smooth categories and dual pairs.
+  suffices to give the smooth categories and the real coordinates
+  on every allowed pair.
 \end{theorem}
 \begin{proof}
   \leanok

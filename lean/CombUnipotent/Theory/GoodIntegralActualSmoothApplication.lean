@@ -15,31 +15,31 @@ open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 attribute [local instance] SiegelRegistered.assumptions
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 open GoodSiegel _root_.ACResult
 open SiegelRegistered (trim reduced)
 open MixedParameter (Key)
 
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
-    (c : CycleDataAt b t h) (w : TestsAt b t h)
+    (c : CycleDataAt b hAtlas t h) (w : TestsAt b hAtlas t h)
 
-theorem smooth_recover (z : LocalAssumptions (smoothList b t h c w)) :
-    LocalAssumptions (combinedList b t h c) :=
-  hc_recover b t h c w (recoverHC b t h c w z)
+theorem smooth_recover (z : LocalAssumptions (smoothList b hAtlas t h c w)) :
+    LocalAssumptions (combinedList b hAtlas t h c) :=
+  hc_recover b hAtlas t h c w (recoverHC b hAtlas t h c w z)
 
 variable {xs : DualPart} {s : Kind} {z : Signs} {q : DualOrbit xs (root s)}
 
-theorem theorem_2_1_at_smooth [a : LocalAssumptions (smoothList b t h c w)]
+theorem theorem_2_1_at_smooth [a : LocalAssumptions (smoothList b hAtlas t h c w)]
     (hz : Counting.Form xs s z)
-    (d : AtOrbit b t h c q z (localProof := smooth_recover b t h c w a)) :
-    Application b t h c hz d (localProof := smooth_recover b t h c w a) :=
-  theorem_2_1_at b t h c hz d (localProof := smooth_recover b t h c w a)
+    (d : AtOrbit b hAtlas t h c q z (localProof := smooth_recover b hAtlas t h c w a)) :
+    Application b hAtlas t h c hz d (localProof := smooth_recover b hAtlas t h c w a) :=
+  theorem_2_1_at b hAtlas t h c hz d (localProof := smooth_recover b hAtlas t h c w a)
 
-theorem theorem_2_1_at_transitions [a : LocalAssumptions (omitLengths (smoothList b t h c w))]
-    (g : Edges (combinedList b t h c)) (hz : Counting.Form xs s z)
-    (d : AtOrbit b t h c q z (localProof := smooth_recover b t h c w (from_edges a g))) :
-    Application b t h c hz d (localProof := smooth_recover b t h c w (from_edges a g)) :=
-  theorem_2_1_at_smooth b t h c w hz d (a := from_edges a g)
+theorem theorem_2_1_at_transitions [a : LocalAssumptions (omitLengths (smoothList b hAtlas t h c w))]
+    (g : Edges (combinedList b hAtlas t h c)) (hz : Counting.Form xs s z)
+    (d : AtOrbit b hAtlas t h c q z (localProof := smooth_recover b hAtlas t h c w (from_edges a g))) :
+    Application b hAtlas t h c hz d (localProof := smooth_recover b hAtlas t h c w (from_edges a g)) :=
+  theorem_2_1_at_smooth b hAtlas t h c w hz d (a := from_edges a g)
 
 end BMSZ.Theory.GoodIntegral.Actual

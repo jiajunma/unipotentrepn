@@ -1,4 +1,4 @@
-import CombUnipotent.Analysis.NativeRallisLength
+import CombUnipotent.Analysis.NativeSmoothChains
 
 /-!
 # Finite scalar tests for a smooth representation

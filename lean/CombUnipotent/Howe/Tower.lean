@@ -1,5 +1,5 @@
 import CombUnipotent.Howe.Quotients
-import CombUnipotent.Theory.GoodCoinvariantScoped
+import CombUnipotent.Theory.GoodCoinvariantRelation
 
 /-!
 # Howe duality for the tower of Hausdorff quotients
@@ -12,7 +12,7 @@ strictness. Multiplicity applies to all continuous maps on a full lift.
 noncomputable section
 namespace BMSZ.Theory.GoodCoinvariant
 open Analysis (Kind CompletedTensor pureTensor)
-open DualPart Orbit Counting Counting.BlockSigns Construction GoodTower
+open Orbit GoodTower
 
 /-- Retain openness as well as equivariance in the product projection. -/
 theorem open_product {G H : Type} [Group G] [Group H] {F : Action (G × H)} {Z : Action G}
