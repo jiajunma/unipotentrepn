@@ -118,3 +118,8 @@ import CombUnipotent.LeviExtension.IteratedWeight
 import CombUnipotent.LeviExtension.SmallerSectionWeight
 import CombUnipotent.LeviExtension.SectionFibreWeight
 import CombUnipotent.LeviExtension.FibreCriterion
+import CombUnipotent.Orbit.Eigenflag.Rank
+import CombUnipotent.Orbit.Eigenflag.SinglePair
+import CombUnipotent.Orbit.Eigenflag.TopMiddle
+import CombUnipotent.Orbit.Eigenflag.Gap
+import CombUnipotent.Orbit.Eigenflag.Ordinary
