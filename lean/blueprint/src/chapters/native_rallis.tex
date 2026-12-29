@@ -816,3 +816,116 @@ of coinvariants have the Hausdorff quotient topology.
   the reciprocal section. The spherical average is independent of
   the plane and of the two section models.
 \end{proof}
+
+\section{The graph of a character comparison}
+
+\begin{lemma}[Matching the two finite images]
+  \label{lem:native_rallis_block_pair}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.off_diagonal_zero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.commutes_first, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.split_first}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.match_blocks, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.match_generators}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.match_list, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.match_compressions, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.shared_probe}
+  \leanok
+  \uses{thm:native_rallis_nonzero}
+  Let $A$ and $B$ be simple admitted actions of the same group $R$
+  in the Rallis family. If their traces on the test space agree,
+  a common test with nonzero trace has nonzero finite images in
+  both spaces. These images admit a linear isomorphism commuting
+  with every compressed probe.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Nonvanishing supplies a single test. On its two images consider
+  the span of pairs of compressed operators. This span is closed
+  under multiplication. Cyclicity makes each image simple over
+  the multiplier algebra of the span. If they were inequivalent,
+  density on the two finite blocks would separate the identity on
+  the first block from zero on the second. Multiplying by a pair
+  with nonzero trace contradicts equality of traces on the span.
+\end{proof}
+
+\begin{theorem}[Equality of traces and a closed relation]
+  \label{thm:native_rallis_graph}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.dense_of_simple, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.left_dense}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.right_dense}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.probeGraph, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.probeGraph_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.probeGraph_stable}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.has_probe}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.graph_of_trace, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.dense_graph}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.preserves}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.left, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.right, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.onGraph}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.dense_left, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.dense_right, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.onGraph_finite}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.trace_eq, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.trace_iff_graph}
+  \leanok
+  \uses{lem:native_rallis_block_pair}
+  For simple admitted $A,B$, equality of the finite rank characters
+  is equivalent to the existence of a nonzero closed invariant
+  subspace $N\subset A\times B$ whose two projections are injective.
+  Each projection has dense range.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Require equality of every translated probe after applying the
+  isomorphism of the preceding lemma. The resulting relation is
+  closed, stable and nonzero. The probes separate points, so both
+  kernels vanish. Simplicity gives density. Conversely, the pair of
+  operators of any test preserves $N$. Its restriction has finite
+  rank and its trace agrees with both traces by the dense injective
+  projections.
+\end{proof}
+
+\begin{lemma}[When the projections are onto]
+  \label{lem:native_rallis_scalar_graph}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.first_injective, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.second_injective, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.match_of_closed}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.test_image, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.right_surjective, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.eigenvector}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.scalar_graph, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.CommonGraph.both_onto}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.FullGraphs, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.distinct_iff_fullGraphs, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.independence_iff_fullGraphs}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.of_closed_projections}
+  \leanok
+  \uses{thm:native_rallis_graph,lem:native_rallis_distinct}
+  If $A$ and $B$ are isomorphic, each such relation is the graph of a scalar
+  multiple of the given isomorphism, with nonzero
+  scalar. Conversely, closed ranges of both projections give a
+  topological isomorphism. Thus character independence is equivalent
+  to surjectivity of both projections for every such $N$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Identify the two spaces by the given map. A finite rank test with
+  nonzero trace reduces the relation to an endomorphism of a
+  nonzero finite image. Take an eigenvector over $\mathbb C$.
+  The equation with this eigenvalue defines a nonzero closed
+  invariant subspace, hence the entire space. Injectivity gives
+  equality of the two graphs. In the converse direction use density
+  and the open mapping theorem for Fréchet spaces.
+\end{proof}
+
+\begin{theorem}[Reduction to maps into simple representations]
+  \label{thm:native_rallis_onto}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.module_cover, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.relation_cover}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.DenseInclusion.contains_tests, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.DenseInclusion.reflects_top, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.DenseInclusion.simple_of_injective}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.SimpleOnto, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.simple_onto_of_graphs, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.onto_simple}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.graphs_of_simple_onto, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.independence_iff_simple_onto, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.independence_iff_basic_onto}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.support_iff_graphs, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.support_iff_simple_onto, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.of_simple_onto}
+  \leanok
+  \uses{lem:native_rallis_scalar_graph}
+  For a doubled group $R$ in the prescribed rows, the scoped
+  character input is equivalent to the following assertion.
+  Every injective continuous intertwiner between simple admitted
+  representations of $R$ is surjective. Equivalently, every nonzero
+  continuous intertwiner from a basic module of this family into a
+  simple admitted target is surjective.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the graph of an injection for one implication. For the
+  converse, every object is a quotient of a basic module, since
+  basic modules allow products and closed invariant subspaces.
+  Pull the given relation back along two such quotient maps.
+  For a nonzero map into a simple target, divide out the kernel.
+  The resulting injection gives admissibility and reflects
+  simplicity. Indeed, if a closed invariant subspace has dense
+  image, it contains every test image by finite dimensionality.
+  Tests separate points in the quotient, so the subspace is the
+  whole space. Apply the asserted surjectivity to both projections.
+  This proves the equivalence. The surjectivity assertion itself
+  remains open in issue \#37.
+\end{proof}
