@@ -1,5 +1,6 @@
 import CombUnipotent.Annihilator.Projector
-import CombUnipotent.Annihilator.SingularEvaluation
+import CombUnipotent.Annihilator.WallLift
+import CombUnipotent.Annihilator.SimpleFamily
 
 /-!
 # Projected tensors in two central blocks

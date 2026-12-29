@@ -450,7 +450,7 @@ The [two comparisons](../../CombUnipotent/AC/DeckReduction.lean) let us use the 
 
 ### AC18. The two possible losses
 
-The [small-excess argument](ac/strictness.md) shows in natural language that the two classes of defects below vanish on the top at every good descent. [A single module with two filtrations](ac/strictness.md#k5-a-regular-example-with-both-possible-sources-of-loss) realizes each source of loss separately in the larger regular range.
+The [small-excess argument](ac/strictness.md) treats both classes of defects at every good descent. AC56 proves [elementwise annihilation on the top](../../CombUnipotent/AC/GradedTorsion.lean) for the kernel of the graded comparison in AC03. The [pure class calculation](../../CombUnipotent/AC/WeightedCompare.lean) identifies that map for the given good filtration. The kernel calculation for the image of each power is separate. [A single module with two filtrations](ac/strictness.md#k5-a-regular-example-with-both-possible-sources-of-loss) realizes each source of loss separately in the larger regular range.
 
 For $N=\operatorname{gr}_F M$ put $N_i=(I')^iN/(I')^{i+1}N$, $0\le i<m$, and $U_i=\operatorname{im}(\Theta_c((I')^i N)\to\Theta_c(N))$. Then $U_0=\Theta_c(N)$ and $U_m=0$. Right exactness of tensor and coinvariants gives the canonical surjections
 $$
