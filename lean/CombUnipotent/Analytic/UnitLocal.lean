@@ -26,6 +26,19 @@ theorem unit_exp_open_near_zero {R : Type*} [NormedRing R] [NormedAlgebra ℂ R]
   rintro u ⟨x, hx, he⟩
   exact ⟨x, hx, Units.ext he⟩
 
+theorem unit_exp_discrete_kernel {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R] :
+    ∃ U ∈ 𝓝 (0 : R), ∀ x ∈ U, unitExp x = 1 → x = 0 := by
+  letI : NormedAlgebra ℚ R := NormedAlgebra.restrictScalars ℚ ℂ R
+  have h : HasStrictFDerivAt (NormedSpace.exp : R → R) (↑(ContinuousLinearEquiv.refl ℂ R) : R →L[ℂ] R) 0 :=
+    hasStrictFDerivAt_exp_zero (𝕂 := ℂ)
+  let e := h.toOpenPartialHomeomorph NormedSpace.exp
+  have h0 : (0 : R) ∈ e.source := h.mem_toOpenPartialHomeomorph_source (f := NormedSpace.exp)
+  refine ⟨e.source, e.open_source.mem_nhds h0, fun x hx hxu => ?_⟩
+  have hxexp : NormedSpace.exp x = NormedSpace.exp (0 : R) := by
+    rw [NormedSpace.exp_zero]
+    exact congrArg Units.val hxu
+  exact e.injOn hx h0 hxexp
+
 theorem unit_exp_deriv_line {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R] (x : R) :
     HasDerivAt (fun t : ℂ => (↑(unitExp (t • x)) : R)) x 0 := by
   have h : HasFDerivAt NormedSpace.exp (ContinuousLinearMap.id ℂ R) ((0 : ℂ) • x) := by

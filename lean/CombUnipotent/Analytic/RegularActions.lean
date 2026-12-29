@@ -21,6 +21,17 @@ theorem rightOp_product {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] (x y : 
   intro v
   exact (mul_assoc v x y).symm
 
+theorem leftOp_pow {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] (x v : R) (n : ℕ) :
+    (leftOp x ^ n) v = x ^ n * v := by
+  induction n with
+  | zero =>
+      simp
+  | succ n ih =>
+      rw [pow_succ' (leftOp x), pow_succ' x]
+      change x * ((leftOp x ^ n) v) = (x * x ^ n) * v
+      rw [ih]
+      exact (mul_assoc x (x ^ n) v).symm
+
 theorem rightOp_pow {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] (x v : R) (n : ℕ) :
     (rightOp x ^ n) v = v * x ^ n := by
   induction n with

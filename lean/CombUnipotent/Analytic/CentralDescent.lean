@@ -27,6 +27,15 @@ theorem quotient_center_image {G : Type*} [Group G] [TopologicalSpace G] [IsTopo
     simpa only [map_mul] using
       congrArg (QuotientGroup.mk' N) (Subgroup.mem_center_iff.mp hg x)
 
+theorem central_kernel_period_neutral {G : Type*} [Group G] [TopologicalSpace G] {L : Type*}
+    [ComplexLie L] [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] (N : Subgroup G)
+    [N.Normal] (hN : N ≤ Subgroup.center G) (hd : IsDiscrete (N : Set G)) (p : L) :
+    AnalyticallyEven (quotientData D N hN hd) p 0 ↔ neutralExp D p ∈ N := by
+  rw [zero_analytic]
+  first
+  | exact QuotientGroup.eq_one_iff (N := N) (neutralExp D p)
+  | simpa [neutralExp, quotientData, map_mul, map_inv] using QuotientGroup.eq_one_iff (N := N) (neutralExp D p)
+
 theorem quotient_even_iff {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] (N : Subgroup G) [N.Normal]
     (hN : N ≤ Subgroup.center G) (hd : IsDiscrete (N : Set G)) (p : L) {h e f : L} (t : Triple h e f) :

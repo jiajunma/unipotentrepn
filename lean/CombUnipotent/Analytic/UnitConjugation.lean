@@ -15,6 +15,21 @@ theorem adjoint_unit_bracket {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] (u
   change a (x * y - y * x) = a x * a y - a y * a x
   rw [map_sub, map_mul, map_mul]
 
+theorem fixed_unit_iff {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] (u : Rˣ) (x : R) :
+    unitAdj R u x = x ↔ Commute (u : R) x := by
+  change (u : R) * x * (↑u⁻¹ : R) = x ↔ (u : R) * x = x * (u : R)
+  constructor
+  · intro h
+    have h' := congrArg (fun y : R => y * (u : R)) h
+    calc
+      (u : R) * x = ((u : R) * x * (↑u⁻¹ : R)) * (u : R) := by
+        rw [mul_assoc, Units.inv_mul, mul_one]
+      _ = x * (u : R) := h'
+  · intro h
+    calc
+      (u : R) * x * (↑u⁻¹ : R) = (x * (u : R)) * (↑u⁻¹ : R) := by rw [h]
+      _ = x := by rw [mul_assoc, Units.mul_inv, mul_one]
+
 theorem unit_conjugate_product {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] (u : Rˣ) (x y : R) :
     unitAdj R u (x*y) = unitAdj R u x * unitAdj R u y := by
   exact map_mul (MulSemiringAction.toAlgEquiv ℂ R (ConjAct.toConjAct u)) x y
