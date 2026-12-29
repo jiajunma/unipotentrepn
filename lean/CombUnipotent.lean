@@ -2911,6 +2911,12 @@ import CombUnipotent.Annihilator.BorelSign
 import CombUnipotent.Annihilator.WeightTwo
 import CombUnipotent.Annihilator.RootLine
 import CombUnipotent.Annihilator.CorootUnique
+import CombUnipotent.Annihilator.WallSystem
+import CombUnipotent.Annihilator.WallExtreme
+import CombUnipotent.Annihilator.WallGeneration
+import CombUnipotent.Annihilator.WallSimple
+import CombUnipotent.Annihilator.WallDescent
+import CombUnipotent.Annihilator.WallGenerators
 import CombUnipotent.Annihilator.Characters
 import CombUnipotent.Annihilator.OrbitPartition
 import CombUnipotent.Annihilator.OrbitElimination
@@ -2970,6 +2976,9 @@ import CombUnipotent.Annihilator.VermaTriangle
 import CombUnipotent.Annihilator.SimpleNumerator
 import CombUnipotent.Annihilator.DoubleDegree
 import CombUnipotent.Annihilator.DetectOrder
+import CombUnipotent.Annihilator.OrbitCut
+import CombUnipotent.Annihilator.DirectLinkage
+import CombUnipotent.Annihilator.CyclicSlice
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5420,6 +5429,7 @@ import CombUnipotent.Howe.SmoothRowHead
 import CombUnipotent.Howe.CompactSourceUnitary
 import CombUnipotent.Howe.CompactFixed
 import CombUnipotent.Howe.OneSpace
+import CombUnipotent.Howe.FullRows
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
@@ -5778,6 +5788,14 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.ScalarCover
+import CombUnipotent.Howe.ScalarRelations
+import CombUnipotent.Howe.ScalarPresentation
+import CombUnipotent.Howe.ScalarFiltered
+import CombUnipotent.Howe.ScalarGraph
+import CombUnipotent.Howe.ScalarProblems
+import CombUnipotent.Howe.ScalarRegistry
+import CombUnipotent.Howe.ScalarFinite
 import CombUnipotent.Howe.ChartCategory
 import CombUnipotent.Howe.ChartLength
 import CombUnipotent.Howe.Combined

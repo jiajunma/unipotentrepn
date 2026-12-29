@@ -70,7 +70,7 @@ def FullBound (xs : DualPart) : Prop :=
                 (cycle (dual_classical ht) xs hU.graded) (L (cycle hs ys hF.graded))
 
 theorem theorem_8_17 [FockLength Z]
-    [GradedSupport s (DualPart.momentDescent xs (finrank ℂ V))] [GradedSupport t xs] :
+    [DenseOrbit t] :
     FullBound Z xs := by
   intro hs ht hv h hx
   obtain ⟨L,hl,hL,up⟩ := Z.full_bound hs ht hv h hx
