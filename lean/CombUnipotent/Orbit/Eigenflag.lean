@@ -324,3 +324,8 @@ import CombUnipotent.Orbit.Eigenflag.OppositeResidualRank
 import CombUnipotent.Orbit.Eigenflag.NegateIncidence
 import CombUnipotent.Orbit.Eigenflag.CartanIncidence
 import CombUnipotent.Orbit.Eigenflag.CartanImage
+import CombUnipotent.Orbit.Eigenflag.CartanPolynomial
+import CombUnipotent.Orbit.Eigenflag.CartanOrdinary
+import CombUnipotent.Orbit.Eigenflag.CompleteInvolution
+import CombUnipotent.Orbit.Eigenflag.MinimalPermutation
+import CombUnipotent.Orbit.Eigenflag.CompletedCartan

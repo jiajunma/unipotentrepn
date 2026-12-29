@@ -4815,3 +4815,62 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   inclusion twice to obtain equality. The fixed space is
   given by $\theta A=-A$.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_cartan_polynomial}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_polynomial, BMSZ.Orbit.Eigenflag.cartan_polynomial_eval, BMSZ.Orbit.Eigenflag.cartan_polynomial_sq, BMSZ.Orbit.Eigenflag.cartan_polynomial_scalar, BMSZ.Orbit.Eigenflag.cartan_polynomial_point, BMSZ.Orbit.Eigenflag.cartan_polynomial_image}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_ordinary}
+  \leanok
+  \uses{thm:eigenflag_cartan_image,lem:eigenflag_linear_model}
+  Pullback by $\iota$ is an involution of the ambient
+  polynomial algebra. It descends to the projected image
+  algebra, preserves the point ideal and fixes any polynomial
+  giving the original scalar.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute the coordinate polynomials of the linear map.
+  Evaluation of the result is evaluation at the transformed
+  point. Thus two substitutions give the original polynomial,
+  by polynomial identity over $\mathbf C$. The scalar and
+  the origin are fixed. Invariance of the full image implies
+  preservation of its vanishing ideal. Taking the quotient
+  gives the assertion.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_complete_involution}
+  \lean{BMSZ.Orbit.Eigenflag.complete_involution}
+  \lean{BMSZ.Orbit.Eigenflag.comap_involutive, BMSZ.Orbit.Eigenflag.comap_minimal, BMSZ.Orbit.Eigenflag.minimal_permutation}
+  \leanok
+  \uses{lem:eigenflag_compare_powers,lem:eigenflag_finite_contraction}
+  An algebra involution preserving an ideal extends to
+  the adic completion. An involution of a commutative ring
+  gives an involutive permutation of its minimal primes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the compatible maps on all residues. Applying the
+  lifted map twice fixes every residue and therefore every
+  completed element. Contraction of ideals along the
+  involution preserves inclusion and primality. It is its
+  own inverse, hence preserves minimality.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_completed_cartan}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_action, BMSZ.Orbit.Eigenflag.cartan_action.scalar, BMSZ.Orbit.Eigenflag.completed_cartan}
+  \leanok
+  \uses{lem:eigenflag_cartan_polynomial,lem:eigenflag_complete_involution}
+  The completed image at $T\in\mathfrak p$ has a complex
+  algebra involution acting by $\iota$ on polynomial classes,
+  fixing the original scalar and permuting the minimal primes
+  by contraction.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the preceding lemma to the point ideal in the
+  projected algebra. The value on ordinary classes follows
+  from the residue construction. In particular the scalar
+  is fixed. Take the permutation on the completed ring.
+\end{proof}
