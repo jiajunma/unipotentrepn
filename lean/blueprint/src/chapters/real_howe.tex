@@ -4605,3 +4605,70 @@ providing the individual powers at the prescribed parameter.
   are polynomial expressions. Apply the desired linear functional
   to each. Compact conjugation preserves the negative Cartan space.
 \end{proof}
+
+\subsection{Averaging relations over the compact Levi}
+
+\begin{lemma}[The compact restriction of the mean]
+  \label{lem:hw_levi_mean_compact}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.compact_mean, BMSZ.Theory.LeviExtension.CompactBase.realLevi, BMSZ.Theory.LeviExtension.CompactBase.inclusion, BMSZ.Theory.LeviExtension.CompactBase.levi_closed}
+  \leanok
+  Let $H_0$ be the intersection of the compact Levi of
+  Theorem~\ref{thm:hw_split_levi} with the real compact
+  preimage. This is a closed subgroup of the real compact group.
+  For any subgroup $L$ containing $H_0$ there is a complex
+  linear functional $R$ on all functions $L\to\mathbf C$
+  which takes constants to their values and is invariant under
+  left translation by $H_0$ on functions with continuous restriction.
+\end{lemma}
+\begin{proof}
+  \uses{thm:hw_split_levi,thm:hw_base_invariants}
+  \leanok
+  Closedness follows by equating all continuous entries of the
+  orbit map with their values at $1$. Integrate on the subspace
+  admitting continuous restriction using normalized Haar measure
+  on $H_0$. Extend the resulting linear functional using a vector
+  space complement.
+\end{proof}
+
+\begin{theorem}[Regular coefficients after averaging]
+  \label{thm:hw_levi_mean}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.polynomial_of_compact, BMSZ.Theory.LeviExtension.CompactBase.weighted, BMSZ.Theory.LeviExtension.CompactBase.averaged, BMSZ.Theory.LeviExtension.CompactBase.average_regular, BMSZ.Theory.LeviExtension.CompactBase.regular_left, BMSZ.Theory.LeviExtension.CompactBase.levi_mean}
+  \leanok
+  For a regular coefficient $b$ of the given classical cover,
+  $\bar b(k)=R(h\mapsto b(kh))$ is a polynomial in the entries
+  of $q(k)=\operatorname{Ad}(\rho(k))a$.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_levi_mean_compact,thm:hw_base_invariants,lem:ac_kernel_sheets}
+  \leanok
+  Separate $b$ into a matrix polynomial and the vacuum character
+  times another one. Translating a polynomial gives a polynomial
+  with values in a space of functions. Apply the functional to
+  that space, weighting it by the character for the second term.
+  Thus $\bar b$ is regular. The integrands are continuous on the
+  real compact subgroup, so $H_0$ fixes $\bar b$ on the right.
+  This suffices in the proof of Theorem~\ref{thm:hw_base_invariants}.
+  Indeed the matrix kernel is contained in the real compact
+  preimage, and only compact invariance enters the calculation
+  of the fibres on that preimage.
+\end{proof}
+
+\begin{theorem}[Replacing regular coefficients]
+  \label{thm:hw_levi_relation}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.replace_coefficients, BMSZ.Theory.LeviExtension.CompactBase.covariant_relation}
+  \leanok
+  Suppose functions $F,F_i$ on the cover with values in a complex
+  vector space satisfy $F(kh)=D(h)F(k)$ and the same law for
+  $F_i$ with common injective linear operators for $h\in L$.
+  In a finite relation $F=\sum_i b_iF_i$ with regular coefficients,
+  one may replace all $b_i$ by polynomials in the entries of $q$.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_levi_mean}
+  \leanok
+  Evaluate at $kh$ and cancel $D(h)$. Apply any complex linear
+  functional on the value space. The right side now depends on
+  $h$ only through the scalar coefficients. Applying $R$ replaces
+  them by $\bar b_i$ and preserves the left side. Linear
+  functionals separate vectors, also in infinite dimension.
+\end{proof}

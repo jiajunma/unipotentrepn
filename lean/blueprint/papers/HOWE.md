@@ -2263,3 +2263,47 @@ produces one pair of polynomials for each linear functional. They
 work on every lift and at every nonzero scalar, including either
 empty block. For [C5](ac/compact.md#c5-finiteness-away-from-zero)
 one still needs the action on the module with its nilpotent layers.
+
+### HW95. Haar integration on the compact Levi
+
+For [#579](https://github.com/jiajunma/unipotentrepn/issues/579)
+follow [CF2](ac/compact-generation.md#cf2-replacing-the-coefficients-of-a-relation).
+In the real compact preimage, the [subgroup](../../CombUnipotent/LeviExtension/MeanClosed.lean)
+$H_0$ fixing the plane is the common level set of all continuous
+orbit entries at the identity. This uses HW92. For any subgroup
+$L$ containing $H_0$, [integrate](../../CombUnipotent/LeviExtension/MeanCompact.lean)
+the restriction of a function on $L$ whenever that restriction is
+continuous. Extend the linear functional $R$ to all scalar functions.
+It fixes constants and is left $H_0$-invariant on the subspace
+just described.
+
+### HW96. Descent of the averaged regular coefficient
+
+In HW89 the split into two matrix expressions now uses the existing
+[Joint.expand](../../CombUnipotent/AC/Deck.lean). Apply $R$ to
+$h\mapsto b(kh)$ for regular $b$. Matrix multiplication gives
+polynomial families of translates. Multiply the functional by
+the vacuum character in the second term to obtain
+[regularity of the average](../../CombUnipotent/LeviExtension/MeanRegular.lean).
+On $H_0$ the integrand is continuous. Thus $\bar b$ is right
+$H_0$-invariant. [polynomial_of_compact](../../CombUnipotent/LeviExtension/BaseInvariant.lean)
+uses just this real compact invariance in the argument of HW90.
+The matrix kernel lies in $H_0$, so the odd term disappears on
+a genuine cover. Compact recovery and density give the
+[orbit polynomial](../../CombUnipotent/LeviExtension/MeanLevi.lean)
+on the whole group.
+
+### HW97. A relation with arbitrary vector values
+
+Consider $F=\sum_i b_i F_i$ with regular coefficients and a
+common covariance law $F(kh)=D(h)F(k)$ for $h\in L$ using injective
+complex linear operators on any complex vector space. Evaluate
+at $kh$ and cancel the common operator. Apply a linear functional
+on the space of values and then $R$ to the [finite scalar
+relation](../../CombUnipotent/LeviExtension/MeanRelation.lean).
+The separating dual and HW96 give
+[covariant_relation](../../CombUnipotent/LeviExtension/MeanCovariance.lean),
+which replaces the coefficients by polynomials in $q$. The choices
+$L=H_0$ and $L=H$ cover real compact and full Levi covariance.
+The use of this identity on a finite set of generators belongs to
+[#580](https://github.com/jiajunma/unipotentrepn/issues/580).

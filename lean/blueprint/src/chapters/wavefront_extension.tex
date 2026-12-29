@@ -4490,3 +4490,61 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   orbit coordinates. Apply the comparison on the completed
   image, then the description of the kernel of restriction.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_graph_scalar_radical}
+  \lean{BMSZ.Orbit.Eigenflag.graph_scalar_power, BMSZ.Orbit.Eigenflag.graph_scalar_radical}
+  \leanok
+  Suppose $v:A\hookrightarrow D^I$ carries $s$ to the
+  diagonal element $t$, with $(t)$ prime in $D$. Suppose
+  $t^nD^I\subset v(A)$ and all components agree modulo $t$.
+  Then $\sqrt{(s)}=v_i^{-1}((t))$ for every $i\in I$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The contraction is prime and contains $s$. Conversely, if
+  $v_i(a)\in(t)$, all components lie in $(t)$. Write
+  $v(a)=t y$ and choose $b\in A$ with
+  $v(b)=t^n y^{n+1}$. Injectivity gives $a^{n+1}=sb$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_graph_reduced_fibre}
+  \lean{BMSZ.Orbit.Eigenflag.split_residue}
+  \lean{BMSZ.Orbit.Eigenflag.graph_contraction, BMSZ.Orbit.Eigenflag.graph_special_prime, BMSZ.Orbit.Eigenflag.graph_reduced_fibre}
+  \leanok
+  \uses{lem:eigenflag_graph_scalar_radical,lem:eigenflag_scalar_zero,lem:eigenflag_graph_section}
+  For a nonempty family of formal graphs with common
+  restriction and section $g:D\to A$, the reduced fibre is
+  prime and $A/\sqrt{(s)}\simeq D/(t)$. The forward map is
+  induced by every projection and the inverse by $g$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a split projection $f:A\to D$, quotient by the
+  contraction of any ideal $J$ of $D$. The section descends
+  since $fg=1$. It gives an inverse since $gf(a)-a$ is in
+  the kernel of $f$. Apply this with the prime variable
+  ideal. The projection chosen does not affect the map,
+  since the difference between any two values lies in $(t)$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_local_reduced_fibre}
+  \lean{BMSZ.Orbit.Eigenflag.local_reduced_fibre}
+  \leanok
+  \uses{thm:eigenflag_local_branches,thm:eigenflag_branches_specialize,lem:eigenflag_graph_reduced_fibre}
+  At a top matrix for a positive column $k$ at least the
+  second middle column, $\sqrt{(s)}$ in $\widehat Z$ is prime.
+  The quotient is the formal parameter ring modulo the
+  original scalar variable, with the same identification
+  on every geometric branch.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose the common orbit coordinates and the given scalar
+  polynomial. The geometric family is nonempty and has a
+  finite common section. The column calculation identifies
+  the top partition with the collapsed partition, so the
+  restrictions agree. Apply the preceding lemma.
+\end{proof}

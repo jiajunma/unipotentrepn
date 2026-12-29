@@ -3886,6 +3886,11 @@ import CombUnipotent.Annihilator.Integral
 import CombUnipotent.Annihilator.ComparisonMatrix
 import CombUnipotent.Annihilator.SingularEvaluation
 import CombUnipotent.Annihilator.JantzenEvaluation
+import CombUnipotent.Annihilator.DescentIndependent
+import CombUnipotent.Annihilator.DescentSpan
+import CombUnipotent.Annihilator.DescentSkew
+import CombUnipotent.Annihilator.DescentLive
+import CombUnipotent.Annihilator.DescentPaired
 import CombUnipotent.Annihilator.RealCut
 import CombUnipotent.Annihilator.Localized
 import CombUnipotent.Annihilator.WallOrder
@@ -6962,6 +6967,11 @@ import CombUnipotent.Analysis.NativeRallisQuotientSecond
 import CombUnipotent.Analysis.NativeRallisQuotientRows
 import CombUnipotent.Analysis.NativeRallisQuotientSum
 import CombUnipotent.Analysis.NativeRallisQuotientMixed
+import CombUnipotent.Analysis.NativeRallisQuotientFibre
+import CombUnipotent.Analysis.NativeRallisQuotientZero
+import CombUnipotent.Analysis.NativeRallisQuotientVanishing
+import CombUnipotent.Analysis.NativeRallisQuotientProjected
+import CombUnipotent.Analysis.NativeRallisQuotientEmpty
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
@@ -7917,6 +7927,13 @@ import CombUnipotent.AC.ReesLaurentReduction
 import CombUnipotent.AC.ReesReadPolynomial
 import CombUnipotent.AC.ReesReadEquivariant
 import CombUnipotent.AC.ReesReadFiltration
+import CombUnipotent.AC.ReesAxisProjection
+import CombUnipotent.AC.ReesAxisProjectionKernel
+import CombUnipotent.AC.ReesAxisCoordinate
+import CombUnipotent.AC.ReesAxisCompact
+import CombUnipotent.AC.ReesAxisFinite
+import CombUnipotent.AC.ReesAxisRead
+import CombUnipotent.AC.ReesAxisFiltration
 import CombUnipotent.AC.ReesLaurentBounded
 import CombUnipotent.AC.ReesAverageSection
 import CombUnipotent.AC.ReesAverageIntertwines
