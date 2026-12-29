@@ -37,4 +37,12 @@ theorem leading_functional_sum {f : Family} {n : ℕ} (l : List ℤ) (H : matrix
   · simp only [leadingPart, if_neg h]
     ring
 
+theorem axis_entry_leading {n : ℕ} (l : List ℤ) {i : Fin n} (hi : i.val < n / 2) :
+    axisEntry n l i = l.getD i.val 0 := by
+  have hrev : ¬ i.rev.val < n / 2 := by
+    rw [Fin.val_rev]
+    omega
+  unfold axisEntry
+  rw [if_pos hi, if_neg hrev, sub_zero]
+
 end BMSZ.Theory.Paper.JAMS.Family
