@@ -5221,6 +5221,9 @@ import CombUnipotent.Analysis.ThetaScalarLift
 import CombUnipotent.Howe.VacuumPrescribed
 import CombUnipotent.Howe.VacuumOpenEquiv
 import CombUnipotent.Howe.VacuumGraph
+import CombUnipotent.Analysis.ThetaIntegralHead
+import CombUnipotent.Analysis.ThetaEvaluation
+import CombUnipotent.Analysis.ThetaWord
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
