@@ -5769,6 +5769,14 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.ScalarCover
+import CombUnipotent.Howe.ScalarRelations
+import CombUnipotent.Howe.ScalarPresentation
+import CombUnipotent.Howe.ScalarFiltered
+import CombUnipotent.Howe.ScalarGraph
+import CombUnipotent.Howe.ScalarProblems
+import CombUnipotent.Howe.ScalarRegistry
+import CombUnipotent.Howe.ScalarFinite
 import CombUnipotent.Howe.ChartCategory
 import CombUnipotent.Howe.ChartLength
 import CombUnipotent.Howe.Combined

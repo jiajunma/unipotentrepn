@@ -545,3 +545,36 @@ The [application at a good parameter](../../CombUnipotent/Howe/CombinedApplicati
 has the original conclusion under these reduced inputs, the catalog
 identification, the given wall, Lie models and cycles. An empty category
 at every invalid index reduces the initial scope to Duflo.
+
+## Auxiliary scalar problems on split targets
+
+For [#3](https://github.com/jiajunma/unipotentrepn/issues/3) the
+[cover comparison](../../CombUnipotent/Howe/ScalarCover.lean)
+applies to every appearing problem. The split target has imbalance
+zero, so the source contributes exponent zero to the vacuum character.
+The normalized matrix oscillator pulls back along the surjective
+cover projection. The
+[quotient presentations](../../CombUnipotent/Howe/ScalarPresentation.lean)
+therefore use the same closed relation after transport, including the
+trivial tensor factor. This is where the matrix source replaces the
+covered source in the scalar test.
+
+The [filtration](../../CombUnipotent/Howe/ScalarFiltered.lean) on
+the full lift and on all open quotients gives exactly the restricted
+target category. The
+[bilinear graph](../../CombUnipotent/Howe/ScalarGraph.lean)
+uses the actual trivial line on the source. The
+[selected integral tests](../../CombUnipotent/Howe/ScalarProblems.lean)
+follow by applying the existing ordinary criteria to the two selected
+families. This proves the auxiliary cases of the finite list, including
+the change of group on its metaplectic source.
+
+In [#19](https://github.com/jiajunma/unipotentrepn/issues/19)
+the [reduced combined list](../../CombUnipotent/Howe/ScalarRegistry.lean)
+also omits all selected oscillator tests. The
+[finite list](../../CombUnipotent/Howe/ScalarFinite.lean) splits the
+pair membership into its two alternatives and proves both assertions
+on each part. These are conditional applications at the same good
+parameter or orbit as the original statements. The smooth chart
+identification, independent transfer on the given rows and other
+inputs are explicit in the Lean statements.
