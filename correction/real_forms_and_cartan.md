@@ -1,12 +1,12 @@
-# BMSZ 的实形式、Cartan 分解与 theta lifting 的符号
+# Real forms, Cartan decomposition, and signs in theta lifting in BMSZ
 
-**结论。** 单个 classical space 的 Lemma 4.1 可以照用。对 Howe 对也保留原来的 $J_W,L_W$。固定 (4.10) 的双线性伴随、(6.3) 中不变的中心坐标和 §6.1 的 $e^{it}$ 后，Hom 空间上的辛形式应取 $d\,\mathrm{tr}(\phi^*\psi)$，其中 $d=\dot\epsilon$。真空的湮灭子空间应取 $L_W$ 的 $-i$ 特征空间。这两项分别由正定性和酉性决定。
+**Conclusion.** Lemma 4.1 for a single classical space applies unchanged. For a Howe pair, retain the original $J_W,L_W$ as well. Once the bilinear adjoint in (4.10), the invariant central coordinate in (6.3), and $e^{it}$ in §6.1 are fixed, the symplectic form on the Hom space should be $d\,\mathrm{tr}(\phi^*\psi)$, where $d=\dot\epsilon$. The annihilation subspace of the vacuum should be the $-i$ eigenspace of $L_W$. Positive definiteness and unitarity determine these two choices, respectively.
 
-以下依据 [JAMS 发表版](https://doi.org/10.1090/jams/1082)（2026 年 9 月 21 日在线发表）的页码和编号，核对符号修正建议中的线性代数、真空符号和图表标记。引理 4.1 在第 22 页，Hom 上的三个定义在第 24 页，极化和矩映射在第 25 页，角色在第 27 页。引理 8.23 的微分恒等式作为表示论输入。
+Using the page numbers and numbering of the [published JAMS version](https://doi.org/10.1090/jams/1082) (published online on September 21, 2026), we check the linear algebra, vacuum signs, and diagram markings in the proposed sign corrections below. Lemma 4.1 is on page 22, the three definitions on Hom are on page 24, the polarization and moment maps are on page 25, and the characters are on page 27. We take the differential identity in Lemma 8.23 as a representation-theoretic input.
 
-## 1. 实群由什么决定，如何选 Cartan 对合
+## 1. What determines the real group and how to choose a Cartan involution
 
-令 $\alpha_1=1,\ \alpha_{-1}=i$。设 $V$ 是有限维复向量空间，$B$ 是非退化复双线性型。采用 第 22–23 页 §4.1 的约定，Hermitian 型对第一变量线性。
+Let $\alpha_1=1,\ \alpha_{-1}=i$. Let $V$ be a finite-dimensional complex vector space and $B$ a nondegenerate complex bilinear form. Following the convention in §4.1 on pages 22–23, Hermitian forms are linear in the first variable.
 
 $$
 \begin{gathered}
@@ -16,52 +16,52 @@ h(u,v)=B(Lu,Jv),\qquad h>0.
 \end{gathered}
 $$
 
-$J$ 反线性，$L$ 复线性。可以分两步处理这些条件。
+$J$ is antilinear and $L$ is complex linear. These conditions can be treated in two steps.
 
-**第一步，固定 $(V,B,J)$。** 令
+**Step one, fix $(V,B,J)$.** Let
 
 $$
 G_{\mathbb C}=\operatorname{Isom}_{\mathbb C}(B),\qquad
 \sigma=\operatorname{Ad}J,\qquad G_0=G_{\mathbb C}^{\sigma}.
 $$
 
-$J^2$ 是实标量，故 $\sigma$ 总是反全纯对合。若 $J^2=1$，可在 $V^J$ 上讨论实双线性型。若 $J^2=-1$，则 $V^J=0$，此时 $J$ 给出四元数结构，实形式仍由群和李代数上的 $\sigma$ 取不动点得到。
+$J^2$ is a real scalar, so $\sigma$ is always an antiholomorphic involution. If $J^2=1$, one can consider the real bilinear form on $V^J$. If $J^2=-1$, then $V^J=0$. In this case $J$ gives a quaternionic structure, and the real forms are still obtained by taking the fixed points of $\sigma$ on the group and Lie algebra.
 
-从这三个数据就有一个通常不定的 Hermitian 型
+These three data alone give a generally indefinite Hermitian form
 
 $$
 H(u,v)=\alpha_d B(u,Jv).
 $$
 
-事实上 $\overline{B(v,Ju)}=d B(u,Jv)$，且 $d\overline{\alpha_d}=\alpha_d$。由 $B$ 非退化，$G_0=G_{\mathbb C}\cap U(H)$。这里还没有选极大紧子群。
+Indeed, $\overline{B(v,Ju)}=d B(u,Jv)$ and $d\overline{\alpha_d}=\alpha_d$. By the nondegeneracy of $B$, $G_0=G_{\mathbb C}\cap U(H)$. No maximal compact subgroup has yet been chosen.
 
-**第二步，选 $L$，等价地选一个相容分次。** 置
+**Step two, choose $L$, or equivalently a compatible grading.** Set
 
 $$
  S=\alpha_d^{-1} L,\qquad V_\pm=\ker(S\mp 1).
 $$
 
-则
+Then
 
 $$
  S^2=1,\quad JS=dSJ,\quad B(Su,Sv)=d B(u,v),\qquad h(u,v)=H(Su,v).
 $$
 
-$S$ 保持 $H$。两块 $H$ 正交，$H$ 在 $V_+$ 上正定，在 $V_-$ 上负定。因此 $(p,q)=(\dim_{\mathbb C}V_+,\dim_{\mathbb C}V_-)$ 就是 $H$ 的签名。$d=-1$ 时 $V_\pm$ 是原 $L$ 的 $\pm i$ 空间，$J$ 交换这两块，故 $p=q$。$d=1,\epsilon=-1$ 时 $J$ 在每一块上平方为 $-1$，故 $p,q$ 都是偶数。$S$ 在 $d=-1$ 时是 $B$ 的反等距，不能直接代回要求 $L$ 保 $B$ 的公式。
+$S$ preserves $H$. The two blocks are $H$-orthogonal, and $H$ is positive definite on $V_+$ and negative definite on $V_-$. Thus $(p,q)=(\dim_{\mathbb C}V_+,\dim_{\mathbb C}V_-)$ is precisely the signature of $H$. When $d=-1$, $V_\pm$ are the $\pm i$ eigenspaces of the original $L$, and $J$ interchanges the two blocks, so $p=q$. When $d=1,\epsilon=-1$, $J$ squares to $-1$ on each block, so $p,q$ are both even. When $d=-1$, $S$ is an anti-isometry of $B$ and cannot be substituted directly into formulas requiring $L$ to preserve $B$.
 
-### 如何给已有的实形式选 $L$
+### How to choose $L$ for a given real form
 
-任选正定 Hermitian 型 $h_0$，用 $h_0(u,v)+\overline{h_0(Ju,Jv)}$ 代替它，使 $J$ 反酉。写 $H(u,v)=h_0(Du,v)$，则 $D$ 可逆且自伴。由 $H(Ju,Jv)=d\overline{H(u,v)}$ 得 $DJ=dJD$。在 $D$ 的正、负谱空间分别取 $S=+1,-1$，便有
+Choose any positive definite Hermitian form $h_0$ and replace it by $h_0(u,v)+\overline{h_0(Ju,Jv)}$ to make $J$ antiunitary. Write $H(u,v)=h_0(Du,v)$. Then $D$ is invertible and self-adjoint. From $H(Ju,Jv)=d\overline{H(u,v)}$ we obtain $DJ=dJD$. Taking $S=+1,-1$ on the positive and negative spectral subspaces of $D$, respectively, gives
 
 $$
  SJ=dJS,\qquad H(Su,v)=h_0(|D|u,v),\qquad L=\alpha_d S.
 $$
 
-因 $S$ 保 $H$，上式给出 $B(Su,Sv)=dB(u,v)$。所以 $L$ 保 $B$、与 $J$ 交换且满足正定性。这个构造对任意给定的 $(B,J)$ 都适用。
+Since $S$ preserves $H$, the preceding formulas give $B(Su,Sv)=dB(u,v)$. Thus $L$ preserves $B$, commutes with $J$, and satisfies the positive definiteness condition. This construction applies to any given $(B,J)$.
 
-### 一组可直接验算的标准模型
+### A set of standard models that can be checked directly
 
-令 $\kappa v=\bar v$，$B(u,v)=u^{\mathsf t}Fv$，记
+Let $\kappa v=\bar v$, $B(u,v)=u^{\mathsf t}Fv$, and write
 
 $$
 D_{p,q}=\operatorname{diag}(I_p,-I_q),\quad
@@ -69,22 +69,22 @@ R_n=\begin{pmatrix}0&I_n\\-I_n&0\end{pmatrix},\quad
 Q=\operatorname{diag}(R_{p/2},R_{q/2}).
 $$
 
-表中 $D=D_{p,q}$，等维时用 $p=q=n$。$K_0$ 是线性实群 $G_0$ 的极大紧子群。
+In the table, $D=D_{p,q}$, and we use $p=q=n$ when the dimensions are equal. $K_0$ is a maximal compact subgroup of the linear real group $G_0$.
 
-| 类型 | $(\epsilon,d)$ | $F$ | $J$ | $L$ | $G_0$ | $K_0$ |
+| Type | $(\epsilon,d)$ | $F$ | $J$ | $L$ | $G_0$ | $K_0$ |
 |---|---|---|---|---|---|---|
 | $B,D$ | $(+,+)$ | $D$ | $\kappa$ | $D$ | $\mathrm O(p,q)$ | $\mathrm O(p)\times\mathrm O(q)$ |
 | $C,\widetilde C$ | $(-,-)$ | $R_n$ | $\kappa$ | $R_n$ | $\mathrm{Sp}_{2n}(\mathbb R)$ | $\mathrm U(n)$ |
 | $C^*$ | $(-,+)$ | $DQ$ | $-Q\kappa$ | $D$ | $\mathrm{Sp}(p/2,q/2)$ | $\mathrm{Sp}(p/2)\times\mathrm{Sp}(q/2)$ |
 | $D^*$ | $(+,-)$ | $I_{2n}$ | $R_n\kappa$ | $R_n$ | $\mathrm O^*(2n)$ | $\mathrm U(n)$ |
 
-四行都是 $h(u,v)=u^{\mathsf t}\bar v$。$B,D$ 由 $p+q$ 的奇偶区分。这里按 第 4 页 §2.1 的群表 用全正交群，行列式扭转和稳定子的分支群要保留。$\widetilde C$ 在群层再取 metaplectic 双覆盖。
+All four rows have $h(u,v)=u^{\mathsf t}\bar v$. The parity of $p+q$ distinguishes $B,D$. Following the table of groups in §2.1 on page 4, we use the full orthogonal group here and retain determinant twists and the component groups of stabilizers. For $\widetilde C$, we further take the metaplectic double cover at the group level.
 
-**同签名的唯一性。** 令 $T=L^{-1}J$，则 $h(u,v)=B(u,Tv)$，$T$ 反酉，$T^2=\epsilon$，$TL=LT$。可以从 $h,T,L$ 恢复 $B,J$。当 $d=1$，$T$ 保持两块，在每块按 $\epsilon=1,-1$ 取 $T$ 固定的正交归一基或四元数成对基。当 $d=-1$，在 $V_+$ 取任意酉基，并以其 $T$ 像为 $V_-$ 的基。这样得到同签名四元组间的同构。固定 $(B,J)$ 后，两种相容的 $L$ 因而由 $G_0$ 共轭。这个同构一般有许多选择。
+**Uniqueness for a given signature.** Let $T=L^{-1}J$. Then $h(u,v)=B(u,Tv)$, $T$ is antiunitary, $T^2=\epsilon$, and $TL=LT$. One can recover $B,J$ from $h,T,L$. When $d=1$, $T$ preserves both blocks. On each block choose a $T$-fixed orthonormal basis or a basis of quaternionic pairs according as $\epsilon=1,-1$. When $d=-1$, choose any unitary basis of $V_+$ and take its image under $T$ as a basis of $V_-$. This gives an isomorphism between quadruples of the same signature. Once $(B,J)$ is fixed, any two compatible choices of $L$ are therefore conjugate under $G_0$. There are generally many choices of this isomorphism.
 
-## 2. 为什么这正是 Cartan 分解
+## 2. Why this is precisely the Cartan decomposition
 
-用 $*$ 表示 $B$ 的双线性伴随，用 $\dagger$ 表示正定 $h$ 的 Hermitian 伴随。对 $V$ 上的复线性算子，
+Write $*$ for the bilinear adjoint with respect to $B$ and $\dagger$ for the Hermitian adjoint with respect to the positive definite form $h$. For complex linear operators on $V$,
 
 $$
 A^\dagger=T^{-1}A^*T,\qquad
@@ -92,18 +92,18 @@ A^\dagger=T^{-1}A^*T,\qquad
 \sigma\theta=\theta\sigma=\operatorname{Ad}T.
 $$
 
-$T^2=\epsilon$ 是标量。在 $G_{\mathbb C}$ 内 $g^*=g^{-1}$，在 $\mathfrak g=\operatorname{Lie}(G_{\mathbb C})$ 内 $X^*=-X$。从而
+$T^2=\epsilon$ is a scalar. In $G_{\mathbb C}$ we have $g^*=g^{-1}$, and in $\mathfrak g=\operatorname{Lie}(G_{\mathbb C})$ we have $X^*=-X$. Hence
 
 $$
 (\sigma\theta)(g)=(g^\dagger)^{-1},\qquad
 (\sigma\theta)(X)=-X^\dagger.
 $$
 
-这是紧实形式的共轭。**限制到实点后** 才能写 $\theta(g)=(g^\dagger)^{-1}$、$\theta(X)=-X^\dagger$。特别地 $K_0=G_0^\theta=G_0\cap U(h)$。
+This is conjugation with respect to the compact real form. **Only after restricting to real points** can we write $\theta(g)=(g^\dagger)^{-1}$ and $\theta(X)=-X^\dagger$. In particular, $K_0=G_0^\theta=G_0\cap U(h)$.
 
-**为什么只看 Cartan 对合查不出符号错误？** $\operatorname{Ad}(-L)=\operatorname{Ad}(L)$，但固定 $B,J$ 后单独反转 $L$ 会把 $h$ 变成负定型。若像 (6.1) 那样同时把 $B,L$ 变成 $-B,-L$，正定型与 Cartan 对合都不变，带标签的正负特征空间却会互换。Hom 上的极化和行列式角色需要知道具体是哪一个特征空间。
+**Why does examining the Cartan involution alone fail to detect the sign error?** $\operatorname{Ad}(-L)=\operatorname{Ad}(L)$, yet reversing the sign of $L$ alone with $B,J$ fixed makes $h$ negative definite. If we simultaneously replace $B,L$ by $-B,-L$ as in (6.1), both the positive definite form and the Cartan involution remain unchanged, and the labeled positive and negative eigenspaces interchange. The polarization on Hom and the determinant characters require knowing exactly which eigenspace is involved.
 
-### 复化与实李代数
+### Complexification and the real Lie algebra
 
 $$
 \begin{aligned}
@@ -115,47 +115,47 @@ $$
 \end{aligned}
 $$
 
-投影为 $(1\pm\theta)/2$，括号的分次由 $\theta$ 保括号得到。$\mathfrak k_0$ 是实点中的反自伴部分，$\mathfrak p_0$ 是实点中的自伴部分。$\theta$ 保持 $\mathrm{tr}(XY)$，故两块正交。又 $\mathfrak g$ 对 $\dagger$ 封闭，非零 $X$ 满足 $\mathrm{tr}(XX^\dagger)>0$，故 trace 配对非退化。这就证明了 第 22–23 页 §4.1 中 $\mathfrak p=\mathfrak k^\perp$，并解释了 $\mathfrak p^*\simeq\mathfrak p$。实点上 $-\mathrm{tr}(X\theta X)>0$ 对一切非零 $X$ 成立。
+The projections are $(1\pm\theta)/2$, and the grading of the bracket follows from preservation of the bracket by $\theta$. $\mathfrak k_0$ is the skew-adjoint part of the real points, and $\mathfrak p_0$ is the self-adjoint part. $\theta$ preserves $\mathrm{tr}(XY)$, so the two blocks are orthogonal. Moreover, $\mathfrak g$ is closed under $\dagger$, and every nonzero $X$ satisfies $\mathrm{tr}(XX^\dagger)>0$, so the trace pairing is nondegenerate. This proves $\mathfrak p=\mathfrak k^\perp$ in §4.1 on pages 22–23 and explains $\mathfrak p^*\simeq\mathfrak p$. On the real points, $-\mathrm{tr}(X\theta X)>0$ holds for every nonzero $X$.
 
-**几何上要区分两个空间。** $\mathfrak p_0$ 中的矩阵自伴，幂零元只有零。§9 的非零幂零轨道在复空间 $\mathfrak p$ 中取 $K_{\mathbb C}$ 轨道。若把 (4.13) 的值域写成 $\mathfrak p_0$，秩一例子就已不成立。再将这些复轨道与 $i\mathfrak g_0$ 中的实群轨道联系起来，需要另用 Kostant–Sekiguchi 对应。
+**Geometrically, two spaces must be distinguished.** The matrices in $\mathfrak p_0$ are self-adjoint, so zero is the only nilpotent element. The nonzero nilpotent orbits in §9 are $K_{\mathbb C}$-orbits in the complex space $\mathfrak p$. Taking $\mathfrak p_0$ as the codomain of (4.13) already fails in the rank-one example. Relating these complex orbits to real group orbits in $i\mathfrak g_0$ additionally requires the Kostant–Sekiguchi correspondence.
 
-令 $U=V_+$、$Z=V_-$。下表给出线性模型 $K_{0,\mathbb C}=G_{\mathbb C}^\theta$ 和它的复表示 $\mathfrak p$。
+Let $U=V_+$ and $Z=V_-$. The following table gives the linear model $K_{0,\mathbb C}=G_{\mathbb C}^\theta$ and its complex representation $\mathfrak p$.
 
-| 类型 | $K_{0,\mathbb C}$ | $\mathfrak p$ |
+| Type | $K_{0,\mathbb C}$ | $\mathfrak p$ |
 |---|---|---|
 | $B,D$ | $\mathrm O(U)\times\mathrm O(Z)$ | $U\otimes Z$ |
 | $C^*$ | $\mathrm{Sp}(U)\times\mathrm{Sp}(Z)$ | $U\otimes Z$ |
 | $C,\widetilde C$ | $\mathrm{GL}(U)$ | $\operatorname{Sym}^2 U\oplus\operatorname{Sym}^2 U^*$ |
 | $D^*$ | $\mathrm{GL}(U)$ | $\bigwedge^2 U\oplus\bigwedge^2 U^*$ |
 
-$d=1$ 时两块 $B$ 正交且非退化，非对角块之一决定另一块。$d=-1$ 时两块全迷向，由 $B$ 配成对偶，$Z\simeq U^*$，两非对角块分别满足对称或反对称条件。$\widetilde C$ 的实际 $K_{\mathbb C}$ 是 $\{(a,z):a\in\mathrm{GL}(U),\ z^2=\det a\}$，在 $\mathfrak p$ 上的作用经由线性群，genuine 角色则需要保留 $z$。
+When $d=1$, the two blocks are $B$-orthogonal and nondegenerate, and either off-diagonal block determines the other. When $d=-1$, the two blocks are totally isotropic and paired dually by $B$, with $Z\simeq U^*$. Each off-diagonal block satisfies a symmetry or skew-symmetry condition. For $\widetilde C$, the actual $K_{\mathbb C}$ is $\{(a,z):a\in\mathrm{GL}(U),\ z^2=\det a\}$. Its action on $\mathfrak p$ factors through the linear group, and genuine characters require retaining $z$.
 
-### 实群的全局分解
+### Global decomposition of the real group
 
-第 34 页 §6.2 用的是 $G_0=K_0\exp\mathfrak p_0$。对 $g\in G_0$，令
+Section §6.2 on page 34 uses $G_0=K_0\exp\mathfrak p_0$. For $g\in G_0$, let
 
 $$
  A=g^\dagger g,\qquad X=\tfrac12\log A,\qquad k=g\exp(-X).
 $$
 
-$A=\theta(g)^{-1}g\in G_0$ 为正定自伴算子。每个特征值 $\lambda$ 是正实数，所以 $J$ 保持其特征空间。若 $u,v$ 的特征值分别为 $\lambda,\mu$，则 $B(u,v)=\lambda\mu B(u,v)$。故只有 $\lambda\mu=1$ 时配对才可能非零，此时 $\log\lambda+\log\mu=0$。这直接证明 $XJ=JX$ 和 $X^*=-X$。又 $X^\dagger=X$，所以 $X\in\mathfrak p_0$，$k^\dagger k=1$，即 $k\in K_0$。
+$A=\theta(g)^{-1}g\in G_0$ is a positive definite self-adjoint operator. Every eigenvalue $\lambda$ is a positive real number, so $J$ preserves its eigenspace. If $u,v$ have eigenvalues $\lambda,\mu$, respectively, then $B(u,v)=\lambda\mu B(u,v)$. Thus the pairing can be nonzero only when $\lambda\mu=1$, in which case $\log\lambda+\log\mu=0$. This directly proves $XJ=JX$ and $X^*=-X$. Moreover, $X^\dagger=X$, so $X\in\mathfrak p_0$ and $k^\dagger k=1$, that is, $k\in K_0$.
 
-由 $g^\dagger g=\exp(2X)$ 和正定矩阵的自伴对数唯一性，分解唯一。$K_0$ 是酉群的闭子群，因而紧。任何包含 $K_0$ 与 $g$ 的紧子群必包含全部 $\exp(mX)$，$m\in\mathbb Z$。有界性迫使 $X=0$，故 $K_0$ 极大紧。论证也适用于非连通的 $\mathrm O(p,q)$。在双覆盖上先分解投影，再沿指数提升，覆盖核已包含在 $K_0$ 的全逆像 $K$ 中。
+The decomposition is unique by $g^\dagger g=\exp(2X)$ and the uniqueness of the self-adjoint logarithm of a positive definite matrix. $K_0$ is a closed subgroup of the unitary group and hence compact. Any compact subgroup containing $K_0$ and $g$ must contain all $\exp(mX)$, $m\in\mathbb Z$. Boundedness forces $X=0$, so $K_0$ is maximal compact. The argument also applies to the disconnected group $\mathrm O(p,q)$. On the double cover, first decompose the projection and then lift along the exponential map. The covering kernel is already contained in the full inverse image $K$ of $K_0$.
 
-## 3. Hom 空间上两个独立的符号
+## 3. Two independent signs on the Hom space
 
-以下 $s$ 是 theta lift 的目标，$s'$ 是源，按 第 24 页 §4.2 写 $W=\operatorname{Hom}_{\mathbb C}(V,V')$，$\epsilon'=-\epsilon,\ d'=-d$。注意 Hom 箭头与提升箭头相反。保留
+In what follows, $s$ is the target of the theta lift and $s'$ is the source. Following §4.2 on page 24, write $W=\operatorname{Hom}_{\mathbb C}(V,V')$, $\epsilon'=-\epsilon,\ d'=-d$. Note that the Hom arrow points in the opposite direction to the lift arrow. Retain
 
 $$
  B'(\phi u,v')=B(u,\phi^*v'),\qquad
  J_W\phi=J'\phi J^{-1},\qquad L_W\phi=dL'\phi L^{-1}.
 $$
 
-$J_W^2=1,\ L_W^2=-1,\ J_W L_W=L_W J_W$，所以 $W^{J_W}$ 总是实空间。$\phi^*$ 对 $\phi$ 复线性，由两边型的对称性相反得 $(\phi^*)^*=-\phi$。
+$J_W^2=1,\ L_W^2=-1,\ J_W L_W=L_W J_W$, so $W^{J_W}$ is always a real vector space. $\phi^*$ depends complex linearly on $\phi$, and the opposite symmetries of the forms on the two sides give $(\phi^*)^*=-\phi$.
 
-### 正定性决定辛形式
+### Positive definiteness determines the symplectic form
 
-记 $\Omega_0(\phi,\psi)=\operatorname{tr}(\phi^*\psi)$。由 $T=L^{-1}J$ 和 $T'=(L')^{-1}J'$ 得 $\phi^\dagger=T^{-1}\phi^*T'$。再用 $L_W$ 保 $\Omega_0$，有
+Write $\Omega_0(\phi,\psi)=\operatorname{tr}(\phi^*\psi)$. From $T=L^{-1}J$ and $T'=(L')^{-1}J'$ we obtain $\phi^\dagger=T^{-1}\phi^*T'$. Using also the fact that $L_W$ preserves $\Omega_0$, we have
 
 $$
 \begin{aligned}
@@ -166,18 +166,18 @@ $$
 \end{aligned}
 $$
 
-第二步的复共轭来自反线性 $T$。当 $d=-1$ 且 $W\ne0$，原式给出负定型。故取
+The complex conjugation in the second step comes from the antilinearity of $T$. When $d=-1$ and $W\ne0$, the original formula gives a negative definite form. Hence take
 
 $$
 \boxed{\ \Omega(\phi,\psi)=d\,\operatorname{tr}(\phi^*\psi)\ },\qquad
 \Omega(L_W\phi,J_W\psi)=\operatorname{tr}(\psi^\dagger\phi).
 $$
 
-还有一个独立检验。第 33 页的 (6.3) 交换两侧并把 $(B',J',L')$ 换成 $(-B',J',-L')$。在此识别下映射即 $\phi\mapsto\phi^*$，反向伴随变为 $\phi$。反向裸 trace 为 $\mathrm{tr}(\phi\psi^*)=-\mathrm{tr}(\phi^*\psi)$。恰好反向的 $d$ 也变号，所以修正后 (6.3) 才能保持中心坐标 $t$。只删 $L_W$ 中的 $d$ 虽能修复正定性，仍不能使裸 trace 在 (6.3) 下不变。
+There is also an independent check. Equation (6.3) on page 33 interchanges the two sides and replaces $(B',J',L')$ by $(-B',J',-L')$. Under this identification the map is precisely $\phi\mapsto\phi^*$, and the adjoint in the reverse direction becomes $\phi$. The bare trace in the reverse direction is $\mathrm{tr}(\phi\psi^*)=-\mathrm{tr}(\phi^*\psi)$. The sign of $d$ also reverses in the reverse direction, so only after the correction can (6.3) preserve the central coordinate $t$. Removing only $d$ from $L_W$ restores positive definiteness but still fails to make the bare trace invariant under (6.3).
 
-### 酉性决定极化
+### Unitarity determines the polarization
 
-采用 §6.1 的 Heisenberg 群乘法，中心项为 $t+t'+\Omega(u,v)$，中心特征为 $e^{it}$。取非零 $u\in W^{J_W}$，令 $x=u-iL_Wu$，则 $L_Wx=ix$。置 $A=\mathrm d\omega(x)$，在共同光滑向量上有
+Use the Heisenberg group multiplication of §6.1, with central term $t+t'+\Omega(u,v)$ and central character $e^{it}$. Take a nonzero $u\in W^{J_W}$ and let $x=u-iL_Wu$. Then $L_Wx=ix$. Set $A=\mathrm d\omega(x)$. On the common smooth vectors we have
 
 $$
  \mathrm d\omega(J_Wx)=-A^\dagger,\qquad
@@ -185,126 +185,126 @@ $$
  =4\Omega(L_Wu,u)\operatorname{id}>0.
 $$
 
-若 $Av=0$，取内积得到 $-\|A^\dagger v\|^2=4\Omega(L_Wu,u)\|v\|^2$，故 $v=0$。$+i$ 空间不能湮灭真空。标准 Fock 模型的湮灭和生成空间依次为
+If $Av=0$, taking the inner product gives $-\|A^\dagger v\|^2=4\Omega(L_Wu,u)\|v\|^2$, so $v=0$. The $+i$ eigenspace cannot annihilate the vacuum. The annihilation and creation spaces of the standard Fock model are, respectively,
 
 $$
  \boxed{\mathcal X=\ker(L_W+i),\qquad \mathcal Y=\ker(L_W-i)}.
 $$
 
-当 $W\ne 0$ 时，原公式在 $d=1$ 时正定，但 $+i$ 空间与真空条件冲突。在 $d=-1$ 时原来的负号会对调生成与湮灭，仍违反 Lemma 4.1。若要保留裸 trace 作坐标，修正后的中心特征应写为 $e^{idt}$。同时固定裸 trace 和 $e^{it}$ 会使某些具体提升发生变化。
+When $W\ne 0$, the original formula is positive definite for $d=1$, but the $+i$ eigenspace conflicts with the vacuum condition. When $d=-1$, the original minus sign interchanges creation and annihilation and still violates Lemma 4.1. To retain the bare trace as the coordinate, the corrected central character should be written as $e^{idt}$. Fixing both the bare trace and $e^{it}$ changes certain specific lifts.
 
-## 4. 一个同时解释极化和下降的分次
+## 4. A grading that explains both polarization and descent
 
-由于 $\alpha_d\alpha_{-d}=i$，用 $S=\alpha_d^{-1}L,\ S'=\alpha_{-d}^{-1}L'$ 写原来的 $L_W$ 可得
+Since $\alpha_d\alpha_{-d}=i$, expressing the original $L_W$ in terms of $S=\alpha_d^{-1}L,\ S'=\alpha_{-d}^{-1}L'$ gives
 
 $$
  L_W\phi=iS'\phi S,\qquad
  \boxed{\phi\in\mathcal X\iff S'\phi=-\phi S\iff S\phi^*=\phi^*S'}.
 $$
 
-最后一步用 $S^*=dS$ 与 $(S')^*=-dS'$。因此 **$\phi$ 交换正负块，$\phi^*$ 保持正负块**。换回原记号即修正后的 (4.12)，
+The last step uses $S^*=dS$ and $(S')^*=-dS'$. Thus **$\phi$ interchanges the positive and negative blocks, and $\phi^*$ preserves them**. Returning to the original notation gives the corrected (4.12),
 
 $$
  \phi L=i d L'\phi,\qquad L\phi^*=-i d\phi^* L'.
 $$
 
-两个复合 $e=\phi^*\phi$ 和 $e'=\phi\phi^*$ 都交换正负块，且由 $(\phi^*)^*=-\phi$ 知都是双线性型的反自伴算子。故 $e\in\mathfrak p,\ e'\in\mathfrak p'$，(4.13) 的代数映射可以保留。**只验这一点并不能决定符号**，因为在 $\mathcal Y$ 上 $\phi$ 保分次、$\phi^*$ 反转分次，两个复合仍在对应的 $\mathfrak p$ 中。
+Both composites $e=\phi^*\phi$ and $e'=\phi\phi^*$ interchange the positive and negative blocks, and $(\phi^*)^*=-\phi$ shows that both are skew-adjoint with respect to the bilinear forms. Hence $e\in\mathfrak p,\ e'\in\mathfrak p'$, and the algebraic maps in (4.13) can be retained. **Checking this alone cannot determine the signs**, since on $\mathcal Y$ the map $\phi$ preserves the grading and $\phi^*$ reverses it, and both composites still lie in the respective $\mathfrak p$ spaces.
 
-另有两个直接推论。第 26 页引理 4.3 的 $\phi^*$ 把 $L'$ 的 $\lambda$ 空间送到 $L$ 的 $-id\lambda$ 空间。第 58 页引理 8.21 中应取 $b\mapsto i L_W b$，它在 $\mathcal X$ 上为 $+1$。
+There are two further immediate consequences. In Lemma 4.3 on page 26, $\phi^*$ sends the $\lambda$ eigenspace of $L'$ to the $-id\lambda$ eigenspace of $L$. In Lemma 8.21 on page 58, one should take $b\mapsto i L_W b$, which acts by $+1$ on $\mathcal X$.
 
-### 直接从 Jordan 链的核端读 signed diagram
+### Reading the signed diagram directly from the kernel ends of Jordan chains
 
-对幂零 $e\in\mathfrak p$，用
+For nilpotent $e\in\mathfrak p$, use
 
 $$
  P_j(e)=\frac{\ker e\cap\operatorname{im}e^{j-1}}
                    {\ker e\cap\operatorname{im}e^j},\qquad j\ge 1.
 $$
 
-每条恰好长 $j$ 的链在此贡献一个核端向量。因 $Se=-eS$，分子分母都分次。按 第 59–62 页 §9.1–9.2 的 $\mathring X$ 与 $\mathrm{St}_j$ 约定，有
+Each chain of length exactly $j$ contributes one vector at its kernel end here. Since $Se=-eS$, both the numerator and denominator are graded. With the conventions for $\mathring X$ and $\mathrm{St}_j$ in §9.1–9.2 on pages 59–62, we have
 
 $$
  \mathscr O(j)=(\dim P_j(e)_+,\dim P_j(e)_-).
 $$
 
-核对这一点时要跟踪一个相位。令 $t=(-1)^{j-1}$。$\ker\mathring X$ 在标准二维表示上由 $(1,i)^{\mathsf t}$ 张成，它是 $R_1$ 的 $i$ 特征向量。在 $\mathrm{St}_j$ 上，核端的 $L_{\mathrm{St}_j}$ 特征值为 $(-1)^{\lfloor(j-1)/2\rfloor}i^{j-1}=\alpha_t$。重数空间的 $L$ 平方是 $dt$。因此 $P_j(e)$ 上的 $S$ 等于重数空间的分次算子乘以 $\alpha_t\alpha_{dt}/\alpha_d$。该因子只在 $d=1$ 且 $j$ 偶时为 $-1$，这时 $dt=-1$，两块等维，故分次维数仍与原文一致。
+Checking this requires tracking a phase. Let $t=(-1)^{j-1}$. In the standard two-dimensional representation, $\ker\mathring X$ is spanned by $(1,i)^{\mathsf t}$, an eigenvector of $R_1$ with eigenvalue $i$. On $\mathrm{St}_j$, the eigenvalue of $L_{\mathrm{St}_j}$ at the kernel end is $(-1)^{\lfloor(j-1)/2\rfloor}i^{j-1}=\alpha_t$. On the multiplicity space, $L$ squares to $dt$. Thus $S$ on $P_j(e)$ equals the grading operator of the multiplicity space multiplied by $\alpha_t\alpha_{dt}/\alpha_d$. This factor is $-1$ only when $d=1$ and $j$ is even, in which case $dt=-1$ and the two blocks have equal dimensions, so the graded dimensions still agree with the original text.
 
-### 为什么 (9.13) 保持两栏次序
+### Why (9.13) preserves the order of the two columns
 
-假设 $\operatorname{im}\phi$ 非退化。由正交分解和 $\ker\phi=\ker e$ 得
+Suppose $\operatorname{im}\phi$ is nondegenerate. The orthogonal decomposition and $\ker\phi=\ker e$ give
 
 $$
  V'=\operatorname{im}\phi\oplus\ker\phi^*,\qquad
  \phi^*:\operatorname{im}\phi\xrightarrow{\sim}\operatorname{im}e.
 $$
 
-这个同构保持分次，并由 $\phi^*e'=e\phi^*$ 交织幂零算子。于是
+This isomorphism preserves the grading and intertwines the nilpotent operators by $\phi^*e'=e\phi^*$. Thus
 
 $$
  P_j(e'|_{\operatorname{im}\phi})
  \simeq P_j(e|_{\operatorname{im}e})=P_{j+1}(e).
 $$
 
-最后一个等号直接来自商空间定义。$\ker\phi^*$ 上 $e'=0$，只增加长度为 $1$ 的块。这正给出 (9.13) 与 Lemma 9.2 的下降。若误用另一极化，上面的同构就会交换两栏。
+The last equality follows directly from the definition of the quotient space. On $\ker\phi^*$ we have $e'=0$, which adds only blocks of length $1$. This gives precisely the descent in (9.13) and Lemma 9.2. Using the other polarization by mistake would make the above isomorphism interchange the two columns.
 
-反过来，在 $V/\ker e$ 上取 $B_Q([u],[v])=B(u,ev)$ 与 $S_Q[u]=[-Su]$。前者非退化且为 $-\epsilon$ 对称，后者对 $B_Q$ 的乘子是 $-d$，映射 $[u]\mapsto eu$ 保分次地同构到 $\operatorname{im}e$。因此该商的分次维数就是 naive descent 的签名。能否分次等距嵌入 $V'$，恰由 (9.14) 的两项余量非负决定。若 $d'=1$，逐块嵌入相同类型的复非退化双线性空间即可。若 $d'=-1$，选一侧基和另一侧对偶基即可。嵌入复合商映射所得 $\phi$ 满足 $\phi^*\phi=e$ 且属于 $\mathcal X$。这里是复几何问题，无须要求 $\phi$ 交织 $J,J'$。
+Conversely, on $V/\ker e$ take $B_Q([u],[v])=B(u,ev)$ and $S_Q[u]=[-Su]$. The former is nondegenerate and $-\epsilon$-symmetric, the latter has multiplier $-d$ with respect to $B_Q$, and the map $[u]\mapsto eu$ is a grading-preserving isomorphism onto $\operatorname{im}e$. Thus the graded dimensions of this quotient give precisely the signature of the naive descent. A grading-preserving isometric embedding into $V'$ exists exactly when both remainders in (9.14) are nonnegative. If $d'=1$, it suffices to embed each block into a nondegenerate complex bilinear space of the same type. If $d'=-1$, it suffices to choose a basis on one side and the dual basis on the other. The map $\phi$ obtained by composing the quotient map with the embedding satisfies $\phi^*\phi=e$ and belongs to $\mathcal X$. This is a problem in complex geometry, so there is no need to require $\phi$ to intertwine $J,J'$.
 
-**另一个独立的小问题。** 第 60 页 §9.1 在 (9.1) 后说前三条已推出 Hermitian 性。若只假设复双线性型的 $\mathfrak{sl}_2$ 不变性，仍可乘任意复标量。取 $j=1$，$B(u,v)=iuv,\ J=\kappa,\ L=1$ 就是反例。可补 $B(Ju,Jv)=\overline{B(u,v)}$，也可直接保留第四条的正定归一化。具体令 $m=j-1$，取 $B_2(u,v)=u^{\mathsf t}R_1v$，在对称张量上限制 $(-1)^{\lfloor m/2\rfloor} B_2^{\otimes m}$。这个符号与 $L_{\mathrm{St}_j}$ 的符号相消，直接得到正定型。此处无须改 $J_{\mathrm{St}_j},L_{\mathrm{St}_j}$。
+**Another independent minor issue.** After (9.1), §9.1 on page 60 states that the first three conditions already imply the Hermitian property. Assuming only $\mathfrak{sl}_2$-invariance of the complex bilinear form still allows multiplication by an arbitrary complex scalar. Taking $j=1$ and $B(u,v)=iuv,\ J=\kappa,\ L=1$ gives a counterexample. One can add $B(Ju,Jv)=\overline{B(u,v)}$ or simply retain the positive definite normalization in the fourth condition. Explicitly, let $m=j-1$, take $B_2(u,v)=u^{\mathsf t}R_1v$, and restrict $(-1)^{\lfloor m/2\rfloor} B_2^{\otimes m}$ to symmetric tensors. This sign cancels the sign of $L_{\mathrm{St}_j}$, directly yielding a positive definite form. No change to $J_{\mathrm{St}_j},L_{\mathrm{St}_j}$ is needed here.
 
-## 5. 从真空角色到 marked diagram
+## 5. From the vacuum character to the marked diagram
 
-由分次公式，
+By the grading formula,
 
 $$
  \mathcal X=\operatorname{Hom}(V_+,V'_-)\oplus\operatorname{Hom}(V_-,V'_+).
 $$
 
-作用是 $(g,g')\phi=g'\phi g^{-1}$。在 $d=-1$ 的一侧 $\det_{-i}=\det_i^{-1}$。用 第 59 页引理 8.23 中的李代数角色等式 $\zeta^2=(\det\mathcal X)^{-1}$，得到下表。非连通正交因子上的平凡角色仍是另行指定的归一化，不能由微分唯一决定。
+The action is $(g,g')\phi=g'\phi g^{-1}$. On the side with $d=-1$, $\det_{-i}=\det_i^{-1}$. Using the Lie algebra character identity $\zeta^2=(\det\mathcal X)^{-1}$ in Lemma 8.23 on page 59 gives the following table. The trivial character on a disconnected orthogonal factor remains a separately specified normalization and cannot be uniquely determined by the differential.
 
-| 带 $\mathrm{GL}$ 块的一侧 | 该侧的 $\det\mathcal X$ | 该侧的 $\zeta$ |
+| Side with the $\mathrm{GL}$ block | $\det\mathcal X$ on that side | $\zeta$ on that side |
 |---|---|---|
-| $d=-1$，目标 $s$ | $\det_i^{\,p'-q'}$ | $\det_i^{-(p'-q')/2}$ |
-| $d=1$，源 $s'$ | $\det_i^{\,q-p}$ | $\det_i^{(p-q)/2}$ |
+| $d=-1$, target $s$ | $\det_i^{\,p'-q'}$ | $\det_i^{-(p'-q')/2}$ |
+| $d=1$, source $s'$ | $\det_i^{\,q-p}$ | $\det_i^{(p-q)/2}$ |
 
-半整数幂按 (4.7) 的 genuine 平方根理解。与 第 27 页 §4.3 相比，只反转目标侧非平凡指数。对普通 $C$ 型，标记上的 $\mathrm T^2=1$ 让指数正负等价。这里 $\mathrm T$ 指 (9.18) 的扭转，区别于第 1 节的反线性算子 $T$。在长度 $2j$ 的块上，$L_{\mathrm{St}_{2j}}$ 的两特征空间均为 $j$ 维，所以 $\det_i$ 在两个正交重数因子上的限制各为行列式的 $j$ 次幂。这恰在长度 $2\bmod 4$ 时翻转标记。若目标是 $\widetilde C$，按 第 63–64 页的 (9.16) 还要张量 $\det_i^{-1/2}$，故有效指数为 $-(p'-q'+1)/2$。所以 第 67 页的 (9.32) 的 $\widetilde C$ 项应取
+Interpret half-integral powers using the genuine square root in (4.7). Compared with §4.3 on page 27, only the nontrivial exponent on the target side changes sign. For ordinary type $C$, the relation $\mathrm T^2=1$ on markings makes the two signs of the exponent equivalent. Here $\mathrm T$ denotes the twist in (9.18), distinct from the antilinear operator $T$ in Section 1. On a block of length $2j$, both eigenspaces of $L_{\mathrm{St}_{2j}}$ have dimension $j$, so the restriction of $\det_i$ to each of the two orthogonal multiplicity factors is the $j$th power of the determinant. This flips the marking precisely for lengths $2\bmod 4$. If the target is $\widetilde C$, (9.16) on pages 63–64 additionally requires tensoring with $\det_i^{-1/2}$, so the effective exponent is $-(p'-q'+1)/2$. Thus the $\widetilde C$ term of (9.32) on page 67 should use
 
 $$
- \mathrm T^{(p'-q'+1)/2}\qquad\text{替换}\qquad
+ \mathrm T^{(p'-q'+1)/2}\qquad\text{in place of}\qquad
  \mathrm T^{(p'-q'-1)/2}.
 $$
 
-两者相差一次 $\mathrm T$。反向 (9.31) 已是 $+1$。这说明为何 signed diagram 的下降公式可以保留，而 marked diagram 的提升仍需调整。
+The two differ by one application of $\mathrm T$. The reverse direction (9.31) already has $+1$. This explains why the descent formula for signed diagrams can be retained even though the lift of marked diagrams still needs adjustment.
 
-## 6. 秩一检验能区分哪几个问题
+## 6. Which issues the rank-one check can distinguish
 
-取 $s=(\widetilde C,1,1),\ s'=(B,1,0)$，$F=L=R_1,\ F'=L'=1,\ J=J'=\kappa$。对行向量 $\phi=(a,b)$，
+Take $s=(\widetilde C,1,1),\ s'=(B,1,0)$, $F=L=R_1,\ F'=L'=1,\ J=J'=\kappa$. For the row vector $\phi=(a,b)$,
 
 $$
  \phi^*=(-b,a)^{\mathsf t},\quad L_W\phi=(-b,a),\quad
  \Omega_0(L_W\phi,J_W\phi)=-(|a|^2+|b|^2).
 $$
 
-这在最小维数上已经否定了原来裸 trace 满足正定性的断言。采用修正后的 $-i$ 空间，取 $\phi=(1,i)$，有
+This already disproves the original assertion that the bare trace satisfies positive definiteness in the smallest possible dimension. Using the corrected $-i$ eigenspace and taking $\phi=(1,i)$ gives
 
 $$
  e=\phi^*\phi=\begin{pmatrix}-i&1\\1&i\end{pmatrix}
      =-i\mathring X,\qquad e'=\phi\phi^*=0.
 $$
 
-$\ker e=V_i$ 是 $L$ 的 $+i$ 线，故 $\mathscr O(2)=(1,0)$。反选 $\phi=(1,-i)$ 则 $\ker e=V_{-i}$，给出 $(0,1)$。这两条线不能被与 $L$ 交换的 $K_{\mathbb C}$ 互换。两个幂零矩阵都落在 $\mathfrak p$，而只有前者与 (9.13) 及源签名 $(1,0)$ 相合。
+$\ker e=V_i$ is the $+i$ eigenline of $L$, so $\mathscr O(2)=(1,0)$. Choosing $\phi=(1,-i)$ instead gives $\ker e=V_{-i}$ and hence $(0,1)$. The group $K_{\mathbb C}$, which commutes with $L$, cannot interchange these two lines. Both nilpotent matrices lie in $\mathfrak p$, and only the former agrees with (9.13) and the source signature $(1,0)$.
 
-在正确的轨道上，$\mathcal X$ 对 $\mathrm{GL}(V_i)$ 的权为 $+1$，真空权为 $-1/2$。取源的平凡角色，(9.16) 再减 $1/2$，所得权 $-1$ 在长度二重数空间的 $\mathrm O(1)$ 上非平凡。故 **轨道是 $(1,0)$，标记是 $(-1,0)$**。这与换到 $(0,1)$ 是两件不同的事。
+On the correct orbit, $\mathcal X$ has weight $+1$ under $\mathrm{GL}(V_i)$, and the vacuum has weight $-1/2$. Taking the trivial character of the source, (9.16) subtracts another $1/2$, and the resulting weight $-1$ is nontrivial on the $\mathrm O(1)$ of the multiplicity space for length two. Thus **the orbit is $(1,0)$, and the marking is $(-1,0)$**. This is distinct from switching to $(0,1)$.
 
-## 7. 与 Lean 证明的对应
+## 7. Correspondence with Lean proofs
 
-[实形式与极化蓝图](../lean/blueprint/src/chapters/forms.tex) 逐项链接到
-[Classical](../lean/CombUnipotent/Classical) 下的证明。单个空间上的实
-Cartan 分解由 real_decomposition 给出，Hom 上的正定性由 homB_pos 给出。
-creation_action_kernel 假定酉伴随和 Heisenberg 交换子恒等式。
-marked_lift_BM 假定真空角色的微分恒等式。这些假设明确保留在定理语句中。
+[The blueprint for real forms and polarization](../lean/blueprint/src/chapters/forms.tex) links each item to
+the proofs under [Classical](../lean/CombUnipotent/Classical). The real
+Cartan decomposition on a single space is given by real_decomposition, and positive definiteness on Hom is given by homB_pos.
+creation_action_kernel assumes the unitary adjoint and Heisenberg commutator identities.
+marked_lift_BM assumes the differential identity for the vacuum character. These assumptions remain explicit in the theorem statements.
 
-[RankOne.lean](../lean/CombUnipotent/Classical/RankOne.lean) 计算矩映射和标记，
-[Compute.lean](../lean/CombUnipotent/MYD/Compute.lean) 从涂色出发得到同样的秩一标记。
-[Relabel.lean](../lean/CombUnipotent/MYD/Relabel.lean) 证明修订前后相容下降链
-所得的两个周期通过逐项对合对应。详细编号、组合勘误及主定理的适用范围见
-[两篇论文的勘误](../papers/BMSZ_combinatorial_corrections.md)。
+[RankOne.lean](../lean/CombUnipotent/Classical/RankOne.lean) computes the moment maps and the marking,
+[Compute.lean](../lean/CombUnipotent/MYD/Compute.lean) obtains the same rank-one marking from the painting.
+[Relabel.lean](../lean/CombUnipotent/MYD/Relabel.lean) proves that the two cycles obtained from compatible descent chains before and after the revision
+correspond under a termwise involution. For detailed numbering, combinatorial corrections, and the scope of the main theorems, see
+[Corrections to the two papers](../papers/BMSZ_combinatorial_corrections.md).
