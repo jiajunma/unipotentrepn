@@ -3506,3 +3506,94 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   admissible plane admits a nonzero Plücker representative.
   Now apply the projective image criterion.
 \end{proof}
+
+\subsection{The geometric special image and the maximum ranks}
+\label{sec:eigenflag_special_image}
+
+\begin{lemma}
+  \label{lem:eigenflag_image_closure}
+  \lean{BMSZ.Orbit.Eigenflag.punctured_image, BMSZ.Orbit.Eigenflag.punctured_meets_origin, BMSZ.Orbit.Eigenflag.pencil_hull}
+  \lean{BMSZ.Orbit.Eigenflag.incidence_image_closure, BMSZ.Orbit.Eigenflag.central_fibre}
+  \leanok
+  \uses{lem:eigenflag_pencil,thm:eigenflag_incidence_image_closed}
+  Write $Z^\times$ for the part of $Z$ with $s\ne 0$.
+  Its polynomial closure is $Z$. In particular the geometric
+  central fibre consists of the displacements $A$ admitting
+  an admissible plane for $T+A$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Closedness gives one inclusion. For the other, fix a plane
+  at $(A,0)$. Choose the skew-adjoint lift $H$ of the scalar
+  direction from Lemma~\ref{lem:eigenflag_pencil}. All points
+  $(A+sH,s)$ with $s\ne0$ lie in $Z^\times$. Restricting any
+  polynomial vanishing there to this line gives a polynomial
+  vanishing also at zero. This works with zero middle space.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_special_image}
+  \lean{BMSZ.Orbit.Eigenflag.middle_power_rank, BMSZ.Orbit.Eigenflag.incidence.same_blocks}
+  \lean{BMSZ.Orbit.Eigenflag.diagonal_incidence, BMSZ.Orbit.Eigenflag.fixed_plane_incidence}
+  \lean{BMSZ.Orbit.Eigenflag.move_incidence, BMSZ.Orbit.Eigenflag.saturated_incidence}
+  \lean{BMSZ.Orbit.Eigenflag.scalar_image, BMSZ.Orbit.Eigenflag.special_image}
+  \leanok
+  \uses{lem:eigenflag_image_closure}
+  Fix an isotropic $\kappa$-plane $P$ and a Witt splitting.
+  For every $s$, translation by $T$ identifies the geometric
+  fibre of $\overline{Z^\times}$ with the saturation under
+  the full complex isometry group of
+  \[
+     \left\{\operatorname{diag}(sI,N,-sI)+X \ \middle|\
+      N\in\mathfrak g(P^\perp/P),\
+      \operatorname{rank} N^i\le r'_i\ (i\ge0),\
+      X\in\mathfrak n_P\right\}.
+  \]
+  At $s=0$ this is the middle rank locus with zero general
+  linear block, plus the strict nilradical, saturated as above.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Witt extension moves any incident plane to $P$.
+  At $P$, the first block is prescribed and skew adjunction
+  determines the last one. The middle map is conjugate to
+  the map on the quotient, so its power ranks are exactly
+  the residual ranks. Subtraction of the diagonal lift leaves
+  a member of the strict nilradical. Conversely this addition
+  preserves the action on both the plane and the quotient.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_central_maximum}
+  \lean{BMSZ.Orbit.Eigenflag.admissible.outer_rank, BMSZ.Orbit.Eigenflag.admissible.raw_rank, BMSZ.Orbit.Eigenflag.admissible.nilpotent}
+  \lean{BMSZ.Orbit.Eigenflag.admissible.collapse_rank, BMSZ.Orbit.Eigenflag.admissible.induced_rank}
+  \lean{BMSZ.Orbit.Eigenflag.central_attainment, BMSZ.Orbit.Eigenflag.central_maximum_exists}
+  \lean{BMSZ.Orbit.Eigenflag.central_maximum, BMSZ.Orbit.Eigenflag.central_upper, BMSZ.Orbit.Eigenflag.central_maximum_iff}
+  \lean{BMSZ.Orbit.Eigenflag.central_three_columns, BMSZ.Orbit.Eigenflag.central_flags}
+  \leanok
+  \uses{lem:eigenflag_image_closure,prop:levi_bound,thm:general_gl,thm:eigenflag_middle,thm:eigenflag_count}
+  Suppose the middle columns form a partition of the required
+  symmetry and $\dim V=\sum c'_j+2\kappa$. A simultaneous
+  maximum of all power ranks in the central fibre exists.
+  The maximizing matrices are exactly those with columns
+  obtained by adjoining $(\kappa,\kappa)$ and applying the
+  classical collapse, at any insertion depth.
+  Every incident middle at a maximum has the prescribed ranks.
+  For $\kappa>0$ and $\kappa\ge c'_2$ the three-column rule
+  and the flag count of Theorem~\ref{thm:eigenflag_count} apply.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Distribute the exponent among the three blocks in the order
+  of the merged columns. The two outer maps are zero, and
+  upper bounds on the middle ranks suffice in the three-block
+  inequality. This gives the raw rank bounds and nilpotence.
+  The ambient partition has the required symmetry and size,
+  so the greatest admissible partition below the raw one gives
+  the sharper bounds. A matrix with these collapsed columns
+  exists and every such matrix has a flag by the insertion
+  theorem. Exactness on the middle follows from the equality
+  case. Comparing with this one attained rank sequence proves
+  the assertion about all maxima. The flag count concerns
+  distinct points. The local lengths still need to be computed.
+\end{proof}

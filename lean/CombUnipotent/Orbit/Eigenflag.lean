@@ -207,3 +207,14 @@ import CombUnipotent.Orbit.Eigenflag.RegularShift
 import CombUnipotent.Orbit.Eigenflag.FlagCone
 import CombUnipotent.Orbit.Eigenflag.FlagConeClosed
 import CombUnipotent.Orbit.Eigenflag.IncidenceImage
+import CombUnipotent.Orbit.Eigenflag.PencilHull
+import CombUnipotent.Orbit.Eigenflag.ImageClosure
+import CombUnipotent.Orbit.Eigenflag.MiddlePowerRank
+import CombUnipotent.Orbit.Eigenflag.FixedPlaneIncidence
+import CombUnipotent.Orbit.Eigenflag.MoveIncidence
+import CombUnipotent.Orbit.Eigenflag.SpecialImage
+import CombUnipotent.Orbit.Eigenflag.BoundaryRank
+import CombUnipotent.Orbit.Eigenflag.BoundaryCollapse
+import CombUnipotent.Orbit.Eigenflag.CentralAttainment
+import CombUnipotent.Orbit.Eigenflag.CentralMaximum
+import CombUnipotent.Orbit.Eigenflag.CentralFlags
