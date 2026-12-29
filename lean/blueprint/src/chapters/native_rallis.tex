@@ -1114,3 +1114,117 @@ of coinvariants have the Hausdorff quotient topology.
   dense injection. Separate the tests by their upper bounds and
   apply the measured comparison on the actual integral quotients.
 \end{proof}
+
+\section{A sufficient estimate for the direct Rallis sums}
+
+\begin{lemma}[Summing successive corrections]
+  \label{lem:native_rallis_dilation_series}
+  \lean{BMSZ.Analysis.StarExact.Dilation.psum, BMSZ.Analysis.StarExact.Dilation.partial_bound, BMSZ.Analysis.StarExact.Dilation.convergent}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Estimates, BMSZ.Analysis.StarExact.Dilation.rest, BMSZ.Analysis.StarExact.Dilation.rescale}
+  \lean{BMSZ.Analysis.StarExact.Dilation.rapid}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Lifts, BMSZ.Analysis.StarExact.Dilation.corrections, BMSZ.Analysis.StarExact.Dilation.lift}
+  \leanok
+  Let $Q_n$ be residual operators on a normed space. Suppose they
+  preserve bounds of every order with the same factor $c$, and
+  improve a bound of order $m+1$ to one of order $m$ with factor
+  $2^{-n}c$. The bound of order zero dominates the norm. If $x$ has
+  bounds of all orders, set $x_0=x$ and $x_{n+1}=Q_n x_n$. Then
+  $\sum_n r^n\lVert x_n\rVert$ converges for every $r\geq 0$.
+  If $L b_n(v)=j(v-Q_n v)$ for continuous linear maps $L,j$, and
+  each continuous seminorm of $b_n(v)$ is bounded by
+  $A r^n\lVert v\rVert$, then $j(x)$ belongs to the range of $L$,
+  provided its domain is complete and polynormable and its target
+  Hausdorff.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose $k$ such that $2^{-k}rc<1$. The fixed order estimate gives
+  geometric convergence with weight $2^{-k}r$ at order $k$. Each
+  application of the gain doubles the allowed weight and lowers the
+  order by one. The series of lifts is Cauchy in every seminorm.
+  Its image telescopes to $j(x)$.
+\end{proof}
+
+\begin{lemma}[Compact convolution]
+  \label{lem:native_rallis_dilation_kernel}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Covariant, BMSZ.Analysis.StarExact.Dilation.Derivative, BMSZ.Analysis.StarExact.Dilation.Bound}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Bound.zero, BMSZ.Analysis.StarExact.Dilation.Bound.one, BMSZ.Analysis.StarExact.Dilation.Bound.mono}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Derivative.covariant, BMSZ.Analysis.StarExact.Dilation.initial}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Step, BMSZ.Analysis.StarExact.Dilation.Step.estimates, BMSZ.Analysis.StarExact.Dilation.Step.onto}
+  \lean{BMSZ.Analysis.StarExact.Dilation.convolve, BMSZ.Analysis.StarExact.Dilation.convolve_apply, BMSZ.Analysis.StarExact.Dilation.Covariant.convolve}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Derivative.convolve}
+  \lean{BMSZ.Analysis.StarExact.Dilation.error, BMSZ.Analysis.StarExact.Dilation.Moments, BMSZ.Analysis.StarExact.Dilation.sup_bound}
+  \lean{BMSZ.Analysis.StarExact.Dilation.error_formula}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Variation, BMSZ.Analysis.StarExact.Dilation.Moments.approximate, BMSZ.Analysis.StarExact.Dilation.Moments.step}
+  \leanok
+  \uses{lem:native_rallis_dilation_series}
+  On a compact group $K$ fix a stabilizer character, a finite set of
+  one-parameter subgroups and a continuous displacement function $\delta$.
+  Suppose the functions $\phi_n$ have the section transformation law,
+  uniformly bounded absolute integrals and
+  \[
+    \int_K\phi_n(k)b(k)\,dk=1,\qquad
+    \int_K|\phi_n(k)|\delta(k)\,dk\leq C2^{-n}.
+  \]
+  If $|b(k)f(z)-f(k^{-1}z)|\leq A\delta(k)a$ for all sections with
+  their values and indicated first derivatives bounded by $a$, then
+  $Q_n f=f-\phi_n*f$ satisfy the preceding estimates on smooth sections.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the displayed normalization to subtract inside the integral.
+  The first moment gives the gain in the supremum norm. Differentiate
+  under the integral in the right directions. Each derivative has the
+  original transformation law and the convolution commutes with it.
+  Iterate over the fixed finite set of directions.
+\end{proof}
+
+\begin{lemma}[Lifts of compact translates]
+  \label{lem:native_rallis_dilation_lift}
+  \lean{BMSZ.Analysis.StarExact.Dilation.move, BMSZ.Analysis.StarExact.Dilation.move_continuous, BMSZ.Analysis.StarExact.Dilation.compact_integrable}
+  \lean{BMSZ.Analysis.StarExact.Dilation.integral_move, BMSZ.Analysis.StarExact.Dilation.lift_move}
+  \lean{BMSZ.Analysis.StarExact.Dilation.Translates, BMSZ.Analysis.StarExact.Dilation.Translates.lifts, BMSZ.Analysis.StarExact.Dilation.lift_sections}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.power_cost, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.dilated_cost}
+  \leanok
+  \uses{lem:native_rallis_dilation_kernel}
+  Suppose the compact translates of the kernels lift continuously in
+  the compact parameter, with at most exponential growth in $n$ for
+  each seminorm of the source Fr\'echet space. Then every smooth
+  section lifts. In a moderate representation of the doubled group
+  the stated growth bound holds for compact translates of
+  $w_n\pi(g^n)v$ with $|w_n|\leq A r^n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Integrate the lifted translates against the continuous section on
+  $K$. The resulting corrections have the required cost in each
+  seminorm. For powers of a fixed element use the Cartan mass
+  triangle inequality, allowing its fixed additive error at each step.
+\end{proof}
+
+\begin{theorem}[Concentration in the scalar model]
+  \label{thm:native_rallis_dilation}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Concentrates, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.move_formula, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lift_scalar}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.onto_of_concentration}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.of_concentration}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.doubling_of_concentration}
+  \leanok
+  \uses{lem:native_rallis_dilation_lift,thm:native_rallis_compact,thm:native_rallis_dense_doubling}
+  For $s\ne C^*$ assume for each normalized scalar series that a
+  compact-finite section $v$ has normalized translates
+  $\phi_n=w_n\pi(g^n)v$ with the compact estimates above and
+  $|w_n|\leq A r^n$. These are estimates on the scalar series alone.
+  They suffice for the full direct isomorphism of Lemma 7.9 and hence
+  for Theorem 7.12 on the fixed blocks with a smooth pair, the
+  coefficient bound and $\mu>-\kappa-1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In each summand lift the one compact-finite vector through the
+  joint Frobenius map. Equivariance lifts its translates, and the
+  upper oscillator quotients have moderate growth. The preceding
+  lemma gives a preimage of every smooth section in each summand.
+  Add the finitely many lifts, use injectivity and apply the direct
+  integral comparison. The concentration estimates must still be
+  verified in the scalar models.
+\end{proof}
