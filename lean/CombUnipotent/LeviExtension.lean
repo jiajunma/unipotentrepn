@@ -107,3 +107,14 @@ import CombUnipotent.LeviExtension.SmallerDisjoint
 import CombUnipotent.LeviExtension.ReadingOnClosed
 import CombUnipotent.LeviExtension.WeightOnKernel
 import CombUnipotent.LeviExtension.WeightSeparation
+import CombUnipotent.LeviExtension.ClosureActual
+import CombUnipotent.LeviExtension.FactorClosure
+import CombUnipotent.LeviExtension.ClosureAverages
+import CombUnipotent.LeviExtension.ClosureIndexed
+import CombUnipotent.LeviExtension.UseClosedImage
+import CombUnipotent.LeviExtension.BoundaryWeight
+import CombUnipotent.LeviExtension.IndexedWeight
+import CombUnipotent.LeviExtension.IteratedWeight
+import CombUnipotent.LeviExtension.SmallerSectionWeight
+import CombUnipotent.LeviExtension.SectionFibreWeight
+import CombUnipotent.LeviExtension.FibreCriterion

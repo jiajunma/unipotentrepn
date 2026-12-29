@@ -1331,3 +1331,93 @@ need not have dense image in the middle term.
   no inclusion of the full graded support of the middle term
   in the doubled orbit closure.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:levi_smaller_closure}
+  \lean{BMSZ.Theory.LeviExtension.closure_actual, BMSZ.Theory.LeviExtension.factor_closure, BMSZ.Theory.LeviExtension.closure_from_averages}
+  \lean{BMSZ.Theory.LeviExtension.closure_indexed, BMSZ.Theory.LeviExtension.use_closed_image}
+  \leanok
+  \uses{lem:levi_section_sum}
+  For the strict sequence in type $C^*$ and the ordinary
+  convergence range, suppose the sum of the second integral
+  quotients has a weak reading. In the chosen normalized
+  realization of the middle term assume strong continuity
+  and a differential along the prescribed paths. The closure
+  of the upper image has the given reading. Its cokernel is
+  an open equivariant quotient of the sum of the smaller full lifts.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The upper injection identifies the compact averages tested
+  in the two integral presentations. Consequently the induced
+  map $d$ on the radical quotients is injective.
+  Put $S=\overline{\operatorname{im}d}$, which is invariant
+  by continuity. A compact finite vector in $S$ is reproduced
+  by a continuous compact convolution. The compact source
+  and the weak pairing put this vector in $\operatorname{im}d$.
+  Restrict the differential and compact averages of the ambient
+  action to $S$. The compact finite isomorphism transports
+  the marked reading to $S$.
+  The quotient by $S$ kills the upper space. Apply descent
+  to the open projection in the strict sequence and to the
+  quotient by the radical in the second integral presentation.
+  The resulting map on the coinvariants is open, equivariant
+  and onto. The splitting for the smaller family identifies
+  its domain with the sum of the smaller full lifts.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:levi_all_fibres}
+  \lean{BMSZ.Theory.LeviExtension.boundary_weight, BMSZ.Theory.LeviExtension.indexed_weight, BMSZ.Theory.LeviExtension.iterated_weight}
+  \lean{BMSZ.Theory.LeviExtension.smaller_section_weight, BMSZ.Theory.LeviExtension.section_fibre_weight}
+  \leanok
+  \uses{lem:levi_smaller_closure,thm:levi_weight_separation,thm:levi_dense_readings,lem:levi_section_sum}
+  Take the marked genuine source with the given contragredient
+  pair and $\mu>-\kappa-1$. In every doubling row take one
+  normalized section space and any good filtration for each
+  character of (7.21). Write $M_j$ for the graded modules.
+  For any readings $b_i$ on the measured second quotients
+  and any weight $w$ one has
+  \[
+      m_w\Bigl(\sum_i b_i\Bigr)
+        = \sum_j\sum_p \ell_p(M_j)\, w(p).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  The dense rows follow from Theorem~\ref{thm:levi_dense_readings}
+  and Lemma~\ref{lem:levi_section_sum}, keeping both determinant
+  choices when present. For $C^*$ there is just one character.
+  Apply Lemma~\ref{lem:levi_smaller_closure} to the finite sum
+  of the integral presentations. The source assignment gives
+  the first estimate for the smaller pairs. Their full lifts
+  therefore satisfy the rank bounds used in
+  Theorem~\ref{thm:levi_weight_separation}. The open weight
+  of the closed image is the weight of the sum of the upper
+  readings. The passage to the full section leaves it unchanged.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:levi_fibre_test}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.fibre_criterion}
+  \leanok
+  \uses{thm:levi_all_fibres,thm:levi_weighted_output}
+  The equivalence in Corollary~\ref{cor:levi_dense_fibres}
+  holds for all doubling rows, including $C^*$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  In the forward direction use the identity of
+  Theorem~\ref{thm:levi_all_fibres} for the actual second
+  quotients. The two componentwise upper estimates and
+  strict positivity now give the full marked outputs by
+  Theorem~\ref{thm:levi_weighted_output}. Conversely, choose
+  a realization of the iterated integrals and forget the
+  stabilizer labels of its prescribed outputs. Their sum
+  is the predicted multiple by the signed diagram calculation,
+  so the numerical inequality holds with equality.
+\end{proof}
+
+The independent numerical lower estimate is still required.
+The open calculation alone gives neither the general support
+inclusion for arbitrary Levi extensions nor the individual weak cycles of (9.38).
