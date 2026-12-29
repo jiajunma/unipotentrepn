@@ -2228,6 +2228,15 @@ import CombUnipotent.Theory.JAMSDefinite
 import CombUnipotent.Theory.JAMSCompact
 import CombUnipotent.Theory.JAMSClassicalRank
 import CombUnipotent.Theory.JAMSClassicalCompact
+import CombUnipotent.Theory.JAMSScalarPaths
+import CombUnipotent.Theory.JAMSScalarPathsProofs
+import CombUnipotent.Theory.JAMSDilation
+import CombUnipotent.Theory.JAMSPolar
+import CombUnipotent.Theory.JAMSGenerators
+import CombUnipotent.Theory.JAMSScalarKernel
+import CombUnipotent.Theory.JAMSScalarKernelProofs
+import CombUnipotent.Theory.JAMSScalarAction
+import CombUnipotent.Theory.JAMSLinear
 import CombUnipotent.Analysis.IntegralCycleFamilyLower
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerCompact
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerFock
