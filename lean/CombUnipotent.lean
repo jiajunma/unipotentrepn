@@ -7101,6 +7101,7 @@ import CombUnipotent.AC.NoetherianFibre
 import CombUnipotent.AC.SymbolLocalization
 import CombUnipotent.AC.LaurentSymbols
 import CombUnipotent.AC.ZeroPrincipal
+import CombUnipotent.AC.TensorLevels
 import CombUnipotent.AC.CompactRank
 import CombUnipotent.AC.CartanEstimate
 import CombUnipotent.AC.CodimensionTwo
