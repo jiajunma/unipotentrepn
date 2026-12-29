@@ -32,4 +32,12 @@ theorem neutral_row_term (m : ℕ) (i : Fin m) :
     (Neutral.spectrum m).getD i.val 0 = (m : ℤ) - 1 - 2 * i.val := by
   simp [Neutral.spectrum, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem, i.isLt]
 
+theorem spectrum_multiset_sum (xs : DualPart) :
+    (↑(xs.flatMap Neutral.spectrum) : Multiset ℤ) = (xs.map (fun m ↦ (↑(Neutral.spectrum m) :
+      Multiset ℤ))).sum := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    rw [List.flatMap_cons, List.map_cons, List.sum_cons, ← ih] <;> rfl
+
 end BMSZ.Theory.Paper.JAMS.Family
