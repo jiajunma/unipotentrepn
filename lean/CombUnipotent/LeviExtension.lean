@@ -298,3 +298,9 @@ import CombUnipotent.Orbit.Eigenflag.ChartPiece
 import CombUnipotent.Orbit.Eigenflag.ChartDenominators
 import CombUnipotent.Orbit.Eigenflag.FiniteAway
 import CombUnipotent.Orbit.Eigenflag.FiniteProjectiveChart
+import CombUnipotent.Orbit.Eigenflag.ConeEvaluation
+import CombUnipotent.Orbit.Eigenflag.ConeLine
+import CombUnipotent.Orbit.Eigenflag.ConeEquations
+import CombUnipotent.Orbit.Eigenflag.ConeVertex
+import CombUnipotent.Orbit.Eigenflag.FiniteConeChart
+import CombUnipotent.Orbit.Eigenflag.ProjectiveImage

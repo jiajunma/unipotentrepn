@@ -3230,3 +3230,67 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   lemma with this same $r$ to the chart quotient. The
   congruence ensures that $D(r)$ contains $V(\mathfrak m)$.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_cone_equations}
+  \lean{BMSZ.Orbit.Eigenflag.cone_eval, BMSZ.Orbit.Eigenflag.cone_eval_C, BMSZ.Orbit.Eigenflag.cone_eval_X, BMSZ.Orbit.Eigenflag.cone_eval_ext, BMSZ.Orbit.Eigenflag.cone_eval_smul}
+  \lean{BMSZ.Orbit.Eigenflag.components_vanish}
+  \lean{BMSZ.Orbit.Eigenflag.cone_equations, BMSZ.Orbit.Eigenflag.cone_closed, BMSZ.Orbit.Eigenflag.mem_cone_equations, BMSZ.Orbit.Eigenflag.point_on_cone, BMSZ.Orbit.Eigenflag.cone_homogeneous}
+  \leanok
+  Let $R$ be an algebra over an infinite field $k$.
+  Consider a set $S$ of pairs $(x,z)$ with $x:R\to k$
+  a $k$-point and $z\in k^a$. If $S$ is stable under
+  $(x,z)\mapsto(x,cz)$, its vanishing ideal in $R[X]$
+  is homogeneous in $X$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluation at $(x,cz)$ of a degree $d$ form gives $c^d$
+  times its value at $(x,z)$. For a polynomial vanishing
+  on $S$, the resulting polynomial in $c$ is zero at every
+  element of $k$. Each coefficient vanishes, so each
+  homogeneous part belongs to the ideal.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_finite_cone_chart}
+  \lean{BMSZ.Orbit.Eigenflag.radical_of_points, BMSZ.Orbit.Eigenflag.cone_fibre_point, BMSZ.Orbit.Eigenflag.cone_closed.vertex}
+  \lean{BMSZ.Orbit.Eigenflag.cone_open, BMSZ.Orbit.Eigenflag.finite_cone_chart}
+  \leanok
+  \uses{lem:eigenflag_cone_equations,cor:eigenflag_fibre_completion,thm:eigenflag_finite_projective_chart}
+  Assume $k$ algebraically closed, $R$ of finite type and
+  $S$ the zero locus of its vanishing ideal $I$. If a linear
+  form $h$ is nonzero at every $(x,z)\in S$ with $x$ fixed
+  and $z\ne0$, some $r\in R$ with $x(r)=1$ has the following
+  properties. All projective points of $S$ over $D(r)$ have
+  $h\ne0$, and the chart $h=1$ is finite there.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The finite type Nullstellensatz identifies a radical with
+  the intersection of kernels of all points annihilating the
+  ideal, allowing an empty intersection. Each point killing
+  $I+(h)+(\ker x)R[X]$ evaluates the coefficients by $x$
+  and the variables at some $z$. Closedness gives $(x,z)\in S$
+  and avoidance implies $z=0$. This proves the radical
+  inclusion. Apply the finite chart theorem and evaluate
+  $r-1\in\ker x$.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:eigenflag_projective_image}
+  \lean{BMSZ.Orbit.Eigenflag.projective_image, BMSZ.Orbit.Eigenflag.projective_separator, BMSZ.Orbit.Eigenflag.projective_image_closed}
+  \leanok
+  \uses{thm:eigenflag_finite_cone_chart}
+  The image of the projectivized cone, consisting of those
+  $x$ with some $(x,z)\in S$ and $z\ne0$, is closed.
+\end{corollary}
+\begin{proof}
+  \leanok
+  At a point outside the image take the zero linear form
+  in the avoidance argument. Its nonvanishing is vacuous
+  on that fibre, and the resulting open has no projective points
+  above it. Thus a function taking value one at the given point
+  vanishes throughout the image. The common zero locus of the
+  vanishing ideal of the image equals the image.
+\end{proof}
