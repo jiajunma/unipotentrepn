@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 12 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 208 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 211 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -263,6 +263,8 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | TYDEL | P1 | [#79](https://github.com/jiajunma/unipotentrepn/issues/79) | Compute the type A imaginary root shift and the corrected coset tests | — |
 | TYTOR | P1 | [#80](https://github.com/jiajunma/unipotentrepn/issues/80) | Identify the full type A character families on the ordinary Cartan tori | [#79](https://github.com/jiajunma/unipotentrepn/issues/79) |
 | ACV | P1 | [#49](https://github.com/jiajunma/unipotentrepn/issues/49) | Compare the PBW annihilator variety with the good filtration bound | [#149](https://github.com/jiajunma/unipotentrepn/issues/149), [#150](https://github.com/jiajunma/unipotentrepn/issues/150), [#151](https://github.com/jiajunma/unipotentrepn/issues/151), [#39](https://github.com/jiajunma/unipotentrepn/issues/39) |
+| HAL | P1 | [#234](https://github.com/jiajunma/unipotentrepn/issues/234) | Verify the target Lie and compact actions on the full algebraic Howe quotient | [#228](https://github.com/jiajunma/unipotentrepn/issues/228), [#229](https://github.com/jiajunma/unipotentrepn/issues/229) |
+| HAD | P1 | [#242](https://github.com/jiajunma/unipotentrepn/issues/242) | Differentiate the target vacuum and realize the full algebraic lift as a Harish-Chandra module | [#230](https://github.com/jiajunma/unipotentrepn/issues/230), [#231](https://github.com/jiajunma/unipotentrepn/issues/231), [#232](https://github.com/jiajunma/unipotentrepn/issues/232) |
 | ACL | P1 | [#50](https://github.com/jiajunma/unipotentrepn/issues/50) | Prove finite length for the full algebraic Fock quotient | [#232](https://github.com/jiajunma/unipotentrepn/issues/232), [#233](https://github.com/jiajunma/unipotentrepn/issues/233), [#235](https://github.com/jiajunma/unipotentrepn/issues/235), [#236](https://github.com/jiajunma/unipotentrepn/issues/236), [#237](https://github.com/jiajunma/unipotentrepn/issues/237), [#238](https://github.com/jiajunma/unipotentrepn/issues/238) |
 | ACE | P1 | [#53](https://github.com/jiajunma/unipotentrepn/issues/53) | Prove invariant evaluation on every affine homogeneous space of a classical compact cover | [#103](https://github.com/jiajunma/unipotentrepn/issues/103) |
 | ACT | P1 | [#54](https://github.com/jiajunma/unipotentrepn/issues/54) | Prove the smooth reduced fibre criterion by exactness in the middle | — |
