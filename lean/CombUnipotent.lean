@@ -7387,6 +7387,12 @@ import CombUnipotent.AC.OrbitStableDomain
 import CombUnipotent.AC.OrbitStableRemoval
 import CombUnipotent.AC.OrbitWithinClosed
 import CombUnipotent.AC.ReesEquivariantDomain
+import CombUnipotent.AC.ReesRestriction
+import CombUnipotent.AC.ReesRestrictionZero
+import CombUnipotent.AC.ReesRationalImage
+import CombUnipotent.AC.ReesRationalParts
+import CombUnipotent.AC.ReesRationalDomain
+import CombUnipotent.AC.ReesRationalComparison
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
