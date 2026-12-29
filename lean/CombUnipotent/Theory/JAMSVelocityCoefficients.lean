@@ -52,4 +52,16 @@ theorem velocity_map_smul {G : Type} [Group G] [TopologicalSpace G] {M : Type} [
     _ = L (r • A x u) := hright.symm
     _ = L ((r • A x) u) := by simp
 
+theorem velocity_coefficient {G : Type} [Group G] [TopologicalSpace G] {X : Action G} (hs : ∀ u,
+    Continuous fun g ↦ X.act g u) (hw : ∀ c : ℝ → G, Direction c → ∃ D : X.V →L[ℂ] X.V,
+    PathOperator X c D) (u : X.V) (L : X.V →L[ℂ] ℂ) :
+    Extension.order {c | Direction c} (fun g ↦ L (X.act g u)) 1 := by
+  refine ⟨L.continuous.comp (hs u), ?_⟩
+  intro c hc
+  obtain ⟨D, hD⟩ := hw c hc
+  refine ⟨fun g ↦ L (X.act g (D u)), L.continuous.comp (hs (D u)), ?_⟩
+  intro k
+  simp only [map_mul]
+  exact hD u (L.comp (operators X k))
+
 end BMSZ.Theory.Paper.JAMS.Family
