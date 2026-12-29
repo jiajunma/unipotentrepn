@@ -1108,6 +1108,13 @@ import CombUnipotent.Symmetric.MarkedCharacterRates
 import CombUnipotent.Symmetric.MarkedCharacterDifferential
 import CombUnipotent.Symmetric.MarkedTorusDifferential
 import CombUnipotent.Symmetric.MarkedIrrepDifferential
+import CombUnipotent.Symmetric.MarkedExchangeModel
+import CombUnipotent.Symmetric.MarkedExchangeBasis
+import CombUnipotent.Symmetric.MarkedExchangeReal
+import CombUnipotent.Symmetric.MarkedExchangeEquations
+import CombUnipotent.Symmetric.MarkedExchangeForm
+import CombUnipotent.Symmetric.MarkedExchangeUnitary
+import CombUnipotent.Symmetric.MarkedCompactPairs
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
