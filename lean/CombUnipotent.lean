@@ -885,6 +885,12 @@ import CombUnipotent.Symmetric.MarkedHermitianSigns
 import CombUnipotent.Symmetric.MarkedUnitaryTransport
 import CombUnipotent.Symmetric.MarkedConjugate
 import CombUnipotent.Symmetric.MarkedSheetTransport
+import CombUnipotent.Symmetric.MarkedSeparation
+import CombUnipotent.Symmetric.MarkedCommonLines
+import CombUnipotent.Symmetric.MarkedGroupTransport
+import CombUnipotent.Symmetric.MarkedNormalizer
+import CombUnipotent.Symmetric.MarkedStandardWeyl
+import CombUnipotent.Symmetric.MarkedSheetWeyl
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74

@@ -622,6 +622,53 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   phase homomorphism has abelian image.
 \end{proof}
 
+\begin{theorem}[Real Weyl groups of the line subgroups]
+  \label{thm:am_real_weyl}
+  \lean{BMSZ.Counting.Symmetric.Marked.probe, BMSZ.Counting.Symmetric.Marked.probe_ne, BMSZ.Counting.Symmetric.Marked.probe_real, BMSZ.Counting.Symmetric.Marked.probe_separates, BMSZ.Counting.Symmetric.Marked.separates, BMSZ.Counting.Symmetric.Marked.Frame.Separates, BMSZ.Counting.Symmetric.Marked.Frame.separates_of_torus}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.coord_diag, BMSZ.Counting.Symmetric.Marked.Frame.coord_eigenvalue, BMSZ.Counting.Symmetric.Marked.Frame.Separates.common_line, BMSZ.Counting.Symmetric.Marked.Frame.Conjugates, BMSZ.Counting.Symmetric.Marked.Frame.Conjugates.inv, BMSZ.Counting.Symmetric.Marked.Frame.Carries.maps, BMSZ.Counting.Symmetric.Marked.Frame.Carries.conjugates}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.Conjugates.eigen, BMSZ.Counting.Symmetric.Marked.Frame.Conjugates.permutation, BMSZ.Counting.Symmetric.Marked.Frame.conjugate_iff_carries, BMSZ.Counting.Symmetric.Marked.Frame.RealWeyl, BMSZ.Counting.Symmetric.Marked.Frame.Separates.normalizes_iff, BMSZ.Counting.Symmetric.Marked.Frame.Separates.permutation, BMSZ.Counting.Symmetric.Marked.Frame.Separates.carries}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.Separates.normalizerAction, BMSZ.Counting.Symmetric.Marked.Frame.Separates.action_eq, BMSZ.Counting.Symmetric.Marked.Frame.Separates.kernel, BMSZ.Counting.Symmetric.Marked.Frame.Separates.image_iff, BMSZ.Counting.Symmetric.Marked.Frame.Separates.quotientEquiv, BMSZ.Counting.Symmetric.Marked.Frame.Separates.quotient_carries}
+  \lean{BMSZ.Counting.Symmetric.Marked.LinearFrame.separates, BMSZ.Counting.Symmetric.Marked.LinearFrame.image, BMSZ.Counting.Symmetric.Marked.LinearFrame.linear_weyl, BMSZ.Counting.Symmetric.Marked.LinearFrame.linear_weyl_apply, BMSZ.Counting.Symmetric.Marked.LinearFrame.linear_weyl_sign, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.separates, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.image}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.unitary_weyl, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.unitary_weyl_apply, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.unitary_weyl_sign, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.sheet_separates, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.sheet_image, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.sheet_weyl, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.sheet_weyl_apply}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.sheet_weyl_sign}
+  \leanok
+  \uses{prop:am_transport, prop:am_imaginary}
+  In each standard group let $H$ be the subgroup preserving
+  the individual lines of an adapted basis. In (6.19) take
+  the full inverse image. Conjugacy between two such groups
+  is equivalent to transport of their lines by a unique
+  permutation. The action on the lines gives
+  \[
+     N_G(H)/H \simeq
+       \begin{cases}
+         Z_{S_l}(\tau) & \text{in the two linear cases},\\
+         (S_l)_{(\tau,+)} & \text{in the unitary cases}.
+       \end{cases}
+  \]
+  Here $+$ denotes the subset of positive single lines.
+  The imaginary character on these quotient elements is
+  computed by the same permutation on the paired or the
+  single letters as in (4.6), respectively.
+\end{theorem}
+\begin{proof}
+  \leanok
+  To separate a letter from all others, change just its
+  sign on a single. On a pair use
+  $(\sqrt{-1},-\sqrt{-1})$ in a linear group and
+  $(2,1/2)$ in a unitary group. The signature projection
+  is onto. A common eigenvector with two nonzero coordinates
+  would give equal eigenvalues for the two corresponding
+  letters, contradicting separation. Thus subgroup conjugacy
+  determines a map of the lines. Invertibility makes the
+  map a permutation, and the converse follows by conjugating
+  diagonal automorphisms. Composition gives an action of the
+  normalizer with kernel exactly $H$. Apply the first
+  isomorphism theorem and the frame transport criterion.
+  The permutation on a quotient class is the one read
+  from any of its representatives, so restriction of the
+  imaginary character gives the stated formula.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
