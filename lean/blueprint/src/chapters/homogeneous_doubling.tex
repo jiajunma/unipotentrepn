@@ -169,3 +169,132 @@ from a single map in the corrected polarization.
   columns depend only on the first source column and the flag
   dimension, leaving the remaining column function unchanged.
 \end{proof}
+
+\begin{lemma}[The two first quotients]
+  \label{lem:hom_double_reflection}
+  \lean{BMSZ.Homogeneous.jointKernelAction, BMSZ.Homogeneous.kernel_moving, BMSZ.Homogeneous.kernel_determinant}
+  \lean{BMSZ.Homogeneous.incident_data}
+  \lean{BMSZ.Homogeneous.kernel_naive_rank, BMSZ.Homogeneous.kernel_reflection, BMSZ.Homogeneous.kernel_pair_rank}
+  \leanok
+  At an incident pair for a good descent, take a regular source
+  stabilizer module in the matching sector. If the defect is zero,
+  the first quotient has the rank of the whole module. If the
+  defect is one, the ranks of the first quotient and of the
+  corresponding quotient after the determinant twist add up to
+  the rank of the module.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The relations are precisely the differences for the kernel of
+  the projection from the joint stabilizer. The normalized action
+  there is trivial when the orthogonal complement has dimension
+  zero. In dimension one the orientation character is onto the two
+  signs by reflection, and its kernel acts trivially after
+  normalization. The extra determinant multiplies this action by
+  the orientation. The two coinvariant dimensions are therefore
+  the two complementary eigenspace dimensions. This argument
+  allows nonfaithful covers.
+\end{proof}
+
+\begin{lemma}[Arbitrary first fibres and the second rank at fixed signature]
+  \label{lem:hom_double_fixed}
+  \lean{BMSZ.Homogeneous.determinant_genuine, BMSZ.Homogeneous.determinant_opposite, BMSZ.Homogeneous.entry_quotient_rank}
+  \lean{BMSZ.Homogeneous.opposite_entry, BMSZ.Homogeneous.good_defect}
+  \lean{BMSZ.Homogeneous.source_rank_entry}
+  \lean{BMSZ.Homogeneous.entry_at_incidence, BMSZ.Homogeneous.entry_off_incidence, BMSZ.Homogeneous.entry_opposite}
+  \lean{BMSZ.Homogeneous.entry_tested}
+  \lean{BMSZ.Homogeneous.first_rank_at}
+  \lean{BMSZ.Homogeneous.double_rank_at, BMSZ.Homogeneous.double_opposite}
+  \leanok
+  \uses{lem:hom_double_reflection,lem:hom_double_second}
+  In the setting of Lemma~\ref{lem:hom_double_second}, for any
+  complex class $x$ in the matching sector and any doubled orbit
+  $Z$, the rank of the two consecutive lifts at one signature $p$
+  is
+  \[
+    a\sum_{F:\,Z\to F}\sum_{E:\,F\to E}\operatorname{rk}_E x ,
+  \]
+  with $F$ of signature $p$. Use the sum of the two prescribed
+  determinant tests in $C,\widetilde C$ and the original input
+  otherwise. Here $a$ is as in Lemma~\ref{lem:hom_double_count}.
+  In the opposite sector each first lift and hence each composite
+  vanishes separately, with or without the twist.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On a single source orbit, restrict the transfer to the incident
+  terms. Off incidence the corresponding rank is zero. On incidence
+  apply Lemma~\ref{lem:hom_double_reflection}. In the opposite
+  sector a central relation kills the whole quotient. The
+  determinant preserves both sectors, since it factors through
+  the matrix action. Pass to the complex spans by linearity and
+  evaluate the second rank formula.
+\end{proof}
+
+\begin{theorem}[The double geometric weak cycle on (4.9)]
+  \label{thm:hom_double_all}
+  \lean{BMSZ.Homogeneous.fullWeak, BMSZ.Homogeneous.weakAtom, BMSZ.Homogeneous.cycle_expansion}
+  \lean{BMSZ.Homogeneous.fullWeak_extend, BMSZ.Homogeneous.fullWeak_expansion}
+  \lean{BMSZ.Homogeneous.DoubleMap, BMSZ.Homogeneous.DoubleGeometric, BMSZ.Homogeneous.double_geometric_exists}
+  \lean{BMSZ.Homogeneous.path_weight}
+  \lean{BMSZ.Homogeneous.induced_expansion}
+  \lean{BMSZ.Homogeneous.sum_matrix, BMSZ.Homogeneous.weak_of_ranks}
+  \lean{BMSZ.Homogeneous.DoubleGeometric.rank, BMSZ.Homogeneous.DoubleGeometric.opposite, BMSZ.Homogeneous.double_weak}
+  \lean{BMSZ.Homogeneous.test_member, BMSZ.Homogeneous.sum_double_tests, BMSZ.Homogeneous.double_tests}
+  \lean{BMSZ.Homogeneous.double_tests_opposite}
+  \leanok
+  \uses{lem:hom_double_count,lem:hom_double_fixed}
+  Retain the good descent, partition, size and signature
+  conditions of Lemma~\ref{lem:hom_double_count}. Use the classical
+  covers at the source and target. For each prescribed signature
+  take the two geometric maps through the same intermediate space,
+  with opposite intermediate vacuum characters. For $x$ in the
+  matching sector of the complex group in (4.9), put $x_i=x$
+  except at the second determinant test, where
+  $x_i=x\otimes\det$. Then
+  \[
+    \sum_i\operatorname{wk}(L_iD_i x_i)
+      = r\,\operatorname{Ind}_{\kappa}(\operatorname{wk}x)
+         \quad\text{in }\mathbf C\otimes_{\mathbf Z}\mathbf Z[\mathrm{SYD}].
+  \]
+  Here $r=2$ in $B,D$ and $r=1$ otherwise. On the opposite
+  sector each geometric term vanishes. The assertion on that
+  sector makes no comparison with induction.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The geometric maps exist on each given intermediate space.
+  Expand the source weak cycle in its signed point classes.
+  At a target index, uniqueness of the predecessor at fixed
+  signature gives the incidence coefficient of each source
+  rank by Lemma~\ref{lem:hom_double_fixed}. Interchange the
+  finite sums and apply Lemma~\ref{lem:hom_double_count},
+  using its support assertion for the expansion on the target.
+  Linearity separates the two tests at a common signature. The
+  second assertion follows before summation.
+\end{proof}
+
+\begin{lemma}[Application to a thickened source]
+  \label{lem:hom_double_associated}
+  \lean{BMSZ.Homogeneous.symbol_kernel, BMSZ.Homogeneous.symbol_genuine, BMSZ.Homogeneous.term_matching}
+  \lean{BMSZ.Homogeneous.associatedClass, BMSZ.Homogeneous.associatedClass_matching, BMSZ.Homogeneous.fullWeak_associated}
+  \lean{BMSZ.Homogeneous.double_associated}
+  \leanok
+  \uses{thm:hom_double_all}
+  For a valid symbol with compact action and full algebraic
+  extension as in the cycle construction, its complex associated
+  class lies in the matching sector. In
+  Theorem~\ref{thm:hom_double_all} one can replace its weak
+  class by the extension to complex coefficients of any reading
+  of the ranks of that symbol.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Algebraicity after the vacuum twist determines the original
+  action on the kernel of the cover. Descend this identity to
+  every point fibre. Filter by the powers of the defining ideal
+  until zero. Each successive layer is reduced along the bound,
+  so its class is a sum of the matching fibre classes. Add
+  the layers and extend scalars. The integral rank map reads
+  these same layers, and all sufficiently long readings coincide.
+\end{proof}
