@@ -2195,6 +2195,71 @@
   would contain both a root and its negative.
 \end{proof}
 
+\begin{lemma}[Polynomial raising operators in Verma coordinates]
+  \label{lem:av_verma_coordinates}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.presentedBasis, BMSZ.Counting.Continuation.AV.Flag.Roots.presented_basis_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.coefficients_lower, BMSZ.Counting.Continuation.AV.Flag.Roots.coefficients_borel, BMSZ.Counting.Continuation.AV.Flag.Roots.coefficients_tail, BMSZ.Counting.Continuation.AV.Flag.Roots.coefficients_word, BMSZ.Counting.Continuation.AV.Flag.Roots.coefficients_polynomial, BMSZ.Counting.Continuation.AV.Flag.Roots.exponentBasis, BMSZ.Counting.Continuation.AV.Flag.Roots.exponent_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.exponent_eigen, BMSZ.Counting.Continuation.AV.Flag.Roots.weightIndex, BMSZ.Counting.Continuation.AV.Flag.Roots.weightColumns, BMSZ.Counting.Continuation.AV.Flag.Roots.columns_independent, BMSZ.Counting.Continuation.AV.Flag.Roots.columns_span, BMSZ.Counting.Continuation.AV.Flag.Roots.raising, BMSZ.Counting.Continuation.AV.Flag.Roots.raising_column, BMSZ.Counting.Continuation.AV.Flag.Roots.raising_iff}
+  \leanok
+  Fix the relative weight $\delta$. For every shifted weight $\nu$
+  the weight space of weight $\nu-\rho-\delta$ in $M(\nu)$ has the
+  same finite set of basis indices, the nonnegative root exponents
+  summing to $\delta$. In these bases and the full negative PBW basis
+  on the target, all columns of the simultaneous positive root
+  action depend polynomially on each line of shifted parameters.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Split a PBW word into its negative part and its Borel tail.
+  The latter acts on the generator through the character at
+  $\nu-\rho$. The former gives a single basis coordinate. Extend
+  by linearity to a word with a raising operator on the left.
+  The weight decomposition selects exactly the indicated exponents,
+  which are finite in number by the positive Cartan direction.
+  One nonzero vector per positive root suffices since its root
+  space is a line.
+\end{proof}
+
+\begin{theorem}[Positive integral embeddings]
+  \label{thm:av_integral_embedding}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.primitive_kernel, BMSZ.Counting.Continuation.AV.Flag.Roots.primitive_dependent, BMSZ.Counting.Continuation.AV.Flag.Roots.primitive_specialize, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_primitive, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_embedding, BMSZ.Counting.Continuation.AV.Standards.verma_embedding}
+  \leanok
+  \uses{lem:av_verma_coordinates, lem:av_polynomial_kernel, lem:av_primitive_slices, lem:av_primitive_embedding}
+  For every positive root $\beta$ and every shifted weight
+  $\nu$ with $\nu(\beta^\vee)$ a positive integer there is an
+  injective intertwiner $M(s_\beta\nu)\to M(\nu)$. No dominance
+  or regularity condition on the other pairings is needed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A nonzero joint kernel vector at relative weight $\delta$
+  satisfies the full highest weight relations and conversely.
+  By the preceding lemma and Lemma~\ref{lem:av_polynomial_kernel},
+  existence of such a vector specializes from infinitely many
+  distinct points of a line to its origin. For
+  $\delta=\nu(\beta^\vee)\beta$ use the slices of
+  Lemma~\ref{lem:av_primitive_slices}. The simple root case is
+  the explicit lowering power, so induction proves the criterion
+  at every positive root. Apply the primitive-vector injection
+  and transport it to the indicated standard modules.
+\end{proof}
+
+\begin{theorem}[The surviving column in Counting v4, Lemma 3.15]
+  \label{thm:av_wall_column}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.wall_column}
+  \leanok
+  \uses{lem:av_column_reduction, thm:av_integral_embedding}
+  For a regular dominant shift $p$ and a dominant shift $q$ in
+  the same admissible lattice coset, each label $v$ with descent
+  set disjoint from the wall of $q$ satisfies
+  $[M(u(\lambda+q)):L(v(\lambda+q))]=
+    [M(u(\lambda+p)):L(v(\lambda+p))]$ for every Weyl element $u$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Supply the embeddings of Theorem~\ref{thm:av_integral_embedding}
+  to Lemma~\ref{lem:av_column_reduction}. This applies to every
+  regular lift of a singular row.
+\end{proof}
+
 \begin{lemma}[Evaluation on the wall, Counting 3.15]
   \label{lem:av_singular}
   \lean{BMSZ.Counting.Continuation.AV.Standards.atWall_coord, BMSZ.Counting.Continuation.AV.Standards.live_labels, BMSZ.Counting.Continuation.AV.Standards.simple_block, BMSZ.Counting.Continuation.AV.Standards.lemma_3_15, BMSZ.Counting.Continuation.AV.Standards.killed}

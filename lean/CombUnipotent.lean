@@ -3567,6 +3567,14 @@ import CombUnipotent.Annihilator.IntegerSlices
 import CombUnipotent.Annihilator.NegativeWeight
 import CombUnipotent.Annihilator.VermaNegative
 import CombUnipotent.Annihilator.VermaSlices
+import CombUnipotent.Annihilator.VermaCoordinates
+import CombUnipotent.Annihilator.VermaPolynomial
+import CombUnipotent.Annihilator.VermaWeightBasis
+import CombUnipotent.Annihilator.VermaRaising
+import CombUnipotent.Annihilator.VermaKernel
+import CombUnipotent.Annihilator.VermaSpecialization
+import CombUnipotent.Annihilator.VermaIntegral
+import CombUnipotent.Annihilator.WallColumn
 import CombUnipotent.Annihilator.WallClassSum
 import CombUnipotent.Annihilator.WallReturning
 import CombUnipotent.Annihilator.WallForward
