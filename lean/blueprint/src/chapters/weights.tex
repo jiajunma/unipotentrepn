@@ -308,6 +308,71 @@ string. In the transposed diagram $\mu$ it is a column.
   of $p+q$ by four. For $C,M$ the indices agree automatically.
 \end{proof}
 
+\begin{lemma}[Preserving the top wedge]
+  \label{lem:standard_orientation}
+  \lean{BMSZ.Counting.Standard.PairedList.map, BMSZ.Counting.Standard.PairedList.actions, BMSZ.Counting.Standard.PairedList.intertwines, BMSZ.Counting.Standard.PairedList.det_one}
+  \lean{BMSZ.Counting.Standard.Volume.dimension, BMSZ.Counting.Standard.Volume.Matches, BMSZ.Counting.Standard.Volume.matches_iff, BMSZ.Counting.Standard.Volume.sign, BMSZ.Counting.Standard.Volume.quaternionic, BMSZ.Counting.Standard.Volume.adjust}
+  \lean{BMSZ.Counting.Standard.ClassicalData.Preserves, BMSZ.Counting.Standard.ClassicalData.classify}
+  \leanok
+  \uses{lem:standard_polar, prop:preferred_orientation, lem:det_reflection, lem:quaternionic_det}
+  For fixed bilinear type, an isometry commuting with $J$ can
+  be chosen to preserve the prescribed top wedges. Hence the
+  inertia indices also classify the oriented spaces.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the target basis the determinant of the transported source
+  basis is $\pm1$ by the corrected pairing. For a nonzero real
+  orthogonal space a reflection reverses the sign. In dimension
+  zero the two empty lists agree. In $D^*$ the action of $J$
+  on each pair $(v,w)=(iu,Ju)$ is $(-iw,iv)$. Thus the
+  change of basis between normalized paired lists commutes
+  with $J$. Its determinant is positive and therefore equals
+  one. This works in both parities of quaternionic rank.
+\end{proof}
+
+\begin{proposition}[Uniqueness after Counting Remark 6.8]
+  \label{prop:standard_unique}
+  \lean{BMSZ.Counting.Standard.UnitaryData.dimension, BMSZ.Counting.Standard.UnitaryData.split_class, BMSZ.Counting.Standard.ClassicalData.split_class, BMSZ.Counting.Standard.Preserves, BMSZ.Counting.Standard.split_class}
+  \leanok
+  \uses{prop:standard_split, lem:standard_orientation, lem:real_extension, lem:uc_regular}
+  Two split spaces of the same type are isomorphic if and only
+  if their complex dimensions agree.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In the general linear cases use an intertwiner of the two
+  conjugate-linear operators of the same square. In each other
+  case both inertia indices are half the total dimension.
+  Use the classification of Hermitian spaces or
+  Lemma~\ref{lem:standard_orientation}. A linear equivalence
+  preserves dimension.
+\end{proof}
+
+\begin{lemma}[Product of standard spaces]
+  \label{lem:standard_product}
+  \lean{BMSZ.Counting.Standard.pairJ, BMSZ.Counting.Standard.LinearData.product, BMSZ.Counting.Standard.UnitaryData.product, BMSZ.Counting.Standard.UnitaryData.product_bound, BMSZ.Counting.Standard.UnitaryData.product_indices}
+  \lean{BMSZ.Counting.Standard.FormSpace.product, BMSZ.Counting.Standard.FormSpace.unitary, BMSZ.Counting.Standard.FormSpace.form_product, BMSZ.Counting.Standard.FormSpace.product_indices}
+  \lean{BMSZ.Counting.Standard.jointBasis, BMSZ.Counting.Standard.joint_left, BMSZ.Counting.Standard.joint_right, BMSZ.Counting.Standard.PairedList.joint, BMSZ.Counting.Standard.joint_gram, BMSZ.Counting.Standard.Volume.product, BMSZ.Counting.Standard.ClassicalData.product}
+  \leanok
+  \uses{def:standard_split, lem:inertia_orthogonal, prop:top_pairing}
+  On the product take $J$ componentwise when present and
+  add the two pairings when present. Inertia indices add.
+  For an even-dimensional first factor the concatenation of
+  normalized bases gives the product orientation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restriction to each coordinate summand recovers its Hermitian
+  form. Orthogonality gives bounds for both indices, and equality
+  follows since their sum is the dimension. In the bilinear cases
+  the phase is constant across the two factors. In the symmetric
+  cases the Gram matrix is block diagonal, and the correction
+  factor $(-1)^{\lfloor m/2\rfloor}$ is multiplicative when the
+  first dimension is even. Concatenation in $D^*$ preserves
+  the order of the pairs in (6.5).
+\end{proof}
+
 \section{Substitution in the diagonal count}
 
 \begin{proposition}[The full string spectrum in (8.4)--(8.9)]

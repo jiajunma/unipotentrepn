@@ -615,3 +615,122 @@
   The Lean proofs here check the empty word, stability under
   prefixing an operation, and uniqueness conditional on the test.
 \end{definition}
+
+\begin{theorem}[Verma families and the two restrictions]
+  \label{thm:av_verma_families}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.orbit, BMSZ.Counting.Continuation.AV.Standards.family, BMSZ.Counting.Continuation.AV.Standards.basis, BMSZ.Counting.Continuation.AV.Standards.restriction, BMSZ.Counting.Continuation.AV.Standards.block, BMSZ.Counting.Continuation.AV.Standards.coherent, BMSZ.Counting.Continuation.AV.Standards.value, BMSZ.Counting.Continuation.AV.Standards.span_at, BMSZ.Counting.Continuation.AV.Standards.regular_evaluation, BMSZ.Counting.Continuation.AV.Standards.eq_3_4, BMSZ.Counting.Continuation.AV.Standards.lemma_3_4}
+  \leanok
+  \uses{lem:av_scalar,lem:av_lift,prop:av_injective,lem:av_nested}
+  Use a realization by simple labels, cyclic Verma quotients and
+  tensor products as above. Assume root geometry, the centre
+  orbit theorem, finite character invariance and orbit sums,
+  highest weight classification, triangularity and the Verma
+  tensor identity. Then the families
+  $q\mapsto[M(w(\lambda+q))]$ form a basis of the full space
+  of coherent families, as in (3.4). Evaluation at every regular
+  point is bijective. Both nested restrictions of Counting
+  3.4 are equivariant isomorphisms, for any admissible
+  intermediate lattice and any common point in the smallest
+  coset. The category realizations and the stated external
+  inputs remain separate obligations.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Central character and finite character invariance give the
+  block and shift equations. At a regular weight, the orbit
+  indexes exactly the simple basis of the full central block.
+  Unitriangularity gives spanning of that block by the Verma
+  values. Lift this spanning assertion by regular injectivity,
+  and compare with the size of the simple basis. Apply the
+  nested restriction lemma to the resulting bases.
+\end{proof}
+
+\begin{lemma}[Stabilizer average]
+  \label{lem:av_average}
+  \lean{BMSZ.Counting.Continuation.AV.Weights.free, BMSZ.Counting.Continuation.AV.Shifts.average}
+  \leanok
+  \uses{lem:av_two_shifts}
+  Given a free point and the shift data, let $U$ be stable
+  under tensors and central projections. If $\Psi(\mu)\in U$
+  at any $\mu$, there is a family with the same value at
+  $\mu$ whose values all lie in $U$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose $\eta$ separating both $\mu$ and a free point.
+  An element fixing $\eta$ fixes the free point by separation.
+  Hence reverse translation gives the value at $\eta$ of
+  $\sum_{u\mu=\mu}u\Psi$. The two-shift lemma puts every
+  value of this sum in $U$. Divide by the stabilizer order
+  to keep the original value at $\mu$.
+\end{proof}
+
+\begin{theorem}[Real evaluation, Counting 4.1]
+  \label{thm:av_real_evaluation}
+  \lean{BMSZ.Counting.Continuation.AV.Products.project_mem, BMSZ.Counting.Continuation.AV.paired_sum, BMSZ.Counting.Continuation.AV.Programs.paired, BMSZ.Counting.Continuation.AV.Programs.transfer, BMSZ.Counting.Continuation.AV.family_of_surjective, BMSZ.Counting.Continuation.AV.RealProducts.surjective, BMSZ.Counting.Continuation.AV.RealProducts.theorem_4_1, BMSZ.Counting.Continuation.AV.RealProducts.family}
+  \leanok
+  \uses{thm:av_verma_families,lem:av_dominance,def:av_verma_test,lem:av_average}
+  Use the specified Harish-Chandra class setting, the lattice
+  $Q_\iota$ and a common tensor presentation of the two
+  Grothendieck spaces. Assume root geometry, the centre orbit
+  theorem, finite character invariance and orbit sums, the
+  Verma tensor identity and the dominant Verma test.
+  Evaluation is surjective everywhere and bijective at every
+  regular point. The image blocks satisfy Definition 3.1.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a prescribed real value $x$ at $\mu$, choose $w$ with
+  $w\mu$ dominant. Start with the pair $([M(w\mu)],x)$.
+  Span all pairs obtained by applying the same tensors and
+  projections. Its first projection $U$ satisfies the
+  hypotheses of the stabilizer average lemma. Apply that lemma
+  to the single Verma family $\Psi_w$. The dominant Verma
+  test gives a unique real partner to each resulting value.
+  Paired projection gives the block condition, and paired
+  tensoring and addition give the shift equations with
+  multiplicities. The real partner at $\mu$ is $x$. Apply
+  regular injectivity to finish. Surjectivity gives the
+  block inclusion by evaluating arbitrary lifts.
+\end{proof}
+
+\begin{lemma}[Right multiplication of symbols]
+  \label{lem:av_right_symbol}
+  \lean{BMSZ.Counting.Continuation.AV.RightSymbol.shift, BMSZ.Counting.Continuation.AV.RightSymbol.linear, BMSZ.Counting.Continuation.AV.RightSymbol.induced, BMSZ.Counting.Continuation.AV.RightSymbol.level_mul, BMSZ.Counting.Continuation.AV.RightSymbol.lower, BMSZ.Counting.Continuation.AV.RightSymbol.symbols, BMSZ.Counting.Continuation.AV.RightSymbol.unit, BMSZ.Counting.Continuation.AV.RightSymbol.maps, BMSZ.Counting.Continuation.AV.RightSymbol.product}
+  \leanok
+  \uses{def:av_pbw}
+  If $IJ\subseteq K$, the product of symbols from the graded
+  ideals of $I$ and $J$ lies in that of $K$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $r$ of filtration degree at most $k$, shift a section
+  up by $k$ and multiply its entries on the right by $r$.
+  This preserves lower sections and commutes with the left
+  symbols. It takes the identity symbol to the symbol of $r$
+  in the indicated degree. Expand an element of the second
+  graded ideal into homogeneous terms and apply this map
+  to a representative of the first.
+\end{proof}
+
+\begin{proposition}[Finite-length cutoff, Counting 3.27]
+  \label{prop:av_series}
+  \lean{BMSZ.Counting.Continuation.AV.PBW.variety_mul, BMSZ.Counting.Continuation.AV.PBW.variety_unit, BMSZ.Counting.Continuation.AV.PBW.absorb, BMSZ.Counting.Continuation.AV.PBW.variety_product, BMSZ.Counting.Continuation.AV.PBW.series, BMSZ.Counting.Continuation.AV.PBW.series_iff, BMSZ.Counting.Continuation.AV.PBW.class_iff}
+  \leanok
+  \uses{lem:av_right_symbol,lem:av_antitone,def:av_blocks}
+  For any composition series the annihilator variety of the
+  whole object equals the union of the annihilator varieties
+  of its constituents, including the empty series. The class
+  of the object belongs to the span selected by $S$ precisely
+  when its annihilator variety is contained in $S$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The ordered product of the constituent annihilators kills
+  the module, while the module annihilator kills each
+  constituent. For a point of the support use one common
+  lift to the filtered coordinates. If a symbol of the first
+  ideal is nonzero there, all symbols of the second must
+  vanish there. Induct on the product. The simple coordinates
+  are nonnegative integral multiplicities.
+\end{proof}

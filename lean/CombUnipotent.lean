@@ -507,6 +507,11 @@ import CombUnipotent.CountingProof.CompatibleMetric
 import CombUnipotent.CountingProof.StandardForm
 import CombUnipotent.CountingProof.SplitStable
 import CombUnipotent.CountingProof.SplitStandard
+import CombUnipotent.CountingProof.PairedVolume
+import CombUnipotent.CountingProof.OrientedClass
+import CombUnipotent.CountingProof.SplitClass
+import CombUnipotent.CountingProof.StandardProduct
+import CombUnipotent.CountingProof.VolumeProduct
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
@@ -2603,6 +2608,8 @@ import CombUnipotent.Annihilator.Scalar
 import CombUnipotent.Annihilator.Regular
 import CombUnipotent.Annihilator.RegularLeft
 import CombUnipotent.Annihilator.Dominance
+import CombUnipotent.Annihilator.Series
+import CombUnipotent.Annihilator.Evaluation
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5096,3 +5103,9 @@ import CombUnipotent.Orbit.ParabolicCornerOrbit
 import CombUnipotent.Orbit.ParabolicLift
 import CombUnipotent.Orbit.ParabolicLevi
 import CombUnipotent.Orbit.ParabolicFixed
+import CombUnipotent.Orbit.LevelTransport
+import CombUnipotent.Orbit.ParabolicTransport
+import CombUnipotent.Orbit.ParabolicRegular
+import CombUnipotent.Orbit.ParabolicLocus
+import CombUnipotent.Orbit.ParabolicStabilizer
+import CombUnipotent.Orbit.ParabolicAction
