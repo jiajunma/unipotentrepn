@@ -286,6 +286,43 @@ the predecessor is simple and unitarizable with the required
 bound. The tests remain separate obligations for the full
 simplicity assertion of Theorem 10.9. See [#185](https://github.com/jiajunma/unipotentrepn/issues/185).
 
+For [#243](https://github.com/jiajunma/unipotentrepn/issues/243), a
+[common polynomial moment](../../CombUnipotent/Howe/CompactMoment.lean)
+and the [Fock evaluation](../../CombUnipotent/Howe/CompactFock.lean)
+give a [continuous left inverse](../../CombUnipotent/Howe/CompactSurjection.lean)
+on a single column of pure tensors, compatible with the
+[integral quotient](../../CombUnipotent/Howe/CompactIntegralColumn.lean).
+The exact [polarization test](../../CombUnipotent/Howe/CompactPolarization.lean)
+is sufficient for nonvanishing. For a
+[painted compact step](../../CombUnipotent/Howe/CompactStep.lean)
+this gives the tests when the tail already passes.
+[Two rows](../../CombUnipotent/Howe/CompactTwo.lean) with compact source
+satisfy this size condition except for equal rows with target of type M.
+
+For [#255](https://github.com/jiajunma/unipotentrepn/issues/255), the
+[positive truncation](../../CombUnipotent/Howe/CompactTie.lean)
+forces a positive definite source at a compact tie.
+The [negative determinant](../../CombUnipotent/Howe/CompactVacuum.lean)
+and the [first-row model](../../CombUnipotent/Howe/CompactFirst.lean)
+give a fixed input. Its tensor with the next vacuum survives
+[both quotient maps](../../CombUnipotent/Howe/CompactMetaplectic.lean)
+for every integral datum. This completes the
+[compact two-row analytic assertions](../../CombUnipotent/Howe/CompactAll.lean).
+
+For [#259](https://github.com/jiajunma/unipotentrepn/issues/259), the
+[signed diagram](../../CombUnipotent/Howe/CompactDiagram.lean) forces
+[zero preceding dimension](../../CombUnipotent/Howe/CompactPredecessor.lean)
+at every compact target. For compact source the
+[exact size calculation](../../CombUnipotent/Howe/CompactSizes.lean)
+reduces the remaining cases to ordinary symplectic ties.
+A [split vacuum column](../../CombUnipotent/Howe/CompactTieColumn.lean)
+then completes the [full](../../CombUnipotent/Howe/CompactRecovery.lean)
+and [integral](../../CombUnipotent/Howe/CompactRecoverIntegral.lean)
+arguments. This proves the
+[analytic assertions](../../CombUnipotent/Howe/CompactTowerAll.lean)
+with [smooth vectors](../../CombUnipotent/Howe/CompactCompletions.lean)
+for every compact step of (3.16), without assuming tests on its tail.
+
 ## Iterated integral quotients
 
 The auxiliary [iteration](../../CombUnipotent/Howe/IterateRelation.lean)
@@ -959,3 +996,38 @@ kernel among maps from a fixed test to restrictions of rational modules.
 Every map from that test to the given rational module then factors through
 the same finite-dimensional rational quotient. This applies to arbitrary
 finite-dimensional tests. It does not require extending the test itself.
+
+### HW34. Finite length in the algebraic category
+
+The [algebraic criterion](../../CombUnipotent/Howe/AlgebraicCriterion.lean)
+for [#238](https://github.com/jiajunma/unipotentrepn/issues/238)
+uses the ascending chain condition and finite compact multiplicities.
+It applies in particular to a compatible good filtration. It imposes
+no topology on the module and uses no smooth globalization. The
+[real compact group](../../CombUnipotent/Howe/CompactCoordinates.lean)
+is obtained from the projected matrix and the vacuum. Its lifted
+[infinitesimal actions](../../CombUnipotent/Howe/CompactVelocity.lean)
+agree with the prescribed Lie operators by taking the same local
+square root along both curves through the identity.
+
+The [tensor identity](../../CombUnipotent/Howe/TensorRelation.lean)
+is uniform because the rank kernels for polynomial multiples form a
+directed family of invariant submodules. Apply the two trace moments
+of [#60](https://github.com/jiajunma/unipotentrepn/issues/60)
+to every nonzero algebraic subquotient. The scale parameter for
+the trace pairing can be any positive mass from the signature
+family and is unrelated to the choice of the classical space.
+The [finite-orbit integral](../../CombUnipotent/Howe/AlgebraicIntegral.lean)
+and finite compact multiplicities give a common finite-dimensional
+[detector](../../CombUnipotent/Howe/AlgebraicDetector.lean).
+Its intersection with invariant subspaces strictly increases under
+strict inclusions. This gives the descending chain condition even
+for reducible modules and includes the zero case.
+
+The [full quotient application](../../CombUnipotent/Howe/AlgebraicFull.lean)
+takes a finite-length source and uses the exact operators of HW31.
+For [#50](https://github.com/jiajunma/unipotentrepn/issues/50)
+it remains to supply finite multiplicities on the target in
+[#237](https://github.com/jiajunma/unipotentrepn/issues/237) using
+the nilpotence results of [#235](https://github.com/jiajunma/unipotentrepn/issues/235)
+and [#236](https://github.com/jiajunma/unipotentrepn/issues/236).

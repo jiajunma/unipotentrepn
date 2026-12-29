@@ -1,0 +1,148 @@
+\chapter{The central fibre and the symbol support of the full lift}
+\label{chap:ac_ordered_traces}
+
+\begin{lemma}[The defining trace form]
+  \label{lem:ac_trace_form}
+  \lean{BMSZ.AC.PowerTraces.trace_symmetric, BMSZ.AC.PowerTraces.trace_invariant}
+  \lean{BMSZ.AC.PowerTraces.central_vector, BMSZ.AC.PowerTraces.central_perfect}
+  \lean{BMSZ.AC.PowerTraces.traceForm}
+  \leanok
+  \uses{lem:ac_reductive,thm:ac_orbit_matrices,lem:av_invariant_form}
+  For the full skew Lie algebra $\mathfrak g$ the pairing
+  $(a,b)\mapsto\operatorname{tr}_V(ab)$ is symmetric and invariant.
+  It is nondegenerate on $\mathfrak g$ and on its centre.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Cyclicity in $\operatorname{End}(V)$ gives symmetry and
+  $\operatorname{tr}([a,b]c)=\operatorname{tr}(a[b,c])$.
+  Use trace duality on the whole skew algebra. Every functional on
+  $\mathfrak g$ agrees on the centre with a Lie character by
+  reductivity. The trace vector $a$ of this character satisfies
+  $\operatorname{tr}([a,b]c)=0$ for every $b,c$ and is therefore
+  central. A central vector orthogonal to the centre is consequently
+  killed by every functional. This also treats the orthogonal plane.
+\end{proof}
+
+\begin{theorem}[The ordered traces in Issue 247]
+  \label{thm:ac_ordered_central}
+  \lean{BMSZ.AC.PowerTraces.defining, BMSZ.AC.PowerTraces.entry}
+  \lean{BMSZ.AC.PowerTraces.trace_entry, BMSZ.AC.PowerTraces.evaluate}
+  \lean{BMSZ.AC.PowerTraces.generators, BMSZ.AC.PowerTraces.ordered}
+  \lean{BMSZ.AC.PowerTraces.Central, BMSZ.AC.PowerTraces.central}
+  \leanok
+  \uses{lem:ac_trace_form,thm:av_trace_central}
+  Fix any basis indexed by $\{1,\dots,d\}$ of the defining space.
+  For $u_{ij}\in\mathfrak g$ given by
+  $\operatorname{tr}(u_{ij}x)=x_{ij}$, set
+  $C_{ij}=\iota(u_{ij})\in U(\mathfrak g)$.
+  Then $z_n=\operatorname{tr}(C^n)$ is central for every $n\ge0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Extend the defining action by the enveloping universal property.
+  Its coefficients on generators are the usual matrix entries.
+  Apply Theorem~\ref{thm:av_trace_central} with the preceding form.
+  The identity $\xi(u_{ij})=x_{ij}$ holds for the trace matrix $x$
+  of every $\xi$, by symmetry and inverse evaluation. This identifies
+  the universal matrix entry by entry. In the centrality argument
+  only the scalar-entry matrix of the Lie generator is moved past a
+  matrix with noncommuting entries under a trace.
+\end{proof}
+
+\begin{lemma}[An ordered calculus for principal terms]
+  \label{lem:ac_ordered_symbol}
+  \lean{BMSZ.AC.PowerTraces.HasSymbol, BMSZ.AC.PowerTraces.HasSymbol.zero}
+  \lean{BMSZ.AC.PowerTraces.HasSymbol.one, BMSZ.AC.PowerTraces.HasSymbol.add}
+  \lean{BMSZ.AC.PowerTraces.HasSymbol.sum, BMSZ.AC.PowerTraces.HasSymbol.letter}
+  \lean{BMSZ.AC.PowerTraces.HasSymbol.shift}
+  \leanok
+  \uses{lem:ac_word,thm:ac_pbw_forward}
+  In the filtered algebra with generating space $B$, let
+  $H(n,r,p)$ mean $r\in B^n$ and
+  $[r]_n=p[1]_0$. It is additive at fixed degree, holds for
+  $(0,1,1)$, and $H(n,r,p)$ implies $H(n+1,ur,X_a p)$ if
+  the variable $a$ represents $u\in B$. If $n>0$ and
+  $r-t1\in J$ for a scalar $t$ and a left ideal $J$, then
+  $p[1]_0\in\operatorname{gr} J$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Degree $n$ is level $n+1$ in the shifted convention.
+  Use linearity of the term map and its rule for multiplication
+  on the left by a generator. The scalar lies already at level
+  one, so the element $r-t1$ has the same term at level $n+1$.
+  This reasoning allows that term to be zero.
+\end{proof}
+
+\begin{theorem}[The matrix principal term in Issue 248]
+  \label{thm:ac_ordered_leading}
+  \lean{BMSZ.AC.PowerTraces.variableOf, BMSZ.AC.PowerTraces.variableOf_spec}
+  \lean{BMSZ.AC.PowerTraces.letters, BMSZ.AC.PowerTraces.power_symbol}
+  \lean{BMSZ.AC.PowerTraces.polynomial, BMSZ.AC.PowerTraces.ordered_symbol}
+  \lean{BMSZ.AC.PowerTraces.letter_values, BMSZ.AC.PowerTraces.polynomial_value}
+  \lean{BMSZ.AC.PowerTraces.Leading, BMSZ.AC.PowerTraces.leading}
+  \leanok
+  \uses{lem:ac_ordered_symbol,thm:ac_ordered_central}
+  The ordered trace $z_n$ has degree at most $n$ and its degree
+  $n$ symbol evaluates to $\operatorname{tr}(x^n)$ at any
+  first-layer covector restricting to the trace covector of $x$
+  on the generators. Hence if $n>0$ and $z_n-t1\in J$, this
+  trace vanishes on the entire PBW variety of $J$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a polynomial variable over each first-layer generator
+  using the surjection in the coordinate presentation. Put the
+  variables for the $u_{ij}$ into a matrix $L$. The entrywise
+  assertion $H(n,(C^n)_{ij},(L^n)_{ij})$ holds at $n=0$ by
+  the identity matrix. For the induction step write $C^{n+1}$
+  as $C C^n$ and use left multiplication followed by a sum.
+  Sum over the diagonal and evaluate. The value of $L$ is the
+  matrix of $x$, so evaluation commutes with powering and trace.
+  This proof allows the unit in the first layer. Apply the scalar
+  shift just proved and the definition of the variety.
+\end{proof}
+
+\begin{theorem}[Nilpotence over an arbitrary central character]
+  \label{thm:ac_central_cone}
+  \lean{BMSZ.AC.PowerTraces.cone_of_traces, BMSZ.AC.PowerTraces.central_cone}
+  \lean{BMSZ.AC.PowerTraces.nilpotent_symbols}
+  \leanok
+  \uses{thm:ac_ordered_leading,lem:ac_trace_detection,prop:ac_nil_source}
+  Issues 249 and 235 hold for all the classical spaces. Every
+  trace matrix over a central character is nilpotent, and so is
+  every point of the symbol support of a good filtration of a
+  finite length classical pair module.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For any two-sided ideal over $\chi$, the relation
+  $z_n-\chi(z_n)1$ belongs to the ideal. All positive power
+  traces thus vanish. Apply the detection lemma and then the
+  component and composition series argument of
+  Proposition~\ref{prop:ac_nil_source}. No dense primitive orbit
+  is needed in this proof.
+\end{proof}
+
+\begin{corollary}[All good filtrations of the target]
+  \label{cor:ac_nil_lift}
+  \lean{BMSZ.AC.Model.nilpotent_realization, BMSZ.AC.Model.nilpotent_on_realization}
+  \leanok
+  \uses{thm:ac_filtered_lift,thm:ac_central_cone,thm:ac_independence}
+  In the normalized model on classical covers with the vacuum
+  squares, every finite length source has a unique realization
+  on the full quotient. It satisfies the ascending chain condition.
+  For every good source filtration the prescribed good image
+  filtration has nilpotent support. Every other compatible good
+  filtration there also has nilpotent support.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:ac_filtered_lift} with the source theorem
+  just proved. For the second assertion take one good source
+  filtration. The two target filtrations have identical raising
+  operators. Transfer the annihilating power of the nilpotent
+  ideal by the two shifts in the filtration comparison and use
+  Lemma~\ref{lem:ac_nil_ideal}.
+\end{proof}

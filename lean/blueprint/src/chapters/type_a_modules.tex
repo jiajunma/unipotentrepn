@@ -2130,6 +2130,125 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   about inclusion. For the specialization use the compact
   multiplicity theorem and the converse for character lines.
 \end{proof}
+\begin{theorem}[Integer labels of a full type A Cartan coset]
+  \label{thm:am_coset_chart}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.unique_coset_label, BMSZ.Counting.Symmetric.Marked.Cartan.rebase_coset, BMSZ.Counting.Symmetric.Marked.Cartan.label_functional, BMSZ.Counting.Symmetric.Marked.Cartan.rebase_value, BMSZ.Counting.Symmetric.Marked.Cartan.coset_add_mem, BMSZ.Counting.Symmetric.Marked.Cartan.label_weyl, BMSZ.Counting.Symmetric.Marked.Cartan.label_injective}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.index_tensor_iff, BMSZ.Counting.Symmetric.Marked.Cartan.index_condition_iff, BMSZ.Counting.Symmetric.Marked.Cartan.WeightCoset, BMSZ.Counting.Symmetric.Marked.Cartan.cosetChart, BMSZ.Counting.Symmetric.Marked.Cartan.cosetChart_val, BMSZ.Counting.Symmetric.Marked.Cartan.cosetChart_functional, BMSZ.Counting.Symmetric.Marked.Cartan.cosetChart_symm}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.cosetStep, BMSZ.Counting.Symmetric.Marked.Cartan.cosetChart_add, BMSZ.Counting.Symmetric.Marked.Cartan.cosetChart_step, BMSZ.Counting.Symmetric.Marked.Cartan.cosetChart_origin, BMSZ.Counting.Symmetric.Marked.Cartan.cosetChart_move, BMSZ.Counting.Symmetric.Marked.Cartan.cosetChart_order, BMSZ.Counting.Symmetric.Marked.Cartan.CosetFamily}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.GridFamily, BMSZ.Counting.Symmetric.Marked.Cartan.cosetFamily_iff, BMSZ.Counting.Symmetric.Marked.Cartan.cosetFamilyEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.cosetFamilyEquiv_apply, BMSZ.Counting.Symmetric.Marked.Cartan.cosetFamilyEquiv_symm, BMSZ.Counting.Symmetric.Marked.Cartan.gridFamily_origin}
+  \leanok
+  \uses{thm:am_integral_weyl,thm:am_ordered_roots}
+  Fix any complex basis $B$ indexed by $n$ letters,
+  a flag order $a$, and $w\in\mathbb Z^n$. Let $Q$
+  be the integral lattice in the flag weight space.
+  The map
+  \[
+     c_{a,w}(\nu)=\xi_a^*(w/2+\nu)
+  \]
+  identifies $\mathbb Z^n$ with the full coset
+  $\xi_a^*(w/2)+Q$. Adding the lattice element of
+  label $\beta$ adds $\beta$ to $\nu$. Replacing $w$
+  by $w+2b$ translates labels by $b$. The inverse
+  Weyl operator for $g$ carries the chart to that of
+  order $ga$. In a fixed order, every parity-preserving
+  permutation acts on the labels by its linear action
+  and the displacement of the origin.
+
+  Any tensor relation indexed by $Q$ and any test on
+  the actual weight and family value can be checked on
+  these integer labels. Pullback and reconstruction are
+  inverse on families satisfying the two tests. This
+  includes the central test in the second condition.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Subtract the origin and invert the integral weight
+  equivalence. Its injectivity gives uniqueness. The
+  numbered weight formula gives the functional in the
+  display. Apply the change of order to this functional
+  and the stabilizer formula to the sum of the origin
+  and an integral weight. For the tests use surjectivity
+  on both the coset and the translating lattice. The
+  inverse family takes a weight to the value at its
+  unique label. Addition by $b$ has inverse subtraction
+  by $b$, which gives both implications for the shifted
+  origin. No nonemptiness assumption on the family is
+  needed.
+\end{proof}
+\begin{theorem}[Integral characters in representations of the full linear group]
+  \label{thm:am_integral_words}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.monomial_zero, BMSZ.Counting.Symmetric.Marked.Cartan.dual_diagonal, BMSZ.Counting.Symmetric.Marked.Cartan.dual_coefficient, BMSZ.Counting.Symmetric.Marked.Cartan.tensor_eigen, BMSZ.Counting.Symmetric.Marked.Cartan.tensor_coefficient_sum, BMSZ.Counting.Symmetric.Marked.Cartan.products_sum_mem, BMSZ.Counting.Symmetric.Marked.Cartan.trivial_coefficient}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.signed_additive_induction, BMSZ.Counting.Symmetric.Marked.Cartan.integral_grid_induction, BMSZ.Counting.Symmetric.Marked.Cartan.tensor_basis_vector, BMSZ.Counting.Symmetric.Marked.Cartan.matrixGenerators, BMSZ.Counting.Symmetric.Marked.Cartan.matrixAlgebra, BMSZ.Counting.Symmetric.Marked.Cartan.regularCoefficients, BMSZ.Counting.Symmetric.Marked.Cartan.definingAction}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.defining_apply, BMSZ.Counting.Symmetric.Marked.Cartan.defining_regular, BMSZ.Counting.Symmetric.Marked.Cartan.dual_regular, BMSZ.Counting.Symmetric.Marked.Cartan.tensor_regular, BMSZ.Counting.Symmetric.Marked.Cartan.IntegralModel, BMSZ.Counting.Symmetric.Marked.Cartan.IntegralModel.finite, BMSZ.Counting.Symmetric.Marked.Cartan.emptyWord}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.fundamental_pair, BMSZ.Counting.Symmetric.Marked.Cartan.standardWord, BMSZ.Counting.Symmetric.Marked.Cartan.dualWord, BMSZ.Counting.Symmetric.Marked.Cartan.IntegralModel.tensor, BMSZ.Counting.Symmetric.Marked.Cartan.WordWeight, BMSZ.Counting.Symmetric.Marked.Cartan.zero_word_weight, BMSZ.Counting.Symmetric.Marked.Cartan.add_word_weight}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.single_word_weight, BMSZ.Counting.Symmetric.Marked.Cartan.word_weight, BMSZ.Counting.Symmetric.Marked.Cartan.realize_integral_weight, BMSZ.Counting.Symmetric.Marked.Cartan.realize_complex_factor}
+  \leanok
+  \uses{thm:am_monomial}
+  Let $B$ be any ordered basis of a finite-dimensional
+  complex space $V$. For any flag order $a$ and
+  $\beta\in\mathbb Z^n$ there is a representation of
+  $\mathrm{GL}(V)$ with a finite eigenbasis for the
+  diagonal torus of $B$. One basis vector realizes the
+  character of label $\beta$ in order $a$. All the
+  characters in this basis are integral monomials.
+  Every matrix coefficient on $\mathrm{GL}(V)$ belongs
+  to the complex algebra generated by entries of $g$
+  and $g^{-1}$. This includes $V=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The standard action and its contragredient have
+  respective characters $z_i$ and $z_i^{-1}$ on the
+  corresponding basis vectors. For the contragredient
+  use the double dual identification to express an
+  arbitrary coefficient as an inverse entry. Tensoring
+  multiplies the eigencharacters and gives a tensor
+  basis. Expand the first factor of a pure tensor in
+  its basis to write each new coefficient as a finite
+  sum of products of old coefficients. Additivity then
+  gives the assertion for all tensors.
+
+  Start with the trivial line. Each positive unit step
+  in a coordinate is supplied by the standard action
+  and each negative unit step by its dual. Signed
+  induction and summation over the coordinates give a
+  word for the prescribed exponent in the physical
+  order of $B$. Transport through the ordered diagonal
+  equivalence gives the claimed character.
+\end{proof}
+\begin{theorem}[Differentiating a representation through its coefficients]
+  \label{thm:am_derived_action}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.test_parts_unique, BMSZ.Counting.Symmetric.Marked.Cartan.derivation_real_constant, BMSZ.Counting.Symmetric.Marked.Cartan.complex_differential_add, BMSZ.Counting.Symmetric.Marked.Cartan.left_test_value, BMSZ.Counting.Symmetric.Marked.Cartan.left_test_differential, BMSZ.Counting.Symmetric.Marked.Cartan.test_derivation_add, BMSZ.Counting.Symmetric.Marked.Cartan.test_derivation_smul}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.test_derivation_bracket, BMSZ.Counting.Symmetric.Marked.Cartan.coefficient_left_mul, BMSZ.Counting.Symmetric.Marked.Cartan.test_product_apply, BMSZ.Counting.Symmetric.Marked.Cartan.differential_test_value, BMSZ.Counting.Symmetric.Marked.Cartan.complex_differential_unique, BMSZ.Counting.Symmetric.Marked.Cartan.complex_differential_const, BMSZ.Counting.Symmetric.Marked.Cartan.complex_differential_mul}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.complex_differential_scale, BMSZ.Counting.Symmetric.Marked.Cartan.DerivedCoefficients, BMSZ.Counting.Symmetric.Marked.Cartan.left_coefficient, BMSZ.Counting.Symmetric.Marked.Cartan.derived_second, BMSZ.Counting.Symmetric.Marked.Cartan.operator_dual_eq, BMSZ.Counting.Symmetric.Marked.Cartan.derived_add, BMSZ.Counting.Symmetric.Marked.Cartan.derived_smul}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.derived_bracket, BMSZ.Counting.Symmetric.Marked.Cartan.derivedLie}
+  \leanok
+  Let $A$ be a real Lie group in the smooth test function model,
+  $U$ any complex vector space and $\rho$ a representation on $U$.
+  Suppose that for every real left invariant derivation $X$
+  we have a complex endomorphism $d_X$ of $U$ such that
+  $g\mapsto L(\rho(g)v)$ has differential $L(d_Xv)$ at the
+  identity along $X$, for all $v\in U$ and $L\in U^*$.
+  Then $X\mapsto d_X$ is a real Lie algebra homomorphism.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write a coefficient as $u+iw$ with real smooth tests $u,w$.
+  Uniqueness of these tests gives uniqueness of the differential.
+  The derivation laws on real tests give the complex sum and
+  product rules by expansion. Real linearity in $X$ follows by
+  evaluating the same tests on the different derivations and
+  using separation by the algebraic dual.
+
+  Apply the coefficient hypothesis to $L\circ\rho(g)$.
+  Left invariance gives
+  $L(\rho(g)d_Yv)=(Yu)(g)+i(Yw)(g)$.
+  Differentiate this identity in $X$ at the identity and
+  subtract the identity with $X$ and $Y$ exchanged. By the
+  commutator formula on real tests we obtain
+  $L((d_Xd_Y-d_Yd_X)v)=L(d_{[X,Y]}v)$.
+  Dual separation finishes the proof, including when $U=0$.
+\end{proof}
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}

@@ -1344,6 +1344,107 @@
   on each side proves existence and uniqueness of the extension.
 \end{proof}
 
+\begin{proposition}[Small labels for simple pairs]
+  \label{prop:av_pair_labels}
+  \lean{BMSZ.Counting.Continuation.AV.HCModule.stable_lift, BMSZ.Counting.Continuation.AV.HCModule.map_lift, BMSZ.Counting.Continuation.AV.HCModule.relations_map, BMSZ.Counting.Continuation.AV.RealSetting.PairAlgebra, BMSZ.Counting.Continuation.AV.HCModule.joint, BMSZ.Counting.Continuation.AV.HCModule.joint_left, BMSZ.Counting.Continuation.AV.HCModule.joint_right, BMSZ.Counting.Continuation.AV.HCModule.joint_stable, BMSZ.Counting.Continuation.AV.HCModule.joint_simple, BMSZ.Counting.Continuation.AV.HCModule.joint_equivalent, BMSZ.Counting.Continuation.AV.HCModule.relationSet, BMSZ.Counting.Continuation.AV.HCModule.same_relations, BMSZ.Counting.Continuation.AV.HCModule.equivalent_of_relations, BMSZ.Counting.Continuation.AV.RealSetting.SimpleIndex, BMSZ.Counting.Continuation.AV.RealSetting.simpleLabels}
+  \leanok
+  \uses{def:av_real,def:av_blocks,lem:av_unique_head}
+  For every real setting the simple Harish-Chandra modules admit
+  a set of representatives in the same universe as the underlying
+  vector spaces. Two of the chosen representatives are isomorphic
+  for the enveloping algebra and the full compact group precisely
+  when their labels agree. No finite length hypothesis is needed.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Let $A$ be the free complex algebra on the disjoint union of the
+  underlying sets of $U(\mathfrak g)$ and $K$. Use the two actions
+  on the given vector space to define the action of $A$.
+  Induction on the free algebra identifies the stable spaces and
+  the intertwining maps, in both directions, so simplicity and
+  isomorphism retain the action of every component of $K$.
+  Label a simple module by the set of left ideals of relations of
+  its nonzero vectors in $A$. Isomorphisms preserve this set.
+  Conversely every nonzero vector is cyclic, so even one common
+  ideal identifies both modules with the same quotient.
+  Choose one representative for each realized set of ideals.
+\end{proof}
+
+\begin{lemma}[Comparing simple quotients]
+  \label{lem:av_pair_layers}
+  \lean{BMSZ.Counting.Continuation.AV.Composition.kernel_stable, BMSZ.Counting.Continuation.AV.Composition.proper, BMSZ.Counting.Continuation.AV.Composition.same_kernel, BMSZ.Counting.Continuation.AV.Composition.onto, BMSZ.Counting.Continuation.AV.Composition.restrictFactor, BMSZ.Counting.Continuation.AV.Composition.cover, BMSZ.Counting.Continuation.AV.Composition.nested}
+  \leanok
+  \uses{def:av_blocks}
+  Let $U$ and $W$ be the kernels of two equivariant surjections
+  on the same stable subspace $V$ of a module over a complex
+  algebra. Suppose both targets are simple. If the kernels
+  are comparable they agree and the targets are isomorphic.
+  Otherwise $U+W=V$ and restriction to the competing kernel
+  gives each quotient with kernel $U\cap W$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Both kernels are stable. The image of $W$ in the first simple
+  quotient is zero or the whole quotient. In the latter case
+  subtract lifts from $W$ to obtain $V=U+W$, so $U$ cannot lie
+  in the proper subspace $W$. The same argument with $U$ and $W$
+  exchanged proves the dichotomy and gives the two restrictions.
+  For equal kernels identify each target with the common quotient.
+  The equivariance of the original maps descends to the resulting
+  linear isomorphism.
+\end{proof}
+
+\begin{theorem}[Uniqueness of the simple labels of a filtration]
+  \label{thm:av_simple_series}
+  \lean{BMSZ.Counting.Continuation.AV.Composition.move_last, BMSZ.Counting.Continuation.AV.Composition.perm}
+  \leanok
+  \uses{lem:av_pair_layers}
+  For any family of pairwise inequivalent simple modules over a
+  complex algebra, two finite composition series of the same
+  stable subspace have lists of labels equal up to permutation.
+  This applies to any given series without a chain condition
+  on the ambient module.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Move a prescribed simple quotient to the end of the first
+  series by induction on that series. If its kernel agrees
+  with the last kernel, the labels agree by inequivalence.
+  Otherwise restrict the prescribed quotient to the last
+  kernel. The induction hypothesis gives a series ending at
+  the intersection. Append the restriction of the original
+  last quotient to obtain a series of the prescribed kernel.
+  Only a swap of the last two factors is needed after the
+  inductive permutation. Apply the construction to the final
+  quotient of the second series and induct on that series.
+\end{proof}
+
+\begin{theorem}[Multiplicity uniqueness for Harish-Chandra pairs]
+  \label{thm:av_pair_permutation}
+  \lean{BMSZ.Counting.Continuation.AV.HCModule.jointFactor, BMSZ.Counting.Continuation.AV.HCModule.separateFactor, BMSZ.Counting.Continuation.AV.PairSeries.joint_iff, BMSZ.Counting.Continuation.AV.RealLabels.perm, BMSZ.Counting.Continuation.AV.RealLabels.finite_iff}
+  \leanok
+  \uses{prop:av_pair_labels,thm:av_simple_series,def:av_blocks}
+  For any real setting and any family of distinct simple pair
+  representatives, two pair series of the same subspace have
+  the same labels up to permutation. Thus the finiteness
+  condition on a given simple presentation reduces to existence
+  of finite series and finiteness of the set of simple labels at
+  each generalized infinitesimal character.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A pair filtration is equivalent to a filtration over the joint
+  algebra with the same underlying subspaces and list. For each
+  layer restrict the generating operators to its domain. Extend
+  the intertwining equations for both inclusion and quotient
+  maps to the free algebra. Conversely evaluate at the two
+  kinds of generators to recover all stability and equivariance
+  conditions. The joint simple modules are pairwise inequivalent,
+  so Theorem~\ref{thm:av_simple_series} applies. This supplies
+  the uniqueness clause without any assumption on the lengths
+  of other modules.
+\end{proof}
+
 \begin{definition}[The real category inputs]
   \label{def:av_globalization}
   \lean{BMSZ.Counting.Continuation.AV.SmoothModule, BMSZ.LocalAssumptions.RealCategory, BMSZ.Counting.Continuation.AV.GrowthWeight, BMSZ.Counting.Continuation.AV.Globalization, BMSZ.Counting.Continuation.AV.FiniteReal, BMSZ.Counting.Continuation.AV.RealExistence, BMSZ.Counting.Continuation.AV.RealTensorExistence, BMSZ.Counting.Continuation.AV.HCModule.RepS, BMSZ.Counting.Continuation.AV.HCModule.series_iff, BMSZ.LocalAssumptions.RealCategory.globalization, BMSZ.LocalAssumptions.RealCategory.labels, BMSZ.LocalAssumptions.RealCategory.tensors}
@@ -1352,9 +1453,11 @@
   Smooth modules carry a Fréchet representation of moderate
   growth with its full Harish-Chandra module. Globalization
   asks for essential surjectivity and unique extension of
-  intertwining maps. Separate inputs assert existence of
-  the simple pair labels, finite length, uniqueness of
-  multiplicities, finiteness at a given character and
+  intertwining maps. The simple pair labels exist by
+  Proposition~\ref{prop:av_pair_labels} and multiplicities
+  are unique by Theorem~\ref{thm:av_pair_permutation}.
+  The remaining requirements include existence of finite
+  series, finiteness at a given character and
   realization of the tensor operators for $Q_\iota$.
   The finite-length variety criterion for pair filtrations
   follows by forgetting the compact action on the maps
@@ -2264,6 +2367,28 @@
   the Verma module and its constituent agree. The orbit criterion
   gives a Weyl element carrying $\eta$ to $\xi$ and the root
   lattice difference places it in the integral group at $\eta$.
+\end{proof}
+
+\begin{lemma}[An extremal Verma column]
+  \label{lem:av_top_bound}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.top_at_maximum, BMSZ.Counting.Continuation.AV.Standards.top_column_of_bound}
+  \leanok
+  \uses{lem:av_top_orbit,lem:av_dominance,thm:av_root_geometry}
+  Assume the centre orbit criterion. Suppose $\eta$ maximizes
+  pairing with a strictly positive direction on its integral
+  Weyl orbit. Then the multiplicity of $L(\eta)$ in $M(\xi)$
+  is one for $\xi=\eta$ and zero otherwise. To obtain this
+  column for all regular dominant $\eta$ it suffices to know
+  the orbit inequality for directions that are regular dominant
+  elements of the root lattice.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A proper occurrence would put $\xi$ in that orbit and pair
+  strictly higher than $\eta$. The diagonal multiplicity is one.
+  For the second assertion take a regular dominant translate of
+  zero by the root lattice. Its integral coroot values and
+  regular dominance give the required strict positivity.
 \end{proof}
 
 \begin{lemma}[Two finite matrices]
@@ -4489,7 +4614,9 @@
   weight spaces, whose nonzero parts are root lines.
   Apply monomial independence and compare the two actions
   of a central element on the new vector.
-\end{proof}\begin{theorem}[Weyl invariance on the full Cartan dual]
+\end{proof}
+
+\begin{theorem}[Weyl invariance on the full Cartan dual]
   \label{thm:av_character_invariant}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.reflection_line, BMSZ.Counting.Continuation.AV.Flag.Roots.character_reflect, BMSZ.Counting.Continuation.AV.Flag.Roots.character_invariant, BMSZ.Counting.Continuation.AV.Flag.Roots.centre_of_separation}
   \leanok
@@ -4507,4 +4634,240 @@
   its reflected line agree at every nonnegative integer,
   hence everywhere. Use generation by simple reflections and
   uniqueness of the central character at each point.
+\end{proof}
+
+\begin{lemma}[An invariant form on the reductive algebra]
+  \label{lem:av_invariant_form}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.centralSpace, BMSZ.Counting.Continuation.AV.LieData.correctedForm, BMSZ.Counting.Continuation.AV.LieData.killing_central, BMSZ.Counting.Continuation.AV.LieData.central_coordinates, BMSZ.Counting.Continuation.AV.LieData.corrected_apply, BMSZ.Counting.Continuation.AV.LieData.corrected_basis, BMSZ.Counting.Continuation.AV.LieData.corrected_zero, BMSZ.Counting.Continuation.AV.LieData.InvariantForm, BMSZ.Counting.Continuation.AV.LieData.invariant_form, BMSZ.Counting.Continuation.AV.LieData.InvariantForm.duality, BMSZ.Counting.Continuation.AV.LieData.InvariantForm.equivariant}
+  \leanok
+  \uses{lem:av_faithful}
+  There exists a symmetric invariant nondegenerate form $K$ on
+  $\mathfrak g$ with nondegenerate restriction to the centre.
+  Its inverse takes the coadjoint action to the adjoint action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extend the coordinates of a basis of the centre by linear
+  characters $f_i$. Add $\sum_i f_i\otimes f_i$ to the Killing
+  form. Pairing a vector in the new radical against the central
+  basis shows all its $f_i$ vanish. It is then in the Killing
+  radical, hence central, hence zero. Invariance follows since
+  all $f_i$ vanish on brackets.
+\end{proof}
+
+\begin{lemma}[The Cartan projection and the coroot span]
+  \label{lem:av_coroot_span}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.projectionIn, BMSZ.Counting.Continuation.AV.Flag.Roots.cartanProjection, BMSZ.Counting.Continuation.AV.Flag.Roots.projection_borel, BMSZ.Counting.Continuation.AV.Flag.Roots.projection_negative, BMSZ.Counting.Continuation.AV.Flag.Roots.project_borel, BMSZ.Counting.Continuation.AV.Flag.Roots.project_cartan, BMSZ.Counting.Continuation.AV.Flag.Roots.project_negative, BMSZ.Counting.Continuation.AV.Flag.Roots.project_bracket, BMSZ.Counting.Continuation.AV.Flag.Roots.dualElement, BMSZ.Counting.Continuation.AV.Flag.Roots.form_in_cartan, BMSZ.Counting.Continuation.AV.Flag.Roots.dualElement_form, BMSZ.Counting.Continuation.AV.Flag.Roots.dualElement_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.dualElement_symm, BMSZ.Counting.Continuation.AV.Flag.Roots.coroot_form, BMSZ.Counting.Continuation.AV.Flag.Roots.dual_reflection, BMSZ.Counting.Continuation.AV.Flag.Roots.center_subset_cartan, BMSZ.Counting.Continuation.AV.Flag.Roots.center_of_vanishing, BMSZ.Counting.Continuation.AV.Flag.Roots.dual_zero, BMSZ.Counting.Continuation.AV.Flag.Roots.dual_coroot_multiple, BMSZ.Counting.Continuation.AV.Flag.Roots.coroot_span}
+  \leanok
+  \uses{lem:av_invariant_form,lem:av_split_basis,thm:av_singular_vector}
+  Let $\pi$ project to the Cartan along the root spaces.
+  Write $H_\mu^K=K^{-1}(\mu\circ\pi)$. This element belongs
+  to the Cartan, and $\nu(H_\mu^K)$ is a symmetric pairing
+  with self-adjoint reflections. Each coroot is a scalar
+  multiple of the corresponding $H_\alpha^K$. The coroots
+  together with the centre span the Cartan.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The projection kills brackets with Cartan elements, so
+  equivariance gives the first assertion. Pairing a root
+  bracket with $H_\mu^K$ gives
+  $\mu(H_\alpha)=K(e_\alpha,f_\alpha)\alpha(H_\mu^K)$.
+  The factor is nonzero by testing at $\mu=\alpha$.
+  Use symmetry to get the reflection formula. If $\mu$
+  vanishes on the coroots, all roots vanish on $H_\mu^K$,
+  which is therefore central. If $\mu$ also vanishes on the
+  centre then $H_\mu^K=0$, and applying $K$ gives $\mu=0$.
+\end{proof}
+
+\begin{theorem}[Traces of powers in the enveloping algebra]
+  \label{thm:av_trace_central}
+  \lean{BMSZ.Counting.Continuation.AV.Arrays.coefficient, BMSZ.Counting.Continuation.AV.Arrays.universalMatrix, BMSZ.Counting.Continuation.AV.Arrays.coefficient_product, BMSZ.Counting.Continuation.AV.Arrays.coefficient_adjoint, BMSZ.Counting.Continuation.AV.Arrays.universal_commutator, BMSZ.Counting.Continuation.AV.Arrays.diagonal_matrix, BMSZ.Counting.Continuation.AV.Arrays.universal_commutes, BMSZ.Counting.Continuation.AV.Arrays.scalar_trace, BMSZ.Counting.Continuation.AV.Arrays.finite_trace, BMSZ.Counting.Continuation.AV.Arrays.trace_generator, BMSZ.Counting.Continuation.AV.Arrays.traceElement, BMSZ.Counting.Continuation.AV.Arrays.central_of_generators, BMSZ.Counting.Continuation.AV.Arrays.trace_central}
+  \leanok
+  \uses{lem:av_invariant_form,lem:av_coproduct_matrix}
+  For a finite representation with matrix coefficients
+  $f_{ij}$ on the Lie algebra, let $A_{ij}$ be the generator
+  of the enveloping algebra given by $K^{-1}(f_{ij})$.
+  The element $\operatorname{tr}(A^d)$ is central for every
+  nonnegative integer $d$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compute the coadjoint action on $f_{ij}$. By equivariance
+  of the inverse form, $A$ commutes with the diagonal matrix
+  action of the Lie algebra, and so do all its powers.
+  In the trace of that commutator the finite representation
+  contributions cancel because their entries are scalars.
+  The remaining commutator is that of the Lie generator with
+  the trace. The generators generate the enveloping algebra.
+\end{proof}
+
+\begin{lemma}[The highest coefficient modulo lower degrees]
+  \label{lem:av_leading_symbol}
+  \lean{BMSZ.Counting.Continuation.AV.Word.extend_word, BMSZ.Counting.Continuation.AV.Word.ordered_symbol, BMSZ.Counting.Continuation.AV.Flag.weightEval, BMSZ.Counting.Continuation.AV.Flag.Short, BMSZ.Counting.Continuation.AV.Flag.Roots.topMap, BMSZ.Counting.Continuation.AV.Flag.Roots.generatorSymbol, BMSZ.Counting.Continuation.AV.Flag.Short.pullback, BMSZ.Counting.Continuation.AV.Flag.Short.discard_shift, BMSZ.Counting.Continuation.AV.Flag.Roots.weight_word_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.topMap_ordered, BMSZ.Counting.Continuation.AV.Flag.Roots.unshifted, BMSZ.Counting.Continuation.AV.Flag.Roots.ordered_projection, BMSZ.Counting.Continuation.AV.Flag.Roots.ordered_top, BMSZ.Counting.Continuation.AV.Flag.Roots.leading_symbol}
+  \leanok
+  \uses{lem:av_highest_coefficient,lem:av_coroot_span,lem:av_split_basis}
+  Suppose a linear functional $t$ on all functions on
+  $\mathfrak h^*$ kills products of fewer than $d$ linear forms,
+  including the empty product when $d>0$. Write $\pi$ for the
+  projection onto the Cartan along the root spaces and $p_\nu$
+  for the highest coefficient at parameter $\nu$.
+  For $x_1,\ldots,x_k\in\mathfrak g$, $k\le d$, we have
+  \[
+    t\bigl(\nu\mapsto p_\nu(x_1\cdots x_k)\bigr)
+     = t\Bigl(\nu\mapsto\prod_{i=1}^k\nu(\pi x_i)\Bigr).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  By multilinearity it suffices to take letters from a triangular
+  basis. Every transposition changes the product by a sum of
+  shorter words. Their highest coefficients vanish under $t$
+  by induction on length. Order the negative letters first and
+  apply the highest coefficient formula. A negative letter kills
+  both sides. For Borel letters, expand each shifted linear form.
+  Every term containing a scalar from the shift has degree below
+  $d$ and vanishes under $t$.
+\end{proof}
+
+\begin{lemma}[Central traces detect weight moments]
+  \label{lem:av_trace_symbol}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.matrixSymbol, BMSZ.Counting.Continuation.AV.Flag.Roots.symbol_entry, BMSZ.Counting.Continuation.AV.Flag.Roots.symbol_power, BMSZ.Counting.Continuation.AV.Flag.Roots.trace_power, BMSZ.Counting.Continuation.AV.Flag.Roots.matrix_moments, BMSZ.Counting.Continuation.AV.Flag.Roots.trace_symbol}
+  \leanok
+  \uses{lem:av_leading_symbol,thm:av_trace_central,lem:av_coroot_span}
+  For a finite module of weight multiset $s$ and $t$ killing
+  all degrees below $d$, there is an element $z$ of the centre
+  with
+  \[
+    t(\nu\mapsto p_\nu(z))
+     =\sum_{\delta\in s}t(\nu\mapsto\nu(H_\delta^K)^d).
+  \]
+  Every weight occurs with its multiplicity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a basis adapted to the weight flag and take
+  $z=\operatorname{tr}(A^d)$. Projecting the generator in
+  entry $ij$ gives $f_{ij}(H_\nu^K)$. Expand one matrix
+  product at a time, keeping the preceding word, and apply the
+  leading symbol lemma once the remaining matrix power is zero.
+  The scalar matrix is the action of $H_\nu^K$, triangular
+  in the chosen basis. Its power has the corresponding powers
+  of the weights on the diagonal. Apply symmetry of the pairing.
+\end{proof}
+
+
+\begin{lemma}[Individual lattice directions]
+  \label{lem:av_lattice_moment}
+  \lean{BMSZ.Counting.Continuation.AV.OrbitCharacters.test, BMSZ.Counting.Continuation.AV.Flag.Roots.orbitDiff, BMSZ.Counting.Continuation.AV.Flag.Roots.orbitDiff_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.orbitDiff_central, BMSZ.Counting.Continuation.AV.Flag.Roots.power_reflect, BMSZ.Counting.Continuation.AV.Flag.Roots.power_invariant, BMSZ.Counting.Continuation.AV.Flag.Roots.lattice_moment}
+  \leanok
+  \uses{lem:av_trace_symbol,thm:av_character_invariant}
+  Let $t(f)=\sum_{w\in W}(f(w\mu)-f(w\nu))$ with
+  $\chi_\mu=\chi_\nu$. Assume $t$ kills degrees below $d$.
+  If distinct orbit sums on $Q$ are virtual characters,
+  then $t(\xi\mapsto \xi(H_\delta^K)^d)=0$ for every $\delta\in Q$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The function of $\delta$ on the left is Weyl invariant by
+  self-adjointness of simple reflections and reindexing the sum.
+  Its sum on any finite weight multiset is zero by the trace
+  formula and invariance of the central character. Extend the
+  function linearly to the group algebra and evaluate it on the
+  sum of the distinct members of an orbit. The result is zero
+  and the orbit cardinality is nonzero in $\mathbb C$.
+\end{proof}
+
+\begin{lemma}[Polarization and the linear centre]
+  \label{lem:av_all_moments}
+  \lean{BMSZ.Counting.Continuation.AV.Powers.one_factor, BMSZ.Counting.Continuation.AV.Powers.mixed_powers, BMSZ.Counting.Continuation.AV.Powers.word_of_powers, BMSZ.Counting.Continuation.AV.Flag.Roots.central_letter, BMSZ.Counting.Continuation.AV.Flag.Roots.central_value, BMSZ.Counting.Continuation.AV.Flag.Roots.central_equal, BMSZ.Counting.Continuation.AV.Flag.Roots.central_factor, BMSZ.Counting.Continuation.AV.Flag.Roots.latticeEval, BMSZ.Counting.Continuation.AV.Flag.Roots.append_lattice, BMSZ.Counting.Continuation.AV.Flag.Roots.mixed_moments, BMSZ.Counting.Continuation.AV.Flag.Roots.all_moments}
+  \leanok
+  \uses{lem:av_lattice_moment,lem:av_coroot_span}
+  Under the virtual character hypothesis, equal central
+  characters imply equality of the two orbit sums of every
+  product of Cartan linear functions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Induct on the number of factors $d$. The preceding result
+  treats pure powers from $Q$. To obtain mixed products replace
+  $x$ by $x+ny$ in the last $k+1$ equal factors, keeping all
+  other factors fixed. The polynomial in $n$ vanishes on the
+  nonnegative integers. Its linear coefficient gives $k+1$
+  times the required product with one new factor $y$.
+  This step uses only addition in the lattice.
+
+  A Cartan letter is a linear combination of coroots and
+  central directions. Each coroot is a multiple of a lattice
+  direction. A central direction has constant value on both
+  orbits by evaluating the corresponding central generator.
+  Pull out that constant and apply the induction hypothesis.
+  This also covers flags of semisimple rank zero.
+\end{proof}
+
+\begin{theorem}[Central characters from finite highest weights]
+  \label{thm:av_centre_theorem}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.orbit_test, BMSZ.Counting.Continuation.AV.Flag.Roots.character_separates, BMSZ.Counting.Continuation.AV.Flag.Roots.centre_of_characters, BMSZ.Counting.Continuation.AV.Flag.Roots.allIntegral, BMSZ.Counting.Continuation.AV.Flag.Roots.fullWeights, BMSZ.Counting.Continuation.AV.Flag.Roots.centre_theorem, BMSZ.Counting.Continuation.AV.Flag.Roots.centre_orbits}
+  \leanok
+  \uses{lem:av_all_moments,thm:av_orbit_characters,thm:av_root_geometry,thm:av_normalized_centre}
+  The centre of the enveloping algebra acts on Verma modules by
+  the unique characters parametrized by Weyl orbits, for all
+  complex parameters in the normalization of Counting §3.2.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The integral weights form the largest admissible lattice by
+  the signed coroot action. Take its root sublattice.
+  Finite highest weight modules supply its virtual orbit sums.
+  The preceding calculation gives equal sums of all products of
+  linear forms. On the union of the two finite orbits, products
+  of affine linear forms interpolate each indicator function.
+  The orbit multisets, with stabilizer multiplicities, therefore
+  agree. Membership of $\nu$ in its own orbit gives $w\mu=\nu$.
+  The converse is Weyl invariance.
+\end{proof}
+
+\begin{theorem}[The highest category and the basis in (3.4)]
+  \label{thm:av_highest_full}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.full_existence, BMSZ.Counting.Continuation.AV.Flag.Roots.centre_input, BMSZ.Counting.Continuation.AV.Flag.Roots.category_input, BMSZ.Counting.Continuation.AV.Flag.Roots.common_realization, BMSZ.Counting.Continuation.AV.Tensors.finite_input, BMSZ.Counting.Continuation.AV.Standards.triangular, BMSZ.Counting.Continuation.AV.Standards.highest_input, BMSZ.Counting.Continuation.AV.Standards.basis_unconditional, BMSZ.Counting.Continuation.AV.Standards.regular_unconditional}
+  \leanok
+  \uses{thm:av_centre_theorem,thm:av_orbit_characters,thm:av_highest_existence,thm:av_tensor_existence,thm:av_coherence}
+  For every specified reductive flag there exists a finite
+  length highest weight realization with all Verma presentations
+  and tensor products simultaneously for all admissible lattices.
+  In any such presentation the direct matrix is unitriangular
+  at regular points. For any admissible lattice and tensor system
+  the Verma families in (3.4) form a basis and regular evaluation
+  is bijective.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the centre orbit criterion to the Verma length bound
+  and to the rank comparison. Use distinct orbit sums to get
+  the finite character input. The verified tensor identity then
+  supplies the coherence equations and the evaluation result.
+\end{proof}
+
+\begin{theorem}[Counting, Lemma 3.4]
+  \label{thm:av_nested_full}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.shift_orbit, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.stabilizer_mono, BMSZ.Counting.Continuation.AV.Flag.Roots.stabilizer_roots, BMSZ.Counting.Continuation.AV.Products.shifts_unconditional, BMSZ.Counting.Continuation.AV.Standards.lemma_3_4_full}
+  \leanok
+  \uses{thm:av_highest_full,lem:av_nested,thm:av_verma_families,lem:av_shifts}
+  Choose an origin in the smaller coset for any nested pair of
+  admissible lattices. Restriction of coherent families is a
+  linear isomorphism compatible with the left Weyl action and
+  with continuation by the smaller stabilizer. This gives both
+  restriction maps in Lemma 3.4. For the root lattice the right
+  group is the integral Weyl group.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Two shifted characters coincide exactly on the same
+  stabilizer orbit. Use this in the block projections and
+  combine them with the virtual shifts. Apply the restriction
+  argument with the two Verma bases just constructed.
+  Inclusion of lattices gives inclusion of stabilizers.
+  For the root lattice, the two inclusions are the integral
+  reflection calculation and the proved root stabilizer
+  theorem.
 \end{proof}
