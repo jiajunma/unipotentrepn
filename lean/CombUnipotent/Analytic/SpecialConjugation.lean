@@ -80,4 +80,10 @@ theorem special_act_pairing {ι : Type*} [Fintype ι] [DecidableEq ι] (g : Matr
   rw [← unit_conjugate_product g]
   exact matrix_trace_conjugation g (specialIncl x * specialIncl y)
 
+theorem special_act_one {ι : Type*} [Fintype ι] [DecidableEq ι] (x : SpecialLie ι) :
+    specialAct 1 x = x := by
+  apply Subtype.ext
+  change unitAdj (Matrix ι ι ℂ) 1 (specialIncl x) = specialIncl x
+  rw [map_one] <;> rfl
+
 end BMSZ.Counting.Analytic
