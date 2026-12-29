@@ -95,6 +95,20 @@ class RunSelectionTests(Scratch):
 
 
 class ImportCacheTests(Scratch):
+    def test_build_floor_for_small_batches(self):
+        req = dict(cpus=32, build_cpus=16, client_cpus=2)
+        self.assertEqual(fgkey.verification_cpus(req, 1), 16)
+        self.assertEqual(fgkey.verification_cpus(req, 24), 24)
+        self.assertEqual(fgkey.verification_cpus(req, 64), 32)
+        self.assertEqual(fgkey.cpu_count(req, "generate"), 2)
+
+    def test_verification_bounds_and_old_requests(self):
+        self.assertEqual(fgkey.verification_cpus(dict(cpus=32), 2), 4)
+        self.assertEqual(fgkey.verification_cpus(dict(cpus=2), 6), 2)
+        for floor in (0, 9):
+            with self.assertRaisesRegex(ValueError, "Build CPUs"):
+                fgkey.verification_cpus(dict(cpus=8, build_cpus=floor), 1)
+
     def test_reuse_and_eviction(self):
         prior = self.root / "build-cache"
         prior.mkdir()
