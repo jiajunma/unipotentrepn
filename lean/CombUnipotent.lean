@@ -7465,6 +7465,7 @@ import CombUnipotent.Howe.RealChart
 import CombUnipotent.Howe.RealTransport
 import CombUnipotent.Howe.RealCatalog
 import CombUnipotent.Howe.FullCatalog
+import CombUnipotent.Howe.OriginalLabel
 import CombUnipotent.Howe.AtlasLabels
 import CombUnipotent.Howe.AdmissibleSource
 import CombUnipotent.Howe.RowSource
