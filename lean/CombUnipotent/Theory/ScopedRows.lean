@@ -132,6 +132,36 @@ theorem RegisteredPlan.ofSeries
     RegisteredPlan D L :=
   ⟨stages,seed,fun p X h ↦ step p X h.series⟩
 
+namespace Paper.Howe
+open FamilyBounds
+
+/-- This identifies the compact cycle assignment of the stage without invoking the
+current induction step. A history fixes the previous object when the diagram is nonempty. -/
+theorem cycle_assignment {D : LocalData} {L : Stages} (m : RegisteredPlan D L)
+    {ys : DualPart} {p : Paint ys} {X : Smooth (L.obj p)}
+    (h : RegisteredPrefix D L p X) :
+  ∃ (d : (L.obj p).toClassicalGroup.CoverData) (v : DualPart),
+        (L.obj p).cycles = lines d v := by
+  cases ys with
+  | nil =>
+    obtain ⟨_, ⟨k⟩, _⟩ := m.seed p
+    obtain ⟨d, e⟩ := k.assigned
+    exact ⟨d, k.tests.orbit, e⟩
+  | cons y rest =>
+    unfold RegisteredPrefix at h
+    rw [Stages.History] at h
+    obtain ⟨_, Y, _, hy, _⟩ := h
+    obtain ⟨_, row⟩ := m.step p Y hy
+    by_cases hs : (L.obj p).sig.dim ≤ 1
+    · obtain ⟨_, _, ⟨k⟩⟩ := row.small hs
+      obtain ⟨d, e⟩ := k.assigned
+      exact ⟨d, k.tests.orbit, e⟩
+    · have hd : 2 ≤ (L.obj p).sig.dim := by omega
+      obtain ⟨_, _, d, e⟩ := row.large hd
+      exact ⟨d, (p.program (L.labels p) (L.labels p.tail) hd).orbit, e⟩
+
+end Paper.Howe
+
 def RegisteredPlan.plan [LocalAssumptions D] (h : RegisteredPlan D L) : LiftPlan where
   toStages := L
   seed p := by
