@@ -78,4 +78,16 @@ theorem special_row_coordinates {ι : Type*} [Fintype ι] [DecidableEq ι] (i : 
   by_cases h : j = i <;>
     simp [specialRow, detStep, Matrix.diagonal_mul, hdet, h]
 
+theorem det_step_continuous {ι : Type*} [Fintype ι] [DecidableEq ι] (i : ι)  :
+    Continuous (detStep i) := by
+  unfold detStep
+  apply Continuous.matrix_diagonal
+  apply continuous_pi
+  intro j
+  by_cases h : j = i
+  · simp only [if_pos h]
+    exact continuous_id
+  · simp only [if_neg h]
+    exact continuous_const
+
 end BMSZ.Counting.Analytic
