@@ -42,4 +42,37 @@ theorem det_affine_path_entry {ι : Type*} [Fintype ι] [DecidableEq ι] (X Y : 
   change HasDerivAt (fun w : ℂ ↦ Y i j + w * X i j) (X i j) z
   simpa only [one_mul] using! ((hasDerivAt_id' z).mul_const (X i j)).const_add (Y i j)
 
+theorem det_omitted_factor_indicator {ι : Type*} [Fintype ι] [DecidableEq ι] (σ : Equiv.Perm ι) (i
+    : ι) :
+    (∏ j ∈ Finset.univ.erase i, (1 : Matrix ι ι ℂ) (σ j) j) = if σ = 1 then (1 : ℂ) else 0 := by
+  by_cases hs : σ = 1
+  · subst σ
+    rw [if_pos rfl]
+    exact det_identity_cofactor i
+  · rw [if_neg hs]
+    obtain ⟨j, hj, hm⟩ := det_permutation_moved_except hs i
+    exact det_permutation_cofactor_zero hj hm
+
+theorem det_path_identity_deriv {ι : Type*} [Fintype ι] [DecidableEq ι] {A : ℂ → Matrix ι ι ℂ} {X :
+    Matrix ι ι ℂ} {z : ℂ} (hd : HasDerivAt A X z) (ha : A z = 1) :
+    HasDerivAt (fun w ↦ (A w).det) X.trace z := by
+  classical
+  let d : Equiv.Perm ι → ℂ := fun σ ↦ if σ = 1 then X.trace else 0
+  have h := det_path_signed_sum A d z (fun σ ↦ by
+    by_cases hs : σ = 1
+    · subst σ
+      rw [show d 1 = X.trace by simp [d]]
+      exact det_path_diagonal hd ha
+    · rw [show d σ = 0 by simp [d, hs]]
+      exact det_path_off_diagonal hd ha hs)
+  have he : (∑ σ : Equiv.Perm ι, ((Equiv.Perm.sign σ : ℤ) : ℂ) * d σ) =
+      X.trace := by
+    rw [Finset.sum_eq_single (1 : Equiv.Perm ι)]
+    · simp [d]
+    · intro σ _ hs
+      simp [d, hs]
+    · simp
+  rw [he] at h
+  exact h
+
 end BMSZ.Counting.Analytic
