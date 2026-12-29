@@ -1,3 +1,4 @@
+import CombUnipotent.Annihilator.WeightLinkage
 import CombUnipotent.Annihilator.Tally
 
 /-!
@@ -45,7 +46,6 @@ theorem factor_label (link : Z.Linkage) (hc : CentreOrbits R) (he : Z.Classifica
 
 variable [A : BMSZ.LocalAssumptions.RootAndCentre R]
     [H : BMSZ.LocalAssumptions.HighestCharacters Z]
-    [N : BMSZ.LocalAssumptions.VermaNumbers Z]
 
 include c in
 /-- All the constituents are indexed by the distinct points of the orbit. -/
@@ -55,19 +55,19 @@ theorem verma_points (hs : Points lam q s) (z : s) :
         irrBasis I (Z.pointLabel lam y) := by
   have hi : Function.Injective (Z.pointLabel lam (s := s)) := Z.point_injective c lam
   have hx : Z.verma (lam+z.val.val) ∈ basal (irrBasis I) (Set.range (Z.pointLabel lam (s := s))) :=
-    classOf_mem _ _ fun i h ↦ basic _ (Z.factor_label c lam N.linkage A.centre.2
+    classOf_mem _ _ fun i h ↦ basic _ (Z.factor_label c lam Z.linkage A.centre.2
       (H.classification c) hs z i h)
   simpa only [Basis.coord_apply,verma,classOf,counted] using
     sum_over_labels _ _ hi _ hx
 
-omit A N H in
+omit A H in
 theorem top_read [E : BMSZ.LocalAssumptions.VermaTop Z] (η : B.Weight)
     (hr : R.RegularWeight η) (hd : R.DominantWeight η) (ξ : B.Weight) :
     (irrBasis I).coord (Z.label η) (Z.verma ξ) = if ξ = η then 1 else 0 := by
   rw [verma,classOf,Basis.coord_apply,counted,E.top η hr hd ξ]
   split <;> simp
 
-omit A N in
+omit A in
 theorem weight_entry [E : BMSZ.LocalAssumptions.VermaTop Z] (p z : Q.Q)
     (hr : R.RegularWeight (lam+p.val)) (hd : R.DominantWeight (lam+p.val)) (f : T.F) :
     (irrBasis I).coord (Z.label (lam+p.val)) (P.tensor f (Z.verma (lam+z.val))) =

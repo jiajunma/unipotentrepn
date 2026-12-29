@@ -37,14 +37,6 @@ theorem common_realization :
 
 end Flag.Roots
 
-namespace Tensors
-variable (T : Tensors Q)
-
-theorem finite_input : BMSZ.LocalAssumptions.FiniteCharacters T :=
-  ⟨T.orbit_characters⟩
-
-end Tensors
-
 namespace Standards
 variable (Z : Standards R Y)
 
@@ -58,12 +50,12 @@ variable (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
 
 theorem basis_unconditional :
     Nonempty (StandardBasis (R := R) (Q := Q) (P.system c.χ lam) lam Z.verma) :=
-  Z.verma_basis P c lam R.centre_theorem T.finite_input.orbits
+  Z.verma_basis P c lam R.centre_theorem T.orbit_characters
 
 include Z in
 theorem regular_unconditional (q : Q.Q) (hr : R.RegularWeight (lam + q.val)) :
     Function.Bijective ((P.system c.χ lam).evaluation q) :=
-  Z.evaluate_regular P c lam R.centre_theorem T.finite_input.orbits q hr
+  Z.evaluate_regular P c lam R.centre_theorem T.orbit_characters q hr
 
 end Standards
 end BMSZ.Counting.Continuation.AV

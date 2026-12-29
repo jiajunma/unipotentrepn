@@ -1,4 +1,4 @@
-import CombUnipotent.Annihilator.CartanPolynomial
+import CombUnipotent.Annihilator.CartanTranspose
 import CombUnipotent.Annihilator.Dominance
 
 /-! # A strictly positive Cartan direction by averaging -/

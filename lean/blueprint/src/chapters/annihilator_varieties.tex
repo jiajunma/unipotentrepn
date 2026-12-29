@@ -526,15 +526,16 @@
 
 \begin{definition}[External character and category statements]
   \label{def:av_character_inputs}
-  \lean{BMSZ.Counting.Continuation.AV.Standards, BMSZ.LocalAssumptions.RootAndCentre, BMSZ.LocalAssumptions.FiniteCharacters, BMSZ.LocalAssumptions.HighestCategory, BMSZ.LocalAssumptions.HighestCharacters, BMSZ.Counting.Continuation.AV.weightSum, BMSZ.Counting.Continuation.AV.InvariantCharacters, BMSZ.Counting.Continuation.AV.OrbitCharacters, BMSZ.Counting.Continuation.AV.Standards.verma, BMSZ.Counting.Continuation.AV.Standards.simple, BMSZ.Counting.Continuation.AV.Standards.Classification, BMSZ.Counting.Continuation.AV.Standards.Triangular, BMSZ.Counting.Continuation.AV.Standards.TensorIdentity, BMSZ.Counting.Continuation.AV.FiniteHighest, BMSZ.Counting.Continuation.AV.HighestExistence, BMSZ.Counting.Continuation.AV.TensorExistence, BMSZ.LocalAssumptions.RootAndCentre.centre, BMSZ.LocalAssumptions.FiniteCharacters.orbits, BMSZ.LocalAssumptions.HighestCategory.existence, BMSZ.LocalAssumptions.HighestCategory.tensors, BMSZ.LocalAssumptions.HighestCharacters.classification, BMSZ.LocalAssumptions.HighestCharacters.triangular, BMSZ.LocalAssumptions.HighestCharacters.tensor}
+  \lean{BMSZ.Counting.Continuation.AV.Standards, BMSZ.LocalAssumptions.RootAndCentre, BMSZ.LocalAssumptions.HighestCategory, BMSZ.LocalAssumptions.HighestCharacters, BMSZ.Counting.Continuation.AV.weightSum, BMSZ.Counting.Continuation.AV.InvariantCharacters, BMSZ.Counting.Continuation.AV.OrbitCharacters, BMSZ.Counting.Continuation.AV.Standards.verma, BMSZ.Counting.Continuation.AV.Standards.simple, BMSZ.Counting.Continuation.AV.Standards.Classification, BMSZ.Counting.Continuation.AV.Standards.Triangular, BMSZ.Counting.Continuation.AV.Standards.TensorIdentity, BMSZ.Counting.Continuation.AV.FiniteHighest, BMSZ.Counting.Continuation.AV.HighestExistence, BMSZ.Counting.Continuation.AV.TensorExistence, BMSZ.LocalAssumptions.RootAndCentre.centre, BMSZ.LocalAssumptions.HighestCategory.existence, BMSZ.LocalAssumptions.HighestCategory.tensors, BMSZ.LocalAssumptions.HighestCharacters.classification, BMSZ.LocalAssumptions.HighestCharacters.triangular, BMSZ.LocalAssumptions.HighestCharacters.tensor}
   \leanok
   \uses{lem:av_centre,def:av_blocks}
   Theorem~\ref{thm:av_root_geometry} supplies all five root geometry
   conclusions on the given flag. The registered input
   \texttt{RootAndCentre} now has just the centre field. It asserts existence,
-  uniqueness and Weyl separation in Verma normalization. Finite
-  characters are required to span the distinct orbit sums.
-  Their Weyl invariance is proved below.
+  uniqueness and Weyl separation in Verma normalization,
+  proved in Theorem~\ref{thm:av_centre_theorem}.
+  Finite characters are Weyl invariant. Their span contains
+  every distinct orbit sum by Theorem~\ref{thm:av_orbit_characters}.
   The highest weight inputs specify finite length, independence
   of composition series, tensor realizations, the simple heads
   of the cyclic Verma modules, triangularity in regular blocks
@@ -1133,10 +1134,11 @@
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
   \leanok
-  \uses{def:av_character_inputs,lem:av_two_shifts,lem:av_centre,prop:av_regular_cut}
+  \uses{def:av_character_inputs,lem:av_two_shifts,lem:av_centre,prop:av_regular_cut,thm:av_orbit_characters}
   For a product presentation by nonzero modules,
-  assume central orbit separation, character invariance and
-  virtual orbit sums. Evaluation on the space of solutions of
+  assume central orbit separation. Character invariance and the
+  virtual orbit sums hold for the given tensor system.
+  Evaluation on the space of solutions of
   (3.1) and the tensor equations is injective at every regular
   point, on any allowed lattice.
 \end{proposition}
@@ -1195,8 +1197,8 @@
   \uses{lem:av_scalar,lem:av_lift,prop:av_injective,lem:av_nested,thm:av_invariant}
   Use a realization by simple labels, cyclic Verma quotients and
   tensor products as above. Assume the centre
-  orbit theorem, virtual orbit sums,
-  highest weight classification, triangularity and the Verma
+  orbit theorem, highest weight classification,
+  triangularity and the Verma
   tensor identity. Then the families
   $q\mapsto[M(w(\lambda+q))]$ form a basis of the full space
   of coherent families, as in (3.4). Evaluation at every regular
@@ -1245,8 +1247,7 @@
   Use the specified Harish-Chandra class setting, the lattice
   $Q_\iota$ and a common tensor presentation of the two
   Grothendieck spaces. Assume the centre orbit
-  theorem, virtual orbit sums, the
-  Verma tensor identity and the dominant Verma test.
+  theorem, the Verma tensor identity and the dominant Verma test.
   Evaluation is surjective everywhere and bijective at every
   regular point. The image blocks satisfy Definition 3.1.
 \end{theorem}
@@ -1445,6 +1446,91 @@
   of other modules.
 \end{proof}
 
+\begin{theorem}[Independence of the real simple representatives]
+  \label{thm:av_pair_transport}
+  \lean{BMSZ.Counting.Continuation.AV.HCModule.Equivalent.trans, BMSZ.Counting.Continuation.AV.HCModule.Equivalent.symm, BMSZ.Counting.Continuation.AV.HCModule.Equivalent.generalized, BMSZ.Counting.Continuation.AV.RealLabels.relabel, BMSZ.Counting.Continuation.AV.RealLabels.relabel_spec, BMSZ.Counting.Continuation.AV.RealLabels.relabel_character, BMSZ.Counting.Continuation.AV.Composition.relabel, BMSZ.Counting.Continuation.AV.RealLabels.relabel_series, BMSZ.Counting.Continuation.AV.RealLabels.transport_finite, BMSZ.Counting.Continuation.AV.RealLabels.finite_congr, BMSZ.Counting.Continuation.AV.RealSetting.existence_iff}
+  \leanok
+  \uses{prop:av_pair_labels,thm:av_pair_permutation,def:av_blocks}
+  Two exhaustive irredundant sets of simple representatives for
+  the same real pair are in bijection, preserving generalized
+  central characters and the existence of composition series.
+  Hence finite length and finiteness in every block can be
+  checked on the representatives constructed from the pair algebra.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a matching representative in each direction.
+  Composition and inversion preserve both actions, so distinctness
+  makes the choices inverse. Push the generalized character
+  condition through the intertwiner. Postcompose each simple
+  quotient map with its chosen isomorphism. The permutation theorem
+  supplies uniqueness, and each new block is contained in the
+  image of the corresponding old block.
+\end{proof}
+
+\begin{lemma}[Detecting length and labelling the layers]
+  \label{lem:av_test_length}
+  \lean{BMSZ.Counting.Continuation.AV.Composition.of_test_space, BMSZ.Counting.Continuation.AV.Composition.cover_factor, BMSZ.Counting.Continuation.AV.Composition.series_of_covers}
+  \leanok
+  \uses{prop:av_series,lem:av_simple_quotient}
+  Let $V$ be a module over a complex algebra. If a finite-dimensional
+  complex subspace meets $T\setminus U$ for every pair of submodules
+  $U\subsetneq T$, then $V$ has finite length.
+  For a cover $U\lessdot T$, the projection to the simple quotient
+  is a layer map. If $V$ has finite length and every cover has a
+  layer map to one of the prescribed labels, then $V$ has a
+  composition series with these labels.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Intersection with the given subspace strictly preserves inclusions,
+  so its two chain conditions pass to the module. For a cover take the
+  quotient of $T$ by the inverse image of $U$ under the inclusion.
+  Starting at zero, append the specified layer map at every step of a
+  finite composition series.
+\end{proof}
+
+\begin{lemma}[Operator relations and differentials on layers]
+  \label{lem:av_pair_differential}
+  \lean{BMSZ.Counting.Continuation.AV.Composition.operator_eq, BMSZ.Counting.Continuation.AV.Composition.layer_differential, BMSZ.Counting.Continuation.AV.generated_of_finite}
+  \leanok
+  \uses{lem:av_pair_layers,prop:av_pair_labels}
+  Every operator equality on a module descends to a layer.
+  For real pairs the generator actions on any joint layer satisfy
+  the differential test of the compact action. A finite-dimensional
+  module over a complex algebra has a finite generating set.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift the vector along the surjection and intertwine both operators.
+  Pull a functional back to the stable domain and extend it linearly
+  to the ambient space. Applying the original differential identity
+  gives the derivative on the quotient. Finally a finite set spanning
+  over the scalars also generates over the algebra by its unit.
+\end{proof}
+
+\begin{proposition}[Recovering a pair on a finite-dimensional layer]
+  \label{prop:av_pair_recovery}
+  \lean{BMSZ.Counting.Continuation.AV.Composition.layerAlgebra, BMSZ.Counting.Continuation.AV.Composition.layerCompact, BMSZ.Counting.Continuation.AV.Composition.layer_compatible, BMSZ.Counting.Continuation.AV.Composition.finitePair, BMSZ.Counting.Continuation.AV.Composition.finitePair_joint, BMSZ.Counting.Continuation.AV.Composition.finitePair_simple}
+  \leanok
+  \uses{lem:av_pair_differential,prop:av_pair_labels,lem:av_pair_layers}
+  On any joint layer the two sets of generators act by a representation
+  of the enveloping algebra and a compatible representation of the
+  whole compact group. A finite-dimensional layer is the joint module
+  of a Harish-Chandra pair with these actions. If the layer is simple
+  for the joint algebra, the recovered pair is simple.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Descend addition, multiplication, the units, the scalar action
+  and the conjugation identity as equalities of operators on the
+  original pair. In finite dimension every compact span and every
+  intertwiner space from a finite-dimensional representation is finite.
+  Apply the differential test on the layer. The recovered joint action
+  equals the original one on the generators, hence on the free algebra,
+  which also proves simplicity.
+\end{proof}
+
 \begin{definition}[The real category inputs]
   \label{def:av_globalization}
   \lean{BMSZ.Counting.Continuation.AV.SmoothModule, BMSZ.LocalAssumptions.RealCategory, BMSZ.Counting.Continuation.AV.GrowthWeight, BMSZ.Counting.Continuation.AV.Globalization, BMSZ.Counting.Continuation.AV.FiniteReal, BMSZ.Counting.Continuation.AV.RealExistence, BMSZ.Counting.Continuation.AV.RealTensorExistence, BMSZ.Counting.Continuation.AV.HCModule.RepS, BMSZ.Counting.Continuation.AV.HCModule.series_iff, BMSZ.LocalAssumptions.RealCategory.globalization, BMSZ.LocalAssumptions.RealCategory.labels, BMSZ.LocalAssumptions.RealCategory.tensors}
@@ -1466,18 +1552,18 @@
 
 \begin{definition}[Verma multiplicities and translation]
   \label{def:av_composition}
-  \lean{BMSZ.LocalAssumptions.VermaNumbers, BMSZ.LocalAssumptions.WallNumbers, BMSZ.Counting.Continuation.AV.Flag.Roots.PositiveRepresentative, BMSZ.Counting.Continuation.AV.Flag.Roots.Representatives, BMSZ.Counting.Continuation.AV.Flag.Roots.descents, BMSZ.Counting.Continuation.AV.Standards.mult, BMSZ.Counting.Continuation.AV.Standards.Linkage, BMSZ.Counting.Continuation.AV.Standards.RegularTranslation, BMSZ.Counting.Continuation.AV.Standards.BlockComparison, BMSZ.Counting.Continuation.AV.Standards.WallColumn, BMSZ.Counting.Continuation.AV.Standards.WallLift, BMSZ.Counting.Continuation.AV.Flag.Roots.RootImages, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_shift, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.representative_eq, BMSZ.LocalAssumptions.VermaNumbers.linkage, BMSZ.LocalAssumptions.VermaNumbers.translation, BMSZ.LocalAssumptions.VermaNumbers.comparison, BMSZ.LocalAssumptions.WallNumbers.lifting, BMSZ.LocalAssumptions.WallNumbers.column}
+  \lean{BMSZ.LocalAssumptions.VermaNumbers, BMSZ.LocalAssumptions.WallNumbers, BMSZ.Counting.Continuation.AV.Flag.Roots.PositiveRepresentative, BMSZ.Counting.Continuation.AV.Flag.Roots.Representatives, BMSZ.Counting.Continuation.AV.Flag.Roots.descents, BMSZ.Counting.Continuation.AV.Standards.mult, BMSZ.Counting.Continuation.AV.Standards.Linkage, BMSZ.Counting.Continuation.AV.Standards.RegularTranslation, BMSZ.Counting.Continuation.AV.Standards.BlockComparison, BMSZ.Counting.Continuation.AV.Standards.WallColumn, BMSZ.Counting.Continuation.AV.Standards.WallLift, BMSZ.Counting.Continuation.AV.Flag.Roots.RootImages, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_shift, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.representative_eq, BMSZ.LocalAssumptions.VermaNumbers.translation, BMSZ.LocalAssumptions.VermaNumbers.comparison, BMSZ.LocalAssumptions.WallNumbers.column}
   \leanok
   \uses{def:av_character_inputs,thm:av_verma_families}
   Write $d_\nu(u,v)=[M(u\nu):L(v\nu)]$.
   The integral roots of (3.7), their group and the
   representatives of (3.8) are unchanged by the lattice.
-  The external statements concern linkage modulo the root
-  lattice, invariance of $d$ under regular dominant
-  translation, comparison of blocks under a positive
-  representative, and the unique surviving lift of a
-  singular column with its multiplicities. None assumes the
-  claimed identities of the inverse matrix.
+  The remaining external statements concern invariance of $d$
+  under regular dominant translation, comparison of blocks under
+  a positive representative, and the multiplicities in a singular
+  column. Lemma~\ref{lem:av_weight_linkage} supplies linkage.
+  Theorem~\ref{thm:av_wall_lift} supplies the unique surviving lift.
+  The column formula remains a separate input.
 \end{definition}
 
 \begin{lemma}[Images of roots under the Weyl group]
@@ -1546,12 +1632,12 @@
   \label{lem:av_inverse}
   \lean{BMSZ.Counting.Continuation.AV.Standards.jantzen, BMSZ.Counting.Continuation.AV.triangular_int, BMSZ.Counting.Continuation.AV.integer_coordinates, BMSZ.Counting.Continuation.AV.Standards.direct_support, BMSZ.Counting.Continuation.AV.Standards.inverse_span, BMSZ.Counting.Continuation.AV.Standards.integer, BMSZ.Counting.Continuation.AV.Standards.jantzen_cast, BMSZ.Counting.Continuation.AV.Standards.expansion, BMSZ.Counting.Continuation.AV.Standards.lemma_3_5}
   \leanok
-  \uses{lem:av_integral,thm:av_simple_families}
+  \uses{lem:av_integral,thm:av_simple_families,lem:av_weight_linkage}
   The change from the simple to the Verma basis has integral
   coefficients $a_\Lambda(u,v)$. A nonzero coefficient
   requires $u^{-1}v\in W(\Lambda)$. At a single regular
-  dominant anchor the proof needs linkage (\#44) and
-  triangularity (\#35).
+  dominant anchor, use the proved linkage and triangularity
+  for the given presentations.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -1693,7 +1779,7 @@
   \label{lem:av_singular}
   \lean{BMSZ.Counting.Continuation.AV.Standards.atWall_coord, BMSZ.Counting.Continuation.AV.Standards.live_labels, BMSZ.Counting.Continuation.AV.Standards.simple_block, BMSZ.Counting.Continuation.AV.Standards.lemma_3_15, BMSZ.Counting.Continuation.AV.Standards.killed}
   \leanok
-  \uses{thm:av_simple_families,def:av_composition}
+  \uses{thm:av_simple_families,def:av_composition,thm:av_wall_lift}
   For a dominant $\nu$, the simple coherent family indexed
   by $w$ has value $L(w\nu)$ if $w$ sends the simple
   stabilizer roots to negative roots and zero otherwise.
@@ -1702,7 +1788,7 @@
 \begin{proof}
   \leanok
   Each simple at the singular character has a unique
-  live lift $v$ by \#47. Read this singular coordinate on
+  live lift $v$ by Theorem~\ref{thm:av_wall_lift}. Read this singular coordinate on
   every standard family. By \#48 its values are the
   regular $v$-column, hence this functional is the
   $v$-coordinate in the simple basis. The values on
@@ -2249,6 +2335,72 @@
   reverses inclusion of the PBW zero sets.
 \end{proof}
 
+\begin{proposition}[A finite Borel subspace in the primitive witness]
+  \label{prop:av_duflo_borel}
+  \lean{BMSZ.Counting.Continuation.AV.Equivalent.ann_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.simple_quotient_of_borel, BMSZ.Counting.Continuation.AV.Standards.orbit_of_head, BMSZ.Counting.Continuation.AV.Standards.ideal_of_borel_space, BMSZ.Counting.Continuation.AV.Standards.ideal_of_finite_simple}
+  \leanok
+  \uses{lem:av_highest_modulo,lem:av_unique_head,thm:av_centre_theorem,lem:av_scalar,def:av_twist}
+  Fix a central parametrization and any weight $\nu$. Let $M$ be
+  a simple module whose annihilator lies over $\chi_\nu$. If $M$
+  contains a nonzero finite-dimensional Borel-stable subspace, its
+  annihilator equals that of a labelled simple at $w\nu$ for some
+  Weyl element $w$. This applies in particular to finite-dimensional
+  simple modules.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The subspace supplies a highest vector. Simplicity makes the
+  resulting Verma map surjective. Uniqueness of the simple quotient
+  identifies the annihilators, and the central orbit criterion places
+  the highest weight in the required orbit. In finite dimension use
+  the entire module.
+\end{proof}
+
+\begin{proposition}[Finite codimension and the abelian case]
+  \label{prop:av_duflo_finite}
+  \lean{BMSZ.Counting.Continuation.AV.finite_of_ann_quotient, BMSZ.Counting.Continuation.AV.Standards.duflo_finite_quotient, BMSZ.Counting.Continuation.AV.PrimitiveAt.central_iff, BMSZ.Counting.Continuation.AV.PrimitiveAt.eq_of_central, BMSZ.Counting.Continuation.AV.LieData.central_of_abelian, BMSZ.Counting.Continuation.AV.Standards.duflo_abelian}
+  \leanok
+  \uses{prop:av_duflo_borel,lem:av_scalar,def:av_twist}
+  For any parameter the highest weight realization holds for
+  primitive ideals of finite complex codimension in the enveloping
+  algebra. If the Lie bracket vanishes it holds for all primitive
+  ideals, with no restriction on the reductive central summand.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Evaluation at a nonzero vector maps the algebra modulo the
+  annihilator onto its simple module. Finite codimension therefore
+  implies finite dimension. Independently, a primitive ideal over a
+  character intersects the centre in the kernel of that character,
+  as seen by testing on a nonzero eigenvector. If the bracket
+  vanishes, all the generators and hence the entire algebra are
+  central. The annihilator of the head at the original parameter
+  must then be the given ideal.
+\end{proof}
+
+\begin{theorem}[An equivalent existence problem for Duflo's theorem]
+  \label{thm:av_duflo_criterion}
+  \lean{BMSZ.Counting.Continuation.AV.HighestLabels.borel_in_label, BMSZ.Counting.Continuation.AV.Standards.live_orbit_iff, BMSZ.Counting.Continuation.AV.Flag.HasBorelWitness, BMSZ.Counting.Continuation.AV.Standards.same_ann_label, BMSZ.Counting.Continuation.AV.Standards.ideal_iff_borel, BMSZ.Counting.Continuation.AV.Standards.duflo_iff_borel, BMSZ.Counting.Continuation.AV.Standards.live_iff_borel}
+  \leanok
+  \uses{prop:av_duflo_borel,thm:av_centre_theorem,thm:av_wall_lift}
+  A primitive ideal over $\chi_\nu$ is the annihilator of a labelled
+  head at some $w\nu$ if and only if it is the annihilator of some
+  simple module containing a nonzero finite-dimensional Borel-stable
+  subspace. This equivalence holds for every shifted weight.
+  If $\nu=\lambda+q$ is dominant, the image of the surviving labels
+  consists exactly of the primitive ideals with this property.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In a labelled head, local Borel finiteness supplies the required
+  subspace through any nonzero vector. Conversely the subspace gives
+  a simple quotient of a Verma module, and the central criterion
+  places its parameter in the specified orbit. For the dominant
+  statement replace an arbitrary Weyl element by its unique
+  surviving lift with the same value at $\nu$. The assertion that
+  every primitive ideal has such a witness remains open.
+\end{proof}
+
 \begin{proposition}[Surjectivity in Counting 3.16 and a regular match in 4.6]
   \label{prop:av_primitive_live}
   \lean{BMSZ.Counting.Continuation.AV.Standards.primitive_iff_live, BMSZ.Counting.Continuation.AV.Standards.integral_representative, BMSZ.Counting.Continuation.AV.Standards.real_match}
@@ -2265,7 +2417,7 @@
 \begin{proof}
   \leanok
   Apply Duflo and choose the surviving representative
-  of the same weight using \#47. Each image has
+  of the same weight using Theorem~\ref{thm:av_wall_lift}. Each image has
   the correct character and is primitive by simplicity.
   At a regular point move into the integral summand
   within a left cell. For the real pair first take a
@@ -2395,9 +2547,10 @@
   \label{lem:av_tensor_column}
   \lean{BMSZ.Counting.Continuation.AV.SeparatingRows, BMSZ.Counting.Continuation.AV.sum_delta, BMSZ.Counting.Continuation.AV.weightSum_coord, BMSZ.Counting.Continuation.AV.sum_hits, BMSZ.Counting.Continuation.AV.sum_over_labels, BMSZ.Counting.Continuation.AV.SeparatingRows.kernel, BMSZ.Counting.Continuation.AV.cancel_rows, BMSZ.Counting.Continuation.AV.cancel_classes, BMSZ.Counting.Continuation.AV.Standards.pointLabel, BMSZ.Counting.Continuation.AV.Standards.point_injective, BMSZ.Counting.Continuation.AV.Standards.factor_label, BMSZ.Counting.Continuation.AV.Standards.verma_points, BMSZ.Counting.Continuation.AV.Standards.top_read, BMSZ.Counting.Continuation.AV.Standards.weight_entry, BMSZ.Counting.Continuation.AV.Standards.tensor_column}
   \leanok
-  \uses{def:av_splitting,def:av_character_inputs}
+  \uses{def:av_splitting,def:av_character_inputs,lem:av_weight_linkage}
   Assume the central orbit theorem,
-  the highest weight character results, linkage and \#85.
+  the highest weight character results and \#85.
+  Use linkage from Lemma~\ref{lem:av_weight_linkage}.
   With $d(z,y)=[M(z):L(y)]$ one has
   \[
     w(F,z):=\dim F_{\eta-z}
@@ -2472,7 +2625,7 @@
   \lean{BMSZ.Counting.Continuation.AV.Products.integralAction, BMSZ.Counting.Continuation.AV.Standards.integralBlock, BMSZ.Counting.Continuation.AV.Standards.integralTest, BMSZ.Counting.Continuation.AV.integral_span, BMSZ.Counting.Continuation.AV.Standards.integral_member, BMSZ.Counting.Continuation.AV.Standards.off_block, BMSZ.Counting.Continuation.AV.Standards.test_column, BMSZ.Counting.Continuation.AV.Standards.integral_test}
   \leanok
   \uses{lem:av_coeff,lem:av_inverse,lem:av_comparison,lem:av_singular,lem:av_projective_value}
-  Under the regular character, linkage and wall inputs, for
+  Under the regular character and wall column inputs, for
   a live $v\in W(\Lambda)$ the test with column $v\nu$ is
   \[
     T_v=\sum_{g\in W(\Lambda)}
@@ -2917,7 +3070,7 @@
   For the real coherent representation $B$ the preceding bound
   holds for the number of simple pairs over $\chi_\nu$ killed by $J$.
   Assume finite real blocks, the hypotheses of 4.1, the simultaneous
-  matrix, Verma top, linkage and wall inputs. An arbitrary primitive
+  matrix, Verma top and wall column inputs. An arbitrary primitive
   $J$ admits such a $k$ by the additional hypotheses of 3.17.
   This is the representation theoretic estimate before the
   classical calculation in JAMS Proposition 3.6.
@@ -3485,10 +3638,10 @@
 
 \begin{lemma}[Linkage from negative generation]
   \label{lem:av_weight_linkage}
-  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.total_lattice, BMSZ.Counting.Continuation.AV.Flag.Roots.weight_basis, BMSZ.Counting.Continuation.AV.Flag.Roots.weight_le, BMSZ.Counting.Continuation.AV.Standards.label_le, BMSZ.Counting.Continuation.AV.Standards.linkage_of_lowered}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.total_lattice, BMSZ.Counting.Continuation.AV.Flag.Roots.weight_basis, BMSZ.Counting.Continuation.AV.Flag.Roots.weight_le, BMSZ.Counting.Continuation.AV.Standards.label_le, BMSZ.Counting.Continuation.AV.Standards.linkage_of_lowered, BMSZ.Counting.Continuation.AV.Standards.linkage}
   \leanok
-  \uses{lem:av_weight_layer, lem:av_verma_generation}
-  Under negative generation (\#143), if $L(\mu)$ occurs
+  \uses{lem:av_weight_layer, lem:av_verma_generation,thm:av_direct_generation}
+  By negative generation (\#143), if $L(\mu)$ occurs
   in $M(\nu)$ then $\nu-\mu$ is a sum of positive roots,
   for arbitrary complex parameters. In particular the
   composition support satisfies \#44.
@@ -3842,7 +3995,7 @@
 
 \begin{proposition}[Linkage and dimension applications]
   \label{prop:av_linked}
-  \lean{BMSZ.Counting.Continuation.AV.Standards.linkage, BMSZ.Counting.Continuation.AV.Standards.direct_coset, BMSZ.Counting.Continuation.AV.Standards.numbers, BMSZ.Counting.Continuation.AV.Standards.inverse_coset, BMSZ.Counting.Continuation.AV.Flag.Roots.estimate, BMSZ.Counting.Continuation.AV.Flag.Roots.top_from_slices}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.direct_coset, BMSZ.Counting.Continuation.AV.Standards.numbers, BMSZ.Counting.Continuation.AV.Standards.inverse_coset, BMSZ.Counting.Continuation.AV.Flag.Roots.estimate, BMSZ.Counting.Continuation.AV.Flag.Roots.top_from_slices}
   \leanok
   \uses{thm:av_direct_generation,lem:av_weight_linkage,lem:av_inverse,prop:av_cyclic_growth}
   In any given Verma presentation the label of every
@@ -4310,12 +4463,12 @@
   \label{thm:av_coherence}
   \lean{BMSZ.Counting.Continuation.AV.descend_generator, BMSZ.Counting.Continuation.AV.action_descent, BMSZ.Counting.Continuation.AV.Standards.module_law, BMSZ.Counting.Continuation.AV.Standards.verma_coherent, BMSZ.Counting.Continuation.AV.Standards.triangular_centre, BMSZ.Counting.Continuation.AV.Standards.highest_characters, BMSZ.Counting.Continuation.AV.Standards.verma_basis, BMSZ.Counting.Continuation.AV.Standards.evaluate_regular}
   \leanok
-  \uses{thm:av_tensor_identity,thm:av_verma_families,thm:av_all_weights,thm:av_root_geometry}
+  \uses{thm:av_tensor_identity,thm:av_verma_families,thm:av_all_weights,thm:av_root_geometry,thm:av_orbit_characters}
   For each supplied system the tensor operators descend to
   the character algebra. Under the centre orbit criterion the
   Verma functions are coherent. The centre theorem alone yields
-  the three highest weight character inputs. With the
-  virtual orbit characters we obtain the basis of (3.4)
+  the three highest weight character inputs. Apply the proved
+  virtual orbit character formula to obtain the basis of (3.4)
   and bijectivity of evaluation at every regular parameter.
 \end{theorem}
 \begin{proof}
@@ -4829,7 +4982,7 @@
 
 \begin{theorem}[The highest category and the basis in (3.4)]
   \label{thm:av_highest_full}
-  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.full_existence, BMSZ.Counting.Continuation.AV.Flag.Roots.centre_input, BMSZ.Counting.Continuation.AV.Flag.Roots.category_input, BMSZ.Counting.Continuation.AV.Flag.Roots.common_realization, BMSZ.Counting.Continuation.AV.Tensors.finite_input, BMSZ.Counting.Continuation.AV.Standards.triangular, BMSZ.Counting.Continuation.AV.Standards.highest_input, BMSZ.Counting.Continuation.AV.Standards.basis_unconditional, BMSZ.Counting.Continuation.AV.Standards.regular_unconditional}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.full_existence, BMSZ.Counting.Continuation.AV.Flag.Roots.centre_input, BMSZ.Counting.Continuation.AV.Flag.Roots.category_input, BMSZ.Counting.Continuation.AV.Flag.Roots.common_realization, BMSZ.Counting.Continuation.AV.Standards.triangular, BMSZ.Counting.Continuation.AV.Standards.highest_input, BMSZ.Counting.Continuation.AV.Standards.basis_unconditional, BMSZ.Counting.Continuation.AV.Standards.regular_unconditional}
   \leanok
   \uses{thm:av_centre_theorem,thm:av_orbit_characters,thm:av_highest_existence,thm:av_tensor_existence,thm:av_coherence}
   For every specified reductive flag there exists a finite
@@ -4843,8 +4996,8 @@
 \begin{proof}
   \leanok
   Apply the centre orbit criterion to the Verma length bound
-  and to the rank comparison. Use distinct orbit sums to get
-  the finite character input. The verified tensor identity then
+  and to the rank comparison. Apply the proved orbit expansion
+  for the finite tensor system. The verified tensor identity then
   supplies the coherence equations and the evaluation result.
 \end{proof}
 
@@ -4964,4 +5117,166 @@
   and in the list of shifts. In the real case take an
   integrated representative with the same weights, and apply
   the corner argument to this representative.
+\end{proof}
+
+\begin{lemma}[Positive changes of regular simple basis]
+  \label{lem:av_change_regular}
+  \lean{BMSZ.Counting.Continuation.AV.Genuine.same_coordinate, BMSZ.Counting.Continuation.AV.Genuine.same_basis, BMSZ.Counting.Continuation.AV.Products.positive_value, BMSZ.Counting.Continuation.AV.Standards.positive_translation}
+  \leanok
+  \uses{lem:av_positive,lem:av_corner,thm:av_simple_families}
+  A tensor isolating a dominant target from a regular dominant
+  source preserves genuine classes after projection. With
+  isolation in both directions the regular simple bases differ
+  by a permutation. A common list of standards with nonzero
+  heads in the first basis and rank triangular support in the
+  second forces the permutation to be the identity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Tensor products have nonnegative integral multiplicities and
+  the projection deletes simple classes outside the specified
+  central block. Use coherence to identify the composite with
+  evaluation at the target. At a regular target evaluation
+  identifies the lifted basis with simple classes.
+  The two positive changes of basis preserve the indecomposable
+  elements of the integral cone. If $i$ goes to $j$, the nonzero
+  head at $i$ gives a nonzero $j$-coordinate in the $i$-th
+  standard. Thus $j=i$ or the rank strictly increases. Descending
+  induction on the finite set of ranks fixes every label.
+\end{proof}
+
+\begin{theorem}[Regular translation and (3.5)]
+  \label{thm:av_regular_translation}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.same_of_isolating, BMSZ.Counting.Continuation.AV.Standards.mult_of_isolating, BMSZ.Counting.Continuation.AV.Standards.eq_3_5_of_isolating, BMSZ.Counting.Continuation.AV.Standards.regular_translation, BMSZ.Counting.Continuation.AV.Standards.eq_3_5_full, BMSZ.Counting.Continuation.AV.Standards.unique_3_5_full, BMSZ.Counting.Continuation.AV.Standards.direct_full}
+  \leanok
+  \uses{lem:av_change_regular,thm:av_isolating,thm:av_centre_theorem,thm:av_root_geometry,thm:av_highest_full}
+  The direct Verma multiplicities coincide for all pairs
+  of regular dominant parameters differing by an integral
+  weight. The simple family at one regular dominant point
+  evaluates to the corresponding simple at every other, and
+  is uniquely determined by those evaluations.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the Verma families as common standards. Composition
+  series supply a head at the first parameter and strict rank
+  growth after the head at the second. The preceding lemma
+  therefore identifies the two bases and hence the coordinates
+  of every standard. Apply this calculation in the full group
+  of integral weights. The Weyl group preserves this group by
+  its signed action on the coroots. The category and tensor
+  products exist by the earlier results, and finite highest
+  weight modules give orbit characters, central separation
+  and the required isolating tensors.
+\end{proof}
+
+\begin{lemma}[Finite differences in one simple direction]
+  \label{lem:av_one_difference}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.character_upper, BMSZ.Counting.Continuation.AV.Standards.faithful_step, BMSZ.Counting.Continuation.AV.Flag.Roots.offSimple, BMSZ.Counting.Continuation.AV.Flag.Roots.flipPartition, BMSZ.Counting.Continuation.AV.Flag.Roots.off_self, BMSZ.Counting.Continuation.AV.Flag.Roots.off_value, BMSZ.Counting.Continuation.AV.Flag.Roots.off_involutive, BMSZ.Counting.Continuation.AV.Flag.Roots.total_off, BMSZ.Counting.Continuation.AV.Flag.Roots.reflect_partition, BMSZ.Counting.Continuation.AV.Flag.Roots.reflect_difference}
+  \leanok
+  \uses{lem:av_character_faithful,lem:av_partitions,lem:av_simple_rho}
+  For any positive root $\alpha$, the difference
+  $D_\alpha f(\mu)=f(\mu)-f(\mu+\alpha)$ on shifted
+  characters separates finite virtual sums of simples. For a
+  simple root with reflection $s$, the shifted Verma characters
+  $p_\nu$ satisfy
+  $(D_\alpha p_{s\nu})(s\mu)=(D_\alpha p_\nu)(\mu)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every finite linear combination has a common upper bound on
+  the real part of its weights along a strictly positive Cartan
+  element. A function in the kernel of the difference repeats
+  along a sequence eventually above this bound. Use injectivity
+  of the character map. For the second assertion, cancel one
+  root from the partition function. Reflection permutes all other
+  positive roots, and hence their partitions, preserving the
+  multiplicity of each reflected difference.
+\end{proof}
+
+\begin{lemma}[Cartan weight bases in exact sequences]
+  \label{lem:av_weight_basis}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.WeightBasis, BMSZ.Counting.Continuation.AV.Flag.eigenvectors, BMSZ.Counting.Continuation.AV.Flag.weightBasis_of_span, BMSZ.Counting.Continuation.AV.Flag.WeightBasis.push, BMSZ.Counting.Continuation.AV.Flag.WeightBasis.pull, BMSZ.Counting.Continuation.AV.Flag.finite_extension, BMSZ.Counting.Continuation.AV.Flag.WeightBasis.series_finite, BMSZ.Counting.Continuation.AV.Flag.WeightBasis.of_series, BMSZ.Counting.Continuation.AV.Standards.standard_discrete, BMSZ.Counting.Continuation.AV.Flag.Roots.series_character}
+  \leanok
+  \uses{lem:av_weight_layer,thm:av_verma_pbw}
+  A basis of ordinary weight vectors exists on every submodule
+  and quotient of a module with such a basis. A finite series
+  with discrete factors then gives finite weight multiplicities
+  and computes the shifted character. In particular this holds
+  for the standard modules at all parameters.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extract an independent spanning subfamily of weight vectors.
+  For a quotient use images of a weight basis. For a submodule
+  induct on the support of a vector in the ambient basis. If
+  two weights disagree on a Cartan element, subtract each of the
+  two scalar actions from its action. Each result has smaller
+  support, and their difference recovers a nonzero multiple of
+  the original vector. Finally apply exactness of individual
+  weight spaces to the layers, starting at zero.
+\end{proof}
+
+\begin{lemma}[Powers of an ad-nilpotent element]
+  \label{lem:av_ore_powers}
+  \lean{BMSZ.Counting.Continuation.AV.OrePowers.divide, BMSZ.Counting.Continuation.AV.OrePowers.cancel, BMSZ.Counting.Continuation.AV.OrePowers.bijective, BMSZ.Counting.Continuation.AV.OrePowers.clear, BMSZ.Counting.Continuation.AV.OrePowers.torsion, BMSZ.Counting.Continuation.AV.OrePowers.exact_iff, BMSZ.Counting.Continuation.AV.OrePowers.ad_from_finite_path, BMSZ.Counting.Continuation.AV.OrePowers.common_power, BMSZ.Counting.Continuation.AV.OrePowers.weak_cancel}
+  \leanok
+  If $f$ in a ring has locally nilpotent adjoint, then
+  its powers have common left multiples with every element
+  and satisfy weak right cancellation. On each left module
+  the Ore localization inverts $f$, clears denominators,
+  and has kernel precisely the $f$-power torsion.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $d(x)=fx-xf$. If $d^k x=0$ then
+  $f^{k+n}x\in Af^n$. Moreover $xf^n=0$ implies
+  $f^{k+n}x=0$. Induct first on $k$ and then on $n$,
+  expanding $fx=xf+d(x)$. The term $xf$ has the
+  same commutator bound and the term $d(x)$ has a smaller
+  one. Apply the second assertion to a difference.
+  In the localization $f/1$ is a unit and multiplying a
+  fraction by its denominator gives its numerator over
+  one. The criterion for equality of two left fractions
+  gives the kernel and image tests, including $f$-torsion.
+\end{proof}
+
+\begin{theorem}[Root localization on the given module]
+  \label{thm:av_root_localization}
+  \lean{BMSZ.Counting.Continuation.AV.OrePowers.ore, BMSZ.Counting.Continuation.AV.OrePowers.root, BMSZ.Counting.Continuation.AV.OrePowers.nil_of_path, BMSZ.Counting.Continuation.AV.OrePowers.localization, BMSZ.Counting.Continuation.AV.OrePowers.root_localization}
+  \leanok
+  \uses{lem:av_ore_powers,lem:av_localized}
+  Let $\operatorname{ad}(f)$ be nilpotent on $\mathfrak g$.
+  Every complex $U$-module $M$ admits a homomorphism to
+  a module $N$ on which $f$ is bijective. Every vector
+  of $N$ enters the image after multiplication by a power
+  of $f$. The kernel is exactly the $f$-power torsion of $M$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For each $x\in U$ take the polynomial path with
+  coefficients $c_j$ and $c_0=x$ given by the adjoint action.
+  Its recurrence gives $d^j x=j!c_j$, which vanishes
+  above the degree. The preceding lemma constructs a left
+  Ore set. Take its module localization with the induced
+  $U$ and complex actions and the map $v\mapsto v/1$.
+\end{proof}
+
+\begin{lemma}[Restriction and rank of an exact sequence]
+  \label{lem:av_restrict_rank}
+  \lean{BMSZ.Counting.Continuation.AV.WeightSequence.four_term_rank, BMSZ.Counting.Continuation.AV.WeightSequence.injective_on, BMSZ.Counting.Continuation.AV.WeightSequence.surjective_on, BMSZ.Counting.Continuation.AV.WeightSequence.exact_on}
+  \leanok
+  Restricting compatible maps to subspaces preserves exactness
+  if each image vector in the chosen subspace has a preimage
+  in the preceding subspace. In $0\to A\to B\to C\to D\to0$
+  over a field, finiteness of $B,D$ implies finiteness of $C$
+  and $\dim A+\dim C=\dim B+\dim D$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Project the equalities of vectors in a subspace to the
+  original spaces, use exactness there and lift the preimage
+  into the required subspace. The kernel and range of the last
+  map are finite dimensional. Apply the first isomorphism
+  theorem and then add the two rank-nullity equalities.
 \end{proof}

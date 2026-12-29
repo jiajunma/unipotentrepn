@@ -15,7 +15,8 @@ user's preferred language for conversation.
   Specify the admissible range and all hypotheses in each Lean statement.
 - Distinguish proved results, conditional deductions, formal statements,
   and open questions. State external theorems explicitly in Lean and identify
-  their scope in the blueprint. Use `LocalAssumptions` for registered inputs.
+  their scope in the blueprint. Gradually eliminate `LocalAssumptions` as
+  described below.
 - Use Lean for mathematical code and verification. Keep the proof, blueprint,
   paper index and GitHub issue in sync.
 - The blueprint reader checks each statement and its proof separately.
@@ -50,10 +51,10 @@ continuation and annihilator variety arguments.
    first. Reuse existing definitions and identify the actual groups, modules,
    parameter ranges and maps. Prove the comparison when changing models.
 2. Give every external theorem a named, independently readable Lean statement
-   with its full hypotheses and conclusion. Register scoped inputs in
-   `LocalAssumptions`. Open or link a GitHub proof issue for each unproved
-   statement before using it in the paper proof. Include its source, Lean
-   declaration, prerequisites, intended applications and completion checks.
+   with its full hypotheses and conclusion on the intended objects. Open or
+   link a GitHub proof issue for each unproved statement before using it in
+   the paper proof. Include its source, Lean declaration, prerequisites,
+   intended applications and completion checks.
 3. Prove the paper's results in Lean from those explicit statements. Show
    how each hypothesis is met. Record the remaining inputs and the conditional
    scope in the blueprint, concordance, verification ledger and issue.
@@ -63,6 +64,39 @@ continuation and annihilator variety arguments.
    review their remaining assumptions. Close the issue only when the entire
    specified range has been proved and verified. Apply the same process to
    any further external results needed along the way.
+
+## Phase out `LocalAssumptions`
+
+The goal is an end-to-end Lean proof of each corrected paper theorem from
+its stated mathematical hypotheses alone. Treat `LocalAssumptions` as a
+temporary interface for existing proofs. Do not add fields, introduce new
+dependencies on it, or move the same obligations into another bundle.
+
+1. Start at the paper theorem and follow its actual applications. For each
+   field in use, identify the groups, representations, maps and parameter
+   range that justify the claim. Membership in an arbitrary `LocalData` set
+   alone does not establish these hypotheses. Reuse proved cases and state
+   the remaining cases as separate named theorems linked to their issues.
+2. To check an unfinished proof chain, a named theorem may temporarily use
+   `by sorry`. Mark it and every dependent result as unfinished. Keep these
+   drafts outside verified import paths. Never supply a blanket instance
+   for arbitrary `LocalData`. Preserve verified conditional deductions with
+   explicit, minimal hypotheses until the proofs are ready.
+3. As each case is proved, apply the theorem directly and discharge its
+   hypotheses at the call site. Remove unused instance parameters. Migrate
+   shared callers incrementally, then delete the obsolete field, registration
+   and forwarding code once no caller needs them. Retire the class when its
+   last use is gone. Recheck affected results and update the blueprint,
+   paper index, verification ledger and issue.
+4. Before reporting end-to-end completion, inspect the final statement,
+   model data and transitive dependencies. The final paper theorem must
+   have no `LocalAssumptions` parameter. Construct the required models and
+   prove their comparisons. Rule out hidden assumptions and vacuous cases
+   from empty registrations. Require a fresh kernel replay and audit the
+   theorem with `#print axioms` or the equivalent `lean4hpc` check. Only
+   `propext`, `Classical.choice` and `Quot.sound` are allowed. A theorem
+   depending on `sorryAx` or an unproved input, including through an
+   instance, remains unfinished.
 
 ## Reuse completed work
 
