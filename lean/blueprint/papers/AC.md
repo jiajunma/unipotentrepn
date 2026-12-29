@@ -61,6 +61,16 @@ $$
 $$
 The compact action on polynomials here includes the vacuum character. All Lie directions occur. The module in the tensor product is $M$ itself. A convention labeling the quotient by its multiplicity space may instead put a contragredient in the label. Compare [Loke–Ma, §3.2, (16)](https://arxiv.org/pdf/1302.1031#page=11) for the filtered construction. We use no stable-range isomorphism. The Lie and compact actions on the target descend by commutation. The [quotient](../../CombUnipotent/AC/Full.lean) is independent of $F$.
 
+**Why the analytic quotient lists fewer generators.** [#346](https://github.com/jiajunma/unipotentrepn/issues/346) compares the preceding space with [`traceJoint`](../../CombUnipotent/Analysis/IntegralFockDirections.lean). There are two changes of presentation to check. First keep the full compact group and use only the trace directions for the Lie relations. On the source, $B\in\mathfrak k'$ acts on the polarization by left composition. Its trace is $(q-p)\operatorname{tr}(B_+)$, so the vacuum contribution is $(p-q)\operatorname{tr}(B_+)/2$, where $(p,q)$ is the target signature. The sign is reversed for the target action.
+
+Take a scalar bilinear form $f$ annihilating the compact relations. In
+$$
+ f(a(c(t)^{-1})p,x)=f(p,M.K(c(t))x)
+$$
+only one variable on each side moves. Use a curve for $M$ through the identity with velocity $B$. The compact balance in [#342](https://github.com/jiajunma/unipotentrepn/issues/342) uses regular matrix and vacuum coefficients to compare derivatives even when the two original curves differ. Differentiation gives $f(\omega(0,B)p,x)+f(p,M.D(B)x)=0$. Apply this to all linear functionals on the quotient by compact and trace relations. They separate points. Each Lie element is a sum of a compact element and a trace direction, so adding all Lie relations leaves the quotient unchanged.
+
+Second, identify the real compact image using all lifts over each matrix, as in [#264](https://github.com/jiajunma/unipotentrepn/issues/264). Compact invariance extends from that image by density of the matrix and vacuum coefficients. On the union of the smooth source levels, match the compact and trace actions, compare the images of each pure tensor, and take spans at each weight. This last comparison is only needed to identify the two presentations. The actual arrows in [#342](https://github.com/jiajunma/unipotentrepn/issues/342) and [#343](https://github.com/jiajunma/unipotentrepn/issues/343) may be constructed directly.
+
 ### AC03. Lift every compatible good filtration
 
 Define $T_{-1}=0$ and
