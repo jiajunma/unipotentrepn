@@ -28,7 +28,7 @@ namespace GoodIntegral
 open Directional WavefrontRow
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D}
+  {b : Catalog D M} {r : M.Registered}
 
 open GoodOscillator GoodSiegel
 namespace FixedData

@@ -47,7 +47,7 @@ theorem cut (h : DualOrbit S.rows (root s)) (c : P.Chart B u)
   exact determines h c A q ha hb.genuine hm
 
 variable {M : Models} (b : Catalog D M)
-  (r : M.Registered D) (f : Key → Bool) (k : Key)
+  (r : M.Registered) (f : Key → Bool) (k : Key)
 
 abbrev stable :=
   (point b k (f k) (registered b r f k)).ideal

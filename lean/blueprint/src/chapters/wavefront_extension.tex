@@ -4490,3 +4490,178 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   orbit coordinates. Apply the comparison on the completed
   image, then the description of the kernel of restriction.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_graph_scalar_radical}
+  \lean{BMSZ.Orbit.Eigenflag.graph_scalar_power, BMSZ.Orbit.Eigenflag.graph_scalar_radical}
+  \leanok
+  Suppose $v:A\hookrightarrow D^I$ carries $s$ to the
+  diagonal element $t$, with $(t)$ prime in $D$. Suppose
+  $t^nD^I\subset v(A)$ and all components agree modulo $t$.
+  Then $\sqrt{(s)}=v_i^{-1}((t))$ for every $i\in I$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The contraction is prime and contains $s$. Conversely, if
+  $v_i(a)\in(t)$, all components lie in $(t)$. Write
+  $v(a)=t y$ and choose $b\in A$ with
+  $v(b)=t^n y^{n+1}$. Injectivity gives $a^{n+1}=sb$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_graph_reduced_fibre}
+  \lean{BMSZ.Orbit.Eigenflag.split_residue}
+  \lean{BMSZ.Orbit.Eigenflag.graph_contraction, BMSZ.Orbit.Eigenflag.graph_special_prime, BMSZ.Orbit.Eigenflag.graph_reduced_fibre}
+  \leanok
+  \uses{lem:eigenflag_graph_scalar_radical,lem:eigenflag_scalar_zero,lem:eigenflag_graph_section}
+  For a nonempty family of formal graphs with common
+  restriction and section $g:D\to A$, the reduced fibre is
+  prime and $A/\sqrt{(s)}\simeq D/(t)$. The forward map is
+  induced by every projection and the inverse by $g$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a split projection $f:A\to D$, quotient by the
+  contraction of any ideal $J$ of $D$. The section descends
+  since $fg=1$. It gives an inverse since $gf(a)-a$ is in
+  the kernel of $f$. Apply this with the prime variable
+  ideal. The projection chosen does not affect the map,
+  since the difference between any two values lies in $(t)$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_local_reduced_fibre}
+  \lean{BMSZ.Orbit.Eigenflag.local_reduced_fibre}
+  \leanok
+  \uses{thm:eigenflag_local_branches,thm:eigenflag_branches_specialize,lem:eigenflag_graph_reduced_fibre}
+  At a top matrix for a positive column $k$ at least the
+  second middle column, $\sqrt{(s)}$ in $\widehat Z$ is prime.
+  The quotient is the formal parameter ring modulo the
+  original scalar variable, with the same identification
+  on every geometric branch.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose the common orbit coordinates and the given scalar
+  polynomial. The geometric family is nonempty and has a
+  finite common section. The column calculation identifies
+  the top partition with the collapsed partition, so the
+  restrictions agree. Apply the preceding lemma.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_cokernel_length}
+  \lean{BMSZ.Orbit.Eigenflag.cokernel_length, BMSZ.Orbit.Eigenflag.cokernel_length_comp}
+  \lean{BMSZ.Orbit.Eigenflag.cokernel_length_power, BMSZ.Orbit.Eigenflag.cokernel_length_exchange}
+  \leanok
+  \uses{lem:ac_minimal_length}
+  For a multiplicative set $S\subset R$ write
+  $c(f)=\ell_{S^{-1}R}(S^{-1}\operatorname{coker} f)$,
+  allowing infinity. If $L\xrightarrow{f}M\xrightarrow{g}N$
+  are linear maps with $g$ injective, then
+  $c(gf)=c(f)+c(g)$. For injective endomorphisms $u$,
+  $c(u^r)=r c(u)$ for every $r>0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The sequence
+  \[
+    0\longrightarrow M/fL\xrightarrow{g}N/gfL
+       \longrightarrow N/gM\longrightarrow0
+  \]
+  is exact. Apply additivity of length after localization
+  and use induction for the power formula. Consequently,
+  if $f$ and $g$ are injections in opposite directions with
+  $gf=u^r$ and $fg=v^r$, then $c(u)=c(v)$. Indeed, the two
+  sums agree by commutativity, and multiplication by a
+  positive finite integer is strictly increasing even on the
+  extended natural numbers.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_lattice_length}
+  \lean{BMSZ.Orbit.Eigenflag.lattice_reverse, BMSZ.Orbit.Eigenflag.scalar_iterate_injective, BMSZ.Orbit.Eigenflag.lattice_length}
+  \leanok
+  \uses{lem:eigenflag_cokernel_length}
+  Suppose $f:M\hookrightarrow N$ is an injection of
+  $R$-modules, multiplication by $s$ is injective on $N$
+  and $s^n N\subset fM$. The lengths of $M/sM$ and $N/sN$
+  agree after any localization.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Define $g:N\to M$ by $fg(y)=s^{n+1}y$. Existence follows
+  from the bound and uniqueness from injectivity. The same
+  uniqueness gives linearity and $gf(x)=s^{n+1}x$. Both
+  $g$ and multiplication by $s$ on $M$ are injective.
+  Apply the preceding lemma with $r=n+1$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_residue_sum_length}
+  \lean{BMSZ.Orbit.Eigenflag.residue_local_length}
+  \lean{BMSZ.Orbit.Eigenflag.residue_sum_length}
+  \lean{BMSZ.Orbit.Eigenflag.scalar_length, BMSZ.Orbit.Eigenflag.scalar_length_of_quotient}
+  \leanok
+  \uses{lem:eigenflag_cokernel_length,thm:ac_class_at_point}
+  If $\mathfrak p$ is a prime ideal of $A$, the length of
+  $(A/\mathfrak p)^r$ at $\mathfrak p$ is $r$.
+  One can compute the localized length of $M/sM$ using
+  any surjective $A$-linear map with kernel $sM$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Localization of $A/\mathfrak p$ is the quotient of the
+  local ring by its maximal ideal, a simple module.
+  Split off one coordinate at a time and use additivity.
+  The second assertion follows by localizing the isomorphism
+  of the quotient with the target.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_graph_special_length}
+  \lean{BMSZ.Orbit.Eigenflag.graph_product_quotient}
+  \lean{BMSZ.Orbit.Eigenflag.graph_product_length}
+  \lean{BMSZ.Orbit.Eigenflag.graph_special_length}
+  \leanok
+  \uses{thm:eigenflag_lattice_length,lem:eigenflag_residue_sum_length}
+  Let $v:A\hookrightarrow D^I$ be a family of $r$ graphs
+  over a domain $D$, with $s$ mapping to the same nonzero
+  $t$ in each component and $t^nD^I\subseteq v(A)$.
+  If each component induces the same isomorphism
+  $A/\mathfrak p\simeq D/(t)$ for a prime $\mathfrak p$,
+  then the length of $A/(s)$ at $\mathfrak p$ is $r$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Number the components and give the product its $A$-module
+  structure through $v$. Follow reduction modulo $t$ by
+  the inverse of the common isomorphism on each factor.
+  Equality of the residue maps makes this an $A$-linear
+  surjection onto $(A/\mathfrak p)^r$ with kernel $sD^I$.
+  Multiplication by $s$ on the product is injective.
+  Apply the lattice theorem to $v$, and then the length
+  calculation for the sum of residue modules.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_local_special_length}
+  \lean{BMSZ.Orbit.Eigenflag.special_length, BMSZ.Orbit.Eigenflag.series_special_length, BMSZ.Orbit.Eigenflag.local_special_length}
+  \leanok
+  \uses{thm:eigenflag_count,thm:eigenflag_local_reduced_fibre,lem:eigenflag_graph_special_length}
+  Suppose $k>0$ and $k\ge c'_2$. At a top matrix with
+  the corrected induced columns, the full scalar fibre
+  $\widehat Z/(s)$ has generic length two if $k-c'_1$ is
+  positive odd in orthogonal type or $c'_1-k$ is positive
+  odd in symplectic type. In all other cases the length is one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the prime $\sqrt{(s)}$ computed above. In the series
+  rings the image of the given scalar polynomial is a
+  variable, hence nonzero. The common identification of
+  reductions and the uniform denominator bound allow us to
+  apply the graph length lemma. Its index set consists of
+  exactly the flags classified at the top matrix. The count
+  gives the formula for the full isometry group.
+\end{proof}

@@ -34,7 +34,7 @@ theorem full_indices (s z hz) :
 
 variable {S A : Stage} {x : ℕ} {X : Smooth A} {T : Theta S X x}
 
-theorem history_transfer [LocalAssumptions (core b)] (F : Choices (forms b).stages)
+theorem history_transfer [LocalAssumptions (core D)] (F : Choices (forms b).stages)
     (r : RowFrame T) (hr : r ∈ (scope b hAtlas t h F).fullLifts T) : r.Transfer := by
   have e := history_lines b hAtlas t h F r hr
   change TransferAt b hAtlas t h F r at hr

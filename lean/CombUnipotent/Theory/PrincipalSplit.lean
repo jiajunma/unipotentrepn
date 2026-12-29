@@ -17,7 +17,7 @@ open scoped ComplexConjugate
 open UnitaryLift (ShortExact)
 open Langlands (pull)
 namespace CharacterSpace
-variable {D : LocalData} [LocalAssumptions D] {T : Tower} {s : Kind} {z : Signs}
+variable {T : Tower} {s : Kind} {z : Signs}
     {G : Type} [Group G] {A : CharacterSpace G} {I : Type} {b : A.Block I}
     {X Y : Action G} {f : G →* T.G s z} {u : Action (T.G s z)} {J : Set I} {a : T.A}
 variable {xs : DualPart} {h : DualOrbit xs (root s)}
@@ -26,7 +26,6 @@ variable {xs : DualPart} {h : DualOrbit xs (root s)}
 namespace Principal
 variable (p : Principal r b X)
 
-omit [LocalAssumptions D] in
 theorem exists_fine : ∃ i, p.carries i := by
   have hm := (r.formula p.principal p.finite).symm.trans p.one
   by_contra h
@@ -38,7 +37,6 @@ theorem exists_fine : ∃ i, p.carries i := by
     simp [this]
   omega
 
-omit [LocalAssumptions D] in
 theorem unique_fine : ∃! i, p.carries i := by
   obtain ⟨i,hi⟩ := p.exists_fine
   exact ⟨i,hi,fun _ hj ↦ p.unique hj hi⟩
@@ -47,32 +45,32 @@ end Principal
 
 /-- Data for the split input. The Vogan identification is to be
 made on the full principal series, before the parabolic quotient. -/
-structure SplitSeries (D : LocalData) (b : A.Block I) (r : FineExterior.Family A)
+structure SplitSeries (b : A.Block I) (r : FineExterior.Family A)
     (h : DualOrbit xs (root s)) (a : Bad.PAP (badDiagram h) s) (X : Action G) where
-  chart : b.Chart D
+  chart : b.Chart
   full : Action G
   inBlock : full ∈ chart.objects
   picture : FineExterior.Model full r
   stages : GLPrincipal.Stages h a full X
 
 namespace SplitSeries
-variable (d : SplitSeries D b r h a X)
+variable (d : SplitSeries b r h a X)
 
-def comparison : Principal r b X :=
-  d.chart.compare d.inBlock d.picture d.stages.quotient
+def comparison (len : A.category.FiniteLength) : Principal r b X :=
+  d.chart.compare len d.inBlock d.picture d.stages.quotient
 
 include d in
-theorem quotient_series : ∃ w, A.Filtration b.π X w :=
-  d.chart.image d.inBlock d.stages.quotient
+theorem quotient_series (len : A.category.FiniteLength) : ∃ w, A.Filtration b.π X w :=
+  d.chart.image len d.inBlock d.stages.quotient
 
 def Vogan (M : SplitX s (nb xs s)) (view : I → M.target) : Prop :=
   ∀ w, A.Filtration b.π d.full w →
     ∀ i ∈ w.support, 0 < r.degree (b.π i) → view i = M.X (SplitX.parameter h a)
 
-theorem fine {M : SplitX s (nb xs s)} {view : I → M.target} (hv : d.Vogan M view) :
-    ∃ i, d.comparison.carries i ∧ view i = M.X (SplitX.parameter h a) := by
-  obtain ⟨i,hi⟩ := d.comparison.exists_fine
-  exact ⟨i,hi,hv _ d.comparison.principal i hi.1 hi.2⟩
+theorem fine (len : A.category.FiniteLength) {M : SplitX s (nb xs s)} {view : I → M.target} (hv : d.Vogan M view) :
+    ∃ i, (d.comparison len).carries i ∧ view i = M.X (SplitX.parameter h a) := by
+  obtain ⟨i,hi⟩ := (d.comparison len).exists_fine
+  exact ⟨i,hi,hv _ (d.comparison len).principal i hi.1 hi.2⟩
 
 end SplitSeries
 end CharacterSpace

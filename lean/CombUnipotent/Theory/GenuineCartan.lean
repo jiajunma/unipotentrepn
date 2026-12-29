@@ -26,7 +26,7 @@ def basis : Basis (Setup.positiveFrame v) :=
     (Setup.signature (s := .M) v).1 (Setup.signature (s := .M) v).2
 
 variable {D : LocalData} {I J : Type} {A : CharacterSpace S.G}
-    {b : A.Block I} {c : CharacterSpace.Block.Chart D b}
+    {b : A.Block I} {c : CharacterSpace.Block.Chart b}
     {h : DualOrbit xs (root .M)} {a : J → Bad.PAP (badDiagram h) .M} {X : J → Action S.G}
     {reg : ∀ Y ∈ A.cw, FineExterior.Regular (full S.toClassicalGroup).compact.subtype Y}
     (z : ∀ i, Split (Setup.cover v d u A reg) c h (a i) (X i))

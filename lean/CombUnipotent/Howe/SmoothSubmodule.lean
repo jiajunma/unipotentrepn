@@ -1,7 +1,6 @@
-import CombUnipotent.Howe.SmoothHead
 import CombUnipotent.Howe.InjectiveLength
-import CombUnipotent.Theory.GoodIntegralOscillatorCWTopFactor
-
+import CombUnipotent.Analysis.IntegralTenHowe
+import CombUnipotent.Theory.ClosedSubquotient
 /-! # Closed subrepresentations in the smooth tower -/
 
 noncomputable section
@@ -13,6 +12,17 @@ open scoped Classical
 open Theory.GoodIntegral.OscillatorChoice.Rallis
 open Analysis.StarExact (restricted)
 open Analysis.Symplectic.RadialGrowth
+
+variable {G : Type} [Group G]
+
+theorem maximal_exists {E : Type} [AddCommGroup E] [Module ℂ E]
+    [TopologicalSpace E] [T2Space E] {π : G →* (E →L[ℂ] E)} (h : ACC π) [Nontrivial E] :
+    ∃ N : Invariant π, MaximalIn (whole π) N := by
+  let T : Invariant π := ⟨⊥,by simp,
+    fun _ x hx ↦ by rw [show x = 0 from hx,map_zero]; exact Submodule.zero_mem _⟩
+  obtain ⟨N,_,hN⟩ := maximal_in h (show T < whole π from
+    (show (⊥ : Submodule ℂ E) < ⊤ from bot_lt_top))
+  exact ⟨N,hN⟩
 
 variable {S : ClassicalGroup} {d : S.CoverData} {X : Action S.G} (N : Invariant (operators X))
 

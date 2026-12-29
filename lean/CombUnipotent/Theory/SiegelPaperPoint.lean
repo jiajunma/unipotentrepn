@@ -76,7 +76,7 @@ theorem good_ideal (k : Parameter) :
   have he := GoodParameter.singular (b.point k (E := D) (b.realForm k).registered) (b.input k)
   exact congrArg (fun I : TwoSidedIdeal (b.stage k).R ↦ (I : Set (b.stage k).R)) he
 
-theorem good_special (r : M.Registered D) (k : Parameter) :
+theorem good_special (r : M.Registered) (k : Parameter) :
     b.Special r k = Special b k.orbit.dualOrbit k.form := by
   have hg : (b.position k r).group = (b.realForm k).chart := b.sameGroup r k 0
   unfold Catalog.Special Paper.Special Position.pull Special

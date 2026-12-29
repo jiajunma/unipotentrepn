@@ -62,11 +62,11 @@ def direct : v.sections.Single where
   actual := v.iso
 
 include v in
-theorem models (ht : twists (good xs s) s = 1)
+theorem models (len : r.p.target.category.FiniteLength) (ht : twists (good xs s) s = 1)
     (hc : Connected D (C.Unip xs s z) xs s z .I)
     (hr : Connected D (C.Residual xs s z) (good xs s) s (reduced xs s z) .I) :
     StandardSections.Models u :=
-  .direct v.direct ht hc hr
+  .direct len v.direct ht hc hr
 
 end Realized
 end OrdinaryStandards

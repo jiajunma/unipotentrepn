@@ -16,7 +16,7 @@ open FamilyBounds GoodParameter
 open Analysis.Heisenberg Analysis.SectionTen
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  (b : Catalog D M) (r : M.Registered D)
+  (b : Catalog D M) (r : M.Registered)
 
 /-- The elementary rows need only the original oscillator to be a
 nonzero locally convex space. At the origin the geometric cycle

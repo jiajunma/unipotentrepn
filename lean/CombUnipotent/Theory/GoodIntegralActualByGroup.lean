@@ -20,7 +20,7 @@ variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoi
 attribute [local instance] SiegelRegistered.assumptions
 section
 open SiegelRegistered (reduced trim)
-variable [LocalAssumptions (core b)]
+variable [LocalAssumptions (core D)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
 
@@ -48,7 +48,7 @@ theorem Assembly.of_all_characters
 
 end
 
-variable [LocalAssumptions (core b)]
+variable [LocalAssumptions (core D)]
   [LocalAssumptions (principalList b)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   [LocalAssumptions (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b)))]

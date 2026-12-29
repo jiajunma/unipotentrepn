@@ -48,7 +48,7 @@ end Row
 
 open GoodCoinvariant GoodParameter GoodOscillator
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (B : Catalog D M)
-  (r : M.Registered D) (u : LieModels B)
+  (r : M.Registered) (u : LieModels B)
 
 /-- The local multiplication chart and the two tests on the principal
 series have been removed from the catalog inputs. -/

@@ -54,9 +54,8 @@ def singleInputs := noLimits (characterInputs b hAtlas t h c w r)
 theorem single_domains :
     let E := singleInputs b hAtlas t h c w r
     E.principalGroups = ∅ ∧ E.siegel = ∅ ∧ E.scalarSeries = ∅ ∧
-    E.matchedModels = ∅ ∧ E.expansionModels = ∅ ∧ E.germs = ∅ ∧ E.topFamilies = ∅ ∧
-    E.smoothCategories = (core b).smoothCategories :=
-  ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
+    E.matchedModels = ∅ ∧ E.expansionModels = ∅ ∧ E.germs = ∅ ∧ E.topFamilies = ∅ :=
+  ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 theorem single_recover (a : LocalAssumptions (singleInputs b hAtlas t h c w r))
     (l : SingleAt b hAtlas t h c w) : LocalAssumptions (combinedList b hAtlas t h c) :=

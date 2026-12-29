@@ -207,7 +207,7 @@ open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 section Application
 
 variable {D : LocalData} {M : Models} [LocalAssumptions D] (b : Catalog D M)
-    (r : M.Registered D) (k : Parameter)
+    (r : M.Registered) (k : Parameter)
 
 /-- Only one simple enveloping-algebra submodule in the smooth space is
 needed. There is no condition here on the infinitesimal character. -/
@@ -234,13 +234,13 @@ end Application
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b) (k : Parameter)
 
-structure EvaluationData [LocalAssumptions (core (plain b))] where
+structure EvaluationData [LocalAssumptions (core (basic b))] where
   symbols : Symbols ((forms (plain b)).stage k).R
   seed : HasSeed (forms (plain b)) (registered (plain b) hAtlas) k
   evaluate : BoundaryData k ((forms (plain b)).Point (registered (plain b) hAtlas) k
     (bound (forms (plain b)) k symbols))
 
-abbrev Evaluations := ∀ [LocalAssumptions (core (plain b))], EvaluationData b hAtlas k
+abbrev Evaluations := ∀ [LocalAssumptions (core (basic b))], EvaluationData b hAtlas k
 
 def atWall (g : Evaluations b hAtlas k) : WallAt b hAtlas k := by
   intro z

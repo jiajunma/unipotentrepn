@@ -21,7 +21,7 @@ open Annihilator
 open BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  (b : Catalog D M) (r : M.Registered D)
+  (b : Catalog D M) (r : M.Registered)
 
 /-- The only remaining families are genuinely doubled, beginning
 in defining dimension two. -/
@@ -38,7 +38,7 @@ namespace Data
 variable {b r} (m : Data b r) (k : Parameter)
 include m
 
-theorem rows : GoodFibre.Data (catalog b) (registered r) where
+theorem rows : GoodFibre.Data (catalog b) r where
   smooth := smoothness m.smooth
   pairs := m.pairs
   nonzero := m.nonzero
@@ -49,8 +49,8 @@ theorem rows : GoodFibre.Data (catalog b) (registered r) where
     exact ⟨family u⟩
 
 omit m in
-abbrev scope (b : Catalog D M) (r : M.Registered D) :=
-  (GoodCharacter.catalog (catalog b)).scopeData (GoodCharacter.registered (registered r))
+abbrev scope (b : Catalog D M) (r : M.Registered) :=
+  (GoodCharacter.catalog (catalog b)).scopeData r
 
 theorem row (w : b.Wall r k) :
     Paper.Row (scope b r) (b.Special r k) (Construction.count k.xs k.s k.z) :=

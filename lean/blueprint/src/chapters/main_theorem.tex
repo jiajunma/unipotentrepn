@@ -2037,6 +2037,173 @@
   linear combinations of the last two generators.
 \end{proof}
 
+\section{Partial traces and ordered root products}
+
+\begin{definition}[Trace of a block]
+  \label{def:jams_block_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.blockSum}
+  \leanok
+  For entries $E_{ij}$ of a unital complex algebra and an
+  indexing map $a:P\to I$ from a finite set, put
+  $D_a=\sum_{i\in P}E_{a(i)a(i)}$.
+\end{definition}
+
+\begin{lemma}[Contraction in a rectangle]
+  \label{lem:jams_block_rectangle}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.diagonal_quarter, BMSZ.Theory.Paper.JAMS.Minimal.rectangle_product, BMSZ.Theory.Paper.JAMS.Minimal.rectangle_diagonal}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.diagonal_quarters, BMSZ.Theory.Paper.JAMS.Minimal.indexed_diagonal, BMSZ.Theory.Paper.JAMS.Minimal.remove_halves}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.reversed_minor, BMSZ.Theory.Paper.JAMS.Minimal.sum_reversed_minors}
+  \leanok
+  Suppose $T_{ij}=E_{ij}-\delta_{ij}/2$ satisfies the shifted
+  minors. For $a:P\to I$, $b:Q\to I$ with $|P|=p$, $|Q|=q$,
+  \[
+   \sum_{i\in P,j\in Q}E_{a(i)b(j)}E_{b(j)a(i)}
+    =(D_a-p/2)(D_b-q/2)+q(D_a-p/2)
+     +\frac14\sum_{i,j}\delta_{a(i)b(j)} .
+  \]
+  Scalars multiply the identity of the algebra.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For distinct indices the minor with reversed second pair
+  gives $E_{ij}E_{ji}=T_{ii}T_{jj}+T_{ii}$.
+  At equality the square contributes an extra $1/4$.
+  Sum in the indicated order, retaining all coincidences.
+\end{proof}
+
+\begin{theorem}[Two block polynomials]
+  \label{thm:jams_block_polynomials}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.block_polynomial, BMSZ.Theory.Paper.JAMS.Minimal.cross_polynomial, BMSZ.Theory.Paper.JAMS.Minimal.block_casimir}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.opposite_product}
+  \leanok
+  Under the hypotheses of Lemma~\ref{lem:jams_block_rectangle},
+  if $a=b$ is injective the sum is $D_a^2-p(p-1)/4$.
+  For disjoint images and $D_b=-D_a$ the ordered sum is
+  $-(D_a-p/2)(D_a-q/2)$. Both formulas include empty blocks.
+\end{theorem}
+\begin{proof}
+  \leanok
+  There are $p$ coincidences in the first case and none in
+  the second. Substitute these counts and the respective
+  traces into the rectangle identity, then expand.
+\end{proof}
+
+\section{A cyclic model for the shifted minor equations}
+
+\begin{definition}[Monomials with complex exponents]
+  \label{def:jams_monomials}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.Monomials, BMSZ.Theory.Paper.JAMS.Minimal.symbol, BMSZ.Theory.Paper.JAMS.Minimal.step}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.raise, BMSZ.Theory.Paper.JAMS.Minimal.lower, BMSZ.Theory.Paper.JAMS.Minimal.rawEntry}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.orderedProduct, BMSZ.Theory.Paper.JAMS.Minimal.shiftedEntry}
+  \leanok
+  On the free complex space with basis $u_b$ indexed by
+  $b\in\mathbb C^N$ set $X_i u_b=u_{b+e_i}$ and
+  $D_j u_b=b_j u_{b-e_j}$. Put $T_{ij}=X_iD_j$ and
+  $E_{ij}=T_{ij}+\delta_{ij}/2$. Use the ordered products
+  $X_i X_k D_j D_l$.
+\end{definition}
+
+\begin{lemma}[The two correction terms]
+  \label{lem:jams_monomial_order}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.basis_apply, BMSZ.Theory.Paper.JAMS.Minimal.lower_commute, BMSZ.Theory.Paper.JAMS.Minimal.lower_annihilates}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.exponent_delta, BMSZ.Theory.Paper.JAMS.Minimal.lower_raise, BMSZ.Theory.Paper.JAMS.Minimal.basis_ext}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.basis_nonzero, BMSZ.Theory.Paper.JAMS.Minimal.raise_commute, BMSZ.Theory.Paper.JAMS.Minimal.diagonal_product}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.normal_lower_swap, BMSZ.Theory.Paper.JAMS.Minimal.trace_shift_cancels, BMSZ.Theory.Paper.JAMS.Minimal.diagonal_shift_value}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.normal_expansion, BMSZ.Theory.Paper.JAMS.Minimal.minor_from_normal, BMSZ.Theory.Paper.JAMS.Minimal.bracket_central_add}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.zero_shift_entries, BMSZ.Theory.Paper.JAMS.Minimal.normal_upper_swap, BMSZ.Theory.Paper.JAMS.Minimal.bracket_from_normal}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.raise_symbol, BMSZ.Theory.Paper.JAMS.Minimal.lower_symbol, BMSZ.Theory.Paper.JAMS.Minimal.raise_mul}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.lower_mul, BMSZ.Theory.Paper.JAMS.Minimal.mixed_mul, BMSZ.Theory.Paper.JAMS.Minimal.raw_product}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.raw_minor, BMSZ.Theory.Paper.JAMS.Minimal.raw_bracket, BMSZ.Theory.Paper.JAMS.Minimal.shift_central}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.shifted_bracket, BMSZ.Theory.Paper.JAMS.Minimal.shift_remove, BMSZ.Theory.Paper.JAMS.Minimal.shifted_diagonal}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.shifted_kill}
+  \leanok
+  The $E_{ij}$ satisfy the matrix commutator equations.
+  For all four indices, including coincidences,
+  \[
+    T_{ij}T_{kl}-T_{il}T_{kj}
+       =\delta_{jk}T_{il}-\delta_{lk}T_{ij}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  On a basis vector the raising operators commute, the lowering
+  operators commute and $D_j X_k-X_kD_j=\delta_{jk}$. Move
+  the raising operators to the left. The fourth order terms
+  cancel in both differences, leaving one correction from each
+  product. In the commutator the two scalar shifts cancel.
+\end{proof}
+
+\begin{definition}[The action and the universal relations]
+  \label{def:jams_monomial_action}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.monomialLinear, BMSZ.Theory.Paper.JAMS.Minimal.monomialLie, BMSZ.Theory.Paper.JAMS.Minimal.monomialAction}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.unshiftedGenerator, BMSZ.Theory.Paper.JAMS.Minimal.minorRelation}
+  \leanok
+  Extend the $E_{ij}$ linearly and then to the enveloping algebra.
+  Inside the algebra subtract the half trace from each generator.
+  Form the left side minus the right side of the preceding relation
+  using these unshifted generators.
+\end{definition}
+
+\begin{theorem}[The auxiliary representation]
+  \label{thm:jams_monomial_action}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.entry_linear_add, BMSZ.Theory.Paper.JAMS.Minimal.entry_linear_single, BMSZ.Theory.Paper.JAMS.Minimal.entry_linear_smul}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.bracket_on_expansions, BMSZ.Theory.Paper.JAMS.Minimal.monomial_entry, BMSZ.Theory.Paper.JAMS.Minimal.monomial_entry_bracket}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.monomial_bracket, BMSZ.Theory.Paper.JAMS.Minimal.monomial_generator, BMSZ.Theory.Paper.JAMS.Minimal.monomial_symbol}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.unshifted_action, BMSZ.Theory.Paper.JAMS.Minimal.monomial_minor, BMSZ.Theory.Paper.JAMS.Minimal.relation_zero}
+  \leanok
+  The Lie map preserves brackets. Its enveloping algebra action
+  sends the generator $(i,j)$ to the operator
+  \[
+    u_b\longmapsto b_j u_{b+e_i-e_j}+\tfrac12\delta_{ij}u_b .
+  \]
+  Every universal relation just defined acts by zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Expand each matrix in the matrix units. Bilinearity and
+  Lemma~\ref{lem:jams_monomial_order} verify the bracket.
+  The universal property gives the required generator action.
+  Removing the scalar recovers $T_{ij}$, so the ordered
+  product computation gives the assertion.
+\end{proof}
+
+\begin{definition}[The singleton comes first]
+  \label{def:jams_initial_vector}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.singletonFirst, BMSZ.Theory.Paper.JAMS.Minimal.initialExponent, BMSZ.Theory.Paper.JAMS.Minimal.initialVector}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.initialIdeal}
+  \leanok
+  For $N=m+1$ take $v=u_{(-N/2,0,\ldots,0)}$.
+  Prepend a singleton zero to the decreasing doubled neutral
+  string of length $m$. Use the two-sided annihilator of
+  the cyclic module generated by $v$.
+\end{definition}
+
+\begin{theorem}[A proper ideal containing the relations]
+  \label{thm:jams_initial_ideal}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.leading_weight, BMSZ.Theory.Paper.JAMS.Minimal.span_kills_vector, BMSZ.Theory.Paper.JAMS.Minimal.upper_action_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.remaining_weight, BMSZ.Theory.Paper.JAMS.Minimal.cyclic_unit_nonzero, BMSZ.Theory.Paper.JAMS.Minimal.initial_nonzero}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.singleton_length, BMSZ.Theory.Paper.JAMS.Minimal.sorted_entry, BMSZ.Theory.Paper.JAMS.Minimal.initial_weight}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.singleton_weight, BMSZ.Theory.Paper.JAMS.Minimal.initial_upper, BMSZ.Theory.Paper.JAMS.Minimal.initial_eigen}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.initial_verma, BMSZ.Theory.Paper.JAMS.Minimal.mem_initial_ideal, BMSZ.Theory.Paper.JAMS.Minimal.initial_proper}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.minor_mem_initial}
+  \leanok
+  The initial vector is nonzero and satisfies the Verma
+  relations for this ordered list. Its cyclic annihilator
+  is proper and contains every shifted minor relation.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Every strictly upper entry differentiates at an exponent
+  equal to zero. The diagonal eigenvalues are $-m/2$ and
+  $1/2$ repeated $m$ times. These are exactly the weights
+  obtained by subtraction of $\rho$ from the specified
+  half parameter. Extend to the upper triangular subalgebra
+  and its defining left ideal. The identity does not kill $v$.
+  Theorem~\ref{thm:jams_monomial_action} kills every translate
+  by each relation. Comparison with the full central character
+  and transfer to the given differential remain in issue 516.
+\end{proof}
+
 \section{Compact averaging at a dual weight}
 
 \begin{theorem}[A continuous form at the same weight]

@@ -19,7 +19,7 @@ variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoi
 open GoodSiegel _root_.ACResult
 open SiegelRegistered (trim reduced)
 
-variable [LocalAssumptions (core b)]
+variable [LocalAssumptions (core D)]
     (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (F : Choices (forms b).stages)
     [LocalAssumptions (trim (scope b hAtlas t h F))]
     (e : Assembly b hAtlas t h F) (k : Parameter)
@@ -44,7 +44,7 @@ def ResultAt : Prop :=
 
 set_option maxHeartbeats 2400000 in
 theorem out_wall (p : (forms b).Wall (registered b hAtlas) k) :
-    (output b hAtlas t h F).Wall (howe b hAtlas t h F) k := by
+    (output b hAtlas t h F).Wall (registered b hAtlas) k := by
   obtain ⟨cut,g,u⟩ := p
   exact ⟨cut,g,u⟩
 
