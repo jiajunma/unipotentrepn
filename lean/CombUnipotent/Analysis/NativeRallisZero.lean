@@ -6,7 +6,7 @@ import CombUnipotent.Analysis.IntegralTenZero
 
 At an endpoint every quotient class is a scalar multiple of one vector.
 This argument applies before any family of induction data is supplied.
-It requires neither of the ordinary Howe hypotheses.
+It also proves simplicity without a bilinear Howe input.
 -/
 
 noncomputable section
@@ -80,12 +80,12 @@ theorem zero_scalar_simple (hz : S.sig.dim = 0) :
 variable {L : LocalData} [LocalAssumptions L]
   (hd : 0 < S.sig.dim → (d.scalarPair p).howePair ∈ L.howePairs)
 
-include hd h in
+include p h in
 theorem rallis_admissible :
     Admissible R.dk R.native.K.subtype (residual d.ambient) := by
   rcases Nat.eq_zero_or_pos S.sig.dim with hz|hz
   · exact d.zero_scalar_admissible h hz
-  exact d.scalar_admissible p (hd hz)
+  exact d.scalar_admissible p
 
 include hd in
 theorem rallis_simple_unitary :
@@ -94,7 +94,6 @@ theorem rallis_simple_unitary :
   rcases Nat.eq_zero_or_pos S.sig.dim with hz|hz
   · exact ⟨d.zero_scalar_simple p h hz,Orbital.haar_unitary h (OscillatorChoice.phases p)
       (Classical.choice (d.rallis_plane h)) (d.zero_scalar_admissible h hz)⟩
-  exact d.lemma_7_9_e p h (LocalAssumptions.howeClosure _ (hd hz))
-    (LocalAssumptions.howeBilinear _ (hd hz))
+  exact d.lemma_7_9_e p h (LocalAssumptions.howeBilinear _ (hd hz))
 
 end BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram

@@ -15,9 +15,9 @@ Both tables use the same 285 identifiers in source order. The following counts c
 
 |Paper|P|E|H|F|S|N|Y|T|X|Total|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-|A|51|8|44|4|0|0|3|0|1|111|
+|A|52|8|43|4|0|0|3|0|1|111|
 |C|17|0|43|14|2|1|11|2|2|92|
-|Total|68|8|87|18|2|1|14|2|3|203|
+|Total|69|8|86|18|2|1|14|2|3|203|
 
 The [geometric comparison](AC.md) follows JAMS 8.1–8.21 and 10.2. Its [step index](ac_steps.tsv) joins each proof paragraph to the paper identifiers, Lean declarations, prerequisites and issues. In (8.1) the increasing filtration uses `Fᵢ/Fᵢ₋₁` and the eventual recurrence `Fᵢ₊₁ = Fᵢ + 𝔤 Fᵢ`. This is an editorial convention, distinct from the corrections listed below.
 

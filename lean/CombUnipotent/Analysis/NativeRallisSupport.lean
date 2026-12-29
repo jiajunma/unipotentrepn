@@ -46,26 +46,33 @@ theorem lower_mem (hc : s = .Cstar) (j : Lower xs) (h : 0 < (LowerFamily.group j
 theorem characters_mem : Ordinary.characters R ∈ Z.support.characters R.G :=
   Ordinary.support_characters {R} rfl
 
-/-- The only inputs are the two ordinary Howe statements on the listed
-nonzero sources and the character independence theorem on the large group. -/
+/-- All upper and lower scalar pairs are actual normalized classical pairs. -/
+theorem support_closed (Q : GoodCoinvariant.Pair) (e : Q ∈ Z.support.howePairs) : Q.Closed := by
+  rcases e with ⟨i,rfl⟩|⟨hc,j,_,rfl⟩
+  · exact ((Z.doubled i).d.scalarPair (Z.doubled i).standard).howeClosure
+  exact ((Z.entry hc j).row.scalarPair (OscillatorChoice.standard
+    (Z.entry hc j).phases)).howeClosure
+
+/-- The remaining inputs are bilinear Howe for the listed nonzero sources
+and the character independence theorem on the large group. -/
 theorem support_iff :
     LocalAssumptions Z.support ↔
-      (∀ i, (Z.upper i).Closed ∧ (Z.upper i).Howe) ∧
+      (∀ i, (Z.upper i).Howe) ∧
       (∀ (hc : s = .Cstar) (j : Lower xs), 0 < (LowerFamily.group j).sig.dim →
-        (Z.lowerPair hc j).Closed ∧ (Z.lowerPair hc j).Howe) ∧
+        (Z.lowerPair hc j).Howe) ∧
       (Ordinary.characters R).Independent := by
   constructor
   · intro a
-    exact ⟨fun i ↦ ⟨a.howeClosure _ (Z.upper_mem i),a.howeBilinear _ (Z.upper_mem i)⟩,
-      fun hc j e ↦ ⟨a.howeClosure _ (Z.lower_mem hc j e),a.howeBilinear _ (Z.lower_mem hc j e)⟩,
+    exact ⟨fun i ↦ a.howeBilinear _ (Z.upper_mem i),
+      fun hc j e ↦ a.howeBilinear _ (Z.lower_mem hc j e),
       a.characterIndependent _ Z.characters_mem⟩
   rintro ⟨hu,hl,hi⟩
   have a := (Ordinary.support_iff {R}).mpr (by rintro T (rfl : T = R); exact hi)
-  have h (Q : GoodCoinvariant.Pair) (e : Q ∈ Z.support.howePairs) : Q.Closed ∧ Q.Howe := by
+  have h (Q : GoodCoinvariant.Pair) (e : Q ∈ Z.support.howePairs) : Q.Howe := by
     rcases e with ⟨i,rfl⟩|⟨hc,j,hj,rfl⟩
     · exact hu i
     exact hl hc j hj
-  exact {a with howeClosure := fun Q e ↦ (h Q e).1, howeBilinear := fun Q e ↦ (h Q e).2}
+  exact {a with howeClosure := Z.support_closed, howeBilinear := h}
 
 variable [LocalAssumptions Z.support]
 
