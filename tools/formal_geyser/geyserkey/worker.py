@@ -70,7 +70,8 @@ def generate(run, request, batch, width):
         save(run / "admission.json", admission)
         (run / "attempts").mkdir(mode=0o700)
         (run / "candidates").mkdir(mode=0o700)
-        rows = assign(METRICS, batch, run.name, request.get("retry"), request.get("handoff", False))
+        rows = assign(METRICS, batch, run.name, request.get("retry"), request.get("handoff", False),
+                      policy=request.get("policy"))
         save(run / "schedule.json", rows)
         route = "official_proxy" if any(r["client"] != "codex" for r in rows) else None
         # Site workers already have their own CPU allocations. Bound outstanding

@@ -1,4 +1,4 @@
-"""Persistent, single-owner, shuffled blocks for guided formalization."""
+"""Persistent single-owner reservations for guided formalization."""
 
 import fcntl
 import hashlib
@@ -21,6 +21,8 @@ MODULE = re.compile(r"[a-zA-Z][\w']*(?:\.[a-zA-Z][\w']*)*")
 SHA = re.compile("[0-9a-f]{64}")
 RUN = re.compile("[0-9a-f]{24}")
 KIMI_TRANSLATIONS = 4
+FIRST = "kimi-first-v1"
+BALANCED = "four-translations-v1"
 
 
 def translation(row):
@@ -29,7 +31,7 @@ def translation(row):
         row["status"] == "timeout" and not row.get("complete"))
 
 
-def check_kimi_round(state, previous, handoff):
+def check_kimi_round(state, previous, handoff, policy):
     """Use the archived chain, including receipts from before this policy."""
     key, route = previous["key"], previous["client"]
     run, rounds = previous["run"], 0
@@ -48,7 +50,10 @@ def check_kimi_round(state, previous, handoff):
         rounds += int(translation(row))
         run = row.get("previous")
     require(run is None, "Truncated retry chain")
-    if handoff:
+    if policy == FIRST:
+        require(handoff == (rounds >= 1),
+                "Use a Codex handoff after one failed translation. Retry transport errors first")
+    elif handoff:
         require(rounds >= KIMI_TRANSLATIONS, "Retry this Kimi route through translation four first")
     else:
         require(rounds < KIMI_TRANSLATIONS, "Four failed translations. Use a Codex handoff")
@@ -150,10 +155,12 @@ def check_repair(batch, results, handoff):
             require(row["client"] in ("kimi", "codex-kimi"), "Only failed Kimi tasks may hand off")
 
 
-def assign(state, batch, run, retry=None, handoff=False, *, preview=False):
+def assign(state, batch, run, retry=None, handoff=False, *, preview=False, policy=None):
     """Reserve all goals atomically. The submitter's optional preflight cannot claim any."""
     validate(batch)
     require(not handoff or retry, "A handoff requires a prior failed attempt")
+    require(policy is None or (batch["mode"] == "paper" and policy in (FIRST, BALANCED)),
+            "Only paper batches have a translation policy")
     with locked(state):
         ledger = state / "assignments.json"
         book = read(ledger) if ledger.exists() else {"owners": {}, "ids": {}, "pools": {}}
@@ -169,25 +176,38 @@ def assign(state, batch, run, retry=None, handoff=False, *, preview=False):
                         "A repair must name the last attempt on the same task")
                 if handoff:
                     require(previous["client"] in ("kimi", "codex-kimi"), "Only Kimi may hand off")
+                selected = previous.get("retry_policy", BALANCED)
+                if policy and policy != selected:
+                    require(handoff and policy == FIRST, "Cannot change a reserved route")
+                    selected = FIRST
                 if mode == "paper" and previous["client"] in ("kimi", "codex-kimi"):
-                    check_kimi_round(state, previous, handoff)
+                    check_kimi_round(state, previous, handoff, selected)
                 row = dict(previous, run=run, attempt=previous["attempt"] + 1, previous=retry,
                            handoff=handoff, client="codex" if handoff else previous["client"])
             else:
                 require(not previous and name not in book["ids"],
                         f"Already assigned {name}. Inspect the original run before repairing.")
-                if not pool["remaining"]:
+                selected = (policy or FIRST) if mode == "paper" else BALANCED
+                if selected == FIRST:
+                    # A dedicated reservation must never consume a pending comparison slot.
+                    pool.setdefault("open_block", pool["blocks"])
                     pool["blocks"] += 1
-                    pool["seed"] = secrets.token_hex(16)
-                    pool["distribution"] = "1:1:1"
-                    pool["remaining"] = list(BLOCK)
-                    random.Random(pool["seed"]).shuffle(pool["remaining"])
-                row = dict(id=task["id"], key=key, client=pool["remaining"].pop(), run=run,
-                           distribution=pool.get("distribution", "2:1:1"),
-                           attempt=1, block=pool["blocks"], seed=pool["seed"])
+                    allocation = dict(client="kimi", distribution="kimi-first", block=pool["blocks"])
+                else:
+                    if not pool["remaining"]:
+                        pool["blocks"] += 1
+                        pool["open_block"] = pool["blocks"]
+                        pool["seed"] = secrets.token_hex(16)
+                        pool["distribution"] = "1:1:1"
+                        pool["remaining"] = list(BLOCK)
+                        random.Random(pool["seed"]).shuffle(pool["remaining"])
+                    allocation = dict(client=pool["remaining"].pop(), seed=pool["seed"],
+                                      block=pool.get("open_block", pool["blocks"]),
+                                      distribution=pool.get("distribution", "2:1:1"))
+                row = dict(id=task["id"], key=key, run=run, attempt=1, **allocation)
                 row["first_client"] = row["client"]
             if mode == "paper":
-                row["retry_policy"] = "four-translations-v1"
+                row["retry_policy"] = selected
             book["owners"][key] = row
             book["ids"][name] = key
             result.append(row)

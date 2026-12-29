@@ -2968,6 +2968,8 @@ import CombUnipotent.Annihilator.VermaEigen
 import CombUnipotent.Annihilator.WeightLinkage
 import CombUnipotent.Annihilator.VermaTriangle
 import CombUnipotent.Annihilator.SimpleNumerator
+import CombUnipotent.Annihilator.DoubleDegree
+import CombUnipotent.Annihilator.DetectOrder
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5417,6 +5419,7 @@ import CombUnipotent.Howe.SmoothLine
 import CombUnipotent.Howe.SmoothRowHead
 import CombUnipotent.Howe.CompactSourceUnitary
 import CombUnipotent.Howe.CompactFixed
+import CombUnipotent.Howe.OneSpace
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
