@@ -911,3 +911,111 @@
   the simple families are the Kronecker symbols, which
   proves both alternatives.
 \end{proof}
+
+\begin{proposition}[The annihilator support of a virtual coherent family]
+  \label{prop:av_one_point}
+  \lean{BMSZ.Counting.Continuation.AV.classAV, BMSZ.Counting.Continuation.AV.Products.familyAV, BMSZ.Counting.Continuation.AV.classAV_subset, BMSZ.Counting.Continuation.AV.classAV_irr, BMSZ.Counting.Continuation.AV.classAV_genuine, BMSZ.Counting.Continuation.AV.Products.cutoff_iff, BMSZ.Counting.Continuation.AV.Products.regular_AV, BMSZ.Counting.Continuation.AV.Products.two_regular, BMSZ.Counting.Continuation.AV.Standards.family_AV, BMSZ.Counting.Continuation.AV.Standards.cutoff, BMSZ.Counting.Continuation.AV.Standards.cutoff_span}
+  \leanok
+  \uses{prop:av_regular_cut,prop:av_series,thm:av_simple_families,def:av_subcategory}
+  In either category let $A(z)$ be the union of
+  $\operatorname{AV}(\operatorname{Ann}X_i)$ over the
+  nonzero simple coefficients of $z$. For an actual object
+  this is the variety of its annihilator. For a coherent
+  family $\Psi$ and any regular $\eta$ in the coset,
+  \[
+     \bigcup_{\nu\in\Lambda} A(\Psi(\nu))=A(\Psi(\eta)).
+  \]
+  In particular the right side is independent of the
+  regular point. For the highest weight category the
+  entire cutoff is the span of precisely those simple
+  families whose regular dominant simple has annihilator
+  variety in the cutoff.
+\end{proposition}
+\begin{proof}
+  Take the union only after adding the coefficients of
+  equal labels. The union test for a finite composition
+  series gives the first assertion. For any set $S$ the
+  condition $A(z)\subseteq S$ says that $z$ is in the
+  corresponding simple span. This span is stable under
+  finite tensors by the PBW estimate and under projection
+  by diagonality. Two virtual shifts give the asserted
+  equality. At a regular dominant point use the simple
+  basis and its distinct labels. No nilpotent orbit
+  theorem is needed until identifying the resulting
+  varieties with Springer labels in (3.21).
+\end{proof}
+
+\begin{lemma}[Coinvariant kernel without a wall sign calculation]
+  \label{lem:av_coinvariant}
+  \lean{BMSZ.Counting.Continuation.AV.Stabilizes, BMSZ.Counting.Continuation.AV.Coefficients.retained, BMSZ.Counting.Continuation.AV.Coefficients.fibre, BMSZ.Counting.Continuation.AV.Coefficients.evaluate, BMSZ.Counting.Continuation.AV.Coefficients.descend, BMSZ.Counting.Continuation.AV.Coefficients.quotient, BMSZ.Counting.Continuation.AV.Coefficients.project, BMSZ.Counting.Continuation.AV.Coefficients.trivialMultiplicity, BMSZ.Counting.Continuation.AV.Shifts.sum_zero, BMSZ.Counting.Continuation.AV.Shifts.coinvariant_zero, BMSZ.Counting.Continuation.AV.Coefficients.fixed, BMSZ.Counting.Continuation.AV.Coefficients.kernel, BMSZ.Counting.Continuation.AV.Coefficients.surjective, BMSZ.Counting.Continuation.AV.Coefficients.rank}
+  \leanok
+  \uses{prop:av_regular_cut}
+  If $\Psi(\mu)=0$, the sum of the translates of
+  $\Psi$ by the stabilizer of $\mu$ vanishes. On every
+  invariant subspace the kernel of evaluation is exactly
+  the kernel of the coinvariant projection. If unrestricted
+  evaluation is onto, the same holds on the cutoff with
+  target the intersection of the block and the selected
+  simple span.
+\end{lemma}
+\begin{proof}
+  Choose a separating regular translate $\eta$.
+  Apply the orbit character for $\eta-\mu$ to the zero
+  value at $\mu$ and project to the block of $\eta$.
+  The result is evaluation of the stabilizer sum at $\eta$,
+  so the sum itself vanishes by regular injectivity.
+  In coinvariants this sum is the order of the stabilizer
+  times the original class. The reverse kernel inclusion
+  follows by invariance of evaluation. For surjectivity
+  lift the prescribed class in the whole space. Its
+  stabilizer average has that same value and is in the
+  cutoff by the two shifts.
+\end{proof}
+
+\begin{proposition}[Real evaluation on the cutoff, Counting 5.1]
+  \label{prop:av_coinvariant}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.wallIn, BMSZ.Counting.Continuation.AV.basalBasis, BMSZ.Counting.Continuation.AV.RealProducts.data, BMSZ.Counting.Continuation.AV.RealProducts.irreducibles, BMSZ.Counting.Continuation.AV.RealProducts.fibreBasis, BMSZ.Counting.Continuation.AV.RealProducts.prop_5_1, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.stabilizes, BMSZ.Counting.Continuation.AV.basal_inf, BMSZ.Counting.Continuation.AV.RealProducts.mem_retained, BMSZ.Counting.Continuation.AV.RealProducts.finite, BMSZ.Counting.Continuation.AV.RealProducts.prop_5_1_mk, BMSZ.Counting.Continuation.AV.RealProducts.count}
+  \leanok
+  \uses{lem:av_coinvariant,prop:av_one_point,thm:av_real_evaluation,def:av_globalization}
+  The quotient isomorphism induced by evaluation holds
+  at every $\mu$, under the inputs to Theorem 4.1 on
+  the real presentation. Under finite length and block
+  finiteness (\#41), the number of retained irreducible
+  pairs at $\mu$ is the multiplicity of the trivial
+  character of $W_\mu$ in the cutoff. The two statements
+  admit arbitrary subsets of $\mathfrak g^*$.
+\end{proposition}
+\begin{proof}
+  The full stabilizer of the point lies in the integral
+  Weyl group by the root lattice stabilizer property.
+  The two class spans have a common simple basis, so
+  their intersection has the simultaneous set of
+  retained labels as basis. Apply the kernel lemma and
+  surjectivity of 4.1. Regular injection into a finite
+  block gives finite dimension. Frobenius reciprocity
+  and finite group duality give the dimension formula.
+\end{proof}
+
+\begin{lemma}[Annihilators after localization]
+  \label{lem:av_localized}
+  \lean{BMSZ.Counting.Continuation.AV.Denominators, BMSZ.Counting.Continuation.AV.Denominators.step, BMSZ.Counting.Continuation.AV.Denominators.preserves, BMSZ.Counting.Continuation.AV.LieData.ad_path, BMSZ.Counting.Continuation.AV.LieData.localized}
+  \leanok
+  \uses{def:av_real}
+  Let $f$ be the image in the enveloping algebra of
+  an adjoint-nilpotent Lie algebra element. Suppose
+  $M\to N$ is a module map, $f$ acts injectively on $N$,
+  and a suitable power of $f$ carries each vector in $N$
+  into the image. Then
+  $\operatorname{Ann}M\subseteq\operatorname{Ann}N$.
+\end{lemma}
+\begin{proof}
+  Start with $a\in\operatorname{Ann}M$. The polynomial
+  $\exp(t\operatorname{ad} f)a$ exists by the same
+  argument as for ideal stability. Every coefficient
+  belongs to $\operatorname{Ann}M$. In descending
+  degree the commutator of each coefficient with $f$
+  already kills $N$. That coefficient commutes with $f$
+  on $N$ and kills the image of $M$. Clear denominators
+  and use injectivity. This also handles a nonzero
+  kernel of the given localization map.
+\end{proof}
