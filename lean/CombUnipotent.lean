@@ -626,6 +626,14 @@ import CombUnipotent.CountingProof.CartanWedge
 import CombUnipotent.CountingProof.CartanOrient
 import CombUnipotent.CountingProof.DualOrientation
 import CombUnipotent.CountingProof.DualVolumes
+import CombUnipotent.CountingProof.CartanMatch
+import CombUnipotent.CountingProof.SignedInduction
+import CombUnipotent.CountingProof.PositiveSpan
+import CombUnipotent.CountingProof.CartanIntertwiner
+import CombUnipotent.CountingProof.CartanPermutation
+import CombUnipotent.CountingProof.CartanExchange
+import CombUnipotent.CountingProof.CartanRealization
+import CombUnipotent.CountingProof.CartanCentralizer
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
