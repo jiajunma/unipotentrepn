@@ -7553,6 +7553,13 @@ import CombUnipotent.AC.ReesStable
 import CombUnipotent.AC.ReesProduct
 import CombUnipotent.AC.ReesDifference
 import CombUnipotent.AC.ReesInterchange
+import CombUnipotent.AC.ReesLatticeDiamond
+import CombUnipotent.AC.ReesLatticeSaturation
+import CombUnipotent.AC.ReesExactSaturation
+import CombUnipotent.AC.ReesRestrictedLayer
+import CombUnipotent.AC.ReesLatticeCuts
+import CombUnipotent.AC.ReesLatticeValue
+import CombUnipotent.AC.ReesSingleLattice
 import CombUnipotent.AC.ReesPowers
 import CombUnipotent.AC.ReesInvariant
 import CombUnipotent.AC.ReesMembership
