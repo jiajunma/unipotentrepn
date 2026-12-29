@@ -121,4 +121,21 @@ theorem chain_shift_eigenvector (n : ℕ) (x : Fin (n+1) → ℂ) (hx : x ≠ 0)
   refine Fin.cases h (fun j => ?_) i
   simpa using congrFun hz j.castSucc
 
+theorem chain_shift_kernel_range {V : Type*} [AddCommGroup V] [Module ℂ V] (n : ℕ) :
+    ker (shift (V := V) n) = LinearMap.range (slot (0 : Fin (n+1)) (V := V)) := by
+  apply Submodule.ext
+  intro x
+  constructor
+  · intro hx
+    refine ⟨x 0, ?_⟩
+    funext j
+    cases j using Fin.cases with
+    | zero => simp [slot]
+    | succ i =>
+      have h := congrFun (mem_ker.mp hx) i.castSucc
+      have hxj : x i.succ = 0 := by simpa using h
+      simp [slot, hxj]
+  · rintro ⟨v, rfl⟩
+    exact mem_ker.mpr (StringSpace.first v)
+
 end BMSZ.Counting.Analytic
