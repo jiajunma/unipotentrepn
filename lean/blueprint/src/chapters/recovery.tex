@@ -606,6 +606,117 @@ A twist keeps this signature, but can change the signs of the markings.
   case of Theorem~\ref{thm:tail_legality}.
 \end{proof}
 
+\begin{lemma}[The two program tests on the special shape]
+  \label{lem:jamsspecial}
+  \lean{BMSZ.Construction.SpecialDescent.Domain, BMSZ.Construction.SpecialDescent.on_shape}
+  \lean{BMSZ.Construction.SpecialDescent.only_special, BMSZ.Construction.SpecialDescent.empty_extension}
+  \lean{BMSZ.Construction.SpecialDescent.no_swap, BMSZ.Construction.SpecialDescent.balanced}
+  \lean{BMSZ.Construction.SpecialDescent.count_drop, BMSZ.Construction.SpecialDescent.drclift}
+  \lean{BMSZ.Construction.SpecialDescent.drclift_iff, BMSZ.Construction.SpecialDescent.historical}
+  \lean{BMSZ.Construction.SpecialDescent.programs_agree, BMSZ.Construction.SpecialDescent.endpoint_diff}
+  \leanok
+  \uses{lem:d_interval, lem:endpoint_heights, thm:legacy_ac}
+  On the shapes of Construction (3.7) in type $D$, the selected
+  branch of Counting \S10.4(b) never occurs. Put $m=c_2(\iota)$
+  and $n=c_1(\iota)$, using the one-based notation of the paper.
+  The two tests implemented by the original programs are equivalent.
+  With $m=c_1(\jmath)+1$ and $P(m,2)=c$, these tests are
+  \begin{enumerate}
+    \item the first column contains no $c$ and its suffix starting
+      at position $m$ contains no $s$,
+    \item every letter of that suffix is $r$ or $d$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  In type $D$ the entire right diagram consists of dots, and the
+  two dot diagrams agree. Hence the first $m-1$ letters in the left
+  column are dots and no subsequent letter is a dot. This proves the
+  equivalence, including the case $m=1$. The shape formulas rule out
+  $m\ge c_1(\jmath)+2$. On the default path the recursion therefore
+  uses the same single correction as the interval test.
+\end{proof}
+
+\begin{theorem}[The published tests on precisely the shapes of (3.7)]
+  \label{thm:journal_special}
+  \lean{BMSZ.Construction.SpecialDescent.columns37, BMSZ.Construction.SpecialDescent.columns_iff}
+  \lean{BMSZ.Construction.SpecialDescent.page19, BMSZ.Construction.SpecialDescent.page94}
+  \lean{BMSZ.Construction.SpecialDescent.printed_test, BMSZ.Construction.SpecialDescent.original_test}
+  \lean{BMSZ.Construction.SpecialDescent.obstruction, BMSZ.Construction.SpecialDescent.journal_gap}
+  \lean{BMSZ.Construction.SpecialDescent.collision, BMSZ.Construction.SpecialDescent.recover}
+  \lean{BMSZ.Construction.SpecialDescent.count_with_collision}
+  \leanok
+  \uses{lem:jamsspecial, thm:endpoint_rows, lem:endpoint_companion, thm:standalone_count, thm:bd_inverse}
+  Use good parity in type $D$. Impose only the following shape
+  equations, with $j$ starting at zero and missing rows set to zero,
+  \[
+    c_{j+1}(\iota)=\left\lfloor\frac{r_{2j+1}+1}{2}\right\rfloor,\qquad
+    c_{j+1}(\jmath)=\left\lfloor\frac{\max(0,r_{2j+2}-1)}2\right\rfloor .
+  \]
+  A painting satisfying the test on p.~19 of Construction but
+  failing the test on p.~94 of Counting exists exactly when
+  $r_2=r_3>0$ and $r_1\ge r_2+4$. In this case the count of
+  Theorem~\ref{thm:standalone_count} holds for every legal selection
+  and the printed descent in Construction has a collision on the
+  displayed special shapes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The displayed column lengths characterize the empty-selection
+  diagrams by extensionality. The height equality $m=c_1(\jmath)+1$
+  is equivalent to $r_2=r_3>0$ by parity. In particular this pair
+  is balanced and cannot be selected. Apply Lemma~\ref{lem:d_interval}
+  and Theorem~\ref{thm:endpoint_rows}. The companion of
+  Lemma~\ref{lem:endpoint_companion} has the same two diagrams,
+  signature and zero epsilon. The two interval outputs differ.
+  The printed first tail contains two $c$'s in a single column.
+  Keeping the interval test recovers the input from the preceding
+  painting, signature and epsilon. The count follows independently
+  by the change of shape in Theorem~\ref{thm:standalone_count}.
+\end{proof}
+
+\begin{proposition}[Effect of the printed rule on Construction, Theorem 2.4(b)]
+  \label{prop:printed_D_map}
+  \lean{BMSZ.Construction.PrintedD.mem, BMSZ.Construction.PrintedD.form, BMSZ.Construction.PrintedD.ext}
+  \lean{BMSZ.Construction.PrintedD.down_spec, BMSZ.Construction.PrintedD.down_eq, BMSZ.Construction.PrintedD.same_step}
+  \lean{BMSZ.Construction.PrintedD.step_iff, BMSZ.Construction.PrintedD.interval_injective}
+  \lean{BMSZ.Construction.PrintedD.factors, BMSZ.Construction.PrintedD.collision}
+  \lean{BMSZ.Construction.PrintedD.failure_rows, BMSZ.Construction.PrintedD.failure_53}
+  \leanok
+  \uses{thm:endpoint_rows, thm:bd_inverse}
+  For good parity in type $D$ with $r_2=r_3>0$ and $r_1\ge r_2+4$,
+  there is a signature for which the parametrization defined by
+  the printed rule in Construction~3.14 and (3.15)--(3.16) fails
+  to be injective. This holds for every choice of the operations
+  on isomorphism classes in the recursion. For $(5,1,1,1)$ one
+  such signature is $(5,3)$. With the interval rule, at every
+  fixed signature, the tuple entering the recursion determines
+  the label uniquely.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Write $z$ for the signature and $\delta$ for the final determinant
+  exponent. The map in Construction~(5.1) factors, at fixed $z$,
+  through
+  \[
+    ((\tau,\wp),\delta)\longmapsto
+    (\nabla\tau,\nabla\wp,\varepsilon_\tau,\delta).
+  \]
+  Indeed, the first two entries fix the preceding representation
+  and its group. The group pair fixes the normalized lift in
+  (3.16), by Section~6.1 of Construction. The two remaining entries
+  specify both twists. Theorem~\ref{thm:endpoint_rows} supplies
+  the collision, even with the empty primitive choice and
+  $\delta=0$. For the stated partition the two left diagrams,
+  given by columns, are $(rcd,c)$ and $(srd,r)$. Both give the
+  one-cell diagram $r$. Testing the whole interval preserves $c$
+  in the first descent. In general $\wp$ is recovered by the
+  index shift, and Theorem~\ref{thm:bd_inverse} recovers the painting.
+  Inequivalence of the resulting representations also requires
+  the cycle comparison and Howe duality. This argument does not
+  change the number of labels used in Counting, Theorem~2.27.
+\end{proof}
+
 \begin{theorem}[The selected shapes in Counting]
   \label{thm:selected_endpoint_rows}
   \lean{DualPart.OddSwap.Exchange.endpoint, DualPart.OddSwap.Exchange.excluded, DualPart.pairShiftD_excluded}
