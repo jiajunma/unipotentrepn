@@ -1862,3 +1862,92 @@ of coinvariants have the Hausdorff quotient topology.
   by continuity. Thus the vector $y$ provided by division
   satisfies $P_V(Ty-x)=0$ at every type, so $Ty=x$.
 \end{proof}
+
+\section{Division estimates at the two quaternionic parameters}
+
+\begin{lemma}[The shifted noncompact step]
+  \label{lem:native_rallis_spectrum_step}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.norm_at_one, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.dual_ratio, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.reciprocal_move}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.side, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Switch, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Tangent}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.tangent, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.map_tangent, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.extra}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.correction}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.step, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.extra_pair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.combine}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.ladder, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.transport}
+  \leanok
+  \uses{thm:native_rallis_spectrum_range}
+  Put $k=2n$. On the common compact picture the two raising
+  operators applied to a skew polynomial $p$ are represented,
+  up to the same factor of two, by the previously computed
+  direction $D_i p$ and by $D_i p-E_i p$, where $E_i$ is
+  the skew entry for the $i$th pair. An intertwiner carries
+  the step in its source to that in its target.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The normalized powers are $n$ and $n-1$. On a graph arc with
+  denominator $d$, test the compact formula on the constant one
+  to recover the determinant modulus $\lvert d\rvert^{-1}$.
+  Thus the reciprocal translate is the original translate times
+  $\lvert d\rvert$. Its derivative contributes
+  $\operatorname{Re}(-2cZ_i)$ times the initial value.
+  Combining $c=1$ and $c=\mathrm i$ with coefficients $1,-\mathrm i$
+  gives $-2 Z_i$. The skew entry evaluates to $Z_i$.
+  Test the derivatives by all continuous linear functionals to
+  pass them through the intertwiner.
+\end{proof}
+
+\begin{lemma}[Adjacent coefficients including the walls]
+  \label{lem:native_rallis_spectrum_recurrence}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.stepWeight, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.step_skew, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.sub_coefficient}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.step_coefficient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.edge_detect}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Recurs, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.atLabel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.atLabel_eq}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.recurrence}
+  \leanok
+  \uses{lem:native_rallis_spectrum_step,lem:native_rallis_spectrum_diagonal}
+  For a dominant integral label $x$ and a dominant neighbour
+  $y=x+e_i$, let $z=x_i-2i$ with indices starting at zero.
+  The scalar map from exponent $n$ to exponent $n-1$ satisfies
+  $z c_y=(z-1)c_x$. In the reverse direction
+  $(z-1)c_y=z c_x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use adjacent highest polynomials $p,q$ in the same shift.
+  The Fischer coefficient against $q$ of the first step is
+  $z$ times that of $E_i p$, and for the other step the factor
+  is $z-1$. The latter entry pairing is nonzero by positivity of
+  the adjacent derivative. Pull the kernel of $P_y$ back to
+  polynomials. It is stable under the row operators and contains
+  the difference of the two scaled steps. A nonzero coefficient
+  would put $q$ in that kernel by the highest vector test,
+  contrary to its nonzero image in the $y$ component.
+\end{proof}
+
+\begin{theorem}[Polynomial division bound]
+  \label{thm:native_rallis_spectrum_growth}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.offset, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.weight, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.offset_ne}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.weight_ne, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.weight_step, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.scale}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.scale_ne, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.constant_step, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.constant_link}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.offset_size, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.scale_size, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.division_growth}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Synthesis, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.polynomial_division, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.closed_of_synthesis}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.images}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.strict_of_synthesis}
+  \leanok
+  \uses{lem:native_rallis_spectrum_recurrence,thm:native_rallis_star_operators,thm:native_rallis_spectrum_range}
+  Both inverse multipliers, set to zero on zero components, satisfy
+  $\lvert c_x^{-1}\rvert\le M(1+\lVert x\rVert)^n$.
+  Realization of compact multipliers of this order on the smooth
+  scalar series implies the strict sequence of Lemma 7.9(d).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Let $P(x)$ be the product of the nonzero integers $x_i-2i-1$.
+  The recurrence makes $c_xP(x)$ constant along every regular
+  edge in the forward case and $c_x/P(x)$ constant in the
+  reverse case. There are $2n+1$ connected components with known
+  scalar representatives. Bound the inverses of their constants
+  by their finite sum of absolute values. Each factor of $P$ has
+  absolute value between one and $(2n+2)(1+\lVert x\rVert)$.
+  Apply the division criterion after transporting both maps
+  through the common compact picture.
+\end{proof}

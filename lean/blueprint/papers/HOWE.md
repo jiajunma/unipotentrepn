@@ -607,3 +607,36 @@ on each part. These are conditional applications at the same good
 parameter or orbit as the original statements. The smooth chart
 identification, independent transfer on the given rows and other
 inputs are explicit in the Lean statements.
+
+## The paired Hom space and the source convention
+
+The Hom in the realreductivegroups manuscript at `Tpf-smooth` has
+two outputs. We take the target first to match the action on the
+oscillator. For [#181](https://github.com/jiajunma/unipotentrepn/issues/181)
+[paired_howe](../../CombUnipotent/Howe/PairedDuality.lean) proves
+multiplicity at most one and uniqueness in both directions with
+the completed projective product of the simple factors. The
+[label graph](../../CombUnipotent/Howe/PairedLabels.lean) is a
+bijection on the two projections of the occurrence relation. The
+range includes rank zero and uses the actual two covers.
+
+We retain Howe's first surviving degree and two cyclic generation
+arguments. [Separation](../../CombUnipotent/Howe/TensorDetection.lean)
+uses finite compact convolutions on a single factor. The finite rank
+formula extends from elementary tensors by continuity. The separating
+compact coefficients then recover each value at the identity.
+[Two families of slices](../../CombUnipotent/Howe/PairSlices.lean)
+can therefore detect all maps out of the oscillator. The
+[paired image](../../CombUnipotent/Howe/PairGraph.lean)
+gives a proper closed invariant relation, to which the same strict
+projections as in HW20 apply.
+
+[Contraction](../../CombUnipotent/Howe/PairedContraction.lean)
+with an explicitly specified smooth contragredient gives an injection
+into the invariant bilinear maps used for JAMS (3.16). Associativity of
+completed products gives joint continuity without a topology on the
+whole algebraic dual. Recovering a paired map from a bilinear map
+is the converse question in
+[#186](https://github.com/jiajunma/unipotentrepn/issues/186).
+Single-sided automatic continuity and nonvanishing at a prescribed
+level are separate questions.
