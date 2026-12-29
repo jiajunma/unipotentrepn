@@ -23,7 +23,7 @@ are three different measures of progress.
 | [#499](https://github.com/jiajunma/unipotentrepn/issues/499) | Series on the original phased residual proved | [Ambient series](../../CombUnipotent/Howe/GeneratedAmbient.lean) uses the two proved chain conditions on that object. |
 | [#500](https://github.com/jiajunma/unipotentrepn/issues/500) | Natural character on a Siegel problem proved | [Local bound](../../CombUnipotent/Howe/ScalarChains.lean) gives both chain conditions on the specified plane. Further generators remain open. |
 | [#393](https://github.com/jiajunma/unipotentrepn/issues/393) | The length field and category list retired | [Tower series](../../CombUnipotent/Theory/TowerFromPairs.lean) and [real category](../../CombUnipotent/Theory/GoodCoinvariantScoped.lean) use the input chart on valid signatures. #437 and #439 keep separate questions about other categories. |
-| [#312](https://github.com/jiajunma/unipotentrepn/issues/312) | Statement and reduction checked | [JAMS Theorem 2.1](../../CombUnipotent/Theory/JAMSUnitarity.lean) has no registration parameter. JAM1–JAM3 cover its matrix and ideal definitions and both equivalences. The independent import audit (4892137) also checked that the [unfinished proof](../../Drafts/JAMS21.lean) has exactly this type. Only the draft uses `sorryAx`. The ideal comparison (#313), linear (#320), unitary (#321) and classical proofs (#322) remain open under #19. |
+| [#312](https://github.com/jiajunma/unipotentrepn/issues/312) | Statement and reduction checked | [JAMS Theorem 2.1](../../CombUnipotent/Theory/JAMSUnitarity.lean) has no registration parameter. JAM1–JAM3 cover its matrix and ideal definitions and both equivalences. The independent import audit (4892137) also checked that the [unfinished proof](../../Drafts/JAMS21.lean) has exactly this type. Only the draft uses `sorryAx`. The ideal comparison is proved in #313. The linear (#320), unitary (#321) and classical proofs (#322) remain open under #19. |
 | [#333](https://github.com/jiajunma/unipotentrepn/issues/333) | Proved | [The action of the full group](../../CombUnipotent/Theory/JAMSFullGroupTests.lean) and [its invariant kernel](../../CombUnipotent/Theory/JAMSInvariantKernel.lean) include the determinant-negative orthogonal component and the determinant cover. The full center equals the fixed algebra in type A. In general only the inclusion of invariants in the center is asserted. |
 | [#345](https://github.com/jiajunma/unipotentrepn/issues/345) | Proved | [The type A kernel](../../CombUnipotent/Theory/JAMSLinearCentralKernel.lean), [Weyl orbit](../../CombUnipotent/Theory/JAMSLinearWeyl.lean) and [four rows](../../CombUnipotent/Theory/JAMSLinearRows.lean) use the upper triangular Verma module and half-neutral list in each valid dimension. The converse with the maximal annihilator is tracked in #358. |
 | [#360](https://github.com/jiajunma/unipotentrepn/issues/360) | Proved | [Uniqueness](../../CombUnipotent/Theory/JAMSDifferentialUnique.lean) and substitution on the [two linear](../../CombUnipotent/Theory/JAMSLinearDifferential.lean) and [two unitary](../../CombUnipotent/Theory/JAMSUnitaryDifferential.lean) actions include all ranks and signatures. The existence of a differential is a separate condition. |
@@ -59,7 +59,7 @@ are three different measures of progress.
 | [#555](https://github.com/jiajunma/unipotentrepn/issues/555) | Proved | [The ideal](../../CombUnipotent/Theory/JAMSOrbitIdeal.lean) depends only on the invariant character. [It is greatest](../../CombUnipotent/Theory/JAMSOrbitGreatest.lean) over that character, and [its containment in the action kernel](../../CombUnipotent/Theory/JAMSOrbitTests.lean) is equivalent to the cyclic test in every admissible row. |
 | [#584](https://github.com/jiajunma/unipotentrepn/issues/584) | Proved | [The lifted polar axis](../../CombUnipotent/Theory/JAMSNativePolarPath.lean) and [the operator image](../../CombUnipotent/Theory/JAMSNativeCompactImage.lean) give [unitarity](../../CombUnipotent/Theory/JAMSNativeZeroUnitary.lean) for a simple smooth moderate action with zero Lie action in one adapted basis. |
 | [#585](https://github.com/jiajunma/unipotentrepn/issues/585) | Proved | [The principal strings](../../CombUnipotent/Theory/JAMSPrincipalList.lean) give [the shift](../../CombUnipotent/Theory/JAMSPrincipalShift.lean) and [zero weight](../../CombUnipotent/Theory/JAMSPrincipalWeight.lean) in B, D, D*, C and C*. [The first metaplectic entry](../../CombUnipotent/Theory/JAMSPrincipalEntries.lean) differs by one in positive size. |
-| [#313](https://github.com/jiajunma/unipotentrepn/issues/313) | Full-center theorem proved | [Duflo for the three matrix families](../../CombUnipotent/Theory/JAMSDuflo.lean) holds at every full central character (#353). [The stable ideal and annihilator test](../../CombUnipotent/Theory/JAMSFullKernel.lean) follow when the two kernels coincide. The full group test and the type A central character are proved (#333, #345). The four type A rows now have the annihilator comparison on the original differential (#358). The greatest ideal over any restricted character is proved for the full group (#381). For the six other signatures, the invariant kernels and the stable annihilator comparisons on nonzero modules are proved (#449). The metaplectic half-trace normalization is checked in #522. Identifying the ten tests on the original smooth actions remains open. |
+| [#313](https://github.com/jiajunma/unipotentrepn/issues/313) | Proved on all ten groups | [Duflo for the three matrix families](../../CombUnipotent/Theory/JAMSDuflo.lean) holds at every full central character (#353). [The stable ideal and annihilator test](../../CombUnipotent/Theory/JAMSFullKernel.lean) follow when the two kernels coincide. The full group test and the type A central character are proved (#333, #345). The four type A rows now have the annihilator comparison on the original differential (#358). The greatest ideal over any restricted character is proved for the full group (#381). For the six other signatures, the invariant kernels and the stable annihilator comparisons on nonzero modules are proved (#449). The metaplectic half-trace normalization is checked in #522. The [full comparison](../../CombUnipotent/Theory/JAMSAnnihilator.lean) uses the unique derivatives from #535 and #561, both signs from #552 and the paper ideal from #555. [The equivalent statement of Theorem 2.1](../../CombUnipotent/Theory/JAMSTheoremIdeal.lean) retains unitarity as the goal. |
 | [#321](https://github.com/jiajunma/unipotentrepn/issues/321) | Definite signatures, single rows and odd covered sizes proved | [Theorem 2.1 on the compact groups](../../CombUnipotent/Theory/JAMSCompact.lean) covers every partition for both phases when either index vanishes (#339). The reduction in #370 leaves the signatures with both indices positive and at least two rows. In odd size there is no genuine special action on the cover (#483). The type A ideal comparison is proved in #358. |
 | [#483](https://github.com/jiajunma/unipotentrepn/issues/483) | The lifted scalar circle in every signature | [Normalization and the odd obstruction](../../CombUnipotent/Theory/JAMSOddGenuine.lean) give determinant one and phase one representatives for the operators in positive size. Odd size excludes all genuine special actions on the cover. |
 | [#490](https://github.com/jiajunma/unipotentrepn/issues/490) | Proved in both directions | [The Cayley comparison](../../CombUnipotent/Theory/JAMSCayleyImage.lean) identifies the full determinant one image and checks the height in the signature coordinates. The lift to the two groups is in #492. |
@@ -293,6 +293,19 @@ The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
 
+For #313, GJFN2 covers four definitions and six theorems at `295613235659`.
+This replay supersedes GJFN1 (4896628) after changes in 98 dependencies
+on main including removal of the smooth length field (#393 and #436).
+Job 4896762 checked strict coverage, the expected theorem types, imported
+axioms, the blueprint and all 50 registered fields. The dependency search
+in types and values for `annihilator_iff` reached 7,270 project constants
+in 911 modules. For `theorem21_ideal_iff` it reached 7,278 in 915 modules.
+Neither search reached the registration module, LocalData or LocalAssumptions.
+The only axioms were propext, Classical.choice and Quot.sound. Job 4896909
+matched the sources, fresh results and authors. Job 4896703 checked the
+author tool on the two exact namespaces and the previously credited proofs.
+The ideal and derivative comparison leaves unitarity open in #320–#322.
+
 For #585 the principal lists include the singleton in the even orthogonal partition at positive rank and the rank-zero cases. GJPR1 checks eight theorems. The declarations use twice the half-neutral parameter and compare every slot with twice rho. Job 4896682 checked strict coverage, the eight expected types, all imported axioms and the chapter at `3584d74f43b6`. Job 4896714 compared the sources, replay and proof credits. Membership and unitarity in the five rows are the application in #605.
 
 For #584 the finite kernel and the actual compact subgroup are those of the native cover. Every operator comes from the compact subgroup without a connectedness restriction. The resulting form is on the original simple action. GJZP1 checks four theorems. Job 4896623 checked strict coverage, the four expected types, all imported axioms and the chapter at `6b7ad4b0ea41`. Job 4896664 compared the sources, replay and proof credits. The zero differential hypothesis is the remaining condition for the principal application in #605.
@@ -387,7 +400,7 @@ projection, the flag and the conditional equality of the cyclic left
 ideals. Job 4894049 at 7faac80d24d7 checked all 26 prescribed theorem
 types, the imported axioms and the 33 blueprint declarations. Job
 4894064 checked both final snapshots and attribution. The positive
-system and its half sum still have to be identified in #313.
+system and its half sum are identified in #413, #434 and #449.
 
 The type A comparison in #358 uses the derivative on the same action.
 GJS2 covers 16 theorems at c7c5f5101bc7. The earlier GJS1 snapshot was
@@ -395,7 +408,7 @@ superseded because seven imported sources changed on main, including
 the removal of registered inputs. Only GJS2 supplies final evidence.
 Job 4893955 checked all 16 expected types, the imported axioms and the
 new blueprint references. Job 4894043 verified the source and proof
-attribution. The general smooth differentiation problem remains in #313.
+attribution. The subsequent smooth existence results are #535 and #561.
 
 For #374 the comparison on [the given ambient oscillator](../src/chapters/good_integral_cw_subquotients.tex) is the identity on its space and uses `linear_op` on every operator, including the covering kernel. The two [reviewed translations](howe_authors.tsv) passed job 4893466. HWA1 isolates the matrix transport from a choice of appearing parameter. HWA2 follows it through the diagram and character applications. HWA3 repeats those 42 declarations because integrating #351 changed their dependencies. Job 4893741 on 5b8f3717a5 built and audited 144,444 declarations in 10,994 modules. The reader checked 5,604 tags in 571 chapters. Its type and field check on 39 theorems found no registered paths for the ambient assertions, `actual_howe` or `lower_tests`. The closed-image argument still invokes `characterIndependent` and `smoothFinite`. At this revision `raw_upper` uses Duflo, `raw_comparison` also uses character independence and the `raw_tests` wrapper still forwards the preliminary instances. Such forwarding is not a proof of their fields. See #365 for the oscillator tests and #391 for the catalog pairs. All listed replays were fresh with only the permitted kernel axioms.
 
@@ -427,8 +440,8 @@ by #340 was changed to JAMSAdjointGenerators. GJM14 covers its affected
 imports and the final applications. After the upstream merge GJM15 covers
 eight more modules with changed dependencies. The remaining import closures
 were compared byte for byte. GJM12 is superseded in full. GJM13 was
-withdrawn before it started. The four central character statements still
-require the separate ideal and differential comparisons in #313.
+withdrawn before it started. The four central character statements feed the
+ideal and differential comparisons proved in #313.
 
 For #315, [source recovery](../src/chapters/good_packet.tex) on
 the normalized smooth tower uses the actual source direction of duality.
@@ -763,6 +776,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | GJOI1 | 943109d29da7 | 6 | 14 | The character on the full fixed algebra, its greatest proper stable ideal, independence of a lift and the two annihilator inclusions on the ten groups. Fresh job 4896320, request 0b2790039801470c96b59844fbc1f5fa. |
 | GJZP1 | 7ac4d15a174e | 3 | 4 | Polar factorization on the native cover, triviality on all one-parameter subgroups, compact operator image and unitarity in arbitrary real rank at zero differential. Fresh job 4896615, request 17e254e9757e408992d85a7488ef0e15. |
 | GJPR1 | 68f54fe60381 | 4 | 8 | Principal standard strings, zero padding and dimension, vanishing of the five shifted highest weights, and the exceptional first metaplectic entry. Fresh job 4896673, request 7adbcaa3966b4f919b2e18506c7ae340. |
+| GJFN2 | 295613235659 | 5 | 10 | The original test and the invariant ideal on the same action, all ten groups, the adapted basis equivalence and the corresponding unitarity assertion. Fresh job 4896875, request 281602e3efa746f48e4f7da103016440. |
 | AC49 | 577a476be3 | 3 | 21 | [K2a](ac/strictness.md#k2a-local-algebra-for-the-lean-proof), independent source coordinates, the actual quadratic derivative and the flat open at small excess. Fresh job 4894754, request 38d95a2e896e43a288346234db10dd7a. |
 | AC48 | 32af6f34c1 | 5 | 17 | [K2a](ac/strictness.md#k2a-local-algebra-for-the-lean-proof), tensor injectivity and first graph homology on a principal open. Fresh job 4894784, request eecd2074c57649058d055d1bf51fd860. |
 | AC61 | e18e44f8d4 | 11 | 33 | [Exactness on the top](../../CombUnipotent/AC/BalancedKernel.lean), [every layer](../../CombUnipotent/AC/LayerIdentity.lean), [integral equality](../../CombUnipotent/AC/SmallExcessIdentity.lean), [two projections](../../CombUnipotent/AC/FullIdentity.lean) and [all signatures](../../CombUnipotent/AC/GoodSignatures.lean). Fresh job 4896278, request c07faefa37504a53873454daac700c39. |
