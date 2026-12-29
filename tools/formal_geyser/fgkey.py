@@ -16,7 +16,7 @@ import time
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from geyserkey.queue import (METRICS, RUN, SHA, assign, check_repair, digest, locked, read,
+from geyserkey.queue import (BALANCED, FIRST, METRICS, RUN, SHA, assign, check_repair, digest, locked, read,
                              require, save, sha, validate)
 
 HOME = Path.home()
@@ -153,7 +153,8 @@ def start(args):
     run_id = secrets.token_hex(12)
     # Catch stale retries and duplicates before submitting. The worker performs
     # the authoritative reservation after the task hub has admitted this batch.
-    assign(METRICS, batch, run_id, args.retry, bool(args.handoff), preview=True)
+    policy = {"kimi-first": FIRST, "balanced": BALANCED}.get(args.policy)
+    assign(METRICS, batch, run_id, args.retry, bool(args.handoff), preview=True, policy=policy)
     run = private(private(STATE) / run_id)
     save(run / "batch.json", batch)
     issues = None
@@ -164,7 +165,7 @@ def start(args):
     request = dict(batch=digest(batch), issues=issues, project=str(project), revision=rev,
                    python=sys.executable, cpus=args.cpus, client_cpus=args.client_cpus, minutes=args.minutes, timeout=args.timeout,
                    group=args.group, site_concurrency=args.site_concurrency, concurrency=args.concurrency, retry=args.retry, handoff=bool(args.handoff),
-                   mode=batch["mode"], issue=batch.get("issue"))
+                   mode=batch["mode"], issue=batch.get("issue"), policy=policy)
     save(run / "request.json", request)
     return submit(run, "generate")
 
@@ -193,6 +194,8 @@ def main():
     job.add_argument("--site-concurrency", type=int, default=4, help="maximum site jobs")
     job.add_argument("--timeout", type=int, default=600, help="model and file timeout in seconds")
     job.add_argument("--group", default="fgkey-bmsz")
+    job.add_argument("--policy", choices=("kimi-first", "balanced"),
+                     help="new paper tasks use kimi-first by default. Repairs inherit their policy")
     action = job.add_mutually_exclusive_group()
     action.add_argument("--handoff", help="send only failed Kimi tasks from this run to Codex")
     action.add_argument("--retry", help="repaired tasks from one failed run, on their original client")

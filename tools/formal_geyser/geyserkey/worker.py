@@ -12,7 +12,7 @@ from .queue import (METRICS, assign, candidate, digest, prompt, proof_term, read
                     validate)
 
 
-def translate(run, batch, task, assignment, request, route):
+def translate(run, batch, task, assignment, request):
     started = time.time()
     client = assignment["client"]
     message = prompt(batch, task)
@@ -25,10 +25,8 @@ def translate(run, batch, task, assignment, request, route):
         if client == "codex":
             result = clients.codex(message, run, task["id"], request["python"],
                                    request["group"], request["timeout"])
-        elif route == "tls_ok":
-            result = clients.moonshot(client, message, request["timeout"])
         else:
-            result = dict(error="official_proxy_tls_failed", model=clients.KMODEL)
+            result = clients.moonshot(client, message, request["timeout"])
         text = result.pop("answer", "")
         row.update(result)
         if row["complete"]:
@@ -72,9 +70,10 @@ def generate(run, request, batch, width):
         save(run / "admission.json", admission)
         (run / "attempts").mkdir(mode=0o700)
         (run / "candidates").mkdir(mode=0o700)
-        rows = assign(METRICS, batch, run.name, request.get("retry"), request.get("handoff", False))
+        rows = assign(METRICS, batch, run.name, request.get("retry"), request.get("handoff", False),
+                      policy=request.get("policy"))
         save(run / "schedule.json", rows)
-        route = clients.kimi_preflight() if any(r["client"] != "codex" for r in rows) else None
+        route = "official_proxy" if any(r["client"] != "codex" for r in rows) else None
         # Site workers already have their own CPU allocations. Bound outstanding
         # site jobs independently so they never occupy the local Kimi slots.
         count = request["concurrency"]
@@ -83,7 +82,7 @@ def generate(run, request, batch, width):
             pending = []
             for task, row in zip(batch["tasks"], rows, strict=True):
                 pool = site if row["client"] == "codex" else local
-                pending.append(pool.submit(translate, run, batch, task, row, request, route))
+                pending.append(pool.submit(translate, run, batch, task, row, request))
             results = [f.result() for f in as_completed(pending)]
         results.sort(key=lambda row: row["id"])
         return results

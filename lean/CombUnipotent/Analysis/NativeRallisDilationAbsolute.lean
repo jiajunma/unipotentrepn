@@ -49,18 +49,17 @@ theorem attenuated_seed (m : ℕ) (f : C(R.native.K,ℂ)) (D E : ℝ) (j : ℕ)
     (mul_le_mul (f.norm_coe_le_norm _) (l.norm_coe_le_norm _) (norm_nonneg _) (norm_nonneg _))
     (pow_nonneg hx _)
 
-variable {v : MarkedCycle} (hs : Setup s xs q)
-  (hv : v ∈ fibreSpan s.dual (DualPart.momentDescent xs (q.1+q.2)) q)
-  (hψ : u.frame.native.Natural ψ)
+section
+variable {t : ℝ} (hψ : PowerControl ψ t)
 
-include hs hv hψ in
-theorem absolute_bounds {m : ℕ} (hm : dualPower s xs + 1 ≤ (m : ℝ))
+include hψ in
+theorem absolute_bounds_of_control {m : ℕ} (hm : t + 1 ≤ (m : ℝ))
     (hy : Attenuated B y e m) :
     ∃ H : ℝ, 0 ≤ H ∧ ∀ n,
       (∫ x, ‖scaled B y n x‖ ∂R.dk) ≤ H ∧
       (∫ x, ‖scaled B y n x‖ * displacement e x ∂R.dk) ≤ (1/2:ℝ)^n * H := by
   obtain ⟨W,hW,hw⟩ := hy
-  obtain ⟨L,hL,h⟩ := both_upper e hs hv hψ hm
+  obtain ⟨L,hL,h⟩ := both_upper_of_control e hψ hm
   have hp := (regularity e).2.2.1
   refine ⟨L*W*R.dk.real Set.univ,by positivity,fun n ↦ ⟨?_,?_⟩⟩
   · have ht := abs_bound B y hψ.continuous n (fun _ ↦ 1) continuous_const
@@ -76,6 +75,20 @@ theorem absolute_bounds {m : ℕ} (hm : dualPower s xs + 1 ≤ (m : ℝ))
     (norm_nonneg _)) (hp z)).trans ?_
   rw [← mul_assoc,mul_right_comm _ W,← mul_assoc]
   exact mul_le_mul_of_nonneg_right (h n p x z hz).2 hW
+
+end
+
+variable {v : MarkedCycle} (hs : Setup s xs q)
+  (hv : v ∈ fibreSpan s.dual (DualPart.momentDescent xs (q.1+q.2)) q)
+  (hψ : u.frame.native.Natural ψ)
+
+include hs hv hψ in
+theorem absolute_bounds {m : ℕ} (hm : dualPower s xs + 1 ≤ (m : ℝ))
+    (hy : Attenuated B y e m) :
+    ∃ H : ℝ, 0 ≤ H ∧ ∀ n,
+      (∫ x, ‖scaled B y n x‖ ∂R.dk) ≤ H ∧
+      (∫ x, ‖scaled B y n x‖ * displacement e x ∂R.dk) ≤ (1/2:ℝ)^n * H :=
+  absolute_bounds_of_control B y e (power_control hs hv hψ) hm hy
 
 end DilationCoordinates
 end BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange
