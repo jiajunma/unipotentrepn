@@ -2894,6 +2894,7 @@ import CombUnipotent.Annihilator.OrbitHeight
 import CombUnipotent.Annihilator.OrbitDrop
 import CombUnipotent.Annihilator.OrbitLeading
 import CombUnipotent.Annihilator.DominantModules
+import CombUnipotent.Annihilator.VermaGenerator
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar
@@ -2933,6 +2934,7 @@ import CombUnipotent.Annihilator.AdjointHeight
 import CombUnipotent.Annihilator.TopPiece
 import CombUnipotent.Annihilator.OrbitEquality
 import CombUnipotent.Annihilator.VermaEigen
+import CombUnipotent.Annihilator.WeightLinkage
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5377,6 +5379,9 @@ import CombUnipotent.Howe.TraceRescaled
 import CombUnipotent.Howe.SmoothTower
 import CombUnipotent.Howe.SmoothOccurrence
 import CombUnipotent.Howe.SmoothFinite
+import CombUnipotent.Howe.SmoothScope
+import CombUnipotent.Howe.SmoothLine
+import CombUnipotent.Howe.SmoothRowHead
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
@@ -5700,6 +5705,15 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.TaylorAxis
+import CombUnipotent.Howe.TaylorEstimate
+import CombUnipotent.Howe.TaylorWord
+import CombUnipotent.Howe.TaylorMonomial
+import CombUnipotent.Howe.TaylorMoments
+import CombUnipotent.Howe.TaylorKernel
+import CombUnipotent.Howe.TaylorDilation
+import CombUnipotent.Howe.TaylorExistence
+import CombUnipotent.Howe.TaylorNative
 import CombUnipotent.Howe.ChangeGroups
 import CombUnipotent.Howe.RealCatalog
 import CombUnipotent.Howe.Registered
@@ -5837,6 +5851,7 @@ import CombUnipotent.AC.MixedClass
 import CombUnipotent.AC.Native
 import CombUnipotent.AC.MixedBound
 import CombUnipotent.AC.BundleBound
+import CombUnipotent.AC.HCBoundedCycles
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open
