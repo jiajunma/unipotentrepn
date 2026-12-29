@@ -5392,6 +5392,15 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.Lowest
+import CombUnipotent.Howe.ReverseMaps
+import CombUnipotent.Howe.Propagation
+import CombUnipotent.Howe.FirstMaps
+import CombUnipotent.Howe.FirstCommutants
+import CombUnipotent.Howe.FirstGeneration
+import CombUnipotent.Howe.Earlier
+import CombUnipotent.Howe.NativeLowest
+import CombUnipotent.Howe.Harmonics
 import CombUnipotent.Howe.GradeModel
 import CombUnipotent.Howe.SlotMotion
 import CombUnipotent.Howe.LowerTerms
