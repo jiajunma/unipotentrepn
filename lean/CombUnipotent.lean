@@ -968,6 +968,11 @@ import CombUnipotent.Symmetric.MarkedCartanFlag
 import CombUnipotent.Symmetric.MarkedOrderedCartan
 import CombUnipotent.Symmetric.MarkedOrderTransport
 import CombUnipotent.Symmetric.MarkedOrderWeight
+import CombUnipotent.Symmetric.MarkedMatchDelta
+import CombUnipotent.Symmetric.MarkedMatchVelocity
+import CombUnipotent.Symmetric.MarkedMatchFamily
+import CombUnipotent.Symmetric.MarkedMatchMarking
+import CombUnipotent.Symmetric.MarkedMatchNumbering
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
