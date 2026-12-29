@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 12 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 97 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 99 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -117,7 +117,9 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 | CWG | P1 | [#40](https://github.com/jiajunma/unipotentrepn/issues/40) | Prove Casselman–Wallach globalization for the real setting of Counting | — |
 | FREAL | P1 | [#41](https://github.com/jiajunma/unipotentrepn/issues/41) | Construct the real simple labels and prove finiteness in each infinitesimal character | — |
 | RTEX | P1 | [#42](https://github.com/jiajunma/unipotentrepn/issues/42) | Realize the analytic character action on real Harish-Chandra classes | [#41](https://github.com/jiajunma/unipotentrepn/issues/41), [#30](https://github.com/jiajunma/unipotentrepn/issues/30) |
-| RIM | P1 | [#43](https://github.com/jiajunma/unipotentrepn/issues/43) | Prove closure of the flag root set under Weyl reflections | — |
+| ATC | P1 | [#122](https://github.com/jiajunma/unipotentrepn/issues/122) | Prove the ambient trace criterion for solvable Lie subalgebras | — |
+| BSD | P1 | [#123](https://github.com/jiajunma/unipotentrepn/issues/123) | Detect the sign of every nonzero adjoint weight in a maximal solvable subalgebra | [#122](https://github.com/jiajunma/unipotentrepn/issues/122) |
+| RIM | P1 | [#43](https://github.com/jiajunma/unipotentrepn/issues/43) | Prove closure of the flag root set under Weyl reflections | [#123](https://github.com/jiajunma/unipotentrepn/issues/123) |
 | LNK | P1 | [#44](https://github.com/jiajunma/unipotentrepn/issues/44) | Locate all Verma constituents in the same root lattice coset | [#32](https://github.com/jiajunma/unipotentrepn/issues/32) |
 | RTRANS | P1 | [#45](https://github.com/jiajunma/unipotentrepn/issues/45) | Compare direct Verma multiplicities at regular dominant translates | [#34](https://github.com/jiajunma/unipotentrepn/issues/34), [#36](https://github.com/jiajunma/unipotentrepn/issues/36) |
 | SCMP | P1 | [#46](https://github.com/jiajunma/unipotentrepn/issues/46) | Compare regular integral and shifted components of the direct Verma matrix | [#34](https://github.com/jiajunma/unipotentrepn/issues/34) |
