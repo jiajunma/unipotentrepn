@@ -1,7 +1,8 @@
 import CombUnipotent.Annihilator.SimpleSystem
 import CombUnipotent.Annihilator.ComparisonMatrix
 import CombUnipotent.Annihilator.Localized
-import CombUnipotent.Annihilator.SingularEvaluation
+import CombUnipotent.Annihilator.WallLift
+import CombUnipotent.Annihilator.SimpleFamily
 
 /-!
 # Rank one twisting and Duflo's theorem
