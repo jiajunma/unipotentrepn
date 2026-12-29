@@ -42,4 +42,14 @@ theorem unit_exp_line_unique {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [C
       nhdsWithin_le_nhds)).exists
   exact smul_right_injective R ht (e.injOn hx hy (congrArg Units.val hxy))
 
+theorem unit_exp_is_preconnected {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R] :
+    IsPreconnected (Set.range (unitExp : R → Rˣ)) := by
+  letI : NormedAlgebra ℚ R := NormedAlgebra.restrictScalars ℚ ℂ R
+  have h : Continuous (unitExp : R → Rˣ) := by
+    apply Units.continuous_iff.mpr
+    constructor
+    · exact NormedSpace.exp_continuous
+    · exact NormedSpace.exp_continuous.comp continuous_neg
+  exact isPreconnected_range h
+
 end BMSZ.Counting.Analytic
