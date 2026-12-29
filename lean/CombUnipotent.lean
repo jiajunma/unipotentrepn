@@ -612,6 +612,10 @@ import CombUnipotent.CountingProof.StringSupport
 import CombUnipotent.CountingProof.NeutralParity
 import CombUnipotent.CountingProof.DualSummands
 import CombUnipotent.CountingProof.NeutralCosets
+import CombUnipotent.CountingProof.CartanMultiplicity
+import CombUnipotent.CountingProof.CartanPairs
+import CombUnipotent.CountingProof.CartanCorrection
+import CombUnipotent.CountingProof.CartanReindex
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
