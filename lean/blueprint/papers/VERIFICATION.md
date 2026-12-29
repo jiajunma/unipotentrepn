@@ -1392,6 +1392,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS29 | ad7aaf50a4 | 6 | 6 | S4 identifies the Laurent image with the delayed Rees space and proves a uniform cutoff from finite generation. The image comparison was replayed with the generalized raising lemma. Fresh worker 4896079, paired sources 4896169, ledger 4896216. |
 | RS30 | ef035943b6 | 4 | 10 | S4 quotient kernel and intertwining at each representative for a coefficient map onto the delayed Rees space. Identification with the algebraic saturated fibre remains. Fresh worker 4896079, paired sources 4896190, ledger 4896218. |
 | RS31 | c0652ac39a | 6 | 7 | Power clearing identifies the saturated kernel and the kernel of specialization on representatives. Coordinate comparison extends to polynomials. Formal Geyser 4896188 and 4896205 supplied three drafts, with an explicit motive for induction and a separate proof of the iterated shift. Clearing remains a hypothesis here. Fresh worker 4896239, paired sources 4896298, ledger 4896314. |
+| RS32 | 48a3c44057 | 3 | 4 | Read the finite symbol as a polynomial module with compact action and recover a good filtration. Assumes representative lifts for the coordinates and compact elements and the shifted-image kernel. Fresh worker 4896239, paired sources 4896299, ledger 4896316. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
