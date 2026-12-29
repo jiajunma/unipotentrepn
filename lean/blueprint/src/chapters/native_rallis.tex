@@ -2911,3 +2911,382 @@ of coinvariants have the Hausdorff quotient topology.
   the original residual rank. The two embeddings agree with the
   input maps and the character list is injective.
 \end{proof}
+
+\section{Doubling before imposing the Rallis dimension}
+
+\begin{lemma}[The complement in Section 7.2]
+  \label{lem:native_rallis_block_rank}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.FlagRank, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.FlagRank.target, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.flagRank_of}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.complement, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.exists_decomposition}
+  \leanok
+  Let the ambient space be split and fix both block embeddings
+  of Section 7. Suppose $p_1\leq p_2$ and $q_1\leq q_2$. The two
+  block kinds agree, $p_2-p_1=q_2-q_1=\kappa$, and the second space
+  has an isometric middle copy of the first and a stable null flag
+  of dimension $\kappa$ in its orthogonal complement.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The signature of the orthogonal sum and the splitting criterion
+  give the two equalities and the parity condition in the quaternionic
+  cases. Take the split complementary signature, using the even
+  orthogonal kind for an odd orthogonal source. Classify the direct
+  sum with this complement by its grading, form and real structure.
+  The positive weight space of the complement gives the flag.
+\end{proof}
+
+\begin{lemma}[The middle embedding and the stabilizers]
+  \label{lem:native_rallis_block_plane}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.toBlockRow, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.toBlockRow_maps}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.auxiliary, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.exists_row}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockFrame, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.middle}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockFrame.core, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockFrame.exists_middle, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockFrame.embedding}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockFrame.continuous, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockFrame.injective, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockFrame.acts}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockFrame.phase, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockFrame.native}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeDecomposition.blockFrame, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.Coordinates, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.coordinates}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.Coordinates.sum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.Coordinates.C₀, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.Coordinates.C₂}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.Coordinates.C₃, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.Coordinates.frame}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.forms, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.metric}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.right, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.lower, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.lift_fixed}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.action, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.diagonal, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.image}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.orthogonal, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.components}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.form, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.form_eq, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.left_preserves}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.source_chart, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.continuous, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.maps_compact}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.inclusion, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.stabilizers, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.quarter}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.isometry, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.middle}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.inter, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.c, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.forward}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.stable, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.W, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.middleAction}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.compactImage, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.covering, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.par}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.Y, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.radical, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.closed}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.hflag}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.ambient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.preserved, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.generators}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.ambient_basic, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.ambient_ops, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.forms}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.space, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.form, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.splitCoordinates}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.central, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.fixes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.on_plane}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.inverse, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.large, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.large_iff}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.diagonal, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.closed_large}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.enc_generator, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.enc_stable, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.X}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.E, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.J, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.conj_square}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.datum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.axis_I, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.axis_J}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.op_cancel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.inverse_I, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.inverse_J}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.paper, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.small_ker, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.locally_small}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.locally_large}
+  \leanok
+  \uses{lem:native_rallis_block_rank}
+  A single block diagram supplies the two lifted actions,
+  the middle embedding on the covers and both parabolics.
+  The large stabilizer preserves the complex plane formed by
+  the graph of the middle copy and the null flag.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The standard diagram construction fixes the block maps and
+  cover signs for an auxiliary group of the dual kind. Its
+  dimension is unrestricted. Pass to real coordinates on all
+  three spaces. The diagonal action and the defining operators
+  identify the compact stabilizers. The Witt coordinates give
+  the small parabolic and its radical. On the large plane the
+  auxiliary operators restrict to the complex and real structures.
+  The two stabilizers are closed.
+\end{proof}
+
+\begin{theorem}[Unrestricted doubling chart]
+  \label{thm:native_rallis_block_chart}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.coordinates_of_family, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.doubling_chart}
+  \leanok
+  \uses{lem:native_rallis_block_plane}
+  The hypotheses of Section 7.2 alone supply the chart on the
+  prescribed blocks. If a family of intermediate signatures is
+  already given, its chart passes to the single diagram with the
+  same two metrics and splitting.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the complement lemma, choose the normalized diagram on
+  the fixed orthogonal sum, and use its lifted middle map. For
+  an existing family the first coordinate of the target signature
+  identifies the index of its decomposition with $p_2-p_1$.
+  Changing this index along the equality preserves all the data.
+\end{proof}
+
+\section{Normalized induction on the given block system}
+
+\begin{lemma}[The Haar multiplier and compact picture]
+  \label{lem:native_rallis_block_measure}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.proper, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.siegel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.siegel_block}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.char, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.char_cont, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.decompose}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.haar, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.shift_exists, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.shift}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.norm_exists}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.weight, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.weight_pk, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.weight_compact}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.weight_factor, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.profile, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.profile_on}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.profile_eq, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.view}
+  \leanok
+  \uses{thm:native_rallis_block_chart}
+  The Siegel parabolic and the compact subgroup cover the large
+  group by multiplication. The product of the two normalized
+  characters for $\psi$ and $\psi^{-1}$ gives the right translation
+  multiplier for left Haar measure. The norm of the induced
+  multiplier has a compact average depending only on the Cartan
+  coordinate.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the block forms to identify the stabilizer and its modulus.
+  The reciprocal characters cancel and leave the two half-moduli.
+  The norm is trivial on the compact intersection, so it extends
+  continuously as a right compact invariant function. Average it
+  using Haar invariance and the Cartan decomposition.
+\end{proof}
+
+\begin{lemma}[The plane and the inducing exponent]
+  \label{lem:native_rallis_block_exponent}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.op_adjoint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.op_dual, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.op_orth}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.op_orth', BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.plane_axes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.dim_plane}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.rad_rank, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.signs, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.exponent}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.dim_X}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.real_isotropic, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.perpendicular, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.complementary}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.nativeFrame, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.full_rank}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.Aligned, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.align, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.parabolic}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.block_apply, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.Aligned.back, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.Aligned.conjugate}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.Aligned.det_conjugate}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.keeps, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.complex_block}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.overlap}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.restriction, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.quadratic}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.diagonal_cont, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.diagonal, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.on_plane}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.hasPower, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.exponent_iff, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.metaplectic}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.of_plane}
+  \leanok
+  \uses{lem:native_rallis_block_measure}
+  The plane is maximal isotropic. Its complex restriction
+  determinant gives (6.5), and the character in (7.13) has square
+  one. In the metaplectic case the two genuine signs cancel on the
+  overlap of the lifted block maps.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compute the radical dimension using the adjoint and the two
+  auxiliary operators. The plane and its orthogonal translate
+  exhaust the defining space. Compact conjugation to the positive
+  weight space identifies the restriction with a triangular block,
+  preserving the complex determinant. Apply the quadratic restriction
+  formula to the diagonal lift. Any nonidentity element of the
+  overlap lies in the deck kernel and acts by $-1$ in each factor.
+\end{proof}
+
+\begin{lemma}[The spherical majorant for arbitrary blocks]
+  \label{lem:native_rallis_block_majorant}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.induced_power, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.Aligned.value, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.Aligned.norm}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.Aligned.average}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.wallach_exponent, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.majorant, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.majorant_pos}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockPlane.majorant_bounded}
+  \leanok
+  \uses{lem:native_rallis_block_exponent}
+  For exponent $\nu$ the compact average is positive on Cartan
+  coordinates and satisfies the bound of Lemma 6.7 with exponent
+  $m-2|\nu|-\dim V_{\dot{s}}/2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In positive dimension combine the half-modulus with the character
+  power before taking the compact average. Triangularization and the
+  restricted root estimate give the exponential factor and a
+  polynomial loss. In dimension zero the coordinate space is a
+  singleton. Use the value at the identity divided by the positive
+  exponential there and take the polynomial degree to be zero.
+\end{proof}
+
+\section{The doubling integral for the original embeddings}
+
+\begin{lemma}[Existence and translation of scalar sections]
+  \label{lem:native_rallis_block_sections}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.ScalarSection, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.ScalarSection.translate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.IntegralData}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.native_multiplication, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.compact_exists, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.smooth_from_compact}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactSeed, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.compact_reciprocal, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.dualSeed}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactSeed.compatible, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactSeed.value, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactSeed.base}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactSeed.formula, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactSeed.left, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactSeed.eval}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactSeed.orbit, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactSeed.exists_translation}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactSeed.linear, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactSeed.move, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactSeed.compact_move}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactSeed.move_apply, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactSeed.action, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactSeed.model}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactSeed.series, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.reciprocal_exists}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.compact_directions, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.normalized_exists}
+  \leanok
+  \uses{lem:native_rallis_block_measure}
+  Both normalized principal series admit compact pictures, with
+  values on the group determined by their restrictions. The second
+  character is the reciprocal of the first.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the multiplication map from the parabolic and the compact
+  subgroup. The character rule on the intersection makes extension
+  independent of the factorization. Local smooth sections of the
+  multiplication map show that the extended functions are smooth.
+  Translate these functions and restrict them to the compact subgroup.
+  Injectivity of restriction gives the representation law.
+\end{proof}
+
+\begin{lemma}[Convergence with the sharp strict inequality]
+  \label{lem:native_rallis_block_convergence}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactTest, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.atGroup, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.atGroup_apply}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactTest.evaluation, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactTest.first, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.characterValue}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.characterValue_on, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.scalarValues, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.scalarValues_right}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.scalarValues_injective, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.JointAction, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.JointAction.compact}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.atGroup_product, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.group_regular, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.joint_action}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.induced_first}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.ScalarBound, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.model_proper, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.induced_bound}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.bounds, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.derivatives}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.compact_coefficient, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.principal_bound}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.block_measurable, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.multiplier_measurable, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.move_measurable}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.growthInput, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.converges}
+  \leanok
+  \uses{lem:native_rallis_block_sections, lem:native_rallis_block_majorant}
+  For a smooth pair with $\mu$-bounded coefficients the matrix
+  integral converges when $2|\nu|-\kappa-m<\mu$, with $m$ the
+  multiplicity of the ambient type.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compute the first derivatives of evaluation using local product
+  coordinates. The two normalized scalar factors have polynomial
+  growth on the small parabolic. Bound the compact coefficient by
+  the spherical majorant times the two supremum seminorms, then
+  apply the radial integrability estimate. The resulting estimates
+  extend the integral to completed tensors.
+\end{proof}
+
+\begin{lemma}[Compact derivatives and the Schwartz model]
+  \label{lem:native_rallis_block_operators}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.tangentK, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.compact_data, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.compact_coordinates}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.directions, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.compact_axis, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.middle_axis}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.small_axis, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.tangent_axes}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.frame, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.chart, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.SplitCoordinates.operators}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.Chart.compact, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.Chart.target, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.Chart.regular}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.Chart.restrict}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.TargetSchwartz.Tangent, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.TargetSchwartz.small_chart, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.TargetSchwartz.small_space}
+  \leanok
+  \uses{thm:native_rallis_block_chart}
+  The target group admits product coordinates adapted to the flag.
+  The corresponding frame of differential operators realizes the
+  Schwartz space used in the open cell comparison.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift one-parameter subgroups in the compact and middle factors.
+  The directions in the stabilizer together with the compact
+  directions span the tangent space. Expand the differential
+  operators in the resulting frame, check continuity of restriction,
+  and apply the full Schwartz space criterion.
+\end{proof}
+
+\begin{lemma}[Topology of the two vector-valued models]
+  \label{lem:native_rallis_block_charts}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.BlockSlice.ambient, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.BlockSlice.native, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.BlockSlice.stabilizer}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.BlockSlice.base, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.BlockSlice.hausdorff, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.BlockSlice.continuous_base}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.BlockSlice.bundles}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.JetSections, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.JetSections.standard}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.profile_lift}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactOpenSections, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactOpenSections.jet, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactOpenSections.standard}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.localized_profiles}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SourceSections, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SourceSections.compact, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SourceSections.standard}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.VectorSections.preserved, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.VectorSections.preserved_dual}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.VectorSections.bundle, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.VectorSections.localizes, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.VectorSections.scalar_values}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.VectorSections.source, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.VectorSections.sections}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.InducedCharts}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.target_charts_for, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.target_exists_for}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.controlled}
+  \leanok
+  \uses{lem:native_rallis_block_operators, lem:native_rallis_block_exponent}
+  The normalized vector-valued induction and its paired model
+  admit compact section charts over the same quotient, with the
+  compact-open topology on derivatives. Their multipliers satisfy
+  the growth estimates required for unfolding.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Construct both bundles using local sections of the stabilizer
+  quotient. Identify a smooth profile with its section by lifting
+  in these local charts. Compact derivative seminorms control the
+  localized profiles and conversely. Diagonal invariance of the
+  small scalar gives the two transition laws. Apply the scalar
+  bounds in the same charts.
+\end{proof}
+
+\begin{theorem}[Theorem 7.5]
+  \label{thm:native_rallis_block_theorem}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.Presentation, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.Presentation.integralData}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.BlockRow.Chart.elementary_character}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.open_orbit}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.compare, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.theorem_7_5_general}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.doubling_induction}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.theorem_7_5_contragredient}
+  \lean{BMSZ.Analysis.StarExact.IntegralTests.Presents.quotient_equiv}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.Presentation.equiv, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.theorem_7_5}
+  \leanok
+  \uses{lem:native_rallis_block_convergence, lem:native_rallis_block_charts}
+  Take a split ambient space with the prescribed orthogonal blocks,
+  the two signature inequalities, a genuine contragredient pair
+  with $\mu$-bounded coefficients, and a continuous character
+  satisfying (6.5) and the metaplectic sign condition. Under
+  $2|\nu|-\kappa-m<\mu$ the diagonal twist is quadratic. The
+  quotient of the completed tensor product by the left kernel
+  of the doubling integral is topologically and equivariantly
+  isomorphic to the normalized induction with this twist.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Keep the two original block homomorphisms in the chart construction.
+  Apply the compact comparison to the two scalar models and the
+  vector-valued charts. Verify the normalization on elementary
+  tensors. The open orbit comparison gives the image and kernel.
+  Pass to the quotient by the continuous form and use density of
+  elementary tensors for the intertwining identity on the completion.
+\end{proof}
+
+\begin{lemma}[The two Schwartz extensions and their measures]
+  \label{lem:native_rallis_cell_forms}
+  \lean{BMSZ.Analysis.StarExact.orbit_quotient}
+  \lean{BMSZ.Analysis.OpenCell.Compact.OrbitForms, BMSZ.Analysis.OpenCell.Compact.OrbitForms.lemma_7_6, BMSZ.Analysis.OpenCell.Compact.OrbitForms.lemma_7_7}
+  \lean{BMSZ.Analysis.OpenCell.Compact.OrbitForms.lemma_7_7_dual}
+  \lean{BMSZ.Analysis.OpenCell.Compact.orbit_forms}
+  \lean{BMSZ.Analysis.OpenCell.Compact.principal_forms}
+  \lean{BMSZ.Analysis.OpenCell.Compact.extended_forms}
+  \lean{BMSZ.Analysis.OpenCell.Compact.siegel_forms}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.cell_forms}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SchwartzSeries, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SchwartzSeries.injective, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SchwartzSeries.injective_extension}
+  \leanok
+  \uses{lem:native_rallis_block_sections, lem:native_rallis_block_charts}
+  For the two normalized characters there are continuous injective
+  intertwining maps from the open Schwartz models to the full
+  models. They extend the corresponding functions by zero. The
+  two open integrals are restrictions of the full integral under
+  these same maps.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Disintegrate the compact pairing on the orbit. Use the reciprocal
+  characters and the Haar multiplier for the scalar factors in the
+  two restrictions. Evaluate on the orbit to recover the original
+  Schwartz functions, which proves injectivity. Apply the cutoff
+  estimates to the matrix coefficients on the two completions.
+\end{proof}
+
+\begin{theorem}[Lemmas 7.6 and 7.7]
+  \label{thm:native_rallis_cell_theorem}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.compact_compare}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.lemmas_7_6_7}
+  \leanok
+  \uses{lem:native_rallis_cell_forms, thm:native_rallis_block_theorem}
+  In the range of Theorem 7.5, the open Schwartz quotient is
+  topologically and equivariantly isomorphic to the same induced
+  model. Vanishing of the full form against the open tests on
+  either side implies vanishing against every vector on that side.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose both Schwartz models in the target coordinates and
+  compare their zero extensions in each pair of compact pictures.
+  Identify the quotient using the unfolded integral. On each side
+  the cutoff comparison takes a zero pairing on the completed open
+  tensor to a zero pairing on the full tensor, with the vector on
+  the opposite side fixed.
+\end{proof}
