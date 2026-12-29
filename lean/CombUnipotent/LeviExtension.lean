@@ -56,3 +56,12 @@ import CombUnipotent.LeviExtension.FramePair
 import CombUnipotent.LeviExtension.FramedCharts
 import CombUnipotent.LeviExtension.FramedTransfer
 import CombUnipotent.LeviExtension.FramedPrescribed
+import CombUnipotent.LeviExtension.Presentation
+import CombUnipotent.LeviExtension.SeparatingTests
+import CombUnipotent.LeviExtension.TraceOnImage
+import CombUnipotent.LeviExtension.CompactConvolution
+import CombUnipotent.LeviExtension.CharacterDensity
+import CombUnipotent.LeviExtension.LeviStrong
+import CombUnipotent.LeviExtension.ChartDensity
+import CombUnipotent.LeviExtension.DensityFormula
+import CombUnipotent.LeviExtension.DensityCharts
