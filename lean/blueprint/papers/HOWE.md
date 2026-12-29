@@ -201,9 +201,9 @@ multiplicity one are proved on the actual tower.
 
 [Strict projections](../../CombUnipotent/Howe/ClosedImages.lean) give the
 [reverse direction and graph bijection](../../CombUnipotent/Howe/SmoothDuality.lean)
-on the occurring labels. [All seven scoped inputs](../../CombUnipotent/Howe/SmoothScope.lean)
-are verified for the native smooth categories, the normalized pairs
-and the towers they define. For [#154](https://github.com/jiajunma/unipotentrepn/issues/154)
+on the occurring labels. [Each choice of native pairs](../../CombUnipotent/Howe/SmoothScope.lean)
+gives a quotient tower in real coordinates with finite length
+on every chosen cover. For [#154](https://github.com/jiajunma/unipotentrepn/issues/154)
 the [two signs](../../CombUnipotent/Howe/SmoothCharacters.lean) have the
 compact values prescribed in (3.16). The [initial lines](../../CombUnipotent/Howe/SmoothLine.lean)
 are simple, unitary and genuine where required.
@@ -778,7 +778,7 @@ bilinear maps, with no openness assumption. For those same maps
 gives both directions of uniqueness up to continuous equivariant
 isomorphism by applying the proof of [#65](https://github.com/jiajunma/unipotentrepn/issues/65)
 on each side. Together with [full closure](../../CombUnipotent/Analysis/NativeClosure.lean)
-this verifies the two Howe fields on the singleton native scope.
+this proves the two assertions directly on the given normalized pair.
 No nonvanishing assertion for a prescribed input follows.
 
 ## Group charts, labels and histories
@@ -792,9 +792,16 @@ comparison comes from the two prescribed normalizations. The hypothesis
 native Casselman–Wallach categories in the given coordinates.
 The labels are already separated by the atlas. Hence both directions
 of the graph and multiplicity one hold for those labels.
-[The singleton scope](../../CombUnipotent/Howe/Registered.lean)
-is discharged outright. In the initial good-row scope this removes
-the two Howe requirements, leaving Duflo and finite length.
+For [#391](https://github.com/jiajunma/unipotentrepn/issues/391),
+the [quotient model](../../CombUnipotent/Theory/GoodCoinvariantScoped.lean)
+identifies every allowed pair in real coordinates. Transport gives
+closure and the graph. Composition with the open projection then
+gives source recovery and multiplicity for the quotient. None of
+these deductions uses a category length assumption. In the
+[initial catalog](../../CombUnipotent/Theory/GoodIntegralActualGroups.lean)
+the chart comparison is explicit. The local criteria on the good
+rows still concern Duflo and finite length. The two Howe fields,
+the list of pairs and the singleton scope have been removed.
 
 The [joint quotient theorem](../../CombUnipotent/Howe/AdmissibleSource.lean)
 also works for a nonzero topologically simple Fréchet source with
@@ -849,8 +856,8 @@ may still have categories at indices outside the parameter range.
 
 For [#19](https://github.com/jiajunma/unipotentrepn/issues/19)
 the [combined criterion](../../CombUnipotent/Howe/Combined.lean)
-eliminates both Howe fields, every joint assertion on a registered
-row and the finite length requirements at valid signatures. Membership
+gives the joint assertion at every listed row and proves
+finite length at valid signatures. Membership
 of a full lift supplies the witnesses for its history. The same list
 of rows still carries the equality of central actions and the spectral
 formula in [#173](https://github.com/jiajunma/unipotentrepn/issues/173).

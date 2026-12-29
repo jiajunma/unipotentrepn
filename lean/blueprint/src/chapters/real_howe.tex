@@ -1098,7 +1098,7 @@ Casselman--Wallach source in the target smooth category.
 
 \begin{theorem}[Real local Howe duality]
   \label{thm:hw_real_duality}
-  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howe, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howeData_bilinear, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howe_fields}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howe, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howeClosure}
   \leanok
   \uses{thm:hw_consequences,thm:hw_strict,thm:theta_closure}
   For every normalized real Schrödinger pair, a nonzero continuous
@@ -1182,25 +1182,6 @@ Casselman--Wallach source in the target smooth category.
   Apply the preceding lemma. A nonzero map out of the full quotient
   gives a nonzero joint map, and separation in the atlas turns the
   equivariant isomorphism into equality of labels.
-\end{proof}
-
-\begin{corollary}[Registered pair inputs]
-  \label{cor:hw_registered}
-  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howe_assumptions, BMSZ.Theory.GoodIntegral.Actual.GoodRows.real_basic_iff}
-  \leanok
-  \uses{thm:hw_real_duality,thm:hw_catalog,lem:gi_one_wall}
-  The singleton scope of every normalized real pair has all its
-  registered inputs. Under the atlas identification of
-  Theorem~\ref{thm:hw_catalog}, the initial good-row scope is
-  equivalent to Duflo on its listed algebras and finite length in
-  the listed categories.
-\end{corollary}
-\begin{proof}
-  \leanok
-  Use both conclusions at the given pair and the empty domains for
-  all other fields of the singleton. In the initial scope apply the
-  explicit criterion for the three families of inputs and fill the
-  last family from the real form catalog.
 \end{proof}
 
 \begin{theorem}[Joint quotients for compact-admissible sources]
@@ -1371,7 +1352,7 @@ Casselman--Wallach source in the target smooth category.
   every unitary character line is a twist of the trivial line.
 \end{proof}
 
-\begin{theorem}[Joint and bilinear assertions on the combined list]
+\begin{theorem}[Joint quotients and finite length on the combined list]
   \label{thm:hw_combined}
   \lean{BMSZ.Theory.GoodIntegral.Actual.Transfers, BMSZ.Theory.GoodIntegral.Actual.combined_joint, BMSZ.Theory.GoodIntegral.Actual.combined_howe, BMSZ.Theory.GoodIntegral.Actual.unusedCategories, BMSZ.Theory.GoodIntegral.Actual.remaining, BMSZ.Theory.GoodIntegral.Actual.restrict_remaining, BMSZ.Theory.GoodIntegral.Actual.combined_restore, BMSZ.Theory.GoodIntegral.Actual.combined_iff_real}
   \leanok
@@ -1380,7 +1361,7 @@ Casselman--Wallach source in the target smooth category.
   every listed row. With the smooth atlas identification, the
   original registered hypotheses are equivalent to the following
   two requirements. Retain the independent Przebinda transfer on
-  those rows. In the remaining list remove the pairs and rows
+  those rows. In the remaining list remove the rows
   and restrict finite length to categories also listed at signatures
   outside the parameter range. Leave all other domains unchanged.
 \end{theorem}
@@ -1388,12 +1369,10 @@ Casselman--Wallach source in the target smooth category.
   \leanok
   Membership of a row supplies the witnesses that built the
   history, so Theorem~\ref{thm:hw_history} applies before choosing
-  any global instance. Each pair on the combined list already
-  lies in the initial catalog. Use Theorem~\ref{thm:hw_catalog}
-  there and the preceding lemma on every valid signature.
-  The joint assertion is now a separate consequence on each
-  history. The transfer, bilinear, closure and finite length
-  assertions reconstruct the required fields. Conversely, restrict
+  any global instance. Theorem~\ref{thm:hw_catalog} supplies the
+  pair comparison in the construction of the tower. Use the
+  preceding lemma on every valid signature. The transfer and
+  finite length assertions reconstruct the required fields. Conversely, restrict
   the given instance to the smaller domains and read its
   transfer field on the original rows.
 \end{proof}
@@ -1402,7 +1381,7 @@ Casselman--Wallach source in the target smooth category.
   \label{cor:hw_real_application}
   \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.real_core_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.real_core_empty, BMSZ.Theory.GoodIntegral.Actual.GoodRows.real_inputs_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_real}
   \leanok
-  \uses{thm:hw_combined,cor:hw_registered,thm:gi_good_application}
+  \uses{thm:hw_combined,lem:gi_one_wall,thm:gi_good_application}
   The initial scope for a real catalog reduces to Duflo on its
   listed algebras and finite length on the unused signatures.
   If these have empty categories only Duflo remains in that scope.
@@ -1500,22 +1479,22 @@ Casselman--Wallach source in the target smooth category.
   Substitution of this witness proves the last assertion.
 \end{proof}
 
-\begin{corollary}[Matched limits on the original pair domain]
+\begin{corollary}[Matched limits in real coordinates]
   \label{cor:hw_scalar_application}
   \lean{BMSZ.Theory.GoodIntegral.Actual.finite_howe, BMSZ.Theory.GoodIntegral.Actual.finite_restore_real, BMSZ.Theory.GoodIntegral.Actual.finite_iff_real, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_finite_real}
   \leanok
   \uses{thm:hw_scalar_graph,thm:hw_combined,cor:hw_real_application,thm:gi_by_characters}
   Under the same real atlas identification, the matched-limit
-  list uses only the original catalog pairs. Its orbit application
+  list uses the original smooth categories. Its orbit application
   retains the other local inputs and the central character
   transfer on the original rows.
 \end{corollary}
 \begin{proof}
   \leanok
   The scalar models follow from Theorem~\ref{thm:hw_scalar_families}.
-  Replacing expansions by matched limits leaves the catalog pair
-  domain unchanged. Apply the real comparison on that domain and
-  the finite length argument on the original smooth categories.
+  Replacing expansions by matched limits leaves the smooth
+  categories unchanged. Apply the finite length argument at
+  valid signatures.
   Restore the character limits and specialize the orbit application.
 \end{proof}
 
