@@ -3216,6 +3216,8 @@ import CombUnipotent.Annihilator.LayerOperators
 import CombUnipotent.Annihilator.FiniteGenerators
 import CombUnipotent.Annihilator.LayerActions
 import CombUnipotent.Annihilator.LayerPair
+import CombUnipotent.Annihilator.TestSeries
+import CombUnipotent.Annihilator.PairFiniteSeries
 import CombUnipotent.Annihilator.Multiplicities
 import CombUnipotent.Annihilator.WallMinimum
 import CombUnipotent.Annihilator.CyclicWeightSum
@@ -5779,6 +5781,7 @@ import CombUnipotent.Howe.CompactTwo
 import CombUnipotent.Howe.CompactAll
 import CombUnipotent.Howe.CompactCompletions
 import CombUnipotent.Howe.HilbertModel
+import CombUnipotent.Howe.PolarTower
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
