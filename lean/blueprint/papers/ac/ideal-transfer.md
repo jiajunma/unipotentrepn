@@ -11,6 +11,12 @@ $$
 $$
 We prove the annihilator conclusion directly from the input annihilator, without a reverse support theorem, stable range, regularity or a nonvanishing hypothesis. Regularity supplies (IT) by [J1](regular.md#j1-rank-transport-on-points). The construction uses the right ideal in the transfer of ideals with the antipode dictated by the **tensor coinvariants** in this paper. We give the whole argument, including the comparison of filtered degrees. It makes no claim that transfer gives the entire annihilator of a lift.
 
+The formal proof is split by the algebraic operations used below.
+
+* [#593](https://github.com/jiajunma/unipotentrepn/issues/593) moves a word in the Lie quotient, constructs the right ideal and proves that its inverse image kills every equivariant quotient. [#596](https://github.com/jiajunma/unipotentrepn/issues/596) compares the two filtered presentations of the same right module.
+* [#597](https://github.com/jiajunma/unipotentrepn/issues/597) keeps the **length** of the target word in the invariant generation argument. [#599](https://github.com/jiajunma/unipotentrepn/issues/599) uses that length to pass from a relation among symbols to a relation in the target enveloping algebra.
+* [#600](https://github.com/jiajunma/unipotentrepn/issues/600) verifies the full group, signs and pure tensor formulas in the given model and applies the bound to the three representations. This is the application to 8.5 and the upper comparison in 8.17. The lower comparison of the integral classes in 10.2 still requires [#17](https://github.com/jiajunma/unipotentrepn/issues/17).
+
 ## IT1. Which right ideal acts by relations
 
 Write $G,G'$ for the full complex groups, $U,U'$ for their enveloping algebras and $\mathcal W$ for the Weyl algebra of $E$ in unit commutator coordinates. The maps $\mu:U\to\mathcal W$ and $\mu':U'\to\mathcal W$ of [O1](oscillator.md#o1-the-algebra-on-which-to-compare-operators) have commuting images. Give $\mathcal W$ degree one on letters. The two maps use twice the ordinary PBW degrees. Their paired symbols in trace coordinates are pullbacks by
