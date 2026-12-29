@@ -3045,6 +3045,10 @@ import CombUnipotent.Annihilator.VermaProper
 import CombUnipotent.Annihilator.HighestBasis
 import CombUnipotent.Annihilator.WeightCeiling
 import CombUnipotent.Annihilator.WeylWeightBound
+import CombUnipotent.Annihilator.RootStringStep
+import CombUnipotent.Annihilator.RootStringWeight
+import CombUnipotent.Annihilator.RootStringTop
+import CombUnipotent.Annihilator.RootStringFull
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar

@@ -882,6 +882,33 @@
   length bound of Lemma~\ref{lem:av_highest_basis}.
 \end{proof}
 
+\begin{lemma}[The two ends of a root string]
+  \label{lem:av_root_string}
+  \lean{BMSZ.Counting.Continuation.AV.StringOperator.commutator_stable, BMSZ.Counting.Continuation.AV.StringOperator.sl2_step, BMSZ.Counting.Continuation.AV.StringOperator.string_weight}
+  \lean{BMSZ.Counting.Continuation.AV.StringOperator.commute_powers, BMSZ.Counting.Continuation.AV.StringOperator.primitive_above}
+  \lean{BMSZ.Counting.Continuation.AV.StringOperator.primitive_string, BMSZ.Counting.Continuation.AV.StringOperator.opposite_power}
+  \leanok
+  Suppose $[E,F]=H$, $[H,E]=2E$ and $[H,F]=-2F$ on a complex
+  vector space. If $x\ne0$ has weight $m\in\mathbb N$ and a
+  power of $E$ kills $x$, then for some $k\geq0$ the vector
+  $F^{k+m}E^kx$ of weight $-m$ is nonzero. If $Ex=0$ then
+  $EF^{m+1}x=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Commuting $H$ past a power shifts the eigenvalue by the
+  exponent times the root. Take the last nonzero $v=E^kx$,
+  of weight $r=m+2k$. Induction gives
+  $EF^{j+1}v=(j+1)(r-j)F^jv$. Thus the first $r+1$ vectors
+  starting with $v$ are nonzero and the next is killed by $E$.
+  Use $k+m\leq r$. An operator killing $v$ whose commutator
+  with $F$ kills each $F^jv$ kills the full string by induction.
+
+  More generally the subspace of vectors killed by some power
+  of $A$ is stable under $B$ if stable under $[A,B]$. Induct
+  on the exponent, using $ABx=[A,B]x+BAx$.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
