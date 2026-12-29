@@ -1,7 +1,6 @@
-import CombUnipotent.Analysis.NativeRallisLength
+import CombUnipotent.Analysis.NativeOpenQuotient
 import CombUnipotent.Howe.Native
 import CombUnipotent.Howe.Open
-import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeSmooth
 import CombUnipotent.Analysis.IntegralCompareAdmits
 

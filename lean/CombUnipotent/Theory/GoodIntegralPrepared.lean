@@ -54,7 +54,8 @@ theorem prepare (hs : background S ∈ D.cycleStages) (ha : background A ∈ D.c
   have hc := c.actions s u hd hA hS
   have hg := actual_uppers s u hd F a ea ht hr r (Bar.witness w)
   obtain ⟨ho,⟨m⟩⟩ := t.actual_ambient _ F he (t.source_data _ (Bar.witness w) hc hp r) hg d
-  obtain ⟨th⟩ := actual_theory s u hd b eb reg hc m
+  have hq := Paper.Howe.actual_row s u hd F he ⟨a,_,ea⟩ prev
+  obtain ⟨th⟩ := actual_theory s u hd b eb reg hc m hq
   have hrow : t.RowData s u :=
     ⟨c,fun h ↦ False.elim (by omega),fun _ ↦
       ⟨hA,hS,⟨th⟩,fun _ ↦ ⟨Bar.witness w,⟨m⟩⟩⟩⟩

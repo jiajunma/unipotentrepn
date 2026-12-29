@@ -8,10 +8,11 @@ This is a natural-language proof companion to the [graded comparison](../AC.md).
 
 Fix a complex nilpotent orbit $\mathcal O'$ and a bounded source representation. For a good filtration we know the support and the successive reduced layers of its symbol module. We need the **individual** ranks on each top compact-complex orbit of the normalized induction in Proposition 9.5. A statement about the largest complex orbit or the sum of ranks loses information needed in 10.5. The application to 10.2 retains the stabilizer representations until the last positivity test.
 
-Start with the [good filtrations and cycle construction](../AC.md#ac01-source-and-symbols) and [the two meanings of support](../AC.md#ac05-the-two-support-conditions). The proof of [Theorem 10.2](equality.md) identifies the precise role of each calculation below.
+Start with the [good filtrations and cycle construction](cycles.md) and [the two meanings of support](../AC.md#ac05-the-two-support-conditions). The proof of [Theorem 10.2](equality.md) identifies the precise role of each calculation below.
 
 | Task | Statement to establish | Current mathematical text |
 |---|---|---|
+| [#59](https://github.com/jiajunma/unipotentrepn/issues/59), [#131](https://github.com/jiajunma/unipotentrepn/issues/131), [#137](https://github.com/jiajunma/unipotentrepn/issues/137), [#149](https://github.com/jiajunma/unipotentrepn/issues/149) and [#171](https://github.com/jiajunma/unipotentrepn/issues/171) | Construct strong and weak cycles, prove independence and additivity and read the orbit support. | [B1–B7](cycles.md) give the construction, the top-length formula and the last AC step of 10.8. |
 | [#49](https://github.com/jiajunma/unipotentrepn/issues/49), [#151](https://github.com/jiajunma/unipotentrepn/issues/151) and [#190](https://github.com/jiajunma/unipotentrepn/issues/190) | Convert a graded support bound to the annihilator bound for the full classical groups. | [Proof P1–P7](annihilator.md), using the algebra of [#299](https://github.com/jiajunma/unipotentrepn/issues/299). |
 | [#335](https://github.com/jiajunma/unipotentrepn/issues/335) | Compute the scaled action on the actual compact-finite sections, including the action of the whole linear factor. | [Proof C1–C8](compact.md), including the second Levi factor and a singular parameter. |
 | [#336](https://github.com/jiajunma/unipotentrepn/issues/336) | Compare the order of the two specializations in the equivariant group and read the result on any common closed support. | [Proof S1–S4](specialization.md) |

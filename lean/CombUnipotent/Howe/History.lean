@@ -1,3 +1,4 @@
+import CombUnipotent.Howe.Consequences
 import CombUnipotent.Howe.RowSource
 import CombUnipotent.Theory.GoodIntegralActualScope
 

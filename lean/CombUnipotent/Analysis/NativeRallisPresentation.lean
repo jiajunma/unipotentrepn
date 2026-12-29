@@ -40,7 +40,7 @@ def Presentation (π : AG.G →* (E →L[ℂ] E)) (B : Pairing E H)
     (S : ScalarSection u ψ L) (T : ScalarSection u (reciprocal ψ) L') (Y : Sections UG) : Prop :=
   let Q := Shift.coefficients (dk := RG.dk) S.compact T.compact L.τ Z.j 1
   (∀ x y, Q x y = Cutoff.pairing RG.dk (S.compact x) (T.compact y)) ∧
-  CompactSource RG.dk RG.native.K.subtype L.τ L'.τ Q ∧ Nonempty Y.Dual ∧
+  BMSZ.Analysis.StarExact.CompactSource RG.dk RG.native.K.subtype L.τ L'.τ Q ∧ Nonempty Y.Dual ∧
   Presents AG.dg (coefficients π B) Q (L.τ ∘ Z.j) (L.τ ∘ Z.ι) Y.τ
 
 theorem Presentation.integralData {S : ScalarSection u ψ L} {T : ScalarSection u (reciprocal ψ) L'}
