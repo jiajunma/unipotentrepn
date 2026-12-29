@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 133 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 382 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 383 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -494,6 +494,7 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | ACBP | P1 | [#539](https://github.com/jiajunma/unipotentrepn/issues/539) | Adjoin bad row pairs to the maximal quotient and retain reduced PBW equations along the full BV orbit | [#534](https://github.com/jiajunma/unipotentrepn/issues/534), [#538](https://github.com/jiajunma/unipotentrepn/issues/538), [#386](https://github.com/jiajunma/unipotentrepn/issues/386), [#39](https://github.com/jiajunma/unipotentrepn/issues/39) |
 | ACAK | P1 | [#542](https://github.com/jiajunma/unipotentrepn/issues/542) | Read the type A transpose ideal and its top equations directly on the kernel flag | [#538](https://github.com/jiajunma/unipotentrepn/issues/538), [#386](https://github.com/jiajunma/unipotentrepn/issues/386), [#358](https://github.com/jiajunma/unipotentrepn/issues/358) |
 | ACPJE | P1 | [#545](https://github.com/jiajunma/unipotentrepn/issues/545) | Recover the full stable annihilator of normalized smooth induction from evaluation jets | [#538](https://github.com/jiajunma/unipotentrepn/issues/538), [#189](https://github.com/jiajunma/unipotentrepn/issues/189) |
+| ACIT | P1 | [#543](https://github.com/jiajunma/unipotentrepn/issues/543) | Bound the annihilator of all three theta lifts by the incoming ideal and the full moment inclusion | [#189](https://github.com/jiajunma/unipotentrepn/issues/189), [#61](https://github.com/jiajunma/unipotentrepn/issues/61), [#438](https://github.com/jiajunma/unipotentrepn/issues/438), [#324](https://github.com/jiajunma/unipotentrepn/issues/324) |
 | ACX | P1 | [#149](https://github.com/jiajunma/unipotentrepn/issues/149) | Induce good filtrations through exact Harish-Chandra sequences and add their cycles | [#137](https://github.com/jiajunma/unipotentrepn/issues/137) |
 | ACP | P1 | [#150](https://github.com/jiajunma/unipotentrepn/issues/150) | Send the symbol support of every good filtration into the PBW annihilator variety | [#171](https://github.com/jiajunma/unipotentrepn/issues/171), [#149](https://github.com/jiajunma/unipotentrepn/issues/149) |
 | ACY | P1 | [#151](https://github.com/jiajunma/unipotentrepn/issues/151) | Meet the dense annihilator orbit on the slice for an irreducible classical module | [#150](https://github.com/jiajunma/unipotentrepn/issues/150), [#190](https://github.com/jiajunma/unipotentrepn/issues/190), [#191](https://github.com/jiajunma/unipotentrepn/issues/191), [#192](https://github.com/jiajunma/unipotentrepn/issues/192) |
