@@ -676,6 +676,58 @@
   $C-c(l)$ from Lemma~\ref{lem:jams_casimir_weight}.
 \end{proof}
 
+\section{The quadratic estimate for a type A partition}
+
+\begin{lemma}[The contribution of a neutral string]
+  \label{lem:jams_neutral_row}
+  \lean{BMSZ.Theory.Paper.JAMS.NeutralSquare.rhoNorm, BMSZ.Theory.Paper.JAMS.NeutralSquare.norm, BMSZ.Theory.Paper.JAMS.NeutralSquare.row_merge_difference}
+  \lean{BMSZ.Theory.Paper.JAMS.NeutralSquare.rho_square_shift, BMSZ.Theory.Paper.JAMS.NeutralSquare.square_tail, BMSZ.Theory.Paper.JAMS.NeutralSquare.row_as_rho}
+  \lean{BMSZ.Theory.Paper.JAMS.NeutralSquare.sorted_squares, BMSZ.Theory.Paper.JAMS.NeutralSquare.getD_squares, BMSZ.Theory.Paper.JAMS.NeutralSquare.row_merge_strict}
+  \lean{BMSZ.Theory.Paper.JAMS.NeutralSquare.scalar_sign, BMSZ.Theory.Paper.JAMS.NeutralSquare.cube_induction, BMSZ.Theory.Paper.JAMS.NeutralSquare.index_square_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.NeutralSquare.positive_tail, BMSZ.Theory.Paper.JAMS.NeutralSquare.rho_succ, BMSZ.Theory.Paper.JAMS.NeutralSquare.rho_cube}
+  \lean{BMSZ.Theory.Paper.JAMS.NeutralSquare.norm_nil, BMSZ.Theory.Paper.JAMS.NeutralSquare.norm_cons, BMSZ.Theory.Paper.JAMS.NeutralSquare.norm_cube}
+  \lean{BMSZ.Theory.Paper.JAMS.NeutralSquare.rho_merge, BMSZ.Theory.Paper.JAMS.NeutralSquare.norm_le, BMSZ.Theory.Paper.JAMS.NeutralSquare.norm_lt}
+  \leanok
+  The doubled neutral string of size $a$ has squared length
+  $R(a)=(a^3-a)/3$. The sum $N(x)$ of the squared lengths of
+  the strings of a list $x$ of natural numbers is at most
+  $R(\sum_{a\in x}a)$. The inequality is strict for a list
+  of at least two positive entries.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Index the string by $0\leq i<a$, with value $a-1-2i$.
+  Passing from $a$ to $a+1$ inserts $a$ and subtracts one
+  from each old entry. The old entries sum to zero. Thus
+  $R(a+1)-R(a)=a^2+a$ and $R(0)=0$, which gives the formula.
+  Joining strings of lengths $a,b$ into one changes the
+  squared length by $ab(a+b)$. This is nonnegative and is
+  positive if both strings have positive length. Apply this
+  calculation to the first entry and the total of the tail.
+\end{proof}
+
+\begin{theorem}[Equality for the actual doubled parameter]
+  \label{thm:jams_neutral_square}
+  \lean{BMSZ.Theory.Paper.JAMS.linear_values_square, BMSZ.Theory.Paper.JAMS.neutral_square_bound, BMSZ.Theory.Paper.JAMS.neutral_square_lt}
+  \lean{BMSZ.Theory.Paper.JAMS.neutral_square_eq_iff}
+  \leanok
+  Suppose $x$ is a list of positive parts of total size $n$
+  and $l$ is its sorted doubled neutral parameter. Then
+  $\sum_{i=0}^{n-1}l_i^2\leq\sum_{i=0}^{n-1}(n-1-2i)^2$,
+  with equality precisely for the empty list and single rows.
+  Thus the scalar of Theorem~\ref{thm:jams_quadratic_scalar}
+  has strictly negative real part on every multirow partition.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Sorting the multiset preserves the sum of squares. Its
+  cardinality is $n$, so indexing by the same finite set
+  as the Verma relation gives exactly $N(x)$. The right side
+  is $R(n)$. Apply Lemma~\ref{lem:jams_neutral_row} and use
+  $N([])=0$ and $N([n])=R(n)$ for the equality cases. The
+  scalar is $(N(x)-R(n))/4$.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet
