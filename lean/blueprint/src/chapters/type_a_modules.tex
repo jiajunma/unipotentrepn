@@ -2850,6 +2850,87 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   isomorphism is injective on the real form.
 \end{proof}
 
+\begin{theorem}[Unitary parameters with class coefficients]
+  \label{thm:am_sheet_classes}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.sheet_parameter_comm, BMSZ.Counting.Symmetric.Marked.Cartan.sheet_parameter_base, BMSZ.Counting.Symmetric.Marked.Cartan.plain_class_at_base, BMSZ.Counting.Symmetric.Marked.Cartan.cover_class_at_base, BMSZ.Counting.Symmetric.Marked.Cartan.sheet_parameter_lines_conjugate, BMSZ.Counting.Symmetric.Marked.Cartan.sheet_parameter_image, BMSZ.Counting.Symmetric.Marked.Cartan.sheet_parameter_order_only}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.plain_parameter_tensor, BMSZ.Counting.Symmetric.Marked.Cartan.cover_parameter_tensor, BMSZ.Counting.Symmetric.Marked.Cartan.sheetClassFamilies, BMSZ.Counting.Symmetric.Marked.Cartan.sheetClassesRead, BMSZ.Counting.Symmetric.Marked.Cartan.sheetBase_eq, BMSZ.Counting.Symmetric.Marked.Cartan.sheetClassEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.sheetClassEquiv_symm}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.toScalar, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.ofScalar, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.ofScalar_toScalar, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.toScalar_ofScalar, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.scalarEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.triple}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.ofScalar_at, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.class_at, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.triple_eq, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.triple_scalar, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.tag, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.conjugate_iff, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.range_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.conjugacy, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.Classes, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.quotientEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.quotientEquiv_mk, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.cross, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.cross_order, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.cross_toScalar}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.plain_cross_tensor, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.cover_cross_tensor, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.cross_one, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.cross_mul, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.cross_tag, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.cross_conjugate_iff, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.action}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.action_mk, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.equivariant, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.stabilizer}
+  \leanok
+  Fix a unitary signature, a choice of the ordinary group or its
+  determinant cover and an integer base weight in the indicated
+  coset of parity $p$. In the signed matrix frames take families
+  of finite dimensional irreducible classes satisfying the two
+  parameter equations. Require genuine classes on the cover.
+  These ordered parameters are equivalent to the scalar ones.
+  The simultaneous conjugacy quotient consists exactly of the
+  markings with the given signature. When $p$ is the good bit of
+  the sheet they must also have no fixed letters. The description
+  includes rank zero and empty parameter sets.
+
+  At each integral translate the cross action twists the class by
+  the integral character given by the cross exponent. On the
+  cover pull this character back by the determinant-cover
+  projection. The induced permutation action on classes agrees
+  with that on markings and has the same stabilizers.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Read the character of each class on the signed lines.
+  The family equations recover the scalar parameter. Conversely
+  take the class of the corresponding line on every translate.
+  These operations undo one another, and the frames and the
+  ordering stay fixed. Thus the conjugating elements for the
+  triples are precisely those for the scalar triples. Apply the
+  scalar signature and parity tests to obtain the range.
+
+  Change the order by left multiplication by the permutation.
+  In both charts the scalar character changes by the difference
+  of the two integral exponents. The genuine phase cancels in
+  the ratio. The class tensor criterion transfers this equality
+  to arbitrary representatives. The order calculation gives
+  the action law. The conjugacy criterion gives descent to the
+  quotient and identifies its stabilizers.
+\end{proof}
+\begin{theorem}[Linear parameters with class coefficients]
+  \label{thm:am_linear_classes}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.linear_parameter_comm, BMSZ.Counting.Symmetric.Marked.Cartan.linear_parameter_line, BMSZ.Counting.Symmetric.Marked.Cartan.linear_parameter_recover, BMSZ.Counting.Symmetric.Marked.Cartan.linear_parameter_lines_conjugate, BMSZ.Counting.Symmetric.Marked.Cartan.linear_parameter_image, BMSZ.Counting.Symmetric.Marked.Cartan.linear_parameter_cross_one, BMSZ.Counting.Symmetric.Marked.Cartan.linear_parameter_cross_mul}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.linear_parameter_tensor, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.toScalar, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.ofScalar, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.ofScalar_toScalar, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.toScalar_ofScalar, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.scalarEquiv}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.triple, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.class_at, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.ofScalar_at, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.triple_eq, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.triple_scalar, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.tag, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.conjugate_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.range_iff, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.conjugacy, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.Classes, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.quotientEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.quotientEquiv_mk, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.cross, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.cross_order}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.cross_toScalar, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.cross_tensor, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.cross_one, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.cross_mul, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.cross_tag, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.cross_conjugate_iff, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.action}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.action_mk, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.equivariant, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.stabilizer}
+  \leanok
+  Fix a real or quaternionic structure on a complex space of
+  dimension $n$ and a base weight in the specified integer coset.
+  For ordered matrix frames use irreducible class families
+  satisfying the two parameter equations, with imaginary pairs
+  compact exactly in the quaternionic case. The scalar and
+  class parameters are equivalent. Simultaneous conjugacy
+  corresponds to equality of markings. The quotient has all
+  markings over the reals and the fixed-point-free markings
+  over the quaternions, including the rank-zero case.
+  The cross action twists each class by the pullback of the
+  integral character of its cross exponent and acts on the
+  quotient by permutation of the markings. The stabilizer is
+  the stabilizer of the marking.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Keep the frame and order and pass between each class and the
+  line of its scalar character. The two equations for the scalar
+  chart are equivalent to those for classes at every translate.
+  Intertwining along a single conjugation is detected by these
+  characters. This transfers the scalar conjugacy and image
+  tests, including the absence of fixed letters for a quaternionic
+  frame. Under a permutation the scalar ratio is the prescribed
+  integral character. Pass the tensor equality to the classes,
+  then use the action on orders and the test for conjugacy to
+  obtain equivariance and the stabilizer formula.
+\end{proof}
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
