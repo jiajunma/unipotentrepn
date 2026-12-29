@@ -1022,6 +1022,29 @@ the actual centers along the history (#173), the lower bound (#386)
 and the general integral coefficient tests (#368). The kernel argument
 does not prove the stable maximal ideal assertion of Lemma 10.8.
 
+## The full invariant images on the Schwartz space
+
+The [Weyl filtration](../../CombUnipotent/Howe/WeylWords.lean) and
+[comparison](../../CombUnipotent/Howe/WeylComparison.lean) for
+[#324](https://github.com/jiajunma/unipotentrepn/issues/324) use
+iterated commutators. For the two positive compact real forms,
+[the fixed algebras](../../CombUnipotent/Howe/WeylActions.lean)
+come from opposite multiplication on the rectangular space.
+
+This gives a second proof of the image equality in
+[O1–O3](ac/oscillator.md). [The two enveloping maps](../../CombUnipotent/Howe/WeylEnvelopes.lean)
+use the original Fock normalization. The [full groups act](../../CombUnipotent/Howe/WeylNatural.lean)
+on the generated algebra. The [polynomial orbit](../../CombUnipotent/Howe/WeylRegular.lean)
+of a common preimage can be [averaged](../../CombUnipotent/Howe/WeylAveraging.lean)
+within the same PBW degree. This keeps both orthogonal components.
+
+The [intersection theorem](../../CombUnipotent/Howe/WeylIntersection.lean)
+and [its Schwartz instance](../../CombUnipotent/Howe/WeylSchwartz.lean)
+compare the quadratic images before any quotient. To use this in #173,
+compare with the real actions in [CenterNative](../../CombUnipotent/Howe/CenterNative.lean)
+and identify the specified center coordinates. The joint highest weight
+tests of #327 concern the eigenvalues of these common operators.
+
 ## Auxiliary scalar problems on split targets
 
 For [#3](https://github.com/jiajunma/unipotentrepn/issues/3) the
