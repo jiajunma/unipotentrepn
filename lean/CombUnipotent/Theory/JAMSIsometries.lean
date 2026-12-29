@@ -66,4 +66,26 @@ theorem isometry_inv {f : Family} {n : ℕ} (g : (Mat n)ˣ) (hg : g.valᵀ * f.g
         g.val_inv, Matrix.transpose_one, one_mul, mul_assoc,
         g.val_inv, mul_one]
 
+theorem skew_conjugate {f : Family} {n : ℕ} (g : (Mat n)ˣ) (hg : g.valᵀ * f.gram n * g.val = f.gram
+    n) (x : f.Lie n) :
+    g.val * x.val * g.inv ∈ skewAdjointMatricesLieSubalgebra (f.gram n) := by
+  have hx := x.property
+  rw [mem_skewAdjointMatricesLieSubalgebra, mem_skewAdjointMatricesSubmodule] at hx
+  change x.valᵀ * f.gram n = f.gram n * (-x.val) at hx
+  have h₁ : g.valᵀ * f.gram n = f.gram n * g.inv := by
+    have h := congrArg (fun a : Mat n => a * g.inv) hg
+    simpa only [mul_assoc, g.val_inv, mul_one] using h
+  have h₂ : g.invᵀ * f.gram n = f.gram n * g.val := by
+    have h := congrArg (fun a : Mat n => g.invᵀ * a) hg
+    change g.invᵀ * (g.valᵀ * f.gram n * g.val) = g.invᵀ * f.gram n at h
+    rw [← mul_assoc, ← mul_assoc, ← Matrix.transpose_mul, g.val_inv,
+      Matrix.transpose_one, one_mul] at h
+    exact h.symm
+  rw [mem_skewAdjointMatricesLieSubalgebra, mem_skewAdjointMatricesSubmodule]
+  change (g.val * x.val * g.inv)ᵀ * f.gram n =
+    f.gram n * (-(g.val * x.val * g.inv))
+  rw [Matrix.transpose_mul, Matrix.transpose_mul, mul_assoc, mul_assoc, h₁,
+    ← mul_assoc x.valᵀ, hx, mul_assoc (f.gram n), ← mul_assoc g.invᵀ, h₂]
+  simp only [mul_neg, neg_mul, mul_assoc]
+
 end BMSZ.Theory.Paper.JAMS.Family
