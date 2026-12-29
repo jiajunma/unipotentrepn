@@ -39,6 +39,7 @@ theorem contains_perp {U : LieSubmodule ℂ (matrixLie Q) V} {x : V}
   rw [elementary_apply,hv,zero_smul,smul_zero,sub_zero] at he
   exact (U.toSubmodule.smul_mem_iff hu).mp he
 
+omit [FiniteDimensional ℂ V] in
 theorem third (Q : ClassicalSpace V) (hd : 2 < finrank ℂ V) (x y : V) :
     ∃ v : V, v ≠ 0 ∧ Q.B v x = 0 ∧ Q.B v y = 0 := by
   let l := (Q.B.flip x).prod (Q.B.flip y)

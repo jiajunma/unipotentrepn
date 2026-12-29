@@ -422,3 +422,165 @@ A tuple $z$ is a weak jet when
   including a zero quotient. On the full tower use its smoothness
   and, for existence, the first-row theorem or the suffix tests.
 \end{proof}
+
+\section{Every Hilbert norm with the translation estimate}
+
+Let $p$ be a continuous separating norm induced by a Hermitian form
+$J$ on a Casselman--Wallach representation of a native classical
+cover. We allow reducible and nonunitary representations. The exact
+translation estimate refers to
+\[
+    p(\pi(g)x)\le \max(1,\|\mathrm{matrixAction}(g)\|)^m p(x)
+\]
+for some natural number $m$. We prove the compact derivative
+comparison in this very norm. The proof uses the polynomial of
+the trace Casimir and makes no boundedness assumption on its
+action in the completion.
+
+\begin{lemma}[Detection of finite estimates by normalized nets]
+  \label{lem:ss_net}
+  \lean{BMSZ.Howe.Moderate.normalize, BMSZ.Howe.Moderate.normalized_net, BMSZ.Howe.Moderate.Limited}
+  \lean{BMSZ.Howe.Moderate.SmallAt, BMSZ.Howe.Moderate.SmallAt.limited, BMSZ.Howe.Moderate.SmallAt.neg}
+  \lean{BMSZ.Howe.Moderate.SmallAt.of_sq, BMSZ.Howe.Moderate.SmallAt.mul_limited, BMSZ.Howe.Moderate.pair_symm}
+  \lean{BMSZ.Howe.Moderate.small_pair}
+  \lean{BMSZ.Howe.Moderate.finite_control}
+  \leanok
+  Let $R_i$ be any family of continuous linear operators and
+  $F_j$ a finite family of linear operators on $E$. Suppose that
+  whenever $p(R_i x)$ tends to zero for every $i$ and $p(F_j x)$
+  stays bounded for every $j$ along a net, all $p(F_j x)$ tend to
+  zero. Then each $p(F_j x)$ is bounded by a constant times a
+  finite maximum of $p(R_i x)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Otherwise rescale counterexamples for finite sets of indices
+  and constants tending to infinity to have
+  $\sum_j p(F_j x)=1$. This is possible since failure of
+  domination forces this sum to be positive. Every fixed test
+  then tends to zero and every summand is bounded by one. Their
+  finite sum tends to zero, a contradiction.
+\end{proof}
+
+\begin{lemma}[Energy with a bounded symmetric part]
+  \label{lem:ss_defect}
+  \lean{BMSZ.Howe.Moderate.Defect, BMSZ.Howe.Moderate.Skew, BMSZ.Howe.Moderate.Skew.defect}
+  \lean{BMSZ.Howe.Moderate.Skew.energy, BMSZ.Howe.Moderate.Defect.energy, BMSZ.Howe.Moderate.Defect.test}
+  \lean{BMSZ.Howe.Moderate.Axes, BMSZ.Howe.Moderate.Axes.energy_estimate, BMSZ.Howe.Moderate.Axes.small_split}
+  \lean{BMSZ.Howe.Moderate.defect_equal, BMSZ.Howe.Moderate.defect_bound, BMSZ.Howe.Moderate.operator_defect}
+  \lean{BMSZ.Howe.Moderate.compact_skew, BMSZ.Howe.Moderate.casimir_commutes, BMSZ.Howe.Moderate.axes}
+  \uses{lem:ss_algebraic,lem:native_rallis_casimir}
+  \leanok
+  Suppose that the compact action preserves $p$ and that $p$
+  satisfies the local growth estimate on real lines. Write $K_i$
+  and $P_j$ for the compact and split generators. Set
+  $T=\sum_i K_i^2-\sum_j P_j^2$. Each $K_i$ is skew for the real
+  part of $J$ and commutes with $T$. For some $M$,
+  \[
+    \sum_j p(P_j x)^2\le M p(x)^2+
+       2\sum_i p(K_i x)^2+2\operatorname{Re}J(x,Tx).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differentiating the local bound gives
+  $|\operatorname{Re}J(x,P_j x)|\le C_jp(x)^2$.
+  Polarize after scaling the two arguments to unit norm.
+  The resulting bound on the real symmetric part is
+  $6C_j p(x)p(y)$. Compact invariance gives the same calculation
+  with constant zero. Take $y=P_j x$ and absorb half of
+  $p(P_j x)^2$ in the left side. Sum the inequalities and use
+  the trace identity. Commutation follows by differentiation
+  of equivariance against continuous linear functionals.
+\end{proof}
+
+\begin{theorem}[Control of split derivatives by compact words]
+  \label{thm:ss_propagate}
+  \lean{BMSZ.Howe.Moderate.run, BMSZ.Howe.Moderate.Vanishes, BMSZ.Howe.Moderate.Tests}
+  \lean{BMSZ.Howe.Moderate.First, BMSZ.Howe.Moderate.Axes.commute_run, BMSZ.Howe.Moderate.Axes.move}
+  \lean{BMSZ.Howe.Moderate.Axes.test, BMSZ.Howe.Moderate.Axes.word_energy, BMSZ.Howe.Moderate.Axes.split_word}
+  \lean{BMSZ.Howe.Moderate.Axes.central_tests, BMSZ.Howe.Moderate.Axes.propagate, BMSZ.Howe.Moderate.positive_degree}
+  \lean{BMSZ.Howe.Moderate.next_power}
+  \lean{BMSZ.Howe.Moderate.firstOperator, BMSZ.Howe.Moderate.family, BMSZ.Howe.Moderate.Axes.first_of_family}
+  \lean{BMSZ.Howe.Moderate.Axes.powers, BMSZ.Howe.Moderate.Axes.family_small, BMSZ.Howe.Moderate.Axes.first_control}
+  \uses{lem:ss_net,lem:ss_defect}
+  \leanok
+  Under the preceding energy, commutation and symmetric part
+  hypotheses, suppose that $T$ satisfies a monic polynomial.
+  Then every $p(P_j x)$ is bounded by finitely many compact
+  words in the same norm.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take a monic relation of positive degree $a$, multiplying by
+  the variable if necessary. Test the finite family
+  $T^r,K_i T^r,P_j T^r$ for $0\le r<a$ by
+  Lemma~\ref{lem:ss_net}. Assume these tests are bounded and
+  $p(Wx)\to0$ for each compact word $W$. The monic relation
+  bounds $p(T^a x)$ as well.
+  Write $u=T^r x$. Suppose all compact words on $u$ tend to
+  zero in norm. In the energy estimate for $Wu$, commute $T$
+  past $W$ and move the compact derivatives off $Tu$ using
+  skewness. Since $p(Tu)$ is bounded, the real pairing tends
+  to zero. Thus $p(P_j Wu)\to0$.
+  If $r+1<a$, move the compact derivatives in
+  $p(WTu)^2$ to one side. The expression is now a real
+  pairing of $TW'u$ with $Tu$, up to sign. Expand $T$ and
+  transfer one derivative from each square. The bounded
+  symmetric part controls the error terms. The first derivatives
+  of $Tu$ are bounded and those of $W'u$ tend to zero. This
+  proves the induction step for every compact word. The whole
+  finite family tends to zero, including split derivatives at
+  the last power.
+\end{proof}
+
+\begin{theorem}[Compact topology in the given norm]
+  \label{thm:ss_any_norm}
+  \lean{BMSZ.Howe.Moderate.ByWord, BMSZ.Howe.Moderate.word_small, BMSZ.Howe.Moderate.word_run}
+  \lean{BMSZ.Howe.Moderate.split_control, BMSZ.Howe.Moderate.axis_control, BMSZ.Howe.Moderate.derived_control}
+  \lean{BMSZ.Howe.Moderate.infinitesimal_control, BMSZ.Howe.Moderate.append, BMSZ.Howe.Moderate.word_derivative}
+  \lean{BMSZ.Howe.Moderate.derivative, BMSZ.Howe.Moderate.full_control, BMSZ.Howe.Moderate.comparison}
+  \lean{BMSZ.Howe.Moderate.jets, BMSZ.Howe.Moderate.controlled_bound, BMSZ.Howe.Moderate.compact_bound}
+  \lean{BMSZ.Howe.Moderate.controlled_topology, BMSZ.Howe.Moderate.exact_topology, BMSZ.Howe.Moderate.exact_words}
+  \uses{thm:ss_propagate,lem:ss_algebraic,lem:ss_recover}
+  \leanok
+  The original topology is defined by the compact words in $p$
+  for every norm with the exact translation estimate. More
+  generally one may use a controlled Hilbert norm with local
+  growth along the real lines and compact invariance.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Finite length supplies the central polynomial. The Cartan
+  splitting gives first derivatives in every real direction.
+  Move a derivative through compact words by the Lie bracket
+  identity, then induct on word length. The dyadic moment
+  comparison applied to controlled seminorms recovers every
+  continuous seminorm. In the exact case, applying the bound to
+  compact elements and their inverses gives invariance and the
+  translation estimate also gives the required local control.
+\end{proof}
+
+\begin{theorem}[The common realization of a smooth dual pair]
+  \label{thm:ss_any_pair}
+  \lean{BMSZ.Howe.Moderate.left_injective, BMSZ.Howe.Moderate.right_injective, BMSZ.Howe.Moderate.left_topology}
+  \lean{BMSZ.Howe.Moderate.dual_isometry, BMSZ.Howe.Moderate.right_topology, BMSZ.Howe.Moderate.smoothPair}
+  \lean{BMSZ.Howe.Moderate.smoothPair_left, BMSZ.Howe.Moderate.smoothPair_right}
+  \uses{thm:ss_any_norm,thm:ss_pair}
+  \leanok
+  Let a prescribed contragredient pair be realized by dense
+  linear and conjugate-linear continuous maps $j,v$ into a
+  common inner product space with
+  $B(x,y)=\langle v(y),j(x)\rangle$. If the exact translation
+  estimate holds on $j$, the compact topologies on both sides
+  are the original ones. For a genuine source this gives the
+  smooth pair required by the doubled comparisons.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Nondegeneracy gives both injections. Test the second norm
+  against the dense first image and use contragredience to
+  transfer translation bounds with the inverse element. The
+  resulting controlled norm satisfies compact invariance and
+  local growth. Apply the preceding theorem on both sides.
+\end{proof}

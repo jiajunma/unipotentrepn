@@ -1923,6 +1923,45 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   measure. This argument places no independent measure
   or continuity-of-inversion hypothesis on a matrix group.
 \end{proof}
+\begin{theorem}[Tensor products and derivatives on families of classes]
+  \label{thm:am_class_family}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.representative_character, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.all_tensor_iff, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.all_values_iff, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.all_coefficients_iff, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.transport_translation_iff, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.transport_derivative_iff, BMSZ.Counting.Symmetric.Marked.FiniteIrrep.transport_value_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.FiniteIrrep.ordinary_class_value, BMSZ.Counting.Symmetric.Marked.Cartan.classTensor, BMSZ.Counting.Symmetric.Marked.Cartan.classDerivative, BMSZ.Counting.Symmetric.Marked.Cartan.classValue, BMSZ.Counting.Symmetric.Marked.Cartan.classTensor_iff, BMSZ.Counting.Symmetric.Marked.Cartan.classDerivative_iff, BMSZ.Counting.Symmetric.Marked.Cartan.classValue_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.classValue_one, BMSZ.Counting.Symmetric.Marked.Cartan.ClassFamily, BMSZ.Counting.Symmetric.Marked.Cartan.ScalarFamily, BMSZ.Counting.Symmetric.Marked.Cartan.classFamily_iff, BMSZ.Counting.Symmetric.Marked.Cartan.familyEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.familyEquiv_apply, BMSZ.Counting.Symmetric.Marked.Cartan.familyEquiv_symm}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.scalarFamily_transport_iff, BMSZ.Counting.Symmetric.Marked.Cartan.scalarTransport, BMSZ.Counting.Symmetric.Marked.Cartan.coordinateFamilyEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.coordinateFamilyEquiv_apply, BMSZ.Counting.Symmetric.Marked.Cartan.coordinateFamilyEquiv_symm, BMSZ.Counting.Symmetric.Marked.Cartan.coordinateFamilyEquiv_action}
+  \leanok
+  \uses{thm:am_irrep_classes,thm:am_character_differential}
+  Let $G$ be a commutative group. Fix the exponential
+  paths for a numbered Cartan, tensor characters $T_\beta$,
+  complex linear functionals $d_\nu$ and an element $z$
+  with prescribed scalar $c$. Families of finite-dimensional
+  irreducible action classes indexed by $\nu\in\mathbb Z^n$
+  satisfying the tensor isomorphisms, coefficient derivatives
+  and scalar test are in bijection with character families
+  satisfying
+  \[
+    \gamma_{\nu+\beta}=\gamma_\nu T_\beta,\qquad
+    d\gamma_\nu=d_\nu,\qquad \gamma_\nu(z)=c.
+  \]
+  The three tests do not depend on the choice of representatives.
+  They transport across every isomorphism $f:H\to G$,
+  including for $z=1,c=1$ and for the genuine test at the flip.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Read each class by its unique character. The action on
+  the tensor product with the character line tests the
+  product of the two characters. The coefficient identity
+  for all vectors and linear forms tests the derivative of
+  the character. Testing the scalar on a nonzero vector
+  determines its value. Conversely these scalar conditions
+  give the three tests on every pair of representatives
+  where applicable. Restrict the pointwise bijection to
+  the subtypes of families. Pullback along $f$ preserves
+  products and evaluates on the pulled back paths and
+  on $f^{-1}(z)$. For the inverse take the class of each
+  line with character $\chi_\nu\circ f^{-1}$.
+\end{proof}
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
