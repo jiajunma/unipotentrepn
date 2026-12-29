@@ -6382,6 +6382,9 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.AlgebraicTensorStatement
+import CombUnipotent.Howe.CompactDirectionStatement
+import CombUnipotent.Howe.AlgebraicAveragesStatement
 import CombUnipotent.Howe.CompactPoints
 import CombUnipotent.Howe.CompactCoordinates
 import CombUnipotent.Howe.CompactFlow
