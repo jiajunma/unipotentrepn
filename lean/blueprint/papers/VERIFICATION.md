@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 12318)
-Total output lines: 235
-
 # Verification ledger
 
 Read this page before submitting a proof check. The [concordance](entries.tsv)
@@ -101,7 +98,9 @@ kind, statement specification, projection owner, type hash and axioms.
 | THE | 967a1871 | 8 | 57 | Dual real axes, signed trace tensor, compact coordinates and finite length from the ascending condition and admissibility on the actual covers. Job 4883891, request `49fc3003460b47289aa0cd38ab50a765`. No registered field paths on the theorem roots. |
 | THF | 71e5eb9c | 6 | 30 | Full closure at all ranks, arbitrary input length, both integral quotients, the same projection and the corrected loss. Recheck the six affected modules after discharging the registered length input in NativeClosure and NativeLift, including the alternate proofs, differential comparison and zero-member special case. Job 4883910, request `203ee2804d1b4fa99baff010efe37c24`. No registered field paths on the theorem roots. |
 | THG | d9bdb473 | 25 | 120 | Full and integral scalar comparison on both sizes in JAMS 7.10, both orders and downstream applications. Recheck 118 previously recorded declarations after changing the scalar category proof and removing the closure hypotheses in the Rallis chain. The remaining 2 are new. Job 4884028, request `37181bdd0b7e4f7e85b7862c02aae13e`. Reviewed 91 theorem roots. There are no registered paths on 7.10, the order bounds or support_closed. Other uses are bilinear Howe and character independence. The reverse implication of support_iff constructs the entire record, supplying closure by proof. |
-| THR | 2c89fc…167 tokens truncated…tegral on completed projective tensors. |
+| THR | 2c89fc55 | 2 | 7 | After merging the two admissibility arguments, recheck all of ThetaGood and ThetaRadical. The filtration proofs in THA now have the names full_admissible_of_good and full_ascending_of_good. The native full_ascending includes admissibility. THB uses the renamed proofs. Fresh job 4883780, request 0ad90b091aab4ed797a911e52953ec31. |
+| I2A | ce4ce03a | 2 | 21 | JAMS 6.3, 6.4, corrected 6.8 and 6.13, and 6.16 on the classical groups. The first radial check was repeated after qualifying a namespace. The final oscillator check uses the corrected weight expansion. |
+| I2B | 38ab292c | 1 | 6 | JAMS 7.1 and 7.3 for the block embeddings and the induced integral on completed projective tensors. |
 | I2C | f729eddf | 4 | 29 | The linear descent, scalar lift and identification of both radicals by continuous intertwiners in JAMS 7.4. |
 | I2D | f729eddf | 2 | 11 | JAMS 7.4 and 7.11 with the corrected ordinary, shifted and smaller-summand tests on those blocks. |
 | I2E | 0a16e3e1 | 2 | 8 | JAMS 6.11 with any normalization and general JAMS 6.16 from the Cartan and Iwasawa decompositions at K. |
