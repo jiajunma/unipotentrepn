@@ -22,15 +22,15 @@ variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Wei
   [Sl : BMSZ.LocalAssumptions.OrbitalSlices R]
   [PB : BMSZ.LocalAssumptions.OrdinaryBasis R]
   [Gr : BMSZ.LocalAssumptions.GradedTerms R]
-  [Tw : BMSZ.LocalAssumptions.Twisting Z] [Rm : BMSZ.LocalAssumptions.RootImages R]
+  [Tw : BMSZ.LocalAssumptions.Twisting Z]
 
-include Tw Rm Sl PB Gr Pr in
+include Tw Sl PB Gr Pr in
 theorem order_le (u v : R.weyl) (h : Z.below P c lam u v) :
     Z.order P c lam u ≤ Z.order P c lam v := by
   rw [Z.order_orbit,Z.order_orbit]
   exact Nat.sub_le_sub_left (Z.half_mono P c lam u v h) _
 
-include Tw Rm Sl PB Gr Pr in
+include Tw Sl PB Gr Pr in
 theorem orbit_of_order (u v : R.weyl) (h : Z.below P c lam u v)
     (e : Z.order P c lam u = Z.order P c lam v) :
     Z.supportOrbit P c lam v = Z.supportOrbit P c lam u := by
@@ -40,7 +40,7 @@ theorem orbit_of_order (u v : R.weyl) (h : Z.below P c lam u v)
   rw [e] at hu
   exact Nat.add_left_cancel (hv.trans hu.symm)
 
-include Tw Rm Sl PB Gr Pr in
+include Tw Sl PB Gr Pr in
 theorem matrix_below (u v : R.weyl) (h : Z.below P c lam u v)
     (p : B.h → ℂ) (hp : p ∈ Powers.space ⊤ (Z.order P c lam u)) :
     Z.matrix P c lam (Z.irreducible P c lam v) p ∈ R.gamma (Z.supportOrbit P c lam u) := by
@@ -51,7 +51,7 @@ theorem matrix_below (u v : R.weyl) (h : Z.below P c lam u v)
   rw [Z.matrix_vanish P c lam v lt p hp]
   exact Submodule.zero_mem _
 
-include Tw Rm Sl PB Gr Pr in
+include Tw Sl PB Gr Pr in
 theorem double_top (u : R.weyl) (z : Coh (P.system c.χ lam))
     (hz : z ∈ Z.doubleSpan P c lam u) (p : B.h → ℂ)
     (hp : p ∈ Powers.space ⊤ (Z.order P c lam u)) :
@@ -65,7 +65,7 @@ theorem double_top (u : R.weyl) (z : Coh (P.system c.χ lam))
   | add _ _ _ _ ha hb => rw [map_add,LinearMap.add_apply]; exact Submodule.add_mem _ ha hb
   | smul a _ _ ha => rw [map_smul,LinearMap.smul_apply]; exact Submodule.smul_mem _ a ha
 
-include Tw Rm Sl PB Gr Pr in
+include Tw Sl PB Gr Pr in
 theorem double_lower (u : R.weyl) (z : Coh (P.system c.χ lam))
     (hz : z ∈ Z.doubleSpan P c lam u) {j : ℕ} (hj : j < Z.order P c lam u)
     (p : B.h → ℂ) (hp : p ∈ Powers.space ⊤ j) : Z.matrix P c lam z p = 0 := by

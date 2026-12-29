@@ -2390,3 +2390,195 @@ of the calculations below uses a regular section of an orbit map.
   positive marking and the signature-preserving lift
   recover the original diagram in one step.
 \end{proof}
+
+\begin{lemma}[The choice of spaces along a tail]
+  \label{lem:hom_tail_space}
+  \lean{BMSZ.Homogeneous.moveFixed_marks, BMSZ.Homogeneous.moveFixed_nonneg, BMSZ.Homogeneous.painting_valid}
+  \lean{BMSZ.Homogeneous.painting_size, BMSZ.Homogeneous.moveFixed, BMSZ.Homogeneous.Expansion}
+  \lean{BMSZ.Homogeneous.Factors, BMSZ.Homogeneous.orthogonal_flags, BMSZ.Homogeneous.optionalDet_nonneg}
+  \lean{BMSZ.Homogeneous.optionalDet_marks, BMSZ.Homogeneous.optionalDet_input, BMSZ.Homogeneous.optionalDet_output}
+  \lean{BMSZ.Homogeneous.optionalDet, BMSZ.Homogeneous.paint_space, BMSZ.Homogeneous.dual_spaces}
+  \lean{BMSZ.Homogeneous.tail_realizes, BMSZ.Homogeneous.paint_dual_spaces, BMSZ.Homogeneous.tail_valid}
+  \lean{BMSZ.Homogeneous.tail_good, BMSZ.Homogeneous.tail_descent, BMSZ.Homogeneous.MatchesPaint}
+  \leanok
+  \uses{lem:hom_paint_fibre,lem:hom_paint_descent,prop:hom_det_data}
+  Every extended painting has a classical space realizing
+  its type and grading signature. Take any such space for
+  the painting and any such space for its tail. They form
+  a Howe dual pair, and the orbit of the tail is the
+  moment descent for these spaces. Transport along the type
+  and column identifications preserves marks and positivity.
+  The two twists of (4.22) act on the fixed groups and
+  induce precisely the two marked twists.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Construct the standard space for the signature, using
+  equality of the two entries in the balanced cases and
+  evenness of both in type $C^*$. The two defining signs
+  change to their negatives under duality. The dimension
+  of the chosen source equals the sum of its signature
+  entries, so Lemma~\ref{lem:hom_paint_descent} applies.
+  Transport reduces to the identity by substitution. Each
+  nontrivial twist is on a space with both defining signs
+  positive. Apply Proposition~\ref{prop:hom_det_data} with
+  exponents $(1,1)$ or $(0,1)$.
+\end{proof}
+
+\begin{proposition}[The single geometric step of (4.22)]
+  \label{prop:hom_single_step}
+  \lean{BMSZ.Homogeneous.start_size, BMSZ.Homogeneous.paintStart_nonneg, BMSZ.Homogeneous.paintStart_marks}
+  \lean{BMSZ.Homogeneous.paintStart_single, BMSZ.Homogeneous.paintStart, BMSZ.Homogeneous.paintLift_nonneg}
+  \lean{BMSZ.Homogeneous.paintLift_marks, BMSZ.Homogeneous.paintLift_step, BMSZ.Homogeneous.paintLift_independent}
+  \lean{BMSZ.Homogeneous.paintLift}
+  \leanok
+  \uses{lem:hom_tail_space,prop:hom_initial,thm:hom_fixed_lift,prop:hom_paint_step}
+  At empty input the starting class is a single admissible
+  datum. At nonempty input use the twists and the geometric
+  lift on the chosen spaces. On every virtual sum the
+  marking of this composite is the composite of the marked
+  maps. The output depends only on the input marks and
+  the fixed target. Nonnegative coefficients stay nonnegative.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The initial case follows by identifying the empty-input
+  columns with those of Proposition~\ref{prop:hom_initial}.
+  For the step, transport to the source of the fixed lift,
+  apply the input twist, lift and apply the output twist.
+  Insert Theorem~\ref{thm:hom_fixed_lift} between the two
+  twist identities of Lemma~\ref{lem:hom_tail_space}.
+  Each constituent map preserves nonnegative coefficients.
+  The fixed target marking is injective, so any two
+  sources giving the same marks give the same output.
+\end{proof}
+
+\begin{theorem}[Well-definedness of the geometric recursion]
+  \label{thm:hom_recursive}
+  \lean{BMSZ.Homogeneous.recursive_exists, BMSZ.Homogeneous.recursive_marks, BMSZ.Homogeneous.recursive_nonneg}
+  \lean{BMSZ.Homogeneous.recursive_unique, BMSZ.Homogeneous.recursive_iff, BMSZ.Homogeneous.Recursive}
+  \lean{BMSZ.Homogeneous.geometricTerms_spec, BMSZ.Homogeneous.geometricTerms_marks, BMSZ.Homogeneous.geometricTerms_nonneg}
+  \lean{BMSZ.Homogeneous.geometricTerms_start, BMSZ.Homogeneous.geometricTerms_step, BMSZ.Homogeneous.geometricCycle_start}
+  \lean{BMSZ.Homogeneous.geometricCycle_step, BMSZ.Homogeneous.geometricCycle_test, BMSZ.Homogeneous.geometricTerms}
+  \lean{BMSZ.Homogeneous.geometricCycle}
+  \leanok
+  \uses{prop:hom_single_step,prop:hom_paint_step}
+  For any fixed classical space of the given signature,
+  (4.22) produces a unique integral expansion in admissible
+  orbit data. Its marking is $m(\tau)$. This also
+  characterizes the expansion. Summation in the complexified
+  Grothendieck group gives $\mathrm{AC}(\tau)$, independently
+  of all intermediate spaces.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Define the possible expansions inductively by the initial
+  line and the geometric step, allowing every matching
+  intermediate space. Existence follows by induction on
+  the length of the dual partition. In the induction step,
+  first choose a space for the tail. Apply the induction
+  hypothesis there and the single geometric step on the
+  chosen pair. A second induction on this construction
+  proves the marking formula by
+  Proposition~\ref{prop:hom_paint_step} and gives coefficient
+  nonnegativity at the same time. Injectivity of the
+  marking proves uniqueness. Since geometric summation
+  is also injective, the same comparison tests equality
+  in the complexified group.
+\end{proof}
+
+\begin{corollary}[Corollary 8.24]
+  \label{cor:hom_824}
+  \lean{BMSZ.Homogeneous.fixedValue_sum, BMSZ.Homogeneous.fixedValue_mem, BMSZ.Homogeneous.corollary_8_24}
+  \lean{BMSZ.Homogeneous.geometricCycle_actual, BMSZ.Homogeneous.geometricTerms_ne, BMSZ.Homogeneous.geometricCycle_ne}
+  \leanok
+  \uses{thm:hom_recursive,lem:hom_paint_fibre}
+  For every extended painting $\tau$ of the prescribed
+  signature the class $\mathrm{AC}(\tau)$ is a nonnegative
+  integral linear combination of admissible orbit data
+  in the geometric group. It is effective and nonzero.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Expand the class over the finite support of the
+  coefficients. By Theorem~\ref{thm:hom_recursive} each
+  coefficient is a natural number, so the sum belongs
+  to the additive monoid generated by the actual
+  admissible bundles. Its marking is nonzero by
+  Lemma~\ref{lem:hom_paint_fibre}. Both the expansion
+  and its geometric class are therefore nonzero.
+\end{proof}
+
+\begin{lemma}[From marked coefficients to matrix orbits]
+  \label{lem:hom_geometric_support}
+  \lean{BMSZ.Homogeneous.fixedLabel_injective, BMSZ.Homogeneous.fixedLabel_forget, BMSZ.Homogeneous.fixedMarks_single}
+  \lean{BMSZ.Homogeneous.fixedMarks_coeff, BMSZ.Homogeneous.fixedMarks_support, BMSZ.Homogeneous.fixedMarks_one}
+  \lean{BMSZ.Homogeneous.fixedOrbit_injective, BMSZ.Homogeneous.fixedLabel, BMSZ.Homogeneous.fixedOrbit}
+  \lean{BMSZ.Homogeneous.fixedBase_nonempty, BMSZ.Homogeneous.fixedBase_mem, BMSZ.Homogeneous.fixedBase_rank}
+  \lean{BMSZ.Homogeneous.fixedOrbit_eq, BMSZ.Homogeneous.fixedBase_disjoint, BMSZ.Homogeneous.fixedBase}
+  \leanok
+  \uses{thm:hom_geometric_markings,thm:hom_fixed_lift}
+  A virtual sum whose marks are multiplicity free has
+  coefficient one at each element of its support. The
+  underlying complex compact orbits of these bundle
+  classes are pairwise disjoint nonempty subsets of
+  the prescribed nilpotent slice. Each class has rank
+  one on its own orbit and zero on the others.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By injectivity of the label map a label has exactly the
+  coefficient of its preimage. Forgetting the label gives
+  the signed diagram of the base orbit. Thus multiplicity
+  freeness separates those orbits as well. Conjugation
+  preserves the slice and the column ranks. A point
+  common to two orbits would have two indices, contrary
+  to uniqueness of its signed diagram. The rank assertion
+  follows by evaluating the corresponding orbit line.
+\end{proof}
+
+\begin{proposition}[Proposition 4.10]
+  \label{prop:hom_410}
+  \lean{BMSZ.Homogeneous.geometricTerms_free, BMSZ.Homogeneous.geometricTerms_one, BMSZ.Homogeneous.geometricTerms_distinct}
+  \lean{BMSZ.Homogeneous.geometricCycle_sum, BMSZ.Homogeneous.geometricTerms_disjoint, BMSZ.Homogeneous.proposition_4_10}
+  \leanok
+  \uses{lem:hom_paint_fibre,thm:hom_recursive,cor:hom_824,lem:hom_geometric_support}
+  For every extended painting $\tau$ of the specified
+  classical signature, $\mathrm{AC}(\tau)$ is a nonzero
+  sum of admissible orbit data on pairwise distinct
+  $K_{\mathbb C}$-orbits in the intersection of the
+  BV orbit with $\mathfrak p$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Take the support of the unique geometric expansion.
+  Its marking $m(\tau)$ is nonzero and multiplicity free
+  by Lemma~\ref{lem:hom_paint_fibre}. Apply
+  Lemma~\ref{lem:hom_geometric_support} and sum the
+  resulting classes with unit coefficients. Nonvanishing
+  in the geometric group follows from Corollary~\ref{cor:hom_824}.
+\end{proof}
+
+\begin{corollary}[The weak cycle in the induction of Section 10]
+  \label{cor:hom_weak_cycle}
+  \lean{BMSZ.Homogeneous.fixedClass_read, BMSZ.Homogeneous.fixedValue_read, BMSZ.Homogeneous.fixedClass}
+  \lean{BMSZ.Homogeneous.geometricIntegral_read, BMSZ.Homogeneous.geometricCycle_read, BMSZ.Homogeneous.geometricCycle_weak}
+  \lean{BMSZ.Homogeneous.geometricIntegral_rank, BMSZ.Homogeneous.geometricIntegral_le_one, BMSZ.Homogeneous.geometricIntegral}
+  \leanok
+  \uses{prop:hom_410,prop:hom_geometric_reading}
+  The stabilizer reading of the integral geometric class
+  and that of its complexification are both $m(\tau)$.
+  At any signed diagram the integral rank is the
+  coefficient of that diagram after forgetting the marks.
+  It is at most one.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The pairs of stabilizer classes and readings form a
+  monoid. Each admissible line paired with its marking
+  belongs to it. Sum these pairs with their nonnegative
+  coefficients, then extend scalars. Apply the rank
+  identity of Proposition~\ref{prop:hom_geometric_reading}.
+  The bound follows from distinctness of the underlying
+  signed diagrams.
+\end{proof}

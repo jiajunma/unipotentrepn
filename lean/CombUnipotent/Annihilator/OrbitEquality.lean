@@ -30,7 +30,7 @@ theorem orbit_of_closure (sep : D.OrbitSeparation) (u v : R.weyl)
   exact congrArg DualSpace.dim h.symm
 
 theorem orbit_of_cell [Tw : BMSZ.LocalAssumptions.Twisting Z]
-    [Rm : BMSZ.LocalAssumptions.RootImages R] (sep : D.OrbitSeparation) (u v : R.weyl)
+    (sep : D.OrbitSeparation) (u v : R.weyl)
     (h : v ∈ Z.doubleCell P c lam u) :
     Z.supportOrbit P c lam v = Z.supportOrbit P c lam u :=
   Z.orbit_of_closure P c lam sep u v (Z.double_AV P c lam u v h)

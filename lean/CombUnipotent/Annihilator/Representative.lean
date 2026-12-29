@@ -39,9 +39,9 @@ theorem primitive_iff_live [W : BMSZ.LocalAssumptions.WallNumbers Z Q] (q : Q.Q)
     exact Z.primitive c A.centre.2 _ w
 
 variable [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-  [U : BMSZ.LocalAssumptions.Twisting Z] [E : BMSZ.LocalAssumptions.RootImages R]
+  [U : BMSZ.LocalAssumptions.Twisting Z]
 
-include P D₀ N U E in
+include P D₀ N U in
 /-- At a regular dominant point it suffices to use the integral summand.
 The conclusion is independent of the choice of a positive representative. -/
 theorem integral_representative (q : Q.Q) (hr : R.RegularWeight (lam+q.val))
@@ -52,7 +52,7 @@ theorem integral_representative (q : Q.Q) (hr : R.RegularWeight (lam+q.val))
   obtain ⟨u,hu⟩ := Z.integral_cell P c lam w
   exact ⟨u,(Z.cell_ann P c lam q hr hd _ _ hu).trans hw⟩
 
-include P D₀ N U E in
+include P D₀ N U in
 /-- The regular match of Counting 4.6. The class hypothesis on the real
 group enters through primitivity for the pair. -/
 theorem real_match {G : SmoothGroup} {F : RealFormData G D} {S : RealSetting F}

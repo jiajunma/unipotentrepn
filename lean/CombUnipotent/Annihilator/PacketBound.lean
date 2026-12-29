@@ -88,7 +88,7 @@ include Top BG W B₀ hd in
 /-- A version quantified over primitive ideals. This last corollary uses Duflo
 and the transport of left cells. They can be avoided for a specified representative. -/
 theorem primitive_upper [D₀ : BMSZ.LocalAssumptions.Duflo Z]
-    [Tw : BMSZ.LocalAssumptions.Twisting Z] [Rm : BMSZ.LocalAssumptions.RootImages R]
+    [Tw : BMSZ.LocalAssumptions.Twisting Z]
     (f : FiniteReal X) (L : TwoSidedIdeal D.U) (h : PrimitiveAt (c.χ (lam+q.val)) L) :
     ∃ k : R.integralGroup lam, Disjoint (R.descents lam k.val) (Q.wall lam q : Set _) ∧
       Z.ideal (lam+q.val) k.val = L ∧ Nat.card (over c lam q X L) ≤
