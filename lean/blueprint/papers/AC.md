@@ -71,6 +71,8 @@ only one variable on each side moves. Use a curve for $M$ through the identity w
 
 Second, identify the real compact image using all lifts over each matrix, as in [#264](https://github.com/jiajunma/unipotentrepn/issues/264). Compact invariance extends from that image by density of the matrix and vacuum coefficients. On the union of the smooth source levels, match the compact and trace actions, compare the images of each pure tensor, and take spans at each weight. This last comparison is only needed to identify the two presentations. The actual arrows in [#342](https://github.com/jiajunma/unipotentrepn/issues/342) and [#343](https://github.com/jiajunma/unipotentrepn/issues/343) may be constructed directly.
 
+[`Model.trace_generators`](../../CombUnipotent/AC/TraceGenerators.lean) identifies the real compact and trace span with the joint relations whenever the trace action and compact action on $X_0=\bigcup_m F_m$ match and the compact map covers the real compact subgroup. [`Model.joint_comparison`](../../CombUnipotent/AC/TraceFiltration.lean) transports the quotient **given equality of the relation subspaces**. The filtration on $X_0$ is the inverse image of $F_m$ under inclusion. The projection from the smooth module to $X_0$ restricts to the identity there. A vector of $F_m$ and its lift to $X_0$ therefore give corresponding pure classes with exactly the same weight $\lfloor d/2\rfloor+m$ for every homogeneous polynomial of degree $d$. Taking spans gives equality at each level. An operator on the polynomial factor commuting with the source actions has the same induced action on both sides. This comparison does not supply an algebraic source module for arbitrary smooth data.
+
 ### AC03. Lift every compatible good filtration
 
 Define $T_{-1}=0$ and

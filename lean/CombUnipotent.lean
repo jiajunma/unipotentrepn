@@ -5911,6 +5911,7 @@ import CombUnipotent.Howe.PolarNoncompact
 import CombUnipotent.Howe.HilbertIntegral
 import CombUnipotent.Howe.ProjectionInduction
 import CombUnipotent.Howe.ProjectionEstimate
+import CombUnipotent.Howe.ProjectionTerminal
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
@@ -6936,6 +6937,7 @@ import CombUnipotent.AC.LiftMultiplicity
 import CombUnipotent.AC.RealizedLength
 import CombUnipotent.AC.PolynomialModel
 import CombUnipotent.AC.CompactVacua
+import CombUnipotent.AC.TraceFiltration
 import CombUnipotent.AC.StageBound
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
