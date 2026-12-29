@@ -571,6 +571,17 @@ import CombUnipotent.CountingProof.StringSumRank
 import CombUnipotent.CountingProof.StringOperators
 import CombUnipotent.CountingProof.StringCoordinates
 import CombUnipotent.CountingProof.NeutralBasis
+import CombUnipotent.CountingProof.DualOperatorExp
+import CombUnipotent.CountingProof.DualExpTransport
+import CombUnipotent.CountingProof.DualExpAdjoint
+import CombUnipotent.CountingProof.DualExpDeterminant
+import CombUnipotent.CountingProof.DualModels
+import CombUnipotent.CountingProof.DualLinear
+import CombUnipotent.CountingProof.DualSignQuotient
+import CombUnipotent.CountingProof.DualExponential
+import CombUnipotent.CountingProof.DualChange
+import CombUnipotent.CountingProof.DualEquivariance
+import CombUnipotent.CountingProof.DualExistence
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
