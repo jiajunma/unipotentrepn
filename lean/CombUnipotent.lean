@@ -5354,6 +5354,10 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.SlotInduction
+import CombUnipotent.Howe.CreationOperators
+import CombUnipotent.Howe.SchwartzGrades
+import CombUnipotent.Howe.SlotEvaluation
 import CombUnipotent.Howe.OneGrade
 import CombUnipotent.Howe.Bidegree
 import CombUnipotent.Howe.WeightSelection
