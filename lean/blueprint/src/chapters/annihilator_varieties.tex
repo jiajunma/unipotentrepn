@@ -2202,3 +2202,55 @@
   and use interpolation for the powers of $\beta$. Lower terms
   vanish, so only the term of degree $m$ in $\beta$ remains.
 \end{proof}
+
+\subsection{Coadjoint geometry in the PBW coordinates}
+
+\begin{lemma}[Dimension by linear projections]
+  \label{lem:av_dimension}
+  \lean{BMSZ.Counting.Continuation.AV.DualSpace.Dense, BMSZ.Counting.Continuation.AV.DualSpace.AtMost, BMSZ.Counting.Continuation.AV.DualSpace.Dimension, BMSZ.Counting.Continuation.AV.DualSpace.Dense.mono, BMSZ.Counting.Continuation.AV.DualSpace.AtMost.mono, BMSZ.Counting.Continuation.AV.DualSpace.Dimension.le, BMSZ.Counting.Continuation.AV.DualSpace.Dimension.mono, BMSZ.Counting.Continuation.AV.DualSpace.Dimension.unique, BMSZ.Counting.Continuation.AV.DualSpace.dim, BMSZ.Counting.Continuation.AV.DualSpace.Dense.independent, BMSZ.Counting.Continuation.AV.DualSpace.finite, BMSZ.Counting.Continuation.AV.DualSpace.dim_spec, BMSZ.Counting.Continuation.AV.DualSpace.dim_le, BMSZ.Counting.Continuation.AV.DualSpace.dim_mono, BMSZ.Counting.Continuation.AV.PBW.represents, BMSZ.Counting.Continuation.AV.PBW.projection_of_dominant, BMSZ.Counting.Continuation.AV.PBW.dominant_of_projection, BMSZ.Counting.Continuation.AV.PBW.dimension_iff, BMSZ.Counting.Continuation.AV.PBW.dimension_eq, BMSZ.Counting.Continuation.AV.PBW.dim_variety}
+  \leanok
+  \uses{lem:av_symbol_dual,prop:av_strict}
+  On a finite dimensional dual take the smallest natural number
+  bounding all dimensions of Zariski dense linear projections.
+  For a two-sided PBW quotient the value on its variety is
+  the least growth exponent of the quotient.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A dense projection requires linearly independent directions.
+  Conversely, a view of a symbol point in the redundant coordinates
+  factors through its Lie functional, because the filtration space
+  of degree one is the sum of the scalars and Lie generators.
+  Every Lie direction has a lift to a symbol coordinate.
+  Thus the two tests for dense projections are equivalent.
+\end{proof}
+
+\begin{definition}[Nilpotent orbits and the orbital slice]
+  \label{def:av_orbits}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.Orbit, BMSZ.Counting.Continuation.AV.DualSpace.Vanishes, BMSZ.Counting.Continuation.AV.DualSpace.Irreducible, BMSZ.Counting.Continuation.AV.LieData.coadjoint, BMSZ.Counting.Continuation.AV.LieData.Orbit.variety, BMSZ.Counting.Continuation.AV.LieData.Orbit.dimension, BMSZ.Counting.Continuation.AV.LieData.Orbit.half, BMSZ.Counting.Continuation.AV.Flag.orthogonal, BMSZ.Counting.Continuation.AV.Flag.slice, BMSZ.Counting.Continuation.AV.Flag.Orbital, BMSZ.Counting.Continuation.AV.DualSpace.closure_mono, BMSZ.Counting.Continuation.AV.DualSpace.closure_closure, BMSZ.Counting.Continuation.AV.LieData.self_mem_coadjoint, BMSZ.Counting.Continuation.AV.LieData.Orbit.closed, BMSZ.Counting.Continuation.AV.LieData.Orbit.nonempty, BMSZ.Counting.Continuation.AV.LieData.Orbit.mono}
+  \leanok
+  \uses{lem:av_dimension}
+  Take an orbit $O$ of pullbacks by the inner group with
+  $0\in\overline O$. Write $d(O)=\lfloor\dim\overline O/2\rfloor$.
+  The orbital slice is $\overline O\cap\mathfrak b^\perp$.
+  A closed orbital piece is a closed irreducible subset of the
+  slice of dimension $d(O)$. Its interpretation as an orbital
+  variety closure uses the half dimension theorem.
+\end{definition}
+
+\begin{lemma}[Support of a highest weight vector]
+  \label{lem:av_borel}
+  \lean{BMSZ.Counting.Continuation.AV.PBW.symbol_relation, BMSZ.Counting.Continuation.AV.PBW.kills_symbol, BMSZ.Counting.Continuation.AV.Flag.Roots.borel_support, BMSZ.Counting.Continuation.AV.Flag.Roots.cyclic_slice}
+  \leanok
+  \uses{def:av_orbits,lem:av_symbol_dual}
+  If $v$ satisfies the defining Borel relations and the variety
+  of its module annihilator is $\overline O$, then the support
+  of the cyclic module on $v$ is contained in the orbital slice.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The degree one symbol of $X-c$ is the symbol of $X$.
+  On the graded quotient by the left ideal of $v$ these symbols
+  vanish for all $X\in\mathfrak b$. The two-sided annihilator
+  belongs to that left ideal.
+\end{proof}
