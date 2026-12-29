@@ -124,6 +124,14 @@ of ten minutes or less. For a full batch of 32 distinct goals, the example
 allows sixteen independent site jobs and sixteen clients on the generation node.
 Reduce the site count to leave room for jobs already in the queue.
 The verification allocation scales down for smaller packets.
+The adapter keeps at most four dependency archives under the private
+`imports` directory. Each request selects a slot by the lean4hpc dependency
+key. Interleaving separate issues and short repair batches can reuse these
+archives. When all slots are occupied the least recently requested slot is
+reassigned. Only slot selection holds the routing lock. The backend always
+checks the full key and archive integrity before reuse. Each batch still has
+its own disposable Lake tree, and every candidate receives a fresh replay.
+The verification receipt records the slot and whether the archive was used.
 `--minutes` applies to each submitted stage,
 including time waiting for the nested site jobs in generation. Check Slurm
 accounting and the job log before treating a delayed job as terminal. Never

@@ -634,6 +634,9 @@ import CombUnipotent.CountingProof.CartanPermutation
 import CombUnipotent.CountingProof.CartanExchange
 import CombUnipotent.CountingProof.CartanRealization
 import CombUnipotent.CountingProof.CartanCentralizer
+import CombUnipotent.CountingProof.CartanDeterminant
+import CombUnipotent.CountingProof.CartanSpecial
+import CombUnipotent.CountingProof.CartanConjugacy
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
@@ -2935,6 +2938,7 @@ import CombUnipotent.Annihilator.TopPiece
 import CombUnipotent.Annihilator.OrbitEquality
 import CombUnipotent.Annihilator.VermaEigen
 import CombUnipotent.Annihilator.WeightLinkage
+import CombUnipotent.Annihilator.VermaTriangle
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5854,6 +5858,7 @@ import CombUnipotent.AC.Native
 import CombUnipotent.AC.MixedBound
 import CombUnipotent.AC.BundleBound
 import CombUnipotent.AC.HCBoundedCycles
+import CombUnipotent.AC.AffineBound
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open
