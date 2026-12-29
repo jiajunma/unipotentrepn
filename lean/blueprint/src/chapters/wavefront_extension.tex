@@ -350,3 +350,94 @@ The two registry fields used here are
 The parabolic support inclusion remains a separate hypothesis.
 The proof uses no registration that already asserts boundedness
 of the induced representation.
+
+\section{Application to the doubling construction}
+
+On page 70, immediately after the decomposition of the doubled
+space, JAMS assumes $|s|\ge 2$ for the rest of Sections 10.1
+and 10.2. This is the range of Proposition~10.5. The treatment
+of $|s|\le 1$ in Theorem~10.2 is separate.
+
+\begin{lemma}[One comparison on the doubling flag]
+  \label{lem:levi_doubling_flag}
+  \lean{BMSZ.Theory.LeviExtension.source_kind, BMSZ.Theory.LeviExtension.target_kind, BMSZ.Theory.LeviExtension.adapted_signature}
+  \lean{BMSZ.Theory.LeviExtension.same_point, BMSZ.Theory.LeviExtension.model_eq, BMSZ.Theory.LeviExtension.inclusion_iff}
+  \lean{BMSZ.Theory.LeviExtension.doubled}
+  \leanok
+  \uses{thm:levi_938,def:wfr_model,lem:family_parabolic_fixed}
+  For the chosen family of doubling diagrams, use the flag and
+  the pair of good filtrations of the wavefront comparison.
+  Suppose that the first filtration has the zero section property.
+  The model of Theorem~\ref{thm:levi_938} then agrees with the
+  wavefront comparison model. With the same three inputs as in
+  that theorem, the target is bounded at the doubled orbit and
+  its actual weak cycle is the induced weak cycle.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The types of the source and target are the Howe dual type.
+  The signature of the middle quotient is that of the source.
+  Its displayed identification carries skew operators to skew
+  operators. Rewrite the flag dimension as $\kappa$.
+  Both descriptions now use the same orbit tables and modules.
+  The joint support inclusion also agrees with the ordinary
+  inclusion at the chosen flag, by independence of the support
+  of good filtrations. The good descent gives positivity,
+  the second column bound and the required parity. Applying
+  Theorem~\ref{thm:levi_938} and forgetting the source marks
+  gives the assertion.
+\end{proof}
+
+\begin{lemma}[The marked source and its determinant translate]
+  \label{lem:levi_marked}
+  \lean{BMSZ.Theory.LeviExtension.reader_mem, BMSZ.Theory.LeviExtension.assignment_mem, BMSZ.Theory.LeviExtension.source_member}
+  \lean{BMSZ.Theory.LeviExtension.second_term, BMSZ.Theory.LeviExtension.four_formulas}
+  \leanok
+  \uses{lem:family_weak_character,thm:double_formula}
+  Every class read by the actual marked assignment belongs to the
+  span of marked diagrams of the specified type, signature and
+  columns. The second input of Proposition~10.5(b) is the marked
+  cycle of the actual determinant twist of the source. In all four
+  cases the sum of the two-stage predictions equals the induced
+  weak cycle times the factor in Proposition~10.5.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Filter the graded module by powers of the orbit ideal up to
+  a vanishing power. On each layer the orbit ideal acts by zero.
+  Each term of the cycle is a sum of tested stabilizer weights
+  at one of the representatives of the specified orbit table.
+  These belong to the indicated span and so does their sum.
+  In part (b) the source is orthogonal and the determinant acts
+  on both markings. Apply Theorem~\ref{thm:double_formula},
+  including this translate before the first lift.
+\end{proof}
+
+\begin{theorem}[Proposition 10.5 on the actual weak assignment]
+  \label{thm:levi_105}
+  \lean{BMSZ.Theory.LeviExtension.proposition_10_5, BMSZ.Theory.LeviExtension.real_cycles}
+  \leanok
+  \uses{lem:levi_doubling_flag,lem:levi_marked,thm:double_matching,thm:wfs_inputs}
+  Under the hypotheses of Lemma~\ref{lem:levi_doubling_flag}
+  let $y$ be the weak cycle of normalized induction. With the
+  two geometric operations written in the corrected coordinates
+  of Proposition~9.4, the sum on the left of Proposition~10.5
+  is $2y$ for $B,D$ and $y$ in the other four types.
+  In $C,\widetilde C$ both terms occur. In $D^*$ there is one
+  intermediate signature and in $C^*$ the sum runs over
+  admissible signatures. The two actual graded readings and the
+  real orbit induction rule also give the real cycles required
+  by Theorem~\ref{thm:family_recognition_row}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:levi_doubling_flag} provides $y$ and
+  Lemma~\ref{lem:levi_marked} gives the equality. The identity
+  intertwiner compares any two values of the actual weak
+  assignment on the induced action, proving uniqueness.
+  For the real cycles, apply the two bounded comparisons using
+  the joint support bound on the target filtration. Apply the
+  top character formula and decompose the geometric rule on
+  the support of the source. This last step requires no equality
+  of the integrals defining the theta lift.
+\end{proof}
