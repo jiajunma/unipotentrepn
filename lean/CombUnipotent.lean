@@ -5050,3 +5050,9 @@ import CombUnipotent.Analysis.HeisenbergWeylTests
 import CombUnipotent.Analysis.HeisenbergWeylPaths
 import CombUnipotent.Analysis.HeisenbergWeylDecay
 import CombUnipotent.Analysis.HeisenbergWeylInverse
+import CombUnipotent.Analysis.OpenCellClosureProductSmooth
+import CombUnipotent.Analysis.HeisenbergJacobi
+import CombUnipotent.Analysis.HeisenbergJacobiSmooth
+import CombUnipotent.Analysis.NativeJacobi
+import CombUnipotent.Analysis.HeisenbergJacobiTransport
+import CombUnipotent.Analysis.NativeJacobiExtension
