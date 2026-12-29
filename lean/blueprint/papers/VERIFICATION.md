@@ -21,13 +21,13 @@ are three different measures of progress.
 
 | Paper | Example | State | Evidence |
 |---|---|---|---|
-| A-3.2 | Painted diagram example | Open | — |
-| A-3.4 | Painted bipartition example | Open | — |
+| A-3.2 | Painted diagram example | Proved | [`jams_3_2`](../../CombUnipotent/PaperExamples/Hook.lean) |
+| A-3.4 | Painted bipartition example | Proved | [`jams_3_4`](../../CombUnipotent/PaperExamples/Hook.lean) |
 | A-3.9 | Naive descent example | Open | — |
 | A-3.11 | Recoloring in B | Open | — |
 | A-3.13 | Recoloring in D | Open | — |
 | A-12.4 | Unitary descent example | Open | — |
-| C-2.10 | Five-color painting example | Open | — |
+| C-2.10 | Five-color painting example | Proved | [`counting_2_10`](../../CombUnipotent/PaperExamples/Rows.lean) |
 | C-2.14 | Unitary painting of signature (6,5) | Open | — |
 | C-2.23 | Primitive pairs and a C bipartition | Open | — |
 | C-2.26 | B⁺ painting for SO(10,9) | Open | — |

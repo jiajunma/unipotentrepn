@@ -1,0 +1,87 @@
+\chapter{Worked examples from both papers}
+\label{chap:paper_examples}
+
+A denotes the published JAMS article and C denotes Counting v4.
+We separate consecutive nonempty rows by a slash, read each row from
+left to right and write $\bullet$ for a dot. Coordinates in Lean start
+at zero. Each displayed grid is evaluated by the same definitions used
+in the general theorems.
+
+\section{Single paintings and the type B signature}
+
+\begin{lemma}[Reading a painting by rows]
+  \label{lem:example_rows}
+  \lean{BMSZ.PaperExamples.Rows, BMSZ.PaperExamples.read, BMSZ.PaperExamples.draw, BMSZ.PaperExamples.mem_draw, BMSZ.PaperExamples.draw_cell, BMSZ.PaperExamples.draw_shape}
+  \lean{BMSZ.PaperExamples.Row, BMSZ.PaperExamples.row_iff, BMSZ.PaperExamples.Checks, BMSZ.PaperExamples.checksDecidable, BMSZ.PaperExamples.checks_iff}
+  \leanok
+  A list of nonempty rows of weakly decreasing lengths determines
+  a diagram with precisely those lengths and letters. Checking
+  comparable pairs and row and column repetitions on its cells is
+  equivalent to the painting conditions of A-3.1 and C-2.8.
+\end{lemma}
+\begin{proof}
+  \uses{thm:paper_painting}
+  \leanok
+  Row $i$ contains exactly the positions $j$ strictly below its
+  length. Extend the list by dots off the diagram. Every occurrence
+  of $s,r,c,d$ therefore lies in the finite set of cells. Testing
+  repetitions there suffices. The comparable-pair test says exactly
+  that each residual set after the successive deletions is lower.
+\end{proof}
+
+\begin{lemma}[C-2.10, pp.~7--8]
+  \label{lem:example_c_2_10}
+  \lean{BMSZ.PaperExamples.counting_2_10}
+  \leanok
+  The painting $\bullet\bullet\bullet\bullet r/\bullet rd/sr/dd$
+  is valid. The three other arrays $dc$, $cd/c$ and
+  $\bullet ssrd/rc$ fail the definition.
+\end{lemma}
+\begin{proof}
+  \uses{lem:example_rows}
+  \leanok
+  The first array is weakly increasing in the layer order,
+  has at most one $s$ and one $r$ per row, and has at most
+  one $c$ and one $d$ per column. The three exclusions have,
+  respectively, a descending row, two $c$'s in a column and two
+  $s$'s in a row.
+\end{proof}
+
+\begin{lemma}[A-3.2, p.~12]
+  \label{lem:example_a_3_2}
+  \lean{BMSZ.PaperExamples.Triple, BMSZ.PaperExamples.hook, BMSZ.PaperExamples.hookShape, BMSZ.PaperExamples.hookRule, BMSZ.PaperExamples.hook_valid}
+  \lean{BMSZ.PaperExamples.entries, BMSZ.PaperExamples.entries_hook, BMSZ.PaperExamples.hook_entries, BMSZ.PaperExamples.Hooks, BMSZ.PaperExamples.hookEquiv, BMSZ.PaperExamples.cornerCount, BMSZ.PaperExamples.jams_3_2}
+  \leanok
+  The hook $(2,1)$ has $45$ paintings. The numbers for the
+  northwest letters $\bullet,s,r,c,d$ are $25,12,6,2,0$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:example_rows}
+  \leanok
+  Read the corner, right and bottom entries. Conversely writing the
+  three entries into these positions returns the original painting,
+  including its prescribed extension by dots. For a dot in the corner
+  there are five choices at each remaining position. For $s$ the
+  right entry lies in $\{r,c,d\}$ and the bottom in $\{s,r,c,d\}$.
+  For $r$ the two sets are $\{c,d\}$ and $\{r,c,d\}$. For $c$
+  the right entry lies in $\{c,d\}$ and the bottom must be $d$.
+  A corner $d$ leaves no bottom entry.
+\end{proof}
+
+\begin{lemma}[A-3.4, p.~14]
+  \label{lem:example_a_3_4}
+  \lean{BMSZ.PaperExamples.signedExample, BMSZ.PaperExamples.jams_3_4}
+  \leanok
+  The pair $(\bullet c/\bullet/c,\bullet sr/\bullet/r/r)$
+  with label $B^+$ has size $10$, signature $(13,8)$,
+  dimension $21$ and $\epsilon=1$. Its JAMS group is
+  $\mathrm{O}(13,8)$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:example_rows}
+  \leanok
+  The dot sets agree. The total counts of
+  $\bullet,s,r,c,d$ are $4,1,3,2,0$. Hence the two entries of
+  (3.3) are $4+6+2+1$ and $4+2+2$, with the extra positive
+  unit from $B^+$. Neither first column contains $d$.
+\end{proof}
