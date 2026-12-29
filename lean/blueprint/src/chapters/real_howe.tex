@@ -1416,3 +1416,80 @@ Casselman--Wallach source in the target smooth category.
   smooth category have not changed. Recover the combined
   hypotheses and apply the theorem at the given parameter.
 \end{proof}
+
+\section{The scalar pairs in the doubled problem}
+
+\begin{lemma}[Changing the source cover]
+  \label{lem:hw_scalar_matrix}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Appearing.matrix_source, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.over_cover, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.over_pair, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.split_exponent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.over_normalized, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.matrix_comparison, BMSZ.Theory.GoodCoinvariant.cover_relations, BMSZ.Theory.GoodCoinvariant.cover_coinvariants, BMSZ.Theory.GoodCoinvariant.coinvariants_quotient, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.from_tensor, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.matrix_coinvariants, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.matrix_presentation, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.full_smooth, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.target_smooth}
+  \leanok
+  \uses{thm:hw_real_duality,lem:hw_change}
+  For every appearing scalar problem let $R$ be its split target
+  and $S$ its source. On the matrix quotient of $S$ the source
+  kind is dual to that of $R$. The normalized oscillator for this
+  pair pulls back to the given oscillator up to a continuous
+  equivariant isomorphism. The scalar full lift is isomorphic to
+  the corresponding matrix full lift. It and each of its open
+  quotients are smooth objects of finite length.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Check the six kinds in the appearing list. The imbalance of
+  $R$ is zero, so the exponent in the normalization on the second
+  factor vanishes for either source cover. Pull back the matrix
+  oscillator along the projection and apply uniqueness with the
+  normalized compact character. Surjectivity identifies the spans
+  of the source differences. The topological isomorphism transports
+  their closures and the open projection. The completed tensor
+  with the trivial line is the original oscillator by the tensor
+  unit isomorphism. This also gives the comparison for any
+  presentation of the scalar quotient. Use the matrix closure
+  theorem and stability under open quotients.
+\end{proof}
+
+\begin{theorem}[Howe duality for the restricted scalar pairs]
+  \label{thm:hw_scalar_graph}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.full_filtered, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.restricted_closed, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.matrix_joint, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.matrix_nonzero, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.matrix_related, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.OrdinaryPair.restricted_howe, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Problem.scalar_fields, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.Problem.scalar_ordinary, BMSZ.Theory.GoodIntegral.Actual.scalar_inputs, BMSZ.Theory.GoodIntegral.Actual.real_tests, BMSZ.Theory.GoodIntegral.Actual.combined_models}
+  \leanok
+  \uses{lem:hw_scalar_matrix,thm:hw_real_duality,thm:gi_ordinary_registered,thm:gi_ordinary_list}
+  For the pair of every appearing auxiliary problem the two
+  registered assertions of bilinear duality and closure hold.
+  Every selected oscillator test on the combined list has its
+  required model.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transport the good filtration on compact vectors through the
+  matrix comparison, then take its image on any open quotient.
+  This proves membership in the specified target category.
+  Compose a joint map in the oscillator variable with the
+  comparison and lift each matrix element to the cover.
+  The resulting map is a matrix joint map and is nonzero when
+  the original map is nonzero. Apply target uniqueness there.
+  The source is the trivial line. Multiplicity one descends by
+  surjectivity of the comparison. Apply the ordinary criterion
+  for the prescribed upper and lower problems to the witnesses
+  of membership in the combined list.
+\end{proof}
+
+\begin{corollary}[The two reduced integral applications]
+  \label{cor:hw_scalar_application}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.residual, BMSZ.Theory.GoodIntegral.Actual.restrict_residual, BMSZ.Theory.GoodIntegral.Actual.actual_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.actual_inputs_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_actual, BMSZ.Theory.GoodIntegral.Actual.finite_howe, BMSZ.Theory.GoodIntegral.Actual.finite_restore_real, BMSZ.Theory.GoodIntegral.Actual.finite_iff_real, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_finite_real}
+  \leanok
+  \uses{thm:hw_scalar_graph,thm:hw_combined,cor:hw_real_application,thm:gi_by_characters}
+  Under the same real atlas identification, the combined
+  criterion may also omit every selected oscillator test.
+  On the alternative finite list both parts of the pair domain
+  are discharged. The good parameter and orbit applications
+  retain their respective other inputs and the central character
+  transfer on the original rows.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Restore the deleted tests by the preceding theorem. For the
+  finite list split the union into catalog pairs and images of
+  auxiliary problems. Use the native comparison on the former
+  and the restricted comparison on the latter. The full lifts
+  and smooth categories have not changed. Reconstruct the
+  original lists and specialize the two application theorems.
+\end{proof}

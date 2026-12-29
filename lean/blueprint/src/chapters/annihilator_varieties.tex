@@ -2846,3 +2846,119 @@
   Strict inequality gives zero even in degree $m$. Extend by
   linearity.
 \end{proof}
+
+\begin{lemma}[Detection by a pairing]
+  \label{lem:av_pair_extension}
+  \lean{BMSZ.Counting.Continuation.AV.Detects, BMSZ.Counting.Continuation.AV.Detects.inclusion, BMSZ.Counting.Continuation.AV.Detects.restrict, BMSZ.Counting.Continuation.AV.Detects.invariant, BMSZ.Counting.Continuation.AV.Detects.mono, BMSZ.Counting.Continuation.AV.Detects.nonzero, BMSZ.Counting.Continuation.AV.Detects.pullback, BMSZ.Counting.Continuation.AV.Detects.iff_hom, BMSZ.Counting.Continuation.AV.both_preserve, BMSZ.Counting.Continuation.AV.Standards.integralPolys, BMSZ.Counting.Continuation.AV.Standards.occursIn, BMSZ.Counting.Continuation.AV.Standards.detected, BMSZ.Counting.Continuation.AV.Standards.double_stable, BMSZ.Counting.Continuation.AV.Standards.double_left, BMSZ.Counting.Continuation.AV.Standards.double_self, BMSZ.Counting.Continuation.AV.Standards.occurs_iff, BMSZ.Counting.Continuation.AV.Standards.witness}
+  \leanok
+  \uses{lem:av_double,def:av_orbital_numerators}
+  Let $H=W(\Lambda)$ and $D_u$ be the two-sided basal span
+  of $\overline\Psi_u$. Write $E$ for the full space of
+  coherent families. For an $H$-stable subspace $S$ of
+  functions on the Cartan, the existence of an invariant
+  bilinear pairing on the two ambient spaces nonzero on
+  $D_u\times S$ is equivalent to
+  $\operatorname{Hom}_H(D_u,S^*)\ne 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reachability is closed under both actions. Restrict an
+  ambient pairing in both variables. Conversely, apply
+  Maschke's theorem twice to obtain equivariant retractions
+  onto the two subspaces and pull back the given pairing.
+\end{proof}
+
+\begin{lemma}[Return to the integral group]
+  \label{lem:av_rotate}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.rotate, BMSZ.Counting.Continuation.AV.Standards.rotate_sum, BMSZ.Counting.Continuation.AV.Standards.rotate_mem, BMSZ.Counting.Continuation.AV.Standards.pair_verma, BMSZ.Counting.Continuation.AV.Standards.pair_simple, BMSZ.Counting.Continuation.AV.Standards.pointPairing, BMSZ.Counting.Continuation.AV.Standards.detects_order, BMSZ.Counting.Continuation.AV.Standards.rotated_witness}
+  \leanok
+  \uses{lem:av_pair_extension,lem:av_inverse,lem:av_numerator}
+  For $A_v$ the Verma matrix of the simple family
+  $\overline\Psi_v$, set $T_v=R(v^{-1})A_v$.
+  It preserves every integral subrepresentation and
+  $f(\overline\Psi_v,p)=f(\Psi_v,T_v p)$ for every invariant
+  pairing $f$, where $\Psi_v$ denotes the Verma family as
+  in (3.4) and (3.17). Detection on a subspace gives some
+  $v$ below $u$ with $T_v$ nonzero there. Degree $m_u$
+  detects the span.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The expansion of the simple family is supported in $vH$.
+  Its terms have the form $\Psi_{vh}=h^{-1}\Psi_v$, so
+  invariance moves $h$ to the second variable. To obtain
+  the last pairing evaluate the matrix at a Cartan point
+  where the leading expression in (3.10) is nonzero.
+\end{proof}
+
+\begin{lemma}[Existence in the first symmetric degree]
+  \label{lem:av_least}
+  \lean{BMSZ.Counting.Continuation.AV.Detects.avoid, BMSZ.Counting.Continuation.AV.Detects.simple, BMSZ.Counting.Continuation.AV.Spread.span, BMSZ.Counting.Continuation.AV.Spread.le, BMSZ.Counting.Continuation.AV.Spread.stable, BMSZ.Counting.Continuation.AV.Spread.minimal, BMSZ.Counting.Continuation.AV.Spread.simple, BMSZ.Counting.Continuation.AV.Spread.containment, BMSZ.Counting.Continuation.AV.Standards.FirstPart, BMSZ.Counting.Continuation.AV.Standards.least_degree, BMSZ.Counting.Continuation.AV.Standards.first_part, BMSZ.Counting.Continuation.AV.Standards.first_order, BMSZ.Counting.Continuation.AV.Standards.no_lower}
+  \leanok
+  \uses{lem:av_rotate,prop:av_orbit_order}
+  Under the order hypotheses the least $d$ such that
+  $\operatorname{Hom}_H(D_u,P_d^*)\ne 0$ is $m_u$.
+  Here $P_d$ denotes degree $d$ polynomial functions on the
+  Cartan. There is a simple $H$-subspace $S\subseteq P_d$
+  with $\operatorname{Hom}_H(D_u,S^*)\ne 0$ in that degree.
+  Call any such pair $(d,S)$ a first occurrence for $D_u$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A nonzero pairing in smaller degree would give a nonzero
+  translated matrix on some row below $u$, contradicting
+  vanishing on that degree. Minimize the dimension of a
+  detected invariant subspace of $P_{m_u}$. A proper
+  nonzero subrepresentation would have zero pairing and
+  admit an equivariant retraction. Its kernel in the
+  minimal subspace would be a smaller detected space.
+\end{proof}
+
+\begin{theorem}[The Weyl span of a first occurrence]
+  \label{thm:av_springer}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.Corresponds, BMSZ.Counting.Continuation.AV.Standards.in_gamma, BMSZ.Counting.Continuation.AV.Standards.orbit_label, BMSZ.Counting.Continuation.AV.Standards.corresponds_iff, BMSZ.Counting.Continuation.AV.Standards.unique_orbit}
+  \leanok
+  \uses{lem:av_least,def:av_orbital_numerators}
+  Assume in addition the polynomial Springer input \#176.
+  For every first occurrence $(d,S)$ of $D_u$,
+  $\mathbb C W S=\Gamma(O)$ for the support orbit $O$.
+  In particular the full Weyl span specifies a unique orbit
+  independently of the choice of $S$. In the notation of
+  (3.15) this is the construction of $j$ when the first
+  constituent is univalent.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By the pairing lemma there are $v$ below $u$ and $p\in S$
+  with $T_vp\ne 0$. It belongs to $S$ by the right coset
+  condition, and to $\Gamma(O)$ by the leading image bound
+  and Weyl stability. Simplicity for $H$ implies
+  $S\subseteq\Gamma(O)$. Simplicity for $W$ gives the
+  asserted equality. Separation gives uniqueness.
+\end{proof}
+
+\begin{theorem}[Primitive varieties and the cutoff]
+  \label{thm:av_labelled}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.LabelAt, BMSZ.Counting.Continuation.AV.Standards.labelled_variety, BMSZ.Counting.Continuation.AV.Standards.unique_label, BMSZ.Counting.Continuation.AV.Standards.primitive_label, BMSZ.Counting.Continuation.AV.Standards.primitive_formula, BMSZ.Counting.Continuation.AV.Standards.selected, BMSZ.Counting.Continuation.AV.Standards.mem_selected, BMSZ.Counting.Continuation.AV.Standards.lemma_3_28, BMSZ.Counting.Continuation.AV.Standards.lemma_3_29, BMSZ.Counting.Continuation.AV.Standards.lemma_3_30}
+  \leanok
+  \uses{thm:av_springer,prop:av_family_orbit,prop:av_strict,prop:av_one_point}
+  With the preceding inputs and the wall hypotheses, every
+  surviving specialized ideal has variety the closure of the
+  orbit selected by the first occurrence. With Duflo this
+  applies to every primitive ideal with dominant parameter.
+  Using these labels gives the membership test in 3.28,
+  strict inclusion in 3.29 under the left order inputs, and
+  the basal basis and stability for $W\times W_\Lambda$ in
+  3.30. Identifying the least type with the named special
+  representation of 3.22 is a separate finite cell question.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pass to a live representative at a dominant point and use
+  equality of the regular and surviving varieties. Equality of
+  closures forces equality of orbits. For the cutoff, substitute
+  the orbit equality at a regular dominant point into the
+  one-point and basal span criteria. Apply strictness to ordered
+  left spans. The left order and the full right action preserve
+  this cutoff.
+\end{proof}

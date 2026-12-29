@@ -22,10 +22,13 @@ return `NEEDS_GPT` if a mathematical step is missing.
    [site limitations](README.md) described for the preview. The adapter makes
    no readiness or peer-acceptance claim. In particular, `accepted_proofs`
    records zero even when the independent verifier passes.
-3. The scheduler shuffles one `codex`, one `kimi` and one `codex-kimi` per
-   new block. It preserves an unfinished block across runs under a file lock.
-   Earlier blocks assigned two Codex tasks per pair of Kimi tasks. Existing
-   reservations, including their pending slots, keep their original policy.
+3. In paper mode Codex writes the mathematical proof, the Lean statement and
+   its context. Kimi Code translates only the proof term at maximum effort.
+   Codex inspects every candidate before Lean checks it and takes over failed
+   translations. No Kimi client supplies a mathematical premise or a statement.
+   Calibration and explicit paper comparisons (`--policy balanced`) shuffle one
+   `codex`, one `kimi` and one `codex-kimi` per block. Dedicated Kimi tasks use
+   their own block numbers and preserve pending comparison slots under a lock.
    The paper and calibration populations are separate. It reserves an entire
    batch before the first translation. It keys ownership by the issue and ID
    and by a digest of the binders and proposition with spaces removed. This
@@ -163,10 +166,13 @@ handoff never changes the initial allocation. The scheduler stores whether
 the complete prompt changed. For interrupted jobs, inspect all nested job
 receipts before recovering. Ownership stays reserved on ambiguous failures.
 
-In paper mode, record each result before proposing repairs. For a Kimi-owned
-task, try the same client for up to four translations including the original.
-Stop on success. After four unsuccessful translations use a sequential
-Codex handoff. A service failure or a timeout before an answer does not consume
+In paper mode, record each result before proposing repairs. The default
+`kimi-first` policy requires a sequential `--handoff RUN` after one failed
+translation. The optional balanced comparison allows four translations on
+the original route before transfer. A repair inherits the previous policy.
+Use `--handoff RUN --policy kimi-first` to move a failed earlier comparison
+to Codex immediately. This preserves the original assignment and records the
+changed repair policy. A service failure or a timeout before an answer does not consume
 a translation. Keep these attempts in the time, usage and call statistics.
 Only GPT supplies proof corrections. A request for more guidance consumes
 one translation. Retry Codex-owned tasks on Codex.

@@ -1784,3 +1784,81 @@ of coinvariants have the Hausdorff quotient topology.
   implies surjectivity of $p$ by injectivity of $\ell$. At the
   endpoint this surjectivity is known.
 \end{proof}
+
+\section{The compact spectrum of the two scalar maps}
+
+\begin{lemma}[Scalar action on simple subspaces]
+  \label{lem:native_rallis_spectrum_scalar}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Commutes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.CountableTypes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.simple_image}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.preserves, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.eigen}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.countable, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.pair_continuous, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.pair_symm}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.testAt, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.pivots, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.matched}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.pivots_bijective}
+  \leanok
+  \uses{thm:native_rallis_star_operators}
+  Given the compact type classification in the skew polynomial
+  picture, there are only countably many simple compact subspaces.
+  Every linear endomorphism commuting with the compact action acts
+  by a scalar on each of them.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The subspaces are labelled by integral weights of fixed length.
+  For a simple subspace $V$ each $(T+z)V$ is zero or simple.
+  Two distinct parameters give the same subspace. Subtracting
+  shows that this subspace contains $V$, hence equals $V$.
+  An eigenspace of the restriction of $T$ is nonzero and stable,
+  so it is all of $V$. The compact Haar form is continuous and
+  testing against a basis of $V$ gives invertible coordinates
+  on $V$ by positive definiteness.
+\end{proof}
+
+\begin{lemma}[Projections on the smooth induction]
+  \label{lem:native_rallis_spectrum_diagonal}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.pivotEquiv, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.project, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.project_mem}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.project_pair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.project_unique, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.project_id}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.project_commutes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.ker_stable}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.spans, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.from_simple, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.total}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.simple_eq, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.component, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.component_id}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.component_mem, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.component_commutes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.component_zero}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.diagonal, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.detected}
+  \leanok
+  \uses{lem:native_rallis_spectrum_scalar,lem:native_rallis_dense}
+  The Haar projections $P_V$ onto the simple compact subspaces
+  are continuous and separate vectors. For continuous $T$ as above,
+  $P_V T=c_V P_V$ on the whole space, where $c_V$ is its scalar
+  on $V$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Recover the projection from the coordinates of the Haar form.
+  Adjointness gives compact equivariance, so it kills every other
+  simple subspace. Inside each finite compact module take a simple
+  submodule and split off its projection. Induction on dimension
+  and density give the formula on the full representation.
+  A vector with zero projections is perpendicular to the dense sum,
+  hence to itself.
+\end{proof}
+
+\begin{theorem}[Division on nonzero scalar components]
+  \label{thm:native_rallis_spectrum_range}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.compare_compact, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.identify, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.forward}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.backward}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Types, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Acts, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.Multiplier}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.scalars, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ScalarSpectrum.closed_range}
+  \leanok
+  \uses{lem:native_rallis_spectrum_diagonal,lem:native_rallis_star_adjoint}
+  Equal compact ranges identify the two models continuously and
+  equivariantly for the compact group. Transport either scalar
+  intertwiner to an endomorphism $T$ this way. It has closed range
+  if for each smooth $x$ there exists a smooth $y$ with
+  $P_V y=c_V^{-1} P_V x$ for all $V$, using zero at $c_V=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the closed graph theorem in both directions and the formula
+  for right translation on the compact group. For a vector $x$
+  in the closure of the image, $P_V x=0$ whenever $c_V=0$
+  by continuity. Thus the vector $y$ provided by division
+  satisfies $P_V(Ty-x)=0$ at every type, so $Ty=x$.
+\end{proof}

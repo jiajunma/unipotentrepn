@@ -2154,3 +2154,91 @@ of the calculations below uses a regular section of an orbit map.
   by Proposition~\ref{prop:hom_det_data}, compatibility
   with both determinant characters.
 \end{proof}
+
+\begin{lemma}[The fixed classical cover]
+  \label{lem:hom_fixed_cover}
+  \lean{BMSZ.Homogeneous.covered_faithful, BMSZ.Homogeneous.covered_sheet, BMSZ.Homogeneous.covered_classical}
+  \lean{BMSZ.Homogeneous.dual_involution, BMSZ.Homogeneous.classical_of_dual, BMSZ.Homogeneous.dataCover_vacuum}
+  \lean{BMSZ.Homogeneous.dataCover_correction, BMSZ.Homogeneous.dataCover_classical, BMSZ.Homogeneous.dataCover_deck}
+  \lean{BMSZ.Homogeneous.dataCover}
+  \leanok
+  \uses{prop:reflection_cover,lem:reflection_change,lem:hom_dual_cover}
+  Write $\eta(g,z)=z$ on the group of
+  Proposition~\ref{prop:reflection_cover}. Fix the vacuum
+  $\eta^{-1}$, independently of the adjacent spaces. It
+  gives a classical cover, with deck character $-1$ in
+  type $M$ even in dimension zero. More generally this holds
+  for any vacuum $v$ with $v\eta=\delta^m$, $m\in\mathbb Z$,
+  on the same projection.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The projection and $v$ recover $\eta$ and hence separate
+  points. Outside type $M$, $\eta=1$ and $v$ is polynomial
+  on the projected group. In type $M$, $\eta^2=\delta$
+  gives $v^2=\delta^{2m-1}$. These integral powers are
+  polynomial by Lemma~\ref{lem:reflection_change}. In the
+  two sheets over a given matrix the values of $v$ differ
+  by a sign. For the fixed vacuum take $m=0$.
+\end{proof}
+
+\begin{theorem}[The two classical covers of a lift]
+  \label{thm:hom_theta_vacua}
+  \lean{BMSZ.Homogeneous.ordinary_vacua, BMSZ.Homogeneous.pairSource, BMSZ.Homogeneous.pairTarget}
+  \lean{BMSZ.Homogeneous.star_vacua, BMSZ.Homogeneous.theta_vacua, BMSZ.Homogeneous.source_classical}
+  \lean{BMSZ.Homogeneous.target_classical}
+  \leanok
+  \uses{prop:reflection_law,lem:hom_fixed_cover}
+  Let the source and target form a classical dual pair with
+  valid grading signatures $(p',q')$ and $(p,q)$ and target
+  type $b$. On the same groups as above take the vacua
+  \[
+       \ell_A^{e_{b^\vee}(p-q)},\qquad
+       \ell_S^{-e_b(p'-q')},
+  \]
+  with $e_M(j)=j$, $e_C(j)=e_{D^*}(j)=j/2$ and zero
+  otherwise. They are classical and satisfy the two
+  prescriptions of (4.18) in the convention of A02.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Substitution gives the six rows of
+  Proposition~\ref{prop:reflection_law} with the indicated
+  inverse on the target. At the metaplectic factor the
+  opposite signature has odd difference. At each factor
+  with a half-exponent it has even difference. Hence the
+  source vacuum and the dual of the target vacuum each
+  satisfy the hypothesis of Lemma~\ref{lem:hom_fixed_cover}.
+  Taking the dual twice restores the original cover.
+\end{proof}
+
+\begin{theorem}[The lift on the fixed groups of admissible data]
+  \label{thm:hom_fixed_lift}
+  \lean{BMSZ.Homogeneous.fixedMarks_injective, BMSZ.Homogeneous.fixedValue_injective, BMSZ.Homogeneous.fixedValue_eq_iff}
+  \lean{BMSZ.Homogeneous.fixedPoints, BMSZ.Homogeneous.FixedData, BMSZ.Homogeneous.fixedMarks}
+  \lean{BMSZ.Homogeneous.fixedValue, BMSZ.Homogeneous.source_projection, BMSZ.Homogeneous.target_projection}
+  \lean{BMSZ.Homogeneous.fixedLift_marks, BMSZ.Homogeneous.fixedLift_nonneg, BMSZ.Homogeneous.fixedLift}
+  \lean{BMSZ.Homogeneous.fixedMarks_fibre, BMSZ.Homogeneous.fixedLift_good}
+  \leanok
+  \uses{thm:hom_94,thm:hom_theta_vacua,prop:hom_vacuum_transfer,thm:good_fibre_lift}
+  Both the marking and the geometric class determine a
+  virtual sum of admissible data uniquely. For a regular
+  descent the geometric lift between the fixed groups
+  preserves nonnegative coefficients. In marks it is the
+  formula of Proposition 9.4, which at a good pair of
+  shapes agrees with the marked lifting algorithm.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The marking is injective on generators. For the geometric
+  class extend scalars to $\mathbb C$ and use independence
+  of distinct orbit lines. Change the fixed presentation
+  on the source to the source vacuum of the preceding
+  theorem. Apply the geometric lift and change from the
+  dual target presentation back to the fixed one. The two
+  changes simply permute the basis and preserve the marking.
+  Proposition 9.4 now applies. Every source mark lies in
+  the fibre of the descended shape and signature, so
+  Theorem~\ref{thm:good_fibre_lift} identifies this map for
+  good pairs.
+\end{proof}

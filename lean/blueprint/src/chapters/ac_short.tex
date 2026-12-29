@@ -84,7 +84,7 @@ $p$ surjective and $\operatorname{im}j=\ker p$.
   \lean{BMSZ.AC.HC.rank_cycles, BMSZ.AC.HC.exact_cycles}
   \lean{BMSZ.AC.HC.Sequence.bounded_cycles}
   \leanok
-  \uses{thm:ac_hc_strict,thm:ac_bundle_cycle,thm:ac_transport,def:ac_support}
+  \uses{thm:ac_hc_strict,thm:ac_bundle_cycle,thm:ac_transport,thm:ac_av_sequence,thm:ac_pbw_forward}
   For an occurring orbit let a power of the slice ideal kill
   $\operatorname{gr}_F M$. For any compatible good filtrations on
   $U$ and $V$ each graded module has a power bound, and
@@ -92,9 +92,9 @@ $p$ surjective and $\operatorname{im}j=\ker p$.
      \operatorname{AC}(M)=\operatorname{AC}(U)+\operatorname{AC}(V)
   \]
   in the stabilizer group and the complex orbit bundle group.
-  With the support comparison of Lemma 8.2 these statements
-  apply to any exact sequence with finite length and the
-  two-sided annihilator bound on $M$.
+  These statements also apply if the middle term has finite
+  length and satisfies the two-sided annihilator bound. Then
+  both outside terms have finite length and satisfy that bound.
 \end{theorem}
 \begin{proof}
   \leanok
@@ -102,7 +102,8 @@ $p$ surjective and $\operatorname{im}j=\ker p$.
   theorem and compare each induced good filtration with the
   independently chosen one. This both transports the power and
   preserves the class. Apply the additive map to the complex
-  bundle group. For the last assertion use the support comparison
-  on the middle term, followed by the converse on each outside
-  term. Only this last assertion requires issue 49.
+  bundle group. For the last assertion pass the two chain
+  conditions and the two-sided bound to the outside terms.
+  Apply the proved forward implication of 8.2 once to the middle
+  term. This avoids any use of the simple-module witness.
 \end{proof}

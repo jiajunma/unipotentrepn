@@ -2971,6 +2971,8 @@ import CombUnipotent.Annihilator.WeightLinkage
 import CombUnipotent.Annihilator.VermaTriangle
 import CombUnipotent.Annihilator.SimpleNumerator
 import CombUnipotent.Annihilator.DoubleDegree
+import CombUnipotent.Annihilator.DetectOrder
+import CombUnipotent.Annihilator.OrbitCut
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5420,6 +5422,7 @@ import CombUnipotent.Howe.SmoothLine
 import CombUnipotent.Howe.SmoothRowHead
 import CombUnipotent.Howe.CompactSourceUnitary
 import CombUnipotent.Howe.CompactFixed
+import CombUnipotent.Howe.OneSpace
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
@@ -5593,6 +5596,13 @@ import CombUnipotent.Analysis.NativeRallisStarUnitary
 import CombUnipotent.Analysis.NativeRallisStarUpper
 import CombUnipotent.Analysis.NativeRallisStarLower
 import CombUnipotent.Analysis.NativeRallisStarOperators
+import CombUnipotent.Analysis.NativeRallisSpectrumScalar
+import CombUnipotent.Analysis.NativeRallisSpectrumForm
+import CombUnipotent.Analysis.NativeRallisSpectrumProjection
+import CombUnipotent.Analysis.NativeRallisSpectrumDense
+import CombUnipotent.Analysis.NativeRallisSpectrumDiagonal
+import CombUnipotent.Analysis.NativeRallisSpectrumIdentify
+import CombUnipotent.Analysis.NativeRallisSpectrumRange
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
@@ -5761,6 +5771,14 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.ScalarCover
+import CombUnipotent.Howe.ScalarRelations
+import CombUnipotent.Howe.ScalarPresentation
+import CombUnipotent.Howe.ScalarFiltered
+import CombUnipotent.Howe.ScalarGraph
+import CombUnipotent.Howe.ScalarProblems
+import CombUnipotent.Howe.ScalarRegistry
+import CombUnipotent.Howe.ScalarFinite
 import CombUnipotent.Howe.ChartCategory
 import CombUnipotent.Howe.ChartLength
 import CombUnipotent.Howe.Combined

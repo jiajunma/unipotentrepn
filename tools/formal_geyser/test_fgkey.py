@@ -84,6 +84,42 @@ class ReservationTests(Scratch):
         self.assertEqual({r["block"] for r in fresh}, {6})
         self.assertCountEqual([r["client"] for r in fresh], queue.BLOCK)
 
+    def paper(self, *ids):
+        b = packet(*ids)
+        b.update(mode="paper", issue=20, revision="a"*40)
+        for task in b["tasks"]:
+            task["item"] = "C-2.5"
+        return b
+
+    def test_first_policy(self):
+        b = self.paper(0, 1, 2)
+        row, *rest = queue.assign(self.root, b, "a"*24)
+        self.assertEqual({r["client"] for r in [row, *rest]}, {"kimi"})
+        self.assertEqual(row["retry_policy"], queue.FIRST)
+        b["tasks"] = b["tasks"][:1]
+        for status, run, transfer in [("service_error", "b", False), ("lean_error", "c", True)]:
+            queue.save(self.root / (row["run"] + ".json"),
+                       dict(run=row["run"], rows=[dict(row, status=status)]))
+            with self.assertRaisesRegex(ValueError, "one failed translation"):
+                queue.assign(self.root, b, run*24, row["run"], not transfer)
+            row, = queue.assign(self.root, b, run*24, row["run"], transfer)
+        self.assertEqual((row["first_client"], row["client"], row["attempt"]), ("kimi", "codex", 3))
+        with self.assertRaisesRegex(ValueError, "reserved route"):
+            queue.assign(self.root, b, "d"*24, row["run"], policy=queue.BALANCED)
+
+    def test_balanced_slot_survives_first(self):
+        a, = queue.assign(self.root, self.paper(0), "a"*24, policy=queue.BALANCED)
+        dedicated, = queue.assign(self.root, self.paper(1), "b"*24)
+        b, c = queue.assign(self.root, self.paper(2, 3), "c"*24, policy=queue.BALANCED)
+        self.assertEqual([r["block"] for r in (a, dedicated, b, c)], [1, 2, 1, 1])
+        self.assertCountEqual([r["client"] for r in (a, b, c)], queue.BLOCK)
+        owner = next(r for r in (a, b, c) if r["client"] == "kimi")
+        queue.save(self.root / (owner["run"] + ".json"),
+                   dict(run=owner["run"], rows=[dict(owner, status="needs_gpt")]))
+        took, = queue.assign(self.root, self.paper({a["id"]: 0, b["id"]: 2, c["id"]: 3}[owner["id"]]),
+                             "d"*24, owner["run"], True, policy=queue.FIRST)
+        self.assertEqual((took["client"], took["retry_policy"]), ("codex", queue.FIRST))
+
     def test_four_translations_before_transfer(self):
         b = packet(1, 2, 3)
         b.update(mode="paper", issue=20, revision="a"*40)
@@ -91,7 +127,7 @@ class ReservationTests(Scratch):
             task["item"] = "C-2.5"
         def reserve(r, **kw):
             return queue.assign(self.root, b, str(r)*24, **kw)
-        first = reserve(1)
+        first = reserve(1, policy=queue.BALANCED)
         pos = next(i for i, t in enumerate(first) if t["client"] == "kimi")
         b["tasks"] = [b["tasks"][pos]]
         row = first[pos]

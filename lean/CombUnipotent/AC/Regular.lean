@@ -5,8 +5,9 @@ import CombUnipotent.AC.Upper
 /-! # Regular boundedness and the algebraic upper bound
 
 The source uses only the easy closure inclusion. The reverse closure
-inclusion is required on the target. The PBW comparison is used on both
-sides. We also record the full quotient length input separately.
+inclusion is required on the target. The forward PBW comparison is proved
+on the source. The converse on the target and the full quotient length
+input remain separate.
 -/
 
 noncomputable section
@@ -100,17 +101,16 @@ def RegularBound (xs : DualPart) : Prop :=
                 (table t xs).upper Z.actions (Z.polar h hx) (M.compatible hF ha) m)
 
 theorem Model.regular_bound [FockLength Z]
-    [GradedSupport s (DualPart.momentDescent xs (finrank ℂ V))] [GradedSupport t xs] :
+    [DenseOrbit t] :
     RegularBound Z xs := by
   intro hs ht hv h hx X _ _ M hl hm
   have hy := descent_nonempty Z.chart.dual h hx
   constructor
   · obtain ⟨T,hr,hT⟩ := FockLength.finite (Z := Z) hs ht hv X M hl
-    exact ⟨T,hr,hT,Z.bounded_of_realizes hs ht hy hx (regular_inclusion Z.chart.dual h hx)
+    exact ⟨T,hr,hT,Z.bounded_of_realizes hs ht hx (regular_inclusion Z.chart.dual h hx)
       M hl hm T hr hT⟩
   intro hk F hF ha
-  obtain ⟨m,hp⟩ := (GradedSupport.compare (s := s)
-    (xs := DualPart.momentDescent xs (finrank ℂ V)) hs hy X M hl F hF ha).mp hm
+  obtain ⟨m,hp⟩ := HC.power_of_bounded hF ha hm
   rw [slice_rank hy] at hp
   exact ⟨m,hp,Model.theorem_8_17 M hF ha Z (Z.polar h hx) hs.sheets hk hp⟩
 

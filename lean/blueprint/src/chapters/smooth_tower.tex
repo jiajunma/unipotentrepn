@@ -664,3 +664,129 @@ of $E\widehat\otimes W$ onto the full lift.
   identifies the completed tensor product with the oscillator.
   Its inverse is $u\mapsto 1\otimes u$.
 \end{proof}
+
+\subsection{Initial and one-row smooth lifts}
+
+\begin{lemma}[The two smallest source actions]
+  \label{lem:st_source_reflection}
+  \lean{BMSZ.Howe.SmoothTower.momentum_nonzero, BMSZ.Howe.SmoothTower.reflect_momentum, BMSZ.Howe.SmoothTower.reflect_not_scalar}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.source_genuine, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.zero_diagonal, BMSZ.Howe.SmoothTower.action_on_line}
+  \lean{BMSZ.Howe.SmoothTower.line_faithful, BMSZ.Howe.SmoothTower.line_involution, BMSZ.Howe.SmoothTower.line_negative}
+  \lean{BMSZ.Howe.SmoothTower.line_cases, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.line_phase, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.line_reflect}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.line_not_scalar}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.both_characters}
+  \uses{thm:st_seed,thm:st_rows}
+  \leanok
+  At a metaplectic source the oscillator is genuine. If the defining
+  space has dimension zero, its tensor with a genuine source has
+  trivial diagonal action. For a one-dimensional orthogonal source
+  and a target of positive dimension, both the trivial character
+  and the determinant occur in the oscillator.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A covering kernel element implements the identity on the
+  Heisenberg group. Projective uniqueness makes the operator scalar.
+  For the nonidentity metaplectic element the normalized vacuum
+  value is $-1$, since the opposite group has odd orthogonal type.
+  Thus the two signs cancel. In dimension zero this exhausts the
+  source action.
+
+  On a line the defining action is its determinant. By faithfulness
+  and the square of the determinant, there is at most one nonidentity
+  element $g$. If it exists, its phase action is $-1$. Differentiating
+  the covariance relation on the momentum ray shows that the
+  oscillator operator $T$ of $g$ anticommutes with momentum. Momentum
+  is nonzero on the Gaussian, as can be seen by evaluating at the
+  vector of ones. Thus $T$ is neither scalar $1$ nor scalar $-1$.
+  Since $T^2=1$, the images of $T+1$ and $T-1$ give the two characters.
+\end{proof}
+
+\begin{theorem}[Nonzero tensors at a small source]
+  \label{thm:st_small_nonzero}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.diagonal_not_neg, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.tensor_nonzero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.nonzero_trivial}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.nonzero_zero_source, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.nonzero_orthogonal_line, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.small_nonzero}
+  \lean{BMSZ.Howe.SmoothTower.source_one_kind, BMSZ.Howe.SmoothTower.source_one_target, BMSZ.Howe.SmoothTower.first_source}
+  \lean{BMSZ.Howe.SmoothTower.prior, BMSZ.Howe.SmoothTower.prior_nonzero, BMSZ.Howe.SmoothTower.prior_genuine}
+  \lean{BMSZ.Howe.SmoothTower.before_genuine, BMSZ.Howe.SmoothTower.small_calculation, BMSZ.Howe.SmoothTower.small_row_nonzero}
+  \lean{BMSZ.Howe.SmoothTower.small_pure}
+  \uses{lem:st_source_reflection,lem:st_fixed,thm:st_row_projection}
+  \leanok
+  Let the predecessor in (3.16) have defining dimension at most one
+  and nonzero representation. For every normalized calculation some
+  pure tensor maps to a nonzero class at the current row. The source
+  representation need not be irreducible.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The source is compact, hence the preceding representation is finite
+  dimensional. A basis coordinate detects a nonzero pure tensor. The
+  determinant twist is trivial on the covering kernel, so dimension
+  zero follows from the first part of Lemma~\ref{lem:st_source_reflection}.
+
+  Dimension one forces type $B$ by parity. The target has type
+  $\widetilde C$, and its dimension is positive because the first
+  part is positive. If $g$ is the nonidentity source element and its
+  action $D$ on the tensor were $-1$, applying a single coordinate
+  to $D(e_i\otimes u)$ would give $tT u=-u$ for all $u$. The Gaussian
+  gives $t\ne0$. This contradicts the nonscalar action just proved.
+  For a suitable $z$ the vector $Dz+z$ is therefore fixed and
+  nonzero. The fixed vector criterion and the topological comparison
+  give a nonzero row. Density of the linear span of pure tensors
+  finishes the proof.
+\end{proof}
+
+\begin{theorem}[The smooth assertions at height at most one]
+  \label{thm:st_first_row}
+  \lean{BMSZ.Howe.SmoothTower.initial_order, BMSZ.Howe.SmoothTower.initial_row, BMSZ.Howe.SmoothTower.small_row}
+  \lean{BMSZ.Howe.SmoothTower.one_row_nonzero, BMSZ.Howe.SmoothTower.one_row}
+  \uses{thm:st_small_nonzero,thm:st_compact_rows,thm:st_seed,thm:st_row_head}
+  \leanok
+  For every extended painting with zero or one nonempty row, the
+  representation of (3.16) is irreducible, unitarizable and genuine
+  on the indicated cover. Its coefficient order is arbitrary at
+  height zero and is $d'_\tau-\nu_s$ at height one.
+  The latter assertion also holds at any step with predecessor
+  dimension at most one and a simple preceding representation.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The initial representation is a unitary line on a compact group
+  and admits every order. The initial dimension formula gives
+  dimension zero or one. Apply Theorem~\ref{thm:st_small_nonzero}
+  and use the invariant metric and order on the compact-source full
+  lift. Simplicity follows from the positive quotient criterion with
+  the identity quotient. The genuine action descends from the target
+  oscillator and is unchanged by the final twist.
+\end{proof}
+
+\begin{theorem}[Image in the oscillator]
+  \label{thm:st_first_space}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.scalar_target, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.scalar_split, BMSZ.Howe.SmoothTower.initial_label}
+  \lean{BMSZ.Howe.SmoothTower.scalarProjection, BMSZ.Howe.SmoothTower.input_scalar, BMSZ.Howe.SmoothTower.scalar_model}
+  \lean{BMSZ.Howe.SmoothTower.lineSign, BMSZ.Howe.SmoothTower.sign_line, BMSZ.Howe.SmoothTower.sign_zero}
+  \lean{BMSZ.Howe.SmoothTower.firstSpace, BMSZ.Howe.SmoothTower.first_space_eq, BMSZ.Howe.SmoothTower.one_model}
+  \uses{thm:st_compact_split,thm:st_origin,thm:st_row_projection,lem:st_source_reflection}
+  \leanok
+  At the first row the projection $u\mapsto[1\otimes u]$ has a
+  continuous linear right inverse. Its section has image the whole
+  oscillator in source dimension zero. For a line its image consists
+  of the $u$ satisfying
+  \[
+     \det(g)^{\epsilon_{\wp}+\mathbf{1}_{p'=0}}\,
+     \omega(1,g)u=u\qquad (g\in G').
+  \]
+  Here $p'$ is the positive index of the source and the first
+  exponent is the determinant bit before lifting. On the image the
+  target acts by its oscillator action times the post-lift character.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For any compact scalar predecessor identify the tensor product
+  with the oscillator by $z\otimes u\mapsto zu$. Transport the
+  averaging section and its intertwining property across this
+  identification and the comparison with (3.16). The initial
+  character on the negative line is the determinant. On the
+  positive line it is trivial. At dimension zero the diagonal
+  action is trivial. These substitutions give the claimed images.
+\end{proof}
