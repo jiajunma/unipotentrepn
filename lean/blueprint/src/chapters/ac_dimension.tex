@@ -1,0 +1,144 @@
+\chapter{A dimension test for the irreducible support witness}
+\label{chap:ac_dimension}
+
+\begin{definition}[Three independent inequalities]
+  \label{def:ac_dimensions}
+  \lean{BMSZ.AC.TopStratum, BMSZ.AC.SymbolGrowth, BMSZ.AC.StrictBoundary}
+  \lean{BMSZ.LocalAssumptions.MaximalStratum, BMSZ.LocalAssumptions.GrowthOnSymbols, BMSZ.LocalAssumptions.CartanBoundary}
+  \leanok
+  \uses{def:ac_witness,lem:av_dimension}
+  All dimensions use independent linear projections on the complex Lie dual.
+  Identify skew matrices with covectors by trace and write $S$ for the
+  image of the graded support on the noncompact summand. The following
+  statements are open.
+  \begin{enumerate}
+  \item Issue 190 asks for an occurring full stratum $P$ with
+    $\operatorname{AV}(M)\subseteq\overline P$ and
+    $\dim P\le\dim\operatorname{AV}(M)$ for a nonzero irreducible
+    module of a classical cover. The assertion makes no choice of
+    filtration.
+  \item Issue 191 asks for $\dim\operatorname{AV}(M)\le 2\dim S$
+    for every compatible good filtration, without a simplicity or
+    length assumption.
+  \item Issue 192 asks for $2\dim T<\dim P$ whenever $T$ is a
+    nonempty subset of the noncompact part of $\overline P\setminus P$.
+    In this dimension convention both the empty set and the zero
+    orbit have value zero.
+  \end{enumerate}
+  The first two hypotheses are scoped to the cover and the last
+  to the classical space.
+\end{definition}
+
+\begin{lemma}[Nonempty graded support]
+  \label{lem:ac_nonempty}
+  \lean{BMSZ.AC.Good.nontrivial, BMSZ.AC.Symbols.nonempty, BMSZ.AC.Symbols.nonempty_of_good}
+  \leanok
+  \uses{def:ac_module,lem:ac_symbol_slice,thm:ac_support_power}
+  A nonzero module with a compatible good filtration has nonempty
+  closed support on the slice.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If every homogeneous class vanishes, a vector in step $n+1$
+  lies in step $n$. Descent and exhaustivity force every vector
+  into the initial zero step. The graded module is therefore
+  nonzero. Regard it as a module over the finite type slice algebra.
+  With no closed point in its support the Nullstellensatz puts
+  the unit into the radical of its annihilator, an impossibility.
+\end{proof}
+
+\begin{theorem}[Meeting the top stratum]
+  \label{thm:ac_dimension_witness}
+  \lean{BMSZ.AC.dense_of_bounds, BMSZ.LocalAssumptions.DenseOrbit.of_bounds, BMSZ.AC.comparison_of_bounds}
+  \leanok
+  \uses{def:ac_dimensions,lem:ac_nonempty,thm:ac_pbw_forward,thm:ac_vogan}
+  The three inequalities imply the witness in Issue 151 and thus
+  the equivalence of Lemma 8.2.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose $P$ by the first statement. The unconditional trace
+  inclusion puts $S$ in its closure. If $S$ misses $P$, it lies in
+  the boundary and is nonempty. This would give
+  \[
+     2\dim S < \dim P \le \dim\operatorname{AV}(M) \le 2\dim S.
+  \]
+  A point in the intersection gives the witness, and
+  Theorem~\ref{thm:ac_vogan} handles the other constituents.
+\end{proof}
+
+\begin{definition}[Full component comparison]
+  \label{def:ac_translates}
+  \lean{BMSZ.AC.Isometry.adjoint, BMSZ.AC.Isometry.adjoint_mul, BMSZ.AC.Isometry.adjoint_one}
+  \lean{BMSZ.AC.Isometry.action, BMSZ.AC.Isometry.action_gen, BMSZ.AC.Isometry.action_one}
+  \lean{BMSZ.AC.Isometry.action_mul, BMSZ.AC.Isometry.twist, BMSZ.AC.Isometry.twist_gen}
+  \lean{BMSZ.AC.Isometry.twist_one, BMSZ.AC.Isometry.twist_mul, BMSZ.AC.Isometry.translate}
+  \lean{BMSZ.AC.Isometry.mem_translate, BMSZ.AC.Isometry.dual, BMSZ.AC.Isometry.image}
+  \lean{BMSZ.AC.FiniteConjugates, BMSZ.AC.QuotientVarieties}
+  \leanok
+  \uses{def:ac_support,def:av_algebra_inputs}
+  For each full complex isometry $g$, extend matrix conjugation to
+  an automorphism $T_g$ of the actual enveloping algebra and put
+  $J^g=T_g^{-1}J$. On the dual use $\xi\mapsto\xi\circ\operatorname{Ad}(g)$.
+  The two statements of Issue 189 concern finiteness of the set
+  of all $J^g$ for any two-sided ideal, and the comparison of the
+  annihilator and variety of a simple pair with a simple
+  differentiated quotient. The latter uses the images of the entire
+  compact cover in the full complex group.
+\end{definition}
+
+\begin{lemma}[A simple quotient after differentiating]
+  \label{lem:ac_simple_image}
+  \lean{BMSZ.AC.HC.generated_of_hull, BMSZ.AC.HC.Irreducible.generated, BMSZ.AC.HC.Irreducible.simple_image}
+  \leanok
+  \uses{lem:ac_composition,thm:ac_filtration,lem:av_simple_quotient}
+  The differentiated module of a simple pair is finitely generated
+  and admits a simple quotient $E$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take a nonzero vector and span its compact orbit. This gives a
+  finite-dimensional compact-stable subspace. Its hull is nonzero
+  and invariant under both actions, hence is the whole module.
+  The enveloping span of any basis contains every step of this hull.
+  Apply the simple quotient theorem for associative algebras.
+\end{proof}
+
+\begin{theorem}[Separation and intersection of annihilators]
+  \label{thm:ac_ann_translates}
+  \lean{BMSZ.AC.HC.covariance}
+  \lean{BMSZ.AC.HC.simpleMap, BMSZ.AC.HC.simpleMap_at, BMSZ.AC.HC.simpleMap_separates}
+  \lean{BMSZ.AC.HC.ann_translates}
+  \leanok
+  \uses{def:ac_translates,lem:ac_simple_image}
+  For a simple pair $M$ and any simple differentiated quotient
+  $q:M\to E$ one has $J_M=\bigcap_k J_E^k$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Covariance extends to all enveloping operators by multiplicativity.
+  The common kernel of $qK(k)$ is invariant under the compact group by
+  right translation and under the Lie algebra by covariance.
+  It is proper by surjectivity onto a nonzero quotient, hence zero.
+  If $u$ belongs to all $J_E^k$, then
+  $qK(k)u=T_k(u)qK(k)=0$ for every $k$. Conversely if $u$ kills $M$,
+  apply the same identity to the surjective map $qK(k)$.
+\end{proof}
+
+\begin{theorem}[Union of translated varieties given finiteness]
+  \label{thm:ac_finite_translates}
+  \lean{BMSZ.AC.Isometry.variety_sInf, BMSZ.AC.Isometry.variety_iInf, BMSZ.AC.Isometry.finite_translates}
+  \lean{BMSZ.AC.Isometry.variety_union}
+  \leanok
+  \uses{thm:ac_ann_translates,prop:av_series}
+  Assuming finite conjugacy of ideals, the variety of $M$ is the
+  union over the compact cover of the varieties of $J_E^k$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restrict the finite range from all isometries to the image of
+  the cover. For two ideals their product lies in the intersection.
+  The PBW product bound and antitonicity give equality with the union.
+  Induct on the finite set of distinct ideals. The empty intersection
+  is the unit ideal and has empty variety.
+\end{proof}
