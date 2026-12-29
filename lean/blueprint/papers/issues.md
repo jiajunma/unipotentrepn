@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 11 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 33 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 34 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -29,7 +29,7 @@ statement and a check of its hypotheses at each use.
 |---|---|---|---|---|
 | AT | P0 | [#1](https://github.com/jiajunma/unipotentrepn/issues/1) | Deduce convergence of the trivial source in JAMS Example 6.10 | — |
 | AN | P0 | [#2](https://github.com/jiajunma/unipotentrepn/issues/2) | Apply the corrected integral estimates to the smooth representations and their quotients | [#1](https://github.com/jiajunma/unipotentrepn/issues/1) |
-| DB | P0 | [#3](https://github.com/jiajunma/unipotentrepn/issues/3) | Identify the doubling comparison, second lift and weak cycle | [#2](https://github.com/jiajunma/unipotentrepn/issues/2) |
+| DB | P0 | [#3](https://github.com/jiajunma/unipotentrepn/issues/3) | Identify the doubling comparison, second lift and weak cycle | [#2](https://github.com/jiajunma/unipotentrepn/issues/2), [#37](https://github.com/jiajunma/unipotentrepn/issues/37) |
 | CT | P0 | [#14](https://github.com/jiajunma/unipotentrepn/issues/14) | Deduce the six real group counts from weighted wall specialization | [#12](https://github.com/jiajunma/unipotentrepn/issues/12), [#13](https://github.com/jiajunma/unipotentrepn/issues/13), [#5](https://github.com/jiajunma/unipotentrepn/issues/5) |
 | RE | P0 | [#15](https://github.com/jiajunma/unipotentrepn/issues/15) | Prove parity reduction and the fine constituent comparison for normalized induction | [#14](https://github.com/jiajunma/unipotentrepn/issues/14), [#9](https://github.com/jiajunma/unipotentrepn/issues/9) |
 | CY | P0 | [#16](https://github.com/jiajunma/unipotentrepn/issues/16) | Prove the moment map, graded module and associated cycle comparisons | [#8](https://github.com/jiajunma/unipotentrepn/issues/8), [#3](https://github.com/jiajunma/unipotentrepn/issues/3) |
@@ -50,6 +50,14 @@ statement and a check of its hypotheses at each use.
 | CV | P1 | [#13](https://github.com/jiajunma/unipotentrepn/issues/13) | Apply Vogan evaluation, Casian injectivity and weak duality to the real group | [#11](https://github.com/jiajunma/unipotentrepn/issues/11), [#12](https://github.com/jiajunma/unipotentrepn/issues/12) |
 | RF | P2 | [#20](https://github.com/jiajunma/unipotentrepn/issues/20) | State the background results on real forms, Arthur packets and canonical quotients | — |
 | EE | P2 | [#21](https://github.com/jiajunma/unipotentrepn/issues/21) | Verify the paper examples and the recursive outputs in Lean | — |
+
+## External proof obligations for the Rallis decomposition
+
+The [ordinary Howe inputs](HOWE.md) are tracked in [#26](https://github.com/jiajunma/unipotentrepn/issues/26) and [#27](https://github.com/jiajunma/unipotentrepn/issues/27). Character independence on the doubled group is a separate hypothesis in [the comparison](../../CombUnipotent/Analysis/NativeRallisDecomposition.lean).
+
+| Task | Priority | Issue | Goal | Prerequisites |
+|---|---|---|---|---|
+| RCH | P1 | [#37](https://github.com/jiajunma/unipotentrepn/issues/37) | Prove character independence on the admissible modules in the Rallis comparison | — |
 
 ## External proof obligations for Counting
 

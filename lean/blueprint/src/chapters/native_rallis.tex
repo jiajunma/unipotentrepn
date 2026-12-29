@@ -1,0 +1,219 @@
+\chapter{The Rallis quotients of a fixed doubled group}
+\label{chap:native_rallis}
+
+Throughout this chapter $s$ denotes the middle type, $k\geq 2$ its
+dimension, and $R$ the given large classical group. In type $M$ the
+middle group is metaplectic and the scalar integral is on its matrix
+quotient. Haar measure on that quotient is the pushforward. All spaces
+of coinvariants have the Hausdorff quotient topology.
+
+\section{Signatures and the test in the corrected proof}
+
+\begin{lemma}[The entire range of (7.19)--(7.20)]
+  \label{lem:native_rallis_range}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Allowed, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.splitRank, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Large}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.columns, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.small, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.tests_iff}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.exists_test, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.sum_columns, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.setup}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.allowed, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.row, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.sig}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.start, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.finish, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.split}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ambient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.blocks, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.all_sizes}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.compatible, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.rank_eq, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.outer}
+  \leanok
+  \uses{lem:native_radial,lem:native_restriction,thm:actual_split}
+  Assume that $k$ is odd for $B$ and even otherwise. Write $r$ for
+  $k-1$ in $B,D$, $k+1$ in $C,M$ and $k$ in $C^*,D^*$.
+  For every standard cover of the dual type of $[s]$ with signature
+  $(r,r)$ there are two outer groups and a common pair of block
+  embeddings giving these parameters. The upper indices are precisely
+  the valid $(p,q)$ with $p+q=k$, each with one index except in
+  $C,M$, where both determinant choices occur.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose zero as the first outer dimension, except in $M$, where
+  we take the orthogonal line $(1,0)$. Auxiliary column lists $[k]$
+  and $[k-1,1]$ respectively meet the descent conditions, even at
+  $k=2$. Adding $(\kappa,\kappa)$ gives the final signature.
+  The reversed first block and the final block have sum $(r,r)$.
+  This produces the family without an orbit hypothesis on $R$.
+
+  For prescribed outer blocks of positive residual rank, put
+  $n=|s'|$. In $B,D$ take an initial column of height $k-n$ and
+  $n$ columns of height one. In $M$ use the same list with $n$ odd.
+  In $C,C^*,D^*$ use $n/2$ columns of height two after the initial
+  column when $n<k$. For $n=k$ in $C$ use $k$ columns of height
+  one and the extra box of regular descent. The equalities of
+  signatures retain both given signs. This last realization of
+  arbitrary prescribed blocks requires $\kappa>0$.
+\end{proof}
+
+\begin{lemma}[Real and quaternionic columns in JAMS 7.10]
+  \label{lem:native_rallis_columns}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.column_sign, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.quaternionic_columns, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.rallis_plane}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.plane_rank, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.position_dimension, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.column_real}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.position_ext, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.plane_square}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.quaternionic_test, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.real_test}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_test_chart, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_test_positive}
+  \leanok
+  \uses{lem:native_linear,lem:native_split}
+  Let $S$ be any middle summand of dimension $k$ or a $C^*$ summand
+  of dimension $k-2$. The position space of its aligned oscillator
+  has real dimension $r|S|$. It is equivariantly isomorphic to
+  $V_S(\mathbb R)^r$ in the real cases and to $V_S^{r/2}$, considered
+  over $\mathbb R$, in the quaternionic cases. In this chart the
+  matrix source acts by pullback. The same vacuum gives a strictly
+  positive diagonal coefficient at every group element.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restriction to the chosen split plane is injective by the coordinate
+  decoder. The involutions on the plane and on $V_S$ have the same
+  square. When it is $1$, evaluate on a real basis. When it is $-1$,
+  evaluate on the first half of a basis in quaternionic pairs.
+  Equivariance for the two involutions determines the other half.
+  Equality of real dimensions then gives bijectivity. In both
+  quaternionic types $r=k$ is even. The rotation to the aligned
+  model fixes the vacuum and the positive overlap descends along
+  the matrix projection.
+\end{proof}
+
+\section{The full quotient and the integral}
+
+\begin{lemma}[The ordinary pair and its closed submodules]
+  \label{lem:native_rallis_full}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.scalar_cw, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalarPair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_relations}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_coinvariants, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_casselmanWallach, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_admissible}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.stable_line, BMSZ.Analysis.SectionTen.HarishChandra.FiniteLength.part, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.chains}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.open_quotient_frechet, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.smooth_quotient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.smooth_simple_quotients}
+  \leanok
+  \uses{def:native_category,def:native_howe,lem:native_linear,lem:native_admissible}
+  The trivial line is Casselman--Wallach. The scalar full quotient is
+  the coinvariant object of the ordinary normalized pair on the
+  matrix source. Closure under full lifting for this pair implies
+  compact admissibility and both chain conditions on closed
+  invariant subspaces. Every open Hausdorff quotient in the smooth
+  category belongs to the same category.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Surjectivity of the covering projection identifies the two spans
+  of differences before taking closures. Tensoring by the trivial
+  line is the identity on the Schwartz space. Intersect a closed
+  invariant subspace with the compact finite vectors. Weak
+  derivatives preserve the subspace by separation in the quotient,
+  and compact approximation recovers it by closure. Thus strict
+  inclusions give strict inclusions of Harish--Chandra submodules.
+  For an open quotient, transfer the completeness and countability
+  of the quotient by its kernel.
+\end{proof}
+
+\begin{theorem}[Simplicity and the Haar form, JAMS 7.9(e)]
+  \label{thm:native_rallis_simple}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_projection, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_finiteHowe, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_nonzero}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.lemma_7_9_e, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_irreducible}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.zero_scalar_source, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.zero_scalar_line, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.zero_scalar_admissible}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.zero_scalar_simple, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.rallis_admissible, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.rallis_simple_unitary}
+  \leanok
+  \uses{lem:native_rallis_full,lem:native_rallis_columns,prop:gi_rallis_haar,thm:gi_rallis_unitary}
+  Assume closure under full lifting and bilinear Howe duality on
+  the specified ordinary pair when $|S|>0$. Each full scalar lift
+  in the two lists is nonzero, irreducible and unitarizable with
+  its Haar form. The term $|S|=0$ needs neither hypothesis.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The class of the vacuum is nonzero by the positive overlap.
+  The two chain conditions give finite length for the full lift.
+  Bilinear Howe duality applied to simple quotients gives uniqueness
+  of the maximal proper submodule. Compact admissibility and the
+  positive definite Haar form give simplicity. If $|S|=0$ then
+  $s=C^*$, $k=2$ and the position space has dimension zero.
+  The quotient is a nonzero image of the scalar line.
+\end{proof}
+
+\begin{theorem}[The canonical projection, corrected JAMS 7.10]
+  \label{thm:native_rallis_ten}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_overconvergent, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_formula, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_positive}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_ker_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_kernel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_isomorphism}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_summand}
+  \lean{BMSZ.Analysis.QuotientDual.PairedEquiv.of_right_quotients, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_paired}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.ScalarComparison, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_comparison, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_exists}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.lemma_7_10}
+  \leanok
+  \uses{lem:native_rallis_columns,lem:native_rallis_full,prop:gi_rallis_haar,prop:native_double}
+  The trivial line is overconvergent on every listed matrix
+  source. A scalar matrix integral $I$ with positive vacuum
+  coefficient exists. For every such integral, compact admissibility
+  of the full quotient implies that the canonical map from the
+  full lift to the integral lift is a topological isomorphism.
+  On the left it sends $[x]$ to $[1\otimes x]$, and on the
+  conjugate it sends $\overline{[\bar y]}$ to $[1\otimes y]$ in
+  the right quotient. The two maps preserve the bilinear pairing
+  and intertwine the large group. In the registered version only
+  closure under full lifting is used for positive source dimension.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the strict numerical margin to the exponent $-\nu_{[S]}$.
+  The completed tensor unit and the pushforward of Haar measure give
+  $I(1\otimes x,1\otimes y)=H([\bar y],[x])$ for the Haar form
+  $H$. Its radical on representatives is the closed difference
+  space by the admissible kernel theorem. This identifies the
+  integral projection on every class. The two open surjections
+  onto the dual spaces now have equal kernels by separation of
+  the pairings. Factoring them gives the second isomorphism.
+\end{proof}
+
+\section{Comparison with the normalized series}
+
+\begin{theorem}[The two sums and the exact sequence, JAMS 7.9(a)--(d)]
+  \label{thm:native_rallis_nine}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.rows_exist, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.index}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.group, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.signature, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.size}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.appears, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.pair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.doubled}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.same_pair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.upper, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.diagrams}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.factors, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.problem, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.fixed_blocks}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lower, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.LowerPairs, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.endpoint}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.smaller, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.decompose, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_7_9}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_7_9_abc, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_7_9_two}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.open_map, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.topological, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.quotient}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.direct, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Strict, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.strict_of_maps}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.exact_upper, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.lemma_7_9_d}
+  \leanok
+  \uses{lem:native_rallis_range,thm:native_rallis_simple,thm:gi_cw_admitted_comparison,prop:gi_orbital_tests}
+  Fix the blocks and normalized oscillators constructed above.
+  Assume the two ordinary Howe inputs of
+  Theorem~\ref{thm:native_rallis_simple} at the positive-dimensional
+  sources. Assume also independence of the characters of inequivalent
+  simple admissible objects on the large group, on the compact finite
+  tests of Definition~\ref{def:gi_cw_admitted}.
+  Write $Q_{p,q}$ for the full scalar quotient, and $I(\chi)$
+  for the normalized section space for a character of (7.21).
+  In $B,D$ the sum over signatures of size $k$ is topologically
+  isomorphic to $I(\chi)\oplus I(\chi')$. In $C,M$, for
+  $Q=Q_{k/2,k/2}$, it is $Q\oplus(Q\otimes\det)$ which is
+  isomorphic to $I(\chi)$. In $D^*$ there is just the one balanced
+  quotient and one series. In $C^*$ there is a strict exact sequence
+  \[
+    0\longrightarrow\bigoplus_{p+q=k} Q_{p,q}
+    \longrightarrow I(\chi)
+    \longrightarrow\bigoplus_{p+q=k-2} Q_{p,q}
+    \longrightarrow 0
+  \]
+  with $p,q$ even in both sums.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose each pair from its signature before choosing the determinant
+  twist. All diagrams have the same two embeddings. Use the Haar
+  simplicity theorem to construct the upper family and to supply
+  the lower tests. The lower family is obtained by replacing the
+  middle group on the same blocks. Apply the admissible character
+  comparison on the resulting flag. The direct map is a continuous
+  bijection of Fréchet spaces. In the starred symplectic case any
+  chosen family of upper copies gives a closed embedding. The
+  projections obtained by transposing the opposite lower copies
+  give an open surjection. The annihilator identity identifies its
+  kernel with the range of that embedding, hence the middle
+  quotient with the displayed lower sum.
+\end{proof}
