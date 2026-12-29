@@ -1,0 +1,86 @@
+\section{The two geometric lifts on full stabilizer modules}
+
+Work in the complex bundle group of (4.9). Use the complex
+compact covers in Section 4.3, with the source vacuum on the first
+group and the inverse vacuum on the intermediate group in the
+second step. For each signed orbit $i$ let $\operatorname{rk}_i$
+be the complex linear extension of the dimension of its fibre.
+An incident pair means that both prescribed moments are obtained
+from a single map in the corrected polarization.
+
+\begin{lemma}[The rank at a fixed doubled orbit]
+  \label{lem:hom_double_second}
+  \lean{BMSZ.Homogeneous.incidentRank, BMSZ.Homogeneous.SecondRankFormula}
+  \lean{BMSZ.Homogeneous.second_rank_integral}
+  \lean{BMSZ.Homogeneous.extend_test}
+  \lean{BMSZ.Homogeneous.second_rank_at}
+  \leanok
+  \uses{lem:hom_conservation,thm:hom_lemma_10_4}
+  Let $V,W,U$ be the three defining spaces, with consecutive
+  Howe dualities. Let $W$ have type $\star$, let $\lambda$ be a
+  partition of its dimension of the required parity and assume
+  good descent to $\dim V$. Fix one intermediate signature.
+  For geometric lifts $D,L$ from the descended orbit to $\lambda$
+  and then to the doubled orbit, every complex class $a$ in the
+  source group satisfies
+  \[
+    \operatorname{rk}_l L D a =
+      \sum_{j\ {\rm incident\ to}\ l} \operatorname{rk}_j D a.
+  \]
+  This applies to each signed orbit $l$ of the doubled shape.
+  There is at most one summand for this intermediate signature.
+\end{lemma}
+\begin{proof}
+  \leanok
+  First take integral classes. Padded descent gives a unique
+  predecessor whenever there is a joint point. For any incident
+  first map and this second map, at least one map is onto by
+  goodness. The second kernel therefore acts trivially on the
+  normalized first image, by Lemma~\ref{lem:hom_conservation}.
+  With no predecessor, the second rank is zero on every generator.
+  This proves the formula on the integral group. Uniqueness of
+  the geometric maps on generators identifies both complex maps
+  with the scalar extensions of their integral versions. Extend
+  equality of the two linear functionals from tensors with first
+  component $1$ by linearity.
+\end{proof}
+
+\begin{lemma}[The determinant on the whole source group]
+  \label{lem:hom_double_determinant}
+  \lean{BMSZ.Homogeneous.determinantAction, BMSZ.Homogeneous.determinant_regular, BMSZ.Homogeneous.determinantEntry}
+  \lean{BMSZ.Homogeneous.determinant_exact, BMSZ.Homogeneous.determinantAssignment}
+  \lean{BMSZ.Homogeneous.matchingSector, BMSZ.Homogeneous.oppositeFibre, BMSZ.Homogeneous.oppositeSector}
+  \lean{BMSZ.Homogeneous.determinantClass, BMSZ.Homogeneous.determinantClass_extend, BMSZ.Homogeneous.determinantClass_entry}
+  \lean{BMSZ.Homogeneous.determinantClass_rank}
+  \leanok
+  Tensoring a source representation with the full determinant
+  induces a linear endomorphism of the complex group in (4.9).
+  It preserves every orbit rank.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The product of the two graded determinants restricts from
+  a polynomial in the matrix coordinates. Multiply the regular
+  action of each stabilizer by this character, keeping its
+  vector space. The same linear maps give an exact sequence
+  after the twist. The assignment preserves each base point
+  and fibre dimension, hence commutes with the rank map on
+  generators. Transport it along the classical bundle comparison
+  and extend scalars.
+\end{proof}
+
+\begin{definition}[The first rank calculation to be verified]
+  \label{def:hom_double_first}
+  \lean{BMSZ.Homogeneous.testedSource, BMSZ.Homogeneous.incidentFactor, BMSZ.Homogeneous.sourceRankAt}
+  \lean{BMSZ.Homogeneous.FirstRankFormula}
+  \leanok
+  The matching sector is spanned by stabilizer modules whose
+  action on the kernel is the prescribed vacuum sign. The opposite
+  sector is spanned by those with normalized action $-1$ at some
+  kernel element. In types $C$ and $\widetilde C$ test the sum
+  of the untwisted and determinant translates. Test only the
+  untwisted class in the other types. The first rank formula asks
+  for the sum of the incident source ranks multiplied by two
+  precisely in the two-test case of zero excess. It also asks
+  for vanishing on the opposite sector for both twists.
+\end{definition}
