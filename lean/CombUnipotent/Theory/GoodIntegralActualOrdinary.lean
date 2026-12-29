@@ -16,7 +16,7 @@ open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 attribute [local instance] SiegelRegistered.assumptions
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 open GoodSiegel _root_.ACResult
 open SiegelRegistered (trim reduced)
@@ -28,52 +28,52 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 theories and a measure on the radical. -/
 abbrev ClassicalAt :=
   ∀ [LocalAssumptions (core b)],
-    ClassicalSystems b t h (actualChoices b)
+    ClassicalSystems b hAtlas t h (actualChoices b)
 
-variable (c : CycleDataAt b t h) (w : ClassicalAt b t h)
+variable (c : CycleDataAt b hAtlas t h) (w : ClassicalAt b hAtlas t h)
 
-def ordinaryTests : CharacterTests b t h where
+def ordinaryTests : CharacterTests b hAtlas t h where
   tests := fun {_} ↦ ClassicalSystems.tests w
   averages := fun {_} ↦ ClassicalSystems.convention w
 
-def ordinaryList : LocalData := regularList b t h c (ordinaryTests b t h w)
+def ordinaryList : LocalData := regularList b hAtlas t h c (ordinaryTests b hAtlas t h w)
 
 open CharacterSpace.Parabolic
-variable (r : Realizations (ordinaryList b t h c w))
+variable (r : Realizations (ordinaryList b hAtlas t h c w))
 
 /-- Replace all remaining ambient trace comparisons, including those
 for mixed parabolic induction and standard presentations. -/
-def groupList : LocalData := onGroups (ordinaryList b t h c w) r
+def groupList : LocalData := onGroups (ordinaryList b hAtlas t h c w) r
 
 theorem groupList_domains :
     (∀ L G : Type, ∀ [_root_.Group L] [_root_.Group G],
-      (groupList b t h c w r).traceModels L G = ∅) ∧
-    (groupList b t h c w r).topFamilies = ∅ ∧
-    (groupList b t h c w r).nuclearModels = ∅ ∧
-    (groupList b t h c w r).kernelProblems = ∅ :=
+      (groupList b hAtlas t h c w r).traceModels L G = ∅) ∧
+    (groupList b hAtlas t h c w r).topFamilies = ∅ ∧
+    (groupList b hAtlas t h c w r).nuclearModels = ∅ ∧
+    (groupList b hAtlas t h c w r).kernelProblems = ∅ :=
   ⟨fun _ _ _ _ ↦ rfl,rfl,rfl,rfl⟩
 
-theorem group_recover (z : LocalAssumptions (groupList b t h c w r)) :
-    LocalAssumptions (combinedList b t h c) :=
-  regular_recover b t h c (ordinaryTests b t h w)
-    (CharacterSpace.Parabolic.recover (ordinaryList b t h c w) r z)
+theorem group_recover (z : LocalAssumptions (groupList b hAtlas t h c w r)) :
+    LocalAssumptions (combinedList b hAtlas t h c) :=
+  regular_recover b hAtlas t h c (ordinaryTests b hAtlas t h w)
+    (CharacterSpace.Parabolic.recover (ordinaryList b hAtlas t h c w) r z)
 
-theorem theorem_2_1_mixed_groups [a : LocalAssumptions (groupList b t h c w r)] :
-    MixedRows.Conclusion b t h c (z := group_recover b t h c w r a) :=
-  MixedRows.theorem_2_1_mixed b t h c (z := group_recover b t h c w r a)
+theorem theorem_2_1_mixed_groups [a : LocalAssumptions (groupList b hAtlas t h c w r)] :
+    MixedRows.Conclusion b hAtlas t h c (z := group_recover b hAtlas t h c w r a) :=
+  MixedRows.theorem_2_1_mixed b hAtlas t h c (z := group_recover b hAtlas t h c w r a)
 
 variable {xs : DualPart} {s : Kind} {z : Signs} {q : DualOrbit xs (root s)}
 
-theorem theorem_2_1_at_groups [a : LocalAssumptions (groupList b t h c w r)]
+theorem theorem_2_1_at_groups [a : LocalAssumptions (groupList b hAtlas t h c w r)]
     (hz : Counting.Form xs s z)
-    (d : AtOrbit b t h c q z (localProof := group_recover b t h c w r a)) :
-    Application b t h c hz d (localProof := group_recover b t h c w r a) :=
-  theorem_2_1_at b t h c hz d (localProof := group_recover b t h c w r a)
+    (d : AtOrbit b hAtlas t h c q z (localProof := group_recover b hAtlas t h c w r a)) :
+    Application b hAtlas t h c hz d (localProof := group_recover b hAtlas t h c w r a) :=
+  theorem_2_1_at b hAtlas t h c hz d (localProof := group_recover b hAtlas t h c w r a)
 
-theorem theorem_2_1_at_groups_transitions [a : LocalAssumptions (omitLengths (groupList b t h c w r))]
-    (g : Edges (combinedList b t h c)) (hz : Counting.Form xs s z)
-    (d : AtOrbit b t h c q z (localProof := group_recover b t h c w r (from_edges a g))) :
-    Application b t h c hz d (localProof := group_recover b t h c w r (from_edges a g)) :=
-  theorem_2_1_at_groups b t h c w r hz d (a := from_edges a g)
+theorem theorem_2_1_at_groups_transitions [a : LocalAssumptions (omitLengths (groupList b hAtlas t h c w r))]
+    (g : Edges (combinedList b hAtlas t h c)) (hz : Counting.Form xs s z)
+    (d : AtOrbit b hAtlas t h c q z (localProof := group_recover b hAtlas t h c w r (from_edges a g))) :
+    Application b hAtlas t h c hz d (localProof := group_recover b hAtlas t h c w r (from_edges a g)) :=
+  theorem_2_1_at_groups b hAtlas t h c w r hz d (a := from_edges a g)
 
 end BMSZ.Theory.GoodIntegral.Actual

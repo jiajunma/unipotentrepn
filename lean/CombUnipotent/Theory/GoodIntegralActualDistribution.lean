@@ -13,7 +13,7 @@ open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 open SiegelRegistered (trim endpoint)
 open SiegelCriterion (empty)
@@ -32,15 +32,15 @@ attribute [local instance] SiegelRegistered.assumptions
 /-- The *only* two lists on which classical theorems are invoked in
 this statement both have empty Siegel entries. -/
 theorem empty_lists :
-    (core b).siegel = ∅ ∧ (empty (scope b t h F)).siegel = ∅ := ⟨rfl,rfl⟩
+    (core b).siegel = ∅ ∧ (empty (scope b hAtlas t h F)).siegel = ∅ := ⟨rfl,rfl⟩
 
-variable [LocalAssumptions (empty (scope b t h F))]
+variable [LocalAssumptions (empty (scope b hAtlas t h F))]
 
 theorem Criteria.main (a : Criteria F)
-    (g : ∀ i, InducedInputs (base b t h F i) (F i).u) :
-    let _ := a.assumptions b t h F
-    Result b t h F (a.comparisons b t h F g) := by
-  let _ := a.assumptions b t h F
-  exact result b t h F _
+    (g : ∀ i, InducedInputs (base b hAtlas t h F i) (F i).u) :
+    let _ := a.assumptions b hAtlas t h F
+    Result b hAtlas t h F (a.comparisons b hAtlas t h F g) := by
+  let _ := a.assumptions b hAtlas t h F
+  exact result b hAtlas t h F _
 
 end BMSZ.Theory.GoodIntegral.Actual

@@ -14,7 +14,7 @@ open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 open SiegelRegistered (reduced trim)
 variable [LocalAssumptions (core b)]
@@ -27,19 +27,19 @@ tower for all natural inducing characters. -/
 structure Comparisons : Prop where
   compact : ∀ i, SiegelRegistered.endpoint (F i).problem →
     Nonempty (SiegelFourier.HC (F i).problem)
-  induced : ∀ i, InducedInputs (base b t h F i) (F i).u
+  induced : ∀ i, InducedInputs (base b hAtlas t h F i) (F i).u
 
 attribute [local instance] SiegelRegistered.assumptions
-variable [LocalAssumptions (trim (scope b t h F))]
+variable [LocalAssumptions (trim (scope b hAtlas t h F))]
 
 set_option maxHeartbeats 600000 in
-theorem fixed (e : Comparisons b t h F) :
-    FixedData (output b t h F) (howe b t h F) (model b t h F) := by
-  refine rebase (forms b) (listed b t h F) (registered b) (lie b t) (howe b t h F)
+theorem fixed (e : Comparisons b hAtlas t h F) :
+    FixedData (output b hAtlas t h F) (howe b hAtlas t h F) (model b hAtlas t h F) := by
+  refine rebase (forms b) (listed b hAtlas t h F) (registered b hAtlas) (lie b t) (howe b hAtlas t h F)
     (groups b t h) (fun {xs} p ↦ ⟨xs,p,rfl⟩) ?_
   intro xs x p hd
   let i : Index (forms b).stages := ⟨p,hd⟩
-  exact ⟨row b t h F i,scoped_at b t h F i,(F i).k,(F i).u,
-    comparison b t h F i (e.compact i),e.induced i⟩
+  exact ⟨row b hAtlas t h F i,scoped_at b hAtlas t h F i,(F i).k,(F i).u,
+    comparison b hAtlas t h F i (e.compact i),e.induced i⟩
 
 end BMSZ.Theory.GoodIntegral.Actual

@@ -1,0 +1,81 @@
+\chapter{Existence of the prescribed column bases}
+\label{chap:jams_adapted}
+
+In JAMS Table 2.1 the six orthogonal and symplectic cases use a
+specified complex bilinear form. We justify the coordinate choice in
+the special action test on the actual defining spaces.
+
+\begin{lemma}[Comparing two complex bilinear forms]
+  \label{lem:ju_ratio}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.form_ratio_exists, BMSZ.Theory.Paper.JAMS.Family.form_ratio_injective, BMSZ.Theory.Paper.JAMS.Family.form_ratio_adjoint}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.form_ratio_sqrt}
+  \leanok
+  Let $B$ be nondegenerate on a finite-dimensional complex vector space.
+  Write $Q(x,y)=B(Ax,y)$. Nondegeneracy of $Q$ implies injectivity of
+  $A$. With a common symmetry sign, $A$ is self-adjoint for $B$. In this
+  case an invertible $F$ satisfies $B(Fx,Fy)=B(Ax,y)$ when $A$ is injective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the isomorphism to the dual defined by $B$. Apply nondegeneracy of
+  $Q$ to an element of the kernel, and swap the two arguments of both
+  forms to move $A$ to the other variable. The polynomial square root of
+  the invertible operator $A$ is again self-adjoint and has trivial
+  kernel. Move one factor to the other variable and use $F^2=A$.
+\end{proof}
+
+\begin{proposition}[Identification of the two spaces]
+  \label{prop:ju_forms}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.bilinear_identification}
+  \leanok
+  \uses{lem:ju_ratio}
+  Given a complex-linear equivalence of the spaces of two nondegenerate
+  bilinear forms of the same symmetry, there exists an equivalence
+  carrying one form to the other.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Pull back the target form along the given equivalence. Correct this
+  equivalence by the polynomial square root for the two forms on the
+  source space.
+\end{proof}
+
+\begin{lemma}[Dimensions and signs on the defining spaces]
+  \label{lem:ju_gram}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.gram_nondegenerate, BMSZ.Theory.Paper.JAMS.Family.defining_column_rank, BMSZ.Theory.Paper.JAMS.Family.defining_form_sign}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.gram_transpose_sign, BMSZ.Theory.Paper.JAMS.Family.matrix_form_swap, BMSZ.Theory.Paper.JAMS.Family.gram_signature_swap}
+  \leanok
+  \uses{lem:jn_signature}
+  The prescribed Gram matrix is invertible and has transpose equal to
+  itself in orthogonal type and to its negative in symplectic type. Its
+  bilinear form has the symmetry sign of the native space. That space
+  has the specified column dimension.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take determinants in the inverse matrix identity. Only the reflected
+  entries can be nonzero. Their signs agree in orthogonal type and are
+  opposite in even symplectic dimension. Compare the forms on unit
+  columns. The standard group rank and its signature give the dimension
+  and sign.
+\end{proof}
+
+\begin{theorem}[An adapted basis for every signature]
+  \label{thm:ju_basis}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.adapted_exists}
+  \leanok
+  \uses{prop:ju_forms, lem:ju_gram}
+  For every native signature $s$ there is a basis $b$ satisfying the
+  original adaptation predicate, including when the defining dimension
+  is zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a linear equivalence using the rank equality, apply the
+  identification to the native form and the specified column form, and
+  evaluate the resulting equality on unit columns.
+\end{proof}
+
+The comparison is over the complex numbers. No isometry of real forms
+is asserted. Real velocities are obtained from the native group and
+then transported by this basis.

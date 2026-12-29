@@ -16,15 +16,15 @@ open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 attribute [local instance] SiegelRegistered.assumptions
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 open WavefrontRow.Incidence.Germs
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 
 theorem realized_germ [LocalAssumptions (core b)] (F : Choices (forms b).stages)
-    (c : CharacterCycles b t h F) (w : TestSystems b t h F)
-    (i : Available b t h F) (f : GoodAt b t h F i) :
-    Realized (germAt b t h F c w i f) := by
+    (c : CharacterCycles b hAtlas t h F) (w : TestSystems b hAtlas t h F)
+    (i : Available b hAtlas t h F) (f : GoodAt b hAtlas t h F i) :
+    Realized (germAt b hAtlas t h F c w i f) := by
   have r := ranges (F i.val).u (F i.val).problem.setup
   exact ⟨r.1, middle_dimension (F i.val).u (F i.val).problem.setup,
     r.2, fun j ↦ ⟨j,rfl⟩⟩
@@ -33,54 +33,54 @@ theorem realized_germ [LocalAssumptions (core b)] (F : Choices (forms b).stages)
 They can be specified before asking for any character identity. -/
 abbrev TestsAt :=
   ∀ [LocalAssumptions (core b)],
-    TestSystems b t h (actualChoices b)
+    TestSystems b hAtlas t h (actualChoices b)
 
-variable (c : CycleDataAt b t h) (w : TestsAt b t h)
+variable (c : CycleDataAt b hAtlas t h) (w : TestsAt b hAtlas t h)
 
 def germEntries : Set ScopedCharacter :=
   {R | ∃ (a : LocalAssumptions (core b)),
     letI := a
-    R ∈ germSet b t h (actualChoices b) c w}
+    R ∈ germSet b hAtlas t h (actualChoices b) c w}
 
 theorem entries_eq [a : LocalAssumptions (core b)] :
-    germEntries b t h c w = germSet b t h (actualChoices b) c w := by
+    germEntries b hAtlas t h c w = germSet b hAtlas t h (actualChoices b) c w := by
   ext R
   exact ⟨fun ⟨_,r⟩ ↦ r,fun r ↦ ⟨a,r⟩⟩
 
-theorem covered : Covers (combinedList b t h c) (germEntries b t h c w) := by
+theorem covered : Covers (combinedList b hAtlas t h c) (germEntries b hAtlas t h c w) := by
   rintro _ ⟨a,i,f,rfl⟩
   let _ := a
-  exact ⟨germAt b t h (actualChoices b) c w i f,
-    ⟨a,i,f,rfl⟩,rfl,realized_germ b t h (actualChoices b) c w i f⟩
+  exact ⟨germAt b hAtlas t h (actualChoices b) c w i f,
+    ⟨a,i,f,rfl⟩,rfl,realized_germ b hAtlas t h (actualChoices b) c w i f⟩
 
 /-- The ordinary expansions and normalized trace formula replace the
 induced top cycle formula. The other domains are unchanged. -/
 def hcList : LocalData :=
-  withGerms (combinedList b t h c) (germEntries b t h c w)
+  withGerms (combinedList b hAtlas t h c) (germEntries b hAtlas t h c w)
 
-theorem hc_recover (z : LocalAssumptions (hcList b t h c w)) :
-    LocalAssumptions (combinedList b t h c) :=
-  restore _ _ z (covered b t h c w)
+theorem hc_recover (z : LocalAssumptions (hcList b hAtlas t h c w)) :
+    LocalAssumptions (combinedList b hAtlas t h c) :=
+  restore _ _ z (covered b hAtlas t h c w)
 
 theorem hc_iff :
-    LocalAssumptions (hcList b t h c w) ↔
-    LocalAssumptions (noTop (combinedList b t h c)) ∧
-      ∀ R ∈ germEntries b t h c w, R.Ordinary ∧ R.p.Formula :=
+    LocalAssumptions (hcList b hAtlas t h c w) ↔
+    LocalAssumptions (noTop (combinedList b hAtlas t h c)) ∧
+      ∀ R ∈ germEntries b hAtlas t h c w, R.Ordinary ∧ R.p.Formula :=
   separate_iff _ _
 
-theorem theorem_2_1_HC [a : LocalAssumptions (hcList b t h c w)] :
-    let z := hc_recover b t h c w a
-    let _ := combined_core b t h c z
-    let r := selected_lists b t h c
-    let _ := without_factors b t h c r
-    let _ := at_series b t h c r
-    let _ := at_characters b t h c r
+theorem theorem_2_1_HC [a : LocalAssumptions (hcList b hAtlas t h c w)] :
+    let z := hc_recover b hAtlas t h c w a
+    let _ := combined_core b hAtlas t h c z
+    let r := selected_lists b hAtlas t h c
+    let _ := without_factors b hAtlas t h c r
+    let _ := at_series b hAtlas t h c r
+    let _ := at_characters b hAtlas t h c r
     let F := actualChoices b
-    let _ := by_groups b t h
-    let e := Assembly.of_all_characters b t h F (endpoint_group b) (on_families b t h c)
+    let _ := by_groups b hAtlas t h
+    let e := Assembly.of_all_characters b hAtlas t h F (endpoint_group b) (on_families b hAtlas t h c)
     UpperHaar b ∧ (∀ i, LowerHaar (F i).problem) ∧ (∀ i, (F i).problem.Rallis) ∧
-    e.Measured b t h F ∧ e.Conclusion b t h F := by
-  let _ := hc_recover b t h c w a
-  exact theorem_2_1_local b t h c
+    e.Measured b hAtlas t h F ∧ e.Conclusion b hAtlas t h F := by
+  let _ := hc_recover b hAtlas t h c w a
+  exact theorem_2_1_local b hAtlas t h c
 
 end BMSZ.Theory.GoodIntegral.Actual

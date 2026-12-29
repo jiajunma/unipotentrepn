@@ -16,7 +16,7 @@ open Analysis Analysis.SectionTen Analysis.SectionTen.InductionStep Analysis.Sym
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open GoodTower GoodCoinvariant GoodParameter GoodOscillator
 
-variable {D : LocalData} {M : Models} (b : Catalog D M) [LocalAssumptions (core b)]
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b) [LocalAssumptions (core b)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
 
@@ -30,12 +30,12 @@ theorem history_source (i : Index (forms b).stages)
   exact compact_twist χ hv.1 a.complete
 
 theorem joint_howe {S A : Stage} {x : ℕ} {X : Smooth A} {T : Theta S X x}
-    (r : RowFrame T) (hr : r ∈ (scope b t h F).fullLifts T) : RowFrame.Quotients T := by
-  change TransferAt b t h F r at hr
+    (r : RowFrame T) (hr : r ∈ (scope b hAtlas t h F).fullLifts T) : RowFrame.Quotients T := by
+  change TransferAt b hAtlas t h F r at hr
   cases hr with
   | atRow i hx =>
     intro hn hs _
-    let m := row b t h F i
+    let m := row b hAtlas t h F i
     exact first_joint m.Z.family _ m.same (history_source b i hx _) hs
 
 end BMSZ.Theory.GoodIntegral.Actual
