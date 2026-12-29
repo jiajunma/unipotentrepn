@@ -470,6 +470,97 @@ the induction of Section 9.6 from the topology of $\mathcal F$.
   Theorem~\ref{thm:parabolic_index} to obtain (A.9).
 \end{proof}
 
+\begin{definition}[The quotient in JAMS A.4(c)]
+  \label{def:kernel_quotient}
+  \lean{BMSZ.Orbit.Parabolic.KernelQuotient, BMSZ.Orbit.Parabolic.projectKernel, BMSZ.Orbit.Parabolic.projectKernel_onto}
+  \lean{BMSZ.Orbit.Parabolic.projectKernel_eq, BMSZ.Orbit.Parabolic.projectKernel_zero, BMSZ.Orbit.Parabolic.pairing_of_classes}
+  \lean{BMSZ.Orbit.Parabolic.Reduction, BMSZ.Orbit.Parabolic.kernelImage, BMSZ.Orbit.Parabolic.mem_kernelImage}
+  \lean{BMSZ.Orbit.Parabolic.kernel_stable, BMSZ.Orbit.Parabolic.radical_stable, BMSZ.Orbit.Parabolic.Reduction.independent}
+  \leanok
+  \uses{lem:leading_fibre}
+  Write $Q=K_0/R_0$, where $K_0=\ker N$ and $R_0$ is the radical
+  on $K_0$. Denote the projection by $\pi$. Equip $Q$ with the form
+  and real structure
+  \[
+      B_Q(\pi x,\pi y)=B(x,y),\qquad J_Q\pi x=\pi Jx .
+  \]
+  These identities determine both maps. For $F\subseteq K_0$ write
+  $\overline F=\pi F$. The group $G(Q)$ consists of the complex
+  isometries commuting with $J_Q$.
+\end{definition}
+
+\begin{lemma}[Sections through prescribed subspaces]
+  \label{lem:kernel_section}
+  \lean{BMSZ.Orbit.Parabolic.KernelComplement, BMSZ.Orbit.Parabolic.KernelComplement.le, BMSZ.Orbit.Parabolic.KernelComplement.bijective}
+  \lean{BMSZ.Orbit.Parabolic.KernelComplement.equiv, BMSZ.Orbit.Parabolic.KernelComplement.equiv_apply, BMSZ.Orbit.Parabolic.KernelComplement.equiv_real}
+  \lean{BMSZ.Orbit.Parabolic.KernelComplement.of_head, BMSZ.Orbit.Parabolic.KernelComplement.containing, BMSZ.Orbit.Parabolic.KernelComplement.lift_project}
+  \lean{BMSZ.Orbit.Parabolic.projectKernel_congr, BMSZ.Orbit.Parabolic.Reduction.ofHead, BMSZ.Orbit.Parabolic.reduction}
+  \lean{BMSZ.Orbit.Parabolic.Reduction.Splitting, BMSZ.Orbit.Parabolic.Reduction.splitting, BMSZ.Orbit.Parabolic.Reduction.section_containing}
+  \lean{BMSZ.Orbit.Parabolic.Reduction.Splitting.form, BMSZ.Orbit.Parabolic.Reduction.Splitting.injective}
+  \lean{BMSZ.Orbit.Parabolic.Reduction.Splitting.lift_project, BMSZ.Orbit.Parabolic.Reduction.Splitting.recover}
+  \lean{BMSZ.Orbit.Parabolic.Reduction.Splitting.image_lift, BMSZ.Orbit.Parabolic.Reduction.Splitting.adjoint}
+  \lean{BMSZ.Orbit.Parabolic.Reduction.Splitting.pair, BMSZ.Orbit.Parabolic.Reduction.Splitting.pair_flip}
+  \lean{BMSZ.Orbit.Parabolic.Reduction.Splitting.real_adjoint, BMSZ.Orbit.Parabolic.Reduction.Splitting.restrict}
+  \lean{BMSZ.Orbit.Parabolic.Reduction.Splitting.section_pair, BMSZ.Orbit.Parabolic.Reduction.Splitting.adjoint_kills}
+  \lean{BMSZ.Orbit.Parabolic.Reduction.Splitting.image, BMSZ.Orbit.Parabolic.Reduction.Splitting.pair_kernel}
+  \leanok
+  \uses{def:kernel_quotient,prop:real_head,lem:stable_regular}
+  The quotient is a real classical space. Every stable
+  $F\subset K_0$ with $F\cap R_0=0$ lies in the range of a real
+  linear section $u\colon Q\to K_0$. Then $u(\overline F)=F$.
+  Viewed as a map into $V_0$, each section has real adjoint $u^*$
+  extending $\pi$, with $u^*N=0$ and $u^*v=1$ for any second section $v$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A stable complement of $R_0$ in $K_0$ maps isomorphically to $Q$.
+  The length-one primitive space gives such a complement with a
+  Cartan operator. Transport the structure to $Q$. The form descends
+  since $R_0$ is the radical, and $J$ descends since it preserves
+  both $K_0$ and $R_0$. To include $F$, choose a stable complement
+  $T$ of $R_0\oplus F$ inside $K_0$ and use $F\oplus T$. For any
+  $x\in K_0$ we have $B(x,uy)=B_Q(\pi x,y)$, proving the formula
+  for the adjoint by nondegeneracy. Skewness gives $u^*N=0$.
+\end{proof}
+
+\begin{lemma}[The action of the real centralizer]
+  \label{lem:kernel_centralizer}
+  \lean{BMSZ.Orbit.Parabolic.centralizer_of_map, BMSZ.Orbit.Parabolic.truncatedExp, BMSZ.Orbit.Parabolic.truncatedExp_apply}
+  \lean{BMSZ.Orbit.Parabolic.truncatedExp_form, BMSZ.Orbit.Parabolic.truncatedExp_central}
+  \lean{BMSZ.Orbit.Parabolic.Reduction.Splitting.difference, BMSZ.Orbit.Parabolic.Reduction.Splitting.difference_apply}
+  \lean{BMSZ.Orbit.Parabolic.Reduction.Splitting.difference_real, BMSZ.Orbit.Parabolic.Reduction.Splitting.difference_central}
+  \lean{BMSZ.Orbit.Parabolic.Reduction.Splitting.difference_lift, BMSZ.Orbit.Parabolic.Reduction.Splitting.difference_sq}
+  \lean{BMSZ.Orbit.Parabolic.Reduction.Splitting.difference_cube, BMSZ.Orbit.Parabolic.Reduction.Splitting.change_section}
+  \lean{BMSZ.Orbit.Parabolic.Reduction.Splitting.diagonal, BMSZ.Orbit.Parabolic.Reduction.Splitting.diagonal_apply}
+  \lean{BMSZ.Orbit.Parabolic.Reduction.Splitting.diagonal_form, BMSZ.Orbit.Parabolic.Reduction.Splitting.diagonal_real}
+  \lean{BMSZ.Orbit.Parabolic.Reduction.Splitting.diagonal_central, BMSZ.Orbit.Parabolic.Reduction.Splitting.lift_isometry}
+  \lean{BMSZ.Orbit.Parabolic.Reduction.Splitting.descend}
+  \lean{BMSZ.Orbit.Parabolic.map_square, BMSZ.Orbit.Parabolic.Reduction.conjugate_iff}
+  \leanok
+  \uses{lem:kernel_section}
+  For stable $F,F'\subset K_0$ disjoint from $R_0$, a member of
+  $Z_{G_0}(N)$ takes $F$ to $F'$ if and only if a member of $G(Q)$
+  takes $\overline F$ to $\overline {F'}$. No nondegeneracy of the
+  restriction to $F$ is needed.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every centralizer element $g$ acts on $Q$, since it preserves
+  $K_0$ and its radical. In a section $u$ its action is $u^*gu$.
+  Conversely choose sections $u,v$ through $F,F'$.
+  For $e\in G(Q)$ the isometry
+  $1-uu^*+ueu^*$ acts on $uQ$ by $e$ and fixes its orthogonal
+  complement. It commutes with $N$. Put
+  \[
+       M=vu^*-uv^*,\qquad c=1+M+\tfrac12 M^2 .
+  \]
+  The map $M$ is real skew-adjoint and $NM=MN=0$. We have
+  $Mu=Mv=v-u$, so $M^2$ kills both images and $M^3=0$.
+  Expanding the pairing gives $B(cx,cy)=B(x,y)$, and $cu=v$.
+  The product $c(1-uu^*+ueu^*)$ therefore lifts $e$ with the
+  prescribed change of sections.
+\end{proof}
+
 \begin{corollary}[Construction (9.38) on real orbit classes]
   \label{cor:open_map}
   \lean{BMSZ.Orbit.Isotropic.GeometricCycle, BMSZ.Orbit.Isotropic.GeometricCycle.unique, BMSZ.Orbit.Isotropic.open_columns, BMSZ.Orbit.Isotropic.geometric_basis, BMSZ.Orbit.Isotropic.geometric_cycle_iff}
