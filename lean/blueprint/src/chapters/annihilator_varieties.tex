@@ -4799,3 +4799,48 @@
   agree. Membership of $\nu$ in its own orbit gives $w\mu=\nu$.
   The converse is Weyl invariance.
 \end{proof}
+
+\begin{theorem}[The highest category and the basis in (3.4)]
+  \label{thm:av_highest_full}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.full_existence, BMSZ.Counting.Continuation.AV.Flag.Roots.centre_input, BMSZ.Counting.Continuation.AV.Flag.Roots.category_input, BMSZ.Counting.Continuation.AV.Flag.Roots.common_realization, BMSZ.Counting.Continuation.AV.Tensors.finite_input, BMSZ.Counting.Continuation.AV.Standards.triangular, BMSZ.Counting.Continuation.AV.Standards.highest_input, BMSZ.Counting.Continuation.AV.Standards.basis_unconditional, BMSZ.Counting.Continuation.AV.Standards.regular_unconditional}
+  \leanok
+  \uses{thm:av_centre_theorem,thm:av_orbit_characters,thm:av_highest_existence,thm:av_tensor_existence,thm:av_coherence}
+  For every specified reductive flag there exists a finite
+  length highest weight realization with all Verma presentations
+  and tensor products simultaneously for all admissible lattices.
+  In any such presentation the direct matrix is unitriangular
+  at regular points. For any admissible lattice and tensor system
+  the Verma families in (3.4) form a basis and regular evaluation
+  is bijective.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the centre orbit criterion to the Verma length bound
+  and to the rank comparison. Use distinct orbit sums to get
+  the finite character input. The verified tensor identity then
+  supplies the coherence equations and the evaluation result.
+\end{proof}
+
+\begin{theorem}[Counting, Lemma 3.4]
+  \label{thm:av_nested_full}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.shift_orbit, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.stabilizer_mono, BMSZ.Counting.Continuation.AV.Flag.Roots.stabilizer_roots, BMSZ.Counting.Continuation.AV.Products.shifts_unconditional, BMSZ.Counting.Continuation.AV.Standards.lemma_3_4_full}
+  \leanok
+  \uses{thm:av_highest_full,lem:av_nested,thm:av_verma_families,lem:av_shifts}
+  Choose an origin in the smaller coset for any nested pair of
+  admissible lattices. Restriction of coherent families is a
+  linear isomorphism compatible with the left Weyl action and
+  with continuation by the smaller stabilizer. This gives both
+  restriction maps in Lemma 3.4. For the root lattice the right
+  group is the integral Weyl group.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Two shifted characters coincide exactly on the same
+  stabilizer orbit. Use this in the block projections and
+  combine them with the virtual shifts. Apply the restriction
+  argument with the two Verma bases just constructed.
+  Inclusion of lattices gives inclusion of stabilizers.
+  For the root lattice, the two inclusions are the integral
+  reflection calculation and the proved root stabilizer
+  theorem.
+\end{proof}
