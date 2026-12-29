@@ -694,6 +694,46 @@
   would strictly increase it after reflection.
 \end{proof}
 
+\begin{lemma}[Elimination of lower orbits]
+  \label{lem:av_orbit_extremal}
+  \lean{BMSZ.Counting.Continuation.AV.Tensors.orbitCharacters_of_triangular, BMSZ.Counting.Continuation.AV.Tensors.orbitCharacters_of_extremal}
+  \leanok
+  \uses{thm:av_invariant,lem:av_orbit_partition}
+  Let $Q$ be any admissible lattice and fix a function $h:Q\to\mathbb N$.
+  Suppose that for each $\delta\in Q$ there is a tensor character with
+  multiplicity one at $\delta$, and that each weight $\beta$ of this
+  character outside $W\delta$ satisfies $h(\beta)<h(\delta)$.
+  Then the sum of the distinct weights of $W\delta$ in the group
+  algebra is a finite complex linear combination of tensor characters.
+  This reduces \#31 to finding suitable characters and a decreasing rank.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By Weyl invariance the leading orbit lies in the finite support with
+  multiplicity one. Split off that orbit and group the remaining terms
+  by their orbits. Use strong induction on $h(\delta)$ to subtract their
+  sums in the span of the characters. A second induction on membership
+  in the span gives a finite list of coefficients and tensor indices.
+\end{proof}
+
+\begin{lemma}[A lower bound for the orbit maximum]
+  \label{lem:av_orbit_average}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.sum_coroot_orbit, BMSZ.Counting.Continuation.AV.Flag.Roots.sum_pairing_orbit, BMSZ.Counting.Continuation.AV.Flag.Roots.exists_nonneg_pairing}
+  \leanok
+  \uses{lem:av_dominance}
+  Assume $W$ finite. For the averaged pairing above and arbitrary
+  weights $x,q$, the sum of $(wx,q)$ over $w\in W$ vanishes.
+  In particular at least one such pairing is nonnegative.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a positive root $\alpha$, left multiplication by its reflection
+  negates the evaluation of $wx$ at $\check\alpha$. Thus these real
+  parts sum to zero. Exchange the finite sums in the pairing and
+  translate the inner sum by the averaging element. Strict negativity
+  of every term would contradict vanishing of the sum.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
@@ -1890,4 +1930,144 @@
   to zero there, so the shift identity gives $ec_y=0$.
   The previous lemma applies. This argument uses neither 4.6
   nor 4.11. The stabilizer dimensions remain in the sum.
+\end{proof}
+
+\subsection{Strictness and the size of an annihilator quotient}
+
+\begin{lemma}[Symbols on the Lie dual]
+  \label{lem:av_symbol_dual}
+  \lean{BMSZ.Counting.Continuation.AV.PBW.variety_iff, BMSZ.Counting.Continuation.AV.PBW.zeroes_iff, BMSZ.Counting.Continuation.AV.PBW.vanishes_scalar, BMSZ.Counting.Continuation.AV.PBW.descends, BMSZ.Counting.Continuation.AV.PBW.kills_one, BMSZ.Counting.Continuation.AV.PBW.determines, BMSZ.Counting.Continuation.AV.PBW.zeroes_subset}
+  \leanok
+  \uses{def:av_pbw}
+  A point of the graded support of a two-sided quotient
+  is uniquely determined by its restriction to the Lie generators.
+  The resulting set in the Lie dual is the annihilator variety.
+  Inclusion there implies inclusion for the symbol coordinates.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The annihilator of the cyclic graded quotient is tested on
+  the symbol of $1$. The support point is linear on the
+  redundant degree one variables and vanishes if the variable
+  represents a scalar, since the principal symbol is then zero.
+  It descends to the space of operators of degree at most one.
+  Two such forms agreeing on generators agree on the whole
+  space, spanned by those generators and the unit.
+\end{proof}
+
+\begin{lemma}[Detection by degrees]
+  \label{lem:av_detect_growth}
+  \lean{BMSZ.Counting.Continuation.AV.Highest, BMSZ.Counting.Continuation.AV.iter, BMSZ.Counting.Continuation.AV.word, BMSZ.Counting.Continuation.AV.Highest.atVector, BMSZ.Counting.Continuation.AV.Highest.piece, BMSZ.Counting.Continuation.AV.Highest.action, BMSZ.Counting.Continuation.AV.Highest.Upper, BMSZ.Counting.Continuation.AV.prime, BMSZ.Counting.Continuation.AV.word_cons, BMSZ.Counting.Continuation.AV.short_commutators, BMSZ.Counting.Continuation.AV.kill_words, BMSZ.Counting.Continuation.AV.Highest.finite_piece, BMSZ.Counting.Continuation.AV.Highest.word_mem, BMSZ.Counting.Continuation.AV.Highest.detect, BMSZ.Counting.Continuation.AV.Highest.acts, BMSZ.Counting.Continuation.AV.Highest.size_bound, BMSZ.Counting.Continuation.AV.Highest.growth}
+  \leanok
+  Let $M=Uv$ be spanned by words in operators of degree one
+  on $v$. Suppose all iterated commutators of length greater than
+  $ak$ with these operators vanish on $F_kU$. Write $M_k=F_kU v$.
+  Then $\dim F_k(U/\operatorname{Ann} M)\le
+  (\dim M_{ak})(\dim M_{(a+1)k})$. In particular polynomial
+  growth of $M_k$ of order at most $d$ implies growth of
+  order at most $2d$ for the quotient. A primitive ideal is prime.
+\end{lemma}
+\begin{proof}
+  \leanok
+  An operator in $F_kU$ vanishing on $M_{ak}$ has every
+  iterated commutator zero on $v$, by the word expansion for
+  short words and the hypothesis for long words.
+  Commuting past a word now shows that it kills all of $M$.
+  Restrict to $M_{ak}$ and take the dimension of the space
+  of maps to $M_{(a+1)k}$. For the prime assertion, a nonzero
+  ideal image in a simple module generates it.
+\end{proof}
+
+\begin{proposition}[Strictness in Counting 3.29]
+  \label{prop:av_strict}
+  \lean{BMSZ.Counting.Continuation.AV.PBW.dimension, BMSZ.Counting.Continuation.AV.PBW.growth_of_subset, BMSZ.Counting.Continuation.AV.PBW.dimension_le, BMSZ.Counting.Continuation.AV.PBW.dimension_mono, BMSZ.Counting.Continuation.AV.PBW.dimension_lt, BMSZ.Counting.Continuation.AV.PBW.strict_variety, BMSZ.Counting.Continuation.AV.Standards.strict_ideal, BMSZ.Counting.Continuation.AV.Standards.strict_AV}
+  \leanok
+  \uses{lem:av_symbol_dual,lem:av_detect_growth,lem:av_converse}
+  For any prime $I$ and proper ideal $J$ in the filtered algebra
+  with $I\subsetneq J$ one has $\mathrm{AV}(J)\subsetneq
+  \mathrm{AV}(I)$. Consequently, under the hypotheses of the
+  order theorem on surviving representatives, proper containment
+  of their left spans implies the same proper containment of their
+  annihilator varieties. This assertion precedes orbit identification.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The existing dimension criterion by dominant projections
+  identifies the least growth exponent, which is monotone
+  in the symbol support. The filtered algebra is Noetherian,
+  and the growth drop lemma strictly lowers this exponent
+  for $J$. Equality of varieties would contradict monotonicity.
+  At a regular dominant parameter the ideal order is the
+  reverse of the left span order. Use the regular evaluation
+  formula for the variety of a family.
+\end{proof}
+
+\subsection{Recovering the polynomial on the Cartan}
+
+\begin{lemma}[Interpolation of the homogeneous expressions]
+  \label{lem:av_powers}
+  \lean{BMSZ.Counting.Continuation.AV.Powers.space, BMSZ.Counting.Continuation.AV.Powers.line_polynomial, BMSZ.Counting.Continuation.AV.Powers.line, BMSZ.Counting.Continuation.AV.Powers.direction, BMSZ.Counting.Continuation.AV.Powers.pure, BMSZ.Counting.Continuation.AV.Powers.finite, BMSZ.Counting.Continuation.AV.Powers.move, BMSZ.Counting.Continuation.AV.Powers.span_le, BMSZ.Counting.Continuation.AV.Powers.affine, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.samples, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_integer, BMSZ.Counting.Continuation.AV.Flag.Roots.along, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.powers}
+  \leanok
+  \uses{lem:av_two_shifts}
+  In degree $d$, take the span of powers $x\mapsto\nu(x)^d$
+  at all regular dominant $\nu\in\lambda+Q$. Under the root
+  geometry hypotheses it contains the powers of every element
+  of the complex span of $Q$. The latter homogeneous space is
+  finite dimensional.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Membership in a subspace on an affine line of powers can be
+  tested by every functional killing that subspace. Each gives
+  a polynomial in one variable. Thus the nonnegative integers
+  suffice, and by homogeneity the direction itself can be used.
+  A strictly dominant integral direction from the root lattice
+  takes every point of the coset to a regular dominant point
+  for all sufficiently large integral translates. Interpolation
+  recovers all powers on the coset and then all lattice directions.
+  Repeat this argument with a moving base point to pass to the
+  complex span. All powers lie in the degree $d$ product of
+  the finite dimensional space of linear forms.
+\end{proof}
+
+\begin{lemma}[Counting (3.10), (3.17) and their equivariance]
+  \label{lem:av_numerator}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.transpose, BMSZ.Counting.Continuation.AV.Flag.Roots.onCartan, BMSZ.Counting.Continuation.AV.Flag.Roots.symmetric, BMSZ.Counting.Continuation.AV.Flag.Roots.transpose_eval, BMSZ.Counting.Continuation.AV.Flag.Roots.transpose_mul, BMSZ.Counting.Continuation.AV.Flag.Roots.transpose_one, BMSZ.Counting.Continuation.AV.Flag.Roots.on_power, BMSZ.Counting.Continuation.AV.Flag.Roots.on_homogeneous, BMSZ.Counting.Continuation.AV.Standards.matrix, BMSZ.Counting.Continuation.AV.Standards.numerator, BMSZ.Counting.Continuation.AV.Standards.FirstDegree, BMSZ.Counting.Continuation.AV.Standards.matrix_verma, BMSZ.Counting.Continuation.AV.Standards.matrix_left, BMSZ.Counting.Continuation.AV.Standards.matrix_right, BMSZ.Counting.Continuation.AV.Standards.matrix_power, BMSZ.Counting.Continuation.AV.Standards.eq_3_10}
+  \leanok
+  \uses{lem:av_powers,lem:av_inverse,prop:av_action}
+  Write $M_g$ for the Verma basis and $R$ for the polynomial
+  action of the Weyl group. For $v=\sum a_gM_g$ put
+  $A_v=\sum a_g R(g)$. Under the hypotheses for the Verma
+  and simple bases we have
+  \[
+    A_{(u,h)v}=R(u)A_vR(h^{-1}),\qquad
+    (A_{c_w}\nu^d)(x)=\sum_g a_\Lambda(w,g)(g\nu)(x)^d .
+  \]
+  The first nonzero degree is defined by vanishing for all
+  $\nu$ in every smaller degree.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use transpose on the arguments of a function on the Cartan.
+  This carries pure powers to pure powers. The two identities
+  follow on the Verma basis from (3.6) and on simple families
+  by the integer expansion.
+\end{proof}
+
+\begin{lemma}[Existence of the first degree]
+  \label{lem:av_first_degree}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.order, BMSZ.Counting.Continuation.AV.separate_forms, BMSZ.Counting.Continuation.AV.vandermonde, BMSZ.Counting.Continuation.AV.Standards.nonzero_at, BMSZ.Counting.Continuation.AV.Standards.first_exists, BMSZ.Counting.Continuation.AV.Standards.first, BMSZ.Counting.Continuation.AV.Standards.first_unique}
+  \leanok
+  \uses{lem:av_numerator}
+  Under the same hypotheses, the order $m_{\Lambda,w}$ exists
+  uniquely and is strictly smaller than $|W|$. Even for a fixed
+  regular $\nu$, some degree below $|W|$ gives a nonzero function
+  of $x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Avoid the finitely many kernels of differences of the distinct
+  forms $g\nu$. Vanishing in the first $|W|$ degrees at such an
+  $x$ would force the Verma coefficients to be zero by the
+  Vandermonde determinant. A basis vector is nonzero.
 \end{proof}

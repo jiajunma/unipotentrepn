@@ -344,6 +344,20 @@ in [#40](https://github.com/jiajunma/unipotentrepn/issues/40).
    The estimate for arbitrary prescribed moments in #117 and the
    passage to the quotient of the relation in #120 are separate.
 
+## Frequencies of rescaled windows
+
+The [localization argument](../../CombUnipotent/Howe/TraceLocalization.lean)
+uses compact frequency tests and the highest order terms of the trace
+equations. For [#119](https://github.com/jiajunma/unipotentrepn/issues/119)
+the [actual scalar limits](../../CombUnipotent/Howe/TraceScaled.lean)
+require convergence only on undifferentiated Schwartz tests.
+The [contraction theorem](../../CombUnipotent/Howe/TraceRescaled.lean)
+uses the forward Fourier convention. Every frequency detected by such a
+limit has all its adjoint coordinates simultaneously smaller in absolute
+value than any prescribed positive tolerance after a suitable conjugation.
+To apply this result to a failure of polynomial comparison one must also
+prove that its limit is nonzero and excludes these frequencies.
+
 ## Joint lowest spaces
 
 For [#64](https://github.com/jiajunma/unipotentrepn/issues/64) the
