@@ -7604,6 +7604,10 @@ import CombUnipotent.AC.ReesClearingMap
 import CombUnipotent.AC.ReesSpecialSequence
 import CombUnipotent.AC.ReesShiftPower
 import CombUnipotent.AC.ReesLatticeComparison
+import CombUnipotent.AC.ReesSpecialSupport
+import CombUnipotent.AC.ReesSpecialPoints
+import CombUnipotent.AC.ReesPuncturedSupport
+import CombUnipotent.AC.ReesClosedLimit
 import CombUnipotent.AC.ReesPowers
 import CombUnipotent.AC.ReesInvariant
 import CombUnipotent.AC.ReesMembership

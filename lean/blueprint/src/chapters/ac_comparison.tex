@@ -281,6 +281,30 @@ Issue 16 records the applications to Sections 8 and 10.
   stage by induction. Apply the graded criterion for eventual generation.
 \end{proof}
 
+\begin{theorem}[The closed limit on a single axis]
+  \label{thm:ac_rees_limit}
+  \lean{BMSZ.AC.Rees.special_support, BMSZ.AC.Rees.special_points, BMSZ.AC.Rees.cancel_parameter, BMSZ.AC.Rees.punctured_dense, BMSZ.AC.Rees.closed_limit}
+  \leanok
+  \uses{def:ac_orbit_points}
+  Over an algebraically closed field let $B$ be a finite type
+  commutative algebra acting through the operator algebra on $X$.
+  Suppose $X$ is finite over $B$ and $t\in B$ acts by an injective
+  module endomorphism. The support on rational points of $X/tX$
+  equals the intersection of $V(t)$ with the closure of the support
+  over $t\ne0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Nakayama's lemma gives the special support at each prime.
+  If $b$ vanishes on the punctured support then $tb$ vanishes on
+  the full support. By the Nullstellensatz a power of $tb$
+  annihilates the module. Cancel the power of $t$ by injectivity.
+  Thus every equation of the punctured support holds throughout
+  the support, which proves density. The support calculation uses
+  only the module and parameter and applies to each of the lattices
+  in the independence statement.
+\end{proof}
+
 \begin{definition}[The fibre after removing power torsion]
   \label{def:ac_rees_clean}
   \lean{BMSZ.AC.Rees.torsion, BMSZ.AC.Rees.clean, BMSZ.AC.Rees.reduce, BMSZ.AC.Rees.onAxis, BMSZ.AC.Rees.specialize}
