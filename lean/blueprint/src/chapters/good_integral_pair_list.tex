@@ -1,9 +1,8 @@
-\chapter{A local list for both families of oscillator tests}
+\chapter{The two families of oscillator tests}
 \label{chap:gi_pair_list}
 
 \begin{definition}[The pairs]
   \label{def:gi_pair_list}
-  \lean{BMSZ.LocalData.oscillatorTests, BMSZ.LocalAssumptions.oscillatorModel}
   \lean{BMSZ.Theory.GoodIntegral.Actual.lowerTests, BMSZ.Theory.GoodIntegral.Actual.testList}
   \leanok
   \uses{def:gi_problem,thm:gi_tested,thm:gi_lower_tests}
@@ -13,12 +12,13 @@
   of the tests on the smaller quaternionic members of
   Theorem~\ref{thm:gi_lower_tests} for the flags obtained from $u$.
   Take only size $k>2$ in this second set. The test list has
-  the single entry
+  underlying set
   \[
      U\ \cup\ \bigcup_u L(u).
   \]
-  Its local hypothesis supplies one compact oscillator model
-  for each pair of covers in this set.
+  Its model condition is $\forall P$ in this set, $P$ admits a
+  compact oscillator model. The set is defined in the space of
+  problems, independently of the local theorem registry.
 \end{definition}
 
 The witness in the definition ranges over proofs of a proposition.
@@ -27,13 +27,12 @@ theorems. At $k=2$ the smaller quotient is treated directly.
 
 \begin{proposition}[Exact scope of the compact hypothesis]
   \label{prop:gi_pair_list}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.required, BMSZ.Theory.GoodIntegral.Actual.upper_models, BMSZ.Theory.GoodIntegral.Actual.lower_models, BMSZ.Theory.GoodIntegral.Actual.test_list_iff, BMSZ.Theory.GoodIntegral.Actual.no_tests}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.required, BMSZ.Theory.GoodIntegral.Actual.test_list_iff}
   \leanok
   \uses{def:gi_pair_list,lem:gi_joint}
-  The local theorems on the test list are equivalent to the
+  The model condition on the test list is equivalent to the
   upper models and the lower models on the resulting flags.
-  Neither the initial group list nor the joint transfer and
-  geometry list asks for any such tests.
+  Each implication keeps the same diagrams on the chosen flags.
 \end{proposition}
 \begin{proof}
   \leanok
@@ -43,7 +42,7 @@ theorems. At $k=2$ the smaller quotient is treated directly.
   is equal to the first by proof irrelevance, so the union in
   Definition~\ref{def:gi_pair_list} is $U\cup L(u)$ for this $u$.
   Conversely the two hypotheses supply the model on either
-  part of that union. Every other field of this list is empty.
-  The initial list clears the test field. The construction in
-  Lemma~\ref{lem:gi_joint} leaves that field unchanged.
+  part of that union. This argument proves the equivalence for
+  arbitrary model witnesses. The construction of the two families
+  is given in Theorem~\ref{thm:hw_scalar_families}.
 \end{proof}

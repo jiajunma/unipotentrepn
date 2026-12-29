@@ -23,7 +23,7 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M)
 
-variable [LocalAssumptions (core b)] [LocalAssumptions (testList b)]
+variable [LocalAssumptions (core b)]
 
 open SiegelRegistered (endpoint)
 open GoodIntegral.OscillatorChoice.Rallis.CW
@@ -136,20 +136,20 @@ theorem by_groups :
 
 omit p a in
 theorem empty_comparisons :
-    (core b).siegel = ∅ ∧ (testList b).siegel = ∅ ∧ (principalList b).siegel = ∅ ∧
+    (core b).siegel = ∅ ∧ (principalList b).siegel = ∅ ∧
     (SiegelCriterion.empty (scope b t h (actualChoices b))).siegel = ∅ :=
-  ⟨rfl,rfl,rfl,rfl⟩
+  ⟨rfl,rfl,rfl⟩
 
 omit p a in
 theorem no_other_groups :
-    (core b).principalGroups = ∅ ∧ (testList b).principalGroups = ∅ ∧
-    (SiegelCriterion.empty (scope b t h (actualChoices b))).principalGroups = ∅ ∧
-    (principalList b).oscillatorTests = ∅ := ⟨rfl,rfl,rfl,rfl⟩
+    (core b).principalGroups = ∅ ∧
+    (SiegelCriterion.empty (scope b t h (actualChoices b))).principalGroups = ∅ :=
+  ⟨rfl,rfl⟩
 
 omit p a in
 theorem no_other_lengths :
-    (core b).scalarSeries = ∅ ∧ (testList b).scalarSeries = ∅ ∧
+    (core b).scalarSeries = ∅ ∧
     (SiegelCriterion.empty (scope b t h (actualChoices b))).scalarSeries = ∅ :=
-  ⟨rfl,rfl,rfl⟩
+  ⟨rfl,rfl⟩
 
 end BMSZ.Theory.GoodIntegral.Actual

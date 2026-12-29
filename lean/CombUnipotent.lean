@@ -6159,6 +6159,7 @@ import CombUnipotent.Howe.ProjectionTerminal
 import CombUnipotent.Howe.ProjectionFirstCycle
 import CombUnipotent.Howe.CenterConstant
 import CombUnipotent.Howe.CenterTwo
+import CombUnipotent.Howe.ProjectionTwo
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
@@ -7042,7 +7043,7 @@ import CombUnipotent.Howe.ScalarFiltered
 import CombUnipotent.Howe.ScalarGraph
 import CombUnipotent.Howe.Ambient
 import CombUnipotent.Howe.ScalarProblems
-import CombUnipotent.Howe.ScalarRegistry
+import CombUnipotent.Howe.ScalarFamilyTests
 import CombUnipotent.Howe.ScalarFinite
 import CombUnipotent.Howe.ChartCategory
 import CombUnipotent.Howe.ChartLength

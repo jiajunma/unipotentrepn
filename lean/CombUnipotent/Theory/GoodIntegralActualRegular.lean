@@ -25,24 +25,23 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 membership of compact averages, independently of all trace identities. -/
 structure CharacterTests where
   tests : TestsAt b t h
-  averages : ∀ [LocalAssumptions (core b)] [LocalAssumptions (testList b)],
+  averages : ∀ [LocalAssumptions (core b)],
     testConvention b t h (actualChoices b) tests
 
 variable (c : CycleDataAt b t h) (w : CharacterTests b t h)
 
 def charactersAt : Set CharacterModel :=
-  {Q | ∃ (a : LocalAssumptions (core b)) (q : LocalAssumptions (@testList D M b a)),
+  {Q | ∃ (a : LocalAssumptions (core b)),
     letI := a
-    letI := q
     Q ∈ characterSet b t h (actualChoices b) w.tests}
 
-theorem charactersAt_eq [a : LocalAssumptions (core b)] [q : LocalAssumptions (testList b)] :
+theorem charactersAt_eq [a : LocalAssumptions (core b)] :
     charactersAt b t h w = characterSet b t h (actualChoices b) w.tests := by
   ext R
-  exact ⟨fun ⟨_,_,r⟩ ↦ r,fun r ↦ ⟨a,q,r⟩⟩
+  exact ⟨fun ⟨_,r⟩ ↦ r,fun r ↦ ⟨a,r⟩⟩
 
 /-- The very same single-group character problems, now with their actual group topologies. -/
-theorem forget_characters [LocalAssumptions (core b)] [LocalAssumptions (testList b)] :
+theorem forget_characters [LocalAssumptions (core b)] :
     CharacterModel.toNuclearModel '' charactersAt b t h w = tracesAt b t h w.tests := by
   rw [charactersAt_eq,tracesAt_eq,character_image]
 
@@ -73,11 +72,10 @@ theorem regular_to_hc (z : LocalAssumptions (regularList b t h c w)) :
     LocalAssumptions (hcList b t h c w.tests) := by
   obtain ⟨a,g,v⟩ := (regular_iff b t h c w).mp z
   refine (hc_iff b t h c w.tests).mpr ⟨a,fun R r ↦ ⟨g R r,?_⟩⟩
-  obtain ⟨j,q,r⟩ := r
+  obtain ⟨j,r⟩ := r
   let _ := j
-  let _ := q
   exact formula_of_regular b t h (actualChoices b) w.tests w.averages
-    (fun Q hQ ↦ v Q ⟨j,q,hQ⟩) c R r
+    (fun Q hQ ↦ v Q ⟨j,hQ⟩) c R r
 
 theorem regular_recover (z : LocalAssumptions (regularList b t h c w)) :
     LocalAssumptions (combinedList b t h c) :=
@@ -86,7 +84,6 @@ theorem regular_recover (z : LocalAssumptions (regularList b t h c w)) :
 theorem theorem_2_1_regular [a : LocalAssumptions (regularList b t h c w)] :
     let z := regular_recover b t h c w a
     let _ := combined_core b t h c z
-    let _ := combined_tests b t h c z
     let r := selected_lists b t h c
     let _ := without_factors b t h c r
     let _ := at_series b t h c r

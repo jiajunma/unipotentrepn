@@ -32,11 +32,6 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 
 def factorList : LocalData := groupList b t h c w (realizeModels r)
 
-theorem factor_tests :
-    LocalAssumptions (factorList b t h c w r) ↔
-    LocalAssumptions (upperList b (factorList b t h c w r)) ∧ SmallerSimple b :=
-  upper_iff b rfl
-
 theorem factor_recover (a : LocalAssumptions (factorList b t h c w r)) :
     LocalAssumptions (combinedList b t h c) :=
   group_recover b t h c w (realizeModels r) a
@@ -48,13 +43,5 @@ theorem theorem_2_1_at_factors [a : LocalAssumptions (factorList b t h c w r)]
     (d : AtOrbit b t h c q z (localProof := factor_recover b t h c w r a)) :
     Application b t h c hz d (localProof := factor_recover b t h c w r a) :=
   theorem_2_1_at_groups b t h c w (realizeModels r) hz d (a := a)
-
-theorem theorem_2_1_at_upper [a : LocalAssumptions (upperList b (factorList b t h c w r))]
-    (u : SmallerSimple b) (hz : Counting.Form xs s z)
-    (d : AtOrbit b t h c q z (localProof := factor_recover b t h c w r
-      ((factor_tests b t h c w r).mpr ⟨a,u⟩))) :
-    Application b t h c hz d (localProof := factor_recover b t h c w r
-      ((factor_tests b t h c w r).mpr ⟨a,u⟩)) :=
-  theorem_2_1_at_factors b t h c w r hz d (a := (factor_tests b t h c w r).mpr ⟨a,u⟩)
 
 end BMSZ.Theory.GoodIntegral.Actual

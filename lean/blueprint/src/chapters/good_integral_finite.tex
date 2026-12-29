@@ -7,34 +7,24 @@ hypothesis at each oscillator. There are two steps. The first
 concerns pairings on the covering groups. The second concerns
 images of operators on the ambient group.
 
-\begin{lemma}[Registration on the actual pairs]
+\begin{lemma}[Matched limits preserve the pair domain]
   \label{lem:gi_finite_restore}
   \lean{BMSZ.Theory.GoodIntegral.Actual.finiteList, BMSZ.Theory.GoodIntegral.Actual.restore_finite, BMSZ.Theory.GoodIntegral.Actual.finiteInputs, BMSZ.Theory.GoodIntegral.Actual.finite_domains, BMSZ.Theory.GoodIntegral.Actual.finite_recover}
   \leanok
-  \uses{lem:gi_expansion_list,cor:gi_matched,thm:gi_ordinary_registered}
+  \uses{lem:gi_expansion_list,cor:gi_matched,thm:hw_scalar_families}
   Start with the list of Lemma~\ref{lem:gi_expansion_list}.
-  For each upper or lower oscillator in that list, register
-  the restricted pair of Theorem~\ref{thm:gi_ordinary_registered}
-  for ordinary bilinear Howe duality and finiteness of the full lift.
-  Retain the previously registered pairs. On each flag use the
-  two character limits of Corollary~\ref{cor:gi_matched}.
-  One can then delete both the oscillator tests and the separate
-  expansion entries.
+  On each flag replace the separate expansions by the two
+  character limits of Corollary~\ref{cor:gi_matched}. This leaves
+  the domain of dual pairs and the smooth categories unchanged.
 \end{lemma}
 \begin{proof}
   \leanok
-  Fix a problem in the oscillator list. Its membership supplies a
-  realization of the core list, so the normalized oscillator and
-  the relevant test family can be formed with this same realization.
-  Every member of that family occurs in the union over realizations.
-  Its restricted pair therefore belongs to the enlarged list.
-  Theorem~\ref{thm:gi_ordinary_registered} recovers the tests for the
-  entire family, including the specified problem. This argument
-  also works for all the smaller quaternionic rows. On the character
-  side the real trace pairing fixes the Fourier measures, and
-  Corollary~\ref{cor:gi_matched} recovers both expansions.
-  Restrict the old pairwise statements along the first inclusion.
-  Lemma~\ref{lem:gi_expansion_list} now applies.
+  A matched limit gives the two expansions on its own flag.
+  The original list has no earlier matched-limit entries there.
+  Restoring the expansions thus gives every original hypothesis.
+  Theorem~\ref{thm:hw_scalar_families} supplies both families
+  of oscillator models directly. The replacement changes only
+  the two character fields. Apply Lemma~\ref{lem:gi_expansion_list}.
 \end{proof}
 
 \begin{theorem}[Measured classification from ordinary character data]
@@ -85,10 +75,8 @@ images of operators on the ambient group.
   with additivity and independence on $C_c^\infty$. Require
   local integrability and the finite rank trace rule only
   for admissible simple objects there. The local lists for
-  oscillator tests, principal groups, scalar transitions and
-  Siegel comparisons are empty. The set of dual pairs is
-  exactly the original set together with the upper and lower
-  pairs in Lemma~\ref{lem:gi_finite_restore}.
+  principal groups, scalar transitions and Siegel comparisons
+  are empty. The set of dual pairs is exactly the original set.
 \end{corollary}
 \begin{proof}
   \leanok

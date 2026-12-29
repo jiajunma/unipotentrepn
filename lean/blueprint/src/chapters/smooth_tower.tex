@@ -2798,3 +2798,87 @@ every matching pair from triangular coefficients on the oscillator.
   singleton. The compact phase calculation in each of the stated
   cases gives the nonzero integral action.
 \end{proof}
+
+\section{Tests on one prescribed integral projection}
+
+\begin{lemma}[Scalar tests and the induced form]
+  \label{lem:st_projection_test}
+  \lean{BMSZ.Theory.Paper.Howe.theta_positive_head_test, BMSZ.Theory.Paper.Howe.theta_weighted_squeeze, BMSZ.Theory.Paper.Howe.theta_radical_metric}
+  \lean{BMSZ.Theory.Paper.Howe.theta_quotient_reading}
+  \uses{thm:st_integral_projection,thm:st_painted_projection}
+  \leanok
+  Suppose the source is simple and unitarizable and the step satisfies
+  the dimension bound and overconvergence. The existence of a nonzero
+  integral coefficient is equivalent to a simple unitarizable integral
+  target with the projected kernel as the unique maximal closed invariant
+  subspace. The cycle decreases under the projection.
+  If the radical is the closed space of differences then the reduced
+  pairing and pulled back form on the full row give the contragredient,
+  coefficient bound and invariant metric for any input metric with
+  the prescribed order.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pure tensors test the integral pairing. Apply the positive head
+  theorem and quotient exactness to its open map. The radical equality
+  gives injectivity, so the metric is positive definite and the
+  transferred pairing has the required bound. For the scalar cycle
+  test, any additive function strictly positive on nonzero effective
+  cycles detects the difference between the upper and lower cycles.
+\end{proof}
+
+\begin{theorem}[Checking the integral target alone]
+  \label{thm:st_test_points}
+  \lean{BMSZ.Theory.Paper.Howe.integral_comparison_upper, BMSZ.Theory.Paper.Howe.weighted_criterion, BMSZ.Theory.Paper.Howe.degree_criterion}
+  \lean{BMSZ.Theory.Paper.Howe.point_criterion, BMSZ.Theory.Paper.Howe.point_radical, BMSZ.Theory.Paper.Howe.point_metric}
+  \lean{BMSZ.Theory.Paper.Howe.step_head_test, BMSZ.Theory.Paper.Howe.point_nonzero, BMSZ.Theory.Paper.Howe.point_head}
+  \lean{BMSZ.Theory.Paper.Howe.point_conclusion, BMSZ.Theory.Paper.Howe.description_of_radical}
+  \uses{lem:st_projection_test,thm:st_orbit_upper,lem:st_projection_kernel,lem:st_support_detection}
+  \leanok
+  For a prescribed row and any choice of step data let $c$ be the
+  painted cycle. The two cycles equal $c$ if and only if the integral
+  action meets the point tests. Equivalently, its total multiplicity
+  is at least that of $c$. Under detection on the kernel these tests
+  give the radical equality. With the scalar character and the two
+  annihilator hypotheses of Lemma 10.8 they characterize membership
+  in the space of differences by vanishing against pure tensors.
+  For a simple source with invariant metric and the prescribed order
+  they give the conclusion on the original projection.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $w\leq v\leq c$ for the quotient and full cycles.
+  Use positivity on $c-w$, or check each marked coefficient
+  in the support of $c$. This yields both equalities. Nonvanishing
+  follows since a painting has nonzero cycle. The order gives the
+  convergence bounds and the coefficient test gives the head.
+  The kernel cycle is zero, hence detection kills the kernel.
+  Apply the primitive ideal argument where detection is needed.
+  Density in the right tensor factor and continuity of the pairing
+  suffice to recover its radical.
+\end{proof}
+
+\begin{corollary}[Two rows and any Haar measure]
+  \label{cor:st_two_head}
+  \lean{BMSZ.Theory.Paper.Howe.singleton_test, BMSZ.Theory.Paper.Howe.two_integral_test, BMSZ.Theory.Paper.Howe.two_head}
+  \lean{BMSZ.Theory.Paper.Howe.two_points, BMSZ.Theory.Paper.Howe.two_margins, BMSZ.Theory.Paper.Howe.two_pure_test}
+  \lean{BMSZ.Theory.Paper.Howe.two_conclusion}
+  \uses{thm:st_test_points,cor:st_two_occupied,thm:st_first_cycle,lem:st_native_chi}
+  \leanok
+  Take type $\mathrm D^*$, balanced $\mathrm D$, or $\mathrm M$
+  with unequal lengths and the adjacent sign condition.
+  The twisted integral target of any such step is simple and
+  unitarizable, with unique maximal kernel on the full row.
+  The ordinary and stronger margins hold. With the stated center
+  comparisons and annihilator hypotheses the projection is an
+  isomorphism with the required metric, order and cycles.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The tail is the first row. Its order supplies both margins.
+  Nonvanishing for the integral history transfers to the given
+  coefficient test by simplicity and independence of the choices.
+  Apply the head result after both twists. At a singleton bound
+  detection makes nonvanishing sufficient for the point tests.
+  Use the character of the history and the preceding theorem.
+\end{proof}
