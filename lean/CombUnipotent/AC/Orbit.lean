@@ -27,8 +27,8 @@ diagrams. The ambient endomorphisms have to be skew for the given form. -/
 def rankLocus (P : ClassicalSpace W) (xs : DualPart) : Set (Module.End ℂ W) :=
   {x | x ∈ P.g ∧ Below x xs}
 
-/-- The unproved direction of the classical closure criterion, only for occurring
-diagrams. Zero spaces and padded diagrams are allowed. -/
+/-- The specialization direction of the classical closure criterion for occurring
+diagrams. See `BMSZ.AC.closure_order` for its proof on zero spaces and padded lists as well. -/
 def ClosureOrder (P : ClassicalSpace W) (xs : DualPart) : Prop :=
   (shape P xs).Nonempty → rankLocus P xs ⊆ shapeClosure P xs
 

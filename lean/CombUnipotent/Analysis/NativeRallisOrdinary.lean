@@ -47,7 +47,7 @@ theorem weak_comparison :
           (P.s = .C ∨ P.s = .M → ∀ i, MYD.forget (b i) = predicted P v i) := by
   intro P E H _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ μ π σ B v r hb hμ hv a w g
   exact witnessed_weak P r hb hμ hv a w Z.decomposition Z.strict
-    ((Z.diagrams Z.upper_mem).filtered xs) g
+    (Z.diagrams.filtered xs) g
 
 end Rows
 end RallisRange

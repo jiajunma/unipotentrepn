@@ -21,10 +21,10 @@ attribute [local instance] Two.model_poly QuotientDual.polynormable_quotient
   dk_compact dk_count dk_right dk_finite dk_open dk_inv
 
 variable (P : SiegelProblem) (hc : P.s = .Cstar)
-  {L : LocalData} [LocalAssumptions L] (m : LowerPairs P L)
+  {L : LocalData} [LocalAssumptions L]
   (r : Ordinary.characters P.R ∈ L.characters P.R.G)
 
-include r m in
+include r in
 theorem exact_upper (u : ∀ i, Copy P.factors i) :
     let Z := LowerFamily.Z P hc
     let f := SiegelResidual.upper P.factors u
@@ -35,7 +35,7 @@ theorem exact_upper (u : ∀ i, Copy P.factors i) :
       ∃ e : ((SiegelResidual.factor P.factors).X ⧸ f.range) ≃L[ℂ] (∀ j, Z.space j),
         ∀ w, e (f.range.mkQ w) = p w := by
   intro Z f
-  have h := smaller P m hc
+  have h := smaller P hc
   have hm := LowerFamily.matched P hc
   have hi := (SiegelResidual.first_injective P.factors hc).comp (Exact.joint_injective P u)
   have hf := SiegelResidual.upper_equivariant P.factors u
@@ -61,10 +61,10 @@ theorem exact_upper (u : ∀ i, Copy P.factors i) :
       (Submodule.le_topologicalClosure _)
   exact ⟨p,hp,open_map b t p hp,hk,SiegelResidual.equivariant _ _ _ _ _ _,quotient b t p hp _ hk⟩
 
-include r m in
+include r in
 theorem lemma_7_9_d : Strict P (LowerFamily.Z P hc) := by
   let u := fun i ↦ Classical.choice (copy P.factors i (SiegelBoundary.upper P))
-  obtain ⟨hf,p,hp,ho,hk,he,hq⟩ := exact_upper P hc m r u
+  obtain ⟨hf,p,hp,ho,hk,he,hq⟩ := exact_upper P hc r u
   exact ⟨_,p,hf,SiegelResidual.upper_equivariant P.factors u,hp,ho,hk,he,hq⟩
 
 end BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange

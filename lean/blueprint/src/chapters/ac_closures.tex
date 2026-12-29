@@ -6,18 +6,17 @@ the opposite sign. The domain here is the entire $\mathrm{Hom}(W,V)$.
 Use the full complex groups even when a very even stratum splits for the
 special orthogonal group. See Issues 16, 39, 51 and 52.
 
-\begin{definition}[The two closure questions]
+\begin{definition}[The closure criterion and elementary steps]
   \label{def:ac_closure}
   \lean{BMSZ.AC.rankLocus, BMSZ.AC.ClosureOrder, BMSZ.AC.Rows.Degenerations}
   \lean{BMSZ.AC.Rows.Change, BMSZ.AC.Rows.step, BMSZ.AC.Rows.allowed, BMSZ.AC.Rows.stratum}
-  \lean{BMSZ.LocalAssumptions.SkewDegenerations}
   \leanok
   For a column list $c$ let $r_j(c)=\sum_{i>j}c_i$, with columns
   numbered from one. The rank locus consists of skew $x$ with
-  $\mathrm{rank}(x^j)\le r_j(c)$ for all $j\ge0$. The open problem
-  is containment in the Zariski closure of the stratum of equality,
-  assuming the latter stratum occurs. The scoped geometric input
-  asks for this specialization for a single allowed change of rows.
+  $\mathrm{rank}(x^j)\le r_j(c)$ for all $j\ge0$. The closure
+  criterion asks for containment in the Zariski closure of the
+  stratum of equality when it occurs. The elementary statement
+  asks for the specialization for each single change of rows.
 \end{definition}
 
 \begin{theorem}[Dominance chains for both form signs]
@@ -42,24 +41,25 @@ special orthogonal group. See Issues 16, 39, 51 and 52.
   \texttt{CombUnipotent/ClassicalDominance/README.md}.
 \end{proof}
 
-\begin{theorem}[Geometric reduction of the closure criterion]
+\begin{theorem}[Full classical orbit closure criterion]
   \label{thm:ac_reduction}
   \lean{BMSZ.AC.closure_rank, BMSZ.AC.shape_orbit, BMSZ.AC.Rows.stratum_eq}
   \lean{BMSZ.AC.Rows.chain_closure, BMSZ.AC.Rows.of_steps, BMSZ.AC.Rows.closure_of_degenerations}
-  \lean{BMSZ.AC.closure_eq}
+  \lean{BMSZ.AC.closure_order, BMSZ.AC.closure_eq}
   \leanok
-  \uses{thm:ac_generation}
-  The full stratum is a single orbit. Its closure is contained in
-  the rank locus. Subject to the five skew specializations in
-  Issue 52, the two sets are equal.
+  \uses{thm:ac_generation,thm:ac_degenerations}
+  For each occurring list of columns the full stratum is a single
+  orbit. Its Zariski closure equals the rank locus. This includes
+  zero spaces and padded lists.
 \end{theorem}
 \begin{proof}
   \leanok
   Use the classification by isometry and the closed minor equations.
   Every point of the rank locus is nilpotent since the last bound
   is zero. Form its padded column list, pass to the corresponding
-  row partition and apply the preceding chain. The assumed single
-  specializations compose by monotonicity and idempotence of closure.
+  row partition and apply the preceding chain. The five elementary
+  specializations proved in Chapter~\ref{chap:ac_specializations}
+  compose by monotonicity and idempotence of closure.
 \end{proof}
 
 \begin{theorem}[Rank image and the full joint orbit]
@@ -83,15 +83,16 @@ special orthogonal group. See Issues 16, 39, 51 and 52.
   Transitivity follows by extension of isometries.
 \end{proof}
 
-\begin{theorem}[JAMS 8.7 and 8.9 with the stated geometric inputs]
+\begin{theorem}[JAMS 8.7 and 8.9 for regular descent]
   \label{thm:ac_boundary}
   \lean{BMSZ.AC.away, BMSZ.AC.lemma_8_7, BMSZ.AC.lemma_8_9}
   \leanok
   \uses{thm:ac_image,thm:ac_reduction}
-  The full image equality for closures uses the specializations
-  on the two spaces. The description of the joint stratum as the
-  source closure condition away from the target boundary needs them
-  only on the target.
+  Assume regular descent and a nonempty target stratum.
+  The left moment image of the inverse image of the source closure
+  is the entire target closure. Away from the target boundary the
+  source closure condition cuts out the joint orbit, on which
+  the image of $f$ is nondegenerate.
 \end{theorem}
 \begin{proof}
   \leanok
