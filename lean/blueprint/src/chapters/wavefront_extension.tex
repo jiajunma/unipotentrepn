@@ -2611,3 +2611,195 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   and $e$ is surjective. Compare the coefficients of $\epsilon$
   and use injectivity of $v$.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_chart_tangent}
+  \lean{BMSZ.Orbit.Eigenflag.chart_projection, BMSZ.Orbit.Eigenflag.ChartSpace, BMSZ.Orbit.Eigenflag.chart_matrix, BMSZ.Orbit.Eigenflag.chart_scalar, BMSZ.Orbit.Eigenflag.chart_graph, BMSZ.Orbit.Eigenflag.chart_lift}
+  \lean{BMSZ.Orbit.Eigenflag.middle_linear, BMSZ.Orbit.Eigenflag.chart_middle, BMSZ.Orbit.Eigenflag.chart_minors}
+  \lean{BMSZ.Orbit.Eigenflag.chart_isotropic, BMSZ.Orbit.Eigenflag.chart_eigen, BMSZ.Orbit.Eigenflag.chart_tangent}
+  \leanok
+  \uses{lem:eigenflag_vector_value,thm:eigenflag_graph_incidence}
+  Fix $x\in\mathfrak g$ and a $\kappa$-plane $P$.
+  Every centered dual point of the vanishing ideal of the graph
+  incidence gives a solution $(A,s,w)$ of the linearized
+  incidence equations. In particular the dual middle map has
+  constant term $\pi x^i|_{P^\perp}$ and coefficient of $\epsilon$
+  \[
+     \pi\left(\sum_{a+b=i-1} x^a A x^b + x^iG-Fx^i\right)
+       \big|_{P^\perp},
+     \qquad F=F(w),\quad G=-F^\ast .
+  \]
+  The sum for $i=0$ is empty.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The displacements of the two frames are linear in the graph
+  coordinate. Differentiate the null equation and the eigenvalue
+  equation by the product rule. The mixed pairing has zero
+  variation by bilinear adjunction. For the middle map apply the
+  same rule to $(1-F)Y^i(1+G)$, then restrict and project.
+  The rank test gives all the required dual minors since each
+  determinant vanishes at every ordinary point of the incidence.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_chart_separation}
+  \lean{BMSZ.Orbit.Eigenflag.chart_unique, BMSZ.Orbit.Eigenflag.chart_separation}
+  \leanok
+  \uses{lem:eigenflag_chart_tangent,lem:eigenflag_linear_model,thm:eigenflag_differential,cor:eigenflag_completed_chart}
+  At each admissible flag over the induced top columns, assume
+  the parity of the form agrees with the induction rule and
+  $0<\kappa$ with second source column at most $\kappa$.
+  Let $p$ be any projection onto $[\mathfrak g,x]$ restricting
+  to the identity there. The coordinate polynomials of $(pA,s)$
+  separate all centered dual points of the reduced incidence.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Equality of the polynomial values implies equality of $pA$
+  and $s$ on the two directions. By the preceding lemma both
+  directions solve the linearized equations. Uniqueness in the
+  differential theorem identifies their matrix and plane
+  components. Since each dual point is centered, its direction
+  determines the entire tuple. This verifies the separation
+  hypothesis of the completed chart theorem.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_regular_value}
+  \lean{BMSZ.Orbit.Eigenflag.near_zero, BMSZ.Orbit.Eigenflag.near_zero.all, BMSZ.Orbit.Eigenflag.near_zero.origin, BMSZ.Orbit.Eigenflag.near_zero.mono, BMSZ.Orbit.Eigenflag.near_zero.and, BMSZ.Orbit.Eigenflag.near_zero.polynomial}
+  \lean{BMSZ.Orbit.Eigenflag.local_point, BMSZ.Orbit.Eigenflag.rational_value, BMSZ.Orbit.Eigenflag.local_point.map, BMSZ.Orbit.Eigenflag.rational_value.congr, BMSZ.Orbit.Eigenflag.rational_value.map, BMSZ.Orbit.Eigenflag.rational_value.unique}
+  \lean{BMSZ.Orbit.Eigenflag.rational_value.polynomial, BMSZ.Orbit.Eigenflag.rational_value.constant, BMSZ.Orbit.Eigenflag.rational_value.coord, BMSZ.Orbit.Eigenflag.rational_value.zero_on, BMSZ.Orbit.Eigenflag.rational_value.add, BMSZ.Orbit.Eigenflag.rational_value.mul}
+  \lean{BMSZ.Orbit.Eigenflag.regular, BMSZ.Orbit.Eigenflag.rational_value.substitute, BMSZ.Orbit.Eigenflag.rational_value.origin, BMSZ.Orbit.Eigenflag.rational_value.regular, BMSZ.Orbit.Eigenflag.regular.evaluate, BMSZ.Orbit.Eigenflag.regular.nonzero}
+  \leanok
+  \uses{lem:eigenflag_linear_model}
+  Call a function regular at zero if on a principal neighborhood
+  it satisfies $qf=p$ for polynomials $p,q$ with $q(0)\ne0$.
+  Suppose a tuple in a commutative complex algebra makes every
+  polynomial nonzero at the origin a unit upon evaluation. Then
+  regular functions have well-defined values at this tuple.
+  Evaluation preserves polynomial substitutions and vanishing
+  near zero, and commutes with algebra homomorphisms.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Intersect principal neighborhoods by multiplying their defining
+  polynomials. A polynomial vanishing where $d\ne0$, with $d(0)\ne0$,
+  gives the zero polynomial after multiplication by $d$, by
+  polynomial identity over the infinite field $\mathbb C$.
+  Cancel $d$. Thus two fractions giving the same germ have
+  identical cross products. Evaluation followed by cancellation
+  of the two units proves uniqueness. A common denominator handles
+  addition and multiplication, and induction handles arbitrary
+  polynomial substitutions. If $f(0)\ne0$ we may further intersect
+  with the open set $p\ne0$ to ensure $f\ne0$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_regular_expansion}
+  \lean{BMSZ.Orbit.Eigenflag.local_point.series, BMSZ.Orbit.Eigenflag.rational_value.constantCoeff, BMSZ.Orbit.Eigenflag.regular_expansion}
+  \leanok
+  \uses{lem:eigenflag_regular_value}
+  Let $F$ be a map between complex affine spaces with chosen
+  linear coordinates. Suppose $F(0)=0$, each coordinate is regular
+  at zero, and $F$ lands in $S$ on a principal neighborhood of
+  zero. Then the formal expansion of $F$ is centered and satisfies
+  every equation of $I(S)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The formal variables form a tuple as above because a series
+  with nonzero constant term is a unit. Evaluating each coordinate
+  at this tuple gives its expansion. The constant coefficient map
+  gives evaluation at zero. For $p\in I(S)$, substitution yields
+  the value of $p\circ F$, which vanishes on the given neighborhood.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:eigenflag_regular_chart}
+  \lean{BMSZ.Orbit.Eigenflag.first_variation, BMSZ.Orbit.Eigenflag.projected_value, BMSZ.Orbit.Eigenflag.variation_on_series}
+  \lean{BMSZ.Orbit.Eigenflag.regular_chart}
+  \leanok
+  \uses{thm:eigenflag_regular_expansion,cor:eigenflag_completed_chart}
+  Suppose a linear projection to the source of $F$ separates
+  centered dual points of $I(S)$ and its composite with $F$ has
+  injective first variation. The completion of the coordinate
+  ring of $S$ at zero is the power series ring on the source.
+  The variables correspond to the proposed projected coordinates.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Compose expansion with any centered map from power series to
+  the dual numbers. The images of the variables still invert
+  all denominators, so uniqueness identifies the projected
+  values with the given first variation. Equal projected values
+  then give equal source directions, hence equal images of the
+  variables. This verifies the remaining hypothesis of the
+  completed chart theorem.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_regular_variation}
+  \lean{BMSZ.Orbit.Eigenflag.rational_value.sub, BMSZ.Orbit.Eigenflag.rational_value.sum, BMSZ.Orbit.Eigenflag.regular.inv}
+  \lean{BMSZ.Orbit.Eigenflag.regular_vector, BMSZ.Orbit.Eigenflag.variation, BMSZ.Orbit.Eigenflag.variation.regular, BMSZ.Orbit.Eigenflag.vector_value.variation, BMSZ.Orbit.Eigenflag.variation.linear, BMSZ.Orbit.Eigenflag.variation.const, BMSZ.Orbit.Eigenflag.variation.map, BMSZ.Orbit.Eigenflag.variation.add, BMSZ.Orbit.Eigenflag.variation.sub, BMSZ.Orbit.Eigenflag.variation.zero_on}
+  \lean{BMSZ.Orbit.Eigenflag.variation.smul, BMSZ.Orbit.Eigenflag.variation.sum, BMSZ.Orbit.Eigenflag.variation.bilinear, BMSZ.Orbit.Eigenflag.variation.apply, BMSZ.Orbit.Eigenflag.variation.mul}
+  \lean{BMSZ.Orbit.Eigenflag.rational_value.fst, BMSZ.Orbit.Eigenflag.rational_value.scale, BMSZ.Orbit.Eigenflag.regular_vector.evaluate, BMSZ.Orbit.Eigenflag.regular_vector.map, BMSZ.Orbit.Eigenflag.regular_vector.congr}
+  \leanok
+  \uses{lem:eigenflag_regular_value,lem:eigenflag_vector_value}
+  On centered local points with values in the dual numbers,
+  each regular map to a finite-dimensional vector space admits
+  a first variation. The variations of sums and bilinear
+  products obey the usual sum and product rules. A germ
+  vanishing near zero has zero variation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate every coordinate in a fixed basis. The reduction
+  to the residue field gives its value at the origin. Multiply
+  the dual coordinate by the corresponding constant basis vector
+  and sum. This gives the required vector under all linear
+  functionals. The rules follow by taking scalar products of
+  the coordinates and using $\epsilon^2=0$. To detect zero,
+  use all linear forms and the vanishing test for regular germs.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_regular_inverse}
+  \lean{BMSZ.Orbit.Eigenflag.regular.constant, BMSZ.Orbit.Eigenflag.regular.add, BMSZ.Orbit.Eigenflag.regular.sub, BMSZ.Orbit.Eigenflag.regular.neg, BMSZ.Orbit.Eigenflag.regular.mul, BMSZ.Orbit.Eigenflag.regular.sum, BMSZ.Orbit.Eigenflag.regular.prod, BMSZ.Orbit.Eigenflag.regular.det}
+  \lean{BMSZ.Orbit.Eigenflag.regular_vector.matrix, BMSZ.Orbit.Eigenflag.regular.adjugate, BMSZ.Orbit.Eigenflag.regular_vector.matrix_inverse}
+  \lean{BMSZ.Orbit.Eigenflag.regular_vector.entries, BMSZ.Orbit.Eigenflag.regular_vector.determinant, BMSZ.Orbit.Eigenflag.regular_vector.unit_near, BMSZ.Orbit.Eigenflag.regular_vector.inverse}
+  \leanok
+  \uses{lem:eigenflag_regular_variation}
+  Let $M$ be a regular family of endomorphisms of a
+  finite-dimensional complex vector space. If $M(0)$ is
+  invertible, $M$ stays invertible on a principal neighborhood
+  of zero and $M^{-1}$ is regular there after shrinking.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In a fixed basis all entries are regular. So are the
+  determinant and all entries of the adjugate, by their
+  determinant expansions. Intersect the principal neighborhoods
+  where these formulas are defined and the determinant is
+  nonzero. Its reciprocal is regular by interchanging numerator
+  and denominator. The adjugate formula now gives each entry of
+  the inverse. The empty determinant is one, so the assertion
+  includes the zero space.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_inverse_variation}
+  \lean{BMSZ.Orbit.Eigenflag.variation.inverse, BMSZ.Orbit.Eigenflag.inverse_variation, BMSZ.Orbit.Eigenflag.variation.comp}
+  \leanok
+  \uses{lem:eigenflag_regular_inverse}
+  The first variation of $M^{-1}$ at zero is
+  $-M(0)^{-1} M' M(0)^{-1}$. In particular it is $-M'$ when
+  $M(0)=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $K$ be the variation of the inverse. On the principal
+  neighborhood above, $MM^{-1}-1$ vanishes. The product rule
+  gives $M' M(0)^{-1}+M(0)K=0$. Multiply on the left by
+  $M(0)^{-1}$.
+\end{proof}
