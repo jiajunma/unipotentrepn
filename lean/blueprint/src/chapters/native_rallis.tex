@@ -594,3 +594,55 @@ of coinvariants have the Hausdorff quotient topology.
   Substitute the preceding equivalence in the description of the local
   assumptions. Apply Lemma 7.9 on precisely those rows.
 \end{proof}
+
+\section{Two measured integrals on the same family}
+
+\begin{lemma}[The parabolic comparison in the fixed charts]
+  \label{lem:native_rallis_cycles}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.markedSource, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.cycle_bounds, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.source_assignment}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.induced_cycle}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ParabolicTransfer, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.measured_sections, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.principal_witness}
+  \leanok
+  \uses{prop:family_upper,thm:family_wavefront,thm:family_lower,prop:family_completion_domain,thm:native_rallis_induction}
+  Use the source and target blocks of a normalized problem in the
+  range of Theorem~\ref{thm:native_rallis_doubling}. Suppose the
+  source has an admissible filtration with the given multiplicity-free
+  marking. Require the source and target comparison with real wavefront
+  cycles and the transfer of real multiplicities along the parabolic
+  for the normalized section charts. Then the induced cycle is read
+  on the same sections as the integration pairing. On the actual
+  diagrams, Lemma 7.9 with its strict maps gives the principal
+  comparison for both rows.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the good filtration to read the source ranks. Transport them to
+  the induced sections by the real transfer and use the actual
+  oscillator phases for both upper bounds. For the direct sum, count
+  the inducing characters. In type $C^*$ the preceding filtration gives
+  a good filtration on each lower first full lift. Each lower double
+  lift is in the smaller rank range. Apply the filtered criterion on
+  the target to the strict sequence of Lemma 7.9.
+\end{proof}
+
+\begin{theorem}[The marked case of the doubling argument]
+  \label{thm:native_rallis_measured}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.marked_doubling, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.doubling_outputs}
+  \leanok
+  \uses{lem:native_rallis_cycles,thm:native_rallis_doubling,thm:moment_abc,thm:moment_d}
+  For these sources with $\mu>-\kappa-1$, on the rows of
+  Theorem~\ref{thm:native_rallis_nine} the two triples of measured
+  classes agree with the successive predictions. Every choice of the
+  integral witnesses gives the same assertions and satisfies the
+  signed double integral comparison.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the previous lemma to the fixed readings of the block diagrams.
+  Both measured triples use the same first radical. Compare their weak
+  sum to the induced class and use the two effective differences to
+  obtain the equalities for every test, including both determinant
+  indices. In type $C^*$ the compact finite comparison on the closure
+  suffices for this cycle statement. It does not assert closed range
+  for the upper map in 7.12(d).
+\end{proof}
