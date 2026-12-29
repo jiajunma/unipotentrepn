@@ -315,6 +315,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | AV26 | b99d1b720b | 8 | 36 | Cyclic growth matches the original specification for every vector. The half dimension and top piece arguments supply the growth and height fields locally, requiring only negative generation and slices as registered inputs. The cell result uses orbit separation. Fresh job 4885684, request f271329c29c6478bb69d248eb3d372b8. Field review 4885781 includes paths through the supplied proofs. |
 | TY24 | e5ee5460b9 | 6 | 46 | Counting (4.6), the right side of Theorem 4.5 and 7.1–7.3, #166. Cross orbit indices, arbitrary representatives, normalizer characters, induction and the four matrix orbit sums in uniform parity. Same compactness predicates as TY20 and TY22. Fresh CPU job 4885778 after checking the induction comparison. |
 | AV27 | 1e2d6d3da8 | 5 | 28 | The Cartan weight formula is unconditional. Surjectivity of the canonical presentation transports negative generation to any quotient under the stated monomial basis hypothesis. Fresh job 4885799, request 0ab465a5f3e24830a36e249c5e111550. Field review 4885853 checks the basis projection in eigenbasis. |
+| CC1 | a165cadc93 | 8 | 16 | Linear conjugacy including the covered quotient, signed permutations of paired frames, and the determinant of the centralizer with no zero weights. Special group assembly and the two blocks remain in #135. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
