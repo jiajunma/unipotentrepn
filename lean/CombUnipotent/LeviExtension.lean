@@ -34,3 +34,10 @@ import CombUnipotent.LeviExtension.ChartInputs
 import CombUnipotent.LeviExtension.ChartTransfer
 import CombUnipotent.LeviExtension.ChartSum
 import CombUnipotent.LeviExtension.ChartMeasured
+import CombUnipotent.LeviExtension.ChartVector
+import CombUnipotent.LeviExtension.ChartTrace
+import CombUnipotent.LeviExtension.ChartFormula
+import CombUnipotent.LeviExtension.ChartCharacter
+import CombUnipotent.LeviExtension.ChartAsymptotics
+import CombUnipotent.LeviExtension.TraceTransfer
+import CombUnipotent.LeviExtension.TraceOutput
