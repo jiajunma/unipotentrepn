@@ -1,0 +1,429 @@
+\section{Compact sections of normalized induction}
+\label{chap:levi_compact_sections}
+
+We use right translations, as in the normalized open
+orbit charts. The following results implement the compact
+restriction argument in C3 of the direct proof of (9.38).
+The scalar functions below are continuous representative
+functions on the real compact group. Comparison with the
+coordinate ring of the complexified compact cover is a further
+step. We allow the zero module and the trivial group throughout.
+
+\begin{lemma}[Overlap and lifting]
+  \label{lem:levi_compact_overlap}
+  \lean{BMSZ.Theory.LeviExtension.compact_eval_translate, BMSZ.Theory.LeviExtension.compact_eval_overlap, BMSZ.Theory.LeviExtension.compact_eval_kernel}
+  \lean{BMSZ.Theory.LeviExtension.modulus_product, BMSZ.Theory.LeviExtension.compact_lift_unique}
+  \lean{BMSZ.Theory.LeviExtension.LeviLaw, BMSZ.Theory.LeviExtension.TrivialOverlap, BMSZ.Theory.LeviExtension.CompactLaw}
+  \lean{BMSZ.Theory.LeviExtension.normalizedOperator, BMSZ.Theory.LeviExtension.compact_covariant, BMSZ.Theory.LeviExtension.normalizedOperator_one}
+  \lean{BMSZ.Theory.LeviExtension.extendCompact}
+  \lean{BMSZ.Theory.LeviExtension.LeviLaw.act_same, BMSZ.Theory.LeviExtension.LeviLaw.of_quotient, BMSZ.Theory.LeviExtension.LeviLaw.of_projection}
+  \lean{BMSZ.Theory.LeviExtension.modulus_on_compact, BMSZ.Theory.LeviExtension.TrivialOverlap.of_continuous}
+  \lean{BMSZ.Theory.LeviExtension.normalizedOperator_mul, BMSZ.Theory.LeviExtension.normalizedOperator_overlap, BMSZ.Theory.LeviExtension.normalizedOperator_factor}
+  \lean{BMSZ.Theory.LeviExtension.extendCompact_factor, BMSZ.Theory.LeviExtension.extendCompact_restrict, BMSZ.Theory.LeviExtension.extendCompact_covariant}
+  \lean{BMSZ.Theory.LeviExtension.compact_restrict}
+  \leanok
+  Let $G=QK$ and write $D$ for the positive normalization on
+  $Q$. Use the smooth section model with compact directions
+  and coefficient module $X$. Suppose the chosen lifts of the
+  Levi projection act multiplicatively on $X$, with the unit
+  acting trivially, and $D|_{Q\cap K}=1$.
+  A smooth compact function $f$ satisfying
+  $f(uk)=\sigma(u)f(k)$ for every $u\in Q\cap K$ has a unique
+  section extending it. Its value at $qk$ is
+  $D(q)\sigma(q)f(k)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Triviality of the common kernel on $X$ suffices for the
+  operator law for lifts to a quotient. When $Q$ is closed,
+  $K$ compact and $D$ continuous, maximize $D$ on the
+  intersection. Multiplying a maximizer by any element gives
+  $D(u)\leq 1$, and inversion proves equality. The overlap
+  law identifies the values from any two factorizations.
+  Verify covariance on $G$ and use the smooth realization
+  property of the section model. Compact evaluations separate
+  sections.
+\end{proof}
+
+\begin{lemma}[Finite translates]
+  \label{lem:levi_compact_translation}
+  \lean{BMSZ.Theory.LeviExtension.compactCoefficients, BMSZ.Theory.LeviExtension.compactCoefficients_scalar, BMSZ.Theory.LeviExtension.compactCoefficients_map}
+  \lean{BMSZ.Theory.LeviExtension.compactCoefficients_smooth, BMSZ.Theory.LeviExtension.compactCoefficients_value, BMSZ.Theory.LeviExtension.compactModule}
+  \lean{BMSZ.Theory.LeviExtension.compactRestriction, BMSZ.Theory.LeviExtension.compactRestriction_injective, BMSZ.Theory.LeviExtension.compactRestriction_translate}
+  \lean{BMSZ.Theory.LeviExtension.compactRestriction_iff, BMSZ.Theory.LeviExtension.compactInclusion, BMSZ.Theory.LeviExtension.compactInclusion_injective}
+  \lean{BMSZ.Theory.LeviExtension.compactInclusion_surjective, BMSZ.Theory.LeviExtension.compactSectionImage, BMSZ.Theory.LeviExtension.compactSectionImage_apply}
+  \lean{BMSZ.Theory.LeviExtension.compactSectionImage_inverse}
+  \leanok
+  Suppose $G$ is a topological group, $K$ compact and each
+  chosen compact direction a continuous one-parameter subgroup.
+  In the preceding model compact restriction identifies
+  the $K$-finite vectors with the covariant continuous
+  functions on $K$ having finite-dimensional right translate span.
+  \uses{lem:levi_compact_overlap}
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restriction intertwines right translations and is injective.
+  Thus the two spans have the same dimension. Every scalar
+  evaluation of a continuous function with finite translate
+  span has finite translate span and is smooth along all the
+  indicated directions. This is the smoothness required in the
+  lifting lemma.
+\end{proof}
+
+\begin{lemma}[Vector-valued representative functions]
+  \label{lem:levi_compact_tensor}
+  \lean{BMSZ.Theory.LeviExtension.compactTensor, BMSZ.Theory.LeviExtension.compactTensor_pure, BMSZ.Theory.LeviExtension.compactTensor_coord}
+  \lean{BMSZ.Theory.LeviExtension.compactTensor_injective, BMSZ.Theory.LeviExtension.compactTensor_mem}
+  \lean{BMSZ.Theory.LeviExtension.compactCoefficients_codRestrict, BMSZ.Theory.LeviExtension.compactTensor_surjective, BMSZ.Theory.LeviExtension.compactTensorEquiv}
+  \leanok
+  Write $R(K)$ for the scalar representative functions.
+  For a Hausdorff complex topological vector space $V$ the
+  evaluation map $R(K)\otimes V\longrightarrow V^K$
+  identifies the tensor product with the vector-valued
+  representative functions.
+  \uses{lem:levi_compact_translation}
+\end{lemma}
+\begin{proof}
+  \leanok
+  Values lie in the image of the finite translate span by
+  evaluation at the identity. Restrict the codomain to this
+  finite-dimensional subspace and expand in coordinates.
+  The coordinate functions are again representative.
+  Conversely a finite tensor sum has finite translate span.
+  Applying the algebraic coordinate functionals to the
+  evaluations proves uniqueness of the tensor.
+\end{proof}
+
+\begin{theorem}[Compact realization]
+  \label{thm:levi_compact_sections}
+  \lean{BMSZ.Theory.LeviExtension.OverlapAction, BMSZ.Theory.LeviExtension.compact_value_finite, BMSZ.Theory.LeviExtension.sectionTensor}
+  \lean{BMSZ.Theory.LeviExtension.sectionTensor_injective, BMSZ.Theory.LeviExtension.compactInvariants, BMSZ.Theory.LeviExtension.compactInvariants_iff}
+  \lean{BMSZ.Theory.LeviExtension.compactRealization, BMSZ.Theory.LeviExtension.compactRealization_bijective}
+  \lean{BMSZ.Theory.LeviExtension.compact_sections, BMSZ.Theory.LeviExtension.compact_sections_apply, BMSZ.Theory.LeviExtension.compact_sections_inverse}
+  \lean{BMSZ.Theory.LeviExtension.compact_sections_inverted}
+  \leanok
+  In the setting of the lifting and finite translate lemmas let
+  $i$ be a group homomorphism into the coefficient group
+  whose action on $X$ is realized by elements of $Q\cap K$.
+  Denote the finite vectors for this action by $X_i$.
+  There is a linear isomorphism
+  \[
+      Y_{K\text{-fin}}\simeq
+      \{t\in R(K)\otimes X_i\mid
+      t(uk)=\sigma(u)t(k)\quad (u\in Q\cap K)\}.
+  \]
+  Here $Y$ is the given normalized section module.
+  \uses{lem:levi_compact_overlap,lem:levi_compact_translation,lem:levi_compact_tensor}
+\end{theorem}
+\begin{proof}
+  \leanok
+  The orbit of each value under $i$ lies in the finite space
+  spanned by all values, by the overlap law. Restrict the
+  codomain, apply the tensor identification and use injectivity
+  of evaluation to impose the full overlap condition.
+  The inverse uses the normalized extension at each $qk$.
+  Replacing $k$ by $k^{-1}$ gives the inverse multiplier on
+  the right in the left translation convention.
+\end{proof}
+
+\begin{theorem}[Compact Frobenius reciprocity]
+  \label{thm:levi_compact_reciprocity}
+  \lean{BMSZ.Theory.LeviExtension.compactWeights, BMSZ.Theory.LeviExtension.compactWeights_apply, BMSZ.Theory.LeviExtension.compactWeights_coefficient}
+  \lean{BMSZ.Theory.LeviExtension.compactWeights_finite}
+  \lean{BMSZ.Theory.LeviExtension.compactAtOne, BMSZ.Theory.LeviExtension.compactAtOne_apply, BMSZ.Theory.LeviExtension.compactAtOne_injective}
+  \lean{BMSZ.Theory.LeviExtension.compact_multiplicity}
+  \lean{BMSZ.Theory.LeviExtension.compactWeights_regular, BMSZ.Theory.LeviExtension.compactCoefficientMap, BMSZ.Theory.LeviExtension.compactAtOne_surjective}
+  \lean{BMSZ.Theory.LeviExtension.compactReciprocity, BMSZ.Theory.LeviExtension.compactReciprocity_inverse}
+  \leanok
+  With the same section hypotheses, let $T$ be a
+  finite-dimensional compact test representation with
+  continuous orbit maps. Evaluation at one identifies
+  continuous $K$-intertwiners $T\to Y$ with continuous
+  intertwiners $T\to X$ for the whole overlap action.
+  It suffices for finite multiplicity to have finite
+  multiplicity on a smaller group mapping into the overlap,
+  with the same actions on both factors up to equivalence.
+  \uses{lem:levi_compact_overlap,lem:levi_compact_translation}
+\end{theorem}
+\begin{proof}
+  \leanok
+  The coefficient $k\mapsto p(T(k)v)$ of an overlap map $p$
+  has finite translate span and the required covariance.
+  Lift it for each $v$. Uniqueness proves linearity and
+  equivariance, and finite dimensionality gives continuity.
+  Restricting intertwiners to the smaller group is injective.
+\end{proof}
+
+\section{Admissibility on the normalized open charts}
+
+\begin{lemma}
+  \label{lem:levi_compact_sampling}
+  \lean{BMSZ.Theory.LeviExtension.profileSpace, BMSZ.Theory.LeviExtension.admissible_of_compact_evaluation}
+  \lean{BMSZ.Theory.LeviExtension.compact_admissible, BMSZ.Theory.LeviExtension.compact_finite_hom}
+  \leanok
+  Suppose continuous evaluations $e_k:Y\to X$ at $k\in K$ separate
+  sections and satisfy $e_1(ky)=e_k(y)$. Let the smaller compact group
+  $L$ act by $l e_k(y)=c(l)e_{i(l)k}(y)$. If the continuous dual of
+  $X$ separates points and $X$ is admissible for $L$ in the
+  finite coefficient space formulation, then $Y$ is admissible for $K$.
+  This applies to normalized sections with trivial compact modulus
+  and the stated overlap comparison. For a fixed test module an
+  injective restriction to a finite-dimensional intertwiner space
+  also suffices.
+  \uses{thm:levi_compact_reciprocity}
+\end{lemma}
+\begin{proof}
+  \leanok
+  Fix a finite space of scalar coefficients on $K$. Choose finitely
+  many points whose evaluations span its dual. At each point $k$ the
+  smaller coefficients belong to the image of that space under
+  $f\mapsto(l\mapsto c(l)f(i(l)k))$. Admissibility gives a finite
+  space for each value. The product of these evaluations is injective
+  by interpolation followed by separation, including for the zero
+  coefficient space.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:levi_chart_restriction}
+  \lean{BMSZ.Theory.LeviExtension.chart_covariance, BMSZ.Theory.LeviExtension.chart_scalar, BMSZ.Theory.LeviExtension.chart_translate}
+  \lean{BMSZ.Theory.LeviExtension.chart_separates, BMSZ.Theory.LeviExtension.chart_kernel_value}
+  \lean{BMSZ.Theory.LeviExtension.chart_overlap, BMSZ.Theory.LeviExtension.chart_overlap_inverse, BMSZ.Theory.LeviExtension.chart_overlap_kernel}
+  \lean{BMSZ.Theory.LeviExtension.chart_at_one, BMSZ.Theory.LeviExtension.chart_at_one_eq, BMSZ.Theory.LeviExtension.chart_type_of_values}
+  \lean{BMSZ.Theory.LeviExtension.chartRestriction, BMSZ.Theory.LeviExtension.chartRestriction_injective, BMSZ.Theory.LeviExtension.chart_continuous}
+  \lean{BMSZ.Theory.LeviExtension.chartRestriction_translate, BMSZ.Theory.LeviExtension.chartRestriction_iff, BMSZ.Theory.LeviExtension.chart_value_finite}
+  \leanok
+  Use the right translation chart of the open orbit, with the
+  diagonal character already included in $\pi$. Restriction $r$
+  to $K$ is injective and intertwines the compact action with
+  $f(x)\mapsto f(xk)$. If $\iota(g)\eta(s)=k\in K$ then
+  \[
+      r(w)(kx)=\theta(s)\pi(g)r(w)(x).
+  \]
+  This also gives the inverse formula and the kernel condition.
+  A section is compact finite exactly when its restriction is a
+  continuous function with finite translate span. If the image of
+  $L$ lies in $K$, all its values then belong to $X_L$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the fixed-vector and scalar equations successively and use
+  the given right action. Detection gives injectivity. Restriction
+  identifies the two orbit spans. A finite space of translates has
+  values in a finite-dimensional subspace of $X$, which contains
+  the $L$-orbit of each value by covariance.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:levi_chart_admissible}
+  \lean{BMSZ.Theory.LeviExtension.chart_admissible, BMSZ.Theory.LeviExtension.admissible_of_types}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.InducedCharts.admissible, BMSZ.Theory.GoodIntegral.Directional.InducedCharts.admissible_of_types}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.InducedCharts.admissible, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.InducedCharts.admissible_of_types}
+  \leanok
+  For either of the two constructions of induced charts in 7.5,
+  admissibility of the given smaller action implies admissibility
+  of the original section action. On the complete metrizable
+  coefficient spaces it suffices that the smaller compact-finite
+  vectors are covered by countably many finite-dimensional subspaces.
+  \uses{lem:levi_chart_restriction,lem:levi_compact_sampling}
+\end{theorem}
+\begin{proof}
+  \leanok
+  Baire's theorem gives the smaller coefficient bound under the
+  countable covering hypothesis. The block embedding preserves the
+  compact group, so the sampling lemma applies directly to the
+  separating compact picture. No surjectivity of restriction is
+  used here.
+\end{proof}
+
+\section{The image of the normalized compact restriction}
+
+Use the chart embeddings $\iota:G\to H$, $\eta:S\to H$, $i:K\to H$,
+the multiplier $\theta$ and the coefficient representation $\pi$ on $E$.
+Write $R$ for the given right section action and $e$ for evaluation at one.
+For a continuous finite-dimensional $K$-module $T$ on $V$ put
+\[
+  W_T=\{p:V\to E\text{ linear}\mid
+    p T(k)=\theta(s)\pi(g)p\ \text{whenever }\iota(g)\eta(s)=i(k)\}.
+\]
+The equation is imposed for every factorization, including the kernel.
+
+\begin{lemma}
+  \label{lem:levi_chart_detection}
+  \lean{BMSZ.Theory.LeviExtension.finite_separation, BMSZ.Theory.LeviExtension.coefficientSample, BMSZ.Theory.LeviExtension.coefficientSample_detects}
+  \lean{BMSZ.Theory.LeviExtension.finite_intertwiners, BMSZ.Theory.LeviExtension.finite_hom_of_admissible}
+  \lean{BMSZ.Theory.LeviExtension.chart_proper_near, BMSZ.Theory.LeviExtension.chart_positive_product, BMSZ.Theory.LeviExtension.chart_test_nonzero}
+  \lean{BMSZ.Theory.LeviExtension.chart_test_pairing, BMSZ.Theory.LeviExtension.chart_overlap_test}
+  \lean{BMSZ.Theory.LeviExtension.chart_proper_test, BMSZ.Theory.LeviExtension.compactTests, BMSZ.Theory.LeviExtension.compactTests_native}
+  \lean{BMSZ.Theory.LeviExtension.scalar_detection}
+  \lean{BMSZ.Theory.LeviExtension.image_of_scalar_tests}
+  \lean{BMSZ.Theory.LeviExtension.chartArgument, BMSZ.Theory.LeviExtension.chartArgument_inverse, BMSZ.Theory.LeviExtension.chartArgument_proper}
+  \lean{BMSZ.Theory.LeviExtension.pureChart, BMSZ.Theory.LeviExtension.pureChart_pair}
+  \leanok
+  Let $a(k,g,s)=i(k)^{-1}\iota(g)\eta(s)$ be proper. Use a product
+  measure positive on nonempty opens and the compactly supported smooth
+  scalar tests on $H$. Suppose a family with values in a space of linear
+  maps has continuous scalar readings, is constant on $a^{-1}(1)$ and
+  every test average belongs, in scalar readings, to the same
+  finite-dimensional subspace. Its common value on the fibre belongs to
+  that subspace. Here the identity fibre is nonempty and the scalar
+  readings separate maps.
+  \uses{lem:levi_compact_sampling}
+\end{lemma}
+\begin{proof}
+  \leanok
+  Finite sampling detects the image and any one proposed additional
+  vector. A separating linear form would have a scalar reading with
+  strictly positive real part on the whole identity fibre after rotation.
+  Properness removes the closed bad set near $1$. A nonnegative test
+  supported in the remaining neighborhood and positive at $1$ gives a
+  contradiction. The closed embedding of the smaller factors and
+  compactness of $K$ give properness in the section application.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:levi_chart_type_image}
+  \lean{BMSZ.Theory.LeviExtension.chart_orbit_expansion, BMSZ.Theory.LeviExtension.chart_coordinate_continuous, BMSZ.Theory.LeviExtension.chart_average_add}
+  \lean{BMSZ.Theory.LeviExtension.chart_average_smul, BMSZ.Theory.LeviExtension.chart_translate_average, BMSZ.Theory.LeviExtension.chart_average_intertwines}
+  \lean{BMSZ.Theory.LeviExtension.continuousTest, BMSZ.Theory.LeviExtension.continuous_projection, BMSZ.Theory.LeviExtension.project_intertwiner}
+  \lean{BMSZ.Theory.LeviExtension.chartWeights, BMSZ.Theory.LeviExtension.typeImage, BMSZ.Theory.LeviExtension.typeImage_le}
+  \lean{BMSZ.Theory.LeviExtension.chartWeights_finite}
+  \lean{BMSZ.Theory.LeviExtension.chartFamily, BMSZ.Theory.LeviExtension.chartFamily_fibre, BMSZ.Theory.LeviExtension.chartFamily_continuous}
+  \lean{BMSZ.Theory.LeviExtension.chart_average_test}
+  \lean{BMSZ.Theory.LeviExtension.typeImage_eq}
+  \leanok
+  Assume the continuous orbit and multiplier conditions, $\theta(1)=1$,
+  the overlap identity, admissibility on the smaller compact group
+  mapping into $K$, and the scalar test lifts for $eR(k)$.
+  Use normalized Haar averaging on $K$ and the proper chart of the
+  preceding lemma. Then
+  \[
+    e\operatorname{Hom}_K(T,R)=W_T .
+  \]
+  \uses{lem:levi_chart_detection}
+\end{theorem}
+\begin{proof}
+  \leanok
+  Covariance gives inclusion. Restriction to the smaller compact group
+  makes $W_T$ finite dimensional. For $p\in W_T$ average a test lift
+  against $T(k)^{-1}$ to obtain an intertwiner. Its scalar readings
+  integrate $\theta(s)\pi(g)pT(k)^{-1}$ against the pullback of the
+  test by $a$. This family is $p$ along $a^{-1}(1)$. Apply detection
+  to the finite-dimensional evaluation image.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:levi_normalized_tensor}
+  \lean{BMSZ.Theory.LeviExtension.vectorRight, BMSZ.Theory.LeviExtension.vectorOrbit, BMSZ.Theory.LeviExtension.vectorOrbit_mem}
+  \lean{BMSZ.Theory.LeviExtension.vectorOrbit_stable, BMSZ.Theory.LeviExtension.vectorAction, BMSZ.Theory.LeviExtension.vectorAction_apply}
+  \lean{BMSZ.Theory.LeviExtension.vectorOrbit_finite, BMSZ.Theory.LeviExtension.vectorOrbit_continuous}
+  \lean{BMSZ.Theory.LeviExtension.vectorAction_continuous, BMSZ.Theory.LeviExtension.vectorOrbit_weight}
+  \lean{BMSZ.Theory.LeviExtension.chartModule, BMSZ.Theory.LeviExtension.realize_chartModule}
+  \lean{BMSZ.Theory.LeviExtension.chart_covariant_at_one, BMSZ.Theory.LeviExtension.chartModule_iff}
+  \lean{BMSZ.Theory.LeviExtension.chartInvariants, BMSZ.Theory.LeviExtension.chartInvariants_iff, BMSZ.Theory.LeviExtension.chartTensor}
+  \lean{BMSZ.Theory.LeviExtension.chartTensor_bijective}
+  \lean{BMSZ.Theory.LeviExtension.chart_on_type}
+  \lean{BMSZ.Theory.LeviExtension.chartRepresentativeEquiv, BMSZ.Theory.LeviExtension.chart_sections, BMSZ.Theory.LeviExtension.chart_sections_apply}
+  \lean{BMSZ.Theory.LeviExtension.chart_sections_inverse}
+  \lean{BMSZ.Theory.LeviExtension.chart_intertwines}
+  \leanok
+  For a separating normalized chart with the test lifts above, complete
+  section space and separating coefficient dual as in the chart
+  construction, restriction identifies its compact-finite vectors with
+  the subspace of $\mathcal R(K)\otimes E_L$ satisfying the full
+  overlap equation. Here $\mathcal R(K)$ is the space of continuous
+  functions of finite translate span and $E_L$ is the smaller
+  compact-finite space. Evaluation at $l$ after acting by $k$ is
+  evaluation at $lk$.
+  \uses{thm:levi_chart_type_image,lem:levi_chart_restriction}
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the finite-dimensional translate span of the proposed function
+  for $T$. Evaluation at $1$ satisfies the weight equation. Lift it to
+  an intertwiner and apply that intertwiner to the given vector.
+  Separation proves uniqueness. The tensor map and the equivariance of
+  restriction give the inverse and the translation formula.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:levi_normalized_tests}
+  \lean{BMSZ.Theory.LeviExtension.chart_jet_value, BMSZ.Theory.LeviExtension.chart_weighted_test, BMSZ.Theory.LeviExtension.chart_inverse_test}
+  \lean{BMSZ.Theory.LeviExtension.chart_jet_read, BMSZ.Theory.LeviExtension.chart_rapid_of_jet}
+  \lean{BMSZ.Theory.LeviExtension.chart_jet_test, BMSZ.Theory.LeviExtension.chartWord, BMSZ.Theory.LeviExtension.chartWord_test}
+  \lean{BMSZ.Theory.LeviExtension.chartWord_jets, BMSZ.Theory.LeviExtension.chart_test_rapid}
+  \lean{BMSZ.Theory.LeviExtension.chart_scalar_samples}
+  \lean{BMSZ.Theory.LeviExtension.chart_extension}
+  \lean{BMSZ.Theory.LeviExtension.chart_target_one, BMSZ.Theory.LeviExtension.chart_target_compact, BMSZ.Theory.LeviExtension.chart_target_mul}
+  \lean{BMSZ.Theory.LeviExtension.chart_twist_types, BMSZ.Theory.LeviExtension.chart_diagonal_direction}
+  \lean{BMSZ.Theory.LeviExtension.chart_twist_moderate, BMSZ.Theory.LeviExtension.chart_twist_direction}
+  \leanok
+  On the proper matrix charts with continuous polynomially bounded
+  multiplier and moderate coefficient action the elementary test lifts
+  exist. The target scalar is multiplicative for a character and reduces
+  to the character where the modular character is one. A diagonal unitary
+  twist preserves the required countable covering and moderate bound.
+  \uses{lem:levi_chart_detection}
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every iterated directional derivative of a compactly supported smooth
+  test is again a test. Apply the matrix weights on its compact support
+  to obtain rapid decay, including under inversion. Use the elementary
+  extension and read its integrals against continuous linear forms.
+  The diagonal twist multiplies every translate by a nonzero scalar of
+  norm one.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:levi_normalized_charts}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.CompactOpenSections.realization}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.CompactOpenSections.realization}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.InducedCharts.compact_realization, BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.compact_realization}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.InducedCharts.compact_realization, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.compact_realization}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.OnBlocks.InducedCharts.compact_of_cw, BMSZ.Theory.GoodIntegral.Directional.OnBlocks.SiegelCharacter.compact_of_cw}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.InducedCharts.compact_of_cw, BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.compact_of_cw}
+  \leanok
+  The actual descent and split-block charts for the normalized induction
+  in 7.5 have the stated compact tensor realization. This applies to a
+  strongly continuous moderate coefficient action with a countable
+  covering of the smaller finite vectors by finite subspaces, and to
+  the diagonal twist of the smooth pair under that covering. In the
+  Casselman--Wallach case the covering follows from finite length.
+  \uses{thm:levi_normalized_tensor,lem:levi_normalized_tests,thm:levi_chart_admissible}
+\end{theorem}
+\begin{proof}
+  \leanok
+  The block factorization supplies properness and the compact embedding.
+  The chart profiles give continuous orbits. Apply the test extension,
+  transfer admissibility from the smaller compact group and use the
+  equivariant tensor identification for the specified character.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:levi_rallis_compact}
+  \lean{BMSZ.Theory.LeviExtension.coefficientTranslation, BMSZ.Theory.LeviExtension.tensorTranslation, BMSZ.Theory.LeviExtension.tensorTranslation_apply}
+  \lean{BMSZ.Theory.LeviExtension.compactPart}
+  \lean{BMSZ.Theory.LeviExtension.sectionTensor_translate, BMSZ.Theory.LeviExtension.chartInvariants_stable, BMSZ.Theory.LeviExtension.chartAction}
+  \lean{BMSZ.Theory.LeviExtension.chartAction_apply, BMSZ.Theory.LeviExtension.chartAction_iff}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.rallisTensors, BMSZ.Theory.GoodIntegral.Directional.rallisAction, BMSZ.Theory.GoodIntegral.Directional.InducedCharts.rallis_equiv}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Fixed.compact_7_12}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.compact_chart, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.compact_doubling}
+  \leanok
+  For each natural Siegel character and Casselman--Wallach coefficient
+  action the original Rallis section module on a descent chart has
+  compact part equivariantly isomorphic to the prescribed tensor space.
+  Under the hypotheses of 7.12 on the fixed data, with a genuine
+  contragredient pair and bound $\mu>-\kappa-1$, all the integral
+  models in its conclusion may be taken with these isomorphisms.
+  This also holds on the assigned source rows of 10.6, with the
+  third quotient retained in type $\mathrm C^*$.
+  \uses{thm:levi_normalized_charts}
+\end{theorem}
+\begin{proof}
+  \leanok
+  Right translation on the first tensor factor preserves the full
+  covariance equations. Read the normalized comparison as a compact
+  intertwiner, then apply it to each of the sections supplied by
+  7.12 with its own character. The argument gives no cycle equality.
+\end{proof}

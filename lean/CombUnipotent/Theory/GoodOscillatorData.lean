@@ -26,7 +26,7 @@ open _root_.ACResult _root_.ILS Orbit.MYD
 open GoodDifferential
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
-  (r : M.Registered D) (u : LieModels b)
+  (r : M.Registered) (u : LieModels b)
 
 /-- All representation-theoretic comparisons use the oscillator selected by
 the doubled family. Its two enveloping actions are determined by the groups. -/

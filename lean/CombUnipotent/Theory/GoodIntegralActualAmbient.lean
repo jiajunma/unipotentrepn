@@ -18,7 +18,7 @@ open OscillatorChoice OscillatorChoice.SignatureData
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-variable [LocalAssumptions (core b)]
+variable [LocalAssumptions (core D)]
 
 def UpperHaar : Prop :=
   ∀ (i : Index (forms b).stages) (k : Source (program (forms b).stages i.p i.hd)),
@@ -41,7 +41,7 @@ abbrev ambientList := combined b hAtlas t h (actualChoices b)
   (nativeFrames b hAtlas t h (actualChoices b) C) c
 
 theorem no_rallis :
-    (core b).siegel = ∅ ∧
+    (core D).siegel = ∅ ∧
     (ambientList b hAtlas t h C c).siegel = ∅ := ⟨rfl,rfl⟩
 
 variable [LocalAssumptions (ambientList b hAtlas t h C c)]

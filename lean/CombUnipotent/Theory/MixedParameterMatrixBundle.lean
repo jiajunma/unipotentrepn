@@ -15,7 +15,7 @@ variable {D : LocalData} [LocalAssumptions D] {M : Models}
   {L : A.Linear} {F : TypeAPacket.Linear.Family L}
 
 namespace Flag
-variable {b : Catalog D M} {k : Key} (p : Flag b k) (r : M.Registered D) (f : Key → Bool)
+variable {b : Catalog D M} {k : Key} (p : Flag b k) (r : M.Registered) (f : Key → Bool)
 
 theorem smaller : Position (charts b r f) (b.stage (reducedParameter k p.fits))
     k.s (reduced k.xs k.s k.z) :=
@@ -39,7 +39,7 @@ end Flag
 
 /-- The supplied sections are normalized by a single Haar formula
 on the native compact group for the whole family. -/
-structure MatrixBundle (b : Catalog D M) (r : M.Registered D) (f : Key → Bool) (k : Key)
+structure MatrixBundle (b : Catalog D M) (r : M.Registered) (f : Key → Bool) (k : Key)
     (c : TypeAPacket.Linear.Segments F) (p : Flag b k) where
   rows : L.rows = bad k.xs k.s
   field : L.quaternionic = quaternionic k.s
@@ -54,7 +54,7 @@ structure MatrixBundle (b : Catalog D M) (r : M.Registered D) (f : Key → Bool)
 namespace MatrixBundle
 open Verified
 variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
-  {r : M.Registered D} {f : Key → Bool} {k : Key} {L : A.Linear}
+  {r : M.Registered} {f : Key → Bool} {k : Key} {L : A.Linear}
   {F : TypeAPacket.Linear.Family L} {c : TypeAPacket.Linear.Segments F} {p : Flag b k}
   (H : MatrixBundle b r f k c p)
 

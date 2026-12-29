@@ -20,7 +20,7 @@ variable {D : LocalData} {M : Models} (b : Catalog D M)
 open OscillatorChoice.Rallis
 open ClassicalGroup.Family ClassicalGroup.Family.SiegelFactors
 
-variable [LocalAssumptions (core b)]
+variable [LocalAssumptions (core D)]
 
 /-- At size two the lower member is the trivial endpoint.
 Index by a witness for the upper models so that the set is defined

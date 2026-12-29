@@ -16,7 +16,7 @@ open scoped ComplexConjugate
 open _root_.ILS FinalTwist MeasureTheory
 open Analysis.StarExact Analysis.QuotientDual Topology
 
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} {xs : DualPart} {s : Kind}
   {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
 open PacketWeight
 open Counting.Continuation
@@ -44,6 +44,8 @@ theorem single (d : CharacterWall b (R := C.Residual xs s z) Eq)
     rw [d.irreducible]
     simp [d.view.injective.eq_iff])]
 
+variable [LocalAssumptions D]
+
 /-- In the positive very even case the coefficient comparison is
 made only after restriction and projection to the first orientation. -/
 theorem oriented (p : Sheet D (C.Unip xs s z)) (a : p.system.Oriented)
@@ -60,6 +62,8 @@ theorem oriented (p : Sheet D (C.Unip xs s z)) (a : p.system.Oriented)
     simpa [restrict,hy] using d.incidence e H (k x v) y
 
 end CharacterWall
+
+variable [LocalAssumptions D]
 
 /-- Determinant twisting on full characters before restriction.
 Its effect on the composition series is a consequence of additivity. -/

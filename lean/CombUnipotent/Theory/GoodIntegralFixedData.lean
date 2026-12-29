@@ -25,7 +25,7 @@ open GoodDifferential GoodParabolic
 open GoodCoinvariant GoodParameter GoodOscillator
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (B : Catalog D M)
-  (r : M.Registered D) (u : LieModels B)
+  (r : M.Registered) (u : LieModels B)
 
 /-- The analytic test runs only on the prescribed prefixes. One
 comparison of induced cycles suffices for each character of each row. -/

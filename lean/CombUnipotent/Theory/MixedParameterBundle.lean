@@ -16,7 +16,7 @@ variable {D : LocalData} [LocalAssumptions D] {M : Models}
 
 /-- A normalized induction family at the fixed geometric flag. The input
 is a family of smooth actions, before choosing ambient labels. -/
-structure Bundle (b : Catalog D M) (r : M.Registered D) (f : Key → Bool) (k : Key)
+structure Bundle (b : Catalog D M) (r : M.Registered) (f : Key → Bool) (k : Key)
     (c : TypeAPacket.Linear.Segments F) (p : Flag b k) where
   rows : L.rows = bad k.xs k.s
   field : L.quaternionic = quaternionic k.s
@@ -31,7 +31,7 @@ structure Bundle (b : Catalog D M) (r : M.Registered D) (f : Key → Bool) (k : 
 namespace Bundle
 open Verified
 variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
-  {r : M.Registered D} {f : Key → Bool} {k : Key} {L : A.Linear}
+  {r : M.Registered} {f : Key → Bool} {k : Key} {L : A.Linear}
   {F : TypeAPacket.Linear.Family L} {c : TypeAPacket.Linear.Segments F} {p : Flag b k}
   (H : Bundle b r f k c p)
 
@@ -49,7 +49,7 @@ def identifies (x : c.problem.model.U × residual b r k) :
     Action.Match (H.action x) (M.rep k.s k.z (H.label x)) :=
   (M.atlas k.s k.z).comparison (H.smooth x)
 
-def data : SectionData (catalog b) (registration r) f k c.problem where
+def data : SectionData (catalog b) r f k c.problem where
   bad := H.linear
   linear := c.family
   registered := Or.inr c.models

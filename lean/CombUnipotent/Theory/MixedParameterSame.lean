@@ -39,10 +39,10 @@ theorem lift {E E' : LocalData} [LocalAssumptions E] [LocalAssumptions E']
     rw [hc,representation _ _ hc ho]
 
 theorem same_label {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
-    {r : M.Registered D} (v : b.Realized r) (i : Parameter) (x : Labels i.xs i.s i.z) :
+    {r : M.Registered} (v : b.Realized r) (i : Parameter) (x : Labels i.xs i.s i.z) :
     (realized v).label i x = v.label i x := by
   rw [← same_lift,← same_lift v]
-  refine lift (E := (catalog b).scopeData (registration r)) (E' := b.scopeData r)
+  refine lift (E := (catalog b).scopeData r) (E' := b.scopeData r)
     (C := b.charts r) (originalModel (realized v)) (originalModel v) ?_ ?_ i x
   · rfl
   · rfl

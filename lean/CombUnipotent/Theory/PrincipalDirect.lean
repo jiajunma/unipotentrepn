@@ -43,7 +43,7 @@ structure Direct (a : PureSections C b r) where
   induced : ∀ x, Nonempty (Action.Match
     (pull i (T.rep alt sig (a.family.ind (x,a.unit)))) (a.ind x))
 
-def direct (d : Direct a) : PureModels C b r where
+def direct (d : Direct a) (len : r.p.target.category.FiniteLength) : PureModels C b r where
   toPureSections := a
   read := ⟨d.i,d.member,d.closed,LinearMap.id⟩
   restricts y := by
@@ -53,7 +53,7 @@ def direct (d : Direct a) : PureModels C b r where
       exact trace_match r.tgt d.closed (d.member _ y.property.irr.1) (r.bad.member _) m
     exact Finsupp.single_eq_of_ne (fun e ↦ hi (e ▸ hj))
   compare x := by
-    obtain ⟨w,hw⟩ := a.series x
+    obtain ⟨w,hw⟩ := a.series len x
     exact trace_match r.tgt d.closed (d.member _ (a.family.cw _)) hw.member (d.induced x).some
 
 end PureSections

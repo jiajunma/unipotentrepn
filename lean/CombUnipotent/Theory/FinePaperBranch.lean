@@ -101,7 +101,6 @@ def odd : S.G := (k.reflection ht).choose
 
 theorem det_odd : S.det (k.odd ht) = -1 := (k.reflection ht).choose_spec
 
-include k in
 theorem lift (i : S.dirs.generators) :
     ∃ f : ℝ → SpecialGroup S, ∀ x, (f x).val = S.dirs.curve i x := by
   have h (x : ℝ) : S.det (S.dirs.curve i x) = 1 := by
@@ -109,7 +108,7 @@ theorem lift (i : S.dirs.generators) :
   exact ⟨fun x ↦ ⟨_,h x⟩,fun _ ↦ rfl⟩
 
 theorem disjoint : d.bad.DisjointPull (outer (k.odd ht)) :=
-  k.pfaffian.separate k.action (k.nonzero ht) (k.det_odd ht) k.lift (outer_apply _)
+  k.pfaffian.separate k.action (k.nonzero ht) (k.det_odd ht) (lift (S := S)) (outer_apply _)
 
 def read : Reading T alt sig d.p.target :=
   ⟨specialMap v,k.member,k.closed,projector d.bad d.tgt k.closed⟩
@@ -134,9 +133,9 @@ theorem compare_filtered (x : L.model.U) {w : P.U →₀ ℕ}
     (simplePull _ (outer_onto _) (d.bad.simple i)) (fun j ↦ k.disjoint ht j i)
 
 include ht in
-theorem compare (x : L.model.U) :
+theorem compare (len : d.p.target.category.FiniteLength) (x : L.model.U) :
     k.read.trace (T.rep alt sig (a.family.ind (x,a.unit))) = d.p.target.trace (a.ind x) := by
-  obtain ⟨_,hw⟩ := a.series x
+  obtain ⟨_,hw⟩ := a.series len x
   exact k.compare_filtered ht x hw
 
 include ht in
@@ -147,20 +146,20 @@ theorem support (x : L.model.U) {m : P.U →₀ ℕ}
   (cut_iff k.pfaffian i).mp (k.read.support_of_sections d.bad (cut k.pfaffian)
     d.tgt a.family a.registered (x,a.unit) (k.restricts ht) (k.compare_filtered ht x hm) hm i hi)
 
-def models (hc : Connected D (cut k.pfaffian) brows alt sig .I) : PureModels C b d where
+def models (len : d.p.target.category.FiniteLength) (hc : Connected D (cut k.pfaffian) brows alt sig .I) : PureModels C b d where
   toPureSections := {a with packet := cut k.pfaffian, connected := hc}
   read := k.read
   restricts := k.restricts ht
-  compare := k.compare ht
+  compare := k.compare ht len
 
 /-- Counting 9.3 with only the count of the literal annihilator cut.
 No count or restriction chart for the full orthogonal packet is needed. -/
-theorem prop_9_3 (hc : Connected D (cut k.pfaffian) brows alt sig .I)
+theorem prop_9_3 (len : d.p.target.category.FiniteLength) (hc : Connected D (cut k.pfaffian) brows alt sig .I)
     (hs : s = .C ∨ s = .D) (hn : bad xs s ≠ []) :
     ∃ f : L.model.U ≃ cut k.pfaffian, ∀ x,
       (a.ind x).Simple ∧ Nonempty (Action.Match (d.bad.π (f x).val) (a.ind x)) ∧
       d.transfer (Finsupp.single (a.tag x) 1) = P.b.irr (f x).val :=
-  (k.models (BadGroup.two h hs hn) hc).prop_9_3
+  (k.models (BadGroup.two h hs hn) len hc).prop_9_3 len
 
 end BranchData
 end BMSZ.Theory.FinePaper

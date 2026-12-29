@@ -32,7 +32,7 @@ theorem ideal (o : OrbitInput S.rows (root s)) (f : Full D (C.Unip S.rows s z) S
 
 namespace Families
 variable (a : SmoothCategory A C) (m : Families D W b (a.continuous_neg d))
-  (hc : C.models ⊆ D.cycleStages) (ht : T.FromPairs D) (h₀ : W.ZeroSpace C)
+  (hc : C.models ⊆ D.cycleStages) (ht : T.FromPairs) (h₀ : W.ZeroSpace C)
   (o : OrbitInput S.rows (root s)) (f : Full D (C.Unip S.rows s z) S.rows s z)
   (q : P.Chart B u) (j : P.Action) (hK : Maximal (B.Admissible P.χ) K)
 

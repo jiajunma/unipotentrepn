@@ -20,7 +20,7 @@ theorem in_atlas {T : Tower} {C : Charts T} {xs : DualPart} {s : Kind} {z : Sign
 namespace MatrixBundle
 open Verified
 variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
-  {r : M.Registered D} {f : Key → Bool} {k : Key} {L : A.Linear}
+  {r : M.Registered} {f : Key → Bool} {k : Key} {L : A.Linear}
   {F : TypeAPacket.Linear.Family L} {c : TypeAPacket.Linear.Segments F} {p : Flag b k}
   (H : MatrixBundle b r f k c p)
   (v : b.Realized r) (o : Second b r f k (scope b r)) (h : OnGroup b k)
@@ -28,8 +28,8 @@ variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
 
 open Langlands
 
-variable (A : Sheet (scope (catalog b) (registration r)) ((charts (catalog b) (registration r) f).Unip k.xs k.s k.z))
-  (B : Sheet (scope (catalog b) (registration r)) ((charts (catalog b) (registration r) f).Residual k.xs k.s k.z))
+variable (A : Sheet (scope (catalog b) r) ((charts (catalog b) r f).Unip k.xs k.s k.z))
+  (B : Sheet (scope (catalog b) r) ((charts (catalog b) r f).Residual k.xs k.s k.z))
   (t : FullTrace (M.tower r.stable) k.s k.z)
   (ht : t.X ∈ D.characters (M.G k.s k.z)) (cw : t.X.cw = (M.atlas k.s k.z).cw)
   (i : ∀ x, (A.system.det x).val = (Flag.target_closed r f k v.smooth).label x.val)

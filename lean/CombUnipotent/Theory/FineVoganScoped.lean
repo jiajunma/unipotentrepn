@@ -35,7 +35,7 @@ structure Registered (C : Charts T) (b : BadModel D h L) (r : SmallStandards D q
   registered : family.Registered
   unit : C.Residual (BadGroup.rows xs s) (BadGroup.kind s) (BadGroup.sign xs s)
   setup : Setup r.p.target xs s
-  chart : r.bad.Chart D
+  chart : r.bad.Chart
   split : ∀ a, Split setup chart h (Equiv.cast b.source a) (ind (L.parameter a))
   triples : geometric split ∈ D.splitModels s (nb xs s)
 
@@ -61,11 +61,12 @@ def data : FinePure.Data C b r where
 
 def sections : PureSections C b r := u.data.sections
 
-theorem prop_9_3 (k : PureSections.Method C b q J M u.sections) :
+theorem prop_9_3 (k : PureSections.Method C b q J M u.sections)
+    (len : r.p.target.category.FiniteLength) :
     ∃ f : L.model.U ≃ u.packet, ∀ x,
       (u.ind x).Simple ∧ Nonempty (Action.Match (r.bad.π (f x).val) (u.ind x)) ∧
       r.transfer (Finsupp.single (u.tag x) 1) = P.b.irr (f x).val :=
-  k.prop_9_3
+  k.prop_9_3 len
 
 end Registered
 

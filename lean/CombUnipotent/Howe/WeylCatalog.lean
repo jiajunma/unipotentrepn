@@ -37,7 +37,7 @@ variable (hc : ∀ s z hz, Set.range (b s z hz).center.incl =
 
 include hc
 
-theorem painted_indices [LocalAssumptions (core b)] {ys : DualPart} (p : Paint ys) :
+theorem painted_indices [LocalAssumptions (core D)] {ys : DualPart} (p : Paint ys) :
     Set.range ((forms b).stages.obj p).center.incl =
       (realInvariants ((lie b t).model p) : Set ((forms b).stages.obj p).R) :=
   hc _ _ (parameter p).valid

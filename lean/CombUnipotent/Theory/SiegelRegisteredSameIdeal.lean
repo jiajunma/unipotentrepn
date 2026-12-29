@@ -16,7 +16,7 @@ open GoodTower
 variable (D : LocalData) {M : Models}
 attribute [local instance] assumptions
 variable [LocalAssumptions (trim D)] (b : Catalog (trim D) M)
-  (r : M.Registered (trim D)) (t : LieModels b)
+  (r : M.Registered) (t : LieModels b)
 open Directional WavefrontRow
 open Analysis.Positive Analysis.Symplectic Analysis.Heisenberg Analysis.SectionTen.Moment
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
@@ -30,7 +30,7 @@ theorem same_ideal : GoodSiegel.ideal (catalog D b) q hz = GoodSiegel.ideal b q 
 theorem same_special : GoodSiegel.Special (catalog D b) q hz = GoodSiegel.Special b q hz := rfl
 
 /-- Original group, Howe and infinitesimal data over the trimmed ledger. -/
-abbrev ModelsOnFlags := Data D (catalog D b) ((registered D).mpr r) (lie D t)
+abbrev ModelsOnFlags := Data D (catalog D b) r (lie D t)
 
 open GoodSiegel
 

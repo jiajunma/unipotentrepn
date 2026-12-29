@@ -26,7 +26,7 @@ def test (flip : Bool) (x : M.A) : Prop :=
 
 abbrev Fibre (flip : Bool) := {x : M.A // test b k flip x}
 
-variable (r : M.Registered D) (f : Key → Bool)
+variable (r : M.Registered) (f : Key → Bool)
 
 theorem action_eq (x : M.A) :
     (position b r f k).action x = pull b k (M.rep k.s k.z x) :=

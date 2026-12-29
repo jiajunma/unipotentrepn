@@ -51,7 +51,7 @@ theorem Evaluated.connected (h : Evaluated D k U i) : Connected D U k.xs k.s k.z
 
 section
 variable [LocalAssumptions D] {M : Models} (b : Catalog D M)
-  (r : M.Registered D) (f : Key → Bool)
+  (r : M.Registered) (f : Key → Bool)
 
 def Opposite (k : Key) : Prop := Exceptional k.xs k.s →
   Evaluated (scope b r) k ((charts b r (opposite f)).Unip k.xs k.s k.z) .II
