@@ -24,7 +24,6 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (c : CycleDat
 conclusions at this parameter. -/
 def ConclusionAt : Prop :=
     let _ := combined_core b t h c z
-    let _ := combined_tests b t h c z
     let r := selected_lists b t h c
     let _ := without_factors b t h c r
     let _ := at_series b t h c r
@@ -40,7 +39,6 @@ theorem conclusion_at
          (forms b).Wall (registered b) k) :
     ConclusionAt b t h c k := by
   let _ := combined_core b t h c z
-  let _ := combined_tests b t h c z
   let r := selected_lists b t h c
   let _ := without_factors b t h c r
   let _ := at_series b t h c r

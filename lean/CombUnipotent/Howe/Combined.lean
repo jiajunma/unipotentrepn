@@ -7,8 +7,8 @@ import CombUnipotent.Theory.GoodIntegralActualRegistry
 # Removing Howe inputs from the combined integral registry
 
 Membership in the list of full lifts exhibits the previous stage and
-its history. This proves the joint assertion without requiring either
-preliminary instance globally. The central character transfer concerns the same
+its history. This proves the joint assertion without requiring
+the core instance globally. The central character transfer concerns the same
 rows and remains an independent input.
 -/
 
@@ -29,9 +29,8 @@ variable {D : LocalData} {M : Models} (b : Catalog D M)
 theorem combined_joint {S A : Stage} {x : ℕ} {X : Smooth A} {T : Theta S X x}
     (r : RowFrame T) (hr : r ∈ (combinedList b t h c).fullLifts T) :
     RowFrame.Quotients T := by
-  obtain ⟨a,w,e⟩ := hr
-  let _ := a
-  let _ := w
+  obtain ⟨a,e⟩ := hr
+  letI := a
   exact joint_howe b t h (actualChoices b) r e
 
 theorem combined_howe (a : OscillatorChoice.SmoothAtlas b) (P : Pair)
