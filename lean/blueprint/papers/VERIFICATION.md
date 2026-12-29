@@ -122,6 +122,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | R135 | b6515774 | 10 | 60 | JAMS A.4(c). Form and real structure on the radical quotient, adjoint sections, explicit centralizer lifts and descent. |
 | R136 | 1c25730c | 5 | 27 | JAMS A.4(c). Regularity and realization in the radical quotient and the equivalence of actual orbit sets. |
 | R137 | 26086d18 | 6 | 25 | JAMS A.7. Every permitted choice, including the slice, and both directions of the orbit correspondence. Index on the resulting representatives. |
+| R138 | c3209719 | 5 | 46 | JAMS §4. Exact equivalence of polynomial descent data and full stabilizer representations. The comparison with algebraic bundles on the variety is separate. |
 | AV1 | 79cfaa3530 | 13 | 183 | Definitions 3.1 and 3.2, the simple basis model, PBW varieties, matrix, coefficient and orbit tests. Four projections concern #22–#25 and are inputs. Request 466bf1882c5d45ffb5c01dca422784ae, job 4882975. |
 | AV2 | 4420886338 | 4 | 35 | Simple quotients, adjoint exponentials and primitivity. Four matches with the AV1 specifications. Recheck Foundations after replacing three fields by proofs. The remaining projection is #25. Request 3c2d2935074742378291f65d7c8751d9, job 4883135. |
 | AV3 | 99dc8ea1f8 | 5 | 47 | Comparison, graded images, matrix entries and the tensor estimate of #25. Rechecked Foundations without an assumption for tensor symbols. All three named specifications matched. Fresh CPU job 4883300, request b7d93f332a6845fe8396cf12a146ad24. |
