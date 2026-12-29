@@ -4109,6 +4109,8 @@ import CombUnipotent.Theory.GoodIntegralOscillatorActual
 import CombUnipotent.Theory.GoodIntegralOscillatorBlocks
 import CombUnipotent.Theory.GoodIntegralOscillatorBuild
 import CombUnipotent.Theory.GoodIntegralOscillatorChange
+import CombUnipotent.Theory.NormalizedOscillator
+import CombUnipotent.Theory.OperatorAction
 import CombUnipotent.Theory.GoodIntegralOscillatorChoice
 import CombUnipotent.Theory.GoodIntegralOscillatorChoices
 import CombUnipotent.Theory.GoodIntegralOscillatorCriterion
@@ -5852,6 +5854,8 @@ import CombUnipotent.Analysis.NativeConjugate
 import CombUnipotent.Analysis.NativeBar
 import CombUnipotent.Analysis.NativePositive
 import CombUnipotent.Analysis.NativeUnitarity
+import CombUnipotent.Analysis.NativePair
+import CombUnipotent.Analysis.NativeOpenQuotient
 import CombUnipotent.Analysis.NativeTheta
 import CombUnipotent.Analysis.NativeOpposite
 import CombUnipotent.Analysis.NativeRight

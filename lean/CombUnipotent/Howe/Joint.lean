@@ -1,3 +1,5 @@
+import CombUnipotent.Analysis.NativeRallisLength
+import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Howe.Descent
 import CombUnipotent.Howe.Zero
 

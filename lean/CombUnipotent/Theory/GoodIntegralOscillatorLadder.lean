@@ -1,4 +1,7 @@
-import CombUnipotent.Theory.GoodIntegralOscillatorOrbitalTests
+import CombUnipotent.Analysis.NativeAdmissible
+import CombUnipotent.Analysis.NativeFirst
+import CombUnipotent.Analysis.IntegralTenChain
+import CombUnipotent.Analysis.HeisenbergRotation
 import CombUnipotent.Analysis.IntegralFockCanonical
 import CombUnipotent.Analysis.IntegralFockAdjoint
 
