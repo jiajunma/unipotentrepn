@@ -22,6 +22,7 @@ variable {ι : Type} [Fintype ι] [Algebra (Poly V) (Pol ι)] [Algebra (Poly W) 
   {a : G → Pol ι → Pol ι} {b : TargetMove (Poly V) (Poly W) H a}
 variable [SMulCommClass (Poly V) (Poly W) (Pol ι)]
 
+omit [SMulCommClass (Poly V) (Poly W) (Pol ι)] in
 theorem positive_map (hs : ClassicalCover s) (ht : ClassicalCover t)
     (c : Polarized P Q xs α β) (m : PolynomialActions s t β a b) :
     let ys := DualPart.momentDescent xs (finrank ℂ V)
@@ -51,6 +52,7 @@ def Comparison (s : Cover G Q) (t : Cover H P) (xs : DualPart)
       (Mixed.OnSlice Q N → (∃ m, power N (sliceIdeal Q ys) m = ⊥) →
         bounded ∧ (classOrder (orbitBundles (dualCover t) xs)).le y (L x))
 
+omit [Fintype ι] in
 theorem comparison (hs : ClassicalCover s) (ht : ClassicalCover t)
     (h : Commutative.Comparison s t xs b) : Comparison s t xs b hs ht := by
   obtain ⟨L,⟨hl,hL,hr,hb⟩,_⟩ := h
