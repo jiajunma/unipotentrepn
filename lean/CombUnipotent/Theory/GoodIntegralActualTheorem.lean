@@ -13,19 +13,19 @@ open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 variable [LocalAssumptions (core b)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
 attribute [local instance] SiegelRegistered.assumptions
-variable [LocalAssumptions (SiegelRegistered.trim (scope b t h F))]
+variable [LocalAssumptions (SiegelRegistered.trim (scope b hAtlas t h F))]
 open GoodSiegel _root_.ACResult
 
-variable (e : Comparisons b t h F)
+variable (e : Comparisons b hAtlas t h F)
   {xs : DualPart} {s : Kind} {z : Signs}
   {q : DualOrbit xs (root s)}
-  (w : GoodSiegel.Row (fixed b t h F e).siegel q z)
+  (w : GoodSiegel.Row (fixed b hAtlas t h F e).siegel q z)
   (hz : Counting.Form xs s z)
 
 /-- The differential can be taken in any realization compatible
@@ -39,10 +39,10 @@ theorem theorem_2_1
     (hc : InductionStep.Compatible (GoodSiegel.group b q hz).dirs (GoodSiegel.action b q hz Y) δ)
     (hi : I ≤ Annihilator.ideal δ) :
     (∃! i : Pieri.Indices q z .I × Fin (twists (Counting.good xs s) s),
-      IntegralAt (M := OscillatorChoice.models b) (b := output b t h F) w
-        (fixed b t h F e).siegel.parabolic.registered.plan (fromPieri q z i) Y) ∧ UnitaryLift.Unitarizable Y := by
-  let v := fixed b t h F e
-  have hd := GoodSiegel.unique (M := OscillatorChoice.models b) (b := output b t h F)
+      IntegralAt (M := OscillatorChoice.models b) (b := output b hAtlas t h F) w
+        (fixed b hAtlas t h F e).siegel.parabolic.registered.plan (fromPieri q z i) Y) ∧ UnitaryLift.Unitarizable Y := by
+  let v := fixed b hAtlas t h F e
+  have hd := GoodSiegel.unique (M := OscillatorChoice.models b) (b := output b hAtlas t h F)
     (a := v.siegel.groups.smooth) (hY := hy) (q := q) (hz := hz) hc
   rw [hd] at hi
   exact (v.theorem_2_1 w hz).2.2.2.2.2 hy hs hg A hm hi

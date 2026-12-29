@@ -14,19 +14,19 @@ open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 attribute [local instance] SiegelRegistered.assumptions
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 open GoodSiegel _root_.ACResult
 open SiegelRegistered (trim reduced)
 
 variable [LocalAssumptions (core b)]
     (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (F : Choices (forms b).stages)
-    [LocalAssumptions (trim (scope b t h F))]
-    (e : Assembly b t h F) (k : Parameter)
+    [LocalAssumptions (trim (scope b hAtlas t h F))]
+    (e : Assembly b hAtlas t h F) (k : Parameter)
 
 /-- No choice of a row or an additional induction chart is required. -/
 def ResultAt : Prop :=
-  let d := (e.fixed b t h F).siegel
+  let d := (e.fixed b hAtlas t h F).siegel
   let P := Special (underlying b) k.orbit.dualOrbit k.form
   let L := Realizes d k
   FixedFlags d ∧ d.IntegralCycles d.parabolic.registered.plan ∧
@@ -43,16 +43,16 @@ def ResultAt : Prop :=
       I ≤ Annihilator.ideal δ → (∃! i, L i Y) ∧ UnitaryLift.Unitarizable Y
 
 set_option maxHeartbeats 2400000 in
-theorem out_wall (p : (forms b).Wall (registered b) k) :
-    (output b t h F).Wall (howe b t h F) k := by
+theorem out_wall (p : (forms b).Wall (registered b hAtlas) k) :
+    (output b hAtlas t h F).Wall (howe b hAtlas t h F) k := by
   obtain ⟨cut,g,u⟩ := p
   exact ⟨cut,g,u⟩
 
 set_option maxHeartbeats 2000000 in
-theorem specialize (a : e.Conclusion b t h F) (p : (forms b).Wall (registered b) k) :
-    ResultAt b t h F e k := by
-  let d := (e.fixed b t h F).siegel
-  let w := out_wall b t h F k p
+theorem specialize (a : e.Conclusion b hAtlas t h F) (p : (forms b).Wall (registered b hAtlas) k) :
+    ResultAt b hAtlas t h F e k := by
+  let d := (e.fixed b hAtlas t h F).siegel
+  let w := out_wall b hAtlas t h F k p
   let j := GoodSiegel.Row.good (m := d) k w
   let R := d.parabolic.registered.plan
   have he : (fun i ↦ IntegralAt j R (fromPieri k.orbit.dualOrbit k.z i)) = Realizes d k :=
