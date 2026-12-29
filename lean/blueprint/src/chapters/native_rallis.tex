@@ -516,3 +516,127 @@ of coinvariants have the Hausdorff quotient topology.
   any uniqueness assumption. Apply the canonical projection theorem
   on that very diagram to get the last assertion.
 \end{proof}
+
+\section{Separating the character input}
+
+\begin{lemma}[Detection by compact finite tests]
+  \label{lem:native_rallis_test}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.locally_smooth, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.locally_smooth.cont, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.locally_smooth.jets}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.small_test}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.native_test, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.detect_one}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.test_integrable, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.pairing, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.coefficient_bound}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.separates_one}
+  \leanok
+  \uses{lem:gi_cw_hecke_compression}
+  Let $R$ be a classical cover as above. A continuous coefficient
+  annihilated by all compactly supported smooth tests with finite
+  left compact orbit span vanishes at the identity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A function locally pulled back from smooth functions on the matrix
+  algebra has continuous jets in the one-parameter directions.
+  Separate the finitely many kernel elements, and pull back a
+  nonnegative bump on a single sheet about the identity. Its support
+  can be taken inside any prescribed neighbourhood. If $c(1)\ne 0$,
+  keep the real part of $c(g)\overline{c(1)}$ strictly positive on
+  that neighbourhood. Integration against the bump detects $c$.
+  The functional given by $c$ has order zero on each compact support,
+  so the compact finite detection theorem applies.
+\end{proof}
+
+\begin{theorem}[Nonvanishing of each simple character]
+  \label{thm:native_rallis_nonzero}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.partial_identity, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.trace_witness}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.vanishes}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.trivial_of_no_cover, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.evaluation_detects, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.nonzero}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Hecke.independence_iff_distinct}
+  \leanok
+  \uses{thm:gi_cw_hecke,lem:native_rallis_test}
+  Every simple admitted action has nonzero character. Thus independence
+  of the characters for $R$ is equivalent to separation of inequivalent
+  simple actions.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compress a test and its right translates to the image of its operator.
+  Suppose the image contains $x\ne 0$. The generated algebra acts
+  cyclically, so some $a$ in it fixes $x$. The ranges of powers of
+  $b\mapsto aba$ stabilize. Hence for some odd $m$ there is $b$ with
+  $a^mba^m=a^m$. The idempotent $a^mb$ fixes $x$, so its trace is
+  nonzero. Vanishing of the character would force every translated
+  compression to have trace zero and hence this idempotent too.
+  Thus vanishing would kill every test operator. Apply the detection
+  lemma to the matrix coefficients and separate vectors by the dual.
+  In the absence of cover data all admitted spaces are zero by induction
+  on their construction. The equivalence now follows from the
+  finite compression criterion.
+\end{proof}
+
+\begin{lemma}[Scope of the two inputs to Lemma 7.9]
+  \label{lem:native_rallis_distinct}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.support_iff_distinct, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.of_distinct}
+  \leanok
+  \uses{lem:native_rallis_inputs,thm:native_rallis_nine,thm:native_rallis_nonzero}
+  The inputs for these rows are equivalent to bilinear Howe for their
+  positive scalar pairs and separation of simple admitted characters on
+  the single doubled group. Under these hypotheses both the decomposition
+  and the strict sequence hold.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute the preceding equivalence in the description of the local
+  assumptions. Apply Lemma 7.9 on precisely those rows.
+\end{proof}
+
+\section{Two measured integrals on the same family}
+
+\begin{lemma}[The parabolic comparison in the fixed charts]
+  \label{lem:native_rallis_cycles}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.markedSource, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.cycle_bounds, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.source_assignment}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.induced_cycle}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.ParabolicTransfer, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.measured_sections, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.principal_witness}
+  \leanok
+  \uses{prop:family_upper,thm:family_wavefront,thm:family_lower,prop:family_completion_domain,thm:native_rallis_induction}
+  Use the source and target blocks of a normalized problem in the
+  range of Theorem~\ref{thm:native_rallis_doubling}. Suppose the
+  source has an admissible filtration with the given multiplicity-free
+  marking. Require the source and target comparison with real wavefront
+  cycles and the transfer of real multiplicities along the parabolic
+  for the normalized section charts. Then the induced cycle is read
+  on the same sections as the integration pairing. On the actual
+  diagrams, Lemma 7.9 with its strict maps gives the principal
+  comparison for both rows.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the good filtration to read the source ranks. Transport them to
+  the induced sections by the real transfer and use the actual
+  oscillator phases for both upper bounds. For the direct sum, count
+  the inducing characters. In type $C^*$ the preceding filtration gives
+  a good filtration on each lower first full lift. Each lower double
+  lift is in the smaller rank range. Apply the filtered criterion on
+  the target to the strict sequence of Lemma 7.9.
+\end{proof}
+
+\begin{theorem}[The marked case of the doubling argument]
+  \label{thm:native_rallis_measured}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.marked_doubling, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.doubling_outputs}
+  \leanok
+  \uses{lem:native_rallis_cycles,thm:native_rallis_doubling,thm:moment_abc,thm:moment_d}
+  For these sources with $\mu>-\kappa-1$, on the rows of
+  Theorem~\ref{thm:native_rallis_nine} the two triples of measured
+  classes agree with the successive predictions. Every choice of the
+  integral witnesses gives the same assertions and satisfies the
+  signed double integral comparison.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the previous lemma to the fixed readings of the block diagrams.
+  Both measured triples use the same first radical. Compare their weak
+  sum to the induced class and use the two effective differences to
+  obtain the equalities for every test, including both determinant
+  indices. In type $C^*$ the compact finite comparison on the closure
+  suffices for this cycle statement. It does not assert closed range
+  for the upper map in 7.12(d).
+\end{proof}
