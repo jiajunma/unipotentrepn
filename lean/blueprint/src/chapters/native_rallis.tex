@@ -2149,3 +2149,83 @@ of coinvariants have the Hausdorff quotient topology.
   the real comparison with measured second classes, or use the
   marked source to obtain the measurements themselves.
 \end{proof}
+
+\section{Closed embeddings in the small induced picture}
+
+\begin{lemma}[A target with one norm]
+  \label{lem:native_rallis_jet_bound}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.InducedEstimate.axis_sum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.InducedEstimate.continuous_axis, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.InducedEstimate.conjugate_axis}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.InducedEstimate.derivative_seminorm}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.InducedEstimate.target_smoothing}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.InducedEstimate.closed}
+  \leanok
+  \uses{thm:hw_polynomial_bound}
+  Let $T$ be a continuous injective intertwiner from a
+  Casselman--Wallach representation to a strongly continuous
+  Fr\'echet representation with twice weakly differentiable orbits
+  on one-parameter subgroups. If the target has a continuous norm $p$
+  satisfying $p(gv)\le C(g)p(v)$ for some positive continuous $C$,
+  then $T$ has closed image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each basis derivative transform the direction by
+  $\operatorname{Ad}(g^{-1})$ and take the maximum over the basis.
+  The sum of the absolute matrix entries times the original bound,
+  enlarged by the original bound itself, controls the new seminorm.
+  This supplies the first order error estimate for smoothing in
+  the target. Pull $p$ back by $T$ and apply fixed scale comparison
+  and Theorem~\ref{thm:hw_polynomial_bound} to the identity on the
+  source. Naturality of convolution and the two smoothing estimates
+  recover the source topology from $T$. Completeness gives closedness.
+\end{proof}
+
+\begin{lemma}[Translation bounds for compact restrictions]
+  \label{lem:native_rallis_jet_induction}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.InducedEstimate.cost}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.InducedEstimate.controlled_picture}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.InducedEstimate.bounded_factors}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.InducedEstimate.induced}
+  \leanok
+  \uses{thm:native_rallis_doubling}
+  For the small induced representation in Witt coordinates, a
+  continuous norm with a continuous translation bound on the
+  inducing space yields such a norm on the section space.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the supremum of the fibre norm over the compact subgroup.
+  Joint continuity and compactness give continuity. The restrictions
+  detect each section. For translations in a compact set, remove
+  the right compact factor. Compress the inverse on the middle block
+  and recover the inverse matrix by the form. Properness of the
+  matrix graph confines the middle factor to a compact set.
+  Properness of the small stabilizer map now bounds the remaining
+  factor as well. Covariance gives a uniform bound including the
+  absolute value of the inducing character. Patch the local bounds
+  using convexity of the admissible positive constants.
+\end{proof}
+
+\begin{theorem}[Closed embeddings in the actual induced charts]
+  \label{thm:native_rallis_jet_strict}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.InducedCharts.norm}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.InducedCharts.weak}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.InducedCharts.closed}
+  \leanok
+  \uses{lem:native_rallis_jet_bound,lem:native_rallis_jet_induction}
+  In the vector-valued charts of the doubling comparison with a
+  natural character and Casselman--Wallach inducing representation,
+  every continuous injective intertwiner from a Casselman--Wallach
+  representation of the larger group to the small induced picture
+  has closed image.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The descending chain condition gives a separating orbit norm
+  on the inducing representation. Use the actual two matrix
+  graphs and the proper map of the small subgroup in the compact
+  restriction estimate. The section derivatives and continuity
+  of translation in the seminorms of the charts yield the two
+  regularity conditions of Lemma~\ref{lem:native_rallis_jet_bound}.
+  No finite length assertion on the induced representation is used.
+\end{proof}

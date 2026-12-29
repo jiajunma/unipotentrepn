@@ -248,3 +248,10 @@ import CombUnipotent.Homogeneous.PaintingDescent
 import CombUnipotent.Homogeneous.SymplecticRecovery
 import CombUnipotent.Homogeneous.Proposition413
 import CombUnipotent.Homogeneous.LabelRecovery
+import CombUnipotent.Homogeneous.RankDetection
+import CombUnipotent.Homogeneous.ComplexDetection
+import CombUnipotent.Homogeneous.TransferDetection
+import CombUnipotent.Homogeneous.TransferRank
+import CombUnipotent.Homogeneous.QuotientBound
+import CombUnipotent.Homogeneous.IncidentSource
+import CombUnipotent.Homogeneous.EffectiveQuotient
