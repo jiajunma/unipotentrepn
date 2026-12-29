@@ -1918,3 +1918,94 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   Theorem~\ref{thm:cartan}. Bracketing with $x$ reverses
   the two summands and their intersection is zero.
 \end{proof}
+
+\subsection{The middle equations imply the ambient equations}
+\begin{lemma}
+  \label{lem:eigenflag_outer_powers}
+  \lean{BMSZ.Orbit.Eigenflag.variation_right, BMSZ.Orbit.Eigenflag.variation_adjoint, BMSZ.Orbit.Eigenflag.alternating_variation}
+  \lean{BMSZ.Orbit.Eigenflag.middle_minors, BMSZ.Orbit.Eigenflag.middle_minors_iff, BMSZ.Orbit.Eigenflag.through_cut, BMSZ.Orbit.Eigenflag.early_velocity, BMSZ.Orbit.Eigenflag.on_plane_velocity}
+  \lean{BMSZ.Orbit.Eigenflag.killed_perp, BMSZ.Orbit.Eigenflag.late_bottom, BMSZ.Orbit.Eigenflag.late_velocity}
+  \leanok
+  \uses{lem:eigenflag_dual_rank,thm:eigenflag_middle}
+  Work in a fixed flag frame with $s=0$.
+  Write $A$ for a skew variation with $AP=0$ and $Y_i$
+  for the coefficient of $e$ in $(x+eA)^i$. Assume the
+  middle minors. Then $Y_i(\ker x^i)\subseteq x^iV$
+  for $i\ne j+1$. At $j+1$ the same inclusion holds on
+  $\{u:x^ju\in P\}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The middle condition reads
+  \[
+     z\in P^\perp,\quad x^iz\in P
+     \quad\Longrightarrow\quad Y_i z\in x^i(P^\perp)+P.
+  \]
+  For $i\le j$ one has $P\subseteq x^i(P^\perp)$.
+  Thus $x^iz\in P$ already implies $z\in P^\perp$ by skew
+  adjunction, and $Y_i z\in x^iV$. Applying
+  $Y_{j+1}=Ax^j+xY_j$ gives the claim at the cut.
+
+  For $i=b+2$ with $b\ge j$ and $u\in\ker x^i$ we have
+  $x^{b+1}u\in D_{b+2}\subseteq P$. Apply the middle condition
+  to $xu\in P^\perp$ and write $Y_bxu=x^bz+p$
+  with $z\in P^\perp$ and $p\in P$. Then
+  \[
+     Y_{b+2}u=Ax^{b+1}u+x(Y_bxu+x^bAu)=x^{b+1}(z+Au).
+  \]
+  Here $Au\in P^\perp$, so pairing with $\ker x^{b+2}$
+  gives zero. Its perpendicular is the required image.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_ambient}
+  \lean{BMSZ.Orbit.Eigenflag.gap_velocity, BMSZ.Orbit.Eigenflag.middle_power, BMSZ.Orbit.Eigenflag.ambient_minors, BMSZ.Orbit.Eigenflag.central_frame}
+  \leanok
+  \uses{lem:eigenflag_outer_powers,thm:eigenflag_orbit_velocity,thm:eigenflag_rigid}
+  All the ambient rank equations follow. The variation in
+  this frame is $[D,x]$ with $D\in\mathfrak g$ and $DP\subseteq P$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Put $K=\ker x^{j+1}$ and $K_0=\{u:x^ju\in P\}$.
+  In the ordinary case $K_0=K$. Otherwise $K/K_0$ has
+  dimension one by the two-dimensional gap. The form
+  $B(v,Y_{j+1}u)$ vanishes on $K\times K_0$ by
+  Lemma~\ref{lem:eigenflag_outer_powers}. The recurrence for
+  $Y_i$ gives $B(Y_i u,v)=(-1)^i B(u,Y_i v)$.
+  Since $\epsilon(-1)^j=1$, the form on $K$ is alternating.
+  It therefore factors through the one-dimensional quotient
+  in both variables and vanishes there. This proves the last
+  rank equation directly over the dual numbers.
+  Theorem~\ref{thm:eigenflag_orbit_velocity} gives $D$.
+  The identity $Y_j=[D,x^j]$ supplies the moving middle
+  condition for Theorem~\ref{thm:eigenflag_rigid}, so $D$
+  preserves the plane.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_frame}
+  \lean{BMSZ.Orbit.Eigenflag.parameter_direction, BMSZ.Orbit.Eigenflag.projection_direction, BMSZ.Orbit.Eigenflag.parameter_exists}
+  \lean{BMSZ.Orbit.Eigenflag.power_preserves_perp, BMSZ.Orbit.Eigenflag.middle_power_eq, BMSZ.Orbit.Eigenflag.middle_minors_eq}
+  \lean{BMSZ.Orbit.Eigenflag.frame_motion, BMSZ.Orbit.Eigenflag.subtract_parameter, BMSZ.Orbit.Eigenflag.stabilizer_motion, BMSZ.Orbit.Eigenflag.frame_motion_iff, BMSZ.Orbit.Eigenflag.centralizer_fixes}
+  \leanok
+  \uses{thm:eigenflag_ambient}
+  Choose skew $H$ equal to the identity on $P$ and mapping
+  $P^\perp$ into $P$. For $s=ea$ the solutions in the fixed
+  frame are exactly $[D,x]+aH$ with $D$ skew preserving $P$.
+  In particular every skew element commuting with $x$ preserves
+  $P$ infinitesimally.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For any projection $R$ onto $P$, take $H=R-R^*$.
+  The adjoint vanishes on $P^\perp$ and $P$ is isotropic.
+  Subtracting $aH$ leaves the middle action unchanged, hence
+  also all its powers, and makes the variation zero on $P$.
+  Apply Theorem~\ref{thm:eigenflag_ambient}. Conversely,
+  a skew $D$ preserving $P$ also preserves $P^\perp$.
+  Its commutators with the powers satisfy the middle
+  condition of Lemma~\ref{lem:eigenflag_outer_powers}.
+  Finally if $[D,x]=0$, the velocity defined by $D$ at fixed
+  matrix satisfies Theorem~\ref{thm:eigenflag_rigid}.
+\end{proof}
