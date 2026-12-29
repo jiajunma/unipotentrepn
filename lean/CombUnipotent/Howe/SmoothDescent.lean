@@ -28,6 +28,19 @@ theorem smooth_injective (P : Choices) (r : Recursion (tower P))
       correct := hc.cycle }
   exact m.ordinary_injective h hr z
 
+/-- The actual row and the determinant permutation are independent of the simultaneous
+choice of normalized oscillators, also when the twist is nontrivial. -/
+theorem parameter_independent (P Q : Choices) {xs : DualPart} {s : Kind} (h : OrbitInput xs (root s)) (hr : quaternionic s = false) (z : Signs)
+    (t : Construction.Labels xs s z) :
+  (recursion P).parameter h hr z t = (recursion Q).parameter h hr z t := by
+  let p := (nodeEquiv h hr z t.1).val
+  let e := t.2.castLE (twists_le xs s)
+  change (op P p.kind p.sign false e).perm (row P (ordinaryPaint p)) =
+    (op Q p.kind p.sign false e).perm (row Q (ordinaryPaint p))
+  rw [op_independent P p.kind p.sign false e Q,
+    row_independent P Q (ordinaryPaint p)]
+  rfl
+
 /-- An upper bound for this finite packet suffices, including for the disconnected
 orthogonal group. No equality for a connected packet is assumed. -/
 theorem exhaust {xs : DualPart} {s : Kind} {z : Signs} {U : Type} [Finite U]
