@@ -54,7 +54,7 @@ This gives injectivity in (5.1)–(5.2). Compare [the proved ordinary implicatio
 
 ## HC4. Unconditional tests for arbitrary members
 
-Let $X$ be *any* member of (2.2). In this paragraph the parameter may even be mixed. Its annihilator contains the prescribed ideal. For good parity [SR4](single-reduction.md#sr4-central-action-quotient-and-support) gives the required bound directly. For arbitrary parity use [W6](witness.md#w6-equality-including-both-components). Now N2 gives a nonzero AC at the specified BV shape. The same applies to any nonzero finite pair module killed by that ideal. More generally for a bounded finite-length module with the given scalar central action,
+Let $X$ be *any* member of (2.2). In this paragraph the parameter may even be mixed. Its annihilator contains the prescribed ideal. For good parity [SR4](single-reduction.md#sr4-central-action-quotient-and-support) gives the required bound directly. For arbitrary parity use [PB2](mixed-pbw.md#pb2-one-flag-for-each-added-bad-pair), or the witness proof in [W6](witness.md#w6-equality-including-both-components). Now N2 gives a nonzero AC at the specified BV shape. The same applies to any nonzero finite pair module killed by that ideal. More generally for a bounded finite-length module with the given scalar central action,
 $$
        \operatorname{length}_{(\mathfrak g,K)} X
           \ \le\ \sum_F \operatorname{rk}_F \operatorname{AC}(X),

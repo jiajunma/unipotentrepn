@@ -161,4 +161,6 @@ The module constructed in W2–W5 has the two properties of W1 and is nonzero at
 
 For a direct induction on the PBW quotients themselves at good parity use [SR1–SR5](single-reduction.md). It also supplies the top reduced ideal. The argument on this page instead produces pair modules as witnesses.
 
+For all mixed lists [PB2](mixed-pbw.md#pb2-one-flag-for-each-added-bad-pair) applies directly to the ideals too, avoiding the choice of a witness or its globalization.
+
 For the application in [JAMS Lemma 4.6](https://doi.org/10.1090/jams/1082) retain just W1–W2 and W6 with the good case of L1–L5. For [#222](https://github.com/jiajunma/unipotentrepn/issues/222) and [#223](https://github.com/jiajunma/unipotentrepn/issues/223) use all six steps, with the identification of [the canonical character](../../../CombUnipotent/Theory/JAMSCharacter.lean) in Z1 and the matrix-to-symbol comparison of B1–B2. The proposed intermediate declarations are `BMSZ.AC.Witness.predecessor`, `good_module`, `compact_induction`, `induced_character` and `mixed_upper`. The resulting targets are `BMSZ.Theory.BVDual.Datum.Ordinary` and `Metaplectic` for the registered actual presentations. The proof uses the rank table for dual partitions on its own. It does not assume a link from the dual partition to the variety of a primitive ideal.
