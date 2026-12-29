@@ -2418,6 +2418,17 @@ import CombUnipotent.Theory.JAMSCircleFrequencyProofs
 import CombUnipotent.Theory.JAMSCircleFrequencyIdentities
 import CombUnipotent.Theory.JAMSCircleCoefficient
 import CombUnipotent.Theory.JAMSMatchedMode
+import CombUnipotent.Theory.JAMSWeakFlow
+import CombUnipotent.Theory.JAMSRootCoefficient
+import CombUnipotent.Theory.JAMSRootCoefficientProofs
+import CombUnipotent.Theory.JAMSRootCoefficientIdentities
+import CombUnipotent.Theory.JAMSBoundaryScalar
+import CombUnipotent.Theory.JAMSBoundaryScalarProofs
+import CombUnipotent.Theory.JAMSBoundaryScalarIdentities
+import CombUnipotent.Theory.JAMSRadialEquations
+import CombUnipotent.Theory.JAMSLeadingLimits
+import CombUnipotent.Theory.JAMSBoundaryLimit
+import CombUnipotent.Theory.JAMSBoundaryForm
 import CombUnipotent.Theory.JAMSCompactSignature
 import CombUnipotent.Theory.JAMSCompactSignatureProofs
 import CombUnipotent.Theory.JAMSDefinite
