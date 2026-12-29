@@ -18,6 +18,21 @@ theorem adjoint_scalar_op {L : Type*} [ComplexLie L] [FiniteDimensional ℂ L] (
   change ⁅z • x, v⁆ = z • ⁅x, v⁆
   exact smul_lie z x v
 
+theorem exp_line_action {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) (x : L) (z : ℂ) :
+    (D.adj (D.exp (z • x))).toLinearMap = (NormedSpace.exp (z • LinearMap.toContinuousLinearMap (toEnd ℂ L L x))).toLinearMap := by
+  have h : LinearMap.toContinuousLinearMap (toEnd ℂ L L (z • x)) =
+      z • LinearMap.toContinuousLinearMap (toEnd ℂ L L x) := by
+    apply ContinuousLinearMap.ext
+    intro v
+    change ⁅z • x, v⁆ = z • ⁅x, v⁆
+    exact smul_lie z x v
+  apply LinearMap.ext
+  intro v
+  have hv := D.adj_exp (z • x) v
+  rw [h] at hv
+  exact hv
+
 theorem kernel_line_fixed {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
     [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L →ₗ[ℂ] M)

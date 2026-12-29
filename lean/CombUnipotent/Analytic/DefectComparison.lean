@@ -20,6 +20,13 @@ theorem even_pullback {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [Co
   rw [period_trivial_iff E, MonoidHom.mem_ker, ← neutral_of_period D p h,
     period_image D E φ A hc, map_smul]
 
+theorem defect_adjoint_mask {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) {p : L} (hp : PrincipalGenerators p) (h v : L) (a : ℂ)
+    (hw : ⁅h, v⁆ = a • v) :
+    D.adj (neutralDefect D p h) v = Complex.exp (π * Complex.I * a) • v := by
+  rw [neutralDefect, map_mul, map_inv, principal_fixed D hp, inv_one, mul_one]
+  simpa only [neutralExp] using adjoint_weight D h v a (π * Complex.I) hw
+
 theorem period_adjoint_weight {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) {p : L} (hp : PrincipalGenerators p) (x v : L) (a : ℂ)
     (hw : ⁅x, v⁆ = a • v) :

@@ -28,10 +28,46 @@ theorem even_lie_equiv {L : Type*} [ComplexLie L] {M : Type*} [ComplexLie M] (A 
   · exact fun he => pull_even A.toLieHom A.injective he
   · exact fun he => push_even_bijective A.toLieHom A.surjective he A.injective
 
+theorem triple_reflect_embedding {L : Type*} [ComplexLie L] {M : Type*} [ComplexLie M]
+    (A : L →ₗ⁅ℂ⁆ M) (hi : Function.Injective A) {h e f : L} (t : Triple (A h) (A e) (A f)) :
+    Triple h e f := by
+  change IsSl2Triple h e f ∨ (h = 0 ∧ e = 0 ∧ f = 0)
+  change IsSl2Triple (A h) (A e) (A f) ∨ (A h = 0 ∧ A e = 0 ∧ A f = 0) at t
+  rcases t with t | ⟨hh, he, hf⟩
+  · refine Or.inl { h_ne_zero := ?_, lie_e_f := ?_, lie_h_e_nsmul := ?_, lie_h_f_nsmul := ?_ }
+    · intro hzero
+      apply t.h_ne_zero
+      rw [hzero, map_zero]
+    · apply hi
+      rw [LieHom.map_lie A e f]
+      exact t.lie_e_f
+    · apply hi
+      rw [LieHom.map_lie A h e, map_nsmul]
+      exact t.lie_h_e_nsmul
+    · apply hi
+      rw [LieHom.map_lie A h f, map_neg, map_nsmul]
+      exact t.lie_h_f_nsmul
+  · refine Or.inr ⟨?_, ?_, ?_⟩
+    · apply hi
+      rw [map_zero]
+      exact hh
+    · apply hi
+      rw [map_zero]
+      exact he
+    · apply hi
+      rw [map_zero]
+      exact hf
+
 theorem fix_map_equivalence {L : Type*} [ComplexLie L] {M : Type*} [ComplexLie M] (A : L →ₗ⁅ℂ⁆ M)
     (hi : Function.Injective A) (x : L) :
     Submodule.map A.toLinearMap (lieFix x) = LinearMap.range A.toLinearMap ⊓ lieFix (A x) := by
   rw [← fix_preimage A hi x, Submodule.map_comap_eq] <;> exact inf_comm _ _
+
+theorem fix_push_dim {L : Type*} [ComplexLie L] {M : Type*} [ComplexLie M] (A : L →ₗ⁅ℂ⁆ M)
+    [FiniteDimensional ℂ L] [FiniteDimensional ℂ M] (hi : Function.Injective A) (x : L) :
+    finrank ℂ (lieFix x) ≤ finrank ℂ (lieFix (A x)) := by
+  rw [((lieFix x).equivMapOfInjective A.toLinearMap hi).finrank_eq]
+  exact Submodule.finrank_mono (fix_image_inclusion A x)
 
 theorem positive_push {L : Type*} [ComplexLie L] {M : Type*} [ComplexLie M] (A : L →ₗ⁅ℂ⁆ M) (h : L) :
     Submodule.map A.toLinearMap (Submodule.span ℂ (positive h)) ≤ Submodule.span ℂ (positive (A h)) := by

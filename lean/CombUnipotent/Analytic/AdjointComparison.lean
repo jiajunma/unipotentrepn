@@ -72,4 +72,44 @@ theorem exp_commute_lines {G : Type*} [Group G] [TopologicalSpace G] {L : Type*}
     have he := congrArg (fun g : G => g * k) (D.conjugate k (z • x))
     simpa only [map_smul, h, mul_inv_cancel_right, inv_mul_cancel_right] using he.symm
 
+theorem adjoint_unique {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) (B : G →* (L ≃ₗ[ℂ] L)) (hb : ∀ (k : G)
+    (x : L), D.exp (B k x) = k * D.exp x * k⁻¹) :
+    B = D.adj := by
+  apply MonoidHom.ext
+  intro k
+  apply LinearEquiv.ext
+  intro x
+  apply exp_line_unique D
+  apply Filter.Eventually.of_forall
+  intro z
+  calc
+    D.exp (z • (B k) x) = D.exp (B k (z • x)) := by rw [map_smul]
+    _ = k * D.exp (z • x) * k⁻¹ := hb k (z • x)
+    _ = D.exp ((D.adj k) (z • x)) := (D.conjugate k (z • x)).symm
+    _ = D.exp (z • (D.adj k) x) := by rw [map_smul]
+
+theorem compatible_fix_range {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
+    [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L →ₗ[ℂ] M)
+    (hc : ExpCompatible D E φ A) {k : G} (hk : k ∈ φ.ker) (x : L) :
+    A (D.adj k x - x) = 0 := by
+  rw [map_sub, sub_eq_zero]
+  apply exp_line_unique E
+  apply Filter.Eventually.of_forall
+  intro z
+  have hφk : φ k = 1 := by
+    simpa using hk
+  calc
+    E.exp (z • A (D.adj k x)) = E.exp (A (D.adj k (z • x))) := by
+      apply congrArg E.exp
+      simp only [map_smul]
+    _ = φ (D.exp (D.adj k (z • x))) := (hc _).symm
+    _ = φ (k * D.exp (z • x) * k⁻¹) :=
+      congrArg φ (D.conjugate k (z • x))
+    _ = φ (D.exp (z • x)) := by
+      simp only [map_mul, map_inv, hφk, inv_one, one_mul, mul_one]
+    _ = E.exp (A (z • x)) := hc _
+    _ = E.exp (z • A x) := by rw [map_smul]
+
 end BMSZ.Counting.Analytic
