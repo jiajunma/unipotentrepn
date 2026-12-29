@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 12 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 126 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 128 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -146,7 +146,8 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 | RG | P1 | [#28](https://github.com/jiajunma/unipotentrepn/issues/28) | Prove the Weyl stabilizer and regular direction facts for reductive flags | [#43](https://github.com/jiajunma/unipotentrepn/issues/43), [#153](https://github.com/jiajunma/unipotentrepn/issues/153) |
 | CTR | P1 | [#29](https://github.com/jiajunma/unipotentrepn/issues/29) | Prove the Harish-Chandra centre theorem in Verma normalization | [#28](https://github.com/jiajunma/unipotentrepn/issues/28) |
 | WCI | P1 | [#30](https://github.com/jiajunma/unipotentrepn/issues/30) | Prove Weyl invariance of finite tensor weight multisets | — |
-| OSC | P1 | [#31](https://github.com/jiajunma/unipotentrepn/issues/31) | Write distinct Weyl orbit sums as virtual finite characters | [#30](https://github.com/jiajunma/unipotentrepn/issues/30) |
+| DWM | P1 | [#155](https://github.com/jiajunma/unipotentrepn/issues/155) | Construct the finite simple modules of dominant integral highest weight on reductive flags | — |
+| OSC | P1 | [#31](https://github.com/jiajunma/unipotentrepn/issues/31) | Write distinct Weyl orbit sums as virtual finite characters | [#30](https://github.com/jiajunma/unipotentrepn/issues/30), [#28](https://github.com/jiajunma/unipotentrepn/issues/28), [#155](https://github.com/jiajunma/unipotentrepn/issues/155) |
 | HEX | P1 | [#32](https://github.com/jiajunma/unipotentrepn/issues/32) | Realize the finite length highest weight category and its Verma quotients | — |
 | TEX | P1 | [#33](https://github.com/jiajunma/unipotentrepn/issues/33) | Realize finite tensors and the character algebra action on highest weight classes | [#32](https://github.com/jiajunma/unipotentrepn/issues/32), [#30](https://github.com/jiajunma/unipotentrepn/issues/30) |
 | HCL | P1 | [#34](https://github.com/jiajunma/unipotentrepn/issues/34) | Classify simple highest weight modules with their normalized characters | [#32](https://github.com/jiajunma/unipotentrepn/issues/32), [#29](https://github.com/jiajunma/unipotentrepn/issues/29) |
