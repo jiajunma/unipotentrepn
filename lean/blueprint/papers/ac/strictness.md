@@ -28,6 +28,12 @@ $$
 $$
 The argument works more generally if $\mathfrak p_D=0$ at all relevant joint points, since the only missing skew block is then zero in the required grading. We use only $d\le1$ in (K).
 
+The Lean proof of [#390](https://github.com/jiajunma/unipotentrepn/issues/390) gives a criterion even without a nondegenerate image. For $g=f^*$ choose an inner inverse $q$ satisfying $gqg=g$ and write $r=qg$. For every skew $A$ put $b=Aq-\frac12 r^*Aq$. Then
+$$
+ Q(z,dy_f(b)y)=Q(z,Ay)-Q((1-r)z,A(1-r)y).
+$$
+Thus [the exact obstruction](../../../CombUnipotent/AC/DifferentialImage.lean) is the restriction of $(z,y)\mapsto Q(z,Ay)$ to $D\times D$. In normalized gradings the [averaging operator](../../../CombUnipotent/AC/PolarDifferential.lean) sends $b$ to $(b-S_VbS_W)/2$. For [small excess](../../../CombUnipotent/AC/SmallExcess.lean), the target shape and just the **upper** rank inequalities on the source imply the direct sum $V=\operatorname{im} f\oplus D$. If $D=\mathbf C u$, write $Au=fx+cu$. Then $Q(Au,u)=Q(u,Au)=cQ(u,u)$, so both terms vanish by skewness. This proof includes $u=0$. The formal surjectivity result ends at the differential. K2 still requires the local algebra on modules.
+
 ## K2. Exactness at the top for arbitrary nilpotent layers
 
 Fix a point $x_0$ of the target top and choose a product $q$ of minors of the powers of $x$ nonzero there, certifying every required lower bound $r_j$. Use $q=1$ for a vacuous list. In the inverse image of $\{q\ne0\}$ the condition $y\in\overline{\mathcal O'}$ forces the exact target shape by J1. All closed points there with $y$ in the source support satisfy K1. If there are none, every module below supported on that inverse image vanishes there by the maximal ideal test.

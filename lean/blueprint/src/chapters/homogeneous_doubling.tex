@@ -84,3 +84,88 @@ from a single map in the corrected polarization.
   precisely in the two-test case of zero excess. It also asks
   for vanishing on the opposite sector for both twists.
 \end{definition}
+
+\begin{lemma}[Two consecutive incidences with a prescribed signature]
+  \label{lem:hom_double_route}
+  \lean{BMSZ.Homogeneous.through, BMSZ.Homogeneous.descent_source_label, BMSZ.Homogeneous.base_point}
+  \lean{BMSZ.Homogeneous.grows, BMSZ.Homogeneous.grows_iff, BMSZ.Homogeneous.cuts_iff}
+  \lean{BMSZ.Homogeneous.through_grows, BMSZ.Homogeneous.through_grows_eq, BMSZ.Homogeneous.balanced_signature}
+  \lean{BMSZ.Homogeneous.cm_cut, BMSZ.Homogeneous.through_cuts}
+  \lean{BMSZ.Homogeneous.passes, BMSZ.Homogeneous.passes_iff, BMSZ.Homogeneous.fixed_incidence}
+  \lean{BMSZ.Homogeneous.joint_path}
+  \leanok
+  Keep the dimensions and good descent of
+  Lemma~\ref{lem:hom_double_second}. For a source diagram $E$,
+  target diagram $Z$ and intermediate signature $p$, let
+  $u_p(E,Z)$ be one if there is an intermediate signed diagram
+  $F$ of the prescribed type, shape and signature with
+  $Z\to F\to E$, and zero otherwise. This is equivalent to
+  incidence at both steps for the actual two moment maps.
+  Diagrams are taken up to trailing zero rows.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A descent $F\to E$ recovers $F$ with its first row group
+  removed by subtracting a pair $a$ from the first group of
+  $E$. The two coordinates of $a$ sum to the defect. At
+  defect zero, the first group of $F$ is $p$ minus the
+  signature obtained by lengthening every row of $E$.
+  Both coordinates must be nonnegative and the new pair must
+  have the required parity or balance. At defect one the first
+  two columns of the intermediate orbit agree. Thus the new
+  group is zero, and one available signed unit is removed
+  from $E$. These descriptions are reversible. Apply the
+  incidence criterion to both steps using equality of the
+  padded column functions. The second descent determines at
+  most one predecessor at the fixed signature.
+\end{proof}
+
+\begin{lemma}[Coefficients in all four rows of Proposition 10.5]
+  \label{lem:hom_double_count}
+  \lean{BMSZ.Homogeneous.rankUnit, BMSZ.Homogeneous.rankUnit_disjoint, BMSZ.Homogeneous.single_coordinate}
+  \lean{BMSZ.Homogeneous.cut_choice, BMSZ.Homogeneous.split_coordinate, BMSZ.Homogeneous.remove_recover}
+  \lean{BMSZ.Homogeneous.cut_coordinate}
+  \lean{BMSZ.Homogeneous.naive_second_coordinate, BMSZ.Homogeneous.finish_coordinate, BMSZ.Homogeneous.quaternionic_coordinate}
+  \lean{BMSZ.Homogeneous.orthogonal_coordinate}
+  \lean{BMSZ.Homogeneous.cm_grows, BMSZ.Homogeneous.second_label_unique, BMSZ.Homogeneous.paired_cut_coordinate}
+  \lean{BMSZ.Homogeneous.paired_naive_coordinate}
+  \lean{BMSZ.Homogeneous.bd_count, BMSZ.Homogeneous.cm_count}
+  \lean{BMSZ.Homogeneous.middleSignatures, BMSZ.Homogeneous.cstar_count, BMSZ.Homogeneous.dstar_count}
+  \lean{BMSZ.Homogeneous.signed_count}
+  \lean{BMSZ.Homogeneous.induction_columns, BMSZ.Homogeneous.double_support}
+  \lean{BMSZ.Homogeneous.situation_at, BMSZ.Homogeneous.induced_supported, BMSZ.Homogeneous.route_coefficient}
+  \leanok
+  \uses{lem:hom_double_route}
+  Assume that the intermediate shape $\lambda$ has size
+  $N\geq 2$, even in the quaternionic cases. The final space has
+  the source type and signature increased by $(\kappa,\kappa)$.
+  Let $d=\dim V-\sum_{i\geq 2}\lambda_i$ in column notation.
+  Write $a=2$ in types $C,\widetilde C$ with $d=0$, and $a=1$
+  otherwise. Let $r=2$ in types $B,D$, and $r=1$ otherwise.
+  At the actual source and final orbit indices,
+  \[
+    a\sum_p u_p(E,Z)
+      = r\,\operatorname{Ind}_{\kappa}(E)(Z).
+  \]
+  The sum is over all prescribed intermediate signatures.
+  The induction map is the signed map of (9.36)--(9.37).
+  Its support lies in the specified final orbit set.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In $B,D$ the second step cuts a signed unit from the first
+  group inserted at the first step. At a given signature the
+  two deletions have distinct outputs. Summing the two
+  possible residual signs over the signatures gives twice the
+  induced cycle. In $C,\widetilde C$ both tests have the same
+  intermediate signature. With zero defect the contribution
+  is doubled. With defect one each available cut occurs once
+  in the sum, since its sign is recovered from the remaining
+  first row group. Both quaternionic steps are naive. Apply the
+  equal-pair calculation for $D^*$ and sum over the even splits
+  for $C^*$. These pointwise calculations include all failed
+  incidence tests. The support assertion follows from the signed
+  induction rule and the fact that the collapsed first three
+  columns depend only on the first source column and the flag
+  dimension, leaving the remaining column function unchanged.
+\end{proof}

@@ -63,7 +63,6 @@ theorem combined_core (z : LocalAssumptions (combinedList b t h c)) :
   __ := z
   primitive := vacant.primitive
   przebinda := vacant.przebinda
-  jointHowe := vacant.jointHowe
   smoothVectors := vacant.smoothVectors
   characterIndependent _ e := z.characterIndependent _ (.inl e)
   characterAdditive _ e := z.characterAdditive _ (.inl e)

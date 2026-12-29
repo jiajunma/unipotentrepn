@@ -2662,3 +2662,139 @@ every matching pair from triangular coefficients on the oscillator.
   entire algebra. Evaluation at the empty parameter identifies
   the scalar in any realization.
 \end{proof}
+
+\section{The native row and the singleton bound}
+
+\begin{lemma}[Infinitesimal character on a history]
+  \label{lem:st_native_chi}
+  \lean{BMSZ.Theory.Paper.Howe.nativeModel, BMSZ.Theory.Paper.Howe.algebraAt, BMSZ.Theory.Paper.Howe.centerAt}
+  \lean{BMSZ.Theory.Paper.Howe.firstPair, BMSZ.Theory.Paper.Howe.weak_left, BMSZ.Theory.Paper.Howe.weak_right}
+  \lean{BMSZ.Theory.Paper.Howe.targetDiff, BMSZ.Theory.Paper.Howe.sourceDiff, BMSZ.Theory.Paper.Howe.target_compatible}
+  \lean{BMSZ.Theory.Paper.Howe.source_compatible, BMSZ.Theory.Paper.Howe.actionDiff, BMSZ.Theory.Paper.Howe.action_compatible}
+  \lean{BMSZ.Theory.Paper.Howe.push_character, BMSZ.Theory.Paper.Howe.match_character, BMSZ.Theory.Paper.Howe.operation_square}
+  \lean{BMSZ.Theory.Paper.Howe.beforeCover, BMSZ.Theory.Paper.Howe.row_delete, BMSZ.Theory.Paper.Howe.full_step_character}
+  \lean{BMSZ.Theory.Paper.Howe.spectral_step, BMSZ.Theory.Paper.Howe.centerOn, BMSZ.Theory.Paper.Howe.harishOn}
+  \lean{BMSZ.Theory.Paper.Howe.prior_inf, BMSZ.Theory.Paper.Howe.AlongCenters, BMSZ.Theory.Paper.Howe.history_character}
+  \uses{lem:st_hc_initial,thm:st_hc_real,lem:st_orbit_data,thm:ten_10_7}
+  \leanok
+  On each row choose a Harish--Chandra realization of the invariant
+  center for the complex envelope of the actual real velocities.
+  Require the joint triangular coefficients and target-to-source
+  image containment on one normalized oscillator per edge.
+  For every choice of normalized oscillators in the smooth tower
+  the last full action has the prescribed infinitesimal character.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differentiate the two weak actions on their own generating
+  curves. Uniqueness and generation make continuous equivariant
+  maps intertwiners of the algebra actions. Start with the scalar
+  center in dimension at most one. At a step identify the cover
+  and triangular realization for the tail using the equality of
+  kinds. The two row signs have square one, hence zero derivative.
+  Apply the spectral comparison with the neutral deletion of this
+  diagram, and use the source transpose on the full invariant center.
+  Pass from the quotient to the chosen representative by the actual
+  twisted comparison map. Iterate along the deletions of this painting.
+\end{proof}
+
+\begin{lemma}[A single available coefficient]
+  \label{lem:st_visible_single}
+  \lean{BMSZ.Theory.Paper.Howe.singleton_maximal, BMSZ.Theory.Paper.Howe.singleton_simple}
+  \uses{lem:st_projection_kernel,lem:st_rank_one}
+  \leanok
+  Suppose an action has the ascending chain condition on closed
+  invariant subspaces, has cycle bounded above by a single marked
+  generator, and has nonzero cycle on every simple quotient of such
+  a subspace. If nonzero, the action is irreducible and attains its
+  upper bound.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose any maximal proper closed invariant subspace. Project the
+  original space openly onto the corresponding layer. By exactness
+  and effectivity the cycle of this simple quotient lies between
+  zero and the generator. As it is nonzero it equals the generator.
+  The kernel has zero cycle. A nonzero kernel would in turn admit
+  a simple quotient, necessarily with zero cycle. Thus every maximal
+  proper closed invariant subspace is zero. Every proper closed
+  invariant subspace lies in one of these by the chain condition.
+\end{proof}
+
+\begin{lemma}[Annihilators of simple quotients]
+  \label{lem:st_quotient_chi}
+  \lean{BMSZ.Theory.Paper.Howe.quotient_smooth, BMSZ.Theory.Paper.Howe.quotient_character, BMSZ.Theory.Paper.Howe.iterated_character}
+  \lean{BMSZ.Theory.Paper.Howe.quotient_primitive, BMSZ.Theory.Paper.Howe.history_primitive}
+  \uses{lem:st_native_chi,lem:st_support_detection,thm:st_orbit_upper}
+  \leanok
+  Under the hypotheses of Lemma~\ref{lem:st_native_chi} the
+  character acts on every open Hausdorff quotient, in particular on
+  every terminal integral action. Assume the BK annihilator and
+  Vogan open support assertions for this orbit and center. Every
+  simple quotient then has the prescribed annihilator on both the
+  smooth and compact-finite modules and has nonzero cycle. This
+  applies to each nonzero integral realization.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Smoothness and the Fréchet topology descend along the open
+  quotient. Commutation with the differential and surjectivity
+  give the character. The upper estimate gives boundedness,
+  so BK applies. Density gives equality of the two annihilators.
+  Vogan's point in the support of a good filtration forces a
+  nonzero weak coefficient. A nonzero terminal integral action is
+  simple by the positive head argument.
+\end{proof}
+
+\begin{theorem}[Integral comparison at a singleton]
+  \label{thm:st_occupied}
+  \lean{BMSZ.Theory.Paper.Howe.singleton_full, BMSZ.Theory.Paper.Howe.singleton_projection, BMSZ.Theory.Paper.Howe.singleton_integral}
+  \lean{BMSZ.Theory.Paper.Howe.star_generator, BMSZ.Theory.Paper.Howe.two_quasi, BMSZ.Theory.Paper.Howe.two_generator}
+  \lean{BMSZ.Theory.Paper.Howe.aligned_singleton, BMSZ.Theory.Paper.Howe.history_detects, BMSZ.Theory.Paper.Howe.history_terminal}
+  \lean{BMSZ.Theory.Paper.Howe.history_singleton}
+  \uses{lem:st_visible_single,lem:st_native_chi,thm:st_terminal,thm:st_polar_tower}
+  \leanok
+  For an extended painting with one marked generator, assume detection
+  of the simple factors on the final full row. Nonvanishing of any
+  terminal integral realization implies equality of the labels and
+  both marked cycles. Each open projection onto that realization
+  is an isomorphism. The full action is simple, genuine, unitarizable
+  and has the prescribed order. One can use compact phase alignment
+  for nonvanishing. The character hypotheses above and the two
+  primitive ideal assertions imply detection and identify the
+  annihilator. For arbitrary paintings the terminal support test
+  still suffices under these latter hypotheses.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The actual full row satisfies the chain condition and the upper
+  estimate. It surjects onto the nonzero integral object. Apply
+  Lemma~\ref{lem:st_visible_single} and use irreducibility on the
+  kernel of any specified open projection. Transport the form and
+  bound through that isomorphism. To obtain detection, restrict
+  the character to each subquotient, then apply BK and Vogan as
+  in Lemma~\ref{lem:st_quotient_chi}. For many markings use the
+  support argument of Theorem~\ref{thm:st_terminal} instead.
+\end{proof}
+
+\begin{corollary}[Two real steps]
+  \label{cor:st_two_occupied}
+  \lean{BMSZ.Theory.Paper.Howe.two_occupied, BMSZ.Theory.Paper.Howe.two_agree, BMSZ.Theory.Paper.Howe.two_history}
+  \uses{thm:st_occupied,thm:st_polar_kinds,thm:st_polar_family}
+  \leanok
+  At height two in type $D^*$, in type $D$ with equal signature
+  entries, and in type $M$ with unequal row lengths and matching
+  adjacent signs, nonvanishing and the singleton bound are unconditional.
+  The conclusions of Theorem~\ref{thm:st_occupied} follow under
+  detection, with the same separate assumptions for the annihilator.
+\end{corollary}
+\begin{proof}
+  \leanok
+  At every height each quaternionic algorithm gives the positive
+  marking of a single signed diagram. For two ordinary orthogonal
+  rows the first tested pair of lengths starts at the second row.
+  For two metaplectic rows it starts at the first and the lengths
+  are distinct. Thus the ordinary quasi-distinguished test gives a
+  singleton. The compact phase calculation in each of the stated
+  cases gives the nonzero integral action.
+\end{proof}

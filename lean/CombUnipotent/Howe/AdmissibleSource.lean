@@ -1,4 +1,5 @@
-import CombUnipotent.Howe.Consequences
+import CombUnipotent.Howe.Descent
+import CombUnipotent.Howe.Harmonics
 
 /-!
 # The open joint theorem for a compact-admissible source

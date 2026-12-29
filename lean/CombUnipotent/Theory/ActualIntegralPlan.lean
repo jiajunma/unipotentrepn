@@ -37,7 +37,8 @@ theorem actual (hd : 2 ≤ (L.obj p).sig.dim) :
   obtain ⟨_,hp,r⟩ := prev.verified.1.induction
   have row := GoodTower.selected m p
   obtain ⟨hA,hS,⟨th⟩,_⟩ :=
-    (row.data (m.stages p) (m.stages p.tail) prev).large hd
+    (row.data (m.stages p) (m.stages p.tail) prev
+      (Paper.Howe.cycle_assignment m (m.plan.history p.tail))).large hd
   have c := row.characters.actions (L.labels p) (L.labels p.tail) hd hA hS
   exact (m.plan.next p).actual_real_forms _ th c (row.large hd).2.1 hp r
     (prev.verified.1.unique r)

@@ -1,3 +1,4 @@
+import CombUnipotent.Analysis.NativeTheta
 import CombUnipotent.Howe.RelationSmooth
 import CombUnipotent.Howe.Native
 import CombUnipotent.Analysis.NativeQuotient
