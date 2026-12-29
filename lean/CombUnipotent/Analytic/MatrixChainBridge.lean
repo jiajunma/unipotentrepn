@@ -87,4 +87,50 @@ theorem matrix_chain_preserves_nilpotence {ι : Type*} [Fintype ι] [DecidableEq
     refine ⟨n, ?_⟩
     rw [← he X, ← map_pow, hn, map_zero]
 
+theorem matrix_chain_nilpotent_iff {ι : Type*} [Fintype ι] [DecidableEq ι] (X : Matrix ι ι ℂ) :
+    IsNilpotent (Matrix.toLin' X) ↔ IsNilpotent X := by
+  let A := (Matrix.toLinAlgEquiv' : Matrix ι ι ℂ ≃ₐ[ℂ] Module.End ℂ (ι → ℂ))
+  change IsNilpotent (A X) ↔ IsNilpotent X
+  constructor
+  · rintro ⟨k, hk⟩
+    refine ⟨k, A.injective ?_⟩
+    rw [map_pow, map_zero]
+    exact hk
+  · rintro ⟨k, hk⟩
+    refine ⟨k, ?_⟩
+    rw [← map_pow, hk, map_zero]
+
+theorem matrix_chain_fix_image {ι : Type*} [Fintype ι] [DecidableEq ι] (X : Matrix ι ι ℂ) :
+    (lieFix X).map (Matrix.toLin' : Matrix ι ι ℂ ≃ₗ[ℂ] Module.End ℂ (ι → ℂ)).toLinearMap = ker
+      (Neutral.difference (Matrix.toLin' X) (Matrix.toLin' X)) := by
+  let L := (@lieEquivMatrix' ℂ _ ι _ _).symm
+  ext Z
+  constructor
+  · rintro ⟨Y, hY, rfl⟩
+    change ⁅X, Y⁆ = 0 at hY
+    change ⁅L X, L Y⁆ = 0
+    rw [← L.map_lie, hY, map_zero]
+  · intro hZ
+    obtain ⟨Y, rfl⟩ := L.surjective Z
+    refine ⟨Y, ?_, rfl⟩
+    change ⁅L X, L Y⁆ = 0 at hZ
+    rw [← L.map_lie] at hZ
+    change ⁅X, Y⁆ = 0
+    apply L.injective
+    change L ⁅X, Y⁆ = L 0
+    rw [map_zero]
+    exact hZ
+
+theorem matrix_chain_action_iff {ι : Type*} [Fintype ι] [DecidableEq ι] (X : Matrix ι ι ℂ) (Y :
+    Matrix ι ι ℂ) (u : (Matrix ι ι ℂ)ˣ) :
+    Y = unitAdj (Matrix ι ι ℂ) u X ↔ (u : Matrix ι ι ℂ) * X = Y * (u : Matrix ι ι ℂ) := by
+  change Y = (u : Matrix ι ι ℂ) * X * (↑(u⁻¹) : Matrix ι ι ℂ) ↔ _
+  constructor
+  · intro h
+    rw [h]
+    simp [mul_assoc]
+  · intro h
+    rw [h]
+    simp [mul_assoc]
+
 end BMSZ.Counting.Analytic
