@@ -4728,3 +4728,74 @@
   in the chosen basis. Its power has the corresponding powers
   of the weights on the diagonal. Apply symmetry of the pairing.
 \end{proof}
+
+
+\begin{lemma}[Individual lattice directions]
+  \label{lem:av_lattice_moment}
+  \lean{BMSZ.Counting.Continuation.AV.OrbitCharacters.test, BMSZ.Counting.Continuation.AV.Flag.Roots.orbitDiff, BMSZ.Counting.Continuation.AV.Flag.Roots.orbitDiff_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.orbitDiff_central, BMSZ.Counting.Continuation.AV.Flag.Roots.power_reflect, BMSZ.Counting.Continuation.AV.Flag.Roots.power_invariant, BMSZ.Counting.Continuation.AV.Flag.Roots.lattice_moment}
+  \leanok
+  \uses{lem:av_trace_symbol,thm:av_character_invariant}
+  Let $t(f)=\sum_{w\in W}(f(w\mu)-f(w\nu))$ with
+  $\chi_\mu=\chi_\nu$. Assume $t$ kills degrees below $d$.
+  If distinct orbit sums on $Q$ are virtual characters,
+  then $t(\xi\mapsto \xi(H_\delta^K)^d)=0$ for every $\delta\in Q$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The function of $\delta$ on the left is Weyl invariant by
+  self-adjointness of simple reflections and reindexing the sum.
+  Its sum on any finite weight multiset is zero by the trace
+  formula and invariance of the central character. Extend the
+  function linearly to the group algebra and evaluate it on the
+  sum of the distinct members of an orbit. The result is zero
+  and the orbit cardinality is nonzero in $\mathbb C$.
+\end{proof}
+
+\begin{lemma}[Polarization and the linear centre]
+  \label{lem:av_all_moments}
+  \lean{BMSZ.Counting.Continuation.AV.Powers.one_factor, BMSZ.Counting.Continuation.AV.Powers.mixed_powers, BMSZ.Counting.Continuation.AV.Powers.word_of_powers, BMSZ.Counting.Continuation.AV.Flag.Roots.central_letter, BMSZ.Counting.Continuation.AV.Flag.Roots.central_value, BMSZ.Counting.Continuation.AV.Flag.Roots.central_equal, BMSZ.Counting.Continuation.AV.Flag.Roots.central_factor, BMSZ.Counting.Continuation.AV.Flag.Roots.latticeEval, BMSZ.Counting.Continuation.AV.Flag.Roots.append_lattice, BMSZ.Counting.Continuation.AV.Flag.Roots.mixed_moments, BMSZ.Counting.Continuation.AV.Flag.Roots.all_moments}
+  \leanok
+  \uses{lem:av_lattice_moment,lem:av_coroot_span}
+  Under the virtual character hypothesis, equal central
+  characters imply equality of the two orbit sums of every
+  product of Cartan linear functions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Induct on the number of factors $d$. The preceding result
+  treats pure powers from $Q$. To obtain mixed products replace
+  $x$ by $x+ny$ in the last $k+1$ equal factors, keeping all
+  other factors fixed. The polynomial in $n$ vanishes on the
+  nonnegative integers. Its linear coefficient gives $k+1$
+  times the required product with one new factor $y$.
+  This step uses only addition in the lattice.
+
+  A Cartan letter is a linear combination of coroots and
+  central directions. Each coroot is a multiple of a lattice
+  direction. A central direction has constant value on both
+  orbits by evaluating the corresponding central generator.
+  Pull out that constant and apply the induction hypothesis.
+  This also covers flags of semisimple rank zero.
+\end{proof}
+
+\begin{theorem}[Central characters from finite highest weights]
+  \label{thm:av_centre_theorem}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.orbit_test, BMSZ.Counting.Continuation.AV.Flag.Roots.character_separates, BMSZ.Counting.Continuation.AV.Flag.Roots.centre_of_characters, BMSZ.Counting.Continuation.AV.Flag.Roots.allIntegral, BMSZ.Counting.Continuation.AV.Flag.Roots.fullWeights, BMSZ.Counting.Continuation.AV.Flag.Roots.centre_theorem, BMSZ.Counting.Continuation.AV.Flag.Roots.centre_orbits}
+  \leanok
+  \uses{lem:av_all_moments,thm:av_orbit_characters,thm:av_root_geometry,thm:av_normalized_centre}
+  The centre of the enveloping algebra acts on Verma modules by
+  the unique characters parametrized by Weyl orbits, for all
+  complex parameters in the normalization of Counting §3.2.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The integral weights form the largest admissible lattice by
+  the signed coroot action. Take its root sublattice.
+  Finite highest weight modules supply its virtual orbit sums.
+  The preceding calculation gives equal sums of all products of
+  linear forms. On the union of the two finite orbits, products
+  of affine linear forms interpolate each indicator function.
+  The orbit multisets, with stabilizer multiplicities, therefore
+  agree. Membership of $\nu$ in its own orbit gives $w\mu=\nu$.
+  The converse is Weyl invariance.
+\end{proof}
