@@ -2847,6 +2847,9 @@ import CombUnipotent.Annihilator.BorelEigenline
 import CombUnipotent.Annihilator.BorelExtension
 import CombUnipotent.Annihilator.BorelTrace
 import CombUnipotent.Annihilator.BorelSign
+import CombUnipotent.Annihilator.WeightTwo
+import CombUnipotent.Annihilator.RootLine
+import CombUnipotent.Annihilator.CorootUnique
 import CombUnipotent.Annihilator.Characters
 import CombUnipotent.Annihilator.OrbitPartition
 import CombUnipotent.Annihilator.OrbitElimination

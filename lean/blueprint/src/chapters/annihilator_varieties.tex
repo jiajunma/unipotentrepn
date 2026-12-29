@@ -1261,6 +1261,33 @@
   number of steps. Pass to the additive subgroup.
 \end{proof}
 
+\begin{lemma}[Root lines and the normalization of the coroot]
+  \label{lem:av_root_line}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.ef_two, BMSZ.Counting.Continuation.AV.Flag.opposite_bracket, BMSZ.Counting.Continuation.AV.Flag.root_line_of_triple}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.root_line, BMSZ.Counting.Continuation.AV.Flag.Roots.bracket_coroot, BMSZ.Counting.Continuation.AV.Flag.Roots.coroot_unique}
+  \leanok
+  \uses{lem:av_root_integer,def:av_highest}
+  All adjoint vectors of a given positive root $\alpha$ lie on a
+  single line. The bracket of any two vectors of opposite roots
+  $\alpha,-\alpha$ is proportional to the specified coroot.
+  Thus the bracket condition and $\alpha(\check\alpha)=2$
+  determine the coroot in the full Cartan.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take a normalized triple and write $E,F$ for the raising
+  and lowering operators. On a vector $x$ of weight two killed
+  by $EF$, the commutator relations give
+  $FE^{i+1}x=-(i+1)(i+2)E^ix$. The last nonzero power would
+  contradict this identity. Now $Fx$ for a vector of root
+  $\alpha$ centralizes the Cartan and therefore lies in it.
+  Hence $EFx$ is a multiple of the raising vector. Subtract
+  the matching multiple of that vector and use injectivity.
+  Exchange the two vectors and negate the coroot for the
+  opposite line. Bilinearity gives proportionality, and
+  evaluation at $\alpha$ fixes the coefficient.
+\end{proof}
+
 \begin{lemma}[Generation by ambient simple reflections]
   \label{lem:av_generated}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_add, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_neg_left, BMSZ.Counting.Continuation.AV.Flag.Roots.extend_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.fixes_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.generated}
