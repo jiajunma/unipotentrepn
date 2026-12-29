@@ -1650,6 +1650,46 @@
   and $\alpha$ pairs integrally with $z$.
 \end{proof}
 
+\begin{lemma}[Real tests at a complex weight]
+  \label{lem:av_complex_walls}
+  \lean{BMSZ.Counting.Continuation.AV.RealWall.avoid_slope, BMSZ.Counting.Continuation.AV.RealWall.shift_gap, BMSZ.Counting.Continuation.AV.RealWall.finite_crossings, BMSZ.Counting.Continuation.AV.RealWall.project_change}
+  \lean{BMSZ.Counting.Continuation.AV.RealWall.normal_change, BMSZ.Counting.Continuation.AV.RealWall.normal_transport, BMSZ.Counting.Continuation.AV.RealWall.normal_product, BMSZ.Counting.Continuation.AV.RealWall.next_level}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.wallValue, BMSZ.Counting.Continuation.AV.Flag.Roots.wallValue_eq, BMSZ.Counting.Continuation.AV.Flag.Roots.wallValue_neg, BMSZ.Counting.Continuation.AV.Flag.Roots.wallValue_change, BMSZ.Counting.Continuation.AV.Flag.Roots.wallValue_transport, BMSZ.Counting.Continuation.AV.Flag.Roots.wallValue_finite}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.incident_base, BMSZ.Counting.Continuation.AV.Flag.Roots.wall_increment, BMSZ.Counting.Continuation.AV.Flag.Roots.separate_walls}
+  \leanok
+  \uses{lem:av_affine_group,lem:av_regular_shift,lem:av_distinct}
+  For each complex weight $z$ there are $t\in\mathbb R$ and
+  a weight $o$ such that for $P(u)=\Re u+t\Im u$ all the tests
+  \[
+    v_{\alpha,k}(x)=
+    \frac{P(L_{\alpha,k}(x))}{P(L_{\alpha,k}(o))}
+  \]
+  are defined and pairwise distinct as functions. They are all
+  nonnegative at $z$. Their zeros
+  there are exactly the affine root hyperplanes containing $z$.
+  At every weight only finitely many tests are negative.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Avoid the countably many slopes $-\Re u/\Im u$ with
+  $u=L_{\alpha,k}(z)$ and $\Im u\ne0$. Set
+  $o=z+e\sigma$ for the positive root sum $\sigma$.
+  For each $\alpha$, the number $P(z(\check\alpha))$ increases
+  by $e\sigma(\check\alpha)$, since the latter pairing is integral.
+  Choose $e>0$ small enough that none of these finitely many
+  numbers reaches the next strictly larger integer. The empty
+  root system allows any $e>0$. This proves the sign and zero
+  assertions. A negative test at $x$ has integer level between
+  the two real evaluations at $x$ and $o$.
+
+  Suppose two normalized tests coincide. Subtract their values
+  at zero and evaluate the differences on each of the two roots.
+  Integrality removes the imaginary parts. Multiplying the two
+  resulting equalities gives Cartan product four. The roots
+  agree by Lemma~\ref{lem:av_distinct}, and the denominators
+  agree by evaluation on that root. The levels are then equal.
+\end{proof}
+
 \begin{lemma}[Generation by ambient simple reflections]
   \label{lem:av_generated}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_add, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_neg_left, BMSZ.Counting.Continuation.AV.Flag.Roots.extend_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.fixes_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.generated}

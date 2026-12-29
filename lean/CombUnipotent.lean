@@ -2972,6 +2972,12 @@ import CombUnipotent.Annihilator.AffineMirror
 import CombUnipotent.Annihilator.MirrorTransport
 import CombUnipotent.Annihilator.WeightOrigin
 import CombUnipotent.Annihilator.RootTranslations
+import CombUnipotent.Annihilator.RealWall
+import CombUnipotent.Annihilator.NormalScale
+import CombUnipotent.Annihilator.NextLevel
+import CombUnipotent.Annihilator.MirrorValues
+import CombUnipotent.Annihilator.IncidentBase
+import CombUnipotent.Annihilator.WallSeparation
 import CombUnipotent.Annihilator.RootReflection
 import CombUnipotent.Annihilator.RootImages
 import CombUnipotent.Annihilator.WallSystem
