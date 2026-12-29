@@ -23,4 +23,11 @@ theorem signature_zero_ideal_iff {s : Signature} {xs : DualPart} (ho : DualOrbit
     (signature_kernel_character ho hd)]
   exact augmentation_action_iff d
 
+theorem zero_weight_ideal_iff {f : Family} {n : ℕ} {l : List ℤ} (hw : ∀ x : f.Lie n, Family.weight
+    l x = 0) (χ : TypeAPacket.Character (f.U n)) (hk : f.kernel n l = fixedKernel χ) {V : Type}
+    [AddCommGroup V] [Module ℂ V] (d : f.U n →ₐ[ℂ] Module.End ℂ V) :
+    orbitIdeal (orbitCharacter χ) ≤ Annihilator.ideal d ↔ ∀ x : f.Lie n, d (ι ℂ x) = 0 := by
+  rw [orbitIdeal_augmentation hw χ hk]
+  exact augmentation_action_iff (f := f) (n := n) d
+
 end BMSZ.Theory.Paper.JAMS.Family
