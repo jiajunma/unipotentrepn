@@ -27,7 +27,7 @@ variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     [B₀ : BMSZ.LocalAssumptions.FunctorTest Z P U c]
     [N : BMSZ.LocalAssumptions.VermaNumbers Z]
     [BG : BMSZ.LocalAssumptions.ProjectiveReal Z P U c]
-    [W : BMSZ.LocalAssumptions.WallNumbers Z Q] [D₀ : BMSZ.LocalAssumptions.Duflo Z]
+    [D₀ : BMSZ.LocalAssumptions.Duflo Z]
     [Tw : BMSZ.LocalAssumptions.Twisting Z]
     (q : Q.Q) (hr : R.RegularWeight (lam+q.val)) (hd : R.DominantWeight (lam+q.val))
 
@@ -41,7 +41,7 @@ the two-sided span of the given double cell. -/
 def selected (X : RealLabels S J) (k : R.weyl) : Set (labels X c lam q) :=
   {i | matchedCell c lam Z P q hr hd i ⊆ doubleSet c lam Z P k}
 
-omit W BG B₀ in
+omit BG B₀ in
 theorem selected_eq (k : R.weyl) :
     selected c lam Z P q hr hd X k =
       matchIndex (X := X) c lam Z P q hr hd ⁻¹' doubleSet c lam Z P k := by
@@ -57,7 +57,7 @@ theorem selected_eq (k : R.weyl) :
 def doubleSpan (k : R.weyl) : Submodule ℂ (Coh (U.product.system c.χ lam)) :=
   basal (V := Coh (U.product.system c.χ lam)) (U.regularBasis c lam Z P q hr) (selected c lam Z P q hr hd X k)
 
-include W BG in
+include BG in
 theorem lemma_4_8 (k : R.weyl) (g : R.integralGroup lam) :
     ∀ x ∈ U.doubleSpan c lam Z P q hr hd k,
       U.product.integralAction c lam g x ∈ U.doubleSpan c lam Z P q hr hd k := by
@@ -97,7 +97,7 @@ theorem embedding [Fintype (R.integralGroup lam)] (k : R.weyl) :
   exact (e x.val).symm.trans ((congrArg (Z.integralBlock P c lam).first
     (congrFun hxy i)).trans (e y.val))
 
-include W BG in
+include BG in
 theorem lemma_4_12 (i : labels X c lam q) :
     ∃! L : Set R.weyl, (∃ k, L = Z.doubleCell P c lam k) ∧
       ∀ j ∈ cell (V := Coh (U.product.system c.χ lam)) (U.product.integralAction c lam)

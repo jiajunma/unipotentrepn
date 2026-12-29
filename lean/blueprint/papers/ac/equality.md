@@ -139,7 +139,7 @@ As a shorter implementation one can sum all weak coordinates with any strictly p
 
 | Required conclusion | Source of the data | What to verify when joining the models |
 |---|---|---|
-| Geometric upper bound | [J1–J6](regular.md), [V1–V7](passage.md), [P1–P7](annihilator.md) | Compact-finite action on the actual covers, same good filtration or comparison of classes, both projections and the annihilator version of the bound. |
+| Geometric upper bound | [J1–J6](regular.md), [V1–V7](passage.md), [IT1–IT4](ideal-transfer.md) | Compact-finite action on the actual covers, same good filtration or comparison of classes, both projections and the annihilator version of the bound. |
 | Matching indices | [T3–T6](doubling.md), [the actual tests](../../../CombUnipotent/Analysis/IntegralTenth.lean) | Reindex by size alone. Evaluate the orbit assignments using the prescribed target shape. Include the outside determinant only on the analytic comparison side. |
 | Analytic sections | [E2–E3](#e2-corrected-analytic-estimates), [C3](compact.md#c3-compact-finite-normalized-sections) | Check the common dual pair and Haar measures, the embedding of each block, the normalized scalar and the full space of compact-finite sections. |
 | Vanishing on $J$ | [E4](#e4-the-smaller-quotient-has-zero-top-class) | Restrict all maps to compact-finite vectors, then use the size of the very last moment. |

@@ -1,4 +1,5 @@
 import CombUnipotent.Annihilator.PositiveClass
+import CombUnipotent.Annihilator.HighMatrix
 import CombUnipotent.Annihilator.RealCut
 
 /-! # The real simple basis at a regular character -/
