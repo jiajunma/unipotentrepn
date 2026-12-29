@@ -13,6 +13,10 @@ open LieModule Module Filter Topology
 open scoped Real
 attribute [local instance] BMSZ.Counting.Analytic.assocComplexLie
 
+theorem regular_action_conjugation {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] (u : Rˣ) (x v : R) :
+    unitAdj R u (leftOp x v) = leftOp (unitAdj R u x) (unitAdj R u v) ∧ unitAdj R u (rightOp x v) = rightOp (unitAdj R u x) (unitAdj R u v) := by
+  exact ⟨unit_conjugate_product u x v, unit_conjugate_product u v x⟩
+
 theorem regular_nilpotent_iff {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] (x : R) :
     IsNilpotent (leftOp x) ↔ IsNilpotent x := by
   constructor
@@ -28,5 +32,13 @@ theorem regular_nilpotent_iff {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] (
     intro v
     change (leftOp x ^ n) v = 0
     rw [leftOp_pow, hn, zero_mul]
+
+theorem regular_line_endpoints {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] (u : Rˣ) :
+    (0 : ℂ) ∉ singularParameters (1 - (u:R)) ∧ (1 : ℂ) ∉ singularParameters (1 - (u:R)) := by
+  constructor
+  · simp [singularParameters]
+  · simp only [singularParameters, Set.mem_setOf_eq, not_not, one_smul]
+    rw [sub_sub_cancel]
+    exact u.isUnit
 
 end BMSZ.Counting.Analytic

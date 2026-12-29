@@ -13,6 +13,37 @@ open LieModule Module Filter Topology
 open scoped Real
 attribute [local instance] BMSZ.Counting.Analytic.assocComplexLie
 
+theorem extension_preserves_product {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
+    {S : Type*} [NormedRing S] [NormedAlgebra ℂ S] [CompleteSpace S] (φ : Rˣ →* Sˣ) {x y : R}
+    (hx : IsUnit x) (hy : IsUnit y) :
+    unitExtension φ (x*y) = unitExtension φ x * unitExtension φ y := by
+  classical
+  unfold unitExtension
+  rw [dif_pos (hx.mul hy), dif_pos hx, dif_pos hy]
+  have hunit : (hx.mul hy).unit = hx.unit * hy.unit := by
+    apply Units.ext
+    rfl
+  rw [hunit, map_mul]
+  rfl
+
+theorem unit_derivative_unique {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
+    {S : Type*} [NormedRing S] [NormedAlgebra ℂ S] [CompleteSpace S] (φ : Rˣ →* Sˣ) (A : R →L[ℂ] S)
+    (h : UnitDerivative φ A) {B : R →L[ℂ] S} (hb : UnitDerivative φ B) :
+    A = B := by
+  unfold UnitDerivative at h hb
+  exact h.unique hb
+
+theorem unit_curve_commute {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
+    {S : Type*} [NormedRing S] [NormedAlgebra ℂ S] [CompleteSpace S] (φ : Rˣ →* Sˣ) (x : R) (t s : ℂ) :
+    Commute (unitCurve φ x t) (unitCurve φ x s) := by
+  have h (a b : ℂ) : unitCurve φ x (a + b) = unitCurve φ x a * unitCurve φ x b := by
+    simp only [unitCurve, unit_exp_line, map_mul, Units.val_mul]
+  show unitCurve φ x t * unitCurve φ x s = unitCurve φ x s * unitCurve φ x t
+  calc
+    unitCurve φ x t * unitCurve φ x s = unitCurve φ x (t + s) := (h t s).symm
+    _ = unitCurve φ x (s + t) := by rw [add_comm t s]
+    _ = unitCurve φ x s * unitCurve φ x t := h s t
+
 theorem unit_curve_inverse {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
     {S : Type*} [NormedRing S] [NormedAlgebra ℂ S] [CompleteSpace S] (φ : Rˣ →* Sˣ) (x : R) (t : ℂ) :
     unitCurve φ x t * unitCurve φ x (-t) = 1 := by
@@ -42,5 +73,13 @@ theorem curve_derivative_shift {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] 
     (unitCurve φ x t * v) t at hm
   rw [heq] at hm
   exact hm
+
+theorem curve_ode_identity {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
+    {S : Type*} [NormedRing S] [NormedAlgebra ℂ S] [CompleteSpace S] (φ : Rˣ →* Sˣ) (x : R) (v : S)
+    (hd : ∀ t : ℂ, HasDerivAt (fun z : ℂ => unitCurve φ x z * NormedSpace.exp (z • (-v))) 0 t)
+    (t : ℂ) :
+    unitCurve φ x t * NormedSpace.exp (t • (-v)) = 1 := by
+  have h := is_const_of_deriv_eq_zero (fun z => (hd z).differentiableAt) (fun z => (hd z).deriv) t 0
+  simpa [unitCurve, unit_exp_zero, NormedSpace.exp_zero] using h
 
 end BMSZ.Counting.Analytic
