@@ -1,0 +1,140 @@
+\chapter{Exponential charts on groups of units}
+\label{chap:analytic_units}
+
+The first concrete model uses the open group of units of a normed
+algebra. We keep completeness and finite dimensionality explicit.
+The construction applies to full complex matrix algebras. The group
+of units of a general algebra need not be reductive.
+
+\begin{definition}[The algebra and its units]
+  \label{def:au_model}
+  \lean{BMSZ.Counting.Analytic.assocComplexLie, BMSZ.Counting.Analytic.unitAdj, BMSZ.Counting.Analytic.unitExp}
+  \lean{BMSZ.Counting.Analytic.leftOp, BMSZ.Counting.Analytic.rightOp}
+  \leanok
+  \uses{def:ae_group}
+  Let $R$ be a complex normed algebra, with commutator bracket
+  $[x,y]=xy-yx$. On $R^\times$ use conjugation on $R$ as adjoint
+  action. For complete $R$ lift the algebra exponential to the group of
+  units by taking the exponential of $-x$ as inverse. Denote the two
+  regular operators by $L_x(v)=xv$ and $R_x(v)=vx$.
+\end{definition}
+
+\begin{lemma}[The two regular actions]
+  \label{lem:au_regular}
+  \lean{BMSZ.Counting.Analytic.leftOp_product, BMSZ.Counting.Analytic.rightOp_product, BMSZ.Counting.Analytic.leftOp_pow}
+  \lean{BMSZ.Counting.Analytic.rightOp_pow, BMSZ.Counting.Analytic.regular_commute, BMSZ.Counting.Analytic.regular_exponential_split}
+  \lean{BMSZ.Counting.Analytic.adjoint_unit_bracket, BMSZ.Counting.Analytic.fixed_unit_iff, BMSZ.Counting.Analytic.unit_conjugate_product}
+  \lean{BMSZ.Counting.Analytic.unit_conjugate_power, BMSZ.Counting.Analytic.scalar_fixed_units, BMSZ.Counting.Analytic.adjoint_unit_weight}
+  \lean{BMSZ.Counting.Analytic.commutator_operator, BMSZ.Counting.Analytic.unit_exp_zsmul, BMSZ.Counting.Analytic.unit_exp_full}
+  \leanok
+  \uses{def:au_model}
+  Conjugation preserves the bracket. Its fixed vectors commute with
+  the conjugating unit. Left and right multiplication commute with each
+  other. In finite dimension the adjoint operator of $x$ is $L_x-R_x$.
+  For complete $R$ its exponential splits into the exponentials of
+  $L_x$ and $R_{-x}$. On a single line the unit exponential carries
+  integer multiples to integer powers. Its image contains a neighborhood
+  of the identity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the commutator, cancel adjacent inverse units and use
+  associativity. Composition on the right reverses products, but powers
+  of a single element are unchanged. Apply the commuting sum formula
+  to the operators. Integer powers follow from addition along a line.
+  The inverse function theorem at zero and the open unit chart give the
+  neighborhood assertion.
+\end{proof}
+
+\begin{proposition}[An exponential chart in a complete algebra]
+  \label{prop:au_chart}
+  \lean{BMSZ.Counting.Analytic.unit_exp_continuous, BMSZ.Counting.Analytic.unit_exp_zero, BMSZ.Counting.Analytic.unit_exp_add}
+  \lean{BMSZ.Counting.Analytic.unit_exp_conjugate, BMSZ.Counting.Analytic.unit_exp_commute, BMSZ.Counting.Analytic.unit_exp_line}
+  \lean{BMSZ.Counting.Analytic.unit_exp_centralizes, BMSZ.Counting.Analytic.unit_exp_intertwine, BMSZ.Counting.Analytic.unit_exp_hom}
+  \lean{BMSZ.Counting.Analytic.unit_exp_scalar, BMSZ.Counting.Analytic.unit_exp_scalar_action, BMSZ.Counting.Analytic.unit_exp_open_near_zero}
+  \lean{BMSZ.Counting.Analytic.unit_exp_discrete_kernel, BMSZ.Counting.Analytic.unit_exp_deriv_line, BMSZ.Counting.Analytic.unit_exp_chart}
+  \lean{BMSZ.Counting.Analytic.unit_exp_line_unique, BMSZ.Counting.Analytic.unit_exp_is_preconnected}
+  \leanok
+  \uses{def:au_model}
+  For a complex Banach algebra the unit exponential is continuous,
+  is injective on a neighborhood of zero, and sends every neighborhood of
+  zero to a neighborhood of the identity. It commutes with conjugation
+  and continuous algebra homomorphisms. It sends $t x$ to a curve with
+  derivative $x$ in the algebra at $t=0$. Equal curves near zero
+  determine equal directions.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Both the exponential and its inverse component are continuous.
+  The strict derivative of the algebra exponential at zero is the
+  identity. Apply the inverse function theorem and the open embedding
+  of the units. Lift identities for the series through the injective
+  value map. For uniqueness choose a small nonzero parameter for which
+  both arguments belong to the injectivity neighborhood.
+\end{proof}
+
+\begin{proposition}[Scalar translations and injective algebra maps]
+  \label{prop:au_periods}
+  \lean{BMSZ.Counting.Analytic.unit_exp_inv, BMSZ.Counting.Analytic.unit_exp_sub_criterion, BMSZ.Counting.Analytic.scalar_exp_periods}
+  \lean{BMSZ.Counting.Analytic.scalar_translation_period, BMSZ.Counting.Analytic.scalar_translation_adjoint, BMSZ.Counting.Analytic.scalar_translation_stabilizer}
+  \lean{BMSZ.Counting.Analytic.unit_conjugate_commute_iff, BMSZ.Counting.Analytic.unit_conjugate_nilpotent, BMSZ.Counting.Analytic.unit_conjugate_spectrum}
+  \lean{BMSZ.Counting.Analytic.unit_morphism_adjoint, BMSZ.Counting.Analytic.unit_morphism_reflects_period, BMSZ.Counting.Analytic.unit_morphism_kernel_period}
+  \lean{BMSZ.Counting.Analytic.unit_morphism_derivative_lines}
+  \leanok
+  \uses{prop:au_chart}
+  In a nontrivial complex Banach algebra the scalar exponentials at
+  $z,w$ coincide exactly when $z-w$ belongs to $2\pi i\mathbb Z$.
+  Adding such a scalar period leaves an exponential unchanged. Adding
+  any scalar leaves its adjoint action unchanged. An injective continuous
+  complex algebra homomorphism reflects equality of exponentials.
+  Conjugation preserves nilpotence and spectrum.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use the commuting sum formula and the ordinary complex period
+  lattice. The central scalar factor acts trivially by conjugation.
+  The algebra homomorphism acts on units by its value map, so injectivity
+  reflects equality there. Conjugation is an algebra equivalence, which
+  preserves powers and invertibility of scalar differences.
+\end{proof}
+
+\begin{definition}[Derivative in the open unit chart]
+  \label{def:au_deriv}
+  \lean{BMSZ.Counting.Analytic.unitExtension, BMSZ.Counting.Analytic.UnitDerivative, BMSZ.Counting.Analytic.singularParameters}
+  \lean{BMSZ.Counting.Analytic.unitCurve}
+  \leanok
+  \uses{def:au_model}
+  For $\phi:R^\times\to S^\times$ a homomorphism, extend its value map
+  by zero on the complement of the units. The unit derivative is the
+  complex Fréchet derivative of this extension at $1$. Write
+  $c_x(t)=\phi(\exp(tx))$ in the target algebra. The exceptional
+  parameters for $x$ are the $z\in\mathbb C$ for which $1-zx$ is a
+  nonunit.
+\end{definition}
+
+\begin{lemma}[Regular spectra, lines and the derivative of a translated curve]
+  \label{lem:au_germ}
+  \lean{BMSZ.Counting.Analytic.regular_spectrum, BMSZ.Counting.Analytic.regular_parameter_open, BMSZ.Counting.Analytic.extension_on_unit}
+  \lean{BMSZ.Counting.Analytic.unit_curve_add, BMSZ.Counting.Analytic.regular_action_conjugation, BMSZ.Counting.Analytic.regular_nilpotent_iff}
+  \lean{BMSZ.Counting.Analytic.regular_line_endpoints, BMSZ.Counting.Analytic.regular_line_join, BMSZ.Counting.Analytic.extension_preserves_product}
+  \lean{BMSZ.Counting.Analytic.extension_near_identity, BMSZ.Counting.Analytic.unit_derivative_unique, BMSZ.Counting.Analytic.unit_curve_commute}
+  \lean{BMSZ.Counting.Analytic.unit_curve_inverse, BMSZ.Counting.Analytic.curve_derivative_shift, BMSZ.Counting.Analytic.curve_ode_identity}
+  \leanok
+  \uses{def:au_deriv, prop:au_chart}
+  The spectrum of left multiplication is the spectrum of the element.
+  If the regular parameters for $1-u$ form a path connected set, then
+  the unit $u$ can be joined to $1$ through units. For Banach algebras
+  the extension agrees near $1$ with any map agreeing on units, so
+  the derivative is unique. If $c_x'(0)=v$, then $c_x'(t)=c_x(t)v$.
+  If the derivative of $c_x(t)\exp(-tv)$ vanishes everywhere, this
+  product equals $1$ everywhere.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the unit criterion to multiplication by a scalar difference.
+  The line through $1$ and $u$ maps a path of regular parameters to the
+  unit locus. That locus is open. The homomorphism property yields
+  $c_x(t+s)=c_x(t)c_x(s)$, so differentiation in $s$ at zero proves the
+  translated formula. A complex differentiable function on the plane with
+  zero derivative is constant. Evaluate the product at zero.
+\end{proof}
