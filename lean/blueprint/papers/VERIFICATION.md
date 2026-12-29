@@ -68,6 +68,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | HW2 | 2abe090952 | 3 | 12 | Both Howe assertions when either defining dimension is zero. Finite columns, derivatives and the conditional head and positivity arguments in all dimensions. Historical chains proof superseded by the same theorem in DB1. Fresh job 4883583, request 963f82db001c442c9f728ef5920e866c. |
 | HW2R | 58e9a19b | 1 | 2 | Recheck simple_head and positive_simple after replacing the local chain proof with the common DB1 proof in NativeRallisLength. The uniqueness premise is unchanged. Fresh job 4883671, request 9ee967b78cda47ab9bca35f4878f4769. |
 | HW3 | c2c735eaff | 5 | 35 | Compact averaging, reproduction with a fixed vector, finite intertwiner tests for a column and the commuting commutants criterion. Projection from a closed relation is open and onto given the stated admissibility, density and rapid generation. Fresh job 4883662, request 1d335c7488624ddf9968b955e619ed70. |
+| HW4A | 7cfc5b59d1 | 1 | 8 | Tower recovery and multiplicity for each allowed pair with the column conditions. Only source recovery needs strictness of source projections. Stability and the separating atlases are explicit. Fresh job 4883784, request 6475fd6bd6db4a269eb6d6397b346a6b. |
 | R108 | 32ac3f5 | 1 | 5 | JAMS 6.10. |
 | R109 | 26165ec | 1 | 2 | Definition 6.9 and the first integral quotient. |
 | R110 | 8a324bf | 1 | 4 | Joint convergence and the second quotient. |
