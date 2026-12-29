@@ -2253,3 +2253,131 @@ module $M$.
   which is $G$-equivariant by density. Apply the bound for this one
   $G$-test.
 \end{proof}
+
+\section{Algebraic length from compact multiplicities}
+
+\begin{lemma}[The real compact preimage]
+  \label{lem:hw_compact_preimage}
+  \lean{BMSZ.AC.real_compact_roots, BMSZ.AC.realPoint, BMSZ.AC.ClassicalCover.point_injective, BMSZ.AC.ClassicalCover.compact_points, BMSZ.AC.CompactCoordinates, BMSZ.AC.CompactCoordinates.polynomial, BMSZ.AC.SheetCoefficient.continuous, BMSZ.AC.Rational.weak, BMSZ.AC.ClassicalCover.topology, BMSZ.AC.compactMatrix, BMSZ.AC.compactMatrix_injective, BMSZ.AC.compactMatrix_continuous, BMSZ.AC.compactFlow, BMSZ.AC.compactFlow_matrix, BMSZ.AC.ClassicalCover.compact_kernel, BMSZ.AC.ClassicalCover.compact_line}
+  \leanok
+  \uses{lem:hw_sheet_density,lem:theta_native_chart}
+  For a classical cover $s$, the preimage $K$ of the real compact
+  form admits a compact Hausdorff second countable group topology.
+  Rational actions are weakly continuous for every algebraic linear
+  functional. Each one-parameter subgroup in the underlying compact
+  matrix group lifts through the identity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Embed $K$ by the projected matrix and the vacuum character $\chi$.
+  For one sheet the image is a polynomial graph. For two sheets it
+  contains every square root of the prescribed polynomial. This locus
+  is closed with bounded second coordinate over a compact base.
+  Pull back the product topology and use the rational coefficient
+  formula and $\chi\ne0$. The compact projection is open with finite
+  kernel, so the matrix exponential lifts.
+\end{proof}
+
+\begin{lemma}[Comparison of infinitesimal actions]
+  \label{lem:hw_sheet_velocity}
+  \lean{BMSZ.AC.SameVelocity, BMSZ.AC.SameVelocity.add, BMSZ.AC.SameVelocity.mul, BMSZ.AC.SameVelocity.div, BMSZ.AC.SameVelocity.square, BMSZ.AC.SameVelocity.polynomial, BMSZ.AC.SheetCoefficient.same_velocity, BMSZ.AC.definingAction, BMSZ.AC.ProjectsTo, BMSZ.AC.ProjectsTo.derivative, BMSZ.AC.ProjectsTo.defining, BMSZ.AC.CompactCoordinates.defining, BMSZ.AC.HC.compact_velocity, BMSZ.AC.realElement, BMSZ.AC.compactElement, BMSZ.AC.compactPlane, BMSZ.AC.planeAxis, BMSZ.AC.planeCoordinate, BMSZ.AC.plane_coordinates, BMSZ.AC.plane_difference, BMSZ.AC.ClassicalCover.axis_chart}
+  \leanok
+  \uses{lem:hw_compact_preimage,lem:theta_native_chart,lem:theta_real_axes}
+  The lifted compact axes on $K$ satisfy the local word condition.
+  Their derivatives on a Harish-Chandra module coincide weakly with
+  the specified Lie operators.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compare a lifted real exponential and the real restriction of the
+  complex curve from the differentiation axiom. At the identity they
+  have equal projected velocities. The square of the vacuum is a
+  polynomial in these coordinates, and the local square root near
+  $1$ determines its velocity. Apply the quotient rule to the
+  coefficient formula. In matrix coordinates the compact axes resolve
+  the identity on the compact Lie algebra and the difference of a
+  projected matrix and its inverse lies in that algebra. Apply the
+  compact word lemma using the finite kernel.
+\end{proof}
+
+\begin{proposition}[A uniform tensor identity]
+  \label{prop:hw_rank_kernels}
+  \lean{BMSZ.AC.realInclusion, BMSZ.AC.realBracket, BMSZ.AC.real_trace_transfer, BMSZ.AC.real_brackets, BMSZ.AC.HC.of_real, BMSZ.AC.HC.realD, BMSZ.AC.HC.realD_bracket, BMSZ.AC.HC.tensor_axes, BMSZ.AC.HC.tensor_commutator, BMSZ.AC.polynomial_commutes, BMSZ.AC.rank_kernel_diagonal, BMSZ.AC.rank_kernel_mul, BMSZ.AC.HC.invariant_kernel, BMSZ.AC.HC.uniform_relation, BMSZ.AC.definingCompact, BMSZ.AC.HC.onCompact, BMSZ.AC.HC.real_covariance, BMSZ.AC.defining_compact_laplace, BMSZ.AC.HC.compact_laplace, BMSZ.AC.defining_grading, BMSZ.AC.HC.tensor_onCompact, BMSZ.AC.HC.tensor_parts, BMSZ.AC.HC.finite_orbits, BMSZ.AC.HC.tensor_local, BMSZ.AC.HC.tensor_relation}
+  \leanok
+  \uses{prop:hw_sheet_tests,lem:hw_sheet_velocity,lem:theta_real_axes,lem:theta_trace_tensor,lem:theta_types}
+  Suppose $M$ is a Harish-Chandra module with the ascending chain
+  condition and finite compact multiplicities on a classical cover.
+  On $\operatorname{Hom}(V,M)$ the tensor operator $T$ of the defining
+  representation $V$ satisfies $p(T)=0$ for one nonzero polynomial $p$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The two axes in each term of the tensor are dual for the scaled
+  trace pairing. Cyclicity of trace gives the diagonal Lie commutator
+  identity. The tensor and the two compact Laplacians commute with
+  the appropriate compact actions by covariance on the entire real
+  compact preimage. For $p\ne0$ let $U_p$ consist of vectors $x$ for
+  which $p(T)$ kills all maps $v\mapsto\ell(v)x$. The two commutation
+  identities imply stability under the real Lie algebra and compact
+  form. Complexification and density on both sheets give invariance.
+  Every vector belongs to some $U_p$ by applying the finite compact
+  multiplicity bound to the maps into its finite orbit span and taking
+  an annihilating polynomial on the resulting finite-dimensional space.
+  Pick a maximal $U_p$. Both $U_p$ and $U_q$ lie in $U_{pq}$, so
+  $U_p=M$. Finite rank expansion gives the asserted identity.
+\end{proof}
+
+\begin{lemma}[Detection on algebraic subquotients]
+  \label{lem:hw_algebraic_detection}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.rightShift, BMSZ.Analysis.SectionTen.HarishChandra.orbit_average, BMSZ.Analysis.SectionTen.HarishChandra.orbit_intertwiner, BMSZ.Analysis.SectionTen.HarishChandra.finite_orbit_averages, BMSZ.Analysis.SectionTen.HarishChandra.Factor.weak, BMSZ.Analysis.SectionTen.HarishChandra.Factor.locally_finite, BMSZ.Analysis.SectionTen.HarishChandra.Factor.derived, BMSZ.Analysis.SectionTen.HarishChandra.Factor.finite_tests, BMSZ.Analysis.SectionTen.HarishChandra.algebraic_detection, BMSZ.Analysis.SectionTen.HarishChandra.dcc_of_detection, BMSZ.Analysis.SectionTen.HarishChandra.detector_of_tensor}
+  \leanok
+  \uses{lem:theta_band,thm:theta_low,lem:theta_kernel,lem:theta_factor,lem:theta_types}
+  In the compact tensor criterion allow an arbitrary family of
+  invariant subspaces. Assume weak continuity and local finiteness
+  of the compact action, finite compact multiplicities, the trace,
+  covariance, grading and small product conditions, and a polynomial
+  identity on the tensor operator preserving maps into these subspaces.
+  One finite-dimensional subspace $B$ detects strict inclusions in
+  the family by intersection.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Realize every strict inclusion as a nonzero factor. Weak continuity,
+  local finiteness, the velocity equations and the test bounds descend
+  to the factor. The same annihilating polynomial works on the induced
+  Hom space. The two trace moments bound a low compact eigenvalue
+  independently of the inclusion. The common kernel supplied by
+  Lemma~\ref{lem:theta_kernel} therefore detects every such factor.
+  Integrate on individual finite orbit spans using their algebraic duals.
+  For each vector the resulting average is the value of an intertwiner
+  on the finite span of translates of the inverted kernel. Finite
+  multiplicities put all these values in the same finite-dimensional
+  subspace $B$. The detecting average belongs to the larger subspace
+  and lies outside the smaller one. A strict inclusion thus increases
+  the dimension of the intersection with $B$.
+\end{proof}
+
+\begin{theorem}[Algebraic finite length criterion]
+  \label{thm:hw_algebraic_criterion}
+  \lean{BMSZ.AC.HC.detector, BMSZ.AC.HC.finiteLength_of_acc, BMSZ.AC.HC.finiteLength_of_good, BMSZ.AC.HC.AlgebraicCriterion, BMSZ.AC.HC.algebraic_criterion, BMSZ.AC.Model.length_of_compact, BMSZ.AC.Model.algebraic_length_of_compact}
+  \leanok
+  \uses{prop:hw_ascending,lem:hw_sheet_velocity,prop:hw_rank_kernels,lem:hw_algebraic_detection,prop:hw_polynomial_realization}
+  On a classical cover a Harish-Chandra module admitting a compatible
+  good filtration has finite length if each finite-dimensional compact
+  test has a finite-dimensional space of intertwiners into it.
+  More generally the ascending chain condition suffices in place of
+  the filtration. For a full algebraic Fock quotient of a finite-length
+  source the same finite multiplicity hypothesis on its prescribed
+  target action implies both chain conditions.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The good filtration supplies the ascending chain condition. Apply
+  Proposition~\ref{prop:hw_rank_kernels} and the detector to all
+  invariant subspaces. The defining involution on the classical space
+  supplies the mirror identity. The detector gives the descending
+  condition by well-foundedness of strict decrease of the intersection
+  dimension. For the full quotient use the previously constructed
+  realization and its ascending chain condition. No finite-length
+  condition on the target or nonvanishing hypothesis is needed.
+\end{proof}

@@ -2216,6 +2216,39 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   order of $B$. Transport through the ordered diagonal
   equivalence gives the claimed character.
 \end{proof}
+\begin{theorem}[Differentiating a representation through its coefficients]
+  \label{thm:am_derived_action}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.test_parts_unique, BMSZ.Counting.Symmetric.Marked.Cartan.derivation_real_constant, BMSZ.Counting.Symmetric.Marked.Cartan.complex_differential_add, BMSZ.Counting.Symmetric.Marked.Cartan.left_test_value, BMSZ.Counting.Symmetric.Marked.Cartan.left_test_differential, BMSZ.Counting.Symmetric.Marked.Cartan.test_derivation_add, BMSZ.Counting.Symmetric.Marked.Cartan.test_derivation_smul}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.test_derivation_bracket, BMSZ.Counting.Symmetric.Marked.Cartan.coefficient_left_mul, BMSZ.Counting.Symmetric.Marked.Cartan.test_product_apply, BMSZ.Counting.Symmetric.Marked.Cartan.differential_test_value, BMSZ.Counting.Symmetric.Marked.Cartan.complex_differential_unique, BMSZ.Counting.Symmetric.Marked.Cartan.complex_differential_const, BMSZ.Counting.Symmetric.Marked.Cartan.complex_differential_mul}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.complex_differential_scale, BMSZ.Counting.Symmetric.Marked.Cartan.DerivedCoefficients, BMSZ.Counting.Symmetric.Marked.Cartan.left_coefficient, BMSZ.Counting.Symmetric.Marked.Cartan.derived_second, BMSZ.Counting.Symmetric.Marked.Cartan.operator_dual_eq, BMSZ.Counting.Symmetric.Marked.Cartan.derived_add, BMSZ.Counting.Symmetric.Marked.Cartan.derived_smul}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.derived_bracket, BMSZ.Counting.Symmetric.Marked.Cartan.derivedLie}
+  \leanok
+  Let $A$ be a real Lie group in the smooth test function model,
+  $U$ any complex vector space and $\rho$ a representation on $U$.
+  Suppose that for every real left invariant derivation $X$
+  we have a complex endomorphism $d_X$ of $U$ such that
+  $g\mapsto L(\rho(g)v)$ has differential $L(d_Xv)$ at the
+  identity along $X$, for all $v\in U$ and $L\in U^*$.
+  Then $X\mapsto d_X$ is a real Lie algebra homomorphism.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write a coefficient as $u+iw$ with real smooth tests $u,w$.
+  Uniqueness of these tests gives uniqueness of the differential.
+  The derivation laws on real tests give the complex sum and
+  product rules by expansion. Real linearity in $X$ follows by
+  evaluating the same tests on the different derivations and
+  using separation by the algebraic dual.
+
+  Apply the coefficient hypothesis to $L\circ\rho(g)$.
+  Left invariance gives
+  $L(\rho(g)d_Yv)=(Yu)(g)+i(Yw)(g)$.
+  Differentiate this identity in $X$ at the identity and
+  subtract the identity with $X$ and $Y$ exchanged. By the
+  commutator formula on real tests we obtain
+  $L((d_Xd_Y-d_Yd_X)v)=L(d_{[X,Y]}v)$.
+  Dual separation finishes the proof, including when $U=0$.
+\end{proof}
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}

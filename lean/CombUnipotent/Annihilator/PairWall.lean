@@ -18,7 +18,6 @@ namespace RealProducts
 variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     (Z : Standards R Y) (P : Products T Y.obj)
     [H : BMSZ.LocalAssumptions.RootAndCentre R]
-    [C : BMSZ.LocalAssumptions.FiniteCharacters T]
     [V : BMSZ.LocalAssumptions.HighestCharacters Z]
     [B₀ : BMSZ.LocalAssumptions.FunctorTest Z P U c]
     [N : BMSZ.LocalAssumptions.VermaNumbers Z]
@@ -100,7 +99,7 @@ theorem lemma_4_6 (i : labels X c lam q) :
     ⟨⟨_,rfl⟩,U.match_ann c lam Z P q hr hd i⟩,?_⟩
   rintro _ ⟨⟨v,rfl⟩,hs⟩
   have he := hs q hd v ⟨.refl,.refl⟩
-  rw [U.basis_value,PairAnn.simple,Standards.wallIdeal,ite_eq_left (Z.live_regular lam q hr hd v)] at he
+  rw [U.basis_value,PairAnn.simple,Standards.wallIdeal,ite_eq_left (Standards.live_regular (Q := Q) lam q hr hd v)] at he
   exact U.match_unique c lam Z P q hr hd i v he
 
 end RealProducts
