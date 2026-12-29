@@ -53,4 +53,17 @@ theorem isometry_scalar {f : Family} {n : ℕ} (c : ℂˣ) (hc : (c : ℂ) ^ 2 =
   rw [Matrix.transpose_smul, Matrix.transpose_one, smul_mul_assoc, one_mul,
     mul_smul_comm, mul_one, smul_smul, ← pow_two, hc, one_smul]
 
+theorem isometry_inv {f : Family} {n : ℕ} (g : (Mat n)ˣ) (hg : g.valᵀ * f.gram n * g.val = f.gram
+    n) :
+    (g⁻¹).valᵀ * f.gram n * (g⁻¹).val = f.gram n := by
+  change g.invᵀ * f.gram n * g.inv = f.gram n
+  calc
+    g.invᵀ * f.gram n * g.inv =
+        g.invᵀ * (g.valᵀ * f.gram n * g.val) * g.inv :=
+      congrArg (fun M : Mat n => g.invᵀ * M * g.inv) hg.symm
+    _ = f.gram n := by
+      rw [← mul_assoc, ← mul_assoc, ← Matrix.transpose_mul,
+        g.val_inv, Matrix.transpose_one, one_mul, mul_assoc,
+        g.val_inv, mul_one]
+
 end BMSZ.Theory.Paper.JAMS.Family
