@@ -86,3 +86,16 @@ import CombUnipotent.LeviExtension.SectionMarked
 import CombUnipotent.LeviExtension.NecessarySum
 import CombUnipotent.LeviExtension.SectionCriterion
 import CombUnipotent.LeviExtension.SectionOrdinary
+import CombUnipotent.LeviExtension.ImageCutoff
+import CombUnipotent.LeviExtension.FiniteImage
+import CombUnipotent.LeviExtension.LiftFinite
+import CombUnipotent.LeviExtension.RankedFinite
+import CombUnipotent.LeviExtension.UniformReading
+import CombUnipotent.LeviExtension.WeakFinite
+import CombUnipotent.LeviExtension.ProjectSections
+import CombUnipotent.LeviExtension.DenseReading
+import CombUnipotent.LeviExtension.MeasureSections
+import CombUnipotent.LeviExtension.DenseReadings
+import CombUnipotent.LeviExtension.FibreWeight
+import CombUnipotent.LeviExtension.SectionBounds
+import CombUnipotent.LeviExtension.DenseCriterion
