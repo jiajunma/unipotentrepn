@@ -2330,6 +2330,14 @@ import CombUnipotent.Theory.JAMSColumns
 import CombUnipotent.Theory.JAMSColumnsLinear
 import CombUnipotent.Theory.JAMSDifferentialExt
 import CombUnipotent.Theory.JAMSDifferentialUnique
+import CombUnipotent.Theory.JAMSAdaptedTest
+import CombUnipotent.Theory.JAMSBasisTransition
+import CombUnipotent.Theory.JAMSChangeAction
+import CombUnipotent.Theory.JAMSChangeIdentities
+import CombUnipotent.Theory.JAMSChangeIsometry
+import CombUnipotent.Theory.JAMSConjugatedPath
+import CombUnipotent.Theory.JAMSCoordinateChange
+import CombUnipotent.Theory.JAMSCoordinateTransport
 import CombUnipotent.Theory.JAMSDirections
 import CombUnipotent.Theory.JAMSLinearDifferential
 import CombUnipotent.Theory.JAMSLinearSpans
