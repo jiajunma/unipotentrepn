@@ -535,6 +535,8 @@ For the second lift use the corrected [7.11](entries.tsv) with $D=\mu+N-\nu_{s'}
 
 ### AC20. Which summed identity is needed
 
+[The complete natural-language argument](ac/equality.md) checks 7.12 on the same signatures, compares its two sums with [the double geometric table](ac/doubling.md#t4-every-route-from-a-source-orbit-to-a-doubled-orbit) and removes the defects by effectivity. It uses the direct specialization of 9.5.
+
 Write $L_i$ for the second geometric lifting map. Denote the second three classes by $I_i^{(2)},S_i^{(2)},A_i^{(2)}$. Apply AC19 to the integral lift from the first step, which gives
 $$
 I_i^{(2)}\preceq S_i^{(2)}\preceq A_i^{(2)}
