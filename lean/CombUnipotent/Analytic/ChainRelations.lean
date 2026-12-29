@@ -95,4 +95,13 @@ theorem chain_synthesis_injective_iff {V : Type*} [AddCommGroup V] [Module ℂ V
       exact Fin.sum_univ_eq_sum_range (fun i ↦ (i + 1) * finrank ℂ (H i)) m
     _ = finrank ℂ V := BMSZ.Orbit.Jordan.dimension hh ht
 
+theorem chain_down_include {V : Type*} [AddCommGroup V] [Module ℂ V] (H : ℕ → Submodule ℂ V) (m :
+    ℕ) (i : Fin m) (x : Fin (i.val + 1) → H i.val) :
+    chainDown H m (chainInclude H m i x) = chainInclude H m i (lowering i.val x) := by
+  funext j
+  by_cases hj : j = i
+  · subst j
+    simp [chainDown, chainInclude, LinearMap.coe_piMap, Pi.map_apply]
+  · simp [chainDown, chainInclude, LinearMap.coe_piMap, Pi.map_apply, hj, Ne.symm hj]
+
 end BMSZ.Counting.Analytic
