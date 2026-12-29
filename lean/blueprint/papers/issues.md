@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 12 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 152 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 154 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -150,7 +150,8 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 | HCP | P1 | [#24](https://github.com/jiajunma/unipotentrepn/issues/24) | Recover a primitive annihilator for a simple Harish-Chandra pair | [#22](https://github.com/jiajunma/unipotentrepn/issues/22), [#23](https://github.com/jiajunma/unipotentrepn/issues/23) |
 | TS | P1 | [#25](https://github.com/jiajunma/unipotentrepn/issues/25) | Compare PBW symbols before and after a finite tensor product | — |
 | RLI | P1 | [#153](https://github.com/jiajunma/unipotentrepn/issues/153) | Lift every positive root reflection to the adjoint group and the enveloping algebra | — |
-| RG | P1 | [#28](https://github.com/jiajunma/unipotentrepn/issues/28) | Prove the Weyl stabilizer and regular direction facts for reductive flags | [#43](https://github.com/jiajunma/unipotentrepn/issues/43), [#153](https://github.com/jiajunma/unipotentrepn/issues/153) |
+| WST | P1 | [#183](https://github.com/jiajunma/unipotentrepn/issues/183) | Prove the point stabilizer theorem for locally finite systems of reflection hyperplanes | — |
+| RG | P1 | [#28](https://github.com/jiajunma/unipotentrepn/issues/28) | Prove the Weyl stabilizer and regular direction facts for reductive flags | [#43](https://github.com/jiajunma/unipotentrepn/issues/43), [#153](https://github.com/jiajunma/unipotentrepn/issues/153), [#183](https://github.com/jiajunma/unipotentrepn/issues/183) |
 | CTR | P1 | [#29](https://github.com/jiajunma/unipotentrepn/issues/29) | Prove the Harish-Chandra centre theorem in Verma normalization | [#28](https://github.com/jiajunma/unipotentrepn/issues/28) |
 | WCI | P1 | [#30](https://github.com/jiajunma/unipotentrepn/issues/30) | Prove Weyl invariance of finite tensor weight multisets | — |
 | DWM | P1 | [#155](https://github.com/jiajunma/unipotentrepn/issues/155) | Construct the finite simple modules of dominant integral highest weight on reductive flags | — |
