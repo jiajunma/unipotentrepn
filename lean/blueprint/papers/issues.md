@@ -153,7 +153,7 @@ The deductions in [#66](https://github.com/jiajunma/unipotentrepn/issues/66) ret
 | TYTOR | P1 | [#80](https://github.com/jiajunma/unipotentrepn/issues/80) | Identify the full type A character families on the ordinary Cartan tori | [#79](https://github.com/jiajunma/unipotentrepn/issues/79) |
 | ACV | P1 | [#49](https://github.com/jiajunma/unipotentrepn/issues/49) | Compare the PBW annihilator variety with the good filtration bound | — |
 | ACL | P1 | [#50](https://github.com/jiajunma/unipotentrepn/issues/50) | Prove finite length for the full algebraic Fock quotient | — |
-| ACE | P1 | [#53](https://github.com/jiajunma/unipotentrepn/issues/53) | Prove invariant evaluation on every affine homogeneous space of a classical compact cover | — |
+| ACE | P1 | [#53](https://github.com/jiajunma/unipotentrepn/issues/53) | Prove invariant evaluation on every affine homogeneous space of a classical compact cover | [#103](https://github.com/jiajunma/unipotentrepn/issues/103) |
 | ACT | P1 | [#54](https://github.com/jiajunma/unipotentrepn/issues/54) | Prove the smooth reduced fibre criterion by exactness in the middle | — |
 | ACF | P1 | [#55](https://github.com/jiajunma/unipotentrepn/issues/55) | Lift every good filtration to the full algebraic quotient and identify each graded arrow | — |
 | ACB | P1 | [#56](https://github.com/jiajunma/unipotentrepn/issues/56) | Identify the full stabilizer lift on arbitrary equivariant source layers | [#8](https://github.com/jiajunma/unipotentrepn/issues/8) |
