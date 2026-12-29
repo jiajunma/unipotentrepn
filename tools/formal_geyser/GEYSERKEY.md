@@ -163,6 +163,25 @@ resubmit a pending or unconfirmed job. Each submission snapshots and hashes
 its own worker files. The CLI checks the Slurm exit, CPU allocation, job name,
 node, original request and logged receipt before recording results.
 
+If a verification job fails before it can write a receipt, diagnose the
+failed build and check the original candidates again. For a paper run only,
+pin the reviewed fix to a full commit in the original project. Pass the
+same review digest and the same exclusions to the verification command.
+
+```sh
+"$fg" verify "$id" --reviewed "$digest" --resume-failed-at "$commit"
+```
+
+The scheduler requires a confirmed terminal CPU failure and an unchanged
+generation, candidate set and review. The commit must descend from the last
+verification revision with identical Lean and package pins. Use the original
+revision for a transient node failure. The failed order and allocation remain
+in the history. The result records the original `revision`, the new
+`verification_revision` and `failed_verifications`. No model runs again,
+and the failed job contributes no translation or proof verdict. Check the
+changed dependencies and replay the production declarations independently.
+A pending job, an unknown state or a completed receipt prevents this operation.
+
 To withhold a candidate use `verify --exclude TASK` with the reviewed digest
 and at least one approved candidate. If a run produced no candidate sources,
 use `result` directly. Preserve any material needed for repairs before cleaning.
@@ -251,7 +270,8 @@ python3 tools/formal_geyser/authors.py --git
 python3 tools/formal_geyser/authors.py --series more400 --git
 ```
 
-The audited unit is a top-level theorem in the reviewed Analytic modules.
+The audited unit is a top-level theorem in the reviewed Analytic modules or
+in the JAMS theory modules under `BMSZ.Theory.Paper.JAMS.Family`.
 Count nonblank physical lines of the accepted proof term, stripping line
 comments and omitting lines containing only `by`. The hash retains comments
 and indentation. Ambiguous declaration boundaries and block comments need

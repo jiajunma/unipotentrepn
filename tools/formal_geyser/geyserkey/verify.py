@@ -181,7 +181,8 @@ def verify(run, request, batch, width, order):
     before = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="fgkey-check-", dir="/tmp") as name:
         root = Path(name)
-        project = project_files(root / "inputs", batch, request)
+        revision = order.get("verify_revision", request["revision"])
+        project = project_files(root / "inputs", batch, dict(request, revision=revision))
         state = root / "state"
         state.mkdir()
         config = staging.profile(project)
@@ -242,6 +243,6 @@ def verify(run, request, batch, width, order):
                 staging.publish_seed(*stage.seeds)
         timing = dict(stage=staged - before, dependencies=built - staged,
                       parallel_checks=compiled - built, audit=time.monotonic() - compiled)
-        return dict(rows=rows, checks=checks, timing=timing, parallel=parallel,
+        return dict(rows=rows, checks=checks, timing=timing, parallel=parallel, revision=revision,
                     build_cache=dep_cache.record if dep_cache else None,
                     source=backend.snapshot(source), pin=config["pin"], accepted_proofs=0)
