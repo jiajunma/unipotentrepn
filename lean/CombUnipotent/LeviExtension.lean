@@ -247,3 +247,11 @@ import CombUnipotent.Orbit.Eigenflag.Regular
 import CombUnipotent.Orbit.Eigenflag.RegularExpansion
 import CombUnipotent.Orbit.Eigenflag.ProjectedValue
 import CombUnipotent.Orbit.Eigenflag.RegularChart
+import CombUnipotent.Orbit.Eigenflag.RegularInverse
+import CombUnipotent.Orbit.Eigenflag.Variation
+import CombUnipotent.Orbit.Eigenflag.BilinearVariation
+import CombUnipotent.Orbit.Eigenflag.EvaluateVector
+import CombUnipotent.Orbit.Eigenflag.RegularDeterminant
+import CombUnipotent.Orbit.Eigenflag.RegularMatrix
+import CombUnipotent.Orbit.Eigenflag.RegularOperator
+import CombUnipotent.Orbit.Eigenflag.InverseVariation
