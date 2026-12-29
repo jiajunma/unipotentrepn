@@ -1350,6 +1350,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS21 | c1a4408206 | 2 | 2 | For a finite graded operator family with classical cover, prove the two supported class equalities, detected support, and the same integral realizations on every allowed closure. Derive the compact conditions from the polynomial embedding. Fresh worker 4895851, paired sources 4895874, ledger 4895952. |
 | RS22 | 647e725c01 | 8 | 11 | Admissible families in an arbitrary ambient operator algebra. Pass to the generated action retaining all cover elements and transporting the Lie-part generators and the grading. The actual compact enlargement is tracked in #524. Fresh worker 4895851, paired sources 4895928, ledger 4895953. |
 | RS22SYNC | 1699eae5c2 | 3 | 3 | After integrating the parabolic, section and distribution import changes, rechecked the three affected comparisons in RS21–RS22. Fresh worker 4895968, paired sources 4895967 and ledger 4896038. |
+| RS27 | 6eaa699569 | 10 | 15 | Restrict scaled Lie, compact and parameter operators to a stable graded coefficient lattice. Transfer finite generation and compact lowering, then compare support and integral classes on every containing shape. The ambient covariance, scaled identities, grading, compact lowering and embedding hypotheses remain. Fresh worker 4896067, paired sources 4896341, ledger 4896367. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
