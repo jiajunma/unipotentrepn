@@ -5537,6 +5537,13 @@ import CombUnipotent.Analysis.NativeRallisDilationNormalize
 import CombUnipotent.Analysis.NativeRallisDilationConcentrates
 import CombUnipotent.Analysis.NativeRallisDilationDirect
 import CombUnipotent.Analysis.NativeRallisDilationDoubling
+import CombUnipotent.Analysis.NativeRallisStarLift
+import CombUnipotent.Analysis.NativeRallisStarTest
+import CombUnipotent.Analysis.NativeRallisStarProjection
+import CombUnipotent.Analysis.NativeRallisStarDense
+import CombUnipotent.Analysis.NativeRallisStarFinite
+import CombUnipotent.Analysis.NativeRallisStarCompact
+import CombUnipotent.Analysis.NativeRallisStarEndpoint
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
