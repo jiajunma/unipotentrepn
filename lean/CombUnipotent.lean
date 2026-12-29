@@ -5026,3 +5026,7 @@ import CombUnipotent.Theory.SiegelSplitPlane
 import CombUnipotent.Analysis.HeisenbergAverages
 import CombUnipotent.Analysis.HeisenbergExtension
 import CombUnipotent.Analysis.NativeHeisenberg
+import CombUnipotent.Analysis.HeisenbergGrowth
+import CombUnipotent.Analysis.HeisenbergLines
+import CombUnipotent.Analysis.HeisenbergSmooth
+import CombUnipotent.Analysis.HeisenbergCategory
