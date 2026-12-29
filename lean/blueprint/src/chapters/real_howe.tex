@@ -495,3 +495,80 @@ Casselman--Wallach source in the target smooth category.
   normal-order estimate on the scalar, mixed and second derivative
   terms gives the bound, also in degrees zero and one.
 \end{proof}
+
+\section{Intertwiners of the polynomial grades}
+
+\begin{lemma}[Selecting a bidegree]
+  \label{lem:hw_select}
+  \lean{BMSZ.Howe.powers_span, BMSZ.Howe.side_span, BMSZ.Howe.side_finite, BMSZ.Howe.Split.bigrade_scale, BMSZ.Howe.Split.weight_independent, BMSZ.Howe.Split.three_parts, BMSZ.Howe.Split.retain_power, BMSZ.Howe.Split.select_kernel}
+  \leanok
+  \uses{lem:hw_products}
+  Split a finite dimensional complex space by complementary projections
+  $p,n$ that commute with a group action. Assume quadratic generation,
+  including the vanishing in odd degree. Every invariant of bidegree
+  $(i,j)$, $i\le j$, is a sum of products of a pure second quadratic
+  and an invariant of bidegree $(i,j-2)$, with additional powers of
+  the mixed component of invariant quadratics when $i=j$. The product
+  terms require $j\ge 2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Power extraction on pencils shows that a submodule power of scalar
+  functions is spanned by the powers of individual members. Write
+  an invariant quadratic as $a+b+c$, its restrictions to the first
+  and second summands flanking the mixed component. The terms in
+  $(a+b+c)^m$ have the form $a^u b^v c^w$ with $u+v+w=m$.
+  Scaling the first argument by two gives distinct eigenvalues
+  $2^{2u+v}$ for distinct input degrees. Independence of the
+  eigenspaces retains $2u+v=i$ and hence $v+2w=j$. If $w=0$,
+  then $i\le j$ forces $u=0$ and $v=i=j$.
+\end{proof}
+
+\begin{lemma}[Coherent kernels]
+  \label{lem:hw_kernel}
+  \lean{BMSZ.Howe.Split.Paired, BMSZ.Howe.Split.Grade, BMSZ.Howe.Split.vector, BMSZ.Howe.Split.vector_span, BMSZ.Howe.Split.kernel_eval, BMSZ.Howe.Split.kernel_injective, BMSZ.Howe.Split.kernel_range, BMSZ.Howe.Split.Symmetry.intertwines_iff, BMSZ.Howe.Split.Symmetry.kernel_preimage}
+  \leanok
+  Suppose the two summands are isotropic for a nondegenerate
+  bilinear form $B$ preserved by the group. Let $D_i$ consist of
+  the degree $i$ homogeneous functions of the second variable.
+  Put $v_i(x)(y)=B(ny,px)^i$. Then the map
+  $T\mapsto K_T$ with $K_T(z)=(T v_i(z))(z)$ identifies
+  $\operatorname{Hom}(D_i,D_j)$ with the functions of bidegree
+  $(i,j)$. It identifies the compact intertwiners with the invariants.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By nondegeneracy and isotropy the $v_i(x)$ span $D_i$.
+  Evaluating $K_T$ at $px+ny$ recovers $(T v_i(x))(y)$, proving
+  injectivity. Point evaluations span the dual in finite dimension,
+  so all matrix coefficients have the correct input degree. Every
+  product of a power in the first variable and a polynomial in the
+  second is obtained by a rank one operator given by evaluating at
+  a point and multiplying by that polynomial. Finally the pullback
+  by $g$ sends $v_i(gx)$ to $v_i(x)$. The kernel formula and
+  surjectivity of $g$ give both directions of equivariance.
+\end{proof}
+
+\begin{theorem}[Triangular form of the compact intertwiners]
+  \label{thm:hw_triangular}
+  \lean{BMSZ.Howe.Split.MixedLift, BMSZ.Howe.Split.Symmetry.mixed_power, BMSZ.Howe.Split.MixedLift.commute, BMSZ.Howe.Split.Symmetry.Raised, BMSZ.Howe.triangular_raise, BMSZ.Howe.triangular_equal, BMSZ.ClassicalSpace.phases, BMSZ.ClassicalSpace.phases_paired, BMSZ.ClassicalSpace.phases_pre, BMSZ.ClassicalSpace.phases_post, BMSZ.ClassicalSpace.phases_commute}
+  \leanok
+  \uses{lem:hw_select,lem:hw_kernel,lem:hw_rectangular,lem:hw_symbols}
+  In the classical Howe space use $p$ for the creation phase and
+  $n$ for the polarization. For either compact action, every
+  intertwiner $D_i\to D_j$ with $i<j$ is a linear combination of
+  intertwiners into $D_{j-2}$ followed by multiplication by a pure
+  invariant quadratic. For $i=j$ also allow linear combinations of
+  lifts of endomorphisms on the first phase centralizing this action.
+  The mixed lifts for the two compact actions commute. These statements
+  include zero grades and the cases $j<2$ where no raising term occurs.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use Lemma~\ref{lem:hw_select} on the kernel and recover the
+  smaller intertwiner by Lemma~\ref{lem:hw_kernel}. If the polarized
+  quadratic is $B(x,Ty)$, its mixed term at $z$ is $B(nz,2pTpz)$.
+  Its $i$th power therefore lifts $2pT$ by sending $v_i(x)$ to
+  $v_i(2pTpx)$. Apply Lemma~\ref{lem:hw_rectangular} on the creation
+  phase and use the spanning property to obtain commutation.
+\end{proof}

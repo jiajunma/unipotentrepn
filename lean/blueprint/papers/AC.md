@@ -155,25 +155,37 @@ Cut after the columns of height greater than $k$ to attain equality. Thus all ra
 
 ### AC09. Realizing one change of rows
 
-Here is a proof at the level of complex vector spaces for the remaining specialization step. The [Lean target](../../CombUnipotent/AC/Rows.lean) fixes the form throughout. It suffices to put one representative of the smaller stratum in the closure since the closure is invariant. Write a single row for one whose parity allows a nondegenerate block on its own. In both partitions remove the unchanged rows as a common orthogonal summand. This is allowed since each active set contains the prohibited parities in pairs. Pad by zero rows for the comparison. Strip $b$ common columns from the active set, where $b$ is its smallest original row length. Each strip switches the sign of the form. With $a$ the difference of the two original lengths, the five possibilities are as follows.
+[The specialization statement](../../CombUnipotent/AC/Rows.lean) fixes the form throughout. Here is a direct construction in the original row lengths. Count the common rows with multiplicities and keep the zero padding. Remove only the designated active indices. In each shape a prohibited positive length among the removed rows occurs in pairs. The unchanged rows therefore satisfy the same parity rule. They can be carried along by an orthogonal sum with a constant shift. The [rank calculation](../../CombUnipotent/AC/Profile.lean) uses
+$$
+\operatorname{rank}X^j=\sum_{r\in\lambda}\max(r-j,0).
+$$
+In particular any zero row contributes zero in every power. The right side counts boxes to the right of the first $j$ columns.
 
-| `Rows.Change` | Form after stripping | Larger rows | Special rows | Range |
-|---|---|---|---|---|
-| `equalize` | alternating | $(2,0)$ | $(1,1)$ | $a=2$ |
-| `two` | alternating | $(a,0)$ | $(a-2,2)$ | $a$ even, $a\ge4$ |
-| `split` | symmetric | $(a,0,0)$ | $(a-2,1,1)$ | $a$ odd, $a\ge3$ |
-| `merge` | alternating | $(a,a,0)$ | $(a-1,a-1,2)$ | $a$ odd, $a\ge3$ |
-| `paired` | symmetric | $(a,a,0,0)$ | $(a-1,a-1,1,1)$ | $a$ even, $a\ge2$ |
+For each special row of length $n$ take a chain $e_n\mapsto\cdots\mapsto e_1\mapsto0$ for a shift $D$. Write $f=e$ for a single nondegenerate chain or take a second chain $f$ of the same length. Pair $e_i$ with $f_{n+1-i}$ by alternating signs along the antidiagonal and use the prescribed symmetry in the reverse direction. In the paired case each chain is isotropic. This is the [string model](../../CombUnipotent/Orbit/StringShift.lean) with multiplicity one or a hyperbolic plane. The Lean code indexes the bottom by zero. In this paragraph the bottom has index one.
 
-Use chains $e_n\mapsto e_{n-1}\mapsto\cdots\mapsto e_1\mapsto0$. A single chain has Gram matrix $B(e_i,e_{n+1-i})=(-1)^{i-1}$ with zero off the antidiagonal. A paired chain has this pairing between $e$ and $f$, zero on each chain and the reverse pairings prescribed by symmetry. These formulas make the shift $D$ skew. All the following families have special member $D$ at $t=0$.
+| `Rows.Change` | Special rows | Generic rows | Conditions on special rows |
+|---|---|---|---|
+| `equalize` | $(n,n)$ | $(n+1,n-1)$ | The two rows are paired and their parity prohibits a single row. |
+| `two` | $(n,m)$ | $(n+2,m-2)$ | Both rows are single, $n\ge m\ge2$. |
+| `split` | $(n,m,m)$ | $(n+2,m-1,m-1)$ | The two short rows are paired, $n\ge m\ge1$. |
+| `merge` | $(n,n,m)$ | $(n+1,n+1,m-2)$ | The two long rows are paired, $n\ge m\ge2$. |
+| `paired` | $(n,n,m,m)$ | $(n+1,n+1,m-1,m-1)$ | Both pairs are isotropic, $n\ge m\ge1$. |
 
-1. In the first row multiply a nonzero skew two-block by $t$.
-2. For `two` use $n=a-2$ and a short chain $b_2\mapsto b_1$. Add $t$ times the operator taking $b_2$ to $e_n$ and $e_1$ to $\gamma b_1$, zero elsewhere. Set $\gamma=-B(e_n,e_1)/B(b_2,b_1)$. Skewness follows by testing the pair $(b_2,e_1)$ and its reverse. The $(n+1)$st power on $b_2$ is $\gamma t^2 b_1$, so for $t\ne0$ there is one chain of length $a$.
-3. For `split` use the same operator with $n=a-2$ odd. The two $b$ vectors are now a symmetric hyperbolic plane on which $D=0$. The same power calculation works even for $n=1$.
-4. For `merge` put $n=a-1$, take the paired chains $e,f$ and the short alternating two-block. Add $t$ times $b_2\mapsto e_n$, $f_1\mapsto\gamma b_1$ with $\gamma=-B(e_n,f_1)/B(b_2,b_1)$. The $n$th powers on $b_2,f_n$ are $t e_1,\gamma t b_1$. Their independence gives two chains of length $a$, exhausting the dimension.
-5. For `paired` on a space of dimension $a$ take a chain of length $a-1$ and an extra vector $u$ with $D_t u=t e_{a-1}$. Use $D_t\oplus(-D_t^\vee)$ on the space plus its dual with the symmetric hyperbolic form. This doubles both partitions and includes $a=2$.
+To certify a row of length $r>0$ it suffices to exhibit an end vector in $\ker T\cap\operatorname{im}T^{r-1}$, provided all the indicated end vectors are independent and the total length is the dimension. In fact the dimension of $\ker T\cap\operatorname{im}T^j$ is the drop in rank from power $j$ to power $j+1$. It is at least the number of indicated rows of length greater than $j$. These lower bounds already sum to the dimension, so every inequality is an equality and some power vanishes. In [Lean](../../CombUnipotent/AC/Chains.lean) one functional separates each end from all the later ends. This also works for zero lengths, which need no witness.
 
-To restore one column, the two shapes before stripping it have the same positive row count. At a special skew matrix $x$ upstairs factor $x=f^*f$ with $f$ **onto** the space of dimension $\operatorname{rank}x$ and with the opposite form, as in AC10. The downstairs matrix $y=ff^*$ has the stripped shape. By the full-group isometry classification the downstairs family can be conjugated to start at $y$. The map $f\mapsto ff^*$ into the skew endomorphisms is a submersion there. Indeed $f^*$ is injective. For a skew $z$ choose $h$ with $hf^*=z/2$. Since $(f^*)^*=-f$, taking adjoints gives $fh^*=z/2$. Their sum is the differential. The complex implicit function theorem gives a local continuous section through $f$ on which surjectivity persists. Lift the family and take $f_t^* f_t$. For $j\ge0$ the rank of its $(j+1)$st power equals that of $(f_t f_t^*)^j$ by surjectivity and injectivity. This restores exactly the required column, including rows which disappeared in the stripping. Iterate and add the unchanged summand. Each step gives a limit in the ordinary complex topology, which suffices because polynomial zero sets are closed there. This argument needs only a local section, with no global algebraic square root.
+In the last four cases write $e,f$ for the long rows as above, $b,c$ for the short rows, with $b=c$ when the short row is single. Use the skew operator
+$$
+T_z x=D x+z\big(B(c_1,x)e_n-\varepsilon B(e_n,x)c_1\big).
+$$
+The two added terms cancel under the skew test since $B(y,x)=\varepsilon B(x,y)$ and $\varepsilon^2=1$. The only changes are extra arrows $b_m\mapsto t e_n$ and $f_1\mapsto u c_1$. Both $t$ and $u$ are nonzero constant multiples of $z$. The formulas below are for $z\ne0$.
+
+* The first changed chain satisfies $T_z^n b_m=t e_1$, since $n\ge m$. For a single long row one more application gives $tu c_1$. For a long pair the two $n$th powers on $b_m,f_n$ give $t e_1,u c_1$. These account for the first one or two generic rows.
+* Let $r=m-2$ for a single short row and $r=m-1$ for a short pair. If $r>0$, the vectors $u c_{i+1}-f_i$, $1\le i\le r$, form a chain. In the single case this stops below the altered top $b_m=c_m$. For the paired case the $c$-row has no altered top. In that case $b_1,\ldots,b_{m-1}$ also form an unchanged chain.
+* The end $u c_2-f_1$ is distinguished by the $f_1$ coordinate. The other ends are distinct coordinate vectors among $b_1,e_1,c_1$, omitting $b_1$ for a single short row and $e_1$ for a single long row. This proves independence, and the lengths in each line of the table sum to the correct dimension.
+
+For `equalize` take the same skew operator with $c_1=e_1$. The two added arrows run from $f_n$ to $e_n$ and from $f_1$ to $e_1$. The antidiagonal signs and $\varepsilon=-(-1)^{n-1}$ give them the same coefficient $t$. Thus $T_z^n f_n=2t e_1$, including $n=1$ when the two arrows coincide. For $n>1$ the vectors $f_i-t e_{i+1}$ for $1\le i<n$ form the other chain, with end independent of $e_1$. This proves the first line.
+
+Finally use the full isometry classification to move the special member of the [line](../../CombUnipotent/AC/Family.lean) to any specified member of the smaller stratum. The same isometry transports its direction. Every polynomial nonzero at the special member is nonzero at some other point on the line, since its restriction has only finitely many roots. This gives the required Zariski closure directly, including both special orthogonal components. The rank and transport lemmas and the [block construction](../../CombUnipotent/AC/Block.lean) are formalized. The uniform perturbations and their assembly remain in [#52](https://github.com/jiajunma/unipotentrepn/issues/52).
 
 ### AC10. The image of the full moment map
 
@@ -210,13 +222,15 @@ The same bound holds on any $R$-linear quotient, in particular the coinvariants 
 
 ### AC13. A tangent test with a possible cokernel
 
-Here is an affine proof of 8.18. For $f^*:B\to A$ and $p:B\to\mathbf C$ let $I=A f^*(\ker p)$, $D=A/I$, $J=\sqrt{0_D}$ and $C=D/J$. Tangents at a closed point are derivations into the residue field. The tangent kernel of $df$ consists of those derivations killing $I$. The tangent space of the reduced fibre consists of those killing $\sqrt I$. This proves one implication immediately. Exactness in (8.4) only compares these spaces in the **middle**.
+For 8.18 choose an affine neighbourhood of the given point in the target and an affine open of its inverse image. Write $f^*:B\to A$ and $p:B\to\mathbf C$. Put $I=A f^*(\ker p)$, $D=A/I$, $J=\sqrt{0_D}$ and $C=D/J=A/\sqrt I$. A tangent at a closed point $x$ is a complex-linear derivation into $\mathbf C$ with product law $d(ab)=x(a)d(b)+x(b)d(a)$. Suppose $x f^*=p$. The kernel of $df$ consists of the derivations killing $f^*(B)$, equivalently those killing $I$. Indeed $f^*b-p(b)$ belongs to $I$, the derivation kills constants and $x(I)=0$. The tangent space of the reduced fibre consists of those killing $\sqrt I$. If $I$ is radical the two spaces agree. Exactness in (8.4) compares the spaces only in the **middle**.
 
-For the converse $D$ is Noetherian and $J$ nilpotent. Smoothness of $C$ gives a $\mathbf C$-algebra section $s:C\to D$ of the quotient $q$ by formal smoothness. If $J\ne0$, choose a simple quotient of the nonzero finite $D$-module $J$. This quotient is $D/\mathfrak m=\mathbf C$ for a closed point by the weak Nullstellensatz. Its quotient map $\ell:J\to\mathbf C$ annihilates $J^2$. Then
+For the converse $D$ is Noetherian and $J$ nilpotent. Smoothness of $C$ gives a complex algebra section $s:C\to D$ of the quotient $q$ by formal smoothness. If $J\ne0$, choose a simple quotient of the nonzero finite $D$-module $J$. It is $D/\mathfrak m=\mathbf C$ for a closed point $y$ by the weak Nullstellensatz. Write $\ell:J\to\mathbf C$ for this quotient. Then $\ell(au)=y(a)\ell(u)$ and $y(J)=0$, so $\ell$ kills $J^2$. Set $r(a)=a-s(q(a))$. The identity
 $$
-a\longmapsto \ell(a-s(q(a)))
+r(ab)=a\,r(b)+s(q(b))\,r(a)
 $$
-is a derivation of $D$ at that point, by expanding a product and discarding the term in $J^2$. Its pullback to $A$ kills $I$ and is nonzero on $\sqrt I$, a contradiction. This includes the empty fibre, for which $D=0$. Apply on affine opens mapping into an affine neighbourhood of $p$. Reducedness and the tangent condition are local. The [statement and direct implication](../../CombUnipotent/AC/Geometry.lean) are tracked in [#54](https://github.com/jiajunma/unipotentrepn/issues/54).
+gives the Leibniz rule at $y$ for $d=\ell\circ r$ since $y(s(q(b)))=y(b)$. Its restriction to $J$ is $\ell$. Pulling back to $A$ gives a derivation at $x$ killing $I$ and taking value $1$ somewhere on $\sqrt I$, contradicting exactness. This also covers the empty fibre, for which $D=0$.
+
+For a finite cover by principal opens $D(a)$, the new fibre ideal is $IA_a$ and $\sqrt{IA_a}=(\sqrt I)A_a$. An ideal is the intersection of the contractions of its extensions on this cover. Thus the local equalities imply $I=\sqrt I$ on the chart. This checks the criterion on arbitrary affine charts over the chosen neighbourhood. The result needs only a finite type source algebra and formal smoothness of the reduced fibre there. See [the direct implication](../../CombUnipotent/AC/Geometry.lean) and [the converse and principal covers](../../CombUnipotent/AC/Tangent.lean) in [#54](https://github.com/jiajunma/unipotentrepn/issues/54).
 
 ### AC14. Exactness at the polarized joint point
 

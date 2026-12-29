@@ -203,3 +203,16 @@ symbol calculation of [#62](https://github.com/jiajunma/unipotentrepn/issues/62)
 The intertwiner calculation in [#63](https://github.com/jiajunma/unipotentrepn/issues/63)
 will use the realization on Schwartz space and equivariance of the
 lower degree maps.
+
+## Polynomial intertwiners
+
+The [bidegree selection](../../CombUnipotent/Howe/Trinomial.lean)
+uses dilation of the input and includes zero and odd total degrees.
+The [coherent kernels](../../CombUnipotent/Howe/Kernel.lean) identify
+all linear maps between grades with the stated bidegree and
+[intertwiners](../../CombUnipotent/Howe/KernelCovariance.lean) with
+the fixed functions. The [triangular formulas](../../CombUnipotent/Howe/Triangular.lean)
+apply to either compact action in the [corrected phases](../../CombUnipotent/Howe/ClassicalPhases.lean).
+The remaining comparison for [#63](https://github.com/jiajunma/unipotentrepn/issues/63)
+is with the Schwartz grades, their covering characters and the lower
+degree terms of the opposite infinitesimal action.
