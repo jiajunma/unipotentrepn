@@ -1,4 +1,4 @@
-import CombUnipotent.Analysis.NativeRallisCharts
+import CombUnipotent.Analysis.NativeRallisExponent
 
 /-!
 # Construction of the vector section spaces on the common parabolic
@@ -35,7 +35,7 @@ variable (π : AG.G →* (E →L[ℂ] E)) (σ : AG.G →* (H →L[ℂ] H))
     {u : Z.Coordinates k} {ψ : u.frame.native.large →* ℂ}
 
 set_option maxHeartbeats 2300000 in
-theorem target_charts (hψ : u.frame.native.Natural ψ)
+theorem target_charts_for {ν : ℝ} (hψ : SiegelCharacter u ψ ν)
     {v : Schwartz.Tangent u → UG.G} (hv : Extension.Product {d | Direction d} v)
     (hc : Extension.MatrixFrame (NativeCoordinates.action u.second.e) v)
     {I Y₀ V₀ : Type} [TopologicalSpace Y₀] [T2Space Y₀]
@@ -56,7 +56,7 @@ theorem target_charts (hψ : u.frame.native.Natural ψ)
   obtain ⟨L⟩ := Schwartz.small_space u
   obtain ⟨B⟩ := exhaustion (H := UG.G)
   obtain ⟨D,hd⟩ := CompactJet.finite_frame u.C₂.cont hv hc
-  obtain ⟨ht,ht'⟩ := scalar_bounds u hψ
+  obtain ⟨ht,ht'⟩ := hψ.bounds
   let J := VectorGraph.Index D E × VectorGraph.Index D H
   have hl : Function.Surjective (Prod.fst : J → _) :=
     fun i ↦ ⟨(i,zeroIndex D H),rfl⟩
@@ -85,13 +85,33 @@ theorem target_charts (hψ : u.frame.native.Natural ψ)
   exact ⟨_,.charts (R.compact ht hs) (R'.compact ht' hs') hpr hs hs'⟩
 
 set_option maxHeartbeats 1600000 in
-theorem target_exists (hψ : u.frame.native.Natural ψ) :
+theorem target_exists_for {ν : ℝ} (hψ : SiegelCharacter u ψ ν) :
     ∃ Y, InducedCharts π σ u ψ Y := by
   obtain ⟨v,hv,⟨hc⟩⟩ := Schwartz.small_chart u
-  obtain ⟨h₁,h₂⟩ := scalar_bounds u hψ
+  obtain ⟨h₁,h₂⟩ := hψ.bounds
   have := Slice.hausdorff u
   obtain ⟨d,C,C',Q,Q',D,D'⟩ := Slice.bundles u hv
     (ψ.comp (smallLift u.frame.native.diagonal)) h₁.1 h₂.1
-  exact target_charts π σ hψ hv hc (Slice.continuous_base u) Q Q' D D'
+  exact target_charts_for π σ hψ hv hc (Slice.continuous_base u) Q Q' D D'
+
+theorem target_charts (hψ : u.frame.native.Natural ψ)
+    {v : Schwartz.Tangent u → UG.G} (hv : Extension.Product {d | Direction d} v)
+    (hc : Extension.MatrixFrame (NativeCoordinates.action u.second.e) v)
+    {I Y₀ V₀ : Type} [TopologicalSpace Y₀] [T2Space Y₀]
+    [NormedAddCommGroup V₀] [InnerProductSpace ℝ V₀] [FiniteDimensional ℝ V₀]
+    [MeasurableSpace V₀] [BorelSpace V₀] {pr : UG.G → Y₀} {C C' : Bundle pr I V₀}
+    (hpr : Continuous pr)
+    (Q : Cosets C u.frame.native.W.small.subtype
+      (targetScalar (ψ.comp (smallLift u.frame.native.diagonal))))
+    (Q' : Cosets C' u.frame.native.W.small.subtype
+      (targetScalar (fun x ↦ ((ψ.comp (smallLift u.frame.native.diagonal)) x)⁻¹)))
+    (T : SmoothCharts C (NativeCoordinates.action u.second.e) (fun y t ↦ y * v t))
+    (T' : SmoothCharts C' (NativeCoordinates.action u.second.e) (fun y t ↦ y * v t)) :
+    ∃ Y, InducedCharts π σ u ψ Y :=
+  target_charts_for π σ (.of_natural hψ) hv hc hpr Q Q' T T'
+
+theorem target_exists (hψ : u.frame.native.Natural ψ) :
+    ∃ Y, InducedCharts π σ u ψ Y :=
+  target_exists_for π σ (.of_natural hψ)
 
 end BMSZ.Theory.GoodIntegral.Directional

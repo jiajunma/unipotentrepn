@@ -97,7 +97,6 @@ open Counting.Continuation.AV
 variable {D : LieData} {B : Flag D} {R : B.Roots} {I : Type} {Y : HighestLabels B I}
 
 class Twisting (Z : Standards R Y) : Prop where
-  generation : R.Generated
   existence : Z.TwistExistence
   additivity : Z.TwistAdditivity
   verma : Z.TwistVerma

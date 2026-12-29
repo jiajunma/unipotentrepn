@@ -1,3 +1,4 @@
+import CombUnipotent.Annihilator.Invariant
 import CombUnipotent.Annihilator.TransferFamily
 
 /-! # Counting 4.1 on actual tensor and block presentations -/
@@ -53,13 +54,13 @@ theorem theorem_4_1 (μ : Q.Q) :
     Function.Surjective ((U.product.system c.χ lam).evaluation μ) ∧
       (R.RegularWeight (lam+μ.val) →
         Function.Bijective ((U.product.system c.χ lam).evaluation μ)) := by
-  have sur := U.surjective c lam Z P H.geometry H.centre.2 C.invariance C.orbits
+  have sur := U.surjective c lam Z P H.geometry H.centre.2 T.invariantCharacters C.orbits
     (V.tensor P) E.faithful μ
-  exact ⟨sur,fun h ↦ ⟨U.product.injective c lam H.geometry H.centre.2 C.invariance C.orbits
+  exact ⟨sur,fun h ↦ ⟨U.product.injective c lam H.geometry H.centre.2 T.invariantCharacters C.orbits
     (fun i ↦ (X.simple i).1) μ h,sur⟩⟩
 
 theorem family : LambdaFamily (U.product.system c.χ lam) (Q.action lam) :=
-  family_of_surjective (U.product.invariant c lam H.centre.2 C.invariance)
+  family_of_surjective (U.product.invariant c lam H.centre.2 T.invariantCharacters)
     (fun μ ↦ (U.theorem_4_1 c lam Z P μ).1)
 
 end RealProducts

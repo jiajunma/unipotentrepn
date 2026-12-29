@@ -126,7 +126,7 @@ theorem integral_cell [E : BMSZ.LocalAssumptions.RootImages R] (w : R.weyl) :
 def rightAction (P : Products T Y.obj) (c : Central R) (lam : B.Weight) :
     Representation ℂ (R.integralGroup lam) (Coh (P.system c.χ lam)) :=
   (RealTorus.Coherent.System.continuation
-    (P.invariant c lam A.centre.2 C.invariance)).comp (Q.integralIn lam)
+    (P.invariant c lam A.centre.2 T.invariantCharacters)).comp (Q.integralIn lam)
 
 /-- Counting 3.11 on the actual coherent family basis. -/
 def leftCell (u : R.weyl) : Set R.weyl :=

@@ -66,6 +66,8 @@ theorem wall_test (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u : R.weyl)
       (by simp [simple])⟩
   · exact iff_of_true le_top (Submodule.zero_mem _)
 
+variable [E : BMSZ.LocalAssumptions.RootImages R]
+
 include W H U in
 theorem wall_edge (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.weyl)
     (he : edge (V := Coh (P.system c.χ lam))
@@ -117,7 +119,7 @@ theorem survives_cell (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.wey
   rw [← Z.wall_live,← Z.wall_live,Z.wall_ann P c lam q hd u v h]
 
 include W H U P in
-theorem integral_live [E : BMSZ.LocalAssumptions.RootImages R]
+theorem integral_live
     [D₀ : BMSZ.LocalAssumptions.Duflo Z] [N : BMSZ.LocalAssumptions.VermaNumbers Z]
     (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (J : TwoSidedIdeal D.U)
     (h : PrimitiveAt (c.χ (lam+q.val)) J) :

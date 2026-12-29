@@ -402,3 +402,89 @@ of coinvariants have the Hausdorff quotient topology.
   to the same series. In (d) this uses the strict scalar sequence.
   The generation condition concerns only the target representation.
 \end{proof}
+
+\section{The character of the Siegel parabolic}
+
+\begin{lemma}
+  \label{lem:native_rallis_coefficient}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.compact_coefficient, BMSZ.Theory.GoodIntegral.Directional.lemma_6_7}
+  \leanok
+  \uses{thm:open_wallach_native}
+  On a split chart let $X$ be the Siegel plane. For a continuous
+  character $\chi$ satisfying (6.5), normalized sections for $\chi$
+  and its reciprocal exist. For every such pair one positive radial
+  function $\Psi$ satisfies (6.6) with the two compact sup norms.
+  Its exponent is $m-2|\nu_\chi|-\dim_{\mathbb C}(V)/2$, where
+  $m=2$ for quaternionic groups and $m=1$ otherwise.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the compact scalar model and its reciprocal. Bound the second
+  section by its sup norm and integrate the translated first section
+  in absolute value. The spherical estimate gives the same majorant
+  for all vectors and for every realization in these coordinates.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:native_rallis_diagonal}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter, BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.of_natural, BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.restriction}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.quadratic, BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.diagonal_cont, BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.diagonal}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.bounds, BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.derivatives}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.block_measurable, BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.multiplier_measurable, BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.move_measurable}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.growthInput, BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.converges}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.controlled}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.TwistedModel.model, BMSZ.Theory.GoodIntegral.Directional.TwistedModel.picture, BMSZ.Theory.GoodIntegral.Directional.TwistedModel.test}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.TwistedModel.geometry}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.Chart.elementary_character}
+  \leanok
+  \uses{lem:native_rallis_coefficient}
+  On the doubling chart the diagonal restriction $\chi_1$ of (7.13)
+  is continuous and quadratic. Use a genuine smooth pair as in
+  Lemma~\ref{lem:native_rallis_charts}. Write $\kappa$ for half the
+  dimension difference between the two blocks. If
+  $2|\nu_\chi|-\kappa-m<\mu$, the matrix integral used in
+  the comparison is controlled on completed tensor products.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The diagonal acts on the middle plane by the defining isometry.
+  Apply the character restriction lemma there. The absolute
+  coefficient bound and the dimension relation give a strictly
+  integrable majorant. Derivative estimates supply the two
+  transformation laws. Multiplication by the unitary character
+  preserves the paired norms and the compact smooth topologies.
+  Transport the two actions and the elementary tests through this twist.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:native_rallis_induction}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.Presentation, BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.Presentation.integralData}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.open_orbit}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.target_charts_for, BMSZ.Theory.GoodIntegral.Directional.target_exists_for}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.compare, BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.theorem_7_5_general}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.on_plane, BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.hasPower, BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.exponent_iff}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.metaplectic, BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.of_plane, BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.principal_bound}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.doubling_induction}
+  \lean{BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.natural_restriction, BMSZ.Theory.GoodIntegral.Directional.SiegelCharacter.twist_of_natural}
+  \leanok
+  \uses{lem:native_rallis_diagonal,lem:native_rallis_coefficient}
+  On these fixed blocks suppose $\chi$ satisfies (6.5) and is genuine
+  when the ambient group is metaplectic. Under the preceding ordinary
+  bound, the star product in 7.5 has normalized induced sections for
+  $\chi_0$ and $\chi_1\otimes\pi$. The reciprocal model uses the same
+  diagonal twist on the smooth dual. One target works for every
+  reciprocal scalar realization on the chart.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The frame identifies the large stabilizer with that of $X$ and
+  implies maximal split rank. Its complex determinant gives (6.5).
+  The signature relations identify the genuine case. Construct both
+  target section spaces and use the open orbit comparison of 7.6.
+  The bounds of Lemma~\ref{lem:native_rallis_diagonal} extend the
+  vanishing to all tests in 7.7. Smoothing in 7.8 gives the surjection.
+  At the identity the pairing on scalar sections is exactly the
+  compact integral. The resulting quotient therefore uses this
+  pairing on both sides. Specializing to (7.21) makes $\chi_1$
+  trivial and gives Lemma~\ref{lem:native_rallis_charts}.
+\end{proof}
