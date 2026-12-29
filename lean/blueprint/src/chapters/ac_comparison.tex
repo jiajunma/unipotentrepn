@@ -520,6 +520,63 @@ Issue 16 records the applications to Sections 8 and 10.
   constructed for the orbit being removed.
 \end{proof}
 
+\begin{definition}[Coordinate support and generic length]
+  \label{def:ac_generic_length}
+  \lean{BMSZ.AC.Orbit.coordinateIdeal, BMSZ.AC.Orbit.equations, BMSZ.AC.Orbit.lengthAt, BMSZ.AC.Orbit.finiteLengthAt}
+  \leanok
+  Let $B$ be a commutative coordinate algebra over a field $k$
+  acting through a homomorphism $\iota:B\to R$ of $k$-algebras.
+  For a left $R$-module $X$ let $J_X$ be its annihilator over $B$.
+  Write $I(Z)$ for the functions vanishing on a set $Z$ of $k$-points.
+  At a prime $P$ use the length of $X_P$ over $B_P$, recording
+  finiteness separately when converting this length to a natural number.
+\end{definition}
+
+\begin{lemma}[Length on one component]
+  \label{lem:ac_minimal_length}
+  \lean{BMSZ.AC.Orbit.localized_length_add, BMSZ.AC.Orbit.localized_length_zero, BMSZ.AC.Orbit.localized_length_nat, BMSZ.AC.Orbit.length_add, BMSZ.AC.Orbit.length_zero, BMSZ.AC.Orbit.quotient_artinian, BMSZ.AC.Orbit.finite_local, BMSZ.AC.Orbit.map_annihilator, BMSZ.AC.Orbit.minimal_radical, BMSZ.AC.Orbit.coordinate_mem, BMSZ.AC.Orbit.minimal_length, BMSZ.AC.Orbit.zero_at_prime, BMSZ.AC.Orbit.normalized_kill, BMSZ.AC.Orbit.vanishes_iff}
+  \leanok
+  \uses{def:ac_generic_length}
+  Suppose $B$ is Noetherian, $X$ is finite over $B$ and
+  $I\subseteq\sqrt{J_X}$. At any prime $P$ minimal over $I$
+  the length is finite, additive on submodule sequences and zero
+  exactly when $J_X\not\subseteq P$. Vanishing at a point $x$
+  is equivalent to $J_X\not\subseteq\ker x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The localized annihilator contains the extension of $J_X$.
+  Its radical contains the maximal ideal by minimality. The
+  quotient is Artinian, and the localized finite module has
+  finite length. Localize the exact sequence and apply additivity.
+  For the zero test use the support criterion for finite modules.
+  At a point normalize a function nonzero there to have value one.
+\end{proof}
+
+\begin{theorem}[Removal at a separated orbit]
+  \label{thm:ac_separated_orbit}
+  \lean{BMSZ.AC.Orbit.mem_equations, BMSZ.AC.Orbit.conjugate_mem, BMSZ.AC.Orbit.generic_support, BMSZ.AC.Orbit.generic_length, BMSZ.AC.Orbit.remove_separated_orbit}
+  \leanok
+  \uses{lem:ac_minimal_length, thm:ac_remove_open}
+  Suppose $k$ is algebraically closed and $D$ consists of modules
+  finite over $B$ with $I(Z)\subseteq\sqrt{J_X}$. Assume $D$
+  contains the zero modules and is stable under isomorphisms,
+  subquotients and binary products. Fix $x\in Z$. Suppose $b(x)\ne0$
+  and every point of $Z$ where $b$ is nonzero has the form
+  $x\circ\rho_g$, with $\iota\circ\rho_g$ conjugate to $\iota$
+  by a prescribed unit of $R$. Equality of classes in $D$ for two
+  modules vanishing at $x$ holds in the subclass vanishing there.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pick one prime $P$ minimal over $I(Z)$ inside $\ker x$.
+  If $J_X\subseteq\ker x$, conjugation shows that every
+  $a\in J_X$ vanishes at each $x\circ\rho_g$. Hence $ba\in I(Z)$
+  and $a\in P$. The converse follows from $P\subseteq\ker x$.
+  Thus the length at this single prime is an open length, so
+  the preceding retraction applies.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}
