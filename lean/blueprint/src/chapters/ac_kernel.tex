@@ -1,0 +1,102 @@
+\chapter{Exactness at a joint point}
+\label{chap:ac_kernel}
+
+\begin{definition}[Kernel quotient and summand]
+  \label{def:ac_kernel}
+  \lean{BMSZ.AC.Joint.At, BMSZ.AC.Joint.diffs, BMSZ.AC.Joint.diffs_generator}
+  \lean{BMSZ.AC.Joint.KernelExact, BMSZ.AC.Joint.SingleValue}
+  \leanok
+  \uses{def:ac_geometric_map,def:reflection_stabilizer}
+  Fix $e'$ and $e$ in the two prescribed orbits, and $f$ with these
+  moments. Put $U=K'_{\mathbf C,e'}$, $L=\{g\in K'_{\mathbf C}:gf=f\}$.
+  For a $U$-module $X$ let
+  $D(X)=\langle \zeta_s(g)g x-x:g\in L,\ x\in X\rangle$.
+  Kernel exactness asks for exactness after quotienting each term by
+  $D$, with the prescribed maps on representatives. A separate condition
+  asks for a unique target class at each pair of representatives as in
+  Definition~\ref{def:ac_geometric_map}.
+\end{definition}
+
+\begin{lemma}[Right-invariant functional on matrix functions]
+  \label{lem:ac_kernel_mean}
+  \lean{BMSZ.AC.Joint.right, BMSZ.AC.Joint.right_apply, BMSZ.AC.Joint.functional}
+  \lean{BMSZ.AC.Joint.right_stable, BMSZ.AC.Joint.translations, BMSZ.AC.Joint.restrictMatrix}
+  \lean{BMSZ.AC.Joint.range_stable, BMSZ.AC.Joint.matrix_mean}
+  \leanok
+  \uses{lem:polar_projectable}
+  For any projectable subgroup $L$ there is a linear functional $R$ on
+  functions on $L$ which fixes constants and satisfies
+  $R(h\mapsto a(hg))=R(h\mapsto a(h))$ for $g\in L$ and every matrix
+  polynomial $a$ on the ambient group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Inversion converts left translations to right translations and
+  preserves matrix functions. Thus the ambient right translation action
+  has polynomial orbit maps. Restriction to its image on $L$ is an
+  equivariant quotient. Projectability identifies the coinvariants
+  of the image with its fixed vectors. Compose this inverse with evaluation
+  at the identity and extend linearly to all functions. Invariance is
+  asserted only on the specified subspace.
+\end{proof}
+
+\begin{lemma}[Both sheets]
+  \label{lem:ac_kernel_sheets}
+  \lean{BMSZ.AC.Joint.polynomial_matrix, BMSZ.AC.Joint.matrix_mul, BMSZ.AC.Joint.expand}
+  \lean{BMSZ.AC.Joint.even, BMSZ.AC.Joint.sheetProjection, BMSZ.AC.Joint.HasMean}
+  \lean{BMSZ.AC.Joint.has_mean}
+  \leanok
+  \uses{lem:ac_cover_points,lem:ac_kernel_mean}
+  If $L$ contains the covering kernel, one can require the same invariance
+  on all restrictions of regular functions on the classical cover.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every regular function is $a+\zeta_s b$ for matrix polynomials $a,b$.
+  Indeed $\zeta_s^2$ is a matrix polynomial and
+  $\zeta_s^{-1}=\zeta_s(\zeta_s^{-1})^2$.
+  On a single sheet the assertion follows directly. For two sheets
+  average on the left by the two deck elements. This sends the function
+  to $a$, fixes constants and commutes with right translations.
+\end{proof}
+
+\begin{lemma}[Relations on a submodule and a quotient]
+  \label{lem:ac_kernel_diffs}
+  \lean{BMSZ.AC.Joint.scalar_mem, BMSZ.AC.Joint.twist_mem, BMSZ.AC.Joint.diff}
+  \lean{BMSZ.AC.Joint.diff_map, BMSZ.AC.Joint.diff_image, BMSZ.AC.Joint.coefficient}
+  \lean{BMSZ.AC.Joint.coefficient_product, BMSZ.AC.Joint.annihilate, BMSZ.AC.Joint.diff_preimage}
+  \leanok
+  \uses{def:ac_kernel,lem:ac_kernel_sheets}
+  For $0\to X\xrightarrow{i}Y\xrightarrow{p}Z\to0$ equivariant with
+  polynomial middle action,
+  $i^{-1}D(Y)=D(X)$ and $pD(Y)=D(Z)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Images of differences are differences. Lift a generator to get
+  surjectivity on $D$. For the inverse image let $\lambda$ be a functional
+  on $X/D(X)$ and extend its pullback to a linear form $\ell$ on $Y$.
+  Apply $R$ to $h\mapsto\ell(\zeta_s(h)h y)$. This coefficient is a
+  restriction of a regular function on the cover. The result kills $D(Y)$
+  and on $i(x)$ equals $\lambda([x])$. Linear forms separate points.
+\end{proof}
+
+\begin{theorem}[Exactness of the joint-kernel quotient]
+  \label{thm:ac_kernel}
+  \lean{BMSZ.AC.Joint.exact_of_mean, BMSZ.AC.Joint.mem_at, BMSZ.AC.Joint.fixes}
+  \lean{BMSZ.AC.Joint.kernel_le, BMSZ.AC.Joint.in_chart, BMSZ.AC.Joint.exact}
+  \leanok
+  \uses{lem:polar_stabilizer,lem:ac_kernel_diffs}
+  For a polarized regular descent and every incident $f$,
+  $X\mapsto X/D(X)$ preserves short exact sequences as above.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Moment equivariance puts $L$ inside $U$. Surjectivity onto the
+  polarization gives a chart point over $f$, and its moments give the
+  required orbit ranks. The joint kernel contains the covering kernel
+  and is projectable by Lemma~\ref{lem:polar_stabilizer}. Use the two
+  identities above. In the middle, if $p(y)\in D(Z)$, lift it to $w\in
+  D(Y)$ and write $y-w=i(x)$. This also gives the required maps on
+  quotient representatives.
+\end{proof}
