@@ -222,4 +222,14 @@ theorem chain_maximal_rank {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDi
         have hs := rank_step T i
         omega
 
+theorem chain_square_sum_mono {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] (T
+    : Module.End ℂ V) (m : ℕ) :
+    (∑ i ∈ Finset.range m, column T i) ≤ ∑ i ∈ Finset.range m, column T i ^ 2 := by
+  apply Finset.sum_le_sum
+  intro i hi
+  by_cases h : column T i = 0
+  · simp [h]
+  · have hpos : 1 ≤ column T i := by omega
+    simpa [pow_two] using Nat.mul_le_mul_left (column T i) hpos
+
 end BMSZ.Counting.Analytic
