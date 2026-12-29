@@ -1203,6 +1203,13 @@ import CombUnipotent.Symmetric.MarkedPathTranslation
 import CombUnipotent.Symmetric.MarkedPathInvariance
 import CombUnipotent.Symmetric.MarkedPathTests
 import CombUnipotent.Symmetric.MarkedPathDerivation
+import CombUnipotent.Symmetric.MarkedEigenlineCoordinates
+import CombUnipotent.Symmetric.MarkedEigenlineScalar
+import CombUnipotent.Symmetric.MarkedEigenlineRays
+import CombUnipotent.Symmetric.MarkedEigenlineComparison
+import CombUnipotent.Symmetric.MarkedClassConjugacyTests
+import CombUnipotent.Symmetric.MarkedClassConjugacyPullback
+import CombUnipotent.Symmetric.MarkedClassConjugacyTriple
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
@@ -3319,6 +3326,8 @@ import CombUnipotent.Annihilator.ReflectedPartitions
 import CombUnipotent.Annihilator.WeightMultiplicity
 import CombUnipotent.Annihilator.OreAction
 import CombUnipotent.Annihilator.WeightSequence
+import CombUnipotent.Annihilator.TwistDiscrete
+import CombUnipotent.Annihilator.EulerAction
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5788,6 +5797,7 @@ import CombUnipotent.Howe.CompactAll
 import CombUnipotent.Howe.CompactCompletions
 import CombUnipotent.Howe.HilbertModel
 import CombUnipotent.Howe.PolarTower
+import CombUnipotent.Howe.PolarNoncompact
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
@@ -6215,6 +6225,12 @@ import CombUnipotent.Analysis.NativeRallisReductiveTopology
 import CombUnipotent.Analysis.NativeRallisReductiveDualNorm
 import CombUnipotent.Analysis.NativeRallisReductiveSmall
 import CombUnipotent.Analysis.NativeRallisReductiveSurjectivity
+import CombUnipotent.Analysis.NativeRallisDeckAlgebra
+import CombUnipotent.Analysis.NativeRallisDeckKernel
+import CombUnipotent.Analysis.NativeRallisDeckGraded
+import CombUnipotent.Analysis.NativeRallisDeckValidity
+import CombUnipotent.Analysis.NativeRallisDeckMarked
+import CombUnipotent.Analysis.NativeRallisDeckCycles
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
@@ -6383,6 +6399,9 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.AlgebraicTensorStatement
+import CombUnipotent.Howe.CompactDirectionStatement
+import CombUnipotent.Howe.AlgebraicAveragesStatement
 import CombUnipotent.Howe.CompactPoints
 import CombUnipotent.Howe.CompactCoordinates
 import CombUnipotent.Howe.CompactFlow
