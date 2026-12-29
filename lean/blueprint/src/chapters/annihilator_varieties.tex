@@ -3695,3 +3695,46 @@
   comes from the desired subspace. Identify the kernel by
   restriction and apply rank-nullity inductively.
 \end{proof}
+
+\begin{lemma}[Tensor action in a new basis]
+  \label{lem:av_tensor_basis}
+  \lean{BMSZ.Counting.Continuation.AV.TensorCoordinates.collect, BMSZ.Counting.Continuation.AV.TensorCoordinates.changeBasis, BMSZ.Counting.Continuation.AV.TensorCoordinates.collect_coord, BMSZ.Counting.Continuation.AV.TensorCoordinates.resolve, BMSZ.Counting.Continuation.AV.TensorCoordinates.contraction, BMSZ.Counting.Continuation.AV.TensorCoordinates.expand, BMSZ.Counting.Continuation.AV.TensorCoordinates.transport, BMSZ.Counting.Continuation.AV.Products.tuple, BMSZ.Counting.Continuation.AV.Products.given_coordinates, BMSZ.Counting.Continuation.AV.Products.tuple_action, BMSZ.Counting.Continuation.AV.Products.finite_coordinates, BMSZ.Counting.Continuation.AV.Products.cartan_finite}
+  \leanok
+  \uses{def:av_blocks,lem:av_general_cartan}
+  For a tensor realization supplied in any basis, the product
+  rule on generators holds in every basis of the finite
+  factor. Local finiteness for the Borel in the second factor
+  implies local finiteness for the Cartan on the product.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Contract the finite factor against an arbitrary linear form.
+  Expanding by a second basis and reversing the two finite sums
+  leaves the contraction unchanged. Apply this also to the
+  composite of the form with the action of a Lie algebra element.
+  Finally sum finite stable spaces of the finitely many vector
+  coordinates and take all tuples in this sum.
+\end{proof}
+
+\begin{proposition}[Two filtrations of a tensor product]
+  \label{prop:av_tensor_layers}
+  \lean{BMSZ.Counting.Continuation.AV.Products.prefix, BMSZ.Counting.Continuation.AV.Products.prefix_zero, BMSZ.Counting.Continuation.AV.Products.prefix_full, BMSZ.Counting.Continuation.AV.Products.prefix_le, BMSZ.Counting.Continuation.AV.Products.leading_coord, BMSZ.Counting.Continuation.AV.Products.coord_layer, BMSZ.Counting.Continuation.AV.Products.prefix_stable, BMSZ.Counting.Continuation.AV.Products.prefix_sum, BMSZ.Counting.Continuation.AV.Products.prefix_dim, BMSZ.Counting.Continuation.AV.Products.tensor_multiplicity}
+  \leanok
+  \uses{lem:av_tensor_basis,lem:av_shift_exact}
+  Suppose the simple modules have diagonalizable Cartan action
+  with finite weight multiplicities. For a Borel-locally finite
+  one of them, the sum of the $\mu$-multiplicities over the
+  composition factors of its tensor product equals the sum
+  of its $(\mu-\beta)$-multiplicities for the weights $\beta$
+  of the finite factor, repeated with multiplicity.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Filter the tuples by the allowed initial segment of the
+  triangular basis. The last coordinate projects onto the
+  second factor with scalar shift the corresponding diagonal
+  weight. The preceding segment is the kernel. Add the
+  dimensions of generalized weight spaces along these
+  layers and along the given composition series, starting
+  in both cases with the zero subspace.
+\end{proof}
