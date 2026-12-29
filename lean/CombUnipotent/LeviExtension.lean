@@ -271,3 +271,10 @@ import CombUnipotent.Orbit.Eigenflag.FamilyIncidence
 import CombUnipotent.Orbit.Eigenflag.CompletedIncidence
 import CombUnipotent.Orbit.Eigenflag.ParameterCoordinates
 import CombUnipotent.Orbit.Eigenflag.CompletedParameter
+import CombUnipotent.Orbit.Eigenflag.ComaximalPowers
+import CombUnipotent.Orbit.Eigenflag.CompletionFactor
+import CombUnipotent.Orbit.Eigenflag.FibreResidues
+import CombUnipotent.Orbit.Eigenflag.FibreComponents
+import CombUnipotent.Orbit.Eigenflag.SplitCompletion
+import CombUnipotent.Orbit.Eigenflag.FibreRadical
+import CombUnipotent.Orbit.Eigenflag.FiniteFibreCompletion
