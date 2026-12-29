@@ -353,3 +353,144 @@ arbitrary positive constants.
   gives order $N'-\nu_s-L(D)$ on the two radical quotients of
   this very form.
 \end{proof}
+
+\section{The smooth category and the unitary form}
+
+\begin{definition}[Smooth representations and their duals, JAMS pp. 5 and 34]
+  \label{def:native_category}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.Stable, BMSZ.Analysis.SectionTen.HarishChandra.Parts, BMSZ.Analysis.SectionTen.HarishChandra.FiniteLength}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SmoothModerate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient}
+  \leanok
+  Fix the real group and its lift of the noncompact axes.
+  Use a Hausdorff, complete, metrizable locally convex complex
+  space. Require strong continuity, smooth scalar orbits on
+  the real one-parameter subgroups and moderate growth. For each
+  continuous seminorm $p$ there must be a continuous seminorm $q$
+  and an integer $m\ge0$ such that
+  \[
+      p(\pi(g)x)\le \exp\left(m\sum_i |t_i(g)|\right)q(x).
+  \]
+  On the $K$-finite vectors take the differential on the real
+  noncompact basis. Together with $K$ it defines the
+  Harish-Chandra module. Require this module to have finite
+  length, expressed by the two chain conditions for its algebraic
+  submodules. A contragredient consists of a second representation
+  in this category and a continuous, invariant, nondegenerate
+  bilinear pairing.
+\end{definition}
+
+\begin{lemma}[Descent in the smooth category]
+  \label{lem:native_quotient}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.FiniteLength.descend, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SmoothModerate.descend, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.descend}
+  \leanok
+  \uses{def:native_category,lem:moment_compact}
+  An open surjective continuous intertwiner onto a Hausdorff
+  Fréchet space takes a Casselman--Wallach representation to
+  another such representation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pull back a continuous seminorm and apply the growth bound.
+  The infimum of the resulting seminorm on each fibre is
+  continuous by openness. Lift a vector and pull back the
+  functional to test smoothness. Each $K$-finite vector downstairs
+  lifts to a $K$-finite vector by convolution with a reproducing
+  kernel. Thus pulling a submodule back and intersecting with the
+  $K$-finite space upstairs preserves strict inclusions. The
+  differential commutes with the map, so both chain conditions
+  descend.
+\end{proof}
+
+\begin{lemma}[Compact admissibility]
+  \label{lem:native_admissible}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.Step, BMSZ.Analysis.SectionTen.HarishChandra.enlarge, BMSZ.Analysis.SectionTen.HarishChandra.Exhausted}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.Exhausted.sup, BMSZ.Analysis.SectionTen.HarishChandra.cyclic, BMSZ.Analysis.SectionTen.HarishChandra.FiniteLength.countable}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.admissible}
+  \leanok
+  \uses{def:native_category,lem:ten_full_types}
+  In this category convolution by a continuous kernel of finite
+  translation span on $K$ has finite rank.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A finite-dimensional space of $K$-finite vectors stays inside
+  a finite-dimensional space after adjoining its compact translates
+  and its derivatives in the finitely many real basis directions.
+  Iterate starting with a single vector. The union is an algebraic
+  submodule. The ascending chain condition gives a maximal submodule
+  covered by countably many finite-dimensional spaces. Adding
+  any cyclic submodule preserves this property, so the maximal
+  submodule is the whole $K$-finite module. Apply the Baire
+  argument to the spaces of intertwining tuples and the finite-rank
+  compact convolution criterion.
+\end{proof}
+
+\begin{lemma}[The conjugate and an independent pairing]
+  \label{lem:native_conjugate}
+  \lean{BMSZ.Analysis.QuotientDual.conjugateAction, BMSZ.Analysis.QuotientDual.conjugatePair, BMSZ.Analysis.QuotientDual.paired_conjugate}
+  \lean{BMSZ.Analysis.QuotientDual.FiniteOrbit.conjugate, BMSZ.Analysis.QuotientDual.SchwartzGenerated.conjugate, BMSZ.Analysis.QuotientDual.Paired.realization}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.unbar, BMSZ.Analysis.SectionTen.HarishChandra.dualTest, BMSZ.Analysis.SectionTen.HarishChandra.scalar}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.conjugateDifferential, BMSZ.Analysis.SectionTen.HarishChandra.FiniteLength.conjugate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SmoothModerate.conjugate}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.conjugate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.unitary_dual}
+  \leanok
+  \uses{def:native_category,lem:native_admissible,lem:family_bar,thm:quotient_dual_generated}
+  Let $F$ be an invariant continuous positive definite Hermitian
+  form, conjugate linear in its first variable. The original
+  Fréchet space with conjugated scalar multiplication and action
+  is a contragredient with pairing
+  $J_F(x,\bar y)=F(y,x)$. Suppose independently that $J$ pairs
+  the source with another contragredient. If both actions in $J$
+  are generated by rapid convolutions of compact-finite vectors,
+  there is a continuous conjugate-linear equivariant isomorphism
+  $f$ onto that second space with $J(x,f(y))=F(y,x)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugate the scalar tests and the real derivatives. Semilinear
+  transport carries the compact orbit spans and gives a strictly
+  increasing pullback on the algebraic submodules. Positivity
+  gives separation in each variable and invariance gives
+  adjointness. This proves the first assertion directly.
+  For the independent comparison, conjugating the scalar kernels
+  preserves every rapid integral. Apply the admissible comparison
+  theorem to the two pairings and compose with the map
+  $x\mapsto\bar x$.
+\end{proof}
+
+\begin{theorem}[Unitary integral quotient, JAMS 6.15]
+  \label{thm:native_unitary}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Overconvergent, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Overconvergent.ordinary, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.positive}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.positive_form, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.unitary_quotient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.integrated_form}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.theorem_6_15, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.independent_dual}
+  \leanok
+  \uses{lem:native_first,lem:native_conjugate,lem:native_weak,lem:native_gram,lem:estimate_positive}
+  Let $\pi'$ be a unitarizable Casselman--Wallach representation.
+  Choose an invariant inner product $F$ and the contragredient
+  of Lemma~\ref{lem:native_conjugate}. Assume $N\ge\nu_{s'}^+$
+  and overconvergence in Definition 6.14, so some source order
+  $\mu$ satisfies $\mu>\nu_{s'}^+-N$. Then (6.9) is unitarizable.
+  The conclusion holds on the quotient of any prescribed
+  realization of (6.7) with that pairing and any Haar normalization.
+  For an independently specified pairing the same conclusion
+  holds under the generation hypothesis of the comparison lemma.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Overconvergence gives ordinary convergence. Use the resulting
+  integral on completed tensors and write $q$ for its left
+  projection. Apply the positive integral criterion with
+  $x\mapsto\bar x$, a continuous surjection onto the chosen
+  contragredient. The parity calculation gives the weak-containment
+  range. In the convention linear in the second variable the
+  descended form satisfies
+  \[
+   H(q(x\otimes y),q(u\otimes v))=
+   \int_{G_{s'}} F(x,\pi'(g)u)
+      \langle\omega(1,g)v,\bar y\rangle\,dg .
+  \]
+  Its null space before projection equals the left radical of
+  the bilinear integral. Hence the form is positive definite on
+  the specified quotient with its original topology. This also
+  covers the zero quotient. With the independent pairing use
+  $f$ from Lemma~\ref{lem:native_conjugate} in the same argument.
+\end{proof}
