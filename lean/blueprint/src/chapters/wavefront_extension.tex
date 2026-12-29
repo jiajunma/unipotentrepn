@@ -103,3 +103,124 @@ the source calculation from the geometric computation of
   image is zero. Homogeneous classes span the graded module,
   which gives uniqueness of the indicated operator on it.
 \end{proof}
+
+\begin{lemma}[Layers under a surjective map]
+  \label{lem:levi_layers}
+  \lean{BMSZ.Theory.LeviExtension.Descent.on_prime, BMSZ.Theory.LeviExtension.Descent.support_image, BMSZ.Theory.LeviExtension.Descent}
+  \lean{BMSZ.Theory.LeviExtension.primeOver, BMSZ.Theory.LeviExtension.Descent.transport, BMSZ.Theory.LeviExtension.Descent.powers}
+  \lean{BMSZ.Theory.LeviExtension.Descent.power_compatible, BMSZ.Theory.LeviExtension.Descent.onPower, BMSZ.Theory.LeviExtension.Descent.quotient_compatible}
+  \lean{BMSZ.Theory.LeviExtension.Descent.layer_compatible, BMSZ.Theory.LeviExtension.Descent.fibre_rank, BMSZ.Theory.LeviExtension.Descent.onQuotient}
+  \lean{BMSZ.Theory.LeviExtension.Descent.onLayer, BMSZ.Theory.LeviExtension.Descent.onFibre, BMSZ.Theory.LeviExtension.Descent.power_zero}
+  \lean{BMSZ.Theory.LeviExtension.Descent.finite_iff, BMSZ.Theory.LeviExtension.Descent.finite_layer}
+  \leanok
+  \uses{thm:graded_weak}
+  Let $\varphi:A\to B$ be a surjective homomorphism of commutative
+  complex algebras. Identify an $A$-module $M$ with a $B$-module
+  $N$ by a complex linear isomorphism carrying $ax$ to
+  $\varphi(a)x$. Then the support of $M$ is the image of that
+  of $N$ under contraction. Put $I=\varphi^{-1}J$ for an ideal
+  $J$ of $B$. The isomorphism identifies $I^k M$ with $J^k N$,
+  the successive quotients with one another and their fibres
+  at a maximal ideal and its contraction. If $\varphi$ admits a
+  ring section, the corresponding layers are finitely generated
+  simultaneously.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A prime in the support contains the annihilator of some vector,
+  hence contains $\ker\varphi$. Its extension is prime and contracts
+  to it. The same vector tests membership at either prime, using
+  surjectivity to lift scalars. For an arbitrary ideal $D$ of $A$,
+  the image of $DM$ is $(D B)N$ by expanding sums of products.
+  Apply this to $D=I^k$, whose extension equals $J^k$. Restrict
+  the map to these submodules, quotient by multiplication by the
+  corresponding ideal, then quotient again by the point ideal.
+  The linear maps in both directions are semilinear for $\varphi$
+  and for a section respectively, which transports finite generating
+  sets. This proof never requires $I^k$ to be the contraction of $J^k$.
+\end{proof}
+
+\begin{lemma}[Joint support]
+  \label{lem:levi_points}
+  \lean{BMSZ.Theory.LeviExtension.project_left, BMSZ.Theory.LeviExtension.project_right, BMSZ.Theory.LeviExtension.section_project}
+  \lean{BMSZ.Theory.LeviExtension.project_onto, BMSZ.Theory.LeviExtension.zero_eval, BMSZ.Theory.LeviExtension.zero_ideal}
+  \lean{BMSZ.Theory.LeviExtension.JointRing, BMSZ.Theory.LeviExtension.project, BMSZ.Theory.LeviExtension.pairEval}
+  \lean{BMSZ.Theory.LeviExtension.joint_smul, BMSZ.Theory.LeviExtension.joint_tower, BMSZ.Theory.LeviExtension.joint_descent}
+  \lean{BMSZ.Theory.LeviExtension.joint_support, BMSZ.Theory.LeviExtension.joint_left, BMSZ.Theory.LeviExtension.joint_right}
+  \lean{BMSZ.Theory.LeviExtension.jointModule, BMSZ.Theory.LeviExtension.zero_point, BMSZ.Theory.LeviExtension.joint_point_iff}
+  \lean{BMSZ.Theory.LeviExtension.joint_finite, BMSZ.Theory.LeviExtension.pairPoint}
+  \leanok
+  \uses{lem:levi_layers}
+  In the polynomial ring on the two sets of matrix coordinates,
+  let the extra coordinates act by zero on $M$. Support is carried
+  by the zero section, including at nonclosed primes. A complex
+  point $(x,y)$ belongs to the new support exactly when $y=0$
+  and $x$ belongs to the old support.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Send the second set of generators to zero and fix the first.
+  Inclusion of the first set splits this map. Apply the preceding
+  lemma and use the equality of evaluation at $(x,0)$ with the
+  composite of projection and evaluation at $x$. Each extra linear
+  coordinate vanishes on the support, and linear functionals
+  separate the matrices of the second factor.
+\end{proof}
+
+\begin{lemma}[Reading the cycle on the zero section]
+  \label{lem:levi_reads}
+  \lean{BMSZ.Theory.LeviExtension.joint_rank, BMSZ.Theory.LeviExtension.joint_multiplicity, BMSZ.Theory.LeviExtension.joint_reads}
+  \lean{BMSZ.Theory.LeviExtension.jointFibre, BMSZ.Theory.LeviExtension.jointMultiplicity, BMSZ.Theory.LeviExtension.joint_reads_iff}
+  \lean{BMSZ.Theory.LeviExtension.jointReads}
+  \leanok
+  \uses{lem:levi_layers,lem:levi_points,prop:family_recognition_tables}
+  Use the inverse image of the ideal of the orbit closure in the joint
+  polynomial ring. All open multiplicities at $(x,0)$ agree with the
+  original ones at $x$. A cycle is read on the joint module precisely
+  when it is read on the original module, with the same cutoff.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the fibre isomorphism to each successive quotient at each
+  representative. Equality of ranks gives equality of the sums.
+  The vanishing of the cutoff power and finite generation below
+  that power transport in both directions. Thus the same cutoff
+  also computes the finitely supported sum over all degrees.
+\end{proof}
+
+\begin{theorem}[The source cycle of the Levi extension]
+  \label{thm:levi_zero_section}
+  \lean{BMSZ.Theory.LeviExtension.symbolAction_apply, BMSZ.Theory.LeviExtension.Represents.unique, BMSZ.Theory.LeviExtension.represents}
+  \lean{BMSZ.Theory.LeviExtension.symbolAction, BMSZ.Theory.LeviExtension.Represents, BMSZ.Theory.LeviExtension.zero_section}
+  \lean{BMSZ.Theory.LeviExtension.ZeroSection, BMSZ.Theory.LeviExtension.ZeroSection.actual, BMSZ.Theory.LeviExtension.ZeroSection.determinant}
+  \lean{BMSZ.Theory.LeviExtension.kernel_fixed}
+  \leanok
+  \uses{prop:levi_filtration,lem:levi_finite_vectors,lem:levi_symbol,lem:levi_reads,lem:wfr_pictures}
+  Let $p:G_1\times H\to L$ be a product presentation of the
+  Levi and let $\tau$ act on $L$. Suppose its restriction to $G_1$
+  is Casselman--Wallach. Use any family of infinitesimal operators
+  of the second factor obtained by differentiation along the given
+  paths. On a single good filtration the two sets of principal symbols
+  define the joint module of Lemma~\ref{lem:levi_points}. Its support
+  and weak cycle are obtained by the zero section. This applies to
+  the actual weak cycle of the restriction and also after transport
+  by an equivalence allowing either determinant choice.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the common filtration of Proposition~\ref{prop:levi_filtration}.
+  Its finite pieces exhaust the compact finite vectors for the image
+  in $L$. The product of the two operators at a pair in $\ker p$
+  acts as the identity, so a finite central identification does not
+  introduce an additional multiplicity. The symbols on both sets of
+  generators are prescribed by Lemma~\ref{lem:levi_symbol}. They
+  determine the algebra homomorphism uniquely. It is the composite
+  of setting the second variables to zero with the first symbol
+  action. Apply Lemma~\ref{lem:levi_reads} on this very filtration,
+  using Lemma~\ref{lem:wfr_pictures} to read the weak cycle after
+  a change of realization or a determinant twist.
+\end{proof}
+
+This proves the source calculation in Proposition~9.5. Identifying
+the induced character on the target, comparing its wavefront cycle
+with the weak cycle and proving the target bound are separate steps.
