@@ -204,9 +204,21 @@ Jobs 4891642 and 4891663 compared the fresh kernel receipts against the
 integrated sources at ecd3ed970817. There were no source differences or
 replay cache hits. These results use only standard axioms and introduce
 no registered inputs. The two GY series together account for 500 new
-theorems and 39 definitions. The [translation ledger](translation_authors.tsv)
+theorems and 39 definitions. At 1f2851cafd1d job 4891678 found all
+10299 modules reachable and matched all 88 new module hashes.
+Job 4891679 rebuilt the analytic closure and audited 6596 declarations
+including 5184 theorems across 317 modules. The scoped reader checked
+all 5348 tags and the proof markers in 561 chapters. It resolved all
+1085 distinct Lean references in the analytic chapters. This scope
+covers the imported analytic modules and the 539 new declarations.
+
+The [translation ledger](translation_authors.tsv)
 attributes the final proof bodies separately from the mathematical
 arguments and the theorem statements.
+Job 4891680 matched all 1000 proof bodies to their published
+snapshots and 57 sets of kernel receipts. The first 100 use historical
+attribution. The next 900 also have separate author identities and
+client trailers in the commits introducing them.
 
 The comparison uses all finite tuples of full complex matrix groups,
 including the empty tuple and zero sizes. The action on a discrete
