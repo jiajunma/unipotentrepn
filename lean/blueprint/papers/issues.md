@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 12 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 66 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 73 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -43,14 +43,20 @@ statement and a check of its hypotheses at each use.
 | WL | P1 | [#5](https://github.com/jiajunma/unipotentrepn/issues/5) | Construct the induced representation isomorphisms of Counting 8.4 | — |
 | FL | P1 | [#6](https://github.com/jiajunma/unipotentrepn/issues/6) | Construct complementary totally isotropic subspaces of a split standard space | — |
 | AH | P1 | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) | State the classical inputs on the Heisenberg action, extension and vacuum characters | — |
-| GE | P1 | [#8](https://github.com/jiajunma/unipotentrepn/issues/8) | Compute orbit data, stabilizer lifts and the two induced orbits in the appendix | [#78](https://github.com/jiajunma/unipotentrepn/issues/78) |
+| GE | P1 | [#8](https://github.com/jiajunma/unipotentrepn/issues/8) | Compute orbit data, stabilizer lifts and the two induced orbits in the appendix | [#78](https://github.com/jiajunma/unipotentrepn/issues/78), [#89](https://github.com/jiajunma/unipotentrepn/issues/89) |
 | GEQ | P1 | [#77](https://github.com/jiajunma/unipotentrepn/issues/77) | Lift the real centralizer action and classify maximal leading entries on the radical quotient | — |
 | GES | P1 | [#78](https://github.com/jiajunma/unipotentrepn/issues/78) | Prove choice independence and the inverse from regular planes to induced orbits in JAMS A.7 | [#77](https://github.com/jiajunma/unipotentrepn/issues/77) |
-| TY | P1 | [#9](https://github.com/jiajunma/unipotentrepn/issues/9) | Prove the type A Cartan decomposition, unitary reduction and recursive unitarity | [#67](https://github.com/jiajunma/unipotentrepn/issues/67), [#79](https://github.com/jiajunma/unipotentrepn/issues/79), [#80](https://github.com/jiajunma/unipotentrepn/issues/80) |
+| BD | P1 | [#88](https://github.com/jiajunma/unipotentrepn/issues/88) | Identify polynomial equivariant descent data with full stabilizer representations and compare ordered K groups | — |
+| BA | P1 | [#89](https://github.com/jiajunma/unipotentrepn/issues/89) | Compare algebraic bundles on classical orbits with their polynomial pullbacks and descent data | [#88](https://github.com/jiajunma/unipotentrepn/issues/88) |
+| TY | P1 | [#9](https://github.com/jiajunma/unipotentrepn/issues/9) | Prove the type A Cartan decomposition, unitary reduction and recursive unitarity | [#67](https://github.com/jiajunma/unipotentrepn/issues/67), [#79](https://github.com/jiajunma/unipotentrepn/issues/79), [#80](https://github.com/jiajunma/unipotentrepn/issues/80), [#90](https://github.com/jiajunma/unipotentrepn/issues/90) |
 | MPF | P1 | [#73](https://github.com/jiajunma/unipotentrepn/issues/73) | Construct the continuous determinant square root on positive frames | — |
 | MPS | P1 | [#74](https://github.com/jiajunma/unipotentrepn/issues/74) | Realize the metaplectic double cover on the original symplectic group | [#73](https://github.com/jiajunma/unipotentrepn/issues/73) |
 | MPB | P1 | [#75](https://github.com/jiajunma/unipotentrepn/issues/75) | Lift the two symplectic block actions to the metaplectic group | [#73](https://github.com/jiajunma/unipotentrepn/issues/73), [#74](https://github.com/jiajunma/unipotentrepn/issues/74) |
-| WD | P1 | [#10](https://github.com/jiajunma/unipotentrepn/issues/10) | Identify analytic parity, dominant weights and split standard spaces | [#75](https://github.com/jiajunma/unipotentrepn/issues/75) |
+| SL2 | P1 | [#81](https://github.com/jiajunma/unipotentrepn/issues/81) | Intertwine arbitrary neutral elements with a prescribed nilpotent similarity | — |
+| NST | P1 | [#82](https://github.com/jiajunma/unipotentrepn/issues/82) | Realize the neutral weights of every Jordan diagram on a basis of the given triple | [#81](https://github.com/jiajunma/unipotentrepn/issues/81) |
+| DEX | P1 | [#83](https://github.com/jiajunma/unipotentrepn/issues/83) | Construct the classical dual groups and compare their exponential maps in the standard representation | — |
+| AEV | P1 | [#84](https://github.com/jiajunma/unipotentrepn/issues/84) | Prove the row parity test from the group-valued neutral and principal exponentials | [#82](https://github.com/jiajunma/unipotentrepn/issues/82), [#83](https://github.com/jiajunma/unipotentrepn/issues/83) |
+| WD | P1 | [#10](https://github.com/jiajunma/unipotentrepn/issues/10) | Identify analytic parity, dominant weights and split standard spaces | [#75](https://github.com/jiajunma/unipotentrepn/issues/75), [#84](https://github.com/jiajunma/unipotentrepn/issues/84) |
 | CF | P1 | [#11](https://github.com/jiajunma/unipotentrepn/issues/11) | Formalize the highest weight lattices and coherent families of Counting 3.1–3.11 | — |
 | CP | P1 | [#12](https://github.com/jiajunma/unipotentrepn/issues/12) | Pass from highest weight cells to primitive ideals and orbit bounds | [#11](https://github.com/jiajunma/unipotentrepn/issues/11) |
 | CV | P1 | [#13](https://github.com/jiajunma/unipotentrepn/issues/13) | Apply Vogan evaluation, Casian injectivity and weak duality to the real group | [#11](https://github.com/jiajunma/unipotentrepn/issues/11), [#12](https://github.com/jiajunma/unipotentrepn/issues/12) |
@@ -142,3 +148,4 @@ The deductions in [#66](https://github.com/jiajunma/unipotentrepn/issues/66) ret
 | ACU | P1 | [#57](https://github.com/jiajunma/unipotentrepn/issues/57) | Deduce the regular algebraic bound and identify the two kinds of cycle loss | [#39](https://github.com/jiajunma/unipotentrepn/issues/39), [#49](https://github.com/jiajunma/unipotentrepn/issues/49), [#50](https://github.com/jiajunma/unipotentrepn/issues/50), [#55](https://github.com/jiajunma/unipotentrepn/issues/55) |
 | ACS | P1 | [#58](https://github.com/jiajunma/unipotentrepn/issues/58) | Recover both full cycle equalities from the weak second lift identity | — |
 | ACI | P1 | [#59](https://github.com/jiajunma/unipotentrepn/issues/59) | Prove independence of the algebraic cycle from the good filtration | — |
+| TYCOV | P1 | [#90](https://github.com/jiajunma/unipotentrepn/issues/90) | Classify genuine families on the determinant covers of type A Cartan tori | [#80](https://github.com/jiajunma/unipotentrepn/issues/80) |

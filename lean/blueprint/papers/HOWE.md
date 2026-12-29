@@ -162,6 +162,25 @@ gives the bilinear graph from these columns and rapid generation.
 growth for a Hausdorff open joint quotient without finite length on the
 full lift. [Joint](../../CombUnipotent/Howe/Joint.lean) therefore proves
 the joint uniqueness and multiplicity statements using only columns.
-[Head](../../CombUnipotent/Howe/Head.lean) transfers uniqueness to
-positive joint quotients with length on that quotient. The full lift
-needs nonvanishing and length for existence of its simple head.
+[Head](../../CombUnipotent/Howe/Head.lean) uses the all-ranks proof
+of [#26](https://github.com/jiajunma/unipotentrepn/issues/26) and
+the open factorization to put every Hausdorff open joint quotient
+in the target category. Thus the columns suffice for irreducibility
+of a positive joint quotient and for a unique simple head when the
+full lift is nonzero. Both assertions hold for zero members without
+the columns.
+
+## Classical compact matrices
+
+[Products](../../CombUnipotent/Howe/Products.lean) completes the
+invariant generation argument in [#61](https://github.com/jiajunma/unipotentrepn/issues/61),
+including the reverse inclusion and degree zero. For
+[#62](https://github.com/jiajunma/unipotentrepn/issues/62) the
+[polar factorization](../../CombUnipotent/Howe/CompactPolar.lean),
+[real span](../../CombUnipotent/Howe/CompactSpan.lean) and
+[complex span](../../CombUnipotent/Howe/ComplexSpan.lean) hold for
+every classical space with the full compact group. The
+[matrix action theorem](../../CombUnipotent/Howe/MatrixAction.lean)
+applies to real linear unital multiplicative actions preserving
+adjoints. The Hom actions, mixed centralizers and identification
+of the raising and lowering terms on creation grades remain to be made.
