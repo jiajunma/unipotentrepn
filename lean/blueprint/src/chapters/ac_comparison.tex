@@ -305,6 +305,30 @@ Issue 16 records the applications to Sections 8 and 10.
   in the independence statement.
 \end{proof}
 
+\begin{theorem}[The filtration defined by a Laurent image]
+  \label{thm:ac_rees_laurent}
+  \lean{BMSZ.AC.Rees.laurent_raise, BMSZ.AC.Rees.laurent_operator, BMSZ.AC.Rees.laurent_compact, BMSZ.AC.Rees.laurent_cutoff, BMSZ.AC.Rees.laurentSpace, BMSZ.AC.Rees.laurent_start, BMSZ.AC.Rees.laurent_step, BMSZ.AC.Rees.laurentLayers, BMSZ.AC.Rees.laurent_offset, BMSZ.AC.Rees.laurent_exhaust, BMSZ.AC.Rees.laurent_stable, BMSZ.AC.Rees.laurent_good, BMSZ.AC.Rees.laurentFiltration}
+  \leanok
+  \uses{thm:ac_rees_good}
+  Let $M$ be the given Harish-Chandra module on a finite-dimensional
+  classical space. Suppose $J$ is a linear space of Laurent coefficient
+  sequences on $M$ vanishing through degree $b$ and stable under $t$,
+  $tD(a)$ for every Lie algebra element $a$, and the given compact
+  group. Assume that every $x$ occurs as $xt^i\in J$ for some $i$.
+  Put $F_n=\{x:xt^{n+b}\in J\}$. These are exhaustive stable layers
+  with the prescribed infinitesimal operators. If their symbol module
+  is finite over the polynomial ring then they give a good filtration
+  of $M$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Shift one coefficient at a time. The commutator in degree one
+  follows from the Lie identity of $M$. The cutoff gives $F_0=0$
+  and identifies every coefficient space, including degrees at or
+  below $b$, with $F_{\max(i-b,0)}$. Thus the hypotheses on monomials
+  give exhaustivity and compact stability. Apply the graded criterion.
+\end{proof}
+
 \begin{definition}[The fibre after removing power torsion]
   \label{def:ac_rees_clean}
   \lean{BMSZ.AC.Rees.torsion, BMSZ.AC.Rees.clean, BMSZ.AC.Rees.reduce, BMSZ.AC.Rees.onAxis, BMSZ.AC.Rees.specialize}
