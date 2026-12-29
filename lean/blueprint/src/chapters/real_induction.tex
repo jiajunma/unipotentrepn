@@ -289,6 +289,74 @@ the induction of Section 9.6 from the topology of $\mathcal F$.
   $\{N\}$ and Lemma~\ref{lem:parabolic_transport} to each intersection.
 \end{proof}
 
+\begin{lemma}[Which leading entries belong to one orbit]
+  \label{lem:leading_fibre}
+  \lean{BMSZ.Orbit.Intertwines.automorphism, BMSZ.Orbit.Intertwines.automorphism_on}
+  \lean{BMSZ.Orbit.Parabolic.WittData.real_assemble, BMSZ.Orbit.Parabolic.WittData.real_leading, BMSZ.Orbit.Parabolic.WittData.lift_first}
+  \lean{BMSZ.Orbit.Parabolic.WittData.over_of_agree, BMSZ.Orbit.Parabolic.WittData.move_leading, BMSZ.Orbit.Parabolic.Diagonal.residual}
+  \lean{BMSZ.Orbit.Parabolic.WittData.adjointEquiv, BMSZ.Orbit.Parabolic.WittData.adjoint_apply, BMSZ.Orbit.Parabolic.WittData.adjoint_inverse}
+  \lean{BMSZ.Orbit.Parabolic.WittData.adjoint_real, BMSZ.Orbit.Parabolic.LeadingOrbit, BMSZ.Orbit.Parabolic.WittData.SameLeading}
+  \lean{BMSZ.Orbit.Parabolic.WittData.leading_iff}
+  \leanok
+  \uses{lem:diagonal_fibre,def:parabolic_stabilizer,lem:real_shear}
+  Put $K_0=\ker N$, $F_S=K_0\cap\ker A$ with $A=-S^*$.
+  After forgetting the corner, two real entries $S,S'$ belong to the
+  same $H$-orbit if and only if $gF_S=F_{S'}$ for some $g\in Z_{G_0}(N)$.
+  For each initial corner the motion lifts to one in the full fibre.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The diagonal factors give necessity. Conversely $Ag^{-1}$ and $A'$
+  have the same kernel on $K_0$. The identification of their images on
+  $K_0$ extends to an automorphism $f$ of $E$ commuting with $J$ by
+  choosing stable complements. Lift $f$ to the diagonal by taking its
+  inverse dual on $E'$. The difference $A'-fAg^{-1}$ vanishes on
+  $K_0$ and factors through $N$ by a real map. Use the corresponding
+  shear. This construction works for every initial corner.
+\end{proof}
+
+\begin{proposition}[Maximal leading entries, JAMS A.4(a,b)]
+  \label{prop:leading_open}
+  \lean{BMSZ.Orbit.Parabolic.MaxLeading.dim, BMSZ.Orbit.Parabolic.maxLeading_large, BMSZ.Orbit.Parabolic.maxLeading_small}
+  \lean{BMSZ.Orbit.Parabolic.WittData.IsMaximal, BMSZ.Orbit.Parabolic.WittData.transitive, BMSZ.Orbit.Parabolic.WittData.prop_A_4_b}
+  \lean{BMSZ.Orbit.Parabolic.MaxLeading.of_agree, BMSZ.Orbit.Parabolic.WittData.sharp_leading, BMSZ.Orbit.Parabolic.WittData.small_corner}
+  \lean{BMSZ.Orbit.Parabolic.WittData.has_corner}
+  \lean{BMSZ.Orbit.Parabolic.project, BMSZ.Orbit.Parabolic.project_assemble, BMSZ.Orbit.Parabolic.WittData.sectionAt}
+  \lean{BMSZ.Orbit.Parabolic.WittData.section_right, BMSZ.Orbit.Parabolic.WittData.section_self, BMSZ.Orbit.Parabolic.WittData.section_continuous}
+  \lean{BMSZ.Orbit.Parabolic.WittData.project_real, BMSZ.Orbit.Parabolic.WittData.section_fibre, BMSZ.Orbit.Parabolic.WittData.project_onto}
+  \lean{BMSZ.Orbit.Parabolic.WittData.project_open, BMSZ.Orbit.Parabolic.WittData.project_dense, BMSZ.Orbit.Parabolic.WittData.leading_orbit_image}
+  \lean{BMSZ.Orbit.Parabolic.WittData.leading_image, BMSZ.Orbit.Parabolic.WittData.prop_A_4_a, BMSZ.Orbit.Parabolic.WittData.meets_slice}
+  \leanok
+  \uses{lem:leading_fibre,prop:parabolic_action,lem:fixed_L0}
+  Assume $0<k=\dim E$ and $k\geq\dim R_0$. The maximal $S$ form an
+  open dense subset of $\operatorname{Hom}_J(E',V_0)$. Each of their
+  $H$-orbits is open there and meets every slice from (A.7). When
+  $k\geq\dim K_0$ they form a single orbit.
+\end{proposition}
+\begin{proof}
+  \leanok
+  If $k\geq\dim K_0$, maximality means $F_S=0$ and transitivity
+  follows from Lemma~\ref{lem:leading_fibre}. Otherwise maximality
+  requires surjectivity of $A|_{K_0}$, injectivity on $R_0$ and
+  regularity of $F_S$. In both ranges
+  $\dim F_S=\max(\dim K_0-k,0)$.
+
+  Projection onto $S$ maps the sharp locus onto the maximal locus.
+  Indeed normalization preserves $A|_{K_0}$, hence sharpness implies
+  maximality by Proposition~\ref{prop:parabolic_action}. In the
+  transitive range start from any sharp block and move its leading
+  entry. In the other range choose a real surjection on $K_0$ with
+  kernel $F_S$, extend it by zero on $L_0^\perp$ and use zero corner.
+  This is sharp, and the lemma moves the leading entry to $S$.
+
+  Projection is continuous, onto and open. Through each point it has a
+  continuous section obtained by keeping its corner fixed. It therefore
+  preserves density and openness. Apply the projection to the sharp locus
+  and to each of its orbits in Proposition~\ref{prop:parabolic_action}.
+  The lifting assertion of the lemma gives exactly the leading orbit
+  in each case. Normalizing any lift proves the slice assertion.
+\end{proof}
+
 \section{The integral map}
 
 \begin{theorem}[Induced real orbits and multiplicities]
