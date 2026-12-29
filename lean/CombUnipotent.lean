@@ -5182,6 +5182,14 @@ import CombUnipotent.Analysis.NativeRallisSupport
 import CombUnipotent.Analysis.NativeRallisOrders
 import CombUnipotent.Analysis.NativeRallisRows
 import CombUnipotent.Analysis.NativeRallisAll
+import CombUnipotent.Analysis.NativeRallisIdempotent
+import CombUnipotent.Analysis.NativeRallisCompression
+import CombUnipotent.Analysis.NativeRallisJets
+import CombUnipotent.Analysis.NativeRallisTestBump
+import CombUnipotent.Analysis.NativeRallisDetection
+import CombUnipotent.Analysis.NativeRallisDensity
+import CombUnipotent.Analysis.NativeRallisNonzero
+import CombUnipotent.Analysis.NativeRallisCriterion
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
