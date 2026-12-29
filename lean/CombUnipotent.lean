@@ -6153,6 +6153,10 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.SheetDensity
+import CombUnipotent.Howe.SheetSubspaces
+import CombUnipotent.Howe.CompactTests
+import CombUnipotent.Howe.SheetTests
 import CombUnipotent.Howe.GoodAscending
 import CombUnipotent.Howe.FullAscending
 import CombUnipotent.Howe.VacuumContraction

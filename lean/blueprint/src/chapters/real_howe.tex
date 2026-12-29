@@ -2208,3 +2208,48 @@ module $M$.
   scalar towers and commuting actions. Use the filtration of Lemma
   8.4 and the two operator identities of the realization.
 \end{proof}
+
+\section{Finite compact multiplicities for algebraic modules}
+
+\begin{lemma}[Density on both sheets]
+  \label{lem:hw_sheet_density}
+  \lean{BMSZ.ClassicalSpace.PolarOrbit.Cover.realCompact, BMSZ.ClassicalSpace.PolarOrbit.Cover.compactProjection, BMSZ.ClassicalSpace.PolarOrbit.Cover.compact_surjective, BMSZ.ClassicalSpace.PolarOrbit.Cover.vacuum_ne, BMSZ.AC.SheetCoefficient, BMSZ.AC.Rational.coefficient, BMSZ.AC.SheetCoefficient.sub, BMSZ.AC.SheetCoefficient.dense, BMSZ.AC.compactProduct, BMSZ.AC.Rational.product, BMSZ.AC.Rational.restrict, BMSZ.AC.Rational.stable, BMSZ.AC.Rational.intertwines}
+  \leanok
+  \uses{thm:fock_dense}
+  Write $G$ for the complex compact cover and $K$ for the preimage of
+  its real compact form. Under the sheet condition, restriction to $K$
+  detects stable subspaces and intertwining maps of rational actions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each coefficient $f$ we have
+  $\chi f=a+\chi b$ with $a,b$ polynomial in the projected matrix and
+  $\chi$ the vacuum character. In the linear case the right side is
+  polynomial. In the double cover case evaluate at $g$ and $cg$ with
+  $\chi(c)=-1$ and $c$ in the kernel. If $f$ vanishes on $K$, both
+  polynomials vanish on the real compact form. Apply polynomial density
+  on all components and cancel $\chi$. Use algebraic linear functionals
+  annihilating a subspace, or apply the test to a difference of two
+  coefficients for intertwiners.
+\end{proof}
+
+\begin{proposition}[Restriction of finite compact multiplicities]
+  \label{prop:hw_sheet_tests}
+  \lean{BMSZ.AC.compactMaps, BMSZ.AC.compactMaps_finite_iff, BMSZ.AC.finiteTypes_iff, BMSZ.AC.restricted_test, BMSZ.AC.Rational.real_finiteTypes}
+  \leanok
+  \uses{lem:hw_sheet_density,lem:theta_types}
+  If each finite-dimensional $G$-test has a finite-dimensional space
+  of intertwiners into a rational module $X$, the same holds for every
+  finite-dimensional $K$-test. The tests need no continuity hypothesis.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A common finite-dimensional bound on all images is equivalent to
+  finite dimensionality of the intertwining space. For a $K$-test $Y$
+  take a map $q$ from $Y$ into a restricted rational representation
+  with minimal kernel. Its image is a rational $G$-module by density.
+  For each $K$-map $f:Y\to X$, the product $(q,f)$ has the same
+  kernel by minimality. Thus $f$ factors through $q(Y)$ by a $K$-map,
+  which is $G$-equivariant by density. Apply the bound for this one
+  $G$-test.
+\end{proof}
