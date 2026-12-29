@@ -1,5 +1,5 @@
 import CombUnipotent.Theory.JAMSCharacter
-import CombUnipotent.Theory.GoodOscillatorUniversal
+import CombUnipotent.Theory.GoodOscillatorTangentMatrix
 import CombUnipotent.Analysis.CartanLieDimension
 
 /-! # The real tangent on the original defining representation -/
