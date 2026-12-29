@@ -5,13 +5,14 @@ import csv
 import shutil
 import statistics
 
-from .measure import PRICES, compare, concurrency, estimate, reference, totals_by_currency
+from .measure import PRICES, compare, concurrency, estimate, pass_curves, reference, totals_by_currency
 from .references import effective
 from .queue import METRICS, RUN, digest, locked, read, require, save
 
 COLUMNS = (
     "run", "mode", "issue", "item", "revision", "id", "family", "key", "client", "model", "version",
-    "block", "attempt", "first_client", "previous", "handoff", "same_prompt", "raw_status", "status",
+    "block", "distribution", "attempt", "first_client", "previous", "handoff", "same_prompt",
+    "raw_status", "status",
     "reference_request", "error", "wall_s", "generation_s", "non_generation_s", "check_s", "replay_s",
     "worker_s", "input_tokens", "cached_tokens", "write_tokens", "output_tokens", "estimated_cny",
     "currency", "uncached_reference", "read_adjusted_reference", "list_estimate", "prompt_sha256",
@@ -19,7 +20,7 @@ COLUMNS = (
     "check_started", "reference_replay_s", "target_matches", "type_sha256", "requested_qos",
     "provider", "transport", "complete", "external_turn_completed", "model_job_verified",
     "model_job_exit", "tool_calls", "first_token_ms", "site_submitted", "model_job_s",
-    "translation_policy", "requested_effort", "timeout_s", "reasoning_tokens",
+    "translation_policy", "requested_effort", "timeout_s", "reasoning_tokens", "retry_policy",
 )
 
 
@@ -121,6 +122,8 @@ def history(state, args):
                      created=(p / "request.json").stat().st_mtime)
                 for p in runs if (p / "request.json").exists()]
     prices = dict(PRICES)
+    low, high = getattr(args, "from_block", 1), getattr(args, "through_block", None)
+    require(low >= 1 and (high is None or high >= low), "Invalid inclusive block interval")
     if args.prices:
         prices.update(read(args.prices))
     rows, unfinished = [], []
@@ -133,7 +136,10 @@ def history(state, args):
                     "Metrics disagree with the local receipt")
             if record["mode"] == args.mode:
                 for row in record["rows"]:
+                    if row["block"] < low or (high is not None and row["block"] > high):
+                        continue
                     measured = effective(record, row)
+                    measured.setdefault("distribution", "2:1:1")
                     if row.get("generation_s") is not None:
                         measured["non_generation_s"] = row["wall_s"] - row["generation_s"]
                     rows.append(dict(measured, estimated_cny=estimate(row, prices),
@@ -156,6 +162,8 @@ def history(state, args):
         groups[f"{row['client']}/{row.get('model', 'unknown')}"].append(row)
     initial = [r for r in rows if r["attempt"] == 1]
     return dict(mode=args.mode, unfinished=unfinished, total=summarize(rows), directory=str(METRICS),
+                from_block=low, through_block=high,
+                by_translation=pass_curves(rows), by_call=pass_curves(rows, count_calls=True),
                 parallelism=concurrency(rows), handoffs=pairs,
                 first_attempts={client: summarize([r for r in initial if r["client"] == client])
                                 for client in sorted({r["client"] for r in initial})},
