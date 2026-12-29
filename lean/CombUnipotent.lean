@@ -5031,3 +5031,7 @@ import CombUnipotent.Analysis.HeisenbergGrowth
 import CombUnipotent.Analysis.HeisenbergLines
 import CombUnipotent.Analysis.HeisenbergSmooth
 import CombUnipotent.Analysis.HeisenbergCategory
+import CombUnipotent.Analysis.HeisenbergWeylLaw
+import CombUnipotent.Analysis.HeisenbergWeylAverage
+import CombUnipotent.Analysis.HeisenbergWeylCovariance
+import CombUnipotent.Analysis.HeisenbergWeylNonzero

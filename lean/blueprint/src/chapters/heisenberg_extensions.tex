@@ -227,3 +227,92 @@ The space $\mathcal S(E)$ carries its Schwartz topology throughout.
 The classification assertion in Definition~\ref{def:heisenberg_category}
 and smoothness of this extension on the semidirect product still need
 proofs. Uniqueness already holds for all continuous linear automorphisms.
+
+\section{An intertwiner into an arbitrary smooth model}
+
+Fix an object $(F,\pi)$ of Definition~\ref{def:heisenberg_category}
+and write $Z=E\times E$. For $x=(y,\xi)\in Z$ let
+$W(x)=\pi(d(x))$, with the displacement $d$ of
+Lemma~\ref{lem:heisenberg_averages}. Write $w(x)=1+\|x\|$.
+
+\begin{lemma}[Weyl relations and seminorm bounds]
+  \label{lem:heisenberg_weyl}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.Plane, BMSZ.Analysis.Heisenberg.Weyl.factor, BMSZ.Analysis.Heisenberg.Weyl.vectorPart}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.displacement_vector, BMSZ.Analysis.Heisenberg.Weyl.split, BMSZ.Analysis.Heisenberg.Weyl.displacement_mul}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.norm_factor, BMSZ.Analysis.Heisenberg.Weyl.mul, BMSZ.Analysis.Heisenberg.Weyl.growth}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.orbit_cont}
+  \leanok
+  \uses{lem:heisenberg_averages,def:heisenberg_category}
+  For $x=(y,\xi)$ and $x'=(y',\xi')$ the multiplier is
+  \[
+    W(x)W(x')=c(x,x')W(x+x'),\qquad
+    c(x,x')=e^{-2\pi i\langle\xi',y\rangle}.
+  \]
+  The center and the displacements generate $H$. The map $x\mapsto W(x)u$
+  is continuous. For each continuous seminorm $P$ there are a continuous
+  seminorm $Q$ and an integer $k\ge0$ such that
+  $P(W(x)u)\le w(x)^k Q(u)$ for every $x,u$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute the displacement in the group law. After subtracting the
+  central coordinate of $d(x+x')$ the remaining term is
+  $-2\pi\langle\xi',y\rangle$. For growth one may discard the central
+  coordinate altogether since it acts by a scalar of modulus one.
+  The other two coordinates are an invertible linear function of $x$.
+\end{proof}
+
+\begin{lemma}[Intertwining by the window transform]
+  \label{lem:heisenberg_intertwining}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.envelope, BMSZ.Analysis.Heisenberg.Weyl.bound, BMSZ.Analysis.Heisenberg.Weyl.summable}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.average, BMSZ.Analysis.Heisenberg.Weyl.applied, BMSZ.Analysis.Heisenberg.Weyl.estimate}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.dual_ext, BMSZ.Analysis.Heisenberg.Weyl.synthesize, BMSZ.Analysis.Heisenberg.Weyl.operator}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.amplitude_packet, BMSZ.Analysis.Heisenberg.Weyl.packet_move, BMSZ.Analysis.Heisenberg.Weyl.intertwiner}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.intertwines}
+  \leanok
+  \uses{lem:heisenberg_weyl,lem:schwartz_window,lem:schwartz_synthesis}
+  For $f,g\in\mathcal S(E)$ and $u\in F$ put
+  \[
+      A_g(f,u)=\int_Z a_{g,f}(x)W(x)u\,dx.
+  \]
+  This is a continuous bilinear map in $f,u$. For fixed $g,u$ it
+  intertwines the Schr\"odinger action with $\pi$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each $P$ choose $k,Q$ as above. Rapid decay bounds
+  $|a_{g,f}(x)|w(x)^k$ by $R_g(f)b(x)$ for a continuous seminorm
+  $R_g$ and an integrable function $b$. Thus the vector integral
+  exists and $P(A_g(f,u))\le\|b\|_1 R_g(f)Q(u)$. Scalar testing
+  proves linearity in both variables. In the window transform a
+  translation of the integration variable gives
+  \[
+     a_{g,\rho(d(x))f}(x+x')=c(x,x')a_{g,f}(x').
+  \]
+  Translate the integral defining $A_g$ and use the Weyl relation.
+  The two central characters agree.
+\end{proof}
+
+\begin{theorem}[An injective intertwiner with dense image]
+  \label{thm:heisenberg_dense}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.HilbertPlane, BMSZ.Analysis.Heisenberg.Weyl.turn, BMSZ.Analysis.Heisenberg.Weyl.factor_turn}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.zero_of_integrals, BMSZ.Analysis.Heisenberg.Weyl.gaussian_origin, BMSZ.Analysis.Heisenberg.Weyl.commute}
+  \lean{BMSZ.Analysis.Heisenberg.Weyl.nonzero, BMSZ.Analysis.Heisenberg.Weyl.dense_intertwiner}
+  \leanok
+  \uses{lem:heisenberg_intertwining,thm:heisenberg_irreducible}
+  There is a continuous injective intertwiner
+  $T:\mathcal S(E)\longrightarrow F$ with dense image.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $e$ for the unit Gaussian. If $A_e(e,u)$ vanished for all
+  $u$, apply this identity to $W(-\eta,\zeta)u$ and test with
+  $L\circ W(-\eta,\zeta)^{-1}$. The commutation factor is
+  $e^{-2\pi i(\langle y,\zeta\rangle+\langle\xi,\eta\rangle)}$.
+  Thus the Fourier transform of the continuous integrable function
+  $a_{e,e}(x)L(W(x)u)$ vanishes everywhere. Fourier inversion at
+  zero gives $L(u)=0$, since $a_{e,e}(0)=1$. This contradicts
+  separation of points. Choose $u$ with $A_e(e,u)\ne0$ and take
+  $T=A_e(\cdot,u)$. Its closed kernel and the closure of its image
+  are invariant. Irreducibility on the two sides gives the result.
+\end{proof}
