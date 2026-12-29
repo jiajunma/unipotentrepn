@@ -1,0 +1,299 @@
+\chapter{Analytic evenness for a connected group}
+\label{chap:analytic_evenness}
+
+The assertion in [BMSZb, Remarks 2.5, p.~6] concerns an entire nilpotent
+orbit. We first compare two neutral elements with the same raising element.
+Their difference has strictly positive weights. Contraction then identifies
+a prescribed central value of the exponential for both triples. This argument
+requires neither a classification of orbits nor a choice of matrix embedding.
+
+\section{The Lie algebra}
+
+\begin{definition}[Triples and weights]
+  \label{def:ae_triple}
+  \lean{BMSZ.Counting.Analytic.Triple, BMSZ.Counting.Analytic.weights, BMSZ.Counting.Analytic.EvenWeights, BMSZ.Counting.Analytic.pieces}
+  \lean{BMSZ.Counting.Analytic.positive, BMSZ.Counting.Analytic.adjointAction}
+  \leanok
+  Let $L$ be a finite-dimensional complex Lie algebra. A triple $(h,e,f)$
+  satisfies $[e,f]=h$, $[h,e]=2e$, $[h,f]=-2f$ with $h\ne0$, or all
+  three entries are zero. Write $H,E,F$ for their adjoint operators.
+  Ordinary evenness means that every eigenvalue of $H$ lies in
+  $2\mathbb Z$. For an $H$-stable subspace $K$, write $P_n(K)$ for the
+  span in $K\cap\ker E$ of eigenvectors of weights $0,\ldots,n-1$.
+  The positive space is spanned by eigenvectors of positive integer weight.
+\end{definition}
+
+\begin{lemma}[Weights and the two ends of a string]
+  \label{lem:ae_strings}
+  \lean{BMSZ.Counting.Analytic.weight_pow, BMSZ.Counting.Analytic.raising_weight, BMSZ.Counting.Analytic.lowering_weight, BMSZ.Counting.Analytic.shift_of_raising}
+  \lean{BMSZ.Counting.Analytic.lowering_kernel_stable, BMSZ.Counting.Analytic.raising_range_stable, BMSZ.Counting.Analytic.nilpotent_detection, BMSZ.Counting.Analytic.nonnegative_primitive}
+  \lean{BMSZ.Counting.Analytic.primitive_zero_lowering, BMSZ.Counting.Analytic.integral_weight, BMSZ.Counting.Analytic.lowering_unique}
+  \leanok
+  \uses{def:ae_triple}
+  For a nonzero triple all eigenvalues of $H$ are integral. A nonzero
+  vector killed by $F$ cannot have weight $n+2$ with $n\in\mathbb N$. If $Ex=Hx=0$,
+  then $Fx=0$. The lowering element is unique for fixed $h,e$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Commuting $H$ through the powers of $E$ shifts the weight by two
+  at every step. Finite dimensionality forces a last nonzero iterate.
+  Its highest weight is a natural number by the primitive-vector lemma
+  for $\mathfrak{sl}_2$. Subtract twice the number of steps. Interchange
+  $E,F$ and negate $H$ for the lowest-weight assertion. If $Ex=Hx=0$,
+  then $Fx$ is killed by $E$ and has weight $-2$, so it vanishes.
+  The difference of two lowering elements would also be killed by $E$
+  and have weight $-2$.
+\end{proof}
+
+\begin{lemma}[The raising image and the lowering kernel]
+  \label{lem:ae_disjoint}
+  \lean{BMSZ.Counting.Analytic.cut_lowering, BMSZ.Counting.Analytic.shift_lowering, BMSZ.Counting.Analytic.image_kernel_disjoint, BMSZ.Counting.Analytic.cross_split}
+  \lean{BMSZ.Counting.Analytic.restrict_disjoint, BMSZ.Counting.Analytic.lift_cross_split}
+  \leanok
+  \uses{lem:ae_strings}
+  The subspaces $\operatorname{im}E$ and $\ker F$ are complementary.
+  The same conclusion holds on a subspace stable under both operators.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Suppose $FEz=0$ and $F^{n+1}z=0$. Commuting $E$ through the lowering
+  string gives $F^n(H-n)z=0$. The relation $FE(H-n)z=0$ persists.
+  Induction on the length gives $E(H-n)z=0$. Hence $Ez$ has weight
+  $n+2$ and is killed by $F$, so it vanishes. Nilpotence of $F$ gives
+  the result for all $z$. Apply this also to $(-h,f,e)$.
+  Rank-nullity and the two disjointness statements give the dimension
+  equality on $L$ and on each stable subspace.
+\end{proof}
+
+\begin{proposition}[Semisimplicity and positive highest weights]
+  \label{prop:ae_span}
+  \lean{BMSZ.Counting.Analytic.pieces_mono, BMSZ.Counting.Analytic.pieces_support, BMSZ.Counting.Analytic.pieces_weights, BMSZ.Counting.Analytic.pieces_positive}
+  \lean{BMSZ.Counting.Analytic.solve_shift, BMSZ.Counting.Analytic.highest_decomposition, BMSZ.Counting.Analytic.centralizer_weights, BMSZ.Counting.Analytic.highest_positive}
+  \lean{BMSZ.Counting.Analytic.weight_action, BMSZ.Counting.Analytic.span_stable, BMSZ.Counting.Analytic.nilpotent_descent, BMSZ.Counting.Analytic.split_lift}
+  \lean{BMSZ.Counting.Analytic.span_from_highest, BMSZ.Counting.Analytic.zero_span, BMSZ.Counting.Analytic.neutral_span}
+  \leanok
+  \uses{lem:ae_disjoint, lem:ae_strings}
+  The eigenspaces of $H$ span $L$. For a nonzero triple,
+  $\ker E=P_n(L)$ for some $n$, and
+  $\operatorname{im}E\cap\ker E$ is contained in the positive space.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For $x\in K\cap\ker E$ with $F^{n+1}x=0$, the preceding shortening
+  argument and induction put $(H-n)x$ in $P_n(K)$. On this span
+  $H-n$ is surjective by division on weights below $n$. Subtract
+  a preimage in $P_n(K)$ to leave a vector of weight $n$. Apply this
+  with $K=L$ and with $K=\operatorname{im}E$. In the latter case,
+  a weight-zero highest vector lies in $\ker F$ and hence vanishes.
+  The span $S$ of all eigenvectors contains $\ker E$ and is stable
+  under $E,F$. If $Ex\in S$, the direct sum in $S$ and disjointness
+  in $L$ give $Ex=Es$ with $s\in S$. Thus $x-s\in\ker E$ and $x\in S$.
+  Descend by nilpotence of $E$. For the zero triple all vectors have
+  weight zero.
+\end{proof}
+
+\section{The exponential and the center}
+
+\begin{definition}[Structural data and analytic integrality]
+  \label{def:ae_group}
+  \lean{BMSZ.Counting.Analytic.ComplexLie, BMSZ.Counting.Analytic.ExpData, BMSZ.Counting.Analytic.neutralExp, BMSZ.Counting.Analytic.SemisimpleElement}
+  \lean{BMSZ.Counting.Analytic.AnalyticallyIntegral, BMSZ.Counting.Analytic.AnalyticallyEven, BMSZ.Counting.Analytic.PrincipalGenerators}
+  \leanok
+  \uses{def:ae_triple}
+  Equip $L$ with a compatible complex normed space structure. Let $G$
+  be a connected Hausdorff topological group acting on $L$ by complex
+  linear Lie automorphisms $\operatorname{Ad}(g)$. Use a continuous
+  equivariant map $\exp_G$ taking zero to the identity, injective on
+  a neighbourhood of zero, with image containing a neighbourhood of
+  the identity. Require
+  $\operatorname{Ad}(\exp_G x)=\exp(\operatorname{ad}x)$.
+  Write $z_h=\exp_G(\pi i h)$. The principal grading condition on $p$
+  says that its weight spaces of weights $0,2,-2$ generate $L$ as a
+  Lie algebra. An element $a$ is analytically integral relative to $p$
+  when its adjoint eigenspaces span $L$ and $\exp_G(2\pi i a)=z_p$.
+  Analytic evenness at $h$ uses $a=h/2$.
+\end{definition}
+
+\begin{proposition}[The principal exponential is central]
+  \label{prop:ae_principal}
+  \lean{BMSZ.Counting.Analytic.exp_on_weight, BMSZ.Counting.Analytic.adjoint_weight, BMSZ.Counting.Analytic.exponential_generation, BMSZ.Counting.Analytic.commutes_on_generators}
+  \lean{BMSZ.Counting.Analytic.kernel_center, BMSZ.Counting.Analytic.adjoint_center, BMSZ.Counting.Analytic.kernel_eq_center, BMSZ.Counting.Analytic.faithful_iff}
+  \lean{BMSZ.Counting.Analytic.fixed_lie_generators, BMSZ.Counting.Analytic.principal_derived, BMSZ.Counting.Analytic.principal_of_weights, BMSZ.Counting.Analytic.principal_fixed}
+  \lean{BMSZ.Counting.Analytic.principal_central}
+  \leanok
+  \uses{def:ae_group}
+  The kernel of the adjoint action equals the center of $G$.
+  If $p$ satisfies the principal grading condition, then $z_p$ is central.
+  It suffices that a Cartan containing $p$ and pairs of opposite root
+  spaces generate $L$, with $p$ acting trivially on the Cartan and
+  taking value two on the chosen positive roots.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Equivariance makes a kernel element commute with every exponential.
+  The subgroup they generate is open and closed, hence equal to $G$.
+  Conversely, for a central element compare the exponentials of
+  $cx$ and $c\operatorname{Ad}(g)x$ in the injectivity neighbourhood
+  for a sufficiently small nonzero $c$. On a weight vector of weight
+  $a$, the adjoint exponential of $bp$ acts by $\exp(ba)$, by the
+  operator series. Thus $\operatorname{Ad}(z_p)$ fixes the generating
+  spaces. Its fixed subspace is closed under brackets.
+\end{proof}
+
+\begin{lemma}[The exponential test on a neutral element]
+  \label{lem:ae_test}
+  \lean{BMSZ.Counting.Analytic.integral_half, BMSZ.Counting.Analytic.analytic_at_half, BMSZ.Counting.Analytic.semisimple_smul, BMSZ.Counting.Analytic.analytic_equation}
+  \lean{BMSZ.Counting.Analytic.zero_analytic, BMSZ.Counting.Analytic.even_weight_vectors, BMSZ.Counting.Analytic.exp_pi_I_iff, BMSZ.Counting.Analytic.fixed_on_span}
+  \lean{BMSZ.Counting.Analytic.even_of_fixed, BMSZ.Counting.Analytic.fixed_of_even, BMSZ.Counting.Analytic.central_iff_even, BMSZ.Counting.Analytic.integral_spectrum}
+  \lean{BMSZ.Counting.Analytic.scalar_involution, BMSZ.Counting.Analytic.neutral_involution, BMSZ.Counting.Analytic.neutral_square_central}
+  \leanok
+  \uses{prop:ae_span, prop:ae_principal}
+  For every triple, analytic evenness at $h$ is equivalent to $z_h=z_p$.
+  Ordinary evenness is equivalent to $z_h$ being central. The element
+  $z_h^2$ is always central. In particular, at zero the analytic condition
+  is precisely $z_p=1$. For a principal grading, the adjoint weights
+  of every analytically integral element are integers.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Semisimplicity is preserved under scalar multiplication and the two
+  factors of two cancel in the exponential. The equation $\exp(\pi i a)=1$
+  is equivalent to $a\in2\mathbb Z$. Apply it on each nonzero eigenvector,
+  then use spanning and the kernel calculation. The integrality of a
+  neutral weight gives $\exp(\pi i a)^2=1$. For an analytically integral
+  element use $\exp(2\pi i a)=1$ on every weight instead.
+\end{proof}
+
+\begin{definition}[Represented nilpotent orbits]
+  \label{def:ae_orbit}
+  \lean{BMSZ.Counting.Analytic.adjointOrbit, BMSZ.Counting.Analytic.Represents, BMSZ.Counting.Analytic.EvenOrbit, BMSZ.Counting.Analytic.AnalyticOrbit}
+  \leanok
+  \uses{def:ae_group}
+  A triple represents $O$ if $O$ is the adjoint orbit of $e$. Each of
+  the two evenness predicates on $O$ requires the existence of a
+  representing triple with the corresponding property. This includes
+  the orbit of zero.
+\end{definition}
+
+\begin{lemma}[Transport of the data]
+  \label{lem:ae_transport}
+  \lean{BMSZ.Counting.Analytic.triple_transport, BMSZ.Counting.Analytic.orbit_symm, BMSZ.Counting.Analytic.orbit_trans, BMSZ.Counting.Analytic.orbit_change}
+  \lean{BMSZ.Counting.Analytic.orbit_triple, BMSZ.Counting.Analytic.orbit_transport, BMSZ.Counting.Analytic.transport_weight, BMSZ.Counting.Analytic.even_conjugate}
+  \lean{BMSZ.Counting.Analytic.positive_transport, BMSZ.Counting.Analytic.neutral_conjugate, BMSZ.Counting.Analytic.neutral_central_transport, BMSZ.Counting.Analytic.integral_conjugate}
+  \lean{BMSZ.Counting.Analytic.analytic_conjugate, BMSZ.Counting.Analytic.grading_aut, BMSZ.Counting.Analytic.exp_intertwine, BMSZ.Counting.Analytic.analytic_aut}
+  \leanok
+  \uses{def:ae_orbit, prop:ae_principal, lem:ae_test}
+  Conjugation transports triples, weights and positive spaces, preserves
+  the orbit and conjugates $z_h$. For a principal grading it preserves
+  the two evenness tests and analytic integrality. A compatible pair of
+  group and Lie algebra automorphisms transports the grading and the
+  analytic test with its principal parameter.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the bracket identity to the three relations and to eigenvectors,
+  and use surjectivity for the reverse inclusions. Multiplication and
+  inversion in $G$ compare orbit representatives. The exponential
+  identity transports $z_h$. Conjugation fixes the prescribed central
+  value, and a Lie automorphism takes the Lie span of the grading spaces
+  onto the span for the transformed grading.
+\end{proof}
+
+\section{Changing the triple}
+
+\begin{lemma}[Contraction over a common raising element]
+  \label{lem:ae_limit}
+  \lean{BMSZ.Counting.Analytic.zero_orbit, BMSZ.Counting.Analytic.neutral_difference, BMSZ.Counting.Analytic.exp_negative_nat, BMSZ.Counting.Analytic.decay_span}
+  \lean{BMSZ.Counting.Analytic.positive_contract, BMSZ.Counting.Analytic.fix_self, BMSZ.Counting.Analytic.attract_fixed, BMSZ.Counting.Analytic.positive_limit}
+  \lean{BMSZ.Counting.Analytic.neutral_limit}
+  \leanok
+  \uses{prop:ae_span, prop:ae_principal}
+  For triples $(h,e,f)$ and $(h',e,f')$ one has
+  \[
+     \operatorname{Ad}(\exp_G(-nh))h'\longrightarrow h
+     \qquad(n\longrightarrow+\infty).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  When $e=0$ both triples vanish. Otherwise the difference
+  $h'-h=[e,f'-f]$ belongs to $\operatorname{im}E$ and is killed by
+  $E$, since $[h',e]=[h,e]=2e$. It is a sum of vectors of positive
+  weights $j$. Each is multiplied by $\exp(-nj)$, which tends to zero,
+  whereas $h$ is fixed.
+\end{proof}
+
+\begin{theorem}[Choice of triple in Counting 2.4 and 2.5(ii)]
+  \label{thm:ae_independent}
+  \lean{BMSZ.Counting.Analytic.closed_central_value, BMSZ.Counting.Analytic.central_limit, BMSZ.Counting.Analytic.central_value_iff, BMSZ.Counting.Analytic.independent}
+  \lean{BMSZ.Counting.Analytic.even_independent, BMSZ.Counting.Analytic.analytic_orbit_spec, BMSZ.Counting.Analytic.even_orbit_spec}
+  \leanok
+  \uses{lem:ae_limit, lem:ae_transport}
+  For two triples representing the same orbit and any $z\in Z(G)$,
+  $z_h=z$ if and only if $z_{h'}=z$. Each of the two orbit predicates
+  can be checked on any representing triple, using a principal grading
+  for the analytic predicate.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Conjugate the first triple so that the raising elements agree.
+  If $z_{h'}=z$, every conjugate of $h'$ has exponential value $z$
+  after multiplication by $\pi i$. Apply the contraction lemma and
+  continuity, using uniqueness of the limit. Interchange the two
+  triples for the reverse implication. Take $z=z_p$ for analytic
+  evenness. For ordinary evenness take the central value of the given
+  even representative. Unpack the existential definitions of the
+  two orbit predicates.
+\end{proof}
+
+\begin{proposition}[The choice of principal triple]
+  \label{prop:ae_automorphisms}
+  \lean{BMSZ.Counting.Analytic.principal_independent, BMSZ.Counting.Analytic.integral_principal_choice, BMSZ.Counting.Analytic.principal_invariant}
+  \leanok
+  \uses{thm:ae_independent, prop:ae_principal}
+  Let $(p,u,v)$ have a principal grading. Any other triple with raising
+  element in the orbit of $u$ has the same principal exponential and
+  defines the same analytic integrality condition. If a group
+  automorphism $\sigma$ and a complex linear Lie automorphism $A$
+  satisfy $\sigma(\exp_G x)=\exp_G(Ax)$ for all $x$ and $Au$ belongs to
+  the orbit of $u$, then $\sigma(z_p)=z_p$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply the central-value theorem with $z=z_p$ and substitute this
+  equality into the integral condition. For the automorphism use the
+  transformed triple $(Ap,Au,Av)$ and $\sigma(z_p)=z_{Ap}$.
+\end{proof}
+
+\begin{theorem}[Ordinary and analytic evenness in Counting 2.5(iii)]
+  \label{thm:ae_adjoint}
+  \lean{BMSZ.Counting.Analytic.analytic_even, BMSZ.Counting.Analytic.analytic_iff, BMSZ.Counting.Analytic.even_obstruction, BMSZ.Counting.Analytic.orbit_even}
+  \lean{BMSZ.Counting.Analytic.orbit_iff}
+  \leanok
+  \uses{lem:ae_test, thm:ae_independent}
+  Fix a principal grading. Every analytically even orbit is even.
+  For an even representative the element $z_h z_p^{-1}$ is central,
+  and analytic evenness is equivalent to its being the identity.
+  For a faithful adjoint action, equivalently a trivial center,
+  the two orbit predicates coincide.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The analytic equality implies centrality because $z_p$ is central.
+  Conversely, both factors in the obstruction are central for an
+  even representative. Under faithfulness both have trivial adjoint
+  action and must equal the identity. Use the same representing
+  triple in each direction.
+\end{proof}
+
+\begin{remark}
+  For the generalization in [BMSZb, Remarks 2.5(i)], the group,
+  exponential chart, principal root generators and representing
+  triples are explicit data. To apply this result uniformly to all
+  connected complex reductive groups one still has to construct these
+  data, prove existence of the required triples, and compare the
+  holomorphic automorphisms with the compatible pairs preserving the
+  principal orbit. The computations for the classical dual groups
+  use their own concrete models.
+\end{remark}
