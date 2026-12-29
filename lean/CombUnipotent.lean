@@ -3198,6 +3198,8 @@ import CombUnipotent.Annihilator.WeightLinkage
 import CombUnipotent.Annihilator.TopHead
 import CombUnipotent.Annihilator.TopPairing
 import CombUnipotent.Annihilator.TopOrbit
+import CombUnipotent.Annihilator.TopMaximum
+import CombUnipotent.Annihilator.TopBound
 import CombUnipotent.Annihilator.VermaTriangle
 import CombUnipotent.Annihilator.SimpleNumerator
 import CombUnipotent.Annihilator.DoubleDegree
