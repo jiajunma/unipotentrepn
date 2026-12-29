@@ -1162,15 +1162,48 @@ Casselman--Wallach source in the target smooth category.
   tensors and retain the given open quotient with the same kernel.
 \end{proof}
 
+\begin{definition}[Real coordinates of a smooth pair]
+  \label{def:hw_real_model}
+  \lean{BMSZ.Theory.GoodCoinvariant.Pair.RealModel}
+  \uses{lem:hw_change}
+  \leanok
+  A smooth pair has real coordinates if there are two real classical
+  groups, a normalized Schrödinger pair on their covers and a change
+  of coordinates as in Lemma~\ref{lem:hw_change} from that pair.
+  The source comparison is an inclusion after pullback. Membership
+  on the target side must hold in both directions.
+\end{definition}
+
+\begin{lemma}[Howe duality in real coordinates]
+  \label{lem:hw_real_model}
+  \uses{def:hw_real_model,lem:hw_change,thm:hw_real_duality,thm:theta_closure}
+  \lean{BMSZ.Theory.GoodCoinvariant.Pair.RealModel.native, BMSZ.Theory.GoodCoinvariant.Pair.RealModel.duality, BMSZ.Theory.GoodCoinvariant.Pair.RealModel.closed}
+  \leanok
+  Every normalized Schrödinger pair has real coordinates. Every
+  pair with such coordinates satisfies bilinear Howe duality and
+  closure under the full smooth quotient.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The original pair has identity group charts and the identity
+  intertwining operator on the oscillator space. Given real
+  coordinates, choose the indicated pair and apply
+  Lemma~\ref{lem:hw_change} to the native graph and closure theorems.
+  The forward source comparison suffices to form the original
+  coinvariants. The reverse target implication puts the resulting
+  quotient back in the prescribed category.
+\end{proof}
+
 \begin{theorem}[The real form catalog]
   \label{thm:hw_catalog}
-  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.SmoothAtlas, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_howe, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_duality, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_multiplicity}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.SmoothAtlas, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_model, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_howe, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_duality, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_multiplicity}
   \leanok
-  \uses{lem:hw_change,thm:hw_real_duality,prop:gi_oscillator_models,prop:gc_verified}
+  \uses{lem:hw_real_model,prop:gi_oscillator_models,prop:gc_verified}
   On every valid signature of the parameter catalog suppose membership
   in the atlas is equivalent, in the given group chart, to the native
-  Casselman--Wallach conditions. Then the normalized catalog satisfies
-  bilinear Howe duality and closure at every valid pair. The resulting
+  Casselman--Wallach conditions. For each valid target $(s,z)$ and
+  valid source $(s^\vee,w)$ this gives real coordinates on the
+  normalized catalog pair, hence bilinear Howe duality and closure. The resulting
   tower has multiplicity at most one and both directions of uniqueness
   as equalities of labels.
 \end{theorem}
@@ -2923,4 +2956,451 @@ module $M$.
   now identifies the relation spaces before passage to the graded
   objects. Apply the native weak derivative tests and the construction
   of the polynomial model before choosing a source module.
+\end{proof}
+
+\section{The analytic arrows in JAMS (10.2)}
+
+\begin{definition}[Coordinates on compact-finite vectors]
+  \label{def:hw_real_coordinates}
+  \lean{BMSZ.AC.FinitePart, BMSZ.AC.RealizesFinite, BMSZ.AC.Model.SmoothProjection}
+  \leanok
+  For a given smooth action on a prescribed real group let $E_K$
+  consist of the vectors with finite-dimensional compact orbit span.
+  A realization of a module $M$ in $E$ is an injection onto $E_K$
+  respecting the compact lifts and the trace-coordinate sums of
+  the derivatives on the prescribed noncompact lines. Write
+  $\check\Theta^{\rm alg}(M)$ for the full polynomial quotient.
+  The first projection assertion asks for a finite-length module
+  on the compact-finite vectors of the Hausdorff lift, with a
+  surjection from the polynomial quotient fixed on pure classes.
+\end{definition}
+
+\begin{lemma}[Compact balance and descent to an image]
+  \label{lem:hw_compact_balance}
+  \lean{BMSZ.AC.HC.velocity_along, BMSZ.AC.HC.compact_balance, BMSZ.AC.HC.split_directions, BMSZ.AC.HC.balance_directions, BMSZ.AC.HC.stable_directions, BMSZ.AC.Model.targetHC, BMSZ.AC.Model.sourceHC, BMSZ.AC.Model.sourceHC_compact, BMSZ.AC.Model.sourceHC_lie, BMSZ.AC.Model.balance_omega, BMSZ.AC.HC.changeLie, BMSZ.AC.HC.changeLie_apply, BMSZ.AC.HC.changeSpace, BMSZ.AC.HC.change_respects, BMSZ.AC.HC.unique_image, BMSZ.AC.HC.image_action, BMSZ.AC.finiteMap, BMSZ.AC.finiteMap_onto, BMSZ.AC.finiteMap_kernel, BMSZ.AC.finite_image}
+  \leanok
+  Let the polynomial model be given on the two classical covers,
+  with the two prescribed vacuum squares. A bilinear form on the
+  polynomials and the source module which is balanced for the
+  compact group and the trace directions is balanced for the whole
+  source Lie algebra. Moreover a linear map onto a compact-finite
+  subspace respecting the real compact action and the trace directions
+  gives the image a unique compatible quotient action. Finite length
+  passes to this image.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_sheet_velocity,lem:hw_sheet_density,prop:hw_polynomial_realization,lem:hw_algebraic_exchange}
+  \leanok
+  Use exchange to put the source action on the polynomial space.
+  Move a compact curve to the other entry by inversion. Its velocity
+  changes sign, so differentiation of each matrix coefficient gives
+  the missing compact balance. The noncompact trace directions span
+  the complementary summand. For the image, apply density to the
+  kernel and recover infinitesimal compact stability by differentiation.
+  Transport the action from the quotient by this invariant kernel.
+  Its two operators are determined by surjectivity.
+\end{proof}
+
+\begin{theorem}[First arrow in the given coordinates]
+  \label{thm:hw_smooth_projection}
+  \lean{BMSZ.AC.Model.vacuumEmbedding, BMSZ.AC.Model.smoothTensor, BMSZ.AC.Model.smoothTensor_apply, BMSZ.AC.Model.smoothTensor_compact, BMSZ.AC.Model.smoothTensor_noncompact, BMSZ.AC.Model.smoothTensor_relations, BMSZ.AC.Model.smoothMap, BMSZ.AC.Model.smoothMap_apply, BMSZ.AC.Model.VacuumMap.embedding_dense, BMSZ.AC.Model.smoothMap_range, BMSZ.AC.Model.smoothMap_compact, BMSZ.AC.Model.smoothMap_derivative, BMSZ.AC.Model.smooth_projection}
+  \leanok
+  Fix a normalized pair with a vacuum comparison, the two square
+  laws and a Casselman--Wallach source with finite-length coordinates
+  $j:M\to E$. Let $T$ realize the full polynomial quotient.
+  There is a surjection of target Harish-Chandra modules
+  \[
+    T\longrightarrow \check\Theta(E)_K,\qquad
+    q(p,x)\longmapsto [j(x)\otimes e(p)],
+  \]
+  where $e$ is the polynomial vacuum embedding. This formula
+  determines the map uniquely.
+\end{theorem}
+\begin{proof}
+  \uses{def:hw_real_coordinates,thm:hw_vacuum_comparison,lem:hw_compact_balance}
+  \leanok
+  The source transfer identity kills the noncompact relations.
+  Compact covariance on real points and density give the diagonal
+  complex compact identity. Apply compact balance to descend the
+  formula. The two input spaces are dense, and the vacuum polynomials
+  have finite compact orbit spans on both sides. Their classes
+  therefore have compact-finite image. On each target type the
+  admissible isotypic subspace is finite dimensional, so projecting
+  the dense span onto this subspace gives the whole type. Use the
+  target transfer identity to identify the infinitesimal action.
+  Descend along the kernel as above and use finite length of the full
+  polynomial quotient. The pure classes span the domain.
+\end{proof}
+
+\begin{lemma}[Exactness on compact-finite vectors]
+  \label{lem:hw_finite_projection}
+  \lean{BMSZ.AC.finite_projection_range, BMSZ.AC.finite_projection}
+  \leanok
+  An equivariant continuous surjection from a smooth moderate
+  representation onto a Casselman--Wallach representation induces
+  a surjection on compact-finite vectors. Given finite-length
+  coordinates on the domain and the prescribed classical cover,
+  it induces a surjection of Harish-Chandra modules onto
+  finite-length coordinates on the actual target.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_compact_balance}
+  \leanok
+  The image of the compact-finite part is dense, compact invariant
+  and contained in the compact-finite part. Projecting to a compact
+  type in the target gives equality there by admissibility. The
+  continuous projection intertwines all weak derivatives on the
+  prescribed lines. Apply the image construction.
+\end{proof}
+
+\begin{theorem}[Second arrow and the corrected bound]
+  \label{thm:hw_integral_projection}
+  \lean{BMSZ.AC.Model.IntegralProjection, BMSZ.AC.Model.integral_of_smooth, BMSZ.AC.Model.integral_projection, BMSZ.AC.Model.convergent_projection}
+  \leanok
+  In the first arrow take also a smooth contragredient and a matrix
+  integral $I$ with respect to the given Haar measure. Write $R_I$
+  for the left radical. Restriction of the continuous open projection
+  gives a surjection from $\check\Theta(E)_K$ onto
+  $\overline\Theta_I(E)_K$ respecting both actions. The composite
+  sends $q(p,x)$ to $[j(x)\otimes e(p)]_{R_I}$. Under the convergence
+  hypothesis of Proposition 6.12 the integral can be chosen with
+  positive first margin, the induced contragredient and the corrected
+  target bound, all for this same $I$.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_smooth_projection,lem:hw_finite_projection}
+  \leanok
+  The closed differences lie in $R_I$. Apply exactness to the
+  resulting continuous quotient projection, using the actual
+  smooth and integral lifts. Evaluate the projection on the first
+  arrow's classes. For convergence take the integral and growth
+  exponent supplied together by the analytic estimate and apply
+  the preceding comparison to that integral. The zero quotient
+  is included.
+\end{proof}
+
+\section{The actual compact-finite module}
+
+\begin{lemma}[Extension of a locally finite compact action]
+  \label{lem:hw_compact_extension}
+  \lean{BMSZ.AC.SheetVector, BMSZ.AC.SheetVector.evaluate, BMSZ.AC.SheetVector.add, BMSZ.AC.SheetVector.post, BMSZ.AC.SheetVector.right, BMSZ.AC.SheetVector.left, BMSZ.AC.SheetVector.continue_eq, BMSZ.AC.rational_unique, BMSZ.AC.sheet_action, BMSZ.AC.orbit_factors, BMSZ.AC.orbit_continues, BMSZ.AC.twisted_continues, BMSZ.AC.deck_split, BMSZ.AC.compact_extension}
+  \leanok
+  Suppose the real compact group maps injectively onto all the
+  real points of a classical compact cover. Assume the matrix
+  and vacuum coordinates are continuous and the Haar measure is
+  finite, right invariant and positive on open sets. Every weakly
+  continuous action with finite-dimensional orbit spans has a
+  unique rational extension to the cover. The deck involution
+  need not act by a scalar.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_sheet_density}
+  \leanok
+  On two sheets decompose a vector by the two idempotents
+  $(1\pm r(c))/2$ for the real lift $c$ of the deck involution.
+  The first orbit is constant on fibres of the matrix projection.
+  Multiplication by the vacuum gives this property for the second.
+  It persists on the whole finite orbit span. Apply polynomial
+  continuation for matrix orbits on each span. Dividing the second
+  term by the nonvanishing vacuum gives the required rational vector
+  formula. Translations on each side preserve these formulas.
+  Apply density in each argument to obtain linearity, the group
+  law and uniqueness. A single sheet needs only the first term.
+\end{proof}
+
+\begin{theorem}[Both real compact lifts]
+  \label{thm:hw_finite_compact}
+  \lean{BMSZ.AC.ClassicalLift.compactLift_injective, BMSZ.AC.ClassicalLift.real_lifts, BMSZ.AC.finiteCompact, BMSZ.AC.finiteCompact_apply, BMSZ.AC.finiteCompact_orbit, BMSZ.AC.finiteCompact_weak, BMSZ.AC.finite_compact_extension}
+  \leanok
+  For either member of the normalized pair the compact action on
+  the actual compact-finite vectors of any smooth moderate
+  representation extends uniquely to the specified complex cover.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_compact_extension,thm:hw_vacuum_comparison}
+  \leanok
+  The defining matrix detects the real compact element in the linear
+  cases. In the metaplectic case use the given pullback isomorphism
+  and the value on the vacuum to identify the second coordinate.
+  This works over a zero-dimensional defining space. On a finite
+  orbit span every algebraic test agrees with a continuous functional
+  on the ambient space. Use strong continuity and the preceding lemma.
+\end{proof}
+
+\begin{lemma}[Complex extension of the infinitesimal action]
+  \label{lem:hw_finite_lie}
+  \lean{BMSZ.AC.realMix, BMSZ.AC.realMix_bijective, BMSZ.AC.realCoordinates, BMSZ.AC.real_split, BMSZ.AC.mixAction, BMSZ.AC.mixAction_apply, BMSZ.AC.mixAction_I, BMSZ.AC.extendReal, BMSZ.AC.extendReal_apply, BMSZ.AC.bracket_mix_left, BMSZ.AC.bracket_mix_right, BMSZ.AC.complex_bracket, BMSZ.AC.tangent_commutator, BMSZ.AC.infinitesimalAction, BMSZ.AC.infinitesimal_real, BMSZ.AC.infinitesimal_bracket, BMSZ.AC.direction_expansion, BMSZ.AC.infinitesimal_direction, BMSZ.AC.infinitesimal_mem, BMSZ.AC.finiteAction, BMSZ.AC.finiteAction_apply, BMSZ.AC.finiteAction_bracket, BMSZ.AC.finiteAction_direction}
+  \leanok
+  On a prescribed real classical cover let $\pi$ be smooth of
+  moderate growth. The derivative on the real Lie algebra extends
+  complex linearly to the matrix Lie algebra, respects brackets
+  and preserves $E_K$. Its value in a trace direction is the
+  indicated sum of derivatives on the native real axes.
+\end{lemma}
+\begin{proof}
+  \uses{def:hw_real_coordinates}
+  \leanok
+  For the defining real structure $\sigma$, the inverse of
+  $(x,y)\mapsto x+iy$ on the real form is given by
+  $(a+\sigma a)/2$ and $i(\sigma a-a)/2$.
+  The two coordinates of $ia$ are $-y,x$, which proves complex
+  linearity of the extension. The chart takes the commutator to
+  the matrix commutator. Apply the real weak bracket formula and
+  bilinearity in each argument. Stability of the compact-finite
+  vectors follows first on the real form. The coefficient identity
+  for the native frame then gives the formula in trace directions.
+\end{proof}
+
+\begin{lemma}[Covariance and the compact differential]
+  \label{lem:hw_finite_covariance}
+  \lean{BMSZ.AC.Rational.vector, BMSZ.AC.SheetVector.pair, BMSZ.AC.compactAd, BMSZ.AC.compactAd_regular, BMSZ.AC.Rational.covariance, BMSZ.AC.adjoint_lift, BMSZ.AC.finiteAction_real_cov, BMSZ.AC.finiteAction_cov, BMSZ.AC.MatrixDifferential, BMSZ.AC.MatrixDifferential.add, BMSZ.AC.MatrixDifferential.mul, BMSZ.AC.MatrixDifferential.polynomial, BMSZ.AC.MatrixDifferential.root_derivative, BMSZ.AC.MatrixDifferential.vacuum, BMSZ.AC.MatrixDifferential.coefficient, BMSZ.AC.compact_curve, BMSZ.AC.compact_split, BMSZ.AC.MatrixDifferential.real_test, BMSZ.AC.compactMotion, BMSZ.AC.compactMotion_direction, BMSZ.AC.compactMotion_entry, BMSZ.AC.compactMotion_velocity, BMSZ.AC.finiteAction_test, BMSZ.AC.finiteAction_compact}
+  \leanok
+  For a classical compact cover with the prescribed continuous
+  lifted matrix and vacuum coordinates, the rational extension
+  on $E_K$ is covariant for the extended Lie action. Along each
+  compact complex direction it has that action as its derivative,
+  tested on every algebraic linear functional.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_finite_lie,lem:hw_sheet_velocity,thm:hw_finite_compact}
+  \leanok
+  The real conjugation formula applies after evaluating the
+  two adjoint operators on the image of the given matrix.
+  Extend in the Lie variable by complex linearity and in the
+  compact variable by density, using polynomiality of conjugation.
+  For a scalar coefficient, differentiate the two-term expression
+  in the matrix entries. The vacuum equals one at the identity
+  and its square is polynomial, so a local square root gives its
+  derivative as half that of its square. This produces one linear
+  differential in the matrix entries. On a real compact motion
+  a given algebraic test agrees with a continuous test on the
+  finite orbit span enlarged by the one derived vector. The
+  velocity comparison identifies this derivative with the real
+  action. Splitting a complex compact direction into two real
+  compact directions proves the claim.
+\end{proof}
+
+\begin{theorem}[Action on compact-finite vectors]
+  \label{thm:hw_finite_derived}
+  \lean{BMSZ.AC.finite_derived}
+  \leanok
+  For the given real compact lift and classical cover,
+  the compact-finite subspace of any smooth moderate
+  representation has a Harish-Chandra action realized by
+  the inclusion. No finite length condition is used.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_finite_compact,lem:hw_finite_lie,lem:hw_finite_covariance}
+  \leanok
+  Take the rational compact extension and the restricted Lie
+  action. Lift one compact curve in each prescribed direction
+  with the continuous determination of the vacuum at one.
+  The bracket, covariance, curve derivative and trace identities
+  give the required laws and the two realization formulas.
+\end{proof}
+
+\begin{lemma}[Submodules and uniqueness in the prescribed coordinates]
+  \label{lem:hw_finite_unique}
+  \lean{BMSZ.AC.RealizesFinite.direction, BMSZ.AC.RealizesFinite.map_stable, BMSZ.AC.RealizesFinite.invariant_iff, BMSZ.AC.RealizesFinite.length, BMSZ.AC.RealizesFinite.unique, BMSZ.AC.finite_coordinates}
+  \leanok
+  For a realization by an injection onto $E_K$, with separating
+  continuous dual, the invariant algebraic submodules correspond
+  to the compact and axis stable subspaces of $E_K$. For fixed
+  real coordinates and classical cover the action is unique.
+  The finite part of a Casselman--Wallach action has finite length.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_compact_balance,thm:hw_finite_derived}
+  \leanok
+  On each native line, uniqueness of the weak derivative compares
+  any two choices. The coordinate for a single line recovers its
+  operator. In the other direction take sums in trace coordinates.
+  Compact stability passes from the real lifts to the whole compact
+  group by rationality and to its compact Lie algebra by differentiation.
+  These two subspaces of directions span the complex Lie algebra.
+  The map on submodules is strictly increasing, so both chain conditions
+  pass to the algebraic module. Two actions agree on the real compact
+  group and thus by density on the entire cover. Differentiate the
+  common action using the velocity comparison, then use the prescribed
+  noncompact derivatives.
+\end{proof}
+
+\begin{theorem}[The two arrows with the actual input module]
+  \label{thm:hw_native_projections}
+  \lean{BMSZ.AC.source_coordinates, BMSZ.AC.target_coordinates, BMSZ.AC.pair_squares, BMSZ.AC.Model.native_smooth, BMSZ.AC.Model.native_integral}
+  \leanok
+  For any normalized pair each factor has a unique finite-length
+  realization of the compact-finite vectors of a Casselman--Wallach
+  action by inclusion. In any of the prescribed polynomial models
+  the first projection exists for every such source. Given a
+  contragredient and the continuous matrix integral, the two
+  projections exist together on the same source and oscillator,
+  including for a zero integral quotient.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_finite_unique,thm:hw_smooth_projection,thm:hw_integral_projection}
+  \leanok
+  Both compact lifts have the required continuous coordinates.
+  The signature identities give the two vacuum squares with the
+  prescribed signs. Take the source coordinates, the vacuum
+  identification and the finite-length realization of the full
+  polynomial quotient. Apply the two projection theorems.
+\end{proof}
+
+\begin{lemma}[The chosen integral projection]
+  \label{lem:hw_step_restriction}
+  \lean{BMSZ.AC.Model.projection_determined, BMSZ.AC.Model.integral_step}
+  \leanok
+  For each integral realization of the given oscillator the second
+  compact-finite arrow is the restriction of its specified open
+  projection. Its kernel consists of the compact-finite vectors
+  belonging to the kernel of that projection.
+\end{lemma}
+\begin{proof}
+  \uses{thm:hw_native_projections}
+  \leanok
+  Pull both continuous maps back along the quotient of the
+  completed tensor product. The prescribed matrix integral gives
+  the same value on every pure tensor. Density and surjectivity of
+  the quotient give equality everywhere, hence on the finite part.
+\end{proof}
+
+\begin{theorem}[The geometric comparison on a normalized real pair]
+  \label{thm:hw_real_comparison}
+  \lean{BMSZ.AC.Bundles.Projected, BMSZ.AC.Bundles.GivenMeasurements, BMSZ.AC.Bundles.analytic_measurements, BMSZ.AC.Bundles.real_comparison}
+  \leanok
+  Fix a normalized real pair. There is a polynomial realization on
+  its two compact covers with the vacuum comparison. For each
+  regular descent with nonempty target shape, one geometric map
+  $L$ works for all the integral realizations and all inputs
+  bounded by the descended shape. Use any compact-finite coordinates
+  or those constructed on the source itself. Write $A,S,I$ for
+  the full algebraic, full smooth and integral cycles, respectively,
+  on the target. For any independent choices of the good filtrations,
+  including those of the actual kernels, we have
+  \[
+     0\le I\le S\le A\le L(C),\qquad
+     L(C)-I=Q+P+D+\sum_{j<r}D_j .
+  \]
+  Here $C$ is the source cycle, $P,Q$ are the cycles of the two
+  projection kernels in their given order, and $D,D_j$ are
+  the graded comparison and layer losses. All these differences
+  are effective. Equality of the complex ranks at the two outer
+  endpoints is equivalent to $I=L(C)$ and to the vanishing of
+  all the displayed losses.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_vacuum_comparison,lem:hw_step_restriction,thm:ac_quotient_chain}
+  \leanok
+  Choose the moment coordinates and the full vacuum comparison
+  before fixing the shape. Use the quotient comparison to select
+  the geometric map before introducing the input. Its compact-finite
+  module has finite length. Take the realization supplied by the
+  comparison and use the actual projections, including the kernel
+  identification above, as its two surjective pair maps. Apply the
+  four-loss formula for the given filtrations. The endpoint condition
+  concerns cycle classes and gives no assertion that the kernel
+  spaces themselves are zero.
+\end{proof}
+
+\begin{lemma}[The full polynomial lift of a surjection]
+  \label{lem:hw_polynomial_projection}
+  \lean{BMSZ.AC.Model.projection_relations, BMSZ.AC.Model.polynomialMap, BMSZ.AC.Model.polynomialMap_apply, BMSZ.AC.Model.polynomialMap_onto, BMSZ.AC.Model.polynomialMap_respects, BMSZ.AC.Model.polynomialProjection, BMSZ.AC.Model.full_projection, BMSZ.AC.Model.polynomialMap_kernel, BMSZ.AC.Model.polynomialMap_comp, BMSZ.AC.Model.polynomialMap_id}
+  \leanok
+  For any surjection $f:M\to N$ of pair modules on the source
+  cover, the rule $[p,x]\mapsto[p,f(x)]$ gives a unique surjection
+  of the full polynomial lifts. The kernel is the span of $[p,x]$
+  with $x\in\ker f$. This construction preserves identities and
+  composition for arbitrary realizations of the actions.
+\end{lemma}
+\begin{proof}
+  \uses{prop:hw_polynomial_laws,prop:hw_polynomial_realization}
+  \leanok
+  The tensor map takes each Lie or compact relation to the
+  corresponding relation. To lift a relation, lift its source
+  vector. Thus the image of the relation space is the entire
+  relation space. The preimage of this image is the sum of the
+  old relations and the tensor kernel. Tensor exactness identifies
+  the latter with the image of the tensor product with $\ker f$.
+  Pass to the quotient. Check equivariance for the target
+  operators, uniqueness and both functor laws on the spanning classes.
+\end{proof}
+
+\begin{theorem}[First projection at a successor]
+  \label{thm:hw_history_projection}
+  \lean{BMSZ.AC.Model.history_projection}
+  \leanok
+  Fix a normalized real pair, its polynomial model and a
+  Casselman--Wallach source $E$. One choice of vacuum coordinates
+  and of the projection for $E_K$ works simultaneously for all
+  finite-length modules $M$ mapping onto $E_K$. The projection
+  from the full polynomial lift of $M$ onto the compact-finite
+  vectors of the smooth lift of $E$ takes $[p,x]$ to the class of
+  the vacuum vector for $p$ tensored with the image of $x$.
+  The projection is determined by this formula and factors through
+  the polynomial lift of $E_K$. All three modules have finite length.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_polynomial_projection,thm:hw_native_projections,thm:hw_algebraic_criterion}
+  \leanok
+  Apply the preceding lemma to the given projection onto $E_K$,
+  then compose with the first native projection. The algebraic
+  finite-length theorem applies on both prescribed covers.
+  Equality on pure classes gives uniqueness even among linear maps.
+\end{proof}
+
+\begin{lemma}[Vacuum exponents and the two compact differentials]
+  \label{lem:hw_signed_compact}
+  \lean{BMSZ.AC.HC.signedCompact, BMSZ.AC.HC.signedCompact_apply, BMSZ.AC.HC.signedCompact_weak, BMSZ.AC.HC.signedCompact_finite, BMSZ.AC.HC.signedCompact_extension, BMSZ.AC.HC.sign_on_line, BMSZ.AC.HC.compactMotion_on_module, BMSZ.AC.HC.signedCompact_test, BMSZ.AC.HC.signedCompact_derivative, BMSZ.AC.ClassicalCover.odd_exponent, BMSZ.AC.ClassicalCover.vacuum_correction, BMSZ.AC.Rational.change_exponent}
+  \leanok
+  Fix two classical vacuum exponents on a real classical group.
+  Rationality passes between them. Suppose both lifts have
+  continuous real matrix and vacuum coordinates. Multiply the
+  first compact action on real points by a continuous sign
+  character of the group. This gives a unique rational action
+  on the second cover and has the same infinitesimal compact action.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_compact_extension,thm:hw_finite_derived}
+  \leanok
+  On the metaplectic cover an even exponent would identify the
+  nonidentity deck element with the identity in the matrix and
+  vacuum coordinates. Hence both exponents are odd, also in rank
+  zero. In every case the ratio of the vacua is a polynomial in
+  the matrix entries by the determinant correction. Use this to
+  rewrite each rational coefficient. After multiplying by a sign
+  each real compact orbit still has finite span and continuous
+  coefficients, so extend on both sheets. A sign on a one-parameter
+  subgroup is the square of its value at half the parameter.
+  Compare derivatives along the lifted real compact motions.
+  They agree, and the real compact directions span over $\mathbb C$.
+\end{proof}
+
+\begin{theorem}[Transport of a full module and its projection]
+  \label{thm:hw_transport_sign}
+  \lean{BMSZ.AC.HC.signedCompact_cov, BMSZ.AC.HC.Signed, BMSZ.AC.HC.transport_sign, BMSZ.AC.HC.change_exponent, BMSZ.AC.HC.Signed.compact_apply, BMSZ.AC.HC.Signed.invariant, BMSZ.AC.HC.Signed.finite_length, BMSZ.AC.HC.Signed.respects, BMSZ.AC.HC.Signed.projection, BMSZ.AC.HC.Signed.projection_map, BMSZ.AC.HC.Signed.realizes, BMSZ.AC.HC.transport_projection, BMSZ.Howe.SmoothTower.op_square, BMSZ.Howe.SmoothTower.pre_square, BMSZ.Howe.SmoothTower.post_square, BMSZ.Howe.SmoothTower.input_sign, BMSZ.Howe.SmoothTower.output_sign}
+  \leanok
+  On any source module the preceding rule, with unchanged Lie
+  action, determines a unique pair module. It preserves the
+  invariant subspaces, finite length and the linear maps of
+  projections. If a receiver is the finite part of a smooth
+  action in given coordinates, the same coordinates realize
+  the twisted action. A pure change of exponent preserves both
+  operators. The input and output signs of every painting satisfy
+  these hypotheses on the given normalized pair.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_signed_compact,thm:hw_finite_compact}
+  \leanok
+  On real compact lifts the scalar factors cancel in covariance,
+  intertwining and stability, with the inverse sign giving the
+  converse for stability. Rationality extends each identity to
+  the whole compact group. Use the differential comparison to
+  obtain the pair module and the two chain conditions on its
+  invariant subspaces. On a smooth receiver compact-finiteness
+  is unchanged, and the sign is trivial along every native real
+  axis. For the trivial character use rationality at the other
+  exponent to identify the two compact actions. In the row
+  calculation the characters are the prescribed determinant and
+  negative-block determinant to the specified bits, each of square one.
 \end{proof}
