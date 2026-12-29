@@ -1576,6 +1576,28 @@
   of the compact orbit span now suffices as generators.
 \end{proof}
 
+\begin{lemma}[Admissibility for arbitrary compact tests]
+  \label{lem:av_all_compact}
+  \lean{BMSZ.Counting.Continuation.AV.compact_maps_equiv, BMSZ.Counting.Continuation.AV.compact_quotient_lift, BMSZ.Counting.Continuation.AV.compact_restriction, BMSZ.Counting.Continuation.AV.compact_extension, BMSZ.Counting.Continuation.AV.compact_tests_of_irreducible, BMSZ.Counting.Continuation.AV.intertwiners_of_compact_tests, BMSZ.Counting.Continuation.AV.HCModule.compact_tests}
+  \leanok
+  \uses{prop:hw_sheet_tests,lem:av_pair_layers}
+  For a representation of an arbitrary group on a complex vector
+  space, finite multiplicity of all finite-dimensional irreducibles
+  is equivalent to the following condition. For each finite-dimensional
+  test representation, the images of all its intertwiners lie in one
+  finite-dimensional subspace. In particular the compact action of every
+  Harish-Chandra pair has this property.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Identify the two descriptions of intertwining maps by their underlying
+  linear maps. Restrict to a nonzero proper subrepresentation of a reducible
+  test. The maps in the kernel factor through the quotient. Induction
+  on dimension gives finiteness of both the range and the kernel. The
+  common image criterion for compact tests then gives the assertion.
+  This argument needs no continuity of the test representation.
+\end{proof}
+
 \begin{definition}[The real category inputs]
   \label{def:av_globalization}
   \lean{BMSZ.Counting.Continuation.AV.SmoothModule, BMSZ.LocalAssumptions.RealCategory, BMSZ.Counting.Continuation.AV.GrowthWeight, BMSZ.Counting.Continuation.AV.Globalization, BMSZ.Counting.Continuation.AV.FiniteReal, BMSZ.Counting.Continuation.AV.RealExistence, BMSZ.Counting.Continuation.AV.RealTensorExistence, BMSZ.Counting.Continuation.AV.HCModule.RepS, BMSZ.Counting.Continuation.AV.HCModule.series_iff, BMSZ.LocalAssumptions.RealCategory.globalization, BMSZ.LocalAssumptions.RealCategory.labels, BMSZ.LocalAssumptions.RealCategory.tensors}
@@ -5510,4 +5532,34 @@
   average to replace an arbitrary lift of a class meeting
   the bound by a lift with the bound everywhere. The converse
   follows by evaluation at the specified point.
+\end{proof}
+
+\begin{lemma}[Nonintegral walls for simultaneous comparison]
+  \label{lem:av_gallery}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.simple_inversion, BMSZ.Counting.Continuation.AV.Flag.Roots.gallery_progress, BMSZ.Counting.Continuation.AV.Flag.Roots.gallery_stays, BMSZ.Counting.Continuation.AV.Flag.Roots.invariant_pair, BMSZ.Counting.Continuation.AV.Flag.Roots.negative_coroot, BMSZ.Counting.Continuation.AV.Flag.Roots.integer_on_chain, BMSZ.Counting.Continuation.AV.Flag.Roots.gallery_nonintegral, BMSZ.Counting.Continuation.AV.Flag.Roots.gallery_induction}
+  \leanok
+  \uses{thm:av_root_geometry,lem:av_root_images,thm:av_orbit_pairing}
+  Suppose $d$ sends all positive integral roots at $\nu$ to
+  positive roots. The comparison for $d$ reduces to the
+  identity by simple reflections on the left. Each step is
+  nonintegral at $du\nu$ simultaneously for all $u\in W(\nu)$
+  with $d$ the current representative. In a fixed Weyl orbit,
+  if $\mu$ and $\mu-n\alpha$ both occur and $n>0$ is an
+  integer then $\mu(\alpha^\vee)=n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Unless $d=1$, some simple root $\alpha$ satisfies
+  $\beta=-d^{-1}\alpha>0$. Otherwise $d^{-1}$ preserves the
+  positive system, by generation from the simple roots.
+  Reflection on the left preserves positivity of every
+  positive image and adds $\beta$ to the set with positive
+  image. Thus induction on the number of negative images
+  terminates. Invariance of the form, verified first on
+  the generators, identifies the transported coroot with
+  $-\beta^\vee$. Integrality at $du\nu$ would imply
+  integrality at $\nu$ on $\beta$, since $u\nu-\nu$ is
+  integral. This contradicts $d\beta<0$. The last assertion
+  follows by expanding the invariant quadratic form at the
+  two points and cancelling $n$.
 \end{proof}

@@ -3235,6 +3235,10 @@ import CombUnipotent.Annihilator.TestSeries
 import CombUnipotent.Annihilator.PairFiniteSeries
 import CombUnipotent.Annihilator.OrbitGenerators
 import CombUnipotent.Annihilator.LayerOrbit
+import CombUnipotent.Annihilator.CompactLift
+import CombUnipotent.Annihilator.CompactRestrict
+import CombUnipotent.Annihilator.CompactExtension
+import CombUnipotent.Annihilator.AllCompactTests
 import CombUnipotent.Annihilator.Multiplicities
 import CombUnipotent.Annihilator.WallMinimum
 import CombUnipotent.Annihilator.CyclicWeightSum
@@ -3337,6 +3341,7 @@ import CombUnipotent.Annihilator.WeightSequence
 import CombUnipotent.Annihilator.TwistDiscrete
 import CombUnipotent.Annihilator.EulerAction
 import CombUnipotent.Annihilator.CentreSpecialization
+import CombUnipotent.Annihilator.GalleryInduction
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -6240,6 +6245,15 @@ import CombUnipotent.Analysis.NativeRallisDeckGraded
 import CombUnipotent.Analysis.NativeRallisDeckValidity
 import CombUnipotent.Analysis.NativeRallisDeckMarked
 import CombUnipotent.Analysis.NativeRallisDeckCycles
+import CombUnipotent.Analysis.NativeRallisDeckProjection
+import CombUnipotent.Analysis.NativeRallisDeckSeparation
+import CombUnipotent.Analysis.NativeRallisDeckSpace
+import CombUnipotent.Analysis.NativeRallisDeckComplement
+import CombUnipotent.Analysis.NativeRallisDeckSmooth
+import CombUnipotent.Analysis.NativeRallisDeckPairing
+import CombUnipotent.Analysis.NativeRallisDeckVacuum
+import CombUnipotent.Analysis.NativeRallisDeckSource
+import CombUnipotent.Analysis.NativeRallisDeckTwist
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
@@ -6695,6 +6709,7 @@ import CombUnipotent.AC.FilteredLift
 import CombUnipotent.AC.NilpotentLift
 import CombUnipotent.AC.LiftMultiplicity
 import CombUnipotent.AC.RealizedLength
+import CombUnipotent.AC.PolynomialModel
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open
