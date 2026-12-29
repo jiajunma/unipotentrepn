@@ -1480,6 +1480,36 @@
   universal property and check both composites on the generators.
 \end{proof}
 
+\begin{lemma}[Finiteness on the full dual Cartan]
+  \label{lem:av_finite_weyl}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.rootTuples, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_rootTuples, BMSZ.Counting.Continuation.AV.Flag.Roots.tuple_reflection}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.weyl_difference, BMSZ.Counting.Continuation.AV.Flag.Roots.fixed_of_zero_pairing, BMSZ.Counting.Continuation.AV.Flag.Roots.root_span_fixed, BMSZ.Counting.Continuation.AV.Flag.Roots.coroot_action_injective}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.dual_coroot_of_lift, BMSZ.Counting.Continuation.AV.Flag.Roots.dual_coroot, BMSZ.Counting.Continuation.AV.Flag.Roots.weyl_coroot, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_weyl}
+  \leanok
+  \uses{lem:av_root_line,lem:av_root_images,lem:av_inner_reflection}
+  For the given flag and positive roots the generated Weyl group
+  acting on the full complex dual of the Cartan is finite.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The tuples of positive root images form a finite nonempty set
+  by Lemma~\ref{lem:av_root_images}. Choose a representative for
+  each tuple and sum the corresponding operators. On any root
+  the sum vanishes, since right composition with the corresponding
+  reflection permutes the tuples and negates that entry. On fixed
+  weights the sum multiplies by the number of tuples. Hence the
+  root span contains no nonzero fixed weight.
+
+  Transporting a normalized bracket by an inner lift shows that
+  the dual reflection sends a coroot to a signed coroot. Here the
+  uniqueness in Lemma~\ref{lem:av_root_line} compares the full
+  Cartan elements. This gives finitely many possible actions on
+  coroot evaluations. Equal actions give, on any weight, a
+  difference annihilating all coroots and hence fixed by every
+  reflection. This difference lies in the root span by the
+  reflection formula, so it is zero.
+\end{proof}
+
 \begin{lemma}[Generation by ambient simple reflections]
   \label{lem:av_generated}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_add, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_neg_left, BMSZ.Counting.Continuation.AV.Flag.Roots.extend_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.fixes_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.generated}

@@ -2932,6 +2932,11 @@ import CombUnipotent.Annihilator.ExponentialQuadratic
 import CombUnipotent.Annihilator.AdNilpotent
 import CombUnipotent.Annihilator.InnerReflection
 import CombUnipotent.Annihilator.RootLift
+import CombUnipotent.Annihilator.RootTuples
+import CombUnipotent.Annihilator.WeylDifference
+import CombUnipotent.Annihilator.RootSpanFixed
+import CombUnipotent.Annihilator.DualCoroot
+import CombUnipotent.Annihilator.FiniteWeyl
 import CombUnipotent.Annihilator.RootReflection
 import CombUnipotent.Annihilator.RootImages
 import CombUnipotent.Annihilator.WallSystem
