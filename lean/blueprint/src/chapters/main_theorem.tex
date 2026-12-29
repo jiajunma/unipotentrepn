@@ -802,6 +802,383 @@
   choices of phase. All other cases are the stated restrictions.
 \end{proof}
 
+\section{The critical radial equation in real rank one}
+
+\begin{definition}[A common exponent]
+  \label{def:jams_radial_bound}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.ExpBound, BMSZ.Theory.Paper.JAMS.RankTwo.b, BMSZ.Theory.Paper.JAMS.RankTwo.energy}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.modeP, BMSZ.Theory.Paper.JAMS.RankTwo.modeQ}
+  \leanok
+  For $t\geq 0$ put $b(t)=e^{-2t}$. A complex function has exponent
+  $a\in\mathbb R$ if its modulus is bounded by $C e^{at}$ on this ray
+  for some $C\geq 0$. For the matched rotation mode of derivative $z$
+  put
+  \[
+    p_z=\frac{4 b z^2}{(1+b)^2},\qquad q=\frac{4 b^2}{1-b^2}
+    \quad(t>0),\qquad U(y,v)=|y|^2+|v|^2.
+  \]
+\end{definition}
+
+\begin{theorem}[The two boundary coefficients]
+  \label{thm:jams_radial_asymptotic}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.integrate_growth, BMSZ.Theory.Paper.JAMS.RankTwo.exponential_decay, BMSZ.Theory.Paper.JAMS.RankTwo.scaled_difference}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.decaying_increment, BMSZ.Theory.Paper.JAMS.RankTwo.integer_limit, BMSZ.Theory.Paper.JAMS.RankTwo.relax_exponent}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.pass_increment_to_limit, BMSZ.Theory.Paper.JAMS.RankTwo.weighted_shift, BMSZ.Theory.Paper.JAMS.RankTwo.affine_derivative}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.ExpBound.mono, BMSZ.Theory.Paper.JAMS.RankTwo.ExpBound.primitive, BMSZ.Theory.Paper.JAMS.RankTwo.ExpBound.remainder}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.ExpBound.tends, BMSZ.Theory.Paper.JAMS.RankTwo.b_square, BMSZ.Theory.Paper.JAMS.RankTwo.radial_bound}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.improve, BMSZ.Theory.Paper.JAMS.RankTwo.asymptotic}
+  \leanok
+  Let $E$ be a self-map of an index set and $z\in\mathbb C$.
+  Suppose $Y_v$ and $D_v$ are complex-valued functions on $\mathbb R$
+  with $Y_v'=D_v$ and
+  \[
+    D_v'=4z b Y_{Ev}-4b^2Y_{E^2v}.
+  \]
+  If all $Y_v$ have a common exponent, with constants allowed to
+  depend on $v$, there exist $A_v,B_v\in\mathbb C$ such that
+  \[
+    D_v=A_v+O(e^{-3t/2}),\qquad
+    Y_v=t A_v+B_v+O(e^{-3t/2}).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Increase the common exponent to $2m+1/2$ for some natural $m$.
+  The equation lowers the exponent by two for $D_v'$. As long as
+  this new exponent is positive, comparison with a multiple of the
+  exponential preserves it under integration twice from zero. When
+  $m=0$ the exponent of $D_v'$ is $-3/2$. Comparing increments on
+  $[s,t]$ now gives a bound by a constant times $e^{-3s/2}$. Completeness
+  gives the limit $A_v$ first along the integers. Pass to the limit
+  in the increment estimate for every real $s\geq 0$ and repeat with
+  $Y_v-tA_v$.
+\end{proof}
+
+\begin{theorem}[Nonvanishing on a matched mode]
+  \label{thm:jams_boundary_nonzero}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.weighted_monotone, BMSZ.Theory.Paper.JAMS.RankTwo.energy_derivative, BMSZ.Theory.Paper.JAMS.RankTwo.acceleration_bound}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.zero_from_weighted_bound, BMSZ.Theory.Paper.JAMS.RankTwo.interval_majorant, BMSZ.Theory.Paper.JAMS.RankTwo.mode_equation}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.energy_lower_bound, BMSZ.Theory.Paper.JAMS.RankTwo.energy_decay_bound, BMSZ.Theory.Paper.JAMS.RankTwo.zero_at_origin}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.energy_nonneg, BMSZ.Theory.Paper.JAMS.RankTwo.energy_tends, BMSZ.Theory.Paper.JAMS.RankTwo.energy_compare}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.energy_zero_tail, BMSZ.Theory.Paper.JAMS.RankTwo.propagate_zero, BMSZ.Theory.Paper.JAMS.RankTwo.b_continuous}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.b_tends, BMSZ.Theory.Paper.JAMS.RankTwo.b_denominators, BMSZ.Theory.Paper.JAMS.RankTwo.modeP_regular}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.modeQ_regular, BMSZ.Theory.Paper.JAMS.RankTwo.boundary_nonzero}
+  \leanok
+  Suppose $y'=v$ on the real line, $y(0)\ne0$ and
+  $v'=p_z y+q(y-v)$ on $t>0$. If the estimates of
+  Theorem~\ref{thm:jams_radial_asymptotic} hold for $y,v$ with
+  coefficients $A,B$, then $A\ne0$ or $B\ne0$. This includes $z=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Both coefficients are continuous on the open ray and tend to zero.
+  Wherever $|p_z|,|q|\leq M$, the real inner product estimate gives
+  $U'\geq-(1+4M)U$. If $A=B=0$, then $e^{2t}U=O(e^{-t})$. Taking
+  $M=1/4$ on a tail shows this nonnegative function is nondecreasing
+  there, so it vanishes there. On every compact interval bounded away
+  from zero one may take a larger $M$ and use monotonicity of
+  $e^{(1+4M)t}U$ to propagate vanishing to the left. Continuity of
+  $y$ at zero gives the contradiction.
+\end{proof}
+
+\section{The finite-dimensional obstruction for a type A orbit}
+
+\begin{definition}[A finite-dimensional Lie subspace]
+  \label{def:jams_finite_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.FinitePiece, BMSZ.Theory.Paper.JAMS.Highest.Relations, BMSZ.Theory.Paper.JAMS.Highest.TopWeight}
+  \lean{BMSZ.Theory.Paper.JAMS.SpecialPiece}
+  \leanok
+  For an action $d$ of $U(\mathfrak{gl}_n(\mathbb C))$ on $V$, consider
+  a nonzero finite-dimensional complex subspace stable under
+  $d(\mathfrak{gl}_n)$. In the test (2.2) require such a subspace
+  for the same $d$ that differentiates the action and satisfies the
+  annihilator condition. Write $X_{ij}=d(E_{ij})$. The matrix relations
+  are $[X_{ij},X_{kl}]=\delta_{jk}X_{il}-\delta_{li}X_{kj}$. A highest
+  vector of weight $\mu$ is a nonzero common eigenvector of $X_{ii}$
+  with eigenvalues $\mu_i$, killed by every $X_{ij}$ with $i<j$.
+\end{definition}
+
+\begin{lemma}[The sign on an invariant subspace]
+  \label{lem:jams_highest_weight}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.weight_maximum, BMSZ.Theory.Paper.JAMS.Highest.height_increases, BMSZ.Theory.Paper.JAMS.Highest.simultaneous_weight}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.finite_weights, BMSZ.Theory.Paper.JAMS.Highest.weight_raise, BMSZ.Theory.Paper.JAMS.Highest.restrict_equation}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.weight_sum_zero, BMSZ.Theory.Paper.JAMS.Highest.coroot_brackets, BMSZ.Theory.Paper.JAMS.Highest.diagonal_square}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.trace_vector, BMSZ.Theory.Paper.JAMS.Highest.diagonal_root, BMSZ.Theory.Paper.JAMS.Highest.primitive_difference}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.diagonal_difference, BMSZ.Theory.Paper.JAMS.Highest.trace_restrict, BMSZ.Theory.Paper.JAMS.Highest.diagonal_commute}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.opposite_roots, BMSZ.Theory.Paper.JAMS.Highest.paired_product, BMSZ.Theory.Paper.JAMS.Highest.ordered_difference}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.imaginary_equal, BMSZ.Theory.Paper.JAMS.Highest.square_sum_nonneg, BMSZ.Theory.Paper.JAMS.Highest.difference_sum_nonneg}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.weight_diagonal_sum, BMSZ.Theory.Paper.JAMS.Highest.weight_pair_sum, BMSZ.Theory.Paper.JAMS.Highest.two_scalars}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.weight_real, BMSZ.Theory.Paper.JAMS.Highest.highest_vector, BMSZ.Theory.Paper.JAMS.Highest.integral_difference}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.highest_scalar, BMSZ.Theory.Paper.JAMS.Highest.highest_nonnegative, BMSZ.Theory.Paper.JAMS.Highest.restricted_relations}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.subspace_nonnegative}
+  \leanok
+  Suppose the $X_{ij}$ satisfy the matrix relations on a complex
+  vector space, $\sum_i X_{ii}=0$, and $\sum_{i,j}X_{ij}X_{ji}=cI$.
+  If a nonzero finite-dimensional subspace is stable under the $X_{ij}$,
+  then $\operatorname{Re}c\geq 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the relations and both scalar identities to the subspace.
+  The commuting diagonal operators have a common eigenvector. Their
+  finite set of simultaneous weights contains one maximizing
+  $-\sum_i i\,\operatorname{Re}\mu_i$. An upper matrix unit acting
+  nontrivially would raise this number. For the resulting highest
+  vector, the root string for $i<j$ gives
+  $\mu_i-\mu_j\in\mathbb Z_{\geq 0}$. The zero trace identity forces
+  the common imaginary part of the weights to vanish. Pair the two
+  orders of each off-diagonal product on this vector. The result is
+  $c=\sum_i\mu_i^2+\sum_{i<j}(\mu_i-\mu_j)\geq 0$.
+\end{proof}
+
+\begin{theorem}[Criterion for a finite-dimensional Lie subspace]
+  \label{thm:jams_finite_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.finite_piece_top, BMSZ.Theory.Paper.JAMS.Highest.generator_relations, BMSZ.Theory.Paper.JAMS.Highest.diagonal_zero}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.casimir_action, BMSZ.Theory.Paper.JAMS.Highest.scalar_negative, BMSZ.Theory.Paper.JAMS.Highest.stable_line}
+  \lean{BMSZ.Theory.Paper.JAMS.Highest.finite_piece_length, BMSZ.Theory.Paper.JAMS.finite_piece_iff}
+  \leanok
+  Let $x$ be a list of positive parts of total size $n$ and $V\ne 0$.
+  Suppose $d$ satisfies the type A annihilator condition for the
+  neutral parameter of $x$. A nonzero finite-dimensional Lie subspace
+  exists if and only if $x$ has at most one row. This includes $n=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On two or more rows, the trace acts by zero and the quadratic scalar
+  has negative real part by Theorem~\ref{thm:jams_neutral_square}.
+  This contradicts Lemma~\ref{lem:jams_highest_weight}. For the empty
+  list and single rows, Theorem~\ref{thm:jams_augmentation} gives zero
+  action of every Lie generator. The span of any nonzero vector works.
+\end{proof}
+
+\begin{corollary}[The four type A actions]
+  \label{cor:jams_finite_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.special_of_piece, BMSZ.Theory.Paper.JAMS.piece_of_finite, BMSZ.Theory.Paper.JAMS.special_piece_length}
+  \lean{BMSZ.Theory.Paper.JAMS.special_piece_iff, BMSZ.Theory.Paper.JAMS.multirow_infinite, BMSZ.Theory.Paper.JAMS.real_finite_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.quaternion_finite_piece, BMSZ.Theory.Paper.JAMS.unitary_finite_piece, BMSZ.Theory.Paper.JAMS.real_finite}
+  \lean{BMSZ.Theory.Paper.JAMS.quaternion_finite, BMSZ.Theory.Paper.JAMS.unitary_finite}
+  \leanok
+  The special representations in the two linear rows and the two
+  unitary rows, with the prescribed genuineness, are unitarizable
+  whenever their differential admits a nonzero finite-dimensional
+  invariant subspace. This covers all finite-dimensional special
+  actions. Each multirow special action is infinite-dimensional.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Simplicity gives a nonzero ambient space. For a finite-dimensional
+  action take the entire space. Apply Theorem~\ref{thm:jams_finite_piece}
+  to the witness for (2.2), then the single-row unitarity results in
+  Theorem~\ref{thm:jams_multirow}.
+\end{proof}
+
+\section{Matched rotation modes on the original space}
+
+\begin{lemma}[Fourier coefficient of a translated function]
+  \label{lem:jams_frequency}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.periodic_circle_map, BMSZ.Theory.Paper.JAMS.RankTwo.periodic_circle_product, BMSZ.Theory.Paper.JAMS.RankTwo.character_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.nonzero_frequency, BMSZ.Theory.Paper.JAMS.RankTwo.cancel_frequency, BMSZ.Theory.Paper.JAMS.RankTwo.rotation_frequency}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.frequency_norm_bound, BMSZ.Theory.Paper.JAMS.RankTwo.frequency_additive, BMSZ.Theory.Paper.JAMS.RankTwo.translate_frequency}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.shifted_frequency, BMSZ.Theory.Paper.JAMS.RankTwo.eigen_frequency, BMSZ.Theory.Paper.JAMS.RankTwo.frequencyForm}
+  \leanok
+  A continuous complex function on $\mathbb R/T\mathbb Z$, $T>0$,
+  nonzero at the identity, has a nonzero Fourier coefficient.
+  With Haar probability measure and the weight $\chi_{-n}$, the
+  coefficient of the translate $t\mapsto f(s+t)$ is $\chi_n(s)$
+  times the coefficient of $f$. This functional is continuous for
+  the sup norm and takes $\chi_n c$ to $c$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If every coefficient vanished, the Fourier series would be
+  absolutely summable with sum zero at the identity. The translation
+  formula follows by invariance of the integral and cancellation of
+  opposite characters. Each character has modulus one. A continuous
+  periodic homomorphism descends to the circle by the interval lift.
+\end{proof}
+
+\begin{theorem}[Matched modes]
+  \label{thm:jams_matched_mode}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.circleCoefficient, BMSZ.Theory.Paper.JAMS.RankTwo.vector_covariance, BMSZ.Theory.Paper.JAMS.RankTwo.dual_covariance}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.rotation_lift, BMSZ.Theory.Paper.JAMS.RankTwo.rotation_joint, BMSZ.Theory.Paper.JAMS.RankTwo.circle_mode}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.matched_mode}
+  \leanok
+  Let $\pi$ be an action with continuous operators and continuous
+  orbits on a nonzero complex Fr\'echet space. For a continuous
+  one-parameter subgroup $k$ with period $2\pi$ there exist an integer
+  $n$, a vector $w$ and a continuous linear functional $\lambda$ with
+  $\lambda(w)\ne0$ and
+  \[
+     \pi(k(t))w=e^{int}w,\qquad
+     \lambda(\pi(k(t))v)=e^{int}\lambda(v).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Separate a nonzero vector $v$ by a functional $\ell$. Apply
+  Lemma~\ref{lem:jams_frequency} to $\ell(\pi(k(t))v)$. The compact
+  average of $\pi(k(t))v$ against $\chi_{-n}$ exists in the given
+  space. Its value $w$ has $\ell(w)\ne0$, and testing against all
+  continuous linear functionals proves its transformation law.
+  Define $\lambda$ by taking the same Fourier coefficient of
+  $\ell(\pi(k(t))\,\cdot\,)$. Joint continuity on the circle gives a
+  continuous map into the space of continuous functions. Thus
+  $\lambda$ is continuous, transforms by $\chi_n$, and agrees with
+  $\ell$ on $w$. The argument includes $n=0$.
+\end{proof}
+
+\section{The invariant form of a lower triangular coefficient}
+
+\begin{definition}[Coefficient equations and finite translates]
+  \label{def:jams_shear}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.ShearEquation, BMSZ.Theory.Paper.JAMS.RankTwo.CoefficientEquations, BMSZ.Theory.Paper.JAMS.RankTwo.FiniteTranslates}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.preservesNorm}
+  \leanok
+  Let $k$ be a one-parameter subgroup of period $2\pi$ and $u$ a
+  curve through the identity. Write $H,K,F$ for three complex linear
+  operators on the space of the given action. For a continuous linear
+  functional $L$, set $f_v(s,t)=L(\pi(k(t))\pi(u(s))v)$. Require joint
+  continuity for every $v$, angular derivative $L(Kw)$ with
+  $w=\pi(k(t))\pi(u(s))v$, and shear derivative $f_{Fv}(s,t)$, with
+  \[
+    \pi(k(t))\pi(u(s))Fv
+      = \sin t\cos t\,Hw-\sin^2 t\,Kw+(\cos^2 t-\sin^2 t)Fw.
+  \]
+  The subgroup $S$ generated by these curves has finite translates
+  on the action if there is a finite family $r_i$ containing the
+  identity such that for every $g$ a permutation $\sigma$ satisfies
+  $\pi(r_i g)=\pi(h_i r_{\sigma(i)})$ for some $h_i\in S$.
+  For a continuous linear map into a Hilbert space the elements
+  preserving the pullback seminorm form a subgroup.
+\end{definition}
+
+\begin{lemma}[Flux over a period]
+  \label{lem:jams_shear_norm}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.rectangle_bound, BMSZ.Theory.Paper.JAMS.RankTwo.flux_derivative, BMSZ.Theory.Paper.JAMS.RankTwo.flux_integral}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.differentiation_on_period, BMSZ.Theory.Paper.JAMS.RankTwo.norm_shear_derivative, BMSZ.Theory.Paper.JAMS.RankTwo.constant_integral}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.shear_norm, BMSZ.Theory.Paper.JAMS.RankTwo.coefficient_shear, BMSZ.Theory.Paper.JAMS.RankTwo.shear_preserves}
+  \leanok
+  Under the coefficient equations, if $LH=-L$ and $LF=0$, the
+  integral of $|f_v(s,t)|^2$ over $0\le t\le 2\pi$ is independent
+  of $s$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two identities give
+  $\partial_s f_v=-\sin t\cos t\, f_v-\sin^2 t\,\partial_t f_v$.
+  Taking real inner products gives
+  $\partial_s |f_v|^2=\partial_t(-\sin^2 t\,|f_v|^2)$.
+  On compact rectangles the first derivative of the squared modulus
+  in $s$ is bounded by continuity of $f_v$ and $f_{Fv}$. Differentiate
+  the integral and evaluate the flux at the endpoints. Both values
+  vanish. This proof requires no continuity of $K$ on the whole space.
+\end{proof}
+
+\begin{theorem}[The form on the original action]
+  \label{thm:jams_lower_form}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.rotation_integral, BMSZ.Theory.Paper.JAMS.RankTwo.pairing_from_norm, BMSZ.Theory.Paper.JAMS.RankTwo.circle_integral}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.translatedMap, BMSZ.Theory.Paper.JAMS.RankTwo.translated_apply, BMSZ.Theory.Paper.JAMS.RankTwo.translated_pair}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.unitary_of_translates, BMSZ.Theory.Paper.JAMS.RankTwo.circle_square, BMSZ.Theory.Paper.JAMS.RankTwo.periodCoefficient}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.coefficient_hilbert, BMSZ.Theory.Paper.JAMS.RankTwo.rotation_preserves, BMSZ.Theory.Paper.JAMS.RankTwo.unitary_of_coefficient}
+  \leanok
+  Suppose the original action is simple and its restriction to the
+  rotation circle is jointly continuous. Assume the coefficient
+  equations, the finite translates condition and a nonzero $L$ with
+  $LH=-L$ and $LF=0$. Then the action is unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The coefficient at $s=0$ gives a continuous linear map into
+  $L^2$ of the rotation circle. Its value at the identity detects
+  nonvanishing, since a continuous function nonzero at one point
+  is nonzero in $L^2$. Translation preserves its squared norm, and
+  Lemma~\ref{lem:jams_shear_norm} gives the same for the lower shear.
+  Thus $S$ preserves the seminorm. Take the Hilbert direct sum of
+  the maps evaluated at $\pi(r_i)v$. Polarization and permutation
+  of the summands give invariance under $g$. The kernel is closed,
+  invariant and proper, so simplicity makes the map injective.
+\end{proof}
+
+\section{From the singular Casimir to a lower triangular functional}
+
+\begin{definition}[Weak flow and root identities]
+  \label{def:jams_weak_flow}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.WeakFlow, BMSZ.Theory.Paper.JAMS.RankTwo.RootIdentities, BMSZ.Theory.Paper.JAMS.RankTwo.radialForm}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.shifted, BMSZ.Theory.Paper.JAMS.RankTwo.shiftedD}
+  \leanok
+  A one-parameter action $A(t)$ by continuous linear operators on a
+  complex vector space has weak generator $H$ if for every vector $v$
+  and continuous linear form $\ell$ the derivative of $\ell(A(t)v)$
+  at zero is $\ell(Hv)$. Write $K$ for the rotation generator and let
+  $E,F$ be linear operators. The required identities are
+  \[
+  K=E-F,\quad [K,E]=H,\quad H^2+2H+4FE=-I,\qquad
+  EA(t)=b(t)A(t)E,\quad A(t)F=b(t)FA(t).
+  \]
+  Put $Y_v(t)=e^t\ell(A(t)v)$ and $D_v=Y_v+Y_{Hv}$.
+\end{definition}
+
+\begin{lemma}[The radial equations]
+  \label{lem:jams_radial_equations}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.radial_apply, BMSZ.Theory.Paper.JAMS.RankTwo.shift_from_zero, BMSZ.Theory.Paper.JAMS.RankTwo.weak_left}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.weak_right, BMSZ.Theory.Paper.JAMS.RankTwo.root_transport, BMSZ.Theory.Paper.JAMS.RankTwo.lower_coefficient}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.radial_second, BMSZ.Theory.Paper.JAMS.RankTwo.mode_first, BMSZ.Theory.Paper.JAMS.RankTwo.mode_second}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.sum_derivative, BMSZ.Theory.Paper.JAMS.RankTwo.weighted_derivative, BMSZ.Theory.Paper.JAMS.RankTwo.shifted_derivative}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.shifted_lower, BMSZ.Theory.Paper.JAMS.RankTwo.shifted_second, BMSZ.Theory.Paper.JAMS.RankTwo.shifted_mode}
+  \leanok
+  Assume the weak flow and root identities and let $\ell K=z\ell$.
+  Then $Y_v'=D_v$, $Y_{Fv}=b^2 Y_{Ev}-bzY_v$, and
+  $D_v'=4bzY_{Ev}-4b^2Y_{E^2v}$. If $Kw=zw$, then
+  $D_w'=p_zY_w+q(Y_w-D_w)$ on the open positive ray.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Translate a coefficient to zero on either side of the orbit. Moving
+  the group element onto the dual form is allowed by continuity.
+  The two root identities give
+  $A(t)F=b^2 A(t)E-b K A(t)$. Evaluate with $\ell$ and substitute
+  in the Casimir relation. For $w$ evaluate $Kw$ and $KEw$ to find
+  \[
+    (1-b^2)Y_{Ew}=(1-b)zY_w,\qquad
+    (1-b^2)Y_{E^2w}=(1-b)zY_{Ew}+D_w-Y_w.
+  \]
+  Eliminate the two terms when $t>0$, so $1-b^2\ne0$.
+\end{proof}
+
+\begin{theorem}[Existence of the lower triangular functional]
+  \label{thm:jams_boundary_form}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.inverse_time_limit, BMSZ.Theory.Paper.JAMS.RankTwo.slope_limit, BMSZ.Theory.Paper.JAMS.RankTwo.constant_limit}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.slope_of_bounded, BMSZ.Theory.Paper.JAMS.RankTwo.continuous_limit_form, BMSZ.Theory.Paper.JAMS.RankTwo.character_derivative_zero}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.integrate_diagonal, BMSZ.Theory.Paper.JAMS.RankTwo.leading_relation, BMSZ.Theory.Paper.JAMS.RankTwo.dual_separates_mode}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.contracting_limit, BMSZ.Theory.Paper.JAMS.RankTwo.limit_kills_lower, BMSZ.Theory.Paper.JAMS.RankTwo.lower_tends}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.leading_limits, BMSZ.Theory.Paper.JAMS.RankTwo.normalize, BMSZ.Theory.Paper.JAMS.RankTwo.form_of_limits}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.form_of_mode, BMSZ.Theory.Paper.JAMS.RankTwo.matched_derivative, BMSZ.Theory.Paper.JAMS.RankTwo.boundary_form}
+  \leanok
+  Let a nonzero complex Fr\'echet action with continuous orbits have
+  a continuous rotation subgroup of period $2\pi$ and a diagonal
+  one-parameter subgroup with the above generators and identities.
+  Assume that for each continuous $\ell$ the $Y_v$ have an exponential
+  bound with exponent independent of $v$. There is a nonzero continuous
+  linear functional $L$ with
+  \[
+      LF=0,\qquad LH=-L,\qquad LA(t)=e^{-t}L .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Differentiate the two equations of Theorem~\ref{thm:jams_matched_mode}.
+  This gives $Kw=zw$ and $\ell K=z\ell$ for $z=in$. Apply
+  Lemma~\ref{lem:jams_radial_equations} and
+  Theorems~\ref{thm:jams_radial_asymptotic}
+  and~\ref{thm:jams_boundary_nonzero}. If some slope is nonzero,
+  divide all coefficients by $t$. Otherwise use the unscaled
+  coefficients. In either case the pointwise limit is nonzero and
+  continuous by the uniform boundedness principle. The formula for
+  $Y_{Fv}$ and the improved exponent $1/2$ give $LF=0$. The normalized
+  $D_v$ tend to zero, so $LH=-L$. Differentiate $e^t L(A(t)v)$
+  using the left weak derivative to obtain the final equality.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet

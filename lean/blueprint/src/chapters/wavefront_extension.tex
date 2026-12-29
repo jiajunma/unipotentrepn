@@ -2859,3 +2859,298 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   first gives equality of the scalars, and then equality of
   the orbit directions.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_moving_incidence}
+  \lean{BMSZ.Orbit.Eigenflag.pencil_middle, BMSZ.Orbit.Eigenflag.incidence_pencil}
+  \lean{BMSZ.Orbit.Eigenflag.incidence.transport, BMSZ.Orbit.Eigenflag.moving_incidence}
+  \leanok
+  \uses{lem:eigenflag_pencil,thm:eigenflag_projected_family}
+  Let $P$ be admissible for $x$ and take a skew $H$ acting
+  as the identity on $P$ and taking $P^\perp$ into $P$.
+  For every $s$ the triple $(x+sH,s,P)$ belongs to the rank
+  incidence. So does $(Y(u,s),s,g(u,s)P)$ on a principal
+  neighborhood of zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The pencil acts by $s$ on $P$. For $v\in P^\perp$,
+  $(x+sH)^iv-x^iv$ belongs to $P$ by induction. Indeed,
+  multiply the previous difference by $x+sH$ and add $sHx^iv$.
+  Both terms lie in $P$ because $x$ preserves $P^\perp$.
+  Thus all middle maps are unchanged. An isometry transports
+  the plane and its perpendicular, intertwines every power
+  after conjugation and preserves all quotient dimensions.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_flag_family}
+  \lean{BMSZ.Orbit.Eigenflag.plane_block, BMSZ.Orbit.Eigenflag.plane_coordinate, BMSZ.Orbit.Eigenflag.plane_block_one, BMSZ.Orbit.Eigenflag.plane_coordinate_one, BMSZ.Orbit.Eigenflag.plane_coordinate_spec, BMSZ.Orbit.Eigenflag.regular_vector.comp}
+  \lean{BMSZ.Orbit.Eigenflag.regular_vector.const, BMSZ.Orbit.Eigenflag.regular_vector.block, BMSZ.Orbit.Eigenflag.regular_vector.plane, BMSZ.Orbit.Eigenflag.regular_vector.near_graph}
+  \lean{BMSZ.Orbit.Eigenflag.lie_retraction, BMSZ.Orbit.Eigenflag.flag_family, BMSZ.Orbit.Eigenflag.lie_retraction_exists, BMSZ.Orbit.Eigenflag.flag_family_zero, BMSZ.Orbit.Eigenflag.flag_family_regular}
+  \lean{BMSZ.Orbit.Eigenflag.flag_family_incidence, BMSZ.Orbit.Eigenflag.lie_retraction.projection, BMSZ.Orbit.Eigenflag.flag_family_variation}
+  \leanok
+  \uses{lem:eigenflag_graph_plane,lem:eigenflag_regular_inverse,lem:eigenflag_moving_incidence}
+  The moving flag gives a centered regular map to the graph
+  chart of the incidence. Its composite with the projected
+  coordinates has first variation $(u+s\,p(H),s)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the frame $d_0=g|_P$ the base block $bd_0$ equals
+  one at zero. Shrink to a principal neighborhood on which
+  it is invertible. Then $\pi d_0(bd_0)^{-1}$ is regular,
+  gives the required plane, and vanishes at zero.
+  To define a total map into the affine chart, apply a
+  linear retraction onto $\mathfrak g$ to $Y-x$. This fixes
+  the displacement on the neighborhood. Composing the given
+  projection with the retraction gives the projection used
+  in the calculation of the first variation.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_completed_incidence}
+  \lean{BMSZ.Orbit.Eigenflag.chart_equations, BMSZ.Orbit.Eigenflag.completed_incidence}
+  \lean{BMSZ.Orbit.Eigenflag.parameter_coordinates, BMSZ.Orbit.Eigenflag.scalar_coordinate, BMSZ.Orbit.Eigenflag.orbit_coordinate}
+  \lean{BMSZ.Orbit.Eigenflag.completed_parameter}
+  \leanok
+  \uses{thm:eigenflag_chart_separation,cor:eigenflag_regular_chart,lem:eigenflag_flag_family}
+  Under the hypotheses of the separation theorem the completed
+  local ring of the reduced incidence at $(x,0,P)$ is
+  $\mathbb C[[w,s]]$, where $w=p(Y-x)$ in any linear coordinates
+  on $[\mathfrak g,x]$. The original parameter is the variable
+  $s$ itself and has order one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the parameter direction supplied by the differential
+  theorem, a linear lift of the commutator map and a retraction.
+  The preceding lemma provides a regular family with injective
+  projected first variation. The projected coordinates separate
+  the dual points of the full vanishing ideal. Applying the
+  regular chart criterion proves the isomorphism with the claimed
+  coordinate classes. Index the scalar separately from the
+  orbit coordinates. Polynomial identity shows that any
+  representative of the scalar gives this same class. Its
+  image is a monomial of degree one with coefficient one.
+\end{proof}
+
+\subsection{Completion over all points of a fibre}
+
+\begin{lemma}
+  \label{lem:eigenflag_comaximal}
+  \lean{BMSZ.Orbit.Eigenflag.powers_comaximal, BMSZ.Orbit.Eigenflag.comaximal_product, BMSZ.Orbit.Eigenflag.comaximal_powers, BMSZ.Orbit.Eigenflag.cofinal_powers, BMSZ.Orbit.Eigenflag.chinese_representative}
+  \lean{BMSZ.Orbit.Eigenflag.completion_factor, BMSZ.Orbit.Eigenflag.eval_representative, BMSZ.Orbit.Eigenflag.completion_representative}
+  \lean{BMSZ.Orbit.Eigenflag.fibre_residue, BMSZ.Orbit.Eigenflag.simultaneous_representatives}
+  \leanok
+  Suppose $A$ is Noetherian, $I$ is an ideal, and
+  $\sqrt I=\bigcap_i J_i$ for finitely many pairwise comaximal
+  ideals. There is an integer $c\ge1$ such that
+  \[
+     \bigcap_i J_i^{cn}\ \subseteq\ I^n\
+          \subseteq\ \bigcap_i J_i^n
+     \qquad(n\ge0).
+  \]
+  Any tuple in the $J_i$-adic completions admits simultaneous
+  representatives $b_n\in A$ modulo $J_i^n$ with
+  $b_m-b_n\in I^m$ whenever $m\le n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Finite generation gives $(\sqrt I)^c\subseteq I$.
+  The powers of the $J_i$ remain pairwise comaximal, so their
+  intersection is their product. This proves both inclusions.
+  At stage $n$ choose $b_n$ by the Chinese remainder theorem
+  at order $cn$. Reducing from order $cn$ to order $cm$
+  shows $b_m-b_n\in\bigcap_iJ_i^{cm}\subseteq I^m$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_split_completion}
+  \lean{BMSZ.Orbit.Eigenflag.fibre_components, BMSZ.Orbit.Eigenflag.fibre_components_exists, BMSZ.Orbit.Eigenflag.fibre_components.of, BMSZ.Orbit.Eigenflag.fibre_components.injective}
+  \lean{BMSZ.Orbit.Eigenflag.fibre_components.surjective, BMSZ.Orbit.Eigenflag.split_completion, BMSZ.Orbit.Eigenflag.split_completion_algebra}
+  \leanok
+  \uses{lem:eigenflag_comaximal}
+  In this setting the natural map
+  $\widehat A_I\to\prod_i\widehat A_{J_i}$ is an isomorphism.
+  It identifies the class of each $b\in A$ with the tuple
+  of its classes and respects the ground algebra.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the quotient maps at every order. If two elements
+  have equal images, representatives at order $cn$ differ
+  by an element of every $J_i^{cn}$, hence agree modulo $I^n$.
+  This proves injectivity. The simultaneous representatives
+  in the lemma define an $I$-adic Cauchy sequence and hence
+  a preimage of any tuple.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:eigenflag_fibre_completion}
+  \lean{BMSZ.Orbit.Eigenflag.point_maximal, BMSZ.Orbit.Eigenflag.points_comaximal, BMSZ.Orbit.Eigenflag.fibre_radical}
+  \lean{BMSZ.Orbit.Eigenflag.over_point_iff, BMSZ.Orbit.Eigenflag.finite_fibre_completion}
+  \leanok
+  \uses{thm:eigenflag_split_completion}
+  For a map $B\to A$ of algebras over an algebraically closed
+  field with $A$ of finite type, let $p$ be a point of the base.
+  If $x_i$ are exactly the finitely many distinct points above
+  $p$, then the completion of $A$ at $(\ker p)A$ is the product
+  of its completions at the $\ker x_i$. The scheme fibre may
+  have nilpotents.
+\end{corollary}
+\begin{proof}
+  \leanok
+  A point lies over $p$ precisely when its kernel contains
+  $(\ker p)A$, as one sees by subtracting the value at $p$.
+  Every maximal ideal is the kernel of a point by the
+  Nullstellensatz. Distinct points have distinct maximal
+  ideals, hence comaximal kernels. The Jacobson property
+  identifies their intersection with the radical of
+  $(\ker p)A$, as required.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_finite_contraction}
+  \lean{BMSZ.Orbit.Eigenflag.residue_map, BMSZ.Orbit.Eigenflag.realizes_residues, BMSZ.Orbit.Eigenflag.residue_map_mk, BMSZ.Orbit.Eigenflag.realize_residues, BMSZ.Orbit.Eigenflag.realizes_residues.of}
+  \lean{BMSZ.Orbit.Eigenflag.contracts_powers, BMSZ.Orbit.Eigenflag.finite_contraction, BMSZ.Orbit.Eigenflag.realizes_residues.injective}
+  \leanok
+  \uses{lem:eigenflag_comaximal}
+  Let $f:A\hookrightarrow B$ be a finite inclusion with $A$
+  Noetherian. For any ideal $I\subset A$ and $J=IB$ there is
+  a $c\ge0$ such that $f^{-1}(J^{n+c})\subseteq I^n$ for all $n$.
+  The induced map on completions is injective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply Artin--Rees to $f(A)$ in the finite $A$-module $B$.
+  It gives $I^{n+c}B\cap f(A)\subseteq I^nf(A)$.
+  Since $J^{n+c}=I^{n+c}B$ this implies the stated contraction.
+  The induced map uses the compatible maps on residues. Equality
+  of the images at order $n+c$ implies equality of the source
+  classes at order $n$, proving injectivity.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_uniform_power}
+  \lean{BMSZ.Orbit.Eigenflag.power_bound, BMSZ.Orbit.Eigenflag.uniform_power, BMSZ.Orbit.Eigenflag.uniform_power_of_away}
+  \lean{BMSZ.Orbit.Eigenflag.realizes_residues.power, BMSZ.Orbit.Eigenflag.finite_completion}
+  \lean{BMSZ.Orbit.Eigenflag.power_bound.transport, BMSZ.Orbit.Eigenflag.power_bound.bijective_away, BMSZ.Orbit.Eigenflag.completed_inclusion}
+  \leanok
+  \uses{lem:eigenflag_finite_contraction}
+  If $f$ becomes surjective after inverting $s\in A$, then
+  $s^N B\subseteq f(A)$ for some $N$. The same $N$ works
+  on the completions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose finitely many module generators of $B$, clear
+  denominators for each, and take the maximum exponent.
+  Given a point in $\widehat B_J$, choose a representative
+  $b_n$ at order $n+c$. Lift $s^N b_n$ to $a_n$ in $A$.
+  For $m\le n$ the image of $a_m-a_n$ belongs to $J^{m+c}$,
+  so $a_m-a_n\in I^m$ by contraction. These lifts give an
+  element of $\widehat A_I$ whose image is the required multiple.
+  Injectivity and the power bound give bijectivity after
+  inverting the scalar.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_completed_image}
+  \lean{BMSZ.Orbit.Eigenflag.completed_image}
+  \leanok
+  \uses{lem:eigenflag_uniform_power,cor:eigenflag_fibre_completion}
+  Suppose the algebras are of finite type over an algebraically
+  closed field. For a finite inclusion as above and its complete
+  list of distinct points $x_i$ above $p$, there is an injection
+  \[
+     \widehat A_{\ker p}\ \hookrightarrow\
+        \prod_i\widehat B_{\ker x_i}.
+  \]
+  If the original map is surjective after inverting $s$,
+  this map has cokernel killed by a common power of $s$
+  and is an isomorphism after inverting $s$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Complete the inclusion at $\ker p$, then compose with
+  the splitting over the fibre. This splitting preserves
+  the images of all ordinary elements, in particular $s$.
+  Transfer the power bound through the resulting isomorphism
+  of the target with the product.
+\end{proof}
+
+\subsection{The union of formal graphs}
+
+\begin{lemma}
+  \label{lem:eigenflag_graph_minimal_primes}
+  \lean{BMSZ.Orbit.Eigenflag.graph_kernel, BMSZ.Orbit.Eigenflag.graph_kernel_mem, BMSZ.Orbit.Eigenflag.graph_prime, BMSZ.Orbit.Eigenflag.graph_intersection, BMSZ.Orbit.Eigenflag.prime_contains_graph}
+  \lean{BMSZ.Orbit.Eigenflag.graph_separator, BMSZ.Orbit.Eigenflag.graph_incomparable, BMSZ.Orbit.Eigenflag.graph_minimal, BMSZ.Orbit.Eigenflag.graph_minimal_primes}
+  \leanok
+  Let $D$ embed in a finite product of copies of a domain $S$.
+  Suppose the image contains $s^N\prod_i S$, where $s\in D$
+  has nonzero image in every factor. The kernels $P_i$ of the
+  coordinate maps are precisely the minimal primes of $D$.
+  They are pairwise distinct and have zero intersection.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each $P_i$ is prime. Injectivity gives zero intersection.
+  A prime that contains none of the $P_i$ would omit a product
+  of elements, one from each $P_i$, and this product is zero.
+  Lift the product of $s^N$ with the idempotent supported on
+  the $i$-th factor. It lies in every $P_j$ with $j\ne i$ and
+  lies outside $P_i$. This proves incomparability and hence
+  the assertion on minimal primes.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_graph_section}
+  \lean{BMSZ.Orbit.Eigenflag.common_section, BMSZ.Orbit.Eigenflag.common_section.surjective, BMSZ.Orbit.Eigenflag.common_section.injective, BMSZ.Orbit.Eigenflag.common_section.finite}
+  \lean{BMSZ.Orbit.Eigenflag.fixed_polynomials, BMSZ.Orbit.Eigenflag.fixed_series}
+  \lean{BMSZ.Orbit.Eigenflag.series_in_completion}
+  \leanok
+  Put $S=k[[W_1,\ldots,W_d]]$. For an ideal $I$ in a
+  $k$-algebra $A$ and $w_j\in I$ there is a $k$-algebra
+  homomorphism $S\to\widehat A_I$ sending $W_j$ to $w_j$.
+  Every $k$-algebra endomorphism of $S$ fixing the $W_j$
+  is the identity. If $D$ embeds into a finite product of
+  copies of $S$ and a map $S\to D$ is a section of every
+  projection, the projections are surjective and $D$ is
+  finite over $S$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The polynomial substitution takes the variable ideal into
+  $I$. Complete it and identify the source with $S$.
+  An endomorphism fixing the variables fixes polynomials and
+  preserves every power of the variable ideal. Approximation
+  by polynomials and separatedness give uniqueness. A common
+  section makes the embedding $S$-linear, so the submodule
+  is finite by Noetherianity.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_graph_components}
+  \lean{BMSZ.Orbit.Eigenflag.graph_section, BMSZ.Orbit.Eigenflag.graph_components}
+  \lean{BMSZ.Orbit.Eigenflag.graphs_of_finite}
+  \leanok
+  \uses{thm:eigenflag_completed_image,lem:eigenflag_graph_minimal_primes,lem:eigenflag_graph_section}
+  In the finite projection of
+  Theorem~\ref{thm:eigenflag_completed_image}, identify every
+  completed ring above $p$ with $S$. Assume $s$ is nonzero
+  in each factor and the same functions $w_j\in\ker p$ on
+  the base give $W_j$ in all these identifications.
+  Then the completed image is finite over $S$. Its distinct
+  minimal primes are indexed by the points above $p$, the
+  quotients are $S$, and the map into their product becomes
+  an isomorphism on inverting $s$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transport the injection and its uniform power bound to
+  the chosen product. The substitution $W_j\mapsto w_j$
+  composes to the identity on every factor by the preceding
+  lemma. Apply the minimal prime calculation and the finite
+  submodule argument. The graphs may still meet over $s=0$.
+\end{proof}
