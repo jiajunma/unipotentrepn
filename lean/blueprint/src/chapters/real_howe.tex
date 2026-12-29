@@ -1962,3 +1962,121 @@ All maps of representations in this section are continuous.
   detects its existence, and the paired graph comparison supplies
   both uniqueness statements.
 \end{proof}
+
+\section{The smooth contragredient on the given cover}
+
+Let $G$ be any of the real classical covers with the compact subgroup
+and derivative paths of the construction. We now start from a single
+Casselman--Wallach representation $X$. No irreducibility or genuineness
+is required for the dual construction.
+
+\begin{lemma}[Duality on compact finite vectors]
+  \label{lem:hw_dual_length}
+  \lean{BMSZ.Howe.Scale.conjugate_direction, BMSZ.Howe.Scale.finite_direction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SmoothModerate.finite_stable, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.adjoint_admissible, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.adjoint_functional, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.invariant_separates, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.opposite_simple, BMSZ.Analysis.SectionTen.HarishChandra.length_of_separation, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.opposite_dual}
+  \leanok
+  \uses{lem:hw_coordinate_derivative,lem:hw_pair_detect}
+  If $U$ is smooth of moderate growth and admits a continuous,
+  nondegenerate, invariant bilinear pairing with $X$, then $U$ is
+  Casselman--Wallach. If $X$ is simple, so is $U$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The conjugates of a derivative lie in the span of the derivatives
+  in a fixed finite matrix chart. Applied to a compact finite vector,
+  their values on its orbit lie in a finite sum of finite-dimensional
+  spaces. This proves stability under differentiation. The adjoint
+  compact average has finite rank by admissibility on $X$. Compact
+  interpolation and separation show that annihilation in the compact
+  finite vectors strictly reverses inclusions of Harish--Chandra
+  submodules. Transposition of derivatives gives the minus sign by
+  inversion of the paths. The two chain conditions on $X$ therefore
+  give both chain conditions on $U$. For simplicity, any nonzero
+  invariant subspace of $U$ separates $X$ by cyclicity. Every compact
+  finite convolution of a functional annihilating it is represented
+  by a vector of $X$ and hence vanishes. Compact detection proves
+  density.
+\end{proof}
+
+\begin{lemma}[Smooth matrix tests]
+  \label{lem:hw_dual_tests}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.radial_continuous, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.radial_add, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.radial_pow, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.compact_steps, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.norm_growth, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeCoordinates.two_norms, BMSZ.Howe.LinearPull.change, BMSZ.Howe.LinearPull.pull, BMSZ.Howe.LinearPull.pull_apply, BMSZ.Howe.LinearPull.generator, BMSZ.Howe.LinearPull.generator_apply, BMSZ.Howe.LinearPull.scalar_derivative, BMSZ.Howe.LinearPull.strong, BMSZ.Howe.LinearPull.direction, BMSZ.Howe.LinearPull.smooth, BMSZ.Howe.LinearPull.single_bound, BMSZ.Howe.LinearPull.growth, BMSZ.Howe.LinearPull.moderate, BMSZ.Howe.Tensor.joint_evaluation, BMSZ.Howe.Tensor.joint_product, BMSZ.Howe.Tensor.product_curve, BMSZ.Howe.Tensor.diagonal, BMSZ.Howe.Tensor.diagonal_pure, BMSZ.Howe.Tensor.separate, BMSZ.Howe.Tensor.right_mul, BMSZ.Howe.Tensor.diagonal_moderate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.Matrices, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.Tests, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.translate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.tests, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.tests_moderate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.tests_apply, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.evaluation_bound, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.positive_test}
+  \leanok
+  Let $M$ be the defining matrix action and $D$ its real ambient
+  matrix space. On $\mathcal S(D)$ the action
+  $g f(z)=f(M(g^{-1})z)$ is smooth of moderate growth. The diagonal
+  completed projective tensor product of two smooth representations
+  of moderate growth has the same properties.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Divide the radial coordinate into $n$ equal steps in the closed
+  unit ball, with $1\le n\le 1+\operatorname{mass}(g)$. Lift one step
+  to the compact inverse image and absorb the covering discrepancy
+  into a compact factor. This bounds the norm of any continuous
+  homomorphism into a normed ring by a power of the radial weight
+  times a constant. Apply the estimate to a linear action and its
+  inverse. The chain rule gives the Schwartz seminorm bounds, and
+  differentiation along each direction gives a continuous Schwartz
+  generator. For the diagonal action, interchange factors to act
+  twice on the second factor. Uniform boundedness gives joint
+  continuity and the product of the two smooth flows gives
+  smoothness.
+\end{proof}
+
+\begin{theorem}[Existence and uniqueness of the partner]
+  \label{thm:hw_dual}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.partner_quotient, BMSZ.Howe.test_integral, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.inverse_height, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.orbital_bound, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.orbital_pair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.orbital_adjoint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.detecting_form, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.orbital_separates, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.smooth_partner, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.swapped, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.simple_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.simple_partner, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.partner_unique}
+  \leanok
+  \uses{lem:hw_dual_length,lem:hw_dual_tests}
+  Every $X$, including the zero object, admits a smooth
+  contragredient $U$. Two such partners are identified by a unique
+  pairing-preserving equivariant topological isomorphism.
+  Simplicity is equivalent on the two sides.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take a continuous form $C$ on $X\times\overline X$ whose diagonal
+  is the square of a separating Hilbert norm, as in the Rallis
+  source estimates. On $X$ and $\overline X\widehat\otimes\mathcal S(D)$
+  define
+  \[
+    B(x,\overline y\otimes f)=
+    \int_G C(g^{-1}x,\overline{g^{-1}y}) f(M(g))\,dg .
+  \]
+  The matrix height controls both inverse translates. A Schwartz
+  seminorm absorbs their powers and an integrable inverse power.
+  The tensor integral theorem gives joint continuity. Left translation
+  gives the adjoint identity. On the diagonal a nonnegative bump at
+  $M(1)$ gives a positive integral when $x\ne0$. Divide the second
+  space by its closed radical and apply the compact finite lemma.
+  Apply the transposition theorem for a specified pair to the
+  identity on $X$ to compare two choices. Swapping the variables
+  gives the converse for simplicity.
+\end{proof}
+
+\begin{theorem}[Howe duality at a simple smooth source]
+  \label{thm:hw_source_dual}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.smoothDual, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.dualEvaluation, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.dual_pairing, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.smooth_bidual, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceLift, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceLift_cw, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceLift_isotypic, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceLift_nonzero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourceLift_quotient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.source_occurs_iff_paired, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.source_duality, BMSZ.Howe.SmoothTower.source_unique_label, BMSZ.Howe.SmoothTower.source_dual_row, BMSZ.Howe.SmoothTower.source_graph}
+  \leanok
+  \uses{thm:hw_dual,thm:hw_isotypic,thm:hw_paired_head,thm:hw_pair_hom}
+  For each normalized pair put $T(X)=\Theta(X^\vee)$, using the
+  smooth contragredient just constructed. Its smooth bidual is
+  isomorphic to the original source. For each simple $X$,
+  $T(X)$ is Casselman--Wallach and the quotient by the common
+  kernel of all continuous source maps is
+  $T(X)\widehat\otimes X$. The following conditions are equivalent.
+  The source occurs, $T(X)$ is nonzero, and a simple paired
+  target exists. Such a target is unique up to isomorphism,
+  with multiplicity one. In every normalized tower the paired
+  graph at the label of $X$ equals the coinvariant graph at the
+  label of $X^\vee$ on this domain.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compare the pair with its transpose for biduality. Substitute
+  the constructed partner and its evaluation in the
+  isotypic quotient theorem. The paired targets are precisely the
+  simple quotients of $T(X)$. Finite length gives a simple quotient
+  in the nonzero case, and conversely any such quotient forces
+  nonvanishing. Apply paired uniqueness and the row comparison.
+\end{proof}

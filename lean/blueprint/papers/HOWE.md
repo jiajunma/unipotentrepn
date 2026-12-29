@@ -827,3 +827,44 @@ change of input. These statements concern smooth quotients. The
 one-sided automatic continuity problem compares a further algebraic
 Hom space. [#208](https://github.com/jiajunma/unipotentrepn/issues/208)
 tracks existence of the smooth dual used in this comparison.
+
+## Smooth contragredients and the source alone
+
+For [#208](https://github.com/jiajunma/unipotentrepn/issues/208),
+the source in Tpf-smooth can be supplied on its own. The
+[smooth partner theorem](../../CombUnipotent/Howe/SmoothPartner.lean)
+constructs a continuous invariant nondegenerate bilinear pairing
+for every Casselman–Wallach action on a native classical cover. It
+includes reducible actions and zero. The compact subgroup, Lie
+directions and central normalization are unchanged. Compare
+[Bernstein–Krötz](https://arxiv.org/abs/0812.1684) and CW-pairingTest
+in the realreductivegroups manuscript. The latter tests a specified
+pairing. Existence here uses a direct averaging construction.
+
+Use the [separating Hilbert norm](../../CombUnipotent/Analysis/NativeRallisSourceSeparating.lean)
+and the [matrix height](../../CombUnipotent/Analysis/NativeRallisSourceHeight.lean)
+from the Rallis comparison. The
+[orbital integral](../../CombUnipotent/Howe/DualOrbital.lean) averages
+the form on two inverse translates against a Schwartz function of
+the defining matrix. The inverse translates keep the action of
+the covering kernel. A nonnegative bump at the identity matrix
+[detects each nonzero vector](../../CombUnipotent/Howe/DualDetection.lean).
+Divide by the radical on the test side. Finite rank of
+[adjoint compact averages](../../CombUnipotent/Howe/AdjointAverage.lean)
+and [stability under derivatives](../../CombUnipotent/Howe/FiniteDirections.lean)
+supply the compact finite pairing. Its annihilators
+[reverse strict inclusions](../../CombUnipotent/Howe/DualLength.lean)
+and transmit the two chain conditions. The pairing-preserving
+equivalence of [#197](https://github.com/jiajunma/unipotentrepn/issues/197)
+identifies any two choices and supplies biduality.
+
+For every simple source X, [source duality](../../CombUnipotent/Howe/SourceDuality.lean)
+forms the diagonal lift at the constructed smooth dual of X. It
+is the multiplicity space in the full source quotient, even in the
+zero case. Its simple quotients are exactly the paired targets.
+A nonzero source map therefore gives a unique target up to isomorphism,
+with multiplicity one. The [graph comparison](../../CombUnipotent/Howe/SourceGraph.lean)
+uses X in the paired convention and its dual in the coinvariant
+convention of JAMS (3.16). This argument stays within the smooth
+category. The full polynomial quotient in JAMS §8.2 has its own
+Lie and compact relations under [#50](https://github.com/jiajunma/unipotentrepn/issues/50).
