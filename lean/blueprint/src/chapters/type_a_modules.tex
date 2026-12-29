@@ -949,6 +949,79 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   to its class.
 \end{proof}
 
+\begin{theorem}[Root spaces and the abstract Cartan map in type A]
+  \label{thm:am_ordered_roots}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.coordinate, BMSZ.Counting.Symmetric.Marked.Cartan.coordinate_apply, BMSZ.Counting.Symmetric.Marked.Cartan.coordinate_basis, BMSZ.Counting.Symmetric.Marked.Cartan.basisAxis, BMSZ.Counting.Symmetric.Marked.Cartan.coordinate_axis, BMSZ.Counting.Symmetric.Marked.Cartan.root, BMSZ.Counting.Symmetric.Marked.Cartan.root_apply}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.dualRoot, BMSZ.Counting.Symmetric.Marked.Cartan.dualRoot_bracket, BMSZ.Counting.Symmetric.Marked.Cartan.root_pair, BMSZ.Counting.Symmetric.Marked.Cartan.root_neg, BMSZ.Counting.Symmetric.Marked.Cartan.entry_diagonal, BMSZ.Counting.Symmetric.Marked.Cartan.entry_mul_diagonal, BMSZ.Counting.Symmetric.Marked.Cartan.entry_diagonal_mul}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.entry_action, BMSZ.Counting.Symmetric.Marked.Cartan.unit_action}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.ideal_extract, BMSZ.Counting.Symmetric.Marked.Cartan.ideal_opposite, BMSZ.Counting.Symmetric.Marked.Cartan.ideal_offdiag, BMSZ.Counting.Symmetric.Marked.Cartan.solvable_le_diagonal, BMSZ.Counting.Symmetric.Marked.Cartan.solvable_le_center, BMSZ.Counting.Symmetric.Marked.Cartan.endomorphism_reductive}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.root_ne_zero, BMSZ.Counting.Symmetric.Marked.Cartan.root_self, BMSZ.Counting.Symmetric.Marked.Cartan.RootVector, BMSZ.Counting.Symmetric.Marked.Cartan.RootVector.at_entry, BMSZ.Counting.Symmetric.Marked.Cartan.RootVector.position, BMSZ.Counting.Symmetric.Marked.Cartan.matrixUnit_root, BMSZ.Counting.Symmetric.Marked.Cartan.root_first}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.root_injective, BMSZ.Counting.Symmetric.Marked.Cartan.root_vector_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Positive, BMSZ.Counting.Symmetric.Marked.Cartan.positives, BMSZ.Counting.Symmetric.Marked.Cartan.positive_iff, BMSZ.Counting.Symmetric.Marked.Cartan.positives_complete, BMSZ.Counting.Symmetric.Marked.Cartan.positive_root_iff, BMSZ.Counting.Symmetric.Marked.Cartan.corootMap, BMSZ.Counting.Symmetric.Marked.Cartan.corootMap_apply}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.corootMap_root}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.endData, BMSZ.Counting.Symmetric.Marked.Cartan.flag, BMSZ.Counting.Symmetric.Marked.Cartan.flag_hasRoot, BMSZ.Counting.Symmetric.Marked.Cartan.flag_positive, BMSZ.Counting.Symmetric.Marked.Cartan.roots, BMSZ.Counting.Symmetric.Marked.Cartan.roots_mem, BMSZ.Counting.Symmetric.Marked.Cartan.roots_coroot}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.ordered, BMSZ.Counting.Symmetric.Marked.Cartan.ordered_mk, BMSZ.Counting.Symmetric.Marked.Cartan.xi, BMSZ.Counting.Symmetric.Marked.Cartan.xi_apply, BMSZ.Counting.Symmetric.Marked.Cartan.coordinate_xi, BMSZ.Counting.Symmetric.Marked.Cartan.xi_inverse, BMSZ.Counting.Symmetric.Marked.Cartan.xi_ordered}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.xi_injective, BMSZ.Counting.Symmetric.Marked.Cartan.xiDual, BMSZ.Counting.Symmetric.Marked.Cartan.xiDual_apply, BMSZ.Counting.Symmetric.Marked.Cartan.xi_coordinate, BMSZ.Counting.Symmetric.Marked.Cartan.xi_root, BMSZ.Counting.Symmetric.Marked.Cartan.abstractWeight, BMSZ.Counting.Symmetric.Marked.Cartan.weight}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.weight_apply, BMSZ.Counting.Symmetric.Marked.Cartan.xi_weight, BMSZ.Counting.Symmetric.Marked.Cartan.weight_axis, BMSZ.Counting.Symmetric.Marked.Cartan.xiDual_injective, BMSZ.Counting.Symmetric.Marked.Cartan.coord_carries, BMSZ.Counting.Symmetric.Marked.Cartan.entry_carries, BMSZ.Counting.Symmetric.Marked.Cartan.entry_carries_zero}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_carries, BMSZ.Counting.Symmetric.Marked.Cartan.triangular_carries, BMSZ.Counting.Symmetric.Marked.Cartan.carries_borel_iff, BMSZ.Counting.Symmetric.Marked.Cartan.lineEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.lineEquiv_apply, BMSZ.Counting.Symmetric.Marked.Cartan.lineEquiv_conj, BMSZ.Counting.Symmetric.Marked.Cartan.lineEquiv_xi}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.carries_xi_iff, BMSZ.Counting.Symmetric.Marked.Cartan.lineEquiv_xiDual, BMSZ.Counting.Symmetric.Marked.Cartan.carries_xiDual_iff, BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_expansion, BMSZ.Counting.Symmetric.Marked.Cartan.weight_ext, BMSZ.Counting.Symmetric.Marked.Cartan.weight_expansion, BMSZ.Counting.Symmetric.Marked.Cartan.weightEquiv}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.weightEquiv_apply, BMSZ.Counting.Symmetric.Marked.Cartan.weightEquiv_symm, BMSZ.Counting.Symmetric.Marked.Cartan.weight_coroot, BMSZ.Counting.Symmetric.Marked.Cartan.xi_weight_coroot, BMSZ.Counting.Symmetric.Marked.Cartan.weight_derivative, BMSZ.Counting.Symmetric.Marked.Cartan.xi_derivative}
+  \leanok
+  \uses{thm:am_borel, thm:am_all_cartans, thm:am_ordinary}
+  In characteristic zero the radical of the endomorphism
+  Lie algebra equals its centre. In the basis $B$ the
+  nonzero roots of the diagonal Cartan are $e_i-e_j$
+  for $i\ne j$, with root line $K E_{ij}$ and coroot
+  $P_i-P_j$. The root is positive for the Borel of
+  order $a$ precisely when $a(i)<a(j)$. Over $\mathbb C$
+  these data give the flag and normalized positive roots
+  used in the definition of coherent continuation.
+
+  With the ordered diagonal as abstract Cartan,
+  $\xi_a$ of (4.1) acts on $B_i$ by the scalar $z_{a(i)}$
+  for $z\in K^n$. Its inverse transpose sends a weight
+  $w$ to $\sum_i w_{a(i)} e_i$. Both maps determine $a$.
+  If a complex linear automorphism takes the line of
+  $B_i$ to that of $C_{\sigma(i)}$, it takes the Borel
+  of order $a$ to the one of order $b$ precisely when
+  $b\sigma=a$. The same condition characterizes transport
+  of the Cartan map and its inverse transpose.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A nonzero off-diagonal entry in a solvable ideal
+  would give a matrix unit by the double bracket in
+  Theorem~\ref{thm:am_borel}. Bracketing with the opposite
+  unit twice gives that opposite unit up to an invertible
+  scalar. This contradicts solvability. The ideal is
+  therefore diagonal. Each bracket with an arbitrary
+  endomorphism is diagonal and has zero diagonal entries,
+  so the ideal is central.
+
+  The $(i,j)$-entry of $[d,f]$ is $(d_i-d_j)f_{ij}$.
+  The nonzero coordinate differences are distinct, as one
+  sees by evaluation on the projections. Thus a nonzero
+  weight forces support on one matrix unit. The opposite
+  units have bracket $P_i-P_j$, on which the positive
+  root takes value two. Triangularity gives the stated
+  positive system.
+
+  In the abelianization, read the entries in the order
+  $a^{-1}(1),\ldots,a^{-1}(n)$. Inverting this map on
+  the diagonal gives $\xi_a$. Evaluation at the projections
+  recovers all coefficients of a weight and proves
+  uniqueness. For a doubled integral weight $w$ the
+  functional transported from $w/2$ on a torus velocity
+  $v$ is $\sum_i (w_{a(i)}/2)v_i$. This is exactly the
+  differential on numbered lines.
+
+  If $gB_i=t_iC_{\sigma(i)}$, conjugation multiplies
+  the transported $(i,j)$-entry by $t_i/t_j$.
+  Apply uniqueness of the triangular order to the
+  vanishing entries. The unchanged diagonal entries
+  give the same transport law on vectors and covectors.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
