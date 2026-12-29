@@ -36,7 +36,7 @@ statement and a check of its hypotheses at each use.
 | CY | P0 | [#16](https://github.com/jiajunma/unipotentrepn/issues/16) | Prove the moment map, graded module and associated cycle comparisons | [#8](https://github.com/jiajunma/unipotentrepn/issues/8), [#3](https://github.com/jiajunma/unipotentrepn/issues/3), [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#17](https://github.com/jiajunma/unipotentrepn/issues/17), [#39](https://github.com/jiajunma/unipotentrepn/issues/39), [#49](https://github.com/jiajunma/unipotentrepn/issues/49), [#50](https://github.com/jiajunma/unipotentrepn/issues/50), [#53](https://github.com/jiajunma/unipotentrepn/issues/53), [#54](https://github.com/jiajunma/unipotentrepn/issues/54), [#55](https://github.com/jiajunma/unipotentrepn/issues/55), [#56](https://github.com/jiajunma/unipotentrepn/issues/56), [#57](https://github.com/jiajunma/unipotentrepn/issues/57), [#58](https://github.com/jiajunma/unipotentrepn/issues/58), [#59](https://github.com/jiajunma/unipotentrepn/issues/59), [#137](https://github.com/jiajunma/unipotentrepn/issues/137), [#138](https://github.com/jiajunma/unipotentrepn/issues/138), [#149](https://github.com/jiajunma/unipotentrepn/issues/149), [#156](https://github.com/jiajunma/unipotentrepn/issues/156), [#171](https://github.com/jiajunma/unipotentrepn/issues/171) |
 | WF | P0 | [#17](https://github.com/jiajunma/unipotentrepn/issues/17) | Apply orbit induction and wavefront cycles from the appendix to 9.5 and 10.5 | [#8](https://github.com/jiajunma/unipotentrepn/issues/8) |
 | MI | P0 | [#18](https://github.com/jiajunma/unipotentrepn/issues/18) | Pass from the connected packet to the full group in mixed parity | [#15](https://github.com/jiajunma/unipotentrepn/issues/15), [#17](https://github.com/jiajunma/unipotentrepn/issues/17) |
-| PA | P0 | [#19](https://github.com/jiajunma/unipotentrepn/issues/19) | Prove the JAMS classification and unitarity theorem on a single real group and parameter | [#2](https://github.com/jiajunma/unipotentrepn/issues/2), [#3](https://github.com/jiajunma/unipotentrepn/issues/3), [#16](https://github.com/jiajunma/unipotentrepn/issues/16), [#17](https://github.com/jiajunma/unipotentrepn/issues/17), [#14](https://github.com/jiajunma/unipotentrepn/issues/14), [#18](https://github.com/jiajunma/unipotentrepn/issues/18), [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#27](https://github.com/jiajunma/unipotentrepn/issues/27) |
+| PA | P0 | [#19](https://github.com/jiajunma/unipotentrepn/issues/19) | Prove the JAMS classification and unitarity theorem on a single real group and parameter | [#2](https://github.com/jiajunma/unipotentrepn/issues/2), [#3](https://github.com/jiajunma/unipotentrepn/issues/3), [#16](https://github.com/jiajunma/unipotentrepn/issues/16), [#17](https://github.com/jiajunma/unipotentrepn/issues/17), [#14](https://github.com/jiajunma/unipotentrepn/issues/14), [#18](https://github.com/jiajunma/unipotentrepn/issues/18), [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#27](https://github.com/jiajunma/unipotentrepn/issues/27), [#173](https://github.com/jiajunma/unipotentrepn/issues/173) |
 | TLF | P0 | [#26](https://github.com/jiajunma/unipotentrepn/issues/26) | Prove smooth closure and finite length for full theta on the classical covers | [#7](https://github.com/jiajunma/unipotentrepn/issues/7), [#60](https://github.com/jiajunma/unipotentrepn/issues/60) |
 | HD | P0 | [#27](https://github.com/jiajunma/unipotentrepn/issues/27) | Prove the real Howe graph, multiplicity one and the unique simple head | [#7](https://github.com/jiajunma/unipotentrepn/issues/7), [#26](https://github.com/jiajunma/unipotentrepn/issues/26) for existence of the head |
 | DS | P1 | [#4](https://github.com/jiajunma/unipotentrepn/issues/4) | Prove the full image of descent at rank zero in Counting 10.8 | — |
@@ -120,19 +120,20 @@ apply under JAMS 6.15 on one smooth dual.
 The [trace equations](../../CombUnipotent/Howe/TraceFrequency.lean)
 for [#118](https://github.com/jiajunma/unipotentrepn/issues/118)
 hold for every native finite cover. The coadjoint orbit of any common
-real zero approaches zero. Applying this calculation to the rescaled
-limits in [#119](https://github.com/jiajunma/unipotentrepn/issues/119)
-is a further step in the proof of [#65](https://github.com/jiajunma/unipotentrepn/issues/65).
+real zero approaches zero. The calculation applies to every translated limit.
 
 For [#119](https://github.com/jiajunma/unipotentrepn/issues/119),
 [frequency detection](../../CombUnipotent/Howe/TraceScaled.lean) and
 [contraction](../../CombUnipotent/Howe/TraceRescaled.lean) now apply to
 pointwise limits of normalized scalar window integrals on all native covers.
-A separate estimate is needed to exclude these limits in the polynomial comparison argument.
+The [comparison of limit seminorms](../../CombUnipotent/Howe/LimitSeminorm.lean)
+and [exclusion on every translate](../../CombUnipotent/Howe/FrequencyExclude.lean)
+complete the [polynomial comparison](../../CombUnipotent/Howe/PolynomialBound.lean)
+used in [#65](https://github.com/jiajunma/unipotentrepn/issues/65).
 
 ## External proof obligations for the Rallis decomposition
 
-[JAMS 7.10](../../CombUnipotent/Analysis/NativeRallisTen.lean) applies the proved [closure theorem](../../CombUnipotent/Analysis/NativeClosure.lean) to all scalar sources. The [two vacuum tests](../../CombUnipotent/Analysis/ThetaScalarLift.lean) prove irreducibility of the positive scalar lifts at all signatures in [7.9(e)](../../CombUnipotent/Analysis/NativeRallisAll.lean), including the smaller quaternionic terms ([#93](https://github.com/jiajunma/unipotentrepn/issues/93)). Only character independence on the doubled group is registered for [7.9(a)–(d)](../../CombUnipotent/Analysis/NativeRallisDecomposition.lean) and the scalar comparison in 7.12. General bilinear duality remains in [#27](https://github.com/jiajunma/unipotentrepn/issues/27).
+[JAMS 7.10](../../CombUnipotent/Analysis/NativeRallisTen.lean) applies the proved [closure theorem](../../CombUnipotent/Analysis/NativeClosure.lean) to all scalar sources. The [two vacuum tests](../../CombUnipotent/Analysis/ThetaScalarLift.lean) prove irreducibility of the positive scalar lifts at all signatures in [7.9(e)](../../CombUnipotent/Analysis/NativeRallisAll.lean), including the smaller quaternionic terms ([#93](https://github.com/jiajunma/unipotentrepn/issues/93)). Only character independence on the doubled group is registered for [7.9(a)–(d)](../../CombUnipotent/Analysis/NativeRallisDecomposition.lean) and the scalar comparison in 7.12. [Real bilinear duality](../../CombUnipotent/Howe/RealDuality.lean) holds for every normalized dual signature pair.
 
 | Task | Priority | Issue | Goal | Prerequisites |
 |---|---|---|---|---|
@@ -193,7 +194,13 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 
 ## Real Howe duality
 
-The deductions in [#66](https://github.com/jiajunma/unipotentrepn/issues/66) retain the hypotheses addressed in [#64](https://github.com/jiajunma/unipotentrepn/issues/64) and [#65](https://github.com/jiajunma/unipotentrepn/issues/65). The existence of the head also uses [#26](https://github.com/jiajunma/unipotentrepn/issues/26).
+The [compact layers](../../CombUnipotent/Howe/Harmonics.lean) and
+[strict projections](../../CombUnipotent/Howe/ClosedImages.lean) give
+[bilinear duality](../../CombUnipotent/Howe/RealDuality.lean) for every
+normalized pair. The [simple head](../../CombUnipotent/Howe/Consequences.lean)
+of a nonzero full lift uses [#26](https://github.com/jiajunma/unipotentrepn/issues/26).
+See [the real catalogs](../../CombUnipotent/Howe/RealCatalog.lean)
+and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lean).
 
 | Task | Priority | Issue | Goal | Prerequisites |
 |---|---|---|---|---|
@@ -210,6 +217,7 @@ The deductions in [#66](https://github.com/jiajunma/unipotentrepn/issues/66) ret
 | HSP | P1 | [#65](https://github.com/jiajunma/unipotentrepn/issues/65) | Prove strictness of the projections needed by the smooth Howe graph | [#120](https://github.com/jiajunma/unipotentrepn/issues/120) |
 | HQT | P1 | [#66](https://github.com/jiajunma/unipotentrepn/issues/66) | Apply the open quotient comparison to the smooth tower and the positive quotient | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) |
 | HTW | P1 | [#145](https://github.com/jiajunma/unipotentrepn/issues/145) | Construct the smooth theta tower with faithful labels for all classical covers | [#26](https://github.com/jiajunma/unipotentrepn/issues/26), [#66](https://github.com/jiajunma/unipotentrepn/issues/66), [#65](https://github.com/jiajunma/unipotentrepn/issues/65) |
+| HIC | P1 | [#173](https://github.com/jiajunma/unipotentrepn/issues/173) | Prove Przebinda’s central character transfer on the real oscillator rows of JAMS 10.7 | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) |
 | HTR | P1 | [#154](https://github.com/jiajunma/unipotentrepn/issues/154) | Realize the six smooth recursions of JAMS (3.16) on the actual groups | [#145](https://github.com/jiajunma/unipotentrepn/issues/145) |
 | ACO | P1 | [#39](https://github.com/jiajunma/unipotentrepn/issues/39) | Prove the closure order for full classical nilpotent orbits | [#51](https://github.com/jiajunma/unipotentrepn/issues/51), [#52](https://github.com/jiajunma/unipotentrepn/issues/52) |
 | ACG | P1 | [#51](https://github.com/jiajunma/unipotentrepn/issues/51) | Port the classical dominance covers and prove generation by five row moves | — |

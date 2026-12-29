@@ -451,9 +451,12 @@ needs finite rank after compact averaging on this side. For the
 from the computed cycle of the previous series. Consequently
 [the histories of §10](../../CombUnipotent/Howe/History.lean) satisfy
 the joint quotient field for each registered row. The initial context
-`LocalAssumptions (core b)` supplies the stage data in that statement.
+`LocalAssumptions (core b)` supplies Duflo for the stage data. The
+registration also uses closure through the tower stability proof.
 The proof takes no joint or transfer assertion about the current row.
-The independent transfer assertion concerns the moment map and cycles.
+The independent Przebinda assertion in [#173](https://github.com/jiajunma/unipotentrepn/issues/173)
+identifies the two central actions
+and specifies the transferred infinitesimal character.
 
 For [#119](https://github.com/jiajunma/unipotentrepn/issues/119)
 the [translated limits](../../CombUnipotent/Howe/LimitSeminorm.lean)
