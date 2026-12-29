@@ -123,3 +123,11 @@ import CombUnipotent.Orbit.Eigenflag.SinglePair
 import CombUnipotent.Orbit.Eigenflag.TopMiddle
 import CombUnipotent.Orbit.Eigenflag.Gap
 import CombUnipotent.Orbit.Eigenflag.Ordinary
+import CombUnipotent.Orbit.Eigenflag.LevelForm
+import CombUnipotent.Orbit.Eigenflag.NullPartner
+import CombUnipotent.Orbit.Eigenflag.PlaneKernel
+import CombUnipotent.Orbit.Eigenflag.TwoLines
+import CombUnipotent.Orbit.Eigenflag.GapPlanes
+import CombUnipotent.Orbit.Eigenflag.TopFlags
+import CombUnipotent.Orbit.Eigenflag.InducedFibre
+import CombUnipotent.Orbit.Eigenflag.Realization
