@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 140 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 393 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 394 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -332,6 +332,7 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 | SCMP | P1 | [#46](https://github.com/jiajunma/unipotentrepn/issues/46) | Compare regular integral and shifted components of the direct Verma matrix | [#34](https://github.com/jiajunma/unipotentrepn/issues/34) |
 | WLIFT | P1 | [#47](https://github.com/jiajunma/unipotentrepn/issues/47) | Choose the unique surviving Weyl label above a dominant singular point | [#28](https://github.com/jiajunma/unipotentrepn/issues/28), [#43](https://github.com/jiajunma/unipotentrepn/issues/43) |
 | WCOL | P1 | [#48](https://github.com/jiajunma/unipotentrepn/issues/48) | Prove the surviving-column formula for singular Verma multiplicities | [#45](https://github.com/jiajunma/unipotentrepn/issues/45), [#47](https://github.com/jiajunma/unipotentrepn/issues/47) |
+| JDC | P1 | [#581](https://github.com/jiajunma/unipotentrepn/issues/581) | Identify the Jantzen descent sign on coherent simple families from the root test | [#48](https://github.com/jiajunma/unipotentrepn/issues/48) |
 | TYIM | P1 | [#67](https://github.com/jiajunma/unipotentrepn/issues/67) | Identify the imaginary Weyl character on type A marked involutions | — |
 | GENS | P1 | [#68](https://github.com/jiajunma/unipotentrepn/issues/68) | Generate the full Weyl group by the simple positive roots | [#28](https://github.com/jiajunma/unipotentrepn/issues/28), [#43](https://github.com/jiajunma/unipotentrepn/issues/43) |
 | RONE | P1 | [#69](https://github.com/jiajunma/unipotentrepn/issues/69) | Construct the rank one localized two-term complexes in the highest weight category | [#32](https://github.com/jiajunma/unipotentrepn/issues/32), [#153](https://github.com/jiajunma/unipotentrepn/issues/153) |
