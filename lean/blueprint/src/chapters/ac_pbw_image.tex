@@ -1,0 +1,87 @@
+\section{Characters of the Rees fibre in the given PBW coordinates}
+
+\begin{lemma}[Image filtration]
+  \label{lem:ac_pbw_image}
+  \lean{BMSZ.AC.Saturation.PBWImage.letters, BMSZ.AC.Saturation.PBWImage.levels}
+  \lean{BMSZ.AC.Saturation.PBWImage.finite, BMSZ.AC.Saturation.PBWImage.unit}
+  \lean{BMSZ.AC.Saturation.PBWImage.bracket, BMSZ.AC.Saturation.PBWImage.covers}
+  \lean{BMSZ.AC.Saturation.PBWImage.FilteredRing, BMSZ.AC.Saturation.PBWImage.Fibre}
+  \lean{BMSZ.AC.Saturation.PBWImage.commRing, BMSZ.AC.Saturation.PBWImage.reduce}
+  \lean{BMSZ.AC.Saturation.PBWImage.finite_type, BMSZ.AC.Saturation.PBWImage.noetherian}
+  \lean{BMSZ.AC.Saturation.PBWImage.first, BMSZ.AC.Saturation.PBWImage.first_onto}
+  \lean{BMSZ.AC.Saturation.PBWImage.generator, BMSZ.AC.Saturation.PBWImage.principal}
+  \lean{BMSZ.AC.Saturation.PBWImage.principal_one}
+  \leanok
+  \uses{thm:ac_rees_special_noetherian}
+  Let $R$ be a complex algebra with the finite generating Lie
+  subspace $V$ containing $1$ of the filtered algebra construction.
+  For an algebra map $\phi:R\to A$, put $U=\phi(V)$,
+  $B=\sum_{n\ge0}U^nt^n$, $C=B/tB$. The image filtration of the
+  regular module has step $n+1$ equal to $U^n$. The ring $C$ is a
+  commutative algebra of finite type, and $B$ satisfies the two
+  Noetherian conditions. The principal map $V\to C$ kills $1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Taking an image commutes with taking a power of a subspace,
+  including its zeroth power. The unit and bracket conditions descend
+  to $U$. Apply the result on word filtrations. The degree-one image
+  of $1$ is the class of the parameter, which is zero.
+\end{proof}
+
+\begin{theorem}[The two tests for a polynomial relation]
+  \label{thm:ac_pbw_equations}
+  \lean{BMSZ.AC.Saturation.PBWImage.stream, BMSZ.AC.Saturation.PBWImage.sections}
+  \lean{BMSZ.AC.Saturation.PBWImage.at_degree, BMSZ.AC.Saturation.PBWImage.sectionClass}
+  \lean{BMSZ.AC.Saturation.PBWImage.lower_iff, BMSZ.AC.Saturation.PBWImage.section_zero}
+  \lean{BMSZ.AC.Saturation.PBWImage.unit_section, BMSZ.AC.Saturation.PBWImage.generator_section}
+  \lean{BMSZ.AC.Saturation.PBWImage.evaluation, BMSZ.AC.Saturation.PBWImage.evaluation_X}
+  \lean{BMSZ.AC.Saturation.PBWImage.evaluation_onto}
+  \lean{BMSZ.AC.Saturation.PBWImage.polynomial_section, BMSZ.AC.Saturation.PBWImage.equations}
+  \leanok
+  \uses{lem:ac_pbw_image,lem:ac_rees_reduce}
+  Write $c$ for the chosen linear surjection from the coordinate
+  space onto $V$. Evaluation $E$ on the principal symbols of
+  $\phi c$ is onto $C$. For any two-sided ideal $I=\ker\phi$ and
+  every polynomial $p$ in these coordinates,
+  \[
+     E(p)=0\quad\Longleftrightarrow\quad
+     p\cdot\sigma_0(1)\in\operatorname{gr} I .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Map $\sum a_nt^n$ to the finite section $(0,a_0,a_1,\ldots)$
+  of the image filtration. It represents zero precisely when
+  $a_0=0$ and $a_{n+1}\in U^n$ for every $n$. This is exactly the
+  coefficient test for divisibility by $t$ in $B$. The unit gives
+  the identity symbol. Multiplication on the left by $\phi(c(x))t$
+  shifts the section by one and acts by the coordinate $x$.
+  Induction on polynomials gives a common representative of both
+  evaluations. Use strictness for the image filtration to compute
+  the kernel on sections. The generators span $U$, giving
+  surjectivity even with redundant coordinates.
+\end{proof}
+
+\begin{theorem}[The PBW points]
+  \label{thm:ac_pbw_character}
+  \lean{BMSZ.AC.Saturation.PBWImage.functional, BMSZ.AC.Saturation.PBWImage.character_eval}
+  \lean{BMSZ.AC.Saturation.PBWImage.factor, BMSZ.AC.Saturation.PBWImage.point}
+  \lean{BMSZ.AC.Saturation.PBWImage.variety_iff, BMSZ.AC.Saturation.PBWImage.point_injective}
+  \leanok
+  \uses{thm:ac_pbw_equations}
+  Suppose $V$ is spanned by $1$ and the image of the specified
+  generator map $j:L\to V$. The characters $C\to\mathbf C$
+  identify by restriction to the symbols of $\phi j$ with the
+  project's variety of $I$ in $L^*$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A functional satisfying the symbol equations defines an evaluation
+  killing $\ker E$. Descend it through $E$. Conversely a character
+  evaluates every polynomial through its values on the coordinate
+  symbols. Its values on $j(L)$ determine the entire functional on
+  $V$ since the degree-one symbol of the unit vanishes. Surjectivity
+  of $E$ gives uniqueness on the whole ring. The argument allows
+  $C=0$, in which case the point set is empty.
+\end{proof}
