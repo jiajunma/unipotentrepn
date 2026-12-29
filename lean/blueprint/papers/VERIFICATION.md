@@ -13,8 +13,8 @@ are three different measures of progress.
 | [#1](https://github.com/jiajunma/unipotentrepn/issues/1) | Closed | JAMS 6.10 on the scalar representation, including the quotient and rank zero. [Proof](../../CombUnipotent/Analysis/ConvergentUnit.lean). |
 | [#4](https://github.com/jiajunma/unipotentrepn/issues/4) | Closed | Counting 10.8, including the vacant metaplectic pair and the two quaternionic cell identities. [First two types](../../CombUnipotent/CountingProof/CMImageTotal.lean) and [quaternionic type](../../CombUnipotent/CountingProof/QuaternionicPaperImage.lean). |
 | [#5](https://github.com/jiajunma/unipotentrepn/issues/5) | Closed | Both induction formulas of Counting 8.4 on the specified modules, including the Cartan test and good rank zero. [Proof](../../CombUnipotent/CountingProof/WeylLemma84.lean). |
-| [#21](https://github.com/jiajunma/unipotentrepn/issues/21) | Active | Check the printed examples below against the shared definitions and the corrected descent maps. |
-| [#2](https://github.com/jiajunma/unipotentrepn/issues/2) | Partial | The [first lift](../../CombUnipotent/Analysis/ConvergentLift.lean) and [two-lift exponent tests](../../CombUnipotent/Analysis/ConvergentDouble.lean) use the same quotients. Connect the estimates to positivity and the specified smooth representations. |
+| [#21](https://github.com/jiajunma/unipotentrepn/issues/21) | Closed | All 13 printed examples have proofs for their combinatorial claims. The separate representation count in C-2.28 follows from explicit inputs tracked by [#14](https://github.com/jiajunma/unipotentrepn/issues/14). |
+| [#2](https://github.com/jiajunma/unipotentrepn/issues/2) | Partial | The classical estimates in [ce4ce03a](https://github.com/jiajunma/unipotentrepn/commit/ce4ce03a) and [38ab292c](https://github.com/jiajunma/unipotentrepn/commit/38ab292c) cover A-6.3, 6.4, 6.8, 6.13, 7.1 and 7.3. The [first lift](../../CombUnipotent/Analysis/ConvergentLift.lean) and [two-lift exponent tests](../../CombUnipotent/Analysis/ConvergentDouble.lean) use the same quotients. Connect the estimates to positivity and the specified smooth representations. |
 | [#3](https://github.com/jiajunma/unipotentrepn/issues/3), #6–#20 | Open | Follow the [individual proof obligations](work.tsv) and the scope column in [entries.tsv](entries.tsv). Existing partial results and external statements remain available. |
 
 ### Worked examples in [#21](https://github.com/jiajunma/unipotentrepn/issues/21)
@@ -26,18 +26,21 @@ are three different measures of progress.
 | A-3.9 | Naive descent example | Proved | [`jams_3_9_counting_10_6`](../../CombUnipotent/PaperExamples/Descent.lean) |
 | A-3.11 | Recoloring in B | Proved | [`jams_3_11`](../../CombUnipotent/PaperExamples/Descent.lean) |
 | A-3.13 | Recoloring in D | Proved | [`jams_3_13_counting_10_7`](../../CombUnipotent/PaperExamples/Descent.lean) |
-| A-12.4 | Unitary descent example | Open | — |
+| A-12.4 | Unitary descent example | Proved | [`jams_12_4`](../../CombUnipotent/PaperExamples/Unitary.lean) |
 | C-2.10 | Five-color painting example | Proved | [`counting_2_10`](../../CombUnipotent/PaperExamples/Rows.lean) |
-| C-2.14 | Unitary painting of signature (6,5) | Open | — |
+| C-2.14 | Unitary painting of signature (6,5) | Proved | [`counting_2_14`](../../CombUnipotent/PaperExamples/Unitary.lean) |
 | C-2.23 | Primitive pairs and a C bipartition | Proved | [`counting_2_23`](../../CombUnipotent/PaperExamples/CountingPairs.lean) |
 | C-2.26 | B⁺ painting for SO(10,9) | Proved | [`counting_2_26`](../../CombUnipotent/PaperExamples/CountingPairs.lean) |
 | C-2.28 | Eight labels for Sp₄(ℝ) | Conditional | [`sp4_packet`](../../CombUnipotent/PaperExamples/Sp4Packet.lean) |
 | C-10.6 | Descent from the metaplectic cover of Sp₃₆(ℝ) | Proved | [`jams_3_9_counting_10_6`](../../CombUnipotent/PaperExamples/Descent.lean) |
 | C-10.7 | Descent for SO(11,13) | Proved | [`jams_3_13_counting_10_7`](../../CombUnipotent/PaperExamples/Descent.lean) |
 
-The papers share the calculations for A-3.9 and C-10.6, and for A-3.13 and
-C-10.7. Check each paper's group convention separately. A packet size
-deduced from a representation-theoretic counting theorem must state that input.
+A-3.9 and C-10.6 share a calculation, as do A-3.13 and C-10.7.
+The [blueprint](../src/chapters/paper_examples.tex) distinguishes the
+orthogonal and special orthogonal groups in the respective papers.
+For C-2.28 the [lists and cardinalities](../../CombUnipotent/PaperExamples/CountingPairs.lean)
+are unconditional. The representation count requires the hypotheses of C-2.27.
+The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
 
@@ -59,6 +62,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | R120 | 43feabf | 3 | 33 | Diagonal branches, diagram models and Counting 8.4. |
 | R121 | 3a0de85a | 2 | 11 | Finite test for paper paintings, JAMS 3.2 and 3.4 and Counting 2.10. |
 | R122 | 01895a6d | 2 | 13 | Counting 2.23, 2.26 and both parts of 2.28. The packet count is conditional. |
+| R123 | 0657d5a7 | 1 | 11 | JAMS 3.9, 3.11, 3.13 and Counting 10.6, 10.7. Exact cells changed by both recolorings. |
 
 The initial eight batches contain 748 distinct declarations, including 20
 matched statement specifications. The four projections are
