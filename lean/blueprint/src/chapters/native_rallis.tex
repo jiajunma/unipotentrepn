@@ -3725,3 +3725,76 @@ of coinvariants have the Hausdorff quotient topology.
   is the identity. The full determinant is one above the
   identity. Apply the source relation on pure tensors.
 \end{proof}
+
+\begin{lemma}[Full lifts and ordinary integral quotients]
+  \label{lem:native_rallis_deck_integrals}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.section_open, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.quotient_inverse, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.quotient_intertwines}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.quotient_value}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.along, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.along_pure, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.section_tensor}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.quotient_tensor}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.full_equiv}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.along_open, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.along_commutes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.along_pull}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.LiftEquiv, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.radical_equiv}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.integral_projection, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.projected_coefficient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.first_equiv}
+  \leanok
+  \uses{lem:native_rallis_deck_twist}
+  Let $(P,Q)$ be the genuine projections and twist the first
+  representation by a unitary character trivial on the defining
+  kernel. For the prescribed normalized oscillator the full
+  lifts before and after projection are topologically equivalent.
+  For any two ordinary matrix integrals for these respective
+  pairs, the maps induced by $P\otimes 1$ and $Q\otimes 1$ on
+  the two radical quotients are equivariant topological
+  equivalences preserving the reduced pairing.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On full lifts take the maps induced by projection and
+  inclusion. The vacuum calculation proves one inverse identity
+  on pure tensors, and the section identity proves the other.
+  The first integral factors through the full lift. Insert $P$
+  in the first variable and move it across the pairing using
+  adjointness. On pure tensors the resulting value is exactly
+  that of the restricted integral at the two projections.
+  Extend by continuity. Both tensor maps have continuous
+  linear sections, hence are open surjections. Each radical is
+  the inverse image of the reduced radical. Apply the quotient
+  isomorphism on both sides and commute the tensor maps with
+  the target action.
+\end{proof}
+
+\begin{theorem}[Two successive integrations on the original source]
+  \label{thm:native_rallis_deck_outputs}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.First, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.first_comparison, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.Second}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.second_comparison, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.second_equiv}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.class_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.LiftEquiv.classes}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.along_symm, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.change_full}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.reading_iff}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.separated, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.full_classes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.first_reading}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.second_classes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.second_reading}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.uniform_sub, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.sourceCover, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.test}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.second_class, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.measurements}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.count_sub, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.exact_iff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.outputs}
+  \leanok
+  \uses{lem:native_rallis_deck_integrals}
+  On every normalized doubling diagram the second integral
+  quotients and their duals are identified under the two
+  equivalences of the first quotients. The full and integral
+  classes and the two measured triples agree in both directions.
+  For the simultaneous family, strong continuity and the
+  ordinary bound $\mu>-\kappa-1$ give equivalence of the output
+  assertions on all integral choices.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The coefficient for the outer integration is the reduced
+  pairing of the first integral with the first action.
+  Consequently it agrees on corresponding representatives.
+  Apply the two radical comparisons again, with the inverse
+  equivalences as sections. Functoriality also identifies the
+  full lift of the first quotient. Exactness and the zero class
+  of the zero module transport the assigned classes. This
+  transports the inequalities and the readings on one common
+  iteration. Use the ordinary estimates separately on each
+  family. No choice of majorants or seminorms needs to agree.
+\end{proof}
