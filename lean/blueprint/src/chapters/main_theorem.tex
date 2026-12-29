@@ -590,6 +590,92 @@
   original space and respects the genuine condition.
 \end{proof}
 
+\section{The quadratic character on the linear Lie algebra}
+
+\begin{definition}[The trace pairing and doubled coordinates]
+  \label{def:jams_quadratic}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.matrixLie, BMSZ.Theory.Paper.JAMS.Quadratic.entry, BMSZ.Theory.Paper.JAMS.Quadratic.generator}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.casimir, BMSZ.Theory.Paper.JAMS.Quadratic.shifted, BMSZ.Theory.Paper.JAMS.Quadratic.eigenvalue}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.scalar}
+  \leanok
+  Write $E_{ij}$ for the matrix units and their images in the
+  enveloping algebra of $\mathfrak{gl}_n(\mathbb C)$. The
+  Casimir element for the trace pairing is
+  $C=\sum_{i,j}E_{ij}E_{ji}$. For a list $l$ of $n$ integers
+  set $r_i=n-1-2i$ and $\mu_i=(l_i-r_i)/2$, starting at
+  $i=0$. Define
+  \[
+    b(\mu)=\sum_i\mu_i^2+\sum_{i<j}(\mu_i-\mu_j),
+    \qquad c(l)=\tfrac14\left(\sum_i l_i^2-\sum_i r_i^2\right).
+  \]
+\end{definition}
+
+\begin{lemma}[Centrality on the full matrix algebra]
+  \label{lem:jams_casimir_central}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.matrix_unit_product, BMSZ.Theory.Paper.JAMS.Quadratic.matrix_unit_expansion, BMSZ.Theory.Paper.JAMS.Quadratic.diagonal_unit_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.commutator_product, BMSZ.Theory.Paper.JAMS.Quadratic.row_contraction, BMSZ.Theory.Paper.JAMS.Quadratic.column_contraction}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.commute_sum_of_differences, BMSZ.Theory.Paper.JAMS.Quadratic.commute_linear_combination, BMSZ.Theory.Paper.JAMS.Quadratic.lie_expansion}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.diagonal_expansion, BMSZ.Theory.Paper.JAMS.Quadratic.entry_bracket, BMSZ.Theory.Paper.JAMS.Quadratic.generator_bracket}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.unit_commutes, BMSZ.Theory.Paper.JAMS.Quadratic.casimir_central}
+  \leanok
+  The element $C$ is central in the actual enveloping algebra.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Matrix multiplication and the defining Lie relation give
+  $[E_{ab},E_{ij}]=\delta_{bi}E_{aj}-\delta_{ja}E_{ib}$.
+  In the commutator with $C$, acting on the first factor
+  contributes $\sum_j E_{aj}E_{jb}-\sum_i E_{ib}E_{ai}$.
+  Acting on the second gives its negative. The matrix units
+  span the Lie algebra, whose image generates the enveloping
+  algebra.
+\end{proof}
+
+\begin{lemma}[Evaluation on the highest line]
+  \label{lem:jams_casimir_weight}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.unit_triangular, BMSZ.Theory.Paper.JAMS.Quadratic.upper_triangle_sum, BMSZ.Theory.Paper.JAMS.Quadratic.left_product}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.left_scalar_square, BMSZ.Theory.Paper.JAMS.Quadratic.left_raise_lower, BMSZ.Theory.Paper.JAMS.Quadratic.left_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.diagonal_weight, BMSZ.Theory.Paper.JAMS.Quadratic.raising_weight, BMSZ.Theory.Paper.JAMS.Quadratic.diagonal_relation}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.raising_relation, BMSZ.Theory.Paper.JAMS.Quadratic.pair_relation, BMSZ.Theory.Paper.JAMS.Quadratic.quadratic_relation}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.earlier_diagonal, BMSZ.Theory.Paper.JAMS.Quadratic.later_diagonal, BMSZ.Theory.Paper.JAMS.Quadratic.weighted_differences}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.difference_sum, BMSZ.Theory.Paper.JAMS.Quadratic.shifted_square, BMSZ.Theory.Paper.JAMS.Quadratic.eigenvalue_shift}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.scalar_kernel}
+  \leanok
+  For every integral list $l$ of length $n$, including singular
+  parameters, $C-c(l)$ belongs to the invariant central kernel
+  of (2.1).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reduce modulo the left ideal of the upper triangular Verma
+  relations. The diagonal square at $i$ contributes $\mu_i^2$.
+  For $i<j$ the product $E_{ji}E_{ij}$ is in the left ideal,
+  so the two terms for this pair give the diagonal difference
+  $E_{ii}-E_{jj}$, hence $\mu_i-\mu_j$. The coefficient of
+  $\mu_i$ in the sum over pairs is the number of later indices
+  minus the number of earlier ones, which is $r_i$. Completing
+  the square gives $\mu_i^2+r_i\mu_i=(l_i^2-r_i^2)/4$.
+  Thus $b(\mu)=c(l)$. By Lemma~\ref{lem:jams_casimir_central}
+  the difference is central. The full complex linear group
+  fixes the center by the invariant comparison in (2.1).
+\end{proof}
+
+\begin{theorem}[Quadratic equation on the original action]
+  \label{thm:jams_quadratic_scalar}
+  \lean{BMSZ.Theory.Paper.JAMS.Quadratic.ideal_scalar_action, BMSZ.Theory.Paper.JAMS.quadratic_scalar}
+  \leanok
+  For any complex vector space $V$ with an enveloping action
+  $d$ satisfying the annihilator test of (2.2) at $l$,
+  one has $d(C)v=c(l)v$ for every $v\in V$. This includes
+  matrix size zero and has no finiteness hypothesis on $V$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The proper maximal stable ideal in the test contains the
+  kernel of (2.1). Apply its annihilation property to
+  $C-c(l)$ from Lemma~\ref{lem:jams_casimir_weight}.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet
