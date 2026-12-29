@@ -3127,6 +3127,9 @@ import CombUnipotent.Annihilator.SimpleRootLimit
 import CombUnipotent.Annihilator.WeightDifference
 import CombUnipotent.Annihilator.IntegralSupport
 import CombUnipotent.Annihilator.SimpleSupport
+import CombUnipotent.Annihilator.ReflectedWeight
+import CombUnipotent.Annihilator.FiniteDominant
+import CombUnipotent.Annihilator.DominantFlag
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar
@@ -3193,6 +3196,7 @@ import CombUnipotent.Annihilator.VermaCentral
 import CombUnipotent.Annihilator.SeriesCharacters
 import CombUnipotent.Annihilator.VermaLength
 import CombUnipotent.Annihilator.HighestLength
+import CombUnipotent.Annihilator.TensorExistence
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5655,6 +5659,7 @@ import CombUnipotent.Howe.SobolevResidual
 import CombUnipotent.Howe.CompactJetRange
 import CombUnipotent.Howe.CompactJetRows
 import CombUnipotent.Howe.ModeratePair
+import CombUnipotent.Howe.PrescribedRows
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
@@ -5946,6 +5951,22 @@ import CombUnipotent.Analysis.NativeRallisInductionNative
 import CombUnipotent.Analysis.NativeRallisDoublingNative
 import CombUnipotent.Analysis.NativeRallisCyclesNative
 import CombUnipotent.Analysis.NativeRallisPositiveBlocks
+import CombUnipotent.Analysis.NativeRallisFixed
+import CombUnipotent.Analysis.NativeRallisFixedSplit
+import CombUnipotent.Analysis.NativeRallisFixedFamily
+import CombUnipotent.Analysis.NativeRallisFixedAmbient
+import CombUnipotent.Analysis.NativeRallisReblock
+import CombUnipotent.Analysis.NativeRallisFixedReference
+import CombUnipotent.Analysis.NativeRallisFixedLower
+import CombUnipotent.Analysis.NativeRallisFixedSequence
+import CombUnipotent.Analysis.NativeRallisSplitIterates
+import CombUnipotent.Analysis.NativeRallisSplitSum
+import CombUnipotent.Analysis.NativeRallisSplitQuotient
+import CombUnipotent.Analysis.NativeRallisFixedOutput
+import CombUnipotent.Analysis.NativeRallisFixedIntegrals
+import CombUnipotent.Analysis.NativeRallisFixedQuotient
+import CombUnipotent.Analysis.NativeRallisSplitInduction
+import CombUnipotent.Analysis.NativeRallisFixedComparison
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
@@ -6114,6 +6135,8 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.GoodAscending
+import CombUnipotent.Howe.FullAscending
 import CombUnipotent.Howe.VacuumContraction
 import CombUnipotent.Howe.VacuumScalar
 import CombUnipotent.Howe.VacuumCurve
@@ -6369,6 +6392,7 @@ import CombUnipotent.AC.FiniteTwists
 import CombUnipotent.AC.LinearDetection
 import CombUnipotent.AC.TopStratum
 import CombUnipotent.AC.CompactRank
+import CombUnipotent.AC.CartanEstimate
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open
