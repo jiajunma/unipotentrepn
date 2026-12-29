@@ -2093,3 +2093,64 @@ of the calculations below uses a regular section of an orbit map.
   on the appropriate side, with $(a,b)=(1,1)$ on the
   source or $(0,1)$ on the target for a nontrivial twist.
 \end{proof}
+
+\section{Vacuum choices in a tower}
+
+\begin{lemma}[Changing the vacuum on an intermediate space]
+  \label{lem:hom_vacuum_line}
+  \lean{BMSZ.Homogeneous.ratio_character, BMSZ.Homogeneous.vacuum_square_change, BMSZ.Homogeneous.change_datum_exists}
+  \lean{BMSZ.Homogeneous.changeDatum_action, BMSZ.Homogeneous.changeDatum, BMSZ.Homogeneous.datum_action_injective}
+  \lean{BMSZ.Homogeneous.changeDatum_twice, BMSZ.Homogeneous.changeDatum_label, BMSZ.Homogeneous.vacuumEquiv}
+  \leanok
+  \uses{lem:reflection_change,thm:hom_916,thm:hom_823}
+  Suppose the two compact covers have the same projection
+  and use the same half-determinant $\eta$ in (9.16).
+  Write $v_1,v_2$ for their vacuum characters. If each
+  $v_i\eta$ is an integral power of the positive-grade
+  determinant, there is a unique change of admissible line
+  preserving its action on the covered stabilizer. It is
+  reversible and does not change the marking.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The quotient $v_2/v_1$ is polynomial in the projected
+  matrix by Lemma~\ref{lem:reflection_change}. Restrict the
+  polynomial to the matrix stabilizer and lift two elements
+  to check multiplicativity. Multiply the algebraic character
+  representing the first line by this quotient. Division by
+  $v_2$ now recovers the original action. The same curves test
+  the square condition because the projections agree.
+  The action determines the algebraic character by
+  surjectivity of the projection. This proves uniqueness
+  and reversibility. The original powers on all the primitive
+  spaces still give a reading, so the label is unchanged.
+\end{proof}
+
+\begin{proposition}[Compatibility of the middle groups in (4.22)]
+  \label{prop:hom_vacuum_transfer}
+  \lean{BMSZ.Homogeneous.changePoint_datum, BMSZ.Homogeneous.changePoint_inverse, BMSZ.Homogeneous.changeData_single}
+  \lean{BMSZ.Homogeneous.changeData_apply, BMSZ.Homogeneous.changePoint, BMSZ.Homogeneous.changeData}
+  \lean{BMSZ.Homogeneous.changeData_inverse, BMSZ.Homogeneous.changeData_nonneg, BMSZ.Homogeneous.changeData_marks}
+  \lean{BMSZ.Homogeneous.dataMarks_injective, BMSZ.Homogeneous.changeData_unique, BMSZ.Homogeneous.changeData_self}
+  \lean{BMSZ.Homogeneous.changeData_comp, BMSZ.Homogeneous.changeData_twist}
+  \leanok
+  \uses{lem:hom_vacuum_line,lem:hom_vertical_horizontal,prop:hom_det_data}
+  Under the same conditions the two presentations of the
+  intermediate group of admissible data are canonically
+  isomorphic. The isomorphism preserves coefficients and
+  intertwines the vertical maps of Proposition 9.4.
+  Successive changes compose, and changing the presentation
+  commutes with both determinant twists in the orthogonal
+  case.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply the preceding lemma separately on every orbit.
+  On the free groups the coefficient at a target class
+  is the coefficient at its inverse image. The formula
+  for the vertical maps follows on generators and extends
+  by linearity. Since each vertical map is injective,
+  equality of the marked images proves transitivity and,
+  by Proposition~\ref{prop:hom_det_data}, compatibility
+  with both determinant characters.
+\end{proof}

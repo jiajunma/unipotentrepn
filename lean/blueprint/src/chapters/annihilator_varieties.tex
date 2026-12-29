@@ -2754,3 +2754,73 @@
   Apply that map to the point masses and use the matrix
   formula on pure powers.
 \end{proof}
+
+\subsection{The first degree on a two-sided span}
+
+\begin{definition}[Coordinate numerators and the two geometric inputs]
+  \label{def:av_orbital_numerators}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.monomialOn, BMSZ.Counting.Continuation.AV.Flag.Roots.coordinatesAt, BMSZ.Counting.Continuation.AV.Flag.Roots.coordinateSeries, BMSZ.Counting.Continuation.AV.Flag.Roots.cycle, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_coordinates, BMSZ.Counting.Continuation.AV.Flag.Roots.moment_mem, BMSZ.Counting.Continuation.AV.Flag.Roots.cycle_mem, BMSZ.LocalAssumptions.GradedTerms, BMSZ.Counting.Continuation.AV.Flag.Roots.TopPart, BMSZ.Counting.Continuation.AV.Flag.Roots.topSpan, BMSZ.Counting.Continuation.AV.Flag.Roots.FirstIn, BMSZ.Counting.Continuation.AV.Flag.Roots.CyclicTerms, BMSZ.LocalAssumptions.OrbitalPolynomials, BMSZ.Counting.Continuation.AV.Flag.Roots.Preserves, BMSZ.Counting.Continuation.AV.Flag.Roots.SimpleSpace, BMSZ.Counting.Continuation.AV.Flag.Roots.degreeOf, BMSZ.Counting.Continuation.AV.Flag.Roots.gamma, BMSZ.Counting.Continuation.AV.Flag.Roots.PolynomialSpringer, BMSZ.Counting.Continuation.AV.Flag.Roots.gamma_le, BMSZ.LocalAssumptions.GradedTerms.leading, BMSZ.LocalAssumptions.OrbitalPolynomials.springer}
+  \leanok
+  \uses{def:av_orbits, prop:av_character_terms}
+  In weight $\mu$ use the span of the restrictions to $X$ of
+  $\prod_\alpha \xi(f_\alpha)^{m_\alpha}$ for
+  $\sum m_\alpha\alpha=-\mu$. Its dimension defines the
+  coordinate series of $X$. Write $N$ for the number of positive
+  roots. Apply $\Delta$ to that series and take moment
+  $N-\dim X$ to define $q_X$. Let $\Gamma(O)$ be the span
+  of $q_X$ for orbital closures of $O$. It is contained in
+  homogeneous degree $N-\dim O/2$.
+
+  The graded input \#175 gives finiteness, vanishing below
+  degree $N-d$ and a nonzero term at $N-d$ in the span of
+  the $q_X$ on the top components of the cyclic support of
+  dimension $d$. It applies to every nonzero highest generator
+  under a positive direction and $d\le N$.
+  The independent input \#176 gives the irreducibility and
+  stability of $\Gamma(O)$ and separation of orbits by these
+  subspaces, in the polynomial model of Springer theory.
+\end{definition}
+
+\begin{lemma}[The top contribution of a cyclic generator]
+  \label{lem:av_first_orbital}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.top_span_le, BMSZ.Counting.Continuation.AV.Flag.Roots.first_orbital, BMSZ.Counting.Continuation.AV.Flag.Roots.simple_term}
+  \leanok
+  \uses{prop:av_cyclic_growth, def:av_orbital_numerators}
+  Assume the slice theorem, \#175, a positive direction and
+  negative generation. If the annihilator variety of a cyclic
+  highest weight module with nonzero generator is $\overline O$,
+  its first numerator term lies in $\Gamma(O)$ and has degree
+  $N-\dim O/2$. For the simple quotient use root geometry and
+  \#157 to supply the direction and generation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The support has dimension $\dim O/2$ by the growth bounds.
+  Every top component is an orbital closure. Apply \#175
+  and the inclusion of their spans.
+\end{proof}
+
+\begin{proposition}[Order and the leading image]
+  \label{prop:av_orbit_order}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.codimension, BMSZ.Counting.Continuation.AV.Standards.orbital_sample, BMSZ.Counting.Continuation.AV.Standards.order_orbit, BMSZ.Counting.Continuation.AV.Standards.order_add_half, BMSZ.Counting.Continuation.AV.Standards.matrix_top, BMSZ.Counting.Continuation.AV.Standards.matrix_vanish, BMSZ.Counting.Continuation.AV.Standards.order_le, BMSZ.Counting.Continuation.AV.Standards.orbit_of_order, BMSZ.Counting.Continuation.AV.Standards.matrix_below, BMSZ.Counting.Continuation.AV.Standards.double_top, BMSZ.Counting.Continuation.AV.Standards.double_lower}
+  \leanok
+  \uses{lem:av_first_orbital, prop:av_character_terms, prop:av_family_orbit, lem:av_recover}
+  Assume the regular basis and composition inputs, the
+  primitive orbit and slice theorems, \#157 and \#175.
+  Write $O$ for the support orbit of a simple family $c_u$.
+  Its first degree $m$ satisfies $m+\dim O/2=N$.
+  The Verma matrix annihilates smaller degrees and maps
+  degree $m$ into $\Gamma(O)$. Given the two-sided order
+  inputs, the same two bounds hold for every vector in the
+  two-sided basal span of $c_u$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply the character interpretation at each regular dominant
+  point. Interpolation promotes these values to all homogeneous
+  polynomials, including the central directions. For $c_v$
+  below $c_u$ the orbit closure is contained in $\overline O$.
+  Equality of degrees forces equality of orbits by separation.
+  Strict inequality gives zero even in degree $m$. Extend by
+  linearity.
+\end{proof}
