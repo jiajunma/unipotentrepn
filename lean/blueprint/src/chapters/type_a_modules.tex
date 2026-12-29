@@ -847,6 +847,50 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   preserve the corresponding fixed space.
 \end{proof}
 
+\begin{theorem}[All type A Cartan centralizers in the standard spaces]
+  \label{thm:am_all_cartans}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.unmarked, BMSZ.Counting.Symmetric.Marked.Cartan.common_line, BMSZ.Counting.Symmetric.Marked.Cartan.j_line, BMSZ.Counting.Symmetric.Marked.Cartan.linear_adapted, BMSZ.Counting.Symmetric.Marked.Cartan.linear_stable, BMSZ.Counting.Symmetric.Marked.Cartan.linear_stable_iff, BMSZ.Counting.Symmetric.Marked.Cartan.form_ext}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.exists_pair, BMSZ.Counting.Symmetric.Marked.Cartan.unique_pair, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_adapted, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_stable, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_stable_iff, BMSZ.Counting.Symmetric.Marked.Cartan.cartan_basis, BMSZ.Counting.Symmetric.Marked.Cartan.of_diagonal}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.linear_cartan_iff, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_cartan_iff, BMSZ.Counting.Symmetric.Marked.Cartan.linear_intersection, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_intersection}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.IsCartanGroup, BMSZ.Counting.Symmetric.Marked.Cartan.linear_group_of_frame, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_group_of_frame, BMSZ.Counting.Symmetric.Marked.Cartan.linear_group_iff, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_group_iff, BMSZ.Counting.Symmetric.Marked.Cartan.sheet_group_iff, BMSZ.Counting.Symmetric.Marked.Cartan.LinearType}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.UnitaryType, BMSZ.Counting.Symmetric.Marked.Cartan.SheetType, BMSZ.Counting.Symmetric.Marked.Cartan.LinearType.conjugate_iff, BMSZ.Counting.Symmetric.Marked.Cartan.UnitaryType.conjugate_iff, BMSZ.Counting.Symmetric.Marked.Cartan.SheetType.conjugate_iff, BMSZ.Counting.Symmetric.Marked.Cartan.linear_types, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_types}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.sheet_types}
+  \leanok
+  \uses{thm:am_matrix_forms, thm:am_complex_cartan, thm:am_realize}
+  In each real matrix Lie algebra of type A the Cartan
+  subalgebras are exactly the real intersections with the
+  diagonal algebras of the adapted bases.
+  Their group centralizers are exactly the corresponding
+  line subgroups, including the full lifts on both
+  signature sheets of (6.19). Thus the ranges and conjugacy
+  tests for the adapted frames apply to every such Cartan
+  centralizer. No choice of a compact subgroup is required.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Complexify and take a basis diagonalizing the resulting
+  Cartan subalgebra. Its full diagonal algebra is stable
+  under the real conjugation. In either linear form $J$
+  carries every axis into a common eigenspace. Applying
+  a coordinate projection at a nonzero coefficient shows
+  that the image is a multiple of one basis vector.
+  Since $J^2$ is scalar the resulting permutation squares
+  to the identity. Conversely, such a permutation gives
+  stability by evaluating the conjugated operators on
+  the images of the basis vectors.
+
+  In the Hermitian case regularity supplies a partner for
+  each axis. The adjoint of the projection onto a partner
+  is diagonal and acts as the identity on the original
+  axis. A second partner would force that projection
+  to act as zero there. Hermitian symmetry then gives
+  the involution. Read the sign on each single axis
+  from its length. Conversely, the adjoint of a diagonal
+  operator is diagonal with conjugate entries on partner
+  axes, by testing the form on the basis. Intersect with
+  the real form and take centralizers to finish.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
