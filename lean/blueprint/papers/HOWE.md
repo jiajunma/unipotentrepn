@@ -339,6 +339,21 @@ See [#185](https://github.com/jiajunma/unipotentrepn/issues/185) and
 the further comparisons in [#197](https://github.com/jiajunma/unipotentrepn/issues/197)
 and [#198](https://github.com/jiajunma/unipotentrepn/issues/198).
 
+### Nonvanishing by the vacuum coefficient
+
+For [#292](https://github.com/jiajunma/unipotentrepn/issues/292)
+the [polar product](../../CombUnipotent/Howe/PolarVacuum.lean)
+keeps a fixed complex phase under the source integral.
+The [two vacuum classes](../../CombUnipotent/Howe/PolarIntegral.lean)
+give a coefficient with the target phase. The
+[recursive condition](../../CombUnipotent/Howe/PolarTest.lean)
+uses only the initial line, the compact vacuum characters and the
+restrictions of the two printed twists. The
+[iteration](../../CombUnipotent/Howe/PolarIteration.lean) gives a
+[nonzero full row and a simple integral quotient](../../CombUnipotent/Howe/PolarTower.lean)
+for every passing painting. Agreement of the labels requires an
+additional argument.
+
 ## Smooth duals and prescribed forms
 
 The [compact interpolation argument](../../CombUnipotent/Howe/DualFinite.lean)
