@@ -2396,6 +2396,7 @@ import CombUnipotent.Theory.DistributionCoordinates
 import CombUnipotent.Theory.DistributionIsomorphism
 import CombUnipotent.Theory.DistributionWall
 import CombUnipotent.Theory.GoodParameterParity
+import CombUnipotent.Theory.ParameterValidity
 import CombUnipotent.Analysis.IntegralCycleFamilyDualRow
 import CombUnipotent.Analysis.IntegralCycleFamilyDualSeries
 import CombUnipotent.Analysis.IntegralCycleFamilyDualSobolev
@@ -4154,6 +4155,7 @@ import CombUnipotent.Theory.GoodIntegralOscillatorChange
 import CombUnipotent.Theory.NormalizedOscillator
 import CombUnipotent.Theory.NormalizedComparison
 import CombUnipotent.Theory.OperatorAction
+import CombUnipotent.Theory.ClosedSubquotient
 import CombUnipotent.Theory.GoodIntegralOscillatorChoice
 import CombUnipotent.Theory.GoodIntegralOscillatorChoices
 import CombUnipotent.Theory.GoodIntegralOscillatorCriterion
