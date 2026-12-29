@@ -1025,20 +1025,23 @@ the full lift and on all open quotients gives exactly the restricted
 target category. The
 [bilinear graph](../../CombUnipotent/Howe/ScalarGraph.lean)
 uses the actual trivial line on the source. The
-[selected integral tests](../../CombUnipotent/Howe/ScalarProblems.lean)
-follow by applying the existing ordinary criteria to the two selected
-families. This proves the auxiliary cases of the finite list, including
-the change of group on its metaplectic source.
+[restricted comparison](../../CombUnipotent/Howe/ScalarProblems.lean)
+gives the two assertions at every appearing scalar problem.
 
-In [#19](https://github.com/jiajunma/unipotentrepn/issues/19)
-the [reduced combined list](../../CombUnipotent/Howe/ScalarRegistry.lean)
-also omits all selected oscillator tests. The
-[finite list](../../CombUnipotent/Howe/ScalarFinite.lean) splits the
-pair membership into its two alternatives and proves both assertions
-on each part. These are conditional applications at the same good
-parameter or orbit as the original statements. The smooth chart
-identification, independent transfer on the given rows and other
-inputs are explicit in the Lean statements.
+For [#365](https://github.com/jiajunma/unipotentrepn/issues/365),
+[the upper and lower models](../../CombUnipotent/Howe/ScalarFamilies.lean)
+use the selected coordinates of a raw diagram and the smaller
+quaternionic problems of strict size greater than two.
+[The union](../../CombUnipotent/Howe/ScalarFamilyTests.lean) works
+for any choice of the flags. At size two the lower index set is
+empty and the line argument supplies the endpoint. The catalog
+application uses the initial diagrams to construct the flags and
+then evaluates the lower theorem on those very flags. The set of
+problems records the scope of the proof. Both the combined list
+and the [matched-limit list](../../CombUnipotent/Howe/ScalarFinite.lean)
+keep only the original catalog pairs. The real chart identification,
+central transfer and the remaining character and orbit hypotheses
+are still explicit.
 
 ## The paired Hom space and the source convention
 

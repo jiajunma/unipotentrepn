@@ -29,38 +29,29 @@ theorem theorem_2_1_at_expansions [a : LocalAssumptions (expansionList b t h c w
     Application b t h c hz d (localProof := expansion_recover b t h c w r a) :=
   theorem_2_1_at b t h c hz d (localProof := expansion_recover b t h c w r a)
 
-theorem theorem_2_1_at_simple [a : LocalAssumptions (upperList b (expansionList b t h c w r))]
-    (u : SmallerSimple b) (hz : Counting.Form xs s z)
-    (d : AtOrbit b t h c q z (localProof := expansion_recover b t h c w r
-      ((expansion_simple b t h c w r).mpr ⟨a,u⟩))) :
-    Application b t h c hz d (localProof := expansion_recover b t h c w r
-      ((expansion_simple b t h c w r).mpr ⟨a,u⟩)) :=
-  theorem_2_1_at_expansions b t h c w r hz d (a := (expansion_simple b t h c w r).mpr ⟨a,u⟩)
-
 theorem expansion_support {P : ClassicalGroup.Family.SiegelProblem}
-    (e : P ∈ (upperList b (expansionList b t h c w r)).scalarSeries) :
+    (e : P ∈ (expansionList b t h c w r).scalarSeries) :
     P.s = .B ∨ (P.s = .D ∧ P.xs.sum ≠ 2) := by
-  obtain ⟨_,_,hp⟩ := e
+  obtain ⟨_,hp⟩ := e
   exact orthogonal_only hp.2
 
 /-- Only non-elementary orthogonal rows can require compact transitions. -/
-theorem from_expansions (a : LocalAssumptions (omitLengths (upperList b (expansionList b t h c w r))))
-    (g : Edges (upperList b (expansionList b t h c w r))) (u : SmallerSimple b) :
+theorem from_expansions (a : LocalAssumptions (omitLengths (expansionList b t h c w r)))
+    (g : Edges (expansionList b t h c w r)) :
     LocalAssumptions (combinedList b t h c) :=
-  expansion_recover b t h c w r ((expansion_simple b t h c w r).mpr
-    ⟨from_edges (E := upperList b (expansionList b t h c w r)) a g,u⟩)
+  expansion_recover b t h c w r (from_edges (E := expansionList b t h c w r) a g)
 
 theorem theorem_2_1_at_expansion_transitions
-    [a : LocalAssumptions (omitLengths (upperList b (expansionList b t h c w r)))]
-    (g : Edges (upperList b (expansionList b t h c w r))) (u : SmallerSimple b) (hz : Counting.Form xs s z)
-    (d : AtOrbit b t h c q z (localProof := from_expansions b t h c w r a g u)) :
-    Application b t h c hz d (localProof := from_expansions b t h c w r a g u) :=
-  theorem_2_1_at_simple b t h c w r u hz d (a := from_edges (E := upperList b (expansionList b t h c w r)) a g)
+    [a : LocalAssumptions (omitLengths (expansionList b t h c w r))]
+    (g : Edges (expansionList b t h c w r)) (hz : Counting.Form xs s z)
+    (d : AtOrbit b t h c q z (localProof := from_expansions b t h c w r a g)) :
+    Application b t h c hz d (localProof := from_expansions b t h c w r a g) :=
+  theorem_2_1_at_expansions b t h c w r hz d (a := from_edges (E := expansionList b t h c w r) a g)
 
 theorem theorem_2_1_mixed_expansion_transitions
-    [a : LocalAssumptions (omitLengths (upperList b (expansionList b t h c w r)))]
-    (g : Edges (upperList b (expansionList b t h c w r))) (u : SmallerSimple b) :
-    MixedRows.Conclusion b t h c (z := from_expansions b t h c w r a g u) :=
-  MixedRows.theorem_2_1_mixed b t h c (z := from_expansions b t h c w r a g u)
+    [a : LocalAssumptions (omitLengths (expansionList b t h c w r))]
+    (g : Edges (expansionList b t h c w r)) :
+    MixedRows.Conclusion b t h c (z := from_expansions b t h c w r a g) :=
+  MixedRows.theorem_2_1_mixed b t h c (z := from_expansions b t h c w r a g)
 
 end BMSZ.Theory.GoodIntegral.Actual

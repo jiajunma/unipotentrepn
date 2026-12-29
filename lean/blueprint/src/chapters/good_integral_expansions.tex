@@ -5,33 +5,29 @@ We separate the two local character expansions, the compact
 transitions and the simplicity of smaller oscillator quotients.
 The parameter is the original dual orbit with its chosen real form.
 
-\begin{lemma}[Removing lower test models]
+\begin{lemma}[Simplicity of the smaller quotients]
   \label{lem:gi_simple}
   \lean{BMSZ.Theory.GoodIntegral.Actual.LowerSimple, BMSZ.Theory.GoodIntegral.Actual.lower_simple_iff, BMSZ.Theory.GoodIntegral.Actual.simple_tests_iff, BMSZ.Theory.GoodIntegral.Actual.lower_unitary}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.upperList, BMSZ.Theory.GoodIntegral.Actual.SmallerSimple, BMSZ.Theory.GoodIntegral.Actual.flagDomain, BMSZ.Theory.GoodIntegral.Actual.upper_iff, BMSZ.Theory.GoodIntegral.Actual.restore}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.SmallerSimple, BMSZ.Theory.GoodIntegral.Actual.smaller_simple}
   \leanok
-  \uses{prop:gi_orbital_tests,cor:gi_orbital_rows,prop:gi_pair_list}
-  Fix the upper oscillator models on the covering pairs of the
-  catalog. The remaining test conditions are equivalent to
-  simplicity of every selected smaller $C^*$ quotient. In this
-  case its actual Haar average defines a unitary form.
+  \uses{prop:gi_orbital_tests,cor:gi_orbital_rows,prop:gi_pair_list,thm:hw_scalar_families}
+  For every realization of the basic list and every upper
+  witness, each selected smaller $C^*$ quotient is simple.
+  Its actual Haar average defines a unitary form.
 \end{lemma}
 \begin{proof}
   \leanok
-  Apply Proposition~\ref{prop:gi_orbital_tests} to each smaller
-  row. Its positivity argument applies to the integral of the
-  given representation. The forward implication evaluates the
-  lower tests on that row. Conversely, simplicity restores the
-  lower tests with exactly the same indices. The total test list
-  is the union of upper and lower entries, by
-  Proposition~\ref{prop:gi_pair_list}. Taking the union over the
-  preliminary proofs leaves this equivalence unchanged.
+  Theorem~\ref{thm:hw_scalar_families} supplies the lower models
+  for the flags of this witness. Proposition~\ref{prop:gi_orbital_tests}
+  identifies the tests with simplicity and gives the assertion
+  about the integral. At total size two the smaller endpoint is
+  already a line.
 \end{proof}
 
 \begin{lemma}[Local expansions on the registered flags]
   \label{lem:gi_expansion_list}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.FactorModels, BMSZ.Theory.GoodIntegral.Actual.realizeModels, BMSZ.Theory.GoodIntegral.Actual.factorList, BMSZ.Theory.GoodIntegral.Actual.factor_tests, BMSZ.Theory.GoodIntegral.Actual.factor_recover}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.flagGerms, BMSZ.Theory.GoodIntegral.Actual.flag_expansions_iff, BMSZ.Theory.GoodIntegral.Actual.expansionList, BMSZ.Theory.GoodIntegral.Actual.expansion_domains, BMSZ.Theory.GoodIntegral.Actual.expansion_iff, BMSZ.Theory.GoodIntegral.Actual.expansion_recover, BMSZ.Theory.GoodIntegral.Actual.expansion_simple}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.FactorModels, BMSZ.Theory.GoodIntegral.Actual.realizeModels, BMSZ.Theory.GoodIntegral.Actual.factorList, BMSZ.Theory.GoodIntegral.Actual.factor_recover}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.flagGerms, BMSZ.Theory.GoodIntegral.Actual.flag_expansions_iff, BMSZ.Theory.GoodIntegral.Actual.expansionList, BMSZ.Theory.GoodIntegral.Actual.expansion_domains, BMSZ.Theory.GoodIntegral.Actual.expansion_iff, BMSZ.Theory.GoodIntegral.Actual.expansion_recover}
   \lean{BMSZ.LocalData.expansionModels, BMSZ.LocalAssumptions.expansions}
   \leanok
   \uses{prop:pt_normalize,thm:gi_groups,cor:wf_germ_shared,lem:gi_simple}
@@ -59,15 +55,14 @@ The parameter is the original dual orbit with its chosen real form.
 
 \begin{theorem}[Measured classification with compact transitions]
   \label{thm:gi_expansions}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_factors, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_upper, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_expansions, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_simple}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_factors, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_expansions}
   \lean{BMSZ.Theory.GoodIntegral.Actual.expansion_support, BMSZ.Theory.GoodIntegral.Actual.from_expansions, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_expansion_transitions, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_mixed_expansion_transitions}
   \leanok
   \uses{lem:gi_simple,lem:gi_expansion_list,prop:gi_edges,thm:gi_parameter,thm:pt_unitary_trace}
   Keep the catalog, Lie and cycle data of Theorem~\ref{thm:gi_parameter}.
-  Use the list of Lemma~\ref{lem:gi_expansion_list}, retaining
-  only the upper oscillator tests and deleting every scalar
-  transition index. Supply the smaller simplicity conditions of
-  Lemma~\ref{lem:gi_simple} and the compact transitions of
+  Use the list of Lemma~\ref{lem:gi_expansion_list} with the
+  scalar transition entries deleted and supply the compact
+  transitions of
   Proposition~\ref{prop:gi_edges}. Then the upper and lower Haar
   statements, the Rallis comparisons and the measured integral
   construction hold. Given the parameter data of
@@ -77,7 +72,7 @@ The parameter is the original dual orbit with its chosen real form.
 \begin{proof}
   \leanok
   Proposition~\ref{prop:gi_edges} allows the optional transition
-  data. Lemma~\ref{lem:gi_simple} recovers the other tests.
+  data. Lemma~\ref{lem:gi_simple} gives the lower simplicity assertion.
   Lemma~\ref{lem:gi_expansion_list} now gives the hypotheses
   of Theorem~\ref{thm:gi_parameter}. In the mixed case apply the
   same reconstruction before substituting the residual family
@@ -94,7 +89,7 @@ The parameter is the original dual orbit with its chosen real form.
 \begin{corollary}[Two limits in matched measures]
   \label{cor:gi_matched}
   \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.MatchedData, BMSZ.Theory.WavefrontRow.Incidence.Germs.MatchedData.Limits, BMSZ.Theory.WavefrontRow.Incidence.Germs.MatchedData.expansions, BMSZ.Theory.WavefrontRow.Incidence.Germs.ScopedCharacter.Matched, BMSZ.Theory.WavefrontRow.Incidence.Germs.ScopedCharacter.of_matched}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.SmallerFinite, BMSZ.Theory.GoodIntegral.Actual.smaller_iff, BMSZ.Theory.GoodIntegral.Actual.omitExpansions, BMSZ.Theory.GoodIntegral.Actual.restore_matched, BMSZ.Theory.GoodIntegral.Actual.transitionList, BMSZ.Theory.GoodIntegral.Actual.ordinaryInputs, BMSZ.Theory.GoodIntegral.Actual.ordinary_empty, BMSZ.Theory.GoodIntegral.Actual.from_matched, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_matched}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.SmallerFinite, BMSZ.Theory.GoodIntegral.Actual.smaller_iff, BMSZ.Theory.GoodIntegral.Actual.smaller_finite, BMSZ.Theory.GoodIntegral.Actual.omitExpansions, BMSZ.Theory.GoodIntegral.Actual.restore_matched, BMSZ.Theory.GoodIntegral.Actual.ordinaryInputs, BMSZ.Theory.GoodIntegral.Actual.ordinary_empty, BMSZ.Theory.GoodIntegral.Actual.from_matched, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_matched}
   \leanok
   \uses{thm:gi_expansions,cor:wf_fourier_rates,cor:gi_ladder_lower}
   In Theorem~\ref{thm:gi_expansions} choose the orbital charts,
@@ -102,19 +97,18 @@ The parameter is the original dual orbit with its chosen real form.
   additive measures on the Levi block and the radical. Assume
   the two ordinary character limits in the resulting measures
   with degrees $a$ and $a+\dim_{\mathbb R}\mathfrak u$.
-  On each smaller quaternionic source of positive rank assume
-  finite Howe theory as in Corollary~\ref{cor:gi_ladder_lower}.
-  These data supply the expansions and smaller simplicity
-  conditions of the theorem.
+  These data supply the expansions. On each smaller quaternionic
+  source of positive rank the finite Howe criterion of
+  Corollary~\ref{cor:gi_ladder_lower} holds.
 \end{corollary}
 \begin{proof}
   \leanok
   The trace form determines the real frequency isomorphism.
   Corollary~\ref{cor:wf_fourier_rates} constructs the Fourier
   integral and the corresponding two expansions. The power
-  shift is the real dimension of the radical. Apply
-  Corollary~\ref{cor:gi_ladder_lower} on each smaller family
-  and Lemma~\ref{lem:gi_simple} to recover the lower tests.
+  shift is the real dimension of the radical. The equivalence of
+  Corollary~\ref{cor:gi_ladder_lower} applied to the simplicity
+  proved in Lemma~\ref{lem:gi_simple} gives the finite criterion.
   The local coordinates and the two single-group limits are
   still needed. No linear Fourier identity is assumed.
 \end{proof}

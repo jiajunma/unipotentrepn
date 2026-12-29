@@ -3,40 +3,35 @@
 
 \begin{lemma}[Closed images on the doubled groups]
   \label{lem:classical_bridge_closed}
-  \uses{lem:gi_cw_subquotients,prop:gi_cw_finite_families,lem:gi_cw_additive,thm:gi_cw_images_derived}
+  \uses{prop:gi_cw_admitted,thm:gi_cw_admitted_comparison}
   \lean{BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.Ordinary, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.Ordinary.independent, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.Ordinary.closed}
   \leanok
-  On a doubled group $R$, assume finite length in the category generated
-  by the indicated full lifts and scalar inductions, and the Howe closure
-  assertion for the ambient pairs of Lemma~\ref{lem:gi_cw_subquotients}.
-  For each finite set of simple objects allow a common ordinary character
-  model, with independent characters, regularity and the finite-rank
-  trace rule on those objects. Then the actual compact test traces are
-  independent on pairwise inequivalent simple objects. Equivariant
-  continuous maps between the specified modules have closed image.
+  For each finite set of simple admissible objects on a doubled
+  group $R$ suppose there is a common ordinary character model
+  with independent characters, regularity and the finite-rank
+  trace rule on those objects. Then the actual compact test
+  traces are independent on pairwise inequivalent simple
+  admissible objects. The upper sum on any Siegel problem
+  with doubled group $R$ is closed.
 \end{lemma}
 \begin{proof}
   \leanok
-  Every putative relation uses finitely many simple objects. Howe
-  closure gives finite compact multiplicities, so restriction to the
-  common compact tests detects the relation by
-  Proposition~\ref{prop:gi_cw_finite_families}. Apply independence in
-  the model for this particular finite set. The compact test traces
-  are additive by Lemma~\ref{lem:gi_cw_additive}. Apply
-  Theorem~\ref{thm:gi_cw_images_derived} to these traces and the given
-  finite length. Neither additivity of ordinary distributions nor
-  bilinear Howe duality on the additional ambient pairs enters this step.
+  A putative relation uses finitely many simple objects. Choose
+  their common ordinary model. By Proposition~\ref{prop:gi_cw_admitted},
+  restriction to the compact tests detects this relation. Apply
+  independence in the chosen model and then the upper assertion of
+  Theorem~\ref{thm:gi_cw_admitted_comparison}.
 \end{proof}
 
 \begin{theorem}[Theorem 2.1 at one good parameter]
   \label{thm:classical_bridge}
-  \uses{lem:classical_bridge_closed,cor:gi_no_lengths,lem:gi_finite_restore,cor:gi_good_regular,thm:gi_good_application}
+  \uses{lem:classical_bridge_closed,cor:gi_no_lengths,lem:gi_finite_restore,thm:hw_scalar_families,cor:gi_good_regular,thm:gi_good_application}
   \lean{BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.reduced, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.recover, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.requests, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.domains, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.recover_regular, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.theorem_2_1}
   \leanok
   Fix the group, wall, Lie and character data of
   Corollary~\ref{cor:gi_good_regular}. Retain its ordinary character
-  hypotheses on the residual flags. On the selected oscillator pairs
-  assume finite Howe theory as in Lemma~\ref{lem:gi_finite_restore}.
+  hypotheses on the residual flags and the two character limits
+  of Lemma~\ref{lem:gi_finite_restore}.
   On the doubled groups take the hypotheses of
   Lemma~\ref{lem:classical_bridge_closed}. Then the same lift plan
   verifies the integrals and cycles in
@@ -49,12 +44,12 @@
   added character space is supported on the registered doubled groups.
   First recover closed images by Lemma~\ref{lem:classical_bridge_closed}.
   Corollary~\ref{cor:gi_no_lengths} supplies the scalar length
-  inequalities in every type. Lemma~\ref{lem:gi_finite_restore}
-  restores the upper and lower oscillator tests on the designated
+  inequalities in every type. Theorem~\ref{thm:hw_scalar_families}
+  gives the upper and lower oscillator models on the designated
   flags. The resulting list has exactly the original wall evaluation
   and restriction problems. Apply Corollary~\ref{cor:gi_good_regular}.
   The reduced list has empty domains for separate scalar length
-  bounds, closed-image theorems, oscillator tests, Siegel comparisons,
+  bounds, closed-image theorems, Siegel comparisons,
   outer parabolic comparisons and top induction formulas.
 \end{proof}
 

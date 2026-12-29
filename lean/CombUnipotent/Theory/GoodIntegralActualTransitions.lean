@@ -42,7 +42,7 @@ theorem from_edges {E : LocalData} (z : LocalAssumptions (omitLengths E))
 
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (c : CycleDataAt b t h)
 
-theorem edges_iff [LocalAssumptions (core b)] [LocalAssumptions (testList b)] :
+theorem edges_iff [LocalAssumptions (core b)] :
     Edges (combinedList b t h c) ↔ ∀ i,
       let P := (actualChoices b i).problem
       NeedsLength P → SiegelTube.AllRows.Data P := by
@@ -53,17 +53,17 @@ theorem edges_iff [LocalAssumptions (core b)] [LocalAssumptions (testList b)] :
 
 theorem excludes_linear {P : SiegelProblem} (e : linearEndpoint P) :
     P ∉ (combinedList b t h c).scalarSeries := by
-  rintro ⟨_,_,hp⟩
+  rintro ⟨_,hp⟩
   exact hp.2.2 e
 
 theorem excludes_tube {P : SiegelProblem} (e : P.s = .Cstar) :
     P ∉ (combinedList b t h c).scalarSeries := by
-  rintro ⟨_,_,hp⟩
+  rintro ⟨_,hp⟩
   simpa [e] using hp.2.1
 
 theorem scalar_support {P : SiegelProblem} (hp : P ∈ (combinedList b t h c).scalarSeries) :
     P.s = .B ∨ (P.s = .D ∧ P.xs.sum ≠ 2) := by
-  obtain ⟨_,_,e⟩ := hp
+  obtain ⟨_,e⟩ := hp
   exact orthogonal_only e.2
 
 theorem no_length_or_comparison :
@@ -77,7 +77,6 @@ theorem theorem_2_1_transitions
     (d : Edges (combinedList b t h c)) :
     let z := from_edges a d
     let _ := combined_core b t h c z
-    let _ := combined_tests b t h c z
     let r := selected_lists b t h c
     let _ := without_factors b t h c r
     let _ := at_series b t h c r
