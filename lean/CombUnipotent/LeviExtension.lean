@@ -291,3 +291,10 @@ import CombUnipotent.Orbit.Eigenflag.FixedSeries
 import CombUnipotent.Orbit.Eigenflag.SeriesInCompletion
 import CombUnipotent.Orbit.Eigenflag.GraphComponents
 import CombUnipotent.Orbit.Eigenflag.GraphsOfFinite
+import CombUnipotent.Orbit.Eigenflag.ConeComponents
+import CombUnipotent.Orbit.Eigenflag.VertexFibre
+import CombUnipotent.Orbit.Eigenflag.DegreeReduction
+import CombUnipotent.Orbit.Eigenflag.ChartPiece
+import CombUnipotent.Orbit.Eigenflag.ChartDenominators
+import CombUnipotent.Orbit.Eigenflag.FiniteAway
+import CombUnipotent.Orbit.Eigenflag.FiniteProjectiveChart
