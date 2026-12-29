@@ -192,7 +192,7 @@ theorem all_below (hc : Connected D (cut k.pfaffian) brows alt sig .I) :
   have he : k.read.trace (T.rep alt sig (a.family.ind (x,a.unit))) =
       d.bad.expand (Finsupp.single (w x).val 1) := by
     rw [k.compare ht,d.bad.single,one_smul]
-    exact (trace_match d.tgt k.closed (d.bad.member _) (Hit.filtration a x).member
+    exact (trace_match d.tgt k.closed (d.bad.member _) (a.member x)
       (hw x).2.1.some).symm
   have hz := c.outside (a.family.ambient.series (a.family.tested a.registered) (x,a.unit))
     (c.cw (a.family.cw _)) _ hy

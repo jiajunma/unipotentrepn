@@ -123,6 +123,11 @@ import CombUnipotent.LeviExtension.LiftGrading
 import CombUnipotent.LeviExtension.LiftProjection
 import CombUnipotent.LeviExtension.LiftAxes
 import CombUnipotent.LeviExtension.LatticeLifts
+import CombUnipotent.LeviExtension.LiftLieRing
+import CombUnipotent.LeviExtension.LiftLieSpan
+import CombUnipotent.LeviExtension.LiftCompact
+import CombUnipotent.LeviExtension.LiftOrbits
+import CombUnipotent.LeviExtension.LatticeFamily
 import CombUnipotent.LeviExtension.SectionMarked
 import CombUnipotent.LeviExtension.NecessarySum
 import CombUnipotent.LeviExtension.SectionCriterion
