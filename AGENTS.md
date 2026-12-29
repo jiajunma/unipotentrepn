@@ -25,6 +25,30 @@ user's preferred language for conversation.
   result, checks, remaining gaps, and next step to the user immediately.
   Keep issues open until all parts of their corrected statements are covered.
 
+## Formalization order
+
+Follow these steps for each chain of results, including the coherent
+continuation and annihilator variety arguments.
+
+1. Read the corrected statements and trace the dependencies from the paper's
+   application. Define the mathematical objects and their operations in Lean
+   first. Reuse existing definitions and identify the actual groups, modules,
+   parameter ranges and maps. Prove the comparison when changing models.
+2. Give every external theorem a named, independently readable Lean statement
+   with its full hypotheses and conclusion. Register scoped inputs in
+   `LocalAssumptions`. Open or link a GitHub proof issue for each unproved
+   statement before using it in the paper proof. Include its source, Lean
+   declaration, prerequisites, intended applications and completion checks.
+3. Prove the paper's results in Lean from those explicit statements. Show
+   how each hypothesis is met. Record the remaining inputs and the conditional
+   scope in the blueprint, concordance, verification ledger and issue.
+   Keep the paper's conclusion out of definitions and input fields.
+4. Work through the external proof issues in dependency order. Replace each
+   discharged assumption with its proof, recheck affected paper results and
+   review their remaining assumptions. Close the issue only when the entire
+   specified range has been proved and verified. Apply the same process to
+   any further external results needed along the way.
+
 ## Reuse completed work
 
 - Start with the [verification ledger](lean/blueprint/papers/VERIFICATION.md),
