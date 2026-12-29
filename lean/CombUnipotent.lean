@@ -1214,6 +1214,10 @@ import CombUnipotent.Symmetric.MarkedIntegrateForm
 import CombUnipotent.Symmetric.MarkedIntegrateBases
 import CombUnipotent.Symmetric.MarkedIntegrateGenerators
 import CombUnipotent.Symmetric.MarkedIntegrateWeights
+import CombUnipotent.Symmetric.MarkedSmoothActionTests
+import CombUnipotent.Symmetric.MarkedSmoothActionDerivatives
+import CombUnipotent.Symmetric.MarkedSmoothActionPair
+import CombUnipotent.Symmetric.MarkedSmoothActionReal
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
