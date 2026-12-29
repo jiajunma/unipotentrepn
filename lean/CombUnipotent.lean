@@ -6102,6 +6102,12 @@ import CombUnipotent.Analysis.NativeRallisReductiveTopology
 import CombUnipotent.Analysis.NativeRallisReductiveDualNorm
 import CombUnipotent.Analysis.NativeRallisReductiveSmall
 import CombUnipotent.Analysis.NativeRallisReductiveSurjectivity
+import CombUnipotent.Analysis.NativeRallisDeckAlgebra
+import CombUnipotent.Analysis.NativeRallisDeckKernel
+import CombUnipotent.Analysis.NativeRallisDeckGraded
+import CombUnipotent.Analysis.NativeRallisDeckValidity
+import CombUnipotent.Analysis.NativeRallisDeckMarked
+import CombUnipotent.Analysis.NativeRallisDeckCycles
 import CombUnipotent.Analysis.NativeRallisApplication
 import CombUnipotent.Analysis.NativeRallisIterates
 import CombUnipotent.Analysis.NativeRallisTwists
