@@ -2301,3 +2301,92 @@ of the calculations below uses a regular section of an orbit map.
   cases the untwisted line has trivial action and positive
   signs.
 \end{proof}
+
+\begin{lemma}[The orbit of an extended painting]
+  \label{lem:hom_paint_fibre}
+  \lean{BMSZ.Homogeneous.ordinary_shape, BMSZ.Homogeneous.ordinary_input, BMSZ.Homogeneous.paint_input}
+  \lean{BMSZ.Homogeneous.paint_partition, BMSZ.Homogeneous.paint_fibre, BMSZ.Homogeneous.paint_ne}
+  \lean{BMSZ.Homogeneous.paint_multiplicity, BMSZ.Homogeneous.paintShape, BMSZ.Homogeneous.paint_rows}
+  \lean{BMSZ.Homogeneous.paint_dimension, BMSZ.Homogeneous.paint_valid, BMSZ.Homogeneous.paint_empty_shape}
+  \lean{BMSZ.Homogeneous.paint_empty_size, BMSZ.Homogeneous.ordinary_origin, BMSZ.Homogeneous.star_origin}
+  \lean{BMSZ.Homogeneous.paint_origin}
+  \leanok
+  \uses{thm:fixed_form,cor:qreal,prop:hom_initial}
+  Let $\tau$ range over the extended paintings of any
+  good-parity dual partition, in any of the six types.
+  Write $m(\tau)$ for its computed marked cycle. Then
+  $m(\tau)$ is nonzero and multiplicity free in the fibre
+  of the BV columns and the prescribed signature. This
+  signature is valid and its total is the sum of the
+  columns. At the empty partition the computed value agrees
+  with Proposition~\ref{prop:hom_initial}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use Theorem~\ref{thm:fixed_form} in the ordinary types
+  and Corollary~\ref{cor:qreal} in the quaternionic types.
+  The two labels of type $B$ give the same columns. Take
+  any term of the nonempty support and forget its marks.
+  The row conditions give the signature restrictions.
+  Summing its two entries gives the column sum, whose
+  parity follows from twice the area of the two painted
+  diagrams plus the extra box in type $B$. For empty
+  input the ordinary program has depth zero. The
+  quaternionic diagram has zero total size, so all its
+  row multiplicities vanish.
+\end{proof}
+
+\begin{lemma}[Descent for raw painting parameters]
+  \label{lem:hom_paint_descent}
+  \lean{BMSZ.Homogeneous.root_dual, BMSZ.Homogeneous.paint_tail_size, BMSZ.Homogeneous.paint_descent}
+  \lean{BMSZ.Homogeneous.unbalanced_first, BMSZ.Homogeneous.paint_good}
+  \leanok
+  \uses{lem:hom_paint_fibre,thm:ten_ordinary,thm:ten_star}
+  For nonempty input, the BV columns and the dimension of
+  the tail form a good pair in the sense of Definition 10.1.
+  Their moment descent gives exactly the BV columns of the
+  tail.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Removing the first dual row and taking the dual type
+  computes the tail dimension. The column rule now gives
+  the moment descent. In the ordinary types use the
+  good-descent inequalities for the BV columns. In type
+  $C^*$ existence of a painting implies quasi-distinction,
+  excluding equal positive first and second rows. Hence
+  the excess is zero, just as it is in type $D^*$.
+\end{proof}
+
+\begin{proposition}[The marked recursion over the whole parameter set]
+  \label{prop:hom_paint_step}
+  \lean{BMSZ.Homogeneous.zero_shape_input, BMSZ.Homogeneous.zero_C_lift, BMSZ.Homogeneous.empty_ordinary_step}
+  \lean{BMSZ.Homogeneous.before_type, BMSZ.Homogeneous.after_type, BMSZ.Homogeneous.paintMap_apply}
+  \lean{BMSZ.Homogeneous.beforeLift, BMSZ.Homogeneous.afterLift, BMSZ.Homogeneous.paintMap}
+  \lean{BMSZ.Homogeneous.symp_signature, BMSZ.Homogeneous.orth_signature, BMSZ.Homogeneous.paint_step}
+  \leanok
+  \uses{lem:hom_paint_descent,thm:linear_branches,thm:star_mark_program}
+  For every nonempty input and tail $\tau'$,
+  \[
+      m(\tau)=D_{\rm out}\,\widehat\vartheta
+                   \bigl(D_{\rm in}m(\tau')\bigr).
+  \]
+  The input twist is the determinant in types $C,M$
+  when the selection bit is one. The output twist is the
+  negative-grade determinant in types $B,D$ when the
+  painting bit is one. All other twists are the identity.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For positive ordinary painting depth apply the linear
+  cycle step with precisely these two flags. If the depth
+  is zero while the dual input is nonempty, the dimension
+  formula forces type $C$ and the singleton partition $[1]$.
+  Its tail has type $D$. Both signatures are zero. Either
+  input twist fixes the empty marking and the lift inserts
+  just one zero row, leaving the row function unchanged.
+  In the two quaternionic cases reduction of the actual
+  tail gives the row tail of the reduced diagram. The
+  positive marking and the signature-preserving lift
+  recover the original diagram in one step.
+\end{proof}
