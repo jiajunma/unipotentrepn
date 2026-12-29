@@ -5489,3 +5489,12 @@ import CombUnipotent.Homogeneous.FibreCocycle
 import CombUnipotent.Homogeneous.PolynomialFrame
 import CombUnipotent.Homogeneous.GenericFrame
 import CombUnipotent.Homogeneous.LiftFrame
+import CombUnipotent.Homogeneous.PairEvaluation
+import CombUnipotent.Homogeneous.TensorColumns
+import CombUnipotent.Homogeneous.MatrixSpecialization
+import CombUnipotent.Homogeneous.TriplePoints
+import CombUnipotent.Homogeneous.CocycleTransfer
+import CombUnipotent.Homogeneous.PairOpen
+import CombUnipotent.Homogeneous.FrameOpen
+import CombUnipotent.Homogeneous.UniformFrame
+import CombUnipotent.Homogeneous.OpenFrame
