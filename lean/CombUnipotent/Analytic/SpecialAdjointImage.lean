@@ -75,4 +75,12 @@ theorem special_scalar_unit_lift {ι : Type*} [Fintype ι] [DecidableEq ι] [Non
   obtain ⟨s, hs⟩ := (special_scalar_correction_iff g z).mpr hz
   exact ⟨s, z, hs⟩
 
+theorem special_adj_lift {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι] (g :
+    Matrix.GeneralLinearGroup ι ℂ) :
+    ∃ s : Matrix.SpecialLinearGroup ι ℂ, specialAdj ι s = specialAmbient ι g := by
+  obtain ⟨s, z, hs⟩ := special_scalar_unit_lift g
+  refine ⟨s, ?_⟩
+  change specialAmbient ι (toGL s) = specialAmbient ι g
+  rw [hs, map_mul, special_ambient_scalar, one_mul]
+
 end BMSZ.Counting.Analytic
