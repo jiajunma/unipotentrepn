@@ -150,3 +150,12 @@ import CombUnipotent.Orbit.Eigenflag.MinorEquations
 import CombUnipotent.Orbit.Eigenflag.KernelImage
 import CombUnipotent.Orbit.Eigenflag.MiddleMinors
 import CombUnipotent.Orbit.Eigenflag.InfinitesimalFlag
+import CombUnipotent.Orbit.Eigenflag.RankFactor
+import CombUnipotent.Orbit.Eigenflag.DualFactor
+import CombUnipotent.Orbit.Eigenflag.MinorCriterion
+import CombUnipotent.Orbit.Eigenflag.PowerVariation
+import CombUnipotent.Orbit.Eigenflag.LiftHead
+import CombUnipotent.Orbit.Eigenflag.LiftedSpan
+import CombUnipotent.Orbit.Eigenflag.TangentGraph
+import CombUnipotent.Orbit.Eigenflag.SkewVelocity
+import CombUnipotent.Orbit.Eigenflag.OrbitVelocity

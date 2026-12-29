@@ -1841,3 +1841,80 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   to the same plane. Hence $DP\subseteq P$ throughout.
   This proves the assertion on the vertical tangent in G6.
 \end{proof}
+
+\subsection{The ambient orbit directions}
+\begin{lemma}
+  \label{lem:eigenflag_dual_rank}
+  \lean{BMSZ.Orbit.Eigenflag.det_through_smaller, BMSZ.Orbit.Eigenflag.velocity_factor, BMSZ.Orbit.Eigenflag.coordinate_sum, BMSZ.Orbit.Eigenflag.composite_minor, BMSZ.Orbit.Eigenflag.minor_equations_iff}
+  \leanok
+  \uses{lem:eigenflag_minor}
+  For $M$ of rank $r$, the minors of order $r+1$ of $M+eN$
+  vanish over the dual numbers if and only if
+  $N(\ker M)\subseteq \operatorname{im} M$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the converse write $M=RU$, where $R$ includes the image
+  and $U$ maps onto it. Choose a section $q$ of $U$.
+  Then $N(1-qU)$ takes values in the image, so it has the
+  form $RH$. Put $S=Nq$. We have
+  \[
+       M+eN=(R+eS)(U+eH).
+  \]
+  Every minor in question factors through a free module of
+  rank $r$. Pad the two rectangular matrices by one zero
+  column and one zero row and multiply determinants.
+  The other direction is Lemma~\ref{lem:eigenflag_minor}.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_lifted}
+  \lean{BMSZ.Orbit.Eigenflag.power_variation, BMSZ.Orbit.Eigenflag.first_order, BMSZ.Orbit.Eigenflag.first_order_pow, BMSZ.Orbit.Eigenflag.rank_velocity, BMSZ.Orbit.Eigenflag.rank_velocity_iff}
+  \lean{BMSZ.Orbit.Eigenflag.lift_head, BMSZ.Orbit.Eigenflag.lifted_span, BMSZ.Orbit.Eigenflag.lifted_mem, BMSZ.Orbit.Eigenflag.lifted_stable, BMSZ.Orbit.Eigenflag.lifted_dimension, BMSZ.Orbit.Eigenflag.lifted_surjective, BMSZ.Orbit.Eigenflag.gl_velocity}
+  \leanok
+  \uses{lem:eigenflag_dual_rank,lem:jordan_match}
+  Let $x$ be nilpotent. If the upper minors of $(x+eA)^d$
+  vanish at the ranks of $x^d$ for every $d$, then
+  $A=[D,x]$ for an endomorphism $D$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Represent $x+eA$ by $U(v,w)=(xv,Av+xw)$.
+  Iteration computes the two coefficients of each power.
+  Lemma~\ref{lem:eigenflag_dual_rank} says exactly that each
+  $v\in\ker x^d$ has a lift $(v,w)\in\ker U^d$.
+  Choose these lifts linearly on the space of Jordan heads
+  of each length $d$. Span their first $d$ translates by
+  $U$, including the heads themselves. This subspace of
+  $V\oplus V$ is invariant. Its projection to the first
+  coordinate is onto by generation, and its dimension is
+  at most the sum of the string lengths with multiplicities.
+  This sum is $\dim V$ by Lemma~\ref{lem:jordan_match}.
+  Thus the subspace is the graph of $D:V\to V$ and invariance
+  gives $Dxv=Av+xDv$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_orbit_velocity}
+  \lean{BMSZ.Orbit.Eigenflag.commutator_power, BMSZ.Orbit.Eigenflag.commutator_velocity, BMSZ.Orbit.Eigenflag.skew_velocity, BMSZ.Orbit.Eigenflag.orbit_velocity_iff}
+  \lean{BMSZ.Orbit.Eigenflag.velocity_components, BMSZ.Orbit.Eigenflag.cartan_velocity_iff, BMSZ.Orbit.Eigenflag.anti_velocity_iff}
+  \leanok
+  \uses{lem:eigenflag_lifted,thm:cartan}
+  At a skew nilpotent matrix $x$, the skew solutions of
+  the linearized power rank equations form $[\mathfrak g,x]$.
+  For $x\in\mathfrak p$ their intersections with
+  $\mathfrak p$ and $\mathfrak k$ are respectively
+  $[\mathfrak k,x]$ and $[\mathfrak p,x]$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Obtain $D$ from Lemma~\ref{lem:eigenflag_lifted}.
+  Taking bilinear adjoints gives $[D^*,x]=-A$, so
+  $(D-D^*)/2$ is a skew solution. Conversely, the variation
+  of $x^d$ under $[D,x]$ is $[D,x^d]$. It maps the kernel
+  of $x^d$ into its image. Apply
+  Lemma~\ref{lem:eigenflag_dual_rank}.
+  For $x\in\mathfrak p$ split the skew solution by
+  Theorem~\ref{thm:cartan}. Bracketing with $x$ reverses
+  the two summands and their intersection is zero.
+\end{proof}
