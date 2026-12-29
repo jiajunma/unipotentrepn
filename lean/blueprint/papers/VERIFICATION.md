@@ -1232,6 +1232,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS13 | ba769b8f9e | 8 | 11 | A Noetherian family gives a finite origin over the slice when the parameters generate the kernel and symbols and compact operators generate the residue algebra. Fresh worker 4894839, paired sources 4895095, ledger 4895275. |
 | RS14 | 2af67ef8e0 | 7 | 8 | Algebraic averaging of conjugates for the full cover on locally finite rational spaces. No splitting or multiplicity hypothesis is used. Fresh worker 4894839, paired sources 4895117, ledger 4895272. |
 | RS15 | 4ad63c2f29 | 10 | 11 | Average a section over the whole cover to bound compact types on the origin. The family comparison still needs the degree projections, generator and kernel hypotheses. Fresh workers 4894839 and 4895282, paired sources 4895323, ledger 4895338. |
+| RS18 | 53b980919c | 6 | 8 | Descend the finite reconstruction and all degree-one shifts to obtain separation on the ordinary origin independently of flatness. Fresh worker 4895620, paired sources 4895667, ledger 4895766. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
