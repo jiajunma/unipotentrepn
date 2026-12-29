@@ -206,3 +206,155 @@ separate question.
   vectors against the given rapid functions and sum to lift arbitrary
   vectors. Apply the open mapping theorem to $L\to E$.
 \end{proof}
+
+\begin{theorem}[Recovery in the tower]
+  \label{thm:hw_tower}
+  \lean{BMSZ.Theory.GoodCoinvariant.open_product, BMSZ.Theory.GoodCoinvariant.Pair.open_joint_of_quotient, BMSZ.Theory.GoodCoinvariant.Pair.DegreeSpaces.atMostOne, BMSZ.Theory.GoodCoinvariant.Models.open_occurrence, BMSZ.Theory.GoodCoinvariant.Models.recover_target, BMSZ.Theory.GoodCoinvariant.Models.recover_source, BMSZ.Theory.GoodCoinvariant.Models.duality_of_degrees, BMSZ.Theory.GoodCoinvariant.Models.multiplicity_of_degrees}
+  \leanok
+  \uses{thm:hw_graph,lem:hw_multiplicity}
+  Fix a stable system of coinvariant models with separating atlases
+  as in the recursive construction. Assume the column conditions for
+  each allowed pair. The tower has multiplicity at most one and a
+  fixed simple source determines the target whenever it occurs.
+  If closed invariant relations in the source category have open
+  surjective projections whenever they have dense projections, then
+  the target also determines the source.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The product projection annihilates differences for the diagonal
+  action. Compose this open projection with the open quotient defining
+  occurrence. The resulting open joint maps compare the targets.
+  For a common target apply the closed source relation and the source
+  projection hypothesis. In both cases atlas separation turns the
+  isomorphism into equality of parameters. For multiplicity pull the
+  maps back to the tensor, compare on pure tensors, then use density
+  and surjectivity.
+\end{proof}
+
+\section{The compact invariant calculation}
+
+\begin{lemma}[Positivity of the polar moment]
+  \label{lem:hw_fischer}
+  \lean{BMSZ.Howe.Fischer.space, BMSZ.Howe.Fischer.finite, BMSZ.Howe.Fischer.gram_nonneg, BMSZ.Howe.Fischer.test_pos, BMSZ.Howe.Fischer.integral_mem, BMSZ.Howe.Fischer.moment_ne_zero, BMSZ.Howe.Fischer.transform_injective, BMSZ.Howe.Fischer.moment_surjective, BMSZ.Howe.Fischer.fixed_span}
+  \leanok
+  Let $E$ be a finite dimensional complex Hilbert space with inner
+  product linear in the second variable. Let $P_d$ be the span of
+  the functions $z\mapsto\langle v,z\rangle^d$, and let $G$ be a set
+  of complex endomorphisms. Let $X_k$ be a continuous family of complex
+  endomorphisms on a compact parameter space with finite Borel measure
+  of full support. Suppose the family contains the identity. On a dense
+  set of parameters assume $X_k=gP$ for $g\in G$ and
+  $\langle v,Pw\rangle=\langle Rv,Rw\rangle$ for all $v,w$.
+  Assume $X_kg$ and $X_k$ have equal integrals against continuous
+  functions of their values at each vector, for each $g\in G$.
+  Then $Mf(z)=\int f(X_kz)\,d\mu(k)$ maps $P_d^G$ bijectively to itself.
+  This space is spanned by the moments of the pure powers in $P_d$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluation functionals span the dual of a finite dimensional space
+  of functions. Thus pointwise integration stays in $P_d$. The last
+  hypothesis gives invariance. For $f(z)=\sum_i c_i\langle v_i,z\rangle^d$
+  test the integrand by $\sum_j\overline{c_j} f(X_kv_j)$.
+  On a polar factor the term $g$ drops out by invariance. The
+  resulting matrix is the entrywise $d$-th power of the Gram matrix
+  of the $Rv_i$, hence positive semidefinite by the Schur product
+  theorem. Nonnegativity of the real part extends by continuity.
+  At the identity, equality would imply that the coefficient vector
+  is in the radical even after adjoining an arbitrary evaluation
+  vector. This makes $f$ identically zero. For nonzero $f$ full
+  support therefore gives a strictly positive real part after
+  integration. This proves injectivity. Finite dimension gives
+  surjectivity, and expansion of a preimage proves the spanning claim.
+\end{proof}
+
+\begin{lemma}[Quadratic generation on a real matrix parameter space]
+  \label{lem:hw_quadratic}
+  \lean{BMSZ.Howe.Radial.full_support, BMSZ.Howe.Radial.rotate, BMSZ.Howe.Radial.dense_ball, BMSZ.Howe.Radial.real_coefficients, BMSZ.Howe.Radial.moment_polynomial, BMSZ.Howe.Radial.complexify, BMSZ.Howe.Radial.even, BMSZ.Howe.Radial.odd, BMSZ.Howe.Fischer.Rotations, BMSZ.Howe.Fischer.ball_span, BMSZ.Howe.Fischer.odd_fixed, BMSZ.Howe.Fischer.quadratic_generation}
+  \leanok
+  \uses{lem:hw_fischer}
+  Let $X$ be a real linear family on a finite dimensional real
+  Euclidean space $A$, containing the identity and satisfying the
+  dense polar hypothesis of Lemma~\ref{lem:hw_fischer}. For every
+  $g\in G$ suppose an orthogonal transformation $U_g$ of $A$
+  satisfies $X_{U_ga}=X_ag$. Then $P_{2n+1}^G=0$ and $P_{2n}^G$
+  lies in the span of the $n$-th powers of invariant quadratics.
+  This includes $n=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the volume of a closed ball centered at zero with an identity
+  parameter in its interior. Rotation invariance gives the required
+  integral identities. The open ball is dense in the closed ball,
+  so volume has full support and the polar parameters are still dense.
+  For a real linear form $\ell$ the moment of order $2n$ is a
+  constant times the $n$-th power of its second moment. For positive
+  dimension use a reflection sending its representing vector to
+  a multiple of a fixed unit vector, then scale. The second moment
+  of the unit vector is strictly positive. In dimension zero check
+  the constants and positive degrees separately. For complex values
+  write $\ell=a+ib$. Both sides for $a+tb$ are polynomials in $t$,
+  so equality on the real axis gives equality at $i$. Odd moments
+  vanish under negation. Apply this to
+  $\ell(a)=\langle v,X_a z\rangle$ and use Lemma~\ref{lem:hw_fischer}.
+\end{proof}
+
+\section{The normalized joint quotients}
+
+\begin{lemma}[The two compact tests on creation grades]
+  \label{lem:hw_native}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.gradeSource, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.gradeTarget, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.Harmonics, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.Harmonics.column, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.Harmonics.layers, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactColumn.admissible, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.degrees, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RapidGeneration.projections, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.howe}
+  \leanok
+  \uses{lem:hw_compact,lem:hw_lifting,thm:hw_graph}
+  On the actual normalized Schwartz representation, both compact
+  actions preserve each finite creation grade. In each grade $d$
+  choose a common compact invariant subspace $J_d$ which spans that
+  grade modulo the closed span $N_d$ of the earlier group translates.
+  Suppose every intertwiner from $J_d$ to any grade for one compact
+  action sends each $v$ into the closed span of $N_d$ and the opposite
+  group orbit of $v$. Require this for both actions. Then the column
+  conditions hold. With rapid generation in both smooth categories
+  this proves the full bilinear Howe property of the normalized pair.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The actual compact operators are unitary changes of Fock coordinates
+  including the vacuum factors. Apply Lemma~\ref{lem:hw_compact} on
+  the two sides. The source coefficient has finite translation span,
+  so the inverse average on the admissible source has finite rank.
+  The target average needs only strong continuity. Both averages
+  are compatible with the bilinear maps by testing with continuous
+  linear functionals. Use density of the sum of the creation grades
+  and Lemma~\ref{lem:hw_lifting}.
+\end{proof}
+
+\begin{theorem}[Joint quotients and the positive quotient]
+  \label{thm:hw_native_joint}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.JointMap.smooth, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.JointMap.openJoint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.joint_of_open, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.joint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.kernel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.head, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.positive_of_joint, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.positive, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.joint_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.kernel_zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.head_zero}
+  \leanok
+  \uses{lem:hw_native,lem:hw_head,thm:hw_graph,thm:hw_zero}
+  Let the source be a nonzero simple Casselman--Wallach representation
+  on the given cover. Assume the compact column conditions of the
+  normalized oscillator. Any two open joint surjections with this
+  source and irreducible Hausdorff targets have isomorphic targets.
+  For a fixed target they are proportional. The full lift has at most
+  one maximal proper closed invariant subspace. When it is nonzero
+  and has finite length in the native smooth category, it has a
+  unique such subspace. A joint quotient belonging to that category
+  with an invariant positive definite Hermitian form is irreducible.
+  If either defining dimension is zero the joint uniqueness, kernel
+  and nonzero head assertions hold without the column hypothesis.
+\end{theorem}
+\begin{proof}
+  \leanok
+  An open surjection from the completed tensor induces the topological
+  vector space operations on its image. The diagonal relations lie in
+  its closed kernel. Factor through the full lift and descend smooth
+  moderate growth through the open quotient. Apply the open comparison
+  with this enlarged target category. Taking maximal proper closed
+  invariant subspaces and their simple quotients gives uniqueness of
+  the maximal kernel. Apply Lemma~\ref{lem:hw_head} to the full lift for
+  existence and to the positive quotient for irreducibility. In zero
+  dimension the oscillator line gives the comparison directly.
+\end{proof}

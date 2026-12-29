@@ -1,0 +1,314 @@
+\chapter{A descending chain criterion for smooth representations}
+\label{chap:theta_length}
+
+We seek a bound valid on \emph{every} nonzero algebraic subquotient
+of the compact finite vectors. It will let us test every strict inclusion
+by one convolution of finite rank. The argument uses a finite-dimensional
+defining module $V$ and an operator on
+$\operatorname{Hom}_{\mathbb C}(V,E)$. It does not require a choice
+of an infinitesimal character.
+
+\section{A uniform bound from the defining module}
+
+Let $a_i$ act on $V$ and let $b_i$ act on a complex vector space $X$.
+Use a common finite index set and put
+\[
+ C_a=-\sum_i a_i^2,\qquad C_b=-\sum_i b_i^2,\qquad
+ H(f)=\sum_i b_i f a_i.
+\]
+Write $A(f)=f C_a$ and $B(f)=C_b f$.
+
+\begin{lemma}[The trace identities]
+  \label{lem:theta_interaction}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.common_vector, BMSZ.Analysis.SectionTen.HarishChandra.trace_nonneg, BMSZ.Analysis.SectionTen.HarishChandra.trace_lower}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.trace_upper, BMSZ.Analysis.SectionTen.HarishChandra.trace_square_upper, BMSZ.Analysis.SectionTen.HarishChandra.laplace}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.mixed, BMSZ.Analysis.SectionTen.HarishChandra.diagonal, BMSZ.Analysis.SectionTen.HarishChandra.laplace_apply}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.mixed_apply, BMSZ.Analysis.SectionTen.HarishChandra.diagonal_apply, BMSZ.Analysis.SectionTen.HarishChandra.laplace_diagonal}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.laplace_diagonal_one, BMSZ.Analysis.SectionTen.HarishChandra.trace_mixed, BMSZ.Analysis.SectionTen.HarishChandra.trace_mixed_square}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.mixed_second_moment}
+  \leanok
+  The Laplacian for the operators $f\mapsto t b_i f-f a_i$ is
+  $D_t=A+t^2 B+2t H$. Suppose $X$ is finite-dimensional,
+  $\operatorname{tr} a_i=0$ and
+  $\operatorname{tr}(a_i a_j)=-m\delta_{ij}$ with $m>0$.
+  Then $\operatorname{tr} H=0$ and
+  $\operatorname{tr}(H^2)=m\operatorname{tr} C_b$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the squares. The trace of $f\mapsto q f p$ is the product
+  of the traces of $p$ and $q$. Thus only the terms with matching
+  indices contribute to the second trace. The trace inequalities
+  used below follow by passing to invariant lines and their quotients
+  over $\mathbb C$. In particular if the real parts of the eigenvalues
+  of $H$ lie in $[-l,u]$, the real part of the trace of
+  $(H+l)(u-H)$ is nonnegative.
+\end{proof}
+
+\begin{lemma}[The spectral band on a finite piece]
+  \label{lem:theta_band}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.spectral_bound, BMSZ.Analysis.SectionTen.HarishChandra.pre_eigenvalue, BMSZ.Analysis.SectionTen.HarishChandra.commutes_mixed}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.mixed_eigenvalues, BMSZ.Analysis.SectionTen.HarishChandra.mixed_band, BMSZ.Analysis.SectionTen.HarishChandra.absorb_moment}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.uniform_compact_bound}
+  \leanok
+  \uses{lem:theta_interaction}
+  Suppose $C_a$ commutes with every $a_i$ and $|\Re\lambda|\le C$
+  on its spectrum. On a nonzero finite piece where $C_b=z$, suppose
+  $D_1$ has spectrum in $\Re w\ge\Re z-r$ and each $D_t$ for
+  real $t$ has spectrum in $\Re w\ge 0$. For any $s>0$ every
+  eigenvalue $v$ of $H$ satisfies
+  \[
+    -\frac{r+C}{2}\le\Re v\le\frac{C+s^2\Re z}{2s}.
+  \]
+  Under the trace hypotheses above this bounds $\Re z$ in terms of
+  $a,m,r$ alone for $r\ge0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take a common eigenvector for $H$ and $A$ in the given eigenspace
+  of $H$. If $A$ acts there by $\lambda$, use the eigenvalue
+  $\lambda+t^2 z+2t v$ at $t=1$ and $t=-s$. Write $l,u$ for the
+  resulting bounds on $-\Re v,\Re v$. The two trace identities yield
+  $m\Re z\le(\dim V)lu$ after cancellation of the dimension of the
+  piece. Choose $s>0$ so that the coefficient of $\Re z$ on the right
+  is less than $m$. This also works for $\dim V=0$.
+\end{proof}
+
+\begin{theorem}[A low compact eigenvalue on each subquotient]
+  \label{thm:theta_low}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.four_traces, BMSZ.Analysis.SectionTen.HarishChandra.LocallyFinite, BMSZ.Analysis.SectionTen.HarishChandra.restrict_value}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.trace_in_eigenspace, BMSZ.Analysis.SectionTen.HarishChandra.post_eigenvalue, BMSZ.Analysis.SectionTen.HarishChandra.diagonal_on_submodule}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.hasPiece, BMSZ.Analysis.SectionTen.HarishChandra.CompactSpectrum, BMSZ.Analysis.SectionTen.HarishChandra.TensorBounds}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.TensorBounds.shift, BMSZ.Analysis.SectionTen.HarishChandra.near_infimum, BMSZ.Analysis.SectionTen.HarishChandra.low_compact_value}
+  \leanok
+  \uses{lem:theta_band}
+  Retain the assumptions on $a$ and assume $\Re\operatorname{Spec} C_a
+  \ge 0$. Suppose $C_b$ has an eigenvalue, each of its eigenvalues
+  occurs on a nonzero finite $b$-stable piece of its eigenspace, and
+  $C_b,D_t$ have nonnegative real spectrum in the sense of real parts
+  of eigenvalues. Suppose $T+U=2H$, the four operators $A,B,T,U$
+  commute with $D_1$ and act jointly locally finitely, and the real
+  parts of eigenvalues of $T,U$ are bounded below by $-c$.
+  There is an $R\ge0$ depending only on $a,m,c$ for which
+  $C_b$ has an eigenvalue $z$ with $\Re z\le R$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Put $q=\inf\{\Re z\mid z\text{ an eigenvalue of }C_b\}$.
+  In each eigenspace of $D_1$ take a nonzero common finite invariant
+  piece. There $D_1=A+B+T+U$. Taking real parts of traces shows that
+  the eigenvalue has real part at least $q-2c$. This argument requires
+  no commutation of $T$ with $B$. Choose $z$ with $\Re z<q+1$ and
+  use the preceding bound on its finite piece with $r=1+2c$.
+\end{proof}
+
+\section{Detection on compact orbits}
+
+Let $K$ be a compact Hausdorff second countable group with finite
+positive Haar measure. The lines in $K$ are continuous one-parameter
+subgroups. For algebraic modules we test continuity and derivatives
+against all algebraic linear functionals.
+
+\begin{lemma}[Positivity on compact modules]
+  \label{lem:theta_energy}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.orbit, BMSZ.Analysis.SectionTen.HarishChandra.mem_orbit, BMSZ.Analysis.SectionTen.HarishChandra.self_mem_orbit}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.orbit_stable, BMSZ.Analysis.SectionTen.HarishChandra.weakContinuous, BMSZ.Analysis.SectionTen.HarishChandra.velocity}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.velocity.stable, BMSZ.Analysis.SectionTen.HarishChandra.velocity.intertwine, BMSZ.Analysis.SectionTen.HarishChandra.velocity.scaled}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.velocity.full, BMSZ.Analysis.SectionTen.HarishChandra.laplace_map, BMSZ.Analysis.SectionTen.HarishChandra.laplace_stable}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.compact_piece, BMSZ.Analysis.SectionTen.HarishChandra.compact_eigenvalue, BMSZ.Analysis.SectionTen.HarishChandra.InvariantEnergy}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.energy_exists, BMSZ.Analysis.SectionTen.HarishChandra.InvariantEnergy.skew, BMSZ.Analysis.SectionTen.HarishChandra.InvariantEnergy.sum}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.InvariantEnergy.norm_bound, BMSZ.Analysis.SectionTen.HarishChandra.compact_positive}
+  \leanok
+  Suppose all orbits span finite-dimensional spaces, and $b_i$ are
+  the velocities along the given lines. Then $C_b$ has eigenvalues
+  with nonnegative real parts whenever the module is nonzero.
+  If $C_b$ commutes with $K$, each eigenvalue occurs on a nonzero
+  finite invariant piece on which $C_b$ is scalar.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Orbit spans are stable under the derivatives. For a nonzero
+  eigenvector $x$, choose a linear functional $L$ nonzero on $x$ and
+  average $\overline{L(ku)}L(kv)$ over $K$. The resulting invariant
+  form $Q$ has $Q(x,x)>0$. Differentiating gives the skew relation,
+  hence $\sum_i Q(b_i x,b_i x)=Q(x,C_bx)$. Existence of an
+  eigenvector follows from a finite orbit span. When $C_b$ commutes
+  with $K$ the orbit of the eigenvector stays in its eigenspace.
+\end{proof}
+
+\begin{lemma}[The scaled diagonal actions]
+  \label{lem:theta_scaled}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.homAction, BMSZ.Analysis.SectionTen.HarishChandra.homAction_apply, BMSZ.Analysis.SectionTen.HarishChandra.expand_hom}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.expand_apply, BMSZ.Analysis.SectionTen.HarishChandra.weakContinuous.hom, BMSZ.Analysis.SectionTen.HarishChandra.velocity.hom}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.compact_spectrum}
+  \leanok
+  \uses{lem:theta_energy}
+  Let the defining module also have continuous compact coefficients
+  and velocities $a_i$. If $C_b$ commutes with $K$, a nonzero locally
+  finite module has the compact spectrum properties in
+  Theorem~\ref{thm:theta_low}, including positivity for every $D_t$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Act on $\operatorname{Hom}(V,X)$ by $f\mapsto k_2 f k_1^{-1}$
+  using the two compact actions independently. Differentiate along
+  a pair of lines with speeds $1$ and $t$. Finite expansions of $f$
+  give coefficient continuity and the derivative $t b_i f-f a_i$.
+  Apply the energy argument to $K\times K$.
+\end{proof}
+
+\begin{lemma}[One detecting kernel]
+  \label{lem:theta_kernel}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.compact_detect, BMSZ.Analysis.SectionTen.HarishChandra.Controlled, BMSZ.Analysis.SectionTen.HarishChandra.SmallWords}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.InvariantEnergy.bound, BMSZ.Analysis.SectionTen.HarishChandra.InvariantEnergy.control, BMSZ.Analysis.SectionTen.HarishChandra.common_kernel}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.coordinate_product, BMSZ.Analysis.SectionTen.HarishChandra.small_words}
+  \leanok
+  \uses{lem:theta_energy}
+  Assume small products of the given lines control functions near $1$
+  with a common modulus for each uniform bound on their directional
+  derivatives. This holds for a finite-kernel matrix realization
+  with the indicated linear chart on its skew part. For fixed $R\ge0$
+  one continuous kernel $\kappa$ with finite translation span detects
+  a matrix coefficient on every module having a $C_b$-eigenvalue
+  with real part at most $R$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use $f(k)=Q(x,kx)$ for an eigenvector as above and put $a=Q(x,x)>0$.
+  Invariance and Cauchy--Schwarz give $|f|\le a$ and derivative bounds
+  $(R+1)a$. Thus $\Re f\ge a/2$ on one common neighborhood.
+  Approximate a nonnegative bump there, positive at $1$, uniformly
+  by a finite translation kernel. The Haar integral of $\kappa f$
+  stays nonzero. For matrix realizations the inverse function theorem
+  for the ordered product of the axes gives the neighborhood estimate
+  by summing derivative bounds. A finite kernel allows restriction to
+  a single sheet near $1$.
+\end{proof}
+
+\begin{lemma}[Detection of strict inclusions]
+  \label{lem:theta_dcc_kernel}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.extend_dual, BMSZ.Analysis.SectionTen.HarishChandra.continuous_test, BMSZ.Analysis.SectionTen.HarishChandra.action}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.action_apply, BMSZ.Analysis.SectionTen.HarishChandra.algebraic_average, BMSZ.Analysis.SectionTen.HarishChandra.dcc_of_kernel}
+  \leanok
+  \uses{lem:theta_kernel}
+  Assume compact convolution admissibility. If one such kernel detects
+  a coefficient on each nonzero algebraic subquotient, the algebraic
+  Harish-Chandra submodules satisfy the descending chain condition.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On a finite orbit span every algebraic functional agrees with a
+  continuous test. Apply this to lifts of the detected vectors and
+  functionals. The convolution belongs to the larger submodule and
+  escapes the smaller one, without any closedness hypothesis on either.
+  Intersecting with its fixed finite-dimensional range therefore
+  preserves strict inclusions.
+\end{proof}
+
+\section{Passage from the ambient representation}
+
+Now let $K$ map into $G$ and let $\pi$ act on a Hausdorff locally
+convex space $E$. Write $s$ for the action on $V$.
+
+\begin{lemma}[Compact multiplicity and common invariant pieces]
+  \label{lem:theta_types}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.FiniteTypes, BMSZ.Analysis.SectionTen.HarishChandra.type_kernel, BMSZ.Analysis.SectionTen.HarishChandra.finite_types}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.tensorAction, BMSZ.Analysis.SectionTen.HarishChandra.post, BMSZ.Analysis.SectionTen.HarishChandra.post_apply}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.FiniteTypes.hom, BMSZ.Analysis.SectionTen.HarishChandra.restrictAction, BMSZ.Analysis.SectionTen.HarishChandra.maps}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.mem_maps, BMSZ.Analysis.SectionTen.HarishChandra.maps_finite, BMSZ.Analysis.SectionTen.HarishChandra.maps_stable}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.FiniteTypes.saturate, BMSZ.Analysis.SectionTen.HarishChandra.FiniteTypes.saturate_hom, BMSZ.Analysis.SectionTen.HarishChandra.FiniteTypes.locally_finite}
+  \leanok
+  Assume continuous compact orbits and compact convolution
+  admissibility. For a fixed finite-dimensional compact module the
+  images of all intertwiners into $E$ lie in a common finite space.
+  This property passes to $\operatorname{Hom}(V,E)$. Any finite
+  compact submodule there lies in a finite space stable under all
+  compact intertwiners.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluation at $1$ on the continuous coefficients of a fixed module
+  can be represented by integration against one finite translation
+  kernel. Its convolution recovers every intertwiner image.
+  Tensoring the source of an intertwiner with $V$ proves the Hom
+  assertion. Take the span of all intertwiner images of the given
+  finite submodule to obtain simultaneous stability.
+\end{proof}
+
+\begin{lemma}[Algebraic factors]
+  \label{lem:theta_factor}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.Factor, BMSZ.Analysis.SectionTen.HarishChandra.Respects, BMSZ.Analysis.SectionTen.HarishChandra.factor_exists}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.Factor.op, BMSZ.Analysis.SectionTen.HarishChandra.Factor.project, BMSZ.Analysis.SectionTen.HarishChandra.Factor.commute}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.Factor.induced, BMSZ.Analysis.SectionTen.HarishChandra.Factor.induced_project, BMSZ.Analysis.SectionTen.HarishChandra.Factor.hom}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.Factor.hom_respects, BMSZ.Analysis.SectionTen.HarishChandra.Factor.hom_action, BMSZ.Analysis.SectionTen.HarishChandra.finite_hom_orbit}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.Factor.orbit_finite, BMSZ.Analysis.SectionTen.HarishChandra.Factor.continuous, BMSZ.Analysis.SectionTen.HarishChandra.Factor.velocity_of_test}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.Factor.finite_types}
+  \leanok
+  \uses{lem:theta_types}
+  For compact stable $N\subsetneq M$ of compact finite vectors the
+  factor $X=M/N$ has finite orbit spans, continuous coefficients,
+  induced velocities and finite compact multiplicities.
+  Operators respecting both spaces descend, also on the Hom spaces.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use an algebraic section of the quotient. On a finite orbit span
+  interpolate each functional by a continuous test. For a fixed
+  compact type convolve lifts of its intertwiner images by the
+  evaluation kernel. Each projected average recovers the original
+  vector by testing with all algebraic functionals. Thus these images
+  lie in the projection of a common finite-dimensional space.
+\end{proof}
+
+\begin{lemma}[A single polynomial on all factors]
+  \label{lem:theta_poly}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.eval_intertwine, BMSZ.Analysis.SectionTen.HarishChandra.annihilator, BMSZ.Analysis.SectionTen.HarishChandra.Factor.annihilator}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.spectral_lower, BMSZ.Analysis.SectionTen.HarishChandra.rankKernel, BMSZ.Analysis.SectionTen.HarishChandra.rank_kernel_iff}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.rank_kernel_stable, BMSZ.Analysis.SectionTen.HarishChandra.Pointwise, BMSZ.Analysis.SectionTen.HarishChandra.Pointwise.polynomial}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.Pointwise.closed, BMSZ.Analysis.SectionTen.HarishChandra.propagate, BMSZ.Analysis.SectionTen.HarishChandra.finite_relation}
+  \leanok
+  \uses{lem:theta_types,lem:theta_factor}
+  Assume that a finite compact submodule generates the compact finite
+  vectors by the chosen differential. Let $T$ commute with the action
+  $f\mapsto\pi(g)f s(g^{-1})$ and be continuous pointwise on Hom
+  spaces. One nonzero polynomial annihilates $T$ on maps into the
+  compact finite vectors and on every factor it respects.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply Cayley--Hamilton on a common finite invariant space containing
+  the maps into the generating submodule. The vectors $x$ for which the
+  polynomial kills every rank-one map $v\mapsto L(v)x$ form a closed
+  $G$-invariant space. Hence they are stable under the chosen derivatives
+  and contain every compact finite vector. Expand arbitrary maps into
+  rank-one maps and pass the identity to factors. A finite root set
+  bounds the real parts of all induced eigenvalues from below.
+\end{proof}
+
+\begin{theorem}[The tensor criterion]
+  \label{thm:theta_tensor_dcc}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.mirror, BMSZ.Analysis.SectionTen.HarishChandra.mirror_apply, BMSZ.Analysis.SectionTen.HarishChandra.mirror_value}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.compact_pre, BMSZ.Analysis.SectionTen.HarishChandra.compact_post, BMSZ.Analysis.SectionTen.HarishChandra.compact_laplace}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.tensor_bounds, BMSZ.Analysis.SectionTen.HarishChandra.Respects.laplace, BMSZ.Analysis.SectionTen.HarishChandra.Factor.hom_commute}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.Factor.op_laplace, BMSZ.Analysis.SectionTen.HarishChandra.Factor.commute_laplace, BMSZ.Analysis.SectionTen.HarishChandra.Factor.hom_cancel}
+  \lean{BMSZ.Analysis.SectionTen.HarishChandra.finite_derivative, BMSZ.Analysis.SectionTen.HarishChandra.dcc_of_tensor}
+  \leanok
+  \uses{thm:theta_low,lem:theta_scaled,lem:theta_dcc_kernel,lem:theta_poly}
+  Retain the compact regularity, small product, generation and
+  admissibility hypotheses above. Require the trace identities on
+  the defining velocities and compact equivariance of both Laplacians.
+  Suppose $T$ as above preserves maps into every Harish-Chandra
+  submodule. Let $S$ be a compact-equivariant involution of $V$.
+  If $T(f)+T(fS)S=2H(f)$, the compact finite module satisfies the
+  descending chain condition.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On each nonzero factor use $U(f)=T(fS)S$. It has the same
+  polynomial as $T$. The four operators commute with the compact
+  action, so they preserve the diagonal eigenspaces and act jointly
+  locally finitely. The scaled diagonal argument gives the required
+  positivity. The uniform trace bound provides a low compact
+  eigenvalue on each factor. One kernel now detects every strict
+  inclusion, proving the assertion.
+\end{proof}

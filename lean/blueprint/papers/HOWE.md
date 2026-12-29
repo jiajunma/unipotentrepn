@@ -124,3 +124,43 @@ license covers that dependency.
 | RealCoveringGroup/Representations/CompactGroupFinite.lean | 6e32409c2c44a14a2ea213c89e3f467f23b46abe686c9098ed43165dc51b80fe | Adapt the span induction of orbitSpan_stable to orbit_stable for continuous operators. |
 | RealCoveringGroup/Representations/FiniteIntertwiners.lean | 2ce74408345f3852e841a52ff74f69122287a0bd6f0aad74b0d8f1fc5e9c656f | Compare the compact averaging argument. The present maps land in the ambient Fréchet representation. |
 | RealCoveringGroup/Representations/Strictness.lean | 1624d791176bfe48585b89ab8f8cc37d2b02c41fc4cea42864a131f1e9415c37 | Compare the lifting step with inverse_of_finite. Here the input is a closed relation and the remaining hypothesis is rapid generation. |
+
+## Application in the tower
+
+[Tower](../../CombUnipotent/Howe/Tower.lean) works on the stable
+coinvariant models and their actual occurrence relation. Open quotient
+maps give target recovery and multiplicity under the column conditions.
+Source recovery also uses strictness on the source category. No
+strictness hypothesis on the target is needed for this application.
+The conclusions apply to every allowed pair once these hypotheses
+are supplied.
+
+## Compact invariant generation
+
+The starting point is Tpf-moment and Tpf-fft of the manuscript cited
+above, in the argument of Howe §§3–5. [Fischer positivity](../../CombUnipotent/Howe/Fischer.lean)
+uses scalar evaluations and Schur products of Gram matrices. The
+[moment](../../CombUnipotent/Howe/Moment.lean) on pure powers is
+[onto](../../CombUnipotent/Howe/Surjective.lean) under the explicit polar
+and rotation hypotheses. A [closed Euclidean ball](../../CombUnipotent/Howe/Ball.lean)
+provides compact support, including the boundary. The [radial formula](../../CombUnipotent/Howe/Radial.lean)
+for complex-valued real linear forms gives
+[quadratic generation](../../CombUnipotent/Howe/Quadratic.lean).
+The hypotheses use the substitution convention $f(X_a z)$, so the
+change of variables on the parameter space absorbs $X_a g$. The
+remaining matrix calculation must implement this convention on the
+creation space and its conjugate for each compact member.
+
+## The raw joint quotient
+
+[Grades](../../CombUnipotent/Howe/Grades.lean) uses the actual
+creation grades and compact actions. Both intertwiner conditions are
+still required to construct the columns. [Native](../../CombUnipotent/Howe/Native.lean)
+gives the bilinear graph from these columns and rapid generation.
+[Descent](../../CombUnipotent/Howe/Descent.lean) obtains smooth moderate
+growth for a Hausdorff open joint quotient without finite length on the
+full lift. [Joint](../../CombUnipotent/Howe/Joint.lean) therefore proves
+the joint uniqueness and multiplicity statements using only columns.
+[Head](../../CombUnipotent/Howe/Head.lean) transfers uniqueness to
+positive joint quotients with length on that quotient. The full lift
+needs nonvanishing and length for existence of its simple head.
