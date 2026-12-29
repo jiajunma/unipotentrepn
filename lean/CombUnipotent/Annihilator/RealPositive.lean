@@ -25,12 +25,11 @@ variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     [V : BMSZ.LocalAssumptions.HighestCharacters Z]
     [B₀ : BMSZ.LocalAssumptions.FunctorTest Z P U c]
     [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-    [Top : BMSZ.LocalAssumptions.VermaTop Z]
     [BG : BMSZ.LocalAssumptions.ProjectiveReal Z P U c]
 
 variable {q p : Q.Q}
 
-include Z P B₀ N Top BG in
+include Z P B₀ N BG in
 theorem single_positive (hr : R.RegularWeight (lam+q.val))
     (hd : R.DominantWeight (lam+q.val))
     (hp : R.RegularWeight (lam+p.val)) (hdp : R.DominantWeight (lam+p.val))
@@ -43,7 +42,7 @@ theorem single_positive (hr : R.RegularWeight (lam+q.val))
     (fun j ↦ (X.simple j).1) i.val i.prop _ (U.basis_value c lam Z P q hr i)
   exact ⟨t.factors,t.formula⟩
 
-include Z P N Top BG in
+include Z P N BG in
 theorem positive_shift (hr : R.RegularWeight (lam+q.val))
     (hd : R.DominantWeight (lam+q.val))
     (hp : R.RegularWeight (lam+p.val)) (hdp : R.DominantWeight (lam+p.val))
@@ -54,7 +53,7 @@ theorem positive_shift (hr : R.RegularWeight (lam+q.val))
   exact Genuine.preserves ev (U.single_positive c lam Z P hr hd hp hdp sep)
     ((U.genuine_at c lam Z P q hr x).mp hx)
 
-include Z P N Top BG in
+include Z P N BG in
 /-- Through a common regular dominant translate there is no residual
 separation condition on the two original points. -/
 theorem positive (hr : R.RegularWeight (lam+q.val)) (hd : R.DominantWeight (lam+q.val))
@@ -66,7 +65,7 @@ theorem positive (hr : R.RegularWeight (lam+q.val)) (hd : R.DominantWeight (lam+
   exact U.positive_shift c lam Z P ht htd hp hdp
     ((Q.weights lam).reciprocal b (Q.free lam R.root_geometry hp)) x hx'
 
-include Z P N Top BG in
+include Z P N BG in
 theorem genuine_change (hr : R.RegularWeight (lam+q.val)) (hd : R.DominantWeight (lam+q.val))
     (hp : R.RegularWeight (lam+p.val)) (hdp : R.DominantWeight (lam+p.val))
     (i : labels X c lam q) :
@@ -76,7 +75,7 @@ theorem genuine_change (hr : R.RegularWeight (lam+q.val)) (hd : R.DominantWeight
   rw [U.basis_value]
   exact Genuine.single _
 
-include Z P N Top BG in
+include Z P N BG in
 theorem based_change (hr : R.RegularWeight (lam+q.val)) (hd : R.DominantWeight (lam+q.val))
     (hp : R.RegularWeight (lam+p.val)) (hdp : R.DominantWeight (lam+p.val))
     (i : labels X c lam q) :
@@ -84,7 +83,7 @@ theorem based_change (hr : R.RegularWeight (lam+q.val)) (hd : R.DominantWeight (
   Genuine.simple _ _ (U.genuine_change c lam Z P hr hd hp hdp)
     (U.genuine_change c lam Z P hp hdp hr hd) i
 
-include Z P N Top BG in
+include Z P N BG in
 /-- The coherent families of regular simple classes. Each label refers
 to a simple pair, including the compact component action. -/
 theorem simple_at (hr : R.RegularWeight (lam+q.val)) (hd : R.DominantWeight (lam+q.val))

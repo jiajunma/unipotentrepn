@@ -1067,3 +1067,187 @@ different top orbit closures need not have the same degree.
 This proves an implication from a numerical lower bound. Deriving
 the bound independently of the wavefront calculation remains a
 separate step.
+
+\section{Comparing the actual normalized sections}
+
+\begin{lemma}[A separate weak class for each character]
+  \label{lem:levi_section_sum}
+  \lean{BMSZ.Theory.LeviExtension.sum_section_classes, BMSZ.Theory.LeviExtension.dense_section_sum}
+  \lean{BMSZ.Theory.LeviExtension.smaller_quotient, BMSZ.Theory.LeviExtension.on_boundary}
+  \lean{BMSZ.Theory.LeviExtension.compare_closure, BMSZ.Theory.LeviExtension.boundary_equality}
+  \lean{BMSZ.Theory.LeviExtension.residual_section_sum, BMSZ.Theory.LeviExtension.section_sum}
+  \leanok
+  \uses{lem:native_rallis_charts,lem:native_rallis_dense,thm:native_rallis_filtered,thm:native_rallis_complete}
+  Take the normalized Rallis family at $\mu>-\kappa-1$, with a
+  source class and the filtered weak assignment at the doubled
+  orbit. For each character $j$ of (7.21) choose one realization
+  $Y_j$ of normalized parabolic induction. Suppose its weak cycle
+  at this orbit is defined and is $y_j$. If the second quotients
+  in an iteration have weak cycles $b_i$, then
+  \[
+      \sum_i b_i=\sum_j y_j .
+  \]
+  The two characters in the switched cases may give different
+  weak cycles.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the open orbit integral formula to the chosen realization
+  of each character. Additivity measures the direct sum of the
+  second quotients by $\sum_i b_i$. Outside type $C^*$ the upper
+  map induces a dense injection of this sum of representations
+  into $\bigoplus_j Y_j$. The filtered comparison on compact
+  finite vectors identifies the two readings. Additivity on the
+  right gives $\sum_j y_j$.
+
+  In type $C^*$ there is one character. The strict sequence
+  in Lemma 7.9(d) gives the upper image in $Y_j$. Its closure
+  has weak class $\sum_i b_i$. The cokernel is a quotient of
+  the smaller full lifts. The source assignment supplies their
+  first filtrations and the smaller orbit bound excludes the
+  doubled orbit from their contribution. Thus the difference
+  $y_j-\sum_i b_i$ vanishes.
+\end{proof}
+
+\begin{theorem}[A numerical criterion on normalized induction]
+  \label{thm:levi_section_lower}
+  \lean{BMSZ.Theory.LeviExtension.outputs_from_sections, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.outputs_of_section_lower}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.marked_of_section_lower, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.sums_of_section_lower}
+  \lean{BMSZ.Theory.LeviExtension.necessary_section_sum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.section_lower_iff}
+  \leanok
+  \uses{lem:levi_section_sum,thm:levi_weighted_output}
+  Assume the hypotheses of Lemma~\ref{lem:levi_section_sum}
+  and the two upper estimates. With $d$ as in Proposition 10.5
+  and a strictly positive weight $w$, suppose that
+  \[
+      m_w\bigl(d\,\operatorname{Ind}(v^{\mathrm{weak}})\bigr)
+          \le m_w\bigl(\sum_j y_j\bigr).
+  \]
+  The measured equalities of Theorem 10.2 and the predicted
+  outputs on every realization follow. For a genuine marked
+  source with the prescribed contragredient pairing, the two
+  upper estimates follow from the moment maps. In that case
+  the inequality is equivalent to the output assertion.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Replace the sum on the right by the sum on the second
+  quotients using Lemma~\ref{lem:levi_section_sum}. Apply
+  Theorem~\ref{thm:levi_weighted_output} to the same measured
+  iteration. This proves the full equalities for each member.
+  A second reading on the same quotient agrees by invariance
+  under the identity map. Summation gives both the complete
+  sum and the sum over the ordinary tests in Lemma 10.6.
+
+  Conversely, take any one iteration, which exists by the
+  convergence estimate. The output assertion gives the weak
+  second classes by forgetting the stabilizer representations.
+  Their sum is the prediction by Proposition 10.5. The preceding
+  lemma then gives equality of cycles on the two sides before
+  applying $m_w$.
+\end{proof}
+
+The criterion uses the existence of the weak readings $y_j$
+and the displayed lower bound. Neither the individual transfer
+formula (9.38) nor Schmid--Vilonen enters this implication.
+Computing the lower bound independently remains open. A bound
+on the support alone would leave the generic lengths undetermined.
+
+\section{Obtaining the support bound from the dense comparison}
+
+\begin{lemma}[A quotient on compact finite vectors]
+  \label{lem:levi_graded_onto}
+  \lean{BMSZ.Theory.LeviExtension.graded_onto_of_finite, BMSZ.Theory.LeviExtension.image_cutoff, BMSZ.Theory.LeviExtension.reading_on_quotient}
+  \lean{BMSZ.Theory.LeviExtension.ranked_of_finite, BMSZ.Theory.LeviExtension.weak_of_finite, BMSZ.Theory.LeviExtension.same_section_reading}
+  \leanok
+  Let $p:X\to Y$ be a continuous linear intertwiner. Suppose that
+  each compact finite vector of $Y$ has a compact finite lift in $X$.
+  Assume a good filtration on $X$, a differential on $Y$ for
+  the same paths, and a separating continuous dual on $Y$.
+  The image filtration is good and the induced map of graded modules
+  is onto. A power of the orbit ideal killing the first graded
+  module kills the second one. For a genuine continuous action on
+  the target Fréchet space an actual weak reading upstairs gives
+  a weak reading downstairs, identical for every good filtration
+  of the target.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differentiate equivariance against the continuous dual.
+  The image filtration is compact stable and finite in each
+  degree. It exhausts the compact finite vectors by the lifting
+  hypothesis. By construction the induced graded map is surjective.
+  If $q:M\to N$ is surjective then
+  $q(I^nM)=I^nN$. Taking the fibre ranks on $N$ therefore
+  defines a finite sum. Genuine descent and compact covariance
+  identify it with the weak reading of the action.
+  Comparison of good filtrations gives an annihilating power
+  for any other filtration. Uniqueness of the ranks on the
+  genuine action gives the same answer, including zero.
+\end{proof}
+
+\begin{theorem}[Support on the dense normalized rows]
+  \label{thm:levi_dense_readings}
+  \lean{BMSZ.Theory.LeviExtension.lift_finite_section, BMSZ.Theory.LeviExtension.project_section_readings}
+  \lean{BMSZ.Theory.LeviExtension.dense_readings_on_charts, BMSZ.Theory.LeviExtension.measured_section_readings}
+  \lean{BMSZ.Theory.LeviExtension.dense_section_readings, BMSZ.Theory.LeviExtension.dense_section_bounds}
+  \leanok
+  \uses{lem:levi_graded_onto,lem:native_rallis_dense,lem:native_rallis_charts,lem:integral_margins}
+  Fix a genuine marked source and its prescribed contragredient
+  pairing in the normalized doubling family, with
+  $\mu>-\kappa-1$. Suppose the type is different from $C^*$.
+  For each character choose one normalized realization $Y_j$
+  admitting the differential along the specified paths.
+  Each $Y_j$ admits a weak reading at the doubled orbit.
+  The graded support for every good filtration of each $Y_j$
+  lies in the zero locus of the doubled orbit ideal.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Measure the second quotients using the two upper estimates.
+  Their simultaneous direct sum $X$ has a weak reading by
+  additivity. The open orbit integral on the chosen sections
+  gives an equivariant dense injection
+  $d:X\to\bigoplus_j Y_j$.
+  For a compact finite vector $y$ in $Y_j$ put it in the
+  $j$th coordinate, with the other coordinates zero.
+  The compact reproducing average puts this vector in the
+  image of $d$. Injectivity and equivariance imply that its
+  preimage is compact finite. Apply
+  Lemma~\ref{lem:levi_graded_onto} to the projection of $d$
+  onto $Y_j$. The normalized character and chart supply
+  genuineness and continuity. A power killing the graded module
+  puts its support in the stated zero locus.
+\end{proof}
+
+\begin{corollary}[A test on the open fibre lengths]
+  \label{cor:levi_dense_fibres}
+  \lean{BMSZ.Theory.LeviExtension.fibre_weight, BMSZ.Theory.LeviExtension.weight_of_reading}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.dense_fibre_criterion}
+  \leanok
+  \uses{thm:levi_section_lower,thm:levi_dense_readings}
+  Choose arbitrary good filtrations on the $Y_j$ and write
+  $M_j$ for their graded modules. Let $\ell_p(M_j)$ be the
+  sum of the ranks of the successive orbit ideal layers on
+  the open orbit labelled by $p$. For a strictly positive
+  weight $w$ the output assertion is equivalent to
+  \[
+    m_w\bigl(d\,\operatorname{Ind}(v^{\mathrm{weak}})\bigr)
+    \le \sum_j\sum_p \ell_p(M_j)\,w(p),
+  \]
+  where $d$ is the factor of Proposition 10.5.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The good filtrations supply the differentials. Apply
+  Theorem~\ref{thm:levi_dense_readings} and truncate the
+  ranks at an annihilating power for each module separately.
+  The right side is precisely the weight of the sum of
+  the resulting weak cycles. Apply
+  Theorem~\ref{thm:levi_section_lower}.
+\end{proof}
+
+This gives the doubled orbit bound on the stated dense rows.
+The numerical inequality and the general parabolic matrix
+inclusion are separate assertions. For $C^*$ the upper map
+need not have dense image in the middle term.

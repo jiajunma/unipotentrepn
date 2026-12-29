@@ -460,6 +460,32 @@ transports the real mixed derivatives. The resulting
 [two linear models](../../CombUnipotent/Howe/HilbertModel.lean)
 satisfy the same local hypotheses.
 
+### Smooth vectors in prescribed completions
+
+The [compact jet homeomorphism](../../CombUnipotent/Howe/HilbertDomain.lean)
+and [strong derivative equations](../../CombUnipotent/Howe/HilbertCompact.lean)
+give [recovery along all lines](../../CombUnipotent/Howe/HilbertReal.lean)
+for [#270](https://github.com/jiajunma/unipotentrepn/issues/270).
+The [two smooth loci](../../CombUnipotent/Howe/HilbertPair.lean) recover
+the source and contragredient on [each completion](../../CombUnipotent/Howe/HilbertCompletion.lean).
+This applies to [both full lifts](../../CombUnipotent/Howe/HilbertFull.lean),
+[all painted iterates](../../CombUnipotent/Howe/HilbertRows.lean)
+and the [reduced integral pairing](../../CombUnipotent/Howe/HilbertIntegral.lean).
+
+The following proof bodies in `BMSZ.Howe.HilbertOrbit` were translated
+from supplied arguments in Formal Geyser. The hashes and nonblank
+proof line counts use `proof_record` in
+[the authorship checker](../../../tools/formal_geyser/authors.py).
+The Git attribution was verified with `check_git`.
+These four declarations are outside the analytic counting series.
+
+| Theorem | Route | Author | Lines | Commit | Proof SHA-256 |
+| --- | --- | --- | ---: | --- | --- |
+| [`compact_word_bound`](../../CombUnipotent/Howe/HilbertInputs.lean) | kimi | Kimi | 5 | [`a6fae41750`](https://github.com/jiajunma/unipotentrepn/commit/a6fae41750512942c93b9382bc7b9cd01921fe70) | `543e317661c7fecc77f752609c39df6eabd3c5e5068c35cbe1cedfa27ae956e2` |
+| [`embedded_direction`](../../CombUnipotent/Howe/HilbertInputs.lean) | kimi | Kimi | 5 | [`a6fae41750`](https://github.com/jiajunma/unipotentrepn/commit/a6fae41750512942c93b9382bc7b9cd01921fe70) | `a02b691fef708acc00f51116c6bf82e76b68c4875d9d3628ff58ed0081fa949b` |
+| [`finite_jet_closure`](../../CombUnipotent/Howe/HilbertInputs.lean) | kimi | Kimi | 7 | [`a6fae41750`](https://github.com/jiajunma/unipotentrepn/commit/a6fae41750512942c93b9382bc7b9cd01921fe70) | `7fed0594a472e2d4108c61bb5b3c940ba553239443b2c64581f264681a157c8a` |
+| [`cofinal_completion`](../../CombUnipotent/Howe/HilbertCofinal.lean) | kimi to codex | GPT | 9 | [`4d19dda2cc`](https://github.com/jiajunma/unipotentrepn/commit/4d19dda2cc7f430cc239936ceed71cfc6eda3e90) | `76533c617b7721b47d12a09d622452dd32c82ee9893cdb4549f7907d9e346add` |
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
@@ -1081,3 +1107,56 @@ Even equal invariant subspaces are allowed. The arbitrary compact
 group result uses scalar integration against the algebraic dual,
 without any topology on the representation space. The application
 to the full polynomial quotient is in HW34.
+
+### HW36. Both occurrence sets of the real correspondence
+
+[Howe, Theorems 1 and 1A](https://doi.org/10.2307/1990942) and
+[Bao–Sun, (1.2)–(1.5)](https://arxiv.org/abs/1611.06298) use the two
+individual projections of the correspondence. On the native real
+classical covers we have now identified both with the sets defined
+by individual nonzero smooth maps. See [#265](https://github.com/jiajunma/unipotentrepn/issues/265).
+
+Reversing the pair reverses the sign of the symplectic form.
+[Reverse the centre and conjugate the oscillator](../../CombUnipotent/Howe/ReversedOscillator.lean)
+on the same Schwartz functions. The inverse vacuum scalar gives the
+normalization on the reversed pair. Apply HW29 to a conjugate
+representation and [restore the factors](../../CombUnipotent/Howe/PairedExchange.lean).
+This proves the [target occurrence theorem](../../CombUnipotent/Howe/TargetDuality.lean)
+on each given model. The [bijection](../../CombUnipotent/Howe/OccurrenceGraph.lean)
+uses the existing labels of the smooth tower, and its graph is
+characterized by the actual paired Hom space. Each nonzero map in that
+space is an [open surjection](../../CombUnipotent/Howe/PairedOpen.lean).
+The calculation is valid at rank zero. It uses no extension theorem
+for algebraic intertwiners.
+
+### HW37. Algebraic joint maps and simple heads
+
+For [Howe's algebraic correspondence](https://doi.org/10.2307/1990942)
+and JAMS §8.2, use the exact [tensor relations](../../CombUnipotent/AC/Full.lean).
+[Descent](../../CombUnipotent/Howe/AlgebraicDescent.lean) works for any
+source and target, including zero. The
+[column criterion](../../CombUnipotent/Howe/AlgebraicColumns.lean)
+uses ordinary finite spans. Under that condition the
+[algebraic graph argument](../../CombUnipotent/Howe/HoweOfColumns.lean)
+identifies the two values on every tensor, even for two isomorphic
+simple targets. The [simple head](../../CombUnipotent/Howe/AlgebraicHead.lean)
+uses HW32 and equality of the two kernels. These are
+[#272](https://github.com/jiajunma/unipotentrepn/issues/272) and
+[#275](https://github.com/jiajunma/unipotentrepn/issues/275).
+The column condition is a separate obligation of
+[#271](https://github.com/jiajunma/unipotentrepn/issues/271).
+
+### HW38. Algebraic compact averages
+
+[Reproduction](../../CombUnipotent/Howe/AlgebraicCoefficient.lean)
+uses a basis of a finite-dimensional orbit span and right translation.
+The two [simultaneous averages](../../CombUnipotent/Howe/AlgebraicWeight.lean)
+lie in the actual span by double annihilation.
+[Transport](../../CombUnipotent/Howe/AlgebraicTransport.lean)
+proves HW37's column condition for classical compact covers subject to
+the [lowest-degree generation statement](../../CombUnipotent/Howe/AlgebraicGeneration.lean).
+The source test uses the inverse action, and the target test uses the
+forward action. This proves the reduction in
+[#273](https://github.com/jiajunma/unipotentrepn/issues/273).
+The remaining generation step is
+[#274](https://github.com/jiajunma/unipotentrepn/issues/274).

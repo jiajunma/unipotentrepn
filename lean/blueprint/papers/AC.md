@@ -2,6 +2,8 @@
 
 [Proof tasks](https://github.com/jiajunma/unipotentrepn/issues/16) · [Step index](ac_steps.tsv) · [Lean modules](../../CombUnipotent/AC) · [Concordance](entries.tsv) · [Verification ledger](VERIFICATION.md)
 
+The [AC proof companion](ac/README.md) follows the normalized induction in §9.6 through two specializations. It uses the individual orbit classes of AC06 and the full source Levi extension of [#241](https://github.com/jiajunma/unipotentrepn/issues/241).
+
 The comparison in [JAMS §§8 and 10](https://doi.org/10.1090/jams/1082) has three distinct maps. For a source Harish-Chandra module $M$ choose a good filtration $F$. In the algebraic polynomial realization construct the first arrow
 $$
 \Theta_c(\operatorname{gr}_F M)\twoheadrightarrow
@@ -488,7 +490,20 @@ One must use the two quotient maps on compact-finite vectors. The polynomial ten
 $$
 0\preceq I_i\preceq S_i\preceq A_i\preceq P_i.
 $$
-Here $I_i,S_i,A_i$ are the integral, smooth and algebraic cycles, and $P_i$ is the predicted geometric class. This step still requires the representation-theoretic identifications in [#7](https://github.com/jiajunma/unipotentrepn/issues/7), [#26](https://github.com/jiajunma/unipotentrepn/issues/26) and [#3](https://github.com/jiajunma/unipotentrepn/issues/3).
+Here $I_i,S_i,A_i$ are the integral, smooth and algebraic cycles, and $P_i$ is the predicted geometric class. [#7](https://github.com/jiajunma/unipotentrepn/issues/7) and [#26](https://github.com/jiajunma/unipotentrepn/issues/26) provide normalization and smooth finite length. Identifying the projection on this realization is a further step.
+
+**Which maps must preserve a filtration.** [#329](https://github.com/jiajunma/unipotentrepn/issues/329) separates the algebraic consequence from the construction of the two analytic maps. Fix the stage pair of AC02 and a nonempty regular target shape. Write $M$ for the finite-length source, $A$ for its full polynomial lift and $p:A\to S$, $q:S\to J$ for **surjective module maps**. The intended $S$ and $J$ are the compact-finite parts of the smooth lift and the integral quotient. The argument below starts with the maps of modules.
+
+1. Choose any compatible good filtration on $M$ and give $A$ the weighted image filtration of AC03. The source annihilator hypothesis gives an ideal power bound by the forward implication in AC05. AC18 gives the target power bound and the cycle identity in the coordinates of the dual vacuum.
+2. Push this filtration forward along $p$ and intersect it with $\ker p$. At degree $n$, an element $a$ with $p(a)$ in the preceding image level can be changed by an element of the preceding level to lie in $\ker p$. This proves exactness in the middle. The same calculation applies to $q$ with the image filtration already obtained on $S$. The two resulting kernel filtrations and the quotient filtrations are good by AC05. On each sequence take the actual complex orbit bundle classes.
+3. Use filtration independence with the dual vacuum coordinate to change to any compatible good filtrations. This compares the **classes**. The graded maps were only asserted to be surjective for the image filtrations. In particular, the two middle differences in the chain are the classes of $\ker p$ and $\ker q$.
+4. With $D,D_i$ from AC18, the difference between the predicted and measured classes is
+$$
+\vartheta C'(M)-C(J)= C(\ker q)+C(\ker p)+C(D)+\sum_{i<m} C(D_i).
+$$
+Every term is actual. The cone is pointed, so equality of the endpoints is equivalent to vanishing of each indicated class. This is a test on the chosen top orbits. It does not assert that a kernel supported on the boundary is the zero module.
+
+This implication needs no converse in Lemma 8.2. To conclude that the target annihilator variety has the required bound one still needs [#151](https://github.com/jiajunma/unipotentrepn/issues/151). To instantiate the maps on the given oscillator, compare its vacuum submodule in [#264](https://github.com/jiajunma/unipotentrepn/issues/264), then check the analytic projection and integral comparison with [#3](https://github.com/jiajunma/unipotentrepn/issues/3).
 
 For the second lift use the corrected [7.11](entries.tsv) with $D=\mu+N-\nu_{s'}$, $E=N'+N''-2\nu_s$ and $L(D)=\max(\delta-D,0)$ in the estimate notation. The required test before (10.4) is $D>0$ and $E>L(D)$, **ordinary convergence**. In C* the smaller summand has margins $D-2>0$ and $6$. Apply the corresponding test also there. The doubled induction argument uses $N\ge2$. For $N\le1$ check the zero joint space and covering characters separately. In dimension one the skew algebra of the orthogonal line is zero and the good descent has zero partner. In target dimension zero the joint space is zero regardless of the allowed partner. The oscillator is a character, taking the source coinvariants selects the matching multiplicity and the surviving target is finite dimensional. The smooth and integral identifications in these cases still require the compact or zero-space comparison.
 
