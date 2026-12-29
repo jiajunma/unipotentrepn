@@ -35,4 +35,35 @@ theorem stablePart_vectors {f : Family} {n : ℕ} {V : Type} [AddCommGroup V] [M
   rw [mem_stablePart]
   simp only [Annihilator.mem]
 
+theorem killed_iff_stablePart {f : Family} {n : ℕ} {l : List ℤ} {M : TwoSidedIdeal (f.U n)} (hm :
+    IsGreatest {I | Over l I} M) {V : Type} [AddCommGroup V] [Module ℂ V] [Nontrivial V] (d : f.U n
+    →ₐ[ℂ] Module.End ℂ V) :
+    Killed l d ↔ stablePart (Annihilator.ideal d) = M := by
+  constructor
+  · rintro ⟨I, hi, h⟩
+    have hMI : M ≤ I := hi.2 hm.1 (hm.2 hi.1)
+    have hMA : M ≤ Annihilator.ideal d := by
+      intro a ha
+      exact Annihilator.mem.mpr (h a (hMI ha))
+    obtain ⟨_, hker, hs⟩ := (over_iff_full l M).mp hm.1
+    have hMstable : M ≤ stablePart (Annihilator.ideal d) :=
+      le_stablePart hs hMA
+    have hSM : stablePart (Annihilator.ideal d) ≤ M := by
+      apply hm.2
+      apply (over_iff_full l (stablePart (Annihilator.ideal d))).mpr
+      refine ⟨?_, ?_, stablePart_stable (Annihilator.ideal d)⟩
+      · intro heq
+        apply Annihilator.proper d
+        apply top_unique
+        rw [← heq]
+        exact stablePart_le (Annihilator.ideal d)
+      · intro a ha
+        exact hMstable (hker ha)
+    exact le_antisymm hSM hMstable
+  · intro hEq
+    refine ⟨M, ⟨hm.1, fun _ hj _ => hm.2 hj⟩, ?_⟩
+    intro a ha
+    rw [← hEq] at ha
+    exact Annihilator.mem.mp (stablePart_le (Annihilator.ideal d) ha)
+
 end BMSZ.Theory.Paper.JAMS.Family
