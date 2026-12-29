@@ -2865,6 +2865,7 @@ import CombUnipotent.Annihilator.Extremal
 import CombUnipotent.Annihilator.PairWall
 import CombUnipotent.Annihilator.PacketBound
 import CombUnipotent.Annihilator.StrictAV
+import CombUnipotent.Annihilator.FirstDegree
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
