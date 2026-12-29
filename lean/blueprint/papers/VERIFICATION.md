@@ -12,6 +12,8 @@ are three different measures of progress.
 |---|---|---|
 | [#334](https://github.com/jiajunma/unipotentrepn/issues/334) | Shared migration checked | [Quotient towers](../../CombUnipotent/Theory/TowerFromPairs.lean) supply closure, source separation and length on the stated models. The tower set and its four fields are gone. The older application still needs its original smooth categories and pairs (#317). See #315 for the packet on the normalized smooth tower. |
 | [#312](https://github.com/jiajunma/unipotentrepn/issues/312) | Statement and reduction checked | [JAMS Theorem 2.1](../../CombUnipotent/Theory/JAMSUnitarity.lean) has no registration parameter. JAM1–JAM3 cover its matrix and ideal definitions and both equivalences. The independent import audit (4892137) also checked that the [unfinished proof](../../Drafts/JAMS21.lean) has exactly this type. Only the draft uses `sorryAx`. The ideal comparison (#313), linear (#320), unitary (#321) and classical proofs (#322) remain open under #19. |
+| [#333](https://github.com/jiajunma/unipotentrepn/issues/333) | Proved | [The action of the full group](../../CombUnipotent/Theory/JAMSFullGroupTests.lean) and [its invariant kernel](../../CombUnipotent/Theory/JAMSInvariantKernel.lean) include the determinant-negative orthogonal component and the determinant cover. The full center equals the fixed algebra in type A. In general only the inclusion of invariants in the center is asserted. |
+| [#345](https://github.com/jiajunma/unipotentrepn/issues/345) | Proved | [The type A kernel](../../CombUnipotent/Theory/JAMSLinearCentralKernel.lean), [Weyl orbit](../../CombUnipotent/Theory/JAMSLinearWeyl.lean) and [four rows](../../CombUnipotent/Theory/JAMSLinearRows.lean) use the upper triangular Verma module and half-neutral list in each valid dimension. The converse with the maximal annihilator is tracked in #358. |
 | [#313](https://github.com/jiajunma/unipotentrepn/issues/313) | Full-center theorem proved | [Duflo for the three matrix families](../../CombUnipotent/Theory/JAMSDuflo.lean) holds at every full central character (#353). [The stable ideal and annihilator test](../../CombUnipotent/Theory/JAMSFullKernel.lean) follow when the two kernels coincide. The actual characters and the even orthogonal invariant center still require comparison. |
 | [#321](https://github.com/jiajunma/unipotentrepn/issues/321) | Definite signatures proved | [Theorem 2.1 on the compact groups](../../CombUnipotent/Theory/JAMSCompact.lean) covers every partition for both phases when either index vanishes (#339). The verified equivalence leaves exactly the signatures with both indices positive. The general ideal comparison remains in #313. |
 | [#316](https://github.com/jiajunma/unipotentrepn/issues/316) | Head, projection and upper estimates checked | The [native head](../../CombUnipotent/Howe/ProjectionHead.lean), [kernel and transport](../../CombUnipotent/Howe/ProjectionIntegral.lean) and [twists](../../CombUnipotent/Howe/ProjectionPainted.lean) apply to the actual projection. [Stabilizer upper bounds](../../CombUnipotent/Howe/ProjectionEstimate.lean) hold throughout the full and integral towers, including zero outputs. [Initial cycles](../../CombUnipotent/Howe/ProjectionTiny.lean) and [differentiation](../../CombUnipotent/Howe/ProjectionDerivatives.lean) are proved. The [terminal support criterion](../../CombUnipotent/Howe/ProjectionTerminal.lean) reduces the lower estimate to meeting the predicted points on the last integral action alone. The [central test](../../CombUnipotent/Howe/ProjectionCentral.lean) retains the infinitesimal character and primitive ideal inputs. See #16, #17, #173 and #19. |
@@ -147,6 +149,20 @@ are unconditional. The representation count requires the hypotheses of C-2.27.
 The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
+
+GJM1–GJM11 and GJM14–GJM15 cover 188 declarations in 51 modules
+of the JAMS (2.1) comparison (#333 and #345). Job 4893412 checked the
+162 theorem types against their statements, the transitive axiom audit
+and all 188 blueprint references on 1b6a2ea9e1cd. The 142 Kimi proofs
+and 20 Codex takeovers are attributed to the original commits.
+
+The table counts only the retained declarations. A module name also used
+by #340 was changed to JAMSAdjointGenerators. GJM14 covers its affected
+imports and the final applications. After the upstream merge GJM15 covers
+eight more modules with changed dependencies. The remaining import closures
+were compared byte for byte. GJM12 is superseded in full. GJM13 was
+withdrawn before it started. The four central character statements still
+require the separate ideal and differential comparisons in #313.
 
 At cb63e1ff79, HWT1–HWT3 cover the [tower migration](../src/chapters/good_coinvariant.tex)
 in #334. The tower is the actual Hausdorff quotient of the given models.
@@ -401,6 +417,19 @@ kind, statement specification, projection owner, type hash and axioms.
 | GZ07 | 45f68e12d1aa | 3 | 28 | Exponential character, intertwining and connectivity. Fresh job 4892505, request 32efc0bbcb1b43169e9cf073569a4af5. |
 | GZ08 | 9ae44a74a3e1 | 2 | 8 | Adjoint exponential and principal projection. Fresh job 4892680, request 91ff6571fd5f40c59fbc70de2c7b0061. |
 | GZ09 | 8cfd8979e5d9 | 1 | 2 | The global and local determinant-one criteria. Fresh job 4892879, request cbff8f1afa4d4f9a8081a6f71c52cc1b. |
+| GJM1 | e6d421d30dc1 | 1 | 1 | Finite-dimensional scalar curves in the enveloping algebra. Fresh job 4892493, request 4539a482463440f3b8521055f34eb7a8. |
+| GJM2 | 4b993796a5d5 | 1 | 2 | The determinant cover and its projection data. Fresh job 4892519, request 3b093d9d49bc45bfbd82349e4be1fe15. |
+| GJM3 | 691518bb067f | 3 | 16 | Matrix isometries, their group law and surjectivity of the cover projection. Fresh job 4892606, request 59c18608f3554b75a0272b19e4d0e6b1. |
+| GJM4 | 91ded23a33d2 | 1 | 2 | The matrix-to-endomorphism coordinates in type A. Fresh job 4892687, request 232c822374dc4b80acbb9be52535a5d6. |
+| GJM5 | 60266ed78e67 | 5 | 23 | The group action, matrix exponential and product rule on scalar curves. Fresh job 4892701, request acdd2870ebc64c35a789e9d406a9b3f1. |
+| GJM6 | 4b2475beafa3 | 5 | 12 | One-parameter action, dual separation and matrix columns. Fresh job 4892755, request e4d993c631d342eabde40e5b7fa4c39e. |
+| GJM7 | 693680afdd3f | 5 | 17 | Image on Lie generators, determinant fibres and root counts. Fresh job 4892798, request 8b53c802b08247c1920a37d01342a079. |
+| GJM8 | 79f44a2dcb87 | 3 | 10 | The exponential lines and the type A Lie and algebra equivalences. Fresh job 4892839, request 36be45cf48f74da8bc997a02f3c72f83. |
+| GJM9 | d5f857877cdd | 5 | 18 | A determinant-negative isometry, projected coordinates and cyclic central characters. Fresh job 4892892, request 78547b1a1eb24ba0b42792ab1dd21a6e. |
+| GJM10 | 71c20f100ee9 | 1 | 4 | Translation of the exponential orbit. Fresh job 4892966, request fe7efc9150e1486999d676b534719335. |
+| GJM11 | 6053f057fe33 | 2 | 10 | Descent of cyclic relations and half-neutral strings. Fresh job 4893021, request 601c5496f8e14bb98ac07f16d453f867. |
+| GJM14 | f966a64652f0 | 11 | 45 | Renamed adjoint generators, fixed center and kernel, determinant cover and four type A character applications. Fresh job 4893280, request 03d925ab826e492d8f705771636a7c46. |
+| GJM15 | 1b6a2ea9e1cd | 8 | 28 | Cartan coordinates, rho, Verma presentations, the full type A character and its Weyl orbit after dependency changes. Fresh job 4893280, request d5265cb1cbd947129437b0a29cf40d7f. |
 | AC36 | ef7c0c48de | 6 | 27 | [AC05](AC.md#ac05-the-two-support-conditions), lifting both Noetherian conditions through a regular central parameter in positive grading. Fresh job 4893020, request cdf1a4fa7ab949e1a574d3e5c78351fc. |
 | AC35 | b62df33279 | 2 | 12 | [AC02–AC04](AC.md#ac02-leading-terms-and-the-full-quotient), restricted generators and weighted quotient comparison given equality of the relation spaces. Fresh job 4892907, request 9a2c1273562a4c77bc27e909b0f9b54e. |
 | AC34 | 22560a9636 | 4 | 20 | [AC05](AC.md#ac05-the-two-support-conditions), even full tangent dimension and codimension two for every proper nilpotent boundary. Fresh job 4892788, request 98693c5f3440415ba6dabf4d2968b8d2. |
