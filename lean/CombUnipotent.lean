@@ -5512,6 +5512,7 @@ import CombUnipotent.Theory.GoodIntegralActualDistributionLimits
 import CombUnipotent.Theory.ClassicalBridgePrimitive
 import CombUnipotent.Theory.GoodIntegralOscillatorCWHeckeCriterion
 import CombUnipotent.Theory.MixedBoundOrbitStage
+import CombUnipotent.BVDual
 import CombUnipotent.Theory.TypeAPaperRank
 import CombUnipotent.Theory.WavefrontBoundaryStrict
 import CombUnipotent.Theory.WavefrontExponentialCommon
