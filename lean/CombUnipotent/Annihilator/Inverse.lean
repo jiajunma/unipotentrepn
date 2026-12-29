@@ -77,10 +77,10 @@ variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Wei
   [N : BMSZ.LocalAssumptions.VermaNumbers Z]
 
 omit H in
-include A N in
+include N in
 theorem direct_support (q : Q.Q) (u v : R.weyl) (e : Z.mult (lam+q.val) u v ≠ 0) :
     u⁻¹ * v ∈ R.integralGroup lam :=
-  Q.transfer A.geometry lam q u v (N.linkage _ _
+  Q.transfer R.root_geometry lam q u v (N.linkage _ _
     (List.count_pos_iff.mp (Nat.pos_of_ne_zero e)))
 
 include N in
@@ -88,13 +88,13 @@ include N in
 theorem inverse_span (u : R.weyl) (s : Set R.weyl)
     (hs : ∀ v, u⁻¹ * v ∈ R.integralGroup lam → v ∈ s) :
     Z.irreducible P c lam u ∈ Submodule.span ℤ ((Z.basis P c lam).b '' s) := by
-  have := A.geometry.finite
-  let p := (Q.regular lam A.geometry).choose
-  have hr := (Q.regular lam A.geometry).choose_spec.1
+  have := R.root_geometry.finite
+  let p := (Q.regular lam R.root_geometry).choose
+  have hr := (Q.regular lam R.root_geometry).choose_spec.1
   let ev : Coh (P.system c.χ lam) →ₗ[ℂ] KGroup I :=
     (chart (P.invariant c lam A.centre.2 T.invariantCharacters)).value p
   have hi : Function.Injective ev := Chart.injective _
-    (P.injective c lam A.geometry A.centre.2 T.invariantCharacters C.orbits
+    (P.injective c lam R.root_geometry A.centre.2 T.invariantCharacters C.orbits
       (fun i ↦ (Y.simple i).1) p hr)
   let S := Submodule.span ℤ ((Z.basis P c lam).b '' s)
   let U := S.map (ev.restrictScalars ℤ)
@@ -110,7 +110,7 @@ theorem inverse_span (u : R.weyl) (s : Set R.weyl)
     refine ⟨l,hl,fun i hi ↦ ?_⟩
     obtain ⟨v,hv,rfl⟩ := hh i hi
     have hm : w⁻¹ * v ∈ R.integralGroup lam :=
-      Q.transfer A.geometry lam p w v (N.linkage _ _
+      Q.transfer R.root_geometry lam p w v (N.linkage _ _
         (hl.mem_iff.mpr (List.mem_cons_of_mem _ hi)))
     exact ⟨v,by simpa [A₀,mul_assoc] using (R.integralGroup lam).mul_mem h hm,hv,rfl⟩
   obtain ⟨x,hx,he⟩ := hx

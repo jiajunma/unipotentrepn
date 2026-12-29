@@ -77,7 +77,7 @@ theorem weighted_upper (f : FiniteReal X) (L : TwoSidedIdeal D.U)
     (G := R.integralGroup lam) (B := Q.wall lam q) (H := R.weyl)
     (σ := (Z.basis P c lam).action) (τ := Standards.rightAction P c lam)
     (U.product.integralAction c lam) (Z.irreducible P c lam) u.val
-    (finite_over c lam q f L) H.geometry.finite (U.finite c lam f) (Q.wall lam q).subtype
+    (finite_over c lam q f L) R.root_geometry.finite (U.finite c lam f) (Q.wall lam q).subtype
     E A'
   exact bound hs (U.product.evalAt c lam q) (U.product.wall_fixed c lam q)
     (fun i : over c lam q X L ↦ irrBasis J i.val)

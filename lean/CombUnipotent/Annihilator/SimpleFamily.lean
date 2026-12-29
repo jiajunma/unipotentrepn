@@ -35,12 +35,12 @@ def atRegular (p : Q.Q) (hr : R.RegularWeight (lam+p.val)) :
   let ev : Coh (P.system c.χ lam) →ₗ[ℂ] KGroup I :=
     (chart (P.invariant c lam A.centre.2 T.invariantCharacters)).value p
   have hb := Z.regular_evaluation P c lam A.centre.2 T.invariantCharacters (H.tensor P)
-    A.geometry (H.classification c) H.triangular C.orbits p hr
+    R.root_geometry (H.classification c) H.triangular C.orbits p hr
   have hi : Function.Injective ev := Chart.injective _ hb.1
-  let j := Z.orbit c A.geometry (H.classification c) _ hr
+  let j := Z.orbit c R.root_geometry (H.classification c) _ hr
   have he : LinearMap.range ev = basal (irrBasis I) (Set.range j) := by
     unfold j
-    rw [← Z.block c A.centre.2 A.geometry (H.classification c) _ hr]
+    rw [← Z.block c A.centre.2 R.root_geometry (H.classification c) _ hr]
     apply le_antisymm
     · rintro _ ⟨x,rfl⟩
       exact x.prop.1 p
@@ -62,7 +62,7 @@ theorem atRegular_coord (p : Q.Q) (hr : R.RegularWeight (lam+p.val)) (v : R.weyl
     (((Z.atRegular P c lam p hr).val u).val p) (Z.label (v.val (lam+p.val)))
   rw [(Z.atRegular P c lam p hr).prop,simple,Basis.repr_self_apply,Basis.repr_self_apply]
   have e : Z.label (u.val (lam+p.val)) = Z.label (v.val (lam+p.val)) ↔ u = v :=
-    (Z.orbit c A.geometry (H.classification c) _ hr).injective.eq_iff
+    (Z.orbit c R.root_geometry (H.classification c) _ hr).injective.eq_iff
   simp only [e]
 
 include H in
@@ -96,15 +96,15 @@ theorem same (p q : Q.Q) (hr : R.RegularWeight (lam+p.val))
 
 /-- The simultaneous basis of (3.5). -/
 def irreducible : Basis R.weyl ℂ (Coh (P.system c.χ lam)) :=
-  (Z.atRegular P c lam (Q.regular lam A.geometry).choose
-    (Q.regular lam A.geometry).choose_spec.1).val
+  (Z.atRegular P c lam (Q.regular lam R.root_geometry).choose
+    (Q.regular lam R.root_geometry).choose_spec.1).val
 
 include N in
 theorem eq_3_5 (u : R.weyl) (q : Q.Q) (hr : R.RegularWeight (lam+q.val))
     (hd : R.DominantWeight (lam+q.val)) :
     (Z.irreducible P c lam u).val q = Z.simple (u.val (lam+q.val)) := by
   unfold irreducible
-  rw [Z.same P c lam _ q _ (Q.regular lam A.geometry).choose_spec.2 hr hd]
+  rw [Z.same P c lam _ q _ (Q.regular lam R.root_geometry).choose_spec.2 hr hd]
   exact (Z.atRegular P c lam q hr).prop u
 
 include N in
@@ -112,8 +112,8 @@ theorem unique_3_5 (u : R.weyl) (x : Coh (P.system c.χ lam))
     (hx : ∀ q : Q.Q, R.RegularWeight (lam+q.val) → R.DominantWeight (lam+q.val) →
       x.val q = Z.simple (u.val (lam+q.val))) :
     x = Z.irreducible P c lam u := by
-  obtain ⟨q,hr,hd⟩ := Q.regular lam A.geometry
-  apply P.injective c lam A.geometry A.centre.2 T.invariantCharacters C.orbits
+  obtain ⟨q,hr,hd⟩ := Q.regular lam R.root_geometry
+  apply P.injective c lam R.root_geometry A.centre.2 T.invariantCharacters C.orbits
     (fun i ↦ (Y.simple i).1) q hr
   exact Subtype.ext ((hx q hr hd).trans (Z.eq_3_5 P c lam u q hr hd).symm)
 
@@ -121,7 +121,7 @@ omit N in
 /-- Direct composition coefficients at the chosen anchor. -/
 theorem direct (u v : R.weyl) :
     (Z.irreducible P c lam).coord v ((Z.basis P c lam).b u) =
-      (Z.mult (lam+(Q.regular lam A.geometry).choose.val) u v : ℂ) := by
+      (Z.mult (lam+(Q.regular lam R.root_geometry).choose.val) u v : ℂ) := by
   rw [irreducible,Z.atRegular_coord,Z.read_verma]
 
 

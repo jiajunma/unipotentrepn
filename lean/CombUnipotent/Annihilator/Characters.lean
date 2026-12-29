@@ -91,9 +91,8 @@ open Counting.Continuation.AV
 
 variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 
-/-- External inputs to the passage from characters to shifts. -/
+/-- The remaining centre input. Root geometry is proved on each flag. -/
 class RootAndCentre (R : B.Roots) : Prop where
-  geometry : RootGeometry R
   centre : CentreTheorem R
 
 class FiniteCharacters (T : Tensors Q) : Prop where

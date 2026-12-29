@@ -63,7 +63,7 @@ include W Top BG in
 theorem lemma_4_8 (k : R.weyl) (g : R.integralGroup lam) :
     ∀ x ∈ U.doubleSpan c lam Z P q hr hd k,
       U.product.integralAction c lam g x ∈ U.doubleSpan c lam Z P q hr hd k := by
-  have := H.geometry.finite
+  have := R.root_geometry.finite
   let : Fintype (R.integralGroup lam) := Fintype.ofFinite _
   rw [doubleSpan,selected_eq]
   exact (U.projectives c lam Z P q hr hd).lemma_4_8 k g
@@ -74,7 +74,7 @@ def doubleAction (k : R.weyl) :=
 
 /-- Proposition 4.10 in the original family spaces. -/
 def prop_4_10 (h : FiniteReal X) (k : R.weyl) :=
-  letI := H.geometry.finite
+  letI := R.root_geometry.finite
   letI : Fintype (R.integralGroup lam) := Fintype.ofFinite _
   letI := finite_labels c lam h q
   (U.projectives c lam Z P q hr hd).on_subspace k
@@ -104,7 +104,7 @@ theorem lemma_4_12 (i : labels X c lam q) :
     ∃! L : Set R.weyl, (∃ k, L = Z.doubleCell P c lam k) ∧
       ∀ j ∈ cell (V := Coh (U.product.system c.χ lam)) (U.product.integralAction c lam)
         (U.regularBasis c lam Z P q hr) i, matchedCell c lam Z P q hr hd j ⊆ L := by
-  have := H.geometry.finite
+  have := R.root_geometry.finite
   let : Fintype (R.integralGroup lam) := Fintype.ofFinite _
   exact (U.projectives c lam Z P q hr hd).lemma_4_12 i
 
