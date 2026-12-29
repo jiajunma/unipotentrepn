@@ -3127,6 +3127,7 @@ import CombUnipotent.Annihilator.Evaluation
 import CombUnipotent.Annihilator.Sublattice
 import CombUnipotent.Annihilator.RealCategory
 import CombUnipotent.Annihilator.Multiplicities
+import CombUnipotent.Annihilator.WallMinimum
 import CombUnipotent.Annihilator.SimpleFamily
 import CombUnipotent.Annihilator.Integral
 import CombUnipotent.Annihilator.ComparisonMatrix

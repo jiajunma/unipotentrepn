@@ -1420,6 +1420,31 @@
   inverse now give edges in the left cell relation.
 \end{proof}
 
+\begin{lemma}[Existence of a surviving lift]
+  \label{lem:av_wall_minimum}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.on_wall, BMSZ.Counting.Continuation.AV.Flag.Roots.wall_minimum, BMSZ.Counting.Continuation.AV.Flag.Roots.negative_on_simples}
+  \leanok
+  \uses{def:av_composition,lem:av_root_images,lem:av_dominance,thm:av_root_geometry}
+  For $\nu=\lambda+q$ in any of the prescribed lattices translated
+  by $\lambda$, every fibre of $w\mapsto w\nu$ contains an element
+  $v$ whose descent set is disjoint from the wall group. Such a
+  $v$ sends each vanishing simple integral root to a negative root.
+  Existence holds without assuming dominance of $\nu$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take a regular dominant root lattice direction $x$. In a fixed
+  fibre minimize the real invariant pairing of $vx$ with $x$.
+  A reflection about $\alpha$ fixes $\nu$ exactly when
+  $\nu(\alpha^\vee)=0$, since $\alpha$ is nonzero. In that case
+  replacing $v$ with $vs_\alpha$ stays in the fibre and subtracts
+  $x(\alpha^\vee)$ times the pairing of $v\alpha$ with $x$.
+  For positive $\alpha$ this integer is positive, so $v\alpha$
+  cannot be positive. Conversely, disjointness applied to a
+  vanishing simple integral reflection excludes its positive
+  image, and the root image theorem gives the negative sign.
+\end{proof}
+
 \begin{lemma}[Evaluation on the wall, Counting 3.15]
   \label{lem:av_singular}
   \lean{BMSZ.Counting.Continuation.AV.Standards.atWall_coord, BMSZ.Counting.Continuation.AV.Standards.live_labels, BMSZ.Counting.Continuation.AV.Standards.simple_block, BMSZ.Counting.Continuation.AV.Standards.lemma_3_15, BMSZ.Counting.Continuation.AV.Standards.killed}
