@@ -3672,3 +3672,72 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   with $h(p)=p(L)$. It gives both the required neighbourhood
   and the assertion on the image.
 \end{proof}
+
+\subsection{Polynomial recovery of the flag}
+\label{sec:eigenflag_polynomial_plane}
+
+\begin{lemma}
+  \label{lem:eigenflag_plane_operator}
+  \lean{BMSZ.Orbit.Eigenflag.plane_operator, BMSZ.Orbit.Eigenflag.incidence.shift_perp, BMSZ.Orbit.Eigenflag.incidence.end_middle, BMSZ.Orbit.Eigenflag.incidence.operator_mem, BMSZ.Orbit.Eigenflag.incidence.operator_eq}
+  \lean{BMSZ.Orbit.Eigenflag.plane_numerator, BMSZ.Orbit.Eigenflag.incidence.numerator_line, BMSZ.Orbit.Eigenflag.incidence.numerator_eq, BMSZ.Orbit.Eigenflag.incidence.numerator_attained}
+  \leanok
+  \uses{thm:eigenflag_plucker_reconstruction}
+  Write $Y=T+A$ and let $n$ be the length of the middle
+  column list. For every incident plane $P$ the operator
+  \[
+     Q=Y^n(Y+sI)
+  \]
+  sends $V$ into $P$ and restricts to $2s^{n+1}I$ there.
+  For a normalized representative $p$ of $P$ with $p(L)=1$
+  and a tuple $W$ of $\kappa$ vectors, put
+  $q_W=\operatorname{pl}(QW)$. Then $q_W=q_W(L)p$.
+  For $s\ne0$ there exists $W$ with $q_W=p$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Skew adjunction and the positive eigenvalue on $P$ put
+  $(Y+sI)V$ in $P^\perp$. The bound on the $n$th residual
+  rank is zero. Hence $Y^n(P^\perp)\subset P$, also for
+  $n=0$. Restriction to $P$ gives the asserted scalar by
+  direct multiplication. The columns $QW$ lie in $P$, so
+  change of frame gives the identity, even for dependent
+  columns. At a nonzero parameter take the normalized frame
+  divided by $2s^{n+1}$ for $W$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_numerator_polynomial}
+  \lean{BMSZ.Orbit.Eigenflag.plucker_polynomial_at, BMSZ.Orbit.Eigenflag.bracket_span, BMSZ.Orbit.Eigenflag.plucker_polynomial}
+  \lean{BMSZ.Orbit.Eigenflag.eval_base_pair, BMSZ.Orbit.Eigenflag.operator_polynomial, BMSZ.Orbit.Eigenflag.numerator_polynomial}
+  \leanok
+  Every linear coordinate of $q_W$ is a polynomial in $A,s$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The entries of the columns are polynomial by multiplication
+  and addition. Evaluation of $q_W$ on any tuple of covectors
+  is a determinant of polynomial entries. These evaluations
+  span the full dual of the finite-dimensional space of
+  alternating tensors since their common kernel is zero.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_recover_slice}
+  \lean{BMSZ.Orbit.Eigenflag.flag_slice_data, BMSZ.Orbit.Eigenflag.slice_numerator, BMSZ.Orbit.Eigenflag.slice_pivot}
+  \lean{BMSZ.Orbit.Eigenflag.slice_coordinate, BMSZ.Orbit.Eigenflag.coordinate_relation, BMSZ.Orbit.Eigenflag.recover_slice_coordinates}
+  \leanok
+  \uses{lem:eigenflag_plane_operator,lem:eigenflag_numerator_polynomial,lem:eigenflag_reduced_slice}
+  Fix a point on the normalized slice with nonzero parameter.
+  For the tensor coordinates $z_i$ there are base polynomials
+  $d$ and $f_i$ such that $d=1$ at the given base point and
+  $d z_i=f_i$ in the coordinate ring of the entire slice.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose $W$ at the given point by
+  Lemma~\ref{lem:eigenflag_plane_operator} and keep it fixed.
+  Use $d=q_W(L)$ and the coordinates of $q_W$ for $f_i$.
+  The identity $q_W=q_W(L)p$ holds on the whole slice, even
+  where $d$ vanishes. Its coordinate equations thus belong
+  to the vanishing ideal defining the ring.
+\end{proof}
