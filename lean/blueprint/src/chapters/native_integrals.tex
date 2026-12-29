@@ -1132,3 +1132,161 @@ arbitrary positive constants.
   Definition~6.9 supplies a witness for Lemma~\ref{lem:native_first}.
   This proof uses no registered theorem about full lifts.
 \end{proof}
+
+\section{Bounds independent of a representing vector}
+
+Suppose the source is unitarizable. In Theorem~6.15 the dual
+may be given before choosing a unitary form. In this section
+write $J$ for its pairing and $F$ for an invariant inner product.
+When $F(x,y)=J(y,v)$ for every $y$, Definition~6.14 gives an
+estimate involving $v$. Extending the positive form requires an
+estimate controlled by the original topology of $x$ alone.
+
+\begin{lemma}[Cartan mass on the covers]
+  \label{lem:native_mass}
+  \lean{BMSZ.Analysis.SectionTen.PolarBound.det_weighted, BMSZ.Analysis.SectionTen.PolarBound.diag, BMSZ.Analysis.SectionTen.PolarBound.volume}
+  \lean{BMSZ.Analysis.SectionTen.PolarBound.volume_pos, BMSZ.Analysis.SectionTen.PolarBound.volume_le, BMSZ.Analysis.SectionTen.PolarBound.det_middle}
+  \lean{BMSZ.Analysis.SectionTen.PolarBound.entries, BMSZ.Analysis.SectionTen.PolarBound.change_frames, BMSZ.Analysis.SectionTen.PolarBound.volume_mul}
+  \lean{BMSZ.Analysis.SectionTen.PolarBound.weights, BMSZ.Analysis.SectionTen.PolarBound.matrix, BMSZ.Analysis.SectionTen.PolarBound.matrix_continuous}
+  \lean{BMSZ.Analysis.SectionTen.PolarBound.matrix_axis, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.mass_inverse, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.mass_triangle}
+  \leanok
+  \uses{lem:native_radial}
+  For the actual polar coordinates put
+  $m(g)=\sum_i|t_i(g)|$. There is $b\geq0$ such that
+  $m(g^{-1})=m(g)$ and
+  $m(gh)\leq b+m(g)+m(h)$ for all $g,h$, including rank zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In a single fixed basis write the matrices of $g,h,gh$
+  as products of two compact factors with a positive diagonal
+  factor between them. For diagonal entries $a_i$ put
+  $V(a)=\prod_i\max(1,a_i)$. For the diagonal of the product
+  use $V(c)\leq\det(1+\operatorname{diag}(c))$.
+  Changing compact frames reduces the middle determinant to
+  $K+\operatorname{diag}(a)L\operatorname{diag}(a')$ with compact
+  $K,L$. Its entries are bounded by a fixed constant times
+  $\max(1,a_i)\max(1,a'_j)$. Expand by permutations. Compactness
+  also bounds the outer determinants. This gives
+  $V(c)\leq C V(a)V(a')$. Opposite weights in the defining
+  representation give $\log V(a)=2\alpha m(g)$. Use the same
+  polar coordinates for each lift of a matrix.
+\end{proof}
+
+\begin{lemma}[Absolute double averages]
+  \label{lem:native_mean_square}
+  \lean{BMSZ.Analysis.Positive.absolutePhase, BMSZ.Analysis.Positive.absolutePhase_le, BMSZ.Analysis.Positive.absolutePhase_mul}
+  \lean{BMSZ.Analysis.Positive.square_average, BMSZ.Analysis.Positive.compactMean_cont, BMSZ.Analysis.Positive.compactMean_int}
+  \lean{BMSZ.Analysis.Positive.compactPair, BMSZ.Analysis.Positive.doubleMean, BMSZ.Analysis.Positive.doubleMean_cont}
+  \lean{BMSZ.Analysis.Positive.compactPair_identity, BMSZ.Analysis.Positive.absCoeff, BMSZ.Analysis.Positive.absCoeff_cont}
+  \lean{BMSZ.Analysis.Positive.UnitaryForm.doubleMean_sq, BMSZ.Analysis.Positive.bound_of_sq}
+  \leanok
+  \uses{lem:native_conjugate}
+  Let $A_x(g)$ be the double average of
+  $|F(x,\pi(k g l)x)|$ over $K\times K$ with probability Haar
+  measure. Then
+  \[
+    A_x(g)^2\leq F(x,x)\int_K A_x(g^{-1}kg)\,dk.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the Hilbert completion multiply each orbit vector by the
+  conjugate phase of its coefficient, taking zero at zeros.
+  Apply Cauchy--Schwarz to the vector integral and expand its
+  squared norm. Drop both phases after taking absolute values.
+  Invariance replaces the two orbit parameters by their quotient.
+  Integrating out one compact translation and inverting one outer
+  coordinate gives the displayed average.
+\end{proof}
+
+\begin{lemma}[Uniform bound after averaging]
+  \label{lem:native_mean_bound}
+  \lean{BMSZ.Analysis.Positive.MeanMajorant, BMSZ.Analysis.Positive.UnitaryForm.doubleMean_bound, BMSZ.Analysis.Positive.radial_mean_integral}
+  \lean{BMSZ.Analysis.Positive.UnitaryForm.radial_bound}
+  \leanok
+  \uses{lem:native_mean_square}
+  Let $B$ be positive, continuous and bi-invariant under $K$, with
+  $\int_K B(g^{-1}kg)\,dk\leq B(g)^2$.
+  If $|F(x,\pi(g)x)|\leq c_xB(g)$, then
+  $A_x(g)\leq F(x,x)B(g)$. For any nonnegative continuous
+  bi-invariant weight $Z$ with $ZB$ integrable, the integral of
+  $Z(g)|F(x,\pi(g)x)|$ is at most $F(x,x)\int ZB$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The supremum $L$ of $A_x/B$ is finite by the initial bound.
+  Substitution into Lemma~\ref{lem:native_mean_square} gives
+  $L^2\leq F(x,x)L$, including $L=0$. Integrate the resulting
+  estimate. Fubini applies by the original bound with $c_x$.
+  Left and right Haar invariance remove the compact translations.
+\end{proof}
+
+\begin{lemma}[Strict decrease of the exponent]
+  \label{lem:native_damped}
+  \lean{BMSZ.Analysis.IsBounded.spend, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.decay, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.decay_pos}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.decay_cont, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.decay_compact, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.damped}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.damped_cont, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.damped_pos, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.damped_compact}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.spend, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.decay_add, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.decay_lower}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.decay_two, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.decay_damped, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.damped_square}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.damped_spherical}
+  \leanok
+  \uses{lem:native_radial}
+  Write $Z_t(g)=\exp(-\alpha t m(g))$ and
+  $B_t=Z_t\Xi$. A $\mu$-bounded pairing admits, for every
+  $\eta<\mu$, a bound by $C p(x)q(v)B_\eta(g)$ with continuous
+  seminorms. The function $Z_N B_\eta$ is integrable when
+  $N+\eta>\nu'$. Both $B_\eta^2$ and $B_\eta\Xi$ are integrable
+  when $\eta>0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Absorb the radial polynomial by the exponential with rate
+  $\alpha(\mu-\eta)>0$ and compare the hyperbolic and exponential
+  weights, allowing either sign of $\mu$. Use Lemma~6.3 on
+  $Z_{\nu'}$ and apply Lemma~6.4 to $\Xi^2$ with the remaining
+  strictly positive exponent. The last two assertions use the
+  exponents $2\eta$ and $\eta$.
+\end{proof}
+
+\begin{lemma}[Nonpositive witnesses]
+  \label{lem:native_diagonal}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.decay_triangle, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.spherical_weight_bound, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.damped_mean}
+  \lean{BMSZ.Analysis.Positive.DiagonalBound, BMSZ.Analysis.Positive.UnitaryForm.diagonalBound, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.nonpositive_diagonal}
+  \leanok
+  \uses{lem:native_mass,lem:native_mean_bound,lem:native_damped}
+  Suppose $\nu'-N<\mu\leq0$ and $J$ is $\mu$-bounded.
+  For all $x,v$ with $F(x,y)=J(y,v)$ for every $y$, the integral
+  \[
+    \int Z_N(g)|F(x,\pi(g)x)|\,dg
+  \]
+  converges and is bounded by $C p(x)^2$ with $p$ continuous
+  and independent of $v$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose $\nu'-N<\eta<\mu$. With $b$ as above use
+  $B=\exp(-\alpha\eta b) B_\eta$. Since $\eta<0$, the mass
+  triangle inequality together with the product formula for
+  $\Xi$ gives the mean inequality for $B$. Apply
+  Lemma~\ref{lem:native_mean_bound} with $Z=Z_N$. The norm
+  from $F$ is a continuous seminorm on the smooth space.
+\end{proof}
+
+\begin{lemma}[Spherical convolution]
+  \label{lem:native_spherical_convolution}
+  \lean{BMSZ.Analysis.Positive.XiFormula.convolution}
+  \leanok
+  \uses{lem:native_radial}
+  If $f$ is continuous, nonnegative, left $K$-invariant and
+  $f\Xi$ is integrable, then $(g,h)\mapsto f(g)f(gh)\Xi(h)$
+  is integrable.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Consider $f(g)f(t)\Xi(g^{-1}kt)$. The integral over $k$ is
+  $(f\Xi)(g)(f\Xi)(t)$ by the spherical product formula.
+  Thus at least one compact translate is integrable on $G^2$.
+  Translate $t$ back using left invariance and set $t=gh$.
+  This permits the positive witness argument at $N=\nu'$.
+\end{proof}
