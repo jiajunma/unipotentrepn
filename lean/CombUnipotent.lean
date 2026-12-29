@@ -2375,6 +2375,17 @@ import CombUnipotent.Theory.JAMSUpperMatrices
 import CombUnipotent.Theory.JAMSUpperMaximal
 import CombUnipotent.Theory.JAMSUpperProjection
 import CombUnipotent.Theory.JAMSUpperSolvable
+import CombUnipotent.Theory.JAMSEntryWeight
+import CombUnipotent.Theory.JAMSFiniteSystem
+import CombUnipotent.Theory.JAMSMatrixRoots
+import CombUnipotent.Theory.JAMSOppositeWeight
+import CombUnipotent.Theory.JAMSPositiveSystem
+import CombUnipotent.Theory.JAMSRootEntries
+import CombUnipotent.Theory.JAMSRootLaws
+import CombUnipotent.Theory.JAMSRootNonvanishing
+import CombUnipotent.Theory.JAMSRootPair
+import CombUnipotent.Theory.JAMSRootSupport
+import CombUnipotent.Theory.JAMSRootTrace
 import CombUnipotent.Theory.JAMSDiagonalElements
 import CombUnipotent.Theory.JAMSDiagonalModel
 import CombUnipotent.Theory.JAMSGramProducts
