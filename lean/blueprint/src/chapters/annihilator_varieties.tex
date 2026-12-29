@@ -932,6 +932,7 @@
   variety in the cutoff.
 \end{proposition}
 \begin{proof}
+  \leanok
   Take the union only after adding the coefficients of
   equal labels. The union test for a finite composition
   series gives the first assertion. For any set $S$ the
@@ -959,6 +960,7 @@
   simple span.
 \end{lemma}
 \begin{proof}
+  \leanok
   Choose a separating regular translate $\eta$.
   Apply the orbit character for $\eta-\mu$ to the zero
   value at $\mu$ and project to the block of $\eta$.
@@ -986,6 +988,7 @@
   admit arbitrary subsets of $\mathfrak g^*$.
 \end{proposition}
 \begin{proof}
+  \leanok
   The full stabilizer of the point lies in the integral
   Weyl group by the root lattice stabilizer property.
   The two class spans have a common simple basis, so
@@ -1009,6 +1012,7 @@
   $\operatorname{Ann}M\subseteq\operatorname{Ann}N$.
 \end{lemma}
 \begin{proof}
+  \leanok
   Start with $a\in\operatorname{Ann}M$. The polynomial
   $\exp(t\operatorname{ad} f)a$ exists by the same
   argument as for ideal stability. Every coefficient
@@ -1018,4 +1022,123 @@
   on $N$ and kills the image of $M$. Clear denominators
   and use injectivity. This also handles a nonzero
   kernel of the given localization map.
+\end{proof}
+
+\section{Left order on actual annihilators}
+
+\begin{definition}[Two-term complexes and highest weight representatives]
+  \label{def:av_twist}
+  \lean{BMSZ.Counting.Continuation.AV.RootLift, BMSZ.Counting.Continuation.AV.RootComplex, BMSZ.Counting.Continuation.AV.Standards.Twisting, BMSZ.LocalAssumptions.Twisting, BMSZ.LocalAssumptions.Duflo, BMSZ.Counting.Continuation.AV.Flag.Roots.simples, BMSZ.Counting.Continuation.AV.Flag.Roots.Generated, BMSZ.Counting.Continuation.AV.RootComplex.euler, BMSZ.Counting.Continuation.AV.Standards.TwistExistence, BMSZ.Counting.Continuation.AV.Standards.TwistAdditivity, BMSZ.Counting.Continuation.AV.Standards.TwistVerma, BMSZ.Counting.Continuation.AV.Standards.DufloAt, BMSZ.LocalAssumptions.Twisting.generation, BMSZ.LocalAssumptions.Twisting.existence, BMSZ.LocalAssumptions.Twisting.additivity, BMSZ.LocalAssumptions.Twisting.verma, BMSZ.LocalAssumptions.Duflo.primitive}
+  \leanok
+  \uses{def:av_composition,lem:av_localized}
+  For an ambient simple positive root $\alpha$, choose
+  a negative root vector $f$ and an inner lift of its
+  reflection. For a simple or Verma module $M$ take
+  the kernel and cokernel of $M\to M_f$ and pull both
+  actions back by the lift. Use the class of the
+  cokernel minus that of the kernel.
+  The inputs are generation by simple reflections
+  (\#68), existence of these data (\#69), additivity
+  on a Verma composition series (\#70), and the
+  character computation $[M(\nu)]\mapsto[M(s\nu)]$
+  (\#71). These use all complex weights.
+  Duflo's assertion that every primitive ideal at
+  $\chi(\nu)$ is $\operatorname{Ann}L(w\nu)$ for
+  some $w$ is registered separately (\#72).
+\end{definition}
+
+\begin{lemma}[Counting 3.12 and 3.30, forward direction and stability]
+  \label{lem:av_left_order}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.ideal, BMSZ.Counting.Continuation.AV.Standards.Twisting.op, BMSZ.Counting.Continuation.AV.RootComplex.kernel_ann, BMSZ.Counting.Continuation.AV.RootComplex.cokernel_ann, BMSZ.Counting.Continuation.AV.RootComplex.euler_support, BMSZ.Counting.Continuation.AV.Standards.primitive, BMSZ.Counting.Continuation.AV.Standards.Twisting.on_standard, BMSZ.Counting.Continuation.AV.Standards.Twisting.stable, BMSZ.Counting.Continuation.AV.Standards.left_euler, BMSZ.Counting.Continuation.AV.Standards.ideal_stable, BMSZ.Counting.Continuation.AV.Standards.left_edge, BMSZ.Counting.Continuation.AV.Standards.left_le, BMSZ.Counting.Continuation.AV.Standards.cell_ann, BMSZ.Counting.Continuation.AV.Standards.stable_left}
+  \leanok
+  \uses{def:av_twist,lem:av_inner_stability,thm:av_simple_families,prop:av_one_point}
+  Evaluation of the ambient left action preserves the
+  subspace spanned by simples annihilated by a given
+  two-sided ideal. At a regular dominant parameter
+  left reachability implies inclusion of annihilators,
+  with the source ideal contained in the target.
+  In particular the actual cutoff of 3.27 is stable
+  under the left action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A two-sided ideal annihilating $M$ kills the
+  localization and both twisted terms by localization
+  and inner stability. Hence it kills all their
+  simple constituents. Additivity and the Verma
+  character calculation identify the resulting
+  Euler operator with the left action of the
+  reflection, after evaluation. Compare on the
+  coherent Verma basis and use generation.
+  Read each nonzero simple coefficient at a regular
+  dominant point. Inclusion is transitive and
+  reverses inclusion of the PBW zero sets.
+\end{proof}
+
+\begin{proposition}[Surjectivity in Counting 3.16 and a regular match in 4.6]
+  \label{prop:av_primitive_live}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.primitive_iff_live, BMSZ.Counting.Continuation.AV.Standards.integral_representative, BMSZ.Counting.Continuation.AV.Standards.real_match}
+  \leanok
+  \uses{def:av_twist,lem:av_singular,lem:av_comparison,lem:av_left_order,lem:av_scalar}
+  At a dominant point the primitive ideals over
+  its central character are precisely those of the
+  surviving labels in 3.15. At a regular dominant
+  point one can use an integral Weyl group label,
+  in particular for the annihilator of a simple
+  real pair module of Harish-Chandra class with
+  generalized character.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Duflo and choose the surviving representative
+  of the same weight using \#47. Each image has
+  the correct character and is primitive by simplicity.
+  At a regular point move into the integral summand
+  within a left cell. For the real pair first take a
+  simple differentiated quotient with unchanged ideal.
+  The polynomial criterion of 3.16 is separate.
+\end{proof}
+
+\begin{lemma}[Specialization of left order, Counting 3.17--3.19]
+  \label{lem:av_wall_order}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.wallIdeal, BMSZ.Counting.Continuation.AV.span_reach, BMSZ.Counting.Continuation.AV.Standards.ideal_ne_top, BMSZ.Counting.Continuation.AV.Standards.wall_live, BMSZ.Counting.Continuation.AV.Standards.wall_test, BMSZ.Counting.Continuation.AV.Standards.wall_edge, BMSZ.Counting.Continuation.AV.Standards.wall_le, BMSZ.Counting.Continuation.AV.Standards.span_to_ideal, BMSZ.Counting.Continuation.AV.Standards.wall_ann, BMSZ.Counting.Continuation.AV.Standards.survives_cell, BMSZ.Counting.Continuation.AV.Standards.integral_live}
+  \leanok
+  \uses{lem:av_singular,lem:av_left_order,prop:av_primitive_live}
+  At any dominant parameter put $I_u=\operatorname{Ann}L(u\nu)$
+  for a surviving label and $I_u=U(\mathfrak g)$ otherwise.
+  Inclusion of the left span of $v$ in that of $u$ implies
+  $I_u\subseteq I_v$. This gives a well-defined surjection
+  from surviving cells, including at a singular parameter.
+  The converse inclusion criterion remains to be proved.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Span containment is equivalent to reachability by the
+  basis support test. For an edge out of $u$, evaluation
+  of its left translate lies in the span of simples
+  killed by $I_u$. If $v$ survives, its regular coordinate
+  can still be read on this evaluation by 3.15. Otherwise
+  inclusion is automatic. Iterate. Simplicity makes
+  each live ideal proper, so survival is constant on cells.
+  Every cell meets the integral summand.
+\end{proof}
+
+\begin{lemma}[Annihilator varieties at the wall]
+  \label{lem:av_singular_support}
+  \lean{BMSZ.Counting.Continuation.AV.HighestLabels.lift_AV, BMSZ.Counting.Continuation.AV.Standards.live_coord, BMSZ.Counting.Continuation.AV.Standards.singular_AV, BMSZ.Counting.Continuation.AV.Standards.survives_AV, BMSZ.Counting.Continuation.AV.Standards.support_coord}
+  \leanok
+  \uses{lem:av_singular,lem:av_average,prop:av_one_point}
+  A surviving simple family has the same annihilator
+  variety at a singular dominant point as at every
+  regular dominant point.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $S$ equal to the variety at the singular point.
+  Lift its simple class by the stabilizer average to
+  a family in the cutoff for $S$. Its coefficient
+  on the original regular label is one by the surviving
+  column rule. By the basal description of the cutoff
+  the regular variety lies in $S$. The other inclusion
+  follows from the single-point criterion.
 \end{proof}

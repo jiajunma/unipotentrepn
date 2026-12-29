@@ -134,3 +134,33 @@ Source recovery also uses strictness on the source category. No
 strictness hypothesis on the target is needed for this application.
 The conclusions apply to every allowed pair once these hypotheses
 are supplied.
+
+## Compact invariant generation
+
+The starting point is Tpf-moment and Tpf-fft of the manuscript cited
+above, in the argument of Howe §§3–5. [Fischer positivity](../../CombUnipotent/Howe/Fischer.lean)
+uses scalar evaluations and Schur products of Gram matrices. The
+[moment](../../CombUnipotent/Howe/Moment.lean) on pure powers is
+[onto](../../CombUnipotent/Howe/Surjective.lean) under the explicit polar
+and rotation hypotheses. A [closed Euclidean ball](../../CombUnipotent/Howe/Ball.lean)
+provides compact support, including the boundary. The [radial formula](../../CombUnipotent/Howe/Radial.lean)
+for complex-valued real linear forms gives
+[quadratic generation](../../CombUnipotent/Howe/Quadratic.lean).
+The hypotheses use the substitution convention $f(X_a z)$, so the
+change of variables on the parameter space absorbs $X_a g$. The
+remaining matrix calculation must implement this convention on the
+creation space and its conjugate for each compact member.
+
+## The raw joint quotient
+
+[Grades](../../CombUnipotent/Howe/Grades.lean) uses the actual
+creation grades and compact actions. Both intertwiner conditions are
+still required to construct the columns. [Native](../../CombUnipotent/Howe/Native.lean)
+gives the bilinear graph from these columns and rapid generation.
+[Descent](../../CombUnipotent/Howe/Descent.lean) obtains smooth moderate
+growth for a Hausdorff open joint quotient without finite length on the
+full lift. [Joint](../../CombUnipotent/Howe/Joint.lean) therefore proves
+the joint uniqueness and multiplicity statements using only columns.
+[Head](../../CombUnipotent/Howe/Head.lean) transfers uniqueness to
+positive joint quotients with length on that quotient. The full lift
+needs nonvanishing and length for existence of its simple head.
