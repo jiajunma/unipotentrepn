@@ -12,8 +12,15 @@ group in the catalog. The maps on the Fréchet spaces are unchanged.
 noncomputable section
 namespace BMSZ.Theory
 namespace GoodIntegral.OscillatorChoice
-open Analysis GoodCoinvariant GoodParameter GoodTower
+open Analysis GoodCoinvariant GoodParameter GoodTower Orbit
 open Analysis.SectionTen.InductionStep.ClassicalGroup
+
+/-- Each valid entry identifies the category in the supplied cover coordinates. -/
+theorem real_chart {D : LocalData} {M : GoodCoinvariant.Models} (b : GoodParameter.Catalog D M)
+    (a : SmoothAtlas b) (s : Kind) (z : Signs) (v : Parameter.Valid s z) :
+  (GoodCoinvariant.category (M.atlas s z)).RealChart := by
+  let f := b s z v
+  exact ⟨f.base, f.cover, f.chart, a s z v⟩
 
 variable {D : LocalData} {M : Models} (b : Catalog D M)
 
