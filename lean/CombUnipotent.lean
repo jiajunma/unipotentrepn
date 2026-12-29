@@ -5950,6 +5950,7 @@ import CombUnipotent.Howe.HilbertIntegral
 import CombUnipotent.Howe.ProjectionInduction
 import CombUnipotent.Howe.ProjectionEstimate
 import CombUnipotent.Howe.ProjectionTerminal
+import CombUnipotent.Howe.ProjectionFirstCycle
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
