@@ -18,10 +18,9 @@ namespace Catalog
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
   (b : Catalog D M) (r : M.Registered D) (k : Parameter)
 
-/-- The only changes to the scope add the verified tower and retain
-the prescribed oscillator realization in the analytic rows. -/
+/-- Retain the prescribed oscillator realization in the analytic rows. -/
 abbrev scopeData : LocalData :=
-  (M.tensors r.stable).bind (b.charts r) (verified D)
+  (M.tensors r.stable).bind (b.charts r) D
 
 theorem registered : (b.scopeData r).enveloping (b.stage k).R :=
   (b.realForm k).registered
@@ -38,7 +37,7 @@ variable {b r} {p : Pairs M}
   (l : b.Local r p a d) (h₀ : (M.tensors r.stable).ZeroSpace (b.charts r))
 
 def model : ConstructionModel (b.scopeData r) (b.charts r) :=
-  (transfer_families l.families).model l.scope (r.tower r.stable) a.seed h₀
+  l.families.model l.scope (r.tower r.stable) a.seed h₀
 
 end Local
 

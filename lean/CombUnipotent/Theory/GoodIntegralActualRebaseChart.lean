@@ -34,7 +34,7 @@ theorem on_registry_history (d : FixedData (change b env) r' (changed b env u))
     {xs : DualPart} (p : Paint xs) :
     (M.tensors r.stable).Earlier (b.charts r) b.stages p
       (d.siegel.parabolic.registered.plan.rep p) :=
-  Tensors.earlier (D := verified (GoodCharacter.expanded (GoodPrimitive.expanded E)))
+  Tensors.earlier (D := GoodCharacter.expanded (GoodPrimitive.expanded E))
     (d.siegel.parabolic.registered.plan.history p)
 
 end

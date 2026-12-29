@@ -2349,8 +2349,7 @@ import CombUnipotent.Theory.GoodCoinvariantLength
 import CombUnipotent.Theory.GoodCoinvariantQuotient
 import CombUnipotent.Theory.GoodCoinvariantScoped
 import CombUnipotent.Theory.GoodCoinvariantTower
-import CombUnipotent.Theory.GoodCoinvariantTransfer
-import CombUnipotent.Theory.GoodCoinvariantVerified
+import CombUnipotent.Theory.TowerFromPairs
 import CombUnipotent.Cartans.RealMatrixDerivative
 import CombUnipotent.Cartans.RealMatrixDiagonalLie
 import CombUnipotent.Cartans.RealMatrixInfinitesimal
