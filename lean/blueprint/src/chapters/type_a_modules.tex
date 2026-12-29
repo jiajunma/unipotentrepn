@@ -717,6 +717,49 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   and the marked orbit classification.
 \end{proof}
 
+\begin{theorem}[The Cartan subalgebras of the endomorphism algebra]
+  \label{thm:am_complex_cartan}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.zero_root, BMSZ.Counting.Symmetric.Marked.Cartan.commute_iff, BMSZ.Counting.Symmetric.Marked.Cartan.of_commuting, BMSZ.Counting.Symmetric.Marked.Cartan.part_central, BMSZ.Counting.Symmetric.Marked.Cartan.semisimple_central, BMSZ.Counting.Symmetric.Marked.Cartan.decomposition, BMSZ.Counting.Symmetric.Marked.Cartan.centralizer_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.common_basis, BMSZ.Counting.Symmetric.Marked.Cartan.parts_basis, BMSZ.Counting.Symmetric.Marked.Cartan.Diagonal, BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_commute, BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_lie_zero, BMSZ.Counting.Symmetric.Marked.Cartan.diagonalLie, BMSZ.Counting.Symmetric.Marked.Cartan.mem_diagonal}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.proj, BMSZ.Counting.Symmetric.Marked.Cartan.proj_apply, BMSZ.Counting.Symmetric.Marked.Cartan.proj_self, BMSZ.Counting.Symmetric.Marked.Cartan.proj_mem, BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_of_normalizing, BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_abelian, BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_isCartan}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.commutes_iff, BMSZ.Counting.Symmetric.Marked.Cartan.cartan_eq_of_le, BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_of_cartan, BMSZ.Counting.Symmetric.Marked.Cartan.cartan_iff_diagonal, BMSZ.Counting.Symmetric.Marked.Cartan.cartan_basis_of_rank}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.centralizer, BMSZ.Counting.Symmetric.Marked.Cartan.mem_centralizer, BMSZ.Counting.Symmetric.Marked.Cartan.mem_line_iff, BMSZ.Counting.Symmetric.Marked.Cartan.diag_mem, BMSZ.Counting.Symmetric.Marked.Cartan.centralizer_diagonal, BMSZ.Counting.Symmetric.Marked.Cartan.centralizer_basis}
+  \leanok
+  \uses{thm:am_diagonal}
+  Let $V$ be a finite dimensional vector space over an
+  algebraically closed field. A Lie subalgebra of
+  $\operatorname{End}(V)$ is nilpotent and self-normalizing
+  if and only if it is the whole diagonal Lie algebra
+  in some basis. This includes the zero space. For a
+  complex vector space and any group acting by linear
+  automorphisms the centralizer of this diagonal Lie
+  algebra is exactly the subgroup preserving each basis
+  line. The action may have a kernel.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Let $\mathfrak h$ be a Cartan subalgebra. By the
+  generalized zero root space criterion, $z$ belongs to
+  $\mathfrak h$ precisely when for each $a\in\mathfrak h$
+  some power of $\operatorname{ad}(a)$ kills $z$.
+  In the Jordan decomposition $a=n+s$ the two commuting
+  adjoint actions are respectively nilpotent and semisimple.
+  Hence $\operatorname{ad}(s)$ kills $\mathfrak h$, so
+  $s\in\mathfrak h$. Conversely, commuting with all
+  semisimple members implies the zero root condition.
+  Choose a simultaneous eigenbasis of those members.
+  Their centralizer contains the full diagonal algebra.
+
+  That algebra is abelian. For a map in its Lie normalizer,
+  evaluate the bracket with each coordinate projection
+  on the corresponding basis vector. The result shows
+  that the map itself preserves the line. Thus the
+  diagonal algebra is Cartan. An inclusion between two
+  Cartan subalgebras is equality by the zero root test
+  applied to the smaller algebra. Finally the same
+  projection test identifies the group centralizer.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
