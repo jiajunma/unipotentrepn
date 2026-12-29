@@ -46,7 +46,7 @@ Every positive-degree multiple maps to zero. Finitely many module generators hav
 
 ### AC02. Leading terms and the full quotient
 
-On the Fock space put $\delta=P.d$, $\Omega(f,g)=\delta\operatorname{tr}(f^*g)$ and use $X=\ker(L_{\mathbb W}+i)$ with opposite summand $Y$. Thus $fL=i\delta L'f$ and $Lf^*=-i\delta f^*L'$. Fix the corrected vacuum character $\zeta$. Its square is the inverse determinant on the polynomial variable space $X$ in this convention. In the affected C, M and D* cases invert the printed **target** factor and leave the source factor unchanged.
+On the Fock space put $\delta=P.d$, $\Omega(f,g)=\delta\operatorname{tr}(f^*g)$ and use $X=\ker(L_{\mathbb W}+i)$ with opposite summand $Y$. Thus $fL=i\delta L'f$ and $Lf^*=-i\delta f^*L'$. Fix the corrected vacuum character $\zeta$. The differential of its square is that of the inverse determinant on $X$. For the group identity on all components use [the two graded determinants in V4](ac/passage.md#v4-the-two-actions-and-the-principal-symbols). A reflection of the orthogonal line against the symplectic plane acts by $-1$ on $X$ and fixes the vacuum. In the affected C, M and D* cases invert the printed **target** factor and leave the source factor unchanged.
 
 With $c^2=i\delta$, the operators $c\partial_x$ and $2c\delta\Omega(z,y)$ have commutator $2i\Omega(x,y)$. The infinitesimal action of $(a,a')$ on the joint space is $Tf=a'f-fa$. In the quadratic quantization the creation term is $-\delta\Omega(f,Tf)$. Cyclicity of trace gives target symbol $+M^*v$ and source symbol $-M'^*u$. The constant, linear times derivative, and second derivative terms send $A_d$ into degrees at most $d$. This calculation fixes both signs in the balancing relation. The extension and vacuum character in [#7](https://github.com/jiajunma/unipotentrepn/issues/7) fix the normalization. There are three further verifications on p. 49.
 
@@ -70,6 +70,8 @@ $$
 only one variable on each side moves. Use a curve for $M$ through the identity with velocity $B$. The compact balance in [#342](https://github.com/jiajunma/unipotentrepn/issues/342) uses regular matrix and vacuum coefficients to compare derivatives even when the two original curves differ. Differentiation gives $f(\omega(0,B)p,x)+f(p,M.D(B)x)=0$. Apply this to all linear functionals on the quotient by compact and trace relations. They separate points. Each Lie element is a sum of a compact element and a trace direction, so adding all Lie relations leaves the quotient unchanged.
 
 Second, identify the real compact image using all lifts over each matrix, as in [#264](https://github.com/jiajunma/unipotentrepn/issues/264). Compact invariance extends from that image by density of the matrix and vacuum coefficients. On the union of the smooth source levels, match the compact and trace actions, compare the images of each pure tensor, and take spans at each weight. This last comparison is only needed to identify the two presentations. The actual arrows in [#342](https://github.com/jiajunma/unipotentrepn/issues/342) and [#343](https://github.com/jiajunma/unipotentrepn/issues/343) may be constructed directly.
+
+[`Model.trace_generators`](../../CombUnipotent/AC/TraceGenerators.lean) identifies the real compact and trace span with the joint relations whenever the trace action and compact action on $X_0=\bigcup_m F_m$ match and the compact map covers the real compact subgroup. [`Model.joint_comparison`](../../CombUnipotent/AC/TraceFiltration.lean) transports the quotient **given equality of the relation subspaces**. The filtration on $X_0$ is the inverse image of $F_m$ under inclusion. The projection from the smooth module to $X_0$ restricts to the identity there. A vector of $F_m$ and its lift to $X_0$ therefore give corresponding pure classes with exactly the same weight $\lfloor d/2\rfloor+m$ for every homogeneous polynomial of degree $d$. Taking spans gives equality at each level. An operator on the polynomial factor commuting with the source actions has the same induced action on both sides. This comparison does not supply an algebraic source module for arbitrary smooth data.
 
 ### AC03. Lift every compatible good filtration
 
@@ -327,6 +329,8 @@ The second and third assertions of **8.5** concern representations. For the seco
 
 ### AC13. A tangent test with a possible cokernel
 
+For the specific moment maps [J2–J4](ac/regular.md#j2-proving-a-rank-bound-over-a-ring-with-nilpotents) give a second proof over truncated local rings. It proves both radical assertions, including the one after fixing the target.
+
 For 8.18 choose an affine neighbourhood of the given point in the target and an affine open of its inverse image. Write $f^*:B\to A$ and $p:B\to\mathbf C$. Put $I=A f^*(\ker p)$, $D=A/I$, $J=\sqrt{0_D}$ and $C=D/J=A/\sqrt I$. A tangent at a closed point $x$ is a complex-linear derivation into $\mathbf C$ with product law $d(ab)=x(a)d(b)+x(b)d(a)$. Suppose $x f^*=p$. The kernel of $df$ consists of the derivations killing $f^*(B)$, equivalently those killing $I$. Indeed $f^*b-p(b)$ belongs to $I$, the derivation kills constants and $x(I)=0$. The tangent space of the reduced fibre consists of those killing $\sqrt I$. If $I$ is radical the two spaces agree. Exactness in (8.4) compares the spaces only in the **middle**.
 
 For the converse $D$ is Noetherian and $J$ nilpotent. Smoothness of $C$ gives a complex algebra section $s:C\to D$ of the quotient $q$ by formal smoothness. If $J\ne0$, choose a simple quotient of the nonzero finite $D$-module $J$. It is $D/\mathfrak m=\mathbf C$ for a closed point $y$ by the weak Nullstellensatz. Write $\ell:J\to\mathbf C$ for this quotient. Then $\ell(au)=y(a)\ell(u)$ and $y(J)=0$, so $\ell$ kills $J^2$. Set $r(a)=a-s(q(a))$. The identity
@@ -435,6 +439,8 @@ The [two comparisons](../../CombUnipotent/AC/DeckReduction.lean) let us use the 
 
 ### AC18. The two possible losses
 
+The [small-excess argument](ac/strictness.md) shows in natural language that the two classes of defects below vanish on the top at every good descent. [A single module with two filtrations](ac/strictness.md#k5-a-regular-example-with-both-possible-sources-of-loss) realizes each source of loss separately in the larger regular range.
+
 For $N=\operatorname{gr}_F M$ put $N_i=(I')^iN/(I')^{i+1}N$, $0\le i<m$, and $U_i=\operatorname{im}(\Theta_c((I')^i N)\to\Theta_c(N))$. Then $U_0=\Theta_c(N)$ and $U_m=0$. Right exactness of tensor and coinvariants gives the canonical surjections
 $$
 p_i:\Theta_c(N_i)\twoheadrightarrow U_i/U_{i+1}.
@@ -490,6 +496,8 @@ Here is the central quotient calculation. Fix a basis of the defining space $V$.
 
 ### AC19. The range and the quotient chain
 
+[The analytic passage](ac/passage.md) proves the compact extension, common relation space and the two surjections in natural language. The last two depend on the given smooth and integral quotients, including their normalization.
+
 Theorem 10.2 assumes a **good** descent, a Casselman–Wallach source $\pi'$ which is $\mathcal O'$-bounded and $\mu$-bounded for some $\mu>-(\kappa+1)$. Keep regularity throughout. The letter M denotes the metaplectic case.
 
 | Target | Extra requirement | $\kappa$ |
@@ -515,7 +523,13 @@ $$
 $$
 Every term is actual. The cone is pointed, so equality of the endpoints is equivalent to vanishing of each indicated class. This is a test on the chosen top orbits. It does not assert that a kernel supported on the boundary is the zero module.
 
-This implication needs no converse in Lemma 8.2. To conclude that the target annihilator variety has the required bound one still needs [#151](https://github.com/jiajunma/unipotentrepn/issues/151). To instantiate the maps on the given oscillator, compare its vacuum submodule in [#264](https://github.com/jiajunma/unipotentrepn/issues/264), then check the analytic projection and integral comparison with [#3](https://github.com/jiajunma/unipotentrepn/issues/3).
+[`Bundles.measurements`](../../CombUnipotent/AC/QuotientLoss.lean) proves this identity for a fixed realization and a power bound on the source symbols. The bound on the target symbols holds on all five independently filtered modules. [`Bundles.quotient_comparison`](../../CombUnipotent/AC/QuotientBound.lean) chooses the positive map before the bounded source. [`Bundles.stage_comparison`](../../CombUnipotent/AC/StageBound.lean) chooses the model and the two vacuum restrictions even before the target partition. The endpoints agree precisely when their rank functions on the full set of target orbits agree, by positivity of each term in [`Bundles.chain`](../../CombUnipotent/AC/ClassLoss.lean).
+
+To conclude that the target **annihilator** variety has the required bound one still needs [#151](https://github.com/jiajunma/unipotentrepn/issues/151). To instantiate the two morphisms [`HC.Projection`](../../CombUnipotent/AC/ExactProjection.lean), identify the vacuum-generated submodule in [#264](https://github.com/jiajunma/unipotentrepn/issues/264), the actual smooth projection in [#342](https://github.com/jiajunma/unipotentrepn/issues/342) and the integral projection in [#343](https://github.com/jiajunma/unipotentrepn/issues/343). The auxiliary comparison between two presentations of the polynomial lift is [#346](https://github.com/jiajunma/unipotentrepn/issues/346).
+
+**What is already available for the two analytic arrows.** [`Match.graded`](../../CombUnipotent/Analysis/IntegralFockMatch.lean) uses the dense polynomial intertwiner and the compact multiplicity bound. [`integral_graded`](../../CombUnipotent/Analysis/IntegralFockIntegral.lean) uses the continuous projection through the smooth quotient and its image filtration. These maps and [`Stabilizer.graded`](../../CombUnipotent/Analysis/IntegralCycleReflectionBound.lean) are combined in [`integral` and `integral_axes`](../../CombUnipotent/Analysis/IntegralCycleReflectionIntegral.lean). This already proves the full and marked comparisons on those chosen filtrations when the source symbols have the specified algebraic action, the source and target compact maps and paths agree, and the matrix integral exists. Keep the convergence hypothesis and the prescribed deck character in this use.
+
+The input of [`StageComparison`](../../CombUnipotent/AC/StageBound.lean) is a pair of surjective morphisms of the algebraic pair, before symbols. This permits independent choices of five target filtrations and mixed central characters. The analytic result starts from the real compact action on the union of the levels of the smooth source. Its polynomial joint quotient and the full tensor quotient must be compared with their actions and relations in order to use the stronger kernel formula for those particular projections. A graded surjection alone would not identify these two presentations.
 
 For the second lift use the corrected [7.11](entries.tsv) with $D=\mu+N-\nu_{s'}$, $E=N'+N''-2\nu_s$ and $L(D)=\max(\delta-D,0)$ in the estimate notation. The required test before (10.4) is $D>0$ and $E>L(D)$, **ordinary convergence**. In C* the smaller summand has margins $D-2>0$ and $6$. Apply the corresponding test also there. The doubled induction argument uses $N\ge2$. For $N\le1$ check the zero joint space and covering characters separately. In dimension one the skew algebra of the orthogonal line is zero and the good descent has zero partner. In target dimension zero the joint space is zero regardless of the allowed partner. The oscillator is a character, taking the source coinvariants selects the matching multiplicity and the surviving target is finite dimensional. The smooth and integral identifications in these cases still require the compact or zero-space comparison.
 

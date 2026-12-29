@@ -235,6 +235,71 @@ Issue 16 records the applications to Sections 8 and 10.
   kernel. Each quotient map is onto, giving the required isomorphism.
 \end{proof}
 
+\begin{definition}[Index along an open orbit]
+  \label{def:ac_open_index}
+  \lean{BMSZ.AC.Orbit.respectsIso, BMSZ.AC.Orbit.additive, BMSZ.AC.Orbit.index, BMSZ.AC.Orbit.away}
+  \leanok
+  Fix a class of modules $S$ and an isomorphism-invariant function
+  $v$ additive on the submodule sequences of objects in $S$.
+  When $S$ consists of modules supported on the closed complement
+  of an open orbit, a map $f$ is invertible along the orbit if its
+  kernel and cokernel belong to $S$. For any such map
+  set $i(f)=v(\operatorname{coker}f)-v(\ker f)$.
+\end{definition}
+
+\begin{lemma}[Index of a composite]
+  \label{lem:ac_open_index}
+  \lean{BMSZ.AC.Orbit.upper_kernel, BMSZ.AC.Orbit.kernel_image, BMSZ.AC.Orbit.composite_inverse, BMSZ.AC.Orbit.iso_value, BMSZ.AC.Orbit.value_range, BMSZ.AC.Orbit.value_image, BMSZ.AC.Orbit.value_quotient, BMSZ.AC.Orbit.value_connecting, BMSZ.AC.Orbit.open_index}
+  \leanok
+  \uses{def:ac_open_index}
+  Let $f:X\to Y$, $g:Y\to Z$ be linear maps over an arbitrary
+  ring. If $f,g,gf$ have kernels and cokernels in $S$, then
+  $i(gf)=i(g)+i(f)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Split $\ker(gf)$ at $\ker f$ and $\ker g$ at
+  $\operatorname{im}f\cap\ker g$. Split the first cokernel at
+  the image of $\ker g$ and the composite cokernel at the image
+  of $\operatorname{im}g$. The map $g$ identifies
+  $Y/(\operatorname{im}f+\ker g)$ with
+  $\operatorname{im}g/\operatorname{im}(gf)$.
+  The three shared terms cancel.
+\end{proof}
+
+\begin{definition}[Subquotients and extensions in the ambient category]
+  \label{def:ac_subquotients}
+  \lean{BMSZ.AC.Orbit.subquotients, BMSZ.AC.Orbit.extensionsIn}
+  \leanok
+  Let $D,S$ be classes of modules stable under isomorphisms,
+  submodules and quotients. Say that $S$ is closed under extensions
+  in $D$ if $X\in D$, $U\subset X$ and $U,X/U\in S$ imply $X\in S$.
+\end{definition}
+
+\begin{lemma}[Composition and base change along the open orbit]
+  \label{lem:ac_open_pullback}
+  \lean{BMSZ.AC.Orbit.iso_member, BMSZ.AC.Orbit.sub_member, BMSZ.AC.Orbit.quot_member, BMSZ.AC.Orbit.smaller, BMSZ.AC.Orbit.image_member, BMSZ.AC.Orbit.quotient_of_map, BMSZ.AC.Orbit.by_image, BMSZ.AC.Orbit.above_quotient, BMSZ.AC.Orbit.preimage_quotient, BMSZ.AC.Orbit.away_comp, BMSZ.AC.Orbit.square, BMSZ.AC.Orbit.first_range, BMSZ.AC.Orbit.second_range, BMSZ.AC.Orbit.away_first, BMSZ.AC.Orbit.away_second, BMSZ.AC.Orbit.index_projection, BMSZ.AC.Orbit.index_inclusion, BMSZ.AC.Orbit.index_equivalence}
+  \leanok
+  \uses{def:ac_subquotients, def:ac_open_index}
+  Suppose $S$ is closed under extensions in $D$.
+  Maps between objects in $D$ with kernels and cokernels in $S$
+  are closed under composition. Each projection from a fibre
+  product has kernel and cokernel in $S$ if the map it pulls back
+  has this property. For a reading vanishing on zero objects,
+  the indices of $U\to X$, $X\to X/U$ and an isomorphism are
+  $v(X/U)$, $-v(U)$ and zero respectively.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the composite, use the kernel and cokernel decompositions
+  of Lemma~\ref{lem:ac_open_index} inside $D$. On $X\times_Z Y$,
+  the kernel of projection to $X$ embeds in $\ker(Y\to Z)$.
+  The image of the projection in $X$ is the inverse image of the image of $Y$ in $Z$.
+  Thus its cokernel embeds in $\operatorname{coker}(Y\to Z)$.
+  Interchange $X,Y$ for the other projection. The index
+  computations follow by taking kernels and cokernels.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}

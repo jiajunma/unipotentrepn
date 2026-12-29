@@ -2261,3 +2261,132 @@ for its projection from the full lift.
   cycle. Every iterated integral history is such a quotient, even
   if it has already vanished.
 \end{proof}
+
+\section{The open support test and the zero orbit}
+
+\begin{lemma}[Support determines a bounded marked cycle]
+  \label{lem:st_support_test}
+  \lean{BMSZ.Theory.Paper.Howe.weak_point, BMSZ.Theory.Paper.Howe.determined_by_points, BMSZ.Theory.Paper.Howe.point_iff}
+  \lean{BMSZ.Theory.Paper.Howe.support_iff, BMSZ.Theory.Paper.Howe.paintedRanks, BMSZ.Theory.Paper.Howe.paintedPaths}
+  \lean{BMSZ.Theory.Paper.Howe.painted_read, BMSZ.Theory.Paper.Howe.AllPoints, BMSZ.Theory.Paper.Howe.Meets}
+  \lean{BMSZ.Theory.Paper.Howe.points_iff, BMSZ.Theory.Paper.Howe.meets_iff, BMSZ.Theory.Paper.Howe.quotient_points}
+  \lean{BMSZ.Theory.Paper.Howe.iterates_points}
+  \uses{thm:st_orbit_upper,lem:hom_paint_fibre,lem:ten_visible}
+  \leanok
+  On any open quotient of the full row the following two
+  conditions are equivalent. Its marked cycle equals the
+  prediction, or one good filtration has support containing the
+  representatives of all predicted signed orbits. In this case
+  every good filtration has that property. This applies to the
+  actual final action of any iterated integral history.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In a good filtration the weak coefficient at an open point is
+  positive precisely when that point belongs to the support.
+  The zeroth layer has positive fibre there. Off the support
+  every layer has zero fibre. The upper bound gives inclusion of
+  marked supports. The map forgetting the marking is injective on
+  the support of the prediction and the coefficients there are one.
+  Thus each detected signed point restores exactly one marking.
+\end{proof}
+
+\begin{lemma}[Detection and the two annihilator assertions]
+  \label{lem:st_support_detection}
+  \lean{BMSZ.Theory.Paper.Howe.centralStage, BMSZ.Theory.Paper.Howe.central_realizes, BMSZ.Theory.Paper.Howe.central_primitive}
+  \lean{BMSZ.Theory.Paper.Howe.central_visible, BMSZ.Theory.Paper.Howe.central_simple}
+  \uses{lem:st_support_test,lem:st_projection_kernel,lem:st_orbit_data}
+  \leanok
+  On the actual differentiated action use a specified center,
+  its half-neutral character and a candidate ideal. Assume both
+  annihilator assertions of Lemma 10.8 for this data, and the
+  infinitesimal character of Lemma 10.7 on the full row. Every
+  simple quotient of a closed invariant subspace is detected.
+  If the full row is simple its smooth annihilator equals the
+  candidate ideal and its marked cycle is nonzero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The rank formula on every good filtration supplies the reading
+  hypothesis of Lemma 10.8. Pass the differentiated action and
+  the infinitesimal character to the simple quotient in question.
+  For the full row apply the same test to its actual reading and
+  compare algebraic and smooth annihilators.
+\end{proof}
+
+\begin{lemma}[Support at the origin]
+  \label{lem:st_first_value}
+  \lean{BMSZ.Theory.Paper.Howe.firstValue, BMSZ.Theory.Paper.Howe.firstValue_symbol, BMSZ.Theory.Paper.Howe.firstValue_polynomial}
+  \lean{BMSZ.Theory.Paper.Howe.first_support, BMSZ.Theory.Paper.Howe.level_support, BMSZ.Theory.Paper.Howe.predicted_points}
+  \lean{BMSZ.Theory.Paper.Howe.graded_origin, BMSZ.Theory.Paper.Howe.zero_orbit_points, BMSZ.Theory.Paper.Howe.zero_orbit_cycle}
+  \uses{lem:st_support_test,thm:moment_good,lem:hom_paint_fibre}
+  \leanok
+  For a nonzero action in the painted bounded category every
+  good filtration has the origin in its support. If the prescribed
+  complex orbit is zero, a nonzero action with cycle bounded by
+  the prediction attains that prediction.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compact-finite vectors are dense, hence there is a first
+  nonzero level. Evaluation of a graded section in that level is
+  well defined and kills each degree-one symbol. Consequently
+  any polynomial annihilating a vector with nonzero evaluation
+  vanishes at zero. This proves the support assertion. The
+  predicted signed points belong to the orbit table by their
+  shape and signature. When the orbit is zero, all their
+  representative matrices are zero. Apply the support test.
+\end{proof}
+
+\begin{theorem}[Rows with zero dual orbit]
+  \label{thm:st_zero_cycle}
+  \lean{BMSZ.Theory.Paper.Howe.zero_columns_iff, BMSZ.Theory.Paper.Howe.zero_source_columns, BMSZ.Theory.Paper.Howe.zero_predecessor}
+  \lean{BMSZ.Theory.Paper.Howe.zero_full, BMSZ.Theory.Paper.Howe.compact_cycle, BMSZ.Theory.Paper.Howe.linear_first}
+  \lean{BMSZ.Theory.Paper.Howe.assigned_of_passes, BMSZ.Theory.Paper.Howe.compact_integral_cycle, BMSZ.Theory.Paper.Howe.zero_history}
+  \lean{BMSZ.Theory.Paper.Howe.zero_integral_cycle, BMSZ.Theory.Paper.Howe.zero_visible, BMSZ.Theory.Paper.Howe.zero_row}
+  \uses{lem:st_first_value,thm:st_compact_analytic,lem:st_compact_sizes,thm:st_iteration}
+  \leanok
+  If the dual orbit is zero, the full and all iterated integral
+  histories agree and have the predicted marked cycle. The full
+  row is simple, genuine, unitarizable and of the prescribed
+  order. All simple layers are detected. This includes all compact
+  targets and all one-column inputs other than type M.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In a nonempty row the rank of the prescribed nilpotent is
+  the sum of the columns after the first. The predecessor
+  dimension is this sum plus the extra box, which is at most
+  one. A zero orbit therefore gives a compact source and
+  nonvanishing. Conversely, a compact target forces predecessor
+  dimension zero. The same dimension formula gives zero on a
+  one-column input outside type M. Apply the origin lemma, the
+  upper bound and the agreement for compact sources. For a
+  simple layer take a marked generator in the support of the
+  prediction and use its signed point to witness positive rank.
+\end{proof}
+
+\begin{theorem}[Comparison on the final action]
+  \label{thm:st_terminal}
+  \lean{BMSZ.Theory.Paper.Howe.terminal_cycles, BMSZ.Theory.Paper.Howe.terminal_projection, BMSZ.Theory.Paper.Howe.terminal_agreement}
+  \lean{BMSZ.Theory.Paper.Howe.terminal_character}
+  \uses{lem:st_support_detection,lem:st_support_test,thm:st_iteration,lem:st_projection_kernel}
+  \leanok
+  Suppose the final integral action of a history meets all the
+  predicted signed points. Its marked cycle and that of the full
+  action equal the prediction, and the integral action is simple.
+  Every open quotient map between these two actions with detection
+  on its kernel is an isomorphism. Under the character and
+  annihilator hypotheses of Lemma~\ref{lem:st_support_detection},
+  the full row has the specified annihilator, simplicity, unitarity,
+  genuineness, growth and the integral label.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the support test to the quotient furnished by the
+  iteration. Its cycle is nonzero, so the iterated integral
+  action is simple. The full cycle lies between this cycle and
+  the prediction. Exactness and detection then identify the
+  projection. Pull back the integral action and apply the
+  annihilator test on the resulting simple full row.
+\end{proof}
