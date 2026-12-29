@@ -1636,3 +1636,103 @@ as in the action on $W$. We prove the paired Hom assertion of
   Use the transpose identity and separation to recover the original
   value. Apply this argument to a difference of maps for injectivity.
 \end{proof}
+
+\section{Smooth scalar coefficients of a joint map}
+
+Fix the convention $J:X\times U\to\mathbb C$ for the given smooth
+contragredient. To invert contraction we first construct the
+$X$-valued coefficients without invoking automatic continuity.
+
+\begin{lemma}[A dense invariant projection]
+  \label{lem:hw_dense_graph}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.finite_of_dense, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.dense_length, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.dense_surjective, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.dense_factor, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.dense_projection, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.dense_graph}
+  \leanok
+  \uses{thm:hw_strict}
+  Let $E$ be smooth Fréchet of moderate growth and let $X$ be
+  Casselman--Wallach on the same real cover. If a closed invariant
+  linear relation in $E\times X$ has dense first projection, then
+  it projects onto $E$. If its vertical part vanishes it is the
+  graph of a continuous linear map.
+\end{lemma}
+\begin{proof}
+  \leanok
+  First consider a dense equivariant map from a Casselman--Wallach
+  space to a smooth Fréchet space of moderate growth. A reproducing
+  compact average has finite dimensional image on the domain.
+  By density its image already contains the corresponding average
+  of every target vector. This lifts the compact finite vectors,
+  and inverse images of Harish--Chandra submodules transfer the
+  two chain conditions. Hence the target has finite length and
+  the closed image theorem applies. The conclusion still holds
+  when the map factors through the image of another equivariant
+  map to a Casselman--Wallach representation. Divide out the kernel
+  of that map and use the finite length of the resulting submodule.
+  Apply this to the relation, projecting onto $E$ modulo its closed
+  horizontal part and factoring through $X$. Add back the horizontal
+  part and apply the Fréchet open mapping theorem.
+\end{proof}
+
+\begin{lemma}[The two restrictions and the target quotient]
+  \label{lem:hw_joint_quotient}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourcePhaseMatrix, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourcePhaseMatrix_continuous, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourcePhaseAction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourcePhaseAction_continuous, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.sourcePhaseAction_lift, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.source_oscillator_smooth, BMSZ.Analysis.Symplectic.RadialGrowth.source_frame_control, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.source_uniform, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.source_moderate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.target_moderate, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.joint_quotient}
+  \leanok
+  \uses{thm:hw_strict}
+  Both restrictions of the normalized oscillator $W$ are smooth
+  of moderate growth. A simple Casselman--Wallach target $Y$
+  of a nonzero joint map $B:U\times W\to Y$ is an open quotient
+  of $W$ by one coefficient $B(u,-)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the source, use the action on the phase coordinates in
+  the fixed symplectic basis. The lifted action on the parameters
+  gives the smoothness along the noncompact axes. The frame
+  estimate with the target coordinate zero gives uniform moderate
+  growth. On the target use the original oscillator estimates.
+  Choose $u$ with a nonzero coefficient. The target action makes
+  this coefficient equivariant. Its image is closed, and simplicity
+  makes it surjective. Openness follows from the open mapping theorem.
+\end{proof}
+
+\begin{proposition}[Finite expansion and scalar representation]
+  \label{prop:hw_joint_scalar}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_interpolation, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.joint_expansion, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.scalar_coefficient, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.scalarMap, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.scalar_apply}
+  \leanok
+  \uses{lem:hw_pair_columns,thm:hw_grade_model,lem:hw_dense_graph,lem:hw_joint_quotient}
+  Let $Y$ be Casselman--Wallach and let $B:U\times W\to Y$ be
+  a joint map. For $w$ finite under the compact source one has
+  $B(u,w)=\sum_i J(x_i,u)y_i$ with a finite sum. For each
+  $M\in Y'$ there is a continuous $T_M:W\to X$ with
+  $J(T_Mw,u)=M(B(u,w))$ for all $u,w$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Choose a finite compact coefficient reproducing $w$. Covariance
+  factors $B(-,w)$ through the corresponding finite rank average
+  on $U$, with inversion. Interpolate the coordinate functionals
+  on its range by $J$ and take the forward average on $X$.
+  For fixed $M$ the desired identities define a closed invariant
+  relation in $W\times X$. The finite expansion puts every creation
+  grade in its first projection. The vertical part vanishes by
+  nondegeneracy, so the dense projection lemma applies.
+\end{proof}
+
+\begin{proposition}[Uniformity on a dual ball]
+  \label{prop:hw_joint_uniform}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.scalarFamily, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.scalar_continuous, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.scalar_uniform}
+  \leanok
+  \uses{prop:hw_joint_scalar}
+  For any continuous linear map $Q:Y\to H$ into a complex
+  normed space and any continuous seminorm $p$ on $X$ there is
+  a continuous seminorm $r$ on $W$ such that
+  $p(T_{L\circ Q}w)\leq r(w)$ for all $L\in H'$ of norm at most
+  one and all $w\in W$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  For fixed $w$ the scalar identities give a closed graph for the
+  linear map $H'\to X$, $L\mapsto T_{L\circ Q}w$. Its domain is
+  Banach. Thus the map is continuous and the dual ball has bounded
+  image. Apply Banach--Steinhaus on $W$ and express equicontinuity
+  by the continuous seminorms.
+\end{proof}
