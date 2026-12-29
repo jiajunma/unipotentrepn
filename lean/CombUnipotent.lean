@@ -1838,6 +1838,7 @@ import CombUnipotent.Analysis.IntegralCycleReflectionStabilizer
 import CombUnipotent.Analysis.IntegralCycleReflectionFibre
 import CombUnipotent.Analysis.IntegralCycleReflectionWeak
 import CombUnipotent.Analysis.IntegralCycleReflectionTwists
+import CombUnipotent.Theory.ParabolicInducedWeak
 import CombUnipotent.Theory.InducedUnitary
 import CombUnipotent.Theory.InducedUnitaryPicture
 import CombUnipotent.Theory.InducedUnitaryParabolic
