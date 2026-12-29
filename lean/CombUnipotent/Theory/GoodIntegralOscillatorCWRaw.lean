@@ -36,7 +36,7 @@ theorem upper_ordinary (i : Index (forms b).stages)
 
 theorem raw_upper : Tests b := fun i ↦ upper_of_ordinary b i (upper_ordinary b i)
 
-theorem raw_tests : LocalAssumptions (testList b) := by
+theorem raw_tests : ∀ P ∈ testList b, P.Model := by
   apply (test_list_iff b).mpr
   exact ⟨raw_upper b,fun u i ↦ lower_tests (Actual.standard b u i).problem⟩
 

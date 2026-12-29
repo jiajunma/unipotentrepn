@@ -18,7 +18,7 @@ variable {D : LocalData} {M : Models} (b : Catalog D M)
 
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (c : CycleDataAt b t h)
 
-theorem results_on_flags [LocalAssumptions (core b)] [LocalAssumptions (testList b)]
+theorem results_on_flags [LocalAssumptions (core b)]
     (r : LocalAssumptions (onFlags b t h c)) :
     let _ := without_factors b t h c r
     let _ := at_series b t h c r
@@ -37,16 +37,13 @@ variable [z : LocalAssumptions (combinedList b t h c)]
 
 theorem selected_lists :
     let _ := combined_core b t h c z
-    let _ := combined_tests b t h c z
     LocalAssumptions (onFlags b t h c) := by
   let _ := combined_core b t h c z
-  let _ := combined_tests b t h c z
   exact (combined_eq b t h c ▸ z : LocalAssumptions (onFlags b t h c))
 
 /-- The sole external instance is indexed before one invokes any of its fields. -/
 theorem theorem_2_1_local :
     let _ := combined_core b t h c z
-    let _ := combined_tests b t h c z
     let r := selected_lists b t h c
     let _ := without_factors b t h c r
     let _ := at_series b t h c r
@@ -57,7 +54,6 @@ theorem theorem_2_1_local :
     UpperHaar b ∧ (∀ i, LowerHaar (F i).problem) ∧ (∀ i, (F i).problem.Rallis) ∧
     e.Measured b t h F ∧ e.Conclusion b t h F := by
   let _ := combined_core b t h c z
-  let _ := combined_tests b t h c z
   exact results_on_flags b t h c (selected_lists b t h c)
 
 end BMSZ.Theory.GoodIntegral.Actual

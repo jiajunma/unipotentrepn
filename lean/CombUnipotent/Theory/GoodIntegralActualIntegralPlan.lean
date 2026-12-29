@@ -17,7 +17,7 @@ attribute [local instance] SiegelRegistered.assumptions
 
 variable {D : LocalData} {M : Models} (b : Catalog D M)
 
-variable [LocalAssumptions (core b)] [LocalAssumptions (testList b)]
+variable [LocalAssumptions (core b)]
   [LocalAssumptions (principalList b)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   [LocalAssumptions (SiegelCriterion.empty (scope b t h (actualChoices b)))]

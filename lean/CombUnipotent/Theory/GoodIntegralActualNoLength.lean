@@ -26,7 +26,7 @@ theorem omit_lengths_iff (E : LocalData) :
     LocalAssumptions (omitLengths E) ↔ LocalAssumptions E :=
   ⟨restore_lengths,without_lengths⟩
 
-variable [LocalAssumptions (core b)] [LocalAssumptions (testList b)]
+variable [LocalAssumptions (core b)]
 
 theorem principal_bounds (i : Index (forms b).stages) :
     SiegelLength.Bounds (actualChoices b i).problem :=

@@ -725,6 +725,103 @@ Issue 16 records the applications to Sections 8 and 10.
   interchange formula and the two fibre equivalences.
 \end{proof}
 
+\begin{definition}[Specialized operators at the origin]
+  \label{def:ac_rees_descend}
+  \lean{BMSZ.AC.Rees.killed, BMSZ.AC.Rees.actionAtZero, BMSZ.AC.Rees.atZero, BMSZ.AC.Rees.mapAtZero, BMSZ.AC.Rees.isoAtZero, BMSZ.AC.Rees.overZero, BMSZ.AC.Rees.valueAtZero}
+  \leanok
+  Let $\sigma:A\twoheadrightarrow R$ be the quotient of the operator
+  ring at the origin. An $A$-module $X$ killed by $\ker\sigma$ carries
+  a unique $R$-action inducing its original action. Denote the resulting
+  module by $X_0$. Pull a class of $R$-modules back to the corresponding
+  class of killed $A$-modules. Pull an additive reading back along
+  $X\mapsto X_0$, extending its values by zero off the killed modules.
+\end{definition}
+
+\begin{lemma}[Exactness at the origin]
+  \label{lem:ac_rees_exact}
+  \lean{BMSZ.AC.Rees.annihilates_subquotients, BMSZ.AC.Rees.annihilates_transfer, BMSZ.AC.Rees.quotient_action, BMSZ.AC.Rees.killed_parts, BMSZ.AC.Rees.smul_zero_action, BMSZ.AC.Rees.exact_at_zero, BMSZ.AC.Rees.over_zero_parts, BMSZ.AC.Rees.value_eq, BMSZ.AC.Rees.additive_zero, BMSZ.AC.Rees.same_at_zero}
+  \leanok
+  \uses{def:ac_rees_descend}
+  This pullback preserves stability under isomorphisms and subquotients
+  and preserves additive readings. Equality of classes on the pullback
+  implies equality of the corresponding classes over $R$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Factor the action map through $\sigma$. Every $A$-linear map of
+  killed modules is $R$-linear by lifting each scalar. The submodule
+  inclusion and quotient projection thus remain an injection and a
+  surjection with image equal to kernel. Apply additivity to the image.
+  Isomorphic modules are either both killed or both outside the domain.
+\end{proof}
+
+\begin{theorem}[The class on the actual support]
+  \label{thm:ac_rees_detect}
+  \lean{BMSZ.AC.Rees.descended_classes, BMSZ.AC.Rees.detect_support}
+  \leanok
+  \uses{lem:ac_rees_exact, thm:ac_rees_fibre_class, thm:ac_closed_injective, def:ac_orbit_points}
+  Assume the two commuting parameters on a Noetherian $A$-module are
+  injective. Suppose the two common modules in
+  Definition~\ref{def:ac_rees_common} are killed by $\ker\sigma$ and
+  descend to a class stable under isomorphisms and subquotients.
+  Then $F(s,t)_0$ and $F(t,s)_0$ belong to that class and have equal
+  classes there. Suppose in particular the class consists of modules
+  finite over a finite type commutative coordinate algebra over an
+  algebraically closed field, supported in a fixed finite union of
+  homogeneous pieces. Assume conjugation by units in $R$ implements
+  the coordinate transformations. The two modules have equal point
+  supports and equal classes on this common support.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the preceding lemma to descend the equality of fibre classes.
+  Support detection gives the equality of point sets. Apply closed
+  injectivity to that set, which is cut out by the annihilator.
+  The bound on the initial support can be larger.
+\end{proof}
+
+\begin{lemma}[The correction is controlled by the ordinary origin]
+  \label{lem:ac_rees_correction}
+  \lean{BMSZ.AC.Rees.origin_relation, BMSZ.AC.Rees.layer_relation, BMSZ.AC.Rees.intersection_relation, BMSZ.AC.Rees.kernel_of_parameters, BMSZ.AC.Rees.killed_common, BMSZ.AC.Rees.killed_parameters, BMSZ.AC.Rees.finite_extension, BMSZ.AC.Rees.on_set_extensions, BMSZ.AC.Rees.zero_extensions, BMSZ.AC.Rees.zero_small, BMSZ.AC.Rees.layer_extension, BMSZ.AC.Rees.trivial_layer, BMSZ.AC.Rees.recover_layers, BMSZ.AC.Rees.recover_correction, BMSZ.AC.Rees.top_layer, BMSZ.AC.Rees.common_from_fibre}
+  \leanok
+  \uses{lem:ac_rees_exact, def:ac_rees_common, thm:ac_rees_interchange}
+  Let $L$ be Noetherian over $A$. Suppose $s,t$ are commuting
+  $A$-linear operators, $s$ is injective and $\sigma:A\twoheadrightarrow R$
+  is a ring map. Suppose every element of its kernel acts on $L$
+  as $bs+ct$ with $b,c\in A$. If $C=L/(sL+tL)$ descends to a
+  module finite over the Noetherian coordinate ring with support
+  in $Z$, then so does $K=(sL\cap tL)/stL$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the intersection, each parameter maps to $stL$ by commutation.
+  Thus $\ker\sigma$ kills both modules. In the two opposite
+  filtrations from the interchange calculation every successive
+  factor of $K$ is isomorphic to a subquotient of $C$. The filtration
+  terminates by the ascending chain condition. Reassemble its layers
+  inside the killed category. Coordinate finiteness is preserved
+  under extensions by lifting generators. For vanishing at a point
+  first kill the image by one denominator and then kill its lift
+  in the submodule by a second denominator.
+\end{proof}
+
+\begin{theorem}[Comparison from the unsaturated origin]
+  \label{thm:ac_rees_origin}
+  \lean{BMSZ.AC.Rees.origin_comparison}
+  \leanok
+  \uses{lem:ac_rees_correction, thm:ac_rees_detect}
+  In the setting of Theorem~\ref{thm:ac_rees_detect}, suppose $s,t$
+  act by elements $p,q\in A$ and $\ker\sigma\subseteq Ap+Aq$.
+  It suffices to impose the finiteness and support conditions on
+  $L/(sL+tL)$ alone. The two corrected fibres have the same
+  support and give equal classes on that support.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the lemma to the common intersection term, then apply
+  Theorem~\ref{thm:ac_rees_detect} to the two final quotients.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}

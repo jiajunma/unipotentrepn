@@ -946,6 +946,28 @@ In these ranges the separate lower bound from #368 is unnecessary
 for this deduction. The open detection problem still prevents
 an unconditional identification.
 
+## Testing the integral projection
+
+The [scalar tests](../../CombUnipotent/Howe/ProjectionTests.lean) and
+[quotient comparison](../../CombUnipotent/Howe/ProjectionReading.lean)
+of #316 apply to the same Haar measure and normalized pair. The
+[weight test](../../CombUnipotent/Howe/ProjectionWeight.lean) uses
+strict positivity on nonzero effective cycles. The
+[coefficient test](../../CombUnipotent/Howe/ProjectionCoefficient.lean)
+needs a nonzero integral, and the
+[point test](../../CombUnipotent/Howe/ProjectionConclusion.lean)
+gives the radical equality with the stated character and primitive
+ideal inputs. It also gives the metric and the precise projection
+under the hypotheses on the source. See the
+[proof credits](howe_authors.tsv) for the four translations in THBC.
+
+The [height-two head](../../CombUnipotent/Howe/ProjectionOccupied.lean)
+is proved for D*, balanced D and M with unequal lengths and matching
+adjacent signs. The [two margins and application](../../CombUnipotent/Howe/ProjectionTwo.lean)
+separate convergence from the remaining algebraic hypotheses.
+In general #368 still has to supply the lower cycle test, #173 the
+character and #386 the central growth estimate.
+
 ## Phased ambient diagrams
 
 For [#374](https://github.com/jiajunma/unipotentrepn/issues/374),
@@ -977,20 +999,23 @@ the full lift and on all open quotients gives exactly the restricted
 target category. The
 [bilinear graph](../../CombUnipotent/Howe/ScalarGraph.lean)
 uses the actual trivial line on the source. The
-[selected integral tests](../../CombUnipotent/Howe/ScalarProblems.lean)
-follow by applying the existing ordinary criteria to the two selected
-families. This proves the auxiliary cases of the finite list, including
-the change of group on its metaplectic source.
+[restricted comparison](../../CombUnipotent/Howe/ScalarProblems.lean)
+gives the two assertions at every appearing scalar problem.
 
-In [#19](https://github.com/jiajunma/unipotentrepn/issues/19)
-the [reduced combined list](../../CombUnipotent/Howe/ScalarRegistry.lean)
-also omits all selected oscillator tests. The
-[finite list](../../CombUnipotent/Howe/ScalarFinite.lean) splits the
-pair membership into its two alternatives and proves both assertions
-on each part. These are conditional applications at the same good
-parameter or orbit as the original statements. The smooth chart
-identification, independent transfer on the given rows and other
-inputs are explicit in the Lean statements.
+For [#365](https://github.com/jiajunma/unipotentrepn/issues/365),
+[the upper and lower models](../../CombUnipotent/Howe/ScalarFamilies.lean)
+use the selected coordinates of a raw diagram and the smaller
+quaternionic problems of strict size greater than two.
+[The union](../../CombUnipotent/Howe/ScalarFamilyTests.lean) works
+for any choice of the flags. At size two the lower index set is
+empty and the line argument supplies the endpoint. The catalog
+application uses the initial diagrams to construct the flags and
+then evaluates the lower theorem on those very flags. The set of
+problems records the scope of the proof. Both the combined list
+and the [matched-limit list](../../CombUnipotent/Howe/ScalarFinite.lean)
+keep only the original catalog pairs. The real chart identification,
+central transfer and the remaining character and orbit hypotheses
+are still explicit.
 
 ## The paired Hom space and the source convention
 
