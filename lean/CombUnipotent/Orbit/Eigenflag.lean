@@ -245,3 +245,11 @@ import CombUnipotent.Orbit.Eigenflag.RestrictedPullback
 import CombUnipotent.Orbit.Eigenflag.ProjectedRing
 import CombUnipotent.Orbit.Eigenflag.ProjectedRestriction
 import CombUnipotent.Orbit.Eigenflag.FiniteImageInclusion
+import CombUnipotent.Orbit.Eigenflag.UniqueTensor
+import CombUnipotent.Orbit.Eigenflag.NormalizedFibre
+import CombUnipotent.Orbit.Eigenflag.QuotientCharacter
+import CombUnipotent.Orbit.Eigenflag.ProjectedCharacter
+import CombUnipotent.Orbit.Eigenflag.SliceCharacter
+import CombUnipotent.Orbit.Eigenflag.CharacterPoint
+import CombUnipotent.Orbit.Eigenflag.IndexCharacters
+import CombUnipotent.Orbit.Eigenflag.CharacterFibre

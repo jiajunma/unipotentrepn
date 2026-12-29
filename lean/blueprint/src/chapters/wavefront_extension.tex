@@ -3868,3 +3868,69 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   quotient. Theorem~\ref{thm:eigenflag_slice_away} supplies
   surjectivity over $D(rs)$. Apply the preceding lemma.
 \end{proof}
+
+\subsection{The complex characters above the top point}
+\label{sec:eigenflag_character_fibre}
+
+\begin{lemma}
+  \label{lem:eigenflag_normalized_fibre}
+  \lean{BMSZ.Orbit.Eigenflag.separates_plane.unique_tensor, BMSZ.Orbit.Eigenflag.plane_line.unique_normalized, BMSZ.Orbit.Eigenflag.plane_line.unique_plane}
+  \lean{BMSZ.Orbit.Eigenflag.central_planes, BMSZ.Orbit.Eigenflag.separates_over.centre, BMSZ.Orbit.Eigenflag.flag_slice_centre, BMSZ.Orbit.Eigenflag.normalized_fibre}
+  \leanok
+  \uses{thm:eigenflag_finite_top_chart,thm:eigenflag_plucker_reconstruction}
+  Over the centred matrix at scalar zero the normalized tensors
+  are in bijection with the actual admissible planes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For every such plane the tests $L$ are a basis of its dual.
+  Take the exterior vector of the dual frame. The bracket at
+  $L$ is one. Change of frame gives uniqueness on the plane
+  and the column reconstruction determines the plane uniquely.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_open_characters}
+  \lean{BMSZ.Orbit.Eigenflag.quotient_character, BMSZ.Orbit.Eigenflag.character_open_ext, BMSZ.Orbit.Eigenflag.character_quotient_open_ext, BMSZ.Orbit.Eigenflag.quotient_character_apply}
+  \lean{BMSZ.Orbit.Eigenflag.projected_character, BMSZ.Orbit.Eigenflag.projected_character_apply, BMSZ.Orbit.Eigenflag.projected_character_ext, BMSZ.Orbit.Eigenflag.centre_character}
+  \lean{BMSZ.Orbit.Eigenflag.slice_class, BMSZ.Orbit.Eigenflag.slice_class_C, BMSZ.Orbit.Eigenflag.slice_character_ext, BMSZ.Orbit.Eigenflag.slice_character_exists}
+  \lean{BMSZ.Orbit.Eigenflag.slice_character_projects, BMSZ.Orbit.Eigenflag.slice_character_point}
+  \lean{BMSZ.Orbit.Eigenflag.tensor_character_unique, BMSZ.Orbit.Eigenflag.index_characters}
+  \leanok
+  \uses{lem:eigenflag_reduced_slice,lem:eigenflag_slice_kernel,thm:eigenflag_finite_image_inclusion}
+  For a complex point of the projected open, the characters
+  of $A_r$ above its evaluation character are exactly the
+  evaluations at normalized tensors in the fibre.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluation descends modulo the vanishing ideal and extends
+  uniquely after inversion of a polynomial nonzero at the
+  point. Conversely a character restricts to evaluation at
+  the prescribed base point. Read its values on the relative
+  variables. The resulting tuple satisfies the vanishing
+  ideal of the normalized incidence, hence belongs to the
+  incidence by closedness. Polynomial evaluation and the
+  uniqueness of extension give back the character.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_character_fibre}
+  \lean{BMSZ.Orbit.Eigenflag.central_planes_nonempty_finite, BMSZ.Orbit.Eigenflag.character_fibre}
+  \leanok
+  \uses{lem:eigenflag_normalized_fibre,lem:eigenflag_open_characters,thm:eigenflag_count}
+  For $\kappa>0$, $\kappa\ge c'_2$, and $T$ with the induced
+  columns, the character fibre over $(0,0)$ is finite,
+  nonempty and indexed without repetition by the planes
+  in Theorem~\ref{thm:eigenflag_count}. For a plane $P$ the
+  corresponding character sends every relative polynomial
+  to its value at $(0,0)$ and the normalized tensor of $P$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The positive cardinality formula gives finiteness and
+  nonemptiness of the indexing set. Use any such plane
+  to place the origin in $Z$, then compose the preceding
+  two bijections. These statements classify characters
+  before passing to completions.
+\end{proof}
