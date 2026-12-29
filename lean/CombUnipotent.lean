@@ -1490,9 +1490,6 @@ import CombUnipotent.Cayley.Transport
 import CombUnipotent.Cayley.Realize
 import CombUnipotent.Cayley.Action
 import CombUnipotent.Analytic.OrbitCriteria
-import CombUnipotent.Analytic.CentralDescent
-import CombUnipotent.Analytic.CompleteMatrixNorm
-import CombUnipotent.Analytic.CornerLieMap
 import CombUnipotent.Analytic.MatrixDiagonalSpectrum
 import CombUnipotent.Analytic.MatrixOrbitEquations
 import CombUnipotent.Analytic.MatrixPrincipalConjugation
@@ -1500,11 +1497,11 @@ import CombUnipotent.Analytic.MatrixRelativePhase
 import CombUnipotent.Analytic.PrincipalReferenceTransport
 import CombUnipotent.Analytic.PrincipalStabilizer
 import CombUnipotent.Analytic.QuotientCenter
-import CombUnipotent.Analytic.QuotientOrbits
 import CombUnipotent.Analytic.QuotientReference
 import CombUnipotent.Analytic.QuotientTower
 import CombUnipotent.Analytic.ReferenceDetection
 import CombUnipotent.Analytic.ScalarTranslations
+import CombUnipotent.Analytic.SignedMatrixQuotients
 import CombUnipotent.Analytic.UnitDerivativeEquivalence
 import CombUnipotent.Analytic.UnitHolomorphicAutomorphism
 import CombUnipotent.Analytic.UnitLieKernels

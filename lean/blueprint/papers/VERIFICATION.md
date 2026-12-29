@@ -18,7 +18,7 @@ are three different measures of progress.
 | [#172](https://github.com/jiajunma/unipotentrepn/issues/172) | Proved at the specified scope | [The unit model](../src/chapters/analytic_unit_maps.tex) includes the adjoint exponential identity, algebra maps, integrality and neutral equations. Other reductive subgroups still need the corresponding Lie and exponential data. |
 | [#182](https://github.com/jiajunma/unipotentrepn/issues/182) | Proved at the specified scope | [Differentiable homomorphisms](../src/chapters/analytic_unit_maps.tex) on unit groups. Automorphism invariance in general algebras uses a principal witness and uniqueness of its orbit. |
 | [#193](https://github.com/jiajunma/unipotentrepn/issues/193) | Proved at the specified scope | [Matrix tests](../src/chapters/analytic_matrices.tex) on the full algebra for all sizes with the specified grading. No classification of principal triples is used. |
-| [#201](https://github.com/jiajunma/unipotentrepn/issues/201) | Partial | [The corner Lie homomorphism](../src/chapters/analytic_corners.tex) and matrix completeness. The neutral square and the signed quotient tests remain. |
+| [#201](https://github.com/jiajunma/unipotentrepn/issues/201) | Proved at the specified scope | [The matrix corner and the two signs](../src/chapters/analytic_corners.tex). Neutral exponentials square to one in the unit model. Quotients of GL by discrete central subgroups containing −1 detect even orbits for the standard grading. |
 | [#1](https://github.com/jiajunma/unipotentrepn/issues/1) | Closed | JAMS 6.10 on the scalar representation, including the quotient and rank zero. [Proof](../../CombUnipotent/Analysis/ConvergentUnit.lean). |
 | [#4](https://github.com/jiajunma/unipotentrepn/issues/4) | Closed | Counting 10.8, including the vacant metaplectic pair and the two quaternionic cell identities. [First two types](../../CombUnipotent/CountingProof/CMImageTotal.lean) and [quaternionic type](../../CombUnipotent/CountingProof/QuaternionicPaperImage.lean). |
 | [#5](https://github.com/jiajunma/unipotentrepn/issues/5) | Closed | Both induction formulas of Counting 8.4 on the specified modules, including the Cartan test and good rank zero. [Proof](../../CombUnipotent/CountingProof/WeylLemma84.lean). |
@@ -110,7 +110,7 @@ against the published theorems through GX27, the eight analytic chapters
 The expanded unit and matrix import graph required a joint check.
 The checks are restricted to these imports.
 
-The GX batches record 394 further theorems and 29 definitions.
+The GX batches record 400 further theorems and 29 definitions.
 Each revision contains the exact replayed modules. The verification
 used private snapshots so that publication could separate proof bodies
 by author. The [translation ledger](translation_authors.tsv) links each
@@ -127,6 +127,13 @@ uniqueness hypothesis. This does not identify an arbitrary principal
 triple, supply triples on all nilpotent orbits, or construct the data
 on a general reductive subgroup. No external input is registered by
 these deductions.
+
+The corner comparison proves the neutral square identity without
+assuming the adjoint representation is faithful. In the full matrix
+algebra the two scalar signs are the only possible central involutions.
+A discrete central subgroup containing the negative identity kills both
+signs and the reference value. Hence the analytic orbit predicate in
+the quotient agrees with evenness for the original action.
 
 Each row names a Git revision containing the verified inputs and an independent
 replay with no replay cache hits. R103 and R111 used frozen inputs matched to the
@@ -176,6 +183,10 @@ kind, statement specification, projection owner, type hash and axioms.
 | GX25 | 1d13fb12cc9f | 1 | 4 | Natural signs under matrix symmetries. Fresh job 4887953, request f2bfd914ac54448d96fb2399694fd290. |
 | GX26 | a51e3785a9d4 | 1 | 2 | The local logarithm at one and germ rigidity. Fresh job 4887953, request 808fb6e4db0b43a6b8ba6fd4beaf9bf5. |
 | GX27 | 6be07e187867 | 2 | 6 | Exponential germs, inverse differentials and matrix orbit invariance. Fresh job 4888090, request a6b84f02821248fcaa07b51b502c9bb5. |
+| GX28 | 8bf0c7a93593 | 1 | 2 | Diagonal exponentials and the central square argument. Fresh job 4888208, request 9d98d7d55916400aa802d38e89cfe78e. |
+| GX29 | 972aa0d121c9 | 1 | 1 | The neutral involution in an algebra of units. Fresh job 4888290, request ec7818728d3b4f4e8506adc835d7d51a. |
+| GX30 | 080d1ab7545a | 1 | 1 | The two possible central matrix signs. Fresh job 4888551, request eb34dcb6be3b4d74914a13bb939c2d01. |
+| GX31 | a46422f4570d | 1 | 2 | Evenness and represented orbits after killing the signs. Fresh job 4888597, request 6c7fdf1077ce438bb982f5ed8248dbb8. |
 | AC21 | 1685e15d07 | 17 | 77 | [AC05](AC.md#ac05-the-two-support-conditions), the whole graded support, operator detection and the PBW dimension inequality. Fresh job 4887827, request 810fc98ed30f4107b6252900681915db. |
 | AC20 | 4c671467d5 | 13 | 50 | [AC05](AC.md#ac05-the-two-support-conditions), finite conjugacy and the component formula. Fresh job 4887569, request 778fd1487fdf4a2490fd59a1f14bfb67. |
 | AC19 | 0030d4de63 | 9 | 41 | [AC05](AC.md#ac05-the-two-support-conditions), dimension reduction and simple differentiated quotients. Fresh job 4887149, request 14c4b3c4c904493ca11e361bc2bdadd1. |
