@@ -1641,6 +1641,85 @@
   needed for unitarity.
 \end{proof}
 
+\section{The full result in signature $(1,1)$}
+
+\begin{definition}[Cayley coordinates on the given action]
+  \label{def:jams_cayley_full}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.cayleyFull, BMSZ.Theory.Paper.JAMS.RankTwo.splitMatrix}
+  \leanok
+  Regard $C$ as a member of the full linear group using the
+  inverse $D$. For either phase convention put $m'(g)=D m(g) C$,
+  where $m$ is the defining matrix of the projected isometry.
+\end{definition}
+
+\begin{lemma}[Transport of the infinitesimal equations]
+  \label{lem:jams_split_differential}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.transport_conjugated_path, BMSZ.Theory.Paper.JAMS.RankTwo.transport_real_derivative, BMSZ.Theory.Paper.JAMS.RankTwo.transport_original_path}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.split_matrix_lift, BMSZ.Theory.Paper.JAMS.RankTwo.split_differential, BMSZ.Theory.Paper.JAMS.RankTwo.split_matrix_flow}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.lifted_flow, BMSZ.Theory.Paper.JAMS.RankTwo.lifted_transport}
+  \leanok
+  Suppose the given differential for $m$ is killed by the
+  special ideal for $[1,1]$. There is a differential for $m'$
+  killed by the same ideal. Each lifted path has the weak
+  derivative of its real model in these coordinates. In a
+  space with separating dual, the lifted adjoint formula
+  also holds for conjugation by each element of the image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Precompose the differential by the adjoint automorphism
+  attached to $C$. Full group invariance preserves the ideal.
+  On each lift, $D m(g) C$ is the original real matrix.
+  Apply this equality also to the conjugated path and compare
+  all continuous linear functionals on the two derivatives.
+\end{proof}
+
+\begin{theorem}[Both groups in signature $(1,1)$]
+  \label{thm:jams_unitary_one_one}
+  \lean{BMSZ.Theory.Paper.JAMS.unitary_split_singular, BMSZ.Theory.Paper.JAMS.unitary_one_one}
+  \leanok
+  Every special action in signature $(1,1)$ on the ordinary
+  group or its determinant cover is unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $[1,1]$ apply Lemma~\ref{lem:jams_split_differential}
+  to the rotation, dilation and two shears. Conjugation by
+  dilations gives the two root equations. Conjugation by
+  rotations and lower shears supplies the coefficient equations.
+  The height estimate of Lemma~\ref{lem:jams_split_flows}
+  and the single representative of Theorem~\ref{thm:jams_unitary_translates}
+  complete the hypotheses of Lemma~\ref{lem:jams_split_criterion}.
+  Simplicity and growth are those of the given group action.
+  The only other partition is $[2]$, covered by the single row theorem.
+\end{proof}
+
+\begin{definition}[Remaining unitary signatures]
+  \label{def:jams_remaining_unitary}
+  \lean{BMSZ.Theory.Paper.JAMS.RemainingUnitaryStatement}
+  \leanok
+  Retain partitions with at least two rows, $p,q>0$ and
+  $p+q\geq3$. For the genuine case require even $p+q$.
+\end{definition}
+
+\begin{theorem}[Reduction after signature $(1,1)$]
+  \label{thm:jams_reduced_one_one}
+  \lean{BMSZ.Theory.Paper.JAMS.RankTwo.small_indefinite_signature, BMSZ.Theory.Paper.JAMS.RankTwo.cover_even_or_odd, BMSZ.Theory.Paper.JAMS.RankTwo.all_small_and_remaining}
+  \lean{BMSZ.Theory.Paper.JAMS.multirow_unitary_iff_remaining, BMSZ.Theory.Paper.JAMS.reduced_one_one}
+  \leanok
+  Theorem 2.1 is equivalent to the conjunction of the remaining
+  linear cases, Definition~\ref{def:jams_remaining_unitary}
+  and the positive real rank classical cases.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restriction gives necessity. An indefinite signature of size
+  at most two is $(1,1)$. Apply Theorem~\ref{thm:jams_unitary_one_one}
+  there and exclude genuine odd size by Theorem~\ref{thm:jams_odd_genuine}.
+  Combine the resulting equivalence with the reduction for the
+  full real group in size two.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet
