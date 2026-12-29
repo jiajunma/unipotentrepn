@@ -64,6 +64,48 @@
   The affine action has linear part the restriction to $Q$.
 \end{proof}
 
+\begin{lemma}[Testing solvability with the ambient trace]
+  \label{lem:av_ambient_trace}
+  \lean{BMSZ.Counting.Continuation.AV.trace_commutator_zero, BMSZ.Counting.Continuation.AV.solvable_of_ambient_trace, BMSZ.Counting.Continuation.AV.LieData.solvable_iff_killing}
+  \leanok
+  Let $\mathfrak c$ be a subalgebra of a finite dimensional complex
+  Lie algebra $\mathfrak g$. For the Killing form $K$ of $\mathfrak g$,
+  solvability of $\mathfrak c$ is equivalent to
+  $K(\mathfrak c,[\mathfrak c,\mathfrak c])=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a solvable algebra acting on a nonzero finite dimensional
+  module, Lie's theorem gives a nonzero common weight space. The
+  commutator kills this space. Induction on the dimension of the
+  quotient shows that the product of an action operator with a
+  commutator is nilpotent. Its trace vanishes. Apply this to the
+  restriction of the adjoint module.
+  Conversely the derived algebra $\mathfrak j$ of $\mathfrak c$
+  acts on $\mathfrak g$ with zero trace form. The trace criterion
+  makes $[\mathfrak j,\mathfrak j]$ act nilpotently. Restrict the
+  adjoint operators to this second derived algebra and use Engel's
+  theorem. Solvability now follows up the derived series.
+\end{proof}
+
+\begin{lemma}[A weight detected by a functional]
+  \label{lem:av_eigenfunctional}
+  \lean{BMSZ.Counting.Continuation.AV.weight_of_eigenfunctional}
+  \leanok
+  Let a nilpotent complex Lie algebra act on a finite dimensional
+  complex space $V$. If a nonzero functional $\phi$ satisfies
+  $\phi(Xv)=\chi(X)\phi(v)$ for all $X,v$, then $V$ contains a
+  nonzero simultaneous eigenvector with weight $\chi$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Some generalized weight space has nonzero restriction of $\phi$.
+  Evaluating powers of the shifted operators under $\phi$ identifies
+  its weight with $\chi$. Apply Lie's theorem on this space.
+  The same powers force the resulting eigenvector to have weight
+  $\chi$, even if it lies in the kernel of $\phi$.
+\end{proof}
+
 \section{Coherent families on the whole lattice}
 
 \begin{definition}[Counting 3.1 and 3.2]

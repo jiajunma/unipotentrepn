@@ -2778,6 +2778,8 @@ import CombUnipotent.Cartans.RealParameterSliceAction
 import CombUnipotent.Cartans.RealParameterSliceQuotient
 import CombUnipotent.Cartans.RealParameterWallRows
 import CombUnipotent.Annihilator.Foundations
+import CombUnipotent.Annihilator.AmbientTrace
+import CombUnipotent.Annihilator.Eigenfunctional
 import CombUnipotent.Annihilator.Characters
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
