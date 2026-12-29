@@ -417,6 +417,39 @@
   existence and uniqueness as well as the greatest property.
 \end{proof}
 
+\begin{lemma}[Full central characters in different coordinates]
+  \label{lem:jams_duflo_transport}
+  \lean{BMSZ.Theory.TypeAPacket.over_comap_iff, BMSZ.Theory.TypeAPacket.coatom_comap_iff, BMSZ.Theory.TypeAPacket.duflo_of_equiv, BMSZ.Theory.TypeAPacket.maximal_comap, BMSZ.Theory.TypeAPacket.matrix_duflo}
+  \uses{def:central_duflo,def:ji_cyclic,thm:jams_duflo}
+  \leanok
+  Let $e:A\to B$ be an isomorphism of unital complex algebras.
+  For a character $\chi$ of the full center of $B$, put
+  $e^*\chi=\chi\circ e|_{Z(A)}$. For every two-sided ideal $I$
+  of $B$, its inverse image is maximal proper precisely when
+  $I$ is, and
+  \[
+    \ker(e^*\chi)\subset e^{-1}I
+      \quad\Longleftrightarrow\quad \ker\chi\subset I .
+  \]
+  If each such $\chi$ has a unique maximal proper ideal above
+  it, the same holds on $A$ and $I_{e^*\chi}=e^{-1}I_\chi$.
+  This applies whenever $B$ is one of the three matrix enveloping
+  algebras of Theorem~\ref{thm:jams_duflo}, in every dimension.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The isomorphism induces a bijection of the two full centers.
+  Carry a central element in either kernel across this bijection
+  to get the displayed equivalence. Inverse image gives an order
+  isomorphism of the two lattices of two-sided ideals and preserves
+  the coatoms. Given a character on $A$, transport it by $e^{-1}$,
+  use existence on $B$ and pull the ideal back. The image under $e$
+  of any other solution would be a second solution on $B$.
+  Uniqueness also identifies the selected ideals. Apply the matrix
+  theorem to conclude, keeping the full even orthogonal center
+  before any disconnected component acts.
+\end{proof}
+
 \begin{proposition}[Application to the stable test]
   \label{prop:jams_full_kernel}
   \lean{BMSZ.Theory.Paper.JAMS.Family.greatest_over, BMSZ.Theory.Paper.JAMS.Family.killed_iff}

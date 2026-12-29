@@ -2436,6 +2436,9 @@ import CombUnipotent.Theory.JAMSNativeLength
 import CombUnipotent.Theory.JAMSNativeCompactImage
 import CombUnipotent.Theory.JAMSNativePolarPath
 import CombUnipotent.Theory.JAMSNativeZeroUnitary
+import CombUnipotent.Theory.JAMSNativeScalar
+import CombUnipotent.Theory.JAMSTrivialDerived
+import CombUnipotent.Theory.JAMSTrivialPaths
 import CombUnipotent.Theory.JAMSNativeUnique
 import CombUnipotent.Theory.JAMSNativeVelocities
 import CombUnipotent.Theory.JAMSNativeOperator
@@ -2659,6 +2662,7 @@ import CombUnipotent.Theory.JAMSCentralTest
 import CombUnipotent.Theory.JAMSCentralTestProofs
 import CombUnipotent.Theory.JAMSAdjointIdeal
 import CombUnipotent.Theory.JAMSDuflo
+import CombUnipotent.Theory.DufloMatrix
 import CombUnipotent.Theory.JAMSFullKernel
 import CombUnipotent.Theory.JAMSZeroDirection
 import CombUnipotent.Theory.JAMSColumnShear
@@ -7507,6 +7511,7 @@ import CombUnipotent.Howe.ScalarGraph
 import CombUnipotent.Howe.Ambient
 import CombUnipotent.Howe.GeneratedAmbient
 import CombUnipotent.Howe.ScalarChains
+import CombUnipotent.Howe.ActualScalarChains
 import CombUnipotent.Howe.ScalarProblems
 import CombUnipotent.Howe.ScalarFamilyTests
 import CombUnipotent.Howe.ScalarFinite
@@ -7531,6 +7536,10 @@ import CombUnipotent.Howe.RealModel
 import CombUnipotent.Howe.RealChart
 import CombUnipotent.Howe.RealTransport
 import CombUnipotent.Howe.RealCatalog
+import CombUnipotent.Howe.FullCatalog
+import CombUnipotent.Howe.OriginalLabel
+import CombUnipotent.Howe.FullTower
+import CombUnipotent.Howe.AtlasLabels
 import CombUnipotent.Howe.AdmissibleSource
 import CombUnipotent.Howe.RowSource
 import CombUnipotent.Howe.History

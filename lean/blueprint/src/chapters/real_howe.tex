@@ -1459,6 +1459,80 @@ Casselman--Wallach source in the target smooth category.
   those rows. The joint quotient theorem does not prove transfer.
 \end{proof}
 
+\begin{lemma}[Changing the group and the set of labels]
+  \label{lem:hw_atlas_transport}
+  \lean{BMSZ.Theory.GoodTower.Representatives.match_chart, BMSZ.Theory.GoodTower.Representatives.transport, BMSZ.Theory.GoodTower.Representatives.extend_chart, BMSZ.Theory.GoodTower.Representatives.identify_iff}
+  \uses{def:hw_smooth_atlas}
+  \leanok
+  Given an isomorphism $i:G\to H$ of groups, pullback along $i$
+  preserves and reflects continuous equivalences of actions.
+  Let $P$ be representatives on $G$ with admitted indices $I$
+  and $j$ an injection of the indices into another set. If
+  $i^*Q_{j(a)}=P_a$ for each $a\in I$, then $Q$ on $j(I)$
+  gives representatives for the actions on $H$ whose pullbacks
+  lie in the given category. For the category in a real chart,
+  an action has a unique admitted representative up to equivalence
+  precisely when its pullback is Casselman--Wallach.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Keep the continuous linear maps and use surjectivity of $i$
+  to recover equivariance in the reverse direction. Pull back an
+  object, choose a representative for it, and transport the
+  resulting equivalence along $i$. Separation holds by pulling
+  back an equivalence of admitted representatives and applying
+  separation on $G$. To construct $Q$, extend the inverse
+  pullbacks along $j$. Injectivity gives the prescribed values.
+  For the last equivalence use invariance of the native smooth
+  category under bicontinuous intertwiners.
+\end{proof}
+
+\begin{definition}[A complete catalog over the original groups]
+  \label{def:hw_full_catalog}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.Fiber, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.native, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.fiber, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.Index, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.tag}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.rep, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.valid, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.full, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.catalog}
+  \uses{def:hw_smooth_atlas,lem:hw_atlas_transport}
+  \leanok
+  Start with a catalog of real forms. At each valid signature
+  take the native representatives for the given cover and
+  transport them to the original group. Elsewhere retain the
+  original representatives. Tag the indices with their kind
+  and signature to obtain one set of labels. Keep the groups,
+  charts, cover data, enveloping algebras and central data fixed.
+\end{definition}
+
+\begin{theorem}[The real pair and quotient tower in the complete catalog]
+  \label{thm:hw_full_catalog}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.atlas_exists, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.smooth, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.oscillator, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.label_iff, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.registered, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.series}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.quotient_graph, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.old_label_iff}
+  \uses{def:hw_full_catalog,lem:hw_smooth_chart,thm:hw_catalog,lem:gc_from_pairs}
+  \leanok
+  The new catalog satisfies the smooth comparison at every
+  valid signature, including the permitted signatures of rank
+  zero. A given action, in particular an old representative,
+  matches exactly one admitted new label if and only if it
+  satisfies the native conditions in the chart. All admitted
+  representatives there have composition series. On a valid
+  pair the normalized oscillator is unchanged. The resulting
+  quotient tower has smooth full quotients, uniqueness in each
+  direction and multiplicity at most one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The two alternatives in the definition give local atlases.
+  Apply Lemma~\ref{lem:hw_atlas_transport} to each with its
+  tag injection. Validity selects exactly the native atlas, so
+  the equivalence holds on all objects, including reducible
+  objects and zero. Apply Lemma~\ref{lem:hw_smooth_chart} to
+  its labels. On both sides of a valid pair the formulas for
+  the oscillator use the same two real forms and the same
+  normalization. Apply Theorem~\ref{thm:hw_catalog} and
+  Lemma~\ref{lem:gc_from_pairs} to this tower. The criterion
+  on an old label is the equivalence applied to its action.
+  No old packet identification follows merely from a choice
+  of representatives.
+\end{proof}
+
 \begin{corollary}[The good parameter application]
   \label{cor:hw_real_application}
   \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.real_inputs_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_real}
