@@ -22,7 +22,7 @@ theorem Products.regular_zero {L : Type} {M : L → Fibre D.U}
     (x : Coh (U.system c.χ lam)) :
     x = 0 ↔ x.val p = 0 := by
   refine ⟨fun h ↦ by rw [h]; rfl,fun he ↦ ?_⟩
-  apply U.injective c lam H.geometry H.centre.2 T.invariantCharacters C.orbits live p hp
+  apply U.injective c lam R.root_geometry H.centre.2 T.invariantCharacters C.orbits live p hp
   exact Subtype.ext he
 
 namespace RealProducts
@@ -48,8 +48,8 @@ theorem transfer_test (hd : R.DominantWeight (lam+q.val))
     (v : R.integralGroup lam) (hv : Disjoint (R.descents lam v.val) (Q.wall lam q : Set _)) :
     Z.integralTest P c lam U.product v.val x = 0 ↔
       Z.integralTest P c lam P v.val (Z.irreducible P c lam u) = 0 := by
-  have := H.geometry.finite
-  obtain ⟨p,hr,hp,hsep⟩ := Q.auxiliary lam H.geometry q
+  have := R.root_geometry.finite
+  obtain ⟨p,hr,hp,hsep⟩ := Q.auxiliary lam R.root_geometry q
   obtain ⟨s,hs⟩ := Points.exists_points Q lam q
   obtain ⟨E,h₁,h₂⟩ := BG.simultaneous lam q p s hs hd hr hp
   obtain ⟨a⟩ := Z.integral_value P c lam U.product hs hd hr hp hsep h₂
@@ -84,8 +84,8 @@ theorem positive_test (hr : R.RegularWeight (lam+q.val))
     Genuine (U.regularBasis c lam Z P q hr)
       (Z.integralTest P c lam U.product y (U.regularBasis c lam Z P q hr i)) := by
   by_cases hy : y ∈ R.integralGroup lam
-  · have := H.geometry.finite
-    obtain ⟨p,hp,hdp,sep⟩ := Q.auxiliary lam H.geometry q
+  · have := R.root_geometry.finite
+    obtain ⟨p,hp,hdp,sep⟩ := Q.auxiliary lam R.root_geometry q
     obtain ⟨s,hs⟩ := Points.exists_points Q lam q
     obtain ⟨E,_,he⟩ := BG.simultaneous lam q p s hs hd hp hdp
     obtain ⟨t⟩ := Z.integral_value P c lam U.product hs hd hp hdp sep he

@@ -48,7 +48,7 @@ theorem least_degree (u : R.weyl) :
 include Tw Sl PB Gr Pr in
 theorem first_part (u : R.weyl) :
     ∃ S, Z.FirstPart P c lam u (Z.order P c lam u) S := by
-  have := A.geometry.finite
+  have := R.root_geometry.finite
   have := Powers.finite (E := B.h) ⊤ (Z.order P c lam u)
   have h := Z.detects_order P c lam u
   unfold detected occursIn at h

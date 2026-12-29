@@ -37,15 +37,15 @@ include live C in
 theorem full_zero [Fintype (Q.stabilizer lam)] {q : Q.Q} {s : Finset Q.Q}
     (hs : Points lam q s) (x : Coh (U.system c.χ lam)) (hx : x.val q = 0) (y : s) :
     Z.testAt c lam (q := q) U y x = 0 := by
-  have := A.geometry.finite
+  have := R.root_geometry.finite
   let : Fintype R.weyl := Fintype.ofFinite _
-  obtain ⟨p,hp,_,sep⟩ := Q.auxiliary lam A.geometry q
+  obtain ⟨p,hp,_,sep⟩ := Q.auxiliary lam R.root_geometry q
   rw [U.regular_zero c lam live hp,Z.testAt_val]
   refine (hs.separate_rows C.orbits sep).combine_zero hs.index
     (fun g ↦ x.val ((Q.action lam).act g⁻¹ p)) ?_
     (fun z ↦ ((Z.factors (lam+z.val.val)).count (Z.pointLabel lam y) : ℂ))
   intro f
-  have he := U.project_tensor c lam A.geometry A.centre.2 live q p hp f x
+  have he := U.project_tensor c lam R.root_geometry A.centre.2 live q p hp f x
   rw [hx,map_zero,map_zero] at he
   exact he.symm
 
@@ -60,7 +60,7 @@ theorem test_zero {q : Q.Q} (hd : R.DominantWeight (lam+q.val))
     (v : R.integralGroup lam)
     (hv : Disjoint (R.descents lam v.val) (Q.wall lam q : Set _)) :
     Z.integralTest P c lam U v.val x = 0 := by
-  have := A.geometry.finite
+  have := R.root_geometry.finite
   let : Fintype (Q.stabilizer lam) := Fintype.ofFinite _
   obtain ⟨s,hs⟩ := Points.exists_points Q lam q
   rw [Z.integral_test P c lam U hs hd v hv]

@@ -27,7 +27,7 @@ omit Tw in
 theorem right_AV (u v : R.weyl)
     (h : edge (V := Coh (P.system c.χ lam)) (rightAction P c lam) (Z.irreducible P c lam) u v) :
     Z.support P c lam v ⊆ Z.support P c lam u := by
-  obtain ⟨q,hr,hd⟩ := Q.regular lam A.geometry
+  obtain ⟨q,hr,hd⟩ := Q.regular lam R.root_geometry
   obtain ⟨g,hg⟩ := h
   let S := Z.support P c lam u
   have hmem : Z.irreducible P c lam u ∈ Y.CohS S P c lam := by
@@ -43,7 +43,7 @@ include N Tw in
 theorem left_AV (u v : R.weyl)
     (h : edge (V := Coh (P.system c.χ lam)) (Z.basis P c lam).action (Z.irreducible P c lam) u v) :
     Z.support P c lam v ⊆ Z.support P c lam u := by
-  obtain ⟨q,hr,hd⟩ := Q.regular lam A.geometry
+  obtain ⟨q,hr,hd⟩ := Q.regular lam R.root_geometry
   have hh := Z.left_edge P c lam q hr hd u v h
   rw [support,support,Z.family_AV P c lam v q hr hd,Z.family_AV P c lam u q hr hd]
   exact D.pbw.antitone hh

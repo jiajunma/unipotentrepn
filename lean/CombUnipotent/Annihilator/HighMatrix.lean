@@ -38,7 +38,7 @@ theorem integral_value {J : Type} {M : J → Fibre D.U} (U : Products T M)
     (hv : Disjoint (R.descents lam v.val) (Q.wall lam q : Set _)) :
     Nonempty ((E (hs.index (Q.integralIn lam v))).Value (M j) M (irrBasis J)
       ((Z.integralTest P c lam U v.val x).val p)) := by
-  have := A.geometry.finite
+  have := R.root_geometry.finite
   let : Fintype (Q.stabilizer lam) := Fintype.ofFinite _
   rw [Z.integral_test P c lam U hs hd _ hv]
   exact Z.projective_value P c lam hs U hr hdp sep split live j hj x hx _
@@ -72,7 +72,7 @@ theorem detect_at (hr : R.RegularWeight (lam+p.val)) (v : R.integralGroup lam) :
     (Z.integralTest P c lam P v.val (Z.irreducible P c lam v.val)).val p ≠ 0 := by
   intro he
   apply (Z.integralBlock P c lam).detects (Z.irreducible P c lam) (Z.integral_member P c lam v)
-  apply P.injective c lam A.geometry A.centre.2 T.invariantCharacters C.orbits
+  apply P.injective c lam R.root_geometry A.centre.2 T.invariantCharacters C.orbits
     (fun i ↦ (Y.simple i).1) p hr
   exact Subtype.ext he
 
@@ -94,8 +94,8 @@ theorem integral_converse [BG : BMSZ.LocalAssumptions.ProjectiveHigh Z P c]
     (hl : Z.ideal (lam+q.val) u.val ≤ Z.ideal (lam+q.val) v.val) :
     reach (V := Coh (P.system c.χ lam)) (Z.basis P c lam).action
       (Z.irreducible P c lam) u.val v.val := by
-  have := A.geometry.finite
-  obtain ⟨p,hr,hp,hsep⟩ := Q.auxiliary lam A.geometry q
+  have := R.root_geometry.finite
+  obtain ⟨p,hr,hp,hsep⟩ := Q.auxiliary lam R.root_geometry q
   obtain ⟨s,hs⟩ := Points.exists_points Q lam q
   obtain ⟨E,he⟩ := BG.decomposition lam q p s hs hd hr hp
   obtain ⟨a⟩ := Z.high_value P c lam hs hd hr hp hsep he u.val hu v hv

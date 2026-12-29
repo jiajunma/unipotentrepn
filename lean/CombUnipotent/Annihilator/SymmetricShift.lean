@@ -65,7 +65,7 @@ theorem dominant_test [Fintype (Q.stabilizer lam)] (hs : Points lam q s)
     have hn : lam + ((Q.action lam).act g q).val ≠ lam + q.val := by
       intro e
       apply hg
-      apply Q.free lam A.geometry hr
+      apply Q.free lam R.root_geometry hr
       simp only [(Q.action lam).one]
       exact Subtype.ext (add_left_cancel e)
     simp only [pointLabel,Points.index,(Q.action lam).one,Top.top _ hr hd,
@@ -86,7 +86,7 @@ theorem dominant_value (hs : Points lam q s) (hr : R.RegularWeight (lam+q.val))
     (hj : Generalized (c.χ (lam+q.val)) (M j)) (x : Coh (U.system c.χ lam))
     (hx : x.val q = irrBasis J j) :
     Nonempty ((E (hs.index 1)).Value (M j) M (irrBasis J) (x.val p)) := by
-  have := A.geometry.finite
+  have := R.root_geometry.finite
   let : Fintype (Q.stabilizer lam) := Fintype.ofFinite _
   have ht := Z.projective_value P c lam hs U hp hdp sep split live j hj x hx (hs.index 1)
   rwa [Z.dominant_test c lam U hs hr hd] at ht

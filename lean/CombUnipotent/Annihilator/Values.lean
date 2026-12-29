@@ -29,7 +29,7 @@ omit N in
 theorem matrix_fixed (z : Coh (P.system c.χ lam)) (δ : B.Weight)
     (hδ : ∀ w : R.weyl, w.val δ = δ) (i : ℕ) (p : B.h → ℂ) :
     Z.matrix P c lam z (p*(⇑δ)^i) = Z.matrix P c lam z p * (⇑δ)^i := by
-  have := A.geometry.finite
+  have := R.root_geometry.finite
   let : Fintype R.weyl := Fintype.ofFinite _
   rw [← (Z.basis P c lam).b.sum_repr z,map_sum,LinearMap.sum_apply,LinearMap.sum_apply,
     Finset.sum_mul]
@@ -46,7 +46,7 @@ theorem recover_matrix (u : R.weyl) (m : ℕ) (V : Submodule ℂ (B.h → ℂ))
     (hi : ∀ q : Q.Q, R.RegularWeight (lam+q.val) → R.DominantWeight (lam+q.val) →
       Z.numerator P c lam u m (lam+q.val) ∈ V) :
     Powers.space ⊤ m ≤ V.comap (Z.matrix P c lam (Z.irreducible P c lam u)) :=
-  Q.recover lam _ A.geometry m V (Z.matrix_fixed P c lam _) lo hi
+  Q.recover lam _ R.root_geometry m V (Z.matrix_fixed P c lam _) lo hi
 
 theorem recover_order (u : R.weyl) (m : ℕ)
     (lo : ∀ k < m, ∀ q : Q.Q, R.RegularWeight (lam+q.val) →
