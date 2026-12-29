@@ -1301,6 +1301,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS19 | bb22bc2d00 | 8 | 14 | Regularity of each axis, rationality and finite compact multiplicities over both parameters follow from an admissible polynomial embedding. Fresh workers 4895620 and 4895740, paired sources 4895758 and ledger 4895774. |
 | RS17SYNC | deb6ebfc53 | 8 | 10 | The import refactoring for oscillator directions and the quaternionic line affected ten declarations in RS10B–RS17. Fresh worker 4895765, paired sources 4895762 and ledger 4895823. |
 | RS23 | b232d5c1aa | 7 | 9 | Subtract the fibre of any stable submodule using the opposite filtrations of S2. This gives the saturated quotient without a flatness hypothesis. Nested lattices agree in the universal class and torsion-free quotients give additivity. Fresh worker 4895859, paired sources 4895912, ledger 4895926. |
+| RS24 | cf649c84f2 | 9 | 10 | For any two Noetherian lattices of equal saturation, a uniform shift identifies their special classes. Specialization is additive for an intertwined short exact sequence with Noetherian middle term and injective parameters on the middle and last terms, on the indicated subquotient-closed domain. Fresh worker 4895931, paired sources 4895957, ledger 4895973. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
