@@ -32,4 +32,15 @@ theorem quaternion_columns_onto_blocks {n : ℕ} (a b : Mat n) :
   refine ⟨Matrix.of fun i j ↦ ⟨(a i j).re, (a i j).im, (b i j).re, (b i j).im⟩, ?_⟩
   rfl
 
+theorem quaternion_columns_smul {n : ℕ} (t : ℝ) (x : Matrix (Fin n) (Fin n) (Quaternion ℝ)) :
+    quaternionColumns (t • x) = t • quaternionColumns x := by
+  apply Matrix.ext
+  intro i j
+  simp only [quaternionColumns, quaternionBlocks, Matrix.reindex_apply,
+    Matrix.submatrix_apply, Matrix.smul_apply]
+  cases hi : finSumFinEquiv.symm i <;>
+    cases hj : finSumFinEquiv.symm j <;>
+    apply Complex.ext <;>
+    simp [Matrix.smul_apply, Complex.smul_re, Complex.smul_im, smul_eq_mul]
+
 end BMSZ.Theory.Paper.JAMS.Family
