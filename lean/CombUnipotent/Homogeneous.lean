@@ -301,3 +301,13 @@ import CombUnipotent.Homogeneous.DoubleRankSource
 import CombUnipotent.Homogeneous.DoubleRankEvaluation
 import CombUnipotent.Homogeneous.DoubleRankFirst
 import CombUnipotent.Homogeneous.DoubleRankDouble
+import CombUnipotent.Homogeneous.DoubleRankWeak
+import CombUnipotent.Homogeneous.DoubleRankMember
+import CombUnipotent.Homogeneous.DoubleRankWeight
+import CombUnipotent.Homogeneous.DoubleRankExpansion
+import CombUnipotent.Homogeneous.DoubleRankAssembly
+import CombUnipotent.Homogeneous.DoubleRankTotal
+import CombUnipotent.Homogeneous.DoubleRankTests
+import CombUnipotent.Homogeneous.DoubleRankGenuine
+import CombUnipotent.Homogeneous.DoubleRankAssociated
+import CombUnipotent.Homogeneous.DoubleRankApplied
