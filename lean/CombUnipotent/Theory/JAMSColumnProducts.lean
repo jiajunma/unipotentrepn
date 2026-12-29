@@ -1,5 +1,5 @@
 import CombUnipotent.Theory.JAMSQuaternionDecomposition
-import CombUnipotent.Theory.MixedParameterQuaternionLine
+import CombUnipotent.Theory.MixedParameterQuaternionParts
 
 /-! # Products in the real columns and the two quaternionic blocks -/
 
