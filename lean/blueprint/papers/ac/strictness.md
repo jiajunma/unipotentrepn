@@ -87,6 +87,8 @@ The result gives a linear equivalence over $S^{-1}B$ on the stated fractions. Th
 
 ## K4. Three terms suffice for the full algebraic lift
 
+The separate Lean obligations are [the relative complex and its cokernel](https://github.com/jiajunma/unipotentrepn/issues/403), [the comparison of the two index conventions](https://github.com/jiajunma/unipotentrepn/issues/392) and [the two principal operators on the unquotiented tensor product](https://github.com/jiajunma/unipotentrepn/issues/404). They precede the calculation in compact coinvariants and the application of K2.
+
 For the second assertion in (K), put $M=\operatorname{gr} E$ for a good filtration of $E$, and let $P=\mathbf C[X]\otimes_{\mathbf C} E$ with the vacuum twist in its compact action. For $B\in\mathfrak p_V$ write $\partial_B$ for the **diagonal** Lie action on $P$ in V5. Use the three terms
 $$
  C_j=(\bigwedge\nolimits^j\mathfrak p_V\otimes P)_{K_V},
