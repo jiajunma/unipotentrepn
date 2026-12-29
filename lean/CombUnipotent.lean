@@ -5538,6 +5538,7 @@ import CombUnipotent.Howe.Zero
 import CombUnipotent.AC.Boundary
 import CombUnipotent.AC.Evaluation
 import CombUnipotent.AC.Kernel
+import CombUnipotent.AC.Summand
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open
