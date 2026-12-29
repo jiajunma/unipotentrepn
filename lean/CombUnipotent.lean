@@ -1145,6 +1145,10 @@ import CombUnipotent.Symmetric.MarkedHaarCharacter
 import CombUnipotent.Symmetric.MarkedHaarTori
 import CombUnipotent.Symmetric.MarkedHaarMatrix
 import CombUnipotent.Symmetric.MarkedHaarSheets
+import CombUnipotent.Symmetric.MarkedClassRepresentatives
+import CombUnipotent.Symmetric.MarkedClassTests
+import CombUnipotent.Symmetric.MarkedClassFamilies
+import CombUnipotent.Symmetric.MarkedClassCoordinates
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
@@ -5619,6 +5623,7 @@ import CombUnipotent.Howe.SobolevDoubling
 import CombUnipotent.Howe.SobolevResidual
 import CombUnipotent.Howe.CompactJetRange
 import CombUnipotent.Howe.CompactJetRows
+import CombUnipotent.Howe.ModeratePair
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
@@ -6300,6 +6305,7 @@ import CombUnipotent.AC.TranslateUnion
 import CombUnipotent.AC.FiniteTwists
 import CombUnipotent.AC.LinearDetection
 import CombUnipotent.AC.TopStratum
+import CombUnipotent.AC.CompactRank
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open
