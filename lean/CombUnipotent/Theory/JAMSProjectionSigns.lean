@@ -39,4 +39,27 @@ theorem unitary_projection_deck {z : Signs} (g : Unitary true z) :
   rw [← UnitaryFock.Opposition.forget_kernel (g := (true, z)) g]
   exact TypeAPacket.kernel_eq (MulEquiv.refl (Unitary true z)) g
 
+theorem metaplectic_sign_exists {s : Signature} (hm : s.kind = .M) :
+    ∃ z : (standardGroup s).G, (standardGroup s).native.defining.data.rep z = 1 ∧ z ≠ 1 := by
+  have hs : (standardGroup s).sig.kind = .M := by
+    rw [standardGroup_sig, hm]
+  obtain ⟨d⟩ := (standardGroup_cover s).square hs
+  let w : CompactLine.cover (standardGroup s).space :=
+    ⟨(1, -1), (standardGroup s).space.compactGroup.one_mem, by
+      change (↑(-1 : ℂˣ) : ℂ) ^ 2 =
+        LinearMap.det (BMSZ.Analysis.Symplectic.OrthogonalSum.positive
+          (standardGroup s).space 1)
+      simp [CompactLine.positive_one]⟩
+  obtain ⟨k, hk⟩ := d.equiv.surjective w
+  refine ⟨k.val, ?_, ?_⟩
+  · exact (d.over k).symm.trans
+      (congrArg (fun t : CompactLine.cover (standardGroup s).space ↦ t.val.1) hk)
+  · intro h
+    have hk1 : k = 1 := Subtype.ext h
+    rw [hk1, map_one] at hk
+    have hval := congrArg
+      (fun t : CompactLine.cover (standardGroup s).space ↦ t.val.2.val) hk.symm
+    change (↑(-1 : ℂˣ) : ℂ) = (↑(1 : ℂˣ) : ℂ) at hval
+    norm_num at hval
+
 end BMSZ.Theory.Paper.JAMS.Family
