@@ -389,6 +389,194 @@ Issue 16 records the applications to Sections 8 and 10.
   argument. Elementarity therefore forces the image to be small.
 \end{proof}
 
+\begin{definition}[The closed complement of a point orbit]
+  \label{def:ac_orbit_complement}
+  \lean{BMSZ.AC.Orbit.denominators, BMSZ.AC.Orbit.finiteOver, BMSZ.AC.Orbit.complement, BMSZ.AC.Orbit.scalarComparison}
+  \leanok
+  \uses{def:ac_point_fibre, def:ac_open_compare}
+  Let $B$ be a commutative $k$-algebra acting through a homomorphism
+  to the operator algebra $R$, and let $x:B\to k$ be a point.
+  Use the images of the $b$ with $x(b)=1$ as denominators. Inside
+  the ambient class $D$, use vanishing there as the small class.
+  Finiteness is over $B$. Scalar comparison asks that the two maps
+  in Lemma~\ref{lem:ac_point_scalar} agree up to an automorphism
+  and a difference of small image.
+\end{definition}
+
+\begin{lemma}[Finite modules at a point]
+  \label{lem:ac_finite_at_point}
+  \lean{BMSZ.AC.Orbit.commute_at, BMSZ.AC.Orbit.point_nakayama, BMSZ.AC.Orbit.point_normalized, BMSZ.AC.Orbit.point_finite, BMSZ.AC.Orbit.finite_at, BMSZ.AC.Orbit.nonzero_at, BMSZ.AC.Orbit.geometric_scalar, BMSZ.AC.Orbit.intersection_parts, BMSZ.AC.Orbit.intersection_extensions, BMSZ.AC.Orbit.intersection_elementary, BMSZ.AC.Orbit.intersection_away, BMSZ.AC.Orbit.complement_parts, BMSZ.AC.Orbit.complement_extensions, BMSZ.AC.Orbit.complement_zero, BMSZ.AC.Orbit.complement_comparison, BMSZ.AC.Orbit.scalar_at, BMSZ.AC.Orbit.unique_at}
+  \leanok
+  \uses{def:ac_orbit_complement, lem:ac_point_scalar, lem:ac_open_compare}
+  Suppose $D$ is closed under subquotients, consists of modules
+  finite over $B$, and $k$ is algebraically closed. Then scalar
+  comparison holds. If $D$ also contains the zero objects and is
+  closed under binary products, comparison values for an additive
+  reading on the complement are unique at an elementary target.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The denominators commute. Apply the relation for
+  $1+b-x(b)$ to see that $b$ acts on the fibre as $x(b)$.
+  The images of a finite generating set therefore span. A zero
+  fibre puts the whole module inside its product with $\ker x$.
+  Nakayama's determinant argument gives one normalized denominator
+  annihilating it. An elementary target therefore has nonzero
+  fibre. The scalar comparison applies to the vanishing condition,
+  and the image still belongs to $D$ by closure under subobjects.
+  Vanishing inside $D$ is stable under subquotients and under
+  extensions whose middle term belongs to $D$. The comparison
+  lemma now gives uniqueness.
+\end{proof}
+
+\begin{definition}[Relative value of an elementary factor]
+  \label{def:ac_factor_value}
+  \lean{BMSZ.AC.Orbit.sources, BMSZ.AC.Orbit.representative, BMSZ.AC.Orbit.distance, BMSZ.AC.Orbit.factorValue}
+  \leanok
+  \uses{def:ac_open_compare}
+  For each set of possible sources of comparisons in $D$ choose
+  one representative. Give an elementary object the comparison
+  value from that representative. Keep the original reading $v$
+  on small objects.
+\end{definition}
+
+\begin{lemma}[Refining one elementary factor]
+  \label{lem:ac_elementary_split}
+  \lean{BMSZ.AC.Orbit.representative_mem, BMSZ.AC.Orbit.compares.sources_eq, BMSZ.AC.Orbit.distance_spec, BMSZ.AC.Orbit.compares.distance_add, BMSZ.AC.Orbit.elementary_split}
+  \leanok
+  \uses{def:ac_factor_value, lem:ac_open_compare, lem:ac_finite_at_point}
+  Under the closure and scalar comparison hypotheses, the value
+  of an elementary module is the sum of the values of any submodule
+  and the corresponding quotient.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A comparison identifies the two sets of possible sources by
+  composition in both directions. Thus it preserves the choice
+  of representative. Uniqueness at an elementary target gives
+  the change of value along any comparison. For a small submodule
+  reverse the comparison given by projection, of index minus its
+  value. For a small quotient use inclusion, of index its value.
+  The two pieces cannot both be small by stability under extensions.
+\end{proof}
+
+\begin{definition}[Filtrations for one orbit]
+  \label{def:ac_orbit_filtration}
+  \lean{BMSZ.AC.Orbit.single, BMSZ.AC.Orbit.total, BMSZ.AC.Orbit.openLength, BMSZ.AC.Orbit.extend, BMSZ.AC.Orbit.sameClass}
+  \leanok
+  \uses{def:ac_factor_value}
+  A single factor is small or elementary. A finite filtration total
+  is given recursively by the value of one factor or by adding
+  totals for a submodule and quotient. An open length is a natural
+  number additive on short exact sequences in $D$, zero precisely
+  on the small objects $S$ there. Choose a filtration total where
+  one exists and zero otherwise. Test equality of classes by every
+  isomorphism invariant function to an abelian group additive on
+  the specified class.
+\end{definition}
+
+\begin{lemma}[Refinement and independence]
+  \label{lem:ac_orbit_refinement}
+  \lean{BMSZ.AC.Orbit.single_sub, BMSZ.AC.Orbit.single_surj, BMSZ.AC.Orbit.single_parts, BMSZ.AC.Orbit.single_split, BMSZ.AC.Orbit.single_iso, BMSZ.AC.Orbit.intersection_swap, BMSZ.AC.Orbit.cross_quotient, BMSZ.AC.Orbit.quotient_swap, BMSZ.AC.Orbit.total.iso, BMSZ.AC.Orbit.total.of_single, BMSZ.AC.Orbit.total.split, BMSZ.AC.Orbit.total.unique}
+  \leanok
+  \uses{def:ac_orbit_filtration, lem:ac_elementary_split}
+  Under the preceding hypotheses on the ambient and small classes,
+  the scalar comparison and the additive reading, every filtration
+  total splits at every submodule. Any two totals agree.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Single factors are stable under subquotients. Their values
+  respect isomorphisms and split by the preceding lemma and
+  additivity on $S$. If the last split was at $U$ and the desired
+  split is at $V$, split $U$ at $U\cap V$ and the quotient by
+  $U$ at the image of $V$. Exchanging $U,V$ gives the same
+  intersection, the two pieces $U/(U\cap V)$ and $V/(U\cap V)$
+  in the opposite order, and the same quotient by $U+V$.
+  This proves the splitting assertion by induction. For uniqueness
+  split the second filtration at the last split of the first and
+  use induction. On a single factor every further refinement has
+  the prescribed total.
+\end{proof}
+
+\begin{theorem}[Removing one open orbit given an open length]
+  \label{thm:ac_remove_open}
+  \lean{BMSZ.AC.Orbit.total_exists, BMSZ.AC.Orbit.extend_spec, BMSZ.AC.Orbit.extend_reading, BMSZ.AC.Orbit.extend_small, BMSZ.AC.Orbit.remove_open, BMSZ.AC.Orbit.remove_point_orbit}
+  \leanok
+  \uses{lem:ac_orbit_refinement, lem:ac_finite_at_point}
+  In the setting of Lemma~\ref{lem:ac_finite_at_point}, suppose
+  there is an open length for $D$ and its indicated complement $S$.
+  Any two objects of $S$ with equal classes in $D$ have equal
+  classes in $S$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Split a module that is not a single factor into two nonsmall
+  pieces. Both lengths decrease. Induction gives a finite
+  filtration, so the chosen total is defined on $D$. Refinement
+  and independence give additivity, and a small module retains
+  its original value. Apply equality in $D$ to this extension
+  of each reading on $S$. The geometric length still has to be
+  constructed for the orbit being removed.
+\end{proof}
+
+\begin{definition}[Coordinate support and generic length]
+  \label{def:ac_generic_length}
+  \lean{BMSZ.AC.Orbit.coordinateIdeal, BMSZ.AC.Orbit.equations, BMSZ.AC.Orbit.lengthAt, BMSZ.AC.Orbit.finiteLengthAt}
+  \leanok
+  Let $B$ be a commutative coordinate algebra over a field $k$
+  acting through a homomorphism $\iota:B\to R$ of $k$-algebras.
+  For a left $R$-module $X$ let $J_X$ be its annihilator over $B$.
+  Write $I(Z)$ for the functions vanishing on a set $Z$ of $k$-points.
+  At a prime $P$ use the length of $X_P$ over $B_P$, recording
+  finiteness separately when converting this length to a natural number.
+\end{definition}
+
+\begin{lemma}[Length on one component]
+  \label{lem:ac_minimal_length}
+  \lean{BMSZ.AC.Orbit.localized_length_add, BMSZ.AC.Orbit.localized_length_zero, BMSZ.AC.Orbit.localized_length_nat, BMSZ.AC.Orbit.length_add, BMSZ.AC.Orbit.length_zero, BMSZ.AC.Orbit.quotient_artinian, BMSZ.AC.Orbit.finite_local, BMSZ.AC.Orbit.map_annihilator, BMSZ.AC.Orbit.minimal_radical, BMSZ.AC.Orbit.coordinate_mem, BMSZ.AC.Orbit.minimal_length, BMSZ.AC.Orbit.zero_at_prime, BMSZ.AC.Orbit.normalized_kill, BMSZ.AC.Orbit.vanishes_iff}
+  \leanok
+  \uses{def:ac_generic_length}
+  Suppose $B$ is Noetherian, $X$ is finite over $B$ and
+  $I\subseteq\sqrt{J_X}$. At any prime $P$ minimal over $I$
+  the length is finite, additive on submodule sequences and zero
+  exactly when $J_X\not\subseteq P$. Vanishing at a point $x$
+  is equivalent to $J_X\not\subseteq\ker x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The localized annihilator contains the extension of $J_X$.
+  Its radical contains the maximal ideal by minimality. The
+  quotient is Artinian, and the localized finite module has
+  finite length. Localize the exact sequence and apply additivity.
+  For the zero test use the support criterion for finite modules.
+  At a point normalize a function nonzero there to have value one.
+\end{proof}
+
+\begin{theorem}[Removal at a separated orbit]
+  \label{thm:ac_separated_orbit}
+  \lean{BMSZ.AC.Orbit.mem_equations, BMSZ.AC.Orbit.conjugate_mem, BMSZ.AC.Orbit.generic_support, BMSZ.AC.Orbit.generic_length, BMSZ.AC.Orbit.remove_separated_orbit}
+  \leanok
+  \uses{lem:ac_minimal_length, thm:ac_remove_open}
+  Suppose $k$ is algebraically closed and $D$ consists of modules
+  finite over $B$ with $I(Z)\subseteq\sqrt{J_X}$. Assume $D$
+  contains the zero modules and is stable under isomorphisms,
+  subquotients and binary products. Fix $x\in Z$. Suppose $b(x)\ne0$
+  and every point of $Z$ where $b$ is nonzero has the form
+  $x\circ\rho_g$, with $\iota\circ\rho_g$ conjugate to $\iota$
+  by a prescribed unit of $R$. Equality of classes in $D$ for two
+  modules vanishing at $x$ holds in the subclass vanishing there.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pick one prime $P$ minimal over $I(Z)$ inside $\ker x$.
+  If $J_X\subseteq\ker x$, conjugation shows that every
+  $a\in J_X$ vanishes at each $x\circ\rho_g$. Hence $ba\in I(Z)$
+  and $a\in P$. The converse follows from $P\subseteq\ker x$.
+  Thus the length at this single prime is an open length, so
+  the preceding retraction applies.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}

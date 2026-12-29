@@ -1,6 +1,7 @@
 """Focused tests for the published theorem attribution ledger."""
 
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 
@@ -72,6 +73,37 @@ class AttributionTests(unittest.TestCase):
         for text in ["", TEXT + TEXT, TEXT.replace("rfl", "/- comment -/ rfl")]:
             with self.assertRaises(ValueError):
                 authors.proof_record(text, "first")
+
+    def publish(self, *, ambiguous=False):
+        def git(*args):
+            return subprocess.check_output(["git", "-c", "user.name=Kimi",
+                "-c", "user.email=kimi@formal-geyser.invalid", "-c", "commit.gpgsign=false",
+                *args], cwd=self.root, text=True).strip()
+
+        git("init", "-q")
+        git("commit", "-q", "--allow-empty", "-m", "Base")
+        if ambiguous:
+            self.path.with_name("Another.lean").write_text(TEXT)
+        git("add", "lean")
+        git("commit", "-q", "-m", "Kimi | first", "-m", "FG-Client: kimi")
+        rev = git("rev-parse", "HEAD")
+        self.path.rename(self.path.with_name("Moved.lean"))
+        self.path.write_text("-- Upstream uses this name for a different module.\n")
+        git("add", "lean")
+        git("commit", "-q", "-m", "Resolve module name collision")
+        return dict(self.row(), series="translations", module=authors.MODULE + "Moved", commit=rev)
+
+    def test_moved_module_checks_original_declaration(self):
+        row = self.publish()
+        self.assertEqual(authors.audit([row], root=self.root, git=True)["Kimi"]["theorems"], 1)
+        self.path.with_name("Moved.lean").write_text(TEXT.replace("Nat", "Int"))
+        with self.assertRaisesRegex(ValueError, "Changed declaration after move"):
+            authors.audit([row], root=self.root, git=True)
+
+    def test_moved_module_rejects_ambiguous_history(self):
+        row = self.publish(ambiguous=True)
+        with self.assertRaisesRegex(ValueError, "Ambiguous original file"):
+            authors.audit([row], root=self.root, git=True)
 
 
 if __name__ == "__main__":
