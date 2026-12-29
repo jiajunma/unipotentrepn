@@ -90,6 +90,8 @@ This is the half-neutral parameter of the standard Cartan by the chain calculati
 
 ## A5. Scalar induction gives the opposite bound for the ideal
 
+For the direct proof, including reducedness of the actual PBW ring along the top, use [PB3](mixed-pbw.md#pb3-the-kernel-flag-in-type-a). We also give the following proof of the set equality using smooth-induction methods on the algebraic model.
+
 For a single $\mathfrak{gl}_a$ use the auxiliary real form $\mathrm{GL}_a(\mathbf R)$, even if the final action is to be on a unitary or quaternionic group. Take the flag parabolic of successive sizes $\xi_1,\ldots,\xi_l$ and the trivial representations on those blocks. We give the simplified proof needed for the ideal identity before computing any induced multiplicities.
 
 The complex compact and compact Levi groups are $K=\mathrm O_a$ and $H=\prod_i\mathrm O_{\xi_i}$. An orthonormal basis adapted to the real flag proves transitivity, and a skew matrix with prescribed strict lower blocks gives the Lie splitting in W3. On $\mathbf C[K]^H$ use [the jet construction](witness.md#w3-induction-on-an-algebraic-module-without-a-globalization) with positive half modulus and twist differential $z\operatorname{tr}(a_0Y)$ for $a_0$ scalar $\alpha_i$ on block $i$, with distinct real $\alpha_i$ in decreasing order. The twist integrates as $\prod|\det|^{z\alpha_i}$ and the underlying compact module contains the constants. Compact multiplicities are finite by evaluation at $1$.
