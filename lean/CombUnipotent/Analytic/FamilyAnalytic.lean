@@ -87,4 +87,21 @@ theorem family_quotient_choice {ι : Type*} [Fintype ι] [DecidableEq ι] {n : �
   unfold AnalyticOrbit AnalyticallyEven AnalyticallyIntegral
   simp only [hq]
 
+theorem family_quotient_integral_components {ι : Type*} [Fintype ι] [DecidableEq ι] {n : ι → ℕ} (N
+    : Subgroup (FamilyAlgebra n)ˣ) [N.Normal] (hN : N ≤ Subgroup.center (FamilyAlgebra n)ˣ) (hd :
+    IsDiscrete (N : Set (FamilyAlgebra n)ˣ)) (x : FamilyAlgebra n) :
+    AnalyticallyIntegral (quotientData (unitData (FamilyAlgebra n)) N hN hd) (familyPrincipal n)
+      x ↔ SemisimpleElement x ∧ familyUnits n (fun i => periodDefect (unitData (Matrix (Fin (n
+      i)) (Fin (n i)) ℂ)) (matrixPrincipal (n i)) (x i)) ∈ N := by
+  refine (quotient_integral_iff (unitData (FamilyAlgebra n)) N hN hd
+    (familyPrincipal n) x).trans ?_
+  have hp : periodDefect (unitData (FamilyAlgebra n)) (familyPrincipal n) x =
+      familyUnits n (fun i => periodDefect
+        (unitData (Matrix (Fin (n i)) (Fin (n i)) ℂ))
+        (matrixPrincipal (n i)) (x i)) := by
+    apply (family_unit_coordinates (n := n)).injective
+    funext i
+    exact (family_period_at i (familyPrincipal n) x).trans (Units.ext rfl)
+  rw [hp]
+
 end BMSZ.Counting.Analytic
