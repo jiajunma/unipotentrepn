@@ -495,3 +495,159 @@ Casselman--Wallach source in the target smooth category.
   normal-order estimate on the scalar, mixed and second derivative
   terms gives the bound, also in degrees zero and one.
 \end{proof}
+
+\section{Intertwiners of the polynomial grades}
+
+\begin{lemma}[Selecting a bidegree]
+  \label{lem:hw_select}
+  \lean{BMSZ.Howe.powers_span, BMSZ.Howe.side_span, BMSZ.Howe.side_finite, BMSZ.Howe.Split.bigrade_scale, BMSZ.Howe.Split.weight_independent, BMSZ.Howe.Split.three_parts, BMSZ.Howe.Split.retain_power, BMSZ.Howe.Split.select_kernel}
+  \leanok
+  \uses{lem:hw_products}
+  Split a finite dimensional complex space by complementary projections
+  $p,n$ that commute with a group action. Assume quadratic generation,
+  including the vanishing in odd degree. Every invariant of bidegree
+  $(i,j)$, $i\le j$, is a sum of products of a pure second quadratic
+  and an invariant of bidegree $(i,j-2)$, with additional powers of
+  the mixed component of invariant quadratics when $i=j$. The product
+  terms require $j\ge 2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Power extraction on pencils shows that a submodule power of scalar
+  functions is spanned by the powers of individual members. Write
+  an invariant quadratic as $a+b+c$, its restrictions to the first
+  and second summands flanking the mixed component. The terms in
+  $(a+b+c)^m$ have the form $a^u b^v c^w$ with $u+v+w=m$.
+  Scaling the first argument by two gives distinct eigenvalues
+  $2^{2u+v}$ for distinct input degrees. Independence of the
+  eigenspaces retains $2u+v=i$ and hence $v+2w=j$. If $w=0$,
+  then $i\le j$ forces $u=0$ and $v=i=j$.
+\end{proof}
+
+\begin{lemma}[Coherent kernels]
+  \label{lem:hw_kernel}
+  \lean{BMSZ.Howe.Split.Paired, BMSZ.Howe.Split.Grade, BMSZ.Howe.Split.vector, BMSZ.Howe.Split.vector_span, BMSZ.Howe.Split.kernel_eval, BMSZ.Howe.Split.kernel_injective, BMSZ.Howe.Split.kernel_range, BMSZ.Howe.Split.Symmetry.intertwines_iff, BMSZ.Howe.Split.Symmetry.kernel_preimage}
+  \leanok
+  Suppose the two summands are isotropic for a nondegenerate
+  bilinear form $B$ preserved by the group. Let $D_i$ consist of
+  the degree $i$ homogeneous functions of the second variable.
+  Put $v_i(x)(y)=B(ny,px)^i$. Then the map
+  $T\mapsto K_T$ with $K_T(z)=(T v_i(z))(z)$ identifies
+  $\operatorname{Hom}(D_i,D_j)$ with the functions of bidegree
+  $(i,j)$. It identifies the compact intertwiners with the invariants.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By nondegeneracy and isotropy the $v_i(x)$ span $D_i$.
+  Evaluating $K_T$ at $px+ny$ recovers $(T v_i(x))(y)$, proving
+  injectivity. Point evaluations span the dual in finite dimension,
+  so all matrix coefficients have the correct input degree. Every
+  product of a power in the first variable and a polynomial in the
+  second is obtained by a rank one operator given by evaluating at
+  a point and multiplying by that polynomial. Finally the pullback
+  by $g$ sends $v_i(gx)$ to $v_i(x)$. The kernel formula and
+  surjectivity of $g$ give both directions of equivariance.
+\end{proof}
+
+\begin{theorem}[Triangular form of the compact intertwiners]
+  \label{thm:hw_triangular}
+  \lean{BMSZ.Howe.Split.MixedLift, BMSZ.Howe.Split.Symmetry.mixed_power, BMSZ.Howe.Split.MixedLift.commute, BMSZ.Howe.Split.Symmetry.Raised, BMSZ.Howe.triangular_raise, BMSZ.Howe.triangular_equal, BMSZ.ClassicalSpace.phases, BMSZ.ClassicalSpace.phases_paired, BMSZ.ClassicalSpace.phases_pre, BMSZ.ClassicalSpace.phases_post, BMSZ.ClassicalSpace.phases_commute}
+  \leanok
+  \uses{lem:hw_select,lem:hw_kernel,lem:hw_rectangular,lem:hw_symbols}
+  In the classical Howe space use $p$ for the creation phase and
+  $n$ for the polarization. For either compact action, every
+  intertwiner $D_i\to D_j$ with $i<j$ is a linear combination of
+  intertwiners into $D_{j-2}$ followed by multiplication by a pure
+  invariant quadratic. For $i=j$ also allow linear combinations of
+  lifts of endomorphisms on the first phase centralizing this action.
+  The mixed lifts for the two compact actions commute. These statements
+  include zero grades and the cases $j<2$ where no raising term occurs.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use Lemma~\ref{lem:hw_select} on the kernel and recover the
+  smaller intertwiner by Lemma~\ref{lem:hw_kernel}. If the polarized
+  quadratic is $B(x,Ty)$, its mixed term at $z$ is $B(nz,2pTpz)$.
+  Its $i$th power therefore lifts $2pT$ by sending $v_i(x)$ to
+  $v_i(2pTpx)$. Apply Lemma~\ref{lem:hw_rectangular} on the creation
+  phase and use the spanning property to obtain commutation.
+\end{proof}
+
+\begin{lemma}[The two realizations of a homogeneous slot]
+  \label{lem:hw_schwartz}
+  \lean{BMSZ.Howe.slot_induction, BMSZ.Howe.positive_eigen, BMSZ.Howe.positive_axis, BMSZ.Howe.positive_raises, BMSZ.Howe.word_polynomial, BMSZ.Howe.slot_image, BMSZ.Howe.Coordinates.of_range, BMSZ.Howe.Coordinates.slot_range, BMSZ.Howe.Coordinates.slotEquiv}
+  \leanok
+  \uses{lem:hw_kernel}
+  In an adapted frame for a classical dual pair let $\beta$ be
+  the chart onto the polarization. A linear realization of the
+  polynomial oscillator taking $1$ to the vacuum and intertwining
+  the Heisenberg operators sends the homogeneous slot of degree $d$
+  onto the Schwartz grade spanned by creation words of length $d$.
+  Evaluation at $\beta^{-1}(nz)$ identifies the same slot with $D_d$.
+  This includes the case of an empty set of variables.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The plus part $w-iLw$ of the first real axis acts by the
+  negative of its creation operator. Decomposing a complex vector
+  into real vectors in the adapted frame shows that every plus
+  vector raises the Schwartz grade by one. In the chart, plus
+  vectors act by linear multipliers and these include all the
+  variables. Induct on degree in both directions, using Euler's
+  identity for the polynomial induction. Evaluation is injective
+  by restriction to $\beta z$. It maps variables to linear forms
+  in $nz$, and its image contains powers of every such linear form.
+  These powers span $D_d$.
+\end{proof}
+
+\begin{lemma}[The vacuum twist and the lower components]
+  \label{lem:hw_compact_model}
+  \lean{BMSZ.Howe.Split.Symmetry.models_of_twist, BMSZ.Howe.Coordinates.realization, BMSZ.Howe.CompactMotion.models, BMSZ.Howe.component_commutes, BMSZ.Howe.Coordinates.component_intertwines, BMSZ.Howe.preserves_act, BMSZ.Howe.Coordinates.corrections, BMSZ.Howe.Coordinates.corrects}
+  \leanok
+  \uses{lem:hw_schwartz}
+  Suppose the compact action on the polynomial realization in
+  Lemma~\ref{lem:hw_schwartz} is the product of the vacuum character
+  and pullback by matrices covering the full compact action.
+  Then the comparison identifies intertwiners in both directions.
+  Let $U$ be an opposite derivative commuting with the compact
+  action, with leading multiplier $q(nz)$ and error of degree at
+  most the input degree. On degree $d$, the difference between
+  $U$ and the leading multiplier is a sum of compact intertwiners
+  to the grades $0,\ldots,d$. The derivative preserves every closed
+  invariant subspace for the opposite action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The common character cancels since its values are units.
+  Homogeneous projection commutes with every degree-preserving
+  operator, as one sees on a single slot. Projecting $U$ to a
+  slot of degree at most $d$ therefore gives an intertwiner.
+  The leading product has degree $d+2$, so all these projections
+  annihilate it. Their sum gives the error. For closed invariant
+  subspaces use the weak derivative on the Hausdorff quotient and
+  the separating dual there.
+\end{proof}
+
+\begin{theorem}[Joint comparison for the normalized pair]
+  \label{thm:hw_grade_model}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.source_motion, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.target_motion, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.grade_model}
+  \leanok
+  \uses{thm:hw_triangular,lem:hw_leading,lem:hw_compact_model}
+  For the normalized classical Schrödinger pair, one family of
+  isomorphisms from $D_d$ to the Schwartz creation grades identifies
+  the intertwiner spaces for both compact groups. In the triangular
+  formulas of Theorem~\ref{thm:hw_triangular}, every raising
+  multiplication on either side is an opposite derivative minus
+  the lower intertwiners of Lemma~\ref{lem:hw_compact_model}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the original Fock embedding for both compact motions. The
+  defining representation covers all the isometries, and the compact
+  preimage contains a lift of the inverse of each compact matrix.
+  Apply Lemma~\ref{lem:hw_leading} to realize the multiplier. The
+  Heisenberg intertwining gives the required derivative on the
+  embedding by Weyl quantization. Differentiating the commuting
+  actions weakly gives commutation with each compact operator.
+  Lemma~\ref{lem:hw_compact_model} now applies to both members.
+\end{proof}

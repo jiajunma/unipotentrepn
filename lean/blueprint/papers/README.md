@@ -16,8 +16,8 @@ Both tables use the same 285 identifiers in source order. The following counts c
 |Paper|P|E|H|F|S|N|Y|T|X|Total|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 |A|57|8|39|3|0|0|3|0|1|111|
-|C|17|0|43|14|2|1|11|2|2|92|
-|Total|74|8|82|17|2|1|14|2|3|203|
+|C|17|0|45|12|2|1|12|1|2|92|
+|Total|74|8|84|15|2|1|15|1|3|203|
 
 The [geometric comparison](AC.md) follows JAMS 8.1–8.21 and 10.2. Its [step index](ac_steps.tsv) joins each proof paragraph to the paper identifiers, Lean declarations, prerequisites and issues. In (8.1) the increasing filtration uses `Fᵢ/Fᵢ₋₁` and the eventual recurrence `Fᵢ₊₁ = Fᵢ + 𝔤 Fᵢ`. This is an editorial convention, distinct from the corrections listed below.
 
@@ -39,7 +39,7 @@ Consult the [correction](../../../papers/BMSZ_correction.pdf) and the [integral 
 |A01|Test the whole interval in type D descent. The change to A-3.14 repairs injectivity in A-3.15(b), A-2.4(b) and A-5.2 without changing the parameter set.|
 |A02|Keep J, L, (4.10), (4.13) and (6.3). Adjust the form on Hom, the polarization, the target vacuum character and the vertical arrows of A-8.21.|
 |A03|Include the mixed term in A-6.8. Put D = μ + N − ν′ and L(D) = max(δ − D, 0). Subtract L(D) from the output in A-6.12. Check the zero partner separately in A-6.13.|
-|A04|Put E = N′ + N″ − 2ν. A-7.4 requires D, E positive with sum greater than δ. Use ṗ/2 in A-7.10, distinguish convergence and superconvergence in A-7.11 and use both determinant twists in A-10.6.|
+|A04|Use ν′⁺ in A-6.14 and A-6.15. Put E = N′ + N″ − 2ν. A-7.4 requires D, E positive with sum greater than δ. Use ṗ/2 in A-7.10, distinguish convergence and overconvergence in A-7.11 and use both determinant twists in A-10.6.|
 |A05|Align the forms and markings in (9.1), (9.29), (9.31) and (9.32), together with the exponents in (11.10) and (11.25).|
 |A06|Exchange the two quaternionic types in the complex orbit grouping after (9.35). Correct the last pair in the final line of (9.37) and keep the factor 2.|
 |A07|When r₂ = r₃ > 0, add r₃ > r₅ in A-11.10. The application in A-11.13 satisfies this condition.|

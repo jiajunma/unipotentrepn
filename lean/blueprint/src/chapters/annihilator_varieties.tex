@@ -1196,7 +1196,7 @@
   Inclusion of the left span of $v$ in that of $u$ implies
   $I_u\subseteq I_v$. This gives a well-defined surjection
   from surviving cells, including at a singular parameter.
-  The converse inclusion criterion remains to be proved.
+  The reverse implication is proved below using the projective summands.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -1330,4 +1330,156 @@
   sum, interchange the sums, and compare with the splitting.
   Cancel $n$ in the basis of the category in question.
   Only the computation of $n d^{\mathsf t}$ uses highest weights.
+\end{proof}
+
+\subsection{The ideal order and the inverse cell map}
+
+\begin{lemma}[The integral column]
+  \label{lem:av_integral_test}
+  \lean{BMSZ.Counting.Continuation.AV.Products.integralAction, BMSZ.Counting.Continuation.AV.Standards.integralBlock, BMSZ.Counting.Continuation.AV.Standards.integralTest, BMSZ.Counting.Continuation.AV.integral_span, BMSZ.Counting.Continuation.AV.Standards.integral_member, BMSZ.Counting.Continuation.AV.Standards.off_block, BMSZ.Counting.Continuation.AV.Standards.test_column, BMSZ.Counting.Continuation.AV.Standards.integral_test}
+  \leanok
+  \uses{lem:av_coeff,lem:av_inverse,lem:av_comparison,lem:av_singular,lem:av_projective_value}
+  Under the regular character, linkage and wall inputs, for
+  a live $v\in W(\Lambda)$ the test with column $v\nu$ is
+  \[
+    T_v=\sum_{g\in W(\Lambda)}
+       [\Psi_g^{\rm Verma}:\Psi_v]\,g .
+  \]
+  For $v$ outside this subgroup the integral test is zero.
+  In the integral block every simple family lies in the
+  span of the integral Verma families.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At a live column, the singular multiplicity is the regular
+  coefficient. By linkage a nonzero coefficient forces
+  $g^{-1}v\in W(\Lambda)$. Thus the full stabilizer sum reduces
+  exactly to the integral sum for a live integral column.
+  The span assertion is the inverse support computation.
+\end{proof}
+
+\begin{lemma}[Vanishing detects the order]
+  \label{lem:av_converse}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.integral_value, BMSZ.Counting.Continuation.AV.Standards.generalized_orbit, BMSZ.Counting.Continuation.AV.Standards.high_value, BMSZ.Counting.Continuation.AV.Standards.detect_at, BMSZ.Counting.Continuation.AV.Standards.vanish_integral, BMSZ.Counting.Continuation.AV.Standards.integral_converse, BMSZ.Counting.Continuation.AV.Standards.ideal_reach, BMSZ.Counting.Continuation.AV.Standards.ideal_to_span, BMSZ.Counting.Continuation.AV.Standards.wall_order, BMSZ.Counting.Continuation.AV.Standards.ideal_cell, BMSZ.Counting.Continuation.AV.Standards.live_regular, BMSZ.Counting.Continuation.AV.Standards.regular_cell, BMSZ.Counting.Continuation.AV.Standards.lemma_3_12_ideals}
+  \leanok
+  \uses{lem:av_integral_test,lem:av_wall_order,lem:av_projective_value}
+  In addition to the hypotheses of the forward implication,
+  assume the highest weight block splitting \#86, the top column
+  \#85 and the integral block comparisons. At any dominant point,
+  if $v$ survives, then
+  $I_u\subseteq I_v$ if and only if the left span of $v$
+  is contained in that of $u$. Equality for two live labels
+  is equivalent to left cell equivalence. In particular
+  assertions (i)--(iii) of Counting 3.12 are equivalent.
+\end{lemma}
+\begin{proof}
+  \leanok
+  An inclusion with $v$ live forces $u$ live since $I_v$ is
+  proper. Pass to integral representatives of both cells.
+  If $v$ is outside the left span of $u$, transposition of
+  the integral Verma coefficient gives $T_v\Psi_u=0$.
+  On the other hand $T_v\Psi_v\ne0$ by its identity coefficient.
+  This remains nonzero at the auxiliary regular point by
+  injectivity. The same matrix gives both specialized classes.
+  Its entries annihilate $L(u\nu)$, so by inclusion they
+  annihilate $L(v\nu)$, a contradiction. The forward implication
+  was proved by twisting. At regular weights every label lives.
+\end{proof}
+
+\begin{proposition}[Counting 3.17--3.19]
+  \label{prop:av_cell_ideal}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.liveCells, BMSZ.Counting.Continuation.AV.Standards.cellLabel, BMSZ.Counting.Continuation.AV.Standards.cellIdeal, BMSZ.Counting.Continuation.AV.Standards.cellEquiv, BMSZ.Counting.Continuation.AV.Standards.idealCell, BMSZ.Counting.Continuation.AV.Standards.label_spec, BMSZ.Counting.Continuation.AV.Standards.left_eq, BMSZ.Counting.Continuation.AV.Standards.cellIdeal_eq, BMSZ.Counting.Continuation.AV.Standards.cellIdeal_live, BMSZ.Counting.Continuation.AV.Standards.cellIdeal_injective, BMSZ.Counting.Continuation.AV.Standards.cellIdeal_surjective, BMSZ.Counting.Continuation.AV.Standards.cor_3_17, BMSZ.Counting.Continuation.AV.Standards.idealCell_eq, BMSZ.Counting.Continuation.AV.Standards.cellIdeal_inverse, BMSZ.Counting.Continuation.AV.Standards.idealSpan, BMSZ.Counting.Continuation.AV.Standards.leftSpan_eq, BMSZ.Counting.Continuation.AV.Standards.idealSpan_eq, BMSZ.Counting.Continuation.AV.Standards.ideal_spec, BMSZ.Counting.Continuation.AV.Standards.idealCell_of_label, BMSZ.Counting.Continuation.AV.Standards.lemma_3_19}
+  \leanok
+  \uses{lem:av_converse,prop:av_primitive_live}
+  Under these inputs and Duflo's theorem \#72 the map (3.12)
+  from the surviving left cells to the primitive ideals over
+  $\chi_\nu$ is a bijection. Its inverse satisfies
+  \[
+    I_1\subseteq I_2\quad\Longleftrightarrow\quad
+      \langle L_{\nu,I_2}\rangle_L\subseteq\langle L_{\nu,I_1}\rangle_L .
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  Choose one representative of each surviving cell. Its ideal
+  is independent of this choice. The live equality criterion
+  gives injectivity and Duflo with the live lift gives surjectivity.
+  Invert the bijection, and apply the order criterion to the
+  two representatives. This proof is independent of equality
+  of the lines of Goldie polynomials in 3.12(iv) and 3.16.
+\end{proof}
+
+\subsection{A common real simple basis}
+
+\begin{lemma}[Positive classes]
+  \label{lem:av_positive}
+  \lean{BMSZ.Counting.Continuation.AV.Genuine, BMSZ.Counting.Continuation.AV.Genuine.single, BMSZ.Counting.Continuation.AV.Genuine.zero, BMSZ.Counting.Continuation.AV.Genuine.add, BMSZ.Counting.Continuation.AV.Genuine.preserves, BMSZ.Counting.Continuation.AV.Genuine.lift_labels, BMSZ.Counting.Continuation.AV.Genuine.iff_of_hit, BMSZ.Counting.Continuation.AV.Genuine.length, BMSZ.Counting.Continuation.AV.Genuine.atomic, BMSZ.Counting.Continuation.AV.Genuine.simple, BMSZ.Counting.Continuation.AV.RealProducts.labels, BMSZ.Counting.Continuation.AV.RealProducts.based, BMSZ.Counting.Continuation.AV.RealProducts.regularBasis, BMSZ.Counting.Continuation.AV.RealProducts.finite_labels, BMSZ.Counting.Continuation.AV.RealProducts.basis_value, BMSZ.Counting.Continuation.AV.RealProducts.genuine_at}
+  \leanok
+  \uses{thm:av_real_evaluation,lem:av_lift}
+  Under the hypotheses of Counting 4.1, at any regular point
+  evaluation identifies a basis of the coherent space with the
+  simple pairs in that block. Finite sums of its basis vectors
+  correspond exactly to genuine classes in the block.
+  Two bases with the same monoid of such sums differ by a permutation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pull back the simple basis along the evaluation isomorphism.
+  In a genuine class all summands lie in the support, so the
+  pullback preserves nonnegative integral coefficients.
+  A basis vector is indecomposable in this monoid, as seen by
+  sending every basis element to one and adding the coordinates.
+  This proves the assertion on changes of basis.
+\end{proof}
+
+\begin{lemma}[Regular translation]
+  \label{lem:av_regular_simple}
+  \lean{BMSZ.Counting.Continuation.AV.Weights.reciprocal, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.auxiliary_two, BMSZ.Counting.Continuation.AV.Standards.dominant_test, BMSZ.Counting.Continuation.AV.Standards.dominant_value, BMSZ.Counting.Continuation.AV.RealProducts.single_positive, BMSZ.Counting.Continuation.AV.RealProducts.positive_shift, BMSZ.Counting.Continuation.AV.RealProducts.positive, BMSZ.Counting.Continuation.AV.RealProducts.genuine_change, BMSZ.Counting.Continuation.AV.RealProducts.based_change, BMSZ.Counting.Continuation.AV.RealProducts.simple_at}
+  \leanok
+  \uses{lem:av_positive,lem:av_projective_value}
+  Assume the hypotheses of 4.1, linkage, the top Verma column
+  and the simultaneous projected tensor splitting \#87.
+  At all regular dominant points in $\Lambda$ the above bases
+  of coherent families agree up to permutation. In particular
+  the unique family with a given regular dominant simple value
+  specializes to a simple at every other regular dominant point.
+\end{lemma}
+\begin{proof}
+  \leanok
+  With regular dominant input, the column indexed by the input
+  itself gives the identity operator. At a separating regular
+  dominant output it computes an actual image class. Thus
+  positivity holds in one direction. Regularity of the input
+  also reverses separation, by inverting both Weyl elements
+  and interchanging the two endpoints. For an arbitrary pair
+  choose a common regular dominant auxiliary point on the
+  lattice ray. This gives equality of the two monoids and hence
+  of the bases.
+\end{proof}
+
+\begin{lemma}[Annihilator matching at regular dominant weights]
+  \label{lem:av_regular_match}
+  \lean{BMSZ.Counting.Continuation.AV.Products.regular_zero, BMSZ.Counting.Continuation.AV.RealProducts.transfer_test, BMSZ.Counting.Continuation.AV.RealProducts.regular_transfer, BMSZ.Counting.Continuation.AV.RealProducts.positive_test, BMSZ.Counting.Continuation.AV.RealProducts.match_reach, BMSZ.Counting.Continuation.AV.RealProducts.match_regular, BMSZ.Counting.Continuation.AV.RealProducts.regular_match}
+  \leanok
+  \uses{lem:av_regular_simple,lem:av_integral_test,prop:av_primitive_live}
+  Assume in addition the wall and comparison inputs, root
+  images, twisting and Duflo. For each regular simple family
+  a single integral highest weight label matches the pair
+  annihilator at every regular dominant point in $\Lambda$.
+  The integral tests take each basis element to a genuine class
+  in the real simple basis.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At an input where the two simple classes have the same
+  annihilator a common matrix kills both or neither.
+  Regular evaluation at a separating output is injective, so
+  vanishing of the corresponding tests as families agrees.
+  The image is genuine at that output and therefore in the
+  common basis. Choose integral matches at the two inputs by
+  primitivity for Harish-Chandra pairs. The test of the second
+  label detects it. Hence the first label reaches the second.
+  Exchange the roles of the inputs. The labels lie in a single
+  left cell, and their ideals agree at every regular dominant
+  parameter by the forward order theorem.
 \end{proof}
