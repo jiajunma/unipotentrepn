@@ -1026,6 +1026,12 @@ import CombUnipotent.Symmetric.MarkedLinearOrbit
 import CombUnipotent.Symmetric.MarkedLinearSum
 import CombUnipotent.Symmetric.MarkedSheetOrbit
 import CombUnipotent.Symmetric.MarkedSheetSum
+import CombUnipotent.Symmetric.MarkedFiniteIrrep
+import CombUnipotent.Symmetric.MarkedScalarIrrep
+import CombUnipotent.Symmetric.MarkedIrrepTwist
+import CombUnipotent.Symmetric.MarkedIrrepCoordinates
+import CombUnipotent.Symmetric.MarkedLineIrrep
+import CombUnipotent.Symmetric.MarkedSimpleAction
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
