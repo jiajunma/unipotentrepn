@@ -49,4 +49,15 @@ theorem dual_const {V : Type} [AddCommGroup V] [Module ℂ V] {p : ℂ → V} (h
   exact is_const_of_deriv_eq_zero (fun z ↦ (h L z).differentiableAt)
     (fun z ↦ (h L z).deriv) t 0
 
+theorem central_of_generators {f : Family} {n : ℕ} (u : f.U n) (h : ∀ x : f.Lie n, ι ℂ x * u = u *
+    ι ℂ x) :
+    u ∈ Subalgebra.center ℂ (f.U n) := by
+  rw [Subalgebra.mem_center_iff]
+  intro v
+  refine enveloping_induction (fun w ↦ w * u = u * w) (fun c ↦ Algebra.commutes c u) h ?_ ?_ v
+  · intro a b ha hb
+    rw [add_mul, mul_add, ha, hb]
+  · intro a b ha hb
+    rw [mul_assoc, hb, ← mul_assoc, ha, mul_assoc]
+
 end BMSZ.Theory.Paper.JAMS.Family
