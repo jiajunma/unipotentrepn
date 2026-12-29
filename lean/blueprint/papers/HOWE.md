@@ -91,3 +91,36 @@ algebraic length to the closed invariant lattice. Existence of a simple
 head requires a nonzero finite length lift. The separate uniqueness
 hypothesis in simple_head and positive_simple is the at-most-one
 maximal kernel statement.
+
+## Compact averages and closed relations
+
+[Coefficient](../../CombUnipotent/Howe/Coefficient.lean) produces a
+reproducing coefficient with a prescribed vector. [Intertwiner](../../CombUnipotent/Howe/Intertwiner.lean)
+turns the finite degree tests into the compact operator required by the
+graph argument. [Commuting](../../CombUnipotent/Howe/Commuting.lean)
+proves the diagonal test if the two commutants commute on the chosen
+finite space. The off-diagonal tests and the identification of the
+harmonic spaces are still required.
+
+[Average](../../CombUnipotent/Howe/Average.lean) and
+[Strict](../../CombUnipotent/Howe/Strict.lean) lift compact finite vectors
+through a dense projection of a closed invariant relation. For moderate
+Fréchet representations, generation by rapid integrals of those vectors
+then gives an open surjection. This separates the remaining generation
+problem from the use of the open mapping theorem.
+
+## Reuse from realreductivegroups
+
+The source is [jiajunma/realreductivegroups](https://github.com/jiajunma/realreductivegroups)
+at local base revision 390ae3c249448f964a9d0c80b5f0516d99f9f72f.
+The following working files include unpublished work, so the SHA-256
+digests identify the actual inputs. The checkout has no general license
+file or license notice on these files. The separate Lean Lie Groups
+license covers that dependency.
+
+| Source | SHA-256 | Use here |
+|---|---|---|
+| blueprint/src/chapters/howe-proof.tex | 01864b67a73e29dfb67ae74bc949349f4104f5209ed4078ec7950f268991b44f | Manuscript comparison for the compact argument and passage to smooth objects. |
+| RealCoveringGroup/Representations/CompactGroupFinite.lean | 6e32409c2c44a14a2ea213c89e3f467f23b46abe686c9098ed43165dc51b80fe | Adapt the span induction of orbitSpan_stable to orbit_stable for continuous operators. |
+| RealCoveringGroup/Representations/FiniteIntertwiners.lean | 2ce74408345f3852e841a52ff74f69122287a0bd6f0aad74b0d8f1fc5e9c656f | Compare the compact averaging argument. The present maps land in the ambient Fréchet representation. |
+| RealCoveringGroup/Representations/Strictness.lean | 1624d791176bfe48585b89ab8f8cc37d2b02c41fc4cea42864a131f1e9415c37 | Compare the lifting step with inverse_of_finite. Here the input is a closed relation and the remaining hypothesis is rapid generation. |

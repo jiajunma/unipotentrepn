@@ -5171,6 +5171,11 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.Average
+import CombUnipotent.Howe.Strict
+import CombUnipotent.Howe.Coefficient
+import CombUnipotent.Howe.Intertwiner
+import CombUnipotent.Howe.Commuting
 import CombUnipotent.Howe.FirstDegree
 import CombUnipotent.Howe.Graph
 import CombUnipotent.Howe.Line
