@@ -73,7 +73,6 @@ structure LocalData where
   globalizations : Set Stage := ∅
   /-- Index set of the doubled groups for ordinary Howe and character registrations. -/
   principalGroups : Set Analysis.SectionTen.InductionStep.ClassicalGroup := ∅
-  oscillatorTests : Set GoodIntegral.OscillatorChoice.Rallis.Problem := ∅
   characterFamilies : Set ParabolicModel := ∅
   topFamilies : Set ParabolicModel := ∅
   germs : Set WavefrontRow.Incidence.Germs.ScopedCharacter := ∅
@@ -152,9 +151,6 @@ class LocalAssumptions (D : LocalData) : Prop where
   rallis : ∀ P ∈ D.siegel, P.Rallis
   /-- Smooth vectors of a given unitary globalization on this real group. -/
   smoothVectors : ∀ S ∈ D.globalizations, GoodSobolev.Globalization S
-  /-- The compact test for one specified pair of covers. The positivity
-  of the Haar quotient, its kernel and Lemma 7.9(e) are derived separately. -/
-  oscillatorModel : ∀ P ∈ D.oscillatorTests, P.Model
   /-- Comparison on each specified character family, at bounded members. -/
   familySchmidVilonen : ∀ J ∈ D.characterFamilies, J.SchmidVilonen
   /-- The character formula only. The integral proof supplies boundedness. -/

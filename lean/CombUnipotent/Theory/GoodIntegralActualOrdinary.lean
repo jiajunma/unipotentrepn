@@ -27,7 +27,7 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 /-- Test data for the actual flags consist of two ordinary character
 theories and a measure on the radical. -/
 abbrev ClassicalAt :=
-  ∀ [LocalAssumptions (core b)] [LocalAssumptions (testList b)],
+  ∀ [LocalAssumptions (core b)],
     ClassicalSystems b t h (actualChoices b)
 
 variable (c : CycleDataAt b t h) (w : ClassicalAt b t h)

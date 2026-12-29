@@ -32,10 +32,10 @@ def characterInputs : LocalData :=
 
 theorem character_domains :
     let E := characterInputs b t h c w r
-    E.oscillatorTests = ∅ ∧ E.principalGroups = ∅ ∧ E.siegel = ∅ ∧
+    E.principalGroups = ∅ ∧ E.siegel = ∅ ∧
     E.expansionModels = ∅ ∧ E.germs = ∅ ∧ E.matchedModels = flagGerms b t h c w ∧
     E.scalarSeries = ∅ :=
-  ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
+  ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 theorem character_recover (a : LocalAssumptions (characterInputs b t h c w r)) :
     LocalAssumptions (combinedList b t h c) :=
@@ -64,9 +64,9 @@ def distributionInputs :=
 
 theorem distribution_domains :
     let E := distributionInputs b t h c w r χ
-    E.oscillatorTests = ∅ ∧ E.principalGroups = ∅ ∧ E.siegel = ∅ ∧ E.scalarSeries = ∅ ∧
+    E.principalGroups = ∅ ∧ E.siegel = ∅ ∧ E.scalarSeries = ∅ ∧
     E.expansionModels = ∅ ∧ E.germs = ∅ ∧ E.matchedModels = flagGerms b t h c w :=
-  ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
+  ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 theorem distribution_recover (a : LocalAssumptions (distributionInputs b t h c w r χ)) :
     LocalAssumptions (combinedList b t h c) :=

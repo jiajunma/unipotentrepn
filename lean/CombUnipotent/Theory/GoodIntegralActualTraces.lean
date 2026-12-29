@@ -22,26 +22,24 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 variable (c : CycleDataAt b t h) (w : TestsAt b t h)
 
 def tracesAt : Set NuclearModel :=
-  {Q | ∃ (a : LocalAssumptions (core b)) (q : LocalAssumptions (@testList D M b a)),
+  {Q | ∃ (a : LocalAssumptions (core b)),
     letI := a
-    letI := q
     Q ∈ traceSet b t h (actualChoices b) w (canonicalHaar b t h (actualChoices b) w)}
 
-theorem tracesAt_eq [a : LocalAssumptions (core b)] [q : LocalAssumptions (testList b)] :
+theorem tracesAt_eq [a : LocalAssumptions (core b)] :
     tracesAt b t h w = traceSet b t h (actualChoices b) w (canonicalHaar b t h (actualChoices b) w) := by
   ext R
-  exact ⟨fun ⟨_,_,r⟩ ↦ r,fun r ↦ ⟨a,q,r⟩⟩
+  exact ⟨fun ⟨_,r⟩ ↦ r,fun r ↦ ⟨a,r⟩⟩
 
 def kernelsAt : Set KernelProblem :=
-  {Q | ∃ (a : LocalAssumptions (core b)) (q : LocalAssumptions (@testList D M b a)),
+  {Q | ∃ (a : LocalAssumptions (core b)),
     letI := a
-    letI := q
     Q ∈ kernelSet b t h (actualChoices b) w (canonicalHaar b t h (actualChoices b) w)}
 
-theorem kernelsAt_eq [a : LocalAssumptions (core b)] [q : LocalAssumptions (testList b)] :
+theorem kernelsAt_eq [a : LocalAssumptions (core b)] :
     kernelsAt b t h w = kernelSet b t h (actualChoices b) w (canonicalHaar b t h (actualChoices b) w) := by
   ext R
-  exact ⟨fun ⟨_,_,r⟩ ↦ r,fun r ↦ ⟨a,q,r⟩⟩
+  exact ⟨fun ⟨_,r⟩ ↦ r,fun r ↦ ⟨a,r⟩⟩
 
 /-- The Haar measure on the parabolic product is determined by the measures in
 the tests. No normalized induction formula is added to the trace table. -/
@@ -77,17 +75,15 @@ theorem recoverHC (z : LocalAssumptions (smoothList b t h c w)) :
     LocalAssumptions (hcList b t h c w) := by
   obtain ⟨a,g,v,e⟩ := (smooth_iff b t h c w).mp z
   refine (hc_iff b t h c w).mpr ⟨a,fun R r ↦ ⟨g R r,?_⟩⟩
-  obtain ⟨j,q,r⟩ := r
+  obtain ⟨j,r⟩ := r
   let _ := j
-  let _ := q
   exact formula_of_canonical b t h (actualChoices b) w
-    (fun Q hQ ↦ v Q ⟨j,q,hQ⟩) (fun Q hQ ↦ e Q ⟨j,q,hQ⟩) c R r
+    (fun Q hQ ↦ v Q ⟨j,hQ⟩) (fun Q hQ ↦ e Q ⟨j,hQ⟩) c R r
 
 theorem theorem_2_1_smooth [a : LocalAssumptions (smoothList b t h c w)] :
     let hc := recoverHC b t h c w a
     let z := hc_recover b t h c w hc
     let _ := combined_core b t h c z
-    let _ := combined_tests b t h c z
     let r := selected_lists b t h c
     let _ := without_factors b t h c r
     let _ := at_series b t h c r

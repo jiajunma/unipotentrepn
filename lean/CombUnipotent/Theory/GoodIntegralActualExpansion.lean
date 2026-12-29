@@ -60,9 +60,4 @@ theorem expansion_recover (a : LocalAssumptions (expansionList b t h c w r)) :
     LocalAssumptions (combinedList b t h c) :=
   factor_recover b t h c w r ((expansion_iff b t h c w r).mp a)
 
-theorem expansion_simple :
-    LocalAssumptions (expansionList b t h c w r) ↔
-    LocalAssumptions (upperList b (expansionList b t h c w r)) ∧ SmallerSimple b :=
-  upper_iff b rfl
-
 end BMSZ.Theory.GoodIntegral.Actual

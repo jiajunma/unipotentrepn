@@ -45,9 +45,9 @@ def residual :=
 theorem residual_domains :
     let E := residual b k w t h c v
     E.packets = ∅ ∧ E.restrictions = ∅ ∧ E.siegel = ∅ ∧ E.parabolics = ∅ ∧
-    E.scalarSeries = ∅ ∧ E.oscillatorTests = ∅ ∧ E.principalGroups = ∅ ∧
+    E.scalarSeries = ∅ ∧ E.principalGroups = ∅ ∧
     (∀ G : Type, ∀ [_root_.Group G], E.characters G = ∅) :=
-  ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,fun _ _ ↦ rfl⟩
+  ⟨rfl,rfl,rfl,rfl,rfl,rfl,fun _ _ ↦ rfl⟩
 
 variable (a : LocalAssumptions (residual b k w t h c v))
 
@@ -59,7 +59,7 @@ theorem initial : LocalAssumptions (core (plain b)) := by
     fun s z ↦ a.smoothFinite _ ⟨s,z,rfl⟩,?_⟩
   intro s z u hs hu
   have hp : (OscillatorChoice.models b).dualPair s z u ∈
-      (residual b k w t h c v).howePairs := .inl ⟨s,z,u,⟨hs,hu⟩,rfl⟩
+      (residual b k w t h c v).howePairs := ⟨s,z,u,⟨hs,hu⟩,rfl⟩
   exact ⟨a.howeBilinear _ hp,a.howeClosure _ hp⟩
 
 def onEvaluation {U : Type} (e : BoundaryData k U) : Prop :=

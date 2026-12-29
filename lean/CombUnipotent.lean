@@ -6768,7 +6768,7 @@ import CombUnipotent.Howe.ScalarPresentation
 import CombUnipotent.Howe.ScalarFiltered
 import CombUnipotent.Howe.ScalarGraph
 import CombUnipotent.Howe.ScalarProblems
-import CombUnipotent.Howe.ScalarRegistry
+import CombUnipotent.Howe.ScalarFamilyTests
 import CombUnipotent.Howe.ScalarFinite
 import CombUnipotent.Howe.ChartCategory
 import CombUnipotent.Howe.ChartLength

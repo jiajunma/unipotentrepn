@@ -44,18 +44,16 @@ theorem Ordinary.closed (P : ClassicalGroup.Family.SiegelProblem) (h : Ordinary 
     SiegelFrobenius.ClosedSum P.factors :=
   Images.Ordinary.closed_upper_of_independent P h.independent
 
-/-- Omit all three families of nonclassical comparison requests. The Howe
-requests replacing the oscillator tests remain indexed by the original flags. -/
+/-- Remove the three comparison requests. The underlying pair set is unchanged. -/
 def reduced (E : LocalData) : LocalData :=
   {finiteList E with principalGroups := ∅, scalarSeries := ∅, characters := fun _ _ ↦ ∅}
 
-theorem recover {D : LocalData} {M : GoodCoinvariant.Models} (b : GoodParameter.Catalog D M)
-    {E : LocalData} (hE : E.oscillatorTests = flagDomain b) (hm : E.matchedModels = ∅)
+theorem recover {E : LocalData} (hm : E.matchedModels = ∅)
     (hc : ∀ (G : Type) [_root_.Group G], E.characters G ⊆
       (Images.Ordinary.support E.principalGroups).characters G)
     (a : LocalAssumptions (reduced E)) (r : ∀ R ∈ E.principalGroups, Ordinary R) :
     LocalAssumptions E := by
-  apply restore_finite b hE hm
+  apply restore_finite hm
   apply restore_lengths
   have u := (Images.Ordinary.support_iff E.principalGroups).mpr
     (fun R h ↦ (r R h).independent)
@@ -97,7 +95,7 @@ variable (a : LocalAssumptions (requests b k w t h c v))
 
 include a r in
 theorem recover_regular : LocalAssumptions (regularInputs b k w t h c v) :=
-  recover (onWall b k w) (E := regularInputs b k w t h c v) rfl rfl (by
+  recover (E := regularInputs b k w t h c v) rfl (by
     intro G _ X hX
     rcases hX with hX | hX
     · exact False.elim hX

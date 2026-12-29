@@ -18,9 +18,9 @@ open SiegelRegistered (endpoint)
 
 variable {D : LocalData} {M : Models} (b : Catalog D M)
 
-variable [LocalAssumptions (core b)] [LocalAssumptions (testList b)]
+variable [LocalAssumptions (core b)]
 
-/-- Use the upper instances and construct all smaller tests from the same list. -/
+/-- The ordinary scalar theorem constructs the upper flags on the given raw data. -/
 abbrev actualChoices := standard b (upper_models b)
 
 theorem criteria_of_conditions (d : ∀ i, CompactConditions (actualChoices b i).problem) :
