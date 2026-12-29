@@ -757,3 +757,99 @@ of the calculations below uses a regular section of an orbit map.
   basis. Conversely, composing a polynomial expression with
   any linear functional gives a scalar polynomial.
 \end{proof}
+
+\section{Local charts on a homogeneous space}
+
+\begin{lemma}[Regular linear maps in families]
+  \label{lem:hom_regfamily}
+  \lean{BMSZ.Homogeneous.RegFamily, BMSZ.Homogeneous.RegFamily.const, BMSZ.Homogeneous.RegFamily.of_poly}
+  \lean{BMSZ.Homogeneous.RegFamily.congr, BMSZ.Homogeneous.RegFamily.mono, BMSZ.Homogeneous.RegFamily.pull}
+  \lean{BMSZ.Homogeneous.RegFamily.comp, BMSZ.Homogeneous.RegFamily.matrix_iff, BMSZ.Homogeneous.evaluated_regular}
+  \lean{BMSZ.Homogeneous.inverse_regular}
+  \leanok
+  \uses{lem:hom_germs}
+  A family of finite matrices is regular at a point if and
+  only if each scalar matrix coefficient is regular there.
+  Compositions and polynomial substitutions preserve regularity.
+  The inverse of a polynomial square matrix is regular at every
+  point where its determinant is nonzero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the coordinate vectors and their duals for one implication.
+  Expand an arbitrary vector and functional in those bases for
+  the other. Composition gives finite sums of products. Evaluation
+  commutes with the determinant and adjugate, so only the reciprocal
+  of the determinant is needed for inversion.
+\end{proof}
+
+\begin{proposition}[Regularity on the coset space]
+  \label{prop:hom_coset_regular}
+  \lean{BMSZ.Homogeneous.precompose, BMSZ.Homogeneous.liftRing, BMSZ.Homogeneous.lift_mem}
+  \lean{BMSZ.Homogeneous.lift_pull, BMSZ.Homogeneous.lift_regular, BMSZ.Homogeneous.product_lift}
+  \lean{BMSZ.Homogeneous.lift_symbols, BMSZ.Homogeneous.QuotientCoords, BMSZ.Homogeneous.coset_regular}
+  \lean{BMSZ.Homogeneous.joint_regular, BMSZ.Homogeneous.coset_family, BMSZ.Homogeneous.joint_family}
+  \lean{BMSZ.Homogeneous.coset_smul, BMSZ.Homogeneous.orbit_projection, BMSZ.Homogeneous.translate_orbit}
+  \lean{BMSZ.Homogeneous.quotient_action}
+  \leanok
+  \uses{thm:hom_regular,lem:hom_regfamily}
+  Write $Y=G/U$ and $\pi(x)=xU$. Give $Y$ the coordinate
+  algebra $C$ whose pullback is the orbit algebra $A$ in
+  Theorem~\ref{thm:hom_regular}. Write $B$ for the algebra
+  of polynomial functions on the group. A function or a family of linear maps on
+  $Y$ is regular at $\pi(x)$ if and only if its pullback is
+  regular in $B$ at $x$. The same holds with an additional
+  affine group parameter. In particular the action on $Y$ is
+  regular.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Surjectivity identifies fractions in $C$ with fractions
+  in its image $A$. With parameters, the pullback image is
+  the product algebra by expansion into sums of separated
+  functions. Theorem~\ref{thm:hom_regular} now permits the test
+  in $B$ instead of $A$. The action pulls back to multiplication
+  followed by the orbit map.
+\end{proof}
+
+\begin{definition}[Charts of an equivariant algebraic vector bundle]
+  \label{def:hom_atlas}
+  \lean{BMSZ.Homogeneous.FibreAction, BMSZ.Homogeneous.FibreAction.inCharts, BMSZ.Homogeneous.FibreAtlas}
+  \lean{BMSZ.Homogeneous.FibreAtlas.change, BMSZ.Homogeneous.origin}
+  \leanok
+  \uses{prop:hom_coset_regular}
+  Take set-theoretic frames of each fibre of rank $n$ and write
+  $T(g,t)$ for the action from $t$ to $gt$. Require the unit
+  and composition laws. At each $y\in Y$ take $a_y\in C$ with
+  $a_y(y)\ne0$, and frames $L_y(t)$ over $D(a_y)$. Require
+  \[
+      L_z(gt)^{-1}T(g,t)L_y(t)
+  \]
+  to be regular in $(g,t)$ for every fixed pair of indices $y,z$
+  wherever $a_y(t)a_z(gt)\ne0$. Values assigned to a frame
+  outside its chart are immaterial.
+\end{definition}
+
+\begin{lemma}[Changes of frame and equivariant trivialization]
+  \label{lem:hom_chart}
+  \lean{BMSZ.Homogeneous.FibreAction.cancel, BMSZ.Homogeneous.FibreAction.cancel_inv, BMSZ.Homogeneous.FibreAtlas.change_self}
+  \lean{BMSZ.Homogeneous.FibreAtlas.change_comp, BMSZ.Homogeneous.FibreAtlas.change_regular, BMSZ.Homogeneous.origin_smul}
+  \lean{BMSZ.Homogeneous.inv_smul_coset, BMSZ.Homogeneous.stabilizer_fixes, BMSZ.Homogeneous.FibreAtlas.forward}
+  \lean{BMSZ.Homogeneous.FibreAtlas.backward, BMSZ.Homogeneous.FibreAtlas.forward_backward, BMSZ.Homogeneous.FibreAtlas.backward_forward}
+  \lean{BMSZ.Homogeneous.FibreAtlas.forward_regular, BMSZ.Homogeneous.FibreAtlas.backward_regular}
+  \leanok
+  \uses{def:hom_atlas}
+  The changes of frame are regular with the usual cocycle
+  identity. Transport from $o=\pi(1)$ to $\pi(x)$ gives a
+  regular trivialization of the pullback to $G$, with regular
+  inverse.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Set $g=1$ for the first assertion and cancel the intermediate
+  frame. For the second assertion use the chart at $o$ and
+  substitute $(x,o)$ and $(x^{-1},\pi(x))$ into the displayed
+  action matrices of Definition~\ref{def:hom_atlas}. Cancel the
+  constant frame at $o$. The two transports are inverse by the
+  group action law.
+\end{proof}

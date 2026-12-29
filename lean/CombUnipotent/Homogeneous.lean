@@ -73,3 +73,10 @@ import CombUnipotent.Homogeneous.CoverPoints
 import CombUnipotent.Homogeneous.CoverRegular
 import CombUnipotent.Homogeneous.OrbitAlgebra
 import CombUnipotent.Homogeneous.ExpressionBridge
+import CombUnipotent.Homogeneous.RegularFamily
+import CombUnipotent.Homogeneous.RegularMatrix
+import CombUnipotent.Homogeneous.LiftCoordinates
+import CombUnipotent.Homogeneous.QuotientRegular
+import CombUnipotent.Homogeneous.CosetAction
+import CombUnipotent.Homogeneous.BundleAtlas
+import CombUnipotent.Homogeneous.OrbitChart
