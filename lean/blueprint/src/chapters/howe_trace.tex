@@ -1,0 +1,208 @@
+\chapter{Trace equations for the smooth Howe graph}
+\label{chap:howe_trace}
+
+Let $G$ be one of the native finite covers and let $V$ be the
+complex defining space of its matrix group. Write $d=\dim_{\mathbb C}V$.
+These arguments use the full real Lie algebra $\mathfrak g$ in the
+defining model, including the real structure in the quaternionic case.
+They supply the characteristic set calculation for the projection
+problem in the smooth Howe graph. A bound on comparison constants
+as the derivative scale grows is a separate step.
+
+\section{Operators and symbols}
+
+\begin{lemma}[Polynomial identity on the whole space]
+  \label{lem:howe_trace_polynomial}
+  \lean{BMSZ.Howe.Scale.polynomial_continuous, BMSZ.Howe.Scale.central_polynomial}
+  \leanok
+  \uses{lem:theta_types,thm:theta_smooth_length}
+  Let $E$ be a Casselman--Wallach representation of $G$.
+  Every continuous complex-linear endomorphism $T$ commuting with
+  $G$ satisfies a monic polynomial on $E$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a finite-dimensional generating subspace of the compact
+  finite part. By admissibility all its images under compact
+  intertwiners lie in a finite-dimensional stable space $R$.
+  The characteristic polynomial $P$ of $T|_R$ kills the generators.
+  The kernel of $P(T)$ is closed and invariant. Differentiation
+  preserves it, so the entire compact finite part lies in this
+  kernel. Now use density.
+\end{proof}
+
+\begin{lemma}[Ordered trace tensors]
+  \label{lem:howe_trace_ordered}
+  \lean{BMSZ.Howe.Scale.traceForm, BMSZ.Howe.Scale.traceForm_injective, BMSZ.Howe.Scale.traceEquiv}
+  \lean{BMSZ.Howe.Scale.dualAxis, BMSZ.Howe.Scale.dual_apply, BMSZ.Howe.Scale.basis_forward}
+  \lean{BMSZ.Howe.Scale.basis_backward, BMSZ.Howe.Scale.basis_transfer, BMSZ.Howe.Scale.letters}
+  \lean{BMSZ.Howe.Scale.letters_cons, BMSZ.Howe.Scale.ordered_sum, BMSZ.Howe.Scale.traceWords}
+  \lean{BMSZ.Howe.Scale.traceWords_zero, BMSZ.Howe.Scale.traceWords_succ, BMSZ.Howe.Scale.orderedTrace}
+  \lean{BMSZ.Howe.Scale.trace_symbol, BMSZ.Howe.Scale.conjEnd, BMSZ.Howe.Scale.conjEnd_one}
+  \lean{BMSZ.Howe.Scale.conjEnd_mul, BMSZ.Howe.Scale.traces, BMSZ.Howe.Scale.traces_zero}
+  \lean{BMSZ.Howe.Scale.traces_succ, BMSZ.Howe.Scale.traces_conjugate, BMSZ.Howe.Scale.traces_commute}
+  \lean{BMSZ.Howe.Scale.traces_continuous, BMSZ.Howe.Scale.trace_central_polynomial}
+  \leanok
+  \uses{lem:theta_trace_tensor,lem:howe_trace_polynomial}
+  Fix an arbitrary real basis $(a_i)$ and its dual basis $(b_i)$
+  for the normalized negative real trace form. Write $D_i=d\pi(a_i)$.
+  For $m\geq 0$ put
+  \[
+    T_m(Z)=\sum_{i_1,\ldots,i_m}
+    \operatorname{tr}(Zb_{i_1}\cdots b_{i_m})
+        D_{i_1}\cdots D_{i_m}.
+  \]
+  The operator $T_m(1)$ is continuous, commutes with $G$ and
+  satisfies a monic polynomial of positive degree. Replacing each
+  $D_i$ by $\eta_i\in\mathbb C$ gives
+  $\operatorname{tr}(Z(\sum_i\eta_i b_i)^m)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The real axes of the Cartan decomposition give nondegeneracy of
+  the trace form. Transfer conjugation from one basis to its dual,
+  with the inverse on the second factor. In the recursion
+  $T_{m+1}(Z)=\sum_i D_i T_m(Zb_i)$ this transfer and covariance
+  of the derived action give
+  $T_m(gZg^{-1})\pi(g)=\pi(g)T_m(Z)$ by induction.
+  The same recursion proves continuity and the scalar formula.
+  Apply Lemma~\ref{lem:howe_trace_polynomial} and multiply the
+  polynomial by the indeterminate to ensure positive degree even
+  for the zero representation.
+\end{proof}
+
+\begin{lemma}[A finite test for nilpotence]
+  \label{lem:howe_trace_nilpotent}
+  \lean{BMSZ.Howe.Scale.zeroTraces, BMSZ.Howe.Scale.zeroTraces.singular, BMSZ.Howe.Scale.power_cross}
+  \lean{BMSZ.Howe.Scale.trace_cross, BMSZ.Howe.Scale.zeroTraces.nilpotent, BMSZ.Howe.Scale.zeroTraces_iff}
+  \lean{BMSZ.Howe.Scale.raised, BMSZ.Howe.Scale.raised_axis, BMSZ.Howe.Scale.raised_dual}
+  \lean{BMSZ.Howe.Scale.raised_val, BMSZ.Howe.Scale.symbol, BMSZ.Howe.Scale.symbol_eq}
+  \lean{BMSZ.Howe.Scale.common_zeros}
+  \leanok
+  \uses{lem:howe_trace_ordered}
+  Let $\xi$ be a real covector and put $X=\sum_i\xi(a_i)b_i$.
+  For any fixed $c\in\mathbb C^\times$ the symbols at
+  $\eta_i=c\xi(a_i)$ are $c^m\operatorname{tr}(X^m)$.
+  The first $d$ positive degrees vanish exactly when $X$ is nilpotent.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every positive power of a nilpotent has trace zero. Conversely,
+  in positive dimension take the trace of the characteristic
+  equation. The constant coefficient times $d$ vanishes, and so
+  $X$ is singular. Factor $X=gf$ through its image. Cyclicity
+  of trace for rectangular maps identifies the traces of all
+  positive powers of $gf$ and $fg$. Induction on dimension gives
+  $(fg)^r=0$ for some $r$, hence $(gf)^{r+1}=0$. The zero space
+  is the base case.
+\end{proof}
+
+\section{Contraction over the real group}
+
+\begin{lemma}[The minimum in the orbit closure]
+  \label{lem:howe_trace_minimum}
+  \lean{BMSZ.Howe.Scale.realCore, BMSZ.Howe.Scale.flipReal, BMSZ.Howe.Scale.bracketReal}
+  \lean{BMSZ.Howe.Scale.hs_bracket, BMSZ.Howe.Scale.stationary_zero, BMSZ.Howe.Scale.realPath}
+  \lean{BMSZ.Howe.Scale.path_matrix, BMSZ.Howe.Scale.path_inverse_matrix, BMSZ.Howe.Scale.path_start}
+  \lean{BMSZ.Howe.Scale.matrix_variation, BMSZ.Howe.Scale.real_variation, BMSZ.Howe.Scale.realAd}
+  \lean{BMSZ.Howe.Scale.adjoint_mul, BMSZ.Howe.Scale.adjoint_power_zero, BMSZ.Howe.Scale.realOrbit}
+  \lean{BMSZ.Howe.Scale.closure_adjoint, BMSZ.Howe.Scale.closure_nilpotent, BMSZ.Howe.Scale.contract_nilpotent}
+  \leanok
+  \uses{lem:theta_real_axes}
+  For a nilpotent $X\in\mathfrak g$ and any real linear coordinate
+  map to a topological vector space, the closure of the image of
+  the real conjugacy class contains zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the real Lie algebra take the positive scalar product
+  $(X,Y)=B(\theta X,Y)$ for the normalized trace form $B$ and
+  Cartan involution $\theta$. The orbit closure is invariant and
+  every point in it satisfies the same vanishing power equation.
+  Take a point $Y$ of least norm in this closed set, using finite
+  dimensionality. Vary it by $\exp(tH)$ in the actual real group.
+  The derivative of the squared norm at zero is
+  \[
+    2(Y,[H,Y])=2(\theta H,[Y,\theta Y]).
+  \]
+  Take $H=\theta[Y,\theta Y]$. Thus $Y$ commutes with $\theta Y$,
+  so $\theta Y\cdot Y$ is nilpotent. Its zero trace gives
+  $(Y,Y)=0$. Apply continuity of the coordinate map at zero.
+\end{proof}
+
+\begin{theorem}[Real characteristic covectors]
+  \label{thm:howe_trace_contract}
+  \lean{BMSZ.Howe.Scale.coaxis, BMSZ.Howe.Scale.raised_pair, BMSZ.Howe.Scale.coaxis_pair}
+  \lean{BMSZ.Howe.Scale.coaction, BMSZ.Howe.Scale.contract_covector, BMSZ.Howe.Scale.contract_small}
+  \lean{BMSZ.Howe.Scale.continuous_letters, BMSZ.Howe.Scale.continuous_symbol, BMSZ.Howe.Scale.continuous_coaction}
+  \lean{BMSZ.Howe.Scale.compact_frequency}
+  \leanok
+  \uses{lem:howe_trace_minimum,lem:howe_trace_nilpotent}
+  Every common real zero of the first $d$ symbols has zero in
+  its coadjoint orbit closure under $G$. On a compact frequency set,
+  given $\epsilon>0$, finitely many group elements suffice to move
+  each common zero to the ball of radius $\epsilon$ in the coordinate
+  supremum norm.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The trace pairing identifies the coordinates of the conjugate
+  matrix with $\xi(\operatorname{Ad}(g^{-1})a_i)$.
+  Apply the two lemmas and lift each group element through the
+  surjective cover. The complement of the common zero set and the
+  inverse images of the open ball give the required open cover.
+\end{proof}
+
+\section{The equations in product coordinates}
+
+\begin{lemma}[Highest order terms]
+  \label{lem:howe_trace_expansion}
+  \lean{BMSZ.Howe.Scale.evalList, BMSZ.Howe.Scale.eval_append, BMSZ.Howe.Scale.list_letters}
+  \lean{BMSZ.Howe.Scale.Expansion, BMSZ.Howe.Scale.Expansion.zero, BMSZ.Howe.Scale.Expansion.one}
+  \lean{BMSZ.Howe.Scale.Expansion.weaken, BMSZ.Howe.Scale.Expansion.smul, BMSZ.Howe.Scale.Expansion.add}
+  \lean{BMSZ.Howe.Scale.Expansion.sum, BMSZ.Howe.Scale.Expansion.mul, BMSZ.Howe.Scale.Expansion.pow}
+  \lean{BMSZ.Howe.Scale.Expansion.monic, BMSZ.Howe.Scale.traceFunction, BMSZ.Howe.Scale.trace_expansion}
+  \lean{BMSZ.Howe.Scale.trace_equation, BMSZ.Howe.Scale.equation_contract}
+  \leanok
+  \uses{lem:howe_trace_ordered,thm:howe_trace_contract}
+  In every positive degree $m$ there is a finite linear combination
+  of ordered words in $D_i$ of lengths at most $mr$ for some $r>0$.
+  The combination acts by zero on $E$. Evaluating just its length
+  $mr$ terms at commuting variables $\eta_i$ gives
+  $\operatorname{tr}((\sum_i\eta_i b_i)^m)^r$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Record the first operator applied as the first entry of the list.
+  Multiplication concatenates the lists in reverse factor order.
+  A product reaches the sum of the two order bounds exactly when
+  both factors reach their bounds. Apply this rule to a monic
+  equation of degree $r$ for $T_m(1)$. Lower powers have length
+  strictly less than $mr$. This computes the polynomial of the
+  chosen presentation even if there are relations among the operators.
+\end{proof}
+
+\begin{theorem}[Characteristic equations in the native chart]
+  \label{thm:howe_trace_chart}
+  \lean{BMSZ.Howe.Scale.realBasis, BMSZ.Howe.Scale.basis_axis, BMSZ.Howe.Scale.chart_velocity}
+  \lean{BMSZ.Howe.Scale.chart_generator, BMSZ.Howe.Scale.chart_equation, BMSZ.Howe.Scale.chart_adjoint}
+  \lean{BMSZ.Howe.Scale.chart_coaction, BMSZ.Howe.Scale.chart_contraction, BMSZ.Howe.Scale.characteristic_equations}
+  \leanok
+  \uses{lem:hw_real_axes,lem:howe_trace_expansion,thm:howe_trace_contract}
+  On the product chart of the real cover take any generators
+  giving the scalar derivatives along its lifted coordinate lines.
+  The preceding equations hold for those generators. The real
+  common zeros of their highest terms in positive degrees through
+  $d$ contract to zero under the transposed coordinate action.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A coordinate axis maps to the corresponding basis vector of
+  $\mathfrak g$. The matrix velocity on its lifted line is the
+  matrix of that vector. Uniqueness of the scalar derivatives
+  and separation by the continuous dual identify the operators.
+  Injectivity of the matrix coordinates identifies the adjoint
+  matrix of the chart. Its transpose evaluates the covector on
+  the conjugated axes. Replace the group element by its inverse
+  and apply Theorem~\ref{thm:howe_trace_contract}.
+\end{proof}

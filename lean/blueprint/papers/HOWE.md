@@ -310,10 +310,14 @@ in [#40](https://github.com/jiajunma/unipotentrepn/issues/40).
    $h$. Compute the effect of each rescaled Lie derivative by
    integration by parts in these coordinates
    ([#117](https://github.com/jiajunma/unipotentrepn/issues/117)).
-   Show that invariant trace tensors give operators satisfying monic
-   polynomials on the smooth representation. Every real covector
-   annihilating the leading symbols should have zero in its coadjoint
-   orbit closure ([#118](https://github.com/jiajunma/unipotentrepn/issues/118)).
+   The [ordered trace operators](../../CombUnipotent/Howe/TraceCentral.lean)
+   satisfy monic polynomials on the complete representation.
+   [Their first $d$ symbols](../../CombUnipotent/Howe/TraceSymbol.lean)
+   detect nilpotence, where $d$ is the complex dimension of the
+   defining space. [Minimizing the squared norm](../../CombUnipotent/Howe/TraceMinimum.lean)
+   proves contraction in the real group. The [equations in product coordinates](../../CombUnipotent/Howe/TraceFrequency.lean)
+   include all classical forms, arbitrary finite covers and zero ranks
+   ([#118](https://github.com/jiajunma/unipotentrepn/issues/118)).
 3. Seek a polynomial bound on $C(R)$ by contradiction. At scales
    where the ratio $C(R)/C(R/2)$ is unbounded, rescale at $h=1/R$.
    The proposed limit seminorms on test functions should have

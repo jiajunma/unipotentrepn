@@ -110,6 +110,13 @@ The [normalized metric](../../CombUnipotent/Analysis/ThetaHaarMetric.lean)
 and [creation word test](../../CombUnipotent/Analysis/ThetaDiagonal.lean)
 apply under JAMS 6.15 on one smooth dual.
 
+The [trace equations](../../CombUnipotent/Howe/TraceFrequency.lean)
+for [#118](https://github.com/jiajunma/unipotentrepn/issues/118)
+hold for every native finite cover. The coadjoint orbit of any common
+real zero approaches zero. Applying this calculation to the rescaled
+limits in [#119](https://github.com/jiajunma/unipotentrepn/issues/119)
+is a further step in the proof of [#65](https://github.com/jiajunma/unipotentrepn/issues/65).
+
 ## External proof obligations for the Rallis decomposition
 
 [JAMS 7.10](../../CombUnipotent/Analysis/NativeRallisTen.lean) applies the proved [closure theorem](../../CombUnipotent/Analysis/NativeClosure.lean) to all scalar sources. The [two vacuum tests](../../CombUnipotent/Analysis/ThetaScalarLift.lean) prove irreducibility of the positive scalar lifts at all signatures in [7.9(e)](../../CombUnipotent/Analysis/NativeRallisAll.lean), including the smaller quaternionic terms ([#93](https://github.com/jiajunma/unipotentrepn/issues/93)). Only character independence on the doubled group is registered for [7.9(a)–(d)](../../CombUnipotent/Analysis/NativeRallisDecomposition.lean) and the scalar comparison in 7.12. General bilinear duality remains in [#27](https://github.com/jiajunma/unipotentrepn/issues/27).
