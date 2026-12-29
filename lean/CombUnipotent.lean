@@ -2540,6 +2540,11 @@ import CombUnipotent.Theory.JAMSCayleyDiagonalProofs
 import CombUnipotent.Theory.JAMSCayleyDiagonalIdentities
 import CombUnipotent.Theory.JAMSCayleyForms
 import CombUnipotent.Theory.JAMSCayleyImage
+import CombUnipotent.Theory.JAMSSignatureCoordinates
+import CombUnipotent.Theory.JAMSSignatureCoordinatesProofs
+import CombUnipotent.Theory.JAMSSignatureCoordinatesIdentities
+import CombUnipotent.Theory.JAMSCayleyLift
+import CombUnipotent.Theory.JAMSCayleyPaths
 import CombUnipotent.Theory.JAMSCompactSignature
 import CombUnipotent.Theory.JAMSCompactSignatureProofs
 import CombUnipotent.Theory.JAMSDefinite
