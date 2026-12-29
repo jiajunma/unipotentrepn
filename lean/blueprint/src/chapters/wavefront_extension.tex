@@ -1743,3 +1743,331 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   opposite eigenspace limit and the local length of each
   surviving branch to be proved in the family.
 \end{proof}
+
+\subsection{Rigidity of a flag at a fixed matrix}
+\begin{lemma}
+  \label{lem:eigenflag_minor}
+  \lean{BMSZ.Orbit.Eigenflag.minor_equations, BMSZ.Orbit.Eigenflag.det_one_velocity, BMSZ.Orbit.Eigenflag.coordinate_test, BMSZ.Orbit.Eigenflag.kernel_image}
+  \leanok
+  Take a linear map $M$ of rank $r$ and put $e^2=0$.
+  If all minors of order $r+1$ of $M+eN$ vanish, then
+  $N(\ker M)\subseteq\operatorname{im}M$. We use minors
+  evaluated on arbitrary input vectors and output covectors.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $Mv=0$ and $Nv$ lies outside the image, append to
+  $Nv$ a basis $Mu_1,\ldots,Mu_r$ of the image.
+  Take coordinate functionals on this independent family
+  and extend them linearly. Use inputs $v,u_1,\ldots,u_r$.
+  The first column is $e$ times the first unit vector.
+  After extracting $e$ from this column the matrix has
+  constant term the identity. Its original determinant
+  is therefore $e$. This includes $r=0$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_frame}
+  \lean{BMSZ.Orbit.Eigenflag.adjoint_left, BMSZ.Orbit.Eigenflag.skew_frame}
+  \leanok
+  If $f:P\to V$ satisfies $B(fu,v)+B(u,fv)=0$ on $P$,
+  then $f$ extends to an element of $\mathfrak g$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a projection $p$ onto $P$, put $H=fp$ and take
+  $D=H-H^*(1-p)$ for the bilinear adjoint.
+  The correction vanishes on $P$, and
+  $B(Du,v)+B(u,Dv)=B(fpu,pv)+B(pu,fpv)=0$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_velocity}
+  \lean{BMSZ.Orbit.Eigenflag.middle_map, BMSZ.Orbit.Eigenflag.middle_rank, BMSZ.Orbit.Eigenflag.in_middle, BMSZ.Orbit.Eigenflag.middle_velocity_of_minors}
+  \lean{BMSZ.Orbit.Eigenflag.middle_velocity, BMSZ.Orbit.Eigenflag.FlagVelocity, BMSZ.Orbit.Eigenflag.velocity_lift, BMSZ.Orbit.Eigenflag.velocity_upper}
+  \leanok
+  \uses{lem:eigenflag_minor,lem:eigenflag_frame,thm:eigenflag_middle}
+  Fix the matrix and parameter at $(x,0)$. Lift the velocities
+  of $P$ and $P^\perp$ to endomorphisms $A$ and $F$, respectively.
+  Suppose isotropy, annihilation of the flag, orthogonality
+  and the upper minors of the middle hold to first order.
+  Write $D\in\mathfrak g$ for a skew extension of $A|_P$.
+  If $u\in P$, one can write
+  \[
+    u=x^jz,\qquad Du=x^jw,\qquad z,\ w-Dz\in P^\perp .
+  \]
+  In particular $DP\subseteq D_{j+1}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In these frames the middle power is the map from
+  $P^\perp$ to $V/P$ given by
+  \[
+    (1-eA)x^j(1+eF)=x^j+e(x^jF-Ax^j).
+  \]
+  Its constant rank is the source rank by
+  Theorem~\ref{thm:eigenflag_middle}. Choose $z$ there
+  with $x^jz=u$. Lemma~\ref{lem:eigenflag_minor} gives
+  $x^jFz-Au\in x^j(P^\perp)+P$.
+  Differentiating orthogonality gives $Fz-Dz\in P^\perp$.
+  Since $P\subseteq x^j(P^\perp)$ we get
+  $Du-x^jDz\in x^j(P^\perp)$. This gives $w$.
+  Finally $xDu=0$ by the derivative of annihilation.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_rigid}
+  \lean{BMSZ.Orbit.Eigenflag.velocity_pairing, BMSZ.Orbit.Eigenflag.velocity_null, BMSZ.Orbit.Eigenflag.gap_rigidity, BMSZ.Orbit.Eigenflag.flag_rigidity, BMSZ.Orbit.Eigenflag.infinitesimal_flag}
+  \leanok
+  \uses{lem:eigenflag_velocity,lem:eigenflag_level_form,thm:eigenflag_count}
+  Every infinitesimal flag in the central fibre at fixed
+  top matrix has zero velocity in $\operatorname{Hom}(P,V/P)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In an ordinary row $P=D_{j+1}$, so the previous inclusion
+  suffices. In either exceptional row take $u=x^jz$ generating
+  the chosen null line modulo $D_{j+2}$, and $w$ as in
+  Lemma~\ref{lem:eigenflag_velocity}. For every $v\in P$,
+  \[
+    B(Dv,z)+B(v,w)=0 .
+  \]
+  With $v=u$ the two terms are equal by symmetry of the
+  level pairing. Thus $Du$ is orthogonal to the chosen
+  line for that pairing and belongs to $P$. Now repeat
+  the identity using $v=u$ and the lifts attached to any
+  other vector of $P$. The first term vanishes since
+  $Du\in P$, so the derivative of that vector belongs
+  to the same plane. Hence $DP\subseteq P$ throughout.
+  This proves the assertion on the vertical tangent in G6.
+\end{proof}
+
+\subsection{The ambient orbit directions}
+\begin{lemma}
+  \label{lem:eigenflag_dual_rank}
+  \lean{BMSZ.Orbit.Eigenflag.det_through_smaller, BMSZ.Orbit.Eigenflag.velocity_factor, BMSZ.Orbit.Eigenflag.coordinate_sum, BMSZ.Orbit.Eigenflag.composite_minor, BMSZ.Orbit.Eigenflag.minor_equations_iff}
+  \leanok
+  \uses{lem:eigenflag_minor}
+  For $M$ of rank $r$, the minors of order $r+1$ of $M+eN$
+  vanish over the dual numbers if and only if
+  $N(\ker M)\subseteq \operatorname{im} M$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the converse write $M=RU$, where $R$ includes the image
+  and $U$ maps onto it. Choose a section $q$ of $U$.
+  Then $N(1-qU)$ takes values in the image, so it has the
+  form $RH$. Put $S=Nq$. We have
+  \[
+       M+eN=(R+eS)(U+eH).
+  \]
+  Every minor in question factors through a free module of
+  rank $r$. Pad the two rectangular matrices by one zero
+  column and one zero row and multiply determinants.
+  The other direction is Lemma~\ref{lem:eigenflag_minor}.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_lifted}
+  \lean{BMSZ.Orbit.Eigenflag.power_variation, BMSZ.Orbit.Eigenflag.first_order, BMSZ.Orbit.Eigenflag.first_order_pow, BMSZ.Orbit.Eigenflag.rank_velocity, BMSZ.Orbit.Eigenflag.rank_velocity_iff}
+  \lean{BMSZ.Orbit.Eigenflag.lift_head, BMSZ.Orbit.Eigenflag.lifted_span, BMSZ.Orbit.Eigenflag.lifted_mem, BMSZ.Orbit.Eigenflag.lifted_stable, BMSZ.Orbit.Eigenflag.lifted_dimension, BMSZ.Orbit.Eigenflag.lifted_surjective, BMSZ.Orbit.Eigenflag.gl_velocity}
+  \leanok
+  \uses{lem:eigenflag_dual_rank,lem:jordan_match}
+  Let $x$ be nilpotent. If the upper minors of $(x+eA)^d$
+  vanish at the ranks of $x^d$ for every $d$, then
+  $A=[D,x]$ for an endomorphism $D$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Represent $x+eA$ by $U(v,w)=(xv,Av+xw)$.
+  Iteration computes the two coefficients of each power.
+  Lemma~\ref{lem:eigenflag_dual_rank} says exactly that each
+  $v\in\ker x^d$ has a lift $(v,w)\in\ker U^d$.
+  Choose these lifts linearly on the space of Jordan heads
+  of each length $d$. Span their first $d$ translates by
+  $U$, including the heads themselves. This subspace of
+  $V\oplus V$ is invariant. Its projection to the first
+  coordinate is onto by generation, and its dimension is
+  at most the sum of the string lengths with multiplicities.
+  This sum is $\dim V$ by Lemma~\ref{lem:jordan_match}.
+  Thus the subspace is the graph of $D:V\to V$ and invariance
+  gives $Dxv=Av+xDv$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_orbit_velocity}
+  \lean{BMSZ.Orbit.Eigenflag.commutator_power, BMSZ.Orbit.Eigenflag.commutator_velocity, BMSZ.Orbit.Eigenflag.skew_velocity, BMSZ.Orbit.Eigenflag.orbit_velocity_iff}
+  \lean{BMSZ.Orbit.Eigenflag.velocity_components, BMSZ.Orbit.Eigenflag.cartan_velocity_iff, BMSZ.Orbit.Eigenflag.anti_velocity_iff}
+  \leanok
+  \uses{lem:eigenflag_lifted,thm:cartan}
+  At a skew nilpotent matrix $x$, the skew solutions of
+  the linearized power rank equations form $[\mathfrak g,x]$.
+  For $x\in\mathfrak p$ their intersections with
+  $\mathfrak p$ and $\mathfrak k$ are respectively
+  $[\mathfrak k,x]$ and $[\mathfrak p,x]$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Obtain $D$ from Lemma~\ref{lem:eigenflag_lifted}.
+  Taking bilinear adjoints gives $[D^*,x]=-A$, so
+  $(D-D^*)/2$ is a skew solution. Conversely, the variation
+  of $x^d$ under $[D,x]$ is $[D,x^d]$. It maps the kernel
+  of $x^d$ into its image. Apply
+  Lemma~\ref{lem:eigenflag_dual_rank}.
+  For $x\in\mathfrak p$ split the skew solution by
+  Theorem~\ref{thm:cartan}. Bracketing with $x$ reverses
+  the two summands and their intersection is zero.
+\end{proof}
+
+\subsection{The middle equations imply the ambient equations}
+\begin{lemma}
+  \label{lem:eigenflag_outer_powers}
+  \lean{BMSZ.Orbit.Eigenflag.variation_right, BMSZ.Orbit.Eigenflag.variation_adjoint, BMSZ.Orbit.Eigenflag.alternating_variation}
+  \lean{BMSZ.Orbit.Eigenflag.middle_minors, BMSZ.Orbit.Eigenflag.middle_minors_iff, BMSZ.Orbit.Eigenflag.through_cut, BMSZ.Orbit.Eigenflag.early_velocity, BMSZ.Orbit.Eigenflag.on_plane_velocity}
+  \lean{BMSZ.Orbit.Eigenflag.killed_perp, BMSZ.Orbit.Eigenflag.late_bottom, BMSZ.Orbit.Eigenflag.late_velocity}
+  \leanok
+  \uses{lem:eigenflag_dual_rank,thm:eigenflag_middle}
+  Work in a fixed flag frame with $s=0$.
+  Write $A$ for a skew variation with $AP=0$ and $Y_i$
+  for the coefficient of $e$ in $(x+eA)^i$. Assume the
+  middle minors. Then $Y_i(\ker x^i)\subseteq x^iV$
+  for $i\ne j+1$. At $j+1$ the same inclusion holds on
+  $\{u:x^ju\in P\}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The middle condition reads
+  \[
+     z\in P^\perp,\quad x^iz\in P
+     \quad\Longrightarrow\quad Y_i z\in x^i(P^\perp)+P.
+  \]
+  For $i\le j$ one has $P\subseteq x^i(P^\perp)$.
+  Thus $x^iz\in P$ already implies $z\in P^\perp$ by skew
+  adjunction, and $Y_i z\in x^iV$. Applying
+  $Y_{j+1}=Ax^j+xY_j$ gives the claim at the cut.
+
+  For $i=b+2$ with $b\ge j$ and $u\in\ker x^i$ we have
+  $x^{b+1}u\in D_{b+2}\subseteq P$. Apply the middle condition
+  to $xu\in P^\perp$ and write $Y_bxu=x^bz+p$
+  with $z\in P^\perp$ and $p\in P$. Then
+  \[
+     Y_{b+2}u=Ax^{b+1}u+x(Y_bxu+x^bAu)=x^{b+1}(z+Au).
+  \]
+  Here $Au\in P^\perp$, so pairing with $\ker x^{b+2}$
+  gives zero. Its perpendicular is the required image.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_ambient}
+  \lean{BMSZ.Orbit.Eigenflag.gap_velocity, BMSZ.Orbit.Eigenflag.middle_power, BMSZ.Orbit.Eigenflag.ambient_minors, BMSZ.Orbit.Eigenflag.central_frame}
+  \leanok
+  \uses{lem:eigenflag_outer_powers,thm:eigenflag_orbit_velocity,thm:eigenflag_rigid}
+  All the ambient rank equations follow. The variation in
+  this frame is $[D,x]$ with $D\in\mathfrak g$ and $DP\subseteq P$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Put $K=\ker x^{j+1}$ and $K_0=\{u:x^ju\in P\}$.
+  In the ordinary case $K_0=K$. Otherwise $K/K_0$ has
+  dimension one by the two-dimensional gap. The form
+  $B(v,Y_{j+1}u)$ vanishes on $K\times K_0$ by
+  Lemma~\ref{lem:eigenflag_outer_powers}. The recurrence for
+  $Y_i$ gives $B(Y_i u,v)=(-1)^i B(u,Y_i v)$.
+  Since $\epsilon(-1)^j=1$, the form on $K$ is alternating.
+  It therefore factors through the one-dimensional quotient
+  in both variables and vanishes there. This proves the last
+  rank equation directly over the dual numbers.
+  Theorem~\ref{thm:eigenflag_orbit_velocity} gives $D$.
+  The identity $Y_j=[D,x^j]$ supplies the moving middle
+  condition for Theorem~\ref{thm:eigenflag_rigid}, so $D$
+  preserves the plane.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_frame}
+  \lean{BMSZ.Orbit.Eigenflag.parameter_direction, BMSZ.Orbit.Eigenflag.projection_direction, BMSZ.Orbit.Eigenflag.parameter_exists}
+  \lean{BMSZ.Orbit.Eigenflag.power_preserves_perp, BMSZ.Orbit.Eigenflag.middle_power_eq, BMSZ.Orbit.Eigenflag.middle_minors_eq}
+  \lean{BMSZ.Orbit.Eigenflag.frame_motion, BMSZ.Orbit.Eigenflag.subtract_parameter, BMSZ.Orbit.Eigenflag.stabilizer_motion, BMSZ.Orbit.Eigenflag.frame_motion_iff, BMSZ.Orbit.Eigenflag.centralizer_fixes}
+  \leanok
+  \uses{thm:eigenflag_ambient}
+  Choose skew $H$ equal to the identity on $P$ and mapping
+  $P^\perp$ into $P$. For $s=ea$ the solutions in the fixed
+  frame are exactly $[D,x]+aH$ with $D$ skew preserving $P$.
+  In particular every skew element commuting with $x$ preserves
+  $P$ infinitesimally.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For any projection $R$ onto $P$, take $H=R-R^*$.
+  The adjoint vanishes on $P^\perp$ and $P$ is isotropic.
+  Subtracting $aH$ leaves the middle action unchanged, hence
+  also all its powers, and makes the variation zero on $P$.
+  Apply Theorem~\ref{thm:eigenflag_ambient}. Conversely,
+  a skew $D$ preserving $P$ also preserves $P^\perp$.
+  Its commutators with the powers satisfy the middle
+  condition of Lemma~\ref{lem:eigenflag_outer_powers}.
+  Finally if $[D,x]=0$, the velocity defined by $D$ at fixed
+  matrix satisfies Theorem~\ref{thm:eigenflag_rigid}.
+\end{proof}
+
+\subsection{The eigenflag differential}
+\begin{lemma}
+  \label{lem:eigenflag_moving}
+  \lean{BMSZ.Orbit.Eigenflag.plane_velocity, BMSZ.Orbit.Eigenflag.zero_plane_velocity, BMSZ.Orbit.Eigenflag.incidence_velocity, BMSZ.Orbit.Eigenflag.incidence_velocity_iff}
+  \lean{BMSZ.Orbit.Eigenflag.shifted_power, BMSZ.Orbit.Eigenflag.framed_minors, BMSZ.Orbit.Eigenflag.tangent_equations, BMSZ.Orbit.Eigenflag.tangent_equations_iff}
+  \leanok
+  \uses{thm:eigenflag_frame,lem:eigenflag_frame,lem:eigenflag_dual_rank}
+  Write $\pi:V\to V/P$. A tangent triple $(A,a,w)$ consists
+  of matrix, scalar and Grassmannian velocities. Write $F,G$
+  for lifts of the motions of $P,P^\perp$, with $w=\pi F|_P$.
+  Impose skewness of $A$, differentiated isotropy and
+  orthogonality, $(A+xF)|_P=a\,\mathrm{id}_P$, and the source
+  rank minors on the middle powers. For any parameter direction
+  $H$ of Theorem~\ref{thm:eigenflag_frame} the solutions are
+  exactly
+  \[
+      ([D,x]+aH,\ a,\ \pi D|_P),\qquad D\in\mathfrak g.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the given frames the middle velocity for power $i$ is
+  the restriction and projection of $Y_i+x^iG-Fx^i$.
+  Extend $F|_P$ to a skew map $E$ by Lemma~\ref{lem:eigenflag_frame}.
+  On $z\in P^\perp$ satisfying $x^iz\in P$, the difference
+  from $Y_i-[E,x^i]$ is $x^i(G-E)z\in x^i(P^\perp)$.
+  By Lemma~\ref{lem:eigenflag_dual_rank} this preserves
+  exactly the required minors. Now $Y_i-[E,x^i]$ is the
+  variation for $A-[E,x]$. Apply
+  Theorem~\ref{thm:eigenflag_frame} and add the stabilizer
+  velocity to $E$. Conversely one can use $F=G=D$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_differential}
+  \lean{BMSZ.Orbit.Eigenflag.orbit_directions, BMSZ.Orbit.Eigenflag.mem_directions, BMSZ.Orbit.Eigenflag.tangent_space, BMSZ.Orbit.Eigenflag.tangent_space_mem, BMSZ.Orbit.Eigenflag.tangent_space_iff}
+  \lean{BMSZ.Orbit.Eigenflag.orbit_projection, BMSZ.Orbit.Eigenflag.projection_exists, BMSZ.Orbit.Eigenflag.coordinate_map, BMSZ.Orbit.Eigenflag.coordinates_onto, BMSZ.Orbit.Eigenflag.coordinates_injective, BMSZ.Orbit.Eigenflag.tangent_coordinates}
+  \lean{BMSZ.Orbit.Eigenflag.directions_le, BMSZ.Orbit.Eigenflag.extend_projection, BMSZ.Orbit.Eigenflag.coordinates_unique}
+  \leanok
+  \uses{lem:eigenflag_moving}
+  Put $T_x=[\mathfrak g,x]$ and let $p:\mathfrak g\to T_x$
+  be any projection. At each admissible flag over $x$,
+  \[
+      (A,a,w)\longmapsto (pA,a)
+  \]
+  is a linear isomorphism from the solution space of the
+  first-order equations to $T_x\times\mathbf C$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $(v,a)$ choose $D$ with $[D,x]=v-a\,pH$.
+  Lemma~\ref{lem:eigenflag_moving} gives a preimage.
+  In the kernel $a=0$, so $A\in T_x$ and $pA=0$
+  imply $A=0$. Now $D$ commutes with $x$, hence
+  $DP\subseteq P$ by Theorem~\ref{thm:eigenflag_frame}.
+  Thus $w=0$. For matrix coordinates extend $p$ by any
+  retraction onto $\mathfrak g$.
+  This proves the differential assertion of G6. Passing
+  to the completed local rings additionally requires a
+  family with this invertible linear term.
+\end{proof}
