@@ -720,3 +720,102 @@ action in the completion.
   unconditional integral bounds, the first full row and the
   comparison under the suffix tests in their respective cases.
 \end{proof}
+
+\section{The action on the prescribed completion}
+
+\begin{lemma}[Extension with the same exponent]
+  \label{lem:ss_bounded_extension}
+  \lean{BMSZ.Howe.HilbertOrbit.Extends, BMSZ.Howe.HilbertOrbit.Extends.unique, BMSZ.Howe.HilbertOrbit.Extends.bound}
+  \lean{BMSZ.Howe.HilbertOrbit.Extends.inner, BMSZ.Howe.HilbertOrbit.exists_extension, BMSZ.Howe.HilbertOrbit.Extends.lipschitz}
+  \lean{BMSZ.Howe.HilbertOrbit.Extends.joint, BMSZ.Howe.HilbertOrbit.exists_action, BMSZ.Howe.HilbertOrbit.action}
+  \lean{BMSZ.Howe.HilbertOrbit.extends_action, BMSZ.Howe.HilbertOrbit.continuous_action, BMSZ.Howe.HilbertOrbit.exponent}
+  \lean{BMSZ.Howe.HilbertOrbit.compact_inner}
+  \uses{thm:ss_any_norm}
+  \leanok
+  Let $\pi$ be a Casselman--Wallach representation of a native
+  classical cover $G$ and let $j:E\to Q$ be a continuous linear
+  map with dense image in a complex Hilbert space. Suppose
+  $\|j\pi(g)x\|\le c(g)^m\|jx\|$ where
+  $c(g)=\max(1,\|\mathrm{matrixAction}(g)\|)$.
+  There is a unique representation $U$ by bounded operators on $Q$
+  intertwining $j$. Its action is jointly continuous,
+  $\|U(g)\|\le c(g)^m$, and $U(k)$ preserves the inner product
+  for $k\in K$. This extension also works when $j$ has a kernel.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extend each map $jx\mapsto j\pi(g)x$ by the given bound. Check
+  the group law and uniqueness on the dense image. For joint
+  continuity at $(g,y)$ choose $jx$ with
+  $2c(g)^m\|y-jx\|<\varepsilon$. The distance between
+  $U(h)z$ and $U(g)y$ is bounded by
+  \[
+    c(h)^m\|z-jx\|+\|j\pi(h)x-j\pi(g)x\|+c(g)^m\|y-jx\|.
+  \]
+  This expression is continuous in $(h,z)$ and is less than
+  $\varepsilon$ at $(g,y)$. For $k\in K$, both $c(k)$
+  and $c(k^{-1})$ equal one. Use polarization.
+\end{proof}
+
+\begin{lemma}[Transporting mixed derivatives]
+  \label{lem:ss_bounded_mixed}
+  \lean{BMSZ.Howe.HilbertOrbit.Mixed, BMSZ.Howe.HilbertOrbit.SmoothVector, BMSZ.Howe.HilbertOrbit.Mixed.unique}
+  \lean{BMSZ.Howe.HilbertOrbit.Mixed.map, BMSZ.Howe.HilbertOrbit.SmoothVector.map, BMSZ.Howe.HilbertOrbit.SmoothVector.reindex}
+  \lean{BMSZ.Howe.HilbertOrbit.forget, BMSZ.Howe.HilbertOrbit.unitary_mixed, BMSZ.Howe.HilbertOrbit.unitary_vectors}
+  \uses{thm:ss_strong}
+  \leanok
+  For bounded actions use the same equations
+  $z_{iw}=\left.\frac{d}{dt}\right|_0 U(p_i(t))z_w$
+  as in the unitary case. The empty word determines a solution
+  uniquely. Reindexing directions and applying a continuous
+  real linear intertwiner preserve solutions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use uniqueness of derivatives successively on each word.
+  Apply the chain rule to the intertwiner viewed over $\mathbb R$.
+  Restriction along a map of index sets acts letter by letter.
+  Forgetting the unitary structure leaves the equations unchanged.
+\end{proof}
+
+\begin{theorem}[The two actions for a prescribed source norm]
+  \label{thm:ss_bounded_pair}
+  \lean{BMSZ.Howe.HilbertOrbit.inverseAdjoint, BMSZ.Howe.HilbertOrbit.adjoint_form, BMSZ.Howe.HilbertOrbit.adjoint_norm}
+  \lean{BMSZ.Howe.HilbertOrbit.involution, BMSZ.Howe.HilbertOrbit.adjoint_exponent, BMSZ.Howe.HilbertOrbit.adjoint_dual}
+  \lean{BMSZ.Howe.HilbertOrbit.dualHilbert, BMSZ.Howe.HilbertOrbit.toReal, BMSZ.Howe.HilbertOrbit.transpose}
+  \lean{BMSZ.Howe.HilbertOrbit.transpose_eq, BMSZ.Howe.HilbertOrbit.dual_vectors, BMSZ.Howe.HilbertOrbit.linearDual}
+  \lean{BMSZ.Howe.HilbertOrbit.linearDual_eq, BMSZ.Howe.HilbertOrbit.linearDual_norm, BMSZ.Howe.HilbertOrbit.linearDual_injective}
+  \lean{BMSZ.Howe.HilbertOrbit.linearDual_dense, BMSZ.Howe.HilbertOrbit.linearDual_extends, BMSZ.Howe.HilbertOrbit.linearDual_cost}
+  \lean{BMSZ.Howe.HilbertOrbit.linearDual_growth, BMSZ.Howe.HilbertOrbit.linearDual_compact, BMSZ.Howe.HilbertOrbit.transpose_continuous}
+  \lean{BMSZ.Howe.HilbertOrbit.inverse_continuous, BMSZ.Howe.HilbertOrbit.Model, BMSZ.Howe.HilbertOrbit.original}
+  \lean{BMSZ.Howe.HilbertOrbit.second, BMSZ.Howe.HilbertOrbit.Model.joint, BMSZ.Howe.HilbertOrbit.Model.separates}
+  \lean{BMSZ.Howe.HilbertOrbit.Model.isometric, BMSZ.Howe.HilbertOrbit.Model.skew}
+  \uses{lem:ss_bounded_extension,lem:ss_bounded_mixed,thm:ss_prescribed}
+  \leanok
+  Suppose also that $j$ is injective. Let $(\sigma,V)$ be a smooth
+  contragredient with pairing $B$ and let $v$ be its prescribed
+  realization in $Q$. Its action extends on this same space as
+  $U^\vee(g)=U(g^{-1})^*$, with norm at most $c(g^{-1})^m$.
+  The inverse adjoint is involutive and both actions are jointly
+  continuous. In the linear models $j$ and $Rv$, where $R$ is the
+  Riesz anti-isometry to the continuous dual, both norms satisfy the
+  local translation estimates, compact invariance and skew symmetry
+  of the compact generators.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $x\in E$ and $y\in V$,
+  \[
+     \langle U(g^{-1})^*vy,jx\rangle
+       =B(\pi(g^{-1})x,y)=B(x,\sigma(g)y).
+  \]
+  Use density of $jE$ and the norm identity for adjoints.
+  Give the dual of $Q$ the inner product pulled back in reverse
+  order by $R^{-1}$. Then $Rv$ is complex linear, and $R$
+  intertwines $U^\vee$ with precomposition by $U(g^{-1})$.
+  This preserves mixed derivatives in each direction. Transfer the
+  original estimate along the pairing, using negative time for
+  one-parameter groups. The continuity argument applies to this
+  second continuous cost as well. Finally apply finite differences
+  to compact invariance of the inner product and pass to the limit.
+\end{proof}
