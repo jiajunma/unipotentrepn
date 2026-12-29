@@ -3628,3 +3628,70 @@
   partition formula and the finite differences. Substitute this
   identity in the coherent expansion and the degree argument.
 \end{proof}
+
+\begin{lemma}[Change of the highest vector and realization]
+  \label{lem:av_verma_transport}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.lowered_pbw, BMSZ.Counting.Continuation.AV.Flag.Roots.rescale, BMSZ.Counting.Continuation.AV.Flag.Roots.transport}
+  \leanok
+  \uses{thm:av_verma_pbw,lem:av_head_sum,lem:av_verma_generation}
+  In each nonzero cyclic highest weight quotient, changing the
+  highest generator at the same weight rescales all prescribed
+  words by the same nonzero scalar. Between any two Verma
+  realizations there is a unique module equivalence carrying
+  generator to generator. It identifies the negative word vectors
+  term by term. The monomial basis descends to a spanning family
+  for every highest weight quotient.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the highest line calculation to the second generator.
+  The maps from the enveloping algebra sending the unit to the
+  two chosen vectors are surjective with the same kernel.
+  Their quotient identifications give the desired isomorphism.
+  Cyclicity forces its values and gives uniqueness. Use the
+  quotient map also for the spanning assertion.
+\end{proof}
+
+\begin{lemma}[Generalized Cartan weights]
+  \label{lem:av_general_cartan}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.CartanStable, BMSZ.Counting.Continuation.AV.Flag.CartanFinite, BMSZ.Counting.Continuation.AV.Flag.cartanAction, BMSZ.Counting.Continuation.AV.Flag.cartanModule, BMSZ.Counting.Continuation.AV.Flag.general, BMSZ.Counting.Continuation.AV.Flag.general_pow, BMSZ.Counting.Continuation.AV.Flag.general_split}
+  \leanok
+  \uses{lem:av_weight_layer}
+  On a Cartan-locally finite module, each Cartan-stable
+  subspace is the sum of its intersections with the joint
+  generalized weight spaces. The exponents may depend on
+  the vector and the Cartan element.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Intersect the subspace with a finite-dimensional stable
+  space containing the given vector. Apply generalized weight
+  decomposition for a nilpotent Lie algebra to the intersection
+  and map each summand into the ambient module.
+\end{proof}
+
+\begin{lemma}[Exactness with a scalar shift]
+  \label{lem:av_shift_exact}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.ShiftLayer, BMSZ.Counting.Continuation.AV.Flag.unshift, BMSZ.Counting.Continuation.AV.Flag.ShiftLayer.atWeight, BMSZ.Counting.Continuation.AV.Flag.general_functional, BMSZ.Counting.Continuation.AV.Flag.ShiftLayer.label, BMSZ.Counting.Continuation.AV.Flag.ShiftLayer.image, BMSZ.Counting.Continuation.AV.Flag.selector, BMSZ.Counting.Continuation.AV.Flag.ShiftLayer.ker_weight, BMSZ.Counting.Continuation.AV.Flag.EigenBasis.selector_id, BMSZ.Counting.Continuation.AV.Flag.ShiftLayer.other, BMSZ.Counting.Continuation.AV.Flag.ShiftLayer.range_weight, BMSZ.Counting.Continuation.AV.Flag.ShiftLayer.dimension, BMSZ.Counting.Continuation.AV.Flag.DiscreteWeights, BMSZ.Counting.Continuation.AV.Flag.general_series}
+  \leanok
+  \uses{lem:av_general_cartan,lem:av_weight_layer}
+  Suppose $q:V\to N$ is onto with kernel $U$ and
+  $q(Hv)=Hq(v)+\tau(H)q(v)$. Assume $V$ is a Cartan-stable
+  subspace of a locally finite Cartan module and $N$ has a
+  basis of weight vectors. Then the generalized $\mu$-space
+  of $V$ maps onto the ordinary $(\mu-\tau)$-space of $N$
+  with kernel the generalized $\mu$-space of $U$.
+  For finite weight multiplicities this adds the dimensions
+  along a series, including nonsplit extensions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each coordinate of $q$ is an eigenfunctional with eigenvalue
+  shifted by $\tau$. Its value on a generalized weight vector
+  vanishes unless the weights agree at every Cartan element.
+  Project $q(V)$ to the target weight by retaining only its
+  basis coordinates. By the preceding lemma all the other
+  generalized weights disappear, so the projection already
+  comes from the desired subspace. Identify the kernel by
+  restriction and apply rank-nullity inductively.
+\end{proof}

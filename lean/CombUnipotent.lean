@@ -3093,6 +3093,8 @@ import CombUnipotent.Annihilator.LeadingWord
 import CombUnipotent.Annihilator.WordSpan
 import CombUnipotent.Annihilator.BorelTail
 import CombUnipotent.Annihilator.AbsoluteNumerator
+import CombUnipotent.Annihilator.VermaTransport
+import CombUnipotent.Annihilator.GeneralSeries
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
