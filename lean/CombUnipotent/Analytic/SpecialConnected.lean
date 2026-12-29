@@ -84,4 +84,9 @@ theorem det_coordinates_right_action {ι : Type*} [Fintype ι] [DecidableEq ι] 
   · change Matrix.GeneralLinearGroup.det (g * toGL s) = Matrix.GeneralLinearGroup.det g
     rw [map_mul, coeToGL_det, mul_one]
 
+theorem special_coordinates_continuous {ι : Type*} [Fintype ι] [DecidableEq ι] (i : ι)  :
+    Continuous (detCoordinates i) := by
+  exact (special_retract_continuous (ι := ι) i).prodMk
+    (Matrix.GeneralLinearGroup.continuous_det (n := ι) (R := ℂ))
+
 end BMSZ.Counting.Analytic
