@@ -29,4 +29,27 @@ theorem exchange_diagonal (h : Coordinates D D e) (X : lie D) (a : Basis (Paired
   rw [hE] at hchange
   rw [hchange, hx (flipPair k i), map_smul, hE, flip_pair_weight]
 
+/-- Exchange one hyperbolic pair in the original space. The resulting
+triple has the same Jordan rows and a different half-neutral orbit. -/
+theorem very_even_partner {xs : DualPart} (A : Triple D) (hr : Rows A.E xs)
+    (he : ∀ d ∈ xs, d % 2 = 0) (ho : formKind f = .orthogonal)
+    (hd : residualDim f = 0) {v : Fin (2*n) → V} (hv : UnitVolume D v)
+    (k : Fin n) :
+    ∃ A' : Triple D, Rows A'.E xs ∧
+      ¬Conjugate ((2 : ℂ)⁻¹ • A.H) ((2 : ℂ)⁻¹ • A'.H) := by
+  obtain ⟨a, x, ha, hx, _⟩ := oriented_neutral_frame ho hd v hv A hr
+  let u := a.equiv a (flipPair k)
+  have hu (i) : u (a i) = a (flipPair k i) := by simp [u]
+  have hc : Coordinates D D u := by
+    have h : D.B.comp u.toLinearMap u.toLinearMap = D.B := by
+      apply a.ext
+      intro i
+      apply a.ext
+      intro j
+      change D.B (u (a i)) (u (a j)) = D.B (a i) (a j)
+      rw [hu, hu, ha.1, ha.1, flip_gram]
+    exact fun p q ↦ LinearMap.congr_fun (LinearMap.congr_fun h p) q
+  exact ⟨A.change hc, rows_change hc hr, very_even_separate A (A.change hc) hr he ho hd
+    ha ha x k hx (exchange_diagonal hc A.H a x k hu hx)⟩
+
 end BMSZ.Counting.DualGroup
