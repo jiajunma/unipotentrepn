@@ -58,6 +58,6 @@ theorem ambient (d : ∀ i, CompactConditions (actualChoices b i).problem) :
     UpperHaar b ∧ (∀ i, LowerHaar (F i).problem) ∧
     Result b hAtlas t h F (Comparisons.of_selected b hAtlas t h F f c (a.compact b F)) := by
   exact ⟨upper_haar b,lower_haar b,
-    (tested b (upper_models b) t h (nativeFrames b hAtlas t h _ C) c (criteria_of_conditions b d)).2⟩
+    (tested b hAtlas (upper_models b) t h (nativeFrames b hAtlas t h _ C) c (criteria_of_conditions b d)).2⟩
 
 end BMSZ.Theory.GoodIntegral.Actual

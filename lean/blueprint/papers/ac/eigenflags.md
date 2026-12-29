@@ -58,6 +58,8 @@ The zero in this formula is the linear-factor symbol from [#241](https://github.
 
 ## G3. The corrected complex table
 
+For a shorter argument uniform in the insertion depth, [I2–I3](insertion.md#i2-complex-bounds-and-attainment) use a single power rank and the induced pairing on its bottom space. They prove G3, G4 and the vertical tangent step of G6 together. The following calculation uses only the small powers in the range of 9.5.
+
 Now take $Y=\overline{\mathcal O'}$ with source columns $c'_j$, $u=c'_1$ and $r'_j=\sum_{d>j}c'_d$. Put $\delta=\kappa-u$. From here on assume $\kappa\ge c'_2$. At $s=0$ one has
 $$
  r_1\le \min(r'_1+2\kappa,\dim V'+\kappa),\qquad
@@ -121,6 +123,8 @@ We now prove the local assertions needed for **lengths**. Counting flags as poin
 For an affine algebra and a complex point, the completion is represented by the power series ring in translated ambient coordinates modulo the extended equations. This follows by step 2 from a polynomial presentation, since polynomials modulo successive powers of the coordinate ideal are truncated series. First-order tangent computations therefore amount to maps into $\mathbf C[e]/(e^2)$. The letter $e$ in G6 denotes this square-zero parameter.
 
 ## G6. The parameter has order one on each branch
+
+The incidence calculation at each flag is proved in [#433](https://github.com/jiajunma/unipotentrepn/issues/433). The Lean proof uses the [full vanishing ideal](../../../CombUnipotent/Orbit/Eigenflag/ChartSeparation.lean) in a graph chart and the [regular family](../../../CombUnipotent/Orbit/Eigenflag/FamilyIncidence.lean) obtained by a Cayley transform. It gives [the completed local ring](../../../CombUnipotent/Orbit/Eigenflag/CompletedIncidence.lean) with its projected coordinates and [the scalar class of order one](../../../CombUnipotent/Orbit/Eigenflag/CompletedParameter.lean). Identifying the completed image with a union of these graphs still requires G5 and G7.
 
 Fix $(x,0)$ over the top stratum. Let $T_x=[\mathfrak g,x]$ and take any linear projection $p:\mathfrak g\to T_x$ that is the identity on $T_x$. Put $w=p(X-x)$ for the moving matrix $X$. For each flag $E_i$ of G4 we claim that $(w,s)$ are formal coordinates on the incidence at $(x,0,E_i)$.
 

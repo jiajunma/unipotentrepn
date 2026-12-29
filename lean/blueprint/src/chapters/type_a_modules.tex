@@ -2850,6 +2850,170 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   isomorphism is injective on the real form.
 \end{proof}
 
+\begin{theorem}[Unitary parameters with class coefficients]
+  \label{thm:am_sheet_classes}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.sheet_parameter_comm, BMSZ.Counting.Symmetric.Marked.Cartan.sheet_parameter_base, BMSZ.Counting.Symmetric.Marked.Cartan.plain_class_at_base, BMSZ.Counting.Symmetric.Marked.Cartan.cover_class_at_base, BMSZ.Counting.Symmetric.Marked.Cartan.sheet_parameter_lines_conjugate, BMSZ.Counting.Symmetric.Marked.Cartan.sheet_parameter_image, BMSZ.Counting.Symmetric.Marked.Cartan.sheet_parameter_order_only}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.plain_parameter_tensor, BMSZ.Counting.Symmetric.Marked.Cartan.cover_parameter_tensor, BMSZ.Counting.Symmetric.Marked.Cartan.sheetClassFamilies, BMSZ.Counting.Symmetric.Marked.Cartan.sheetClassesRead, BMSZ.Counting.Symmetric.Marked.Cartan.sheetBase_eq, BMSZ.Counting.Symmetric.Marked.Cartan.sheetClassEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.sheetClassEquiv_symm}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.toScalar, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.ofScalar, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.ofScalar_toScalar, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.toScalar_ofScalar, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.scalarEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.triple}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.ofScalar_at, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.class_at, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.triple_eq, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.triple_scalar, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.tag, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.conjugate_iff, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.range_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.conjugacy, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.Classes, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.quotientEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.quotientEquiv_mk, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.cross, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.cross_order, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.cross_toScalar}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.plain_cross_tensor, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.cover_cross_tensor, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.cross_one, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.cross_mul, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.cross_tag, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.cross_conjugate_iff, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.action}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.action_mk, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.equivariant, BMSZ.Counting.Symmetric.Marked.Cartan.SheetClassParameter.stabilizer}
+  \leanok
+  Fix a unitary signature, a choice of the ordinary group or its
+  determinant cover and an integer base weight in the indicated
+  coset of parity $p$. In the signed matrix frames take families
+  of finite dimensional irreducible classes satisfying the two
+  parameter equations. Require genuine classes on the cover.
+  These ordered parameters are equivalent to the scalar ones.
+  The simultaneous conjugacy quotient consists exactly of the
+  markings with the given signature. When $p$ is the good bit of
+  the sheet they must also have no fixed letters. The description
+  includes rank zero and empty parameter sets.
+
+  At each integral translate the cross action twists the class by
+  the integral character given by the cross exponent. On the
+  cover pull this character back by the determinant-cover
+  projection. The induced permutation action on classes agrees
+  with that on markings and has the same stabilizers.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Read the character of each class on the signed lines.
+  The family equations recover the scalar parameter. Conversely
+  take the class of the corresponding line on every translate.
+  These operations undo one another, and the frames and the
+  ordering stay fixed. Thus the conjugating elements for the
+  triples are precisely those for the scalar triples. Apply the
+  scalar signature and parity tests to obtain the range.
+
+  Change the order by left multiplication by the permutation.
+  In both charts the scalar character changes by the difference
+  of the two integral exponents. The genuine phase cancels in
+  the ratio. The class tensor criterion transfers this equality
+  to arbitrary representatives. The order calculation gives
+  the action law. The conjugacy criterion gives descent to the
+  quotient and identifies its stabilizers.
+\end{proof}
+\begin{theorem}[Linear parameters with class coefficients]
+  \label{thm:am_linear_classes}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.linear_parameter_comm, BMSZ.Counting.Symmetric.Marked.Cartan.linear_parameter_line, BMSZ.Counting.Symmetric.Marked.Cartan.linear_parameter_recover, BMSZ.Counting.Symmetric.Marked.Cartan.linear_parameter_lines_conjugate, BMSZ.Counting.Symmetric.Marked.Cartan.linear_parameter_image, BMSZ.Counting.Symmetric.Marked.Cartan.linear_parameter_cross_one, BMSZ.Counting.Symmetric.Marked.Cartan.linear_parameter_cross_mul}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.linear_parameter_tensor, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.toScalar, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.ofScalar, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.ofScalar_toScalar, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.toScalar_ofScalar, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.scalarEquiv}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.triple, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.class_at, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.ofScalar_at, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.triple_eq, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.triple_scalar, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.tag, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.conjugate_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.range_iff, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.conjugacy, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.Classes, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.quotientEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.quotientEquiv_mk, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.cross, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.cross_order}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.cross_toScalar, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.cross_tensor, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.cross_one, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.cross_mul, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.cross_tag, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.cross_conjugate_iff, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.action}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.action_mk, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.equivariant, BMSZ.Counting.Symmetric.Marked.Cartan.LinearClassParameter.stabilizer}
+  \leanok
+  Fix a real or quaternionic structure on a complex space of
+  dimension $n$ and a base weight in the specified integer coset.
+  For ordered matrix frames use irreducible class families
+  satisfying the two parameter equations, with imaginary pairs
+  compact exactly in the quaternionic case. The scalar and
+  class parameters are equivalent. Simultaneous conjugacy
+  corresponds to equality of markings. The quotient has all
+  markings over the reals and the fixed-point-free markings
+  over the quaternions, including the rank-zero case.
+  The cross action twists each class by the pullback of the
+  integral character of its cross exponent and acts on the
+  quotient by permutation of the markings. The stabilizer is
+  the stabilizer of the marking.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Keep the frame and order and pass between each class and the
+  line of its scalar character. The two equations for the scalar
+  chart are equivalent to those for classes at every translate.
+  Intertwining along a single conjugation is detected by these
+  characters. This transfers the scalar conjugacy and image
+  tests, including the absence of fixed letters for a quaternionic
+  frame. Under a permutation the scalar ratio is the prescribed
+  integral character. Pass the tensor equality to the classes,
+  then use the action on orders and the test for conjugacy to
+  obtain equivariance and the stabilizer formula.
+\end{proof}
+\begin{theorem}[Invariant fields in real coordinates]
+  \label{thm:am_smooth_segment}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.segment_derivative, BMSZ.Counting.Symmetric.Marked.Cartan.segment_slope_smooth, BMSZ.Counting.Symmetric.Marked.Cartan.smooth_segment_integral, BMSZ.Counting.Symmetric.Marked.Cartan.segment_factor_at, BMSZ.Counting.Symmetric.Marked.Cartan.segment_slope_difference, BMSZ.Counting.Symmetric.Marked.Cartan.segment_expand_direction, BMSZ.Counting.Symmetric.Marked.Cartan.segment_integral_expand}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.sum_real_test_apply, BMSZ.Counting.Symmetric.Marked.Cartan.test_centered_product, BMSZ.Counting.Symmetric.Marked.Cartan.smooth_real_pullback, BMSZ.Counting.Symmetric.Marked.Cartan.smooth_real_coordinate, BMSZ.Counting.Symmetric.Marked.Cartan.smooth_test_expansion, BMSZ.Counting.Symmetric.Marked.Cartan.real_test, BMSZ.Counting.Symmetric.Marked.Cartan.coordinate_test_chain}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.coordinate_test_zero}
+  \leanok
+  Let $E$ be a finite dimensional real normed space with basis
+  $(e_i)$ and dual basis $(u_i)$. For every smooth real function
+  $f$ on $E$ and every $y\in E$ there are smooth functions $g_i$
+  satisfying
+  \[
+    f(x)-f(y)=\sum_i (u_i(x)-u_i(y))g_i(x),\qquad
+    g_i(y)=D f(y)e_i.
+  \]
+  If $c$ is a smooth map from the real Lie group to $E$ and
+  $X$ is an invariant field on the test algebra, then
+  $X(f\circ c)(1)=\sum_i X(u_i\circ c)(1) D f(c(1))e_i$.
+  In particular the vanishing of all the coordinate derivatives
+  implies vanishing on every such pullback.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take $g_i(x)$ to be the integral of $D f(y+t(x-y))e_i$
+  for $0\leq t\leq1$. Smoothness follows by parameter
+  differentiation on the compact interval. Expand $x-y$ in
+  the basis and integrate the derivative along the segment.
+  Set $y=c(1)$, pull back to the group and apply $X$.
+  Each centered coordinate vanishes at the identity, so
+  the product rule leaves only its derivative multiplied by
+  the corresponding value of $g_i$. The sums are empty when
+  $E=0$.
+\end{proof}
+
+\begin{theorem}[Local representatives of smooth tests]
+  \label{thm:am_chart_germ}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.chart_cutoff_exists, BMSZ.Counting.Symmetric.Marked.Cartan.chart_cutoff_off, BMSZ.Counting.Symmetric.Marked.Cartan.chart_cutoff_on, BMSZ.Counting.Symmetric.Marked.Cartan.chart_cutoff_cancel, BMSZ.Counting.Symmetric.Marked.Cartan.derivation_ext_at_one, BMSZ.Counting.Symmetric.Marked.Cartan.smooth_test_inverse, BMSZ.Counting.Symmetric.Marked.Cartan.chart_cutoff_identity}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.cutoff_product_smooth, BMSZ.Counting.Symmetric.Marked.Cartan.test_pullback_ext, BMSZ.Counting.Symmetric.Marked.Cartan.chart_derivation_ext, BMSZ.Counting.Symmetric.Marked.Cartan.chart_coordinates_ext}
+  \leanok
+  Suppose that each smooth scalar test agrees with some
+  $f\circ c$ above a neighborhood of $c(1)$ on which $f$ is
+  smooth. Two invariant fields agreeing at the identity on
+  the pullbacks of global smooth functions coincide. In
+  particular, if $c$ admits a smooth left inverse on such
+  a neighborhood, equality on the pulled-back linear
+  coordinates suffices.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For each test choose a smooth cutoff supported in its
+  neighborhood and equal to one at $c(1)$. Its product with
+  the representative is smooth globally, by vanishing off
+  the support and the product rule on the open set. The
+  pullback of this product agrees everywhere with the test
+  times the pulled-back cutoff. The product rule cancels the
+  cutoff at the identity. Invariance gives equality at every
+  translate. In the last assertion compose the test with
+  the left inverse and apply Theorem~\ref{thm:am_smooth_segment}.
+\end{proof}
+
+\begin{theorem}[Real coordinates of finite dimensional operators]
+  \label{thm:am_operator_real}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.operator_column_exists, BMSZ.Counting.Symmetric.Marked.Cartan.operator_column_sum, BMSZ.Counting.Symmetric.Marked.Cartan.coefficient_real_test, BMSZ.Counting.Symmetric.Marked.Cartan.real_test_finite_sum, BMSZ.Counting.Symmetric.Marked.Cartan.real_test_derivative_unique, BMSZ.Counting.Symmetric.Marked.Cartan.real_dual_from_complex, BMSZ.Counting.Symmetric.Marked.Cartan.operator_complex_split}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.real_operator_expansion, BMSZ.Counting.Symmetric.Marked.Cartan.operator_zero_of_real_tests, BMSZ.Counting.Symmetric.Marked.Cartan.real_operator_derivative, BMSZ.Counting.Symmetric.Marked.Cartan.real_operator_zero_iff}
+  \leanok
+  Let $\pi$ act on a finite dimensional complex normed space.
+  Suppose that the complex coefficient differentials of $\pi$
+  are represented by endomorphisms $d(X)$. Then the evaluation
+  of any continuous real linear functional $L$ on the operator
+  map is a smooth real test with derivative $L(d(X))$ at the
+  identity. These derivatives vanish for every $L$ exactly
+  when $d(X)=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $L$ as the real part of a complex linear functional.
+  Decompose each operator into its columns in a finite basis
+  using the coordinate functionals. Composition with the
+  column maps expresses $L$ as a sum of real parts of
+  complex coefficients. Sum their test functions and their
+  derivatives. The real dual separates operators, which
+  gives both implications including dimension zero.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
