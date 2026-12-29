@@ -2847,6 +2847,9 @@ import CombUnipotent.Annihilator.BorelEigenline
 import CombUnipotent.Annihilator.BorelExtension
 import CombUnipotent.Annihilator.BorelTrace
 import CombUnipotent.Annihilator.BorelSign
+import CombUnipotent.Annihilator.WeightTwo
+import CombUnipotent.Annihilator.RootLine
+import CombUnipotent.Annihilator.CorootUnique
 import CombUnipotent.Annihilator.Characters
 import CombUnipotent.Annihilator.OrbitPartition
 import CombUnipotent.Annihilator.OrbitElimination
@@ -2854,6 +2857,8 @@ import CombUnipotent.Annihilator.OrbitExtremal
 import CombUnipotent.Annihilator.OrbitAverage
 import CombUnipotent.Annihilator.OrbitInteger
 import CombUnipotent.Annihilator.OrbitHeight
+import CombUnipotent.Annihilator.OrbitDrop
+import CombUnipotent.Annihilator.OrbitLeading
 import CombUnipotent.Annihilator.Cutoff
 import CombUnipotent.Annihilator.Lift
 import CombUnipotent.Annihilator.Scalar
@@ -2887,6 +2892,7 @@ import CombUnipotent.Annihilator.FirstDegree
 import CombUnipotent.Annihilator.Separate
 import CombUnipotent.Annihilator.DoubleVariety
 import CombUnipotent.Annihilator.Values
+import CombUnipotent.Annihilator.BorelSupport
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
