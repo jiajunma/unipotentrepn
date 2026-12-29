@@ -3365,6 +3365,14 @@ import CombUnipotent.Annihilator.AnnihilatorDimension
 import CombUnipotent.Annihilator.BorelReal
 import CombUnipotent.Annihilator.FiniteLive
 import CombUnipotent.Annihilator.FiniteRealLive
+import CombUnipotent.Annihilator.PrimeElement
+import CombUnipotent.Annihilator.FactorIntersection
+import CombUnipotent.Annihilator.PrimitiveLayer
+import CombUnipotent.Annihilator.IdealImage
+import CombUnipotent.Annihilator.IdealImageStable
+import CombUnipotent.Annihilator.IdealImageKernel
+import CombUnipotent.Annihilator.VermaIdealLayer
+import CombUnipotent.Annihilator.VermaIdealTest
 import CombUnipotent.Annihilator.NestedProof
 import CombUnipotent.Annihilator.IsolatedProjection
 import CombUnipotent.Annihilator.TranslationReduction
