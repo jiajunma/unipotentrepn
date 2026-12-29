@@ -39,4 +39,11 @@ theorem swap_det {n : ℕ} {i j : Fin n} (h : i ≠ j) :
   rw [Matrix.det_permutation, Equiv.Perm.sign_swap h]
   simp
 
+theorem rev_swap (m : ℕ) :
+    Commute (@Fin.revPerm (m+1)) (Equiv.swap 0 (Fin.last m)) := by
+  unfold Commute SemiconjBy
+  rw [Equiv.mul_swap_eq_swap_mul]
+  simp only [Fin.revPerm_apply, Fin.rev_zero, Fin.rev_last]
+  rw [Equiv.swap_comm (Fin.last m) (0 : Fin (m + 1))]
+
 end BMSZ.Theory.Paper.JAMS.Family
