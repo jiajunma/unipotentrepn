@@ -296,6 +296,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | DB14 | 75d69cfd | 12 | 47 | Strict differentiability and Cayley coordinates give first order variation of scalar compact sections. The displacement is the real operator norm of the transverse block in any complex basis of the actual plane. Fresh 4885577 / `cb2c5823748f494b8325b6a7ce058fca` on `10c614e7b28c`, no build or replay hit. All 36 theorem probes on 4885443 had empty paths. |
 | TY21 | 006b3b07ce | 5 | 34 | Counting §4.1 before (4.1) and 7.1–7.3, #152. Greatest compact subgroup of each coordinate torus and determinant cover, compact velocities and complex span in all ranks. Fresh CPU job 4885606 after the closedness, phase and span checks. |
 | AV24 | 20fa351234 | 4 | 37 | Primitive orbit closure and constancy, strict half dimension, top components of cyclic supports. Fresh job 4885609, request f0dbaa1e0e25422285f5669f9a17bab6. In 4885629 the probes separate the primitive and geometric inputs (#140–#141) from the cyclic bound and negative word estimates (#142–#144). No Springer label is assumed. |
+| DCF5 | 2a47b9f03b | 4 | 14 | All dual triples, normalized volumes and oriented half-neutral frames in types D and D*, including rank zero. Conjugacy remains in #135. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
