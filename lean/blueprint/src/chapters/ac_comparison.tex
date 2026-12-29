@@ -110,11 +110,11 @@ Issue 16 records the applications to Sections 8 and 10.
   handles zero quotients and mixed actions. See AC03--AC04 and Issue 55.
 \end{proof}
 
-\begin{definition}[PBW bound and the two external inputs]
+\begin{definition}[PBW bound and the length input]
   \label{def:ac_support}
   \lean{BMSZ.AC.matrixLie, BMSZ.AC.HC.lieMap, BMSZ.AC.HC.fibre, BMSZ.AC.HC.generator}
   \lean{BMSZ.AC.tracePoint, BMSZ.AC.sliceIdeal, BMSZ.AC.HC.bounded}
-  \lean{BMSZ.AC.VoganComparison, BMSZ.LocalAssumptions.GradedSupport}
+  \lean{BMSZ.AC.VoganComparison}
   \lean{BMSZ.AC.Model.Realizes, BMSZ.AC.AlgebraicLength, BMSZ.LocalAssumptions.FockLength}
   \leanok
   \uses{def:ac_model}
@@ -122,8 +122,9 @@ Issue 16 records the applications to Sections 8 and 10.
   two-sided PBW annihilator variety and nilpotence of the slice ideal
   on any good graded module for an occurring orbit. Issue 50 asks for
   a finite-length realization of the induced actions on the full
-  quotient with the specified vacuum squares. These statements are
-  registered separately for each diagram and model. See AC05.
+  quotient with the specified vacuum squares. The forward
+  implication of 8.2 holds without these inputs. The reverse
+  uses the irreducible witness of Issue 151. See AC05.
 \end{definition}
 
 \begin{theorem}[Independence on the matching block]
@@ -154,7 +155,7 @@ Issue 16 records the applications to Sections 8 and 10.
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}
   \lean{BMSZ.AC.polarized_coordinates, BMSZ.AC.slice_transport, BMSZ.AC.commutative_8_8}
-  \lean{BMSZ.AC.Model.lemma_8_5, BMSZ.AC.Model.graded_bounded, BMSZ.AC.Model.bounded_of_realizes}
+  \lean{BMSZ.AC.Model.lemma_8_5, BMSZ.AC.Model.graded_bounded}
   \lean{BMSZ.AC.Model.polar, BMSZ.AC.regular_inclusion, BMSZ.AC.rank_power, BMSZ.AC.Model.lemma_8_8}
   \leanok
   \uses{thm:ac_image,thm:ac_reduction,thm:ac_weighted,def:ac_support}
@@ -162,8 +163,8 @@ Issue 16 records the applications to Sections 8 and 10.
   transports every input bound $m$ to the bound $\ell m$. For
   regular descent and an occurring target, the commutative
   lift preserves boundedness on the actual slice ideals. This is
-  Lemma 8.8. For the separate finite-length assertion of Lemma 8.5
-  use the PBW comparisons on the two spaces.
+  Lemma 8.8. The finite-length assertion of Lemma 8.5 is
+  treated in Theorem~\ref{thm:ac_realized}.
 \end{theorem}
 \begin{proof}
   \leanok
@@ -293,13 +294,13 @@ Issue 16 records the applications to Sections 8 and 10.
   \lean{BMSZ.AC.Model.theorem_8_17, BMSZ.AC.RegularBound, BMSZ.AC.Model.regular_bound}
   \lean{BMSZ.AC.Model.upper_via}
   \leanok
-  \uses{thm:ac_weighted,thm:ac_transport,thm:ac_restrict,thm:ac_layers,thm:polar_bound}
+  \uses{thm:ac_weighted,thm:ac_transport,thm:ac_restrict,thm:ac_layers,thm:polar_bound,thm:ac_realized}
   The geometric sum exceeds the graded image class by the class of
   the graded kernel and the sum of the classes of the kernels on
   the image layers. Each class is nonnegative. The comparison for
   a bounded symbol module on the matching sheet needs no PBW
-  assumption. For the annihilator version assume Issue 49 for each
-  side and Issue 50 for the model. Applying
+  assumption. For the annihilator version assume the witness
+  of Issue 151 on the target and Issue 50 for the model. Applying
   a geometric map uses only its reduced formula.
 \end{theorem}
 \begin{proof}

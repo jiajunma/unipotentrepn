@@ -49,20 +49,18 @@ def FullBound (xs : DualPart) : Prop :=
               E.value hU.graded ≤ L (D.value hF.graded)
 
 theorem full_bound [FockLength Z]
-    [GradedSupport s (DualPart.momentDescent xs (finrank ℂ V))] [GradedSupport t xs] :
+    [DenseOrbit t] :
     Z.FullBound xs := by
   intro hs ht hv h hx
   obtain ⟨L,⟨hl,hL⟩,_⟩ := Joint.positive_map hs ht (Z.polar h hx) Z.actions
   refine ⟨L,hl,hL,?_⟩
   intro X _ _ M hm hp
-  have hy := descent_nonempty Z.chart.dual h hx
   obtain ⟨T,hr,hT⟩ := FockLength.finite (Z := Z) hs ht hv X M hm
-  have hb := Z.bounded_of_realizes hs ht hy hx (regular_inclusion Z.chart.dual h hx)
+  have hb := Z.bounded_of_realizes hs ht hx (regular_inclusion Z.chart.dual h hx)
     M hm hp T hr hT
   refine ⟨T,hr,hT,hb,?_⟩
   intro F hF ha U hU hu
-  have hd := (GradedSupport.compare (s := s)
-    (xs := DualPart.momentDescent xs (finrank ℂ V)) hs hy X M hm F hF ha).mp hp
+  have hd := HC.power_of_bounded hF ha hp
   obtain ⟨vf,vu,_,le⟩ := Z.arbitrary_upper hs ht hL h hx M T hr hF ha hU hu hd
   exact ⟨vf,vu,le⟩
 

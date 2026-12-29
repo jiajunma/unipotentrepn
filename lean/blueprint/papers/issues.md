@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 12 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 160 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 164 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -258,9 +258,13 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | ACM | P1 | [#138](https://github.com/jiajunma/unipotentrepn/issues/138) | Compare the actual commutative lift and the good filtration bound on arbitrary central characters | [#56](https://github.com/jiajunma/unipotentrepn/issues/56), [#137](https://github.com/jiajunma/unipotentrepn/issues/137), [#55](https://github.com/jiajunma/unipotentrepn/issues/55), [#53](https://github.com/jiajunma/unipotentrepn/issues/53) |
 | ACX | P1 | [#149](https://github.com/jiajunma/unipotentrepn/issues/149) | Induce good filtrations through exact Harish-Chandra sequences and add their cycles | [#137](https://github.com/jiajunma/unipotentrepn/issues/137) |
 | ACP | P1 | [#150](https://github.com/jiajunma/unipotentrepn/issues/150) | Send the symbol support of every good filtration into the PBW annihilator variety | [#171](https://github.com/jiajunma/unipotentrepn/issues/171), [#149](https://github.com/jiajunma/unipotentrepn/issues/149) |
-| ACY | P1 | [#151](https://github.com/jiajunma/unipotentrepn/issues/151) | Meet the dense annihilator orbit on the slice for an irreducible classical module | [#150](https://github.com/jiajunma/unipotentrepn/issues/150) |
+| ACY | P1 | [#151](https://github.com/jiajunma/unipotentrepn/issues/151) | Meet the dense annihilator orbit on the slice for an irreducible classical module | [#150](https://github.com/jiajunma/unipotentrepn/issues/150), [#190](https://github.com/jiajunma/unipotentrepn/issues/190), [#191](https://github.com/jiajunma/unipotentrepn/issues/191), [#192](https://github.com/jiajunma/unipotentrepn/issues/192) |
 | ACJ | P1 | [#156](https://github.com/jiajunma/unipotentrepn/issues/156) | Apply the commutative comparison to the algebraic orbit bundles with complex coefficients | [#138](https://github.com/jiajunma/unipotentrepn/issues/138), [#131](https://github.com/jiajunma/unipotentrepn/issues/131) |
 | ACA | P1 | [#171](https://github.com/jiajunma/unipotentrepn/issues/171) | Compare JAMS Definition 8.1 with modules on the actual affine slice | [#137](https://github.com/jiajunma/unipotentrepn/issues/137) |
+| ACN | P1 | [#189](https://github.com/jiajunma/unipotentrepn/issues/189) | Control annihilator ideals under all components of a classical isometry group | [#22](https://github.com/jiajunma/unipotentrepn/issues/22), [#23](https://github.com/jiajunma/unipotentrepn/issues/23) |
+| ACZ | P1 | [#190](https://github.com/jiajunma/unipotentrepn/issues/190) | Find a full Jordan stratum of maximal dimension for the annihilator of a simple classical pair | [#189](https://github.com/jiajunma/unipotentrepn/issues/189), [#140](https://github.com/jiajunma/unipotentrepn/issues/140) |
+| ACW | P1 | [#191](https://github.com/jiajunma/unipotentrepn/issues/191) | Bound PBW annihilator dimension by twice the symbol dimension on every good filtration | [#150](https://github.com/jiajunma/unipotentrepn/issues/150), [#142](https://github.com/jiajunma/unipotentrepn/issues/142) |
+| ACH | P1 | [#192](https://github.com/jiajunma/unipotentrepn/issues/192) | Prove the strict half-dimension bound on the Cartan slice of a nilpotent boundary | [#39](https://github.com/jiajunma/unipotentrepn/issues/39) |
 | TYCOV | P1 | [#90](https://github.com/jiajunma/unipotentrepn/issues/90) | Classify genuine families on the determinant covers of type A Cartan tori | [#80](https://github.com/jiajunma/unipotentrepn/issues/80) |
 | TYCROSS | P1 | [#92](https://github.com/jiajunma/unipotentrepn/issues/92) | Compute the type A cross action on ordinary and genuine torus characters | [#80](https://github.com/jiajunma/unipotentrepn/issues/80), [#90](https://github.com/jiajunma/unipotentrepn/issues/90) |
 | TYDIAG | P1 | [#96](https://github.com/jiajunma/unipotentrepn/issues/96) | Identify numbered type A Cartan tori inside the actual standard matrix groups | [#80](https://github.com/jiajunma/unipotentrepn/issues/80), [#90](https://github.com/jiajunma/unipotentrepn/issues/90) |
