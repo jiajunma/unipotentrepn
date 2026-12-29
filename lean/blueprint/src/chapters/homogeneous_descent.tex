@@ -3034,3 +3034,42 @@ of the calculations below uses a regular section of an orbit map.
   first descent adds a nonnegative pair of length-one
   multiplicities to $F^-$, giving the claimed domination.
 \end{proof}
+
+\begin{lemma}[The two joint points in Lemma 10.4]
+  \label{lem:hom_two_incident}
+    \lean{BMSZ.Homogeneous.descent_label, BMSZ.Homogeneous.padded_incident, BMSZ.Homogeneous.padded_unique}
+  \lean{BMSZ.Homogeneous.naive_surjective, BMSZ.Homogeneous.either_surjective}
+    \lean{BMSZ.Homogeneous.second_shape_eq, BMSZ.Homogeneous.incident_diagram, BMSZ.Homogeneous.second_target}
+  \lean{BMSZ.Homogeneous.doubling_incidence}
+  \leanok
+  \uses{lem:mark_incidence,lem:hom_second_diagram}
+  Take consecutive dual pairs $(W,V)$ and $(U,W)$ with
+  $W$ of type $s$. Suppose the intermediate partition is
+  good for descent to $\dim V$, its size is at least two
+  and the signature of $U$ is obtained from that of $V$
+  by adding $(\kappa,\kappa)$. Use the descent as the source
+  partition and the induced partition as the last one.
+  Every intermediate orbit $j$ incident to a first point
+  admits a second target $l$ incident precisely to $j$.
+  For any corresponding maps $W\to V$ and $U\to W$ at
+  least one is surjective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Read the diagram of the chosen representative of $j$.
+  First incidence gives the signature inequality for
+  Lemma~\ref{lem:hom_second_diagram}. Its output is realized
+  in the last orbit table since it has the prescribed type,
+  shape and signature. Regular incidence gives a joint
+  point for the two specified representatives. Here the
+  column lists may differ by trailing zeros. Equality of
+  their heights gives equality of the rank conditions on
+  all powers, and descent depends only on positive row
+  multiplicities. Since signed descent is single valued
+  at fixed signature, every source of $l$ equals $j$.
+
+  On a naive descent the rank of $f^*f$ is the sum of all
+  columns after the first, equal to the dimension of the
+  codomain of $f$. Thus $f$ is onto. Apply this to whichever
+  of the two descents is naive.
+\end{proof}
