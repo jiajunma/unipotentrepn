@@ -997,6 +997,12 @@ import CombUnipotent.Symmetric.MarkedCircleTorus
 import CombUnipotent.Symmetric.MarkedCircleCover
 import CombUnipotent.Symmetric.MarkedCircleDirections
 import CombUnipotent.Symmetric.MarkedCircleSpan
+import CombUnipotent.Symmetric.MarkedSheetParameter
+import CombUnipotent.Symmetric.MarkedSheetRange
+import CombUnipotent.Symmetric.MarkedSheetComparison
+import CombUnipotent.Symmetric.MarkedSheetCases
+import CombUnipotent.Symmetric.MarkedSheetCross
+import CombUnipotent.Symmetric.MarkedSheetSign
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
