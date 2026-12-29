@@ -660,6 +660,44 @@ string. In the transposed diagram $\mu$ it is a column.
   the good row parity is $p$, so their weight parities are as stated.
 \end{proof}
 
+\begin{lemma}[The paired diagonal list]
+  \label{lem:dual_paired_list}
+  \lean{BMSZ.Counting.DualGroup.diagonal_multiplicity, BMSZ.Counting.DualGroup.pair_integer_weights, BMSZ.Counting.DualGroup.opposite_dimension, BMSZ.Counting.DualGroup.skew_multiplicities}
+  \lean{BMSZ.Counting.DualGroup.Paired, BMSZ.Counting.DualGroup.pairedWeight, BMSZ.Counting.DualGroup.skew_reindex}
+  \leanok
+  \uses{lem:dual_opposite_pair}
+  Suppose $H$ is skew for a nondegenerate form, with an integral
+  eigenbasis in dimension $2n+d$ where $d=0$ or $1$. The basis
+  can be reordered to have weights $(z,-z,0_d)$ with
+  $z\in\mathbb Z^n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restriction of coordinates to the fibre of an eigenvalue
+  identifies its eigenspace with all functions on that fibre.
+  The perfect pairing gives equality of opposite multiplicities.
+  Match the positive indices with the negative indices by these
+  fibre bijections. Split the remaining zero indices into pairs
+  and $d$ unpaired indices.
+\end{proof}
+
+\begin{lemma}[A form correction preserving the given operator]
+  \label{lem:dual_commuting_correction}
+  \lean{BMSZ.Counting.DualGroup.formRatio_commute, BMSZ.Counting.DualGroup.form_isometry_commuting}
+  \leanok
+  \uses{prop:dual_classical}
+  If $H$ is skew for two nondegenerate forms of the same symmetry
+  on a classical space, an isometry between the forms can be
+  chosen to commute with $H$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Move $H$ to the other argument in both forms. Nondegeneracy
+  shows that $H$ commutes with their ratio. The polynomial square
+  root of that ratio used in Proposition~\ref{prop:dual_classical}
+  therefore commutes with $H$ as well.
+\end{proof}
+
 \section{The two Weyl groups of a coset}
 
 \begin{lemma}[Counting (6.10)]
