@@ -1931,3 +1931,73 @@
   The previous lemma applies. This argument uses neither 4.6
   nor 4.11. The stabilizer dimensions remain in the sum.
 \end{proof}
+
+\subsection{Strictness and the size of an annihilator quotient}
+
+\begin{lemma}[Symbols on the Lie dual]
+  \label{lem:av_symbol_dual}
+  \lean{BMSZ.Counting.Continuation.AV.PBW.variety_iff, BMSZ.Counting.Continuation.AV.PBW.zeroes_iff, BMSZ.Counting.Continuation.AV.PBW.vanishes_scalar, BMSZ.Counting.Continuation.AV.PBW.descends, BMSZ.Counting.Continuation.AV.PBW.kills_one, BMSZ.Counting.Continuation.AV.PBW.determines, BMSZ.Counting.Continuation.AV.PBW.zeroes_subset}
+  \leanok
+  \uses{def:av_pbw}
+  A point of the graded support of a two-sided quotient
+  is uniquely determined by its restriction to the Lie generators.
+  The resulting set in the Lie dual is the annihilator variety.
+  Inclusion there implies inclusion for the symbol coordinates.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The annihilator of the cyclic graded quotient is tested on
+  the symbol of $1$. The support point is linear on the
+  redundant degree one variables and vanishes if the variable
+  represents a scalar, since the principal symbol is then zero.
+  It descends to the space of operators of degree at most one.
+  Two such forms agreeing on generators agree on the whole
+  space, spanned by those generators and the unit.
+\end{proof}
+
+\begin{lemma}[Detection by degrees]
+  \label{lem:av_detect_growth}
+  \lean{BMSZ.Counting.Continuation.AV.Highest, BMSZ.Counting.Continuation.AV.iter, BMSZ.Counting.Continuation.AV.word, BMSZ.Counting.Continuation.AV.Highest.atVector, BMSZ.Counting.Continuation.AV.Highest.piece, BMSZ.Counting.Continuation.AV.Highest.action, BMSZ.Counting.Continuation.AV.Highest.Upper, BMSZ.Counting.Continuation.AV.prime, BMSZ.Counting.Continuation.AV.word_cons, BMSZ.Counting.Continuation.AV.short_commutators, BMSZ.Counting.Continuation.AV.kill_words, BMSZ.Counting.Continuation.AV.Highest.finite_piece, BMSZ.Counting.Continuation.AV.Highest.word_mem, BMSZ.Counting.Continuation.AV.Highest.detect, BMSZ.Counting.Continuation.AV.Highest.acts, BMSZ.Counting.Continuation.AV.Highest.size_bound, BMSZ.Counting.Continuation.AV.Highest.growth}
+  \leanok
+  Let $M=Uv$ be spanned by words in operators of degree one
+  on $v$. Suppose all iterated commutators of length greater than
+  $ak$ with these operators vanish on $F_kU$. Write $M_k=F_kU v$.
+  Then $\dim F_k(U/\operatorname{Ann} M)\le
+  (\dim M_{ak})(\dim M_{(a+1)k})$. In particular polynomial
+  growth of $M_k$ of order at most $d$ implies growth of
+  order at most $2d$ for the quotient. A primitive ideal is prime.
+\end{lemma}
+\begin{proof}
+  \leanok
+  An operator in $F_kU$ vanishing on $M_{ak}$ has every
+  iterated commutator zero on $v$, by the word expansion for
+  short words and the hypothesis for long words.
+  Commuting past a word now shows that it kills all of $M$.
+  Restrict to $M_{ak}$ and take the dimension of the space
+  of maps to $M_{(a+1)k}$. For the prime assertion, a nonzero
+  ideal image in a simple module generates it.
+\end{proof}
+
+\begin{proposition}[Strictness in Counting 3.29]
+  \label{prop:av_strict}
+  \lean{BMSZ.Counting.Continuation.AV.PBW.dimension, BMSZ.Counting.Continuation.AV.PBW.growth_of_subset, BMSZ.Counting.Continuation.AV.PBW.dimension_le, BMSZ.Counting.Continuation.AV.PBW.dimension_mono, BMSZ.Counting.Continuation.AV.PBW.dimension_lt, BMSZ.Counting.Continuation.AV.PBW.strict_variety, BMSZ.Counting.Continuation.AV.Standards.strict_ideal, BMSZ.Counting.Continuation.AV.Standards.strict_AV}
+  \leanok
+  \uses{lem:av_symbol_dual,lem:av_detect_growth,lem:av_converse}
+  For any prime $I$ and proper ideal $J$ in the filtered algebra
+  with $I\subsetneq J$ one has $\mathrm{AV}(J)\subsetneq
+  \mathrm{AV}(I)$. Consequently, under the hypotheses of the
+  order theorem on surviving representatives, proper containment
+  of their left spans implies the same proper containment of their
+  annihilator varieties. This assertion precedes orbit identification.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The existing dimension criterion by dominant projections
+  identifies the least growth exponent, which is monotone
+  in the symbol support. The filtered algebra is Noetherian,
+  and the growth drop lemma strictly lowers this exponent
+  for $J$. Equality of varieties would contradict monotonicity.
+  At a regular dominant parameter the ideal order is the
+  reverse of the left span order. Use the regular evaluation
+  formula for the variety of a family.
+\end{proof}
