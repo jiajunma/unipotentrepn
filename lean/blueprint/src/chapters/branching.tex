@@ -922,3 +922,30 @@ $u_M(g)=\prod_{i\in M}\epsilon_i(g)$.
   Finally tensor the two given isomorphisms and send
   $a\otimes(b,c)$ to $(a\otimes b,a\otimes c)$.
 \end{proof}
+
+\begin{lemma}[Inducing the restriction from the even subgroup]
+  \label{lem:weyl_ind_even}
+  \lean{BMSZ.Counting.Induction.cover, BMSZ.Counting.Induction.sumDiff_bijective, BMSZ.Counting.Induction.diagonal, BMSZ.Counting.Induction.diagonal_bijective}
+  \lean{BMSZ.Counting.Induction.double, BMSZ.Counting.Induction.double_mk, BMSZ.Counting.Induction.even_ind, BMSZ.Counting.Induction.even_zero}
+  \leanok
+  Let $i:H\hookrightarrow G$ have image the kernel of a nontrivial
+  quadratic character $\chi$. For every complex $G$-module $V$,
+  \[
+     \operatorname{Ind}_i\operatorname{Res}_i V
+       \simeq V\oplus(V\otimes\chi).
+  \]
+  This applies to $W'_n\subseteq W_n$ with $\chi=\epsilon$ at
+  positive rank. At rank zero the induced restriction is $V$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:weyl_ind_cosets}
+  \leanok
+  The diagonal $v\mapsto(v,v)$ intertwines the restricted actions.
+  Choose $t$ with $\chi(t)=-1$. The two coset coordinates map
+  $(x,y)$ to $(x+ty,x-ty)$ with inverse
+  $(u,v)\mapsto((u+v)/2,t^{-1}(u-v)/2)$. Thus the required
+  isomorphism sends $[g,v]$ to $(g^{-1}v,\chi(g^{-1})g^{-1}v)$.
+  In positive rank take a single sign change. On the empty
+  coordinate set every product of signs is one, so the subgroup
+  inclusion is surjective.
+\end{proof}
