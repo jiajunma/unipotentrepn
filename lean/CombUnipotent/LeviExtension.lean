@@ -159,3 +159,12 @@ import CombUnipotent.Orbit.Eigenflag.LiftedSpan
 import CombUnipotent.Orbit.Eigenflag.TangentGraph
 import CombUnipotent.Orbit.Eigenflag.SkewVelocity
 import CombUnipotent.Orbit.Eigenflag.OrbitVelocity
+import CombUnipotent.Orbit.Eigenflag.VariationForm
+import CombUnipotent.Orbit.Eigenflag.EarlyVelocity
+import CombUnipotent.Orbit.Eigenflag.LateVelocity
+import CombUnipotent.Orbit.Eigenflag.GapVelocity
+import CombUnipotent.Orbit.Eigenflag.AmbientMinors
+import CombUnipotent.Orbit.Eigenflag.Parameter
+import CombUnipotent.Orbit.Eigenflag.ConstantMiddle
+import CombUnipotent.Orbit.Eigenflag.FrameMotion
+import CombUnipotent.Orbit.Eigenflag.Stabilizer
