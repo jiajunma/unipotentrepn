@@ -2037,6 +2037,57 @@
   linear combinations of the last two generators.
 \end{proof}
 
+\section{Partial traces and ordered root products}
+
+\begin{definition}[Trace of a block]
+  \label{def:jams_block_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.blockSum}
+  \leanok
+  For entries $E_{ij}$ of a unital complex algebra and an
+  indexing map $a:P\to I$ from a finite set, put
+  $D_a=\sum_{i\in P}E_{a(i)a(i)}$.
+\end{definition}
+
+\begin{lemma}[Contraction in a rectangle]
+  \label{lem:jams_block_rectangle}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.diagonal_quarter, BMSZ.Theory.Paper.JAMS.Minimal.rectangle_product, BMSZ.Theory.Paper.JAMS.Minimal.rectangle_diagonal}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.diagonal_quarters, BMSZ.Theory.Paper.JAMS.Minimal.indexed_diagonal, BMSZ.Theory.Paper.JAMS.Minimal.remove_halves}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.reversed_minor, BMSZ.Theory.Paper.JAMS.Minimal.sum_reversed_minors}
+  \leanok
+  Suppose $T_{ij}=E_{ij}-\delta_{ij}/2$ satisfies the shifted
+  minors. For $a:P\to I$, $b:Q\to I$ with $|P|=p$, $|Q|=q$,
+  \[
+   \sum_{i\in P,j\in Q}E_{a(i)b(j)}E_{b(j)a(i)}
+    =(D_a-p/2)(D_b-q/2)+q(D_a-p/2)
+     +\frac14\sum_{i,j}\delta_{a(i)b(j)} .
+  \]
+  Scalars multiply the identity of the algebra.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For distinct indices the minor with reversed second pair
+  gives $E_{ij}E_{ji}=T_{ii}T_{jj}+T_{ii}$.
+  At equality the square contributes an extra $1/4$.
+  Sum in the indicated order, retaining all coincidences.
+\end{proof}
+
+\begin{theorem}[Two block polynomials]
+  \label{thm:jams_block_polynomials}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.block_polynomial, BMSZ.Theory.Paper.JAMS.Minimal.cross_polynomial, BMSZ.Theory.Paper.JAMS.Minimal.block_casimir}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.opposite_product}
+  \leanok
+  Under the hypotheses of Lemma~\ref{lem:jams_block_rectangle},
+  if $a=b$ is injective the sum is $D_a^2-p(p-1)/4$.
+  For disjoint images and $D_b=-D_a$ the ordered sum is
+  $-(D_a-p/2)(D_a-q/2)$. Both formulas include empty blocks.
+\end{theorem}
+\begin{proof}
+  \leanok
+  There are $p$ coincidences in the first case and none in
+  the second. Substitute these counts and the respective
+  traces into the rectangle identity, then expand.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet
