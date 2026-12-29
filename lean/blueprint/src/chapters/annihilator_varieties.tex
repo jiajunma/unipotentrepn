@@ -1942,6 +1942,41 @@
   steps of Issue 48.
 \end{proof}
 
+\begin{lemma}[Returning weights over a wall]
+  \label{lem:av_back_fixes}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.distance_symm, BMSZ.Counting.Continuation.AV.Flag.Roots.distance_back, BMSZ.Counting.Continuation.AV.Flag.Roots.back_component, BMSZ.Counting.Continuation.AV.Flag.Roots.back_fixes}
+  \leanok
+  \uses{thm:av_regular_translation}
+  Suppose $p$ is regular dominant, $z$ is dominant and $z-p$ belongs
+  to the weight group. If $wp-p$ lies in the root lattice and
+  $\|wp-z\|^2\leq\|p-z\|^2$, then $wz=z$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The root lattice test puts $w^{-1}$ in the integral Weyl group at $p$.
+  If $w^{-1}z\neq z$, strict nearest-point comparison gives
+  $\|z-p\|^2<\|w^{-1}z-p\|^2=\|z-wp\|^2$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Projection of the tensor identity]
+  \label{lem:av_wall_projection}
+  \lean{BMSZ.Counting.Continuation.AV.Products.project_off, BMSZ.Counting.Continuation.AV.Products.project_on, BMSZ.Counting.Continuation.AV.Products.project_lists, BMSZ.Counting.Continuation.AV.Products.project_weights}
+  \leanok
+  \uses{def:av_composition}
+  A tensor operator followed by projection onto a central block
+  acts by a list of factors on each simple basis element. On a
+  coherent family of nonzero simple labels it sums the translates
+  whose parameters have the specified central character, with the
+  original weight multiplicities.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The tensor of a simple has a composition list. Projection keeps
+  or deletes each entry. Split the character multiset in the
+  coherence identity by the target central character. On these
+  two sums projection acts respectively by the identity and zero.
+\end{proof}
+
 \begin{lemma}[Evaluation on the wall, Counting 3.15]
   \label{lem:av_singular}
   \lean{BMSZ.Counting.Continuation.AV.Standards.atWall_coord, BMSZ.Counting.Continuation.AV.Standards.live_labels, BMSZ.Counting.Continuation.AV.Standards.simple_block, BMSZ.Counting.Continuation.AV.Standards.lemma_3_15, BMSZ.Counting.Continuation.AV.Standards.killed}
