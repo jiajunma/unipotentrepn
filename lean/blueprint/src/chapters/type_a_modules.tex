@@ -800,6 +800,53 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   finite-dimensional Lie data unfolds to this bijection.
 \end{proof}
 
+\begin{theorem}[The matrix real forms in type A]
+  \label{thm:am_matrix_forms}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.first, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.second, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.first_fixed, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.second_fixed, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.decompose, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.fixed}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.mem_fixed, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.op_mix, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.first_mix, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.isForm, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.intersection, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.mem_intersection, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.intersection_complexify}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.Stable, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.complexify_stable, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.complexify_intersection_iff, BMSZ.Counting.Symmetric.Marked.Cartan.Conjugation.intersection_cartan}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.jEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.jConj_apply, BMSZ.Counting.Symmetric.Marked.Cartan.jConj_square, BMSZ.Counting.Symmetric.Marked.Cartan.linearConjugation, BMSZ.Counting.Symmetric.Marked.Cartan.linearLie, BMSZ.Counting.Symmetric.Marked.Cartan.linear_isForm, BMSZ.Counting.Symmetric.Marked.Cartan.mem_linearLie}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.linear_conj_mem, BMSZ.Counting.Symmetric.Marked.Cartan.realCentralizer, BMSZ.Counting.Symmetric.Marked.Cartan.mem_centralizer_iff, BMSZ.Counting.Symmetric.Marked.Cartan.realCentralizer_eq, BMSZ.Counting.Symmetric.Marked.Cartan.exists_adjoint, BMSZ.Counting.Symmetric.Marked.Cartan.adj, BMSZ.Counting.Symmetric.Marked.Cartan.adj_apply}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.adj_ext, BMSZ.Counting.Symmetric.Marked.Cartan.adj_add, BMSZ.Counting.Symmetric.Marked.Cartan.adj_smul, BMSZ.Counting.Symmetric.Marked.Cartan.adj_mul, BMSZ.Counting.Symmetric.Marked.Cartan.adj_square, BMSZ.Counting.Symmetric.Marked.Cartan.adjoint, BMSZ.Counting.Symmetric.Marked.Cartan.unitaryConjugation}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.unitaryLie, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_isForm, BMSZ.Counting.Symmetric.Marked.Cartan.mem_unitaryLie, BMSZ.Counting.Symmetric.Marked.Cartan.unitary_conj_mem}
+  \leanok
+  \uses{thm:am_complexify, thm:am_complex_cartan}
+  For either linear structure $J$ the complex endomorphisms
+  commuting with $J$ form a real Lie algebra whose
+  complexification is the full endomorphism algebra.
+  The same holds for the skew adjoints of a regular
+  Hermitian form in any finite dimension. The respective
+  groups act by conjugation on these real Lie algebras.
+  A complex Lie subalgebra descends by real intersection
+  exactly when stable under the corresponding conjugation
+  $a\mapsto JaJ^{-1}$ or $a\mapsto -a^\dagger$.
+  The full group centralizer of a real Lie subalgebra
+  agrees with that of its complexification.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a conjugate-linear Lie involution $\sigma$ split $a$
+  into real and imaginary parts
+  \[
+    \frac{a+\sigma a}{2},\qquad
+    \frac{i(\sigma a-a)}{2}.
+  \]
+  Both are fixed, they reconstruct $a$, and applying
+  the first projection proves uniqueness. They lie in
+  every stable complex Lie subalgebra containing $a$.
+  For the converse use $\sigma(x+iy)=x-iy$ on fixed
+  vectors. Commuting with both parts implies commuting
+  with their complex sum.
+
+  Conjugation by $J$ has square one because $J^2$ is
+  scalar. In the Hermitian case take the adjoint using
+  the dual basis for the second argument. Regularity gives
+  uniqueness, Hermitian symmetry gives involutivity, and
+  reversal of products gives preservation of the bracket
+  after negation. The defining equations for each group
+  preserve the corresponding fixed space.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
