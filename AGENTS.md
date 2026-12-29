@@ -55,9 +55,11 @@ and substantial documentation updates such as a README rewrite.
    modules, representations, maps, parameter ranges and boundary cases.
    Prove comparisons between models. Reuse project and Mathlib results first.
    When another library supplies a needed proof, port the relevant definitions
-   and proof under compatible terms. Record the source, revision, license,
-   attribution and changes. Verify the port and its applications with the
-   pinned toolchain.
+   and proof directly under compatible terms. Adapt the port to the project's
+   current Mathlib version and fix routine compatibility issues in the same
+   change. Record the source, revision, license or permission, attribution
+   and changes. Check the port and its applications with the pinned toolchain,
+   including the hypotheses, conventions and axioms.
 4. **Make external inputs explicit.** Give each needed external theorem a
    named Lean statement on the intended objects with all hypotheses. Link
    each unproved input to its own proof issue before use. Prove conditional
