@@ -1,0 +1,70 @@
+\chapter{Independence of traces on a finite matrix family}
+\label{chap:gi_cw_matrix}
+
+\begin{lemma}[Coordinate projections]
+  \label{lem:gi_cw_matrix_projection}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.Distinguished, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.no_cross, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.diagonal, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.projection_commutes, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.central_projection, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.isolate}
+  \leanok
+  Let $A$ be a unital complex algebra and $V_i$ a finite
+  family of finite-dimensional simple $A$-modules with
+  distinct traces on $A$. For each $j$ an element of $A$
+  acts as the identity on $V_j$ and as zero on every other
+  $V_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A nonzero intertwiner between two simple modules would
+  give an isomorphism and hence equality of their traces.
+  Thus all $A$-endomorphisms of the product are diagonal.
+  The $j$-th projection commutes with every such endomorphism.
+  Apply the Jacobson density theorem to the semisimple product.
+  Finite dimensionality makes the resulting projection exact.
+\end{proof}
+
+\begin{proposition}[Independence on the generating set]
+  \label{prop:gi_cw_matrix}
+  \uses{lem:gi_cw_matrix_projection}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.Blocks, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.multiplier, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.coordinate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.coordinate_action, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.coordinate_tower, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.Cyclic, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.coordinate_simple}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.separate, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.trace_relation, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.generated, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.generator_mem, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.generated_mul, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.generated_cyclic, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.relation}
+  \leanok
+  Consider a family
+  \[
+       P_\lambda\in\prod_{i\in I}\operatorname{End}_{\mathbb C}(V_i)
+  \]
+  with $I$ finite and all $V_i$ finite dimensional.
+  Suppose its linear span $M$ is closed under multiplication
+  and each nonzero vector $v\in V_i$ satisfies
+  $\operatorname{span}_\lambda P_{\lambda,i}v=V_i$.
+  If the functions
+  $\lambda\mapsto\operatorname{tr}(P_{\lambda,i})$
+  are nonzero and pairwise distinct, they are linearly
+  independent.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The matrices mapping $M$ into itself by left multiplication
+  form a unital algebra $A$ containing $M$. The cyclicity
+  hypothesis makes each $V_i$ simple over $A$. The given
+  functions distinguish their traces on $A$. Extend a proposed
+  trace relation by linearity to $M$. Choose a generator with
+  nonzero trace on $V_j$. Left multiplication by the projection
+  from Lemma~\ref{lem:gi_cw_matrix_projection} isolates this
+  trace inside $M$, forcing the $j$-th coefficient to vanish.
+\end{proof}
+
+\begin{lemma}[Weak integrals in a matrix span]
+  \label{lem:gi_cw_matrix_integral}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.WeakSum, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.WeakSum.mem, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.WeakSum.endomorphism, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.MatrixFamily.WeakSum.blocks}
+  \leanok
+  In the preceding finite product it suffices to check an
+  integral identity on each matrix applied to a vector and
+  paired with a linear form. The integral lies in every linear
+  subspace containing all values of the integrand.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand an endomorphism in the columns of a basis and then
+  sum over the finitely many blocks. Every linear functional
+  is a finite sum of the indicated probes. The annihilator
+  of the subspace therefore vanishes on the integral.
+\end{proof}
