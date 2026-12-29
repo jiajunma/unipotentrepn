@@ -87,6 +87,10 @@ The result gives a linear equivalence over $S^{-1}B$ on the stated fractions. Th
 
 ## K4. Three terms suffice for the full algebraic lift
 
+**Verified index comparison.** For a natural filtration $F_0=0$ define $D_i^{(j)}=F_{\max(0,i-j)}$ for all integers $i,j$. The [Laurent section isomorphism](../../../CombUnipotent/AC/LaurentSections.lean) restricts a finite Laurent sum $z$ to $w_n=z_{n+j}$. The inverse is $z_i=w_{\max(0,i-j)}$. The bound on the zero layer is essential here. Membership in $t\mathcal R(D^{(j)})$ means $z_i\in D^{(j)}_{i-1}$, which for $i=n+1+j$ says exactly $w_{n+1}\in F_n$. Thus the symbol quotient is the original graded space, with the class of an entry at $n+j$ sent to its original term at $n$. [The comparison for a raising map](../../../CombUnipotent/AC/NaturalShift.lean) applies with offset $j+1$ at the domain and $j$ at the codomain and gives exactly the degree-one map on symbols. [The tensor construction](../../../CombUnipotent/AC/TensorLevels.lean) uses the actual target Lie operators and gives these levels on the unquotiented polynomial tensor for every exhaustive source filtration. This proves [#392](https://github.com/jiajunma/unipotentrepn/issues/392).
+
+The next Lean obligations are [the relative complex and its cokernel](https://github.com/jiajunma/unipotentrepn/issues/403) and [the two principal operators on the unquotiented tensor product](https://github.com/jiajunma/unipotentrepn/issues/404). They precede the calculation in compact coinvariants and the application of K2.
+
 For the second assertion in (K), put $M=\operatorname{gr} E$ for a good filtration of $E$, and let $P=\mathbf C[X]\otimes_{\mathbf C} E$ with the vacuum twist in its compact action. For $B\in\mathfrak p_V$ write $\partial_B$ for the **diagonal** Lie action on $P$ in V5. Use the three terms
 $$
  C_j=(\bigwedge\nolimits^j\mathfrak p_V\otimes P)_{K_V},

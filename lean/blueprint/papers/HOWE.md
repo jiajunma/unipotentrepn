@@ -968,6 +968,19 @@ separate convergence from the remaining algebraic hypotheses.
 In general #368 still has to supply the lower cycle test, #173 the
 character and #386 the central growth estimate.
 
+## Phased ambient diagrams
+
+For [#374](https://github.com/jiajunma/unipotentrepn/issues/374),
+[the two ambient assertions](../../CombUnipotent/Howe/Ambient.lean)
+use every phased diagram in the definition of the generated category.
+The comparison is the identity on the original oscillator space.
+Projection of the second operator to the matrix source accounts for
+the covering kernel. The filtration and the bilinear graph require no
+choice of an auxiliary test problem. The character argument for closed
+images still uses independence, and the general generated-category
+argument requires smooth finite length. The proof on one flag uses
+scalar length bounds and does not require this general length input.
+
 ## Auxiliary scalar problems on split targets
 
 For [#3](https://github.com/jiajunma/unipotentrepn/issues/3) the
