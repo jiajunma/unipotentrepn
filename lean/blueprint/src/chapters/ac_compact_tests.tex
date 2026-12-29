@@ -1,0 +1,109 @@
+\chapter{Compact multiplicity on every nilpotent good filtration}
+\label{chap:ac_compact_tests}
+
+\begin{lemma}[The whole nilpotent slice]
+  \label{lem:ac_nil_ranks}
+  \lean{BMSZ.AC.nilpotent_iff_ranks, BMSZ.AC.nilIdeal_eq}
+  \lean{BMSZ.AC.HC.NilpotentAdmissible}
+  \leanok
+  \uses{lem:ac_nil_ideal,thm:family_nil_bound}
+  On a space of dimension $d$ the nilpotent slice ideal is the
+  output rank ideal for the list of $d$ ones. Issue 237 asks
+  whether nilpotent support implies finite compact multiplicity
+  against every finite dimensional test.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a nilpotent endomorphism $x$ we have $x^d=0$ by stabilization
+  of the kernels. Strict rank decrease until zero gives
+  $\operatorname{rank}(x^j)\le d-j$ for $j\le d$.
+  Conversely the last inequality forces $x^d=0$.
+  Use the equality of these vanishing sets inside the slice.
+  The test diagram need not label a classical orbit.
+\end{proof}
+
+\begin{lemma}[Covariants with arbitrary finite source]
+  \label{lem:ac_test_covariants}
+  \lean{BMSZ.AC.CompactTest.translatable, BMSZ.AC.CompactTest.hom_power}
+  \lean{BMSZ.AC.CompactTest.hom_noetherian, BMSZ.AC.CompactTest.finite}
+  \leanok
+  \uses{lem:ac_nil_ranks,thm:ac_affine,prop:hw_sheet_tests}
+  Let $A$ be the ambient polynomial ring, $I$ the nilpotent
+  slice ideal and $E$ a Noetherian $A$-module with compatible
+  compact operators. If $I^m E=0$, then every finite dimensional
+  compact test $Y$ has finite dimensional intertwining space into $E$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Regard $\operatorname{Hom}_{\mathbb C}(Y,E)$ as an $A$-module
+  by the target action. Evaluation on a basis injects it into a
+  finite product of $E$, and $I^m$ annihilates it pointwise.
+  In a polynomial relation among intertwiners, evaluate on
+  $k^{-1}y$ and apply $k$. Equivariance restores all the vector
+  values at $y$, leaving only the coefficients translated. The
+  compact group projects onto the required real compact group.
+  The finite covariant lemma now applies. It averages the
+  coefficients modulo consecutive powers of $I$ and uses the
+  Noetherian property to keep finitely many terms on each layer.
+\end{proof}
+
+\begin{lemma}[A common cutoff for each test]
+  \label{lem:ac_test_cutoff}
+  \lean{BMSZ.AC.CompactTest.bounded, BMSZ.AC.CompactTest.high}
+  \lean{BMSZ.AC.CompactTest.cutoff}
+  \leanok
+  \uses{def:ac_module,prop:hw_sheet_tests}
+  If a compatible good filtration has finite compact multiplicities
+  on its symbols, the same holds on the underlying module.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Fix $Y$. Images of all intertwiners into the graded module
+  lie in one finite dimensional subspace. Its elements have
+  zero degree $n+1$ projection for all $n\ge k$ with a single
+  $k$, by lifting a basis to finitely supported sections.
+  For a map into the filtered module, first bound its image in
+  some level using a basis of $Y$. If the bound is $n+1$ with
+  $n\ge k$, compose with the term map. This is an intertwiner
+  whose degree $n+1$ projection is zero. Thus the original
+  image lies in level $n$. Induction gives the common level $k$,
+  which is finite dimensional.
+\end{proof}
+
+\begin{theorem}[Issue 237]
+  \label{thm:ac_nil_admissible}
+  \lean{BMSZ.AC.HC.finiteTypes_of_nil, BMSZ.AC.HC.nilpotent_admissible}
+  \leanok
+  \uses{lem:ac_test_covariants,lem:ac_test_cutoff,lem:ac_nil_ideal}
+  On a classical pair module with a good filtration supported on
+  the nilpotent slice, the space of compact maps from every
+  finite dimensional representation is finite dimensional.
+  Both sheets and the zero module are allowed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The symbol module is Noetherian and descends to the slice.
+  The power criterion gives $I^m=0$ on it. Apply the two preceding
+  lemmas and the equivalence between finite multiplicities and
+  a common finite dimensional range for each test.
+\end{proof}
+
+\begin{corollary}[Compact multiplicity on the entire algebraic lift]
+  \label{cor:ac_lift_admissible}
+  \lean{BMSZ.AC.Model.finite_types, BMSZ.AC.Model.admissible_realization}
+  \leanok
+  \uses{cor:ac_nil_lift,thm:ac_nil_admissible}
+  For a finite length source with a classical cover, every
+  realization on the full quotient has finite compact multiplicities.
+  For the two classical covers with the stated vacuum squares
+  there is a unique such realization with the ascending chain
+  condition and a good filtration of nilpotent support.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Take a good source filtration and its weighted image. The
+  realization identities give precisely the required compact and
+  noncompact operators. Its support is nilpotent by the ordered
+  trace calculation and moment transport. Apply the theorem,
+  then existence and uniqueness of the algebraic action.
+\end{proof}
