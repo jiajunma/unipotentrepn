@@ -197,6 +197,22 @@ for a simple source is equivalent to nonvanishing at that level.
 Both [composition series](../../CombUnipotent/Howe/SmoothFinite.lean) and
 multiplicity one are proved on the actual tower.
 
+[Strict projections](../../CombUnipotent/Howe/ClosedImages.lean) give the
+[reverse direction and graph bijection](../../CombUnipotent/Howe/SmoothDuality.lean)
+on the occurring labels. [All seven scoped inputs](../../CombUnipotent/Howe/SmoothScope.lean)
+are verified for the native smooth categories, the normalized pairs
+and the towers they define. For [#154](https://github.com/jiajunma/unipotentrepn/issues/154)
+the [two signs](../../CombUnipotent/Howe/SmoothCharacters.lean) have the
+compact values prescribed in (3.16). The [initial lines](../../CombUnipotent/Howe/SmoothLine.lean)
+are simple, unitary and genuine where required.
+The [actual row recursion](../../CombUnipotent/Howe/SmoothRows.lean)
+is closed in the smooth category and independent of the normalized
+oscillator choices. Its [projection](../../CombUnipotent/Howe/SmoothProjection.lean)
+is an open surjection with the exact closed kernel prescribed by the
+input character. For a simple preceding row,
+[every nonzero unitarizable quotient is simple](../../CombUnipotent/Howe/SmoothRowHead.lean).
+The latter result is the Howe implication in the proof on JAMS p. 74.
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
@@ -411,3 +427,56 @@ isomorphism by applying the proof of [#65](https://github.com/jiajunma/unipotent
 on each side. Together with [full closure](../../CombUnipotent/Analysis/NativeClosure.lean)
 this verifies the two Howe fields on the singleton native scope.
 No nonvanishing assertion for a prescribed input follows.
+
+## Group charts, labels and histories
+
+[Change of groups](../../CombUnipotent/Howe/ChangeGroups.lean)
+identifies the closed relation spaces and the joint maps, retaining
+the given Hausdorff quotient and its open projection. In the
+[real catalog](../../CombUnipotent/Howe/RealCatalog.lean) the oscillator
+comparison comes from the two prescribed normalizations. The hypothesis
+`SmoothAtlas` identifies the categories on valid signatures with the
+native Casselman–Wallach categories in the given coordinates.
+The labels are already separated by the atlas. Hence both directions
+of the graph and multiplicity one hold for those labels.
+[The singleton scope](../../CombUnipotent/Howe/Registered.lean)
+is discharged outright. In the initial good-row scope this removes
+the two Howe requirements, leaving Duflo and finite length.
+
+The [joint quotient theorem](../../CombUnipotent/Howe/AdmissibleSource.lean)
+also works for a nonzero topologically simple Fréchet source with
+continuous orbits and finite compact multiplicities. The proof only
+needs finite rank after compact averaging on this side. For the
+[twisted source](../../CombUnipotent/Howe/RowSource.lean) this follows
+from the computed cycle of the previous series. Consequently
+[the histories of §10](../../CombUnipotent/Howe/History.lean) satisfy
+the joint quotient field for each registered row. The initial context
+`LocalAssumptions (core b)` supplies Duflo for the stage data. The
+registration also uses closure through the tower stability proof.
+The proof takes no joint or transfer assertion about the current row.
+The independent Przebinda assertion in [#173](https://github.com/jiajunma/unipotentrepn/issues/173)
+identifies the two central actions
+and specifies the transferred infinitesimal character.
+
+For [#119](https://github.com/jiajunma/unipotentrepn/issues/119)
+the [translated limits](../../CombUnipotent/Howe/LimitSeminorm.lean)
+are continuous seminorms on the Schwartz test space. A single test
+detects all translates, and the action bound compares any two.
+The frequency argument in the polynomial bound uses a scalar limit
+dominated by these seminorms.
+
+## Arbitrary order on a fixed local test
+
+For [#117](https://github.com/jiajunma/unipotentrepn/issues/117)
+the [ordered Taylor expansion](../../CombUnipotent/Howe/TaylorWord.lean)
+uses total degree and preserves the order of the lifted directions.
+The [scalar cancellations](../../CombUnipotent/Howe/TaylorMoments.lean)
+test each monomial, with repeated indices allowed. The
+[compact kernels](../../CombUnipotent/Howe/TaylorExistence.lean)
+are successive linear combinations of a mass-one bump and its
+normalized dilates. The [estimate on native covers](../../CombUnipotent/Howe/TaylorNative.lean)
+holds for arbitrary smooth moderate representations and output seminorms.
+For each positive order one input seminorm controls all the kernels,
+with their absolute mass and support radius explicit. The kernel can
+be chosen before the representation. This single-window estimate
+complements the iterated error used for dyadic absorption in #120.

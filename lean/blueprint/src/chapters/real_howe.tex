@@ -1114,3 +1114,236 @@ Casselman--Wallach source in the target smooth category.
   and use the multiplicity bound. The finite length theorem for
   full lifts gives the last assertion for the very same pair.
 \end{proof}
+
+\begin{lemma}[Equivalent seminorms on the test space]
+  \label{lem:hw_equivalent_limits}
+  \lean{BMSZ.Howe.Scale.Window.testMap, BMSZ.Howe.Scale.translated_seminorm, BMSZ.Howe.Scale.translated_le, BMSZ.Howe.Scale.equivalent_limits}
+  \leanok
+  \uses{lem:hw_translated}
+  For any normalized family with the first derivative bound of
+  Lemma~\ref{lem:hw_bad_scale}, the translated limits are continuous
+  seminorms on Schwartz space. A single test has positive value for
+  every translate, and
+  $\ell_g(\varphi)\leq c_q(g^{-1}h)\ell_h(\varphi)$ for all $g,h$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Test the smoothing against all continuous functionals to see
+  linearity in the test function. Pass the triangle inequality,
+  absolute homogeneity and the translation bound to the common
+  ultralimit. The continuous majorant gives continuity. A small
+  bump detected by the norming functionals works simultaneously
+  for every translate.
+\end{proof}
+
+\section{The real group charts and the induction histories}
+
+\begin{lemma}[Change of coordinates for both groups]
+  \label{lem:hw_change}
+  \lean{BMSZ.Theory.GoodCoinvariant.simple_pull, BMSZ.Theory.GoodCoinvariant.reflect_iso, BMSZ.Theory.GoodCoinvariant.relations_pull, BMSZ.Theory.GoodCoinvariant.coinvariants_pull, BMSZ.Theory.GoodCoinvariant.Pair.Coordinates, BMSZ.Theory.GoodCoinvariant.Pair.Coordinates.joint, BMSZ.Theory.GoodCoinvariant.Pair.Coordinates.nonzero, BMSZ.Theory.GoodCoinvariant.Pair.Coordinates.related, BMSZ.Theory.GoodCoinvariant.Pair.Coordinates.howe, BMSZ.Theory.GoodCoinvariant.Pair.Coordinates.closed}
+  \leanok
+  \uses{def:gc_howe}
+  Let the two group labels change by group isomorphisms and
+  let a continuous linear equivalence identify the oscillator
+  actions in these coordinates. Suppose pullback takes source
+  objects to source objects and characterizes membership in the
+  target category. Then the bilinear Howe theorem and the closure
+  theorem transfer to the new pair.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Surjectivity of the group maps identifies the invariant subspaces
+  and the closed spaces of differences. Pull back joint maps by
+  precomposing in the oscillator variable. Surjectivity of the
+  oscillator comparison reflects nonvanishing and proportionality,
+  and surjectivity on the groups reflects the intertwining identities.
+  On the completed tensor use the identity on the source and the
+  prescribed comparison on the oscillator. Check the action on pure
+  tensors and retain the given open quotient with the same kernel.
+\end{proof}
+
+\begin{theorem}[The real form catalog]
+  \label{thm:hw_catalog}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.SmoothAtlas, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_howe, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_duality, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_multiplicity}
+  \leanok
+  \uses{lem:hw_change,thm:hw_real_duality,prop:gi_oscillator_models,prop:gc_verified}
+  On every valid signature of the parameter catalog suppose membership
+  in the atlas is equivalent, in the given group chart, to the native
+  Casselman--Wallach conditions. Then the normalized catalog satisfies
+  bilinear Howe duality and closure at every valid pair. The resulting
+  tower has multiplicity at most one and both directions of uniqueness
+  as equalities of labels.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the two covers specified in the catalog to construct a normalized
+  oscillator. The comparison of normalized models gives the required
+  equivariant continuous linear equivalence with the chosen action.
+  Apply the preceding lemma. A nonzero map out of the full quotient
+  gives a nonzero joint map, and separation in the atlas turns the
+  equivariant isomorphism into equality of labels.
+\end{proof}
+
+\begin{corollary}[Registered pair inputs]
+  \label{cor:hw_registered}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howe_assumptions, BMSZ.Theory.GoodIntegral.Actual.GoodRows.real_basic_iff}
+  \leanok
+  \uses{thm:hw_real_duality,thm:hw_catalog,lem:gi_one_wall}
+  The singleton scope of every normalized real pair has all its
+  registered inputs. Under the atlas identification of
+  Theorem~\ref{thm:hw_catalog}, the initial good-row scope is
+  equivalent to Duflo on its listed algebras and finite length in
+  the listed categories.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Use both conclusions at the given pair and the empty domains for
+  all other fields of the singleton. In the initial scope apply the
+  explicit criterion for the three families of inputs and fill the
+  last family from the real form catalog.
+\end{proof}
+
+\begin{theorem}[Joint quotients for compact-admissible sources]
+  \label{thm:hw_admissible_joint}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CompactSource, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.averagingPair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.averagingColumn, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactColumn.averaging, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.CompactLayers.averagingDegrees, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.JointMap.target_smooth, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.JointMap.averaging, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.admissible_joint}
+  \leanok
+  \uses{thm:hw_harmonics,thm:hw_native_joint}
+  On a normalized pair, let the nonzero topologically simple source
+  act on a complex Fréchet space with continuous compact orbits. Assume
+  the compact convolutions with finite kernels have finite rank.
+  The open joint quotients satisfy the uniqueness and proportionality
+  assertions of the joint theorem in Section~10.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The source column uses just the finite rank hypothesis and the
+  integral identity on the oscillator. Smooth moderate growth on the
+  targets descends from the full lift, so the target column still
+  applies. Use the same compact layers and compare the two open maps.
+  This argument needs no smoothness or moderate growth of the source.
+\end{proof}
+
+\begin{theorem}[The joint input at a row of the actual recursion]
+  \label{thm:hw_history}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.compact_twist, BMSZ.Analysis.SectionTen.Moment.Cycle.Stabilizer.FamilyBounds.first_joint, BMSZ.Theory.GoodIntegral.Actual.history_source, BMSZ.Theory.GoodIntegral.Actual.joint_howe}
+  \leanok
+  \uses{thm:hw_admissible_joint,lem:gi_actual_scope,thm:ten_series,def:scoped_row}
+  At each row registered from a previous series in the actual flag
+  scope, the first oscillator and the source after the inner twist
+  satisfy the required joint quotient assertion. The statement uses
+  the initial scope that defines the stages. It has no joint input
+  at the current row.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The previous series supplies completeness and its computed cycle.
+  Read the good filtration on the source, obtain finite compact
+  multiplicities and apply compact convolution. Twisting multiplies
+  the kernel by a character and preserves finite rank. After transport
+  along the selected equality of real groups the first oscillator is
+  normalized by the two prescribed vacuum lines. Apply the preceding
+  theorem with the simplicity premise of the row.
+\end{proof}
+
+\section{Compact kernels with prescribed moments}
+
+\begin{lemma}[Ordered Taylor estimate]
+  \label{lem:hw_taylor_word}
+  \lean{BMSZ.Howe.Scale.Taylor.weight, BMSZ.Howe.Scale.Taylor.weight_zero, BMSZ.Howe.Scale.Taylor.weight_bound, BMSZ.Howe.Scale.Taylor.weight_deriv, BMSZ.Howe.Scale.Taylor.partialSum, BMSZ.Howe.Scale.Taylor.at_zero, BMSZ.Howe.Scale.Taylor.sum_deriv, BMSZ.Howe.Scale.Taylor.axis_remainder, BMSZ.Howe.Scale.Taylor.Error, BMSZ.Howe.Scale.Taylor.Error.add, BMSZ.Howe.Scale.Taylor.Error.sum, BMSZ.Howe.Scale.Taylor.Error.project, BMSZ.Howe.Scale.Taylor.suffix, BMSZ.Howe.Scale.Taylor.suffix_cost, BMSZ.Howe.Scale.Taylor.first_axis, BMSZ.Howe.Scale.Taylor.polynomial, BMSZ.Howe.Scale.Taylor.word_remainder}
+  \leanok
+  \uses{lem:hw_coordinate_derivative,lem:hw_smoothing}
+  Let $d_1,\ldots,d_n$ be one-parameter subgroups with continuous
+  infinitesimal generators $D_j$ on the given Fréchet space, in the
+  sense of scalar differentiation at every point. Assume the
+  controlled seminorms are cofinal. For each such seminorm $q$
+  and integer $m\geq 0$ there is a continuous seminorm $p$ with
+  \[
+    q\left(\pi(d_1(t_1)\cdots d_n(t_n))v-
+       \sum_{|\alpha|<m}\frac{t^\alpha}{\alpha!}
+       D_1^{\alpha_1}\cdots D_n^{\alpha_n}v\right)
+       \leq p(v)\|t\|^m
+       \qquad(\|t\|\leq 1).
+  \]
+  Here the coordinates have the maximum norm.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On one axis differentiate the partial sum after applying a
+  functional bounded by $q$. The scalar mean value bound and
+  induction give the error $C q(D^m v)|t|^m$ with $C$ an action
+  bound on the unit interval. For a product apply this estimate to
+  the first factor on the vector translated by the suffix. Control
+  the seminorm of the translated vector by compactness and
+  cofinality. For each power $k<m$ of the first generator use the
+  inductive estimate of order $m-k$ on the suffix for a seminorm
+  dominating $q\circ D_1^k$. Add the finitely many bounds.
+  This keeps every factor in its original position.
+\end{proof}
+
+\begin{lemma}[Cancellation on the test space]
+  \label{lem:hw_taylor_moments}
+  \lean{BMSZ.Howe.Scale.Taylor.monomial, BMSZ.Howe.Scale.Taylor.mono_zero, BMSZ.Howe.Scale.Taylor.mono_smul, BMSZ.Howe.Scale.Taylor.Deg, BMSZ.Howe.Scale.Taylor.Deg.sum, BMSZ.Howe.Scale.Taylor.Deg.extend, BMSZ.Howe.Scale.Taylor.Deg.weighted, BMSZ.Howe.Scale.Taylor.evaluation, BMSZ.Howe.Scale.Taylor.at_origin, BMSZ.Howe.Scale.Taylor.mono_cont, BMSZ.Howe.Scale.Taylor.moment, BMSZ.Howe.Scale.Taylor.Moments, BMSZ.Howe.Scale.Taylor.support_bound, BMSZ.Howe.Scale.Taylor.moment_int, BMSZ.Howe.Scale.Taylor.Deg.integral, BMSZ.Howe.Scale.Taylor.cancellation}
+  \leanok
+  \uses{lem:hw_taylor_word}
+  Write $M_w(x)$ for the product of coordinates indexed by a
+  list $w$, including the empty product. Let $\varphi$ be compactly
+  supported in Schwartz space with
+  $\int \varphi(x) M_w(x)\,dx=M_w(0)$ whenever $|w|<m+1$.
+  For the ordered polynomial of order $m+1$, substitution $t=h x$
+  and integration against $\varphi$ give $v$ after evaluation
+  by any continuous functional.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Multiplying a monomial by the $k$th power of one coordinate
+  prepends $k$ indices. The recursion on the suffix therefore
+  gives total degree less than $m+1$. Compact support ensures
+  integrability term by term. By linearity the integral equals the
+  value at the origin, where only the identity operator remains.
+\end{proof}
+
+\begin{proposition}[Existence in any ball]
+  \label{prop:hw_taylor_kernels}
+  \lean{BMSZ.Howe.Scale.Taylor.halved, BMSZ.Howe.Scale.Taylor.moment_sub, BMSZ.Howe.Scale.Taylor.raise_order, BMSZ.Howe.Scale.Taylor.kernel_exists}
+  \leanok
+  \uses{lem:hw_taylor_moments,lem:hw_smoothing}
+  For all $n,m\geq 0$ and $b>0$ there is such a test function on
+  $\mathbb R^n$ supported in the closed ball of radius $b$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Begin with a smooth bump of mass one. For a kernel $\varphi$
+  with the required moments in degrees less than $k$, $k>0$, let
+  $\psi(x)=2^n\varphi(2x)$. The moment of degree $j$ is multiplied
+  by $2^{-j}$, by change of variables for additive Haar measure.
+  Replace the kernel by $(2^k\psi-\varphi)/(2^k-1)$.
+  This preserves its mass, kills degree $k$ and preserves the
+  earlier zeros. The construction also works in dimension zero.
+\end{proof}
+
+\begin{theorem}[Approximation of arbitrary order on the real covers]
+  \label{thm:hw_native_taylor}
+  \lean{BMSZ.Howe.Scale.kernel_estimate, BMSZ.Howe.Scale.native_average, BMSZ.Howe.Scale.native_moment_estimate, BMSZ.Howe.Scale.moment_approximation}
+  \leanok
+  \uses{lem:hw_taylor_word,lem:hw_taylor_moments,prop:hw_taylor_kernels}
+  Use the ordered coordinates of any native real cover. For every
+  smooth moderate representation, continuous seminorm $q$ and
+  $m\geq 0$, a continuous seminorm $p$ works for every radius
+  $b>0$ and all sufficiently small $h>0$ depending on $b$.
+  For every kernel of the preceding proposition and every $v$,
+  the unit-window average satisfies
+  \[
+    q(v-S_h(\varphi)v)
+       \leq \|\varphi\|_1 p(v)(hb)^{m+1}.
+  \]
+  The choice of the kernel for fixed $b,m$ can precede the choice
+  of representation and seminorm.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Dominate $q$ by a controlled seminorm and test the difference
+  with a norming functional. The window is one on the scaled
+  support. Replace evaluation at zero by integration of the ordered
+  Taylor polynomial, apply the remainder bound under the integral
+  and use $\|hx\|\leq hb$. The absolute mass allows signed kernels.
+\end{proof}
