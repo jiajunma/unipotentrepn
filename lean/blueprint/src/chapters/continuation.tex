@@ -248,7 +248,7 @@ would leave open linear relations among the images.
   to a label in $A$ has its special label in $A$.
 \end{proof}
 
-\begin{theorem}[Theorem 5.3 and Corollary 5.4]
+\begin{theorem}[Theorem 5.3 and the conditional form of Corollary 5.4]
   \label{thm:cc_cut_count}
   \lean{BMSZ.Counting.Continuation.weight, BMSZ.Counting.Continuation.eq_5_1, BMSZ.Counting.Continuation.thm_5_3_le, BMSZ.Counting.Continuation.thm_5_3, BMSZ.Counting.Continuation.Active, BMSZ.Counting.Continuation.Thin, BMSZ.Counting.Continuation.collapse, BMSZ.Counting.Continuation.cor_5_4_le, BMSZ.Counting.Continuation.cor_5_4}
   \leanok
@@ -269,6 +269,480 @@ would leave open linear relations among the images.
   statements of Lemma~\ref{lem:cc_cut}. In the last case discard
   zero terms and replace the remaining factors by one.
 \end{proof}
+
+\section{The obstruction to dropping the weights}
+
+\begin{proposition}[The exact loss on passing to the support]
+  \label{prop:cc_support_loss}
+  \lean{BMSZ.Counting.Continuation.supportLoss, BMSZ.Counting.Continuation.weighted_split, BMSZ.Counting.Continuation.supportLoss_ge, BMSZ.Counting.Continuation.supportLoss_zero_iff}
+  \lean{BMSZ.Counting.Continuation.count_with_supportLoss, BMSZ.Counting.Continuation.support_bound_iff, BMSZ.Counting.Continuation.support_bound_fails}
+  \leanok
+  \uses{thm:cc_cut_count}
+  Let $A^+=\{\lambda\in A\mid d_\lambda>0\}$.
+  For nonnegative integral multiplicities $m$ one has
+  \[
+    \sum_{\lambda\in A}m(\lambda)d_\lambda
+     =\sum_{\lambda\in A^+}m(\lambda)
+      +\sum_{\lambda\in A^+}m(\lambda)(d_\lambda-1).
+  \]
+  Assume equality in the weighted formula of
+  Theorem~\ref{thm:cc_cut_count} by its family condition.
+  The unweighted sum for $m=m_Y$ bounds $\#U$ from above
+  if and only if $d_\lambda=1$ at every label in $A^+$
+  occurring in $Y$. In that case the bound is an equality.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Outside $A^+$ the weighted summand vanishes. On $A^+$
+  write $d_\lambda=1+(d_\lambda-1)$. Each summand of the
+  loss is nonnegative. It vanishes precisely when the multiplicity
+  is zero or the weight is one. Under the family condition the
+  left side for $m_Y$ is the actual cardinality.
+\end{proof}
+
+\begin{proposition}[A single diagonal term]
+  \label{prop:cc_diagonal_loss}
+  \lean{BMSZ.Counting.Continuation.Test.contragredient, BMSZ.Counting.Continuation.Test.contragredient_trace, BMSZ.Counting.Continuation.Test.diagonal, BMSZ.Counting.Continuation.Test.diagonal_mult}
+  \lean{BMSZ.Counting.Continuation.Test.signTwist, BMSZ.Counting.Continuation.Test.signTwist_mult, BMSZ.Counting.Continuation.Test.diagonal_sign_mult}
+  \lean{BMSZ.Counting.Continuation.diagonal_excess, BMSZ.Counting.Continuation.diagonal_sign_excess}
+  \leanok
+  \uses{prop:cc_support_loss}
+  Let $P\to W_0$ be a homomorphism with $P$ finite, let
+  $\chi$ be a quadratic character of $W_0$ and let $T$ be a
+  finite-dimensional representation of $W_0$. Write
+  $b=[\chi|_P:T|_P]$. Assume the same family condition
+  and let a label in $A$ occur in $Y$. Suppose its restriction
+  to the stabilizer has the character of
+  $(T\otimes\chi)\boxtimes(T\otimes\chi)^\vee$ on $P\times P$
+  after reindexing. For $b>0$ the loss is at least $b^2-1$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Averaging the twisted character over $P$ gives $b$ since
+  $\chi(h^{-1})=\chi(h)$. Inversion permutes the group and
+  carries the character to the dual character, so the other
+  average is also $b$. Averaging on the product multiplies
+  the two answers. The occurring label has multiplicity at
+  least one, and its own summand gives the claimed lower bound.
+\end{proof}
+
+\begin{proposition}[The printed support and the orbit cutoff]
+  \label{prop:cc_retained_loss}
+  \lean{BMSZ.Counting.Continuation.Retained, BMSZ.Counting.Continuation.retained_split, BMSZ.Counting.Continuation.retained_le_active}
+  \lean{BMSZ.Counting.Continuation.sign_restriction, BMSZ.Counting.Continuation.retained_of_family}
+  \lean{BMSZ.Counting.Continuation.retained_bound_iff, BMSZ.Counting.Continuation.retained_diagonal_excess}
+  \leanok
+  \uses{prop:cc_support_loss, prop:cc_diagonal_loss}
+  Denote by $T$ the support used in Definition 3.34 and put
+  $A^+=\{\lambda\in A:d_\lambda>0\}$. Assume that every label of
+  $T$ occurring in the continuation module lies in $A^+$. Then
+  \[
+    \sum_{\lambda\in A} m_\lambda d_\lambda =
+    \sum_{\lambda\in T}m_\lambda+
+    \sum_{\lambda\in T}m_\lambda(d_\lambda-1)+
+    \sum_{\lambda\in A\setminus T} m_\lambda d_\lambda .
+  \]
+  When the weighted equality holds, the printed unweighted bound
+  holds exactly when $T$ contains every occurring member of $A^+$
+  and the occurring members of $T$ have weight one. The lower
+  bound on the loss in Proposition~\ref{prop:cc_diagonal_loss}
+  needs only the inclusion in the hypothesis.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The inclusion follows under the following family inputs. Before
+  the final sign twist, each retained label belongs to the family
+  of the inducing special constituent and contains the parabolic
+  sign on restriction. Assume the sign twist preserves equivalence
+  of families and the orbit cutoff includes the entire twisted
+  family. Twisting twice is the identity, and the restricted sign
+  multiplicity is exactly the fixed-space dimension after twisting.
+  This argument imposes no multiplicity bound on members of $T$.
+  For the formula split the sum over $A$ at $T\cap A$. Omitted
+  labels of $T$ have multiplicity zero. Both error sums are
+  nonnegative, giving the claimed criterion. The unweighted sum
+  over $T$ is bounded above by that over $A^+$, so the same
+  lower bound for the loss holds.
+\end{proof}
+
+\begin{proposition}[An exact test without the family condition]
+  \label{prop:cc_cutoff_difference}
+  \lean{BMSZ.Counting.Continuation.cutoff_difference, BMSZ.Counting.Continuation.weighted_exact_iff, BMSZ.Counting.Continuation.retained_balance}
+  \lean{BMSZ.Counting.Continuation.retained_upper_iff, BMSZ.Counting.Continuation.retained_diagonal_gap, BMSZ.Counting.Continuation.retained_upper_of_coverage}
+  \leanok
+  \uses{thm:cc_cut_count,prop:cc_retained_loss}
+  Write $m_\lambda=m_Y(\lambda)$ for the full continuation
+  multiplicity and $n_\lambda=m_X(\lambda)$ for the multiplicity
+  with support. In the notation of Proposition~\ref{prop:cc_retained_loss},
+  put $S=\sum_{\lambda\in T}m_\lambda$ and
+  \[
+    R=\sum_{\lambda\in A}(m_\lambda-n_\lambda)d_\lambda .
+  \]
+  Then $\#U+R$ equals the full weighted sum. The weighted bound
+  is exact precisely when $m_\lambda=n_\lambda$ on $A^+$.
+  Under the same inclusion on occurring labels as in
+  Proposition~\ref{prop:cc_retained_loss}, $\#U\le S$ is equivalent to
+  \[
+    \sum_{\lambda\in T}m_\lambda(d_\lambda-1)
+     +\sum_{\lambda\in A\setminus T}m_\lambda d_\lambda \le R.
+  \]
+  The diagonal contribution of sign multiplicity $b$ in
+  Proposition~\ref{prop:cc_diagonal_loss} gives $\#U+R\ge S+b^2-1$
+  for $b>0$. Even without the inclusion, the printed upper bound
+  follows if every label in $A^+$ with $n_\lambda>0$ lies in $T$
+  and has weight one.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Add $R$ to (5.1) term by term, using $n_\lambda\le m_\lambda$.
+  Equality in the weighted bound requires each nonnegative summand
+  of $R$ to vanish. The preceding proposition splits the resulting
+  full sum into $S$ and the two errors. Its diagonal estimate applies
+  to that same full sum. For the last assertion, each nonzero term
+  of (5.1) is $n_\lambda$, and its label occurs in the sum defining
+  $S$, there with coefficient $m_\lambda\ge n_\lambda$.
+\end{proof}
+
+\begin{proposition}[Induction from the diagonal]
+  \label{prop:cc_regular_diagonal}
+  \lean{BMSZ.Counting.Continuation.RegularDiagonal.dual_simple, BMSZ.Counting.Continuation.RegularDiagonal.pair_hom, BMSZ.Counting.Continuation.RegularDiagonal.pair_mult}
+  \lean{BMSZ.Counting.Continuation.RegularDiagonal.pair_weight, BMSZ.Counting.Continuation.RegularDiagonal.printed, BMSZ.Counting.Continuation.RegularDiagonal.weighted}
+  \lean{BMSZ.Counting.Continuation.RegularDiagonal.count, BMSZ.Counting.Continuation.RegularDiagonal.card_add_le, BMSZ.Counting.Continuation.RegularDiagonal.gap, BMSZ.Counting.Continuation.RegularDiagonal.gap_of_sign}
+  \leanok
+  \uses{prop:cc_retained_loss,lem:j_resolution}
+  Let $P$ map into the finite group $W_0$. Index the simple
+  representations of $W_0^2$ by $\sigma_i\boxtimes\sigma_j^\vee$
+  and write $d_i=\dim\sigma_i^P$. Suppose the full continuation
+  character is that of the trivial representation coinduced from
+  the diagonal. Then
+  \[
+    S=\#\{i:(i,i)\in T\},\qquad
+    \sum_{(i,j)\in A}m_{ij}d_i d_j=\sum_{i:(i,i)\in A}d_i^2.
+  \]
+  Assume the family condition for the cells and assume
+  $(j,j)\in T$ implies $(j,j)\in A$ and $d_j>0$. For each
+  $(i,i)\in A$ with $d_i>0$ we have $\#U\ge S+d_i^2-1$.
+  A parabolic sign multiplicity before the sign twist gives
+  precisely this $d_i$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The dual labels form a resolution by character inversion.
+  Frobenius reciprocity and the character inner product give
+  $m_{ij}=\dim\operatorname{Hom}_{W_0}(\sigma_j,\sigma_i)$.
+  This is one on the diagonal and zero elsewhere. The two
+  fixed-space dimensions multiply, and inversion preserves each
+  character average. Thus only diagonal labels contribute to
+  either sum. Apply Proposition~\ref{prop:cc_retained_loss} and
+  the sign restriction identity there.
+\end{proof}
+
+The paper numbers (3.23)--(3.24) in v4 are (3.13)--(3.14)
+in the review of the JEMS version. The set in Definition 3.34
+records the support of the truncated character. A general count
+must retain the stabilizer multiplicities in Theorem 5.3.
+The distinction affects Corollaries 2.2 and 5.4 even as inequalities.
+For the exceptional applications one uses the complex-group case
+of the cell comparison, the regular bimodule and the
+maximal-ideal orbit identification. In type $F_4$ the $B_2$
+sign multiplicity of $\phi_{16,5}$ in the family of $\phi_{12,4}$
+is two. In type $E_8$ the $A_5+A_1$ sign multiplicity of
+$\phi_{7168,17}$ in the family of $\phi_{4480,16}$ is two.
+See Gyoja, Nishiyama and Shimura, Tables 3 and 6, and
+Folz-Donahue, Jackson, Milev and No\"el, Tables 6 (L5) and 9 (L28).
+These character tables and the exceptional group identifications
+are external to these formal propositions. The classical
+calculation below establishes its own multiplicity bound.
+
+\section{An integral cutoff without the multiplicity-one assertion}
+\label{sec:cc_geck_integral}
+
+Use this argument when $\nu$ is dominant integral with
+$W(\Lambda)=W$. Put $P=W_\nu$ and $\varepsilon=\operatorname{sgn}_W$.
+Write $F_i$ for the two-sided cell of the irreducible representation
+$\sigma_i$ and $i^-$ for its sign twist. Order cells by inclusion of
+the closures of their special orbits. This is the convention of Geck,
+\emph{On the Kazhdan--Lusztig order on cells and families},
+Comment.\ Math.\ Helv.\ 87 (2012), 905--927, Corollary~5.6.
+We use no multiplicity assumption and no part of Counting
+Proposition~3.33 in this argument.
+
+\begin{lemma}[The least family in the induced representation]
+  \label{lem:cc_geck_least}
+  \lean{BMSZ.Counting.Continuation.IntegralCells.mem_support, BMSZ.Counting.Continuation.IntegralCells.base_cell, BMSZ.Counting.Continuation.IntegralCells.above, BMSZ.Counting.Continuation.IntegralCells.same_cell}
+  \lean{BMSZ.Counting.Continuation.IntegralCells.active_iff, BMSZ.Counting.Continuation.IntegralCells.restriction_iff, BMSZ.Counting.Continuation.IntegralCells.weighted}
+  \leanok
+  \uses{prop:cc_retained_loss}
+  Take the sign restriction identity of
+  Proposition~\ref{prop:cc_retained_loss}, reversal of the family
+  order under sign twist, and Geck's induction comparisons
+  (Lemmas~3.2 and 3.3). Put $n=a_P(\varepsilon|_P)$, where $a$
+  denotes Lusztig's function. Choose any $t$ in the set
+  \[
+    T=\{ i\mid [\varepsilon|_P:\sigma_{i^-}|_P]>0,\
+             a(F_{i^-})=n\}.
+  \]
+  Such a label exists by Geck, Lemma~2.6.
+  If $d_i=\dim\sigma_i^P>0$, then $F_t\le F_i$, and
+  \[
+     i\in T \quad\Longleftrightarrow\quad
+     d_i>0\ \text{and}\ F_i\le F_t .
+  \]
+  For an arbitrary coefficient function $m$,
+  $\sum_{F_i\le F_t} m_i d_i=\sum_{i\in T}m_i d_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $R$ for the ambient cell containing the parabolic sign
+  cell. For $d_i>0$ the sign twist is a constituent of the
+  induction from the parabolic sign, so $F_{i^-}\le R$.
+  For $i\in T$ the equality of $a$-values implies
+  $F_{i^-}=R$ by the second comparison. Use $t$ and reverse
+  the order to obtain $F_t\le F_i$. A retained label has
+  $F_i=F_t$. Conversely, if $d_i>0$ and $F_i\le F_t$,
+  both inequalities are equalities, including after the twist.
+  Hence $a(F_{i^-})=a(F_{t^-})=n$ and $i\in T$. Every discarded
+  term in the displayed weighted sum has zero weight.
+\end{proof}
+
+\begin{lemma}[The family of the maximal annihilator]
+  \label{lem:cc_integral_maximal}
+  \lean{BMSZ.Counting.Continuation.IntegralCells.HighestWall.on_family, BMSZ.Counting.Continuation.IntegralCells.HighestWall.survives_iff}
+  \lean{BMSZ.Counting.Continuation.IntegralCells.HighestWall.Primitive.least, BMSZ.Counting.Continuation.IntegralCells.HighestWall.Primitive.maximal_cell, BMSZ.Counting.Continuation.IntegralCells.HighestWall.Primitive.maximal_support}
+  \leanok
+  \uses{prop:cc_wall,lem:cc_cut,lem:cc_geck_least}
+  Use the regular highest weight bimodule with its double cell
+  filtration restricted to the right Weyl group. The constituents of
+  its cell module $X_F$ are exactly the labels of $F$ by Counting
+  Proposition~3.22(c). Assume wall translation on this basis,
+  attainment of $I_\nu$ as in Corollary~3.17, Joseph's identification
+  of annihilator varieties, monotonicity of dimension for inclusion
+  and Borho--Kraft strict dimension drop. Then the family attached
+  to $I_\nu$ is $F_t$, and the support $T$ is the full set $A^+$
+  for the maximal-ideal cutoff.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At the wall, a nonzero image has the index of the unique longest
+  representative of a coset $wP$ by Counting Lemmas~3.13 and 3.15.
+  Nonzero images are therefore distinct. A killed basis element is
+  negated by some stabilizer reflection. The coordinate of each
+  surviving basis element is fixed by $P$, by invariance of evaluation.
+  These statements persist in the diagonal blocks of the cell
+  filtration. Proposition~\ref{prop:cc_wall} applied to each block gives
+  \[
+    \#\{\text{surviving indices in }F\}
+       =\dim X_F^P=\sum_i[\sigma_i:X_F]d_i .
+  \]
+  In particular the block contains a survivor precisely when
+  $d_i>0$ for some $i$ in $F$. In the highest weight application
+  the coefficient is $\dim\sigma_i$ for $i$ in $F$.
+
+  Choose a survivor with annihilator $I_\nu$ and denote its cell by
+  $F_\nu$. Lemma~\ref{lem:cc_geck_least} gives $F_t\le F_\nu$.
+  The same survivor test gives a primitive annihilator $I$ from
+  $F_t$, since $d_t>0$. Then $I\subseteq I_\nu$. If strict,
+  Borho--Kraft gives
+  $\dim\operatorname{AV}(I)>\dim\operatorname{AV}(I_\nu)$.
+  Joseph's formula and $F_t\le F_\nu$ forbid this inequality.
+  Equality of the ideals identifies their left cells, hence
+  their two-sided cells. Apply Lemma~\ref{lem:cc_geck_least}.
+\end{proof}
+
+\begin{proposition}[Exact diagonal count at the maximal ideal]
+  \label{prop:cc_integral_exact}
+  \lean{BMSZ.Counting.Continuation.IntegralCells.one_heavy, BMSZ.Counting.Continuation.IntegralCells.printed, BMSZ.Counting.Continuation.IntegralCells.squares}
+  \lean{BMSZ.Counting.Continuation.IntegralCells.sign_squares, BMSZ.Counting.Continuation.IntegralCells.exact_gap}
+  \lean{BMSZ.Counting.Continuation.IntegralCells.HighestWall.Primitive.diagonal_count, BMSZ.Counting.Continuation.IntegralCells.HighestWall.Primitive.single_multiplicity}
+  \leanok
+  \uses{lem:cc_integral_maximal,prop:cc_regular_diagonal}
+  In the regular bimodule setting of
+  Proposition~\ref{prop:cc_regular_diagonal}, suppose the diagonal
+  cutoff is the maximal-ideal cutoff in one factor, and membership
+  of $(i,i)$ in the product support is equivalent to $i\in T$.
+  With the cell comparison for the real group,
+  \[
+    \#U=\sum_{i\in T}d_i^2,\qquad S=|T|.
+  \]
+  If every $i\in T$ other than $k\in T$ has weight one, then
+  $\#U+1=S+d_k^2$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In Proposition~\ref{prop:cc_regular_diagonal} apply
+  Lemmas~\ref{lem:cc_integral_maximal} and~\ref{lem:cc_geck_least}
+  with coefficient $m_i=d_i$. Convert to sign multiplicities by
+  Frobenius reciprocity. Removing $k$ from the finite sum leaves
+  $|T|-1$ terms, each one.
+\end{proof}
+
+For the applications to complex groups considered over the reals
+the product support factors because $a$ is additive and no induced
+constituent has $a$-value below that of the inducing character.
+The Weyl characters here are self-dual. The complex case of the
+cell comparison is recalled in Counting Section~4.5.
+In the two examples described above the nonzero weights in
+$F_4$ are five ones and one two, and in $E_8$ eight ones and one
+two. Thus the counts are exactly $9$ and $12$, respectively,
+against the printed bounds $6$ and $9$. The identification of
+the actual modules and cells, the geometric comparison theorems
+and the character tables are literature inputs.
+
+\section{The special member at a general wall}
+\label{sec:cc_special_wall}
+
+Here $W_0=W(\Lambda)$ can be smaller than the ambient Weyl group
+$W$. Let $P=W_\nu$, $n=|\Phi_P^+|$ and $\epsilon$ be the sign of
+$W_0$. We use $a$ for Lusztig's function and $b$ for the first
+symmetric degree, called $a$ in Counting Section~3.6.
+Write $F_k$ for a family, $s(F)$ for its special member, and put
+\[
+  x=j_P^{W_0}\operatorname{sgn}_P,\qquad
+  t=x\otimes\epsilon,\qquad s=s(F_t).
+\]
+The function called \texttt{j} in \texttt{IntegralCells} acts by
+the sign character. In particular its value at $t$ is $x$.
+The map $F\mapsto s(F)$ is the section of the family map characterized
+by $a=b$.
+
+\begin{proposition}[The special member and its multiplicity]
+  \label{prop:cc_special_member}
+  \lean{BMSZ.Counting.Continuation.IntegralCells.SpecialLabels.injective, BMSZ.Counting.Continuation.IntegralCells.SpecialLabels.Leading.one, BMSZ.Counting.Continuation.IntegralCells.SpecialLabels.Leading.degree}
+  \lean{BMSZ.Counting.Continuation.IntegralCells.SpecialLabels.Leading.retained, BMSZ.Counting.Continuation.IntegralCells.SpecialLabels.Leading.before, BMSZ.Counting.Continuation.IntegralCells.SpecialLabels.InducedCells.same_parts}
+  \lean{BMSZ.Counting.Continuation.IntegralCells.SpecialLabels.InducedCells.special_once, BMSZ.Counting.Continuation.IntegralCells.SpecialLabels.InducedCells.unique_special}
+  \leanok
+  \uses{lem:cc_geck_least}
+  Use $a\le b$, the parabolic lower bound on $a$, the discriminant
+  calculation for $x$, and the left cell decomposition of
+  $\operatorname{Ind}_P^{W_0}{\bf1}$. Assume the special multiplicity
+  theorem on those cells and their sign twists. Then $t\in T$,
+  $d_t=d_s=1$, and $s$ is the unique special member of $T$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The discriminant calculation supplies $b(x)=n$ and sign multiplicity
+  one. Indeed every polynomial alternating for $P$ is divisible by
+  the product of its positive roots. Thus $n\le a(x)\le b(x)=n$.
+  This proves that $x$ is special and that $t$ is retained. In each
+  left cell summand of ordinary induction, $s$ and $t$ have the same
+  multiplicity. Outside $F_t$ both vanish. Inside $F_t$ apply the
+  multiplicity-one theorem first to the cell for $s$, then to its
+  sign twist for $x$. Sum over the cells and use $d_t=1$. The other
+  retained members belong to the same family, which has only one
+  special member. For the cell inputs see Geck, Remark~2.3, the
+  proof of Lemma~3.2, and Theorems~4.6 and~4.7.
+\end{proof}
+
+\begin{proposition}[Cutoff for a proper integral Weyl group]
+  \label{prop:cc_special_cutoff}
+  \lean{BMSZ.Counting.Continuation.IntegralCells.HighestWall.Primitive.active_family, BMSZ.Counting.Continuation.IntegralCells.HighestWall.Primitive.active_support, BMSZ.Counting.Continuation.IntegralCells.HighestWall.Primitive.active_weighted}
+  \leanok
+  \uses{lem:cc_integral_maximal,prop:cc_special_member}
+  Retain the highest weight evaluation, family occurrence, dimension
+  monotonicity and primitive ideal inputs of
+  Lemma~\ref{lem:cc_integral_maximal}. Only require that the orbit
+  cutoff $A$ contains the family of $I_\nu$ and bounds orbit dimension
+  by that of $I_\nu$. Then
+  \[
+     A^+=T,\qquad
+     \sum_{i\in A} m_i d_i=\sum_{i\in T}m_i d_i.
+  \]
+\end{proposition}
+\begin{proof}
+  \leanok
+  The two-sided cell at the maximal ideal is $F_t$ by the proof of
+  Lemma~\ref{lem:cc_integral_maximal}. That identification uses only
+  monotonicity of dimension. If $i\in A^+$, the wall count on $F_i$
+  gives a survivor with annihilator $I\subseteq I_\nu$. The dimension
+  bound rules out strict inclusion. Hence $F_i=F_t$. Conversely all
+  retained indices belong to $F_t$ and have positive weight. The
+  omitted summands have zero weight.
+\end{proof}
+
+For the application, Counting Proposition~3.22(c) gives
+$[W:W_0]\dim\sigma_i$ as the multiplicity in the restriction of the
+appropriate double cell to $W_0$. Hotta's formula in Counting
+Section~3.6 and preservation of $b$ by $j_{W_0}^W$ on special inputs give
+orbit dimension $2(|\Phi^+|-a(F))$. This is monotone by Geck,
+Theorem~4.1(a). No assertion about induction preserving the entire
+closure order is required. These are the representation-theoretic
+inputs to the preceding proposition.
+
+\begin{theorem}[Corrected labels in Counting 3.33, 3.35 and 5.5]
+  \label{thm:cc_special_corrected}
+  \lean{BMSZ.Counting.Continuation.IntegralCells.HighestWall.Primitive.special_label, BMSZ.Counting.Continuation.IntegralCells.HighestWall.Primitive.printed_iff, BMSZ.Counting.Continuation.IntegralCells.HighestWall.Primitive.maximal_iff}
+  \lean{BMSZ.Counting.Continuation.IntegralCells.HighestWall.Primitive.failure, BMSZ.Counting.Continuation.IntegralCells.HighestWall.Primitive.basal_iff, BMSZ.Counting.Continuation.IntegralCells.HighestWall.Primitive.obstruction}
+  \lean{BMSZ.Counting.Continuation.IntegralCells.HighestWall.Primitive.basal_failure}
+  \leanok
+  \uses{prop:cc_special_cutoff}
+  Assume the annihilator comparison on live basal elements. Then
+  \[
+    \sigma_{\nu,I_\nu}=s,\qquad
+    I=I_\nu\Longleftrightarrow\sigma_{\nu,I}=s,\qquad
+    \Psi(\nu)\in\operatorname{Irr}_{\nu,\overline{\mathcal O_\nu}}(G)
+        \Longleftrightarrow
+        \sigma_\Psi=s\text{ and }\tau_\Psi\cap P=\varnothing .
+  \]
+  The first equality can use $t$ in place of $s$ precisely if
+  $a(F_t)=b(t)$. If this fails, the original criterion fails at the
+  maximal ideal. The original basal criterion then fails whenever
+  the class is nonempty.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the special member of the maximal family $F_t$. Equality of
+  special labels gives equality of families and hence equality of
+  orbit dimensions. A proper inclusion in the maximal ideal would
+  strictly decrease the dimension by Borho--Kraft. This proves the
+  primitive criterion. Comparison at a nonzero evaluation transfers
+  it to the basal criterion. For failure take a representative of
+  the maximal ideal or a surviving member of the prescribed class.
+\end{proof}
+
+\begin{lemma}[Distinguishing a sign twist]
+  \label{lem:cc_detect_twist}
+  \lean{BMSZ.Counting.Continuation.IntegralCells.twist_trace, BMSZ.Counting.Continuation.IntegralCells.twist_dimension, BMSZ.Counting.Continuation.IntegralCells.twist_moved}
+  \lean{BMSZ.Counting.Continuation.IntegralCells.twist_at}
+  \leanok
+  If the trace at a sign-negative element is nonzero, the label
+  moves under sign. Its dimension and traces on the sign kernel
+  are unchanged. If those data leave just two candidates, this
+  determines the twisted label.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The character of the twist is the product of the original
+  character with the sign. Cancel a nonzero trace to exclude a
+  fixed label and apply the separation hypothesis.
+\end{proof}
+
+The following applications use published character tables and
+classification results, outside the Lean declarations above.
+By Lusztig, \emph{Adjacency for special representations of a Weyl
+group}, introduction, the only special Weyl group factors whose
+sign twist is nonspecial have dimension $512$ in $E_7$ and $4096$
+in $E_8$. For $P=A_4+A_1$ the triples $(x,t,s)$ are
+\[
+ (\phi_{512,11},\phi_{512,12},\phi_{512,11}),\qquad
+ (\phi_{4096,11},\phi_{4096,27},\phi_{4096,26}).
+\]
+Use the scalar of $-1$ and, in $E_8$, the nonzero reflection trace
+$4096-2\cdot1792$. The multiplicities are one. These are distinct
+from the two failures of the unweighted count.
+
+For $\nu=\check h/2$ take the even part of the dual grading. It
+contains the triple, has Weyl group $W_0$, and has an even diagram
+in each simple factor. In a factor with $N$ positive roots and
+$n$ positive roots of grade zero, the orbit dimension is $2(N-n)$
+by comparison of highest and zero weights in the adjoint module.
+The Atlas tables exclude all four pairs. The only even diagrams
+at dimensions $40$ in $F_4$ and $208$ in $E_8$ have zero type
+$A_2+A_1$ and $A_4+A_3$ respectively. There are no even diagrams
+at $104$ in $E_7$ or $218$ in $E_8$. See the reply, Appendices B--E,
+for the complete parabolic column comparison, including the
+nonintegral case. This does not discharge the separate hypotheses
+for equality in Counting Theorem~5.3.
+
 
 \section{Identifying the surviving labels}
 
@@ -353,6 +827,59 @@ would leave open linear relations among the images.
   (7.2) uses only the one-sided cell bounds.
 \end{proof}
 
+\begin{proposition}[No loss of multiplicity in the six classical series]
+  \label{prop:cc_classical_zero}
+  \lean{BMSZ.Counting.Continuation.Catalogue.tests_of_cutoff, BMSZ.Counting.Continuation.Catalogue.active_one}
+  \lean{BMSZ.Counting.Continuation.Catalogue.zero_loss, BMSZ.Counting.Continuation.Catalogue.classical_sum}
+  \leanok
+  \uses{def:cc_catalogue, prop:cc_thin, thm:direct_cell}
+  Let the infinitesimal character come from a dual orbit in one
+  of the six classical series. Assume only the forward implication
+  from the orbit cutoff to the symbol tests on active labels,
+  with the restriction data of Definition~\ref{def:cc_catalogue}.
+  For every multiplicity function $m$ the sum of
+  $m_\sigma(d_\sigma-1)$ over active labels is zero.
+  With the converse implication the weighted sum over the
+  cutoff equals the unweighted sum over the computed labels.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The embedding bounds the positive stabilizer multiplicity
+  by the joint multiplicity, which is zero or one. Each summand
+  therefore vanishes. For the second claim identify the active
+  labels using Proposition~\ref{prop:cc_thin} and reindex.
+\end{proof}
+
+\begin{theorem}[Counting, Theorems 2.20 and 2.27 from weighted specialization]
+  \label{thm:cc_classical_route}
+  \lean{BMSZ.Counting.Continuation.Catalogue.upper_7_1, BMSZ.Counting.Continuation.Catalogue.weighted_7_1}
+  \lean{BMSZ.Counting.Continuation.Catalogue.upper_8_7, BMSZ.Counting.Continuation.Catalogue.upper_2_27, BMSZ.Counting.Continuation.Catalogue.exact_2_27}
+  \lean{BMSZ.Counting.Continuation.Catalogue.empty_2_20, BMSZ.Counting.Continuation.Catalogue.reduction_2_20}
+  \leanok
+  \uses{thm:cc_cut_count, prop:cc_classical_zero, cor:cell_main, cor:classical_label_count}
+  Assume evaluation on the wall, the support filtration, the
+  classical cutoff identification and the individual Cartan
+  comparisons. Then the number of classes is at most the
+  number of indices in Corollary~8.7. At good parity this
+  gives the bound in Theorem~2.27, with equality under the
+  cell compatibility assumption. At arbitrary parity the
+  upper bound alone gives emptiness in the non-relevant case.
+  For a relevant parabolic, assume the counts of the two Levi
+  factors, the two injections in Section~9 and diagram (9.5).
+  Then the induction map is a bijection.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Proposition~\ref{prop:cc_classical_zero} to the weighted
+  inequality of Theorem~5.3. With cell compatibility apply it
+  to the equality as well. This gives (7.1) in the published
+  edition, numbered (7.2) in v4. Use the Cartan comparison,
+  the Pieri indices and Corollary~\ref{cor:classical_label_count}.
+  In the relevant case (9.5) makes induction a composite of two
+  injections. The upper bound is the product of the two source
+  cardinalities, so the map is surjective by finiteness.
+\end{proof}
+
 The packet comparison in Proposition~\ref{prop:matrix_packet_cells}
 constructs the two filtrations from the partition into cells,
 the generator matrices and the associated variety subspace.
@@ -361,3 +888,72 @@ highest weight classification, the edge rules, the classical
 connectivity and separation theorems, and existence of weak
 Vogan duals remain classical inputs.
 The Lean argument uses no assumed value of the packet cardinality.
+
+\section{Using only one direction of the orbit test}
+
+\begin{proposition}[The classical counting inequality]
+  \label{prop:cc_one_sided}
+  \lean{BMSZ.Counting.Continuation.Catalogue.in_cell, BMSZ.Counting.Continuation.Catalogue.intoCell}
+  \lean{BMSZ.Counting.Continuation.Catalogue.cartanBound, BMSZ.Counting.Continuation.Catalogue.cell_bound}
+  \lean{BMSZ.Counting.Continuation.Catalogue.weighted_bound, BMSZ.Counting.Continuation.Catalogue.bound_of_cartan}
+  \lean{BMSZ.Counting.Continuation.Catalogue.weak_8_7, BMSZ.Counting.Continuation.Catalogue.weak_2_27}
+  \lean{BMSZ.Counting.Continuation.Catalogue.weak_empty, BMSZ.Counting.Continuation.Catalogue.weak_2_20}
+  \leanok
+  \uses{prop:cc_classical_zero, thm:cc_cut_count, cor:cell_main, cor:classical_label_count}
+  Assume weighted specialization and the filtration inequality.
+  On each active label require the forward symbol tests of
+  Proposition~\ref{prop:cc_classical_zero} and bound the multiplicity
+  in coherent continuation by the corresponding Cartan summand.
+  Then the size of the packet is at most the number of indices in
+  Corollary~8.7. This proves emptiness off the relevant signatures.
+  On a relevant signature, an injective normalized induction from
+  two finite sets of sizes at least the respective numbers of
+  linear and residual indices must be bijective.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Each active stabilizer multiplicity equals one. The trace test
+  fixes the branch and the label map gives an injection into the
+  cell. Reindex the partial sum along this injection. The fibre
+  cardinalities bound its summands, and the omitted terms are
+  nonnegative. The full sum counts the indices of Corollary~8.7.
+  Apply the Levi bijection for relevant signatures. The lower
+  bound supplied by the two sets and the induction map then
+  agrees with the upper bound. Neither the converse symbol
+  implication nor the equality case of Theorem~5.3 is needed.
+\end{proof}
+
+\begin{theorem}[Combining the inequality with the corrected construction]
+  \label{thm:cc_joint_packets}
+  \lean{BMSZ.Construction.Packets, BMSZ.Construction.Packets.upper, BMSZ.Construction.count_and_exhaust}
+  \lean{BMSZ.Counting.Continuation.Catalogue.joint_classification}
+  \lean{BMSZ.Construction.PrintedD.missed, BMSZ.Construction.PrintedD.misses_class}
+  \leanok
+  \uses{prop:cc_one_sided, lem:clifford_upper, lem:howe_inj, prop:printed_D_map}
+  Let $N$ be the good-parity label count of Theorem~2.27 and $d$ the
+  number of final determinant choices. Write $U$ and $X$ for the
+  finite packets of Counting and Construction respectively.
+  Take the same packet if $d=1$ and the Clifford comparison if
+  $d=2$. Assume the corrected lifts land in $X$ and fulfil
+  Definition~\ref{def:howe_input}. Under the hypotheses of
+  Proposition~\ref{prop:cc_one_sided} the corrected map is bijective,
+  $|U|=N$ and $|X|=d|U|$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The marked cycle comparison and Howe uniqueness give the
+  injection of Lemma~\ref{lem:howe_inj} without using a count.
+  Hence
+  \[
+     dN\ \le\ |X|\ \le\ d|U|\ \le\ dN .
+  \]
+  Use $d>0$ and finiteness. This argument does not assume either
+  of the two cardinality equalities. It does require the actual
+  representation and cycle comparisons for the corrected lifts.
+
+  For the printed map of Proposition~\ref{prop:printed_D_map},
+  any injection on the same finite source into the ambient set
+  has at least one value outside the printed image. Otherwise
+  choosing preimages gives an injective self-map of the finite
+  source. That self-map is surjective, contradicting the collision.
+\end{proof}
