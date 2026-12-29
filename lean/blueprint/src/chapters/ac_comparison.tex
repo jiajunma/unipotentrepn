@@ -1067,6 +1067,48 @@ Issue 16 records the applications to Sections 8 and 10.
   the slice give the commutation assertion.
 \end{proof}
 
+\begin{lemma}[Nilpotence on the graded origin]
+  \label{lem:ac_rees_graded_cone}
+  \lean{BMSZ.AC.Rees.leading_term, BMSZ.AC.Rees.graded_separation, BMSZ.AC.Rees.symbol_power, BMSZ.AC.Rees.high_power, BMSZ.AC.Rees.invariant_radical, BMSZ.AC.Rees.nilpotent_support, BMSZ.AC.Rees.operators, BMSZ.AC.Rees.positiveDegrees, BMSZ.AC.Rees.separated_of_positive, BMSZ.AC.Rees.graded_cone}
+  \leanok
+  \uses{lem:ac_rees_compact_cut, def:ac_rees_reading}
+  Let $X$ be a rational equivariant module finite over the
+  slice ring, with finite compact multiplicities. Suppose its
+  nonnegative degree projections separate vectors and multiplication
+  by any linear coordinate raises degree by one. Then every point
+  $x$ of its support satisfies $x^{\dim V}=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $\mathfrak m$ for the point ideal of zero. If all components
+  below $n$ vanish then on the $n$th component multiplication by a
+  polynomial acts by its constant term. Thus $\mathfrak m^n X$ has
+  no components below $n$ and the power filtration is separated.
+  Each conjugation invariant vanishing at zero lies in the radical
+  of the annihilator by the compact multiplicity lemma. At a support
+  point its value is zero. Apply this to the difference of the
+  characteristic polynomial at an arbitrary scalar and its value
+  at the zero matrix. Cayley--Hamilton gives the stated bound,
+  including dimension zero.
+\end{proof}
+
+\begin{theorem}[Comparison with a graded ordinary origin]
+  \label{thm:ac_rees_graded}
+  \lean{BMSZ.AC.Rees.graded_specialization}
+  \leanok
+  \uses{lem:ac_rees_graded_cone, thm:ac_rees_homogeneous}
+  For the rational two-parameter module, finiteness over the slice,
+  finite compact multiplicities and the degree conditions on the
+  ordinary quotient suffice for equality of support and simultaneous
+  realization of all homogeneous top fibres.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Rationality descends to the ordinary origin quotient. Apply the
+  graded cone lemma there before removing any parameter torsion.
+  This supplies the required power bound for the homogeneous comparison.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}

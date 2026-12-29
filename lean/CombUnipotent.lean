@@ -7584,6 +7584,16 @@ import CombUnipotent.AC.ReesPowerSpan
 import CombUnipotent.AC.ReesUniformPower
 import CombUnipotent.AC.ReesHighDegree
 import CombUnipotent.AC.ReesInvariantOperator
+import CombUnipotent.AC.ReesLeading
+import CombUnipotent.AC.ReesGradedSeparation
+import CombUnipotent.AC.ReesSymbolPower
+import CombUnipotent.AC.ReesHighPower
+import CombUnipotent.AC.ReesInvariantRadical
+import CombUnipotent.AC.ReesAdmissibleSupport
+import CombUnipotent.AC.ReesGroupOperators
+import CombUnipotent.AC.ReesSliceDegree
+import CombUnipotent.AC.ReesGradedCone
+import CombUnipotent.AC.ReesGradedComparison
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
