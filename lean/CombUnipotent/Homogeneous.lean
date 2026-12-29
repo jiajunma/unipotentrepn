@@ -191,3 +191,9 @@ import CombUnipotent.Homogeneous.DeterminantFibre
 import CombUnipotent.Homogeneous.DeterminantData
 import CombUnipotent.Homogeneous.DeterminantSquare
 import CombUnipotent.Homogeneous.DeterminantTransfer
+import CombUnipotent.Homogeneous.RatioCharacter
+import CombUnipotent.Homogeneous.VacuumDatum
+import CombUnipotent.Homogeneous.VacuumEquivalence
+import CombUnipotent.Homogeneous.VacuumPoints
+import CombUnipotent.Homogeneous.VacuumTransfer
+import CombUnipotent.Homogeneous.VacuumComposition
