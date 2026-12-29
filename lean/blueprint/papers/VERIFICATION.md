@@ -859,6 +859,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | OA1 | 6445ff9a86 | 8 | 13 | JAMS 9.5, S1. The kernel and cokernel index is additive for composable maps with the six specified modules in the domain of additivity. No splitting assumption. Jobs 4892918 and 4892930. Independence of comparisons and descent to the actual support are still open. |
 | JCC1 | 038631c27b | 2 | 10 | JAMS Theorem 2.1, #354 for #322. The zero Cartan coordinate puts the full standard group in its compact subgroup at real rank zero. The original Casselman–Wallach action then has an invariant positive definite form. The exact reduction retains every positive-rank case and both parity ranges. No packet registration or ideal comparison is an input. Fresh job 4892964 and ledger 4893009. |
 | OA2 | 12cac51030 | 10 | 20 | JAMS 9.5, S1. Open isomorphisms compose for subquotient-closed classes with extensions inside the ambient class. Both base-change projections and the elementary index values are proved. Job 4893001. The scalar argument, comparison independence and support descent remain open. |
+| OA3 | 9fb2881f26 | 9 | 12 | JAMS 9.5, S1. The two-index comparison is additive under composition of spans, with uniqueness conditional on agreement up to an automorphism off the closed complement. Job 4893083. The fibre argument and the filtration retraction remain open. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
