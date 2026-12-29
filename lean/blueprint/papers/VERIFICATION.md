@@ -1332,6 +1332,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | WZ5 | 7c36deee | 3 | 10 | Three additional dependent modules for the compact cycle comparison entered during WZ4. Reviewed the new applications without replaying unaffected targets. Fresh job 4894926, paired sources 4895020 and ledger 4895343. |
 | WZ6 | 363f1b66 | 344 | 1350 | The removal of howePairs, howeBilinear and howeClosure in #391 changed the imports of all 344 modules reviewed in WZ1–WZ5. Rechecked the 1350 distinct declarations once, retaining 11 statement checks. Fresh job 4895339, paired sources 4895332 and ledger 4895764. |
 | WZ7 | 6bc876a8 | 43 | 159 | New transitive dependents in real Howe through CenterApplication and JAMSRealTwo. Fresh job 4895532, paired sources 4895527 and ledger 4895771. |
+| WZ8 | b4eeea8e | 387 | 1509 | After upstream moved the quaternionic line and oscillator tangent definitions and revised parabolic, chart and distribution dependencies, rechecked the same 1509 declarations including 11 specifications. The first build on 4895783 failed before replay. Fresh job 4895878, paired sources 4895779 with unchanged owners, ledger 4896149. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
