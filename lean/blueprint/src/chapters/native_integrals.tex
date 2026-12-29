@@ -97,3 +97,55 @@ arbitrary positive constants.
   Corollary~\ref{cor:spherical_hls}. That corollary also handles
   general groups equipped with a unimodular Iwasawa decomposition.
 \end{proof}
+
+\section{The reversed summand and the star integral}
+
+\begin{lemma}[Restriction of the spherical function, JAMS 7.1]
+  \label{lem:native_restriction}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.standardBlock, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.System.coord_embed, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.System.polarPsi_eq, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.System.lemma_7_1}
+  \leanok
+  \uses{lem:native_radial,lem:ten_blocks,thm:sharp_embedding,lem:actual_restriction}
+  Fix $V_{\dot s}=V_{s'}^-\oplus V_{s''}$ and let $j$ be the
+  inclusion of the first block, with $G_{s'}$ identified with
+  $G_{s'}^-$ as in (7.2). Then $\Psi_{\dot s}\circ j=\Psi_{s'}$
+  and $\Xi_{\dot s}\circ j$ is $N''$-bounded on $G_{s'}$.
+  This includes inclusions between different orthogonal types.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The signature equations reverse the two indices of the first
+  summand. Choose the commuting lifts of the block inclusions once.
+  In every power of the positive Gram operator the identity block
+  contributes $N''$ to the trace. Uniqueness from the moments
+  therefore gives the absolute Cartan coordinates of the first
+  block, padded with zeros. The defining product is unchanged.
+  Restrict the ambient spherical estimate along this padding and
+  apply Definition 6.5 on the smaller group.
+\end{proof}
+
+\begin{lemma}[The bilinear form in (7.4), JAMS 7.3]
+  \label{lem:native_star}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.System.star, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.System.lemma_7_3}
+  \leanok
+  \uses{lem:native_restriction,lem:restricted_integral,thm:matrix_integral}
+  Suppose the strongly continuous actions $\pi'$ and $\dot\pi$
+  have coefficient bounds of orders $\mu$ and $\eta$ with
+  $\mu+\eta>-N''$. For any Haar measure on $G_{s'}$ the integral
+  \[
+    \int_{G_{s'}}\langle\pi'(g)x,u\rangle
+        \langle\dot\pi(j(g))y,v\rangle\,dg
+  \]
+  converges absolutely. It is jointly continuous and multilinear,
+  and extends to a continuous bilinear form on the two completed
+  projective tensor products.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the two polynomial controls before restriction. Evaluating
+  the bounds at the identity gives continuous pairings. Continuity
+  of the block inclusion gives measurable products. The two
+  spherical estimates leave the strictly positive exponent
+  $\mu+\eta+N''$ for the radial Haar integral. The tensor estimate
+  is uniform in the four vectors. Evaluating the resulting form
+  on two pure tensors recovers the displayed integral.
+\end{proof}
