@@ -230,3 +230,71 @@ from a single map in the corrected polarization.
   the matrix action. Pass to the complex spans by linearity and
   evaluate the second rank formula.
 \end{proof}
+
+\begin{theorem}[The double geometric weak cycle on (4.9)]
+  \label{thm:hom_double_all}
+  \lean{BMSZ.Homogeneous.fullWeak, BMSZ.Homogeneous.weakAtom, BMSZ.Homogeneous.cycle_expansion}
+  \lean{BMSZ.Homogeneous.fullWeak_extend, BMSZ.Homogeneous.fullWeak_expansion}
+  \lean{BMSZ.Homogeneous.DoubleMap, BMSZ.Homogeneous.DoubleGeometric, BMSZ.Homogeneous.double_geometric_exists}
+  \lean{BMSZ.Homogeneous.path_weight}
+  \lean{BMSZ.Homogeneous.induced_expansion}
+  \lean{BMSZ.Homogeneous.sum_matrix, BMSZ.Homogeneous.weak_of_ranks}
+  \lean{BMSZ.Homogeneous.DoubleGeometric.rank, BMSZ.Homogeneous.DoubleGeometric.opposite, BMSZ.Homogeneous.double_weak}
+  \lean{BMSZ.Homogeneous.test_member, BMSZ.Homogeneous.sum_double_tests, BMSZ.Homogeneous.double_tests}
+  \lean{BMSZ.Homogeneous.double_tests_opposite}
+  \leanok
+  \uses{lem:hom_double_count,lem:hom_double_fixed}
+  Retain the good descent, partition, size and signature
+  conditions of Lemma~\ref{lem:hom_double_count}. Use the classical
+  covers at the source and target. For each prescribed signature
+  take the two geometric maps through the same intermediate space,
+  with opposite intermediate vacuum characters. For $x$ in the
+  matching sector of the complex group in (4.9), put $x_i=x$
+  except at the second determinant test, where
+  $x_i=x\otimes\det$. Then
+  \[
+    \sum_i\operatorname{wk}(L_iD_i x_i)
+      = r\,\operatorname{Ind}_{\kappa}(\operatorname{wk}x)
+         \quad\text{in }\mathbf C\otimes_{\mathbf Z}\mathbf Z[\mathrm{SYD}].
+  \]
+  Here $r=2$ in $B,D$ and $r=1$ otherwise. On the opposite
+  sector each geometric term vanishes. The assertion on that
+  sector makes no comparison with induction.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The geometric maps exist on each given intermediate space.
+  Expand the source weak cycle in its signed point classes.
+  At a target index, uniqueness of the predecessor at fixed
+  signature gives the incidence coefficient of each source
+  rank by Lemma~\ref{lem:hom_double_fixed}. Interchange the
+  finite sums and apply Lemma~\ref{lem:hom_double_count},
+  using its support assertion for the expansion on the target.
+  Linearity separates the two tests at a common signature. The
+  second assertion follows before summation.
+\end{proof}
+
+\begin{lemma}[Application to a thickened source]
+  \label{lem:hom_double_associated}
+  \lean{BMSZ.Homogeneous.symbol_kernel, BMSZ.Homogeneous.symbol_genuine, BMSZ.Homogeneous.term_matching}
+  \lean{BMSZ.Homogeneous.associatedClass, BMSZ.Homogeneous.associatedClass_matching, BMSZ.Homogeneous.fullWeak_associated}
+  \lean{BMSZ.Homogeneous.double_associated}
+  \leanok
+  \uses{thm:hom_double_all}
+  For a valid symbol with compact action and full algebraic
+  extension as in the cycle construction, its complex associated
+  class lies in the matching sector. In
+  Theorem~\ref{thm:hom_double_all} one can replace its weak
+  class by the extension to complex coefficients of any reading
+  of the ranks of that symbol.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Algebraicity after the vacuum twist determines the original
+  action on the kernel of the cover. Descend this identity to
+  every point fibre. Filter by the powers of the defining ideal
+  until zero. Each successive layer is reduced along the bound,
+  so its class is a sum of the matching fibre classes. Add
+  the layers and extend scalars. The integral rank map reads
+  these same layers, and all sufficiently long readings coincide.
+\end{proof}
