@@ -18,7 +18,6 @@ variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     [H : BMSZ.LocalAssumptions.RootAndCentre R]
     [V : BMSZ.LocalAssumptions.HighestCharacters Z]
     [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-    [Top : BMSZ.LocalAssumptions.VermaTop Z]
     [BG : BMSZ.LocalAssumptions.ProjectiveReal Z P U c]
     [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
     (q : Q.Q) (hd : R.DominantWeight (lam+q.val))
@@ -26,7 +25,7 @@ variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
 
 variable [Fintype (R.integralGroup lam)]
 
-include W N Top BG hd hu in
+include W N BG hd hu in
 theorem lift_test (i : labels X c lam q) (h : Z.ideal (lam+q.val) u.val ≤ (X.obj i.val).M.ann)
     (x : Coh (U.product.system c.χ lam)) (e : x.val q = irrBasis J i.val)
     (v : R.integralGroup lam)
@@ -50,7 +49,7 @@ theorem lift_test (i : labels X c lam q) (h : Z.ideal (lam+q.val) u.val ≤ (X.o
 
 variable [Fintype (Q.wall lam q)]
 
-include W N Top BG hd hu in
+include W N BG hd hu in
 /-- All lifts work, including those which are virtual at regular parameters. -/
 theorem measured (i : labels X c lam q) (h : Z.ideal (lam+q.val) u.val ≤ (X.obj i.val).M.ann)
     (x : Coh (U.product.system c.χ lam)) (e : x.val q = irrBasis J i.val) :

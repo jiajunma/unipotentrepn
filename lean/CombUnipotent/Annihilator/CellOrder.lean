@@ -17,7 +17,6 @@ variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Wei
   [H : BMSZ.LocalAssumptions.HighestCharacters Z]
   [N : BMSZ.LocalAssumptions.VermaNumbers Z]
   [W : BMSZ.LocalAssumptions.WallNumbers Z Q]
-  [Top : BMSZ.LocalAssumptions.VermaTop Z]
   [Tw : BMSZ.LocalAssumptions.Twisting Z]
   [BG : BMSZ.LocalAssumptions.ProjectiveHigh Z P c]
 
@@ -29,7 +28,7 @@ def idealSpan (J : {J // PrimitiveAt (c.χ (lam+q.val)) J}) :
     Submodule ℂ (Coh (P.system c.χ lam)) :=
   Z.leftSpan P c lam (Z.cellLabel P c lam q (Z.idealCell P c lam q hd J))
 
-omit N W Top Tw BG D₀ in
+omit N W Tw BG D₀ in
 theorem leftSpan_eq {u v : R.weyl} (h : v ∈ Z.leftCell P c lam u) :
     Z.leftSpan P c lam u = Z.leftSpan P c lam v := by
   apply le_antisymm
