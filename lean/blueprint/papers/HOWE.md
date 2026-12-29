@@ -286,6 +286,19 @@ the predecessor is simple and unitarizable with the required
 bound. The tests remain separate obligations for the full
 simplicity assertion of Theorem 10.9. See [#185](https://github.com/jiajunma/unipotentrepn/issues/185).
 
+For [#243](https://github.com/jiajunma/unipotentrepn/issues/243), a
+[common polynomial moment](../../CombUnipotent/Howe/CompactMoment.lean)
+and the [Fock evaluation](../../CombUnipotent/Howe/CompactFock.lean)
+give a [continuous left inverse](../../CombUnipotent/Howe/CompactSurjection.lean)
+on a single column of pure tensors, compatible with the
+[integral quotient](../../CombUnipotent/Howe/CompactIntegralColumn.lean).
+The exact [polarization test](../../CombUnipotent/Howe/CompactPolarization.lean)
+is sufficient for nonvanishing. For a
+[painted compact step](../../CombUnipotent/Howe/CompactStep.lean)
+this gives the tests when the tail already passes.
+[Two rows](../../CombUnipotent/Howe/CompactTwo.lean) with compact source
+satisfy this size condition except for equal rows with target of type M.
+
 ## Iterated integral quotients
 
 The auxiliary [iteration](../../CombUnipotent/Howe/IterateRelation.lean)
@@ -943,3 +956,19 @@ realization identities. It applies even when the quotient vanishes.
 Both scalar towers and commutation of the two polynomial actions
 follow from the prescribed substitutions. For [#50](https://github.com/jiajunma/unipotentrepn/issues/50)
 the chain condition still to prove is descending.
+
+### HW33. Restricting finite compact multiplicities
+
+For [#238](https://github.com/jiajunma/unipotentrepn/issues/238) use the
+preimage of the real compact form of the entire complex covering group.
+[Density on both sheets](../../CombUnipotent/Howe/SheetDensity.lean)
+detects [stable subspaces and intertwiners](../../CombUnipotent/Howe/SheetSubspaces.lean).
+The argument allows both central characters in one module.
+[Finite compact multiplicities](../../CombUnipotent/Howe/CompactTests.lean)
+are equivalent to the condition on images in the spectral argument of
+[#60](https://github.com/jiajunma/unipotentrepn/issues/60).
+For [restriction](../../CombUnipotent/Howe/SheetTests.lean) use a minimal
+kernel among maps from a fixed test to restrictions of rational modules.
+Every map from that test to the given rational module then factors through
+the same finite-dimensional rational quotient. This applies to arbitrary
+finite-dimensional tests. It does not require extending the test itself.
