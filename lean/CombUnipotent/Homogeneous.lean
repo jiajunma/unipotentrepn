@@ -273,3 +273,7 @@ import CombUnipotent.Homogeneous.EqualColumnsLift
 import CombUnipotent.Homogeneous.UniqueComplexLift
 import CombUnipotent.Homogeneous.SecondGeometric
 import CombUnipotent.Homogeneous.Lemma104
+import CombUnipotent.Homogeneous.DoubledCovers
+import CombUnipotent.Homogeneous.DoubleLifts
+import CombUnipotent.Homogeneous.DoublingStep
+import CombUnipotent.Homogeneous.GeometricSteps
