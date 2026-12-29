@@ -2509,6 +2509,16 @@ import CombUnipotent.Theory.JAMSGramPath
 import CombUnipotent.Theory.JAMSCompactPart
 import CombUnipotent.Theory.JAMSLiftPath
 import CombUnipotent.Theory.JAMSZeroUnitary
+import CombUnipotent.Theory.JAMSCircleWinding
+import CombUnipotent.Theory.JAMSCircleWindingProofs
+import CombUnipotent.Theory.JAMSCircleWindingIdentities
+import CombUnipotent.Theory.JAMSCircleMatrix
+import CombUnipotent.Theory.JAMSCircleMatrixProofs
+import CombUnipotent.Theory.JAMSCircleMatrixIdentities
+import CombUnipotent.Theory.JAMSScalarCircle
+import CombUnipotent.Theory.JAMSScalarCircleAction
+import CombUnipotent.Theory.JAMSScalarCoordinates
+import CombUnipotent.Theory.JAMSOddGenuine
 import CombUnipotent.Theory.JAMSPeriodFlux
 import CombUnipotent.Theory.JAMSPeriodFluxProofs
 import CombUnipotent.Theory.JAMSPeriodFluxIdentities
