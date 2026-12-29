@@ -2511,6 +2511,17 @@ import CombUnipotent.Theory.JAMSSplitTransport
 import CombUnipotent.Theory.JAMSRealTransport
 import CombUnipotent.Theory.JAMSRealSingular
 import CombUnipotent.Theory.JAMSRealTwo
+import CombUnipotent.Theory.JAMSCayleyEntries
+import CombUnipotent.Theory.JAMSCayleyEntriesProofs
+import CombUnipotent.Theory.JAMSCayleyEntriesIdentities
+import CombUnipotent.Theory.JAMSCayleyCoordinates
+import CombUnipotent.Theory.JAMSCayleyCoordinatesIdentities
+import CombUnipotent.Theory.JAMSCayleyCoordinatesProofs
+import CombUnipotent.Theory.JAMSCayleyDiagonal
+import CombUnipotent.Theory.JAMSCayleyDiagonalProofs
+import CombUnipotent.Theory.JAMSCayleyDiagonalIdentities
+import CombUnipotent.Theory.JAMSCayleyForms
+import CombUnipotent.Theory.JAMSCayleyImage
 import CombUnipotent.Theory.JAMSCompactSignature
 import CombUnipotent.Theory.JAMSCompactSignatureProofs
 import CombUnipotent.Theory.JAMSDefinite
