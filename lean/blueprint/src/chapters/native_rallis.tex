@@ -3546,3 +3546,64 @@ of coinvariants have the Hausdorff quotient topology.
   Apply the graph norm construction to a seminorm from continuity
   of the pairing and take the Hilbert completion.
 \end{proof}
+
+\begin{lemma}[The compact derivatives determine the topology]
+  \label{lem:native_rallis_reductive_topology}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.ExactCost.controlled, BMSZ.Analysis.OpenCell.Reductive.local_bound, BMSZ.Analysis.OpenCell.Reductive.diagonal_bound}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.split_bound}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.compact_test, BMSZ.Analysis.OpenCell.Reductive.laplace_test, BMSZ.Analysis.OpenCell.Reductive.split_test}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.first_test}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.compactLine, BMSZ.Analysis.OpenCell.Reductive.line_direction, BMSZ.Analysis.OpenCell.Reductive.motion_derivative}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.compact_word}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.product_test, BMSZ.Analysis.OpenCell.Reductive.compact_next}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.compact_topology}
+  \leanok
+  \uses{lem:native_rallis_reductive_bound,lem:native_rallis_reductive_placement}
+  On either representation, let $p$ be a continuous Hilbert
+  norm with cost $e^{m\ell(g)}$ and bounded Casimir. Every
+  continuous seminorm is bounded by a constant times the
+  maximum of finitely many $p$-seminorms of compact derivatives.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The length bound gives a local estimate $1+C|t|$ on each
+  one-parameter subgroup of the chosen basis. Differentiate
+  the diagonal matrix coefficient and polarize. Summing over
+  noncompact directions gives an energy bound in terms of $p$
+  and the compact sum of squares, using the Casimir estimate.
+  Commute first derivatives through arbitrary compact words by
+  the bracket formula. The family controlled by compact words
+  satisfies the differential cofinality criterion. Uniqueness of
+  the continuous generators identifies the words with derivatives
+  along one-parameter subgroups of $K$.
+\end{proof}
+
+\begin{theorem}[The smooth embedding lemma, JAMS Lemma 7.8, p. 44]
+  \label{thm:native_rallis_reductive_surjectivity}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.flip_pair, BMSZ.Analysis.OpenCell.Reductive.dual_cost, BMSZ.Analysis.OpenCell.Reductive.dual_casimir}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.metric_pair}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.small_model}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.lemma_7_8}
+  \leanok
+  \uses{lem:native_rallis_reductive_topology,lem:native_rallis_reductive_placement,thm:open_closure_equiv}
+  Use a real reductive group in Cartan coordinates as above.
+  Let $E,H$ be contragredient Casselman--Wallach representations
+  with pairing $B$. Let $F$ be a smooth Fr\'echet representation
+  paired continuously, invariantly and nondegenerately with $H$
+  by $C$. If a continuous linear map $\varphi:E\to F$ satisfies
+  $C(\varphi x,y)=B(x,y)$ for every $x,y$, then $\varphi$ is
+  an equivariant topological isomorphism. On $F$ it suffices to
+  assume continuous orbits and weak $C^2$ regularity along all
+  one-parameter subgroups.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Realize $H$ in the Hilbert completion of $E$ by Riesz
+  representation. The paired actions have the same translation
+  cost by symmetry of the length. Transfer the Casimir bound
+  through the pairing using the dense image of $E$ and the
+  transpose formula. Apply compact recovery on both sides.
+  The isometry on $K$, admissibility and separation of compact
+  points give the compact comparison. With the pairings flipped
+  its equivalence is the prescribed map on every vector.
+\end{proof}
