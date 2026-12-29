@@ -419,6 +419,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RIM2 | 8ea4d9aeaa | 5 | 25 | Rechecked all 25 previously recorded declarations in five concurrent downstream modules from AV31 and AV33 after removing the RootImages assumption. No new registered input. Other registered inputs remain separate. |
 | RLI1 | 411f628be4 | 6 | 6 | All positive roots on the full reductive Cartan have an inner Lie lift. Enveloping automorphisms and simple root denominators are proved. Localization remains in #69. |
 | RG2 | 997e5f6783 | 5 | 11 | Proved finiteness on the full Cartan dual using the coroot transport and finite tuples of signed roots. RootGeometry still requires regularity, a dominant shift, freeness and integral stabilizers. |
+| RG3 | 78f3d1853f | 4 | 9 | Proved regularity of the sum of positive roots and regular dominant root-lattice shifts for arbitrary complex weights. Freeness and integral stabilizers remain in RootGeometry. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
