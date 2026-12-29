@@ -130,6 +130,20 @@ This proves [#105](https://github.com/jiajunma/unipotentrepn/issues/105).
 For a source missing this type, [joint harmonics](../../CombUnipotent/Howe/Harmonics.lean)
 provide the higher-degree argument.
 
+## Comparison of integral lifts
+
+In [#115](https://github.com/jiajunma/unipotentrepn/issues/115),
+[matching compact finite functionals](../../CombUnipotent/Analysis/ThetaCompactDual.lean)
+gives equality of the left radicals for any two smooth duals and Haar
+normalizations with fixed source and oscillator. This comparison needs
+no simplicity assumption. [The integral head](../../CombUnipotent/Analysis/ThetaIntegralHead.lean)
+uses the all-rank open quotient result to identify the kernel of the
+projection for a simple source with a nonzero positive integral lift.
+[The creation word test](../../CombUnipotent/Analysis/ThetaDiagonal.lean)
+allows a prescribed invariant source form and a prescribed nonzero
+compact finite vector. Finding a strictly positive coefficient for a
+particular row of the tower is a further nonvanishing problem.
+
 ## Compact averages and closed relations
 
 [Coefficient](../../CombUnipotent/Howe/Coefficient.lean) produces a
