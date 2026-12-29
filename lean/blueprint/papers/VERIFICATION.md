@@ -446,6 +446,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RG5 | 303b96c9df | 5 | 20 | Affine mirrors on the full dual, coroot signs, integral transport, recentering and root translations (#28) |
 | RG6 | d979b7d445 | 6 | 17 | Real projections, shift bounds, scaled transport, finiteness and separation of complex wall tests (#28) |
 | RG7 | d765f93f2b | 3 | 7 | Incident systems, integral stabilizer, regular freeness and all five root geometry properties for reductive flags (#28) |
+| CC5 | 3bee549e3b | 2 | 8 | Stability under the operators, skew restriction, parity models and their actual triples in all form types (#135) |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
