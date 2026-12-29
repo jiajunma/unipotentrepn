@@ -4987,3 +4987,4 @@ import CombUnipotent.Analysis.ConvergentLift
 import CombUnipotent.Analysis.ConvergentDouble
 import CombUnipotent.CountingProof.CMImageTotal
 import CombUnipotent.CountingProof.QuaternionicPaperImage
+import CombUnipotent.CountingProof.WeylInduction

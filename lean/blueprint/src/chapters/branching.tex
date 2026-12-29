@@ -860,3 +860,33 @@ $u_M(g)=\prod_{i\in M}\epsilon_i(g)$.
   formula give the first case. If $g=0$ the map $\iota$ itself
   is bijective, so there is only one trace.
 \end{proof}
+
+\section{Induced modules in Lemma 8.4}
+
+\begin{lemma}[A map on one or two cosets]
+  \label{lem:weyl_ind_cosets}
+  \lean{BMSZ.Counting.Induction.relation, BMSZ.Counting.Induction.descend, BMSZ.Counting.Induction.descend_mk, BMSZ.Counting.Induction.ext, BMSZ.Counting.Induction.extend, BMSZ.Counting.Induction.extend_mk}
+  \lean{BMSZ.Counting.Induction.certify, BMSZ.Counting.Induction.full, BMSZ.Counting.Induction.full_mk, BMSZ.Counting.Induction.two, BMSZ.Counting.Induction.two_mk}
+  \leanok
+  Let $i:H\to G$ and let $j:V\to W$ intertwine $\sigma$ with
+  the restriction of $\rho$. Suppose $i(H)$ and $i(H)t^{-1}$
+  cover $G$. If $(x,y)\mapsto jx+\rho(t)jy$ is bijective, then
+  \[
+    [g,v]\longmapsto \rho(g^{-1})jv
+    \quad\text{identifies}\quad
+    \operatorname{Ind}_i \sigma \simeq \rho.
+  \]
+  For surjective $i$ one has the same conclusion with $\sigma$
+  the restriction of $\rho$ and $j$ the identity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the coinvariant presentation the relations are
+  $[i(h)g,\sigma(h)v]=[g,v]$. They imply that the displayed
+  assignment is well defined. Right translation by the inverse
+  gives the action of $G$ on the generators, so it intertwines.
+  Write $w=jx+\rho(t)jy$ and return $[1,x]+[t^{-1},y]$.
+  This is a right inverse and is a left inverse on both coset
+  representatives, hence on all generators. For a surjection
+  return $[1,w]$.
+\end{proof}
