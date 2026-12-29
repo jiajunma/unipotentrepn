@@ -6629,6 +6629,7 @@ import CombUnipotent.AC.CartanEstimate
 import CombUnipotent.AC.FilteredLift
 import CombUnipotent.AC.NilpotentLift
 import CombUnipotent.AC.LiftMultiplicity
+import CombUnipotent.AC.RealizedLength
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.Open
