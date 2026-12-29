@@ -2466,3 +2466,44 @@ are constants in $B$ by HW101. If these and the two parameters
 generate the scalar algebra, [semisimple_symbol_finite](../../CombUnipotent/LeviExtension/EffectiveTheorem.lean)
 proves [CF3](ac/compact-generation.md#cf3-a-finite-set-of-covariant-generators)
 on the whole effective module for [#580](https://github.com/jiajunma/unipotentrepn/issues/580).
+
+### HW106. Effective and Laurent scalars
+
+[The action on the source](../../CombUnipotent/LeviExtension/EffectiveQuotient.lean)
+descends to the quotient by its annihilator.
+[The Laurent extension](../../CombUnipotent/LeviExtension/EffectiveLaurent.lean)
+adjoins two inverse elements. The original module and its scalar
+extension are finite over their respective rings, and the two
+generation tests on the coefficient algebra in HW105 hold.
+
+### HW107. From linear variables to the target algebra
+
+[A stable complex space](../../CombUnipotent/LeviExtension/EffectiveStable.lean)
+inherits the pointwise module structure from stability under the
+individual entries and parameters. [At one](../../CombUnipotent/LeviExtension/EffectiveCoordinates.lean)
+the polynomial action by the linear forms surjects onto this
+algebra. [Pullback](../../CombUnipotent/LeviExtension/EffectivePullback.lean)
+along a surjection preserves finite generation.
+
+### HW108. The unit symbol and the operators at the point
+
+[The actual unit symbol](../../CombUnipotent/LeviExtension/EffectiveUnit.lean)
+acts on the original source with a scalar grading term and a
+linear variable of the middle block. It is finite on every stable
+space of regular covariants. [Comparison at the point](../../CombUnipotent/LeviExtension/EffectivePoint.lean)
+applies HW83 to the polynomial action.
+[operator_finite](../../CombUnipotent/LeviExtension/EffectiveOperator.lean)
+requires an onto section map with the two point relations as kernel
+and the displayed action of the derivatives on values.
+Checking these facts for the specific charts remains in
+[#335](https://github.com/jiajunma/unipotentrepn/issues/335).
+
+### HW109. Inverting the parameter
+
+[laurent_finite](../../CombUnipotent/LeviExtension/EffectivePunctured.lean)
+uses the source extended to the full Laurent ring.
+[The coordinate formula](../../CombUnipotent/LeviExtension/EffectiveLaurentAction.lean)
+on pure tensors puts the parameter on the scalar factor and
+the source variable on the vector factor. This completes the
+two algebraic applications of HW105 in
+[#580](https://github.com/jiajunma/unipotentrepn/issues/580).

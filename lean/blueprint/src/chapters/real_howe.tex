@@ -5092,3 +5092,95 @@ providing the individual powers at the prescribed parameter.
   $c,d$ these give every constant in $S$. The previous
   theorem now applies.
 \end{proof}
+
+\subsection{The unit and punctured symbols}
+
+\begin{lemma}[The two scalar extensions]
+  \label{lem:hw_unit_scalars}
+  \lean{BMSZ.Theory.LeviExtension.Effective.coeff, BMSZ.Theory.LeviExtension.Effective.projection, BMSZ.Theory.LeviExtension.Effective.projection_onto, BMSZ.Theory.LeviExtension.Effective.projection_zero, BMSZ.Theory.LeviExtension.Effective.unit_generated, BMSZ.Theory.LeviExtension.Effective.coeffModule, BMSZ.Theory.LeviExtension.Effective.projection_smul, BMSZ.Theory.LeviExtension.Effective.coeff_finite, BMSZ.Theory.LeviExtension.Effective.punctured, BMSZ.Theory.LeviExtension.Effective.extension, BMSZ.Theory.LeviExtension.Effective.extension_apply, BMSZ.Theory.LeviExtension.Effective.extension_zero, BMSZ.Theory.LeviExtension.Effective.parameter_unit, BMSZ.Theory.LeviExtension.Effective.punctured_generated, BMSZ.Theory.LeviExtension.Effective.punctured_finite}
+  \leanok
+  For a finite module $N$ over a commutative complex algebra $P'$
+  put $R=P'/\operatorname{Ann}(N)$. The source is finite over
+  $R$ with the original action of $P'$. Over $S=R[s,s^{-1}]$
+  its extension $S\otimes_R N$ is finite. In these two cases the
+  image of $P'$ together with $1,1$ or $s,s^{-1}$, respectively,
+  generates the coefficient algebra.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The quotient map is surjective and annihilator elements kill
+  every vector, so the original generators suffice. Extend
+  scalars for the Laurent case. The two monomials with exponents
+  $1,-1$ multiply to one. Induction in each direction generates
+  every Laurent monomial with coefficient in the image of $R$.
+\end{proof}
+
+\begin{lemma}[The polynomial action on the unit symbol]
+  \label{lem:hw_unit_coordinates}
+  \lean{BMSZ.Theory.LeviExtension.Effective.target_stable, BMSZ.Theory.LeviExtension.Effective.asTarget, BMSZ.Theory.LeviExtension.Effective.asUnit, BMSZ.Theory.LeviExtension.Effective.pullback_finite, BMSZ.Theory.LeviExtension.Effective.pullback_tower, BMSZ.Theory.LeviExtension.Effective.unitMap, BMSZ.Theory.LeviExtension.Effective.unitMap_entry, BMSZ.Theory.LeviExtension.Effective.unitMap_onto, BMSZ.Theory.LeviExtension.Effective.unitMap_finite}
+  \leanok
+  For the target algebra of Lemma~\ref{lem:hw_total_algebra},
+  stability of a complex subspace under the two parameters and
+  each linear coordinate yields a module over the full target.
+  At $c=d=1$ only coordinate stability is needed.
+  The polynomial action by linear coordinates surjects onto this
+  target algebra and finite modules stay finite on restriction.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_total_algebra}
+  \leanok
+  Use induction in the generated algebra. At one, both parameter
+  generators are images of the constant polynomial one. All the
+  remaining generators are images of linear variables. Lift the
+  coefficients of a generating set across this surjection.
+\end{proof}
+
+\begin{theorem}[The unit symbol and the operator module]
+  \label{thm:hw_unit_operators}
+  \lean{BMSZ.Theory.LeviExtension.Effective.point_finite_of_entries, BMSZ.Theory.LeviExtension.Effective.unitSymbol, BMSZ.Theory.LeviExtension.Effective.unitRing, BMSZ.Theory.LeviExtension.Effective.unit_action, BMSZ.Theory.LeviExtension.Effective.unit_finite, BMSZ.Theory.LeviExtension.Effective.operator_finite}
+  \leanok
+  For the nilpotent slice data and compact covariance of
+  Theorem~\ref{thm:hw_total_witt}, take $S=R$ and $U=N$.
+  The unit symbol space is finite over the target algebra.
+  Suppose the section map from a two-parameter module is onto
+  that space with kernel $tY+(s-1)Y$. If for each target
+  linear coordinate $\ell$ some scaled operator acts on the
+  section values at $k$ by
+  \[
+     \ell(\operatorname{Ad}(k)a)\operatorname{id}_N+
+          X_{\ell\circ\operatorname{Ad}(k)\circ j},
+  \]
+  the operator module at $(0,1)$ is finitely generated.
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_total_witt,lem:hw_unit_scalars,lem:hw_unit_coordinates,lem:hw_point_module}
+  \leanok
+  The projection to $R$ satisfies the coefficient hypotheses.
+  Read the entry of the total symbol, set the parameter equal to
+  one and use the original action on $N$. Restrict finite generation
+  to the polynomial presentation by the previous lemma. The given
+  action identity and kernel verify the operator comparison of
+  Lemma~\ref{lem:hw_point_module}.
+\end{proof}
+
+\begin{theorem}[The punctured symbol]
+  \label{thm:hw_unit_punctured}
+  \lean{BMSZ.Theory.LeviExtension.Effective.laurentSymbol, BMSZ.Theory.LeviExtension.Effective.laurentRing, BMSZ.Theory.LeviExtension.Effective.laurentValues, BMSZ.Theory.LeviExtension.Effective.laurent_finite, BMSZ.Theory.LeviExtension.Effective.extension_smul, BMSZ.Theory.LeviExtension.Effective.laurent_action}
+  \leanok
+  With $S=R[s,s^{-1}]$ and $U=S\otimes_R N$ every stable
+  regular covariant space as in Theorem~\ref{thm:hw_total_witt}
+  is finite over the total coordinate algebra with $s,s^{-1}$.
+  On a pure value $u\otimes x$ the coordinate acts by
+  \[
+     \ell(\operatorname{Ad}(k)a)\,su\otimes x+
+       u\otimes X_{\ell\circ\operatorname{Ad}(k)\circ j}x.
+  \]
+\end{theorem}
+\begin{proof}
+  \uses{thm:hw_total_witt,lem:hw_unit_scalars,thm:hw_effective_witt}
+  \leanok
+  Use the Laurent extension from Lemma~\ref{lem:hw_unit_scalars}.
+  Move the source scalar across the balanced tensor product
+  and leave multiplication by the parameter on the first factor.
+  Apply Theorem~\ref{thm:hw_total_witt}.
+\end{proof}
