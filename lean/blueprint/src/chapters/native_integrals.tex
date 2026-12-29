@@ -149,3 +149,134 @@ arbitrary positive constants.
   is uniform in the four vectors. Evaluating the resulting form
   on two pure tensors recovers the displayed integral.
 \end{proof}
+
+\section{The scalar lift on the linear group}
+
+\begin{lemma}[The covering kernel in (7.6)]
+  \label{lem:native_linear}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.linear_match, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.linearPart, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.linear_kind}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.linear_cover, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.linear_rep, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.ambient_even}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.linear_dual, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.linear_zeta, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.matrixLift}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.proj_matrixLift, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.ambient_kernel, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.ambient_fibre}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.linearOscillator, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.linear_op, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.linear_model}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.linear_normalized, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.linear_coeff, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.linear_integral}
+  \leanok
+  \uses{lem:native_restriction,thm:native_oscillator,prop:gi_oscillator_phases}
+  Write $q:G_s\to G_{[s]}$ for the matrix projection, with the
+  pushforward of the middle Haar measure. The ambient oscillator
+  descends along $1\times q$ to the normalized oscillator on
+  $G_{\dot s}\times G_{[s]}$. All its matrix coefficient integrals
+  over the middle group agree before and after descent.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the metaplectic case the sum of the two odd orthogonal
+  dimensions is even. The imbalance of the ambient signature is
+  then even too. Raising the compact square root to this power
+  gives the determinant to half the power, exactly the compact
+  character on the linear symplectic group. The other compact
+  characters already agree with their matrix versions.
+  An element over the identity acts trivially on the Heisenberg
+  group, so its implementer is scalar. Its value on the vacuum
+  makes this scalar one. The action is constant on the fibres.
+  The projection is open and surjective, giving strong continuity
+  downstairs. The Haar identity follows by change of variables.
+\end{proof}
+
+\begin{lemma}[Identification of both scalar quotients]
+  \label{lem:native_scalar}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_size, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_convergence, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.ScalarIntegral}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_equiv, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.scalar_lift, BMSZ.Analysis.QuotientDual.PairedEquiv}
+  \lean{BMSZ.Analysis.QuotientDual.PairedEquiv.symm, BMSZ.Analysis.QuotientDual.PairedEquiv.coeff, BMSZ.Analysis.QuotientDual.PairedEquiv.pull_bound}
+  \lean{BMSZ.Analysis.QuotientDual.PairedEquiv.bounded, BMSZ.Analysis.QuotientDual.pair_quotients}
+  \leanok
+  \uses{lem:native_linear,lem:example_6_10,lem:gi_ordinary_tensor,prop:ten_block_integral}
+  Put $E=N'+N''-2\nu_s$. If $E>0$, the trivial line on $G_{[s]}$
+  is convergent for the lift to $G_{\dot s}$. The two radical
+  quotients of that integral identify with the two quotients
+  obtained by integrating first over the middle group in (7.8).
+  Both equivalences are continuous, equivariant and preserve
+  the pairing and all coefficient bounds.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The matrix projection preserves $\nu_s$. Thus $E>0$ is exactly
+  the strict scalar test in Example 6.10. Use the tensor
+  identification $X$ for the oscillators and its dual $X^\vee$.
+  Map representatives to $1\otimes X u$ and $1\otimes X^\vee v$.
+  These are isomorphisms before taking radicals by the tensor
+  unit. The preceding lemma gives equality of coefficients at
+  every ambient group element. At the identity this identifies
+  the radicals. Separation on the quotients gives equivariance
+  on both sides. Pull the controlling seminorms back along the
+  equivalences and their inverses.
+\end{proof}
+
+\section{One diagram for both orders and all twists}
+
+\begin{proposition}[Corrected JAMS 7.4]
+  \label{prop:native_double}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.doubling, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.Reverse}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.BothOrders, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Diagram.both_orders, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.proposition_7_4}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.shifted}
+  \leanok
+  \uses{lem:native_scalar,lem:native_star,thm:general_double,cor:ten_convergent_double}
+  Prescribe the first normalized oscillator and the two block
+  embeddings. For a strongly continuous input with a coefficient
+  bound of order $\mu$, write
+  \[
+     D=\mu+N-\nu',\qquad L(x)=\max(0,\delta-x),\qquad \delta=2c .
+  \]
+  Assume $D>0$, $E>0$ and $D+E>\delta$. Then the four
+  convergence assertions hold for every unitary twist.
+  The triple integral is absolutely convergent on completed
+  tensors, both iterated forms pull back to it, and (7.7)
+  is a continuous $G_{s''}$-equivariant isomorphism.
+  Given $\epsilon\ge0$, the conditions $E>\epsilon$ and
+  $\mu>\nu'-N+L(E-\epsilon)$ give the second convergence
+  test with excess $\epsilon$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Complete the first pair by the two normalized oscillators on
+  the prescribed blocks. Their vacuum characters give the three
+  scalar inputs. The absolute bound leaves $E-L(D)>0$ after
+  the first integration. In reverse order the ambient bound has
+  order $N-\nu'-N''-L(E)$ and $D-L(E)>0$ gives Definition 7.2.
+  Lemma~\ref{lem:native_scalar} realizes this very bound on
+  the scalar integral quotient on $G_{[s]}$, chosen before
+  the twist. Fubini identifies the pullbacks and hence the two
+  left radical quotients. In the shifted test the source
+  hypothesis is equivalent to $D>0$ and $D+E>\delta+\epsilon$.
+  The order on the first quotient is $N'-\nu_s-L(D)$.
+  No scalar phase or model for a different first lift is needed.
+\end{proof}
+
+\begin{lemma}[Corrected JAMS 7.11]
+  \label{lem:native_split}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.lemma_7_11_first, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.lemma_7_11, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Doubling.smaller}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Block.System.all_summands}
+  \leanok
+  \uses{prop:native_double,thm:actual_split,cor:general_split}
+  Assume (7.20), $k\ge2$, and put $\kappa=|s_0|/2$.
+  At size $k$ the first assertion holds for $\mu>-\kappa-3$
+  in type $C^*$ and for $\mu>-\kappa-1$ otherwise.
+  For every summand and every unitary twist the ordinary
+  second test holds for $\mu>-\kappa-1$. At size $k$ the
+  overconvergence test on the guaranteed exponent requires
+  $\mu>-\kappa$ in types $B,C^*$, and $\mu>-\kappa-1$
+  otherwise. At size $k-2$ in type $C^*$ the ordinary hypothesis
+  already gives overconvergence.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the same two outer embeddings for each admissible middle
+  signature. At size $k$ one has $E=2$ except in type $D^*$,
+  where $E=6$. The first margin is $\mu+\kappa+1$, with an
+  additional two in type $C^*$. Insert these values in
+  $E>L(D)$ and $E>L(D)+\nu_s^+-\nu_s$ separately. In the
+  smaller term the margins become $D-2$ and $6$, including
+  the case $k=2$. All estimates apply before taking any
+  particular unitary twist. The full coinvariant term of
+  Lemma 7.9(d) is unchanged.
+\end{proof}

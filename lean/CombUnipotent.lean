@@ -4988,6 +4988,12 @@ import CombUnipotent.Analysis.ConvergentDouble
 import CombUnipotent.Analysis.NativeRadial
 import CombUnipotent.Analysis.NativeOscillator
 import CombUnipotent.Analysis.NativeStar
+import CombUnipotent.Analysis.NativeLinear
+import CombUnipotent.Analysis.NativeDescent
+import CombUnipotent.Analysis.NativeUnit
+import CombUnipotent.Analysis.NativeAmbient
+import CombUnipotent.Analysis.NativeDouble
+import CombUnipotent.Analysis.NativeSplit
 import CombUnipotent.CountingProof.CMImageTotal
 import CombUnipotent.CountingProof.QuaternionicPaperImage
 import CombUnipotent.CountingProof.WeylInduction
