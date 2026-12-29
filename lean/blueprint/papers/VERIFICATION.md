@@ -1300,6 +1300,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS18 | 53b980919c | 6 | 8 | Descend the finite reconstruction and all degree-one shifts to obtain separation on the ordinary origin independently of flatness. Fresh worker 4895620, paired sources 4895667, ledger 4895766. |
 | RS19 | bb22bc2d00 | 8 | 14 | Regularity of each axis, rationality and finite compact multiplicities over both parameters follow from an admissible polynomial embedding. Fresh workers 4895620 and 4895740, paired sources 4895758 and ledger 4895774. |
 | RS17SYNC | deb6ebfc53 | 8 | 10 | The import refactoring for oscillator directions and the quaternionic line affected ten declarations in RS10B–RS17. Fresh worker 4895765, paired sources 4895762 and ledger 4895823. |
+| RS21 | c1a4408206 | 2 | 2 | For a finite graded operator family with classical cover, prove the two supported class equalities, detected support, and the same integral realizations on every allowed closure. Derive the compact conditions from the polynomial embedding. Fresh worker 4895851, paired sources 4895874, ledger 4895952. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
