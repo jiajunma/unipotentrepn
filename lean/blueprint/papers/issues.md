@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 11 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 35 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 41 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -89,3 +89,16 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 | WLIFT | P1 | [#47](https://github.com/jiajunma/unipotentrepn/issues/47) | Choose the unique surviving Weyl label above a dominant singular point | [#28](https://github.com/jiajunma/unipotentrepn/issues/28), [#43](https://github.com/jiajunma/unipotentrepn/issues/43) |
 | WCOL | P1 | [#48](https://github.com/jiajunma/unipotentrepn/issues/48) | Prove the surviving-column formula for singular Verma multiplicities | [#45](https://github.com/jiajunma/unipotentrepn/issues/45), [#47](https://github.com/jiajunma/unipotentrepn/issues/47) |
 | TYIM | P1 | [#67](https://github.com/jiajunma/unipotentrepn/issues/67) | Identify the imaginary Weyl character on type A marked involutions | — |
+
+## Real Howe duality
+
+The deductions in [#66](https://github.com/jiajunma/unipotentrepn/issues/66) retain the hypotheses addressed in [#64](https://github.com/jiajunma/unipotentrepn/issues/64) and [#65](https://github.com/jiajunma/unipotentrepn/issues/65). The existence of the head also uses [#26](https://github.com/jiajunma/unipotentrepn/issues/26).
+
+| Task | Priority | Issue | Goal | Prerequisites |
+|---|---|---|---|---|
+| HMO | P1 | [#61](https://github.com/jiajunma/unipotentrepn/issues/61) | Prove the polar moment argument for compact polynomial invariants | — |
+| HCLM | P1 | [#62](https://github.com/jiajunma/unipotentrepn/issues/62) | Compute the compact commutants and pure quadratic directions in an adapted pair | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) |
+| HFK | P1 | [#63](https://github.com/jiajunma/unipotentrepn/issues/63) | Identify the two triangular intertwiner formulas for finite oscillator grades | [#61](https://github.com/jiajunma/unipotentrepn/issues/61), [#62](https://github.com/jiajunma/unipotentrepn/issues/62) |
+| HCO | P1 | [#64](https://github.com/jiajunma/unipotentrepn/issues/64) | Prove two-sided generation in the first surviving oscillator grade | [#7](https://github.com/jiajunma/unipotentrepn/issues/7), [#63](https://github.com/jiajunma/unipotentrepn/issues/63) |
+| HSP | P1 | [#65](https://github.com/jiajunma/unipotentrepn/issues/65) | Prove strictness of the projections needed by the smooth Howe graph | [#40](https://github.com/jiajunma/unipotentrepn/issues/40) |
+| HQT | P1 | [#66](https://github.com/jiajunma/unipotentrepn/issues/66) | Apply the open quotient comparison to the smooth tower and the positive quotient | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) |

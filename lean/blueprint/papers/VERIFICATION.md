@@ -23,6 +23,8 @@ are three different measures of progress.
 | [#8](https://github.com/jiajunma/unipotentrepn/issues/8) | Active | [JAMS A.4(a,b)](../../CombUnipotent/Orbit/ParabolicLeadingOpen.lean) and [A.5](../../CombUnipotent/Orbit/ParabolicAction.lean) are proved. The slice assertion after (A.7) holds for every stable complement. Next are the quotient bijections in A.4(c), A.6(a) and A.7(a), followed by the cycle and associated variety entries. Independent replay of R131–R133 is pending. |
 | [#3](https://github.com/jiajunma/unipotentrepn/issues/3) | Open | [JAMS 7.9](../../CombUnipotent/Analysis/NativeRallisDecomposition.lean) and the [strict sequence](../../CombUnipotent/Analysis/NativeRallisExact.lean) use ordinary closure, bilinear Howe for the positive scalar pairs and character independence for the doubled group (#26, #27, #37). [JAMS 7.10](../../CombUnipotent/Analysis/NativeRallisTen.lean) uses only the first of these, with a direct proof at dimension zero. The scalar test chart and positivity are unconditional. Neither result invokes the registered Siegel decomposition. The application to induced sections and the second lift is still open. |
 | #15–#20 | Open | Follow the [individual proof obligations](work.tsv) and the scope column in [entries.tsv](entries.tsv). Existing partial results and external statements remain available. |
+| [#26](https://github.com/jiajunma/unipotentrepn/issues/26) | Partial | [Smooth closure at zero](../../CombUnipotent/Howe/Finite.lean) covers all finite length inputs, including zero. Finite columns and the target differential are available in all ranks. Positive dimensional length still needs descent of the two chain conditions. |
+| [#27](https://github.com/jiajunma/unipotentrepn/issues/27) | Partial | [Graph and multiplicity](../../CombUnipotent/Howe/Quotients.lean) follow from first degree columns and strictness. Open target quotients with the same source require only columns. [Either defining dimension zero](../../CombUnipotent/Howe/Zero.lean) is unconditional. See [remaining steps](HOWE.md). |
 
 ### Worked examples in [#21](https://github.com/jiajunma/unipotentrepn/issues/21)
 
@@ -60,6 +62,8 @@ kind, statement specification, projection owner, type hash and axioms.
 | Batch | Revision | Modules | Targets | Scope |
 |---|---|---:|---:|---|
 | R103 | 43feabf | 46 | 132 | Integral estimates, their ranges, continuity and registered inputs. Four field projections supply assumptions. |
+| HW1 | b4546c432b | 8 | 61 | First surviving degree, proportionality, graph relations and comparison of open tensor quotients. The full bilinear graph uses the column and strictness hypotheses. Fresh job 4883577, request f4420d0996f64c95aa8b62194689c26d. |
+| HW2 | 2abe090952 | 3 | 12 | Both Howe assertions when either defining dimension is zero. Finite columns, derivatives and the conditional head and positivity arguments in all dimensions. Historical chains proof superseded by the same theorem in DB1. Fresh job 4883583, request 963f82db001c442c9f728ef5920e866c. |
 | R108 | 32ac3f5 | 1 | 5 | JAMS 6.10. |
 | R109 | 26165ec | 1 | 2 | Definition 6.9 and the first integral quotient. |
 | R110 | 8a324bf | 1 | 4 | Joint convergence and the second quotient. |
