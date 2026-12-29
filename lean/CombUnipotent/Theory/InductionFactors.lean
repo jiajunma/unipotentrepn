@@ -40,12 +40,12 @@ structure SmoothBlock (D : LocalData) (u : Position C S s z) where
   tests : OrbitFrame S
   cut : u.PrimitiveCut
   reg : ∀ a, a ∈ T.cw s z → u.Regular a
-  tower : T ∈ D.towers
+  tower : T.FromPairs D
 
 variable {D : LocalData} [LocalAssumptions D] (j : SmoothBlock D u)
 
 def SmoothBlock.of_frame (r : OrbitFrame S) (hr : r ∈ D.orbitFrames S)
-    (reg : ∀ a, a ∈ T.cw s z → u.Regular a) (tower : T ∈ D.towers) : SmoothBlock D u :=
+    (reg : ∀ a, a ∈ T.cw s z → u.Regular a) (tower : T.FromPairs D) : SmoothBlock D u :=
   ⟨r,PrimitiveCut.of_frame (u := u) hr,reg,tower⟩
 
 /-- Cut the composition series of a smooth representative by the
@@ -56,7 +56,7 @@ theorem SmoothBlock.factors (ha : a ∈ T.cw s z)
     ∃ w : C.Unip S.rows s z →₀ ℕ,
       T.Factors s z (T.rep s z a) (Finsupp.mapDomain Subtype.val w) ∧
       C.ac S.rows s z a = w.sum (fun x n ↦ n • C.ac S.rows s z x.val) := by
-  have ser := LocalAssumptions.finiteLength T j.tower s z a ha
+  have ser := j.tower.series (LocalAssumptions.smoothFinite (D := D)) s z a ha
   induction ser with
   | zero hx =>
     obtain ⟨v,hv⟩ := hb.bounded

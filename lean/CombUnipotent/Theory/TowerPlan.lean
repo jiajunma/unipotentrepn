@@ -79,9 +79,7 @@ def ordinary : Recursion T where
     rw [rep,before,after]
     rfl
 
-variable {D : LocalData} [LocalAssumptions D]
-
-theorem presents (ht : T ∈ D.towers) (p : Paint xs) :
+theorem presents (hc : T.HoweCW) (p : Paint xs) :
     C.Presents (M.rep p) (b.rep p) := by
   induction xs with
   | nil => exact b.line p
@@ -89,28 +87,28 @@ theorem presents (ht : T ∈ D.towers) (p : Paint xs) :
     have u := b.forms.out p
     have v := b.forms.src p
     rw [M.recursion p,b.step p]
-    exact OscillatorModel.quotient (R := M.next p) u v (Tower.howeCW ht)
+    exact OscillatorModel.quotient (R := M.next p) u v hc
       (b.forms.pairs p) (b.tensor p) (b.chars.det _ _ (bit p.before))
       (b.chars.neg _ _ (bit p.after))
       (b.chars.input (M.row p).characters (M.labels p.tail) v)
       (b.chars.output (M.row p).characters (M.labels p) u) (ih p.tail)
 
-def star (ht : T ∈ D.towers) : StarSeries M C where
+def star (hc : T.HoweCW) : StarSeries M C where
   rep p _ := b.rep p
-  models p _ := b.presents ht p
+  models p _ := b.presents hc p
 
-theorem ordinarySeries (ht : T ∈ D.towers)
+theorem ordinarySeries (hc : T.HoweCW)
     (h : ∀ {R : Stage}, background R ∈ C.models → CharacterLaw R) :
     OrdinarySeries M C b.ordinary where
-  models p := b.presents ht (ordinaryPaint p)
+  models p := b.presents hc (ordinaryPaint p)
   determinant {R Y a} ho ha := by
     let u : Position C R R.sig.kind R.signs := ⟨ha.choose,rfl,rfl⟩
     exact u.twist ha (b.chars.det _ _ 1) (b.chars.pull_det u ho)
   characters := h
 
-def packet (ht : T ∈ D.towers)
+def packet (hc : T.HoweCW)
     (h : ∀ {R : Stage}, background R ∈ C.models → CharacterLaw R) : GoodPacket M C :=
-  ⟨b.ordinary,b.ordinarySeries ht h,b.star ht⟩
+  ⟨b.ordinary,b.ordinarySeries hc h,b.star hc⟩
 
 end TowerPlan
 

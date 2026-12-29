@@ -12,13 +12,14 @@ the parabolic induction.
 
 \begin{definition}[Ambient induction]
   \label{def:ambient_induction}
-  \lean{BMSZ.Theory.Position.action, BMSZ.Theory.Position.Regular, BMSZ.Theory.Position.Regular.smooth, BMSZ.Theory.Position.Regular.presents, BMSZ.Theory.Position.BoundedClass, BMSZ.Theory.Position.PrimitiveCut, BMSZ.Theory.Position.SmoothBlock, BMSZ.LocalAssumptions.finiteLength, BMSZ.Theory.AmbientInduction, BMSZ.Theory.AmbientInduction.Tested}
+  \lean{BMSZ.Theory.Position.action, BMSZ.Theory.Position.Regular, BMSZ.Theory.Position.Regular.smooth, BMSZ.Theory.Position.Regular.presents, BMSZ.Theory.Position.BoundedClass, BMSZ.Theory.Position.PrimitiveCut, BMSZ.Theory.Position.SmoothBlock, BMSZ.Theory.Tower.FromPairs.series, BMSZ.Theory.AmbientInduction, BMSZ.Theory.AmbientInduction.Tested}
   \leanok
   \uses{def:good_charts,def:scoped_orbit,lem:reduction_levi}
   Fix the infinitesimal parameter, the real form and a set of
   representatives of the Casselman--Wallach category. Transport all
-  actions by the same group isomorphism. The representatives have
-  their Fréchet topology and compatible differentiated actions.
+  actions by the same group isomorphism. Use the representatives of the
+  specified quotient tower with their Fréchet topology and
+  compatible differentiated actions.
   Finite length in the registered category gives a series with
   closed inclusions, open quotient maps and irreducible quotients.
   The primitive ideal test concerns genuine irreducible representatives
@@ -72,7 +73,7 @@ the parabolic induction.
   \label{prop:ambient_support}
   \lean{BMSZ.Theory.OrbitFrame.PrimitiveTheory.bk, BMSZ.Theory.Position.simple, BMSZ.Theory.Position.BoundedClass.belongs, BMSZ.Theory.Position.PrimitiveCut.of_frame, BMSZ.Theory.Position.SmoothBlock.of_frame, BMSZ.Theory.Position.SmoothBlock.factors, BMSZ.Theory.AmbientInduction.supported, BMSZ.Theory.AmbientInduction.multiplicity, BMSZ.Theory.AmbientInduction.series, BMSZ.Theory.AmbientInduction.cycle}
   \leanok
-  \uses{lem:ambient_exact,def:scoped_orbit,lem:ten_ann}
+  \uses{lem:ambient_exact,def:scoped_orbit,lem:ten_ann,lem:gc_from_pairs}
   There are nonnegative finitely supported multiplicities
   $w_{x,v}$ on $U$ giving the composition factors of $I(x,v)$
   in the ambient category and satisfying
@@ -83,7 +84,9 @@ the parabolic induction.
 \end{proposition}
 \begin{proof}
   \leanok
-  Induct on the smooth series. For a zero object take the zero
+  Obtain the series from the smooth category of the specified
+  representatives by Lemma~\ref{lem:gc_from_pairs}. Induct on
+  that series. For a zero object take the zero
   multiplicities. For the last simple quotient apply
   Lemma~\ref{lem:ambient_exact}. The quotient is a genuine irreducible
   in the same smooth category with the prescribed character and

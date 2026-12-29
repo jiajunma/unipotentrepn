@@ -43,7 +43,7 @@ theorem packet_comparison (q : m.DoubledChart p hd) : PacketComparison m p hd q 
   normalized_on_plan
     (c := (Catalog.category r m.groups.smooth).continuous_neg
       (Catalog.components r m.groups.smooth))
-    (D₀ := verified (GoodCharacter.expanded (GoodPrimitive.expanded D))) q
+    (D₀ := GoodCharacter.expanded (GoodPrimitive.expanded D)) q
     (b.covers p.tail) (b.cycles p.tail)
     (m.velocity _ _ (parameter p.tail).valid) (m.topology p.tail)
     (b.covers p) (b.cycles p) m.registered

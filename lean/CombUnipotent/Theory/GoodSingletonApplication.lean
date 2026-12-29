@@ -29,8 +29,8 @@ theorem member (t : Labels k.xs k.s k.z) :
     UnitaryLift.Unitarizable (M.rep k.s k.z (m.label k t)) ∧
     (b.charts r).ac k.xs k.s k.z (m.label k t) = GoodPacket.prediction k.orbit k.z t := by
   have a := Catalog.category r m.smooth
-  obtain ⟨x,hy,_⟩ := (transfer_families m.rows.families).entry a m.rows.scope
-    (r.tower r.stable) m.spaces k.orbit (transfer_ideal (b.ideal r k)) t
+  obtain ⟨x,hy,_⟩ := m.rows.families.entry a m.rows.scope
+    (r.tower r.stable) m.spaces k.orbit (b.ideal r k) t
   exact ⟨hy,x.unitary,x.cycle⟩
 
 theorem row (w : b.Wall r k) :

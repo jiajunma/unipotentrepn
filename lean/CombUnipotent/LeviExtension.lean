@@ -137,3 +137,8 @@ import CombUnipotent.Orbit.Eigenflag.GradedColumns
 import CombUnipotent.Orbit.Eigenflag.MissingSign
 import CombUnipotent.Orbit.Eigenflag.StableSign
 import CombUnipotent.Orbit.Eigenflag.SplitSign
+import CombUnipotent.Orbit.Eigenflag.CartanExchange
+import CombUnipotent.Orbit.Eigenflag.Opposite
+import CombUnipotent.Orbit.Eigenflag.CartanCount
+import CombUnipotent.Orbit.Eigenflag.TermCount
+import CombUnipotent.Orbit.Eigenflag.SignedTerms
