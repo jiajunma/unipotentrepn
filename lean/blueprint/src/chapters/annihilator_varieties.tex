@@ -1617,3 +1617,91 @@
   semisimplicity a constituent of the subquotient occurs in
   that span. Apply the given order bound there.
 \end{proof}
+
+
+\subsection{Translation through an ordinary Verma module}
+
+\begin{definition}[Inputs at a singular target]
+  \label{def:av_ordinary_verma}
+  \lean{BMSZ.LocalAssumptions.VermaKernel, BMSZ.LocalAssumptions.VermaEndomorphisms, BMSZ.LocalAssumptions.VermaFiltration, BMSZ.LocalAssumptions.ExtremalWeights, BMSZ.Counting.Continuation.AV.FiniteAd, BMSZ.Counting.Continuation.AV.Standards.VermaAnnihilator, BMSZ.Counting.Continuation.AV.Standards.FiniteEnd, BMSZ.Counting.Continuation.AV.Standards.TensorFiltration, BMSZ.Counting.Continuation.AV.Tensors.Isolates, BMSZ.Counting.Continuation.AV.Tensors.Isolating, BMSZ.LocalAssumptions.VermaKernel.kernel, BMSZ.LocalAssumptions.VermaEndomorphisms.image, BMSZ.LocalAssumptions.VermaFiltration.filtration, BMSZ.LocalAssumptions.ExtremalWeights.isolating}
+  \leanok
+  Let $\eta$ be regular dominant and $\nu$ dominant in the
+  same coset. The extremal weight input (\#102) gives a finite
+  module $F$ for which $\nu-\eta$ occurs once and no other
+  weight $\beta$ has $\chi_{\eta+\beta}=\chi_\nu$. The Verma
+  filtration input (\#101) supplies an actual series of
+  $F\otimes M(\eta)$ with quotients $M(\eta+\beta)$ counted
+  with multiplicity. For ordinary Verma modules use both
+  Duflo--Joseph assertions (\#99 and \#100). The annihilator
+  of $M(\eta)$ is contained in every ideal over $\chi_\eta$,
+  and each adjoint finite endomorphism of $M(\nu)$ comes
+  from $U(\mathfrak g)$. These statements refer to individual
+  modules, independently of any real translation principle.
+\end{definition}
+
+\begin{lemma}[Central action through one subquotient]
+  \label{lem:av_through}
+  \lean{BMSZ.Counting.Continuation.AV.Through, BMSZ.Counting.Continuation.AV.centre_separates, BMSZ.Counting.Continuation.AV.centre_identity, BMSZ.Counting.Continuation.AV.centre_comm, BMSZ.Counting.Continuation.AV.Through.layer, BMSZ.Counting.Continuation.AV.Isolation.none, BMSZ.Counting.Continuation.AV.Isolation.slice, BMSZ.Counting.Continuation.AV.Isolation.through}
+  \leanok
+  A filtered module $T$ whose layers have exact central
+  characters, with just one layer $N$ of character $\chi$,
+  admits module maps $p:T\to N$ and $j:N\to T$ and a central
+  element $z$ such that $\chi(z)=1$ and $jp=z|_T$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $N=V/U$. Multiply elements equalling one under
+  $\chi$ and zero under each successive unwanted character.
+  The upper product takes $T$ into $V$ and the lower one
+  kills $U$. Compose the upper action with the quotient map.
+  The lower action on $V$ descends to $N$. Both maps
+  intertwine because the products are central.
+\end{proof}
+
+\begin{lemma}[Adjoint finiteness of tensor matrices]
+  \label{lem:av_ad_finite}
+  \lean{BMSZ.Counting.Continuation.AV.UnderAd, BMSZ.Counting.Continuation.AV.UnderAd.scalar, BMSZ.Counting.Continuation.AV.UnderAd.generators, BMSZ.Counting.Continuation.AV.UnderAd.sup, BMSZ.Counting.Continuation.AV.UnderAd.mul, BMSZ.Counting.Continuation.AV.UnderAd.encloses, BMSZ.Counting.Continuation.AV.UnderAd.finite_set, BMSZ.Counting.Continuation.AV.UnderAd.entries, BMSZ.Counting.Continuation.AV.UnderAd.finite_entries, BMSZ.Counting.Continuation.AV.UnderAd.bracket, BMSZ.Counting.Continuation.AV.UnderAd.matrices, BMSZ.Counting.Continuation.AV.Arrays.apply, BMSZ.Counting.Continuation.AV.Arrays.action, BMSZ.Counting.Continuation.AV.Arrays.tensor, BMSZ.Counting.Continuation.AV.Arrays.realization, BMSZ.Counting.Continuation.AV.Arrays.entry, BMSZ.Counting.Continuation.AV.Arrays.act, BMSZ.Counting.Continuation.AV.Arrays.single, BMSZ.Counting.Continuation.AV.Arrays.kernel, BMSZ.Counting.Continuation.AV.Arrays.transfer, BMSZ.Counting.Continuation.AV.Arrays.on_tensor}
+  \leanok
+  For a finite tensor matrix $\Delta:U\to\operatorname{Mat}_n(U)$,
+  $U=U(\mathfrak g)$, each matrix belongs to a finite dimensional
+  subspace stable under commutators with all $\Delta(X)$. On
+  $M^n$ the kernel of the matrix action consists of the matrices
+  with entries in $\operatorname{Ann} M$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The scalar lines and the generator space are finite and
+  adjoint stable. So are sums and products by the derivation
+  rule, hence some such space contains all the given entries.
+  The matrix of $X$ is diagonal $X$ plus scalar entries. Thus
+  commutators are entrywise brackets plus linear combinations
+  of entries. Apply a matrix to a vector supported on a single
+  coordinate to read the kernel.
+\end{proof}
+
+\begin{lemma}[The corner of an extremal translation]
+  \label{lem:av_corner}
+  \lean{BMSZ.Counting.Continuation.AV.Corner, BMSZ.Counting.Continuation.AV.Through.compress, BMSZ.Counting.Continuation.AV.Through.eval, BMSZ.Counting.Continuation.AV.Through.ad, BMSZ.Counting.Continuation.AV.Through.finite, BMSZ.Counting.Continuation.AV.Through.corner, BMSZ.Counting.Continuation.AV.Corner.transfer, BMSZ.Counting.Continuation.AV.Tensors.Isolates.filter, BMSZ.Counting.Continuation.AV.Tensors.Isolates.shifted, BMSZ.Counting.Continuation.AV.Tensors.Isolates.value, BMSZ.Counting.Continuation.AV.Standards.through, BMSZ.Counting.Continuation.AV.Standards.verma_corner, BMSZ.Counting.Continuation.AV.Standards.corner}
+  \leanok
+  \uses{def:av_ordinary_verma,lem:av_through,lem:av_ad_finite}
+  Use an isolating $F$ as above. For any $X$ over the exact
+  source character there is a central $z$ with $\chi_\nu(z)=1$
+  such that on $F\otimes X$ for every matrix $A$ over $U$
+  there exists $u\in U$ with
+  \[
+      \Delta(z)A\Delta(z)=\Delta(u).
+  \]
+  For a coherent family $\Psi$, projection of $F\otimes
+  \Psi(\eta)$ at $\chi_\nu$ is $\Psi(\nu)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the central factorization to the Verma filtration.
+  The compression $pAj$ on $M(\nu)$ is adjoint finite since
+  compression intertwines commutators. Write $pAj=r|_{M(\nu)}$
+  by the image theorem. Then $jpAjp=\Delta(rz)$ on the Verma
+  tensor. The difference vanishes entrywise modulo
+  $\operatorname{Ann} M(\eta)$, so the kernel theorem gives
+  the identity on every $X$ as asserted. The class equality
+  follows directly from coherence by isolating one weight.
+\end{proof}

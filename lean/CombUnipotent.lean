@@ -2806,6 +2806,7 @@ import CombUnipotent.Annihilator.ProjectiveValue
 import CombUnipotent.Annihilator.CellOrder
 import CombUnipotent.Annihilator.RegularMatch
 import CombUnipotent.Annihilator.RealEmbedding
+import CombUnipotent.Annihilator.Extremal
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection

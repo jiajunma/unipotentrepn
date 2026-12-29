@@ -144,6 +144,10 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 | TOPV | P1 | [#85](https://github.com/jiajunma/unipotentrepn/issues/85) | Isolate a regular dominant head in the Verma composition matrix | [#34](https://github.com/jiajunma/unipotentrepn/issues/34), [#44](https://github.com/jiajunma/unipotentrepn/issues/44) |
 | BGH | P1 | [#86](https://github.com/jiajunma/unipotentrepn/issues/86) | Split projected tensor actions on the highest weight block by common matrices | [#34](https://github.com/jiajunma/unipotentrepn/issues/34), [#36](https://github.com/jiajunma/unipotentrepn/issues/36) |
 | BGR | P1 | [#87](https://github.com/jiajunma/unipotentrepn/issues/87) | Use the same projected tensor summands on highest weight and Harish-Chandra modules | [#86](https://github.com/jiajunma/unipotentrepn/issues/86), [#42](https://github.com/jiajunma/unipotentrepn/issues/42) |
+| DJA | P1 | [#99](https://github.com/jiajunma/unipotentrepn/issues/99) | Generate the annihilator of a Verma module by its central character | [#29](https://github.com/jiajunma/unipotentrepn/issues/29), [#32](https://github.com/jiajunma/unipotentrepn/issues/32) |
+| DJE | P1 | [#100](https://github.com/jiajunma/unipotentrepn/issues/100) | Realize all adjoint finite endomorphisms of ordinary Verma modules | [#32](https://github.com/jiajunma/unipotentrepn/issues/32) |
+| TFV | P1 | [#101](https://github.com/jiajunma/unipotentrepn/issues/101) | Construct the actual Verma filtration of a tensor product | [#32](https://github.com/jiajunma/unipotentrepn/issues/32) |
+| EXF | P1 | [#102](https://github.com/jiajunma/unipotentrepn/issues/102) | Find a finite tensor with one weight contributing to translation onto a wall | [#28](https://github.com/jiajunma/unipotentrepn/issues/28), [#29](https://github.com/jiajunma/unipotentrepn/issues/29) |
 
 ## Real Howe duality
 
