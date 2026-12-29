@@ -1162,15 +1162,48 @@ Casselman--Wallach source in the target smooth category.
   tensors and retain the given open quotient with the same kernel.
 \end{proof}
 
+\begin{definition}[Real coordinates of a smooth pair]
+  \label{def:hw_real_model}
+  \lean{BMSZ.Theory.GoodCoinvariant.Pair.RealModel}
+  \uses{lem:hw_change}
+  \leanok
+  A smooth pair has real coordinates if there are two real classical
+  groups, a normalized Schrödinger pair on their covers and a change
+  of coordinates as in Lemma~\ref{lem:hw_change} from that pair.
+  The source comparison is an inclusion after pullback. Membership
+  on the target side must hold in both directions.
+\end{definition}
+
+\begin{lemma}[Howe duality in real coordinates]
+  \label{lem:hw_real_model}
+  \uses{def:hw_real_model,lem:hw_change,thm:hw_real_duality,thm:theta_closure}
+  \lean{BMSZ.Theory.GoodCoinvariant.Pair.RealModel.native, BMSZ.Theory.GoodCoinvariant.Pair.RealModel.duality, BMSZ.Theory.GoodCoinvariant.Pair.RealModel.closed}
+  \leanok
+  Every normalized Schrödinger pair has real coordinates. Every
+  pair with such coordinates satisfies bilinear Howe duality and
+  closure under the full smooth quotient.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The original pair has identity group charts and the identity
+  intertwining operator on the oscillator space. Given real
+  coordinates, choose the indicated pair and apply
+  Lemma~\ref{lem:hw_change} to the native graph and closure theorems.
+  The forward source comparison suffices to form the original
+  coinvariants. The reverse target implication puts the resulting
+  quotient back in the prescribed category.
+\end{proof}
+
 \begin{theorem}[The real form catalog]
   \label{thm:hw_catalog}
-  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.SmoothAtlas, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_howe, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_duality, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_multiplicity}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.SmoothAtlas, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_model, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_howe, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_stable, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_duality, BMSZ.Theory.GoodIntegral.OscillatorChoice.real_multiplicity}
   \leanok
-  \uses{lem:hw_change,thm:hw_real_duality,prop:gi_oscillator_models,prop:gc_verified}
+  \uses{lem:hw_real_model,prop:gi_oscillator_models,prop:gc_verified}
   On every valid signature of the parameter catalog suppose membership
   in the atlas is equivalent, in the given group chart, to the native
-  Casselman--Wallach conditions. Then the normalized catalog satisfies
-  bilinear Howe duality and closure at every valid pair. The resulting
+  Casselman--Wallach conditions. For each valid target $(s,z)$ and
+  valid source $(s^\vee,w)$ this gives real coordinates on the
+  normalized catalog pair, hence bilinear Howe duality and closure. The resulting
   tower has multiplicity at most one and both directions of uniqueness
   as equalities of labels.
 \end{theorem}
