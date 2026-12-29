@@ -653,6 +653,12 @@ import CombUnipotent.CountingProof.ParityLabels
 import CombUnipotent.CountingProof.ParityModels
 import CombUnipotent.CountingProof.CoordinateBasis
 import CombUnipotent.CountingProof.CartanElement
+import CombUnipotent.CountingProof.FrameVolume
+import CombUnipotent.CountingProof.FrameLists
+import CombUnipotent.CountingProof.LinearBlocks
+import CombUnipotent.CountingProof.PairedBlocks
+import CombUnipotent.CountingProof.SimultaneousLists
+import CombUnipotent.CountingProof.FrameProduct
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
