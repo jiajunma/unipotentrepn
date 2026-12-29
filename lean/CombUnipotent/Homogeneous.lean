@@ -277,3 +277,10 @@ import CombUnipotent.Homogeneous.DoubledCovers
 import CombUnipotent.Homogeneous.DoubleLifts
 import CombUnipotent.Homogeneous.DoublingStep
 import CombUnipotent.Homogeneous.GeometricSteps
+import CombUnipotent.Homogeneous.DoubleRankStatement
+import CombUnipotent.Homogeneous.DoubleRankIntegral
+import CombUnipotent.Homogeneous.DoubleRankExtension
+import CombUnipotent.Homogeneous.DoubleRankSecond
+import CombUnipotent.Homogeneous.DoubleRankDeterminant
+import CombUnipotent.Homogeneous.DoubleRankSectors
+import CombUnipotent.Homogeneous.DoubleRankFirstStatement
