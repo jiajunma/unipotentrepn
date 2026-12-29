@@ -96,4 +96,11 @@ theorem chain_extension_intertwiner_criterion {V : Type*} [AddCommGroup V] [Modu
     exact chain_row_intertwines U (g i) (n := i.val)
       (fun v ↦ mem_ker.mp (h i ⟨v, rfl⟩)) (x i)
 
+theorem chain_lift_slot {V : Type*} [AddCommGroup V] [Module ℂ V] {H : ℕ → Submodule ℂ V} {m : ℕ}
+    {W : Type*} [AddCommGroup W] [Module ℂ W] (U : Module.End ℂ W) (g : ChainValues H m U) (i :
+    Fin m) (j : Fin (i.val+1)) (v : H i.val) :
+    chainLift H m U g (chainInclude H m i (slot j v)) = (U ^ j.rev.val) (g i v).val := by
+  unfold chainLift
+  rw [chain_extension_row, chain_row_slot] <;> rfl
+
 end BMSZ.Counting.Analytic
