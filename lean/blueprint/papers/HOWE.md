@@ -309,6 +309,20 @@ give a fixed input. Its tensor with the next vacuum survives
 for every integral datum. This completes the
 [compact two-row analytic assertions](../../CombUnipotent/Howe/CompactAll.lean).
 
+For [#259](https://github.com/jiajunma/unipotentrepn/issues/259), the
+[signed diagram](../../CombUnipotent/Howe/CompactDiagram.lean) forces
+[zero preceding dimension](../../CombUnipotent/Howe/CompactPredecessor.lean)
+at every compact target. For compact source the
+[exact size calculation](../../CombUnipotent/Howe/CompactSizes.lean)
+reduces the remaining cases to ordinary symplectic ties.
+A [split vacuum column](../../CombUnipotent/Howe/CompactTieColumn.lean)
+then completes the [full](../../CombUnipotent/Howe/CompactRecovery.lean)
+and [integral](../../CombUnipotent/Howe/CompactRecoverIntegral.lean)
+arguments. This proves the
+[analytic assertions](../../CombUnipotent/Howe/CompactTowerAll.lean)
+with [smooth vectors](../../CombUnipotent/Howe/CompactCompletions.lean)
+for every compact step of (3.16), without assuming tests on its tail.
+
 ## Iterated integral quotients
 
 The auxiliary [iteration](../../CombUnipotent/Howe/IterateRelation.lean)
