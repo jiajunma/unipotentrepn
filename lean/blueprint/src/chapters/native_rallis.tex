@@ -3798,3 +3798,52 @@ of coinvariants have the Hausdorff quotient topology.
   iteration. Use the ordinary estimates separately on each
   family. No choice of majorants or seminorms needs to agree.
 \end{proof}
+
+\begin{lemma}[Filtration of the genuine direct summand]
+  \label{lem:native_rallis_deck_bound}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.projected_image}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.class_of_bound, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.projected_class, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Deck.projected_of_ranks}
+  \leanok
+  \uses{lem:native_rallis_deck_twist}
+  Let a Casselman--Wallach representation have a good filtration
+  whose symbols are killed by the $n$-th power of the orbit ideal.
+  Its genuine projection admits a good filtration with the same
+  bound. There is a unique assigned class on this summand.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the image filtration under the equivariant projection.
+  The section gives surjectivity and compact averaging lifts the
+  compact finite vectors. The induced graded map is onto, so the
+  same ideal power kills the image. Covariance and the genuine
+  sign give the required algebraic action on its symbols.
+  Apply the actual assignment and its independence of filtration.
+\end{proof}
+
+\begin{theorem}[The mixed source in Lemma 10.6]
+  \label{thm:native_rallis_deck_mixed}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.mixed_total, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_mixed}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_mixed_outputs, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.Rows.lemma_10_6_mixed_orbit}
+  \leanok
+  \uses{thm:native_rallis_deck_outputs,lem:native_rallis_deck_bound}
+  Take the prescribed rows at $\mu>-\kappa-1$. For a bounded
+  contragredient pair use the ranks, source span and real
+  induction comparison on the genuine summand. Then the original
+  second quotients give the weak sum over ordinary signatures,
+  provided their classes have been measured and, in types $C$
+  and $\widetilde C$, each second weak class is bounded by the
+  corresponding prediction. The ranks may have multiplicities.
+  A marked orbit reading on the genuine summand supplies both
+  actual triples and their equalities under the same real
+  induction hypothesis.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the total comparison on the projected pair. Equivalence
+  of the actual second readings transfers the total to the original
+  integrals. Separate the two determinant tests with their
+  respective upper estimates. In the marked case use the bounds
+  on both full lifts on the projected pair, then transport the
+  measurements and outputs back. The normalized induction
+  comparison remains a hypothesis.
+\end{proof}
