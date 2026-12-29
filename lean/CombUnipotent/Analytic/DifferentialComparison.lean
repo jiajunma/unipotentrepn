@@ -34,6 +34,21 @@ theorem compatible_bracket {G : Type*} [Group G] [TopologicalSpace G] {L : Type*
   rw [hf] at ha
   exact ha.unique he
 
+theorem compatible_one_iff {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
+    [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L →ₗ[ℂ] M)
+    (hc : ExpCompatible D E φ A) [IsTopologicalGroup G] [PreconnectedSpace G] :
+    φ = 1 ↔ A = 0 := by
+  constructor
+  · intro h
+    apply LinearMap.ext
+    intro x
+    apply (compatible_kernel_lines D E φ A hc x).mpr
+    apply Filter.Eventually.of_forall
+    intro z
+    simp [MonoidHom.mem_ker, h]
+  · exact compatible_zero D E φ A hc
+
 theorem comparison_center_comap {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
     [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L →ₗ[ℂ] M)

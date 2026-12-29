@@ -41,6 +41,19 @@ theorem orbit_image_iff {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [
   exact (analytic_orbit_spec E ((generators_equiv A p).mpr hp) r').trans
     (even_image_iff D E φ A hc p r.1)
 
+theorem even_orbit_image_iff {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
+    [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L ≃ₗ⁅ℂ⁆ M)
+    (hc : ExpCompatible D E φ A.toLieHom.toLinearMap) [IsTopologicalGroup G] [PreconnectedSpace G]
+    [T2Space G] [IsTopologicalGroup H] [PreconnectedSpace H] [T2Space H] (hf : Function.Surjective φ)
+    {O : Set L} {h e f : L} (r : Represents D O h e f) :
+    EvenOrbit E (A '' O) ↔ EvenOrbit D O := by
+  have ho : A '' adjointOrbit D e = adjointOrbit E (A e) :=
+    orbit_image_surjective D E φ A.toLieHom.toLinearMap hc hf e
+  have r' : Represents E (A '' O) (A h) (A e) (A f) :=
+    ⟨(map_triple_equiv A h e f).2 r.1, by rw [r.2]; exact ho⟩
+  exact (even_orbit_spec E r').trans ((even_lie_equiv A h).trans (even_orbit_spec D r).symm)
+
 theorem analytic_orbit_descent {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
     [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L ≃ₗ⁅ℂ⁆ M)

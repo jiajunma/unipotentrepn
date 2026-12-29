@@ -9,6 +9,13 @@ open LieModule Module Filter Topology
 open scoped Real
 attribute [local instance] BMSZ.Counting.Analytic.assocComplexLie
 
+theorem commutator_operator {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [FiniteDimensional ℂ R]
+    (x : R) :
+    LinearMap.toContinuousLinearMap (toEnd ℂ R R x) = leftOp x - rightOp x := by
+  apply ContinuousLinearMap.ext
+  intro v
+  rfl
+
 theorem unit_exp_zsmul {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R] (x : R)
     (m : ℤ) :
     unitExp (m • x) = unitExp x ^ m := by
