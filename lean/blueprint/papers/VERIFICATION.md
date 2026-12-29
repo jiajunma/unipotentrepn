@@ -14,7 +14,7 @@ are three different measures of progress.
 | [#4](https://github.com/jiajunma/unipotentrepn/issues/4) | Closed | Counting 10.8, including the vacant metaplectic pair and the two quaternionic cell identities. [First two types](../../CombUnipotent/CountingProof/CMImageTotal.lean) and [quaternionic type](../../CombUnipotent/CountingProof/QuaternionicPaperImage.lean). |
 | [#5](https://github.com/jiajunma/unipotentrepn/issues/5) | Closed | Both induction formulas of Counting 8.4 on the specified modules, including the Cartan test and good rank zero. [Proof](../../CombUnipotent/CountingProof/WeylLemma84.lean). |
 | [#21](https://github.com/jiajunma/unipotentrepn/issues/21) | Closed | All 13 printed examples have proofs for their combinatorial claims. The separate representation count in C-2.28 follows from explicit inputs tracked by [#14](https://github.com/jiajunma/unipotentrepn/issues/14). |
-| [#2](https://github.com/jiajunma/unipotentrepn/issues/2) | Partial | The [classical estimates](../../CombUnipotent/Analysis/NativeOscillator.lean), [double lift](../../CombUnipotent/Analysis/NativeDouble.lean) and [split tests](../../CombUnipotent/Analysis/NativeSplit.lean) are proved. Finish the single integral, smooth-dual comparison, unitarity and general Gram assertion. |
+| [#2](https://github.com/jiajunma/unipotentrepn/issues/2) | Partial | The [first integral](../../CombUnipotent/Analysis/NativeFirst.lean), [Gram lemma](../../CombUnipotent/Analysis/NativeGram.lean), [oscillator estimates](../../CombUnipotent/Analysis/NativeOscillator.lean), [double lift](../../CombUnipotent/Analysis/NativeDouble.lean) and [split tests](../../CombUnipotent/Analysis/NativeSplit.lean) are proved. The remaining claims are the smooth-dual and full-lift identification in 6.12 and unitarity from an arbitrary invariant inner product in 6.15. |
 | [#3](https://github.com/jiajunma/unipotentrepn/issues/3), #6–#20 | Open | Follow the [individual proof obligations](work.tsv) and the scope column in [entries.tsv](entries.tsv). Existing partial results and external statements remain available. |
 
 ### Worked examples in [#21](https://github.com/jiajunma/unipotentrepn/issues/21)
@@ -68,6 +68,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | R122 | 01895a6d | 2 | 13 | Counting 2.23, 2.26 and both parts of 2.28. The packet count is conditional. |
 | R123 | 0657d5a7 | 1 | 11 | JAMS 3.9, 3.11, 3.13 and Counting 10.6, 10.7. Exact cells changed by both recolorings. |
 | R124 | 6e77ab68 | 1 | 10 | JAMS 12.4 and Counting 2.14, including the actual signed diagrams and unitary groups. |
+| I2E | 0a16e3e1 | 2 | 8 | JAMS 6.11 with any normalization and general JAMS 6.16 from the Cartan and Iwasawa decompositions at K. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
