@@ -2414,6 +2414,16 @@ import CombUnipotent.Theory.JAMSGramPath
 import CombUnipotent.Theory.JAMSCompactPart
 import CombUnipotent.Theory.JAMSLiftPath
 import CombUnipotent.Theory.JAMSZeroUnitary
+import CombUnipotent.Theory.JAMSMatrixCommutator
+import CombUnipotent.Theory.JAMSMatrixCommutatorProofs
+import CombUnipotent.Theory.JAMSMatrixCommutatorIdentities
+import CombUnipotent.Theory.JAMSQuadraticRelations
+import CombUnipotent.Theory.JAMSQuadraticRelationsIdentities
+import CombUnipotent.Theory.JAMSQuadraticRelationsProofs
+import CombUnipotent.Theory.JAMSQuadratic
+import CombUnipotent.Theory.JAMSQuadraticVerma
+import CombUnipotent.Theory.JAMSQuadraticShift
+import CombUnipotent.Theory.JAMSQuadraticScalar
 import CombUnipotent.Analysis.IntegralCycleFamilyLower
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerCompact
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerFock
@@ -6955,6 +6965,7 @@ import CombUnipotent.Howe.ScalarRelations
 import CombUnipotent.Howe.ScalarPresentation
 import CombUnipotent.Howe.ScalarFiltered
 import CombUnipotent.Howe.ScalarGraph
+import CombUnipotent.Howe.Ambient
 import CombUnipotent.Howe.ScalarProblems
 import CombUnipotent.Howe.ScalarRegistry
 import CombUnipotent.Howe.ScalarFinite
@@ -7123,6 +7134,7 @@ import CombUnipotent.AC.SymbolLocalization
 import CombUnipotent.AC.SmallExcess
 import CombUnipotent.AC.LaurentSymbols
 import CombUnipotent.AC.ZeroPrincipal
+import CombUnipotent.AC.TensorLevels
 import CombUnipotent.AC.CompactRank
 import CombUnipotent.AC.CartanEstimate
 import CombUnipotent.AC.CodimensionTwo

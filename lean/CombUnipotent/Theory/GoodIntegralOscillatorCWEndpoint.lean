@@ -33,22 +33,22 @@ variable {D : LocalData} [LocalAssumptions D] (P : SiegelProblem)
   (m : LiftMultiplicity P.R) (r : characters P.R ∈ D.characters P.R.G)
   (h : SiegelLength.Bounds P)
 
-theorem upper_of_pairs (p : pairs P.R ⊆ D.howePairs)
+theorem upper_of_characters
     (r : characters P.R ∈ D.characters P.R.G) (h : SiegelLength.Bounds P) :
     ClosedSum P.factors :=
-  upper P (rank_of_closure fun Q hQ ↦ LocalAssumptions.howeClosure Q (p hQ)) r h
+  upper P (ambient_multiplicity P.R) r h
 
-theorem upper_star (p : pairs P.R ⊆ D.howePairs)
+theorem upper_star
     (r : characters P.R ∈ D.characters P.R.G) (hc : P.s = .Cstar) :
     ClosedSum P.factors :=
-  upper_of_pairs P p r (Tube.complete_bounds P hc)
+  upper_of_characters P r (Tube.complete_bounds P hc)
 
-theorem upper_ordinary_star (χ : Distribution P.R) (p : pairs P.R ⊆ D.howePairs)
+theorem upper_ordinary_star (χ : Distribution P.R)
     (j : (classical χ).space ∈ D.characters P.R.G)
     (g : ∀ A, Object P.R A → model χ A ∈ D.regularModels) (hc : P.s = .Cstar) :
     ClosedSum P.factors := by
-  have := from_classical χ p j g
-  exact upper_star P (D := withTests D P.R) p (.inr (.actual P.R rfl)) hc
+  have := from_classical χ j g
+  exact upper_star P (D := withTests D P.R) (.inr (.actual P.R rfl)) hc
 
 end CW.Images
 end OscillatorChoice.Rallis
