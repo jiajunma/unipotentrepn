@@ -259,6 +259,28 @@ Issue 16 records the applications to Sections 8 and 10.
   quotient fibre via the surjection, and apply the same calculation.
 \end{proof}
 
+\begin{theorem}[Goodness for the filtration coming from an axis]
+  \label{thm:ac_rees_good}
+  \lean{BMSZ.AC.Rees.obstruction_scalars, BMSZ.AC.Rees.obstruction_hit, BMSZ.AC.Rees.controlled_preimage, BMSZ.AC.Rees.next_bounded, BMSZ.AC.Rees.obstruction_finite, BMSZ.AC.Rees.finite_levels, BMSZ.AC.Rees.finite_next, BMSZ.AC.Rees.good_of_symbol}
+  \leanok
+  \uses{thm:ac_filtration}
+  For a Harish-Chandra module on a finite-dimensional classical space,
+  consider exhaustive increasing layers starting at zero, preserved by the
+  cover, with raising operators the given infinitesimal actions in the
+  coordinate directions. If the symbol module is finite over the
+  polynomial ring then these layers form a good filtration.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At stage $n$ project the next coefficient modulo the space generated
+  by the current stage and its first derivatives. Each coordinate kills
+  this obstruction, so its image is spanned over the ground field by the
+  images of finitely many symbol generators. The derivative space is
+  finite-dimensional whenever the current stage is. Lifting the
+  obstruction image along the quotient proves finiteness of the next
+  stage by induction. Apply the graded criterion for eventual generation.
+\end{proof}
+
 \begin{definition}[The fibre after removing power torsion]
   \label{def:ac_rees_clean}
   \lean{BMSZ.AC.Rees.torsion, BMSZ.AC.Rees.clean, BMSZ.AC.Rees.reduce, BMSZ.AC.Rees.onAxis, BMSZ.AC.Rees.specialize}

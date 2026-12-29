@@ -7810,6 +7810,12 @@ import CombUnipotent.AC.ReesConjugateRegular
 import CombUnipotent.AC.ReesConjugateAverage
 import CombUnipotent.AC.ReesParameterScalar
 import CombUnipotent.AC.ReesFiniteSpecialization
+import CombUnipotent.AC.ReesObstructionScalar
+import CombUnipotent.AC.ReesObstructionHit
+import CombUnipotent.AC.ReesFinitePreimage
+import CombUnipotent.AC.ReesBoundNext
+import CombUnipotent.AC.ReesFiniteLevels
+import CombUnipotent.AC.ReesGoodRecurrence
 import CombUnipotent.AC.ReesAverageSection
 import CombUnipotent.AC.ReesAverageIntertwines
 import CombUnipotent.AC.ReesFamilyTypes
