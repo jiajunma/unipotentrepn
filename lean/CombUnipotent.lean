@@ -5298,3 +5298,9 @@ import CombUnipotent.Orbit.ParabolicPlaneLift
 import CombUnipotent.Orbit.ParabolicLeadingPlanes
 import CombUnipotent.Orbit.ParabolicPrescribedPlane
 import CombUnipotent.Orbit.ParabolicLeadingQuotient
+import CombUnipotent.Orbit.ParabolicSmallDecomposition
+import CombUnipotent.Orbit.ParabolicSmallRestriction
+import CombUnipotent.Orbit.ParabolicPermitted
+import CombUnipotent.Orbit.ParabolicSmallCorner
+import CombUnipotent.Orbit.ParabolicPlaneGraph
+import CombUnipotent.Orbit.ParabolicSmall
