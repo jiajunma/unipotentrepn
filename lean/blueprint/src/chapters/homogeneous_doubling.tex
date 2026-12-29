@@ -298,3 +298,107 @@ from a single map in the corrected polarization.
   the layers and extend scalars. The integral rank map reads
   these same layers, and all sufficiently long readings coincide.
 \end{proof}
+
+\begin{lemma}[Compact symbols and determinant tests]
+  \label{lem:hom_double_character}
+  \lean{BMSZ.Homogeneous.associatedClass_cycle, BMSZ.Homogeneous.associatedClass_actual}
+  \lean{BMSZ.Homogeneous.symbol_valid_character, BMSZ.Homogeneous.fibre_character, BMSZ.Homogeneous.reduced_action_eq}
+  \lean{BMSZ.Homogeneous.fullWeak_determinant, BMSZ.Homogeneous.integral_class_zero}
+  \lean{BMSZ.Homogeneous.entry_action_eq, BMSZ.Homogeneous.fibre_entry_determinant, BMSZ.Homogeneous.determinant_term}
+  \lean{BMSZ.Homogeneous.determinant_reduced}
+  \lean{BMSZ.Homogeneous.associatedClass_determinant}
+  \lean{BMSZ.Homogeneous.matching_empty, BMSZ.Homogeneous.associatedClass_zero, BMSZ.Homogeneous.strict_both}
+  \leanok
+  \uses{lem:hom_double_associated}
+  The class of a valid compact symbol equals the class of every
+  compatible algebraic continuation in the full bundle model.
+  It is effective. Multiplication by the compact determinant
+  corresponds to tensoring with the determinant on the full
+  stabilizer class. The weak reading is unchanged. If the reading
+  is zero, both classes vanish, even before any lift. An empty
+  set of orbit representatives has zero matching sector.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use a common power of the defining ideal and compare each
+  successive layer. The reduced action on a fibre comes from the
+  same representative in the module quotient. Its matrix for the
+  twisted symbol is the old matrix multiplied by the determinant
+  of the stabilizing element. Sum over the representatives, then
+  over all layers, and use the relation for tensoring a bundle.
+  Positivity and zero rank imply vanishing in the integral group
+  before extension of scalars. In the empty case there are no
+  generators of the matching span.
+\end{proof}
+
+\begin{lemma}[The actual intermediate groups]
+  \label{lem:hom_double_models}
+  \lean{BMSZ.Homogeneous.unshifted_member, BMSZ.Homogeneous.plainMember, BMSZ.Homogeneous.memberSignature}
+  \lean{BMSZ.Homogeneous.signature_count, BMSZ.Homogeneous.regroup_tests}
+  \lean{BMSZ.Homogeneous.shared_classical, BMSZ.Homogeneous.native_source_classical, BMSZ.Homogeneous.native_target_classical}
+  \lean{BMSZ.Homogeneous.symbol_change_vacuum, BMSZ.Homogeneous.native_dimension, BMSZ.Homogeneous.native_good}
+  \lean{BMSZ.Homogeneous.native_signature, BMSZ.Homogeneous.native_middle_cover}
+  \lean{BMSZ.Homogeneous.testGroup, BMSZ.Homogeneous.testGroup_kind, BMSZ.Homogeneous.testGroup_realizes}
+  \lean{BMSZ.Homogeneous.testGroup_signature, BMSZ.Homogeneous.testGroup_size, BMSZ.Homogeneous.testGroup_source}
+  \lean{BMSZ.Homogeneous.testGroup_last, BMSZ.Homogeneous.source_realizes, BMSZ.Homogeneous.last_realizes}
+  \lean{BMSZ.Homogeneous.standardFirst, BMSZ.Homogeneous.standard_last_unique, BMSZ.Homogeneous.standardDouble}
+  \lean{BMSZ.Homogeneous.standardDouble_geometric}
+  \lean{BMSZ.Homogeneous.testAction, BMSZ.Homogeneous.testAction_false, BMSZ.Homogeneous.testAction_true}
+  \lean{BMSZ.Homogeneous.good_testAction, BMSZ.Homogeneous.testAction_valid, BMSZ.Homogeneous.testAction_class}
+  \leanok
+  \uses{lem:hom_double_character}
+  Start with the source and last group of a good descent of
+  Definition~10.1, with size at least two and the prescribed
+  quaternionic parity. For each intermediate signature use the
+  standard group with the parameters of (7.19). The two legs use
+  opposite vacuum shifts on this same group. The ordinary and
+  determinant choices on a fixed source filtration give the
+  corresponding full classes. The test sum runs once over each
+  signature and uses both choices exactly in types $C$ and
+  $\widetilde C$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The final signature adds the same $\kappa$ to both source
+  entries. The difference of the two entries is therefore
+  unchanged. Inverting the middle character identifies the two
+  covers. The first lift uses the given regular descent, and
+  the second uses the descent of Lemma~10.3. Restrict the
+  determinant to the compact group and use the preceding lemma.
+  The two choices have the same intermediate signature. Group
+  the finite sum by its first coordinate.
+\end{proof}
+
+\begin{theorem}[The geometric side on the actual source]
+  \label{thm:hom_double_actual}
+  \lean{BMSZ.Homogeneous.signatureRanks, BMSZ.Homogeneous.signature_read, BMSZ.Homogeneous.orbitRank_associated}
+  \lean{BMSZ.Homogeneous.signature_sum}
+  \lean{BMSZ.Homogeneous.geometricTest, BMSZ.Homogeneous.geometricTest_sum, BMSZ.Homogeneous.geometricSum}
+  \lean{BMSZ.Homogeneous.geometricSum_read}
+  \lean{BMSZ.Homogeneous.valid_of_actual, BMSZ.Homogeneous.geometricSum_actual, BMSZ.Homogeneous.geometricSum_assigned}
+  \leanok
+  \uses{thm:hom_double_all,lem:hom_double_associated,lem:hom_double_models}
+  With these groups let $z$ be the weak reading of the bounded
+  source, genuine on the metaplectic row. On every good filtration
+  the sum of the weak classes of the two successive geometric lifts
+  in Proposition~10.5 equals
+  \[
+    r\,(1\otimes\operatorname{Ind}_{\kappa}z),
+    \qquad r=2\text{ in } B,D,\qquad r=1\text{ otherwise}.
+  \]
+  Here $\operatorname{Ind}_{\kappa}$ is the signed diagram map.
+  This also applies to the weak reading of an actual marked
+  Casselman--Wallach source, without a multiplicity restriction.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On the chosen filtration take the compact symbol and extend it
+  with the genuine sign. The orbit reading is independent of this
+  filtration. Changing the vacuum exponent does not change the
+  ranks. Apply the fixed-signature rank calculation to each
+  intermediate group, use the two determinant quotients when
+  required, and sum the signed coefficients. For a marked
+  assignment the sign follows from the compact action and density.
+  This calculation leaves the signed formula for the actual
+  normalized induction in (9.38) as a separate question.
+\end{proof}
