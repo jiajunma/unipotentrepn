@@ -753,6 +753,10 @@ import CombUnipotent.Symmetric.Geometry
 import CombUnipotent.Symmetric.GoodOrbit
 import CombUnipotent.Symmetric.Inducer
 import CombUnipotent.Symmetric.Induction
+import CombUnipotent.Symmetric.MarkedInvolution
+import CombUnipotent.Symmetric.MarkedStabilizer
+import CombUnipotent.Symmetric.MarkedProfile
+import CombUnipotent.Symmetric.MarkedNormal
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
