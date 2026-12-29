@@ -14,7 +14,7 @@ are three different measures of progress.
 | [#4](https://github.com/jiajunma/unipotentrepn/issues/4) | Closed | Counting 10.8, including the vacant metaplectic pair and the two quaternionic cell identities. [First two types](../../CombUnipotent/CountingProof/CMImageTotal.lean) and [quaternionic type](../../CombUnipotent/CountingProof/QuaternionicPaperImage.lean). |
 | [#5](https://github.com/jiajunma/unipotentrepn/issues/5) | Closed | Both induction formulas of Counting 8.4 on the specified modules, including the Cartan test and good rank zero. [Proof](../../CombUnipotent/CountingProof/WeylLemma84.lean). |
 | [#21](https://github.com/jiajunma/unipotentrepn/issues/21) | Active | Check the printed examples below against the shared definitions and the corrected descent maps. |
-| [#2](https://github.com/jiajunma/unipotentrepn/issues/2) | Partial | The [first lift](../../CombUnipotent/Analysis/ConvergentLift.lean) and [two-lift exponent tests](../../CombUnipotent/Analysis/ConvergentDouble.lean) use the same quotients. Connect the estimates to positivity and the specified smooth representations. |
+| [#2](https://github.com/jiajunma/unipotentrepn/issues/2) | Partial | The [radial estimates](../../CombUnipotent/Analysis/NativeRadial.lean) and [oscillator](../../CombUnipotent/Analysis/NativeOscillator.lean) cover every signature. Complete the general reductive case of 6.16, the smooth dual and positivity, and the block integrals. |
 | [#3](https://github.com/jiajunma/unipotentrepn/issues/3), #6–#20 | Open | Follow the [individual proof obligations](work.tsv) and the scope column in [entries.tsv](entries.tsv). Existing partial results and external statements remain available. |
 
 ### Worked examples in [#21](https://github.com/jiajunma/unipotentrepn/issues/21)
@@ -57,6 +57,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | R114 | 0b0a4af | 2 | 6 | Counting 10.8. |
 | R117 | cba8041 | 3 | 23 | Coset, external tensor and even-subgroup induction. |
 | R120 | 43feabf | 3 | 33 | Diagonal branches, diagram models and Counting 8.4. |
+| I2A | ce4ce03a | 2 | 21 | JAMS 6.3, 6.4, corrected 6.8 and 6.13, and 6.16 on the classical groups. The first radial check was repeated after qualifying a namespace. The final oscillator check uses the corrected weight expansion. |
 
 The initial eight batches contain 748 distinct declarations, including 20
 matched statement specifications. The four projections are
