@@ -1,0 +1,62 @@
+\chapter{The smooth bound in the given representations}
+\label{chap:ac_native_smooth}
+
+Write $P$ for a normalized real Schrödinger pair with source $A$
+and target $S$. Put $X=\pi_{\mathrm{fin}}$ and
+$Y=(\Theta_P\pi)_{\mathrm{fin}}$, with the actual inclusions of
+the compact-finite vectors. The full smooth lift is formed with
+the given oscillator. Write $U$ for its vacuum part.
+
+\begin{proposition}[The native first projection]
+  \label{prop:ac_pure_projection}
+  \lean{BMSZ.AC.HC.Respects.inverse_equiv, BMSZ.AC.Native.PureProjection}
+  \lean{BMSZ.AC.Native.PureProjection.unique, BMSZ.AC.Native.pure_projection}
+  \leanok
+  \uses{thm:hw_native_projections,thm:theta_closure,thm:ac_native_upper}
+  Choose the chart and vacuum comparison in the realization of
+  Lemma~8.4. For any finite-length structure realizing the source,
+  each corresponding action on the native algebraic quotient
+  $T=(U\otimes X)/R$ admits a unique equivariant surjection to
+  $Y$ sending $[u\otimes v]$ to the smooth class of $u\otimes v$.
+  More generally, a prescribed source identification $j$ gives
+  the class of $u\otimes j(v)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The smooth lift belongs to the Casselman--Wallach category.
+  The action on $Y$ furnished by the polynomial projection is
+  therefore the unique finite-length one realizing its compact
+  and differentiated actions. Compose the polynomial projection
+  with the inverse of the equivariant vacuum comparison. Each
+  $u$ is in the image of the comparison. Substitution gives the
+  claimed formula, and pure classes span $T$.
+\end{proof}
+
+\begin{theorem}[JAMS Lemma 8.5 on normalized dual signatures]
+  \label{thm:ac_native_smooth}
+  \lean{BMSZ.AC.Native.WithProjection, BMSZ.AC.Native.with_projection}
+  \lean{BMSZ.AC.Native.Smooth, BMSZ.AC.Native.WithProjection.smooth}
+  \lean{BMSZ.AC.Native.smooth_bounded, BMSZ.AC.lemma_8_5_signatures}
+  \leanok
+  \uses{prop:ac_pure_projection,thm:ac_av_sequence,thm:ac_native_upper,lem:hw_finite_unique}
+  Assume the simple target witness of Lemma~8.2. For every
+  Casselman--Wallach source, $X$ and $Y$ have unique finite-length
+  actions realizing the two given representations. For a nonempty
+  target shape $x$ and a source shape $y$ assume
+  \[
+     \phi_A^{-1}(\overline{\mathcal O_y})\subseteq
+     \phi_S^{-1}(\overline{\mathcal O_x}).
+  \]
+  If $X$ is $y$-bounded then $T$, the kernel of the first
+  projection and $Y$ are $x$-bounded. This holds for all admissible
+  dual signatures without a regular descent or a convergence condition.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose the chart and the vacuum comparison once for the pair.
+  Use the native support estimate for this inclusion, then the
+  reverse implication of Lemma~8.2 on the target. The single
+  projection above works for every such inclusion. The annihilator
+  variety of $T$ is the union of those of its kernel and quotient.
+  Forgetting the chart gives the statement on $X,Y$ alone.
+\end{proof}

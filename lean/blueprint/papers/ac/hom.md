@@ -69,7 +69,7 @@ $$
           (AB)^{j+1}=A(BA)^jB
  \tag{18}
 $$
-gives the upper power bounds of $c$ by those of $c'$. Indeed the desired ranks are $n$ for the first power and $r'_j$ for the $(j+1)$st. The corresponding polynomial minors vanish on the support before taking invariants, so some powers kill the finite pullback by the ideal radical test. These same powers kill the invariant subspace. Hence the supports in (17) have the claimed bound by A2 and the quotient has finite length and that annihilator bound by A3–A4.
+gives the upper power bounds of $c$ by those of $c'$. Indeed the desired ranks are $n$ for the first power and $r'_j$ for the $(j+1)$st. The corresponding polynomial minors vanish on the support before taking invariants, so some powers kill the finite pullback by the ideal radical test. These same powers kill the invariant subspace. Hence the supports in (17) have the claimed bound by A2 and the quotient has finite length by A3. This proves the symbol bound used in AH3. For an arbitrary input the corresponding annihilator bound follows by A4. In AH6 it also follows directly from the scalar calculation and [AM4](type-a-minors.md#am4-detection-with-only-a-symbol-bound).
 
 ## AH3. The two local computations on symbols
 
