@@ -5668,6 +5668,13 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.ChangeGroups
+import CombUnipotent.Howe.RealCatalog
+import CombUnipotent.Howe.Registered
+import CombUnipotent.Howe.AdmissibleSource
+import CombUnipotent.Howe.RowSource
+import CombUnipotent.Howe.History
+import CombUnipotent.Howe.LimitSeminorm
 import CombUnipotent.Howe.ScaleFailure
 import CombUnipotent.Howe.ScaleLimit
 import CombUnipotent.Howe.ScaleFirst
