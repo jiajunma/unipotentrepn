@@ -54,6 +54,13 @@ continuation and annihilator variety arguments.
 - Start with the [verification ledger](lean/blueprint/papers/VERIFICATION.md),
   the [paper entries](lean/blueprint/papers/entries.tsv), and the live issue.
   Identify the remaining cases before editing or scheduling a check.
+- When an upstream Lean library already proves a needed result, port the
+  relevant definitions and proofs directly into this project. Adapt them
+  to the current Mathlib version used here and fix routine compatibility
+  problems as part of the port. Reuse Mathlib declarations when available.
+  Record the source, revision, attribution, license information and changes.
+  Check the ported declarations and their applications with the project
+  toolchain, including the hypotheses, conventions and axioms.
 - Reuse verified declarations when the source, dependencies, toolchain,
   statement specification and requested kind are unchanged. Do not repeat
   a completed proof or replay just because a new session or issue starts.
