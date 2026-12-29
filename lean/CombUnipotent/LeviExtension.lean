@@ -96,6 +96,15 @@ import CombUnipotent.LeviExtension.LatticeSpan
 import CombUnipotent.LeviExtension.LatticeTests
 import CombUnipotent.LeviExtension.LatticeCompact
 import CombUnipotent.LeviExtension.LatticeSpecialization
+import CombUnipotent.LeviExtension.ColumnMinor
+import CombUnipotent.LeviExtension.ColumnLocal
+import CombUnipotent.LeviExtension.ColumnAdjugate
+import CombUnipotent.LeviExtension.ColumnChart
+import CombUnipotent.LeviExtension.ColumnChoice
+import CombUnipotent.LeviExtension.LatticeGeneration
+import CombUnipotent.LeviExtension.LatticeAxis
+import CombUnipotent.LeviExtension.LatticeColumns
+import CombUnipotent.LeviExtension.ColumnOrders
 import CombUnipotent.LeviExtension.SectionMarked
 import CombUnipotent.LeviExtension.NecessarySum
 import CombUnipotent.LeviExtension.SectionCriterion
