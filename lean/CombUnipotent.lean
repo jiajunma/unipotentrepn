@@ -2414,6 +2414,16 @@ import CombUnipotent.Theory.JAMSGramPath
 import CombUnipotent.Theory.JAMSCompactPart
 import CombUnipotent.Theory.JAMSLiftPath
 import CombUnipotent.Theory.JAMSZeroUnitary
+import CombUnipotent.Theory.JAMSMatrixCommutator
+import CombUnipotent.Theory.JAMSMatrixCommutatorProofs
+import CombUnipotent.Theory.JAMSMatrixCommutatorIdentities
+import CombUnipotent.Theory.JAMSQuadraticRelations
+import CombUnipotent.Theory.JAMSQuadraticRelationsIdentities
+import CombUnipotent.Theory.JAMSQuadraticRelationsProofs
+import CombUnipotent.Theory.JAMSQuadratic
+import CombUnipotent.Theory.JAMSQuadraticVerma
+import CombUnipotent.Theory.JAMSQuadraticShift
+import CombUnipotent.Theory.JAMSQuadraticScalar
 import CombUnipotent.Analysis.IntegralCycleFamilyLower
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerCompact
 import CombUnipotent.Analysis.IntegralCycleFamilyLowerFock
