@@ -891,6 +891,64 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   the real form and take centralizers to finish.
 \end{proof}
 
+\begin{theorem}[Borel subalgebras and ordered diagonals]
+  \label{thm:am_borel}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.entry, BMSZ.Counting.Symmetric.Marked.Cartan.entry_matrix, BMSZ.Counting.Symmetric.Marked.Cartan.entry_ext, BMSZ.Counting.Symmetric.Marked.Cartan.entry_zero, BMSZ.Counting.Symmetric.Marked.Cartan.entry_add, BMSZ.Counting.Symmetric.Marked.Cartan.entry_sub, BMSZ.Counting.Symmetric.Marked.Cartan.entry_smul}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.entry_mul, BMSZ.Counting.Symmetric.Marked.Cartan.entry_lie, BMSZ.Counting.Symmetric.Marked.Cartan.matrixUnit, BMSZ.Counting.Symmetric.Marked.Cartan.matrixUnit_apply, BMSZ.Counting.Symmetric.Marked.Cartan.matrixUnit_self, BMSZ.Counting.Symmetric.Marked.Cartan.matrixUnit_ne_zero, BMSZ.Counting.Symmetric.Marked.Cartan.matrixUnit_entry}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.matrixUnit_diag, BMSZ.Counting.Symmetric.Marked.Cartan.matrixUnit_mul, BMSZ.Counting.Symmetric.Marked.Cartan.matrixUnit_mul_zero, BMSZ.Counting.Symmetric.Marked.Cartan.extract_entry, BMSZ.Counting.Symmetric.Marked.Cartan.proj_mul, BMSZ.Counting.Symmetric.Marked.Cartan.proj_mul_zero, BMSZ.Counting.Symmetric.Marked.Cartan.unit_bracket}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.opposite_bracket, BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_bracket, BMSZ.Counting.Symmetric.Marked.Cartan.double_bracket, BMSZ.Counting.Symmetric.Marked.Cartan.isolate, BMSZ.Counting.Symmetric.Marked.Cartan.extract_unit}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.no_opposites, BMSZ.Counting.Symmetric.Marked.Cartan.finite_numbering, BMSZ.Counting.Symmetric.Marked.Cartan.unit_antisymm, BMSZ.Counting.Symmetric.Marked.Cartan.support_order}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Above, BMSZ.Counting.Symmetric.Marked.Cartan.above_zero, BMSZ.Counting.Symmetric.Marked.Cartan.Above.add, BMSZ.Counting.Symmetric.Marked.Cartan.Above.sub, BMSZ.Counting.Symmetric.Marked.Cartan.Above.smul, BMSZ.Counting.Symmetric.Marked.Cartan.Above.weaken, BMSZ.Counting.Symmetric.Marked.Cartan.Above.mul}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.Above.lie, BMSZ.Counting.Symmetric.Marked.Cartan.Above.diag_mul, BMSZ.Counting.Symmetric.Marked.Cartan.Above.lie_succ, BMSZ.Counting.Symmetric.Marked.Cartan.triangular, BMSZ.Counting.Symmetric.Marked.Cartan.mem_triangular, BMSZ.Counting.Symmetric.Marked.Cartan.height, BMSZ.Counting.Symmetric.Marked.Cartan.mem_height}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.derived_le_height, BMSZ.Counting.Symmetric.Marked.Cartan.height_eq_bot, BMSZ.Counting.Symmetric.Marked.Cartan.triangular_solvable, BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_le, BMSZ.Counting.Symmetric.Marked.Cartan.unit_mem_iff, BMSZ.Counting.Symmetric.Marked.Cartan.triangular_inclusion, BMSZ.Counting.Symmetric.Marked.Cartan.IsBorel}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.le_triangular, BMSZ.Counting.Symmetric.Marked.Cartan.triangular_borel, BMSZ.Counting.Symmetric.Marked.Cartan.borel_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.readDiagonal, BMSZ.Counting.Symmetric.Marked.Cartan.readDiagonal_apply, BMSZ.Counting.Symmetric.Marked.Cartan.read_eigenvalue, BMSZ.Counting.Symmetric.Marked.Cartan.diagonal_apply, BMSZ.Counting.Symmetric.Marked.Cartan.diagonalEquiv, BMSZ.Counting.Symmetric.Marked.Cartan.diagonalEquiv_apply, BMSZ.Counting.Symmetric.Marked.Cartan.diagonalEquiv_symm_apply}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.projection, BMSZ.Counting.Symmetric.Marked.Cartan.projection_apply, BMSZ.Counting.Symmetric.Marked.Cartan.projection_fixes, BMSZ.Counting.Symmetric.Marked.Cartan.projection_onto, BMSZ.Counting.Symmetric.Marked.Cartan.projection_zero_iff, BMSZ.Counting.Symmetric.Marked.Cartan.projection_bracket}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.column, BMSZ.Counting.Symmetric.Marked.Cartan.columns_sum, BMSZ.Counting.Symmetric.Marked.Cartan.bracket_column, BMSZ.Counting.Symmetric.Marked.Cartan.derived, BMSZ.Counting.Symmetric.Marked.Cartan.derived_eq_span, BMSZ.Counting.Symmetric.Marked.Cartan.ker_projection, BMSZ.Counting.Symmetric.Marked.Cartan.abelianization}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.abelianization_mk, BMSZ.Counting.Symmetric.Marked.Cartan.abelianization_symm}
+  \lean{BMSZ.Counting.Symmetric.Marked.Cartan.projection_unique, BMSZ.Counting.Symmetric.Marked.Cartan.canonical_projection}
+  \leanok
+  \uses{thm:am_complex_cartan}
+  Fix a basis $B$ of a finite dimensional vector space
+  over a field of characteristic zero. The maximal solvable
+  Lie subalgebras of the endomorphism algebra containing
+  the diagonal are the triangular algebras for unique
+  permutations $a$ of the indices. Position $(i,j)$ is
+  allowed exactly when $a(i)\leq a(j)$. Projection to the
+  diagonal fixes the Cartan and annihilates brackets.
+  These conditions determine it uniquely. Its kernel is
+  the first derived ideal, so it identifies the
+  abelianization with the diagonal algebra in (4.1).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $P_i$ for the coordinate projections.
+  For $i\ne j$ and $z=[[P_i,f],P_j]$ one has
+  $z+[P_i,z]=2f_{ij}E_{ij}$. Thus a nonzero entry
+  forces the corresponding matrix unit. Allowed positions
+  are transitive by the bracket identities and reflexive
+  by the inclusion of the diagonal. Two opposite units
+  and their bracket would survive every derived term.
+  Solvability excludes this, so the positions form
+  a partial order. Extend it to a linear order.
+
+  Conversely the $r$-th derived ideal of an upper
+  triangular algebra is supported at least $r$ steps
+  above the diagonal, by matrix multiplication and
+  commutativity of diagonal entries. Thus the triangular
+  algebras are solvable. An inclusion between two of them
+  gives an increasing permutation of a finite chain
+  and hence equality of the orders. This proves maximality
+  and uniqueness.
+
+  Projection kills brackets by the first step of the
+  derived bound. For a strictly upper triangular $f$ each
+  column satisfies $fP_j=[fP_j,P_j]$. Summing the columns
+  proves the kernel formula. The quotient isomorphism
+  follows, and its inverse sends each diagonal element
+  to its class.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
