@@ -1,0 +1,93 @@
+\chapter{The ideal of the invariant character}
+\label{chap:jams_orbit_ideal}
+
+For issue \#555 put $A=U(\mathfrak g)^{G_{\mathbb C}}$ for the full complex
+group of the row. In particular the even orthogonal calculation uses both
+components. We write the ideal in (2.2) as a function of a character of $A$
+alone.
+
+\begin{definition}[The character and the ideal]
+  \label{def:joi_ideal}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.orbitCharacter, BMSZ.Theory.Paper.JAMS.Family.AboveCharacter, BMSZ.Theory.Paper.JAMS.Family.orbitIdeal}
+  \leanok
+  \uses{def:ji_group, thm:ji_fixed}
+  For a central character $\chi$ let $\eta$ be its restriction to $A$. Let
+  $\mathcal S(\eta)$ consist of the proper two-sided ideals stable under
+  $G_{\mathbb C}$ and containing every $z\in A$ with $\eta(z)=0$. Define
+  $I(\eta)$ to be their supremum. The properness and membership of this supremum
+  for the restricted characters are proved below.
+\end{definition}
+
+\begin{lemma}[Restriction and choice of lift]
+  \label{lem:joi_restrict}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.fixedKernel_restriction, BMSZ.Theory.Paper.JAMS.Family.orbitIdeal_congr, BMSZ.Theory.Paper.JAMS.Family.above_orbit_character}
+  \leanok
+  \uses{def:joi_ideal, def:jf_stable}
+  The kernel in the ambient algebra used by the stable comparison consists
+  exactly of the values of elements of $\ker\eta$. Hence its ideal condition is
+  membership in $\mathcal S(\eta)$. Central characters agreeing on the invariant
+  algebra determine the same $\eta$ and $I(\eta)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  An invariant element is central. Pass between its two subtype descriptions by
+  keeping its underlying value. This identifies the zero tests and the two
+  inclusions of the kernel in any ideal. Extensionality on $A$ gives equality of
+  the restrictions, and equality of their suprema follows.
+\end{proof}
+
+\begin{theorem}[Properness and maximality]
+  \label{thm:joi_greatest}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.greatest_of_above, BMSZ.Theory.Paper.JAMS.Family.orbitIdeal_greatest, BMSZ.Theory.Paper.JAMS.Family.above_kernel}
+  \leanok
+  \uses{lem:joi_restrict, thm:jf_greatest}
+  For every such restricted character, $I(\eta)$ is the greatest member of
+  $\mathcal S(\eta)$. When the cyclic test at $l$ has this kernel, the proper
+  stable ideals in that test are precisely $\mathcal S(\eta)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The supremum of a set with a greatest member equals that member by the two
+  universal bounds. Use the existence theorem for the full group and the
+  preceding restriction comparison. The cyclic comparison follows from the
+  equivalence of the matrix adjoint and full group tests after substituting the
+  given kernel equality.
+\end{proof}
+
+\begin{proposition}[The linear kernel and maximum]
+  \label{prop:joi_linear}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.linear_fixed_kernel, BMSZ.Theory.Paper.JAMS.Family.linear_orbitIdeal}
+  \leanok
+  \uses{thm:joi_greatest, thm:ji_kernel, lem:ji_strings, thm:js_greatest}
+  For every valid type A partition the kernel agrees with the restriction of the
+  linear character. Its ideal is the full-center maximum for the same character.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Validity gives the required list length. Apply the linear kernel calculation
+  and use that every central element is invariant in this case. The full-center
+  maximum is greatest in the resulting set, so uniqueness gives the assertion.
+\end{proof}
+
+\begin{theorem}[The fixed ideal acting on the given space]
+  \label{thm:joi_test}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.killed_iff_orbitIdeal, BMSZ.Theory.Paper.JAMS.Family.linear_orbitIdeal_iff, BMSZ.Theory.Paper.JAMS.Family.signature_orbitIdeal_iff}
+  \leanok
+  \uses{thm:joi_greatest, prop:joi_linear, cor:je_signatures, def:jams_character}
+  Let $d$ be an enveloping action. When the cyclic test has the restricted
+  kernel, the maximal-witness test holds precisely when $I(\eta)\subseteq\ker d$.
+  This applies to the original valid type A partitions and to each of the six
+  other rows under its own dual orbit and dimension restrictions.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Any maximal witness lies below the greatest member, hence contains it by
+  maximality. The action kills its elements exactly when they lie in the
+  two-sided kernel. Conversely use the greatest member itself as the maximal
+  witness. Insert the two kernel comparisons at the original partition. This
+  inclusion argument works even on the zero space.
+\end{proof}
+
+The ideal criterion uses no associated-variety bound. The further
+characterization using the Barbasch--Vogan dual after (2.2) is a separate
+assertion.

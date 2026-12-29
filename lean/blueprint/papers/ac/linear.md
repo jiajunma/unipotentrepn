@@ -90,6 +90,8 @@ This is the half-neutral parameter of the standard Cartan by the chain calculati
 
 ## A5. Scalar induction gives the opposite bound for the ideal
 
+For the power-minor proof, including reducedness of the actual PBW ring along the top, use [AM1–AM3](type-a-minors.md). The flag proof is in [PB3](mixed-pbw.md#pb3-the-kernel-flag-in-type-a). We also give the following proof of the set equality using smooth-induction methods on the algebraic model.
+
 For a single $\mathfrak{gl}_a$ use the auxiliary real form $\mathrm{GL}_a(\mathbf R)$, even if the final action is to be on a unitary or quaternionic group. Take the flag parabolic of successive sizes $\xi_1,\ldots,\xi_l$ and the trivial representations on those blocks. We give the simplified proof needed for the ideal identity before computing any induced multiplicities.
 
 The complex compact and compact Levi groups are $K=\mathrm O_a$ and $H=\prod_i\mathrm O_{\xi_i}$. An orthonormal basis adapted to the real flag proves transitivity, and a skew matrix with prescribed strict lower blocks gives the Lie splitting in W3. On $\mathbf C[K]^H$ use [the jet construction](witness.md#w3-induction-on-an-algebraic-module-without-a-globalization) with positive half modulus and twist differential $z\operatorname{tr}(a_0Y)$ for $a_0$ scalar $\alpha_i$ on block $i$, with distinct real $\alpha_i$ in decreasing order. The twist integrates as $\prod|\det|^{z\alpha_i}$ and the underlying compact module contains the constants. Compact multiplicities are finite by evaluation at $1$.
@@ -111,12 +113,12 @@ with the stated product convention. This is a proof about the complex algebra an
 
 ## A6. Detection on the actual modules
 
-Let $X\ne0$ be of finite length with this scalar action and bounded by $\overline{\mathcal O_\xi}$. Its annihilator has dimension at least $\dim\mathcal O_\xi$ in the sense of A4, and its symbol support must meet that orbit by (A4) and strict dimension drop. Thus some weak top coefficient is positive by [B7](cycles.md). The same applies to every nonzero subquotient. In particular
+Let $X\ne0$ be of finite length with this scalar action. It suffices to assume the **symbol** bound $S(X)\subseteq\overline{\mathcal O_\xi}$. In particular an annihilator bound suffices by P1. The rank test of [AM4](type-a-minors.md#am4-detection-with-only-a-symbol-bound) shows that every nonzero subquotient has some positive weak coefficient at the top. Consequently
 
 * the sum of the top ranks bounds the length,
 * a sum of one implies simplicity,
 * a surjection preserving the weak top ranks is an isomorphism.
 
-All three follow by additivity on a composition series. Conversely a simple module killed by $I_\lambda$ is bounded and has the stated character by (A5). For a bounded simple module with the scalar action its annihilator **equals** $I_\lambda$. Apply [N3–N4](detection.md#n3-a-strict-growth-argument-with-a-finite-group-of-components) with a trivial component action on two-sided ideals. The upper growth is P6 and the lower growth is the independent monomial count of N1 with the dimension from A4. A pair-stable image is available since every two-sided ideal is stable. Alternatively the simple enveloping quotient in P7 gives primeness immediately. This verifies the detection and annihilation assertions of [PrimitiveInput](../../../CombUnipotent/Unitary/LiftInputs.lean) on pair modules. No use is made of a Whittaker test.
+Indeed apply [B6](cycles.md#b6-independence-and-exact-sequences-for-pair-modules) to a composition series or to the kernel. At this character a bounded simple pair module has annihilator $I_\lambda$ by the strict growth argument of AM4. Conversely a simple module killed by $I_\lambda$ has the required symbol bound by AM2. For a general finite-length $X$ as above the annihilator variety is the full transpose closure by the composition-series argument at the end of AM4. This verifies the detection and annihilation assertions of [PrimitiveInput](../../../CombUnipotent/Unitary/LiftInputs.lean) on pair modules.
 
 For [#405](https://github.com/jiajunma/unipotentrepn/issues/405) the proposed targets are `BMSZ.AC.TypeA.saturation`, `transpose_ideal` and `central_detection`. A3 is useful separately for the algebraic induction and the polynomial lift. A5 applies at a single row, where the induction is the trivial representation and the greatest ideal is the augmentation ideal. At all rows of length one the shape is regular and the independent lower bound has the full dimension of the nilpotent cone. In the quaternionic row a column of odd size precludes any top orbit by A2, so there is no nonzero pair module at this bound and character.

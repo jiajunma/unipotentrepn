@@ -1,0 +1,123 @@
+\chapter{The operators on the weighted tensor}
+\label{chap:ac_weighted_operators}
+
+Take a polynomial oscillator model on the two classical covers and
+any compatible good filtration $F$ of the source. Use the given
+vacuum squares and the full source cover. Write $A$ for the Fock
+polynomial algebra. A polynomial of degree $j$ tensored with a vector
+of level $m$ has level $\lfloor j/2\rfloor+m$. We use $z$ for the
+Laurent shift so that multiplication by $z$ raises the index by one
+and leaves the vector unchanged.
+
+\begin{lemma}[Symbols at the specified offsets]
+  \label{lem:ac_weighted_read}
+  \lean{BMSZ.AC.Filtered.Natural.atOffset, BMSZ.AC.Filtered.Natural.readout}
+  \lean{BMSZ.AC.Filtered.Natural.readout_onto, BMSZ.AC.Filtered.Natural.readout_ker}
+  \lean{BMSZ.AC.Filtered.Natural.readout_section, BMSZ.AC.Filtered.Natural.readout_term}
+  \lean{BMSZ.AC.Filtered.Natural.constant, BMSZ.AC.Filtered.Natural.linearMove}
+  \lean{BMSZ.AC.Filtered.Natural.linearMove_apply, BMSZ.AC.Filtered.Natural.constant_reduce}
+  \lean{BMSZ.AC.Filtered.Natural.rising, BMSZ.AC.Filtered.Natural.rising_reduce}
+  \lean{BMSZ.AC.Filtered.Natural.raises_act, BMSZ.AC.Filtered.Natural.act_reduce}
+  \leanok
+  \uses{lem:ac_natural_shift,prop:ac_tensor_levels}
+  Read a finite Laurent sum coefficient by coefficient in the
+  successive quotients. This map onto the ordinary graded space
+  has kernel the image of the shift. A filtration preserving
+  operator acts on the same slot, and a raising operator acts
+  one slot higher, including at the initial level.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the degree translation for the given offset. A one-term
+  section reads to its ordinary symbol. The sections generate
+  by finite addition. Applying either operator before reading
+  gives the same class as applying its induced map to that symbol.
+  Any ambiguity in the lift lies in the preceding level.
+\end{proof}
+
+\begin{lemma}[The full compact action on Laurent sections]
+  \label{lem:ac_weighted_compact}
+  \lean{BMSZ.AC.Compact.coefficients_rees, BMSZ.AC.Compact.lift_mul}
+  \lean{BMSZ.AC.Compact.strict_rees}
+  \lean{BMSZ.AC.Relative.delta_coinvariants, BMSZ.AC.Relative.basis_cov}
+  \lean{BMSZ.AC.Relative.pair_coefficients, BMSZ.AC.Relative.pair_bracket}
+  \leanok
+  \uses{prop:ac_compact_mean,lem:ac_compact_orbits,lem:ac_relative_chain}
+  On the raw tensor, compact differences are exact on stable
+  subspaces. This remains true on the Laurent space and every
+  equivariant quotient of that space. The diagonal noncompact
+  operators transform by the adjoint action. Their brackets
+  have values in compact differences.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take products of scalar coefficients for the two factors,
+  with their vacuum characters. For each section take the
+  same calculation separately in the finitely many occupied
+  degrees and add. Lift vectors and pull back linear forms
+  along an equivariant surjection. The resulting coefficients
+  are regular on the cover in all three cases, so the compact
+  preimage test applies. In a basis, expand the adjoint of
+  each basis vector. The relative bracket identity puts each
+  commutator in the kernel of the compact quotient.
+\end{proof}
+
+\begin{proposition}[The actual presentation]
+  \label{prop:ac_weighted_operators}
+  \lean{BMSZ.AC.Model.weighted, BMSZ.AC.Model.readTensor}
+  \lean{BMSZ.AC.Model.weightedReduce, BMSZ.AC.Model.weighted_read}
+  \lean{BMSZ.AC.Model.weighted_onto, BMSZ.AC.Model.weighted_ker}
+  \lean{BMSZ.AC.Model.weightedTrace, BMSZ.AC.Model.weighted_axis}
+  \lean{BMSZ.AC.Model.weighted_graph}
+  \lean{BMSZ.AC.Model.source_degree, BMSZ.AC.Model.weighted_stable}
+  \lean{BMSZ.AC.Model.weightedCompact, BMSZ.AC.Model.gradedCompact}
+  \lean{BMSZ.AC.Model.gradedCompact_read, BMSZ.AC.Model.weighted_compact}
+  \lean{BMSZ.AC.Model.gradedCompact_pair, BMSZ.AC.Model.weighted_strict}
+  \lean{BMSZ.AC.Model.weighted_presentation}
+  \leanok
+  \uses{lem:ac_weighted_read,lem:ac_weighted_compact,prop:ac_laurent_operators,thm:ac_top_symbols}
+  Let $d$ be a basis of the linear functions on the source slice,
+  with the corresponding trace directions. The diagonal trace
+  operators have degree one and reduce to the graph operators
+  on $A\otimes_{\mathbb C}\operatorname{gr}_F M$. The compact
+  operators have degree zero and reduce to the actual diagonal
+  action there. They satisfy the filtered presentation hypotheses.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Compose reading with the inverse of the tensor symbol isomorphism.
+  On a pure term, the degree-one operator gives the difference
+  between substitution in $A$ and the source coordinate acting on
+  $\operatorname{gr}_F M$. The compact operator preserves each
+  homogeneous degree and every $F_m$, so both parities give
+  precisely the diagonal action. Extend by addition. The preceding
+  lemma supplies the two intersection tests and the bracket
+  downstairs. Form the compact differences of a bracket within
+  level $m+2$ before lifting it to a Laurent section.
+\end{proof}
+
+\begin{theorem}[One lift for each target denominator]
+  \label{thm:ac_weighted_target}
+  \lean{BMSZ.AC.Model.weightedTarget, BMSZ.AC.Model.weightedTarget_tmul}
+  \lean{BMSZ.AC.Model.target_compact, BMSZ.AC.Model.target_trace}
+  \lean{BMSZ.AC.Model.target_scalar, BMSZ.AC.Model.target_reduce}
+  \lean{BMSZ.AC.Model.target_lift, BMSZ.AC.Model.target_clears}
+  \leanok
+  \uses{prop:ac_weighted_operators,thm:ac_tensor_principal,thm:ac_top_symbols}
+  Each target polynomial $q$ admits an operator commuting with
+  the source operators and the shift, reducing to multiplication
+  by its pullback. For regular descent of excess at most one,
+  a bounded source and a rank product $q$ at a top target point,
+  powers of this symbol clear first graph cycles modulo boundaries.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For each target variable use its raising operator. On pure
+  tensors it commutes with the source Lie and compact operators.
+  Its leading term is the pullback of the variable. Lift one
+  polynomial at a time by sums and ordered products. An action of
+  the commutative target polynomial ring before reduction is
+  unnecessary. Apply the graph calculation to each first cycle.
+  A power of the lifted symbol acts by the same scalar power in
+  every component of its tuple.
+\end{proof}

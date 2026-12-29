@@ -1,0 +1,82 @@
+\chapter{The differential of a classical action}
+\label{chap:jams_native_differential}
+
+Issue \#535 concerns each of the six standard classical groups $S$, including
+its prescribed cover. Fix a smooth moderate action $\pi$ on $E$. The argument
+does not require a partition or an annihilator condition.
+
+\begin{theorem}[Existence and uniqueness in every adapted basis]
+  \label{thm:jnd_unique}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_differential_exists}
+  \leanok
+  \uses{thm:jtr_unique, thm:jna_action, thm:jna_pair, lem:jna_velocity}
+  For every adapted basis $b$ there is a unique complex enveloping action $D_b$
+  on $E$ which differentiates $\pi$ in the coordinates of $b$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the real Lie action on $E$ and the corresponding lifted paths. The column
+  map preserves real scalars and brackets, and its pair expansion is bijective.
+  The extension and uniqueness theorem applies with this map and the original
+  path velocities.
+\end{proof}
+
+\begin{definition}[Derived action]
+  \label{def:jnd_derived}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classicalDerived}
+  \leanok
+  \uses{thm:jnd_unique}
+  Let $D_b$ denote the unique action just obtained. Its definition uses only the
+  adapted basis and the smooth moderate action.
+\end{definition}
+
+\begin{theorem}[Change of basis for the operator itself]
+  \label{thm:jnd_change}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_derived_test, BMSZ.Theory.Paper.JAMS.Family.classical_derived_unique, BMSZ.Theory.Paper.JAMS.Family.classical_derived_change}
+  \leanok
+  \uses{def:jnd_derived, thm:jnd_unique, lem:jt_transport}
+  The action $D_b$ satisfies the path test, and every action satisfying the same
+  test equals $D_b$. For a second adapted basis $c$, $D_c$ is $D_b$ precomposed
+  by the enveloping automorphism of the full isometry taking the column
+  coordinates of $c$ into those of $b$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the defining existence and uniqueness statement. The transported
+  differential satisfies the test in the new coordinates by conjugation of the
+  group matrices. Apply uniqueness there, without a determinant restriction.
+\end{proof}
+
+\begin{lemma}[The native noncompact directions]
+  \label{lem:jnd_axes}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.native_axis_direction, BMSZ.Theory.Paper.JAMS.Family.classical_derived_axes}
+  \leanok
+  \uses{thm:jnd_change, lem:jna_velocity}
+  Each noncompact line used in the native length test is a continuous
+  one-parameter subgroup. For any system of weak derivatives on these lines, the
+  operator of line $i$ is $D_b(\iota(x_i))$, where $x_i$ has the column matrix of
+  the prescribed native velocity of that line.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take continuity and the group law from the native axes. Uniqueness of the
+  entrywise derivatives identifies the matrix of the velocity. Compare the two
+  derivatives of every scalar coefficient. The continuous dual separates vectors,
+  so the operators agree on $E$.
+\end{proof}
+
+\begin{theorem}[The original length witness]
+  \label{thm:jnd_length}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_differential_length}
+  \leanok
+  \uses{thm:ju_basis, lem:jnd_axes, thm:jnd_change}
+  For every Casselman--Wallach action there exist an adapted basis and a witness
+  of the native finite-length condition such that its line operators are exactly
+  the above generators of the derived action.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a basis by the form comparison and the system of weak line derivatives
+  from the finite-length hypothesis. Apply the result on all native lines to this
+  same system and retain its chain conditions.
+\end{proof}
