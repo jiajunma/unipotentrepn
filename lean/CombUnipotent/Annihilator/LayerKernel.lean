@@ -29,4 +29,26 @@ theorem proper (f : Factor M N U V) (h : Nontrivial N.V) :
   rw [← hv]
   exact (f.kernel v).mpr (hVU v.property)
 
+theorem same_kernel {P : Fibre R} (f : Factor M N U V) (g : Factor M P U V) :
+  Equivalent N P := by
+  classical
+  have h : LinearMap.ker f.q = LinearMap.ker g.q := by
+    ext x
+    simp only [LinearMap.mem_ker]
+    exact (f.kernel x).trans (g.kernel x).symm
+  let i := f.q.quotKerEquivOfSurjective f.surj
+  let j := g.q.quotKerEquivOfSurjective g.surj
+  let e : N.V ≃ₗ[ℂ] P.V :=
+    i.symm.trans ((Submodule.quotEquivOfEq _ _ h).trans j)
+  have he (y : V) : e (f.q y) = g.q y := by
+    change j (Submodule.quotEquivOfEq _ _ h (i.symm (f.q y))) = g.q y
+    have hy : f.q y = i (Submodule.Quotient.mk y) := rfl
+    rw [hy, i.symm_apply_apply, Submodule.quotEquivOfEq_mk] <;> rfl
+  refine ⟨e, ?_⟩
+  intro a z
+  obtain ⟨y, rfl⟩ := f.surj z
+  rw [← f.action a y,
+    he (⟨M.d a y, f.stable a y⟩ : V), he y]
+  exact g.action a y
+
 end BMSZ.Counting.Continuation.AV.Composition
