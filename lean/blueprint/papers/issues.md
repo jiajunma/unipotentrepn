@@ -43,9 +43,11 @@ statement and a check of its hypotheses at each use.
 | WL | P1 | [#5](https://github.com/jiajunma/unipotentrepn/issues/5) | Construct the induced representation isomorphisms of Counting 8.4 | — |
 | FL | P1 | [#6](https://github.com/jiajunma/unipotentrepn/issues/6) | Construct complementary totally isotropic subspaces of a split standard space | — |
 | AH | P1 | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) | State the classical inputs on the Heisenberg action, extension and vacuum characters | — |
-| GE | P1 | [#8](https://github.com/jiajunma/unipotentrepn/issues/8) | Compute orbit data, stabilizer lifts and the two induced orbits in the appendix | [#78](https://github.com/jiajunma/unipotentrepn/issues/78) |
+| GE | P1 | [#8](https://github.com/jiajunma/unipotentrepn/issues/8) | Compute orbit data, stabilizer lifts and the two induced orbits in the appendix | [#78](https://github.com/jiajunma/unipotentrepn/issues/78), [#89](https://github.com/jiajunma/unipotentrepn/issues/89) |
 | GEQ | P1 | [#77](https://github.com/jiajunma/unipotentrepn/issues/77) | Lift the real centralizer action and classify maximal leading entries on the radical quotient | — |
 | GES | P1 | [#78](https://github.com/jiajunma/unipotentrepn/issues/78) | Prove choice independence and the inverse from regular planes to induced orbits in JAMS A.7 | [#77](https://github.com/jiajunma/unipotentrepn/issues/77) |
+| BD | P1 | [#88](https://github.com/jiajunma/unipotentrepn/issues/88) | Identify polynomial equivariant descent data with full stabilizer representations and compare ordered K groups | — |
+| BA | P1 | [#89](https://github.com/jiajunma/unipotentrepn/issues/89) | Compare algebraic bundles on classical orbits with their polynomial pullbacks and descent data | [#88](https://github.com/jiajunma/unipotentrepn/issues/88) |
 | TY | P1 | [#9](https://github.com/jiajunma/unipotentrepn/issues/9) | Prove the type A Cartan decomposition, unitary reduction and recursive unitarity | [#67](https://github.com/jiajunma/unipotentrepn/issues/67), [#79](https://github.com/jiajunma/unipotentrepn/issues/79), [#80](https://github.com/jiajunma/unipotentrepn/issues/80) |
 | MPF | P1 | [#73](https://github.com/jiajunma/unipotentrepn/issues/73) | Construct the continuous determinant square root on positive frames | — |
 | MPS | P1 | [#74](https://github.com/jiajunma/unipotentrepn/issues/74) | Realize the metaplectic double cover on the original symplectic group | [#73](https://github.com/jiajunma/unipotentrepn/issues/73) |
