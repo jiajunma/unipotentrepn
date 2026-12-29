@@ -262,3 +262,10 @@ import CombUnipotent.Orbit.Eigenflag.GraphSliceEquiv
 import CombUnipotent.Orbit.Eigenflag.GraphCentre
 import CombUnipotent.Orbit.Eigenflag.GraphPolynomial
 import CombUnipotent.Orbit.Eigenflag.BackwardPolynomial
+import CombUnipotent.Orbit.Eigenflag.EvaluationQuotient
+import CombUnipotent.Orbit.Eigenflag.RelativeSubstitution
+import CombUnipotent.Orbit.Eigenflag.GraphSubstitution
+import CombUnipotent.Orbit.Eigenflag.GraphIdeal
+import CombUnipotent.Orbit.Eigenflag.GraphRingEquiv
+import CombUnipotent.Orbit.Eigenflag.GraphOriginCharacter
+import CombUnipotent.Orbit.Eigenflag.BasedGraphEquiv
