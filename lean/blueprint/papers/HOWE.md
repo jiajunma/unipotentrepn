@@ -1769,6 +1769,64 @@ forces equality and [zero top classes for both kernels](../../CombUnipotent/Howe
 concerns how to obtain the lower bound. Injectivity also requires
 a detection argument.
 
+### HW59. What the induced sections must supply
+
+[The chart comparison](../../CombUnipotent/Howe/InducedReading.lean)
+takes a marked source and its actual bounded contragredient.
+For each prescribed character the direct input is (9.38) on
+normalized induced sections. The existing real chart comparison
+implies that input by transport. Its numerical consequence requires
+only one realization per character and a single positive integral
+weight on the signed orbits. Apply
+[the section lower bound](../../CombUnipotent/LeviExtension/SectionLower.lean)
+to the same measurements to get the family equalities in both
+branches. The computation of the section ranks is still
+[#17](https://github.com/jiajunma/unipotentrepn/issues/17).
+
+### HW60. Which groups and which case
+
+[The block system](../../CombUnipotent/Howe/PaintedBlocks.lean)
+retains the source of the given history, including its cover.
+The parity test fixes the ambient split signature.
+[The selected case](../../CombUnipotent/Howe/PaintedEntry.lean)
+has the specified target group, doubled first oscillator and
+pre-lift character. Its signed diagram formula before the last
+twist agrees with the raw marked cycle of the painting.
+
+### HW61. Evaluating the matrix integral
+
+[The action comparison](../../CombUnipotent/Howe/ActionReading.lean)
+uses the two original topologies with their right uniformities.
+[The previous integral realization](../../CombUnipotent/Howe/PaintedSource.lean)
+supplies the genuine source, the correct orbit and the strict
+inequality at the preceding order. Use its unitary realization and
+the actual coefficient bound. In
+[the selected step](../../CombUnipotent/Howe/PaintedStep.lean)
+the inverse source twist is on the contragredient. The matrix
+integral of the entry supplies the quotient before applying
+the final compact determinant. Uniqueness of the iterated
+index transfers this calculation to the given integral history.
+
+### HW62. Equality on the histories and every intermediate quotient
+
+[The induction](../../CombUnipotent/Howe/IntegralInduction.lean)
+starts with the line and uses the independent one-row theorem.
+Every longer suffix satisfies the dimension test. Only that
+suffix's previous integral representation needs an estimate.
+The real comparison gives the direct signed identity, and that
+identity gives the weighted test. Either implies the assigned
+cycle on every iterated realization.
+[Intermediate quotients](../../CombUnipotent/Howe/BetweenCycles.lean)
+are squeezed between the marked bounds for the full smooth and
+integral rows. The kernel calculation also applies to any arrow
+in such a factorization.
+[All three histories](../../CombUnipotent/Howe/PaintedEquality.lean)
+are nonzero with the painted class under the weighted hypothesis.
+The integral row is simple and both compact-finite kernels have
+zero class at the given orbit. The separate detector in
+[#316](https://github.com/jiajunma/unipotentrepn/issues/316)
+is needed to conclude that the kernels vanish.
+
 ### HW63. The two fibres in C6
 
 For the lattice argument in
