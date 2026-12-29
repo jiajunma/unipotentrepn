@@ -5481,6 +5481,7 @@ import CombUnipotent.Howe.OneSpace
 import CombUnipotent.Howe.FullRows
 import CombUnipotent.Howe.StepTwo
 import CombUnipotent.Howe.IterateAll
+import CombUnipotent.Howe.DualMetric
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
