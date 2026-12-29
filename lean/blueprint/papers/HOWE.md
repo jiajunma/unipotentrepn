@@ -201,8 +201,8 @@ at most the input degree. The source coordinate has the negative
 trace sign and the target has the positive sign. This completes the
 symbol calculation of [#62](https://github.com/jiajunma/unipotentrepn/issues/62).
 The intertwiner calculation in [#63](https://github.com/jiajunma/unipotentrepn/issues/63)
-will use the realization on Schwartz space and equivariance of the
-lower degree maps.
+uses the realization on Schwartz space and equivariance of the lower
+degree maps.
 
 ## Polynomial intertwiners
 
@@ -213,8 +213,7 @@ all linear maps between grades with the stated bidegree and
 [intertwiners](../../CombUnipotent/Howe/KernelCovariance.lean) with
 the fixed functions. The [triangular formulas](../../CombUnipotent/Howe/Triangular.lean)
 apply to either compact action in the [corrected phases](../../CombUnipotent/Howe/ClassicalPhases.lean).
-The remaining comparison for [#63](https://github.com/jiajunma/unipotentrepn/issues/63)
-is with the Schwartz grades, their covering characters and the lower
+The comparison below handles the covering characters and the lower
 degree terms of the opposite infinitesimal action.
 
 The [creation operators](../../CombUnipotent/Howe/CreationOperators.lean)
@@ -223,3 +222,13 @@ and [slot induction](../../CombUnipotent/Howe/SlotInduction.lean) give
 of the Rallis ladder, including degree zero. The second map from the
 same slot is [evaluation](../../CombUnipotent/Howe/SlotEvaluation.lean)
 on the polarization. Both identifications are uniform in the dimension.
+
+The [compact comparison](../../CombUnipotent/Howe/SlotMotion.lean)
+uses the same vacuum character in every grade of a given compact
+group. The [component calculation](../../CombUnipotent/Howe/LowerTerms.lean)
+and [correction formula](../../CombUnipotent/Howe/Corrections.lean)
+replace the raising multiplier by the opposite derived operator and
+equivariant lower terms. The [native comparison](../../CombUnipotent/Howe/NativeComparison.lean)
+uses both covers and a single family of identifications. This supplies
+the triangular formulas on the original Schwartz grades for
+[#64](https://github.com/jiajunma/unipotentrepn/issues/64).
