@@ -2625,6 +2625,10 @@ import CombUnipotent.Annihilator.Evaluation
 import CombUnipotent.Annihilator.Sublattice
 import CombUnipotent.Annihilator.RealCategory
 import CombUnipotent.Annihilator.Multiplicities
+import CombUnipotent.Annihilator.SimpleFamily
+import CombUnipotent.Annihilator.Integral
+import CombUnipotent.Annihilator.ComparisonMatrix
+import CombUnipotent.Annihilator.SingularEvaluation
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
