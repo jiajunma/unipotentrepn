@@ -3159,6 +3159,7 @@ import CombUnipotent.Annihilator.PairAction
 import CombUnipotent.Annihilator.PairLabels
 import CombUnipotent.Annihilator.LayerKernel
 import CombUnipotent.Annihilator.LayerIntersection
+import CombUnipotent.Annihilator.CompositionPermutation
 import CombUnipotent.Annihilator.Multiplicities
 import CombUnipotent.Annihilator.WallMinimum
 import CombUnipotent.Annihilator.CyclicWeightSum
@@ -3201,6 +3202,8 @@ import CombUnipotent.Annihilator.WeightLinkage
 import CombUnipotent.Annihilator.TopHead
 import CombUnipotent.Annihilator.TopPairing
 import CombUnipotent.Annihilator.TopOrbit
+import CombUnipotent.Annihilator.TopMaximum
+import CombUnipotent.Annihilator.TopBound
 import CombUnipotent.Annihilator.VermaTriangle
 import CombUnipotent.Annihilator.SimpleNumerator
 import CombUnipotent.Annihilator.DoubleDegree
@@ -3229,6 +3232,7 @@ import CombUnipotent.Annihilator.CharacterPolynomial
 import CombUnipotent.Annihilator.CharacterInvariant
 import CombUnipotent.Annihilator.CorootSpan
 import CombUnipotent.Annihilator.TraceSymbol
+import CombUnipotent.Annihilator.CentreReduction
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
@@ -5695,6 +5699,7 @@ import CombUnipotent.Howe.ModeratePair
 import CombUnipotent.Howe.PrescribedRows
 import CombUnipotent.Howe.CompactTwo
 import CombUnipotent.Howe.CompactAll
+import CombUnipotent.Howe.CompactCompletions
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure
