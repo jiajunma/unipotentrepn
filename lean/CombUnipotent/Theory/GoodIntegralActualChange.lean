@@ -34,7 +34,7 @@ theorem rebase_once (g : Groups b)
           ((Catalog.category r g.smooth).continuous_neg (Catalog.components r g.smooth)))
         (k : _) (v : m.Z.family.Coordinates k),
         let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) a
-        Compared q v ∧ Once q (nativeFactors q v)) :
+        Once q (nativeFactors q v)) :
     FixedData (change b env) r' (changed b env u) := by
   refine ⟨?g,stages,?_⟩
   case g =>
@@ -52,7 +52,7 @@ theorem rebase (g : Groups b)
           ((Catalog.category r g.smooth).continuous_neg (Catalog.components r g.smooth)))
         (k : _) (v : m.Z.family.Coordinates k),
         let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) a
-        Compared q v ∧ InducedInputs q v) :
+        InducedInputs q v) :
     FixedData (change b env) r' (changed b env u) := by
   refine FixedData.of_induced _ _ _ ?g stages ?_
   case g =>

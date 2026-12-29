@@ -37,9 +37,8 @@ variable [LocalAssumptions D]
     (e : (L.obj p.tail).cycles = lines a (SquareRoot.orbit p.tail))
     (hv : GoodDirections.Full (L.obj p.tail).toClassicalGroup (L.obj p.tail).dirs)
     (hc : GoodGrowth.CompactTopology (L.obj p.tail))
-    (hr : Compared m u)
 
-include a e hv hc hr in
+include a e hv hc in
 set_option maxHeartbeats 2400000 in
 theorem NativeFiltration.residual (hn : (L.obj p).sig.kind = .Cstar)
     (g : HasPrefix m) : NativeFiltration m u g := by
@@ -53,12 +52,12 @@ theorem NativeFiltration.residual (hn : (L.obj p).sig.kind = .Cstar)
   obtain ⟨hu,hw⟩ := from_result (L.labels p) (L.labels p.tail) a hd e r
   exact Generation.natural (Z := m.Z) (nativeFactors m u) Q.setup Q.member a ha r b hb he
     (GoodGrowth.series hx) (margins _ _ _ m.Z.family (L.predecessor p.tail)).2
-    hu hw (hr.standard m u) hn j.prop (sectionAt_spec m u g.choose_spec j)
+    hu hw (Compared.standard m u) hn j.prop (sectionAt_spec m u g.choose_spec j)
 
-include a e hv hc hr in
+include a e hv hc in
 theorem NativeFiltration.all (g : HasPrefix m) : NativeFiltration m u g := by
   by_cases hn : (L.obj p).sig.kind = .Cstar
-  · exact residual m u a e hv hc hr hn g
-  exact direct m u a e hv hc hr hn g
+  · exact residual m u a e hv hc hn g
+  exact direct m u a e hv hc hn g
 
 end BMSZ.Theory.GoodIntegral

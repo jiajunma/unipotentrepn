@@ -36,18 +36,17 @@ variable [LocalAssumptions D]
     (e : (L.obj p.tail).cycles = lines a (SquareRoot.orbit p.tail))
     (hv : GoodDirections.Full (L.obj p.tail).toClassicalGroup (L.obj p.tail).dirs)
     (hc : GoodGrowth.CompactTopology (L.obj p.tail))
-    (hr : Compared m u)
 
-include a e hv hc hr in
+include a e hv hc in
 set_option maxHeartbeats 2400000 in
 theorem NativeFiltration.direct (hn : (L.obj p).sig.kind ≠ .Cstar)
     (g : HasPrefix m) : NativeFiltration m u g := by
   intro j
-  obtain ⟨M,hM,_⟩ := FullBound.stage m u a e hv hc g.choose_spec.series hr hn
+  obtain ⟨M,hM,_⟩ := FullBound.stage m u a e hv hc g.choose_spec.series hn
     j.prop (sectionAt_spec m u g.choose_spec j)
   exact ⟨M,hM⟩
 
-include a e hv hc hr in
+include a e hv hc in
 set_option maxHeartbeats 2400000 in
 /-- Good filtrations on the chosen family give control on all
 its members, including those of residual type. -/
@@ -60,9 +59,9 @@ theorem NativeFiltration.support (g : HasPrefix m)
     FullBound.Controlled (m.Z.phase (picked Q)).target
       (doubledOrbit (L.obj p).sig.kind Q.orbit (S.signs.1+S.signs.2)) Y.τ := by
   by_cases hn : (L.obj p).sig.kind = .Cstar
-  · exact Residual.stage m u a e hv hc g.choose_spec.series hr hn j.prop
+  · exact Residual.stage m u a e hv hc g.choose_spec.series hn j.prop
       (sectionAt_spec m u g.choose_spec j) (f j).choose_spec
-  exact FullBound.stage m u a e hv hc g.choose_spec.series hr hn j.prop
+  exact FullBound.stage m u a e hv hc g.choose_spec.series hn j.prop
     (sectionAt_spec m u g.choose_spec j)
 
 end BMSZ.Theory.GoodIntegral

@@ -42,8 +42,8 @@ def OnRow : Prop :=
   ∃ (m : GoodParabolic.Base D (M.tensors r.stable) (b.coordinates r d.groups.pairs)
     ((Catalog.category r d.groups.smooth).continuous_neg
       (Catalog.components r d.groups.smooth)) p hd)
-    (P : m.Z.family.SiegelFactors) (e : m.problem P ∈ D.siegel) (g : Rows m P),
-    d.siegel.OnChart p hd (m.chart P e ((Rows.localSections m P g).sections m P)) ∧
+    (P : m.Z.family.SiegelFactors) (g : Rows m P),
+    d.siegel.OnChart p hd (m.chart P ((Rows.localSections m P g).sections m P)) ∧
     ∀ j, ∃ L₀ Y, Section D m.Z X P.chart (P.ψ j) L₀ Y ∧
       ClassicalGroup.Family.ParabolicChart m.Z X P.k P.chart (P.ψ j) L₀ Y ∧
       ranked (m.Z.phase (picked Q)).target
@@ -51,9 +51,9 @@ def OnRow : Prop :=
         (InducedWeak (b.stages.obj p).sig.kind Q.orbit S.signs S.cycle)
 
 theorem on_row : d.OnRow p hd := by
-  obtain ⟨m,P,e,g⟩ := d.charts p hd
+  obtain ⟨m,P,g⟩ := d.charts p hd
   let R := d.siegel.parabolic.registered.plan
-  refine ⟨m,P,e,g,d.siegel.on_chart p hd _,?_⟩
+  refine ⟨m,P,g,d.siegel.on_chart p hd _,?_⟩
   exact Rows.ranks m P g (b.covers p.tail) (b.cycles p.tail) (R.rep p.tail) (R.series p.tail)
 
 end WavefrontRow.Data

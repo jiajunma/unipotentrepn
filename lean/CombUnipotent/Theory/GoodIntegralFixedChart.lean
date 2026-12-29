@@ -32,21 +32,20 @@ variable {k : Cases (L.obj p).sig.kind (p.program (L.labels p) (L.labels p.tail)
 
 variable [LocalAssumptions D]
 
-theorem Compared.fixed_sections (e : Compared m u) (g : FixedCells m u)
+theorem Compared.fixed_sections (g : FixedCells m u)
     (a : Once m (nativeFactors m u)) (z : Covers L) :
-    ∃ Q : m.Z.family.SiegelFactors, m.problem Q ∈ D.siegel ∧ m.Sections Q .fixed := by
-  obtain ⟨Q,h,r⟩ := e
-  have v := transfer_once m u h a
-  exact ⟨Q,r,v.sections m Q z (FixedCells.charts m Q (g.transfer m u h))⟩
+    ∃ Q : m.Z.family.SiegelFactors, m.Sections Q .fixed :=
+  ⟨nativeFactors m u,
+    a.sections m (nativeFactors m u) z (FixedCells.charts m (nativeFactors m u) g)⟩
 
 /-- The same tensor model is used for the comparison at all natural
 characters, including both determinant choices. -/
-def Compared.fixed_chart (e : Compared m u) (g : FixedCells m u)
+def Compared.fixed_chart (g : FixedCells m u)
     (a : Once m (nativeFactors m u)) (z : Covers L) :
     GoodParabolic.Chart D W b c p hd .fixed where
   toBase := m
   comparison X hx :=
-    (nativeFactors m u).parabolic m.Z (e.standard m u)
+    (nativeFactors m u).parabolic m.Z (Compared.standard m u)
       (a.sections m (nativeFactors m u) z (FixedCells.charts m (nativeFactors m u) g) X hx)
 
 end BMSZ.Theory.GoodIntegral

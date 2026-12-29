@@ -49,8 +49,7 @@ structure ProductData : Prop where
       (h : m.Scoped (u.model p) (u.model p.tail) (u.hc p.tail) D
         ((Catalog.category r groups.smooth).continuous_neg (Catalog.components r groups.smooth)))
       (P : m.Z.family.SiegelFactors),
-      (m.base (u.model p) (u.model p.tail) (u.hc p.tail) h).problem P ∈ D.siegel ∧
-        ProductGeometry m P
+      ProductGeometry m P
 
 namespace ProductData
 variable {B r u} (v : ProductData B r u)
@@ -59,16 +58,16 @@ include v
 theorem siegel : GoodSiegel.Data B r := by
   refine ⟨v.groups,u.velocities,v.stages,?_⟩
   intro xs x p hd
-  obtain ⟨m,h,P,e,g⟩ := v.charts p hd
+  obtain ⟨m,h,P,g⟩ := v.charts p hd
   let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) h
-  exact ⟨q,P,e,fun X r ↦ ProductSections.sections q P g X r.series⟩
+  exact ⟨q,P,fun X r ↦ ProductSections.sections q P g X r.series⟩
 
 theorem geometric : GoodOscillator.Geometric B r u := by
   refine ⟨v.groups,v.stages,?_⟩
   intro xs x p hd
-  obtain ⟨m,h,P,e,g⟩ := v.charts p hd
+  obtain ⟨m,h,P,g⟩ := v.charts p hd
   let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) h
-  exact ⟨m,h,P,e,ProductSections.localSections q P g
+  exact ⟨m,h,P,ProductSections.localSections q P g
     (v.siegel.parabolic.registered.plan.series p.tail)⟩
 
 theorem integrals : v.siegel.Integrals v.siegel.parabolic.registered.plan :=

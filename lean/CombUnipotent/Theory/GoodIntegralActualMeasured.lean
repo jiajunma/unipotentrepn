@@ -15,13 +15,10 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-open SiegelRegistered (reduced trim)
-attribute [local instance] SiegelRegistered.assumptions
-
 variable [LocalAssumptions (core D)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
-  [LocalAssumptions (trim (scope b hAtlas t h F))]
+  [LocalAssumptions (scope b hAtlas t h F)]
   (e : Assembly b hAtlas t h F)
 
 def Assembly.chart (i : Index (forms b).stages) :=
@@ -29,7 +26,7 @@ def Assembly.chart (i : Index (forms b).stages) :=
   let u := (F i).u
   on_registry (forms b) (listed b hAtlas t h F) (registered b hAtlas) (lie b t) (registered b hAtlas)
     (groups b t h) (e.fixed b hAtlas t h F) i.p i.hd
-    ((comparison_of_endpoint b hAtlas t h F i (e.compact i)).fixed_chart m u
+    (Compared.fixed_chart m u
       (fixed_cells m u) (e.once i) (fun p ↦ (forms b).covers p))
 
 /-- For the exact flags specified by the compact models, the same

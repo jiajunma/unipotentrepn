@@ -38,7 +38,7 @@ structure Data : Prop where
     ∃ (m : GoodParabolic.Base D (M.tensors r.stable) (b.coordinates r groups.pairs)
       ((Catalog.category r groups.smooth).continuous_neg
         (Catalog.components r groups.smooth)) p hd)
-      (P : m.Z.family.SiegelFactors), m.problem P ∈ D.siegel ∧ Rows m P
+      (P : m.Z.family.SiegelFactors), Rows m P
 
 namespace Data
 variable {b r} (d : Data b r)
@@ -47,8 +47,8 @@ include d
 theorem sections : GoodIntegral.SectionData b r := by
   refine ⟨d.groups,d.velocity,d.stages,?_⟩
   intro xs x p hd
-  obtain ⟨m,P,h,g⟩ := d.charts p hd
-  exact ⟨m,P,h,Rows.localSections m P g⟩
+  obtain ⟨m,P,g⟩ := d.charts p hd
+  exact ⟨m,P,Rows.localSections m P g⟩
 
 theorem siegel : GoodSiegel.Data b r := d.sections.siegel
 

@@ -15,8 +15,7 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-open SiegelRegistered (trim endpoint)
-open SiegelCriterion (empty)
+open SiegelEndpoint (endpoint)
 variable [LocalAssumptions (core D)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
@@ -24,7 +23,7 @@ variable [LocalAssumptions (core D)]
 
 theorem combined_iff :
     LocalAssumptions (combined b hAtlas t h F f c) ↔
-      LocalAssumptions (empty (scope b hAtlas t h F)) ∧ LocalAssumptions (selected b hAtlas t h F f c) := by
+      LocalAssumptions (scope b hAtlas t h F) ∧ LocalAssumptions (selected b hAtlas t h F f c) := by
   constructor
   · intro H
     exact ⟨for_scope b hAtlas t h F f c,for_geometry b hAtlas t h F f c⟩

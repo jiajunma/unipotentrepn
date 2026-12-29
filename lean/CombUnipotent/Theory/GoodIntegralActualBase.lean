@@ -15,8 +15,6 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-open SiegelRegistered
-
 variable [LocalAssumptions (core D)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
@@ -24,7 +22,7 @@ variable [LocalAssumptions (core D)]
 
 theorem scoped_at :
     (row b hAtlas t h F i).Scoped ((lie b t).model i.p) ((lie b t).model i.p.tail)
-      ((lie b t).hc i.p.tail) (reduced (scope b hAtlas t h F)) (continuousNeg b hAtlas t h) :=
+      ((lie b t).hc i.p.tail) (scope b hAtlas t h F) (continuousNeg b hAtlas t h) :=
   ⟨OrbitAt.atRow (t := t) i,fun _ hX ↦ TransferAt.atRow (t := t) (h := h) (F := F) i hX⟩
 
 def base := (row b hAtlas t h F i).base ((lie b t).model i.p) ((lie b t).model i.p.tail)
@@ -33,20 +31,5 @@ def base := (row b hAtlas t h F i).base ((lie b t).model i.p) ((lie b t).model i
 theorem normalized_problem :
     (base b hAtlas t h F i).problem (nativeFactors (base b hAtlas t h F i) (F i).u) =
       (F i).problem := rfl
-
-theorem comparison_of_endpoint
-    (hc : endpoint (F i).problem → EndpointData (F i).problem) :
-    Compared (base b hAtlas t h F i) (F i).u := by
-  refine ⟨(F i).normalized,rfl,?_⟩
-  change (F i).problem ∈ (reduced (scope b hAtlas t h F)).siegel
-  rw [reduced_mem]
-  split
-  · exact hc ‹_›
-  exact ⟨i,rfl⟩
-
-theorem comparison
-    (hc : endpoint (F i).problem → Nonempty (SiegelFourier.HC (F i).problem)) :
-    Compared (base b hAtlas t h F i) (F i).u :=
-  comparison_of_endpoint b hAtlas t h F i (fun e ↦ .inl (hc e))
 
 end BMSZ.Theory.GoodIntegral.Actual

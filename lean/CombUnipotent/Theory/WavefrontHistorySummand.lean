@@ -29,7 +29,7 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
 
 variable {X Y : Smooth (L.obj p.tail)}
 
-variable [LocalAssumptions D] (r : m.problem P ∈ D.siegel)
+variable [LocalAssumptions D]
   (a : (L.obj p.tail).toClassicalGroup.CoverData)
   (e : (L.obj p.tail).cycles = lines a (SquareRoot.orbit p.tail))
   (hv : GoodDirections.Full (L.obj p.tail).toClassicalGroup (L.obj p.tail).dirs)
@@ -49,13 +49,13 @@ def Once.summand (q : Once m P) (u : Covers L) (hx : Prefix W C L p.tail X)
   last := d.last c (L.labels p) (b.out p)
   d := m.action.differential _ (incoming (L.labels p) (L.labels p.tail) hd m.Z.family) X
   scope := row_registered m hx.series
-  principal := g.principal m P r a e hv hc (q.at_prefix m P u hx) hx.series
+  principal := g.principal m P a e hv hc (q.at_prefix m P u hx) hx.series
 
-include r e hv hc ez in
+include e hv hc ez in
 theorem Once.model (q : Once m P) (u : Covers L)
     (hx : RegisteredPrefix (W.bind C D) L p.tail X) (g : ChartsAt m P X) :
     ∃ t : Theta (L.obj p) X x, ModelRow (W.bind C D) (L.labels p) (L.labels p.tail) t := by
-  obtain ⟨t,v⟩ := (q.summand m P r a e hv hc u (Prefix.of_registered hx) g).row
+  obtain ⟨t,v⟩ := (q.summand m P a e hv hc u (Prefix.of_registered hx) g).row
     z ez (L.predecessor p.tail)
   exact ⟨t,v.model a e z ez hx.series.theorem_10_9.1⟩
 

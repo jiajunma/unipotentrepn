@@ -14,21 +14,17 @@ open DualPart Orbit Orbit.MYD Counting Counting.BlockSigns Construction _root_.I
 open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
-open SiegelRegistered (reduced)
-attribute [local instance] SiegelRegistered.assumptions
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 variable [LocalAssumptions (core D)]
-  [LocalAssumptions (principalList b)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
-  [LocalAssumptions (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b)))]
+  [LocalAssumptions (scope b hAtlas t h (actualChoices b))]
 
 /-- The open orbit quotient and the smaller theta terms give good filtrations
 on the prescribed family, without a separate support or filtration input. -/
 theorem all_good (z : Available b hAtlas t h (actualChoices b)) :
     GoodAt b hAtlas t h (actualChoices b) z := by
-  let _ := by_groups b hAtlas t h
   let F := actualChoices b
   let i := z.val
   let A := (forms b).stages.obj i.p.tail
@@ -36,9 +32,9 @@ theorem all_good (z : Available b hAtlas t h (actualChoices b)) :
     (lie b t).velocities _ _ (parameter i.p.tail).valid
   have hc : GoodGrowth.CompactTopology A :=
     GoodSobolev.topology_of_globalization ((lie b t).velocities.painted i.p.tail)
-      (LocalAssumptions.globalization (D := reduced (scope b hAtlas t h F)) A ⟨_,i.p.tail,rfl⟩)
+      (LocalAssumptions.globalization (D := (scope b hAtlas t h F)) A ⟨_,i.p.tail,rfl⟩)
   exact NativeFiltration.all _ _ ((forms b).covers i.p.tail) ((forms b).cycles i.p.tail)
-    hv hc (group_comparison b hAtlas t h i) z.prop
+    hv hc z.prop
 
 variable (c : CharacterCycles b hAtlas t h (actualChoices b))
   [LocalAssumptions (familyList b hAtlas t h (actualChoices b) c)]
@@ -53,9 +49,8 @@ theorem on_families (i : Index (forms b).stages) :
 The classification uses the integral produced on these flags. -/
 theorem by_families :
     let F := actualChoices b
-    let _ := by_groups b hAtlas t h
     UpperHaar b ∧ (∀ i, LowerHaar (F i).problem) ∧ (∀ i, (F i).problem.Rallis) ∧
-    (Assembly.of_all_characters b hAtlas t h F (endpoint_group b)
+    (Assembly.of_all_characters b hAtlas t h F
       (on_families b hAtlas t h c)).Conclusion b hAtlas t h F :=
   by_characters b hAtlas t h (on_families b hAtlas t h c)
 

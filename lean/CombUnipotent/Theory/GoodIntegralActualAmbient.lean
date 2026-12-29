@@ -40,24 +40,18 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 abbrev ambientList := combined b hAtlas t h (actualChoices b)
   (nativeFrames b hAtlas t h (actualChoices b) C) c
 
-theorem no_rallis :
-    (core D).siegel = ∅ ∧
-    (ambientList b hAtlas t h C c).siegel = ∅ := ⟨rfl,rfl⟩
-
 variable [LocalAssumptions (ambientList b hAtlas t h C c)]
 
 /-- Both Haar radicals and the conclusion of Theorem 2.1.
 Neither boundary distributions nor residual families are inputs. -/
-theorem ambient (d : ∀ i, CompactConditions (actualChoices b i).problem) :
+theorem ambient :
     let F := actualChoices b
     let f := nativeFrames b hAtlas t h F C
-    let a := criteria_of_conditions b d
     let _ := for_scope b hAtlas t h F f c
     let _ := for_geometry b hAtlas t h F f c
-    let _ := a.assumptions b hAtlas t h F
     UpperHaar b ∧ (∀ i, LowerHaar (F i).problem) ∧
-    Result b hAtlas t h F (Comparisons.of_selected b hAtlas t h F f c (a.compact b F)) := by
+    Result b hAtlas t h F (Comparisons.of_selected b hAtlas t h F f c) := by
   exact ⟨upper_haar b,lower_haar b,
-    (tested b hAtlas (upper_models b) t h (nativeFrames b hAtlas t h _ C) c (criteria_of_conditions b d)).2⟩
+    (tested b hAtlas (upper_models b) t h (nativeFrames b hAtlas t h _ C) c).2⟩
 
 end BMSZ.Theory.GoodIntegral.Actual

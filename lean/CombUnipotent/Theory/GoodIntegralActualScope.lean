@@ -27,18 +27,12 @@ inductive TransferAt : {S A : Stage} → {x : ℕ} → {X : Smooth A} →
   | atRow (i : Index (forms b).stages) {X : Smooth ((forms b).stages.obj i.p.tail)}
       (hx : Series i.p.tail X) : TransferAt (full b hAtlas t h F i X)
 
-/-- The only sources for transfer are the induction hypotheses. The
-Siegel spaces are the normalized compact models constructed on each flag. -/
+/-- The only sources for transfer are the induction hypotheses. -/
 def scope : LocalData :=
   { core D with
     globalizations := {S | ∃ (xs : DualPart) (p : Paint xs), (forms b).stages.obj p = S}
     orbitFrames := fun _ ↦ {u | OrbitAt b t u}
-    fullLifts := fun _ ↦ {r | TransferAt b hAtlas t h F r}
-    siegel := Set.range fun i ↦ (F i).problem }
-
-theorem siegel_iff (P : ClassicalGroup.Family.SiegelProblem) :
-    P ∈ (SiegelRegistered.trim (scope b hAtlas t h F)).siegel ↔
-      (∃ i, (F i).problem = P) ∧ ¬ SiegelRegistered.endpoint P := Iff.rfl
+    fullLifts := fun _ ↦ {r | TransferAt b hAtlas t h F r} }
 
 theorem parabolics : (scope b hAtlas t h F).parabolics = D.parabolics := rfl
 

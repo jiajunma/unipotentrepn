@@ -2,7 +2,8 @@ import CombUnipotent.Howe.ChartLength
 import CombUnipotent.Howe.RealCatalog
 import CombUnipotent.Theory.GoodIntegralOscillatorRows
 import CombUnipotent.Theory.GoodIntegralFixedInduced
-import CombUnipotent.Theory.SiegelRegisteredSameIdeal
+import CombUnipotent.Theory.GoodIntegralOpenOriginal
+import CombUnipotent.Theory.SiegelEndpointCriteria
 
 /-! # Howe theory only for the oscillator actions of the catalog -/
 
@@ -35,8 +36,7 @@ def core (D : LocalData) : LocalData :=
     kernelProblems := ∅
     scalarSeries := ∅
     orbitFrames := fun _ ↦ ∅
-    fullLifts := fun _ ↦ ∅
-    siegel := ∅ }
+    fullLifts := fun _ ↦ ∅ }
 
 /-- On a valid pair the two charts identify the actual smooth categories
 and the normalized oscillator. The core contributes no Howe theorem. -/

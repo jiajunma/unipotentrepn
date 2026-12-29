@@ -38,12 +38,12 @@ def Doubled : Prop :=
   ∃ (z : GoodParabolic.Base D (M.tensors r.stable) (b.coordinates r m.groups.pairs)
     ((Catalog.category r m.groups.smooth).continuous_neg
       (Catalog.components r m.groups.smooth)) p hd)
-    (P : z.Z.family.SiegelFactors) (hr : z.problem P ∈ D.siegel) (h : z.Sections P .fixed),
-    PacketComparison m.parabolic p hd (z.chartAt P hr h)
+    (P : z.Z.family.SiegelFactors) (h : z.Sections P .fixed),
+    PacketComparison m.parabolic p hd (z.chartAt P h)
 
 theorem doubled : m.Doubled p hd := by
-  obtain ⟨z,P,hr,h⟩ := m.charts p hd
-  exact ⟨z,P,hr,h,packet_comparison m.parabolic p hd (z.chartAt P hr h)⟩
+  obtain ⟨z,P,h⟩ := m.charts p hd
+  exact ⟨z,P,h,packet_comparison m.parabolic p hd (z.chartAt P h)⟩
 
 theorem every_row (v : Witness (m.parabolic.registered.plan.rep p.tail)) :
     Nonempty ((m.parabolic.registered.plan.next p).Integral v) ∧

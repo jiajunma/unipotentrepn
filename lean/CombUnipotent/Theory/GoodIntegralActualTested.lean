@@ -23,19 +23,18 @@ variable [LocalAssumptions (core D)] (w : Tests b)
 
 variable [LocalAssumptions (combined b hAtlas t h (standard b w) f c)]
 
-theorem tested (a : Criteria (standard b w)) :
+theorem tested :
     let F := standard b w
     let _ := for_scope b hAtlas t h F f c
     let _ := for_geometry b hAtlas t h F f c
-    let _ := a.assumptions b hAtlas t h F
     (∀ (i : Index (forms b).stages) (k : Source (program (forms b).stages i.p i.hd)),
       let P := program (forms b).stages i.p i.hd
       let Z := (F i).a.Z.family
       OscillatorChoice.Rallis.Conclusion (Z.d k).ambient ∧
       ∀ x, 0 < (SiegelVacuum.average (Z.d k) (SiegelVacuum.upper P.setup k Z) x (bar x)).re ↔
         x ∉ relations (Symplectic.source (Z.d k).ambient)) ∧
-    Result b hAtlas t h F (Comparisons.of_selected b hAtlas t h F f c (a.compact b F)) := by
+    Result b hAtlas t h F (Comparisons.of_selected b hAtlas t h F f c) := by
   exact ⟨fun i k ↦ ⟨test_upper b w i k,test_strict b w i k⟩,
-    a.on_selected b hAtlas t h (standard b w) f c⟩
+    Criteria.on_selected b hAtlas t h (standard b w) f c⟩
 
 end BMSZ.Theory.GoodIntegral.Actual

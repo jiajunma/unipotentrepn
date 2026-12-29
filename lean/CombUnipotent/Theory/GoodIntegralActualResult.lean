@@ -18,8 +18,7 @@ variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoi
 variable [LocalAssumptions (core D)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
-attribute [local instance] SiegelRegistered.assumptions
-variable [LocalAssumptions (SiegelRegistered.trim (scope b hAtlas t h F))]
+variable [LocalAssumptions (scope b hAtlas t h F)]
 open GoodSiegel _root_.ACResult
 
 /-- The integral assertions precede the choice of a classification

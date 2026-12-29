@@ -55,7 +55,7 @@ theorem LeviSources.characters (l : LeviSources m u a e) : CharacterInputs m u a
 
 include hv hc in
 set_option maxHeartbeats 1800000 in
-theorem CharacterInputs.once (hr : Compared m u)
+theorem CharacterInputs.once
     (l : CharacterInputs m u a e) (z : Covers L)
     (s : (L.obj p).sig.kind = .Cstar → SupportSources m u) : Once m (nativeFactors m u) := by
   intro h
@@ -71,6 +71,6 @@ theorem CharacterInputs.once (hr : Compared m u)
     let Q := p.program (L.labels p) (L.labels p.tail) hd
     have hb := (g.identify v w q hq).matrix m.Z u
     exact FullBound.of_matrix m.Z u Q.setup hb
-  exact FullBound.vector m u a e hv hc hx.series hr hn (P.natural j) w
+  exact FullBound.vector m u a e hv hc hx.series hn (P.natural j) w
 
 end BMSZ.Theory.GoodIntegral

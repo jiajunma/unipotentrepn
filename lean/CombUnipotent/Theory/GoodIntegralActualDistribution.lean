@@ -15,8 +15,7 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-open SiegelRegistered (trim endpoint)
-open SiegelCriterion (empty)
+open SiegelEndpoint (endpoint)
 variable [LocalAssumptions (core D)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
@@ -24,23 +23,14 @@ variable [LocalAssumptions (core D)]
 theorem Criteria.rallis (a : Criteria F) (i : Index (forms b).stages) : (F i).problem.Rallis := by
   have hi := a i
   split at hi
-  · exact SiegelRegistered.verified.rallis ⟨‹_›,.inl hi⟩
+  · exact SiegelEndpoint.verified.rallis ⟨‹_›,.inl hi⟩
   exact hi.rallis
 
-attribute [local instance] SiegelRegistered.assumptions
+variable [LocalAssumptions (scope b hAtlas t h F)]
 
-/-- The *only* two lists on which classical theorems are invoked in
-this statement both have empty Siegel entries. -/
-theorem empty_lists :
-    (core D).siegel = ∅ ∧ (empty (scope b hAtlas t h F)).siegel = ∅ := ⟨rfl,rfl⟩
-
-variable [LocalAssumptions (empty (scope b hAtlas t h F))]
-
-theorem Criteria.main (a : Criteria F)
+theorem Criteria.main
     (g : ∀ i, InducedInputs (base b hAtlas t h F i) (F i).u) :
-    let _ := a.assumptions b hAtlas t h F
-    Result b hAtlas t h F (a.comparisons b hAtlas t h F g) := by
-  let _ := a.assumptions b hAtlas t h F
+    Result b hAtlas t h F (Criteria.comparisons b hAtlas t h F g) := by
   exact result b hAtlas t h F _
 
 end BMSZ.Theory.GoodIntegral.Actual

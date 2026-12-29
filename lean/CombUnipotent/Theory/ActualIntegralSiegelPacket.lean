@@ -54,12 +54,12 @@ def DoubledCycles : Prop :=
   ∃ (z : GoodParabolic.Base D (M.tensors r.stable) (b.coordinates r m.groups.pairs)
     ((Catalog.category r m.groups.smooth).continuous_neg
       (Catalog.components r m.groups.smooth)) p hd)
-    (P : z.Z.family.SiegelFactors) (hr : z.problem P ∈ D.siegel) (h : z.Sections P .fixed),
-    m.OnChart p hd (z.chartAt P hr h)
+    (P : z.Z.family.SiegelFactors) (h : z.Sections P .fixed),
+    m.OnChart p hd (z.chartAt P h)
 
 theorem doubled_cycles : m.DoubledCycles p hd := by
-  obtain ⟨z,P,hr,h⟩ := m.charts p hd
-  exact ⟨z,P,hr,h,m.on_chart p hd (z.chartAt P hr h)⟩
+  obtain ⟨z,P,h⟩ := m.charts p hd
+  exact ⟨z,P,h,m.on_chart p hd (z.chartAt P h)⟩
 
 end
 

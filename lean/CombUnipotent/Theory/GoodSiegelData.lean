@@ -39,7 +39,7 @@ structure Data : Prop where
     ∃ (m : GoodParabolic.Base D (M.tensors r.stable) (b.coordinates r groups.pairs)
       ((Catalog.category r groups.smooth).continuous_neg
         (Catalog.components r groups.smooth)) p hd)
-      (P : m.Z.family.SiegelFactors), m.problem P ∈ D.siegel ∧ m.Sections P .fixed
+      (P : m.Z.family.SiegelFactors), m.Sections P .fixed
 
 namespace Data
 variable {b r} (m : Data b r)
@@ -49,8 +49,8 @@ include m
 theorem sobolev : GoodSobolev.Data b r := by
   refine ⟨m.groups,m.velocity,fun p ↦ LocalAssumptions.globalization _ (m.stages p),?_⟩
   intro xs x p hd
-  obtain ⟨z,P,h,g⟩ := m.charts p hd
-  exact ⟨z.chartAt P h g⟩
+  obtain ⟨z,P,g⟩ := m.charts p hd
+  exact ⟨z.chartAt P g⟩
 
 theorem parabolic : GoodParabolic.Data b r := m.sobolev.parabolic
 

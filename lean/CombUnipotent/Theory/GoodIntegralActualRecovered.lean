@@ -45,6 +45,6 @@ theorem frames_iff :
   apply SupportSources.on_chosen
   intro g j
   let z : Available b hAtlas t h F := ⟨i,g⟩
-  exact (f.realizes z j).use_selected (D := SiegelRegistered.reduced (scope b hAtlas t h F)) (r z j)
+  exact (f.realizes z j).use_selected (D := (scope b hAtlas t h F)) (r z j)
 
 end BMSZ.Theory.GoodIntegral.Actual

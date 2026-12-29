@@ -1,5 +1,5 @@
 import CombUnipotent.Theory.GoodIntegralActualTheorem
-import CombUnipotent.Theory.SiegelCriterionLedger
+import CombUnipotent.Theory.SiegelCriterionModels
 
 /-! # From the compact and distributional models to all flag comparisons -/
 
@@ -16,8 +16,7 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-open SiegelRegistered (trim endpoint)
-open SiegelCriterion (empty)
+open SiegelEndpoint (endpoint)
 variable [LocalAssumptions (core D)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
@@ -33,17 +32,9 @@ theorem Criteria.compact (a : Criteria F) (i : Index (forms b).stages)
     (he : endpoint (F i).problem) : Nonempty (SiegelFourier.HC (F i).problem) := by
   simpa only [he,↓reduceIte] using a i
 
-theorem Criteria.comparisons (a : Criteria F)
+theorem Criteria.comparisons
     (g : ∀ i, InducedInputs (base b hAtlas t h F i) (F i).u) :
     Comparisons b hAtlas t h F :=
-  ⟨a.compact b F,g⟩
-
-theorem Criteria.assumptions [a₀ : LocalAssumptions (empty (scope b hAtlas t h F))]
-    (a : Criteria F) : LocalAssumptions (trim (scope b hAtlas t h F)) := by
-  let _ : LocalAssumptions (empty (trim (scope b hAtlas t h F))) := a₀
-  apply SiegelCriterion.restore
-  intro P hp
-  obtain ⟨⟨i,rfl⟩,he⟩ := (siegel_iff b hAtlas t h F P).mp hp
-  simpa only [he,↓reduceIte] using a i
+  ⟨g⟩
 
 end BMSZ.Theory.GoodIntegral.Actual

@@ -55,11 +55,11 @@ end Rows
 independently of the character hypothesis, then apply the comparison at that family. -/
 theorem all_rallis (a : Allowed s k) (r : R.CoverData) (e : Large s k R.sig) :
     ∃ (xs : DualPart) (q : Signs) (A U : ClassicalGroup) (Z : Rows s xs q A U R),
-      xs.sum = k ∧ Z.support.siegel = ∅ ∧
+      xs.sum = k ∧
       ∀ [LocalAssumptions Z.support], Z.normalizedProblem.Rallis ∧
         ∀ hc : s = .Cstar, Strict Z.normalizedProblem (LowerFamily.Z Z.normalizedProblem hc) := by
   obtain ⟨ys,p,A,U,h,⟨Z⟩⟩ := rows_exist a r e
-  refine ⟨ys,p,A,U,Z,h,Z.no_siegel,?_⟩
+  refine ⟨ys,p,A,U,Z,h,?_⟩
   intro
   exact ⟨Z.decomposition,Z.strict⟩
 

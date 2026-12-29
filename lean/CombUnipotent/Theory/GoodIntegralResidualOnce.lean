@@ -40,7 +40,7 @@ variable [LocalAssumptions D]
 
 include hv hc in
 set_option maxHeartbeats 1800000 in
-theorem CharacterInputs.full (hr : Compared m u)
+theorem CharacterInputs.full
     (l : CharacterInputs m u a e) : Once m (nativeFactors m u) := by
   intro h
   obtain ⟨X,hx,ι,d,sv,eq,v⟩ := l h
@@ -50,7 +50,7 @@ theorem CharacterInputs.full (hr : Compared m u)
   have ha := prior_reading (k := k) m a hx e
   refine FullBound.signed m.Z u ha D hx.series.theorem_10_9.1 d sv eq n w ?_
   by_cases hn : (L.obj p).sig.kind = .Cstar
-  · exact Residual.vector m u a e hv hc hx.series hr hn (P.natural j) w (d.good n)
-  exact FullBound.vector m u a e hv hc hx.series hr hn (P.natural j) w
+  · exact Residual.vector m u a e hv hc hx.series hn (P.natural j) w (d.good n)
+  exact FullBound.vector m u a e hv hc hx.series hn (P.natural j) w
 
 end BMSZ.Theory.GoodIntegral

@@ -16,7 +16,6 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-open SiegelRegistered (reduced trim)
 variable [LocalAssumptions (core D)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
@@ -25,12 +24,9 @@ variable [LocalAssumptions (core D)]
 exception. The second is evaluated on a single history of the fixed
 tower for all natural inducing characters. -/
 structure Comparisons : Prop where
-  compact : ∀ i, SiegelRegistered.endpoint (F i).problem →
-    Nonempty (SiegelFourier.HC (F i).problem)
   induced : ∀ i, InducedInputs (base b hAtlas t h F i) (F i).u
 
-attribute [local instance] SiegelRegistered.assumptions
-variable [LocalAssumptions (trim (scope b hAtlas t h F))]
+variable [LocalAssumptions (scope b hAtlas t h F)]
 
 set_option maxHeartbeats 600000 in
 theorem fixed (e : Comparisons b hAtlas t h F) :
@@ -40,6 +36,6 @@ theorem fixed (e : Comparisons b hAtlas t h F) :
   intro xs x p hd
   let i : Index (forms b).stages := ⟨p,hd⟩
   exact ⟨row b hAtlas t h F i,scoped_at b hAtlas t h F i,(F i).k,(F i).u,
-    comparison b hAtlas t h F i (e.compact i),e.induced i⟩
+    e.induced i⟩
 
 end BMSZ.Theory.GoodIntegral.Actual

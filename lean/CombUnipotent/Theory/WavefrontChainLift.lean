@@ -29,7 +29,7 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
 
 variable {X Y : Smooth (L.obj p.tail)}
 
-variable [LocalAssumptions D] (r : m.problem P ∈ D.siegel)
+variable [LocalAssumptions D]
   (a : (L.obj p.tail).toClassicalGroup.CoverData)
   (e : (L.obj p.tail).cycles = lines a (SquareRoot.orbit p.tail))
   (hv : GoodDirections.Full (L.obj p.tail).toClassicalGroup (L.obj p.tail).dirs)
@@ -48,11 +48,11 @@ theorem row_registered (hx : Series p.tail X) : RegisteredRow (W.bind C D) (rowL
       (d.last c (L.labels p) (b.out p)) X m.action m.tests,m.scope X hx,m.registered⟩
   exact Tensors.bound_iff.mpr ⟨reg,Tensors.assigned _ _ m.oscillator⟩
 
-include r e hv hc ez in
+include e hv hc ez in
 theorem ChartsAt.integrals (g : ChartsAt m P X) (q : Agreement m P X) (hx : Prefix W C L p.tail X) :
     IntegralStep (L.labels p) (L.labels p.tail) hd m.Z.family (rowLift m X) ∧
       Prefix W C L p (rowLift m X).rep := by
-  obtain ⟨w,hw⟩ := g.principal_data m P r a e hv hc q hx.series
+  obtain ⟨w,hw⟩ := g.principal_data m P a e hv hc q hx.series
   let f := m.action.differential _ (incoming (L.labels p) (L.labels p.tail) hd m.Z.family) X
   let last := d.last c (L.labels p) (b.out p)
   have h₁ := make_characters (L.labels p) (L.labels p.tail) hd m.Z.family last X m.Z.tests m.same f

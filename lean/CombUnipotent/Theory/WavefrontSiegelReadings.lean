@@ -41,7 +41,6 @@ theorem all_filtrations
     (h : m.Scoped (u.model p) (u.model p.tail) (u.hc p.tail) D
       ((Catalog.category r v.groups.smooth).continuous_neg (Catalog.components r v.groups.smooth)))
     (P : m.Z.family.SiegelFactors)
-    (e : (m.base (u.model p) (u.model p.tail) (u.hc p.tail) h).problem P ∈ D.siegel)
     (g : FilteredSections (m.base (u.model p) (u.model p.tail) (u.hc p.tail) h) P) :
     let d := v.registered.siegel
     let R := d.parabolic.registered.plan
@@ -49,7 +48,7 @@ theorem all_filtrations
     let Q := p.program (b.stages.labels p) (b.stages.labels p.tail) hd
     let S := b.stages.obj p.tail
     let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) h
-    d.OnChart p hd (q.chart P e (g.sections q P)) ∧
+    d.OnChart p hd (q.chart P (g.sections q P)) ∧
     ReadsAll (m.Z.phase P.k).source (momentDescent Q.orbit (S.signs.1+S.signs.2)) X.π
       (MYD.forget S.cycle) ∧
     ∀ j, ∃ L₀ Y, Section D m.Z X P.chart (P.ψ j) L₀ Y ∧
@@ -65,7 +64,7 @@ theorem all_filtrations
   have r := (R.series p.tail).theorem_10_9.1
   have ha := preceding (b.stages.labels p) (b.stages.labels p.tail) hd
     (b.covers p.tail) (b.cycles p.tail) r
-  obtain ⟨hc,hs⟩ := v.selected p hd m h P e g
+  obtain ⟨hc,hs⟩ := v.selected p hd m h P g
   refine ⟨hc,source_readings (m.Z.phase P.k).source ha,fun j ↦ ?_⟩
   obtain ⟨L₀,Y,z,a,_⟩ := hs j
   obtain ⟨c,hc⟩ := pair z

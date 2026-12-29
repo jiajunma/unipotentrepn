@@ -4637,6 +4637,8 @@ import CombUnipotent.Theory.GoodIntegralActualDistribution
 import CombUnipotent.Theory.GoodIntegralActualFixed
 import CombUnipotent.Theory.GoodIntegralActualFlag
 import CombUnipotent.Theory.GoodIntegralActualGroups
+import CombUnipotent.Theory.GoodIntegralOpenOriginal
+import CombUnipotent.Theory.SiegelEndpointCriteria
 import CombUnipotent.Theory.GoodIntegralActualLie
 import CombUnipotent.Theory.GoodIntegralActualLift
 import CombUnipotent.Theory.GoodIntegralActualMain
@@ -4695,7 +4697,6 @@ import CombUnipotent.Theory.GoodIntegralSliceNormalized
 import CombUnipotent.Theory.GoodIntegralSliceOpenCells
 import CombUnipotent.Theory.GoodIntegralSliceQuotient
 import CombUnipotent.Theory.GoodIntegralSliceTransition
-import CombUnipotent.Theory.SiegelCriterionLedger
 import CombUnipotent.Theory.SiegelCriterionLength
 import CombUnipotent.Theory.SiegelCriterionModels
 import CombUnipotent.Theory.SiegelFrobeniusAction
@@ -4713,13 +4714,6 @@ import CombUnipotent.Theory.SiegelFrobeniusSmooth
 import CombUnipotent.Theory.SiegelFrobeniusTests
 import CombUnipotent.Theory.SiegelFrobeniusTypes
 import CombUnipotent.Theory.SiegelFrobeniusUpper
-import CombUnipotent.Theory.SiegelRegisteredCatalog
-import CombUnipotent.Theory.SiegelRegisteredCompared
-import CombUnipotent.Theory.SiegelRegisteredData
-import CombUnipotent.Theory.SiegelRegisteredSameIdeal
-import CombUnipotent.Theory.SiegelRegisteredScope
-import CombUnipotent.Theory.SiegelRegisteredStages
-import CombUnipotent.Theory.SiegelRegisteredTheorem
 import CombUnipotent.Theory.SiegelResidualCount
 import CombUnipotent.Theory.SiegelResidualCut
 import CombUnipotent.Theory.SiegelResidualDual

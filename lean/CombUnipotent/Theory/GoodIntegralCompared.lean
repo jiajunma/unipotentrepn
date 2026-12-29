@@ -33,11 +33,6 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
 variable {k : Cases (L.obj p).sig.kind (p.program (L.labels p) (L.labels p.tail) hd).orbit}
   (u : m.Z.family.Coordinates k)
 
-/-- Only one occurrence of the chosen flag in the domain of the
-Rallis theorem is needed. The character order and spaces may differ. -/
-def Compared : Prop :=
-  ∃ Q : m.Z.family.SiegelFactors, flag Q = ⟨k,u⟩ ∧ m.problem Q ∈ D.siegel
-
 theorem positive_dimension : 0 < m.R.sig.dim := by
   let z := p.program (L.labels p) (L.labels p.tail) hd
   exact SiegelCharacter.ambient_positive z.setup z.member m.Z.family
@@ -55,24 +50,20 @@ theorem Sources.transfer {Q : m.Z.family.SiegelFactors} (e : flag Q = ⟨k,u⟩)
   rw [e]
   exact g
 
-theorem Sources.registered (e : Compared m u) (g : Sources m u) :
-    ∃ Q : m.Z.family.SiegelFactors, m.problem Q ∈ D.siegel ∧ Realizations m Q := by
-  obtain ⟨Q,h,e⟩ := e
-  exact ⟨Q,e,realizations m Q (transfer m u h g)⟩
+/-- Realize the canonical factors on this same flag. -/
+theorem Sources.on_flag (g : Sources m u) :
+    ∃ Q : m.Z.family.SiegelFactors, Realizations m Q :=
+  ⟨nativeFactors m u,realizations m (nativeFactors m u) g⟩
 
-variable [LocalAssumptions D]
+theorem Compared.standard : (nativeFactors m u).Decomposition :=
+  m.rallis (nativeFactors m u)
 
-theorem Compared.standard (e : Compared m u) : (nativeFactors m u).Decomposition := by
-  obtain ⟨Q,h,he⟩ := e
-  exact Directional.decomposition Q _ h (LocalAssumptions.decomposition (m.problem Q) he)
-
-/-- The analytic comparison can itself use the canonical derivative
-graph spaces, even if these have no separate registration. -/
-def Compared.chart (e : Compared m u) (g : Sources m u) :
+/-- The derivative graph spaces admit the native comparison directly. -/
+def Compared.chart [LocalAssumptions D] (g : Sources m u) :
     GoodParabolic.Chart D W b c p hd where
   toBase := m
   comparison X hx :=
-    (nativeFactors m u).parabolic m.Z (e.standard m u)
+    (nativeFactors m u).parabolic m.Z (Compared.standard m u)
       (Sources.sections m (nativeFactors m u) g X hx)
 
 end BMSZ.Theory.GoodIntegral

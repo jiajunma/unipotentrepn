@@ -42,13 +42,13 @@ def OnFlag
       p hd)
     {k : Cases (b.stages.obj p).sig.kind
       (p.program (b.stages.labels p) (b.stages.labels p.tail) hd).orbit}
-    (u : m.Z.family.Coordinates k) (e : Compared m u)
+    (u : m.Z.family.Coordinates k)
     (g : OpenCells m u) (a : Representatives m (nativeFactors m u)) : Prop :=
     let R := d.parabolic.registered.plan
     let X := R.rep p.tail
     let Q := p.program (b.stages.labels p) (b.stages.labels p.tail) hd
     let S := b.stages.obj p.tail
-    d.OnChart p hd (e.chart m u (g.native m u a)) ∧
+    d.OnChart p hd (Compared.chart m u (g.native m u a)) ∧
     ReadsAll (m.Z.phase k).source (momentDescent Q.orbit (S.signs.1+S.signs.2)) X.π
       (MYD.forget S.cycle) ∧
     ∀ ψ (hψ : u.frame.native.Natural ψ),
@@ -71,9 +71,9 @@ theorem Compared.on_chart
       p hd)
     {k : Cases (b.stages.obj p).sig.kind
       (p.program (b.stages.labels p) (b.stages.labels p.tail) hd).orbit}
-    (u : m.Z.family.Coordinates k) (e : Compared m u)
+    (u : m.Z.family.Coordinates k)
     (g : OpenCells m u) (a : Representatives m (nativeFactors m u)) :
-    OnFlag d p hd m u e g a := by
+    OnFlag d p hd m u g a := by
   let R := d.parabolic.registered.plan
   let Q := p.program (b.stages.labels p) (b.stages.labels p.tail) hd
   let X := R.rep p.tail

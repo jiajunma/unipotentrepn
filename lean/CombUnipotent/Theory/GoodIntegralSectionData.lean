@@ -34,7 +34,7 @@ structure SectionData : Prop where
     ∃ (m : GoodParabolic.Base D (M.tensors r.stable) (b.coordinates r groups.pairs)
       ((Catalog.category r groups.smooth).continuous_neg
         (Catalog.components r groups.smooth)) p hd)
-      (P : m.Z.family.SiegelFactors), m.problem P ∈ D.siegel ∧ LocalSections m P
+      (P : m.Z.family.SiegelFactors), LocalSections m P
 
 variable {b r} (h : SectionData b r)
 include h
@@ -42,8 +42,8 @@ include h
 theorem SectionData.siegel : GoodSiegel.Data b r := by
   refine ⟨h.groups,h.velocity,h.stages,?_⟩
   intro xs x p hd
-  obtain ⟨m,P,e,v⟩ := h.charts p hd
-  exact ⟨m,P,e,fun X r ↦ v.sections m P X r.series⟩
+  obtain ⟨m,P,v⟩ := h.charts p hd
+  exact ⟨m,P,fun X r ↦ v.sections m P X r.series⟩
 
 theorem SectionData.row (k : Parameter) (w : b.Wall r k) :
     Paper.Row (GoodPrimitive.Data.scope b r) (b.Special r k)

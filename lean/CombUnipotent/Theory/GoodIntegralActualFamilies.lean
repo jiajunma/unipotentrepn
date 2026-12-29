@@ -56,8 +56,7 @@ theorem family_iff :
 theorem family_empty :
     (familyList b hAtlas t h F c).parabolics = ∅ ∧
     (∀ S, (familyList b hAtlas t h F c).inductionFrames S = ∅) ∧
-    (familyList b hAtlas t h F c).siegel = ∅ ∧
-    (scope b hAtlas t h F).characterFamilies = ∅ := ⟨rfl,fun _ ↦ rfl,rfl,rfl⟩
+    (scope b hAtlas t h F).characterFamilies = ∅ := ⟨rfl,fun _ ↦ rfl,rfl⟩
 
 theorem family_le (E : LocalData) :
     (familyList b hAtlas t h F c).characterFamilies ⊆ E.characterFamilies ↔

@@ -16,8 +16,7 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-open SiegelRegistered (trim endpoint)
-open SiegelCriterion (empty)
+open SiegelEndpoint (endpoint)
 variable [LocalAssumptions (core D)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
@@ -27,17 +26,15 @@ variable [LocalAssumptions (core D)]
 problem per available row. No Siegel decomposition enters this list. -/
 def combined : LocalData :=
   let g := selected b hAtlas t h F f c
-  let d := empty (scope b hAtlas t h F)
+  let d := (scope b hAtlas t h F)
   { d with
     inductionFrames := fun S ↦ d.inductionFrames S ∪ g.inductionFrames S
     parabolics := d.parabolics ∪ g.parabolics }
 
-theorem no_decompositions : (combined b hAtlas t h F f c).siegel = ∅ := rfl
-
 variable [w : LocalAssumptions (combined b hAtlas t h F f c)]
 
 include w in
-theorem for_scope : LocalAssumptions (empty (scope b hAtlas t h F)) where
+theorem for_scope : LocalAssumptions (scope b hAtlas t h F) where
   __ := w
   normalizedCenter r a := w.normalizedCenter r (Or.inl a)
   inducedSupport r a := w.inducedSupport r (Or.inl a)

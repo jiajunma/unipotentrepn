@@ -13,14 +13,12 @@ open DualPart Orbit Orbit.MYD Counting Counting.BlockSigns Construction _root_.I
 open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
-attribute [local instance] SiegelRegistered.assumptions
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 variable [LocalAssumptions (core D)]
-  [LocalAssumptions (principalList b)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
-  [LocalAssumptions (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b)))]
+  [LocalAssumptions (scope b hAtlas t h (actualChoices b))]
 
 variable (c : CharacterCycles b hAtlas t h (actualChoices b))
   [LocalAssumptions (familyList b hAtlas t h (actualChoices b) c)]
@@ -29,11 +27,9 @@ variable (c : CharacterCycles b hAtlas t h (actualChoices b))
 and the entire integral plan used for the Pieri classification. -/
 theorem theorem_2_1_integrals :
     let F := actualChoices b
-    let _ := by_groups b hAtlas t h
-    let e := Assembly.of_all_characters b hAtlas t h F (endpoint_group b) (on_families b hAtlas t h c)
+    let e := Assembly.of_all_characters b hAtlas t h F (on_families b hAtlas t h c)
     UpperHaar b ∧ (∀ i, LowerHaar (F i).problem) ∧ (∀ i, (F i).problem.Rallis) ∧
     e.Measured b hAtlas t h F ∧ e.Conclusion b hAtlas t h F := by
-  let _ := by_groups b hAtlas t h
   obtain ⟨u,l,r,g⟩ := by_families b hAtlas t h c
   exact ⟨u,l,r,Assembly.measured b hAtlas t h _ _,g⟩
 

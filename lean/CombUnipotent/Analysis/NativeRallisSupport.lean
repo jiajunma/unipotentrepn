@@ -37,8 +37,6 @@ def scalarPairs : Set GoodCoinvariant.Pair :=
 def support (_Z : Rows s xs q A U R) : LocalData :=
   Ordinary.support {R}
 
-theorem no_siegel : Z.support.siegel = ∅ := rfl
-
 theorem upper_mem (i : Cases s xs) : Z.upper i ∈ Z.scalarPairs := .inl ⟨i,rfl⟩
 
 theorem lower_mem (hc : s = .Cstar) (j : Lower xs) (h : 0 < (LowerFamily.group j).sig.dim) :

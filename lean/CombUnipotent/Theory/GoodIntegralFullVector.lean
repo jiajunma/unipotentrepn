@@ -39,7 +39,7 @@ theorem vector (a : (L.obj p.tail).toClassicalGroup.CoverData)
     (e : (L.obj p.tail).cycles = lines a (SquareRoot.orbit p.tail))
     (hv : GoodDirections.Full (L.obj p.tail).toClassicalGroup (L.obj p.tail).dirs)
     (hc : GoodGrowth.CompactTopology (L.obj p.tail)) (hx : Series p.tail X)
-    (hr : Compared m u) (hn : (L.obj p).sig.kind ≠ .Cstar)
+    (hn : (L.obj p).sig.kind ≠ .Cstar)
     (hψ : u.frame.native.Natural ψ) (g : VectorSection u ψ X.π Y) :
     let Q := p.program (L.labels p) (L.labels p.tail) hd
     let S := L.obj p.tail
@@ -47,7 +47,7 @@ theorem vector (a : (L.obj p.tail).toClassicalGroup.CoverData)
       (doubledOrbit (L.obj p).sig.kind Q.orbit (S.signs.1+S.signs.2)) Y.τ := by
   let Q := p.program (L.labels p) (L.labels p.tail) hd
   obtain ⟨V,v⟩ := open_cells m u X hx ψ hψ
-  have hc' := stage m u a e hv hc hx hr hn hψ v
+  have hc' := stage m u a e hv hc hx hn hψ v
   let N := Directional.normalized u ψ hψ.continuous
   have f : Analytic m.Z X u ψ N.1 V := v.geometry hψ N.2 _ ()
   obtain ⟨w⟩ := f.vector Q.setup Q.member hx.theorem_10_9.1 (GoodGrowth.series hx) hψ

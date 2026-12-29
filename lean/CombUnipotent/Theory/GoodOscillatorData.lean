@@ -39,7 +39,7 @@ structure Data : Prop where
         ((Catalog.category r groups.smooth).continuous_neg (Catalog.components r groups.smooth)))
       (P : m.Z.family.SiegelFactors),
       let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) h
-      q.problem P ∈ D.siegel ∧ q.Sections P .fixed
+      q.Sections P .fixed
 
 namespace Data
 variable {b r u} (v : Data b r u)

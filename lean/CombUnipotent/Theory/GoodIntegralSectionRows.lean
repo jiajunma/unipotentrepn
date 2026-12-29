@@ -34,9 +34,9 @@ def LocalSections : Prop :=
 theorem LocalSections.sections (h : LocalSections m P) : m.Sections P :=
   fun X hX ↦ h.1.charts (h.2 X hX)
 
-theorem LocalSections.chart [LocalAssumptions D] (e : m.problem P ∈ D.siegel)
+theorem LocalSections.chart
     (h : LocalSections m P) :
     Nonempty (GoodParabolic.Chart D W b c p hd) :=
-  ⟨m.chart P e (h.sections m P)⟩
+  ⟨m.chart P (h.sections m P)⟩
 
 end BMSZ.Theory.GoodIntegral

@@ -34,11 +34,11 @@ theorem Realizations.catalog (groups : Groups B)
           ((Catalog.category r groups.smooth).continuous_neg (Catalog.components r groups.smooth)))
         (P : m.Z.family.SiegelFactors),
         let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) h
-        q.problem P ∈ D.siegel ∧ Realizations q P) :
+        Realizations q P) :
     GoodIntegral.PlaneData B r u := by
   refine ⟨groups,stages,?_⟩
   intro xs x p hd
-  obtain ⟨m,h,P,e,g⟩ := charts p hd
-  exact ⟨m,h,P,e,Realizations.plane _ _ g⟩
+  obtain ⟨m,h,P,g⟩ := charts p hd
+  exact ⟨m,h,P,Realizations.plane _ _ g⟩
 
 end BMSZ.Theory.WavefrontRow

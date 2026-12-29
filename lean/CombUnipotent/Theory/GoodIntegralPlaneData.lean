@@ -60,8 +60,7 @@ structure PlaneData : Prop where
       (h : m.Scoped (u.model p) (u.model p.tail) (u.hc p.tail) D
         ((Catalog.category r groups.smooth).continuous_neg (Catalog.components r groups.smooth)))
       (P : m.Z.family.SiegelFactors),
-      (m.base (u.model p) (u.model p.tail) (u.hc p.tail) h).problem P ∈ D.siegel ∧
-        ∀ X : Smooth (B.stages.obj p.tail), Series p.tail X → Directional.Geometries m.Z P X
+      ∀ X : Smooth (B.stages.obj p.tail), Series p.tail X → Directional.Geometries m.Z P X
 
 namespace PlaneData
 variable {B r u} (v : PlaneData B r u)
@@ -70,8 +69,8 @@ include v
 theorem product : ProductData B r u := by
   refine ⟨v.groups,v.stages,?_⟩
   intro xs x p hd
-  obtain ⟨m,h,P,e,g⟩ := v.charts p hd
-  exact ⟨m,h,P,e,Directional.native_multiplication P.chart,g⟩
+  obtain ⟨m,h,P,g⟩ := v.charts p hd
+  exact ⟨m,h,P,Directional.native_multiplication P.chart,g⟩
 
 theorem geometric : GoodOscillator.Geometric B r u := v.product.geometric
 

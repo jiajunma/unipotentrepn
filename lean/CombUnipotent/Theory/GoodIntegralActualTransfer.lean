@@ -15,8 +15,7 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-open SiegelRegistered (trim endpoint)
-open SiegelCriterion (empty)
+open SiegelEndpoint (endpoint)
 variable [LocalAssumptions (core D)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
@@ -32,14 +31,12 @@ variable [LocalAssumptions (combined b hAtlas t h F f c)]
 
 /-- The target cycle value is a conclusion. Only the geometric
 frames of the available histories are added to the lists. -/
-theorem Criteria.on_selected (a : Criteria F) :
+theorem Criteria.on_selected :
     let _ := for_scope b hAtlas t h F f c
     let _ := for_geometry b hAtlas t h F f c
-    let _ := a.assumptions b hAtlas t h F
-    Result b hAtlas t h F (Comparisons.of_selected b hAtlas t h F f c (a.compact b F)) := by
+    Result b hAtlas t h F (Comparisons.of_selected b hAtlas t h F f c) := by
   let _ := for_scope b hAtlas t h F f c
   let _ := for_geometry b hAtlas t h F f c
-  let _ := a.assumptions b hAtlas t h F
   exact result b hAtlas t h F _
 
 end BMSZ.Theory.GoodIntegral.Actual

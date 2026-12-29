@@ -1,10 +1,10 @@
-import CombUnipotent.Theory.SiegelRegisteredTheorem
+import CombUnipotent.Theory.GoodIntegralOpenPacket
 
-/-! # The same stable ideal and special packet for the original real forms -/
+/-! # The original action at a maximal admissible ideal on the fixed flags -/
 
 noncomputable section
 
-namespace BMSZ.Theory.SiegelRegistered
+namespace BMSZ.Theory
 open BMSZ.Theory Analysis Analysis.SectionTen Analysis.SectionTen.InductionStep
 open ClassicalGroup Analysis.OpenCell Analysis.OpenCell.Compact
 open scoped Classical ComplexConjugate
@@ -14,8 +14,7 @@ open GoodIntegral GoodCoinvariant GoodParameter GoodOscillator GoodDifferential
 open DualPart Orbit Counting Counting.BlockSigns Construction _root_.ILS
 open GoodTower
 variable (D : LocalData) {M : Models}
-attribute [local instance] assumptions
-variable [LocalAssumptions (trim D)] (b : Catalog (trim D) M)
+variable [LocalAssumptions D] (b : Catalog D M)
   (r : M.Registered) (t : LieModels b)
 open Directional WavefrontRow
 open Analysis.Positive Analysis.Symplectic Analysis.Heisenberg Analysis.SectionTen.Moment
@@ -25,30 +24,15 @@ open _root_.ACResult Orbit.MYD
 variable {xs : DualPart} {s : Kind} {z : Signs}
   (q : DualOrbit xs (root s)) (hz : Counting.Form xs s z)
 
-theorem same_ideal : GoodSiegel.ideal (catalog D b) q hz = GoodSiegel.ideal b q hz := rfl
-
-theorem same_special : GoodSiegel.Special (catalog D b) q hz = GoodSiegel.Special b q hz := rfl
-
-/-- Original group, Howe and infinitesimal data over the trimmed ledger. -/
-abbrev ModelsOnFlags := Data D (catalog D b) r (lie D t)
-
 open GoodSiegel
 
-variable {D b r t q} (v : ModelsOnFlags D b r t)
-  (w : GoodSiegel.Row v.openData.siegel q z)
+namespace GoodIntegral.OpenData
+variable {D b r t q} (v : OpenData b r t)
+  (w : GoodSiegel.Row v.siegel q z)
 
-theorem original_packet :
-    AllFlags v.openData.siegel ∧
-    v.openData.siegel.Integrals v.openData.siegel.parabolic.registered.plan ∧
-    Finite (Paper.Classes (Special b q hz)) ∧
-    Construction.count? xs s z = some (Nat.card (Paper.Classes (Special b q hz))) ∧
-    Classifies (Special b q hz) (fun i ↦ w.integral (fromPieri q z i)) :=
-  v.openData.packet w hz
-
-
-theorem original_categories (v : ModelsOnFlags D b r t) : b.Categories := by
+theorem original_categories (v : OpenData b r t) : b.Categories := by
   intro s z h
-  obtain ⟨p,c,e,f,d,l,u⟩ := v.geometry.smooth s z h
+  obtain ⟨p,c,e,f,d,l,u⟩ := v.groups.smooth s z h
   exact ⟨p,c,e,f,d,l,u⟩
 
 theorem original_action
@@ -61,4 +45,6 @@ theorem original_action
       w.integral (fromPieri q z i) Y) ∧ UnitaryLift.Unitarizable Y :=
   w.theorem_2_1_at_ideal hz hy hs hg A hm hi
 
-end BMSZ.Theory.SiegelRegistered
+end GoodIntegral.OpenData
+
+end BMSZ.Theory

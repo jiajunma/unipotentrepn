@@ -25,7 +25,7 @@ variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoi
 
 variable [LocalAssumptions (core D)]
 
-open SiegelRegistered (endpoint)
+open SiegelEndpoint (endpoint)
 open GoodIntegral.OscillatorChoice.Rallis.CW
 
 /-- At these two size-two rows the transition formulas were evaluated
@@ -114,42 +114,22 @@ theorem from_group (i : Index (forms b).stages) : (actualChoices b i).problem.Ra
 
 theorem endpoint_group (i : Index (forms b).stages) :
     endpoint (actualChoices b i).problem →
-      SiegelRegistered.EndpointData (actualChoices b i).problem :=
+      SiegelEndpoint.EndpointData (actualChoices b i).problem :=
   fun _ ↦ .inr (Images.Ordinary.closed_upper (D := principalList b)
     (actualChoices b i).problem (verified_group b i).1)
 
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 
-theorem group_comparison (i : Index (forms b).stages) :
-    Compared (base b hAtlas t h (actualChoices b) i) (actualChoices b i).u :=
-  comparison_of_endpoint b hAtlas t h _ i (endpoint_group b i)
-
-variable [a : LocalAssumptions (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b)))]
-
-include a in
-theorem by_groups :
-    LocalAssumptions (SiegelRegistered.trim (scope b hAtlas t h (actualChoices b))) := by
-  refine {a with rallis := ?_}
-  intro P hP
-  obtain ⟨⟨i,rfl⟩,_⟩ := (SiegelRegistered.trim_mem _ _).mp hP
-  exact from_group b i
-
-omit p a in
-theorem empty_comparisons :
-    (core D).siegel = ∅ ∧ (principalList b).siegel = ∅ ∧
-    (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b))).siegel = ∅ :=
-  ⟨rfl,rfl,rfl⟩
-
-omit p a in
+omit p in
 theorem no_other_groups :
     (core D).principalGroups = ∅ ∧
-    (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b))).principalGroups = ∅ :=
+    (scope b hAtlas t h (actualChoices b)).principalGroups = ∅ :=
   ⟨rfl,rfl⟩
 
-omit p a in
+omit p in
 theorem no_other_lengths :
     (core D).scalarSeries = ∅ ∧
-    (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b))).scalarSeries = ∅ :=
+    (scope b hAtlas t h (actualChoices b)).scalarSeries = ∅ :=
   ⟨rfl,rfl⟩
 
 end BMSZ.Theory.GoodIntegral.Actual

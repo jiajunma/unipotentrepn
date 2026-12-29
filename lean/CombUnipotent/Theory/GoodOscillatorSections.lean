@@ -56,7 +56,7 @@ structure Geometric : Prop where
       (h : m.Scoped (u.model p) (u.model p.tail) (u.hc p.tail) D
         ((Catalog.category r groups.smooth).continuous_neg (Catalog.components r groups.smooth)))
       (P : m.Z.family.SiegelFactors),
-      (m.base (u.model p) (u.model p.tail) (u.hc p.tail) h).problem P ∈ D.siegel ∧ m.Geometry P
+      m.Geometry P
 
 namespace Geometric
 variable {b r u} (v : Geometric b r u)
@@ -65,8 +65,8 @@ include v
 theorem sections : GoodIntegral.SectionData b r := by
   refine ⟨v.groups,u.velocities,v.stages,?_⟩
   intro xs x p hd
-  obtain ⟨m,h,P,e,g⟩ := v.charts p hd
-  exact ⟨m.base (u.model p) (u.model p.tail) (u.hc p.tail) h,P,e,
+  obtain ⟨m,h,P,g⟩ := v.charts p hd
+  exact ⟨m.base (u.model p) (u.model p.tail) (u.hc p.tail) h,P,
     m.localSections P g _ _ _ h⟩
 
 theorem siegel : GoodSiegel.Data b r := v.sections.siegel

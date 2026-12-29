@@ -45,10 +45,8 @@ theorem selected_inputs (i : Index (forms b).stages) :
     d.registered m.Z (F i).u a j Q.member Q.setup r (v j)⟩
 
 /-- The matrix and wavefront hypotheses only involve the generated
-lists. The compact endpoint is handled by its own local input. -/
-theorem Comparisons.of_selected
-    (x : ∀ i, SiegelRegistered.endpoint (F i).problem →
-      Nonempty (SiegelFourier.HC (F i).problem)) : Comparisons b hAtlas t h F :=
-  ⟨x,selected_inputs b hAtlas t h F f c⟩
+lists. The native decomposition covers the endpoint as well. -/
+theorem Comparisons.of_selected : Comparisons b hAtlas t h F :=
+  ⟨selected_inputs b hAtlas t h F f c⟩
 
 end BMSZ.Theory.GoodIntegral.Actual

@@ -38,8 +38,8 @@ def AllFlags : Prop :=
     ∃ (m : GoodParabolic.Base D (M.tensors r.stable) (b.coordinates r d.groups.pairs)
           ((Catalog.category r d.groups.smooth).continuous_neg (Catalog.components r d.groups.smooth))
           p hd)
-      (k : _) (u : m.Z.family.Coordinates k) (e : Compared m u)
-      (g : OpenCells m u) (a : Representatives m (nativeFactors m u)), OnFlag d p hd m u e g a
+      (k : _) (u : m.Z.family.Coordinates k)
+      (g : OpenCells m u) (a : Representatives m (nativeFactors m u)), OnFlag d p hd m u g a
 
 open GoodOscillator
 namespace OpenData
@@ -48,10 +48,10 @@ variable {t : LieModels b} (v : OpenData b r t)
 
 theorem all_flags : AllFlags v.siegel := by
   intro x xs p hd
-  obtain ⟨m,h,k,u,e,a⟩ := v.charts p hd
+  obtain ⟨m,h,k,u,a⟩ := v.charts p hd
   let w := m.base (t.model p) (t.model p.tail) (t.hc p.tail) h
   have g := open_cells w u
-  exact ⟨w,k,u,e,g,a,Compared.on_chart v.siegel p hd w u e g a⟩
+  exact ⟨w,k,u,g,a,Compared.on_chart v.siegel p hd w u g a⟩
 
 open GoodSiegel
 

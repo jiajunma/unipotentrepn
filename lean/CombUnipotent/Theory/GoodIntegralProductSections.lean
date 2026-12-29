@@ -41,9 +41,9 @@ theorem ProductSections.localSections (h : ProductSections m P)
   obtain ⟨⟨a⟩,g⟩ := h
   exact ⟨Directional.parameter_tests a (g X hX),g⟩
 
-theorem ProductSections.chart [LocalAssumptions D] (e : m.problem P ∈ D.siegel)
+theorem ProductSections.chart
     (h : ProductSections m P) :
     Nonempty (GoodParabolic.Chart D W b c p hd) :=
-  ⟨m.chart P e (h.sections m P)⟩
+  ⟨m.chart P (h.sections m P)⟩
 
 end BMSZ.Theory.GoodIntegral
