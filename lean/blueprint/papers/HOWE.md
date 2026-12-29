@@ -1216,3 +1216,85 @@ forward action. This proves the reduction in
 [#273](https://github.com/jiajunma/unipotentrepn/issues/273).
 The remaining generation step is
 [#274](https://github.com/jiajunma/unipotentrepn/issues/274).
+
+### HW39. Generation and the algebraic Howe relation
+
+[AlgebraicHarmonics](../../CombUnipotent/Howe/AlgebraicHarmonics.lean)
+verifies the remaining hypothesis of HW38. In the first degree surviving
+modulo the invariant subspace, average a retraction for the product of
+the real compact groups. This works in the finite homogeneous piece.
+The weak topology for algebraic scalar tests allows the compact
+polynomial actions to use the two invariant calculations of HW15.
+Each quadratic leading term has its lower equivariant corrections.
+Degree induction proves vanishing below the first degree and propagates
+from that degree in both directions. See
+[#274](https://github.com/jiajunma/unipotentrepn/issues/274).
+
+The resulting [algebraic Howe theorem](../../CombUnipotent/Howe/AlgebraicHowe.lean)
+holds on classical covers. For a simple source, the realized full
+quotient is zero or has a unique maximal proper submodule. With the
+vacuum squares, the action is uniquely determined, and the simple
+quotients are exactly the joint partners. This proves
+[#271](https://github.com/jiajunma/unipotentrepn/issues/271).
+
+### HW40. Algebraic duality
+
+The [restricted dual](../../CombUnipotent/Howe/RestrictedDual.lean)
+uses finite orbits for the entire algebraic compact cover. Matrix
+inversion, the vacuum square and finite-dimensional scalar tests give
+regularity. Compact averaging separates vectors. One finite kernel
+reproduces each vector of the restricted bidual and has image in a
+common finite-dimensional space on the original module by finite
+multiplicities. This proves
+[biduality](../../CombUnipotent/Howe/RestrictedBidual.lean).
+Strict reversal of invariant inclusions gives finite length and
+simplicity on duals. See
+[#296](https://github.com/jiajunma/unipotentrepn/issues/296).
+
+### HW41. Paired algebraic maps
+
+The [contraction equivalence](../../CombUnipotent/Howe/PairedEquivalence.lean)
+uses the restricted dual of the source. For each polynomial, finite
+source multiplicities put every scalar slice of a joint map in a
+single finite-dimensional subspace of the source. This supplies a
+finite tensor in the inverse construction. For simple factors the
+paired Hom space has dimension zero or one, with each partner
+determining the other up to isomorphism. A
+[source occurrence](../../CombUnipotent/Howe/PolynomialOccurrence.lean)
+gives a nonzero functional on the full algebraic lift of the restricted
+dual. Its simple head gives the partner. See
+[#298](https://github.com/jiajunma/unipotentrepn/issues/298).
+
+### HW42. Both projections of the polynomial graph
+
+The [exchanged model](../../CombUnipotent/Howe/OppositeModel.lean)
+uses the same polynomials with the exchanged chart scaled by the
+imaginary unit, the opposite source space and the two new moment
+pullbacks. The proof compares the determinant factors and the
+quadratic quantizations, allowing independent basis choices.
+Flipping the tensor factors then gives the
+[target occurrence](../../CombUnipotent/Howe/PolynomialTarget.lean)
+theorem. On the two actual one-sided occurrence sets,
+[polynomial duality](../../CombUnipotent/Howe/PolynomialGraph.lean)
+is a bijection. The paired dimension is one exactly on this graph.
+See [#308](https://github.com/jiajunma/unipotentrepn/issues/308).
+These algebraic conclusions do not assume automatic continuity.
+
+### HW43. The normalized oscillator and its weighted quotient
+
+The [common family covers](../../CombUnipotent/Analysis/IntegralCycleFamilyCover.lean)
+give both real lifts. The [vacuum model](../../CombUnipotent/Howe/VacuumModel.lean)
+uses the prescribed Gaussian, the given Heisenberg basis and the
+polynomial model of [#262](https://github.com/jiajunma/unipotentrepn/issues/262).
+One identification works for all source modules, including at rank
+zero. It is unique by cyclicity and has dense image in Schwartz space.
+The two compact actions and both sets of weak derivatives agree.
+Two-sheet density identifies the
+[relation subspaces](../../CombUnipotent/Howe/VacuumPresentation.lean)
+before passing to the quotient. The weighted image filtration and
+the unique [graded surjection](../../CombUnipotent/Howe/VacuumWeighted.lean)
+on pure terms transport in degrees $\lfloor d/2\rfloor+m$.
+This proves [#264](https://github.com/jiajunma/unipotentrepn/issues/264).
+Passing to compact-finite vectors of the separated smooth quotient
+is the further projection in
+[#342](https://github.com/jiajunma/unipotentrepn/issues/342).
