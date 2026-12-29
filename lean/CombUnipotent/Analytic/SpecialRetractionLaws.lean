@@ -90,4 +90,10 @@ theorem special_proj_commutator {ι : Type*} [Fintype ι] [DecidableEq ι] [None
   rw [special_incl_bracket]
   exact trace_free_bracket X Y
 
+theorem special_proj_difference {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι] (X Y : Matrix
+    ι ι ℂ) :
+    specialProj X = specialProj Y ↔ X - Y = (scalarPart X - scalarPart Y) • 1 := by
+  rw [← special_incl_injective.eq_iff, special_incl_proj, special_incl_proj,
+    ← sub_eq_zero, ← map_sub, trace_free_apply, map_sub, sub_eq_zero]
+
 end BMSZ.Counting.Analytic
