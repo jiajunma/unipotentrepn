@@ -14,30 +14,30 @@ open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 open SiegelRegistered (trim endpoint)
 open SiegelCriterion (empty)
 variable [LocalAssumptions (core b)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
-  (f : FrameChoices b t h F) (c : CharacterCycles b t h F)
+  (f : FrameChoices b hAtlas t h F) (c : CharacterCycles b hAtlas t h F)
 
 /-- Add precisely the marked induction frames and the single parabolic
 problem per available row. No Siegel decomposition enters this list. -/
 def combined : LocalData :=
-  let g := selected b t h F f c
-  let d := empty (scope b t h F)
+  let g := selected b hAtlas t h F f c
+  let d := empty (scope b hAtlas t h F)
   { d with
     inductionFrames := fun S ↦ d.inductionFrames S ∪ g.inductionFrames S
     parabolics := d.parabolics ∪ g.parabolics }
 
-theorem no_decompositions : (combined b t h F f c).siegel = ∅ := rfl
+theorem no_decompositions : (combined b hAtlas t h F f c).siegel = ∅ := rfl
 
-variable [w : LocalAssumptions (combined b t h F f c)]
+variable [w : LocalAssumptions (combined b hAtlas t h F f c)]
 
 include w in
-theorem for_scope : LocalAssumptions (empty (scope b t h F)) where
+theorem for_scope : LocalAssumptions (empty (scope b hAtlas t h F)) where
   __ := w
   normalizedCenter r a := w.normalizedCenter r (Or.inl a)
   inducedSupport r a := w.inducedSupport r (Or.inl a)
@@ -45,7 +45,7 @@ theorem for_scope : LocalAssumptions (empty (scope b t h F)) where
   wavefrontInduction r a := w.wavefrontInduction r (Or.inl a)
 
 include w in
-theorem for_geometry : LocalAssumptions (selected b t h F f c) where
+theorem for_geometry : LocalAssumptions (selected b hAtlas t h F f c) where
   __ := vacant
   normalizedCenter r a := w.normalizedCenter r (Or.inr a)
   inducedSupport r a := w.inducedSupport r (Or.inr a)

@@ -14,7 +14,7 @@ open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 attribute [local instance] SiegelRegistered.assumptions
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 open GoodSiegel _root_.ACResult
 open SiegelRegistered (trim reduced)
@@ -22,15 +22,15 @@ open MixedParameter (Key)
 
 variable [LocalAssumptions (core b)]
     (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (F : Choices (forms b).stages)
-    [LocalAssumptions (trim (scope b t h F))]
-    (e : Assembly b t h F)
+    [LocalAssumptions (trim (scope b hAtlas t h F))]
+    (e : Assembly b hAtlas t h F)
     {xs : DualPart} {s : Kind} {z : Signs} {q : DualOrbit xs (root s)}
-    (hz : Counting.Form xs s z) (d : ParameterData b t h F e q z)
+    (hz : Counting.Form xs s z) (d : ParameterData b hAtlas t h F e q z)
 
 /-- The classifying relation includes the integral witnesses of the
 corresponding branch, at the same flags and with the same lift plan. -/
 def AtParameter : Prop :=
-  let m := (e.fixed b t h F).siegel
+  let m := (e.fixed b hAtlas t h F).siegel
   let P := Special (underlying b) q hz
   let L := d.Realizes
   FixedFlags m ∧ m.IntegralCycles m.parabolic.registered.plan ∧
@@ -51,8 +51,8 @@ def AtParameter : Prop :=
       I ≤ Annihilator.ideal δ → (∃! i, L i Y) ∧ UnitaryLift.Unitarizable Y
 
 set_option maxHeartbeats 2000000 in
-theorem at_parameter (a : e.Conclusion b t h F) : AtParameter b t h F e hz d := by
-  let R := (e.fixed b t h F).siegel.parabolic.registered.plan
+theorem at_parameter (a : e.Conclusion b hAtlas t h F) : AtParameter b hAtlas t h F e hz d := by
+  let R := (e.fixed b hAtlas t h F).siegel.parabolic.registered.plan
   have he : (fun i ↦ IntegralAt d.row R (fromPieri q z i)) = d.Realizes :=
     funext fun i ↦ funext fun Y ↦ propext (d.realizes_iff i Y).symm
   obtain ⟨f,g,v⟩ := a

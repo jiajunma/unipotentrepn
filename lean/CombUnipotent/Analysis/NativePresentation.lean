@@ -1,4 +1,4 @@
-import CombUnipotent.Analysis.NativeTheta
+import CombUnipotent.Analysis.NativePair
 import CombUnipotent.Analysis.OpenCellQuotient
 
 /-!

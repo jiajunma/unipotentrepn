@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.GoodOscillatorTangentMatrix
 import CombUnipotent.Theory.GoodOscillatorLie
 import CombUnipotent.Theory.GoodDirectionsVelocity
 
@@ -48,9 +49,6 @@ theorem inclusion_injective : Function.Injective (inclusion (realLie a)) := by
   have h := extend_inclusion (realLie a).incl
   intro X Y e
   exact Subtype.ext ((h X).symm.trans ((congrArg (extend (realLie a).incl) e).trans (h Y)))
-
-def tangentMatrix (X : real S.space) : realLie a :=
-  ⟨matrices S.space X.val,X.val,X.prop,rfl⟩
 
 def generators : GoodDirections.Generators S (Envelope (realLie a)) where
   i := {
