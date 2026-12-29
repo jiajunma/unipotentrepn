@@ -1,0 +1,270 @@
+\chapter{Determinant lines and traceless matrices}
+\label{chap:analytic_special}
+
+These comparisons concern the matrix case of Counting, Remark 2.5. Let the
+index set be finite of cardinality $n$. We state explicitly when a row or a
+nonzero dimension is required.
+
+\begin{definition}[Traceless matrices]
+  \label{def:gzs_lie}
+  \lean{BMSZ.Counting.Analytic.restrictedComplexLie, BMSZ.Counting.Analytic.SpecialLie, BMSZ.Counting.Analytic.specialIncl}
+  \lean{BMSZ.Counting.Analytic.scalarPart, BMSZ.Counting.Analytic.traceFree}
+  \leanok
+  \uses{def:am_grading}
+  Write $\mathfrak s$ for the kernel of trace with the induced norm and
+  commutator bracket, and $j$ for its inclusion. Set
+  $c(X)=n^{-1}\operatorname{tr}(X)$ and $p(X)=X-c(X)I$. The direct sum
+  interpretation of these formulas will require $n>0$.
+\end{definition}
+
+\begin{lemma}[Derivative of the determinant]
+  \label{lem:gzs_det}
+  \lean{BMSZ.Counting.Analytic.det_permutation_moved_except, BMSZ.Counting.Analytic.det_identity_cofactor, BMSZ.Counting.Analytic.det_permutation_cofactor_zero}
+  \lean{BMSZ.Counting.Analytic.det_path_perm_deriv, BMSZ.Counting.Analytic.det_path_signed_sum, BMSZ.Counting.Analytic.matrix_path_entry_deriv}
+  \lean{BMSZ.Counting.Analytic.matrix_exp_line_deriv_zero, BMSZ.Counting.Analytic.det_path_off_diagonal, BMSZ.Counting.Analytic.det_path_diagonal}
+  \lean{BMSZ.Counting.Analytic.matrix_exp_entries_at_zero, BMSZ.Counting.Analytic.det_affine_path_entry, BMSZ.Counting.Analytic.det_omitted_factor_indicator}
+  \lean{BMSZ.Counting.Analytic.det_path_identity_deriv, BMSZ.Counting.Analytic.det_path_constant_one, BMSZ.Counting.Analytic.matrix_det_exp_at_zero}
+  \leanok
+  \uses{def:gzs_lie}
+  Let $A$ be a matrix curve differentiable at $z$ with $A(z)=I$ and $A'(z)=X$.
+  Then $(\det A)'(z)=\operatorname{tr}X$. In particular this holds for $I+tX$ and
+  $\exp(tX)$ at $0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the product rule to the signed permutation expansion. Outside the
+  identity permutation at least two entries are off the diagonal, so each product
+  with one factor omitted still vanishes at $I$. The identity term contributes
+  one diagonal derivative per row. The empty sum gives zero.
+\end{proof}
+
+\begin{theorem}[Exponential lines of determinant one]
+  \label{thm:gzs_character}
+  \lean{BMSZ.Counting.Analytic.matrix_det_path_at_unit, BMSZ.Counting.Analytic.matrix_det_affine_origin, BMSZ.Counting.Analytic.special_path_tangent}
+  \lean{BMSZ.Counting.Analytic.matrix_local_exp_trace, BMSZ.Counting.Analytic.matrix_trace_path_deriv, BMSZ.Counting.Analytic.matrix_det_same_path_deriv}
+  \lean{BMSZ.Counting.Analytic.matrix_det_exp, BMSZ.Counting.Analytic.matrix_det_tangent_translate, BMSZ.Counting.Analytic.special_exp_line_iff}
+  \lean{BMSZ.Counting.Analytic.special_exp_local_trace}
+  \leanok
+  \uses{lem:gzs_det, lem:aum_regular}
+  For every complex square matrix, including the empty matrix,
+  \[
+    \det(\exp X)=\exp(\operatorname{tr}X).
+  \]
+  The line $\exp(tX)$ lies in $\mathrm{SL}_n$ for every complex $t$ if and only
+  if $\operatorname{tr}X=0$. It suffices to require this for $t$ near zero. More
+  generally the derivative of any differentiable determinant-one path through $I$
+  is traceless.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The determinant is a homomorphism on units. Its scalar exponential curve is
+  determined by the derivative at the origin, computed above. This gives the
+  exponential identity. Differentiate the constant determinant germ at zero for
+  necessity. Conversely the trace of every scalar multiple of $X$ vanishes when
+  the trace of $X$ does.
+\end{proof}
+
+\begin{lemma}[Triples and weights inside the kernel of trace]
+  \label{lem:gzs_trace}
+  \lean{BMSZ.Counting.Analytic.matrix_neutral_trace, BMSZ.Counting.Analytic.matrix_raising_trace, BMSZ.Counting.Analytic.matrix_lowering_trace}
+  \lean{BMSZ.Counting.Analytic.matrix_weight_trace, BMSZ.Counting.Analytic.matrix_trace_conjugation, BMSZ.Counting.Analytic.matrix_pairing_traceless}
+  \lean{BMSZ.Counting.Analytic.matrix_scalar_trace_zero_iff, BMSZ.Counting.Analytic.matrix_scalar_decomposition_unique, BMSZ.Counting.Analytic.special_incl_injective}
+  \lean{BMSZ.Counting.Analytic.special_incl_trace, BMSZ.Counting.Analytic.special_incl_range, BMSZ.Counting.Analytic.special_incl_bracket}
+  \lean{BMSZ.Counting.Analytic.special_incl_weight_iff, BMSZ.Counting.Analytic.special_incl_lieFix, BMSZ.Counting.Analytic.special_triple_iff}
+  \lean{BMSZ.Counting.Analytic.special_matrix_triple_lifts, BMSZ.Counting.Analytic.special_nonzero_weight_lifts, BMSZ.Counting.Analytic.special_incl_continuous}
+  \lean{BMSZ.Counting.Analytic.special_nilpotent_triple, BMSZ.Counting.Analytic.special_triple_nilpotent, BMSZ.Counting.Analytic.special_triple_lower_nilpotent}
+  \lean{BMSZ.Counting.Analytic.special_nilpotent_lift, BMSZ.Counting.Analytic.special_triple_matrix_iff, BMSZ.Counting.Analytic.special_even_weights_iff}
+  \lean{BMSZ.Counting.Analytic.special_nonzero_eigen_iff, BMSZ.Counting.Analytic.special_triple_kernel_condition, BMSZ.Counting.Analytic.special_weight_space_image}
+  \leanok
+  \uses{def:gzs_lie, thm:jc_completion}
+  Inclusion preserves and reflects triple equations. Every matrix triple lifts to
+  $\mathfrak s$, and every nilpotent element of $\mathfrak s$ occurs in a triple
+  there. Both nilpotent entries of a triple are nilpotent as endomorphisms.
+  Inclusion identifies the nonzero weight spaces for $\operatorname{ad}h$. In
+  particular it preserves and reflects evenness of the weights.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each entry in a triple is a scalar multiple of a commutator, as is any
+  eigenvector of nonzero weight. Such matrices have trace zero. Apply the matrix
+  completion theorem and lift its witnesses by the trace identities. Inclusion is
+  injective and respects the bracket, so the equations descend. The zero weight
+  is even in either space.
+\end{proof}
+
+\begin{definition}[The scalar summand]
+  \label{def:gzs_split}
+  \lean{BMSZ.Counting.Analytic.specialAssemble, BMSZ.Counting.Analytic.specialProj, BMSZ.Counting.Analytic.specialSplit}
+  \lean{BMSZ.Counting.Analytic.specialEquiv, BMSZ.Counting.Analytic.withScalarEquiv, BMSZ.Counting.Analytic.specialFixEquiv}
+  \leanok
+  \uses{def:gzs_lie}
+  For positive $n$ take the splitting given by $X\mapsto(p(X),c(X))$, with
+  inverse $(x,a)\mapsto j(x)+aI$. For $x\in\mathfrak s$ use the same coordinates
+  on its Lie centralizer.
+\end{definition}
+
+\begin{proposition}[Centralizer splitting]
+  \label{prop:gzs_centralizer}
+  \lean{BMSZ.Counting.Analytic.scalar_part_apply, BMSZ.Counting.Analytic.trace_free_apply, BMSZ.Counting.Analytic.scalar_part_of_scalar}
+  \lean{BMSZ.Counting.Analytic.trace_free_trace, BMSZ.Counting.Analytic.trace_free_of_trace_zero, BMSZ.Counting.Analytic.matrix_split_trace}
+  \lean{BMSZ.Counting.Analytic.scalar_part_zero_iff, BMSZ.Counting.Analytic.trace_free_scalar, BMSZ.Counting.Analytic.trace_free_lie}
+  \lean{BMSZ.Counting.Analytic.trace_free_bracket, BMSZ.Counting.Analytic.special_proj_incl, BMSZ.Counting.Analytic.special_incl_proj}
+  \lean{BMSZ.Counting.Analytic.special_proj_surjective, BMSZ.Counting.Analytic.special_proj_scalar, BMSZ.Counting.Analytic.special_proj_kernel}
+  \lean{BMSZ.Counting.Analytic.special_assemble_split, BMSZ.Counting.Analytic.special_split_assemble, BMSZ.Counting.Analytic.special_trace_free_conj}
+  \lean{BMSZ.Counting.Analytic.special_proj_commutator, BMSZ.Counting.Analytic.special_proj_difference, BMSZ.Counting.Analytic.special_dimension}
+  \lean{BMSZ.Counting.Analytic.special_coordinate_zero, BMSZ.Counting.Analytic.special_commuting_proj, BMSZ.Counting.Analytic.special_fix_preimage}
+  \lean{BMSZ.Counting.Analytic.special_fix_image, BMSZ.Counting.Analytic.special_fix_trace_kernel, BMSZ.Counting.Analytic.special_fix_split}
+  \lean{BMSZ.Counting.Analytic.special_assemble_bracket, BMSZ.Counting.Analytic.special_equiv_lie, BMSZ.Counting.Analytic.special_fix_scalar_line}
+  \leanok
+  \uses{def:gzs_split, lem:gzs_trace}
+  For $n>0$ projection to $\mathfrak s$ respects brackets, kills precisely the
+  scalar line and commutes with matrix conjugation. The space $\mathfrak s$ has
+  dimension $n^2-1$, and the splitting restricts to
+  \[
+   \mathfrak z_{\mathfrak{gl}_n}(j(x))\simeq
+   \mathfrak z_{\mathfrak s}(x)\oplus\mathbb C .
+  \]
+  Inside the full centralizer the traceless part is the kernel of trace.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The trace of $aI$ is $na$. Division by $n$ gives the two inverse maps. Scalar
+  terms drop out of a commutator. Thus the centralizer condition is exactly the
+  vanishing of the bracket of the first components. The trace of a conjugate
+  equals the original trace.
+\end{proof}
+
+\begin{definition}[Traceless string coordinates]
+  \label{def:gzs_string}
+  \lean{BMSZ.Counting.Analytic.specialPrincipal, BMSZ.Counting.Analytic.specialRaising, BMSZ.Counting.Analytic.specialLowering}
+  \leanok
+  \uses{lem:gzs_trace}
+  Restrict the diagonal, raising and lowering matrices for the single string on
+  $\{0,\ldots,n-1\}$ to $\mathfrak s$.
+\end{definition}
+
+\begin{proposition}[Standard grading]
+  \label{prop:gzs_grading}
+  \lean{BMSZ.Counting.Analytic.special_string_triple, BMSZ.Counting.Analytic.special_standard_weight, BMSZ.Counting.Analytic.special_standard_diagonal}
+  \lean{BMSZ.Counting.Analytic.special_standard_fix, BMSZ.Counting.Analytic.special_standard_bound, BMSZ.Counting.Analytic.special_raising_profile}
+  \lean{BMSZ.Counting.Analytic.special_split_adjacent, BMSZ.Counting.Analytic.special_string_extreme_kernel, BMSZ.Counting.Analytic.special_horizontal_roots}
+  \leanok
+  \uses{def:gzs_string, lem:am_entries}
+  The restricted matrices form a triple. The neutral element acts on the $(i,j)$
+  matrix unit, for $i\ne j$, with eigenvalue $2(j-i)$. The fixed space consists
+  of traceless diagonal matrices. Every weight on a nonzero vector is $2k$ for an
+  integer $-n<k<n$, and the raising matrix has kernel dimension $\min(n,1)$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Read the bracket entrywise after inclusion. An eigenvector has a nonzero entry
+  and thus determines its weight. The trace equation cuts out the fixed space
+  inside the diagonal. The kernel calculation is unchanged by restricting the
+  matrix to the traceless Lie algebra.
+\end{proof}
+
+\begin{definition}[Choosing a determinant coordinate]
+  \label{def:gzs_coordinates}
+  \lean{BMSZ.Counting.Analytic.detStep, BMSZ.Counting.Analytic.specialRow, BMSZ.Counting.Analytic.specialRetract}
+  \lean{BMSZ.Counting.Analytic.detCoordinates, BMSZ.Counting.Analytic.detUnitStep, BMSZ.Counting.Analytic.detRecover}
+  \leanok
+  \uses{thm:gzs_character}
+  Fix a row $i$. Normalize this row of $g$ by $(\det g)^{-1}$ and remember the
+  determinant as a separate unit. To recover $g$ multiply the row by that unit.
+\end{definition}
+
+\begin{proposition}[Topology of the determinant-one group]
+  \label{prop:gzs_connected}
+  \lean{BMSZ.Counting.Analytic.det_step_value, BMSZ.Counting.Analytic.det_step_one, BMSZ.Counting.Analytic.det_step_mul}
+  \lean{BMSZ.Counting.Analytic.det_step_change_row, BMSZ.Counting.Analytic.special_row_det, BMSZ.Counting.Analytic.special_row_restrict}
+  \lean{BMSZ.Counting.Analytic.special_row_recover, BMSZ.Counting.Analytic.special_row_coordinates, BMSZ.Counting.Analytic.det_step_continuous}
+  \lean{BMSZ.Counting.Analytic.special_row_continuous, BMSZ.Counting.Analytic.special_retract_continuous, BMSZ.Counting.Analytic.special_retract_left}
+  \lean{BMSZ.Counting.Analytic.special_retract_surj, BMSZ.Counting.Analytic.special_retract_fiber, BMSZ.Counting.Analytic.special_coordinates_inj}
+  \lean{BMSZ.Counting.Analytic.special_coordinates_section, BMSZ.Counting.Analytic.special_det_restrict, BMSZ.Counting.Analytic.special_row_equivariant}
+  \lean{BMSZ.Counting.Analytic.special_connected, BMSZ.Counting.Analytic.special_hausdorff, BMSZ.Counting.Analytic.det_unit_step_det}
+  \lean{BMSZ.Counting.Analytic.det_unit_step_product, BMSZ.Counting.Analytic.det_unit_step_continuous, BMSZ.Counting.Analytic.det_recover_continuous}
+  \lean{BMSZ.Counting.Analytic.det_recover_left, BMSZ.Counting.Analytic.det_recover_right, BMSZ.Counting.Analytic.det_coordinates_right_action}
+  \lean{BMSZ.Counting.Analytic.special_coordinates_continuous}
+  \leanok
+  \uses{def:gzs_coordinates}
+  For $n>0$ the row coordinates give mutually inverse continuous maps between
+  $\mathrm{GL}_n$ and $\mathrm{SL}_n\times\mathbb C^\times$. Right multiplication
+  by $\mathrm{SL}_n$ acts on the first factor. The determinant-one group is
+  Hausdorff and path connected.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Scaling one row multiplies the determinant by the same factor. The two opposite
+  scalings cancel and vary continuously on units. Left multiplication by the row
+  matrix commutes with the right action. The first coordinate is a continuous
+  retraction from the path connected group of units.
+\end{proof}
+
+\begin{definition}[Conjugation on the traceless summand]
+  \label{def:gzs_adjoint}
+  \lean{BMSZ.Counting.Analytic.specialAct, BMSZ.Counting.Analytic.specialAmbient, BMSZ.Counting.Analytic.specialAdj}
+  \leanok
+  \uses{def:gzs_lie}
+  Conjugation by a unit preserves the kernel of trace. Write this linear action
+  as $\operatorname{Ad}$, and restrict it along the inclusion of $\mathrm{SL}_n$.
+\end{definition}
+
+\begin{proposition}[Normalization of an intertwiner]
+  \label{prop:gzs_normalization}
+  \lean{BMSZ.Counting.Analytic.special_center_card, BMSZ.Counting.Analytic.special_center_finite, BMSZ.Counting.Analytic.special_center_discrete}
+  \lean{BMSZ.Counting.Analytic.special_central_scalar_power, BMSZ.Counting.Analytic.special_central_entry, BMSZ.Counting.Analytic.special_center_entry_inj}
+  \lean{BMSZ.Counting.Analytic.special_center_exponent, BMSZ.Counting.Analytic.special_central_kernel_exponent, BMSZ.Counting.Analytic.special_negative_det_iff}
+  \lean{BMSZ.Counting.Analytic.special_complex_unit_root, BMSZ.Counting.Analytic.special_toGL_iff_det, BMSZ.Counting.Analytic.special_scalar_correction_iff}
+  \lean{BMSZ.Counting.Analytic.special_center_scalar_iff, BMSZ.Counting.Analytic.special_normalization_ratio, BMSZ.Counting.Analytic.special_scalar_conj_invariant}
+  \lean{BMSZ.Counting.Analytic.special_matrix_normalization, BMSZ.Counting.Analytic.special_lift_matrix, BMSZ.Counting.Analytic.special_act_incl}
+  \lean{BMSZ.Counting.Analytic.special_act_mul, BMSZ.Counting.Analytic.special_act_bracket, BMSZ.Counting.Analytic.special_act_fixed}
+  \lean{BMSZ.Counting.Analytic.special_act_power, BMSZ.Counting.Analytic.special_act_transport, BMSZ.Counting.Analytic.special_act_triple}
+  \lean{BMSZ.Counting.Analytic.special_act_pairing, BMSZ.Counting.Analytic.special_act_one, BMSZ.Counting.Analytic.special_adj_incl}
+  \lean{BMSZ.Counting.Analytic.special_adj_bracket, BMSZ.Counting.Analytic.special_adj_transport, BMSZ.Counting.Analytic.special_adj_pairing}
+  \lean{BMSZ.Counting.Analytic.special_ambient_center, BMSZ.Counting.Analytic.special_ambient_scalar, BMSZ.Counting.Analytic.special_intertwiner_normalize}
+  \lean{BMSZ.Counting.Analytic.special_common_intertwiner, BMSZ.Counting.Analytic.special_scalar_unit_lift, BMSZ.Counting.Analytic.special_adj_lift}
+  \leanok
+  \uses{def:gzs_adjoint}
+  For $n>0$ every invertible matrix has a determinant-one scalar multiple with
+  the same intertwining equations on all pairs of matrices and the same action on
+  $\mathfrak s$. This action preserves brackets, triples and the trace pairing.
+  The scalar ambiguity is an $n$th root of unity. The center of $\mathrm{SL}_n$
+  is finite and discrete of order $\max(n,1)$ and $\det(-I)=1$ exactly for even
+  $n$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Choose a root of $z^n=(\det g)^{-1}$. Multiplying by the nonzero scalar $z$
+  cancels on the two sides of each intertwining equation. The trace pairing is
+  invariant under conjugation. For the center use the scalar description and
+  count the roots of unity, treating the trivial empty matrix group separately.
+\end{proof}
+
+\begin{proposition}[Adjoint exponential and projection]
+  \label{prop:gzs_adjoint_exp}
+  \lean{BMSZ.Counting.Analytic.lie_map_adjoint_power, BMSZ.Counting.Analytic.adjoint_series_apply, BMSZ.Counting.Analytic.lie_map_adjoint_eigen}
+  \lean{BMSZ.Counting.Analytic.lie_map_reflect_weight, BMSZ.Counting.Analytic.lie_map_reflect_triple, BMSZ.Counting.Analytic.lie_map_semisimple_surj}
+  \lean{BMSZ.Counting.Analytic.lie_map_principal_surj, BMSZ.Counting.Analytic.adjoint_series_map, BMSZ.Counting.Analytic.lie_map_exp_adjoint}
+  \lean{BMSZ.Counting.Analytic.lie_map_exp_fixed, BMSZ.Counting.Analytic.lie_subalgebra_exp_stable, BMSZ.Counting.Analytic.special_proj_triple}
+  \lean{BMSZ.Counting.Analytic.special_adjoint_exponential, BMSZ.Counting.Analytic.special_proj_semisimple, BMSZ.Counting.Analytic.special_proj_principal}
+  \lean{BMSZ.Counting.Analytic.special_neutral_projection}
+  \leanok
+  \uses{def:gzs_adjoint, prop:gzs_centralizer, lem:aum_regular}
+  For $x,v\in\mathfrak s$,
+  \[
+   \operatorname{Ad}(\exp(j(x)))v=\exp(\operatorname{ad}x)v .
+  \]
+  In positive size the projection $p$ transports triples, semisimplicity in the
+  adjoint representation and the principal generation condition.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Intertwine powers of the adjoint operators and sum the convergent series.
+  Injectivity of inclusion reflects equality. The full matrix exponential
+  identity gives the displayed formula. For projection use surjectivity to
+  transport spanning families and the bracket equations.
+\end{proof}
+
+The local exponential chart for the restricted group and the intrinsic minimum
+criterion for its nilpotent centralizers remain open in issues \#311 and \#310.
+The comparisons above do not assume either result.
