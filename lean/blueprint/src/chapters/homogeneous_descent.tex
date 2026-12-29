@@ -2036,3 +2036,60 @@ of the calculations below uses a regular section of an orbit map.
   also on virtual sums. The assertion for complex classes
   follows by extension of coefficients on each generator.
 \end{proof}
+
+\begin{lemma}[The two determinant characters on an admissible datum]
+  \label{lem:hom_det_datum}
+  \lean{BMSZ.Homogeneous.signFactor_polynomial, BMSZ.Homogeneous.signFactor_square, BMSZ.Homogeneous.twistDatum_action}
+  \lean{BMSZ.Homogeneous.signFactor, BMSZ.Homogeneous.twistDatum, BMSZ.Homogeneous.twistDatum_pattern}
+  \lean{BMSZ.Homogeneous.twistDatum_label, BMSZ.Homogeneous.twistDatum_matrix, BMSZ.Homogeneous.twistDatum_twice}
+  \lean{BMSZ.Homogeneous.twistDatum_det, BMSZ.Homogeneous.twistBundle_action}
+  \leanok
+  \uses{thm:hom_916,thm:hom_aod,thm:mark_character_laws}
+  In the orthogonal cases let $a,b\geq 0$. Tensoring the fibre
+  with $\det_+^a\det_-^b$ gives another admissible line on the
+  same orbit, and applying it twice recovers the original line.
+  Its marking is the twist by $((-1)^a,(-1)^b)$ of (9.17).
+  Taking $a=b=1$ gives the full determinant.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the determinants on the two eigenspaces of the
+  grading to the matrix stabilizer. These are polynomial
+  characters whose squares are one. Multiplication by their
+  product to the stated powers preserves the square condition.
+  Pulling back to the cover gives the claimed action on the
+  fibre of the associated bundle. Surjectivity onto the matrix
+  group identifies the two actions before pullback as well.
+  Each row test is multiplied by its determinant sign, which
+  is the sign prescribed by the parity of the position in
+  the string. The row reconstruction recovers precisely (9.17).
+  The product of the two determinants is the determinant on
+  the direct sum.
+\end{proof}
+
+\begin{proposition}[Position of the twists in (4.22)]
+  \label{prop:hom_det_data}
+  \lean{BMSZ.Homogeneous.twistPoint_datum, BMSZ.Homogeneous.twistPoint_twice, BMSZ.Homogeneous.twistData_single}
+  \lean{BMSZ.Homogeneous.twistData_apply, BMSZ.Homogeneous.twistPoint, BMSZ.Homogeneous.twistData}
+  \lean{BMSZ.Homogeneous.twistData_twice, BMSZ.Homogeneous.twistData_nonneg, BMSZ.Homogeneous.twistData_value}
+  \lean{BMSZ.Homogeneous.twistData_marks, BMSZ.Homogeneous.twist_before, BMSZ.Homogeneous.twist_after}
+  \leanok
+  \uses{lem:hom_det_datum,thm:hom_94}
+  On the free abelian group of actual data this tensor
+  operation is an involution permuting the generators.
+  It corresponds to (9.23) on the entire marked image.
+  A determinant on the source gives a twist before the
+  marked formula. A negative-grade determinant on the
+  target gives a twist after the formula.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Transport the involution of Lemma~\ref{lem:hom_det_datum}
+  to the admissible classes using evaluation at the chosen
+  representatives. A coefficient at a class after twisting
+  is the old coefficient at its twist, so nonnegativity is
+  preserved. The marking identity extends by integral
+  linearity. Compose the square of Theorem~\ref{thm:hom_94}
+  on the appropriate side, with $(a,b)=(1,1)$ on the
+  source or $(0,1)$ on the target for a nontrivial twist.
+\end{proof}

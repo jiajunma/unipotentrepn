@@ -825,6 +825,37 @@
   that the Borel projection fixes the Cartan.
 \end{proof}
 
+\begin{lemma}[The highest vector in a finite weight basis]
+  \label{lem:av_highest_basis}
+  \lean{BMSZ.Counting.Continuation.AV.basis_with_generator, BMSZ.Counting.Continuation.AV.finite_of_bounded_words}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.simple_quotient_of_basis, BMSZ.Counting.Continuation.AV.Flag.Roots.total_counts, BMSZ.Counting.Continuation.AV.Flag.Roots.shifted_word}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.finite_basis_of_lowered, BMSZ.Counting.Continuation.AV.Flag.Roots.word_length_le, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_of_lower_bound}
+  \leanok
+  \uses{lem:av_verma_generator,def:av_pbw_verma,lem:av_verma_eigen,lem:av_positive}
+  An ordinary Verma word basis implies the existence of the cyclic
+  simple quotient at every parameter. Suppose the negative words
+  span such a quotient at $\delta+\rho$. If the quotient is finite
+  dimensional, there is a simultaneous Cartan eigenbasis containing
+  the generating vector of weight $\delta$. Each other entry has
+  weight $\delta$ minus a nonempty sum of positive roots. Finite
+  dimension follows if the real parts of all weights are bounded
+  below on one Cartan element $H$ with
+  $\operatorname{Re}\alpha(H)\geq 1$ for every positive root.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The basis vector at zero exponents prevents the whole presented
+  module from vanishing. Use Lemma~\ref{lem:av_verma_generator}.
+  Extend the singleton consisting of the nonzero cyclic vector to
+  a basis from the spanning family, retaining the empty word as
+  its index. The eigenvalue calculation for a word subtracts the
+  sum of its letters. The real part of this sum at $H$ is at least
+  the length. Thus a uniform lower bound forces all sufficiently
+  long words to vanish. The remaining words form a finite set and
+  span. The ordinary word basis and the lower bound remain
+  separate obligations in \#157 and \#155.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
