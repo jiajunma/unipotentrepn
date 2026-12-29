@@ -44,4 +44,17 @@ theorem weyl_orbit_iff_arrange {n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ
     refine ⟨weylEquiv B (Equiv.refl _) g, ?_⟩
     exact (weyl_halfWeight B (Equiv.refl _) g (listEntry (n := n) l)).trans hg
 
+theorem halfWeight_injective {n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ
+    V] (B : Basis (Fin n) ℂ V) :
+    Function.Injective (halfWeight B (Equiv.refl _)) := by
+  intro v w h
+  have he : (fun i ↦ (v i : ℂ) / 2) = (fun i ↦ (w i : ℂ) / 2) :=
+    (numberedWeight B (Equiv.refl _)).injective h
+  funext i
+  have hi : (v i : ℂ) / 2 = (w i : ℂ) / 2 := congrFun he i
+  have hv : (v i : ℂ) = (w i : ℂ) := by
+    simpa only [div_mul_cancel₀ _ (by norm_num : (2 : ℂ) ≠ 0)] using
+      congrArg (fun t : ℂ ↦ t * 2) hi
+  exact_mod_cast hv
+
 end BMSZ.Theory.Paper.JAMS.Family
