@@ -1705,3 +1705,82 @@
   the identity on every $X$ as asserted. The class equality
   follows directly from coherence by isolating one weight.
 \end{proof}
+
+\subsection{The real simple basis on the wall}
+
+\begin{lemma}[The central image of a subpair]
+  \label{lem:av_central_image}
+  \lean{BMSZ.Counting.Continuation.AV.AdPath.constant, BMSZ.Counting.Continuation.AV.AdSteps.central, BMSZ.Counting.Continuation.AV.LieData.innerCentre, BMSZ.Counting.Continuation.AV.HarishChandraClass.central, BMSZ.Counting.Continuation.AV.HCModule.central, BMSZ.Counting.Continuation.AV.TensorCompact, BMSZ.Counting.Continuation.AV.Corner.coords, BMSZ.Counting.Continuation.AV.TensorCompact.back, BMSZ.Counting.Continuation.AV.Corner.coords_mem, BMSZ.Counting.Continuation.AV.Corner.coords_lie, BMSZ.Counting.Continuation.AV.Corner.coords_compact, BMSZ.Counting.Continuation.AV.Corner.coords_full, BMSZ.Counting.Continuation.AV.Corner.elementary, BMSZ.Counting.Continuation.AV.Corner.single_mem, BMSZ.Counting.Continuation.AV.Corner.capture, BMSZ.Counting.Continuation.AV.Corner.leaves, BMSZ.Counting.Continuation.AV.Corner.one_layer}
+  \leanok
+  \uses{lem:av_corner,thm:av_hc_primitive}
+  Suppose $X$ is a simple Harish-Chandra pair in the stated
+  class and $Y=F\otimes X$ has the tensor compact action.
+  If the corner identity holds at a character $\chi$, at
+  most one composition factor of $Y$ has character $\chi$,
+  counting repetitions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The central element $z$ is fixed by every component by
+  innerness. Indeed the polynomial adjoint paths starting
+  at a central element are constant by coefficient recursion.
+  If a subpair $V$ has $zV\ne 0$, the $U$-span of all
+  coordinates of $zV$ is nonzero and stable under the compact
+  group. Apply the tensor formula at the inverse compact
+  element to express a translated coordinate as a linear
+  combination of coordinates of translated vectors.
+  Pair simplicity gives all of $X$. Using elementary matrices
+  in the corner identity gives $zY\subset V$.
+  A layer of character $\chi$ has exact central action by
+  pair primitivity, hence $z$ is the identity on that layer.
+  Thus the first such layer forces $zY$ into its upper
+  submodule and precludes a second one.
+\end{proof}
+
+\begin{lemma}[Evaluation, vanishing and matching]
+  \label{lem:av_onto}
+  \lean{BMSZ.Counting.Continuation.AV.RealProducts.isolated_value, BMSZ.Counting.Continuation.AV.RealProducts.simple_or_zero, BMSZ.Counting.Continuation.AV.SeparatingRows.combine_zero, BMSZ.Counting.Continuation.AV.Standards.full_zero, BMSZ.Counting.Continuation.AV.Standards.test_zero, BMSZ.Counting.Continuation.AV.RealProducts.zero_not_live, BMSZ.Counting.Continuation.AV.RealProducts.match_wall}
+  \leanok
+  \uses{lem:av_central_image,lem:av_corner,lem:av_regular_match,lem:av_integral_test}
+  Given the four ordinary translation inputs, a coherent family
+  which is simple at a regular dominant point is zero or simple
+  at every dominant point. Under the regular matching
+  hypotheses, a vanishing value forces the regular label to
+  die at that point. A simple value forces the label to survive
+  with the correct annihilator.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Replace the isolating character by an integrated
+  representative with the same weights. The two preceding
+  lemmas give zero or a single simple class. For a zero value,
+  all projected tensors from that point vanish. By separation
+  of the weight rows at an auxiliary regular point, every
+  linear combination with coefficients depending only on the
+  translated input point vanishes as well. This kills each
+  surviving test, whereas the test of the regular label detects
+  the family. For a simple value choose a surviving integral
+  label by Duflo. The regular label reaches it by transfer,
+  hence itself survives by the ideal order. Transfer its test
+  in reverse to obtain mutual reachability.
+\end{proof}
+
+\begin{proposition}[Counting 4.6 and 4.7]
+  \label{prop:av_real_wall}
+  \lean{BMSZ.Counting.Continuation.AV.PairAnn, BMSZ.Counting.Continuation.AV.PairAnn.zero, BMSZ.Counting.Continuation.AV.PairAnn.simple, BMSZ.Counting.Continuation.AV.RealProducts.wall_cases, BMSZ.Counting.Continuation.AV.RealProducts.lemma_4_7, BMSZ.Counting.Continuation.AV.RealProducts.match_ann, BMSZ.Counting.Continuation.AV.RealProducts.match_unique, BMSZ.Counting.Continuation.AV.RealProducts.lemma_4_6}
+  \leanok
+  \uses{lem:av_onto,prop:av_cell_ideal}
+  Each simple family of pairs has a unique highest weight
+  left cell matching its annihilator at every dominant point.
+  Evaluation there is a simple class exactly when the descents
+  of a representative miss the wall. Otherwise it is zero.
+  The hypotheses are those of the preceding lemma.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use the regular match and the two cases just proved.
+  The ideal is independent of the representative by the
+  forward order theorem. At a regular point equality of ideals
+  forces equality of cells. We read the annihilator only on a
+  simple class or on zero, where the ideal is $U$.
+\end{proof}

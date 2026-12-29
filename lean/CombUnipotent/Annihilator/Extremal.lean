@@ -68,6 +68,7 @@ variable (Z : Standards R Y)
     [E : BMSZ.LocalAssumptions.VermaEndomorphisms Z]
     [K : BMSZ.LocalAssumptions.VermaKernel Z c]
 
+omit E K in
 include H in
 theorem through (h : T.Isolates c lam q p f)
     {U : J → Fibre D.U} (P : Products T U) :
@@ -77,6 +78,7 @@ theorem through (h : T.Isolates c lam q p f)
     (Arrays.realization _ _)
   exact Isolation.through c.χ (Z.over c) s _ (h.shifted hl)
 
+omit K in
 include H E in
 theorem verma_corner (h : T.Isolates c lam q p f)
     {U : J → Fibre D.U} (P : Products T U) :
