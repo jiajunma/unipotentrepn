@@ -68,6 +68,62 @@ the induction of Section 9.6 from the topology of $\mathcal F$.
   works even for degenerate restrictions.
 \end{proof}
 
+\begin{lemma}[Diagonal factors in the fixed fibre]
+  \label{lem:diagonal_fibre}
+  \lean{BMSZ.Orbit.Parabolic.Over.symm, BMSZ.Orbit.Parabolic.Diagonal, BMSZ.Orbit.Parabolic.WittData.diagonal}
+  \lean{BMSZ.Orbit.Parabolic.Diagonal.central, BMSZ.Orbit.Parabolic.Diagonal.leading}
+  \lean{BMSZ.Orbit.Parabolic.Diagonal.kernel, BMSZ.Orbit.Parabolic.Diagonal.corner}
+  \leanok
+  \uses{lem:real_shear}
+  An isometry preserving $E$ and intertwining two blocks in
+  $\mathcal F_N$ induces maps $f,g,k$ on $E,V_0,E'$ respectively.
+  They commute with the real structures, $g$ preserves the middle
+  form and commutes with $N$, and $D(fu,kw)=D(u,w)$. On $\ker N$
+  we have $A'g=fA$. If $\operatorname{im}S'$ misses
+  $\operatorname{im}N$, then $k(\ker S)\subseteq\ker S'$ and
+  \[
+     D(T'kw,kz)=D(Tw,z) \qquad(w,z\in\ker S).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pair the image of an arbitrary vector with that of $(u,0,0)$.
+  Perfection of $D$ forces the last component to depend only on the
+  last input. Pairing two vectors of $E^\perp$ gives the assertion on
+  the middle form. Apply the intertwining relation to $(0,v,0)$ and
+  then to $(0,0,w)$ for $w\in\ker S$. Writing $v_w$ for the middle
+  component of the latter image gives $Nv_w+S'kw=0$. Thus $S'kw=0$
+  and $A'v_w+T'kw=fTw$. Pair with $kz$. The term in $A'v_w$ vanishes
+  by adjointness.
+\end{proof}
+
+\begin{proposition}[The corner orbit at fixed $S$, JAMS A.5(b)]
+  \label{prop:fixed_corner}
+  \lean{BMSZ.Orbit.Parabolic.CornerOrbit, BMSZ.Orbit.Parabolic.extend_kernel, BMSZ.Orbit.Parabolic.WittData.dual_lift}
+  \lean{BMSZ.Orbit.Parabolic.WittData.off_diagonal_move, BMSZ.Orbit.Parabolic.WittData.diagonal_over, BMSZ.Orbit.Parabolic.WittData.lift_corner}
+  \lean{BMSZ.Orbit.Parabolic.WittData.shear_agree, BMSZ.Orbit.Parabolic.WittData.prop_A_5_b, BMSZ.Orbit.Parabolic.WittData.extension_independent}
+  \leanok
+  \uses{lem:diagonal_fibre,lem:real_shear}
+  Fix $S$ with $\operatorname{im}S\cap\operatorname{im}N=0$ and put
+  $K=\ker S$. Two real blocks with this $S$ are conjugate by the
+  stabilizer of $E$ over $N$ precisely when the restrictions of
+  $D(Tw,z)$ and $D(T'w,z)$ to $K$ are conjugate by
+  $\mathrm{GL}(K)_J$. In particular the ambient orbit in A.6(a)
+  is independent of the complement used in (A.8).
+\end{proposition}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:diagonal_fibre} gives necessity. Conversely, take a
+  commuting projection $p$ onto $K$. Extend the given change of basis
+  $c$ on $K$ by $k=1-p+cp$. The contragredient $f$ for $D$ commutes
+  with $J$. Since $Sk=S$, we have $fA=A$. Conjugation by the diagonal
+  $(f,1,k)$ makes the two restricted forms equal. Apply the second
+  shear of Lemma~\ref{lem:real_shear} to the difference of these two
+  corners. Its compression by $p$ is zero, so this shear carries the
+  first corner to the second while fixing $S$. Any two extensions by
+  zero agree on $K$, proving the last assertion.
+\end{proof}
+
 \begin{proposition}[A test on three powers]
   \label{prop:real_sharp}
   \lean{BMSZ.Orbit.RegularForm.of_bound, BMSZ.Orbit.Parabolic.Sharp, BMSZ.Orbit.Parabolic.disjoint_of_three, BMSZ.Orbit.Parabolic.Compatible.defect, BMSZ.Orbit.Parabolic.Compatible.rank_two_formula, BMSZ.Orbit.Parabolic.Compatible.representative, BMSZ.Orbit.Parabolic.Representative.sharp}
