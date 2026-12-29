@@ -2363,6 +2363,10 @@ import CombUnipotent.Theory.JAMSFlagRelations
 import CombUnipotent.Theory.JAMSLowerTrace
 import CombUnipotent.Theory.JAMSMatrixFlag
 import CombUnipotent.Theory.JAMSMatrixVerma
+import CombUnipotent.Theory.JAMSNativeComplexification
+import CombUnipotent.Theory.JAMSNativeOperator
+import CombUnipotent.Theory.JAMSNativeTangent
+import CombUnipotent.Theory.JAMSRealFormParts
 import CombUnipotent.Theory.JAMSClassicalCoefficients
 import CombUnipotent.Theory.JAMSClassicalSlots
 import CombUnipotent.Theory.JAMSReflectedIntervals

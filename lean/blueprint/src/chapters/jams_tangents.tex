@@ -1,0 +1,69 @@
+\chapter{Real tangents of the native classical groups}
+\label{chap:jams_tangents}
+
+We start with the real Lie algebra used by the native paths, in the
+polar basis of the defining space. The argument also applies when the
+conjugate-linear structure squares to minus the identity.
+
+\begin{definition}[The native endomorphism]
+  \label{def:jy_operator}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.nativeOperator}
+  \leanok
+  Send a tangent matrix to the endomorphism of the original defining
+  space given by the inverse polar matrix equivalence.
+\end{definition}
+
+\begin{lemma}[Identification of the real tangent]
+  \label{lem:jy_inverse}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.nativeOperator_mem_real, BMSZ.Theory.Paper.JAMS.Family.nativeOperator_tangentMatrix, BMSZ.Theory.Paper.JAMS.Family.nativeOperator_injective}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.nativeOperator_smul, BMSZ.Theory.Paper.JAMS.Family.nativeOperator_lie}
+  \leanok
+  \uses{def:jy_operator}
+  This map is injective, respects real scalars and commutators and
+  takes its values in the real infinitesimal isometries. It takes the
+  tangent matrix of every real infinitesimal isometry to that isometry.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The real tangent subalgebra is defined using the image under the polar
+  matrix equivalence. Use its inverse on a representative. The inverse
+  preserves sums, products and real scalars, hence the commutator.
+\end{proof}
+
+\begin{lemma}[The conjugation on infinitesimal isometries]
+  \label{lem:jy_split}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.real_parts_inj, BMSZ.Theory.Paper.JAMS.Family.real_half_sum, BMSZ.Theory.Paper.JAMS.Family.real_half_difference}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.half_sum_difference}
+  \leanok
+  Write $\sigma$ for conjugation on the endomorphisms. For a complex
+  infinitesimal isometry $A$, both $(A+\sigma A)/2$ and
+  $\mathrm{i}(\sigma A-A)/2$ are real infinitesimal isometries. Their
+  complex combination is $A$ and this decomposition is unique.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugation preserves the infinitesimal equation and squares to the
+  identity. Both expressions are fixed by it. Expanding the sum gives
+  $A$. To compare two decompositions conjugate their equality and add
+  to recover the first component. Then cancel the imaginary unit to
+  recover the second.
+\end{proof}
+
+\begin{theorem}[Unique tangent coordinates]
+  \label{thm:jy_real}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.native_parts_unique, BMSZ.Theory.Paper.JAMS.Family.native_parts_exists}
+  \leanok
+  \uses{lem:jy_inverse, lem:jy_split}
+  Every complex infinitesimal isometry has a unique pair of coordinates
+  in the original real tangent Lie algebra.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the tangent matrices of the two real parts. The inverse matrix
+  map returns each part, and its injectivity gives uniqueness in the
+  original tangent space.
+\end{proof}
+
+The statement gives coordinates on the original defining space.
+Comparison with the adapted columns and the derivative of the smooth
+representation are separate.
