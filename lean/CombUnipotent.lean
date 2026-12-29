@@ -3204,6 +3204,7 @@ import CombUnipotent.Annihilator.HighestLength
 import CombUnipotent.Annihilator.TensorExistence
 import CombUnipotent.Annihilator.SimpleSigns
 import CombUnipotent.Annihilator.CharacterPolynomial
+import CombUnipotent.Annihilator.CharacterInvariant
 import CombUnipotent.CrossAction.CanonicalClosed
 import CombUnipotent.CrossAction.CanonicalLocal
 import CombUnipotent.CrossAction.CanonicalProjection
