@@ -10,6 +10,7 @@ are three different measures of progress.
 
 | Issue | State | Verified scope and outstanding work |
 |---|---|---|
+| [#334](https://github.com/jiajunma/unipotentrepn/issues/334) | Shared migration checked | [Quotient towers](../../CombUnipotent/Theory/TowerFromPairs.lean) supply closure, source separation and length on the stated models. The tower set and its four fields are gone. The older application still needs its original smooth categories and pairs (#317). See #315 for the packet on the normalized smooth tower. |
 | [#312](https://github.com/jiajunma/unipotentrepn/issues/312) | Statement and reduction checked | [JAMS Theorem 2.1](../../CombUnipotent/Theory/JAMSUnitarity.lean) has no registration parameter. JAM1–JAM3 cover its matrix and ideal definitions and both equivalences. The independent import audit (4892137) also checked that the [unfinished proof](../../Drafts/JAMS21.lean) has exactly this type. Only the draft uses `sorryAx`. The ideal comparison (#313), linear (#320), unitary (#321) and classical proofs (#322) remain open under #19. |
 | [#321](https://github.com/jiajunma/unipotentrepn/issues/321) | Definite signatures proved | [Theorem 2.1 on the compact groups](../../CombUnipotent/Theory/JAMSCompact.lean) covers every partition for both phases when either index vanishes (#339). The verified equivalence leaves exactly the signatures with both indices positive. The general ideal comparison remains in #313. |
 | [#316](https://github.com/jiajunma/unipotentrepn/issues/316) | Head, projection and upper estimates checked | The [native head](../../CombUnipotent/Howe/ProjectionHead.lean), [kernel and transport](../../CombUnipotent/Howe/ProjectionIntegral.lean) and [twists](../../CombUnipotent/Howe/ProjectionPainted.lean) apply to the actual projection. [Stabilizer upper bounds](../../CombUnipotent/Howe/ProjectionEstimate.lean) hold throughout the full and integral towers, including zero outputs. [Initial cycles](../../CombUnipotent/Howe/ProjectionTiny.lean) and [differentiation](../../CombUnipotent/Howe/ProjectionDerivatives.lean) are proved. The [marked conclusion](../../CombUnipotent/Howe/ProjectionCharacter.lean) still needs the lower estimate, central character and primitive ideal and support inputs. See #16, #17, #173 and #19. |
@@ -139,6 +140,29 @@ are unconditional. The representation count requires the hypotheses of C-2.27.
 The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
+
+At cb63e1ff79, HWT1–HWT3 cover the [tower migration](../src/chapters/good_coinvariant.tex)
+in #334. The tower is the actual Hausdorff quotient of the given models.
+Source separation uses the bilinear theorem on the specified pair and
+separation of its source representatives. Closure follows from the quotient
+construction. The smooth block uses a series in its original category.
+The [proof credits](howe_authors.tsv) identify the three translations of
+these arguments. Jobs 4892504 and 4892514 generated and checked those
+proofs. Jobs 4892740 and 4893109 recorded the three independent batches.
+The new inputs and the change to the shared class required replay.
+`MixedParameter.extended` was requested as an instance and checked as a theorem.
+
+The fresh receipts match the import closures at 8fbcf85be8.
+Job 4893072 built all 10,873 modules, audited 143,768 declarations and
+checked 52,582 blueprint references in 569 chapters after merging the
+upstream repair of the duplicate chart label found in job 4892675.
+Jobs 4892846 and 4893077 compared the field paths. The abstract
+`Recursion.injective`, `TowerPlan.presents` and `GoodPacket.realized`
+now have no path to a registered field. The explicit graph and closure
+hypotheses remain. The older `GoodSiegel.Data.theorem_2_1` reached 55
+fields after this change, down from 59. This includes forwarded fields.
+It is a conditional result. Neither these paths nor the axiom audit
+construct the catalog or prove its other inputs.
 
 At 92b70acf65f0, GZ01b through GZ09 cover the [traceless comparison](../src/chapters/analytic_special.tex).
 There are 171 theorem bodies and 23 definitions across 31 modules. Job
@@ -600,6 +624,9 @@ kind, statement specification, projection owner, type hash and axioms.
 | R197 | 6847a506 | 11 | 11 | The closed image of the iterated quotients has their weak reading. Its cokernel is a quotient of the two smaller lifts. In all rows a single positive weighted inequality on generic lengths is equivalent to the marked output assertion. Fresh 4892786 / `01caa53b306d4666b3ca35ae1198e664`. |
 | R198 | 228c14df | 5 | 16 | The two sharp rank bounds force the level conditions. No boundary middle occurs and the ordinary flag is unique. The exceptional levels have a symmetric two-dimensional gap. Fresh 4892868 / `38e52c4e0aef4f79a3192c1f6f520aa5`. |
 | R199 | dbe10ce5 | 8 | 17 | The exceptional level form is nondegenerate modulo the lower level. There are exactly two null lines. Count the actual flags from the open-intersection definition (9.33), including the zero middle and the four-dimensional example. Fresh 4892949 / `c04254cc73484d889f7b512000f53478`. |
+| HWT1 | cb63e1ff79 | 7 | 44 | Action identifications, tensor diagrams, joint maps, series and the source implication. Fresh, job 4892526, request `d6af92eca743458e90d103bf2f649e06`. |
+| HWT2 | cb63e1ff79 | 10 | 34 | Registration on the underlying categories and pairs, descent, the quotient comparisons and conditional packet conclusions. Fresh, job 4892526, request `c0486b19bf144d3bbdaf9a7845d01a25`. |
+| HWT3 | cb63e1ff79 | 22 | 60 | Affected chart, series, smooth model, integral, Siegel and mixed parameter applications. Fresh, job 4893063, request `ee980eb1fcae4bfd9cb679e66e20e489`. |
 | JAM1 | 40c060faaf | 1 | 12 | The three complex matrix families, upper triangular Verma ideal, invariant center and proper maximal stable ideal test. Fresh, job 4892046, request `50d625987b35487d81475c9104c9ff51`. |
 | JAM2 | 40c060faaf | 1 | 7 | The derived action along real subgroups and the smooth moderate-growth and compact-finite length tests in type A. Fresh, job 4892046, request `8bc9abf019874f2889025149f790f03d`. |
 | JAM3 | 40c060faaf | 2 | 21 | Table 2.1, special actions, the closed proposition, the split by real form and the invariant form equivalence. The three unitarity obligations are open. Fresh, job 4892046, request `f7047db14ca240748c25425c5705bb18`. |
