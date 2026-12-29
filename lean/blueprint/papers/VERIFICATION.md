@@ -445,6 +445,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | TY29 | fad90b161d | 9 | 37 | Counting §4.1 before (4.2), #174. Prove the real tangent intersection and exclude nonzero real eigenvalues for compact subgroups in the real, quaternionic and unitary matrix models and both signature sheets. Apply to imaginary root pairs in #187. CPU jobs 4886752 and 4887781. |
 | RG5 | 303b96c9df | 5 | 20 | Affine mirrors on the full dual, coroot signs, integral transport, recentering and root translations (#28) |
 | RG6 | d979b7d445 | 6 | 17 | Real projections, shift bounds, scaled transport, finiteness and separation of complex wall tests (#28) |
+| RG7 | d765f93f2b | 3 | 7 | Incident systems, integral stabilizer, regular freeness and all five root geometry properties for reductive flags (#28) |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
