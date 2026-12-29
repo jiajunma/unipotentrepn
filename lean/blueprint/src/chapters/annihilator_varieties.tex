@@ -778,6 +778,33 @@
   Apply Lemma~\ref{lem:av_orbit_extremal}.
 \end{proof}
 
+\begin{lemma}[From dominant modules to virtual orbit characters]
+  \label{lem:av_orbit_dominant}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.DominantModules, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.lower_mem}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.DominantModules.weight_flag, BMSZ.Counting.Continuation.AV.Tensors.orbitCharacters_of_dominantModules}
+  \leanok
+  \uses{def:av_highest,lem:av_orbit_leading}
+  Assume the root geometry of issue \#28 and the following finite
+  highest weight theorem of issue \#155. For each integral dominant
+  $\delta$ there is a simple quotient at Verma parameter
+  $\delta+\rho$ with a finite simultaneous Cartan eigenbasis.
+  One designated eigenvector has weight $\delta$ and the other
+  weights are obtained by subtracting nonempty sums of positive
+  roots. Then for every allowed intermediate lattice $Q$ the
+  orbit sums are virtual characters of the given tensor system.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take a regular dominant direction in the root lattice and
+  move the desired weight into the dominant chamber. Every lower
+  weight still belongs to $Q$ because the difference belongs to
+  the root lattice. The regular direction separates each of
+  these weights from the designated one. The eigenbasis gives a
+  weight flag, and exhaustivity of the tensor system supplies a
+  representative with this multiset. Apply
+  Lemma~\ref{lem:av_orbit_leading}.
+\end{proof}
+
 \begin{proposition}[Injectivity for tensor and block systems]
   \label{prop:av_injective}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.direction, BMSZ.Counting.Continuation.AV.Products.centralProjection, BMSZ.Counting.Continuation.AV.Products.shifts, BMSZ.Counting.Continuation.AV.Products.coefficients, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.ray, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.free, BMSZ.Counting.Continuation.AV.Flag.Roots.Lattice.regular, BMSZ.Counting.Continuation.AV.weightSum_apply, BMSZ.Counting.Continuation.AV.Products.invariant, BMSZ.Counting.Continuation.AV.Products.virtual, BMSZ.Counting.Continuation.AV.Products.diagonal, BMSZ.Counting.Continuation.AV.Products.injective}
