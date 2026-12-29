@@ -240,3 +240,10 @@ import CombUnipotent.Orbit.Eigenflag.ChartValues
 import CombUnipotent.Orbit.Eigenflag.ChartMinors
 import CombUnipotent.Orbit.Eigenflag.ChartTangent
 import CombUnipotent.Orbit.Eigenflag.ChartSeparation
+import CombUnipotent.Orbit.Eigenflag.PrincipalOpen
+import CombUnipotent.Orbit.Eigenflag.RationalValue
+import CombUnipotent.Orbit.Eigenflag.RationalArithmetic
+import CombUnipotent.Orbit.Eigenflag.Regular
+import CombUnipotent.Orbit.Eigenflag.RegularExpansion
+import CombUnipotent.Orbit.Eigenflag.ProjectedValue
+import CombUnipotent.Orbit.Eigenflag.RegularChart

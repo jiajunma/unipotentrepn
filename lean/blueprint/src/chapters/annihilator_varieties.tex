@@ -2110,6 +2110,30 @@
   repeated singular rows.
 \end{proof}
 
+\begin{lemma}[Polynomial specialization of a common kernel]
+  \label{lem:av_polynomial_kernel}
+  \lean{BMSZ.Counting.Continuation.AV.StringOperator.singular_at_zero, BMSZ.Counting.Continuation.AV.StringOperator.matrix_of_columns, BMSZ.Counting.Continuation.AV.StringOperator.dual_columns, BMSZ.Counting.Continuation.AV.StringOperator.dependent_at_zero, BMSZ.Counting.Continuation.AV.StringOperator.polynomial_tuple, BMSZ.Counting.Continuation.AV.StringOperator.dependent_of_kernel, BMSZ.Counting.Continuation.AV.StringOperator.kernel_of_dependent}
+  \leanok
+  Let $f_i(z)$ be a finite family in a fixed complex vector space.
+  Suppose every scalar linear functional on each vector is polynomial
+  in $z$. If the family is dependent at infinitely many distinct
+  parameters indexed by the natural numbers, it is dependent at zero.
+  The polynomial test passes to finite tuples. For the images of
+  linearly independent vectors, dependence is equivalent to a
+  nonzero kernel on their span.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If the columns are independent at zero, take a linear left inverse
+  to the map sending the standard basis to those columns. Test each
+  column against each coordinate of the left inverse. The resulting
+  square polynomial matrix is the identity at zero. Its determinant
+  vanishes at every parameter of dependence and hence identically,
+  a contradiction. For a tuple decompose the functional using the
+  coordinate inclusions. For the kernel test write a vector as a
+  finite sum in the given family and use linear independence.
+\end{proof}
+
 \begin{lemma}[Evaluation on the wall, Counting 3.15]
   \label{lem:av_singular}
   \lean{BMSZ.Counting.Continuation.AV.Standards.atWall_coord, BMSZ.Counting.Continuation.AV.Standards.live_labels, BMSZ.Counting.Continuation.AV.Standards.simple_block, BMSZ.Counting.Continuation.AV.Standards.lemma_3_15, BMSZ.Counting.Continuation.AV.Standards.killed}
