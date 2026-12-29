@@ -1445,6 +1445,29 @@
   image, and the root image theorem gives the negative sign.
 \end{proof}
 
+\begin{lemma}[Detecting and leaving the singular walls]
+  \label{lem:av_wall_perturbation}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.wall_pairing_test, BMSZ.Counting.Continuation.AV.Flag.Roots.regular_perturbation, BMSZ.Counting.Continuation.AV.Flag.Roots.cyclic_sum_fixed}
+  \leanok
+  \uses{lem:av_dominance,lem:av_singular_relations}
+  At a dominant parameter $z$, the real pairing with an integral
+  positive root is nonnegative and vanishes exactly when the
+  coroot value vanishes. If $p$ is nonzero on all such vanishing
+  coroots, some $z+tp$ with $t\in\mathbb C$ is regular.
+  For $g^n=1$, the sum of the first $n$ iterates of any weight is
+  fixed by $g$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Dominance makes the integral coroot value a natural number.
+  Twice the real pairing is this number times the positive squared
+  length of the root. For the perturbation avoid the finitely many
+  ratios $-z(\alpha^\vee)/p(\alpha^\vee)$ with nonzero denominator.
+  If the denominator vanishes, the numerator does not.
+  The cyclic sum is invariant because the last term after shifting
+  the indices equals the original first term.
+\end{proof}
+
 \begin{lemma}[Evaluation on the wall, Counting 3.15]
   \label{lem:av_singular}
   \lean{BMSZ.Counting.Continuation.AV.Standards.atWall_coord, BMSZ.Counting.Continuation.AV.Standards.live_labels, BMSZ.Counting.Continuation.AV.Standards.simple_block, BMSZ.Counting.Continuation.AV.Standards.lemma_3_15, BMSZ.Counting.Continuation.AV.Standards.killed}
