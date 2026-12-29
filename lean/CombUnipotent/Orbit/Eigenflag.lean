@@ -269,3 +269,6 @@ import CombUnipotent.Orbit.Eigenflag.GraphIdeal
 import CombUnipotent.Orbit.Eigenflag.GraphRingEquiv
 import CombUnipotent.Orbit.Eigenflag.GraphOriginCharacter
 import CombUnipotent.Orbit.Eigenflag.BasedGraphEquiv
+import CombUnipotent.Orbit.Eigenflag.LocalizationPowers
+import CombUnipotent.Orbit.Eigenflag.CompletionChart
+import CombUnipotent.Orbit.Eigenflag.LocalizedCompletion
