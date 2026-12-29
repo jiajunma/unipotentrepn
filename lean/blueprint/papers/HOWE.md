@@ -1278,6 +1278,25 @@ metaplectic row has a different orbit, treated in
 The converse, accounting for all special representations, remains in
 [#322](https://github.com/jiajunma/unipotentrepn/issues/322).
 
+## The first metaplectic ideal
+
+For [#608](https://github.com/jiajunma/unipotentrepn/issues/608) an
+[even product of Weyl operators](../../CombUnipotent/Howe/EvenSandwich.lean)
+lets [successive pairs of commutators](../../CombUnipotent/Howe/EvenSimple.lean)
+stay in the given ideal. This proves [maximality for a line](../../CombUnipotent/Howe/EvenLine.lean).
+The [operator comparison](../../CombUnipotent/Howe/EvenQuotient.lean)
+works at every nonempty smooth step with both character twists.
+It gives [the exact ideal](../../CombUnipotent/Howe/EvenIdeal.lean)
+when the source has dimension one.
+
+[One marked point](../../CombUnipotent/Howe/PacketSupport.lean)
+in a module killed by the stable ideal detects its whole stratum.
+The resulting [one-row packet theorem](../../CombUnipotent/Howe/PacketFirst.lean)
+uses the independent cycle calculation [#361](https://github.com/jiajunma/unipotentrepn/issues/361).
+The general estimate of [#386](https://github.com/jiajunma/unipotentrepn/issues/386)
+remains open. The one-row calculation supplies both special membership
+and unitarity for the constructed rows. Exhaustion remains separate.
+
 ## Auxiliary scalar problems on split targets
 
 For [#3](https://github.com/jiajunma/unipotentrepn/issues/3) the

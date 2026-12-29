@@ -4773,3 +4773,89 @@ $d(J)=\dim V(\operatorname{gr}J)$ in the PBW filtration.
   $0\leq d(I)$. Apply the zero-orbit history and the preceding theorem.
   The five stated one-row cases have source dimension zero.
 \end{proof}
+
+\section{The first metaplectic ideal}
+
+\begin{lemma}[Simplicity of the even Weyl image]
+  \label{lem:st_even_simple}
+  \lean{BMSZ.Howe.CCR.Sandwiched, BMSZ.Howe.CCR.sandwiched_square, BMSZ.Howe.CCR.sandwiched_twice}
+  \lean{BMSZ.Howe.CCR.sandwiched_power, BMSZ.Howe.CCR.nonzero_direction, BMSZ.Howe.CCR.even_simple}
+  \lean{BMSZ.Howe.CCR.quadratic_maximal, BMSZ.Howe.CCR.inside_le, BMSZ.Howe.CCR.inside_pair}
+  \lean{BMSZ.Howe.CCR.inside_maximal, BMSZ.Howe.line_rotations, BMSZ.Howe.targetWeyl_maximal}
+  \leanok
+  Let $a(x)$ generate the Weyl algebra of a finite-dimensional
+  nondegenerate complex symplectic space in a nonzero unital
+  representation. A unital subalgebra $S$ of that algebra satisfying
+  $a(x)Sa(y)\subseteq S$ for all $x,y$ is simple. In particular the
+  target oscillator homomorphism has maximal kernel for a source
+  orthogonal line.
+\end{lemma}
+\begin{proof}
+  \uses{lem:st_weyl_symbol,thm:st_weyl_images}
+  \leanok
+  Let $v$ be a nonzero member of a two-sided ideal $J$ of $S$.
+  Degree zero gives the unit. Otherwise choose a point $z$ detecting
+  its leading symbol and an $x$ with $B(z,x)\ne 0$.
+  Put $w=(v a(x))^2$. Then $w\in J$ and $a(y)wa(t)\in J$
+  for all $y,t$, by grouping the factors on both sides of the
+  second $v$. These conditions persist after two commutators
+  with $a(z)$. The top symbol of $w$ at $z$ is nonzero and
+  its degree is even. Taking that many commutators gives a
+  nonzero scalar in $J$. For a line every orthogonal change of
+  variable is a scalar of square one. The fixed algebra is the
+  target image and satisfies the stated condition.
+\end{proof}
+
+\begin{theorem}[The actual smooth annihilator for a one-dimensional source]
+  \label{thm:st_line_ideal}
+  \lean{BMSZ.Theory.Paper.Howe.oscillator_zero, BMSZ.Theory.Paper.Howe.oscillator_kernel, BMSZ.Theory.Paper.Howe.oscillator_stable}
+  \lean{BMSZ.Theory.Paper.Howe.line_maximal, BMSZ.Theory.Paper.Howe.line_annihilator, BMSZ.Theory.Paper.Howe.first_ideal}
+  \leanok
+  At every nonempty step the kernel of the target Weyl action
+  on Schwartz functions annihilates the smooth row and is stable
+  under the full complex isometry group. When the source has
+  dimension one this kernel, the annihilator and $I$ of (2.1)
+  coincide, for all normalized choices.
+\end{theorem}
+\begin{proof}
+  \uses{lem:st_even_simple,thm:st_weyl_actual,lem:ten_scalar,thm:st_ideal_minimum,thm:st_first_cycle}
+  \leanok
+  Take the zero source operator in the scalar calculation on
+  completed coinvariants. Both twists have zero differential.
+  The chart comparison transfers the resulting equality to every
+  word in the skew matrices. Joint constancy against the zero
+  source element gives stability. For a source line, nonvanishing
+  makes the annihilator proper, so maximality gives the first
+  equality. The invariant kernel is contained in this ideal by
+  central transfer. Stability and maximality now give the second.
+\end{proof}
+
+\begin{theorem}[The top inclusion and the full one-row assertion]
+  \label{thm:st_first_special}
+  \lean{BMSZ.Theory.Paper.Howe.stable_saturation, BMSZ.Theory.Paper.Howe.top_of_cycle, BMSZ.Theory.Paper.Howe.metaplectic_top}
+  \lean{BMSZ.Theory.Paper.Howe.metaplectic_dimension, BMSZ.Theory.Paper.Howe.first_dimension, BMSZ.Theory.Paper.Howe.first_special}
+  \lean{BMSZ.Theory.Paper.Howe.first_iterated_special}
+  \leanok
+  On any nonempty history, an action with the prescribed marked
+  cycle and killed by $I$ gives
+  $\mathcal O\subseteq V(\operatorname{gr} I)$ in trace coordinates.
+  This holds for the first metaplectic step. In all six families
+  we have $d(I)\geq\dim\mathcal O$ on a single row. Each such full
+  lift and every integral iterate belongs to (2.2), is unitarizable,
+  has the prescribed order and has cycle (4.22). The full row has
+  the same index as the integral history.
+\end{theorem}
+\begin{proof}
+  \uses{thm:st_line_ideal,thm:ac_pbw_forward,thm:ac_orbit_matrices,lem:st_compact_dimension,lem:st_ideal_core,thm:st_first_cycle,thm:st_packet_action,cor:st_packet_zero}
+  \leanok
+  Choose one positive marking. Its matrix belongs to the support
+  for the filtration transported from the compact-finite module.
+  Thus every PBW symbol of $I$ vanishes at the corresponding trace
+  functional. Saturate under the full isometry group using stability
+  of $I$. This gives the entire Jordan stratum, including both
+  components when applicable. For type M the first source has
+  dimension one. Apply the preceding theorem and the independent
+  first cycle calculation. The remaining first rows have zero
+  orbit. Now apply the packet test to the simple full row and
+  identify each integral realization by the history theorem.
+\end{proof}
