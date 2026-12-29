@@ -1,6 +1,6 @@
 import CombUnipotent.Analysis.NativeAdmissible
 import CombUnipotent.Theory.GoodIntegralGeneratedRelations
-import CombUnipotent.Theory.GoodOscillatorWeakCategory
+import CombUnipotent.Theory.GoodOscillatorWeakAction
 
 /-!
 # From the two chain conditions to a good filtration

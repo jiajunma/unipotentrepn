@@ -15,26 +15,26 @@ open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 attribute [local instance] SiegelRegistered.assumptions
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 variable [LocalAssumptions (core b)]
   [LocalAssumptions (principalList b)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
-  [LocalAssumptions (SiegelCriterion.empty (scope b t h (actualChoices b)))]
+  [LocalAssumptions (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b)))]
 
-variable (c : CharacterCycles b t h (actualChoices b))
-  [LocalAssumptions (familyList b t h (actualChoices b) c)]
+variable (c : CharacterCycles b hAtlas t h (actualChoices b))
+  [LocalAssumptions (familyList b hAtlas t h (actualChoices b) c)]
 
 /-- On the specified real forms, the analytic estimates cover the exact charts
 and the entire integral plan used for the Pieri classification. -/
 theorem theorem_2_1_integrals :
     let F := actualChoices b
-    let _ := by_groups b t h
-    let e := Assembly.of_all_characters b t h F (endpoint_group b) (on_families b t h c)
+    let _ := by_groups b hAtlas t h
+    let e := Assembly.of_all_characters b hAtlas t h F (endpoint_group b) (on_families b hAtlas t h c)
     UpperHaar b ∧ (∀ i, LowerHaar (F i).problem) ∧ (∀ i, (F i).problem.Rallis) ∧
-    e.Measured b t h F ∧ e.Conclusion b t h F := by
-  let _ := by_groups b t h
-  obtain ⟨u,l,r,g⟩ := by_families b t h c
-  exact ⟨u,l,r,Assembly.measured b t h _ _,g⟩
+    e.Measured b hAtlas t h F ∧ e.Conclusion b hAtlas t h F := by
+  let _ := by_groups b hAtlas t h
+  obtain ⟨u,l,r,g⟩ := by_families b hAtlas t h c
+  exact ⟨u,l,r,Assembly.measured b hAtlas t h _ _,g⟩
 
 end BMSZ.Theory.GoodIntegral.Actual

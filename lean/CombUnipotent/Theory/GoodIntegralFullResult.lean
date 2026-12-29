@@ -13,7 +13,7 @@ open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 open SiegelRegistered (reduced trim)
 variable [LocalAssumptions (core b)]
@@ -21,19 +21,19 @@ variable [LocalAssumptions (core b)]
   (F : Choices (forms b).stages)
 
 attribute [local instance] SiegelRegistered.assumptions
-variable [LocalAssumptions (trim (scope b t h F))]
+variable [LocalAssumptions (trim (scope b hAtlas t h F))]
 
 open GoodSiegel _root_.ACResult
 
 /-- The integral assertions precede the choice of a classification
 row. The packet and the action then use this same plan. -/
-def Assembly.Conclusion (e : Assembly b t h F) : Prop :=
-  let v := e.fixed b t h F
+def Assembly.Conclusion (e : Assembly b hAtlas t h F) : Prop :=
+  let v := e.fixed b hAtlas t h F
   let R := v.siegel.parabolic.registered.plan
   FixedFlags v.siegel ∧ v.siegel.IntegralCycles R ∧
   ∀ {xs : DualPart} {s : Kind} {z : Signs} {q : DualOrbit xs (root s)}
     (w : GoodSiegel.Row v.siegel q z) (hz : Counting.Form xs s z),
-    let L := fun i ↦ IntegralAt (M := OscillatorChoice.models b) (b := output b t h F)
+    let L := fun i ↦ IntegralAt (M := OscillatorChoice.models b) (b := output b hAtlas t h F)
       w R (fromPieri q z i)
     Finite (Paper.Classes (Special (underlying b) q hz)) ∧
     Construction.count? xs s z = some (Nat.card (Paper.Classes (Special (underlying b) q hz))) ∧
@@ -48,18 +48,18 @@ def Assembly.Conclusion (e : Assembly b t h F) : Prop :=
         I ≤ Annihilator.ideal δ → (∃! i, L i Y) ∧ UnitaryLift.Unitarizable Y
 
 /-- On the earlier domain this is definitionally the same statement. -/
-theorem Assembly.compatible (e : Comparisons b t h F) :
-    (e.assembly b t h F).Conclusion b t h F ↔ Result b t h F e := Iff.rfl
+theorem Assembly.compatible (e : Comparisons b hAtlas t h F) :
+    (e.assembly b hAtlas t h F).Conclusion b hAtlas t h F ↔ Result b hAtlas t h F e := Iff.rfl
 
 set_option maxHeartbeats 1700000 in
-theorem Assembly.result (e : Assembly b t h F) : e.Conclusion b t h F := by
-  let v := e.fixed b t h F
+theorem Assembly.result (e : Assembly b hAtlas t h F) : e.Conclusion b hAtlas t h F := by
+  let v := e.fixed b hAtlas t h F
   refine ⟨v.all_flags,v.integrals,?_⟩
   intro xs s z q w hz
   obtain ⟨_,_,h₃,h₄,h₅⟩ := v.packet w hz
   refine ⟨h₃,h₄,h₅,?_⟩
   intro Y hy hs hg H _ A I hm δ hc hi
-  have hd := GoodSiegel.unique (M := OscillatorChoice.models b) (b := output b t h F)
+  have hd := GoodSiegel.unique (M := OscillatorChoice.models b) (b := output b hAtlas t h F)
     (a := v.siegel.groups.smooth) (hY := hy) (q := q) (hz := hz) hc
   rw [hd] at hi
   exact (v.theorem_2_1 w hz).2.2.2.2.2 hy hs hg A hm hi

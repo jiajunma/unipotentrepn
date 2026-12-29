@@ -216,9 +216,9 @@ multiplicity one are proved on the actual tower.
 
 [Strict projections](../../CombUnipotent/Howe/ClosedImages.lean) give the
 [reverse direction and graph bijection](../../CombUnipotent/Howe/SmoothDuality.lean)
-on the occurring labels. [All seven scoped inputs](../../CombUnipotent/Howe/SmoothScope.lean)
-are verified for the native smooth categories, the normalized pairs
-and the towers they define. For [#154](https://github.com/jiajunma/unipotentrepn/issues/154)
+on the occurring labels. [Each choice of native pairs](../../CombUnipotent/Howe/SmoothScope.lean)
+gives a quotient tower in real coordinates with finite length
+on every chosen cover. For [#154](https://github.com/jiajunma/unipotentrepn/issues/154)
 the [two signs](../../CombUnipotent/Howe/SmoothCharacters.lean) have the
 compact values prescribed in (3.16). The [initial lines](../../CombUnipotent/Howe/SmoothLine.lean)
 are simple, unitary and genuine where required.
@@ -810,7 +810,7 @@ bilinear maps, with no openness assumption. For those same maps
 gives both directions of uniqueness up to continuous equivariant
 isomorphism by applying the proof of [#65](https://github.com/jiajunma/unipotentrepn/issues/65)
 on each side. Together with [full closure](../../CombUnipotent/Analysis/NativeClosure.lean)
-this verifies the two Howe fields on the singleton native scope.
+this proves the two assertions directly on the given normalized pair.
 No nonvanishing assertion for a prescribed input follows.
 
 ## Group charts, labels and histories
@@ -824,9 +824,16 @@ comparison comes from the two prescribed normalizations. The hypothesis
 native Casselman–Wallach categories in the given coordinates.
 The labels are already separated by the atlas. Hence both directions
 of the graph and multiplicity one hold for those labels.
-[The singleton scope](../../CombUnipotent/Howe/Registered.lean)
-is discharged outright. In the initial good-row scope this removes
-the two Howe requirements, leaving Duflo and finite length.
+For [#391](https://github.com/jiajunma/unipotentrepn/issues/391),
+the [quotient model](../../CombUnipotent/Theory/GoodCoinvariantScoped.lean)
+identifies every allowed pair in real coordinates. Transport gives
+closure and the graph. Composition with the open projection then
+gives source recovery and multiplicity for the quotient. None of
+these deductions uses a category length assumption. In the
+[initial catalog](../../CombUnipotent/Theory/GoodIntegralActualGroups.lean)
+the chart comparison is explicit. The local criteria on the good
+rows still concern Duflo and finite length. The two Howe fields,
+the list of pairs and the singleton scope have been removed.
 
 The [joint quotient theorem](../../CombUnipotent/Howe/AdmissibleSource.lean)
 also works for a nonzero topologically simple Fréchet source with
@@ -843,8 +850,8 @@ examining the seed or last row of [the preceding registrations](../../CombUnipot
 This proof uses no cycle or joint conclusion at the current step.
 [The histories of §10](../../CombUnipotent/Howe/History.lean) still
 supply a convenient specialization to integral rows. Its initial
-context supplies Duflo for the stage data and closure for the tower.
-The independent Przebinda assertion in [#173](https://github.com/jiajunma/unipotentrepn/issues/173)
+context supplies Duflo for the stage data. The smooth atlas gives
+the closure theorem. On normalized charts the Przebinda theorem in [#173](https://github.com/jiajunma/unipotentrepn/issues/173)
 identifies the two central actions
 and specifies the transferred infinitesimal character.
 
@@ -881,8 +888,8 @@ may still have categories at indices outside the parameter range.
 
 For [#19](https://github.com/jiajunma/unipotentrepn/issues/19)
 the [combined criterion](../../CombUnipotent/Howe/Combined.lean)
-eliminates both Howe fields, every joint assertion on a registered
-row and the finite length requirements at valid signatures. Membership
+gives the joint assertion at every listed row and proves
+finite length at valid signatures. Membership
 of a full lift supplies the witnesses for its history. The same list
 of rows still carries the equality of central actions and the spectral
 formula in [#173](https://github.com/jiajunma/unipotentrepn/issues/173).
@@ -913,22 +920,19 @@ use the original source directions. The [model comparison](../../CombUnipotent/H
 uses weak derivatives on those same curves.
 
 Apply [registered_transfer](../../CombUnipotent/Howe/CenterRegistry.lean)
-with `L` equal to `combinedList b t h c` in
+with `L` equal to `combinedList b a t h c` in
 [the integral criterion](../../CombUnipotent/Howe/Combined.lean).
-Both tests then concern that exact set of histories. This specialization
-was checked separately. Forming the original catalog at the reviewed
-revision still refers to Duflo, oscillator models and Howe closure.
+Both tests then concern that exact set of histories. The current
+catalog uses Duflo through the stages. The smooth atlas supplies
+the real oscillator comparison.
 The uniform implication takes no instance on the list.
 In rank zero [the scalar center](../../CombUnipotent/Howe/CenterConstant.lean)
 is the full invariant center.
 
-The remaining inputs for [#173](https://github.com/jiajunma/unipotentrepn/issues/173)
-are the invariant operator image comparison
-[#324](https://github.com/jiajunma/unipotentrepn/issues/324)
-and the joint highest weight construction in the normalized
-coordinates [#327](https://github.com/jiajunma/unipotentrepn/issues/327).
-A triangular decomposition alone does not identify the standard
-orthogonal or symplectic coordinates.
+The [invariant operator comparison](../../CombUnipotent/Howe/WeylActualImages.lean)
+and the [joint tests](../../CombUnipotent/Howe/JointActual.lean) use the actual
+Schwartz pair. The choice of a single-group chart matters. A triangular
+decomposition alone does not identify the standard coordinates.
 
 ## From the invariant center to the smooth tower
 
@@ -939,7 +943,7 @@ handles both signs. The predicate
 [AlongCenters](../../CombUnipotent/Howe/CenterSeries.lean) requires
 a choice of triangular realizations, simultaneous coefficients
 and image containment along the deletions of one painting.
-The two comparison problems remain open under #327 and #324.
+The comparisons hold on normalized charts with the single-group index data below.
 All choices of the full tower and all its
 [open quotients](../../CombUnipotent/Howe/CenterQuotient.lean)
 then have the indicated character, even if zero.
@@ -1040,10 +1044,55 @@ within the same PBW degree. This keeps both orthogonal components.
 
 The [intersection theorem](../../CombUnipotent/Howe/WeylIntersection.lean)
 and [its Schwartz instance](../../CombUnipotent/Howe/WeylSchwartz.lean)
-compare the quadratic images before any quotient. To use this in #173,
-compare with the real actions in [CenterNative](../../CombUnipotent/Howe/CenterNative.lean)
-and identify the specified center coordinates. The joint highest weight
-tests of #327 concern the eigenvalues of these common operators.
+compare the quadratic images before any quotient. [The real actions](../../CombUnipotent/Howe/WeylActual.lean)
+agree on every Schwartz vector by [the compact derivative](../../CombUnipotent/Howe/WeylVacuumMotion.lean),
+density, and the noncompact basis calculation. The [chart isomorphism](../../CombUnipotent/Howe/WeylChartEquiv.lean)
+pulls both full complex invariant centers back to the actual real presentations.
+
+[Every registered history](../../CombUnipotent/Howe/WeylHistory.lean) has
+both fixed vacuum lines. The six catalog specializations pass through
+the Duflo field in the construction of the stages.
+The [row-frame proof](../../CombUnipotent/Howe/WeylFrame.lean) has no such dependency. [The common image](../../CombUnipotent/Howe/WeylCatalog.lean)
+on the actual row operators uses no spectral input. To get the indexed
+lifts, compare the single-group center indices with [the full isometry
+test](../../CombUnipotent/Howe/WeylCenterTest.lean). The general full
+center interface permits an unspecified set of extra automorphisms.
+
+For #327 the [flag polynomials](../../CombUnipotent/Howe/JointFlagWeight.lean)
+give a normalized [common coefficient](../../CombUnipotent/Howe/JointBlockTest.lean)
+under explicit [matrix conditions](../../CombUnipotent/Howe/JointTriangular.lean).
+The [operator calculation](../../CombUnipotent/Howe/JointNormal.lean)
+keeps the half trace, including on the constant vector.
+[Changing models](../../CombUnipotent/Howe/JointChangeModel.lean)
+preserves both restrictions. The [adapted bases](../../CombUnipotent/Howe/JointAdapted.lean)
+use the antidiagonal forms of (2.1). [Normalization](../../CombUnipotent/Howe/JointNormalization.lean)
+specifies the upper matrix pieces, diagonal coordinates and shifts
+for one group. [Both orders](../../CombUnipotent/Howe/JointActual.lean)
+give the required coefficients and [the actual row frame](../../CombUnipotent/Howe/JointFrame.lean)
+uses the two given differential actions. This proves the
+[history tests](../../CombUnipotent/Howe/JointHistory.lean) under the
+matrix convention. For [#466](https://github.com/jiajunma/unipotentrepn/issues/466),
+[separation on the entire center](../../CombUnipotent/Howe/CenterNorm.lean)
+uses multiplication by the diagram conjugate and PBW cancellation.
+[Cayley arcs](../../CombUnipotent/Howe/CenterArc.lean) and the
+[middle exchange](../../CombUnipotent/Howe/CenterReflect.lean)
+give the action of all components. On the line with last parameter t
+and the remaining entries one, [the Pfaffian test](../../CombUnipotent/Howe/CenterLast.lean)
+has square t². A polynomial with this square is odd. This detects the
+other orthogonal component even in the plane.
+
+[The indexed comparison](../../CombUnipotent/Howe/CenterSignatures.lean)
+therefore applies on all six signatures. [Both actual actions](../../CombUnipotent/Howe/CenterRealTransfer.lean)
+give the parameter criterion of [#173](https://github.com/jiajunma/unipotentrepn/issues/173),
+including the source transpose. [The history theorem](../../CombUnipotent/Howe/CenterNormalized.lean)
+uses the exact deletion inequality. [The integral application](../../CombUnipotent/Howe/CenterApplication.lean)
+still requires the smooth atlas, the catalog with matrix normalization,
+wall and cycle data and other registered assumptions. No comparison
+of central operators is an input there. Its registry has an empty
+full-lift list. The old proof of the equivalence and the integral
+callers still project the field internally. The unconditional
+single-group construction and the remaining registry migration are
+separate obligations.
 
 ## Auxiliary scalar problems on split targets
 
@@ -1693,3 +1742,56 @@ forces equality and [zero top classes for both kernels](../../CombUnipotent/Howe
 [#430](https://github.com/jiajunma/unipotentrepn/issues/430)
 concerns how to obtain the lower bound. Injectivity also requires
 a detection argument.
+
+### HW63. The two fibres in C6
+
+For the lattice argument in
+[the compact realization](ac/compact.md#c6-finite-generation-at-a-possibly-singular-parameter),
+[the central parameter](../../CombUnipotent/LeviExtension/LatticeFibre.lean)
+acts on a pair module and a stable submodule on the same cover.
+The smaller and larger fibres are their actual quotients by the
+parameter. [The comparison layers](../../CombUnipotent/LeviExtension/LatticeLayers.lean)
+take powers of the preimage of an arbitrary submodule in the
+larger fibre before intersecting the lattice and reducing in the
+smaller fibre. They retain the kernel of the reduction map.
+
+### HW64. From separate powers to a uniform denominator
+
+[An operator fixing a specified vector](../../CombUnipotent/LeviExtension/LatticePieces.lean)
+can use a different exponent at each finite collection of compact
+types. [Finite generation of the block](../../CombUnipotent/LeviExtension/LatticeBlocks.lean)
+supplies this exponent from individual powers.
+[Separation and cancellation](../../CombUnipotent/LeviExtension/LatticePower.lean)
+give a uniform exponent by the descending chain condition on the
+smaller fibre.
+
+### HW65. Transferring both chain conditions
+
+[Successive subtraction](../../CombUnipotent/LeviExtension/LatticeReflection.lean)
+recovers a comparable pair of submodules from finitely many layers.
+[Stabilize each of these chains](../../CombUnipotent/LeviExtension/LatticeLength.lean)
+and take the largest stabilization index.
+[The length criterion of HW34](../../CombUnipotent/LeviExtension/LatticeCriterion.lean)
+now applies just to the smaller fibre. Both chain conditions and a
+finite generating compact space follow for the desired fibre,
+including at reducibility points and for the zero module.
+
+### HW66. Compact multiplicities on the auxiliary fibre
+
+[Reduce the coefficient ring](../../CombUnipotent/LeviExtension/LatticeCoefficients.lean)
+at the specified point. An intersection with a finite coefficient
+block then has finite-dimensional image.
+[Compact averages](../../CombUnipotent/LeviExtension/LatticeAverage.lean)
+commute with the central parameter and preserve the lattice.
+[Constant sections](../../CombUnipotent/LeviExtension/LatticeSpan.lean)
+and finite multiplicities on the original inducing module bound
+their ranges over the coefficient ring.
+[A single compact test](../../CombUnipotent/LeviExtension/LatticeTests.lean)
+reproduces every image of its finite-dimensional representation in
+the auxiliary fibre. The proof only integrates continuous coefficients.
+This gives [the required auxiliary multiplicities and separate powers](../../CombUnipotent/LeviExtension/LatticeCompact.lean).
+[The specialization theorem](../../CombUnipotent/LeviExtension/LatticeSpecialization.lean)
+uses ascending chains on the auxiliary fibre and individual powers
+on the constant sections. The compact realization, the construction
+of the finite lattice and the homogeneous minors remain in
+[#335](https://github.com/jiajunma/unipotentrepn/issues/335).

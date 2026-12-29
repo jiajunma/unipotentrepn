@@ -1,0 +1,82 @@
+\chapter{Extension from the real tangent representation}
+\label{chap:jams_extension}
+
+In the passage from paths to JAMS (2.2) the real Lie algebra acts on
+the original complex vector space. We give the algebraic part for that
+space without a finite dimension assumption. We use the pair calculation
+of the marked complexification with a general map of real generators.
+
+\begin{definition}[Coordinates of the complexification]
+  \label{def:jx_pair}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.pairExpansion, BMSZ.Theory.Paper.JAMS.Family.pairExtension}
+  \leanok
+  Let $i$ and $d$ be additive maps out of a real Lie algebra, with
+  values in complex Lie algebras. Put $P_i(x,y)=i(x)+\mathrm{i}\,i(y)$.
+  When $P_i$ is bijective define the extension by $P_d P_i^{-1}$.
+\end{definition}
+
+\begin{lemma}[Arithmetic of the coordinates]
+  \label{lem:jx_laws}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.pair_expansion_add, BMSZ.Theory.Paper.JAMS.Family.pair_expansion_smul, BMSZ.Theory.Paper.JAMS.Family.pair_expansion_lie}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.pair_extension_eval, BMSZ.Theory.Paper.JAMS.Family.pair_extension_real}
+  \leanok
+  \uses{def:jx_pair}
+  Addition acts componentwise. For real-linear $i$, multiplication by
+  $a+\mathrm{i}b$ sends $(x,y)$ to $(ax-by,bx+ay)$. If $i$ preserves
+  brackets the bracket with $(u,v)$ has coordinates
+  $([x,u]-[y,v],[x,v]+[y,u])$. The extension takes $P_i(x,y)$ to
+  $P_d(x,y)$ and $i(x)$ to $d(x)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the sums, scalar products and four bracket terms using
+  $\mathrm{i}^2=-1$. Cancel the coordinate bijection with its inverse
+  and specialize the second coordinate to zero.
+\end{proof}
+
+\begin{proposition}[A complex Lie homomorphism]
+  \label{prop:jx_extension}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.pair_extension_add, BMSZ.Theory.Paper.JAMS.Family.pair_extension_smul, BMSZ.Theory.Paper.JAMS.Family.pair_extension_lie}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.pair_extension_unique}
+  \leanok
+  \uses{lem:jx_laws}
+  Real linearity and bracket preservation of both maps imply that the
+  extension is complex-linear and preserves the bracket. A complex Lie
+  homomorphism agreeing on $i(x)$ is unique.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Write the arguments in pair coordinates. The arithmetic rules for
+  the two maps agree. Any complex-linear extension has the prescribed
+  values on both summands.
+\end{proof}
+
+\begin{definition}[Extended action]
+  \label{def:jx_map}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.extendedLie}
+  \leanok
+  \uses{prop:jx_extension}
+  Use these identities to view the extension as a complex Lie homomorphism.
+\end{definition}
+
+\begin{theorem}[The action on the prescribed enveloping algebra]
+  \label{thm:jx_enveloping}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.real_generator_ext, BMSZ.Theory.Paper.JAMS.Family.real_action_exists, BMSZ.Theory.Paper.JAMS.Family.extend_real_action}
+  \leanok
+  \uses{def:jx_map}
+  Suppose $i$ maps into the prescribed matrix Lie algebra of a family,
+  preserves real scalars and brackets and gives bijective pair
+  coordinates. Every real Lie action by complex-linear operators on $V$
+  extends uniquely to a complex algebra action of its matrix enveloping
+  algebra agreeing on $i(x)$ for all real $x$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the universal property on the complex extension. The generator
+  identity is its restriction to the real summand. For uniqueness it
+  suffices to check all generators, each of which is a sum of a real
+  one and the imaginary unit times another real one.
+\end{proof}
+
+The coordinate bijection, the real representation and its derivative
+on actual paths must still be furnished for each group.
