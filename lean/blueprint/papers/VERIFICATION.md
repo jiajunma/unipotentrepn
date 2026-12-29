@@ -782,6 +782,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | TOP5 | 0131bc5702 | 10 | 31 | New dependent centre and twisting results on a90a8c6c after the import split and removal of the top-column input. CPU job 4892194 checks 31 additional declarations including the two reviewed twisting statements. |
 | TOP6 | a8e299d910 | 10 | 23 | Additional dependents through 43a2847b, including WC1, the gallery argument and the polynomial model. Fresh CPU job 4892377. Total TOP4 to TOP6 coverage is 774 declarations across 175 modules. |
 | DB42 | 42df139d | 13 | 40 | Equivariant projection and section on both full lifts and both radical quotients, preservation of pairings and the two determinant tests, and equivalence of second readings, measurements and outputs. Four Formal Geyser translations in d913bf17. Fresh 4892310 / `77b4665fed294b82b6c3100ca1612b8a` on `45f458419a0a`, no build or replay hit. All 35 theorem paths on 4891988 were empty. The weak section estimate in #17 is independent. |
+| WC5 | 4e8b48659d | 5 | 8 | Counting v4 Lemma 3.15. Simple wall images have at most one factor given the diagonal, support and positivity tests on the substitutions. The separation argument uses the regular Verma filtration. Realization of the substitutions and detection of zero images remain open. Jobs 4892589 and 4892683, with 4892760 for the files affected by whitespace cleanup. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
