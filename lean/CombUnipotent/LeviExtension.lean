@@ -137,6 +137,11 @@ import CombUnipotent.LeviExtension.LineBlocks
 import CombUnipotent.LeviExtension.LineResidue
 import CombUnipotent.LeviExtension.LineCoordinates
 import CombUnipotent.LeviExtension.LineFamily
+import CombUnipotent.LeviExtension.SymbolPoint
+import CombUnipotent.LeviExtension.SymbolLifts
+import CombUnipotent.LeviExtension.SymbolCoordinates
+import CombUnipotent.LeviExtension.SymbolCompact
+import CombUnipotent.LeviExtension.SymbolFamily
 import CombUnipotent.LeviExtension.SectionMarked
 import CombUnipotent.LeviExtension.NecessarySum
 import CombUnipotent.LeviExtension.SectionCriterion
