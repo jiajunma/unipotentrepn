@@ -664,6 +664,12 @@ import CombUnipotent.CountingProof.ParitySurjection
 import CombUnipotent.CountingProof.EvenRowCard
 import CombUnipotent.CountingProof.ParitySize
 import CombUnipotent.CountingProof.BlockRanks
+import CombUnipotent.CountingProof.BlockChoices
+import CombUnipotent.CountingProof.AppendSum
+import CombUnipotent.CountingProof.TransportSigns
+import CombUnipotent.CountingProof.TransportWeyl
+import CombUnipotent.CountingProof.AppendWeyl
+import CombUnipotent.CountingProof.DominantNeutral
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots
