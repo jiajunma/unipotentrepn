@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 9 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 25 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 34 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -77,3 +77,12 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 | TRI | P1 | [#35](https://github.com/jiajunma/unipotentrepn/issues/35) | Prove unitriangularity of Verma composition multiplicities in regular blocks | [#34](https://github.com/jiajunma/unipotentrepn/issues/34) |
 | VTF | P1 | [#36](https://github.com/jiajunma/unipotentrepn/issues/36) | Prove the Verma tensor filtration identity on simple classes | [#32](https://github.com/jiajunma/unipotentrepn/issues/32), [#33](https://github.com/jiajunma/unipotentrepn/issues/33) |
 | VTEST | P1 | [#38](https://github.com/jiajunma/unipotentrepn/issues/38) | Transfer identities of tensor and central projection operators from a dominant Verma module | [#29](https://github.com/jiajunma/unipotentrepn/issues/29), [#33](https://github.com/jiajunma/unipotentrepn/issues/33), [#34](https://github.com/jiajunma/unipotentrepn/issues/34) |
+| CWG | P1 | [#40](https://github.com/jiajunma/unipotentrepn/issues/40) | Prove Casselman–Wallach globalization for the real setting of Counting | — |
+| FREAL | P1 | [#41](https://github.com/jiajunma/unipotentrepn/issues/41) | Construct the real simple labels and prove finiteness in each infinitesimal character | — |
+| RTEX | P1 | [#42](https://github.com/jiajunma/unipotentrepn/issues/42) | Realize the analytic character action on real Harish-Chandra classes | [#41](https://github.com/jiajunma/unipotentrepn/issues/41), [#30](https://github.com/jiajunma/unipotentrepn/issues/30) |
+| RIM | P1 | [#43](https://github.com/jiajunma/unipotentrepn/issues/43) | Prove closure of the flag root set under Weyl reflections | — |
+| LNK | P1 | [#44](https://github.com/jiajunma/unipotentrepn/issues/44) | Locate all Verma constituents in the same root lattice coset | [#32](https://github.com/jiajunma/unipotentrepn/issues/32) |
+| RTRANS | P1 | [#45](https://github.com/jiajunma/unipotentrepn/issues/45) | Compare direct Verma multiplicities at regular dominant translates | [#34](https://github.com/jiajunma/unipotentrepn/issues/34), [#36](https://github.com/jiajunma/unipotentrepn/issues/36) |
+| SCMP | P1 | [#46](https://github.com/jiajunma/unipotentrepn/issues/46) | Compare regular integral and shifted components of the direct Verma matrix | [#34](https://github.com/jiajunma/unipotentrepn/issues/34) |
+| WLIFT | P1 | [#47](https://github.com/jiajunma/unipotentrepn/issues/47) | Choose the unique surviving Weyl label above a dominant singular point | [#28](https://github.com/jiajunma/unipotentrepn/issues/28), [#43](https://github.com/jiajunma/unipotentrepn/issues/43) |
+| WCOL | P1 | [#48](https://github.com/jiajunma/unipotentrepn/issues/48) | Prove the surviving-column formula for singular Verma multiplicities | [#45](https://github.com/jiajunma/unipotentrepn/issues/45), [#47](https://github.com/jiajunma/unipotentrepn/issues/47) |

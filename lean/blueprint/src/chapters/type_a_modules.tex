@@ -92,6 +92,50 @@ multiplicities on the entire set of irreducibles.
   A paired block of odd size contributes the zero module.
 \end{definition}
 
+\begin{definition}[A marked involution]
+  \label{def:am_marked}
+  \lean{BMSZ.Counting.Symmetric.Marked, BMSZ.Counting.Symmetric.Marked.move, BMSZ.Counting.Symmetric.Marked.action, BMSZ.Counting.Symmetric.Marked.move_iff, BMSZ.Counting.Symmetric.Marked.stab, BMSZ.Counting.Symmetric.Marked.mem_stab, BMSZ.Counting.Symmetric.Marked.fixed_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.part, BMSZ.Counting.Symmetric.Marked.part_one, BMSZ.Counting.Symmetric.Marked.part_mul, BMSZ.Counting.Symmetric.Marked.restrict, BMSZ.Counting.Symmetric.Marked.imSign, BMSZ.Counting.Symmetric.Marked.imSign_sq}
+  \leanok
+  On $l$ letters take an involution with each fixed letter marked
+  $-$ or $+$. The symmetric group relabels both the involution and
+  the marks. Define two characters of its stabilizer by restricting
+  the permutation to the moved letters or to the fixed letters and
+  taking its sign. We use the first for the linear groups and the
+  second for the unitary groups.
+\end{definition}
+
+\begin{proposition}[The orbits and their stabilizers]
+  \label{prop:am_marked}
+  \lean{BMSZ.Counting.Symmetric.Marked.Start, BMSZ.Counting.Symmetric.Marked.Solo, BMSZ.Counting.Symmetric.Marked.Parts, BMSZ.Counting.Symmetric.Marked.read, BMSZ.Counting.Symmetric.Marked.index, BMSZ.Counting.Symmetric.Marked.letters, BMSZ.Counting.Symmetric.Marked.total, BMSZ.Counting.Symmetric.Marked.profile, BMSZ.Counting.Symmetric.Marked.profile_d, BMSZ.Counting.Symmetric.Marked.profile_eq, BMSZ.Counting.Symmetric.Marked.profile_move}
+  \lean{BMSZ.Counting.Symmetric.Marked.pair_unmarked, BMSZ.Counting.Symmetric.Marked.other, BMSZ.Counting.Symmetric.Marked.partner_read, BMSZ.Counting.Symmetric.Marked.plus_read, BMSZ.Counting.Symmetric.Marked.Realizes, BMSZ.Counting.Symmetric.Marked.paired, BMSZ.Counting.Symmetric.Marked.paired_stab, BMSZ.Counting.Symmetric.Marked.paired_restrict, BMSZ.Counting.Symmetric.Marked.paired_realizes}
+  \lean{BMSZ.Counting.Symmetric.Marked.append, BMSZ.Counting.Symmetric.Marked.append_left, BMSZ.Counting.Symmetric.Marked.append_right, BMSZ.Counting.Symmetric.Marked.plus_left, BMSZ.Counting.Symmetric.Marked.plus_right, BMSZ.Counting.Symmetric.Marked.block_mem, BMSZ.Counting.Symmetric.Marked.append_color, BMSZ.Counting.Symmetric.Marked.append_stab, BMSZ.Counting.Symmetric.Marked.restrict_block, BMSZ.Counting.Symmetric.Marked.Realizes.append}
+  \lean{BMSZ.Counting.Symmetric.Marked.standard, BMSZ.Counting.Symmetric.Marked.realizes_standard, BMSZ.Counting.Symmetric.Marked.newSingles, BMSZ.Counting.Symmetric.Marked.oldSingles, BMSZ.Counting.Symmetric.Marked.profile_standard, BMSZ.Counting.Symmetric.Marked.Slots, BMSZ.Counting.Symmetric.Marked.order, BMSZ.Counting.Symmetric.Marked.partner_order, BMSZ.Counting.Symmetric.Marked.plus_order}
+  \lean{BMSZ.Counting.Symmetric.Marked.number, BMSZ.Counting.Symmetric.Marked.number_other, BMSZ.Counting.Symmetric.Marked.number_color, BMSZ.Counting.Symmetric.Marked.normalizer, BMSZ.Counting.Symmetric.Marked.normalize, BMSZ.Counting.Symmetric.Marked.orbit_iff}
+  \leanok
+  \uses{def:am_inducer, def:am_marked}
+  In every rank, the orbits in Definition~\ref{def:am_marked} are
+  indexed by $2t+c+d=l$, with $c$ negative and $d$ positive single
+  letters. At the standard representative the stabilizer is the image
+  of $W_t\times S_c\times S_d$ under the embedding of
+  Definition~\ref{def:am_inducer}. The two characters pull back to
+  $\epsilon\boxtimes 1\boxtimes 1$ and
+  $1\boxtimes\mathrm{sgn}\boxtimes\mathrm{sgn}$ respectively.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Choose the lesser endpoint of each transposition and recover the
+  other endpoint by applying the involution. The two sets of fixed
+  letters are distinguished by their marks. This gives a bijection
+  with the ordered blocks, intertwining the involutions and preserving
+  every mark. Relabelling preserves both fixed counts, hence also $t$.
+  On the paired block use the centralizer of the matching and (7.5)--(7.6).
+  Adjoining a new mark forces the stabilizer to preserve that block
+  setwise. The sign on moved letters is unchanged, whereas the sign
+  on fixed letters acquires the sign of the new block. Apply this twice.
+  The same argument allows empty blocks.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
