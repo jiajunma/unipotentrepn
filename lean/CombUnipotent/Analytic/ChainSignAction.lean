@@ -179,4 +179,45 @@ theorem chain_slot_spans {V : Type*} [AddCommGroup V] [Module ℂ V] (H : ℕ �
   intro j hj
   exact hp i j (x i j)
 
+theorem chain_sign_include {V : Type*} [AddCommGroup V] [Module ℂ V] (H : ℕ → Submodule ℂ V) (m :
+    ℕ) (i : Fin m) (x : Fin (i.val+1) → H i.val) :
+    chainSign H m (chainInclude H m i x) = (-1 : ℂ)^i.val • chainInclude H m i x := by
+  funext j
+  change (-1 : ℂ) ^ j.val • chainInclude H m i x j =
+    (-1 : ℂ) ^ i.val • chainInclude H m i x j
+  by_cases hj : j = i
+  · subst j
+    rfl
+  · have hz : chainInclude H m i x j = 0 := by
+      simp [chainInclude, hj, Ne.symm hj]
+    rw [hz, smul_zero, smul_zero]
+
+theorem chain_slot_detects_scalar {V : Type*} [AddCommGroup V] [Module ℂ V] (H : ℕ → Submodule ℂ
+    V) (m : ℕ) (s : ℂ) :
+    (∀ x, chainSign H m x = s • x) ↔ ∀ i : Fin m, H i.val ≠ ⊥ → (-1 : ℂ)^i.val = s := by
+  constructor
+  · intro h i hi
+    obtain ⟨v, hv, hv0⟩ := (H i.val).ne_bot_iff.mp hi
+    let w : H i.val := ⟨v, hv⟩
+    have hw : w ≠ 0 := by
+      intro he
+      exact hv0 (congrArg Subtype.val he)
+    let x : ChainSpace H m := chainInclude H m i (fun _ ↦ w)
+    have he := congrArg (fun y : ChainSpace H m ↦ y i 0) (h x)
+    change (-1 : ℂ) ^ i.val • x i 0 = s • x i 0 at he
+    have hx : x i 0 = w := by
+      simp [x, chainInclude]
+    rw [hx] at he
+    exact smul_left_injective ℂ hw he
+  · intro h x
+    funext i
+    change (-1 : ℂ) ^ i.val • x i = s • x i
+    by_cases hbot : H i.val = ⊥
+    · have hx : x i = 0 := by
+        funext j
+        apply Subtype.ext
+        exact (hbot.le : H i.val ≤ ⊥) (x i j).property
+      rw [hx, smul_zero, smul_zero]
+    · rw [h i hbot]
+
 end BMSZ.Counting.Analytic
