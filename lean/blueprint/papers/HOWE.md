@@ -235,6 +235,44 @@ is compact. For a simple predecessor, a [nonzero fixed vector](../../CombUnipote
 suffices for simplicity. The application to one row is tracked in
 [#179](https://github.com/jiajunma/unipotentrepn/issues/179).
 
+## The first actual row
+
+The [nonvanishing proof](../../CombUnipotent/Howe/OneTensor.lean) uses
+the source action on the completed tensor product. At dimension zero
+the two covering signs cancel. At dimension one, a nonidentity element
+implements reflection on phase space. The [momentum relation](../../CombUnipotent/Howe/OneParity.lean)
+excludes a scalar operator. In particular [both characters](../../CombUnipotent/Howe/OneBoth.lean)
+occur. A single coordinate in a basis of the source rules out a
+negative identity on the whole tensor product. This also proves
+nonvanishing for a reducible nonzero source with the indicated genuine
+action when the defining dimension is at most one and the target is
+nonzero in the line case.
+
+For every [one-row painting](../../CombUnipotent/Howe/OneRow.lean)
+the source falls in this range. The proof gives simplicity,
+unitarizability, the genuine action and the growth bound on the actual
+full quotient. Its [section into the oscillator](../../CombUnipotent/Howe/OneSpace.lean)
+specifies the effect of both signs, including the determinant on the
+negative initial line. See [#179](https://github.com/jiajunma/unipotentrepn/issues/179).
+Orbit bounds and cycle calculations are separate parts of
+[#19](https://github.com/jiajunma/unipotentrepn/issues/19).
+
+## Maps and quotients of smooth lifts
+
+The [map on the full lift](../../CombUnipotent/Howe/FullTensor.lean)
+sends the class of a tensor to the class of its image under the
+source map tensored with the identity. A [continuous functional](../../CombUnipotent/Howe/FullDescend.lean)
+descends along a lifted quotient precisely when it vanishes on pure
+classes from the original kernel. Those classes generate the kernel
+after closure. The [right exactness theorem](../../CombUnipotent/Howe/FullExact.lean)
+uses closedness of the preceding image. [Compact sources](../../CombUnipotent/Howe/FullCompact.lean)
+also preserve injections by the fixed vector realization.
+
+The [twisted functor](../../CombUnipotent/Howe/FullRows.lean) has the
+same properties. This supplies the preceding quotient map when
+comparing successive full and integral lifts. See [#184](https://github.com/jiajunma/unipotentrepn/issues/184)
+and [#185](https://github.com/jiajunma/unipotentrepn/issues/185).
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited
@@ -523,3 +561,69 @@ The [application at a good parameter](../../CombUnipotent/Howe/CombinedApplicati
 has the original conclusion under these reduced inputs, the catalog
 identification, the given wall, Lie models and cycles. An empty category
 at every invalid index reduces the initial scope to Duflo.
+
+## Auxiliary scalar problems on split targets
+
+For [#3](https://github.com/jiajunma/unipotentrepn/issues/3) the
+[cover comparison](../../CombUnipotent/Howe/ScalarCover.lean)
+applies to every appearing problem. The split target has imbalance
+zero, so the source contributes exponent zero to the vacuum character.
+The normalized matrix oscillator pulls back along the surjective
+cover projection. The
+[quotient presentations](../../CombUnipotent/Howe/ScalarPresentation.lean)
+therefore use the same closed relation after transport, including the
+trivial tensor factor. This is where the matrix source replaces the
+covered source in the scalar test.
+
+The [filtration](../../CombUnipotent/Howe/ScalarFiltered.lean) on
+the full lift and on all open quotients gives exactly the restricted
+target category. The
+[bilinear graph](../../CombUnipotent/Howe/ScalarGraph.lean)
+uses the actual trivial line on the source. The
+[selected integral tests](../../CombUnipotent/Howe/ScalarProblems.lean)
+follow by applying the existing ordinary criteria to the two selected
+families. This proves the auxiliary cases of the finite list, including
+the change of group on its metaplectic source.
+
+In [#19](https://github.com/jiajunma/unipotentrepn/issues/19)
+the [reduced combined list](../../CombUnipotent/Howe/ScalarRegistry.lean)
+also omits all selected oscillator tests. The
+[finite list](../../CombUnipotent/Howe/ScalarFinite.lean) splits the
+pair membership into its two alternatives and proves both assertions
+on each part. These are conditional applications at the same good
+parameter or orbit as the original statements. The smooth chart
+identification, independent transfer on the given rows and other
+inputs are explicit in the Lean statements.
+
+## The paired Hom space and the source convention
+
+The Hom in the realreductivegroups manuscript at `Tpf-smooth` has
+two outputs. We take the target first to match the action on the
+oscillator. For [#181](https://github.com/jiajunma/unipotentrepn/issues/181)
+[paired_howe](../../CombUnipotent/Howe/PairedDuality.lean) proves
+multiplicity at most one and uniqueness in both directions with
+the completed projective product of the simple factors. The
+[label graph](../../CombUnipotent/Howe/PairedLabels.lean) is a
+bijection on the two projections of the occurrence relation. The
+range includes rank zero and uses the actual two covers.
+
+We retain Howe's first surviving degree and two cyclic generation
+arguments. [Separation](../../CombUnipotent/Howe/TensorDetection.lean)
+uses finite compact convolutions on a single factor. The finite rank
+formula extends from elementary tensors by continuity. The separating
+compact coefficients then recover each value at the identity.
+[Two families of slices](../../CombUnipotent/Howe/PairSlices.lean)
+can therefore detect all maps out of the oscillator. The
+[paired image](../../CombUnipotent/Howe/PairGraph.lean)
+gives a proper closed invariant relation, to which the same strict
+projections as in HW20 apply.
+
+[Contraction](../../CombUnipotent/Howe/PairedContraction.lean)
+with an explicitly specified smooth contragredient gives an injection
+into the invariant bilinear maps used for JAMS (3.16). Associativity of
+completed products gives joint continuity without a topology on the
+whole algebraic dual. Recovering a paired map from a bilinear map
+is the converse question in
+[#186](https://github.com/jiajunma/unipotentrepn/issues/186).
+Single-sided automatic continuity and nonvanishing at a prescribed
+level are separate questions.

@@ -1,4 +1,4 @@
-import CombUnipotent.AC.Ideal
+import CombUnipotent.AC.SupportInduction
 import CombUnipotent.Analysis.IntegralCycleReflectionVacuum
 
 /-! # From the ideal power bound to the annihilator bound
@@ -8,16 +8,6 @@ convergence, stable range, or nonzero condition is part of its statement.
 -/
 
 noncomputable section
-
-namespace BMSZ.LocalAssumptions
-open Analysis.SectionTen.Moment ClassicalSpace ClassicalSpace.PolarOrbit
-
-/-- The comparison for a fixed cover and a fixed diagram, issue 49. -/
-class GradedSupport {V G : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
-    [Group G] {Q : ClassicalSpace V} (s : Cover G Q) (xs : DualPart) : Prop where
-  compare : AC.VoganComparison s xs
-
-end BMSZ.LocalAssumptions
 
 namespace BMSZ.AC
 open Module Orbit Orbit.Levi Analysis.SectionTen.Moment Fock OrbitFibre.Polarized
@@ -48,19 +38,19 @@ variable [SMulCommClass (Poly V) (Poly W) (Pol ι)] [IsScalarTower ℂ (Poly V) 
   [IsScalarTower ℂ (Poly W) (Pol ι)] [SMulCommClass (Poly V) ℂ (Pol ι)]
 
 /-- Lemma 8.5 for any realization with the proved finite length property. -/
-theorem Model.bounded_of_realizes [GradedSupport s ys] [GradedSupport t xs]
+theorem Model.bounded_of_realizes [DenseOrbit t]
     (hs : ClassicalCover s) (ht : ClassicalCover t)
-    (hy : (shape Q ys).Nonempty) (hx : (shape P xs).Nonempty)
+    (hx : (shape P xs).Nonempty)
     (hi : P.momentRight Q ⁻¹' shapeClosure Q ys ⊆ P.momentLeft Q ⁻¹' shapeClosure P xs)
     (M : HC s X) (hl : M.FiniteLength) (hm : M.bounded ys)
     (T : HC t (Z.Full M)) (hr : Z.Realizes M T) (hT : T.FiniteLength) :
     T.bounded xs := by
   obtain ⟨F,hF,ha⟩ := M.exists_good hl
-  obtain ⟨m,hp⟩ := (GradedSupport.compare (s := s) (xs := ys) hs hy X M hl F hF ha).mp hm
+  obtain ⟨m,hp⟩ := HC.power_of_bounded hF ha hm
   obtain ⟨U,hU,he,hb⟩ := Z.graded_bounded hi M hs.sheets hF ha hp
   have hk : (T.K : H → Module.End ℂ (Z.Full M)) = Z.K M := funext hr.1
   rw [← hk] at hU
-  exact (GradedSupport.compare (s := t) (xs := xs) ht hx _ T hT U hU
+  exact (HC.vogan_comparison (s := t) xs ht hx _ T hT U hU
     (fun v ↦ (he v).trans (hr.2 _).symm)).mpr hb
 
 end BMSZ.AC

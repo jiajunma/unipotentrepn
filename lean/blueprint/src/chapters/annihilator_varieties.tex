@@ -1390,6 +1390,44 @@
   evaluation at $\alpha$ fixes the coefficient.
 \end{proof}
 
+\begin{lemma}[Generation by the walls of the base chamber]
+  \label{lem:av_wall_word}
+  \lean{BMSZ.Counting.Continuation.AV.WallSystem, BMSZ.Counting.Continuation.AV.WallSystem.Simple, BMSZ.Counting.Continuation.AV.WallSystem.word, BMSZ.Counting.Continuation.AV.WallSystem.crossed}
+  \lean{BMSZ.Counting.Continuation.AV.WallSystem.mem_crossed, BMSZ.Counting.Continuation.AV.WallSystem.word_cons, BMSZ.Counting.Continuation.AV.WallSystem.pull_twice, BMSZ.Counting.Continuation.AV.WallSystem.extreme_test}
+  \lean{BMSZ.Counting.Continuation.AV.WallSystem.exists_word, BMSZ.Counting.Continuation.AV.WallSystem.act_sq, BMSZ.Counting.Continuation.AV.WallSystem.regular_word, BMSZ.Counting.Continuation.AV.WallSystem.crossing_relation, BMSZ.Counting.Continuation.AV.WallSystem.simple_negative}
+  \lean{BMSZ.Counting.Continuation.AV.WallSystem.pull_self, BMSZ.Counting.Continuation.AV.WallSystem.descend_card, BMSZ.Counting.Continuation.AV.WallSystem.descent, BMSZ.Counting.Continuation.AV.WallSystem.generated_step}
+  \lean{BMSZ.Counting.Continuation.AV.WallSystem.group, BMSZ.Counting.Continuation.AV.WallSystem.act_mem, BMSZ.Counting.Continuation.AV.WallSystem.crossed_mem, BMSZ.Counting.Continuation.AV.WallSystem.generated, BMSZ.Counting.Continuation.AV.WallSystem.simple_word, BMSZ.Counting.Continuation.AV.WallSystem.fixed_by_zero}
+  \leanok
+  Consider distinct real functions $a$ on $X$, normalized by $a(o)=1$.
+  An involution $s_a$ negates $a$, and $b-b\circ s_a$ is proportional
+  to $a$. Each $b\circ s_a$ is a nonzero multiple of a test $c$
+  with $s_c=s_as_bs_a$. Suppose that at every point only finitely
+  many tests are negative. Call $a$ simple if $b(s_a o)>0$ for every
+  $b\ne a$. The simple reflections generate the group of all the
+  reflections. No finiteness of the whole system is required.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Given a point $x$ with negative tests, consider the finite set
+  attaining the smallest value at $x$. Pick an extreme member $a$.
+  To do this, restrict to the maximizers of an evaluation distinguishing
+  two members and repeat on the smaller set. A nontrivial convex
+  combination attaining the maximum would have both endpoints
+  in this smaller set. If $b(s_a o)=-t<0$, then
+  $b+t c=(1+t)a$. Evaluation at $x$ forces both endpoints to
+  minimize, so extremality gives $b=a$.
+
+  Thus $a$ is simple. The map $b\mapsto c$ is an involution fixing
+  $a$ by normalization and distinctness. It sends the negative tests
+  at $s_a x$ injectively into those at $x$ with $a$ removed.
+  Induct on their number. The reflection at every negative test
+  $b\ne a$ belongs to the simple subgroup by conjugating the
+  reflection at $c$, which is negative at $s_a x$. Taking $x=s_b o$
+  proves generation. Each word sends $o$ to a point with no zero tests.
+  The reflections at tests vanishing at a prescribed point generate
+  a subgroup fixing it whenever those reflections individually fix it.
+\end{proof}
+
 \begin{lemma}[Generation by ambient simple reflections]
   \label{lem:av_generated}
   \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_add, BMSZ.Counting.Continuation.AV.Flag.Roots.pairing_neg_left, BMSZ.Counting.Continuation.AV.Flag.Roots.extend_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.fixes_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.generated}
@@ -2823,4 +2861,240 @@
   Equality of degrees forces equality of orbits by separation.
   Strict inequality gives zero even in degree $m$. Extend by
   linearity.
+\end{proof}
+
+\begin{lemma}[Detection by a pairing]
+  \label{lem:av_pair_extension}
+  \lean{BMSZ.Counting.Continuation.AV.Detects, BMSZ.Counting.Continuation.AV.Detects.inclusion, BMSZ.Counting.Continuation.AV.Detects.restrict, BMSZ.Counting.Continuation.AV.Detects.invariant, BMSZ.Counting.Continuation.AV.Detects.mono, BMSZ.Counting.Continuation.AV.Detects.nonzero, BMSZ.Counting.Continuation.AV.Detects.pullback, BMSZ.Counting.Continuation.AV.Detects.iff_hom, BMSZ.Counting.Continuation.AV.both_preserve, BMSZ.Counting.Continuation.AV.Standards.integralPolys, BMSZ.Counting.Continuation.AV.Standards.occursIn, BMSZ.Counting.Continuation.AV.Standards.detected, BMSZ.Counting.Continuation.AV.Standards.double_stable, BMSZ.Counting.Continuation.AV.Standards.double_left, BMSZ.Counting.Continuation.AV.Standards.double_self, BMSZ.Counting.Continuation.AV.Standards.occurs_iff, BMSZ.Counting.Continuation.AV.Standards.witness}
+  \leanok
+  \uses{lem:av_double,def:av_orbital_numerators}
+  Let $H=W(\Lambda)$ and $D_u$ be the two-sided basal span
+  of $\overline\Psi_u$. Write $E$ for the full space of
+  coherent families. For an $H$-stable subspace $S$ of
+  functions on the Cartan, the existence of an invariant
+  bilinear pairing on the two ambient spaces nonzero on
+  $D_u\times S$ is equivalent to
+  $\operatorname{Hom}_H(D_u,S^*)\ne 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reachability is closed under both actions. Restrict an
+  ambient pairing in both variables. Conversely, apply
+  Maschke's theorem twice to obtain equivariant retractions
+  onto the two subspaces and pull back the given pairing.
+\end{proof}
+
+\begin{lemma}[Return to the integral group]
+  \label{lem:av_rotate}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.rotate, BMSZ.Counting.Continuation.AV.Standards.rotate_sum, BMSZ.Counting.Continuation.AV.Standards.rotate_mem, BMSZ.Counting.Continuation.AV.Standards.pair_verma, BMSZ.Counting.Continuation.AV.Standards.pair_simple, BMSZ.Counting.Continuation.AV.Standards.pointPairing, BMSZ.Counting.Continuation.AV.Standards.detects_order, BMSZ.Counting.Continuation.AV.Standards.rotated_witness}
+  \leanok
+  \uses{lem:av_pair_extension,lem:av_inverse,lem:av_numerator}
+  For $A_v$ the Verma matrix of the simple family
+  $\overline\Psi_v$, set $T_v=R(v^{-1})A_v$.
+  It preserves every integral subrepresentation and
+  $f(\overline\Psi_v,p)=f(\Psi_v,T_v p)$ for every invariant
+  pairing $f$, where $\Psi_v$ denotes the Verma family as
+  in (3.4) and (3.17). Detection on a subspace gives some
+  $v$ below $u$ with $T_v$ nonzero there. Degree $m_u$
+  detects the span.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The expansion of the simple family is supported in $vH$.
+  Its terms have the form $\Psi_{vh}=h^{-1}\Psi_v$, so
+  invariance moves $h$ to the second variable. To obtain
+  the last pairing evaluate the matrix at a Cartan point
+  where the leading expression in (3.10) is nonzero.
+\end{proof}
+
+\begin{lemma}[Existence in the first symmetric degree]
+  \label{lem:av_least}
+  \lean{BMSZ.Counting.Continuation.AV.Detects.avoid, BMSZ.Counting.Continuation.AV.Detects.simple, BMSZ.Counting.Continuation.AV.Spread.span, BMSZ.Counting.Continuation.AV.Spread.le, BMSZ.Counting.Continuation.AV.Spread.stable, BMSZ.Counting.Continuation.AV.Spread.minimal, BMSZ.Counting.Continuation.AV.Spread.simple, BMSZ.Counting.Continuation.AV.Spread.containment, BMSZ.Counting.Continuation.AV.Standards.FirstPart, BMSZ.Counting.Continuation.AV.Standards.least_degree, BMSZ.Counting.Continuation.AV.Standards.first_part, BMSZ.Counting.Continuation.AV.Standards.first_order, BMSZ.Counting.Continuation.AV.Standards.no_lower}
+  \leanok
+  \uses{lem:av_rotate,prop:av_orbit_order}
+  Under the order hypotheses the least $d$ such that
+  $\operatorname{Hom}_H(D_u,P_d^*)\ne 0$ is $m_u$.
+  Here $P_d$ denotes degree $d$ polynomial functions on the
+  Cartan. There is a simple $H$-subspace $S\subseteq P_d$
+  with $\operatorname{Hom}_H(D_u,S^*)\ne 0$ in that degree.
+  Call any such pair $(d,S)$ a first occurrence for $D_u$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A nonzero pairing in smaller degree would give a nonzero
+  translated matrix on some row below $u$, contradicting
+  vanishing on that degree. Minimize the dimension of a
+  detected invariant subspace of $P_{m_u}$. A proper
+  nonzero subrepresentation would have zero pairing and
+  admit an equivariant retraction. Its kernel in the
+  minimal subspace would be a smaller detected space.
+\end{proof}
+
+\begin{theorem}[The Weyl span of a first occurrence]
+  \label{thm:av_springer}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.Corresponds, BMSZ.Counting.Continuation.AV.Standards.in_gamma, BMSZ.Counting.Continuation.AV.Standards.orbit_label, BMSZ.Counting.Continuation.AV.Standards.corresponds_iff, BMSZ.Counting.Continuation.AV.Standards.unique_orbit}
+  \leanok
+  \uses{lem:av_least,def:av_orbital_numerators}
+  Assume in addition the polynomial Springer input \#176.
+  For every first occurrence $(d,S)$ of $D_u$,
+  $\mathbb C W S=\Gamma(O)$ for the support orbit $O$.
+  In particular the full Weyl span specifies a unique orbit
+  independently of the choice of $S$. In the notation of
+  (3.15) this is the construction of $j$ when the first
+  constituent is univalent.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By the pairing lemma there are $v$ below $u$ and $p\in S$
+  with $T_vp\ne 0$. It belongs to $S$ by the right coset
+  condition, and to $\Gamma(O)$ by the leading image bound
+  and Weyl stability. Simplicity for $H$ implies
+  $S\subseteq\Gamma(O)$. Simplicity for $W$ gives the
+  asserted equality. Separation gives uniqueness.
+\end{proof}
+
+\begin{theorem}[Primitive varieties and the cutoff]
+  \label{thm:av_labelled}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.LabelAt, BMSZ.Counting.Continuation.AV.Standards.labelled_variety, BMSZ.Counting.Continuation.AV.Standards.unique_label, BMSZ.Counting.Continuation.AV.Standards.primitive_label, BMSZ.Counting.Continuation.AV.Standards.primitive_formula, BMSZ.Counting.Continuation.AV.Standards.selected, BMSZ.Counting.Continuation.AV.Standards.mem_selected, BMSZ.Counting.Continuation.AV.Standards.lemma_3_28, BMSZ.Counting.Continuation.AV.Standards.lemma_3_29, BMSZ.Counting.Continuation.AV.Standards.lemma_3_30}
+  \leanok
+  \uses{thm:av_springer,prop:av_family_orbit,prop:av_strict,prop:av_one_point}
+  With the preceding inputs and the wall hypotheses, every
+  surviving specialized ideal has variety the closure of the
+  orbit selected by the first occurrence. With Duflo this
+  applies to every primitive ideal with dominant parameter.
+  Using these labels gives the membership test in 3.28,
+  strict inclusion in 3.29 under the left order inputs, and
+  the basal basis and stability for $W\times W_\Lambda$ in
+  3.30. Identifying the least type with the named special
+  representation of 3.22 is a separate finite cell question.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pass to a live representative at a dominant point and use
+  equality of the regular and surviving varieties. Equality of
+  closures forces equality of orbits. For the cutoff, substitute
+  the orbit equality at a regular dominant point into the
+  one-point and basal span criteria. Apply strictness to ordered
+  left spans. The left order and the full right action preserve
+  this cutoff.
+\end{proof}
+
+\subsection{Direct generation and linkage}
+
+\begin{lemma}[The adjoint decomposition]
+  \label{lem:av_gen_two}
+  \lean{BMSZ.Counting.Continuation.AV.LieData.ef_preserves, BMSZ.Counting.Continuation.AV.LieData.generalized_two, BMSZ.Counting.Continuation.AV.Flag.in_generalized, BMSZ.Counting.Continuation.AV.Flag.generalized_line, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_in_borel, BMSZ.Counting.Continuation.AV.Flag.Roots.negative_line, BMSZ.Counting.Continuation.AV.Flag.Roots.triangular_span}
+  \leanok
+  \uses{def:av_highest,def:av_orbit_input}
+  Each nonzero generalized adjoint weight lies on the
+  corresponding root line. The Borel and the chosen negative
+  root vectors together span the Lie algebra.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a normalized triple, the operator $ef$ in the adjoint
+  action commutes with $h$. Injectivity on weight two, proved
+  in the root calculations for \#28, implies injectivity on
+  generalized weight two by induction on the exponent of
+  $h-2$. If $x$ has generalized weight $\alpha$, then
+  $[f,x]$ belongs to the generalized zero space, the Cartan.
+  Thus $[e,[f,x]]$ lies on the line of $e$, as does $x$.
+  Apply the reversed triple for negative roots. Each nonzero
+  generalized weight has a genuine eigenvector. The Borel
+  sign theorem puts it or its opposite in the positive system.
+  Sum the generalized weight spaces.
+\end{proof}
+
+\begin{theorem}[Generation by negative words]
+  \label{thm:av_direct_generation}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.negativeSpan, BMSZ.Counting.Continuation.AV.Flag.Roots.self_mem_negative, BMSZ.Counting.Continuation.AV.Flag.Roots.prepend_lower, BMSZ.Counting.Continuation.AV.Flag.Roots.on_highest, BMSZ.Counting.Continuation.AV.Flag.Roots.on_word, BMSZ.Counting.Continuation.AV.Flag.Roots.negative_stable, BMSZ.Counting.Continuation.AV.Flag.Roots.lowered}
+  \leanok
+  \uses{lem:av_gen_two}
+  For every complex weight and every generating vector
+  satisfying the Borel relations, the negative words applied
+  to that vector span the module (\#143).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Their span contains the empty word and is stable under
+  prefixing. The adjoint decomposition gives the action of
+  a Lie generator on the empty word. For a longer word use
+  $Xf=fX+[X,f]$ and apply induction to the remaining word
+  in both terms. The span is therefore stable under the
+  enveloping algebra. Apply cyclicity.
+\end{proof}
+
+\begin{proposition}[Linkage and dimension applications]
+  \label{prop:av_linked}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.linkage, BMSZ.Counting.Continuation.AV.Standards.direct_coset, BMSZ.Counting.Continuation.AV.Standards.numbers, BMSZ.Counting.Continuation.AV.Standards.inverse_coset, BMSZ.Counting.Continuation.AV.Flag.Roots.estimate, BMSZ.Counting.Continuation.AV.Flag.Roots.top_from_slices}
+  \leanok
+  \uses{thm:av_direct_generation,lem:av_weight_linkage,lem:av_inverse,prop:av_cyclic_growth}
+  In any given Verma presentation the label of every
+  constituent differs from the parameter by a root lattice
+  element (\#44). This supplies the linkage input in 3.5.
+  The direct coset test uses only root geometry. The inverse
+  formula retains the basis, translation and block comparison
+  hypotheses. For a cyclic highest quotient a positive direction
+  suffices for the growth inequality. The slice theorem
+  then identifies the top components when the annihilator
+  variety is an orbit closure.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use the generation theorem in weight projection and supply
+  this linkage to the integer inversion argument. For the
+  growth estimate combine generation with the height estimate
+  and cyclic growth. Apply the upper bound on the slice.
+\end{proof}
+
+\begin{lemma}[Perturbing a wall]
+  \label{lem:av_wall_coroot}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.intoBorel, BMSZ.Counting.Continuation.AV.Flag.fixedBorel, BMSZ.Counting.Continuation.AV.Flag.fixedKernel, BMSZ.Counting.Continuation.AV.Flag.cartan_commutes, BMSZ.Counting.Continuation.AV.Flag.fixed_le, BMSZ.Counting.Continuation.AV.Flag.fixed_solvable, BMSZ.Counting.Continuation.AV.Flag.fixed_cartan, BMSZ.Counting.Continuation.AV.Flag.projection_kills, BMSZ.Counting.Continuation.AV.Flag.in_fixed, BMSZ.Counting.Continuation.AV.Flag.fixed_eigen, BMSZ.Counting.Continuation.AV.Flag.fixed_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.annihilates, BMSZ.Counting.Continuation.AV.Flag.Roots.chamber_step}
+  \leanok
+  \uses{def:av_highest,lem:av_gen_two}
+  Suppose some positive root vanishes on $H$ in the Cartan.
+  Among those roots there is a $\beta$ whose coroot evaluates
+  nonnegatively on all of them.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Inside the Borel take the centralizer of $H$ and intersect
+  it with the kernel of the Cartan projection. The latter
+  intersection contains the vanishing positive root spaces.
+  It is stable under the centralizer, a solvable Lie algebra.
+  Lie's theorem gives a common eigenline. Its Cartan weight
+  $\beta$ is nonzero, since a vector centralizing the Cartan
+  belongs to the Cartan, where the projection is injective.
+  Thus $\beta$ is positive and $\beta(H)=0$. Every positive
+  root vector centralizing $H$ kills this line by the weight
+  equation. Conversely the raising operator for $\beta$ kills
+  each of those vectors. Their weights on the coroot of
+  $\beta$ are therefore nonnegative integers by the
+  primitive vector theorem for $\mathfrak{sl}_2$.
+\end{proof}
+
+\begin{theorem}[Height and growth without root geometry]
+  \label{thm:av_absolute_height}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.wallsAt, BMSZ.Counting.Continuation.AV.Flag.Roots.dilate, BMSZ.Counting.Continuation.AV.Flag.Roots.fewer_walls, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_cartan, BMSZ.Counting.Continuation.AV.Flag.Roots.height_all, BMSZ.Counting.Continuation.AV.Flag.Roots.dimension_bound, BMSZ.Counting.Continuation.AV.Flag.Roots.equality_of_slices, BMSZ.Counting.Continuation.AV.Flag.Roots.first_of_slices}
+  \leanok
+  \uses{lem:av_wall_coroot,prop:av_height,prop:av_linked,lem:av_first_orbital}
+  Every flag with the specified root pairs has a positive
+  direction and satisfies the height bound (\#144). Every
+  cyclic highest quotient satisfies the dimension inequality.
+  With the slice hypothesis, if its annihilator variety is an
+  orbit closure then the cyclic support has half its dimension.
+  For a nonzero generator the leading-term result then needs
+  only the additional graded input \#175.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Start at zero. At each step take a large positive real
+  multiple of the current element and add the coroot supplied
+  by the lemma. The previously positive real parts remain
+  positive. Each vanishing root now takes a nonnegative integer
+  value, and $\beta$ takes value two. The set of zeros decreases
+  strictly. Rescale once it is empty. The same construction
+  works when the root system is empty. Apply the spectral
+  height bound and the direct generation theorem in the
+  dimension and first term comparisons.
 \end{proof}
