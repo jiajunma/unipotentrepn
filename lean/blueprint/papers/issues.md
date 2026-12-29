@@ -142,7 +142,8 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 | INT | P1 | [#23](https://github.com/jiajunma/unipotentrepn/issues/23) | Prove invariance of two-sided ideals under the connected adjoint group | — |
 | HCP | P1 | [#24](https://github.com/jiajunma/unipotentrepn/issues/24) | Recover a primitive annihilator for a simple Harish-Chandra pair | [#22](https://github.com/jiajunma/unipotentrepn/issues/22), [#23](https://github.com/jiajunma/unipotentrepn/issues/23) |
 | TS | P1 | [#25](https://github.com/jiajunma/unipotentrepn/issues/25) | Compare PBW symbols before and after a finite tensor product | — |
-| RG | P1 | [#28](https://github.com/jiajunma/unipotentrepn/issues/28) | Prove the Weyl stabilizer and regular direction facts for reductive flags | — |
+| RLI | P1 | [#153](https://github.com/jiajunma/unipotentrepn/issues/153) | Lift every positive root reflection to the adjoint group and the enveloping algebra | — |
+| RG | P1 | [#28](https://github.com/jiajunma/unipotentrepn/issues/28) | Prove the Weyl stabilizer and regular direction facts for reductive flags | [#43](https://github.com/jiajunma/unipotentrepn/issues/43), [#153](https://github.com/jiajunma/unipotentrepn/issues/153) |
 | CTR | P1 | [#29](https://github.com/jiajunma/unipotentrepn/issues/29) | Prove the Harish-Chandra centre theorem in Verma normalization | [#28](https://github.com/jiajunma/unipotentrepn/issues/28) |
 | WCI | P1 | [#30](https://github.com/jiajunma/unipotentrepn/issues/30) | Prove Weyl invariance of finite tensor weight multisets | — |
 | OSC | P1 | [#31](https://github.com/jiajunma/unipotentrepn/issues/31) | Write distinct Weyl orbit sums as virtual finite characters | [#30](https://github.com/jiajunma/unipotentrepn/issues/30) |
@@ -165,7 +166,7 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 | WCOL | P1 | [#48](https://github.com/jiajunma/unipotentrepn/issues/48) | Prove the surviving-column formula for singular Verma multiplicities | [#45](https://github.com/jiajunma/unipotentrepn/issues/45), [#47](https://github.com/jiajunma/unipotentrepn/issues/47) |
 | TYIM | P1 | [#67](https://github.com/jiajunma/unipotentrepn/issues/67) | Identify the imaginary Weyl character on type A marked involutions | — |
 | GENS | P1 | [#68](https://github.com/jiajunma/unipotentrepn/issues/68) | Generate the full Weyl group by the simple positive roots | [#28](https://github.com/jiajunma/unipotentrepn/issues/28), [#43](https://github.com/jiajunma/unipotentrepn/issues/43) |
-| RONE | P1 | [#69](https://github.com/jiajunma/unipotentrepn/issues/69) | Construct the rank one localized two-term complexes in the highest weight category | [#32](https://github.com/jiajunma/unipotentrepn/issues/32) |
+| RONE | P1 | [#69](https://github.com/jiajunma/unipotentrepn/issues/69) | Construct the rank one localized two-term complexes in the highest weight category | [#32](https://github.com/jiajunma/unipotentrepn/issues/32), [#153](https://github.com/jiajunma/unipotentrepn/issues/153) |
 | TADD | P1 | [#70](https://github.com/jiajunma/unipotentrepn/issues/70) | Prove additivity of the rank one Euler class along a Verma filtration by simples | [#69](https://github.com/jiajunma/unipotentrepn/issues/69) |
 | TVCH | P1 | [#71](https://github.com/jiajunma/unipotentrepn/issues/71) | Compute the twisted Verma character after localization at one root | [#69](https://github.com/jiajunma/unipotentrepn/issues/69) |
 | DUF | P1 | [#72](https://github.com/jiajunma/unipotentrepn/issues/72) | Prove the highest weight realization of primitive ideals over a character | [#34](https://github.com/jiajunma/unipotentrepn/issues/34) |
