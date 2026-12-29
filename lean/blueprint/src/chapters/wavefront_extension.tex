@@ -4082,3 +4082,53 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   identify the two kernels. Applying the same rule to a
   coefficient polynomial proves the last assertion.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_localization_mod_powers}
+  \lean{BMSZ.Orbit.Eigenflag.localization_mod_powers}
+  \leanok
+  Let $\mathfrak m$ be a maximal ideal of a commutative ring
+  $R$ and let $M$ be a multiplicative set disjoint from it.
+  Write $A=M^{-1}R$. For every $n\geq 0$ the natural map
+  \[
+    R/\mathfrak m^n \longrightarrow
+    A/(\mathfrak m A)^n
+  \]
+  is an isomorphism.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $a$ maps to zero, then $sa\in\mathfrak m^n$ for some
+  $s\in M$. The class of $s$ is a unit modulo
+  $\mathfrak m^n$ by maximality, so $a\in\mathfrak m^n$.
+  For surjectivity, lift an inverse of $s$ from the same
+  quotient to $c\in R$. The class of $b/s$ then comes from
+  $bc$. At $n=0$ both quotients are zero.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_localized_completion_equiv}
+  \lean{BMSZ.Orbit.Eigenflag.completion_of_powers, BMSZ.Orbit.Eigenflag.completion_of_chart}
+  \lean{BMSZ.Orbit.Eigenflag.completion_of_localization, BMSZ.Orbit.Eigenflag.localized_completion_equiv}
+  \leanok
+  \uses{lem:eigenflag_localization_mod_powers}
+  Let $y$ be a $K$-valued point of $A=M^{-1}R$, where $R$
+  is a $K$-algebra. Let $e:R\to B$ be a $K$-algebra
+  isomorphism identifying the contraction of $\ker y$ with
+  an ideal $J$ of $B$. The completion of $A$ at $\ker y$
+  is isomorphic as a $K$-algebra to the $J$-adic completion
+  of $B$. This isomorphism sends the image of every $a\in R$
+  to the image of $e(a)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The restriction of $y$ to $R$ is onto since it preserves
+  constants. Its kernel misses $M$ and extends to $\ker y$.
+  Apply the preceding lemma and the analogous quotient
+  isomorphisms induced by $e$. On representatives these
+  maps commute with the transition maps, so passing to the
+  inverse limits gives two isomorphisms from the completion
+  of $R$ at the contracted ideal. Both preserve the images
+  of constants. Compose the inverse of the first with the
+  second to obtain the asserted formula.
+\end{proof}
