@@ -19,7 +19,7 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
 
 namespace Families
 variable (m : Families D W b (a.continuous_neg d)) (hc : C.models ⊆ D.cycleStages)
-  (ht : T.FromPairs D) (h₀ : W.ZeroSpace C) (o : OrbitInput S.rows (root s))
+  (ht : T.FromPairs) (h₀ : W.ZeroSpace C) (o : OrbitInput S.rows (root s))
   (k : FullIdeal D u K)
 
 /-- All counting and central character comparisons use the original

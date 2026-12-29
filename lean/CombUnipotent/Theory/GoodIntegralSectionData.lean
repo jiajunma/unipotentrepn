@@ -23,7 +23,7 @@ open GoodDifferential GoodParabolic
 open GoodCoinvariant GoodParameter
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
-  (r : M.Registered D)
+  (r : M.Registered)
 
 /-- Geometric input before verifying weak second derivatives of sections. -/
 structure SectionData : Prop where

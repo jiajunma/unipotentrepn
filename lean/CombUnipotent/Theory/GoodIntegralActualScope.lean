@@ -15,7 +15,7 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-variable [LocalAssumptions (core b)]
+variable [LocalAssumptions (core D)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
 
@@ -30,7 +30,7 @@ inductive TransferAt : {S A : Stage} → {x : ℕ} → {X : Smooth A} →
 /-- The only sources for transfer are the induction hypotheses. The
 Siegel spaces are the normalized compact models constructed on each flag. -/
 def scope : LocalData :=
-  { core b with
+  { core D with
     globalizations := {S | ∃ (xs : DualPart) (p : Paint xs), (forms b).stages.obj p = S}
     orbitFrames := fun _ ↦ {u | OrbitAt b t u}
     fullLifts := fun _ ↦ {r | TransferAt b hAtlas t h F r}

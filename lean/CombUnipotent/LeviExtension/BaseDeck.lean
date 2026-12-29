@@ -1,3 +1,4 @@
+import CombUnipotent.AC.Deck
 import CombUnipotent.LeviExtension.BaseMatrix
 
 /-! # Separating the two sheets over a classical matrix -/
@@ -23,34 +24,8 @@ theorem square_matrix (hs : ClassicalCover s) :
 /-- Split every regular function as a matrix polynomial plus the
 vacuum times another matrix polynomial, allowing the inverse vacuum. -/
 theorem split_sheets (hs : ClassicalCover s) {f : G → ℂ} (hf : f ∈ CoverRing.ring s) :
-    ∃ p q : G → ℂ, MatrixMap s p ∧ MatrixMap s q ∧ ∀ g, f g = p g + s.vacuum g * q g := by
-  have hv := square_matrix hs
-  induction hf using Algebra.adjoin_induction with
-  | mem _ h =>
-    obtain ⟨i,rfl⟩ := h
-    rcases i with i|b
-    · exact ⟨_,_,MatrixMap.coord ((finBasis ℂ (End ℂ V)).coord i),MatrixMap.constant 0,
-        fun g ↦ by rw [mul_zero,add_zero]; rfl⟩
-    cases b
-    · refine ⟨_,_,MatrixMap.constant 0,hv.inv,?_⟩
-      intro g
-      change s.vacuum g⁻¹ = 0 + s.vacuum g * (s.vacuum g⁻¹)^2
-      rw [zero_add,pow_two,← mul_assoc,← map_mul,mul_inv_cancel,map_one,one_mul]
-    · exact ⟨_,_,MatrixMap.constant 0,MatrixMap.constant 1,
-        fun g ↦ by rw [mul_one,zero_add]; rfl⟩
-  | algebraMap c =>
-    exact ⟨_,_,MatrixMap.constant c,MatrixMap.constant 0,fun g ↦ by rw [mul_zero,add_zero]; rfl⟩
-  | add f g _ _ hf hg =>
-    obtain ⟨p,q,hp,hq,ef⟩ := hf
-    obtain ⟨u,v,hu,hv,eg⟩ := hg
-    exact ⟨_,_,hp.add hu,hq.add hv,fun k ↦ by rw [Pi.add_apply,ef,eg]; ring⟩
-  | mul f g _ _ hf hg =>
-    obtain ⟨p,q,hp,hq,ef⟩ := hf
-    obtain ⟨u,v,hu,hw,eg⟩ := hg
-    refine ⟨_,_,(hp.smul hu).add (hv.smul (hq.smul hw)),(hp.smul hw).add (hq.smul hu),?_⟩
-    intro k
-    simp only [Pi.mul_apply,ef,eg,smul_eq_mul]
-    ring
+    ∃ p q : G → ℂ, MatrixMap s p ∧ MatrixMap s q ∧ ∀ g, f g = p g + s.vacuum g * q g :=
+  Joint.expand hs hf
 
 omit [FiniteDimensional ℂ V] in
 theorem equal_matrix {f : G → ℂ} (hf : MatrixMap s f) (x y : G)

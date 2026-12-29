@@ -29,7 +29,7 @@ namespace GoodIntegral
 open Directional WavefrontRow
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (d : GoodSiegel.Data b r)
+  {b : Catalog D M} {r : M.Registered} (d : GoodSiegel.Data b r)
 
 /-- A single flag on each nontrivial doubled row works simultaneously
 for all natural parameters and smaller section realizations. -/

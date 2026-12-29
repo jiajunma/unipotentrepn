@@ -18,7 +18,7 @@ open SiegelRegistered (endpoint)
 
 variable {D : LocalData} {M : Models} (b : Catalog D M)
 
-variable [LocalAssumptions (core b)]
+variable [LocalAssumptions (core D)]
 
 /-- The ordinary scalar theorem constructs the upper flags on the given raw data. -/
 abbrev actualChoices := standard b (upper_models b)

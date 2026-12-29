@@ -24,7 +24,7 @@ open GoodDifferential GoodParabolic
 open GoodCoinvariant GoodParameter GoodOscillator
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (B : Catalog D M)
-  (r : M.Registered D) (u : LieModels B)
+  (r : M.Registered) (u : LieModels B)
 
 /-- No parabolic registration is required at these rows. The other
 local classical statements remain attached to the same catalog. -/

@@ -54,9 +54,8 @@ variable (a : LocalAssumptions (residual b hAtlas k w t h c v))
 include a in
 /-- Recover the hypotheses needed to form the actual wall before
 asking for any information about its connected translation problem. -/
-theorem initial : LocalAssumptions (core (plain b)) := by
-  exact (basic_iff b).mpr ⟨fun s z u ↦ a.duflo _ (AlgebraAt.group s z u),
-    fun s z ↦ a.smoothFinite _ ⟨s,z,rfl⟩⟩
+theorem initial : LocalAssumptions (core (basic b)) := by
+  exact (basic_iff b).mpr fun s z u ↦ a.duflo _ (AlgebraAt.group s z u)
 
 def onEvaluation {U : Type} (e : BoundaryData k U) : Prop :=
   WallSource e.packet ∧ ∀ R ∈ e.indexTwo, R.CliffordTheory

@@ -42,7 +42,7 @@ theorem from_edges {E : LocalData} (z : LocalAssumptions (omitLengths E))
 
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (c : CycleDataAt b hAtlas t h)
 
-theorem edges_iff [LocalAssumptions (core b)] :
+theorem edges_iff [LocalAssumptions (core D)] :
     Edges (combinedList b hAtlas t h c) ↔ ∀ i,
       let P := (actualChoices b i).problem
       NeedsLength P → SiegelTube.AllRows.Data P := by

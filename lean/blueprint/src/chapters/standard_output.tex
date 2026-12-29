@@ -25,15 +25,36 @@ packet after the simplicity and counting arguments.
   same index, composing the two intertwiners identifies them.
 \end{proof}
 
+\begin{lemma}[A labelled series in a comparison category]
+  \label{lem:sf_series}
+  \lean{BMSZ.Theory.GoodCoinvariant.Length.of_series}
+  \leanok
+  \uses{lem:gc_length}
+  Let the representatives indexed by $I$ act on the group of
+  a smooth category $C$. Suppose every representative in $I$
+  belongs to $C$. A composition series on these labels gives
+  finite length of the same top object in $C$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Induct on the series. Use the zero space in the first case.
+  In each step keep the same closed embedding and open projection
+  with the same simple quotient. Membership of the three labels
+  gives the three required memberships in $C$.
+\end{proof}
+
 \begin{proposition}[Actual normalized induction]
   \label{prop:sf_simple}
   \lean{BMSZ.Theory.Langlands.sourceRow, BMSZ.Theory.Langlands.sourceRow_apply, BMSZ.Theory.Langlands.OrdinaryStandards, BMSZ.Theory.Langlands.OrdinaryStandards.mixed, BMSZ.Theory.Langlands.OrdinaryStandards.coordinates, BMSZ.Theory.Langlands.OrdinaryStandards.Family, BMSZ.Theory.Langlands.OrdinaryStandards.Family.label, BMSZ.Theory.Langlands.OrdinaryStandards.Family.trace, BMSZ.Theory.Langlands.OrdinaryStandards.Family.identifies, BMSZ.Theory.Langlands.OrdinaryStandards.Family.irreducible, BMSZ.Theory.Langlands.OrdinaryStandards.Family.separated}
   \leanok
-  \uses{lem:sf_span,prop:ss_character,thm:kw_parameter}
+  \uses{lem:sf_span,lem:sf_series,lem:gc_from_pairs,prop:ss_character,thm:kw_parameter}
   Assume the smaller induction comparison, the two standard module
   presentations, and membership of the residual characters in their
-  block span. For actual normalized inductions in the registered
-  finite length category closed under subobjects, the outputs are
+  block span. Assume finite length in the smaller induction category.
+  On the full target group suppose the smooth tower representatives
+  belong to the character category, closed under subobjects. Assume
+  the character laws and identify each normalized induction with
+  its tower representative. Then the outputs are
   irreducible, with label $w(x)\star r(y)$. Two outputs are isomorphic
   exactly when the two pairs of inputs coincide.
 \end{proposition}
@@ -42,8 +63,12 @@ packet after the simplicity and counting arguments.
   In the basis of the linear factor the source coefficient at $(i,j)$
   is the product of its two evaluated coordinates. Apply the ordinary
   transfer formula to the actual Levi actions. Substituting the smaller
-  comparison leaves one target basis vector. Additivity and independence
-  give simplicity and an intertwiner with that target. The two
+  comparison leaves one target basis vector. Use the validity
+  witness of the induction block in Lemma~\ref{lem:gc_from_pairs}
+  and apply Lemma~\ref{lem:sf_series} to the representative.
+  The given isomorphism identifies its trace with the trace of the
+  induction. Lemma~\ref{lem:ss_positive} gives simplicity and
+  an intertwiner with the target. The two
   constituent maps and the join are injective. Compose the intertwiners
   to get the assertion for the actual actions.
 \end{proof}

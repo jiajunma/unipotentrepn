@@ -25,23 +25,23 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 membership of compact averages, independently of all trace identities. -/
 structure CharacterTests where
   tests : TestsAt b hAtlas t h
-  averages : ∀ [LocalAssumptions (core b)],
+  averages : ∀ [LocalAssumptions (core D)],
     testConvention b hAtlas t h (actualChoices b) tests
 
 variable (c : CycleDataAt b hAtlas t h) (w : CharacterTests b hAtlas t h)
 
 def charactersAt : Set CharacterModel :=
-  {Q | ∃ (a : LocalAssumptions (core b)),
+  {Q | ∃ (a : LocalAssumptions (core D)),
     letI := a
     Q ∈ characterSet b hAtlas t h (actualChoices b) w.tests}
 
-theorem charactersAt_eq [a : LocalAssumptions (core b)] :
+theorem charactersAt_eq [a : LocalAssumptions (core D)] :
     charactersAt b hAtlas t h w = characterSet b hAtlas t h (actualChoices b) w.tests := by
   ext R
   exact ⟨fun ⟨_,r⟩ ↦ r,fun r ↦ ⟨a,r⟩⟩
 
 /-- The very same single-group character problems, now with their actual group topologies. -/
-theorem forget_characters [LocalAssumptions (core b)] :
+theorem forget_characters [LocalAssumptions (core D)] :
     CharacterModel.toNuclearModel '' charactersAt b hAtlas t h w = tracesAt b hAtlas t h w.tests := by
   rw [charactersAt_eq,tracesAt_eq,character_image]
 

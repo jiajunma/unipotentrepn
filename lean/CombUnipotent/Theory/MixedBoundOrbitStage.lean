@@ -17,7 +17,7 @@ open MvPolynomial
 
 open GoodCoinvariant MixedParameter GoodSiegel.Data
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (m : GoodSiegel.Data b r)
+  {b : Catalog D M} {r : M.Registered} (m : GoodSiegel.Data b r)
   (k : Key) (t : AtGroup (model b k))
 
 

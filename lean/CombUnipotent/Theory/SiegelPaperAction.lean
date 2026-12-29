@@ -27,7 +27,7 @@ open GoodIntegral
 namespace GoodSiegel
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (m : Data b r)
+  {b : Catalog D M} {r : M.Registered} (m : Data b r)
 
 namespace Row
 variable {m} {xs : DualPart} {s : Kind} {z : Signs}

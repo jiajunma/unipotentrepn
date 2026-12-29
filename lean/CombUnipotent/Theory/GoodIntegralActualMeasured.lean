@@ -18,7 +18,7 @@ variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoi
 open SiegelRegistered (reduced trim)
 attribute [local instance] SiegelRegistered.assumptions
 
-variable [LocalAssumptions (core b)]
+variable [LocalAssumptions (core D)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
   [LocalAssumptions (trim (scope b hAtlas t h F))]
@@ -27,7 +27,7 @@ variable [LocalAssumptions (core b)]
 def Assembly.chart (i : Index (forms b).stages) :=
   let m := base b hAtlas t h F i
   let u := (F i).u
-  on_registry (forms b) (listed b hAtlas t h F) (registered b hAtlas) (lie b t) (howe b hAtlas t h F)
+  on_registry (forms b) (listed b hAtlas t h F) (registered b hAtlas) (lie b t) (registered b hAtlas)
     (groups b t h) (e.fixed b hAtlas t h F) i.p i.hd
     ((comparison_of_endpoint b hAtlas t h F i (e.compact i)).fixed_chart m u
       (fixed_cells m u) (e.once i) (fun p ↦ (forms b).covers p))
@@ -52,6 +52,6 @@ theorem Assembly.measured : e.Measured b hAtlas t h F := by
   apply FixedCells.readings m u (fixed_cells m u) (e.once i) (fun p ↦ (forms b).covers p)
     ((forms b).cycles i.p.tail)
   exact on_registry_history (forms b) (listed b hAtlas t h F) (registered b hAtlas) (lie b t)
-    (howe b hAtlas t h F) (e.fixed b hAtlas t h F) i.p.tail
+    (registered b hAtlas) (e.fixed b hAtlas t h F) i.p.tail
 
 end BMSZ.Theory.GoodIntegral.Actual

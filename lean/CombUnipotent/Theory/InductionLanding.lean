@@ -16,7 +16,7 @@ open scoped ComplexConjugate
 open _root_.ILS FinalTwist MeasureTheory
 open Analysis.StarExact Analysis.QuotientDual Topology
 
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} {xs : DualPart} {s : Kind}
   {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
 open PacketWeight
 open Counting.Continuation
@@ -53,7 +53,6 @@ def Agrees (x : L.model.U) (v : C.Residual xs s z) (y : R) : Prop :=
 
 def Covers := ∀ x y, ∃ v, d.Agrees x v y
 
-omit [LocalAssumptions D] in
 theorem delta (x : L.model.U) (y : R) :
     d.value x y = Finsupp.single (d.model.join (d.left x,d.right y)) 1 := by
   rw [value,d.model.join_irr,Module.Basis.repr_self]

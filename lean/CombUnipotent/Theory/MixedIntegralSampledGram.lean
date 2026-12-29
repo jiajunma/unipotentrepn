@@ -29,13 +29,13 @@ open GoodIntegral
 namespace GoodSiegel.Data
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (m : Data b r)
+  {b : Catalog D M} {r : M.Registered} (m : Data b r)
 
 open MixedParameter MeasureTheory
 
 variable {f : Key → Bool} {k : Key} {L : A.Linear}
   {F : TypeAPacket.Linear.Family L} {d : Segment.Data F}
-  {p : Flag (enlarged b) k} (H : Direct (enlarged b) (registration r) f k d p)
+  {p : Flag (enlarged b) k} (H : Direct (enlarged b) r f k d p)
   (x : Paints k) {Y : Action (M.G k.s k.z)}
 
 open MixedIntegral.ElementaryTensor
@@ -48,7 +48,7 @@ set_option maxHeartbeats 1400000 in
 normalized induction. Samples are values of its actual sections. -/
 def SampledGram : Prop :=
   ∀ (J : Type) [Fintype J] (z : J → Y.V),
-    let K := Flag.compactGroup (position (enlarged b) (registration r) f k)
+    let K := Flag.compactGroup (position (enlarged b) r f k)
     ∃ n : ℕ, n ≤ Module.finrank ℝ (J × J → ℂ) + 1 ∧
       ∃ (w : Fin n → ℝ) (g : Fin n → K),
         (∀ i, 0 < w i) ∧ ∑ i, w i = (Measure.haar (G := K)).real Set.univ ∧

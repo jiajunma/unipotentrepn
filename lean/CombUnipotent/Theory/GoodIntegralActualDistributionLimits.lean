@@ -33,9 +33,8 @@ theorem order_domains :
     let E := orderInputs b hAtlas t h c w r χ
     E.principalGroups = ∅ ∧ E.scalarSeries = ∅ ∧ E.siegel = ∅ ∧
     E.germs = ∅ ∧ E.matchedModels = ∅ ∧ E.expansionModels = ∅ ∧ E.topFamilies = ∅ ∧
-    E.regularModels = (singleInputs b hAtlas t h c w r).regularModels ∧
-    E.smoothCategories = (singleInputs b hAtlas t h c w r).smoothCategories :=
-  ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
+    E.regularModels = (singleInputs b hAtlas t h c w r).regularModels :=
+  ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 theorem order_recover (a : LocalAssumptions (orderInputs b hAtlas t h c w r χ))
     (j : orderTraces (beforeAmbients b hAtlas t h c w r) χ) (l : SingleAt b hAtlas t h c w) :

@@ -26,14 +26,14 @@ theorem not_exceptional (hn : ¬Fits k.xs k.s k.z) : ¬Exceptional k.xs k.s := b
   intro he
   exact hn (fits_balanced k.orbit k.form (by rw [he.1]; rfl))
 
-variable [LocalAssumptions (core b)]
+variable [LocalAssumptions (core D)]
     (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (F : Choices (forms b).stages)
     [LocalAssumptions (trim (scope b hAtlas t h F))]
     (e : Assembly b hAtlas t h F) (f : Key → Bool)
 
 def Exterior : Prop :=
-  MixedParameter.Boundary (MixedParameter.scope (output b hAtlas t h F) (howe b hAtlas t h F)) k
-    ((MixedParameter.charts (output b hAtlas t h F) (howe b hAtlas t h F) f).Unip k.xs k.s k.z)
+  MixedParameter.Boundary (MixedParameter.scope (output b hAtlas t h F) (registered b hAtlas)) k
+    ((MixedParameter.charts (output b hAtlas t h F) (registered b hAtlas) f).Unip k.xs k.s k.z)
 
 def EmptyAt : Prop :=
   let P := Special (underlying b) k.orbit k.form

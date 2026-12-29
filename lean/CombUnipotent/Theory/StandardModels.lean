@@ -39,7 +39,7 @@ inductive Models (u : AmbientInduction D C h z L) : Prop where
       {a₀ : PureSections C' u.bad st}
       {G M : Type} [Group G] [Group M] {i : G →* T.G s z}
       {b : StandardSections u a₀ (C.Residual xs s z) (C.Unip xs s z) M i}
-      (d : Single b) (ht : twists (good xs s) s = 1)
+      (base : st.p.target.category.FiniteLength) (d : Single b) (ht : twists (good xs s) s = 1)
       (hc : Connected D (C.Unip xs s z) xs s z .I)
       (hr : Connected D (C.Residual xs s z) (good xs s) s (reduced xs s z) .I)
   | double {P : WallProduct} {q : Standards P} {T' : Tower} {C' : Charts T'}
@@ -48,7 +48,7 @@ inductive Models (u : AmbientInduction D C h z L) : Prop where
       {M : Type} [Group M] {A : Stage} {w : Position C A s z}
       {p : Sheet D (C.Unip xs s z)} {r : Sheet D (C.Residual xs s z)}
       {b : StandardSections u a₀ r.sub p.sub M (specialMap w)}
-      (d : Both p r b) (ht : twists (good xs s) s = 2)
+      (base : st.p.target.category.FiniteLength) (d : Both p r b base) (ht : twists (good xs s) s = 2)
       (hc : Connected D p.sub xs s z .I)
       (hr : Connected D r.sub (good xs s) s (reduced xs s z) .I)
   | oriented {P : WallProduct} {q : Standards P} {T' : Tower} {C' : Charts T'}
@@ -57,16 +57,16 @@ inductive Models (u : AmbientInduction D C h z L) : Prop where
       {M : Type} [Group M] {A : Stage} {w : Position C A s z}
       {p : Sheet D (C.Unip xs s z)} {a : p.system.Oriented}
       {b : StandardSections u a₀ (C.Residual xs s z) {y // a.first y} M (specialMap w)}
-      (d : Oriented p a b) (ht : TwoOrbits xs s)
+      (base : st.p.target.category.FiniteLength) (d : Oriented p a b base) (ht : TwoOrbits xs s)
       (hc : Connected D {y // a.first y} xs s z .I)
       (hr : Connected D (C.Residual xs s z) (good xs s) s (reduced xs s z) .I)
       (len : ∀ x v, GoodCoinvariant.Length b.mixed.p.target.category (b.ind x v))
 
 theorem Models.blocks (d : Models u) : BlockData.Models u := by
   cases d with
-  | direct m ht hc hr => exact .direct (StandardSections.direct _ m) ht hc hr
-  | double m ht hc hr => exact .double (StandardSections.double _ m) ht hc hr
-  | oriented m ht hc hr len => exact .oriented (StandardSections.oriented _ m) ht hc hr len
+  | direct base m ht hc hr => exact .direct (StandardSections.direct _ m base) ht hc hr
+  | double base m ht hc hr => exact .double (StandardSections.double _ base m) ht hc hr
+  | oriented base m ht hc hr len => exact .oriented (StandardSections.oriented _ base m) ht hc hr len
 
 namespace Models
 variable {Q : ParabolicFamily D C h z L} (m : Models Q.ambient)
