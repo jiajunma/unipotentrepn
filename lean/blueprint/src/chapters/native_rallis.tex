@@ -2519,3 +2519,103 @@ of coinvariants have the Hausdorff quotient topology.
   and evaluate them at the vector being estimated. For the local
   bound replace $t$ by $-t$ on the same one-parameter subgroup.
 \end{proof}
+
+\section{Recovering the compact smooth topology}
+
+\begin{lemma}[Finite tests by compact words]
+  \label{lem:native_rallis_compact_tests}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.CompactProduct, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.Tested, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.Tested.base}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.Tested.mono, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.Tested.add, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.Tested.mul}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.Tested.pre}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.Tested.zero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.Tested.sum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.Tested.sum_apply}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.Tested.dominates}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.axes, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.compact_test, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.laplace_test}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.split_test}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.first_test, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.toTangent_surjective}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.axis_commutator, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.product_test}
+  \leanok
+  \uses{thm:native_rallis_split_bound}
+  Let $p$ be the norm used in the preceding estimate. A function
+  $f$ is tested by compact words if $f(x)$ is bounded by a fixed
+  constant times a common bound for finitely many $p(Tx)$, where
+  $T$ ranges over products of the $D_{a_i}$ including the identity.
+  For every such $T$ and every $X$ in the real Lie algebra,
+  $x\mapsto p(TD_Xx)$ is tested by compact words.
+\end{lemma}
+\begin{proof}
+  \leanok
+  These bounds are stable under finite sums and precomposition by
+  a compact generator. The compact Laplacian thus has a finite test.
+  The split estimate and the trace expansion of $X$ prove the claim
+  for the identity word. For the induction step write
+  $TD_aD_X=TD_XD_a+TD_{[a,X]}$. Both terms use shorter words to
+  the left of the arbitrary derivative. The bracket identity here
+  is for the weakly differentiated action on the actual cover.
+\end{proof}
+
+\begin{theorem}[Compact smooth topology]
+  \label{thm:native_rallis_compact_topology}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.compact_next}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.weak_on, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.motion_derivative, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.compact_word}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.compact_topology}
+  \leanok
+  \uses{lem:native_rallis_cofinal,lem:native_rallis_compact_tests}
+  For a Casselman--Wallach source, a continuous Hilbert norm
+  with a continuous translation bound, local translation estimate
+  and bounded signed Casimir recovers the original topology by
+  compact differentiation.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the controlled Hilbert seminorms admitting finite compact tests.
+  By the preceding lemma the same tests bound their first derivatives
+  after enlarging the finite list. Taking a sum of squares gives the
+  required single member of the family. Differential cofinality now
+  applies. Weak regularity gives strong difference quotient limits
+  on the compact lines, and the scalar derivative identifies each
+  limit with the prescribed operator. The tests are consequently
+  words for the original compact action.
+\end{proof}
+
+\begin{lemma}[Density and the two smooth topologies]
+  \label{lem:native_rallis_paired_topologies}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.flip_pair, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.inner_preserved, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.metric_pair}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.dual_injective, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.dual_dense}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.of_realization}
+  \leanok
+  \uses{thm:native_rallis_compact_topology,lem:native_rallis_dual_estimates}
+  Let $E,H$ be a genuine contragredient pair. Given a continuous
+  realization $B(x,y)=\langle v(y),j(x)\rangle$ with $j$ injective
+  and dense and the bounds on its norm as above with exact
+  translation cost, the map $v$ is injective and dense and both
+  compact smooth topologies agree with the given ones.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Nondegeneracy gives injectivity. Polarization gives the compact
+  adjoint relation from norm invariance. Apply finite kernel matching
+  to the transposed pairing using admissibility of $H$. The vectors
+  $x$ for which $j(x)$ belongs to $v(H)$ are dense in $E$, which
+  proves density in the common space. Transfer the norm estimates
+  and apply the topology theorem separately to each representation.
+\end{proof}
+
+\begin{lemma}[Completion of the first source]
+  \label{lem:native_rallis_source_placement}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.complete_form, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.realize_norm}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.RallisRange.SourceNorms.placement}
+  \leanok
+  \uses{lem:native_rallis_casimir}
+  There is a Hilbert space $Q$ and an injective continuous map
+  $j:E\to Q$ of dense image with the specified translation and
+  Casimir bounds, and a continuous seminorm $p$ on $H$ with
+  $|B(x,y)|\le\|j(x)\|p(y)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Bound the pairing by a product of continuous seminorms. Choose
+  the invariant majorant with bounded Casimir for the first seminorm
+  and absorb its comparison constant in the second. Complete the
+  inner product space in this norm. Equality of the induced norm
+  with the majorant gives continuity from the original topology.
+\end{proof}
