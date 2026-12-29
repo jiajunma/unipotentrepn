@@ -16,6 +16,16 @@ theorem defect_le_iff {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [Co
   rw [Subgroup.closure_le, Set.singleton_subset_iff]
   exact Iff.rfl
 
+theorem defect_normal {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) (p h : L) (hz : neutralExp D h ∈ Subgroup.center G)
+    (hu : neutralExp D p ∈ Subgroup.center G) :
+    (defectGroup D p h).Normal := by
+  apply Subgroup.normal_of_le_center
+  rw [defectGroup, Subgroup.closure_le]
+  rintro x hx
+  rw [Set.mem_singleton_iff.mp hx, neutralDefect]
+  exact (Subgroup.center G).mul_mem hz ((Subgroup.center G).inv_mem hu)
+
 theorem defect_inverse_group {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) (p h : L) :
     defectGroup D p h = defectGroup D h p := by
