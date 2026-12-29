@@ -10,7 +10,7 @@ open Theory
 variable {S A : ClassicalGroup} (P : SchrödingerPair S A)
 
 /-- A singleton scope for the registered closure statement. -/
-def howeData : LocalData where
+noncomputable def howeData : LocalData where
   howePairs := {P.howePair}
 
 theorem howe_scope (Q : GoodCoinvariant.Pair) : Q ∈ P.howeData.howePairs ↔ Q = P.howePair :=
