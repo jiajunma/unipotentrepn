@@ -618,6 +618,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | FP5R | d576dd04cd | 2 | 10 | Fresh checks after CW5 changed the Scalar and RealPermutation dependencies. All ten affected FP5 declarations were replayed. PairTrans is independent. The general existence problem remains open. |
 | FP6 | 133eb32c76 | 3 | 3 | Finite length from a finite-dimensional subspace detecting every proper interval, explicit simple layers and labelled series from covers for arbitrary complex algebras. The real application needs descent of the two actions and a detecting subspace. |
 | FP7 | 3ecac07a9f | 2 | 3 | Every layer inherits operator relations. The compact differential test passes to any joint factor by extension of the functional. Finite-dimensional modules have a finite generating set. Admissibility for arbitrary quotients remains to be verified. |
+| FP8 | 12f62673de | 2 | 6 | Both descended actions and their compatibility on arbitrary joint layers. Every finite-dimensional layer is the joint module of an actual Harish-Chandra pair, preserving simplicity. Arbitrary infinite-dimensional layers still require admissibility and finite generation. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
