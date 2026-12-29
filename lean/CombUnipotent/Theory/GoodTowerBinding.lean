@@ -42,7 +42,6 @@ def bind (W : Tensors T) (C : Charts T) (D : LocalData) : LocalData := {D with
 instance boundAssumptions [h : LocalAssumptions D] : LocalAssumptions (W.bind C D) where
   __ := h
   przebinda r hr := h.przebinda r hr.1
-  jointHowe r hr := h.jointHowe r hr.1
 
 theorem bound_iff :
     RegisteredRow (W.bind C D) t ↔ RegisteredRow D t ∧ W.Assigned C t := by

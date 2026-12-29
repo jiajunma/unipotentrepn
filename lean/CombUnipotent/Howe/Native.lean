@@ -1,7 +1,7 @@
 import CombUnipotent.Howe.Quotients
 import CombUnipotent.Howe.Strict
 import CombUnipotent.Analysis.NativeAdmissible
-import CombUnipotent.Analysis.NativeTheta
+import CombUnipotent.Analysis.NativePair
 
 /-!
 # Compact coefficients for the normalized classical pair
