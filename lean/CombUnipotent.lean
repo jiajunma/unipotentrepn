@@ -2349,6 +2349,10 @@ import CombUnipotent.Theory.JAMSUnitaryPhase
 import CombUnipotent.Theory.JAMSUnitaryProjection
 import CombUnipotent.Theory.JAMSUnitarySpans
 import CombUnipotent.Theory.JAMSWeakDerivative
+import CombUnipotent.Theory.JAMSPathCategory
+import CombUnipotent.Theory.JAMSPathExistence
+import CombUnipotent.Theory.JAMSPathIdentities
+import CombUnipotent.Theory.JAMSPathOperator
 import CombUnipotent.Theory.JAMSLinearAnnihilator
 import CombUnipotent.Theory.JAMSLinearMaximal
 import CombUnipotent.Theory.JAMSSpecialCriterion
