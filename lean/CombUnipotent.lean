@@ -3438,6 +3438,7 @@ import CombUnipotent.Theory.MixedParameterPartner
 import CombUnipotent.Theory.MixedParameterPlainLevi
 import CombUnipotent.Theory.MixedParameterPullback
 import CombUnipotent.Theory.MixedParameterQuaternionAction
+import CombUnipotent.Theory.MixedParameterQuaternionParts
 import CombUnipotent.Theory.MixedParameterQuaternionLine
 import CombUnipotent.Theory.MixedParameterRealLine
 import CombUnipotent.Theory.MixedParameterRemainder
@@ -4125,6 +4126,7 @@ import CombUnipotent.Theory.GoodOscillatorTangent
 import CombUnipotent.Theory.GoodOscillatorTransport
 import CombUnipotent.Theory.GoodOscillatorTranspose
 import CombUnipotent.Theory.GoodOscillatorTriangle
+import CombUnipotent.Theory.GoodOscillatorTangentMatrix
 import CombUnipotent.Theory.GoodOscillatorUniversal
 import CombUnipotent.Theory.GoodOscillatorWeakAction
 import CombUnipotent.Theory.GoodOscillatorWeakCategory
