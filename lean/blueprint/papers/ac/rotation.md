@@ -2,6 +2,8 @@
 
 [AC companion](README.md) · [#496](https://github.com/jiajunma/unipotentrepn/issues/496) · [The rectangular graph](rectangular.md) · [The polynomial realization](passage.md) · [JAMS 3.6, 5.2 and 11.8](https://doi.org/10.1090/jams/1082)
 
+## GR1. The parity obstruction at complementary ranks
+
 Use a balanced first deletion in $C$ or $M$, so $d=1$. Keep $n,r,k,l,P,Q,Z,T$ from GP1 and let $2\ell$ be the defining dimension **two** deletions below the target. By H2,
 $$
                     \ell=n-r-1 .
