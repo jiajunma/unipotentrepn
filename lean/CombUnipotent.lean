@@ -865,6 +865,15 @@ import CombUnipotent.Symmetric.MarkedLinearFrame
 import CombUnipotent.Symmetric.MarkedUnitaryFrame
 import CombUnipotent.Symmetric.MarkedSignatureSubgroup
 import CombUnipotent.Symmetric.MarkedCoverSubgroup
+import CombUnipotent.Symmetric.MarkedTransport
+import CombUnipotent.Symmetric.MarkedLinearScale
+import CombUnipotent.Symmetric.MarkedLinearTransport
+import CombUnipotent.Symmetric.MarkedUnitaryScale
+import CombUnipotent.Symmetric.MarkedRelabel
+import CombUnipotent.Symmetric.MarkedHermitianSigns
+import CombUnipotent.Symmetric.MarkedUnitaryTransport
+import CombUnipotent.Symmetric.MarkedConjugate
+import CombUnipotent.Symmetric.MarkedSheetTransport
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
@@ -5355,6 +5364,10 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.SlotInduction
+import CombUnipotent.Howe.CreationOperators
+import CombUnipotent.Howe.SchwartzGrades
+import CombUnipotent.Howe.SlotEvaluation
 import CombUnipotent.Howe.OneGrade
 import CombUnipotent.Howe.Bidegree
 import CombUnipotent.Howe.WeightSelection

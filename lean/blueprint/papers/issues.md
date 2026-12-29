@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 12 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 81 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 83 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -51,7 +51,7 @@ statement and a check of its hypotheses at each use.
 | BSP | P1 | [#94](https://github.com/jiajunma/unipotentrepn/issues/94) | Specialize a finitely generated algebra over a minimal component and detect a nonempty open set | — |
 | BGS | P1 | [#95](https://github.com/jiajunma/unipotentrepn/issues/95) | Descend finite matrix cocycles over an algebraic closure to a basis over the generic field | [#88](https://github.com/jiajunma/unipotentrepn/issues/88) |
 | BOF | P1 | [#103](https://github.com/jiajunma/unipotentrepn/issues/103) | Construct a polynomial frame on a nonempty open set from closed-fibre cocycle identities | [#94](https://github.com/jiajunma/unipotentrepn/issues/94), [#95](https://github.com/jiajunma/unipotentrepn/issues/95) |
-| TY | P1 | [#9](https://github.com/jiajunma/unipotentrepn/issues/9) | Prove the type A Cartan decomposition, unitary reduction and recursive unitarity | [#67](https://github.com/jiajunma/unipotentrepn/issues/67), [#79](https://github.com/jiajunma/unipotentrepn/issues/79), [#80](https://github.com/jiajunma/unipotentrepn/issues/80), [#90](https://github.com/jiajunma/unipotentrepn/issues/90), [#92](https://github.com/jiajunma/unipotentrepn/issues/92), [#96](https://github.com/jiajunma/unipotentrepn/issues/96), [#98](https://github.com/jiajunma/unipotentrepn/issues/98) |
+| TY | P1 | [#9](https://github.com/jiajunma/unipotentrepn/issues/9) | Prove the type A Cartan decomposition, unitary reduction and recursive unitarity | [#67](https://github.com/jiajunma/unipotentrepn/issues/67), [#79](https://github.com/jiajunma/unipotentrepn/issues/79), [#80](https://github.com/jiajunma/unipotentrepn/issues/80), [#90](https://github.com/jiajunma/unipotentrepn/issues/90), [#92](https://github.com/jiajunma/unipotentrepn/issues/92), [#96](https://github.com/jiajunma/unipotentrepn/issues/96), [#98](https://github.com/jiajunma/unipotentrepn/issues/98), [#104](https://github.com/jiajunma/unipotentrepn/issues/104) |
 | MPF | P1 | [#73](https://github.com/jiajunma/unipotentrepn/issues/73) | Construct the continuous determinant square root on positive frames | — |
 | MPS | P1 | [#74](https://github.com/jiajunma/unipotentrepn/issues/74) | Realize the metaplectic double cover on the original symplectic group | [#73](https://github.com/jiajunma/unipotentrepn/issues/73) |
 | MPB | P1 | [#75](https://github.com/jiajunma/unipotentrepn/issues/75) | Lift the two symplectic block actions to the metaplectic group | [#73](https://github.com/jiajunma/unipotentrepn/issues/73), [#74](https://github.com/jiajunma/unipotentrepn/issues/74) |
@@ -158,3 +158,4 @@ The deductions in [#66](https://github.com/jiajunma/unipotentrepn/issues/66) ret
 | TYCROSS | P1 | [#92](https://github.com/jiajunma/unipotentrepn/issues/92) | Compute the type A cross action on ordinary and genuine torus characters | [#80](https://github.com/jiajunma/unipotentrepn/issues/80), [#90](https://github.com/jiajunma/unipotentrepn/issues/90) |
 | TYDIAG | P1 | [#96](https://github.com/jiajunma/unipotentrepn/issues/96) | Identify numbered type A Cartan tori inside the actual standard matrix groups | [#80](https://github.com/jiajunma/unipotentrepn/issues/80), [#90](https://github.com/jiajunma/unipotentrepn/issues/90) |
 | TYTRANS | P1 | [#98](https://github.com/jiajunma/unipotentrepn/issues/98) | Classify the permutations between adapted type A Cartan frames | [#96](https://github.com/jiajunma/unipotentrepn/issues/96) |
+| TYNORM | P1 | [#104](https://github.com/jiajunma/unipotentrepn/issues/104) | Recover type A eigenline permutations and the real Weyl group from the matrix normalizer | [#98](https://github.com/jiajunma/unipotentrepn/issues/98) |

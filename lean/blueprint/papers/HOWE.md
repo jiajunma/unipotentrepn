@@ -230,3 +230,10 @@ apply to either compact action in the [corrected phases](../../CombUnipotent/How
 The remaining comparison for [#63](https://github.com/jiajunma/unipotentrepn/issues/63)
 is with the Schwartz grades, their covering characters and the lower
 degree terms of the opposite infinitesimal action.
+
+The [creation operators](../../CombUnipotent/Howe/CreationOperators.lean)
+and [slot induction](../../CombUnipotent/Howe/SlotInduction.lean) give
+[equality with the Schwartz grades](../../CombUnipotent/Howe/SchwartzGrades.lean)
+of the Rallis ladder, including degree zero. The second map from the
+same slot is [evaluation](../../CombUnipotent/Howe/SlotEvaluation.lean)
+on the polarization. Both identifications are uniform in the dimension.
