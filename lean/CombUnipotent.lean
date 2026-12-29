@@ -5418,6 +5418,7 @@ import CombUnipotent.Orbit.ParabolicMaximal
 import CombUnipotent.Orbit.ParabolicLeadingOpen
 import CombUnipotent.Howe.Compression
 import CombUnipotent.Howe.Cyclic
+import CombUnipotent.Howe.Consequences
 import CombUnipotent.Howe.Lowest
 import CombUnipotent.Howe.ReverseMaps
 import CombUnipotent.Howe.Propagation
