@@ -55,6 +55,15 @@ theorem even_after_center {G : Type*} [Group G] [TopologicalSpace G] {L : Type*}
     ((quotient_injective D (Subgroup.center G) le_rfl).mpr le_rfl)]
   simp only [EvenOrbit, Represents, horb]
 
+theorem quotient_compatibility_lift {G : Type*} [Group G] [TopologicalSpace G] {L : Type*}
+    [ComplexLie L] [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] (N : Subgroup G)
+    [N.Normal] (hN : N ≤ Subgroup.center G) (hd : IsDiscrete (N : Set G)) {H : Type*} [Group H]
+    [TopologicalSpace H] {M : Type*} [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M)
+    (φ : G →* H) (hn : N ≤ φ.ker) (A : L →ₗ[ℂ] M) (hc : ExpCompatible D E φ A) :
+    ExpCompatible (quotientData D N hN hd) E (QuotientGroup.lift N φ hn) A := by
+  intro x
+  exact hc x
+
 theorem central_cover_lift_unique {G : Type*} [Group G] [TopologicalSpace G] {L : Type*}
     [ComplexLie L] [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] (N : Subgroup G)
     [N.Normal] [PreconnectedSpace G] {H : Type*} [Group H] (φ ψ : G ⧸ N →* H)

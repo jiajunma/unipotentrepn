@@ -21,6 +21,14 @@ theorem tower_ker {G : Type*} [Group G] (N P : Subgroup G) [N.Normal] [P.Normal]
     (QuotientGroup.map N P (MonoidHom.id G) hNP).ker = P.map (QuotientGroup.mk' N) := by
   exact QuotientGroup.ker_map N P (MonoidHom.id G) hNP
 
+theorem tower_adj_compat {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] (N : Subgroup G) [N.Normal]
+    (hN : N ≤ Subgroup.center G) (hd : IsDiscrete (N : Set G)) (P : Subgroup G) [P.Normal]
+    (hP : P ≤ Subgroup.center G) (hz : IsDiscrete (P : Set G)) (hNP : N ≤ P) (y : G ⧸ N) :
+    (quotientData D P hP hz).adj ((QuotientGroup.map N P (MonoidHom.id G) hNP) y) = (quotientData D N hN hd).adj y := by
+  obtain ⟨g, rfl⟩ := QuotientGroup.mk'_surjective N y
+  rfl
+
 theorem tower_period_lift {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] (N : Subgroup G) [N.Normal]
     (hN : N ≤ Subgroup.center G) (hd : IsDiscrete (N : Set G)) (P : Subgroup G) [P.Normal]

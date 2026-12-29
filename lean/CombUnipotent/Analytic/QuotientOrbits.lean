@@ -19,6 +19,25 @@ theorem quotient_even_orbit {G : Type*} [Group G] [TopologicalSpace G] {L : Type
     fun e => quotient_orbit_range D N hN e
   simp only [EvenOrbit, Represents, horb]
 
+theorem quotient_orbit_iff {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] (N : Subgroup G) [N.Normal]
+    (hN : N ≤ Subgroup.center G) (hd : IsDiscrete (N : Set G)) [PreconnectedSpace G] [T2Space G]
+    {p : L} (hp : PrincipalGenerators p) {O : Set L} {h e f : L} (r : Represents D O h e f) :
+    AnalyticOrbit (quotientData D N hN hd) p O ↔ defectGroup D p h ≤ N := by
+  letI : IsClosed (N : Set G) := N.isClosed_of_isDiscrete hd
+  letI : PreconnectedSpace (G ⧸ N) :=
+    (QuotientGroup.mk'_surjective N).denseRange.preconnectedSpace
+      (QuotientGroup.continuous_mk (N := N))
+  have r' : Represents (quotientData D N hN hd) O h e f :=
+    ⟨r.1, r.2.trans (quotient_orbit_range D N hN e).symm⟩
+  rw [analytic_orbit_spec (quotientData D N hN hd) hp r',
+    analytic_equation (quotientData D N hN hd) p
+      (show SemisimpleElement h from neutral_span r.1),
+    defect_le_iff D N p h]
+  unfold killsDefect neutralDefect
+  rw [← div_eq_mul_inv]
+  exact QuotientGroup.eq_iff_div_mem (N := N)
+
 theorem quotient_orbit_lifts {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] (N : Subgroup G) [N.Normal]
     (hN : N ≤ Subgroup.center G) (hd : IsDiscrete (N : Set G)) {p : L} {O : Set L}

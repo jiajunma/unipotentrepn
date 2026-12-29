@@ -19,6 +19,12 @@ theorem quotient_integral_iff {G : Type*} [Group G] [TopologicalSpace G] {L : Ty
     (period_pullback D (quotientData D N hN hd) (QuotientGroup.mk' N)
       (LinearMap.id : L →ₗ[ℂ] L) (fun _ => rfl) p x)
 
+theorem quotient_defect_map {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] (N : Subgroup G) [N.Normal]
+    (hN : N ≤ Subgroup.center G) (hd : IsDiscrete (N : Set G)) (p h : L) :
+    defectGroup (quotientData D N hN hd) p h = (defectGroup D p h).map (QuotientGroup.mk' N) := by
+  exact (defect_group_map D (quotientData D N hN hd) (QuotientGroup.mk' N) LinearMap.id (fun _ => rfl) p h).symm
+
 theorem quotient_defect_central {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] (N : Subgroup G) [N.Normal]
     (hN : N ≤ Subgroup.center G) (hd : IsDiscrete (N : Set G)) [PreconnectedSpace G] {p h : L}
@@ -29,5 +35,23 @@ theorem quotient_defect_central {G : Type*} [Group G] [TopologicalSpace G] {L : 
       (QuotientGroup.continuous_mk (N := N))
   exact (defect_central_iff (quotientData D N hN hd) hp hs).trans
     (defect_central_iff D hp hs).symm
+
+theorem quotient_noncentral_obstruction {G : Type*} [Group G] [TopologicalSpace G] {L : Type*}
+    [ComplexLie L] [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] (N : Subgroup G)
+    [N.Normal] (hN : N ≤ Subgroup.center G) (hd : IsDiscrete (N : Set G)) {p h : L}
+    (hp : PrincipalGenerators p) (hn : ¬ EvenWeights h) :
+    ¬ AnalyticallyEven (quotientData D N hN hd) p h := by
+  intro he
+  exact hn (analytic_even (quotientData D N hN hd) hp he)
+
+theorem quotient_spectrum_obstruction {G : Type*} [Group G] [TopologicalSpace G] {L : Type*}
+    [ComplexLie L] [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] (N : Subgroup G)
+    [N.Normal] (hN : N ≤ Subgroup.center G) (hd : IsDiscrete (N : Set G)) {p x : L}
+    (hp : PrincipalGenerators p) (hx : AnalyticallyIntegral (quotientData D N hN hd) p x) {v : L}
+    (hv : v ≠ 0) {a : ℂ} (ha : ⁅x, v⁆ = a • v) :
+    ∃ n : ℤ, a = (n : ℂ) := by
+  refine period_integral_quotient D N hN hp ?_ hv ha
+  rw [periodDefect, ← div_eq_mul_inv, ← QuotientGroup.eq_iff_div_mem (N := N)]
+  simpa [neutralExp, quotientData, quotientExp, map_mul, map_inv] using hx.2
 
 end BMSZ.Counting.Analytic
