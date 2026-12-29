@@ -183,3 +183,11 @@ import CombUnipotent.Orbit.Eigenflag.PolynomialSection
 import CombUnipotent.Orbit.Eigenflag.FamilyMinor
 import CombUnipotent.Orbit.Eigenflag.PlaneLimit
 import CombUnipotent.Orbit.Eigenflag.NegativeFrame
+import CombUnipotent.Orbit.Eigenflag.LimitChain
+import CombUnipotent.Orbit.Eigenflag.LimitNull
+import CombUnipotent.Orbit.Eigenflag.LimitIntersection
+import CombUnipotent.Orbit.Eigenflag.GapChoice
+import CombUnipotent.Orbit.Eigenflag.OppositeLimit
+import CombUnipotent.Orbit.Eigenflag.CartanFrame
+import CombUnipotent.Orbit.Eigenflag.StableLimit
+import CombUnipotent.Orbit.Eigenflag.StableCount

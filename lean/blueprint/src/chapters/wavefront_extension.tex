@@ -2144,3 +2144,89 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   Each frame separately already has at least that many columns,
   independent at zero, so the two special planes coincide.
 \end{proof}
+
+\subsection{Identifying the special flag}
+\begin{lemma}
+  \label{lem:eigenflag_null_limit}
+  \lean{BMSZ.Orbit.Eigenflag.negative_chain, BMSZ.Orbit.Eigenflag.direction_on_kernel, BMSZ.Orbit.Eigenflag.negative_pairing, BMSZ.Orbit.Eigenflag.negative_first_level}
+  \lean{BMSZ.Orbit.Eigenflag.negative_null_zero, BMSZ.Orbit.Eigenflag.negative_null_one, BMSZ.Orbit.Eigenflag.negative_null_lift}
+  \lean{BMSZ.Orbit.Eigenflag.negative_deep, BMSZ.Orbit.Eigenflag.negative_intersection}
+  \leanok
+  \uses{lem:eigenflag_tails,lem:eigenflag_level_form}
+  Let $Q$ be the special negative plane for $x+sH$.
+  If $P\subset D_2$, then $Q\subset D_2$. At either
+  exceptional gap each $z\in Q$ has a lift $x^ju=z$
+  with $\beta(u,u)=0$, and $Q\cap P\subset D_{j+2}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By stabilization take $y,w$ with $xy=Hz+z$ and
+  $xw=Hy+y$. If $P\subset D_2$, then
+  $\ker x\subset P^\perp$ and $H(\ker x)\subset P$.
+  Thus $z=xy-Hz$ belongs to $D_2$.
+  For $j=0$ the form is symmetric and
+  $B(z,z)=B(z,xy)-B(z,Hz)=0$.
+  For $j=1$ put $p=Hz$ and choose $b\in P^\perp$ with
+  $xb=p$ by the lift condition. Pairing the second
+  coefficient relation with $z$ gives
+  \[
+    B(z,y)=B(Hz,y)=B(xb,y)=B(xy,b)=B(z,b),
+  \]
+  where the middle equality uses symmetry of $\beta$.
+  Take $u=y-b$.
+
+  Now suppose also $z\in P$, so $xy=2z$. This gives
+  $z\in D_2$ in the first case. In the second, for
+  every $v\in D_2$ the second coefficient relation gives
+  $B(v,y)=B(Hv,y)$. This vanishes since $Hv,xy\in P$
+  and the lifts of $P$ are mutually orthogonal for $\beta$.
+  Thus $y$ is in the radical and $2z\in D_3$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_opposite_limit}
+  \lean{BMSZ.Orbit.Eigenflag.opposite_unique, BMSZ.Orbit.Eigenflag.has_opposite, BMSZ.Orbit.Eigenflag.negative_in_gap}
+  \lean{BMSZ.Orbit.Eigenflag.opposite_limit, BMSZ.Orbit.Eigenflag.opposite_plane_iff}
+  \leanok
+  \uses{lem:eigenflag_null_limit,thm:eigenflag_regular,def:eigenflag_opposite,thm:eigenflag_count}
+  For every flag over a top matrix and every parameter
+  direction at that flag the special negative plane is
+  precisely the opposite choice.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each flag has a unique opposite $R$. In the ordinary
+  case $P=R=D_2$, so $Q\subset R$. In a gap take $z\in Q$.
+  If $z\in P$, it belongs to $D_{j+2}\subset R$ by
+  Lemma~\ref{lem:eigenflag_null_limit}. Otherwise the null
+  lift generates a flag over $D_{j+2}$ different from $P$,
+  necessarily $R$. Hence again $Q\subset R$.
+  Equality follows from the dimension calculation and
+  characterizes the limit by Theorem~\ref{thm:eigenflag_regular}.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:eigenflag_stable}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_negative, BMSZ.Orbit.Eigenflag.cartan_frame, BMSZ.Orbit.Eigenflag.cartan_limit}
+  \lean{BMSZ.Orbit.Eigenflag.stable_limit, BMSZ.Orbit.Eigenflag.stable_limit_iff, BMSZ.Orbit.Eigenflag.stable_criterion}
+  \lean{BMSZ.Orbit.Eigenflag.stable_count, BMSZ.Orbit.Eigenflag.stable_cycle_count}
+  \leanok
+  \uses{thm:eigenflag_opposite_limit,lem:eigenflag_cartan,cor:eigenflag_term,thm:eigenflag_frame}
+  For $x\in\mathfrak p$ apply $A\mapsto-\theta(A)$
+  to the pencil. The flags $P$ for which the new positive
+  plane specializes to $P$ form exactly $F_L(x)$.
+  In particular the number of such flags times $m(E)$
+  gives the coefficient in Corollary~\ref{cor:eigenflag_term}.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The positive eigenspace of $-\theta(A)$ is the $L$-image
+  of the negative eigenspace of $A$. Applying the normalized
+  involution $S$ to the frame and using $S$ on its source
+  gives a frame specializing to the inclusion of $LQ$.
+  The preceding theorem identifies $Q$ independently of $H$,
+  which exists by Theorem~\ref{thm:eigenflag_frame}.
+  Apply Theorem~\ref{thm:eigenflag_fixed}. This counts special
+  flags. The comparison with lengths of modules on the branches
+  is a separate step.
+\end{proof}
