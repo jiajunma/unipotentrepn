@@ -29,4 +29,12 @@ theorem slot_column_unique {f : Family} {n : ℕ} {i j l : Fin n} (he : ∀ H : 
     (regularDiagonal f n).val i i - (regularDiagonal f n).val l l at h
   exact sub_right_inj.mp h
 
+theorem slotProbe_rev {n : ℕ} (i a : Fin n) :
+    slotProbe i a.rev = -slotProbe i a := by
+  have h₁ : a.rev = i ↔ a = i.rev := by
+    constructor <;> intro h <;> simpa only [Fin.rev_rev] using congrArg Fin.rev h
+  have h₂ : a.rev = i.rev ↔ a = i := by
+    constructor <;> intro h <;> simpa only [Fin.rev_rev] using congrArg Fin.rev h
+  simp only [slotProbe, h₂, h₁, neg_sub]
+
 end BMSZ.Theory.Paper.JAMS.Family
