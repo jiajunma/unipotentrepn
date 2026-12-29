@@ -128,6 +128,15 @@ import CombUnipotent.LeviExtension.LiftLieSpan
 import CombUnipotent.LeviExtension.LiftCompact
 import CombUnipotent.LeviExtension.LiftOrbits
 import CombUnipotent.LeviExtension.LatticeFamily
+import CombUnipotent.LeviExtension.LineEvaluation
+import CombUnipotent.LeviExtension.LineGeneration
+import CombUnipotent.LeviExtension.LineHull
+import CombUnipotent.LeviExtension.LineColumns
+import CombUnipotent.LeviExtension.LineFibre
+import CombUnipotent.LeviExtension.LineBlocks
+import CombUnipotent.LeviExtension.LineResidue
+import CombUnipotent.LeviExtension.LineCoordinates
+import CombUnipotent.LeviExtension.LineFamily
 import CombUnipotent.LeviExtension.SectionMarked
 import CombUnipotent.LeviExtension.NecessarySum
 import CombUnipotent.LeviExtension.SectionCriterion
