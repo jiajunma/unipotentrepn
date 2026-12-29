@@ -6844,6 +6844,14 @@ import CombUnipotent.AC.ReesFibre
 import CombUnipotent.AC.ReesPreimage
 import CombUnipotent.AC.ReesIterated
 import CombUnipotent.AC.ReesIdentification
+import CombUnipotent.AC.OrbitKernels
+import CombUnipotent.AC.OrbitKernelImage
+import CombUnipotent.AC.OrbitCokernel
+import CombUnipotent.AC.OrbitReading
+import CombUnipotent.AC.OrbitImage
+import CombUnipotent.AC.OrbitQuotient
+import CombUnipotent.AC.OrbitConnecting
+import CombUnipotent.AC.OrbitOpenIndex
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
