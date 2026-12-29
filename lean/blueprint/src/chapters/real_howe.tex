@@ -1493,3 +1493,146 @@ Casselman--Wallach source in the target smooth category.
   and smooth categories have not changed. Reconstruct the
   original lists and specialize the two application theorems.
 \end{proof}
+
+\section{Paired quotients of the oscillator}
+
+In the convention of Howe, Theorems~1 and~1A, the two factors are
+outputs of an intertwiner on the oscillator. Put the target first
+as in the action on $W$. We prove the paired Hom assertion of
+\texttt{Tpf-smooth} directly on the completed tensor product.
+
+\begin{lemma}[Separation on the completed product]
+  \label{lem:hw_pair_detect}
+  \lean{BMSZ.Howe.Tensor.uniform_scalar, BMSZ.Howe.Tensor.contract, BMSZ.Howe.Tensor.contract_pure, BMSZ.Howe.Tensor.slice, BMSZ.Howe.Tensor.slice_pure, BMSZ.Howe.Tensor.slice_map, BMSZ.Howe.Tensor.finite_map, BMSZ.Howe.Tensor.slice_swap, BMSZ.Howe.Tensor.swap_map, BMSZ.Howe.Tensor.right_average, BMSZ.Howe.Tensor.detect}
+  \leanok
+  Let $E,F$ be complex Fréchet spaces. Suppose a compact group
+  with separating finite coefficients acts strongly continuously
+  on $F$ and the finite compact convolutions have finite rank.
+  The slices $1\widehat\otimes L$ for $L\in F'$ separate points
+  of $E\widehat\otimes F$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use transposition and the tensor unit to construct the slice.
+  If all slices kill $z$, expansion in a basis of the range shows
+  that $(1\widehat\otimes B)z=0$ for every continuous finite rank
+  operator $B$ on $F$. The compact average on the right of the
+  completion agrees with the tensor of the average. Indeed the
+  operators agree on elementary tensors by integration after every
+  continuous functional. Test the compact orbit of $z$ by a
+  continuous functional. All its integrals against finite
+  coefficients vanish, so Stone--Weierstrass gives zero at the
+  identity. Separation on the completion gives $z=0$.
+\end{proof}
+
+\begin{lemma}[Simultaneous finite columns]
+  \label{lem:hw_pair_columns}
+  \lean{BMSZ.Theory.GoodCoinvariant.Pair.reverse, BMSZ.Theory.GoodCoinvariant.Pair.Slices, BMSZ.Theory.GoodCoinvariant.Pair.Slices.flip, BMSZ.Theory.GoodCoinvariant.Pair.Slices.Nonzero, BMSZ.Theory.GoodCoinvariant.Pair.Slices.Kills, BMSZ.Theory.GoodCoinvariant.Pair.Slices.flip_nonzero, BMSZ.Theory.GoodCoinvariant.Pair.Slices.target_act, BMSZ.Theory.GoodCoinvariant.Pair.Slices.source_act, BMSZ.Theory.GoodCoinvariant.Pair.Slices.subMul, BMSZ.Theory.GoodCoinvariant.Pair.Column.forward, BMSZ.Theory.GoodCoinvariant.Pair.Column.finiteTarget, BMSZ.Theory.GoodCoinvariant.Pair.Column.bilateral, BMSZ.Theory.GoodCoinvariant.Pair.Column.flip, BMSZ.Theory.GoodCoinvariant.Pair.Column.flip_bilateral, BMSZ.Theory.GoodCoinvariant.Pair.BilateralDegrees, BMSZ.Theory.GoodCoinvariant.Pair.reverse_lower, BMSZ.Theory.GoodCoinvariant.Pair.BilateralDegrees.flip, BMSZ.Theory.GoodCoinvariant.Pair.Slices.ker_closed, BMSZ.Theory.GoodCoinvariant.Pair.Slices.kills_lower, BMSZ.Theory.GoodCoinvariant.Pair.Slices.detects, BMSZ.Theory.GoodCoinvariant.Pair.Slices.first, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.forward_average, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.Harmonics.bilateral_column, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.bilateral_degrees}
+  \leanok
+  \uses{def:hw_columns,thm:hw_harmonics}
+  On every normalized pair one can choose the first surviving
+  column for two families of mutually transposed slices. Both
+  compact operators can be transferred to the corresponding smooth
+  factors with the forward action and have finite rank there.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Keep the two finite coefficients in the construction of the
+  harmonic column. Inversion preserves the finite translation
+  condition. Apply compact admissibility after Haar inversion.
+  The average in the oscillator and the one on the corresponding
+  factor belong to the closed span of simultaneous translates.
+  Take the first degree seen by either family. Closedness of the
+  kernels for fixed functionals kills the earlier translates and
+  density supplies a surviving column. Interchanging the factors
+  exchanges the two column operators and preserves lower degrees.
+\end{proof}
+
+\begin{theorem}[The graph argument for slices]
+  \label{thm:hw_pair_compression}
+  \lean{BMSZ.Theory.GoodCoinvariant.Pair.Slices.atVector, BMSZ.Theory.GoodCoinvariant.Pair.Slices.spans, BMSZ.Theory.GoodCoinvariant.Pair.Slices.separates, BMSZ.Theory.GoodCoinvariant.Pair.Slices.transfer_target, BMSZ.Theory.GoodCoinvariant.Pair.Slices.transfer_source, BMSZ.Theory.GoodCoinvariant.Pair.Slices.same_source, BMSZ.Theory.GoodCoinvariant.Pair.Slices.finite_column, BMSZ.Theory.GoodCoinvariant.Pair.Slices.target_range, BMSZ.Theory.GoodCoinvariant.Pair.Slices.same_target, BMSZ.Theory.GoodCoinvariant.Pair.BilateralDegrees.multiplicity, BMSZ.Theory.GoodCoinvariant.Pair.Slices.pairedImage, BMSZ.Theory.GoodCoinvariant.Pair.Slices.mem_pairedImage, BMSZ.Theory.GoodCoinvariant.Pair.Slices.pairedImage_ne_top, BMSZ.Theory.GoodCoinvariant.Pair.Slices.target_relation}
+  \leanok
+  \uses{lem:hw_pair_columns,lem:hw_multiplicity,thm:hw_graph}
+  For simple factors with separating continuous duals, the
+  nonzero families are proportional for fixed factors. Two
+  families sharing one simple factor give a nonzero proper closed
+  invariant relation between the other factors with both
+  projections nonzero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The reverse slices span a dense subspace by simplicity. The
+  transpose identity therefore detects a functional from the
+  corresponding slice on $W$. Transfer the two compact operators
+  using the closed span of translates. If the value at the
+  distinguished vector vanishes for one family, cyclic generation
+  forces the compressed functional to vanish. Hence the same
+  evaluation vanishes for the other family.
+  The image of the column is the range of the finite operator
+  on the target by the other cyclic generation condition.
+  A singular linear combination on this common image proves
+  proportionality. For different targets compress the closed
+  image of the simultaneous slices into the image of the common
+  column. This finite dimensional image cannot contain a pair
+  with exactly one nonzero coordinate. The relation is proper.
+\end{proof}
+
+\begin{theorem}[The paired smooth Hom space]
+  \label{thm:hw_pair_hom}
+  \lean{BMSZ.Theory.GoodCoinvariant.Pair.Paired, BMSZ.Theory.GoodCoinvariant.Pair.PairedHowe, BMSZ.Theory.GoodCoinvariant.Pair.Slices.evaluate, BMSZ.Theory.GoodCoinvariant.Pair.Slices.of_map, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.tensor_detect, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.pairedSlices, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.paired_nonzero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.paired_multiple, BMSZ.Theory.GoodCoinvariant.Pair.BilateralDegrees.target_iso, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.paired_target, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.paired_source, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.paired_multiplicity, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.paired_howe}
+  \leanok
+  \uses{lem:hw_pair_detect,thm:hw_pair_compression,thm:hw_strict}
+  Let $X$ and $Y$ be simple Casselman--Wallach representations
+  on the actual source and target covers of a normalized pair.
+  The continuous intertwiners $W\to Y\widehat\otimes X$ have
+  dimension at most one. In case of occurrence either partner
+  determines the other up to continuous equivariant isomorphism.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Contract a given map on either side. Evaluation on elementary
+  tensors proves the transpose and covariance identities by
+  density. The first lemma detects nonzero maps and equality
+  up to a scalar. Apply the preceding theorem and strictness of
+  the two projections, first in the given order and then in
+  the reverse order.
+\end{proof}
+
+\begin{corollary}[The graph on paired labels]
+  \label{cor:hw_pair_labels}
+  \lean{BMSZ.Theory.GoodCoinvariant.Pair.Paired.transport, BMSZ.Howe.SmoothTower.paired, BMSZ.Howe.SmoothTower.paired_iff, BMSZ.Howe.SmoothTower.paired_target_unique, BMSZ.Howe.SmoothTower.paired_source_unique, BMSZ.Howe.SmoothTower.pairedSources, BMSZ.Howe.SmoothTower.pairedTargets, BMSZ.Howe.SmoothTower.pairedGraph, BMSZ.Howe.SmoothTower.pairedGraph_iff}
+  \leanok
+  \uses{thm:hw_pair_hom,thm:st_labels,thm:st_tower}
+  In every real tower the paired occurrence relation gives a
+  bijection between its two projections. The relation on tags of
+  actual smooth representations agrees with paired occurrence
+  for those representations.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Transport the intertwiner along the two isomorphisms with the
+  chosen representatives. Use the separation of labels and the
+  two uniqueness assertions. Choosing the witness in each
+  projection now gives mutually inverse functions.
+\end{proof}
+
+\begin{proposition}[Contraction with a specified smooth dual]
+  \label{prop:hw_pair_contraction}
+  \lean{BMSZ.Howe.Tensor.dual, BMSZ.Howe.Tensor.slice_pair, BMSZ.Howe.Tensor.continuous_contraction, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.dual_action, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.contracted_continuous, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.contracted, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.contracted_value, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.contracted_detects, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.contracted_nonzero, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.contracted_injective, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.paired_related}
+  \leanok
+  \uses{thm:hw_pair_hom}
+  Given a smooth contragredient pairing $J$ between $X$ and $U$,
+  contraction sends paired maps injectively to the joint maps
+  $U\times W\to Y$ of JAMS~\S3.4. If $U$ is simple, paired
+  occurrence of $X,Y$ gives the joint relation for $U,Y$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Extend $J$ to the completed tensor product of its arguments.
+  Reassociate $(Y\widehat\otimes X)\widehat\otimes U$ and slice
+  by that one functional. This proves joint continuity.
+  Adjointness gives covariance. Annihilation by all contractions
+  forces each reverse slice to be zero by nondegeneracy of $J$.
+  Use the transpose identity and separation to recover the original
+  value. Apply this argument to a difference of maps for injectivity.
+\end{proof}

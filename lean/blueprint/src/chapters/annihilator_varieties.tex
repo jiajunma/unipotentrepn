@@ -3068,3 +3068,55 @@
   growth estimate combine generation with the height estimate
   and cyclic growth. Apply the upper bound on the slice.
 \end{proof}
+
+\begin{lemma}[Perturbing a wall]
+  \label{lem:av_wall_coroot}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.intoBorel, BMSZ.Counting.Continuation.AV.Flag.fixedBorel, BMSZ.Counting.Continuation.AV.Flag.fixedKernel, BMSZ.Counting.Continuation.AV.Flag.cartan_commutes, BMSZ.Counting.Continuation.AV.Flag.fixed_le, BMSZ.Counting.Continuation.AV.Flag.fixed_solvable, BMSZ.Counting.Continuation.AV.Flag.fixed_cartan, BMSZ.Counting.Continuation.AV.Flag.projection_kills, BMSZ.Counting.Continuation.AV.Flag.in_fixed, BMSZ.Counting.Continuation.AV.Flag.fixed_eigen, BMSZ.Counting.Continuation.AV.Flag.fixed_positive, BMSZ.Counting.Continuation.AV.Flag.Roots.annihilates, BMSZ.Counting.Continuation.AV.Flag.Roots.chamber_step}
+  \leanok
+  \uses{def:av_highest,lem:av_gen_two}
+  Suppose some positive root vanishes on $H$ in the Cartan.
+  Among those roots there is a $\beta$ whose coroot evaluates
+  nonnegatively on all of them.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Inside the Borel take the centralizer of $H$ and intersect
+  it with the kernel of the Cartan projection. The latter
+  intersection contains the vanishing positive root spaces.
+  It is stable under the centralizer, a solvable Lie algebra.
+  Lie's theorem gives a common eigenline. Its Cartan weight
+  $\beta$ is nonzero, since a vector centralizing the Cartan
+  belongs to the Cartan, where the projection is injective.
+  Thus $\beta$ is positive and $\beta(H)=0$. Every positive
+  root vector centralizing $H$ kills this line by the weight
+  equation. Conversely the raising operator for $\beta$ kills
+  each of those vectors. Their weights on the coroot of
+  $\beta$ are therefore nonnegative integers by the
+  primitive vector theorem for $\mathfrak{sl}_2$.
+\end{proof}
+
+\begin{theorem}[Height and growth without root geometry]
+  \label{thm:av_absolute_height}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.wallsAt, BMSZ.Counting.Continuation.AV.Flag.Roots.dilate, BMSZ.Counting.Continuation.AV.Flag.Roots.fewer_walls, BMSZ.Counting.Continuation.AV.Flag.Roots.positive_cartan, BMSZ.Counting.Continuation.AV.Flag.Roots.height_all, BMSZ.Counting.Continuation.AV.Flag.Roots.dimension_bound, BMSZ.Counting.Continuation.AV.Flag.Roots.equality_of_slices, BMSZ.Counting.Continuation.AV.Flag.Roots.first_of_slices}
+  \leanok
+  \uses{lem:av_wall_coroot,prop:av_height,prop:av_linked,lem:av_first_orbital}
+  Every flag with the specified root pairs has a positive
+  direction and satisfies the height bound (\#144). Every
+  cyclic highest quotient satisfies the dimension inequality.
+  With the slice hypothesis, if its annihilator variety is an
+  orbit closure then the cyclic support has half its dimension.
+  For a nonzero generator the leading-term result then needs
+  only the additional graded input \#175.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Start at zero. At each step take a large positive real
+  multiple of the current element and add the coroot supplied
+  by the lemma. The previously positive real parts remain
+  positive. Each vanishing root now takes a nonnegative integer
+  value, and $\beta$ takes value two. The set of zeros decreases
+  strictly. Rescale once it is empty. The same construction
+  works when the root system is empty. Apply the spectral
+  height bound and the direct generation theorem in the
+  dimension and first term comparisons.
+\end{proof}

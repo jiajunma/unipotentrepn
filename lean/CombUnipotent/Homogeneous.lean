@@ -217,3 +217,11 @@ import CombUnipotent.Homogeneous.PaintDescent
 import CombUnipotent.Homogeneous.PaintZeroStep
 import CombUnipotent.Homogeneous.PaintCharacters
 import CombUnipotent.Homogeneous.PaintRecursion
+import CombUnipotent.Homogeneous.FixedTransport
+import CombUnipotent.Homogeneous.FixedCharacters
+import CombUnipotent.Homogeneous.PaintSpace
+import CombUnipotent.Homogeneous.PaintStart
+import CombUnipotent.Homogeneous.PaintLift
+import CombUnipotent.Homogeneous.RecursiveCycle
+import CombUnipotent.Homogeneous.GeometricCycle
+import CombUnipotent.Homogeneous.Corollary824
