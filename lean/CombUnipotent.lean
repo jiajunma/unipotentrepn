@@ -551,6 +551,12 @@ import CombUnipotent.CountingProof.CompactRestriction
 import CombUnipotent.CountingProof.CompactRotation
 import CombUnipotent.CountingProof.SymplecticAction
 import CombUnipotent.CountingProof.MetaplecticGroup
+import CombUnipotent.CountingProof.NeutralOperators
+import CombUnipotent.CountingProof.NeutralNilpotent
+import CombUnipotent.CountingProof.NeutralDescent
+import CombUnipotent.CountingProof.NeutralDefect
+import CombUnipotent.CountingProof.NeutralCorrection
+import CombUnipotent.CountingProof.NeutralSimilarity
 import CombUnipotent.CountingProof.RootReflections
 import CombUnipotent.CountingProof.RootBlocks
 import CombUnipotent.CountingProof.IntegralRoots

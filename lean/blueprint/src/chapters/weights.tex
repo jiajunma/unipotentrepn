@@ -113,6 +113,76 @@ string. In the transposed diagram $\mu$ it is a column.
   $e=a$ or $e=1-a$ works, precisely the uniform parity criterion.
 \end{proof}
 
+\subsection{Comparison of arbitrary neutral elements}
+
+\begin{lemma}[The two root operators]
+  \label{lem:neutral_nilpotent}
+  \lean{BMSZ.Counting.Neutral.Triple, BMSZ.Counting.Neutral.triple_or_trivial, BMSZ.Counting.Neutral.ofTriple, BMSZ.Counting.Neutral.difference}
+  \lean{BMSZ.Counting.Neutral.difference_apply, BMSZ.Counting.Neutral.difference_zero, BMSZ.Counting.Neutral.difference_bracket, BMSZ.Counting.Neutral.onMaps}
+  \lean{BMSZ.Counting.Neutral.commute_power, BMSZ.Counting.Neutral.nilpotent_of_commutator, BMSZ.Counting.Neutral.raising_nilpotent, BMSZ.Counting.Neutral.lowering_nilpotent}
+  \leanok
+  Let $(H,E,F)$ satisfy $[E,F]=H$, $[H,E]=2E$, $[H,F]=-2F$
+  on a finite dimensional complex space $V$. This includes the
+  zero representation. Both $E$ and $F$ are nilpotent. Two such
+  triples on $V,W$ induce a triple on $\operatorname{Hom}(V,W)$
+  by $X\cdot T=X_WT-TX_V$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expanding the brackets gives the three identities on the space of
+  maps. For $[H,X]=cX$ and $c\ne0$, each nonzero $X^r$ is an
+  eigenvector of $[H,-]$ of eigenvalue $rc$. These eigenvalues are
+  distinct, so finite dimension forces some power to vanish.
+\end{proof}
+
+\begin{lemma}[Shortening the lowering string]
+  \label{lem:neutral_descent}
+  \lean{BMSZ.Counting.Neutral.pow_step, BMSZ.Counting.Neutral.raise_string, BMSZ.Counting.Neutral.adjust, BMSZ.Counting.Neutral.adjust_highest}
+  \lean{BMSZ.Counting.Neutral.adjust_shortens, BMSZ.Counting.Neutral.highest_and_lowest}
+  \lean{BMSZ.Counting.Neutral.defect_power, BMSZ.Counting.Neutral.defect_level}
+  \lean{BMSZ.Counting.Neutral.injective_of_restriction, BMSZ.Counting.Neutral.correction_injective, BMSZ.Counting.Neutral.adjust_bijective}
+  \uses{lem:neutral_nilpotent}
+  \leanok
+  Suppose $Ex=0$ and $F^{r+1}x=0$, with $r>0$. Then
+  $x'=x-Hx/r$ satisfies $Ex'=0$ and $F^rx'=0$.
+  In the space of maps above this operation preserves invertibility.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Induction gives $EF^{r+1}x=(r+1)F^r(H-r)x$. The relation
+  $[H,E]=2E$ also gives $EHx=0$. Now take an invertible $x=T$
+  and put $a=E_V$, $b=E_W$, $U=F\cdot T$. Then
+  $D=H\cdot T=bU-Ua$ intertwines $a$ and $b$, so
+  \[
+     b^{i+1}U-Ua^{i+1}=(i+1)Da^i .
+  \]
+  Consequently $D$ maps $\ker a\cap\operatorname{im} a^i$ into
+  $\operatorname{im} b^{i+1}$. If $av=0$ and $Tv=Dv/r$,
+  induction gives $v\in\operatorname{im}a^i$ for every $i$, since
+  $T$ identifies the images of corresponding powers. Thus $v=0$.
+  The kernel of $T-D/r$ is $a$-stable. By nilpotence it must vanish,
+  and the two spaces have the same dimension.
+\end{proof}
+
+\begin{proposition}[Simultaneous comparison in the standard representation]
+  \label{prop:neutral_similarity}
+  \lean{BMSZ.Counting.Neutral.descend, BMSZ.Counting.Neutral.intertwine_neutral, BMSZ.Counting.Neutral.neutral_of_ranks}
+  \uses{lem:neutral_descent, lem:jordan_match}
+  \leanok
+  If two such triples have raising operators with equal ranks of
+  all powers, including power zero, there is a linear equivalence
+  intertwining both the raising and the neutral operators.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The rank comparison supplies an invertible map killed by the
+  raising operator on $\operatorname{Hom}(V,W)$. Apply the preceding
+  lemma until the lowering operator also kills the map. The commutator
+  relation then gives the assertion for the neutral operators. This
+  comparison is in the general linear group. It makes no assertion
+  about preserving a form or an orientation.
+\end{proof}
+
 \section{The two Weyl groups of a coset}
 
 \begin{lemma}[Counting (6.10)]
