@@ -4186,3 +4186,99 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   agree over the infinite field $\mathbf C$. The scalar
   variable has order one by its monomial expansion.
 \end{proof}
+
+\section{The branches of the reduced image}
+\label{sec:eigenflag_local_branches}
+
+\begin{lemma}
+  \label{lem:eigenflag_open_graph_inclusion}
+  \lean{BMSZ.Orbit.Eigenflag.geometric_coordinate_family}
+  \lean{BMSZ.Orbit.Eigenflag.open_graph_inclusion}
+  \leanok
+  \uses{thm:eigenflag_completed_geometric_branch,thm:eigenflag_character_fibre,thm:eigenflag_graph_components}
+  Write $D=\mathbf C[[w,s]]$ in the chosen orbit coordinates
+  and scalar. Complete the image on the separating open at
+  the centre. The result injects into the product of copies
+  of $D$ indexed by the admissible planes. The coordinates
+  map to the same variables on each factor and some power
+  of $s$ times the entire product lies in the image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Index the characters above the centre by the planes,
+  using their normalized tensors. The separating tests
+  apply to every one of these planes. The same orbit
+  retraction therefore gives the formal coordinates on all
+  the factors. These functions vanish at the centre and
+  the distinguished variable is nonzero on every factor,
+  as its linear coefficient is one. Apply the finite
+  inclusion comparison to obtain injectivity and the
+  uniform power bound.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_image_graph_inclusion}
+  \lean{BMSZ.Orbit.Eigenflag.image_origin, BMSZ.Orbit.Eigenflag.image_class, BMSZ.Orbit.Eigenflag.image_completion, BMSZ.Orbit.Eigenflag.image_origin_contraction, BMSZ.Orbit.Eigenflag.image_completion_open}
+  \lean{BMSZ.Orbit.Eigenflag.image_graph_inclusion}
+  \leanok
+  \uses{lem:eigenflag_open_graph_inclusion,thm:eigenflag_finite_image_inclusion,thm:eigenflag_localized_completion_equiv}
+  The same inclusion, power bound and coordinate formulas
+  hold for the completion $\widehat Z$ of the full reduced
+  image at its central point.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the translated coordinates the contraction of the
+  origin character is the image of the ideal of the
+  variables. The comparison of completions identifies
+  the class of each ambient polynomial before and after
+  restriction. Choose the finite chart and apply the
+  preceding lemma. The polynomial representing the scalar
+  equals the prescribed scalar coordinate by evaluation
+  on all ambient points. Compose with the comparison
+  isomorphism, using its inverse on numerators in the
+  power bound.
+\end{proof}
+
+\begin{definition}
+  \label{def:eigenflag_graph_family}
+  \lean{BMSZ.Orbit.Eigenflag.GraphFamily}
+  \leanok
+  A family of graphs over the specified coordinates consists
+  of an inclusion into the product of the series rings
+  with a uniform scalar power bound, bijective after
+  inverting the scalar. Its projections are surjective.
+  Their kernels are the distinct minimal primes with zero
+  intersection. A single finite ring map from the series
+  ring is a section of every projection and sends each
+  variable to its specified coordinate.
+\end{definition}
+
+\begin{theorem}
+  \label{thm:eigenflag_local_branches}
+  \lean{BMSZ.Orbit.Eigenflag.graph_family}
+  \lean{BMSZ.Orbit.Eigenflag.local_branches_in_coordinates, BMSZ.Orbit.Eigenflag.local_branches}
+  \lean{BMSZ.Orbit.Eigenflag.local_branch_count}
+  \leanok
+  \uses{lem:eigenflag_image_graph_inclusion,def:eigenflag_graph_family,thm:eigenflag_graph_components,thm:eigenflag_count}
+  Let $\kappa>0$, $\kappa\ge c'_2$, and let $T$ have the
+  induced columns. The completion $\widehat Z$ is a family
+  of graphs indexed by the central flags, over any specified
+  projection onto the orbit directions and the original
+  scalar. Such projections exist. The number of minimal
+  primes is two in the exceptional cases of the flag table
+  and one otherwise.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the component calculation to the preceding inclusion.
+  The orbit and scalar polynomials vanish at the centre,
+  so evaluating series in their completed classes gives
+  the common section. The uniform power bound separates
+  the components over the nonzero scalar and the
+  intersection of the kernels is zero by injectivity.
+  A linear retraction gives the required projection.
+  Finally count the range of the injective kernel map
+  by the central flag formula. This counts minimal primes.
+  The length at specialization requires a further argument.
+\end{proof}

@@ -277,3 +277,10 @@ import CombUnipotent.Orbit.Eigenflag.OrbitBaseProjection
 import CombUnipotent.Orbit.Eigenflag.CompletedBranchModel
 import CombUnipotent.Orbit.Eigenflag.BaseCoordinateClasses
 import CombUnipotent.Orbit.Eigenflag.CompletedGeometricBranch
+import CombUnipotent.Orbit.Eigenflag.GeometricCoordinateFamily
+import CombUnipotent.Orbit.Eigenflag.OpenGraphInclusion
+import CombUnipotent.Orbit.Eigenflag.ImageCompletion
+import CombUnipotent.Orbit.Eigenflag.ImageGraphInclusion
+import CombUnipotent.Orbit.Eigenflag.GraphFamily
+import CombUnipotent.Orbit.Eigenflag.LocalBranches
+import CombUnipotent.Orbit.Eigenflag.LocalBranchCount
