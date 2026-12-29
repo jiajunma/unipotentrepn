@@ -94,4 +94,18 @@ theorem chain_neutral_comparison {V : Type*} [AddCommGroup V] [Module ℂ V] [Fi
   · intro x
     simpa only [hBH, hAH] using hH x
 
+theorem chain_conjugate_triple {V : Type*} [AddCommGroup V] [Module ℂ V] {h e f : Module.End ℂ V}
+    {W : Type*} [AddCommGroup W] [Module ℂ W] (a : V ≃ₗ[ℂ] W) (t : Triple h e f) :
+    Triple (a.conj h) (a.conj e) (a.conj f) := by
+  change Triple (a.lieConj h) (a.lieConj e) (a.lieConj f)
+  rcases t with t | ⟨rfl, rfl, rfl⟩
+  · refine Or.inl ⟨?_, ?_, ?_, ?_⟩
+    · intro hz
+      exact t.h_ne_zero (a.lieConj.injective (hz.trans (map_zero a.lieConj).symm))
+    · rw [← a.lieConj.map_lie, t.lie_e_f]
+    · rw [← a.lieConj.map_lie, t.lie_h_e_nsmul, map_nsmul]
+    · rw [← a.lieConj.map_lie, t.lie_h_f_nsmul]
+      simp only [map_neg, map_nsmul]
+  · exact Or.inr ⟨map_zero a.lieConj, map_zero a.lieConj, map_zero a.lieConj⟩
+
 end BMSZ.Counting.Analytic
