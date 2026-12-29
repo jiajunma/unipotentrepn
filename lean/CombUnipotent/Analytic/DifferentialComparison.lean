@@ -34,6 +34,15 @@ theorem compatible_bracket {G : Type*} [Group G] [TopologicalSpace G] {L : Type*
   rw [hf] at ha
   exact ha.unique he
 
+theorem comparison_center_comap {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
+    [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L →ₗ[ℂ] M)
+    (hc : ExpCompatible D E φ A) [IsTopologicalGroup G] [PreconnectedSpace G] [IsTopologicalGroup H]
+    [PreconnectedSpace H] (ha : Function.Bijective A) :
+    Subgroup.comap φ (Subgroup.center H) = Subgroup.center G := by
+  rw [← kernel_eq_center E, ← kernel_eq_center D]
+  exact adjoint_kernel_comap D E φ A hc ha.1 ha.2
+
 theorem comparison_center_map {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
     [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L →ₗ[ℂ] M)
@@ -69,5 +78,13 @@ theorem stabilizer_comparison {G : Type*} [Group G] [TopologicalSpace G] {L : Ty
   ext g
   change D.adj g x = x ↔ E.adj (φ g) (A x) = A x
   rw [← intertwines_adjoint D E φ A hc g x, hi.eq_iff]
+
+theorem orbit_full_preimage {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
+    [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L →ₗ[ℂ] M)
+    (hc : ExpCompatible D E φ A) (hf : Function.Surjective φ) (hi : Function.Injective A) (x : L) :
+    A ⁻¹' adjointOrbit E (A x) = adjointOrbit D x := by
+  rw [← orbit_image_surjective D E φ A hc hf x]
+  exact Set.preimage_image_eq _ hi
 
 end BMSZ.Counting.Analytic

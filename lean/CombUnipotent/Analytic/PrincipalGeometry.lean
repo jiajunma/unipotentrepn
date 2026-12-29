@@ -19,6 +19,13 @@ theorem witness_lie_equiv {L : Type*} [ComplexLie L] {M : Type*} [ComplexLie M] 
   unfold PrincipalWitness
   rw [map_triple_equiv A p u v, generators_equiv A p, minimal_centralizer_equiv A u]
 
+theorem principal_choice_unique {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] [PreconnectedSpace G]
+    [T2Space G] (hu : UniquePrincipal D) {p u v : L} (w : PrincipalWitness p u v) {q x y : L}
+    (s : PrincipalWitness q x y) :
+    neutralExp D q = neutralExp D p := by
+  exact principal_independent D w.2.1 w.1 s.1 (hu p u v q x y w.1 s.1 w.2.2 s.2.2)
+
 theorem principal_integrality_unique {G : Type*} [Group G] [TopologicalSpace G] {L : Type*}
     [ComplexLie L] [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G]
     [PreconnectedSpace G] [T2Space G] (hu : UniquePrincipal D) {p u v : L}
@@ -36,6 +43,20 @@ theorem principal_aut_fixed {G : Type*} [Group G] [TopologicalSpace G] {L : Type
   exact hu p u v (A p) (A u) (A v) w.1
     ((map_triple_equiv A p u v).2 w.1) w.2.2
     ((minimal_centralizer_equiv A u).2 w.2.2)
+
+theorem unique_principal_reflect {G : Type*} [Group G] [TopologicalSpace G] {L : Type*}
+    [ComplexLie L] [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H]
+    [TopologicalSpace H] {M : Type*} [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M)
+    (φ : G →* H) (A : L ≃ₗ⁅ℂ⁆ M) (hc : ExpCompatible D E φ A.toLieHom.toLinearMap)
+    (hf : Function.Surjective φ) (hu : UniquePrincipal E) :
+    UniquePrincipal D := by
+  intro p u v q x y hpuv hqxy humin hxmin
+  apply orbit_membership_reflect D E φ A.toLieHom.toLinearMap hc hf A.injective
+  exact hu (A p) (A u) (A v) (A q) (A x) (A y)
+    ((map_triple_equiv A p u v).mpr hpuv)
+    ((map_triple_equiv A q x y).mpr hqxy)
+    ((minimal_centralizer_equiv A u).mpr humin)
+    ((minimal_centralizer_equiv A x).mpr hxmin)
 
 theorem unique_principal_push {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}

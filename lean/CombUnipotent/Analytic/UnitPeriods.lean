@@ -34,4 +34,19 @@ theorem unit_exp_zsmul {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [Complet
       unitExp x ^ (-((n + 1 : ℕ) : ℤ))
     rw [neg_smul, natCast_zsmul, zpow_neg, zpow_natCast, hneg, hnat]
 
+theorem unit_exp_full {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R] :
+    Set.range (unitExp : R → Rˣ) ∈ 𝓝 (1 : Rˣ) := by
+  letI : NormedAlgebra ℚ R := NormedAlgebra.restrictScalars ℚ ℂ R
+  have h : HasStrictFDerivAt (NormedSpace.exp : R → R)
+      (↑(ContinuousLinearEquiv.refl ℂ R) : R →L[ℂ] R) 0 :=
+    hasStrictFDerivAt_exp_zero (𝕂 := ℂ)
+  have hr : Set.range (NormedSpace.exp : R → R) ∈ 𝓝 (1 : R) := by
+    rw [← NormedSpace.exp_zero, ← h.map_nhds_eq_of_equiv]
+    exact Filter.range_mem_map
+  have hcont : Tendsto (Units.val : Rˣ → R) (𝓝 (1 : Rˣ)) (𝓝 (1 : R)) :=
+    (Units.continuous_val : Continuous (Units.val : Rˣ → R)).tendsto (1 : Rˣ)
+  refine Filter.mem_of_superset (hcont.eventually hr) ?_
+  rintro u ⟨x, hx⟩
+  exact ⟨x, Units.ext hx⟩
+
 end BMSZ.Counting.Analytic
