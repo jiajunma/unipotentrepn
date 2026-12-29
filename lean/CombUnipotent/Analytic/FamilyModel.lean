@@ -1,6 +1,7 @@
 import CombUnipotent.Analytic.UnitData
 import CombUnipotent.Analytic.LieImages
 import CombUnipotent.Analytic.PrincipalWitness
+import CombUnipotent.Analytic.MatrixGrading
 
 /-! # Finite products of matrix algebras and their unit groups -/
 
