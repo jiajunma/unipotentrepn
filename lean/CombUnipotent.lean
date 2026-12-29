@@ -7787,6 +7787,8 @@ import CombUnipotent.AC.ReesIntertwine
 import CombUnipotent.AC.ReesSliceAlgebra
 import CombUnipotent.AC.ReesOperatorSymbols
 import CombUnipotent.AC.ReesJointSymbols
+import CombUnipotent.AC.ReesOperatorComparison
+import CombUnipotent.AC.ReesEmbeddedComparison
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
