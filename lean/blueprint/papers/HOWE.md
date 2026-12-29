@@ -357,6 +357,16 @@ approximates all compact derivatives together. The resulting
 [range theorem](../../CombUnipotent/Howe/CompactJetRange.lean)
 recovers even weak jets for a unitarizable Casselman–Wallach action.
 
+The [strong derivative equations](../../CombUnipotent/Howe/CompactJetStrong.lean)
+and [all mixed real directions](../../CombUnipotent/Howe/CompactJetDirections.lean)
+give the same space. This proves
+[the stage assertion for Casselman–Wallach actions](../../CombUnipotent/Howe/CompactJetStage.lean).
+It applies to the actual [matrix integral forms](../../CombUnipotent/Howe/CompactJetMetrics.lean)
+and [rows](../../CombUnipotent/Howe/CompactJetRows.lean). The weaker
+hypotheses of the general registered globalization are separate.
+The topology for nonunitary sources is tracked in
+[#219](https://github.com/jiajunma/unipotentrepn/issues/219).
+
 ## Compact invariant generation
 
 The starting point is Tpf-moment and Tpf-fft of the manuscript cited

@@ -341,3 +341,84 @@ A tuple $z$ is a weak jet when
   induces the additive uniformity and has closed range by
   completeness. Evaluation at the empty word gives uniqueness.
 \end{proof}
+
+\begin{theorem}[Strong derivatives in the same completion]
+  \label{thm:ss_strong}
+  \lean{BMSZ.Howe.CompactJet.bridge, BMSZ.Howe.CompactJet.bridge_space, BMSZ.Howe.CompactJet.bridge_eq}
+  \lean{BMSZ.Howe.CompactJet.strong_embedded, BMSZ.Howe.CompactJet.derivative_zero, BMSZ.Howe.CompactJet.axis_derivative}
+  \lean{BMSZ.Howe.CompactJet.StrongJet, BMSZ.Howe.CompactJet.StrongVector, BMSZ.Howe.CompactJet.StrongJet.reindex}
+  \lean{BMSZ.Howe.CompactJet.StrongVector.reindex, BMSZ.Howe.CompactJet.strong_skew, BMSZ.Howe.CompactJet.axes}
+  \lean{BMSZ.Howe.CompactJet.axes_direction, BMSZ.Howe.CompactJet.strong_iff, BMSZ.Howe.CompactJet.vector_iff}
+  \uses{thm:ss_domain,lem:gv_strong}
+  \leanok
+  Write $U$ for the unitary action extending $\pi$ and $g_i(t)$
+  for the lifted compact lines. A tuple $z$ is a weak jet if and
+  only if each orbit $t\mapsto U(g_i(t))z_w$ has strong derivative
+  $z_{i::w}$ at zero. In particular the set of all possible
+  $z_{[]}$ is exactly $jE$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Along a real one-parameter subgroup the scalar derivatives
+  on $E$ hold at every time by translation. Test on the dense
+  set $jE$ and integrate the continuous proposed Hilbert derivative.
+  This proves strong differentiability on the image of $E$,
+  hence for all coordinates of any weak jet by the range theorem.
+  Conversely differentiate the constant inner product of the
+  translates of $jx$ and $z_w$ to obtain the weak equation.
+\end{proof}
+
+\begin{theorem}[Mixed words in all real directions]
+  \label{thm:ss_real}
+  \lean{BMSZ.Howe.CompactJet.Lines, BMSZ.Howe.CompactJet.allLines, BMSZ.Howe.CompactJet.operator_exists}
+  \lean{BMSZ.Howe.CompactJet.derivative, BMSZ.Howe.CompactJet.all_derivatives, BMSZ.Howe.CompactJet.all_jet}
+  \lean{BMSZ.Howe.CompactJet.restrict_axes, BMSZ.Howe.CompactJet.all_iff, BMSZ.Howe.CompactJet.compact_iff_all}
+  \lean{BMSZ.Howe.CompactJet.stage_vectors, BMSZ.Howe.CompactJet.stage, BMSZ.Howe.CompactJet.stage_all}
+  \uses{thm:ss_strong,thm:ss_pair}
+  \leanok
+  Requiring every mixed strong derivative along all continuous
+  real one-parameter subgroups of the full group gives the same
+  subspace of the completion as the compact axes. For every
+  stage with a Casselman--Wallach action and a witness, both
+  the assertion \texttt{GoodSobolev.Vectors} and the compact
+  Sobolev topology hold for the witness itself.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restrict a full tuple by mapping each list of compact indices
+  to its list of real directions. Conversely take the unique
+  antecedent $x$ given by the compact comparison. For each real
+  line the smooth action provides a continuous infinitesimal
+  operator. Apply these operators in the order of the word to
+  $x$ and embed the resulting vectors in the completion.
+  The strong orbit derivative at every time verifies these
+  equations simultaneously. At a stage use the right uniformity
+  and the witness's own completion. This statement uses the
+  Casselman--Wallach hypothesis. The separate globalization
+  assertion for \texttt{GoodGrowth.Regular} is wider.
+\end{proof}
+
+\begin{theorem}[Smooth vectors of the theta quotients]
+  \label{thm:ss_completions}
+  \lean{BMSZ.Howe.SmoothTower.Recovers, BMSZ.Howe.SmoothTower.recovers, BMSZ.Howe.SmoothTower.completion_of_unitary}
+  \lean{BMSZ.Howe.SmoothTower.IntegralModel.metric_vectors, BMSZ.Howe.SmoothTower.stepMetric_vectors, BMSZ.Howe.SmoothTower.Iterates.completion}
+  \lean{BMSZ.Howe.SmoothTower.integral_vectors, BMSZ.Howe.SmoothTower.row_vectors, BMSZ.Howe.SmoothTower.row_completion_of_tests}
+  \lean{BMSZ.Howe.SmoothTower.one_row_completion}
+  \uses{thm:ss_real,thm:st_dual_metric,thm:st_iteration,thm:st_iteration_tests}
+  \leanok
+  The compact and real characterizations hold in the Hilbert
+  spaces for the actual lift of each prescribed invariant form
+  and each twisted row in the growth range. Every integral
+  iterate and every full first row has such a completion.
+  For longer full rows this applies to each invariant form,
+  with existence under the suffix tests.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the unitary form defined by the matrix integral with its
+  chosen Haar measure and the form after the row twist.
+  The smooth category theorem and the unitary comparison for
+  the integral iteration give the hypotheses at any depth,
+  including a zero quotient. On the full tower use its smoothness
+  and, for existence, the first-row theorem or the suffix tests.
+\end{proof}
