@@ -3811,3 +3811,60 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   contradiction. Apply Lemma~\ref{lem:eigenflag_clearing_ideal}
   with $t=rs$.
 \end{proof}
+
+\subsection{The finite inclusion for the actual image}
+\label{sec:eigenflag_image_inclusion}
+
+\begin{lemma}
+  \label{lem:eigenflag_restricted_pullback}
+  \lean{BMSZ.Orbit.Eigenflag.away_numerator, BMSZ.Orbit.Eigenflag.away_comp, BMSZ.Orbit.Eigenflag.finite_over.of_comp, BMSZ.Orbit.Eigenflag.onto_away.of_comp}
+  \lean{BMSZ.Orbit.Eigenflag.onto_away.localize_left}
+  \lean{BMSZ.Orbit.Eigenflag.image_pullback, BMSZ.Orbit.Eigenflag.image_pullback_mk, BMSZ.Orbit.Eigenflag.image_pullback_finite, BMSZ.Orbit.Eigenflag.image_pullback_injective, BMSZ.Orbit.Eigenflag.image_pullback_onto}
+  \lean{BMSZ.Orbit.Eigenflag.restrict_open, BMSZ.Orbit.Eigenflag.onto_away.bijective, BMSZ.Orbit.Eigenflag.restrict_open_apply, BMSZ.Orbit.Eigenflag.finite_restricted_pullback}
+  \leanok
+  Suppose $f:R\to A$ is a homomorphism of affine algebras,
+  $I\subseteq\ker f$ and $r\ker f\subseteq I$. If the map
+  is finite over $D(r)$ and surjective over $D(rs)$, the
+  induced map $(R/I)_r\to A_r$ is finite and injective.
+  After additionally inverting the class of $s$ it is bijective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The localized map factors through $(R/I)_r$ since this
+  holds on ordinary numerators. Generators over the smaller
+  image suffice over the intermediate ring. A kernel element
+  before inverting $r$ is annihilated by $r$, proving the
+  injection. The surjection over $D(rs)$ also factors.
+  Explicitly, for $a/r^n$ choose $b$ with $f(b)=(rs)^m a$,
+  writing $r,s$ also for their images. The class of
+  $b/r^{m+n}$ maps to $s^m a/r^n$. This gives the claimed
+  surjection, and further localization preserves the injection.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_finite_image_inclusion}
+  \lean{BMSZ.Orbit.Eigenflag.projection_pullback, BMSZ.Orbit.Eigenflag.projected_ring, BMSZ.Orbit.Eigenflag.base_to_slice, BMSZ.Orbit.Eigenflag.projected_open, BMSZ.Orbit.Eigenflag.slice_open, BMSZ.Orbit.Eigenflag.open_pullback, BMSZ.Orbit.Eigenflag.projection_pullback_mk}
+  \lean{BMSZ.Orbit.Eigenflag.projected_class, BMSZ.Orbit.Eigenflag.restrict_slice, BMSZ.Orbit.Eigenflag.bijective_over, BMSZ.Orbit.Eigenflag.open_pullback_class, BMSZ.Orbit.Eigenflag.projected_restriction}
+  \lean{BMSZ.Orbit.Eigenflag.finite_image_inclusion}
+  \leanok
+  \uses{thm:eigenflag_finite_top_chart,lem:eigenflag_slice_kernel,thm:eigenflag_slice_away,lem:eigenflag_restricted_pullback}
+  For $T$ with the collapsed induced columns and
+  $\kappa\ge c'_2$, choose $L$ and $r$ as in
+  Theorem~\ref{thm:eigenflag_finite_top_chart}. Pullback
+  from the reduced image to the normalized incidence gives
+  a finite injection
+  \[
+     \mathbf C[Z]_r\longrightarrow A_r .
+  \]
+  It respects every ambient polynomial and becomes an
+  isomorphism upon inverting the original scalar $s$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the full vanishing ideal $I(Z)$ and the pullback from
+  the ambient polynomial ring. The two kernel containments
+  are Lemma~\ref{lem:eigenflag_slice_kernel}. The finite
+  chart theorem gives finiteness before passing to the
+  quotient. Theorem~\ref{thm:eigenflag_slice_away} supplies
+  surjectivity over $D(rs)$. Apply the preceding lemma.
+\end{proof}
