@@ -13,6 +13,18 @@ namespace BMSZ.Counting.Analytic
 open LieModule Module Filter Topology
 open scoped Real
 
+theorem principal_defect_orbit {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) [IsTopologicalGroup G] [PreconnectedSpace G]
+    [T2Space G] {p p' u u' v v' h h' e e' f f' : L} (hp : PrincipalGenerators p) (t : Triple p u v)
+    (s : Triple p' u' v') (hu : u' ∈ adjointOrbit D u) (r : Triple h e f) (r' : Triple h' e' f')
+    (he : e' ∈ adjointOrbit D e) (hw : EvenWeights h) :
+    defectGroup D p' h' = defectGroup D p h := by
+  calc
+    defectGroup D p' h' = defectGroup D p' h := defect_same_orbit D r r' he hw p'
+    _ = defectGroup D p h := by
+      unfold defectGroup
+      rw [defect_choice D hp t s hu h]
+
 theorem kernel_lift_intersection {G : Type*} [Group G] [TopologicalSpace G] {L : Type*}
     [ComplexLie L] [FiniteDimensional ℂ L] (D : ExpData G L) (S : Set (Subgroup G)) (hs : sInf S = ⊥)
     (p : L) {h : L} (hh : SemisimpleElement h) :

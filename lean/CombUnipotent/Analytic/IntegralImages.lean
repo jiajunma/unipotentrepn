@@ -67,6 +67,25 @@ theorem even_image_iff {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [C
     neutralExp E (A h) * (neutralExp E (A p))⁻¹ = 1
   exact mul_inv_eq_one.symm
 
+theorem integral_reflected {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
+    [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L ≃ₗ⁅ℂ⁆ M)
+    (hc : ExpCompatible D E φ A.toLieHom.toLinearMap) (hi : Function.Injective φ) {p x : L}
+    (hx : AnalyticallyIntegral E (A p) (A x)) :
+    AnalyticallyIntegral D p x := by
+  apply (period_trivial_iff D p x).mpr
+  constructor
+  · have h := map_semisimple A.symm.toLieHom A.symm.surjective hx.1
+    change SemisimpleElement (A.symm (A x)) at h
+    rw [A.symm_apply_apply] at h
+    exact h
+  · apply hi
+    calc
+      φ (periodDefect D p x) = periodDefect E (A p) (A x) :=
+        period_image D E φ A.toLieHom.toLinearMap hc p x
+      _ = 1 := ((period_trivial_iff E (A p) (A x)).mp hx).2
+      _ = φ 1 := (map_one φ).symm
+
 theorem even_map_surjective {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
     [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L →ₗ⁅ℂ⁆ M)

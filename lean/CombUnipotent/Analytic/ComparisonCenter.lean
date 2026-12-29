@@ -47,6 +47,19 @@ theorem exp_centralizer_equiv {G : Type*} [Group G] [TopologicalSpace G] {L : Ty
   rw [exp_commute_lines E (φ k) (A x), exp_commute_lines D k x,
     ← intertwines_adjoint D E φ A hc k x, hi.eq_iff]
 
+theorem line_kernel_reflection {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
+    [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L →ₗ[ℂ] M)
+    (hc : ExpCompatible D E φ A) (hi : Function.Injective A) (x : L) :
+    (∀ᶠ z : ℂ in 𝓝 (0 : ℂ), D.exp (z • x) ∈ φ.ker) ↔ x = 0 := by
+  rw [← compatible_kernel_lines D E φ A hc x]
+  constructor
+  · intro h
+    apply hi
+    simpa using h
+  · rintro rfl
+    exact map_zero A
+
 theorem compatible_center_lines {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
     [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
     [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L →ₗ[ℂ] M)
