@@ -1,5 +1,5 @@
 import CombUnipotent.Howe.OrbitControl
-import CombUnipotent.Analysis.NativeRallisLength
+import CombUnipotent.Analysis.NativeSmoothChains
 
 /-!
 # A continuous norm with a bound on the group action

@@ -1,5 +1,5 @@
 import CombUnipotent.LocalAssumptions
-import CombUnipotent.Theory.GoodCoinvariantTower
+import CombUnipotent.Theory.GoodCoinvariantRelation
 
 /-! # Howe and finite length on the tower of actual quotients -/
 
@@ -33,14 +33,6 @@ theorem finite (s : Kind) (z : Signs) (x : M.A) (hx : x ∈ M.valid s z) :
   series (M.atlas s z) (LocalAssumptions.smoothFinite _ (r.categories s z)) x hx
 
 variable (k : M.Stable)
-omit r in
-theorem related (h : (M.tower k).Corresponds s z w x y) :
-    (M.dualPair s z w).Related (M.rep s.dual w x) (M.rep s z y) := by
-  obtain ⟨hp,⟨hx,sx⟩,⟨hy,sy⟩,f⟩ := h
-  have q := Pair.projection (P := M.dualPair s z w) (X := M.rep s.dual w x)
-    ((M.tower k).coinvariants hp hx)
-  exact q.related ((M.atlas s.dual w).member x hx) sx ((M.atlas s z).member y hy) sy f
-
 theorem duality : (M.tower k).HoweDuality where
   target {s z w x y v} h g := by
     obtain ⟨i,hi⟩ := (r.howe h.1).target (related k h) (related k g)

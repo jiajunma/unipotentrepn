@@ -2369,6 +2369,7 @@ import CombUnipotent.Theory.GoodCoinvariantClassification
 import CombUnipotent.Theory.GoodCoinvariantJoint
 import CombUnipotent.Theory.GoodCoinvariantLength
 import CombUnipotent.Theory.GoodCoinvariantQuotient
+import CombUnipotent.Theory.GoodCoinvariantRelation
 import CombUnipotent.Theory.GoodCoinvariantScoped
 import CombUnipotent.Theory.GoodCoinvariantTower
 import CombUnipotent.Theory.TowerFromPairs
@@ -3771,6 +3772,7 @@ import CombUnipotent.Theory.GoodOscillatorTransport
 import CombUnipotent.Theory.GoodOscillatorTranspose
 import CombUnipotent.Theory.GoodOscillatorTriangle
 import CombUnipotent.Theory.GoodOscillatorUniversal
+import CombUnipotent.Theory.GoodOscillatorWeakAction
 import CombUnipotent.Theory.GoodOscillatorWeakCategory
 import CombUnipotent.Theory.GoodOscillatorWords
 import CombUnipotent.Theory.MixedIntegralAction
@@ -5895,7 +5897,6 @@ import CombUnipotent.Analysis.NativePositive
 import CombUnipotent.Analysis.NativeUnitarity
 import CombUnipotent.Analysis.NativePair
 import CombUnipotent.Analysis.NativeOpenQuotient
-import CombUnipotent.Analysis.NativeTheta
 import CombUnipotent.Analysis.NativeOpposite
 import CombUnipotent.Analysis.NativeRight
 import CombUnipotent.Analysis.NativeAverage
@@ -5961,6 +5962,7 @@ import CombUnipotent.Analysis.NativeClosure
 import CombUnipotent.Analysis.NativeLift
 import CombUnipotent.Analysis.NativeRallisFull
 import CombUnipotent.Analysis.NativeRallisPlane
+import CombUnipotent.Analysis.NativeSmoothChains
 import CombUnipotent.Analysis.NativeRallisLength
 import CombUnipotent.Analysis.NativeRallisHowe
 import CombUnipotent.Analysis.NativeRallisZero
