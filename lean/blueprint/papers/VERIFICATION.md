@@ -688,6 +688,8 @@ kind, statement specification, projection owner, type hash and axioms.
 | DUF1 | b66c8b50db | 2 | 5 | For every central parameter, a simple witness containing a nonzero finite Borel-stable subspace has the annihilator of a labelled head in that Weyl orbit. The existence of such witnesses for arbitrary primitive ideals is open. |
 | DUF2 | fb4a9d903f | 4 | 11 | Primitive ideals of finite complex codimension and arbitrary primitive ideals in the abelian case, over every parameter. The five DUF1 declarations were checked again because CW5 changed the imported scalar and centre proofs. Unrestricted Duflo remains open. |
 | DUF4 | 1c6d0f2d2e | 3 | 7 | The Duflo statement at every parameter is equivalent to existence of a simple witness with a nonzero finite Borel space at each primitive ideal. The image of the surviving map at a dominant parameter is exactly the primitive ideals with such a witness. The existence problem remains open. |
+| FP7 | 3ecac07a9f | 2 | 3 | Every layer inherits operator relations. The compact differential test passes to any joint factor by extension of the functional. Finite-dimensional modules have a finite generating set. Admissibility for arbitrary quotients remains to be verified. |
+| FP8 | 12f62673de | 2 | 6 | Both descended actions and their compatibility on arbitrary joint layers. Every finite-dimensional layer is the joint module of an actual Harish-Chandra pair, preserving simplicity. Arbitrary infinite-dimensional layers still require admissibility and finite generation. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
