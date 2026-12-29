@@ -45,18 +45,17 @@ theorem surjective (hg : RootGeometry R) (ho : CentreOrbits R) (ht : InvariantCh
   exact ⟨Φ,Subtype.ext hΦ⟩
 
 variable [H : BMSZ.LocalAssumptions.RootAndCentre R]
-  [C : BMSZ.LocalAssumptions.FiniteCharacters T]
   [V : BMSZ.LocalAssumptions.HighestCharacters Z]
   [E : BMSZ.LocalAssumptions.FunctorTest Z P U c]
-include Z P H C V E
+include Z P H V E
 
 theorem theorem_4_1 (μ : Q.Q) :
     Function.Surjective ((U.product.system c.χ lam).evaluation μ) ∧
       (R.RegularWeight (lam+μ.val) →
         Function.Bijective ((U.product.system c.χ lam).evaluation μ)) := by
-  have sur := U.surjective c lam Z P R.root_geometry H.centre.2 T.invariantCharacters C.orbits
+  have sur := U.surjective c lam Z P R.root_geometry H.centre.2 T.invariantCharacters T.orbit_characters
     (V.tensor P) E.faithful μ
-  exact ⟨sur,fun h ↦ ⟨U.product.injective c lam R.root_geometry H.centre.2 T.invariantCharacters C.orbits
+  exact ⟨sur,fun h ↦ ⟨U.product.injective c lam R.root_geometry H.centre.2 T.invariantCharacters T.orbit_characters
     (fun i ↦ (X.simple i).1) μ h,sur⟩⟩
 
 theorem family : LambdaFamily (U.product.system c.χ lam) (Q.action lam) :=

@@ -12,7 +12,7 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
   {T : Tensors Q} {I : Type} {Y : HighestLabels B I}
 
 
-attribute [local instance] Flag.Roots.centre_input Tensors.finite_input Standards.highest_input
+attribute [local instance] Flag.Roots.centre_input Standards.highest_input
 
 theorem Flag.Roots.Lattice.shift_orbit (Q : R.Lattice) (lam : B.Weight)
     (c : Central R) (p q : Q.Q) :
@@ -36,7 +36,7 @@ no restriction on the simple labels beyond nonvanishing. -/
 theorem shifts_unconditional [Fintype R.weyl] (live : ∀ i, Nontrivial (M i).V) :
     Nonempty (Shifts (chart (P.invariant c lam R.centre_orbits T.invariantCharacters))
       (Q.weights lam)) :=
-  ⟨P.shifts c lam _ R.root_geometry R.centre_orbits T.finite_input.orbits live⟩
+  ⟨P.shifts c lam _ R.root_geometry R.centre_orbits T.orbit_characters live⟩
 
 end Products
 

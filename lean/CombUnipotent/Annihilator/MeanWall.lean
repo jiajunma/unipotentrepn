@@ -34,12 +34,10 @@ end Average
 variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice} {T : Tensors Q}
     {I : Type} {M : I → Fibre D.U}
     [A : BMSZ.LocalAssumptions.RootAndCentre R]
-    [C : BMSZ.LocalAssumptions.FiniteCharacters T]
 
 namespace Products
 variable (P : Products T M) (c : Central R) (lam : B.Weight) (q : Q.Q)
 
-include C in
 theorem wall_mean [Fintype (Q.wall lam q)] (live : ∀ i, Nontrivial (M i).V)
     (x : Coh (P.system c.χ lam)) (hx : x.val q = 0) :
     mean (V := Coh (P.system c.χ lam)) (P.integralAction c lam) (Q.wall lam q).subtype x = 0 := by
@@ -48,7 +46,7 @@ theorem wall_mean [Fintype (Q.wall lam q)] (live : ∀ i, Nontrivial (M i).V)
   let : Fintype (Q.stabilizer lam) := Fintype.ofFinite _
   let w := P.invariant c lam A.centre.2 T.invariantCharacters
   obtain ⟨p,hr,_⟩ := Q.regular lam R.root_geometry
-  have e := (P.shifts c lam w R.root_geometry A.centre.2 C.orbits live).mean_zero
+  have e := (P.shifts c lam w R.root_geometry A.centre.2 T.orbit_characters live).mean_zero
     (Q.free lam R.root_geometry (q := p) hr) q x hx (Q.wallIn lam q) (Q.stabilizes lam q R.root_geometry)
     (fun _ _ h ↦ Subtype.ext (Subtype.ext (congrArg (fun z : Q.stabilizer lam ↦ z.val) h)))
   rw [mean_apply] at e ⊢
@@ -56,7 +54,6 @@ theorem wall_mean [Fintype (Q.wall lam q)] (live : ∀ i, Nontrivial (M i).V)
 
 def evalAt := (chart (P.invariant c lam A.centre.2 T.invariantCharacters)).value q
 
-omit C in
 theorem wall_fixed (g : Q.wall lam q) :
     P.evalAt c lam q ∘ₗ P.integralAction c lam ((Q.wall lam q).subtype g) = P.evalAt c lam q := by
   apply LinearMap.ext

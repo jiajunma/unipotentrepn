@@ -111,12 +111,10 @@ open Counting.Continuation.AV
 variable {D : LieData} {B : Flag D} {R : B.Roots} {I : Type} {Y : HighestLabels B I}
 
 class VermaNumbers (Z : Standards R Y) : Prop where
-  linkage : Z.Linkage
   translation : Z.RegularTranslation
   comparison : Z.BlockComparison
 
 class WallNumbers (Z : Standards R Y) (Q : R.Lattice) : Prop where
-  lifting : Standards.WallLift Q
   column : Z.WallColumn Q
 
 end BMSZ.LocalAssumptions

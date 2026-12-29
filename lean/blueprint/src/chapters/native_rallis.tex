@@ -3290,3 +3290,167 @@ of coinvariants have the Hausdorff quotient topology.
   tensor to a zero pairing on the full tensor, with the vector on
   the opposite side fixed.
 \end{proof}
+
+\section{Real reductive groups in Lemma 7.8}
+
+\begin{lemma}[Real trace coordinates]
+  \label{lem:native_rallis_reductive_frame}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.nil_commuting_trace, BMSZ.Analysis.OpenCell.Reductive.trace_transfer, BMSZ.Analysis.OpenCell.Reductive.trace_coordinates}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.trace_backward, BMSZ.Analysis.OpenCell.Reductive.orthogonal_positive, BMSZ.Analysis.OpenCell.Reductive.trace_exchange}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.realTrace, BMSZ.Analysis.OpenCell.Reductive.realTrace_symm, BMSZ.Analysis.OpenCell.Reductive.Frame}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Frame.bracketReal, BMSZ.Analysis.OpenCell.Reductive.Frame.sign, BMSZ.Analysis.OpenCell.Reductive.Frame.sign_square}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Frame.flip, BMSZ.Analysis.OpenCell.Reductive.Frame.axisDual, BMSZ.Analysis.OpenCell.Reductive.Frame.flip_axis}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Frame.flip_sq, BMSZ.Analysis.OpenCell.Reductive.Frame.biorthogonal}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Frame.dual_apply, BMSZ.Analysis.OpenCell.Reductive.Frame.basis_forward, BMSZ.Analysis.OpenCell.Reductive.Frame.basis_backward}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Frame.raised, BMSZ.Analysis.OpenCell.Reductive.Frame.raised_pair, BMSZ.Analysis.OpenCell.Reductive.Frame.raised_val}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Frame.symbol, BMSZ.Analysis.OpenCell.Reductive.Frame.symbol_eq, BMSZ.Analysis.OpenCell.Reductive.Frame.common_zeros}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.trace_variation}
+  \leanok
+  Let $\mathfrak h$ be a real Lie subalgebra of the endomorphisms
+  of a finite dimensional complex space. Take a basis whose Gram
+  matrix for $B(X,Y)=\operatorname{Re}\operatorname{tr}(XY)$ has
+  diagonal entries $-1$ on the compact axes and $1$ on the
+  remaining axes, with all off-diagonal entries zero. Multiplying
+  each basis vector by its sign gives the trace-dual basis.
+  For any nonzero complex scalar, the common real zeros of the
+  corresponding power-trace symbols identify with nilpotent
+  elements of $\mathfrak h$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the pairing on the basis. Reconstruct a vector from
+  either set of coordinates by bilinearity. Contracting the ordered
+  trace words with a real covector gives the traces of powers of
+  its raised vector, times the corresponding power of the scalar.
+  Cancel the scalar and apply the power-trace criterion through
+  the dimension of the defining space.
+\end{proof}
+
+\begin{lemma}[The adjoint action in a local matrix chart]
+  \label{lem:native_rallis_reductive_model}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Model, BMSZ.Analysis.OpenCell.Reductive.Model.op, BMSZ.Analysis.OpenCell.Reductive.Model.realAd}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Model.coordinates_ad, BMSZ.Analysis.OpenCell.Reductive.Model.op_matrix, BMSZ.Analysis.OpenCell.Reductive.Model.ad_matrix}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Model.realAd_apply, BMSZ.Analysis.OpenCell.Reductive.Model.ad_one, BMSZ.Analysis.OpenCell.Reductive.Model.ad_mul}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Model.ad_power_zero, BMSZ.Analysis.OpenCell.Reductive.Model.basis_vector}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Model.trace_adjoint, BMSZ.Analysis.OpenCell.Reductive.Model.basis_transfer, BMSZ.Analysis.OpenCell.Reductive.Model.realOrbit}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Model.closure_adjoint, BMSZ.Analysis.OpenCell.Reductive.Model.closure_nilpotent}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Model.path, BMSZ.Analysis.OpenCell.Reductive.Model.path_direction, BMSZ.Analysis.OpenCell.Reductive.Model.path_inverse}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Model.path_matrix, BMSZ.Analysis.OpenCell.Reductive.Model.matrix_variation, BMSZ.Analysis.OpenCell.Reductive.Model.real_variation}
+  \leanok
+  \uses{lem:native_rallis_reductive_frame}
+  Let the group act through a matrix homomorphism giving local
+  coordinates at the identity, with tangent space $\mathfrak h$.
+  Conjugation preserves the trace pairing. Its derivative along
+  an exponential in direction $H$ is the bracket with $H$.
+  The closure of a nilpotent orbit consists of nilpotent elements.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the matrix homomorphism to express the adjoint operator in
+  the given coordinates. The trace is cyclic, and the product
+  rule differentiates the two exponentials of opposite signs.
+  Conjugation preserves each equation $X^m=0$. These equations
+  are closed in the finite dimensional matrix space. This argument
+  permits a kernel in the group homomorphism.
+\end{proof}
+
+\begin{lemma}[Contraction of the common zeros]
+  \label{lem:native_rallis_reductive_minimum}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Frame.hs, BMSZ.Analysis.OpenCell.Reductive.Frame.hs_axis, BMSZ.Analysis.OpenCell.Reductive.Frame.hs_pos}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Frame.hs_symm, BMSZ.Analysis.OpenCell.Reductive.Frame.realCore, BMSZ.Analysis.OpenCell.Reductive.Frame.hs_bracket}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.stationary_zero}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.contract_nilpotent, BMSZ.Analysis.OpenCell.Reductive.contract_small}
+  \leanok
+  \uses{lem:native_rallis_reductive_model}
+  The coadjoint orbit of every common real zero of the trace
+  symbols meets every neighborhood of zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $J$ for multiplication of the coordinates by the
+  corresponding signs. The form $B(JX,Y)$ is positive definite.
+  Minimize its squared norm in the closure of the orbit of the
+  raised vector. At a minimum $X$ differentiation gives
+  $B(JX,[H,X])=0$ for every $H$. Cyclicity with
+  $H=J[X,JX]$ gives $[X,JX]=0$. Hence $JX\,X$ is nilpotent,
+  so $B(JX,X)=0$ and $X=0$. Apply the trace coordinates and
+  replace the acting group element by its inverse.
+\end{proof}
+
+\begin{lemma}[A weight from the Cartan length]
+  \label{lem:native_rallis_reductive_weight}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.length_cover, BMSZ.Analysis.OpenCell.Reductive.length_step, BMSZ.Analysis.OpenCell.Reductive.volume_cover}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.volume_iteration, BMSZ.Analysis.OpenCell.Reductive.length_shells, BMSZ.Analysis.OpenCell.Reductive.shell_integral}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.shell_decay, BMSZ.Analysis.OpenCell.Reductive.volume_summable}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Length, BMSZ.Analysis.OpenCell.Reductive.Length.cost, BMSZ.Analysis.OpenCell.Reductive.Length.pos}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Length.lower, BMSZ.Analysis.OpenCell.Reductive.Length.continuous_cost, BMSZ.Analysis.OpenCell.Reductive.Length.mul}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Length.inverse, BMSZ.Analysis.OpenCell.Reductive.Length.local_power}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Length.volume, BMSZ.Analysis.OpenCell.Reductive.Length.integrable_power, BMSZ.Analysis.OpenCell.Reductive.Length.weight}
+  \leanok
+  Let $\ell$ be a proper continuous symmetric subadditive length
+  vanishing at the identity. Suppose its closed balls satisfy
+  $B_{r+2}\subset B_r B_2$ for all $r\geq 0$. For any right
+  invariant measure finite on compact sets, $e^{-m\ell}$ is
+  integrable for some nonnegative integer $m$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Cover $B_2$ by finitely many right translates of the open unit
+  ball. If $s$ translates suffice, subadditivity and the ball
+  decomposition give $\mu(B_{n+1})\leq s^n\mu(B_1)$. Sum the
+  integrals on the shells $n\leq\ell\leq n+1$ with $se^{-m}<1$.
+\end{proof}
+
+\begin{lemma}[Finite length and central operators]
+  \label{lem:native_rallis_reductive_central}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Geometry, BMSZ.Analysis.OpenCell.Reductive.Model.paths, BMSZ.Analysis.OpenCell.Reductive.CW}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.PairedCW, BMSZ.Analysis.OpenCell.Reductive.CW.weak_on, BMSZ.Analysis.OpenCell.Reductive.CW.controlled}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.CW.axis_generators}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.dk, BMSZ.Analysis.OpenCell.Reductive.countable, BMSZ.Analysis.OpenCell.Reductive.right}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.inv, BMSZ.Analysis.OpenCell.Reductive.CW.admissible, BMSZ.Analysis.OpenCell.Reductive.CW.compact_dense}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.CW.chains}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.CW.local_polynomial, BMSZ.Analysis.OpenCell.Reductive.CW.central_polynomial}
+  \leanok
+  \uses{lem:native_rallis_reductive_weight,lem:native_rallis_reductive_model}
+  Fix a compact subgroup $K$ on which the length vanishes.
+  Compact axes exponentiate in $K$, and each axis has at most
+  linear length growth. Consider a strongly continuous smooth
+  Fr\'echet representation with moderate growth for $e^\ell$
+  and a finite length Harish-Chandra module. It is admissible,
+  the $K$-finite vectors are dense, and every continuous
+  endomorphism commuting with the group satisfies a monic polynomial.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the compact projection theorem to obtain density and
+  transfer the two chain conditions to closed invariant subspaces.
+  Finite multiplicities give a finite dimensional space containing
+  each $K$-finite vector and stable under the commuting operator.
+  Take the characteristic polynomial there. Among the kernels
+  of monic polynomials on the whole space choose a maximal one.
+  Multiplication by each local polynomial leaves this kernel
+  unchanged. It therefore contains the dense finite part.
+\end{proof}
+
+\begin{lemma}[Central trace equations]
+  \label{lem:native_rallis_reductive_equation}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.conjEnd, BMSZ.Analysis.OpenCell.Reductive.conjEnd_one, BMSZ.Analysis.OpenCell.Reductive.conjEnd_mul}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.traces, BMSZ.Analysis.OpenCell.Reductive.traces_zero, BMSZ.Analysis.OpenCell.Reductive.traces_succ}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.traces_conjugate, BMSZ.Analysis.OpenCell.Reductive.traces_commute, BMSZ.Analysis.OpenCell.Reductive.traces_continuous}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.lieAction, BMSZ.Analysis.OpenCell.Reductive.lie_apply, BMSZ.Analysis.OpenCell.Reductive.lie_axis}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.lie_continuous, BMSZ.Analysis.OpenCell.Reductive.covariance}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.traceFunction, BMSZ.Analysis.OpenCell.Reductive.CW.trace_central, BMSZ.Analysis.OpenCell.Reductive.CW.trace_equation}
+  \leanok
+  \uses{lem:native_rallis_reductive_frame,lem:native_rallis_reductive_central}
+  For each $m>0$ there is an equation in the infinitesimal
+  generators of order $mr$, with $r>0$, whose leading symbol
+  is the $r$-th power of the degree $m$ trace symbol.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Differentiate in the ordered chart. Covariance of the resulting
+  real-linear action and invariance of the dual tensor show that
+  each ordered trace commutes with the group. Apply the previous
+  lemma, multiply the monic polynomial by the indeterminate to
+  ensure positive degree, and expand in ordered words.
+\end{proof}

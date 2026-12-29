@@ -95,9 +95,6 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 class RootAndCentre (R : B.Roots) : Prop where
   centre : CentreTheorem R
 
-class FiniteCharacters (T : Tensors Q) : Prop where
-  orbits : OrbitCharacters T
-
 class HighestCategory (R : B.Roots) : Prop where
   existence : HighestExistence R
   tensors (Q : R.Lattice) : TensorExistence Q

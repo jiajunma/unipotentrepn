@@ -102,16 +102,14 @@ variable {Y : HighestLabels B I} {A : SmoothGroup} {F : RealFormData A D}
   (c : Central R) (lam : B.Weight) (h : Q'.Q ≤ Q.Q)
   (Z : Standards R Y) (P : Products T Y.obj)
   [H : BMSZ.LocalAssumptions.RootAndCentre R]
-  [C : BMSZ.LocalAssumptions.FiniteCharacters T]
-  [C' : BMSZ.LocalAssumptions.FiniteCharacters (T.restrict h)]
   [V : BMSZ.LocalAssumptions.HighestCharacters Z]
   [E : BMSZ.LocalAssumptions.FunctorTest Z P U c]
 
-include Z P H C C' V E in
+include Z P H V E in
 theorem lemma_4_4 : Function.Bijective
     (RealTorus.Coherent.map (U.product.inclusion c lam h).compatible) :=
   U.product.restriction_bijective c lam h R.root_geometry H.centre.2
-    T.invariantCharacters C.orbits (T.restrict h).invariantCharacters C'.orbits (fun i ↦ (X.simple i).1)
+    T.invariantCharacters T.orbit_characters (T.restrict h).invariantCharacters (T.restrict h).orbit_characters (fun i ↦ (X.simple i).1)
     (fun q ↦ (U.theorem_4_1 c lam Z P q).1)
 
 end RealProducts
