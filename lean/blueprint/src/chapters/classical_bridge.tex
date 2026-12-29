@@ -1,0 +1,141 @@
+\chapter{Ordinary characters on a fixed good wall}
+\label{chap:classical_bridge}
+
+\begin{lemma}[Closed images on the doubled groups]
+  \label{lem:classical_bridge_closed}
+  \uses{lem:gi_cw_subquotients,prop:gi_cw_finite_families,lem:gi_cw_additive,thm:gi_cw_images_derived}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.Ordinary, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.Ordinary.independent, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.Ordinary.closed}
+  \leanok
+  On a doubled group $R$, assume finite length in the category generated
+  by the indicated full lifts and scalar inductions, and the Howe closure
+  assertion for the ambient pairs of Lemma~\ref{lem:gi_cw_subquotients}.
+  For each finite set of simple objects allow a common ordinary character
+  model, with independent characters, regularity and the finite-rank
+  trace rule on those objects. Then the actual compact test traces are
+  independent on pairwise inequivalent simple objects. Equivariant
+  continuous maps between the specified modules have closed image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every putative relation uses finitely many simple objects. Howe
+  closure gives finite compact multiplicities, so restriction to the
+  common compact tests detects the relation by
+  Proposition~\ref{prop:gi_cw_finite_families}. Apply independence in
+  the model for this particular finite set. The compact test traces
+  are additive by Lemma~\ref{lem:gi_cw_additive}. Apply
+  Theorem~\ref{thm:gi_cw_images_derived} to these traces and the given
+  finite length. Neither additivity of ordinary distributions nor
+  bilinear Howe duality on the additional ambient pairs enters this step.
+\end{proof}
+
+\begin{theorem}[Theorem 2.1 at one good parameter]
+  \label{thm:classical_bridge}
+  \uses{lem:classical_bridge_closed,cor:gi_no_lengths,lem:gi_finite_restore,cor:gi_good_regular,thm:gi_good_application}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.reduced, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.recover, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.requests, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.domains, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.recover_regular, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.theorem_2_1}
+  \leanok
+  Fix the group, wall, Lie and character data of
+  Corollary~\ref{cor:gi_good_regular}. Retain its ordinary character
+  hypotheses on the residual flags. On the selected oscillator pairs
+  assume finite Howe theory as in Lemma~\ref{lem:gi_finite_restore}.
+  On the doubled groups take the hypotheses of
+  Lemma~\ref{lem:classical_bridge_closed}. Then the same lift plan
+  verifies the integrals and cycles in
+  Theorem~\ref{thm:gi_good_application} and yields the packet count,
+  unique labels and invariant positive forms at the given signature.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The initial wall list has no ordinary character entries. Thus every
+  added character space is supported on the registered doubled groups.
+  First recover closed images by Lemma~\ref{lem:classical_bridge_closed}.
+  Corollary~\ref{cor:gi_no_lengths} supplies the scalar length
+  inequalities in every type. Lemma~\ref{lem:gi_finite_restore}
+  restores the upper and lower oscillator tests on the designated
+  flags. The resulting list has exactly the original wall evaluation
+  and restriction problems. Apply Corollary~\ref{cor:gi_good_regular}.
+  The reduced list has empty domains for separate scalar length
+  bounds, closed-image theorems, oscillator tests, Siegel comparisons,
+  outer parabolic comparisons and top induction formulas.
+\end{proof}
+
+\begin{corollary}[One ordinary wall evaluation]
+  \label{cor:classical_bridge_wall}
+  \uses{thm:classical_bridge,prop:packet_source_order,thm:packet_source_count,prop:matrix_regular_characters}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.WallSource.rules, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.residual_domains, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.initial}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.restore_wall, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.theorem_2_1_wall}
+  \leanok
+  In Theorem~\ref{thm:classical_bridge}, remove the packet and
+  index-two entries from the list of local assumptions. For the
+  resulting ordinary evaluation take the regular character inputs,
+  the highest weight translation and maximal ideal data, the
+  geometric and cell data with Hotta's dimension formula, the weak
+  dual cells and the regular character formula of
+  Theorem~\ref{thm:packet_source_count}. For the disconnected branch
+  also use Clifford theory on its specified restriction. These
+  suffice for the same conclusion at the chosen good parameter.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The enveloping algebras, smooth categories and original Howe pairs
+  in the reduced list already give the assumptions needed to form
+  the evaluation. Its packet is the only entry to restore. The
+  regular character data supply its regular characters. The common
+  highest weight models give the family order by
+  Proposition~\ref{prop:packet_source_order} and the geometric
+  cutoff by Theorem~\ref{thm:packet_source_count}. The restriction
+  list is empty in the connected case and has the prescribed entry
+  otherwise. These restore exactly the four omitted fields, so
+  Theorem~\ref{thm:classical_bridge} applies.
+\end{proof}
+
+\begin{lemma}[The maximal ideal and the closed orbit bound]
+  \label{lem:classical-bridge-prime}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.PrimeIdeal, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.Symbols, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.Symbols.locus, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.Symbols.antitone, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.Symbols.cut, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.Symbols.contained, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.Symbols.prime_iff, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.Symbols.goldie_iff}
+  \leanok
+  \uses{thm:cc_special_corrected}
+  Fix a central character and let $M$ be the unique maximal
+  two-sided ideal above it. Write $Z(I)$ for the common zero set
+  of principal symbols of members of $I$. Assume the dimension
+  decreases strictly upon proper enlargement of a prime ideal to
+  a proper ideal. For a prime $I$ over the character,
+  \[
+       I=M \quad\Longleftrightarrow\quad Z(I)\subseteq Z(M).
+  \]
+  In particular, if Joseph's formula identifies the two loci
+  with the orbit closures attached to their Goldie rank labels,
+  then $I=M$ if and only if its label is the special label of $M$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extend $I$ to a maximal ideal. This preserves the central
+  character, hence $I\subseteq M$. Strict inclusion contradicts
+  the dimension inequality imposed by $Z(I)\subseteq Z(M)$.
+  Equality of the two labels implies equality of the loci by
+  the two identifications, giving the last assertion.
+\end{proof}
+
+\begin{proposition}[Testing a simple smooth representation on a cyclic submodule]
+  \label{prop:classical-bridge-seed}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.Seed, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.cyclic, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.mem_cyclic, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.contained_cyclic, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.Seed.prime, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.Seed.move, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.orbit_zero, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.Symbols.action_iff}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.HasSeed, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.bound, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.geometry, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.EvaluationData, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.Evaluations, BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge.atWall}
+  \leanok
+  \uses{lem:classical-bridge-prime,cor:classical_bridge_wall}
+  Suppose a topologically simple representation with continuous
+  enveloping-algebra action contains a nonzero vector generating
+  a simple algebraic submodule. Suppose group translation acts
+  by automorphisms on the algebra and the central character is
+  fixed. Then its annihilator is maximal precisely when its
+  symbol locus is contained in $Z(M)$, even for a disconnected
+  group. These data supply the geometric comparison for a wall.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Every translate of the vector also generates a simple
+  submodule. Its annihilator is prime, contains the annihilator
+  of the representation and therefore has symbol locus contained
+  in $Z(M)$ under the stated bound. By the lemma it equals $M$.
+  For each element of $M$, the vectors all of whose translates
+  it kills form a closed invariant subspace containing the
+  given vector. Simplicity makes this the whole representation.
+  The reverse direction follows by uniqueness of $M$.
+\end{proof}

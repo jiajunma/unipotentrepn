@@ -3720,6 +3720,7 @@ import CombUnipotent.Theory.GoodIntegralActualGoodMetric
 import CombUnipotent.Theory.GoodIntegralActualGoodResult
 import CombUnipotent.Theory.GoodIntegralActualGoodScope
 import CombUnipotent.Theory.GoodIntegralActualGoodWall
+import CombUnipotent.Theory.ClassicalBridgeWall
 import CombUnipotent.Theory.GoodIntegralActualTransitions
 import CombUnipotent.Theory.GoodIntegralOscillatorFischerFlag
 import CombUnipotent.Theory.GoodIntegralOscillatorFischerForm
@@ -4973,4 +4974,5 @@ import CombUnipotent.Theory.GoodIntegralActualSingleLimits
 import CombUnipotent.Theory.GoodIntegralOscillatorCWAdmittedList
 import CombUnipotent.Theory.GoodIntegralOscillatorCWOrderList
 import CombUnipotent.Theory.GoodIntegralActualDistributionLimits
+import CombUnipotent.Theory.ClassicalBridgePrimitive
 import CombUnipotent.Theory.TypeAPaperRank
