@@ -3454,3 +3454,95 @@ of coinvariants have the Hausdorff quotient topology.
   lemma, multiply the monic polynomial by the indeterminate to
   ensure positive degree, and expand in ordered words.
 \end{proof}
+
+\begin{lemma}[Rescaling and the polynomial bound]
+  \label{lem:native_rallis_reductive_bound}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.continuous_symbol, BMSZ.Analysis.OpenCell.Reductive.trace_localization, BMSZ.Analysis.OpenCell.Reductive.spectrum_symbol}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.symbol_reflect, BMSZ.Analysis.OpenCell.Reductive.scaled_trace_symbol, BMSZ.Analysis.OpenCell.Reductive.scaled_trace_vanish}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.scaled_trace_contract}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.fixed_bound, BMSZ.Analysis.OpenCell.Reductive.polynomial_bound}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.CW.generators, BMSZ.Analysis.OpenCell.Reductive.cofinal}
+  \leanok
+  \uses{lem:native_rallis_reductive_minimum,lem:native_rallis_reductive_equation}
+  Let $q$ be a controlled seminorm on the source and $p$ one on
+  the target of a continuous intertwiner $T$. If for every fixed
+  $R\geq 0$ there is a finite bound on $q(x)/p(Tx)$ in the sense
+  of the corresponding inequality on
+  \[
+     q(D_i x)\leq Rq(x)\quad\text{for all }i,
+  \]
+  then for $R\geq 1$ the bound can be taken to be $C R^N$.
+  The fixed bounds hold for an injection and a separating $p$.
+  In particular a family of controlled seminorms containing a
+  norm and closed under simultaneous control of the first
+  derivatives is cofinal up to positive constants.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the normalized cone the ordered chart gives equicontinuity
+  under $K$. Use admissibility to obtain fixed bounds. If the
+  polynomial estimate fails, the rescaled windows give a limit
+  distribution with a frequency whose coadjoint orbit misses
+  a neighborhood of zero. Local division by the leading symbols
+  forces all trace symbols to vanish there, after the reflection
+  associated with the Fourier convention. Contraction contradicts
+  the frequency bound. Apply dyadic recovery to the identity
+  map for the cofinality assertion.
+\end{proof}
+
+\begin{lemma}[Hilbert majorants]
+  \label{lem:native_rallis_reductive_majorant}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.ExactCost, BMSZ.Analysis.OpenCell.Reductive.compact_cost, BMSZ.Analysis.OpenCell.Reductive.ExactCost.isometry}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.dg, BMSZ.Analysis.OpenCell.Reductive.weighted_norm, BMSZ.Analysis.OpenCell.Reductive.improved_norm}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.separating_norm, BMSZ.Analysis.OpenCell.Reductive.cofinal_form, BMSZ.Analysis.OpenCell.Reductive.majorant}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.central_norm}
+  \leanok
+  \uses{lem:native_rallis_reductive_weight,lem:native_rallis_reductive_central,lem:native_rallis_reductive_bound}
+  Every continuous seminorm is bounded by a constant times
+  a continuous Hilbert norm with translation cost $e^{m\ell(g)}$.
+  A given continuous operator commuting with the group may
+  simultaneously be made bounded for this norm.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Integrate squared seminorms against weighted right Haar measure.
+  If a minimal invariant null space of an averaged Hilbert seminorm
+  contains a nonzero vector, adjoining a continuous functional
+  separating that vector and averaging again gives a smaller one.
+  Use the resulting norm and cofinality to dominate the prescribed
+  seminorm. Take the graph norm for the powers of the operator
+  below the degree of a monic annihilating polynomial.
+\end{proof}
+
+\begin{lemma}[A common Hilbert realization with bounded Casimir]
+  \label{lem:native_rallis_reductive_placement}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.Frame.KAxis, BMSZ.Analysis.OpenCell.Reductive.Frame.PAxis, BMSZ.Analysis.OpenCell.Reductive.axes}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.compactSquare, BMSZ.Analysis.OpenCell.Reductive.casimir, BMSZ.Analysis.OpenCell.Reductive.casimir_apply}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.casimir_continuous}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.test_zero, BMSZ.Analysis.OpenCell.Reductive.unique_generators, BMSZ.Analysis.OpenCell.Reductive.Model.path_axis}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.signed_tensor, BMSZ.Analysis.OpenCell.Reductive.central_tensor, BMSZ.Analysis.OpenCell.Reductive.transpose_squares}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.contrary_derivatives, BMSZ.Analysis.OpenCell.Reductive.moving_coefficients}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.casimir_tensor, BMSZ.Analysis.OpenCell.Reductive.casimir_commutes}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.infinitesimal, BMSZ.Analysis.OpenCell.Reductive.infinitesimal_axis, BMSZ.Analysis.OpenCell.Reductive.infinitesimal_expand}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.variation_axis, BMSZ.Analysis.OpenCell.Reductive.bracket}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.generator_adjoint, BMSZ.Analysis.OpenCell.Reductive.casimir_adjoint}
+  \lean{BMSZ.Analysis.OpenCell.Reductive.placement}
+  \leanok
+  \uses{lem:native_rallis_reductive_model,lem:native_rallis_reductive_majorant}
+  The compact sum of squares minus the noncompact sum of squares
+  commutes with the group and is its own transpose for the given
+  pairing. There is a dense continuous injection $j$ of the source
+  into a Hilbert space with bounded Casimir and translation cost
+  $e^{m\ell(g)}$ such that $|B(x,y)|\leq\|j(x)\|p(y)$ for a
+  continuous seminorm $p$ on the contragredient.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The operator is the negative of the contraction with the
+  trace-dual basis. Move the adjoint action across the two
+  factors of the tensor. Differentiating covariance also gives
+  the bracket relation on the full source. For the transpose
+  differentiate the pairing in opposite directions twice.
+  Apply the graph norm construction to a seminorm from continuity
+  of the pairing and take the Hilbert completion.
+\end{proof}
