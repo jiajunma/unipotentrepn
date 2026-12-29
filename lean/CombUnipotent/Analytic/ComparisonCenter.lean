@@ -1,0 +1,61 @@
+import CombUnipotent.Analytic.GradingEquivalence
+import CombUnipotent.Analytic.AdjointComparison
+import CombUnipotent.Analytic.TripleComparison
+import CombUnipotent.Analytic.DefectComparison
+import CombUnipotent.Analytic.AdLines
+import CombUnipotent.Analytic.ObstructionGroup
+
+/-! # Recovering the center and its preimage from the differential -/
+
+noncomputable section
+
+namespace BMSZ.Counting.Analytic
+open LieModule Module Filter Topology
+open scoped Real
+
+theorem compatible_center_preimage {G : Type*} [Group G] [TopologicalSpace G] {L : Type*}
+    [ComplexLie L] [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H]
+    [TopologicalSpace H] {M : Type*} [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M)
+    (φ : G →* H) (A : L →ₗ[ℂ] M) (hc : ExpCompatible D E φ A) [IsTopologicalGroup G]
+    [PreconnectedSpace G] (hi : Function.Injective A) {k : G} (hz : φ k ∈ Subgroup.center H) :
+    k ∈ Subgroup.center G := by
+  apply kernel_center D
+  apply LinearEquiv.ext
+  intro x
+  apply hi
+  rw [intertwines_adjoint D E φ A hc, adjoint_center E hz]
+  rfl
+
+theorem compatible_map_center {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
+    [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L →ₗ[ℂ] M)
+    (hc : ExpCompatible D E φ A) [IsTopologicalGroup H] [PreconnectedSpace H]
+    (ha : Function.Surjective A) {k : G} (hk : k ∈ Subgroup.center G) :
+    φ k ∈ Subgroup.center H := by
+  apply kernel_center E
+  apply LinearEquiv.ext
+  intro y
+  obtain ⟨x, rfl⟩ := ha y
+  rw [← intertwines_adjoint D E φ A hc k x, adjoint_center D hk]
+  rfl
+
+theorem exp_centralizer_equiv {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
+    [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L →ₗ[ℂ] M)
+    (hc : ExpCompatible D E φ A) (hi : Function.Injective A) (k : G) (x : L) :
+    (∀ᶠ z : ℂ in 𝓝 (0 : ℂ), Commute (φ k) (E.exp (z • A x))) ↔ ∀ᶠ z : ℂ in 𝓝 (0 : ℂ), Commute k (D.exp (z • x)) := by
+  rw [exp_commute_lines E (φ k) (A x), exp_commute_lines D k x,
+    ← intertwines_adjoint D E φ A hc k x, hi.eq_iff]
+
+theorem compatible_center_lines {G : Type*} [Group G] [TopologicalSpace G] {L : Type*} [ComplexLie L]
+    [FiniteDimensional ℂ L] (D : ExpData G L) {H : Type*} [Group H] [TopologicalSpace H] {M : Type*}
+    [ComplexLie M] [FiniteDimensional ℂ M] (E : ExpData H M) (φ : G →* H) (A : L →ₗ[ℂ] M)
+    (hc : ExpCompatible D E φ A) [IsTopologicalGroup H] [PreconnectedSpace H]
+    (ha : Function.Surjective A) {x : L} (hx : ∀ k : G, D.adj k x = x) (z : ℂ) :
+    E.exp (z • A x) ∈ Subgroup.center H := by
+  refine (exp_center_lines E (A x)).mpr ?_ z
+  intro h
+  obtain ⟨k, rfl⟩ := compatible_surjective D E φ A hc ha h
+  rw [← intertwines_adjoint D E φ A hc k x, hx k]
+
+end BMSZ.Counting.Analytic
