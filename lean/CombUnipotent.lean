@@ -7602,6 +7602,13 @@ import CombUnipotent.AC.ReesFiniteFromOperators
 import CombUnipotent.AC.ReesOriginAction
 import CombUnipotent.AC.ReesCoordinateFiniteness
 import CombUnipotent.AC.ReesGeneratedComparison
+import CombUnipotent.AC.ReesFiniteExpansion
+import CombUnipotent.AC.ReesFiniteAverage
+import CombUnipotent.AC.ReesVaryingImages
+import CombUnipotent.AC.ReesAverageLinear
+import CombUnipotent.AC.ReesCompactMean
+import CombUnipotent.AC.ReesConjugateRegular
+import CombUnipotent.AC.ReesConjugateAverage
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
