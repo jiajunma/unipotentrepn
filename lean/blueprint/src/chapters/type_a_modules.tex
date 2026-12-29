@@ -577,6 +577,51 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   fixes the adapted basis throughout.
 \end{proof}
 
+\begin{proposition}[Transport between two adapted frames]
+  \label{prop:am_transport}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.Carries, BMSZ.Counting.Symmetric.Marked.Frame.transport, BMSZ.Counting.Symmetric.Marked.Frame.transport_apply, BMSZ.Counting.Symmetric.Marked.Frame.carries_transport, BMSZ.Counting.Symmetric.Marked.Frame.label_eq, BMSZ.Counting.Symmetric.Marked.Frame.Carries.unique, BMSZ.Counting.Symmetric.Marked.Frame.Carries.one}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.Carries.mul, BMSZ.Counting.Symmetric.Marked.Frame.Carries.inv, BMSZ.Counting.Symmetric.Marked.Frame.carries_one_iff, BMSZ.Counting.Symmetric.Marked.Frame.Carries.conjugate_diag, BMSZ.Counting.Symmetric.Marked.Frame.linear_single, BMSZ.Counting.Symmetric.Marked.Frame.linear_scale, BMSZ.Counting.Symmetric.Marked.Frame.semilinear_scale}
+  \lean{BMSZ.Counting.Symmetric.Marked.LinearFrame.coefficient_square, BMSZ.Counting.Symmetric.Marked.LinearFrame.intertwine, BMSZ.Counting.Symmetric.Marked.linear_transport_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Frame.ratio_pos, BMSZ.Counting.Symmetric.Marked.Frame.unitary_single, BMSZ.Counting.Symmetric.Marked.Frame.unitary_scale, BMSZ.Counting.Symmetric.Marked.Matches, BMSZ.Counting.Symmetric.Marked.Matches.symm, BMSZ.Counting.Symmetric.Marked.Matches.point, BMSZ.Counting.Symmetric.Marked.Matches.relabel}
+  \lean{BMSZ.Counting.Symmetric.Marked.Matches.relabel_apply, BMSZ.Counting.Symmetric.Marked.Matches.relabel_det, BMSZ.Counting.Symmetric.Marked.Matches.lift, BMSZ.Counting.Symmetric.Marked.Matches.relabelCover, BMSZ.Counting.Symmetric.Marked.Matches.relabel_project, BMSZ.Counting.Symmetric.Marked.Matches.relabel_phase, BMSZ.Counting.Symmetric.Marked.Matches.relabel_deck}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.signed, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.signed_partner, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.signed_plus, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.signed_frame, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.signed_iff, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.signed_transport, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.pair_ne}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.pair_zero, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.matching_scales, BMSZ.Counting.Symmetric.Marked.unitary_transport_iff, BMSZ.Counting.Symmetric.Marked.LinearFrame.conjugate, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.conjugate, BMSZ.Counting.Symmetric.Marked.sheet_transport_iff, BMSZ.Counting.Symmetric.Marked.Sheet.scalar_conjugate}
+  \lean{BMSZ.Counting.Symmetric.Marked.UnitaryFrame.plain_conjugate, BMSZ.Counting.Symmetric.Marked.UnitaryFrame.cover_conjugate}
+  \leanok
+  \uses{thm:am_diagonal}
+  Take two adapted bases $B,C$ in the same standard space.
+  A permutation $\sigma$ of their labels is realized by
+  a group element $g$ with $g B_i=t_i C_{\sigma i}$ for
+  units $t_i$ if and only if $\sigma$ intertwines the two
+  partner involutions and, in a unitary space, preserves the
+  signs of the form on single lines. This criterion holds
+  on both signature sheets. Conjugation sends $z$ to
+  $z\circ\sigma^{-1}$ and preserves the phase.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In the linear case apply $J$ to $g B_i$ in two ways.
+  Equality of the resulting lines forces the intertwining
+  condition. Given this condition, let $r_i$ be the ratio
+  of the target and source coefficients of $J$ on line $i$.
+  The square of $J$ gives $\overline{r_i}r_{\tau i}=1$.
+  Solve $t_{\tau i}=\overline{t_i}r_i$ by setting the
+  first scale on each pair to one. On a single take
+  $1+r_i$, or $\sqrt{-1}$ when $r_i=-1$.
+
+  In the unitary case the locations of the nonzero entries
+  are preserved. On a single the value of the form is
+  multiplied by the positive squared norm of the scale.
+  Conversely let $r_i$ be the source Gram entry in position
+  $(i,\tau i)$ divided by its target counterpart. Solve
+  $t_i\overline{t_{\tau i}}=r_i$ using the scales $r_i,1$
+  on pairs and the positive square root on singles.
+  The resulting map preserves every Gram entry. Lift
+  through the surjective signature projection. Evaluation
+  on the basis gives the conjugation formula, and the
+  phase homomorphism has abelian image.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}

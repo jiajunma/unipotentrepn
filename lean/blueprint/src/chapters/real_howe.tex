@@ -572,3 +572,30 @@ Casselman--Wallach source in the target smooth category.
   $v_i(2pTpx)$. Apply Lemma~\ref{lem:hw_rectangular} on the creation
   phase and use the spanning property to obtain commutation.
 \end{proof}
+
+\begin{lemma}[The two realizations of a homogeneous slot]
+  \label{lem:hw_schwartz}
+  \lean{BMSZ.Howe.slot_induction, BMSZ.Howe.positive_eigen, BMSZ.Howe.positive_axis, BMSZ.Howe.positive_raises, BMSZ.Howe.word_polynomial, BMSZ.Howe.slot_image, BMSZ.Howe.Coordinates.of_range, BMSZ.Howe.Coordinates.slot_range, BMSZ.Howe.Coordinates.slotEquiv}
+  \leanok
+  \uses{lem:hw_kernel}
+  In an adapted frame for a classical dual pair let $\beta$ be
+  the chart onto the polarization. A linear realization of the
+  polynomial oscillator taking $1$ to the vacuum and intertwining
+  the Heisenberg operators sends the homogeneous slot of degree $d$
+  onto the Schwartz grade spanned by creation words of length $d$.
+  Evaluation at $\beta^{-1}(nz)$ identifies the same slot with $D_d$.
+  This includes the case of an empty set of variables.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The plus part $w-iLw$ of the first real axis acts by the
+  negative of its creation operator. Decomposing a complex vector
+  into real vectors in the adapted frame shows that every plus
+  vector raises the Schwartz grade by one. In the chart, plus
+  vectors act by linear multipliers and these include all the
+  variables. Induct on degree in both directions, using Euler's
+  identity for the polynomial induction. Evaluation is injective
+  by restriction to $\beta z$. It maps variables to linear forms
+  in $nz$, and its image contains powers of every such linear form.
+  These powers span $D_d$.
+\end{proof}
