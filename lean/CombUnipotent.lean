@@ -1178,6 +1178,10 @@ import CombUnipotent.Symmetric.MarkedWordTensors
 import CombUnipotent.Symmetric.MarkedWordRegular
 import CombUnipotent.Symmetric.MarkedWordModel
 import CombUnipotent.Symmetric.MarkedWordWeights
+import CombUnipotent.Symmetric.MarkedFieldTests
+import CombUnipotent.Symmetric.MarkedFieldTranslate
+import CombUnipotent.Symmetric.MarkedFieldProducts
+import CombUnipotent.Symmetric.MarkedFieldCoefficient
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
