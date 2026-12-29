@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 11 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 34 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 37 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -44,7 +44,10 @@ statement and a check of its hypotheses at each use.
 | AH | P1 | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) | State the classical inputs on the Heisenberg action, extension and vacuum characters | — |
 | GE | P1 | [#8](https://github.com/jiajunma/unipotentrepn/issues/8) | Compute orbit data, stabilizer lifts and the two induced orbits in the appendix | — |
 | TY | P1 | [#9](https://github.com/jiajunma/unipotentrepn/issues/9) | Prove the type A Cartan decomposition, unitary reduction and recursive unitarity | — |
-| WD | P1 | [#10](https://github.com/jiajunma/unipotentrepn/issues/10) | Identify analytic parity, dominant weights and split standard spaces | — |
+| MPF | P1 | [#73](https://github.com/jiajunma/unipotentrepn/issues/73) | Construct the continuous determinant square root on positive frames | — |
+| MPS | P1 | [#74](https://github.com/jiajunma/unipotentrepn/issues/74) | Realize the metaplectic double cover on the original symplectic group | [#73](https://github.com/jiajunma/unipotentrepn/issues/73) |
+| MPB | P1 | [#75](https://github.com/jiajunma/unipotentrepn/issues/75) | Lift the two symplectic block actions to the metaplectic group | [#73](https://github.com/jiajunma/unipotentrepn/issues/73), [#74](https://github.com/jiajunma/unipotentrepn/issues/74) |
+| WD | P1 | [#10](https://github.com/jiajunma/unipotentrepn/issues/10) | Identify analytic parity, dominant weights and split standard spaces | [#75](https://github.com/jiajunma/unipotentrepn/issues/75) |
 | CF | P1 | [#11](https://github.com/jiajunma/unipotentrepn/issues/11) | Formalize the highest weight lattices and coherent families of Counting 3.1–3.11 | — |
 | CP | P1 | [#12](https://github.com/jiajunma/unipotentrepn/issues/12) | Pass from highest weight cells to primitive ideals and orbit bounds | [#11](https://github.com/jiajunma/unipotentrepn/issues/11) |
 | CV | P1 | [#13](https://github.com/jiajunma/unipotentrepn/issues/13) | Apply Vogan evaluation, Casian injectivity and weak duality to the real group | [#11](https://github.com/jiajunma/unipotentrepn/issues/11), [#12](https://github.com/jiajunma/unipotentrepn/issues/12) |
