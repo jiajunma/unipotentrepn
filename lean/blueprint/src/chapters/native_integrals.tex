@@ -910,3 +910,96 @@ arbitrary positive constants.
   outside would contradict maximality. For the source, use the
   union of the compact operators and the prescribed real derivatives.
 \end{proof}
+
+\section{Compact types on the fixed Schrödinger space}
+
+\begin{lemma}
+  \label{lem:native_real_trace}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.native_axes, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.trace_surjective, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.coordinates_surjective}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Chart.onSource, BMSZ.Analysis.SectionTen.Moment.Fock.Chart.onTarget, BMSZ.Analysis.SectionTen.Moment.Fock.Chart.source_normal}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Chart.target_normal, BMSZ.Analysis.SectionTen.Moment.Fock.Tail.reverse, BMSZ.Analysis.SectionTen.Moment.Fock.InvariantUnder.sup}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.NoetherianAction.sup, BMSZ.Analysis.SectionTen.Moment.Fock.NoetherianAction.finite_sum, BMSZ.Analysis.SectionTen.Moment.Differential.axis_of_coordinate}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Differential.invariant_iff}
+  \leanok
+  \uses{lem:native_weyl_chains,lem:native_implementer}
+  In the polynomial realization the two real systems of axes
+  give the quantizations of the two trace actions. Stability under
+  the individual real derivatives is equivalent to stability under
+  the trace coordinates. On each side the normally ordered
+  operators with positive creation symbol preserve every subspace
+  stable under that action. The ascending chain condition for a
+  fixed family of linear operators passes to finite sums.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extend each functional on the noncompact subspace to the
+  endomorphism algebra and use nondegeneracy of the trace pairing.
+  This recovers each individual axis. Lift the real axes to the
+  given covers and use the Weyl formula there. On the source
+  negate the whole operator, including its scalar correction.
+  For a submodule $N$ of $U+V$, compare $U\cap N$ and
+  $V\cap(U+N)$ in lexicographic order. Equality of both for
+  nested submodules forces equality of the submodules.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:native_compact_motion}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_source, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.compact_target, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.polynomial_model}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.polynomial_orbits, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.compact_matrix, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.inverse_covers}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.pull_exists, BMSZ.Analysis.SectionTen.Moment.Fock.Schrodinger.pull_action, BMSZ.Analysis.SectionTen.Moment.Fock.PolynomialMotion.compact_orbit}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.FiniteMap.of_embedding, BMSZ.Analysis.SectionTen.Moment.Fock.vacuum_character, BMSZ.Analysis.SectionTen.Moment.Fock.vacuum_motion}
+  \leanok
+  \uses{thm:native_oscillator}
+  Every normalized pair has a dense injective polynomial realization
+  $\phi$ on which both compact groups preserve polynomials and act
+  locally finitely. Each acts by a continuous vacuum character
+  times a linear substitution on the common polarization.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose coordinates on the whole polarization and realize the
+  creation operators on the vacuum. Pull back by the inverse
+  compact matrices. Weyl covariance and the prescribed vacuum
+  value identify the result on every polynomial. The group law
+  on the vacuum gives the character, which is continuous by a
+  separating functional. After division by this character,
+  injectivity gives the group law on polynomials. Each orbit
+  lies in a finite degree bound. Restricted continuous linear
+  functionals span its full algebraic dual, giving continuous
+  coordinates on the orbit.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:native_compact_types}
+  \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.source_types, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.target_types, BMSZ.Analysis.SectionTen.Moment.Fock.Chart.eval_source}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.Chart.rotates_target, BMSZ.Analysis.SectionTen.Moment.Fock.Chart.source_motion, BMSZ.Analysis.SectionTen.Moment.Fock.Chart.target_motion}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.PolynomialMotion.weighted, BMSZ.Analysis.SectionTen.Moment.Fock.PolynomialMotion.convolve, BMSZ.Analysis.SectionTen.Moment.Fock.PolynomialMotion.twisted}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.PolynomialMotion.commute, BMSZ.Analysis.SectionTen.Moment.Fock.PolynomialMotion.compact_types, BMSZ.Analysis.SectionTen.Moment.Fock.character_kernel}
+  \lean{BMSZ.Analysis.SectionTen.Moment.Fock.CompactTypes}
+  \leanok
+  \uses{lem:native_compact_motion,lem:native_real_trace,lem:native_weyl_chains}
+  Let $K$ be either compact group, $\omega$ its action and $\kappa$
+  a continuous scalar kernel with finite-dimensional right translates.
+  There is a polynomial subspace $U$ satisfying the ascending chain
+  condition for the opposite trace action. For every polynomial $p$
+  there is a $q\in U$ such that every continuous linear functional $L$
+  satisfies
+  \[
+    L(\phi q)=\int_K\kappa(k)L(\omega(k^{-1})\phi p)\,dk .
+  \]
+  No range restriction on the dimensions is needed.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Absorb the inverse vacuum character into the kernel. Integration
+  of each finite orbit gives an intertwiner from the space of
+  right translates into polynomials. Evaluation at the modified
+  kernel gives a common space for all $p$. The opposite differential
+  action commutes with each substitution by differentiation and
+  cancellation of the character. The compact matrices fix the
+  opposite moment map. For the second null fibre rotate the
+  isotropic image of the bilinear adjoint, using that the double
+  adjoint equals the negative of the original map. Lift the inverse
+  rotations through the given covers. The two applications of
+  Lemma~\ref{lem:native_weyl_chains} now give the result.
+\end{proof}
