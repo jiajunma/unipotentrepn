@@ -2941,6 +2941,9 @@ import CombUnipotent.Annihilator.PositiveBracket
 import CombUnipotent.Annihilator.PositiveSum
 import CombUnipotent.Annihilator.ReflectionSum
 import CombUnipotent.Annihilator.RegularShift
+import CombUnipotent.Annihilator.ReducedRoots
+import CombUnipotent.Annihilator.CartanProduct
+import CombUnipotent.Annihilator.RootSeparation
 import CombUnipotent.Annihilator.RootReflection
 import CombUnipotent.Annihilator.RootImages
 import CombUnipotent.Annihilator.WallSystem
