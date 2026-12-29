@@ -517,6 +517,79 @@
   components in positive real matrix size.
 \end{proof}
 
+\section{Compact representatives on both unitary groups}
+
+\begin{lemma}[Powers of the Gram matrix]
+  \label{lem:jams_gram_path}
+  \lean{BMSZ.Theory.Paper.JAMS.PolarPath.reciprocal_powers, BMSZ.Theory.Paper.JAMS.PolarPath.pair_reciprocal, BMSZ.Theory.Paper.JAMS.PolarPath.preserving_det_square}
+  \lean{BMSZ.Theory.Paper.JAMS.PolarPath.unitary_from_half, BMSZ.Theory.Paper.JAMS.PolarPath.metric_inverse_order, BMSZ.Theory.Paper.JAMS.PolarPath.metric_from_basis}
+  \lean{BMSZ.Theory.Paper.JAMS.PolarPath.positive_preserves, BMSZ.Theory.Paper.JAMS.PolarPath.metric_to_basis, BMSZ.Theory.Paper.JAMS.PolarPath.positive_spectrum}
+  \lean{BMSZ.Theory.Paper.JAMS.PolarPath.axis, BMSZ.Theory.Paper.JAMS.PolarPath.axis_zero, BMSZ.Theory.Paper.JAMS.PolarPath.axis_one}
+  \lean{BMSZ.Theory.Paper.JAMS.PolarPath.axis_add, BMSZ.Theory.Paper.JAMS.PolarPath.axis_star, BMSZ.Theory.Paper.JAMS.PolarPath.axis_metric}
+  \lean{BMSZ.Theory.Paper.JAMS.PolarPath.power, BMSZ.Theory.Paper.JAMS.PolarPath.power_continuous, BMSZ.Theory.Paper.JAMS.PolarPath.power_star}
+  \lean{BMSZ.Theory.Paper.JAMS.PolarPath.power_add, BMSZ.Theory.Paper.JAMS.PolarPath.det_one_path, BMSZ.Theory.Paper.JAMS.PolarPath.gram_path}
+  \leanok
+  Suppose $J^2=1$, $A$ is invertible and $A^*JA=J$.
+  There is a continuous one-parameter subgroup $p$ of
+  determinant-one isometries of $J$ with
+  $(A p(-1/2))^* A p(-1/2)=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The inverse relation gives $AJA^*=J$, hence the Gram
+  matrix $P=A^*A$ satisfies $PJP=J$. In an orthonormal
+  eigenbasis for $P$ write $d_i>0$ for its eigenvalues and
+  $J'$ for the matrix of $J$. Whenever $J'_{ij}\ne0$,
+  the equation $d_i J'_{ij}d_j=J'_{ij}$ gives $d_i d_j=1$.
+  Thus the diagonal entries $\exp(t\log d_i)$ define a
+  continuous Hermitian path $p(t)$ preserving $J$ in the
+  original basis. Multiplication adds the parameters and
+  $p(1)=P$. Taking determinants at time $t/2$ gives
+  $\det p(t)=(\det p(t/2))^2=1$. The Gram matrix of
+  $A p(-1/2)$ is $p(-1/2)p(1)p(-1/2)=1$.
+\end{proof}
+
+\begin{lemma}[Preservation of the phase]
+  \label{lem:jams_compact_representative}
+  \lean{BMSZ.Theory.Paper.JAMS.PolarPath.compactPart, BMSZ.Theory.Paper.JAMS.PolarPath.compact_part_compact, BMSZ.Theory.Paper.JAMS.PolarPath.includeCompact}
+  \lean{BMSZ.Theory.Paper.JAMS.PolarPath.include_continuous, BMSZ.Theory.Paper.JAMS.PolarPath.in_compact_part, BMSZ.Theory.Paper.JAMS.PolarPath.lift_path}
+  \lean{BMSZ.Theory.Paper.JAMS.PolarPath.compact_representative}
+  \leanok
+  In either unitary row of Table 2.1, every element can be
+  right multiplied by a point of a one-parameter subgroup
+  of phase one to reach the compact subgroup above the
+  positive definite unitary matrices. The phase is unchanged.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Intersect the closed signature group with the product
+  of the compact matrix and scalar unitary groups. This
+  retains the entire kernel of the covering map. Apply
+  Lemma~\ref{lem:jams_gram_path} to the matrix projection.
+  Lift $p(t)$ by the constant scalar $1$ using the determinant
+  identity, with inverse matrix $p(-t)$. The two projections
+  give the group law. At time $-1/2$ the resulting product
+  belongs to the stated compact subgroup.
+\end{proof}
+
+\begin{theorem}[Zero Lie action in all signatures]
+  \label{thm:jams_zero_unitary}
+  \lean{BMSZ.Theory.Paper.JAMS.unitary_zero_lie}
+  \leanok
+  In every signature, including dimension zero, each special
+  action in (2.2) in either unitary row whose differential
+  vanishes on Lie generators is unitarizable on its given space.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the signature matrix comparison of the defining
+  Hermitian form and apply Lemma~\ref{lem:jams_compact_representative}.
+  The path acts trivially by Lemma~\ref{lem:jams_zero_direction}.
+  Each operator therefore has a representative in the compact
+  subgroup. The compact averaging argument applies on the
+  original space and respects the genuine condition.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet
