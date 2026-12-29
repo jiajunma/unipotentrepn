@@ -1,5 +1,5 @@
 import CombUnipotent.Analysis.NativeAmbient
-import CombUnipotent.Analysis.NativeTheta
+import CombUnipotent.Analysis.NativeClosure
 import CombUnipotent.Analysis.NativeAdmissible
 import CombUnipotent.Theory.GoodIntegralOscillatorOrdinaryPair
 
@@ -77,17 +77,19 @@ theorem scalar_coinvariants :
 local instance (n : ℕ) : UniformContinuousConstSMul ℂ (Model n) :=
   ⟨fun c ↦ (c • ContinuousLinearMap.id ℂ (Model n)).uniformContinuous⟩
 
-/-- Only closure under the ordinary full lift is used here. -/
-theorem scalar_casselmanWallach (h : (d.scalarPair p).HoweClosure) :
+include p in
+/-- Apply full smooth closure to the trivial representation of the matrix source. -/
+theorem scalar_casselmanWallach :
     CasselmanWallach p.large (residual d.ambient) := by
+  have h := (d.scalarPair p).howeClosure
   exact h (scalar S.linearPart) (scalar_cw S.linear_cover) (d.scalarPair p).howePair.W
     ⟨unit (Model n), OrdinaryPair.tensor_equivariant (d.scalarPair p).standard⟩
     (Germs.action (residual d.ambient)) (d.scalar_coinvariants p)
 
-theorem scalar_admissible {D : LocalData} [LocalAssumptions D]
-    (hd : (d.scalarPair p).howePair ∈ D.howePairs) :
+include p in
+theorem scalar_admissible :
     Admissible R.dk R.native.K.subtype (residual d.ambient) :=
-  (d.scalar_casselmanWallach p (LocalAssumptions.howeClosure _ hd)).admissible
+  (d.scalar_casselmanWallach p).admissible
 
 end Diagram
 end BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup

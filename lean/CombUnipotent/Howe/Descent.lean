@@ -49,10 +49,12 @@ variable {P} (j : P.JointMap π σ f)
 
 include j
 
-theorem JointMap.smooth [IsTopologicalAddGroup Y]
-    (a : CasselmanWallach P.source π) : SmoothModerate S σ := by
-  have := a.poly
-  have := a.count
+/-- A joint quotient is an open equivariant quotient of the full lift. -/
+theorem JointMap.factors :
+    ∃ q : (CompletedTensor E (Model P.dim) ⧸ differences P.ω π) →L[ℂ] Y,
+      IsOpenMap q ∧ Function.Surjective q ∧
+      (∀ x, q ((differences P.ω π).mkQ x) = f x) ∧
+      ∀ g x, q (full P.ω π g x) = σ g (q x) := by
   have := j.separated
   let N := differences P.ω π
   have hn : N ≤ f.toLinearMap.ker := by
@@ -66,10 +68,18 @@ theorem JointMap.smooth [IsTopologicalAddGroup Y]
     intro y
     obtain ⟨x, rfl⟩ := j.onto y
     exact ⟨N.mkQ x, rfl⟩
-  apply (P.full_smooth π).image q ho hs
+  refine ⟨q, ho, hs, fun _ ↦ rfl, ?_⟩
   intro g y
   obtain ⟨x, rfl⟩ := N.mkQ_surjective y
   exact j.equivariant g x
+
+theorem JointMap.smooth [IsTopologicalAddGroup Y]
+    (a : CasselmanWallach P.source π) : SmoothModerate S σ := by
+  have := a.poly
+  have := a.count
+  have := j.separated
+  obtain ⟨q, ho, hs, _, he⟩ := j.factors
+  exact (P.full_smooth π).image q ho hs he
 
 theorem JointMap.simple [IsTopologicalAddGroup Y] [ContinuousSMul ℂ Y] [T2Space Y]
     (s : Positive.Irreducible (fun g ↦ (σ g).toLinearMap)) : (Germs.action σ).Simple := by

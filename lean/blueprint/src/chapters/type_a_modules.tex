@@ -393,6 +393,78 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   comparison with the double cover.
 \end{proof}
 
+\begin{theorem}[Genuine families on the determinant cover]
+  \label{thm:am_genuine}
+  \lean{BMSZ.Counting.Symmetric.Marked.determinant, BMSZ.Counting.Symmetric.Marked.determinant_val, BMSZ.Counting.Symmetric.Marked.determinant_diag, BMSZ.Counting.Symmetric.Marked.determinant_char, BMSZ.Counting.Symmetric.Marked.determinant_norm, BMSZ.Counting.Symmetric.Marked.detCover, BMSZ.Counting.Symmetric.Marked.Det.project}
+  \lean{BMSZ.Counting.Symmetric.Marked.Det.phase, BMSZ.Counting.Symmetric.Marked.Det.deck, BMSZ.Counting.Symmetric.Marked.Det.phase_ne, BMSZ.Counting.Symmetric.Marked.Det.phase_sq, BMSZ.Counting.Symmetric.Marked.Det.ext, BMSZ.Counting.Symmetric.Marked.Det.deck_ne, BMSZ.Counting.Symmetric.Marked.Det.fiber}
+  \lean{BMSZ.Counting.Symmetric.Marked.Det.kernel, BMSZ.Counting.Symmetric.Marked.Det.sectionOf, BMSZ.Counting.Symmetric.Marked.Det.onto, BMSZ.Counting.Symmetric.Marked.ray_zero, BMSZ.Counting.Symmetric.Marked.ray_add, BMSZ.Counting.Symmetric.Marked.ray_onto, BMSZ.Counting.Symmetric.Marked.derivative_sub}
+  \lean{BMSZ.Counting.Symmetric.Marked.derivative_smul, BMSZ.Counting.Symmetric.Marked.weight_rule, BMSZ.Counting.Symmetric.Marked.weight_iff, BMSZ.Counting.Symmetric.Marked.Det.half_trace, BMSZ.Counting.Symmetric.Marked.Det.square_exp, BMSZ.Counting.Symmetric.Marked.Det.up, BMSZ.Counting.Symmetric.Marked.Det.project_up}
+  \lean{BMSZ.Counting.Symmetric.Marked.Det.phase_up, BMSZ.Counting.Symmetric.Marked.Det.up_zero, BMSZ.Counting.Symmetric.Marked.Det.up_add, BMSZ.Counting.Symmetric.Marked.Det.unique_up, BMSZ.Counting.Symmetric.Marked.Det.decomposition, BMSZ.Counting.Symmetric.Marked.Det.HasLiftWeight, BMSZ.Counting.Symmetric.Marked.Det.lift_weight_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Det.phase_weight, BMSZ.Counting.Symmetric.Marked.Det.twist, BMSZ.Counting.Symmetric.Marked.Det.twist_apply, BMSZ.Counting.Symmetric.Marked.Det.twist_deck, BMSZ.Counting.Symmetric.Marked.Det.twist_injective, BMSZ.Counting.Symmetric.Marked.Det.twist_mul, BMSZ.Counting.Symmetric.Marked.Det.strip}
+  \lean{BMSZ.Counting.Symmetric.Marked.Det.strip_fiber, BMSZ.Counting.Symmetric.Marked.Det.descend, BMSZ.Counting.Symmetric.Marked.Det.descend_project, BMSZ.Counting.Symmetric.Marked.Det.twist_descend, BMSZ.Counting.Symmetric.Marked.Det.characterEquiv, BMSZ.Counting.Symmetric.Marked.Det.twist_weight_iff, BMSZ.Counting.Symmetric.Marked.Det.descend_weight}
+  \lean{BMSZ.Counting.Symmetric.Marked.Genuine, BMSZ.Counting.Symmetric.Marked.Genuine.ext, BMSZ.Counting.Symmetric.Marked.translate_sub_one, BMSZ.Counting.Symmetric.Marked.inflate, BMSZ.Counting.Symmetric.Marked.deflate, BMSZ.Counting.Symmetric.Marked.genuineEquiv, BMSZ.Counting.Symmetric.Marked.genuine_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.inflate_apply, BMSZ.Counting.Symmetric.Marked.deflate_apply}
+  \leanok
+  \uses{lem:am_torus, thm:am_ordinary}
+  For a numbered unitary torus $H$, let
+  \[
+    \widetilde H=\{(h,z)\in H\times\mathbb C^\times
+                         \mid z^2=\det h\}.
+  \]
+  The character $\zeta(h,z)=z$ has doubled differential
+  $\mathbf{1}=(1,\ldots,1)$. For any integral vector $w$,
+  multiplication by $\zeta$ after pullback gives a bijection
+  from ordinary families at $w-\mathbf{1}$ onto genuine
+  families at $w$. These are full translated families with
+  doubled differential $w+2\nu$ on the cover.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The projection is onto by taking a square root of the
+  product of all eigenvalues. Its fibers consist of exactly
+  two points related by $(1,-1)$. On a tangent vector $v$,
+  the lifted exponential has second component
+  $\exp(\sum_i v_i/2)$. Any additive lift agrees at $v$ by
+  squaring its value at $v/2$. Differentiating the phase
+  gives half the trace. A genuine character divided by the
+  phase is constant on every fiber and hence defines an
+  ordinary character. Along exponential curves the division
+  subtracts $\mathbf{1}$ from the doubled weight. Pullback
+  and multiplication reverse this operation, and both maps
+  commute with every integral translate.
+\end{proof}
+
+\begin{corollary}[The two unitary factors at (6.19)]
+  \label{cor:am_unitary_families}
+  \lean{BMSZ.Counting.Symmetric.Marked.ordinary_subsingleton, BMSZ.Counting.Symmetric.Marked.unitaryFamily, BMSZ.Counting.Symmetric.Marked.unitaryParameters, BMSZ.Counting.Symmetric.Marked.remove_half, BMSZ.Counting.Symmetric.Marked.unitaryEquiv, BMSZ.Counting.Symmetric.Marked.unitary_subsingleton, BMSZ.Counting.Symmetric.Marked.unitary_family_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.unitary_unique, BMSZ.Counting.Symmetric.Marked.unitary_compatible, BMSZ.Counting.Symmetric.Marked.unitary_coset, BMSZ.Counting.Symmetric.Marked.bad_family, BMSZ.Counting.Symmetric.Marked.good_family, BMSZ.Counting.Symmetric.Marked.relevant_families, BMSZ.Counting.Symmetric.Marked.string_families}
+  \lean{BMSZ.Counting.Symmetric.Marked.signatures_of_families}
+  \lean{BMSZ.Counting.Symmetric.Marked.pair_iff, BMSZ.Counting.Symmetric.Marked.odd_ordinary, BMSZ.Counting.Symmetric.Marked.odd_genuine, BMSZ.Counting.Symmetric.Marked.empty_genuine}
+  \leanok
+  \uses{thm:am_genuine, thm:am_ordinary, cor:am_period_blocks}
+  Use any ordering and integer translation of the two strings
+  of weights in (6.16), or any base points of the same
+  respective cosets. At total signature $(p,q)$ of the stated
+  rank, a pair of numbered unitary tori has the combined
+  signature $(p,q)$ and supports both required families
+  exactly when numerical relevance holds, the bad involution
+  is perfect, and the good involution has signature
+  $(p-n_b/2,q-n_b/2)$. Each family is unique on its torus.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Apply Theorem~\ref{thm:am_genuine} on each covered factor
+  and Theorem~\ref{thm:am_ordinary} on the resulting tori.
+  The cover labels give precisely the circle tests of
+  Corollary~\ref{cor:am_period_blocks}. On an ordinary group
+  of odd rank the bad factor uses genuine characters. An odd
+  covered ambient rank admits no bad family. At rank zero the
+  covered torus still has its two phases and the genuine
+  family is unique. This computation leaves the cross action,
+  the full Cartan conjugacy comparison and the passage to
+  coherent continuation open.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}

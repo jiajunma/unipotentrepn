@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 12 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 73 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 77 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -47,8 +47,10 @@ statement and a check of its hypotheses at each use.
 | GEQ | P1 | [#77](https://github.com/jiajunma/unipotentrepn/issues/77) | Lift the real centralizer action and classify maximal leading entries on the radical quotient | — |
 | GES | P1 | [#78](https://github.com/jiajunma/unipotentrepn/issues/78) | Prove choice independence and the inverse from regular planes to induced orbits in JAMS A.7 | [#77](https://github.com/jiajunma/unipotentrepn/issues/77) |
 | BD | P1 | [#88](https://github.com/jiajunma/unipotentrepn/issues/88) | Identify polynomial equivariant descent data with full stabilizer representations and compare ordered K groups | — |
-| BA | P1 | [#89](https://github.com/jiajunma/unipotentrepn/issues/89) | Compare algebraic bundles on classical orbits with their polynomial pullbacks and descent data | [#88](https://github.com/jiajunma/unipotentrepn/issues/88) |
-| TY | P1 | [#9](https://github.com/jiajunma/unipotentrepn/issues/9) | Prove the type A Cartan decomposition, unitary reduction and recursive unitarity | [#67](https://github.com/jiajunma/unipotentrepn/issues/67), [#79](https://github.com/jiajunma/unipotentrepn/issues/79), [#80](https://github.com/jiajunma/unipotentrepn/issues/80), [#90](https://github.com/jiajunma/unipotentrepn/issues/90) |
+| BA | P1 | [#89](https://github.com/jiajunma/unipotentrepn/issues/89) | Compare algebraic bundles on classical orbits with their polynomial pullbacks and descent data | [#88](https://github.com/jiajunma/unipotentrepn/issues/88), [#94](https://github.com/jiajunma/unipotentrepn/issues/94), [#95](https://github.com/jiajunma/unipotentrepn/issues/95) |
+| BSP | P1 | [#94](https://github.com/jiajunma/unipotentrepn/issues/94) | Specialize a finitely generated algebra over a minimal component and detect a nonempty open set | — |
+| BGS | P1 | [#95](https://github.com/jiajunma/unipotentrepn/issues/95) | Descend finite matrix cocycles over an algebraic closure to a basis over the generic field | [#88](https://github.com/jiajunma/unipotentrepn/issues/88) |
+| TY | P1 | [#9](https://github.com/jiajunma/unipotentrepn/issues/9) | Prove the type A Cartan decomposition, unitary reduction and recursive unitarity | [#67](https://github.com/jiajunma/unipotentrepn/issues/67), [#79](https://github.com/jiajunma/unipotentrepn/issues/79), [#80](https://github.com/jiajunma/unipotentrepn/issues/80), [#90](https://github.com/jiajunma/unipotentrepn/issues/90), [#92](https://github.com/jiajunma/unipotentrepn/issues/92) |
 | MPF | P1 | [#73](https://github.com/jiajunma/unipotentrepn/issues/73) | Construct the continuous determinant square root on positive frames | — |
 | MPS | P1 | [#74](https://github.com/jiajunma/unipotentrepn/issues/74) | Realize the metaplectic double cover on the original symplectic group | [#73](https://github.com/jiajunma/unipotentrepn/issues/73) |
 | MPB | P1 | [#75](https://github.com/jiajunma/unipotentrepn/issues/75) | Lift the two symplectic block actions to the metaplectic group | [#73](https://github.com/jiajunma/unipotentrepn/issues/73), [#74](https://github.com/jiajunma/unipotentrepn/issues/74) |
@@ -79,7 +81,7 @@ applies the result to both inputs of the pairing. The
 
 ## External proof obligations for the Rallis decomposition
 
-The [ordinary Howe inputs](HOWE.md) are tracked in [#26](https://github.com/jiajunma/unipotentrepn/issues/26) and [#27](https://github.com/jiajunma/unipotentrepn/issues/27). Character independence on the doubled group is a separate hypothesis in [the comparison](../../CombUnipotent/Analysis/NativeRallisDecomposition.lean).
+[JAMS 7.10](../../CombUnipotent/Analysis/NativeRallisTen.lean) applies the proved [closure theorem](../../CombUnipotent/Analysis/NativeClosure.lean) to all scalar sources. The [bilinear Howe theorem](HOWE.md) in [#27](https://github.com/jiajunma/unipotentrepn/issues/27) remains an input in 7.9 and 7.12 at positive dimension. Character independence on the doubled group is a separate hypothesis in [the comparison](../../CombUnipotent/Analysis/NativeRallisDecomposition.lean).
 
 | Task | Priority | Issue | Goal | Prerequisites |
 |---|---|---|---|---|
@@ -120,6 +122,9 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 | TADD | P1 | [#70](https://github.com/jiajunma/unipotentrepn/issues/70) | Prove additivity of the rank one Euler class along a Verma filtration by simples | [#69](https://github.com/jiajunma/unipotentrepn/issues/69) |
 | TVCH | P1 | [#71](https://github.com/jiajunma/unipotentrepn/issues/71) | Compute the twisted Verma character after localization at one root | [#69](https://github.com/jiajunma/unipotentrepn/issues/69) |
 | DUF | P1 | [#72](https://github.com/jiajunma/unipotentrepn/issues/72) | Prove the highest weight realization of primitive ideals over a character | [#34](https://github.com/jiajunma/unipotentrepn/issues/34) |
+| TOPV | P1 | [#85](https://github.com/jiajunma/unipotentrepn/issues/85) | Isolate a regular dominant head in the Verma composition matrix | [#34](https://github.com/jiajunma/unipotentrepn/issues/34), [#44](https://github.com/jiajunma/unipotentrepn/issues/44) |
+| BGH | P1 | [#86](https://github.com/jiajunma/unipotentrepn/issues/86) | Split projected tensor actions on the highest weight block by common matrices | [#34](https://github.com/jiajunma/unipotentrepn/issues/34), [#36](https://github.com/jiajunma/unipotentrepn/issues/36) |
+| BGR | P1 | [#87](https://github.com/jiajunma/unipotentrepn/issues/87) | Use the same projected tensor summands on highest weight and Harish-Chandra modules | [#86](https://github.com/jiajunma/unipotentrepn/issues/86), [#42](https://github.com/jiajunma/unipotentrepn/issues/42) |
 
 ## Real Howe duality
 
@@ -149,3 +154,4 @@ The deductions in [#66](https://github.com/jiajunma/unipotentrepn/issues/66) ret
 | ACS | P1 | [#58](https://github.com/jiajunma/unipotentrepn/issues/58) | Recover both full cycle equalities from the weak second lift identity | — |
 | ACI | P1 | [#59](https://github.com/jiajunma/unipotentrepn/issues/59) | Prove independence of the algebraic cycle from the good filtration | — |
 | TYCOV | P1 | [#90](https://github.com/jiajunma/unipotentrepn/issues/90) | Classify genuine families on the determinant covers of type A Cartan tori | [#80](https://github.com/jiajunma/unipotentrepn/issues/80) |
+| TYCROSS | P1 | [#92](https://github.com/jiajunma/unipotentrepn/issues/92) | Compute the type A cross action on ordinary and genuine torus characters | [#80](https://github.com/jiajunma/unipotentrepn/issues/80), [#90](https://github.com/jiajunma/unipotentrepn/issues/90) |

@@ -84,8 +84,7 @@ theorem rallis_orders (ha : Admissible R.dk R.native.K.subtype (residual d.ambie
   exact ⟨X,hX,D,H,⟨g.trans f.symm⟩⟩
 
 /-- The lesser size in (d) allows the increment at the ordinary threshold. -/
-theorem orders_of_summand {L : LocalData} [LocalAssumptions L]
-    (hd : 0 < S.sig.dim → (d.scalarPair p).howePair ∈ L.howePairs)
+theorem orders_of_summand
     (hπ : ∀ x, Continuous fun g ↦ π g x)
     (hb : Bounded A.native.geometry A.sig.kind.mult μ A.native.profile π J)
     (hμ : -(κ : ℝ) - 1 < μ) :
@@ -94,7 +93,7 @@ theorem orders_of_summand {L : LocalData} [LocalAssumptions L]
       d.RallisOrders p h π J μ S.sig.kind.extra) := by
   obtain ⟨ho,hx⟩ := d.estimates_of_summand (OscillatorChoice.phases p) hπ h hb hμ
   have hm := (h.margins hμ).1.middle
-  have a := d.rallis_admissible p h hd
+  have a := d.rallis_admissible p h
   exact ⟨d.rallis_orders p h a (d.both_orders p hm ho),
     fun t ↦ d.rallis_orders p h a (d.both_orders p hm (hx t))⟩
 
