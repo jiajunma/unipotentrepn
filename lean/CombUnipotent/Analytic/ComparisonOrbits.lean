@@ -13,6 +13,18 @@ namespace BMSZ.Counting.Analytic
 open LieModule Module Filter Topology
 open scoped Real
 
+theorem generators_equiv {L : Type*} [ComplexLie L] {M : Type*} [ComplexLie M] (A : L ≃ₗ⁅ℂ⁆ M)
+    (p : L) :
+    PrincipalGenerators (A p) ↔ PrincipalGenerators p := by
+  constructor
+  · intro h
+    have h' := map_generators A.symm.toLieHom A.symm.surjective h
+    change PrincipalGenerators (A.symm (A p)) at h'
+    rw [A.symm_apply_apply] at h'
+    exact h'
+  · intro h
+    exact map_generators A.toLieHom A.surjective h
+
 theorem minimal_centralizer_equiv {L : Type*} [ComplexLie L] {M : Type*} [ComplexLie M]
     (A : L ≃ₗ⁅ℂ⁆ M) (x : L) :
     MinimalCentralizer (A x) ↔ MinimalCentralizer x := by
