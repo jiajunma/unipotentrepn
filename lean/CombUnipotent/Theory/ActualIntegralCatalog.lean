@@ -22,7 +22,7 @@ open GoodDifferential
 
 namespace Data
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (m : Data b r)
+  {b : Catalog D M} {r : M.Registered} (m : Data b r)
 open IntegralLabel
 attribute [local instance] Two.model_poly Analysis.CompletedTensor.polynormable
   Analysis.QuotientDual.polynormable_quotient

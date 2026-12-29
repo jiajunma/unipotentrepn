@@ -13,7 +13,7 @@ open GoodTower GoodCoinvariant GoodParameter
 open scoped Classical ComplexConjugate
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
-  (r : M.Registered D) (f : Key → Bool) (k : Key)
+  (r : M.Registered) (f : Key → Bool) (k : Key)
 
 abbrev residual :=
   (b.charts r).Residual k.xs k.s k.z
@@ -33,7 +33,7 @@ theorem outside (hn : ¬Fits k.xs k.s k.z)
 
 /-- The geometric target, its central ideal and its group coordinates
 have already been chosen. The source uses the original good packet. -/
-structure SectionData (b : Catalog D M) (r : M.Registered D) (f : Key → Bool) (k : Key)
+structure SectionData (b : Catalog D M) (r : M.Registered) (f : Key → Bool) (k : Key)
     (L : A.Linear) where
   bad : BadModel D k.orbit L
   linear : GLUnitary.Family L
@@ -46,7 +46,7 @@ structure SectionData (b : Catalog D M) (r : M.Registered D) (f : Key → Bool) 
   sections : ∀ x, SectionInduction (charts b r f) (stage b k (f k)) k.z
     (reduced k.xs k.s k.z) linear x.1 x.2.val (ind x) (position b r f k)
 
-structure Sections (b : Catalog D M) (r : M.Registered D) (f : Key → Bool) (k : Key)
+structure Sections (b : Catalog D M) (r : M.Registered) (f : Key → Bool) (k : Key)
     (L : A.Linear) extends SectionData b r f k L where
   tests : (position b r f k).PrimitiveCut
 

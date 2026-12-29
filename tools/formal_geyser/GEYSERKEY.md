@@ -279,7 +279,11 @@ python3 tools/formal_geyser/authors.py --series more400 --git
 ```
 
 The audited unit is a top-level theorem in the reviewed Analytic modules or
-in the JAMS theory modules under `BMSZ.Theory.Paper.JAMS.Family`.
+in the JAMS theory modules under `BMSZ.Theory.Paper.JAMS` or its `Family`
+namespace. Each generated JAMS file has one named namespace. The audit
+checks the full name against that namespace in the current source and,
+with `--git`, in the publishing commit. A declaration with the same short
+name in the other namespace cannot supply its credit.
 Count nonblank physical lines of the accepted proof term, stripping line
 comments and omitting lines containing only `by`. The hash retains comments
 and indentation. Ambiguous declaration boundaries and block comments need

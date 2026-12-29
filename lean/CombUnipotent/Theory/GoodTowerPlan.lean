@@ -27,11 +27,9 @@ def comparison : TowerPlan r.plan C where
   line p := (initial l f p).choose_spec
   tensor p a ha := W.model _ _ _ (Tensors.realize r f h p) (f.pairs p) a ha
 
-def construction (ht : T.FromPairs D) (hc : C.models ⊆ D.cycleStages) :
+def construction (ht : T.FromPairs) (hc : C.models ⊆ D.cycleStages) :
     ConstructionModel (W.bind C D) C :=
-  ⟨L,r,by
-    obtain ⟨M,k,registered,e⟩ := ht
-    exact ⟨M,k,⟨registered.categories,registered.pairs⟩,e⟩,
+  ⟨L,r,ht,
     hc,comparison r f d l h⟩
 
 end BMSZ.Theory.GoodTower

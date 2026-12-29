@@ -20,7 +20,7 @@ open _root_.ACResult _root_.ILS Orbit.MYD
 open GoodDifferential
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
-  (r : M.Registered D)
+  (r : M.Registered)
 
 /-- The groups, their analytic category and the local parabolic data.
 There is no principal-data, growth, or cycle-readings field. -/

@@ -29,7 +29,7 @@ namespace GoodIntegral
 open Directional WavefrontRow
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (d : GoodSiegel.Data b r)
+  {b : Catalog D M} {r : M.Registered} (d : GoodSiegel.Data b r)
 
 variable {x : ℕ} {xs : DualPart} (p : Paint (x :: xs)) (hd : 2 ≤ (b.stages.obj p).sig.dim)
 

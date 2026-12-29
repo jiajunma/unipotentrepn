@@ -37,7 +37,7 @@ theorem group_zero (u : Position C S s z) (hs : S.sig.dim = 0)
   exact u.group.symm.injective.subsingleton
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  (b : Catalog D M) (r : M.Registered D)
+  (b : Catalog D M) (r : M.Registered)
 
 theorem linear (u : Position (b.charts r) S s z) : S.linear := by
   apply b.every r _ u

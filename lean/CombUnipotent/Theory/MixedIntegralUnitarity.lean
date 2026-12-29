@@ -27,17 +27,17 @@ open GoodIntegral
 namespace GoodSiegel.Data
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (m : Data b r)
+  {b : Catalog D M} {r : M.Registered} (m : Data b r)
 
 open MixedParameter MeasureTheory
 
 variable {f : Key → Bool} {k : Key} {L : A.Linear}
   {F : TypeAPacket.Linear.Family L} {d : Segment.Data F}
-  {p : Flag (enlarged b) k} (H : Direct (enlarged b) (registration r) f k d p)
+  {p : Flag (enlarged b) k} (H : Direct (enlarged b) r f k d p)
   (x : Paints k) {Y : Action (M.G k.s k.z)}
 
-variable (o : Second (enlarged b) (registration r) f k
-    (MixedParameter.scope (enlarged b) (registration r)))
+variable (o : Second (enlarged b) r f k
+    (MixedParameter.scope (enlarged b) r))
   (h : OnGroup (enlarged b) k)
   (t : (H.matrix.family m.realized o h).Registered)
   (u : Langlands.BlockData.Models (H.matrix.family m.realized o h).ambient)

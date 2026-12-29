@@ -28,33 +28,33 @@ variable {xs : DualPart} {s : Kind} {z : Signs} {h : DualOrbit xs (root s)}
 
 namespace OrdinaryStandards
 namespace Family
-variable (v : Family u a m B)
+variable (v : Family u a m B) (len : r.p.target.category.FiniteLength)
 
 variable (e : u.Tested) (hf : Fits xs s z)
     (hc : Connected D (C.Unip xs s z) xs s z .I)
     (hr : Connected D (C.Residual xs s z) (good xs s) s (reduced xs s z) .I)
 
 include hc hr hf in
-theorem bijective : Function.Bijective (v.output e) := by
+theorem bijective : Function.Bijective (v.output len e) := by
   have := hc.finite
   have := hr.finite
   have : Finite L.model.U := Finite.of_equiv _ u.bad.gl.symm
-  have c : Factorization h z (v.output e) :=
-    ⟨⟨_,id,v.output e,Function.injective_id,(v.output e).injective,fun _ _ ↦ rfl⟩,
+  have c : Factorization h z (v.output len e) :=
+    ⟨⟨_,id,v.output len e,Function.injective_id,(v.output len e).injective,fun _ _ ↦ rfl⟩,
       Nat.card_congr u.bad.gl,hr.residual h.good,hc.paths h⟩
   exact c.bijective hf
 
-include v e hc hr hf in
+include v len e hc hr hf in
 theorem whole : m.target.Within D C xs where
   registered := m.tgt
   closed := v.closed
   member := v.ambient
   span a := by
-    obtain ⟨t,rfl⟩ := (v.bijective e hf hc hr).surjective a
-    refine ⟨Finsupp.single (v.label t) 1,?_⟩
+    obtain ⟨t,rfl⟩ := (v.bijective len e hf hc hr).surjective a
+    refine ⟨Finsupp.single (v.label len t) 1,?_⟩
     rw [m.target.single,one_smul]
     exact (trace_match m.tgt v.closed (v.ambient _ (u.cw t)) (m.target.member _)
-      (v.identifies t)).symm
+      (v.identifies len t)).symm
 
 end Family
 end OrdinaryStandards

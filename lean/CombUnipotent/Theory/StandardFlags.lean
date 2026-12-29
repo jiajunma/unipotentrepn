@@ -40,9 +40,9 @@ structure Single (c : StandardSections u a (C.Residual xs s z) (C.Unip xs s z) N
     Action.Match (pull i (T.rep s z x.val)) (c.mixed.target.π (c.view x))
   actual : ∀ x y, Action.Match (pull i (T.rep s z (u.ind (x,y)))) (c.ind x y)
 
-def direct (d : Single c) : c.blocks.Direct where
+def direct (d : Single c) (len : r.p.target.category.FiniteLength) : (c.blocks len).Direct where
   simple := d.simple
-  model := c.model
+  model := c.model len
   actual := d.actual
 
 end
@@ -50,8 +50,9 @@ end
 section
 
 structure Oriented (p : Sheet D (C.Unip xs s z)) (o : p.system.Oriented)
-    (c : StandardSections u a (C.Residual xs s z) {y // o.first y} N (specialMap w)) where
-  target : c.blocks.Selected w p o
+    (c : StandardSections u a (C.Residual xs s z) {y // o.first y} N (specialMap w))
+    (len : r.p.target.category.FiniteLength) where
+  target : (c.blocks len).Selected w p o
   stable : ∀ W ∈ c.mixed.p.target.cw, pull (outer target.t) W ∈ c.mixed.p.target.cw
   flag : ∀ x y, Restricted (specialMap w) (MonoidHom.id _) (u.linear.rep x)
     (T.rep s (reduced xs s z) y.val) (T.rep s (reduced xs s z) y.val)
@@ -59,10 +60,10 @@ structure Oriented (p : Sheet D (C.Unip xs s z)) (o : p.system.Oriented)
   half : ∀ x y, (flag x y).Half
 
 def oriented (c : StandardSections u a (C.Residual xs s z) {y // o.first y} N (specialMap w))
-    (d : Oriented p o c) : c.blocks.HalfFlag p o where
+    (len : r.p.target.category.FiniteLength) (d : Oriented p o c len) : (c.blocks len).HalfFlag p o where
   target := d.target
   stable := d.stable
-  ind := c.model
+  ind := c.model len
   flag := d.flag
   half := d.half
 
@@ -71,8 +72,9 @@ end
 /-- The odd component may exchange two residual labels. The individual
 input is just a summand and a change of variables on its conjugate. -/
 structure Both (p : Sheet D (C.Unip xs s z)) (j : Sheet D (C.Residual xs s z))
-    (c : StandardSections u a j.sub p.sub N (specialMap w)) where
-  target : c.blocks.Summands w p
+    (c : StandardSections u a j.sub p.sub N (specialMap w))
+    (len : r.p.target.category.FiniteLength) where
+  target : (c.blocks len).Summands w p
   det : DetSections u p j
   Z : Stage
   pos : Position C Z s (reduced xs s z)
@@ -90,7 +92,7 @@ structure Both (p : Sheet D (C.Unip xs s z)) (j : Sheet D (C.Residual xs s z))
       (T.rep s z (u.ind (x,v))) (c.ind x y) det.δ det.χ
 
 def double (c : StandardSections u a j.sub p.sub N (specialMap w))
-    (d : Both p j c) : c.blocks.Double p j where
+    (len : r.p.target.category.FiniteLength) (d : Both p j c len) : (c.blocks len).Double p j where
   target := d.target
   det := d.det
   Z := d.Z
@@ -102,7 +104,7 @@ def double (c : StandardSections u a j.sub p.sub N (specialMap w))
   ρ := d.ρ
   mate := d.mate
   choice := d.choice
-  ind := c.model
+  ind := c.model len
   flag := d.flag
 
 end StandardSections

@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.ParameterValidity
 import CombUnipotent.Theory.GoodParameterParity
 
 /-! # The valid orbit, group and signature attached to every painting -/
@@ -60,9 +61,6 @@ theorem ext {k l : Parameter} (hr : k.xs = l.xs) (hs : k.s = l.s) (hz : k.z = l.
   cases k
   cases l
   simp_all
-
-def Valid (s : Kind) (z : Signs) : Prop :=
-  ∃ xs : DualPart, OrbitInput xs (root s) ∧ Counting.Form xs s z
 
 theorem valid : Valid k.s k.z := ⟨_,k.orbit,k.form⟩
 

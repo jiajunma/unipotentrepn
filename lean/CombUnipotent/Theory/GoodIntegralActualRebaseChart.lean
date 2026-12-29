@@ -18,8 +18,8 @@ variable {D : LocalData} {M : Models} (b : Catalog D M)
 
 section
 variable {E : LocalData} (env : ∀ s z v, E.enveloping (b s z v).R)
-  [LocalAssumptions D] [LocalAssumptions E] (r : M.Registered D) (u : LieModels b)
-  (r' : M.Registered E)
+  [LocalAssumptions D] [LocalAssumptions E] (r : M.Registered) (u : LieModels b)
+  (r' : M.Registered)
 
 /-- The charts depend on the models but do not depend on the registry
 proofs on the real forms or on the smooth categories. -/

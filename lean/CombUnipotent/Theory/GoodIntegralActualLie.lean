@@ -15,7 +15,7 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M)
 
-def underlying : Catalog (core b) M :=
+def underlying : Catalog (core D) M :=
   fun s z h ↦ {b s z h with registered := (b s z h).registered}
 
 theorem same_models : OscillatorChoice.models (underlying b) = OscillatorChoice.models b := rfl
@@ -39,7 +39,7 @@ theorem groups : Groups (forms b) :=
 
 theorem same_base (s z v) : (forms b s z v).base = (b s z v).base := rfl
 
-theorem same_stage [LocalAssumptions D] [LocalAssumptions (core b)] :
+theorem same_stage [LocalAssumptions D] [LocalAssumptions (core D)] :
     (forms b).stages = b.stages := rfl
 
 end BMSZ.Theory.GoodIntegral.Actual

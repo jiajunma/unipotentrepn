@@ -22,7 +22,7 @@ open GoodDifferential
 
 namespace Data
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered D} (m : Data b r)
+  {b : Catalog D M} {r : M.Registered} (m : Data b r)
 
 /-- This is the construction model used to define the labels of the good packet. -/
 def packetModel : ConstructionModel (GoodPrimitive.Data.scope b r) (b.charts r) :=

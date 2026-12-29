@@ -25,7 +25,7 @@ theorem classes_apply (x : c.problem.model.U) :
   ⟨(Paper.typeA c.atlas c.regular (plain _) L.rows).member x,rfl⟩
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
-  {r : M.Registered D} {f : Key → Bool} {k : Key}
+  {r : M.Registered} {f : Key → Bool} {k : Key}
   (q : Sections b r f k c.problem)
   (a : SmoothCategory (M.representatives r.stable) (b.charts r))
   (g : ConstructionModel (b.scopeData r) (b.charts r))

@@ -67,10 +67,10 @@ theorem outside_length {X : Action A.category.G} (hx : X ∈ A.cw) (len : GoodCo
     exact ⟨n+1,by simp,fun h ↦ (Nat.succ_ne_zero n h).elim⟩
 
 include ha hc in
-theorem of_expansion (hr : A.category ∈ D.smoothCategories) (hx : X ∈ A.cw)
+theorem of_expansion (hr : GoodCoinvariant.Length A.category X) (hx : X ∈ A.cw)
     {v : I →₀ ℂ} (h : A.trace X = b.expand v) :
     ∃ w, A.Filtration b.π X w ∧ complexify w = v := by
-  obtain ⟨n,hn,r⟩ := b.outside_length ha hc hx (LocalAssumptions.smoothFinite _ hr X hx)
+  obtain ⟨n,hn,r⟩ := b.outside_length ha hc hx hr
   rw [h,b.outside_expand ha hc,eq_comm,Nat.cast_eq_zero] at hn
   obtain ⟨w,hw⟩ := r hn
   exact ⟨w,hw,b.injective ha ((hw.character ha).symm.trans h)⟩

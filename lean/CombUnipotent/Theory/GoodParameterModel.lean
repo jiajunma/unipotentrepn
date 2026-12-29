@@ -17,7 +17,7 @@ open FamilyBounds
 namespace Catalog
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
-  (r : M.Registered D) (p : Pairs M)
+  (r : M.Registered) (p : Pairs M)
   (a : SmoothCategory (M.representatives r.stable) (b.charts r))
   {d : Components (b.charts r) (M.representatives r.stable)}
 
@@ -32,7 +32,7 @@ structure Origin (D : LocalData) (S : Stage) where
 /-- The remaining geometric input is local at each row. The real form,
 the choice of orbit, the initial representations and the central
 ideal have already been determined. -/
-structure Local (b : Catalog D M) (r : M.Registered D) (p : Pairs M)
+structure Local (b : Catalog D M) (r : M.Registered) (p : Pairs M)
     (a : SmoothCategory (M.representatives r.stable) (b.charts r))
     (d : Components (b.charts r) (M.representatives r.stable)) : Prop where
   constants : b.Constants

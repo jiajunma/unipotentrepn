@@ -2310,6 +2310,26 @@
   $x$ with its $u$-th element. Apply Lemma~\ref{lem:av_singular}.
 \end{proof}
 
+\begin{lemma}[A sign test from paired rows]
+  \label{lem:av_paired_sign}
+  \lean{BMSZ.Counting.Continuation.AV.Jantzen.pair_independent, BMSZ.Counting.Continuation.AV.Jantzen.column_span, BMSZ.Counting.Continuation.AV.Jantzen.skew_span, BMSZ.Counting.Continuation.AV.Jantzen.live_not_skew, BMSZ.Counting.Continuation.AV.Jantzen.paired_criterion}
+  \leanok
+  Let $b,c$ be two bases on the same finite label set over a field of
+  characteristic zero. Let $T b_i=b_{r(i)}$ for an involution $r$, and
+  let $S$ be a set with $r(S)$ disjoint from $S$. Suppose the
+  coefficients of $b_i$ and $b_{r(i)}$ agree at every $c_j$ with
+  $j\notin S$. Then $T c_i=-c_i$ if and only if $i\in S$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $i\in S$ the vectors $b_i-b_{r(i)}$ belong to the span of the
+  $c_j$ with $j\in S$. Their $b$-coordinates on $S$ form the identity
+  matrix. Equality of dimensions therefore makes them a basis of
+  that span, and $T$ negates each of them. For $j\notin S$ the
+  $c_j$-coordinate functional is $T$-invariant and has value one on
+  $c_j$. This excludes sign minus.
+\end{proof}
+
 \begin{proposition}[The annihilator support of a virtual coherent family]
   \label{prop:av_one_point}
   \lean{BMSZ.Counting.Continuation.AV.classAV, BMSZ.Counting.Continuation.AV.Products.familyAV, BMSZ.Counting.Continuation.AV.classAV_subset, BMSZ.Counting.Continuation.AV.classAV_irr, BMSZ.Counting.Continuation.AV.classAV_genuine, BMSZ.Counting.Continuation.AV.Products.cutoff_iff, BMSZ.Counting.Continuation.AV.Products.regular_AV, BMSZ.Counting.Continuation.AV.Products.two_regular, BMSZ.Counting.Continuation.AV.Standards.family_AV, BMSZ.Counting.Continuation.AV.Standards.cutoff, BMSZ.Counting.Continuation.AV.Standards.cutoff_span}

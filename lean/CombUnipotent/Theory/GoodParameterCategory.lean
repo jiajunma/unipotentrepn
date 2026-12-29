@@ -38,7 +38,7 @@ end RealForm
 
 namespace Catalog
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  (b : Catalog D M) (r : M.Registered D) (k : Parameter)
+  (b : Catalog D M) (r : M.Registered) (k : Parameter)
 
 /-- Each group is represented once for the whole induction. -/
 def Categories : Prop := ∀ s z h, (b s z h).Smoothness

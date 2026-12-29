@@ -14,9 +14,9 @@ open CharacterSpace
 
 open Orbit
 variable {G I J : Type} [Group G] {A : CharacterSpace G} {s : Kind} {xs : DualPart}
-    {b : A.Block I} {r : FineExterior.Family A} {D : LocalData}
+    {b : A.Block I} {r : FineExterior.Family A}
     {h : DualOrbit xs (root s)} {a : J → Bad.PAP (badDiagram h) s} {X : J → Action G}
-    (d : ∀ j, SplitSeries D b r h (a j) (X j))
+    (d : ∀ j, SplitSeries b r h (a j) (X j))
 
 /-- Only the geometric full series associated to the given paintings. -/
 def principal : SplitVogan.System s (nb xs s) :=

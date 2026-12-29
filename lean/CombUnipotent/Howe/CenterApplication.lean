@@ -33,12 +33,12 @@ theorem wall_transfer :
 
 theorem normalized_inputs_iff :
     LocalAssumptions (inputs b a k w t (real_weak b a) c) ↔
-      LocalAssumptions (remaining M (inputs b a k w t (real_weak b a) c)) := by
+      LocalAssumptions (remaining (inputs b a k w t (real_weak b a) c)) := by
   rw [real_inputs_iff b a k w t c]
   exact and_iff_left (wall_transfer b a k w t hn c)
 
 theorem theorem_2_1_good_normalized
-    [z : LocalAssumptions (remaining M (inputs b a k w t (real_weak b a) c))] :
+    [z : LocalAssumptions (remaining (inputs b a k w t (real_weak b a) c))] :
     ConclusionAt (onWall b a k w) a (differential b a k w t)
       (weak b a k w (real_weak b a)) c k (z := (normalized_inputs_iff b a k w t hn c).mpr z) :=
   theorem_2_1_good_real b a k w t c (wall_transfer b a k w t hn c)

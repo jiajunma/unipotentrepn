@@ -20,7 +20,7 @@ open GoodOrigin
 open BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal
 
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  (b : Catalog D M) (r : M.Registered D)
+  (b : Catalog D M) (r : M.Registered)
 
 /-- Two choices remain at the local rows. At small stages choose
 orbit tests only. Above them choose the specified doubled families. -/
@@ -50,7 +50,7 @@ theorem rows : GoodCharacter.Data b r where
   doubled := m.doubled
 
 theorem row (w : b.Wall r k) :
-    Paper.Row ((GoodCharacter.catalog b).scopeData (GoodCharacter.registered r)) (b.Special r k)
+    Paper.Row ((GoodCharacter.catalog b).scopeData r) (b.Special r k)
       (Construction.count k.xs k.s k.z) :=
   m.rows.row k w
 
