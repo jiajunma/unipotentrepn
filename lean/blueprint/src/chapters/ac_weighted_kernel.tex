@@ -1,0 +1,87 @@
+\chapter{The kernel of the comparison in Lemma 8.4}
+\label{chap:ac_weighted_kernel}
+
+\begin{lemma}[The image filtration of the prescribed quotient]
+  \label{lem:ac_weighted_saturation}
+  \lean{BMSZ.AC.Model.imageRaising, BMSZ.AC.Model.imageLevels}
+  \lean{BMSZ.AC.Model.image_level, BMSZ.AC.Model.weightedProjection}
+  \lean{BMSZ.AC.Model.weighted_image, BMSZ.AC.Model.weightedProjection_tmul}
+  \lean{BMSZ.AC.Model.projection_onto}
+  \lean{BMSZ.AC.Model.axes_span, BMSZ.AC.Model.weighted_kernel}
+  \lean{BMSZ.AC.Model.weighted_saturation}
+  \leanok
+  \uses{thm:ac_weighted,thm:ac_relative_full,prop:ac_weighted_operators,thm:ac_laurent_saturation}
+  On every integer level the map onto the full algebraic quotient
+  has the stipulated image. Its Laurent map is onto. Its kernel
+  is the saturation, for the shift $z$, of the sum of all compact
+  differences and all images of the lifted trace operators.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Map the span of the homogeneous generators to the quotient.
+  This gives exactly the level in the proof of Lemma 8.4.
+  Expand a noncompact element in the trace basis. The relative
+  cokernel formula gives one inclusion of the ordinary relation
+  spaces. The defining compact and Lie identities on pure tensors
+  give the reverse inclusion. Lift a Laurent section on its
+  finite support and apply the saturation formula to the kernel.
+\end{proof}
+
+\begin{lemma}[Balancing and reduction on the same pure classes]
+  \label{lem:ac_weighted_compare}
+  \lean{BMSZ.AC.Model.projectRaw, BMSZ.AC.Model.projectRaw_onto}
+  \lean{BMSZ.AC.Model.projectRaw_add, BMSZ.AC.Model.projectRaw_zero}
+  \lean{BMSZ.AC.Model.projectRaw_sub, BMSZ.AC.Model.projectRaw_tmul}
+  \lean{BMSZ.AC.Model.projectRaw_smul}
+  \lean{BMSZ.AC.Model.projectKernel, BMSZ.AC.Model.projectRaw_compact}
+  \lean{BMSZ.AC.Model.projectRaw_graph, BMSZ.AC.Model.symbol_relations}
+  \lean{BMSZ.AC.Model.imageRead, BMSZ.AC.Model.rawSymbol}
+  \lean{BMSZ.AC.Model.rawSymbol_reduce, BMSZ.AC.Model.rawSymbol_pure}
+  \lean{BMSZ.AC.Model.weightedMap, BMSZ.AC.Model.compare_pure}
+  \lean{BMSZ.AC.Model.compare_tmul, BMSZ.AC.Model.compare_raw}
+  \leanok
+  \uses{lem:ac_weighted_saturation,prop:ac_tensor_iso,lem:ac_graph_augmentation}
+  Write $T=A\otimes_{\mathbb C}\operatorname{gr}_F M$ and
+  $p:T\to\Theta(\operatorname{gr}_F M)$ for balancing over the
+  source ring followed by compact coinvariants. This surjection
+  kills the compact and graph relations. If $f$ is the comparison
+  of Lemma 8.4, then $fp$ is the symbol map of the Laurent
+  projection in the preceding lemma.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Balancing identifies each substituted coordinate with the
+  source action and the compact quotient identifies the two
+  diagonal translates. Multiplication by a target pullback
+  passes to multiplication by the corresponding polynomial.
+  Read the class of a pure tensor of degrees $(j,m)$ using a
+  section in degree $\lfloor j/2\rfloor+m$. The image section
+  has precisely the symbol of its quotient class there. This
+  is the pure formula defining $f$. Add over the homogeneous
+  summands in each factor and then over the tensor.
+\end{proof}
+
+\begin{theorem}[Vanishing on the top rank opens]
+  \label{thm:ac_graded_kernel}
+  \lean{BMSZ.AC.Model.weighted_symbol_kernel, BMSZ.AC.Model.raw_kernel_power}
+  \lean{BMSZ.AC.Model.graded_kernel_torsion, BMSZ.AC.Model.graded_kernel_top}
+  \leanok
+  \uses{lem:ac_weighted_compare,thm:ac_weighted_target,thm:ac_laurent_kernel,lem:ac_top_zero}
+  Assume a regular descent with excess at most one and a source
+  bounded by the descended closure. For any compatible good
+  filtration, at every point of the indicated top target shape,
+  let $q$ be a rank product at that point. For each $v\in\ker f$
+  some $n\geq 0$ satisfies $q^n v=0$. In particular the kernel
+  satisfies the vanishing test for the full stabilizer class.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Lift $v$ through $p$. Its representative belongs to
+  $\ker(fp)$, the reduction of the saturated relations.
+  The target lift and the first graph cycle calculation
+  permit successive lowering in the filtered presentation.
+  A power of the pullback of $q$ therefore sends the representative
+  into the compact and graph relations. Project back through $p$.
+  At the point in question one can take $q$ of value one.
+  The exponent can vary with the representative.
+\end{proof}
