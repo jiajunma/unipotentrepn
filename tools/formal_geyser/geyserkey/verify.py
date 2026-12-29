@@ -164,6 +164,14 @@ def verified_rows(rows, report):
         row["status"] = "verified" if valid else "rejected"
 
 
+def project_build(config, registered, checksum):
+    """Allow only the pinned project's own seed and a matching environment."""
+    seed = registered.get("build")
+    require(registered["env"] == config["env"] and seed and SHA.fullmatch(checksum)
+            and seed["sha256"] == checksum, "Unregistered project build or environment mismatch")
+    return dict(config, build=seed)
+
+
 def verify(run, request, batch, width, order):
     sys.path.insert(0, str(HPC.resolve(strict=True).parent))
     import backend
@@ -186,6 +194,9 @@ def verify(run, request, batch, width, order):
         state = root / "state"
         state.mkdir()
         config = staging.profile(project)
+        if "project_build" in order:
+            original = staging.profile(Path(request["project"]) / "lean")
+            config = project_build(config, original, order["project_build"])
         staging.preflight(project, config)
         save(state / "profile.json", config)
         for row in rows:
@@ -202,6 +213,9 @@ def verify(run, request, batch, width, order):
         source = staging.materialize(state, files)
         stage = staging.LocalStage(state, root / "local")
         work, cache = stage(source)
+        seed = config["build"]
+        if seed and len(list(source.rglob("*.lean"))) < seed.get("min_modules", 1):
+            seed = None
         require(staging.same(work, files), "staged_sources_changed")
         staged = time.monotonic()
         # One Lake writer. The quick checks below are single-threaded, read only
@@ -244,5 +258,6 @@ def verify(run, request, batch, width, order):
         timing = dict(stage=staged - before, dependencies=built - staged,
                       parallel_checks=compiled - built, audit=time.monotonic() - compiled)
         return dict(rows=rows, checks=checks, timing=timing, parallel=parallel, revision=revision,
+                    project_build=seed["sha256"] if seed else None,
                     build_cache=dep_cache.record if dep_cache else None,
                     source=backend.snapshot(source), pin=config["pin"], accepted_proofs=0)

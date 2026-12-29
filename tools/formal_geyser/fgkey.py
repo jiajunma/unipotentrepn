@@ -255,6 +255,8 @@ def main():
         p = commands.add_parser(command)
         p.add_argument("id")
         if command == "verify":
+            p.add_argument("--project-build", metavar="SHA256",
+                           help="use this project's registered lean4hpc dependency build seed")
             p.add_argument("--resume-failed-at", metavar="COMMIT",
                            help="reuse identical candidates after a confirmed failed CPU job")
             p.add_argument("--reviewed", required=True, help="digest of inspected candidate sources")
@@ -294,8 +296,14 @@ def main():
                         "Review digest mismatch")
                 names = {r["id"] for r in gen["rows"] if "source" in r}
                 require(set(args.exclude) < names, "Review at least one candidate and check excluded IDs")
+                options = {}
+                if args.project_build is not None:
+                    require(SHA.fullmatch(args.project_build)
+                            and read(run / "request.json")["mode"] == "paper", "Pin a paper build")
+                    options["project_build"] = args.project_build
                 result = submit(run, "verify", review=args.reviewed, generation=digest(gen),
-                                exclude=sorted(set(args.exclude)), resume_at=args.resume_failed_at)
+                                exclude=sorted(set(args.exclude)), resume_at=args.resume_failed_at,
+                                **options)
             elif args.action == "review":
                 result = dict(review=gen["review"], directory=str(run / "candidates"),
                               rows=gen["rows"], slurm=allocation)

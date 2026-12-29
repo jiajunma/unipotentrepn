@@ -73,6 +73,9 @@ def finish(run, gen, allocation, checked, clean):
                       source=audited["source"], parallel=audited["parallel"])
         if "submitted" in gen and "submitted" in audited:
             record["verification"] = {k: audited[k] for k in ("submitted", "started", "ended", "build_cache")}
+        if "project_build" in order:
+            require(audited["project_build"] in (None, order["project_build"]), "Wrong build seed")
+            record["project_build"] = audited["project_build"]
         if "verify_revision" in order:
             require(audited["revision"] == order["verify_revision"], "Wrong verification revision")
             record["verification_revision"] = audited["revision"]

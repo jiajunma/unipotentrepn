@@ -148,6 +148,14 @@ in parallel. The number of proof checks still cannot exceed the number of
 reviewed candidates. Model concurrency is unchanged. Compare the archived
 `timing.dependencies`, `verification.build_cache.hit` and `lean_job.cpus`
 to decide whether this helps the next batch.
+For a large paper import closure, `verify --project-build SHA256` can
+reuse the reviewed project's registered lean4hpc build seed. The CPU worker
+compares the pinned environment and the registered checksum, then lean4hpc
+checks the archive bytes before extraction. The project threshold still
+applies. The receipt records the seed used, or null below the threshold.
+Lake checks the imports against the staged sources. Candidate modules and
+the fresh replay remain separate.
+
 The adapter keeps at most four dependency archives under the private
 `imports` directory. Each request selects a slot by the lean4hpc dependency
 key. Interleaving separate issues and short repair batches can reuse these
