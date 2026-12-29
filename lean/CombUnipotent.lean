@@ -1257,6 +1257,15 @@ import CombUnipotent.Symmetric.MarkedSettingMapParts
 import CombUnipotent.Symmetric.MarkedSettingMapTests
 import CombUnipotent.Symmetric.MarkedSettingMapLinear
 import CombUnipotent.Symmetric.MarkedSettingMapKernelTest
+import CombUnipotent.Symmetric.MarkedSheetClassLift
+import CombUnipotent.Symmetric.MarkedSheetClassTests
+import CombUnipotent.Symmetric.MarkedSheetClassFamilies
+import CombUnipotent.Symmetric.MarkedSheetClassParameter
+import CombUnipotent.Symmetric.MarkedSheetClassCross
+import CombUnipotent.Symmetric.MarkedLinearClassLift
+import CombUnipotent.Symmetric.MarkedLinearClassTests
+import CombUnipotent.Symmetric.MarkedLinearClassParameter
+import CombUnipotent.Symmetric.MarkedLinearClassCross
 import CombUnipotent.Symmetric.OrbitCharts
 import CombUnipotent.Symmetric.Profile
 import CombUnipotent.Symmetric.Prop74
