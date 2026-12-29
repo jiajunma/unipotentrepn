@@ -1135,6 +1135,69 @@ of Definition 4.2 and the character formula of Theorem 4.5.
   Finally precomposition by $g$ gives the order $ga$.
 \end{proof}
 
+\begin{theorem}[The two linear matrix parameter quotients]
+  \label{thm:am_linear_quotient}
+  \lean{BMSZ.Counting.Symmetric.Marked.Triple, BMSZ.Counting.Symmetric.Marked.Triple.H, BMSZ.Counting.Symmetric.Marked.Triple.Along, BMSZ.Counting.Symmetric.Marked.Triple.Agrees, BMSZ.Counting.Symmetric.Marked.Triple.Conjugate, BMSZ.Counting.Symmetric.Marked.Triple.along_iff, BMSZ.Counting.Symmetric.Marked.Triple.agrees_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.Triple.conjugate_iff, BMSZ.Counting.Symmetric.Marked.parameterSetoid, BMSZ.Counting.Symmetric.Marked.classTag, BMSZ.Counting.Symmetric.Marked.classTag_mk, BMSZ.Counting.Symmetric.Marked.classTag_injective, BMSZ.Counting.Symmetric.Marked.classEquiv, BMSZ.Counting.Symmetric.Marked.classEquiv_val}
+  \lean{BMSZ.Counting.Symmetric.Marked.classMove, BMSZ.Counting.Symmetric.Marked.classMove_tag, BMSZ.Counting.Symmetric.Marked.classAction, BMSZ.Counting.Symmetric.Marked.classStabilizer, BMSZ.Counting.Symmetric.Marked.LinearParameter, BMSZ.Counting.Symmetric.Marked.LinearParameter.triple, BMSZ.Counting.Symmetric.Marked.LinearParameter.character}
+  \lean{BMSZ.Counting.Symmetric.Marked.LinearParameter.marking, BMSZ.Counting.Symmetric.Marked.LinearParameter.tag, BMSZ.Counting.Symmetric.Marked.LinearParameter.tag_eq, BMSZ.Counting.Symmetric.Marked.LinearParameter.agrees_iff, BMSZ.Counting.Symmetric.Marked.LinearParameter.conjugate_iff, BMSZ.Counting.Symmetric.Marked.linearRange, BMSZ.Counting.Symmetric.Marked.linearRange_iff}
+  \lean{BMSZ.Counting.Symmetric.Marked.move_perfect, BMSZ.Counting.Symmetric.Marked.LinearParameter.mem_range, BMSZ.Counting.Symmetric.Marked.LinearParameter.range_iff, BMSZ.Counting.Symmetric.Marked.LinearParameter.conjugacy, BMSZ.Counting.Symmetric.Marked.LinearParameter.Classes, BMSZ.Counting.Symmetric.Marked.LinearParameter.quotientEquiv, BMSZ.Counting.Symmetric.Marked.LinearParameter.quotientEquiv_mk}
+  \lean{BMSZ.Counting.Symmetric.Marked.LinearParameter.cross, BMSZ.Counting.Symmetric.Marked.LinearParameter.cross_order, BMSZ.Counting.Symmetric.Marked.LinearParameter.cross_character, BMSZ.Counting.Symmetric.Marked.LinearParameter.cross_tag, BMSZ.Counting.Symmetric.Marked.LinearParameter.cross_conjugate_iff, BMSZ.Counting.Symmetric.Marked.LinearParameter.action, BMSZ.Counting.Symmetric.Marked.LinearParameter.action_mk}
+  \lean{BMSZ.Counting.Symmetric.Marked.LinearParameter.equivariant, BMSZ.Counting.Symmetric.Marked.LinearParameter.stabilizer, BMSZ.Counting.Symmetric.Marked.LinearParameter.unnumber, BMSZ.Counting.Symmetric.Marked.LinearParameter.realMap, BMSZ.Counting.Symmetric.Marked.LinearParameter.realMap_injective, BMSZ.Counting.Symmetric.Marked.LinearParameter.realMap_image, BMSZ.Counting.Symmetric.Marked.LinearParameter.realMap_val}
+  \lean{BMSZ.Counting.Symmetric.Marked.LinearParameter.realMap_carries, BMSZ.Counting.Symmetric.Marked.LinearParameter.sign}
+  \leanok
+  \uses{thm:am_real_weyl, thm:am_realize, thm:am_ordered_roots, thm:am_match_family, cor:am_cross_marks, prop:am_imaginary}
+  In a complex vector space of dimension $n$ fix a
+  conjugate-linear map $J$ of square $1$ or $-1$.
+  Use an arbitrary uniform parity for the doubled
+  weight and a constant compactness predicate on the
+  imaginary pairs. Take triples given by an adapted
+  basis, a numbering and an ordinary family. Their
+  three entries are the line centralizer in the group
+  commuting with $J$, the dual map (4.1) and the
+  characters of that centralizer on all translates.
+  Quotient by simultaneous conjugation of the entries.
+
+  Reading the split signs at the central translate
+  and numbering the letters gives a bijection to all
+  marked involutions for $J^2=1$, and to the perfect
+  ones for $J^2=-1$. In either case the cross action
+  (4.5) descends and the bijection is equivariant.
+  At a representative of order $a$ with invariant $x$
+  the stabilizer is that of $x$. Its embedding in the
+  real normalizer quotient acts on the lines by
+  $k\mapsto a^{-1}ka$. The pullback (4.6) is the sign
+  on the paired letters. This includes rank zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Separation of the common eigenlines forces the
+  conjugating matrix to carry the lines by a permutation
+  $\sigma$. Conjugation of the entire dual map is
+  equivalent to $b\sigma=a$, where $b$ is the target
+  order. Since this matrix intertwines $J$, it matches
+  the partner involutions. On the actual line subgroups
+  the comparison of all translates now reduces to
+  equality of the transported signs. Conversely, equality
+  of the numbered invariants gives that matching for
+  $\sigma=b^{-1}a$. The frame transport theorem supplies
+  a matrix commuting with $J$ and the same arguments
+  recover all three conjugacy equations.
+
+  Realize a desired involution by an adapted frame and
+  take the family corresponding to its prescribed signs
+  at order one. The frame criterion excludes fixed
+  points in the quaternionic case. The formula for
+  the character on a moved representative tensors by
+  the difference of the shifted weights. Equivariance
+  of the invariant gives descent and identifies the
+  stabilizer. Undo the numbering and forget the signs
+  to get an injection into the stabilizer of the
+  partner involution. Its inverse image in the real
+  Weyl group acts as claimed, and transport of the
+  imaginary character gives the stated sign.
+\end{proof}
+
 \begin{lemma}[The two Pieri steps]
   \label{lem:am_paths}
   \lean{BMSZ.Counting.Symmetric.perm_injective, BMSZ.Counting.Symmetric.Inducer.hom, BMSZ.Counting.Symmetric.Inducer.core_mult, BMSZ.Counting.Symmetric.Inducer.average, BMSZ.Counting.Symmetric.Inducer.step, BMSZ.Counting.Symmetric.Profile.total, BMSZ.Counting.Symmetric.Profile.sig_total, BMSZ.Counting.Symmetric.weight, BMSZ.Counting.Symmetric.factor, BMSZ.Counting.Symmetric.profile_mult}
