@@ -10,7 +10,7 @@ nonvanishing of a particular integral.
 | Work | Common mathematical object | Responsibility |
 |---|---|---|
 | [#7](https://github.com/jiajunma/unipotentrepn/issues/7) | The normalized Schwartz action and its vacuum | Construct and identify the oscillator. Use its actual compact action and derivatives. |
-| [#26](https://github.com/jiajunma/unipotentrepn/issues/26) | [SchrödingerPair.howePair](../../CombUnipotent/Analysis/NativeTheta.lean) and [the smooth category](../../CombUnipotent/Analysis/NativeCategory.lean) | [Full closure](../../CombUnipotent/Analysis/NativeClosure.lean) is proved for every finite-length input and every quotient presentation. The [good filtration](../../CombUnipotent/Analysis/ThetaGood.lean) and [finite length criterion](../../CombUnipotent/Analysis/ThetaLength.lean) include zero and both covering characters. |
+| [#26](https://github.com/jiajunma/unipotentrepn/issues/26) | [SchrödingerPair.howePair](../../CombUnipotent/Analysis/NativePair.lean) and [the smooth category](../../CombUnipotent/Analysis/NativeCategory.lean) | [Full closure](../../CombUnipotent/Analysis/NativeClosure.lean) is proved for every finite-length input and every quotient presentation. The [good filtration](../../CombUnipotent/Analysis/ThetaGood.lean) and [finite length criterion](../../CombUnipotent/Analysis/ThetaLength.lean) include zero and both covering characters. |
 | [#27](https://github.com/jiajunma/unipotentrepn/issues/27) | [Pair.Joint and Pair.Howe](../../CombUnipotent/Theory/GoodCoinvariantHowe.lean) on that same pair | [Real duality](../../CombUnipotent/Howe/RealDuality.lean) proves both directions of uniqueness and multiplicity one on every normalized pair. The [projection](../../CombUnipotent/Theory/GoodCoinvariantJoint.lean) compares joint maps with the full quotient. |
 | [#2](https://github.com/jiajunma/unipotentrepn/issues/2) and [#3](https://github.com/jiajunma/unipotentrepn/issues/3) | The two radical maps and the doubled models | The [paired integral radicals](../../CombUnipotent/Analysis/NativeFirstLift.lean) belong to the category by separation. See also [integral duality](../../CombUnipotent/Analysis/ThetaRadical.lean). The simple head concerns uniqueness. Convergence and positivity have their own hypotheses. |
 | [#19](https://github.com/jiajunma/unipotentrepn/issues/19) | The quotient graph in §5 and the actual joint maps in §10 | Use both directions on faithful labels. Apply the unique-kernel statement to the positive quotient in Theorem 10.9. |
@@ -47,8 +47,10 @@ visible in its statement and record accepted checks in the verification ledger.
 5. Pass to [the actual tower](../../CombUnipotent/Theory/GoodCoinvariantScoped.lean)
    and [joint quotients](../../CombUnipotent/Analysis/IntegralTenDuality.lean).
    Preserve both open surjectivity and the Hausdorff kernel. Check every
-   use of LocalAssumptions.howeBilinear, howeClosure and jointHowe on the
-   specified model. The [positive quotient argument](../../CombUnipotent/Analysis/IntegralTenHowe.lean)
+   use of the bilinear and closure fields on the specified model.
+   [The selected row](../../CombUnipotent/Howe/SelectedRow.lean)
+   now supplies the open joint conclusion from the preceding series.
+   The [positive quotient argument](../../CombUnipotent/Analysis/IntegralTenHowe.lean)
    already takes the unique maximal kernel as a separate hypothesis.
 
 The [source review](https://github.com/jiajunma/realreductivegroups/blob/main/docs/HOWE-DUALITY-SOURCES.md)
@@ -816,12 +818,17 @@ also works for a nonzero topologically simple Fréchet source with
 continuous orbits and finite compact multiplicities. The proof only
 needs finite rank after compact averaging on this side. For the
 [twisted source](../../CombUnipotent/Howe/RowSource.lean) this follows
-from the computed cycle of the previous series. Consequently
-[the histories of §10](../../CombUnipotent/Howe/History.lean) satisfy
-the joint quotient field for each registered row. The initial context
-`LocalAssumptions (core b)` supplies Duflo for the stage data. The
-registration also uses closure through the tower stability proof.
-The proof takes no joint or transfer assertion about the current row.
+from the computed cycle of the previous series.
+For [#351](https://github.com/jiajunma/unipotentrepn/issues/351)
+[the selected step](../../CombUnipotent/Howe/SelectedRow.lean)
+uses the cycle assignment on the preceding stage, the computed cycle,
+completeness and the unitary input twist. Equality of the selected
+entry identifies the actual oscillator. The assignment follows by
+examining the seed or last row of [the preceding registrations](../../CombUnipotent/Theory/ScopedRows.lean).
+This proof uses no cycle or joint conclusion at the current step.
+[The histories of §10](../../CombUnipotent/Howe/History.lean) still
+supply a convenient specialization to integral rows. Its initial
+context supplies Duflo for the stage data and closure for the tower.
 The independent Przebinda assertion in [#173](https://github.com/jiajunma/unipotentrepn/issues/173)
 identifies the two central actions
 and specifies the transferred infinitesimal character.
@@ -869,6 +876,75 @@ The [application at a good parameter](../../CombUnipotent/Howe/CombinedApplicati
 has the original conclusion under these reduced inputs, the catalog
 identification, the given wall, Lie models and cycles. An empty category
 at every invalid index reduces the initial scope to Duflo.
+
+## Spectral comparison in Lemma 10.7
+
+The [triangular projection](../../CombUnipotent/Howe/CenterFunctional.lean)
+is polynomial on polynomial curves of parameters. Interpolation on
+[translated partitions](../../CombUnipotent/Howe/CenterGrid.lean)
+therefore applies to the center. The
+[tail](../../CombUnipotent/Howe/CenterTails.lean) on the longer
+symplectic side is reversed and negated before squaring. This works
+with a zero coordinate or an empty tail. The argument in even
+orthogonal dimension uses the full group.
+
+For each partition the [test](../../CombUnipotent/Howe/CenterTests.lean)
+is one functional with both triangular restrictions. This gives
+[the spectral implication](../../CombUnipotent/Howe/CenterSpectral.lean)
+for every matching pair. The converse needs existence of the
+operator match. Faithfulness concerns included elements, since
+labels for the center may repeat. The [transpose and character](../../CombUnipotent/Howe/CenterRows.lean)
+use the original source directions. The [model comparison](../../CombUnipotent/Howe/CenterBridge.lean)
+uses weak derivatives on those same curves.
+
+Apply [registered_transfer](../../CombUnipotent/Howe/CenterRegistry.lean)
+with `L` equal to `combinedList b t h c` in
+[the integral criterion](../../CombUnipotent/Howe/Combined.lean).
+Both tests then concern that exact set of histories. This specialization
+was checked separately. Forming the original catalog at the reviewed
+revision still refers to Duflo, oscillator models and Howe closure.
+The uniform implication takes no instance on the list.
+In rank zero [the scalar center](../../CombUnipotent/Howe/CenterConstant.lean)
+is the full invariant center.
+
+The remaining inputs for [#173](https://github.com/jiajunma/unipotentrepn/issues/173)
+are the invariant operator image comparison
+[#324](https://github.com/jiajunma/unipotentrepn/issues/324)
+and the joint highest weight construction in the normalized
+coordinates [#327](https://github.com/jiajunma/unipotentrepn/issues/327).
+A triangular decomposition alone does not identify the standard
+orthogonal or symplectic coordinates.
+
+## From the invariant center to the smooth tower
+
+The [two weak derivatives](../../CombUnipotent/Howe/CenterNative.lean)
+use exactly the normalized pair and the finite charts on its two
+covers. The [one-step argument](../../CombUnipotent/Howe/CenterStep.lean)
+handles both signs. The predicate
+[AlongCenters](../../CombUnipotent/Howe/CenterSeries.lean) requires
+a choice of triangular realizations, simultaneous coefficients
+and image containment along the deletions of one painting.
+The two comparison problems remain open under #327 and #324.
+All choices of the full tower and all its
+[open quotients](../../CombUnipotent/Howe/CenterQuotient.lean)
+then have the indicated character, even if zero.
+
+The [singleton argument](../../CombUnipotent/Howe/CenterSingleton.lean)
+uses the actual map onto a maximal layer. If every simple factor is
+detected then any nonzero full object with a singleton cycle bound
+is simple. For the [integral projection](../../CombUnipotent/Howe/CenterPoint.lean)
+the sole additional test is nonvanishing of its target. The two
+primitive ideal hypotheses of Lemma 10.8 and the above character
+supply [detection](../../CombUnipotent/Howe/CenterBound.lean).
+The hypotheses in the primitive ideal argument remain explicit.
+
+All [quaternionic markings](../../CombUnipotent/Howe/CenterStar.lean)
+are singletons. At [height two](../../CombUnipotent/Howe/CenterTwo.lean)
+the phase calculation supplies nonvanishing in type D*, balanced D
+and type M with unequal lengths and the indicated adjacent signs.
+In these ranges the separate lower bound from #368 is unnecessary
+for this deduction. The open detection problem still prevents
+an unconditional identification.
 
 ## Auxiliary scalar problems on split targets
 

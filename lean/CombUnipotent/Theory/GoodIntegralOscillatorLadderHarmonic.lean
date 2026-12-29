@@ -1,3 +1,4 @@
+import CombUnipotent.Theory.GoodIntegralOscillatorOrbitalTests
 import CombUnipotent.Theory.GoodIntegralOscillatorLadderDense
 
 /-! # Second-order contractions and the harmonicity of lowerings -/

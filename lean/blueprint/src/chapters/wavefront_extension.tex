@@ -2071,3 +2071,243 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   to the completed local rings additionally requires a
   family with this invertible linear term.
 \end{proof}
+
+\subsection{The negative plane along a parameter pencil}
+\begin{lemma}
+  \label{lem:eigenflag_pencil}
+  \lean{BMSZ.Orbit.Eigenflag.positive_pencil, BMSZ.Orbit.Eigenflag.positive_perp, BMSZ.Orbit.Eigenflag.positive_plane}
+  \lean{BMSZ.Orbit.Eigenflag.negative_image, BMSZ.Orbit.Eigenflag.negative_dimension, BMSZ.Orbit.Eigenflag.shift_range}
+  \leanok
+  \uses{thm:eigenflag_frame}
+  Take any parameter direction $H$ at $P$.
+  For $s\ne0$ the positive eigenspace of $x+sH$ at $s$
+  is $P$. The image of $x+s(H+1)$ is $P^\perp$ and its
+  kernel has dimension $\dim P$. Also
+  $\operatorname{im}(H+1)=P^\perp$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The positive eigenspace contains $P$ and is perpendicular
+  to it by skewness and $2s\ne0$. On $P^\perp/P$ the action
+  is nilpotent, so the image of the eigenspace there is zero.
+  The assertion about the shifted image follows by taking
+  bilinear adjoints, and the dimension follows by rank and
+  nullity. Apply this argument with $x=0$ and $s=1$ as well.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_tails}
+  \lean{BMSZ.Orbit.Eigenflag.tails, BMSZ.Orbit.Eigenflag.eventual, BMSZ.Orbit.Eigenflag.negative_limit, BMSZ.Orbit.Eigenflag.tails_mono, BMSZ.Orbit.Eigenflag.stabilized, BMSZ.Orbit.Eigenflag.eventual_eq}
+  \lean{BMSZ.Orbit.Eigenflag.eventual_image, BMSZ.Orbit.Eigenflag.limit_dimension, BMSZ.Orbit.Eigenflag.polynomial_family, BMSZ.Orbit.Eigenflag.tail_section, BMSZ.Orbit.Eigenflag.polynomial_tail}
+  \leanok
+  \uses{lem:eigenflag_pencil}
+  Define $U_0=0$ and $U_{n+1}=(H+1)^{-1}(xU_n)$, with
+  inverse denoting preimage. These subspaces increase to
+  a stationary value $U$. Then $Q=U\cap\ker x$ has
+  dimension $\dim P$. There are polynomial linear maps
+  $f_s:U\to V$ satisfying $f_0(u)=u$ and
+  $(x+s(H+1))f_s(u)=xu$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Monotonicity follows by induction and stationarity by
+  finite dimension. At the stationary value we have
+  $(H+1)U=xU$ since $xV\subseteq P^\perp$.
+  Also $\ker(H+1)\subseteq U$. Rank and nullity on $U$
+  give $\dim Q=\dim\ker(H+1)=\dim P$.
+  For the polynomial maps proceed by induction. On $U_{n+1}$
+  choose $g:U_{n+1}\to U_n$ with $xg=H+1$. Given $f_s$
+  on $U_n$, use $u-sf_s(gu)$ on $U_{n+1}$. Substitution
+  gives the desired identity.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_regular}
+  \lean{BMSZ.Orbit.Eigenflag.family_minor, BMSZ.Orbit.Eigenflag.generic_rank, BMSZ.Orbit.Eigenflag.PlaneLimit, BMSZ.Orbit.Eigenflag.plane_limit_unique}
+  \lean{BMSZ.Orbit.Eigenflag.negative_section, BMSZ.Orbit.Eigenflag.negative_shift, BMSZ.Orbit.Eigenflag.negative_frame}
+  \leanok
+  \uses{lem:eigenflag_tails,lem:rank_open}
+  The negative eigenspaces have a regular frame near zero
+  whose special plane is $Q$. The special plane is unique
+  among polynomial frames with the same generic images.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restrict $f_s$ to $Q$. At zero it is the inclusion.
+  A determinant equal to one there stays nonzero away from a
+  finite set, so on a neighbourhood of zero the columns remain
+  independent. At nonzero parameters in this neighbourhood
+  the dimension of Lemma~\ref{lem:eigenflag_pencil} shows that
+  they span the entire negative eigenspace. For uniqueness
+  combine the columns of two such frames. Their rank at zero
+  is at most their generic rank by the same determinant test.
+  Each frame separately already has at least that many columns,
+  independent at zero, so the two special planes coincide.
+\end{proof}
+
+\subsection{Identifying the special flag}
+\begin{lemma}
+  \label{lem:eigenflag_null_limit}
+  \lean{BMSZ.Orbit.Eigenflag.negative_chain, BMSZ.Orbit.Eigenflag.direction_on_kernel, BMSZ.Orbit.Eigenflag.negative_pairing, BMSZ.Orbit.Eigenflag.negative_first_level}
+  \lean{BMSZ.Orbit.Eigenflag.negative_null_zero, BMSZ.Orbit.Eigenflag.negative_null_one, BMSZ.Orbit.Eigenflag.negative_null_lift}
+  \lean{BMSZ.Orbit.Eigenflag.negative_deep, BMSZ.Orbit.Eigenflag.negative_intersection}
+  \leanok
+  \uses{lem:eigenflag_tails,lem:eigenflag_level_form}
+  Let $Q$ be the special negative plane for $x+sH$.
+  If $P\subset D_2$, then $Q\subset D_2$. At either
+  exceptional gap each $z\in Q$ has a lift $x^ju=z$
+  with $\beta(u,u)=0$, and $Q\cap P\subset D_{j+2}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By stabilization take $y,w$ with $xy=Hz+z$ and
+  $xw=Hy+y$. If $P\subset D_2$, then
+  $\ker x\subset P^\perp$ and $H(\ker x)\subset P$.
+  Thus $z=xy-Hz$ belongs to $D_2$.
+  For $j=0$ the form is symmetric and
+  $B(z,z)=B(z,xy)-B(z,Hz)=0$.
+  For $j=1$ put $p=Hz$ and choose $b\in P^\perp$ with
+  $xb=p$ by the lift condition. Pairing the second
+  coefficient relation with $z$ gives
+  \[
+    B(z,y)=B(Hz,y)=B(xb,y)=B(xy,b)=B(z,b),
+  \]
+  where the middle equality uses symmetry of $\beta$.
+  Take $u=y-b$.
+
+  Now suppose also $z\in P$, so $xy=2z$. This gives
+  $z\in D_2$ in the first case. In the second, for
+  every $v\in D_2$ the second coefficient relation gives
+  $B(v,y)=B(Hv,y)$. This vanishes since $Hv,xy\in P$
+  and the lifts of $P$ are mutually orthogonal for $\beta$.
+  Thus $y$ is in the radical and $2z\in D_3$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_opposite_limit}
+  \lean{BMSZ.Orbit.Eigenflag.opposite_unique, BMSZ.Orbit.Eigenflag.has_opposite, BMSZ.Orbit.Eigenflag.negative_in_gap}
+  \lean{BMSZ.Orbit.Eigenflag.opposite_limit, BMSZ.Orbit.Eigenflag.opposite_plane_iff}
+  \leanok
+  \uses{lem:eigenflag_null_limit,thm:eigenflag_regular,def:eigenflag_opposite,thm:eigenflag_count}
+  For every flag over a top matrix and every parameter
+  direction at that flag the special negative plane is
+  precisely the opposite choice.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each flag has a unique opposite $R$. In the ordinary
+  case $P=R=D_2$, so $Q\subset R$. In a gap take $z\in Q$.
+  If $z\in P$, it belongs to $D_{j+2}\subset R$ by
+  Lemma~\ref{lem:eigenflag_null_limit}. Otherwise the null
+  lift generates a flag over $D_{j+2}$ different from $P$,
+  necessarily $R$. Hence again $Q\subset R$.
+  Equality follows from the dimension calculation and
+  characterizes the limit by Theorem~\ref{thm:eigenflag_regular}.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:eigenflag_stable}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_negative, BMSZ.Orbit.Eigenflag.cartan_frame, BMSZ.Orbit.Eigenflag.cartan_limit}
+  \lean{BMSZ.Orbit.Eigenflag.stable_limit, BMSZ.Orbit.Eigenflag.stable_limit_iff, BMSZ.Orbit.Eigenflag.stable_criterion}
+  \lean{BMSZ.Orbit.Eigenflag.stable_count, BMSZ.Orbit.Eigenflag.stable_cycle_count}
+  \leanok
+  \uses{thm:eigenflag_opposite_limit,lem:eigenflag_cartan,cor:eigenflag_term,thm:eigenflag_frame}
+  For $x\in\mathfrak p$ apply $A\mapsto-\theta(A)$
+  to the pencil. The flags $P$ for which the new positive
+  plane specializes to $P$ form exactly $F_L(x)$.
+  In particular the number of such flags times $m(E)$
+  gives the coefficient in Corollary~\ref{cor:eigenflag_term}.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The positive eigenspace of $-\theta(A)$ is the $L$-image
+  of the negative eigenspace of $A$. Applying the normalized
+  involution $S$ to the frame and using $S$ on its source
+  gives a frame specializing to the inclusion of $LQ$.
+  The preceding theorem identifies $Q$ independently of $H$,
+  which exists by Theorem~\ref{thm:eigenflag_frame}.
+  Apply Theorem~\ref{thm:eigenflag_fixed}. This counts special
+  flags. The comparison with lengths of modules on the branches
+  is a separate step.
+\end{proof}
+
+\subsection{A formal coordinate criterion}
+\begin{lemma}
+  \label{lem:eigenflag_complete_surjection}
+  \lean{BMSZ.Orbit.Eigenflag.tangent_injective, BMSZ.Orbit.Eigenflag.dual_point, BMSZ.Orbit.Eigenflag.tangent_injective.cotangent}
+  \lean{BMSZ.Orbit.Eigenflag.tangent_injective.map_ker, BMSZ.Orbit.Eigenflag.tangent_injective.surjective}
+  \leanok
+  Let $f:A\to B$ be a homomorphism of commutative algebras
+  over a field $k$ and $p:B\to k$ a rational point. Write
+  $\mathfrak m=\ker p$ and $\mathfrak n=\ker(pf)$.
+  Suppose $B$ is Noetherian and complete and separated at
+  $\mathfrak m$, and $A$ is precomplete at $\mathfrak n$.
+  If precomposition by $f$ is injective on maps from $B$
+  to $k[\epsilon]/(\epsilon^2)$ reducing to $p$, then $f$
+  is surjective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $J=B f(\mathfrak n)$. For every $k$-linear functional
+  $\ell$ on $B$ annihilating $J+\mathfrak m^2$, the map
+  \[
+    b\longmapsto p(b)+\epsilon\ell(b-p(b))
+  \]
+  is multiplicative because the product of two centered
+  elements belongs to $\mathfrak m^2$. Its restriction to
+  $A$ agrees with the constant lift of $pf$. Hence this map
+  equals the constant lift of $p$, so $\ell$ kills $\mathfrak m$.
+  Linear duality yields $\mathfrak m=J+\mathfrak m^2$.
+  Completeness places $\mathfrak m$ in the Jacobson radical.
+  Apply Nakayama to $\mathfrak m/J$ to obtain $J=\mathfrak m$.
+  Constants now give surjectivity modulo $J$. Adic lifting
+  gives surjectivity on $B$, using precompleteness in the
+  source and separatedness in the target.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_formal_coordinates}
+  \lean{BMSZ.Orbit.Eigenflag.noetherian_inverse, BMSZ.Orbit.Eigenflag.endomorphism_inverse, BMSZ.Orbit.Eigenflag.coordinate_isomorphism}
+  \leanok
+  \uses{lem:eigenflag_complete_surjection}
+  Let $A$ and $B$ be Noetherian $k$-algebras complete and
+  separated at their rational points, with pointed maps
+  $f:A\to B$ and $g:B\to A$. If both $f$ and $gf$ induce
+  injections on tangent vectors, then $f$ is an isomorphism.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Both maps are surjective by
+  Lemma~\ref{lem:eigenflag_complete_surjection}. Set $u=gf$.
+  The kernels of the powers of $u$ stabilize, say at $n$.
+  Given $a\in\ker u$, choose $c$ with $u^n(c)=a$. Then
+  $c\in\ker u^{n+1}=\ker u^n$ and $a=0$. This proves
+  injectivity of $u$ and thus of $f$.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:eigenflag_series}
+  \lean{BMSZ.Orbit.Eigenflag.origin, BMSZ.Orbit.Eigenflag.origin_image, BMSZ.Orbit.Eigenflag.origin_ker, BMSZ.Orbit.Eigenflag.origin_complete}
+  \lean{BMSZ.Orbit.Eigenflag.series_inverse, BMSZ.Orbit.Eigenflag.series_coordinates, BMSZ.Orbit.Eigenflag.series_tangent, BMSZ.Orbit.Eigenflag.series_linear_inverse}
+  \leanok
+  \uses{thm:eigenflag_formal_coordinates}
+  The test applies to $A=k[[X_i:i\in I]]$ at its origin for
+  any finite set $I$. In particular a pointed endomorphism
+  with injective linear action on the first-order coordinates
+  is invertible.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Under the polynomial completion description of $A$, the
+  first quotient reads the constant term by truncation in
+  total degrees below one. Its kernel is the extension of
+  the ideal of variables, since that ideal is finitely generated.
+  Transporting this identity to $A$ gives
+  $\ker(\mathrm{const})=(X_i:i\in I)$. The power series
+  ring is Noetherian and complete at this ideal. Two lifts
+  of the origin agreeing on the variables agree on the
+  ideal, since each variable times the infinitesimal part
+  of a coefficient maps to zero. Adding constants gives
+  agreement on all series. Thus the coordinate test is
+  sufficient for the tangent test.
+\end{proof}
