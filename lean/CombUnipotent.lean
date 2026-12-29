@@ -2386,6 +2386,9 @@ import CombUnipotent.Theory.JAMSUnitaryRealForm
 import CombUnipotent.Theory.JAMSUnitaryTangent
 import CombUnipotent.Theory.JAMSWeakDerivative
 import CombUnipotent.Theory.JAMSPathCategory
+import CombUnipotent.Theory.JAMSLinearVelocity
+import CombUnipotent.Theory.JAMSScalarVelocities
+import CombUnipotent.Theory.JAMSVelocityCoefficients
 import CombUnipotent.Theory.JAMSPathExistence
 import CombUnipotent.Theory.JAMSPathIdentities
 import CombUnipotent.Theory.JAMSPathOperator
