@@ -838,3 +838,11 @@ import CombUnipotent.LeviExtension.WittFibreShape
 import CombUnipotent.LeviExtension.WittFibrePoint
 import CombUnipotent.LeviExtension.PuncturedWittPoint
 import CombUnipotent.LeviExtension.PuncturedFibreSupport
+import CombUnipotent.LeviExtension.LeviMiddleEquiv
+import CombUnipotent.LeviExtension.LeviMiddleActionInverse
+import CombUnipotent.LeviExtension.LeviConjugationInverse
+import CombUnipotent.LeviExtension.LeviMiddleConjugation
+import CombUnipotent.LeviExtension.LeviMiddleRegular
+import CombUnipotent.LeviExtension.LeviInverseCoefficient
+import CombUnipotent.LeviExtension.LeviConjugationRegular
+import CombUnipotent.LeviExtension.LeviOperatorRegular
