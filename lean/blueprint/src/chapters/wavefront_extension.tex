@@ -7848,3 +7848,29 @@ vacuum coordinate and its inverse.
   Subtract a lift in $P$ from a vector killed by $ev$. The difference
   lies in $\ker v\subseteq P$.
 \end{proof}
+
+\begin{lemma}[Geometric actions on Laurent singles]
+  \label{lem:levi_laurent_geometric_singles}
+  \lean{BMSZ.Theory.LeviExtension.Effective.laurent_geometric_scalar, BMSZ.Theory.LeviExtension.Effective.laurent_covariant_single, BMSZ.Theory.LeviExtension.Effective.laurent_geometric_symbol, BMSZ.Theory.LeviExtension.Effective.laurent_scalar_entry, BMSZ.Theory.LeviExtension.Effective.laurent_geometric_basis}
+  \leanok
+  Let $F,M$ be submodules over the grading orbit algebra with a
+  coefficient isomorphism $J:M\simeq\bigoplus_{\mathbb Z} F$ whose
+  inverse on singles $I_i(f)$ is pointwise Laurent insertion.
+  Multiplication by an orbit scalar acts on the coefficient, and
+  $T^{-1}I_i(f)=I_{i-1}(f)$. For a classical cover, the translated
+  grading entry $a_\ell(g)=\ell(\operatorname{Ad}(g)a)$ is an orbit scalar.
+  Under the slice condition, if $f_A,f_B\in F$ have respective values
+  $a_\ell f$ and the unit entry times $f$ minus $a_\ell f$, then
+  the Laurent entry sends $I_i(f)$ to $I_{i+1}(f_A)+I_i(f_B)$.
+  Stability of $M$ under a fixed multiplier can be tested on all singles.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compare values at each $g$. Scalar multiplication commutes with
+  coefficient insertion, and the inverse parameter shifts the exponent
+  down by one. The grading entry is regular on the cover and invariant
+  on the right under the Levi, since the Levi centralizes the grading.
+  Use the slice formula for the Laurent symbol at a single coefficient.
+  Finally write $Jx$ as a finite sum of singles and distribute the
+  fixed multiplier over its inverse image.
+\end{proof}

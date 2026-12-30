@@ -647,3 +647,8 @@ import CombUnipotent.LeviExtension.LaurentCovariantCoefficients
 import CombUnipotent.LeviExtension.LaurentEvaluatedResidual
 import CombUnipotent.LeviExtension.LaurentEvaluatedGrading
 import CombUnipotent.LeviExtension.LaurentExtendedKernel
+import CombUnipotent.LeviExtension.LaurentGeometricScalar
+import CombUnipotent.LeviExtension.LaurentCovariantSingle
+import CombUnipotent.LeviExtension.LaurentGeometricSymbol
+import CombUnipotent.LeviExtension.LaurentScalarEntry
+import CombUnipotent.LeviExtension.LaurentGeometricBasis
