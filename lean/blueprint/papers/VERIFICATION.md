@@ -90,7 +90,7 @@ are three different measures of progress.
 | [#517](https://github.com/jiajunma/unipotentrepn/issues/517) | Proved for every nonzero action with continuous orbit maps and separating dual | [The compact maximum principle](../../CombUnipotent/Theory/JAMSCompactSquares.lean) gives the scalar sign for weak generators preserving a common compact set containing the identity. The quaternionic application is proved in #520. |
 | [#556](https://github.com/jiajunma/unipotentrepn/issues/556) | Proved for compact images | [The common finite piece](../../CombUnipotent/Theory/JAMSFiniteCompactPiece.lean) is stable under the compact action and every weak generator with flow in that image. The ordinary unitary application is in #559. |
 | [#591](https://github.com/jiajunma/unipotentrepn/issues/591) | Proved for compact images | [Averaging a dual weight](../../CombUnipotent/Theory/JAMSCompactWeight.lean) gives a nonzero continuous positive semidefinite form and the compact skew equations. Issue #598 applies it to the block weights. |
-| [#622](https://github.com/jiajunma/unipotentrepn/issues/622) | Proved for weak flows and weights with the stated translation bound | [The product rule](../../CombUnipotent/Theory/JAMSWeakFormDerivative.lean) and [the weighted Haar estimate](../../CombUnipotent/Theory/JAMSWeightedDerivative.lean) use only continuous orbits and compactly supported tests. The application to the successive forms remains in #624. |
+| [#622](https://github.com/jiajunma/unipotentrepn/issues/622) | Proved for weak flows and weights with the stated translation bound | [The product rule](../../CombUnipotent/Theory/JAMSWeakFormDerivative.lean) and [the weighted Haar estimate](../../CombUnipotent/Theory/JAMSWeightedDerivative.lean) use only continuous orbits and compactly supported tests. The polynomial estimate for the successive forms is proved in #624. |
 | [#623](https://github.com/jiajunma/unipotentrepn/issues/623) | Proved | [A common decay weight](../../CombUnipotent/Theory/JAMSDecayWeight.lean) works on both signed groups with arbitrary block sizes, using the two-sided projection, the actual phase, and the reindexed height. The weighted integral of the successive forms is a separate estimate. |
 | [#557](https://github.com/jiajunma/unipotentrepn/issues/557) | Proved with both returns explicit | [The shifted product obstruction](../../CombUnipotent/Theory/JAMSOrdinaryPair.lean) rules out a nonzero finite subspace stable under A, E and F. The ordinary group application is in #559. |
 | [#590](https://github.com/jiajunma/unipotentrepn/issues/590) | Proved under the shifted minors | [The block polynomials](../../CombUnipotent/Theory/JAMSBlockCasimir.lean) give the compact Casimir and ordered opposite product for arbitrary block sizes. The application to dual weights is in #595. |
@@ -346,9 +346,9 @@ For N ≥ 3 the two dual endpoints give opposite first-block weights.
 The negative case reverses the order. The compact average is continuous,
 nonnegative on the diagonal and strictly positive at some vector.
 It has both compact adjoints and the corresponding off-block vanishing.
-There is no extra lower bound on either block size. The new covariance estimate
-in #625 gives rapid decay once the polynomial bound of #624 is
-available. The passage to the full group is treated separately in
+There is no extra lower bound on either block size. The polynomial bound in #624
+and the covariance estimate in #625 give the analytic estimates
+for the successive forms. The passage to the full group is treated separately in
 #626 and #630.
 
 GJEF1 at `e7b1bfda2db5` covered 40 theorems in seven modules.
@@ -369,7 +369,7 @@ inverse power with compact positive superlevels. The same exponent
 controls the squared reindexed height of the prescribed order and
 all relative estimates for a finite family of signed exponential
 lines. Both phases and empty blocks are included. The bound on
-the successive forms is the separate assertion of #624.
+the successive forms is proved in #624.
 
 At `5341af263217`, GJDW1 covered 66 theorems and two definitions
 in eight modules. Job 4902282 replayed all 68 declarations without
