@@ -29,4 +29,29 @@ theorem reflected_highest_nonnegative {f : Family} {n : ℕ} {V : Type} [AddComm
   rw [Complex.add_re]
   exact add_nonneg (square_sum_nonneg μ hre) (reflected_pairs_nonnegative (f := f) μ hd)
 
+theorem reflected_highest_vector {f : Family} {n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] {X :
+    Fin n → Fin n → Module.End ℂ V} [FiniteDimensional ℂ V] [Nontrivial V] (hr : ReflectedRelations
+    f X) :
+    ∃ μ v, TopWeight X μ v := by
+  let H := fun i : Fin n ↦ X i i
+  let T := {a : Fin n → ℂ | ∃ w : V, w ≠ 0 ∧ ∀ i, H i w = a i • w}
+  let height := fun a : Fin n → ℂ ↦ ∑ k : Fin n, -(k.val : ℝ) * (a k).re
+  have ht : T.Nonempty :=
+    simultaneous_weight H (reflected_commuting (X := X) (f := f) hr)
+  obtain ⟨a, ⟨w, hw, he⟩, hm⟩ :=
+    weight_maximum T (finite_weights H) ht height
+  refine ⟨a, w, hw, he, ?_⟩
+  intro i j hij
+  by_contra hn
+  let b := fun k : Fin n ↦ a k + projectedWeight k i j
+  have hb : b ∈ T :=
+    ⟨X i j w, hn, fun k ↦ reflected_raise (X := X) (f := f) hr a w he i j k⟩
+  have ha : height a < height b := by
+    unfold height b projectedWeight
+    simp only [Complex.add_re, Complex.sub_re, mul_add, mul_sub,
+      Finset.sum_add_distrib, Finset.sum_sub_distrib]
+    rw [slot_height i, slot_height j]
+    exact lt_add_of_pos_right _ (reflected_slot_growth hij)
+  exact ha.not_ge (hm b hb)
+
 end BMSZ.Theory.Paper.JAMS.Family
