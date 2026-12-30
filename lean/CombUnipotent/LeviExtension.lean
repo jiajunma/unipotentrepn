@@ -1053,3 +1053,9 @@ import CombUnipotent.LeviExtension.PathSeriesEntry
 import CombUnipotent.LeviExtension.PathSeriesPoint
 import CombUnipotent.LeviExtension.PathSeriesInclusion
 import CombUnipotent.LeviExtension.PathSeriesComparison
+import CombUnipotent.LeviExtension.PathSeriesCoordinate
+import CombUnipotent.LeviExtension.PathSeriesSection
+import CombUnipotent.LeviExtension.PathSeriesLift
+import CombUnipotent.LeviExtension.PathGraphTime
+import CombUnipotent.LeviExtension.PathGraphLift
+import CombUnipotent.LeviExtension.PathGraphCharacter
