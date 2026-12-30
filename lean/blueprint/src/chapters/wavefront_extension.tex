@@ -8320,3 +8320,14 @@ vacuum coordinate and its inverse.
   \leanok
   Tensor balancing kills each difference, hence gives the forward map. The elements whose differences belong to $P$ on every vector contain the scalars and generators. They are closed under addition and multiplication, since the difference for $bd$ on $w$ is the difference for $b$ on $dw$ plus the value of $b$ times the difference for $d$ on $w$. Thus $m\mapsto[1\otimes m]$ is $B$-linear for the restricted action on the quotient. Extend this map over $B$ to obtain the inverse. Both composites fix every pure tensor or its class. Tensor induction and quotient induction finish the proof.
 \end{proof}
+
+\begin{lemma}[Relative tensor descriptions of the middle and total fibres]
+  \label{lem:levi_entry_polynomial_fibres}
+  \lean{BMSZ.Theory.LeviExtension.Effective.entry_polynomial_point, BMSZ.Theory.LeviExtension.Effective.entry_polynomial_tower, BMSZ.Theory.LeviExtension.Effective.entry_polynomial_action, BMSZ.Theory.LeviExtension.Effective.entry_tensor_comparison, BMSZ.Theory.LeviExtension.Effective.entry_polynomial_fibre, BMSZ.Theory.LeviExtension.Effective.middle_tensor_relations, BMSZ.Theory.LeviExtension.Effective.middle_tensor_fibre, BMSZ.Theory.LeviExtension.Effective.total_tensor_fibre}
+  \leanok
+  For any coefficient family and any prescribed scalar values, the quotient by their differences is the tensor product over the polynomial algebra on the index set, using its two evaluation maps. In particular the middle quotient is $\Omega\otimes_{\operatorname{Poly}(W)} N$, and for a stable section module $F$ the total quotient is $\Omega\otimes_{\mathbf C[X_\ell,T]} F$. The variables run over the indicated linear forms and, in the total case, the parameter. The maps preserve all pure tensor classes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pull back the actions along polynomial evaluation and verify the scalar towers on constants. A variable acts by its coefficient on the module and by its prescribed value in the field. On extended pure tensors these formulas identify both difference operators, hence their spans. Apply the relative tensor equivalence since the variables generate the polynomial algebra. Use middle coordinate evaluation in the first case. In the second use stability to restrict the coefficient action to the section module, with the extra variable indexing the parameter.
+\end{proof}

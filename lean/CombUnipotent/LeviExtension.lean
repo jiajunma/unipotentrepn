@@ -762,3 +762,11 @@ import CombUnipotent.LeviExtension.EntryTensorReverse
 import CombUnipotent.LeviExtension.EntryTensorLeftInverse
 import CombUnipotent.LeviExtension.EntryTensorRightInverse
 import CombUnipotent.LeviExtension.EntryTensorEquivalence
+import CombUnipotent.LeviExtension.EntryPolynomialPoint
+import CombUnipotent.LeviExtension.EntryPolynomialTower
+import CombUnipotent.LeviExtension.EntryPolynomialAction
+import CombUnipotent.LeviExtension.EntryTensorComparison
+import CombUnipotent.LeviExtension.EntryPolynomialFibre
+import CombUnipotent.LeviExtension.MiddleTensorRelations
+import CombUnipotent.LeviExtension.MiddleTensorFibre
+import CombUnipotent.LeviExtension.TotalTensorFibre
