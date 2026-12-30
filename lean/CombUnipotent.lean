@@ -2794,6 +2794,15 @@ import CombUnipotent.Theory.JAMSBlockShiftsProofs
 import CombUnipotent.Theory.JAMSBlockShiftsIdentities
 import CombUnipotent.Theory.JAMSBlockGap
 import CombUnipotent.Theory.JAMSDualDescent
+import CombUnipotent.Theory.JAMSSuccessiveForm
+import CombUnipotent.Theory.JAMSLadderFactors
+import CombUnipotent.Theory.JAMSLadderBrackets
+import CombUnipotent.Theory.JAMSLadderCompact
+import CombUnipotent.Theory.JAMSLadderPolynomial
+import CombUnipotent.Theory.JAMSLadderMove
+import CombUnipotent.Theory.JAMSLadderInduction
+import CombUnipotent.Theory.JAMSLadderCross
+import CombUnipotent.Theory.JAMSSuccessiveForms
 import CombUnipotent.Theory.JAMSExtremalWeight
 import CombUnipotent.Theory.JAMSCompactContraction
 import CombUnipotent.Theory.JAMSCompactScalar
