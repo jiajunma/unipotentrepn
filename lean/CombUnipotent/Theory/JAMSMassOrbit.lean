@@ -91,4 +91,11 @@ theorem mass_young_pair {V : Type} [AddCommGroup V] [Module ℂ V] (B : Positive
   rw [abs_neg] at h'
   linarith only [h,h']
 
+theorem mass_line_sub {V : Type} [AddCommGroup V] [Module ℂ V] [TopologicalSpace V]
+    [IsTopologicalAddGroup V] [ContinuousSMul ℂ V] (R F : Module.End ℂ V) (hr : Continuous R) (hf :
+    Continuous F) :
+    Continuous (Complex.I • (R-F) : Module.End ℂ V) := by
+  change Continuous (fun x : V ↦ Complex.I • (R x - F x))
+  exact (continuous_const : Continuous (fun _ : V ↦ Complex.I)).smul (hr.sub hf)
+
 end BMSZ.Theory.Paper.JAMS
