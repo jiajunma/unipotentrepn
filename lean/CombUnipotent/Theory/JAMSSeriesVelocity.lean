@@ -84,4 +84,19 @@ theorem series_weak_initial {V : Type} [AddCommGroup V] [Module ℂ V] [Topologi
     (levelSum B n (U 0 v) (U 0 v)).re = (levelSum B n v v).re := by
   rw [h.1]
 
+theorem series_unitary_continuous {cv : Bool} {z : Signs} {X : Action (Unitary cv z)} {d :
+    Family.linear.U (z.1 + z.2) →ₐ[ℂ] Module.End ℂ X.V} (ht : TypeACW unitaryMatrix X d) :
+    Continuous (fun p : X.V × Unitary cv z ↦ operators X p.2 p.1) := by
+  haveI : SecondCountableTopology (Unitary cv z) :=
+    signed_group_second_countable (cv, z)
+  letI : UniformSpace X.V := IsTopologicalAddGroup.rightUniformSpace _
+  letI : IsUniformAddGroup X.V := isUniformAddGroup_of_addCommGroup
+  letI : CompleteSpace X.V := ht.2.2.1
+  haveI : PolynormableSpace ℂ X.V := ht.1
+  haveI : FirstCountableTopology X.V := ht.2.1
+  apply series_joint_of_compact (fun (g : Unitary cv z) (x : X.V) ↦ operators X g x)
+  intro C hC
+  letI : CompactSpace C := isCompact_iff_compactSpace.mp hC
+  exact series_compact_joint (fun g : C ↦ operators X g.val) (series_frechet_orbits ht C)
+
 end BMSZ.Theory.Paper.JAMS
