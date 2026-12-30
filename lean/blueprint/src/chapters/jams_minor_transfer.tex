@@ -1,0 +1,114 @@
+\chapter{Shifted minors on the original type A action}
+\label{chap:jams_minor_transfer}
+
+Fix $N=m+1\geq 2$ and the dual partition $[m,1]$. Issue \#516
+passes the cyclic calculation in Theorem~\ref{thm:jams_initial_ideal}
+to every module satisfying (2.2) at this parameter. The argument
+does not require a realization of that module in the cyclic model.
+
+\begin{lemma}[Positions and multiplicities]
+  \label{lem:jmk_string}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.positions_cons, BMSZ.Theory.Paper.JAMS.Minimal.positions_swap, BMSZ.Theory.Paper.JAMS.Minimal.positions_trans}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.positions_of_perm, BMSZ.Theory.Paper.JAMS.Minimal.singleton_multiset, BMSZ.Theory.Paper.JAMS.Minimal.singleton_parameter}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.singleton_perm, BMSZ.Theory.Paper.JAMS.Minimal.long_row_zero, BMSZ.Theory.Paper.JAMS.Minimal.long_row_nodup}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.singleton_zero_count, BMSZ.Theory.Paper.JAMS.Minimal.singleton_nonzero_count, BMSZ.Theory.Paper.JAMS.Minimal.minor_values_length}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.minor_parameter_sum}
+  \leanok
+  \uses{thm:jams_initial_ideal}
+  The doubled list with zero first, followed by the decreasing
+  string of length $m$, is a permutation of the prescribed list.
+  The zero has multiplicity two for even $N$ and one for odd $N$.
+  Each nonzero entry has multiplicity one. A permutation of lists
+  of the same length is realized on the full index set.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Sorting preserves the multiset and the row of length one
+  contributes a single zero. Consecutive entries in the other row
+  differ by two, and it contains zero exactly for odd $m$.
+  Induct on the permutation of lists. Extend by a fixed first
+  coordinate, swap the first two coordinates, or compose the two
+  index permutations in the required order.
+\end{proof}
+
+\begin{proposition}[The center on the cyclic span]
+  \label{prop:jmk_center}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.initial_center, BMSZ.Theory.Paper.JAMS.Minimal.initial_center_cyclic, BMSZ.Theory.Paper.JAMS.Minimal.initial_cyclic_character}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.initial_center_mem, BMSZ.Theory.Paper.JAMS.Minimal.initial_shifted_center, BMSZ.Theory.Paper.JAMS.Minimal.initial_center_reflects}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.initial_verma_kernel, BMSZ.Theory.Paper.JAMS.Minimal.initial_center_iff, BMSZ.Theory.Paper.JAMS.Minimal.initial_over_singleton}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.initial_over_character, BMSZ.Theory.Paper.JAMS.Minimal.initial_maximal_of_over}
+  \leanok
+  \uses{thm:jams_initial_ideal, thm:ji_kernel, thm:jams_duflo}
+  On the entire cyclic span of the initial monomial the center acts
+  by the character of the singleton-first list. Its kernel is exactly
+  the intersection of the center with the cyclic annihilator.
+  The latter is a proper ideal below the maximal ideal over this
+  character.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Subtract the value of a central element on the Verma generator.
+  The difference kills the given initial vector, hence every translate
+  by centrality. For the converse evaluate at the identity translate
+  and use the nonzero initial vector. Subtracting the scalar prescribed
+  by any other character over which the ideal lies gives equality of
+  the characters. Apply the full-center statement of
+  Theorem~\ref{thm:jams_duflo} using the established properness.
+\end{proof}
+
+\begin{lemma}[The order of the factors]
+  \label{lem:jmk_products}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.unshifted_image, BMSZ.Theory.Paper.JAMS.Minimal.minor_image_iff, BMSZ.Theory.Paper.JAMS.Minimal.minor_vectors_iff}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.minor_relations_iff, BMSZ.Theory.Paper.JAMS.Minimal.minor_relations_vectors, BMSZ.Theory.Paper.JAMS.Minimal.minors_reindex}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.minors_push, BMSZ.Theory.Paper.JAMS.Minimal.normal_product, BMSZ.Theory.Paper.JAMS.Minimal.minor_disjoint_columns}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.minor_row_product, BMSZ.Theory.Paper.JAMS.Minimal.minor_reverse_product, BMSZ.Theory.Paper.JAMS.Minimal.minor_root_commutator}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.minor_opposite_commutator, BMSZ.Theory.Paper.JAMS.Minimal.minor_trace_casimir, BMSZ.Theory.Paper.JAMS.Minimal.minor_shifted_trace}
+  \leanok
+  \uses{thm:jams_block_polynomials}
+  Put $E_{ij}=d(e_{ij})$ and $T_{ij}=E_{ij}-\delta_{ij}/2$.
+  Vanishing of the relation elements is equivalent to
+  \[
+    T_{ij}T_{kl}-T_{il}T_{kj}
+      =\delta_{jk}T_{il}-\delta_{lk}T_{ij}
+  \]
+  as operators, or on every vector. These equations pass through
+  ring homomorphisms and injective reindexings. For $i\ne j$ they
+  give $E_{ij}E_{ji}=(E_{ii}-1/2)(E_{jj}+1/2)$, with
+  $[E_{ii},E_{ij}]=E_{ij}$. The full trace-zero Casimir is
+  $-N(N-1)/4$ times the identity and the shifted trace is $-N/2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Map the defining products, differences and scalar terms in
+  order. Move the first correction to the left and specialize the
+  indices, retaining the correction when $j=k$. The ordinary matrix
+  brackets give the commutators. Apply the block polynomial with
+  the identity indexing and sum the $N$ diagonal shifts.
+\end{proof}
+
+\begin{theorem}[Transfer at the two-row parameter]
+  \label{thm:jmk_transfer}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.singleton_character, BMSZ.Theory.Paper.JAMS.Minimal.singleton_kernel, BMSZ.Theory.Paper.JAMS.Minimal.singleton_killed_iff}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.initial_le_minimal, BMSZ.Theory.Paper.JAMS.Minimal.killed_initial_of_le, BMSZ.Theory.Paper.JAMS.Minimal.killed_initial}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.killed_minor, BMSZ.Theory.Paper.JAMS.Minimal.minor_scalar_negative, BMSZ.Theory.Paper.JAMS.Minimal.killed_shifted_trace}
+  \leanok
+  \uses{lem:jmk_string, prop:jmk_center, lem:jmk_products, thm:ji_kernel, thm:js_test}
+  On any nonzero complex vector space, let $d$ be an action of
+  the linear enveloping algebra in size $N$ satisfying (2.2) at
+  $[N-1,1]$. Its annihilator contains the entire cyclic ideal.
+  All the shifted minor equations of Lemma~\ref{lem:jmk_products}
+  hold. The shifted trace is $-N/2$ and the quadratic scalar has
+  strictly negative real part.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:jmk_string} and Theorem~\ref{thm:ji_kernel}
+  identify the two characters, their kernels and the tests on each
+  action. Proposition~\ref{prop:jmk_center} embeds the cyclic ideal
+  in the corresponding maximal ideal. Theorem~\ref{thm:js_test}
+  identifies this last ideal with the annihilator of $d$.
+  Each relation belongs to the cyclic ideal. The trace equation
+  and the strict sign follow from the two positive parts summing to
+  $N$. For $N=2$ both doubled entries are zero and the same
+  permutation argument applies.
+\end{proof}
