@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 195 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 448 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 449 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -603,7 +603,8 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | ACITH | P1 | [#637](https://github.com/jiajunma/unipotentrepn/issues/637) | Identify the characters of the Weyl special fibre and calculate both trace moments | [#550](https://github.com/jiajunma/unipotentrepn/issues/550), [#593](https://github.com/jiajunma/unipotentrepn/issues/593), [#597](https://github.com/jiajunma/unipotentrepn/issues/597) |
 | ACITI | P1 | [#638](https://github.com/jiajunma/unipotentrepn/issues/638) | Pass the paired polynomial kernel through the Nullstellensatz to the PBW closure | [#636](https://github.com/jiajunma/unipotentrepn/issues/636), [#637](https://github.com/jiajunma/unipotentrepn/issues/637) |
 | ACMH | P1 | [#551](https://github.com/jiajunma/unipotentrepn/issues/551) | Extend the reduced top layer and half-trace test to mixed maximal quotients and the four type A pairs | [#445](https://github.com/jiajunma/unipotentrepn/issues/445), [#446](https://github.com/jiajunma/unipotentrepn/issues/446), [#539](https://github.com/jiajunma/unipotentrepn/issues/539), [#542](https://github.com/jiajunma/unipotentrepn/issues/542) |
-| ACUJ | P1 | [#562](https://github.com/jiajunma/unipotentrepn/issues/562) | Deduce paired bad rows in Counting 7.6 from the half-trace on any signed unitary top | [#551](https://github.com/jiajunma/unipotentrepn/issues/551), [#405](https://github.com/jiajunma/unipotentrepn/issues/405) |
+| ACUJP | P1 | [#676](https://github.com/jiajunma/unipotentrepn/issues/676) | Derive the paired bad rows and signature test from the signed unitary chain counts | — |
+| ACUJ | P1 | [#562](https://github.com/jiajunma/unipotentrepn/issues/562) | Deduce paired bad rows in Counting 7.6 from the half-trace on any signed unitary top | [#551](https://github.com/jiajunma/unipotentrepn/issues/551), [#405](https://github.com/jiajunma/unipotentrepn/issues/405), [#676](https://github.com/jiajunma/unipotentrepn/issues/676) |
 | ACUR | P1 | [#564](https://github.com/jiajunma/unipotentrepn/issues/564) | Prove both open rank tests on unitary chains sorted separately by parity | [#405](https://github.com/jiajunma/unipotentrepn/issues/405), [#419](https://github.com/jiajunma/unipotentrepn/issues/419), [#458](https://github.com/jiajunma/unipotentrepn/issues/458), [#538](https://github.com/jiajunma/unipotentrepn/issues/538), [#562](https://github.com/jiajunma/unipotentrepn/issues/562) |
 | ACUD | P1 | [#565](https://github.com/jiajunma/unipotentrepn/issues/565) | Delete an integral split vertex and control two successive signed drops by a rectangular Fourier test | [#564](https://github.com/jiajunma/unipotentrepn/issues/564), [#459](https://github.com/jiajunma/unipotentrepn/issues/459) |
 | ACUE | P1 | [#567](https://github.com/jiajunma/unipotentrepn/issues/567) | Determine the paired bad unitary tail by exchanging one sign at the split endpoint | [#565](https://github.com/jiajunma/unipotentrepn/issues/565), [#418](https://github.com/jiajunma/unipotentrepn/issues/418) |
