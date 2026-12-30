@@ -817,3 +817,4 @@ import CombUnipotent.LeviExtension.PairedSymbolShape
 import CombUnipotent.LeviExtension.PairedWittExtraction
 import CombUnipotent.LeviExtension.PairedSectionPoint
 import CombUnipotent.LeviExtension.RelationNonzero
+import CombUnipotent.LeviExtension.PuncturedFibre

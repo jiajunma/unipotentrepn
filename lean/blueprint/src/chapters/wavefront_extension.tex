@@ -8422,3 +8422,21 @@ vacuum coordinate and its inverse.
   \leanok
   Take the grading value from the odd power identity. Pair the residual and apply the vanishing rules to the two ordered products and the positive power. For the Witt symbol the uniform exponent follows from the annihilator calculation. The middle lift is multiplicative and has zero products with the grading. Finally the generator indexed by the parameter gives its pair. The inverse relation yields the inverse pair and the other generators give the coordinate pairing. Properness excludes a nonzero scalar over zero.
 \end{proof}
+
+\begin{lemma}[The relative tensor isomorphism at a punctured symbol value]
+  \label{lem:levi_punctured_fibre}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.punctured_fibre}
+  \leanok
+  Under the hypotheses of the translated quotient lemma write $M$ for the Laurent covariants and $N$ for the middle module. Evaluate the polynomial algebra $P$ of all target entries and the parameter at $(U_\chi(ca+j(y)),c)$ with $c\ne0$, and the middle polynomial algebra $R$ at $y$. There is an $\Omega$-linear isomorphism
+  \[
+   e:\Omega\otimes_P M\longrightarrow \Omega\otimes_R N.
+  \]
+  Let $p$ be the map from $\Omega\otimes_{\mathbf C}N$ sending each pure tensor to the identical relative tensor. For every $z\otimes_P m$ the image is $p$ applied to translated evaluation of $z\otimes m$. In the Laurent identification $J$ this gives
+  \[
+   e(z\otimes_P J^{-1}(\delta_i f))=p(c^i z E_\chi(f)),\qquad i\in\mathbf Z.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the inverse of the total polynomial fibre comparison, followed by the translated quotient equivalence and then the middle polynomial fibre comparison. The first map takes every pure relative tensor to its class by the forward computation. The last comparison composed with the middle quotient map is $p$. Now apply the representative and single formulas of the translated quotient. No reduction of $N$ is required.
+\end{proof}
