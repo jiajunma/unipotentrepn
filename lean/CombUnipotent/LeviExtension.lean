@@ -410,3 +410,8 @@ import CombUnipotent.LeviExtension.OrbitPointEntry
 import CombUnipotent.LeviExtension.LeviPointGenerators
 import CombUnipotent.LeviExtension.CovariantStabilizer
 import CombUnipotent.LeviExtension.CovariantNatural
+import CombUnipotent.LeviExtension.PointRange
+import CombUnipotent.LeviExtension.PointRangeBaseChange
+import CombUnipotent.LeviExtension.PointRangeQuotient
+import CombUnipotent.LeviExtension.PointKernelBaseChange
+import CombUnipotent.LeviExtension.GeometricEvaluation

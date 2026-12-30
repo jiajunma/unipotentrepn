@@ -6389,3 +6389,59 @@ vacuum coordinate and its inverse.
   the stated action. Apply the intertwiner to each vector
   coefficient and to the covariance equation.
 \end{proof}
+
+\subsection{Evaluating after extension of scalars}
+
+\begin{lemma}[The kernel in terms of the individual multipliers]
+  \label{lem:levi_point_range}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.point_range, BMSZ.Theory.LeviExtension.CompactBase.point_range_base_change, BMSZ.Theory.LeviExtension.CompactBase.point_kernel_base_change}
+  \leanok
+  Let $M$ be a module over a commutative complex algebra $B$,
+  with compatible complex scalar action. Let $e:M\to U$ be a
+  complex linear surjection with kernel $(b_i\mid i\in I)M$.
+  For every field extension $\Omega$ the extended map is onto
+  and has kernel
+  \[
+     \sum_{i\in I}\operatorname{im}(1\otimes M_{b_i}),
+     \qquad M_{b_i}(x)=b_i x.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each summand over the original field belongs to the ideal
+  product. For the reverse inclusion write
+  $(\sum_j a_j b_{i_j})x=\sum_j b_{i_j}(a_j x)$ and add.
+  The kernel inclusion followed by $e$ is exact and $e$ is
+  onto. Tensoring gives exactness at the last two terms.
+  Indeed in a basis of $\Omega$ over the complex numbers,
+  each tensor has finitely many coordinates, the maps act
+  coordinate by coordinate, and each coordinate can be lifted
+  independently. Images and arbitrary sums extend for the same
+  reason. This includes the empty sum and the zero module.
+\end{proof}
+
+\begin{theorem}[Geometric evaluation at the split point]
+  \label{thm:levi_geometric_evaluation}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.point_range_quotient, BMSZ.Theory.LeviExtension.CompactBase.geometric_evaluation}
+  \leanok
+  \uses{lem:levi_point_range,lem:levi_covariant_injective,thm:levi_covariant_surjective}
+  Under the hypotheses of the regular lifting theorem let
+  $b_i$ be the entry differences of the split grading element.
+  On $\Omega\otimes F$ put $K=\sum_i\operatorname{im}(1\otimes M_{b_i})$.
+  The kernel of extended evaluation equals $K$ and there is an
+  isomorphism
+  \[
+      (\Omega\otimes F)/K \longrightarrow \Omega\otimes U,
+      \qquad [c\otimes f]\longmapsto c\otimes f(1).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  The operators $\rho(h^{-1})$ have left inverses. Thus the
+  complex kernel is the product by the point ideal, generated
+  by the displayed differences. Apply the preceding lemma to
+  the surjection given by regular lifting. Transport the
+  quotient to the quotient by its kernel and apply the first
+  isomorphism theorem. On a pure tensor this is exactly the
+  extended evaluation on its representative.
+\end{proof}
