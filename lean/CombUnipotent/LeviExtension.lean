@@ -770,3 +770,11 @@ import CombUnipotent.LeviExtension.EntryPolynomialFibre
 import CombUnipotent.LeviExtension.MiddleTensorRelations
 import CombUnipotent.LeviExtension.MiddleTensorFibre
 import CombUnipotent.LeviExtension.TotalTensorFibre
+import CombUnipotent.LeviExtension.FibreRationalPoint
+import CombUnipotent.LeviExtension.CharacterTensorNontrivial
+import CombUnipotent.LeviExtension.CharacterTensorFinite
+import CombUnipotent.LeviExtension.CharacterTensorRestriction
+import CombUnipotent.LeviExtension.CharacterTensorExtend
+import CombUnipotent.LeviExtension.PointLiftRetraction
+import CombUnipotent.LeviExtension.PointLiftAgreement
+import CombUnipotent.LeviExtension.SplitAlgebraLift

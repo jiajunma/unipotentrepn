@@ -8331,3 +8331,14 @@ vacuum coordinate and its inverse.
   \leanok
   Pull back the actions along polynomial evaluation and verify the scalar towers on constants. A variable acts by its coefficient on the module and by its prescribed value in the field. On extended pure tensors these formulas identify both difference operators, hence their spans. Apply the relative tensor equivalence since the variables generate the polynomial algebra. Use middle coordinate evaluation in the first case. In the second use stability to restrict the coefficient action to the section module, with the extra variable indexing the parameter.
 \end{proof}
+
+\begin{lemma}[Extending a character using a module retraction]
+  \label{lem:levi_split_algebra_lift}
+  \lean{BMSZ.Theory.LeviExtension.Effective.fibre_rational_point, BMSZ.Theory.LeviExtension.Effective.character_tensor_nontrivial, BMSZ.Theory.LeviExtension.Effective.character_tensor_finite, BMSZ.Theory.LeviExtension.Effective.character_tensor_restriction, BMSZ.Theory.LeviExtension.Effective.character_tensor_extend, BMSZ.Theory.LeviExtension.Effective.point_lift_retraction, BMSZ.Theory.LeviExtension.Effective.point_lift_agreement, BMSZ.Theory.LeviExtension.Effective.split_algebra_lift}
+  \leanok
+  Let $i:A\to B$ be a homomorphism of commutative complex algebras with $B$ of finite type over $\mathbf C$. Suppose $r:B\to A$ is complex linear, $r(1)=1$ and $r(i(a)b)=a\,r(b)$. Every complex algebra homomorphism $\chi:A\to\Omega$ into an algebraically closed extension field extends along $i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  View $\Omega$ and $B$ as $A$-algebras via $\chi$ and $i$. The linear form $\chi r$ is $A$-linear. Its extension on $\Omega\otimes_A B$ takes $1$ to $1$, so the tensor algebra is nonzero. A finite set of complex generators of $B$ also generates it over $A$, and base change preserves finite type. Take a maximal ideal in the tensor algebra. The residue field is finite over $\Omega$ by the finite type field theorem and embeds into $\Omega$ since $\Omega$ is algebraically closed. Restrict the resulting point to the right factor, then restrict scalars to $\mathbf C$. The balancing identity for $i(a)$ gives the original character on $A$.
+\end{proof}
