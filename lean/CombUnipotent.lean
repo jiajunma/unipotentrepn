@@ -7846,6 +7846,7 @@ import CombUnipotent.Howe.Quotients
 import CombUnipotent.Howe.Relation
 import CombUnipotent.Howe.Chains
 import CombUnipotent.Howe.RestrictionOrthogonal
+import CombUnipotent.Howe.CharacterStandards
 import CombUnipotent.Howe.Finite
 import CombUnipotent.Howe.Zero
 import CombUnipotent.AC.Boundary
