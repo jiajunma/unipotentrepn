@@ -25,6 +25,12 @@ statement and a check of its hypotheses at each use.
 
 The independent statement of Theorem 2.1 is tracked in [#312](https://github.com/jiajunma/unipotentrepn/issues/312). Use the native smooth Howe proofs in [#315](https://github.com/jiajunma/unipotentrepn/issues/315), [#316](https://github.com/jiajunma/unipotentrepn/issues/316) and [#317](https://github.com/jiajunma/unipotentrepn/issues/317) before working through the remaining registered inputs of [#19](https://github.com/jiajunma/unipotentrepn/issues/19). Compare (2.2) in [#313](https://github.com/jiajunma/unipotentrepn/issues/313) and discharge the three real-form families in [#320](https://github.com/jiajunma/unipotentrepn/issues/320), [#321](https://github.com/jiajunma/unipotentrepn/issues/321) and [#322](https://github.com/jiajunma/unipotentrepn/issues/322).
 
+For the special orthogonal group, [#527](https://github.com/jiajunma/unipotentrepn/issues/527)
+proves [both chain conditions](HOWE.md#restricting-a-smooth-representation-to-a-sign-kernel)
+on the restriction and its closed subrepresentations. The next comparison in
+[#439](https://github.com/jiajunma/unipotentrepn/issues/439) concerns membership
+and topological exact sequences in the specified character category.
+
 ## Issue index
 
 | Task | Priority | Issue | Goal | Prerequisites |
