@@ -111,4 +111,15 @@ theorem section_postquotient {f : Family} {n : ℕ} {V : Type} [AddCommGroup V] 
   change r (q w) = g (ι ℂ x) (r (q v))
   rw [hqv, hi]
 
+theorem lie_section_zero {f : Family} {n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] {W : Type}
+    [AddCommGroup W] [Module ℂ W] {d : f.U n →ₐ[ℂ] Module.End ℂ V} {e : f.U n →ₐ[ℂ] Module.End ℂ W}
+    (h : LieSubquotient d e) (hz : ∀ x : f.Lie n, d (ι ℂ x) = 0) :
+    ∀ x : f.Lie n, e (ι ℂ x) = 0 := by
+  obtain ⟨S, q, hq, hi⟩ := h
+  intro x
+  apply LinearMap.ext
+  intro w
+  have hw := section_annihilates (hi x) hq (fun v _ ↦ by rw [hz x] <;> rfl) w
+  exact hw
+
 end BMSZ.Theory.Paper.JAMS.Family
