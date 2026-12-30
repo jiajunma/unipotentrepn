@@ -36,6 +36,23 @@ and substantial documentation updates such as a README rewrite.
   Prefer explicit rewrites or `simp only` for project lemmas.
 - On XMU, follow [the cluster rules](#xmu-execution) for all of these tasks.
 
+## Mathematical reviews
+
+**Prove the claim in its full stated range.** Start from the original
+statement and the hypotheses used at its application. Give the argument
+step by step, check the hypotheses of each cited result and cover the
+boundary cases. Identify any unproved implication explicitly.
+
+If a step fails, explain the gap and its effect on the main theorem first.
+Then give the corrected statement, prove it and check each affected use.
+Distinguish a gap in a proof from a false conclusion.
+
+Use examples only to locate an error or to disprove a claim by a rigorous
+counterexample. Do not spend a proof review enumerating cases, increasing
+rank bounds or reporting test counts in place of the general argument.
+For a proof by exhaustion, first prove that the cases cover the entire
+stated domain.
+
 ## Paper proofs
 
 1. **Identify the remaining claim.** Read the relevant rows of the
