@@ -407,3 +407,8 @@ import CombUnipotent.Orbit.Eigenflag.InjectiveModScalar
 import CombUnipotent.Orbit.Eigenflag.CoordinatesMultiple
 import CombUnipotent.Orbit.Eigenflag.ScalarBasis
 import CombUnipotent.Orbit.Eigenflag.ScalarBasisDimension
+import CombUnipotent.Orbit.Eigenflag.SectionBasis
+import CombUnipotent.Orbit.Eigenflag.ExtensionBasis
+import CombUnipotent.Orbit.Eigenflag.InclusionQuotientExact
+import CombUnipotent.Orbit.Eigenflag.LayerBasis
+import CombUnipotent.Orbit.Eigenflag.OrbitPowerBasis

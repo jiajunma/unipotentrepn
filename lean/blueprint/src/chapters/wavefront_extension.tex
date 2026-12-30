@@ -5610,3 +5610,35 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   coordinate basis and extend scalars. The same proof includes the
   empty basis.
 \end{proof}
+
+\begin{definition}[Orbit powers over the coordinate ring]
+  \label{def:eigenflag_orbit_power}
+  \lean{BMSZ.Orbit.Eigenflag.orbit_power}
+  \leanok
+  For a commutative $R$-algebra $A$, an ideal $J$ of $A$
+  and an $A$-module $M$, view $J^iM$ as an $R$-submodule by
+  restriction of scalars.
+\end{definition}
+
+\begin{theorem}[A basis from the orbit filtration]
+  \label{thm:eigenflag_orbit_power_basis}
+  \lean{BMSZ.Orbit.Eigenflag.section_basis, BMSZ.Orbit.Eigenflag.extension_basis, BMSZ.Orbit.Eigenflag.inclusion_quotient_exact}
+  \lean{BMSZ.Orbit.Eigenflag.layer_basis, BMSZ.Orbit.Eigenflag.filtered_basis, BMSZ.Orbit.Eigenflag.orbit_power_basis}
+  \leanok
+  \uses{def:eigenflag_orbit_power}
+  Let $J^n M=0$. If each $J^i M/J^{i+1}M$ for $0\le i<n$
+  has an $R$-basis of cardinality $d_i$, then $M$ has an
+  $R$-basis of cardinality $\sum_{i<n}d_i$. The corresponding
+  statement holds for any finite descending filtration ending in zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $U\subset W$, the quotient map by the inverse image
+  of $U$ in $W$ has kernel the image of the inclusion.
+  Lift a basis of the quotient. Its linear extension is a section,
+  as can be checked on that basis. The splitting transports
+  the product basis to $W$. Starting from the empty basis of the
+  last term, apply this calculation at each step and add the ranks.
+  The powers are descending even after restricting scalars,
+  and the zeroth power gives $M$.
+\end{proof}
