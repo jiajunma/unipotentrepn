@@ -60,6 +60,29 @@ or locate a gap. A rigorous counterexample can disprove a statement.
 The correction still needs a general proof. For a proof by exhaustion,
 first prove that the cases cover the entire stated domain.
 
+## Choosing and reporting proof work
+
+When asked to continue formalization, check the [work table](lean/blueprint/papers/work.tsv),
+live issues and active claims. Claim the highest-priority available task
+whose prerequisites are met. If the main application is blocked, identify
+the missing implication and work on its first available prerequisite.
+Respect the scope the user has chosen and avoid duplicating another
+session's work.
+
+**Write the complete mathematical proof in words before translating it
+into Lean.** Fix the statement and hypotheses for each step. Use
+[Formal Geyser](tools/formal_geyser/GEYSERKEY.md) to translate independent
+steps in batches. Review each candidate and verify the integrated proof
+on Slurm. If a Lean check fails, distinguish an elaboration error from a
+missing mathematical argument. For a mathematical gap, explain the effect
+on the application, repair the written proof and then resume translation.
+
+Report what is proved, what remains conditional and which open task has
+highest priority. For the Howe correspondence, report the correspondence
+theorem separately from occurrence, nonvanishing and its applications
+to cycles and unitarity. Identify the outstanding hypotheses and issues
+for each application under review.
+
 ## Paper proofs
 
 1. **Identify the remaining claim.** Read the relevant rows of the
