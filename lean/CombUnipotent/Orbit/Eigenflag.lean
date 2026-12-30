@@ -444,3 +444,12 @@ import CombUnipotent.Orbit.Eigenflag.CentralLiftBasis
 import CombUnipotent.Orbit.Eigenflag.OrbitAxes
 import CombUnipotent.Orbit.Eigenflag.CentralLayerRank
 import CombUnipotent.Orbit.Eigenflag.TransverseLayerRank
+import CombUnipotent.Orbit.Eigenflag.GraphChangeRing
+import CombUnipotent.Orbit.Eigenflag.GraphChangeScalar
+import CombUnipotent.Orbit.Eigenflag.GraphEvaluation
+import CombUnipotent.Orbit.Eigenflag.GraphChangeAction
+import CombUnipotent.Orbit.Eigenflag.GraphChangeKernel
+import CombUnipotent.Orbit.Eigenflag.GraphBalancedExtension
+import CombUnipotent.Orbit.Eigenflag.GraphRecoverTensor
+import CombUnipotent.Orbit.Eigenflag.GraphTensorInverses
+import CombUnipotent.Orbit.Eigenflag.GraphTensorEquiv

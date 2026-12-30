@@ -5855,3 +5855,65 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   vectors. Tensor this basis with the field. The freeness of the
   individual layers remains a geometric hypothesis at this stage.
 \end{proof}
+
+\subsection{The individual graph quotient as a tensor fibre}
+
+\begin{definition}[Complement of a graph and dimension at an evaluation]
+  \label{def:eigenflag_evaluation_rank}
+  \lean{BMSZ.Orbit.Eigenflag.graph_complement, BMSZ.Orbit.Eigenflag.evaluation_rank}
+  \leanok
+  \uses{thm:eigenflag_graph_slice_rank}
+  Fix a commutative $R$-algebra $A$, a field $K$ over $R$, an
+  $A$-module $M$ with compatible $R$-action and a $K$-algebra
+  isomorphism $e:K\otimes_R A\to K^I$. Put $T=K\otimes_R M$.
+  Write $L_i=(1-e_i)T$ for the image of the complement of the
+  coordinate idempotent acting via $e$. For an $R$-algebra map
+  $\chi:A\to K$ set $r_\chi(M)=\dim_K(K\otimes_{A,\chi}M)$,
+  using the finite rank convention in the library.
+\end{definition}
+
+\begin{lemma}[Change of the tensor base]
+  \label{lem:eigenflag_graph_change}
+  \lean{BMSZ.Orbit.Eigenflag.graph_change_ring, BMSZ.Orbit.Eigenflag.graph_change_scalar, BMSZ.Orbit.Eigenflag.graph_coordinate_hom}
+  \lean{BMSZ.Orbit.Eigenflag.graph_change_action, BMSZ.Orbit.Eigenflag.graph_change_kernel}
+  \leanok
+  \uses{def:eigenflag_evaluation_rank}
+  Let $\chi_i(a)=e(1\otimes a)_i$. On the target of the canonical
+  map $F:T\to K\otimes_{A,\chi_i} M$ each $z\in K\otimes_R A$ acts
+  through $e(z)_i$. Thus $L_i$ lies in its kernel.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The inclusion, $e$ and evaluation give the algebra map $\chi_i$.
+  Regroup $T$ as $K\otimes_A(A\otimes_R M)$ and use the action
+  $A\otimes_R M\to M$. This gives $F(c\otimes x)=c\otimes x$.
+  Balancing proves the action identity for $1\otimes a$ on pure
+  tensors. Extend in both arguments by additivity and $K$-linearity.
+  Now apply the identity to $1-e_i$.
+\end{proof}
+
+\begin{theorem}[Graph quotient and evaluation fibre]
+  \label{thm:eigenflag_graph_tensor_equiv}
+  \lean{BMSZ.Orbit.Eigenflag.graph_balanced_extension, BMSZ.Orbit.Eigenflag.graph_recover_tensor, BMSZ.Orbit.Eigenflag.graph_tensor_inverses}
+  \lean{BMSZ.Orbit.Eigenflag.graph_tensor_equiv, BMSZ.Orbit.Eigenflag.graph_tensor_rank}
+  \leanok
+  \uses{lem:eigenflag_graph_change,thm:eigenflag_graph_slice_rank}
+  There is a $K$-linear isomorphism $T/L_i\simeq K\otimes_{A,\chi_i}M$
+  preserving the images of all pure tensors. If $I$ is finite and $M$
+  is finite over $R$, then $\dim_K T=\sum_{i\in I}r_{\chi_i}(M)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Descend $F$ to the quotient. Send $x$ to the class of $1\otimes x$.
+  By the coordinate action on the quotient, replacing $x$ by $ax$
+  multiplies this class by $\chi_i(a)$. Restrict the scalar action
+  along $\chi_i$ and extend the map $K$-linearly. This gives the
+  inverse on each pure tensor, hence on sums and their classes.
+  Substitute the resulting dimensions in the decomposition by the
+  coordinate idempotents, also when $I$ is empty.
+\end{proof}
+
+The algebra map used in each tensor product is forced by the
+product comparison. Identifying these fibres with the sections on
+the actual source orbit still requires the comparison with the
+completed module and evaluation of the regular covariants.
