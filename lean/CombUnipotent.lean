@@ -7784,6 +7784,11 @@ import CombUnipotent.AC.ReesFirstOperators
 import CombUnipotent.AC.ReesFirstSpace
 import CombUnipotent.AC.ReesFirstSpecial
 import CombUnipotent.AC.ReesFirstFinite
+import CombUnipotent.AC.ReesFirstCentral
+import CombUnipotent.AC.ReesSliceLift
+import CombUnipotent.AC.ReesFirstSymbols
+import CombUnipotent.AC.ReesFirstEvaluation
+import CombUnipotent.AC.ReesFirstLimit
 import CombUnipotent.AC.ReesPowers
 import CombUnipotent.AC.ReesInvariant
 import CombUnipotent.AC.ReesMembership
