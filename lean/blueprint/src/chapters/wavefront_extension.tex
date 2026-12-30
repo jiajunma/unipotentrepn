@@ -8400,3 +8400,14 @@ vacuum coordinate and its inverse.
   \leanok
   Pair the odd power, multiplied by the corresponding power of the inverse parameter. The source symbol power formula gives exactly the grading. Subtract the paired scalar multiple of this grading from the original pair. By linearity of the conjugating algebra maps, this leaves the translate of $j(u)$. Both products vanish before conjugation, hence after it. The chosen exponent is positive and at least $n$, so the lift preserves this power and the power vanishes.
 \end{proof}
+
+\begin{lemma}[Products and powers under geometric conjugation]
+  \label{lem:levi_geometric_conjugation_algebra}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.geometric_conjugation_multiply, BMSZ.Theory.LeviExtension.CompactBase.geometric_conjugation_product, BMSZ.Theory.LeviExtension.CompactBase.geometric_conjugation_one, BMSZ.Theory.LeviExtension.CompactBase.geometric_conjugation_lift, BMSZ.Theory.LeviExtension.CompactBase.geometric_conjugation_power, BMSZ.Theory.LeviExtension.CompactBase.geometric_conjugation_injective}
+  \leanok
+  For any character of the cover coefficient ring, the evaluated conjugation operator $U_\chi$ is injective, fixes $1$ and preserves ordered products. In particular it commutes with all nonnegative powers.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For regular matrix functions, prove preservation of products by induction on the first function in the span of constants over the cover ring. For a constant use postcomposition by left multiplication. Its extension acts by left multiplication by the corresponding pure tensor, as one checks on pure tensors. The addition and scalar steps use distributivity and the scalar evaluation identity, retaining regularity of the product throughout the induction. Apply this result to conjugation on pure matrices and extend in both variables by tensor induction. The constant identity gives the unit law. Induction gives the power formula and the previous inverse formula gives injectivity.
+\end{proof}
