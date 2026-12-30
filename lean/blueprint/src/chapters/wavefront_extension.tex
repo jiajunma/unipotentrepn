@@ -5144,3 +5144,135 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   The computation of local lengths on the Cartan slice
   remains a separate step.
 \end{proof}
+
+\begin{definition}
+  \label{def:eigenflag_cartan_orbit}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_orbit}
+  \leanok
+  For $T\in\mathfrak p$ write $D_T=[\mathfrak g,T]$.
+  The involution on the orbit directions is the restriction
+  of $-\theta$ to $D_T$.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:eigenflag_cartan_directions}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_orbit_bracket, BMSZ.Orbit.Eigenflag.cartan_orbit_sq}
+  \lean{BMSZ.Orbit.Eigenflag.fixed_directions_iff, BMSZ.Orbit.Eigenflag.negative_directions_iff}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_orbit_fixed_iff, BMSZ.Orbit.Eigenflag.cartan_orbit_negative_iff}
+  \leanok
+  \uses{def:eigenflag_cartan_orbit}
+  The positive and negative eigenspaces of $-\theta$ on
+  $D_T$ are $[\mathfrak k,T]$ and $[\mathfrak p,T]$, respectively.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Since $\theta T=-T$, one has
+  $-\theta[D,T]=[\theta D,T]$. Applying this twice gives
+  the identity. If $[D,T]$ has sign $a\in\{1,-1\}$, then
+  $(D+a\theta D)/2$ has the same bracket and lies in the
+  $a$-eigenspace of $\theta$. The converse follows from
+  the bracket identity.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_equivariant_projection}
+  \lean{BMSZ.Orbit.Eigenflag.equivariant_retraction, BMSZ.Orbit.Eigenflag.equivariant_orbit_projection}
+  \lean{BMSZ.Orbit.Eigenflag.equivariant_orbit_base, BMSZ.Orbit.Eigenflag.involution_pair}
+  \lean{BMSZ.Orbit.Eigenflag.split_coordinates, BMSZ.Orbit.Eigenflag.split_orbit_coordinates}
+  \leanok
+  \uses{lem:eigenflag_cartan_directions}
+  There is a retraction $q$ from $\mathfrak g$ to $D_T$
+  commuting with $-\theta$. In suitable common coordinates on
+  $D_T\times\mathbb C$ the action is
+  $(w_+,w_-,s)\mapsto(w_+,-w_-,s)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For any retraction $p$ of an inclusion intertwining
+  involutions $F$ and $G$, the average $(p+GpF)/2$ still
+  retracts the inclusion and intertwines the actions. Take
+  $F=-\theta$ and $G=F|_{D_T}$. The map
+  $x\mapsto(x+Gx,x-Gx)$ to the two eigenspaces has inverse
+  $(u,v)\mapsto(u+v)/2$. Choose bases in both spaces,
+  allowing either to be zero, and retain the scalar separately.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_signed_branch_model}
+  \lean{BMSZ.Orbit.Eigenflag.signed_linear_model, BMSZ.Orbit.Eigenflag.signed_branch_model}
+  \leanok
+  \uses{lem:eigenflag_equivariant_projection,thm:eigenflag_local_branches,thm:eigenflag_completed_cartan}
+  Under the positive insertion hypotheses at $T\in\mathfrak p$,
+  take any linear coordinates on the translated ambient space
+  and a polynomial representing the scalar. The completed
+  graph description can use this polynomial for its last
+  parameter and common variables of signs $+$ and $-$
+  on every component.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the common graph theorem with the equivariant
+  retraction and the split coordinates just constructed.
+  Evaluate each coordinate polynomial on the translated
+  space. The resulting function transforms with its specified
+  sign, so the polynomial identity follows by evaluation over
+  $\mathbb C$. The completed involution has the stated
+  action on ordinary classes, giving the same identities
+  in the completion.
+\end{proof}
+
+\begin{definition}
+  \label{def:eigenflag_fixed_ideal}
+  \lean{BMSZ.Orbit.Eigenflag.difference_ideal, BMSZ.Orbit.Eigenflag.product_action}
+  \leanok
+  For a commutative ring $A$ and endomorphism $e$ put
+  $J_e=(a-e(a)\mid a\in A)$. The fixed locus has ring
+  $A/J_e$. On a product $B^I$, a permutation $\pi$ and
+  endomorphism $u$ act by $(ex)_i=u(x_{\pi i})$.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:eigenflag_difference_ideal}
+  \lean{BMSZ.Orbit.Eigenflag.difference_mem, BMSZ.Orbit.Eigenflag.difference_le}
+  \lean{BMSZ.Orbit.Eigenflag.difference_le_ker, BMSZ.Orbit.Eigenflag.difference_comap}
+  \lean{BMSZ.Orbit.Eigenflag.product_action_apply}
+  \leanok
+  \uses{def:eigenflag_fixed_ideal}
+  An ideal contains $J_e$ exactly when it contains every
+  generating difference. A ring map $f$ kills $J_e$ exactly
+  when $fe=f$. If $fe=uf$ then $J_e\subset f^{-1}(J_u)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the universal property of ideal span and
+  $f(a-e(a))=f(a)-f(e(a))$. On a product the formula
+  for $e$ holds by evaluation.
+\end{proof}
+
+\begin{definition}
+  \label{def:eigenflag_signed_series}
+  \lean{BMSZ.Orbit.Eigenflag.signed_series, BMSZ.Orbit.Eigenflag.negative_variables}
+  \lean{BMSZ.Orbit.Eigenflag.positive_restriction, BMSZ.Orbit.Eigenflag.positive_section}
+  \leanok
+  On $S=\mathbb C[[w_+,w_-,s]]$ use the substitution
+  $\sigma$ negating $w_-$, the restriction $r$ setting $w_-$
+  equal to zero and the inclusion $j$ of the remaining
+  power series. The set of negative variables consists of
+  the individual coordinates of $w_-$.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:eigenflag_signed_generators}
+  \lean{BMSZ.Orbit.Eigenflag.signed_series_X, BMSZ.Orbit.Eigenflag.positive_restriction_X}
+  \lean{BMSZ.Orbit.Eigenflag.positive_section_X}
+  \leanok
+  \uses{def:eigenflag_signed_series}
+  Both $\sigma$ and $r$ preserve $s,w_+$, and take
+  each negative variable $z$ to $-z$ and zero respectively.
+  The inclusion $j$ preserves the names of the retained variables.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every substituted series has zero constant term.
+  Apply the substitution identity to each variable.
+\end{proof}
