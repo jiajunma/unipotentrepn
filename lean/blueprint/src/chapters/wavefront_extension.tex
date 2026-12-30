@@ -8190,3 +8190,21 @@ vacuum coordinate and its inverse.
   \leanok
   Each generator applied to any extended vector belongs to the span defining the relation space. Apply the quotient map and separate the parameter from the coordinate cases. For the inclusion, the inverse image under $T$ of the kernel of the quotient at $(x,t)$ contains every generator at $(y,t)$ by the two hypotheses. It therefore contains their entire linear span.
 \end{proof}
+
+\begin{definition}[Geometric reading of a linear functional]
+  \label{def:levi_geometric_read}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.geometricRead}
+  \leanok
+  For a complex linear functional $\ell$ on $X$ define its $\Omega$-linear reading on $\Omega\otimes_{\mathbf C}X$ by $z\otimes v\mapsto z\ell(v)$ using the structure map into $\Omega$.
+\end{definition}
+
+\begin{lemma}[Reading translated symbol entries]
+  \label{lem:levi_geometric_read_action}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.geometric_read_base_change, BMSZ.Theory.LeviExtension.CompactBase.geometric_read_act, BMSZ.Theory.LeviExtension.CompactBase.geometric_translate_act, BMSZ.Theory.LeviExtension.CompactBase.geometric_translate_read}
+  \leanok
+  Reading $\ell$ after extending a linear map $R$ gives the extended reading of $\ell\circ R$. For a conjugated endomorphism this reads $\ell\circ\operatorname{Ad}(g)$. Conjugation for $gk$ is successive conjugation for $k$ and $g$. In particular the Witt symbol at $gk$ evaluated by $\ell$ equals the symbol at $k$ evaluated by $\ell\circ\operatorname{Ad}(g)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Prove the reading identity on pure tensors and extend by additivity. For the two action identities use the tensor action on the second factor, the representation law and the inverse of a product. Apply these identities to the grading and middle terms of the Witt symbol.
+\end{proof}

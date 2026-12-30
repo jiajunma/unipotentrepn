@@ -716,3 +716,8 @@ import CombUnipotent.LeviExtension.SectionPointGenerator
 import CombUnipotent.LeviExtension.SectionPointParameter
 import CombUnipotent.LeviExtension.SectionPointEntry
 import CombUnipotent.LeviExtension.GeometricTranslateInclusion
+import CombUnipotent.LeviExtension.GeometricRead
+import CombUnipotent.LeviExtension.GeometricReadBaseChange
+import CombUnipotent.LeviExtension.GeometricReadAct
+import CombUnipotent.LeviExtension.GeometricTranslateAct
+import CombUnipotent.LeviExtension.GeometricTranslateRead
