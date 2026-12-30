@@ -6988,3 +6988,41 @@ vacuum coordinate and its inverse.
   Adding zero does not change a span. Use the quotient
   isomorphism on representatives as above.
 \end{proof}
+\begin{lemma}[The split grading for unit and Laurent parameters]
+  \label{lem:levi_witt_specialize_grading}
+  \lean{BMSZ.Theory.LeviExtension.Effective.witt_specialize_grading, BMSZ.Theory.LeviExtension.Effective.witt_unit_relations, BMSZ.Theory.LeviExtension.Effective.witt_laurent_relations}
+  \leanok
+  Suppose the middle module is on the slice with nilpotent
+  support, and $y_0$ is a nilpotent middle matrix over the
+  value field $\Omega$. For the Witt family at
+  $c_0a+j(y_0)$ with $c_0\ne0$, every grading difference on
+  every vector lies in the span of the total matrix and
+  parameter relations. This holds for both the effective
+  unit and Laurent rings, on any compatible module.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The split identities and nilpotence follow from
+  Lemma~\ref{lem:levi_witt_grading_split}.
+  Apply the grading calculation with the projection of the
+  polynomial ring by the annihilator or with its composite
+  with Laurent extension. The first parameter and its inverse
+  are both one in the unit case. In the Laurent case use the
+  inverse indeterminate and $c_0^{-1}$ respectively.
+\end{proof}
+
+\begin{lemma}[Restriction of the split point to the middle]
+  \label{lem:levi_witt_scalar_point}
+  \lean{BMSZ.Theory.LeviExtension.Effective.witt_scalar_point, BMSZ.Theory.LeviExtension.Effective.witt_left_inverse}
+  \leanok
+  A coordinate $l$ takes value $c_0l(a)+(l\circ j)(y_0)$
+  at the split point. All middle coordinates occur in this way
+  as restrictions $l\circ j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate on the two summands, moving $j$ to the linear
+  form on pure tensors and then extending by additivity.
+  Projection to the middle after restriction is a left inverse
+  of the middle embedding, so every linear form extends.
+\end{proof}

@@ -508,3 +508,8 @@ import CombUnipotent.LeviExtension.FibreRelationsMap
 import CombUnipotent.LeviExtension.FibreRelationsQuotient
 import CombUnipotent.LeviExtension.FibreZeroParameter
 import CombUnipotent.LeviExtension.FibreElementRestriction
+import CombUnipotent.LeviExtension.WittSpecializeGrading
+import CombUnipotent.LeviExtension.WittUnitRelations
+import CombUnipotent.LeviExtension.WittLaurentRelations
+import CombUnipotent.LeviExtension.WittScalarPoint
+import CombUnipotent.LeviExtension.WittLeftInverse
