@@ -1,0 +1,82 @@
+\chapter{The paper ideal at zero highest weight}
+\label{chap:jams_zero_weight}
+
+We address \#587. Let $U$ be the enveloping algebra of the original
+matrix Lie algebra and $\varepsilon:U\to\mathbb C$ its augmentation.
+Write $\lambda$ for the highest weight after subtracting $\rho$.
+
+\begin{lemma}[Stability and the cyclic relations]
+  \label{lem:jag_zero}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.augmentation_adjoint, BMSZ.Theory.Paper.JAMS.Family.verma_augmentation_zero, BMSZ.Theory.Paper.JAMS.Family.augmentation_over}
+  \leanok
+  \uses{def:jb_flag}
+  Every allowed adjoint automorphism preserves $\varepsilon$. If
+  $\lambda=0$, the augmentation kernel is a proper stable two-sided
+  ideal containing the invariant central kernel of the cyclic test.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each adjoint automorphism sends a Lie generator to another Lie
+  generator, so the two characters agree on the generators and hence
+  on $U$. At weight zero the augmentation kills every defining relation
+  of the highest weight vector. It therefore kills their left span,
+  by additivity and multiplicativity. Intersecting this span with
+  the fixed center gives the claimed containment. The unit maps to
+  one. This proof imposes no determinant restriction.
+\end{proof}
+
+\begin{theorem}[Identification of the greatest stable ideal]
+  \label{thm:jag_ideal}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.orbitIdeal_augmentation}
+  \leanok
+  \uses{lem:jag_zero, thm:joi_greatest}
+  Suppose the fixed kernel of the central character agrees with the
+  cyclic kernel at $\lambda=0$. The ideal of the restricted character
+  is exactly $\ker\varepsilon$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The kernel comparison puts the augmentation kernel among the
+  ideals bounded above by the greatest one. That greatest ideal is
+  proper. Since the quotient by the augmentation kernel is the
+  scalar field, a larger proper ideal is impossible.
+\end{proof}
+
+\begin{lemma}[The action on generators]
+  \label{lem:jag_factor}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.zero_lie_factors, BMSZ.Theory.Paper.JAMS.Family.augmentation_action_iff}
+  \leanok
+  \uses{def:jb_flag}
+  For an arbitrary unital enveloping action $d$ on a complex vector
+  space, the inclusion $\ker\varepsilon\subseteq\ker d$ holds exactly
+  when the action vanishes on every Lie generator. In this case
+  $d$ is the scalar action composed with $\varepsilon$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The inclusion implies vanishing since each generator lies in the
+  augmentation kernel. Conversely the two algebra homomorphisms agree
+  on the Lie algebra and hence on its enveloping algebra. The composite
+  kills the kernel, even on a zero module.
+\end{proof}
+
+\begin{theorem}[The zero weight test in every signature]
+  \label{thm:jag_test}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.zero_weight_ideal_iff, BMSZ.Theory.Paper.JAMS.Family.signature_zero_ideal_iff}
+  \leanok
+  \uses{thm:jag_ideal, lem:jag_factor, cor:je_signatures}
+  At zero highest weight and with the preceding kernel comparison,
+  containment of the paper ideal in the annihilator is equivalent
+  to vanishing on the Lie algebra. The kernel comparison is automatic
+  for the character of any admissible classical signature and partition.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Substitute the identified ideal into the generator criterion. For
+  an admissible partition use the kernel identity for the corresponding
+  classical signature. This leaves just the zero weight hypothesis.
+\end{proof}
+
+Issue \#585 checks the vanishing hypothesis at the principal partition
+in five rows. The positive-size metaplectic shift requires its own
+calculation.

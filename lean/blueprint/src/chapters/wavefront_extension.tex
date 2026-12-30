@@ -4874,3 +4874,217 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   from the residue construction. In particular the scalar
   is fixed. Take the permutation on the completed ring.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_unique_branch}
+  \lean{BMSZ.Orbit.Eigenflag.graph_kernel_unique, BMSZ.Orbit.Eigenflag.unique_branch_off_scalar}
+  \leanok
+  \uses{def:eigenflag_graph_family}
+  In a finite union of formal graphs with the denominator
+  bound, any prime avoiding the scalar $s$ contains a
+  unique minimal prime.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each minimal prime is a component kernel. If two kernels
+  for distinct components lie in the given prime, take a
+  preimage $a$ of $s^n$ times the characteristic function of
+  the first component, using the bound. Then $s^n-a$ lies
+  in the first kernel and $a$ lies in the second. Their sum
+  contradicts avoidance of $s$. Existence follows by taking
+  a minimal prime inside the given prime.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_completed_line}
+  \lean{BMSZ.Orbit.Eigenflag.line_polynomial, BMSZ.Orbit.Eigenflag.line_eval, BMSZ.Orbit.Eigenflag.line_eq, BMSZ.Orbit.Eigenflag.line_X, BMSZ.Orbit.Eigenflag.line_zero, BMSZ.Orbit.Eigenflag.line_point}
+  \lean{BMSZ.Orbit.Eigenflag.complete_polynomial_family}
+  \lean{BMSZ.Orbit.Eigenflag.line_map, BMSZ.Orbit.Eigenflag.completed_line, BMSZ.Orbit.Eigenflag.line_map.unique, BMSZ.Orbit.Eigenflag.line_map.cartan, BMSZ.Orbit.Eigenflag.line_map.scalar}
+  \leanok
+  \uses{lem:eigenflag_compare_powers,lem:eigenflag_completed_point_agreement,lem:eigenflag_completion_pointed,thm:eigenflag_completed_cartan}
+  In coordinates centred at $(T,0)$, let the entire line
+  $a\mapsto ay$ lie in the projected image. Restriction
+  extends uniquely to a complex algebra map $F_y$ from its
+  completed local ring to $\mathbf C[[X]]$. When $y=(H,1)$
+  the original scalar maps to $X$. Precomposing with the
+  completed involution gives $F_{\iota y}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute $Xy$ into ambient polynomials. The result
+  vanishes on the defining ideal by polynomial identity on
+  the line. The map on the quotient takes the point ideal
+  into $(X)$ and thus acts on all residues. Pass to the
+  inverse limit and use expansion at zero in one variable.
+  Agreement on ordinary classes implies equality by
+  pointedness and separation. For the scalar and the
+  transformed line compute on ordinary polynomials.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_pencil_branch}
+  \lean{BMSZ.Orbit.Eigenflag.line_on_branch, BMSZ.Orbit.Eigenflag.line_on_branch.cartan, BMSZ.Orbit.Eigenflag.line_map.avoids, BMSZ.Orbit.Eigenflag.line_branch_unique}
+  \lean{BMSZ.Orbit.Eigenflag.pencil_in_image, BMSZ.Orbit.Eigenflag.pencil_branch}
+  \leanok
+  \uses{lem:eigenflag_completed_line,lem:eigenflag_unique_branch,thm:eigenflag_local_branches,lem:eigenflag_pencil}
+  Under the positive insertion hypotheses of the local
+  graph theorem, each pencil $(T+aH,a)$ from an admissible
+  plane lies on a unique completed branch. When
+  $T\in\mathfrak p$, the line with direction
+  $(-\theta H,1)$ lies on the branch obtained by contracting
+  its prime under the completed involution.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The pencil satisfies the incidence equations for every
+  $a$. Its series map has prime kernel, since the series
+  ring is a domain. The image $X$ of $s$ is nonzero.
+  Apply the uniqueness lemma to the kernel. Precomposition
+  carries the kernel containment to the corresponding
+  containment for the contracted prime.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_branch_projection}
+  \lean{BMSZ.Orbit.Eigenflag.series_agreement}
+  \lean{BMSZ.Orbit.Eigenflag.GraphFamily.agree}
+  \lean{BMSZ.Orbit.Eigenflag.line_map.direction, BMSZ.Orbit.Eigenflag.branch_projection_injective}
+  \leanok
+  \uses{lem:eigenflag_completed_point_agreement,lem:eigenflag_completion_pointed,lem:eigenflag_graph_section,lem:eigenflag_completed_line}
+  Take common linear coordinates for the graphs. If two
+  lines lie on the same completed branch and their velocities
+  have the same projection in these coordinates, then their
+  ambient directions coincide.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Two homomorphisms from a power series ring in finitely
+  many variables to an algebra separated at a rational point
+  agree if they agree on the variables. Indeed, use the
+  completion of the polynomial ring, pointedness and agreement
+  on polynomials. Apply this observation to the two line maps
+  composed with the common section. Equality on variables
+  follows by linearity of the projection. Every element of the
+  completed image differs from the section of its component
+  by an element of the branch prime. Both maps kill this
+  difference, so they agree everywhere. Apply them to the
+  ambient coordinate polynomials and use injectivity of
+  polynomial expansion to recover the two directions.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_same_branch_tangent}
+  \lean{BMSZ.Orbit.Eigenflag.projection_killing}
+  \lean{BMSZ.Orbit.Eigenflag.same_branch_tangent}
+  \leanok
+  \uses{lem:eigenflag_branch_projection,thm:eigenflag_local_branches}
+  Under the positive insertion hypotheses, if two lines
+  with the same scalar velocity lie on one completed branch,
+  their matrix velocities differ by an element of
+  $[\mathfrak g,T]$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  If the difference were outside the orbit tangent space,
+  extend the identity of this space to a linear projection
+  killing the difference. The local graph theorem applies to
+  this choice of projection. The two directions have identical
+  projected velocities, including the scalar component.
+  The preceding lemma makes the two directions equal,
+  a contradiction.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_power_pairing}
+  \lean{BMSZ.Orbit.Eigenflag.power_variation_sub, BMSZ.Orbit.Eigenflag.orbit_power_pairing, BMSZ.Orbit.Eigenflag.orbit_difference_pairing}
+  \lean{BMSZ.Orbit.Eigenflag.gap_perp, BMSZ.Orbit.Eigenflag.parameter_power, BMSZ.Orbit.Eigenflag.parameter_pairing}
+  \leanok
+  \uses{thm:eigenflag_orbit_velocity,lem:eigenflag_pencil,cor:eigenflag_gap}
+  Write $D_m(A)$ for the variation of $T^m$ in direction
+  $A$. If $x,y\in\ker T^m$, then $A\mapsto B(D_m(A)x,y)$
+  vanishes on orbit tangents. For two gap planes $P,Q$ and
+  $T^j x\in P$, $T^j y\in Q$, its values at parameter
+  directions $H_P,H_Q$ with $m=j+1$ are
+  $B(T^j x,y)$ and $-B(T^j x,y)$, respectively.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a commutator, $D_m([D,T])=[D,T^m]$. Both terms
+  vanish in the pairing by skew adjointness of $T$ and
+  the kernel conditions. The gap form vanishes on lifts of
+  $P$, which gives $x\in P^\perp$. This space is stable
+  under $T$. Since $H_P P^\perp\subset P$ and $TP=0$,
+  all terms of $D_{j+1}(H_P)x$ except $H_PT^jx=T^jx$
+  vanish. The same computation applies to $H_Q$ on $y$.
+  Moving $D_{j+1}(H_Q)$ across the pairing contributes
+  $(-1)^{j+1}$, whereas moving $T^j$ contributes $(-1)^j$.
+  The resulting relative sign is negative.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_distinct_pencil_branches}
+  \lean{BMSZ.Orbit.Eigenflag.second_plane_iff, BMSZ.Orbit.Eigenflag.distinct_gap_lifts}
+  \lean{BMSZ.Orbit.Eigenflag.gap_obstruction, BMSZ.Orbit.Eigenflag.sign_obstruction}
+  \lean{BMSZ.Orbit.Eigenflag.distinct_pencil_branches, BMSZ.Orbit.Eigenflag.opposite_sign_branches}
+  \leanok
+  \uses{lem:eigenflag_power_pairing,thm:eigenflag_same_branch_tangent,thm:eigenflag_pencil_branch}
+  Under the positive insertion hypotheses, pencils from
+  different admissible planes select different completed
+  branches. In an exceptional fibre the lines with directions
+  $(H_P,1)$ and $(-H_P,1)$ also select different branches
+  whenever both factor through the image.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Two distinct planes occur only at an exceptional gap.
+  For $j$ the insertion position, take lifts of the two
+  null lines of the gap with $B(T^jx,y)\ne0$, in the
+  prescribed order. As $TP=TQ=0$ both lifts lie in
+  $\ker T^{j+1}$. The preceding lemma shows that neither
+  $H_P$ nor $H_P-H_Q$ is an orbit tangent. The same
+  holds for $2H_P$. Apply the common branch tangent test
+  to each pair of directions.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_pencil_labelling}
+  \lean{BMSZ.Orbit.Eigenflag.chosen_pencils_bijective, BMSZ.Orbit.Eigenflag.chosen_pencils_all}
+  \lean{BMSZ.Orbit.Eigenflag.pencil_labels, BMSZ.Orbit.Eigenflag.pencil_labels.line, BMSZ.Orbit.Eigenflag.pencil_labelling}
+  \leanok
+  \uses{thm:eigenflag_top_specialization,thm:eigenflag_distinct_pencil_branches,thm:eigenflag_pencil_branch}
+  For positive insertion there is a unique bijection $\ell$
+  from the central planes to the minimal primes of the
+  completed image for which every pencil over $P$ has
+  branch $\ell(P)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose one parameter direction over each plane. Distinct
+  planes give different primes. The previously computed
+  equality of finite cardinalities makes this assignment
+  surjective. Any further pencil over $P$ therefore has
+  the same prime as some chosen pencil. Separation forces
+  the plane of that pencil to be $P$. This proves independence
+  of all choices and uniqueness.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_negative_pencil_label}
+  \lean{BMSZ.Orbit.Eigenflag.admissible.neg, BMSZ.Orbit.Eigenflag.negative_pencil_in_image}
+  \lean{BMSZ.Orbit.Eigenflag.negative_pencil_label}
+  \leanok
+  \uses{thm:eigenflag_pencil_labelling,thm:eigenflag_distinct_pencil_branches,lem:eigenflag_opposite_residual,def:eigenflag_opposite}
+  The line $(T-aH_P,a)$ lies in the image. Its branch
+  is $\ell(Q)$ exactly when $Q$ is opposite to $P$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The same plane is admissible over $-T$, since negation
+  preserves all residual ranks. Negate the matrix in the
+  pencil $(-T+aH_P,a)$, using the opposite eigenplane for
+  $a\ne0$. This gives membership at every scalar. At a
+  two-point fibre the branch differs from that of $(T+aH_P,a)$
+  by the preceding sign test. It is therefore the other
+  branch. At a singleton fibre the opposite plane is $P$
+  itself.
+\end{proof}
