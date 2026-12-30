@@ -666,3 +666,7 @@ import CombUnipotent.LeviExtension.SectionParameterResidual
 import CombUnipotent.LeviExtension.LaurentOrbitCoefficient
 import CombUnipotent.LeviExtension.LaurentOrbitOperator
 import CombUnipotent.LeviExtension.LaurentMiddleOperator
+import CombUnipotent.LeviExtension.LaurentCovariantStable
+import CombUnipotent.LeviExtension.LaurentOrbitOperatorValue
+import CombUnipotent.LeviExtension.LaurentActionParameter
+import CombUnipotent.LeviExtension.SectionExtendedIntertwine
