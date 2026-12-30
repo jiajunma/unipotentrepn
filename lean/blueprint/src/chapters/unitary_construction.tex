@@ -683,6 +683,241 @@ $\rho_m(i)=(m-1)/2-i$.
   Lemma~\ref{lem:ut_parameter}. Thus both list hypotheses hold.
 \end{proof}
 
-The scalar equations also hold on a zero quotient. Nonvanishing,
-the choice of compact action and comparison with the smooth
+The scalar equations also hold on a zero quotient. We specify the
+compact action below. Nonvanishing and comparison with the smooth
 oscillator in Definition~\ref{def:ut_inputs} require further arguments.
+
+\section{Compact covariance in the signed rectangle}
+
+We now discharge the compact commutation hypothesis of
+Theorem~\ref{thm:ah_painting} for both conventions of AH1.
+Keep the two signs $s_i,t_a$ and write $\sigma(i,a)$ for their
+equality. All products and sums below allow empty index sets.
+
+\begin{definition}
+  \label{def:ah_blocks}
+  \lean{BMSZ.AC.TypeA.HomCompact.Respects, BMSZ.AC.TypeA.HomCompact.blocks, BMSZ.AC.TypeA.HomCompact.direct}
+  \lean{BMSZ.AC.TypeA.HomCompact.contragredient, BMSZ.AC.TypeA.HomCompact.along, BMSZ.AC.TypeA.HomCompact.Compatible}
+  \lean{BMSZ.AC.TypeA.HomCompact.mix, BMSZ.AC.TypeA.HomCompact.motion, BMSZ.AC.TypeA.HomCompact.rows}
+  \lean{BMSZ.AC.TypeA.HomCompact.cols}
+  \leanok
+  A matrix respects a sign function when it vanishes across distinct
+  signs. Take units for which the matrix and inverse both respect
+  signs. Write $D(g)=g$ and $D^\vee(g)=g^{-T}$. Along each slice
+  of a product of axes apply a single matrix, and transport back
+  along the chosen indexing equivalence. Mix two such operators by
+  selecting column $u$ of the first for $\sigma(u)$ true and of the
+  second otherwise. On a fixed column $a$ of the rectangle the two
+  choices are $D(g),D^\vee(g)$, and on a fixed row $i$ they are
+  $D^\vee(h),D(h)$. Denote the resulting operators by $G(g),H(h)$.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:ah_matrices}
+  \lean{BMSZ.AC.TypeA.HomCompact.respects_id, BMSZ.AC.TypeA.HomCompact.Respects.transposed, BMSZ.AC.TypeA.HomCompact.Respects.product}
+  \lean{BMSZ.AC.TypeA.HomCompact.direct_blocks, BMSZ.AC.TypeA.HomCompact.dual_blocks, BMSZ.AC.TypeA.HomCompact.dual_pair}
+  \lean{BMSZ.AC.TypeA.HomCompact.pair_dual, BMSZ.AC.TypeA.HomCompact.along_entry, BMSZ.AC.TypeA.HomCompact.along_id}
+  \lean{BMSZ.AC.TypeA.HomCompact.along_mul, BMSZ.AC.TypeA.HomCompact.along_transpose, BMSZ.AC.TypeA.HomCompact.along_apply}
+  \lean{BMSZ.AC.TypeA.HomCompact.along_blocks, BMSZ.AC.TypeA.HomCompact.mix_id, BMSZ.AC.TypeA.HomCompact.mix_mul}
+  \lean{BMSZ.AC.TypeA.HomCompact.mix_transpose, BMSZ.AC.TypeA.HomCompact.mix_dual, BMSZ.AC.TypeA.HomCompact.motion_mul}
+  \lean{BMSZ.AC.TypeA.HomCompact.along_dual, BMSZ.AC.TypeA.HomCompact.row_compatible, BMSZ.AC.TypeA.HomCompact.col_compatible}
+  \lean{BMSZ.AC.TypeA.HomCompact.axes_commute, BMSZ.AC.TypeA.HomCompact.row_col}
+  \leanok
+  These two matrix actions are multiplicative and commute. Extension
+  along slices preserves dual pairs. Mixing compatible dual matrices
+  gives a dual pair by interchanging the choices.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A nonzero summand of a product can only join indices of the same
+  sign. This proves closure under products and permits selecting
+  the same branch at both ends of each contributing matrix entry.
+  It also gives the transpose rule. In a product of extended
+  matrices the intermediate slice must equal both outer slices,
+  leaving the original matrix product there. These rules preserve
+  the identity and the transpose-inverse formula. For the last
+  assertion on commutation, a row factor preserves $s$ and a column
+  factor preserves $t$. Both preserve $\sigma$. On either part the
+  two possible orders act by independent sums on the two axes.
+  Interchanging the sums and commuting scalar entries proves equality.
+\end{proof}
+
+\begin{definition}
+  \label{def:ah_substitution}
+  \lean{BMSZ.AC.TypeA.HomCompact.substitute, BMSZ.AC.TypeA.HomCompact.twist, BMSZ.AC.TypeA.HomCompact.target}
+  \lean{BMSZ.AC.TypeA.HomCompact.source}
+  \leanok
+  Let $U_M$ be polynomial substitution sending $X_i$ to
+  $\sum_j M_{ji}X_j$. On each group allow a homomorphism to the
+  corresponding block group and multiply the resulting substitution
+  by any scalar character. Use $G$ for the target and $H$ for the source.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:ah_letters}
+  \lean{BMSZ.AC.TypeA.HomCompact.compose_coordinates, BMSZ.AC.TypeA.HomCompact.pull_partial, BMSZ.AC.TypeA.HomCompact.dual_contraction}
+  \lean{BMSZ.AC.TypeA.HomCompact.pull_variable, BMSZ.AC.TypeA.HomCompact.letters, BMSZ.AC.TypeA.HomCompact.paired_sum}
+  \lean{BMSZ.AC.TypeA.HomCompact.commute_twist, BMSZ.AC.TypeA.HomCompact.substitution_commute, BMSZ.AC.TypeA.HomCompact.target_source}
+  \leanok
+  Substitutions compose in matrix order and the two twisted
+  substitutions commute. For $A^T B=1$ respecting the polarization
+  signs, let $U$ substitute by their mixture. Then
+  \[
+    U z_i=\sum_j A_{ji}z_j U,\qquad
+    U d_i=\sum_j B_{ji}d_j U.
+  \]
+  A contraction over a paired index is unchanged by dual matrices.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate a composite on the indeterminates and distribute the
+  sums to obtain the product matrix. Apply the polynomial chain
+  rule to $U_A f$ and contract with $B_{ji}$ in the derivative
+  index $j$. The coefficient of $U_A\partial_k f$ is
+  $(A^TB)_{ki}$. On a positive polarization site the two formulas
+  now follow by multiplication and differentiation. On a negative
+  one interchange the matrices and use $z_i=-\partial_i$ and
+  $d_i=X_i$. Cross terms vanish by the sign restriction. For a
+  paired sum interchange the finite sums to collect the coefficient
+  $\sum_a A_{ia}B_{ja}=(AB^T)_{ij}=\delta_{ij}$. This identity
+  holds for square dual matrices on either side. The scalar twists
+  commute with all linear operators, so the commutation of the
+  substitutions follows from Lemma~\ref{lem:ah_matrices}.
+\end{proof}
+
+\begin{proposition}
+  \label{prop:ah_compact}
+  \lean{BMSZ.AC.TypeA.HomCompact.col_sum, BMSZ.AC.TypeA.HomCompact.row_sum, BMSZ.AC.TypeA.HomCompact.commute_left}
+  \lean{BMSZ.AC.TypeA.HomCompact.commute_right, BMSZ.AC.TypeA.HomCompact.commutes_left, BMSZ.AC.TypeA.HomCompact.commutes_right}
+  \leanok
+  The twisted source action commutes with every target enveloping
+  operator. The twisted target action commutes with every source
+  enveloping operator.
+\end{proposition}
+\begin{proof}
+  \leanok
+  In $\sum_a z_{ia}d_{ja}$, apply Lemma~\ref{lem:ah_letters} to
+  $h^{-T},h$ and contract the column index. In $\sum_i z_{ib}d_{ia}$
+  use $g,g^{-T}$ and contract the row index. The scalar half traces
+  in (14) commute separately. The matrix units generate the two
+  enveloping algebras, so the two assertions follow by linearity
+  and multiplication.
+\end{proof}
+
+\begin{definition}
+  \label{def:ah_compact_group}
+  \lean{BMSZ.AC.TypeA.HomCompact.positive, BMSZ.AC.TypeA.HomCompact.compactOpposite, BMSZ.AC.TypeA.HomCompact.basisMatrix}
+  \lean{BMSZ.AC.TypeA.HomCompact.compactMatrix, BMSZ.AC.TypeA.HomJoint.smallCompact, BMSZ.AC.TypeA.HomJoint.compactSource}
+  \lean{BMSZ.AC.TypeA.HomJoint.homAction, BMSZ.AC.TypeA.HomJoint.ordinaryAction}
+  \leanok
+  On the actual compact subgroup of each signature group use the
+  positive and negative axes of the signature matrix. Reindex its
+  projection by the painting axes. The opposite group map restricts
+  complex conjugation, with its action on the sheet. Form the joint
+  quotient of Definition~\ref{def:ah_joint} with the twisted column
+  action. In the ordinary tensor convention precompose both the source
+  Lie action and the source compact action on polynomials by opposition.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:ah_real}
+  \lean{BMSZ.AC.TypeA.HomCompact.compact_metric, BMSZ.AC.TypeA.HomCompact.compact_inverse, BMSZ.AC.TypeA.HomCompact.compact_conjugate}
+  \lean{BMSZ.AC.TypeA.HomCompact.compact_blocks, BMSZ.AC.TypeA.HomCompact.compact_closed, BMSZ.AC.TypeA.HomCompact.compact_twice}
+  \lean{BMSZ.AC.TypeA.HomCompact.basis_entry, BMSZ.AC.TypeA.HomCompact.basis_blocks, BMSZ.AC.TypeA.HomCompact.compact_opposite_matrix}
+  \leanok
+  These matrices are block units. Opposition preserves the compact
+  subgroup, is involutive there and projects to the inverse transpose.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The compact condition gives $M^*M=1$, so $\bar M=M^{-T}$.
+  The signature group also gives
+  $\bar M=S M^{-T} S$ for the diagonal sign matrix $S$.
+  An entry across the signs equals its negative. This argument
+  applies to the inverse too. Complex conjugation preserves
+  $M^*M=1$, which recognizes compact elements of the signature
+  group. Restrict its involution and transport the equalities
+  along the axis bijection.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:ah_compact}
+  \lean{BMSZ.AC.TypeA.HomJoint.source_commutes, BMSZ.AC.TypeA.HomJoint.compact_character}
+  \leanok
+  For a nonempty painting assume that the input has the infinitesimal
+  character of the smaller column list. For every scalar twist of the
+  smaller compact group and every family of input compact operators,
+  both of the resulting joint quotients have the scalar action of the
+  infinitesimal character of the original column list.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Proposition~\ref{prop:ah_compact} to the smaller group
+  of Lemma~\ref{lem:ah_real}. The commutation needed to descend
+  holds also after precomposition with opposition. The two assertions
+  now follow from Theorem~\ref{thm:ah_painting} for the same input.
+  Neither application needs a nonzero quotient.
+\end{proof}
+
+\begin{definition}
+  \label{def:ah_phase}
+  \lean{BMSZ.AC.TypeA.HomCompact.plusPart, BMSZ.AC.TypeA.HomCompact.minusPart, BMSZ.AC.TypeA.HomCompact.plusMatrix}
+  \lean{BMSZ.AC.TypeA.HomCompact.minusMatrix, BMSZ.AC.TypeA.HomCompact.detPlus, BMSZ.AC.TypeA.HomCompact.detMinus}
+  \lean{BMSZ.AC.TypeA.HomCompact.blockCover, BMSZ.AC.TypeA.HomCompact.sheet, BMSZ.AC.TypeA.HomCompact.base}
+  \lean{BMSZ.AC.TypeA.HomCompact.realMatrix, BMSZ.AC.TypeA.HomCompact.complexify, BMSZ.AC.TypeA.HomCompact.ratio}
+  \leanok
+  Let $P,Q$ be the two block determinants in a specified order.
+  The complex block group carries an extra coordinate $Z$, with
+  $Z^2=PQ$ on the cover and $Z=1$ on the ordinary group. Map the
+  real compact group into it using the same matrix and sheet.
+  For opposite signature sizes $a,b$, take $(Z/Q)^{a-b}$ on
+  the cover and $(P/Q)^{(a-b)/2}$ on the ordinary group using
+  integral exponents.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:ah_phase}
+  \lean{BMSZ.AC.TypeA.HomCompact.target_parity, BMSZ.AC.TypeA.HomCompact.source_parity, BMSZ.AC.TypeA.HomCompact.painting_parity}
+  \lean{BMSZ.AC.TypeA.HomCompact.mixed_slices, BMSZ.AC.TypeA.HomCompact.parts_det, BMSZ.AC.TypeA.HomCompact.plus_mul}
+  \lean{BMSZ.AC.TypeA.HomCompact.minus_mul, BMSZ.AC.TypeA.HomCompact.full_det, BMSZ.AC.TypeA.HomCompact.covered_sheet}
+  \lean{BMSZ.AC.TypeA.HomCompact.plain_sheet, BMSZ.AC.TypeA.HomCompact.real_sheet, BMSZ.AC.TypeA.HomCompact.real_entry}
+  \lean{BMSZ.AC.TypeA.HomCompact.ratio_square, BMSZ.AC.TypeA.HomCompact.ratio_deck}
+  \leanok
+  For a nonempty painting each group is covered exactly when the
+  opposite dimension is odd. Each block determinant is multiplicative,
+  their product is the full determinant and the real embedding preserves
+  the entries. A mixed slice matrix has determinant the product of the
+  slice determinants. With the stated parity, the above character
+  squares to $(P/Q)^a/(P/Q)^b$ and restricts to $Z$ at $P=Q=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The parity of the first column together with the tower transition
+  gives the two cover bits. The painting dimensions replace each
+  column sum by the sum of the two axis sizes. In a block product,
+  restrict the intermediate index to its own sign. Both determinant
+  factorizations follow by writing a block diagonal matrix, after
+  simultaneous reindexing in the slice case. The group phase law
+  now supplies $Z^2=PQ$ in the covered case, so $(Z/Q)^2=P/Q$.
+  Here $a-b$ is odd. When $P=Q=1$, every odd power of $Z$ equals
+  $Z$. In the ordinary case $a-b$ is even and $Z=1$, giving both
+  assertions directly. The integer powers allow either sign of $a-b$.
+\end{proof}
+
+\begin{definition}
+  \label{def:ah_points}
+  \lean{BMSZ.AC.TypeA.HomSymbol.quadraticSite, BMSZ.AC.TypeA.HomSymbol.Sites, BMSZ.AC.TypeA.HomSymbol.AxisSpace}
+  \lean{BMSZ.AC.TypeA.HomSymbol.pointA, BMSZ.AC.TypeA.HomSymbol.pointB, BMSZ.AC.TypeA.HomSymbol.toLarge}
+  \lean{BMSZ.AC.TypeA.HomSymbol.toSmall, BMSZ.AC.TypeA.HomSymbol.readEntry, BMSZ.AC.TypeA.HomSymbol.targetEntry}
+  \lean{BMSZ.AC.TypeA.HomSymbol.sourceEntry, BMSZ.AC.TypeA.HomSymbol.targetAlgebra, BMSZ.AC.TypeA.HomSymbol.sourceAlgebra}
+  \leanok
+  For a point of the rectangle place the unequal-sign entries in
+  $A:W\to V$ and the equal-sign entries in $B:V\to W$, with zeros
+  elsewhere. Use coordinates $F\mapsto (F e_i)_j$ on endomorphisms,
+  and the two quadratic pullbacks for the compositions $AB$ and $BA$.
+  For an ordered product $z_u d_v$ define its creation polynomial
+  to be $X_u X_v$ if $\sigma(u)$ holds and $\sigma(v)$ fails,
+  and zero otherwise. Sum these polynomials in the order of (14)
+  for the target and in the order of the negative source operator
+  for the input.
+\end{definition}
