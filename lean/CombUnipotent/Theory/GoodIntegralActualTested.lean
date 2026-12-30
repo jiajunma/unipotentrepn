@@ -17,7 +17,7 @@ open scoped Classical ComplexConjugate
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 open OscillatorChoice OscillatorChoice.SignatureData
-variable [LocalAssumptions (core D)] (w : Tests b)
+variable (w : Tests b)
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (f : FrameChoices b hAtlas t h (standard b w)) (c : CharacterCycles b hAtlas t h (standard b w))
 

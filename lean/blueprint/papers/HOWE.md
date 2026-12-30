@@ -1,9 +1,17 @@
 # Real local Howe duality
 
-The [proof issue](https://github.com/jiajunma/unipotentrepn/issues/27)
-concerns the graph, the dimension of the space of maps and the simple head.
-These are different statements from preservation of finite length and from
-nonvanishing of a particular integral.
+Use the [verification ledger](VERIFICATION.md) to distinguish the real correspondence,
+proved in [#27](https://github.com/jiajunma/unipotentrepn/issues/27), from its paper applications.
+The following entries locate the existing proofs and the hypotheses at their use sites.
+
+| Claim | Lean entry and replay | What the application still needs |
+|---|---|---|
+| The graph and multiplicity one | [`SchrödingerPair.howe`](../../CombUnipotent/Howe/RealDuality.lean), HWK1 | A nonzero joint map witnesses occurrence. Both uniqueness directions hold on every normalized pair. |
+| The head and a positive quotient | [`simple_head` and `positive_quotient`](../../CombUnipotent/Howe/Consequences.lean), HWK1 | A simple Casselman–Wallach source, a nonzero lift for the head, and the actual joint quotient with invariant positive form for irreducibility. |
+| Corrected descent in 5.2 | [`classification`](../../CombUnipotent/Howe/SmoothClassification.lean), HWL4 | The row identities, packet identification and size bound in [#315](https://github.com/jiajunma/unipotentrepn/issues/315). |
+| Infinitesimal character in 10.7 | [`lemma_10_7` and `representative_character`](../../CombUnipotent/Howe/HarishPaper.lean), HT107 | The signed history, with no nonvanishing requirement for the scalar identity. |
+| The projection in 10.9 | [`integral_projection`](../../CombUnipotent/Howe/ProjectionIntegral.lean), THAW | The positivity and growth range, the nonzero integral class, the cycle comparison and detection on the specified kernel. See [#316](https://github.com/jiajunma/unipotentrepn/issues/316). |
+| Unitary Hom action for 12.5 | [The two homomorphisms](../../CombUnipotent/AC/HomOperators.lean) and [change of polarization](../../CombUnipotent/AC/HomModel.lean), AHH1 | [AH5](ac/hom.md#ah5-the-exact-central-parameter) still needs the identity on the all-creation polynomials. The compact and smooth comparisons and the cycle step remain with [#407](https://github.com/jiajunma/unipotentrepn/issues/407). |
 
 ## Characters of the ordinary quotient
 
@@ -21,8 +29,10 @@ short exact sequence when every labelled object belongs to the comparison
 category. The [standard family](../../CombUnipotent/Theory/StandardFamily.lean)
 takes the series from its induction block at a valid signature and
 uses the equality of the two actions on those labels. Character additivity
-and independence remain explicit. Restriction to the special subgroup
-needs its own comparison in [#439](https://github.com/jiajunma/unipotentrepn/issues/439).
+and independence remain explicit. On the special orthogonal subgroup,
+[the two chain conditions](#restricting-a-smooth-representation-to-a-sign-kernel)
+hold for the restricted action and all its closed subrepresentations.
+The comparison of smooth objects and exact sequences belongs to [#439](https://github.com/jiajunma/unipotentrepn/issues/439).
 
 ## Shared work on main
 
@@ -557,13 +567,13 @@ The remaining geometric comparisons for the lower bound
 ([#16](https://github.com/jiajunma/unipotentrepn/issues/16),
 [#17](https://github.com/jiajunma/unipotentrepn/issues/17),
 [#307](https://github.com/jiajunma/unipotentrepn/issues/307)),
-the compatible central character
-([#173](https://github.com/jiajunma/unipotentrepn/issues/173))
 and the primitive ideal and open-support hypotheses of 10.8
 ([#12](https://github.com/jiajunma/unipotentrepn/issues/12),
 [#151](https://github.com/jiajunma/unipotentrepn/issues/151),
 [#313](https://github.com/jiajunma/unipotentrepn/issues/313))
-remain separate. The full paper assertion stays open in
+remain separate. The [character in 10.7](../../CombUnipotent/Howe/HarishPaper.lean)
+is supplied by [#658](https://github.com/jiajunma/unipotentrepn/issues/658).
+The full paper assertion stays open in
 [#19](https://github.com/jiajunma/unipotentrepn/issues/19).
 
 ### The upper estimate along an entire history
@@ -791,6 +801,81 @@ in [#40](https://github.com/jiajunma/unipotentrepn/issues/40).
    relation has a [smooth moderate growth domain](../../CombUnipotent/Howe/RelationSmooth.lean).
    Density and open mapping give [strict projections](../../CombUnipotent/Howe/ClosedImages.lean).
 
+## Restricting a smooth representation to a sign kernel
+
+[Issue #527](https://github.com/jiajunma/unipotentrepn/issues/527) concerns the restriction in
+[Counting v4, Proposition 9.3](../../../papers/BMSZ_counting_reduction_v4.pdf#page=61).
+In the split D case the bad group is $\mathrm{SO}(n_b,n_b)$.
+The [chain conditions](../../CombUnipotent/Howe/RestrictionChains.lean) hold for **all** closed invariant subspaces,
+including ones that do not extend to subrepresentations of the full group.
+
+Let $G$ be the given classical cover with its cover data, $X$ a
+Casselman–Wallach representation with action $\pi$, and $i:H\to G$ a
+homomorphism with image the kernel of a continuous sign $\epsilon$.
+The sign has absolute value one, so $\epsilon\pi$ is again a
+Casselman–Wallach representation by the [twist theorem](../../CombUnipotent/Analysis/NativeTwistDual.lean).
+If $i$ is surjective, every closed subspace stable under $\pi\circ i$
+is stable under $\pi$, by choosing a preimage for each group element.
+The two lattices have the same inclusions. This covers the trivial sign.
+Otherwise take $r$ with $\epsilon(r)=-1$.
+
+For a closed $H$-invariant subspace $M$ put
+$$
+  L_M=\{(x,y)\in X\times X \mid x+y\in M,\ \pi(r)(x-y)\in M\}.
+$$
+These conditions are inverse images of $M$ under continuous linear maps.
+An even element preserves $M$. For any odd $a$, the operator
+$\pi(a)$ takes $v$ into $M$ whenever $\pi(r)v\in M$, because
+$a r^{-1}$ is even. Under $(\pi(g),\epsilon(g)\pi(g))$, the two tests
+become $\pi(g)(x+y)$ and $\pi(rg)(x-y)$ for even $g$, or
+$\pi(g)(x-y)$ and $\pi(rg)(x+y)$ for odd $g$. In each case both tests
+hold. Inclusion is preserved, and $(x,x)\in L_M$ exactly when $2x\in M$,
+equivalently $x\in M$. Thus proper inclusions remain proper.
+
+For any two full-group Casselman–Wallach representations $E,F$ on
+the same cover and any closed invariant $L\subset E\times F$ use
+$$
+  P_L=\mathrm{pr}_1(L),\qquad Q_L=\{y\in F\mid (0,y)\in L\}.
+$$
+Both are invariant by the diagonal action and $Q_L$ is closed by
+continuity. The [product and its closed invariant subspace](../../CombUnipotent/Howe/RelationSmooth.lean)
+are smooth of moderate growth. The first projection restricted to $L$
+is a continuous intertwiner into $E$, which satisfies the full
+Casselman–Wallach hypothesis for the very same cover data.
+The [closed image theorem](../../CombUnipotent/Howe/ClosedImages.lean)
+therefore makes $P_L$ closed. In particular every compact-finite vector
+of its closure lifts, with no separate density hypothesis on the projection.
+This use of the closed image theorem needs no length assumption on $L$
+or on the restriction. No assertion about sums of arbitrary closed
+subspaces is used.
+
+For $L\subset N$ both coordinates increase. If $P_L=P_N$, lift the first
+coordinate of each $(x,y)\in N$ to $(x,z)\in L$. The difference $(0,y-z)$
+belongs to $N$. If also $Q_N\subset Q_L$, the difference belongs to $L$,
+so $N=L$. Every strict inclusion hence increases the first coordinate
+or keeps it fixed and strictly increases the second. The lexicographic
+relations in both directions are well founded by the
+[full-group chain conditions](../../CombUnipotent/Analysis/NativeSmoothChains.lean)
+on $E$ and $F$. Pulling back first to relations and then along $M\mapsto L_M$
+proves both chain conditions for $\pi\circ i$. For any closed equivariant embedding,
+taking images preserves closedness and strict inclusions, so its source
+inherits both chain conditions.
+Each prescribed summand has such an embedding because its projection is a
+continuous left inverse.
+
+The [determinant](../../CombUnipotent/Howe/RestrictionStage.lean) is pulled back from the defining representation. Its
+kernel includes the covering kernel. In positive orthogonal dimension
+a real reflection of determinant $-1$ lifts first through the matrix
+isomorphism and then through the surjective covering projection.
+In dimension zero every endomorphism has determinant one. This includes
+the empty D stage by its dimension formula. In the tower coordinates
+the [actual subgroup map](../../CombUnipotent/Howe/RestrictionOrthogonal.lean) is the determinant-kernel inclusion followed
+by the chart isomorphism. The result applies to this composite once
+the action pulled to the full chart is Casselman–Wallach. Membership,
+exact sequences of the prescribed category and the identification of
+the induced characters are separate questions in
+[#439](https://github.com/jiajunma/unipotentrepn/issues/439).
+
 ## Frequencies of rescaled windows
 
 The [localization argument](../../CombUnipotent/Howe/TraceLocalization.lean)
@@ -960,6 +1045,37 @@ has the original conclusion under these reduced inputs, the catalog
 identification, the given wall, Lie models and cycles. No condition
 on categories outside the domain is used in this reduction.
 
+## The full central ideal on the defining space
+
+Fix a classical group \(S\) of complex defining dimension \(n\).
+The nondegenerate bilinear form on its defining space has the parity
+of the matrix Gram form by the signature conditions. Its dimension
+is \(n\), so the bilinear identification theorem gives a basis
+\(b:\mathbb C^n\to V\) respecting both forms. The construction
+also applies in dimension zero. If \(F=b^{-1}Ab\), the skew
+equation for \(F\) on \(x,y\) is precisely the skew equation for
+\(A\) on \(bx,by\). Surjectivity gives both implications.
+Conjugation preserves commutators. Its restriction therefore gives
+the [Lie isomorphism](../../CombUnipotent/Theory/JAMSGroupLie.lean)
+on the full spaces of infinitesimal isometries. The enveloping
+functor takes it and its inverse to mutually inverse algebra maps.
+On generators this is the [column map](../../CombUnipotent/Theory/JAMSGroupDuflo.lean).
+
+For a real oscillator realization compose the [complexified chart](../../CombUnipotent/Howe/WeylRealCenter.lean)
+with this map. The resulting [algebra isomorphism](../../CombUnipotent/Theory/GoodOscillatorMatrixModel.lean)
+\(e:R\to U\) is fixed before the character. It restricts to
+an isomorphism of centers. Given \(\chi\) on \(Z(R)\), use
+\(\chi\circ e^{-1}\) on \(Z(U)\). The induced order isomorphism on
+two-sided ideals takes proper ideals over the first kernel exactly
+to proper ideals over the second, and preserves maximality. Matrix
+uniqueness gives a unique preimage and, for any choice of a proof of
+uniqueness on \(R\), the [same selected ideal](../../CombUnipotent/Theory/GoodOscillatorDuflo.lean).
+The [catalog formula](../../CombUnipotent/Theory/GoodOscillatorChartDuflo.lean)
+applies this to the character of each Cartan list of length
+\(\lfloor n/2\rfloor\). This calculation concerns the full center.
+Passage to the fixed center uses the two extensions and their
+intersection.
+
 ## Lemma 10.7 on a whole smooth history
 
 Fix an admissible painting, its two twists at each deletion and any
@@ -1052,6 +1168,26 @@ also holds in dimension zero.
    [paper character and kernel inclusion](../../CombUnipotent/Howe/HarishLift.lean)
    and the [exact projection equations](../../CombUnipotent/Howe/HarishEquations.lean).
    The argument never divides by a vector or by the output dimension.
+
+6. To pass from the chosen action to the [statement on the
+   isomorphism class](../../CombUnipotent/Howe/HarishPaper.lean), first
+   fix the standard choices. Take an adapted basis and the derivative
+   of the smooth row. Its [tests on all defining
+   paths](../../CombUnipotent/Theory/JAMSNativeDerivedLaws.lean)
+   and uniqueness give existence and uniqueness of the algebra map
+   in these coordinates. Step 5 gives its scalar values. Now take any
+   normalized choices, any adapted basis and an equivariant topological
+   isomorphism to \(X\). Composing the identity quotient with that
+   isomorphism gives an open quotient. Its induced differential agrees
+   with every full-path differential of \(X\) by the same uniqueness.
+   Applying step 5 to this quotient gives
+   \(d_X(z)=\chi_{\lambda}(z)\operatorname{id}_X\) on the invariant
+   algebra. If \(X\ne0\), apply a vanishing operator \(d_X(z)\) to a
+   fixed nonzero vector. Faithfulness of scalar multiplication gives
+   \(\chi_{\lambda}(z)=0\). This proves equality of the invariant
+   kernels in that case. For \(X=0\) every operator vanishes, while
+   the character still takes the unit to one. The operator statement
+   of 10.7 holds in both cases.
 
 For the catalog version, the [row coordinates](../../CombUnipotent/Howe/CenterAtStage.lean)
 record the two individual charts and vacuum normalization. They give
@@ -1429,6 +1565,59 @@ uses the independent cycle calculation [#361](https://github.com/jiajunma/unipot
 The general estimate of [#386](https://github.com/jiajunma/unipotentrepn/issues/386)
 remains open. The one-row calculation supplies both special membership
 and unitarity for the constructed rows. Exhaustion remains separate.
+
+## The normalized central trace
+
+[Z1](ac/trace.md#z1-central-projection-and-the-correct-ideal)
+of [#382](https://github.com/jiajunma/unipotentrepn/issues/382)
+is proved in [#617](https://github.com/jiajunma/unipotentrepn/issues/617).
+The [projection](../../CombUnipotent/Howe/CentralPieces.lean)
+preserves ideals and every PBW step. The [trace](../../CombUnipotent/Howe/CentralFunctional.lean)
+extends the full character uniquely among cyclic functionals.
+The [pairing radical](../../CombUnipotent/Howe/CentralRadical.lean)
+is the maximal ideal. Its [full-group core](../../CombUnipotent/Howe/CentralStable.lean)
+gives the greatest stable ideal for any extension of the invariant
+character. This includes both orthogonal components and dimension
+zero. The [Verma character](../../CombUnipotent/Howe/CentralVerma.lean)
+and [painted row test](../../CombUnipotent/Howe/CentralPaint.lean)
+use the actual half-neutral parameters. For the diagonal exponential
+use the continuation below. The dimension lower bound in
+[#386](https://github.com/jiajunma/unipotentrepn/issues/386) remains open.
+
+## The regular finite character
+
+For [#633](https://github.com/jiajunma/unipotentrepn/issues/633)
+the [orbit support](../../CombUnipotent/Howe/WeylSupport.lean)
+comes from regular triangular elimination in Counting v4,
+together with the actual PBW basis. The [sign calculation](../../CombUnipotent/Howe/WeylSign.lean)
+gives the [finite alternant](../../CombUnipotent/Howe/WeylFormula.lean).
+The [trivial representation](../../CombUnipotent/Howe/WeylUnit.lean)
+determines the denominator. [Power sums](../../CombUnipotent/Howe/WeylConvolution.lean)
+give the [normalized trace](../../CombUnipotent/Howe/WeylCartanMoment.lean)
+on the [dominant integral tests](../../CombUnipotent/Howe/WeylTests.lean).
+
+## Singular specialization of the diagonal trace
+
+[Z3](ac/trace.md#z3-the-normalized-alternant-identity) is formalized
+in [#644](https://github.com/jiajunma/unipotentrepn/issues/644).
+The [denominator differences](../../CombUnipotent/Howe/WeylDeltaMoment.lean)
+and [inversion on the dual Cartan](../../CombUnipotent/Howe/WeylDualFlip.lean)
+compute the [dimension factor](../../CombUnipotent/Howe/WeylDimension.lean)
+at the dual of $\rho$. [Interpolation](../../CombUnipotent/Howe/WeylDenseTests.lean)
+includes the central directions. First [clear the coroot product](../../CombUnipotent/Howe/WeylContinuation.lean).
+Only then [take the coefficient](../../CombUnipotent/Howe/WeylResidue.lean)
+at the number of vanishing factors on $\lambda+t\rho$.
+The result is the [diagonal trace](../../CombUnipotent/Howe/WeylAlternant.lean)
+in every degree, with the common factorial removed. The
+[linear half sum](../../CombUnipotent/Howe/WeylLinearRoots.lean)
+and [list comparison](../../CombUnipotent/Howe/WeylListTrace.lean)
+use the original Verma relations and the fixed-center kernel of (2.1).
+For the general full character use the same formula together with
+the full trace vanishing theorem. This supplies the trace input of
+[#382](https://github.com/jiajunma/unipotentrepn/issues/382).
+It leaves the shifted operators and the pole estimate in
+[#383](https://github.com/jiajunma/unipotentrepn/issues/383)
+and [#385](https://github.com/jiajunma/unipotentrepn/issues/385).
 
 ## Auxiliary scalar problems on split targets
 

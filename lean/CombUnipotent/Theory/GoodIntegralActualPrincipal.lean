@@ -23,8 +23,6 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-variable [LocalAssumptions (core D)]
-
 open SiegelRegistered (endpoint)
 open GoodIntegral.OscillatorChoice.Rallis.CW
 
@@ -55,7 +53,6 @@ witness and the chosen flag in the induction program. -/
 def doubledDomain : Set ClassicalGroup :=
   {R | ∃ i, Images.doubledGroup b i = R}
 
-omit [LocalAssumptions (core D)] in
 theorem doubled_eq :
     doubledDomain b = {R | ∃ i, (actualChoices b i).problem.R = R} := rfl
 
@@ -67,21 +64,17 @@ def principalIndex : LocalData where
 
 def principalList : LocalData := Images.Ordinary.onAmbients (principalIndex b)
 
-omit [LocalAssumptions (core D)] in
 theorem no_linear_length {P : ClassicalGroup.Family.SiegelProblem} (e : linearEndpoint P) :
     P ∉ (principalList b).scalarSeries := fun h ↦ h.2.2 e
 
-omit [LocalAssumptions (core D)] in
 theorem no_tube_length {P : ClassicalGroup.Family.SiegelProblem} (e : P.s = .Cstar) :
     P ∉ (principalList b).scalarSeries := by
   intro h
   simpa [e] using h.2.1
 
-omit [LocalAssumptions (core D)] in
 theorem no_endpoint_length {P : ClassicalGroup.Family.SiegelProblem} (e : endpoint P) :
     P ∉ (principalList b).scalarSeries := no_linear_length b ⟨.inl e.1,e.2⟩
 
-omit [LocalAssumptions (core D)] in
 theorem principal_pair_iff :
     LocalAssumptions (principalList b) ↔ ∀ i,
       Images.Ordinary.OnGroup (actualChoices b i).problem.R := by
@@ -90,21 +83,18 @@ theorem principal_pair_iff :
   rintro _ ⟨i,rfl⟩
   exact h i
 
-omit [LocalAssumptions (core D)] in
 theorem principal_iff :
     LocalAssumptions (principalList b) ↔ ∀ i,
       (Images.Ordinary.characters (actualChoices b i).problem.R).Independent := by
   rw [principal_pair_iff]
   exact ⟨fun h i ↦ (h i).1, fun h i ↦ ⟨h i,Images.Ordinary.automatic_additive _⟩⟩
 
-omit [LocalAssumptions (core D)] in
 theorem of_groups (h : ∀ R ∈ doubledDomain b, (Images.Ordinary.characters R).Independent) :
     LocalAssumptions (principalList b) :=
   (principal_iff b).mpr fun i ↦ h _ ⟨i,rfl⟩
 
 variable [p : LocalAssumptions (principalList b)]
 
-omit [LocalAssumptions (core D)] in
 omit p in
 theorem verified_group (i : Index (forms b).stages) :
     let P := (actualChoices b i).problem
@@ -113,12 +103,10 @@ theorem verified_group (i : Index (forms b).stages) :
   ⟨.inr (.actual _ ⟨i,rfl⟩),SiegelLength.bounds_all _⟩
 
 include p
-omit [LocalAssumptions (core D)] in
 theorem from_group (i : Index (forms b).stages) : (actualChoices b i).problem.Rallis :=
   Images.Ordinary.comparison (D := principalList b) (actualChoices b i).problem
     (verified_group b i).1 (lower_models b _ i)
 
-omit [LocalAssumptions (core D)] in
 theorem endpoint_group (i : Index (forms b).stages) :
     endpoint (actualChoices b i).problem →
       SiegelRegistered.EndpointData (actualChoices b i).problem :=
@@ -127,14 +115,12 @@ theorem endpoint_group (i : Index (forms b).stages) :
 
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 
-omit [LocalAssumptions (core D)] in
 theorem group_comparison (i : Index (forms b).stages) :
     Compared (base b hAtlas t h (actualChoices b) i) (actualChoices b i).u :=
   comparison_of_endpoint b hAtlas t h _ i (endpoint_group b i)
 
 variable [a : LocalAssumptions (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b)))]
 
-omit [LocalAssumptions (core D)] in
 include a in
 theorem by_groups :
     LocalAssumptions (SiegelRegistered.trim (scope b hAtlas t h (actualChoices b))) := by
@@ -143,21 +129,18 @@ theorem by_groups :
   obtain ⟨⟨i,rfl⟩,_⟩ := (SiegelRegistered.trim_mem _ _).mp hP
   exact from_group b i
 
-omit [LocalAssumptions (core D)] in
 omit p a in
 theorem empty_comparisons :
     (core D).siegel = ∅ ∧ (principalList b).siegel = ∅ ∧
     (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b))).siegel = ∅ :=
   ⟨rfl,rfl,rfl⟩
 
-omit [LocalAssumptions (core D)] in
 omit p a in
 theorem no_other_groups :
     (core D).principalGroups = ∅ ∧
     (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b))).principalGroups = ∅ :=
   ⟨rfl,rfl⟩
 
-omit [LocalAssumptions (core D)] in
 omit p a in
 theorem no_other_lengths :
     (core D).scalarSeries = ∅ ∧

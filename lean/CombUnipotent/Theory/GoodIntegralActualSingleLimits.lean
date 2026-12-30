@@ -29,8 +29,7 @@ open WavefrontRow.Incidence.Germs
 hold at every flag which can occur in the induction. -/
 theorem realized_entry (R : ScopedCharacter) (e : R ∈ flagGerms b hAtlas t h c w) :
     Realized R := by
-  obtain ⟨a,i,f,rfl⟩ := e
-  let _ := a
+  obtain ⟨i,f,rfl⟩ := e
   exact realized_germ b hAtlas t h (actualChoices b) c (ordinaryTests b hAtlas t h w).tests i f
 
 /-- Only the separate germ limits and their ordinary group coordinates.

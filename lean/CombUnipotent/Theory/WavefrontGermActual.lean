@@ -16,8 +16,7 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-variable [LocalAssumptions (core D)]
-  (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
+variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
   (c : CharacterCycles b hAtlas t h F)
 open WavefrontRow.Incidence.Germs
@@ -30,11 +29,9 @@ def germAt (z : Available b hAtlas t h F) (f : GoodAt b hAtlas t h F z) : Scoped
   rowCharacter (base b hAtlas t h F z.val) (F z.val).u z.prop f (c.source z) (c.target z)
     ((forms b).covers z.val.p.tail) ((forms b).cycles z.val.p.tail) (w z)
 
-omit [LocalAssumptions (core D)] in
 theorem germ_problem (z : Available b hAtlas t h F) (f : GoodAt b hAtlas t h F z) :
     (germAt b hAtlas t h F c w z f).J = onSections b hAtlas t h F c z f := rfl
 
-omit [LocalAssumptions (core D)] in
 theorem actual_top (z : Available b hAtlas t h F) (f : GoodAt b hAtlas t h F z)
     (ho : (germAt b hAtlas t h F c w z f).Ordinary)
     (hf : (germAt b hAtlas t h F c w z f).p.Formula) :

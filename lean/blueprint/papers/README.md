@@ -15,9 +15,9 @@ Both tables use the same 285 identifiers in source order. The following counts c
 
 |Paper|P|E|H|F|S|N|Y|T|X|Total|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-|A|77|9|22|0|0|0|2|0|1|111|
+|A|80|9|19|0|0|0|2|0|1|111|
 |C|20|0|45|9|2|0|15|1|0|92|
-|Total|97|9|67|9|2|0|17|1|1|203|
+|Total|100|9|64|9|2|0|17|1|1|203|
 
 [Coherent continuation and annihilator varieties](../../../papers/BMSZ_annihilator_varieties.pdf) gives a short argument for the real comparison and the one-ideal bound, with a proposed orbit comparison by orbital varieties. The [source](../../../papers/BMSZ_annihilator_varieties.tex) links the Lean proofs and open inputs for Counting §§3–5 and JAMS 3.6.
 
@@ -53,7 +53,7 @@ Consult the [correction](../../../papers/BMSZ_correction.pdf) and the [integral 
 |C02|In C-3.33, C-3.35 and C-5.5 take the special member s of the family containing the sign twist. The twist itself need not be special.|
 |C03|Use translation by wβ before (4.13) on page 32. Retain Definition 4.2.|
 |C04|Reverse the top-degree pairing. The determinant in (6.7) is (−1)ⁿ. Keep (6.5) and (6.13). Correct the lattices for real type A and covering type A in odd rank.|
-|C05|In §8 correct the type D stabilizer, roots and summation range. Conjugate the paired blocks before ordinary induction to W′. Use one orientation for both branch labels.|
+|C05|In §8 use W_c in the [type D induction](../../../papers/BMSZ_counting_D.pdf) and restrict the whole term to W′. Correct the roots and summation range in B. Conjugate the paired blocks before ordinary induction to W′. Use one orientation for both branch labels.|
 |C06|In C-8.5 require the two diagrams to have identical dot sets, as in C-2.24.|
 |C07|In C-9.3 use only the orbit upper bound. Test individual constituents first, then apply compact-type multiplicities and the total count to prove exhaustion.|
 |C08|In §10.5 when (2,3) is selected, form the tail using the revised length of the second column.|
@@ -64,6 +64,14 @@ Consult the [correction](../../../papers/BMSZ_correction.pdf) and the [integral 
 The [GitHub issue index](issues.md) covers outstanding entries from both papers. Join the concordance to [work.tsv](work.tsv) on the work code. Follow the dependency order and check off each item against its proof. Issue numbers do not encode priority.
 
 The input codes HC, HOWE and DPS refer to real group structure and Harish-Chandra theory, Howe correspondence and degenerate principal series. CW, OSC, PAR and CLIFF denote the smooth representation category, oscillator representations, parabolic induction and Clifford theory. CELL, PRIM, FILT, BUNDLE, SV and AG refer to cells and counting, primitive ideals, good filtrations, homogeneous bundles, Schmid–Vilonen theory and algebraic geometry. MODEL denotes a concrete model still to construct. TYPEA and RF denote further results for type A and for general real forms. ABV and ROOT refer to parameter classification and root systems.
+
+For HOWE, first consult the [declarations used at each paper call](HOWE.md).
+The real graph and head theorems are proved. Entries about a given integral
+can also require nonvanishing, positivity or an independent cycle comparison.
+The unitary recursion in A-12.5 has its own [one-step inputs](../../CombUnipotent/Unitary/LiftInputs.lean).
+The [current deduction](../../CombUnipotent/Unitary/Construction.lean) still uses registered
+hypotheses. [AS7](ac/smooth.md#as7-applying-this-to-jams-122) gives the proof in prose
+for the corrected tensor action.
 
 ## Rebuilding the page index
 

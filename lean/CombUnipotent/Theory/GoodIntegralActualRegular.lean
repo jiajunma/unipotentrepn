@@ -73,7 +73,6 @@ theorem regular_recover (z : LocalAssumptions (regularList b hAtlas t h c w)) :
 
 theorem theorem_2_1_regular [a : LocalAssumptions (regularList b hAtlas t h c w)] :
     let z := regular_recover b hAtlas t h c w a
-    let _ := combined_core b hAtlas t h c z
     let _ := without_factors b hAtlas t h c z
     let _ := at_series b hAtlas t h c z
     let _ := at_characters b hAtlas t h c z

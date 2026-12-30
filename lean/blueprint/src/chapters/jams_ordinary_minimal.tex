@@ -1,0 +1,68 @@
+\chapter{The ordinary unitary exclusion}
+\label{chap:jams_ordinary_minimal}
+
+For issue \#559 let $N=p+q\geq3$. Work on the ordinary unitary
+group for any signature $(p,q)$, including a definite signature.
+Here $[N-1,1]$ is the dual parameter.
+
+\begin{lemma}[One subspace for the four compact flows]
+  \label{lem:juo_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.ordinary_special_pair, BMSZ.Theory.Paper.JAMS.ordinary_finite_piece, BMSZ.Theory.Paper.JAMS.ordinary_flow_on_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.ordinary_flow_return, BMSZ.Theory.Paper.JAMS.ordinary_extract_pair, BMSZ.Theory.Paper.JAMS.ordinary_remove_phase}
+  \leanok
+  \uses{thm:jams_compact_piece,thm:jams_ordinary_compact_pair}
+  On a special action at the given parameter there are distinct
+  same-sign indices $i,j$ and a nonzero finite-dimensional complex
+  subspace stable under $A=E_{ii}$, $E=E_{ij}$ and $F=E_{ji}$.
+  For $D=E_{jj}$ both $i_{\mathbb C} A$ and $i_{\mathbb C} D$
+  have weak flows returning to the identity at $2\pi$, where
+  $i_{\mathbb C}$ denotes the imaginary unit.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the differential in (2.2) and the two coordinate circles
+  and skew root paths from the larger block. The compact subgroup
+  is second countable by its realization in matrix and scalar
+  units. Theorem~\ref{thm:jams_compact_piece} gives a single
+  nonzero finite-dimensional space stable under all four weak
+  generators. Remove the imaginary scalar from the first diagonal
+  generator. Recover $E,F$ by complex linear combinations of
+  $E-F$ and $i_{\mathbb C}(E+F)$. The two diagonal paths return
+  on the original space.
+\end{proof}
+
+\begin{theorem}[Ordinary exclusion in total size at least three]
+  \label{thm:juo_exclusion}
+  \lean{BMSZ.Theory.Paper.JAMS.ordinary_root_product, BMSZ.Theory.Paper.JAMS.no_ordinary_minimal}
+  \leanok
+  \uses{lem:juo_piece,thm:jmk_transfer,thm:jams_ordinary_pair}
+  No such ordinary special action exists.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The shifted minor in the two distinct indices gives
+  $EF=(A-\tfrac12)(D+\tfrac12)$ on the full space, and
+  $[A,E]=E$ by the matrix brackets. The two periodic weak
+  flows imply injectivity of the two shifted factors. On the
+  finite space in Lemma~\ref{lem:juo_piece} this forces $E$ to
+  be invertible. The resulting trace contradiction is
+  Theorem~\ref{thm:jams_ordinary_pair}.
+\end{proof}
+
+\begin{corollary}[Residual unitary range]
+  \label{cor:juo_remaining}
+  \lean{BMSZ.Theory.Paper.JAMS.remaining_unitary_iff_without_ordinary_minimal}
+  \leanok
+  \uses{thm:juo_exclusion,thm:jams_reduced_one_one}
+  In the remaining indefinite multirow assertion one may remove
+  $[N-1,1]$ precisely from the ordinary branch. The genuine branch
+  retains all its even-dimensional parameters.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Restrict the assertion in one direction. In the converse
+  direction an ordinary special action in the omitted case
+  contradicts Theorem~\ref{thm:juo_exclusion}. The reduction for
+  $\mathrm U(1,1)$ in Theorem~\ref{thm:jams_reduced_one_one}
+  is unchanged.
+\end{proof}

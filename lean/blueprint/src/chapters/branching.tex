@@ -425,6 +425,125 @@ the individual summands before using coherent continuation.
   both averages remain, one for each embedding.
 \end{proof}
 
+\begin{proposition}[The extra character in the printed type D induction]
+  \label{prop:cartan_discrepancy}
+  \lean{BMSZ.Counting.Wreath.TypeD.cProjection, BMSZ.Counting.Wreath.TypeD.cKernel, BMSZ.Counting.Wreath.TypeD.printedEquiv}
+  \lean{BMSZ.Counting.Wreath.TypeD.c_cut, BMSZ.Counting.Wreath.TypeD.printed_mean}
+  \lean{BMSZ.Counting.Wreath.TypeD.cartanDiscrepancySpec, BMSZ.Counting.Wreath.TypeD.cartan_discrepancy}
+  \leanok
+  \uses{prop:cartan_orientations, lem:quadratic_cut}
+  In Counting, Proposition 8.2, put $n=2t+s+r+c+d$ and
+  $K=H_t\times W_s\times W_r\times W_c\times W_d$.
+  Write $\chi$ for the inducing character and $\epsilon_c$ for the
+  product of signs on the $c$-block. For any finite-dimensional complex
+  $W'_n$-module $V$, set
+  \[
+    m_V(\psi)=\dim\operatorname{Hom}_{W'_n}
+      (V,(\operatorname{Ind}_K^{W_n}\psi)|_{W'_n}).
+  \]
+  The Hom dimension for the printed term with $W'_c$ is $m_V(\chi)$
+  if $c=0$ and $m_V(\chi)+m_V(\chi\epsilon_c)$ if $c>0$.
+  This includes each constituent of a split label separately.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Project $K$ to the signed permutations of the $c$ coordinates.
+  The printed product is isomorphic to the preimage of the even subgroup.
+  For $c=0$ this is all of $K$. Otherwise a single inversion makes
+  $\epsilon_c$ nontrivial. By Frobenius reciprocity, coinduce $V$ to
+  $W_n$ and average its character times the inverse inducing character
+  over the printed product. Lemma~\ref{lem:quadratic_cut} expresses
+  this as two averages on $K$, the second weighted by $\epsilon_c$.
+  Since $\epsilon_c(k^{-1})=\epsilon_c(k)$, these are the two claimed
+  Hom dimensions.
+\end{proof}
+
+\begin{corollary}[Comparison on the type D Cartan stabilizer]
+  \label{cor:cartan_discrepancy}
+  \lean{BMSZ.Counting.Wreath.TypeD.printed_on_stabilizer, BMSZ.Counting.Wreath.TypeD.c_sign_trivial_iff, BMSZ.Counting.Wreath.TypeD.printed_twice}
+  \leanok
+  \uses{prop:cartan_discrepancy, prop:cartan_orientations}
+  Suppose $c>0$. On $J=K\cap W'_n$ the printed Hom dimension is the
+  sum of the multiplicities obtained by inducing $\chi|_J$ and
+  $(\chi\epsilon_c)|_J$ directly to $W'_n$. The restriction
+  $\epsilon_c|_J$ is trivial exactly when $s+r+d=0$. In that case
+  the printed Hom dimension is $2m_V(\chi)$ for every $V$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Since $K$ contains an odd inversion, both terms restrict by the
+  one-coset formula of Proposition~\ref{prop:cartan_orientations}.
+  Any coordinate in the $s,r,d$ blocks can be inverted together with
+  a $c$ coordinate, giving an element of $J$ on which $\epsilon_c=-1$.
+  In the absence of those blocks, the paired inversions are even,
+  so the determinant forces the $c$-block to be even as well.
+  The two inducing characters then coincide on $J$.
+\end{proof}
+
+\begin{lemma}[Induction in stages and direct sums]
+  \label{lem:cartan_induction_stages}
+  \lean{BMSZ.Counting.Wreath.TypeD.stageEquiv, BMSZ.Counting.Wreath.TypeD.stageEquiv_mk}
+  \lean{BMSZ.Counting.Wreath.TypeD.sumEquiv, BMSZ.Counting.Wreath.TypeD.sumEquiv_mk}
+  \leanok
+  \uses{lem:weyl_ind_cosets}
+  Let $i:H\to K$ and $j:K\to G$ be group homomorphisms. Given a
+  $K$-isomorphism $e:\operatorname{Ind}_i V\to W$, the formula
+  $[g,v]\mapsto[g,e([1,v])]$ gives a $G$-isomorphism
+  $\operatorname{Ind}_{j\circ i} V\to\operatorname{Ind}_j W$.
+  Induction along $j$ also carries a direct sum of two modules to the
+  direct sum of their inductions by $[g,(v,w)]\mapsto([g,v],[g,w])$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the relation $[i(h)k,hv]=[k,v]$ and the action
+  $l[k,v]=[kl^{-1},v]$. The first map respects the relation since
+  $[1,hv]=i(h)[1,v]$. For its inverse send $[g,e([k,v])]$ to
+  $[j(k)g,v]$. This respects the inner relation by composition and the
+  outer one since $j(kl^{-1})j(l)g=j(k)g$. The composites are the
+  identity by $[j(k)g,e([1,v])]=[g,e([k,v])]$ and $j(1)=1$.
+  For the sum, induce the two inclusions and add the images.
+  All the maps commute with right translation by inverse elements.
+\end{proof}
+
+\begin{proposition}[Isomorphism for the printed type D term]
+  \label{prop:cartan_module_comparison}
+  \lean{BMSZ.Counting.Wreath.TypeD.printedInclusion, BMSZ.Counting.Wreath.TypeD.printedEmpty, BMSZ.Counting.Wreath.TypeD.printedEmpty_mk}
+  \lean{BMSZ.Counting.Wreath.TypeD.printedSplit, BMSZ.Counting.Wreath.TypeD.printedSplit_mk, BMSZ.Counting.Wreath.TypeD.printedSplit_inverse_mk}
+  \lean{BMSZ.Counting.Wreath.TypeD.cartanModuleSpec, BMSZ.Counting.Wreath.TypeD.cartan_module_comparison}
+  \leanok
+  \uses{prop:cartan_discrepancy, lem:weyl_ind_even, lem:cartan_induction_stages}
+  With the notation of Proposition~\ref{prop:cartan_discrepancy}, let
+  $j:K\hookrightarrow W_n$ be the corrected embedding and
+  $K'=\ker(\epsilon_c|_K)$ the printed product. Write
+  $I(\psi)=\operatorname{Ind}_K^{W_n}\psi$.
+  As $W_n$-modules we have
+  \[
+    \operatorname{Ind}_{K'}^{W_n}(\chi|_{K'})
+    \simeq
+    \begin{cases}
+       I(\chi) & c=0,\\
+       I(\chi)\oplus I(\chi\epsilon_c) & c>0.
+    \end{cases}
+  \]
+  The same maps are isomorphisms after restricting to $W'_n$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  At $c=0$ we have $K'=K$ and the map preserves generators.
+  Otherwise apply Lemma~\ref{lem:weyl_ind_even} to $K'\subset K$
+  and then Lemma~\ref{lem:cartan_induction_stages}. The result sends
+  $[g,z]$ to $([g,z]_\chi,[g,z]_{\chi\epsilon_c})$.
+  For any $a\in K$ with $\epsilon_c(a)=-1$ the inverse sends
+  $([g,x]_\chi,[g,y]_{\chi\epsilon_c})$ to
+  \[
+     [g,(x+y)/2]+[j(a)g,\chi(a)(x-y)/2].
+  \]
+  The two inducing relations send the second term to the half difference
+  on the first component and its negative on the second.
+  These formulas determine the inverse on the whole sum by taking
+  $x=0$ or $y=0$. Restricting the group action preserves both maps.
+\end{proof}
+
 \begin{theorem}[Zero dual orbit at every positive split rank]
   \label{thm:split_zero}
   \lean{BMSZ.Counting.count?_split_zero, BMSZ.Counting.Wreath.TypeD.orbitTerms, BMSZ.Counting.Wreath.TypeD.orbitTotal, BMSZ.Counting.Wreath.TypeD.orbitTerms_eq, BMSZ.Counting.Wreath.TypeD.orbitTotal_eq, BMSZ.Counting.Wreath.TypeD.zero_comparison, BMSZ.Counting.Wreath.cartan_split_zero}

@@ -1,7 +1,7 @@
 \chapter{Construction, Theorem 12.5}
 \label{chap:unitary_construction}
 
-Throughout this chapter use the ordinary tensor action $g\otimes h$
+The recursive theorems use the ordinary tensor action $g\otimes h$
 on p.~91 of the published article. The only proposed change to the
 definition on p.~92 is the smooth dual in the nonempty branch,
 \[
@@ -113,3 +113,123 @@ The empty branches and the descent of paintings stay as printed.
   signatures. Thus wherever defined the comparison is injective,
   and totality suffices by the finite count.
 \end{proof}
+
+\section{The two matrix actions in Hom coordinates}
+
+In AH1 the second factor acts through conjugation. Correction A08
+specifies the corresponding change of input for ordinary tensors.
+In a signature basis the underlying space is
+$\operatorname{Hom}_{\mathbb C}(W,V)$, with action $Z\mapsto gZh^{-1}$.
+Here $N=\dim V$ and $n=\dim W$. The calculation of the complex Lie
+operators below works for any two sizes, including zero.
+
+\begin{definition}[Matrix units and the Hom polarization]
+  \label{def:ah_hom}
+  \lean{BMSZ.AC.TypeA.expandUnits, BMSZ.AC.TypeA.UnitLaw, BMSZ.AC.TypeA.unitAction}
+  \lean{BMSZ.AC.TypeA.coordinatePair, BMSZ.AC.TypeA.polarize, BMSZ.AC.TypeA.sameSign}
+  \lean{BMSZ.AC.TypeA.zLetter, BMSZ.AC.TypeA.dLetter, BMSZ.AC.TypeA.rowOp}
+  \lean{BMSZ.AC.TypeA.halfTrace}
+  \leanok
+  Fix a Darboux basis $(e_{ia},f_{ia})$ indexed by the rectangle.
+  In the generated Weyl algebra write $z_{ia},d_{ia}$ for the letters
+  of $e_{ia},f_{ia}$ with the normalization of
+  Lemma~\ref{lem:st_joint_letters}. The all-creation realization
+  takes the $e$'s as multiplication. For two signs of opposite value
+  replace $(e,f)$ by $(f,-e)$ at that site. Equal signs leave it fixed.
+  A family $Q_{ij}$ satisfies the matrix unit law if
+  \[
+     [Q_{ij},Q_{kl}]=\delta_{jk}Q_{il}-\delta_{li}Q_{kj}.
+  \]
+  Extend it linearly on the Lie algebra and then multiplicatively to
+  the enveloping algebra.
+\end{definition}
+
+\begin{lemma}[The two contractions]
+  \label{lem:ah_contractions}
+  \lean{BMSZ.AC.TypeA.expand_entry, BMSZ.AC.TypeA.UnitLaw.lie, BMSZ.AC.TypeA.unitAction_gen}
+  \lean{BMSZ.AC.TypeA.matrix_induction, BMSZ.AC.TypeA.matrix_ext, BMSZ.AC.TypeA.commute_units}
+  \lean{BMSZ.AC.TypeA.off_axis, BMSZ.AC.TypeA.signed_letters}
+  \lean{BMSZ.AC.TypeA.z_swap, BMSZ.AC.TypeA.d_swap, BMSZ.AC.TypeA.dz_shift}
+  \lean{BMSZ.AC.TypeA.entry_contractions, BMSZ.AC.TypeA.pair_collapse, BMSZ.AC.TypeA.cross_collapse}
+  \lean{BMSZ.AC.TypeA.halfTrace_central, BMSZ.AC.TypeA.UnitLaw.half, BMSZ.AC.TypeA.UnitLaw.opposite}
+  \lean{BMSZ.AC.TypeA.row_law, BMSZ.AC.TypeA.column_law, BMSZ.AC.TypeA.mixed_commute}
+  \uses{def:ah_hom,lem:st_joint_letters,lem:jams_monomial_order,lem:jams_casimir_central}
+  \leanok
+  On a site with equal signs $(z,d)=(X,\partial)$, and on a
+  site with opposite signs $(z,d)=(-\partial,X)$. In either case
+  the row sums $\sum_a z_{ia}d_{ja}$ and the column sums
+  $\sum_i z_{ia}d_{ib}$ satisfy their own matrix unit laws and
+  commute with one another. Each law is preserved under adding a
+  scalar multiple of the trace and under negative transpose.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Distinct sites are orthogonal for the alternating form. At a changed
+  site the exchange and the minus sign preserve the pairing, so the new
+  basis has the same normalization. Reading the original letters in
+  this basis gives the indicated multiplication and differentiation.
+  For rectangular indices $u,v,w,t$, normal ordering gives
+  \[
+    [z_u d_v,z_w d_t]=\delta_{vw}z_u d_t-\delta_{tu}z_w d_v.
+  \]
+  In a row bracket each surviving pair has the same column index.
+  Summation gives the matrix unit law. Transposing the indexing set
+  gives the column law. In the bracket of row $ij$ with column $ba$
+  both contractions give $z_{ib}d_{ja}$ and cancel. Scalar additions
+  commute with all letters, and the two trace corrections on the
+  right side of the law cancel. Interchanging the two indices reverses
+  the bracket, which accounts for the negative sign.
+  The matrix unit expansion and bilinearity give the Lie law on
+  arbitrary matrices. The generators of the enveloping algebra
+  are linear combinations of the matrix units, so their images
+  determine a homomorphism and suffice to test commutation.
+\end{proof}
+
+\begin{definition}[The two homomorphisms of AH1]
+  \label{def:ah_actions}
+  \lean{BMSZ.AC.TypeA.leftAct, BMSZ.AC.TypeA.rightAct, BMSZ.AC.TypeA.leftMap}
+  \lean{BMSZ.AC.TypeA.rightMap}
+  \uses{lem:ah_contractions}
+  \leanok
+  Use the linear matrix family of the paper on both sides.
+  The homomorphisms $L$ and $R$ take values in the same Weyl
+  subalgebra. Composing with its inclusion gives operators on the
+  chosen module. On the matrix units their values are
+  \[
+      L_{ij}=\sum_a z_{ia}d_{ja}+\tfrac n2\delta_{ij},
+      \qquad
+      R_{ab}=-\sum_i z_{ib}d_{ia}-\tfrac N2\delta_{ab}.
+  \]
+\end{definition}
+
+\begin{proposition}[Changing the polarization in the Hom action]
+  \label{prop:ah_transfer}
+  \lean{BMSZ.AC.TypeA.left_unit, BMSZ.AC.TypeA.right_unit, BMSZ.AC.TypeA.commute_generators}
+  \lean{BMSZ.AC.TypeA.commute_actions, BMSZ.AC.TypeA.left_formula, BMSZ.AC.TypeA.right_formula}
+  \lean{BMSZ.AC.TypeA.polynomial_left, BMSZ.AC.TypeA.polynomial_right, BMSZ.AC.TypeA.compare_left}
+  \lean{BMSZ.AC.TypeA.compare_right, BMSZ.AC.TypeA.polynomial_transfer, BMSZ.AC.TypeA.signed_transfer}
+  \uses{def:ah_actions,lem:st_weyl_maps}
+  \leanok
+  The two homomorphisms commute. For $x\in U(\mathfrak{gl}_N)$ and
+  $y\in U(\mathfrak{gl}_n)$, if $L(x)=R(y)$ on the all-creation
+  polynomials, then the equality holds in the generated algebra
+  of every realization of the same commutation relations. In
+  particular it holds for every pair of signatures.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:ah_contractions} to the two half traces and
+  the negative transpose on the smaller side. In the all-creation
+  model the formulas act by $X_{ia}\partial_{ja}$ and
+  $-X_{ib}\partial_{ia}$ with their stated scalar corrections.
+  The comparison of Lemma~\ref{lem:st_weyl_maps} sends each letter
+  to the same letter in the new realization. It fixes scalars and
+  hence intertwines both homomorphisms on matrix units, then on
+  arbitrary words. Apply it to the given equality inside the
+  polynomial operator algebra. On the zero module all operators
+  coincide.
+\end{proof}
+
+This proposition transfers the Weyl identity used in AH5. It does
+not supply that identity, the compact vacuum character or the
+comparison with the smooth oscillator in Definition~\ref{def:ut_inputs}.

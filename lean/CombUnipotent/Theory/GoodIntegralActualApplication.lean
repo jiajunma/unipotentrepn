@@ -26,7 +26,6 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (c : CycleDat
 
 /-- Data for a single orbit and signature on the automatically selected flags. -/
 abbrev AtOrbit (z : Signs) :=
-    let _ := combined_core b hAtlas t h c localProof
     let _ := without_factors b hAtlas t h c localProof
     let _ := at_series b hAtlas t h c localProof
     let _ := at_characters b hAtlas t h c localProof
@@ -40,7 +39,6 @@ variable {q} (hz : Counting.Form xs s z) (a : AtOrbit b hAtlas t h c q z)
 /-- All the measured integral statements, the count, and the realization
 on the original group. The parameter data occur as an explicit argument. -/
 def Application : Prop :=
-    let _ := combined_core b hAtlas t h c localProof
     let _ := without_factors b hAtlas t h c localProof
     let _ := at_series b hAtlas t h c localProof
     let _ := at_characters b hAtlas t h c localProof
@@ -51,7 +49,6 @@ def Application : Prop :=
     e.Measured b hAtlas t h F ∧ AtParameter b hAtlas t h F e hz a
 
 theorem theorem_2_1_at : Application b hAtlas t h c hz a := by
-  let _ := combined_core b hAtlas t h c localProof
   let _ := without_factors b hAtlas t h c localProof
   let _ := at_series b hAtlas t h c localProof
   let _ := at_characters b hAtlas t h c localProof

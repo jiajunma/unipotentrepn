@@ -1,0 +1,147 @@
+\chapter{A common decay weight on the signed unitary groups}
+\label{chap:jams_decay_weight}
+
+Issue \#623 concerns the ordinary group and the determinant cover
+for any signature $(p,q)$. Empty blocks are permitted. Let $M(g)$
+be the projection before reindexing the two blocks. We use the
+height $H$ in the moderate growth condition for the reindexed
+matrix, including its inverse.
+
+\begin{definition}[A two-sided size]
+  \label{def:jdw_size}
+  \lean{BMSZ.Theory.Paper.JAMS.signedRegular, BMSZ.Theory.Paper.JAMS.inverseSize}
+  \leanok
+  Let $T(g)$ be left multiplication by $M(g)$ on the real normed
+  space of complex square matrices. For a representation $T$
+  by continuous real linear maps write
+  \[
+     S(g)=1+\|(T(g),T(g^{-1}))\|,\qquad
+     w_m(g)=S(g)^{-m}.
+  \]
+\end{definition}
+
+\begin{lemma}[Properness and the group topology]
+  \label{lem:jdw_proper}
+  \lean{BMSZ.Theory.Paper.JAMS.signed_regular_apply, BMSZ.Theory.Paper.JAMS.signed_regular_at_one, BMSZ.Theory.Paper.JAMS.signed_regular_continuous}
+  \lean{BMSZ.Theory.Paper.JAMS.signed_units_continuous, BMSZ.Theory.Paper.JAMS.signed_graph_closed, BMSZ.Theory.Paper.JAMS.signed_phase_range}
+  \lean{BMSZ.Theory.Paper.JAMS.signed_graph_continuous, BMSZ.Theory.Paper.JAMS.signed_pair_evaluation, BMSZ.Theory.Paper.JAMS.signed_units_pair}
+  \lean{BMSZ.Theory.Paper.JAMS.signed_units_proper, BMSZ.Theory.Paper.JAMS.signed_graph_of_units, BMSZ.Theory.Paper.JAMS.signed_regular_proper}
+  \lean{BMSZ.Theory.Paper.JAMS.signed_group_locally_compact, BMSZ.Theory.Paper.JAMS.signed_group_second_countable, BMSZ.Theory.Paper.JAMS.signed_measure_sfinite}
+  \leanok
+  \uses{def:jdw_size}
+  The graph $g\mapsto (T(g),T(g^{-1}))$ is proper. Both groups
+  are locally compact and second countable. A left invariant Borel measure
+  finite on compact sets is a countable sum of finite measures.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In matrix and scalar units the group is closed. The scalar
+  coordinate lies in the image of the compact unit circle.
+  Thus forgetting that coordinate is proper. Evaluation of the
+  two operators at the identity matrix recovers the matrix unit
+  and its inverse, a continuous realization of the projection
+  in the product of the algebra with its opposite. This gives
+  properness of the continuous graph. The topology follows
+  from the corresponding embeddings of the unit groups into
+  products of finite-dimensional spaces. A countable compact
+  cover gives the measure assertion.
+\end{proof}
+
+\begin{lemma}[Control of the height]
+  \label{lem:jdw_height}
+  \lean{BMSZ.Theory.Paper.JAMS.signed_projection_norm, BMSZ.Theory.Paper.JAMS.signed_inverse_norm, BMSZ.Theory.Paper.JAMS.signed_matrix_entry_norm}
+  \lean{BMSZ.Theory.Paper.JAMS.signed_coordinate_bound, BMSZ.Theory.Paper.JAMS.signed_height_bound, BMSZ.Theory.Paper.JAMS.signed_height_constant}
+  \lean{BMSZ.Theory.Paper.JAMS.signed_height_continuous, BMSZ.Theory.Paper.JAMS.signed_height_positive}
+  \leanok
+  \uses{def:jdw_size}
+  The height is continuous and positive. There is a constant
+  $A\geq0$ with $H(g)\leq A S(g)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the operators on the identity matrix to bound both
+  projected norms. Bound the absolute values of the reindexed
+  entries by the corresponding norms. Sum over all entries and
+  use $1\leq S(g)$ for the constant term.
+\end{proof}
+
+\begin{lemma}[A sufficient exponent]
+  \label{lem:jdw_integrable}
+  \lean{BMSZ.Theory.Paper.JAMS.inverse_size_positive, BMSZ.Theory.Paper.JAMS.inverse_size_continuous, BMSZ.Theory.Paper.JAMS.inverse_size_weight_continuous}
+  \lean{BMSZ.Theory.Paper.JAMS.inverse_size_mul, BMSZ.Theory.Paper.JAMS.inverse_size_pow_cancel, BMSZ.Theory.Paper.JAMS.inverse_size_le_one}
+  \lean{BMSZ.Theory.Paper.JAMS.inverse_size_graph_bound, BMSZ.Theory.Paper.JAMS.inverse_size_compact, BMSZ.Theory.Paper.JAMS.inverse_size_integrable}
+  \lean{BMSZ.Theory.Paper.JAMS.inverse_size_monotone, BMSZ.Theory.Paper.JAMS.inverse_size_power_bound, BMSZ.Theory.Paper.JAMS.inverse_size_drop_growth}
+  \lean{BMSZ.Theory.Paper.JAMS.inverse_size_decay, BMSZ.Theory.Paper.JAMS.inverse_power_growth, BMSZ.Theory.Paper.JAMS.inverse_power_square}
+  \lean{BMSZ.Theory.Paper.JAMS.inverse_power_integrable, BMSZ.Theory.Paper.JAMS.inverse_power_for_growth, BMSZ.Theory.Paper.JAMS.signed_integrable_power}
+  \leanok
+  \uses{lem:jdw_proper,lem:jdw_height,lem:open_schwartz_volume}
+  All $w_m$ are positive and continuous. For $m>0$ each superlevel
+  at a positive value is compact. For left Haar measure $\mu$ and
+  each natural $k$ there is $m>0$ for which $w_m^2 H^{2k}$ is
+  integrable.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A positive superlevel is closed and maps to a bounded part of
+  the graph. Its compactness follows from properness and finite
+  dimension. The volume estimate in Lemma~\ref{lem:open_schwartz_volume}
+  makes some $S^{-n}$ integrable. Take $m=n+1+k$. The height
+  bound gives $w_m^2 H^{2k}\leq A^{2k} S^{-2(n+1)}$, dominated by
+  $A^{2k}S^{-n}$.
+\end{proof}
+
+\begin{lemma}[Relative change under a signed line]
+  \label{lem:jdw_relative}
+  \lean{BMSZ.Theory.Paper.JAMS.size_graph_difference, BMSZ.Theory.Paper.JAMS.regular_difference_norm, BMSZ.Theory.Paper.JAMS.signed_exponential_bound}
+  \lean{BMSZ.Theory.Paper.JAMS.direction_inverse_time, BMSZ.Theory.Paper.JAMS.size_both_times, BMSZ.Theory.Paper.JAMS.size_translate_forward}
+  \lean{BMSZ.Theory.Paper.JAMS.size_translate_inverse, BMSZ.Theory.Paper.JAMS.size_translate_pair, BMSZ.Theory.Paper.JAMS.size_reverse_relative}
+  \lean{BMSZ.Theory.Paper.JAMS.size_line_estimate, BMSZ.Theory.Paper.JAMS.signed_line_size, BMSZ.Theory.Paper.JAMS.inverse_relative}
+  \lean{BMSZ.Theory.Paper.JAMS.inverse_relative_twice, BMSZ.Theory.Paper.JAMS.inverse_line_estimate, BMSZ.Theory.Paper.JAMS.inverse_size_single_power}
+  \lean{BMSZ.Theory.Paper.JAMS.power_relative_step, BMSZ.Theory.Paper.JAMS.relative_small_time, BMSZ.Theory.Paper.JAMS.relative_power_line}
+  \lean{BMSZ.Theory.Paper.JAMS.relative_inverse_power}
+  \leanok
+  \uses{def:jdw_size}
+  Let $h$ be a one-parameter group with
+  $M(h(t))=\exp(tA)$. For every $m$ there is $C\geq0$ such that
+  \[
+  |w_m(h(t)g)-w_m(g)|\leq C|t|w_m(g)
+  \]
+  for every $g$ and all sufficiently small $t$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The exponential estimate bounds the difference of $T(h(t))$
+  from the identity by a constant times $|t|$, also at $-t$.
+  Multiply on the left for the forward coordinate and on the
+  right for the inverse coordinate. The norm difference inequality
+  gives a relative bound for $S$. Translate back by $h(-t)$ for
+  the reverse estimate. This controls reciprocals. Restrict to a
+  small interval so that the ratio is bounded, then use the product
+  identity inductively for the powers.
+\end{proof}
+
+\begin{theorem}[A single weight on every line in a finite family]
+  \label{thm:jams_decay_weight}
+  \lean{BMSZ.Theory.Paper.JAMS.relative_common_bound, BMSZ.Theory.Paper.JAMS.common_relative_weight, BMSZ.Theory.Paper.JAMS.signed_common_relative}
+  \lean{BMSZ.Theory.Paper.JAMS.signed_family_lift, BMSZ.Theory.Paper.JAMS.unitary_decay_weight, BMSZ.Theory.Paper.JAMS.unitary_decay_weight_lift}
+  \leanok
+  \uses{lem:jdw_integrable,lem:jdw_relative}
+  Given a finite family of signed exponential lines and an exponent
+  $k$, one continuous strictly positive weight $w$ with compact
+  positive superlevels satisfies
+  \[
+     \int w(g)^2 H(g)^{2k}\,d\mu(g)<\infty,\qquad
+     |w(h_i(t)g)-w(g)|\leq C|t| w(g)
+  \]
+  for a common $C$ and neighborhood of zero. The lines can also
+  be chosen from any finite family of skew matrices for the
+  signature form, with the prescribed scalar phase.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the exponent from Lemma~\ref{lem:jdw_integrable} on all
+  lines. Sum nonnegative constants and intersect the finitely
+  many time neighborhoods in Lemma~\ref{lem:jdw_relative}.
+  The signed exponential lift gives the matrix and phase identities
+  on the same family of paths.
+\end{proof}

@@ -61,7 +61,6 @@ theorem hc_iff :
 
 theorem theorem_2_1_HC [a : LocalAssumptions (hcList b hAtlas t h c w)] :
     let z := hc_recover b hAtlas t h c w a
-    let _ := combined_core b hAtlas t h c z
     let _ := without_factors b hAtlas t h c z
     let _ := at_series b hAtlas t h c z
     let _ := at_characters b hAtlas t h c z

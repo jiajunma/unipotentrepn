@@ -15,8 +15,7 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-variable [LocalAssumptions (core D)]
-  (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
+variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
 attribute [local instance] SiegelRegistered.assumptions
 variable [LocalAssumptions (SiegelRegistered.trim (scope b hAtlas t h F))]
@@ -28,12 +27,10 @@ variable (e : Comparisons b hAtlas t h F)
   (w : GoodSiegel.Row (fixed b hAtlas t h F e).siegel q z)
   (hz : Counting.Form xs s z)
 
-omit [LocalAssumptions (core D)] in
 omit [LocalAssumptions (SiegelRegistered.trim (scope b hAtlas t h F))] in
 theorem same_ideal :
     ideal (output b hAtlas t h F) q hz = ideal (underlying b) q hz := rfl
 
-omit [LocalAssumptions (core D)] in
 omit [LocalAssumptions (SiegelRegistered.trim (scope b hAtlas t h F))] in
 theorem same_packet :
     Special (output b hAtlas t h F) q hz = Special (underlying b) q hz := rfl

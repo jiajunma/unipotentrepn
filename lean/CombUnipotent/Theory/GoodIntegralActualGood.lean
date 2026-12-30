@@ -25,7 +25,6 @@ the packet theorem applies directly to the input parameter. -/
 theorem theorem_2_1_good [z : LocalAssumptions (inputs b hAtlas k w t h c)] :
     ConclusionAt (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h) c k (z := z) := by
   apply conclusion_at (z := z)
-  let _ := combined_core (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h) c z
   exact at_wall b hAtlas k w
 
 theorem theorem_2_1_good_transitions

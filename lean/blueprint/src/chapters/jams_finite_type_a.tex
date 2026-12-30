@@ -1,0 +1,104 @@
+\chapter{Finite dimension on the four type A rows}
+\label{chap:jams_finite_type_a}
+
+In issue \#660 let $X$ be a special action with dual partition $x$
+in Table 2.1. The size of $x$ is $n$ for $\mathrm{GL}_n(\mathbb R)$,
+$2n$ for $\mathrm{GL}_n(\mathbb H)$ and $p+q$ for either unitary
+row. We retain the given action, topology and genuineness condition.
+
+\begin{lemma}[Compact representatives of all operators]
+  \label{lem:jaf_operators}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.type_a_compact_finite, BMSZ.Theory.Paper.JAMS.Family.type_a_finite_orbit_iff, BMSZ.Theory.Paper.JAMS.Family.zero_differential_shear}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.zero_differential_phase, BMSZ.Theory.Paper.JAMS.Family.unitary_compact_representative, BMSZ.Theory.Paper.JAMS.Family.rank_one_phase_image}
+  \leanok
+  \uses{thm:jcd_operator, thm:jams_zero_linear, lem:jams_compact_representative}
+  Suppose a continuous homomorphism from a second countable compact
+  Hausdorff group into the given group realizes every operator of $X$.
+  Then $X$ is finite dimensional. This is also equivalent to a
+  nonzero finite-dimensional group-stable subspace. With zero
+  differential the compact representatives can be taken to be
+  diagonal phases on the linear groups and elements of the lifted
+  compact subgroup in the unitary rows. At division-ring rank one
+  it suffices that positive real scalars act trivially.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the continuous orbit maps to the compact group. The
+  compact operator criterion applies on the complete space of $X$.
+  Simplicity and closedness of finite-dimensional subspaces give
+  the group-stable formulation. In a linear group the shear paths
+  are trivial under the action, so elimination reduces to diagonal
+  operators. Remove positive diagonal factors by their exponential
+  paths. In the signed group use the lifted polar decomposition,
+  keeping the phase fixed. In rank one divide a nonzero scalar
+  by its positive norm.
+\end{proof}
+
+\begin{lemma}[The infinitesimal test]
+  \label{lem:jaf_derivative}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.type_a_zero_size, BMSZ.Theory.Paper.JAMS.Family.type_a_finite_parameter, BMSZ.Theory.Paper.JAMS.Family.type_a_multirow_generator}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.type_a_zero_iff_single, BMSZ.Theory.Paper.JAMS.Family.type_a_zero_or_nonzero, BMSZ.Theory.Paper.JAMS.Family.type_a_single_piece_each}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.type_a_finite_all_pieces, BMSZ.Theory.Paper.JAMS.Family.type_a_finite_derivative, BMSZ.Theory.Paper.JAMS.Family.single_row_direction}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.type_a_finite_trivial_paths}
+  \leanok
+  \uses{thm:jams_augmentation, thm:jams_finite_piece, lem:jams_zero_direction}
+  For every annihilator witness, a finite Lie piece, the vanishing
+  of all Lie generators and $\ell(x)\leq 1$ are equivalent.
+  Finite dimension forces these conditions. Every one-parameter
+  group then acts trivially. At size zero $x$ is empty.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the whole space as a Lie piece in finite dimension. For each
+  witness apply the finite-piece criterion and the single-row
+  annihilator calculation. If all generators vanished at a multirow
+  parameter, a nonzero vector would span a stable line. Apply the
+  zero-direction theorem to the differentiating witness. Positivity
+  of each part settles size zero.
+\end{proof}
+
+\begin{theorem}[The four equivalences]
+  \label{thm:jaf_dimension}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrix_single_row_finite, BMSZ.Theory.Paper.JAMS.Family.real_finite_iff, BMSZ.Theory.Paper.JAMS.Family.quaternion_finite_iff}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.unitary_finite_iff, BMSZ.Theory.Paper.JAMS.Family.real_piece_finite_iff, BMSZ.Theory.Paper.JAMS.Family.quaternion_piece_finite_iff}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.unitary_piece_finite_iff, BMSZ.Theory.Paper.JAMS.Family.real_finite_all_iff, BMSZ.Theory.Paper.JAMS.Family.quaternion_finite_all_iff}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.unitary_finite_all_iff, BMSZ.Theory.Paper.JAMS.Family.real_finite_zero_iff, BMSZ.Theory.Paper.JAMS.Family.quaternion_finite_zero_iff}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.unitary_finite_zero_iff}
+  \leanok
+  \uses{lem:jaf_operators, lem:jaf_derivative}
+  On all four rows $X$ is finite dimensional exactly for
+  $\ell(x)\leq 1$. Equivalently a witness has a nonzero finite Lie
+  piece. The same test works on each witness separately, including
+  the formulation by vanishing of all Lie generators.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For sufficiency choose a differentiating action as in
+  Lemma~\ref{lem:jaf_derivative}. The diagonal phase group or the
+  lifted compact subgroup in Lemma~\ref{lem:jaf_operators}
+  represents every operator. The latter has a countable base as a
+  subspace of the product of the matrix and scalar unit groups.
+  Apply the compact criterion, then the infinitesimal test in the
+  opposite direction.
+\end{proof}
+
+\begin{corollary}[The ranks that can support multiple rows]
+  \label{cor:jaf_small}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.definite_finite, BMSZ.Theory.Paper.JAMS.Family.definite_parameter, BMSZ.Theory.Paper.JAMS.Family.definite_zero_differential}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.real_multirow_rank, BMSZ.Theory.Paper.JAMS.Family.quaternion_multirow_rank, BMSZ.Theory.Paper.JAMS.Family.quaternion_rank_one_finite}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.quaternion_rank_one_zero, BMSZ.Theory.Paper.JAMS.Family.real_small_finite, BMSZ.Theory.Paper.JAMS.Family.quaternion_small_finite}
+  \leanok
+  \uses{thm:jaf_dimension, thm:jams_positive_scalars, thm:jams_definite_group}
+  Multiple rows require division-ring rank at least two on the
+  linear groups and both signs on the unitary groups. In the
+  excluded small or definite cases every special action is finite
+  dimensional and its Lie generators vanish.
+\end{corollary}
+\begin{proof}
+  \leanok
+  The real bound follows from the sum of the positive parts. At
+  quaternionic rank one the split center acts trivially for every
+  partition, so the norm-one subgroup suffices. At definite
+  signature use the whole compact group. Apply
+  Theorem~\ref{thm:jaf_dimension} in each case.
+\end{proof}

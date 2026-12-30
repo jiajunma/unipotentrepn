@@ -33,17 +33,6 @@ def combinedList : LocalData :=
     topFamilies := (familyList b hAtlas t h (actualChoices b) c).topFamilies
     characterFamilies := (familyList b hAtlas t h (actualChoices b) c).characterFamilies }
 
-/-- The core has no entries that require previously chosen flags. -/
-theorem combined_core (z : LocalAssumptions (combinedList b hAtlas t h c)) :
-    LocalAssumptions (core D) where
-  __ := z
-  primitive := vacant.primitive
-  smoothVectors := vacant.smoothVectors
-  characterIndependent _ e := z.characterIndependent _ (.inl e)
-  characterAdditive _ e := z.characterAdditive _ (.inl e)
-  familySchmidVilonen := vacant.familySchmidVilonen
-  topWavefront := vacant.topWavefront
-
 theorem no_comparison : (combinedList b hAtlas t h c).siegel = ∅ := rfl
 
 end BMSZ.Theory.GoodIntegral.Actual

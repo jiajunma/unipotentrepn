@@ -17,11 +17,9 @@ variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoi
 
 open SiegelRegistered (trim endpoint)
 open SiegelCriterion (empty)
-variable [LocalAssumptions (core D)]
-  (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
+variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
 
-omit [LocalAssumptions (core D)] in
 theorem Criteria.rallis (a : Criteria F) (i : Index (forms b).stages) : (F i).problem.Rallis := by
   have hi := a i
   split at hi
@@ -30,7 +28,6 @@ theorem Criteria.rallis (a : Criteria F) (i : Index (forms b).stages) : (F i).pr
 
 attribute [local instance] SiegelRegistered.assumptions
 
-omit [LocalAssumptions (core D)] in
 /-- The *only* two lists on which classical theorems are invoked in
 this statement both have empty Siegel entries. -/
 theorem empty_lists :

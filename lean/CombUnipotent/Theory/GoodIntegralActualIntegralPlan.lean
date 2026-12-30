@@ -17,8 +17,7 @@ attribute [local instance] SiegelRegistered.assumptions
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-variable [LocalAssumptions (core D)]
-  [LocalAssumptions (principalList b)]
+variable [LocalAssumptions (principalList b)]
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   [LocalAssumptions (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b)))]
 

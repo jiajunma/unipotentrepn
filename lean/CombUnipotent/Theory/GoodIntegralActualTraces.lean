@@ -67,7 +67,6 @@ theorem recoverHC (z : LocalAssumptions (smoothList b hAtlas t h c w)) :
 theorem theorem_2_1_smooth [a : LocalAssumptions (smoothList b hAtlas t h c w)] :
     let hc := recoverHC b hAtlas t h c w a
     let z := hc_recover b hAtlas t h c w hc
-    let _ := combined_core b hAtlas t h c z
     let _ := without_factors b hAtlas t h c z
     let _ := at_series b hAtlas t h c z
     let _ := at_characters b hAtlas t h c z

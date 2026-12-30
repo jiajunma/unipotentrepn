@@ -35,19 +35,17 @@ target modules below use the given target cover.
   \label{thm:ac_smooth_cycles}
   \lean{BMSZ.AC.Model.smooth_bounded, BMSZ.AC.Model.smooth_cycles}
   \leanok
-  \uses{thm:ac_av_sequence,thm:hw_smooth_projection,thm:ac_full_length,prop:ac_uniform_cycles}
-  Suppose $M$ has finite length and is bounded by $y$. Assume $x$
-  nonempty and the moment preimage inclusion of Lemma 8.5, with no
-  descent condition. Under the reverse implication of Lemma 8.2
-  supplied by the simple target witness, the compact-finite part $N$
+  \uses{thm:ac_av_sequence,thm:hw_smooth_projection,thm:ac_native_transfer,prop:ac_uniform_cycles}
+  Suppose $M$ has finite length and is bounded by $y$. Assume the
+  full moment preimage inclusion of Lemma 8.5. The compact-finite part $N$
   of the smooth lift and the kernel of $T\to N$ are $x$-bounded.
   For regular descent the symbol and cycle conclusions of the preceding
-  proposition apply to $T\to N$ without that witness or a choice of
-  integral.
+  proposition apply to $T\to N$ without choosing an integral.
 \end{theorem}
 \begin{proof}
   \leanok
-  The full algebraic bound applies to $T$. The first projection takes
+  Apply Theorem~\ref{thm:ac_native_transfer} in the chosen vacuum
+  coordinates to $T$. The first projection takes
   the class of $w\otimes v$ to the smooth class of
   $j(v)\otimes e(w)$. The annihilator variety of $T$ is the union
   of the varieties of its kernel and image. This proves both bounds.
@@ -58,14 +56,17 @@ target modules below use the given target cover.
 \begin{theorem}[Both maps in (10.2)]
   \label{thm:ac_integral_cycles}
   \lean{BMSZ.AC.Model.IntegralRead, BMSZ.AC.Model.read_of_projection}
+  \lean{BMSZ.AC.Model.integral_bounded}
   \lean{BMSZ.AC.Model.integral_cycles, BMSZ.AC.Model.regular_integral}
   \lean{BMSZ.AC.Model.convergent_cycles}
   \leanok
-  \uses{thm:hw_integral_projection,prop:ac_uniform_cycles,prop:ac_four_losses,thm:ac_av_sequence,thm:ac_full_length}
-  Assume regular descent, finite length and the source bound as above.
+  \uses{thm:hw_integral_projection,prop:ac_uniform_cycles,prop:ac_four_losses,thm:ac_av_sequence,thm:ac_full_length,thm:ac_native_transfer}
+  Assume finite length, the source bound and the full moment inclusion.
   Fix a contragredient pair and a continuous matrix integral $I$ for the
   specified Haar measure. Let $J$ be the compact-finite part of the
-  quotient by its left radical. In the complex orbit bundle groups
+  quotient by its left radical. Then $T,N,J$ and both kernels
+  satisfy the target annihilator bound.
+  For regular descent we also have in the complex orbit bundle groups
   \[
     0\preceq [J]\preceq [N]\preceq [T]\preceq u([M]).
   \]
@@ -81,8 +82,9 @@ target modules below use the given target cover.
   Their composite takes the same smooth tensor to its class modulo
   $\ker I$. Keep the continuous open quotient map inducing the
   second arrow. The union formula twice carries any annihilator
-  bound of the full lift to both quotients and both kernels. Its only
-  additional input is the simple target witness. Apply Proposition~\ref{prop:ac_uniform_cycles} to
+  bound of the full lift to both quotients and both kernels. The
+  preceding argument supplies that bound. For regular descent use
+  the regular moment inclusion. Apply Proposition~\ref{prop:ac_uniform_cycles} to
   precisely these maps. For a convergent pair first choose the
   integral and its estimates together, then use that same integral
   in the preceding argument. This includes the zero left quotient.

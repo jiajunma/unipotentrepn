@@ -24,7 +24,6 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (c : CycleDat
 /-- The analytic comparison is made before selecting a mixed parameter.
 For a compatible flag this specializes to the actual induced metric. -/
 def Conclusion : Prop :=
-    let _ := combined_core b hAtlas t h c z
     let _ := without_factors b hAtlas t h c z
     let _ := at_series b hAtlas t h c z
     let _ := at_characters b hAtlas t h c z
@@ -36,7 +35,6 @@ def Conclusion : Prop :=
     ∀ (k : Key) (d : Input (e.fixed b hAtlas t h F).siegel k), ResultAt b hAtlas t h F e k d
 
 theorem theorem_2_1_mixed : Conclusion b hAtlas t h c (z := z) := by
-  let _ := combined_core b hAtlas t h c z
   let _ := without_factors b hAtlas t h c z
   let _ := at_series b hAtlas t h c z
   let _ := at_characters b hAtlas t h c z

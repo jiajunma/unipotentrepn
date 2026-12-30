@@ -74,7 +74,6 @@ theorem theorem_2_1_transitions
     [a : LocalAssumptions (omitLengths (combinedList b hAtlas t h c))]
     (d : Edges (combinedList b hAtlas t h c)) :
     let z := from_edges a d
-    let _ := combined_core b hAtlas t h c z
     let _ := without_factors b hAtlas t h c z
     let _ := at_series b hAtlas t h c z
     let _ := at_characters b hAtlas t h c z

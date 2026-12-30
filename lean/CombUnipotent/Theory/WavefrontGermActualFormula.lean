@@ -15,8 +15,7 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-variable [LocalAssumptions (core D)]
-  (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
+variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
   (c : CharacterCycles b hAtlas t h F)
 open WavefrontRow.Incidence.Germs
@@ -29,7 +28,6 @@ def CompactTraces : Prop :=
   ∀ z : Available b hAtlas t h F, ∃ μ : ProductMeasure (F z.val).u (w z),
     ∀ j, SmoothTraces (base b hAtlas t h F z.val) (F z.val).u z.prop (w z) μ j
 
-omit [LocalAssumptions (core D)] in
 theorem induced_formula (tr : CompactTraces b hAtlas t h F w)
     (R : ScopedCharacter) (hr : R ∈ germSet b hAtlas t h F c w) : R.p.Formula := by
   obtain ⟨z,f,rfl⟩ := hr

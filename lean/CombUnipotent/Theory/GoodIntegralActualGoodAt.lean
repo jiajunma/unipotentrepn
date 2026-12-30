@@ -23,7 +23,6 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (c : CycleDat
 /-- A good parameter on the specified catalog and all the integral
 conclusions at this parameter. -/
 def ConclusionAt : Prop :=
-    let _ := combined_core b hAtlas t h c z
     let _ := without_factors b hAtlas t h c z
     let _ := at_series b hAtlas t h c z
     let _ := at_characters b hAtlas t h c z
@@ -34,10 +33,8 @@ def ConclusionAt : Prop :=
     e.Measured b hAtlas t h F ∧ ResultAt b hAtlas t h F e k
 
 theorem conclusion_at
-    (p : let _ := combined_core b hAtlas t h c z
-         (forms b).Wall (registered b hAtlas) k) :
+    (p : (forms b).Wall (registered b hAtlas) k) :
     ConclusionAt b hAtlas t h c k := by
-  let _ := combined_core b hAtlas t h c z
   let _ := without_factors b hAtlas t h c z
   let _ := at_series b hAtlas t h c z
   let _ := at_characters b hAtlas t h c z

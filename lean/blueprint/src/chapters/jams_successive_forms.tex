@@ -1,0 +1,161 @@
+\chapter{Successive forms on the two blocks}
+\label{chap:jams_successive_forms}
+
+For issue \#621 take disjoint injections $a,b$ of sets of sizes $p,q$
+into the matrix indices. The entries $E$ act by continuous linear
+operators and satisfy the matrix commutation relations. Write
+$D=\sum_i E_{a_i,a_i}$, $R_{ij}=E_{a_i,b_j}$ and $F_{ij}=E_{b_j,a_i}$.
+The other block has trace $-D$. Assume the shifted minors of
+Theorem~\ref{thm:jams_block_polynomials}. Forms are conjugate linear
+in the first variable. The algebraic argument permits empty blocks.
+
+\begin{definition}[Normalization at each weight]
+  \label{def:jsf_weights}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.ladderWeight, BMSZ.Theory.Paper.JAMS.Minimal.ladderFactor, BMSZ.Theory.Paper.JAMS.Minimal.lowerForm}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.ladderForm, BMSZ.Theory.Paper.JAMS.Minimal.LadderLevel}
+  \leanok
+  Put $r=\max(p,q)/2$, $w_k=r+k$ and
+  $c_k=(w_k-p/2)(w_k-q/2)$. Set
+  \[
+    L(B)(x,y)=\sum_{i,j} B(F_{ij}x,F_{ij}y),\qquad
+    B_{k+1}=c_{k+1}^{-1}L(B_k).
+  \]
+  At level $k$ we require continuity, nonnegativity on the diagonal,
+  $B_k(x,Dy)=w_k B_k(x,y)$ and adjointness of each within-block
+  entry to its transpose for $B_k$.
+\end{definition}
+
+\begin{lemma}[Signs and pullbacks]
+  \label{lem:jsf_factors}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.ladder_factor_cast, BMSZ.Theory.Paper.JAMS.Minimal.ladder_factor_difference, BMSZ.Theory.Paper.JAMS.Minimal.ladder_factor_zero}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.ladder_form_succ, BMSZ.Theory.Paper.JAMS.Minimal.ladder_form_zero, BMSZ.Theory.Paper.JAMS.Minimal.ladder_weight_succ}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.ladder_weight_zero, BMSZ.Theory.Paper.JAMS.Minimal.lower_form_apply, BMSZ.Theory.Paper.JAMS.Minimal.lower_form_nonnegative}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.normalized_form_continuous, BMSZ.Theory.Paper.JAMS.Minimal.ladder_factor_pos, BMSZ.Theory.Paper.JAMS.Minimal.lower_form_continuous}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.normalized_form_nonnegative, BMSZ.Theory.Paper.JAMS.Minimal.ladder_factor_cancel, BMSZ.Theory.Paper.JAMS.Minimal.ladder_factor_recurrence}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.ladder_form_recover, BMSZ.Theory.Paper.JAMS.Minimal.ladder_normalization}
+  \leanok
+  \uses{def:jsf_weights}
+  We have $c_0=0$, $c_{k+1}>0$ and
+  $c_{k+1}B_{k+1}=L(B_k)$. Further,
+  $c_{k+1}-c_k=2w_k+1-(p+q)/2$. Each step preserves continuity
+  and nonnegativity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At level zero one factor vanishes. Both are strictly positive
+  after adding any positive integer to $r$. Expand the product
+  at $w_k+1$ and cancel the nonzero factor in the recursion.
+  Pullback by each continuous entry, finite addition and
+  multiplication by a positive scalar preserve the two properties.
+\end{proof}
+
+\begin{lemma}[Entry commutators]
+  \label{lem:jsf_brackets}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.lower_left_apply, BMSZ.Theory.Paper.JAMS.Minimal.lower_left_entry, BMSZ.Theory.Paper.JAMS.Minimal.lower_lower_entry}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.lower_product_bracket, BMSZ.Theory.Paper.JAMS.Minimal.lower_product_shift, BMSZ.Theory.Paper.JAMS.Minimal.lower_raise_entry}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.lower_right_apply, BMSZ.Theory.Paper.JAMS.Minimal.lower_right_entry, BMSZ.Theory.Paper.JAMS.Minimal.lower_trace_apply}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.lower_trace_entry, BMSZ.Theory.Paper.JAMS.Minimal.raise_trace_entry, BMSZ.Theory.Paper.JAMS.Minimal.lower_raise_apply}
+  \leanok
+  The $F$ entries commute with one another, $F_{ij}D=(D+1)F_{ij}$
+  and $[D,R_{ij}]=R_{ij}$. The mixed bracket is
+  \[
+    [F_{ij},R_{uv}]=
+    \delta_{iu} E_{b_j,b_v}-\delta_{vj} E_{a_u,a_i}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute the two index maps in the matrix brackets.
+  Disjointness eliminates the mixed equalities of indices.
+  Injectivity reduces the remaining equalities to those within
+  each index set. Summing the diagonal brackets gives the two
+  trace identities. The product rule then gives the corresponding
+  shifts for products.
+\end{proof}
+
+\begin{lemma}[Propagation within the blocks]
+  \label{lem:jsf_compact}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.ladder_shifted_weight, BMSZ.Theory.Paper.JAMS.Minimal.ladder_trace_adjoint, BMSZ.Theory.Paper.JAMS.Minimal.left_defect_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.lower_entry_weight, BMSZ.Theory.Paper.JAMS.Minimal.lower_form_weight, BMSZ.Theory.Paper.JAMS.Minimal.normalized_block_adjoint}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.normalized_block_weight, BMSZ.Theory.Paper.JAMS.Minimal.right_compact_defect, BMSZ.Theory.Paper.JAMS.Minimal.right_defect_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.left_compact_defect, BMSZ.Theory.Paper.JAMS.Minimal.lower_raise_adjoint, BMSZ.Theory.Paper.JAMS.Minimal.ladder_continuous}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.ladder_first_trace_weight, BMSZ.Theory.Paper.JAMS.Minimal.ladder_level_zero, BMSZ.Theory.Paper.JAMS.Minimal.ladder_nonnegative}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.lower_left_adjoint, BMSZ.Theory.Paper.JAMS.Minimal.lower_right_adjoint, BMSZ.Theory.Paper.JAMS.Minimal.ladder_weight}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.ladder_left_adjoint, BMSZ.Theory.Paper.JAMS.Minimal.ladder_level_of_adjoints, BMSZ.Theory.Paper.JAMS.Minimal.ladder_opposite_weight}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.ladder_right_adjoint, BMSZ.Theory.Paper.JAMS.Minimal.ladder_levels}
+  \leanok
+  \uses{lem:jsf_brackets,lem:jsf_factors}
+  If $B_0$ satisfies the requirements at level zero, $B_k$
+  satisfies them at level $k$. The second block has weight $-w_k$.
+  In particular the adjoint of $[F_{ij},R_{uv}]$ is
+  $[F_{uv},R_{ij}]$ for every $B_k$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Move $D$ past each $F_{ij}$ to increase the weight by one.
+  For the first compact block, commuting an entry through the two
+  pullbacks produces two terms with a single selected row index.
+  After summing over this index they cancel by transposition.
+  The corresponding sum over the column index cancels the terms
+  for the other block. Normalization preserves both identities.
+  Induct on $k$, use the opposite trace equality, and apply the
+  two adjoints to the mixed bracket displayed above.
+\end{proof}
+
+\begin{lemma}[The ordered product]
+  \label{lem:jsf_polynomial}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.ladder_polynomial, BMSZ.Theory.Paper.JAMS.Minimal.ladder_polynomial_succ, BMSZ.Theory.Paper.JAMS.Minimal.ladder_polynomial_value}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.lower_bracket_form_sum, BMSZ.Theory.Paper.JAMS.Minimal.lower_bracket_sum, BMSZ.Theory.Paper.JAMS.Minimal.lower_polynomial_shift}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.ladder_lower_value, BMSZ.Theory.Paper.JAMS.Minimal.ladder_operator_value, BMSZ.Theory.Paper.JAMS.Minimal.lower_commutator_value}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.lower_cross_bracket}
+  \leanok
+  \uses{thm:jams_block_polynomials,lem:jsf_compact}
+  For $T=\sum_{ij}R_{ij}F_{ij}$, we have
+  \[
+  B_k(x,Ty)=-c_k B_k(x,y),\qquad
+  B_k(x,F_{uv}Ty)=-c_{k+1}B_k(x,F_{uv}y).
+  \]
+  Thus the sum of $B_k([F_{ij},R_{uv}]x,F_{ij}y)$ over $i,j$
+  is $(c_k-c_{k+1})B_k(x,F_{uv}y)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The shifted minors give $T=-(D-p/2)(D-q/2)$, with scalars
+  acting by multiples of the identity. Evaluate at $w_k$ in the
+  second variable. Passing $F_{uv}$ through the two factors
+  replaces $w_k$ by $w_k+1$. Move the bracket to the second
+  variable by the compact adjoints. Commutativity of the $F$
+  entries identifies the resulting operator with $[F_{uv},T]$.
+\end{proof}
+
+\begin{theorem}[Successive forms and the cross adjoint]
+  \label{thm:jams_successive_forms}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.lower_form_cross_step, BMSZ.Theory.Paper.JAMS.Minimal.lower_form_cross_zero, BMSZ.Theory.Paper.JAMS.Minimal.lower_form_split}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.lower_form_cross_sum_base, BMSZ.Theory.Paper.JAMS.Minimal.lower_form_cross_sum_succ, BMSZ.Theory.Paper.JAMS.Minimal.ladder_cross_reverse}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.ladder_cross_step, BMSZ.Theory.Paper.JAMS.Minimal.ladder_cross, BMSZ.Theory.Paper.JAMS.Minimal.successive_forms}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.successive_forms_reverse}
+  \leanok
+  \uses{lem:jsf_polynomial,lem:jsf_compact}
+  Suppose $B_0$ satisfies the requirements at level zero and
+  $B_0(x,R_{uv}y)=0$ for every $u,v,x,y$. All levels satisfy
+  their requirements. For every $k\geq 0$,
+  \[
+    B_{k+1}(R_{uv}x,y)=-B_k(x,F_{uv}y),\qquad
+    B_{k+1}(x,R_{uv}y)=-B_k(F_{uv}x,y).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Expand $c_{k+1}B_{k+1}(R_{uv}x,y)$ and commute $R_{uv}$
+  to the left of $F_{ij}$. The bracket sum is given by
+  Lemma~\ref{lem:jsf_polynomial}. The remaining sum is
+  $-c_k B_k(x,F_{uv}y)$. Indeed, at $k=0$ it vanishes by the
+  initial condition and Hermitian symmetry, and $c_0=0$.
+  At the next levels apply the preceding cross identity to each
+  summand, commute $F_{uv}$ with $F_{ij}$ and recover the normalized
+  form. Adding the two terms and dividing by $c_{k+1}$ proves the
+  first formula by induction. Hermitian symmetry gives the second.
+\end{proof}
+
+Issue \#598 treats the choice of the starting form. Summability
+and passage to the action of the group are separate questions.

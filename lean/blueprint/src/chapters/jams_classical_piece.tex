@@ -1,0 +1,120 @@
+\chapter{Finite Lie subspaces on the six classical rows}
+\label{chap:jams_classical_piece}
+
+In issue \#659 let $s$ be a signature of dimension $n$, let $\lambda$
+be a valid dual partition of the prescribed size and let $P_s$
+denote the principal rows in its dual type. Write $C$ for the condition
+\[
+  \lambda=P_s \quad\text{and}\quad (s\text{ is not metaplectic or }n=0).
+\]
+The sign of the quadratic scalar detects this condition, even on the
+orthogonal plane.
+
+\begin{definition}[A finite Lie subspace]
+  \label{def:jco_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.FormFinitePiece, BMSZ.Theory.Paper.JAMS.Family.ClassicalFinitePiece}
+  \leanok
+  For a module $d$ over the enveloping algebra, require a nonzero
+  finite-dimensional complex subspace stable under all Lie generators.
+  For an action $X$ require this property for one adapted basis and
+  a corresponding derivative satisfying the annihilator test in (2.2).
+\end{definition}
+
+\begin{lemma}[Scalar and parameter]
+  \label{lem:jco_parameter}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.form_piece_scalar_sign, BMSZ.Theory.Paper.JAMS.Family.orthogonal_small_scalar, BMSZ.Theory.Paper.JAMS.Family.classical_scalar_nonpositive}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_scalar_extremal, BMSZ.Theory.Paper.JAMS.Family.classical_scalar_zero_iff, BMSZ.Theory.Paper.JAMS.Family.classical_scalar_negative_iff}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_witness_scalar, BMSZ.Theory.Paper.JAMS.Family.classical_piece_parameter, BMSZ.Theory.Paper.JAMS.Family.classical_orthogonal_plane}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_other_quadratic_injective, BMSZ.Theory.Paper.JAMS.Family.classical_other_quadratic_surjective, BMSZ.Theory.Paper.JAMS.Family.classical_other_bijective}
+  \leanok
+  \uses{def:jco_piece, thm:jcp_sign, thm:jcq_scalar, thm:jcs_rigid}
+  The quadratic scalar has nonpositive real part. Its real part is
+  nonnegative exactly under $C$, when the scalar is zero. For a
+  module satisfying the annihilator test a finite Lie subspace forces
+  $C$. This condition holds on the orthogonal plane for every valid
+  parameter. Outside $C$ the scalar has strictly negative real part
+  and the ordered quadratic element acts bijectively.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute the scalar of Theorem~\ref{thm:jcq_scalar} and apply
+  the sharp norm comparison in Theorem~\ref{thm:jcs_rigid}. On a
+  finite Lie subspace apply Theorem~\ref{thm:jcp_sign} unless the
+  Lie algebra is the orthogonal plane. For orthogonal dimension at
+  most two the squared norm of twice rho vanishes, so the required
+  lower bound follows from the sum of squares itself. When $C$ fails,
+  multiplication by the reciprocal scalar gives the inverse.
+\end{proof}
+
+\begin{proposition}[Modules at the given character]
+  \label{prop:jco_character}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.form_piece_top, BMSZ.Theory.Paper.JAMS.Family.form_piece_of_zero, BMSZ.Theory.Paper.JAMS.Family.zero_dimension_weight}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_zero_weight_action, BMSZ.Theory.Paper.JAMS.Family.classical_parameter_weight_zero, BMSZ.Theory.Paper.JAMS.Family.classical_zero_weight_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_module_piece_iff, BMSZ.Theory.Paper.JAMS.Family.classical_generator_iff, BMSZ.Theory.Paper.JAMS.Family.classical_other_no_module_piece}
+  \leanok
+  \uses{lem:jco_parameter, thm:jpc_criterion}
+  On a nonzero module satisfying the annihilator test, existence of a
+  finite Lie subspace and vanishing of every Lie generator are each
+  equivalent to $C$. For a zero weight the test itself is equivalent
+  to vanishing of the generators.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Under $C$ use the principal weight computation or the empty sum in
+  dimension zero. The zero weight identifies the annihilator with the
+  augmentation ideal. The span of any nonzero vector then gives a
+  finite Lie subspace. Conversely apply Lemma~\ref{lem:jco_parameter}.
+  A nonzero finite-dimensional module also supplies its whole space.
+\end{proof}
+
+\begin{theorem}[Finite dimension on the given action]
+  \label{thm:jco_finite}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_killed_each_derivative, BMSZ.Theory.Paper.JAMS.Family.classical_piece_subspace, BMSZ.Theory.Paper.JAMS.Family.classical_special_parameter}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_weight_iff, BMSZ.Theory.Paper.JAMS.Family.classical_piece_of_finite, BMSZ.Theory.Paper.JAMS.Family.classical_finite_each_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_special_finite_character, BMSZ.Theory.Paper.JAMS.Family.classical_parameter_piece, BMSZ.Theory.Paper.JAMS.Family.classical_finite_iff}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_piece_iff, BMSZ.Theory.Paper.JAMS.Family.classical_any_piece_iff, BMSZ.Theory.Paper.JAMS.Family.classical_any_trivial_iff}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_finite_piece_iff, BMSZ.Theory.Paper.JAMS.Family.classical_scalar_finite_iff, BMSZ.Theory.Paper.JAMS.Family.principal_classical_finite}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_parameter_finite, BMSZ.Theory.Paper.JAMS.Family.classical_parameter_unitary, BMSZ.Theory.Paper.JAMS.Family.classical_piece_unitary}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_finite_unitary, BMSZ.Theory.Paper.JAMS.Family.classical_plane_unitary}
+  \leanok
+  \uses{prop:jco_character, thm:jcd_standard, thm:jpc_unitary}
+  For a special action $X$, finite dimension, existence of a finite
+  Lie subspace, vanishing of the quadratic scalar, vanishing of the
+  weight and $C$ are equivalent. The test holds for every derivative
+  in an adapted basis. In each such witness the generators vanish
+  exactly in the finite-dimensional case. These actions are unitary
+  in the sense of Theorem 2.1, including the orthogonal plane.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Transport (2.2) to the adapted basis and use uniqueness of the
+  derivative. Simplicity supplies a nonzero space. A finite action
+  supplies a finite Lie subspace in each witness, and one such
+  subspace gives $C$ by Proposition~\ref{prop:jco_character}.
+  For the converse use Theorem~\ref{thm:jcd_standard} with the zero
+  differential and Theorem~\ref{thm:jpc_unitary} for the principal
+  case. In dimension zero use compactness directly.
+\end{proof}
+
+\begin{corollary}[Remaining classical assertion]
+  \label{cor:jco_reduction}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.rank_zero_of_dim_zero, BMSZ.Theory.Paper.JAMS.Family.classical_rank_zero_piece, BMSZ.Theory.Paper.JAMS.Family.classical_rank_zero_parameter}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_rank_zero_trivial, BMSZ.Theory.Paper.JAMS.Family.classical_other_no_piece, BMSZ.Theory.Paper.JAMS.Family.classical_infinite_iff}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_metaplectic_infinite, BMSZ.Theory.Paper.JAMS.Family.classical_nonprincipal_infinite, BMSZ.Theory.Paper.JAMS.Family.classical_other_rank_positive}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_iff_without_piece, BMSZ.Theory.Paper.JAMS.Family.classical_iff_infinite}
+  \leanok
+  \uses{thm:jco_finite}
+  Outside $C$ the real rank is positive, the space is infinite
+  dimensional and there is no finite Lie subspace. This includes
+  every positive-dimensional metaplectic case. Issue \#322 is
+  equivalent to unitarity for positive real rank with no finite
+  Lie subspace, or with infinite-dimensional space.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Real rank zero gives finite dimension by compactness and hence a
+  trivial derivative. For each formulation restrict the full assertion
+  in one direction. In the other direction split according to the
+  stated condition and apply Theorem~\ref{thm:jco_finite} to the
+  finite case.
+\end{proof}

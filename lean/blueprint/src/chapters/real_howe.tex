@@ -1436,6 +1436,92 @@ Casselman--Wallach source in the target smooth category.
   every unitary character line is a twist of the trivial line.
 \end{proof}
 
+\subsection{Closed chains on the determinant kernel}
+
+\begin{lemma}[Two coordinates of a closed invariant relation]
+  \label{lem:hw_pair_chains}
+  \lean{BMSZ.Howe.SmoothTower.Restriction.first_projection_closed, BMSZ.Howe.SmoothTower.Restriction.projected, BMSZ.Howe.SmoothTower.Restriction.vertical, BMSZ.Howe.SmoothTower.Restriction.strict_coordinates, BMSZ.Howe.SmoothTower.Restriction.chains_of_coordinates, BMSZ.Howe.SmoothTower.Restriction.paired_chains}
+  \leanok
+  \uses{thm:hw_strict,lem:hw_head}
+  Let $E$ and $F$ be Casselman--Wallach representations of the
+  same classical cover. The closed invariant subspaces of $E\times F$
+  satisfy both chain conditions. For each such subspace $L$ use
+  \[
+    P_L=\operatorname{pr}_1 L,\qquad Q_L=\{y\in F\mid(0,y)\in L\}.
+  \]
+  For a strict inclusion the first coordinate increases strictly
+  or stays fixed while the second increases strictly.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Both coordinates are invariant. The second is closed by continuity.
+  The product and its closed invariant subspace $L$ are smooth of
+  moderate growth. Thus Theorem~\ref{thm:hw_strict} applied to
+  $L\to E$ gives closedness of $P_L$ even when $F$ is only smooth
+  of moderate growth. In particular every compact finite vector in
+  the closure already lifts. If $L\subset N$ and $P_L=P_N$, lift
+  the first coordinate of $(x,y)\in N$ to $(x,z)\in L$. Then
+  $y-z\in Q_N$. If $Q_N\subseteq Q_L$ too, adding $(0,y-z)$ shows
+  $(x,y)\in L$. This proves the strict comparison. For both orders
+  pull back the well-founded lexicographic relation from the two
+  lattices of closed full-group subrepresentations.
+\end{proof}
+
+\begin{theorem}[Restriction to a sign kernel]
+  \label{thm:hw_sign_kernel}
+  \lean{BMSZ.Howe.SmoothTower.Restriction.surjective_chains, BMSZ.Howe.SmoothTower.Restriction.sign_pair_stable, BMSZ.Howe.SmoothTower.Restriction.diagonal_test, BMSZ.Howe.SmoothTower.Restriction.relation, BMSZ.Howe.SmoothTower.Restriction.relation_strict, BMSZ.Howe.SmoothTower.restricted_chains}
+  \leanok
+  \uses{lem:hw_pair_chains,lem:native_twist}
+  Let $X$ be a Casselman--Wallach representation of a classical
+  cover $G$ with its given cover data. If $i:H\to G$ is onto, or
+  has image the kernel of a continuous sign $\epsilon$ on $G$,
+  every ascending or descending chain of closed invariant
+  subspaces of $i^*X$ stabilizes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For a surjection every group element has a preimage, so the
+  subspace lattice is unchanged. Otherwise choose $r$ of sign $-1$.
+  The twist $\epsilon X$ is Casselman--Wallach. Send $M$ to
+  the closed subspace of $X\times\epsilon X$ given by
+  \[
+       x+y\in M,\qquad X(r)(x-y)\in M.
+  \]
+  Even elements preserve $M$. If $a$ is odd, then $ar^{-1}$ is
+  even, so $X(a)(x-y)\in M$. Under an even $g$ the tests become
+  $X(g)(x+y)$ and $X(rg)(x-y)$. Under an odd $g$ they become
+  $X(g)(x-y)$ and $X(rg)(x+y)$. Both pairs belong to $M\times M$.
+  This construction preserves inclusion, and testing $(x,x)$
+  recovers $x\in M$ since $2$ is invertible. Strict inclusion
+  therefore passes to the preceding lemma.
+\end{proof}
+
+\begin{corollary}[The orthogonal chart in Counting, Proposition 9.3]
+  \label{cor:hw_special_chains}
+  \lean{BMSZ.Howe.SmoothTower.Restriction.orthogonal_odd, BMSZ.Howe.SmoothTower.Restriction.empty_D_full, BMSZ.Howe.SmoothTower.Restriction.specialMap_range, BMSZ.Howe.SmoothTower.special_chains, BMSZ.Howe.SmoothTower.specialMap_chains, BMSZ.Howe.SmoothTower.specialMap_subobject, BMSZ.Howe.SmoothTower.special_piece_chains}
+  \leanok
+  \uses{thm:hw_sign_kernel,lem:ss_directions,lem:hw_generated_series}
+  In types $B$ and $D$ the pullback along the special subgroup
+  map satisfies both chain conditions whenever the action in
+  the full stage coordinates is Casselman--Wallach. This holds
+  for every closed subrepresentation and every prescribed direct
+  summand. Identifying the induced objects of the character block
+  and proving irreducibility remain separate requirements.
+\end{corollary}
+\begin{proof}
+  \leanok
+  For type $B$ or a nonempty type $D$ stage, the lift of a real
+  reflection has determinant $-1$ by Lemma~\ref{lem:ss_directions}.
+  For an empty type $D$ stage the defining dimension is zero,
+  every determinant is one and the inclusion is onto. The chart
+  isomorphism maps the special subgroup onto the kernel of the
+  determinant transported along its inverse. Apply the theorem
+  before the coordinate change. A closed equivariant embedding
+  preserves closedness and strict inclusions of subspaces by taking
+  images. The projection of a prescribed summand is a continuous
+  left inverse of its inclusion and hence gives such an embedding.
+\end{proof}
+
 \begin{theorem}[Joint quotients and central transfer on the combined list]
   \label{thm:hw_combined}
   \lean{BMSZ.Theory.GoodIntegral.Actual.Transfers, BMSZ.Theory.GoodIntegral.Actual.combined_joint}

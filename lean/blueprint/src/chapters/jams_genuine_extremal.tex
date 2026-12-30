@@ -1,0 +1,127 @@
+\chapter{The compact extremal form on the determinant cover}
+\label{chap:jams_genuine_extremal}
+
+Issue \#598 concerns the dual parameter $[N-1,1]$ in total size
+$N=p+q\geq3$. Use the action $X$ and the differential $d$ in
+(2.2). Write $E_{ij}$ for the image of a matrix generator,
+$a,b$ for the reindexed first and second blocks, and $D$ for the
+first block trace. Set $r=\max(p,q)/2$.
+
+\begin{lemma}[The two block traces on the given space]
+  \label{lem:jef_traces}
+  \lean{BMSZ.Theory.Paper.JAMS.signed_block_indices, BMSZ.Theory.Paper.JAMS.signed_diagonal_sum, BMSZ.Theory.Paper.JAMS.signed_trace_value}
+  \lean{BMSZ.Theory.Paper.JAMS.signed_diagonal_zero, BMSZ.Theory.Paper.JAMS.signed_opposite_trace, BMSZ.Theory.Paper.JAMS.signed_minor_data}
+  \lean{BMSZ.Theory.Paper.JAMS.signed_trace_inputs}
+  \leanok
+  \uses{thm:jmk_transfer}
+  On the nonzero space satisfying the annihilator condition,
+  the two injections have disjoint images. The entries satisfy
+  the matrix brackets and shifted minors, and the second block
+  trace equals $-D$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Split the diagonal sum along the equivalence of the disjoint
+  union with the full index set. Its first summand is $D$. The
+  trace of the differential is zero at this parameter. Apply
+  Theorem~\ref{thm:jmk_transfer} for the minors and use the
+  algebra homomorphism for the brackets.
+\end{proof}
+
+\begin{lemma}[Continuity of entries]
+  \label{lem:jef_entries}
+  \lean{BMSZ.Theory.Paper.JAMS.weak_entry_slope, BMSZ.Theory.Paper.JAMS.weak_entry_limit_continuous, BMSZ.Theory.Paper.JAMS.weak_entry_functional}
+  \lean{BMSZ.Theory.Paper.JAMS.weak_entry_closed_graph, BMSZ.Theory.Paper.JAMS.signed_weak_operator, BMSZ.Theory.Paper.JAMS.matrix_continuous_on_direction}
+  \lean{BMSZ.Theory.Paper.JAMS.matrix_continuous_of_span, BMSZ.Theory.Paper.JAMS.signed_matrix_continuous, BMSZ.Theory.Paper.JAMS.signed_entries_continuous}
+  \lean{BMSZ.Theory.Paper.JAMS.signed_differential_continuous}
+  \leanok
+  Every $E_{ij}$ acts continuously on the original space.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $H$ be a weak velocity of $U(t)$. For any continuous
+  functional $L$ the continuous linear functionals
+  $t^{-1}(L\circ U(t)-L)$ converge pointwise to $L\circ H$.
+  The complete first countable polynormable space is Baire,
+  so uniform boundedness gives continuity of the limit.
+  Separation by the continuous dual closes the graph of $H$.
+  The closed graph theorem gives continuity. The signed velocities
+  span the complex matrix algebra, so the result extends by
+  linear combinations to every entry.
+\end{proof}
+
+\begin{lemma}[Compact adjoints on both blocks]
+  \label{lem:jef_adjoint}
+  \lean{BMSZ.Theory.Paper.JAMS.signed_compact_skew, BMSZ.Theory.Paper.JAMS.signed_real_entry_matrix, BMSZ.Theory.Paper.JAMS.signed_imaginary_entry_matrix}
+  \lean{BMSZ.Theory.Paper.JAMS.signed_real_entry_skew, BMSZ.Theory.Paper.JAMS.signed_imaginary_entry_skew, BMSZ.Theory.Paper.JAMS.adjoint_of_two_skews}
+  \lean{BMSZ.Theory.Paper.JAMS.signed_same_sign_adjoints, BMSZ.Theory.Paper.JAMS.signed_left_adjoints, BMSZ.Theory.Paper.JAMS.signed_right_adjoints}
+  \lean{BMSZ.Theory.Paper.JAMS.signed_compact_adjoints}
+  \leanok
+  \uses{lem:jams_compact_weak_skew}
+  For every continuous compact-invariant positive semidefinite
+  form the adjoint of a within-block entry is its transpose.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For same-sign indices, the matrices of $E_{ij}-E_{ji}$ and
+  $\sqrt{-1}(E_{ij}+E_{ji})$ are skew Hermitian and commute with
+  the signature matrix. Their lifted paths lie in the compact
+  subgroup. Apply the weak skew identity to both paths.
+  Taking their two linear combinations, with conjugation in
+  the first variable, gives the transposed adjoint on either block.
+\end{proof}
+
+\begin{lemma}[A form at each dual weight]
+  \label{lem:jef_modes}
+  \lean{BMSZ.Theory.Paper.JAMS.signed_compact_joint, BMSZ.Theory.Paper.JAMS.signed_dual_mode, BMSZ.Theory.Paper.JAMS.signed_average_mode}
+  \lean{BMSZ.Theory.Paper.JAMS.signed_mode_supply, BMSZ.Theory.Paper.JAMS.signed_dual_forms, BMSZ.Theory.Paper.JAMS.dual_weight_of_form}
+  \leanok
+  \uses{thm:jams_unitary_block_mode,thm:jams_compact_weight,lem:jef_adjoint}
+  At least one real dual weight of $D$ occurs. For every such
+  weight $t$ there is a compact-invariant continuous positive
+  semidefinite form $B$, positive at some diagonal value, with
+  $B(x,Dy)=tB(x,y)$ and both compact adjoints.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The lifted first circle supplies a nonzero dual weight and
+  $D$ commutes with the compact action. The orbit maps give
+  joint continuity on the compact subgroup. Average the square
+  of a nonzero continuous functional of weight $t$ and use
+  Lemma~\ref{lem:jef_adjoint}. Conversely, a nonzero row of a
+  continuous form of this weight is a continuous dual weight vector.
+\end{proof}
+
+\begin{theorem}[The two possible endpoints]
+  \label{thm:jams_genuine_extremal}
+  \lean{BMSZ.Theory.Paper.JAMS.form_gap_of_dual_weights, BMSZ.Theory.Paper.JAMS.dual_extremal_sign, BMSZ.Theory.Paper.JAMS.form_endpoint_vanishes}
+  \lean{BMSZ.Theory.Paper.JAMS.form_negative_to_opposite, BMSZ.Theory.Paper.JAMS.extremal_form_from_modes, BMSZ.Theory.Paper.JAMS.signed_initial_form}
+  \lean{BMSZ.Theory.Paper.JAMS.genuine_extremal_form}
+  \leanok
+  \uses{lem:jef_traces,lem:jef_entries,lem:jef_modes,thm:jams_block_gap,thm:jams_extremal_weight}
+  For a genuine special action on the determinant cover there is
+  a form as in Lemma~\ref{lem:jef_modes} on the same differential.
+  One of the following pairs of identities holds for every
+  $i,j,x,y$.
+  \[
+  \begin{aligned}
+  B(x,Dy)&= rB(x,y), & B(x,E_{a_i,b_j}y)&=0,\\
+  B(x,Dy)&=-rB(x,y), & B(x,E_{b_j,a_i}y)&=0.
+  \end{aligned}
+  \]
+  The second case gives weight $r$ for the second block trace.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the block gap to every form from Lemma~\ref{lem:jef_modes}.
+  Every real dual weight $t$ has $|t|\geq r$. Descent gives one
+  of $r,-r$ and averaging there preserves compact invariance.
+  At $r$, the indicated off-block entry in a nonzero row would
+  give the forbidden shifted dual weight. This applies to every
+  row since the entries are continuous. At $-r$, exchange the
+  blocks and use the opposite trace and its reversed gap.
+\end{proof}
+
+This gives the initial data for Theorem~\ref{thm:jams_successive_forms}.
+The integral estimates, convergence and full group invariance are
+separate steps.

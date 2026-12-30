@@ -32,8 +32,7 @@ theorem theorem_2_1_at_expansions [a : LocalAssumptions (expansionList b hAtlas 
 theorem expansion_support {P : ClassicalGroup.Family.SiegelProblem}
     (e : P ∈ (expansionList b hAtlas t h c w r).scalarSeries) :
     P.s = .B ∨ (P.s = .D ∧ P.xs.sum ≠ 2) := by
-  obtain ⟨_,hp⟩ := e
-  exact orthogonal_only hp.2
+  exact scalar_support b hAtlas t h c e
 
 /-- Only non-elementary orthogonal rows can require compact transitions. -/
 theorem from_expansions (a : LocalAssumptions (omitLengths (expansionList b hAtlas t h c w r)))

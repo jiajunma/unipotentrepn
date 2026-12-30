@@ -22,7 +22,6 @@ variable [z : LocalAssumptions (combinedList b hAtlas t h c)]
 
 /-- The sole external instance is indexed before one invokes any of its fields. -/
 theorem theorem_2_1_local :
-    let _ := combined_core b hAtlas t h c z
     let _ := without_factors b hAtlas t h c z
     let _ := at_series b hAtlas t h c z
     let _ := at_characters b hAtlas t h c z
@@ -31,7 +30,6 @@ theorem theorem_2_1_local :
     let e := Assembly.of_all_characters b hAtlas t h F (endpoint_group b) (on_families b hAtlas t h c)
     UpperHaar b ∧ (∀ i, LowerHaar (F i).problem) ∧ (∀ i, (F i).problem.Rallis) ∧
     e.Measured b hAtlas t h F ∧ e.Conclusion b hAtlas t h F := by
-  let _ := combined_core b hAtlas t h c z
   let _ := without_factors b hAtlas t h c z
   let _ := at_series b hAtlas t h c z
   let _ := at_characters b hAtlas t h c z
