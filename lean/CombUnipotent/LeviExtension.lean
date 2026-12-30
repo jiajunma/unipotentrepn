@@ -1043,3 +1043,8 @@ import CombUnipotent.LeviExtension.PathSectionIdentity
 import CombUnipotent.LeviExtension.PathSectionGraph
 import CombUnipotent.LeviExtension.PathGraphUnique
 import CombUnipotent.LeviExtension.PathGraphExistence
+import CombUnipotent.LeviExtension.PathGraphSeparate
+import CombUnipotent.LeviExtension.PathGraphMap
+import CombUnipotent.LeviExtension.PathGraphInjective
+import CombUnipotent.LeviExtension.PathGraphEquiv
+import CombUnipotent.LeviExtension.PathGraphCoverage
