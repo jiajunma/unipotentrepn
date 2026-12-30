@@ -6613,6 +6613,7 @@ import CombUnipotent.Howe.CenterIndexedProjection
 import CombUnipotent.Howe.SymbolSeparation
 import CombUnipotent.Howe.SignedSquares
 import CombUnipotent.Howe.HarishCharacter
+import CombUnipotent.Howe.HarishPaper
 import CombUnipotent.Howe.HarishProjection
 import CombUnipotent.Howe.CoreLifts
 import CombUnipotent.Howe.PacketZero
