@@ -65,6 +65,7 @@ are three different measures of progress.
 | [#587](https://github.com/jiajunma/unipotentrepn/issues/587) | Proved | [At zero highest weight](../../CombUnipotent/Theory/JAMSAugmentationGreatest.lean) the greatest proper stable ideal is the augmentation kernel. [Its action test](../../CombUnipotent/Theory/JAMSZeroWeightCriterion.lean) is vanishing of all generators in each of the six classical rows. |
 | [#607](https://github.com/jiajunma/unipotentrepn/issues/607) | Proved | [The augmentation](../../CombUnipotent/Theory/JAMSTrivialPaths.lean) differentiates an action trivial on all one-parameter subgroups. [The unique derivative](../../CombUnipotent/Theory/JAMSTrivialDerived.lean) vanishes on Lie generators. [The scalar line](../../CombUnipotent/Theory/JAMSNativeScalar.lean) satisfies the path and category conditions. |
 | [#632](https://github.com/jiajunma/unipotentrepn/issues/632) | Proved | [The skew projection](../../CombUnipotent/Theory/JAMSMatrixSkewEquivariance.lean) intertwines the whole isometry group and commutators with its Lie algebra. It is twice the identity on Lie elements. |
+| [#655](https://github.com/jiajunma/unipotentrepn/issues/655) | Proved | [The compact operator criterion](../../CombUnipotent/Theory/JAMSClassicalFiniteDimension.lean) gives finite dimension at real rank zero and for simple smooth moderate actions with zero derivative in one adapted basis. |
 | [#321](https://github.com/jiajunma/unipotentrepn/issues/321) | Definite signatures, single rows and odd covered sizes proved | [Theorem 2.1 on the compact groups](../../CombUnipotent/Theory/JAMSCompact.lean) covers every partition for both phases when either index vanishes (#339). The reduction in #370 leaves the signatures with both indices positive and at least two rows. In odd size there is no genuine special action on the cover (#483). The type A ideal comparison is proved in #358. |
 | [#483](https://github.com/jiajunma/unipotentrepn/issues/483) | The lifted scalar circle in every signature | [Normalization and the odd obstruction](../../CombUnipotent/Theory/JAMSOddGenuine.lean) give determinant one and phase one representatives for the operators in positive size. Odd size excludes all genuine special actions on the cover. |
 | [#490](https://github.com/jiajunma/unipotentrepn/issues/490) | Proved in both directions | [The Cayley comparison](../../CombUnipotent/Theory/JAMSCayleyImage.lean) identifies the full determinant one image and checks the height in the signature coordinates. The lift to the two groups is in #492. |
@@ -313,6 +314,18 @@ are unconditional. The representation count requires the hypotheses of C-2.27.
 The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
+
+For #655, GJCD1 proves finite dimensionality on the given space.
+At real rank zero the standard group is compact. For a simple smooth
+moderate action one adapted basis with zero differential suffices,
+by the compact image comparison. Neither argument assumes that the
+underlying group is connected. At `21c71da94a05`, job 4899372 checked
+the six statements, their axioms, strict import coverage and the
+chapter references. The compiled import closure contains no
+`LocalAssumptions` class. The two applications reached 4,983 and 5,130
+project constants respectively without a registration dependency.
+Job 4899400 matched all 2,857 inputs, the fresh replay and proof credits.
+Excluding finite subspaces for nonprincipal orbits still needs #656 and #657.
 
 For #632 the projection in GJCF1 acts on the original defining matrix.
 It works for every orthogonal dimension and every even symplectic
@@ -832,6 +845,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | GJAG1 | 6a69120affdc | 4 | 8 | Augmentation, the cyclic relations, invariance under the full adjoint group and the scalar-kernel characterization on each classical signature. Fresh job 4896873, request fe57afc2cdd948b8a4a983d64446ff89. |
 | GJZA1 | 6c72976e25f0 | 3 | 4 | One-parameter tests for the augmentation on the smooth space, uniqueness of the canonical derivative and the simple scalar example. Fresh job 4896874, request 3d484aa5168a4775b65362a968d4ffd0. |
 | GJCF1 | 0a5f660aad4f | 5 | 17 | The bilinear transpose and projected matrix units, equivariance under every isometry and the infinitesimal action. Fresh job 4897004, request 06537b6ba78345c3a8c71d5988c9b05a. |
+| GJCD1 | 21c71da94a05 | 3 | 6 | Finite subspaces, the compact operator criterion and its applications to the native standard groups. Fresh job 4899364, request 7ab5131f212e4a2d81584cc8c3f96c81. |
 | AC49 | 577a476be3 | 3 | 21 | [K2a](ac/strictness.md#k2a-local-algebra-for-the-lean-proof), independent source coordinates, the actual quadratic derivative and the flat open at small excess. Fresh job 4894754, request 38d95a2e896e43a288346234db10dd7a. |
 | AC48 | 32af6f34c1 | 5 | 17 | [K2a](ac/strictness.md#k2a-local-algebra-for-the-lean-proof), tensor injectivity and first graph homology on a principal open. Fresh job 4894784, request eecd2074c57649058d055d1bf51fd860. |
 | AC61 | e18e44f8d4 | 11 | 33 | [Exactness on the top](../../CombUnipotent/AC/BalancedKernel.lean), [every layer](../../CombUnipotent/AC/LayerIdentity.lean), [integral equality](../../CombUnipotent/AC/SmallExcessIdentity.lean), [two projections](../../CombUnipotent/AC/FullIdentity.lean) and [all signatures](../../CombUnipotent/AC/GoodSignatures.lean). Fresh job 4896278, request c07faefa37504a53873454daac700c39. |
