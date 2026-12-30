@@ -956,6 +956,37 @@ has the original conclusion under these reduced inputs, the catalog
 identification, the given wall, Lie models and cycles. No condition
 on categories outside the domain is used in this reduction.
 
+## The full central ideal on the defining space
+
+Fix a classical group \(S\) of complex defining dimension \(n\).
+The nondegenerate bilinear form on its defining space has the parity
+of the matrix Gram form by the signature conditions. Its dimension
+is \(n\), so the bilinear identification theorem gives a basis
+\(b:\mathbb C^n\to V\) respecting both forms. The construction
+also applies in dimension zero. If \(F=b^{-1}Ab\), the skew
+equation for \(F\) on \(x,y\) is precisely the skew equation for
+\(A\) on \(bx,by\). Surjectivity gives both implications.
+Conjugation preserves commutators. Its restriction therefore gives
+the [Lie isomorphism](../../CombUnipotent/Theory/JAMSGroupLie.lean)
+on the full spaces of infinitesimal isometries. The enveloping
+functor takes it and its inverse to mutually inverse algebra maps.
+On generators this is the [column map](../../CombUnipotent/Theory/JAMSGroupDuflo.lean).
+
+For a real oscillator realization compose the [complexified chart](../../CombUnipotent/Howe/WeylRealCenter.lean)
+with this map. The resulting [algebra isomorphism](../../CombUnipotent/Theory/GoodOscillatorMatrixModel.lean)
+\(e:R\to U\) is fixed before the character. It restricts to
+an isomorphism of centers. Given \(\chi\) on \(Z(R)\), use
+\(\chi\circ e^{-1}\) on \(Z(U)\). The induced order isomorphism on
+two-sided ideals takes proper ideals over the first kernel exactly
+to proper ideals over the second, and preserves maximality. Matrix
+uniqueness gives a unique preimage and, for any choice of a proof of
+uniqueness on \(R\), the [same selected ideal](../../CombUnipotent/Theory/GoodOscillatorDuflo.lean).
+The [catalog formula](../../CombUnipotent/Theory/GoodOscillatorChartDuflo.lean)
+applies this to the character of each Cartan list of length
+\(\lfloor n/2\rfloor\). This calculation concerns the full center.
+Passage to the fixed center uses the two extensions and their
+intersection.
+
 ## Lemma 10.7 on a whole smooth history
 
 Fix an admissible painting, its two twists at each deletion and any
