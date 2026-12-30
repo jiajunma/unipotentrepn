@@ -123,4 +123,12 @@ theorem unshifted_image {n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] {d 
   rw [map_sub]
   split_ifs <;> simp only [map_smul, map_one, map_zero]
 
+theorem normal_product {ι A : Type} [DecidableEq ι] [Ring A] [Algebra ℂ A] {T : ι → ι → A} (h :
+    Minors T) (i j k l : ι) :
+    T i j * T k l - (if j = k then T i l else 0) = T i l * T k j - (if l = k then T i j else 0)
+      := by
+  have e := sub_eq_iff_eq_add.mp (h i j k l)
+  rw [e]
+  abel
+
 end BMSZ.Theory.Paper.JAMS.Minimal
