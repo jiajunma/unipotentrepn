@@ -80,13 +80,21 @@ on the application, repair the written proof and then resume translation.
 When using SHEAF, reserve Codex for definitions and the statements of
 target theorems and explicitly selected key theorems. Give Kimi ordinary
 lemma statements and all proofs, including the proofs of key theorems.
-For each unchanged goal and role, let Kimi try up to four times in total.
-Stop on success. For a failed translation, give Kimi the reviewed
-diagnostic and retry only that task. Ask Codex to review the statement
-and failed attempts after the fourth failure. Keep the statement and
-proof counts separate. A repeated check, a missing dependency or a
-service failure does not consume an attempt. Check each new request
-against the same budget and preserve the attribution records.
+Have Kimi check each drafted statement against the
+[statement checklist](tools/formal_geyser/KIMI_STATEMENTS.md) and correct
+it in the same turn. Keep the self-check receipt separate from Lean.
+Review the actual signature before sending it for proof. When a new error
+recurs or suggests a reusable check, add a short rule based on the
+diagnostic and sync the checklist to the SHEAF workspace before planning.
+
+Allow up to four attempts per unchanged goal and role, including the first.
+The dedicated #799 workspace has an eight-attempt limit. Keep prior
+attempts and count statements and proofs separately. Stop on success.
+For a failed translation, give Kimi the reviewed diagnostic and retry
+only that task. Ask Codex to review the statement or proof after the
+applicable limit. A repeated check, a missing dependency or a service
+failure does not consume an attempt. Check each new request against
+the same budget and preserve the attribution records.
 
 Report what is proved, what remains conditional and which open task has
 highest priority. For the Howe correspondence, report the correspondence
