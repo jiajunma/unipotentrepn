@@ -8266,3 +8266,18 @@ vacuum coordinate and its inverse.
   \leanok
   First allow a reindexing of the classical translations such that both operator families remain regular on vectors. The entry and parameter identities give the span inclusion after evaluation. Use the identity reindexing for one inclusion and inversion for the other. At $U_\chi x$ the inverse family takes the matrix back to $x$. Since the two evaluations on sections are inverse as well, the two inclusions imply equality. Descend the section equivalence along this equality and apply the formula on representatives.
 \end{proof}
+
+\begin{lemma}[Reading translated Laurent coefficients]
+  \label{lem:levi_laurent_translate_evaluation}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.laurent_evaluation_class, BMSZ.Theory.LeviExtension.CompactBase.laurent_geometric_class, BMSZ.Theory.LeviExtension.CompactBase.laurent_shifted_class, BMSZ.Theory.LeviExtension.CompactBase.laurent_translate_single, BMSZ.Theory.LeviExtension.CompactBase.laurent_translate_point, BMSZ.Theory.LeviExtension.CompactBase.laurent_translate_evaluation}
+  \leanok
+  Let $J$ identify the Laurent covariants $M$ with finite sequences in the coefficient covariants $F$ and satisfy the pointwise formula for each single. Write $L_i f=J^{-1}(\delta_i f)$. With the indicated geometric translation $T_\chi$, Laurent evaluation $v_c$ and identity evaluation $e$, one has
+  \[
+   e_\Omega v_c T_\chi(z\otimes L_i f)=c^i z E_\chi(f).
+  \]
+  More generally an intertwiner of complex translation families commutes with their evaluation on extended vectors when the source family is regular there, and $v_c(L_i)_\Omega$ is multiplication by $c^i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The single formula gives $v_c(L_i)_\Omega$ on pure tensors. Extend by additivity. An intertwiner passes through evaluation of a regular vector function by naturality of the extended point map. For $L_i$ the intertwining follows from the equality of the underlying section functions at every translated argument. Apply the two identities in order and then read the translated section at the identity.
+\end{proof}

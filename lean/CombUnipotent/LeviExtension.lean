@@ -743,3 +743,9 @@ import CombUnipotent.LeviExtension.SectionTranslateForward
 import CombUnipotent.LeviExtension.SectionTranslateBoth
 import CombUnipotent.LeviExtension.SectionTranslateEquiv
 import CombUnipotent.LeviExtension.SectionTranslateQuotient
+import CombUnipotent.LeviExtension.LaurentEvaluationClass
+import CombUnipotent.LeviExtension.LaurentGeometricClass
+import CombUnipotent.LeviExtension.LaurentShiftedClass
+import CombUnipotent.LeviExtension.LaurentTranslateSingle
+import CombUnipotent.LeviExtension.LaurentTranslatePoint
+import CombUnipotent.LeviExtension.LaurentTranslateEvaluation
