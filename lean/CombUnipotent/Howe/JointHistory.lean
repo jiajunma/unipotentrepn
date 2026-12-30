@@ -24,13 +24,13 @@ variable {D : LocalData} {M : Models} (b : Catalog D M)
 def NormalizedModels : Prop :=
   ∀ s z hz, NormalizedChart (t s z hz).harishChandra
 
-variable (hn : NormalizedModels b t)
-  {S A : Stage} {x : ℕ} {X : Smooth A} {T : Theta S X x}
-include hn
+theorem models_normalized : NormalizedModels b t := fun s z v ↦ (t s z v).normalized
+
+variable {S A : Stage} {x : ℕ} {X : Smooth A} {T : Theta S X x}
 
 theorem painted_chart [LocalAssumptions (core D)] {ys : DualPart} (p : Paint ys) :
     NormalizedChart ((lie b t).hc p) :=
-  hn _ _ (parameter p).valid
+  models_normalized b t _ _ (parameter p).valid
 
 theorem history_tests [LocalAssumptions (core D)] (F : Choices (forms b).stages)
     (r : RowFrame T) (hr : r ∈ (scope b hAtlas t h F).fullLifts T) :
@@ -41,8 +41,8 @@ theorem history_tests [LocalAssumptions (core D)] (F : Choices (forms b).stages)
   change TransferAt b hAtlas t h F r at hr
   cases hr with
   | atRow i _ =>
-    exact ⟨_,_,_,_,frame_tests _ _ _ e (painted_chart b t hn i.p)
-      (painted_chart b t hn i.p.tail)⟩
+    exact ⟨_,_,_,_,frame_tests _ _ _ e (painted_chart b t i.p)
+      (painted_chart b t i.p.tail)⟩
 
 variable (c : CycleDataAt b hAtlas t h)
 
@@ -53,12 +53,12 @@ theorem combined_tests (r : RowFrame T)
       BMSZ.Howe.CenterTransfer.Tests H H' r.w r.w' := by
   obtain ⟨a,e⟩ := hr
   let := a
-  exact history_tests b hAtlas t h hn (actualChoices b) r e
+  exact history_tests b hAtlas t h (actualChoices b) r e
 
 theorem transfer_of_normalized_indices
     (hc : ∀ s z hz, Set.range (b s z hz).center.incl =
       (realInvariants (t s z hz).realization : Set (b s z hz).R)) :
     Transfers (combinedList b hAtlas t h c) :=
-  transfer_of_indices_and_tests b hAtlas t h c hc (fun r hr ↦ combined_tests b hAtlas t h hn c r hr)
+  transfer_of_indices_and_tests b hAtlas t h c hc (fun r hr ↦ combined_tests b hAtlas t h c r hr)
 
 end BMSZ.Theory.GoodIntegral.Actual

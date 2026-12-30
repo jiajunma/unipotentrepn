@@ -1,3 +1,4 @@
+import CombUnipotent.Howe.History
 import CombUnipotent.Howe.WeylFrame
 import CombUnipotent.Howe.CenterRegistry
 

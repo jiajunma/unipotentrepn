@@ -1,4 +1,3 @@
-import CombUnipotent.Theory.GoodDifferentialApplication
 import CombUnipotent.Theory.GoodDirectionsLift
 
 /-! # Canonical full real Lie generators of the complex enveloping algebra -/
@@ -6,20 +5,13 @@ import CombUnipotent.Theory.GoodDirectionsLift
 noncomputable section
 
 namespace BMSZ.Theory.GoodDirections
-open Analysis (Kind)
-open DualPart Orbit Counting Counting.BlockSigns
-open Construction
 open Analysis.SectionTen.InductionStep Analysis.Positive Analysis.Symplectic
 open scoped Classical ComplexConjugate
 open Analysis.SectionTen Analysis.SectionTen.Moment
-open GoodTower GoodCoinvariant GoodParameter
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open Analysis.Heisenberg
-open Analysis (CompletedTensor Model pureTensor)
 open scoped ContDiff
-open _root_.ACResult _root_.ILS Orbit.MYD
 open Analysis.OpenCell.Compact
-open GoodDifferential
 open Analysis.Polar.Lie NormedSpace
 open scoped Matrix.Norms.Operator
 

@@ -6574,6 +6574,15 @@ import CombUnipotent.Howe.JointBlockTest
 import CombUnipotent.Howe.JointChangeModel
 import CombUnipotent.Howe.JointHistory
 import CombUnipotent.Howe.CenterApplication
+import CombUnipotent.Howe.CenterStageCharacter
+import CombUnipotent.Howe.CenterIndexedProjection
+import CombUnipotent.Howe.SymbolSeparation
+import CombUnipotent.Howe.SignedSquares
+import CombUnipotent.Howe.HarishCharacter
+import CombUnipotent.Howe.HarishProjection
+import CombUnipotent.Howe.CoreLifts
+import CombUnipotent.Howe.PacketZero
+import CombUnipotent.Howe.PacketFirst
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure

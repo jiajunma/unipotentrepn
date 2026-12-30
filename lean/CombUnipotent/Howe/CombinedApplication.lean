@@ -6,7 +6,7 @@ import CombUnipotent.Theory.GoodIntegralActualGood
 # The good parameter theorem with the Howe fields discharged
 
 On a real catalog with the native smooth categories the existing
-combined scope suffices after deleting the pair and joint assumptions.
+combined scope suffices for the pair, joint and transfer arguments.
 Both the preliminary scope and the conclusion use the same group charts.
 -/
 
@@ -22,19 +22,12 @@ variable {D : LocalData} {M : Models} (b : Catalog D M)
 variable (a : SmoothAtlas b) (k : Parameter) (w : WallAt b a k) (t : LieModels b)
   (c : Cycles b a k w t (real_weak b a))
 
-theorem real_inputs_iff :
-    LocalAssumptions (inputs b a k w t (real_weak b a) c) ↔
-      LocalAssumptions (remaining (inputs b a k w t (real_weak b a) c)) ∧
-      Transfers (inputs b a k w t (real_weak b a) c) :=
-  combined_iff_real (onWall b a k w) a (differential b a k w t) (weak b a k w (real_weak b a)) c
-
-/-- The unmodified conclusion at the parameter. The remaining inputs
-include Przebinda's identity on the same rows as the joint quotients. -/
+/-- The original good-parameter conclusion. Each real row has
+the matrix chart and the two vacuum lines used to prove central transfer. -/
 theorem theorem_2_1_good_real
-    [z : LocalAssumptions (remaining (inputs b a k w t (real_weak b a) c))]
-    (u : Transfers (inputs b a k w t (real_weak b a) c)) :
+    [z : LocalAssumptions (inputs b a k w t (real_weak b a) c)] :
     ConclusionAt (onWall b a k w) a (differential b a k w t)
-      (weak b a k w (real_weak b a)) c k (z := (real_inputs_iff b a k w t c).mpr ⟨z,u⟩) :=
-  theorem_2_1_good b a k w t (real_weak b a) c (z := (real_inputs_iff b a k w t c).mpr ⟨z,u⟩)
+      (weak b a k w (real_weak b a)) c k (z := z) :=
+  theorem_2_1_good b a k w t (real_weak b a) c (z := z)
 
 end BMSZ.Theory.GoodIntegral.Actual.GoodRows

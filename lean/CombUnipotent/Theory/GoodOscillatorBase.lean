@@ -55,7 +55,7 @@ def Scoped (D : LocalData) (c : d.ContinuousNeg) : Prop :=
   orbitFrame v ∈ D.orbitFrames (L.obj p) ∧
   ∀ X : Smooth (L.obj p.tail), Series p.tail X →
     frame (L.labels p) (L.labels p.tail) hd m.Z.family m.same m.Z.tests
-      (d.last c (L.labels p) (b.out p)) X (m.derived v w hc) (orbitFrame v) ∈ D.fullLifts _
+      (d.last c (L.labels p) (b.out p)) X (m.derived v w hc) (orbitFrame v) ∈ D.adaptedLifts _
 
 def base (h : m.Scoped v w hc D c) : GoodParabolic.Base D W b c p hd where
   U := m.U
