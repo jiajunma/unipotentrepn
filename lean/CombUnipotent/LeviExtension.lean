@@ -967,3 +967,10 @@ import CombUnipotent.LeviExtension.MatrixChartLinearEntry
 import CombUnipotent.LeviExtension.MatrixChartEntries
 import CombUnipotent.LeviExtension.MatrixChartFactor
 import CombUnipotent.LeviExtension.MatrixChartDescent
+import CombUnipotent.LeviExtension.MatrixDualReadAdd
+import CombUnipotent.LeviExtension.MatrixDualReadScalar
+import CombUnipotent.LeviExtension.TotalDualValue
+import CombUnipotent.LeviExtension.TotalDualAdd
+import CombUnipotent.LeviExtension.TotalDualScalar
+import CombUnipotent.LeviExtension.TotalDualLinear
+import CombUnipotent.LeviExtension.TotalDualAnnihilator
