@@ -9089,3 +9089,33 @@ vacuum coordinate and its inverse.
   pure tensor. The sum with second factors in $U$ maps to the given tensor.
   For uniqueness use separation of tensors by all linear functionals on $X$.
 \end{proof}
+
+\begin{definition}[A transverse character of the chart]
+  \label{def:levi_chart_series_character}
+  \lean{BMSZ.Theory.LeviExtension.Effective.chartSeriesCharacter}
+  \leanok
+  Given $I\leq\ker v$ and a chart map $A\to B/I$, let
+  $\theta_i:A\to F$ be the composite with the induced $i$th projection
+  $B/I\to R$ and the transverse map $\tau:R\to F$ setting $w=0$
+  and passing to $F=\operatorname{Frac}(\mathbf C[[s]])$.
+\end{definition}
+
+\begin{lemma}[Reading the common section on a transverse graph]
+  \label{lem:levi_chart_series_character_lemma}
+  \lean{BMSZ.Theory.LeviExtension.Effective.chart_series_projection, BMSZ.Theory.LeviExtension.Effective.chart_series_representative, BMSZ.Theory.LeviExtension.Effective.chart_series_value, BMSZ.Theory.LeviExtension.Effective.chart_series_constant, BMSZ.Theory.LeviExtension.Effective.chart_series_parameter, BMSZ.Theory.LeviExtension.Effective.chart_series_unit, BMSZ.Theory.LeviExtension.Effective.chart_series_scalar, BMSZ.Theory.LeviExtension.Effective.chart_series_pullback}
+  \leanok
+  Let $v:B\to R^J$ have common section $g$, where
+  $R=\mathbf C[[w,s]]$, and suppose the chart sends constants and time
+  modulo $I$ to their representatives under $g$.  Then $\theta_i$
+  preserves constants and sends time to $\tau(s)\ne0$, also after
+  extension to $\Omega$.  Any character of the localization satisfying
+  the graph equations restricts to $\theta_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a representative $b$ of the chart image use
+  $\theta_i(p)=\tau(v(b)_i)$. The common section gives $v(g(r))_i=r$.
+  Apply this to a constant series and the time variable, then use
+  injectivity of the field embedding. The restriction assertion follows
+  by extensionality on chart elements.
+\end{proof}

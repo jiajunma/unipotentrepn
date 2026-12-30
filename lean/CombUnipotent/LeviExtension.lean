@@ -1015,3 +1015,12 @@ import CombUnipotent.LeviExtension.ChartTensorIdentify
 import CombUnipotent.LeviExtension.ChartTensorRestriction
 import CombUnipotent.LeviExtension.ChartTensorInclusion
 import CombUnipotent.LeviExtension.ChartTensorExt
+import CombUnipotent.LeviExtension.ChartSeriesCharacter
+import CombUnipotent.LeviExtension.ChartSeriesProjection
+import CombUnipotent.LeviExtension.ChartSeriesRepresentative
+import CombUnipotent.LeviExtension.ChartSeriesValue
+import CombUnipotent.LeviExtension.ChartSeriesConstant
+import CombUnipotent.LeviExtension.ChartSeriesParameter
+import CombUnipotent.LeviExtension.ChartSeriesUnit
+import CombUnipotent.LeviExtension.ChartSeriesScalar
+import CombUnipotent.LeviExtension.ChartSeriesPullback
