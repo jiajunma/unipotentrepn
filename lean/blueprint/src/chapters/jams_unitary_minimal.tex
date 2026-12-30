@@ -1,0 +1,184 @@
+\chapter{The minimal dual partition on the two unitary rows}
+\label{chap:jams_unitary_minimal}
+
+Let $N=p+q$. For issue \#630 we keep the action $X$ of (2.2)
+on its given space. We use its differentiating action $d$ and
+write $E_{ij}=d(e_{ij})$. The two consecutive blocks $a,b$ may
+be taken in either order. We write $R_{ij}=E_{a_i b_j}$ and
+$F_{ij}=E_{b_j a_i}$ and take the forms $B_n$ of
+Theorem~\ref{thm:jams_successive_forms} in that order.
+
+\begin{definition}[The mixed directions]
+  \label{def:jut_mixed}
+  \lean{BMSZ.Theory.Paper.JAMS.mixedVelocity}
+  \leanok
+  If $i,j$ index the complex matrix after reindexing, denote
+  by $i',j'$ their preimages in the disjoint union of the two
+  signature blocks. For $u\in\mathbf C$ put
+  \[
+    A_{ij}(u)=u e_{i'j'}+\overline{u}e_{j'i'}.
+  \]
+\end{definition}
+
+\begin{lemma}[Two real derivatives for every mixed pair]
+  \label{lem:jut_velocity}
+  \lean{BMSZ.Theory.Paper.JAMS.minimal_opposite_single, BMSZ.Theory.Paper.JAMS.minimal_velocity_star, BMSZ.Theory.Paper.JAMS.minimal_standard_signs}
+  \lean{BMSZ.Theory.Paper.JAMS.minimal_velocity_metric, BMSZ.Theory.Paper.JAMS.minimal_opposite_order, BMSZ.Theory.Paper.JAMS.minimal_mixed_skew}
+  \lean{BMSZ.Theory.Paper.JAMS.minimal_velocity_action, BMSZ.Theory.Paper.JAMS.minimal_velocity_real, BMSZ.Theory.Paper.JAMS.minimal_velocity_imaginary}
+  \lean{BMSZ.Theory.Paper.JAMS.minimal_velocity_flow, BMSZ.Theory.Paper.JAMS.minimal_real_action, BMSZ.Theory.Paper.JAMS.minimal_imaginary_action}
+  \leanok
+  \uses{def:jut_mixed,thm:jcd_entries}
+  For $i,j$ in opposite blocks, $A_{ij}(u)$ is skew for the
+  signature form. On any lifted exponential line for
+  $A_{a_i b_j}(u)$ the weak generator is
+  $uR_{ij}+\overline{u}F_{ij}$. The choices $1$ and $\mathrm i$
+  give $R_{ij}+F_{ij}$ and $\mathrm i(R_{ij}-F_{ij})$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Left and right multiplication of a matrix unit by the
+  signature matrix pick out the signs of its row and column.
+  They are opposite for both units in the formula, also with
+  the blocks exchanged. Their weighted sum is Hermitian and
+  anticommutes with the signature matrix. The projection of
+  the lifted line has derivative $A_{ij}(u)$ at zero. Apply the
+  signed flow formula, reindex the two units and use complex
+  linearity of the differential.
+\end{proof}
+
+\begin{lemma}[A common weight on all the lines]
+  \label{lem:jut_lines}
+  \lean{BMSZ.Theory.Paper.JAMS.minimal_finite_weight, BMSZ.Theory.Paper.JAMS.minimal_both_skew, BMSZ.Theory.Paper.JAMS.minimal_real_lines}
+  \lean{BMSZ.Theory.Paper.JAMS.minimal_imaginary_lines, BMSZ.Theory.Paper.JAMS.minimal_family_lines}
+  \leanok
+  \uses{lem:jut_velocity,thm:jams_decay_weight}
+  For every natural $k$ there is a continuous strictly positive
+  weight $w$ with compact positive superlevel sets and
+  \[
+    \int_G w(g)^2\operatorname{height}(g)^{2k}\,dg<\infty.
+  \]
+  Both real generators for all mixed pairs are realized by
+  lines $h$ with $|w(h(t)g)-w(g)|\leq C|t|w(g)$ near zero,
+  with one constant $C$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use both choices of $u$ for each ordered mixed pair as a
+  single finite family in Theorem~\ref{thm:jams_decay_weight}.
+  The theorem gives the lifted lines, including the phase, and
+  the uniform estimate. Restrict that estimate to a fixed
+  index and use Lemma~\ref{lem:jut_velocity} on the same line.
+\end{proof}
+
+\begin{lemma}[A single exponent on the given action]
+  \label{lem:jut_bounds}
+  \lean{BMSZ.Theory.Paper.JAMS.minimal_initial_weight, BMSZ.Theory.Paper.JAMS.minimal_mass_exponent, BMSZ.Theory.Paper.JAMS.minimal_continuous_bound}
+  \lean{BMSZ.Theory.Paper.JAMS.minimal_unweight_compacts, BMSZ.Theory.Paper.JAMS.minimal_rapid_on_compacts, BMSZ.Theory.Paper.JAMS.minimal_compact_bounds}
+  \leanok
+  \uses{lem:jut_lines,lem:jbm_seed,thm:jbm_mass,lem:jcd_comparison,thm:jcd_rapid}
+  Assume the level properties, shifted minors, disjoint blocks,
+  opposite block traces, continuous entries, and a continuous
+  nonnegative initial form. On every compact subset of the group
+  the diagonal integrals decay faster than every power of the
+  level, uniformly on compact vector sets.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Moderate growth applied to the initial form chooses a moment
+  order $k$. Take the weight of Lemma~\ref{lem:jut_lines} for
+  this order. Lemma~\ref{lem:jbm_seed} bounds the weighted
+  initial mass by a continuous function $A(v)$. Apply
+  Theorem~\ref{thm:jbm_mass} with the measured lines above.
+  The weighted masses at level $n$ are finite and bounded by
+  $(n+1)^D A(v)$ with one $D$ for all $v$. On a nonempty compact
+  group subset, divide this bound by the square of the minimum
+  of $w$. This gives a polynomial bound uniform on each compact
+  vector set. The empty subset has zero integral. Use
+  Theorem~\ref{thm:jcd_rapid} with this same exponent.
+\end{proof}
+
+\begin{theorem}[The genuine minimal parameter]
+  \label{thm:jut_genuine}
+  \lean{BMSZ.Theory.Paper.JAMS.minimal_ladder_identities, BMSZ.Theory.Paper.JAMS.minimal_standard_order, BMSZ.Theory.Paper.JAMS.minimal_reverse_order}
+  \lean{BMSZ.Theory.Paper.JAMS.minimal_with_haar, BMSZ.Theory.Paper.JAMS.minimal_negative_transfers, BMSZ.Theory.Paper.JAMS.minimal_distinct_endpoints}
+  \lean{BMSZ.Theory.Paper.JAMS.minimal_unitary_of_bounds, BMSZ.Theory.Paper.JAMS.minimal_ordered_unitary, BMSZ.Theory.Paper.JAMS.minimal_genuine_unitary}
+  \leanok
+  \uses{thm:jams_genuine_extremal,thm:jams_successive_forms,lem:jut_bounds,thm:jams_compact_unitarity}
+  For $N\geq3$, each genuine special action at $[N-1,1]$
+  is unitarizable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the differential and the form $B$ from
+  Theorem~\ref{thm:jams_genuine_extremal}. The two weights
+  $\pm\max(p,q)/2$ are distinct on a row with positive
+  diagonal. For the positive first weight keep the block
+  order. For the negative one interchange the blocks. The
+  opposite trace identity gives the positive weight in that
+  order, and the vanishing becomes $B(x,R_{ij}y)=0$.
+  The index injections are disjoint. The sum formula and the
+  signed adjoint identities hold in either order.
+
+  Equip the locally compact signed group with its Borel
+  structure and left Haar measure. The two compact adjoints,
+  continuous entries and shifted minors now give every level
+  condition and both cross adjoints by
+  Theorem~\ref{thm:jams_successive_forms}. Lemma~\ref{lem:jut_bounds}
+  supplies rapid decay. Apply Theorem~\ref{thm:jams_compact_unitarity}
+  to this simple action, using the vector with strictly positive
+  initial diagonal.
+\end{proof}
+
+\begin{theorem}[Every signature and both phases]
+  \label{thm:jams_unitary_minimal}
+  \lean{BMSZ.Theory.Paper.JAMS.unitary_total_at_most_two, BMSZ.Theory.Paper.JAMS.minimal_large_cover, BMSZ.Theory.Paper.JAMS.unitary_multirow_infinite}
+  \lean{BMSZ.Theory.Paper.JAMS.unitary_infinite_signature, BMSZ.Theory.Paper.JAMS.minimal_indefinite_parameters, BMSZ.Theory.Paper.JAMS.minimal_of_even_indefinite}
+  \lean{BMSZ.Theory.Paper.JAMS.unitary_minimal, BMSZ.Theory.Paper.JAMS.unitary_minimal_of_packet}
+  \leanok
+  \uses{thm:jut_genuine,thm:juo_exclusion,thm:jams_odd_genuine,thm:jams_unitary_one_one,thm:jaf_dimension}
+  For $N\geq2$ each ordinary or genuine special action at the
+  dual partition $[N-1,1]$ is unitarizable. Existence of such
+  an action already forces $N\geq2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The parameter has two rows, so the action is infinite
+  dimensional by Theorem~\ref{thm:jaf_dimension}. Definite
+  signatures have only finite dimensional special actions.
+  Thus both indices are positive. In total size at most two
+  a signature is definite or $(1,1)$, both proved cases.
+  In larger size the ordinary case is excluded by
+  Theorem~\ref{thm:juo_exclusion}. The genuine case requires
+  even size and is covered by Theorem~\ref{thm:jut_genuine}.
+\end{proof}
+
+\begin{definition}[The remaining unitary assertion]
+  \label{def:jut_residual}
+  \lean{BMSZ.Theory.Paper.JAMS.NonminimalUnitaryStatement}
+  \leanok
+  For each phase take $p,q>0$ and $N\geq3$, with $N$ even
+  for the genuine phase. Require unitarity of every special
+  action for each partition of length at least two other
+  than $[N-1,1]$.
+\end{definition}
+
+\begin{corollary}[The exact reduction of Theorem 2.1]
+  \label{cor:jut_reduction}
+  \lean{BMSZ.Theory.Paper.JAMS.unitary_iff_remaining, BMSZ.Theory.Paper.JAMS.remaining_unitary_split_minimal, BMSZ.Theory.Paper.JAMS.minimal_remove_genuine}
+  \lean{BMSZ.Theory.Paper.JAMS.remaining_unitary_iff_nonminimal, BMSZ.Theory.Paper.JAMS.unitary_iff_without_minimal, BMSZ.Theory.Paper.JAMS.theorem21_without_minimal}
+  \leanok
+  \uses{def:jut_residual,thm:jams_unitary_minimal,thm:jams_reduced_one_one}
+  The two unitary rows of Theorem 2.1 are equivalent to
+  Definition~\ref{def:jut_residual}. The other two assertions
+  in Theorem~\ref{thm:jams_reduced_one_one} are unchanged.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Restrict to the indicated parameters. Conversely apply the
+  earlier reduction to the indefinite signatures and split
+  according to equality with $[N-1,1]$. Apply
+  Theorem~\ref{thm:jams_unitary_minimal} in the equality case.
+  This proves the equivalence and permits substitution in the
+  three assertions for Theorem 2.1. The remaining unitary,
+  linear and classical assertions are open.
+\end{proof}
