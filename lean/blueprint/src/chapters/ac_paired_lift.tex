@@ -1,0 +1,121 @@
+\chapter{Strict lifting in paired degrees}
+\label{chap:ac_paired_lift}
+
+The quotient by a right ideal is used here as a filtered vector
+space. In particular no multiplication on this quotient is assumed.
+All Weyl algebras are generated in a nonzero representation of the
+canonical commutation relations. The quotient can be zero.
+
+\begin{lemma}[Length of a fixed Weyl operator]
+  \label{lem:ac_paired_words}
+  \lean{BMSZ.AC.IdealTransfer.paired, BMSZ.AC.IdealTransfer.word_degree}
+  \lean{BMSZ.AC.IdealTransfer.word_fixed, BMSZ.AC.IdealTransfer.paired_mul}
+  \lean{BMSZ.AC.IdealTransfer.paired_span}
+  \lean{BMSZ.AC.IdealTransfer.leading_lift, BMSZ.AC.IdealTransfer.fixed_lift}
+  \lean{BMSZ.AC.IdealTransfer.fixed_piece}
+  \lean{BMSZ.AC.IdealTransfer.restrict_invariant, BMSZ.AC.IdealTransfer.same_invariants}
+  \lean{BMSZ.AC.IdealTransfer.full_quadratics}
+  \leanok
+  Let $G'$ preserve the nondegenerate alternating form on a finite
+  dimensional space $E$. Suppose the odd homogeneous invariants
+  vanish and the invariant quadratics generate the even ones.
+  Suppose $V$ consists of fixed operators of degree at most two,
+  contains the unit and has all the invariant quadratics as symbols.
+  Then $F_n\mathcal W\cap\mathcal W^{G'}=V^{\lfloor n/2\rfloor}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In degree $2i$ lift the symbol as a sum of products of $i$
+  elements of $V$. In odd degree use zero. The difference is
+  fixed and has smaller degree. Induct, using the unit for
+  inclusions between successive powers and for the constant case.
+  The reverse inclusion follows by multiplication. The quadratic
+  hypothesis also passes from a smaller group if its invariant
+  quadratics have lifts fixed by the whole group.
+\end{proof}
+
+\begin{proposition}[Strictness and the leading kernel]
+  \label{prop:ac_paired_kernel}
+  \lean{BMSZ.AC.IdealTransfer.FixedClass, BMSZ.AC.IdealTransfer.invariantPiece}
+  \lean{BMSZ.AC.IdealTransfer.lift_iff, BMSZ.AC.IdealTransfer.paired_lift}
+  \lean{BMSZ.AC.IdealTransfer.StableKernel, BMSZ.AC.IdealTransfer.fixed_of_equal}
+  \lean{BMSZ.AC.IdealTransfer.leading_kernel, BMSZ.AC.IdealTransfer.leading_kernel_zero}
+  \leanok
+  \uses{lem:ac_paired_words}
+  Let $\mu$ be a filtered homomorphism with first PBW piece
+  mapping onto $V$, and $q$ a linear projection with stable kernel
+  admitting fixed lifts in each degree. Write $D_n$ for the fixed
+  classes of degree at most $n$. Then
+  \[
+    D_{2i}=D_{2i+1}=q\mu(U_{\leq i}).
+  \]
+  If $u\in U_{\leq i+1}$ and $q\mu(u)$ has a representative in
+  degree $2i+1$, there is $v\in\ker(q\mu)\cap U_{\leq i+1}$
+  with $u-v\in U_{\leq i}$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Apply the previous length bound to a fixed lift. Its words are
+  the image of the indicated PBW power. For the kernel assertion,
+  the smaller representative is fixed modulo the kernel.
+  Subtract a lift of length at most $i$ from $u$. In degree zero
+  the leading kernel is the kernel on constants.
+\end{proof}
+
+\begin{lemma}[The full source isometry group]
+  \label{lem:ac_paired_howe}
+  \lean{BMSZ.AC.IdealTransfer.post, BMSZ.AC.IdealTransfer.rotations}
+  \lean{BMSZ.AC.IdealTransfer.post_mul, BMSZ.AC.IdealTransfer.compact_le}
+  \lean{BMSZ.AC.IdealTransfer.post_form, BMSZ.AC.IdealTransfer.rotate}
+  \lean{BMSZ.AC.IdealTransfer.rotate_gen, BMSZ.AC.IdealTransfer.rotate_regular}
+  \lean{BMSZ.AC.IdealTransfer.average_lift}
+  \lean{BMSZ.AC.IdealTransfer.targetLetters, BMSZ.AC.IdealTransfer.target_moves}
+  \lean{BMSZ.AC.IdealTransfer.source_moves, BMSZ.AC.IdealTransfer.target_degree}
+  \lean{BMSZ.AC.IdealTransfer.source_degree, BMSZ.AC.IdealTransfer.target_unit}
+  \lean{BMSZ.AC.IdealTransfer.target_fixed}
+  \lean{BMSZ.AC.IdealTransfer.target_quadratic, BMSZ.AC.IdealTransfer.rotations_preserve}
+  \lean{BMSZ.AC.IdealTransfer.rotation_quadratics}
+  \leanok
+  \uses{lem:ac_paired_words}
+  For a classical Howe pair on $E=\operatorname{Hom}(V_0,W_0)$,
+  use the action on the left by the full isometry group of $W_0$.
+  Fixed classes have fixed lifts in the same degree. The image
+  of the first target PBW piece satisfies the preceding hypotheses.
+  Both enveloping maps take their first pieces into $F_2\mathcal W$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The orbit of a representative is polynomial and stays within
+  its degree. Apply the invariant mean to this orbit. Testing with
+  linear functionals on the quotient proves that its class is unchanged.
+  On the compact form, the contraction description gives quadratic
+  generation. The skew endomorphism attached to each invariant
+  quadratic comes from a target Lie element. The commutator symbol
+  formula gives a lift after multiplying by $-2$. Naturality makes
+  all target words fixed by the full group, including the other
+  orthogonal component. Thus the same bound holds for this group.
+\end{proof}
+
+\begin{theorem}[The incoming ideal and the ordinary PBW filtration]
+  \label{thm:ac_paired_incoming}
+  \lean{BMSZ.AC.IdealTransfer.weyl_strict, BMSZ.AC.IdealTransfer.weyl_kernel}
+  \lean{BMSZ.AC.IdealTransfer.rightProjection, BMSZ.AC.IdealTransfer.projection_zero}
+  \lean{BMSZ.AC.IdealTransfer.right_stable, BMSZ.AC.IdealTransfer.incoming_kernel}
+  \leanok
+  \uses{prop:ac_transfer_right,prop:ac_paired_kernel,lem:ac_paired_howe}
+  For the actual target map $\mu$ the paired equality holds on
+  the Weyl algebra itself and on its quotient by
+  $H_J=\mu'(SJ)\mathcal W$ for every full-group stable two-sided
+  source ideal $J$. If $\mu(u)-y\in H_J$ with
+  $u\in U_{\leq i+1}$ and $y\in F_{2i+1}\mathcal W$, the symbol
+  of $u$ is the symbol of a word in $\mu^{-1}(H_J)$ of length
+  at most $i+1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take $q$ to be the identity or the quotient projection.
+  Equivariance of the antipode and naturality of the source map
+  show that the latter kernel is stable. Apply strictness and
+  the leading kernel assertion. No claim about equality of the
+  symbol ideal with the ideal of the generating symbols is used.
+\end{proof}

@@ -1459,6 +1459,80 @@ Casselman--Wallach source in the target smooth category.
   those rows. The joint quotient theorem does not prove transfer.
 \end{proof}
 
+\begin{lemma}[Changing the group and the set of labels]
+  \label{lem:hw_atlas_transport}
+  \lean{BMSZ.Theory.GoodTower.Representatives.match_chart, BMSZ.Theory.GoodTower.Representatives.transport, BMSZ.Theory.GoodTower.Representatives.extend_chart, BMSZ.Theory.GoodTower.Representatives.identify_iff}
+  \uses{def:hw_smooth_atlas}
+  \leanok
+  Given an isomorphism $i:G\to H$ of groups, pullback along $i$
+  preserves and reflects continuous equivalences of actions.
+  Let $P$ be representatives on $G$ with admitted indices $I$
+  and $j$ an injection of the indices into another set. If
+  $i^*Q_{j(a)}=P_a$ for each $a\in I$, then $Q$ on $j(I)$
+  gives representatives for the actions on $H$ whose pullbacks
+  lie in the given category. For the category in a real chart,
+  an action has a unique admitted representative up to equivalence
+  precisely when its pullback is Casselman--Wallach.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Keep the continuous linear maps and use surjectivity of $i$
+  to recover equivariance in the reverse direction. Pull back an
+  object, choose a representative for it, and transport the
+  resulting equivalence along $i$. Separation holds by pulling
+  back an equivalence of admitted representatives and applying
+  separation on $G$. To construct $Q$, extend the inverse
+  pullbacks along $j$. Injectivity gives the prescribed values.
+  For the last equivalence use invariance of the native smooth
+  category under bicontinuous intertwiners.
+\end{proof}
+
+\begin{definition}[A complete catalog over the original groups]
+  \label{def:hw_full_catalog}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.Fiber, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.native, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.fiber, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.Index, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.tag}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.rep, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.valid, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.full, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.catalog}
+  \uses{def:hw_smooth_atlas,lem:hw_atlas_transport}
+  \leanok
+  Start with a catalog of real forms. At each valid signature
+  take the native representatives for the given cover and
+  transport them to the original group. Elsewhere retain the
+  original representatives. Tag the indices with their kind
+  and signature to obtain one set of labels. Keep the groups,
+  charts, cover data, enveloping algebras and central data fixed.
+\end{definition}
+
+\begin{theorem}[The real pair and quotient tower in the complete catalog]
+  \label{thm:hw_full_catalog}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.atlas_exists, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.smooth, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.oscillator, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.label_iff, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.registered, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.series}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.quotient_graph, BMSZ.Theory.GoodIntegral.OscillatorChoice.FullCatalog.old_label_iff}
+  \uses{def:hw_full_catalog,lem:hw_smooth_chart,thm:hw_catalog,lem:gc_from_pairs}
+  \leanok
+  The new catalog satisfies the smooth comparison at every
+  valid signature, including the permitted signatures of rank
+  zero. A given action, in particular an old representative,
+  matches exactly one admitted new label if and only if it
+  satisfies the native conditions in the chart. All admitted
+  representatives there have composition series. On a valid
+  pair the normalized oscillator is unchanged. The resulting
+  quotient tower has smooth full quotients, uniqueness in each
+  direction and multiplicity at most one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The two alternatives in the definition give local atlases.
+  Apply Lemma~\ref{lem:hw_atlas_transport} to each with its
+  tag injection. Validity selects exactly the native atlas, so
+  the equivalence holds on all objects, including reducible
+  objects and zero. Apply Lemma~\ref{lem:hw_smooth_chart} to
+  its labels. On both sides of a valid pair the formulas for
+  the oscillator use the same two real forms and the same
+  normalization. Apply Theorem~\ref{thm:hw_catalog} and
+  Lemma~\ref{lem:gc_from_pairs} to this tower. The criterion
+  on an old label is the equivalence applied to its action.
+  No old packet identification follows merely from a choice
+  of representatives.
+\end{proof}
+
 \begin{corollary}[The good parameter application]
   \label{cor:hw_real_application}
   \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.real_inputs_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_real}
@@ -5109,4 +5183,88 @@ providing the individual powers at the prescribed parameter.
   Move the source scalar across the balanced tensor product
   and leave multiplication by the parameter on the first factor.
   Apply Theorem~\ref{thm:hw_total_witt}.
+\end{proof}
+
+\subsection{Restriction to the real compact subgroup in C3}
+
+\begin{lemma}[Two sheets and the vacuum on the compact subgroup]
+  \label{lem:hw_restriction_sheets}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.regular_sheet, BMSZ.Theory.LeviExtension.CompactBase.regular_dense, BMSZ.Theory.LeviExtension.CompactBase.regular_translate, BMSZ.Theory.LeviExtension.CompactBase.compactVac, BMSZ.Theory.LeviExtension.CompactBase.vacuum_norm, BMSZ.Theory.LeviExtension.CompactBase.vacuum_star, BMSZ.Theory.LeviExtension.CompactBase.vacuum_left, BMSZ.Theory.LeviExtension.CompactBase.vacuum_finite}
+  \leanok
+  For a classical cover $K$ of a finite dimensional classical
+  space, a regular function is determined by its restriction
+  to $K_0$. On any compact group topology there for which
+  matrix and vacuum coordinates are continuous, the vacuum
+  has norm one and spans a single line under left translation.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_base_deck,lem:ac_kernel_sheets}
+  \leanok
+  Split a regular function into a matrix polynomial and the
+  product of a second one with the vacuum. Multiply by the vacuum
+  to use its square relation and apply density on both sheets
+  to a difference. Translation preserves the same presentation.
+  A maximum of the vacuum norm on $K_0$ is positive. Translating
+  a maximizer bounds every norm by one. Apply the bound to
+  the inverse as well.
+\end{proof}
+
+\begin{lemma}[A separating system on the entire cover]
+  \label{lem:hw_restriction_system}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.pairCoord, BMSZ.Theory.LeviExtension.CompactBase.pair_matrix, BMSZ.Theory.LeviExtension.CompactBase.pair_separates, BMSZ.Theory.LeviExtension.CompactBase.pair_left, BMSZ.Theory.LeviExtension.CompactBase.pair_star, BMSZ.Theory.LeviExtension.CompactBase.compactPair, BMSZ.Theory.LeviExtension.CompactBase.separating, BMSZ.Theory.LeviExtension.CompactBase.separates_cover, BMSZ.Theory.LeviExtension.CompactBase.separates_star, BMSZ.Theory.LeviExtension.CompactBase.left_vac_star, BMSZ.Theory.LeviExtension.CompactBase.separates_left, BMSZ.Theory.LeviExtension.CompactBase.separates_finite}
+  \leanok
+  The functions $k\mapsto B(ku,v)$, the vacuum and its conjugate
+  separate the points of $K_0$. Their family is closed under
+  conjugation, consists of finite vectors and generates an
+  algebra stable under left translation.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_restriction_sheets,lem:hw_base_coordinates}
+  \leanok
+  Nondegeneracy recovers the whole matrix. Faithfulness with
+  the vacuum distinguishes its lifts, even when the classical
+  space is zero. Apply the real structure to both arguments of
+  $B$ for conjugation. Move the translating matrix to the
+  second argument. On the two remaining functions translation
+  acts by scalars.
+\end{proof}
+
+\begin{lemma}[Exact algebraic extension]
+  \label{lem:hw_restriction_exact}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.extend_entries, BMSZ.Theory.LeviExtension.CompactBase.extend_separating, BMSZ.Theory.LeviExtension.CompactBase.extend_finite, BMSZ.Theory.LeviExtension.CompactBase.realValue, BMSZ.Theory.LeviExtension.CompactBase.realValue_finite, BMSZ.Theory.LeviExtension.CompactBase.translateRegular, BMSZ.Theory.LeviExtension.CompactBase.translateRegular_apply}
+  \leanok
+  Assume that $K_0$ is compact Hausdorff and second countable,
+  with continuous group operations and the coordinate
+  continuity above. The restrictions of regular functions are
+  exactly the continuous left finite functions.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_base_coordinates,lem:hw_restriction_system}
+  \leanok
+  Use Haar averaging in the exact polynomial recovery lemma.
+  Separation gives the required constancy on fibres. Each
+  generator extends, since the conjugate vacuum agrees on
+  $K_0$ with the reciprocal vacuum. The converse follows by
+  bounding the span of translates by the sum of a matrix
+  coefficient space and a product of two finite spaces.
+\end{proof}
+
+\begin{theorem}[Inverse restriction]
+  \label{thm:hw_restriction_inverse}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.turn, BMSZ.Theory.LeviExtension.CompactBase.turn_injective, BMSZ.Theory.LeviExtension.CompactBase.turn_left, BMSZ.Theory.LeviExtension.CompactBase.turn_finite, BMSZ.Theory.LeviExtension.CompactBase.inverse_regular_finite, BMSZ.Theory.LeviExtension.CompactBase.inverse_extend, BMSZ.Theory.LeviExtension.CompactBase.right_finite_iff, BMSZ.Theory.LeviExtension.CompactBase.inverseMap, BMSZ.Theory.LeviExtension.CompactBase.inverseMap_injective, BMSZ.Theory.LeviExtension.CompactBase.inverseMap_surjective, BMSZ.Theory.LeviExtension.CompactBase.inverseRestriction, BMSZ.Theory.LeviExtension.CompactBase.inverseRestriction_apply, BMSZ.Theory.LeviExtension.CompactBase.inverseRestriction_translate}
+  \leanok
+  Under the same hypotheses the map
+  $b\mapsto[k\mapsto b(k^{-1})]$ identifies $\mathbf C[K]$
+  with the continuous right finite functions on $K_0$.
+  Left translation by $a$ corresponds to right translation
+  by $a$ for $a\in K_0$.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_restriction_sheets,lem:hw_restriction_exact}
+  \leanok
+  Inversion exchanges the two translate spans and preserves
+  continuity. A finite dimensional space containing all
+  translates exists precisely when their span has finite
+  dimension. Use exact extension for surjectivity and density
+  for injectivity. The last identity is $(ka)^{-1}=a^{-1}k^{-1}$.
 \end{proof}
