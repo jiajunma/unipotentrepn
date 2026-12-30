@@ -818,3 +818,12 @@ import CombUnipotent.LeviExtension.PairedWittExtraction
 import CombUnipotent.LeviExtension.PairedSectionPoint
 import CombUnipotent.LeviExtension.RelationNonzero
 import CombUnipotent.LeviExtension.PuncturedFibre
+import CombUnipotent.LeviExtension.MiddleLiftCompression
+import CombUnipotent.LeviExtension.MiddleLiftSection
+import CombUnipotent.LeviExtension.GradingComplement
+import CombUnipotent.LeviExtension.MiddleLiftCorner
+import CombUnipotent.LeviExtension.MiddleTensorRestriction
+import CombUnipotent.LeviExtension.MiddleTensorCorner
+import CombUnipotent.LeviExtension.GradingTensorComplement
+import CombUnipotent.LeviExtension.MiddleTensorRecovery
+import CombUnipotent.LeviExtension.MiddleTensorNilpotent

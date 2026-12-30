@@ -8440,3 +8440,21 @@ vacuum coordinate and its inverse.
   \leanok
   Take the inverse of the total polynomial fibre comparison, followed by the translated quotient equivalence and then the middle polynomial fibre comparison. The first map takes every pure relative tensor to its class by the forward computation. The last comparison composed with the middle quotient map is $p$. Now apply the representative and single formulas of the translated quotient. No reduction of $N$ is required.
 \end{proof}
+
+\begin{definition}[Witt compression]
+  \label{def:levi_middle_lift_compression}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.middleLiftCompression}
+  \leanok
+  Write $i:W\to V$ and $\pi:V\to W$ for the middle inclusion and coordinate projection. The linear compression of an ambient endomorphism $T$ is $r(T)=\pi T i$.
+\end{definition}
+
+\begin{lemma}[The two-sided kernel of the grading]
+  \label{lem:levi_middle_tensor_recovery}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.middle_lift_section, BMSZ.Theory.LeviExtension.CompactBase.grading_complement, BMSZ.Theory.LeviExtension.CompactBase.middle_lift_corner, BMSZ.Theory.LeviExtension.CompactBase.middle_tensor_restriction, BMSZ.Theory.LeviExtension.CompactBase.middle_tensor_corner, BMSZ.Theory.LeviExtension.CompactBase.grading_tensor_complement, BMSZ.Theory.LeviExtension.CompactBase.middle_tensor_recovery, BMSZ.Theory.LeviExtension.CompactBase.middle_tensor_nilpotent}
+  \leanok
+  With $j$ the middle lift and $r$ the compression, $rj=1$ and $jr(T)=pTp$ where $p=1-a^2$ for the grading $a$. The same identities hold over $\Omega$. If $aT=Ta=0$ over $\Omega$, then $jr(T)=T$. If $T$ is also nilpotent, so is $r(T)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The grading acts by $1,0,-1$ on the three Witt blocks. Thus $1-a^2$ projects to the middle block. The formulas for both composites follow by applying the projection and inclusion in order. Check each identity after scalar extension on pure tensors and extend by additivity. Both products with $a^2$ vanish by associativity, which gives $pTp=T$. Choose a positive exponent killing $T$. The lift of the corresponding power of $r(T)$ is that power of $T$ since the lift respects positive powers. The left inverse detects zero, also for a zero middle block.
+\end{proof}
