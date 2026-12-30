@@ -131,7 +131,7 @@ are three different measures of progress.
 | [#1](https://github.com/jiajunma/unipotentrepn/issues/1) | Closed | JAMS 6.10 on the scalar representation, including the quotient and rank zero. [Proof](../../CombUnipotent/Analysis/ConvergentUnit.lean). |
 | [#4](https://github.com/jiajunma/unipotentrepn/issues/4) | Closed | Counting 10.8, including the vacant metaplectic pair and the two quaternionic cell identities. [First two types](../../CombUnipotent/CountingProof/CMImageTotal.lean) and [quaternionic type](../../CombUnipotent/CountingProof/QuaternionicPaperImage.lean). |
 | [#5](https://github.com/jiajunma/unipotentrepn/issues/5) | Closed | Both induction formulas of Counting 8.4 on the specified modules, including the Cartan test and good rank zero. [Proof](../../CombUnipotent/CountingProof/WeylLemma84.lean). |
-| [#14](https://github.com/jiajunma/unipotentrepn/issues/14) | Type D comparison proved | For Counting 8.2, the [extra term](../../CombUnipotent/Specht/CartanDiscrepancyD.lean) from replacing the full signed group on the c-block by its even subgroup is determined for every finite-dimensional complex representation of the even group. The identification of the real coherent module and the wall calculation in Lean remain open. |
+| [#14](https://github.com/jiajunma/unipotentrepn/issues/14) | Type D comparison proved | For Counting 8.2, the [extra term](../../CombUnipotent/Specht/CartanDiscrepancyD.lean) from replacing the full signed group on the c-block by its even subgroup is determined for every finite-dimensional complex representation of the even group. The [module maps](../../CombUnipotent/Specht/CartanModuleD.lean) and their inverses realize the decomposition before and after restriction. The identification of the real coherent module and the wall calculation in Lean remain open. |
 | [#21](https://github.com/jiajunma/unipotentrepn/issues/21) | Closed | All 13 printed examples have proofs for their combinatorial claims. The separate representation count in C-2.28 follows from explicit inputs tracked by [#14](https://github.com/jiajunma/unipotentrepn/issues/14). |
 | [#2](https://github.com/jiajunma/unipotentrepn/issues/2) | Closed | All twelve corrected statements are proved. See the [first lift](../../CombUnipotent/Analysis/NativeFirstLift.lean), [unitarity for the prescribed dual](../../CombUnipotent/Analysis/NativePrescribedDual.lean), [smooth star quotient](../../CombUnipotent/Analysis/NativeStarSmooth.lean) and [both smooth duals in (7.7)](../../CombUnipotent/Analysis/NativeSmoothDouble.lean). The chapter and additional references cover 485 declarations in 129 modules. No registered input remains in this scope. The [tests](../../test.lean) exercise both strict thresholds and the two quaternionic rows at k = 2. |
 | [#76](https://github.com/jiajunma/unipotentrepn/issues/76) | Closed | [Theorem 6.15](../../CombUnipotent/Analysis/NativePrescribedDual.lean) for every Haar normalization and the given smooth dual. Both signs of the witness, the limiting dimension and rank zero are included. Rapid generation and full-lift closure are unnecessary. See I2M and I2N. |
@@ -455,6 +455,22 @@ Strict coverage reached all 13,039 project modules on that revision.
 The bracket includes its antidiagonal multiplicity. The metaplectic
 defect is strict in positive dimension. Evaluating the contraction
 on a special action and bounding its scalar are left to #656 and #657.
+
+For [#14](https://github.com/jiajunma/unipotentrepn/issues/14), D82M at
+`a6346bb220d3` constructs the [isomorphisms](../../CombUnipotent/Specht/CartanModuleD.lean)
+for the type D induction in Counting 8.2. For a nonempty c-block the map
+takes a generator to the pair of its classes for the two characters in
+D82. The inverse uses the half sum and the half difference for any
+element odd on the c-block. For an empty c-block the map preserves
+each generator. The maps intertwine the full signed action.
+
+Fresh job 4900555 checked six definitions and six theorems with no
+replay cache hit. The restricted isomorphisms in `cartan_module_comparison`
+matched `cartanModuleSpec`. Job 4900723 audited the 380 project modules
+under a single-import root and checked the twelve blueprint references.
+Only `propext`, `Classical.choice` and `Quot.sound` occur. No
+`LocalAssumptions` input is used. The identification of the corrected
+sum with the real coherent continuation module remains open.
 
 For [#14](https://github.com/jiajunma/unipotentrepn/issues/14), D82 at
 `ad6f4c5f4902` proves the [type D comparison](../src/chapters/branching.tex)
