@@ -5437,3 +5437,148 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   lemma, using the three coordinate identities for the scalar and
   the two tangent blocks.
 \end{proof}
+
+\begin{definition}
+  \label{def:eigenflag_positive_branches}
+  \lean{BMSZ.Orbit.Eigenflag.positive_branches}
+  \leanok
+  Label the factors by the minimal primes of the total ring $A$.
+  Let $d:A\to D^{I^\pi}$ evaluate on the fixed indices and set
+  the negative variables to zero, with $D=\mathbb C[[w_+,s]]$.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:eigenflag_positive_comparison}
+  \lean{BMSZ.Orbit.Eigenflag.positive_branches_apply, BMSZ.Orbit.Eigenflag.positive_branch_coordinates}
+  \lean{BMSZ.Orbit.Eigenflag.positive_branch_residue, BMSZ.Orbit.Eigenflag.positive_comparison}
+  \lean{BMSZ.Orbit.Eigenflag.finite_positive_section}
+  \leanok
+  \uses{def:eigenflag_positive_branches,thm:eigenflag_signed_series_fixed,thm:eigenflag_cartan_equations,thm:eigenflag_fixed_product_away}
+  In the signed graph coordinates $d$ preserves the scalar and
+  positive variables and kills the negative variables. A common
+  finite section descends to a finite map $D\to A/J_e$.
+  For some $N$ the image of $d$ contains $s^N D^{I^\pi}$ and
+  $s^{2N}\ker d\subset J_e\subset\ker d$. Congruence of the original
+  branches modulo $s$ is inherited by the projected branches.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compose the positive section with the original section $g$.
+  It has the required coordinates. For the quotient map $q$ the
+  composite $qg$ kills $\ker r$ by equivariance, hence $qgjr=qg$.
+  Since $qg$ is finite so is $qgj$. Apply the integral bounds for
+  the product of the factors with the contracted permutation.
+  Apply $r$ to each original divisibility by $s$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_symmetric_branches}
+  \lean{BMSZ.Orbit.Eigenflag.symmetric_graphs, BMSZ.Orbit.Eigenflag.symmetric_branches}
+  \leanok
+  \uses{lem:eigenflag_positive_comparison,thm:eigenflag_signed_branch_model,thm:eigenflag_cartan_equations}
+  Let $T\in\mathfrak p$ have the induced top columns, with
+  $\kappa>0$ and second source column at most $\kappa$.
+  In the actual completed image $A$ let $J$ be the ambient
+  Cartan equations and $s$ the original parameter. The constructed
+  Cartan permutation gives
+  \[
+    (A/J)[1/s]\simeq\prod_{\pi p=p}\mathbb C[[w_+,s]][1/s].
+  \]
+  Here $p$ runs over minimal primes of $A$. The finite common
+  section sends every retained series to that same series in each
+  factor. The integral bounds and congruence above hold for these maps.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Construct the Cartan action by completion. Take its simultaneous
+  signed graph model and label the projections by their kernels.
+  Apply the positive comparison and use equality of the ambient
+  equations with the difference ideal. The central projection
+  theorem for the original branches supplies the congruence.
+\end{proof}
+
+\begin{definition}
+  \label{def:eigenflag_punctured_ideal}
+  \lean{BMSZ.Orbit.Eigenflag.punctured_ideal}
+  \leanok
+  Write $J^{\rm sat}$ for the contraction of $J[1/s]$ from
+  $A[1/s]$. This ideal defines the scheme closure from the open.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:eigenflag_punctured_ideal}
+  \lean{BMSZ.Orbit.Eigenflag.punctured_ideal_mem, BMSZ.Orbit.Eigenflag.punctured_ideal_annihilates}
+  \lean{BMSZ.Orbit.Eigenflag.saturation_kernel, BMSZ.Orbit.Eigenflag.punctured_ideal_kernel}
+  \lean{BMSZ.Orbit.Eigenflag.projected_power_bound, BMSZ.Orbit.Eigenflag.projected_common_section}
+  \leanok
+  \uses{def:eigenflag_punctured_ideal,lem:eigenflag_positive_comparison}
+  Under the preceding kernel bounds, $\ker d=J^{\rm sat}$.
+  The bound on the cokernel and the common section pass to
+  $A/\ker d$. Any module killed by $J$ on which $s$ acts
+  injectively is also killed by $J^{\rm sat}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Contraction says precisely that $s^m a\in J$ for some $m$.
+  Cancel $s^m$ on each series factor, or on the module in question.
+  Conversely the kernel bound supplies such an exponent.
+  Project the lifts and the common section to the quotient.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_symmetric_special_length}
+  \lean{BMSZ.Orbit.Eigenflag.projected_empty, BMSZ.Orbit.Eigenflag.saturated_graph_length}
+  \lean{BMSZ.Orbit.Eigenflag.punctured_graph_length, BMSZ.Orbit.Eigenflag.symmetric_special_length}
+  \lean{BMSZ.Orbit.Eigenflag.signed_geometric_length, BMSZ.Orbit.Eigenflag.term_geometric_length}
+  \leanok
+  \uses{thm:eigenflag_symmetric_branches,lem:eigenflag_punctured_ideal,lem:eigenflag_graph_special_length,cor:eigenflag_fixed_prime_count}
+  If no prime is fixed, $A/J^{\rm sat}=0$. Otherwise the radical
+  of the scalar ideal on $A/J^{\rm sat}$ is prime, and the generic
+  length of its scalar fibre is the number of fixed primes. For
+  the signed top matrices this gives one in the ordinary case and
+  two for the split sign pair in either exceptional case. The
+  pure sign pairs in those exceptional cases give the empty closure.
+  On a permitted term this length is the factor multiplying its
+  source coefficient under signed induction.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Embed the quotient by the kernel in the product. An empty product
+  has zero ring. Otherwise contract the prime of the scalar in any
+  one factor. The projections agree modulo $s$, so the uniform
+  denominator bound identifies this contraction with the radical.
+  The section identifies the reduced quotient with $D/(s)$.
+  The graph length theorem counts each factor once even when
+  they meet. Use the fixed prime count and the permitted term
+  identity. This computes the geometric factor. Determining the
+  module carried by each factor requires a further comparison.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_weighted_graph_length}
+  \lean{BMSZ.Orbit.Eigenflag.lattice_product_length, BMSZ.Orbit.Eigenflag.coordinate_graph_length}
+  \lean{BMSZ.Orbit.Eigenflag.weighted_coordinates_card, BMSZ.Orbit.Eigenflag.constant_coordinates_card}
+  \lean{BMSZ.Orbit.Eigenflag.weighted_graph_length, BMSZ.Orbit.Eigenflag.constant_graph_length}
+  \leanok
+  \uses{thm:eigenflag_lattice_length,lem:eigenflag_graph_special_length}
+  Let $R$ act on a finite collection of copies of a domain $D$
+  by $v_i:R\to D$, with $v_i(s)=t\ne0$. Suppose
+  $q:D\to R/\mathfrak p$ has kernel $(t)$ at a prime $\mathfrak p$
+  and $qv_i$ is the quotient map for each $i$. If an $R$-module
+  $M$ embeds linearly in $\prod_i D^{d_i}$ with cokernel killed
+  by a power of $s$, then
+  \[
+    \ell_{R_{\mathfrak p}}((M/sM)_{\mathfrak p})=\sum_i d_i.
+  \]
+  In particular a common rank $d$ gives $d$ times the number of
+  factors. This statement allows zero ranks and empty products.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Multiplication by $t$ is injective on the product. Lattice
+  invariance replaces $M$ by this product in the length calculation.
+  Reduction of the coordinates gives the sum of copies of
+  $R/\mathfrak p$ with kernel the image of $s$. Each has length
+  one after localization. Index the coordinates by the pairs of
+  a branch and a basis index, and count this finite set.
+\end{proof}
