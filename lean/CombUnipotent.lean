@@ -7928,6 +7928,8 @@ import CombUnipotent.AC.SignatureBounds
 import CombUnipotent.AC.StageBound
 import CombUnipotent.AC.IntegralCycles
 import CombUnipotent.AC.HomModel
+import CombUnipotent.AC.HomPainting
+import CombUnipotent.AC.HomPolynomial
 import CombUnipotent.AC.NativeSmooth
 import CombUnipotent.AC.TransferRelations
 import CombUnipotent.AC.TensorFiltration

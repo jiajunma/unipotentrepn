@@ -230,6 +230,459 @@ operators below works for any two sizes, including zero.
   coincide.
 \end{proof}
 
-This proposition transfers the Weyl identity used in AH5. It does
-not supply that identity, the compact vacuum character or the
-comparison with the smooth oscillator in Definition~\ref{def:ut_inputs}.
+\section{The central word of the Hom action}
+
+We prove (21) and (22) of AH5 on the same algebra as
+Proposition~\ref{prop:ah_transfer}. The input is the given source in
+the Hom convention. The last part of this section converts the result
+to the ordinary tensor convention of Definition~\ref{def:ut_inputs}.
+Throughout, indices start at zero. In particular
+$\rho_m(i)=(m-1)/2-i$.
+
+\begin{definition}[Shifted matrix evaluation]
+  \label{def:ah_char}
+  \lean{BMSZ.AC.TypeA.reverseCenter, BMSZ.AC.TypeA.differenceOp, BMSZ.AC.TypeA.coefficient}
+  \lean{BMSZ.AC.TypeA.oscillatorWeight, BMSZ.AC.TypeA.Restricts, BMSZ.AC.TypeA.rhoTail}
+  \lean{BMSZ.AC.TypeA.Center, BMSZ.AC.TypeA.halfRoot, BMSZ.AC.TypeA.spectralWeight}
+  \lean{BMSZ.AC.TypeA.charAt, BMSZ.AC.TypeA.topAt}
+  \leanok
+  Write $U_m=U(\mathfrak{gl}_m)$ and $Z_m=Z(U_m)$. For
+  $l\in\mathbb C^m$ let $T_l$ be the highest coefficient at
+  diagonal weight $l-\rho_m$ on the coordinate flag, normalized
+  by $T_l(1)=1$. Its restriction to $Z_m$ is $\chi_l$.
+  Let $S$ be the enveloping antipode. For $x\in Z_N$, $y\in Z_n$ put
+  $D=L(x)-R(Sy)$, and take coefficients of operators by
+  pairing their values with polynomial vectors. For $n\le N$ say
+  that $y$ restricts $x$ at a tail $t$ if
+  $\chi_{(s,t)}(x)=\chi_s(y)$ for every $s\in\mathbb C^n$.
+  We use absolute indices $i\ge n$ for $t_i$. In the application
+  $t_i=\rho_N(i)+n/2$ and a row-degree vector $r$ gives the
+  shifted weight $r+n/2+\rho_N$.
+\end{definition}
+
+\begin{lemma}[Evaluation on a rightmost Borel letter]
+  \label{lem:ah_center}
+  \lean{BMSZ.AC.TypeA.read_upper, BMSZ.AC.TypeA.read_center, BMSZ.AC.TypeA.coordinate_trace}
+  \lean{BMSZ.AC.TypeA.linear_coroot, BMSZ.AC.TypeA.character_swap, BMSZ.AC.TypeA.charAt_permutation}
+  \lean{BMSZ.AC.TypeA.charAt_list, BMSZ.AC.TypeA.spectral_apply, BMSZ.AC.TypeA.diagonal_weight}
+  \lean{BMSZ.AC.TypeA.diagonal_entry, BMSZ.AC.TypeA.diagonal_value, BMSZ.AC.TypeA.top_one}
+  \lean{BMSZ.AC.TypeA.top_center, BMSZ.AC.TypeA.top_upper, BMSZ.AC.TypeA.top_lower}
+  \lean{BMSZ.AC.TypeA.top_right, BMSZ.AC.TypeA.top_left}
+  \uses{def:ah_char,thm:st_list_trace}
+  \leanok
+  Suppose $F$ is linear on $U_m$, vanishes on $uE_{ij}$ for
+  $i<j$, and takes $uE_{ii}$ to $(l_i-\rho_m(i))F(u)$.
+  Then $F(z)=\chi_l(z)F(1)$ for every $z\in Z_m$.
+  Permuting $l$ fixes $\chi_l$. In the doubled integral
+  convention $l_i=a_i/2$ this is the character of the list $a$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand an upper triangular matrix in its entries. The strictly
+  upper terms give zero, and the diagonal terms evaluate against
+  $l-\rho_m$. Consequently $F$ kills each left multiple of a
+  defining relation of the Verma module. The class of the central
+  word $z$ there is $\chi_l(z)$ times the class of $1$. The
+  normalized coefficient also kills words with a strictly lower
+  letter at the left and reads left diagonal letters with the same
+  weight. For the root $\epsilon_i-\epsilon_j$, pair its coroot
+  $[X,Y]$ with each $E_{aa}$ by trace. The resulting entry is
+  $(\delta_{ia}-\delta_{ja})\operatorname{tr}(XY)$.
+  The root takes value $2$ on the coroot, so the common multiplier
+  is $1$. Thus its reflection interchanges coordinates $i,j$.
+  Apply invariance of the canonical character under these
+  reflections and generation by transpositions. The integral
+  comparison is Theorem~\ref{thm:st_list_trace}.
+\end{proof}
+
+\begin{definition}[Last coordinate]
+  \label{def:ah_last}
+  \lean{BMSZ.AC.TypeA.LastBlock.cell, BMSZ.AC.TypeA.LastBlock.up, BMSZ.AC.TypeA.LastBlock.down}
+  \lean{BMSZ.AC.TypeA.LastBlock.corner, BMSZ.AC.TypeA.LastBlock.embed, BMSZ.AC.TypeA.LastBlock.shiftedCorner}
+  \lean{BMSZ.AC.TypeA.LastBlock.discarded}
+  \leanok
+  At rank $m+1$ let $H=E_{mm}$, $U_i=E_{im}$ and
+  $B_i=E_{mi}$ for $i<m$. Let $\phi$ be the upper left map
+  $E_{ij}\mapsto E_{ij}+\delta_{ij}/2$. For $c\in\mathbb C$ put
+  \[
+      J_c=\sum_i B_i U_{m+1}+\sum_i U_{m+1}U_i+U_{m+1}(H-c).
+  \]
+  Here $J_c$ is a vector subspace.
+\end{definition}
+
+\begin{lemma}[Restriction of one central word]
+  \label{lem:ah_restrict}
+  \lean{BMSZ.AC.TypeA.LastBlock.cell_law, BMSZ.AC.TypeA.LastBlock.embed_apply, BMSZ.AC.TypeA.LastBlock.embed_other}
+  \lean{BMSZ.AC.TypeA.LastBlock.embed_diagonal, BMSZ.AC.TypeA.LastBlock.cell_down, BMSZ.AC.TypeA.LastBlock.up_cell}
+  \lean{BMSZ.AC.TypeA.LastBlock.corner_down, BMSZ.AC.TypeA.LastBlock.corner_cell, BMSZ.AC.TypeA.LastBlock.corner_embed}
+  \lean{BMSZ.AC.TypeA.LastBlock.lift_fixed, BMSZ.AC.TypeA.LastBlock.central_representative, BMSZ.AC.TypeA.LastBlock.discard_multiply}
+  \lean{BMSZ.AC.TypeA.LastBlock.cell_range, BMSZ.AC.TypeA.LastBlock.representative, BMSZ.AC.TypeA.LastBlock.discard_down}
+  \lean{BMSZ.AC.TypeA.LastBlock.discard_up, BMSZ.AC.TypeA.LastBlock.discard_corner, BMSZ.AC.TypeA.LastBlock.discard_left}
+  \lean{BMSZ.AC.TypeA.LastBlock.discard_cell_left, BMSZ.AC.TypeA.LastBlock.discard_corner_left, BMSZ.AC.TypeA.LastBlock.discard_cell_right}
+  \lean{BMSZ.AC.TypeA.LastBlock.discard_value, BMSZ.AC.TypeA.LastBlock.upper_shift, BMSZ.AC.TypeA.LastBlock.embed_value}
+  \lean{BMSZ.AC.TypeA.LastBlock.drop_last, BMSZ.AC.TypeA.restrict_center, BMSZ.AC.TypeA.LastBlock.span_last}
+  \uses{lem:ah_center,def:ah_last,lem:go_triangular,lem:jams_adjoint_lift}
+  \leanok
+  For any $x\in Z_N$ and prescribed last $N-n$ coordinates
+  there exists $y\in Z_n$ restricting $x$ at these coordinates.
+  This holds also for $n=0$ and for an empty tail.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Drop the last coordinate $a$ and put $c=a-\rho_{m+1}(m)$.
+  The added half trace vanishes on brackets, so $\phi$ is an
+  algebra map. Matrix commutators show that $J_c$ is stable
+  under $\phi(U_m)$ on both sides and under left multiplication
+  by $H$. Indeed $[E_{ij},B_b]=-\delta_{bi}B_j$ and
+  $[U_b,E_{ij}]=-\delta_{jb}U_i$ for $i,j<m$. Also $H$ commutes
+  with the upper left block and $[H,B_b]=B_b$.
+
+  Put $P=J_c+\phi(U_m)$. It contains $1$ and is stable on the
+  left by the upper left block. For $H$ use
+  $H\phi(v)=\phi(v)(H-c)+c\phi(v)$. A word beginning with
+  $B_i$ or ending with $U_i$ belongs to $J_c$. To handle a
+  word beginning with $U_i$, move that letter to the right.
+  Every commutator replaces two letters by a linear combination
+  of single letters. Thus induction on length puts every word in
+  $P$, by the word argument of Lemma~\ref{lem:go_triangular}.
+
+  Choose $u$ with $x-\phi(u)\in J_c$. Then $M=\phi^{-1}J_c$
+  is adjoint stable and all $[A,u]$, $A\in\mathfrak{gl}_m$,
+  lie in $M$, by centrality of $x$. Use the finite dimensional
+  adjoint realization $q$ of Lemma~\ref{lem:jams_adjoint_lift}
+  containing $u$ in its image. Replace a preimage of $u$ by
+  its orthogonal projection to $(q^{-1}M)^\perp$. The subspace
+  $q^{-1}M$ is stable under the action and its adjoints. The
+  derivative of the projected vector therefore belongs to
+  both $q^{-1}M$ and its orthogonal complement. It is zero.
+  Its image $y$ is central and $u-y\in M$.
+
+  For $l_m=a$, $T_l$ vanishes on all three summands of $J_c$.
+  The restricted coefficient $T_l\circ\phi$ has diagonal
+  weight $l_i-\rho_{m+1}(i)+1/2=l_i-\rho_m(i)$ for $i<m$.
+  Lemma~\ref{lem:ah_center} gives the required equality for $y$.
+  Iterate from right to left, using $x$ itself for an empty tail.
+\end{proof}
+
+\begin{definition}[Rectangular directions and Fischer adjoints]
+  \label{def:ah_tests}
+  \lean{BMSZ.AC.TypeA.HasFischerAdjoint, BMSZ.AC.TypeA.heightOf, BMSZ.AC.TypeA.direction}
+  \lean{BMSZ.AC.TypeA.rowLine, BMSZ.AC.TypeA.colLine, BMSZ.AC.TypeA.onDiagonal}
+  \leanok
+  On the all-creation polynomial space write
+  $P_{ij}=\sum_a X_{ia}\partial_{ja}$ and
+  $Q_{ab}=\sum_i X_{ia}\partial_{ib}$.
+  A joint highest vector is killed by the strictly upper directions
+  of both systems and has definite eigenvalues under their diagonal
+  directions. A Fischer adjoint represents every transposed
+  coefficient by a polynomial vector for the Fischer pairing,
+  linear in its first argument. Give a monomial of exponent $m$
+  height $\sum_{i,a}(i+a)m_{ia}$ and diagonal degree
+  $\sum_{i=a}m_{ia}$.
+\end{definition}
+
+\begin{lemma}[Detection and matching degrees]
+  \label{lem:ah_pivot}
+  \lean{BMSZ.AC.TypeA.matching_degrees, BMSZ.AC.TypeA.right_ext, BMSZ.AC.TypeA.minimal_raising}
+  \lean{BMSZ.AC.TypeA.minimal_weight, BMSZ.AC.TypeA.lowest_test, BMSZ.AC.TypeA.highest_test}
+  \lean{BMSZ.AC.TypeA.preceding_term, BMSZ.AC.TypeA.pivot_exclusion, BMSZ.AC.TypeA.direction_transpose}
+  \lean{BMSZ.AC.TypeA.direction_coeff, BMSZ.AC.TypeA.direction_weight, BMSZ.AC.TypeA.leading_diagonal}
+  \lean{BMSZ.AC.TypeA.leading_weights}
+  \uses{def:ah_tests,lem:gi_skew_leading}
+  \leanok
+  If $n\le N$, the row and column weights $(r,c)$ of a nonzero
+  joint highest vector satisfy $r_a=c_a$ for $a<n$ and $r_i=0$
+  for $i\ge n$. An operator commuting with all the directions and
+  admitting a Fischer adjoint vanishes if it kills all the joint
+  highest vectors of nonnegative integral weights.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take a monomial of maximal diagonal degree in a highest vector.
+  If it contains $X_{ia}$ with $i>a$, apply $P_{ai}$. Its
+  summand with column $a$ replaces one such factor by $X_{aa}$.
+  The coefficient at the new monomial is the old coefficient
+  times the positive exponent of $X_{ia}$. No other summand
+  can increase diagonal degree, and for the indicated summand
+  the preimage monomial is unique. This contradicts highest
+  weight. If $i<a$, use the summand with row $i$ in $Q_{ia}$.
+  Thus the chosen monomial is diagonal. Reading each Euler
+  operator on its coefficient proves the assertion on weights.
+
+  Let $T$ be a nonzero operator as in the statement. Among all
+  monomials occurring in any $Tv$, choose one of least height,
+  say $X^m$. There is a nonzero polynomial $p$ with
+  $\langle v,p\rangle=\langle Tv,X^m\rangle$ for every $v$.
+  The adjoint of an upper direction is its lower direction.
+  Pairing an upper direction of $p$ against $v$ therefore reads
+  the coefficient at $m$ after applying the lower direction to
+  $Tv$. Such a term must come from a strictly smaller height.
+  It vanishes. The diagonal operators are self-adjoint and read
+  the row and column counts of $m$, so $p$ is among the vectors
+  being tested. But $Tp=0$ would give
+  $\langle p,p\rangle=\langle Tp,X^m\rangle=0$.
+\end{proof}
+
+
+\begin{definition}[The downward substitution]
+  \label{def:ah_down}
+  \lean{BMSZ.AC.TypeA.backwards, BMSZ.AC.TypeA.reverseBasis, BMSZ.AC.TypeA.downPolynomial}
+  \lean{BMSZ.AC.TypeA.downward}
+  \uses{def:ah_char}
+  \leanok
+  Let $w$ be the reversal matrix, sending basis vector $i$
+  to $\bar i=m-1-i$. Write $k=N-n$, $n\le N$. For
+  $s\in\mathbb C^n$ put $s^\downarrow=(-s,\rho_k)$, and
+  let $f^\downarrow$ be substitution of these entries into a
+  polynomial $f$ in $N$ variables, in the indicated order.
+\end{definition}
+
+\begin{lemma}[Reversing a central word]
+  \label{lem:ah_antipode}
+  \lean{BMSZ.AC.TypeA.backwards_mul, BMSZ.AC.TypeA.mul_backwards, BMSZ.AC.TypeA.backwards_square}
+  \lean{BMSZ.AC.TypeA.reverse_generator, BMSZ.AC.TypeA.halfRoot_rev, BMSZ.AC.TypeA.reverse_evaluation}
+  \uses{lem:ah_center,def:ah_down}
+  \leanok
+  We have $\chi_s(Sy)=\chi_{-s}(y)$ for every $y\in Z_n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:ah_center} to
+  $u\mapsto T_s(\operatorname{Ad}(w)Su)$. A rightmost $E_{ij}$
+  becomes $-E_{\bar i\bar j}$ on the left. For $i<j$ this
+  kills the coefficient, and for $i=j$ it multiplies it by
+  $-s_{\bar i}+\rho_n(\bar i)=-s_{\bar i}-\rho_n(i)$.
+  Conjugation by $w$ fixes every central word by invariance
+  under the full linear group. Permute the shifted coordinates
+  back to their original order.
+\end{proof}
+
+\begin{lemma}[The two evaluations of one Fischer coefficient]
+  \label{lem:ah_eval}
+  \lean{BMSZ.AC.TypeA.commute_maps, BMSZ.AC.TypeA.center_left, BMSZ.AC.TypeA.center_right}
+  \lean{BMSZ.AC.TypeA.difference_row, BMSZ.AC.TypeA.difference_col, BMSZ.AC.TypeA.left_evaluation}
+  \lean{BMSZ.AC.TypeA.right_evaluation, BMSZ.AC.TypeA.HasFischerAdjoint.add, BMSZ.AC.TypeA.HasFischerAdjoint.neg}
+  \lean{BMSZ.AC.TypeA.word_adjoint, BMSZ.AC.TypeA.left_direction, BMSZ.AC.TypeA.right_direction}
+  \lean{BMSZ.AC.TypeA.left_adjoint, BMSZ.AC.TypeA.right_adjoint, BMSZ.AC.TypeA.difference_adjoint}
+  \lean{BMSZ.AC.TypeA.rhoTail_add, BMSZ.AC.TypeA.matching_shift, BMSZ.AC.TypeA.highest_substitution}
+  \lean{BMSZ.AC.TypeA.polynomial_identity, BMSZ.AC.TypeA.transfer_restriction}
+  \uses{lem:ah_restrict,lem:ah_pivot,prop:ah_transfer}
+  \leanok
+  Suppose $y$ restricts $x$ at $\rho_k$. Then
+  $L(x)=R(Sy)$ in every Darboux realization of the commutation
+  relations of Proposition~\ref{prop:ah_transfer}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the all-creation model the actions on letters are
+  \[
+    L(E_{ij})=P_{ij}+\delta_{ij}n/2,\qquad
+    R(E_{ab})=-Q_{ba}-\delta_{ab}N/2 .
+  \]
+  The systems commute. Thus centrality of $x$ and $Sy$ makes
+  $D=L(x)-R(Sy)$ commute with every $P_{ij}$ and $Q_{ab}$.
+  Each of these directions has the transposed direction as its
+  Fischer adjoint. Taking adjoints reverses products and conjugates
+  scalars, so $D$ has a Fischer adjoint too.
+
+  For a nonzero joint highest vector $p$ of row and column
+  weights $r,c$ put $q=Dp$. Then $q$ satisfies the same highest
+  equations, even if it vanishes. Put
+  $\lambda=r+n/2+\rho_N$ and $\nu=c+N/2+\rho_n$.
+  Lemma~\ref{lem:ah_pivot} gives $\lambda=(\nu,\rho_k)$ since
+  $\rho_N(a)-\rho_n(a)=k/2$ for $a<n$ and
+  $\rho_N(n+b)+n/2=\rho_k(b)$. Apply Lemma~\ref{lem:ah_center}
+  to the two functionals
+  \[
+     u\longmapsto \langle L(u)p,q\rangle,\qquad
+     v\longmapsto \langle R(Sv)p,q\rangle .
+  \]
+  The first reads a rightmost upper triangular letter on $p$.
+  In the second a rightmost $E_{ab}$ becomes a leftmost
+  $Q_{ba}+\delta_{ab}N/2$. Taking its adjoint puts
+  $Q_{ab}+\delta_{ab}N/2$ on $q$. The diagonal eigenvalues
+  are real. Thus the two central coefficients are respectively
+  $\chi_\lambda(x)\langle p,q\rangle$ and
+  $\chi_\nu(y)\langle p,q\rangle$. Their difference is
+  $\langle q,q\rangle$ and vanishes by restriction.
+  Consequently $Dp=0$. Apply detection in
+  Lemma~\ref{lem:ah_pivot} and then Proposition~\ref{prop:ah_transfer}.
+\end{proof}
+
+\begin{theorem}[AH5, the central identity and parameter]
+  \label{thm:ah_word}
+  \lean{BMSZ.AC.TypeA.hom_central_identity, BMSZ.AC.TypeA.hom_central_parameter, BMSZ.AC.TypeA.down_aeval}
+  \lean{BMSZ.AC.TypeA.central_polynomial_downward, BMSZ.AC.TypeA.hom_polynomial_image, BMSZ.AC.TypeA.coordinates_all}
+  \lean{BMSZ.AC.TypeA.charAt_ext, BMSZ.AC.TypeA.downward_head, BMSZ.AC.TypeA.downward_tail}
+  \lean{BMSZ.AC.TypeA.unique_downward, BMSZ.AC.TypeA.hom_downward}
+  \uses{lem:ah_antipode,lem:ah_eval,lem:ah_restrict,thm:st_verma_separates,lem:ac_transfer_word}
+  \leanok
+  For every $x\in Z_N$ there is a unique $z\in Z_n$ with
+  $\chi_s(z)=\chi_{s^\downarrow}(x)$ for all $s$.
+  We have $L(x)=R(z)$. If $x$ has evaluation polynomial $f$,
+  then $z$ has evaluation polynomial $f^\downarrow$, giving
+  (21). Let $d$ be the small input action, of central character
+  $\chi_\mu$, and $b$ a bilinear map satisfying
+  \[
+     b(R(X)v,m)+b(v,d(X)m)=0\qquad (X\in\mathfrak{gl}_n).
+  \]
+  Then $b(L(x)v,m)=\chi_{(\mu,\rho_k)}(x)b(v,m)$ as in (22).
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose $y$ by Lemma~\ref{lem:ah_restrict} at the indicated tail.
+  Take $z=Sy$ and apply Lemmas~\ref{lem:ah_antipode}
+  and~\ref{lem:ah_eval}. Every diagonal functional is determined
+  by its values on the diagonal matrix units and hence occurs in
+  the shifted coordinates. Separation of the center by
+  Theorem~\ref{thm:st_verma_separates} gives uniqueness. For the
+  polynomial formula, evaluate the substitution on each variable,
+  then extend by the polynomial algebra property. Moving $z$
+  through $b$ reverses the word and negates each letter by
+  Lemma~\ref{lem:ac_transfer_word}. This gives $d(Sz)=d(y)$,
+  which acts by $\chi_\mu(y)=\chi_{(\mu,\rho_k)}(x)$.
+\end{proof}
+
+\begin{theorem}[The doubled row and the transferred ideal]
+  \label{thm:ah_lists}
+  \lean{BMSZ.AC.TypeA.tail_entry, BMSZ.AC.TypeA.integral_coordinates, BMSZ.AC.TypeA.hom_integral_parameter}
+  \lean{BMSZ.AC.TypeA.pup_string, BMSZ.AC.TypeA.hom_pup_parameter, BMSZ.AC.TypeA.hom_kernel_transfer}
+  \lean{BMSZ.AC.TypeA.intertwine_words, BMSZ.AC.TypeA.hom_infinitesimal}
+  \uses{thm:ah_word,lem:jns_row,lem:ut_parameter,thm:ji_kernel,thm:ji_rows}
+  \leanok
+  Let $a,c$ be integral lists of lengths $n,N$. Suppose as multisets
+  $c=a+\operatorname{row}(N-n)$, where the row is the doubled
+  string of $\rho_{N-n}$ and subtraction is natural subtraction.
+  Then $n\le N$. If a two-sided ideal $J$ contains the small central
+  kernel at $a$, its transfer contains the large central kernel
+  at $c$. If $b$ in Theorem~\ref{thm:ah_word} spans its target,
+  intertwines the large matrix units and the input has the
+  character of $a$, the target has the character of $c$.
+  On a nonempty painting one may also evaluate on each pair
+  $(v,m)$ assuming the input is killed by the indicated
+  linear kernel of the descended painting.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take cardinalities to get $N=n+(N-n)$. Order the large
+  coordinates as the input followed by the neutral string, using
+  the row formula of Lemma~\ref{lem:jns_row}. The list character
+  is unchanged by this permutation. Apply
+  Theorem~\ref{thm:ah_word} at half the list entries.
+  If a large central element $x$ evaluates to zero, its
+  restriction $y$ evaluates to zero on the small list. Hence
+  $y\in J$, and $L(x)=R(Sy)$ lies in the defining right ideal
+  of the transfer. This proves the asserted containment
+  for the central kernel. For the action statement, matrix-unit
+  equivariance extends by sums and products to every word.
+  The scalar equation on the spanning pairs extends by linearity.
+  For a painting use Lemma~\ref{lem:ut_parameter} and the
+  central equations of the kernel on the source.
+\end{proof}
+
+\begin{definition}[The change of source action]
+  \label{def:ah_change}
+  \lean{BMSZ.AC.TypeA.negativeTranspose, BMSZ.AC.TypeA.negativeCenter, BMSZ.AC.TypeA.signatureLie}
+  \lean{BMSZ.AC.TypeA.signMatrix, BMSZ.AC.TypeA.signBasis, BMSZ.AC.TypeA.sourceChange}
+  \lean{BMSZ.AC.TypeA.sourceLie}
+  \leanok
+  In a signature basis let $B$ be the diagonal matrix of the signs
+  $\epsilon_i$. Transport along the chosen indexing by
+  $\{0,\ldots,n-1\}$. Write $\tau(X)=-X^t$ and
+  $\sigma(X)=B\tau(X)B$ and use the same symbols for the
+  induced algebra homomorphisms.
+\end{definition}
+
+\begin{theorem}[AH7 on the complexified source and its center]
+  \label{thm:ah_ordinary}
+  \lean{BMSZ.AC.TypeA.negative_generator, BMSZ.AC.TypeA.negative_twice, BMSZ.AC.TypeA.negative_evaluation}
+  \lean{BMSZ.AC.TypeA.contragredient_center, BMSZ.AC.TypeA.reverse_list, BMSZ.AC.TypeA.ordinary_input}
+  \lean{BMSZ.AC.TypeA.diagonal_reindex, BMSZ.AC.TypeA.ordinary_infinitesimal, BMSZ.AC.TypeA.sign_square}
+  \lean{BMSZ.AC.TypeA.opposition_entry, BMSZ.AC.TypeA.opposition_derivative, BMSZ.AC.TypeA.letter_sum}
+  \lean{BMSZ.AC.TypeA.negative_letter, BMSZ.AC.TypeA.signMatrix_square, BMSZ.AC.TypeA.sourceLie_twice}
+  \lean{BMSZ.AC.TypeA.sourceChange_letter, BMSZ.AC.TypeA.sourceChange_derivative}
+  \uses{def:ah_change,lem:op-phase,lem:cov-signature,thm:ah_lists,lem:ah_antipode}
+  \leanok
+  On the signature group the projected conjugation has derivative
+  $\sigma$ along paths $h(-t)=h(t)^{-1}$ with differentiable
+  matrix entries at zero. On the center $\sigma=S$. Using
+  $R\circ\sigma$ in the diagonal relation, the spanning and
+  equivariance hypotheses of Theorem~\ref{thm:ah_lists} give
+  the character at $c=(-a)+\operatorname{row}(N-n)$,
+  where $-a$ denotes entrywise negation.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For the projected matrix $h$, the metric equation gives
+  $\bar h_{ij}=\epsilon_i\epsilon_j(h^{-1})_{ji}$. Differentiate
+  the right hand side along the reversed path. This also works
+  with the covering group since projection respects inversion.
+  The negative transpose respects brackets and squares to the
+  identity. On $u\mapsto T_s(\operatorname{Ad}(w)\tau u)$ a
+  rightmost $E_{ij}$ becomes a rightmost $-E_{\bar j\bar i}$.
+  The upper and diagonal tests of Lemma~\ref{lem:ah_center}
+  again give $\chi_{-s}$ on central words. Conjugation by $B$
+  fixes the center. Now use Lemma~\ref{lem:ah_antipode} and
+  central separation. Finally $\sigma^2=1$ on the Lie algebra.
+  Replacing $X$ by $\sigma X$ in the relation gives $R$ on
+  the oscillator and $d\circ\sigma$ on the input. This input
+  has the negated character coordinates. Apply
+  Theorem~\ref{thm:ah_lists}.
+\end{proof}
+
+\begin{definition}[The algebraic joint quotient for a painting]
+  \label{def:ah_joint}
+  \lean{BMSZ.AC.TypeA.HomJoint.joint, BMSZ.AC.TypeA.HomJoint.classes, BMSZ.AC.TypeA.HomJoint.action}
+  \lean{BMSZ.AC.TypeA.HomJoint.axes, BMSZ.AC.TypeA.HomJoint.polarity, BMSZ.AC.TypeA.HomJoint.rectangle}
+  \lean{BMSZ.AC.TypeA.HomJoint.frame, BMSZ.AC.TypeA.HomJoint.mixedFrame}
+  \uses{def:ah_change}
+  \leanok
+  In the joint quotient of the polynomial space tensored with
+  the algebraic input, impose the diagonal Lie relation of
+  Theorem~\ref{thm:ah_word} with small action $R\circ\theta$
+  and the compact relations
+  $r(u)p\otimes k(u)m-p\otimes m$. Use $\theta=1$ or
+  $\theta=\sigma$. When $r(u)$ commutes with every large
+  matrix unit action, denote the induced large action by $e$.
+  For a painting $t$ take the rectangle of its boxes against
+  those of its descent, indexing both finite dimensions by
+  their ordered signature axes. Use the polarization of
+  Proposition~\ref{prop:ah_transfer} according to equality
+  of the two signs.
+\end{definition}
+
+\begin{theorem}[Central character on the joint quotient]
+  \label{thm:ah_painting}
+  \lean{BMSZ.AC.TypeA.HomJoint.diagonal, BMSZ.AC.TypeA.HomJoint.spans, BMSZ.AC.TypeA.HomJoint.commutes}
+  \lean{BMSZ.AC.TypeA.HomJoint.action_class, BMSZ.AC.TypeA.HomJoint.hom_lift, BMSZ.AC.TypeA.HomJoint.ordinary_lift}
+  \lean{BMSZ.AC.TypeA.HomJoint.painting_character}
+  \uses{def:ah_joint,thm:ah_lists,thm:ah_ordinary,lem:fock_weyl,lem:ut_parameter}
+  \leanok
+  Under the compact commutation hypothesis of
+  Definition~\ref{def:ah_joint}, the action $e$ exists and has
+  the characters above for the respective list hypotheses.
+  In particular, for every painting with nonempty column list,
+  if the input character is given by the columns of its descent,
+  both actions on the respective joint quotients have the
+  character given by the columns of the painting.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The large action commutes with the small Lie operators by
+  Proposition~\ref{prop:ah_transfer}. Commutation with each
+  $r(u)$ extends to the whole enveloping algebra by induction
+  on matrix words. Thus the large action preserves the span
+  of both kinds of relations. On the images of pure tensors
+  it acts on the first factor. These classes span, so this
+  formula also verifies the algebra action laws. The diagonal
+  relation holds by construction, and Theorems~\ref{thm:ah_lists}
+  and~\ref{thm:ah_ordinary} apply. For the painting, the dimension
+  formula identifies the signed axes. Removing the first column
+  removes exactly its doubled neutral string. The union of the
+  remaining strings is invariant under negation by
+  Lemma~\ref{lem:ut_parameter}. Thus both list hypotheses hold.
+\end{proof}
+
+The scalar equations also hold on a zero quotient. Nonvanishing,
+the choice of compact action and comparison with the smooth
+oscillator in Definition~\ref{def:ut_inputs} require further arguments.

@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 199 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 447 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 448 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -556,6 +556,7 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | ACTHOM | P1 | [#407](https://github.com/jiajunma/unipotentrepn/issues/407) | Prove exactness at the unitary algebraic theta top and compute its admissible line and central twist | [#405](https://github.com/jiajunma/unipotentrepn/issues/405), [#363](https://github.com/jiajunma/unipotentrepn/issues/363), [#364](https://github.com/jiajunma/unipotentrepn/issues/364), [#324](https://github.com/jiajunma/unipotentrepn/issues/324), [#327](https://github.com/jiajunma/unipotentrepn/issues/327) |
 | AHHOM | P1 | [#663](https://github.com/jiajunma/unipotentrepn/issues/663) | Realize both matrix actions in the Weyl algebra of the corrected unitary Hom lift | [#324](https://github.com/jiajunma/unipotentrepn/issues/324), [#327](https://github.com/jiajunma/unipotentrepn/issues/327) |
 | AHCTR | P1 | [#664](https://github.com/jiajunma/unipotentrepn/issues/664) | Transfer the full center for the unitary Hom oscillator and identify the shifted quotient character | [#663](https://github.com/jiajunma/unipotentrepn/issues/663), [#345](https://github.com/jiajunma/unipotentrepn/issues/345), [#353](https://github.com/jiajunma/unipotentrepn/issues/353), [#593](https://github.com/jiajunma/unipotentrepn/issues/593) |
+| AHKMC | P1 | [#673](https://github.com/jiajunma/unipotentrepn/issues/673) | Realize the two compact matrix actions on the mixed polynomial space of the unitary Hom lift | [#663](https://github.com/jiajunma/unipotentrepn/issues/663), [#664](https://github.com/jiajunma/unipotentrepn/issues/664) |
 | ACTOD | P1 | [#417](https://github.com/jiajunma/unipotentrepn/issues/417) | Construct the unique simple strongly equivariant Weyl module on each matrix-chain orbit | [#405](https://github.com/jiajunma/unipotentrepn/issues/405) |
 | ACTOF | P1 | [#418](https://github.com/jiajunma/unipotentrepn/issues/418) | Prove the conormal exchange for finite matrix-chain orbits by two filtered Weyl calculations | [#417](https://github.com/jiajunma/unipotentrepn/issues/417) |
 | ACTOR | P1 | [#419](https://github.com/jiajunma/unipotentrepn/issues/419) | Reduce the matrix-chain Weyl algebra and lift a bounded simple pair module with the correct determinant twist | [#405](https://github.com/jiajunma/unipotentrepn/issues/405), [#407](https://github.com/jiajunma/unipotentrepn/issues/407) |
