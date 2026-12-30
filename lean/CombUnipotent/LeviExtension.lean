@@ -1035,3 +1035,11 @@ import CombUnipotent.LeviExtension.ChartSeriesEquality
 import CombUnipotent.LeviExtension.CartanLayerRank
 import CombUnipotent.LeviExtension.CartanLayerSum
 import CombUnipotent.LeviExtension.CartanLayerLength
+import CombUnipotent.LeviExtension.PathPowerCancel
+import CombUnipotent.LeviExtension.PathPowerKernel
+import CombUnipotent.LeviExtension.PathProductVanish
+import CombUnipotent.LeviExtension.PathProductDetect
+import CombUnipotent.LeviExtension.PathSectionIdentity
+import CombUnipotent.LeviExtension.PathSectionGraph
+import CombUnipotent.LeviExtension.PathGraphUnique
+import CombUnipotent.LeviExtension.PathGraphExistence

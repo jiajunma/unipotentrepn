@@ -9208,3 +9208,25 @@ vacuum coordinate and its inverse.
   their restriction identities and computes the left side as the sum
   of graph ranks. Substitute Lemma~\ref{lem:levi_cartan_layer_sum}.
 \end{proof}
+
+\begin{lemma}[A unique graph for a transverse character]
+  \label{lem:levi_path_graph_existence}
+  \lean{BMSZ.Theory.LeviExtension.Effective.path_power_cancel, BMSZ.Theory.LeviExtension.Effective.path_power_kernel, BMSZ.Theory.LeviExtension.Effective.path_product_vanish, BMSZ.Theory.LeviExtension.Effective.path_product_detect, BMSZ.Theory.LeviExtension.Effective.path_section_identity, BMSZ.Theory.LeviExtension.Effective.path_section_graph, BMSZ.Theory.LeviExtension.Effective.path_graph_unique, BMSZ.Theory.LeviExtension.Effective.path_graph_existence}
+  \leanok
+  Let $v:B\to R^J$ with $J$ finite have a common section $g$.
+  Suppose $v(z)^m R^J\subseteq v(B)$ and $z^{2m}\ker v\subseteq I$.
+  If $\chi:B\to F$ takes values in a field, kills $I$, has $\chi(z)\ne0$
+  and satisfies $\chi g=\tau$, then there is a unique $i\in J$ with
+  $\chi(y)=\tau(v(y)_i)$ for all $y$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Cancel a power of $\chi(z)$ to see that $\chi$ kills $\ker v$.
+  If no coordinate kernel lies in $\ker\chi$, multiply one witness from
+  each kernel. The product lies in $\ker v$ and has nonzero image,
+  a contradiction also for the empty product. For the resulting index,
+  subtract $g(v(y)_i)$ from $y$ to obtain the formula. Conversely the
+  formula implies containment. The power bound separates two different
+  indices by a lift of $v(z)^m$ times one coordinate idempotent.
+  The character would send this lift both to zero and to $\chi(z)^m$.
+\end{proof}
