@@ -84,4 +84,13 @@ theorem weak_entry_limit_continuous {V : Type} [AddCommGroup V] [Module ℂ V] [
     Continuous F := by
   exact (continuousLinearMapOfTendsto A (tendsto_pi_nhds.mpr h : Tendsto (fun t x ↦ A t x) (𝓝[≠] (0 : ℝ)) (𝓝 F))).continuous
 
+theorem weak_entry_slope {V : Type} [AddCommGroup V] [Module ℂ V] [UniformSpace V]
+    [IsUniformAddGroup V] [ContinuousSMul ℂ V] {U : ℝ → V →L[ℂ] V} {H : Module.End ℂ V} (hu :
+    WeakFlow U H) (L : V →L[ℂ] ℂ) (v : V) :
+    Tendsto (fun t : ℝ ↦ (fun t : ℝ ↦ (t : ℂ)⁻¹ • ((L.comp (U t)) - L)) t v) (𝓝[≠] 0) (𝓝 (L (H
+      v))) := by
+  change Tendsto (fun t : ℝ ↦ (t : ℂ)⁻¹ * (L (U t v) - L v)) (𝓝[≠] 0) (𝓝 (L (H v)))
+  have h := hasDerivAt_iff_tendsto_slope_zero.mp (hu.2.2 v L)
+  simpa only [zero_add, hu.1, Complex.real_smul, Complex.ofReal_inv] using h
+
 end BMSZ.Theory.Paper.JAMS
