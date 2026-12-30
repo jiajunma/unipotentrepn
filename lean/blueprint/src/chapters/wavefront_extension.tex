@@ -9618,3 +9618,25 @@ vacuum coordinate and its inverse.
   layer bases then give exactly the bases on this same central
   module. This argument still requires the paths and lattice data.
 \end{proof}
+
+\begin{lemma}[Integral coefficient across reduced layers]
+  \label{lem:levi_signed_layer_cycle}
+  \lean{BMSZ.Theory.LeviExtension.Effective.signed_layer_total, BMSZ.Theory.LeviExtension.Effective.signed_layer_rank, BMSZ.Theory.LeviExtension.Effective.signed_layer_cycle, BMSZ.Theory.LeviExtension.Effective.signed_layer_transport}
+  \leanok
+  At a permitted term let the path count be as above. Suppose the
+  source coefficient of a cycle over the inducing shape and signature
+  is the sum of the dimensions of the fibres of finitely many layers
+  $N_j$ at $x$. The signed induction coefficient is then
+  $\sum_j\sum_i\dim_{\mathbb C}(N_j)_{e_i}$, interpreted in
+  $\mathbb Z$, provided the fibres on each layer at the $e_i$ are
+  linearly identified with the fibre at $x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  First use the constant family. Distribute multiplication by the
+  number of paths over the finite sum of source dimensions. Substitute
+  the signed multiplicity at this term and cast the product to the
+  integers. The signed induction formula gives the claimed coefficient.
+  Use the fibre comparison on each layer to replace $x$ by $e_i$.
+  Neither index set needs a nonemptiness hypothesis.
+\end{proof}
