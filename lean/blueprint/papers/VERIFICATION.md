@@ -75,6 +75,8 @@ are three different measures of progress.
 | [#656](https://github.com/jiajunma/unipotentrepn/issues/656) | Proved | [The full invariant kernel](../../CombUnipotent/Theory/JAMSFormAction.lean) gives the scalar of the ordered quadratic contraction for any admissible doubled list, including the six standard groups with their original derivatives. |
 | [#661](https://github.com/jiajunma/unipotentrepn/issues/661) | Proved | [The signed coordinate loop](../../CombUnipotent/Theory/JAMSGenuineInfinite.lean) excludes finite-dimensional Lie subspaces and single-row parameters for every genuine special action of positive total size. |
 | [#660](https://github.com/jiajunma/unipotentrepn/issues/660) | Proved | [The type A criterion](../../CombUnipotent/Theory/JAMSFiniteParameters.lean) identifies finite dimension with at most one row on both general linear groups and both signed unitary rows. Multiple rows require division-ring rank at least two or an indefinite signature. |
+| [#662](https://github.com/jiajunma/unipotentrepn/issues/662) | Proved | [Algebraic subquotients](../../CombUnipotent/Theory/JAMSSectionSpecial.lean) inherit the same annihilator test from the ambient action. A nonzero finite-dimensional Lie subquotient exists at a type A parameter exactly for at most one row. |
+| [#659](https://github.com/jiajunma/unipotentrepn/issues/659) | Proved | [The six classical criteria](../../CombUnipotent/Theory/JAMSPieceReduction.lean) identify finite-dimensional special actions with the principal partition outside positive metaplectic dimension. These cases are unitary, and every other parameter excludes finite Lie pieces. |
 | [#321](https://github.com/jiajunma/unipotentrepn/issues/321) | Definite signatures, single rows and odd covered sizes proved | [Theorem 2.1 on the compact groups](../../CombUnipotent/Theory/JAMSCompact.lean) covers every partition for both phases when either index vanishes (#339). The reduction in #370 leaves the signatures with both indices positive and at least two rows. In odd size there is no genuine special action on the cover (#483). The type A ideal comparison is proved in #358. |
 | [#483](https://github.com/jiajunma/unipotentrepn/issues/483) | The lifted scalar circle in every signature | [Normalization and the odd obstruction](../../CombUnipotent/Theory/JAMSOddGenuine.lean) give determinant one and phase one representatives for the operators in positive size. Odd size excludes all genuine special actions on the cover. |
 | [#490](https://github.com/jiajunma/unipotentrepn/issues/490) | Proved in both directions | [The Cayley comparison](../../CombUnipotent/Theory/JAMSCayleyImage.lean) identifies the full determinant one image and checks the height in the signature coordinates. The lift to the two groups is in #492. |
@@ -327,6 +329,28 @@ are unconditional. The representation count requires the hypotheses of C-2.27.
 The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
+
+### Lie subquotients and finite classical pieces
+
+Issue #662 transfers the annihilator to a quotient of a Lie-stable
+subspace by checking the Lie generators and extending to the whole
+enveloping algebra. The source subspace can be infinite dimensional.
+For a special type A witness a nonzero finite Lie subquotient exists
+exactly for at most one dual part. In #659 a nonzero finite Lie
+subspace in the six classical rows forces the principal parameter and
+excludes positive metaplectic dimension. The converse gives finite
+dimension and unitarity. The orthogonal plane uses the explicit scalar
+in place of the general sign argument. Unitarity outside these ranges
+is still required by #19 and #322.
+
+GJSQ1 and GJCO1 at `4325b3965619` cover 96 theorems and five definitions
+in twelve modules. Fresh jobs 4900211 and 4900223 had no replay cache
+hits. Job 4900274 matched all 6,347 input files and all proof bodies to
+the sources and attribution records. Each axiom list was contained in
+the standard three. Job 4900224 checked types, defining equations and
+both chapters at `d1084c4cb27c` and found no dependency on the 49 fields
+of `LocalAssumptions`. It audited 96,409 declarations in 6,345 imported
+modules. Strict source coverage reached all 13,117 library modules.
 
 ### Finite dimension in type A and the genuine cover
 
@@ -957,6 +981,8 @@ kind, statement specification, projection owner, type hash and axioms.
 | GJCQ1 | 456cd09d28d6 | 6 | 34 | The shifted diagonal and the ordered quadratic action modulo the original left ideal, through the full invariant kernel and on the given classical action. Fresh job 4899651, request dae527a8cab04995a31dad9416419e07. |
 | GJDK1 | 8393bc94ca62 | 4 | 34 | The two return times, the deck action, nonzero differential, the parameter bound and the obstruction on each witness. Fresh job 4900092, request 95ed3ee1a4d24d36b79e31040d78e3a8. |
 | GJAF1 | 8393bc94ca62 | 4 | 38 | Compact operator images, the finite-dimensional criteria, all witnesses and the sharp small-rank and definite restrictions. Fresh job 4900091, request 529cab79f4ac4bbd9ee67763746a6771. |
+| GJSQ1 | 4325b3965619 | 6 | 47 | Lie generators, intertwiners and ideal descent on a surjective image of a stable subspace, with the two directions on every type A witness. Fresh job 4900211, request 7439c66bcec3474b9c10eaafec42f4cf. |
+| GJCO1 | 4325b3965619 | 6 | 54 | The sharp scalar bound including the orthogonal plane, finite-dimensional cases, unitarity and the equivalent positive-rank reduction. Fresh job 4900223, request c68458439752430aaf84baa1d5562b56. |
 | AC49 | 577a476be3 | 3 | 21 | [K2a](ac/strictness.md#k2a-local-algebra-for-the-lean-proof), independent source coordinates, the actual quadratic derivative and the flat open at small excess. Fresh job 4894754, request 38d95a2e896e43a288346234db10dd7a. |
 | AC48 | 32af6f34c1 | 5 | 17 | [K2a](ac/strictness.md#k2a-local-algebra-for-the-lean-proof), tensor injectivity and first graph homology on a principal open. Fresh job 4894784, request eecd2074c57649058d055d1bf51fd860. |
 | AC61 | e18e44f8d4 | 11 | 33 | [Exactness on the top](../../CombUnipotent/AC/BalancedKernel.lean), [every layer](../../CombUnipotent/AC/LayerIdentity.lean), [integral equality](../../CombUnipotent/AC/SmallExcessIdentity.lean), [two projections](../../CombUnipotent/AC/FullIdentity.lean) and [all signatures](../../CombUnipotent/AC/GoodSignatures.lean). Fresh job 4896278, request c07faefa37504a53873454daac700c39. |
