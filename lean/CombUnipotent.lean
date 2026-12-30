@@ -2811,6 +2811,11 @@ import CombUnipotent.Theory.JAMSMonomialExpansionIdentities
 import CombUnipotent.Theory.JAMSMonomialAction
 import CombUnipotent.Theory.JAMSMonomialVerma
 import CombUnipotent.Theory.JAMSMonomialIdeal
+import CombUnipotent.Theory.JAMSMinorStrings
+import CombUnipotent.Theory.JAMSMinorCenter
+import CombUnipotent.Theory.JAMSMinorProducts
+import CombUnipotent.Theory.JAMSMinorCharacter
+import CombUnipotent.Theory.JAMSMinorTransfer
 import CombUnipotent.Theory.JAMSSymplecticReality
 import CombUnipotent.Theory.JAMSSymplecticRealityProofs
 import CombUnipotent.Theory.JAMSSymplecticRealityIdentities
