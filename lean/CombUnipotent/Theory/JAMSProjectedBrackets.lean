@@ -46,4 +46,23 @@ theorem symplectic_antidiagonal {n : ℕ} (hc : classicalSize .symplectic n) (i 
     simp [formSymmetry]
   rw [h, neg_smul, one_smul, sub_neg_eq_add, two_smul]
 
+theorem projected_opposite {f : Family} {n : ℕ} (hc : classicalSize f n) (i j : Fin n) :
+    ⁅projectedUnit hc i j, projectedUnit hc j i⁆ = oppositeFactor f i j • (projectedUnit hc i i
+      - projectedUnit hc j j) := by
+  have h :
+      (projectedUnit hc i j).val * Matrix.single j i (1 : ℂ) -
+          Matrix.single j i (1 : ℂ) * (projectedUnit hc i j).val =
+        oppositeFactor f i j •
+          (Matrix.single i i (1 : ℂ) - Matrix.single j j (1 : ℂ)) := by
+    by_cases hji : j = i.rev
+    · subst j
+      rw [projected_antidiagonal hc i, smul_mul_assoc, mul_smul_comm,
+        ← smul_sub, matrix_unit_product, matrix_unit_product,
+        if_pos rfl, if_pos rfl]
+    · simpa only [oppositeFactor, if_neg hji, sub_zero, one_smul] using
+        off_reflection_product hc hji
+  have v := congrArg (matrixSkew hc) h
+  rw [matrix_skew_commutator, map_smul, map_sub] at v
+  exact v
+
 end BMSZ.Theory.Paper.JAMS.Family
