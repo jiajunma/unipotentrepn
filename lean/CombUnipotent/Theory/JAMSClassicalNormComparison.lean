@@ -47,4 +47,20 @@ theorem empty_principal_norm {s : Signature} {xs : DualPart} (ho : DualOrbit xs 
   simp [hm, he, principalRows] at hs ⊢
   exact string_zero_size ho.positive hs
 
+theorem principal_norm_extreme {s : Signature} {xs : DualPart} (ho : DualOrbit xs (Counting.root
+    s.kind)) (hd : s.dim = orbitDim xs (Counting.root s.kind)) (h : NeutralSquare.norm
+    (principalRows (s.dim / 2) (.classical s.kind)) ≤ NeutralSquare.norm xs) :
+    xs = principalRows (s.dim / 2) (.classical s.kind) := by
+  have hs := dual_sum_principal ho hd
+  have hpos : ∀ d ∈ principalRows (s.dim / 2) (.classical s.kind), 0 < d :=
+    fun d hd ↦ (BMSZ.Counting.Roots.principal_rows_parity _ _ d hd).1
+  cases e : s.kind
+  all_goals rw [e] at ho hs h hpos
+  all_goals
+    first
+    | refine even_orthogonal_shape ho (r := s.dim / 2) ?_ h
+      by_cases hr : s.dim / 2 = 0 <;> simp [principalRows, hr] at hs <;> omega
+    | refine principal_single_shape ho.positive ?_ hpos hs h
+      by_cases hr : s.dim / 2 = 0 <;> simp [principalRows, hr]
+
 end BMSZ.Theory.Paper.JAMS.Family
