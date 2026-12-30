@@ -5799,6 +5799,85 @@ providing the individual powers at the prescribed parameter.
   identities above and then the cycle comparison from the entries.
 \end{proof}
 
+\subsection{The grading of an affine compact family}
+
+\begin{definition}[Ambient total degree]
+  \label{def:hw_tensor_projection}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.tensor_projection}
+  \leanok
+  Put $R=\mathbb C[t,s]$. For a complex vector space $Z$, let $H_n$
+  on $R\otimes_{\mathbb C}Z$ project the polynomial factor onto total
+  degree $n$ and act by the identity on the other factor.
+\end{definition}
+
+\begin{lemma}[Parameters and coefficient maps]
+  \label{lem:hw_tensor_projection}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.degree_after_deleting, BMSZ.Theory.LeviExtension.CompactLift.projection_parameter_zero, BMSZ.Theory.LeviExtension.CompactLift.projection_parameter_step, BMSZ.Theory.LeviExtension.CompactLift.projection_large_sum}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.tensor_large_sum, BMSZ.Theory.LeviExtension.CompactLift.tensor_projection_commutes, BMSZ.Theory.LeviExtension.CompactLift.tensor_parameter_zero, BMSZ.Theory.LeviExtension.CompactLift.tensor_parameter_step}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.tensor_projection_tmul, BMSZ.Theory.LeviExtension.CompactLift.tensor_projection_sum, BMSZ.Theory.LeviExtension.CompactLift.tensor_projection_coefficient, BMSZ.Theory.LeviExtension.CompactLift.tensor_projection_parameter}
+  \leanok
+  \uses{def:hw_tensor_projection}
+  Every vector is the sum of its projections up to any sufficiently
+  large bound. The projections commute with every endomorphism of the
+  coefficient factor. For $u=t,s$ one has $H_0(uw)=0$ and
+  $H_{n+1}(uw)=uH_n(w)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A monomial divisible by $u$ has positive degree. Deleting one copy of
+  $u$ decreases the sum of its exponents by one. A monomial without
+  $u$ has zero coefficient in $up$. This proves the two identities
+  coefficient by coefficient on $R$. On a pure tensor apply the
+  polynomial identities to the first factor. An endomorphism acting on
+  the other factor commutes with them. A strict bound on the total
+  degree of the polynomial suffices for reconstruction. Take the maximum
+  of these bounds in a finite sum and use linearity.
+\end{proof}
+
+\begin{lemma}[Descent through the compact embedding]
+  \label{lem:hw_grading_affine}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.grading_sum_of_embedding, BMSZ.Theory.LeviExtension.CompactLift.grading_compact_of_embedding, BMSZ.Theory.LeviExtension.CompactLift.grading_raises_of_embedding, BMSZ.Theory.LeviExtension.CompactLift.grading_affine_raises}
+  \leanok
+  \uses{lem:hw_tensor_projection}
+  Let $j:Y\hookrightarrow R\otimes_{\mathbb C} Z$ be $R$-linear,
+  with $jF_n=H_nj$. Reconstruction descends to $Y$. Compact translations
+  intertwined by $j$ with coefficient maps preserve all degrees.
+  Multiplication by either parameter and any action intertwined with
+  $tA+sB$ for coefficient endomorphisms $A,B$ raise degree by one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the tensor product the constant part of each of $tAw,sBw$
+  vanishes. Their parts in degree $n+1$ are $tAH_nw,sBH_nw$ by the
+  previous lemma. Add and apply the identities to $w=j(y)$. Move $j$
+  through the finite sum and all the indicated operators, then cancel
+  $j$ by injectivity.
+\end{proof}
+
+\begin{theorem}[Class comparison for an affine action]
+  \label{thm:hw_cycle_of_affine_family}
+  \lean{BMSZ.Theory.LeviExtension.LocalEvaluation.cycle_of_affine_family}
+  \leanok
+  \uses{lem:hw_grading_affine,thm:hw_cycle_of_line_actions}
+  In Theorem~\ref{thm:hw_cycle_of_line_actions} retain the compact
+  embedding, the constant sections, the shifted block rows and the
+  symbol assumptions. Suppose $jF_n=H_nj$ and that for each $a$ there
+  are coefficient endomorphisms $A_a,B_a$ with
+  $jD_a=(tA_a+sB_a)j$. Then the local fibre has finite length and
+  there is a stable graded lattice with both punctured block
+  comparisons and the asserted cycle comparison.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Descent gives reconstruction, compact commutation, the parameter
+  shifts and the shift for every $D_a$. Apply the comparison on the
+  line with these four properties.
+\end{proof}
+
+For the application one still needs the actual compact realization
+of the normalized sections, the formula for their derivative, the
+shifted block comparisons and the symbol identification.
+
 \subsection{Restriction to the real compact subgroup in C3}
 
 \begin{lemma}[Two sheets and the vacuum on the compact subgroup]
