@@ -1,0 +1,22 @@
+# Kimi statement self-check
+
+After drafting, reread the proposed signature against the supplied context.
+Correct any discrepancy before returning it. Check the following items.
+
+1. Match the requested theorem name, namespace, universes, binder order,
+   explicit and implicit arguments, and typeclass instances. Reuse variables
+   already in scope. Keep every hypothesis and the exact quantifier range.
+2. Copy Lean identifiers from the supplied declarations with the same case
+   and qualification. For the point fibre of an ideal layer, use `Fibre`,
+   as in `OrbitRanks.weak`. A field named `fibre` has a different meaning.
+3. Check both sides of each equality, the direction of each implication,
+   and all source and target modules. Preserve coercions, scalar rings,
+   subtypes, index sets, and the location of casts in finite sums.
+   In `OrbitRanks.weak`, Lean casts each dimension to an integer before
+   summing. Inspect the elaborated types if a cast rewrite fails. A broad
+   simplification may reduce the intended equality to `True` on one side.
+4. Compare the conclusion with the written proof and the intended use.
+   Include zero and empty cases unless the source excludes them. Respect
+   the requested output format and keep the self-check outside Lean.
+
+If required context is missing, return NEEDS_GPT. Never claim that Lean ran.
