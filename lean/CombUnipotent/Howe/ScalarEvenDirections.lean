@@ -52,6 +52,20 @@ theorem single_coordinate {ι : Type} [Fintype ι] [DecidableEq ι]
     ext a b
     simp [Matrix.single]
 
+/-- The quadratic and constant terms of the elementary graph derivative. -/
+theorem single_motion {ι : Type} [Fintype ι] [DecidableEq ι]
+    {Q : Form ι false} (ht : ∀ X, Q.sharp X = Xᵀ) (X : Matrix ι ι ℂ)
+    (h : Q.sharp X * X = 1) (i j a b : ι) :
+    (X * (Q.sharp (Matrix.single i j (1:ℂ)) * X -
+      Q.sharp X * Matrix.single i j (1:ℂ))) a b =
+      X a j * X i b - Matrix.single i j (1:ℂ) a b := by
+  rw [mul_sub, ← mul_assoc X (Q.sharp X), mul_eq_one_comm.mp h, one_mul,
+    ht, Matrix.transpose_single, Matrix.sub_apply, Matrix.mul_apply]
+  rw [Finset.sum_eq_single_of_mem j (Finset.mem_univ j)]
+  · rw [Matrix.single_mul_apply_same, one_mul]
+  intro k _ hk
+  rw [Matrix.single_mul_apply_of_ne _ _ _ _ _ hk, mul_zero]
+
 /-- The real squared distance detects equality of the two matrices. -/
 theorem fibre_point {ι : Type} [Fintype ι] {X Y : Matrix ι ι ℂ}
     (h : (∑ p : ι × ι, (X p.1 p.2 - Y p.1 p.2) *

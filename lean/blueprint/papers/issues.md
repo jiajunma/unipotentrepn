@@ -36,10 +36,10 @@ quotient. The trace laws, parabolic models and packet inputs remain separate.
 
 For the alternative closed image argument in [#437](https://github.com/jiajunma/unipotentrepn/issues/437),
 [the scalar generators](HOWE.md#scalar-generators-without-a-siegel-problem)
-satisfy both chain conditions except for the outstanding comparison
-in [#500](https://github.com/jiajunma/unipotentrepn/issues/500) at positive
-even common grade in types C and metaplectic. The prescribed Siegel
-problems are already covered in both orientations.
+satisfy both chain conditions on their original planes in both
+orientations. The [even case](https://github.com/jiajunma/unipotentrepn/issues/500)
+uses generation by coordinate words. Passage to all generated objects
+and the separate character inputs still require proof.
 
 ## Issue index
 
