@@ -7575,3 +7575,27 @@ vacuum coordinate and its inverse.
   Equality of functions therefore implies equality of every coefficient
   at every point.
 \end{proof}
+
+\begin{definition}[Scalar extension of Laurent coordinates]
+  \label{def:levi_laurent_section_extension}
+  \lean{BMSZ.Theory.LeviExtension.Effective.laurentSectionExtension}
+  \leanok
+  For a complex equivalence $J:M\to\bigoplus_{\mathbb Z} F$,
+  extend $J$ to $\Omega$ and commute the tensor product with the
+  direct sum to obtain $J_\Omega$.
+\end{definition}
+
+\begin{lemma}[Extension of single Laurent terms]
+  \label{lem:levi_laurent_section_transport}
+  \lean{BMSZ.Theory.LeviExtension.Effective.laurent_section_pure, BMSZ.Theory.LeviExtension.Effective.laurent_section_transport}
+  \leanok
+  The extended equivalence sends $z\otimes m$ in degree $i$ to
+  the coefficient $z\otimes (Jm)_i$. In particular the image of
+  $z\otimes J^{-1}([i,f])$ is $[i,z\otimes f]$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the two tensor equivalences to a pure tensor. For the second
+  assertion cancel $J$ against its inverse and compare the coefficient
+  at $i$ and the vanishing coefficients at every other degree.
+\end{proof}

@@ -612,3 +612,6 @@ import CombUnipotent.LeviExtension.LaurentSectionWrite
 import CombUnipotent.LeviExtension.LaurentSectionApply
 import CombUnipotent.LeviExtension.LaurentSectionCoefficients
 import CombUnipotent.LeviExtension.LaurentSectionOneToOne
+import CombUnipotent.LeviExtension.LaurentSectionExtension
+import CombUnipotent.LeviExtension.LaurentSectionPure
+import CombUnipotent.LeviExtension.LaurentSectionTransport
