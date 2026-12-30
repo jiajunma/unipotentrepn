@@ -7811,3 +7811,40 @@ vacuum coordinate and its inverse.
   operator for the restricted coordinate. The quotient comparison
   now gives the isomorphism and its formula on representatives.
 \end{proof}
+
+\begin{lemma}[Evaluation after extending the Laurent coefficients]
+  \label{lem:levi_laurent_extended_coefficients}
+  \lean{BMSZ.Theory.LeviExtension.Effective.laurent_extended_parameter_kernel, BMSZ.Theory.LeviExtension.Effective.laurent_extended_parameter_value, BMSZ.Theory.LeviExtension.Effective.laurent_extended_scalar_value, BMSZ.Theory.LeviExtension.Effective.laurent_extended_symbol_value, BMSZ.Theory.LeviExtension.Effective.laurent_extended_vector_value, BMSZ.Theory.LeviExtension.Effective.laurent_covariant_coefficients, BMSZ.Theory.LeviExtension.Effective.laurent_evaluated_residual, BMSZ.Theory.LeviExtension.Effective.laurent_evaluated_grading, BMSZ.Theory.LeviExtension.Effective.laurent_extended_kernel}
+  \leanok
+  For $H$ in the Levi and a family of coefficient operators $D_h$ on $N$,
+  the covariants for the degreewise action identify with finite Laurent
+  sums of the $D$-covariants. More generally let $J:M\simeq
+  \bigoplus_{\mathbb Z} F$ be complex linear. Extend scalars to $\Omega$
+  and evaluate the Laurent sums at $c\in\Omega$. The evaluation $v$ is
+  onto. If $c\ne0$ and $T$ shifts singles up by one, then
+  $\ker v=\operatorname{im}(T_\Omega-c)$ and $vT_\Omega=cv$.
+  An operator acting by $A$ in each degree passes to $A_\Omega$.
+  One acting by $A$ in the next degree and $B$ in the current degree
+  passes to $cA_\Omega+B_\Omega$ for $c\ne0$.
+
+  If $eA_\Omega=a e$ and $eB_\Omega=L e$, the last operator centred
+  at $ca+w$ passes through $ev$ to $L-w$. Centred grading actions
+  intertwined by $v$ take values in $v(P)$ when their lifts take
+  values in $P$. In particular $\ker(ev)\subseteq P$ if
+  $\ker v\subseteq P$ and a generating family for $\ker e$ lifts to $P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the coefficient isomorphism on values. Comparing coefficients
+  in the covariance identity gives the individual covariants, and
+  finite Laurent reconstruction gives the inverse. Extension of
+  scalars commutes with the direct sum by the single-term formulas.
+  The constant single maps to its coefficient. For $c\ne0$ the
+  difference between a monomial and its value is a multiple of $T-c$,
+  including in negative degrees. Sum these differences. The three
+  operator identities follow by evaluation on singles and linearity.
+  Apply $e$ and cancel $ca$ for the centred identity. For the kernel
+  claim lift each argument by surjectivity to get $\ker e\subseteq v(P)$.
+  Subtract a lift in $P$ from a vector killed by $ev$. The difference
+  lies in $\ker v\subseteq P$.
+\end{proof}
