@@ -996,3 +996,4 @@ import CombUnipotent.LeviExtension.TotalDualChartFactor
 import CombUnipotent.LeviExtension.LaurentCartanFactor
 import CombUnipotent.LeviExtension.LaurentLieFactor
 import CombUnipotent.LeviExtension.LaurentCartanChart
+import CombUnipotent.LeviExtension.AmbientChartComparison
