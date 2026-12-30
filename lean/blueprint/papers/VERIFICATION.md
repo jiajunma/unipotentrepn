@@ -1587,6 +1587,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS40 | 9d8fa667d2 | 3 | 13 | The regular scalar on the faithful torsion-free first fibre and its specialization maps, with finite generation over a coordinate algebra representing the scaled generators. Fresh worker 4897013, paired sources 4897030, ledger 4897151. |
 | RS41 | 7486811ca5 | 5 | 6 | The closed zero slice of the punctured first support is exactly the iterated support at every character. The proof constructs the commuting slice and scalar operators from scaled brackets, compact lowering and finite generation. Fresh worker 4897013, paired sources 4897150, ledger 4897153. |
 | RS43 | fbccc55364 | 2 | 4 | Transfer annihilator powers between good filtrations and compare each support with the torsion-free Laurent reduction. The application requires the stated localized module identification and finiteness. Fresh worker 4897168, paired sources 4897194, ledger 4897221. |
+| RS44 | 24f28a46a9 | 1 | 1 | The class comparison on cone and support, concrete punctured support criterion and both stabilizer conventions for every good filtration, assuming the finite embedded family and Laurent identification. The normalized model is separate. Fresh worker 4897253, paired sources 4897273, ledger 4897293. |
 
 R121–R124 cover the 45 new example theorems in six modules. Filtering
 the combined example manifest at 6e77ab68 leaves no pending targets.
