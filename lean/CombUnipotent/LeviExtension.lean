@@ -989,3 +989,10 @@ import CombUnipotent.LeviExtension.TotalChartPointValue
 import CombUnipotent.LeviExtension.TotalChartField
 import CombUnipotent.LeviExtension.TotalChartGenerator
 import CombUnipotent.LeviExtension.TotalChartParameterUnit
+import CombUnipotent.LeviExtension.TotalDualProjection
+import CombUnipotent.LeviExtension.TotalDualChart
+import CombUnipotent.LeviExtension.TotalDualChartMap
+import CombUnipotent.LeviExtension.TotalDualChartFactor
+import CombUnipotent.LeviExtension.LaurentCartanFactor
+import CombUnipotent.LeviExtension.LaurentLieFactor
+import CombUnipotent.LeviExtension.LaurentCartanChart
