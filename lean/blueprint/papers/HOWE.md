@@ -2507,3 +2507,37 @@ on pure tensors puts the parameter on the scalar factor and
 the source variable on the vector factor. This completes the
 two algebraic applications of HW105 in
 [#580](https://github.com/jiajunma/unipotentrepn/issues/580).
+
+### HW110. Restriction on both sheets
+
+[Regular functions](../../CombUnipotent/LeviExtension/RestrictionRegular.lean)
+are determined by their values on the full real compact subgroup.
+The [vacuum](../../CombUnipotent/LeviExtension/RestrictionVacuum.lean)
+has norm one there, including at rank zero.
+
+### HW111. A family separating the lifts
+
+[Matrix pairings](../../CombUnipotent/LeviExtension/RestrictionEntries.lean)
+together with the vacuum and its conjugate distinguish all lifts.
+[The family](../../CombUnipotent/LeviExtension/RestrictionSeparation.lean)
+consists of finite vectors. Complex conjugation and left translation
+preserve the generated algebra.
+
+### HW112. Recovering a regular function
+
+[Exact extension](../../CombUnipotent/LeviExtension/RestrictionRecovery.lean)
+applies the Haar argument of HW88 to continuous left finite functions.
+[The converse](../../CombUnipotent/LeviExtension/RestrictionFinite.lean)
+uses the two polynomial summands and the finite orbit of the vacuum.
+
+### HW113. Inverse restriction and translations
+
+[Inversion](../../CombUnipotent/LeviExtension/RestrictionTurn.lean)
+exchanges left and right finite vectors.
+[Inverse restriction](../../CombUnipotent/LeviExtension/RestrictionComparison.lean)
+is therefore a linear isomorphism onto the scalar coefficient
+space of [C3](ac/compact.md#c3-compact-finite-normalized-sections).
+The statement uses a finite dimensional classical space, the classical
+cover and a compact Hausdorff second countable group topology on
+its real compact subgroup with continuous matrix and vacuum coordinates.
+It requires no connectedness.

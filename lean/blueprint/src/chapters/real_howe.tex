@@ -5184,3 +5184,87 @@ providing the individual powers at the prescribed parameter.
   and leave multiplication by the parameter on the first factor.
   Apply Theorem~\ref{thm:hw_total_witt}.
 \end{proof}
+
+\subsection{Restriction to the real compact subgroup in C3}
+
+\begin{lemma}[Two sheets and the vacuum on the compact subgroup]
+  \label{lem:hw_restriction_sheets}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.regular_sheet, BMSZ.Theory.LeviExtension.CompactBase.regular_dense, BMSZ.Theory.LeviExtension.CompactBase.regular_translate, BMSZ.Theory.LeviExtension.CompactBase.compactVac, BMSZ.Theory.LeviExtension.CompactBase.vacuum_norm, BMSZ.Theory.LeviExtension.CompactBase.vacuum_star, BMSZ.Theory.LeviExtension.CompactBase.vacuum_left, BMSZ.Theory.LeviExtension.CompactBase.vacuum_finite}
+  \leanok
+  For a classical cover $K$ of a finite dimensional classical
+  space, a regular function is determined by its restriction
+  to $K_0$. On any compact group topology there for which
+  matrix and vacuum coordinates are continuous, the vacuum
+  has norm one and spans a single line under left translation.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_base_deck,lem:ac_kernel_sheets}
+  \leanok
+  Split a regular function into a matrix polynomial and the
+  product of a second one with the vacuum. Multiply by the vacuum
+  to use its square relation and apply density on both sheets
+  to a difference. Translation preserves the same presentation.
+  A maximum of the vacuum norm on $K_0$ is positive. Translating
+  a maximizer bounds every norm by one. Apply the bound to
+  the inverse as well.
+\end{proof}
+
+\begin{lemma}[A separating system on the entire cover]
+  \label{lem:hw_restriction_system}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.pairCoord, BMSZ.Theory.LeviExtension.CompactBase.pair_matrix, BMSZ.Theory.LeviExtension.CompactBase.pair_separates, BMSZ.Theory.LeviExtension.CompactBase.pair_left, BMSZ.Theory.LeviExtension.CompactBase.pair_star, BMSZ.Theory.LeviExtension.CompactBase.compactPair, BMSZ.Theory.LeviExtension.CompactBase.separating, BMSZ.Theory.LeviExtension.CompactBase.separates_cover, BMSZ.Theory.LeviExtension.CompactBase.separates_star, BMSZ.Theory.LeviExtension.CompactBase.left_vac_star, BMSZ.Theory.LeviExtension.CompactBase.separates_left, BMSZ.Theory.LeviExtension.CompactBase.separates_finite}
+  \leanok
+  The functions $k\mapsto B(ku,v)$, the vacuum and its conjugate
+  separate the points of $K_0$. Their family is closed under
+  conjugation, consists of finite vectors and generates an
+  algebra stable under left translation.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_restriction_sheets,lem:hw_base_coordinates}
+  \leanok
+  Nondegeneracy recovers the whole matrix. Faithfulness with
+  the vacuum distinguishes its lifts, even when the classical
+  space is zero. Apply the real structure to both arguments of
+  $B$ for conjugation. Move the translating matrix to the
+  second argument. On the two remaining functions translation
+  acts by scalars.
+\end{proof}
+
+\begin{lemma}[Exact algebraic extension]
+  \label{lem:hw_restriction_exact}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.extend_entries, BMSZ.Theory.LeviExtension.CompactBase.extend_separating, BMSZ.Theory.LeviExtension.CompactBase.extend_finite, BMSZ.Theory.LeviExtension.CompactBase.realValue, BMSZ.Theory.LeviExtension.CompactBase.realValue_finite, BMSZ.Theory.LeviExtension.CompactBase.translateRegular, BMSZ.Theory.LeviExtension.CompactBase.translateRegular_apply}
+  \leanok
+  Assume that $K_0$ is compact Hausdorff and second countable,
+  with continuous group operations and the coordinate
+  continuity above. The restrictions of regular functions are
+  exactly the continuous left finite functions.
+\end{lemma}
+\begin{proof}
+  \uses{lem:hw_base_coordinates,lem:hw_restriction_system}
+  \leanok
+  Use Haar averaging in the exact polynomial recovery lemma.
+  Separation gives the required constancy on fibres. Each
+  generator extends, since the conjugate vacuum agrees on
+  $K_0$ with the reciprocal vacuum. The converse follows by
+  bounding the span of translates by the sum of a matrix
+  coefficient space and a product of two finite spaces.
+\end{proof}
+
+\begin{theorem}[Inverse restriction]
+  \label{thm:hw_restriction_inverse}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.turn, BMSZ.Theory.LeviExtension.CompactBase.turn_injective, BMSZ.Theory.LeviExtension.CompactBase.turn_left, BMSZ.Theory.LeviExtension.CompactBase.turn_finite, BMSZ.Theory.LeviExtension.CompactBase.inverse_regular_finite, BMSZ.Theory.LeviExtension.CompactBase.inverse_extend, BMSZ.Theory.LeviExtension.CompactBase.right_finite_iff, BMSZ.Theory.LeviExtension.CompactBase.inverseMap, BMSZ.Theory.LeviExtension.CompactBase.inverseMap_injective, BMSZ.Theory.LeviExtension.CompactBase.inverseMap_surjective, BMSZ.Theory.LeviExtension.CompactBase.inverseRestriction, BMSZ.Theory.LeviExtension.CompactBase.inverseRestriction_apply, BMSZ.Theory.LeviExtension.CompactBase.inverseRestriction_translate}
+  \leanok
+  Under the same hypotheses the map
+  $b\mapsto[k\mapsto b(k^{-1})]$ identifies $\mathbf C[K]$
+  with the continuous right finite functions on $K_0$.
+  Left translation by $a$ corresponds to right translation
+  by $a$ for $a\in K_0$.
+\end{theorem}
+\begin{proof}
+  \uses{lem:hw_restriction_sheets,lem:hw_restriction_exact}
+  \leanok
+  Inversion exchanges the two translate spans and preserves
+  continuity. A finite dimensional space containing all
+  translates exists precisely when their span has finite
+  dimension. Use exact extension for surjectivity and density
+  for injectivity. The last identity is $(ka)^{-1}=a^{-1}k^{-1}$.
+\end{proof}

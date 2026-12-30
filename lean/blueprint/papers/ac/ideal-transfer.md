@@ -77,6 +77,8 @@ $$
 $$
 Given a class on the right, lift its degree-$2i$ symbol by a word polynomial of length at most $i$. Subtract and proceed in decreasing degrees. Odd layers vanish and constants lift. The proof includes $D=0$. Thus the ordinary quotient PBW filtration on $U/I_J$ gives $\operatorname{gr}D$ after doubling degrees. In particular a symbol $a$ killed by the composite to $\operatorname{gr}D$ really belongs to $\operatorname{gr}I_J$. For a homogeneous $a$ of degree $i$ lift it to $u\in U_{\le i}$. Its image now has a lift $v$ of length at most $i-1$ by the preceding equality, so $u-v\in I_J$ has that symbol. At $i=0$ take $v=0$.
 
+**The Lean strictness argument.** In [#597](https://github.com/jiajunma/unipotentrepn/issues/597) use only the vector space projection. A [fixed class](../../../CombUnipotent/AC/PairedQuotient.lean) has an orbit with constant image. [Averaging](../../../CombUnipotent/AC/PairedAverage.lean) this orbit inside the given degree works also for disconnected groups. Each invariant quadratic has a [one-letter lift](../../../CombUnipotent/AC/PairedQuadratics.lean) fixed by the full group. Subtraction of a product lift gives the [length formula](../../../CombUnipotent/AC/PairedStrict.lean) for any such projection. For the [incoming kernel](../../../CombUnipotent/AC/PairedIncoming.lean) stability then permits replacing an invariant representative by a smaller representative of the same class.
+
 It follows that
 $$
  V(\operatorname{gr}I_J)
