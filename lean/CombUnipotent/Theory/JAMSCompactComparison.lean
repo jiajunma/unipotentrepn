@@ -107,4 +107,22 @@ theorem compact_weight_minimum {G : Type} [TopologicalSpace G] {C : Set G} (hC :
     exact ⟨w x ^ 2, pow_pos (hp x) _, fun g hg ↦ hmin hg⟩
   · exact ⟨1, one_pos, fun g hg ↦ (hne ⟨g, hg⟩).elim⟩
 
+theorem compact_growth_of_initial {V : Type} [TopologicalSpace V] {I : ℕ → V → ℝ} (d : ℕ) (B : V →
+    ℝ) (hB : Continuous B) (h : ∀ n : ℕ, ∀ x, I n x ≤ ((n:ℝ)+1)^d * B x) :
+    CompactPowerBound I d 0 := by
+  apply compact_power_initial
+  intro S hS
+  obtain ⟨A, hA⟩ := (hS.image hB).bddAbove
+  refine ⟨max A 0, le_max_right _ _, ?_⟩
+  intro n x hx
+  rw [mul_comm]
+  exact (h n x).trans (mul_le_mul_of_nonneg_left
+    ((hA (Set.mem_image_of_mem B hx)).trans (le_max_left _ _)) (by positivity))
+
+theorem compact_shifted_summable (A : ℝ) :
+    Summable (fun n : ℕ ↦ A / ((n:ℝ)+1)^2) := by
+  have h := Real.summable_one_div_nat_pow.mpr (show 1 < (2 : ℕ) by decide)
+  have h1 := h.comp_injective (show Function.Injective (fun n : ℕ ↦ n + 1) from Nat.succ_injective)
+  simpa only [Function.comp_def, Nat.cast_add, Nat.cast_one, mul_one_div] using h1.mul_left A
+
 end BMSZ.Theory.Paper.JAMS
