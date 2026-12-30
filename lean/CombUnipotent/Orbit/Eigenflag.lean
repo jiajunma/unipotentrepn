@@ -329,3 +329,9 @@ import CombUnipotent.Orbit.Eigenflag.CartanOrdinary
 import CombUnipotent.Orbit.Eigenflag.CompleteInvolution
 import CombUnipotent.Orbit.Eigenflag.MinimalPermutation
 import CombUnipotent.Orbit.Eigenflag.CompletedCartan
+import CombUnipotent.Orbit.Eigenflag.UniqueBranch
+import CombUnipotent.Orbit.Eigenflag.LinePolynomial
+import CombUnipotent.Orbit.Eigenflag.CompletePolynomialFamily
+import CombUnipotent.Orbit.Eigenflag.CompletedLine
+import CombUnipotent.Orbit.Eigenflag.LineBranch
+import CombUnipotent.Orbit.Eigenflag.PencilBranch
