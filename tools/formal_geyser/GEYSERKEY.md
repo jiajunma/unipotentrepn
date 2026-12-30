@@ -158,9 +158,20 @@ applies. The receipt records the seed used, or null below the threshold.
 Lake checks the imports against the staged sources. Candidate modules and
 the fresh replay remain separate.
 
+For project imports the verifier indexes the pinned Git tree once, then
+reads only the source blobs in the import closure. With at least two CPUs
+it can copy these sources while lean4hpc extracts the toolchain and
+packages in separate directories. Both steps must finish before Lake
+starts. A single CPU keeps the steps sequential. This optimization
+applies to ordinary verification and early builds alike.
+
 ### Build imports during translation
 
 For a paper packet with expensive imports, add `--overlap-build` to `run`.
+Look for similar previous packets with high `timing.stage` or
+`timing.dependencies`, especially those using a registered project seed.
+Small import closures can leave the verifier idle for most of translation
+and review. Keep the default schedule for those packets.
 When using a registered project seed, pin its checksum at this point.
 For example, for an already reviewed packet and seed, start one run with
 

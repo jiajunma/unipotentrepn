@@ -63,43 +63,66 @@ def import_slot(prefix, key):
         return state, number
 
 
-def project_files(root, batch, request):
-    """Take the conventional project layout from the approved Git tree, never a dirty Lake tree."""
-    import staging
-
+def project_config(root, batch, request):
+    """Materialize the pinned config first so package extraction can start immediately."""
     project = root / "lean"
     project.mkdir(parents=True)
     external = any(m.split(".")[0] not in ("Init", "Std", "Lean") for m in batch["imports"])
     paths = ["lean-toolchain"] + (["lakefile.toml", "lake-manifest.json"] if external else [])
-    pending = set(batch["imports"])
-    seen = set()
-    # Inspect only the transitive imports. Streaming the whole monorepo on
-    # every compute node is particularly expensive on a shared filesystem.
-    with subprocess.Popen(["git", "-C", request["project"], "cat-file", "--batch"],
-                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as git:
-        def materialize(relative):
-            git.stdin.write(f'{request["revision"]}:lean/{relative}\n'.encode())
-            git.stdin.flush()
-            header = git.stdout.readline()
-            m = re.fullmatch(rb"[0-9a-f]+ blob (\d+)\n", header)
-            require(m, "missing_git_blob")
-            size = int(m[1])
-            data = git.stdout.read(size)
-            require(len(data) == size and git.stdout.read(1) == b"\n", "short_git_blob")
-            dest = project / relative
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(data)
-            return data
+    for path in paths:
+        result = subprocess.run(["git", "-C", request["project"], "cat-file", "blob",
+                                 f'{request["revision"]}:lean/{path}'], capture_output=True)
+        require(result.returncode == 0, "missing_git_blob")
+        (project / path).write_bytes(result.stdout)
+    with (project / "lakefile.toml").open("a") as stream:
+        if not external:
+            stream.write('name = "GeyserTrials"\n')
+        stream.write('\n[[lean_lib]]\nname = "FgTrial"\nallowNonModules = true\n')
+    units = project / "FgTrial"
+    units.mkdir()
+    (units / "Base.lean").write_text("".join(f"import {name}\n" for name in batch["imports"]))
+    return project
 
-        for path in paths:
-            materialize(path)
+
+def copy_imports(project, modules, request, env):
+    """Index the pinned Git tree once. Only fetch blobs in the transitive closure."""
+    import staging
+
+    command = ["git", "-C", request["project"]]
+    tree = subprocess.check_output(command + ["ls-tree", "-rz", request["revision"], "--",
+                                             "lean/CombUnipotent.lean", "lean/CombUnipotent"],
+                                   env=env, stderr=subprocess.DEVNULL)
+    objects = {}
+    for entry in tree.split(b"\0"):
+        if entry:
+            header, path = entry.split(b"\t", 1)
+            mode, kind, oid = header.split()
+            if kind == b"blob" and mode in (b"100644", b"100755") and path.endswith(b".lean"):
+                objects[path] = oid
+
+    pending, seen = set(modules), set()
+    with subprocess.Popen(command + ["cat-file", "--batch"], env=env, stdin=subprocess.PIPE,
+                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as git:
         while pending:
             module = pending.pop()
             if module in seen or module.split(".")[0] != "CombUnipotent":
                 continue
             require(staging.VALID.fullmatch(module), "invalid_import")
             seen.add(module)
-            data = materialize(module.replace(".", "/") + ".lean")
+            relative = module.replace(".", "/") + ".lean"
+            oid = objects.get(("lean/" + relative).encode())
+            require(oid, "missing_git_blob")
+            git.stdin.write(oid + b"\n")
+            git.stdin.flush()
+            header = git.stdout.readline().split()
+            require(len(header) == 3 and header[:2] == [oid, b"blob"] and header[2].isdigit(),
+                    "wrong_git_blob")
+            size = int(header[2])
+            data = git.stdout.read(size)
+            require(len(data) == size and git.stdout.read(1) == b"\n", "short_git_blob")
+            destination = project / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(data)
             for line in staging.lines(data.decode("utf-8-sig")):
                 if not line or line in ("module", "prelude"):
                     continue
@@ -110,15 +133,22 @@ def project_files(root, batch, request):
                 pending.add(match[1])
         git.stdin.close()
         require(git.wait() == 0, "git_read_failed")
-    lakefile = project / "lakefile.toml"
-    with lakefile.open("a") as stream:
-        if not external:
-            stream.write('name = "GeyserTrials"\n')
-        stream.write('\n[[lean_lib]]\nname = "FgTrial"\nallowNonModules = true\n')
-    units = project / "FgTrial"
-    units.mkdir()
-    (units / "Base.lean").write_text("".join(f"import {name}\n" for name in batch["imports"]))
-    return project
+
+
+def prepare_imports(project, batch, request, stage, width):
+    """Git writes sources while lean4hpc extracts tools and packages in separate directories."""
+    modules = [m for m in batch["imports"] if m.split(".")[0] == "CombUnipotent"]
+    if not modules:
+        return
+    # bootstrap sets the verifier's PATH. Both Git commands use the original environment.
+    env = os.environ.copy()
+    if width < 2:
+        copy_imports(project, modules, request, env)
+        return
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        copies = pool.submit(copy_imports, project, modules, request, env)
+        stage.bootstrap(project)
+        copies.result()
 
 
 def compile_one(work, search, row, run, limit):
@@ -220,7 +250,8 @@ def verify(run, request, batch, width, order):
     with tempfile.TemporaryDirectory(prefix="fgkey-check-", dir="/tmp") as name:
         root = Path(name)
         revision = order.get("verify_revision", request["revision"])
-        project = project_files(root / "inputs", batch, dict(request, revision=revision))
+        pinned = dict(request, revision=revision)
+        project = project_config(root / "inputs", batch, pinned)
         state = root / "state"
         state.mkdir()
         config = staging.profile(project)
@@ -229,12 +260,13 @@ def verify(run, request, batch, width, order):
             config = project_build(config, original, order["project_build"])
         staging.preflight(project, config)
         save(state / "profile.json", config)
+        stage = staging.LocalStage(state, root / "local")
+        prepare_imports(project, batch, pinned, stage, width)
         include = []
         if not early:
             rows, include = reviewed_files(run, order, project)
         files = inputs(project, include)
         source = staging.materialize(state, files)
-        stage = staging.LocalStage(state, root / "local")
         work, cache = stage(source)
         seed = config["build"]
         if seed and len(list(source.rglob("*.lean"))) < seed.get("min_modules", 1):
