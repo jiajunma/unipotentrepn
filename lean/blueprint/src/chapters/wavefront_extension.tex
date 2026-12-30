@@ -7298,3 +7298,52 @@ vacuum coordinate and its inverse.
   The scalar grading term is unchanged under right translation.
   Linear combination of the two terms gives the required identity.
 \end{proof}
+
+\begin{definition}[The Laurent coefficient space]
+  \label{def:levi_laurent_coefficients_complex}
+  \lean{BMSZ.Theory.LeviExtension.Effective.laurentCoefficients, BMSZ.Theory.LeviExtension.Effective.laurentCoefficientsComplex, BMSZ.Theory.LeviExtension.Effective.laurentLeftShift, BMSZ.Theory.LeviExtension.Effective.laurentDegreeAction}
+  \leanok
+  For a complex algebra $P$ acting on $U$ put
+  $R=P/\operatorname{Ann}_P U$. Use the monomial basis of
+  $R[s,s^{-1}]$ to identify $R[s,s^{-1}]\otimes_R U$ with
+  finitely supported sequences in $U$, first over $R$ and then
+  over $\mathbb C$. The inverse shift lowers the degree by one.
+  Transport the degreewise action of a complex linear operator
+  through the complex identification.
+\end{definition}
+
+\begin{lemma}[Actions in Laurent coordinates]
+  \label{lem:levi_laurent_coefficient_forward}
+  \lean{BMSZ.Theory.LeviExtension.Effective.laurent_coefficient_single, BMSZ.Theory.LeviExtension.Effective.laurent_inverse_single, BMSZ.Theory.LeviExtension.Effective.laurent_coefficient_forward, BMSZ.Theory.LeviExtension.Effective.laurent_coefficient_backward, BMSZ.Theory.LeviExtension.Effective.laurent_coefficient_extension, BMSZ.Theory.LeviExtension.Effective.laurent_degree_action_all, BMSZ.Theory.LeviExtension.Effective.laurent_degree_action_single}
+  \leanok
+  The identification takes $s^i\otimes u$ to $[i,u]$.
+  Multiplication by $s$ or $s^{-1}$ shifts the index by $1$ or
+  $-1$. An element of $P$ acts by its given action in each degree.
+  The transported complex operator $D$ takes $[i,u]$ to $[i,Du]$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the basis representation on a monomial. Inverting
+  gives the formula for a single coefficient. On such terms the
+  two parameter actions use addition of the exponents. For the
+  action of $P$, move its residue in $R$ across the tensor sign.
+  Use the definition by conjugation for $D$. Add the finitely
+  many terms of an arbitrary sequence.
+\end{proof}
+
+\begin{lemma}[Kernel after two evaluations]
+  \label{lem:levi_stable_evaluation_inclusion}
+  \lean{BMSZ.Theory.LeviExtension.Effective.stable_evaluation_kernel, BMSZ.Theory.LeviExtension.Effective.stable_evaluation_inclusion}
+  \leanok
+  If $v:M\to U$, $e:U\to Z$, $\ker v\subseteq P$ and
+  $\ker e\subseteq v(P)$, then $\ker(ev)\subseteq P$.
+  The second inclusion holds if $v$ is onto, $\ker e$ is the sum
+  of the images of $A_i$ and $vD_i=A_iv$ for maps $D_i$ with
+  image in $P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $ev(x)=0$ lift $v(x)$ to $p\in P$. Then $x-p\in\ker v$.
+  For the criterion lift $u$ to $y$ along $v$ and observe that
+  $A_i u=vD_i y$. Take the sum of the images.
+\end{proof}
