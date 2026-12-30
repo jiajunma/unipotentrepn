@@ -53,4 +53,13 @@ theorem uj_slot_positive (d : ℕ) (s : Bool) :
     (d + (if s = true then 1 else 0)) / 2 = d / 2 + if d%2 = 1 ∧ s = true then 1 else 0 := by
   cases s <;> simp <;> split_ifs <;> omega
 
+theorem uj_signature_swap {ι : Type} [Fintype ι] (D : ι → ℕ) (σ : ι → Bool) :
+    chainSignature D (fun i ↦ !(σ i)) = Prod.swap (chainSignature D σ) := by
+  have he (d : ℕ) (s t : Bool) : colourSlots d (!s) t = colourSlots d s (!t) := by
+    ext k
+    simp only [colourSlots, Finset.mem_filter]
+    by_cases h : k % 2 = 0 <;> cases s <;> cases t <;> simp [slotColour, h]
+  unfold chainSignature
+  simp only [he, Bool.not_true, Bool.not_false, Prod.swap_prod_mk]
+
 end BMSZ.Counting.Analytic
