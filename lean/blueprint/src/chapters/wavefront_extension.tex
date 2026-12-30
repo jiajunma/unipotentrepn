@@ -4943,3 +4943,105 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   carries the kernel containment to the corresponding
   containment for the contracted prime.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_branch_projection}
+  \lean{BMSZ.Orbit.Eigenflag.series_agreement}
+  \lean{BMSZ.Orbit.Eigenflag.GraphFamily.agree}
+  \lean{BMSZ.Orbit.Eigenflag.line_map.direction, BMSZ.Orbit.Eigenflag.branch_projection_injective}
+  \leanok
+  \uses{lem:eigenflag_completed_point_agreement,lem:eigenflag_completion_pointed,lem:eigenflag_graph_section,lem:eigenflag_completed_line}
+  Take common linear coordinates for the graphs. If two
+  lines lie on the same completed branch and their velocities
+  have the same projection in these coordinates, then their
+  ambient directions coincide.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Two homomorphisms from a power series ring in finitely
+  many variables to an algebra separated at a rational point
+  agree if they agree on the variables. Indeed, use the
+  completion of the polynomial ring, pointedness and agreement
+  on polynomials. Apply this observation to the two line maps
+  composed with the common section. Equality on variables
+  follows by linearity of the projection. Every element of the
+  completed image differs from the section of its component
+  by an element of the branch prime. Both maps kill this
+  difference, so they agree everywhere. Apply them to the
+  ambient coordinate polynomials and use injectivity of
+  polynomial expansion to recover the two directions.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_same_branch_tangent}
+  \lean{BMSZ.Orbit.Eigenflag.projection_killing}
+  \lean{BMSZ.Orbit.Eigenflag.same_branch_tangent}
+  \leanok
+  \uses{lem:eigenflag_branch_projection,thm:eigenflag_local_branches}
+  Under the positive insertion hypotheses, if two lines
+  with the same scalar velocity lie on one completed branch,
+  their matrix velocities differ by an element of
+  $[\mathfrak g,T]$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  If the difference were outside the orbit tangent space,
+  extend the identity of this space to a linear projection
+  killing the difference. The local graph theorem applies to
+  this choice of projection. The two directions have identical
+  projected velocities, including the scalar component.
+  The preceding lemma makes the two directions equal,
+  a contradiction.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_power_pairing}
+  \lean{BMSZ.Orbit.Eigenflag.power_variation_sub, BMSZ.Orbit.Eigenflag.orbit_power_pairing, BMSZ.Orbit.Eigenflag.orbit_difference_pairing}
+  \lean{BMSZ.Orbit.Eigenflag.gap_perp, BMSZ.Orbit.Eigenflag.parameter_power, BMSZ.Orbit.Eigenflag.parameter_pairing}
+  \leanok
+  \uses{thm:eigenflag_orbit_velocity,lem:eigenflag_pencil,cor:eigenflag_gap}
+  Write $D_m(A)$ for the variation of $T^m$ in direction
+  $A$. If $x,y\in\ker T^m$, then $A\mapsto B(D_m(A)x,y)$
+  vanishes on orbit tangents. For two gap planes $P,Q$ and
+  $T^j x\in P$, $T^j y\in Q$, its values at parameter
+  directions $H_P,H_Q$ with $m=j+1$ are
+  $B(T^j x,y)$ and $-B(T^j x,y)$, respectively.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a commutator, $D_m([D,T])=[D,T^m]$. Both terms
+  vanish in the pairing by skew adjointness of $T$ and
+  the kernel conditions. The gap form vanishes on lifts of
+  $P$, which gives $x\in P^\perp$. This space is stable
+  under $T$. Since $H_P P^\perp\subset P$ and $TP=0$,
+  all terms of $D_{j+1}(H_P)x$ except $H_PT^jx=T^jx$
+  vanish. The same computation applies to $H_Q$ on $y$.
+  Moving $D_{j+1}(H_Q)$ across the pairing contributes
+  $(-1)^{j+1}$, whereas moving $T^j$ contributes $(-1)^j$.
+  The resulting relative sign is negative.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_distinct_pencil_branches}
+  \lean{BMSZ.Orbit.Eigenflag.second_plane_iff, BMSZ.Orbit.Eigenflag.distinct_gap_lifts}
+  \lean{BMSZ.Orbit.Eigenflag.gap_obstruction, BMSZ.Orbit.Eigenflag.sign_obstruction}
+  \lean{BMSZ.Orbit.Eigenflag.distinct_pencil_branches, BMSZ.Orbit.Eigenflag.opposite_sign_branches}
+  \leanok
+  \uses{lem:eigenflag_power_pairing,thm:eigenflag_same_branch_tangent,thm:eigenflag_pencil_branch}
+  Under the positive insertion hypotheses, pencils from
+  different admissible planes select different completed
+  branches. In an exceptional fibre the lines with directions
+  $(H_P,1)$ and $(-H_P,1)$ also select different branches
+  whenever both factor through the image.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Two distinct planes occur only at an exceptional gap.
+  For $j$ the insertion position, take lifts of the two
+  null lines of the gap with $B(T^jx,y)\ne0$, in the
+  prescribed order. As $TP=TQ=0$ both lifts lie in
+  $\ker T^{j+1}$. The preceding lemma shows that neither
+  $H_P$ nor $H_P-H_Q$ is an orbit tangent. The same
+  holds for $2H_P$. Apply the common branch tangent test
+  to each pair of directions.
+\end{proof}

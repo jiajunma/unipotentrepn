@@ -23,6 +23,13 @@ Write $G,G'$ for the full complex groups, $U,U'$ for their enveloping algebras a
 $$
              X(f)=f^*f/2,\qquad -Y(f)=-ff^*/2.
 $$
+**Coordinate convention.** In [the project pairing](../../../CombUnipotent/Classical/HoweTrace.lean) on the joint space,
+$$
+ B(f_0,g)=d_P\operatorname{tr}(f_0^*g),\qquad d_P^2=1
+$$
+where $P$ is the target. If a character on the special fibre reads a linear generator $g$ as $B(f_0,g)$, use
+$f=\operatorname{phase}(d_P)f_0$ in **both** moments above. Indeed the commutator symbol of an infinitesimal action $T$ is $-B(f_0,Tf_0)/2$. Precomposition acts by $-f_0 Z$, so the target symbol is $d_P\operatorname{tr}(f_0^*f_0 Z)/2$. Postcomposition acts by $Z'f_0$, so the source symbol is $-d_P\operatorname{tr}(f_0 f_0^* Z')/2$. The adjoint is bilinear over $\mathbf C$. The [phase square and nonvanishing](../../../CombUnipotent/Classical/Basic.lean) therefore give the two formulas by a single bijective change of joint vector. The antipode then cancels the source minus sign. This calculation uses no scaling-invariance hypothesis on a source variety.
+
 Let $M$ be a $U'$-module and $J$ any $G'$-stable two-sided ideal killing it. With $S$ the antipode on $U'$ set
 $$
       H_J=\mu'(S J)\mathcal W,\qquad
@@ -51,6 +58,8 @@ $$
  \tag{IT2}
 $$
 In the first line $S(Zu)=-S(u)Z$ cancels the Weyl term. A change of $u$ by $J$ has zero image. In the other direction $[\mu'(u)w\otimes1]=[w\otimes[S u]]$ by moving the leftmost letter, so the map kills $H_J$ and the composites are the identity. Give $B'$ doubled PBW degree. Both maps preserve levels by the quadratic formula and filtered lifts in the quotient. In [SR2](single-reduction.md#sr2-the-unit-survives-the-left-ideal) the ideal was on the opposite side, since there one constructs a **left module** for recovery. This distinction determines which end of a word to move first.
+
+**Verification of (IT2).** The [elimination formula](../../../CombUnipotent/AC/TensorFold.lean) is independent of the auxiliary linear section. The two [inverse maps](../../../CombUnipotent/AC/TensorEquiv.lean) intertwine right multiplication on representatives. To check [the filtration](../../../CombUnipotent/AC/TensorFiltration.lean) take a PBW lift of each individual class at its claimed length. The reversed word costs at most twice that length by [induction on the word power](../../../CombUnipotent/AC/TensorLength.lean). The inverse uses the zeroth PBW piece. This gives equality also at odd levels, without choosing a filtered section.
 
 ## IT2. A bound on the ordinary PBW kernel
 
@@ -93,12 +102,14 @@ $$
 $$
 For the reverse implication choose representatives on the finite support of $b$. The difference is a multiple of the parameter, including the condition on the constant coefficient.
 
+This [coefficient criterion](../../../CombUnipotent/AC/RightMembership.lean) is verified for every increasing multiplicative filtration with commutative special fibre. The [ideal construction](../../../CombUnipotent/AC/RightSymbols.lean) uses right multiplication on representatives throughout.
+
 For [#636](https://github.com/jiajunma/unipotentrepn/issues/636) lift an arbitrary polynomial in Lie generators in two ways at once. Write $a=\sum a_it^i$ for a word polynomial in the enveloping Rees algebra and $b=\sum\phi(a_i)t^{2i}$ in the Weyl Rees algebra, with $\phi=\mu$ on the target and $\phi=\mu' S$ on the source. Their reductions evaluate the same polynomial on the corresponding principal generators. Prove this by multiplication by one Lie letter at a time. In the second case place the new Weyl factor on the opposite side. Equation transport has two distinct directions.
 
 * On the source suppose the reduction of $a$ in the PBW fibre of $U'/J$ is zero. Then $a_0\in J$, and $a_{i+1}$ is the sum of a member of $J$ and a word of length at most $i$. The latter maps into order at most $2i$. The former maps into $H_J$. Hence $\bar b\in K$.
 * On the target suppose $\bar b\in K$. The coefficient test gives a representative of $\mu(a_{i+1})$ modulo $H_J$ of order at most $2i+1$. Use [#597](https://github.com/jiajunma/unipotentrepn/issues/597) to lower the word length to $i$ modulo $I_J$. The constant term is already in $I_J$. Thus $a$ reduces to zero in the PBW fibre of $U/I_J$.
 
-For [#637](https://github.com/jiajunma/unipotentrepn/issues/637) the values of a character of $A$ on the linear generators are $B(f,-)$ for a unique joint vector $f$, by nondegeneracy. Induction on words identifies evaluation of the other symbols with the commutator formulas. In particular the source and target generators give the two half moments in (IT3). The source implication just proved and the character formula of [#576](https://github.com/jiajunma/unipotentrepn/issues/576) place $Y(f)$ in the source variety whenever the character kills $K$.
+For [#637](https://github.com/jiajunma/unipotentrepn/issues/637) the values of a character of $A$ on the linear generators are $B(f_0,-)$ for a unique joint vector $f_0$, by nondegeneracy. Use the simultaneous change of coordinates in IT1 to obtain $f$. Induction on words identifies evaluation of the other symbols with the commutator formulas. In particular the source and target generators give the two half moments in (IT3). The source implication just proved and the character formula of [#576](https://github.com/jiajunma/unipotentrepn/issues/576) place $Y(f)$ in the source variety whenever the character kills $K$.
 
 Finally, for [#638](https://github.com/jiajunma/unipotentrepn/issues/638) the algebra $A$ is of finite type. If the pullback of a target polynomial vanishes at all characters killing $K$, it lies in every maximal ideal containing $K$, hence in its radical. A power then belongs to $K$. The target implication gives vanishing at each target PBW point, since a complex scalar with zero power vanishes. This proves (IT4) for arbitrary polynomials, even when $K=A$.
 

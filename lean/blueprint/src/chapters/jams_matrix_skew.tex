@@ -1,0 +1,83 @@
+\chapter{The skew projection in the defining coordinates}
+\label{chap:jams_matrix_skew}
+
+Fix an orthogonal form in any dimension, or the alternating form
+in even dimension. We use the actual Gram matrix $B$ of (2.1).
+Write $\bar i=n-1-i$ and $s_i=B_{i,\bar i}$. The same map will
+control the invariant tensor and the brackets in issue \#322.
+
+\begin{definition}[Transpose for the bilinear form]
+  \label{def:jcf_skew}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.formTranspose, BMSZ.Theory.Paper.JAMS.Family.skewDifference}
+  \leanok
+  \uses{def:jc_sign}
+  Set $A^\sharp_{ij}=s_i s_j A_{\bar j,\bar i}$ and put
+  $P(A)=A-A^\sharp$. There is no complex conjugation in this operation.
+\end{definition}
+
+\begin{lemma}[The Gram identity]
+  \label{lem:jcf_gram}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.form_transpose_gram, BMSZ.Theory.Paper.JAMS.Family.gram_cancel_left, BMSZ.Theory.Paper.JAMS.Family.skew_difference_mem}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.skew_difference_add, BMSZ.Theory.Paper.JAMS.Family.skew_difference_smul, BMSZ.Theory.Paper.JAMS.Family.skew_difference_single}
+  \leanok
+  \uses{def:jcf_skew, lem:jc_entries, def:jv_units}
+  Left multiplication by $B$ is injective and $BA^\sharp=A^t B$.
+  The difference $P(A)$ is skew for $B$, is linear in $A$, and sends
+  $E_{ij}$ to the reflected matrix unit of Lemma~\ref{thm:jv_witness}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each row of $B$ contains just one nonzero entry, whose square is one.
+  Reading the two products at $(i,\bar j)$ gives the same value by
+  $s_{\bar i}s_{\bar j}=s_i s_j$. The same signs in the reflected
+  entry equation cancel the two diagonal products for $P(A)$.
+  Addition, scalar multiplication and the formula for a matrix unit
+  follow entry by entry.
+\end{proof}
+
+\begin{definition}[The map to the actual Lie algebra]
+  \label{def:jcf_linear}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrixSkew}
+  \leanok
+  \uses{lem:jcf_gram}
+  View $P$ as a complex linear map from the matrix algebra to
+  $\mathfrak g=\{X\mid X^tB=-BX\}$.
+\end{definition}
+
+\begin{lemma}[Transpose reverses products]
+  \label{lem:jcf_reverse}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrix_skew_single, BMSZ.Theory.Paper.JAMS.Family.form_transpose_sub, BMSZ.Theory.Paper.JAMS.Family.form_transpose_mul}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.form_transpose_unit, BMSZ.Theory.Paper.JAMS.Family.form_transpose_skew}
+  \leanok
+  \uses{def:jcf_linear, def:ji_group}
+  The transpose respects subtraction, reverses products and sends
+  an isometry to its inverse and a Lie element to its negative.
+  The inclusion of $P(E_{ij})$ is the specified pair of entries.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Multiply the product formula on the left by $B$. The two sides
+  both give $A_2^t A_1^t B$. Cancel $B$ and use $g^tBg=B$ and
+  $X^tB=-BX$. Subtraction follows from the entry formula.
+\end{proof}
+
+\begin{theorem}[Equivariance on both components]
+  \label{thm:jcf_equivariant}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrix_skew_conjugate, BMSZ.Theory.Paper.JAMS.Family.matrix_skew_commutator, BMSZ.Theory.Paper.JAMS.Family.matrix_skew_on_lie}
+  \leanok
+  \uses{lem:jcf_reverse}
+  For every isometry $g$, every $X\in\mathfrak g$ and every matrix $A$,
+  \[
+  P(gAg^{-1})=gP(A)g^{-1},\qquad P([X,A])=[X,P(A)],\qquad P(X)=2X.
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Reverse the products after applying the bilinear transpose. The
+  isometries on the outside return in their original order. In the
+  commutator the minus sign on $X$ compensates for reversing the two
+  factors. Subtracting the transpose of $X$ gives $2X$.
+\end{proof}
+
+This proves the comparison in \#632. It applies to the entire
+orthogonal group, including the component of determinant $-1$.

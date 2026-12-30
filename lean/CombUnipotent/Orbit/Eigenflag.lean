@@ -335,3 +335,13 @@ import CombUnipotent.Orbit.Eigenflag.CompletePolynomialFamily
 import CombUnipotent.Orbit.Eigenflag.CompletedLine
 import CombUnipotent.Orbit.Eigenflag.LineBranch
 import CombUnipotent.Orbit.Eigenflag.PencilBranch
+import CombUnipotent.Orbit.Eigenflag.ProjectionKilling
+import CombUnipotent.Orbit.Eigenflag.SeriesAgreement
+import CombUnipotent.Orbit.Eigenflag.GraphAgreement
+import CombUnipotent.Orbit.Eigenflag.BranchProjection
+import CombUnipotent.Orbit.Eigenflag.SameBranchTangent
+import CombUnipotent.Orbit.Eigenflag.OrbitPowerPairing
+import CombUnipotent.Orbit.Eigenflag.ParameterPower
+import CombUnipotent.Orbit.Eigenflag.DistinctGapLifts
+import CombUnipotent.Orbit.Eigenflag.GapObstruction
+import CombUnipotent.Orbit.Eigenflag.DistinctPencilBranches
