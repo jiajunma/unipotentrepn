@@ -2566,6 +2566,14 @@ import CombUnipotent.Theory.JAMSWeightCoefficients
 import CombUnipotent.Theory.JAMSWeightCoefficientsProofs
 import CombUnipotent.Theory.JAMSWeightCoefficientsIdentities
 import CombUnipotent.Theory.JAMSCompactWeight
+import CombUnipotent.Theory.JAMSCutoffSlope
+import CombUnipotent.Theory.JAMSCutoffSlopeProofs
+import CombUnipotent.Theory.JAMSCutoffSlopeIdentities
+import CombUnipotent.Theory.JAMSWeakFormDerivative
+import CombUnipotent.Theory.JAMSCompactDerivative
+import CombUnipotent.Theory.JAMSCompactDerivativeProofs
+import CombUnipotent.Theory.JAMSCompactDerivativeIdentities
+import CombUnipotent.Theory.JAMSWeightedDerivative
 import CombUnipotent.Theory.JAMSCircleLift
 import CombUnipotent.Theory.JAMSCircleLiftProofs
 import CombUnipotent.Theory.JAMSCircleFrequency
@@ -3969,6 +3977,12 @@ import CombUnipotent.Annihilator.DescentColumns
 import CombUnipotent.Annihilator.DescentRight
 import CombUnipotent.Annihilator.DescentCoherent
 import CombUnipotent.Annihilator.DescentEvaluation
+import CombUnipotent.Annihilator.DescentMoment
+import CombUnipotent.Annihilator.DescentAction
+import CombUnipotent.Annihilator.DescentLeast
+import CombUnipotent.Annihilator.DescentFactor
+import CombUnipotent.Annihilator.DescentMinimal
+import CombUnipotent.Annihilator.DescentPolynomial
 import CombUnipotent.Annihilator.RealCut
 import CombUnipotent.Annihilator.Localized
 import CombUnipotent.Annihilator.WallOrder
@@ -7693,6 +7707,7 @@ import CombUnipotent.AC.NoetherianFibre
 import CombUnipotent.AC.ReesPrime
 import CombUnipotent.AC.ReesPieces
 import CombUnipotent.AC.ReesGeneration
+import CombUnipotent.AC.RightMembership
 import CombUnipotent.AC.PBWImageCharacter
 import CombUnipotent.AC.ReesProjectProduct
 import CombUnipotent.AC.ReesProjectLetter
@@ -7751,6 +7766,7 @@ import CombUnipotent.AC.NativeSmooth
 import CombUnipotent.AC.TransferRelations
 import CombUnipotent.AC.TensorFiltration
 import CombUnipotent.AC.PairedIncoming
+import CombUnipotent.AC.CharacterImage
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.ReesAxis
