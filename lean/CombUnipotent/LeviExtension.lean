@@ -712,3 +712,7 @@ import CombUnipotent.LeviExtension.LaurentGradingRelations
 import CombUnipotent.LeviExtension.LaurentActualKernel
 import CombUnipotent.LeviExtension.LaurentActualQuotient
 import CombUnipotent.LeviExtension.SplitSymbolQuotient
+import CombUnipotent.LeviExtension.SectionPointGenerator
+import CombUnipotent.LeviExtension.SectionPointParameter
+import CombUnipotent.LeviExtension.SectionPointEntry
+import CombUnipotent.LeviExtension.GeometricTranslateInclusion
