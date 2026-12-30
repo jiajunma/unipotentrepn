@@ -425,6 +425,61 @@ the individual summands before using coherent continuation.
   both averages remain, one for each embedding.
 \end{proof}
 
+\begin{proposition}[The extra character in the printed type D induction]
+  \label{prop:cartan_discrepancy}
+  \lean{BMSZ.Counting.Wreath.TypeD.cProjection, BMSZ.Counting.Wreath.TypeD.cKernel, BMSZ.Counting.Wreath.TypeD.printedEquiv}
+  \lean{BMSZ.Counting.Wreath.TypeD.c_cut, BMSZ.Counting.Wreath.TypeD.printed_mean}
+  \lean{BMSZ.Counting.Wreath.TypeD.cartanDiscrepancySpec, BMSZ.Counting.Wreath.TypeD.cartan_discrepancy}
+  \leanok
+  \uses{prop:cartan_orientations, lem:quadratic_cut}
+  In Counting, Proposition 8.2, put $n=2t+s+r+c+d$ and
+  $K=H_t\times W_s\times W_r\times W_c\times W_d$.
+  Write $\chi$ for the inducing character and $\epsilon_c$ for the
+  product of signs on the $c$-block. For any finite-dimensional complex
+  $W'_n$-module $V$, set
+  \[
+    m_V(\psi)=\dim\operatorname{Hom}_{W'_n}
+      (V,(\operatorname{Ind}_K^{W_n}\psi)|_{W'_n}).
+  \]
+  The Hom dimension for the printed term with $W'_c$ is $m_V(\chi)$
+  if $c=0$ and $m_V(\chi)+m_V(\chi\epsilon_c)$ if $c>0$.
+  This includes each constituent of a split label separately.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Project $K$ to the signed permutations of the $c$ coordinates.
+  The printed product is isomorphic to the preimage of the even subgroup.
+  For $c=0$ this is all of $K$. Otherwise a single inversion makes
+  $\epsilon_c$ nontrivial. By Frobenius reciprocity, coinduce $V$ to
+  $W_n$ and average its character times the inverse inducing character
+  over the printed product. Lemma~\ref{lem:quadratic_cut} expresses
+  this as two averages on $K$, the second weighted by $\epsilon_c$.
+  Since $\epsilon_c(k^{-1})=\epsilon_c(k)$, these are the two claimed
+  Hom dimensions.
+\end{proof}
+
+\begin{corollary}[Comparison on the type D Cartan stabilizer]
+  \label{cor:cartan_discrepancy}
+  \lean{BMSZ.Counting.Wreath.TypeD.printed_on_stabilizer, BMSZ.Counting.Wreath.TypeD.c_sign_trivial_iff, BMSZ.Counting.Wreath.TypeD.printed_twice}
+  \leanok
+  \uses{prop:cartan_discrepancy, prop:cartan_orientations}
+  Suppose $c>0$. On $J=K\cap W'_n$ the printed Hom dimension is the
+  sum of the multiplicities obtained by inducing $\chi|_J$ and
+  $(\chi\epsilon_c)|_J$ directly to $W'_n$. The restriction
+  $\epsilon_c|_J$ is trivial exactly when $s+r+d=0$. In that case
+  the printed Hom dimension is $2m_V(\chi)$ for every $V$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Since $K$ contains an odd inversion, both terms restrict by the
+  one-coset formula of Proposition~\ref{prop:cartan_orientations}.
+  Any coordinate in the $s,r,d$ blocks can be inverted together with
+  a $c$ coordinate, giving an element of $J$ on which $\epsilon_c=-1$.
+  In the absence of those blocks, the paired inversions are even,
+  so the determinant forces the $c$-block to be even as well.
+  The two inducing characters then coincide on $J$.
+\end{proof}
+
 \begin{theorem}[Zero dual orbit at every positive split rank]
   \label{thm:split_zero}
   \lean{BMSZ.Counting.count?_split_zero, BMSZ.Counting.Wreath.TypeD.orbitTerms, BMSZ.Counting.Wreath.TypeD.orbitTotal, BMSZ.Counting.Wreath.TypeD.orbitTerms_eq, BMSZ.Counting.Wreath.TypeD.orbitTotal_eq, BMSZ.Counting.Wreath.TypeD.zero_comparison, BMSZ.Counting.Wreath.cartan_split_zero}

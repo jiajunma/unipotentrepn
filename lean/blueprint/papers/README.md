@@ -53,7 +53,7 @@ Consult the [correction](../../../papers/BMSZ_correction.pdf) and the [integral 
 |C02|In C-3.33, C-3.35 and C-5.5 take the special member s of the family containing the sign twist. The twist itself need not be special.|
 |C03|Use translation by wβ before (4.13) on page 32. Retain Definition 4.2.|
 |C04|Reverse the top-degree pairing. The determinant in (6.7) is (−1)ⁿ. Keep (6.5) and (6.13). Correct the lattices for real type A and covering type A in odd rank.|
-|C05|In §8 correct the type D stabilizer, roots and summation range. Conjugate the paired blocks before ordinary induction to W′. Use one orientation for both branch labels.|
+|C05|In §8 use W_c in the [type D induction](../../../papers/BMSZ_counting_D.pdf) and restrict the whole term to W′. Correct the roots and summation range in B. Conjugate the paired blocks before ordinary induction to W′. Use one orientation for both branch labels.|
 |C06|In C-8.5 require the two diagrams to have identical dot sets, as in C-2.24.|
 |C07|In C-9.3 use only the orbit upper bound. Test individual constituents first, then apply compact-type multiplicities and the total count to prove exhaustion.|
 |C08|In §10.5 when (2,3) is selected, form the tail using the revised length of the second column.|
