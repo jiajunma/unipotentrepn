@@ -83,4 +83,30 @@ theorem mass_sum_scalar {p q : ℕ} (X : ℝ) (v z f : Fin p → Fin q → ℝ) 
     _ = _ := by
       simp only [Finset.sum_add_distrib, ← Finset.mul_sum]
 
+theorem mass_cut_combination {G : Type} [MeasurableSpace G] (μ : Measure G) (A B Z : G → ℝ) (s : G
+    → ℝ) (X : ℝ) (ha : Integrable (fun g ↦ s g ^2 * A g) μ) (hb : Integrable (fun g ↦ s g ^2 * B g)
+    μ) (hz : Integrable (fun g ↦ s g ^2 * Z g) μ) :
+    (∫ g, s g ^2 * (X*(A g+B g)-Z g) ∂μ) = X*((∫ g, s g ^2 * A g ∂μ)+(∫ g, s g ^2 * B g ∂μ)) - ∫
+      g, s g ^2 * Z g ∂μ := by
+  have ht : (fun g ↦ s g ^ 2 * (X * (A g + B g) - Z g)) =
+      fun g ↦ X * (s g ^ 2 * A g + s g ^ 2 * B g) - s g ^ 2 * Z g := by
+    funext g
+    ring
+  have hi : Integrable (fun g ↦ X * (s g ^ 2 * A g + s g ^ 2 * B g)) μ :=
+    (ha.add hb).const_mul X
+  rw [ht, integral_sub hi hz, integral_const_mul, integral_add ha hb]
+
+theorem mass_reverse_sum {p q n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] {E : Fin n → Fin n →
+    Module.End ℂ V} {a : Fin p → Fin n} {b : Fin q → Fin n} (hm : Minors (unshift E)) (hab : ∀ i j,
+    a i ≠ b j) (ht : blockSum E b = -blockSum E a) {k : ℕ} {B : Positive.Form V} (hw : ∀ x y, B x
+    (blockSum E a y) = (ladderWeight p q k : ℂ) * B x y) (x : V) :
+    (∑ i : Fin p, ∑ j : Fin q, (B x (E (b j) (a i) (E (a i) (b j) x))).re) = -((ladderWeight p q
+      k + (p:ℝ)/2) * (ladderWeight p q k + (q:ℝ)/2)) * (B x x).re := by
+  rw [← mass_diagonal_operator_sum (fun i j ↦ E (b j) (a i)) (fun i j ↦ E (a i) (b j)) B x,
+    mass_reverse_polynomial hm hab ht]
+  apply mass_real_scalar
+  have he := mass_reverse_evaluation (k := k) (B := B) ht hw x
+  push_cast at he ⊢
+  exact he
+
 end BMSZ.Theory.Paper.JAMS
