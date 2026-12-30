@@ -49,6 +49,22 @@ class AttributionTests(unittest.TestCase):
         self.assertEqual(counts["GPT"], dict(proof_lines=1, takeovers=1, theorems=1))
         self.assertEqual(counts["all"]["proof_lines"], 2)
 
+    def test_eigenflag_scope(self):
+        path = self.root / "lean/CombUnipotent/Orbit/Eigenflag/CartanDirections.lean"
+        path.parent.mkdir(parents=True)
+        path.write_text(TEXT.replace("BMSZ.Counting.Analytic", "BMSZ.Orbit.Eigenflag"))
+        row = dict(self.row(), module="CombUnipotent.Orbit.Eigenflag.CartanDirections",
+                   declaration="BMSZ.Orbit.Eigenflag.first")
+        self.assertEqual(authors.audit([row], root=self.root)["Kimi"]["theorems"], 1)
+        for wrong in (dict(row, module="CombUnipotent.Orbit.CartanDirections"),
+                      dict(row, declaration="BMSZ.Orbit.first"),
+                      dict(row, module="CombUnipotent.Orbit.Eigenflag.Other.CartanDirections")):
+            with self.assertRaisesRegex(ValueError, "Unexpected module"):
+                authors.audit([wrong], root=self.root)
+        path.write_text(TEXT)
+        with self.assertRaisesRegex(ValueError, "Wrong source namespace"):
+            authors.audit([row], root=self.root)
+
     def test_jams_scope(self):
         path = self.root / "lean/CombUnipotent/Theory/JAMSExample.lean"
         path.parent.mkdir()

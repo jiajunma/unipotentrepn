@@ -16,7 +16,9 @@ NAMESPACE = "BMSZ.Counting.Analytic."
 MODULE = "CombUnipotent.Analytic."
 JAMS_MODULE = "CombUnipotent.Theory.JAMS"
 JAMS_NAMESPACE = "BMSZ.Theory.Paper.JAMS."
-SCOPES = ((MODULE, NAMESPACE), (JAMS_MODULE, JAMS_NAMESPACE + "Family."),
+SCOPES = ((MODULE, NAMESPACE),
+          ("CombUnipotent.Orbit.Eigenflag.", "BMSZ.Orbit.Eigenflag."),
+          (JAMS_MODULE, JAMS_NAMESPACE + "Family."),
           (JAMS_MODULE, JAMS_NAMESPACE + "Minimal."), (JAMS_MODULE, JAMS_NAMESPACE))
 AUTHORS = {"codex": "GPT", "kimi": "Kimi", "codex-kimi": "Kimi"}
 FIELDS = ("series", "module", "declaration", "first_client", "final_client", "commit",
@@ -39,7 +41,7 @@ def scope(module, declaration):
 
 
 def check_namespace(text, namespace, record):
-    """The generated JAMS files have one explicitly named namespace."""
+    """The reviewed JAMS and eigenflag files have one explicitly named namespace."""
     if namespace == NAMESPACE:
         return
     name = namespace.rstrip(".")
