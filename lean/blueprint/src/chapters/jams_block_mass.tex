@@ -1,0 +1,216 @@
+\chapter{A polynomial bound for the successive masses}
+\label{chap:jams_block_mass}
+
+In \#624 let $G$ be a second countable Hausdorff topological group
+with a left invariant Borel measure $\mu$ finite on compact sets.
+The action $X$ has continuous orbits. Use the two disjoint blocks
+$a,b$ of sizes $p,q$ and the forms $B_k$ of
+Theorem~\ref{thm:jams_successive_forms}. We require their level
+properties, continuity of the entries, the shifted minors and
+opposite block traces. Write $R_{ij}=E_{a_i b_j}$,
+$F_{ij}=E_{b_j a_i}$, $r=\max(p,q)/2$ and $N=k+1$.
+
+\begin{definition}[Measured directions and masses]
+  \label{def:jbm_data}
+  \lean{BMSZ.Theory.Paper.JAMS.massDiagonal, BMSZ.Theory.Paper.JAMS.massMixed, BMSZ.Theory.Paper.JAMS.massVelocity}
+  \lean{BMSZ.Theory.Paper.JAMS.MassLine, BMSZ.Theory.Paper.JAMS.massDifference, BMSZ.Theory.Paper.JAMS.massTotal}
+  \lean{BMSZ.Theory.Paper.JAMS.MassFinite}
+  \leanok
+  For an orbit $u(g)=X(g)v$, set $b_k(g)=\operatorname{Re} B_k(u(g),u(g))$.
+  A measured direction for $H$ consists of a one-parameter subgroup
+  $h$ with weak generator $H$ and
+  $|w(h(t)g)-w(g)|\leq C|t|w(g)$ for small $t$, uniformly in $g$.
+  For one pair $R,F$ put $P=R+F$ and $Q=i(R-F)$. Write
+  $U=B_k(u,Fu)$ and $V_H=B_k(Hu,Fu)+B_k(u,FHu)$.
+  The difference used below is
+  \[
+    L=N(\operatorname{Re}V_P+\operatorname{Im}V_Q)
+       -\operatorname{Re}B_k(Fu,Fu).
+  \]
+  For weight $s$, finiteness means integrability of $s^2 b_k$.
+  Denote its integral by $J_k(s)$ and put $I_k=J_k(w)$.
+\end{definition}
+
+\begin{lemma}[The mixed derivative]
+  \label{lem:jbm_derivative}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_derivative_real, BMSZ.Theory.Paper.JAMS.mass_derivative_imag, BMSZ.Theory.Paper.JAMS.mass_form_derivative}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_orbit_derivative, BMSZ.Theory.Paper.JAMS.mass_line_inverse}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_velocity_real, BMSZ.Theory.Paper.JAMS.mass_velocity_imag, BMSZ.Theory.Paper.JAMS.mass_velocity_pair}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_velocity_value, BMSZ.Theory.Paper.JAMS.mass_line_add, BMSZ.Theory.Paper.JAMS.mass_line_sub}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_entries_continuous}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_diagonal_continuous, BMSZ.Theory.Paper.JAMS.mass_mixed_continuous, BMSZ.Theory.Paper.JAMS.mass_velocity_continuous}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_difference_continuous, BMSZ.Theory.Paper.JAMS.mass_weighted_real, BMSZ.Theory.Paper.JAMS.mass_weighted_imag}
+  \leanok
+  \uses{def:jbm_data,lem:jams_weak_form_derivative,thm:jams_weighted_haar_derivative}
+  Assume $w$ continuous and positive with compact positive
+  superlevel sets, and measured directions for $P,Q$ with
+  the same $C\geq0$. The derivative of $U$ on the left translate
+  by $h$ equals $V_H$ on that translate. Further,
+  \[
+   \operatorname{Re}V_P+\operatorname{Im}V_Q
+    =2\operatorname{Re}\bigl(B_k(Fu,Fu)+B_k(u,FRu)\bigr).
+  \]
+  For $s=(w-\delta)_+$, $\delta>0$,
+  \[
+    \left|\int s^2\operatorname{Re}V_P\,d\mu\right|
+    \leq 2C\int s w|\operatorname{Re}U|\,d\mu.
+  \]
+  The analogous bound holds for $Q$ and the imaginary part.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the weak product rule with the second vector acted on
+  by the continuous entry $F$. The imaginary scalar in the first
+  slot is conjugated. Expanding the two expressions cancels the
+  terms containing $B_k(Ru,Fu)$ and $B_k(u,F^2u)$.
+  Both velocities are continuous. Apply
+  Theorem~\ref{thm:jams_weighted_haar_derivative} to the two
+  real coefficients on the specified subgroups.
+\end{proof}
+
+\begin{lemma}[Absorbing the lowered diagonal]
+  \label{lem:jbm_young}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_square_re, BMSZ.Theory.Paper.JAMS.mass_square_im, BMSZ.Theory.Paper.JAMS.mass_square_abs}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_young_pair, BMSZ.Theory.Paper.JAMS.mass_pointwise_young}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_cut_nonneg, BMSZ.Theory.Paper.JAMS.mass_cut_square_integrable, BMSZ.Theory.Paper.JAMS.mass_cut_absolute_integrable}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_finite_cut, BMSZ.Theory.Paper.JAMS.mass_finite_both}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_integral_linear, BMSZ.Theory.Paper.JAMS.mass_integral_sum, BMSZ.Theory.Paper.JAMS.mass_integrate_young}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_absorb_integral, BMSZ.Theory.Paper.JAMS.mass_combine_derivatives}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_cut_combination, BMSZ.Theory.Paper.JAMS.mass_difference_integral, BMSZ.Theory.Paper.JAMS.mass_difference_absorb}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_single_estimate, BMSZ.Theory.Paper.JAMS.mass_sum_bound, BMSZ.Theory.Paper.JAMS.mass_array_estimate}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_sum_estimate, BMSZ.Theory.Paper.JAMS.mass_integrate_lines}
+  \leanok
+  \uses{lem:jbm_derivative}
+  If $I_k$ is finite, $\int s^2 L\,d\mu\leq 4C^2 N^2 I_k$ for
+  one pair. For all pairs together the right side is multiplied
+  by $pq$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $z=\operatorname{Re} B_k(Fu,Fu)$. Positivity on real
+  and imaginary combinations of $u,Fu$ gives
+  \[
+    ts(|\operatorname{Re}U|+|\operatorname{Im}U|)
+      \leq t^2 b_k+s^2z
+  \]
+  by choosing signs separately. Set $t=2CNw$. The terms with $s$
+  are integrable by continuity and compact support. The term
+  with $t^2$ is integrable by hypothesis. Integrate and apply
+  Lemma~\ref{lem:jbm_derivative}. Subtract the integral of $s^2z$
+  and sum the resulting bounds over the two finite blocks.
+\end{proof}
+
+\begin{lemma}[The forward and reversed products]
+  \label{lem:jbm_block}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_diagonal_pullback, BMSZ.Theory.Paper.JAMS.mass_successor_diagonal, BMSZ.Theory.Paper.JAMS.mass_diagonal_forward}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_diagonal_operator_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_reverse_polynomial, BMSZ.Theory.Paper.JAMS.mass_reverse_evaluation, BMSZ.Theory.Paper.JAMS.mass_real_scalar}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_reverse_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_sum_scalar, BMSZ.Theory.Paper.JAMS.mass_difference_sum, BMSZ.Theory.Paper.JAMS.mass_difference_algebra}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_ladder_identity}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_bound_left, BMSZ.Theory.Paper.JAMS.mass_identity_integral, BMSZ.Theory.Paper.JAMS.mass_integrate_identity}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_block_integral, BMSZ.Theory.Paper.JAMS.mass_both_levels, BMSZ.Theory.Paper.JAMS.mass_absorbed_inequality}
+  \leanok
+  \uses{lem:jbm_young,thm:jams_successive_forms}
+  Put
+  \[
+    c=(r+N-p/2)(r+N-q/2), \qquad
+    e=(r+k+p/2)(r+k+q/2).
+  \]
+  Under the same hypotheses,
+  \[
+   (2N-1)c J_{k+1}(s)-2Ne J_k(s)\leq 4pq C^2 N^2 I_k .
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The recursion gives $\sum_{i,j}\operatorname{Re}B_k(F_{ij}u,F_{ij}u)
+  =c b_{k+1}$. Let $D'$ be the second trace.
+  The shifted minors and the opposite traces give
+  $\sum F_{ij}R_{ij}=-(D'-q/2)(D'-p/2)$.
+  Evaluating in the second slot produces $-e b_k$ on real parts.
+  Thus $\sum L=(2N-1)c b_{k+1}-2Ne b_k$. Both truncated
+  diagonals are integrable. Apply Lemma~\ref{lem:jbm_young}.
+\end{proof}
+
+\begin{lemma}[A uniform bound before removing the cutoff]
+  \label{lem:jbm_truncated}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_ladder_properties, BMSZ.Theory.Paper.JAMS.mass_diagonal_nonneg, BMSZ.Theory.Paper.JAMS.mass_integral_nonneg}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_total_nonnegative, BMSZ.Theory.Paper.JAMS.mass_cut_square_le, BMSZ.Theory.Paper.JAMS.mass_cut_integral_le}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_total_le, BMSZ.Theory.Paper.JAMS.mass_total_interval}
+  \lean{BMSZ.Theory.Paper.JAMS.next_factor_lower, BMSZ.Theory.Paper.JAMS.reverse_factor_nonneg, BMSZ.Theory.Paper.JAMS.reverse_factor_upper}
+  \lean{BMSZ.Theory.Paper.JAMS.square_linear_remainder, BMSZ.Theory.Paper.JAMS.mass_reverse_gap, BMSZ.Theory.Paper.JAMS.mass_next_coefficient}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_collect_terms, BMSZ.Theory.Paper.JAMS.mass_collect_weights, BMSZ.Theory.Paper.JAMS.mass_natural_exponent}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_choose_exponent, BMSZ.Theory.Paper.JAMS.mass_absorption_positive, BMSZ.Theory.Paper.JAMS.mass_absorption_constant}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_absorption_cancel}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_recurrence_step, BMSZ.Theory.Paper.JAMS.mass_reduce_cutoff, BMSZ.Theory.Paper.JAMS.mass_cut_recurrence}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_truncated_scalar, BMSZ.Theory.Paper.JAMS.mass_truncated_bound}
+  \leanok
+  \uses{lem:jbm_block}
+  There is a natural $d$, depending only on $p,q,C$, such that
+  $J_{k+1}(s)\leq(N+d)I_k/N$ for every positive cutoff and every
+  finite $I_k$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Positivity gives $0\leq J_k(s)\leq I_k$.
+  Put $m=\max(p,q)$, $K=2m+m^2$ and $L_0=4pq C^2$.
+  Expanding the two factors gives $c\geq N^2$ and
+  $0\leq e\leq c+KN$. Choose $d\geq1+2K+L_0$. Then
+  \[
+    N(2Ne+L_0 N^2)\leq (N+d)(2N-1)c .
+  \]
+  Use Lemma~\ref{lem:jbm_block} and divide by the positive
+  coefficient of $J_{k+1}(s)$.
+\end{proof}
+
+\begin{theorem}[Finiteness and the polynomial estimate]
+  \label{thm:jbm_mass}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_cut_square_measurable, BMSZ.Theory.Paper.JAMS.mass_cut_square_limit, BMSZ.Theory.Paper.JAMS.mass_fatou_bound}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_integrable_of_bound, BMSZ.Theory.Paper.JAMS.mass_cutoff_removal}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_untruncated_step, BMSZ.Theory.Paper.JAMS.mass_next_finite, BMSZ.Theory.Paper.JAMS.mass_all_finite}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_bernoulli, BMSZ.Theory.Paper.JAMS.mass_power_iteration, BMSZ.Theory.Paper.JAMS.mass_iteration}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_uniform_iteration, BMSZ.Theory.Paper.JAMS.mass_iterated_total, BMSZ.Theory.Paper.JAMS.mass_ladder_iteration}
+  \lean{BMSZ.Theory.Paper.JAMS.block_integral_bound}
+  \leanok
+  \uses{lem:jbm_truncated}
+  With all the indicated level, entry, weight and weak direction
+  hypotheses, one natural $d$ works for every vector with finite
+  $I_0$. All its masses are finite and $I_k\leq(k+1)^d I_0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the lower limit of the nonnegative truncated integrands
+  as $\delta$ tends to zero from above. Fatou's lemma bounds the
+  extended integral. This proves integrability and then gives
+  $N I_{k+1}\leq(N+d)I_k$ in real numbers. Induct from the zeroth
+  mass and use $(N+d)N^d\leq N(N+1)^d$.
+\end{proof}
+
+\begin{lemma}[Choosing an initial moment]
+  \label{lem:jbm_seed}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_form_seminorm, BMSZ.Theory.Paper.JAMS.mass_form_root, BMSZ.Theory.Paper.JAMS.mass_growth_on_action}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_growth_square, BMSZ.Theory.Paper.JAMS.mass_weighted_dominance, BMSZ.Theory.Paper.JAMS.mass_growth_integral}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_continuous_majorant, BMSZ.Theory.Paper.JAMS.mass_polynomial_of_majorant, BMSZ.Theory.Paper.JAMS.mass_initial_order}
+  \lean{BMSZ.Theory.Paper.JAMS.mass_uniform_majorant}
+  \leanok
+  \uses{thm:jbm_mass,thm:jams_decay_weight}
+  For the type A action and a continuous positive semidefinite
+  initial form there is an order $l$ such that integrability of
+  $w^2\operatorname{height}^{2l}$ for a continuous $w$ gives a
+  finite initial mass bounded by a continuous function $A(v)$.
+  Under the hypotheses of Theorem~\ref{thm:jbm_mass} this yields
+  $I_k(v)\leq(k+1)^d A(v)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The square root of the initial diagonal defines a seminorm.
+  Its continuity holds in the original topology. Moderate growth
+  bounds its square along the orbit by
+  $\operatorname{height}(g)^{2l} q(v)^2$ for a continuous
+  seminorm $q$. Integrate after multiplication by $w^2$ and take
+  $A$ equal to the resulting constant times $q^2$. Theorem
+  \ref{thm:jams_decay_weight} supplies such moments for the
+  signed groups. Use the uniform exponent once the directions
+  have been identified.
+\end{proof}
