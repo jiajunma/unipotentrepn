@@ -99,4 +99,10 @@ theorem opposite_factor_symmetric (f : Family) {n : ℕ} (i j : Fin n) :
       rw [e, Fin.rev_rev]
   simp only [oppositeFactor, h]
 
+theorem projected_antidiagonal {f : Family} {n : ℕ} (hc : classicalSize f n) (i : Fin n) :
+    (projectedUnit hc i i.rev).val = oppositeFactor f i i.rev • Matrix.single i i.rev (1 : ℂ) := by
+  rw [projected_unit_pair hc i i.rev, Fin.rev_rev, gram_sign_pair hc i]
+  unfold oppositeFactor
+  rw [if_pos rfl, sub_smul, one_smul]
+
 end BMSZ.Theory.Paper.JAMS.Family
