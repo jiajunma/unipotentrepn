@@ -7,9 +7,9 @@ and links to merged proofs when the task is closed.
 
 | Priority | Scope | Issues |
 |---|---|---:|
-| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 205 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 454 |
-| [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
+| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 221 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 456 |
+| [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 3 |
 
 ## Order of work
 
@@ -789,3 +789,22 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | TYHAD | P1 | [#330](https://github.com/jiajunma/unipotentrepn/issues/330) | Factor smooth tests in real coordinates and evaluate invariant derivations by their linear values | [#282](https://github.com/jiajunma/unipotentrepn/issues/282) |
 | TYGERM | P1 | [#331](https://github.com/jiajunma/unipotentrepn/issues/331) | Recover left invariant derivations from global pullbacks in a local chart at the identity | [#282](https://github.com/jiajunma/unipotentrepn/issues/282) |
 | TYMENTRY | P1 | [#332](https://github.com/jiajunma/unipotentrepn/issues/332) | Recover real operator coordinates of a smooth finite-dimensional action from its complex coefficients | [#304](https://github.com/jiajunma/unipotentrepn/issues/304) |
+| RPA4N6 | P1 | [#691](https://github.com/jiajunma/unipotentrepn/issues/691) | JAMS Lemma 4.6 — Associated variety of the maximal ideal | [#222](https://github.com/jiajunma/unipotentrepn/issues/222), [#223](https://github.com/jiajunma/unipotentrepn/issues/223) |
+| RPA10N5 | P0 | [#692](https://github.com/jiajunma/unipotentrepn/issues/692) | JAMS Proposition 10.5 — Four inductions and two geometric lifts | [#689](https://github.com/jiajunma/unipotentrepn/issues/689), [#356](https://github.com/jiajunma/unipotentrepn/issues/356) |
+| RPA10N2 | P0 | [#693](https://github.com/jiajunma/unipotentrepn/issues/693) | JAMS Theorem 10.2 — Boundedness and cycle equality for three lifts | [#49](https://github.com/jiajunma/unipotentrepn/issues/49), [#692](https://github.com/jiajunma/unipotentrepn/issues/692), [#3](https://github.com/jiajunma/unipotentrepn/issues/3) |
+| RPA10N8 | P0 | [#694](https://github.com/jiajunma/unipotentrepn/issues/694) | JAMS Lemma 10.8 — Maximal ideal annihilation and nonvanishing of the top cycle | [#691](https://github.com/jiajunma/unipotentrepn/issues/691), [#49](https://github.com/jiajunma/unipotentrepn/issues/49) |
+| RPA10N9 | P0 | [#695](https://github.com/jiajunma/unipotentrepn/issues/695) | JAMS Theorem 10.9 — Unitarity, growth and cycles at each step | [#693](https://github.com/jiajunma/unipotentrepn/issues/693) |
+| RPA5N1 | P0 | [#696](https://github.com/jiajunma/unipotentrepn/issues/696) | JAMS Theorem 5.1 — Properties and associated cycles of the constructed representations | [#694](https://github.com/jiajunma/unipotentrepn/issues/694), [#695](https://github.com/jiajunma/unipotentrepn/issues/695) |
+| RPA3N6 | P0 | [#697](https://github.com/jiajunma/unipotentrepn/issues/697) | JAMS Proposition 3.6 — Count bound for the full orthogonal group and other types | — |
+| RPA5N2 | P0 | [#698](https://github.com/jiajunma/unipotentrepn/issues/698) | JAMS Theorem 5.2 — Exhaustion by the recursive parameters | [#696](https://github.com/jiajunma/unipotentrepn/issues/696), [#697](https://github.com/jiajunma/unipotentrepn/issues/697) |
+| RPA3N16 | P0 | [#699](https://github.com/jiajunma/unipotentrepn/issues/699) | JAMS Theorem 3.16 — Recursive construction and exhaustion | [#696](https://github.com/jiajunma/unipotentrepn/issues/696), [#698](https://github.com/jiajunma/unipotentrepn/issues/698) |
+| RPA5N3 | P0 | [#700](https://github.com/jiajunma/unipotentrepn/issues/700) | JAMS Theorem 5.3 — Cycles of the entire packet | [#696](https://github.com/jiajunma/unipotentrepn/issues/696), [#698](https://github.com/jiajunma/unipotentrepn/issues/698) |
+| RPA2N4 | P0 | [#701](https://github.com/jiajunma/unipotentrepn/issues/701) | JAMS Theorem 2.4 — Construction and classification in good parity | [#699](https://github.com/jiajunma/unipotentrepn/issues/699) |
+| RPA2N5 | P0 | [#702](https://github.com/jiajunma/unipotentrepn/issues/702) | JAMS Theorem 2.5 — Associated cycle equals the recursive cycle | [#696](https://github.com/jiajunma/unipotentrepn/issues/696) |
+| RPA2N6 | P0 | [#703](https://github.com/jiajunma/unipotentrepn/issues/703) | JAMS Theorem 2.6 — Orbit data in the quasi-distinguished case | [#700](https://github.com/jiajunma/unipotentrepn/issues/700) |
+| RPA12N1 | P0 | [#704](https://github.com/jiajunma/unipotentrepn/issues/704) | JAMS Proposition 12.1 — Determinant self-twists in D | — |
+| RPA12N5 | P1 | [#705](https://github.com/jiajunma/unipotentrepn/issues/705) | JAMS Theorem 12.5 — Unitary recursion, bijection and unitarity | [#411](https://github.com/jiajunma/unipotentrepn/issues/411) |
+| RPA2N3 | P0 | [#706](https://github.com/jiajunma/unipotentrepn/issues/706) | JAMS Theorem 2.3 — Reduction to good parity | [#378](https://github.com/jiajunma/unipotentrepn/issues/378) |
+| RPA2N1 | P0 | [#707](https://github.com/jiajunma/unipotentrepn/issues/707) | JAMS Theorem 2.1 — Unitarity in every case of Table 2.1 | [#320](https://github.com/jiajunma/unipotentrepn/issues/320), [#321](https://github.com/jiajunma/unipotentrepn/issues/321), [#706](https://github.com/jiajunma/unipotentrepn/issues/706), [#701](https://github.com/jiajunma/unipotentrepn/issues/701), [#705](https://github.com/jiajunma/unipotentrepn/issues/705) |
+| RPA2N2 | P2 | [#708](https://github.com/jiajunma/unipotentrepn/issues/708) | JAMS Theorem 2.2 — Real forms of complex groups of classical type | [#707](https://github.com/jiajunma/unipotentrepn/issues/707) |
+| RPAAN3 | P0 | [#709](https://github.com/jiajunma/unipotentrepn/issues/709) | JAMS Theorem A.3 — Induction of wavefront cycles | — |
