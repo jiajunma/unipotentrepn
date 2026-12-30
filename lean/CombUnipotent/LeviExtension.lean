@@ -880,3 +880,4 @@ import CombUnipotent.LeviExtension.LeviPointGenerator
 import CombUnipotent.LeviExtension.LeviFibreQuotient
 import CombUnipotent.LeviExtension.LeviFibreRank
 import CombUnipotent.LeviExtension.LeviMiddleRank
+import CombUnipotent.LeviExtension.PuncturedFibreRank

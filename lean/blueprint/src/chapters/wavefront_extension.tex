@@ -8573,3 +8573,18 @@ vacuum coordinate and its inverse.
   \leanok
   The representation law gives both inverse identities for the coefficient actions, and restriction to the middle subspace gives the inverse conjugation identity. Evaluate the covariance rule at $h^{-1}$ to obtain the second rule. The regularity and quotient transport lemmas apply. Use the point fibre calculation at $1\otimes e$ and the quotient-to-tensor equivalence at its translate.
 \end{proof}
+
+\begin{lemma}[Punctured tensor rank at a translated middle representative]
+  \label{lem:levi_punctured_fibre_rank}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.punctured_fibre_rank}
+  \leanok
+  Keep the punctured fibre hypotheses and fix restrictions $r_h$ of the defining matrices of $H$ to the middle space. Let $e$ be a complex nilpotent middle matrix, $\xi$ a character of the Levi coefficient algebra and $\chi$ a character of the full cover coefficient ring, both over $\Omega$. For $c\ne0$ put $y=U_\xi(1\otimes e)$ and $x=U_\chi(c(1\otimes a)+j(y))$. The Laurent covariants $M$ are stable under the symbol algebra. With the entry and parameter algebra $P$,
+  \[
+    \operatorname{finrank}_\Omega(\Omega\otimes_{P,(x,c)}M)
+    =\operatorname{finrank}_{\mathbf C}(N/\mathfrak m_e N).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The regular middle conjugations preserve nilpotence after evaluation, so the punctured fibre isomorphism at $y$ supplies stability and identifies the total tensor with the middle tensor. Its rank is the complex point rank by the preceding lemma. For a reduced finite layer this gives its dimension. A module with several layers requires the sum of their contributions.
+\end{proof}
