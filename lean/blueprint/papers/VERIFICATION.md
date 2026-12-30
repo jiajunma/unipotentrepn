@@ -93,6 +93,7 @@ are three different measures of progress.
 | [#591](https://github.com/jiajunma/unipotentrepn/issues/591) | Proved for compact images | [Averaging a dual weight](../../CombUnipotent/Theory/JAMSCompactWeight.lean) gives a nonzero continuous positive semidefinite form and the compact skew equations. Issue #598 applies it to the block weights. |
 | [#622](https://github.com/jiajunma/unipotentrepn/issues/622) | Proved for weak flows and weights with the stated translation bound | [The product rule](../../CombUnipotent/Theory/JAMSWeakFormDerivative.lean) and [the weighted Haar estimate](../../CombUnipotent/Theory/JAMSWeightedDerivative.lean) use only continuous orbits and compactly supported tests. The polynomial estimate for the successive forms is proved in #624. |
 | [#623](https://github.com/jiajunma/unipotentrepn/issues/623) | Proved | [A common decay weight](../../CombUnipotent/Theory/JAMSDecayWeight.lean) works on both signed groups with arbitrary block sizes, using the two-sided projection, the actual phase, and the reindexed height. The weighted integral of the successive forms is a separate estimate. |
+| [#624](https://github.com/jiajunma/unipotentrepn/issues/624) | Proved | [The weighted mass bound](../../CombUnipotent/Theory/JAMSBlockIntegral.lean) uses the measured directions and level properties on the original space. The same exponent works at every level for all vectors with finite initial mass. |
 | [#557](https://github.com/jiajunma/unipotentrepn/issues/557) | Proved with both returns explicit | [The shifted product obstruction](../../CombUnipotent/Theory/JAMSOrdinaryPair.lean) rules out a nonzero finite subspace stable under A, E and F. The ordinary group application is in #559. |
 | [#590](https://github.com/jiajunma/unipotentrepn/issues/590) | Proved under the shifted minors | [The block polynomials](../../CombUnipotent/Theory/JAMSBlockCasimir.lean) give the compact Casimir and ordered opposite product for arbitrary block sizes. The application to dual weights is in #595. |
 | [#595](https://github.com/jiajunma/unipotentrepn/issues/595) | Proved with explicit matrix and form hypotheses | [Dual weight descent](../../CombUnipotent/Theory/JAMSExtremalWeight.lean) reaches an endpoint and gives vanishing in the appropriate off-block direction. The application to genuine actions is in #598. |
@@ -339,6 +340,28 @@ are unconditional. The representation count requires the hypotheses of C-2.27.
 The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
+
+### Polynomial growth of the weighted masses
+
+For #624 the two weak derivatives give a bound for a truncated
+mixed product. Absorbing the mixed terms before removing the
+cutoff gives a scalar recurrence. Iteration bounds every mass by
+the initial mass times a power of the level plus one, with one
+exponent for all vectors. The initial moment needed for this
+argument follows from moderate growth and the corresponding
+height integral. The measured lines, level conditions and the
+weight hypotheses are explicit. Their application to the signed
+groups is part of #630.
+
+At `d3780e34cab9` GJEB1 covered 110 theorems and seven definitions
+in fifteen modules. Job 4903293 replayed all 117 declarations without
+replay cache hits. Only the standard three axioms occurred. Job
+4903507 checked the chapter and the closure of 37,519 declarations
+in 1,753 imported modules. The registration class was absent. Job
+4903516 matched the 1,755 inputs in the integrated source tree
+and checked the proof attributions. After the independent Howe
+update, job 4903543 checked all 674 chapter inclusions and strict
+coverage of all 13,202 library modules.
 
 ### Entry covariance and rapid decay
 
@@ -1945,6 +1968,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS41 | 7486811ca5 | 5 | 6 | The closed zero slice of the punctured first support is exactly the iterated support at every character. The proof constructs the commuting slice and scalar operators from scaled brackets, compact lowering and finite generation. Fresh worker 4897013, paired sources 4897150, ledger 4897153. |
 | JHD1 | f667e88604 | 8 | 21 | JAMS (2.2), #622 for #321. The weak flow derivative of a continuous positive semidefinite form and the left derivative estimate for each positive cutoff. No global integrability of the coefficient is required. Issue #623 supplies the signed group weight. The resulting polynomial bound is treated in #624. Fresh jobs 4897110, 4897178 and 4897231. No import of registered assumptions. Ledger 4897258. |
 | GJDW1 | 5341af263217 | 8 | 68 | Properness from the two-sided action on matrices and compact phase, domination of the height and an integrable inverse power with a relative estimate uniform on each finite set of signed lines. Fresh job 4902282, request 5e218221b881405d8f24bcd60fb067d4. |
+| GJEB1 | d3780e34cab9 | 15 | 117 | Absorption of the two weak derivatives, the reversed block product, removal of the cutoff, polynomial iteration and the initial moment under moderate growth. Fresh job 4903293, request 5e8d835e273f44d9b1be908be9dfe895. |
 | JDP1 | 2697dc70fd | 6 | 8 | The independent first degree and forward sign on all normalized moments, with cancellation of any nonzero left factor. Only the Factors interface retains VermaNumbers here. Formal Geyser jobs 4897005 and 4897026 received four replies at peak four. Three terms passed and one was repaired. Fresh worker 4897069, paired sources 4897107, ledger 4897155. |
 | JDP1A | 25fdf5b147 | 1 | 3 | Remove the VermaNumbers argument from factor_sign_iff. Replay its new statement and both other declarations in the same module because the import now uses the independent degree. The reverse implication and existence are separate. Fresh worker 4897235, paired sources 4897256, ledger 4897282. |
 | RS43 | fbccc55364 | 2 | 4 | Transfer annihilator powers between good filtrations and compare each support with the torsion-free Laurent reduction. The application requires the stated localized module identification and finiteness. Fresh worker 4897168, paired sources 4897194, ledger 4897221. |
