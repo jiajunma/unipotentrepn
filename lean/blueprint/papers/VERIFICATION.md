@@ -18,12 +18,13 @@ are three different measures of progress.
 | [#389](https://github.com/jiajunma/unipotentrepn/issues/389) | Real pair comparisons proved | [Real coordinates](../../CombUnipotent/Howe/RealModel.lean), [transport](../../CombUnipotent/Howe/RealTransport.lean) and [catalog specialization](../../CombUnipotent/Howe/RealCatalog.lean) give duality and closure without a local instance. A general catalog must identify its smooth categories. |
 | [#391](https://github.com/jiajunma/unipotentrepn/issues/391) | Real pairs used directly | [Actual quotient tower](../../CombUnipotent/Theory/GoodCoinvariantScoped.lean) and [source recovery](../../CombUnipotent/Theory/TowerFromPairs.lean) use the real model comparison. The two Howe fields and the registry of pairs are retired. |
 | [#436](https://github.com/jiajunma/unipotentrepn/issues/436) | Series in the original atlas | [Real charts](../../CombUnipotent/Howe/RealLength.lean) transport finite length. [Catalog series](../../CombUnipotent/Howe/ChartLength.lean) are proved on valid signatures with the smooth object comparison explicit. |
-| [#527](https://github.com/jiajunma/unipotentrepn/issues/527) | Both chain conditions proved | [Restriction to a sign kernel](../../CombUnipotent/Howe/RestrictionChains.lean) and the [orthogonal subgroup](../../CombUnipotent/Howe/RestrictionOrthogonal.lean) cover every closed invariant subspace, including the empty D case. Compare the objects and exact sequences of the character space separately in [#439](https://github.com/jiajunma/unipotentrepn/issues/439). |
-| [#453](https://github.com/jiajunma/unipotentrepn/issues/453) | Projection from a filtration | [Filtered quotient](../../CombUnipotent/Theory/DistributionFiltered.lean) and the two principal applications use the series on the chosen quotient. Length for a bare trace expansion is separate (#439). |
+| [#439](https://github.com/jiajunma/unipotentrepn/issues/439) | Finite length on the native groups | [Full covers](../../CombUnipotent/Howe/CharacterSeries.lean), valid catalog signatures and the [orthogonal determinant kernel](../../CombUnipotent/Howe/CharacterSpecial.lean), including the empty stage. The [oriented quotient](../../CombUnipotent/Howe/CharacterHalf.lean) needs only representative membership and subobject closure in the reading, given the smooth atlas comparison. Trace and model comparisons are explicit. |
+| [#527](https://github.com/jiajunma/unipotentrepn/issues/527) | Both chain conditions proved | [Restriction to a sign kernel](../../CombUnipotent/Howe/RestrictionChains.lean) and the [orthogonal subgroup](../../CombUnipotent/Howe/RestrictionOrthogonal.lean) cover every closed invariant subspace, including the empty D case. The category comparison is in [#439](https://github.com/jiajunma/unipotentrepn/issues/439). |
+| [#453](https://github.com/jiajunma/unipotentrepn/issues/453) | Projection from a filtration | [Filtered quotient](../../CombUnipotent/Theory/DistributionFiltered.lean) and the two principal applications use the series on the chosen quotient. For an oriented flag, #439 supplies the series from the chart and the reading. |
 | [#468](https://github.com/jiajunma/unipotentrepn/issues/468) | Full-group transfer proved | [Standard families](../../CombUnipotent/Theory/StandardFamily.lean) use the actual series and trace comparison. The block lemma requires additivity and independence of characters. |
 | [#499](https://github.com/jiajunma/unipotentrepn/issues/499) | Series on the original phased residual proved | [Ambient series](../../CombUnipotent/Howe/GeneratedAmbient.lean) uses the two proved chain conditions on that object. |
 | [#500](https://github.com/jiajunma/unipotentrepn/issues/500) | Both characters on a Siegel problem proved | [Scalar chains](../../CombUnipotent/Howe/ActualScalarChains.lean) cover the natural and reciprocal choices. Arbitrary inducing planes remain open. |
-| [#393](https://github.com/jiajunma/unipotentrepn/issues/393) | The length field and category list retired | [Tower series](../../CombUnipotent/Theory/TowerFromPairs.lean) and [real category](../../CombUnipotent/Theory/GoodCoinvariantScoped.lean) use the input chart on valid signatures. #437 and #439 keep separate questions about other categories. |
+| [#393](https://github.com/jiajunma/unipotentrepn/issues/393) | The length field and category list retired | [Tower series](../../CombUnipotent/Theory/TowerFromPairs.lean) and [real category](../../CombUnipotent/Theory/GoodCoinvariantScoped.lean) use the input chart on valid signatures. See #439 for the character spaces. The generated ambient category is tracked in #437. |
 | [#572](https://github.com/jiajunma/unipotentrepn/issues/572) | Transport of the full center verified | [Duflo transport](../../CombUnipotent/Theory/DufloMatrix.lean) gives the same maximal two-sided ideal after pullback. #573 identifies the given real chart. |
 | [#573](https://github.com/jiajunma/unipotentrepn/issues/573) | Verified on the actual defining space | Use [adapted coordinates](../../CombUnipotent/Theory/JAMSGroupLie.lean) and the existing complexified Lie chart to obtain the [matrix presentation](../../CombUnipotent/Theory/GoodOscillatorMatrixModel.lean). The [pullback formula](../../CombUnipotent/Theory/GoodOscillatorChartDuflo.lean) applies to every allowed Cartan list, including rank zero. DLM1. The downstream migration is #574. |
 | [#560](https://github.com/jiajunma/unipotentrepn/issues/560) | Complete catalog and quotient tower verified | [Full tower](../../CombUnipotent/Howe/FullTower.lean) uses the original groups and oscillator actions. A match with an old label requires smooth membership on the given chart. |
@@ -736,6 +737,29 @@ For #512 the adapted basis is arbitrary. The group, tangent velocities and scala
 
 HWVI rechecks the seven import closures affected by the upstream moves of `tangentMatrix` and the quaternion coordinate maps after the full build for #436 and #453. This is a dependency check on the 23 affected declarations. The statement of the composition series and the hypotheses for character projection are unchanged.
 
+For [#439](https://github.com/jiajunma/unipotentrepn/issues/439), HDBL1 checks
+[the full and special categories](HOWE.md#finite-length-of-character-spaces-on-the-full-and-special-groups)
+at 31506d39d2d0. Coset induction preserves the two topological maps and
+exactness. Membership on the kernel is equivalent to closed embedding
+in a smooth restriction. A series for the single oriented quotient
+transfers to the reading without a length or quotient-closure hypothesis
+on the entire reading. The ordinary and genuine split series retain the
+forward test and closure at both ends. The quaternionic series uses the
+full chart. The filtration and projection arguments take explicit trace
+laws. They do not establish the normalized formula, the standard models,
+the Vogan condition or the classification and count in Counting 9.3.
+
+Job 4904640 checked the chart, subgroup and empty D applications, the 67
+reader references and all 5,972 modules of the isolated import tree
+including its root. None of the 59 theorem roots reaches a field of
+`LocalAssumptions`. All 67 declarations use only permitted axioms.
+Job 4904641 compared the elaborated types of all 14 [translated proofs](howe_authors.tsv)
+with their final declarations, including three Codex takeovers. Job
+4904642 checked equality with the old outside multiplicity, projection
+and chart objects, then applied the results at the existing principal,
+ordinary, quaternionic and oriented calls. Those earlier packet calls
+retain their own registered inputs and are outside the 67 declarations.
+
 For [#527](https://github.com/jiajunma/unipotentrepn/issues/527), HREST1 checks the
 [sign kernel argument](HOWE.md#restricting-a-smooth-representation-to-a-sign-kernel)
 at a50d2345cf3e. The projection of the closed relation on pairs is closed by
@@ -749,8 +773,8 @@ including its root. No path to a field of `LocalAssumptions` occurs for any
 of the 16 theorems. Only the three permitted axioms occur. The two
 [translation batches](howe_authors.tsv) supply nine proof bodies. Job 4903417
 compared their elaborated types with the published statements in Lean.
-The category comparison and the character and packet inputs to Counting
-9.3 remain separate.
+HDBL1 supplies the category comparison. The trace and packet inputs to
+Counting 9.3 remain separate.
 
 For #468 HWY1 proves that a series on the chosen representative gives a series in a second category on the same group when the labels are members there. Induction keeps the original actions and exact maps, including the zero case. The theorem does not construct the input series or control restriction to a subgroup.
 
@@ -1604,6 +1628,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | HWX1 | 2ac7e8e39d | 7 | 85 | Character projection from a block filtration and the two applications. Fresh, job 4894814, request `f0543bb99cff41f1ad79ccfa0666d1de`. |
 | HWX2 | 242b9de3d4 | 15 | 129 | Character transport, projection, individual length in the oriented section and affected callers. Fresh, job 4894999, request `18de3909d3164010a447a2670a9e3e3a`. |
 | HWVX | 4046f37462 | 8 | 25 | Integrated real series, comparisons, affected definitions and filtered projection. Fresh, job 4895239, request `38c7dc4019524d8c8ec010ab17dd5b23`. |
+| HDBL1 | 31506d39d2d0 | 13 | 67 | Finite length and closure on the full cover and determinant kernel, trace expansions, principal and quaternionic filtrations, and the two halves with their stated inputs. Fresh job 4903857, request cdc9ad8019a94744864c2925d7c60dcc. |
 | HREST1 | a50d2345cf3e | 4 | 19 | Both chain conditions for a sign kernel, the actual orthogonal subgroup map and closed subrepresentations. Fresh job 4902985, request c8fb240688e140ec8f76d65ac241f78a. |
 | HWY1 | 9fcf708d9e | 1 | 1 | Composition series on the same actions by membership transfer. Fresh, job 4894814, request `1320152cede041bcb1269a7acac375a7`. |
 | HWVI | 868036c25a | 7 | 23 | Affected chart, generated object, catalog and good applications. Fresh, job 4895649, request `118a7271d9954812a21be616e9d96028`. |
