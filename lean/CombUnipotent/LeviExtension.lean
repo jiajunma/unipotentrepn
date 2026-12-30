@@ -1115,3 +1115,4 @@ import CombUnipotent.LeviExtension.CartanSeriesOrbit
 import CombUnipotent.LeviExtension.CartanSeriesFinite
 import CombUnipotent.LeviExtension.CartanSeriesSection
 import CombUnipotent.LeviExtension.CartanSeriesGraph
+import CombUnipotent.LeviExtension.CartanPathLift
