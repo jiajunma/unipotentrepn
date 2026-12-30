@@ -72,4 +72,30 @@ theorem ordinary_special_pair {z : Signs} {X : Action (Unitary false z)} (hn : 3
   obtain ⟨i, j, hij, _, hi, hj, hs, ht⟩ := ordinary_compact_pair hn hd
   exact ⟨d, hc, hk, i, j, hij, hi, hj, hs, ht⟩
 
+theorem ordinary_finite_piece {z : Signs} {X : Action (Unitary false z)} {d : Family.linear.U (z.1
+    + z.2) →ₐ[ℂ] Module.End ℂ X.V} [Nontrivial X.V] (hc : TypeACW unitaryMatrix X d) :
+    ∃ S : Submodule ℂ X.V, Nontrivial S ∧ FiniteDimensional ℂ S ∧ (∀ (u : ℝ → X.V →L[ℂ] X.V) (A
+      : Module.End ℂ X.V), WeakFlow u A → (∀ t, ∃ k, u t = operators X (includeCompact (false,
+      z) k)) → ∀ x ∈ S, A x ∈ S) := by
+  letI : PolynormableSpace ℂ X.V := hc.1
+  letI : FirstCountableTopology X.V := hc.2.1
+  let I := BMSZ.UnitaryFock.Covariant.Signature.Axis (false, z)
+  haveI : SecondCountableTopology (Matrix I I ℂ) :=
+    inferInstanceAs (SecondCountableTopology (I → I → ℂ))
+  haveI : SecondCountableTopology (Matrix I I ℂ)ᵐᵒᵖ :=
+    MulOpposite.opHomeomorph.symm.secondCountableTopology
+  haveI : SecondCountableTopology (Matrix I I ℂ)ˣ :=
+    Units.isEmbedding_embedProduct.secondCountableTopology
+  haveI : SecondCountableTopology ℂᵐᵒᵖ :=
+    MulOpposite.opHomeomorph.symm.secondCountableTopology
+  haveI : SecondCountableTopology ℂˣ :=
+    Units.isEmbedding_embedProduct.secondCountableTopology
+  haveI : SecondCountableTopology ↥(compactPart (false, z)) :=
+    Topology.IsInducing.subtypeVal.secondCountableTopology
+  letI : CompactSpace ↥(compactPart (false, z)) := compact_part_compact (false, z)
+  obtain ⟨S, hN, hF, _, hA⟩ := finite_compact_piece X (includeCompact (false, z))
+    ‹Nontrivial X.V› hc.2.2.1
+    (fun v ↦ (hc.2.2.2.1 v).comp (include_continuous (false, z)))
+  exact ⟨S, hN, hF, hA⟩
+
 end BMSZ.Theory.Paper.JAMS
