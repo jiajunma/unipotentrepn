@@ -96,4 +96,12 @@ theorem principal_rho_square (s : Signature) (hm : s.kind ≠ .M) :
   intro i _
   rw [principal_shift s hm i.val i.isLt]
 
+theorem even_symplectic_model (s : Signature) (hm : s.kind = .M) :
+    ∃ t : Signature, t.kind = .C ∧ t.dim = s.dim ∧ family t.kind = family s.kind := by
+  have h : s.p = s.q := by
+    simpa [hm, BMSZ.Analysis.RootDensity.Valid] using s.valid
+  refine ⟨⟨.C, s.p, s.q, h⟩, rfl, rfl, ?_⟩
+  rw [hm]
+  rfl
+
 end BMSZ.Theory.Paper.JAMS.Family
