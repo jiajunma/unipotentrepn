@@ -349,3 +349,7 @@ import CombUnipotent.Orbit.Eigenflag.NegativePencilImage
 import CombUnipotent.Orbit.Eigenflag.ChosenPencils
 import CombUnipotent.Orbit.Eigenflag.PencilLabelling
 import CombUnipotent.Orbit.Eigenflag.NegativePencilLabel
+import CombUnipotent.Orbit.Eigenflag.CartanPencil
+import CombUnipotent.Orbit.Eigenflag.CartanPrimeLabel
+import CombUnipotent.Orbit.Eigenflag.FixedPrimeStable
+import CombUnipotent.Orbit.Eigenflag.FixedPrimeCount

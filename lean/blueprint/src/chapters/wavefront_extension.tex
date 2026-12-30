@@ -5088,3 +5088,59 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   branch. At a singleton fibre the opposite plane is $P$
   itself.
 \end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_cartan_prime_label}
+  \lean{BMSZ.Orbit.Eigenflag.parameter_direction.cartan, BMSZ.Orbit.Eigenflag.opposite.cartan}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_prime_comap}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_prime_label, BMSZ.Orbit.Eigenflag.fixed_prime_iff}
+  \lean{BMSZ.Orbit.Eigenflag.fixed_prime_stable, BMSZ.Orbit.Eigenflag.fixed_prime_realization}
+  \leanok
+  \uses{thm:eigenflag_completed_cartan,thm:eigenflag_negative_pencil_label,thm:eigenflag_pencil_labelling,cor:eigenflag_stable}
+  Let $T\in\mathfrak p$ satisfy the positive insertion
+  hypotheses. Under the canonical labelling $\ell$, the
+  permutation $\pi$ of minimal primes of the completed image
+  induced by $\iota$ satisfies
+  \[
+    \pi(\ell(P))=\ell(LQ)
+  \]
+  whenever $Q$ is opposite to $P$. Thus the fixed primes
+  correspond bijectively to the stable limiting planes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Since $L$ is an isometry, $\theta H_P$ is a parameter
+  direction over $LP$. The planes $LP,LQ$ are again
+  opposite, by the involution on the fibre. Contracting
+  $\ell(P)$ under the completed action gives a prime through
+  which the line of direction $(-\theta H_P,1)$ factors.
+  The reversed direction theorem identifies this prime with
+  $\ell(LQ)$. It is fixed precisely when $P=LQ$, the
+  stable limit criterion. The labelling and the completed
+  involution exist in every ambient coordinate system.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:eigenflag_fixed_prime_count}
+  \lean{BMSZ.Orbit.Eigenflag.fixed_prime_count, BMSZ.Orbit.Eigenflag.fixed_prime_cycle_count}
+  \leanok
+  \uses{thm:eigenflag_cartan_prime_label,cor:eigenflag_stable}
+  For a permitted source and a fitted marked target of
+  induced shape, the number of fixed completed components is
+  one in the ordinary case. In either exceptional case it
+  is two for the split pair at the insertion position and
+  zero otherwise. On each permitted term the coefficient of
+  the signed induction map is this number times the source
+  coefficient, for any cycle over the prescribed source shape
+  and signature.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Replace the fixed prime count by the stable plane count
+  in the preceding theorem. For the coefficient comparison
+  recover the shape of the target matrix from the fitted
+  diagram and its equality as a point with the permitted
+  term. Now apply the stable count and its cycle formula.
+  The computation of local lengths on the Cartan slice
+  remains a separate step.
+\end{proof}
