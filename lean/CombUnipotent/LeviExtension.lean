@@ -595,3 +595,6 @@ import CombUnipotent.LeviExtension.StableEvaluationOnto
 import CombUnipotent.LeviExtension.SectionFibreRelations
 import CombUnipotent.LeviExtension.SectionParameterDifference
 import CombUnipotent.LeviExtension.SectionParameterKernel
+import CombUnipotent.LeviExtension.SectionGradingIdentity
+import CombUnipotent.LeviExtension.SectionGradingUnit
+import CombUnipotent.LeviExtension.SectionGradingLaurent
