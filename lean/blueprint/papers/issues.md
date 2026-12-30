@@ -7,7 +7,7 @@ and links to merged proofs when the task is closed.
 
 | Priority | Scope | Issues |
 |---|---|---:|
-| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 203 |
+| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 204 |
 | [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 454 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
@@ -76,6 +76,7 @@ quotient. The trace laws, parabolic models and packet inputs remain separate.
 | WFDT | P0 | [#654](https://github.com/jiajunma/unipotentrepn/issues/654) | Choose equivariant orbit projections and split the fixed and negative tangent directions | [#554](https://github.com/jiajunma/unipotentrepn/issues/554), [#616](https://github.com/jiajunma/unipotentrepn/issues/616) |
 | WFDA | P0 | [#669](https://github.com/jiajunma/unipotentrepn/issues/669) | Compute the generic special length of the scalar saturation of projected formal branches | [#554](https://github.com/jiajunma/unipotentrepn/issues/554), [#588](https://github.com/jiajunma/unipotentrepn/issues/588), [#604](https://github.com/jiajunma/unipotentrepn/issues/604) |
 | WFDV | P0 | [#670](https://github.com/jiajunma/unipotentrepn/issues/670) | Compute the special length of a module lattice with arbitrary ranks on the formal factors | [#594](https://github.com/jiajunma/unipotentrepn/issues/594), [#604](https://github.com/jiajunma/unipotentrepn/issues/604), [#554](https://github.com/jiajunma/unipotentrepn/issues/554) |
+| RPA9N5 | P0 | [#689](https://github.com/jiajunma/unipotentrepn/issues/689) | Prove JAMS Proposition 9.5 on normalized real induction with all weak cycle multiplicities | [#335](https://github.com/jiajunma/unipotentrepn/issues/335), [#336](https://github.com/jiajunma/unipotentrepn/issues/336), [#338](https://github.com/jiajunma/unipotentrepn/issues/338) |
 | WFKT | P0 | [#686](https://github.com/jiajunma/unipotentrepn/issues/686) | Derive the grading laws on the polynomial tensor model of the affine inducing family | [#510](https://github.com/jiajunma/unipotentrepn/issues/510), [#524](https://github.com/jiajunma/unipotentrepn/issues/524) |
 | WFDR | P0 | [#685](https://github.com/jiajunma/unipotentrepn/issues/685) | Compute the generic slice rank directly from the powers on the actual scalar reduction | [#675](https://github.com/jiajunma/unipotentrepn/issues/675), [#674](https://github.com/jiajunma/unipotentrepn/issues/674) |
 | WFKC | P0 | [#683](https://github.com/jiajunma/unipotentrepn/issues/683) | Recover the scaled compact and Lie identities from homogeneous line evaluation | [#531](https://github.com/jiajunma/unipotentrepn/issues/531), [#672](https://github.com/jiajunma/unipotentrepn/issues/672) |
