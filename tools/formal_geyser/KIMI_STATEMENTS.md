@@ -34,5 +34,13 @@ Correct any discrepancy before returning it. Check the following items.
 4. Compare the conclusion with the written proof and the intended use.
    Include zero and empty cases unless the source excludes them. Respect
    the requested output format and keep the self-check outside Lean.
+5. Check the spelling of identifiers. Lean tokenizes an unescaped λ
+   as a binder. Use the quoted identifier `«λ₀»` if the section uses
+   that name. A variable introduced as `hchar` avoids the same issue.
+6. When SHEAF requests a KIMI-CHECK receipt, verify the literal separator
+   ` | ` with one space on each side. For a theorem named `path_graph_map`
+   with `power_bound` in its signature the separate line reads
+   `KIMI-CHECK path_graph_map | power_bound`. Substitute the actual
+   short name and an identifier from its signature.
 
 If required context is missing, return NEEDS_GPT. Never claim that Lean ran.
