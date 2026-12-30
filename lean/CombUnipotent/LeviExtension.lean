@@ -862,3 +862,8 @@ import CombUnipotent.LeviExtension.RegularEndPower
 import CombUnipotent.LeviExtension.RegularEndNilpotent
 import CombUnipotent.LeviExtension.LeviPointPower
 import CombUnipotent.LeviExtension.LeviPointNilpotent
+import CombUnipotent.LeviExtension.MiddlePointScalar
+import CombUnipotent.LeviExtension.MiddlePointEvaluation
+import CombUnipotent.LeviExtension.MiddleComplexFibre
+import CombUnipotent.LeviExtension.MiddleTensorRank
+import CombUnipotent.LeviExtension.MiddleFibreRank
