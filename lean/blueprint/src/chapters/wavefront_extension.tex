@@ -6950,3 +6950,41 @@ vacuum coordinate and its inverse.
   take $n+1$ to ensure a positive exponent. Multiplicativity
   of the middle lift gives $j(y)^{n+1}=j(y^{n+1})=0$.
 \end{proof}
+\begin{lemma}[Removing the kernel of evaluation]
+  \label{lem:levi_fibre_linear_reduction}
+  \lean{BMSZ.Theory.LeviExtension.Effective.fibre_kernel_le, BMSZ.Theory.LeviExtension.Effective.fibre_reduction, BMSZ.Theory.LeviExtension.Effective.fibre_linear_reduction}
+  \leanok
+  Suppose $e:M\to Z$ is onto. If its kernel is a sum of
+  ranges, inclusion of the kernel in $P$ is equivalent to
+  membership of every generating value in $P$.
+  Suppose $P=\sum_i\operatorname{im}A_i$ contains this kernel
+  and $eA_i=B_{f(i)}e$ for a surjection $f:I\to J$.
+  Then $[x]\mapsto[e(x)]$ induces an isomorphism
+  $M/P\simeq Z/\sum_j\operatorname{im}B_j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A sum lies in $P$ exactly when each summand does, and
+  membership in a range is witnessed by a preimage. Apply
+  the image computation of Lemma~\ref{lem:levi_fibre_difference_map}
+  with $f$ the identity or with the given surjection.
+  Now use Lemma~\ref{lem:levi_fibre_induced_isomorphism}.
+\end{proof}
+
+\begin{lemma}[The span of the equations after evaluation]
+  \label{lem:levi_fibre_relations_quotient}
+  \lean{BMSZ.Theory.LeviExtension.Effective.fibre_relations_map, BMSZ.Theory.LeviExtension.Effective.fibre_relations_quotient, BMSZ.Theory.LeviExtension.Effective.fibre_zero_parameter, BMSZ.Theory.LeviExtension.Effective.fibre_element_restriction}
+  \leanok
+  The preceding conclusion holds for the spans of the values
+  of arbitrary functions with the same intertwining identities.
+  An identically zero parameter equation can be omitted.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A linear map takes a span to the span of the images.
+  The values $e(A_i(x))=B_i(e(x))$ exhaust all values of $B_i$
+  by surjectivity of $e$. Surjectivity of $f$ gives both
+  inclusions for the sets of values after reindexing.
+  Adding zero does not change a span. Use the quotient
+  isomorphism on representatives as above.
+\end{proof}

@@ -501,3 +501,10 @@ import CombUnipotent.LeviExtension.WittPairedEntry
 import CombUnipotent.LeviExtension.WittRelationRange
 import CombUnipotent.LeviExtension.PairedWittNilpotent
 import CombUnipotent.LeviExtension.WittGradingSplit
+import CombUnipotent.LeviExtension.FibreKernelLe
+import CombUnipotent.LeviExtension.FibreReduction
+import CombUnipotent.LeviExtension.FibreLinearReduction
+import CombUnipotent.LeviExtension.FibreRelationsMap
+import CombUnipotent.LeviExtension.FibreRelationsQuotient
+import CombUnipotent.LeviExtension.FibreZeroParameter
+import CombUnipotent.LeviExtension.FibreElementRestriction
