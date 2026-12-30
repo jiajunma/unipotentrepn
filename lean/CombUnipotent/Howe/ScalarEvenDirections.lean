@@ -20,6 +20,26 @@ open BMSZ.Theory.SiegelGenerator
 open scoped Matrix ComplexConjugate
 attribute [local instance] dk_compact dk_count dk_right dk_left dk_finite dk_open dk_inv
 
+/-- Differentiate the determinant factor at any real exponent. -/
+theorem real_jacobian {ι : Type} [Fintype ι] [DecidableEq ι] {b : Bool}
+    {Q : Form ι b} {X Y : Matrix ι ι ℂ} {M : ℝ → Matrix ι ι ℂ}
+    (hx : Q.sharp X = Xᴴ) (hy : Q.sharp Y = Yᴴ)
+    (h₀ : M 0 = 1)
+    (hd : ∀ i j, HasDerivAt (fun t ↦ M t i j) ((-(Q.sharp Y * X)) i j) 0)
+    (r : ℝ) :
+  HasDerivAt (fun t ↦ ((‖(M t).det‖⁻¹ ^ r : ℝ) : ℂ))
+        ((r:ℂ) * Q.coordinate X Y) 0 := by
+  have he := Fock.jacobi_one h₀ hd
+  have ht : (M 0).det = 1 := by rw [h₀, Matrix.det_one]
+  rw [Matrix.trace_neg, Matrix.trace_mul_comm, Q.adjoint] at he
+  have hm := SiegelGraph.real_norm he ht
+  have hv := ((hm.inv (by simp [ht])).rpow_const (p := r) (Or.inl (by simp [ht]))).ofReal_comp
+  have hh := Complex.conj_eq_iff_re.mp (SiegelGraph.coordinate_real hx hy)
+  simp only [Form.coordinate] at hh ⊢
+  simpa only [Pi.inv_apply, ht, norm_one, inv_one, Real.one_rpow, mul_one,
+    Complex.neg_re, neg_neg, one_pow, div_one, Complex.ofReal_mul,
+    Complex.ofReal_one, one_mul, hh, mul_comm] using hv
+
 /-- An elementary matrix extracts one coordinate and is a real direction. -/
 theorem single_coordinate {ι : Type} [Fintype ι] [DecidableEq ι]
     {Q : Form ι false} (ht : ∀ X, Q.sharp X = Xᵀ) (X : Matrix ι ι ℂ) (i j : ι) :
