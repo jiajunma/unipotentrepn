@@ -66,6 +66,11 @@ are three different measures of progress.
 | [#587](https://github.com/jiajunma/unipotentrepn/issues/587) | Proved | [At zero highest weight](../../CombUnipotent/Theory/JAMSAugmentationGreatest.lean) the greatest proper stable ideal is the augmentation kernel. [Its action test](../../CombUnipotent/Theory/JAMSZeroWeightCriterion.lean) is vanishing of all generators in each of the six classical rows. |
 | [#607](https://github.com/jiajunma/unipotentrepn/issues/607) | Proved | [The augmentation](../../CombUnipotent/Theory/JAMSTrivialPaths.lean) differentiates an action trivial on all one-parameter subgroups. [The unique derivative](../../CombUnipotent/Theory/JAMSTrivialDerived.lean) vanishes on Lie generators. [The scalar line](../../CombUnipotent/Theory/JAMSNativeScalar.lean) satisfies the path and category conditions. |
 | [#632](https://github.com/jiajunma/unipotentrepn/issues/632) | Proved | [The skew projection](../../CombUnipotent/Theory/JAMSMatrixSkewEquivariance.lean) intertwines the whole isometry group and commutators with its Lie algebra. It is twice the identity on Lie elements. |
+| [#645](https://github.com/jiajunma/unipotentrepn/issues/645) | Proved | [The ordered contraction](../../CombUnipotent/Theory/JAMSFormInvariant.lean) is fixed by the full complex isometry group in every orthogonal and even symplectic dimension. |
+| [#646](https://github.com/jiajunma/unipotentrepn/issues/646) | Proved | [The opposite and diagonal brackets](../../CombUnipotent/Theory/JAMSOppositeGenerators.lean) give the actual reflected weights, antidiagonal multiplicities and positive coroot increment in the Lie and enveloping algebras. |
+| [#631](https://github.com/jiajunma/unipotentrepn/issues/631) | Proved | [The sharp norm comparison](../../CombUnipotent/Theory/JAMSClassicalNormRigidity.lean) identifies every equality case for the six classical rows. In positive metaplectic dimension the inequality is strict. |
+| [#655](https://github.com/jiajunma/unipotentrepn/issues/655) | Proved | [The compact operator criterion](../../CombUnipotent/Theory/JAMSClassicalFiniteDimension.lean) gives finite dimension at real rank zero and for simple smooth moderate actions with zero derivative in one adapted basis. |
+| [#605](https://github.com/jiajunma/unipotentrepn/issues/605) | Proved | [The principal packet](../../CombUnipotent/Theory/JAMSPrincipalApplication.lean) is nonempty and unitary in B, D, D*, C and C*. A test on all one-parameter subgroups characterizes membership. The remaining positive real rank cases of #322 are explicit. |
 | [#321](https://github.com/jiajunma/unipotentrepn/issues/321) | Definite signatures, single rows and odd covered sizes proved | [Theorem 2.1 on the compact groups](../../CombUnipotent/Theory/JAMSCompact.lean) covers every partition for both phases when either index vanishes (#339). The reduction in #370 leaves the signatures with both indices positive and at least two rows. In odd size there is no genuine special action on the cover (#483). The type A ideal comparison is proved in #358. |
 | [#483](https://github.com/jiajunma/unipotentrepn/issues/483) | The lifted scalar circle in every signature | [Normalization and the odd obstruction](../../CombUnipotent/Theory/JAMSOddGenuine.lean) give determinant one and phase one representatives for the operators in positive size. Odd size excludes all genuine special actions on the cover. |
 | [#490](https://github.com/jiajunma/unipotentrepn/issues/490) | Proved in both directions | [The Cayley comparison](../../CombUnipotent/Theory/JAMSCayleyImage.lean) identifies the full determinant one image and checks the height in the signature coordinates. The lift to the two groups is in #492. |
@@ -119,6 +124,7 @@ are three different measures of progress.
 | [#1](https://github.com/jiajunma/unipotentrepn/issues/1) | Closed | JAMS 6.10 on the scalar representation, including the quotient and rank zero. [Proof](../../CombUnipotent/Analysis/ConvergentUnit.lean). |
 | [#4](https://github.com/jiajunma/unipotentrepn/issues/4) | Closed | Counting 10.8, including the vacant metaplectic pair and the two quaternionic cell identities. [First two types](../../CombUnipotent/CountingProof/CMImageTotal.lean) and [quaternionic type](../../CombUnipotent/CountingProof/QuaternionicPaperImage.lean). |
 | [#5](https://github.com/jiajunma/unipotentrepn/issues/5) | Closed | Both induction formulas of Counting 8.4 on the specified modules, including the Cartan test and good rank zero. [Proof](../../CombUnipotent/CountingProof/WeylLemma84.lean). |
+| [#14](https://github.com/jiajunma/unipotentrepn/issues/14) | Type D comparison proved | For Counting 8.2, the [extra term](../../CombUnipotent/Specht/CartanDiscrepancyD.lean) from replacing the full signed group on the c-block by its even subgroup is determined for every finite-dimensional complex representation of the even group. The identification of the real coherent module and the wall calculation in Lean remain open. |
 | [#21](https://github.com/jiajunma/unipotentrepn/issues/21) | Closed | All 13 printed examples have proofs for their combinatorial claims. The separate representation count in C-2.28 follows from explicit inputs tracked by [#14](https://github.com/jiajunma/unipotentrepn/issues/14). |
 | [#2](https://github.com/jiajunma/unipotentrepn/issues/2) | Closed | All twelve corrected statements are proved. See the [first lift](../../CombUnipotent/Analysis/NativeFirstLift.lean), [unitarity for the prescribed dual](../../CombUnipotent/Analysis/NativePrescribedDual.lean), [smooth star quotient](../../CombUnipotent/Analysis/NativeStarSmooth.lean) and [both smooth duals in (7.7)](../../CombUnipotent/Analysis/NativeSmoothDouble.lean). The chapter and additional references cover 485 declarations in 129 modules. No registered input remains in this scope. The [tests](../../test.lean) exercise both strict thresholds and the two quaternionic rows at k = 2. |
 | [#76](https://github.com/jiajunma/unipotentrepn/issues/76) | Closed | [Theorem 6.15](../../CombUnipotent/Analysis/NativePrescribedDual.lean) for every Haar normalization and the given smooth dual. Both signs of the witness, the limiting dimension and rank zero are included. Rapid generation and full-lift closure are unnecessary. See I2M and I2N. |
@@ -235,6 +241,8 @@ are three different measures of progress.
 | [#583](https://github.com/jiajunma/unipotentrepn/issues/583) | Verified conditional implication | [Lemma 10.8](../../CombUnipotent/Howe/CoreLemma.lean) for the actual simple smooth action assumes the marked support bound, the invariant character and the single lower bound of #386. The [tower application](../../CombUnipotent/Howe/CoreLifts.lean) supplies the invariant character. THBMS. |
 | [#606](https://github.com/jiajunma/unipotentrepn/issues/606) | Verified reduction and zero orbit | [Special membership](../../CombUnipotent/Howe/PacketAction.lean) uses the actual quotient action and the remaining dimension bound. The [zero orbit](../../CombUnipotent/Howe/PacketZero.lean) discharges the estimate and gives the nonmetaplectic first rows. THBMS. |
 | [#608](https://github.com/jiajunma/unipotentrepn/issues/608) | Verified for every one-row painting | The [even Weyl kernel](../../CombUnipotent/Howe/EvenIdeal.lean) and [top support](../../CombUnipotent/Howe/PacketSupport.lean) give the [one-row theorem](../../CombUnipotent/Howe/PacketFirst.lean) including the metaplectic case. Exhaustion of the packet is separate. THBT. |
+| [#617](https://github.com/jiajunma/unipotentrepn/issues/617) | Verified on the matrix flags and actual signed rows | The [normalized trace](../../CombUnipotent/Howe/CentralFunctional.lean) detects the full maximal ideal via its pairing radical. The [full isometry core](../../CombUnipotent/Howe/CentralStable.lean) recovers the greatest stable ideal and the [painted action](../../CombUnipotent/Howe/CentralPaint.lean) uses the given half-neutral parameter. THBU. |
+| [#633](https://github.com/jiajunma/unipotentrepn/issues/633) | Verified for the dominant integral tests | The [finite alternant](../../CombUnipotent/Howe/WeylFormula.lean) gives the [matrix trace moments](../../CombUnipotent/Howe/WeylTests.lean) on the same finite simple quotient. THBV. Continuation to arbitrary weights is tracked in #644. |
 | [#314](https://github.com/jiajunma/unipotentrepn/issues/314) | Proved | [Spectral substitution](../../CombUnipotent/Howe/CenterSpectral.lean) for matching operators from joint triangular coefficients. Both ranks, both orders and the prescribed neutral specialization are checked. This proves the implication, including the equivalence under containment. Existence of the joint coefficients and containment are separate. |
 | [#117](https://github.com/jiajunma/unipotentrepn/issues/117) | Closed | [Product chart and generators](../../CombUnipotent/Howe/RealCharts.lean), rescaled differentiation in HW18, compact window bounds and iterated cancellation in HW19, and [the single-window Taylor estimate](../../CombUnipotent/Howe/TaylorNative.lean) in HW22. No restriction on rank or cancellation order. |
 | [#181](https://github.com/jiajunma/unipotentrepn/issues/181) | Closed | [Paired duality](../../CombUnipotent/Howe/PairedDuality.lean) proves the two uniqueness assertions and multiplicity on the completed product. [Paired labels](../../CombUnipotent/Howe/PairedLabels.lean) give the graph, and [contraction](../../CombUnipotent/Howe/PairedContraction.lean) is injective with a specified smooth dual. HW25. |
@@ -314,6 +322,64 @@ are unconditional. The representation count requires the hypotheses of C-2.27.
 The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
+
+For #605, GJPC1 applies to the five nonmetaplectic classical rows,
+including zero ranks. The explicit scalar action is a member, and the
+criterion on one-parameter subgroups proves unitarity of every member.
+The six-row statement still requires the other orbits and the
+metaplectic case in positive real rank. The Howe integration changed
+12 files and added 537 inputs to the import closure. Job 4899303
+therefore supersedes the earlier replay 4897292. At `0b75c7b97dfa`,
+job 4899268 checked the seven statements, imported axioms, chapter
+references and transitive dependencies, including the 49 remaining
+registration fields. The reduction reached 6,773 project constants
+in 827 modules without a registration dependency. Job 4899444
+matched the fresh evidence, all 6,286 inputs and the proof credits.
+
+For #655, GJCD1 proves finite dimensionality on the given space.
+At real rank zero the standard group is compact. For a simple smooth
+moderate action one adapted basis with zero differential suffices,
+by the compact image comparison. Neither argument assumes that the
+underlying group is connected. At `21c71da94a05`, job 4899372 checked
+the six statements, their axioms, strict import coverage and the
+chapter references. The compiled import closure contains no
+`LocalAssumptions` class. The two applications reached 4,983 and 5,130
+project constants respectively without a registration dependency.
+Job 4899400 matched all 2,857 inputs, the fresh replay and proof credits.
+Excluding finite subspaces for nonprincipal orbits still needs #656 and #657.
+
+For #645, #646 and #631, jobs 4899086, 4899149 and 4899131 replayed the
+18 modules of GJCI1, GJCB1 and GJCS1. Job 4899179 checked independent
+statements for the 66 proofs and the seven definitions, imported axioms,
+chapter references and transitive dependencies. None of these targets
+depends on a registration field. Job 4899408 matched the three fresh
+replays, all 1,813 inputs and proof credits at `c3e76cb1ce4c`.
+The three chapters and their declarations agree with the checked copies.
+Strict coverage reached all 13,039 project modules on that revision.
+The bracket includes its antidiagonal multiplicity. The metaplectic
+defect is strict in positive dimension. Evaluating the contraction
+on a special action and bounding its scalar are left to #656 and #657.
+
+For [#14](https://github.com/jiajunma/unipotentrepn/issues/14), D82 at
+`ad6f4c5f4902` proves the [type D comparison](../src/chapters/branching.tex)
+in Counting 8.2 for all five block sizes. When the c-block is nonempty,
+the printed formula adds a second induction. Its inducing character
+is multiplied by the product of signs on the c-block.
+The twist is trivial on the actual stabilizer exactly when the s, r and d
+blocks are empty. In that case the printed term doubles every Hom dimension.
+
+Job 4899170 replayed the new module without a replay cache hit and
+inspected six theorems and four definitions. The type of
+`cartan_discrepancy` matched `cartanDiscrepancySpec`, stated directly
+with the two induction maps, restriction and Hom spaces. Job 4899344
+audited the 376 project modules in this import closure with a single-import
+root and checked the ten blueprint references. Job 4899348 also
+checked the integrated chapter links and the D82 records. Only `propext`,
+`Classical.choice` and `Quot.sound` occurred. There is no
+`LocalAssumptions` input. The [paper proof](../../../papers/BMSZ_counting_D.pdf)
+also derives the stabilizer from real Cartans and proves (3.14) at $\nu=\check h/2$
+on the required orbit range. The real and wall comparisons still need
+Lean proofs for the full count in 2.27.
 
 For #632 the projection in GJCF1 acts on the original defining matrix.
 It works for every orthogonal dimension and every even symplectic
@@ -833,6 +899,11 @@ kind, statement specification, projection owner, type hash and axioms.
 | GJAG1 | 6a69120affdc | 4 | 8 | Augmentation, the cyclic relations, invariance under the full adjoint group and the scalar-kernel characterization on each classical signature. Fresh job 4896873, request fe57afc2cdd948b8a4a983d64446ff89. |
 | GJZA1 | 6c72976e25f0 | 3 | 4 | One-parameter tests for the augmentation on the smooth space, uniqueness of the canonical derivative and the simple scalar example. Fresh job 4896874, request 3d484aa5168a4775b65362a968d4ffd0. |
 | GJCF1 | 0a5f660aad4f | 5 | 17 | The bilinear transpose and projected matrix units, equivariance under every isometry and the infinitesimal action. Fresh job 4897004, request 06537b6ba78345c3a8c71d5988c9b05a. |
+| GJCI1 | fb38c4a60141 | 5 | 13 | Conjugation of the trace dual units, the ordered quadratic element and invariance under the full group. Fresh job 4899086, request dda017341e2d4addb1b51d00bba3334f. |
+| GJCB1 | a87ab1dfde47 | 6 | 30 | Reflected matrix entries, diagonal and opposite brackets, the coroot increments and the enveloping relations. Fresh job 4899149, request 0d14301c29cf46c6bac97474c5307ee8. |
+| GJCS1 | 31c7c9f7e487 | 7 | 30 | Paired strings, the sharp even orthogonal bound and the exact principal equality criterion, including the metaplectic defect. Fresh job 4899131, request 4bd0da93e2ed4c758269fc13de186393. |
+| GJCD1 | 21c71da94a05 | 3 | 6 | Finite subspaces, the compact operator criterion and its applications to the native standard groups. Fresh job 4899364, request 7ab5131f212e4a2d81584cc8c3f96c81. |
+| GJPC1 | 0b75c7b97dfa | 5 | 7 | Principal dual orbits, the generator and one-parameter criteria, a scalar example, unitarity and the reduction on the original six rows. Fresh job 4899303, request 088ec359c1a542be98ec20d1b9e4f50a. |
 | AC49 | 577a476be3 | 3 | 21 | [K2a](ac/strictness.md#k2a-local-algebra-for-the-lean-proof), independent source coordinates, the actual quadratic derivative and the flat open at small excess. Fresh job 4894754, request 38d95a2e896e43a288346234db10dd7a. |
 | AC48 | 32af6f34c1 | 5 | 17 | [K2a](ac/strictness.md#k2a-local-algebra-for-the-lean-proof), tensor injectivity and first graph homology on a principal open. Fresh job 4894784, request eecd2074c57649058d055d1bf51fd860. |
 | AC61 | e18e44f8d4 | 11 | 33 | [Exactness on the top](../../CombUnipotent/AC/BalancedKernel.lean), [every layer](../../CombUnipotent/AC/LayerIdentity.lean), [integral equality](../../CombUnipotent/AC/SmallExcessIdentity.lean), [two projections](../../CombUnipotent/AC/FullIdentity.lean) and [all signatures](../../CombUnipotent/AC/GoodSignatures.lean). Fresh job 4896278, request c07faefa37504a53873454daac700c39. |
@@ -1043,6 +1114,8 @@ kind, statement specification, projection owner, type hash and axioms.
 | THBL | f112d50c | 8 | 28 | Separation by all complex Verma evaluations for a reductive flag, via leading tests, regular Cartan directions, adjoint differentiation, interpolation and PBW polarization. All 23 theorems and five definitions were freshly replayed with the three standard axioms. Full build, declaration audit and Reader on b2c2c264 in job 4896062 checked 12140 modules, 151018 declarations and 57011 blueprint links by distinct name. Job 4895901, request `9ffa2bc36a38452794684667ce083e45`. No registered field paths on the theorem roots. |
 | THBMS | 0dd3d100 | 204 | 1009 | Signed central symmetry, native matrix charts, full and quotient characters, invariant kernel, stable-ideal reduction, conditional 10.8, special membership and zero orbit. Rechecked 745 earlier declarations after changes to the registry, actual groups, histories and AC imports, with 264 additional targets against the integrated ledger. The 718 theorem roots include 441 without field paths, among them every one of the 208 roots in the paper Howe namespace. A further 113 reach only Duflo. The integral application reaches 49 fields. The three projections retained their parent types and the named tensor instance is theorem-valued. General detection still needs #386 and the indicated steps of #368. Job 4897139, request 1b6d078fd6434ca388393365c711ebdd. |
 | THBT | a038cf85 | 9 | 25 | Even Weyl ideal, dimension estimate and actual special membership for all first rows. No registered paths on the 24 theorem roots. Job 4897264, request 24b8a06dfe494683916a3b26b680d2f4. Both fresh batches matched the integrated sources with no cached replay or additional axioms. Build, Audit, Reader and field checks passed on tree 66907198e312ea3dd3b0eb1e4ad143931baf99fb in job 4899122. The earlier build in job 4899031 exposed a label on a title line. Splitting those lines restored the Reader check. The integration audit covered 13020 modules, 154878 declarations and 59627 distinct linked declarations. |
+| THBU | 66cee0427 | 11 | 66 | The normalized trace on the actual enveloping algebra, its radical, the fixed-center condition and the signed history. Theorems 56, definitions 10. No registered field paths. Fresh job 4897263, request 8df64af0302346098074c68de462423b. |
+| THBV | 616293d35 | 11 | 45 | Weyl signs and denominator, regular finite character and Cartan moments on the given matrix flag. Theorems 39, definitions 6. No registered field paths. Fresh job 4897261, request 2aee9db4d9ff4b39868d01a84e2f1d87. Both batches matched the integrated sources and pins with the standard axioms and no replay cache hits. Record job 4899538. Build, Audit, Reader and both field checks on tree c480165a22462fd185bbfa874df207583dd0f1a8 passed in job 4899536 with 13069 modules, 155210 declarations and 59834 distinct linked names. No singular continuation or growth conclusion is used here. |
 | THR | 2c89fc55 | 2 | 7 | After merging the two admissibility arguments, recheck all of ThetaGood and ThetaRadical. The filtration proofs in THA now have the names full_admissible_of_good and full_ascending_of_good. The native full_ascending includes admissibility. THB uses the renamed proofs. Fresh job 4883780, request 0ad90b091aab4ed797a911e52953ec31. |
 | I2A | ce4ce03a | 2 | 21 | JAMS 6.3, 6.4, corrected 6.8 and 6.13, and 6.16 on the classical groups. The first radial check was repeated after qualifying a namespace. The final oscillator check uses the corrected weight expansion. |
 | I2B | 38ab292c | 1 | 6 | JAMS 7.1 and 7.3 for the block embeddings and the induced integral on completed projective tensors. |
