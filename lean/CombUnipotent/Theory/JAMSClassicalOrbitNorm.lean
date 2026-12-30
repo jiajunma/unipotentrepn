@@ -67,4 +67,29 @@ theorem metaplectic_rho_square (s : Signature) (hm : s.kind = .M) :
     omega
   simpa only [principalRows, string_norm_single, he] using hw
 
+theorem dual_sum_principal {s : Signature} {xs : DualPart} (ho : DualOrbit xs (Counting.root
+    s.kind)) (hd : s.dim = orbitDim xs (Counting.root s.kind)) :
+    xs.sum = (principalRows (s.dim / 2) (.classical s.kind)).sum := by
+  have hv := s.valid
+  have hp := ho.size
+  cases e : s.kind <;>
+    simp [e, Signature.dim, BMSZ.Analysis.RootDensity.Valid, Counting.root,
+      orbitDim, principalRows] at hv hp hd ⊢ <;>
+    (try split) <;>
+    (try simp only [List.sum_cons, List.sum_nil]) <;>
+    omega
+
+theorem principal_parameter_square (s : Signature) (hm : s.kind ≠ .M ∨ s.dim = 0) :
+    (∑ i : Fin (s.dim / 2), ((Neutral.values (principalRows (s.dim / 2) (.classical
+      s.kind))).getD i.val 0) ^ 2) = ∑ i : Fin (s.dim / 2), (family s.kind).twiceRho s.dim i.val
+      ^ 2 := by
+  apply Finset.sum_congr rfl
+  intro i _
+  have h : s.kind ≠ .M := by
+    rcases hm with h | h
+    · exact h
+    · have hi := i.isLt
+      omega
+  rw [principal_shift s h i.val i.isLt]
+
 end BMSZ.Theory.Paper.JAMS.Family
