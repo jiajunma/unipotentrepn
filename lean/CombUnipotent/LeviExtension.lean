@@ -1024,3 +1024,11 @@ import CombUnipotent.LeviExtension.ChartSeriesParameter
 import CombUnipotent.LeviExtension.ChartSeriesUnit
 import CombUnipotent.LeviExtension.ChartSeriesScalar
 import CombUnipotent.LeviExtension.ChartSeriesPullback
+import CombUnipotent.LeviExtension.ChartSeriesPoint
+import CombUnipotent.LeviExtension.ChartSeriesConstantMap
+import CombUnipotent.LeviExtension.ChartSeriesMatrix
+import CombUnipotent.LeviExtension.ChartSeriesCompose
+import CombUnipotent.LeviExtension.ChartSeriesLift
+import CombUnipotent.LeviExtension.ChartSeriesTime
+import CombUnipotent.LeviExtension.ChartSeriesEntry
+import CombUnipotent.LeviExtension.ChartSeriesEquality
