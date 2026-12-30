@@ -813,3 +813,7 @@ import CombUnipotent.LeviExtension.GeometricConjugationOne
 import CombUnipotent.LeviExtension.GeometricConjugationLift
 import CombUnipotent.LeviExtension.GeometricConjugationPower
 import CombUnipotent.LeviExtension.GeometricConjugationInjective
+import CombUnipotent.LeviExtension.PairedSymbolShape
+import CombUnipotent.LeviExtension.PairedWittExtraction
+import CombUnipotent.LeviExtension.PairedSectionPoint
+import CombUnipotent.LeviExtension.RelationNonzero
