@@ -1263,9 +1263,10 @@ For [#500](https://github.com/jiajunma/unipotentrepn/issues/500)
 swap the conjugate factors of the compact kernel and take the adjoint.
 This transports the finite rank bound to the reciprocal character.
 The [two chain conditions](../../CombUnipotent/Howe/ActualScalarChains.lean)
-now hold for both choices on a specified Siegel problem. A plane in
-the scalar constructor of the generated category can still lack the
-additional data of such a problem.
+hold for both choices on a specified Siegel problem. The
+[direct argument on the given plane](#scalar-generators-without-a-siegel-problem)
+also covers all scalar generators outside positive even common grade
+in the two ordinary graph rows.
 
 The [joint quotient theorem](../../CombUnipotent/Howe/AdmissibleSource.lean)
 also works for a nonzero topologically simple Fréchet source with
@@ -1293,6 +1294,251 @@ are continuous seminorms on the Schwartz test space. A single test
 detects all translates, and the action bound compares any two.
 The frequency argument in the polynomial bound uses a scalar limit
 dominated by these seminorms.
+
+## Scalar generators without a Siegel problem
+
+The constructor for a scalar section in [#500](https://github.com/jiajunma/unipotentrepn/issues/500)
+allows any family, index and choice of coordinates.
+Its [precise type](../../CombUnipotent/Theory/GoodIntegralOscillatorCW.lean)
+uses the ambient group attached to the family and its chosen inducing plane. In [JAMS §7.3](../../../papers/README.md)
+equation (7.20) is an additional size condition on (7.19). Equation (7.21)
+specifies the character. We can use (7.21) on the plane without assuming
+(7.20) for the input partition. The regular descent, support and twists of
+a specified Siegel problem are unnecessary for this comparison.
+
+### The ambient signature and the actual exponent
+
+Write $N$ for the size of the input diagram and $v=q_1+q_2$ for the source
+dimension. Put $m=v+\kappa(s,N,v)$. The [signature calculation](../../CombUnipotent/Howe/ScalarParameters.lean) fixes the signatures of
+the two summands as $(q_1,q_2)$ and $(q_1+\kappa,q_2+\kappa)$.
+The negative of the first form and the second form have sum signature
+$(m,m)$. In particular, its ambient kind cannot be B since the dimension
+is even. The diagram identifies the kind with the dual of $s$ except that
+the two ordinary orthogonal kinds can be interchanged. This proves the
+target column in the table. Each diagram phase includes the actual cover data.
+
+For $m>0$ the modular calculation gives the exponent
+$(2m-2\epsilon)/4$ of the absolute value of the complex determinant on the
+plane, where $\epsilon=-1$ for a symplectic form and $+1$ for an orthogonal
+form. Multiply by the natural character. Its absolute value adds the
+exponent $0$, $1/2$ or $-1/2$ by the power equation in (7.21). This gives
+the following exponents for the normalized covariance of the full section.
+
+| Input | Ambient kind | Exponent |
+|---|---|---|
+| B | metaplectic | $(m+1)/2$ |
+| D | C | $(m+1)/2$ |
+| C or metaplectic | D | $(m-1)/2$ |
+| $C^*$ | $D^*$ | $m/2$ |
+| $D^*$ | $C^*$ | $m/2$ |
+
+For C or metaplectic input the inducing character is trivial.
+In the last two cases the inducing character is positive by uniqueness
+of the quaternionic root or its inverse. The normalized covariance is
+therefore the indicated real power as a complex number. In type $C^*$ the
+source has equal grades and the index gives an intermediate signature
+of size $N$ with both grades even. Hence both $v$ and $N$ are even and
+$m=v+\max(N-v,0)$ is even. In $D^*$ the ambient
+signature itself has both grades even.
+
+### The boundary and the reciprocal character
+
+At [common grade zero](../../CombUnipotent/Howe/ScalarRanks.lean) the defining space is zero by the grading dimension formula.
+Every element preserves the inducing plane, including any nontrivial
+covering element. For each compact element use it as the parabolic
+element and use the identity as the compact argument in the section
+formula. Translation then expresses each value of the compact picture
+as a scalar times the value at the identity. Evaluation there is
+injective since the compact realization is injective. The representation
+has dimension at most one. The two orders on its closed invariant
+subspaces are well founded. This argument applies to every chosen
+section, even before testing the character.
+
+For positive dimension it suffices to treat every realization for the
+natural character. For the reciprocal take a normalized natural section
+on the same plane and use the compact integral pairing. Complex
+conjugation and exchange of the two variables transpose the finite
+compact tests. Strict inclusion reverses on annihilators in the opposite
+realization, by separation on each finite image. Thus each of the two
+chain conditions on the natural side supplies the opposite one on the
+reciprocal side. This is the existing argument in
+[chains_of_natural](../../CombUnipotent/Howe/NaturalReduction.lean).
+
+### The quaternionic symplectic input
+
+For [the skew picture](../../CombUnipotent/Howe/ScalarSkewChains.lean) with $s=\mathrm{C}^*$ write $m=2n$. In the ambient $\mathrm{D}^*$-space
+the two grading spaces have dimension $2n$. Choose an orthonormal
+basis of the positive grade indexed by the two copies of $1,\ldots,n$.
+Its quaternionic transforms give the opposite grade. The form sign and
+the grading sign are $1$ and $-1$ respectively. This is exactly the
+basis needed for the skew matrix picture.
+
+Use the compact picture and the actual covariance of the given section.
+Its compact types and its polynomial coordinates depend only on the
+basis, the section and the natural character. In the coordinates adapted
+to the given inducing plane the standard frame realizes compact congruences.
+The cover data of the chosen phase lift the noncompact matrix curves for
+each index and scalar. The normalization proved above is precisely the
+factor $|\det|^n$ in the evaluation on these curves. Differentiating them
+therefore gives the boost operators of the skew model with parameter $n$.
+The compact congruences give the row operators. With the compact type
+classification this constructs the full compact model of the original
+section. Its spectrum gives a bound of $2n+1$ on strict chains. Both
+orders follow by the bounded height argument. The proof fixes the original
+plane and applies to every realization of the section.
+
+### Compact characters for the two orthogonal inputs
+
+Let the input be B or D. Both ambient targets are symplectic, with the
+metaplectic cover in B. The two signs of the form and grading are negative.
+An orthonormal basis of the positive grade of dimension $m$ thus supplies
+the symmetric matrix picture on the original plane.
+
+A twist for this picture must extend the inducing character on the compact
+stabilizer. In D the constant character satisfies the square equation.
+The quotient of any two natural characters factors through the two
+orientations of the real general linear Levi. Thus the only options are
+the constant and the determinant sign. They extend with fourth powers
+$1$ and $\delta^2$ respectively, where $\delta$ denotes the square of the
+compact determinant.
+
+In B use the [untwisted vacuum](../../CombUnipotent/Howe/ScalarTwists.lean) of the specified diagram. Its compact
+restriction is a continuous character by compact left equivariance and
+the value at the identity. On the compact stabilizer the slice is fixed
+and the vacuum has absolute value one. This character consequently
+restricts to the genuine seed. Write $r$ for the negative difference of
+the two grades of the intermediate group. Their sum is odd by validity of
+the B signature, so $r$ is odd. The compact vacuum formula expresses the
+character as the $r$-th power of the metaplectic line. The square of this
+line is the compact determinant, so its fourth power is $\delta$.
+Multiplication by the compact determinant adds two to the fourth-power
+index and implements the other orientation. Powers of $\delta$ restrict
+trivially on the stabilizer and shift the index by four. Both possible
+characters therefore extend with index one or three. This uses no
+assumption about the auxiliary unitary twist of the family.
+
+### The symmetric picture even at a half-integral shift
+
+Here $m$ denotes the actual common grade. Work in positive dimension
+and put $k=m+1$. We use the above twist of fourth-power index $\alpha$.
+The fourth power of the section character is $|\det|^{2k}$ by the
+absolute value calculation and the fourth-power identity of the
+inducing character. Use the two polynomial pictures indexed by $b$,
+the direct one and its conjugate, and write $\alpha_b=\alpha$ and
+$-\alpha$ respectively. For an integral determinant shift $a$, write
+$z$ for the determinant of the moving lower block, conjugating it in
+the second picture. Its absolute value is the reciprocal of the
+parabolic determinant norm. The quotient of the two oriented compact
+lines at the new and old base points has fourth power
+$(\bar z/z)^{\alpha_b-4a}$. The quotient of the translated vacuum
+section by its starting value, denoted by $A$, therefore satisfies
+$$A^4(z\bar z)^k=(\bar z/z)^{\alpha_b-4a}.$$
+It is smooth along the lifted curves by naturality and both $A,z$
+start at one. Differentiating this identity fixes the first derivative
+without a choice of fourth root. Multiplying by the moving polynomial
+and adding the derivative for the real direction to $i$ times that
+for the imaginary direction gives the negative of the polynomial
+$$D_r(a,i)p=2Q_i p+(r/2-2a)z_{ii}p,\qquad r=k+\alpha_b.$$
+Here $Q_i$ differentiates the graph by the quadratic term and $z_{ii}$
+is its diagonal coordinate. The two lifted paths exist by the phase
+data. Their derivatives are actual first derivatives of the section
+in its space. Evaluation and injectivity of the compact picture put
+the embedded $D_r(a,i)p$ in the first derivatives of the line of $p$.
+
+For [neighboring decreasing integral weights](../../CombUnipotent/Howe/ScalarSymArrow.lean) $x$ and $y=x+e_i$ use the
+adjacent highest vectors $p,q$ with a common shift $a$. Write $J_0$
+for the known Casimir jump at zero shift parameter. Then
+$$4D_r(a,i)p=J_0(a,i)p+2r z_{ii}p.$$
+The right side is in the symmetric polynomial subspace. Its Fischer
+pairing with $q$ is
+$$2(4x_i+r-2i)\langle q,z_{ii}p\rangle$$
+using zero-based indices. Complex conjugation on the second variable
+fixes $2r$. The second factor is nonzero by the derivative adjunction
+and strict positivity of the adjacent pair. Whenever the coefficient
+is nonzero, the existing highest-vector projection puts $q$ in any
+row-stable subspace containing $D_r(a,i)p$. Apply this to the inverse
+image under the polynomial embedding of the first derivatives of the
+starting compact type. Compact rotations give row stability. The
+conjugate orientation replaces $x,y,i$ by the reversed negatives
+of $y,x$ and the reversed index. Its parameter is $2(m+1)-r$.
+Its coefficient changes sign, so the reverse inclusion also holds.
+
+In the direct orientation take $d=\lfloor (m+1+\alpha)/2\rfloor$.
+The barrier spectrum labels the type of $x$ by $X=2x+d$. A required
+nonzero transition has $X_i\ne i$. If $4x_i+r-2i$ vanished then
+$r=2(i-2x_i)$ would be even and $X_i=i$, a contradiction. Thus
+every required nonzero transition is supplied in both directions.
+On the wall the required coefficient is zero, which any nonzero
+vector of the destination type realizes. When $r$ is odd we have
+proved extra transitions. We only use the length upper bound and
+make no assertion of sharpness. [Classification](../../CombUnipotent/Howe/ScalarSymChains.lean), the scalar types and
+the two transitions give the barrier spectrum, hence the chain bound.
+The reciprocal follows on the same plane as before.
+
+### The two compact group pictures in integral degree
+
+The plane has dimension $m$. Indeed twice its dimension is the
+ambient dimension $2m$. Suppose the input is C or metaplectic with
+$m=2n+1$, or $D^*$ with $m=2n>0$. Call the second case quaternionic.
+The quaternionic row has even $m$ by validity of the ambient $C^*$
+signature. The ordinary rows have trivial inducing character by their
+power equation. In either case the normalized scalar is exactly
+$|\det|^n$, by the actual exponents and the real character computation.
+
+Use the in-plane orthonormal Witt basis with the standard paired
+matrix of size $2n+1$ or $2n$, respectively. It exists because the
+grading sign is positive and the form sign is positive in the ordinary
+case and negative in the quaternionic case. The matrix group
+coordinate $Z$ parametrizes the compact quotient. The absolute
+determinant character is $1$ on the compact stabilizer. Therefore
+evaluation in this coordinate is single-valued for the given scalar
+section.
+
+In the ordinary case the compact character $\chi$ is the determinant
+of the ambient action. It equals $\det Z$, so continuity follows from
+continuity of $Z$. The grading involution is central on the compact
+subgroup, changes $Z$ to $-Z$ and has determinant $(-1)^m=-1$ by
+the negative grade. Hence the projection by $(1+\chi)/2$ and the
+interchange by the grading involution split the two components.
+Membership in the primary component is exactly vanishing off
+$\chi=1$, since $\chi^2=1$. In the quaternionic case take $\chi=1$,
+the identity projection and zero interchange. This also proves the
+support condition and there is just one component.
+
+The compact directions on the original section come from the phase
+cover, continuity of the inducing character and the normalized scalar.
+They provide the multiplication operators and a smooth local
+description of evaluation in $Z$. The balanced frame in the same
+basis lifts the real noncompact directions. The normalized evaluation
+and local smoothness differentiate these directions on every section.
+The interchange in the ordinary case gives the required sign of the
+derivatives. The zero interchange gives it in the quaternionic case.
+
+Use [the local calculation](../../CombUnipotent/Howe/ScalarGraphLocal.lean)
+on the primary component of the compact quotient.
+The classification by products of principal minors now applies by
+generation of the standard matrix group. The rank in this argument
+is the positive size of the matrix, so the ordinary case $m=1$
+is included even though the label has length zero. The support
+condition and the determinant formula identify both sides of the
+compact action. The classification gives occurrence and exhaustion.
+The principal word in a paired basis gives the highest vector with
+the required weight, including the scalar component factor. The
+two-sided multiplicity argument therefore gives the Peter–Weyl
+description for the columns of these actual operators. The existing
+Casimir transition calculation lowers every nonconstant label.
+A strict step must add a new line from the set of characters
+$\{1,\chi\}$. Thus the bound is two in the ordinary case and one in
+the quaternionic case. Passing to reciprocal sections uses the same
+pairing as before. This argument leaves even positive $m$ in the
+ordinary case separate.
+
+The [combined theorem](../../CombUnipotent/Howe/ScalarGraphChains.lean)
+requires only that a nonzero common grade be odd if the input is C
+or metaplectic. It imposes no parity condition on any other row.
+It does not supply finite length for the full generated category
+in [#437](https://github.com/jiajunma/unipotentrepn/issues/437) or
+the character hypotheses in [#37](https://github.com/jiajunma/unipotentrepn/issues/37).
 
 ## Arbitrary order on a fixed local test
 

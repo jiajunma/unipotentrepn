@@ -32,6 +32,13 @@ in [#439](https://github.com/jiajunma/unipotentrepn/issues/439) identifies the n
 proves both end closures and constructs the series on the oriented flag
 quotient. The trace laws, parabolic models and packet inputs remain separate.
 
+For the alternative closed image argument in [#437](https://github.com/jiajunma/unipotentrepn/issues/437),
+[the scalar generators](HOWE.md#scalar-generators-without-a-siegel-problem)
+satisfy both chain conditions except for the outstanding comparison
+in [#500](https://github.com/jiajunma/unipotentrepn/issues/500) at positive
+even common grade in types C and metaplectic. The prescribed Siegel
+problems are already covered in both orientations.
+
 ## Issue index
 
 | Task | Priority | Issue | Goal | Prerequisites |

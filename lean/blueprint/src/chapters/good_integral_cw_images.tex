@@ -156,6 +156,236 @@ The last application uses setup, support and twists of the
 given Siegel problem. A general scalar generator supplies no such
 identification by definition.
 
+\section{Scalar generators on the original plane}
+
+The scalar constructor allows a family $F$, an index and coordinates
+without the size, support or twist data of a specified Siegel problem.
+We use the chosen plane throughout. Write $m$ for the positive
+grade of the ambient group and $N$ for the input diagram size.
+
+\begin{lemma}[The split signature and the exponent]
+  \label{lem:hw_plane_power}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.ambient_grades, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.ambient_kind, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.split, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.kind, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.plane_rank, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.ambient_exponent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.natural_weight, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.exponent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.quaternion_power, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.ordinary_power}
+  \leanok
+  \uses{def:sg_length_scalar,prop:sg_length_model}
+  The ambient signature is $(m,m)$, where
+  $m=q_1+q_2+\kappa(s,N,q_1+q_2)$. The plane has dimension $m$.
+  For $m>0$ the absolute value of the normalized scalar for a natural
+  character is the absolute determinant on the plane to the power
+  \[
+    (m+1)/2 \quad(s=B,D),\qquad
+    (m-1)/2 \quad(s=C,M),\qquad
+    m/2 \quad(s=C^*,D^*).
+  \]
+  In the last four rows the scalar itself is real and positive.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Reversing the source form exchanges its grades. Adding the enlarged
+  signature gives the displayed pair. The diagram identifies the dual
+  kind, with the ordinary orthogonal target forced to be even by the
+  total dimension. The plane has half the total dimension.
+  Add the power in the natural character equation to the modular
+  exponent $(2m-2\epsilon)/4$, where $\epsilon$ is the form sign.
+  The ordinary graph character is trivial and the quaternionic
+  character is the positive root or its inverse.
+\end{proof}
+
+\begin{lemma}[Zero space and skew matrix planes]
+  \label{lem:hw_plane_skew}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.empty_evaluation, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.empty_chains, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.skew_even, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.skew_basis, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.skew_bound, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.skew_natural, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.skew_chains}
+  \leanok
+  \uses{lem:hw_plane_power,lem:hw_reciprocal_chains,prop:gi_tube_exhaustive}
+  In dimension zero both chain conditions hold for every scalar
+  section. For $s=C^*$ and $m>0$ the natural section has strict chains of
+  length at most $m+1$, and both chain conditions hold for the
+  natural and reciprocal sections.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  On the zero space every compact element preserves the plane.
+  The section law expresses its value from evaluation at the
+  identity, so this evaluation is injective. In the positive
+  $C^*$ case the source grades agree and both intermediate grades
+  are even. Hence $m=2n$ even with truncated subtraction.
+  Take two copies of an orthonormal index set of size $n$ on the
+  positive grade. The compact congruences in this basis and the
+  lifted matrix curves give the skew model with determinant
+  exponent $n$. Its length bound is $2n+1$. Apply
+  Lemma~\ref{lem:hw_reciprocal_chains}.
+\end{proof}
+
+\begin{lemma}[The actual compact extension]
+  \label{lem:hw_plane_twist}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.symmetric_basis, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.index_odd, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.ordinary_index, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.vacuum_index, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.genuine_index, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.symmetric_twist, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.symmetric_power}
+  \leanok
+  \uses{lem:hw_plane_power,lem:sg_sym_twist}
+  In types $B,D$ choose a positive grade basis of size $m$.
+  The inducing character on the compact stabilizer extends to
+  a compact character with fourth power $\delta^\alpha$, where
+  $\delta$ is the square of the compact determinant. For $m>0$
+  the fourth power of the normalized parabolic scalar is
+  $|\det|^{2(m+1)}$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The ambient form and grading signs are negative. In type $D$
+  use the constant and determinant extensions of the two orientations.
+  In type $B$ the untwisted compact vacuum extends the genuine seed.
+  Its exponent on the metaplectic line is the negative difference of
+  the intermediate grades and is odd. Multiplying by the determinant
+  changes the orientation and adds two to the index. Powers of
+  $\delta$ preserve the restriction and add multiples of four.
+  For the parabolic scalar use Lemma~\ref{lem:hw_plane_power} and
+  the fourth-power identity of the inducing character.
+\end{proof}
+
+\begin{definition}[The doubled shift]
+  \label{def:hw_plane_shift}
+  \lean{BMSZ.Theory.SiegelSymCasimir.shiftDirection, BMSZ.Theory.SiegelSymSpectrum.signedShift, BMSZ.Theory.SiegelSymSpectrum.Picture.ShiftBoosts}
+  \leanok
+  \uses{def:sg_sym_spectrum}
+  For the direct and conjugate pictures take respectively
+  $r=m+1+\alpha$ and $2(m+1)-r$. With determinant shift $a$ the
+  direction at $i$ is
+  \[
+    D_r p=2Q_i p+(r/2-2a)z_{ii}p.
+  \]
+  The boost condition asks that its image belong to the first
+  derivatives of the line of the embedded polynomial in that picture.
+\end{definition}
+
+\begin{lemma}[The scalar along a lifted direction]
+  \label{lem:hw_plane_derivative}
+  \lean{BMSZ.Theory.SiegelSymGeometry.shift_extract, BMSZ.Theory.SiegelSymGeometry.Adapted.shift_identity, BMSZ.Theory.SiegelSymGeometry.Adapted.shift_hit, BMSZ.Theory.SiegelSymGeometry.Adapted.shift_boosts}
+  \leanok
+  \uses{def:hw_plane_shift,lem:hw_plane_twist,prop:sg_sym_actual}
+  The two lifted directions on the actual section satisfy the
+  boost condition at the doubled shift.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Write $z$ for the moving lower determinant with the selected
+  orientation and $A$ for the vacuum amplitude relative to its
+  starting value. The reciprocal Jacobian and the compact line give
+  \[
+    A^4(z\bar z)^{m+1}=(\bar z/z)^{r-(m+1)-4a}.
+  \]
+  At the identity both factors start at one. Differentiate the
+  equality and the moving polynomial. The real derivative plus
+  $\sqrt{-1}$ times the imaginary derivative has compact value equal
+  to that of the negative of the indicated direction. The weak
+  derivatives lie in the original space. Compact evaluation detects
+  equality there.
+\end{proof}
+
+\begin{lemma}[Open walls for a half-integral shift]
+  \label{lem:hw_plane_arrows}
+  \lean{BMSZ.Theory.SiegelSymCasimir.shift_jump, BMSZ.Theory.SiegelSymCasimir.shift_pair, BMSZ.Theory.SiegelSymCasimir.shift_reverse, BMSZ.Theory.SiegelSymCasimir.shift_open, BMSZ.Theory.SiegelSymCasimir.shift_arrow, BMSZ.Theory.SiegelSymSpectrum.Picture.shift_enter, BMSZ.Theory.SiegelSymSpectrum.Picture.shift_both}
+  \leanok
+  \uses{def:hw_plane_shift,lem:sg_sym_casimir,prop:sg_sym_casimir}
+  Put $d=\lfloor(m+1+\alpha)/2\rfloor$. For a picture with compact types, rows and the actual boosts,
+  both required transitions hold across every adjacent pair of
+  barrier labels at $d$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  For adjacent weights $x,y=x+e_i$ take the two highest
+  vectors $p,q$ in a common shift. Four times $D_rp$ is the jump
+  at zero plus $2rz_{ii}p$. Its Fischer pairing with $q$ is
+  $2(4x_i+r-2i)$ times the nonzero pairing of $z_{ii}p$ with $q$.
+  A zero of this factor forces $r$ even and $2x_i+d=i$ in the
+  direct orientation. The reversed negatives in the conjugate
+  picture give the opposite factor. Thus on every open comparison
+  wall the highest-vector projection puts the adjacent type in
+  the first derivatives in both directions. On a closed wall
+  the required coefficient is zero and the target type is nonzero.
+\end{proof}
+
+\begin{definition}[The comparison spectrum]
+  \label{def:hw_plane_spectrum}
+  \lean{BMSZ.Theory.SiegelSymSpectrum.Picture.shiftSpectrum}
+  \leanok
+  \uses{lem:hw_plane_arrows,def:sg_barrier_input}
+  Label the type of $x$ by $2x+d$ with this floor $d$.
+  Use the scalar compact types and the preceding coefficients for
+  the barrier spectrum.
+\end{definition}
+
+\begin{proposition}[The symmetric planes]
+  \label{prop:hw_plane_symmetric}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.symmetric_natural, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.symmetric_chains}
+  \leanok
+  \uses{def:hw_plane_spectrum,lem:hw_plane_derivative,prop:sg_barrier_bound,lem:hw_reciprocal_chains}
+  Both chain conditions hold on every plane in types $B,D$,
+  for the two choices of character.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  In positive dimension use the constructed frame and twist,
+  the compact classification and the two boosts. The spectrum
+  bounds the length by the number of barrier regions. Extra
+  transitions are allowed. The zero-dimensional and reciprocal
+  reductions apply on the same plane.
+\end{proof}
+
+\begin{lemma}[The compact group coordinates]
+  \label{lem:hw_plane_graph}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.graph_signs, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.graph_basis, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.ordinary_normalized, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.graph_local}
+  \leanok
+  \uses{lem:hw_plane_power,lem:sg_basis_model,prop:sg_graph_derivative,prop:sg_generation,lem:sg_columns_shape,thm:sg_steps_length}
+  For $C,M$ with $m=2n+1$ and for $D^*$ with $m=2n>0$, the
+  paired basis has determinant exponent $n$. On the corresponding
+  compact component with its support rule and interchange, the
+  classification and first derivatives give the local lowering
+  criterion.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The grading sign is positive. Use the ordinary or quaternionic
+  form sign and the dimension of the plane to construct the basis.
+  The phase cover lifts the compact directions and the balanced
+  noncompact directions. Differentiate the normalized evaluations in
+  the resulting graph coordinates. The compact quotient gives the
+  highest-weight list by generation. On its primary space the support
+  rule and the determinant identify the two compact actions. Apply
+  the principal-word calculation and multiplicity one to the column
+  operators, then lower the labels by the Casimir transitions.
+\end{proof}
+
+\begin{theorem}[The scalar generator outside positive even ordinary rank]
+  \label{thm:hw_plane_chains}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.connected_natural, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.odd_grading, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.odd_natural, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.graph_chains, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Scalar.chains_except_even}
+  \leanok
+  \uses{lem:hw_plane_graph,lem:sg_component_grade,lem:hw_plane_skew,prop:hw_plane_symmetric,lem:hw_reciprocal_chains}
+  On the group and plane of the scalar constructor assume that
+  $s\in\{C,M\}$ and $m>0$ together imply $m$ odd. For every natural or
+  reciprocal section both orders on the closed invariant subspaces
+  are well founded.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  For $D^*$ the ambient signature forces even grades. Use the
+  identity projection and zero interchange. There is one testing
+  line. For the ordinary graph in odd degree the grading involution
+  has determinant $(-1)^m=-1$ and negates the graph coordinate.
+  The determinant of this coordinate is the continuous compact
+  sign. The sign projection gives exactly the primary support rule,
+  and interchange is central. There are at most two testing lines.
+  Apply the local criterion and the two chain reductions. The
+  preceding results cover $B,D,C^*$ and dimension zero.
+\end{proof}
+
+\section{The conditional closed image argument}
+
 \begin{theorem}[The closed images used in the Siegel comparison]
   \label{thm:gi_cw_images_derived}
   \uses{prop:gi_cw_simple_image,def:gc_howe,def:gi_cw}
