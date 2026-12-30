@@ -1,0 +1,103 @@
+\chapter{Diagonal and opposite brackets for the reflected units}
+\label{chap:jams_projected_brackets}
+
+For issue \#646 let $\bar i=n-1-i$. We use the orthogonal form
+in every dimension and the alternating form in even dimension.
+
+\begin{definition}[Reflected units and weights]
+  \label{def:jcb_units}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.projectedUnit, BMSZ.Theory.Paper.JAMS.Family.formSymmetry, BMSZ.Theory.Paper.JAMS.Family.oppositeFactor}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.projectedWeight, BMSZ.Theory.Paper.JAMS.Family.projectedIncrement}
+  \leanok
+  \uses{def:jcf_linear, def:jc_sign}
+  Put $S_{ij}=P(E_{ij})$, $H_i=S_{ii}$. Let $\epsilon=1$ for the
+  orthogonal form and $\epsilon=-1$ for the alternating form. Write
+  \[
+    a_{ij}=1-\epsilon\delta_{j,\bar i},\quad
+    b_k(i)=\delta_{ki}-\delta_{\bar k,i},\quad
+    w_k(i,j)=b_k(i)-b_k(j),\quad m_{ij}=w_i(i,j)-w_j(i,j).
+  \]
+\end{definition}
+
+\begin{lemma}[The two antidiagonal cases]
+  \label{lem:jcb_entries}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.gram_sign_pair, BMSZ.Theory.Paper.JAMS.Family.projected_unit_pair, BMSZ.Theory.Paper.JAMS.Family.projected_diagonal_matrix}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.projected_antidiagonal, BMSZ.Theory.Paper.JAMS.Family.opposite_factor_values, BMSZ.Theory.Paper.JAMS.Family.opposite_factor_symmetric}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.orthogonal_antidiagonal, BMSZ.Theory.Paper.JAMS.Family.symplectic_antidiagonal, BMSZ.Theory.Paper.JAMS.Family.projected_diagonal_rev}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.projected_middle}
+  \leanok
+  \uses{def:jcb_units, lem:jcf_reverse}
+  We have $S_{ij}=E_{ij}-s_i s_j E_{\bar j,\bar i}$ in the defining
+  space, $H_i=E_{ii}-E_{\bar i,\bar i}$ and $H_{\bar i}=-H_i$.
+  In particular $H_i=0$ at a fixed index. The coefficient $a_{ij}$
+  is symmetric and equals one off the antidiagonal. On that diagonal
+  $S_{i,\bar i}=a_{i,\bar i}E_{i,\bar i}$, which is zero in the
+  orthogonal case and twice the unit in the symplectic case.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Read the two entries of the skew projection. The signs satisfy
+  $s_i^2=1$ and $s_i s_{\bar i}=\epsilon$. Reversal is an involution,
+  so $j=\bar i$ is equivalent to $i=\bar j$. Substitution gives each
+  coefficient and the diagonal identities.
+\end{proof}
+
+\begin{theorem}[The two brackets in the Lie algebra]
+  \label{thm:jcb_brackets}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.unit_diagonal_bracket, BMSZ.Theory.Paper.JAMS.Family.reflected_diagonal_identity, BMSZ.Theory.Paper.JAMS.Family.off_reflection_product}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.projected_diagonal, BMSZ.Theory.Paper.JAMS.Family.projected_opposite}
+  \leanok
+  \uses{lem:jcb_entries, thm:jcf_equivariant}
+  For every triple of indices,
+  \[
+    [H_k,S_{ij}]=w_k(i,j)S_{ij},\qquad
+    [S_{ij},S_{ji}]=a_{ij}(H_i-H_j).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Subtract the actions of the two diagonal units on $E_{ij}$ to
+  obtain $w_k(i,j)E_{ij}$. For $j\ne\bar i$ both products of
+  $E_{\bar j,\bar i}$ with $E_{ji}$ vanish, so the bracket of
+  $S_{ij}$ with $E_{ji}$ is $E_{ii}-E_{jj}$. For $j=\bar i$
+  the antidiagonal formula introduces the factor $a_{ij}$. Apply
+  $P$ to both computations and use infinitesimal equivariance.
+\end{proof}
+
+\begin{lemma}[Positive coroot increment]
+  \label{lem:jcb_increment}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.projected_weight_reverse, BMSZ.Theory.Paper.JAMS.Family.double_reverse_index, BMSZ.Theory.Paper.JAMS.Family.projected_coroot_positive}
+  \leanok
+  \uses{def:jcb_units}
+  Interchanging the indices negates the weight. When $i\ne j$ the
+  increment $m_{ij}$ is the image of a positive integer in $\mathbb C$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Subtract the two weights to get
+  $2-\delta_{i,\bar i}-\delta_{j,\bar j}+2\delta_{j,\bar i}$.
+  Two distinct indices cannot both satisfy $2i=n-1$. Thus the value
+  is one if an index is fixed, four if the indices are opposite, and
+  two otherwise.
+\end{proof}
+
+\begin{theorem}[Relations in the enveloping algebra]
+  \label{thm:jcb_enveloping}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.enveloping_diagonal, BMSZ.Theory.Paper.JAMS.Family.enveloping_diagonal_rev, BMSZ.Theory.Paper.JAMS.Family.enveloping_opposite}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.enveloping_coroot, BMSZ.Theory.Paper.JAMS.Family.enveloping_positive_coroot, BMSZ.Theory.Paper.JAMS.Family.enveloping_lower_coroot}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.enveloping_opposite_weight_zero}
+  \leanok
+  \uses{thm:jcb_brackets, lem:jcb_increment}
+  Write $U_{ij}=\iota(S_{ij})$ and $D_i=U_{ii}$. Both brackets hold
+  with $U,D$ in place of $S,H$ and $[A,B]=AB-BA$.
+  We have $D_{\bar i}=-D_i$. The commutator with $D_i-D_j$ acts
+  on $U_{ij}$ and $U_{ji}$ with coefficients $m_{ij}$ and $-m_{ij}$,
+  respectively. Every $D_k$ commutes with $U_{ij}U_{ji}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the canonical linear Lie map to the two brackets and to the
+  reversal identity. Subtract the two diagonal actions and use weight
+  reversal for the second generator. In the commutator of the product,
+  the two terms have opposite scalar factors and cancel.
+\end{proof}
