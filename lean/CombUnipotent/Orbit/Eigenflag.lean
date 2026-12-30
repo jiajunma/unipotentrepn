@@ -422,3 +422,14 @@ import CombUnipotent.Orbit.Eigenflag.GraphQuotientDimension
 import CombUnipotent.Orbit.Eigenflag.GraphProductDimension
 import CombUnipotent.Orbit.Eigenflag.GraphFibreDimension
 import CombUnipotent.Orbit.Eigenflag.GraphSliceRank
+import CombUnipotent.Orbit.Eigenflag.ScalarKernelVanish
+import CombUnipotent.Orbit.Eigenflag.ScalarCoordinateExpansion
+import CombUnipotent.Orbit.Eigenflag.ScalarExpansionImage
+import CombUnipotent.Orbit.Eigenflag.ScalarExpansionCancel
+import CombUnipotent.Orbit.Eigenflag.TensorProjectorExpansion
+import CombUnipotent.Orbit.Eigenflag.TensorProjectorInjective
+import CombUnipotent.Orbit.Eigenflag.TensorProjectorSurjective
+import CombUnipotent.Orbit.Eigenflag.ScaledSingleImage
+import CombUnipotent.Orbit.Eigenflag.GraphBaseChange
+import CombUnipotent.Orbit.Eigenflag.CartanBaseChange
+import CombUnipotent.Orbit.Eigenflag.SymmetricGraphSlice

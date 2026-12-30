@@ -5694,3 +5694,60 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   to $c\otimes ax$. Apply the preceding product calculation and
   use finite generation after scalar extension.
 \end{proof}
+
+\begin{definition}[Evaluation on the field-valued slice]
+  \label{def:eigenflag_graph_evaluation}
+  \lean{BMSZ.Orbit.Eigenflag.graph_evaluation}
+  \leanok
+  For an $R$-algebra map $v:A\to R^I$ and a field $K$ over $R$,
+  extend the evaluations to $K\otimes_R A\to K^I$ by $K$-linearity.
+\end{definition}
+
+\begin{theorem}[Base change with bounded kernel and cokernel]
+  \label{thm:eigenflag_graph_base_change}
+  \lean{BMSZ.Orbit.Eigenflag.scalar_kernel_vanish, BMSZ.Orbit.Eigenflag.scalar_coordinate_expansion}
+  \lean{BMSZ.Orbit.Eigenflag.scalar_expansion_image, BMSZ.Orbit.Eigenflag.scalar_expansion_cancel}
+  \lean{BMSZ.Orbit.Eigenflag.tensor_projector_expansion, BMSZ.Orbit.Eigenflag.tensor_projector_injective}
+  \lean{BMSZ.Orbit.Eigenflag.tensor_projector_surjective, BMSZ.Orbit.Eigenflag.scaled_single_image}
+  \lean{BMSZ.Orbit.Eigenflag.graph_evaluation_apply, BMSZ.Orbit.Eigenflag.graph_base_change}
+  \leanok
+  \uses{def:eigenflag_graph_evaluation}
+  Suppose $I$ is finite, $s\in R$ has nonzero image in $K$,
+  $\ker v$ is $s$-power torsion and $s^N R^I\subseteq v(A)$.
+  Evaluation is an algebra isomorphism and takes $1\otimes a$ to
+  the images of the coordinates of $v(a)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose $b_i$ over $s^N e_i$ for each coordinate vector $e_i$.
+  Then $s^N a-\sum_i v(a)_i b_i$ belongs to the kernel. Each
+  element of that kernel maps to zero in the tensor product since
+  a power of the invertible scalar annihilates it. Division by $s^N$
+  now expresses $1\otimes a$ in the normalized lifts of the $e_i$.
+  Tensor induction extends the expansion to every element.
+  Evaluation of the lifts recovers the $e_i$, which proves both
+  assertions even for $I$ empty.
+\end{proof}
+
+\begin{theorem}[Transverse slices of the completed Cartan equations]
+  \label{thm:eigenflag_symmetric_graph_slice}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_base_change, BMSZ.Orbit.Eigenflag.symmetric_graph_slice}
+  \leanok
+  \uses{thm:eigenflag_symmetric_branches,thm:eigenflag_graph_base_change}
+  In the signed branch setting with $0<k$ and second column at most
+  $k$, let $J$ be the Cartan ideal of the completed image $A$.
+  Use the positive section of $R=\mathbb C[[s,w_+]]$ in $A$.
+  Over every field $K$ under $R$ in which $s$ survives, the algebra
+  $K\otimes_R(A/J)$ is a product of copies of $K$ indexed by the
+  fixed minimal primes of $A$. On each factor the map from $A$
+  is evaluation on the corresponding restricted graph.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The common section gives an $R$-algebra map from $A/J$ to the
+  product of the positive power series rings. Its kernel is killed by
+  $s^{2N}$ and its image contains the product multiplied by $s^N$
+  by the two integral bounds for the Cartan equations. Apply the
+  base change theorem. In particular the orbit parameters can all
+  be sent to zero without any flatness hypothesis on $K$.
+\end{proof}
