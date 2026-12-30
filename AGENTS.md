@@ -77,6 +77,17 @@ on Slurm. If a Lean check fails, distinguish an elaboration error from a
 missing mathematical argument. For a mathematical gap, explain the effect
 on the application, repair the written proof and then resume translation.
 
+When using SHEAF, reserve Codex for definitions and the statements of
+target theorems and explicitly selected key theorems. Give Kimi ordinary
+lemma statements and all proofs, including the proofs of key theorems.
+For each unchanged goal and role, let Kimi try up to four times in total.
+Stop on success. For a failed translation, give Kimi the reviewed
+diagnostic and retry only that task. Ask Codex to review the statement
+and failed attempts after the fourth failure. Keep the statement and
+proof counts separate. A repeated check, a missing dependency or a
+service failure does not consume an attempt. Check each new request
+against the same budget and preserve the attribution records.
+
 Report what is proved, what remains conditional and which open task has
 highest priority. For the Howe correspondence, report the correspondence
 theorem separately from occurrence, nonvanishing and its applications
