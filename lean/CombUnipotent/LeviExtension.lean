@@ -1032,3 +1032,4 @@ import CombUnipotent.LeviExtension.ChartSeriesLift
 import CombUnipotent.LeviExtension.ChartSeriesTime
 import CombUnipotent.LeviExtension.ChartSeriesEntry
 import CombUnipotent.LeviExtension.ChartSeriesEquality
+import CombUnipotent.LeviExtension.CartanLayerRank
