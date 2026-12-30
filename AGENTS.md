@@ -93,8 +93,8 @@ attempts and count statements and proofs separately. Stop on success.
 For a failed translation, give Kimi the reviewed diagnostic and retry
 only that task. Ask Codex to review the statement or proof after the
 applicable limit. A repeated check, a missing dependency or a service
-failure does not consume an attempt. Check each new request against
-the same budget and preserve the attribution records.
+failure does not consume an attempt. Preserve the attribution records.
+Apply the [project rule for Kimi](#kimi-usage) to all SHEAF stages.
 
 Report what is proved, what remains conditional and which open task has
 highest priority. For the Howe correspondence, report the correspondence
@@ -198,7 +198,19 @@ before reporting success.
 
 The project exempts **all CPU time**, including non-Lean work and delegated
 reviews, from rate lookups, estimates, approval requests and cost reports.
-Separate rules for other resources and external model services still apply.
+
+### Kimi usage
+
+The project has ample Kimi tokens. Use Kimi freely for authorized work
+and run independent tasks in parallel. Do not price Kimi tokens, estimate
+or report their monetary cost, reserve funds for them, or gate Kimi work
+on a token price or a monetary estimate. This standing rule applies to
+all Kimi requests and retries across sessions.
+
+Keep the existing authorization, data review, service limits, concurrency
+controls, attempt tracking and proof verification. Keep usage receipts
+for provenance and performance analysis. Budget rules for other model
+services and other resources are unchanged.
 
 ### Lean checks on XMU
 
