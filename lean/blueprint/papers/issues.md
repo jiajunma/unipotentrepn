@@ -7,11 +7,17 @@ and links to merged proofs when the task is closed.
 
 | Priority | Scope | Issues |
 |---|---|---:|
-| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 260 |
+| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 262 |
 | [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 501 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 7 |
 
 ## Order of work
+
+[Counting 6.10](cartan-6-10.md) gives the original invariant plane for
+[#753](https://github.com/jiajunma/unipotentrepn/issues/753).
+Use the [prescribed plane](../../CombUnipotent/CountingProof/CartanPlaneProjector.lean)
+in [#755](https://github.com/jiajunma/unipotentrepn/issues/755).
+The existence and uniqueness of the replacement action are separate.
 
 The [individual proof tasks](proof-tasks.md) give one link per unfinished result, grouped by paper, with separate links for other Counting comparisons.
 
@@ -90,7 +96,9 @@ and the separate character inputs still require proof.
 | WFCVS | P0 | [#792](https://github.com/jiajunma/unipotentrepn/issues/792) | Lift every rational Levi vector to a regular compact covariant | [#569](https://github.com/jiajunma/unipotentrepn/issues/569), [#579](https://github.com/jiajunma/unipotentrepn/issues/579), [#795](https://github.com/jiajunma/unipotentrepn/issues/795) |
 | WFCVE | P0 | [#796](https://github.com/jiajunma/unipotentrepn/issues/796) | Evaluate the covariant module after scalar extension at the split base point | [#791](https://github.com/jiajunma/unipotentrepn/issues/791), [#792](https://github.com/jiajunma/unipotentrepn/issues/792) |
 | WFCVT | P0 | [#797](https://github.com/jiajunma/unipotentrepn/issues/797) | Transport regular covariant sections by a geometric point of the compact cover | [#792](https://github.com/jiajunma/unipotentrepn/issues/792) |
-| WFCGF | P0 | [#793](https://github.com/jiajunma/unipotentrepn/issues/793) | Compute each punctured symbol fibre after extending the scalar field | [#791](https://github.com/jiajunma/unipotentrepn/issues/791), [#792](https://github.com/jiajunma/unipotentrepn/issues/792), [#580](https://github.com/jiajunma/unipotentrepn/issues/580), [#796](https://github.com/jiajunma/unipotentrepn/issues/796), [#797](https://github.com/jiajunma/unipotentrepn/issues/797) |
+| WFCPR | P0 | [#798](https://github.com/jiajunma/unipotentrepn/issues/798) | Recover grading relations in the total matrix fibre over the effective ring | [#580](https://github.com/jiajunma/unipotentrepn/issues/580) |
+| WFCRF | P0 | [#799](https://github.com/jiajunma/unipotentrepn/issues/799) | Descend the total symbol relations to the middle coefficient fibre | [#796](https://github.com/jiajunma/unipotentrepn/issues/796), [#797](https://github.com/jiajunma/unipotentrepn/issues/797), [#798](https://github.com/jiajunma/unipotentrepn/issues/798) |
+| WFCGF | P0 | [#793](https://github.com/jiajunma/unipotentrepn/issues/793) | Compute each punctured symbol fibre after extending the scalar field | [#791](https://github.com/jiajunma/unipotentrepn/issues/791), [#792](https://github.com/jiajunma/unipotentrepn/issues/792), [#580](https://github.com/jiajunma/unipotentrepn/issues/580), [#796](https://github.com/jiajunma/unipotentrepn/issues/796), [#797](https://github.com/jiajunma/unipotentrepn/issues/797), [#798](https://github.com/jiajunma/unipotentrepn/issues/798), [#799](https://github.com/jiajunma/unipotentrepn/issues/799) |
 | WFCRK | P0 | [#794](https://github.com/jiajunma/unipotentrepn/issues/794) | Read Proposition 9.5 on both metaplectic signs before the genuine application | [#74](https://github.com/jiajunma/unipotentrepn/issues/74), [#75](https://github.com/jiajunma/unipotentrepn/issues/75), [#137](https://github.com/jiajunma/unipotentrepn/issues/137), [#338](https://github.com/jiajunma/unipotentrepn/issues/338) |
 | WFDTR | P0 | [#752](https://github.com/jiajunma/unipotentrepn/issues/752) | Sum the actual punctured fibres to compute the central layer length | [#710](https://github.com/jiajunma/unipotentrepn/issues/710), [#690](https://github.com/jiajunma/unipotentrepn/issues/690), [#685](https://github.com/jiajunma/unipotentrepn/issues/685), [#682](https://github.com/jiajunma/unipotentrepn/issues/682) |
 | WFDAT | P0 | [#710](https://github.com/jiajunma/unipotentrepn/issues/710) | Compare a completed graph fibre with the punctured affine module | [#682](https://github.com/jiajunma/unipotentrepn/issues/682), [#685](https://github.com/jiajunma/unipotentrepn/issues/685) |

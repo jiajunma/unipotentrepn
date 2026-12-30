@@ -6389,3 +6389,312 @@ vacuum coordinate and its inverse.
   the stated action. Apply the intertwiner to each vector
   coefficient and to the covariance equation.
 \end{proof}
+
+\subsection{Evaluating after extension of scalars}
+
+\begin{lemma}[The kernel in terms of the individual multipliers]
+  \label{lem:levi_point_range}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.point_range, BMSZ.Theory.LeviExtension.CompactBase.point_range_base_change, BMSZ.Theory.LeviExtension.CompactBase.point_kernel_base_change}
+  \leanok
+  Let $M$ be a module over a commutative complex algebra $B$,
+  with compatible complex scalar action. Let $e:M\to U$ be a
+  complex linear surjection with kernel $(b_i\mid i\in I)M$.
+  For every field extension $\Omega$ the extended map is onto
+  and has kernel
+  \[
+     \sum_{i\in I}\operatorname{im}(1\otimes M_{b_i}),
+     \qquad M_{b_i}(x)=b_i x.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each summand over the original field belongs to the ideal
+  product. For the reverse inclusion write
+  $(\sum_j a_j b_{i_j})x=\sum_j b_{i_j}(a_j x)$ and add.
+  The kernel inclusion followed by $e$ is exact and $e$ is
+  onto. Tensoring gives exactness at the last two terms.
+  Indeed in a basis of $\Omega$ over the complex numbers,
+  each tensor has finitely many coordinates, the maps act
+  coordinate by coordinate, and each coordinate can be lifted
+  independently. Images and arbitrary sums extend for the same
+  reason. This includes the empty sum and the zero module.
+\end{proof}
+
+\begin{theorem}[Geometric evaluation at the split point]
+  \label{thm:levi_geometric_evaluation}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.point_range_quotient, BMSZ.Theory.LeviExtension.CompactBase.geometric_evaluation}
+  \leanok
+  \uses{lem:levi_point_range,lem:levi_covariant_injective,thm:levi_covariant_surjective}
+  Under the hypotheses of the regular lifting theorem let
+  $b_i$ be the entry differences of the split grading element.
+  On $\Omega\otimes F$ put $K=\sum_i\operatorname{im}(1\otimes M_{b_i})$.
+  The kernel of extended evaluation equals $K$ and there is an
+  isomorphism
+  \[
+      (\Omega\otimes F)/K \longrightarrow \Omega\otimes U,
+      \qquad [c\otimes f]\longmapsto c\otimes f(1).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  The operators $\rho(h^{-1})$ have left inverses. Thus the
+  complex kernel is the product by the point ideal, generated
+  by the displayed differences. Apply the preceding lemma to
+  the surjection given by regular lifting. Transport the
+  quotient to the quotient by its kernel and apply the first
+  isomorphism theorem. On a pure tensor this is exactly the
+  extended evaluation on its representative.
+\end{proof}
+
+\subsection{Regular vector functions and operators}
+
+\begin{definition}[Pointwise map on tensors]
+  \label{def:levi_tensor_functions}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.tensorFunctions}
+  \leanok
+  For a subalgebra $A$ of the complex functions on a set $G$ and
+  a complex vector space $U$, put $j_U(a\otimes u)(g)=a(g)u$ on
+  $A\otimes_{\mathbb C}U$ and extend linearly.
+\end{definition}
+
+\begin{lemma}[Regular vectors without a dimension bound]
+  \label{lem:levi_tensor_functions_image}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.tensor_functions_coefficients, BMSZ.Theory.LeviExtension.CompactBase.tensor_functions_injective, BMSZ.Theory.LeviExtension.CompactBase.tensor_regular_image, BMSZ.Theory.LeviExtension.CompactBase.tensor_regular_lift, BMSZ.Theory.LeviExtension.CompactBase.tensor_functions_range}
+  \leanok
+  The map $j_U$ is injective and has image the $A$-span of the
+  constant vector functions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Fix a basis of $U$. For each basis index, the coordinate of
+  $j_U(t)(g)$ is the value at $g$ of the corresponding coefficient
+  of $t$ in $A$. This follows on pure tensors, and then on their
+  finite sums. Thus equality of functions gives equality of all
+  the coefficients. Each pure tensor gives a scalar multiple of
+  a constant vector. Conversely, constants lift by $1\otimes u$,
+  sums lift by addition and multiplication by $a$ lifts by
+  multiplication in the first factor.
+\end{proof}
+
+\begin{lemma}[Scalar and vector operations on tensors]
+  \label{lem:levi_tensor_character}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.tensor_functions_scalar, BMSZ.Theory.LeviExtension.CompactBase.tensor_functions_post, BMSZ.Theory.LeviExtension.CompactBase.tensor_character_scalar, BMSZ.Theory.LeviExtension.CompactBase.tensor_character_post}
+  \leanok
+  Multiplication by $a\in A$ and a fixed linear map $L:U\to W$
+  act pointwise under $j$. Under $\chi\otimes 1$ for a complex
+  algebra character $\chi:A\to\Omega$ with $\Omega$ a field,
+  these operations become multiplication by $\chi(a)$ and the
+  scalar extension of $L$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On $b\otimes u$ the two operations give $ab\otimes u$ and
+  $b\otimes Lu$. Apply $j$ using the linearity of $L$ or apply
+  $\chi\otimes 1$ using $\chi(ab)=\chi(a)\chi(b)$. Add the identities
+  over any finite expansion.
+\end{proof}
+
+\begin{definition}[Extension of a family of operators]
+  \label{def:levi_regular_operator}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.regularOperator}
+  \leanok
+  Let $E$ be a complex linear map from functions $G\to W$ to
+  $\Omega\otimes W$. For a family $T(g):U\to W$ of linear maps,
+  extend $u\mapsto E(g\mapsto T(g)u)$ by scalars to obtain an
+  $\Omega$-linear map $T_E$.
+\end{definition}
+
+\begin{lemma}[Composition and descent of regular families]
+  \label{lem:levi_regular_operator}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.regular_operator_apply, BMSZ.Theory.LeviExtension.CompactBase.regular_compose, BMSZ.Theory.LeviExtension.CompactBase.regular_descent}
+  \leanok
+  One has $T_E(c\otimes u)=cE(g\mapsto T(g)u)$. If every $T(-)u$
+  is regular, then $g\mapsto T(g)y(g)$ is regular for every
+  regular $y$. Regularity of $y$ can be tested after applying an
+  injective complex linear map.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The tensor formula is the defining relation for scalar extension.
+  Pointwise application of $T$ is additive and commutes with
+  multiplication by scalar functions, so it suffices to check
+  constants. For the last assertion choose a linear left inverse
+  by extending a basis. Postcomposition with that inverse takes
+  regular functions to regular functions.
+\end{proof}
+
+\begin{lemma}[Translations of covariants]
+  \label{lem:levi_covariant_translate_family}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.covariant_translate_family, BMSZ.Theory.LeviExtension.CompactBase.covariant_translate_mem}
+  \leanok
+  For a classical cover $G$ a regular $x:G\to U$ gives a regular
+  function $g\mapsto(k\mapsto x(gk))$ with values in the space of
+  all functions. Left translation preserves each right covariance
+  condition for a subgroup of the grading stabilizer.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the regular inverse translation family take the fixed element
+  to be the identity and precompose with inversion. Each translate
+  is regular. The covariance relation at $gk$ gives the same
+  relation for the translate at $k$ by $g(kh)=(gk)h$.
+\end{proof}
+
+\begin{definition}[Specialization at a character]
+  \label{def:levi_regular_point}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.regularPointMap}
+  \leanok
+  Choose a linear retraction $r$ of $j_U$ and define
+  $E_{\chi,U}=(\chi\otimes 1)r$ on functions $G\to U$.
+  Such a retraction exists by injectivity and extension of a basis.
+\end{definition}
+
+\begin{lemma}[Evaluation and regular operators]
+  \label{lem:levi_regular_point}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.regular_point_tensor, BMSZ.Theory.LeviExtension.CompactBase.regular_point_pure, BMSZ.Theory.LeviExtension.CompactBase.regular_point_apply, BMSZ.Theory.LeviExtension.CompactBase.regular_point_scalar, BMSZ.Theory.LeviExtension.CompactBase.regular_point_post, BMSZ.Theory.LeviExtension.CompactBase.regular_operator_action}
+  \leanok
+  On regular $y$ the value of $E_{\chi,U}$ is independent of $r$.
+  The function $g\mapsto a(g)u$ has value $\chi(a)\otimes u$,
+  in particular $1\otimes u$ for the constant function $u$.
+  Evaluation takes $ay$ to $\chi(a)E_{\chi,U}(y)$ and $Ly$ to
+  $(1\otimes L)E_{\chi,U}(y)$ for fixed complex linear $L$.
+  If $T(g):U\to W$ is regular on each fixed vector, then
+  \[
+     E_{\chi,W}(g\mapsto T(g)y(g))=T_{E_{\chi,W}} E_{\chi,U}(y).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift the regular function to a tensor $t$. Every retraction
+  recovers $t$ on $j_U(t)$, so the first formulas follow from
+  Lemma~\ref{lem:levi_tensor_character}. For a constant vector the
+  operator formula is the defining formula on a pure tensor.
+  It passes to sums by linearity. Both applications of evaluation
+  commute with scalar multiplication via $\chi$, since $T(-)y(-)$
+  is regular. This proves the formula on the span.
+\end{proof}
+
+\begin{definition}[Change of frame on covariants]
+  \label{def:levi_covariant_translate}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.covariantTranslate}
+  \leanok
+  On the module $F$ of right covariants use
+  $T(g)x(k)=x(gk)$. Lemma~\ref{lem:levi_covariant_translate_family}
+  gives a linear endomorphism of $F$.
+\end{definition}
+
+\begin{lemma}[The family of changes of frame]
+  \label{lem:levi_covariant_translate_regular}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.covariant_translate_regular, BMSZ.Theory.LeviExtension.CompactBase.regular_translate_inverse}
+  \leanok
+  The family $T$ is regular on each vector of $F$, with values
+  in $F$, and $T(g)T(g^{-1})x=x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply descent in Lemma~\ref{lem:levi_regular_operator} to the
+  inclusion of $F$ into functions. Regularity after inclusion is
+  Lemma~\ref{lem:levi_covariant_translate_family}. For cancellation
+  evaluate at $k$ and use $g^{-1}(gk)=k$.
+\end{proof}
+
+\begin{lemma}[Composition and inversion at a character]
+  \label{lem:levi_regular_operator_composition}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.regular_operator_identity, BMSZ.Theory.LeviExtension.CompactBase.regular_operator_compose, BMSZ.Theory.LeviExtension.CompactBase.regular_operator_inverse}
+  \leanok
+  For operator families regular on every vector, specialization
+  preserves the identity, composition and right inverses.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Test the identities on $c\otimes u$. The identity family gives
+  $c(1\otimes u)$. To compose $T$ after $S$, use
+  Lemma~\ref{lem:levi_regular_point} with $y(g)=S(g)u$ and multiply
+  the result by $c$. If $T(g)S(g)$ is the identity at each $g$,
+  the first two assertions identify the composite.
+\end{proof}
+
+\begin{definition}[Geometric value and change of frame]
+  \label{def:levi_geometric_point_evaluation}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.geometricPointEvaluation, BMSZ.Theory.LeviExtension.CompactBase.covariantTranslatePoint}
+  \leanok
+  Let $\chi$ be a character of the ring of regular functions on
+  the full classical cover with values in $\Omega$. Write $e_\chi$
+  for the scalar extension of the map $x\mapsto E_{\chi,U}(x)$ on
+  $F$ with values in $\Omega\otimes U$. Write $T_\chi$ for the
+  operator on $\Omega\otimes F$ defined by specializing $T$.
+\end{definition}
+
+\begin{lemma}[The value of a translated section]
+  \label{lem:levi_regular_translate_at}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.regular_translate_regular_inverse, BMSZ.Theory.LeviExtension.CompactBase.regular_translate_opposite, BMSZ.Theory.LeviExtension.CompactBase.covariant_point_value, BMSZ.Theory.LeviExtension.CompactBase.covariant_translate_action, BMSZ.Theory.LeviExtension.CompactBase.regular_translate_at}
+  \leanok
+  The family $g\mapsto T(g^{-1})$ is regular on each vector
+  and satisfies $T(g^{-1})T(g)x=x$. On pure tensors
+  \[
+    T_\chi(c\otimes x)=c E_{\chi,F}(g\mapsto T(g)x),\qquad
+    (1\otimes e)T_\chi(c\otimes x)=e_\chi(c\otimes x)=c E_{\chi,U}(x),
+  \]
+  where $e$ denotes evaluation at one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Precompose the translation family by inversion and substitute
+  $g^{-1}$ in the cancellation identity. The first value and the
+  value of $e_\chi$ follow by scalar extension. For the middle
+  equality commute $e$ with specialization of the regular family
+  of translates and use $(T(g)x)(1)=x(g)$ for all $g$.
+\end{proof}
+
+\begin{theorem}[Translation at a geometric point of the cover]
+  \label{thm:levi_geometric_translation}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.regular_inverse_operators, BMSZ.Theory.LeviExtension.CompactBase.covariant_translate_iso, BMSZ.Theory.LeviExtension.CompactBase.regular_translate_intertwining, BMSZ.Theory.LeviExtension.CompactBase.geometric_translation, BMSZ.Theory.LeviExtension.CompactBase.geometric_evaluation_point, BMSZ.Theory.LeviExtension.CompactBase.geometric_point_scalar}
+  \leanok
+  For every such character, $T_\chi$ is an automorphism of
+  $\Omega\otimes F$. Its inverse is obtained by specializing
+  $g\mapsto T(g^{-1})$, and
+  \[
+         (1\otimes e)T_\chi=e_\chi .
+  \]
+  The value of a regular section at a complex point $g$ becomes
+  $1\otimes x(g)$ after scalar extension. Multiplication by a
+  function of the grading becomes multiplication by its value
+  under $\chi$. These assertions hold on the full cover and
+  use only the right covariance equations.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The two cancellation identities give both inverse identities
+  for the specialized operators by
+  Lemma~\ref{lem:levi_regular_operator_composition}. The equality
+  of evaluation maps holds on pure tensors by
+  Lemma~\ref{lem:levi_regular_translate_at}, hence on every vector.
+  At the complex point expand the section in regular tensors.
+  For $a\otimes u$ transfer the scalar $a(g)$ to the vector
+  factor and add. A function of the grading is regular on the
+  cover, so its action follows from
+  Lemma~\ref{lem:levi_regular_point}.
+\end{proof}
+
+\begin{theorem}[The geometric evaluation quotient]
+  \label{thm:levi_geometric_evaluation_quotient}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.regular_map_surjective, BMSZ.Theory.LeviExtension.CompactBase.geometric_translation_kernel, BMSZ.Theory.LeviExtension.CompactBase.geometric_evaluation_quotient}
+  \leanok
+  Suppose the covariance subgroup lies between the compact
+  stabilizer and the full grading stabilizer. Use the right law
+  $x(gh)=\rho(h^{-1})x(g)$ with every $\rho(-)u$ regular.
+  Write $K$ for the sum of the images of the extended entry
+  differences at the base point. Then $e_\chi$ induces
+  \[
+    (\Omega\otimes F)/T_\chi^{-1}K
+       \ \simeq\ \Omega\otimes U,\qquad
+    [c\otimes x]\longmapsto c E_{\chi,U}(x).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  The extended map at the base point is surjective with kernel
+  $K$. Precomposition by the preceding automorphism preserves
+  surjectivity and gives exactly the indicated inverse image as
+  kernel. Pass to the quotient and use the pure tensor formula.
+\end{proof}
