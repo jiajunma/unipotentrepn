@@ -2461,6 +2461,11 @@ import CombUnipotent.Theory.JAMSPrincipalEntries
 import CombUnipotent.Theory.JAMSPrincipalList
 import CombUnipotent.Theory.JAMSPrincipalShift
 import CombUnipotent.Theory.JAMSPrincipalWeight
+import CombUnipotent.Theory.JAMSPrincipalOrbit
+import CombUnipotent.Theory.JAMSPrincipalDimension
+import CombUnipotent.Theory.JAMSPrincipalCriterion
+import CombUnipotent.Theory.JAMSPrincipalUnitary
+import CombUnipotent.Theory.JAMSPrincipalApplication
 import CombUnipotent.Theory.JAMSTripleStrings
 import CombUnipotent.Theory.JAMSNeutralAxis
 import CombUnipotent.Theory.JAMSNeutralFunctional

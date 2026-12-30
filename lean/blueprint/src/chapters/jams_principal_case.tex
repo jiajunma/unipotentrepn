@@ -1,0 +1,78 @@
+\chapter{Principal packets on the standard classical groups}
+\label{chap:jams_principal_case}
+
+For issue \#605 let $s$ be a valid signature, $n$ its defining
+dimension and $r=\lfloor n/2\rfloor$. We work on the same group and
+representation space as in (2.2) throughout.
+
+\begin{lemma}[Admissibility in Table 2.1]
+  \label{lem:jpc_partition}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.principal_dual_orbit, BMSZ.Theory.Paper.JAMS.Family.principal_orbit_dimension}
+  \leanok
+  \uses{lem:jpr_list}
+  The principal partition $p_s$ defines a dual orbit of the required
+  size. Use $[2r]$ in $B,M$, $[2r+1]$ in $C,C^*$ and $[2r-1,1]$
+  in $D,D^*$. At $r=0$ take the empty partition in $B,M,D,D^*$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The displayed lists are decreasing in the weak sense, with
+  positive rows of the allowed parity. Every forbidden row therefore
+  has multiplicity zero. The sum is $2r+1$ for $C,C^*$ and $2r$
+  otherwise. Adjust this sum by $+1$ in $B$ and $-1$ in $C,C^*$.
+  The parity condition on the defining dimension gives $n$ in each case.
+\end{proof}
+
+\begin{theorem}[Membership and the Lie action]
+  \label{thm:jpc_criterion}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.principal_special_iff}
+  \leanok
+  \uses{lem:jpc_partition, thm:jpr_weight, thm:jfn_comparison, thm:jag_test}
+  In $B,D,D^*,C,C^*$, membership in (2.2) for $p_s$ is equivalent
+  to simplicity, the Casselman--Wallach condition and vanishing of
+  the derived representation on every Lie generator in each adapted
+  basis.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the ideal criterion for the original action. The weight of the
+  principal list vanishes, so the ideal test is the augmentation test
+  in each basis. In the reverse direction the partition already has
+  the required size and there is no genuineness condition in these rows.
+\end{proof}
+
+\begin{theorem}[A test by one-parameter subgroups]
+  \label{thm:jpc_paths}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.principal_path_iff, BMSZ.Theory.Paper.JAMS.Family.principal_scalar_special}
+  \leanok
+  \uses{thm:jpc_criterion, lem:jzp_image, thm:jza_derivative, lem:jza_scalar}
+  In the same five rows, a simple Casselman--Wallach action belongs
+  to this packet exactly when every continuous one-parameter subgroup
+  acts trivially. In particular the scalar line belongs to the packet.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose one adapted basis and use the zero derivative along every
+  one-parameter subgroup. Conversely the constant operators give the
+  augmentation in every basis. The scalar example satisfies all three
+  conditions on the original group.
+\end{proof}
+
+\begin{theorem}[Unitarity and the remaining orbits]
+  \label{thm:jpc_unitary}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.principal_classical_unitary, BMSZ.Theory.Paper.JAMS.Family.classical_iff_remaining_orbits}
+  \leanok
+  \uses{thm:jpc_criterion, thm:jzp_unitary, thm:jams_classical_rank}
+  Every member of these five principal packets is unitarizable.
+  The six-row assertion is equivalent to its restriction to positive
+  real rank with either $s$ metaplectic or the orbit different from
+  $p_s$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In an adapted basis use the vanishing on generators. The compact
+  image argument supplies a positive form invariant under the entire
+  group, including the other components. Remove real rank zero by the
+  compact theorem. At positive real rank apply the result just proved
+  in the five principal cases and retain the full metaplectic row.
+\end{proof}
