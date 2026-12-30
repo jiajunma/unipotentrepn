@@ -201,6 +201,14 @@ import CombUnipotent.LeviExtension.EffectiveUnit
 import CombUnipotent.LeviExtension.EffectiveOperator
 import CombUnipotent.LeviExtension.EffectivePunctured
 import CombUnipotent.LeviExtension.EffectiveLaurentAction
+import CombUnipotent.LeviExtension.RestrictionRegular
+import CombUnipotent.LeviExtension.RestrictionVacuum
+import CombUnipotent.LeviExtension.RestrictionEntries
+import CombUnipotent.LeviExtension.RestrictionSeparation
+import CombUnipotent.LeviExtension.RestrictionRecovery
+import CombUnipotent.LeviExtension.RestrictionFinite
+import CombUnipotent.LeviExtension.RestrictionTurn
+import CombUnipotent.LeviExtension.RestrictionComparison
 import CombUnipotent.LeviExtension.SectionMarked
 import CombUnipotent.LeviExtension.NecessarySum
 import CombUnipotent.LeviExtension.SectionCriterion
