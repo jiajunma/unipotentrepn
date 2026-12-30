@@ -691,3 +691,7 @@ import CombUnipotent.LeviExtension.RegularOmegaPost
 import CombUnipotent.LeviExtension.RegularOmegaConstantSmul
 import CombUnipotent.LeviExtension.RegularOmegaProductMem
 import CombUnipotent.LeviExtension.RegularOmegaLinear
+import CombUnipotent.LeviExtension.LaurentEvaluationEntry
+import CombUnipotent.LeviExtension.LaurentEntrySurjection
+import CombUnipotent.LeviExtension.LaurentFibreRelations
+import CombUnipotent.LeviExtension.LaurentActualIso
