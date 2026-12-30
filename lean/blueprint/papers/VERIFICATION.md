@@ -78,7 +78,7 @@ are three different measures of progress.
 | [#660](https://github.com/jiajunma/unipotentrepn/issues/660) | Proved | [The type A criterion](../../CombUnipotent/Theory/JAMSFiniteParameters.lean) identifies finite dimension with at most one row on both general linear groups and both signed unitary rows. Multiple rows require division-ring rank at least two or an indefinite signature. |
 | [#662](https://github.com/jiajunma/unipotentrepn/issues/662) | Proved | [Algebraic subquotients](../../CombUnipotent/Theory/JAMSSectionSpecial.lean) inherit the same annihilator test from the ambient action. A nonzero finite-dimensional Lie subquotient exists at a type A parameter exactly for at most one row. |
 | [#659](https://github.com/jiajunma/unipotentrepn/issues/659) | Proved | [The six classical criteria](../../CombUnipotent/Theory/JAMSPieceReduction.lean) identify finite-dimensional special actions with the principal partition outside positive metaplectic dimension. These cases are unitary, and every other parameter excludes finite Lie pieces. |
-| [#321](https://github.com/jiajunma/unipotentrepn/issues/321) | Definite signatures, single rows and odd covered sizes proved | [Theorem 2.1 on the compact groups](../../CombUnipotent/Theory/JAMSCompact.lean) covers every partition for both phases when either index vanishes (#339). The reduction in #370 leaves the signatures with both indices positive and at least two rows. In odd size there is no genuine special action on the cover (#483). The type A ideal comparison is proved in #358. |
+| [#321](https://github.com/jiajunma/unipotentrepn/issues/321) | Definite signatures, single rows, total sizes at most two, odd covered sizes and the minimal dual family settled | [Theorem 2.1 on the compact groups](../../CombUnipotent/Theory/JAMSCompact.lean) covers every partition for both phases when either index vanishes (#339). The reduction in #370 leaves the signatures with both indices positive and at least two rows. In odd size there is no genuine special action on the cover (#483). The type A ideal comparison is proved in #358. With #493 and [the two phases at the minimal parameter](../../CombUnipotent/Theory/JAMSMinimalUnitarity.lean) in #630, the exact remainder has both indices positive, total size at least three, even size for the cover, and at least two parts. The partition [N−1,1] is excluded. |
 | [#483](https://github.com/jiajunma/unipotentrepn/issues/483) | The lifted scalar circle in every signature | [Normalization and the odd obstruction](../../CombUnipotent/Theory/JAMSOddGenuine.lean) give determinant one and phase one representatives for the operators in positive size. Odd size excludes all genuine special actions on the cover. |
 | [#490](https://github.com/jiajunma/unipotentrepn/issues/490) | Proved in both directions | [The Cayley comparison](../../CombUnipotent/Theory/JAMSCayleyImage.lean) identifies the full determinant one image and checks the height in the signature coordinates. The lift to the two groups is in #492. |
 | [#492](https://github.com/jiajunma/unipotentrepn/issues/492) | Proved on the original action | [The phase-one lift](../../CombUnipotent/Theory/JAMSCayleyPaths.lean) gives the four paths and recovers all operators in signature (1,1) with one representative. The differential equations remain in #493. |
@@ -92,7 +92,7 @@ are three different measures of progress.
 | [#556](https://github.com/jiajunma/unipotentrepn/issues/556) | Proved for compact images | [The common finite piece](../../CombUnipotent/Theory/JAMSFiniteCompactPiece.lean) is stable under the compact action and every weak generator with flow in that image. The ordinary unitary application is in #559. |
 | [#591](https://github.com/jiajunma/unipotentrepn/issues/591) | Proved for compact images | [Averaging a dual weight](../../CombUnipotent/Theory/JAMSCompactWeight.lean) gives a nonzero continuous positive semidefinite form and the compact skew equations. Issue #598 applies it to the block weights. |
 | [#622](https://github.com/jiajunma/unipotentrepn/issues/622) | Proved for weak flows and weights with the stated translation bound | [The product rule](../../CombUnipotent/Theory/JAMSWeakFormDerivative.lean) and [the weighted Haar estimate](../../CombUnipotent/Theory/JAMSWeightedDerivative.lean) use only continuous orbits and compactly supported tests. The polynomial estimate for the successive forms is proved in #624. |
-| [#623](https://github.com/jiajunma/unipotentrepn/issues/623) | Proved | [A common decay weight](../../CombUnipotent/Theory/JAMSDecayWeight.lean) works on both signed groups with arbitrary block sizes, using the two-sided projection, the actual phase, and the reindexed height. The weighted integral of the successive forms is a separate estimate. |
+| [#623](https://github.com/jiajunma/unipotentrepn/issues/623) | Proved | [A common decay weight](../../CombUnipotent/Theory/JAMSDecayWeight.lean) works on both signed groups with arbitrary block sizes, using the two-sided projection, the actual phase, and the reindexed height. The weighted integral of the successive forms is bounded in #624. |
 | [#624](https://github.com/jiajunma/unipotentrepn/issues/624) | Proved | [The weighted mass bound](../../CombUnipotent/Theory/JAMSBlockIntegral.lean) uses the measured directions and level properties on the original space. The same exponent works at every level for all vectors with finite initial mass. |
 | [#557](https://github.com/jiajunma/unipotentrepn/issues/557) | Proved with both returns explicit | [The shifted product obstruction](../../CombUnipotent/Theory/JAMSOrdinaryPair.lean) rules out a nonzero finite subspace stable under A, E and F. The ordinary group application is in #559. |
 | [#590](https://github.com/jiajunma/unipotentrepn/issues/590) | Proved under the shifted minors | [The block polynomials](../../CombUnipotent/Theory/JAMSBlockCasimir.lean) give the compact Casimir and ordered opposite product for arbitrary block sizes. The application to dual weights is in #595. |
@@ -100,7 +100,7 @@ are three different measures of progress.
 | [#598](https://github.com/jiajunma/unipotentrepn/issues/598) | Proved | [The extremal form](../../CombUnipotent/Theory/JAMSGenuineExtremalForm.lean) comes from the actual differential, with the compact adjoints, matrix continuity, both endpoint alternatives and the corresponding vanishing. Issue #626 treats invariance under the full group. |
 | [#621](https://github.com/jiajunma/unipotentrepn/issues/621) | Proved | [The normalized forms](../../CombUnipotent/Theory/JAMSSuccessiveForms.lean) satisfy the two compact adjoints and the cross relation at every positive level. The proof takes the starting form explicitly. Issue #626 sums the compact integrals and proves full invariance. |
 | [#625](https://github.com/jiajunma/unipotentrepn/issues/625) | Proved | [Entry covariance and compact decay](../../CombUnipotent/Theory/JAMSCompactWeightDecay.lean) hold for either phase and block order, with the indicated hypotheses on the action, the differential, the forms and the initial polynomial bound. The sum and its full invariance are treated in #626. |
-| [#626](https://github.com/jiajunma/unipotentrepn/issues/626) | Proved | [Unitarity from compact decay](../../CombUnipotent/Theory/JAMSCompactUnitarity.lean) holds on the given simple action of either signed group, with the differentiating action, initial positivity, level properties, cross adjoints and compact rapid bounds. Both orders are proved. The special packet application is #630. |
+| [#626](https://github.com/jiajunma/unipotentrepn/issues/626) | Proved | [Unitarity from compact decay](../../CombUnipotent/Theory/JAMSCompactUnitarity.lean) holds on the given simple action of either signed group, with the differentiating action, initial positivity, level properties, cross adjoints and compact rapid bounds. Both orders are proved. Issue #630 supplies the inputs for the minimal packet. |
 | [#558](https://github.com/jiajunma/unipotentrepn/issues/558) | Proved on the original ordinary group | [Two same-sign coordinates](../../CombUnipotent/Theory/JAMSOrdinaryCompactPair.lean) give four weak compact directions for every signature of total size at least three, including definite signatures. Both coordinate circles return at two pi. |
 | [#592](https://github.com/jiajunma/unipotentrepn/issues/592) | Proved in every signature | [The first block circle](../../CombUnipotent/Theory/JAMSUnitaryBlockMode.lean) gives a nonzero continuous dual weight for the first block trace, including on the determinant cover. The extremal form is constructed in #598. |
 | [#322](https://github.com/jiajunma/unipotentrepn/issues/322) | Real rank zero proved | [Theorem 2.1 on compact classical groups](../../CombUnipotent/Theory/JAMSClassicalCompact.lean) includes every valid signature of real rank zero, all admitted partitions, the low-dimensional D* case and the metaplectic test (#354). The remaining classical statement concerns exactly the signatures of positive real rank. |
@@ -115,7 +115,7 @@ are three different measures of progress.
 | [#516](https://github.com/jiajunma/unipotentrepn/issues/516) | Proved | [The shifted minor identity](../../CombUnipotent/Theory/JAMSMinorTransfer.lean) holds for every action satisfying the type A annihilator test at [N−1,1] in size N ≥ 2. It holds on the entire space, including for N = 2 and odd N. |
 | [#519](https://github.com/jiajunma/unipotentrepn/issues/519) | Proved for every quaternionic size | [The two skew families](../../CombUnipotent/Theory/JAMSQuaternionCompact.lean) are velocities of paths preserving a common compact set by right translation. Together with #516, these give the inputs needed for #520. |
 | [#520](https://github.com/jiajunma/unipotentrepn/issues/520) | Proved | [The compact maximum argument](../../CombUnipotent/Theory/JAMSQuaternionMinimal.lean) excludes every positive quaternionic rank at [2m−1,1]. The updated linear equivalence leaves the real range and all other quaternionic parameters unchanged. |
-| [#559](https://github.com/jiajunma/unipotentrepn/issues/559) | Proved | [The same-sign obstruction](../../CombUnipotent/Theory/JAMSOrdinaryMinimal.lean) excludes the ordinary parameter [N−1,1] in total size N ≥ 3 on a single nonzero finite compact piece. The remaining unitary equivalence preserves the even genuine cases. |
+| [#559](https://github.com/jiajunma/unipotentrepn/issues/559) | Proved | [The same-sign obstruction](../../CombUnipotent/Theory/JAMSOrdinaryMinimal.lean) excludes the ordinary parameter [N−1,1] in total size N ≥ 3 on a single nonzero finite compact piece. The equivalence there preserves the even genuine cases. Issue #630 gives their proof at this parameter. |
 | [#398](https://github.com/jiajunma/unipotentrepn/issues/398) | Proved on all four type A rows | [The finite-dimensional criterion](../../CombUnipotent/Theory/JAMSFiniteCriterion.lean) characterizes the existence of a nonzero finite-dimensional Lie subspace. Every multirow special action is infinite-dimensional. Both unitary phases retain the required genuineness. |
 | [#424](https://github.com/jiajunma/unipotentrepn/issues/424) | Proved for the stated scalar equations | [Affine asymptotics](../../CombUnipotent/Theory/JAMSRadialEstimate.lean) hold with a common growth exponent. [Nonvanishing](../../CombUnipotent/Theory/JAMSRadialMode.lean) uses the singular equation only for positive times. The representation supplies the equations in #427 and #428. |
 | [#20](https://github.com/jiajunma/unipotentrepn/issues/20) | Partial | Counting 2.5 is proved for [the stated group and Lie algebra data](../src/chapters/analytic_evenness.tex). The [full matrix and product criteria](../src/chapters/analytic_products.tex) include discrete central quotients. Uniform realization for connected complex reductive groups and the other background statements remain open. |
@@ -354,7 +354,7 @@ and the lifted polar path extend invariance to the full group.
 Simplicity removes the radical. This works in either block order.
 It uses the two adjoint identities, the level conditions, positivity
 somewhere at level zero and rapid decay on each compact set.
-The application to the special packet is #630.
+Issue #630 supplies these inputs for the minimal packet.
 
 At `38f72c3138d7` GJES1 covered 127 theorems and six definitions
 in 24 modules. Job 4904266 replayed all 133 declarations without
@@ -376,7 +376,7 @@ exponent for all vectors. The initial moment needed for this
 argument follows from moderate growth and the corresponding
 height integral. The measured lines, level conditions and the
 weight hypotheses are explicit. Their application to the signed
-groups is part of #630.
+groups is proved in #630.
 
 At `d3780e34cab9` GJEB1 covered 110 theorems and seven definitions
 in fifteen modules. Job 4903293 replayed all 117 declarations without
@@ -418,8 +418,8 @@ nonnegative on the diagonal and strictly positive at some vector.
 It has both compact adjoints and the corresponding off-block vanishing.
 There is no extra lower bound on either block size. The polynomial bound in #624
 and the covariance estimate in #625 give the analytic estimates
-for the successive forms. The invariant metric is constructed in #626. Its application
-to the special action is #630.
+for the successive forms. The invariant metric is constructed in #626. Issue #630 applies it
+to the special action.
 
 GJEF1 at `e7b1bfda2db5` covered 40 theorems in seven modules.
 Job 4902683 replayed every target with no replay cache hit and only
@@ -463,6 +463,7 @@ The shifted root product and the commutator contradict the
 existence of the common nonzero finite compact subspace in every
 signature of total size at least three. The residual equivalence
 retains the even genuine range and leaves U(1,1) to its earlier proof.
+Issue #630 resolves the retained family at this parameter.
 
 At `1f147da7bfd7`, GJQH1 and GJUO1 each covered nine theorems
 in three modules. Jobs 4901968 and 4901974 replayed them without
