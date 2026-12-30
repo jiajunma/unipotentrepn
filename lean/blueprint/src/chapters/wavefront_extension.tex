@@ -7181,3 +7181,56 @@ vacuum coordinate and its inverse.
   if $e(x)\in R$, choose $p\in P$ with $e(x)=e(p)$. Then
   $x-p\in\ker e\subseteq P$. Surjectivity follows from that of $e$.
 \end{proof}
+
+\begin{lemma}[Grading differences on the extended section module]
+  \label{lem:levi_stable_grading_map}
+  \lean{BMSZ.Theory.LeviExtension.Effective.stable_grading_scalar, BMSZ.Theory.LeviExtension.Effective.stable_grading_operator, BMSZ.Theory.LeviExtension.Effective.stable_grading_map}
+  \leanok
+  Fix a space $F$ of functions with values in $U$ over a scalar
+  function algebra $A$. Suppose a second algebra $B$ acts on $F$
+  pointwise. Let $b\in B$, $a\in\mathbb C$ and $r\in A$ satisfy
+  $b(g)n-an=r(g)n$ for every $g,n$. On $\Omega\otimes F$ the
+  operator $b-a$ equals the scalar extension of multiplication by $r$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the difference on a section at each argument. The
+  hypothesis gives multiplication by $r$ pointwise. On a pure
+  tensor the extended action applies this equality on the second
+  factor, and the complex scalar transfers to the first factor.
+  Add the pure tensors.
+\end{proof}
+
+\begin{lemma}[Subtracting the scalar part before evaluation]
+  \label{lem:levi_stable_residual_regular}
+  \lean{BMSZ.Theory.LeviExtension.Effective.stable_residual_operator, BMSZ.Theory.LeviExtension.Effective.stable_residual_regular}
+  \leanok
+  Suppose $e:M\to Z$ is complex linear, $b$ acts through the
+  given complex algebra and $e(bm)=a e(m)+L(e(m))$ for all $m$.
+  For $w\in\Omega$, the map $e_\Omega$ intertwines the extended
+  action of $b-(a+w)$ with $L_\Omega-w$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On $z\otimes m$ use the assumed identity and move $a$ across
+  the tensor product. Its two terms cancel. The equality follows
+  for sums by linearity.
+\end{proof}
+
+\begin{lemma}[Testing the kernel of covariant evaluation]
+  \label{lem:levi_stable_grading_kernel}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.stable_grading_kernel}
+  \leanok
+  For a classical cover take a subgroup between the real compact
+  Levi and the Levi, with a representation whose orbit maps are
+  regular. On the corresponding inverse covariants, a subspace of
+  the extended section module contains the kernel of evaluation at
+  one exactly when it contains the images of multiplication by all
+  orbit entry differences after extension of scalars.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the geometric evaluation kernel formula for this cover and
+  subgroup. The kernel is the sum of the images in question. Containment
+  of a sum is equivalent to containment of every summand.
+\end{proof}

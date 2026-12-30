@@ -552,3 +552,9 @@ import CombUnipotent.LeviExtension.StableCoefficientAction
 import CombUnipotent.LeviExtension.StableUnitRegular
 import CombUnipotent.LeviExtension.StableResidualSurjective
 import CombUnipotent.LeviExtension.StableResidualQuotient
+import CombUnipotent.LeviExtension.StableGradingScalar
+import CombUnipotent.LeviExtension.StableResidualOperator
+import CombUnipotent.LeviExtension.StableGradingOperator
+import CombUnipotent.LeviExtension.StableGradingMap
+import CombUnipotent.LeviExtension.StableGradingKernel
+import CombUnipotent.LeviExtension.StableResidualRegular
