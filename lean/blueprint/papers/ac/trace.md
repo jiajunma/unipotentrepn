@@ -91,6 +91,15 @@ $$
 $$
 First divide coefficientwise in polynomials, then specialize. Both sides have polynomial coefficients in $\lambda$, so equality for the dense tests proves the result including singular $\lambda$. The series on the left means $\sum_{j\ge0}\tau_\lambda(h^j)/j!$ multiplied by $A_\rho$. Its initial constant before multiplication is one.
 
+The finite character computation is formalized in
+[#633](https://github.com/jiajunma/unipotentrepn/issues/633).
+The [orbit support proof](../../../CombUnipotent/Howe/WeylSupport.lean)
+uses the existing center theorem and triangular elimination in each
+regular block. It avoids the separate sphere argument. The
+[finite character numerator](../../../CombUnipotent/Howe/WeylFormula.lean)
+and [all its moments](../../../CombUnipotent/Howe/WeylTests.lean)
+are available for the full matrix flags, before interpolation.
+
 ## Z4. Singular rows and an optional center check
 
 For distinct complex numbers $a_i$ let $\Delta_A(a)=\prod_{i<j}(a_i-a_j)$. In the following formulas fixed nonzero constants and row ordering signs can be recorded from Z3. We need only their nonvanishing and, in the last case, one common multiplier for both determinants.

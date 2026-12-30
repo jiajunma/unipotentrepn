@@ -4963,3 +4963,95 @@ $d(J)=\dim V(\operatorname{gr}J)$ in the PBW filtration.
   stable ideal. Transport back and apply the description of
   the radical. Both components of the orthogonal group are used.
 \end{proof}
+
+\section{Finite weight tests for the trace}
+
+\begin{lemma}[Support at the shifted orbit]
+  \label{lem:st_weyl_supported}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.numerator_support, BMSZ.Counting.Continuation.AV.Standards.numerator_top}
+  \leanok
+  Let $L$ be the simple object at a regular parameter $\nu$
+  in a highest weight realization. Put
+  $p(\mu)=\dim L_{\mu-\rho}$ and
+  $D=\prod_{\alpha>0}(1-T_\alpha)$, where
+  $T_\alpha p(\mu)=p(\mu+\alpha)$. Then $Dp$ is supported
+  on $W\nu$ and $Dp(\nu)=1$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:av_lift,lem:av_verma_profile,lem:av_character_faithful,thm:av_highest_full}
+  \leanok
+  Fix a weight off the orbit. Evaluation of the numerator
+  there is a linear functional on the group of highest weight
+  classes. The ordinary PBW basis gives the delta function for
+  each Verma module. Triangular elimination within the regular
+  block shows that the functional vanishes on every simple of
+  this block. At the highest weight each nonempty shift increases
+  the value on a positive direction. Only the highest line contributes.
+\end{proof}
+
+\begin{theorem}[Finite Weyl character numerator]
+  \label{thm:st_weyl_formula}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.difference_perm, BMSZ.Counting.Continuation.AV.Flag.Roots.off_perm, BMSZ.Counting.Continuation.AV.Flag.Roots.difference_off}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.denominator_reflect, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_weight_count, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_weight_reflect}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.finite_profile_reflect, BMSZ.Counting.Continuation.AV.Flag.Roots.reflection_determinant, BMSZ.Counting.Continuation.AV.Flag.Roots.wsign}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.wsign_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.wsign_reflection, BMSZ.Counting.Continuation.AV.Flag.Roots.alternating}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.finite_sign, BMSZ.Counting.Continuation.AV.Flag.Roots.profile_equivalent, BMSZ.Counting.Continuation.AV.Flag.Roots.quotient_support}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.quotient_top, BMSZ.Counting.Continuation.AV.Flag.Roots.quotient_sign, BMSZ.Counting.Continuation.AV.Flag.Roots.alternant}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.finite_alternant}
+  \leanok
+  For each finite-dimensional simple highest weight quotient
+  at a regular shifted weight $\nu$ one has
+  \[
+       Dp=\sum_{w\in W}\det(w)[w\nu].
+  \]
+  The determinant acts on the entire weight space.
+\end{theorem}
+\begin{proof}
+  \uses{lem:st_weyl_supported,thm:av_invariant,lem:av_one_difference,lem:av_simple_rho,lem:av_unique_head,thm:av_root_geometry,lem:av_highest_basis}
+  \leanok
+  Count the occurrences in a Cartan eigenbasis. The adjoint
+  reflection operators prove invariance with multiplicities.
+  For a simple reflection $s_\alpha$ this gives
+  $p(s_\alpha\mu+\alpha)=p(\mu)$. The other differences are
+  permuted, so $Dp$ changes sign. The determinant of the
+  rank-one reflection is $-1$. Generation extends the sign
+  identity to all of $W$. Transfer to the chosen simple quotient
+  by uniqueness, and use freeness at a regular point.
+\end{proof}
+
+\begin{theorem}[Ordinary traces and normalized moments]
+  \label{thm:st_weyl_moment}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.quotient_scalar, BMSZ.Counting.Continuation.AV.Flag.Roots.trace_on_basis, BMSZ.Counting.Continuation.AV.Flag.Roots.matrix_trace}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.rho_pos, BMSZ.Counting.Continuation.AV.Flag.Roots.rho_regular, BMSZ.Counting.Continuation.AV.Flag.Roots.unitFibre}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.unit_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.unit_quotient, BMSZ.Counting.Continuation.AV.Flag.Roots.unit_profile}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.weyl_denominator, BMSZ.Counting.Continuation.AV.Flag.Roots.difference_translate, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_profile}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.alternant_product, BMSZ.Counting.Continuation.AV.Flag.Roots.altMoment, BMSZ.Counting.Continuation.AV.Flag.Roots.altMoment_apply}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.finite_powers, BMSZ.Counting.Continuation.AV.Flag.Roots.convolution, BMSZ.Counting.Continuation.AV.Flag.Roots.convolution_mul}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.convolution_sum, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_moment, BMSZ.Counting.Continuation.AV.Flag.Roots.centralMoment}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.finite_normalized, BMSZ.Counting.Continuation.AV.Flag.Roots.regular_dominant_add_rho, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_test_trace}
+  \leanok
+  Write $A_j(\nu,H)=\sum_w\det(w)(w\nu)(H)^j$.
+  On each matrix flag take a dominant integral weight $\delta$
+  and $\lambda=\delta+\rho$. There exists a nonzero finite simple
+  quotient $E$ of the Verma module at $\lambda$. For every Cartan
+  element $H$ and $d\geq0$,
+  \[
+    A_d(\lambda,H)=(\dim E)\sum_{k=0}^d
+        \binom{d}{k} A_{d-k}(\rho,H)\tau_\lambda(H^k).
+  \]
+  The formula includes a central torus and the empty root system.
+\end{theorem}
+\begin{proof}
+  \uses{thm:st_weyl_formula,thm:st_trace_full,lem:av_regular_shift,thm:av_dominant_modules,thm:av_centre_theorem}
+  \leanok
+  The positive-root sum pairs positively with every positive
+  coroot. This gives regularity of the shifted weight. Apply
+  the finite highest weight theorem. The trivial module at
+  $\rho$ identifies the denominator as the alternant at $\rho$.
+  Its translates over the individual weights in a Cartan basis,
+  with repetitions, give the numerator for $E$. Evaluate on
+  powers of $H$ and expand by the binomial theorem. The central
+  action is scalar on the generator by the highest relations and
+  hence on the cyclic module. The ordinary trace of a power is
+  the sum over that same eigenbasis, giving the stated normalization.
+\end{proof}

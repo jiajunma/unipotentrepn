@@ -6492,6 +6492,7 @@ import CombUnipotent.Howe.CoreLifts
 import CombUnipotent.Howe.PacketZero
 import CombUnipotent.Howe.PacketFirst
 import CombUnipotent.Howe.CentralPaint
+import CombUnipotent.Howe.WeylTests
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure

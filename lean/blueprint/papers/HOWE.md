@@ -1314,6 +1314,19 @@ and [painted row test](../../CombUnipotent/Howe/CentralPaint.lean)
 use the actual half-neutral parameters. The diagonal exponential
 and the general dimension lower bound remain open.
 
+## The regular finite character
+
+For [#633](https://github.com/jiajunma/unipotentrepn/issues/633)
+the [orbit support](../../CombUnipotent/Howe/WeylSupport.lean)
+comes from regular triangular elimination in Counting v4,
+together with the actual PBW basis. The [sign calculation](../../CombUnipotent/Howe/WeylSign.lean)
+gives the [finite alternant](../../CombUnipotent/Howe/WeylFormula.lean).
+The [trivial representation](../../CombUnipotent/Howe/WeylUnit.lean)
+determines the denominator. [Power sums](../../CombUnipotent/Howe/WeylConvolution.lean)
+give the [normalized trace](../../CombUnipotent/Howe/WeylCartanMoment.lean)
+on the [dominant integral tests](../../CombUnipotent/Howe/WeylTests.lean).
+The continuation at singular parameters is tracked in [#644](https://github.com/jiajunma/unipotentrepn/issues/644).
+
 ## Auxiliary scalar problems on split targets
 
 For [#3](https://github.com/jiajunma/unipotentrepn/issues/3) the
