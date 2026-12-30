@@ -118,6 +118,7 @@ are three different measures of progress.
 | [#1](https://github.com/jiajunma/unipotentrepn/issues/1) | Closed | JAMS 6.10 on the scalar representation, including the quotient and rank zero. [Proof](../../CombUnipotent/Analysis/ConvergentUnit.lean). |
 | [#4](https://github.com/jiajunma/unipotentrepn/issues/4) | Closed | Counting 10.8, including the vacant metaplectic pair and the two quaternionic cell identities. [First two types](../../CombUnipotent/CountingProof/CMImageTotal.lean) and [quaternionic type](../../CombUnipotent/CountingProof/QuaternionicPaperImage.lean). |
 | [#5](https://github.com/jiajunma/unipotentrepn/issues/5) | Closed | Both induction formulas of Counting 8.4 on the specified modules, including the Cartan test and good rank zero. [Proof](../../CombUnipotent/CountingProof/WeylLemma84.lean). |
+| [#14](https://github.com/jiajunma/unipotentrepn/issues/14) | Type D comparison proved | For Counting 8.2, the [extra term](../../CombUnipotent/Specht/CartanDiscrepancyD.lean) from replacing the full signed group on the c-block by its even subgroup is determined for every finite-dimensional complex representation of the even group. The identification of the real coherent module and the wall calculation in Lean remain open. |
 | [#21](https://github.com/jiajunma/unipotentrepn/issues/21) | Closed | All 13 printed examples have proofs for their combinatorial claims. The separate representation count in C-2.28 follows from explicit inputs tracked by [#14](https://github.com/jiajunma/unipotentrepn/issues/14). |
 | [#2](https://github.com/jiajunma/unipotentrepn/issues/2) | Closed | All twelve corrected statements are proved. See the [first lift](../../CombUnipotent/Analysis/NativeFirstLift.lean), [unitarity for the prescribed dual](../../CombUnipotent/Analysis/NativePrescribedDual.lean), [smooth star quotient](../../CombUnipotent/Analysis/NativeStarSmooth.lean) and [both smooth duals in (7.7)](../../CombUnipotent/Analysis/NativeSmoothDouble.lean). The chapter and additional references cover 485 declarations in 129 modules. No registered input remains in this scope. The [tests](../../test.lean) exercise both strict thresholds and the two quaternionic rows at k = 2. |
 | [#76](https://github.com/jiajunma/unipotentrepn/issues/76) | Closed | [Theorem 6.15](../../CombUnipotent/Analysis/NativePrescribedDual.lean) for every Haar normalization and the given smooth dual. Both signs of the witness, the limiting dimension and rank zero are included. Rapid generation and full-lift closure are unnecessary. See I2M and I2N. |
@@ -313,6 +314,27 @@ are unconditional. The representation count requires the hypotheses of C-2.27.
 The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
+
+For [#14](https://github.com/jiajunma/unipotentrepn/issues/14), D82 at
+`ad6f4c5f4902` proves the [type D comparison](../src/chapters/branching.tex)
+in Counting 8.2 for all five block sizes. When the c-block is nonempty,
+the printed formula adds a second induction. Its inducing character
+is multiplied by the product of signs on the c-block.
+The twist is trivial on the actual stabilizer exactly when the s, r and d
+blocks are empty. In that case the printed term doubles every Hom dimension.
+
+Job 4899170 replayed the new module without a replay cache hit and
+inspected six theorems and four definitions. The type of
+`cartan_discrepancy` matched `cartanDiscrepancySpec`, stated directly
+with the two induction maps, restriction and Hom spaces. Job 4899344
+audited the 376 project modules in this import closure with a single-import
+root and checked the ten blueprint references. Job 4899348 also
+checked the integrated chapter links and the D82 records. Only `propext`,
+`Classical.choice` and `Quot.sound` occurred. There is no
+`LocalAssumptions` input. The [paper proof](../../../papers/BMSZ_counting_D.pdf)
+also derives the stabilizer from real Cartans and proves (3.14) at $\nu=\check h/2$
+on the required orbit range. The real and wall comparisons still need
+Lean proofs for the full count in 2.27.
 
 For #632 the projection in GJCF1 acts on the original defining matrix.
 It works for every orthogonal dimension and every even symplectic
