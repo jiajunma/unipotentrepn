@@ -1048,3 +1048,8 @@ import CombUnipotent.LeviExtension.PathGraphMap
 import CombUnipotent.LeviExtension.PathGraphInjective
 import CombUnipotent.LeviExtension.PathGraphEquiv
 import CombUnipotent.LeviExtension.PathGraphCoverage
+import CombUnipotent.LeviExtension.PathSeriesValue
+import CombUnipotent.LeviExtension.PathSeriesEntry
+import CombUnipotent.LeviExtension.PathSeriesPoint
+import CombUnipotent.LeviExtension.PathSeriesInclusion
+import CombUnipotent.LeviExtension.PathSeriesComparison
