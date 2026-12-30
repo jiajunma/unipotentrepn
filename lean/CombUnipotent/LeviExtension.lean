@@ -1074,3 +1074,10 @@ import CombUnipotent.LeviExtension.CenteredChartZero
 import CombUnipotent.LeviExtension.CenteredChartInverse
 import CombUnipotent.LeviExtension.CenteredChartLinear
 import CombUnipotent.LeviExtension.CenteredChartIdentity
+import CombUnipotent.LeviExtension.CenteredChartTime
+import CombUnipotent.LeviExtension.CenteredChartEntry
+import CombUnipotent.LeviExtension.CenteredChartSectionTime
+import CombUnipotent.LeviExtension.CenteredChartSectionEntry
+import CombUnipotent.LeviExtension.CenteredChartComp
+import CombUnipotent.LeviExtension.CenteredChartImage
+import CombUnipotent.LeviExtension.CenteredChartQuotient
