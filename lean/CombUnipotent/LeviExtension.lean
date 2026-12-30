@@ -1105,3 +1105,7 @@ import CombUnipotent.LeviExtension.AffinePathScalar
 import CombUnipotent.LeviExtension.AffinePathValue
 import CombUnipotent.LeviExtension.AffinePathDifference
 import CombUnipotent.LeviExtension.AffinePathInjective
+import CombUnipotent.LeviExtension.ImageSeriesLift
+import CombUnipotent.LeviExtension.ImageSeriesGraph
+import CombUnipotent.LeviExtension.ImageSeriesTime
+import CombUnipotent.LeviExtension.ImageSeriesOrbit
