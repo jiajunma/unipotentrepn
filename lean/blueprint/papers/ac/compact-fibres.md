@@ -94,6 +94,34 @@ Here $j$ is the middle inclusion and the covariance of $y$ makes the entries of 
 
 The coaction of $H$ on $A\otimes N$ uses right translation of the first factor and $\rho(h)$ on the second. It is a linear map to $(A\otimes N)\otimes\mathbf C[H]$, since each coefficient has a finite stable span. Its difference with $v\mapsto v\otimes 1$ has kernel $F(N)$. Indeed regular identities here are detected on $H_0$ by C8, testing each of finitely many components. After extension, its kernel is $F(N)_\Omega$. To check this write a vector as a finite sum with linearly independent scalars in $\Omega$ over $\mathbf C$. The image is zero exactly when each old component has image zero. This proof works with infinitely many possible equations. In particular all identities needed for evaluation hold at every $H(\Omega)$-point. Equivalently one can impose covariance at all those points, since they already include $H(\mathbf C)$. The same argument on the left gives translations by $K(\Omega)$. Equation (E) extends by linearity since quotient and extension commute, as one sees on a vector space basis adapted to the subspace. This uses no mean over $\Omega$.
 
+**The extended kernel in generators.** We give the details for (E) that will also let us compare the entry operators of the total matrix. Write $F=F(N)$ and put $b_i=q_i-q_i(1)\in B$ for all matrix entries in the bilinear pairing. For a linear operator $D$ write $D_\Omega=1\otimes D$. Denote multiplication by $b$ on $F$ by $M_b$. In general, for any commutative complex algebra $B$, a $B$-module $F$ with compatible complex scalars and an arbitrary family $(b_i)$ in $B$,
+$$
+          (b_i\mid i)F=\sum_i\operatorname{im}M_{b_i}
+$$
+as complex subspaces. The inclusion from right to left follows from the definition of an ideal product. For the other inclusion a product $b f$ with $b=\sum_j a_j b_{i_j}$ equals $\sum_j b_{i_j}(a_j f)$. Add the finitely many products occurring in an element of the ideal times the module. This argument includes the empty family.
+
+Choose a basis of $\Omega$ over the complex numbers. For any complex space $Z$, every tensor in $\Omega\otimes Z$ expands uniquely as a finite sum of those basis elements tensored with vectors in $Z$. Existence follows by expanding each scalar in a presentation by pure tensors. For uniqueness apply the individual coefficient functionals to the first factor. Any extended linear map acts coefficient by coefficient. Its kernel and its image therefore extend, as does a sum of subspaces, since each expression uses only finitely many indices. In particular evaluation $e_\Omega$ is onto, and by (E) and the point generators,
+$$
+           \ker e_\Omega=\sum_i\operatorname{im}(M_{b_i})_\Omega .
+$$
+It induces a linear isomorphism from the quotient by this sum to $\Omega\otimes N$, taking the class of $c\otimes f$ to $c\otimes f(1)$. Indeed the formula is the extended map on representatives, the kernel calculation gives injectivity and evaluating lifts of the finitely many coefficients gives surjectivity. This does not require $N$ to be free over its coordinate ring. The proof applies to the real compact covariance equations as well as their extensions to the full Levi, and to a zero fibre.
+
+**Translating a section by a geometric point.** Here is a construction of the translation used below, with no finite-dimensionality assumption on the coefficient space. For a complex algebra $A$ of functions on a set $G$ and a vector space $U$, send $a\otimes u$ to $g\mapsto a(g)u$. This embeds $A\otimes U$ in the space of functions. To see injectivity, fix a basis of $U$ and read each coordinate of a function. For a tensor, each such coordinate is an element of $A$, and only finitely many are nonzero in the entire expansion since the tensor is a finite sum. A tensor giving the zero function therefore has all coefficients zero. The image is exactly the regular functions in the sense of CFM3.
+
+For a character $\chi:A\to\Omega$ write $E_\chi$ for the map on that image sending $a\otimes u$ to $\chi(a)\otimes u$. To work on a single function space we may extend it linearly to all functions by choosing a complement of the image. The following identities only involve its restriction. For regular $y:G\to U$, one has $E_\chi(ay)=\chi(a)E_\chi(y)$, and any fixed complex linear map on $U$ commutes with evaluation after extending that map by scalars. Both identities follow on a constant vector times one scalar by multiplication in $\Omega$, then on all finite sums.
+
+Suppose $T(g):U\to W$ is linear and $g\mapsto T(g)u$ is regular for every $u$. There is a unique $\Omega$-linear operator $T_\chi$ taking $1\otimes u$ to $E_\chi(g\mapsto T(g)u)$. The prescription is complex linear in $u$, so the tensor relations give existence as well as uniqueness. Then
+$$
+    E_\chi(g\mapsto T(g)y(g))=T_\chi E_\chi(y).
+$$
+Indeed expand $y$ as a sum of constant vectors times scalars. Each image is regular and the scalar identity gives the equation on each term. This proves compatibility with composition of regular operator families by taking $y$ to be the second family applied to a fixed vector. The identity family specializes to the identity. In particular pointwise inverse families specialize to inverse operators.
+
+Take $G=K$ with its full cover coordinate ring, and $U=F(N)$. Use $T(g)f:k\mapsto f(gk)$ and $S(g)f:k\mapsto f(g^{-1}k)$. These preserve regular covariance, since translation is regular and commutes with the right action. Their dependence on $g$ as functions with values in all functions of $k$ is regular by the translating family of CF4 and inversion. To obtain regularity with values in $F(N)$, apply a fixed linear retraction onto this subspace. Such a retraction is obtained by extending a basis. Thus $T_\chi$ and $S_\chi$ are inverse. Commuting evaluation at one with specialization gives
+$$
+       e_\Omega(T_\chi(c\otimes f))=c E_\chi(f).
+$$
+Consequently the kernel at $\chi$ is the inverse translate of the kernel in the preceding paragraph. Every statement remains true on each component of the covering group. The inverse in $S(g)$ and the order $gk$ here specify the action used when changing the frame.
+
 Fix $s_0\in\Omega^\times$. For a point $x_0=s_0a+j(y_0)$ with $y_0$ nilpotent in the middle slice, we claim
 $$
  \frac{P^\times_\Omega}{(s-s_0,\,x-x_0)P^\times_\Omega}
