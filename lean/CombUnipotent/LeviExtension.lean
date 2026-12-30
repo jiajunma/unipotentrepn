@@ -1116,3 +1116,7 @@ import CombUnipotent.LeviExtension.CartanSeriesFinite
 import CombUnipotent.LeviExtension.CartanSeriesSection
 import CombUnipotent.LeviExtension.CartanSeriesGraph
 import CombUnipotent.LeviExtension.CartanPathLift
+import CombUnipotent.LeviExtension.CartanTermShape
+import CombUnipotent.LeviExtension.CartanTermGraphs
+import CombUnipotent.LeviExtension.CartanTermCardinal
+import CombUnipotent.LeviExtension.CartanTermCoefficient
