@@ -1880,6 +1880,135 @@ component in the odd ordinary case belong to (6.24).
   to the given space. This applies also when either rank vanishes.
 \end{proof}
 
+\subsection{Relevant Cartans on the original bad block}
+
+We compare the action in Definition~6.10 with the stabilizer of each
+plane separately. This keeps the choice of component in even orthogonal
+type available. We use the bad block of (6.19) before changing the form
+or splitting off a line.
+
+\begin{lemma}[Images of projectors and subgroup stability]
+  \label{lem:cp_projection}
+  \lean{BMSZ.Counting.Standard.CartanPlane.projection_exists, BMSZ.Counting.Standard.CartanPlane.compression_iff, BMSZ.Counting.Standard.CartanPlane.compressed_form, BMSZ.Counting.Standard.CartanPlane.stability_iff, BMSZ.Counting.Standard.CartanPlane.image_pullback}
+  \leanok
+  \uses{lem:standard_action}
+  Every complex subspace $X$ is the image of an idempotent $P$.
+  For such a $P$ and an arbitrary map $T$ on vectors,
+  $PTP=TP$ is equivalent to $T(X)\subseteq X$.
+  Likewise $B(Px,Py)=0$ for all $x,y$ means exactly that $B$ vanishes
+  on $X\times X$. Stability under a group of linear automorphisms
+  is containment in the stabilizer. Pulling a subgroup back by a
+  surjection does not change its image in the given representation.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Project along any complex complement. A vector belongs to the
+  image precisely when it is fixed by $P$. Apply this criterion to
+  $T(Px)$ and write every pair in $X$ as $(Px,Py)$. Applying the
+  inclusion to the inverses gives equality of subspaces. Under a
+  surjection each element of the original subgroup has a lift in
+  the inverse image, and every lift projects into the subgroup.
+\end{proof}
+
+\begin{definition}[Simultaneous equations for the bad rank]
+  \label{def:cp_equations}
+  \lean{BMSZ.Counting.Standard.CartanPlane.Held, BMSZ.Counting.Standard.CartanPlane.UnitaryEq, BMSZ.Counting.Standard.CartanPlane.ClassicalEq, BMSZ.Counting.Standard.CartanPlane.Test, BMSZ.Counting.Standard.CartanPlane.Relevant}
+  \leanok
+  \uses{def:standard_split}
+  Let $k=n_b$, let $\pi$ be the action, and put $L=\pi(H)$.
+  The geometric condition is automatic for the two general linear
+  labels. For the unitary labels it asks for an $H$-stable null
+  plane of dimension $k/2$. For all other labels it asks for an
+  $H$-stable, $J$-stable null plane of dimension $k$.
+  In each case requiring a plane, the operator test asks for
+  \[
+    P^2=P,\quad PgP=gP\ (g\in L),\qquad B(Px,Py)=0\quad(x,y\in V_b).
+  \]
+  For the Hermitian form require $2\operatorname{rank}P=k$.
+  For a complex bilinear form require $\operatorname{rank}P=k$
+  and $PJP=JP$. The latter is an equality of maps on vectors.
+\end{definition}
+
+\begin{proposition}[The test at a prescribed plane]
+  \label{prop:cp_fixed}
+  \lean{BMSZ.Counting.Standard.CartanPlane.held_iff, BMSZ.Counting.Standard.CartanPlane.unitary_at, BMSZ.Counting.Standard.CartanPlane.classical_at, BMSZ.Counting.Standard.CartanPlane.unitary_iff, BMSZ.Counting.Standard.CartanPlane.classical_iff, BMSZ.Counting.Standard.CartanPlane.test_iff, BMSZ.Counting.Standard.CartanPlane.pullback, BMSZ.Counting.Standard.CartanPlane.zero, BMSZ.Counting.Standard.CartanPlane.restrict, BMSZ.Counting.Standard.CartanPlane.unitary_even}
+  \leanok
+  \uses{lem:cp_projection,def:cp_equations}
+  The possible images of projectors in the test are exactly the
+  planes in the geometric condition. In particular the test is equivalent
+  to this condition, is preserved under restriction and is unchanged
+  under pullback along a surjection. It always holds at $k=0$.
+  The unitary rank must be even.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Apply the image criterion to $\pi(h)$ and to $J$ where present.
+  The subgroup condition becomes containment in the inverse image of
+  the stabilizer. For the Hermitian form, total isotropy reads
+  $X\subseteq X^\perp$. Conversely choose a projection onto the given
+  plane. Its kernel need not be stable. Restriction only removes some
+  equations, and pullback leaves the image unchanged. At zero take
+  $X=0$. In the unitary case the rank equation gives the parity.
+\end{proof}
+
+\begin{proposition}[What the split test sees]
+  \label{prop:cp_split}
+  \lean{BMSZ.Counting.Standard.CartanPlane.unitary_split_rank, BMSZ.Counting.Standard.CartanPlane.half_space, BMSZ.Counting.Standard.CartanPlane.bilinear_dimension, BMSZ.Counting.Standard.CartanPlane.unitary_bot, BMSZ.Counting.Standard.CartanPlane.cover_bot, BMSZ.Counting.Standard.CartanPlane.classical_bot, BMSZ.Counting.Standard.CartanPlane.classical_witt, BMSZ.Counting.Standard.CartanPlane.classical_split, BMSZ.Counting.Standard.CartanPlane.bad_witt, BMSZ.Counting.Standard.CartanPlane.extra_line, BMSZ.Counting.Standard.CartanPlane.original_plane, BMSZ.Counting.Standard.CartanPlane.original_split, BMSZ.Counting.Standard.CartanPlane.original_model}
+  \leanok
+  \uses{prop:cp_fixed,prop:standard_split,prop:standard_replacement}
+  For trivial action the test agrees with splitness in unitary
+  dimension $k$ and bilinear dimension $2k$. In bilinear signature
+  $(p,q)$ it asks for $k\leq\min(p,q)$, with $k$ even in the
+  quaternionic rows. For the original bad block of a dual orbit the
+  plane exists after forgetting the action in every bilinear row.
+  The original block is split exactly outside B.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Use the Hermitian and bilinear half-plane characterizations
+  and the stable Witt bound. The change from $s$ to $s_b$ preserves
+  the quaternionic parity condition on the rank of the bad rows.
+  The original indices are $(k,k)$ outside B, and $(k,k+1)$ in B.
+  Both allow the plane. In B the dimension is $2k+1$ and the
+  unequal indices rule out splitness, also for $k=0$.
+\end{proof}
+
+\begin{definition}[Actions on the original bad spaces]
+  \label{def:cp_actions}
+  \lean{BMSZ.Counting.Standard.CartanPlane.linearImage, BMSZ.Counting.Standard.CartanPlane.unitaryAction, BMSZ.Counting.Standard.CartanPlane.mpAction}
+  \leanok
+  \uses{lem:standard_action,prop:standard_unitary_cover,prop:mp_product}
+  Use the ordinary standard groups on vectors. In the unitary and
+  metaplectic covering cases compose the corresponding projection with
+  this action.
+\end{definition}
+
+\begin{theorem}[Relevant Cartans in Counting Definition 6.10]
+  \label{thm:cp_criterion}
+  \lean{BMSZ.Counting.Standard.CartanPlane.standard_iff, BMSZ.Counting.Standard.CartanPlane.classical_original, BMSZ.Counting.Standard.CartanPlane.unitary_image, BMSZ.Counting.Standard.CartanPlane.unitary_label, BMSZ.Counting.Standard.CartanPlane.unitary_original, BMSZ.Counting.Standard.CartanPlane.unitary_action, BMSZ.Counting.Standard.CartanPlane.mp_image, BMSZ.Counting.Standard.CartanPlane.mp_action, BMSZ.Theory.Paper.Counting.definition_6_10_full}
+  \leanok
+  \uses{def:cp_actions,prop:cp_fixed,prop:cp_split}
+  On the original bad factor of (6.15) and (6.19) the operator
+  test is equivalent to relevance for every Cartan subgroup. The
+  equivalence holds for every subgroup of the acting group.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Apply the prescribed-plane equivalence to the action on $V_b$.
+  Both projections are surjective, so full preimages give exactly
+  the same images on vectors. For arbitrary subgroups use their
+  images directly. In the unitary rows the bad label includes the
+  change of sheet in odd ambient rank. The two indices are both
+  $n_b/2$ and the parity of $n_b$ gives dimension $n_b$.
+  For C and $C^*$ use the bad labels D and $D^*$, respectively.
+  The B plane is taken before removing the extra line. No step
+  assumes a choice of action on the replacement in Lemma~6.11.
+\end{proof}
+
 \section{Substitution in the diagonal count}
 
 \begin{proposition}[The full string spectrum in (8.4)--(8.9)]

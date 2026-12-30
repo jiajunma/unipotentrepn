@@ -122,4 +122,3 @@ See the [corrections](README.md#correction-index) and the [direct proof of JAMS 
 | [C-2.28](entries.tsv#L168) | Example | Eight labels for Sp₄(ℝ) | H | - | [#788](https://github.com/jiajunma/unipotentrepn/issues/788) |
 | [C-3.25](entries.tsv#L193) | Definition | Goldie rank representation of a primitive ideal | F | - | [#789](https://github.com/jiajunma/unipotentrepn/issues/789) |
 | [C-4.22](entries.tsv#L228) | Hypothesis | Weak Vogan duality hypothesis | S | - | [#790](https://github.com/jiajunma/unipotentrepn/issues/790) |
-| [C-6.10](entries.tsv#L245) | Definition | Relevant Cartan subgroups | F | - | [#753](https://github.com/jiajunma/unipotentrepn/issues/753) |
