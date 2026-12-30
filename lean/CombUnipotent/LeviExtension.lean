@@ -488,3 +488,9 @@ import CombUnipotent.LeviExtension.WittInverseParameter
 import CombUnipotent.LeviExtension.PairedSymbolGrading
 import CombUnipotent.LeviExtension.PairedSymbolPower
 import CombUnipotent.LeviExtension.PairedSymbolResidual
+import CombUnipotent.LeviExtension.FibreDifferenceMap
+import CombUnipotent.LeviExtension.FibreDifferenceSurjective
+import CombUnipotent.LeviExtension.FibreQuotientKernel
+import CombUnipotent.LeviExtension.FibreInducedIsomorphism
+import CombUnipotent.LeviExtension.FibreReindex
+import CombUnipotent.LeviExtension.FibreReindexLinear

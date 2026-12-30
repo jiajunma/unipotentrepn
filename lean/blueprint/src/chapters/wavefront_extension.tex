@@ -6858,3 +6858,42 @@ vacuum coordinate and its inverse.
   the grading reduce to the grading. Subtract the compatible
   scalar multiples from the original pair to recover the residual terms.
 \end{proof}
+
+\begin{lemma}[Images of entry differences under evaluation]
+  \label{lem:levi_fibre_difference_map}
+  \lean{BMSZ.Theory.LeviExtension.Effective.fibre_difference_map, BMSZ.Theory.LeviExtension.Effective.fibre_difference_surjective, BMSZ.Theory.LeviExtension.Effective.fibre_reindex, BMSZ.Theory.LeviExtension.Effective.fibre_reindex_linear}
+  \leanok
+  Let $e:M\to Z$ be a surjective linear map over a field and
+  suppose $eA_i=B_i e$ for a family of endomorphisms.
+  Then $e(\operatorname{im} A_i)=\operatorname{im} B_i$
+  and the same holds for their sums. A surjective reindexing
+  preserves the sum of the images. In particular restriction
+  of linear forms along an injection is such a reindexing.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate $A_i x$ to obtain $B_i(e x)$. Conversely lift any
+  $z$ to $x$ to get $B_i z$ this way. A linear image preserves
+  arbitrary sums. Under a surjective reindexing each term occurs
+  in both sums, even if the index sets are empty.
+  A left inverse of the injection extends every linear form.
+\end{proof}
+
+\begin{lemma}[The fibre isomorphism on representatives]
+  \label{lem:levi_fibre_induced_isomorphism}
+  \lean{BMSZ.Theory.LeviExtension.Effective.fibre_quotient_kernel, BMSZ.Theory.LeviExtension.Effective.fibre_induced_isomorphism}
+  \leanok
+  Let $P\subset M$ and $R\subset Z$ satisfy
+  $\ker e\subseteq P$ and $e(P)=R$. The kernel of
+  $M\to Z/R$ is $P$. For $e$ surjective there is an
+  isomorphism $M/P\to Z/R$ sending $[x]$ to $[e(x)]$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $e(x)\in R$ choose $p\in P$ with $e(x)=e(p)$.
+  Then $x-p\in\ker e\subseteq P$, hence $x\in P$.
+  The reverse inclusion follows from $e(P)=R$.
+  For surjective $e$ the composite with the quotient map is
+  onto, so the kernel computation gives the stated isomorphism
+  and its value on each class.
+\end{proof}
