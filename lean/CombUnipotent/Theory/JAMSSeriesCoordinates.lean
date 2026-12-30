@@ -61,4 +61,63 @@ theorem series_signed_entries {cv : Bool} {z : Signs} {X : Action (Unitary cv z)
   simp only [LinearMap.sum_apply, LinearMap.smul_apply]
   exact covariant_matrix_expansion (X := X) (d := d) (unitaryColumns cv z A) x
 
+theorem series_skew_first {cv : Bool} {z : Signs} (A : Signature.Sq (cv,z)) (hs : formSkew (cv,z)
+    A) (i : Fin z.1) (j : Fin z.1) :
+    conj (unitaryColumns cv z A ((fun i : Fin z.1 ↦ finSumFinEquiv (Sum.inl i : Fin z.1 ⊕ Fin
+      z.2)) i) ((fun i : Fin z.1 ↦ finSumFinEquiv (Sum.inl i : Fin z.1 ⊕ Fin z.2)) j)) =
+      -unitaryColumns cv z A ((fun i : Fin z.1 ↦ finSumFinEquiv (Sum.inl i : Fin z.1 ⊕ Fin z.2))
+      j) ((fun i : Fin z.1 ↦ finSumFinEquiv (Sum.inl i : Fin z.1 ⊕ Fin z.2)) i) := by
+  let a : Signature.Axis (cv,z) := Sum.inl i
+  let b : Signature.Axis (cv,z) := Sum.inl j
+  let f : Signature.Axis (cv,z) ≃ Fin (z.1 + z.2) := finSumFinEquiv
+  change star (A (f.symm (f a)) (f.symm (f b))) = -A (f.symm (f b)) (f.symm (f a))
+  rw [f.symm_apply_apply a, f.symm_apply_apply b]
+  unfold formSkew at hs
+  have e := congrArg (fun T : Signature.Sq (cv,z) ↦ T b a) hs
+  simp only [a, b, BMSZ.UnitaryFock.Opposition.metric, Matrix.diagonal_mul,
+    Matrix.mul_diagonal, Matrix.neg_apply, Matrix.conjTranspose_apply,
+    BMSZ.UnitaryFock.Covariant.sign, Sum.elim_inl, one_mul, mul_one] at e
+  change A b a = -star (A a b) at e
+  rw [e, neg_neg]
+
+theorem series_skew_mixed {cv : Bool} {z : Signs} (A : Signature.Sq (cv,z)) (hs : formSkew (cv,z)
+    A) (i : Fin z.1) (j : Fin z.2) :
+    conj (unitaryColumns cv z A ((fun i : Fin z.1 ↦ finSumFinEquiv (Sum.inl i : Fin z.1 ⊕ Fin
+      z.2)) i) ((fun j : Fin z.2 ↦ finSumFinEquiv (Sum.inr j : Fin z.1 ⊕ Fin z.2)) j)) =
+      unitaryColumns cv z A ((fun j : Fin z.2 ↦ finSumFinEquiv (Sum.inr j : Fin z.1 ⊕ Fin z.2))
+      j) ((fun i : Fin z.1 ↦ finSumFinEquiv (Sum.inl i : Fin z.1 ⊕ Fin z.2)) i) := by
+  let a : Signature.Axis (cv, z) := Sum.inl i
+  let b : Signature.Axis (cv, z) := Sum.inr j
+  let f : Signature.Axis (cv, z) ≃ Fin (z.1 + z.2) := finSumFinEquiv
+  change star (A (f.symm (f a)) (f.symm (f b))) = A (f.symm (f b)) (f.symm (f a))
+  rw [f.symm_apply_apply a, f.symm_apply_apply b]
+  unfold formSkew at hs
+  have e := congrArg (fun T : Signature.Sq (cv, z) ↦ T b a) hs
+  simp only [a, b, BMSZ.UnitaryFock.Opposition.metric, Matrix.diagonal_mul,
+    Matrix.mul_diagonal, Matrix.neg_apply, Matrix.conjTranspose_apply,
+    BMSZ.UnitaryFock.Covariant.sign, Sum.elim_inl, Sum.elim_inr, neg_one_mul,
+    mul_one] at e
+  change -A b a = -star (A a b) at e
+  exact (neg_injective e).symm
+
+theorem series_skew_second {cv : Bool} {z : Signs} (A : Signature.Sq (cv,z)) (hs : formSkew (cv,z)
+    A) (i : Fin z.2) (j : Fin z.2) :
+    conj (unitaryColumns cv z A ((fun j : Fin z.2 ↦ finSumFinEquiv (Sum.inr j : Fin z.1 ⊕ Fin
+      z.2)) i) ((fun j : Fin z.2 ↦ finSumFinEquiv (Sum.inr j : Fin z.1 ⊕ Fin z.2)) j)) =
+      -unitaryColumns cv z A ((fun j : Fin z.2 ↦ finSumFinEquiv (Sum.inr j : Fin z.1 ⊕ Fin z.2))
+      j) ((fun j : Fin z.2 ↦ finSumFinEquiv (Sum.inr j : Fin z.1 ⊕ Fin z.2)) i) := by
+  let a : Signature.Axis (cv,z) := Sum.inr i
+  let b : Signature.Axis (cv,z) := Sum.inr j
+  let f : Signature.Axis (cv,z) ≃ Fin (z.1 + z.2) := finSumFinEquiv
+  change star (A (f.symm (f a)) (f.symm (f b))) = -A (f.symm (f b)) (f.symm (f a))
+  rw [f.symm_apply_apply a, f.symm_apply_apply b]
+  unfold formSkew at hs
+  have e := congrArg (fun T : Signature.Sq (cv,z) ↦ T b a) hs
+  simp only [a, b, BMSZ.UnitaryFock.Opposition.metric, Matrix.diagonal_mul,
+    Matrix.mul_diagonal, Matrix.neg_apply, Matrix.conjTranspose_apply,
+    BMSZ.UnitaryFock.Covariant.sign, Sum.elim_inr, neg_one_mul, mul_neg_one,
+    neg_neg] at e
+  change -A b a = star (A a b) at e
+  exact e.symm
+
 end BMSZ.Theory.Paper.JAMS
