@@ -49,7 +49,15 @@ def translate(run, batch, task, assignment, request):
     return row
 
 
-def generate(run, request, batch, width):
+def start_preparation(submit, run):
+    try:
+        return submit(run, "prepare")
+    except Exception as exc:
+        # Never repeat a submission with an unknown outcome or lose the generation.
+        return {"error": type(exc).__name__}
+
+
+def generate(run, request, batch, width, submit=None):
     from .intake import admit
 
     issues = (run / "issues.json").read_bytes() if request["issues"] else b""
@@ -63,10 +71,10 @@ def generate(run, request, batch, width):
         diff = subprocess.run(["git", "-C", str(project), "diff", "--quiet",
                                request["revision"], "HEAD", "--", *tables])
         require(diff.returncode == 0, "paper_index_changed")
-    route = None
+    route = preparation = None
 
     def dispatch(admission):
-        nonlocal route
+        nonlocal route, preparation
         save(run / "admission.json", admission)
         (run / "attempts").mkdir(mode=0o700)
         (run / "candidates").mkdir(mode=0o700)
@@ -75,13 +83,17 @@ def generate(run, request, batch, width):
         save(run / "schedule.json", rows)
         route = "official_proxy" if any(r["client"] != "codex" for r in rows) else None
         # Site workers already have their own CPU allocations. Bound outstanding
-        # site jobs independently so they never occupy the local Kimi slots.
+        # site jobs independently so they never occupy the Moonshot API slots.
         count = request["concurrency"]
         with (ThreadPoolExecutor(max_workers=request["site_concurrency"]) as site,
-              ThreadPoolExecutor(max_workers=count) as local):
+              ThreadPoolExecutor(max_workers=count) as moonshot,
+              ThreadPoolExecutor(max_workers=1) as builds):
+            if request.get("overlap_build"):
+                require(batch["mode"] == "paper" and submit is not None, "invalid_preparation")
+                preparation = builds.submit(start_preparation, submit, run)
             pending = []
             for task, row in zip(batch["tasks"], rows, strict=True):
-                pool = site if row["client"] == "codex" else local
+                pool = site if row["client"] == "codex" else moonshot
                 pending.append(pool.submit(translate, run, batch, task, row, request))
             results = [f.result() for f in as_completed(pending)]
         results.sort(key=lambda row: row["id"])
@@ -89,11 +101,14 @@ def generate(run, request, batch, width):
 
     admission, results = admit(batch, issues, project, request["revision"], dispatch)
     save(run / "admission.json", admission)
-    return dict(admission=admission, route=route, rows=results,
-                review=digest({r["id"]: r["source"] for r in results if "source" in r}))
+    result = dict(admission=admission, route=route, rows=results,
+                  review=digest({r["id"]: r["source"] for r in results if "source" in r}))
+    if preparation is not None:
+        result["prepare"] = preparation.result()
+    return result
 
 
-def work(run, phase, seal):
+def work(run, phase, seal, submit):
     width = clients.allocation()
     started = time.time()
     job = os.environ["SLURM_JOB_ID"]
@@ -108,11 +123,12 @@ def work(run, phase, seal):
     require(digest(batch) == request["batch"], "batch_changed")
     validate(batch)
     if phase == "generate":
-        result = generate(run, request, batch, width)
-    elif phase == "verify":
+        result = generate(run, request, batch, width, submit)
+    elif phase in ("prepare", "verify"):
         from .verify import verify
 
-        result = verify(run, request, batch, width, order)
+        order, result = verify(run, request, batch, width, order)
+        phase, seal = order["phase"], digest(order)
     else:
         raise ValueError("invalid_phase")
     result.update(phase=phase, job=job, node=os.environ["SLURMD_NODENAME"], run=run.name,

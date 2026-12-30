@@ -9,6 +9,7 @@ import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 
+from . import overlap
 from .clients import SENSITIVE
 from .queue import SHA, digest, locked, read, require, save, sha, targets
 
@@ -172,19 +173,48 @@ def project_build(config, registered, checksum):
     return dict(config, build=seed)
 
 
-def verify(run, request, batch, width, order):
-    sys.path.insert(0, str(HPC.resolve(strict=True).parent))
-    import backend
-    import staging
-
+def reviewed_files(run, order, project):
+    """Only a sealed verification order may introduce generated source."""
     generated = read(run / "generate.json")
-    require(order["generation"] == digest(generated), "generation_changed")
+    require(order["phase"] == "verify" and order["generation"] == digest(generated),
+            "generation_changed")
+    if "prepare" in order:
+        require(generated["prepare"] == {"job": os.environ["SLURM_JOB_ID"], "seal": order["prepare"]},
+                "wrong_preparation")
     rows = generated["rows"]
     hashes = {r["id"]: r["source"] for r in rows if "source" in r}
     require(order["review"] == digest(hashes) and set(order["exclude"]) < set(hashes),
             "invalid_review")
     include = []
     (run / "diagnostics").mkdir(mode=0o700)
+    for row in rows:
+        if row["id"] in order["exclude"]:
+            row["status"] = "excluded"
+        elif row["id"] in hashes:
+            path = run / "candidates" / (row["id"] + ".lean")
+            data = path.read_bytes()
+            require(not path.is_symlink() and sha(data) == hashes[row["id"]], "candidate_changed")
+            (project / "FgTrial" / (row["unit"] + ".lean")).write_bytes(data)
+            include.append(row)
+    return rows, include
+
+
+def inputs(project, include):
+    import staging
+
+    modules = [{"module": "FgTrial.Base"}] + [targets(r["unit"])[0] for r in include]
+    return staging.source_files(project, modules)
+
+
+def verify(run, request, batch, width, order):
+    sys.path.insert(0, str(HPC.resolve(strict=True).parent))
+    import backend
+    import staging
+
+    early = order["phase"] == "prepare"
+    require(not early or (request.get("overlap_build") and batch["mode"] == "paper"
+                          and order.get("project_build") == request.get("project_build")),
+            "invalid_preparation")
     os.environ.update(LEAN_NUM_THREADS=str(width), OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
     before = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="fgkey-check-", dir="/tmp") as name:
@@ -199,17 +229,10 @@ def verify(run, request, batch, width, order):
             config = project_build(config, original, order["project_build"])
         staging.preflight(project, config)
         save(state / "profile.json", config)
-        for row in rows:
-            if row["id"] in order["exclude"]:
-                row["status"] = "excluded"
-            elif row["id"] in hashes:
-                path = run / "candidates" / (row["id"] + ".lean")
-                data = path.read_bytes()
-                require(not path.is_symlink() and sha(data) == hashes[row["id"]], "candidate_changed")
-                (project / "FgTrial" / (row["unit"] + ".lean")).write_bytes(data)
-                include.append(row)
-        modules = [{"module": "FgTrial.Base"}] + [targets(r["unit"])[0] for r in include]
-        files = staging.source_files(project, modules)
+        include = []
+        if not early:
+            rows, include = reviewed_files(run, order, project)
+        files = inputs(project, include)
         source = staging.materialize(state, files)
         stage = staging.LocalStage(state, root / "local")
         work, cache = stage(source)
@@ -234,10 +257,35 @@ def verify(run, request, batch, width, order):
                 dep_cache.record["slot"] = slot
                 dep_cache.prepare()
         backend.run(["lake", "build", "+FgTrial.Base:olean"], work)
+        require(staging.same(work, files), "built_sources_changed")
         if dep_cache:
             dep_cache.publish()
         search = backend.run(["lake", "env", "printenv", "LEAN_PATH"], work)
         built = time.monotonic()
+        timing = dict(stage=staged - before, dependencies=built - staged)
+        if early:
+            ready = time.time()
+            approved = overlap.wait_for_review(run, order, os.environ["SLURM_JOB_ID"],
+                                               request["minutes"] * 60 - (built - before))
+            timing["wait_for_review"] = time.monotonic() - built
+            if approved is None:
+                return order, dict(unused=True, timing=timing, accepted_proofs=0)
+            order = approved
+            rows, include = reviewed_files(run, order, project)
+            # Keep the sole Lake writer and its built imports. Only the approved
+            # leaf modules may be added to this private tree after the handoff.
+            all_files = inputs(project, include)
+            leaves = {Path("FgTrial", r["unit"] + ".lean") for r in include}
+            require(all_files.keys() - files.keys() == leaves
+                    and all(all_files.get(p) == data for p, data in files.items()),
+                    "changed_imports")
+            for path in leaves:
+                with (work / path).open("xb") as stream:
+                    stream.write(all_files[path])
+            files = all_files
+            source = staging.materialize(state, files)
+            require(staging.same(work, files), "staged_sources_changed")
+        checking = time.monotonic()
         parallel = min(width, len(include))
         with ThreadPoolExecutor(max_workers=parallel) as pool:
             jobs = [pool.submit(compile_one, work, search, row, run, request["timeout"])
@@ -252,12 +300,14 @@ def verify(run, request, batch, width, order):
             checks["request"] = dict(targets=selected, fresh=True, crosscheck=False)
             require(not checks["ok"] or backend.passed(checks), "incomplete_audit")
             verified_rows(rows, checks)
-            require(staging.same(work, files), "inputs_changed")
-            if stage.seeds:
-                staging.publish_seed(*stage.seeds)
-        timing = dict(stage=staged - before, dependencies=built - staged,
-                      parallel_checks=compiled - built, audit=time.monotonic() - compiled)
-        return dict(rows=rows, checks=checks, timing=timing, parallel=parallel, revision=revision,
-                    project_build=seed["sha256"] if seed else None,
-                    build_cache=dep_cache.record if dep_cache else None,
-                    source=backend.snapshot(source), pin=config["pin"], accepted_proofs=0)
+        require(staging.same(work, files), "inputs_changed")
+        if checks and stage.seeds:
+            staging.publish_seed(*stage.seeds)
+        timing.update(parallel_checks=compiled - checking, audit=time.monotonic() - compiled)
+        result = dict(rows=rows, checks=checks, timing=timing, parallel=parallel, revision=revision,
+                      project_build=seed["sha256"] if seed else None,
+                      build_cache=dep_cache.record if dep_cache else None,
+                      source=backend.snapshot(source), pin=config["pin"], accepted_proofs=0)
+        if early:
+            result.update(ready=ready, reviewed_at=order["reviewed_at"])
+        return order, result

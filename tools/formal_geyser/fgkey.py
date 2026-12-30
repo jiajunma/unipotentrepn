@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Submit guided proof translations. Every client and Lean process runs on a CPU node."""
+"""Submit guided translations to remote APIs and run Lean on Slurm CPU nodes."""
 
 import argparse
 import json
@@ -16,6 +16,7 @@ import time
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+from geyserkey import overlap
 from geyserkey.queue import (BALANCED, FIRST, METRICS, RUN, SHA, assign, check_repair, digest, locked, read,
                              require, save, sha, validate)
 
@@ -23,6 +24,7 @@ HOME = Path.home()
 STATE = HOME / ".local/state/formal-geyserkey/v1"
 PYTHON = HOME / ".local/share/formal-geyserkey/env/bin/python"
 PREFIX = HERE / "geyserkey"
+FAILED = {"FAILED", "TIMEOUT", "NODE_FAIL", "OUT_OF_MEMORY", "PREEMPTED"}
 
 
 def private(folder):
@@ -73,6 +75,13 @@ def verification_cpus(request, tasks):
     return min(limit, max(4, tasks, floor))
 
 
+def allocation_name(run, phase, order, job):
+    if phase == "verify" and "prepare" in order:
+        overlap.check_release(run, read(run / "prepare.order"), order, job)
+        phase = "prepare"
+    return f"fgk-{phase}-{run.name}"
+
+
 def checked(run, phase):
     slurm = state(run, phase)
     require(slurm["state"] == "COMPLETED" and slurm["exit"] == "0:0",
@@ -84,10 +93,17 @@ def checked(run, phase):
     require(record["seal"] == digest(order) and order["request"] == digest(request)
             and record["phase"] == phase and record["run"] == run.name and record["job"] == job
             and slurm["partition"] == "cpu" and slurm["account"] == "yushilingroup"
-            and slurm["name"] == f"fgk-{phase}-{run.name}" and slurm["node"] == record["node"]
+            and slurm["name"] == allocation_name(run, phase, order, job) and slurm["node"] == record["node"]
             and slurm["cpus"] == order.get("cpus", cpu_count(request, phase)), "Receipt or allocation mismatch")
     lines = (run / (job + ".log")).read_text().splitlines()
     require(f"fgkey {run.name} {phase} {job} {digest(record)}" in lines, "Missing log evidence")
+    if phase == "generate" and "job" in record.get("prepare", {}):
+        # Never start a second verifier if a live preparation lost its queue files.
+        prepared = record["prepare"]
+        require((run / "prepare.job").is_file() and (run / "prepare.order").is_file()
+                and read(run / "prepare.job") == {"job": prepared["job"]}
+                and digest(read(run / "prepare.order")) == prepared["seal"],
+                "Missing or changed preparation")
     if (run / "batch.json").is_file():
         require(request["batch"] == digest(read(run / "batch.json")), "Changed batch")
     return record, slurm
@@ -99,8 +115,8 @@ def resume_verification(run, request, revision, extra):
     job = state(run, "verify")
     require(request["mode"] == "paper" and re.fullmatch("[0-9a-f]{40}", revision),
             "Pin a reviewed paper commit")
-    require(job["state"] in {"FAILED", "TIMEOUT", "NODE_FAIL", "OUT_OF_MEMORY", "PREEMPTED"}
-            and job["name"] == "fgk-verify-" + run.name and job["partition"] == "cpu"
+    require(job["state"] in FAILED
+            and job["name"] == allocation_name(run, "verify", old, job["job"]) and job["partition"] == "cpu"
             and job["account"] == "yushilingroup" and not (run / "verify.json").exists()
             and not (run / "record.json").exists(), "No confirmed failed verification")
     require(old["run"] == run.name and old["phase"] == "verify"
@@ -131,6 +147,27 @@ def resume_verification(run, request, revision, extra):
             source.rename(history / name)
 
 
+def preparation(run, request):
+    """Check the original allocation before reusing it or falling back to a cold job."""
+    order = read(run / "prepare.order")
+    job = state(run, "prepare")
+    require(order["run"] == run.name and order["phase"] == "prepare"
+            and order["request"] == digest(request) and job["state"] != "unconfirmed"
+            and job["name"] == "fgk-prepare-" + run.name
+            and job["partition"] == "cpu" and job["account"] == "yushilingroup",
+            "Unconfirmed preparation. Check the original job")
+    if job["state"] == "COMPLETED":
+        record, _ = checked(run, "prepare")
+        require(record["unused"] is True, "Preparation already used")
+        return None
+    if job["state"] in FAILED:
+        return None
+    require(job["state"] in {"PENDING", "CONFIGURING", "RUNNING"}
+            and not (run / "prepare.closed").exists(),
+            "Preparation is retiring or unconfirmed. Check status before retrying")
+    return order, job["job"]
+
+
 def submit(run, phase, *, resume_at=None, **extra):
     request = read(run / "request.json")
     require(PYTHON.is_file(), "Install the pinned FormalGeyser environment")
@@ -140,6 +177,19 @@ def submit(run, phase, *, resume_at=None, **extra):
             require(phase == "verify" and path.is_file(), "No previous verification")
             resume_verification(run, request, resume_at, extra)
         require(not path.exists(), f"Already attempted. Check status {run.name}")
+        if phase in ("prepare", "verify") and request.get("project_build"):
+            extra.setdefault("project_build", request["project_build"])
+        if phase == "verify" and resume_at is None and (run / "prepare.order").exists():
+            live = preparation(run, request)
+            if live:
+                prepare, job = live
+                require(prepare.get("project_build") == extra.pop("project_build", None),
+                        "Keep the project build pinned at run time")
+                order = overlap.release(prepare, **extra, reviewed_at=time.time())
+                # Publish the approval last. The worker never reads candidates before this.
+                save(run / "verify.job", {"job": job})
+                save(path, order)
+                return dict(run=run.name, job=job, phase=phase, directory=str(run), reused=True)
         # Archive exactly the worker sources to avoid following a later checkout
         # while the job is pending. The job loads no modules from the issue input.
         driver = run / (phase + "-driver")
@@ -150,7 +200,7 @@ def submit(run, phase, *, resume_at=None, **extra):
             shutil.copyfile(file, destination)
         inputs = {str(p.relative_to(driver)): sha(p.read_bytes()) for p in driver.rglob("*.py")}
         cpus = cpu_count(request, phase)
-        if phase == "verify":
+        if phase in ("verify", "prepare"):
             cpus = verification_cpus(request, len(read(run / "batch.json")["tasks"]))
         order = dict(run=run.name, request=digest(request), phase=phase, sources=inputs, cpus=cpus,
                      submitted=time.time(), **extra)
@@ -174,6 +224,8 @@ exec /usr/bin/env -i HOME="$HOME" USER="$USER" PATH=/usr/bin:/bin LANG=C.UTF-8 \
         job = p.stdout.strip().split(";")[0]
         require(p.returncode == 0 and job.isdigit(), f"Unconfirmed submission {run.name}. Check sacct.")
         save(run / (phase + ".job"), {"job": job})
+        if phase == "prepare":
+            return dict(job=job, seal=digest(order))
         return dict(run=run.name, job=job, phase=phase, directory=str(run))
 
 
@@ -181,6 +233,9 @@ def start(args):
     batch = read(args.packet)
     validate(batch)
     require((batch["mode"] == "paper") == bool(args.issues), "Paper runs need --issues")
+    require(not args.overlap_build or batch["mode"] == "paper", "Only paper runs may overlap builds")
+    require(args.project_build is None or (args.overlap_build and SHA.fullmatch(args.project_build)),
+            "Pin a paper build with --overlap-build")
     require(1 <= args.build_cpus <= args.cpus <= 32 and 1 <= args.minutes <= 60 and 1 <= args.concurrency <= 16
             and 1 <= args.client_cpus <= 16 and 1 <= args.site_concurrency <= 16 and 30 <= args.timeout < args.minutes * 60 and re.fullmatch(r"[\w.-]{1,64}", args.group),
             "Check job limits and group")
@@ -216,6 +271,8 @@ def start(args):
                    client_cpus=args.client_cpus, minutes=args.minutes, timeout=args.timeout,
                    group=args.group, site_concurrency=args.site_concurrency, concurrency=args.concurrency, retry=args.retry, handoff=bool(args.handoff),
                    mode=batch["mode"], issue=batch.get("issue"), policy=policy)
+    if args.overlap_build:
+        request.update(overlap_build=True, project_build=args.project_build)
     save(run / "request.json", request)
     return submit(run, "generate")
 
@@ -229,7 +286,7 @@ def main():
         require(order["sources"] == {str(p.relative_to(HERE)): sha(p.read_bytes())
                                      for p in HERE.rglob("*.py")}, "Worker changed")
         from geyserkey.worker import work
-        work(run, phase, seal)
+        work(run, phase, seal, submit)
         return
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
@@ -240,9 +297,13 @@ def main():
     job.add_argument("--cpus", type=int, default=4, help="Lean verification cores")
     job.add_argument("--build-cpus", type=int, default=1,
                      help="minimum allocation for Lean dependencies, at most --cpus")
+    job.add_argument("--overlap-build", action="store_true",
+                     help="prepare paper imports on a separate CPU allocation during translation")
+    job.add_argument("--project-build", metavar="SHA256",
+                     help="pin the registered project build for --overlap-build")
     job.add_argument("--client-cpus", type=int, default=2, help="I/O and Moonshot cores")
     job.add_argument("--minutes", type=int, default=15)
-    job.add_argument("--concurrency", type=int, default=3, help="maximum local model clients")
+    job.add_argument("--concurrency", type=int, default=3, help="maximum concurrent Moonshot API calls")
     job.add_argument("--site-concurrency", type=int, default=4, help="maximum site jobs")
     job.add_argument("--timeout", type=int, default=600, help="model and file timeout in seconds")
     job.add_argument("--group", default="fgkey-bmsz")
@@ -287,6 +348,10 @@ def main():
             result = reconcile(run, args.task, args.project.resolve(), args.request)
         elif args.action == "status":
             result = {p: state(run, p) for p in ("generate", "verify")}
+            if (run / "prepare.order").exists():
+                result["prepare"] = state(run, "prepare")
+                result["prepare"]["ready"] = (run / "prepare.ready").exists()
+                result["prepare"]["closed"] = (run / "prepare.closed").exists()
             result["attempts"] = len(list((run / "attempts").glob("*.json")))
             result["directory"] = str(run)
         else:
@@ -307,8 +372,14 @@ def main():
             elif args.action == "review":
                 result = dict(review=gen["review"], directory=str(run / "candidates"),
                               rows=gen["rows"], slurm=allocation)
+                if "prepare" in gen:
+                    result["prepare"] = gen["prepare"]
             else:
                 from geyserkey.report import finish
+                if (args.action == "clean" and (run / "prepare.order").exists()
+                        and not (run / "verify.order").exists()):
+                    require(preparation(run, read(run / "request.json")) is None,
+                            "Wait for the unused preparation to finish")
                 result = finish(run, gen, allocation, checked, args.action == "clean")
     print(json.dumps(result, indent=2, ensure_ascii=False))
 

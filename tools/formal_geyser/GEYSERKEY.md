@@ -63,7 +63,9 @@ routes. Run `codex-slurm doctor` and check the user's queue before submitting.
 Install Lean packages and prepare the site archives on the login host.
 
 Only lightweight operations run on the login host. Jobs use the CPU partition
-and the project account. The site runner gives each GPT call a separate CPU
+and the project account. All inference runs on external services. The CPU
+nodes run API clients, the coordinator and Lean. Never load a model on a
+cluster node. The site runner gives each GPT call a separate CPU
 allocation, an empty project, a verified receipt and zero child agents. It uses
 the approved official proxy and the Codex-specific Clash route. When available,
 the runner selects the site's short CPU queue. Both Kimi routes use only the
@@ -132,7 +134,7 @@ fg=tools/formal_geyser/fgkey.py
 ```
 
 Choose limits to match the queue and available CPUs. The two model limits
-bound outstanding site calls and local I/O clients independently per batch.
+bound outstanding site jobs and Moonshot API calls independently per batch.
 `--cpus` bounds the later verification pool. `--timeout` bounds the model
 request or single-file check (600 seconds by default). Lower it for allocations
 of ten minutes or less. For 24 distinct goals under the equal distribution,
@@ -155,6 +157,50 @@ checks the archive bytes before extraction. The project threshold still
 applies. The receipt records the seed used, or null below the threshold.
 Lake checks the imports against the staged sources. Candidate modules and
 the fresh replay remain separate.
+
+### Build imports during translation
+
+For a paper packet with expensive imports, add `--overlap-build` to `run`.
+When using a registered project seed, pin its checksum at this point.
+For example, for an already reviewed packet and seed, start one run with
+
+```sh
+"$fg" run "$work/packet.json" -P . --issues "$work/issues.json" \
+  --overlap-build --project-build "$seed" --client-cpus 4 --concurrency 4 \
+  --cpus 16 --build-cpus 12 --minutes 30 --timeout 600
+```
+
+Omit `--project-build` to use the ordinary dependency archives. Without
+`--overlap-build` the verification job starts only after review as before.
+The option leaves task ownership, model limits and repair policy unchanged.
+After admission and reservation, generation can submit one additional
+offline CPU allocation while the API clients run. Allow for both allocations
+and any site jobs in the queue. The early job uses the usual verification
+CPU limit and build floor. Its time limit starts when Slurm starts that job.
+
+Only the pinned imports and project configuration enter Lake at this stage.
+The seed threshold counts these modules, including the import root, before
+any candidate is present. The worker builds in a private directory, with a
+single Lake writer. `status` shows the `prepare` allocation and whether its
+imports are ready. Review all generated files and use the usual
+`verify "$id" --reviewed "$digest"` with any exclusions. A matching live
+preparation returns `reused: true`. The same job number then appears for
+`prepare` and `verify`. Count that allocation once. The worker verifies the
+generation, digest and included file hashes before adding any candidates.
+The statement checks, axiom checks, fresh kernel replay and Slurm receipt
+checks are identical on both paths.
+
+Once the imports are ready, the job waits at most 120 seconds for review,
+reserving the last minute of its allocation for checks when possible. A
+generation with no candidates ends the wait early. A job that closes without
+approval produces no proof verdict. After Slurm confirms an unused preparation
+or a terminal build failure, `verify` can submit the ordinary verification job
+using the same generation. Check the original job if it is retiring or
+unconfirmed. Never rerun translation for a build delay. After approval, use
+the failed verification procedure below for a confirmed failure. If there are
+no candidates, allow preparation to finish before `clean`.
+
+### Reuse and recovery
 
 The adapter keeps at most four dependency archives under the private
 `imports` directory. Each request selects a slot by the lean4hpc dependency
@@ -234,6 +280,18 @@ transcript or proof term belongs in a metrics export.
 attempts, actual clients, task families, original owners and handoffs, and
 rejects inconsistent repair chains. The optional CSV path must be new.
 Use `--mode calibration` to examine commissioning separately.
+
+The `batches` section counts each whole packet once and reports packets
+split by block filters in `partial_skipped`. Latency and job peaks use the
+`timed` packets with both stage timestamps. `median_preparation_s` includes
+staging and building imports. `median_checks_s` covers the parallel source
+checks. For reused allocations, `verification.submitted` is the original
+preparation submission and `verification.reviewed_at` records approval.
+`median_overlap_s` measures the intersection of the generation job's worker
+interval with the preparation worker's start through import readiness.
+`median_wait_for_review_s` measures time spent waiting after readiness.
+These two medians cover reused allocations only. Use end-to-end latency
+and throughput on comparable packets to evaluate a speed change.
 
 Use `stats --from-block N --through-block M` for an inclusive range of
 initial assignments and all their retries. By default the unfinished run
