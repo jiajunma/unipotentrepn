@@ -7886,3 +7886,31 @@ vacuum coordinate and its inverse.
   identification after extension. The negative-power identities below
   will require $c\ne0$.
 \end{definition}
+
+\begin{lemma}[Stability of Laurent covariants under the individual generators]
+  \label{lem:levi_laurent_covariant_actions}
+  \lean{BMSZ.Theory.LeviExtension.Effective.laurent_geometric_shift, BMSZ.Theory.LeviExtension.Effective.section_coefficient_apply, BMSZ.Theory.LeviExtension.Effective.section_coefficient_base_change, BMSZ.Theory.LeviExtension.Effective.section_coefficient_difference, BMSZ.Theory.LeviExtension.Effective.laurent_covariant_forward, BMSZ.Theory.LeviExtension.Effective.laurent_covariant_backward, BMSZ.Theory.LeviExtension.Effective.laurent_covariant_entry, BMSZ.Theory.LeviExtension.Effective.laurent_geometric_onto, BMSZ.Theory.LeviExtension.Effective.section_parameter_residual}
+  \leanok
+  On a stable section module $C_i$ multiplies values by the
+  corresponding coefficient. Its extension is the prescribed algebra
+  action and $(C_i)_\Omega x-b_i x$ belongs to the fibre relations at
+  the specified point with coordinates $b_i$.
+  With the pointwise coefficient identification above, multiplication
+  by $T$ shifts singles up one degree. Both parameter shifts preserve
+  the Laurent module. So do the entries if the cover is classical,
+  the slice condition holds and the unit module is stable.
+  The composite $ev_c$ is onto for $e$ onto and kills the parameter
+  difference for $c\ne0$ when its action shifts singles up one degree.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The section action and its extension agree with the defining
+  multiplications. Their centred differences are generators of the
+  relation submodule. Read the action of $T$ at each value. For
+  the two shifts use their single formulas, then finite additivity.
+  For an entry, multiplication by the translated grading preserves
+  the unit module by orbit linearity. Subtract it from the unit
+  entry action to obtain the other coefficient in that module.
+  Apply the single formula and sum. Finally compose the surjective
+  evaluation with $e$ and apply the parameter identity.
+\end{proof}
