@@ -921,3 +921,217 @@ equality. All products and sums below allow empty index sets.
   for the target and in the order of the negative source operator
   for the input.
 \end{definition}
+
+\section{Principal symbols of the Hom action}
+
+Use the axes and the signed point matrices in
+Definition~\ref{def:ah_points}. In the trace convention
+$u_{ij}(F)=\operatorname{tr}(E_{ij}F)=F_{ji}$. A generator of the
+input symmetric algebra acts through the small moment map with
+a positive sign after taking the diagonal quotient.
+
+\begin{lemma}
+  \label{lem:ah_evaluation}
+  \lean{BMSZ.AC.TypeA.HomSymbol.target_value, BMSZ.AC.TypeA.HomSymbol.source_value, BMSZ.AC.TypeA.HomSymbol.pointA_entry}
+  \lean{BMSZ.AC.TypeA.HomSymbol.pointB_entry, BMSZ.AC.TypeA.HomSymbol.split_entry, BMSZ.AC.TypeA.HomSymbol.target_off}
+  \lean{BMSZ.AC.TypeA.HomSymbol.source_off, BMSZ.AC.TypeA.HomSymbol.source_moment, BMSZ.AC.TypeA.HomSymbol.trace_unit_entry}
+  \lean{BMSZ.AC.TypeA.HomSymbol.target_moment, BMSZ.AC.TypeA.HomSymbol.entry_ext}
+  \leanok
+  At each site $A_{ia}+B_{ai}$ is the point coordinate. The two
+  products $AB,BA$ reverse signs on their respective spaces. The
+  target and input creation polynomials of Definition~\ref{def:ah_points}
+  evaluate to $(AB)_{ji}$ and $(BA)_{ca}$ respectively. These are
+  exactly the trace tests on the two compositions of linear maps,
+  and vanishing of every test detects a zero endomorphism.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two sign tests partition each coordinate. A nonzero summand of
+  either product uses an equal-sign site and an unequal-sign site,
+  so its endpoints have opposite signs. For the target, sum
+  $B_{ai}A_{ja}$ over $a$. For the input, sum $B_{ci}A_{ia}$ over
+  $i$. Matrix multiplication agrees with composition on column
+  vectors. Evaluation on the $i$th basis vector followed by the
+  $j$th projection reads the $ji$ entry, and these vectors span
+  also when the index set is empty.
+\end{proof}
+
+\begin{definition}
+  \label{def:ah_trace_word}
+  \lean{BMSZ.AC.TypeA.HomSymbol.coefficient, BMSZ.AC.TypeA.HomSymbol.traceLie, BMSZ.AC.TypeA.HomSymbol.traceWord}
+  \leanok
+  Write $c_{ij}(u)=u(E_{ji})$ for a functional $u$ on endomorphisms.
+  In the general linear Lie algebra set $T(u)=\sum_{ij}c_{ij}(u)E_{ij}$.
+  Use the same sum of generator images in the enveloping algebra.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:ah_trace_word}
+  \lean{BMSZ.AC.TypeA.HomSymbol.coordinate_expansion, BMSZ.AC.TypeA.HomSymbol.target_pull, BMSZ.AC.TypeA.HomSymbol.source_pull}
+  \lean{BMSZ.AC.TypeA.HomSymbol.source_linear, BMSZ.AC.TypeA.HomSymbol.target_linear, BMSZ.AC.TypeA.HomSymbol.trace_inclusion}
+  \lean{BMSZ.AC.TypeA.HomSymbol.trace_action, BMSZ.AC.TypeA.HomSymbol.trace_selection, BMSZ.AC.TypeA.HomSymbol.trace_word_unit}
+  \leanok
+  The trace word is the enveloping image of $T(u)$ and acts by the
+  indicated linear combination. In particular a single trace test
+  gives its own matrix generator. The quadratic pullbacks of $u_{ij}$
+  on either side are the corresponding creation polynomials. For
+  arbitrary $u$ the pullback is their sum with coefficients $c_{ij}(u)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand an endomorphism in single-entry matrices, apply $u$ and
+  exchange the finite sums. This gives $u=\sum_{ij}c_{ij}(u)u_{ij}$.
+  The matrix-unit test gives the Kronecker deltas, and the Lie
+  inclusion and the representation preserve the finite linear
+  combinations. For the pullbacks, evaluate the quadratic polynomials
+  at an arbitrary complex point and apply Lemma~\ref{lem:ah_evaluation}.
+  Equality of polynomial functions over the infinite field $\mathbf C$
+  gives the claimed identities.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:ah_site_tail}
+  \lean{BMSZ.AC.TypeA.HomSymbol.double_remainder, BMSZ.AC.TypeA.HomSymbol.creation_zero, BMSZ.AC.TypeA.HomSymbol.half_degree}
+  \lean{BMSZ.AC.TypeA.HomSymbol.sum_remainder, BMSZ.AC.TypeA.HomSymbol.scale_remainder, BMSZ.AC.TypeA.HomSymbol.signed_product}
+  \lean{BMSZ.AC.TypeA.HomSymbol.site_one, BMSZ.AC.TypeA.HomSymbol.site_degree, BMSZ.AC.TypeA.HomSymbol.target_quadratic}
+  \lean{BMSZ.AC.TypeA.HomSymbol.site_tail}
+  \leanok
+  For homogeneous $p$ of degree $d$, the ordered product $z_u d_v p$
+  differs from its creation polynomial times $p$ by a polynomial
+  of total degree at most $d$. The creation polynomial is homogeneous
+  of degree two and vanishes for $u=v$. On the vacuum the correction
+  is $-1$ exactly at a repeated unequal-sign site. Finite linear
+  combinations and addition of a scalar operator preserve the bound.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In creation order the product is multiplication by $X_uX_v$.
+  For two equal-sign sites it is $X_u\partial_v$, for two unequal-sign
+  sites it is $-\partial_u X_v$, and in the remaining order it is
+  $-\partial_u\partial_v$. Multiplication raises degree by one and
+  the derivative of a homogeneous polynomial of positive degree
+  lowers degree by one. Derivatives of constants vanish. The only
+  contraction on $1$ comes from $-\partial_u X_v$ at $u=v$.
+  The creation polynomial is a product of two homogeneous linear
+  factors, each possibly zero. Collect the remainders inside the
+  submodule of polynomials of total degree at most $d$ and use closure
+  under addition and scalar multiplication.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:ah_symbols}
+  \lean{BMSZ.AC.TypeA.HomSymbol.left_unit_top, BMSZ.AC.TypeA.HomSymbol.right_unit_top, BMSZ.AC.TypeA.HomSymbol.right_top}
+  \lean{BMSZ.AC.TypeA.HomSymbol.source_quadratic, BMSZ.AC.TypeA.HomSymbol.left_top}
+  \leanok
+  On the signed polynomial model of the finite-dimensional Darboux
+  space the degree-two symbols of $L(T(u))$ and $R(T(v))$ are
+  $u(AB)$ and $-v(BA)$ in the trace convention. More precisely,
+  after subtracting the corresponding multiplication operator on
+  a homogeneous polynomial of degree $d$, the total degree is at
+  most $d$. Both signatures and both dimensions are arbitrary.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply Lemma~\ref{lem:ah_site_tail} to the sums in (14).
+  The two half traces are scalar corrections. Apply the same
+  degree bound to the two sums over matrix indices and use
+  Lemma~\ref{lem:ah_trace_word} to identify the result.
+  The minus sign of $R$ applies to the entire sum including the
+  half trace. Thus the leading action of the smaller input in
+  the diagonal Lie relation uses $+v(BA)$.
+\end{proof}
+
+\section{Rotation of the signed null fibre}
+
+\begin{lemma}
+  \label{lem:ah_projection}
+  \lean{BMSZ.AC.TypeA.HomNull.image_projector, BMSZ.AC.TypeA.HomNull.range_commutes, BMSZ.AC.TypeA.HomNull.signed_projection}
+  \lean{BMSZ.AC.TypeA.HomNull.unitary_rotation, BMSZ.AC.TypeA.HomNull.rotation_blocks, BMSZ.AC.TypeA.HomNull.rotation_star}
+  \lean{BMSZ.AC.TypeA.HomNull.rotation_cancel, BMSZ.AC.TypeA.HomNull.rotation_image, BMSZ.AC.TypeA.HomNull.rotation_kernel}
+  \lean{BMSZ.AC.TypeA.HomNull.point_intertwines, BMSZ.AC.TypeA.HomNull.commutes_blocks, BMSZ.AC.TypeA.HomNull.range_idempotent}
+  \lean{BMSZ.AC.TypeA.HomNull.block_metric}
+  \leanok
+  If $AB=0$, there is a Hermitian idempotent $P$ on the smaller
+  space which respects the two signs, with $PB=B$ and $AP=0$.
+  For $\bar c c=1$, the matrix
+  \[
+          M=\bar c P+c(1-P)
+  \]
+  is block unitary and satisfies $AM=cA$ and $M^*B=cB$.
+  A block unitary preserves the signed Hermitian form.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the Euclidean orthogonal projector onto $\operatorname{im}B$.
+  It fixes the columns of $B$. If $CB=0$, each column of the
+  projector lies in $\ker C$, so $CP=0$. Apply this to $P-1$
+  and to $A$. For the sign condition let $D,E$ project onto the
+  positive axes of the smaller and larger spaces. The support of
+  $B$ gives $DB=BE$, hence $(PD-D)B=0$. Thus $PDP=DP$ and
+  taking adjoints gives $PDP=PD$. The off-block entries of $P$
+  vanish. The two orthogonal idempotents annihilate each other
+  and add to the identity. Multiplying out proves $M^*M=1$ and
+  the two scalar relations. Finally a block matrix commutes with
+  the diagonal signature matrix, so $M^* S M=S$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:ah_phase_lift}
+  \lean{BMSZ.AC.TypeA.HomNull.unindex_compact, BMSZ.AC.TypeA.HomNull.inverse_compact, BMSZ.AC.TypeA.HomNull.equal_column}
+  \lean{BMSZ.AC.TypeA.HomNull.unequal_column, BMSZ.AC.TypeA.HomNull.column_pull, BMSZ.AC.TypeA.HomNull.zero_product}
+  \lean{BMSZ.AC.TypeA.HomNull.realize_unitary, BMSZ.AC.TypeA.HomNull.scalar_coordinates, BMSZ.AC.TypeA.HomNull.compact_lift}
+  \lean{BMSZ.AC.TypeA.HomNull.reindex_lift}
+  \leanok
+  Every block unitary on the smaller axis is the projection of an
+  actual compact element. The inverse compact element projects to
+  its adjoint. Substitution on a point uses $M^{-1}B$ at the
+  equal-sign sites and $AM$ at the unequal-sign sites.
+  Vanishing of all larger moment pullbacks implies $AB=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reindex by the axis equivalence. Choose phase one in the ordinary
+  case and either square root of the nonzero determinant in the
+  covered case. The Euclidean unitary equation places the lift
+  in the compact subgroup. Undo the reindexing and use the
+  compact inverse identity. Substitution evaluates a generator
+  against a column, so its equal-sign column from $M^{-T}$
+  pairs with the entries of $B$ by the corresponding row of
+  $M^{-1}$. The other column pairs with an $A$ row by $M$.
+  All other terms vanish by block support. The last assertion
+  follows by separation by the full linear dual and injectivity
+  of the matrix-to-linear-map equivalence.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:ah_rotation}
+  \lean{BMSZ.AC.TypeA.HomNull.compact_rotation, BMSZ.AC.TypeA.HomNull.evaluation_scalar, BMSZ.AC.TypeA.HomNull.polynomial_rotation}
+  \leanok
+  Suppose $AB=0$. For every unit scalar $c$, one smaller compact
+  element sends the given point to $c$ times that point under the
+  untwisted polynomial substitution. For every positive $d$ one
+  may take $c^d\ne1$. This gives the null rotation in AH2 on either
+  sheet, including the case of a zero-dimensional space.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Lift the matrix of Lemma~\ref{lem:ah_projection} by
+  Lemma~\ref{lem:ah_phase_lift}. Its two point formulas give
+  $cB$ and $cA$ simultaneously. Evaluation of a substituted
+  polynomial is evaluation at the substituted point. For $d>0$
+  choose the phase $\exp(\pi i/d)$. Its $d$th power is $-1$.
+\end{proof}
+
+\begin{definition}
+  \label{def:ah_vacuum}
+  \lean{BMSZ.AC.TypeA.HomCompact.targetVacuum, BMSZ.AC.TypeA.HomCompact.sourceVacuum, BMSZ.AC.TypeA.HomCompact.vacuum}
+  \lean{BMSZ.AC.TypeA.HomCompact.smallTwist, BMSZ.AC.TypeA.HomCompact.onAxes, BMSZ.AC.TypeA.HomCompact.creationMatrix}
+  \leanok
+  On the larger factor take $(P,Q)=(\det g_+,\det g_-)$ and
+  $(a,b)=(r,t)$ in Definition~\ref{def:ah_phase}. On the smaller
+  factor take $(P,Q)=(\det h_-,\det h_+)$ and $(a,b)=(p,q)$.
+  Multiply these two characters and restrict the second to the
+  actual compact group for the small scalar twist. The creation
+  matrix is the product of the mixed row and column matrices after
+  simultaneous reindexing to the chosen axes.
+\end{definition}
