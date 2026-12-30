@@ -911,3 +911,8 @@ import CombUnipotent.LeviExtension.TotalLocalizationScalar
 import CombUnipotent.LeviExtension.TotalChartTower
 import CombUnipotent.LeviExtension.TotalChartComparison
 import CombUnipotent.LeviExtension.TotalChartRank
+import CombUnipotent.LeviExtension.TotalCharacterValue
+import CombUnipotent.LeviExtension.TotalCharacterParameter
+import CombUnipotent.LeviExtension.TotalCharacterCoordinate
+import CombUnipotent.LeviExtension.TotalCharacterCompatibility
+import CombUnipotent.LeviExtension.TotalPunctureRank

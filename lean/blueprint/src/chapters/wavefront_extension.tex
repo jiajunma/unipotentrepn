@@ -8685,3 +8685,29 @@ vacuum coordinate and its inverse.
   the two composite characters now gives the claim by the graph
   fibre rank comparison.
 \end{proof}
+
+\begin{lemma}[Evaluating the Laurent matrix at a graph point]
+  \label{lem:levi_total_puncture_rank}
+  \lean{BMSZ.Theory.LeviExtension.Effective.total_character_value, BMSZ.Theory.LeviExtension.Effective.total_character_parameter, BMSZ.Theory.LeviExtension.Effective.total_character_coordinate, BMSZ.Theory.LeviExtension.Effective.total_character_compatibility, BMSZ.Theory.LeviExtension.Effective.total_puncture_rank}
+  \leanok
+  Let \(B\) be the actual Laurent scalar algebra of \(u,c,d\) above
+  with \(cd=1\), and \(N\) a \(B\)-module. Extend a graph character
+  \(\psi:B\to F\) to \(\Omega\) by the field inclusion. Suppose it takes
+  complex scalars to their structural images, \(c\) to \(c_0\), and
+  each matrix coordinate \(\ell(u)\) to \(\ell(x)\). Then
+  \[
+   \dim_F(F\otimes_{B,\psi}N)
+   =\dim_\Omega(\Omega\otimes_{P,(x,c_0)}N).
+  \]
+  Here \(P\) acts on \(N\) through the given total coefficient map.
+  The statement uses finranks without a finiteness assumption.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the composite with the polynomial map on constants,
+  on the parameter variable and on each coordinate variable. The
+  three value conditions give evaluation at \((x,c_0)\) on these
+  generators, hence on every polynomial. Apply the graph rank formula
+  for the restricted module using the localization of the actual
+  scalar algebra at the image of the parameter.
+\end{proof}
