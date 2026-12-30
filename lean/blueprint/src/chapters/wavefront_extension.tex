@@ -7527,3 +7527,24 @@ vacuum coordinate and its inverse.
   sum with the vectors replaced by their coefficients. The zero
   function admits the empty support.
 \end{proof}
+
+\begin{lemma}[Covariance by Laurent degree]
+  \label{lem:levi_laurent_section_recover}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.laurent_section_covariance, BMSZ.Theory.LeviExtension.CompactBase.laurent_section_recover}
+  \leanok
+  Suppose $H$ lies in the Levi and $e$ carries its specified
+  operators on $W$ to the coefficientwise operators on $U$.
+  Each coefficient of a regular covariant is a regular covariant.
+  Conversely, insertion of a regular covariant into one Laurent
+  degree followed by $e^{-1}$ gives a regular covariant with values
+  in $W$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Coefficient extraction and single-degree insertion are linear,
+  hence preserve regularity. For extraction use the intertwining
+  identity at the given degree. For insertion apply $e$ to both
+  sides of the covariance equation and compare each degree. At
+  the chosen degree use covariance, and elsewhere use preservation
+  of zero. Then use injectivity of $e$.
+\end{proof}

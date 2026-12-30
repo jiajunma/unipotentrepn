@@ -606,3 +606,5 @@ import CombUnipotent.LeviExtension.SectionUnitResidual
 import CombUnipotent.LeviExtension.UnitGradingRelations
 import CombUnipotent.LeviExtension.LaurentSectionSupport
 import CombUnipotent.LeviExtension.LaurentSectionRegular
+import CombUnipotent.LeviExtension.LaurentSectionCovariance
+import CombUnipotent.LeviExtension.LaurentSectionRecover
