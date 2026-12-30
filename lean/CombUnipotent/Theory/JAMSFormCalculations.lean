@@ -117,4 +117,43 @@ theorem shifted_double_square (l r : ℤ) :
   rw [shifted_square l r]
   ring
 
+theorem first_half_sum {n : ℕ} (u : ℕ → ℂ) :
+    (∑ i : Fin n, if i.val < n / 2 then u i.val else 0) = ∑ i : Fin (n / 2), u i.val := by
+  rw [← Finset.sum_filter]
+  refine Finset.sum_bij
+    (fun i h ↦ (⟨i.val, (Finset.mem_filter.mp h).2⟩ : Fin (n / 2))) ?_ ?_ ?_ ?_
+  · intro i hi
+    exact Finset.mem_univ _
+  · intro i hi j hj he
+    exact Fin.ext (congrArg (fun x : Fin (n / 2) ↦ x.val) he)
+  · intro k hk
+    let i : Fin n := ⟨k.val, lt_of_lt_of_le k.isLt (Nat.div_le_self n 2)⟩
+    exact ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ _, k.isLt⟩, rfl⟩
+  · intro i hi
+    rfl
+
+theorem form_scalar_real (f : Family) (n : ℕ) (l : List ℤ) :
+    (formScalar f n l).re = (((∑ i : Fin (n / 2), (l.getD i.val 0) ^ 2 : ℤ) : ℝ) - ((∑ i : Fin
+      (n / 2), (f.twiceRho n i.val) ^ 2 : ℤ) : ℝ)) / 2 := by
+  rw [formScalar, Complex.div_ofNat_re, Complex.sub_re, Complex.intCast_re, Complex.intCast_re]
+
+theorem sum_reflected_halves {n : ℕ} (u : Fin n → ℂ) (hr : ∀ i, u i.rev = u i) (hz : ∀ i, i = i.rev
+    → u i = 0) :
+    (∑ i, u i) = 2 * ∑ i, if i.val < n / 2 then u i else 0 := by
+  let w : Fin n → ℂ := fun i ↦ if i.val < n / 2 then u i else 0
+  have hw : (∑ i : Fin n, w i.rev) = ∑ i : Fin n, w i :=
+    Equiv.sum_comp Fin.revPerm w
+  change (∑ i : Fin n, u i) = 2 * ∑ i : Fin n, w i
+  calc
+    (∑ i : Fin n, u i) = ∑ i : Fin n, (w i + w i.rev) := by
+      refine Finset.sum_congr rfl fun i _ ↦ ?_
+      simp only [w, first_half_iff, Fin.rev_rev, hr]
+      rcases lt_trichotomy i i.rev with h | h | h
+      · rw [if_pos h, if_neg (not_lt.mpr h.le), add_zero]
+      · rw [if_neg (not_lt.mpr (le_of_eq h.symm)),
+            if_neg (not_lt.mpr (le_of_eq h)), add_zero, hz i h]
+      · rw [if_neg (not_lt.mpr h.le), if_pos h, zero_add]
+    _ = 2 * ∑ i : Fin n, w i := by
+      rw [Finset.sum_add_distrib, hw, two_mul]
+
 end BMSZ.Theory.Paper.JAMS.Family
