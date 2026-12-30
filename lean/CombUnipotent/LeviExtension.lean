@@ -855,3 +855,10 @@ import CombUnipotent.LeviExtension.FibreTensorLift
 import CombUnipotent.LeviExtension.FibreTensorReverse
 import CombUnipotent.LeviExtension.FibreTensorEquivalence
 import CombUnipotent.LeviExtension.FibreRankBaseChange
+import CombUnipotent.LeviExtension.MiddlePointConstant
+import CombUnipotent.LeviExtension.MiddlePointMultiply
+import CombUnipotent.LeviExtension.RegularEndProduct
+import CombUnipotent.LeviExtension.RegularEndPower
+import CombUnipotent.LeviExtension.RegularEndNilpotent
+import CombUnipotent.LeviExtension.LeviPointPower
+import CombUnipotent.LeviExtension.LeviPointNilpotent

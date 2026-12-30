@@ -8525,3 +8525,14 @@ vacuum coordinate and its inverse.
   \leanok
   The class of $an$ is $\chi(a)[n]$ because $a-\chi(a)1$ lies in the kernel. Thus $n\mapsto1\otimes[n]$ is $A$-linear and gives the forward map. The complex linear map $n\mapsto1\otimes_A n$ kills every kernel multiple by balancing. Descend through the quotient and extend scalars. The two maps are inverse on pure tensors and hence everywhere. A complex basis extends to an $\Omega$-basis.
 \end{proof}
+
+\begin{lemma}[Nilpotence of translated middle points]
+  \label{lem:levi_middle_geometric_nilpotent}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.middle_point_constant, BMSZ.Theory.LeviExtension.CompactBase.middle_point_multiply, BMSZ.Theory.LeviExtension.CompactBase.regular_end_product, BMSZ.Theory.LeviExtension.CompactBase.regular_end_power, BMSZ.Theory.LeviExtension.CompactBase.regular_end_nilpotent, BMSZ.Theory.LeviExtension.CompactBase.levi_point_power, BMSZ.Theory.LeviExtension.CompactBase.levi_point_nilpotent}
+  \leanok
+  Let $A$ be a complex coefficient algebra on a set $G$, $\chi:A\to\Omega$ a character over a complex extension field and $W$ finite dimensional. Evaluation takes products and powers of regular endomorphism families to the corresponding products and powers. In particular if $e$ is nilpotent and $g\mapsto r_g e r_g^{-1}$ is regular for linear automorphisms $r_g$ of $W$, the corresponding geometric translate of $1\otimes e$ is nilpotent.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Fix the right factor. For constant left factors apply regularity and evaluation under postcomposition with left multiplication. Pass to sums and scalar multiples by induction in the span of constants over $A$, retaining regularity of the product. The identity evaluates to the identity. Induct on the exponent. Conjugation preserves powers, so the same nilpotence exponent works on the whole family and after evaluation.
+\end{proof}
