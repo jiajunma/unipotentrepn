@@ -91,6 +91,7 @@ are three different measures of progress.
 | [#556](https://github.com/jiajunma/unipotentrepn/issues/556) | Proved for compact images | [The common finite piece](../../CombUnipotent/Theory/JAMSFiniteCompactPiece.lean) is stable under the compact action and every weak generator with flow in that image. The ordinary unitary application is in #559. |
 | [#591](https://github.com/jiajunma/unipotentrepn/issues/591) | Proved for compact images | [Averaging a dual weight](../../CombUnipotent/Theory/JAMSCompactWeight.lean) gives a nonzero continuous positive semidefinite form and the compact skew equations. Applying it to the block weights remains in #598. |
 | [#622](https://github.com/jiajunma/unipotentrepn/issues/622) | Proved for weak flows and weights with the stated translation bound | [The product rule](../../CombUnipotent/Theory/JAMSWeakFormDerivative.lean) and [the weighted Haar estimate](../../CombUnipotent/Theory/JAMSWeightedDerivative.lean) use only continuous orbits and compactly supported tests. The application to the successive forms remains in #624. |
+| [#623](https://github.com/jiajunma/unipotentrepn/issues/623) | Proved | [A common decay weight](../../CombUnipotent/Theory/JAMSDecayWeight.lean) works on both signed groups with arbitrary block sizes, using the two-sided projection, the actual phase, and the reindexed height. The weighted integral of the successive forms is a separate estimate. |
 | [#557](https://github.com/jiajunma/unipotentrepn/issues/557) | Proved with both returns explicit | [The shifted product obstruction](../../CombUnipotent/Theory/JAMSOrdinaryPair.lean) rules out a nonzero finite subspace stable under A, E and F. The ordinary group application is in #559. |
 | [#590](https://github.com/jiajunma/unipotentrepn/issues/590) | Proved under the shifted minors | [The block polynomials](../../CombUnipotent/Theory/JAMSBlockCasimir.lean) give the compact Casimir and ordered opposite product for arbitrary block sizes. The application to dual weights is in #595. |
 | [#595](https://github.com/jiajunma/unipotentrepn/issues/595) | Proved with explicit matrix and form hypotheses | [Dual weight descent](../../CombUnipotent/Theory/JAMSExtremalWeight.lean) reaches an endpoint and gives vanishing in the appropriate off-block direction. The application to genuine actions is in #598. |
@@ -334,6 +335,27 @@ are unconditional. The representation count requires the hypotheses of C-2.27.
 The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
+
+### A common weight on the two signed groups
+
+In #623 the full group is closed in the product of matrix and
+scalar units. The phase belongs to the unit circle, and evaluation
+of the two regular operators at the identity recovers the projected
+matrix and its inverse. The proper graph gives a single positive
+inverse power with compact positive superlevels. The same exponent
+controls the squared reindexed height of the prescribed order and
+all relative estimates for a finite family of signed exponential
+lines. Both phases and empty blocks are included. The bound on
+the successive forms is the separate assertion of #624.
+
+At `5341af263217`, GJDW1 covered 66 theorems and two definitions
+in eight modules. Job 4902282 replayed all 68 declarations without
+replay cache hits and with only the standard three axioms.
+Job 4902272 checked the chapter and the closure of the targets.
+The registration class was absent from the 1,656 imported modules
+with 36,914 audited declarations. Strict coverage reached all
+13,159 library modules. Job 4902312 checked the 1,658 input files
+and the attribution of all proof bodies.
 
 ### Two exclusions at the dual parameter [N−1,1]
 
@@ -1856,7 +1878,8 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS37 | 8df424279a | 8 | 20 | Single-axis reduction and faithful operators. Identify the special locus via the closed limit after an operator change. The application to the actual coordinate map remains. Formal Geyser 908199644617837e8a1f0877 returned four drafts at peak four. Two passed directly and two were repaired before replay. Fresh worker 4896865, paired sources 4896881, ledger 4896902. |
 | RS40 | 9d8fa667d2 | 3 | 13 | The regular scalar on the faithful torsion-free first fibre and its specialization maps, with finite generation over a coordinate algebra representing the scaled generators. Fresh worker 4897013, paired sources 4897030, ledger 4897151. |
 | RS41 | 7486811ca5 | 5 | 6 | The closed zero slice of the punctured first support is exactly the iterated support at every character. The proof constructs the commuting slice and scalar operators from scaled brackets, compact lowering and finite generation. Fresh worker 4897013, paired sources 4897150, ledger 4897153. |
-| JHD1 | f667e88604 | 8 | 21 | JAMS (2.2), #622 for #321. The weak flow derivative of a continuous positive semidefinite form and the left derivative estimate for each positive cutoff. No global integrability of the coefficient is required. The signed group weight and the resulting polynomial bound remain in #623 and #624. Fresh jobs 4897110, 4897178 and 4897231. No import of registered assumptions. Ledger 4897258. |
+| JHD1 | f667e88604 | 8 | 21 | JAMS (2.2), #622 for #321. The weak flow derivative of a continuous positive semidefinite form and the left derivative estimate for each positive cutoff. No global integrability of the coefficient is required. Issue #623 supplies the signed group weight. The resulting polynomial bound is treated in #624. Fresh jobs 4897110, 4897178 and 4897231. No import of registered assumptions. Ledger 4897258. |
+| GJDW1 | 5341af263217 | 8 | 68 | Properness from the two-sided action on matrices and compact phase, domination of the height and an integrable inverse power with a relative estimate uniform on each finite set of signed lines. Fresh job 4902282, request 5e218221b881405d8f24bcd60fb067d4. |
 | JDP1 | 2697dc70fd | 6 | 8 | The independent first degree and forward sign on all normalized moments, with cancellation of any nonzero left factor. Only the Factors interface retains VermaNumbers here. Formal Geyser jobs 4897005 and 4897026 received four replies at peak four. Three terms passed and one was repaired. Fresh worker 4897069, paired sources 4897107, ledger 4897155. |
 | JDP1A | 25fdf5b147 | 1 | 3 | Remove the VermaNumbers argument from factor_sign_iff. Replay its new statement and both other declarations in the same module because the import now uses the independent degree. The reverse implication and existence are separate. Fresh worker 4897235, paired sources 4897256, ledger 4897282. |
 | RS43 | fbccc55364 | 2 | 4 | Transfer annihilator powers between good filtrations and compare each support with the torsion-free Laurent reduction. The application requires the stated localized module identification and finiteness. Fresh worker 4897168, paired sources 4897194, ledger 4897221. |
