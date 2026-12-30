@@ -94,6 +94,7 @@ are three different measures of progress.
 | [#557](https://github.com/jiajunma/unipotentrepn/issues/557) | Proved with both returns explicit | [The shifted product obstruction](../../CombUnipotent/Theory/JAMSOrdinaryPair.lean) rules out a nonzero finite subspace stable under A, E and F. The ordinary group application is in #559. |
 | [#590](https://github.com/jiajunma/unipotentrepn/issues/590) | Proved under the shifted minors | [The block polynomials](../../CombUnipotent/Theory/JAMSBlockCasimir.lean) give the compact Casimir and ordered opposite product for arbitrary block sizes. The application to dual weights is in #595. |
 | [#595](https://github.com/jiajunma/unipotentrepn/issues/595) | Proved with explicit matrix and form hypotheses | [Dual weight descent](../../CombUnipotent/Theory/JAMSExtremalWeight.lean) reaches an endpoint and gives vanishing in the appropriate off-block direction. The application to genuine actions is in #598. |
+| [#621](https://github.com/jiajunma/unipotentrepn/issues/621) | Proved | [The normalized forms](../../CombUnipotent/Theory/JAMSSuccessiveForms.lean) satisfy the two compact adjoints and the cross relation at every positive level. The proof takes the starting form explicitly and leaves the sum and the passage to the group to the subsequent steps. |
 | [#558](https://github.com/jiajunma/unipotentrepn/issues/558) | Proved on the original ordinary group | [Two same-sign coordinates](../../CombUnipotent/Theory/JAMSOrdinaryCompactPair.lean) give four weak compact directions for every signature of total size at least three, including definite signatures. Both coordinate circles return at two pi. |
 | [#592](https://github.com/jiajunma/unipotentrepn/issues/592) | Proved in every signature | [The first block circle](../../CombUnipotent/Theory/JAMSUnitaryBlockMode.lean) gives a nonzero continuous dual weight for the first block trace, including on the determinant cover. The extremal form remains in #598. |
 | [#322](https://github.com/jiajunma/unipotentrepn/issues/322) | Real rank zero proved | [Theorem 2.1 on compact classical groups](../../CombUnipotent/Theory/JAMSClassicalCompact.lean) includes every valid signature of real rank zero, all admitted partitions, the low-dimensional D* case and the metaplectic test (#354). The remaining classical statement concerns exactly the signatures of positive real rank. |
@@ -331,6 +332,29 @@ are unconditional. The representation count requires the hypotheses of C-2.27.
 The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
+
+### Successive forms for the two block orders
+
+Issue #621 starts from a continuous positive semidefinite form at
+weight max(p,q)/2 with the compact adjoints and the specified
+vanishing. In `Minimal.successive_forms` all levels have the two
+compact adjoints. The ordered product gives the difference of the
+two normalization factors in the bracket term. The cross adjoint
+includes the first step, where the other term vanishes. Reversing
+the slots uses Hermitian symmetry. The statement allows empty
+blocks. The initial form, convergence and integration to the group
+remain separate steps for #321.
+
+At `5f2e7914ab7f`, batch GJSF1 replayed 72 theorems and five
+definitions in nine modules in job 4901631. All replay cache hits
+were false and the axioms lay in the standard three. At
+`d00f5bb2e1be`, job 4901668 checked the chapter and declarations,
+found no `LocalAssumptions` registration in the imported environment
+and audited 37,297 declarations in 1,722 modules. Job 4901689
+matched the 1,724 input files and all proof bodies with the
+reviewed commits. Integration at `da4cab316f98` left these inputs
+unchanged. Job 4901811 checked the chapter references and strict
+import coverage of all 13,145 library modules after integration.
 
 ### Transfer of the shifted minors
 
@@ -1797,6 +1821,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | JBP1 | de2a5c2a8d | 5 | 22 | JAMS (2.2), #592 for #321. Lift the first block at double speed with the actual determinant phase. The trace commutes with the full compact part and has a half-integral dual weight in every signature. The extremal form still requires #595 and #598. Fresh job 4896653. No imports of registered assumptions. Ledger 4896758. |
 | JDC2 | 31cad09765 | 14 | 24 | Counting v4 3.13(ii) iff (iii) and 3.15 with coherent signs, for all allowed lattices and every coset, including a missing wall. Construct the full-lattice test point, prove its exact stabilizer and compare all surviving columns. The polynomial criterion (i) is separate. Rechecked the early wall lemmas because the imported LocalAssumptions changed. Fresh worker 4896756, paired sources 4896883, ledger 4896907. |
 | JWG1 | cbbe4c99cf | 12 | 36 | JAMS (2.2), #595 for #321. For two disjoint blocks of total size at least three with opposite traces, prove the gap from compact adjoints, positivity and shifted minors. Continuous matrix entries with the usual brackets allow descent to a nonzero endpoint functional in one of the two orientations. The special action inputs remain in #598. Fresh job 4896880. No import of registered assumptions. Ledger 4896928. |
+| GJSF1 | 5f2e7914ab7f | 9 | 77 | The block weights, positive factors, compact cancellations, ordered commutator and recursion of the cross adjoint from the initial form, including the first step. Fresh job 4901631, request 54d5c698ee1246a99d93426857cb7ca7. |
 | RS34 | f1a005d77a | 7 | 7 | Recover the good filtration from graded Laurent localization and finite generation over the Lie and parameter algebra. Establish finite support and the homogeneous image from polynomial projections. Formal Geyser 4896440 and 4896467 produced four replies with peak four. The generated-algebra induction needed its explicit motive. The identification on the punctured axis remains a hypothesis. Fresh worker 4896510, paired sources 4896572, ledger 4896631. |
 | RS34V | fe8c971c39 | 2 | 2 | The removal of smoothFinite changed LocalAssumptions among transitive dependencies. Rechecked the two affected Laurent criteria. Fresh worker 4896685, paired sources 4896747, ledger 4896921. |
 | RS35 | db0c3d9845 | 4 | 4 | Both covering groups and all good filtrations. Convert the common class on the actual support into the original and target bundle cycles. The Laurent module and first lattice are provided separately. Fresh review of the valuation lemmas after the imported smooth registry changed. Fresh worker 4896685, paired sources 4896779, ledger 4896920. |
