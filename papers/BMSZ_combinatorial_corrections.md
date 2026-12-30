@@ -31,7 +31,7 @@ The [combined errata](BMSZ_correction.pdf) ([TeX](BMSZ_correction.tex)) can be r
 | Counting proof of Proposition 7.4 | The count for the quaternionic general linear group | Cite Proposition 7.2 as well |
 | Counting §6.1, pp. 40–42 | The orientations in (6.4)–(6.7) and the direct sum in (6.13) | Before (6.4), write the top-degree pairing as $\det[\langle u_i,v_{m+1-j}\rangle]$, $m=\dim V$. For $m=2n$ with $n$ odd, the original formula gives the orientation in (6.7) self-pairing $-1$ |
 | Counting §6.2, pp. 43–44 | (6.14)–(6.18) and all counts | After (6.15), the bad rows of $A^{\mathbb R}$ retain the parity of the original rank. Add $\widetilde A$ for odd $n$ to the first entry of both lattice coset tables |
-| Counting Proposition 8.2, p. 53 | The entire type $D$ term is restricted to $W'_{n_g}$ at the end | Change $W'_c$ to $W_c$ |
+| Counting Proposition 8.2, p. 53 | The entire type $D$ term is restricted to $W'_{n_g}$ at the end | Change $W'_c$ to $W_c$. See the [proof through Theorem 2.27](BMSZ_counting_D.pdf) |
 | Counting §8.2, p. 53 | The lists of real and imaginary roots | Add $\pm e_i\pm e_j$ ($2t<i<j\le 2t+a$) to the real roots and write the imaginary short roots as $\pm e_k$. The real Weyl group and sign formula are unchanged |
 | Counting §8.2, p. 54 | The summation indices in Propositions 8.1, 8.2 | Add $n_b-c-d\le 2t$ to the range of $(c,d)$ |
 | Counting §§8.1–8.4 | (6.5), (6.7), (8.2), (8.4), (8.8) and (8.10) | When inducing directly to $W'$ in Propositions 8.1, 8.2 and (8.16), conjugate the embedding of $H_t$ by $(1,-1)^t$. When $|\sigma|=t>0$, define I by the component containing $\eta$ under this embedding. Take the trivial representation in rank zero. Choose nonnegative coordinates in (8.5) and use it only in the diagonal case |
@@ -367,6 +367,12 @@ The tables above and the orbit classification are inputs from the literature.
 For the six types, [under the matching conditions between classical type labels and orbit truncation](../lean/CombUnipotent/Continuation/Matching.lean),
 multiplicity one follows independently. The exceptional type counterexamples require no changes to the program that counts using these labels.
 
+**Type D at $\nu=\check h/2$.** The [wall calculation](BMSZ_counting_D.pdf#page=3) proves JEMS (3.14), v4 (3.24),
+for $\sigma\in\operatorname{Irr}_{\overline{\mathcal O_\nu}}(W(\Lambda))$ without assuming (3.13).
+Among labels with a nonzero fixed space the orbit bound selects those with maximal Lusztig $a$-value.
+Each selected ordered pair has a unique Pieri chain. On the integral block the first column excludes the reverse order.
+On the half-integral block the two constituents of the equal pair share a total fixed dimension of one.
+
 **The translation condition on page 32 of Counting.** Once $\mathfrak b'$ is fixed, the difference of the differentials is
 $$
 d\Gamma_{\nu+\beta}-d\Gamma_\nu
@@ -399,10 +405,12 @@ Adding $n_b-c-d\le 2t$ is precisely what ensures that both exponents are nonnega
 $t=t_1+t_2$ and $a=c+d+a_g$, see
 [CartanB.lean](../lean/CombUnipotent/CountingProof/CartanB.lean).
 
-**The inducing subgroup in type D in Proposition 8.2 on page 53.** The dual zero orbit of $\mathrm{SO}(4,4)$
-$(1^8)$ indeed gives **9** in the printed formula. Under the real Cartan parametrization in the original text, the stabilizer formula in Theorem 4.5 gives **8**,
-and the painting recurrence also gives **8**. The discrepancy comes from the trivial character of the component group of the maximally split Cartan.
-Proposition 8.2 is in §8.1. The immediately following §8.2 works out only type B.
+**The inducing subgroup in type D in Proposition 8.2 on page 53 (JEMS p. 73).**
+The determinant imposes one condition across all blocks. The [proof for arbitrary rank](BMSZ_counting_D.pdf)
+([TeX](BMSZ_counting_D.tex)) derives the stabilizer and its character from Definition 4.2 and Theorem 4.5,
+including the two orientations when the inducing subgroup lies in the even subgroup.
+The [signature calculation](BMSZ_counting_D.pdf#page=6) then gives Proposition 8.6, Corollary 8.7 and
+the original type $D$ formula of Theorem 2.27.
 
 In the good parity part of the proposition, write $n=n_g$, let $(p_g,q_g)$ be the remaining signature and take the full determinant-one group
 $\mathrm{SO}(p_g,q_g)$. In type D one has $\Lambda_g=\mathbb Z^n$ and $W_g=W'_n$.
@@ -456,6 +464,13 @@ $$
 The condition that the number of sign changes be even is imposed only once. If there is an unpaired coordinate, the full inducing subgroup contains an element with an odd number of sign changes,
 so induction followed by restriction equals direct induction from the intersection above. If all coordinates at positive rank form complex pairs, restriction retains
 the contributions of [both conjugate embeddings](../lean/CombUnipotent/Specht/CartanRestrictionD.lean).
+Write $K$ and $\chi$ for the corrected inducing subgroup and character above.
+For $c>0$ the printed subgroup is $\ker(\epsilon_c|_K)$, where $\epsilon_c$ is the product of the signs on the $c$ coordinates.
+By induction in stages the printed term contains the corrected term plus
+$\left.\operatorname{Ind}_K^{W_n}(\chi\epsilon_c)\right|_{W'_n}$.
+This moves the horizontal $c$-strip to the right diagram. The [criterion for each signature](BMSZ_counting_D.pdf#page=8)
+determines exactly when this extra term contributes to the count after summing over the Cartans and the retained labels.
+
 For the maximally split Cartan, the orbit sizes are $\binom nc$, totaling $2^n$.
 The printed formula doubles the dimension of each term with $c>0$, so the [sum of the dimensions](../lean/CombUnipotent/Specht/SplitDimension.lean)
 becomes $2^{n+1}-1$.
@@ -475,9 +490,11 @@ Thus the [original formula and the direct orbit sum](../lean/CombUnipotent/Spech
 
 Independently, the [signature recurrence](../lean/CombUnipotent/CountingProof/SplitZero.lean) gives the actual paintings the
 signature polynomial $n(xy)^{n-1}(x+y)^2$. The coefficients at $(n,n)$ of the three classes of tail terms are $1,n,n-1$, respectively.
-Lean has verified the matrix normalizer for the given real structure, the action on split signs and the finite group multiplicity computations.
-The conjugacy classification of real Cartan subgroups, the topological component group and the identification of parameters in Definition 4.2, as well as Theorem 4.5,
-The link between (7.2) and the representation count remains an external input.
+Lean has verified the matrix normalizer for the given real structure, the action on split signs and the finite group multiplicity computations above.
+The [paper proof](BMSZ_counting_D.pdf) uses the real Cartan classification, the topological component group,
+the identification of parameters in Definition 4.2, Theorem 4.5 and the wall comparison.
+Their full identification with the coherent continuation and representation count in Lean remains open in
+[#14](https://github.com/jiajunma/unipotentrepn/issues/14).
 
 **The two constituents of an equal bipartition.** If $|\sigma|=r>0$, then $\sigma$ labels a representation of
 $S_r$ and cannot serve as an input for $S_{2r}$ in the printed formula on page 55.
