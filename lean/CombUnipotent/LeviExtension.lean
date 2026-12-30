@@ -1120,3 +1120,7 @@ import CombUnipotent.LeviExtension.CartanTermShape
 import CombUnipotent.LeviExtension.CartanTermGraphs
 import CombUnipotent.LeviExtension.CartanTermCardinal
 import CombUnipotent.LeviExtension.CartanTermCoefficient
+import CombUnipotent.LeviExtension.SignedFibreRank
+import CombUnipotent.LeviExtension.SignedFibreSum
+import CombUnipotent.LeviExtension.SignedFibreSource
+import CombUnipotent.LeviExtension.SignedFibreZero
