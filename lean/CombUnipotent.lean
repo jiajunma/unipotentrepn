@@ -3964,6 +3964,12 @@ import CombUnipotent.Annihilator.DescentColumns
 import CombUnipotent.Annihilator.DescentRight
 import CombUnipotent.Annihilator.DescentCoherent
 import CombUnipotent.Annihilator.DescentEvaluation
+import CombUnipotent.Annihilator.DescentMoment
+import CombUnipotent.Annihilator.DescentAction
+import CombUnipotent.Annihilator.DescentLeast
+import CombUnipotent.Annihilator.DescentFactor
+import CombUnipotent.Annihilator.DescentMinimal
+import CombUnipotent.Annihilator.DescentPolynomial
 import CombUnipotent.Annihilator.RealCut
 import CombUnipotent.Annihilator.Localized
 import CombUnipotent.Annihilator.WallOrder
