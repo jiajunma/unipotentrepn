@@ -105,6 +105,7 @@ are three different measures of progress.
 | [#397](https://github.com/jiajunma/unipotentrepn/issues/397) | Proved for every type A partition | [The squared length of the sorted neutral parameter](../../CombUnipotent/Theory/JAMSNeutralSquare.lean) equals the squared length of twice rho precisely for the empty list and the single rows. It is strictly smaller for every multirow partition. |
 | [#518](https://github.com/jiajunma/unipotentrepn/issues/518) | Conditional identity and proved sign | [The compact sum](../../CombUnipotent/Theory/JAMSCompactScalar.lean) acts by the specified scalar under explicit minor equations. Its real part is positive for [2m−1,1]. The minors and paths are supplied by #516 and #519. |
 | [#515](https://github.com/jiajunma/unipotentrepn/issues/515) | Proved for the auxiliary module | [The cyclic ideal](../../CombUnipotent/Theory/JAMSMonomialIdeal.lean) is proper and contains every shifted minor. The parameter is ordered with the singleton first. Transfer to special actions is in #516. |
+| [#516](https://github.com/jiajunma/unipotentrepn/issues/516) | Proved | [The shifted minor identity](../../CombUnipotent/Theory/JAMSMinorTransfer.lean) holds for every action satisfying the type A annihilator test at [N−1,1] in size N ≥ 2. It holds on the entire space, including for N = 2 and odd N. |
 | [#519](https://github.com/jiajunma/unipotentrepn/issues/519) | Proved for every quaternionic size | [The two skew families](../../CombUnipotent/Theory/JAMSQuaternionCompact.lean) are velocities of paths preserving a common compact set by right translation. Together with #516, these give the inputs needed for #520. |
 | [#398](https://github.com/jiajunma/unipotentrepn/issues/398) | Proved on all four type A rows | [The finite-dimensional criterion](../../CombUnipotent/Theory/JAMSFiniteCriterion.lean) characterizes the existence of a nonzero finite-dimensional Lie subspace. Every multirow special action is infinite-dimensional. Both unitary phases retain the required genuineness. |
 | [#424](https://github.com/jiajunma/unipotentrepn/issues/424) | Proved for the stated scalar equations | [Affine asymptotics](../../CombUnipotent/Theory/JAMSRadialEstimate.lean) hold with a common growth exponent. [Nonvanishing](../../CombUnipotent/Theory/JAMSRadialMode.lean) uses the singular equation only for positive times. The representation supplies the equations in #427 and #428. |
@@ -329,6 +330,28 @@ are unconditional. The representation count requires the hypotheses of C-2.27.
 The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
+
+### Transfer of the shifted minors
+
+In #516 the singleton-first list and the prescribed doubled list at
+[N−1,1] have the same full central character, including the repeated
+zero for even N. The annihilator of the cyclic span lies below the
+maximal ideal for this character. Theorem `Minimal.killed_minor`
+therefore gives the shifted equations on the given module for every
+N ≥ 2. The argument uses only the annihilator test on a nonzero
+space. The applications to the quaternionic and signed unitary
+groups are separate steps in #320 and #321.
+
+Batch GJMK1 at `a1c31a63f133` covers 48 theorems in five modules.
+Job 4900514 replayed every module without a replay cache hit.
+All axioms belonged to the standard three. At `762149826a38`,
+job 4900515 checked the statements and chapter, traced each target
+against all 49 fields of `LocalAssumptions` with no dependencies
+and audited 94,749 declarations in 6,037 imported modules. Strict
+coverage reached all 13,122 library modules. After the attribution
+checker learned the exact `JAMS.Minimal` namespace in `16b57a4476c0`,
+job 4900559 matched the same 6,039 input files and all 48 proof
+bodies to the reviewed sources and commits.
 
 ### Lie subquotients and finite classical pieces
 
@@ -1750,6 +1773,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS33 | f62b64ce37 | 7 | 9 | Realize the symbol on the actual iterated quotient with the given descended coordinates and compact operators. The Laurent map must be graded, bounded, exhaustive, have finite sums and allow power clearing. Projection worker 4896322. Fresh worker 4896395, paired sources 4896474, ledger 4896487. |
 | JBC1 | 64b28c3569 | 4 | 13 | JAMS (2.2), #590 for #321. The two block polynomials in any unital complex algebra satisfying the shifted minors, including empty blocks. The opposite product uses disjoint blocks with opposite traces. The differential and weight gap remain in #516 and #595. Fresh job 4896571. No import of registered assumptions. Ledger 4896627. |
 | JMI1 | 9f221ad142 | 14 | 76 | JAMS (2.1)–(2.2), #515 for #320 and #321. Formal monomials and the half-shifted linear action. The nonzero cyclic vector satisfies the Verma relations for the singleton followed by the long row. Its proper annihilator contains every shifted minor. Transfer remains in #516. Fresh jobs 4895796, 4895932 and 4896015. Six upstream changes led to an initial repeat of the last four declarations. After a second upstream change the final four were checked with the cyclic annihilator defined directly to remove the dependency on the registered assumptions. The other 72 declarations retain their original evidence. Ledger 4896686. |
+| GJMK1 | a1c31a63f133 | 5 | 48 | The permutation with all multiplicities, kernel of the full center, cyclic annihilator and all shifted minor equations on the original action. Fresh job 4900514, request c4aa3294f25d4f4f9aa1c0b65f07d137. |
 | JCW1 | 1353c280eb | 4 | 9 | JAMS (2.2), #591 for #321. For a jointly continuous compact action, average a nonzero continuous dual weight of a commuting operator. Prove the compact skew equations by weak differentiation. The form need only be semidefinite. The full group assertion remains open. Fresh job 4896707. No imports of registered assumptions. Ledger 4896727. |
 | JBP1 | de2a5c2a8d | 5 | 22 | JAMS (2.2), #592 for #321. Lift the first block at double speed with the actual determinant phase. The trace commutes with the full compact part and has a half-integral dual weight in every signature. The extremal form still requires #595 and #598. Fresh job 4896653. No imports of registered assumptions. Ledger 4896758. |
 | JDC2 | 31cad09765 | 14 | 24 | Counting v4 3.13(ii) iff (iii) and 3.15 with coherent signs, for all allowed lattices and every coset, including a missing wall. Construct the full-lattice test point, prove its exact stabilizer and compare all surviving columns. The polynomial criterion (i) is separate. Rechecked the early wall lemmas because the imported LocalAssumptions changed. Fresh worker 4896756, paired sources 4896883, ledger 4896907. |
