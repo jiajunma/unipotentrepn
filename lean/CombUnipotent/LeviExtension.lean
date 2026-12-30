@@ -670,3 +670,7 @@ import CombUnipotent.LeviExtension.LaurentCovariantStable
 import CombUnipotent.LeviExtension.LaurentOrbitOperatorValue
 import CombUnipotent.LeviExtension.LaurentActionParameter
 import CombUnipotent.LeviExtension.SectionExtendedIntertwine
+import CombUnipotent.LeviExtension.LaurentActionScalar
+import CombUnipotent.LeviExtension.SectionExtendedScalar
+import CombUnipotent.LeviExtension.LaurentUnitScalarValue
+import CombUnipotent.LeviExtension.SectionExtendedOperator
