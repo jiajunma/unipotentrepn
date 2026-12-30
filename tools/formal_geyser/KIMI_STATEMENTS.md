@@ -16,6 +16,8 @@ Correct any discrepancy before returning it. Check the following items.
 2. Copy Lean identifiers from the supplied declarations with the same case
    and qualification. For the point fibre of an ideal layer, use `Fibre`,
    as in `OrbitRanks.weak`. A field named `fibre` has a different meaning.
+   For a submodule `J : Submodule A N`, write the quotient type as
+   `N ⧸ J`. The lemmas in `Submodule.Quotient` use this quotient.
    Check the namespace where a symbol was declared. For example, the
    `power` in `OrbitRanks.reads` is `Moment.power`. When a receipt is
    requested, cite an identifier present in both the supplied context
