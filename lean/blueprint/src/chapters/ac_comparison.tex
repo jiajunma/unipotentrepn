@@ -1983,6 +1983,130 @@ of the punctured commutative action.
   map. No injectivity of the unreduced map on the special fibre is used.
 \end{proof}
 
+\begin{lemma}[Forgetting all ideal layers]
+  \label{lem:ac_rees_weak_layers}
+  \lean{BMSZ.AC.Rees.sum_atOrbit, BMSZ.AC.Rees.weak_layerClass, BMSZ.AC.Rees.weak_table_sum}
+  \lean{BMSZ.AC.Rees.reads_of_value, BMSZ.AC.Rees.reads_iff_of_reads, BMSZ.AC.Rees.weak_of_layers, BMSZ.AC.Rees.mixed_reads}
+  \leanok
+  \uses{thm:ac_rees_layers,lem:reflection_rank_read}
+  Let $J$ define a containing partition closure and let $J^mE=0$ for a
+  Noetherian symbol module $E$. Suppose the projection of $z$ on each
+  open orbit is the sum of the stabilizer classes of the point fibres
+  of $J^nE/J^{n+1}E$ for $0\le n<m$, for the given compatible rational
+  action. Then the weak image of $z$ reads $E$. This applies in
+  particular to the mixed class of a valid action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each power submodule is finitely generated, hence each quotient is
+  finite. The orbit projections sum to the identity on bundle generators
+  and therefore on virtual classes. Apply the additive weak map to this
+  sum and then to the layer sums. A single orbit class gives its fibre
+  dimension at the underlying signed diagram. Collect the terms at each
+  representative and sum over the orbit table. This is precisely the
+  rank formula, also for an empty sum. Increasing the killing power adds
+  zero layers, which proves uniqueness. For a valid action the power
+  and the projection formulas are supplied by the mixed class construction.
+\end{proof}
+
+\begin{definition}[A common reading of the two reductions]
+  \label{def:ac_rees_weak_axes}
+  \lean{BMSZ.AC.Rees.fibreReads, BMSZ.AC.Rees.weakAgreement, BMSZ.AC.Rees.weakComparison}
+  \leanok
+  \uses{def:ac_rees_cycle_comparison}
+  Read a reduction as a polynomial module via its symbol map. Require
+  the two stabilizer classes to forget to a common cycle and this cycle
+  to be the unique reading of either reduction and of the graded module
+  of every good filtration. The strengthened comparison adds this
+  requirement on each containing shape to
+  Definition~\ref{def:ac_rees_cycle_comparison}, using all the same
+  witnesses.
+\end{definition}
+
+\begin{theorem}[Both axes give the same weak cycle]
+  \label{thm:ac_rees_weak_axes}
+  \lean{BMSZ.AC.Rees.realizes_reads, BMSZ.AC.Rees.fibreReads_iff_of_reads, BMSZ.AC.Rees.weak_eq_of_realizes}
+  \lean{BMSZ.AC.Rees.weak_on_shape, BMSZ.AC.Rees.weak_of_cycleComparison}
+  \leanok
+  \uses{lem:ac_rees_weak_layers,def:ac_rees_weak_axes}
+  The comparison of classes implies the strengthened comparison on
+  the two reductions of the given module.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The realization at either reduction supplies the layer formula of
+  Lemma~\ref{lem:ac_rees_weak_layers}. Two actions on one reduction
+  give equal weak images by uniqueness. Apply this to the original and
+  dual covers on the first reduction, then use the common original
+  class on the second. For each good filtration its valid mixed class
+  equals this same class. Keep the given algebra, its generators, both
+  support comparisons, the punctured criterion and the bundle identities.
+\end{proof}
+
+\begin{theorem}[Weak reading from the affine family]
+  \label{thm:ac_rees_affine_weak}
+  \lean{BMSZ.Theory.LeviExtension.LocalEvaluation.weak_of_affine_family}
+  \leanok
+  \uses{thm:hw_cycle_of_affine_family,thm:ac_rees_weak_axes}
+  Under all the affine action, block and symbol hypotheses of
+  Theorem~\ref{thm:hw_cycle_of_affine_family}, the local fibre has
+  finite length and the stable graded lattice with both block conditions
+  can be taken to satisfy the strengthened comparison.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Keep the lattice and all the operators given by that theorem. Apply
+  Theorem~\ref{thm:ac_rees_weak_axes} to its last conclusion.
+\end{proof}
+
+\begin{lemma}[Induced filtration on an image]
+  \label{lem:ac_rees_weak_image}
+  \lean{BMSZ.AC.Rees.good_image, BMSZ.AC.Rees.reads_image}
+  \leanok
+  \uses{lem:star_rank_transfer}
+  A linear map from a Harish-Chandra module to a continuous model
+  takes a good filtration to a good filtration if it intertwines the
+  coordinate operators with a differential, intertwines the restricted
+  compact action and reaches every compact-finite vector. An injective
+  image intertwining the coordinate operators preserves the weak reading.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The image pieces are finite dimensional and compact stable. Every
+  compact-finite vector lifts into some piece. The image differential
+  gives the prescribed action. The graded map onto the image is
+  surjective, which proves finiteness. For an injection, a preimage
+  of a vector in the previous piece already lies in the previous piece.
+  The graded map is therefore a polynomial module isomorphism. It
+  transports the powers, the layers and the point fibres.
+\end{proof}
+
+\begin{theorem}[Comparison with the actual weak assignment]
+  \label{thm:ac_rees_actual}
+  \lean{BMSZ.AC.Rees.actual_of_graded, BMSZ.AC.Rees.actual_iff_reductions}
+  \leanok
+  \uses{lem:ac_rees_weak_image,thm:ac_rees_weak_axes,prop:family_recognition}
+  Assume a continuous genuine representation on a complex Fr\'echet
+  space, the injection of Lemma~\ref{lem:ac_rees_weak_image} and a good
+  filtration of the algebraic module. Require the prescribed Lie
+  directions to intertwine with the differential. A reading of the
+  algebraic graded module is then the actual weak cycle. In the
+  strengthened comparison both cover conventions give that cycle.
+  The weak assignment is equivalent to the reading of either reduction
+  and of any good filtration of the algebraic module.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the direction identity of the filtration and apply
+  Lemma~\ref{lem:ac_rees_weak_image}. Continuity gives covariance and
+  the compact averaging conditions. Recognize the actual weak cycle
+  by Proposition~\ref{prop:family_recognition} on the image filtration.
+  Equivariance under the identity forces uniqueness. Compare this
+  characterization with each reading of the common cycle. The required
+  injection and its intertwining laws for normalized induction still
+  have to be constructed.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}

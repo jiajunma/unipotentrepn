@@ -6,6 +6,10 @@ Correct any discrepancy before returning it. Check the following items.
 1. Match the requested theorem name, namespace, universes, binder order,
    explicit and implicit arguments, and typeclass instances. Reuse variables
    already in scope. Keep every hypothesis and the exact quantifier range.
+   Read the surrounding section variables and check which arguments stay
+   explicit. Bind any parameter used only in the proof explicitly. For a
+   structure, check every field against the full declaration, including
+   the last field.
 2. Copy Lean identifiers from the supplied declarations with the same case
    and qualification. For the point fibre of an ideal layer, use `Fibre`,
    as in `OrbitRanks.weak`. A field named `fibre` has a different meaning.
