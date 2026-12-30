@@ -7805,6 +7805,8 @@ import CombUnipotent.AC.ReesSliceLift
 import CombUnipotent.AC.ReesFirstSymbols
 import CombUnipotent.AC.ReesFirstEvaluation
 import CombUnipotent.AC.ReesFirstLimit
+import CombUnipotent.AC.ReesAllSupports
+import CombUnipotent.AC.ReesRecognizedSupport
 import CombUnipotent.AC.ReesPowers
 import CombUnipotent.AC.ReesInvariant
 import CombUnipotent.AC.ReesMembership

@@ -582,6 +582,25 @@ parameter and evaluate at zero.  This tests all components of the
 support, independently of their dimension.
 \end{proof}
 
+\begin{lemma}[Support for every good filtration]
+  \label{lem:ac_rees_full_support}
+  \lean{BMSZ.AC.Rees.symbol_equiv, BMSZ.AC.Rees.filtration_support_le, BMSZ.AC.Rees.filtration_support, BMSZ.AC.Rees.recognized_support}
+  \leanok
+  \uses{thm:ac_rees_laurent_localized,thm:ac_filtration}
+Under the Laurent identification and finiteness hypotheses above, the
+support of the symbol of any good filtration of the given module is
+the support of the iterated reduction on that axis.
+\end{lemma}
+\begin{proof}
+  \leanok
+The filtration read from the Laurent lattice has symbol isomorphic to
+the reduction, so their annihilators coincide.  For two good filtrations
+the operators are the same.  Transfer the annihilating ideal of one
+symbol to a power killing the other.  At each point a scalar with zero
+power vanishes.  Interchanging the two filtrations gives equality of
+the complete zero sets.
+\end{proof}
+
 \begin{definition}[The fibre after removing power torsion]
   \label{def:ac_rees_clean}
   \lean{BMSZ.AC.Rees.torsion, BMSZ.AC.Rees.clean, BMSZ.AC.Rees.reduce, BMSZ.AC.Rees.onAxis, BMSZ.AC.Rees.specialize}
