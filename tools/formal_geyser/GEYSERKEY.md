@@ -200,6 +200,31 @@ unconfirmed. Never rerun translation for a build delay. After approval, use
 the failed verification procedure below for a confirmed failure. If there are
 no candidates, allow preparation to finish before `clean`.
 
+### Follow several independent runs
+
+Use `"$fg" queue` to check all unarchived runs or
+`"$fg" queue "$id1" "$id2" "$id3"` to follow just your packets. The
+command groups distinct Slurm allocations into accounting queries of up
+to 128 jobs. One slow run need not hold up review of the other packets.
+The view is read-only. It never prints candidate bodies or authorizes work.
+
+| Group | Next step |
+|---|---|
+| `review` | Use `review RUN` to inspect the completed generation. Approve the chosen candidates separately for each run. |
+| `result` | Run `result RUN` to check and record a finished verification or a generation with no candidate files. |
+| `waiting` | Leave the pending or running allocation in place. |
+| `inspect` | Look at `status RUN`, the job log and Slurm accounting. A failure, missing receipt or unconfirmed allocation needs investigation. |
+| `recorded` | An explicitly selected run already has matching archived and local records. |
+
+Ready preparations appear first in `review`, with the shortest remaining
+idle window first. `idle_remaining_s` is an estimate from the worker's
+timestamps. Once the window closes, the ordinary verification path remains
+available. Take the time needed to review every source.
+
+The groups describe a snapshot. Each subsequent action checks its own
+current evidence. For shared accounts keep the issue owner and budget
+group of each run when planning further work.
+
 ### Reuse and recovery
 
 The adapter keeps at most four dependency archives under the private

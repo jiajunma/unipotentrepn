@@ -19,6 +19,7 @@ sys.path.insert(0, str(HERE))
 from geyserkey import overlap
 from geyserkey.queue import (BALANCED, FIRST, METRICS, RUN, SHA, assign, check_repair, digest, locked, read,
                              require, save, sha, validate)
+from geyserkey.status import queue, state, status
 
 HOME = Path.home()
 STATE = HOME / ".local/state/formal-geyserkey/v1"
@@ -40,25 +41,6 @@ def get(name):
     run = STATE / name
     require(run.is_dir() and not run.is_symlink(), "Unknown run")
     return private(run)
-
-
-def state(run, phase):
-    jobfile = run / (phase + ".job")
-    if not jobfile.exists():
-        return {"state": "unconfirmed" if (run / (phase + ".order")).exists() else "absent"}
-    job = read(jobfile)["job"]
-    require(re.fullmatch("[0-9]+", job), "Invalid job number")
-    output = subprocess.check_output(
-        ["sacct", "-nXP", "-j", job, "-o",
-         "JobIDRaw,State,ExitCode,NodeList,ElapsedRaw,Partition,Account,AllocCPUS,JobName%45"],
-        text=True, timeout=25)
-    for line in output.splitlines():
-        fields = line.split("|")
-        if fields[0] == job:
-            _, status, code, node, elapsed, part, account, cpus, name = fields
-            return dict(job=job, state=status, exit=code, node=node, seconds=int(elapsed),
-                        cpus=int(cpus), partition=part, account=account, name=name)
-    return dict(job=job, state="unconfirmed")
 
 
 def cpu_count(request, phase):
@@ -83,7 +65,10 @@ def allocation_name(run, phase, order, job):
 
 
 def checked(run, phase):
-    slurm = state(run, phase)
+    return check_receipt(run, phase, state(run, phase))
+
+
+def check_receipt(run, phase, slurm):
     require(slurm["state"] == "COMPLETED" and slurm["exit"] == "0:0",
             f"{phase} is {slurm['state']}, no verified receipt")
     record = read(run / (phase + ".json"))
@@ -328,6 +313,8 @@ def main():
     amend.add_argument("-P", "--project", type=Path, required=True)
     amend.add_argument("--request", required=True)
     commands.add_parser("list", help="recover private run IDs")
+    view = commands.add_parser("queue", help="group runs by next action without submitting or archiving")
+    view.add_argument("ids", metavar="RUN", nargs="*", help="default to all unarchived runs")
     stats = commands.add_parser("stats", help="summarize verified private records by route")
     stats.add_argument("--mode", choices=("paper", "calibration"), default="paper")
     stats.add_argument("--prices", type=Path, help="CNY per million tokens, keyed by model")
@@ -338,6 +325,8 @@ def main():
     args = parser.parse_args()
     if args.action == "run":
         result = start(args)
+    elif args.action == "queue":
+        result = queue(STATE, METRICS, args.ids, get, check_receipt)
     elif args.action in ("list", "stats"):
         from geyserkey.report import history
         result = history(STATE, args)
@@ -347,13 +336,7 @@ def main():
             from geyserkey.references import reconcile
             result = reconcile(run, args.task, args.project.resolve(), args.request)
         elif args.action == "status":
-            result = {p: state(run, p) for p in ("generate", "verify")}
-            if (run / "prepare.order").exists():
-                result["prepare"] = state(run, "prepare")
-                result["prepare"]["ready"] = (run / "prepare.ready").exists()
-                result["prepare"]["closed"] = (run / "prepare.closed").exists()
-            result["attempts"] = len(list((run / "attempts").glob("*.json")))
-            result["directory"] = str(run)
+            result = status(run)
         else:
             gen, allocation = checked(run, "generate")
             if args.action == "verify":
