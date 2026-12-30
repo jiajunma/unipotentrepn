@@ -1636,6 +1636,252 @@ Casselman--Wallach source in the target smooth category.
   combined calculation at the given parameter.
 \end{proof}
 
+\subsection{Character spaces on the full and special groups}
+
+\begin{definition}[The native character spaces]
+  \label{def:hw_char_spaces}
+  \lean{BMSZ.Theory.CharacterSpace.onCover, BMSZ.Theory.CharacterSpace.onCatalog, BMSZ.Theory.CharacterSpace.onKernel}
+  \leanok
+  \uses{def:distribution_hc,def:hw_full_catalog,lem:fw_cosets}
+  Use compactly supported tests with jets of every order on a cover $G$
+  and on its special orthogonal subgroup $H=\ker\delta$. On $G$
+  take the Casselman--Wallach actions for the specified cover data.
+  On $H$ take the actions $Y$ whose coset induction $I(Y)$ is
+  Casselman--Wallach on $G$. On the abstract group of a full
+  catalog take its prescribed smooth atlas and test space.
+  The trace assignments are parameters in all three cases.
+\end{definition}
+
+\begin{theorem}[The full chart and the composition series criterion]
+  \label{thm:hw_char_chart}
+  \lean{BMSZ.Theory.CharacterSpace.finite_of_real_chart, BMSZ.Theory.CharacterSpace.smooth_embedded, BMSZ.Theory.CharacterSpace.maximal_exact, BMSZ.Theory.CharacterSpace.length_of_chains, BMSZ.Theory.CharacterSpace.smooth_ends, BMSZ.Theory.CharacterSpace.category_of_real_chart, BMSZ.Theory.CharacterSpace.onCover_finite, BMSZ.Theory.CharacterSpace.onCatalog_finite}
+  \leanok
+  \uses{def:hw_char_spaces,lem:hw_smooth_chart,lem:hw_generated_series,thm:hw_full_catalog}
+  A character category with a two-way comparison to the smooth
+  objects through a real group chart is closed at the two ends of
+  strict exact sequences and has finite length. This applies to
+  the native cover in every rank and to every valid signature of
+  the full catalog. On any group, end closure and the two chain
+  conditions on one object suffice for a series on that object.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pull a strict sequence back along the chart. Identify its left
+  term with the closed invariant image by the embedding and use
+  the smooth submodule and open quotient theorems. Pull the native
+  series back along the inverse chart. Every term belongs by the
+  reverse object comparison. For the last assertion embed each
+  successive subobject into the initial object. The ascending
+  condition gives a maximal proper closed invariant subspace of
+  each nonzero term. Its quotient is simple by taking inverse
+  images. Both ends belong to the category. Passing to the
+  subspace strictly decreases the embedded image, so descending
+  induction gives the series.
+\end{proof}
+
+\begin{lemma}[Two sign coordinates]
+  \label{lem:hw_char_induction}
+  \lean{BMSZ.Theory.CharacterSpace.open_split, BMSZ.Theory.FineCW.induced_exact, BMSZ.Theory.FineCW.induced_embedded, BMSZ.Theory.FineCW.induced_chains, BMSZ.Theory.FineCW.coset_identity, BMSZ.Theory.FineCW.two_values_section, BMSZ.Theory.CharacterSpace.paired_cw, BMSZ.Theory.FineCW.induced_restrict, BMSZ.Theory.FineCW.induced_iff_embedded}
+  \leanok
+  \uses{lem:fw_cosets,lem:native_twist,cor:hw_special_chains,thm:hw_char_chart}
+  Coset induction preserves strict exact sequences and closed
+  embeddings. For a continuous sign $\delta$, the induction of
+  $Y$ is smooth in the stated sense if and only if $Y$ embeds
+  equivariantly as a closed subspace of the restriction of a full
+  smooth object. For the orthogonal determinant this gives both
+  chain conditions on $Y$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the two maps coordinate by coordinate. They commute with
+  the shift and its cocycle, and the product maps preserve closed
+  embeddings, open surjections and exactness. Inclusion in the
+  identity coordinate has evaluation as a continuous left inverse.
+  This proves one implication and transfers the chain conditions.
+  For the converse take the product of $X$ with its sign twist.
+  Its compact finite vectors are the sum of the two coordinate
+  images, each of finite algebraic length. With coset representatives
+  $s(c)$ the intertwining map to $I(X|_H)$ sends $(x,y)$ to
+  $\bigl(X(s(c)^{-1})(x+cy)\bigr)_c$. The shift has value
+  $\delta(g)c$, so the cocycle gives equivariance. Undo the
+  coordinate actions. Take the half sum and half difference of
+  the values at $1,-1$, repeating the first value if the second
+  is absent. This continuous linear section gives an open
+  surjection. Use the smooth quotient theorem and then the
+  induced closed embedding of $Y$.
+\end{proof}
+
+\begin{theorem}[The determinant kernel]
+  \label{thm:hw_char_special}
+  \lean{BMSZ.Theory.CharacterSpace.category_of_special, BMSZ.Theory.CharacterSpace.finite_of_special, BMSZ.Theory.CharacterSpace.onKernel_iff, BMSZ.Theory.CharacterSpace.onKernel_finite, BMSZ.Theory.CharacterSpace.onKernel_piece, BMSZ.Theory.CharacterSpace.inChart_iff, BMSZ.Theory.CharacterSpace.finite_of_inChart, BMSZ.Theory.CharacterSpace.extension_iff, BMSZ.Theory.CharacterSpace.ordinary_stage, BMSZ.Theory.CharacterSpace.finite_of_ordinary}
+  \leanok
+  \uses{lem:hw_char_induction,thm:hw_char_chart,prop:fw_setup}
+  In types $B,D$ the native special category is closed at both ends
+  and has finite length. It contains each prescribed summand of a
+  smooth restriction. The assertion includes the empty stage.
+  In an end-closed category the forward full or special atlas test
+  alone suffices for length, given the smooth atlas comparison.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Induce the actual strict sequence to obtain both end memberships.
+  Apply the chain criterion to the action on the subgroup itself.
+  The projection onto a prescribed summand splits its inclusion.
+  Pulling back a charted extension recovers the coset induction.
+  The ordinary bad factors for $B,C,D$ thus use $B,D,D$ respectively.
+  The full test recovers the original full action in the same way.
+\end{proof}
+
+\begin{lemma}[Subobjects in a character reading]
+  \label{lem:hw_char_reading}
+  \lean{BMSZ.Theory.CharacterSpace.member_of_embedding, BMSZ.Theory.CharacterSpace.length_mono, BMSZ.Theory.CharacterSpace.atlas_pull_member, BMSZ.Theory.CharacterSpace.full_of_reading, BMSZ.Theory.CharacterSpace.member_of_extension, BMSZ.Theory.CharacterSpace.special_of_reading, BMSZ.Theory.CharacterSpace.length_in_reading}
+  \leanok
+  \uses{thm:hw_char_special,def:gt_atlas,lem:distribution_coordinates}
+  Suppose the reading admits pullbacks of the representatives
+  and is closed under subobjects. With a complete smooth atlas
+  in the given real chart it then admits all native objects on
+  the full stage or determinant kernel. In the orthogonal case
+  each such special object has a series in the reading. The
+  converse membership test gives end closure and finite length
+  for the whole reading.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A closed embedding extends to a strict exact sequence using
+  the quotient by its range. Apply closure to the pullback of
+  a match to an atlas representative. On the full stage invert
+  the chart. On the special group apply closure once more to the
+  inclusion at the identity coordinate. A series in the native
+  category retains all its maps, memberships and simple quotients
+  in the reading. For the final claim use the two-way comparison.
+\end{proof}
+
+\begin{definition}[Two functions of simple characters]
+  \label{def:hw_char_block}
+  \lean{BMSZ.Theory.CharacterSpace.onSimple, BMSZ.Theory.CharacterSpace.Block.outsideMultiplicity, BMSZ.Theory.CharacterSpace.Block.blockProjection, BMSZ.Theory.CharacterSpace.Block.chartOfTraces}
+  \leanok
+  \uses{def:distribution_hc,lem:fp_series}
+  For additive trace and independent simple characters, extend
+  functions from the simple spectrum using a linear left inverse
+  of finite linear combination. The outside
+  multiplicity takes value zero on the block and one elsewhere.
+  The projection keeps the block traces and kills the others.
+  In an end-closed category of finite length with additive trace
+  and independent inequivalent simple characters, take as objects
+  those with zero outside multiplicity.
+\end{definition}
+
+\begin{proposition}[From a trace expansion to a filtration]
+  \label{prop:hw_char_positive}
+  \lean{BMSZ.Theory.CharacterSpace.match_of_independent, BMSZ.Theory.CharacterSpace.independent_spectrum, BMSZ.Theory.CharacterSpace.trace_of_filtration, BMSZ.Theory.CharacterSpace.onSimple_apply, BMSZ.Theory.CharacterSpace.Block.outsideMultiplicity_simple, BMSZ.Theory.CharacterSpace.Block.outsideMultiplicity_expand, BMSZ.Theory.CharacterSpace.Block.outsideMultiplicity_length, BMSZ.Theory.CharacterSpace.Block.filtration_of_trace, BMSZ.Theory.CharacterSpace.Block.match_of_trace, BMSZ.Theory.CharacterSpace.Block.project_filtered}
+  \leanok
+  \uses{def:hw_char_block,lem:st_filtration,lem:ve_filtered}
+  Assume trace additivity, independence and subobject closure.
+  An object with a series and a complex expansion in the block
+  admits a filtration by the prescribed representatives with
+  exactly those coefficients. A single basis vector gives a
+  match. In the category of the definition the block is exact.
+  On a given filtration the projection selects the quotient trace
+  when the subobject is its pullback by a surjective endomorphism
+  preserving smooth objects and the two simple blocks are disjoint.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Independence applied to two simple objects with equal trace
+  yields a match. Additivity on a match with zero kernel gives
+  the converse, so choosing representatives for all simple traces
+  gives an independent family. Along the series the outside count
+  is a natural number. The expansion forces it to vanish. Match
+  each quotient to its representative and transport the quotient
+  map. Additivity computes the new trace and independence gives
+  the coefficients. A singleton filtration has zero kernel.
+  In a strict sequence the two end counts sum to the middle
+  count, so both vanish when it does. For the projection apply
+  the filtered quotient lemma to the fixed and killed factors.
+\end{proof}
+
+\begin{proposition}[The actual standard tests]
+  \label{prop:hw_char_standard}
+  \lean{BMSZ.Theory.CharacterSpace.parabolic_expansion, BMSZ.Theory.CharacterSpace.Parabolic.Virtual.transfer_of_formula, BMSZ.Theory.CharacterSpace.Parabolic.Stages.transfer_of_formula, BMSZ.Theory.Langlands.SmallStandards.transfer_of_tests, BMSZ.Theory.Langlands.SmallStandards.expansion_of_tests, BMSZ.Theory.Langlands.Tests.actual_of_formula}
+  \leanok
+  \uses{prop:hw_char_positive,prop:st_common,thm:st_wall}
+  Transfer takes an inducing expansion to the specified target
+  expansion under the normalized formula and the transfer comparison.
+  On a virtual ordinary model the identity follows from the two
+  filtrations, additivity and the formula. In stages the same
+  assertion follows from the common Levi and the two normalized
+  formulas. On the small and mixed Levi it suffices to test the
+  evaluated standard families, using target independence for the
+  small transfer.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Evaluate on each target test function. Use the trace of a
+  filtration on each side, then linearity and the equality of
+  constant terms for the staged comparison. On the small Levi
+  apply the left inverse of block expansion to the basis tests.
+  Compare both maps on that basis and descend by surjectivity of
+  evaluation. On the mixed Levi use the evaluated tensor basis.
+  Substitute the source expansion for the designated model.
+\end{proof}
+
+\begin{theorem}[Ordinary and genuine principal series]
+  \label{thm:hw_char_principal}
+  \lean{BMSZ.Theory.FinePure.splitOfLeviTests, BMSZ.Theory.FinePure.Split.quotient_and_fine, BMSZ.Theory.FinePure.ordinary_series, BMSZ.Theory.FinePure.genuine_series, BMSZ.Theory.FinePure.quaternionic_series}
+  \leanok
+  \uses{prop:hw_char_standard,thm:hw_char_special,prop:fp_selection,lem:fp_chart,prop:fw_setup}
+  Given the source expansion, the standard tests and the normalized
+  formula, assume target additivity and independence. In the ordinary
+  and genuine split configurations take the specified geometry,
+  membership of the full series, the forward atlas test, end closure
+  and the smooth atlas comparison. The principal quotient then has a
+  block filtration. The full model has a unique positive-degree fine
+  label, with the specified parameter under the Vogan hypothesis.
+  In the quaternionic case the singleton inducing model and the native
+  category comparison give the integral filtration directly.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The inducing expansion puts the full series in the exact block
+  by its vanishing outside multiplicity. In the ordinary cases
+  use the actual determinant kernel and in the genuine case the
+  full cover with its given compact phase. Apply the composition
+  series theorem to both ends of the quotient sequence. The
+  compact model gives total degree one and hence a unique label
+  of positive degree. The Vogan hypothesis supplies its parameter.
+  In the quaternionic branch expand the source at its one designated
+  label and use the full chart at the target.
+\end{proof}
+
+\begin{theorem}[The two parabolic halves]
+  \label{thm:hw_char_half}
+  \lean{BMSZ.Theory.CharacterSpace.length_of_restricted_quotient, BMSZ.Theory.CharacterSpace.Reading.oriented_length, BMSZ.Theory.CharacterSpace.principal_half, BMSZ.Theory.CharacterSpace.oriented_half, BMSZ.Theory.Langlands.Tests.oriented_of_formula}
+  \leanok
+  \uses{lem:hw_char_reading,prop:hw_char_positive,prop:hw_char_standard,prop:ve_sequence,lem:ve_filtered}
+  For a principal half with the quotient filtration given, the
+  block projection selects the quotient trace. In the oriented
+  two-orbit case assume the smooth atlas comparison in the given
+  chart, the reading clauses, the full label and the maximal flag.
+  The ordinary quotient has a series in the reading. With the
+  normalized formula and mixed tests at the specified inducing
+  action, its filtration has the given mixed coefficients and the
+  same projection conclusion holds. Both projection arguments use
+  trace additivity, independence, subobject closure, stability under
+  the odd conjugation and disjointness of the two simple blocks.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the strict sequence of the half-dimensional flag. In the
+  oriented case the group has type $D$. Induce the sequence from
+  the determinant kernel. The induction of the restricted middle
+  term is smooth by the two-coordinate argument, so its quotient
+  is smooth. Transfer the resulting series of the ordinary quotient
+  into the reading and apply the mixed expansion and outside count.
+  In either case apply the projection along the given or derived
+  quotient filtration and its conjugate. This argument leaves the
+  identification of the packet and the counting conditions separate.
+\end{proof}
+
 \section{The scalar pairs in the doubled problem}
 
 \begin{lemma}[Changing the source cover]
