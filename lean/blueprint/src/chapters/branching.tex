@@ -480,6 +480,70 @@ the individual summands before using coherent continuation.
   The two inducing characters then coincide on $J$.
 \end{proof}
 
+\begin{lemma}[Induction in stages and direct sums]
+  \label{lem:cartan_induction_stages}
+  \lean{BMSZ.Counting.Wreath.TypeD.stageEquiv, BMSZ.Counting.Wreath.TypeD.stageEquiv_mk}
+  \lean{BMSZ.Counting.Wreath.TypeD.sumEquiv, BMSZ.Counting.Wreath.TypeD.sumEquiv_mk}
+  \leanok
+  \uses{lem:weyl_ind_cosets}
+  Let $i:H\to K$ and $j:K\to G$ be group homomorphisms. Given a
+  $K$-isomorphism $e:\operatorname{Ind}_i V\to W$, the formula
+  $[g,v]\mapsto[g,e([1,v])]$ gives a $G$-isomorphism
+  $\operatorname{Ind}_{j\circ i} V\to\operatorname{Ind}_j W$.
+  Induction along $j$ also carries a direct sum of two modules to the
+  direct sum of their inductions by $[g,(v,w)]\mapsto([g,v],[g,w])$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the relation $[i(h)k,hv]=[k,v]$ and the action
+  $l[k,v]=[kl^{-1},v]$. The first map respects the relation since
+  $[1,hv]=i(h)[1,v]$. For its inverse send $[g,e([k,v])]$ to
+  $[j(k)g,v]$. This respects the inner relation by composition and the
+  outer one since $j(kl^{-1})j(l)g=j(k)g$. The composites are the
+  identity by $[j(k)g,e([1,v])]=[g,e([k,v])]$ and $j(1)=1$.
+  For the sum, induce the two inclusions and add the images.
+  All the maps commute with right translation by inverse elements.
+\end{proof}
+
+\begin{proposition}[Isomorphism for the printed type D term]
+  \label{prop:cartan_module_comparison}
+  \lean{BMSZ.Counting.Wreath.TypeD.printedInclusion, BMSZ.Counting.Wreath.TypeD.printedEmpty, BMSZ.Counting.Wreath.TypeD.printedEmpty_mk}
+  \lean{BMSZ.Counting.Wreath.TypeD.printedSplit, BMSZ.Counting.Wreath.TypeD.printedSplit_mk, BMSZ.Counting.Wreath.TypeD.printedSplit_inverse_mk}
+  \lean{BMSZ.Counting.Wreath.TypeD.cartanModuleSpec, BMSZ.Counting.Wreath.TypeD.cartan_module_comparison}
+  \leanok
+  \uses{prop:cartan_discrepancy, lem:weyl_ind_even, lem:cartan_induction_stages}
+  With the notation of Proposition~\ref{prop:cartan_discrepancy}, let
+  $j:K\hookrightarrow W_n$ be the corrected embedding and
+  $K'=\ker(\epsilon_c|_K)$ the printed product. Write
+  $I(\psi)=\operatorname{Ind}_K^{W_n}\psi$.
+  As $W_n$-modules we have
+  \[
+    \operatorname{Ind}_{K'}^{W_n}(\chi|_{K'})
+    \simeq
+    \begin{cases}
+       I(\chi) & c=0,\\
+       I(\chi)\oplus I(\chi\epsilon_c) & c>0.
+    \end{cases}
+  \]
+  The same maps are isomorphisms after restricting to $W'_n$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  At $c=0$ we have $K'=K$ and the map preserves generators.
+  Otherwise apply Lemma~\ref{lem:weyl_ind_even} to $K'\subset K$
+  and then Lemma~\ref{lem:cartan_induction_stages}. The result sends
+  $[g,z]$ to $([g,z]_\chi,[g,z]_{\chi\epsilon_c})$.
+  For any $a\in K$ with $\epsilon_c(a)=-1$ the inverse sends
+  $([g,x]_\chi,[g,y]_{\chi\epsilon_c})$ to
+  \[
+     [g,(x+y)/2]+[j(a)g,\chi(a)(x-y)/2].
+  \]
+  The two inducing relations send the second term to the half difference
+  on the first component and its negative on the second.
+  These formulas determine the inverse on the whole sum by taking
+  $x=0$ or $y=0$. Restricting the group action preserves both maps.
+\end{proof}
+
 \begin{theorem}[Zero dual orbit at every positive split rank]
   \label{thm:split_zero}
   \lean{BMSZ.Counting.count?_split_zero, BMSZ.Counting.Wreath.TypeD.orbitTerms, BMSZ.Counting.Wreath.TypeD.orbitTotal, BMSZ.Counting.Wreath.TypeD.orbitTerms_eq, BMSZ.Counting.Wreath.TypeD.orbitTotal_eq, BMSZ.Counting.Wreath.TypeD.zero_comparison, BMSZ.Counting.Wreath.cartan_split_zero}

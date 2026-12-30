@@ -1429,6 +1429,7 @@ import CombUnipotent.Specht.CartanSignD
 import CombUnipotent.Specht.CartanMultiplicityD
 import CombUnipotent.Specht.CartanRestrictionD
 import CombUnipotent.Specht.CartanDiscrepancyD
+import CombUnipotent.Specht.CartanModuleD
 import CombUnipotent.Specht.CartanCoordinates
 import CombUnipotent.Specht.CartanCoordinatesReal
 import CombUnipotent.Specht.CartanCoordinatesConjugation
