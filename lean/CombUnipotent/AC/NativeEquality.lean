@@ -16,7 +16,6 @@ open Orbit Orbit.Levi OrbitFibre Bundles
 open Cycle Cayley.KS
 open scoped Fibres
 open Homogeneous hiding Poly
-open LocalAssumptions
 
 variable {S A : ClassicalGroup} (P : ClassicalGroup.SchrödingerPair S A)
 
@@ -88,12 +87,20 @@ theorem symbol_equality :
     Equality P xs (fun _ _ _ T ↦ ∀ U : HC.Filtration T, U.Supported xs) :=
   equality_of_support P hreg he hx _ fun _ _ _ _ _ _ h ↦ h
 
-theorem bounded_equality [DenseOrbit (ClassicalLift.target S A)] :
+set_option maxHeartbeats 1600000 in
+theorem bounded_equality :
     Equality P xs (fun _ _ _ T ↦ T.bounded xs) := by
-  apply equality_of_support P hreg he hx
-  intro ht Y _ _ N hn hu
-  obtain ⟨U⟩ := HC.filtration_nonempty hn
-  exact (HC.vogan_comparison xs ht hx Y N hn U.levels U.good U.agrees).mpr (hu U)
+  obtain ⟨d,α,β,a,b,Z,hZ,hv,e,hs,ht,h,acts,L,hL,hl⟩ := symbol_equality P hreg he hx
+  letI := (pullback α β).toAlgebra
+  letI := (pullback β α).toAlgebra
+  let := moment_tower (of_pullback α β Z.src)
+  let := moment_tower (of_pullback β α Z.tgt)
+  let := moment_comm (V := A.V) (W := S.V) (ι := Fin d)
+  let := moment_scalar (V := A.V) (ι := Fin d)
+  refine ⟨d,α,β,a,b,Z,hZ,hv,e,hs,ht,h,acts,L,hL,?_⟩
+  intro X _ _ M hm hb T hT
+  exact ⟨IdealTransfer.native_action_bound P Z e M (regular_inclusion Z.chart.dual hreg hx)
+    hb T hT,(hl X M hm hb T hT).2⟩
 
 end Native
 

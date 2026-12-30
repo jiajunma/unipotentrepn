@@ -1,3 +1,4 @@
+import CombUnipotent.AC.NativeTransfer
 import CombUnipotent.AC.EquivBound
 
 /-! # Lemma 8.5 and Theorem 8.17 on the actual vacuum tensor quotient -/
@@ -15,7 +16,6 @@ open Orbit Orbit.Levi OrbitFibre Bundles
 open Cycle Cayley.KS
 open scoped Fibres
 open Homogeneous hiding Poly
-open LocalAssumptions
 
 variable {S A : ClassicalGroup} (P : ClassicalGroup.SchrödingerPair S A)
 
@@ -95,14 +95,33 @@ theorem symbols :
     Comparisons P (fun _ _ _ N xs ↦ ∀ U : HC.Filtration N, U.Supported xs) :=
   comparisons P _ fun _ _ _ _ _ _ _ _ h ↦ h
 
-/-- The converse implication for the target is used exactly here. -/
-theorem annihilator [DenseOrbit (ClassicalLift.target S A)] :
-    Comparisons P (fun _ _ _ N xs ↦ N.bounded xs) := by
-  apply comparisons
-  intro ht Y _ _ N hn xs hx hu
-  obtain ⟨U⟩ := HC.filtration_nonempty hn
-  exact (HC.vogan_comparison xs ht hx Y N hn U.levels U.good U.agrees).mpr (hu U)
-
 end Native
+
+set_option maxHeartbeats 1600000 in
+/-- Use the given comparison on symbols and keep its entire chart, quotient,
+and geometric map. The new assertion is pointwise on those same actions. -/
+theorem IdealTransfer.native_bounds :
+    Native.Comparisons P (fun _ _ _ N xs ↦ N.bounded xs) := by
+  obtain ⟨d,α,β,a,b,Z,hZ,hv,e,hs,ht,h,acts,upper,regular⟩ := Native.symbols P
+  letI := (pullback α β).toAlgebra
+  letI := (pullback β α).toAlgebra
+  let := moment_tower (of_pullback α β Z.src)
+  let := moment_tower (of_pullback β α Z.tgt)
+  let := moment_comm (V := A.V) (W := S.V) (ι := Fin d)
+  let := moment_scalar (V := A.V) (ι := Fin d)
+  refine ⟨d,α,β,a,b,Z,hZ,hv,e,hs,ht,h,acts,?_,?_⟩
+  · intro X _ _ M hm T hT xs ys hx hi hb
+    exact ⟨IdealTransfer.native_action_bound P Z e M hi hb T hT,
+      (upper X M hm T hT xs ys hx hi hb).2⟩
+  intro xs hreg hx
+  obtain ⟨L,hL,hl⟩ := regular xs hreg hx
+  refine ⟨L,hL,?_⟩
+  intro X _ _ M hm hb T hT
+  exact ⟨IdealTransfer.native_action_bound P Z e M (regular_inclusion Z.chart.dual hreg hx)
+    hb T hT,(hl X M hm hb T hT).2⟩
+
+theorem Native.annihilator :
+    Native.Comparisons P (fun _ _ _ N xs ↦ N.bounded xs) :=
+  IdealTransfer.native_bounds P
 
 end BMSZ.AC
