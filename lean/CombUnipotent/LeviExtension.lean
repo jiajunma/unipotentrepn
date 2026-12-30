@@ -592,3 +592,6 @@ import CombUnipotent.LeviExtension.MiddleEntryOperator
 import CombUnipotent.LeviExtension.StableUnitIdentity
 import CombUnipotent.LeviExtension.StablePointMiddle
 import CombUnipotent.LeviExtension.StableEvaluationOnto
+import CombUnipotent.LeviExtension.SectionFibreRelations
+import CombUnipotent.LeviExtension.SectionParameterDifference
+import CombUnipotent.LeviExtension.SectionParameterKernel

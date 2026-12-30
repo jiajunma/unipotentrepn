@@ -7393,3 +7393,29 @@ vacuum coordinate and its inverse.
   second assertion extend the surjective covariant evaluation
   map by scalars.
 \end{proof}
+
+\begin{definition}[Fibre relations on sections]
+  \label{def:levi_section_fibre_relations}
+  \lean{BMSZ.Theory.LeviExtension.Effective.sectionFibreRelations}
+  \leanok
+  For a function module $F$ stable under the target algebra, let
+  that algebra act on $\Omega\otimes F$ by extending pointwise
+  multiplication. Impose all total entry and parameter differences
+  at the chosen point. Denote their span by $P$.
+\end{definition}
+
+\begin{lemma}[The parameter image lies in the fibre relations]
+  \label{lem:levi_section_parameter_kernel}
+  \lean{BMSZ.Theory.LeviExtension.Effective.section_parameter_difference, BMSZ.Theory.LeviExtension.Effective.section_parameter_kernel}
+  \leanok
+  Let $T$ be the extended parameter action and $c_0$ the parameter
+  at the point. Every $(T-c_0)x$ lies in $P$. Hence any map whose
+  kernel equals the image of $T-c_0$ has kernel contained in $P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The parameter index in the defining span gives exactly the
+  displayed difference, by the definition of the extended
+  action. For the final assertion take a preimage under $T-c_0$
+  of each kernel element.
+\end{proof}
