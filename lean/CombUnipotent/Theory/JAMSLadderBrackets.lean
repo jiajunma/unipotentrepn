@@ -95,4 +95,15 @@ theorem raise_trace_entry {p q n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ 
   rw [mul_add, mul_one, add_comm]
   exact sub_eq_iff_eq_add.mp h
 
+theorem lower_raise_apply {p q n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] {E : Fin n → Fin n →
+    Module.End ℂ V} {a : Fin p → Fin n} {b : Fin q → Fin n} (he : Relations E) (ha :
+    Function.Injective a) (hb : Function.Injective b) (i : Fin p) (j : Fin q) (u : Fin p) (v : Fin
+    q) (x : V) :
+    E (b j) (a i) (E (a u) (b v) x) - E (a u) (b v) (E (b j) (a i) x) = (if i = u then E (b j)
+      (b v) x else 0) - (if v = j then E (a u) (a i) x else 0) := by
+  have h := he (b j) (a i) (a u) (b v)
+  simp only [ha.eq_iff, hb.eq_iff] at h
+  have h0 := congrArg (fun T : Module.End ℂ V => T x) h
+  split_ifs at h0 ⊢ <;> simpa only [Module.End.mul_apply, LinearMap.sub_apply, LinearMap.zero_apply] using h0
+
 end BMSZ.Theory.Paper.JAMS.Minimal
