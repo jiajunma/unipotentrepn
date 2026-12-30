@@ -586,3 +586,5 @@ import CombUnipotent.LeviExtension.StableEvaluationInclusion
 import CombUnipotent.LeviExtension.LaurentCoefficientForward
 import CombUnipotent.LeviExtension.LaurentCoefficientBackward
 import CombUnipotent.LeviExtension.LaurentCoefficientExtension
+import CombUnipotent.LeviExtension.UnitCoefficientRegular
+import CombUnipotent.LeviExtension.UnitCoefficientStable
