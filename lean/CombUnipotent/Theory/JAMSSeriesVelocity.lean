@@ -3,6 +3,7 @@ import CombUnipotent.Theory.JAMSSeriesCancellation
 import CombUnipotent.Theory.JAMSMassDerivative
 import CombUnipotent.Theory.JAMSLiftPath
 import CombUnipotent.Theory.JAMSUnitaryForms
+import CombUnipotent.Theory.JAMSDecayLines
 
 /-! # Weak generators of signed lines and the partial derivatives -/
 
