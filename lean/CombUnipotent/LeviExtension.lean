@@ -564,3 +564,12 @@ import CombUnipotent.LeviExtension.LaurentZpowRelation
 import CombUnipotent.LeviExtension.LaurentShiftKernel
 import CombUnipotent.LeviExtension.LaurentShiftRange
 import CombUnipotent.LeviExtension.LaurentParameterKernel
+import CombUnipotent.LeviExtension.WittLeviPreserves
+import CombUnipotent.LeviExtension.WittMiddlePreserves
+import CombUnipotent.LeviExtension.WittMiddleRestriction
+import CombUnipotent.LeviExtension.WittMiddleCoordinate
+import CombUnipotent.LeviExtension.StableUnitTranslate
+import CombUnipotent.LeviExtension.WittMiddleBlocks
+import CombUnipotent.LeviExtension.WittMiddleConjugate
+import CombUnipotent.LeviExtension.StableUnitEquivariant
+import CombUnipotent.LeviExtension.StableUnitEvaluation

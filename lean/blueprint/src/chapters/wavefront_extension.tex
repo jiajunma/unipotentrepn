@@ -7253,3 +7253,48 @@ vacuum coordinate and its inverse.
   $[0,v_c(x)]$. Thus the kernel lies in the image. Conversely,
   $v_c S=cv_c$ on each single term and hence on every sequence.
 \end{proof}
+
+\begin{lemma}[Middle restriction and conjugation]
+  \label{lem:levi_witt_middle_conjugate}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.witt_levi_preserves, BMSZ.Theory.LeviExtension.CompactBase.witt_middle_preserves, BMSZ.Theory.LeviExtension.CompactBase.witt_middle_restriction, BMSZ.Theory.LeviExtension.CompactBase.witt_middle_blocks, BMSZ.Theory.LeviExtension.CompactBase.witt_middle_conjugate, BMSZ.Theory.LeviExtension.CompactBase.witt_middle_coordinate, BMSZ.Theory.LeviExtension.CompactBase.stable_unit_translate}
+  \leanok
+  Suppose $g$ belongs to the complex compact group and preserves
+  the isotropic subspace $E$ setwise. Then $g$ and $g^{-1}$ preserve
+  each Witt summand. Write $r$ for the restriction to the middle
+  space and $j$ for extension by zero. Then
+  $\operatorname{Ad}(g)j(y)=j(\operatorname{Ad}(r)y)$.
+  In particular this identity holds for the images of the Levi
+  in the given cover. Right multiplication by a Levi element fixes
+  the conjugated grading and precomposes each conjugated coordinate
+  by the corresponding conjugation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The equality $gE=E$ gives both preservation statements on $E$.
+  Apply the invariance of the opposite space and the orthogonality
+  criterion for the middle to $g$ and its inverse. This gives an
+  isomorphism on the middle. On each outer summand both operators
+  are zero. On a middle vector $z$ both give $r(y(r^{-1}z))$.
+  Decompose an arbitrary vector into the three summands, then apply
+  a linear coordinate. The assertion about right multiplication
+  follows from the grading stabilizer and the group law.
+\end{proof}
+
+\begin{lemma}[Right covariance of the unit entry action]
+  \label{lem:levi_stable_unit_evaluation}
+  \lean{BMSZ.Theory.LeviExtension.Effective.stable_unit_equivariant, BMSZ.Theory.LeviExtension.Effective.stable_unit_evaluation}
+  \leanok
+  Let $H$ lie in the Levi. Assume that $D_h$ intertwines
+  multiplication by each middle generator $X_b$ with multiplication
+  by $X_{b\circ\operatorname{Ad}(r_h)}$, where $r_h$ is the actual
+  restriction. For coefficients on the middle slice, multiplication
+  by a unit symbol entry preserves $f(gh)=D_h f(g)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the ambient coordinate to the middle. Conjugation
+  commutes with extension by zero by the preceding lemma, so
+  the assumed generator identity applies to this restriction.
+  The scalar grading term is unchanged under right translation.
+  Linear combination of the two terms gives the required identity.
+\end{proof}
