@@ -674,3 +674,7 @@ import CombUnipotent.LeviExtension.LaurentActionScalar
 import CombUnipotent.LeviExtension.SectionExtendedScalar
 import CombUnipotent.LeviExtension.LaurentUnitScalarValue
 import CombUnipotent.LeviExtension.SectionExtendedOperator
+import CombUnipotent.LeviExtension.LaurentMiddleOperatorValue
+import CombUnipotent.LeviExtension.LaurentActionEntry
+import CombUnipotent.LeviExtension.LaurentEvaluationParameterKernel
+import CombUnipotent.LeviExtension.LaurentGeometricEvaluation
