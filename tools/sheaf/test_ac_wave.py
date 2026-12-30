@@ -80,10 +80,57 @@ class DispatchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             wave.missing_import(src, exact, ["Aux\nopen X"], digest)
 
+    def test_local_bindings_keep_body_guard(self):
+        good = ("theorem point :\n  let D' := f (R := R)\n"
+                "  letI : Module P V :=\n    myModule\n  Nonempty D'")
+        self.assertTrue(wave.declaration_only(good))
+        self.assertTrue(wave.declaration_only("theorem t : let x := 0\n  x = x"))
+        for rest in (" := by\n  exact a", " :=\n    b", "\n  where\n    f := x",
+                     "\n  | x => x", " := by\n    let z := 1\n    exact e"):
+            self.assertFalse(wave.declaration_only(good + rest))
+        self.assertFalse(wave.declaration_only("theorem t : True := by trivial"))
+        self.assertFalse(wave.declaration_only("theorem t :\n  letI : C M :="))
+
+    def test_changed_driver_or_pin_requires_new_plan(self):
+        for field in ("driver", "pin"):
+            lib = SimpleNamespace(GROUP="private", validate=Mock(), jobs=Mock(),
+                                  next_request=Mock(), req_for=Mock(return_value={}), plan=Mock())
+            lib.jobs.driver.return_value = {"adapter": "a"}
+            lib.jobs.lean.pin.return_value = "toolchain"
+            req = dict(node="A", role="proof", driver={"adapter": "a"}, pin="toolchain")
+            req[field] = "stale"
+            lib.jobs.lookup.return_value = (None, req)
+            lib.next_request.return_value = dict(node="A", role="proof")
+            lib.plan.side_effect = lambda nodes: print('{"node":"A","request":"fresh"}')
+            self.assertEqual(wave.prepare(lib, ["A"], self.rows),
+                             [dict(node="A", request="fresh")])
+            lib.validate.assert_not_called()
+            lib.plan.assert_called_once_with(["A"])
+
+    def test_one_collector_for_the_actual_jobs(self):
+        state = wave.states(self.rows, "private")
+        for row, job in zip(state.values(), [85, "85", 91, 99]):
+            row.update(event="submitted", job=job)
+        with unittest.mock.patch.object(wave.subprocess, "run") as run:
+            run.return_value.stdout = "133;cluster\n"
+            self.assertIsNone(wave.collect_after([], state))
+            run.assert_not_called()
+            self.assertEqual(wave.collect_after(self.pairs[:3], state), "133")
+            self.assertEqual(run.call_args.args[0],
+                             ["sbatch", "--parsable", "--dependency=afterany:85:91",
+                              "tools/sheaf.sbatch", "project-cpu-exempt", "ac-wave"])
+            state["a" * 24]["job"] = None
+            with self.assertRaises(ValueError):
+                wave.collect_after(self.pairs[:1], state)
+            run.assert_called_once()
+
     def test_reuse_and_codex_review(self):
         lib = SimpleNamespace(GROUP="private", validate=Mock(), jobs=Mock(),
                               next_request=Mock(), req_for=Mock(return_value={}), plan=Mock())
         req = dict(node="A", role="proof", prompt_sha="0" * 64, kimi_attempt=2)
+        req.update(driver={}, pin="fixed")
+        lib.jobs.driver.return_value = {}
+        lib.jobs.lean.pin.return_value = "fixed"
         lib.jobs.lookup.return_value = (None, req)
         lib.next_request.return_value = req
         lib.plan.side_effect = lambda nodes: print('{"node":"E","state":"codex_review"}')

@@ -1,6 +1,6 @@
 # SHEAF dispatch for the parabolic induction library
 
-The #799 workspace uses the XMU version of SHEAF with its library-fragment
+The #799 and #793 workspaces use the XMU version of SHEAF with its library-fragment
 backend. [ac_wave.py](ac_wave.py) connects the library tasks to SHEAF's
 existing dispatch lock, progress ledger, provider selection, slot limits,
 Slurm packing and per-rank receipt checks. Each invocation performs a single
@@ -23,6 +23,18 @@ if sys.argv[1:2] == ["ac-wave"]:
 Keep the current project [statement checklist](../formal_geyser/KIMI_STATEMENTS.md)
 in the private SHEAF tools directory. Changes to the tool files change the
 driver digest. Finish outstanding jobs first and replan before submission.
+The planner checks the driver and Lean pin before reusing an earlier plan.
+After a change the new request still needs separate review and release.
+
+In the library backend use `from ac_wave import declaration_only` in
+place of the old local function of that name. This handles primed local
+names and multiline `letI` bindings. Keep the role receipt check, the
+single-declaration lexer check and Lean elaboration. To reconsider a
+previously discarded statement after a screening fix, use
+`--rescreen "$ID"` on a backend with `collect(key, rescreen=True)`.
+This uses the existing reply and requires an unchanged goal with no
+later attempt. Review the resulting signature before assigning a proof.
+
 The optional `missing_import` check in the adapter recognizes exactly one
 prepended import from the supplied direct dependency list. The coordinator
 reviews the change, retains the original candidate, compares the integrated
@@ -47,8 +59,16 @@ come from SHEAF. The slot limit and starts per minute apply across passes.
 
 ```bash
 sbatch --parsable tools/sheaf.sbatch project-cpu-exempt ac-wave \
-  --site-proxy --release "$ID_A:$SHA_A" "$ID_B:$SHA_B" --plan "$NODE_C"
+  --site-proxy --collect-after --release "$ID_A:$SHA_A" "$ID_B:$SHA_B" --plan "$NODE_C"
 ```
+
+With `--collect-after`, SHEAF submits one finite collection pass with
+an `afterany` dependency on the distinct jobs just released. Its job ID
+appears in the `collector` record. No collector is scheduled for an empty
+release. The dependent pass only gathers replies and reports state.
+Check the original jobs, each worker receipt and the collector log before
+accepting anything. If submission is interrupted, inspect the ledger and
+run a collection pass when needed. Do not release the same tasks again.
 
 An empty pass collects completed jobs and prints a count by state.
 The summary reports the available slots and identifiers of deferred plans.

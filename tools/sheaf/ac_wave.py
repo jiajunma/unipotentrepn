@@ -12,6 +12,8 @@ from contextlib import redirect_stdout
 import io
 import json
 import re
+from pathlib import Path
+import subprocess
 
 
 def require(condition, reason):
@@ -51,6 +53,43 @@ def capture(fn, *args):
     with redirect_stdout(buf):
         fn(*args)
     return [json.loads(line) for line in buf.getvalue().splitlines() if line]
+
+
+def declaration_only(head):
+    """Screen an already isolated theorem signature before the Lean lexer runs.
+
+    A local definition can have a primed name and put its value on the next
+    indented line. Only remove assignments in those declarations or in named
+    arguments. A second assignment introducing a theorem body must survive.
+    """
+    head = re.sub(r":[ \t]+(?=letI?\b)", ":\n", head)
+    value = r"(?=[ \t]*(?:\S|\n[ \t]+\S))"
+    binding = (r"(?m)^([ \t]*letI?(?:[ \t]+[\w₀-₉][\w₀-₉']*)?"
+               r"(?:[ \t]*:[ \t]*[^=\n]+)?[ \t]*):=")
+    scrub = re.sub(binding + value, r"\1 ", head)
+    scrub = re.sub(r"(\([ \t]*[\w₀-₉][\w₀-₉']*[ \t]*):=" + value, r"\1 ", scrub)
+    return ":=" not in scrub and not re.search(r"(?m)^\s*(?:where\b|\|)", scrub)
+
+
+def collect_after(ready, current):
+    """Request a single collection pass after this release's CPU jobs exit."""
+    if not ready:
+        return None
+    jobs = set()
+    for item in ready:
+        key, _ = item.split(":")
+        row = current[key]
+        job = str(row.get("job"))
+        require(row["event"] == "submitted" and re.fullmatch(r"[1-9][0-9]*", job),
+                "missing submitted job for " + key)
+        jobs.add(job)
+    command = ["sbatch", "--parsable", "--dependency=afterany:" + ":".join(sorted(jobs)),
+               "tools/sheaf.sbatch", "project-cpu-exempt", "ac-wave"]
+    out = subprocess.run(command, cwd=Path(__file__).resolve().parent.parent,
+                         check=True, capture_output=True, text=True, timeout=30)
+    collector = out.stdout.strip().split(";", 1)[0]
+    require(re.fullmatch(r"[1-9][0-9]*", collector), "unconfirmed collection job")
+    return collector
 
 
 def check_delimiters(header, lex):
@@ -97,6 +136,7 @@ def prepare(lib, nodes, rows):
     current = states(rows, lib.GROUP)
     by_node = {r["node"]: r for r in current.values() if r["event"] == "planned"}
     ordered, pending = {}, []
+    frozen = None
     for node in nodes:
         spec = lib.req_for(node)
         if spec.get("role") == "proof":
@@ -105,7 +145,10 @@ def prepare(lib, nodes, rows):
         if prev:
             _, req = lib.jobs.lookup(prev["attempt"])
             fresh = lib.next_request(node, rows)
-            if all(req.get(k) == v for k, v in fresh.items()):
+            if frozen is None:
+                frozen = dict(driver=lib.jobs.driver(), pin=lib.jobs.lean.pin())
+            if (all(req.get(k) == v for k, v in frozen.items())
+                    and all(req.get(k) == v for k, v in fresh.items())):
                 lib.validate(req, rows)
                 ordered[node] = dict(node=node, request=prev["attempt"],
                                      prompt_sha=req["prompt_sha"], role=req["role"],
@@ -129,6 +172,8 @@ def run(lib, args):
         for rec in results:
             lib.x.out(**{k: rec[k] for k in ("node", "state", "key", "candidate",
                                              "draft_sha", "design_sha") if k in rec})
+        for key in args.rescreen:
+            lib.collect(key, rescreen=True)
         for op, values in ((lib.reviewed_design, args.reviewed_design),
                            (lib.fail, args.failed), (lib.reject, args.reject),
                            (lib.landed, args.landed)):
@@ -141,6 +186,9 @@ def run(lib, args):
         if ready:
             require(args.site_proxy, "explicit site proxy approval required")
             lib.submit(["--site-proxy", *ready])
+            if args.collect_after:
+                submitted = states(lib.pg.history(), lib.GROUP)
+                lib.x.out(collector=collect_after(ready, submitted))
         plans = prepare(lib, args.plan, lib.pg.history()) if args.plan else []
         for rec in plans:
             lib.x.out(**rec)
@@ -157,6 +205,7 @@ def main(argv):
     import xmu_library
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site-proxy", action="store_true")
-    for flag in ("plan", "release", "reviewed-design", "failed", "reject", "landed"):
+    parser.add_argument("--collect-after", action="store_true")
+    for flag in ("plan", "release", "rescreen", "reviewed-design", "failed", "reject", "landed"):
         parser.add_argument("--" + flag, nargs="+", default=[])
     run(xmu_library, parser.parse_args(argv))
