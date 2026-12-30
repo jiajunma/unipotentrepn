@@ -997,3 +997,10 @@ import CombUnipotent.LeviExtension.LaurentCartanFactor
 import CombUnipotent.LeviExtension.LaurentLieFactor
 import CombUnipotent.LeviExtension.LaurentCartanChart
 import CombUnipotent.LeviExtension.AmbientChartComparison
+import CombUnipotent.LeviExtension.LaurentCartanAction
+import CombUnipotent.LeviExtension.LaurentCartanImage
+import CombUnipotent.LeviExtension.LaurentCartanCoefficient
+import CombUnipotent.LeviExtension.LaurentCartanParameter
+import CombUnipotent.LeviExtension.LaurentCartanExtension
+import CombUnipotent.LeviExtension.LaurentCartanLocalization
+import CombUnipotent.LeviExtension.LaurentCartanAlgebra

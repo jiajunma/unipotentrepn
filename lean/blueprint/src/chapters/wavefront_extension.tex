@@ -8983,3 +8983,30 @@ vacuum coordinate and its inverse.
   uses the character on $C$ throughout, so it does not require a character
   on the layer algebra $D$.
 \end{proof}
+
+\begin{definition}[Action on the ambient chart]
+  \label{def:levi_laurent_cartan_action}
+  \lean{BMSZ.Theory.LeviExtension.Effective.laurentCartanAction}
+  \leanok
+  Use the unique factorization of the Laurent substitution through the
+  finite chart $A$ for a subspace containing $\mathfrak p$ to define its
+  action on the effective coefficient algebra.
+\end{definition}
+
+\begin{lemma}[Lifting the chart action to the punctured algebra]
+  \label{lem:levi_laurent_cartan_localization}
+  \lean{BMSZ.Theory.LeviExtension.Effective.laurent_cartan_image, BMSZ.Theory.LeviExtension.Effective.laurent_cartan_coefficient, BMSZ.Theory.LeviExtension.Effective.laurent_cartan_parameter, BMSZ.Theory.LeviExtension.Effective.laurent_cartan_extension, BMSZ.Theory.LeviExtension.Effective.laurent_cartan_localization, BMSZ.Theory.LeviExtension.Effective.laurent_cartan_algebra}
+  \leanok
+  The chart homomorphism sends each generator to the corresponding Laurent
+  coefficient. The image of the parameter $t$ is a unit. The induced
+  homomorphism from $A[t^{-1}]$ restricts to the given one, is uniquely
+  determined by this condition and gives compatible restricted module actions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The choice property computes the composite with the presentation.
+  Evaluate this identity on its variables. The Laurent monomials $T$ and
+  $T^{-1}$ multiply to one. Apply the universal property of localization
+  to obtain restriction and uniqueness. Compatibility of actions is the
+  scalar tower for a polynomial chart.
+\end{proof}
