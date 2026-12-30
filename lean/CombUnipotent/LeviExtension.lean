@@ -905,3 +905,9 @@ import CombUnipotent.LeviExtension.TotalDenominatorMul
 import CombUnipotent.LeviExtension.TotalDenominatorTarget
 import CombUnipotent.LeviExtension.TotalCoordinateFraction
 import CombUnipotent.LeviExtension.TotalCoordinateLocalization
+import CombUnipotent.LeviExtension.TotalCoefficientSurjective
+import CombUnipotent.LeviExtension.TotalChartMap
+import CombUnipotent.LeviExtension.TotalLocalizationScalar
+import CombUnipotent.LeviExtension.TotalChartTower
+import CombUnipotent.LeviExtension.TotalChartComparison
+import CombUnipotent.LeviExtension.TotalChartRank

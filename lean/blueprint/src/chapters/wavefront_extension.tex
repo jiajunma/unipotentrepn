@@ -8662,3 +8662,26 @@ vacuum coordinate and its inverse.
   is injective, so the equality condition for localization holds
   with multiplier one.
 \end{proof}
+
+\begin{lemma}[Graph ranks for the restricted polynomial action]
+  \label{lem:levi_total_chart_rank}
+  \lean{BMSZ.Theory.LeviExtension.Effective.total_coefficient_surjective, BMSZ.Theory.LeviExtension.Effective.total_chart_map, BMSZ.Theory.LeviExtension.Effective.total_localization_scalar, BMSZ.Theory.LeviExtension.Effective.total_chart_tower, BMSZ.Theory.LeviExtension.Effective.total_chart_comparison, BMSZ.Theory.LeviExtension.Effective.total_chart_rank}
+  \leanok
+  For a complex algebra map \(f:P\to B\), suppose \(B\) is the localization
+  of the image of \(f\) at \(f(t)\). Let \(N\) be any \(B\)-module,
+  \(\psi:B\to F\) a character and \(F\subseteq\Omega\) a field extension.
+  If \(\alpha:P\to\Omega\) is the composite, then
+  \[
+   \dim_F(F\otimes_{B,\psi}N)=\dim_\Omega(\Omega\otimes_{P,\alpha}N)
+  \]
+  for the action through \(f\), with dimensions read as finranks.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pass through the range of \(f\). Its quotient map is onto, and
+  the inclusion of this range recovers \(f\). Restrict the module action
+  first to the image and also directly to \(P\). Both compatibility laws
+  follow by associativity of scalar multiplication. The equality of
+  the two composite characters now gives the claim by the graph
+  fibre rank comparison.
+\end{proof}
