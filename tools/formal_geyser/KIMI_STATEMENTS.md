@@ -19,6 +19,9 @@ Correct any discrepancy before returning it. Check the following items.
    In `OrbitRanks.weak`, Lean casts each dimension to an integer before
    summing. Inspect the elaborated types if a cast rewrite fails. A broad
    simplification may reduce the intended equality to `True` on one side.
+   In a Laurent module over an annihilator quotient, preserve the supplied
+   abbreviation for the coefficient ring. Check paired delimiters around
+   nested applications before closing the surrounding binder.
 4. Compare the conclusion with the written proof and the intended use.
    Include zero and empty cases unless the source excludes them. Respect
    the requested output format and keep the self-check outside Lean.

@@ -1,0 +1,71 @@
+# SHEAF dispatch for the parabolic induction library
+
+The #799 workspace uses the XMU version of SHEAF with its library-fragment
+backend. [ac_wave.py](ac_wave.py) connects the library tasks to SHEAF's
+existing dispatch lock, progress ledger, provider selection, slot limits,
+Slurm packing and per-rank receipt checks. Each invocation performs a single
+pass and terminates. It does not start sessions on the login node.
+
+## Integration
+
+The private SHEAF checkout must provide `xmu_library`, `xmu_jobs`,
+`xmu_progress`, `xmu_routing` and the XMU branch of `dispatch.py`.
+In an idle private checkout, copy the adapter to `tools/ac_wave.py`.
+Inside the XMU branch of `tools/dispatch.py`, before its call to `xmu.main`,
+use this entry point.
+
+```python
+if sys.argv[1:2] == ["ac-wave"]:
+    import ac_wave
+    return ac_wave.main(sys.argv[2:])
+```
+
+Keep the current project [statement checklist](../formal_geyser/KIMI_STATEMENTS.md)
+in the private SHEAF tools directory. Changes to the tool files change the
+driver digest. Finish outstanding jobs first and replan before submission.
+The optional `missing_import` check in the adapter recognizes exactly one
+prepended import from the supplied direct dependency list. The coordinator
+reviews the change, retains the original candidate, compares the integrated
+hash with the Lean input and records the preamble change on landing.
+
+## Finite passes
+
+Run from the private SHEAF root on XMU. The project CPU exemption applies.
+For example, the following submits a control job to collect finished ranks
+and plan the next reviewed nodes. The arguments are shell variables for
+the local node names.
+
+```bash
+sbatch --parsable tools/sheaf.sbatch project-cpu-exempt ac-wave \
+  --plan "$NODE_A" "$NODE_B"
+```
+
+Review the exact outbound prompts, role, hashes and source material for
+each plan. In a subsequent pass release the inspected digests. Additional
+plans can be requested in the same pass. The group and attempt numbers
+come from SHEAF. The slot limit and starts per minute apply across passes.
+
+```bash
+sbatch --parsable tools/sheaf.sbatch project-cpu-exempt ac-wave \
+  --site-proxy --release "$ID_A:$SHA_A" "$ID_B:$SHA_B" --plan "$NODE_C"
+```
+
+An empty pass collects completed jobs and prints a count by state.
+The summary reports the available slots and identifiers of deferred plans.
+Keep their original digests and check that the inputs still match before
+releasing them. Repeating a release skips already submitted attempts.
+Only approved digests can reach the provider. An interrupted submission
+stays in the ledger for accounting before any retry.
+
+For each statement check the signature, binders, coefficient rings and
+self-check receipt before making the proof task. Review the proof and
+compile it with its imports. Use `--failed ID:CHECK` for a failed proof,
+`--reject ID:SHA` for a rejected draft, and `--reviewed-design ID:SHA`
+for an accepted decomposition. Use `--landed ID:CHECK:COMMIT` after
+verifying the integrated proof. A pass can combine these operations.
+The coordinator still owns mathematical review, target comparisons,
+fresh replay and publication. See [the project rules](../../AGENTS.md).
+
+The focused tests are in [test_ac_wave.py](test_ac_wave.py). Run
+`python3 -B -m unittest -v test_ac_wave` in this directory in a CPU job.
+They use synthetic ledger records and do not call a model.
