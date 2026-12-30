@@ -8813,3 +8813,36 @@ vacuum coordinate and its inverse.
   $\alpha(p)$, move $p$ to the second factor and cancel the nonzero scalar.
   Tensor induction gives the vanishing of the entire space.
 \end{proof}
+
+\begin{definition}[Coordinates on an ambient chart]
+  \label{def:levi_matrix_chart_polynomial}
+  \lean{BMSZ.Theory.LeviExtension.Effective.matrixChartPolynomial, BMSZ.Theory.LeviExtension.Effective.matrixChartEntry, BMSZ.Theory.LeviExtension.Effective.matrixChartPresentation, BMSZ.Theory.LeviExtension.Effective.matrixChartEvaluation}
+  \leanok
+  For a subspace $U\subseteq X$ and a finite linear chart
+  $b:U\times\mathbf C\simeq\mathbf C^\tau$, put $\beta_i=\operatorname{pr}_i b$
+  and $L_b(\ell)=\sum_i\ell(b^{-1}e_i)Z_i$. Use the last projection
+  and the restrictions of forms on $X$ as the parameter and matrix entries.
+  The presentation substitutes their polynomials $L_b$ for the variables.
+  A linear map $d:(U\times\mathbf C)^*\to D$ into a complex algebra defines
+  evaluation by $Z_i\mapsto d(\beta_i)$.
+\end{definition}
+
+\begin{lemma}[Polynomial coordinates in a finite linear chart]
+  \label{lem:levi_matrix_chart_value}
+  \lean{BMSZ.Theory.LeviExtension.Effective.matrix_chart_entry_eval, BMSZ.Theory.LeviExtension.Effective.matrix_chart_base, BMSZ.Theory.LeviExtension.Effective.matrix_chart_linear_sum, BMSZ.Theory.LeviExtension.Effective.matrix_chart_scalar, BMSZ.Theory.LeviExtension.Effective.matrix_chart_dual_sum, BMSZ.Theory.LeviExtension.Effective.matrix_chart_variable, BMSZ.Theory.LeviExtension.Effective.matrix_chart_value, BMSZ.Theory.LeviExtension.Effective.matrix_chart_parameter_map}
+  \leanok
+  The polynomial $L_b(\ell)$ is linear in $\ell$, takes the value $\ell(y)$ at
+  $b(y)$ and equals $Z_i$ for $\ell=\beta_i$.
+  Evaluation by $d$ sends $L_b(\ell)$ to $d(\ell)$.
+  The chart presentation sends the parameter and matrix variables
+  to the polynomials of the corresponding linear forms.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand $y$ in the basis $b^{-1}e_i$. Applying $\ell$ gives the first
+  evaluation formula. Taking $\ell=\beta_i$ singles out the $i$-th coordinate.
+  The coefficients of the polynomial are linear in the form. The same
+  expansion gives $\ell=\sum_i\ell(b^{-1}e_i)\beta_i$ by extensionality.
+  Apply $d$ to this equality and evaluate the defining sum.
+  The last claim follows by evaluation on variables.
+\end{proof}
