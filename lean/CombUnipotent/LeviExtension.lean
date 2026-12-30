@@ -706,3 +706,5 @@ import CombUnipotent.LeviExtension.RegularOmegaResidual
 import CombUnipotent.LeviExtension.RegularOmegaIntertwine
 import CombUnipotent.LeviExtension.RegularOmegaEquality
 import CombUnipotent.LeviExtension.RegularOmegaQuotient
+import CombUnipotent.LeviExtension.LaurentEvaluationScalar
+import CombUnipotent.LeviExtension.LaurentActualResidual
