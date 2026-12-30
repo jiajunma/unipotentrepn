@@ -431,3 +431,13 @@ import CombUnipotent.LeviExtension.TensorCharacterScalar
 import CombUnipotent.LeviExtension.TensorCharacterPost
 import CombUnipotent.LeviExtension.CovariantTranslateMem
 import CombUnipotent.LeviExtension.RegularOperatorApply
+import CombUnipotent.LeviExtension.RegularPointMap
+import CombUnipotent.LeviExtension.CovariantTranslate
+import CombUnipotent.LeviExtension.RegularPointTensor
+import CombUnipotent.LeviExtension.RegularPointPure
+import CombUnipotent.LeviExtension.RegularPointScalar
+import CombUnipotent.LeviExtension.RegularPointPost
+import CombUnipotent.LeviExtension.RegularPointApply
+import CombUnipotent.LeviExtension.RegularOperatorAction
+import CombUnipotent.LeviExtension.CovariantTranslateRegular
+import CombUnipotent.LeviExtension.RegularTranslateInverse

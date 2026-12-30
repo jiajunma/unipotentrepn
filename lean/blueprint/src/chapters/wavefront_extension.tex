@@ -6539,3 +6539,61 @@ vacuum coordinate and its inverse.
   is regular. The covariance relation at $gk$ gives the same
   relation for the translate at $k$ by $g(kh)=(gk)h$.
 \end{proof}
+
+\begin{definition}[Specialization at a character]
+  \label{def:levi_regular_point}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.regularPointMap}
+  \leanok
+  Choose a linear retraction $r$ of $j_U$ and define
+  $E_{\chi,U}=(\chi\otimes 1)r$ on functions $G\to U$.
+  Such a retraction exists by injectivity and extension of a basis.
+\end{definition}
+
+\begin{lemma}[Evaluation and regular operators]
+  \label{lem:levi_regular_point}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.regular_point_tensor, BMSZ.Theory.LeviExtension.CompactBase.regular_point_pure, BMSZ.Theory.LeviExtension.CompactBase.regular_point_apply, BMSZ.Theory.LeviExtension.CompactBase.regular_point_scalar, BMSZ.Theory.LeviExtension.CompactBase.regular_point_post, BMSZ.Theory.LeviExtension.CompactBase.regular_operator_action}
+  \leanok
+  On regular $y$ the value of $E_{\chi,U}$ is independent of $r$.
+  The function $g\mapsto a(g)u$ has value $\chi(a)\otimes u$,
+  in particular $1\otimes u$ for the constant function $u$.
+  Evaluation takes $ay$ to $\chi(a)E_{\chi,U}(y)$ and $Ly$ to
+  $(1\otimes L)E_{\chi,U}(y)$ for fixed complex linear $L$.
+  If $T(g):U\to W$ is regular on each fixed vector, then
+  \[
+     E_{\chi,W}(g\mapsto T(g)y(g))=T_{E_{\chi,W}} E_{\chi,U}(y).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift the regular function to a tensor $t$. Every retraction
+  recovers $t$ on $j_U(t)$, so the first formulas follow from
+  Lemma~\ref{lem:levi_tensor_character}. For a constant vector the
+  operator formula is the defining formula on a pure tensor.
+  It passes to sums by linearity. Both applications of evaluation
+  commute with scalar multiplication via $\chi$, since $T(-)y(-)$
+  is regular. This proves the formula on the span.
+\end{proof}
+
+\begin{definition}[Change of frame on covariants]
+  \label{def:levi_covariant_translate}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.covariantTranslate}
+  \leanok
+  On the module $F$ of right covariants use
+  $T(g)x(k)=x(gk)$. Lemma~\ref{lem:levi_covariant_translate_family}
+  gives a linear endomorphism of $F$.
+\end{definition}
+
+\begin{lemma}[The family of changes of frame]
+  \label{lem:levi_covariant_translate_regular}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.covariant_translate_regular, BMSZ.Theory.LeviExtension.CompactBase.regular_translate_inverse}
+  \leanok
+  The family $T$ is regular on each vector of $F$, with values
+  in $F$, and $T(g)T(g^{-1})x=x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply descent in Lemma~\ref{lem:levi_regular_operator} to the
+  inclusion of $F$ into functions. Regularity after inclusion is
+  Lemma~\ref{lem:levi_covariant_translate_family}. For cancellation
+  evaluate at $k$ and use $g^{-1}(gk)=k$.
+\end{proof}
