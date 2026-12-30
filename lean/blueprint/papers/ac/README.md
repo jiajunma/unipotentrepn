@@ -6,6 +6,8 @@
 
 This is a natural-language proof companion to the [graded comparison](../AC.md). It treats associated cycles (AC) of Harish-Chandra modules, their weak cycles and the parabolic induction needed in §§9–10. Formal proof status is recorded independently in [entries.tsv](../entries.tsv). A proposed declaration on these pages is a target for future work.
 
+For Proposition 9.5 see the [argument and its exact outstanding comparisons](induction-proof.md). The public Lean theorem still uses both character registrations. The direct argument computes individual weak cycle multiplicities.
+
 ## The question that determines the route
 
 Fix a complex nilpotent orbit $\mathcal O'$ and a bounded source representation. For a good filtration we know the support and the successive reduced layers of its symbol module. We need the **individual** ranks on each top compact-complex orbit of the normalized induction in Proposition 9.5. A statement about the largest complex orbit or the sum of ranks loses information needed in 10.5. The application to 10.2 retains the stabilizer representations until the last positivity test.
