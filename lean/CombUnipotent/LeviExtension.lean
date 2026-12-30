@@ -846,3 +846,12 @@ import CombUnipotent.LeviExtension.LeviMiddleRegular
 import CombUnipotent.LeviExtension.LeviInverseCoefficient
 import CombUnipotent.LeviExtension.LeviConjugationRegular
 import CombUnipotent.LeviExtension.LeviOperatorRegular
+import CombUnipotent.LeviExtension.FibrePointScalar
+import CombUnipotent.LeviExtension.FibreTensorComplex
+import CombUnipotent.LeviExtension.FibreTensorValue
+import CombUnipotent.LeviExtension.FibreTensorBalanced
+import CombUnipotent.LeviExtension.FibreTensorKernel
+import CombUnipotent.LeviExtension.FibreTensorLift
+import CombUnipotent.LeviExtension.FibreTensorReverse
+import CombUnipotent.LeviExtension.FibreTensorEquivalence
+import CombUnipotent.LeviExtension.FibreRankBaseChange

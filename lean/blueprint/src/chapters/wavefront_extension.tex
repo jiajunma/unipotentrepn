@@ -8509,3 +8509,19 @@ vacuum coordinate and its inverse.
   \leanok
   Choose the restrictions by stability of the middle block. Test the product with the inverse on the inclusion of $W$. Conjugation on the middle block is obtained by lifting to the full endomorphism algebra, conjugating there and compressing. Restriction of coefficients to $H$ and fixed linear postcomposition preserve regularity. For inversion first lift the inverted values to a regular function on the cover and then restrict to $H$.
 \end{proof}
+
+\begin{lemma}[Extending a complex point fibre]
+  \label{lem:levi_fibre_tensor_equivalence}
+  \lean{BMSZ.Theory.LeviExtension.Effective.fibre_point_scalar, BMSZ.Theory.LeviExtension.Effective.fibre_tensor_complex, BMSZ.Theory.LeviExtension.Effective.fibre_tensor_value, BMSZ.Theory.LeviExtension.Effective.fibre_tensor_balanced, BMSZ.Theory.LeviExtension.Effective.fibre_tensor_kernel, BMSZ.Theory.LeviExtension.Effective.fibre_tensor_lift, BMSZ.Theory.LeviExtension.Effective.fibre_tensor_reverse, BMSZ.Theory.LeviExtension.Effective.fibre_tensor_equivalence, BMSZ.Theory.LeviExtension.Effective.fibre_rank_base_change}
+  \leanok
+  Let $A$ be a commutative complex algebra and $N$ an $A$-module with compatible complex structure. Suppose $A$ acts on a complex extension field $\Omega$ via a character $\chi:A\to\mathbf C$. Put $J=(\ker\chi)N$. There is an $\Omega$-linear equivalence
+  \[
+   \Omega\otimes_A N \longrightarrow \Omega\otimes_{\mathbf C}(N/J),
+   \qquad z\otimes n\longmapsto z\otimes[n].
+  \]
+  The $\Omega$-finrank of the source equals the complex finrank of $N/J$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The class of $an$ is $\chi(a)[n]$ because $a-\chi(a)1$ lies in the kernel. Thus $n\mapsto1\otimes[n]$ is $A$-linear and gives the forward map. The complex linear map $n\mapsto1\otimes_A n$ kills every kernel multiple by balancing. Descend through the quotient and extend scalars. The two maps are inverse on pure tensors and hence everywhere. A complex basis extends to an $\Omega$-basis.
+\end{proof}
