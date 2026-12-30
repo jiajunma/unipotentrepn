@@ -38,4 +38,9 @@ theorem unitary_minimal_of_packet {cv : Bool} {z : Signs} {X : Action (Unitary c
     UnitaryLift.Unitarizable X := by
   exact minimal_of_even_indefinite (fun z _ _ hn _ X h ↦ minimal_genuine_unitary hn h) h
 
+theorem theorem21_without_minimal :
+    BMSZ.Theory.Paper.Theorem21 ↔ RemainingLinearStatement ∧ NonminimalUnitaryStatement ∧
+      PositiveRankClassicalStatement := by
+  rw [reduced_one_one, minimal_remove_genuine (fun z _ _ hn _ X h ↦ minimal_genuine_unitary hn h)]
+
 end BMSZ.Theory.Paper.JAMS
