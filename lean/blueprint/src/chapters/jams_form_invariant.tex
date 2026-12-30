@@ -1,0 +1,75 @@
+\chapter{The quadratic invariant for the full isometry group}
+\label{chap:jams_form_invariant}
+
+In issue \#645 the group in (2.1) acts on an ordered product in
+the universal enveloping algebra. We first compute in the matrix
+algebra, writing $E_{ij}$ for the matrix units and $C_g(A)=gAg^{-1}$.
+
+\begin{lemma}[Duality under conjugation]
+  \label{lem:jci_duality}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.matrix_unit_sandwich, BMSZ.Theory.Paper.JAMS.Family.conjugate_weighted_sum, BMSZ.Theory.Paper.JAMS.Family.conjugate_units_dual}
+  \leanok
+  For any invertible complex matrix $g$ of size $n$ and any indices $a,b$,
+  \[
+    \sum_{i,j} C_g(E_{ij})_{ab}\, C_g(E_{ji})=E_{ba}.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The $(a,b)$ entry of $A E_{ij} B$ is $A_{ai}B_{jb}$. Thus the
+  coefficient of $E_{ji}$ before the second conjugation is
+  $g_{ai}(g^{-1})_{jb}$. This is the $(j,i)$ entry of
+  $g^{-1}E_{ba}g$. Conjugating this entire matrix by $g$ gives the claim.
+\end{proof}
+
+\begin{lemma}[An ordered contraction]
+  \label{lem:jci_order}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.linear_product_expansion, BMSZ.Theory.Paper.JAMS.Family.contraction_sum_swap, BMSZ.Theory.Paper.JAMS.Family.linear_second_contraction}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.linear_ordered_contraction, BMSZ.Theory.Paper.JAMS.Family.quadratic_conjugation}
+  \leanok
+  \uses{lem:jci_duality}
+  Let $T$ be a complex linear map from the matrices into an associative
+  complex algebra. If $\sum_{i,j}(A_{ij})_{ab}B_{ij}=E_{ba}$ for all
+  $a,b$, then
+  \[
+    \sum_{i,j} T(A_{ij})T(B_{ij})=\sum_{a,b}T(E_{ab})T(E_{ba}).
+  \]
+  This applies to $A_{ij}=C_g(E_{ij})$ and $B_{ij}=C_g(E_{ji})$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the first factor in the matrix units. Exchange the two finite
+  pairs of summation indices. For fixed $a,b$ keep $T(E_{ab})$ on
+  the left and sum the scalar multiples of the second factor inside
+  $T$. Apply the stated duality. This preserves the product order
+  even in a noncommutative target.
+\end{proof}
+
+\begin{definition}[The projected quadratic element]
+  \label{def:jci_element}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.skewLift, BMSZ.Theory.Paper.JAMS.Family.formQuadratic}
+  \leanok
+  \uses{def:jcf_linear}
+  Take the orthogonal form in every dimension or the alternating
+  form in even dimension. Let $\iota$ be the canonical Lie map into
+  $U(\mathfrak g)$, put $T=\iota\circ P$ and set
+  \[
+    Q=\sum_{i,j}T(E_{ij})T(E_{ji}).
+  \]
+  Here $P(A)=A-A^\sharp$ has no factor of one half.
+\end{definition}
+
+\begin{theorem}[Invariance on every component]
+  \label{thm:jci_fixed}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.skew_lift_conjugate, BMSZ.Theory.Paper.JAMS.Family.quadratic_full_action, BMSZ.Theory.Paper.JAMS.Family.form_quadratic_fixed}
+  \leanok
+  \uses{def:jci_element, thm:jcf_equivariant, thm:ji_fixed, lem:jci_order}
+  The element $Q$ belongs to the full fixed algebra of (2.1).
+\end{theorem}
+\begin{proof}
+  \leanok
+  On generators an isometry $g$ sends $T(A)$ to $T(C_g(A))$ by
+  equivariance of $P$. Apply the algebra action to both ordered
+  factors and use the contraction lemma. This also covers the
+  determinant-negative orthogonal component and the empty sum at $n=0$.
+\end{proof}

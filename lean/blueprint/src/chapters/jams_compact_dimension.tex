@@ -1,0 +1,60 @@
+\chapter{Finite dimensionality for compact operator images}
+\label{chap:jams_compact_dimension}
+
+The representations in issue \#655 are on the original Hausdorff complex
+space $V$ of the action $X$. Simplicity means that $V$ is nonzero and
+has no nonzero proper closed invariant subspace.
+
+\begin{lemma}[Passing from a finite subspace to the whole space]
+  \label{lem:jcd_simple}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.finite_of_simple_piece, BMSZ.Theory.Paper.JAMS.Family.finite_piece_of_compact_operators}
+  \leanok
+  \uses{thm:jams_compact_piece}
+  A simple action with a nonzero invariant finite-dimensional subspace
+  has finite dimension. Suppose $V$ is complete, polynormable and first
+  countable, and a second countable compact Hausdorff group $K$ maps
+  homomorphically to $G$ by $i$. If the restricted orbits are continuous
+  and $X(i(K))=X(G)$, such a subspace exists for any nonzero $V$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A finite-dimensional subspace is closed. Simplicity therefore makes
+  the given inclusion surjective. For existence take a nonzero finite
+  subspace invariant under $K$ by the compact group result. Given
+  $g\in G$, choose $k\in K$ inducing the same operator. This proves
+  invariance under $g$ on that very subspace.
+\end{proof}
+
+\begin{theorem}[The compact operator criterion]
+  \label{thm:jcd_operator}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.finite_of_compact_group, BMSZ.Theory.Paper.JAMS.Family.finite_of_compact_operators}
+  \leanok
+  \uses{lem:jcd_simple}
+  Under these hypotheses on $V$, $K$ and $i$, a simple action is
+  finite dimensional. This includes a strongly continuous action of a
+  second countable compact Hausdorff group on $V$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the two parts of the lemma in succession. For a compact group
+  take its identity homomorphism.
+\end{proof}
+
+\begin{theorem}[Applications to the standard groups]
+  \label{thm:jcd_standard}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.compact_classical_finite, BMSZ.Theory.Paper.JAMS.Family.native_zero_finite}
+  \leanok
+  \uses{thm:jcd_operator, thm:jams_classical_rank, lem:jzp_image}
+  A special classical action at real rank zero is finite dimensional.
+  The same holds at any rank for a simple smooth moderate action whose
+  derived action vanishes on all Lie generators in one adapted basis.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At rank zero the standard group itself is compact. In the second
+  case the polar decomposition shows that every operator is induced
+  by an element of the native maximal compact subgroup. Its topology is
+  induced from the second countable ambient group. In each case the
+  given representation supplies the required completeness and continuous
+  orbits. Apply the criterion on the original space.
+\end{proof}
