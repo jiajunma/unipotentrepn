@@ -620,3 +620,5 @@ import CombUnipotent.LeviExtension.LaurentDegreeRepresentation
 import CombUnipotent.LeviExtension.LaurentCoefficientSymbol
 import CombUnipotent.LeviExtension.LaurentCoefficientConstant
 import CombUnipotent.LeviExtension.SectionGradingInclusion
+import CombUnipotent.LeviExtension.MiddleFibreRelations
+import CombUnipotent.LeviExtension.SectionValueQuotient

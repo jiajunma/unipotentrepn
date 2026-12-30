@@ -7654,3 +7654,33 @@ vacuum coordinate and its inverse.
   coordinate on scalar-extended sections agrees with the centred
   orbit action by the pointwise grading identity.
 \end{proof}
+
+\begin{definition}[Middle fibre relations]
+  \label{def:levi_middle_fibre_relations}
+  \lean{BMSZ.Theory.LeviExtension.Effective.middleFibreRelations}
+  \leanok
+  The middle relations are the $\Omega$-span of all $R_b(y)n$
+  for middle coordinates $b$ and extended vectors $n$.
+\end{definition}
+
+\begin{lemma}[The quotient map on representatives]
+  \label{lem:levi_section_value_quotient}
+  \lean{BMSZ.Theory.LeviExtension.Effective.section_value_quotient}
+  \leanok
+  Take a stable module of sections and an onto linear map $e$ from
+  its geometric scalar extension to the extended middle module.
+  Assume the kernel lies in the total relations, the parameter
+  difference evaluates to zero and every entry difference evaluates
+  to $R_{\ell\circ j}(y)e$. Then there is a linear isomorphism of
+  the total quotient with the middle fibre sending $[x]$ to $[e(x)]$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restriction of linear coordinates along $j$ is onto by the Witt
+  left inverse. The images of the defining differences thus span
+  the middle relations, using surjectivity of $e$ for their arguments.
+  If $e(x)$ belongs to this span, lift it to a total relation and
+  subtract that lift from $x$. The remainder belongs to the kernel,
+  so the induced onto map is also injective. Its defining formula
+  gives the stated value on representatives.
+\end{proof}
