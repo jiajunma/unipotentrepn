@@ -84,4 +84,14 @@ theorem level_zero_left {V : Type} [AddCommGroup V] [Module ℂ V] (B : ℕ → 
     B 0 (R x) y = 0 := by
   rw [← Positive.hermitian (hp 0) (R x) y, h, map_zero]
 
+theorem level_cross_endpoint {V : Type} [AddCommGroup V] [Module ℂ V] (B : ℕ → Positive.Form V) (n
+    : ℕ) (R F : Module.End ℂ V) (h : ∀ x y, levelSum B n (R x) y + levelSum B n x (F y) = B n x (F
+    y)) (k : ∀ x y, levelSum B n x (R y) + levelSum B n (F x) y = B n (F x) y) (c : ℂ) (x : V) :
+    levelSlope B n (c • R + conj c • F) x = (conj c * B n x (F x) + c * B n (F x) x).re := by
+  unfold levelSlope
+  congr 1
+  simp only [LinearMap.smul_apply, LinearMap.add_apply, map_add, map_smul,
+    map_smulₛₗ, smul_eq_mul, starRingEnd_apply, star_star]
+  linear_combination (star c) * h x x + c * k x x
+
 end BMSZ.Theory.Paper.JAMS
