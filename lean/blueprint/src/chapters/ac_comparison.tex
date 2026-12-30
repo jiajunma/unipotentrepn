@@ -2107,6 +2107,90 @@ of the punctured commutative action.
   have to be constructed.
 \end{proof}
 
+\begin{lemma}[Image ranks for both central signs]
+  \label{lem:ac_rank_image}
+  \lean{BMSZ.AC.Rees.ranked_of_graded}
+  \leanok
+  \uses{lem:ac_rees_weak_image}
+  In the setting of Lemma~\ref{lem:ac_rees_weak_image} take a good
+  filtration of the algebraic module, an injective map intertwining the
+  compact action for the specified lifts, and a differential along the
+  native paths. Require the image to contain all compact-finite vectors
+  and the Lie directions to intertwine. Then every reading of the graded
+  module gives the same ranks on the representation, with no condition
+  on the central character.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The filtration identifies its coordinate operators with the given
+  Lie directions. The image filtration is good, and the injective map
+  induces a graded isomorphism by Lemma~\ref{lem:ac_rees_weak_image}.
+  Transport the reading along this isomorphism.
+\end{proof}
+
+\begin{lemma}[Powers and point fibres of finite products]
+  \label{lem:ac_rank_product}
+  \lean{BMSZ.AC.Rees.multiple_map_le, BMSZ.AC.Rees.multiple_product, BMSZ.AC.Rees.power_product_equiv, BMSZ.AC.Rees.power_product_zero}
+  \lean{BMSZ.AC.Rees.quotient_product_equiv, BMSZ.AC.Rees.power_fibre_product, BMSZ.AC.Rees.layer_product_rank}
+  \leanok
+  For an ideal $I$ of a commutative ring and a finite product of
+  modules, taking $I^k$ times the module and reducing modulo an ideal
+  commute with the product. Over the ambient polynomial ring let the
+  modules be Noetherian with compatible complex scalars. At every point
+  whose maximal ideal contains $I$, the fibre dimension of the $k$th
+  ideal layer is the sum of the corresponding dimensions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Linear maps carry multiples into multiples. Apply this to the
+  projections and then sum the coordinate inclusions to prove the
+  reverse inclusion. Reduce the product of power modules by the
+  product of their submodules of multiples. The quotient is the product
+  of the quotients. Since $I^{k+1}M\subseteq\mathfrak m I^kM$,
+  passing from the power to its layer preserves the fibre. Finite
+  generation of each power gives finite-dimensional fibres, so their
+  dimensions add.
+\end{proof}
+
+\begin{lemma}[A common cutoff for weak cycles]
+  \label{lem:ac_rank_readings}
+  \lean{BMSZ.AC.Rees.common_cutoff, BMSZ.AC.Rees.weak_product, BMSZ.AC.Rees.reads_product}
+  \leanok
+  \uses{lem:ac_rank_product,lem:ac_rees_weak_layers,lem:reflection_rank_read}
+  For a finite family of Noetherian symbol modules on the same orbit
+  table, the weak reading of the product is the sum of the readings.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the supremum of the killing exponents, using zero for an empty
+  family. The common power kills each module and hence the product.
+  Extending a reading to that exponent adds only zero terms. Sum
+  Lemma~\ref{lem:ac_rank_product} over the layers and the table points.
+  These sums are finite. The layers of the product are finitely
+  generated, so the resulting cycle is a reading.
+\end{proof}
+
+\begin{theorem}[Additivity of ranks for finite sums]
+  \label{thm:ac_rank_sum}
+  \lean{BMSZ.Theory.LeviExtension.ranked_direct_sum}
+  \leanok
+  \uses{lem:ac_rank_readings,thm:moment_good,lem:moment_maps,lem:polar_noetherian,lem:star_rank_transfer}
+  For a finite family of actions of the same real classical group by
+  continuous linear operators, assume a rank reading on a common orbit
+  table for each action. The coordinatewise action has the sum of these
+  readings, including when some summands vanish.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose the witnessing good filtrations. Their product is good by
+  Theorem~\ref{thm:moment_good}. Its associated graded module is the
+  product of the individual graded modules. These are Noetherian by
+  Lemma~\ref{lem:polar_noetherian}. Apply Lemma~\ref{lem:ac_rank_readings}
+  and transport the reading back through the graded isomorphism.
+  Each summand contributes once. Computing the geometric coefficients
+  in JAMS (9.38) still requires the signed multiplicity calculation.
+\end{proof}
+
 \begin{theorem}[Ideal transport in JAMS 8.5 and 8.8]
   \label{thm:ac_transport}
   \lean{BMSZ.AC.slice_zero, BMSZ.AC.slice_eq, BMSZ.AC.slice_rank, BMSZ.AC.Model.transport}

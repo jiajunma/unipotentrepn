@@ -9,10 +9,17 @@ Correct any discrepancy before returning it. Check the following items.
    Read the surrounding section variables and check which arguments stay
    explicit. Bind any parameter used only in the proof explicitly. For a
    structure, check every field against the full declaration, including
-   the last field.
+   the last field. When applying a partially explicit term such as
+   `(@f x)`, check whether Lean inserts the next implicit argument
+   outside the parentheses. Keep the arguments supplied explicitly
+   in the same application of `@f`.
 2. Copy Lean identifiers from the supplied declarations with the same case
    and qualification. For the point fibre of an ideal layer, use `Fibre`,
    as in `OrbitRanks.weak`. A field named `fibre` has a different meaning.
+   Check the namespace where a symbol was declared. For example, the
+   `power` in `OrbitRanks.reads` is `Moment.power`. When a receipt is
+   requested, cite an identifier present in both the supplied context
+   and the new signature.
 3. Check both sides of each equality, the direction of each implication,
    and all source and target modules. Preserve coercions, scalar rings,
    subtypes, index sets, and the location of casts in finite sums.
