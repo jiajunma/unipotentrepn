@@ -97,6 +97,7 @@ are three different measures of progress.
 | [#595](https://github.com/jiajunma/unipotentrepn/issues/595) | Proved with explicit matrix and form hypotheses | [Dual weight descent](../../CombUnipotent/Theory/JAMSExtremalWeight.lean) reaches an endpoint and gives vanishing in the appropriate off-block direction. The application to genuine actions is in #598. |
 | [#598](https://github.com/jiajunma/unipotentrepn/issues/598) | Proved | [The extremal form](../../CombUnipotent/Theory/JAMSGenuineExtremalForm.lean) comes from the actual differential, with the compact adjoints, matrix continuity, both endpoint alternatives and the corresponding vanishing. Invariance under the full group is a later step. |
 | [#621](https://github.com/jiajunma/unipotentrepn/issues/621) | Proved | [The normalized forms](../../CombUnipotent/Theory/JAMSSuccessiveForms.lean) satisfy the two compact adjoints and the cross relation at every positive level. The proof takes the starting form explicitly and leaves the sum and the passage to the group to the subsequent steps. |
+| [#625](https://github.com/jiajunma/unipotentrepn/issues/625) | Proved | [Entry covariance and compact decay](../../CombUnipotent/Theory/JAMSCompactWeightDecay.lean) hold for either phase and block order, with the indicated hypotheses on the action, the differential, the forms and the initial polynomial bound. Summation and full invariance are separate. |
 | [#558](https://github.com/jiajunma/unipotentrepn/issues/558) | Proved on the original ordinary group | [Two same-sign coordinates](../../CombUnipotent/Theory/JAMSOrdinaryCompactPair.lean) give four weak compact directions for every signature of total size at least three, including definite signatures. Both coordinate circles return at two pi. |
 | [#592](https://github.com/jiajunma/unipotentrepn/issues/592) | Proved in every signature | [The first block circle](../../CombUnipotent/Theory/JAMSUnitaryBlockMode.lean) gives a nonzero continuous dual weight for the first block trace, including on the determinant cover. The extremal form is constructed in #598. |
 | [#322](https://github.com/jiajunma/unipotentrepn/issues/322) | Real rank zero proved | [Theorem 2.1 on compact classical groups](../../CombUnipotent/Theory/JAMSClassicalCompact.lean) includes every valid signature of real rank zero, all admitted partitions, the low-dimensional D* case and the metaplectic test (#354). The remaining classical statement concerns exactly the signatures of positive real rank. |
@@ -338,6 +339,26 @@ The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
 
+### Entry covariance and rapid decay
+
+For #625 conjugating the weak one-parameter subgroups determines the
+matrix units on the given representation. The inverse projection
+occurs on the left when the block trace moves past the action.
+The bound over a fixed compact group subset passes to a finite union
+of compact vector images. One step increases the power on the left
+and keeps the polynomial exponent on the right. This proves rapid
+decay for either block order, including the two-vector and boundary
+estimates. The level properties and initial polynomial bound are
+explicit inputs. Full invariance remains in #626.
+
+At `8cf60c60f25a` GJED1 covered 91 theorems and three definitions
+in eleven modules. Job 4903317 replayed all 94 declarations without
+replay cache hits. Only the standard three axioms occurred. Job
+4903207 checked the chapter and the closure of 50,770 declarations
+in 2,956 imported modules. The registration class was absent and
+strict coverage reached all 13,183 library modules. Job 4903410
+checked the 2,958 input files and all proof attributions.
+
 ### The extremal form on the given genuine action
 
 For #598 the annihilation and the weak velocities refer to the
@@ -346,9 +367,10 @@ For N ≥ 3 the two dual endpoints give opposite first-block weights.
 The negative case reverses the order. The compact average is continuous,
 nonnegative on the diagonal and strictly positive at some vector.
 It has both compact adjoints and the corresponding off-block vanishing.
-There is no extra lower bound on either block size. Invariance under
-the full group still requires the estimates and summation in #624,
-#625 and #626 and their application in #630.
+There is no extra lower bound on either block size. The new covariance estimate
+in #625 gives rapid decay once the polynomial bound of #624 is
+available. The passage to the full group is treated separately in
+#626 and #630.
 
 GJEF1 at `e7b1bfda2db5` covered 40 theorems in seven modules.
 Job 4902683 replayed every target with no replay cache hit and only
@@ -1895,6 +1917,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | JWG1 | cbbe4c99cf | 12 | 36 | JAMS (2.2), #595 for #321. For two disjoint blocks of total size at least three with opposite traces, prove the gap from compact adjoints, positivity and shifted minors. Continuous matrix entries with the usual brackets allow descent to a nonzero endpoint functional in one of the two orientations. Issue #598 supplies the special action inputs. Fresh job 4896880. No import of registered assumptions. Ledger 4896928. |
 | GJEF1 | e7b1bfda2db5 | 7 | 40 | Weak continuity and compact adjoints, the actual dual modes, descent in both orders and the initial form on the given determinant cover in total size at least three. Fresh job 4902683, request 7a0d100da75e4b1a9f8fe6318a6b13c1. |
 | GJSF1 | 5f2e7914ab7f | 9 | 77 | The block weights, positive factors, compact cancellations, ordered commutator and recursion of the cross adjoint from the initial form, including the first step. Fresh job 4901631, request 54d5c698ee1246a99d93426857cb7ca7. |
+| GJED1 | 8cf60c60f25a | 11 | 94 | Conjugation of matrix entries, the block trace estimate and rapid decay of compact orbit integrals from one polynomial bound. Both orders and the uniform majorants are included. Fresh job 4903317, request 5d23fa541f844ea9b933401aadbce04e. |
 | RS34 | f1a005d77a | 7 | 7 | Recover the good filtration from graded Laurent localization and finite generation over the Lie and parameter algebra. Establish finite support and the homogeneous image from polynomial projections. Formal Geyser 4896440 and 4896467 produced four replies with peak four. The generated-algebra induction needed its explicit motive. The identification on the punctured axis remains a hypothesis. Fresh worker 4896510, paired sources 4896572, ledger 4896631. |
 | RS34V | fe8c971c39 | 2 | 2 | The removal of smoothFinite changed LocalAssumptions among transitive dependencies. Rechecked the two affected Laurent criteria. Fresh worker 4896685, paired sources 4896747, ledger 4896921. |
 | RS35 | db0c3d9845 | 4 | 4 | Both covering groups and all good filtrations. Convert the common class on the actual support into the original and target bundle cycles. The Laurent module and first lattice are provided separately. Fresh review of the valuation lemmas after the imported smooth registry changed. Fresh worker 4896685, paired sources 4896779, ledger 4896920. |
