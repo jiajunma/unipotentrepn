@@ -105,6 +105,39 @@ theorem read_of_projection (hu : UniformCycles (Z := Z) hs ht xs u)
   exact ⟨hN,hR,hk,hl'⟩
 
 include he hx hv hc in
+/-- The two projections for a supplied integral, with the same values on pure
+classes. The moment hypothesis here allows arbitrary source and target shapes. -/
+theorem integral_bounded (hr : Z.Realizes M T) (hl : M.FiniteLength)
+    (hi : S.space.momentRight A.space ⁻¹' shapeClosure A.space ys ⊆
+      S.space.momentLeft A.space ⁻¹' shapeClosure S.space xs)
+    (hb : M.bounded ys) :
+    T.bounded xs ∧
+    ∃ N : HC (ClassicalLift.target S A) (FinitePart S (full P.ω π)),
+    ∃ R : HC (ClassicalLift.target S A) (FinitePart S ((Symplectic.target P.ω).onQuotient I)),
+      N.FiniteLength ∧ R.FiniteLength ∧
+      RealizesFinite P.target (full P.ω π) N (FinitePart S (full P.ω π)).subtype ∧
+      RealizesFinite P.target ((Symplectic.target P.ω).onQuotient I) R
+        (FinitePart S ((Symplectic.target P.ω).onQuotient I)).subtype ∧
+      ∃ (p : HC.Projection T N) (q : HC.Projection N R),
+        N.bounded xs ∧ R.bounded xs ∧ (HC.sub p.respects.ker).bounded xs ∧
+        (HC.sub q.respects.ker).bounded xs ∧
+        (∀ w x, (p.p (Z.q M w x)).val = Analytic.pure P.ω π (e w).val (j x)) ∧
+        (∀ w x, (q.p (p.p (Z.q M w x))).val = I.form.ker.mkQ (pureTensor (j x) (e w).val)) ∧
+        ∃ f : Analytic.Lift P.ω π →L[ℂ] (CompletedTensor E (Analysis.Model P.dim) ⧸ I.form.ker),
+          IsQuotientMap f ∧ IsOpenMap f ∧
+          (∀ y, f ((differences P.ω π).mkQ y) = I.form.ker.mkQ y) ∧
+          (∀ g y, f (full P.ω π g y) = (Symplectic.target P.ω).onQuotient I g (f y)) ∧
+          ∀ z, (q.p z).val = f z.val := by
+  obtain ⟨N,R,hn,hr',hN,hR,m,n,hm,ho,hq,hs',h₁,h₂,h₃⟩ :=
+    integral_projection he hx hv I hc hr hl
+  let p : HC.Projection T N := ⟨m,hm,ho⟩
+  let q : HC.Projection N R := ⟨n,hq,hs'⟩
+  have ht := IdealTransfer.polynomial_bound P Z e M hi hb he T hr
+  obtain ⟨hk,hbN⟩ := p.seq.bounded_iff.mp ht
+  obtain ⟨hk',hbR⟩ := q.seq.bounded_iff.mp hbN
+  exact ⟨ht,N,R,hn,hr',hN,hR,p,q,hbN,hbR,hk,hk',h₁,h₂,h₃⟩
+
+include he hx hv hc in
 theorem integral_cycles (hu : UniformCycles (Z := Z) hs ht xs u)
     (hr : Z.Realizes M T) (hl : M.FiniteLength)
     (hb : M.bounded (DualPart.momentDescent xs (finrank ℂ A.V))) :
@@ -113,7 +146,7 @@ theorem integral_cycles (hu : UniformCycles (Z := Z) hs ht xs u)
 
 include he hx hv hc in
 /-- All terms in (10.2) for the specified source coordinates, vacuum map and
-integral. The target annihilator conclusion uses the one indicated input. -/
+integral. The same transferred ideal controls both successive images. -/
 theorem regular_integral (h : DualPart.RegularDescent xs (finrank ℂ A.V))
     (ho : (shape S.space xs).Nonempty) (hl : M.FiniteLength)
     (hb : M.bounded (DualPart.momentDescent xs (finrank ℂ A.V))) :
@@ -123,14 +156,13 @@ theorem regular_integral (h : DualPart.RegularDescent xs (finrank ℂ A.V))
       GroupOf (dualCover (ClassicalLift.target S A)) xs),
       UniformCycles (Z := Z) hs ht xs u ∧
       ∃ T : HC (ClassicalLift.target S A) (Z.Full M), Z.Realizes M T ∧ T.FiniteLength ∧
-        (LocalAssumptions.DenseOrbit (ClassicalLift.target S A) → T.bounded xs) ∧
+        T.bounded xs ∧
         IntegralRead P π Z e M j T I hs ht xs u := by
   obtain ⟨hs,ht⟩ := actual_sheets P.dual Z.chart.dual
   obtain ⟨u,hu⟩ := uniform_cycles (Z := Z) hs ht hv h ho
   obtain ⟨T,hr,hT⟩ := Z.algebraic_length hs ht hv X M hl
   refine ⟨hs,ht,u,hu,T,hr,hT,?_,integral_cycles he hx hv I hc hu hr hl hb⟩
-  intro hD
-  exact Z.bounded_of_realizes hs ht ho (regular_inclusion Z.chart.dual h ho) M hl hb T hr hT
+  exact IdealTransfer.polynomial_bound P Z e M (regular_inclusion Z.chart.dual h ho) hb he T hr
 
 open Analysis.ActualMargins
 

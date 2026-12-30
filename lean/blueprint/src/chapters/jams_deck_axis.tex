@@ -1,0 +1,103 @@
+\chapter{The first return in the determinant cover}
+\label{chap:jams_deck_axis}
+
+Issue \#661 concerns a genuine special action $X$ on the cover of
+$U(p,q)$ with $z^2=\det A$. Let $N=p+q$. The central circle detects
+the deck involution only in odd size. A single coordinate works in
+both parities.
+
+\begin{lemma}[One coordinate of either sign]
+  \label{lem:jdk_axis}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.coordinate_exists, BMSZ.Theory.Paper.JAMS.Family.genuine_no_coordinate_zero, BMSZ.Theory.Paper.JAMS.Family.coordinate_form_skew}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.coordinate_phase_slope, BMSZ.Theory.Paper.JAMS.Family.coordinate_matrix_return, BMSZ.Theory.Paper.JAMS.Family.half_turn_phase}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.deck_return_coordinates}
+  \leanok
+  \uses{thm:jams_ordinary_compact_pair, def:jd_signature}
+  For $N>0$, choose a signed coordinate $j$. The matrix
+  $B=\mathrm{i}E_{jj}$ is skew for the signed form. Its exponential
+  returns to the identity at time $2\pi$, when the phase with slope
+  $\mathrm{i}/2$ is $-1$. These coordinates specify the deck
+  involution $\epsilon$. For $N=0$ the index set is empty.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A positive or a negative block supplies an index precisely in
+  positive total size. The matrix unit commutes with the diagonal
+  form and is self-adjoint. Its imaginary multiple has trace
+  $\mathrm{i}$. Exponentiation acts on the selected diagonal entry by
+  $e^{\mathrm{i}t}$, and halving the trace gives the lifted phase.
+  Evaluate both exponentials at $2\pi$ and use the two coordinates
+  of the covering group.
+\end{proof}
+
+\begin{lemma}[The lifted one-parameter group]
+  \label{lem:jdk_lift}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.coordinate_deck_direction, BMSZ.Theory.Paper.JAMS.Family.deck_second_return, BMSZ.Theory.Paper.JAMS.Family.deck_full_period}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.deck_projection_period, BMSZ.Theory.Paper.JAMS.Family.deck_scalar_antiperiod}
+  \leanok
+  \uses{lem:jdk_axis, lem:jd_lift}
+  The lift $c$ through the identity has matrix $\exp(tB)$ and phase
+  $e^{\mathrm{i}t/2}$. It takes $2\pi$ to $\epsilon$ and $4\pi$ to
+  the identity. Translation by $2\pi$ fixes the projection and
+  negates the phase.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the signed exponential lift to $B$. Its matrix and phase
+  give the first return by Lemma~\ref{lem:jdk_axis}. Multiply the
+  two coordinates to obtain $\epsilon^2=1$. The addition law gives
+  the three translation identities.
+\end{proof}
+
+\begin{proposition}[Genuine orbits]
+  \label{prop:jdk_orbit}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.deck_operator_ne_one, BMSZ.Theory.Paper.JAMS.Family.genuine_fixed_zero, BMSZ.Theory.Paper.JAMS.Family.genuine_no_projection_descent}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.genuine_antiperiodic, BMSZ.Theory.Paper.JAMS.Family.genuine_no_constant_vector, BMSZ.Theory.Paper.JAMS.Family.genuine_action_not_periodic}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.genuine_no_periodic_vector, BMSZ.Theory.Paper.JAMS.Family.genuine_orbit_antiperiod, BMSZ.Theory.Paper.JAMS.Family.genuine_no_invariant}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.genuine_no_matrix_orbit, BMSZ.Theory.Paper.JAMS.Family.genuine_no_matrix_time}
+  \leanok
+  \uses{lem:jdk_lift}
+  The deck operator acts by $-1$, so the action does not factor
+  through the matrix projection. In positive size the lifted path
+  has period $4\pi$ and the action on its orbits is antiperiodic
+  under translation by $2\pi$. An orbit determined by the projected
+  matrix, or constant on every one-parameter group, has zero initial
+  vector.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Genuineness gives $X(\epsilon)v=-v$ on the original space.
+  A fixed vector satisfies $2v=0$. Simplicity supplies a nonzero
+  vector. Apply the group law along $c$, and cancel $X(c(t))$
+  by acting with $c(t)^{-1}$. Evaluate a periodic orbit at time zero
+  and after the first turn.
+\end{proof}
+
+\begin{theorem}[Obstruction on every witness]
+  \label{thm:jdk_derivative}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.genuine_nonzero_along_turn, BMSZ.Theory.Paper.JAMS.Family.genuine_nonzero_lie, BMSZ.Theory.Paper.JAMS.Family.genuine_multirow}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.genuine_parameter_size, BMSZ.Theory.Paper.JAMS.Family.genuine_single_row_empty, BMSZ.Theory.Paper.JAMS.Family.genuine_no_piece}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.genuine_no_special_piece, BMSZ.Theory.Paper.JAMS.Family.genuine_infinite, BMSZ.Theory.Paper.JAMS.Family.genuine_size_zero_parameter}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.genuine_single_iff_zero, BMSZ.Theory.Paper.JAMS.Family.genuine_any_finite_piece_iff}
+  \leanok
+  \uses{prop:jdk_orbit, lem:jams_zero_direction, thm:jams_augmentation, thm:jams_finite_piece, thm:jams_odd_genuine}
+  In positive size every derivative of a genuine special action is
+  nonzero on some Lie generator. Its dual partition has at least
+  two rows and its size is even. The single-row packet is empty,
+  no annihilator witness has a nonzero finite-dimensional Lie
+  subspace, and the representation is infinite dimensional.
+  At size zero a special action must have empty partition and the
+  finite-piece criterion holds.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A zero differential makes the given one-parameter action trivial
+  at $2\pi$, contradicting Proposition~\ref{prop:jdk_orbit}. A
+  partition with at most one row would supply such a differential.
+  Apply the type A finite-piece criterion to each action of the
+  enveloping algebra satisfying the prescribed annihilator. In
+  finite dimension the whole space would be such a piece. The
+  odd-size obstruction gives even size. At zero the positivity of
+  every part forces the empty partition, so the same criterion
+  applies directly.
+\end{proof}

@@ -1,5 +1,6 @@
 """Focused tests for the published theorem attribution ledger."""
 
+from itertools import permutations
 from pathlib import Path
 import subprocess
 import tempfile
@@ -62,14 +63,15 @@ class AttributionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Unexpected module"):
                 authors.audit([wrong], root=self.root)
 
-    def test_jams_top_level_and_family_are_distinct(self):
+    def test_jams_namespaces_are_distinct(self):
         path = self.root / "lean/CombUnipotent/Theory/JAMSPaper.lean"
         path.parent.mkdir()
         ns = "BMSZ.Theory.Paper.JAMS"
         row = dict(self.row(), module="CombUnipotent.Theory.JAMSPaper",
                    declaration=ns + ".first")
         family = dict(row, declaration=ns + ".Family.first")
-        for expected, wrong in [(row, family), (family, row)]:
+        minimal = dict(row, declaration=ns + ".Minimal.first")
+        for expected, wrong in permutations((row, family, minimal), 2):
             source = TEXT.replace("BMSZ.Counting.Analytic", expected["declaration"].rsplit(".", 1)[0])
             path.write_text(source)
             self.assertEqual(authors.audit([expected], root=self.root)["all"]["theorems"], 1)

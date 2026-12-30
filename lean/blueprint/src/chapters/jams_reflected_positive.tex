@@ -1,0 +1,103 @@
+\chapter{The sign of the classical quadratic scalar on a finite subspace}
+\label{chap:jams_reflected_positive}
+
+In issue \#657 the action on the ambient complex space may be
+infinite dimensional. Write $\bar i=n-1-i$ and keep the coefficients
+$a_{ij},w_k(i,j),m_{ij}$ of the projected units.
+
+\begin{definition}[Reflected operator relations]
+  \label{def:jcp_relations}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.ReflectedRelations}
+  \leanok
+  \uses{def:jcb_units}
+  For endomorphisms $X_{ij}$ put $H_i=X_{ii}$. Require
+  \[
+    [H_k,X_{ij}]=w_k(i,j)X_{ij},\qquad
+    [X_{ij},X_{ji}]=a_{ij}(H_i-H_j),\qquad H_{\bar i}=-H_i.
+  \]
+\end{definition}
+
+\begin{lemma}[Restriction of the operators]
+  \label{lem:jcp_restrict}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.reflected_generator_relations, BMSZ.Theory.Paper.JAMS.Family.reflected_restrict, BMSZ.Theory.Paper.JAMS.Family.reflected_subspace_relations}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.reflected_quadratic_action, BMSZ.Theory.Paper.JAMS.Family.restricted_quadratic_scalar, BMSZ.Theory.Paper.JAMS.Family.form_restricted_scalar}
+  \leanok
+  \uses{def:jcp_relations, thm:jcb_enveloping, def:jci_element}
+  In an enveloping algebra representation $d$, put $X_{ij}=d(\iota S_{ij})$.
+  These operators satisfy the reflected relations. On any Lie-stable
+  subspace the restrictions still satisfy them, and if $d(Q)=zI$ then
+  the sum of the restricted products $X_{ij}X_{ji}$ acts there by $z$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Map both bracket equations and the diagonal identity through $d$.
+  Lie stability gives each restricted endomorphism. Apply the injective
+  inclusion to the equations on the subspace. It intertwines every
+  product in its given order and preserves the finite sums.
+\end{proof}
+
+\begin{lemma}[A simultaneous highest weight]
+  \label{lem:jcp_top}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.reflected_commuting, BMSZ.Theory.Paper.JAMS.Family.reflected_raise, BMSZ.Theory.Paper.JAMS.Family.slot_height}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.reflected_slot_growth, BMSZ.Theory.Paper.JAMS.Family.reflected_highest_vector}
+  \leanok
+  \uses{def:jcp_relations, lem:jams_highest_weight}
+  On a nonzero finite-dimensional space the reflected relations give
+  a common eigenvector $v\ne0$ for the diagonal operators, with weight
+  $\mu$, killed by all $X_{ij}$ for $i<j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The diagonal operators commute. Maximize $-\sum_k k\operatorname{Re}\mu_k$
+  on their nonempty finite set of simultaneous weights. If $X_{ij}v\ne0$,
+  its weight is $\mu+w(i,j)$. The contribution of the slot $i$ is
+  $-i+\bar i$. Thus the height increases by $2(j-i)$ for $i<j$,
+  contradicting maximality.
+\end{proof}
+
+\begin{lemma}[Root strings and the real diagonal]
+  \label{lem:jcp_real}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.reflected_coroot, BMSZ.Theory.Paper.JAMS.Family.reflected_lower_coroot, BMSZ.Theory.Paper.JAMS.Family.normalized_opposite}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.normalized_upper, BMSZ.Theory.Paper.JAMS.Family.normalized_lower}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.normalized_weight_bound, BMSZ.Theory.Paper.JAMS.Family.reflected_string_bound, BMSZ.Theory.Paper.JAMS.Family.reflected_weight_reverse}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.third_fin_index, BMSZ.Theory.Paper.JAMS.Family.reflected_weight_real}
+  \leanok
+  \uses{lem:jcp_top, lem:jcb_increment, lem:jcb_entries, lem:jams_highest_weight}
+  For $i<j$ with $a_{ij}\ne0$, the difference $\mu_i-\mu_j$ is real
+  and nonnegative. Except in the orthogonal plane every $\mu_i$ is real.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $r=2/m_{ij}$. The operators $r(H_i-H_j)$, $X_{ij}$ and
+  $(r/a_{ij})X_{ji}$ satisfy the three $\mathfrak{sl}_2$ brackets.
+  The finite root string from $v$ makes $r(\mu_i-\mu_j)$ a natural
+  number. The increment is a positive integer, which proves the first
+  assertion. Reversal gives $\mu_{\bar i}=-\mu_i$. At a fixed index this
+  gives zero. At a distinct reflected pair compare the imaginary parts
+  directly if $a_{i,\bar i}\ne0$. Otherwise the form is orthogonal.
+  Outside the plane, two distinct indices then imply $n>2$. Choose a
+  third index and compare both imaginary parts with its imaginary part.
+  In either case opposite imaginary parts are equal, hence zero.
+\end{proof}
+
+\begin{theorem}[Nonnegativity on a finite Lie subspace]
+  \label{thm:jcp_sign}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.reflected_pair_action, BMSZ.Theory.Paper.JAMS.Family.reflected_pair_sum, BMSZ.Theory.Paper.JAMS.Family.reflected_highest_scalar}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.reflected_pairs_nonnegative, BMSZ.Theory.Paper.JAMS.Family.reflected_highest_nonnegative, BMSZ.Theory.Paper.JAMS.Family.form_subspace_nonnegative}
+  \leanok
+  \uses{lem:jcp_restrict, lem:jcp_top, lem:jcp_real}
+  In any even symplectic dimension and any orthogonal dimension other
+  than two, suppose $d(Q)=zI$ and a nonzero finite-dimensional subspace
+  is stable under every Lie generator. Then $\operatorname{Re}z\ge0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the highest vector in the restricted space. In each pair of
+  opposite products one order kills it and the other acts by the bracket.
+  Compare the two scalar actions on this nonzero vector to obtain
+  \[
+    z=\sum_i\mu_i^2+\sum_{i<j}a_{ij}(\mu_i-\mu_j).
+  \]
+  The squares have nonnegative real parts. Each coefficient is zero,
+  one or two, so the difference estimate handles every remaining term.
+\end{proof}

@@ -15,7 +15,7 @@ open scoped TensorProduct
 open Orbit Orbit.Levi OrbitFibre Bundles Cycle Cayley.KS
 open Homogeneous hiding Poly
 open scoped Fibres
-open Analysis MeasureTheory Analysis.RootDensity Topology LocalAssumptions
+open Analysis MeasureTheory Analysis.RootDensity Topology
 
 set_option maxHeartbeats 1800000
 
@@ -57,7 +57,7 @@ def WithProjection : Prop :=
               M.bounded ys →
               T.bounded xs ∧ (HC.sub p.respects.ker).bounded xs ∧ N.bounded xs
 
-theorem with_projection [DenseOrbit (ClassicalLift.target S A)] : WithProjection P := by
+theorem with_projection : WithProjection P := by
   obtain ⟨d,α,β,a,b,Z,hZ,hv,e,_,_,h,action,upper,_⟩ := annihilator P
   letI := (pullback α β).toAlgebra
   letI := (pullback β α).toAlgebra
@@ -101,15 +101,13 @@ theorem WithProjection.smooth (h : WithProjection P) : Smooth P := by
   obtain ⟨_,_,_,_,_,upper⟩ := ht _ π hπ M N hm hl hn hN
   exact (upper xs ys hx hi hb).2.2
 
-theorem smooth_bounded [DenseOrbit (ClassicalLift.target S A)] : Smooth P :=
+theorem smooth_bounded : Smooth P :=
   WithProjection.smooth P (with_projection P)
 
 end Native
 
 theorem lemma_8_5_signatures (s a : Analysis.RootDensity.Signature)
-    (hd : a.kind = s.kind.dual)
-    [DenseOrbit (ClassicalLift.target (ClassicalGroup.standardGroup s)
-      (ClassicalGroup.standardGroup a))] :
+    (hd : a.kind = s.kind.dual) :
     Native.WithProjection (ClassicalGroup.standardPair s a hd) ∧
     Native.Smooth (ClassicalGroup.standardPair s a hd) :=
   ⟨Native.with_projection _,Native.smooth_bounded _⟩
