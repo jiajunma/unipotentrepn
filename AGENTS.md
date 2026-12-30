@@ -11,6 +11,13 @@ push it to `main`.** This applies across the repository, including proof
 milestones, code and tooling changes, revisions to project instructions
 and substantial documentation updates such as a README rewrite.
 
+- **Do not use GitHub Actions.** Include `[skip ci]` in the subject of every
+  commit, including merge commits. Before pushing, check the outgoing
+  subjects with `git log --format=%s origin/main..HEAD`. Do not dispatch,
+  rerun, monitor or wait for workflows.
+- Run the relevant checks on XMU. Use Slurm for Lean, Lake, kernel replay
+  and blueprint builds. Report the checked revision, scope, job IDs and
+  results. Confirm publication separately with Git.
 - Check `git status --short --branch` and the relevant diffs first. Preserve
   other sessions' files, staged changes and jobs. Isolate overlapping work
   in a separate worktree when needed. Stage only the intended changes and
@@ -190,8 +197,9 @@ are relative to the current directory. Local `lean/hpc/` examples may be absent.
 A batch covers only its listed targets. Before **library-wide verification**,
 run `coverage CombUnipotent --strict`. The scan includes untracked sources.
 Investigate missing imports and check extra roots separately. Confirm the
-modules loaded by Lean with [the audit](lean/blueprint/Audit.lean). See the
-[build and blueprint checks](.github/workflows/blueprint.yml).
+modules loaded by Lean with [the audit](lean/blueprint/Audit.lean). Use the
+[build and blueprint commands](.github/workflows/blueprint.yml) only as a
+reference for offline Slurm jobs.
 
 ### Delegated reviews
 
