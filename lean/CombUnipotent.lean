@@ -2812,6 +2812,17 @@ import CombUnipotent.Theory.JAMSLadderMove
 import CombUnipotent.Theory.JAMSLadderInduction
 import CombUnipotent.Theory.JAMSLadderCross
 import CombUnipotent.Theory.JAMSSuccessiveForms
+import CombUnipotent.Theory.JAMSCovarianceEntries
+import CombUnipotent.Theory.JAMSCovarianceSpan
+import CombUnipotent.Theory.JAMSCompactMass
+import CombUnipotent.Theory.JAMSCovarianceAction
+import CombUnipotent.Theory.JAMSCovarianceBounds
+import CombUnipotent.Theory.JAMSCompactPowers
+import CombUnipotent.Theory.JAMSCompactGain
+import CombUnipotent.Theory.JAMSCompactComparison
+import CombUnipotent.Theory.JAMSCompactInduction
+import CombUnipotent.Theory.JAMSCompactMajorants
+import CombUnipotent.Theory.JAMSCompactWeightDecay
 import CombUnipotent.Theory.JAMSExtremalWeight
 import CombUnipotent.Theory.JAMSCompactContraction
 import CombUnipotent.Theory.JAMSCompactScalar

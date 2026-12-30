@@ -346,9 +346,10 @@ For N ≥ 3 the two dual endpoints give opposite first-block weights.
 The negative case reverses the order. The compact average is continuous,
 nonnegative on the diagonal and strictly positive at some vector.
 It has both compact adjoints and the corresponding off-block vanishing.
-There is no extra lower bound on either block size. Invariance under
-the full group still requires the estimates and summation in #624,
-#625 and #626 and their application in #630.
+There is no extra lower bound on either block size. The new covariance estimate
+in #625 gives rapid decay once the polynomial bound of #624 is
+available. The passage to the full group is treated separately in
+#626 and #630.
 
 GJEF1 at `e7b1bfda2db5` covered 40 theorems in seven modules.
 Job 4902683 replayed every target with no replay cache hit and only

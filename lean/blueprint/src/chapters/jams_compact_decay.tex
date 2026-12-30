@@ -1,0 +1,186 @@
+\chapter{Covariance and rapid decay of compact integrals}
+\label{chap:jams_compact_decay}
+
+For \#625 let $X$ be the action on either signed group, with the
+differential $d$ and smooth moderate growth hypotheses of (2.2).
+Use the reindexed projection $U(g)$ and write $E_{ij}=d(e_{ij})$.
+The two blocks in Theorem~\ref{thm:jams_successive_forms} may be
+taken in either order.
+
+\begin{theorem}[Matrix entries on the given space]
+  \label{thm:jcd_entries}
+  \lean{BMSZ.Theory.Paper.JAMS.covariant_columns, BMSZ.Theory.Paper.JAMS.covariant_conjugate_velocity, BMSZ.Theory.Paper.JAMS.covariant_line_velocity}
+  \lean{BMSZ.Theory.Paper.JAMS.covariant_signed_flow, BMSZ.Theory.Paper.JAMS.covariant_split, BMSZ.Theory.Paper.JAMS.covariant_transport_back}
+  \lean{BMSZ.Theory.Paper.JAMS.covariant_from_skews, BMSZ.Theory.Paper.JAMS.covariant_matrix_lift, BMSZ.Theory.Paper.JAMS.covariant_reindex_action}
+  \lean{BMSZ.Theory.Paper.JAMS.covariant_skew, BMSZ.Theory.Paper.JAMS.unitary_matrix_covariance}
+  \lean{BMSZ.Theory.Paper.JAMS.covariant_matrix_expansion, BMSZ.Theory.Paper.JAMS.covariant_unit_expansion, BMSZ.Theory.Paper.JAMS.unitary_backward_entries}
+  \lean{BMSZ.Theory.Paper.JAMS.unitary_forward_entries, BMSZ.Theory.Paper.JAMS.unitary_entry_covariance}
+  \leanok
+  Conjugation by $X(g)$ carries $E_{ij}$ to
+  $\sum_{a,b}U(g)_{ai}U(g^{-1})_{jb}E_{ab}$.
+  Moving the operator to the right of $X(g)$ exchanges $g$ and
+  $g^{-1}$ in the coefficients.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Lift each signed skew matrix to a one-parameter subgroup.
+  Conjugate the subgroup, compute its projected velocity and
+  compare the two weak derivatives against the separating dual.
+  The signed skew matrices span the whole complex matrix space.
+  Reindex the two factors in each matrix product by the same
+  equivalence, then expand the conjugated matrix unit. Apply the
+  identity at the inverse for the second assertion.
+\end{proof}
+
+\begin{definition}[Compact orbit integrals]
+  \label{def:jcd_mass}
+  \lean{BMSZ.Theory.Paper.JAMS.orbitIntegral, BMSZ.Theory.Paper.JAMS.CompactPowerBound, BMSZ.Theory.Paper.JAMS.CompactRapidDecay}
+  \leanok
+  Write $I_n(x)=\int_C \operatorname{Re}B_n(X(g)x,X(g)x)\,d\mu(g)$
+  for a fixed compact $C$ and a Borel measure finite on compact sets.
+  A bound of orders $d,m$ means that every compact vector set $S$
+  admits $A\geq0$ such that
+  $(n+1)^m I_n(x)\leq A(n+1)^d$ for $x\in S$ and $n\geq0$.
+  Rapid decay means this for $d=0$ and every $m$.
+\end{definition}
+
+\begin{lemma}[A finite family of translated entries]
+  \label{lem:jcd_coeff}
+  \lean{BMSZ.Theory.Paper.JAMS.covariant_entry_coefficients, BMSZ.Theory.Paper.JAMS.covariant_entry_continuous, BMSZ.Theory.Paper.JAMS.covariant_coefficient_bound}
+  \lean{BMSZ.Theory.Paper.JAMS.covariant_scalar_product_continuous}
+  \lean{BMSZ.Theory.Paper.JAMS.unitary_trace_coefficients, BMSZ.Theory.Paper.JAMS.unitary_trace_expansion, BMSZ.Theory.Paper.JAMS.unitary_trace_conjugation}
+  \lean{BMSZ.Theory.Paper.JAMS.unitary_entry_family_continuous, BMSZ.Theory.Paper.JAMS.unitary_compact_constants}
+  \leanok
+  \uses{thm:jcd_entries}
+  Let $D$ be the first block trace. There are finitely many
+  continuous operators $Y_i$, each a matrix entry, and continuous
+  coefficients $c_i$ with a common bound $M$ on $C$, such that
+  $D X(g)x=\sum_i c_i(g)X(g)Y_i x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Sum the second identity of Theorem~\ref{thm:jcd_entries}
+  over the first block. Index by triples consisting of the
+  diagonal position and the two matrix indices. Each coefficient
+  is a product of entries of $U(g^{-1})$ and $U(g)$.
+  Use compactness and finiteness. Continuity of all differential
+  entries is assumed here.
+\end{proof}
+
+\begin{lemma}[One power on the diagonal]
+  \label{lem:jcd_point}
+  \lean{BMSZ.Theory.Paper.JAMS.covariant_cross_le, BMSZ.Theory.Paper.JAMS.covariant_sum_expansion, BMSZ.Theory.Paper.JAMS.covariant_pair_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.covariant_real_sum_bound, BMSZ.Theory.Paper.JAMS.covariant_sum_bound}
+  \lean{BMSZ.Theory.Paper.JAMS.covariant_diagonal_scalar, BMSZ.Theory.Paper.JAMS.covariant_square_bound, BMSZ.Theory.Paper.JAMS.covariant_coefficient_squares}
+  \lean{BMSZ.Theory.Paper.JAMS.covariant_linear_combination}
+  \lean{BMSZ.Theory.Paper.JAMS.covariant_trace_diagonal, BMSZ.Theory.Paper.JAMS.covariant_level_lower, BMSZ.Theory.Paper.JAMS.covariant_level_estimate}
+  \lean{BMSZ.Theory.Paper.JAMS.covariant_level_gain, BMSZ.Theory.Paper.JAMS.covariant_trace_square, BMSZ.Theory.Paper.JAMS.covariant_trace_weight_gain}
+  \lean{BMSZ.Theory.Paper.JAMS.unitary_compact_pointwise}
+  \leanok
+  \uses{lem:jcd_coeff}
+  Put $b_n(x)=\operatorname{Re}B_n(x,x)$ and
+  $K=M^2$ times the number of indices in Lemma~\ref{lem:jcd_coeff}.
+  For $g\in C$,
+  \[
+    (n+1)b_n(X(g)x)\leq 2b_n(X(g)x)+K\sum_i b_n(X(g)Y_i x).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply positivity to a difference and expand the form on a finite
+  sum. Its diagonal is at most the number of terms times the sum
+  of their diagonals. Extract each coefficient by sesquilinearity.
+  Hermitian symmetry and the weight identity give
+  $b_n(Dv)=(r+n)^2 b_n(v)$, where $r=\max(p,q)/2$.
+  Use $n+1\leq2+(r+n)^2$ and Lemma~\ref{lem:jcd_coeff}.
+\end{proof}
+
+\begin{lemma}[The integral estimate]
+  \label{lem:jcd_integral}
+  \lean{BMSZ.Theory.Paper.JAMS.covariant_orbit_integrable, BMSZ.Theory.Paper.JAMS.covariant_orbit_integrands, BMSZ.Theory.Paper.JAMS.covariant_orbit_nonneg}
+  \lean{BMSZ.Theory.Paper.JAMS.covariant_rapid_nonnegative}
+  \lean{BMSZ.Theory.Paper.JAMS.covariant_set_summable, BMSZ.Theory.Paper.JAMS.covariant_set_sum, BMSZ.Theory.Paper.JAMS.covariant_set_linear}
+  \lean{BMSZ.Theory.Paper.JAMS.covariant_set_gain, BMSZ.Theory.Paper.JAMS.covariant_set_family, BMSZ.Theory.Paper.JAMS.compact_integral_gain}
+  \leanok
+  \uses{def:jcd_mass,lem:jcd_point}
+  The compact integrals are nonnegative and satisfy
+  $(n+1)I_n(x)\leq2 I_n(x)+K\sum_i I_n(Y_i x)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every orbit is continuous and every form is jointly continuous.
+  Each diagonal is therefore integrable on $C$. Integrate
+  Lemma~\ref{lem:jcd_point} and move the finite sum outside.
+\end{proof}
+
+\begin{theorem}[Rapid decay for either order]
+  \label{thm:jcd_rapid}
+  \lean{BMSZ.Theory.Paper.JAMS.covariant_weight_data, BMSZ.Theory.Paper.JAMS.covariant_compact_images, BMSZ.Theory.Paper.JAMS.compact_power_aggregate}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_power_distribute, BMSZ.Theory.Paper.JAMS.compact_power_step, BMSZ.Theory.Paper.JAMS.unitary_power_step}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_power_all, BMSZ.Theory.Paper.JAMS.covariant_power_shift, BMSZ.Theory.Paper.JAMS.compact_power_cancel}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_power_induction, BMSZ.Theory.Paper.JAMS.compact_decay_induction, BMSZ.Theory.Paper.JAMS.covariant_orbit_rapid}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_weight_decay}
+  \leanok
+  \uses{thm:jams_successive_forms,lem:jcd_integral}
+  For the successive forms satisfying the level properties,
+  a bound of orders $d,0$ on the compact integrals implies rapid
+  decay, for either phase and either choice of the first block.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Start with the given polynomial bound. At step $m$ apply it on
+  $S\cup\bigcup_i Y_i(S)$, which is compact. Multiply the inequality
+  of Lemma~\ref{lem:jcd_integral} by $(n+1)^m$. This advances $m$
+  by one, leaving the exponent $d$ on the right unchanged.
+  After $m+d$ steps cancel the positive factor $(n+1)^d$.
+\end{proof}
+
+\begin{lemma}[Supplying the initial bound]
+  \label{lem:jcd_comparison}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_weight_minimum, BMSZ.Theory.Paper.JAMS.compact_integral_dominated, BMSZ.Theory.Paper.JAMS.compact_weight_transfer}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_weight_polynomial, BMSZ.Theory.Paper.JAMS.compact_polynomial_of_mass}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_power_dominated, BMSZ.Theory.Paper.JAMS.compact_power_initial, BMSZ.Theory.Paper.JAMS.compact_growth_of_initial}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_growth_majorized}
+  \leanok
+  \uses{def:jcd_mass}
+  Suppose $w$ is positive and continuous, the diagonals times $w^2$
+  are integrable on the whole group and their integrals are at most
+  $(n+1)^d A(x)$ for a continuous $A$. Then the compact integrals
+  satisfy a bound of orders $d,0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On a nonempty $C$ take a strictly positive minimum of $w^2$.
+  On the empty set use any positive constant. Compare the restricted
+  integral to the global one by nonnegativity, then bound $A$ on
+  the compact vector set.
+\end{proof}
+
+\begin{lemma}[Uniform bounds for summation]
+  \label{lem:jcd_majorant}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_rapid_scale, BMSZ.Theory.Paper.JAMS.compact_rapid_add, BMSZ.Theory.Paper.JAMS.compact_rapid_successor}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_rapid_pair, BMSZ.Theory.Paper.JAMS.compact_rapid_image, BMSZ.Theory.Paper.JAMS.compact_rapid_finite_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_rapid_entries, BMSZ.Theory.Paper.JAMS.compact_rapid_polynomial, BMSZ.Theory.Paper.JAMS.compact_rapid_weighted_entries}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_rapid_two_vectors}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_rapid_bound, BMSZ.Theory.Paper.JAMS.compact_rapid_weighted, BMSZ.Theory.Paper.JAMS.compact_shifted_summable}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_rapid_majorant, BMSZ.Theory.Paper.JAMS.compact_rapid_diagonal_series}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_rapid_vanishing, BMSZ.Theory.Paper.JAMS.compact_pair_majorant, BMSZ.Theory.Paper.JAMS.compact_boundary_decay}
+  \leanok
+  \uses{thm:jcd_rapid}
+  The nonnegative compact integrals have a summable majorant
+  uniform on every compact vector set. The same conclusion holds
+  for the sum on two vectors. A fixed finite sum of adjacent
+  terms evaluated on continuous images and multiplied by
+  $c(n+1)^m$, with $c\geq0$, tends uniformly to zero there.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pull back by each continuous map. A finite sum preserves the
+  estimates, as do a shift of the nonnegative sequence and
+  multiplication by a fixed power. Two further powers give
+  a majorant proportional to $(n+1)^{-2}$.
+\end{proof}
+
+These estimates give the analytic input for \#626.
+Convergence of the mixed form and invariance on the full group
+are separate assertions.
