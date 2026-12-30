@@ -1004,3 +1004,4 @@ import CombUnipotent.LeviExtension.LaurentCartanParameter
 import CombUnipotent.LeviExtension.LaurentCartanExtension
 import CombUnipotent.LeviExtension.LaurentCartanLocalization
 import CombUnipotent.LeviExtension.LaurentCartanAlgebra
+import CombUnipotent.LeviExtension.AmbientLaurentAction
