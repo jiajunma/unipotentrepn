@@ -2479,6 +2479,11 @@ import CombUnipotent.Theory.JAMSEarlierProbe
 import CombUnipotent.Theory.JAMSEntryRepresentative
 import CombUnipotent.Theory.JAMSSlotEntries
 import CombUnipotent.Theory.JAMSSlotLie
+import CombUnipotent.Theory.JAMSFormReversal
+import CombUnipotent.Theory.JAMSFormTranspose
+import CombUnipotent.Theory.JAMSMatrixSkew
+import CombUnipotent.Theory.JAMSMatrixSkewEquivariance
+import CombUnipotent.Theory.JAMSSkewDifference
 import CombUnipotent.Theory.JAMSSlotMatrices
 import CombUnipotent.Theory.JAMSSlotProbes
 import CombUnipotent.Theory.JAMSSlotRepresentatives
