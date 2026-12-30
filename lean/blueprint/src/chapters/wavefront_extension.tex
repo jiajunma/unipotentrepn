@@ -5276,3 +5276,104 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   Every substituted series has zero constant term.
   Apply the substitution identity to each variable.
 \end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_signed_series_fixed}
+  \lean{BMSZ.Orbit.Eigenflag.signed_series_sq, BMSZ.Orbit.Eigenflag.positive_restriction_section}
+  \lean{BMSZ.Orbit.Eigenflag.positive_restriction_signed, BMSZ.Orbit.Eigenflag.positive_restriction_kernel}
+  \lean{BMSZ.Orbit.Eigenflag.signed_series_kernel, BMSZ.Orbit.Eigenflag.signed_series_fixed}
+  \leanok
+  \uses{lem:eigenflag_signed_generators,lem:eigenflag_difference_ideal}
+  For finite sets of positive and negative variables, $\sigma^2=1$,
+  $rj=1$, $r\sigma=r$, and
+  \[
+    J_\sigma=\ker r=(w_-),\qquad
+    S/J_\sigma\xrightarrow[\ r\ ]{\ \sim\ }\mathbb C[[w_+,s]].
+  \]
+  Either set of variables can be empty.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The three identities on maps follow from their values on the
+  variables by adic separation. The quotient $S/(w_-)$ has the
+  origin induced by $r$ and is complete there. Its quotient map
+  agrees with its composite with $jr$ on every variable, hence on
+  every series. Thus $\ker r=(w_-)$. Each negative variable $z$
+  is $(z-\sigma z)/2$, and $r\sigma=r$ gives the reverse inclusion
+  for $J_\sigma$. Apply the first isomorphism theorem using $rj=1$.
+\end{proof}
+
+\begin{definition}
+  \label{def:eigenflag_fixed_evaluation}
+  \lean{BMSZ.Orbit.Eigenflag.fixed_evaluation}
+  \leanok
+  For a permutation $\pi$ of $I$ and a map of commutative rings
+  $r:B\to D$, let $R:B^I\to D^{I^\pi}$ send $x$ to
+  $(r(x_i))_{i\in I^\pi}$.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:eigenflag_fixed_product}
+  \lean{BMSZ.Orbit.Eigenflag.mem_product_ideal_iff, BMSZ.Orbit.Eigenflag.difference_at_fixed}
+  \lean{BMSZ.Orbit.Eigenflag.difference_at_moved, BMSZ.Orbit.Eigenflag.fixed_product_mem_iff}
+  \lean{BMSZ.Orbit.Eigenflag.fixed_evaluation_apply, BMSZ.Orbit.Eigenflag.fixed_evaluation_surjective}
+  \lean{BMSZ.Orbit.Eigenflag.fixed_evaluation_kernel, BMSZ.Orbit.Eigenflag.fixed_product}
+  \leanok
+  \uses{def:eigenflag_fixed_evaluation,lem:eigenflag_difference_ideal}
+  Let $I$ be finite, $u$ an endomorphism of $B$ and $U$ the action
+  $(Ux)_i=u(x_{\pi i})$. If $r$ is surjective with kernel $J_u$,
+  $R$ induces an isomorphism $B^I/J_U\simeq D^{I^\pi}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  An ideal of a finite product is determined by its projections.
+  Lift each projected element to the ideal, multiply by the
+  corresponding idempotent and sum. The projection of $J_U$ at a
+  fixed index is $J_u$ by evaluation and constant tuples. At a
+  moved index $i$ the difference of the idempotent at $i$ with its
+  image has value $1$ there. This proves $\ker R=J_U$.
+  Lift the prescribed entries independently and set the other
+  entries to zero. The proof includes $I^\pi=\varnothing$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_fixed_comparison}
+  \lean{BMSZ.Orbit.Eigenflag.difference_power, BMSZ.Orbit.Eigenflag.fixed_comparison}
+  \lean{BMSZ.Orbit.Eigenflag.power_away_bijective}
+  \leanok
+  \uses{lem:eigenflag_uniform_power,lem:eigenflag_difference_ideal}
+  Let $f:A\hookrightarrow B$ intertwine $e$ and $u$ and let $e(s)=s$.
+  If $f(s)^n B\subset f(A)$, the comparison
+  $A/J_e\to D$ for a surjection $B\to D$ with kernel $J_u$
+  has kernel killed by $s^{2n}$ and cokernel killed by $s^n$.
+  In particular it becomes an isomorphism after inverting $s$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The inclusion of difference ideals under $f$ gives the map,
+  and lifting elements of $D$ gives the cokernel bound. Given
+  $c,y\in B$, lift $f(s)^nc$ and $f(s)^ny$ to $a,z$. Then
+  $a(z-ez)\in J_e$ maps to $f(s)^{2n}c(y-uy)$. Add such
+  lifts to obtain $f(s)^{2n}J_u\subset f(J_e)$ and use injectivity
+  of $f$. Both bounds give the corresponding fraction tests.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_fixed_product_away}
+  \lean{BMSZ.Orbit.Eigenflag.away_product, BMSZ.Orbit.Eigenflag.fixed_product_away}
+  \leanok
+  \uses{lem:eigenflag_fixed_product,lem:eigenflag_fixed_comparison}
+  For an equivariant inclusion $v:A\hookrightarrow B^I$ with
+  $v(s)^n B^I\subset v(A)$, $e(s)=s$, and $r(v(s)_i)=t$ for
+  all $i$, the preceding hypotheses give
+  \[
+    (A/J_e)[1/s]\simeq\prod_{i\in I^\pi}D[1/t],
+    \qquad a\longmapsto (r(v(a)_i))_i .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the comparison to $R$ and distribute localization over
+  the finite product. The image of the denominator on each factor
+  is $t$. Both localization maps preserve the indicated numerators.
+\end{proof}
