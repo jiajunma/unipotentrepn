@@ -5642,3 +5642,55 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   The powers are descending even after restricting scalars,
   and the zeroth power gives $M$.
 \end{proof}
+
+\begin{theorem}[The module on the graph factors]
+  \label{thm:eigenflag_graph_fibre_dimension}
+  \lean{BMSZ.Orbit.Eigenflag.graph_projector_mul, BMSZ.Orbit.Eigenflag.graph_projector_sum, BMSZ.Orbit.Eigenflag.graph_coordinate_action}
+  \lean{BMSZ.Orbit.Eigenflag.graph_kernel_difference, BMSZ.Orbit.Eigenflag.graph_projector_tuple, BMSZ.Orbit.Eigenflag.graph_projector_injective}
+  \lean{BMSZ.Orbit.Eigenflag.graph_quotient_dimension, BMSZ.Orbit.Eigenflag.graph_product_dimension}
+  \lean{BMSZ.Orbit.Eigenflag.graph_factor_action, BMSZ.Orbit.Eigenflag.graph_decomposition, BMSZ.Orbit.Eigenflag.graph_fibre_dimension}
+  \leanok
+  Let a finite product of copies of a field $K$ act on a finite
+  dimensional $K$-space $M$ by an algebra homomorphism. Let $p_i$
+  denote the image of the $i$th coordinate idempotent. Then
+  \[
+    \dim_K M=\sum_i\dim_K M/(1-p_i)M.
+  \]
+  On the $i$th quotient the product acts through coordinate $i$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The projections are orthogonal and sum to the identity. The map
+  into the product of their images is injective by the sum relation,
+  and the sum of the inclusions gives a preimage of every tuple.
+  The kernel of $p_i$ equals the image of $1-p_i$. Multiplication
+  by a tuple followed by $p_i$ is multiplication by coordinate $i$
+  after projection. Apply the quotient isomorphism and add dimensions.
+  For the empty product the identity is zero.
+\end{proof}
+
+\begin{definition}[The action on the generic slice]
+  \label{def:eigenflag_graph_base_action}
+  \lean{BMSZ.Orbit.Eigenflag.graph_base_action}
+  \leanok
+  For an $R$-algebra $A$, an $A$-module $M$, a map from $R$
+  to a field $K$ and a $K$-algebra isomorphism
+  $e:K\otimes_R A\to K^I$, extend the multiplication operators
+  on $M$ to $K\otimes_R M$ and compose with $e^{-1}$.
+\end{definition}
+
+\begin{theorem}[Rank and coefficient action on the generic slice]
+  \label{thm:eigenflag_graph_slice_rank}
+  \lean{BMSZ.Orbit.Eigenflag.graph_base_action_tmul, BMSZ.Orbit.Eigenflag.graph_slice_action, BMSZ.Orbit.Eigenflag.graph_slice_rank}
+  \leanok
+  \uses{def:eigenflag_graph_base_action,thm:eigenflag_graph_fibre_dimension}
+  When $M$ is finite over $R$ and $I$ is finite, the dimension of
+  $K\otimes_R M$ is the sum of the dimensions of its graph quotients.
+  Each $a\in A$ acts on quotient $i$ by $e(1\otimes a)_i$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The extended operator of $e(1\otimes a)$ takes $c\otimes x$
+  to $c\otimes ax$. Apply the preceding product calculation and
+  use finite generation after scalar extension.
+\end{proof}

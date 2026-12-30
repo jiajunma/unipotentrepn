@@ -412,3 +412,13 @@ import CombUnipotent.Orbit.Eigenflag.ExtensionBasis
 import CombUnipotent.Orbit.Eigenflag.InclusionQuotientExact
 import CombUnipotent.Orbit.Eigenflag.LayerBasis
 import CombUnipotent.Orbit.Eigenflag.OrbitPowerBasis
+import CombUnipotent.Orbit.Eigenflag.GraphProjectorMul
+import CombUnipotent.Orbit.Eigenflag.GraphProjectorSum
+import CombUnipotent.Orbit.Eigenflag.GraphCoordinateAction
+import CombUnipotent.Orbit.Eigenflag.GraphKernelDifference
+import CombUnipotent.Orbit.Eigenflag.GraphProjectorTuple
+import CombUnipotent.Orbit.Eigenflag.GraphProjectorInjective
+import CombUnipotent.Orbit.Eigenflag.GraphQuotientDimension
+import CombUnipotent.Orbit.Eigenflag.GraphProductDimension
+import CombUnipotent.Orbit.Eigenflag.GraphFibreDimension
+import CombUnipotent.Orbit.Eigenflag.GraphSliceRank
