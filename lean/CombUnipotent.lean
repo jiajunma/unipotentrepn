@@ -2473,6 +2473,9 @@ import CombUnipotent.Theory.JAMSPrincipalDimension
 import CombUnipotent.Theory.JAMSPrincipalCriterion
 import CombUnipotent.Theory.JAMSPrincipalUnitary
 import CombUnipotent.Theory.JAMSPrincipalApplication
+import CombUnipotent.Theory.JAMSCompactOperatorPiece
+import CombUnipotent.Theory.JAMSCompactDimension
+import CombUnipotent.Theory.JAMSClassicalFiniteDimension
 import CombUnipotent.Theory.JAMSTripleStrings
 import CombUnipotent.Theory.JAMSNeutralAxis
 import CombUnipotent.Theory.JAMSNeutralFunctional
