@@ -6597,3 +6597,51 @@ vacuum coordinate and its inverse.
   Lemma~\ref{lem:levi_covariant_translate_family}. For cancellation
   evaluate at $k$ and use $g^{-1}(gk)=k$.
 \end{proof}
+
+\begin{lemma}[Composition and inversion at a character]
+  \label{lem:levi_regular_operator_composition}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.regular_operator_identity, BMSZ.Theory.LeviExtension.CompactBase.regular_operator_compose, BMSZ.Theory.LeviExtension.CompactBase.regular_operator_inverse}
+  \leanok
+  For operator families regular on every vector, specialization
+  preserves the identity, composition and right inverses.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Test the identities on $c\otimes u$. The identity family gives
+  $c(1\otimes u)$. To compose $T$ after $S$, use
+  Lemma~\ref{lem:levi_regular_point} with $y(g)=S(g)u$ and multiply
+  the result by $c$. If $T(g)S(g)$ is the identity at each $g$,
+  the first two assertions identify the composite.
+\end{proof}
+
+\begin{definition}[Geometric value and change of frame]
+  \label{def:levi_geometric_point_evaluation}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.geometricPointEvaluation, BMSZ.Theory.LeviExtension.CompactBase.covariantTranslatePoint}
+  \leanok
+  Let $\chi$ be a character of the ring of regular functions on
+  the full classical cover with values in $\Omega$. Write $e_\chi$
+  for the scalar extension of the map $x\mapsto E_{\chi,U}(x)$ on
+  $F$ with values in $\Omega\otimes U$. Write $T_\chi$ for the
+  operator on $\Omega\otimes F$ defined by specializing $T$.
+\end{definition}
+
+\begin{lemma}[The value of a translated section]
+  \label{lem:levi_regular_translate_at}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.regular_translate_regular_inverse, BMSZ.Theory.LeviExtension.CompactBase.regular_translate_opposite, BMSZ.Theory.LeviExtension.CompactBase.covariant_point_value, BMSZ.Theory.LeviExtension.CompactBase.covariant_translate_action, BMSZ.Theory.LeviExtension.CompactBase.regular_translate_at}
+  \leanok
+  The family $g\mapsto T(g^{-1})$ is regular on each vector
+  and satisfies $T(g^{-1})T(g)x=x$. On pure tensors
+  \[
+    T_\chi(c\otimes x)=c E_{\chi,F}(g\mapsto T(g)x),\qquad
+    (1\otimes e)T_\chi(c\otimes x)=e_\chi(c\otimes x)=c E_{\chi,U}(x),
+  \]
+  where $e$ denotes evaluation at one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Precompose the translation family by inversion and substitute
+  $g^{-1}$ in the cancellation identity. The first value and the
+  value of $e_\chi$ follow by scalar extension. For the middle
+  equality commute $e$ with specialization of the regular family
+  of translates and use $(T(g)x)(1)=x(g)$ for all $g$.
+\end{proof}
