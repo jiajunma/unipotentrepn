@@ -1,0 +1,121 @@
+\chapter{The sharp norm comparison in the six classical rows}
+\label{chap:jams_classical_norm}
+
+For issue \#631 let $s$ be a valid signature of defining dimension
+$n$ and put $r=\lfloor n/2\rfloor$. Let $x$ be a dual partition
+of the prescribed type and size. Write $p_s$ for the principal
+dual partition and $\ell$ for the list of doubled half-neutral
+entries. We compare the integers
+\[
+  A=\sum_{i<r}\ell_i^2,\qquad B=\sum_{i<r}(2\rho_i)^2
+\]
+using the shift of the actual Lie algebra. Let $R(a)=(a^3-a)/3$
+and $N(x)=\sum_{a\in x}R(a)$.
+
+\begin{lemma}[Pairing and increments]
+  \label{lem:jcs_pair}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.opposite_pair_squares, BMSZ.Theory.Paper.JAMS.Family.paired_neutral_square, BMSZ.Theory.Paper.JAMS.Family.string_norm_single}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.zero_string_norm, BMSZ.Theory.Paper.JAMS.Family.string_square_successor, BMSZ.Theory.Paper.JAMS.Family.positive_string_increment}
+  \leanok
+  \uses{lem:jns_lists, lem:jams_neutral_row, thm:jn_shift}
+  We have $2A=N(x)$, $N([a])=R(a)$ and $R(0)=R(1)=0$.
+  The increment $R(a+1)-R(a)=a(a+1)$ is positive for $a>0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every slot in the paired spectrum contributes the square of an
+  entry and its negative. Any last zero contributes nothing. The
+  parameter length is $r$, so summation over the indicated slots
+  accounts for the whole list. Expand the cubic to compute the increment.
+\end{proof}
+
+\begin{lemma}[The two-row estimate and its equality case]
+  \label{lem:jcs_two}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.orthogonal_merge_formula, BMSZ.Theory.Paper.JAMS.Family.orthogonal_two_row_bound, BMSZ.Theory.Paper.JAMS.Family.orthogonal_tail_bound}
+  \leanok
+  \uses{lem:jcs_pair, lem:jams_neutral_row}
+  For $a,b>0$ one has
+  \[
+    R(a+b-1)-R(a)-R(b)=(a-1)(b-1)(a+b).
+  \]
+  A decreasing list of at least two positive parts of total size $d$
+  therefore satisfies $N(x)\le R(d-1)$, with equality only for $[d-1,1]$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute $a-1$ and $b-1$ into the cubic identity. Bound the entire
+  tail by the string of its total size. This bound is strict if the
+  tail has two or more parts. Equality thus leaves one tail entry,
+  and the product forces one of the two entries to be one. Since the
+  list is decreasing, the last entry is one. Conversely $R(1)=0$.
+\end{proof}
+
+\begin{proposition}[Principal shape at the maximum]
+  \label{prop:jcs_shape}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.positive_parts_singleton, BMSZ.Theory.Paper.JAMS.Family.string_zero_size, BMSZ.Theory.Paper.JAMS.Family.single_string_rigidity}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.orthogonal_dual_length, BMSZ.Theory.Paper.JAMS.Family.even_orthogonal_shape, BMSZ.Theory.Paper.JAMS.Family.principal_single_shape}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.dual_sum_principal, BMSZ.Theory.Paper.JAMS.Family.principal_norm_extreme, BMSZ.Theory.Paper.JAMS.Family.classical_string_bound}
+  \leanok
+  \uses{lem:jcs_two, lem:jpr_list, lem:jams_neutral_row}
+  The partition $x$ and $p_s$ have the same total size.
+  We have $N(x)\le N(p_s)$, with equality only for $x=p_s$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The total is $2r+1$ for $C,C^*$ and $2r$ in the other rows by
+  the defining dimension rule. A list of positive parts of size
+  zero is empty. In $D,D^*$ a positive even total cannot be one
+  row, since an even part must occur with even multiplicity.
+  Apply the two-row estimate in these rows to get $[2r-1,1]$
+  at positive rank. In the other rows the principal list has at most
+  one row. Merging two or more positive parts strictly increases the
+  norm, so equality forces the single row when the total is positive.
+\end{proof}
+
+\begin{lemma}[The comparison value and the metaplectic defect]
+  \label{lem:jcs_shift}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.principal_rho_square, BMSZ.Theory.Paper.JAMS.Family.principal_parameter_square, BMSZ.Theory.Paper.JAMS.Family.orthogonal_small_square}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.even_symplectic_model, BMSZ.Theory.Paper.JAMS.Family.metaplectic_rho_square, BMSZ.Theory.Paper.JAMS.Family.metaplectic_square_gap}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.metaplectic_square_defect, BMSZ.Theory.Paper.JAMS.Family.empty_principal_norm}
+  \leanok
+  \uses{lem:jcs_pair, lem:jpr_table, lem:jpr_metaplectic, prop:jcs_shape}
+  Outside $M$, we have $2B=N(p_s)$. The orthogonal shift has squared
+  norm zero for $n\le 2$. In $M$ we have
+  \[
+    2B=R(n+1),\qquad 2(B-A)\ge n(n+1).
+  \]
+  In dimension zero in $M$, the partition is empty and $A=B$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the five nonmetaplectic rows the principal entries agree with
+  twice rho in each slot. In the small orthogonal sizes there are no
+  slots or just the zero slot. For $M$ take the symplectic signature
+  of the same even dimension. The Lie algebra shift is unchanged, and
+  the principal symplectic row has length $n+1$. The metaplectic dual
+  partition has size $n$, so $2A\le R(n)$. Subtract and use the
+  increment formula. At zero dimension both sums are empty.
+\end{proof}
+
+\begin{theorem}[Exact equality and strictness]
+  \label{thm:jcs_rigid}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_norm_extremal, BMSZ.Theory.Paper.JAMS.Family.classical_norm_le, BMSZ.Theory.Paper.JAMS.Family.classical_norm_rigidity}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.classical_norm_strict}
+  \leanok
+  \uses{prop:jcs_shape, lem:jcs_shift}
+  In all six rows $A\le B$. Equality holds precisely for the principal
+  partition outside $M$ and the empty partition in dimension zero
+  in $M$. Strict inequality holds precisely when $x\ne p_s$ or the
+  signature is metaplectic of positive dimension.
+\end{theorem}
+\begin{proof}
+  \leanok
+  If $B\le A$, the defect excludes positive metaplectic dimension.
+  Otherwise the two doubled sums give $N(p_s)\le N(x)$, or the
+  partition is empty in the zero-dimensional metaplectic case.
+  In either case $x=p_s$ and substitution gives equality.
+  This rules out $A>B$. Negating $B\le A$ gives the strict cases.
+\end{proof}
+
+This proves the numerical comparison. Transport of the quadratic
+element to the given special action is a separate step in \#322.
