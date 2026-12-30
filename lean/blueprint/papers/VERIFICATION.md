@@ -23,7 +23,7 @@ are three different measures of progress.
 | [#453](https://github.com/jiajunma/unipotentrepn/issues/453) | Projection from a filtration | [Filtered quotient](../../CombUnipotent/Theory/DistributionFiltered.lean) and the two principal applications use the series on the chosen quotient. For an oriented flag, #439 supplies the series from the chart and the reading. |
 | [#468](https://github.com/jiajunma/unipotentrepn/issues/468) | Full-group transfer proved | [Standard families](../../CombUnipotent/Theory/StandardFamily.lean) use the actual series and trace comparison. The block lemma requires additivity and independence of characters. |
 | [#499](https://github.com/jiajunma/unipotentrepn/issues/499) | Series on the original phased residual proved | [Ambient series](../../CombUnipotent/Howe/GeneratedAmbient.lean) uses the two proved chain conditions on that object. |
-| [#500](https://github.com/jiajunma/unipotentrepn/issues/500) | Both characters on a Siegel problem proved | [Scalar chains](../../CombUnipotent/Howe/ActualScalarChains.lean) cover the natural and reciprocal choices. Arbitrary inducing planes remain open. |
+| [#500](https://github.com/jiajunma/unipotentrepn/issues/500) | Both characters on all but one range of planes | [Prescribed Siegel problems](../../CombUnipotent/Howe/ActualScalarChains.lean) are covered. The [direct proof](../../CombUnipotent/Howe/ScalarGraphChains.lean) for the scalar constructor leaves positive even common grade in the C and metaplectic rows. |
 | [#393](https://github.com/jiajunma/unipotentrepn/issues/393) | The length field and category list retired | [Tower series](../../CombUnipotent/Theory/TowerFromPairs.lean) and [real category](../../CombUnipotent/Theory/GoodCoinvariantScoped.lean) use the input chart on valid signatures. See #439 for the character spaces. The generated ambient category is tracked in #437. |
 | [#572](https://github.com/jiajunma/unipotentrepn/issues/572) | Transport of the full center verified | [Duflo transport](../../CombUnipotent/Theory/DufloMatrix.lean) gives the same maximal two-sided ideal after pullback. #573 identifies the given real chart. |
 | [#573](https://github.com/jiajunma/unipotentrepn/issues/573) | Verified on the actual defining space | Use [adapted coordinates](../../CombUnipotent/Theory/JAMSGroupLie.lean) and the existing complexified Lie chart to obtain the [matrix presentation](../../CombUnipotent/Theory/GoodOscillatorMatrixModel.lean). The [pullback formula](../../CombUnipotent/Theory/GoodOscillatorChartDuflo.lean) applies to every allowed Cartan list, including rank zero. DLM1. The downstream migration is #574. |
@@ -697,7 +697,7 @@ matched the sources, fresh results and authors. Job 4896703 checked the
 author tool on the two exact namespaces and the previously credited proofs.
 The ideal and derivative comparison leaves unitarity open in #320–#322.
 
-For #500, HWC1 transports both chain conditions through transposition of compact kernels. The reciprocal case follows by interchanging the adjoint factors. Together with HWL3 this proves both characters on any specified Siegel problem. The general scalar constructor does not include all the data of that problem. Its unrestricted chain conditions remain open.
+For #500, HWC1 transports both chain conditions through transposition of compact kernels. The reciprocal case follows by interchanging the adjoint factors. Together with HWL3 this proves both characters on any specified Siegel problem. The general scalar constructor does not include all the data of that problem. HSC1 treats the additional planes directly in the range recorded below.
 
 For #317 and #560, HWC1 constructs complete smooth representatives by transport on each valid chart and keeps the old label system elsewhere. Both oscillator actions agree on the prescribed admissible pairs. Existence and uniqueness of a match for an old valid label are equivalent to the Casselman–Wallach condition on its pullback. No assumption about the old atlas is used. HWC2 applies closure, the graph in both directions and multiplicity one to the same quotient tower. Together with the earlier series, scalar and ambient results, this completes the real Howe calls of #317. It leaves the paper-specific lift and cycle identifications separate.
 
@@ -736,6 +736,28 @@ For #522 reflection accounts for a second copy of the leading sum. Half the trac
 For #512 the adapted basis is arbitrary. The group, tangent velocities and scalar action derivatives are compared using one coordinate map. GJNA1 verifies eight theorems and two definitions. Job 4895797 checked strict coverage, theorem types, permitted axioms and blueprint references at `a0cceea6ade4`. Job 4895803 verified the replay and publication evidence. The unique complex action in these coordinates and the length axes are separate steps.
 
 HWVI rechecks the seven import closures affected by the upstream moves of `tangentMatrix` and the quaternion coordinate maps after the full build for #436 and #453. This is a dependency check on the 23 affected declarations. The statement of the composition series and the hypotheses for character projection are unchanged.
+
+For [#500](https://github.com/jiajunma/unipotentrepn/issues/500), HSC1 checks
+[the given inducing plane](HOWE.md#scalar-generators-without-a-siegel-problem)
+at 252574d9efd2. The diagram fixes the split signature and the normalized
+power without a size or support assumption. For B and D use the compact
+extension and the doubled Fischer coefficient, including the half-integral
+shift. The skew calculation treats the quaternionic symplectic input.
+The integral graph calculation gives the bounds one for quaternionic
+orthogonal input and two for an ordinary graph of odd common grade.
+The zero-dimensional case includes the kernel of a cover. HWC1 transports
+the natural conclusion to the reciprocal character. The remaining scalar
+case is positive even common grade in the C and metaplectic rows. Length
+of the generated category and its character hypotheses are separate.
+
+Job 4906236 checked the original parameters, both orders, each orthogonal
+and quaternionic input and the zero case. The audit included the
+6,405 modules of the isolated import tree with its root.
+The reader checked 50 references and their dependencies. None of the
+46 theorem roots has a path to a field of `LocalAssumptions`. All 50
+declarations use only permitted axioms. Job 4906236 compared the
+elaborated types of all 16 [translated proofs](howe_authors.tsv)
+with the final statements, including two Codex takeovers.
 
 For [#439](https://github.com/jiajunma/unipotentrepn/issues/439), HDBL1 checks
 [the full and special categories](HOWE.md#finite-length-of-character-spaces-on-the-full-and-special-groups)
@@ -1628,6 +1650,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | HWX1 | 2ac7e8e39d | 7 | 85 | Character projection from a block filtration and the two applications. Fresh, job 4894814, request `f0543bb99cff41f1ad79ccfa0666d1de`. |
 | HWX2 | 242b9de3d4 | 15 | 129 | Character transport, projection, individual length in the oriented section and affected callers. Fresh, job 4894999, request `18de3909d3164010a447a2670a9e3e3a`. |
 | HWVX | 4046f37462 | 8 | 25 | Integrated real series, comparisons, affected definitions and filtered projection. Fresh, job 4895239, request `38c7dc4019524d8c8ec010ab17dd5b23`. |
+| HSC1 | 252574d9efd2 | 15 | 50 | Scalar chains on arbitrary inducing planes except positive even common grade in the C and metaplectic rows. Fresh job 4905791, request b2a6d83830404b7e859604add9ad9455. |
 | HDBL1 | 31506d39d2d0 | 13 | 67 | Finite length and closure on the full cover and determinant kernel, trace expansions, principal and quaternionic filtrations, and the two halves with their stated inputs. Fresh job 4903857, request cdc9ad8019a94744864c2925d7c60dcc. |
 | HREST1 | a50d2345cf3e | 4 | 19 | Both chain conditions for a sign kernel, the actual orthogonal subgroup map and closed subrepresentations. Fresh job 4902985, request c8fb240688e140ec8f76d65ac241f78a. |
 | HWY1 | 9fcf708d9e | 1 | 1 | Composition series on the same actions by membership transfer. Fresh, job 4894814, request `1320152cede041bcb1269a7acac375a7`. |
