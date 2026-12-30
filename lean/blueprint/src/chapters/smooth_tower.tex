@@ -4859,3 +4859,199 @@ $d(J)=\dim V(\operatorname{gr}J)$ in the PBW filtration.
   orbit. Now apply the packet test to the simple full row and
   identify each integral realization by the history theorem.
 \end{proof}
+
+\section{The central trace on the matrix algebra}
+
+\begin{lemma}[Projection in the adjoint models]
+  \label{lem:st_trace_projection}
+  \lean{BMSZ.Theory.CentralTrace.brackets, BMSZ.Theory.CentralTrace.bracket_mem, BMSZ.Theory.CentralTrace.moved}
+  \lean{BMSZ.Theory.CentralTrace.moved_mem, BMSZ.Theory.CentralTrace.moved_image, BMSZ.Theory.CentralTrace.split_model}
+  \lean{BMSZ.Theory.CentralTrace.orthogonal_zero, BMSZ.Theory.CentralTrace.orthogonal_rep, BMSZ.Theory.CentralTrace.disjoint_brackets}
+  \lean{BMSZ.Theory.CentralTrace.split_unique, BMSZ.Theory.CentralTrace.split_exists, BMSZ.Theory.CentralTrace.project}
+  \lean{BMSZ.Theory.CentralTrace.residual, BMSZ.Theory.CentralTrace.project_eq, BMSZ.Theory.CentralTrace.project_center}
+  \lean{BMSZ.Theory.CentralTrace.project_brackets, BMSZ.Theory.CentralTrace.project_one, BMSZ.Theory.CentralTrace.project_mul}
+  \lean{BMSZ.Theory.CentralTrace.project_cyclic, BMSZ.Theory.CentralTrace.invariant_comap, BMSZ.Theory.CentralTrace.onInvariant}
+  \lean{BMSZ.Theory.CentralTrace.project_mem, BMSZ.Theory.CentralTrace.project_ideal, BMSZ.Theory.CentralTrace.bracket_degree}
+  \lean{BMSZ.Theory.CentralTrace.projection, BMSZ.Theory.CentralTrace.projection_piece, BMSZ.Theory.CentralTrace.projection_ideal}
+  \lean{BMSZ.Theory.CentralTrace.projection_center, BMSZ.Theory.CentralTrace.projection_cyclic, BMSZ.Theory.CentralTrace.projection_mul}
+  \leanok
+  In each matrix enveloping algebra $U$ let $C$ be the linear
+  span of the commutators of the Lie generators with $U$.
+  The decomposition $U=Z(U)\oplus C$ gives a cyclic projection
+  to $Z(U)$ which is linear over $Z(U)$. The projection preserves
+  each two-sided ideal and each step of the word filtration.
+\end{lemma}
+\begin{proof}
+  \uses{lem:jams_adjoint_lift}
+  \leanok
+  Split off the perpendicular complement of the span of the
+  infinitesimal images in a finite adjoint model. It is exactly
+  the fixed space by the adjoint identities. Its image is central
+  since the Lie elements generate. An element of $C$ lifts to a
+  vector orthogonal to the fixed space by taking sums of models.
+  If the image is central, project the lift to the perpendicular
+  complement of the kernel. This gives a fixed vector still
+  orthogonal to the fixed space, so the image is zero. This proves
+  independence of the model. Central multiplication preserves
+  $C$, and induction on products gives cyclicity. Restrict the
+  finite model to the preimage of an invariant subspace to see
+  preservation by the projection. This applies to ideals and to
+  each word degree by the commutator rule.
+\end{proof}
+
+\begin{theorem}[Full-center trace and its radical]
+  \label{thm:st_trace_full}
+  \lean{BMSZ.Theory.CentralTrace.normalized, BMSZ.Theory.CentralTrace.trace_center, BMSZ.Theory.CentralTrace.trace_one}
+  \lean{BMSZ.Theory.CentralTrace.cyclic, BMSZ.Theory.CentralTrace.trace_mul, BMSZ.Theory.CentralTrace.trace_vanishes}
+  \lean{BMSZ.Theory.CentralTrace.cyclic_projection, BMSZ.Theory.CentralTrace.unique_trace, BMSZ.Theory.CentralTrace.finite_trace}
+  \lean{BMSZ.Theory.CentralTrace.radical, BMSZ.Theory.CentralTrace.mem_radical, BMSZ.Theory.CentralTrace.radical_proper}
+  \lean{BMSZ.Theory.CentralTrace.radical_over, BMSZ.Theory.CentralTrace.radical_eq, BMSZ.Theory.CentralTrace.detected}
+  \leanok
+  For each character $\chi$ of $Z(U)$, the functional
+  $\tau_\chi=\chi\circ\operatorname{pr}$ is the unique cyclic
+  linear extension of $\chi$. It vanishes on every proper ideal
+  over $\chi$. Its trace pairing has radical equal to the maximal
+  ideal over $\chi$. On a finite-dimensional representation $E$
+  with scalar action $\chi$ one has
+  $\operatorname{tr}_E(u)=(\dim E)\tau_\chi(u)$.
+\end{theorem}
+\begin{proof}
+  \uses{lem:st_trace_projection,thm:jams_duflo}
+  \leanok
+  A cyclic functional vanishes on $C$. Apply this also to the
+  ordinary trace. The projection of a member of a proper ideal
+  over $\chi$ is central and still in that ideal, so its value
+  under $\chi$ is zero. Cyclicity makes the radical a two-sided
+  ideal. It is proper by the value at $1$, contains the kernel
+  of $\chi$ by central linearity and contains the maximal ideal
+  by vanishing. Hence equality.
+\end{proof}
+
+\begin{theorem}[The full group and the painted trace test]
+  \label{thm:st_trace_fixed}
+  \lean{BMSZ.Theory.CentralTrace.comap_coatom, BMSZ.Theory.CentralTrace.columnFixed, BMSZ.Theory.CentralTrace.column_stable}
+  \lean{BMSZ.Theory.CentralTrace.column_lift, BMSZ.Theory.CentralTrace.column_return, BMSZ.Theory.CentralTrace.column_maximum}
+  \lean{BMSZ.Theory.CentralTrace.fixed_le_maximal, BMSZ.Theory.CentralTrace.classical_signature, BMSZ.Theory.CentralTrace.stable_le_maximal}
+  \lean{BMSZ.Theory.CentralTrace.stable_trace_vanishes, BMSZ.Theory.CentralTrace.stable_radical, BMSZ.Theory.CentralTrace.stable_detected}
+  \lean{BMSZ.Theory.CentralTrace.linear_trace_vanishes, BMSZ.Theory.CentralTrace.classical_trace_vanishes, BMSZ.Theory.CentralTrace.classical_radical}
+  \lean{BMSZ.Theory.Paper.Howe.paintChar, BMSZ.Theory.Paper.Howe.greatestMatrix_radical, BMSZ.Theory.Paper.Howe.paintTrace}
+  \lean{BMSZ.Theory.Paper.Howe.paintTrace_one, BMSZ.Theory.Paper.Howe.paintTrace_vanishes, BMSZ.Theory.Paper.Howe.paintTrace_test}
+  \leanok
+  In the linear and orthogonal cases of any size and the
+  symplectic case of even size, every proper stable ideal over
+  the restriction of $\chi$ to invariants lies in the radical
+  above. The greatest such ideal is the intersection of all
+  translates of that radical. This applies at the shifted Verma
+  characters of the prescribed lengths, including singular ones.
+  On a painted row in an adapted basis,
+  \[
+    u\in I \quad\Longleftrightarrow\quad
+    \tau_\chi(v\,g(u))=0\quad\text{for all $v$ and all isometries $g$},
+  \]
+  where $I$ is the stable ideal used in the dimension test.
+\end{theorem}
+\begin{proof}
+  \uses{thm:st_trace_full,thm:jf_greatest,thm:js_greatest,thm:je_action,lem:st_ideal_core,thm:st_ideal_minimum}
+  \leanok
+  In type A the invariants equal the center. For the skew Lie
+  algebras choose a valid signature and transport the fixed kernel
+  through an adapted basis. The comparison with the isometry
+  group preserves properness, maximality and the greatest stable
+  ideal. The intersection of translates of the maximal ideal
+  over $\chi$ is maximal among stable ideals over the restriction,
+  by the finite translate argument. Thus it equals the greatest
+  stable ideal. Transport back and apply the description of
+  the radical. Both components of the orthogonal group are used.
+\end{proof}
+
+\section{Finite weight tests for the trace}
+
+\begin{lemma}[Support at the shifted orbit]
+  \label{lem:st_weyl_supported}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.numerator_support, BMSZ.Counting.Continuation.AV.Standards.numerator_top}
+  \leanok
+  Let $L$ be the simple object at a regular parameter $\nu$
+  in a highest weight realization. Put
+  $p(\mu)=\dim L_{\mu-\rho}$ and
+  $D=\prod_{\alpha>0}(1-T_\alpha)$, where
+  $T_\alpha p(\mu)=p(\mu+\alpha)$. Then $Dp$ is supported
+  on $W\nu$ and $Dp(\nu)=1$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:av_lift,lem:av_verma_profile,lem:av_character_faithful,thm:av_highest_full}
+  \leanok
+  Fix a weight off the orbit. Evaluation of the numerator
+  there is a linear functional on the group of highest weight
+  classes. The ordinary PBW basis gives the delta function for
+  each Verma module. Triangular elimination within the regular
+  block shows that the functional vanishes on every simple of
+  this block. At the highest weight each nonempty shift increases
+  the value on a positive direction. Only the highest line contributes.
+\end{proof}
+
+\begin{theorem}[Finite Weyl character numerator]
+  \label{thm:st_weyl_formula}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.difference_perm, BMSZ.Counting.Continuation.AV.Flag.Roots.off_perm, BMSZ.Counting.Continuation.AV.Flag.Roots.difference_off}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.denominator_reflect, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_weight_count, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_weight_reflect}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.finite_profile_reflect, BMSZ.Counting.Continuation.AV.Flag.Roots.reflection_determinant, BMSZ.Counting.Continuation.AV.Flag.Roots.wsign}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.wsign_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.wsign_reflection, BMSZ.Counting.Continuation.AV.Flag.Roots.alternating}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.finite_sign, BMSZ.Counting.Continuation.AV.Flag.Roots.profile_equivalent, BMSZ.Counting.Continuation.AV.Flag.Roots.quotient_support}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.quotient_top, BMSZ.Counting.Continuation.AV.Flag.Roots.quotient_sign, BMSZ.Counting.Continuation.AV.Flag.Roots.alternant}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.finite_alternant}
+  \leanok
+  For each finite-dimensional simple highest weight quotient
+  at a regular shifted weight $\nu$ one has
+  \[
+       Dp=\sum_{w\in W}\det(w)[w\nu].
+  \]
+  The determinant acts on the entire weight space.
+\end{theorem}
+\begin{proof}
+  \uses{lem:st_weyl_supported,thm:av_invariant,lem:av_one_difference,lem:av_simple_rho,lem:av_unique_head,thm:av_root_geometry,lem:av_highest_basis}
+  \leanok
+  Count the occurrences in a Cartan eigenbasis. The adjoint
+  reflection operators prove invariance with multiplicities.
+  For a simple reflection $s_\alpha$ this gives
+  $p(s_\alpha\mu+\alpha)=p(\mu)$. The other differences are
+  permuted, so $Dp$ changes sign. The determinant of the
+  rank-one reflection is $-1$. Generation extends the sign
+  identity to all of $W$. Transfer to the chosen simple quotient
+  by uniqueness, and use freeness at a regular point.
+\end{proof}
+
+\begin{theorem}[Ordinary traces and normalized moments]
+  \label{thm:st_weyl_moment}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.quotient_scalar, BMSZ.Counting.Continuation.AV.Flag.Roots.trace_on_basis, BMSZ.Counting.Continuation.AV.Flag.Roots.matrix_trace}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.rho_pos, BMSZ.Counting.Continuation.AV.Flag.Roots.rho_regular, BMSZ.Counting.Continuation.AV.Flag.Roots.unitFibre}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.unit_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.unit_quotient, BMSZ.Counting.Continuation.AV.Flag.Roots.unit_profile}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.weyl_denominator, BMSZ.Counting.Continuation.AV.Flag.Roots.difference_translate, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_profile}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.alternant_product, BMSZ.Counting.Continuation.AV.Flag.Roots.altMoment, BMSZ.Counting.Continuation.AV.Flag.Roots.altMoment_apply}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.finite_powers, BMSZ.Counting.Continuation.AV.Flag.Roots.convolution, BMSZ.Counting.Continuation.AV.Flag.Roots.convolution_mul}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.convolution_sum, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_moment, BMSZ.Counting.Continuation.AV.Flag.Roots.centralMoment}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.finite_normalized, BMSZ.Counting.Continuation.AV.Flag.Roots.regular_dominant_add_rho, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_test_trace}
+  \leanok
+  Write $A_j(\nu,H)=\sum_w\det(w)(w\nu)(H)^j$.
+  On each matrix flag take a dominant integral weight $\delta$
+  and $\lambda=\delta+\rho$. There exists a nonzero finite simple
+  quotient $E$ of the Verma module at $\lambda$. For every Cartan
+  element $H$ and $d\geq0$,
+  \[
+    A_d(\lambda,H)=(\dim E)\sum_{k=0}^d
+        \binom{d}{k} A_{d-k}(\rho,H)\tau_\lambda(H^k).
+  \]
+  The formula includes a central torus and the empty root system.
+\end{theorem}
+\begin{proof}
+  \uses{thm:st_weyl_formula,thm:st_trace_full,lem:av_regular_shift,thm:av_dominant_modules,thm:av_centre_theorem}
+  \leanok
+  The positive-root sum pairs positively with every positive
+  coroot. This gives regularity of the shifted weight. Apply
+  the finite highest weight theorem. The trivial module at
+  $\rho$ identifies the denominator as the alternant at $\rho$.
+  Its translates over the individual weights in a Cartan basis,
+  with repetitions, give the numerator for $E$. Evaluate on
+  powers of $H$ and expand by the binomial theorem. The central
+  action is scalar on the generator by the highest relations and
+  hence on the cyclic module. The ordinary trace of a power is
+  the sum over that same eigenbasis, giving the stated normalization.
+\end{proof}
