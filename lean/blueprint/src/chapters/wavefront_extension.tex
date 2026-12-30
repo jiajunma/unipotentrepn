@@ -7026,3 +7026,31 @@ vacuum coordinate and its inverse.
   Projection to the middle after restriction is a left inverse
   of the middle embedding, so every linear form extends.
 \end{proof}
+\begin{definition}[Action on extended sections]
+  \label{def:levi_action_extension}
+  \lean{BMSZ.Theory.LeviExtension.Effective.actionExtension, BMSZ.Theory.LeviExtension.Effective.actionExtensionModule}
+  \leanok
+  For a complex algebra $B$ acting complex linearly on $M$ and
+  a field extension $\Omega$, extend the multiplication
+  homomorphism $B\to\operatorname{End}_{\mathbb C}(M)$ to
+  endomorphisms of $\Omega\otimes_{\mathbb C}M$ and restrict
+  scalars along this map.
+\end{definition}
+
+\begin{lemma}[Extended coefficient operators]
+  \label{lem:levi_action_extension_apply}
+  \lean{BMSZ.Theory.LeviExtension.Effective.action_extension_apply, BMSZ.Theory.LeviExtension.Effective.action_extension_source, BMSZ.Theory.LeviExtension.Effective.action_extension_tower, BMSZ.Theory.LeviExtension.Effective.action_extension_commute, BMSZ.Theory.LeviExtension.Effective.action_extension_scalar, BMSZ.Theory.LeviExtension.Effective.fibre_relations_base_change}
+  \leanok
+  The new action commutes with $\Omega$ and agrees with
+  complex scalars. If $e:M\to Z$ is complex linear, its extension
+  takes $b(z\otimes m)-w(z\otimes m)$ to
+  $z\otimes e(bm)-wz\otimes e(m)$, for $b\in B$ and $z,w\in\Omega$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Base change of multiplication takes $z\otimes m$ to
+  $z\otimes bm$. Each operator is $\Omega$-linear, and the map
+  from $B$ is a complex algebra homomorphism. This proves the
+  two scalar compatibilities. Extend $e$ on each pure tensor
+  in the difference, moving $w$ into the left factor.
+\end{proof}

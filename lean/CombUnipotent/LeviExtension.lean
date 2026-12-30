@@ -513,3 +513,11 @@ import CombUnipotent.LeviExtension.WittUnitRelations
 import CombUnipotent.LeviExtension.WittLaurentRelations
 import CombUnipotent.LeviExtension.WittScalarPoint
 import CombUnipotent.LeviExtension.WittLeftInverse
+import CombUnipotent.LeviExtension.ActionExtension
+import CombUnipotent.LeviExtension.ActionExtensionModule
+import CombUnipotent.LeviExtension.ActionExtensionApply
+import CombUnipotent.LeviExtension.ActionExtensionSource
+import CombUnipotent.LeviExtension.ActionExtensionTower
+import CombUnipotent.LeviExtension.ActionExtensionCommute
+import CombUnipotent.LeviExtension.ActionExtensionScalar
+import CombUnipotent.LeviExtension.FibreRelationsBaseChange
