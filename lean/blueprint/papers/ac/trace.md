@@ -35,6 +35,14 @@ In the first case each $z\in J\cap Z(U)$ has value zero, since otherwise $1\in J
 
 For completeness the sum of **all** ideals in either one of these classes is proper by (Z) and has the stated invariance when required. The first family is nonempty since the Verma annihilator is proper. Taking the intersection of its group translates supplies an ideal of the second family. Thus the sum gives the greatest proper ideal in either convention. This is the stable ideal of (2.2) for the second convention and the full-center maximal ideal for the first. It also explains why a trace made with just one extension of the invariant character can be used on the stable quotient, including a very even parameter. See [#381](https://github.com/jiajunma/unipotentrepn/issues/381) for the separate implementation.
 
+The Lean proof of Z1 in [#617](https://github.com/jiajunma/unipotentrepn/issues/617)
+gives the [projection on each PBW step](../../../CombUnipotent/Howe/CentralPieces.lean),
+the [normalized trace and finite trace comparison](../../../CombUnipotent/Howe/CentralFunctional.lean),
+the [full-group proof](../../../CombUnipotent/Howe/CentralStable.lean)
+and the [test on painted rows](../../../CombUnipotent/Howe/CentralPaint.lean).
+In particular the pairing radical equals the full-center maximal
+ideal. Its intersection over all isometries equals the stable ideal.
+
 ## Z2. Roots and finite test modules
 
 Put $r=\dim\mathfrak h$. In the linear case use diagonal entries $h_1,\ldots,h_r$. In the skew cases use these entries followed by a central zero in odd dimension and by the negatives in reverse order. The forms are antidiagonal with signs as in the matrix conventions above. Write $e_i$ for the coordinate weights.
@@ -82,6 +90,15 @@ $$
  \tag{Z3}
 $$
 First divide coefficientwise in polynomials, then specialize. Both sides have polynomial coefficients in $\lambda$, so equality for the dense tests proves the result including singular $\lambda$. The series on the left means $\sum_{j\ge0}\tau_\lambda(h^j)/j!$ multiplied by $A_\rho$. Its initial constant before multiplication is one.
+
+The finite character computation is formalized in
+[#633](https://github.com/jiajunma/unipotentrepn/issues/633).
+The [orbit support proof](../../../CombUnipotent/Howe/WeylSupport.lean)
+uses the existing center theorem and triangular elimination in each
+regular block. It avoids the separate sphere argument. The
+[finite character numerator](../../../CombUnipotent/Howe/WeylFormula.lean)
+and [all its moments](../../../CombUnipotent/Howe/WeylTests.lean)
+are available for the full matrix flags, before interpolation.
 
 ## Z4. Singular rows and an optional center check
 

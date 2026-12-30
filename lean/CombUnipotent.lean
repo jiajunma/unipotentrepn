@@ -2714,6 +2714,13 @@ import CombUnipotent.Theory.JAMSCentralTestProofs
 import CombUnipotent.Theory.JAMSAdjointIdeal
 import CombUnipotent.Theory.JAMSDuflo
 import CombUnipotent.Theory.DufloMatrix
+import CombUnipotent.Theory.JAMSGroupChart
+import CombUnipotent.Theory.JAMSGroupLie
+import CombUnipotent.Theory.JAMSGroupPresentation
+import CombUnipotent.Theory.JAMSGroupDuflo
+import CombUnipotent.Theory.GoodOscillatorMatrixModel
+import CombUnipotent.Theory.GoodOscillatorDuflo
+import CombUnipotent.Theory.GoodOscillatorChartDuflo
 import CombUnipotent.Theory.JAMSFullKernel
 import CombUnipotent.Theory.JAMSZeroDirection
 import CombUnipotent.Theory.JAMSColumnShear
@@ -6617,10 +6624,13 @@ import CombUnipotent.Howe.CenterIndexedProjection
 import CombUnipotent.Howe.SymbolSeparation
 import CombUnipotent.Howe.SignedSquares
 import CombUnipotent.Howe.HarishCharacter
+import CombUnipotent.Howe.HarishPaper
 import CombUnipotent.Howe.HarishProjection
 import CombUnipotent.Howe.CoreLifts
 import CombUnipotent.Howe.PacketZero
 import CombUnipotent.Howe.PacketFirst
+import CombUnipotent.Howe.CentralPaint
+import CombUnipotent.Howe.WeylTests
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure

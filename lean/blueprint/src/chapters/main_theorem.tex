@@ -450,6 +450,73 @@
   before any disconnected component acts.
 \end{proof}
 
+\begin{lemma}[The Lie algebra in a given defining space]
+  \label{lem:jams_group_chart}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.GroupBasis, BMSZ.Theory.Paper.JAMS.Family.IsAdapted, BMSZ.Theory.Paper.JAMS.Family.groupCoordinates}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.group_adapted_exists, BMSZ.Theory.Paper.JAMS.Family.group_skew_iff, BMSZ.Theory.Paper.JAMS.Family.restrict_to_group_lie}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.GroupUEA, BMSZ.Theory.Paper.JAMS.Family.definingBasis, BMSZ.Theory.Paper.JAMS.Family.groupLieEquiv, BMSZ.Theory.Paper.JAMS.Family.groupEnveloping, BMSZ.Theory.Paper.JAMS.Family.group_lie_columns, BMSZ.Theory.Paper.JAMS.Family.group_enveloping_gen}
+  \uses{prop:ju_forms,lem:jz_skew,def:ji_columns}
+  \leanok
+  Let $S$ be a classical group in the oscillator construction,
+  with complex defining space $V$, form $B$ and signature $s$.
+  Write $n=\dim_{\mathbb C} V$ and let $Q$ be the prescribed
+  Gram matrix for $s$. There is a basis $b:\mathbb C^n\to V$ in
+  which $B$ has matrix $Q$. Conjugation by $b$ identifies the
+  Lie algebra of infinitesimal isometries with the skew adjoints
+  of $Q$. It induces an isomorphism of the enveloping algebras
+  taking each generator $X$ to the generator with matrix
+  $b^{-1}Xb$. This includes the zero space. Use the orthogonal
+  matrix type in $B,D,D^*$ and the symplectic type in $C,M,C^*$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The dimension identity gives an initial linear isomorphism.
+  Both forms are nondegenerate and the signature gives the same
+  interchange sign. Apply the isometry construction of
+  Proposition~\ref{prop:ju_forms}. For $F=b^{-1}Xb$, the column
+  equation of Lemma~\ref{lem:jz_skew} becomes
+  \[
+    B(Xbx,by)+B(bx,Xby)=0
+  \]
+  for all columns $x,y$. Surjectivity of $b$ gives both implications.
+  The algebra isomorphism respects the commutator. Its inverse
+  takes every skew adjoint back into the original algebra.
+  Extend the two restricted maps to enveloping algebras.
+  Their composites fix every generator, so they are inverse.
+\end{proof}
+
+\begin{proposition}[The full central ideal on a real oscillator chart]
+  \label{prop:jams_chart_duflo}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.group_duflo, BMSZ.Theory.GoodOscillator.Realization.matrix_model}
+  \lean{BMSZ.Theory.GoodOscillator.Realization.duflo, BMSZ.Theory.GoodOscillator.Realization.real_maximal, BMSZ.Theory.GoodOscillator.AtGroup.duflo, BMSZ.Theory.GoodOscillator.AtGroup.chart_maximal}
+  \uses{lem:jams_group_chart,lem:jams_duflo_transport,lem:st_weyl_centers}
+  \leanok
+  For every real realization on $S$, let $A$ be its algebra.
+  The realization and the preceding lemma give a complex algebra
+  isomorphism $e:A\to U(\mathfrak g_{\mathbb C})$ in the prescribed
+  matrix coordinates. For each character $\chi$ of $Z(A)$ there
+  is a unique maximal proper two-sided ideal above its kernel.
+  The selected ideal satisfies
+  \[
+      I_\chi=e^{-1}\bigl(I_{(e^{-1})^*\chi}\bigr).
+  \]
+  In particular this holds for the given chart evaluation at every
+  Cartan list of length $\lfloor n/2\rfloor$, including the empty
+  list in rank zero. The center is the full center before taking
+  invariants under disconnected components.
+\end{proposition}
+\begin{proof}
+  \leanok
+  First use the complex chart of Lemma~\ref{lem:st_weyl_centers}
+  on the original defining space. Compose it with the enveloping
+  isomorphism from Lemma~\ref{lem:jams_group_chart}.
+  Apply Lemma~\ref{lem:jams_duflo_transport} to
+  $(e^{-1})^*\chi$. Pulling back again recovers $\chi$ and
+  uniqueness gives the displayed equality. A group chart supplies
+  the required realization with its original directions. Substitute
+  its evaluation on the given list without choosing an orientation.
+\end{proof}
+
 \begin{proposition}[Application to the stable test]
   \label{prop:jams_full_kernel}
   \lean{BMSZ.Theory.Paper.JAMS.Family.greatest_over, BMSZ.Theory.Paper.JAMS.Family.killed_iff}

@@ -956,6 +956,37 @@ has the original conclusion under these reduced inputs, the catalog
 identification, the given wall, Lie models and cycles. No condition
 on categories outside the domain is used in this reduction.
 
+## The full central ideal on the defining space
+
+Fix a classical group \(S\) of complex defining dimension \(n\).
+The nondegenerate bilinear form on its defining space has the parity
+of the matrix Gram form by the signature conditions. Its dimension
+is \(n\), so the bilinear identification theorem gives a basis
+\(b:\mathbb C^n\to V\) respecting both forms. The construction
+also applies in dimension zero. If \(F=b^{-1}Ab\), the skew
+equation for \(F\) on \(x,y\) is precisely the skew equation for
+\(A\) on \(bx,by\). Surjectivity gives both implications.
+Conjugation preserves commutators. Its restriction therefore gives
+the [Lie isomorphism](../../CombUnipotent/Theory/JAMSGroupLie.lean)
+on the full spaces of infinitesimal isometries. The enveloping
+functor takes it and its inverse to mutually inverse algebra maps.
+On generators this is the [column map](../../CombUnipotent/Theory/JAMSGroupDuflo.lean).
+
+For a real oscillator realization compose the [complexified chart](../../CombUnipotent/Howe/WeylRealCenter.lean)
+with this map. The resulting [algebra isomorphism](../../CombUnipotent/Theory/GoodOscillatorMatrixModel.lean)
+\(e:R\to U\) is fixed before the character. It restricts to
+an isomorphism of centers. Given \(\chi\) on \(Z(R)\), use
+\(\chi\circ e^{-1}\) on \(Z(U)\). The induced order isomorphism on
+two-sided ideals takes proper ideals over the first kernel exactly
+to proper ideals over the second, and preserves maximality. Matrix
+uniqueness gives a unique preimage and, for any choice of a proof of
+uniqueness on \(R\), the [same selected ideal](../../CombUnipotent/Theory/GoodOscillatorDuflo.lean).
+The [catalog formula](../../CombUnipotent/Theory/GoodOscillatorChartDuflo.lean)
+applies this to the character of each Cartan list of length
+\(\lfloor n/2\rfloor\). This calculation concerns the full center.
+Passage to the fixed center uses the two extensions and their
+intersection.
+
 ## Lemma 10.7 on a whole smooth history
 
 Fix an admissible painting, its two twists at each deletion and any
@@ -1048,6 +1079,26 @@ also holds in dimension zero.
    [paper character and kernel inclusion](../../CombUnipotent/Howe/HarishLift.lean)
    and the [exact projection equations](../../CombUnipotent/Howe/HarishEquations.lean).
    The argument never divides by a vector or by the output dimension.
+
+6. To pass from the chosen action to the [statement on the
+   isomorphism class](../../CombUnipotent/Howe/HarishPaper.lean), first
+   fix the standard choices. Take an adapted basis and the derivative
+   of the smooth row. Its [tests on all defining
+   paths](../../CombUnipotent/Theory/JAMSNativeDerivedLaws.lean)
+   and uniqueness give existence and uniqueness of the algebra map
+   in these coordinates. Step 5 gives its scalar values. Now take any
+   normalized choices, any adapted basis and an equivariant topological
+   isomorphism to \(X\). Composing the identity quotient with that
+   isomorphism gives an open quotient. Its induced differential agrees
+   with every full-path differential of \(X\) by the same uniqueness.
+   Applying step 5 to this quotient gives
+   \(d_X(z)=\chi_{\lambda}(z)\operatorname{id}_X\) on the invariant
+   algebra. If \(X\ne0\), apply a vanishing operator \(d_X(z)\) to a
+   fixed nonzero vector. Faithfulness of scalar multiplication gives
+   \(\chi_{\lambda}(z)=0\). This proves equality of the invariant
+   kernels in that case. For \(X=0\) every operator vanishes, while
+   the character still takes the unit to one. The operator statement
+   of 10.7 holds in both cases.
 
 For the catalog version, the [row coordinates](../../CombUnipotent/Howe/CenterAtStage.lean)
 record the two individual charts and vacuum normalization. They give
@@ -1423,6 +1474,36 @@ uses the independent cycle calculation [#361](https://github.com/jiajunma/unipot
 The general estimate of [#386](https://github.com/jiajunma/unipotentrepn/issues/386)
 remains open. The one-row calculation supplies both special membership
 and unitarity for the constructed rows. Exhaustion remains separate.
+
+## The normalized central trace
+
+[Z1](ac/trace.md#z1-central-projection-and-the-correct-ideal)
+of [#382](https://github.com/jiajunma/unipotentrepn/issues/382)
+is proved in [#617](https://github.com/jiajunma/unipotentrepn/issues/617).
+The [projection](../../CombUnipotent/Howe/CentralPieces.lean)
+preserves ideals and every PBW step. The [trace](../../CombUnipotent/Howe/CentralFunctional.lean)
+extends the full character uniquely among cyclic functionals.
+The [pairing radical](../../CombUnipotent/Howe/CentralRadical.lean)
+is the maximal ideal. Its [full-group core](../../CombUnipotent/Howe/CentralStable.lean)
+gives the greatest stable ideal for any extension of the invariant
+character. This includes both orthogonal components and dimension
+zero. The [Verma character](../../CombUnipotent/Howe/CentralVerma.lean)
+and [painted row test](../../CombUnipotent/Howe/CentralPaint.lean)
+use the actual half-neutral parameters. The diagonal exponential
+and the general dimension lower bound remain open.
+
+## The regular finite character
+
+For [#633](https://github.com/jiajunma/unipotentrepn/issues/633)
+the [orbit support](../../CombUnipotent/Howe/WeylSupport.lean)
+comes from regular triangular elimination in Counting v4,
+together with the actual PBW basis. The [sign calculation](../../CombUnipotent/Howe/WeylSign.lean)
+gives the [finite alternant](../../CombUnipotent/Howe/WeylFormula.lean).
+The [trivial representation](../../CombUnipotent/Howe/WeylUnit.lean)
+determines the denominator. [Power sums](../../CombUnipotent/Howe/WeylConvolution.lean)
+give the [normalized trace](../../CombUnipotent/Howe/WeylCartanMoment.lean)
+on the [dominant integral tests](../../CombUnipotent/Howe/WeylTests.lean).
+The continuation at singular parameters is tracked in [#644](https://github.com/jiajunma/unipotentrepn/issues/644).
 
 ## Auxiliary scalar problems on split targets
 
