@@ -97,4 +97,17 @@ theorem positive_mixed_norm {V : Type} [AddCommGroup V] [Module ℂ V] {B : Posi
   nlinarith only [sq_nonneg (Real.sqrt (B x x).re - Real.sqrt (B y y).re),
     Real.sq_sqrt (hp x).1, Real.sq_sqrt (hp y).1, (hp x).1, (hp y).1]
 
+theorem mean_pair_positive {G : Type} [TopologicalSpace G] [MeasurableSpace G] [BorelSpace G]
+    [T2Space G] (μ : Measure G) [IsFiniteMeasureOnCompacts μ] {C : Set G} (hC : IsCompact C)
+    [μ.IsOpenPosMeasure] (f : G → ℝ) (hf : Continuous f) (h : ∀ g, 0 ≤ f g) (x : G) (hx : C ∈ 𝓝 x)
+    (hp : 0 < f x) :
+    0 < (∫ g in C, f g ∂μ) := by
+  rw [setIntegral_pos_iff_support_of_nonneg_ae (Eventually.of_forall h)
+    (hf.continuousOn.integrableOn_compact hC)]
+  apply μ.measure_pos_of_mem_nhds (x := x)
+  apply inter_mem _ hx
+  have hl : ∀ᶠ g in 𝓝 x, 0 < f g :=
+    hf.continuousAt.eventually (Ioi_mem_nhds hp)
+  exact hl.mono (fun g hg ↦ hg.ne')
+
 end BMSZ.Theory.Paper.JAMS
