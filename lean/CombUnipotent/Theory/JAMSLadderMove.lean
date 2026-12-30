@@ -152,4 +152,19 @@ theorem lower_right_adjoint {p q n : ℕ} {V : Type} [AddCommGroup V] [Module �
   simp only [right_compact_defect he hb hab hB]
   exact right_defect_sum (E := E) (a := a) (b := b) (B := B) u v x y
 
+theorem ladder_weight {p q n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] {E : Fin n → Fin n →
+    Module.End ℂ V} {a : Fin p → Fin n} {b : Fin q → Fin n} (he : Relations E) (ha :
+    Function.Injective a) (hab : ∀ i j, a i ≠ b j) {B : Positive.Form V} (hw : ∀ x y, B x (blockSum
+    E a y) = ((((max p q : ℕ) : ℝ) / 2 : ℝ) : ℂ) * B x y) (k : ℕ) :
+    ∀ x y, ladderForm (fun i j ↦ E (b j) (a i)) B k x (blockSum E a y) = (ladderWeight p q k :
+      ℂ) * ladderForm (fun i j ↦ E (b j) (a i)) B k x y := by
+  induction k with
+  | zero =>
+    rw [ladder_form_zero, ladder_weight_zero]
+    exact hw
+  | succ k ih =>
+    rw [ladderForm]
+    intro x y
+    exact normalized_block_weight (lower_form_weight (b := b) he ha hab ih) _ x y
+
 end BMSZ.Theory.Paper.JAMS.Minimal
