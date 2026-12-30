@@ -103,6 +103,7 @@ are three different measures of progress.
 | [#625](https://github.com/jiajunma/unipotentrepn/issues/625) | Proved | [Entry covariance and compact decay](../../CombUnipotent/Theory/JAMSCompactWeightDecay.lean) hold for either phase and block order, with the indicated hypotheses on the action, the differential, the forms and the initial polynomial bound. The sum and its full invariance are treated in #626. |
 | [#626](https://github.com/jiajunma/unipotentrepn/issues/626) | Proved | [Unitarity from compact decay](../../CombUnipotent/Theory/JAMSCompactUnitarity.lean) holds on the given simple action of either signed group, with the differentiating action, initial positivity, level properties, cross adjoints and compact rapid bounds. Both orders are proved. Issue #630 supplies the inputs for the minimal packet. |
 | [#630](https://github.com/jiajunma/unipotentrepn/issues/630) | Proved | [The minimal family on both unitary rows](../../CombUnipotent/Theory/JAMSMinimalUnitarity.lean) is unitary on every given special action at [N−1,1] for N ≥ 2. No extra input is required. The remaining assertion for #321 excludes this partition and retains all the earlier signature and parity restrictions. |
+| [#676](https://github.com/jiajunma/unipotentrepn/issues/676) | Proved | [The signed chain calculation](../../CombUnipotent/Analytic/UnitarySignedConditions.lean) computes the two signed sums, characterizes their corrected integrality by paired bad heights and gives the precise signature criterion before and after the split. The matrix comparison is #684. Character integration and detection remain in #562. |
 | [#558](https://github.com/jiajunma/unipotentrepn/issues/558) | Proved on the original ordinary group | [Two same-sign coordinates](../../CombUnipotent/Theory/JAMSOrdinaryCompactPair.lean) give four weak compact directions for every signature of total size at least three, including definite signatures. Both coordinate circles return at two pi. |
 | [#592](https://github.com/jiajunma/unipotentrepn/issues/592) | Proved in every signature | [The first block circle](../../CombUnipotent/Theory/JAMSUnitaryBlockMode.lean) gives a nonzero continuous dual weight for the first block trace, including on the determinant cover. The extremal form is constructed in #598. |
 | [#322](https://github.com/jiajunma/unipotentrepn/issues/322) | Real rank zero proved | [Theorem 2.1 on compact classical groups](../../CombUnipotent/Theory/JAMSClassicalCompact.lean) includes every valid signature of real rank zero, all admitted partitions, the low-dimensional D* case and the metaplectic test (#354). The remaining classical statement concerns exactly the signatures of positive real rank. |
@@ -347,6 +348,27 @@ are unconditional. The representation count requires the hypotheses of C-2.27.
 The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
+
+### Signed chains and the paired bad heights
+
+Issue #676 gives both signed sums for a primitive diagonal unit
+in the finite chain calculation. Modulo two the contribution of a
+pair of lengths $d,l$ is $\min(d,l)-dl$. Summing gives the parity
+of a column prefix after the ambient correction. Comparing successive
+height cuts gives the paired bad rows in both directions. The signing
+test is independent of this parity and descends through deletion of
+the doubled bad list. The matrix comparison is #684. The character
+and detection steps of #562 remain open.
+
+At `21335b284c31` job 4905643 replayed 176 theorems and 11 definitions
+of GCUJ1 in 18 modules with no replay cache hits. Only the standard
+three axioms occurred. Job 4905583 checked the 176 theorem types,
+the chapter and the closure of 8,829 declarations in 98 imported
+modules. The registration class was absent. All 13,383 library
+modules were reachable. Job 4905686 matched all 100 inputs and
+checked the proof attributions. After integration of the signed Hom
+calculation, job 4905697 checked all 677 chapter inclusions and
+strict coverage of all 13,404 modules.
 
 ### The minimal dual partition on both unitary rows
 
@@ -2054,6 +2076,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | GJED1 | 8cf60c60f25a | 11 | 94 | Conjugation of matrix entries, the block trace estimate and rapid decay of compact orbit integrals from one polynomial bound. Both orders and the uniform majorants are included. Fresh job 4903317, request 5d23fa541f844ea9b933401aadbce04e. |
 | GJES1 | 38f72c3138d7 | 24 | 133 | The continuous mixed series, cancellation of the finite derivatives, uniform boundary limit, invariance and positive definiteness on the original space. Fresh job 4904266, request 85e60cc35b6d4f50851a10329d208a20. |
 | GJET1 | d5b63e3b2b2f | 12 | 48 | Measured mixed directions, the common moment bound, both orders of the genuine extremal form, the minimal family at every signature and the exact remaining assertion. Fresh job 4904835, request 1dc9f25668d046a7a06b8270fd7bdc5e. |
+| GCUJ1 | 21335b284c31 | 18 | 187 | Finite graded coefficients, signed sums, integral exponents, paired bad heights, generator reversal and both signature tests. Fresh job 4905643, request bcc1c098a22b40c19ba178af2727f572. |
 | RS34 | f1a005d77a | 7 | 7 | Recover the good filtration from graded Laurent localization and finite generation over the Lie and parameter algebra. Establish finite support and the homogeneous image from polynomial projections. Formal Geyser 4896440 and 4896467 produced four replies with peak four. The generated-algebra induction needed its explicit motive. The identification on the punctured axis remains a hypothesis. Fresh worker 4896510, paired sources 4896572, ledger 4896631. |
 | RS34V | fe8c971c39 | 2 | 2 | The removal of smoothFinite changed LocalAssumptions among transitive dependencies. Rechecked the two affected Laurent criteria. Fresh worker 4896685, paired sources 4896747, ledger 4896921. |
 | RS35 | db0c3d9845 | 4 | 4 | Both covering groups and all good filtrations. Convert the common class on the actual support into the original and target bundle cycles. The Laurent module and first lattice are provided separately. Fresh review of the valuation lemmas after the imported smooth registry changed. Fresh worker 4896685, paired sources 4896779, ledger 4896920. |
