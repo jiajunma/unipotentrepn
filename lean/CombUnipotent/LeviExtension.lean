@@ -1099,3 +1099,9 @@ import CombUnipotent.LeviExtension.ImageSeriesExtend
 import CombUnipotent.LeviExtension.ImageSeriesRestriction
 import CombUnipotent.LeviExtension.ImageSeriesClass
 import CombUnipotent.LeviExtension.ImageSeriesInjective
+import CombUnipotent.LeviExtension.AffinePathTime
+import CombUnipotent.LeviExtension.AffinePathEntry
+import CombUnipotent.LeviExtension.AffinePathScalar
+import CombUnipotent.LeviExtension.AffinePathValue
+import CombUnipotent.LeviExtension.AffinePathDifference
+import CombUnipotent.LeviExtension.AffinePathInjective
