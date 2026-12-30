@@ -70,4 +70,25 @@ theorem mass_velocity_pair {V : Type} [AddCommGroup V] [Module ℂ V] (B : Posit
   rw [mass_velocity_real, mass_velocity_imag]
   ring
 
+theorem mass_real_scalar {d : ℝ} {z w : ℂ} (h : z = -(d:ℂ)*w) :
+    z.re = -d * w.re := by
+  rw [h]
+  simp only [Complex.mul_re, Complex.neg_re, Complex.neg_im, Complex.ofReal_re,
+    Complex.ofReal_im, neg_zero, zero_mul, sub_zero]
+
+theorem mass_reverse_gap (p q k : ℕ) :
+    ((ladderWeight p q k + (p:ℝ)/2) * (ladderWeight p q k + (q:ℝ)/2)) ≤ ladderFactor p q (k+1) +
+      (2 * ((max p q : ℕ):ℝ) + ((max p q : ℕ):ℝ)^2) * ((k:ℝ)+1) := by
+  have h := square_linear_remainder (x:=(k:ℝ)+1) (a:=((max p q : ℕ):ℝ))
+    (by linarith [Nat.cast_nonneg (α:=ℝ) k]) (by positivity)
+  exact (reverse_factor_upper p q k).trans
+    (h.trans (add_le_add (next_factor_lower p q k) (le_refl _)))
+
+theorem mass_successor_diagonal {p q : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] (F : Fin p → Fin
+    q → Module.End ℂ V) (B : Positive.Form V) (k : ℕ) (x : V) :
+    (∑ i, ∑ j, (ladderForm F B k (F i j x) (F i j x)).re) = ladderFactor p q (k+1) * (ladderForm
+      F B (k+1) x x).re := by
+  rw [← mass_diagonal_pullback, ← ladder_form_recover F B k x x]
+  simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
+
 end BMSZ.Theory.Paper.JAMS
