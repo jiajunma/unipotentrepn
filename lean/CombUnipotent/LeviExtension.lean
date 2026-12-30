@@ -636,3 +636,4 @@ import CombUnipotent.LeviExtension.LaurentScalarConjugate
 import CombUnipotent.LeviExtension.LaurentSymbolConjugate
 import CombUnipotent.LeviExtension.LaurentParameterPositive
 import CombUnipotent.LeviExtension.LaurentParameterNegative
+import CombUnipotent.LeviExtension.LaurentSymbolDegree
