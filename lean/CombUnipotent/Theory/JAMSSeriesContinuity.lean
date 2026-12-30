@@ -74,4 +74,28 @@ theorem series_weak_diagonal {V : Type} [AddCommGroup V] [Module ℂ V] [Topolog
     HasDerivAt (fun s ↦ B (U s v) (U s v)) (B (U t (H v)) (U t v) + B (U t v) (U t (H v))) t := by
   exact weak_form_derivative h hu hc hp (ContinuousLinearMap.id ℂ V) (ContinuousLinearMap.id ℂ V) v v t
 
+theorem compact_parameter_continuous {G : Type} [TopologicalSpace G] [MeasurableSpace G]
+    [BorelSpace G] [T2Space G] (μ : Measure G) [IsFiniteMeasureOnCompacts μ] {C : Set G} (hC :
+    IsCompact C) [LocallyCompactSpace G] {W : Type} [TopologicalSpace W] [FirstCountableTopology W]
+    (f : W → G → ℂ) (hf : Continuous (Function.uncurry f)) :
+    Continuous (fun x ↦ ∫ g in C, f x g ∂μ) := by
+  rw [CompactlyCoherentSpace.isCoherentWith.continuous_iff]
+  intro S hS
+  rw [continuousOn_iff_continuous_domRestrict]
+  obtain ⟨M, hM⟩ := (hS.prod hC).bddAbove_image hf.norm.continuousOn
+  change Continuous (fun x : S ↦ ∫ g in C, f x.val g ∂μ)
+  rw [continuous_iff_continuousAt]
+  intro x₀
+  apply continuousAt_of_dominated (bound := fun _ ↦ M)
+  · filter_upwards with x
+    exact (show Continuous (f x.val) from
+      hf.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable
+  · filter_upwards with x
+    filter_upwards [ae_restrict_mem hC.measurableSet] with g hg
+    exact hM (Set.mem_image_of_mem _ (Set.mk_mem_prod x.property hg))
+  · exact integrableOn_const hC.measure_ne_top
+  · filter_upwards with g
+    exact (show Continuous (fun x : S ↦ f x.val g) from
+      hf.comp (continuous_subtype_val.prodMk continuous_const)).continuousAt
+
 end BMSZ.Theory.Paper.JAMS
