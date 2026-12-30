@@ -624,3 +624,6 @@ import CombUnipotent.LeviExtension.MiddleFibreRelations
 import CombUnipotent.LeviExtension.SectionValueQuotient
 import CombUnipotent.LeviExtension.LaurentSectionAssemble
 import CombUnipotent.LeviExtension.LaurentSectionReadAll
+import CombUnipotent.LeviExtension.LaurentValueShift
+import CombUnipotent.LeviExtension.LaurentEvaluatedKernel
+import CombUnipotent.LeviExtension.LaurentEvaluatedOnto
