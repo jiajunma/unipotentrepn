@@ -598,3 +598,5 @@ import CombUnipotent.LeviExtension.SectionParameterKernel
 import CombUnipotent.LeviExtension.SectionGradingIdentity
 import CombUnipotent.LeviExtension.SectionGradingUnit
 import CombUnipotent.LeviExtension.SectionGradingLaurent
+import CombUnipotent.LeviExtension.SectionConstantParameter
+import CombUnipotent.LeviExtension.SectionUnitParameter
