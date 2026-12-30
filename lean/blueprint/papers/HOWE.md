@@ -29,8 +29,10 @@ short exact sequence when every labelled object belongs to the comparison
 category. The [standard family](../../CombUnipotent/Theory/StandardFamily.lean)
 takes the series from its induction block at a valid signature and
 uses the equality of the two actions on those labels. Character additivity
-and independence remain explicit. Restriction to the special subgroup
-needs its own comparison in [#439](https://github.com/jiajunma/unipotentrepn/issues/439).
+and independence remain explicit. On the special orthogonal subgroup,
+[the two chain conditions](#restricting-a-smooth-representation-to-a-sign-kernel)
+hold for the restricted action and all its closed subrepresentations.
+The comparison of smooth objects and exact sequences belongs to [#439](https://github.com/jiajunma/unipotentrepn/issues/439).
 
 ## Shared work on main
 
@@ -798,6 +800,81 @@ in [#40](https://github.com/jiajunma/unipotentrepn/issues/40).
    theorem gives closed range. The first projection on a closed invariant
    relation has a [smooth moderate growth domain](../../CombUnipotent/Howe/RelationSmooth.lean).
    Density and open mapping give [strict projections](../../CombUnipotent/Howe/ClosedImages.lean).
+
+## Restricting a smooth representation to a sign kernel
+
+[Issue #527](https://github.com/jiajunma/unipotentrepn/issues/527) concerns the restriction in
+[Counting v4, Proposition 9.3](../../../papers/BMSZ_counting_reduction_v4.pdf#page=61).
+In the split D case the bad group is $\mathrm{SO}(n_b,n_b)$.
+The [chain conditions](../../CombUnipotent/Howe/RestrictionChains.lean) hold for **all** closed invariant subspaces,
+including ones that do not extend to subrepresentations of the full group.
+
+Let $G$ be the given classical cover with its cover data, $X$ a
+Casselman–Wallach representation with action $\pi$, and $i:H\to G$ a
+homomorphism with image the kernel of a continuous sign $\epsilon$.
+The sign has absolute value one, so $\epsilon\pi$ is again a
+Casselman–Wallach representation by the [twist theorem](../../CombUnipotent/Analysis/NativeTwistDual.lean).
+If $i$ is surjective, every closed subspace stable under $\pi\circ i$
+is stable under $\pi$, by choosing a preimage for each group element.
+The two lattices have the same inclusions. This covers the trivial sign.
+Otherwise take $r$ with $\epsilon(r)=-1$.
+
+For a closed $H$-invariant subspace $M$ put
+$$
+  L_M=\{(x,y)\in X\times X \mid x+y\in M,\ \pi(r)(x-y)\in M\}.
+$$
+These conditions are inverse images of $M$ under continuous linear maps.
+An even element preserves $M$. For any odd $a$, the operator
+$\pi(a)$ takes $v$ into $M$ whenever $\pi(r)v\in M$, because
+$a r^{-1}$ is even. Under $(\pi(g),\epsilon(g)\pi(g))$, the two tests
+become $\pi(g)(x+y)$ and $\pi(rg)(x-y)$ for even $g$, or
+$\pi(g)(x-y)$ and $\pi(rg)(x+y)$ for odd $g$. In each case both tests
+hold. Inclusion is preserved, and $(x,x)\in L_M$ exactly when $2x\in M$,
+equivalently $x\in M$. Thus proper inclusions remain proper.
+
+For any two full-group Casselman–Wallach representations $E,F$ on
+the same cover and any closed invariant $L\subset E\times F$ use
+$$
+  P_L=\mathrm{pr}_1(L),\qquad Q_L=\{y\in F\mid (0,y)\in L\}.
+$$
+Both are invariant by the diagonal action and $Q_L$ is closed by
+continuity. The [product and its closed invariant subspace](../../CombUnipotent/Howe/RelationSmooth.lean)
+are smooth of moderate growth. The first projection restricted to $L$
+is a continuous intertwiner into $E$, which satisfies the full
+Casselman–Wallach hypothesis for the very same cover data.
+The [closed image theorem](../../CombUnipotent/Howe/ClosedImages.lean)
+therefore makes $P_L$ closed. In particular every compact-finite vector
+of its closure lifts, with no separate density hypothesis on the projection.
+This use of the closed image theorem needs no length assumption on $L$
+or on the restriction. No assertion about sums of arbitrary closed
+subspaces is used.
+
+For $L\subset N$ both coordinates increase. If $P_L=P_N$, lift the first
+coordinate of each $(x,y)\in N$ to $(x,z)\in L$. The difference $(0,y-z)$
+belongs to $N$. If also $Q_N\subset Q_L$, the difference belongs to $L$,
+so $N=L$. Every strict inclusion hence increases the first coordinate
+or keeps it fixed and strictly increases the second. The lexicographic
+relations in both directions are well founded by the
+[full-group chain conditions](../../CombUnipotent/Analysis/NativeSmoothChains.lean)
+on $E$ and $F$. Pulling back first to relations and then along $M\mapsto L_M$
+proves both chain conditions for $\pi\circ i$. For any closed equivariant embedding,
+taking images preserves closedness and strict inclusions, so its source
+inherits both chain conditions.
+Each prescribed summand has such an embedding because its projection is a
+continuous left inverse.
+
+The [determinant](../../CombUnipotent/Howe/RestrictionStage.lean) is pulled back from the defining representation. Its
+kernel includes the covering kernel. In positive orthogonal dimension
+a real reflection of determinant $-1$ lifts first through the matrix
+isomorphism and then through the surjective covering projection.
+In dimension zero every endomorphism has determinant one. This includes
+the empty D stage by its dimension formula. In the tower coordinates
+the [actual subgroup map](../../CombUnipotent/Howe/RestrictionOrthogonal.lean) is the determinant-kernel inclusion followed
+by the chart isomorphism. The result applies to this composite once
+the action pulled to the full chart is Casselman–Wallach. Membership,
+exact sequences of the prescribed category and the identification of
+the induced characters are separate questions in
+[#439](https://github.com/jiajunma/unipotentrepn/issues/439).
 
 ## Frequencies of rescaled windows
 
