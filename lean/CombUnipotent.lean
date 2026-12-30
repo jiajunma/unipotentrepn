@@ -2566,6 +2566,14 @@ import CombUnipotent.Theory.JAMSWeightCoefficients
 import CombUnipotent.Theory.JAMSWeightCoefficientsProofs
 import CombUnipotent.Theory.JAMSWeightCoefficientsIdentities
 import CombUnipotent.Theory.JAMSCompactWeight
+import CombUnipotent.Theory.JAMSCutoffSlope
+import CombUnipotent.Theory.JAMSCutoffSlopeProofs
+import CombUnipotent.Theory.JAMSCutoffSlopeIdentities
+import CombUnipotent.Theory.JAMSWeakFormDerivative
+import CombUnipotent.Theory.JAMSCompactDerivative
+import CombUnipotent.Theory.JAMSCompactDerivativeProofs
+import CombUnipotent.Theory.JAMSCompactDerivativeIdentities
+import CombUnipotent.Theory.JAMSWeightedDerivative
 import CombUnipotent.Theory.JAMSCircleLift
 import CombUnipotent.Theory.JAMSCircleLiftProofs
 import CombUnipotent.Theory.JAMSCircleFrequency
