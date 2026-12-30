@@ -5045,3 +5045,46 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   holds for $2H_P$. Apply the common branch tangent test
   to each pair of directions.
 \end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_pencil_labelling}
+  \lean{BMSZ.Orbit.Eigenflag.chosen_pencils_bijective, BMSZ.Orbit.Eigenflag.chosen_pencils_all}
+  \lean{BMSZ.Orbit.Eigenflag.pencil_labels, BMSZ.Orbit.Eigenflag.pencil_labels.line, BMSZ.Orbit.Eigenflag.pencil_labelling}
+  \leanok
+  \uses{thm:eigenflag_top_specialization,thm:eigenflag_distinct_pencil_branches,thm:eigenflag_pencil_branch}
+  For positive insertion there is a unique bijection $\ell$
+  from the central planes to the minimal primes of the
+  completed image for which every pencil over $P$ has
+  branch $\ell(P)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose one parameter direction over each plane. Distinct
+  planes give different primes. The previously computed
+  equality of finite cardinalities makes this assignment
+  surjective. Any further pencil over $P$ therefore has
+  the same prime as some chosen pencil. Separation forces
+  the plane of that pencil to be $P$. This proves independence
+  of all choices and uniqueness.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_negative_pencil_label}
+  \lean{BMSZ.Orbit.Eigenflag.admissible.neg, BMSZ.Orbit.Eigenflag.negative_pencil_in_image}
+  \lean{BMSZ.Orbit.Eigenflag.negative_pencil_label}
+  \leanok
+  \uses{thm:eigenflag_pencil_labelling,thm:eigenflag_distinct_pencil_branches,lem:eigenflag_opposite_residual,def:eigenflag_opposite}
+  The line $(T-aH_P,a)$ lies in the image. Its branch
+  is $\ell(Q)$ exactly when $Q$ is opposite to $P$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The same plane is admissible over $-T$, since negation
+  preserves all residual ranks. Negate the matrix in the
+  pencil $(-T+aH_P,a)$, using the opposite eigenplane for
+  $a\ne0$. This gives membership at every scalar. At a
+  two-point fibre the branch differs from that of $(T+aH_P,a)$
+  by the preceding sign test. It is therefore the other
+  branch. At a singleton fibre the opposite plane is $P$
+  itself.
+\end{proof}

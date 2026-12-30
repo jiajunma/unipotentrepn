@@ -345,3 +345,7 @@ import CombUnipotent.Orbit.Eigenflag.ParameterPower
 import CombUnipotent.Orbit.Eigenflag.DistinctGapLifts
 import CombUnipotent.Orbit.Eigenflag.GapObstruction
 import CombUnipotent.Orbit.Eigenflag.DistinctPencilBranches
+import CombUnipotent.Orbit.Eigenflag.NegativePencilImage
+import CombUnipotent.Orbit.Eigenflag.ChosenPencils
+import CombUnipotent.Orbit.Eigenflag.PencilLabelling
+import CombUnipotent.Orbit.Eigenflag.NegativePencilLabel
