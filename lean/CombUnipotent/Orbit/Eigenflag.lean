@@ -378,3 +378,11 @@ import CombUnipotent.Orbit.Eigenflag.PowerAwayBijective
 import CombUnipotent.Orbit.Eigenflag.FixedComparison
 import CombUnipotent.Orbit.Eigenflag.AwayProduct
 import CombUnipotent.Orbit.Eigenflag.FixedProductAway
+import CombUnipotent.Orbit.Eigenflag.GraphPrimeIndices
+import CombUnipotent.Orbit.Eigenflag.GraphPowerReindex
+import CombUnipotent.Orbit.Eigenflag.GraphSectionAction
+import CombUnipotent.Orbit.Eigenflag.GraphAction
+import CombUnipotent.Orbit.Eigenflag.GraphPrimeAction
+import CombUnipotent.Orbit.Eigenflag.CompleteDifferences
+import CombUnipotent.Orbit.Eigenflag.CartanEquations
+import CombUnipotent.Orbit.Eigenflag.SignedGraphAction

@@ -5377,3 +5377,63 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   the finite product. The image of the denominator on each factor
   is $t$. Both localization maps preserve the indicated numerators.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_graph_action}
+  \lean{BMSZ.Orbit.Eigenflag.graph_prime_indices, BMSZ.Orbit.Eigenflag.graph_power_reindex}
+  \lean{BMSZ.Orbit.Eigenflag.graph_section_action, BMSZ.Orbit.Eigenflag.graph_action}
+  \lean{BMSZ.Orbit.Eigenflag.graph_noetherian, BMSZ.Orbit.Eigenflag.graph_prime_action}
+  \leanok
+  \uses{lem:eigenflag_branch_projection}
+  A formal graph family in finitely many variables is Noetherian.
+  Index its projections $v_p$ by their kernels $p$, the minimal
+  primes. The inclusion and its denominator bound persist. Suppose
+  $e$ induces the permutation $p\mapsto e^{-1}p$ and $u$ acts on
+  the series ring. If $v_p e$ agrees with $u v_{e^{-1}p}$ on the
+  chosen coordinates then $v_p e=u v_{e^{-1}p}$ everywhere.
+  For every common section $g$ one has $eg=gu$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The finite section exhibits a finite algebra over a Noetherian
+  series ring. The distinct kernels exhaust the minimal primes.
+  Reindex a tuple by the inverse bijection to use the same power
+  bound. Both maps through the new branch vanish on its prime,
+  so agreement on variables suffices by separation. Evaluate the
+  section identity on all branches and use injectivity of the family.
+\end{proof}
+
+\begin{definition}
+  \label{def:eigenflag_cartan_equations}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_equations}
+  \leanok
+  In centred coordinates $X_i$ on $\mathfrak g\times\mathbb C$,
+  take the ideal generated in the completed image by the ordinary
+  linear forms $X_i-X_i\circ\iota$, where
+  $\iota(Y,s)=(-\theta Y,s)$.
+\end{definition}
+
+\begin{theorem}
+  \label{thm:eigenflag_cartan_equations}
+  \lean{BMSZ.Orbit.Eigenflag.complete_differences, BMSZ.Orbit.Eigenflag.cartan_equations_test}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_equations_eq, BMSZ.Orbit.Eigenflag.signed_graph_action}
+  \leanok
+  \uses{def:eigenflag_cartan_equations,lem:eigenflag_graph_action,thm:eigenflag_signed_branch_model}
+  At $T\in\mathfrak p$ these equations impose $T+Y\in\mathfrak p$.
+  On the Noetherian completed image their ideal equals the full
+  difference ideal for the Cartan action. In the common signed
+  coordinates the action on the prime factors is the contracted
+  permutation followed by $\sigma$, and $eg=g\sigma$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The linear coordinates separate points, and $T$ is fixed.
+  Modulo the linear equations the two maps on ordinary polynomials
+  agree on every variable. They agree on the whole ordinary
+  quotient. The target quotient of the completion is separated
+  for the image of its defining ideal by Noetherian completeness.
+  Thus the two maps agree on the completion as well. Each original
+  equation is itself a difference. Finally apply the graph action
+  lemma, using the three coordinate identities for the scalar and
+  the two tangent blocks.
+\end{proof}
