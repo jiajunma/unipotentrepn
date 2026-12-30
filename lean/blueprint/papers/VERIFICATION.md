@@ -108,6 +108,8 @@ are three different measures of progress.
 | [#515](https://github.com/jiajunma/unipotentrepn/issues/515) | Proved for the auxiliary module | [The cyclic ideal](../../CombUnipotent/Theory/JAMSMonomialIdeal.lean) is proper and contains every shifted minor. The parameter is ordered with the singleton first. Transfer to special actions is in #516. |
 | [#516](https://github.com/jiajunma/unipotentrepn/issues/516) | Proved | [The shifted minor identity](../../CombUnipotent/Theory/JAMSMinorTransfer.lean) holds for every action satisfying the type A annihilator test at [N−1,1] in size N ≥ 2. It holds on the entire space, including for N = 2 and odd N. |
 | [#519](https://github.com/jiajunma/unipotentrepn/issues/519) | Proved for every quaternionic size | [The two skew families](../../CombUnipotent/Theory/JAMSQuaternionCompact.lean) are velocities of paths preserving a common compact set by right translation. Together with #516, these give the inputs needed for #520. |
+| [#520](https://github.com/jiajunma/unipotentrepn/issues/520) | Proved | [The compact maximum argument](../../CombUnipotent/Theory/JAMSQuaternionMinimal.lean) excludes every positive quaternionic rank at [2m−1,1]. The updated linear equivalence leaves the real range and all other quaternionic parameters unchanged. |
+| [#559](https://github.com/jiajunma/unipotentrepn/issues/559) | Proved | [The same-sign obstruction](../../CombUnipotent/Theory/JAMSOrdinaryMinimal.lean) excludes the ordinary parameter [N−1,1] in total size N ≥ 3 on a single nonzero finite compact piece. The remaining unitary equivalence preserves the even genuine cases. |
 | [#398](https://github.com/jiajunma/unipotentrepn/issues/398) | Proved on all four type A rows | [The finite-dimensional criterion](../../CombUnipotent/Theory/JAMSFiniteCriterion.lean) characterizes the existence of a nonzero finite-dimensional Lie subspace. Every multirow special action is infinite-dimensional. Both unitary phases retain the required genuineness. |
 | [#424](https://github.com/jiajunma/unipotentrepn/issues/424) | Proved for the stated scalar equations | [Affine asymptotics](../../CombUnipotent/Theory/JAMSRadialEstimate.lean) hold with a common growth exponent. [Nonvanishing](../../CombUnipotent/Theory/JAMSRadialMode.lean) uses the singular equation only for positive times. The representation supplies the equations in #427 and #428. |
 | [#20](https://github.com/jiajunma/unipotentrepn/issues/20) | Partial | Counting 2.5 is proved for [the stated group and Lie algebra data](../src/chapters/analytic_evenness.tex). The [full matrix and product criteria](../src/chapters/analytic_products.tex) include discrete central quotients. Uniform realization for connected complex reductive groups and the other background statements remain open. |
@@ -332,6 +334,29 @@ are unconditional. The representation count requires the hypotheses of C-2.27.
 The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
+
+### Two exclusions at the dual parameter [N−1,1]
+
+For #520 the compact paths preserve one compact set. The sum of
+the two families of squares at a normalized coefficient maximum
+has nonpositive real part. On the differential of the same special
+action its scalar has strictly positive real part. This rules out
+the quaternionic case in every positive rank. The residual linear
+equivalence preserves the real range. For #559 the two ordinary
+circle returns and both skew paths act on the same representation.
+The shifted root product and the commutator contradict the
+existence of the common nonzero finite compact subspace in every
+signature of total size at least three. The residual equivalence
+retains the even genuine range and leaves U(1,1) to its earlier proof.
+
+At `1f147da7bfd7`, GJQH1 and GJUO1 each covered nine theorems
+in three modules. Jobs 4901968 and 4901974 replayed them without
+replay cache hits, with only the standard three axioms. At
+`7e203307523b`, job 4902107 checked the chapters, audited
+95,729 declarations in 6,223 modules, checked all 49 fields of
+`LocalAssumptions` without a dependency and found strict coverage
+of 13,151 library modules. Job 4902108 matched 6,225 input files
+and the attribution and proof bodies of all 18 declarations.
 
 ### Successive forms for the two block orders
 
@@ -1784,6 +1809,8 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS25 | f774a3a23e | 6 | 8 | S4 recovers finite levels and eventual recurrence from a finite polynomial symbol module with the HC directions, exhaustive layers and compact stability. Identification of the specified axis remains open. Fresh worker 4895994, paired sources 4896019, ledger 4896044. |
 | RS26 | b3dce37757 | 4 | 5 | S2 support at a regular central parameter, including density off the divisor over an algebraically closed field. Does not yet identify the two prescribed axes. Fresh worker 4895994, paired sources 4896035, ledger 4896043. |
 | JQH1 | d55368d5d8 | 9 | 47 | JAMS Table 2.1 and (2.2), #519 for #320. In the two complex blocks recover skew adjoints over the quaternions, prove compactness in the actual group and verify the exponential velocities of both families. Fresh jobs 4895956 and 4896070 after fixing the lower block comparison and supplying continuity of the matrix adjoint in 4896014. No import of the registered assumptions. Ledger 4896100. |
+| GJQH1 | 1f147da7bfd7 | 3 | 9 | The simultaneous coefficient maximum, compact square sum on the actual differential, nonexistence for m > 0 and exact reduction of the residual linear problem. Fresh job 4901968, request 2df2a7b9a60e49ef99ec402c270e4ff5. |
+| GJUO1 | 1f147da7bfd7 | 3 | 9 | The two periodic weak flows and the skew pair on one finite piece, the minor product and the ordinary exclusion in all signatures of size at least three with its exact residual equivalence. Fresh job 4901974, request 5016b7464b51475cb039ecd9f46f29fb. |
 | WZ1 | a4e1ee2d | 273 | 1121 | Removed WallNumbers and its projection throughout the downstream closure. The first build exposed a missing CentreSpecialization import, fixed before replay. The wall and inverse-basis formulas use proved centre and highest-character instances. Field paths on 4894530 still find translation in singular_AV and comparison and decomposition in lemma_3_19. Fresh job 4894461, paired sources 4894535 and ledger 4894729. |
 | WZ2 | a4e1ee2d | 1 | 2 | One dominant regular simple value determines the values at every dominant parameter, including repeated wall rows, simultaneously for a basis. The descent test uses 3.13(iii). Its comparison with the polynomial definition is separate. Fresh job 4894461, paired sources 4894654 and ledger 4894734. |
 | WZ3 | 5c13c2cb | 20 | 69 | Twenty additional Howe dependents of Multiplicities were merged during WZ1. Fresh job 4894684, paired sources 4894679 and ledger 4894961. The later QuotientLoss dependency change is reviewed in WZ4. |
