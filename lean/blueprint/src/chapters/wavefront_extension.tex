@@ -5976,6 +5976,237 @@ completed module and evaluation of the regular covariants.
   even when $f$ has a kernel. The isomorphism preserves finite rank.
 \end{proof}
 
-For a graph character one still needs to check the value of the
-parameter and identify the punctured module with the appropriate
-regular covariants of the inducing representation.
+\subsection{Affine characters and signed module lengths}
+
+\begin{definition}[Dimension of a punctured fibre]
+  \label{def:eigenflag_puncture_rank}
+  \lean{BMSZ.Orbit.Eigenflag.puncture_rank}
+  \leanok
+  For a module $N$ over a commutative ring $C$ and a character
+  $\psi:C\to F$ to a field, use the scalar structure given by $\psi$
+  and put $r_N(\psi)=\operatorname{finrank}_F(F\otimes_C N)$.
+  In the finite case this is the ordinary dimension.
+\end{definition}
+
+\begin{lemma}[The affine restriction of a graph]
+  \label{lem:eigenflag_graph_puncture_rank}
+  \lean{BMSZ.Orbit.Eigenflag.eval_nonzero, BMSZ.Orbit.Eigenflag.graph_puncture_rank}
+  \leanok
+  \uses{thm:eigenflag_completed_punctured_fibre,def:eigenflag_puncture_rank}
+  Let $B$ be a commutative algebra over both $A$ and $R$.
+  Suppose $s\in A$ and $u\in R$ have the same image in $B$.
+  Let $F$ be a field over $R$ in which $u$ has nonzero image.
+  Write $C=A[1/s]$ and let $P\to N$ realize localization at $s$.
+  Each $R$-algebra map $\chi:B\to F$ gives a unique character
+  $\psi:C\to F$ with the same restriction to $A$. The rank of
+  $B\otimes_A P$ at $\chi$ is $r_N(\psi)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The image of $s$ under $\chi$ is the image of $u$, hence invertible.
+  A fraction $a/s^j$ must map to $\chi(a)/\chi(s)^j$.
+  Multiplying by a power of the denominator checks that this gives
+  a well-defined extension, even if localization has a kernel.
+  The preceding tensor comparison preserves the dimension.
+\end{proof}
+
+\begin{theorem}[The sum over affine characters]
+  \label{thm:eigenflag_affine_graph_rank}
+  \lean{BMSZ.Orbit.Eigenflag.affine_tensor_finite, BMSZ.Orbit.Eigenflag.affine_graph_rank}
+  \leanok
+  \uses{lem:eigenflag_graph_puncture_rank,thm:eigenflag_graph_tensor_equiv}
+  Suppose also that $B$ is finite over $R$, $P$ finite over $A$,
+  and $e:F\otimes_R B\simeq F^I$ an algebra isomorphism for a
+  finite set $I$. There is a unique family $(\psi_i)_{i\in I}$
+  with $\psi_i(a)=e(1\otimes \bar a)_i$ for $a\in A$. Then
+  \[
+    \dim_F(F\otimes_R(B\otimes_A P))=\sum_{i\in I} r_N(\psi_i).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  The images of generators of $P$ span over $B$. Multiplying by the
+  generators of $B$ over $R$ gives a finite spanning set over $R$.
+  The coordinate idempotents give a direct sum on the left.
+  Projection to each summand is the quotient by the image of
+  the complementary idempotent. By the graph tensor comparison
+  this quotient is the fibre along $b\mapsto e(1\otimes b)_i$.
+  Apply the preceding lemma to this map and add the dimensions.
+  If $I$ is empty the identity is zero on the whole vector space.
+\end{proof}
+
+\begin{definition}[Bases on the central layers]
+  \label{def:eigenflag_affine_layer_basis}
+  \lean{BMSZ.Orbit.Eigenflag.affine_layer_basis}
+  \leanok
+  \uses{def:eigenflag_orbit_power}
+  Write $M=B\otimes_A P$, let $z$ be the common image of the
+  parameters and put $Q=M/zM$. Given maps $A\to B$, $R_0\to B$
+  and an ideal $J$ of $B$, the bases at index $j$ of size $d$
+  are the $R_0$-bases of $J^jQ/J^{j+1}Q$ indexed by
+  $\{0,\ldots,d-1\}$. The powers act on the entire quotient.
+\end{definition}
+
+\begin{theorem}[Transverse length from the affine localization]
+  \label{thm:eigenflag_transverse_graph_length}
+  \lean{BMSZ.Orbit.Eigenflag.transverse_graph_length, BMSZ.Orbit.Eigenflag.cartan_graph_length}
+  \leanok
+  \uses{thm:eigenflag_affine_graph_rank,def:eigenflag_affine_layer_basis,thm:eigenflag_transverse_layer_rank,thm:eigenflag_graph_base_change}
+  In the preceding setting take $R_0=\mathbb C[[w_+]]$,
+  $R=\mathbb C[[w_+,u]]$ and $F=\operatorname{Frac}(\mathbb C[[u]])$
+  with the orbit variables set to zero. Use the standard section
+  of $R_0$ into $R$ for its action on $B$. Suppose $z$ acts
+  injectively on $M$, $J^l Q=0$, and the layers of $Q$ have
+  bases of sizes $d_j$ for $j<l$. Then
+  \[
+       \sum_{j<l}d_j=\sum_{i\in I}r_N(\psi_i).
+  \]
+  For a quotient by the Cartan equations the finite common
+  section and the kernel and cokernel power bounds of the graph
+  comparison suffice in place of a given product over $F$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The transverse layer theorem identifies the left sum with the
+  dimension over $F$ of the extended module. Apply the preceding
+  affine formula. In the quotient case first invert $z$.
+  The power bounds kill both the kernel and cokernel of the
+  map to the fixed graphs at that stage. Tensor the resulting
+  isomorphism with $F$, where $u$ is nonzero. The image of every
+  coefficient is its tuple of graph values followed by transverse
+  substitution. This needs no flatness of the map setting
+  $w_+=0$.
+\end{proof}
+
+\begin{theorem}[The same characters at a signed top point]
+  \label{thm:eigenflag_signed_affine_length}
+  \lean{BMSZ.Orbit.Eigenflag.signed_affine_length}
+  \leanok
+  \uses{thm:eigenflag_transverse_graph_length,thm:eigenflag_symmetric_graph_slice,thm:eigenflag_symmetric_special_length}
+  Take a permitted signed source diagram $E$ and an isotropic
+  dimension $k$ for its group row. Take $T$ in the Cartan slice
+  with the induced complex columns and signed diagram $D$.
+  Use the polynomial ring of a linear chart centred at $(T,0)$
+  with the original scalar polynomial and its given localization.
+  In the completed incidence image modulo the original Cartan
+  equations there are positive coordinates such that the preceding
+  length formula holds for every finite affine module satisfying
+  its regularity and layer hypotheses. The summands are indexed
+  by the individually fixed minimal primes. There is one in the
+  ordinary case. In the exceptional case there are two if the
+  pair of $D$ at the gap position is $(1,1)$ and none otherwise.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The Cartan action extends to the completion and acts on primes
+  by contraction. Use the symmetric graphs, with the scalar
+  unchanged and the negative coordinates set to zero.
+  The fixed-prime count gives the asserted cardinality.
+  The positive section is finite on the quotient and the graph
+  evaluations have both power bounds. Apply the transverse length
+  theorem with the polynomial map into the completion followed
+  by the quotient. Its value on the scalar is precisely $z$.
+  For every ambient polynomial this identifies its affine
+  evaluation with the indicated graph followed by transverse
+  substitution. Extension to the localization is unique.
+\end{proof}
+
+This computes a sum of dimensions for a specified module.
+Application to (9.38) still requires regularity and the identification
+of the layers and localized module for the normalized induction family.
+
+\subsection{Evaluation on the full compact cover}
+
+\begin{lemma}[Expansion through values]
+  \label{lem:levi_value_expansion}
+  \lean{BMSZ.Theory.LeviExtension.Effective.regular_finite_values, BMSZ.Theory.LeviExtension.Effective.value_basis, BMSZ.Theory.LeviExtension.Effective.regular_coordinate, BMSZ.Theory.LeviExtension.Effective.regular_post, BMSZ.Theory.LeviExtension.Effective.value_expansion}
+  \leanok
+  Let $A$ be a complex algebra of scalar functions on $G$ and let
+  $U$ be any complex vector space. A regular function $x$ in
+  the $A$-span of the constant $U$-valued functions admits a finite
+  expansion
+  \[
+       x(g)=\sum_i c_i(g)x(a_i),\qquad c_i\in A.
+  \]
+  If $x(g)=0$ then every $c_i(g)$ is zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A finite sum of scalar multiples of constant functions takes
+  values in a finite-dimensional subspace. Take the span of the
+  actual values, choose a basis among them and extend its coordinate
+  functionals linearly to $U$. Applying each functional to $x$
+  gives a coefficient in $A$ by linearity. They vanish at the
+  zeros of $x$. The empty basis gives the same assertion.
+  Postcomposition with any linear map preserves the span of
+  scalar multiples of constants.
+\end{proof}
+
+\begin{lemma}[Expansion through left translates]
+  \label{lem:levi_translate_expansion}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.matrix_vector_regular, BMSZ.Theory.LeviExtension.CompactBase.scalar_translate_family, BMSZ.Theory.LeviExtension.CompactBase.vector_translate_family, BMSZ.Theory.LeviExtension.CompactBase.left_translate_regular, BMSZ.Theory.LeviExtension.CompactBase.translate_expansion, BMSZ.Theory.LeviExtension.CompactBase.covariant_expansion}
+  \leanok
+  \uses{lem:levi_value_expansion}
+  Take $G$ to be the classical compact complexification on its
+  given cover and $A$ its full coordinate ring. There are finitely
+  many $t_j\in G$ and $b_j\in A$ with
+  \[
+      x(g)=\sum_j b_j(g)x(t_jg),\qquad
+      x(g)=0\ \Longrightarrow\ b_j(g)=0\text{ for all }j.
+  \]
+  Each translate remains regular.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For fixed $a$ consider $g\mapsto(k\mapsto x(ag^{-1}k))$.
+  In each matrix coefficient expand the product. Inversion is
+  the bilinear adjoint on the matrix part. On the other sheet the
+  vacuum of the product is the product of the vacua, with the
+  inverse vacuum of $g$ a regular generator. This gives a finite
+  sum of regular scalar functions of $g$ times fixed functions of
+  $k$. The vector assertion follows by linearity, as does regularity
+  of a single translate. Apply the preceding lemma to this function
+  with values in the entire space of functions of $k$. Evaluate
+  at $k=g$ to express $x(a)$ through left translates of $x$.
+  Substitute this expression for each $x(a_i)$ in the first
+  expansion. Each new coefficient is a multiple of $c_i$.
+\end{proof}
+
+\begin{definition}[Right covariants and the identity ideal]
+  \label{def:levi_covariant_module}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.covariantModule, BMSZ.Theory.LeviExtension.CompactBase.identityIdeal}
+  \leanok
+  Let $H$ lie in the Levi of a real isotropic plane, on the given
+  cover, and let $D(h)$ be linear operators on $U$. Write $F$
+  for the regular functions with $x(gh)=D(h)x(g)$ for $h\in H$.
+  The algebra $B$ of polynomials in the conjugates of the split
+  grading element acts on $F$ because $H$ fixes that element.
+  Write $\mathfrak m$ for the kernel in $B$ of evaluation at $1$.
+\end{definition}
+
+\begin{theorem}[The evaluation kernel on right covariants]
+  \label{thm:levi_covariant_kernel}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.identity_ideal_vanishes, BMSZ.Theory.LeviExtension.CompactBase.kernel_relation, BMSZ.Theory.LeviExtension.CompactBase.covariant_kernel}
+  \leanok
+  \uses{lem:levi_translate_expansion,def:levi_covariant_module,thm:hw_levi_relation}
+  Suppose that $H$ contains the real compact Levi and that every
+  $D(h)$ is injective. For every function $x:G\to U$,
+  \[
+        x\in F,\quad x(1)=0
+        \quad\Longleftrightarrow\quad x\in\mathfrak m F .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  The reverse implication follows by evaluating a product and
+  adding. For the other implication $x$ vanishes on $H$ by
+  covariance. In the preceding expansion put $y_j(g)=x(t_jg)$,
+  which satisfies the same covariance. Evaluate at $gh$ and
+  cancel the injective $D(h)$ to get
+  $x(g)=\sum_j b_j(gh)y_j(g)$ for every $h\in H$.
+  Average the scalar coefficients on the real compact Levi.
+  The compact mean puts each coefficient in $B$. Its value at
+  $1$ is zero because $b_j$ vanishes on all of $H$.
+  Applying linear functionals on $U$ proves the averaged
+  relation in $U$, so each term is in $\mathfrak m F$.
+\end{proof}

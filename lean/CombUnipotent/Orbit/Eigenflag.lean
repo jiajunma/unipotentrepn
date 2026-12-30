@@ -462,3 +462,11 @@ import CombUnipotent.Orbit.Eigenflag.FibreMoveCoefficient
 import CombUnipotent.Orbit.Eigenflag.FibreFractionInverse
 import CombUnipotent.Orbit.Eigenflag.FibreLocalizedCancel
 import CombUnipotent.Orbit.Eigenflag.CompletedPuncturedFibre
+import CombUnipotent.Orbit.Eigenflag.EvalNonzero
+import CombUnipotent.Orbit.Eigenflag.AffineTensorFinite
+import CombUnipotent.Orbit.Eigenflag.PunctureRank
+import CombUnipotent.Orbit.Eigenflag.AffineGraphRank
+import CombUnipotent.Orbit.Eigenflag.TransverseGraphLength
+import CombUnipotent.Orbit.Eigenflag.CartanGraphLength
+import CombUnipotent.Orbit.Eigenflag.AffineLayerBasis
+import CombUnipotent.Orbit.Eigenflag.SignedAffineLength
