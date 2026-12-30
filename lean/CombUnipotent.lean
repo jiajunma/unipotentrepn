@@ -7804,6 +7804,7 @@ import CombUnipotent.AC.TransferRelations
 import CombUnipotent.AC.TensorFiltration
 import CombUnipotent.AC.PairedIncoming
 import CombUnipotent.AC.CharacterImage
+import CombUnipotent.AC.MomentClosure
 import CombUnipotent.AC.Geometry
 import CombUnipotent.AC.Independence
 import CombUnipotent.AC.ReesAxis
