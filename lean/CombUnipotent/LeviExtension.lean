@@ -791,3 +791,9 @@ import CombUnipotent.LeviExtension.OrbitMeanMap
 import CombUnipotent.LeviExtension.OrbitMeanConstant
 import CombUnipotent.LeviExtension.OrbitAverageRetraction
 import CombUnipotent.LeviExtension.OrbitPointExtension
+import CombUnipotent.LeviExtension.GeometricConjugationPure
+import CombUnipotent.LeviExtension.GeometricConjugationRead
+import CombUnipotent.LeviExtension.GeometricGradingEntry
+import CombUnipotent.LeviExtension.GeometricGradingCharacter
+import CombUnipotent.LeviExtension.GeometricGradingEvaluation
+import CombUnipotent.LeviExtension.GeometricGradingLift

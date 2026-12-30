@@ -8364,3 +8364,17 @@ vacuum coordinate and its inverse.
   \leanok
   The coordinate functions on the orbit are regular coefficients. A function on the orbit is right invariant by the full Levi stabilizer. In averaging its product with another function over the Levi, the orbit factor therefore pulls through the linear functional. The Levi mean sends regular functions into the orbit algebra and preserves $1$, so its restriction gives the required unital module retraction. Apply the character lifting lemma using finite generation of the cover coefficient ring.
 \end{proof}
+
+\begin{lemma}[Realizing a paired grading by a geometric translate]
+  \label{lem:levi_geometric_grading_lift}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.geometric_conjugation_pure, BMSZ.Theory.LeviExtension.CompactBase.geometric_conjugation_read, BMSZ.Theory.LeviExtension.CompactBase.geometric_grading_entry, BMSZ.Theory.LeviExtension.CompactBase.geometric_grading_character, BMSZ.Theory.LeviExtension.CompactBase.geometric_grading_evaluation, BMSZ.Theory.LeviExtension.CompactBase.geometric_grading_lift}
+  \leanok
+  Let $a$ be the grading for the isotropic subspace of a classical cover. Let $D\subseteq (G\to S)\times\Omega$ be a complex subalgebra such that $(0,z)\in D$ implies $z=0$. If $g\mapsto 1\otimes\operatorname{Ad}_g a$ is paired with $q_0$ and $\Omega$ is algebraically closed, then some cover character $\chi$ satisfies
+  \[
+   U_\chi(1\otimes a)=q_0.
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each function $g\mapsto\ell(\operatorname{Ad}_g a)$ is a regular coefficient and is invariant on the right by the stabilizer. The grading commutes with the real structure, so these functions belong to the orbit algebra. The paired character sends each such function to $\ell_\Omega(q_0)$. Extend the character by the preceding lemma. On a pure tensor, regular vector evaluation commutes with $\ell$ by scalar extension of postcomposition. It sends the scalar function times the constant $1$ to its value under the extended character. Thus every reading agrees with that of $q_0$, which proves equality.
+\end{proof}
