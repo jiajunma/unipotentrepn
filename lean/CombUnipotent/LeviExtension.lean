@@ -875,3 +875,8 @@ import CombUnipotent.LeviExtension.MiddleRelationKernel
 import CombUnipotent.LeviExtension.MiddleRelationInclusion
 import CombUnipotent.LeviExtension.MiddleRelationReverse
 import CombUnipotent.LeviExtension.MiddleTranslateEquiv
+import CombUnipotent.LeviExtension.LeviOperatorInverse
+import CombUnipotent.LeviExtension.LeviPointGenerator
+import CombUnipotent.LeviExtension.LeviFibreQuotient
+import CombUnipotent.LeviExtension.LeviFibreRank
+import CombUnipotent.LeviExtension.LeviMiddleRank
