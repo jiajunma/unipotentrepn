@@ -94,4 +94,9 @@ theorem signed_units_pair (g : GroupLabel)  :
       MulOpposite.op (Signature.projection g (x⁻¹))
     rw [signed_regular_at_one]
 
+theorem signed_height_positive {cv : Bool} {s : Signs} (x : Unitary cv s) :
+    0 < height unitaryMatrix x := by
+  unfold BMSZ.Theory.Paper.JAMS.height
+  positivity
+
 end BMSZ.Theory.Paper.JAMS
