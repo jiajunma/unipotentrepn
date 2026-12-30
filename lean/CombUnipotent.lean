@@ -7781,6 +7781,9 @@ import CombUnipotent.AC.ReesProjectionPoints
 import CombUnipotent.AC.ReesScalarLocus
 import CombUnipotent.AC.ReesFirstLattice
 import CombUnipotent.AC.ReesFirstOperators
+import CombUnipotent.AC.ReesFirstSpace
+import CombUnipotent.AC.ReesFirstSpecial
+import CombUnipotent.AC.ReesFirstFinite
 import CombUnipotent.AC.ReesPowers
 import CombUnipotent.AC.ReesInvariant
 import CombUnipotent.AC.ReesMembership
