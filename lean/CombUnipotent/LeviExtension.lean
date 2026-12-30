@@ -1064,3 +1064,4 @@ import CombUnipotent.LeviExtension.PathGraphImage
 import CombUnipotent.LeviExtension.PathGraphMatrix
 import CombUnipotent.LeviExtension.PathGraphRead
 import CombUnipotent.LeviExtension.PathSeriesEquiv
+import CombUnipotent.LeviExtension.PathSeriesLength
