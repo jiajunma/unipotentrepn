@@ -801,3 +801,9 @@ import CombUnipotent.LeviExtension.PairedCoordinatesZero
 import CombUnipotent.LeviExtension.PairedProductZero
 import CombUnipotent.LeviExtension.PairedPowerZero
 import CombUnipotent.LeviExtension.PairedResidualEquations
+import CombUnipotent.LeviExtension.SymbolResidualAction
+import CombUnipotent.LeviExtension.SymbolResidualLeft
+import CombUnipotent.LeviExtension.SymbolResidualRight
+import CombUnipotent.LeviExtension.SymbolResidualPower
+import CombUnipotent.LeviExtension.PairedSymbolExtraction
+import CombUnipotent.LeviExtension.PairedResidualValue

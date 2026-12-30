@@ -8389,3 +8389,14 @@ vacuum coordinate and its inverse.
   \leanok
   Read the vanishing function by each complex linear form. The scalar reading is paired with zero, so it vanishes. The extended dual basis separates values. Apply this argument to the paired product in each order, then to the paired power. The same exponent witnesses nilpotence of the second value.
 \end{proof}
+
+\begin{lemma}[Extracting the grading without a split target]
+  \label{lem:levi_paired_symbol_extraction}
+  \lean{BMSZ.Theory.LeviExtension.Effective.symbol_residual_action, BMSZ.Theory.LeviExtension.Effective.symbol_residual_left, BMSZ.Theory.LeviExtension.Effective.symbol_residual_right, BMSZ.Theory.LeviExtension.Effective.symbol_residual_power, BMSZ.Theory.LeviExtension.Effective.paired_symbol_extraction, BMSZ.Theory.LeviExtension.Effective.paired_residual_value}
+  \leanok
+  In the symbol construction let $a^3=a$, let $j$ be multiplicative with $aj(u)=j(u)a=0$ for all $u$, and let $u^n=0$ after extension to the coefficient algebra. Suppose $dc=1$. If the symbol $X$ is paired with $x$ and $d$ with $d_0$, then the grading family is paired with $q_0=d_0^{2n+1}x^{2n+1}$. If also $c$ is paired with $c_0$, the residual family is paired with $x-c_0q_0$. Its two ordered products with the grading vanish and its $(2n+1)$-st power is zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pair the odd power, multiplied by the corresponding power of the inverse parameter. The source symbol power formula gives exactly the grading. Subtract the paired scalar multiple of this grading from the original pair. By linearity of the conjugating algebra maps, this leaves the translate of $j(u)$. Both products vanish before conjugation, hence after it. The chosen exponent is positive and at least $n$, so the lift preserves this power and the power vanishes.
+\end{proof}
