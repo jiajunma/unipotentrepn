@@ -8208,3 +8208,21 @@ vacuum coordinate and its inverse.
   \leanok
   Prove the reading identity on pure tensors and extend by additivity. For the two action identities use the tensor action on the second factor, the representation law and the inverse of a product. Apply these identities to the grading and middle terms of the Witt symbol.
 \end{proof}
+
+\begin{definition}[Conjugation at a geometric point]
+  \label{def:levi_geometric_conjugation}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.geometricConjugation, BMSZ.Theory.LeviExtension.CompactBase.geometricConjugationInverse}
+  \leanok
+  For a point $\chi$ of the cover coefficient algebra with values in $\Omega$, evaluate the regular operator families $g\mapsto\operatorname{Ad}(g)$ and $g\mapsto\operatorname{Ad}(g^{-1})$ on the extended endomorphism space.
+\end{definition}
+
+\begin{lemma}[Invertibility of geometric conjugation]
+  \label{lem:levi_geometric_conjugation_family}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.geometric_conjugation_regular, BMSZ.Theory.LeviExtension.CompactBase.geometric_conjugation_regular_inverse, BMSZ.Theory.LeviExtension.CompactBase.geometric_conjugation_apply, BMSZ.Theory.LeviExtension.CompactBase.geometric_conjugation_family}
+  \leanok
+  Both conjugation families are regular on each fixed endomorphism. The two evaluations at every $\Omega$-point $\chi$ are mutually inverse, including for points not represented by elements of the original group.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The matrix entries are sums of products of entries of the representation and of its inverse. Inversion preserves the coefficient algebra. On complex points the two conjugations cancel, by the group law. Apply the evaluation theorem for inverse regular operator families to obtain both inverse laws over $\Omega$.
+\end{proof}
