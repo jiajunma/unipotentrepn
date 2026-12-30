@@ -2855,6 +2855,13 @@ import CombUnipotent.Theory.JAMSBlockCircleProofs
 import CombUnipotent.Theory.JAMSBlockCircleIdentities
 import CombUnipotent.Theory.JAMSSignedBlock
 import CombUnipotent.Theory.JAMSUnitaryBlockMode
+import CombUnipotent.Theory.JAMSSignedBlockEntries
+import CombUnipotent.Theory.JAMSSignedVelocity
+import CombUnipotent.Theory.JAMSSignedExtremes
+import CombUnipotent.Theory.JAMSSignedOperators
+import CombUnipotent.Theory.JAMSSignedDescent
+import CombUnipotent.Theory.JAMSSignedInitialForm
+import CombUnipotent.Theory.JAMSGenuineExtremalForm
 import CombUnipotent.Theory.JAMSOrdinaryCompactPair
 import CombUnipotent.Theory.JAMSOrdinaryPiece
 import CombUnipotent.Theory.JAMSOrdinaryMinimal
@@ -7869,6 +7876,7 @@ import CombUnipotent.AC.GoodSignatures
 import CombUnipotent.AC.SignatureBounds
 import CombUnipotent.AC.StageBound
 import CombUnipotent.AC.IntegralCycles
+import CombUnipotent.AC.HomModel
 import CombUnipotent.AC.NativeSmooth
 import CombUnipotent.AC.TransferRelations
 import CombUnipotent.AC.TensorFiltration

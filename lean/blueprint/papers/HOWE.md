@@ -11,6 +11,7 @@ The following entries locate the existing proofs and the hypotheses at their use
 | Corrected descent in 5.2 | [`classification`](../../CombUnipotent/Howe/SmoothClassification.lean), HWL4 | The row identities, packet identification and size bound in [#315](https://github.com/jiajunma/unipotentrepn/issues/315). |
 | Infinitesimal character in 10.7 | [`lemma_10_7` and `representative_character`](../../CombUnipotent/Howe/HarishPaper.lean), HT107 | The signed history, with no nonvanishing requirement for the scalar identity. |
 | The projection in 10.9 | [`integral_projection`](../../CombUnipotent/Howe/ProjectionIntegral.lean), THAW | The positivity and growth range, the nonzero integral class, the cycle comparison and detection on the specified kernel. See [#316](https://github.com/jiajunma/unipotentrepn/issues/316). |
+| Unitary Hom action for 12.5 | [The two homomorphisms](../../CombUnipotent/AC/HomOperators.lean) and [change of polarization](../../CombUnipotent/AC/HomModel.lean), AHH1 | [AH5](ac/hom.md#ah5-the-exact-central-parameter) still needs the identity on the all-creation polynomials. The compact and smooth comparisons and the cycle step remain with [#407](https://github.com/jiajunma/unipotentrepn/issues/407). |
 
 ## Characters of the ordinary quotient
 
