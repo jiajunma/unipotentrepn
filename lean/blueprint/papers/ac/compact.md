@@ -230,6 +230,8 @@ $$
 $$
 It also identifies all top stabilizer classes with those of a lattice on that family. Passing to weak cycles means taking their dimensions. The target support in (C') is on the Cartan slice, whereas the annihilator variety is in the full Lie dual. We use [AC05](../AC.md#ac05-the-two-support-conditions) separately for that distinction.
 
+**Lean scope for C7.** [ACPI8–10](../VERIFICATION.md) apply the two-parameter comparison to the [full local fibre](../../../CombUnipotent/LeviExtension/FullFibreEvaluation.lean). Given the finite unit symbol, split shifted blocks, constant sections and action data in [cycle_of_symbol](../../../CombUnipotent/LeviExtension/CycleOfSymbol.lean), one constructs a lattice and proves the [kernel condition](../../../CombUnipotent/LeviExtension/InducingKernel.lean) and [clearing](../../../CombUnipotent/LeviExtension/InducingClear.lean) for the inducing axis. This recovers the support test and the two cycle conventions of [cycleComparison](../../../CombUnipotent/AC/ReesCycleOperators.lean) for every good filtration of that fibre. The realization on normalized compact sections, the geometric description of the other reduction and its lengths are separate. The public proposition still uses its registered comparison inputs.
+
 **Test at a reducibility point.** In a toy compact type take the inclusion $z^b\mathcal O\subset\mathcal O$ with $b>0$. The abstract lattice fibre has dimension one but its image at zero is zero. Here $W_n$ is the whole fibre through $n=b$ and zero for $n>b$. The enlargement in C7 supplies a lift of $1$. This test explains why identifying the image of the first lattice at $z=0$ with its quotient by $z$ would be invalid.
 
 ## C8. Analytic and covering details

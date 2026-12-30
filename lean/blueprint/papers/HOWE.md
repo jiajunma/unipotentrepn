@@ -11,7 +11,7 @@ The following entries locate the existing proofs and the hypotheses at their use
 | Corrected descent in 5.2 | [`classification`](../../CombUnipotent/Howe/SmoothClassification.lean), HWL4 | The row identities, packet identification and size bound in [#315](https://github.com/jiajunma/unipotentrepn/issues/315). |
 | Infinitesimal character in 10.7 | [`lemma_10_7` and `representative_character`](../../CombUnipotent/Howe/HarishPaper.lean), HT107 | The signed history, with no nonvanishing requirement for the scalar identity. |
 | The projection in 10.9 | [`integral_projection`](../../CombUnipotent/Howe/ProjectionIntegral.lean), THAW | The positivity and growth range, the nonzero integral class, the cycle comparison and detection on the specified kernel. See [#316](https://github.com/jiajunma/unipotentrepn/issues/316). |
-| Unitary Hom action for 12.5 | [The two homomorphisms](../../CombUnipotent/AC/HomOperators.lean) and [change of polarization](../../CombUnipotent/AC/HomModel.lean), AHH1 | [AH5](ac/hom.md#ah5-the-exact-central-parameter) still needs the identity on the all-creation polynomials. The compact and smooth comparisons and the cycle step remain with [#407](https://github.com/jiajunma/unipotentrepn/issues/407). |
+| Unitary Hom action for 12.5 | [The two homomorphisms](../../CombUnipotent/AC/HomOperators.lean), [change of polarization](../../CombUnipotent/AC/HomModel.lean), [AH5, (21)–(22)](../../CombUnipotent/AC/HomIdentity.lean) and [both central characters on the joint quotient](../../CombUnipotent/AC/HomPainting.lean), AHH1 and AHH2, with [compact covariance on both joint quotients](../../CombUnipotent/AC/HomCompactPainting.lean) in AHK1 | The input character is required. Any scalar twist works here. The specific [vacuum character](https://github.com/jiajunma/unipotentrepn/issues/677), smooth comparison, nonvanishing and cycles remain with [#407](https://github.com/jiajunma/unipotentrepn/issues/407). |
 
 ## Characters of the ordinary quotient
 
@@ -19,9 +19,9 @@ The [filtered projection proof](../../CombUnipotent/Theory/DistributionFiltered.
 in [#453](https://github.com/jiajunma/unipotentrepn/issues/453) uses just the given
 filtration, stability under pullback, additivity and the two values of the
 projector on simple factor characters. The principal and single-ideal branches
-use this proof. The oriented ordinary section with only a character expansion
-still takes a composition series for its particular quotient. See
-[#439](https://github.com/jiajunma/unipotentrepn/issues/439).
+use this proof. For the oriented section [the flag argument](../../CombUnipotent/Howe/CharacterHalf.lean)
+gives the required series for the particular quotient, even if the entire
+character space has no known length theorem.
 
 For a full-group family, [the label comparison](../../CombUnipotent/Howe/SeriesMembership.lean)
 in [#468](https://github.com/jiajunma/unipotentrepn/issues/468) retains each
@@ -32,7 +32,299 @@ uses the equality of the two actions on those labels. Character additivity
 and independence remain explicit. On the special orthogonal subgroup,
 [the two chain conditions](#restricting-a-smooth-representation-to-a-sign-kernel)
 hold for the restricted action and all its closed subrepresentations.
-The comparison of smooth objects and exact sequences belongs to [#439](https://github.com/jiajunma/unipotentrepn/issues/439).
+The [comparison below](#finite-length-of-character-spaces-on-the-full-and-special-groups)
+identifies the smooth objects and proves the required closure properties.
+In the simple ordinary case [the matching argument](../../CombUnipotent/Theory/FinePaperPacket.lean)
+already gives the label and character on the matched action.
+
+## Finite length of character spaces on the full and special groups
+
+The [length comparison](https://github.com/jiajunma/unipotentrepn/issues/439) applies to the standard characters
+in [Construction and unitarity](../../../papers/README.md), JAMS §2,
+and to the bad group in [Counting and reduction](../../../papers/BMSZ_counting_reduction_v4.pdf),
+v4, Proposition 9.3. See also the [corrections](../../../papers/BMSZ_correction.tex).
+We keep the distribution, the block and the label
+maps fixed. A character space specifies a set of actions, a space of tests
+and a trace assignment. The test space and trace alone do not imply
+finite length of the actions. In particular the comparison of sets of smooth
+objects is an actual hypothesis when applying the result to another
+character space.
+
+### Full groups
+
+In the [full chart criterion](../../CombUnipotent/Howe/CharacterSteps.lean),
+suppose the smooth objects of A on H are exactly the actions whose pullback
+by a given isomorphism i from the real cover G to H is Casselman–Wallach
+for the given cover data. The native series exists for the pullback of
+each member, by the full smooth theorem. Pull back each term and map by
+the inverse of i. The top action recovers the given action on H. Every
+term belongs to the original set of smooth objects by the reverse direction
+of the comparison. Short exact sequences are unchanged on vector spaces,
+so the embedding stays closed and the surjective map open. Equivariance
+follows by evaluation at the image of a group element. The inverse chart
+is onto, so simplicity is unchanged. This proves finite length in A.category.
+The [specializations](../../CombUnipotent/Howe/CharacterSeries.lean)
+apply to every actual classical cover with its cover data by the
+identity chart, and to the complete catalog on each valid signature by
+its proved two-way object comparison. Neither construction requires
+positive rank.
+
+The same hypothesis gives closure under both end terms of a short exact
+sequence. In the native coordinates the open quotient is Casselman–Wallach
+by the smooth quotient theorem. For a closed equivariant embedding
+f from U into the middle action V, its range is a closed invariant subspace
+of V. The corresponding subaction is Casselman–Wallach by the smooth
+submodule theorem. The canonical bijection from U to the range is
+continuous and has continuous inverse since f is an embedding. Its inverse
+is equivariant by injectivity and equivariance of f. It is an open surjection,
+so another use of the smooth quotient theorem gives the result for U
+itself, with its own topology. Transport both facts back to the given
+objects by the chart equivalence.
+
+### Series on the group of the action
+
+Let X be an action in a character space A on any group. Assume the two end
+terms of every strict short exact sequence with middle term in A belong
+to A. It suffices for the closed invariant subspaces of X to satisfy both
+chain conditions. For every closed equivariant embedding Y into X,
+taking images strictly preserves inclusions and gives the same two
+conditions on Y. We prove existence of a series for each such Y in A by
+descending induction on its image in X. A zero action has the empty series.
+Otherwise the set of proper closed invariant subspaces is nonempty since
+it contains zero. The ascending chain condition supplies a maximal one M.
+Take the [restricted action and quotient](../../CombUnipotent/Howe/CharacterCuts.lean)
+on M and Y/M with
+the quotient topology. The former is a closed embedding, the latter an
+open surjection with that kernel, and the quotient is Hausdorff since M
+is closed. Both actions are in A. The quotient is nonzero because M is
+proper. The inverse image of any closed invariant subspace in Y/M is a
+closed invariant subspace containing M. It is M or Y by maximality, so
+the subspace downstairs is zero or the whole quotient. Thus the quotient
+is simple. Composing the inclusion of M with the embedding of Y strictly
+decreases the image, so the induction hypothesis gives the series on M.
+Adjoin this quotient. At the identity embedding this gives the required
+series on X. No group action on X beyond the given action is used here.
+
+### Special groups
+
+For a stage S of type B or D use the actual determinant character δ of
+its defining action and H = ker δ. Use the [finite coset induction](../../CombUnipotent/Howe/CharacterInduction.lean)
+I defined by FineCW.induced. In coordinates indexed by the image of δ, the action
+is a permutation of coordinates followed in each coordinate by the given
+action of the subgroup cocycle. For an equivariant continuous linear map
+on H take its product over the coordinates. This map is continuous and
+equivariant, since it commutes with every cocycle action and the common
+permutation. In a short exact sequence the product inclusion is a closed
+embedding. The product projection is an open surjection since each factor
+is open and onto. A tuple lies in its kernel exactly when every coordinate
+lies in the image of the inclusion, equivalently when the tuple lifts
+coordinate by coordinate. Thus the induced sequence is topologically
+short exact with the original choice of representatives.
+
+Take the [category on H](../../CombUnipotent/Howe/CharacterSpecial.lean)
+of all Y with I(Y) Casselman–Wallach in the full
+cover data. End terms stay in this category by the previous two paragraphs.
+For each Y, restriction of I(Y) to H satisfies both chain conditions by
+[#527](https://github.com/jiajunma/unipotentrepn/issues/527). Inclusion at the identity coordinate is equivariant since the shift
+fixes that coordinate and the chosen section sends $1$ to $1$, so the
+cocycle there is the original element of H.
+It has a continuous left inverse given by evaluation at that coordinate.
+It is therefore a closed embedding, and both chain conditions descend to
+Y. The preceding construction gives a series on H. This includes the empty
+D stage, where δ is trivial and the coordinate set is a singleton. In the
+ordinary bad factor the ambient types B, C and D give B, D and D respectively.
+The full chart version is the same criterion since pulling FineCW.extension
+back along the chart recovers I(Y). For a prescribed subcategory with the
+two closure properties the forward implication on smooth objects suffices
+to transfer the chain conditions and construct the series within that
+subcategory. In particular no extension of each closed H-submodule to a
+closed G-submodule has been assumed.
+
+### Why the special category describes actual subrepresentations
+
+The [embedding criterion](../../CombUnipotent/Howe/CharacterRestriction.lean)
+gives an independent description on the determinant kernel H. A representation of H has smooth finite coset
+induction on the full cover if and only if it embeds as a closed
+subrepresentation of the restriction of a full Casselman–Wallach
+representation. This identification uses no length claim for H.
+
+First a product of two full Casselman–Wallach representations is
+Casselman–Wallach. The product is smooth of moderate growth. Take its
+smooth differential. The two coordinate inclusions are injective
+intertwiners. The theorem on images of Harish-Chandra modules of finite
+length gives finite length on each of their compact finite images.
+The sum of these submodules has finite length. This sum lies in the
+compact finite space and exhausts it, since the projections of a compact
+finite vector are compact finite and the vector is the sum of their
+coordinate inclusions. This gives the required algebraic length on the
+full compact finite space.
+
+Take the restriction of such an X to H. Its induced action is a strict
+quotient of the product of X with its twist by δ. Use the given coset
+representative s(c) for each c in the image of δ. The quotient map on
+pairs is
+
+$$
+T(x,y)(c)=\pi(s(c)^{-1})(x+c\,y).
+$$
+
+The shift sends $c$ to $\delta(g)^{-1}c=\delta(g)c$ since the values square to one.
+The defining cocycle is $s(c)^{-1}g\,s(\delta(g)^{-1}c)$. In its action on
+the shifted coordinate the two adjacent factors cancel. This gives
+exactly T applied to (π(g)x,δ(g)π(g)y). The formula is continuous
+linear in every coordinate. For v in the induction write
+$a=\pi(s(1))v(1)$ and take $b=\pi(s(-1))v(-1)$ when $-1$ occurs.
+Otherwise set $b=a$. A continuous right inverse sends $v$ to
+$((a+b)/2,(a-b)/2)$. At $c=1$ the sum is $a$. At $c=-1$ the difference
+is $b$. Thus the quotient map is surjective. It is open as well.
+Through a point p use the continuous section q ↦ p + S(q-Tp),
+where S is this linear right inverse. The smooth quotient theorem
+applies. For a closed embedding of Y into the restriction of X,
+the coordinatewise map embeds I(Y) as a closed subrepresentation of
+this induced restriction. The closed embedding comparison then gives
+the smoothness of I(Y). The converse uses the inclusion at the
+identity coordinate of I(Y). This also proves membership of every
+prescribed summand in the resulting special category.
+
+Consequently the special category is exactly the closed subrepresentations
+of restrictions. It is closed under open quotients as well as closed
+subobjects by induction of exact sequences. The embedding characterization
+shows that the original full action and the induced action used to prove
+membership need not coincide, including when the sign is trivial.
+
+### Reading the trace on a subgroup
+
+For a full chart with a complete smooth atlas, the [character reading](../../CombUnipotent/Howe/CharacterReading.lean)
+already contains the restriction of every representative and
+is closed under subobjects. A closed equivariant embedding is the left
+map of a strict sequence by using the quotient by its closed image.
+Consequently the reading contains the pullback of every atlas object.
+Indeed match the latter to a representative and pull back that
+isomorphism. This works for any subgroup map. At a full stage the chart
+and inverse cancel. At the determinant kernel include Y at the identity
+coordinate in the restriction of its smooth induction, placed in the
+atlas by its native chart. The resulting closed embedding puts Y in the
+reading on the actual subgroup.
+
+Thus the native special category is included in the reading on that
+subgroup. If extension of each member lies in the full atlas, this
+is the missing reverse comparison and proves closure under quotients
+and length for the entire character space. Without a forward test, a
+series in the included category is still a series in the reading,
+since its maps, simplicity and all term memberships persist. In the
+two-orbit case the stage has type D. The full label is smooth by the
+atlas comparison. Inducing the exact sequence for its maximal flag
+gives native smoothness of the single quotient. Use the inclusion to
+transfer its series into the reading. This needs neither an ambient
+length assumption nor closure under quotients of the whole reading.
+
+### From trace laws to the actual block filtration
+
+The [trace argument](../../CombUnipotent/Howe/CharacterTraces.lean)
+assumes additivity for strict short exact sequences (including the vanishing
+on zero objects) and independence on inequivalent simple actions in this
+particular category. If two simple actions have the same trace and admit
+no match, they give a family indexed by the two truth values. They are
+inequivalent in both directions since the inverse of an intertwining
+isomorphism intertwines. Independence makes the traces distinct, a
+contradiction. For a match between members the sequence with left term
+zero and quotient map the match is strict. Closure under subobjects puts
+its zero term in the category, so additivity gives equal traces.
+
+For the [block comparison](../../CombUnipotent/Howe/CharacterMultiplicity.lean)
+choose one representative for each trace in the spectrum of simple objects.
+The preceding invariance shows that any two equivalent choices
+have equal indices. Thus the family of all such traces is independent.
+Its finite linear combination map is injective. Compose a linear left
+inverse with the linear combination of the values zero on the chosen
+block and one elsewhere. This functional vanishes on a block expansion.
+Along a series the functional counts simple quotients outside the block
+by additivity. When the count is zero, each simple quotient matches a
+chosen representative by equality of traces. Transport the quotient map
+along this match. Induction on the series now gives an actual filtration
+with factors the specified representatives. Summing by additivity along
+that filtration gives the expansion with coefficients the complex images
+of the integer multiplicities. Independence gives their uniqueness. The
+zero count of a middle object forces zero counts at both ends of a short
+exact sequence because both are natural numbers.
+
+At a normalized parabolic use its formula on the designated pair of
+models. Evaluation on each target test gives the transfer of the source
+trace. Substitute the source character expansion and the independently
+established transfer equality on that expansion. This gives the target
+expansion. It suffices for the preceding argument, and requires no
+separate expansion for the kernel or for the quotient. For an oriented
+quotient keep the given projection. Induct on its block filtration and
+the pullback sequence, fixing each chosen factor and killing its
+conjugate. Apply the projection to the original short exact sequence to
+identify the quotient trace.
+
+### Where the character comparison enters
+
+For [ordinary virtual inductions](../../CombUnipotent/Howe/CharacterTransfer.lean)
+the two filtrations give the two trace
+records by additivity. On each specified pair of actions the normalized
+formula identifies the transfer of the first with the second. Preservation
+of sums and scalar multiples extends this to the entire virtual pair.
+For induction in stages apply this calculation to both pairs with common
+bottom data, then use the equality of constant terms on the same test
+functions. Additivity is required only on the bottom, middle and top
+spaces, and the two normalized formulas only on the small and direct
+parabolics. This gives precisely the identities tested on standards.
+
+For the small induction suppose these tests hold on the evaluated
+standard basis. Independence on the target makes the block expansion
+injective. Applying its linear left inverse to each test identifies the
+given transfer on the evaluated basis. Compare the two linear maps on
+the full space of standards, then descend by surjectivity of evaluation.
+Thus the identity holds at the given inducing expansion. In the mixed
+case the existing tensor basis and surjective evaluation argument in
+Langlands.Tests.induced gives the same transfer equality. Apply the
+normalized formula at the actual pair to get the mixed trace. These
+arguments leave the standard comparisons as separate inputs if the
+ordinary or staged models have yet to be constructed.
+
+For the [split series](../../CombUnipotent/Howe/CharacterPrincipal.lean)
+take the actual open quotient supplied by induction
+in stages on the indicated group. Realize the full series in the exact
+block just constructed using the source expansion. The kernel and
+quotient belong to the block by exactness. The series proof applied to
+the quotient gives its filtration. The existing principal comparison
+uses the full and kernel filtrations with the given compact model. Its
+total degree one supplies a unique positive-degree fine constituent.
+Matching its parameter still requires the separate Vogan condition.
+For the genuine cover use the full chart with its specified phase and
+the same quotient comparison. In the quaternionic case
+there is a single designated inducing object, so use its singleton
+expansion and the native full stage directly.
+
+In the [oriented mixed case](../../CombUnipotent/Howe/CharacterStandards.lean)
+the middle action is the restriction of the
+full tower action to the determinant kernel. It belongs to the native
+special category by the identity embedding of the restriction. Apply
+finite coset induction to the exact sequence obtained from the maximal
+isotropic flag. The induced middle term is smooth, so the native quotient
+theorem gives smoothness of the induced quotient. Hence the original
+quotient has a series in the special category. The inclusion proved above transfers
+that series into the specified character space. Only membership of the
+restricted representatives and closure under subobjects are needed here.
+Use the target expansion and the outside count to get the quotient
+filtration. Apply the filtered projection above. This argument also
+applies to the original reading with its specified projection whenever
+that projection agrees on the chosen simple factors and their conjugates.
+For the principal half, the existing filtered quotient already suffices.
+
+### Inputs to the packet calculation
+
+The comparison proves length directly for the native categories and for
+the complete catalog at valid signatures. A separate character space on
+the same group still needs the stated object comparisons. The principal
+constructions require the inducing geometry and model membership, the
+specified source expansion, normalized trace formula, standard tests
+and trace laws. The fine parameter requires the Vogan condition.
+The coherent classification, support and counting arguments in
+[Counting 9.3](entries.tsv) remain separate. The independence problem
+for the generated category on the doubled group has its own scope in [#37](https://github.com/jiajunma/unipotentrepn/issues/37).
 
 ## Shared work on main
 
@@ -871,10 +1163,9 @@ In dimension zero every endomorphism has determinant one. This includes
 the empty D stage by its dimension formula. In the tower coordinates
 the [actual subgroup map](../../CombUnipotent/Howe/RestrictionOrthogonal.lean) is the determinant-kernel inclusion followed
 by the chart isomorphism. The result applies to this composite once
-the action pulled to the full chart is Casselman–Wallach. Membership,
-exact sequences of the prescribed category and the identification of
-the induced characters are separate questions in
-[#439](https://github.com/jiajunma/unipotentrepn/issues/439).
+the action pulled to the full chart is Casselman–Wallach. The [character comparison](#finite-length-of-character-spaces-on-the-full-and-special-groups)
+uses these chains on the kernel. It distinguishes the native smooth
+category from the trace and model hypotheses on the induced characters.
 
 ## Frequencies of rescaled windows
 

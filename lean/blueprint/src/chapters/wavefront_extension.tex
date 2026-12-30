@@ -5088,3 +5088,557 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   branch. At a singleton fibre the opposite plane is $P$
   itself.
 \end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_cartan_prime_label}
+  \lean{BMSZ.Orbit.Eigenflag.parameter_direction.cartan, BMSZ.Orbit.Eigenflag.opposite.cartan}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_prime_comap}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_prime_label, BMSZ.Orbit.Eigenflag.fixed_prime_iff}
+  \lean{BMSZ.Orbit.Eigenflag.fixed_prime_stable, BMSZ.Orbit.Eigenflag.fixed_prime_realization}
+  \leanok
+  \uses{thm:eigenflag_completed_cartan,thm:eigenflag_negative_pencil_label,thm:eigenflag_pencil_labelling,cor:eigenflag_stable}
+  Let $T\in\mathfrak p$ satisfy the positive insertion
+  hypotheses. Under the canonical labelling $\ell$, the
+  permutation $\pi$ of minimal primes of the completed image
+  induced by $\iota$ satisfies
+  \[
+    \pi(\ell(P))=\ell(LQ)
+  \]
+  whenever $Q$ is opposite to $P$. Thus the fixed primes
+  correspond bijectively to the stable limiting planes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Since $L$ is an isometry, $\theta H_P$ is a parameter
+  direction over $LP$. The planes $LP,LQ$ are again
+  opposite, by the involution on the fibre. Contracting
+  $\ell(P)$ under the completed action gives a prime through
+  which the line of direction $(-\theta H_P,1)$ factors.
+  The reversed direction theorem identifies this prime with
+  $\ell(LQ)$. It is fixed precisely when $P=LQ$, the
+  stable limit criterion. The labelling and the completed
+  involution exist in every ambient coordinate system.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:eigenflag_fixed_prime_count}
+  \lean{BMSZ.Orbit.Eigenflag.fixed_prime_count, BMSZ.Orbit.Eigenflag.fixed_prime_cycle_count}
+  \leanok
+  \uses{thm:eigenflag_cartan_prime_label,cor:eigenflag_stable}
+  For a permitted source and a fitted marked target of
+  induced shape, the number of fixed completed components is
+  one in the ordinary case. In either exceptional case it
+  is two for the split pair at the insertion position and
+  zero otherwise. On each permitted term the coefficient of
+  the signed induction map is this number times the source
+  coefficient, for any cycle over the prescribed source shape
+  and signature.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Replace the fixed prime count by the stable plane count
+  in the preceding theorem. For the coefficient comparison
+  recover the shape of the target matrix from the fitted
+  diagram and its equality as a point with the permitted
+  term. Now apply the stable count and its cycle formula.
+  The computation of local lengths on the Cartan slice
+  remains a separate step.
+\end{proof}
+
+\begin{definition}
+  \label{def:eigenflag_cartan_orbit}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_orbit}
+  \leanok
+  For $T\in\mathfrak p$ write $D_T=[\mathfrak g,T]$.
+  The involution on the orbit directions is the restriction
+  of $-\theta$ to $D_T$.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:eigenflag_cartan_directions}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_orbit_bracket, BMSZ.Orbit.Eigenflag.cartan_orbit_sq}
+  \lean{BMSZ.Orbit.Eigenflag.fixed_directions_iff, BMSZ.Orbit.Eigenflag.negative_directions_iff}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_orbit_fixed_iff, BMSZ.Orbit.Eigenflag.cartan_orbit_negative_iff}
+  \leanok
+  \uses{def:eigenflag_cartan_orbit}
+  The positive and negative eigenspaces of $-\theta$ on
+  $D_T$ are $[\mathfrak k,T]$ and $[\mathfrak p,T]$, respectively.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Since $\theta T=-T$, one has
+  $-\theta[D,T]=[\theta D,T]$. Applying this twice gives
+  the identity. If $[D,T]$ has sign $a\in\{1,-1\}$, then
+  $(D+a\theta D)/2$ has the same bracket and lies in the
+  $a$-eigenspace of $\theta$. The converse follows from
+  the bracket identity.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_equivariant_projection}
+  \lean{BMSZ.Orbit.Eigenflag.equivariant_retraction, BMSZ.Orbit.Eigenflag.equivariant_orbit_projection}
+  \lean{BMSZ.Orbit.Eigenflag.equivariant_orbit_base, BMSZ.Orbit.Eigenflag.involution_pair}
+  \lean{BMSZ.Orbit.Eigenflag.split_coordinates, BMSZ.Orbit.Eigenflag.split_orbit_coordinates}
+  \leanok
+  \uses{lem:eigenflag_cartan_directions}
+  There is a retraction $q$ from $\mathfrak g$ to $D_T$
+  commuting with $-\theta$. In suitable common coordinates on
+  $D_T\times\mathbb C$ the action is
+  $(w_+,w_-,s)\mapsto(w_+,-w_-,s)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For any retraction $p$ of an inclusion intertwining
+  involutions $F$ and $G$, the average $(p+GpF)/2$ still
+  retracts the inclusion and intertwines the actions. Take
+  $F=-\theta$ and $G=F|_{D_T}$. The map
+  $x\mapsto(x+Gx,x-Gx)$ to the two eigenspaces has inverse
+  $(u,v)\mapsto(u+v)/2$. Choose bases in both spaces,
+  allowing either to be zero, and retain the scalar separately.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_signed_branch_model}
+  \lean{BMSZ.Orbit.Eigenflag.signed_linear_model, BMSZ.Orbit.Eigenflag.signed_branch_model}
+  \leanok
+  \uses{lem:eigenflag_equivariant_projection,thm:eigenflag_local_branches,thm:eigenflag_completed_cartan}
+  Under the positive insertion hypotheses at $T\in\mathfrak p$,
+  take any linear coordinates on the translated ambient space
+  and a polynomial representing the scalar. The completed
+  graph description can use this polynomial for its last
+  parameter and common variables of signs $+$ and $-$
+  on every component.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the common graph theorem with the equivariant
+  retraction and the split coordinates just constructed.
+  Evaluate each coordinate polynomial on the translated
+  space. The resulting function transforms with its specified
+  sign, so the polynomial identity follows by evaluation over
+  $\mathbb C$. The completed involution has the stated
+  action on ordinary classes, giving the same identities
+  in the completion.
+\end{proof}
+
+\begin{definition}
+  \label{def:eigenflag_fixed_ideal}
+  \lean{BMSZ.Orbit.Eigenflag.difference_ideal, BMSZ.Orbit.Eigenflag.product_action}
+  \leanok
+  For a commutative ring $A$ and endomorphism $e$ put
+  $J_e=(a-e(a)\mid a\in A)$. The fixed locus has ring
+  $A/J_e$. On a product $B^I$, a permutation $\pi$ and
+  endomorphism $u$ act by $(ex)_i=u(x_{\pi i})$.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:eigenflag_difference_ideal}
+  \lean{BMSZ.Orbit.Eigenflag.difference_mem, BMSZ.Orbit.Eigenflag.difference_le}
+  \lean{BMSZ.Orbit.Eigenflag.difference_le_ker, BMSZ.Orbit.Eigenflag.difference_comap}
+  \lean{BMSZ.Orbit.Eigenflag.product_action_apply}
+  \leanok
+  \uses{def:eigenflag_fixed_ideal}
+  An ideal contains $J_e$ exactly when it contains every
+  generating difference. A ring map $f$ kills $J_e$ exactly
+  when $fe=f$. If $fe=uf$ then $J_e\subset f^{-1}(J_u)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the universal property of ideal span and
+  $f(a-e(a))=f(a)-f(e(a))$. On a product the formula
+  for $e$ holds by evaluation.
+\end{proof}
+
+\begin{definition}
+  \label{def:eigenflag_signed_series}
+  \lean{BMSZ.Orbit.Eigenflag.signed_series, BMSZ.Orbit.Eigenflag.negative_variables}
+  \lean{BMSZ.Orbit.Eigenflag.positive_restriction, BMSZ.Orbit.Eigenflag.positive_section}
+  \leanok
+  On $S=\mathbb C[[w_+,w_-,s]]$ use the substitution
+  $\sigma$ negating $w_-$, the restriction $r$ setting $w_-$
+  equal to zero and the inclusion $j$ of the remaining
+  power series. The set of negative variables consists of
+  the individual coordinates of $w_-$.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:eigenflag_signed_generators}
+  \lean{BMSZ.Orbit.Eigenflag.signed_series_X, BMSZ.Orbit.Eigenflag.positive_restriction_X}
+  \lean{BMSZ.Orbit.Eigenflag.positive_section_X}
+  \leanok
+  \uses{def:eigenflag_signed_series}
+  Both $\sigma$ and $r$ preserve $s,w_+$, and take
+  each negative variable $z$ to $-z$ and zero respectively.
+  The inclusion $j$ preserves the names of the retained variables.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every substituted series has zero constant term.
+  Apply the substitution identity to each variable.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_signed_series_fixed}
+  \lean{BMSZ.Orbit.Eigenflag.signed_series_sq, BMSZ.Orbit.Eigenflag.positive_restriction_section}
+  \lean{BMSZ.Orbit.Eigenflag.positive_restriction_signed, BMSZ.Orbit.Eigenflag.positive_restriction_kernel}
+  \lean{BMSZ.Orbit.Eigenflag.signed_series_kernel, BMSZ.Orbit.Eigenflag.signed_series_fixed}
+  \leanok
+  \uses{lem:eigenflag_signed_generators,lem:eigenflag_difference_ideal}
+  For finite sets of positive and negative variables, $\sigma^2=1$,
+  $rj=1$, $r\sigma=r$, and
+  \[
+    J_\sigma=\ker r=(w_-),\qquad
+    S/J_\sigma\xrightarrow[\ r\ ]{\ \sim\ }\mathbb C[[w_+,s]].
+  \]
+  Either set of variables can be empty.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The three identities on maps follow from their values on the
+  variables by adic separation. The quotient $S/(w_-)$ has the
+  origin induced by $r$ and is complete there. Its quotient map
+  agrees with its composite with $jr$ on every variable, hence on
+  every series. Thus $\ker r=(w_-)$. Each negative variable $z$
+  is $(z-\sigma z)/2$, and $r\sigma=r$ gives the reverse inclusion
+  for $J_\sigma$. Apply the first isomorphism theorem using $rj=1$.
+\end{proof}
+
+\begin{definition}
+  \label{def:eigenflag_fixed_evaluation}
+  \lean{BMSZ.Orbit.Eigenflag.fixed_evaluation}
+  \leanok
+  For a permutation $\pi$ of $I$ and a map of commutative rings
+  $r:B\to D$, let $R:B^I\to D^{I^\pi}$ send $x$ to
+  $(r(x_i))_{i\in I^\pi}$.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:eigenflag_fixed_product}
+  \lean{BMSZ.Orbit.Eigenflag.mem_product_ideal_iff, BMSZ.Orbit.Eigenflag.difference_at_fixed}
+  \lean{BMSZ.Orbit.Eigenflag.difference_at_moved, BMSZ.Orbit.Eigenflag.fixed_product_mem_iff}
+  \lean{BMSZ.Orbit.Eigenflag.fixed_evaluation_apply, BMSZ.Orbit.Eigenflag.fixed_evaluation_surjective}
+  \lean{BMSZ.Orbit.Eigenflag.fixed_evaluation_kernel, BMSZ.Orbit.Eigenflag.fixed_product}
+  \leanok
+  \uses{def:eigenflag_fixed_evaluation,lem:eigenflag_difference_ideal}
+  Let $I$ be finite, $u$ an endomorphism of $B$ and $U$ the action
+  $(Ux)_i=u(x_{\pi i})$. If $r$ is surjective with kernel $J_u$,
+  $R$ induces an isomorphism $B^I/J_U\simeq D^{I^\pi}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  An ideal of a finite product is determined by its projections.
+  Lift each projected element to the ideal, multiply by the
+  corresponding idempotent and sum. The projection of $J_U$ at a
+  fixed index is $J_u$ by evaluation and constant tuples. At a
+  moved index $i$ the difference of the idempotent at $i$ with its
+  image has value $1$ there. This proves $\ker R=J_U$.
+  Lift the prescribed entries independently and set the other
+  entries to zero. The proof includes $I^\pi=\varnothing$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_fixed_comparison}
+  \lean{BMSZ.Orbit.Eigenflag.difference_power, BMSZ.Orbit.Eigenflag.fixed_comparison}
+  \lean{BMSZ.Orbit.Eigenflag.power_away_bijective}
+  \leanok
+  \uses{lem:eigenflag_uniform_power,lem:eigenflag_difference_ideal}
+  Let $f:A\hookrightarrow B$ intertwine $e$ and $u$ and let $e(s)=s$.
+  If $f(s)^n B\subset f(A)$, the comparison
+  $A/J_e\to D$ for a surjection $B\to D$ with kernel $J_u$
+  has kernel killed by $s^{2n}$ and cokernel killed by $s^n$.
+  In particular it becomes an isomorphism after inverting $s$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The inclusion of difference ideals under $f$ gives the map,
+  and lifting elements of $D$ gives the cokernel bound. Given
+  $c,y\in B$, lift $f(s)^nc$ and $f(s)^ny$ to $a,z$. Then
+  $a(z-ez)\in J_e$ maps to $f(s)^{2n}c(y-uy)$. Add such
+  lifts to obtain $f(s)^{2n}J_u\subset f(J_e)$ and use injectivity
+  of $f$. Both bounds give the corresponding fraction tests.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_fixed_product_away}
+  \lean{BMSZ.Orbit.Eigenflag.away_product, BMSZ.Orbit.Eigenflag.fixed_product_away}
+  \leanok
+  \uses{lem:eigenflag_fixed_product,lem:eigenflag_fixed_comparison}
+  For an equivariant inclusion $v:A\hookrightarrow B^I$ with
+  $v(s)^n B^I\subset v(A)$, $e(s)=s$, and $r(v(s)_i)=t$ for
+  all $i$, the preceding hypotheses give
+  \[
+    (A/J_e)[1/s]\simeq\prod_{i\in I^\pi}D[1/t],
+    \qquad a\longmapsto (r(v(a)_i))_i .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the comparison to $R$ and distribute localization over
+  the finite product. The image of the denominator on each factor
+  is $t$. Both localization maps preserve the indicated numerators.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_graph_action}
+  \lean{BMSZ.Orbit.Eigenflag.graph_prime_indices, BMSZ.Orbit.Eigenflag.graph_power_reindex}
+  \lean{BMSZ.Orbit.Eigenflag.graph_section_action, BMSZ.Orbit.Eigenflag.graph_action}
+  \lean{BMSZ.Orbit.Eigenflag.graph_noetherian, BMSZ.Orbit.Eigenflag.graph_prime_action}
+  \leanok
+  \uses{lem:eigenflag_branch_projection}
+  A formal graph family in finitely many variables is Noetherian.
+  Index its projections $v_p$ by their kernels $p$, the minimal
+  primes. The inclusion and its denominator bound persist. Suppose
+  $e$ induces the permutation $p\mapsto e^{-1}p$ and $u$ acts on
+  the series ring. If $v_p e$ agrees with $u v_{e^{-1}p}$ on the
+  chosen coordinates then $v_p e=u v_{e^{-1}p}$ everywhere.
+  For every common section $g$ one has $eg=gu$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The finite section exhibits a finite algebra over a Noetherian
+  series ring. The distinct kernels exhaust the minimal primes.
+  Reindex a tuple by the inverse bijection to use the same power
+  bound. Both maps through the new branch vanish on its prime,
+  so agreement on variables suffices by separation. Evaluate the
+  section identity on all branches and use injectivity of the family.
+\end{proof}
+
+\begin{definition}
+  \label{def:eigenflag_cartan_equations}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_equations}
+  \leanok
+  In centred coordinates $X_i$ on $\mathfrak g\times\mathbb C$,
+  take the ideal generated in the completed image by the ordinary
+  linear forms $X_i-X_i\circ\iota$, where
+  $\iota(Y,s)=(-\theta Y,s)$.
+\end{definition}
+
+\begin{theorem}
+  \label{thm:eigenflag_cartan_equations}
+  \lean{BMSZ.Orbit.Eigenflag.complete_differences, BMSZ.Orbit.Eigenflag.cartan_equations_test}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_equations_eq, BMSZ.Orbit.Eigenflag.signed_graph_action}
+  \leanok
+  \uses{def:eigenflag_cartan_equations,lem:eigenflag_graph_action,thm:eigenflag_signed_branch_model}
+  At $T\in\mathfrak p$ these equations impose $T+Y\in\mathfrak p$.
+  On the Noetherian completed image their ideal equals the full
+  difference ideal for the Cartan action. In the common signed
+  coordinates the action on the prime factors is the contracted
+  permutation followed by $\sigma$, and $eg=g\sigma$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The linear coordinates separate points, and $T$ is fixed.
+  Modulo the linear equations the two maps on ordinary polynomials
+  agree on every variable. They agree on the whole ordinary
+  quotient. The target quotient of the completion is separated
+  for the image of its defining ideal by Noetherian completeness.
+  Thus the two maps agree on the completion as well. Each original
+  equation is itself a difference. Finally apply the graph action
+  lemma, using the three coordinate identities for the scalar and
+  the two tangent blocks.
+\end{proof}
+
+\begin{definition}
+  \label{def:eigenflag_positive_branches}
+  \lean{BMSZ.Orbit.Eigenflag.positive_branches}
+  \leanok
+  Label the factors by the minimal primes of the total ring $A$.
+  Let $d:A\to D^{I^\pi}$ evaluate on the fixed indices and set
+  the negative variables to zero, with $D=\mathbb C[[w_+,s]]$.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:eigenflag_positive_comparison}
+  \lean{BMSZ.Orbit.Eigenflag.positive_branches_apply, BMSZ.Orbit.Eigenflag.positive_branch_coordinates}
+  \lean{BMSZ.Orbit.Eigenflag.positive_branch_residue, BMSZ.Orbit.Eigenflag.positive_comparison}
+  \lean{BMSZ.Orbit.Eigenflag.finite_positive_section}
+  \leanok
+  \uses{def:eigenflag_positive_branches,thm:eigenflag_signed_series_fixed,thm:eigenflag_cartan_equations,thm:eigenflag_fixed_product_away}
+  In the signed graph coordinates $d$ preserves the scalar and
+  positive variables and kills the negative variables. A common
+  finite section descends to a finite map $D\to A/J_e$.
+  For some $N$ the image of $d$ contains $s^N D^{I^\pi}$ and
+  $s^{2N}\ker d\subset J_e\subset\ker d$. Congruence of the original
+  branches modulo $s$ is inherited by the projected branches.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compose the positive section with the original section $g$.
+  It has the required coordinates. For the quotient map $q$ the
+  composite $qg$ kills $\ker r$ by equivariance, hence $qgjr=qg$.
+  Since $qg$ is finite so is $qgj$. Apply the integral bounds for
+  the product of the factors with the contracted permutation.
+  Apply $r$ to each original divisibility by $s$.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_symmetric_branches}
+  \lean{BMSZ.Orbit.Eigenflag.symmetric_graphs, BMSZ.Orbit.Eigenflag.symmetric_branches}
+  \leanok
+  \uses{lem:eigenflag_positive_comparison,thm:eigenflag_signed_branch_model,thm:eigenflag_cartan_equations}
+  Let $T\in\mathfrak p$ have the induced top columns, with
+  $\kappa>0$ and second source column at most $\kappa$.
+  In the actual completed image $A$ let $J$ be the ambient
+  Cartan equations and $s$ the original parameter. The constructed
+  Cartan permutation gives
+  \[
+    (A/J)[1/s]\simeq\prod_{\pi p=p}\mathbb C[[w_+,s]][1/s].
+  \]
+  Here $p$ runs over minimal primes of $A$. The finite common
+  section sends every retained series to that same series in each
+  factor. The integral bounds and congruence above hold for these maps.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Construct the Cartan action by completion. Take its simultaneous
+  signed graph model and label the projections by their kernels.
+  Apply the positive comparison and use equality of the ambient
+  equations with the difference ideal. The central projection
+  theorem for the original branches supplies the congruence.
+\end{proof}
+
+\begin{definition}
+  \label{def:eigenflag_punctured_ideal}
+  \lean{BMSZ.Orbit.Eigenflag.punctured_ideal}
+  \leanok
+  Write $J^{\rm sat}$ for the contraction of $J[1/s]$ from
+  $A[1/s]$. This ideal defines the scheme closure from the open.
+\end{definition}
+
+\begin{lemma}
+  \label{lem:eigenflag_punctured_ideal}
+  \lean{BMSZ.Orbit.Eigenflag.punctured_ideal_mem, BMSZ.Orbit.Eigenflag.punctured_ideal_annihilates}
+  \lean{BMSZ.Orbit.Eigenflag.saturation_kernel, BMSZ.Orbit.Eigenflag.punctured_ideal_kernel}
+  \lean{BMSZ.Orbit.Eigenflag.projected_power_bound, BMSZ.Orbit.Eigenflag.projected_common_section}
+  \leanok
+  \uses{def:eigenflag_punctured_ideal,lem:eigenflag_positive_comparison}
+  Under the preceding kernel bounds, $\ker d=J^{\rm sat}$.
+  The bound on the cokernel and the common section pass to
+  $A/\ker d$. Any module killed by $J$ on which $s$ acts
+  injectively is also killed by $J^{\rm sat}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Contraction says precisely that $s^m a\in J$ for some $m$.
+  Cancel $s^m$ on each series factor, or on the module in question.
+  Conversely the kernel bound supplies such an exponent.
+  Project the lifts and the common section to the quotient.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_symmetric_special_length}
+  \lean{BMSZ.Orbit.Eigenflag.projected_empty, BMSZ.Orbit.Eigenflag.saturated_graph_length}
+  \lean{BMSZ.Orbit.Eigenflag.punctured_graph_length, BMSZ.Orbit.Eigenflag.symmetric_special_length}
+  \lean{BMSZ.Orbit.Eigenflag.signed_geometric_length, BMSZ.Orbit.Eigenflag.term_geometric_length}
+  \leanok
+  \uses{thm:eigenflag_symmetric_branches,lem:eigenflag_punctured_ideal,lem:eigenflag_graph_special_length,cor:eigenflag_fixed_prime_count}
+  If no prime is fixed, $A/J^{\rm sat}=0$. Otherwise the radical
+  of the scalar ideal on $A/J^{\rm sat}$ is prime, and the generic
+  length of its scalar fibre is the number of fixed primes. For
+  the signed top matrices this gives one in the ordinary case and
+  two for the split sign pair in either exceptional case. The
+  pure sign pairs in those exceptional cases give the empty closure.
+  On a permitted term this length is the factor multiplying its
+  source coefficient under signed induction.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Embed the quotient by the kernel in the product. An empty product
+  has zero ring. Otherwise contract the prime of the scalar in any
+  one factor. The projections agree modulo $s$, so the uniform
+  denominator bound identifies this contraction with the radical.
+  The section identifies the reduced quotient with $D/(s)$.
+  The graph length theorem counts each factor once even when
+  they meet. Use the fixed prime count and the permitted term
+  identity. This computes the geometric factor. Determining the
+  module carried by each factor requires a further comparison.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_weighted_graph_length}
+  \lean{BMSZ.Orbit.Eigenflag.lattice_product_length, BMSZ.Orbit.Eigenflag.coordinate_graph_length}
+  \lean{BMSZ.Orbit.Eigenflag.weighted_coordinates_card, BMSZ.Orbit.Eigenflag.constant_coordinates_card}
+  \lean{BMSZ.Orbit.Eigenflag.weighted_graph_length, BMSZ.Orbit.Eigenflag.constant_graph_length}
+  \leanok
+  \uses{thm:eigenflag_lattice_length,lem:eigenflag_graph_special_length}
+  Let $R$ act on a finite collection of copies of a domain $D$
+  by $v_i:R\to D$, with $v_i(s)=t\ne0$. Suppose
+  $q:D\to R/\mathfrak p$ has kernel $(t)$ at a prime $\mathfrak p$
+  and $qv_i$ is the quotient map for each $i$. If an $R$-module
+  $M$ embeds linearly in $\prod_i D^{d_i}$ with cokernel killed
+  by a power of $s$, then
+  \[
+    \ell_{R_{\mathfrak p}}((M/sM)_{\mathfrak p})=\sum_i d_i.
+  \]
+  In particular a common rank $d$ gives $d$ times the number of
+  factors. This statement allows zero ranks and empty products.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Multiplication by $t$ is injective on the product. Lattice
+  invariance replaces $M$ by this product in the length calculation.
+  Reduction of the coordinates gives the sum of copies of
+  $R/\mathfrak p$ with kernel the image of $s$. Each has length
+  one after localization. Index the coordinates by the pairs of
+  a branch and a basis index, and count this finite set.
+\end{proof}
+
+
+\begin{lemma}[Lifting through a regular scalar]
+  \label{lem:eigenflag_scalar_basis}
+  \lean{BMSZ.Orbit.Eigenflag.surjective_mod_scalar, BMSZ.Orbit.Eigenflag.injective_mod_scalar, BMSZ.Orbit.Eigenflag.coordinates_multiple}
+  \lean{BMSZ.Orbit.Eigenflag.scalar_basis, BMSZ.Orbit.Eigenflag.scalar_basis_dimension}
+  \leanok
+  Let $M$ be a finite module over a commutative Noetherian ring $R$,
+  and let $s$ belong to an ideal contained in the Jacobson radical.
+  Suppose multiplication by $s$ on $M$ is injective.
+  Let $q:R\to S$ be onto with kernel $(s)$, and let
+  $M\to L$ be $q$-linear with kernel $sM$. Given a finite basis of $L$
+  over $S$ and lifts of all its members, these lifts form an $R$-basis
+  of $M$. For every field $K$ receiving $R$, the dimension of
+  $K\otimes_R M$ is the cardinality of the given basis.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Map a free module on the basis indices to the chosen lifts.
+  Reduce any vector of $M$, expand and lift the coefficients using $q$.
+  This gives generation modulo $s$, so Nakayama gives surjectivity.
+  Every relation reduces to zero in each coordinate by independence.
+  Divide the coordinates by $s$. The result is again a relation by
+  regularity on $M$. The kernel is finite by Noetherianity, hence
+  Nakayama applied to the kernel makes it zero. Transport the
+  coordinate basis and extend scalars. The same proof includes the
+  empty basis.
+\end{proof}
+
+\begin{definition}[Orbit powers over the coordinate ring]
+  \label{def:eigenflag_orbit_power}
+  \lean{BMSZ.Orbit.Eigenflag.orbit_power}
+  \leanok
+  For a commutative $R$-algebra $A$, an ideal $J$ of $A$
+  and an $A$-module $M$, view $J^iM$ as an $R$-submodule by
+  restriction of scalars.
+\end{definition}
+
+\begin{theorem}[A basis from the orbit filtration]
+  \label{thm:eigenflag_orbit_power_basis}
+  \lean{BMSZ.Orbit.Eigenflag.section_basis, BMSZ.Orbit.Eigenflag.extension_basis, BMSZ.Orbit.Eigenflag.inclusion_quotient_exact}
+  \lean{BMSZ.Orbit.Eigenflag.layer_basis, BMSZ.Orbit.Eigenflag.filtered_basis, BMSZ.Orbit.Eigenflag.orbit_power_basis}
+  \leanok
+  \uses{def:eigenflag_orbit_power}
+  Let $J^n M=0$. If each $J^i M/J^{i+1}M$ for $0\le i<n$
+  has an $R$-basis of cardinality $d_i$, then $M$ has an
+  $R$-basis of cardinality $\sum_{i<n}d_i$. The corresponding
+  statement holds for any finite descending filtration ending in zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $U\subset W$, the quotient map by the inverse image
+  of $U$ in $W$ has kernel the image of the inclusion.
+  Lift a basis of the quotient. Its linear extension is a section,
+  as can be checked on that basis. The splitting transports
+  the product basis to $W$. Starting from the empty basis of the
+  last term, apply this calculation at each step and add the ranks.
+  The powers are descending even after restricting scalars,
+  and the zeroth power gives $M$.
+\end{proof}
