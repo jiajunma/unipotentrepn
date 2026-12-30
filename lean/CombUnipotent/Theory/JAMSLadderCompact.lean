@@ -89,4 +89,28 @@ theorem right_defect_sum {p q n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V
   rw [Finset.sum_sub_distrib]
   simp
 
+theorem left_compact_defect {p q n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] {E : Fin n → Fin n
+    → Module.End ℂ V} {a : Fin p → Fin n} {b : Fin q → Fin n} (he : Relations E) (ha :
+    Function.Injective a) (hab : ∀ i j, a i ≠ b j) {B : Positive.Form V} (hA : BlockAdjoints E a B)
+    (i : Fin p) (j : Fin q) (u v : Fin p) (x y : V) :
+    B (E (b j) (a i) (E (a u) (a v) x)) (E (b j) (a i) y) - B (E (b j) (a i) x) (E (b j) (a i)
+      (E (a v) (a u) y)) = (if i = u then B (E (b j) (a v) x) (E (b j) (a i) y) else 0) - (if i
+      = v then B (E (b j) (a i) x) (E (b j) (a u) y) else 0) := by
+  have h1 := sub_eq_iff_eq_add.mp (lower_left_apply he ha hab i j u v x)
+  have h2 := sub_eq_iff_eq_add.mp (lower_left_apply he ha hab i j v u y)
+  rw [h1, h2, map_add, LinearMap.add_apply, map_add, hA u v]
+  split_ifs <;> (try simp only [map_zero, LinearMap.zero_apply]) <;> abel
+
+theorem lower_raise_adjoint {p q n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] {E : Fin n → Fin n
+    → Module.End ℂ V} {a : Fin p → Fin n} {b : Fin q → Fin n} (he : Relations E) (ha :
+    Function.Injective a) (hb : Function.Injective b) {B : Positive.Form V} (hA : BlockAdjoints E a
+    B) (hB : BlockAdjoints E b B) (i : Fin p) (j : Fin q) (u : Fin p) (v : Fin q) (x y : V) :
+    B ((E (b j) (a i) * E (a u) (b v) - E (a u) (b v) * E (b j) (a i)) x) y = B x ((E (b v) (a
+      u) * E (a i) (b j) - E (a i) (b j) * E (b v) (a u)) y) := by
+  rw [lower_raise_entry he ha hb i j u v, lower_raise_entry he ha hb u v i j]
+  simp only [@eq_comm _ u i, @eq_comm _ j v]
+  unfold BlockAdjoints at hA hB
+  split_ifs <;>
+    simp only [LinearMap.sub_apply, LinearMap.zero_apply, map_sub, map_zero, hA, hB]
+
 end BMSZ.Theory.Paper.JAMS.Minimal
