@@ -7140,3 +7140,44 @@ vacuum coordinate and its inverse.
   holds also for negative $i$. Add over the finitely many terms, then
   use the definition of $T$ and subtract the value of $rx$.
 \end{proof}
+
+\begin{lemma}[Regularity of Witt entries acting on sections]
+  \label{lem:levi_stable_unit_regular}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.stable_coefficient_regular, BMSZ.Theory.LeviExtension.CompactBase.stable_coefficient_orbit, BMSZ.Theory.LeviExtension.CompactBase.stable_coefficient_action, BMSZ.Theory.LeviExtension.CompactBase.stable_unit_regular}
+  \leanok
+  Fix a compatible module over a commutative complex algebra $S$.
+  Multiplying a regular vector-valued function by a fixed element of
+  $S$ preserves regularity. If a family of conjugations has regular
+  scalar coordinates, the same holds for multiplication by any
+  coordinate of a conjugated tensor. This applies to each Witt
+  symbol entry on the compact cover.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The first multiplication is complex linear. For a pure tensor
+  $b\otimes y$ the required action is multiplication by $b$ followed
+  by multiplication by the regular scalar coordinate of the conjugate
+  of $y$. Add the terms. On the cover the matrix map and its inverse
+  are regular, hence so are the coordinates of each conjugate.
+\end{proof}
+
+\begin{lemma}[Residual quotient on representatives]
+  \label{lem:levi_stable_residual_quotient}
+  \lean{BMSZ.Theory.LeviExtension.Effective.stable_residual_surjective, BMSZ.Theory.LeviExtension.Effective.stable_residual_quotient}
+  \leanok
+  Let $e:M\to Z$ be an onto linear map over $\Omega$.
+  Suppose it kills the parameter difference and carries the entry
+  difference on $x$ for index $l$ to $B_{f(l)}(e(x))$, where $f$
+  is onto. Then the total relation space $P$ maps onto
+  $R=\operatorname{span}_\Omega\{B_j(z)\mid j,z\}$. If
+  $\ker e\subseteq P$, the map $[x]\mapsto[e(x)]$ is a linear
+  isomorphism $M/P\to Z/R$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Taking the image of the span yields the span of the images.
+  Discard the zero parameter image. Lift each pair $(j,z)$ through
+  $f$ and $e$ to get all remaining generators. For injectivity,
+  if $e(x)\in R$, choose $p\in P$ with $e(x)=e(p)$. Then
+  $x-p\in\ker e\subseteq P$. Surjectivity follows from that of $e$.
+\end{proof}

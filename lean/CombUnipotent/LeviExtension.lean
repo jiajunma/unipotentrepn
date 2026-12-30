@@ -546,3 +546,9 @@ import CombUnipotent.LeviExtension.LaurentShiftValue
 import CombUnipotent.LeviExtension.LaurentOperatorValue
 import CombUnipotent.LeviExtension.LaurentTotalEvaluate
 import CombUnipotent.LeviExtension.LaurentTotalReduction
+import CombUnipotent.LeviExtension.StableCoefficientRegular
+import CombUnipotent.LeviExtension.StableCoefficientOrbit
+import CombUnipotent.LeviExtension.StableCoefficientAction
+import CombUnipotent.LeviExtension.StableUnitRegular
+import CombUnipotent.LeviExtension.StableResidualSurjective
+import CombUnipotent.LeviExtension.StableResidualQuotient
