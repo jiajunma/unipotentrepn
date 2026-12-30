@@ -148,4 +148,11 @@ theorem size_line_estimate {H D : Type} [Group H] [NormedAddCommGroup D] [Normed
     (size_translate_forward B (h t) x (C * |t|) hu ht.1)
     (size_translate_inverse B (h t) x (C * |t|) hu hi')
 
+theorem signed_graph_of_units (g : GroupLabel) (hu : IsProperMap (fun x : Signature.group g ↦
+    x.val.1)) :
+    IsProperMap (Packing.graph (signedRegular g)) := by
+  have h := (Units.isClosedEmbedding_embedProduct (α := Signature.Sq g)).isProperMap.comp hu
+  erw [← signed_units_pair g] at h
+  exact isProperMap_of_comp_of_t2 (signed_graph_continuous g) (signed_pair_evaluation g) h
+
 end BMSZ.Theory.Paper.JAMS
