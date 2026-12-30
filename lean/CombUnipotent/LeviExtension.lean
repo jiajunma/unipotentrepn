@@ -1065,3 +1065,12 @@ import CombUnipotent.LeviExtension.PathGraphMatrix
 import CombUnipotent.LeviExtension.PathGraphRead
 import CombUnipotent.LeviExtension.PathSeriesEquiv
 import CombUnipotent.LeviExtension.PathSeriesLength
+import CombUnipotent.LeviExtension.CenteredChartShift
+import CombUnipotent.LeviExtension.CenteredChartVariable
+import CombUnipotent.LeviExtension.CenteredChartConstant
+import CombUnipotent.LeviExtension.CenteredChartEval
+import CombUnipotent.LeviExtension.CenteredChartCompose
+import CombUnipotent.LeviExtension.CenteredChartZero
+import CombUnipotent.LeviExtension.CenteredChartInverse
+import CombUnipotent.LeviExtension.CenteredChartLinear
+import CombUnipotent.LeviExtension.CenteredChartIdentity

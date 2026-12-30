@@ -9331,3 +9331,29 @@ vacuum coordinate and its inverse.
   Lemma~\ref{lem:levi_cartan_layer_length}. Reindex its finite sum by
   the inverse equivalence.
 \end{proof}
+
+\begin{definition}[Translation in a finite chart]
+  \label{def:levi_centered_chart_shift}
+  \lean{BMSZ.Theory.LeviExtension.Effective.centeredChartShift}
+  \leanok
+  For a complex linear chart $b:E\simeq\mathbb C^\iota$ with $\iota$
+  finite, define $\sigma_u$ on the polynomial algebra by
+  $Z_i\mapsto Z_i+(b u)_i$, fixing complex coefficients.
+\end{definition}
+
+\begin{lemma}[Translation on linear entries]
+  \label{lem:levi_centered_chart_shift_lemma}
+  \lean{BMSZ.Theory.LeviExtension.Effective.centered_chart_variable, BMSZ.Theory.LeviExtension.Effective.centered_chart_constant, BMSZ.Theory.LeviExtension.Effective.centered_chart_eval, BMSZ.Theory.LeviExtension.Effective.centered_chart_compose, BMSZ.Theory.LeviExtension.Effective.centered_chart_zero, BMSZ.Theory.LeviExtension.Effective.centered_chart_inverse, BMSZ.Theory.LeviExtension.Effective.centered_chart_linear, BMSZ.Theory.LeviExtension.Effective.centered_chart_identity}
+  \leanok
+  Evaluation of $\sigma_u F$ at $b y$ gives $F(b(y+u))$.
+  Composition adds the translation vectors and $\sigma_{-u}$ inverts
+  $\sigma_u$. A linear entry $L_\ell$ gains the constant $\ell(u)$
+  and is fixed when $\ell(u)=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Check the evaluation and composition laws on constants and the coordinate
+  variables. The zero shift fixes those generators. Write $L_\ell$ as
+  the linear combination of the coordinates given by $\ell b^{-1}$.
+  The new constant is the same combination evaluated at $b u$.
+\end{proof}
