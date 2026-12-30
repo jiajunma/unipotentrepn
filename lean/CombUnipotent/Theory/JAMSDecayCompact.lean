@@ -99,4 +99,35 @@ theorem signed_height_positive {cv : Bool} {s : Signs} (x : Unitary cv s) :
   unfold BMSZ.Theory.Paper.JAMS.height
   positivity
 
+theorem signed_height_continuous (cv : Bool) (s : Signs) :
+    Continuous (height (unitaryMatrix (cv := cv) (z := s))) := by
+  have hc : ∀ (i j : Fin (s.1 + s.2)), Continuous (fun x : Unitary cv s ↦ unitaryMatrix x i j) := by
+    intro i j
+    change Continuous (fun x : Unitary cv s ↦
+      Signature.projection (cv, s) x (finSumFinEquiv.symm i) (finSumFinEquiv.symm j))
+    exact (continuous_apply _).comp ((continuous_apply _).comp
+      (Family.unitary_projection_continuous (cv, s)))
+  let f := fun (i j : Fin (s.1 + s.2)) (x : Unitary cv s) ↦
+    ‖unitaryMatrix x i j‖ + ‖unitaryMatrix x⁻¹ i j‖
+  have hf (i j : Fin (s.1 + s.2)) : Continuous (f i j) :=
+    (hc i j).norm.add ((hc i j).comp continuous_inv).norm
+  have hi (i : Fin (s.1 + s.2)) :=
+    continuous_finsetSum (f := f i) Finset.univ (fun j _ ↦ hf i j)
+  have hsum := continuous_finsetSum
+    (f := fun (i : Fin (s.1 + s.2)) (x : Unitary cv s) ↦ ∑ j, f i j x)
+    Finset.univ (fun i _ ↦ hi i)
+  exact (show Continuous (fun _ : Unitary cv s ↦ (1 : ℝ)) from continuous_const).add hsum
+
+theorem signed_units_proper (g : GroupLabel)  :
+    IsProperMap (fun x : Signature.group g ↦ x.val.1) := by
+  have : LocallyCompactSpace (Signature.Sq g) :=
+    inferInstanceAs (LocallyCompactSpace (Signature.Axis g → Signature.Axis g → ℂ))
+  have : LocallyCompactSpace (Signature.Sq g)ˣ :=
+    Units.isClosedEmbedding_embedProduct.locallyCompactSpace
+  refine isProperMap_iff_isCompact_preimage.mpr ⟨signed_units_continuous g, fun K hK ↦ ?_⟩
+  apply ((signed_graph_closed g).isCompact_preimage
+    (hK.prod (CompactRow.ambient_compact (R := ℂ)))).of_isClosed_subset
+      (hK.isClosed.preimage (signed_units_continuous g))
+  exact fun x hx ↦ ⟨hx, signed_phase_range x⟩
+
 end BMSZ.Theory.Paper.JAMS
