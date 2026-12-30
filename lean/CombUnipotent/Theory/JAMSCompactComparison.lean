@@ -1,5 +1,6 @@
 import CombUnipotent.Theory.JAMSCovarianceBounds
 import CombUnipotent.Theory.JAMSCompactPowers
+import Mathlib.Analysis.PSeries
 
 /-! # From the global mass to local bounds and summable majorants -/
 
