@@ -837,3 +837,4 @@ import CombUnipotent.LeviExtension.PairedWittShape
 import CombUnipotent.LeviExtension.WittFibreShape
 import CombUnipotent.LeviExtension.WittFibrePoint
 import CombUnipotent.LeviExtension.PuncturedWittPoint
+import CombUnipotent.LeviExtension.PuncturedFibreSupport
