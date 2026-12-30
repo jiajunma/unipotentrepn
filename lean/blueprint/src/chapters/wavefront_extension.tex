@@ -8083,3 +8083,35 @@ vacuum coordinate and its inverse.
   the two spans agree. Kernel containment gives injectivity on the
   quotients, and surjectivity is inherited from $p$.
 \end{proof}
+
+\begin{lemma}[Evaluation and transport of linear relations]
+  \label{lem:levi_regular_omega_operators}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.regular_omega_product_eval, BMSZ.Theory.LeviExtension.CompactBase.regular_omega_vector_mem, BMSZ.Theory.LeviExtension.CompactBase.regular_omega_vector, BMSZ.Theory.LeviExtension.CompactBase.regular_omega_vector_point, BMSZ.Theory.LeviExtension.CompactBase.regular_omega_translate, BMSZ.Theory.LeviExtension.CompactBase.regular_omega_restriction, BMSZ.Theory.LeviExtension.CompactBase.regular_omega_parameter, BMSZ.Theory.LeviExtension.CompactBase.regular_omega_residual, BMSZ.Theory.LeviExtension.CompactBase.regular_omega_intertwine, BMSZ.Theory.LeviExtension.CompactBase.regular_omega_equality, BMSZ.Theory.LeviExtension.CompactBase.regular_omega_quotient}
+  \leanok
+  Evaluation takes the product of a regular scalar and a regular
+  vector to the product of their values. If $T(g)$ is a family of
+  complex operators regular on each fixed vector, the function
+  $g\mapsto T(g)_\Omega m$ is regular and evaluates to $T_\chi m$,
+  also after an $\Omega$-linear map $q$. In particular a pointwise
+  vanishing remains zero. For another such family $R$, a pointwise
+  identity
+  \[
+   q(T(g)_\Omega z)=\ell(R(g)_\Omega x)\,q(T(g)_\Omega m)
+  \]
+  with $\ell$ extension-linear gives
+  $q(T_\chi(z-\ell(R_\chi x)m))=0$.
+  For an equivalence $E$ the inclusions $EP\subseteq Q$ and
+  $E^{-1}Q\subseteq P$ imply equality and yield a quotient
+  equivalence $[m]\mapsto [Em]$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the scalar function as a finite sum of coefficients times
+  constants. Apply the scalar and constant rules term by term. For
+  $m=u\otimes m_0$ apply linear postcomposition by
+  $m'\mapsto u\otimes m'$ to $g\mapsto T(g)m_0$, then extend
+  additively. Evaluate the pointwise identity by the product rule
+  and subtract. For the last assertion take the inverse image of
+  each $y\in Q$ to get the reverse inclusion, and descend $E$ along
+  the two quotient maps.
+\end{proof}
