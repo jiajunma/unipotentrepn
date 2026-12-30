@@ -2835,6 +2835,9 @@ import CombUnipotent.Theory.JAMSQuaternionBounds
 import CombUnipotent.Theory.JAMSQuaternionBoundsProofs
 import CombUnipotent.Theory.JAMSQuaternionBoundsIdentities
 import CombUnipotent.Theory.JAMSQuaternionCompact
+import CombUnipotent.Theory.JAMSQuaternionPeak
+import CombUnipotent.Theory.JAMSQuaternionMinimal
+import CombUnipotent.Theory.JAMSQuaternionRemaining
 import CombUnipotent.Theory.JAMSOrdinaryCoordinates
 import CombUnipotent.Theory.JAMSOrdinaryCoordinatesIdentities
 import CombUnipotent.Theory.JAMSOrdinaryCoordinatesProofs
@@ -2845,6 +2848,9 @@ import CombUnipotent.Theory.JAMSBlockCircleIdentities
 import CombUnipotent.Theory.JAMSSignedBlock
 import CombUnipotent.Theory.JAMSUnitaryBlockMode
 import CombUnipotent.Theory.JAMSOrdinaryCompactPair
+import CombUnipotent.Theory.JAMSOrdinaryPiece
+import CombUnipotent.Theory.JAMSOrdinaryMinimal
+import CombUnipotent.Theory.JAMSOrdinaryRemaining
 import CombUnipotent.Theory.JAMSCommonWeight
 import CombUnipotent.Theory.JAMSCommonWeightProofs
 import CombUnipotent.Theory.JAMSCommonWeightIdentities

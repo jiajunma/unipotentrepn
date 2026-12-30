@@ -1,0 +1,71 @@
+\chapter{The minimal dual parameter for quaternionic linear groups}
+\label{chap:jams_quaternion_minimal}
+
+Fix $m>0$, put $N=2m$ and use the dual partition $[N-1,1]$.
+Its transpose has the minimal nonzero nilpotent type. Issue \#520
+uses the compact paths and the shifted equations on the same
+differential in the original quaternionic coordinates.
+
+\begin{lemma}[One maximum for both families]
+  \label{lem:jqh_peak}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_pair_peak_sum, BMSZ.Theory.Paper.JAMS.compact_pair_scalar_value, BMSZ.Theory.Paper.JAMS.quaternion_common_peak}
+  \lean{BMSZ.Theory.Paper.JAMS.quaternion_image_p, BMSZ.Theory.Paper.JAMS.quaternion_image_q, BMSZ.Theory.Paper.JAMS.quaternion_velocity_peak}
+  \leanok
+  \uses{thm:jams_compact_squares,thm:jams_quaternion_paths}
+  On a nonzero action with separating dual and continuous orbits,
+  take the two compact directions $P_{ij},Q_{ij}$ of
+  Theorem~\ref{thm:jams_quaternion_paths} on a differentiating
+  action. There are $v$ and a continuous functional $L$ with
+  $L(v)=1$ such that the real part of
+  \[
+  L\left(\sum_{i,j}(P_{ij}^2+Q_{ij}^2)v\right)
+  \]
+  is nonpositive. If this sum of squares acts by a scalar, the
+  displayed real part equals the real part of that scalar.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Maximize the absolute value of a nonzero coefficient on the
+  compact set preserved on the right by all the paths. Translate the vector
+  and normalize the functional once. Each weak derivative comes
+  from the same algebra homomorphism, which carries the two
+  matrices to the prescribed operators. Each second derivative
+  has nonpositive real part at the common maximum. Sum the
+  inequalities and use $L(v)=1$ for the scalar assertion.
+\end{proof}
+
+\begin{theorem}[Quaternionic exclusion]
+  \label{thm:jqh_exclusion}
+  \lean{BMSZ.Theory.Paper.JAMS.quaternion_special_sum, BMSZ.Theory.Paper.JAMS.no_quaternion_minimal}
+  \leanok
+  \uses{lem:jqh_peak,thm:jmk_transfer,cor:jams_minimal_strict}
+  There is no special action of the quaternionic linear group
+  of rank $m$ at $[2m-1,1]$, including $m=1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the nonzero space and differential supplied by (2.2).
+  Polynormability gives a separating dual. The shifted minors
+  hold by Theorem~\ref{thm:jmk_transfer}, and the trace vanishes.
+  With $c$ the quadratic scalar at this character, the compact
+  square sum acts by $2N-8c$. Its real part is strictly positive
+  by Corollary~\ref{cor:jams_minimal_strict}. This contradicts
+  Lemma~\ref{lem:jqh_peak}.
+\end{proof}
+
+\begin{corollary}[The remaining linear cases]
+  \label{cor:jqh_remaining}
+  \lean{BMSZ.Theory.Paper.JAMS.remaining_linear_iff_without_quaternion_minimal}
+  \leanok
+  \uses{thm:jqh_exclusion,thm:jams_real_two}
+  The remaining linear assertion is equivalent to the real
+  multirow cases in ranks at least three together with the
+  quaternionic multirow cases in ranks $m\geq2$ with dual
+  parameter different from $[2m-1,1]$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  Restriction gives one direction. For the converse, use the
+  real assertion without change. In the quaternionic assertion
+  the omitted parameter is impossible by Theorem~\ref{thm:jqh_exclusion}.
+\end{proof}
