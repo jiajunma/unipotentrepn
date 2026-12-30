@@ -6897,3 +6897,56 @@ vacuum coordinate and its inverse.
   onto, so the kernel computation gives the stated isomorphism
   and its value on each class.
 \end{proof}
+
+\begin{definition}[Grading coordinates in the target algebra]
+  \label{def:levi_witt_grading_coefficient}
+  \lean{BMSZ.Theory.LeviExtension.Effective.gradingCoefficient}
+  \leanok
+  In the Witt family let $N$ be a module on the middle slice,
+  with nilpotent support. Let $\phi$ be a complex algebra map
+  from the middle polynomial ring to $S$ killing the annihilator
+  of $N$. For $dc=1$, the entry of $gag^{-1}$ specified by a
+  linear form $l$ belongs to the target algebra for
+  $g(ca+j(u))g^{-1}$ with $u$ the middle matrix over $\phi$.
+  Take this element of the subalgebra as the grading coefficient.
+\end{definition}
+
+\begin{lemma}[Witt relations on the entire module]
+  \label{lem:levi_witt_relation_range}
+  \lean{BMSZ.Theory.LeviExtension.Effective.paired_witt_power, BMSZ.Theory.LeviExtension.Effective.witt_grading_relations, BMSZ.Theory.LeviExtension.Effective.witt_paired_entry, BMSZ.Theory.LeviExtension.Effective.witt_relation_range}
+  \leanok
+  Keep the preceding hypotheses, take $d_0 c_0=1$ and assume
+  $q_0^3=q_0$, $q_0v_0=v_0q_0=0$ and $v_0$ nilpotent over
+  $\Omega$. Let $P$ impose the parameter and the entries of
+  the Witt symbol at $c_0 q_0+v_0$ on any module with the
+  indicated complex scalar towers. Then for every linear form
+  $l$ and vector $m$ the grading coefficient applied to $m$
+  minus $l(q_0)m$ belongs to $P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On nilpotent support the uniform power in the annihilator
+  kills $u$ over $\phi$, even if $S$ is nonreduced.
+  The Witt grading is cubic, the middle lift is multiplicative,
+  and the two cross products vanish. Apply the common odd power
+  calculation to the compatible pairs for $P$, using the inverse
+  parameter already recovered. For each $l$ the coefficient in
+  the resulting pair is the stated element by injectivity of
+  the subalgebra inclusion. Apply compatibility to $m$.
+\end{proof}
+
+\begin{lemma}[The middle value in a split frame]
+  \label{lem:levi_witt_grading_split}
+  \lean{BMSZ.Theory.LeviExtension.Effective.paired_witt_nilpotent, BMSZ.Theory.LeviExtension.Effective.witt_grading_split}
+  \leanok
+  At $q_0=1\otimes a$ and $v_0=j(y)$ over $\Omega$ the cubic
+  and cross product identities hold for every $y$.
+  If $y$ is nilpotent so is $v_0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extend the cubic identity and the two zero products on pure
+  tensors and use linearity in the middle block. If $y^n=0$,
+  take $n+1$ to ensure a positive exponent. Multiplicativity
+  of the middle lift gives $j(y)^{n+1}=j(y^{n+1})=0$.
+\end{proof}

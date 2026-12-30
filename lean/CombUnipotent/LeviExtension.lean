@@ -494,3 +494,10 @@ import CombUnipotent.LeviExtension.FibreQuotientKernel
 import CombUnipotent.LeviExtension.FibreInducedIsomorphism
 import CombUnipotent.LeviExtension.FibreReindex
 import CombUnipotent.LeviExtension.FibreReindexLinear
+import CombUnipotent.LeviExtension.GradingCoefficient
+import CombUnipotent.LeviExtension.PairedWittPower
+import CombUnipotent.LeviExtension.WittGradingRelations
+import CombUnipotent.LeviExtension.WittPairedEntry
+import CombUnipotent.LeviExtension.WittRelationRange
+import CombUnipotent.LeviExtension.PairedWittNilpotent
+import CombUnipotent.LeviExtension.WittGradingSplit
