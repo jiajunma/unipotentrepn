@@ -88,4 +88,30 @@ theorem series_product_pair {G : Type} [Group G] {X : Action G} {B : Positive.Fo
   simp only [Module.End.mul_apply, hi] at e
   exact e
 
+theorem series_average_right {K : Type} [Group K] [MeasurableSpace K] [MeasurableMul K] (μ :
+    Measure K) [μ.IsMulRightInvariant] {V : Type} [AddCommGroup V] [Module ℂ V] [TopologicalSpace
+    V] (A : K →* (V →L[ℂ] V)) {B : Positive.Form V} (k : K) (x y : V) :
+    meanPair μ Set.univ A B (A k x) (A k y) = meanPair μ Set.univ A B x y := by
+  unfold meanPair
+  rw [Measure.restrict_univ]
+  have e := integral_mul_right_eq_self (μ := μ) (fun h : K ↦ B (A h x) (A h y)) k
+  simp only [map_mul] at e
+  exact e
+
+theorem series_positive_simple {G : Type} [Group G] {X : Action G} {B : Positive.Form X.V} (hp : ∀
+    x, Positive.Nonnegative (B x x)) (hx : ∃ x, 0 < (B x x).re) (hs : X.Simple) (hc : IsClosed
+    (B.ker : Set X.V)) (hf : ∀ g v, v ∈ B.ker → X.act g v ∈ B.ker) :
+    ∀ x, x ≠ 0 → 0 < (B x x).re := by
+  obtain ⟨v, hv⟩ := hx
+  rcases hs.2 B.ker hc hf with he | he
+  · intro x h
+    apply lt_of_le_of_ne (hp x).1
+    intro e
+    have hm := (Positive.null_iff hp x).mp e.symm
+    rw [he] at hm
+    simp at hm
+    exact h hm
+  · have hm : v ∈ B.ker := by simp [he]
+    exact (hv.ne' ((Positive.null_iff hp v).mpr hm)).elim
+
 end BMSZ.Theory.Paper.JAMS
