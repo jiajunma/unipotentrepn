@@ -6746,3 +6746,60 @@ vacuum coordinate and its inverse.
   The zeroth power is the common unit. Successive multiplication
   proves the assertion for all powers.
 \end{proof}
+
+\begin{definition}[Relations at a point]
+  \label{def:levi_point_relations}
+  \lean{BMSZ.Theory.LeviExtension.Effective.relationPredicate, BMSZ.Theory.LeviExtension.Effective.pointRelations}
+  \leanok
+  Let $B\subset R$ be a complex subalgebra of a commutative
+  complex algebra. Suppose $M$ is a vector space over the extension
+  field $\Omega$ with a $B$-module structure. For an $\Omega$-subspace
+  $P$ of $M$ call $(b,z)\in R\times\Omega$ compatible if $b$ belongs
+  to $B$ and $bm-zm\in P$ for all $m$. The relations at a family
+  $(b_i,z_i)$ are the $\Omega$-span of all $b_i m-z_i m$.
+\end{definition}
+
+\begin{lemma}[Universal property of the relations]
+  \label{lem:levi_point_relation_range}
+  \lean{BMSZ.Theory.LeviExtension.Effective.relation_pair_value, BMSZ.Theory.LeviExtension.Effective.relation_pair_mem, BMSZ.Theory.LeviExtension.Effective.point_relation_range}
+  \leanok
+  For $b$ already in $B$, compatibility is precisely the condition
+  on the differences. Each generating pair is compatible for the
+  relations at the family. These relations lie in $P$ exactly when
+  all generating pairs are compatible for $P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lifts to the subalgebra are unique. Every indicated difference
+  belongs to its span. The span lies in $P$ if and only if each
+  of these differences does.
+\end{proof}
+
+\begin{lemma}[Operations modulo the point relations]
+  \label{lem:levi_relation_pair_arithmetic}
+  \lean{BMSZ.Theory.LeviExtension.Effective.relation_pair_add, BMSZ.Theory.LeviExtension.Effective.relation_pair_mul, BMSZ.Theory.LeviExtension.Effective.relation_pair_scalar, BMSZ.Theory.LeviExtension.Effective.relation_pair_inverse}
+  \leanok
+  Compatible pairs are closed under addition and multiplication.
+  For a complex module with both scalar towers, the diagonal
+  complex scalars are compatible. If $(b,z)$ is compatible and
+  $bd=1$ in $B$ and $wz=1$ in $\Omega$, then $(d,w)$ is compatible.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Add the two differences for a sum. For a product write
+  \[
+     bb'm-zz'm=(b(b'm)-z(b'm))+z(b'm-z'm).
+  \]
+  The first difference is tested at $b'm$, so no stability
+  under $B$ is needed. The two towers identify both complex
+  scalar actions. For the inverse use
+  $dm-wm=-w(b(dm)-z(dm))$.
+\end{proof}
+
+\begin{definition}[Algebra of compatible pairs]
+  \label{def:levi_relation_pair_ring}
+  \lean{BMSZ.Theory.LeviExtension.Effective.relationPairRing}
+  \leanok
+  Under these scalar tower assumptions take the complex subalgebra
+  of $R\times\Omega$ consisting of the compatible pairs for $P$.
+\end{definition}
