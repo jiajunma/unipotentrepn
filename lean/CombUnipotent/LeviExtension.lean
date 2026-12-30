@@ -600,3 +600,6 @@ import CombUnipotent.LeviExtension.SectionGradingUnit
 import CombUnipotent.LeviExtension.SectionGradingLaurent
 import CombUnipotent.LeviExtension.SectionConstantParameter
 import CombUnipotent.LeviExtension.SectionUnitParameter
+import CombUnipotent.LeviExtension.MiddleEntryValue
+import CombUnipotent.LeviExtension.SectionUnitOperator
+import CombUnipotent.LeviExtension.SectionUnitResidual
