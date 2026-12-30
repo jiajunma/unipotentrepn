@@ -2619,6 +2619,14 @@ import CombUnipotent.Theory.JAMSCompactDerivative
 import CombUnipotent.Theory.JAMSCompactDerivativeProofs
 import CombUnipotent.Theory.JAMSCompactDerivativeIdentities
 import CombUnipotent.Theory.JAMSWeightedDerivative
+import CombUnipotent.Theory.JAMSDecayRepresentation
+import CombUnipotent.Theory.JAMSDecayBounds
+import CombUnipotent.Theory.JAMSDecayCompact
+import CombUnipotent.Theory.JAMSDecayRelative
+import CombUnipotent.Theory.JAMSDecayEstimates
+import CombUnipotent.Theory.JAMSDecayLines
+import CombUnipotent.Theory.JAMSDecayChoice
+import CombUnipotent.Theory.JAMSDecayWeight
 import CombUnipotent.Theory.JAMSCircleLift
 import CombUnipotent.Theory.JAMSCircleLiftProofs
 import CombUnipotent.Theory.JAMSCircleFrequency
