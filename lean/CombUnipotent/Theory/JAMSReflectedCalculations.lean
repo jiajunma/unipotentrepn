@@ -160,4 +160,35 @@ theorem reflected_quadratic_action {f : Family} {n : ℕ} (hc : classicalSize f 
   simp only [map_sum, map_mul, LinearMap.sum_apply, Module.End.mul_apply]
   rfl
 
+theorem slot_height {n : ℕ} (i : Fin n) :
+    (∑ k : Fin n, -(k.val : ℝ) * (slotProbe k i).re) = -(i.val : ℝ) + (i.rev.val : ℝ) := by
+  calc
+    _ = ∑ k : Fin n, ((if k = i then -(k.val : ℝ) else 0) -
+        (if k = i.rev then -(k.val : ℝ) else 0)) := by
+      refine Finset.sum_congr rfl fun k _ ↦ ?_
+      have h : i = k.rev ↔ k = i.rev := by
+        constructor
+        · intro he
+          rw [he, Fin.rev_rev]
+        · intro he
+          rw [he, Fin.rev_rev]
+      by_cases hk : k = i
+      · by_cases hr : k = i.rev
+        · simp only [slotProbe, if_pos hk.symm, if_pos (h.mpr hr),
+            if_pos hk, if_pos hr]
+          simp <;> ring
+        · simp only [slotProbe, if_pos hk.symm, if_neg (mt h.mp hr),
+            if_pos hk, if_neg hr]
+          simp <;> ring
+      · by_cases hr : k = i.rev
+        · simp only [slotProbe, if_neg (Ne.symm hk), if_pos (h.mpr hr),
+            if_neg hk, if_pos hr]
+          simp <;> ring
+        · simp only [slotProbe, if_neg (Ne.symm hk), if_neg (mt h.mp hr),
+            if_neg hk, if_neg hr]
+          simp <;> ring
+    _ = _ := by
+      rw [Finset.sum_sub_distrib]
+      simp <;> ring
+
 end BMSZ.Theory.Paper.JAMS.Family
