@@ -13,6 +13,34 @@ The following entries locate the existing proofs and the hypotheses at their use
 | The projection in 10.9 | [`integral_projection`](../../CombUnipotent/Howe/ProjectionIntegral.lean), THAW | The positivity and growth range, the nonzero integral class, the cycle comparison and detection on the specified kernel. See [#316](https://github.com/jiajunma/unipotentrepn/issues/316). |
 | Unitary Hom action for 12.5 | [The two homomorphisms](../../CombUnipotent/AC/HomOperators.lean), [change of polarization](../../CombUnipotent/AC/HomModel.lean), [AH5, (21)–(22)](../../CombUnipotent/AC/HomIdentity.lean) and [both central characters on the joint quotient](../../CombUnipotent/AC/HomPainting.lean), AHH1 and AHH2, with [compact covariance on both joint quotients](../../CombUnipotent/AC/HomCompactPainting.lean) in AHK1. AHK2 verifies [the target](../../CombUnipotent/AC/HomTargetTop.lean) and [negative source symbols](../../CombUnipotent/AC/HomSourceTop.lean) and [the compact rotation](../../CombUnipotent/AC/HomPolynomialRotation.lean). | The [graded quotient](https://github.com/jiajunma/unipotentrepn/issues/687) and [finite generation](https://github.com/jiajunma/unipotentrepn/issues/688) in (17) remain open. The input character is required. Any scalar twist works here. The specific [vacuum character](https://github.com/jiajunma/unipotentrepn/issues/677), smooth comparison, nonvanishing and cycles remain with [#407](https://github.com/jiajunma/unipotentrepn/issues/407). |
 
+## Domain of the graph theorem
+
+The [six labels](../../CombUnipotent/Analysis/Parameters.lean) in
+`Kind.dual` give exactly three families, in both directions.
+
+| Labels | Groups |
+|---|---|
+| B and M | The full orthogonal group of odd dimension and the real metaplectic group |
+| D and C | The full orthogonal group of even dimension and the real symplectic group |
+| C* and D* | The quaternionic symplectic group and the quaternionic orthogonal group |
+
+The [signature conditions](../../CombUnipotent/Analysis/RootDensity.lean)
+impose the indicated parities and no relative rank bound.
+[The matrix model](../../CombUnipotent/Analysis/BalancedVacuumGeometry.lean)
+uses all real isometries. The [cover data](../../CombUnipotent/Analysis/IntegralTenGroups.lean)
+specify the compact square root in the metaplectic case.
+[`standardPair`](../../CombUnipotent/Analysis/NativeOscillator.lean)
+constructs a normalized pair for every pair of compatible signatures.
+The theorem applies to every normalized realization, including valid
+zero ranks. The [relation](../../CombUnipotent/Theory/GoodCoinvariantHowe.lean)
+requires simple smooth objects and a nonzero continuous joint map.
+The [finite-length theorem](../../CombUnipotent/Analysis/NativeClosure.lean)
+also applies to a zero lift. The unique simple head requires a nonzero lift.
+
+These labels do not cover unitary pairs, complex orthogonal and symplectic
+pairs viewed as real groups, or general linear pairs of type II. The unitary
+Hom model below has separate comparison tasks.
+
 ## Characters of the ordinary quotient
 
 The [filtered projection proof](../../CombUnipotent/Theory/DistributionFiltered.lean)
@@ -1265,8 +1293,9 @@ This transports the finite rank bound to the reciprocal character.
 The [two chain conditions](../../CombUnipotent/Howe/ActualScalarChains.lean)
 hold for both choices on a specified Siegel problem. The
 [direct argument on the given plane](#scalar-generators-without-a-siegel-problem)
-also covers all scalar generators outside positive even common grade
-in the two ordinary graph rows.
+gives [both chain conditions](../../CombUnipotent/Howe/ScalarEvenChains.lean)
+for the entire scalar constructor, including the two ordinary graph rows
+in positive even grade.
 
 The [joint quotient theorem](../../CombUnipotent/Howe/AdmissibleSource.lean)
 also works for a nonzero topologically simple Fréchet source with
@@ -1536,8 +1565,110 @@ ordinary case separate.
 The [combined theorem](../../CombUnipotent/Howe/ScalarGraphChains.lean)
 requires only that a nonzero common grade be odd if the input is C
 or metaplectic. It imposes no parity condition on any other row.
-It does not supply finite length for the full generated category
-in [#437](https://github.com/jiajunma/unipotentrepn/issues/437) or
+
+### Even positive rank on an ordinary orthogonal target
+
+Let $s=C,M$ and $m>0$ be even. Here the compact graph $Z$ takes values
+in the real orthogonal group $O(m)$. To construct [the frame](../../CombUnipotent/Howe/ScalarEvenFrame.lean),
+equip the auxiliary space with twice the standard bilinear dot product,
+coordinate conjugation and the positive grading. The adapted compact
+space of the chosen plane has the same signs and grading signature
+$(m,0)$. Transport by the classifying isometry. Projection onto the two
+grades cancels the factor of two. In the resulting frame the form adjoint
+is transpose. The graph relation and unitarity identify transpose with
+conjugate transpose on $Z$, so all its entries are real. The normalized section character is $|\det|^{(m-1)/2}$ in the
+ordinary rows. The compact stabilizer acts trivially. The compact
+picture contains a section with constant value one. We prove that
+this section generates every polynomial in the entries of $Z$ inside
+any closed invariant subspace containing it.
+
+For a real elementary matrix $Y=e_{ij}$ use the noncompact infinitesimal
+transformation with off-diagonal blocks $Y$ and $Y^t$. The Witt
+identities show that it is skew for the split form and commutes with
+the real structure. Lift [its exponential](../../CombUnipotent/Howe/ScalarEvenPath.lean) through the given cover.
+For right translation of sections the moving upper and lower blocks
+have initial values $Z,I$ and derivatives $-Y,-Y^tZ$. This follows by
+applying the inverse exponential to the columns of the inducing plane
+at a fixed compact element and normalizing by the initial lower block.
+Their quotient has derivative $-Y+ZY^tZ$. The determinant norm of the
+lower block has derivative $-Z_{ij}$ by the real part of the trace.
+The inverse parabolic action is a common right factor in the two blocks,
+and the initial and final compact lower blocks have determinant norm one.
+Thus [the translating factor](../../CombUnipotent/Howe/ScalarEvenMove.lean)
+is the inverse determinant norm of the moving lower block to the power
+$(m-1)/2$. Its derivative is $(m-1)Z_{ij}/2$.
+
+Let $M$ be a closed invariant subspace. If the compact picture of $M$
+contains the word $P=\prod_{t=1}^{\ell} Z_{a_tb_t}$, then it contains
+
+$$
+(m-1) Z_{ij}P
+ +2\sum_t Z_{a_t j} Z_{i b_t}\prod_{u\ne t} Z_{a_ub_u}
+ -2\sum_t \delta_{a_t i}\delta_{b_t j}\prod_{u\ne t} Z_{a_ub_u}.
+$$
+
+This is twice the [word derivative](../../CombUnipotent/Howe/ScalarEvenRule.lean), evaluated pointwise.
+Smoothness gives a derivative in the section space and closed invariance
+puts it in $M$. No closure of the embedded space in the uniform norm is
+used. Induct on the word length, starting at the constant section.
+The last sum is already in the image by induction. For every word of
+length $\ell+1$ take the first letter as $ij$ and the tail as $P$. Each
+summand of degree $\ell+1$ interchanges the column of the first letter
+with that of a tail letter. In the quotient by the compact picture of
+$M$ the vector of all length $\ell+1$ words is killed by the integer matrix
+
+$$
+(m-1)I+2\sum_t P_{0t},
+$$
+
+where $P_{0t}$ is the matrix for this interchange on the finite set of
+words. The entire matrix reduces to the identity modulo two. Its
+integer determinant is therefore odd. Testing against linear functionals
+on the quotient gives a [scalar system](../../CombUnipotent/Howe/ScalarEvenSystem.lean)
+with zero kernel. Linear functionals separate points of the quotient. Consequently every length $\ell+1$ word belongs to the image.
+This argument allows arbitrary relations among the coordinate words.
+
+Let $A$ be the complex algebra generated by the coordinates $Z_{ij}$.
+The span of the words is a unital algebra by taking products on disjoint
+unions. It contains all the generators, hence equals $A$. In the
+[formal induction](../../CombUnipotent/Howe/ScalarEvenWords.lean)
+one fixes the ambient index set and inducts on the active subset $U$.
+Removing $i\in U$ leaves a proper subset and removing one further
+letter leaves a smaller one. This keeps the finite set of assignments
+fixed through every permutation. No independence of the words is needed.
+
+The continuous test $z=\sum_{ij}|Z_{ij}-\delta_{ij}|^2$ belongs to $A$
+as does its complex conjugate, because $Z$ is real. Its zero set is precisely
+the fibre of $Z(1)$. The determinant norm and the section character are one
+on the compact stabilizer, so every section has constant value on that fibre.
+If its compact evaluation pairs to zero with $A$ under integration on $K$,
+[the compact fibre argument](../../CombUnipotent/Howe/ScalarEvenFibre.lean) applied to $z$ gives zero at the identity. For an
+invariant subspace orthogonal to $A$ one can apply this to every translate.
+Each vector then vanishes everywhere by compact evaluation.
+
+The character is one before normalization and is its own reciprocal. The
+bilinear integral pairing on the two copies of this realization gives the
+[closed invariant annihilator](../../CombUnipotent/Howe/ScalarEvenCyclic.lean) of any closed invariant subspace. The compact
+source separation theorem separates any point outside a closed invariant
+subspace by a vector of this annihilator. In particular an invariant
+subspace containing the constant has zero annihilator by the preceding
+paragraph and hence is the whole space.
+
+Finally suppose a closed invariant subspace is proper. Each compact
+average of a vector in it belongs to the subspace by the weak integral
+identity against continuous functionals on the quotient. This average
+has constant value equal to the integral of the vector's compact picture.
+A nonzero such value would imply that the subspace contains the constant
+one, and therefore is the whole space. All its averages vanish. The unit
+belongs to the annihilator, which by cyclicity is the whole space.
+Nondegeneracy forces the original subspace to be zero. Every strict
+chain therefore has length at most one.
+
+Combining the two ranges gives [the chain conditions](../../CombUnipotent/Howe/ScalarEvenChains.lean)
+on every plane of the scalar constructor, including zero ambient
+dimension and both choices of inducing character. This completes the
+scalar generators. It does not supply finite length for the full
+category in [#437](https://github.com/jiajunma/unipotentrepn/issues/437) or
 the character hypotheses in [#37](https://github.com/jiajunma/unipotentrepn/issues/37).
 
 ## Arbitrary order on a fixed local test

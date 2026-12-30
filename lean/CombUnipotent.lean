@@ -7727,6 +7727,7 @@ import CombUnipotent.Howe.GeneratedAmbient
 import CombUnipotent.Howe.ScalarChains
 import CombUnipotent.Howe.ActualScalarChains
 import CombUnipotent.Howe.ScalarGraphChains
+import CombUnipotent.Howe.ScalarEvenChains
 import CombUnipotent.Howe.ScalarProblems
 import CombUnipotent.Howe.ScalarFamilyTests
 import CombUnipotent.Howe.ScalarFinite
