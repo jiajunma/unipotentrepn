@@ -95,4 +95,21 @@ theorem uj_split_odd_length (xs : DualPart) (p : ℕ) (g b : DualPart) (h : BMSZ
   rw [← h.merge, glRaw_width]
   omega
 
+theorem uj_padded_odd_chains {xs : DualPart} (hs : xs.SortedGE) (n : ℕ) (hn : first xs ≤ n) :
+    (oddChains (fun i : Fin n ↦ width xs i.val)).card = (oddChains (fun i : Fin (first xs) ↦
+      width xs i.val)).card := by
+  symm
+  unfold oddChains
+  apply Finset.card_bij (fun (i : Fin (first xs)) _ ↦
+    (⟨i.val, lt_of_lt_of_le i.isLt hn⟩ : Fin n))
+  · intro i hi
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hi).2⟩
+  · intro i _ j _ he
+    have h : i.val = j.val := congrArg (fun k : Fin n ↦ k.val) he
+    exact Fin.ext h
+  · intro j hj
+    have hw : width xs j.val % 2 = 1 := (Finset.mem_filter.mp hj).2
+    have h0 : j.val < first xs := (width_iff hs j.val 0).mp (by omega)
+    exact ⟨⟨j.val, h0⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hw⟩, Fin.ext rfl⟩
+
 end BMSZ.Counting.Analytic
