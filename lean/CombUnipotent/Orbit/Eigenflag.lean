@@ -433,3 +433,14 @@ import CombUnipotent.Orbit.Eigenflag.ScaledSingleImage
 import CombUnipotent.Orbit.Eigenflag.GraphBaseChange
 import CombUnipotent.Orbit.Eigenflag.CartanBaseChange
 import CombUnipotent.Orbit.Eigenflag.SymmetricGraphSlice
+import CombUnipotent.Orbit.Eigenflag.OrbitSeriesSection
+import CombUnipotent.Orbit.Eigenflag.OrbitSeriesCoordinate
+import CombUnipotent.Orbit.Eigenflag.OrbitSeriesComposite
+import CombUnipotent.Orbit.Eigenflag.OrbitSeriesKernel
+import CombUnipotent.Orbit.Eigenflag.SeriesScalarJacobson
+import CombUnipotent.Orbit.Eigenflag.CentralQuotientKernel
+import CombUnipotent.Orbit.Eigenflag.CentralQuotientScalar
+import CombUnipotent.Orbit.Eigenflag.CentralLiftBasis
+import CombUnipotent.Orbit.Eigenflag.OrbitAxes
+import CombUnipotent.Orbit.Eigenflag.CentralLayerRank
+import CombUnipotent.Orbit.Eigenflag.TransverseLayerRank

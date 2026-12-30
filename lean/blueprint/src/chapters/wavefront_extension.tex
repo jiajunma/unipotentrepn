@@ -5751,3 +5751,61 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   base change theorem. In particular the orbit parameters can all
   be sent to zero without any flatness hypothesis on $K$.
 \end{proof}
+
+\begin{definition}[The two restrictions on the positive section]
+  \label{def:eigenflag_orbit_axes}
+  \lean{BMSZ.Orbit.Eigenflag.orbit_restriction, BMSZ.Orbit.Eigenflag.orbit_section, BMSZ.Orbit.Eigenflag.transverse_series}
+  \leanok
+  Write $R=\mathbb C[[s,w]]$ and $S=\mathbb C[[w]]$, with finitely
+  many orbit variables. Restriction $q:R\to S$ sets $s=0$.
+  Its section $g$ includes series in $w$. The transverse map sets
+  $w=0$ and passes to the fraction field of $\mathbb C[[s]]$.
+\end{definition}
+
+\begin{lemma}[The central kernel and the transverse field]
+  \label{lem:eigenflag_orbit_axes}
+  \lean{BMSZ.Orbit.Eigenflag.orbit_series_section, BMSZ.Orbit.Eigenflag.orbit_series_coordinate, BMSZ.Orbit.Eigenflag.orbit_series_composite}
+  \lean{BMSZ.Orbit.Eigenflag.orbit_series_kernel, BMSZ.Orbit.Eigenflag.series_scalar_jacobson, BMSZ.Orbit.Eigenflag.orbit_restriction_split, BMSZ.Orbit.Eigenflag.transverse_series_values}
+  \leanok
+  \uses{def:eigenflag_orbit_axes,lem:eigenflag_scalar_zero}
+  We have $qg=1$, $\ker q=(s)$ and $s$ is in the Jacobson
+  radical. The transverse map kills the orbit variables and sends
+  $s$ to a nonzero element. This includes the empty list of variables.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Test the composites on each variable. In the complete ring this
+  determines them on every series. The composite $gq$ keeps precisely
+  the terms of scalar degree zero. A variable has zero constant
+  coefficient in the local power series ring. On the transverse axis
+  the coefficient of degree one in the image of $s$ is one before
+  passing to fractions.
+\end{proof}
+
+\begin{theorem}[Rank from the actual central quotient]
+  \label{thm:eigenflag_transverse_layer_rank}
+  \lean{BMSZ.Orbit.Eigenflag.central_quotient_kernel, BMSZ.Orbit.Eigenflag.central_quotient_scalar, BMSZ.Orbit.Eigenflag.central_lift_basis}
+  \lean{BMSZ.Orbit.Eigenflag.central_scalar_action, BMSZ.Orbit.Eigenflag.central_layer_rank, BMSZ.Orbit.Eigenflag.transverse_layer_rank}
+  \leanok
+  \uses{lem:eigenflag_orbit_axes,lem:eigenflag_scalar_basis,thm:eigenflag_orbit_power_basis}
+  Let $M$ be a module over an $R$-algebra $A$, finite over $R$,
+  with the $S$-action given by the section and $s$ regular on $M$.
+  Put $C=M/sM$. For an ideal $J$ of $A$ suppose $J^nC=0$ and
+  the successive $S$-modules $J^iC/J^{i+1}C$ are free of ranks
+  $d_i$ for $0\le i<n$. Then
+  \[
+     \dim_{\mathbb C((s))}(\mathbb C((s))\otimes_R M)
+       =\sum_{i=0}^{n-1}d_i.
+  \]
+  The same formula holds over every field receiving a map from $R$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Since $r-gq(r)$ is divisible by $s$, the actual projection
+  $M\to C$ is semilinear over $q$. Split the exact sequences of
+  the powers successively over $S$ to obtain a basis of $C$.
+  Lift each basis vector through the quotient. The regular scalar
+  basis lemma gives a basis of $M$ whose reductions are the specified
+  vectors. Tensor this basis with the field. The freeness of the
+  individual layers remains a geometric hypothesis at this stage.
+\end{proof}
