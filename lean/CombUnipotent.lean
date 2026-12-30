@@ -2676,6 +2676,13 @@ import CombUnipotent.Theory.JAMSCentralTestProofs
 import CombUnipotent.Theory.JAMSAdjointIdeal
 import CombUnipotent.Theory.JAMSDuflo
 import CombUnipotent.Theory.DufloMatrix
+import CombUnipotent.Theory.JAMSGroupChart
+import CombUnipotent.Theory.JAMSGroupLie
+import CombUnipotent.Theory.JAMSGroupPresentation
+import CombUnipotent.Theory.JAMSGroupDuflo
+import CombUnipotent.Theory.GoodOscillatorMatrixModel
+import CombUnipotent.Theory.GoodOscillatorDuflo
+import CombUnipotent.Theory.GoodOscillatorChartDuflo
 import CombUnipotent.Theory.JAMSFullKernel
 import CombUnipotent.Theory.JAMSZeroDirection
 import CombUnipotent.Theory.JAMSColumnShear
