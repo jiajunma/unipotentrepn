@@ -917,3 +917,10 @@ import CombUnipotent.LeviExtension.TotalCharacterCoordinate
 import CombUnipotent.LeviExtension.TotalCharacterCompatibility
 import CombUnipotent.LeviExtension.TotalPunctureRank
 import CombUnipotent.LeviExtension.LaurentGraphRank
+import CombUnipotent.LeviExtension.GraphScalarTensor
+import CombUnipotent.LeviExtension.GraphScalarEvaluation
+import CombUnipotent.LeviExtension.GraphScalarRestriction
+import CombUnipotent.LeviExtension.GraphScalarExtension
+import CombUnipotent.LeviExtension.GraphFieldParameter
+import CombUnipotent.LeviExtension.GraphScalarConstant
+import CombUnipotent.LeviExtension.GraphFieldConstant
