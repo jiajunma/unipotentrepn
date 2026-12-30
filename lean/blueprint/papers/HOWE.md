@@ -1049,6 +1049,26 @@ also holds in dimension zero.
    and the [exact projection equations](../../CombUnipotent/Howe/HarishEquations.lean).
    The argument never divides by a vector or by the output dimension.
 
+6. To pass from the chosen action to the [statement on the
+   isomorphism class](../../CombUnipotent/Howe/HarishPaper.lean), first
+   fix the standard choices. Take an adapted basis and the derivative
+   of the smooth row. Its [tests on all defining
+   paths](../../CombUnipotent/Theory/JAMSNativeDerivedLaws.lean)
+   and uniqueness give existence and uniqueness of the algebra map
+   in these coordinates. Step 5 gives its scalar values. Now take any
+   normalized choices, any adapted basis and an equivariant topological
+   isomorphism to \(X\). Composing the identity quotient with that
+   isomorphism gives an open quotient. Its induced differential agrees
+   with every full-path differential of \(X\) by the same uniqueness.
+   Applying step 5 to this quotient gives
+   \(d_X(z)=\chi_{\lambda}(z)\operatorname{id}_X\) on the invariant
+   algebra. If \(X\ne0\), apply a vanishing operator \(d_X(z)\) to a
+   fixed nonzero vector. Faithfulness of scalar multiplication gives
+   \(\chi_{\lambda}(z)=0\). This proves equality of the invariant
+   kernels in that case. For \(X=0\) every operator vanishes, while
+   the character still takes the unit to one. The operator statement
+   of 10.7 holds in both cases.
+
 For the catalog version, the [row coordinates](../../CombUnipotent/Howe/CenterAtStage.lean)
 record the two individual charts and vacuum normalization. They give
 transfer on every compatible frame. The
