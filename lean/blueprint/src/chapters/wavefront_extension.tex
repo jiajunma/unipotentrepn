@@ -8846,3 +8846,22 @@ vacuum coordinate and its inverse.
   Apply $d$ to this equality and evaluate the defining sum.
   The last claim follows by evaluation on variables.
 \end{proof}
+
+\begin{lemma}[Presenting the ambient chart by all matrix entries]
+  \label{lem:levi_matrix_chart_surjective}
+  \lean{BMSZ.Theory.LeviExtension.Effective.matrix_chart_extension, BMSZ.Theory.LeviExtension.Effective.matrix_chart_components, BMSZ.Theory.LeviExtension.Effective.matrix_chart_decomposition, BMSZ.Theory.LeviExtension.Effective.matrix_chart_lift, BMSZ.Theory.LeviExtension.Effective.matrix_chart_cover, BMSZ.Theory.LeviExtension.Effective.matrix_chart_surjective, BMSZ.Theory.LeviExtension.Effective.matrix_chart_parameter, BMSZ.Theory.LeviExtension.Effective.matrix_chart_entry_map}
+  \leanok
+  The presentation of the finite polynomial chart is surjective.
+  At $b(y,t)$ the parameter has value $t$ and the variable indexed by
+  $\ell\in X^*$ has value $\ell(y)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict a linear form on $U\times\mathbf C$ to $U\times\{0\}$ and
+  extend this restriction to $X$. The form is the sum of the resulting
+  entry and its value at $(0,1)$ times the last projection.
+  Apply the linearity formula for $L_b$. Each $Z_i$ is therefore in the image,
+  by taking the form $\beta_i$. Constants are also in the image, so polynomial
+  induction proves surjectivity. Evaluate the two kinds of generators
+  using the linear chart evaluation formula.
+\end{proof}
