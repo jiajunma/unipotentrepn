@@ -652,3 +652,5 @@ import CombUnipotent.LeviExtension.LaurentCovariantSingle
 import CombUnipotent.LeviExtension.LaurentGeometricSymbol
 import CombUnipotent.LeviExtension.LaurentScalarEntry
 import CombUnipotent.LeviExtension.LaurentGeometricBasis
+import CombUnipotent.LeviExtension.SectionCoefficientAction
+import CombUnipotent.LeviExtension.LaurentSectionEvaluation
