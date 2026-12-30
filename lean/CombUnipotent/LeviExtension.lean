@@ -479,3 +479,12 @@ import CombUnipotent.LeviExtension.RelationPairInverse
 import CombUnipotent.LeviExtension.RelationPairMem
 import CombUnipotent.LeviExtension.PointRelationRange
 import CombUnipotent.LeviExtension.RelationPairRing
+import CombUnipotent.LeviExtension.TotalCoefficient
+import CombUnipotent.LeviExtension.TotalValue
+import CombUnipotent.LeviExtension.TotalFibreRelations
+import CombUnipotent.LeviExtension.RelationTargetPair
+import CombUnipotent.LeviExtension.WittEntryPair
+import CombUnipotent.LeviExtension.WittInverseParameter
+import CombUnipotent.LeviExtension.PairedSymbolGrading
+import CombUnipotent.LeviExtension.PairedSymbolPower
+import CombUnipotent.LeviExtension.PairedSymbolResidual
