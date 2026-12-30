@@ -1087,3 +1087,9 @@ import CombUnipotent.LeviExtension.CompletedPathAlgebra
 import CombUnipotent.LeviExtension.CompletedPathImage
 import CombUnipotent.LeviExtension.CompletedPathUnique
 import CombUnipotent.LeviExtension.CompletedPathExtend
+import CombUnipotent.LeviExtension.CompletedPathQuotient
+import CombUnipotent.LeviExtension.CompletedPathProjection
+import CombUnipotent.LeviExtension.CompletedPathRestriction
+import CombUnipotent.LeviExtension.CompletedPathFactor
+import CombUnipotent.LeviExtension.CompletedPathIdentity
+import CombUnipotent.LeviExtension.CompletedPathClass
