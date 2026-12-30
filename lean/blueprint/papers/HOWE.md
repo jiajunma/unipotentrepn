@@ -946,14 +946,119 @@ For [#19](https://github.com/jiajunma/unipotentrepn/issues/19)
 the [combined criterion](../../CombUnipotent/Howe/Combined.lean)
 gives the joint assertion at every listed row. Membership
 of a full lift supplies the witnesses for its history. The tower
-already has composition series at each valid signature. The same list
-of rows still carries the equality of central actions and the spectral
-formula in [#173](https://github.com/jiajunma/unipotentrepn/issues/173).
+already has composition series at each valid signature. The [row calculation](../../CombUnipotent/Howe/CenterAtStage.lean)
+proves equality of central actions and the spectral formula on this
+list from the normalized coordinates. There is no registered
+Przebinda field.
 All other fields retain their original scope.
 The [application at a good parameter](../../CombUnipotent/Howe/CombinedApplication.lean)
 has the original conclusion under these reduced inputs, the catalog
 identification, the given wall, Lie models and cycles. No condition
 on categories outside the domain is used in this reduction.
+
+## Lemma 10.7 on a whole smooth history
+
+Fix an admissible painting, its two twists at each deletion and any
+normalized oscillator choices. Use the full defining isometry group in
+taking invariants. Let \(S\) be the target, \(A\) the preceding group,
+\(n,m\) their complex defining dimensions, and
+\(r=\lfloor n/2\rfloor,\ s=\lfloor m/2\rfloor\). If the rows are
+\(x::\xi\) and \(\xi\), write \(\lambda(\xi)\) for the list
+\(\frac12\operatorname{Neutral.values}(\xi)\). The assertion is an
+operator identity on the whole smooth lift. For each invariant \(z\),
+its derivative is multiplication by the ordinary Verma value at
+\(\lambda(x::\xi)\), in **any** adapted basis of the target. The identity
+continues to hold after an open quotient at any stage.
+
+The [painting](../../CombUnipotent/Analysis/IntegralTenPaint.lean)
+covers the ordinary extended diagrams and both starred constructors.
+The [row recursion](../../CombUnipotent/Howe/SmoothRows.lean) uses
+the sign twists of (3.16) on the input and output of the full lift.
+Each deletion gives two valid signatures, so the fallback branch in the
+[definition of a group](../../CombUnipotent/Howe/SmoothSignature.lean)
+is never used. The [standard choice](../../CombUnipotent/Howe/SmoothTower.lean)
+constructs the normalized pair at every such signature. The
+[step formula](../../CombUnipotent/Howe/SmoothFormula.lean) compares
+the selected representative with the Hausdorff quotient itself.
+The [existence of an adapted basis](../../CombUnipotent/Theory/JAMSAdaptedExistence.lean)
+also holds in dimension zero.
+
+1. The [dimension identities](../../CombUnipotent/Analysis/IntegralTenRanks.lean)
+   of a deletion imply \(s\le r\). Put
+   \(t_i=(x-1-2i)/2\) for \(0\le i<r-s\). On the orthogonal side this
+   is \(n/2-(s+1+i)\), with the half taken in \(\mathbb C\). On the
+   symplectic side it is \((n-m)/2-i\). The row deletion formula gives
+   \(\lambda(x::\xi)\) up to permutation by adjoining these entries to
+   \(\lambda(\xi)\). In particular a possible zero entry is retained.
+   For equal ranks the appended list is empty.
+2. Choose an adapted basis separately on each group. The
+   [matrix characters](../../CombUnipotent/Howe/HarishCharacter.lean)
+   are obtained by taking the highest coefficient and its opposite.
+   The two triangular identities evaluate the relevant central operators
+   on the joint coefficient. The signed permutation calculation uses
+   the additional orthogonal isometry in even dimension, so these values
+   on invariants depend only on the multiset of squares. Separation by
+   all highest coefficients identifies the included central elements.
+   Conjugating the skew maps transports the two projections, the fixed
+   subalgebra and the values. Consequently the
+   [native charts](../../CombUnipotent/Howe/HarishNative.lean)
+   can be chosen before choosing a history and the final basis is free.
+3. The [equality of the invariant images](../../CombUnipotent/Howe/WeylActualImages.lean)
+   gives \(z'\) on \(A\) with the same oscillator operator as \(z\).
+   Apply the [simultaneous triangular tests](../../CombUnipotent/Howe/JointActual.lean)
+   to that equality. They give
+   \(\chi^A_u(z')=\chi^S_{u\mathbin{+\!\!+}t}(z)\) on the translated
+   partition grid. In the symplectic calculation the padding is reversed
+   and negated, which preserves the multiset of squares. On every
+   successive coordinate the evaluations are polynomial. Interpolation
+   along the unbounded first entry and then induction on the remaining
+   partition therefore give the identity for every \(u\in\mathbb C^s\).
+   At \(s=0\) this uses the single empty list. This argument identifies
+   the scalar for every operator match without choosing an inverse to a
+   possibly redundant indexing of the center.
+4. Write \(B(v,w)\) for the class of the pure tensor of a preceding
+   vector and a Schwartz vector. Differentiating the balancing relation
+   gives \(B(v,d\omega_A(z')w)=B(d\pi(\iota z')v,w)\), with \(\iota\)
+   the principal antiautomorphism. It acts on parameters by negation
+   and hence fixes the included invariant by separation. Both characters
+   used for twisting have square one and restrict trivially to each
+   additive one-parameter group, by evaluating at half the argument.
+   The [tensor calculation](../../CombUnipotent/Analysis/IntegralTenTensor.lean)
+   and the preceding step now give
+   \[
+     d\Theta(z)B(v,w)
+       =B(v,d\omega_A(z')w)
+       =\chi^A_{\lambda(\xi)}(z')B(v,w)
+       =\chi^S_{\lambda(x::\xi)}(z)B(v,w).
+   \]
+   The first equality uses the target differential and the oscillator
+   identity. Passage from the dense tensors to the full quotient uses
+   the [Baire space argument](../../CombUnipotent/Analysis/IntegralTenScalar.lean)
+   for the matched weak derivatives on the quotient. The
+   [comparison map](../../CombUnipotent/Howe/CenterStep.lean) puts this
+   calculation on the specified row including its output twist.
+5. Start with the scalar action on the empty history. At each stage
+   the intertwining surjection pushes the operator identity to its
+   quotient, so the same induction works for all iterated quotients.
+   The [defining paths](../../CombUnipotent/Howe/HarishDerived.lean)
+   identify the resulting action with the original differential on
+   generators, hence on the enveloping algebra. Subtracting the scalar
+   from an invariant gives an element of the invariant kernel, and a
+   kernel element occurs by taking the scalar zero. This gives the
+   [paper character and kernel inclusion](../../CombUnipotent/Howe/HarishLift.lean)
+   and the [exact projection equations](../../CombUnipotent/Howe/HarishEquations.lean).
+   The argument never divides by a vector or by the output dimension.
+
+For the catalog version, the [row coordinates](../../CombUnipotent/Howe/CenterAtStage.lean)
+record the two individual charts and vacuum normalization. They give
+transfer on every compatible frame. The
+[calculation for a stage](../../CombUnipotent/Howe/CenterStageCharacter.lean)
+takes only those coordinates and the input scalar identity. In the
+[integral application](../../CombUnipotent/Howe/CenterApplication.lean)
+the catalog, the wall, the cycle data and the other local inputs must
+still be supplied. The scalar identity on a zero output does not imply
+occurrence. Passage to the greatest stable ideal and detection of a top
+cycle use the separate arguments below.
 
 ## Spectral comparison in Lemma 10.7
 
@@ -997,10 +1102,10 @@ use exactly the normalized pair and the finite charts on its two
 covers. The [one-step argument](../../CombUnipotent/Howe/CenterStep.lean)
 handles both signs. The predicate
 [AlongCenters](../../CombUnipotent/Howe/CenterSeries.lean) requires
-a choice of triangular realizations, simultaneous coefficients
-and image containment along the deletions of one painting.
-The comparisons hold on normalized charts with the single-group index data below.
-All choices of the full tower and all its
+triangular realizations, simultaneous coefficients and image
+containment along the deletions of one painting. The
+[native history](../../CombUnipotent/Howe/HarishNative.lean) constructs
+them for each adapted final basis. All choices of the full tower and all its
 [open quotients](../../CombUnipotent/Howe/CenterQuotient.lean)
 then have the indicated character, even if zero.
 
@@ -1141,14 +1246,183 @@ other orthogonal component even in the plane.
 therefore applies on all six signatures. [Both actual actions](../../CombUnipotent/Howe/CenterRealTransfer.lean)
 give the parameter criterion of [#173](https://github.com/jiajunma/unipotentrepn/issues/173),
 including the source transpose. [The history theorem](../../CombUnipotent/Howe/CenterNormalized.lean)
-uses the exact deletion inequality. [The integral application](../../CombUnipotent/Howe/CenterApplication.lean)
+uses the exact deletion inequality.
+
+[The group catalog](../../CombUnipotent/Theory/GoodOscillatorCatalog.lean)
+retains the general single-group realization `AtGroup`.
+Its `MatrixModel` specifies the triangular subspaces, the
+diagonal coordinates and the half sum of the positive roots of
+that group. A triangular decomposition in arbitrary coordinates
+would leave the parameter convention undetermined. In particular
+the catalog has no reference to the action of one center in the
+oscillator of another group.
+
+For [one theta step](../../CombUnipotent/Howe/CenterAtStage.lean) use
+the two single-group presentations with their actual isometry
+actions and the standard vacuum lines. Every compatible frame has
+the prescribed transfer. [Lemma 10.7](../../CombUnipotent/Howe/CenterStageCharacter.lean)
+constructs both infinitesimal actions and proves the character of
+the whole step including both signs. It allows the zero representation.
+[The painted stages](../../CombUnipotent/Theory/GoodIntegralActualBase.lean)
+have the two presentations by the indexed comparison. The selected
+doubled family gives the vacuum lines on that same oscillator.
+
+[The integral application](../../CombUnipotent/Howe/CenterApplication.lean)
 still requires the smooth atlas, the catalog with matrix normalization,
-wall and cycle data and other registered assumptions. No comparison
-of central operators is an input there. Its registry has an empty
-full-lift list. The old proof of the equivalence and the integral
-callers still project the field internally. The unconditional
-single-group construction and the remaining registry migration are
-separate obligations.
+wall and cycle data and other registered assumptions. The class has
+no transfer projection. The full-lift list indexes the histories
+and keeps the assigned oscillator in the recursion. The [native tower](https://github.com/jiajunma/unipotentrepn/issues/491)
+uses predetermined covers at each signature.
+
+### Transport to the native tower
+
+For two adapted bases the [change of space](../../CombUnipotent/Howe/CenterSpaceChange.lean)
+preserves every matrix entry. [Conjugation](../../CombUnipotent/Howe/CenterAlgebraChange.lean)
+on the full isometry groups in both directions identifies the invariants.
+The [two triangular evaluations](../../CombUnipotent/Howe/CenterTriangleTransport.lean)
+pull back along the inverse algebra map. Their diagonal weights
+use the [same two blocks](../../CombUnipotent/Howe/CenterMatrixTransport.lean)
+and the same shifts. The real groups may have different presentations.
+[The signature comparison](../../CombUnipotent/Howe/CenterChartCatalog.lean)
+keeps each center index and its entire value function. This uses the
+[adapted basis of the standard group](../../CombUnipotent/Theory/JAMSAdaptedExistence.lean).
+
+[The induction](../../CombUnipotent/Howe/CenterTower.lean) now proves
+the central character for every full row, its open quotients and the
+iterated rows. In [catalog coordinates](../../CombUnipotent/Howe/CenterIndexedHistory.lean)
+these are the original half-neutral scalars acting through the
+chosen algebra isomorphism. The argument applies to zero output.
+The [matrix construction](../../CombUnipotent/Howe/HarishNative.lean)
+below supplies those single-group models for the native tower.
+
+[The realization of the full row](../../CombUnipotent/Howe/CenterNativeProjection.lean)
+uses the unique compact-finite action of [#348](https://github.com/jiajunma/unipotentrepn/issues/348).
+Thus [the same projection as in 10.9](../../CombUnipotent/Howe/CenterIndexedProjection.lean)
+requires the PBW lower bound at the terminal catalog equations and the
+geometric point test. For two rows in type D*, balanced D and the
+specified adjacent metaplectic range the point theorem applies directly.
+The lower bound of [#386](https://github.com/jiajunma/unipotentrepn/issues/386)
+remains a hypothesis in all three cases.
+
+### Separation of central elements
+
+For [#529](https://github.com/jiajunma/unipotentrepn/issues/529) use
+the [ordinary highest coefficient](../../CombUnipotent/Annihilator/HighestCoefficient.lean)
+at every complex weight. To prove injectivity, [take its leading term](../../CombUnipotent/Howe/SymbolCartan.lean)
+on each Cartan line. [The regular tangent calculation](../../CombUnipotent/Howe/SymbolRegular.lean)
+and [interpolation](../../CombUnipotent/Howe/SymbolInterpolation.lean)
+give every linear form to the required power. Recover ordered words by
+[polarization](../../CombUnipotent/Howe/SymbolPolarization.lean).
+[The resulting separation theorem](../../CombUnipotent/Howe/SymbolSeparation.lean)
+applies to the ordinary center before taking component invariants.
+[Issue #536](https://github.com/jiajunma/unipotentrepn/issues/536)
+concerns the signed spectral coordinates on the invariant center.
+
+## Opposite projections for one classical group
+
+For [#536](https://github.com/jiajunma/unipotentrepn/issues/536)
+the [Cartan probes](../../CombUnipotent/Howe/SignedCartan.lean)
+read every complex weight. A trace pairing gives the actual
+[coroot entries](../../CombUnipotent/Howe/SignedCoroot.lean).
+The exchange of the two middle basis vectors
+[transports the highest weight relations](../../CombUnipotent/Howe/SignedOuter.lean)
+even for the two-dimensional orthogonal form. Thus the
+[full invariant evaluations](../../CombUnipotent/Howe/SignedSquares.lean)
+at arbitrary complex parameters descend to multisets of squares.
+
+For [#548](https://github.com/jiajunma/unipotentrepn/issues/548)
+the [highest coefficient](../../CombUnipotent/Howe/HarishLeft.lean)
+also has the left Cartan and lower multiplication formulas.
+Conjugating by the Gram matrix gives the
+[opposite evaluation](../../CombUnipotent/Howe/HarishEvaluations.lean).
+[Both formulas](../../CombUnipotent/Howe/HarishCharacter.lean)
+hold with the first orthogonal half and the second symplectic half.
+These are statements on the matrix enveloping algebra.
+
+## The invariant kernel on the full smooth tower
+
+[Column coordinates](../../CombUnipotent/Howe/HarishColumns.lean)
+identify skew maps and transport [every complex isometry](../../CombUnipotent/Howe/HarishGroup.lean).
+This gives the [standard charts and character](../../CombUnipotent/Howe/HarishNative.lean)
+of [#548](https://github.com/jiajunma/unipotentrepn/issues/548) for
+the native real groups. The last basis is arbitrary.
+
+For [#563](https://github.com/jiajunma/unipotentrepn/issues/563)
+the [weak derivative test](../../CombUnipotent/Howe/HarishDerived.lean)
+uses every defining path on the original representation. The
+[half-neutral evaluation](../../CombUnipotent/Howe/HarishNeutral.lean)
+and [annihilation statement](../../CombUnipotent/Howe/HarishLift.lean)
+therefore use the differential of the paper. They hold on zero
+outputs too. They concern the invariant central kernel.
+For the greatest stable two-sided ideal see the dimension argument below.
+
+The [projection equations](../../CombUnipotent/Howe/HarishEquations.lean)
+are precisely its inverse image in the enveloping algebra of skew maps.
+The [projection and metric theorems](../../CombUnipotent/Howe/HarishProjection.lean)
+still need the lower bound of [#386](https://github.com/jiajunma/unipotentrepn/issues/386).
+For a general step they also use the marked point test of
+[#368](https://github.com/jiajunma/unipotentrepn/issues/368).
+
+## From the invariant kernel to the stable ideal
+
+For [#575](https://github.com/jiajunma/unipotentrepn/issues/575)
+[intersection with all isometric translates](../../CombUnipotent/Howe/CoreDimension.lean)
+preserves PBW variety dimension. The [minimum dimension](../../CombUnipotent/Howe/CoreIntrinsic.lean)
+over all proper quotients at the invariant character is attained by the
+greatest stable ideal of (2.1). Thus a single inequality suffices for
+the [projection theorem](../../CombUnipotent/Howe/CoreProjection.lean).
+
+For [#583](https://github.com/jiajunma/unipotentrepn/issues/583)
+the [annihilator on compact-finite vectors](../../CombUnipotent/Howe/CoreFibre.lean)
+is the original smooth annihilator. The graded support gives its
+[upper dimension bound](../../CombUnipotent/Howe/CoreSupport.lean).
+Under the single lower estimate, every prime above this annihilator
+is maximal. The [finite intersection argument](../../CombUnipotent/Howe/CoreMaximal.lean)
+then yields a [vanishing power](../../CombUnipotent/Howe/CorePower.lean).
+[Covariance](../../CombUnipotent/Howe/CoreMotion.lean) lets us remove
+the power on a topologically simple action.
+
+The [conditional Lemma 10.8](../../CombUnipotent/Howe/CoreLemma.lean)
+and [tower applications](../../CombUnipotent/Howe/CoreLifts.lean)
+use the given marked cycle bound. On a nonempty smooth lift or a
+quotient the upper estimate supplies that bound. The lower dimension
+calculation in [#386](https://github.com/jiajunma/unipotentrepn/issues/386)
+and the general recovery of all marked points in
+[#368](https://github.com/jiajunma/unipotentrepn/issues/368) remain open.
+
+## The actual packet on a smooth quotient
+
+For [#606](https://github.com/jiajunma/unipotentrepn/issues/606)
+[the original action](../../CombUnipotent/Howe/PacketAction.lean)
+is used in all clauses of
+[the packet predicate](../../CombUnipotent/Theory/JAMSPacket.lean).
+The central kernel, smoothness and the genuine condition pass to each
+simple open quotient. Membership follows under the dimension bound.
+For [the zero orbit](../../CombUnipotent/Howe/PacketZero.lean)
+the inequality and the full conclusion are unconditional. The first
+metaplectic row has a different orbit, treated in
+[#608](https://github.com/jiajunma/unipotentrepn/issues/608).
+The converse, accounting for all special representations, remains in
+[#322](https://github.com/jiajunma/unipotentrepn/issues/322).
+
+## The first metaplectic ideal
+
+For [#608](https://github.com/jiajunma/unipotentrepn/issues/608) an
+[even product of Weyl operators](../../CombUnipotent/Howe/EvenSandwich.lean)
+lets [successive pairs of commutators](../../CombUnipotent/Howe/EvenSimple.lean)
+stay in the given ideal. This proves [maximality for a line](../../CombUnipotent/Howe/EvenLine.lean).
+The [operator comparison](../../CombUnipotent/Howe/EvenQuotient.lean)
+works at every nonempty smooth step with both character twists.
+It gives [the exact ideal](../../CombUnipotent/Howe/EvenIdeal.lean)
+when the source has dimension one.
+
+[One marked point](../../CombUnipotent/Howe/PacketSupport.lean)
+in a module killed by the stable ideal detects its whole stratum.
+The resulting [one-row packet theorem](../../CombUnipotent/Howe/PacketFirst.lean)
+uses the independent cycle calculation [#361](https://github.com/jiajunma/unipotentrepn/issues/361).
+The general estimate of [#386](https://github.com/jiajunma/unipotentrepn/issues/386)
+remains open. The one-row calculation supplies both special membership
+and unitarity for the constructed rows. Exhaustion remains separate.
 
 ## Auxiliary scalar problems on split targets
 

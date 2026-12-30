@@ -1,0 +1,628 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=21mm,vmargin=21mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Counting in type D: the Cartan stabilizer and the wall multiplicity}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\newcommand{\sg}{\mathrm{sgn}}
+\newcommand{\psg}{\overline{\mathrm{sgn}}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\AV}{\operatorname{AV}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\Unip}{\operatorname{Unip}}
+\newcommand{\PBP}{\operatorname{PBP}}
+\newcommand{\PP}{\operatorname{PP}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bo}{\boxtimes}
+\newcommand{\la}{\lambda}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\begin{center}
+{\Large\bfseries Counting in type \(D\)}\\[3pt]
+{\large The Cartan stabilizer and the wall multiplicity}
+\end{center}
+\noindent
+We use the numbering of Barbasch--Ma--Sun--Zhu,
+\href{https://doi.org/10.4171/JEMS/1609}{\emph{Counting and reduction}, JEMS}.
+The corresponding references in
+\href{https://arxiv.org/abs/2205.05266v4}{version 4} are (3.23)--(3.25)
+for (3.13)--(3.15) and p.~53 for Proposition 8.2 on p.~73. We take the full determinant-one group \(G=\SO(p,q)\),
+\(p+q\) even, and \(\nu=\check h/2\) as in Lemma 6.6.
+
+\paragraph{Correction.}
+In the \(D\) row of Proposition 8.2 replace \(W'_c\) by \(W_c\).
+Write \(B_j=W_j\) for signed permutations, \(D_j=W'_j=\ker\eps_j\)
+for even signed permutations, where \(\eps_j\) is the product of the
+coordinate signs. Write \(\psg\) for the ordinary permutation sign.
+All groups in rank zero are trivial. For the good part \(G_g=\SO(p_g,q_g)\) let
+\(g=n_g=(p_g+q_g)/2\). The corrected formula is
+\begin{align}
+ C_g&=\Coh_{\Lambda_g}(K(G_g))
+   \simeq\bigoplus_{\substack{2t+c+d+2r=p_g\\2t+c+d+2s=q_g}}
+   \Res^{B_g}_{D_g}\Ind_{K_g}^{B_g}\chi_g ,
+ \label{eq:correct}\\
+ K_g&=H_t\times B_s\times B_r\times B_c\times B_d,\qquad
+ \chi_g=\eta\bo\psg_s\bo\psg_r\bo\one\bo\one .\notag
+\end{align}
+All indices are nonnegative. The determinant condition joins the blocks.
+For \(c>0\) the printed term adds a whole summand with character
+\(\chi_g\eps_c\). We derive \eqref{eq:correct} first. We then prove (3.14)
+on the required orbit range independently of Proposition 3.33, and
+deduce the unchanged type \(D\) formula in Theorem 2.27.
+
+\section{Cartans and the two Weyl groups}
+Let \(b=n_b\) be half the total size of the even rows of the dual
+partition. Put \(p_g=p-b,\ q_g=q-b\). By (6.13) and \S6.3,
+\[
+ \Lambda=\la_*+\Z^{b+g},\qquad
+ \la_*=\big((\tfrac12)^b,0^g\big),\qquad
+ W_\Lambda=(B_b\times B_g)\cap D_{b+g},\quad
+ W_0=W(\Lambda)=D_b\times D_g .
+\]
+Indeed, signs preserve the two residue classes, but an integral root
+\(\pm e_i\pm e_j\) must have both indices in the same class.
+Theorem 4.5 uses \(W_\Lambda\). The wall calculation uses \(W_0\).
+
+\paragraph{Cartans up to the full orthogonal group.}
+On the complex standard module a Cartan has distinct weight lines
+in opposite pairs, paired by the symmetric form. Real conjugation on
+these pairs has three possibilities. It fixes the two lines separately
+(a split plane), exchanges them (a definite plane of either sign), or
+interchanges two opposite pairs (a four-space of signature \((2,2)\)).
+In the last case a line and its conjugate span a real-defined isotropic
+plane. Choosing dual vectors in opposite lines, normalizing their pairing
+and using conjugates on the partner lines gives an isometry to the
+corresponding standard block. On a definite plane the sign of the
+pairing with the conjugate is the sole invariant. This gives the Cartan
+classification needed here, including existence by orthogonal direct sum.
+
+The centralizer is diagonal in the weight lines with reciprocal opposite
+entries. In coordinates \(z,\bar z^{-1}\) on a complex pair, its real points
+and the normalizer quotient in the full orthogonal group are respectively
+\[
+ T=(\C^\times)^{T_0}\times\SO(2)^{s+r}\times(\R^\times)^A,\qquad
+ H_{T_0}\times B_s\times B_r\times B_A .
+\]
+Here \(T_0\) counts complex pairs, \(s,r\) negative and positive compact
+planes, and \(A\) split planes. A normalizer permutes weight lines,
+commutes with conjugation and preserves the signs of definite planes.
+Conversely the block permutations, exchanges within a complex pair,
+simultaneous inversions on that pair, and single inversions on definite
+or split planes all act by real isometries in the normalized bases.
+This gives exactly the displayed quotient, with \(H_{T_0}\) as in (8.1).
+A permutation of opposite pairs has determinant one, diagonal factors
+cancel, and exchanging the lines in one opposite pair contributes \(-1\).
+Thus the determinant is the product of signs over \emph{all} coordinates.
+
+\newpage
+\paragraph{Parameters.}
+Temporarily allow both orientations of a signed coordinate frame \(\xi\)
+and divide by the full orthogonal group. For positive rank this gives
+the same parameter set as oriented frames modulo \(G\). Every class has
+an oriented representative and an isometry between oriented frames has
+determinant one. The extra signed permutations act by the same rule (4.5)
+on this enlarged description. The difference of the shifts (4.2) for
+different positive systems is a sum of integral roots. Hence this rule
+makes sense, composes by cancellation of the shifts and restricts to the
+given action of \(W_\Lambda\).
+
+By Definition 4.2 it suffices to give \(\Gamma_{\la_*}\) with differential
+\(\xi\la_*+\delta(\xi)\), then translate by \(\xi(\Z^{b+g})\).
+The shift is integral on every compact circle. On the compact coordinates
+the imaginary system is \(D_{s+r}\), whose half-sum has integral entries,
+and the compact correction is integral. On a complex pair the imaginary
+root is \(\pm(e_i+e_j)\), with restriction of weight \(\pm2\) on the circle.
+Consequently no half-integral slot can be compact, and a complex pair
+contains either two half-integral slots or none. These conditions also
+suffice since there are no periods on the positive real factors.
+
+Write \(T_0=u+t\) with \(u\) half-integral pairs and \(t\) integral pairs,
+and \(A=a+c+d\) with \(a\) half-integral split slots. Then \(2u+a=b\),
+and the two signature equations in \eqref{eq:correct} follow. In particular,
+if \(\min(p,q)<b\) there are no parameters. Otherwise these assignments
+exist for every tuple satisfying the equations.
+
+On the identity component the differential determines the character.
+The remaining freedom is a character of the component group
+\(\{\pm1\}^A\). Imaginary roots are trivial on its split sign matrices.
+At an integral split slot the cross action thus permutes the characters
+without changing their signs. There are \(c\) trivial and \(d\) nontrivial
+characters. At a half-integral split slot inversion changes \(1/2\) by
+\(-1\) in (4.5), toggling the character. We can make all \(a\) of these
+characters trivial, leaving just \(\sym_a\) on these slots.
+
+\paragraph{Orbit and sign.}
+For a fixed tuple the block permutations above match the assigned slots.
+Two frames with the same assignment differ by \(B_b\times B_g\).
+Thus there is one orbit under that group. Its stabilizer is \(K_b\times K_g\)
+with \(K_b=H_u\times\sym_a\). Indeed the real normalizer must preserve the
+assignment and the component character under the action just computed.
+On the identity component equality follows from the differential.
+The character of (4.6) on the actual stabilizer extends to
+\(\chi_b\bo\chi_g\) with \(\chi_b=\eta\bo\one\). On complex pairs the
+ordinary exchange preserves \(e_i+e_j\) and simultaneous inversion negates
+it, giving \(\eta\). On compact coordinates the pair \(e_i\pm e_j\),
+\(i<j\), contributes a negative product of orientation signs exactly
+when the permutation reverses the order of \(i,j\). There are no
+imaginary roots involving a split slot. This proves the character formula
+also in the opposite orientation by transporting the positive system.
+
+\paragraph{Restriction and the error term.}
+Put \(B=B_b\times B_g,\ K=K_b\times K_g,\ \chi=\chi_b\bo\chi_g\).
+Within this orbit Theorem 4.5 gives exactly
+\[
+ \bigoplus_{x\in W_\Lambda\backslash B/K}
+ \Ind_{W_\Lambda\cap xKx^{-1}}^{W_\Lambda}{}^x\chi
+ \simeq \Res^B_{W_\Lambda}\Ind_K^B\chi
+\]
+by Mackey restriction, with each character restricted to the intersection.
+If \(s+r+c+d>0\), an odd inversion belongs to \(K\) and there is one
+double coset. Otherwise \(K\subset W_\Lambda\) and there are two for
+\(b+g>0\). In particular, when \(b=0\) and every coordinate belongs to a
+complex pair, both orientations occur. Rank zero has a single term.
+
+This proves \eqref{eq:correct} at \(b=0\). In general restriction further
+to \(W_0\) separates the two factors. The result is \(C_b\bo C_g\) with
+\begin{equation}
+ C_b=\bigoplus_{2u+a=b}
+ \Res^{B_b}_{D_b}\Ind_{H_u\times\sym_a}^{B_b}(\eta\bo\one).
+ \label{eq:bad}
+\end{equation}
+This recovers precisely the part of Proposition 8.1 and Corollary 6.15
+needed here, directly from the parameter formula.
+
+\newpage
+\paragraph{What the printed induction adds.}
+For \(c>0\) let \(K'_g\) replace \(B_c\) in \(K_g\) by \(D_c\).
+It is the kernel of the nontrivial character \(\eps_c\) on \(K_g\).
+Induction in stages gives
+\[
+ \Ind_{K'_g}^{B_g}(\chi_g|_{K'_g})
+ \simeq \Ind_{K_g}^{B_g}\chi_g
+     \ \oplus\ \Ind_{K_g}^{B_g}(\chi_g\eps_c).
+\]
+Restriction to \(D_g\) retains both summands. If another block admits an
+odd inversion, an odd inversion in each of the two blocks together lies
+in the stabilizer in \(D_g\) and is lost by imposing evenness on \(B_c\).
+If no other block admits one, the stabilizer in \(D_g\) is already
+\(K'_g\), but inducing from it to \(B_g\) and restricting back adds a
+second orbit. For \(c=0\) the two formulas agree.
+
+\section{Which terms survive at the wall?}
+Set \(W=D_{b+g}\), \(P=W_\nu\), \(S=\AV(I_\nu)=\overline{\OO_\nu}\)
+and \(d_\sigma=\dim\sigma^P\) for \(\sigma\in\Irr(W_0)\).
+We will prove
+\begin{equation}
+ \sigma\in\Irr_S(W_0)\quad\Longrightarrow\quad d_\sigma\le1 .
+ \label{eq:wall}
+\end{equation}
+The set on the left is that of Definition 3.31. One cannot drop it in
+passing from Theorem 5.3 to a sum over the support.
+
+\paragraph{Orbit cutoff.}
+Use \(\mathbf a\) for Lusztig's invariant, constant on a two-sided family
+\(F\), and \(b_{\rm sym}\) for the first symmetric degree called \(a\)
+in \S3.6. They agree on the special member of \(F\). We claim that
+for \(d_\sigma>0\),
+\begin{equation}
+ \sigma\in\Irr_S(W_0)\quad\Longleftrightarrow\quad
+ \mathbf a(\sigma)=\max_{d_\rho>0}\mathbf a(\rho).
+ \label{eq:cutoff}
+\end{equation}
+
+Indeed, the dimension of the right \(P\)-fixed space in the double cell
+subquotient \(X_F\) of highest weight coherent families is
+\([W:W_0]\sum_{\rho\in F}\dim(\rho)d_\rho\) by Proposition 3.22(c).
+It equals the number of basal elements in the cell with nonzero value at
+\(\nu\). To see this, take \(P\)-coinvariants, of the same dimension by
+averaging. By Lemmas 3.13 and 3.15 each vanishing basal element is negated
+by some simple reflection of \(P\), hence dies in coinvariants. The other
+elements evaluate to distinct irreducible highest weight classes. In each
+coset \(wP\) exactly one representative sends all positive roots of \(P\)
+to negative roots, since the signs induced by \(w\) specify a chamber of
+the subsystem. These are precisely the nonvanishing representatives.
+Evaluation is \(P\)-invariant. Extracting the corresponding irreducible
+coordinates therefore separates the surviving elements even on \(X_F\),
+since these functionals vanish on the other cells in the filtration.
+
+By Corollary 3.17 some such value has annihilator \(I_\nu\).
+Every nonzero value has a primitive annihilator contained in the unique
+maximal ideal \(I_\nu\) at this infinitesimal character. Hence every
+family with a nonzero \(d_\rho\) has orbit closure containing \(S\), by
+Proposition 3.26. Its dimension is \(2(|\Delta^+|-\mathbf a(F))\)
+by (3.10) applied to the special member. These closures are irreducible.
+Containment is equality precisely at the minimum dimension, proving
+\eqref{eq:cutoff} even when the ambient Weyl group is larger than \(W_0\).
+
+\paragraph{Two parabolic subgroups.}
+List the odd rows of the dual partition in decreasing order as
+\(2u_1+1,2v_1+1,\ldots,2u_k+1,2v_k+1\), and its even rows in equal
+pairs \((2a_i,2a_i)\), \(a_1\ge a_2\ge\cdots>0\).
+Even rows occur in pairs by the orthogonal partition condition.
+The total size is even, so the number of odd rows is even. The weights of a row of length \(d\)
+are \((d-1)/2,(d-3)/2,\ldots,(1-d)/2\). Taking one coordinate from
+each opposite pair gives \(k\) zeros and, for \(j\ge1\), multiplicities
+\[
+ m_j=\#\{i:u_i\ge j\}+\#\{i:v_i\ge j\}\quad\text{at }j,\qquad
+ m'_j=2\#\{i:a_i\ge j\}\quad\text{at }j-\tfrac12
+\]
+in absolute value. After changing coordinate signs, the factors of
+\(P\) on \(g,b\) slots are \(D_k\times\prod_j\sym_{m_j}\) and
+\(\prod_j\sym_{m'_j}\), respectively. An odd change of signs can
+exchange the two constituents of a split label. We keep track of it below.
+
+\newpage
+\section{A strip calculation of the fixed spaces}
+Consider either block of size \(n\). Denote its zero count by \(k\)
+(\(k=0\) on the half-integral block) and its positive level sizes by
+\(m_j\), using \(m'_j\) on that block. Put
+\(\widehat P=B_k\times\prod_j\sym_{m_j}\) and \(P_n=\widehat P\cap D_n\).
+Write \(E(L,R)\) for the \(B_n\)-module labelled by an ordered
+bipartition, in the convention \(E((n),\varnothing)=\one\).
+
+Let \(M(L,R)\) count chains starting at \(((k),\varnothing)\) and
+ending at \((L,R)\), adding at step \(j\) a horizontal strip on each
+side of total size \(m_j\). A horizontal strip adds at most one box per
+column. By (8.10),
+\(\Ind_{\sym_m}^{B_m}\one=\bigoplus_{h=0}^m E((h),(m-h))\).
+Induction in stages and Pieri on the two sides give
+\(M(L,R)=\dim E(L,R)^{\widehat P}\). Indeed, sorting coordinates
+by the two characters of each sign factor reduces the induction
+to ordinary symmetric group induction on each side. Thus
+\begin{equation}
+ \dim E(L,R)^{P_n}=M(L,R)+\one_{k>0} M(R,L).
+ \label{eq:orders}
+\end{equation}
+For \(k>0\) the quotient has order two and twisting by \(\eps_n\)
+exchanges \(L,R\). For \(k=0\) the groups coincide. Off the diagonal
+restriction to \(D_n\) identifies the two orders. On a nonempty diagonal
+\eqref{eq:orders} counts the two constituents \emph{together}.
+The empty block contributes the trivial module once.
+
+\paragraph{The extremal chains.}
+Take \(N>n\) and pad with zeros. For each intermediate pair form the
+multiset \(Z\) with two strictly decreasing rows of entries
+\[
+ Z^L_i=c_i(L)+N-i,\qquad Z^R_i=c_i(R)+N-i\qquad (1\le i\le N),
+\]
+where \(c_i\) denotes column height. Let \(Y\) use row lengths in place
+of column heights. Let \(Z^0\) correspond to two empty partitions and
+put \(A(U)=\sum_{\ell=1}^{2N}(\ell-1)(U^\downarrow_\ell-Z^{0,\downarrow}_\ell)\)
+with decreasing rearrangement. For any constituent \(\rho\) on restriction,
+the defect-zero symbol formula gives
+\begin{equation}
+ \mathbf a(\rho)=A(Y),\qquad
+ \mathbf a(\rho\otimes\sg_{D_n})=A(Z).
+ \label{eq:symbol}
+\end{equation}
+Here tensoring by permutation sign transposes both diagrams.
+See \href{https://arxiv.org/abs/1205.3762}{Geck--Iancu}, Definition 3.8,
+Proposition 7.2 and Example 8.6, with parameters \((1,0)\), and
+\href{https://arxiv.org/abs/math/0404510}{Geck}, \S6.5 and Lemma 6.6.
+In the extension by a length-zero involution the two cosets have the
+same \(\mathbf a\)-values as their \(D_n\) parts, so the formula applies
+to both split constituents. This argument includes
+\(D_2=A_1\times A_1\), with factors exchanged. For \(n\le1\)
+both invariants are zero.
+
+At a step of size \(m\) one raises \(m\) distinct entries of \(Z\) by one.
+Raise the \(m\) largest, breaking a tie at the boundary either way.
+This is legal since in each row one raises a prefix. The sum of the
+largest \(h\) entries can increase by at most \(\min(h,m)\) under any
+choice. The stated rule attains the bound for every \(h\).
+If a strictly smaller entry is chosen in place of a larger one, the
+bound for \(h=m\) is missed and can never be recovered. Indeed equality
+there requires that the \(m\) raised entries already have maximal sum.
+Thus the final multiset for the stated rule dominates every other one,
+strictly for every departure from the rule.
+
+For fixed total, \(A\) decreases strictly under strict dominance, by
+summing prefix sums. Transposition reverses dominance here. In fact
+\(Y\) is the complement of \(2N-1-Z\) in two copies of
+\(\{0,\ldots,2N-1\}\), by reading the horizontal and vertical steps
+of the two diagram boundaries in the \(N\)-square. Thus
+\[
+ \sum_{y\in Y}(y-t)_+
+ =2\sum_{i=0}^{2N-1}(i-t)_+
+     -\sum_{z\in Z}(2N-1-t-z)_+ .
+\]
+Dominance is equivalent to all the corresponding inequalities for
+\(\sum(z-t)_+\), since this function is the maximum of the prefix
+sums minus \(ht\), and the \(h\)-th prefix sum is the minimum of the
+function plus \(ht\). For equal totals the same inequalities hold for
+\(\sum(t-z)_+\). Complementation is reversible, proving strictness too.
+Consequently the rule maximizes \(\mathbf a(\rho)\) and minimizes
+\(\mathbf a(\rho\otimes\sg)\) simultaneously.
+
+\newpage
+\paragraph{Truncated induction.}
+The minimum of \(\mathbf a(\rho\otimes\sg)\) is \(k(k-1)+\sum_j\binom{m_j}{2}\).
+Indeed \(A\) is the sum of all pairwise minima less its empty value.
+The initial \(k\) raised left entries increase that sum by
+\(\sum_{i=1}^k 2(i-1)\), counting the strictly higher entries of the
+empty symbol for each one. In each later step only pairs of raised
+entries gain one. This minimum equals the number
+of positive roots of \(P_n\), the \(\mathbf a\)-value of its sign.
+By Frobenius reciprocity the multiplicity of \(\rho\otimes\sg_{D_n}\)
+in sign induction is \(\dim\rho^{P_n}\). Uppercase \(J\) keeps exactly
+the constituents at that minimum. Twisting back therefore keeps the
+extremal chains with the multiplicities in \eqref{eq:orders}.
+This identifies the support in Definition 3.34 independently of (3.13).
+
+\paragraph{Uniqueness for an ordered endpoint.}
+During such a chain strict inequalities persist. An initial tie can
+separate only in the order visible at the end. Order the labelled
+entries by decreasing final value, resolving permanent ties arbitrarily.
+Every step necessarily raises the first \(m_j\) entries in that order,
+since a tie cut by a step separates permanently. Thus an ordered endpoint
+of maximal \(\mathbf a\) has just one chain whenever it occurs.
+
+\section{The two blocks and equation (3.14)}
+The invariants \(\mathbf a\) add and the dimensions of fixed spaces
+multiply on the two factors of \(W_0\). Hence \eqref{eq:cutoff} requires
+the extremal rule in each nonempty block separately.
+
+\paragraph{Integral block, \(k>0\).}
+Initially \(Z^L_1>Z^R_1\) since the left diagram starts with a row of
+length \(k\). This persists, so the reversed ordered pair cannot occur.
+Indeed its symbol would have the same multiset, forcing its chain to be
+extremal too. Thus only one term in \eqref{eq:orders} contributes.
+More explicitly, the first \(2k\) slots in decreasing order are
+\[
+ L_1,\ \{R_1,L_2\},\ \ldots,\ \{R_{k-1},L_k\},\ R_k .
+\]
+Braces mark ties. Later slots are untouched since \(m_j\le2k\).
+The total increments in order are \(u_1,v_1,\ldots,u_k,v_k\), since
+the increment in position \(h\) is \(\#\{j:m_j\ge h\}\).
+Interchanging \(v_i,u_{i+1}\) independently when \(v_i>u_{i+1}\)
+therefore gives exactly all distinct endpoints. Each is obtained by
+using the chosen order at every step. These choices are the subsets
+\(\wp\subseteq\PP_D(\check\OO_g)\) of Definition 2.21. Writing primed
+letters for the resulting entries gives precisely the labels of \S8.3,
+\begin{equation}
+ c_i(L)=u'_i+1,\qquad c_i(R)=v'_i\qquad(1\le i\le k).
+ \label{eq:labels}
+\end{equation}
+In particular \(c_i(L)>c_i(R)\) throughout this range. The last odd row
+is paired with zero in the paper and creates no choice.
+
+\paragraph{Half-integral block, \(b>0\).}
+Here \(k=0\) initially and all level sizes \(m'_j\) are even. The two
+equal entries at each position are always raised together. The only
+endpoint is \(E(\la,\la)\) with \(c_i(\la)=a_i\). Its \emph{total} fixed
+dimension is one by \eqref{eq:orders}. Exactly one of the two \(D_b\)
+constituents has that line.
+
+For clarity, put \(f=b/2\). In the usual model for \(E(\la,\la)\) the
+summand for a subset \(U\) of \(f\) slots is
+\(S^\la(U^c)\otimes S^\la(U)\), where \(S^\la\) is the Specht module
+and the sign subgroup acts by the product of signs on \(U\).
+Exchanging the halves gives an involution \(J_0\) commuting with \(D_b\)
+and anticommuting with each single sign change. For positive coordinates
+the fixed line is supported on subsets taking \(m'_j/2\) slots per level,
+as the unique chain adds this many boxes on each side. The group
+\(\prod_j\sym_{m'_j}\) acts transitively on these subsets. At one subset
+the line is a tensor of two identical fixed lines for the two Young
+subgroups, each one-dimensional by the same Pieri rule. A blockwise
+exchange of the halves identifies the factors, so \(J_0\) acts by \(+1\).
+With \(\ell\) negative coordinates the eigenvalue is \((-1)^\ell\).
+
+This proves \eqref{eq:wall} and the multiplicity-free decomposition
+(3.13) for \(\nu=\check h/2\) in type \(D\), including empty factors.
+
+\newpage
+\section{From the corrected module to the count}
+For \(\SO(p,q)\) Corollary 4.24 applies since the group is linear and
+\(W_0\) has only classical factors. Thus Theorem 5.3 is an equality.
+The identification \(\Irr_{\nu,S}(G)=\Irr_{I_\nu}(G)\) of \S2.2 uses
+the strict dimension drop for proper inclusions of primitive ideals
+(Borho--Kraft, as in Lemma 3.29). Surjectivity in Theorem 4.1 and
+Lemma 4.7 realize each irreducible at \(\nu\) as a nonzero basal value.
+By Lemma 4.6 and Corollary 3.17 its annihilator is primitive and contained
+in \(I_\nu\), so the bound \(S\) forces equality. By \eqref{eq:cutoff} and \eqref{eq:wall}
+we obtain (7.1) with precisely the labels found above. Writing
+\(\tau_b\) for the selected half-integral constituent and
+\(\tau_\wp=E(L,R)|_{D_g}\) for \eqref{eq:labels}, this reads
+\[
+ \#\Unip_{\check\OO}(G) =
+ \sum_{\wp\subseteq\PP_D(\check\OO_g)}
+ [\tau_b:C_b]\,[\tau_\wp:C_g] \qquad (p,q\ge b).
+\]
+Use the trivial label in rank zero.
+
+\paragraph{Induction from complex pairs.}
+In \(B_{2t}\) one has
+\(\Ind_{H_t}^{B_{2t}}\eta=\bigoplus_{\delta\vdash t}E(\delta,\delta)\).
+Indeed in the subset model paired inversions again require one slot
+per pair. Thus the two sizes must be \(t,t\). Exchanges inside the
+pairs act transitively on these subsets, leaving the diagonal
+\(\sym_t\) on the chosen summand. Its invariant space in the two Specht
+factors is one-dimensional for equal shapes and zero otherwise, by
+self-duality and Schur's lemma.
+
+\paragraph{The branch convention in (8.3).}
+For \(t=f=b/2>0\) the invariant tensor just found is symmetric, so
+the \(\eta\)-line for the standard \(H_f\) lies in the \(+1\) eigenspace
+of \(J_0\). To fix the names I and II in \S8.3, use for I the constituent
+containing \(\eta\) under the embedding for imaginary differences
+\(e_{2i-1}-e_{2i}\). This replaces the ill-typed induction from
+\(\sym_{2f}\) of a module for \(\sym_f\). Conjugation by \((1,-1)^f\)
+takes the imaginary sums to differences and changes the eigenvalue to
+\((-1)^f\). Thus (8.3) selects I exactly when \(\ell\equiv f\bmod2\).
+Both embeddings give the same induced representation of \(B_{2f}\).
+
+\paragraph{Good part.}
+Apply induction in stages to \eqref{eq:correct}. The two permutation
+signs add vertical strips of sizes \(s,r\) to the left diagram. The two
+trivial characters add horizontal strips of sizes \(c,d\) there. The
+right diagram stays equal to \(\delta\). At \(g>0\) Frobenius reciprocity
+for restriction to \(D_g\) asks for both orders \(E(L,R),E(R,L)\).
+Only \(E(L,R)\) is possible since the right diagram must be contained in
+the left and \(c_1(L)>c_1(R)\).
+Consequently \(R=\delta\) is exactly the common dotted diagram.
+Pieri counts each chain once, in order \(\bullet,s,r,c,d\), which is
+precisely Definitions 2.8 and 2.24. The \(2t\) dots and the four strip
+sizes give (2.13) by the two equations of \eqref{eq:correct}.
+
+\paragraph{Half-integral part.}
+In \eqref{eq:bad} inducing either chosen constituent back to \(B_b\)
+gives \(E(\la,\la)\) once. The symmetric group factor adds a horizontal
+strip on each side of a common \(\delta\), of total size \(a\).
+Both strips must equal \(\la/\delta\). This proves the \(D\) case of the
+multiplicity calculation in Proposition 8.6 with the common dotted
+diagram required also in Definition 8.5. Within a run of columns of
+equal height one may shorten exactly a suffix by one. Different heights
+give independent choices, so this factor is
+\[
+ M_b=\prod_{h\ge1}\big(1+\#\{i:a_i=h\}\big).
+\]
+In particular it is independent of which very even orbit is specified.
+An empty block contributes one in either calculation.
+
+\newpage
+\paragraph{Independence for each signature.}
+We give a direct proof of the \(D\) case of Proposition 10.2.
+For \eqref{eq:labels} put \(A_i=c_i(L)-i\) and \(B_i=c_i(R)-i\)
+for \(1\le i\le k\). Weight the paintings by
+\(x^{r-s}=x^{(p_g-q_g)/2}\). Their generating polynomial is
+\begin{equation}
+ F_\wp(x)=\det[h_{A_i-B_j}]_{i,j=1}^k,\qquad
+ \sum_{m\ge0}h_m z^m=\frac{(1+z)^2}{(1-xz)(1-x^{-1}z)},
+ \quad h_m=0\ (m<0).
+ \label{eq:det}
+\end{equation}
+Indeed transpose both diagrams. For decreasing shifted row lengths
+\(U,V\), the minor of the kernel
+\(\one_{U_i\ge V_j}w^{U_i-V_j}\) is \(w^{\sum(U_i-V_i)}\)
+exactly for \(U_i\ge V_i>U_{i+1}\) (omit the last lower bound), and
+zero otherwise. After factoring the powers it is a staircase of ones
+whose successive rows must start in successive columns. This is the
+horizontal strip rule. The kernel for \(1+wz\) allows differences zero
+or one. Only the identity permutation can contribute, by strict
+decrease, giving the vertical strip rule. Cauchy--Binet for the four
+successive strips now gives \eqref{eq:det}, with weights
+\(x^{-1},x,1,1\). All intermediate indices lie between the extremes
+of the endpoints, so the products may be taken finite.
+
+\paragraph{A primitive pair.}
+There is strict separation between successive groups in
+\[
+ A_1>\{B_1,A_2\}>\cdots>\{B_{k-1},A_k\}>B_k .
+\]
+This follows from \(u_1\ge v_1\ge\cdots\ge u_k\ge v_k\) and the shifts
+by the column indices. A primitive choice just swaps the two entries
+of one group. Take \(w=B_i>v=A_{i+1}\) before the swap.
+The first \(i-1\) columns vanish below row \(i\) and the last
+\(k-i-1\) rows vanish in columns \(1,\ldots,i\), both before and after.
+Expand along those columns and then those rows. All their minors are
+unchanged, leaving rows with indices \(u,v\) and columns with indices \(w,z\), where
+\(u>w>v>z\). The remaining minors before and after are equal,
+\[
+ \begin{vmatrix}h_{u-w}&h_{u-z}\\0&h_{v-z}\end{vmatrix}
+ =
+ \begin{vmatrix}h_{u-v}&h_{u-z}\\h_{w-v}&h_{w-z}\end{vmatrix}.
+\]
+Indeed for \(m>0\) the series in \eqref{eq:det} gives
+\(h_m=(2+x+x^{-1})(x^m-x^{-m})/(x-x^{-1})\), and expansion proves
+the identity. The strict inequalities ensure that no \(h_0\) is
+replaced by this expression. Thus \(F_\wp=F_\varnothing\).
+For \(k\le1\) there is nothing to interchange, with empty determinant one.
+
+Since the sum \(p_g+q_g=2g\) is fixed, the exponent determines the entire
+signature. Summing over the independently chosen primitive pairs gives,
+for \(p,q\ge b\),
+\begin{equation}
+ \boxed{\displaystyle
+ \#\Unip_{\check\OO}(G)=
+ M_b\,2^{\#\PP_D(\check\OO_g)}
+ \#\PBP_{G_g}(\check\OO_g).}
+ \label{eq:count}
+\end{equation}
+For \(\min(p,q)<b\) the count is zero by the Cartan calculation.
+At \(b=0\) this is exactly Theorem 2.27. Thus Corollary 8.7 follows without using any tail recurrence. The bijectivity
+of a parabolic induction map in Theorem 2.20 is a separate assertion.
+
+
+\newpage
+\section{When does the misprint change the count?}
+A larger module need not change the multiplicities in (7.1).
+Here is the exact effect of using the printed \(D\) row in that sum.
+Assume \(p,q\ge b\) and \(k>0\), since otherwise there is no good
+term with \(c>0\). Retain the \emph{original} \(u_i,v_i\) of \S2, put
+\(u_{k+1}=0\), and define
+\[
+ \mathcal I=\bigcup_{i=1}^k\{j\in\Z_{>0}: v_i\le j\le u_i+1\},
+ \qquad e=\one_{\{v_i=u_{i+1}\text{ for every }i\}}.
+\]
+The printed sum is strictly too large exactly when one of the following holds.
+\begin{align*}
+ &v_1=0,\quad u_1=0,\quad p=q,\\
+ &v_1>0,\quad |p-q|/2\le|\mathcal I|-e .
+\end{align*}
+
+\paragraph{The extra strips.}
+The summand with \(\chi_g\eps_c\) puts the nonempty horizontal
+\(c\)-strip on the right. All multiplicities are nonnegative and
+\(M_b>0\), so it suffices to decide existence. In reversed order
+\(E(R,L)\), the dotted shape must lie in \(R\) and differ from \(L\)
+by a horizontal strip. By \eqref{eq:labels} this forces it to equal \(R\)
+and \(u'_i=v'_i\) for all \(i\). Then \(r=s=d=0\), so \(p=q\).
+In ordinary order \(E(L,R)\) one needs a diagram \(\mu\) obtained by
+removing a nonempty horizontal strip from \(R\), and a diagram
+\(\Theta\) obtained by removing a possibly empty horizontal strip from
+\(L\), with \(\Theta/\mu\) built of two successive vertical strips.
+For \(v_1=0\) there is no swap and \(R\) is empty. This leaves only
+the reversed order, possible exactly in the first case above.
+
+Suppose \(v_1>0\). Only rows with a single box of \(\Theta/\mu\)
+contribute to \(r-s\). If there are \(m\) such rows and all others have
+zero or two boxes, every value \(-m,-m+2,\ldots,m\) occurs.
+In the first strip take one box in every double row and the uppermost
+chosen number of single rows. This gives a partition, since within a
+run of equal row lengths of \(\mu\) the double rows come first, followed
+by the single rows. The second strip finishes \(\Theta\).
+
+\paragraph{Upper bound.}
+Without swaps every skew box in column \(i\) lies in the interval
+\([v_i,u_i+1]\). Swapping \(v_i>u_{i+1}\) enlarges the possible
+intervals of columns \(i,i+1\). Any newly possible row outside
+\(\mathcal I\) lies strictly between \(u_{i+1}+1\) and \(v_i\).
+In that range both columns necessarily contain a skew box, since
+\(c_i(\mu)\le u_{i+1}\) and \(c_{i+1}(\Theta)\ge v_i\).
+This argument also works for simultaneous swaps. Hence single rows
+lie in \(\mathcal I\). If \(e=1\), no swaps are possible and the
+columns \(u_i\) over \(v_i\) already give one box in every row up to
+\(u_1\). Removing a nonempty strip from \(R\) makes some such row
+double. Thus \(m\le|\mathcal I|-e\).
+
+\paragraph{Attainment.}
+Use the unswapped label. Start with column heights \(u_i\) for
+\(\Theta\) and \(v_i\) for \(\mu\). Each row has zero or one skew box
+by interlacing. In row \(j\) we may add to \(\Theta\) in a prefix of
+the columns with \(u_i=j-1\) and remove from \(\mu\) in a suffix of the
+columns with \(v_i=j\). These choices preserve the partitions and are
+independent for distinct \(j\). Thus every empty skew row in
+\(\mathcal I\) can be made single. Indeed \(v_i<j\le u_i\)
+would already put a skew box there, so an interval containing an empty
+row must have that row as an endpoint.
+
+If \(e=0\), choose \(i\) with \(v_i>u_{i+1}\). Row \(v_i\) is initially
+empty in the skew diagram, so use a removal there to ensure \(c>0\).
+If \(e=1\), use one removal at \(v_1>0\), sacrificing one single row.
+This realizes \(m=|\mathcal I|-e\). Row \(u_1+1\) is made single by
+an addition only and can be omitted independently, giving \(m-1\).
+The two parities together give the entire stated interval, since the
+fixed total \(2g\) and \(r-s\) determine the signature. The reversed
+order can add only at its midpoint. This proves the criterion.
+
+\end{document}

@@ -46,7 +46,7 @@ theorem differential (δ : FamilyBounds.Differential (S := S) (place F _ same)
 
 theorem scope_iff (D : LocalData) :
     (orbitFrame v ∈ D.orbitFrames S ∧
-      frame s u hd F same h z X (rowAction s u hd F same v w hc) (orbitFrame v) ∈ D.fullLifts _) ↔
+      frame s u hd F same h z X (rowAction s u hd F same v w hc) (orbitFrame v) ∈ D.adaptedLifts _) ↔
       ∃ δ : FamilyBounds.Differential (S := S) (place F _ same) (incoming s u hd F) X,
         RegisteredRow D (make s u hd F X same δ h z) := by
   rw [← GoodDifferential.registered_iff]

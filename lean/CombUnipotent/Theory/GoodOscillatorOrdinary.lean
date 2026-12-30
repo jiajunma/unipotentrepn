@@ -67,6 +67,6 @@ theorem category_iff (u : AtGroup f) : WeakCategory f ↔ f.Smoothness := by
 
 theorem conditions_iff {b : Catalog D M} (u : LieModels b) : Conditions b ↔ Groups b := by
   refine ⟨fun h ↦ h.groups u,fun h ↦ ⟨?_,h.pairs,h.nonzero,h.constants⟩⟩
-  exact fun s z k ↦ (category_iff (u s z k)).mpr (h.smooth s z k)
+  exact fun s z k ↦ (category_iff (u s z k).toAtGroup).mpr (h.smooth s z k)
 
 end BMSZ.Theory.GoodOscillator

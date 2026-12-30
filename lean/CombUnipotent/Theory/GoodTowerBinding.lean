@@ -41,15 +41,14 @@ def bind (W : Tensors T) (C : Charts T) (D : LocalData) : LocalData := {D with
 
 instance boundAssumptions [h : LocalAssumptions D] : LocalAssumptions (W.bind C D) where
   __ := h
-  przebinda r hr := h.przebinda r hr.1
 
 theorem bound_iff :
     RegisteredRow (W.bind C D) t ↔ RegisteredRow D t ∧ W.Assigned C t := by
   constructor
-  · rintro ⟨r,⟨hr,ha⟩,hu⟩
-    exact ⟨⟨r,hr,hu⟩,ha⟩
-  · rintro ⟨⟨r,hr,hu⟩,ha⟩
-    exact ⟨r,⟨hr,ha⟩,hu⟩
+  · rintro ⟨r,⟨⟨hr,ha⟩,hm⟩,hu⟩
+    exact ⟨⟨r,⟨hr,hm⟩,hu⟩,ha⟩
+  · rintro ⟨⟨r,⟨hr,hm⟩,hu⟩,ha⟩
+    exact ⟨r,⟨⟨hr,ha⟩,hm⟩,hu⟩
 
 theorem large [LocalAssumptions D] (r : RegisteredPlan (W.bind C D) L)
     (p : Paint (x :: xs)) (hd : 2 ≤ (L.obj p).sig.dim) :

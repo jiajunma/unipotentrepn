@@ -1438,25 +1438,22 @@ Casselman--Wallach source in the target smooth category.
 
 \begin{theorem}[Joint quotients and central transfer on the combined list]
   \label{thm:hw_combined}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.Transfers, BMSZ.Theory.GoodIntegral.Actual.combined_joint, BMSZ.Theory.GoodIntegral.Actual.remaining, BMSZ.Theory.GoodIntegral.Actual.restrict_remaining, BMSZ.Theory.GoodIntegral.Actual.combined_restore, BMSZ.Theory.GoodIntegral.Actual.combined_iff_real}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.Transfers, BMSZ.Theory.GoodIntegral.Actual.combined_joint}
   \leanok
   \uses{thm:hw_history,thm:hw_catalog,lem:hw_atlas_length,thm:gi_single}
-  The joint quotient assertion holds for every row of the
-  combined list. The local hypotheses on that list are equivalent
-  to Przebinda's transfer on these rows together with the original
-  hypotheses on the other domains. The identification of smooth
-  objects in each valid catalog chart is an explicit hypothesis.
+  The joint quotient assertion holds for every listed row.
+  The combined list still records the rows for
+  Theorem~\ref{thm:st_normalized_transfer}. Neither the central
+  transfer nor the length of a smooth representation is a
+  registered hypothesis.
 \end{theorem}
 \begin{proof}
   \leanok
   Membership of a row supplies the witnesses that built the
   history, so Theorem~\ref{thm:hw_history} applies before choosing
   any global instance. Theorem~\ref{thm:hw_catalog} supplies the
-  pair comparison in the construction of the tower. The preceding
-  lemma gives length at every signature used in this construction.
-  Read the transfer field on the given rows and keep the other
-  domains unchanged. Conversely restore the transfer on exactly
-  those rows. The joint quotient theorem does not prove transfer.
+  pair comparison. The preceding lemma gives length at every
+  signature used in this construction.
 \end{proof}
 
 \begin{lemma}[Changing the group and the set of labels]
@@ -1535,7 +1532,7 @@ Casselman--Wallach source in the target smooth category.
 
 \begin{corollary}[The good parameter application]
   \label{cor:hw_real_application}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.real_inputs_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_real}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_real}
   \leanok
   \uses{thm:hw_combined,lem:gi_one_wall,thm:gi_good_application}
   The initial scope for a real catalog reduces to Duflo on the
@@ -1543,15 +1540,14 @@ Casselman--Wallach source in the target smooth category.
   at excluded signatures.
   At a good parameter with the specified wall, Lie models and
   character cycles, Theorem~\ref{thm:gi_good_application} holds
-  under the reduced combined hypotheses of
-  Theorem~\ref{thm:hw_combined}.
+  under the combined local hypotheses on precisely this list.
 \end{corollary}
 \begin{proof}
   \leanok
   The preliminary group list has only the enveloping algebras of
   the given parameter groups. The one-wall construction keeps their
-  real charts. Apply the combined equivalence and specialize at the
-  given parameter.
+  real charts. Use the actual weak category and specialize the
+  combined calculation at the given parameter.
 \end{proof}
 
 \section{The scalar pairs in the doubled problem}
@@ -1637,13 +1633,13 @@ Casselman--Wallach source in the target smooth category.
 
 \begin{corollary}[Matched limits in real coordinates]
   \label{cor:hw_scalar_application}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.finite_restore_real, BMSZ.Theory.GoodIntegral.Actual.finite_iff_real, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_finite_real}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_finite_real}
   \leanok
   \uses{thm:hw_scalar_graph,thm:hw_combined,cor:hw_real_application,thm:gi_by_characters}
   Under the same real atlas identification, the matched-limit
-  list uses the same representations. Its orbit application
-  retains the other local inputs and the central character
-  transfer on the original rows.
+  list uses the original smooth categories. Its orbit application
+  retains the other local inputs. The original rows have
+  the single-group coordinates of Definition~\ref{def:st_matrix_row}.
 \end{corollary}
 \begin{proof}
   \leanok

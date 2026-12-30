@@ -32,10 +32,10 @@ def frame : RowFrame (theta s u hd F same h z X a) :=
   ⟨v,a.target,a.source,a.left,a.right,a.op,a.transpose⟩
 
 /-- The scope asks for the two oscillator actions, the antipode
-and the orbit tests. The derivative on the quotient is computed. -/
+and the orbit tests in the prescribed single-group coordinates. -/
 def Registered (D : LocalData) : Prop :=
   ∃ (q : OscillatorAction S A (place F _ same)) (w : OrbitFrame S),
-    w ∈ D.orbitFrames S ∧ frame s u hd F same h z X q w ∈ D.fullLifts _
+    w ∈ D.orbitFrames S ∧ frame s u hd F same h z X q w ∈ D.adaptedLifts _
 
 theorem registered_iff (D : LocalData) :
     Registered s u hd F same h z X D ↔
@@ -49,7 +49,7 @@ theorem registered_iff (D : LocalData) :
   have eq := b.canonical _ _ _ δ
   refine ⟨b,q,hv,?_⟩
   change RowFrame.mk (t := make s u hd F X same
-    (b.differential _ (incoming s u hd F) X) h z) q w w' hl hr op ht ∈ D.fullLifts _
+    (b.differential _ (incoming s u hd F) X) h z) q w w' hl hr op ht ∈ D.adaptedLifts _
   rw [← eq]
   exact hq
 

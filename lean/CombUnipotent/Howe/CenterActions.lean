@@ -1,3 +1,5 @@
+import CombUnipotent.Howe.CenterConstant
+import CombUnipotent.Howe.ProjectionTerminal
 import CombUnipotent.Howe.CenterNative
 
 /-!

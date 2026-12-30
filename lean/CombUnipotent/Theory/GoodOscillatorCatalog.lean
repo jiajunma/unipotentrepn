@@ -1,3 +1,4 @@
+import CombUnipotent.Howe.JointActual
 import CombUnipotent.Theory.GoodOscillatorCentral
 import CombUnipotent.Theory.GoodDirectionsCatalog
 
@@ -58,7 +59,13 @@ def harishChandra : u.realization.HarishChandra f.center where
 
 end AtGroup
 
-def LieModels (b : Catalog D M) := ∀ s z h, AtGroup (b s z h)
+/-- The upper matrix convention determines the coordinates in which
+the weights and the half sum of roots are read. This is a condition
+on a single group, independent of its partners and representations. -/
+structure MatrixModel (f : RealForm D M s z) extends AtGroup f where
+  normalized : BMSZ.Howe.JointTest.NormalizedChart toAtGroup.harishChandra
+
+def LieModels (b : Catalog D M) := ∀ s z h, MatrixModel (b s z h)
 
 namespace LieModels
 

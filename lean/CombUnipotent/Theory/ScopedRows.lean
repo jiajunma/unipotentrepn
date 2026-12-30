@@ -1,3 +1,4 @@
+import CombUnipotent.Howe.CenterAtStage
 import CombUnipotent.Howe.SelectedRow
 import CombUnipotent.Theory.TowerPlan
 import CombUnipotent.Theory.OrbitFrameReading
@@ -35,11 +36,15 @@ def ScalarModel.origin [LocalAssumptions D] (d : ScalarModel D S)
     (d.tests.reading d.assigned.choose d.assigned.choose_spec),
     d.scalar,d.read⟩
 
-/-- Only a choice of a model and membership of its two parts in the
-respective scopes. In particular no claim of simplicity of the full
-lift or of its top cycle occurs here. -/
+/-- A row indexed by its history, with the matrix coordinates of each
+single group and the two prescribed vacuum lines. -/
+def _root_.BMSZ.LocalData.adaptedLifts (D : LocalData) (t : Theta S X x) : Set (RowFrame t) :=
+  {r | r ∈ D.fullLifts t ∧ RowCoordinates t}
+
+/-- Registration selects a row and its orbit tests. Central transfer
+is proved from the coordinates of the row. -/
 def RegisteredRow (D : LocalData) (t : Theta S X x) : Prop :=
-  ∃ r : RowFrame t, r ∈ D.fullLifts t ∧ r.tests ∈ D.orbitFrames S
+  ∃ r : RowFrame t, r ∈ D.adaptedLifts t ∧ r.tests ∈ D.orbitFrames S
 
 theorem RegisteredRow.theory [LocalAssumptions D] {t : Theta S X x}
     (h : RegisteredRow D t) (ho : OrbitInput S.rows (root S.sig.kind))
@@ -47,7 +52,7 @@ theorem RegisteredRow.theory [LocalAssumptions D] {t : Theta S X x}
     (f : ∀ r : RowFrame t, r.Filtered) (q : RowFrame.Quotients t) : Nonempty t.Theory := by
   obtain ⟨r,hr,hu⟩ := h
   exact ⟨r.theory (LocalAssumptions.primitive _ hu) ho (w r.tests)
-    (LocalAssumptions.przebinda r hr) (f r) q⟩
+    (hr.2.transfer r) (f r) q⟩
 
 theorem characterLaw_reset [LocalAssumptions D] (h : background S ∈ D.cycleStages) :
     CharacterLaw S := by

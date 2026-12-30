@@ -16,7 +16,7 @@
   The chart at each valid signature gives the series of its
   representatives by Lemma~\ref{lem:hw_smooth_chart}.
   Leave the lists of marked globalizations, orbit tests,
-  transfers and Siegel problems empty. The enveloping algebras
+  full lifts and Siegel problems empty. The enveloping algebras
   and all other entries of the original list are unchanged.
 \end{definition}
 
@@ -29,9 +29,9 @@ Lie models can be used without further choices.
   \label{lem:gi_actual_scope}
   \lean{BMSZ.Theory.GoodIntegral.Actual.Index, BMSZ.Theory.GoodIntegral.Actual.Flag, BMSZ.Theory.GoodIntegral.Actual.Choices, BMSZ.Theory.GoodIntegral.Actual.Flag.positive, BMSZ.Theory.GoodIntegral.Actual.Flag.normalized, BMSZ.Theory.GoodIntegral.Actual.Flag.problem}
   \lean{BMSZ.Theory.GoodIntegral.Actual.placeOnTower, BMSZ.Theory.GoodIntegral.Actual.row, BMSZ.Theory.GoodIntegral.Actual.comp, BMSZ.Theory.GoodIntegral.Actual.continuousNeg, BMSZ.Theory.GoodIntegral.Actual.orbit, BMSZ.Theory.GoodIntegral.Actual.full}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.OrbitAt, BMSZ.Theory.GoodIntegral.Actual.TransferAt, BMSZ.Theory.GoodIntegral.Actual.scope, BMSZ.Theory.GoodIntegral.Actual.siegel_iff, BMSZ.Theory.GoodIntegral.Actual.parabolics, BMSZ.Theory.GoodIntegral.Actual.scoped_at, BMSZ.Theory.GoodIntegral.Actual.base, BMSZ.Theory.GoodIntegral.Actual.normalized_problem, BMSZ.Theory.GoodIntegral.Actual.comparison}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.OrbitAt, BMSZ.Theory.GoodIntegral.Actual.TransferAt, BMSZ.Theory.GoodIntegral.Actual.scope, BMSZ.Theory.GoodIntegral.Actual.siegel_iff, BMSZ.Theory.GoodIntegral.Actual.parabolics, BMSZ.Theory.GoodIntegral.Actual.matrixCenter, BMSZ.Theory.GoodIntegral.Actual.scoped_at, BMSZ.Theory.GoodIntegral.Actual.base, BMSZ.Theory.GoodIntegral.Actual.normalized_problem, BMSZ.Theory.GoodIntegral.Actual.comparison}
   \leanok
-  \uses{def:gi_actual,prop:sg_registered_compared,thm:gi_normalized}
+  \uses{def:gi_actual,prop:sg_registered_compared,thm:gi_normalized,thm:st_indexed_center,thm:st_matrix_row}
   Assume the local results on the first list. For each nonempty
   painting of defining dimension at least two choose its doubled
   diagram with the specified middle group, and a flag on that
@@ -41,8 +41,8 @@ Lie models can be used without further choices.
     \item Take the marked stages for smooth globalization.
     \item For primitive ideals take the orbit frame computed
       from the Lie model at each selected row.
-    \item For infinitesimal transfer take
-      the full lift of each preceding series on that row.
+    \item Index each full lift by the series at its source.
+      This list records the choice of oscillator.
     \item For the Rallis decomposition take the normalized
       scalar sections constructed on each selected flag,
       deleting the $C^*$ problems of size two.
@@ -60,7 +60,11 @@ Lie models can be used without further choices.
   Theorem~\ref{thm:gi_normalized}. Form the full lift using the
   oscillator of the chosen pair and the last twist read from
   the painting. Its frame belongs to the third list by the
-  preceding-series hypothesis. The orbit tests in the frame
+  preceding-series hypothesis. Both painted stages have the
+  matrix coordinates in the catalog. Theorem~\ref{thm:st_indexed_center}
+  identifies their indexed centers with the full invariants. The
+  selected entry supplies its two vacuum lines, so
+  Theorem~\ref{thm:st_matrix_row} applies. The orbit tests in the frame
   are those in the second list. The normalized Siegel problem
   obtained from this lift is exactly the one used for the fourth
   list. Apply Proposition~\ref{prop:sg_registered_compared} on

@@ -40,6 +40,7 @@ def lie {b : Catalog (trim D) M} (t : LieModels b) : LieModels (catalog D b) :=
     indexes := (t s z h).indexes
     diagram := (t s z h).diagram
     roots := (t s z h).roots
-    evaluations := (t s z h).evaluations }
+    evaluations := (t s z h).evaluations
+    normalized := (t s z h).normalized }
 
 end BMSZ.Theory.SiegelRegistered
