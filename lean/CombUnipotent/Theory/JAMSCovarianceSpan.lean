@@ -87,4 +87,19 @@ theorem covariant_unit_expansion {cv : Bool} {z : Signs} {X : Action (Unitary cv
   rw [covariant_matrix_expansion]
   simp only [matrix_unit_sandwich]
 
+theorem covariant_diagonal_scalar {V : Type} [AddCommGroup V] [Module ℂ V] {B : Positive.Form V}
+    (hp : ∀ x, Positive.Nonnegative (B x x)) (x : V) (c : ℂ) :
+    (B (c • x) (c • x)).re = ‖c‖^2 * (B x x).re := by
+  rw [map_smul, smul_eq_mul, map_smulₛₗ, LinearMap.smul_apply, smul_eq_mul]
+  change (c * (conj c * B x x)).re = _
+  rw [← mul_assoc, Complex.mul_conj, Complex.normSq_eq_norm_sq]
+  simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
+
+theorem covariant_sum_expansion {V : Type} [AddCommGroup V] [Module ℂ V] {ι : Type} [Fintype ι] (B
+    : Positive.Form V) (u : ι → V) :
+    (B (∑ i, u i) (∑ i, u i)).re = ∑ i, ∑ j, (B (u i) (u j)).re := by
+  rw [map_sum (B (∑ i, u i))]
+  simp only [map_sum, LinearMap.sum_apply, Complex.re_sum]
+  exact Finset.sum_comm
+
 end BMSZ.Theory.Paper.JAMS
