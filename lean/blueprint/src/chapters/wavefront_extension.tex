@@ -9182,3 +9182,29 @@ vacuum coordinate and its inverse.
   and sum. Equal middle points retain their separate summands, and both
   empty sums are zero.
 \end{proof}
+
+\begin{lemma}[From a central lattice to the source fibres]
+  \label{lem:levi_cartan_layer_length}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.cartan_layer_length}
+  \leanok
+  In the preceding setting, suppose the chart module $P$ is finite
+  and localizes at time $t$ to $M$. Write $z=g(s)$, with $g$ a common
+  section of $v:B\to R^J$ respecting constants and time. Assume
+  $I\subseteq\ker v$, $v(z)^m R^J\subseteq v(B)$,
+  $z^{2m}\ker v\subseteq I$, and that $B_0=B/I$ is finite over $R$.
+  Let $T=B_0\otimes_A P$ have injective multiplication by $z$,
+  $Q=T/zT$, and $K^n Q=0$ for an ideal $K$ of $B_0$.
+  If $K^j Q/K^{j+1}Q$ has a basis of size $d_j$ over the orbit series
+  ring for $j<n$, the stated geometric description of every $X_i$ gives
+  \[
+   \sum_{j<n}d_j=\sum_{i\in J}\dim_{\mathbf C}(N/\mathfrak m_{e_i}N).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  The scalar tower on the localized chart follows from the Laurent
+  action and its parameter unit. Apply the Cartan graph length theorem
+  to the actual localization map from $P$. It gives the characters with
+  their restriction identities and computes the left side as the sum
+  of graph ranks. Substitute Lemma~\ref{lem:levi_cartan_layer_sum}.
+\end{proof}
