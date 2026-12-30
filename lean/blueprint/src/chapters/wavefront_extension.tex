@@ -4943,3 +4943,53 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   carries the kernel containment to the corresponding
   containment for the contracted prime.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_branch_projection}
+  \lean{BMSZ.Orbit.Eigenflag.series_agreement}
+  \lean{BMSZ.Orbit.Eigenflag.GraphFamily.agree}
+  \lean{BMSZ.Orbit.Eigenflag.line_map.direction, BMSZ.Orbit.Eigenflag.branch_projection_injective}
+  \leanok
+  \uses{lem:eigenflag_completed_point_agreement,lem:eigenflag_completion_pointed,lem:eigenflag_graph_section,lem:eigenflag_completed_line}
+  Take common linear coordinates for the graphs. If two
+  lines lie on the same completed branch and their velocities
+  have the same projection in these coordinates, then their
+  ambient directions coincide.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Two homomorphisms from a power series ring in finitely
+  many variables to an algebra separated at a rational point
+  agree if they agree on the variables. Indeed, use the
+  completion of the polynomial ring, pointedness and agreement
+  on polynomials. Apply this observation to the two line maps
+  composed with the common section. Equality on variables
+  follows by linearity of the projection. Every element of the
+  completed image differs from the section of its component
+  by an element of the branch prime. Both maps kill this
+  difference, so they agree everywhere. Apply them to the
+  ambient coordinate polynomials and use injectivity of
+  polynomial expansion to recover the two directions.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_same_branch_tangent}
+  \lean{BMSZ.Orbit.Eigenflag.projection_killing}
+  \lean{BMSZ.Orbit.Eigenflag.same_branch_tangent}
+  \leanok
+  \uses{lem:eigenflag_branch_projection,thm:eigenflag_local_branches}
+  Under the positive insertion hypotheses, if two lines
+  with the same scalar velocity lie on one completed branch,
+  their matrix velocities differ by an element of
+  $[\mathfrak g,T]$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  If the difference were outside the orbit tangent space,
+  extend the identity of this space to a linear projection
+  killing the difference. The local graph theorem applies to
+  this choice of projection. The two directions have identical
+  projected velocities, including the scalar component.
+  The preceding lemma makes the two directions equal,
+  a contradiction.
+\end{proof}
