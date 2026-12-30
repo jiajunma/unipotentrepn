@@ -797,3 +797,7 @@ import CombUnipotent.LeviExtension.GeometricGradingEntry
 import CombUnipotent.LeviExtension.GeometricGradingCharacter
 import CombUnipotent.LeviExtension.GeometricGradingEvaluation
 import CombUnipotent.LeviExtension.GeometricGradingLift
+import CombUnipotent.LeviExtension.PairedCoordinatesZero
+import CombUnipotent.LeviExtension.PairedProductZero
+import CombUnipotent.LeviExtension.PairedPowerZero
+import CombUnipotent.LeviExtension.PairedResidualEquations
