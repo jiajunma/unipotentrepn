@@ -6445,3 +6445,97 @@ vacuum coordinate and its inverse.
   isomorphism theorem. On a pure tensor this is exactly the
   extended evaluation on its representative.
 \end{proof}
+
+\subsection{Regular vector functions and operators}
+
+\begin{definition}[Pointwise map on tensors]
+  \label{def:levi_tensor_functions}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.tensorFunctions}
+  \leanok
+  For a subalgebra $A$ of the complex functions on a set $G$ and
+  a complex vector space $U$, put $j_U(a\otimes u)(g)=a(g)u$ on
+  $A\otimes_{\mathbb C}U$ and extend linearly.
+\end{definition}
+
+\begin{lemma}[Regular vectors without a dimension bound]
+  \label{lem:levi_tensor_functions_image}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.tensor_functions_coefficients, BMSZ.Theory.LeviExtension.CompactBase.tensor_functions_injective, BMSZ.Theory.LeviExtension.CompactBase.tensor_regular_image, BMSZ.Theory.LeviExtension.CompactBase.tensor_regular_lift, BMSZ.Theory.LeviExtension.CompactBase.tensor_functions_range}
+  \leanok
+  The map $j_U$ is injective and has image the $A$-span of the
+  constant vector functions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Fix a basis of $U$. For each basis index, the coordinate of
+  $j_U(t)(g)$ is the value at $g$ of the corresponding coefficient
+  of $t$ in $A$. This follows on pure tensors, and then on their
+  finite sums. Thus equality of functions gives equality of all
+  the coefficients. Each pure tensor gives a scalar multiple of
+  a constant vector. Conversely, constants lift by $1\otimes u$,
+  sums lift by addition and multiplication by $a$ lifts by
+  multiplication in the first factor.
+\end{proof}
+
+\begin{lemma}[Scalar and vector operations on tensors]
+  \label{lem:levi_tensor_character}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.tensor_functions_scalar, BMSZ.Theory.LeviExtension.CompactBase.tensor_functions_post, BMSZ.Theory.LeviExtension.CompactBase.tensor_character_scalar, BMSZ.Theory.LeviExtension.CompactBase.tensor_character_post}
+  \leanok
+  Multiplication by $a\in A$ and a fixed linear map $L:U\to W$
+  act pointwise under $j$. Under $\chi\otimes 1$ for a complex
+  algebra character $\chi:A\to\Omega$ with $\Omega$ a field,
+  these operations become multiplication by $\chi(a)$ and the
+  scalar extension of $L$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On $b\otimes u$ the two operations give $ab\otimes u$ and
+  $b\otimes Lu$. Apply $j$ using the linearity of $L$ or apply
+  $\chi\otimes 1$ using $\chi(ab)=\chi(a)\chi(b)$. Add the identities
+  over any finite expansion.
+\end{proof}
+
+\begin{definition}[Extension of a family of operators]
+  \label{def:levi_regular_operator}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.regularOperator}
+  \leanok
+  Let $E$ be a complex linear map from functions $G\to W$ to
+  $\Omega\otimes W$. For a family $T(g):U\to W$ of linear maps,
+  extend $u\mapsto E(g\mapsto T(g)u)$ by scalars to obtain an
+  $\Omega$-linear map $T_E$.
+\end{definition}
+
+\begin{lemma}[Composition and descent of regular families]
+  \label{lem:levi_regular_operator}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.regular_operator_apply, BMSZ.Theory.LeviExtension.CompactBase.regular_compose, BMSZ.Theory.LeviExtension.CompactBase.regular_descent}
+  \leanok
+  One has $T_E(c\otimes u)=cE(g\mapsto T(g)u)$. If every $T(-)u$
+  is regular, then $g\mapsto T(g)y(g)$ is regular for every
+  regular $y$. Regularity of $y$ can be tested after applying an
+  injective complex linear map.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The tensor formula is the defining relation for scalar extension.
+  Pointwise application of $T$ is additive and commutes with
+  multiplication by scalar functions, so it suffices to check
+  constants. For the last assertion choose a linear left inverse
+  by extending a basis. Postcomposition with that inverse takes
+  regular functions to regular functions.
+\end{proof}
+
+\begin{lemma}[Translations of covariants]
+  \label{lem:levi_covariant_translate_family}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.covariant_translate_family, BMSZ.Theory.LeviExtension.CompactBase.covariant_translate_mem}
+  \leanok
+  For a classical cover $G$ a regular $x:G\to U$ gives a regular
+  function $g\mapsto(k\mapsto x(gk))$ with values in the space of
+  all functions. Left translation preserves each right covariance
+  condition for a subgroup of the grading stabilizer.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the regular inverse translation family take the fixed element
+  to be the identity and precompose with inversion. Each translate
+  is regular. The covariance relation at $gk$ gives the same
+  relation for the translate at $k$ by $g(kh)=(gk)h$.
+\end{proof}
