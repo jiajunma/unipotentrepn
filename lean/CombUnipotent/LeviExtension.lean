@@ -1081,3 +1081,9 @@ import CombUnipotent.LeviExtension.CenteredChartSectionEntry
 import CombUnipotent.LeviExtension.CenteredChartComp
 import CombUnipotent.LeviExtension.CenteredChartImage
 import CombUnipotent.LeviExtension.CenteredChartQuotient
+import CombUnipotent.LeviExtension.CompletedPathLift
+import CombUnipotent.LeviExtension.CompletedPathScalar
+import CombUnipotent.LeviExtension.CompletedPathAlgebra
+import CombUnipotent.LeviExtension.CompletedPathImage
+import CombUnipotent.LeviExtension.CompletedPathUnique
+import CombUnipotent.LeviExtension.CompletedPathExtend
