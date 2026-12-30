@@ -8588,3 +8588,30 @@ vacuum coordinate and its inverse.
   \leanok
   The regular middle conjugations preserve nilpotence after evaluation, so the punctured fibre isomorphism at $y$ supplies stability and identifies the total tensor with the middle tensor. Its rank is the complex point rank by the preceding lemma. For a reduced finite layer this gives its dimension. A module with several layers requires the sum of their contributions.
 \end{proof}
+
+\begin{lemma}[Punctured rank after changing the coefficient ring]
+  \label{lem:levi_transverse_away_rank}
+  \lean{BMSZ.Theory.LeviExtension.Effective.transverse_base_change, BMSZ.Theory.LeviExtension.Effective.transverse_field_tensor, BMSZ.Theory.LeviExtension.Effective.transverse_field_rank, BMSZ.Theory.LeviExtension.Effective.transverse_tensor_balanced, BMSZ.Theory.LeviExtension.Effective.transverse_tensor_restrict, BMSZ.Theory.LeviExtension.Effective.transverse_away_tensor, BMSZ.Theory.LeviExtension.Effective.transverse_tensor_comparison, BMSZ.Theory.LeviExtension.Effective.transverse_away_rank}
+  \leanok
+  Let \(P\to A\) be surjective, \(C=A[1/s]\) and \(\psi:C\to F\)
+  a character with \(F\subseteq\Omega\) fields. Give \(N\) compatible
+  module structures for these rings and let the specified scalar actions
+  on \(\Omega\) agree with the composite to \(\Omega\). Then
+  \[
+    \dim_F(F\otimes_{C,\psi}N)
+      =\dim_\Omega(\Omega\otimes_P N).
+  \]
+  The equality of finranks holds without a finiteness assumption.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Cancel \(F\) in the iterated tensor by sending
+  \(z\otimes(t\otimes n)\) to \(tz\otimes n\), with inverse
+  \(z\otimes n\mapsto z\otimes(1\otimes n)\). A basis extends
+  across the field extension. In a tensor balanced over \(A\), move
+  a fraction across a pure tensor by clearing the denominator, balancing
+  the numerator, and cancelling the invertible denominator. Balancing
+  over \(P\) suffices for \(A\) since each scalar lifts. Both changes
+  of coefficient ring preserve pure tensors, hence give the asserted
+  rank comparison.
+\end{proof}

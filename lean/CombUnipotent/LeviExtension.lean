@@ -881,3 +881,11 @@ import CombUnipotent.LeviExtension.LeviFibreQuotient
 import CombUnipotent.LeviExtension.LeviFibreRank
 import CombUnipotent.LeviExtension.LeviMiddleRank
 import CombUnipotent.LeviExtension.PuncturedFibreRank
+import CombUnipotent.LeviExtension.TransverseBaseChange
+import CombUnipotent.LeviExtension.TransverseFieldTensor
+import CombUnipotent.LeviExtension.TransverseFieldRank
+import CombUnipotent.LeviExtension.TransverseTensorBalanced
+import CombUnipotent.LeviExtension.TransverseTensorRestrict
+import CombUnipotent.LeviExtension.TransverseAwayTensor
+import CombUnipotent.LeviExtension.TransverseTensorComparison
+import CombUnipotent.LeviExtension.TransverseAwayRank
