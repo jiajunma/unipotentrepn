@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 181 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 443 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 444 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -475,6 +475,7 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | HIEVEN | P1 | [#608](https://github.com/jiajunma/unipotentrepn/issues/608) | Identify the first metaplectic ideal by the even Weyl algebra and prove the one-row lower bound | [#606](https://github.com/jiajunma/unipotentrepn/issues/606), [#361](https://github.com/jiajunma/unipotentrepn/issues/361), [#575](https://github.com/jiajunma/unipotentrepn/issues/575) |
 | HITRC | P1 | [#617](https://github.com/jiajunma/unipotentrepn/issues/617) | Construct the normalized central trace and prove vanishing for the full and stable matrix ideals | [#575](https://github.com/jiajunma/unipotentrepn/issues/575), [#381](https://github.com/jiajunma/unipotentrepn/issues/381), [#29](https://github.com/jiajunma/unipotentrepn/issues/29) |
 | HIWCF | P1 | [#633](https://github.com/jiajunma/unipotentrepn/issues/633) | Prove the finite Weyl alternant and Cartan moment formula for the normalized trace | [#617](https://github.com/jiajunma/unipotentrepn/issues/617), [#29](https://github.com/jiajunma/unipotentrepn/issues/29) |
+| HIALT | P1 | [#644](https://github.com/jiajunma/unipotentrepn/issues/644) | Continue the normalized Weyl trace to all complex shifted parameters and specialize at singular values | [#617](https://github.com/jiajunma/unipotentrepn/issues/617), [#633](https://github.com/jiajunma/unipotentrepn/issues/633) |
 | HTR | P1 | [#154](https://github.com/jiajunma/unipotentrepn/issues/154) | Realize the six smooth recursions of JAMS (3.16) on the actual groups | [#145](https://github.com/jiajunma/unipotentrepn/issues/145) |
 | HCS | P1 | [#170](https://github.com/jiajunma/unipotentrepn/issues/170) | Identify the full and integral smooth theta lifts for compact sources | [#154](https://github.com/jiajunma/unipotentrepn/issues/154) |
 | HTO | P1 | [#179](https://github.com/jiajunma/unipotentrepn/issues/179) | Prove nonvanishing, unitarity, decay and simplicity of the one-row smooth theta lifts | [#170](https://github.com/jiajunma/unipotentrepn/issues/170) |
