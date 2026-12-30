@@ -124,6 +124,8 @@ $$
 $$
 Consequently the kernel at $\chi$ is the inverse translate of the kernel in the preceding paragraph. Every statement remains true on each component of the covering group. The inverse in $S(g)$ and the order $gk$ here specify the action used when changing the frame.
 
+[ACPI24–28](../VERIFICATION.md) prove [evaluation after scalar extension](../../../CombUnipotent/LeviExtension/GeometricEvaluation.lean), [specialization of regular operators](../../../CombUnipotent/LeviExtension/RegularOperatorAction.lean), [translation and its inverse](../../../CombUnipotent/LeviExtension/GeometricTranslation.lean) and [the quotient by the translated grading relations](../../../CombUnipotent/LeviExtension/GeometricEvaluationQuotient.lean). The passage from those relations to the total matrix quotient in (F) is separate.
+
 Fix $s_0\in\Omega^\times$. For a point $x_0=s_0a+j(y_0)$ with $y_0$ nilpotent in the middle slice, we claim
 $$
  \frac{P^\times_\Omega}{(s-s_0,\,x-x_0)P^\times_\Omega}
