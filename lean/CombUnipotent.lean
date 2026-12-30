@@ -2862,6 +2862,18 @@ import CombUnipotent.Theory.JAMSSeriesMotion
 import CombUnipotent.Theory.JAMSSeriesProof
 import CombUnipotent.Theory.JAMSSeriesInvariance
 import CombUnipotent.Theory.JAMSCompactUnitarity
+import CombUnipotent.Theory.JAMSMinimalDirections
+import CombUnipotent.Theory.JAMSNonminimalUnitary
+import CombUnipotent.Theory.JAMSMinimalVelocities
+import CombUnipotent.Theory.JAMSMinimalWeights
+import CombUnipotent.Theory.JAMSMinimalEstimates
+import CombUnipotent.Theory.JAMSMinimalCases
+import CombUnipotent.Theory.JAMSMinimalOrders
+import CombUnipotent.Theory.JAMSMinimalMixed
+import CombUnipotent.Theory.JAMSMinimalApplication
+import CombUnipotent.Theory.JAMSMinimalOrdered
+import CombUnipotent.Theory.JAMSMinimalCover
+import CombUnipotent.Theory.JAMSMinimalUnitarity
 import CombUnipotent.Theory.JAMSExtremalWeight
 import CombUnipotent.Theory.JAMSCompactContraction
 import CombUnipotent.Theory.JAMSCompactScalar
@@ -8306,6 +8318,8 @@ import CombUnipotent.AC.ReesLatticeLowering
 import CombUnipotent.AC.ReesLatticePlane
 import CombUnipotent.AC.ReesAdmissibleOperators
 import CombUnipotent.AC.ReesCompactLattice
+import CombUnipotent.AC.ReesCycleOperators
+import CombUnipotent.AC.ReesCompactCycleLimit
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
