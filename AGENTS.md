@@ -4,12 +4,13 @@ Use the user's language in conversation. Write GitHub issues, checklists,
 progress notes, project documentation and Lean doc comments in English.
 Preserve notation, paper identifiers and links.
 
-## Commit and push major changes to `main`
+## Publish all results to `main`
 
-**After every major change, run the relevant checks, commit the change and
-push it to `main`.** This applies across the repository, including proof
-milestones, code and tooling changes, revisions to project instructions
-and substantial documentation updates such as a README rewrite.
+**Merge every completed result into `main` after the relevant checks.**
+Commit and push each major change promptly. Smaller results may travel in
+the same checked batch. This includes proofs, code, tooling, project
+instructions and documentation. Before finishing, verify that remote
+`main` contains all completed work, including results from private worktrees.
 
 - **Do not use GitHub Actions.** Include `[skip ci]` in the subject of every
   commit, including merge commits. Before pushing, check the outgoing
@@ -170,10 +171,16 @@ for each application under review.
   appending it once to [`replays.tsv`](lean/blueprint/papers/replays.tsv).
   Record the checked revision, scope, reason for any repeat and open inputs
   in the ledger. Keep raw receipts, private manifests and caches out of Git.
-- Ensure [the root import](lean/CombUnipotent.lean) reaches every library
-  module and [the chapter list](lean/blueprint/src/content.tex) includes
-  each chapter exactly once.
-  [The reader](lean/blueprint/Reader.lean) requires a unique `\label`, a
+- Keep [the root import](lean/CombUnipotent.lean) connected to every library
+  module. For each proof batch, check the affected blueprint passages
+  against the Lean declarations, including their statements, hypotheses,
+  dependencies and proof status. Check the affected paper entries as well.
+- **Run the full blueprint completeness check only when completing a major
+  issue.** At that point check that [the chapter list](lean/blueprint/src/content.tex)
+  includes each chapter exactly once and run [the reader](lean/blueprint/Reader.lean)
+  across the blueprint. Generate a PDF only on request or when the task
+  specifically requires checking the rendered document.
+- The reader requires a unique `\label`, a
   `\lean` reference and a standalone `\leanok` for each definition and
   theorem-like statement. Follow each theorem, lemma, proposition or corollary
   immediately with a proof containing its own `\leanok`. Name any remaining
