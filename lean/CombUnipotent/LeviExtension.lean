@@ -617,3 +617,5 @@ import CombUnipotent.LeviExtension.LaurentSectionPure
 import CombUnipotent.LeviExtension.LaurentSectionTransport
 import CombUnipotent.LeviExtension.LaurentCoefficientIntertwine
 import CombUnipotent.LeviExtension.LaurentDegreeRepresentation
+import CombUnipotent.LeviExtension.LaurentCoefficientSymbol
+import CombUnipotent.LeviExtension.LaurentCoefficientConstant
