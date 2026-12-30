@@ -2510,6 +2510,17 @@ import CombUnipotent.Theory.JAMSReflectedDiagonal
 import CombUnipotent.Theory.JAMSProjectedBrackets
 import CombUnipotent.Theory.JAMSEnvelopingBrackets
 import CombUnipotent.Theory.JAMSOppositeGenerators
+import CombUnipotent.Theory.JAMSReflectedRelations
+import CombUnipotent.Theory.JAMSReflectedCalculations
+import CombUnipotent.Theory.JAMSReflectedWeights
+import CombUnipotent.Theory.JAMSReflectedHighest
+import CombUnipotent.Theory.JAMSReflectedNonnegative
+import CombUnipotent.Theory.JAMSFormShift
+import CombUnipotent.Theory.JAMSFormCalculations
+import CombUnipotent.Theory.JAMSFormRelations
+import CombUnipotent.Theory.JAMSFormVerma
+import CombUnipotent.Theory.JAMSFormScalar
+import CombUnipotent.Theory.JAMSFormAction
 import CombUnipotent.Theory.JAMSSkewDifference
 import CombUnipotent.Theory.JAMSSlotMatrices
 import CombUnipotent.Theory.JAMSSlotProbes
