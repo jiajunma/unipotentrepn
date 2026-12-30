@@ -47,11 +47,11 @@ If a step fails, explain the gap and its effect on the main theorem first.
 Then give the corrected statement, prove it and check each affected use.
 Distinguish a gap in a proof from a false conclusion.
 
-Use examples only to locate an error or to disprove a claim by a rigorous
-counterexample. Do not spend a proof review enumerating cases, increasing
-rank bounds or reporting test counts in place of the general argument.
-For a proof by exhaustion, first prove that the cases cover the entire
-stated domain.
+Trace the proof directly from the general hypotheses. Do not search for
+examples, enumerate low ranks or run numerical tests to check the proof
+or locate a gap. A rigorous counterexample can disprove a statement.
+The correction still needs a general proof. For a proof by exhaustion,
+first prove that the cases cover the entire stated domain.
 
 ## Paper proofs
 
