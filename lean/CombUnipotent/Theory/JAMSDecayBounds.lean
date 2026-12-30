@@ -103,4 +103,14 @@ theorem size_graph_difference {H D : Type} [Group H] [NormedAddCommGroup D] [Nor
   rw [add_sub_add_left_eq_sub]
   exact abs_norm_sub_norm_le _ _
 
+theorem signed_matrix_entry_norm {ι : Type} [Fintype ι] [DecidableEq ι] (A : Matrix ι ι ℂ) (i j :
+    ι) :
+    ‖A i j‖ ≤ ‖A‖ := by
+  have h : ‖A i j‖₊ ≤ ‖A‖₊ := by
+    rw [Matrix.linfty_opNNNorm_def]
+    apply le_trans (b := ∑ k, ‖A i k‖₊)
+    · exact Finset.single_le_sum (f := fun k ↦ ‖A i k‖₊) (fun k _ ↦ zero_le) (Finset.mem_univ j)
+    · exact Finset.le_sup (f := fun l ↦ ∑ k, ‖A l k‖₊) (Finset.mem_univ i)
+  exact_mod_cast h
+
 end BMSZ.Theory.Paper.JAMS
