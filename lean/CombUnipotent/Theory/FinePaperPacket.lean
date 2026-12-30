@@ -26,7 +26,6 @@ open SmoothInduction
 variable {S : Stage} {d : SmallStandards D q J M (SpecialGroup S)}
     {v : Position C S (BadGroup.kind s) (BadGroup.sign xs s)} {a : PureSections C b d}
 
-
 namespace BranchData
 variable (k : BranchData v a) (ht : TwoOrbits (BadGroup.rows xs s) (BadGroup.kind s))
 
@@ -48,6 +47,7 @@ theorem spans_of_chart (chart : d.bad.Chart)
   rw [d.bad.single,one_smul]
   exact trace_match d.tgt k.closed hm (d.bad.member i) m
 
+omit [LocalAssumptions D] in
 theorem stable_plus (y : Classes) (r : S.R)
     (x : (T.rep alt sig y.val).V) (hx : x ∈ (k.skew ht y).plus) :
     (k.reg y).d r x ∈ (k.skew ht y).plus := by
@@ -100,6 +100,7 @@ def diff (y : Classes) :
     simp only [he] at h
     simpa only [hh,ContinuousLinearMap.comp_apply,p.left] using h
 
+omit [LocalAssumptions D] in
 theorem central (y : Classes) :
     TypeAPacket.Over k.F.χ (Annihilator.ideal (k.diff ht y).d) := by
   apply k.F.F.over
@@ -145,6 +146,7 @@ variable (k : BranchData v a) (ht : TwoOrbits (BadGroup.rows xs s) (BadGroup.kin
       cut k.pfaffian)
     (hf : ∀ y, Nonempty (Action.Match (d.bad.π (f y).val) (k.skew ht y).positive))
 
+omit [LocalAssumptions D] in
 include ht hf in
 theorem unique_above (hd : ∀ x y : Classes, x ≠ y → Separated v x.val y.val) :
     Function.Injective f := by

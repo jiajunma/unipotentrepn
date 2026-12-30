@@ -14,8 +14,7 @@ open Orbit DualPart Counting Module
 
 variable {S : Stage} (u : OrbitFrame S)
 
-
-variable {D : LocalData} [LocalAssumptions D] (P : Central.Parameters D S)
+variable {D : LocalData} (P : Central.Parameters D S)
   (X : Smooth S) (F : Layers S.V X.E)
 
 theorem quotient_growth (ht : Nontrivial X.E)

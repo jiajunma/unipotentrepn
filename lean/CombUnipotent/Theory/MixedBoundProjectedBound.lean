@@ -15,7 +15,6 @@ open MvPolynomial
 variable {R : Type} [Ring R] [Algebra ℂ R]
   (B : Filtered R) (I : TwoSidedIdeal R) {r : ℕ} (a : Fin r → Coordinate B.V) (n : ℕ)
 
-
 theorem projection_degree (h : Dominant B I a) {d : ℕ} (hg : Growth I d) : r ≤ d := by
   obtain ⟨C,hC⟩ := (growth_iff B I d).mp hg
   by_contra! ht
@@ -31,7 +30,7 @@ theorem projection_degree (h : Dominant B I a) {d : ℕ} (hg : Growth I d) : r �
   have hp : 0 < (m+1)^d := by positivity
   omega
 
-variable {D : LocalData} [LocalAssumptions D] {S : Stage}
+variable {D : LocalData} {S : Stage}
   (u : OrbitFrame S) (P : Central.Parameters D S) (F : Filtered S.R)
 
 def Projected : Prop :=

@@ -23,16 +23,16 @@ open OscillatorChoice.Rallis
 /-- Only finite Howe theory on the smaller quaternionic rows.
 At complex dimension two there is no nontrivial smaller source. -/
 def SmallerFinite : Prop :=
-  ∀ [LocalAssumptions (core D)], ∀ u : Tests b, ∀ i,
+  ∀ u : Tests b, ∀ i,
     let P := (standard b u i).problem
     ∀ hc : P.s = .Cstar, LowerFamily.Ordinary P hc
 
 theorem smaller_iff : SmallerSimple b ↔ SmallerFinite b := by
   constructor
-  · intro a z u i P hc
+  · intro a u i P hc
     exact (LowerFamily.tests_iff_ordinary P hc).mp
       ((LowerFamily.tests_iff P hc).mpr (a u i hc))
-  intro a z u i P hc
+  intro a u i P hc
   exact LowerFamily.simple_of_ordinary P hc (a u i hc)
 
 theorem smaller_finite : SmallerFinite b :=

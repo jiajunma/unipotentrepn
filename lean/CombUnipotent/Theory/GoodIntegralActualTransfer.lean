@@ -22,6 +22,7 @@ variable [LocalAssumptions (core D)]
   (F : Choices (forms b).stages)
   (f : FrameChoices b hAtlas t h F) (c : CharacterCycles b hAtlas t h F)
 
+omit [LocalAssumptions (core D)] in
 theorem support_domains :
     (combined b hAtlas t h F f c).inductionFrames =
       (fun S ↦ D.inductionFrames S ∪ (selected b hAtlas t h F f c).inductionFrames S) ∧

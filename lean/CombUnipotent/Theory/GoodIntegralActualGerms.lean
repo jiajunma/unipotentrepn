@@ -21,7 +21,7 @@ variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoi
 open WavefrontRow.Incidence.Germs
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 
-theorem realized_germ [LocalAssumptions (core D)] (F : Choices (forms b).stages)
+theorem realized_germ (F : Choices (forms b).stages)
     (c : CharacterCycles b hAtlas t h F) (w : TestSystems b hAtlas t h F)
     (i : Available b hAtlas t h F) (f : GoodAt b hAtlas t h F i) :
     Realized (germAt b hAtlas t h F c w i f) := by
@@ -32,26 +32,17 @@ theorem realized_germ [LocalAssumptions (core D)] (F : Choices (forms b).stages)
 /-- Test functions and Haar measures for the actual sections.
 They can be specified before asking for any character identity. -/
 abbrev TestsAt :=
-  ∀ [LocalAssumptions (core D)],
-    TestSystems b hAtlas t h (actualChoices b)
+  TestSystems b hAtlas t h (actualChoices b)
 
 variable (c : CycleDataAt b hAtlas t h) (w : TestsAt b hAtlas t h)
 
 def germEntries : Set ScopedCharacter :=
-  {R | ∃ (a : LocalAssumptions (core D)),
-    letI := a
-    R ∈ germSet b hAtlas t h (actualChoices b) c w}
-
-theorem entries_eq [a : LocalAssumptions (core D)] :
-    germEntries b hAtlas t h c w = germSet b hAtlas t h (actualChoices b) c w := by
-  ext R
-  exact ⟨fun ⟨_,r⟩ ↦ r,fun r ↦ ⟨a,r⟩⟩
+  germSet b hAtlas t h (actualChoices b) c w
 
 theorem covered : Covers (combinedList b hAtlas t h c) (germEntries b hAtlas t h c w) := by
-  rintro _ ⟨a,i,f,rfl⟩
-  let _ := a
+  rintro _ ⟨i,f,rfl⟩
   exact ⟨germAt b hAtlas t h (actualChoices b) c w i f,
-    ⟨a,i,f,rfl⟩,rfl,realized_germ b hAtlas t h (actualChoices b) c w i f⟩
+    ⟨i,f,rfl⟩,rfl,realized_germ b hAtlas t h (actualChoices b) c w i f⟩
 
 /-- The ordinary expansions and normalized trace formula replace the
 induced top cycle formula. The other domains are unchanged. -/
@@ -71,10 +62,9 @@ theorem hc_iff :
 theorem theorem_2_1_HC [a : LocalAssumptions (hcList b hAtlas t h c w)] :
     let z := hc_recover b hAtlas t h c w a
     let _ := combined_core b hAtlas t h c z
-    let r := selected_lists b hAtlas t h c
-    let _ := without_factors b hAtlas t h c r
-    let _ := at_series b hAtlas t h c r
-    let _ := at_characters b hAtlas t h c r
+    let _ := without_factors b hAtlas t h c z
+    let _ := at_series b hAtlas t h c z
+    let _ := at_characters b hAtlas t h c z
     let F := actualChoices b
     let _ := by_groups b hAtlas t h
     let e := Assembly.of_all_characters b hAtlas t h F (endpoint_group b) (on_families b hAtlas t h c)

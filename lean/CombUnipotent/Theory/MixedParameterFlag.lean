@@ -14,7 +14,7 @@ open scoped Classical ComplexConjugate
 
 open Module
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M) (k : Key)
+variable {D : LocalData} {M : Models} (b : Catalog D M) (k : Key)
 
 /-- The flag for the actual parabolic, measured in complex dimension. -/
 structure Flag where
@@ -22,7 +22,6 @@ structure Flag where
   iso : Isotropic (model b k).base.space P
   dim : finrank ℂ P = nb k.xs k.s
 
-omit [LocalAssumptions D] in
 theorem signature : (model b k).base.space.gradingSignature = k.z :=
   (model b k).base.native.matched.signature.trans (model b k).signs
 
@@ -43,7 +42,6 @@ def choose (h : Fits k.xs k.s k.z) : Flag b k := ((flag_iff b k).mpr h).some
 include p in
 theorem fits : Fits k.xs k.s k.z := (flag_iff b k).mp ⟨p⟩
 
-omit [LocalAssumptions D] in
 theorem middle : p.iso.adapted.space.gradingSignature = reduced k.xs k.s k.z :=
   middle_signature (signature b k) p.iso p.dim
 

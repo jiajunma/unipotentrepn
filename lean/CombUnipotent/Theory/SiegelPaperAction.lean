@@ -69,6 +69,7 @@ theorem unique {δ : (group b q hz).R →ₐ[ℂ] Module.End ℂ Y.V}
   have : SeparatingDual ℂ Y.V := Moment.separating
   exact hδ.unique (compatible hY a q hz)
 
+omit [LocalAssumptions D] in
 theorem special_iff (q : DualOrbit xs (root s)) (hz : Counting.Form xs s z) :
     Special b q hz Y ↔ Y.Simple ∧
       Genuine (group b q hz).base.native.defining (action b q hz Y) ∧

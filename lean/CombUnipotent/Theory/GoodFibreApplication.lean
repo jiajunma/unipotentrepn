@@ -39,6 +39,7 @@ namespace Data
 variable {b r} (m : Data b r) (k : Parameter)
 include m
 
+omit [LocalAssumptions D] in
 theorem rows : GoodCharacter.Data b r where
   smooth := m.smooth
   pairs := m.pairs

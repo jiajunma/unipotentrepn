@@ -29,6 +29,7 @@ namespace Catalog
 variable {D : LocalData} [LocalAssumptions D] {M : Models}
   (b : Catalog D M) (r : M.Registered) (k : Parameter)
 
+omit [LocalAssumptions D] in
 theorem zeroSpace (h : Zero M) : (M.tensors r.stable).ZeroSpace (b.charts r) := by
   intro S A s z w u v hp hs ha
   obtain rfl := vacant u hs

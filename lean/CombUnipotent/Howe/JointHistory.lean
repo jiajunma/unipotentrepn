@@ -28,11 +28,11 @@ theorem models_normalized : NormalizedModels b t := fun s z v ↦ (t s z v).norm
 
 variable {S A : Stage} {x : ℕ} {X : Smooth A} {T : Theta S X x}
 
-theorem painted_chart [LocalAssumptions (core D)] {ys : DualPart} (p : Paint ys) :
+theorem painted_chart {ys : DualPart} (p : Paint ys) :
     NormalizedChart ((lie b t).hc p) :=
   models_normalized b t _ _ (parameter p).valid
 
-theorem history_tests [LocalAssumptions (core D)] (F : Choices (forms b).stages)
+theorem history_tests (F : Choices (forms b).stages)
     (r : RowFrame T) (hr : r ∈ (scope b hAtlas t h F).fullLifts T) :
     ∃ (v : ModelAt S) (v' : ModelAt A)
       (H : v.HarishChandra S.center) (H' : v'.HarishChandra A.center),
@@ -51,9 +51,7 @@ theorem combined_tests (r : RowFrame T)
     ∃ (v : ModelAt S) (v' : ModelAt A)
       (H : v.HarishChandra S.center) (H' : v'.HarishChandra A.center),
       BMSZ.Howe.CenterTransfer.Tests H H' r.w r.w' := by
-  obtain ⟨a,e⟩ := hr
-  let := a
-  exact history_tests b hAtlas t h (actualChoices b) r e
+  exact history_tests b hAtlas t h (actualChoices b) r hr
 
 theorem transfer_of_normalized_indices
     (hc : ∀ s z hz, Set.range (b s z hz).center.incl =

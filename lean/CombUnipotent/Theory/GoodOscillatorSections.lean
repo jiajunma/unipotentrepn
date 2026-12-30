@@ -62,6 +62,7 @@ namespace Geometric
 variable {b r u} (v : Geometric b r u)
 include v
 
+omit [LocalAssumptions D] in
 theorem sections : GoodIntegral.SectionData b r := by
   refine ⟨v.groups,u.velocities,v.stages,?_⟩
   intro xs x p hd
@@ -69,8 +70,10 @@ theorem sections : GoodIntegral.SectionData b r := by
   exact ⟨m.base (u.model p) (u.model p.tail) (u.hc p.tail) h,P,e,
     m.localSections P g _ _ _ h⟩
 
+omit [LocalAssumptions D] in
 theorem siegel : GoodSiegel.Data b r := v.sections.siegel
 
+omit [LocalAssumptions D] in
 theorem parabolic : Data b r u := (Data.equivalent u).mpr v.siegel
 
 theorem row (k : Parameter) (w : b.Wall r k) : Paper.Row (GoodPrimitive.Data.scope b r)

@@ -17,7 +17,7 @@ open FamilyBounds
 open Analysis.SectionTen
 
 namespace Catalog
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} {M : Models}
   (b : Catalog D M) (r : M.Registered) (k : Parameter)
   (cut : TwoSidedIdeal (b.stage k).R → Prop)
   (g : b.Geometry r k cut)
@@ -56,7 +56,7 @@ theorem special_iff :
   obtain ⟨q⟩ := hr _ hx
   have ho := Position.transfer (K := ∅) hr i hx hs hg e
     (fun _ ht ↦ False.elim ht)
-  let P := b.point k (E := D) (b.realForm k).registered
+  let P := b.point k (E := D)
   refine Iff.trans ?_ ((b.test r k cut g q ho.1 ho.2.1).trans
     (and_congr (samePoint q i e P).symm (by rw [sameIdeal q i e])))
   constructor

@@ -41,7 +41,7 @@ def forget {T : Tower} {C : Charts T} {W : Tensors T} {d : GoodTower.Coordinates
     (m : GoodOscillator.Row W d p hd) : Input L p hd :=
   ⟨m.U,m.R,m.Z,m.same⟩
 
-variable [LocalAssumptions D] (r : (models b).Registered)
+variable (r : (models b).Registered)
   {C : GoodTower.Coordinates ((catalog b).charts r) L}
 
 /-- Every possible marking uses the same oscillator for the two real forms. -/

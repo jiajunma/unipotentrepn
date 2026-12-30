@@ -28,7 +28,7 @@ def lieAt :
 include m in
 theorem onGroup_of_orbits (h : OrbitBounds (stage (enlarged b) k false))
     (hb : ContainsDual (lieAt k t) (frame (enlarged b) k false)
-      (MixedParameter.point (enlarged b) k false (model (enlarged b) k).registered))
+      (MixedParameter.point (enlarged b) k false (E := GoodCharacter.expanded (GoodPrimitive.expanded D))))
     (hs : CompactSaturation (lieAt k t) (frame (enlarged b) k false)) :
     MixedParameter.OnGroup (enlarged b) k :=
   onGroup k m (from_compact (lieAt k t) _ _ h hb hs)
@@ -38,9 +38,10 @@ variable (i : Parameter) (g : AtGroup (b.realForm i))
 def goodLie : Realization (b.stage i).toClassicalGroup (b.stage i).dirs :=
   g.realization
 
+omit [LocalAssumptions D] in
 theorem good_of_orbits (h : OrbitBounds (b.stage i))
     (hb : ContainsDual (goodLie i g) (goodFrame b i)
-      (b.point i (b.realForm i).registered))
+      (b.point i (E := D)))
     (hs : CompactSaturation (goodLie i g) (goodFrame b i)) :
     OrbitFrame.BoundedBK (b.stage i) :=
   catalog b i (from_compact (goodLie i g) _ _ h hb hs)

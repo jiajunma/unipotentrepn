@@ -19,7 +19,6 @@ variable {D : LocalData} [LocalAssumptions D] {S : Stage}
   (v : Realization S.toClassicalGroup S.dirs) (u : OrbitFrame S)
   (P : Central.Parameters D S) (Y : Smooth S) (L : Layers S.V Y.E)
 
-
 /-- Only the lower half of the maximal-ideal orbit-dimension formula. -/
 def MaximalDimension : Prop :=
   dimension S u.orbit ≤ 2 * (projectionDimension (variety v P.left) : ℤ)
@@ -31,6 +30,7 @@ def SupportDimension : Prop :=
     ∀ ys, HasColumns x ys →
       2 * (projectionDimension (variety v (Annihilator.ideal Y.d)) : ℤ) ≤ dimension S ys
 
+omit [LocalAssumptions D] in
 theorem lower_matrix : Lower u P ↔ MaximalDimension v u P := by
   constructor
   · exact fun h ↦ h _ (growth_at_dimension v P.left)
@@ -56,6 +56,7 @@ def Comparison : Prop :=
     Infinitesimal Y.d S.center.incl (S.center.character S.rows) →
     ∀ L : Layers S.V Y.E, Layers.Good u.P S.native.K.subtype Y.π L → SupportDimension v Y L
 
+omit [LocalAssumptions D] in
 theorem estimates_matrix :
     Estimates u P ↔ MaximalDimension v u P ∧ Comparison v u := by
   refine ⟨fun h ↦ ⟨(lower_matrix v u P).mp h.lower,?_⟩,?_⟩

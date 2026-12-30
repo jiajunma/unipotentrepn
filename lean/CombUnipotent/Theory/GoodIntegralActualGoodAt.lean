@@ -24,10 +24,9 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (c : CycleDat
 conclusions at this parameter. -/
 def ConclusionAt : Prop :=
     let _ := combined_core b hAtlas t h c z
-    let r := selected_lists b hAtlas t h c
-    let _ := without_factors b hAtlas t h c r
-    let _ := at_series b hAtlas t h c r
-    let _ := at_characters b hAtlas t h c r
+    let _ := without_factors b hAtlas t h c z
+    let _ := at_series b hAtlas t h c z
+    let _ := at_characters b hAtlas t h c z
     let F := actualChoices b
     let _ := by_groups b hAtlas t h
     let e := Assembly.of_all_characters b hAtlas t h F (endpoint_group b) (on_families b hAtlas t h c)
@@ -39,10 +38,9 @@ theorem conclusion_at
          (forms b).Wall (registered b hAtlas) k) :
     ConclusionAt b hAtlas t h c k := by
   let _ := combined_core b hAtlas t h c z
-  let r := selected_lists b hAtlas t h c
-  let _ := without_factors b hAtlas t h c r
-  let _ := at_series b hAtlas t h c r
-  let _ := at_characters b hAtlas t h c r
+  let _ := without_factors b hAtlas t h c z
+  let _ := at_series b hAtlas t h c z
+  let _ := at_characters b hAtlas t h c z
   let F := actualChoices b
   let _ := by_groups b hAtlas t h
   let e := Assembly.of_all_characters b hAtlas t h F (endpoint_group b) (on_families b hAtlas t h c)

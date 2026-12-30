@@ -15,15 +15,12 @@ open GoodCoinvariant Analysis.SectionTen.Moment.Cycle.Stabilizer
 open FamilyBounds
 
 namespace Catalog
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} {M : Models}
   (b : Catalog D M) (r : M.Registered) (k : Parameter)
 
 /-- Retain the prescribed oscillator realization in the analytic rows. -/
 abbrev scopeData : LocalData :=
   (M.tensors r.stable).bind (b.charts r) D
-
-theorem registered : (b.scopeData r).enveloping (b.stage k).R :=
-  (b.realForm k).registered
 
 /-- The action test uses the original smooth category and the maximal
 ideal evaluated at the given half-neutral element. -/
@@ -31,7 +28,7 @@ def Special : Action (M.G k.s k.z) → Prop :=
   Paper.Special (b.position k r) (M.atlas k.s k.z).cw (b.stage k).ideal
 
 namespace Local
-variable {b r} {p : Pairs M}
+variable [LocalAssumptions D] {b r} {p : Pairs M}
   {a : SmoothCategory (M.representatives r.stable) (b.charts r)}
   {d : Components (b.charts r) (M.representatives r.stable)}
   (l : b.Local r p a d) (h₀ : (M.tensors r.stable).ZeroSpace (b.charts r))

@@ -36,7 +36,7 @@ theorem group_zero (u : Position C S s z) (hs : S.sig.dim = 0)
   have := Stage.trivial hs (h e)
   exact u.group.symm.injective.subsingleton
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} {M : Models}
   (b : Catalog D M) (r : M.Registered)
 
 theorem linear (u : Position (b.charts r) S s z) : S.linear := by

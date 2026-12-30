@@ -17,7 +17,7 @@ open scoped Classical ComplexConjugate
 variable {D : LocalData} {M : Models} (b : Catalog D M)
 
 open OscillatorChoice OscillatorChoice.SignatureData
-variable [LocalAssumptions (core D)] (w : Tests b)
+variable (w : Tests b)
   (i : Index (forms b).stages)
   (k : Source (program (forms b).stages i.p i.hd))
 

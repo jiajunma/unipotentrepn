@@ -43,7 +43,7 @@ theorem classification :
       Construction.count? S.rows s z =
         some (Nat.card (Paper.Classes (Paper.Special u (M.atlas s z).cw K))) ∧
       ∀ X, Paper.Special u (M.atlas s z).cw K X → UnitaryLift.Unitarizable X := by
-  have k := GoodTower.ideal o f q j hK
+  have k := GoodTower.ideal f q j hK
   obtain ⟨he,hn,hu⟩ := m.actual a hc (r.tower r.stable) h₀ o k f
   refine ⟨Equiv.ofBijective _ he, fun t ↦ ?_,hn,hu⟩
   obtain ⟨w,h⟩ := m.entry a hc (r.tower r.stable) h₀ o k t

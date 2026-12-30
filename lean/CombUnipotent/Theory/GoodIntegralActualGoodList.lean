@@ -20,68 +20,51 @@ variable (k : Parameter) (w : WallAt b hAtlas k)
 
 /-- Add one evaluation and, precisely in the disconnected case, a
 single Clifford datum. There are no general induction hypotheses. -/
-def wallList : LocalData :=
-  { basic b with
-    packets := {p | ∃ a : LocalAssumptions (core (basic b)), p = (@w a).evaluation.packet}
-    restrictions := {r | ∃ a : LocalAssumptions (core (basic b)),
-      r ∈ (@w a).evaluation.indexTwo} }
+def wallList : LocalData where
+  packets := {w.evaluation.packet}
+  restrictions := w.evaluation.indexTwo
 
 def onWall : Catalog (wallList b hAtlas k w) M :=
-  change b (E := wallList b hAtlas k w) (fun s z v ↦ AlgebraAt.group s z v)
+  change b (E := wallList b hAtlas k w)
 
-theorem forget_wall (z : LocalAssumptions (core (wallList b hAtlas k w))) :
-    LocalAssumptions (core (basic b)) where
-  __ := z
-  clifford := vacant.clifford
-  regularCharacters := vacant.regularCharacters
-  familyOrder := vacant.familyOrder
-  geometricCut := vacant.geometricCut
+theorem packets_eq :
+    (wallList b hAtlas k w).packets = {w.evaluation.packet} := rfl
 
-theorem packets_eq [a : LocalAssumptions (core (basic b))] :
-    (wallList b hAtlas k w).packets = {w.evaluation.packet} := by
-  ext p
-  exact ⟨fun ⟨_,e⟩ ↦ e,fun e ↦ ⟨a,e⟩⟩
+theorem restrictions_eq :
+    (wallList b hAtlas k w).restrictions = w.evaluation.indexTwo := rfl
 
-theorem restrictions_eq [a : LocalAssumptions (core (basic b))] :
-    (wallList b hAtlas k w).restrictions = w.evaluation.indexTwo := by
-  ext r
-  exact ⟨fun ⟨_,e⟩ ↦ e,fun e ↦ ⟨a,e⟩⟩
-
-variable [a : LocalAssumptions (core (wallList b hAtlas k w))]
-
-/-- The new classical inputs at the wall consist of three results
-on the specified connected problem and the restriction theorem. -/
-def WallTheorems [LocalAssumptions (core (basic b))] : Prop :=
+/-- The remaining inputs for this wall are three assertions on one
+connected problem and the restriction theorem in the index two case. -/
+def WallTheorems : Prop :=
   let P := w.evaluation.packet
   P.RegularCharacters ∧ P.FamilyOrder ∧ P.GeometricCut ∧
     ∀ R ∈ w.evaluation.indexTwo, R.CliffordTheory
 
-omit a in
 theorem wall_iff :
-    LocalAssumptions (core (wallList b hAtlas k w)) ↔
-      ∃ a : LocalAssumptions (core (basic b)), letI := a; WallTheorems b hAtlas k w := by
+    LocalAssumptions (core (wallList b hAtlas k w)) ↔ WallTheorems b hAtlas k w := by
   constructor
   · intro v
-    let z := forget_wall b hAtlas k w v
-    have hp : w.evaluation.packet ∈ (core (wallList b hAtlas k w)).packets := ⟨z,rfl⟩
-    exact ⟨z,v.regularCharacters _ hp,v.familyOrder _ hp,v.geometricCut _ hp,
-      fun R hR ↦ v.clifford R ⟨z,hR⟩⟩
-  rintro ⟨z,u⟩
-  let _ := z
-  refine {z with clifford := ?_,regularCharacters := ?_,familyOrder := ?_,geometricCut := ?_}
-  · rintro R ⟨_,hR⟩
-    exact u.2.2.2 R hR
-  · rintro _ ⟨_,rfl⟩
+    have hp : w.evaluation.packet ∈ (core (wallList b hAtlas k w)).packets := rfl
+    exact ⟨v.regularCharacters _ hp,v.familyOrder _ hp,v.geometricCut _ hp,v.clifford⟩
+  intro u
+  refine {vacant with clifford := ?_,regularCharacters := ?_,familyOrder := ?_,geometricCut := ?_}
+  · exact u.2.2.2
+  · intro P hp
+    change P = w.evaluation.packet at hp
+    subst P
     exact u.1
-  · rintro _ ⟨_,rfl⟩
+  · intro P hp
+    change P = w.evaluation.packet at hp
+    subst P
     exact u.2.1
-  · rintro _ ⟨_,rfl⟩
+  · intro P hp
+    change P = w.evaluation.packet at hp
+    subst P
     exact u.2.2.1
 
 theorem at_wall :
-    (forms (onWall b hAtlas k w)).Wall (registered (onWall b hAtlas k w) hAtlas) k := by
-  let z := forget_wall b hAtlas k w a
-  exact ⟨w.cut,w.geometry,w.evaluation.problems (core (wallList b hAtlas k w)) ⟨z,rfl⟩
-    (fun _ hr ↦ ⟨z,hr⟩)⟩
+    (forms (onWall b hAtlas k w)).Wall (registered (onWall b hAtlas k w) hAtlas) k :=
+  ⟨w.cut,w.geometry,w.evaluation.problems (core (wallList b hAtlas k w)) rfl
+    (fun _ hr ↦ hr)⟩
 
 end BMSZ.Theory.GoodIntegral.Actual.GoodRows

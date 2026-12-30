@@ -864,7 +864,11 @@ the chart comparison is explicit. In [#393](https://github.com/jiajunma/unipoten
 the [tower](../../CombUnipotent/Theory/TowerFromPairs.lean) takes the
 validity witness from the row or induction block. Its real chart gives
 a series on the actual representative, including the zero object.
-The initial criterion on the good rows now concerns Duflo alone.
+For [#574](https://github.com/jiajunma/unipotentrepn/issues/574)
+the [actual presentations](../../CombUnipotent/Theory/StageMatrixIdeals.lean)
+identify the good, mixed and type A ideals. The
+[remaining wall tests](../../CombUnipotent/Theory/GoodIntegralActualGoodList.lean)
+concern one packet and the designated restrictions.
 The two Howe fields, the smooth length field, the lists of pairs
 and categories and the singleton scope have been removed.
 The [generated ambient category](../../CombUnipotent/Theory/GoodIntegralOscillatorCWObjects.lean)
@@ -905,8 +909,8 @@ entry identifies the actual oscillator. The assignment follows by
 examining the seed or last row of [the preceding registrations](../../CombUnipotent/Theory/ScopedRows.lean).
 This proof uses no cycle or joint conclusion at the current step.
 [The histories of §10](../../CombUnipotent/Howe/History.lean) still
-supply a convenient specialization to integral rows. Its initial
-context supplies Duflo for the stage data. The smooth atlas gives
+supply a convenient specialization to integral rows. The real forms
+provide the complex algebra coordinates before any wall is selected. The smooth atlas gives
 the closure theorem. On normalized charts the Przebinda theorem in [#173](https://github.com/jiajunma/unipotentrepn/issues/173)
 identifies the two central actions
 and specifies the transferred infinitesimal character.
@@ -1083,8 +1087,8 @@ uses weak derivatives on those same curves.
 Apply [registered_transfer](../../CombUnipotent/Howe/CenterRegistry.lean)
 with `L` equal to `combinedList b a t h c` in
 [the integral criterion](../../CombUnipotent/Howe/Combined.lean).
-Both tests then concern that exact set of histories. The current
-catalog uses Duflo through the stages. The smooth atlas supplies
+Both tests then concern that exact set of histories. The stage
+ideal is the pullback of the full central ideal at its character. The smooth atlas supplies
 the real oscillator comparison.
 The uniform implication takes no instance on the list.
 In rank zero [the scalar center](../../CombUnipotent/Howe/CenterConstant.lean)
@@ -1211,9 +1215,11 @@ density, and the noncompact basis calculation. The [chart isomorphism](../../Com
 pulls both full complex invariant centers back to the actual real presentations.
 
 [Every registered history](../../CombUnipotent/Howe/WeylHistory.lean) has
-both fixed vacuum lines. The six catalog specializations pass through
-the Duflo field in the construction of the stages.
-The [row-frame proof](../../CombUnipotent/Howe/WeylFrame.lean) has no such dependency. [The common image](../../CombUnipotent/Howe/WeylCatalog.lean)
+both fixed vacuum lines. The six catalog specializations
+and the [row-frame proof](../../CombUnipotent/Howe/WeylFrame.lean)
+use the algebra coordinates at their stages. The
+[comparison of pullbacks](../../CombUnipotent/Theory/DufloPullback.lean)
+preserves the ideal for each character and each of its extensions. [The common image](../../CombUnipotent/Howe/WeylCatalog.lean)
 on the actual row operators uses no spectral input. To get the indexed
 lifts, compare the single-group center indices with [the full isometry
 test](../../CombUnipotent/Howe/WeylCenterTest.lean). The general full

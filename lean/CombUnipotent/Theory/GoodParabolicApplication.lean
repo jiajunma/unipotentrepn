@@ -36,6 +36,7 @@ structure Data : Prop where
 namespace Data
 variable {b r} (m : Data b r) (k : Parameter)
 
+omit [LocalAssumptions D] in
 theorem families : m.groups.Families r := by
   intro xs x p h
   obtain ⟨c⟩ := m.charts p h

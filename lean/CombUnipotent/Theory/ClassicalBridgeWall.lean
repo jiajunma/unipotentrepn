@@ -51,29 +51,27 @@ theorem residual_domains :
 
 variable (a : LocalAssumptions (residual b hAtlas k w t h c v))
 
-include a in
-/-- Recover the hypotheses needed to form the actual wall before
-asking for any information about its connected translation problem. -/
-theorem initial : LocalAssumptions (core (basic b)) := by
-  exact (basic_iff b).mpr fun s z u ↦ a.duflo _ (AlgebraAt.group s z u)
-
 def onEvaluation {U : Type} (e : BoundaryData k U) : Prop :=
   WallSource e.packet ∧ ∀ R ∈ e.indexTwo, R.CliffordTheory
 
-variable (j : letI := initial b hAtlas k w t h c v a
-              onEvaluation k w.evaluation)
+variable (j : onEvaluation k w.evaluation)
 
-include j in
+include a j in
 theorem restore_wall : LocalAssumptions (requests b hAtlas k w t h c v) := by
   obtain ⟨hc,hf,hg⟩ := j.1.rules
   refine {a with clifford := ?_,regularCharacters := ?_,familyOrder := ?_,geometricCut := ?_}
-  · rintro R ⟨_,hR⟩
-    exact j.2 R hR
-  · rintro _ ⟨_,rfl⟩
+  · exact j.2
+  · intro P hp
+    change P = w.evaluation.packet at hp
+    subst P
     exact hc
-  · rintro _ ⟨_,rfl⟩
+  · intro P hp
+    change P = w.evaluation.packet at hp
+    subst P
     exact hf
-  · rintro _ ⟨_,rfl⟩
+  · intro P hp
+    change P = w.evaluation.packet at hp
+    subst P
     exact hg
 
 variable (r : ∀ R ∈ (regularInputs b hAtlas k w t h c v).principalGroups, Ordinary R)

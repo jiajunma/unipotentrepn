@@ -24,9 +24,11 @@ variable {b} (h : Oriented b) (k : Key)
 def selector : Key → Bool :=
   fun l ↦ if e : Exceptional l.xs l.s then !(h l e).choose else false
 
+omit [LocalAssumptions D] in
 theorem ordinary_sign (hn : ¬Exceptional k.xs k.s) : h.selector k = false :=
   dite_eq_right hn
 
+omit [LocalAssumptions D] in
 theorem evaluated (he : Exceptional k.xs k.s) :
     Evaluated D k (Fibre b k (opposite h.selector k)) .II := by
   rw [opposite,selector,dite_eq_left he,Bool.not_not]
@@ -35,6 +37,7 @@ theorem evaluated (he : Exceptional k.xs k.s) :
 variable (r : M.Registered)
   (a : SmoothCategory (M.representatives r.stable) (b.charts r))
 
+omit [LocalAssumptions D] in
 include a in
 theorem second : Second b r h.selector k (scope b r) := by
   intro he

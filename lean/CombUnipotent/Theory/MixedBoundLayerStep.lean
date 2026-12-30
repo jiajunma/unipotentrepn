@@ -22,7 +22,7 @@ attribute [local instance] CompletedTensor.polynormable CompletedTensor.first_co
 variable {S A : Stage} {x : ℕ} {X : Smooth A} (T : Theta S X x)
   {b : Witness X} {Λ : T.Integral b}
 
-variable {D : LocalData} [LocalAssumptions D] (u : OrbitFrame S)
+variable {D : LocalData} (u : OrbitFrame S)
   (P : Central.Parameters D S) (d : S.toClassicalGroup.CoverData)
   (hcy : S.cycles = lines d u.orbit) (ho : OrbitInput S.rows (root S.sig.kind))
   (e : Estimates u P) (hp : Predecessor A)
@@ -50,7 +50,6 @@ theorem theta_step (a : P.Action) (he : S.ideal = P.left)
   have heq := (good_lemma_10_8 u P a T.rep d ho.dualOrbit e T.complete
     hn ha hz T.genuine ht'.1 ho he).1
   exact ⟨⟨hn,ha,⟨w⟩,T.genuine,ht,M.visible,hz,heq,T.complete⟩,hi⟩
-
 
 include u P d hcy ho e hp in
 theorem advance (a : P.Action) (he : S.ideal = P.left)

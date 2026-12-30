@@ -28,7 +28,7 @@ theorem assumptions [LocalAssumptions (trim D)] : LocalAssumptions (reduced D) :
   extended (trim D)
 
 def catalog (b : Catalog (trim D) M) : Catalog (reduced D) M :=
-  fun s z h ↦ {b s z h with registered := (b s z h).registered}
+  fun s z h ↦ {b s z h with presentation := (b s z h).presentation}
 
 theorem same_group (b : Catalog (trim D) M) (s z h) :
     (catalog D b s z h).base = (b s z h).base := rfl

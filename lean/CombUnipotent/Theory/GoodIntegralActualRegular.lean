@@ -25,25 +25,17 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 membership of compact averages, independently of all trace identities. -/
 structure CharacterTests where
   tests : TestsAt b hAtlas t h
-  averages : ∀ [LocalAssumptions (core D)],
-    testConvention b hAtlas t h (actualChoices b) tests
+  averages : testConvention b hAtlas t h (actualChoices b) tests
 
 variable (c : CycleDataAt b hAtlas t h) (w : CharacterTests b hAtlas t h)
 
 def charactersAt : Set CharacterModel :=
-  {Q | ∃ (a : LocalAssumptions (core D)),
-    letI := a
-    Q ∈ characterSet b hAtlas t h (actualChoices b) w.tests}
-
-theorem charactersAt_eq [a : LocalAssumptions (core D)] :
-    charactersAt b hAtlas t h w = characterSet b hAtlas t h (actualChoices b) w.tests := by
-  ext R
-  exact ⟨fun ⟨_,r⟩ ↦ r,fun r ↦ ⟨a,r⟩⟩
+  characterSet b hAtlas t h (actualChoices b) w.tests
 
 /-- The very same single-group character problems, now with their actual group topologies. -/
-theorem forget_characters [LocalAssumptions (core D)] :
+theorem forget_characters :
     CharacterModel.toNuclearModel '' charactersAt b hAtlas t h w = tracesAt b hAtlas t h w.tests := by
-  rw [charactersAt_eq,tracesAt_eq,character_image]
+  rw [charactersAt,tracesAt,character_image]
 
 /-- Add just the ordinary expansions and the single-group HC character rules. -/
 def regularList : LocalData :=
@@ -72,10 +64,8 @@ theorem regular_to_hc (z : LocalAssumptions (regularList b hAtlas t h c w)) :
     LocalAssumptions (hcList b hAtlas t h c w.tests) := by
   obtain ⟨a,g,v⟩ := (regular_iff b hAtlas t h c w).mp z
   refine (hc_iff b hAtlas t h c w.tests).mpr ⟨a,fun R r ↦ ⟨g R r,?_⟩⟩
-  obtain ⟨j,r⟩ := r
-  let _ := j
   exact formula_of_regular b hAtlas t h (actualChoices b) w.tests w.averages
-    (fun Q hQ ↦ v Q ⟨j,hQ⟩) c R r
+    v c R r
 
 theorem regular_recover (z : LocalAssumptions (regularList b hAtlas t h c w)) :
     LocalAssumptions (combinedList b hAtlas t h c) :=
@@ -84,10 +74,9 @@ theorem regular_recover (z : LocalAssumptions (regularList b hAtlas t h c w)) :
 theorem theorem_2_1_regular [a : LocalAssumptions (regularList b hAtlas t h c w)] :
     let z := regular_recover b hAtlas t h c w a
     let _ := combined_core b hAtlas t h c z
-    let r := selected_lists b hAtlas t h c
-    let _ := without_factors b hAtlas t h c r
-    let _ := at_series b hAtlas t h c r
-    let _ := at_characters b hAtlas t h c r
+    let _ := without_factors b hAtlas t h c z
+    let _ := at_series b hAtlas t h c z
+    let _ := at_characters b hAtlas t h c z
     let F := actualChoices b
     let _ := by_groups b hAtlas t h
     let e := Assembly.of_all_characters b hAtlas t h F (endpoint_group b) (on_families b hAtlas t h c)

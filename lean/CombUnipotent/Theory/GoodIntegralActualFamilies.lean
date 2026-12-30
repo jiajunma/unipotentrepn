@@ -38,6 +38,7 @@ def familyList : LocalData where
   topFamilies := {J | ∃ (z : Available b hAtlas t h F) (f : GoodAt b hAtlas t h F z),
     onSections b hAtlas t h F c z f = J}
 
+omit [LocalAssumptions (core D)] in
 theorem family_iff :
     LocalAssumptions (familyList b hAtlas t h F c) ↔
     ∀ (z : Available b hAtlas t h F) (f : GoodAt b hAtlas t h F z),
@@ -53,12 +54,14 @@ theorem family_iff :
   rintro _ ⟨z,f,rfl⟩
   exact (w z f).2
 
+omit [LocalAssumptions (core D)] in
 theorem family_empty :
     (familyList b hAtlas t h F c).parabolics = ∅ ∧
     (∀ S, (familyList b hAtlas t h F c).inductionFrames S = ∅) ∧
     (familyList b hAtlas t h F c).siegel = ∅ ∧
     (scope b hAtlas t h F).characterFamilies = ∅ := ⟨rfl,fun _ ↦ rfl,rfl,rfl⟩
 
+omit [LocalAssumptions (core D)] in
 theorem family_le (E : LocalData) :
     (familyList b hAtlas t h F c).characterFamilies ⊆ E.characterFamilies ↔
     ∀ (z : Available b hAtlas t h F) (f : GoodAt b hAtlas t h F z),

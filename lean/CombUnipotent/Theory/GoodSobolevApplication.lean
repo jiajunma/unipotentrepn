@@ -38,6 +38,7 @@ namespace Data
 variable {b r} (m : Data b r) (k : Parameter)
 include m
 
+omit [LocalAssumptions D] in
 theorem parabolic : GoodParabolic.Data b r :=
   ⟨m.groups,m.velocity,fun p ↦
     topology_of_globalization (m.velocity.painted p) (m.vectors p),m.charts⟩

@@ -40,6 +40,7 @@ structure FixedData : Prop where
       let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) h
       Compared q v ∧ Once q (nativeFactors q v)
 
+omit [LocalAssumptions D] in
 theorem OpenData.fixed (v : OpenData B r u) : FixedData B r u := by
   refine ⟨v.groups,v.stages,?_⟩
   intro xs x p hd

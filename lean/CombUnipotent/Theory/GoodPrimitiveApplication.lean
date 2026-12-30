@@ -38,6 +38,7 @@ namespace Data
 variable {b r} (m : Data b r) (k : Parameter)
 include m
 
+omit [LocalAssumptions D] in
 theorem rows : GoodFibre.Data (catalog b) r where
   smooth := smoothness m.smooth
   pairs := m.pairs

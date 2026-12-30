@@ -22,6 +22,7 @@ variable [LocalAssumptions (core D)]
 
 variable (z : Available b hAtlas t h F)
 
+omit [LocalAssumptions (core D)] in
 /-- This calculation only needs the frame list. It can be done in
 any scope containing the selected frames, without any character data. -/
 theorem matrix_of_list {E : LocalData} [LocalAssumptions E]

@@ -25,6 +25,7 @@ open WavefrontRow.Incidence.Germs.Column
 variable {b hAtlas t h F} (w : ClassicalSystems b hAtlas t h F)
     (c : CharacterCycles b hAtlas t h F)
 
+omit [LocalAssumptions (core D)] in
 theorem ClassicalSystems.ordinary
     (tr : ∀ Q ∈ characterSet b hAtlas t h F w.tests, Q.Valid)
     (exp : ∀ R ∈ germSet b hAtlas t h F c w.tests, R.Expansions) :

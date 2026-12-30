@@ -21,7 +21,6 @@ open OscillatorChoice OscillatorChoice.SignatureData OscillatorChoice.Rallis
 open ClassicalGroup.Family ClassicalGroup.Family.SiegelFactors
 namespace OscillatorChoice.Rallis.CW.Images
 variable {D : LocalData} {M : Models} (b : Catalog D M)
-  [LocalAssumptions (core D)]
 
 variable {E : LocalData} [LocalAssumptions E]
   (r : ∀ i, characters (doubledGroup b i) ∈ E.characters (doubledGroup b i).G)

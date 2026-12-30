@@ -15,7 +15,7 @@ open GoodCoinvariant Analysis.SectionTen.Moment.Cycle.Stabilizer
 open FamilyBounds
 
 namespace Catalog
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} {M : Models}
   (b : Catalog D M) (k : Parameter) {xs : DualPart}
 
 def inGroup : (b.stage k).G ≃* M.G (b.stage k).sig.kind (b.stage k).signs :=

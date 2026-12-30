@@ -38,7 +38,7 @@ def build (L : Stages) (p : Paint (x :: xs)) (hd : 2 ≤ (L.obj p).sig.dim)
     (ha : (L.obj p.tail).toClassicalGroup.CoverData) : Input L p hd :=
   ofRaw h (raw (program L p hd) hs ha (GoodOscillator.dual_type (L.labels p) (L.labels p.tail)))
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M)
 
 def forPaint (p : Paint (x :: xs)) (hd : 2 ≤ (b.stages.obj p).sig.dim) :
     Input b.stages p hd :=

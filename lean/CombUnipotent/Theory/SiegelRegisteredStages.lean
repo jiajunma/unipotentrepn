@@ -15,7 +15,7 @@ open DualPart Orbit Counting Counting.BlockSigns Construction _root_.ILS
 open GoodTower
 variable (D : LocalData) {M : Models}
 attribute [local instance] assumptions
-variable [LocalAssumptions (trim D)] (b : Catalog (trim D) M)
+variable (b : Catalog (trim D) M)
   (r : M.Registered) (t : LieModels b)
 
 theorem same_stages : (catalog D b).stages = b.stages := rfl
@@ -23,7 +23,6 @@ theorem same_stages : (catalog D b).stages = b.stages := rfl
 theorem same_models {xs : DualPart} (p : Paint xs) :
     (lie D t).model p = t.model p := rfl
 
-omit [LocalAssumptions (trim D)] in
 theorem groups (g : Groups b) : Groups (catalog D b) where
   smooth s z h := by
     obtain ⟨a,c,e,f,d,l,t⟩ := g.smooth s z h

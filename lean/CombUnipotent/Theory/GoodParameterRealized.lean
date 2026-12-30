@@ -29,6 +29,7 @@ structure Realized : Prop where
 namespace Realized
 variable {b r} (v : b.Realized r)
 
+omit [LocalAssumptions D] in
 /-- Earlier callers can supply a line on all zero pairs. The mixed
 construction only uses pairs with both coordinates present in the catalog. -/
 theorem ofZero (smooth : b.Categories) (pairs : Pairs M) (zero : Zero M)

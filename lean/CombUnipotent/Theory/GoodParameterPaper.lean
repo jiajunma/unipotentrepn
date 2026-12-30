@@ -31,10 +31,10 @@ include l h₀ f
 /-- All references to the chart, its adjoint action, the real form,
 the analytic model and its central ideal are determined. -/
 theorem row : Paper.Row (b.scopeData r) (b.Special r k) (Construction.count k.xs k.s k.z) :=
-  .other (b.chart k (b.registered r k) (b.position k r))
-    (b.adjoint k (b.registered r k)) (a.differentiated (b.position k r))
+  .other (b.chart k (E := b.scopeData r) (b.position k r))
+    (b.adjoint k (E := b.scopeData r)) (a.differentiated (b.position k r))
     (l.model h₀) (GoodTower.parabolic (D := b.scopeData r) (C := b.charts r) k.orbit f)
-    (b.maximal k (b.registered r k)) (GoodTower.paper (M.representatives r.stable) k.s k.z)
+    (b.maximal k (E := b.scopeData r)) (GoodTower.paper (M.representatives r.stable) k.s k.z)
 
 theorem conclusions :
     Finite (Paper.Classes (b.Special r k)) ∧

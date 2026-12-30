@@ -11,7 +11,7 @@ open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open GoodTower GoodCoinvariant GoodParameter
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} {M : Models}
   {L : A.Linear} {F : TypeAPacket.Linear.Family L}
 
 /-- A normalized induction family at the fixed geometric flag. The input
@@ -30,7 +30,7 @@ structure Bundle (b : Catalog D M) (r : M.Registered) (f : Key → Bool) (k : Ke
 
 namespace Bundle
 open Verified
-variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
+variable {D : LocalData} {M : Models} {b : Catalog D M}
   {r : M.Registered} {f : Key → Bool} {k : Key} {L : A.Linear}
   {F : TypeAPacket.Linear.Family L} {c : TypeAPacket.Linear.Segments F} {p : Flag b k}
   (H : Bundle b r f k c p)

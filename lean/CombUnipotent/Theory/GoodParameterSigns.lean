@@ -39,7 +39,7 @@ theorem localSign (S : Stage) (d : S.toClassicalGroup.CoverData) (n : Bool) :
   exact ⟨UnitaryCharacter.trivial _,fun _ ↦ one_mul _,fun e ↦ False.elim (h e)⟩
 
 namespace Catalog
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} {M : Models}
   (b : Catalog D M) (r : M.Registered) (k : Parameter)
 
 variable {b} (a : b.Categories)

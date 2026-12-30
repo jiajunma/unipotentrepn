@@ -42,6 +42,8 @@ def ResultAt : Prop :=
       InductionStep.Compatible (b.realForm k).dirs (GoodSiegel.action b k.orbit.dualOrbit k.form Y) δ →
       I ≤ Annihilator.ideal δ → (∃! i, L i Y) ∧ UnitaryLift.Unitarizable Y
 
+omit [LocalAssumptions (core D)] in
+omit [LocalAssumptions (trim (scope b hAtlas t h F))] in
 set_option maxHeartbeats 2400000 in
 theorem out_wall (p : (forms b).Wall (registered b hAtlas) k) :
     (output b hAtlas t h F).Wall (registered b hAtlas) k := by

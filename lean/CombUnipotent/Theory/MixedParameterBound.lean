@@ -50,22 +50,22 @@ variable {M : Models} (b : Catalog D M)
   (r : M.Registered) (f : Key → Bool) (k : Key)
 
 abbrev stable :=
-  (point b k (f k) (registered b r f k)).ideal
+  (point b k (f k) (E := scope b r)).ideal
 
 def StableBound := Bound (position b r f k) (stable b r f k)
 
 theorem cut_of_stable (o : Second b r f k (scope b r))
     (m : StableBound b r f k) : (position b r f k).PrimitiveCut :=
-  cut k.orbit (chart b r f k (registered b r f k) o)
-    (adjoint b k (f k) (registered b r f k)) m
+  cut k.orbit (chart b r f k (E := scope b r) o)
+    (adjoint b k (f k) (E := scope b r)) m
 
 theorem stable_of_frame (t : frame b k (f k) ∈ D.orbitFrames (stage b k (f k))) :
     StableBound b r f k := by
   intro a q hb ha
   rw [dense q,Position.PrimitiveCut.of_frame t q hb ha]
   by_cases he : Exceptional k.xs k.s
-  · rw [oriented b k (f k) (registered b r f k) he]
+  · rw [oriented b k (f k) (E := scope b r) he]
     exact fun _ hx ↦ hx.1
-  rw [ordinary b k (f k) (registered b r f k) he]
+  rw [ordinary b k (f k) (E := scope b r) he]
 
 end BMSZ.Theory.MixedParameter

@@ -20,6 +20,7 @@ variable (hr : datum P v A ∈ D.dualityModels S)
 open GoodCoinvariant GoodTower GoodParameter
 include h
 
+omit [LocalAssumptions D] in
 /-- The chart may use a different group with the same action on
 the two central extensions. Its ideal is the same stable core. -/
 theorem on_chart {T : Tower} {C : Charts T} {s : Kind} {z : Signs}

@@ -23,7 +23,7 @@ variable {D : LocalData} {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T
 def family (m : Doubled D W b c p hd) : Doubled (expanded D) W b c p hd :=
   {m with scope := m.scope}
 
-variable [LocalAssumptions D] {M : Models}
+variable {M : Models}
   (b : Catalog D M) (r : M.Registered)
 
 /-- The geometric data left after verifying both sign actions. -/

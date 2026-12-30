@@ -17,6 +17,7 @@ variable {D : LocalData} [LocalAssumptions D] {S : Stage} {s : Kind} {z : Signs}
   {T : Tower} {C : Charts T} {u : Position C S s z}
   {P : Central.Parameters D S} {H : Type} [Group H] {B : P.F.Action H}
 
+omit [LocalAssumptions D] in
 /-- On the real orthogonal group an element interchanges the two
 maximal ideals. In all other ordinary cases the two ideals coincide. -/
 theorem single (h : DualOrbit S.rows (root s)) (c : P.Chart B u) (A : P.Action)

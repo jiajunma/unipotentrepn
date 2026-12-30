@@ -33,8 +33,6 @@ theorem invariant (g : S.G) (z : S.Z) :
     (A.adj g).ad (P.F.inv z).val = (P.F.inv z).val := by
   rw [P.input,A.fixed]
 
-variable [LocalAssumptions D]
-
 theorem preserves {g : S.G} (h : det S g = 1) : (A.adj g).Carries P.left P.left := by
   apply P.F.fixes P.duflo _ (A.invariant g)
   rw [A.pfaffian,h,one_smul]
@@ -56,7 +54,7 @@ theorem single (he : S.ideal = P.ideal) (hd : S.sig.kind = .D) (hn : S.rows ≠ 
 
 end Action
 
-theorem singular [LocalAssumptions D] (he : S.ideal = P.ideal)
+theorem singular (he : S.ideal = P.ideal)
     (hw : P.χ P.F.w = 0) : SingleIdeal S :=
   .maximal P.left P.left_max (by rw [he,P.equal hw])
 

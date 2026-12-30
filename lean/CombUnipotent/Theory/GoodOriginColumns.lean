@@ -46,7 +46,7 @@ theorem columns : HasColumns (0 : Module.End ℂ S.V) (SquareRoot.orbit p) := by
   rw [single (he.symm.trans_le hd) q.positive n]
   simp [powerRank]
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M)
 
 theorem origin (t : Paint xs) (h : (b.stages.obj t).sig.dim ≤ 1)
     (r : Reduced (b.covers t) h (SquareRoot.orbit t))

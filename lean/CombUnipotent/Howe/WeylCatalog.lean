@@ -28,16 +28,14 @@ theorem combined_intersection (r : RowFrame T)
     (hr : r ∈ (combinedList b hAtlas t h c).fullLifts T) (v : ModelAt S) (v' : ModelAt A) :
     (realInvariants v).map r.w = r.w.range ⊓ r.w'.range ∧
     (realInvariants v').map r.w' = r.w.range ⊓ r.w'.range := by
-  obtain ⟨a,e⟩ := hr
-  let := a
-  exact history_intersection b hAtlas t h (actualChoices b) r e v v'
+  exact history_intersection b hAtlas t h (actualChoices b) r hr v v'
 
 variable (hc : ∀ s z hz, Set.range (b s z hz).center.incl =
   (realInvariants (t s z hz).realization : Set (b s z hz).R))
 
 include hc
 
-theorem painted_indices [LocalAssumptions (core D)] {ys : DualPart} (p : Paint ys) :
+theorem painted_indices {ys : DualPart} (p : Paint ys) :
     Set.range ((forms b).stages.obj p).center.incl =
       (realInvariants ((lie b t).model p) : Set ((forms b).stages.obj p).R) :=
   hc _ _ (parameter p).valid
@@ -45,10 +43,8 @@ theorem painted_indices [LocalAssumptions (core D)] {ys : DualPart} (p : Paint y
 theorem combined_lifts (r : RowFrame T)
     (hr : r ∈ (combinedList b hAtlas t h c).fullLifts T) :
     Lifts S.center A.center r.w r.w' ∧ Lifts A.center S.center r.w' r.w := by
-  obtain ⟨a,e⟩ := hr
-  let := a
-  change TransferAt b hAtlas t h (actualChoices b) r at e
-  cases e with
+  change TransferAt b hAtlas t h (actualChoices b) r at hr
+  cases hr with
   | atRow i hx =>
     exact history_lifts b hAtlas t h (actualChoices b) _ (TransferAt.atRow i hx)
       ((lie b t).model i.p) ((lie b t).model i.p.tail)

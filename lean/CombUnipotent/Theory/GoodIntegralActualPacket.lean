@@ -28,9 +28,13 @@ variable (e : Comparisons b hAtlas t h F)
   (w : GoodSiegel.Row (fixed b hAtlas t h F e).siegel q z)
   (hz : Counting.Form xs s z)
 
+omit [LocalAssumptions (core D)] in
+omit [LocalAssumptions (SiegelRegistered.trim (scope b hAtlas t h F))] in
 theorem same_ideal :
     ideal (output b hAtlas t h F) q hz = ideal (underlying b) q hz := rfl
 
+omit [LocalAssumptions (core D)] in
+omit [LocalAssumptions (SiegelRegistered.trim (scope b hAtlas t h F))] in
 theorem same_packet :
     Special (output b hAtlas t h F) q hz = Special (underlying b) q hz := rfl
 

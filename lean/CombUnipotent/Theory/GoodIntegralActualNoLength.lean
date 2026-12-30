@@ -17,7 +17,6 @@ attribute [local instance] SiegelRegistered.assumptions
 
 variable {D : LocalData} {M : Models} (b : Catalog D M)
 
-
 theorem restore_lengths {E : LocalData} (a : LocalAssumptions (omitLengths E)) :
     LocalAssumptions E :=
   { __ := a }
@@ -25,8 +24,6 @@ theorem restore_lengths {E : LocalData} (a : LocalAssumptions (omitLengths E)) :
 theorem omit_lengths_iff (E : LocalData) :
     LocalAssumptions (omitLengths E) ↔ LocalAssumptions E :=
   ⟨restore_lengths,without_lengths⟩
-
-variable [LocalAssumptions (core D)]
 
 theorem principal_bounds (i : Index (forms b).stages) :
     SiegelLength.Bounds (actualChoices b i).problem :=

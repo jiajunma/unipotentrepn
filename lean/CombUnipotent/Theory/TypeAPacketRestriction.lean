@@ -12,17 +12,16 @@ open scoped ComplexConjugate
 open UnitaryLift GoodUnitary.Fair
 
 namespace Frame
-variable {G : Type} [Group G] {X Y : Action G} {F : Frame G}
+variable {G : Type} [Group G] {n : ℕ} {X Y : Action G} {F : Frame G n}
 
-/-- Use Duflo on a registered enveloping algebra, with the group-specific
-Harish-Chandra character map as in (2.1). -/
-def ofAlgebra {D : LocalData} [LocalAssumptions D] {R : Type} [Ring R] [Algebra ℂ R]
-    (h : D.enveloping R) (paths : Directions G R) (hc : Multiset ℤ → Character R)
-    (cw : Set (Action G)) : Frame G where
+/-- Use a single type A matrix presentation for the entire family of characters. -/
+def ofAlgebra {R : Type} [Ring R] [Algebra ℂ R]
+    (e : R ≃ₐ[ℂ] Paper.JAMS.Family.linear.U n) (paths : Directions G R) (hc : Multiset ℤ → Character R)
+    (cw : Set (Action G)) : Frame G n where
   R := R
   paths := paths
   hc := hc
-  duflo := LocalAssumptions.duflo R h
+  presentation := e
   cw := cw
 
 theorem Regular.subaction (q : F.Regular X) (p : F.Regular Y)

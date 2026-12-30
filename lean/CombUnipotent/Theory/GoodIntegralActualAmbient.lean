@@ -30,6 +30,7 @@ def UpperHaar : Prop :=
     ∀ x, 0 < (SiegelVacuum.average (F.d k) a x (bar x)).re ↔
       x ∉ relations (Symplectic.source (F.d k).ambient)
 
+omit [LocalAssumptions (core D)] in
 theorem upper_haar : UpperHaar b :=
   fun i k ↦ ⟨test_upper b _ i k,test_haar b _ i k,test_strict b _ i k⟩
 
@@ -40,6 +41,7 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 abbrev ambientList := combined b hAtlas t h (actualChoices b)
   (nativeFrames b hAtlas t h (actualChoices b) C) c
 
+omit [LocalAssumptions (core D)] in
 theorem no_rallis :
     (core D).siegel = ∅ ∧
     (ambientList b hAtlas t h C c).siegel = ∅ := ⟨rfl,rfl⟩

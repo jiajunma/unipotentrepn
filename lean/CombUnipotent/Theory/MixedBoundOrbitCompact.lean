@@ -15,10 +15,9 @@ open GoodOscillator Analysis.Polar.Lie Analysis.OpenCell.Compact
 open ClassicalSpace.PolarOrbit.Infinitesimal
 open MvPolynomial
 
-variable {D : LocalData} [LocalAssumptions D] {S : Stage}
+variable {D : LocalData} {S : Stage}
   (v : Realization S.toClassicalGroup S.dirs) (u : OrbitFrame S)
   (P : Central.Parameters D S) (Y : Smooth S) (L : Layers S.V Y.E)
-
 
 /-- The ordinary one-sided associated variety statement for the
 compact-finite module with a good filtration at this central character. -/

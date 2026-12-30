@@ -49,6 +49,7 @@ theorem same_label (i : Parameter) (x : Labels i.xs i.s i.z) :
 theorem same_plan :
     (MixedParameter.originalModel m.realized).rows.plan = m.parabolic.registered.plan := rfl
 
+omit [LocalAssumptions D] in
 theorem same_ideal (k : MixedParameter.Key) :
     MixedParameter.intrinsic (enlarged b) k = MixedParameter.intrinsic b k := rfl
 

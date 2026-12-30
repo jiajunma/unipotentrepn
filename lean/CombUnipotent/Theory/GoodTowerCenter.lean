@@ -23,12 +23,16 @@ theorem parabolic {xs : DualPart} (o : OrbitInput xs (root s))
   pure _ _ := f
   mixed _ h := False.elim (h o)
 
+omit [LocalAssumptions D] in
 /-- Pure parameters admit no mixed or missing-signature alternative.
 Thus the central comparison uses only the one current enumeration. -/
-theorem ideal (o : OrbitInput S.rows (root s)) (f : Full D (C.Unip S.rows s z) S.rows s z)
+theorem ideal (f : Full D (C.Unip S.rows s z) S.rows s z)
     (q : P.Chart B u) (j : P.Action) (hK : Maximal (B.Admissible P.χ) K) :
     FullIdeal D u K :=
-  q.full j (parabolic o f) hK
+  q.full j f.valid.1 (by
+    intro hs
+    subst s
+    simpa [Full,twists] using f) hK
 
 namespace Families
 variable (a : SmoothCategory A C) (m : Families D W b (a.continuous_neg d))
@@ -48,7 +52,7 @@ theorem over_center :
       Construction.count? S.rows s z =
         some (Nat.card (Paper.Classes (Paper.Special u (A s z).cw K))) ∧
       ∀ X, Paper.Special u (A s z).cw K X → UnitaryLift.Unitarizable X := by
-  have k := ideal o f q j hK
+  have k := ideal f q j hK
   obtain ⟨he,hn,hu⟩ := m.actual a hc ht h₀ o k f
   refine ⟨Equiv.ofBijective _ he, fun t ↦ ?_,hn,hu⟩
   obtain ⟨w,h⟩ := m.entry a hc ht h₀ o k t

@@ -40,6 +40,7 @@ def Families (r : M.Registered) (g : Groups b) : Prop :=
 variable (h : g.Families r) (k : Parameter)
 include h
 
+omit [LocalAssumptions D] in
 theorem rows : GoodPrimitive.Data b r :=
   ⟨g.smooth,g.pairs,g.nonzero,g.constants,fun t ht ↦ Family.exists_iff.mp (h t ht)⟩
 

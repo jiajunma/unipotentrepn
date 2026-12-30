@@ -15,7 +15,7 @@ open GoodCoinvariant Analysis.SectionTen.Moment.Cycle.Stabilizer
 open FamilyBounds
 
 namespace Catalog
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} {M : Models}
   (b : Catalog D M) (k : Parameter) {xs : DualPart}
 
 /-- The image of the coordinate system of the invariant center contains

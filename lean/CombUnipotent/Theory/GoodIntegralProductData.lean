@@ -56,6 +56,7 @@ namespace ProductData
 variable {B r u} (v : ProductData B r u)
 include v
 
+omit [LocalAssumptions D] in
 theorem siegel : GoodSiegel.Data B r := by
   refine ⟨v.groups,u.velocities,v.stages,?_⟩
   intro xs x p hd

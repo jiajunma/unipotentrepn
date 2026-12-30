@@ -25,10 +25,9 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (c : CycleDat
 For a compatible flag this specializes to the actual induced metric. -/
 def Conclusion : Prop :=
     let _ := combined_core b hAtlas t h c z
-    let r := selected_lists b hAtlas t h c
-    let _ := without_factors b hAtlas t h c r
-    let _ := at_series b hAtlas t h c r
-    let _ := at_characters b hAtlas t h c r
+    let _ := without_factors b hAtlas t h c z
+    let _ := at_series b hAtlas t h c z
+    let _ := at_characters b hAtlas t h c z
     let F := actualChoices b
     let _ := by_groups b hAtlas t h
     let e := Assembly.of_all_characters b hAtlas t h F (endpoint_group b) (on_families b hAtlas t h c)
@@ -38,10 +37,9 @@ def Conclusion : Prop :=
 
 theorem theorem_2_1_mixed : Conclusion b hAtlas t h c (z := z) := by
   let _ := combined_core b hAtlas t h c z
-  let r := selected_lists b hAtlas t h c
-  let _ := without_factors b hAtlas t h c r
-  let _ := at_series b hAtlas t h c r
-  let _ := at_characters b hAtlas t h c r
+  let _ := without_factors b hAtlas t h c z
+  let _ := at_series b hAtlas t h c z
+  let _ := at_characters b hAtlas t h c z
   let F := actualChoices b
   let _ := by_groups b hAtlas t h
   let e := Assembly.of_all_characters b hAtlas t h F (endpoint_group b) (on_families b hAtlas t h c)

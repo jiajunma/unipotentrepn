@@ -18,8 +18,8 @@ variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoi
 
 open SiegelRegistered (trim endpoint)
 open SiegelCriterion (empty)
-variable [LocalAssumptions (core D)]
-  (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
+
+variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
 
 /-- At the endpoint only the two compact-finite modules and the

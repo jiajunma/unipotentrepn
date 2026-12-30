@@ -16,11 +16,12 @@ open Analysis.SectionTen
 variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
   (r : M.Registered) (f : Key → Bool) (k : Key)
 
+omit [LocalAssumptions D] in
 theorem contained : (stable b r f k : Set (stage b k (f k)).R) ⊆ (stage b k (f k)).ideal := by
   by_cases he : Exceptional k.xs k.s
-  · rw [oriented b k (f k) (registered b r f k) he]
+  · rw [oriented b k (f k) (E := scope b r) he]
     exact fun _ hx ↦ hx.1
-  rw [ordinary b k (f k) (registered b r f k) he]
+  rw [ordinary b k (f k) (E := scope b r) he]
 
 variable (a : SmoothCategory (M.representatives r.stable) (b.charts r))
   (o : Second b r f k (scope b r))
@@ -32,8 +33,8 @@ theorem killed (x : M.A) (u₀ : SmoothCategory (M.representatives r.stable) (b.
     (position b r f k).Killed (stable b r f k) x ↔ (charts b r f).Belongs k.xs k.s k.z x := by
   constructor
   · rintro ⟨hi,hg,q,hq⟩
-    have eq := determines k.orbit (chart b r f k (registered b r f k) v₀)
-      (adjoint b k (f k) (registered b r f k)) q hi hg hq
+    have eq := determines k.orbit (chart b r f k (E := scope b r) v₀)
+      (adjoint b k (f k) (E := scope b r)) q hi hg hq
     exact q.belongs_iff.mpr ⟨hi,hg,eq⟩
   intro h
   obtain ⟨q⟩ := (category b r f u₀).differentiated (position b r f k) x h.irr.1
@@ -44,6 +45,7 @@ def indices : ((position b r f k).packet (stable b r f k)).U ≃
     (charts b r f).Unip k.xs k.s k.z :=
   Equiv.subtypeEquivRight (fun x ↦ killed b r f k x a o)
 
+omit [LocalAssumptions D] in
 include a in
 theorem representatives : Paper.Representatives (intrinsic b k)
     ((position b r f k).packet (stable b r f k)).rep := by

@@ -31,7 +31,7 @@ instance expandedAssumptions [a : LocalAssumptions D] : LocalAssumptions (expand
   primitive u h := h.elim (a.primitive u) id
 
 def catalog (b : Catalog D M) : Catalog (expanded D) M := fun s z h ↦
-  {b s z h with registered := (b s z h).registered}
+  {b s z h with presentation := (b s z h).presentation}
 
 theorem smoothness {b : Catalog D M} (h : b.Categories) : (catalog b).Categories := by
   intro s z v
@@ -51,18 +51,19 @@ def family (m : Doubled D W c η p hd) : Doubled (expanded D) W c η p hd :=
 
 variable [LocalAssumptions D] (b : Catalog D M)
 
+omit [LocalAssumptions D] in
 theorem tests (t : Paint xs) (h : (b.stages.obj t).sig.dim ≤ 1) :
     (frame (b.covers t)).PrimitiveTheory := by
   let k := parameter t
-  let q := (b.realForm k).registered
   have hc := GoodOrigin.columns (b.stages.labels t) h
   rw [(frame (b.covers t)).paint (b.stages.labels t)] at hc
   have hP := primitive (S := b.stage k) (b.realForm k).cover h (b.cycles t)
     hc
-    (b.point k (E := D) q) (b.input k) (b.chosen k (E := D) q)
+    (b.point k (E := D)) (b.input k) (b.chosen k (E := D))
   have hA := hP.good (b.input k)
   exact (frame (b.covers t)).of_good (b.input k) ⟨hA.bk,hA.vogan⟩
 
+omit [LocalAssumptions D] in
 theorem covered (t : Paint xs) (h : ((catalog b).stages.obj t).sig.dim ≤ 1) :
     ((expanded D).orbitFrames ((catalog b).stages.obj t)).Nonempty :=
   ⟨frame ((catalog b).covers t),Or.inr (tests b t h)⟩

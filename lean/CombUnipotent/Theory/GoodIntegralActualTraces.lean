@@ -22,24 +22,10 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 variable (c : CycleDataAt b hAtlas t h) (w : TestsAt b hAtlas t h)
 
 def tracesAt : Set NuclearModel :=
-  {Q | ∃ (a : LocalAssumptions (core D)),
-    letI := a
-    Q ∈ traceSet b hAtlas t h (actualChoices b) w (canonicalHaar b hAtlas t h (actualChoices b) w)}
-
-theorem tracesAt_eq [a : LocalAssumptions (core D)] :
-    tracesAt b hAtlas t h w = traceSet b hAtlas t h (actualChoices b) w (canonicalHaar b hAtlas t h (actualChoices b) w) := by
-  ext R
-  exact ⟨fun ⟨_,r⟩ ↦ r,fun r ↦ ⟨a,r⟩⟩
+  traceSet b hAtlas t h (actualChoices b) w (canonicalHaar b hAtlas t h (actualChoices b) w)
 
 def kernelsAt : Set KernelProblem :=
-  {Q | ∃ (a : LocalAssumptions (core D)),
-    letI := a
-    Q ∈ kernelSet b hAtlas t h (actualChoices b) w (canonicalHaar b hAtlas t h (actualChoices b) w)}
-
-theorem kernelsAt_eq [a : LocalAssumptions (core D)] :
-    kernelsAt b hAtlas t h w = kernelSet b hAtlas t h (actualChoices b) w (canonicalHaar b hAtlas t h (actualChoices b) w) := by
-  ext R
-  exact ⟨fun ⟨_,r⟩ ↦ r,fun r ↦ ⟨a,r⟩⟩
+  kernelSet b hAtlas t h (actualChoices b) w (canonicalHaar b hAtlas t h (actualChoices b) w)
 
 /-- The Haar measure on the parabolic product is determined by the measures in
 the tests. No normalized induction formula is added to the trace table. -/
@@ -75,19 +61,16 @@ theorem recoverHC (z : LocalAssumptions (smoothList b hAtlas t h c w)) :
     LocalAssumptions (hcList b hAtlas t h c w) := by
   obtain ⟨a,g,v,e⟩ := (smooth_iff b hAtlas t h c w).mp z
   refine (hc_iff b hAtlas t h c w).mpr ⟨a,fun R r ↦ ⟨g R r,?_⟩⟩
-  obtain ⟨j,r⟩ := r
-  let _ := j
   exact formula_of_canonical b hAtlas t h (actualChoices b) w
-    (fun Q hQ ↦ v Q ⟨j,hQ⟩) (fun Q hQ ↦ e Q ⟨j,hQ⟩) c R r
+    v e c R r
 
 theorem theorem_2_1_smooth [a : LocalAssumptions (smoothList b hAtlas t h c w)] :
     let hc := recoverHC b hAtlas t h c w a
     let z := hc_recover b hAtlas t h c w hc
     let _ := combined_core b hAtlas t h c z
-    let r := selected_lists b hAtlas t h c
-    let _ := without_factors b hAtlas t h c r
-    let _ := at_series b hAtlas t h c r
-    let _ := at_characters b hAtlas t h c r
+    let _ := without_factors b hAtlas t h c z
+    let _ := at_series b hAtlas t h c z
+    let _ := at_characters b hAtlas t h c z
     let F := actualChoices b
     let _ := by_groups b hAtlas t h
     let e := Assembly.of_all_characters b hAtlas t h F (endpoint_group b) (on_families b hAtlas t h c)

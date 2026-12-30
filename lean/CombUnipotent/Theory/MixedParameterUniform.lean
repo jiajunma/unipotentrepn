@@ -30,6 +30,7 @@ def OnGroup : Prop :=
 variable (r : M.Registered) (f : Key → Bool)
   (a : SmoothCategory (M.representatives r.stable) (b.charts r))
 
+omit [LocalAssumptions D] in
 theorem in_chart (p : OnGroup b k) : StableBound b r f k := by
   intro x q hb hi
   have e := p x hi.1 hi.2
@@ -37,6 +38,7 @@ theorem in_chart (p : OnGroup b k) : StableBound b r f k := by
   rw [stable_eq]
   exact e hb.genuine hb.bounded q.d q.derived hb.central
 
+omit [LocalAssumptions D] in
 include a in
 theorem on_group (p : StableBound b r f k) : OnGroup b k := by
   intro x hx

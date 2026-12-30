@@ -23,6 +23,7 @@ variable [LocalAssumptions (core D)]
 attribute [local instance] SiegelRegistered.assumptions
 variable [LocalAssumptions (trim (scope b hAtlas t h F))]
 
+omit [LocalAssumptions (core D)] in
 set_option maxHeartbeats 2400000 in
 /-- A support frame is used only in the residual quaternionic case. -/
 theorem Assembly.of_characters

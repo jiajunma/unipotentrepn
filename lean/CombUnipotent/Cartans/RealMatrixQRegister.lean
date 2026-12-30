@@ -18,7 +18,7 @@ variable {D : LocalData} {S : InductionStep.Stage} (P : Parameters D S)
 
 /-- This only changes the extension of the invariant character. -/
 def exchange : Parameters D S where
-  registered := P.registered
+  presentation := P.presentation
   F := P.F
   input := P.input
   χ := P.F.other P.χ

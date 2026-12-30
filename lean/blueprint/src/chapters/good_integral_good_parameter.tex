@@ -36,7 +36,7 @@ on the histories are as in Theorem~\ref{thm:gi_single}.
 
 \begin{definition}[The counting data on one wall]
   \label{def:gi_one_wall}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.AlgebraAt, BMSZ.Theory.GoodIntegral.Actual.GoodRows.basic, BMSZ.Theory.GoodIntegral.Actual.GoodRows.plain, BMSZ.Theory.GoodIntegral.Actual.GoodRows.BoundaryData, BMSZ.Theory.GoodIntegral.Actual.GoodRows.BoundaryData.packet, BMSZ.Theory.GoodIntegral.Actual.GoodRows.BoundaryData.indexTwo, BMSZ.Theory.GoodIntegral.Actual.GoodRows.WallData, BMSZ.Theory.GoodIntegral.Actual.GoodRows.WallAt, BMSZ.Theory.GoodIntegral.Actual.GoodRows.wallList, BMSZ.Theory.GoodIntegral.Actual.GoodRows.onWall, BMSZ.Theory.GoodIntegral.Actual.GoodRows.WallTheorems}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.BoundaryData, BMSZ.Theory.GoodIntegral.Actual.GoodRows.BoundaryData.packet, BMSZ.Theory.GoodIntegral.Actual.GoodRows.BoundaryData.indexTwo, BMSZ.Theory.GoodIntegral.Actual.GoodRows.WallData, BMSZ.Theory.GoodIntegral.Actual.GoodRows.WallAt, BMSZ.Theory.GoodIntegral.Actual.GoodRows.wallList, BMSZ.Theory.GoodIntegral.Actual.GoodRows.onWall, BMSZ.Theory.GoodIntegral.Actual.GoodRows.WallTheorems}
   \leanok
   \uses{def:gp_input}
   Take the cutoff on two-sided ideals, its geometric
@@ -53,13 +53,13 @@ on the histories are as in Theorem~\ref{thm:gi_single}.
 
 \begin{lemma}[The local entries for the given wall]
   \label{lem:gi_one_wall}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.BoundaryData.problems, BMSZ.Theory.GoodIntegral.Actual.GoodRows.forget_wall, BMSZ.Theory.GoodIntegral.Actual.GoodRows.packets_eq, BMSZ.Theory.GoodIntegral.Actual.GoodRows.restrictions_eq, BMSZ.Theory.GoodIntegral.Actual.GoodRows.wall_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.at_wall}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.basic_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.differential, BMSZ.Theory.GoodIntegral.Actual.GoodRows.weak, BMSZ.Theory.GoodIntegral.Actual.GoodRows.Cycles, BMSZ.Theory.GoodIntegral.Actual.GoodRows.inputs, BMSZ.Theory.GoodIntegral.Actual.GoodRows.domains, BMSZ.Theory.GoodIntegral.Actual.GoodRows.out_wall}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.BoundaryData.problems, BMSZ.Theory.GoodIntegral.Actual.GoodRows.packets_eq, BMSZ.Theory.GoodIntegral.Actual.GoodRows.restrictions_eq, BMSZ.Theory.GoodIntegral.Actual.GoodRows.wall_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.at_wall}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.differential, BMSZ.Theory.GoodIntegral.Actual.GoodRows.weak, BMSZ.Theory.GoodIntegral.Actual.GoodRows.Cycles, BMSZ.Theory.GoodIntegral.Actual.GoodRows.inputs, BMSZ.Theory.GoodIntegral.Actual.GoodRows.domains, BMSZ.Theory.GoodIntegral.Actual.GoodRows.out_wall}
   \leanok
   \uses{def:gi_one_wall,lem:gp_wall,thm:gi_single}
-  Begin with only the enveloping algebras of the catalog.
-  The basic group hypotheses are equivalent to Duflo for
-  these algebras. The tower uses the smooth atlas comparison
+  The presentation at a signature supplies the maximal ideal
+  theorem for all its characters. The wall and its evaluation
+  are defined on the given real forms. The tower uses the smooth atlas comparison
   at valid signatures and the real coordinates on each allowed pair.
   Adding the wall requires exactly
   regular characters, the family order and the geometric
@@ -70,14 +70,15 @@ on the histories are as in Theorem~\ref{thm:gi_single}.
 \end{lemma}
 \begin{proof}
   \leanok
-  Index each enveloping algebra by its signature and model.
-  Restrict the basic list to these algebras and the smooth
-  categories. Every other field
-  has empty domain. Given the basic hypotheses the wall
-  adds one packet and at most one restriction. As in
-  Theorem~\ref{thm:gi_single}, proof irrelevance identifies
-  each such entry with the one specified by the data.
-  This proves the two equivalences by restriction and union.
+  Form the singleton consisting of the actual packet.
+  In the connected case take the restriction set to be empty.
+  Otherwise take the singleton of the given index two problem.
+  Evaluation of the local hypotheses at that packet gives the
+  three assertions. Restricting the Clifford field gives the
+  last assertion. Conversely membership of the singleton
+  identifies the argument with the actual packet. Apply each
+  given theorem to that packet and the restriction hypothesis
+  to each member of its specified domain.
   The original and enlarged catalogs use the same
   representations and the same Lie action, so their
   evaluation and restriction problems agree on the given

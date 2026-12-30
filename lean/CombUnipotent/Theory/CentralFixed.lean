@@ -18,12 +18,10 @@ open Analysis.SectionTen Analysis.QuotientDual Filter Topology
 variable {S : Stage} {T : Tower} {C : Charts T} {s : Kind} {z : Signs}
     {u : Position C S s z} {a : T.A}
 
-
 open FinalTwist TypeAPacket
 
-
 namespace Central.Parameters
-variable {D : LocalData} [LocalAssumptions D] {P : Parameters D S}
+variable {D : LocalData} {P : Parameters D S}
 
 /-- Bad parity implies invariance under the determinant twist.
 This is the forward construction in the proof of JAMS Proposition 12.1. -/

@@ -42,29 +42,27 @@ theorem from_edges {E : LocalData} (z : LocalAssumptions (omitLengths E))
 
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (c : CycleDataAt b hAtlas t h)
 
-theorem edges_iff [LocalAssumptions (core D)] :
+theorem edges_iff :
     Edges (combinedList b hAtlas t h c) ↔ ∀ i,
       let P := (actualChoices b i).problem
       NeedsLength P → SiegelTube.AllRows.Data P := by
-  rw [combined_eq]
   refine ⟨fun d i e ↦ d _ ⟨⟨i,rfl⟩,e⟩,?_⟩
   rintro d _ ⟨⟨i,rfl⟩,e⟩
   exact d i e
 
 theorem excludes_linear {P : SiegelProblem} (e : linearEndpoint P) :
     P ∉ (combinedList b hAtlas t h c).scalarSeries := by
-  rintro ⟨_,hp⟩
+  intro hp
   exact hp.2.2 e
 
 theorem excludes_tube {P : SiegelProblem} (e : P.s = .Cstar) :
     P ∉ (combinedList b hAtlas t h c).scalarSeries := by
-  rintro ⟨_,hp⟩
+  intro hp
   simpa [e] using hp.2.1
 
 theorem scalar_support {P : SiegelProblem} (hp : P ∈ (combinedList b hAtlas t h c).scalarSeries) :
     P.s = .B ∨ (P.s = .D ∧ P.xs.sum ≠ 2) := by
-  obtain ⟨_,e⟩ := hp
-  exact orthogonal_only e.2
+  exact orthogonal_only hp.2
 
 theorem no_length_or_comparison :
     (omitLengths (combinedList b hAtlas t h c)).scalarSeries = ∅ ∧
@@ -77,10 +75,9 @@ theorem theorem_2_1_transitions
     (d : Edges (combinedList b hAtlas t h c)) :
     let z := from_edges a d
     let _ := combined_core b hAtlas t h c z
-    let r := selected_lists b hAtlas t h c
-    let _ := without_factors b hAtlas t h c r
-    let _ := at_series b hAtlas t h c r
-    let _ := at_characters b hAtlas t h c r
+    let _ := without_factors b hAtlas t h c z
+    let _ := at_series b hAtlas t h c z
+    let _ := at_characters b hAtlas t h c z
     let F := actualChoices b
     let _ := by_groups b hAtlas t h
     let e := Assembly.of_all_characters b hAtlas t h F (endpoint_group b) (on_families b hAtlas t h c)

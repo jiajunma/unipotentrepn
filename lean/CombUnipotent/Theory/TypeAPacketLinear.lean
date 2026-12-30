@@ -20,7 +20,8 @@ abbrev Paint (L : A.Linear) := A.Paint L.quaternionic (diagram L.rows L.sorted)
 The point evaluation uses a central character and an orbit bound. -/
 structure Family (L : A.Linear) where
   R : Type
-  frame : Frame (Group L)
+  /-- The complex defining dimension in both cases is the partition size. -/
+  frame : Frame (Group L) L.rows.sum
   rep : R → Action (Group L)
   bound : Action (Group L) → Prop
   geometry : frame.Geometry (plain _) L.rows bound

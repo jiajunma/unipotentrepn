@@ -29,6 +29,7 @@ def CompactTraces : Prop :=
   ∀ z : Available b hAtlas t h F, ∃ μ : ProductMeasure (F z.val).u (w z),
     ∀ j, SmoothTraces (base b hAtlas t h F z.val) (F z.val).u z.prop (w z) μ j
 
+omit [LocalAssumptions (core D)] in
 theorem induced_formula (tr : CompactTraces b hAtlas t h F w)
     (R : ScopedCharacter) (hr : R ∈ germSet b hAtlas t h F c w) : R.p.Formula := by
   obtain ⟨z,f,rfl⟩ := hr

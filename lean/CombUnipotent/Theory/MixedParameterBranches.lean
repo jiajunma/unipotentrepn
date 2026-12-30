@@ -11,7 +11,7 @@ open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open GoodTower GoodCoinvariant GoodParameter
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M)
   (r : M.Registered) (f : Key → Bool) (k : Key)
 
 def opposite (f : Key → Bool) : Key → Bool := fun i ↦ !(f i)
@@ -19,14 +19,13 @@ def opposite (f : Key → Bool) : Key → Bool := fun i ↦ !(f i)
 theorem opposite_group : (position b r (opposite f) k).group = (position b r f k).group := by
   rw [same_group,same_group]
 
-variable {E : LocalData} [LocalAssumptions E]
-  (h : E.enveloping (stage b k (f k)).R)
+variable {E : LocalData}
 
 /-- The stable ideal is independent of the choice of extension
 of the invariant infinitesimal character. -/
 theorem invariant :
-    (point b k (opposite f k) (E := E) h).ideal = (point b k (f k) h).ideal := by
-  let d : TypeAPacket.Duflo (model b k).R := LocalAssumptions.duflo _ h
+    (point b k (opposite f k) (E := E)).ideal = (point b k (f k) (E := E)).ideal := by
+  let d : TypeAPacket.Duflo (model b k).R := (model b k).duflo
   change (model b k).F.core d (character b k (!(f k))) =
     (model b k).F.core d (character b k (f k))
   rw [flip_character]
@@ -39,11 +38,11 @@ def Second (E : LocalData) : Prop := Exceptional k.xs k.s →
   Connected E ((charts b r (opposite f)).Unip k.xs k.s k.z) k.xs k.s k.z .II
 
 theorem chart (o : Second b r f k E) :
-    (point b k (f k) h).Chart (action (model b k).F) (position b r f k) where
-  ordinary hn := ⟨_,ordinary b k (f k) h hn,maximal b k (f k) h⟩
+    (point b k (f k) (E := E)).Chart (action (model b k).F) (position b r f k) where
+  ordinary hn := ⟨_,ordinary b k (f k) (E := E) hn,maximal b k (f k) (E := E)⟩
   oriented he := by
-    let P := point b k (f k) h
-    refine ⟨⟨_,oriented b k (f k) h he,TypeAPacket.maximal_spec P.duflo P.χ⟩,ideal b k
+    let P := point b k (f k) (E := E)
+    refine ⟨⟨_,oriented b k (f k) (E := E) he,TypeAPacket.maximal_spec P.duflo P.χ⟩,ideal b k
       (opposite f k),charts b r (opposite f),position b r (opposite f) k,?_,?_,o he⟩
     · change Exceptional k.xs k.s at he
       rw [ideal,ite_eq_left he,opposite,flip_character]

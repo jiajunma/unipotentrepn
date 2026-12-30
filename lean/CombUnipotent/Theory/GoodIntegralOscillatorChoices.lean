@@ -18,7 +18,7 @@ namespace Actual
 open OscillatorChoice
 
 variable {D : LocalData} {M : Models} (b : Catalog D M)
-  [LocalAssumptions (core D)] (h : OscillatorChoice.Rallis.ClassicalInput)
+  (h : OscillatorChoice.Rallis.ClassicalInput)
 
 def ofRaw {L : Stages} (i : Index L) (z : SignatureData.Raw (program L i.p i.hd)) :
     Flag i :=

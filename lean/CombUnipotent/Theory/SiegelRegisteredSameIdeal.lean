@@ -25,8 +25,10 @@ open _root_.ACResult Orbit.MYD
 variable {xs : DualPart} {s : Kind} {z : Signs}
   (q : DualOrbit xs (root s)) (hz : Counting.Form xs s z)
 
+omit [LocalAssumptions (trim D)] in
 theorem same_ideal : GoodSiegel.ideal (catalog D b) q hz = GoodSiegel.ideal b q hz := rfl
 
+omit [LocalAssumptions (trim D)] in
 theorem same_special : GoodSiegel.Special (catalog D b) q hz = GoodSiegel.Special b q hz := rfl
 
 /-- Original group, Howe and infinitesimal data over the trimmed ledger. -/
@@ -45,7 +47,7 @@ theorem original_packet :
     Classifies (Special b q hz) (fun i ↦ w.integral (fromPieri q z i)) :=
   v.openData.packet w hz
 
-
+omit [LocalAssumptions (trim D)] in
 theorem original_categories (v : ModelsOnFlags D b r t) : b.Categories := by
   intro s z h
   obtain ⟨p,c,e,f,d,l,u⟩ := v.geometry.smooth s z h

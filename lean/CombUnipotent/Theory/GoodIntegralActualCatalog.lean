@@ -17,21 +17,16 @@ open scoped Classical ComplexConjugate
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 open SiegelRegistered (reduced trim)
-variable [LocalAssumptions (core D)]
-  (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
+variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
 
-theorem listed : ∀ s z v, (reduced (scope b hAtlas t h F)).enveloping (forms b s z v).R :=
-  fun s z v ↦ (b s z v).registered
-
 def output : Catalog (reduced (scope b hAtlas t h F)) (OscillatorChoice.models b) :=
-  change (forms b) (listed b hAtlas t h F)
+  change (forms b) (E := reduced (scope b hAtlas t h F))
 
 def model : LieModels (output b hAtlas t h F) :=
-  changed (forms b) (listed b hAtlas t h F) (lie b t)
+  changed (forms b) (E := reduced (scope b hAtlas t h F)) (lie b t)
 
 attribute [local instance] SiegelRegistered.assumptions
-variable [LocalAssumptions (trim (scope b hAtlas t h F))]
 
 theorem stages : (output b hAtlas t h F).stages = (forms b).stages := rfl
 

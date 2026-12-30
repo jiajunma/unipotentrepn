@@ -26,6 +26,7 @@ def Wall : Prop :=
 
 variable {b r}
 
+omit [LocalAssumptions D] in
 theorem Wall.full (h : b.Wall r k)
     (a : SmoothCategory (M.representatives r.stable) (b.charts r)) :
     Full D ((b.charts r).Unip k.xs k.s k.z) k.xs k.s k.z := by

@@ -34,9 +34,7 @@ theorem flag_expansions_iff
   · intro a R hR
     obtain ⟨D,e⟩ := a R hR
     exact ⟨D,fun i hi ↦ ⟨(e i hi).1.expansion,(e i hi).2⟩⟩
-  rintro a R ⟨u,r⟩
-  let _ := u
-  exact ClassicalSystems.ordinary (w := w) (c := c)
-    (fun Q hQ ↦ hc Q ⟨u,hQ⟩) (fun S hS ↦ a S ⟨u,hS⟩) R r
+  intro a
+  exact ClassicalSystems.ordinary (w := w) (c := c) hc a
 
 end BMSZ.Theory.GoodIntegral.Actual

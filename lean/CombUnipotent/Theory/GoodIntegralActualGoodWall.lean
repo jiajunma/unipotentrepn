@@ -16,16 +16,6 @@ attribute [local instance] SiegelRegistered.assumptions
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-/-- Only the enveloping algebras of the supplied groups are needed. -/
-inductive AlgebraAt : ∀ (R : Type) [Ring R] [Algebra ℂ R], Prop where
-  | group (s z) (v : Parameter.Valid s z) : AlgebraAt (b s z v).R
-
-def basic : LocalData where
-  enveloping := AlgebraAt b
-
-def plain : Catalog (basic b) M :=
-  change b (E := basic b) (fun s z v ↦ AlgebraAt.group s z v)
-
 /-- The evaluation map has the actual representatives as coordinates.
 In the index two case these are coordinates on the connected group. -/
 inductive BoundaryData (k : Parameter) (U : Type) : Type 1 where
@@ -62,11 +52,11 @@ variable (k : Parameter)
 
 /-- Fix the geometric cut and give the ordinary translation problem.
 No assertion about the outcome of translation is part of these data. -/
-structure WallData [LocalAssumptions (core (basic b))] where
-  cut : TwoSidedIdeal ((forms (plain b)).stage k).R → Prop
-  geometry : (forms (plain b)).Geometry (registered (plain b) hAtlas) k cut
-  evaluation : BoundaryData k ((forms (plain b)).Point (registered (plain b) hAtlas) k cut)
+structure WallData where
+  cut : TwoSidedIdeal ((forms b).stage k).R → Prop
+  geometry : (forms b).Geometry (registered b hAtlas) k cut
+  evaluation : BoundaryData k ((forms b).Point (registered b hAtlas) k cut)
 
-abbrev WallAt := ∀ [LocalAssumptions (core (basic b))], WallData b hAtlas k
+abbrev WallAt := WallData b hAtlas k
 
 end BMSZ.Theory.GoodIntegral.Actual.GoodRows

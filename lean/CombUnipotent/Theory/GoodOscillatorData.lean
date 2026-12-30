@@ -44,6 +44,7 @@ structure Data : Prop where
 namespace Data
 variable {b r u} (v : Data b r u)
 
+omit [LocalAssumptions D] in
 include v in
 theorem siegel : GoodSiegel.Data b r := by
   refine ⟨v.groups,u.velocities,v.stages,?_⟩
@@ -51,6 +52,7 @@ theorem siegel : GoodSiegel.Data b r := by
   obtain ⟨m,h,P,hp⟩ := v.charts p hd
   exact ⟨m.base (u.model p) (u.model p.tail) (u.hc p.tail) h,P,hp⟩
 
+omit [LocalAssumptions D] in
 theorem equivalent (u : LieModels b) : Data b r u ↔ GoodSiegel.Data b r := by
   refine ⟨fun v ↦ v.siegel,fun h ↦ ⟨h.groups,h.stages,?_⟩⟩
   intro xs x p hd

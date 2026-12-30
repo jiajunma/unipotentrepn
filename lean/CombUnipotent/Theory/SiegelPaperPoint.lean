@@ -51,14 +51,15 @@ def evaluation : TypeAPacket.Character (group b q hz).R :=
   (group b q hz).hc (Center.point (Neutral.values xs)) (size b q hz)
 
 def ideal : TwoSidedIdeal (group b q hz).R :=
-  (group b q hz).F.core (LocalAssumptions.duflo _ (group b q hz).registered) (evaluation b q hz)
+  (group b q hz).F.core (group b q hz).duflo (evaluation b q hz)
 
+omit [LocalAssumptions D] in
 /-- It is the unique maximal proper stable ideal over the restriction
 of the half-neutral character to the invariant center. -/
 theorem maximal {H : Type} [_root_.Group H] (A : (group b q hz).F.Action H)
     (I : TwoSidedIdeal (group b q hz).R) :
     Maximal (A.Admissible (evaluation b q hz)) I ↔ I = ideal b q hz :=
-  A.maximal_iff (LocalAssumptions.duflo _ (group b q hz).registered) (evaluation b q hz) I
+  A.maximal_iff (group b q hz).duflo (evaluation b q hz) I
 
 def action (Y : Action (M.G s z)) :=
   (operators Y).comp (group b q hz).chart.toMonoidHom
@@ -71,11 +72,13 @@ def Special (Y : Action (M.G s z)) : Prop :=
       InductionStep.Compatible (group b q hz).dirs (action b q hz Y) d ∧
         ∀ x ∈ ideal b q hz, ∀ y, d x y = 0
 
+omit [LocalAssumptions D] in
 theorem good_ideal (k : Parameter) :
     (ideal b k.orbit.dualOrbit k.form : Set (group b k.orbit.dualOrbit k.form).R) = (b.stage k).ideal := by
-  have he := GoodParameter.singular (b.point k (E := D) (b.realForm k).registered) (b.input k)
+  have he := GoodParameter.singular (b.point k (E := D)) (b.input k)
   exact congrArg (fun I : TwoSidedIdeal (b.stage k).R ↦ (I : Set (b.stage k).R)) he
 
+omit [LocalAssumptions D] in
 theorem good_special (r : M.Registered) (k : Parameter) :
     b.Special r k = Special b k.orbit.dualOrbit k.form := by
   have hg : (b.position k r).group = (b.realForm k).chart := b.sameGroup r k 0
@@ -83,6 +86,7 @@ theorem good_special (r : M.Registered) (k : Parameter) :
   rw [hg,← good_ideal]
   rfl
 
+omit [LocalAssumptions D] in
 theorem mixed_special (k : MixedParameter.Key) :
     MixedParameter.intrinsic b k = Special b k.orbit k.form := rfl
 

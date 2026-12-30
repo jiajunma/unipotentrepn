@@ -17,7 +17,7 @@ open TypeAPacket
 variable {D : LocalData} {M : Models}
 
 def catalog (b : Catalog D M) : Catalog (TypeAPacket.verified D) M := fun s z h ↦
-  {b s z h with registered := (b s z h).registered}
+  {b s z h with presentation := (b s z h).presentation}
 
 theorem categories {b : Catalog D M} (h : b.Categories) : (catalog b).Categories := by
   intro s z v
@@ -31,7 +31,7 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
 def family (m : Doubled D W c η p hd) : Doubled (TypeAPacket.verified D) W c η p hd :=
   {m with scope := m.scope}
 
-variable [LocalAssumptions D] {b : Catalog D M} {r : M.Registered}
+variable {b : Catalog D M} {r : M.Registered}
   {u : Catalog.Pairs M} {a : SmoothCategory (M.representatives r.stable) (b.charts r)}
   {d : Components (b.charts r) (M.representatives r.stable)}
 

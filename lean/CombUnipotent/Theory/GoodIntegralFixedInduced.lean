@@ -23,7 +23,7 @@ open GoodDifferential GoodParabolic
 
 open GoodCoinvariant GoodParameter GoodOscillator
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (B : Catalog D M)
+variable {D : LocalData} {M : Models} (B : Catalog D M)
   (r : M.Registered) (u : LieModels B)
 
 /-- No parabolic registration is required at these rows. The other

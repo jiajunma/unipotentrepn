@@ -47,6 +47,6 @@ theorem registered (hAtlas : OscillatorChoice.SmoothAtlas b) :
 
 /-- The same real form in a different list of local assumptions. -/
 def forms : Catalog (core D) (OscillatorChoice.models b) :=
-  fun s z h ↦ {OscillatorChoice.catalog b s z h with registered := (b s z h).registered}
+  fun s z h ↦ {OscillatorChoice.catalog b s z h with presentation := (b s z h).presentation}
 
 end BMSZ.Theory.GoodIntegral.Actual

@@ -16,7 +16,7 @@ open FamilyBounds
 
 namespace Catalog
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M)
   (r : M.Registered) (p : Pairs M)
   (a : SmoothCategory (M.representatives r.stable) (b.charts r))
   {d : Components (b.charts r) (M.representatives r.stable)}

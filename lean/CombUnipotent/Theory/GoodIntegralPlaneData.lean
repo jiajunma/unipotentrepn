@@ -67,6 +67,7 @@ namespace PlaneData
 variable {B r u} (v : PlaneData B r u)
 include v
 
+omit [LocalAssumptions D] in
 theorem product : ProductData B r u := by
   refine ⟨v.groups,v.stages,?_⟩
   intro xs x p hd
@@ -75,6 +76,7 @@ theorem product : ProductData B r u := by
 
 theorem geometric : GoodOscillator.Geometric B r u := v.product.geometric
 
+omit [LocalAssumptions D] in
 theorem siegel : GoodSiegel.Data B r := v.product.siegel
 
 theorem integrals : v.siegel.Integrals v.siegel.parabolic.registered.plan :=

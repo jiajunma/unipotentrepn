@@ -15,6 +15,7 @@ variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
   (r : M.Registered) (f : Key → Bool) (k : Key)
 variable (a : SmoothCategory (M.representatives r.stable) (b.charts r))
 
+omit [LocalAssumptions D] in
 include a in
 theorem category : SmoothCategory (M.representatives r.stable) (charts b r f) where
   presentation := by

@@ -17,8 +17,8 @@ open Analysis.SectionTen TypeAPacket
 
 namespace Central.Parameters
 
-variable {D : LocalData} [LocalAssumptions D] {S : Stage} {s : Kind} {z : Signs}
-    {T : Tower} {C : Charts T} {u : Position C S s z} {h : DualOrbit S.rows (root s)}
+variable {D : LocalData} {S : Stage} {s : Kind} {z : Signs}
+    {T : Tower} {C : Charts T} {u : Position C S s z}
     {P : Parameters D S} {H : Type} [Group H] {B : P.F.Action H}
     {K : TwoSidedIdeal S.R}
 
@@ -44,7 +44,8 @@ theorem ordinary_ideal (hn : ¬Exceptional S.rows s) : S.ideal = P.ideal := by
   rw [hi,(P.equation _ B).mp hm]
   rfl
 
-theorem full (A : P.Action) (m : ParabolicInput D C h z)
+theorem full (A : P.Action) (h : DualOrbit S.rows (root s))
+    (first : s = .Dstar → Connected D (C.Unip S.rows s z) S.rows s z .I)
     (hk : Maximal (B.Admissible P.χ) K) : FullIdeal D u K := by
   have hd (e : S.sig.kind = .D ∨ S.sig.kind = .Dstar) : S.rows.sum % 2 = 0 := by
     rw [u.kind] at e
@@ -56,7 +57,7 @@ theorem full (A : P.Action) (m : ParabolicInput D C h z)
     have ei : I = P.left := (P.duflo _).unique hm (maximal_spec _ _)
     have ej : J = P.right := (P.duflo _).unique hj (maximal_spec _ _)
     subst I J
-    exact A.exceptional hi (hd (.inr (u.kind.trans he.1))) (m.orientations he ho) v hv
+    exact A.exceptional hi (hd (.inr (u.kind.trans he.1))) ⟨he,first he.1,ho⟩ v hv
   · exact A.nonexceptional (c.ordinary_ideal he) hd he
 
 end Chart

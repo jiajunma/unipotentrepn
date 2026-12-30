@@ -14,13 +14,14 @@ variable {D : LocalData} [LocalAssumptions D] {M : Models}
   {b : Catalog D M} (i : Parameter) (g : AtGroup (b.realForm i))
   (A : (b.realForm i).F.Action (b.stage i).space.isometryGroup)
 
-variable (hr : datum (b.point i (b.realForm i).registered) (goodLie i g) A ∈
+variable (hr : datum (b.point i (E := D)) (goodLie i g) A ∈
       D.dualityModels (b.stage i))
 
+omit [LocalAssumptions D] in
 theorem chosen_core (b : Catalog D M) (i : Parameter) :
-    (b.stage i).ideal = (b.point i (b.realForm i).registered).ideal := by
+    (b.stage i).ideal = (b.point i (E := D)).ideal := by
   rw [stable_ideal _ (b.input i)]
-  exact b.chosen _ _
+  exact b.chosen i (E := D)
 
 include hr
 
@@ -31,14 +32,14 @@ theorem catalog_formula :
       (b.stage i).ideal = I ∧ Maximal (A.Admissible (b.character i)) I ∧
       variety (goodLie i g) I =
         shapeClosure (b.stage i).space (bvCols i.xs (root i.s)) := by
-  let P := b.point i (b.realForm i).registered
+  let P := b.point i (E := D)
   refine ⟨P.ideal,chosen_core b i,(A.maximal_iff P.duflo P.χ _).mpr rfl,?_⟩
   have h := lemma_4_6 P (b.input i) (goodLie i g) A hr
   rw [b.kind i] at h
   exact h
 
 theorem catalog_lower :
-    ContainsDual (goodLie i g) (goodFrame b i) (b.point i (b.realForm i).registered) :=
+    ContainsDual (goodLie i g) (goodFrame b i) (b.point i (E := D)) :=
   registered_lower _ (b.input i) _ _ A hr
 
 theorem catalog_bounded (hd : OrbitBounds (b.stage i))

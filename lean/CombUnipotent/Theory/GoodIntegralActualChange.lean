@@ -15,14 +15,14 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M)
 
-variable {E : LocalData} (env : ∀ s z v, E.enveloping (b s z v).R)
-  [LocalAssumptions D] [LocalAssumptions E] (r : M.Registered) (u : LieModels b)
+variable {E : LocalData}
+  (r : M.Registered) (u : LieModels b)
   (r' : M.Registered)
 
 def change : Catalog E M :=
-  fun s z v ↦ {b s z v with registered := env s z v}
+  fun s z v ↦ {b s z v with presentation := (b s z v).presentation}
 
-def changed : LieModels (change b env) :=
+def changed : LieModels (change b (E := E)) :=
   fun s z v ↦ {u s z v with iso := (u s z v).iso}
 
 /-- Changing the registry preserves the chosen history and all native factors. -/
@@ -35,7 +35,7 @@ theorem rebase_once (g : Groups b)
         (k : _) (v : m.Z.family.Coordinates k),
         let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) a
         Compared q v ∧ Once q (nativeFactors q v)) :
-    FixedData (change b env) r' (changed b env u) := by
+    FixedData (change b (E := E)) r' (changed b (E := E) u) := by
   refine ⟨?g,stages,?_⟩
   case g =>
     refine ⟨?_,g.pairs,g.nonzero,g.constants⟩
@@ -53,7 +53,7 @@ theorem rebase (g : Groups b)
         (k : _) (v : m.Z.family.Coordinates k),
         let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) a
         Compared q v ∧ InducedInputs q v) :
-    FixedData (change b env) r' (changed b env u) := by
+    FixedData (change b (E := E)) r' (changed b (E := E) u) := by
   refine FixedData.of_induced _ _ _ ?g stages ?_
   case g =>
     refine ⟨?_,g.pairs,g.nonzero,g.constants⟩

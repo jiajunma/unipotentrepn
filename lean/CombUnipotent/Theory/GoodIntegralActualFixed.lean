@@ -17,8 +17,7 @@ open scoped Classical ComplexConjugate
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 open SiegelRegistered (reduced trim)
-variable [LocalAssumptions (core D)]
-  (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
+variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
 
 /-- Two geometric inputs. The first concerns only the rank-one
@@ -29,13 +28,10 @@ structure Comparisons : Prop where
     Nonempty (SiegelFourier.HC (F i).problem)
   induced : ∀ i, InducedInputs (base b hAtlas t h F i) (F i).u
 
-attribute [local instance] SiegelRegistered.assumptions
-variable [LocalAssumptions (trim (scope b hAtlas t h F))]
-
 set_option maxHeartbeats 600000 in
 theorem fixed (e : Comparisons b hAtlas t h F) :
     FixedData (output b hAtlas t h F) (registered b hAtlas) (model b hAtlas t h F) := by
-  refine rebase (forms b) (listed b hAtlas t h F) (registered b hAtlas) (lie b t) (registered b hAtlas)
+  refine rebase (forms b) (E := reduced (scope b hAtlas t h F)) (registered b hAtlas) (lie b t) (registered b hAtlas)
     (groups b t h) (fun {xs} p ↦ ⟨xs,p,rfl⟩) ?_
   intro xs x p hd
   let i : Index (forms b).stages := ⟨p,hd⟩

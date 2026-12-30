@@ -58,7 +58,7 @@ theorem initial (a : SmoothCategory A C) (u : Position C S s z)
 
 namespace Catalog
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} {M : Models}
   (b : Catalog D M) (r : M.Registered)
 
 theorem seed (a : SmoothCategory (M.representatives r.stable) (b.charts r))

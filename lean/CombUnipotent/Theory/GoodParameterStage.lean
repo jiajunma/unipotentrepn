@@ -15,7 +15,7 @@ open GoodCoinvariant Analysis.SectionTen.Moment.Cycle.Stabilizer
 open FamilyBounds
 
 namespace Catalog
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} {M : Models}
   (b : Catalog D M) (k : Parameter)
 
 /-- The group and Harish-Chandra coordinates are fixed once for a
@@ -35,7 +35,7 @@ def stage : Stage where
   add := (b.realForm k).add
   neg := (b.realForm k).neg
   center := (b.realForm k).center
-  ideal := TypeAPacket.maximal (LocalAssumptions.duflo _ (b.realForm k).registered) (b.character k)
+  ideal := TypeAPacket.maximal (b.realForm k).duflo (b.character k)
 
 theorem kind : (b.stage k).sig.kind = k.s := (b.realForm k).kind
 
@@ -55,32 +55,30 @@ theorem injective : Function.Injective b.stage := by
   intro k l h
   apply b.unique k <;> rw [h]
 
-variable {E : LocalData} (h : E.enveloping (b.stage k).R)
+variable {E : LocalData}
 
 def point : Central.Parameters E (b.stage k) where
-  registered := h
+  presentation := (b.realForm k).presentation
   F := (b.realForm k).F
   input := (b.realForm k).input
   χ := b.character k
   eval := (b.realForm k).eval _ _
   coordinate := b.coordinate k
 
-def adjoint : (b.point k h).Action where
+def adjoint : (b.point k (E := E)).Action where
   adj := (b.realForm k).adj
   fixed := (b.realForm k).fixed
   pfaffian := (b.realForm k).pfaffian
 
-variable [LocalAssumptions E]
-
-theorem chosen : (b.stage k).ideal = (b.point k h).left := rfl
+theorem chosen : (b.stage k).ideal = (b.point k (E := E)).left := rfl
 
 theorem chart {T : Tower} {C : Charts T} (u : Position C (b.stage k) k.s k.z) :
-    (b.point k h).Chart (action (b.realForm k).F) u :=
-  GoodParameter.chart _ (b.input k) _ u (b.chosen k h)
+    (b.point k (E := E)).Chart (action (b.realForm k).F) u :=
+  GoodParameter.chart _ (b.input k) _ u (b.chosen k (E := E))
 
 theorem maximal : Maximal ((action (b.realForm k).F).Admissible (b.character k))
-    (b.point k h).left :=
-  GoodParameter.maximal (b.point k h) (b.input k) _
+    (b.point k (E := E)).left :=
+  GoodParameter.maximal (b.point k (E := E)) (b.input k) _
 
 end Catalog
 

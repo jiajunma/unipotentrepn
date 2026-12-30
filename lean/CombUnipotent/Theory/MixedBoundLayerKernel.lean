@@ -16,8 +16,7 @@ open _root_.ILS Orbit.MYD
 
 variable {S : Stage} (X : Smooth S) (M N : Invariant X.π)
 
-
-variable {D : LocalData} [LocalAssumptions D] (u : OrbitFrame S)
+variable {D : LocalData} (u : OrbitFrame S)
   (P : Central.Parameters D S)
   (d : S.toClassicalGroup.CoverData)
   (ho : DualOrbit S.rows (root S.sig.kind))
@@ -49,7 +48,6 @@ theorem kernel_injective (ht : (assignment d u.orbit).has X.π v)
     Function.Injective q :=
   LinearMap.ker_eq_bot.mp (no_invisible X (InductionStep.kernel he) u P d ho e hc hg hz hf
     (InductionStep.Associated.kernel_null ht hr hw hq he))
-
 
 omit hf in
 theorem identify (ht : (assignment d u.orbit).has X.π v)

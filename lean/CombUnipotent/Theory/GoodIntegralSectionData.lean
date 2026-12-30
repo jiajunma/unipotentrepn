@@ -39,6 +39,7 @@ structure SectionData : Prop where
 variable {b r} (h : SectionData b r)
 include h
 
+omit [LocalAssumptions D] in
 theorem SectionData.siegel : GoodSiegel.Data b r := by
   refine ⟨h.groups,h.velocity,h.stages,?_⟩
   intro xs x p hd

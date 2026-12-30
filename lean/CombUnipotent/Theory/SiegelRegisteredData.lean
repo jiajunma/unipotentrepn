@@ -37,6 +37,7 @@ namespace Data
 variable {D b r t} (v : Data D b r t)
 include v
 
+omit [LocalAssumptions (trim D)] in
 theorem openData : OpenData b r t := by
   refine ⟨v.geometry,v.stages,?_⟩
   intro xs x p hd

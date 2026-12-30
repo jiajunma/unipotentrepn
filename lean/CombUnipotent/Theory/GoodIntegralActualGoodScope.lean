@@ -16,17 +16,6 @@ attribute [local instance] SiegelRegistered.assumptions
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-/-- For the original group list only the enveloping algebra assertion remains. -/
-theorem basic_iff :
-    LocalAssumptions (core (basic b)) ↔ (∀ s z v, TypeAPacket.Duflo (b s z v).R) := by
-  constructor
-  · exact fun a s z v ↦ a.duflo _ (AlgebraAt.group s z v)
-  intro u
-  refine {vacant with duflo := ?_}
-  intro R _ _ hR
-  cases hR with
-  | group s z v => exact u s z v
-
 variable (k : Parameter) (w : WallAt b hAtlas k)
 
 /-- Restriction to the one wall preserves the group and Lie model. -/

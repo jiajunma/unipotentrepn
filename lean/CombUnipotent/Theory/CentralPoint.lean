@@ -1,5 +1,6 @@
 import CombUnipotent.Theory.CentralInvariant
 import CombUnipotent.Theory.CentralPfaffian
+import CombUnipotent.Theory.JAMSGroupDuflo
 
 /-! # The two-sided ideal of a half-neutral point -/
 
@@ -20,7 +21,8 @@ namespace Central
 
 /-- Harish-Chandra coordinates before an orientation is chosen. -/
 structure Parameters (D : LocalData) (S : Stage) where
-  registered : D.enveloping S.R
+  /-- Coordinates on the actual defining space, independent of the central parameter. -/
+  presentation : S.R ≃ₐ[ℂ] Paper.JAMS.Family.GroupUEA S.toClassicalGroup
   F : Extension S.R S.Z
   input : ∀ z, (F.inv z).val = S.center.incl z
   χ : Character S.R
@@ -44,10 +46,9 @@ theorem split (hd : S.sig.kind = .D ∨ S.sig.kind = .Dstar → S.rows.sum % 2 =
   · have h0 : P.χ P.F.w = 0 := by simpa using h
     exact iff_of_false (not_not_intro h0) fun k ↦ h' ⟨k.1,k.2.1⟩
 
-variable [LocalAssumptions D]
-
 include P in
-theorem duflo : Duflo S.R := LocalAssumptions.duflo (D := D) S.R P.registered
+theorem duflo : Duflo S.R :=
+  Paper.JAMS.Family.group_duflo S.toClassicalGroup P.presentation
 
 def left := maximal P.duflo P.χ
 def right := maximal P.duflo (P.F.other P.χ)

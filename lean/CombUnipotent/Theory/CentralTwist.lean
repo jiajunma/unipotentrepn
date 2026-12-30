@@ -39,7 +39,7 @@ theorem twisted (A : Action P) (g : S.G) (x : (T.rep s z a).V) :
   rw [map_smul,covariance q A]
   exact smul_comm _ _ _
 
-variable [LocalAssumptions D]
+variable
     (hk : (P.ideal : Set S.R) ⊆ annihilator q.d) (hw : P.χ P.F.w ≠ 0)
 
 include hk hw in

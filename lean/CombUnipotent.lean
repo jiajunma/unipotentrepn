@@ -2683,6 +2683,7 @@ import CombUnipotent.Theory.JAMSGroupDuflo
 import CombUnipotent.Theory.GoodOscillatorMatrixModel
 import CombUnipotent.Theory.GoodOscillatorDuflo
 import CombUnipotent.Theory.GoodOscillatorChartDuflo
+import CombUnipotent.Theory.StageMatrixIdeals
 import CombUnipotent.Theory.JAMSFullKernel
 import CombUnipotent.Theory.JAMSZeroDirection
 import CombUnipotent.Theory.JAMSColumnShear

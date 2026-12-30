@@ -56,6 +56,7 @@ variable [LocalAssumptions D] {M : Models} (b : Catalog D M)
 def Opposite (k : Key) : Prop := Exceptional k.xs k.s →
   Evaluated (scope b r) k ((charts b r (opposite f)).Unip k.xs k.s k.z) .II
 
+omit [LocalAssumptions D] in
 theorem opposite_second (o : Opposite b r f k) : Second b r f k (scope b r) :=
   fun he ↦ (o he).connected
 

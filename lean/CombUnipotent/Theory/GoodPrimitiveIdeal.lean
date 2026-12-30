@@ -50,14 +50,14 @@ theorem radical {a : S.R} (h : a * a ∈ Annihilator.ideal δ) : a ∈ Annihilat
   have hc₀ := mul_self_eq_zero.mp (FaithfulSMul.algebraMap_injective _ _ hz)
   exact Annihilator.mem.mpr (fun x ↦ by rw [hc,hc₀,map_zero]; rfl)
 
-variable {D : LocalData} [LocalAssumptions D] (P : Central.Parameters D S)
+variable {D : LocalData} (P : Central.Parameters D S)
 
 theorem annihilator (h : OrbitInput S.rows (root S.sig.kind))
     (c : Infinitesimal δ S.center.incl (S.center.character S.rows)) :
     Annihilator.ideal δ = P.left := by
   have w := pfaffian_zero P h
   have hc := full_of_pfaffian P w c (radical d hd e (pfaffian_squared P w c))
-  have u := LocalAssumptions.duflo _ P.registered
+  have u := P.duflo
   exact (u P.χ).unique ⟨maximal d hd e,(TypeAPacket.over_iff _ _).mpr hc⟩
     (TypeAPacket.maximal_spec u P.χ)
 

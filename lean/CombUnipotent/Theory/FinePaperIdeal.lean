@@ -15,7 +15,7 @@ variable {S : Stage} {T : Tower} {C : Charts T} {s : Kind} {z : Signs}
     {v : Position C S s z} {y : T.A} {t : S.G}
 
 
-variable {D : LocalData} [LocalAssumptions D] {F : Central.Parameters D S} {I : Type}
+variable {D : LocalData} {F : Central.Parameters D S} {I : Type}
     {A : CharacterSpace (SpecialGroup S)} {b : A.Block I}
 open TypeAPacket
 
@@ -61,6 +61,8 @@ theorem enters (q : v.Regular y) (c : PfaffianBlock F (SpecialGroup S).subtype b
   intro r hr
   refine Annihilator.mem.mpr fun x ↦ hi ?_
   rw [derivative q (c.d i) line f hf,hk hr,map_zero]
+
+variable [LocalAssumptions D]
 
 theorem restrict (q : v.Regular y) (c : PfaffianBlock F (SpecialGroup S).subtype b)
     (a : F.Action) (ho : S.det t = -1)

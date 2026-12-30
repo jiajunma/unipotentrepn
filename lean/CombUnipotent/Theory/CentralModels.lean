@@ -34,7 +34,7 @@ theorem classification :
     Nonempty (Induced h z ≃ (u.packet K).U) ∧
       Construction.count? S.rows s z = some (Nat.card (u.packet K).U) ∧
         ∀ x : (u.packet K).U, Unitarizable ((u.packet K).rep x) :=
-  (c.full A m hk).classification r g m
+  (c.full A h m.quaternionic hk).classification r g m
 
 theorem action_form {cw : Set (BMSZ.Theory.Action (T.G s z))}
     (atlas : ∀ X ∈ cw, X.Simple → ∃ a ∈ T.cw s z,

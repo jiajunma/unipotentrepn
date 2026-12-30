@@ -29,7 +29,7 @@ def operator (P : Parameters D S) (q : u.Regular a) :
     (T.rep s z a).V →L[ℂ] (T.rep s z a).V :=
   ⟨q.d P.F.w.val,q.continuous _⟩
 
-theorem square [LocalAssumptions D] (hk : (P.ideal : Set S.R) ⊆ annihilator q.d)
+theorem square (hk : (P.ideal : Set S.R) ⊆ annihilator q.d)
     (x : (T.rep s z a).V) :
     P.operator q (P.operator q x) = (P.χ P.F.w * P.χ P.F.w) • x := by
   obtain ⟨z,hz⟩ := P.F.square

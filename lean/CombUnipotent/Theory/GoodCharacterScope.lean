@@ -33,16 +33,15 @@ instance expandedAssumptions [a : LocalAssumptions D] : LocalAssumptions (expand
     · exact law d xs h
 
 def catalog (b : Catalog D M) : Catalog (expanded D) M := fun s z h ↦
-  {b s z h with registered := (b s z h).registered}
+  {b s z h with presentation := (b s z h).presentation}
 
-variable [LocalAssumptions D] (b : Catalog D M) (r : M.Registered) (k : Parameter)
+variable (b : Catalog D M) (r : M.Registered) (k : Parameter)
 
 theorem stage : (catalog b).stage k = b.stage k := rfl
 
 theorem covered : (catalog b).stage k ∈ (expanded D).cycleStages :=
   Or.inr ⟨(b.realForm k).cover,bvCols k.xs (root k.s),rfl⟩
 
-omit [LocalAssumptions D] in
 theorem smoothness (h : b.Categories) : (catalog b).Categories := by
   intro s z v
   exact ⟨(h s z v).poly,(h s z v).count,(h s z v).complete,(h s z v).strong,

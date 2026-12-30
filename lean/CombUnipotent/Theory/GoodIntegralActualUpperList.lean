@@ -20,10 +20,10 @@ open OscillatorChoice.Rallis
 
 /-- The lower family belongs to the same chosen upper diagram. -/
 def SmallerSimple : Prop :=
-  ∀ [LocalAssumptions (core D)], ∀ u : Tests b, LowerSimple b u
+  ∀ u : Tests b, LowerSimple b u
 
 theorem smaller_simple : SmallerSimple b := by
-  intro _ u i
+  intro u i
   dsimp only
   intro hc
   exact (LowerFamily.tests_iff _ hc).mp (lower_models b u i hc)

@@ -13,7 +13,7 @@ open Construction Analysis.SectionTen.InductionStep
 open Counting.Continuation CharacterSpace Langlands Orthogonal
 open UnitaryLift (Unitarizable)
 
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} {xs : DualPart} {s : Kind}
   {h : DualOrbit xs (root s)} {T : Tower} {C : Charts T} {L : A.Linear}
   {P : WallProduct} {q : Standards P} {b : BadModel D h L}
   {G M J : Type} [Group G] [Group M] {r : SmallStandards D q J M G}
@@ -109,6 +109,8 @@ theorem lift (i : S.dirs.generators) :
 
 theorem disjoint : d.bad.DisjointPull (outer (k.odd ht)) :=
   k.pfaffian.separate k.action (k.nonzero ht) (k.det_odd ht) (lift (S := S)) (outer_apply _)
+
+variable [LocalAssumptions D]
 
 def read : Reading T alt sig d.p.target :=
   ⟨specialMap v,k.member,k.closed,projector d.bad d.tgt k.closed⟩

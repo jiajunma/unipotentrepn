@@ -14,7 +14,7 @@ open scoped ComplexConjugate
 open Counting Counting.JInduction Counting.Continuation Counting.Symmetric
 
 namespace Frame
-variable {G α : Type} [Group G] (F : Frame G)
+variable {G α : Type} [Group G] {n : ℕ} (F : Frame G n)
   (k : Deck G) (xs : DualPart) (bound : Action G → Prop)
 
 /-- The geometric input on p. 5 at this parameter. On irreducible
@@ -76,7 +76,7 @@ theorem coordinate (u : M.U) (v : M.cut.V) :
     r.eval.irr.repr (r.eval.ev v) (r.classes w u) = M.ev v u := by
   rw [classes,Wall.compare_coord,w.same.1,w.same.2.1,Pi.basisFun_repr]
 
-variable {G α : Type} [Group G] {F : Frame G} {k : Deck G}
+variable {G α : Type} [Group G] {n : ℕ} {F : Frame G n} {k : Deck G}
   {bound : Action G → Prop} {P : α → Action G}
 
 def packet (j : WallReading M (F.Point k xs bound P)) (h : F.Geometry k xs bound) :

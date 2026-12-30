@@ -45,7 +45,6 @@ open Analysis.SectionTen.InductionStep (Stage Smooth Theta CharacterLaw)
 open Analysis.SectionTen.InductionStep.ClassicalGroup.Family (SiegelProblem)
 
 structure LocalData where
-  enveloping : ∀ (R : Type) [Ring R] [Algebra ℂ R], Prop := fun _ _ _ ↦ False
   unitarySystems : Set UnitaryFock.System := ∅
   unitaryLifts : Set UnitaryLift.Data := ∅
   unitaryPackets : Set UnitaryLift.Data := ∅
@@ -98,7 +97,6 @@ theorem LocalAssumptions.splitVogan {D : LocalData} {s n} (M : SplitX s n)
 /-- Only external theorems. Recursion (3.16), cycle comparison, packet
 membership and the combinatorial calculations are separate obligations. -/
 class LocalAssumptions (D : LocalData) : Prop where
-  duflo : ∀ (R : Type) [Ring R] [Algebra ℂ R], D.enveloping R → TypeAPacket.Duflo R
   barbaschVogan : ∀ {S} (d : BVDual.Datum S), d ∈ D.dualityModels S → d.Ordinary
   metaplecticDuality : ∀ {S} (d : BVDual.Datum S), d ∈ D.dualityModels S → d.Metaplectic
   unitaryTensors : ∀ M ∈ D.unitarySystems, M.Completions

@@ -19,7 +19,7 @@ namespace Central.Parameters
 
 variable {D : LocalData} {S : Stage} {P : Parameters D S}
     {s : Kind} {z : Signs} {T : Tower} {C C' : Charts T}
-    {u : Position C S s z} [LocalAssumptions D]
+    {u : Position C S s z}
 
 namespace Action
 variable (A : Action P)

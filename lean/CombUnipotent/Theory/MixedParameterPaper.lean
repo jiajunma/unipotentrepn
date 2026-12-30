@@ -16,14 +16,11 @@ variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
 
 abbrev scope := extendScope (b.scopeData r)
 
-theorem registered : (scope b r).enveloping (stage b k (f k)).R :=
-  (model b k).registered
-
 /-- In (2.2) use the stable ideal, also when the first quaternionic
 chart uses one of its two maximal ideals. -/
 def special : Action (M.G k.s k.z) → Prop :=
   Paper.Special (position b r f k) (M.atlas k.s k.z).cw
-    (point b k (f k) (registered b r f k)).ideal
+    (point b k (f k) (E := scope b r)).ideal
 
 variable (a : SmoothCategory (M.representatives r.stable) (b.charts r))
   (g : ConstructionModel (b.scopeData r) (b.charts r))
@@ -32,9 +29,9 @@ variable (a : SmoothCategory (M.representatives r.stable) (b.charts r))
 
 include a g o m in
 theorem row : Paper.Row (scope b r) (special b r f k) (Construction.count k.xs k.s k.z) :=
-  .other (chart b r f k (registered b r f k) o)
-    (adjoint b k (f k) (registered b r f k)) ((category b r f a).differentiated (position b r f k))
-    (construction b r f g) m (maximal b k (f k) (registered b r f k))
+  .other (chart b r f k (E := scope b r) o)
+    (adjoint b k (f k) (E := scope b r)) ((category b r f a).differentiated (position b r f k))
+    (construction b r f g) m (maximal b k (f k) (E := scope b r))
     (GoodTower.paper (M.representatives r.stable) k.s k.z)
 
 variable {p : Catalog.Pairs M} {d : Components (b.charts r) (M.representatives r.stable)}
