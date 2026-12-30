@@ -1,8 +1,8 @@
-# What remains in JAMS Proposition 9.5
+# Standalone AC formula for normalized real parabolic induction
 
 [Paper status](../README.md) · [A06](../README.md#correction-index) · [Proof obligation #689](https://github.com/jiajunma/unipotentrepn/issues/689) · [Proposition 9.5, p. 69](https://doi.org/10.1090/jams/1082)
 
-**Conditional in Lean.** The [published application in the library](../../../CombUnipotent/LeviExtension/Registered.lean) uses a support inclusion and two registered character results. The argument below follows the separate specialization proof in the companion. The class comparison and several local computations have Lean proofs. The comparisons linking them on the same induced module are open.
+**Written proof and Lean status.** For JAMS 9.5 use the [standalone multiplicity formula](#exact-target) and the [direct specialization argument](#proof-in-dependency-order). The [public Lean theorem](../../../CombUnipotent/LeviExtension/Registered.lean) is conditional on support inclusion and two character registrations. See the [missing comparisons](#lean-evidence-and-missing-comparisons) and the [checked revisions](#checked-revisions) before reusing a result.
 
 ## Exact target
 
@@ -49,6 +49,21 @@ Here $\mathcal C(E)$ and $T(E,c)$ are precisely the permitted choices and output
 | Public theorem | [Registered comparison](../../../CombUnipotent/LeviExtension/Registered.lean) and [doubling](../../../CombUnipotent/LeviExtension/Doubling.lean) | [#689](https://github.com/jiajunma/unipotentrepn/issues/689) must construct the actual target action or prove its identification with normalized sections, prove the bound, and apply the direct result at both sites. |
 
 The current target action $\rho$ is a variable. [SupportInclusion](../../../CombUnipotent/LeviExtension/InducedBound.lean) only constrains its support. Agreement with the induced module does not follow from that inclusion, smoothness, genuineness and a good filtration. The two registrations supply mathematical information through `LocalAssumptions.familySchmidVilonen` and `LocalAssumptions.topWavefront`. Dropping them from the signature while leaving $\rho$ unrelated to the source would change the mathematical problem. The comparison needed here is an identification of representations and actions prior to taking associated cycles.
+
+## Checked revisions
+
+The [verification ledger](../VERIFICATION.md) and [replay rows](../replays.tsv) give the exact scope, revision, statements and axioms for each batch. Search by batch ID. The following results can be reused independently of the character comparison.
+
+| Batches | Checked result | Remaining use |
+|---|---|---|
+| ACPI18, `54c585047` | [`cycle_of_affine_family`](../../../CombUnipotent/LeviExtension/CycleOfAffineFamily.lean) applies the comparison to an affine derivative and compatible columns. | Construct the embedding and readings for the actual normalized induction. |
+| ACPI21, `4d526786d` | [`signed_affine_length`](../../../CombUnipotent/Orbit/Eigenflag/SignedAffineLength.lean) sums the dimensions at the fixed primes. | Prove the scalar regularity, free layers and residual ranks for this lattice. |
+| ACPI22–28, through `eff408cf3` | [`covariant_fibre_equiv`](../../../CombUnipotent/LeviExtension/CovariantFibreEquiv.lean), [`geometric_evaluation`](../../../CombUnipotent/LeviExtension/GeometricEvaluation.lean) and [`geometric_evaluation_quotient`](../../../CombUnipotent/LeviExtension/GeometricEvaluationQuotient.lean) give the kernel, surjection and evaluation on representatives for regular covariants. | Relate this quotient to the entries of the total symbol. |
+| ACPI29–31, through `fb42d2224` | [`paired_symbol_power`](../../../CombUnipotent/LeviExtension/PairedSymbolPower.lean) uses one exponent on the coefficient algebra and at the point. [`witt_inverse_parameter`](../../../CombUnipotent/LeviExtension/WittInverseParameter.lean) recovers the inverse relation. | Use the specific Witt block and the middle support. |
+| ACPI32, `15a478926` | [`fibre_induced_isomorphism`](../../../CombUnipotent/LeviExtension/FibreInducedIsomorphism.lean) gives the isomorphism on representatives when evaluation is onto, its kernel lies in the given relations and the image is the residual relation space. | Prove the two subspace assertions for the total equations. |
+| ACPI33, `a6c23ed4b` | [`witt_relation_range`](../../../CombUnipotent/LeviExtension/WittRelationRange.lean) puts every grading difference in the original relations for the actual Witt symbol, including nonreduced coefficient algebras. | Apply the result to extended sections and compute the residual image in [#799](https://github.com/jiajunma/unipotentrepn/issues/799). |
+
+The combinatorial output is already [`SYD.Over.coefficient`](../../../CombUnipotent/Orbit/InductionCycle.lean). The geometric argument must identify the ranks on the induced module with these coefficients for every permitted source and each target. [#793](https://github.com/jiajunma/unipotentrepn/issues/793) treats geometric points and the passage to formal paths. [#338](https://github.com/jiajunma/unipotentrepn/issues/338) assembles the signed lengths. The paper application is [#689](https://github.com/jiajunma/unipotentrepn/issues/689).
 
 ## Scope beyond (9.38)
 

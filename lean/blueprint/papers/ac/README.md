@@ -6,7 +6,11 @@
 
 This is a natural-language proof companion to the [graded comparison](../AC.md). It treats associated cycles (AC) of Harish-Chandra modules, their weak cycles and the parabolic induction needed in §§9–10. Formal proof status is recorded independently in [entries.tsv](../entries.tsv). A proposed declaration on these pages is a target for future work.
 
-For Proposition 9.5 see the [argument and its exact outstanding comparisons](induction-proof.md). The public Lean theorem still uses both character registrations. The direct argument computes individual weak cycle multiplicities. Use [D5](signed.md#d5-the-complete-formula) also when the source has no signed orbit or has both central signs. [CFM1–CFM5](compact-fibres.md) give the compact mean, lifting of all coefficient vectors and geometric evaluation on the formal paths.
+## Standalone parabolic induction formula
+
+Start with [the weak associated cycle of normalized real induction](induction-proof.md#exact-target) for **JAMS Proposition 9.5**. The [specialization proof](induction-proof.md#proof-in-dependency-order) uses the two axes of one family, the [signed branches and their multiplicities](signed.md#d5-the-complete-formula) and the [geometric fibres](compact-fibres.md#cfm4-changing-the-field-and-evaluating-the-total-matrix). [LA1–LA7](levi.md) give the extension to a general joint Levi.
+
+For formalization use the [Lean results, assumptions and remaining implications](induction-proof.md#lean-evidence-and-missing-comparisons) and the [checked revisions](induction-proof.md#checked-revisions). [#689](https://github.com/jiajunma/unipotentrepn/issues/689) tracks the standalone proof on the actual normalized sections and the removal of Schmid–Vilonen and `topWavefront` from `proposition_9_5` and `doubled`. The public declarations still use both registrations. The general Levi extension is [#511](https://github.com/jiajunma/unipotentrepn/issues/511).
 
 [FA1–FA5](elementary-steps.md) give the elementary ring and analysis arguments. [CLF1–CLF4](compact-length.md) prove the uniform denominator bound at a singular parameter.
 

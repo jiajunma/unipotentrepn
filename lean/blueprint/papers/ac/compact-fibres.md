@@ -166,6 +166,22 @@ follows by expanding the first matrix. Apply the same finite identity on both si
 
 Let $u$ be the universal middle matrix in the effective ring. By [CF1](compact-generation.md#cf1-the-effective-matrix) a positive power of $u$ vanishes in this ring. Take $n$ at least this exponent and an exponent killing the middle value $u_0$. Then $u^n=u_0^n=0$. In the split frame both cross products of $a$ and $j(u)$ vanish. The $(2n+1)$-st power of $ca+j(u)$ is therefore $c^{2n+1}a$, using $a^3=a$ and multiplicativity of $j$. Conjugation preserves this equality, and the same computation applies to the point over $\Omega$. Thus $d^{2n+1}X^{2n+1}=q$ and $d_0^{2n+1}X_0^{2n+1}=q_0$. The pairs of their coordinates are compatible. In particular all images of $r(l(q))-l(q_0)$ lie in $P$. This proves recovery for the actual grading even if the ring has nilpotents. It also applies to a zero middle space and to a conjugate split point, since the calculation of powers at the point commutes with conjugation.
 
+[ACPI29–33](../VERIFICATION.md) give [the common odd power](../../../CombUnipotent/LeviExtension/PairedSymbolPower.lean), [the effective Witt relation on every module vector](../../../CombUnipotent/LeviExtension/WittRelationRange.lean) and [the general quotient comparison](../../../CombUnipotent/LeviExtension/FibreInducedIsomorphism.lean). Its image and kernel hypotheses must still be verified on the sections in (F).
+
+**The coefficient action on extended sections.** Here are the maps implicit in (F). For a complex algebra $B$ acting complex linearly on $F$, extend multiplication by $b$ to
+$$
+  r_\Omega(b)(z\otimes f)=z\otimes bf .
+$$
+Balancing holds since $b$ commutes with complex scalars. This is $\Omega$-linear. Checking on pure tensors shows that $r_\Omega$ is a complex algebra map, so restriction of scalars gives the $B$-module used in the comparison of pairs. Complex scalars from $B$ and $\Omega$ agree and the $B$-action commutes with $\Omega$. For any complex linear evaluation $e:F\to N$, its extension takes $r_\Omega(b)(z\otimes f)-w(z\otimes f)$ to $z\otimes e(bf)-wz\otimes e(f)$. This identity holds before taking any quotient.
+
+For the grading, let $l_i(A)=B_V(Ai_1,i_2)$ for $i=(i_1,i_2)$, using the defining bilinear form $B_V$ of $V$. Its value on $gag^{-1}$ is the orbit entry at $g$ by the isometry identity, with value $l_i(a)$ at one. Thus multiplication by the recovered grading coefficient on a section agrees pointwise with scalar multiplication by that orbit entry. This uses $l_i(1\otimes gag^{-1})=l_i(gag^{-1})\,1$ in the effective ring and the scalar tower on $N$. On extending scalars, subtracting $l_i(1\otimes a)$ gives exactly the extension of multiplication by the orbit entry minus its value at one. Consequently the grading inclusion applies to all images in (E).
+
+For the middle entries put $D_b n=X_b n$ for a linear form $b$ on the middle matrix space, where $X_b$ is the corresponding generator of its polynomial presentation. At one the identity for the unit symbol gives
+$$
+ e(l(x)f)=l(a)e(f)+D_{l\circ j}e(f).
+$$
+For the Laurent symbol the first summand has the extra factor $s$. In either case the point value at $c_0a+j(y_0)$ is $c_0l(a)+(l\circ j)(y_0)$, by linearity on each tensor factor. The grading summands cancel after evaluation, leaving precisely $(1\otimes D_{l\circ j}-(l\circ j)(y_0))e_\Omega$. The parameter equation evaluates to zero. Therefore omitting this generator does not change the image span, even if the other index set is empty. This gives the stated intertwining for (F), independently of any rank identity.
+
 **Removing the grading and parameter relations.** Write $F=F(N)$. In the Laurent model a section is a finite sum of Laurent monomials with coefficients in $F$. Indeed a finite sum of matrix coefficients with values in Laurent polynomials has a common finite set of exponents, and the right covariance law is equivalent to that of each coefficient. After extending scalars the same statement holds with coefficients in $\Omega\otimes F$. Evaluation at $c_0\ne0$ is onto by constant sections. For $i>0$ use
 $$
  s^i-c_0^i=(s-c_0)\sum_{r=0}^{i-1}s^{i-1-r}c_0^r,\qquad
