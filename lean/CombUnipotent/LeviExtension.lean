@@ -932,3 +932,10 @@ import CombUnipotent.LeviExtension.FormalGraphComplex
 import CombUnipotent.LeviExtension.FormalGraphParameter
 import CombUnipotent.LeviExtension.FormalGraphValue
 import CombUnipotent.LeviExtension.FormalGraphCoordinate
+import CombUnipotent.LeviExtension.PolynomialChartScalar
+import CombUnipotent.LeviExtension.PolynomialChartModule
+import CombUnipotent.LeviExtension.PolynomialChartTower
+import CombUnipotent.LeviExtension.PolynomialChartRank
+import CombUnipotent.LeviExtension.AmbientGraphCoefficients
+import CombUnipotent.LeviExtension.AmbientGraphSupport
+import CombUnipotent.LeviExtension.AmbientGraphEvaluation

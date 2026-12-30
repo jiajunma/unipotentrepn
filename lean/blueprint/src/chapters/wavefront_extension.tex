@@ -8787,3 +8787,29 @@ vacuum coordinate and its inverse.
   transverse series takes the parameter to a nonzero element.
   Use the scalar tower and injectivity for the extension of fields.
 \end{proof}
+
+\begin{lemma}[Field ranks on an ambient polynomial chart]
+  \label{lem:levi_polynomial_chart_rank}
+  \lean{BMSZ.Theory.LeviExtension.Effective.polynomial_chart_scalar, BMSZ.Theory.LeviExtension.Effective.polynomial_chart_module, BMSZ.Theory.LeviExtension.Effective.polynomial_chart_tower, BMSZ.Theory.LeviExtension.Effective.polynomial_chart_rank, BMSZ.Theory.LeviExtension.Effective.ambient_graph_coefficients, BMSZ.Theory.LeviExtension.Effective.ambient_graph_support, BMSZ.Theory.LeviExtension.Effective.ambient_graph_evaluation}
+  \leanok
+  Let $P\twoheadrightarrow A$ be a surjection of commutative rings and $C=A[s^{-1}]$.
+  Let $N$ be a module over a commutative algebra $D$ with a map $C\to D$.
+  Restrict the action through $C$, $A$ and $P$ using this map.
+  For a character $\psi:C\to F$ and a field extension $F\to\Omega$, use
+  the composite $\alpha:P\to\Omega$ on the polynomial presentation. Then
+  \[
+   \dim_F(F\otimes_{C,\psi}N)=
+   \dim_\Omega(\Omega\otimes_{P,\alpha}N).
+  \]
+  If some $p\in P$ annihilates $N$ and $\alpha(p)\ne 0$, the latter tensor
+  is zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The composites defining the module actions agree on every scalar by
+  composition. The scalar tower laws follow from associativity of the action
+  of $D$. Apply the comparison for a surjection followed by localization
+  and scalar extension. In the last case multiply a pure tensor by
+  $\alpha(p)$, move $p$ to the second factor and cancel the nonzero scalar.
+  Tensor induction gives the vanishing of the entire space.
+\end{proof}
