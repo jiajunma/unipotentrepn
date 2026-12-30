@@ -8137,3 +8137,45 @@ vacuum coordinate and its inverse.
   entry. Expand $\ell(x)$ by linearity and cancel the grading
   contribution.
 \end{proof}
+
+\begin{lemma}[The full Laurent quotient at a split point]
+  \label{lem:levi_split_symbol_quotient}
+  \lean{BMSZ.Theory.LeviExtension.Effective.laurent_grading_relations, BMSZ.Theory.LeviExtension.Effective.laurent_actual_kernel, BMSZ.Theory.LeviExtension.Effective.laurent_actual_quotient, BMSZ.Theory.LeviExtension.CompactBase.split_symbol_quotient}
+  \leanok
+  Assume the middle module $N$ is on the adapted slice and has
+  nilpotent support. Use a classical cover and a subgroup $H$ of
+  the Levi containing the real compact part of the Levi. Let the
+  representation $\rho$ on $N$ have regular matrix functions on $H$
+  and intertwine the polynomial generators with the induced action
+  on the middle summand. Use the covariance action
+  $D(h)=\rho(h^{-1})$. Let $\Omega$ be a field over $\mathbf C$,
+  $c\in\Omega^\times$, and $y$ a nilpotent middle matrix over $\Omega$.
+  For the Laurent covariants $M$ there is a coefficient isomorphism
+  $J$ with the pointwise single formula and a stable full symbol
+  action. Let $P$ be the relations at $(cH_E+\iota(y),c)$ and $R$
+  the middle relations at $y$. Then $p=e v_c$ satisfies
+  $p(P)=R$ and induces an isomorphism
+  \[
+   (\Omega\otimes_{\mathbf C} M)/P
+     \longrightarrow (\Omega\otimes_{\mathbf C}N)/R,\qquad
+   [m]\longmapsto[p(m)].
+  \]
+  In particular $[z\otimes J^{-1}(\delta_i f)]$ maps to
+  $[c^i(z\otimes f(1))]$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The generator condition gives stability of unit sections. Take
+  the coefficient isomorphism furnished by finite Laurent expansion
+  and use stability under both shifts and under each entry.
+  Every grading difference on unit sections belongs to $v_c(P)$.
+  Indeed, lift the input along $v_c$, apply the recovered grading
+  relation on Laurent sections, and commute its orbit coefficient
+  through $v_c$. Hence $\ker e\subseteq v_c(P)$ by the grading
+  description of the evaluation kernel. Also $\ker v_c\subseteq P$
+  by the parameter relation. If $p(m)=0$, subtract from $m$ an
+  element of $P$ with the same $v_c$-image. The difference lies in
+  $\ker v_c$, proving $\ker p\subseteq P$. Now apply the quotient
+  criterion with the computed residual entries, and evaluate a
+  single to obtain the last formula.
+\end{proof}
