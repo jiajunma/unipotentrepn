@@ -785,3 +785,9 @@ import CombUnipotent.LeviExtension.PairedProjectionCharacter
 import CombUnipotent.LeviExtension.PairedProjectionExtend
 import CombUnipotent.LeviExtension.PairedOrbitEntry
 import CombUnipotent.LeviExtension.PairedOrbitCharacter
+import CombUnipotent.LeviExtension.OrbitBaseInclusion
+import CombUnipotent.LeviExtension.OrbitMeanAction
+import CombUnipotent.LeviExtension.OrbitMeanMap
+import CombUnipotent.LeviExtension.OrbitMeanConstant
+import CombUnipotent.LeviExtension.OrbitAverageRetraction
+import CombUnipotent.LeviExtension.OrbitPointExtension
