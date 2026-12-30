@@ -8342,3 +8342,14 @@ vacuum coordinate and its inverse.
   \leanok
   View $\Omega$ and $B$ as $A$-algebras via $\chi$ and $i$. The linear form $\chi r$ is $A$-linear. Its extension on $\Omega\otimes_A B$ takes $1$ to $1$, so the tensor algebra is nonzero. A finite set of complex generators of $B$ also generates it over $A$, and base change preserves finite type. Take a maximal ideal in the tensor algebra. The residue field is finite over $\Omega$ by the finite type field theorem and embeds into $\Omega$ since $\Omega$ is algebraically closed. Restrict the resulting point to the right factor, then restrict scalars to $\mathbf C$. The balancing identity for $i(a)$ gives the original character on $A$.
 \end{proof}
+
+\begin{lemma}[Recovering a character from compatible pairs]
+  \label{lem:levi_paired_orbit_character}
+  \lean{BMSZ.Theory.LeviExtension.Effective.relation_zero_scalar, BMSZ.Theory.LeviExtension.Effective.paired_projection_unique, BMSZ.Theory.LeviExtension.Effective.paired_projection_adjoin, BMSZ.Theory.LeviExtension.Effective.paired_projection_character, BMSZ.Theory.LeviExtension.Effective.paired_projection_extend, BMSZ.Theory.LeviExtension.Effective.paired_orbit_entry, BMSZ.Theory.LeviExtension.Effective.paired_orbit_character}
+  \leanok
+  Let $D\subset R\times\Omega$ be a complex subalgebra with $(0,z)\in D$ only for $z=0$. For $j:A\to R$ and generators $b_i$ of $A' \subset A$, suppose each $j(b_i)$ occurs as a first coordinate in $D$. There is a character $\chi:A'\to\Omega$ with $(j(a),z)\in D$ exactly when $\chi(a)=z$. This applies to the orbit algebra of a matrix whenever its conjugation coordinates are paired with a matrix over $\Omega$. The required condition over zero holds for the compatible pairs of every proper relation submodule.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a proper submodule, the pair $(0,z)$ puts all scalar multiples $zm$ in the submodule. If $z\ne0$ they span the whole space. In the general graph, subtract two pairs over one element to get uniqueness of the scalar. Existence extends from generators to their algebra by the unit, scalar, sum and product identities. Uniqueness makes these identities the character laws. For a conjugate matrix use the linear forms $T\mapsto B_Q(Tv,w)$, which give each orbit generator by the entry formula.
+\end{proof}

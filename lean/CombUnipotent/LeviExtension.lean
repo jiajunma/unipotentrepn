@@ -778,3 +778,10 @@ import CombUnipotent.LeviExtension.CharacterTensorExtend
 import CombUnipotent.LeviExtension.PointLiftRetraction
 import CombUnipotent.LeviExtension.PointLiftAgreement
 import CombUnipotent.LeviExtension.SplitAlgebraLift
+import CombUnipotent.LeviExtension.RelationZeroScalar
+import CombUnipotent.LeviExtension.PairedProjectionUnique
+import CombUnipotent.LeviExtension.PairedProjectionAdjoin
+import CombUnipotent.LeviExtension.PairedProjectionCharacter
+import CombUnipotent.LeviExtension.PairedProjectionExtend
+import CombUnipotent.LeviExtension.PairedOrbitEntry
+import CombUnipotent.LeviExtension.PairedOrbitCharacter
