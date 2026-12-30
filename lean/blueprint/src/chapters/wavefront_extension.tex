@@ -8865,3 +8865,23 @@ vacuum coordinate and its inverse.
   induction proves surjectivity. Evaluate the two kinds of generators
   using the linear chart evaluation formula.
 \end{proof}
+
+\begin{lemma}[Descent of the entry action]
+  \label{lem:levi_matrix_chart_factor}
+  \lean{BMSZ.Theory.LeviExtension.Effective.matrix_chart_section, BMSZ.Theory.LeviExtension.Effective.matrix_chart_restriction, BMSZ.Theory.LeviExtension.Effective.matrix_chart_linear_map, BMSZ.Theory.LeviExtension.Effective.matrix_chart_parameter_entry, BMSZ.Theory.LeviExtension.Effective.matrix_chart_linear_entry, BMSZ.Theory.LeviExtension.Effective.matrix_chart_entries, BMSZ.Theory.LeviExtension.Effective.matrix_chart_factor, BMSZ.Theory.LeviExtension.Effective.matrix_chart_descent}
+  \leanok
+  Let $w:X^*\to D$ be complex linear and vanish on the annihilator of $U$.
+  For $z\in D$, the substitution of $z$ and $w(\ell)$ for the parameter
+  and matrix variables factors through the finite chart. Two chart maps
+  agree if they agree after precomposition with the presentation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a linear retraction $p:X\to U$ of the inclusion.
+  Writing $q(x)=(p(x),0)$, send the form $L$ on the chart space to
+  $w(L\circ q)+L(0,1)z$. This is linear. It sends the last projection to $z$.
+  For the entry of $\ell$, the difference between the pulled back form and
+  $\ell$ vanishes on $U$, so the result is $w(\ell)$.
+  The chart evaluation lemma gives equality on each variable, hence on
+  all polynomials. Surjectivity of the presentation proves the last claim.
+\end{proof}

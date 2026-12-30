@@ -959,3 +959,11 @@ import CombUnipotent.LeviExtension.MatrixChartCover
 import CombUnipotent.LeviExtension.MatrixChartSurjective
 import CombUnipotent.LeviExtension.MatrixChartParameter
 import CombUnipotent.LeviExtension.MatrixChartEntryMap
+import CombUnipotent.LeviExtension.MatrixChartSection
+import CombUnipotent.LeviExtension.MatrixChartRestriction
+import CombUnipotent.LeviExtension.MatrixChartLinearMap
+import CombUnipotent.LeviExtension.MatrixChartParameterEntry
+import CombUnipotent.LeviExtension.MatrixChartLinearEntry
+import CombUnipotent.LeviExtension.MatrixChartEntries
+import CombUnipotent.LeviExtension.MatrixChartFactor
+import CombUnipotent.LeviExtension.MatrixChartDescent
