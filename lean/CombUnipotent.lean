@@ -2747,6 +2747,10 @@ import CombUnipotent.Theory.JAMSScalarCircle
 import CombUnipotent.Theory.JAMSScalarCircleAction
 import CombUnipotent.Theory.JAMSScalarCoordinates
 import CombUnipotent.Theory.JAMSOddGenuine
+import CombUnipotent.Theory.JAMSDeckAxis
+import CombUnipotent.Theory.JAMSDeckTurn
+import CombUnipotent.Theory.JAMSDeckDifferential
+import CombUnipotent.Theory.JAMSGenuineInfinite
 import CombUnipotent.Theory.JAMSPeriodFlux
 import CombUnipotent.Theory.JAMSPeriodFluxProofs
 import CombUnipotent.Theory.JAMSPeriodFluxIdentities
@@ -2833,6 +2837,10 @@ import CombUnipotent.Theory.JAMSHighestVector
 import CombUnipotent.Theory.JAMSWeightSubspace
 import CombUnipotent.Theory.JAMSSpecialPiece
 import CombUnipotent.Theory.JAMSFiniteCriterion
+import CombUnipotent.Theory.JAMSFiniteTypeAOperators
+import CombUnipotent.Theory.JAMSFiniteTypeACompact
+import CombUnipotent.Theory.JAMSLinearTypeAParameters
+import CombUnipotent.Theory.JAMSFiniteParameters
 import CombUnipotent.Theory.JAMSMatrixCommutator
 import CombUnipotent.Theory.JAMSMatrixCommutatorProofs
 import CombUnipotent.Theory.JAMSMatrixCommutatorIdentities
