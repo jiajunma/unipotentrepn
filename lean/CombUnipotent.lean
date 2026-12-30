@@ -8313,6 +8313,8 @@ import CombUnipotent.AC.ReesLatticeLowering
 import CombUnipotent.AC.ReesLatticePlane
 import CombUnipotent.AC.ReesAdmissibleOperators
 import CombUnipotent.AC.ReesCompactLattice
+import CombUnipotent.AC.ReesCycleOperators
+import CombUnipotent.AC.ReesCompactCycleLimit
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent

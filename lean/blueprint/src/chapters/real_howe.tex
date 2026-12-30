@@ -4963,6 +4963,155 @@ providing the individual powers at the prescribed parameter.
   and combine its two finite sets of homogeneous generators.
 \end{proof}
 
+\subsection{Laurent coefficients on the full inducing fibre}
+
+\begin{definition}[Laurent expansion by total degree]
+  \label{def:hw_inducing_coefficients}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.inducingCoefficients}
+  \leanok
+  For a graded plane module $Y$, write $F_n$ for its degree projections.
+  For a linear map $a$ to a complex vector space $X$ define
+  $e(y)_n=a(F_ny)$ in degree $n\geq 0$, with all negative terms zero.
+\end{definition}
+
+\begin{lemma}[Homogeneous components and vanishing on the inducing line]
+  \label{lem:hw_inducing_projections}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.component_idem, BMSZ.Theory.LeviExtension.CompactLift.component_orthogonal, BMSZ.Theory.LeviExtension.CompactLift.vanishing_component, BMSZ.Theory.LeviExtension.CompactLift.inducing_projections, BMSZ.Theory.LeviExtension.CompactLift.inducing_vanish, BMSZ.Theory.LeviExtension.CompactLift.homogeneous_spans, BMSZ.Theory.LeviExtension.CompactLift.finite_compact_span}
+  \leanok
+  \uses{def:hw_inducing_coefficients,thm:hw_axes}
+  Assume every vector is a finite sum of its lifted block projections,
+  and the projections to polynomial blocks carry $F_n$ to the row
+  projections in total degree $n$. Then $F_m F_n$ equals $F_n$ for
+  $m=n$ and is zero otherwise. With finite homogeneous expansions,
+  homogeneous vectors span. If evaluation at $(1,0)$ in each row factors
+  through $a$, then $e(y)=0$ forces every row of $y$ to vanish along
+  $s=0$. An equivariant embedding into the polynomial extension of a
+  rational compact representation gives finite compact translation spans.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Test a monomial coefficient in a shifted row twice. It survives
+  exactly when both projections select its degree. The lifted blocks
+  detect zero, which gives the formula on $Y$. Sum the resulting
+  homogeneous components. For the vanishing assertion project to the
+  line degree by degree. The restriction of a row of shift $d$ in
+  total degree $n$, multiplied by $t^d$, is its unit value times
+  $t^n$. Cancel $t^d$ in the polynomial ring. For the last assertion
+  restrict the rational tensor action through the embedding. Local
+  algebraicity gives a finite dimensional subspace containing the orbit.
+\end{proof}
+
+\begin{lemma}[Slices and clearing Laurent sums]
+  \label{lem:hw_inducing_clear}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.inducing_nat, BMSZ.Theory.LeviExtension.CompactLift.inducing_neg, BMSZ.Theory.LeviExtension.CompactLift.inducing_shift, BMSZ.Theory.LeviExtension.CompactLift.inducing_preserve, BMSZ.Theory.LeviExtension.CompactLift.shift_power, BMSZ.Theory.LeviExtension.CompactLift.clear_sum, BMSZ.Theory.LeviExtension.CompactLift.clear_finite, BMSZ.Theory.LeviExtension.CompactLift.kernel_sum}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.inducing_piece, BMSZ.Theory.LeviExtension.CompactLift.inducing_support, BMSZ.Theory.LeviExtension.CompactLift.inducing_slice, BMSZ.Theory.LeviExtension.CompactLift.clear_inducing_axis}
+  \leanok
+  \uses{lem:hw_inducing_projections}
+  Let $P$ be a graded submodule. Assume finite expansions by the
+  orthogonal projections, that multiplication by $t$ raises degree,
+  that $a(ty)=a(y)$ and that $a(P)=X$. Then $e$ has finite support
+  on each vector, and $e(P)$ contains every component of its elements.
+  Every finite Laurent polynomial lifts in $P$ after multiplication
+  by a nonnegative power of $t$. Divisibility in $P$ by $s$ after
+  such a shift is closed under finite sums.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Projection to degree $n$ selects exactly the coefficient in that
+  degree. A degree raising operator intertwined by $a$ shifts the
+  exponent by one and applies the corresponding operator, including
+  at degree zero. A degree preserving operator has no shift. Thus
+  the powers of $t$ give all nonnegative shifts. For a prescribed
+  coefficient in degree $d$ take a preimage under $a$ and separate
+  its finitely many components. For a component of degree $k$ raise
+  the source by $\max(d-k,0)$ and the target by $\max(k-d,0)$.
+  These degrees agree. When adding two lifts, multiply each by the
+  clearing power of the other. This proves the two finite sum assertions.
+\end{proof}
+
+\begin{definition}[Value in the full local fibre]
+  \label{def:hw_full_fibre_value}
+  \lean{BMSZ.Theory.LeviExtension.LocalEvaluation.fullValue}
+  \leanok
+  \uses{thm:hw_symbol_family}
+  Evaluate at $(1,z)$ and then reduce the full local module modulo
+  the local parameter. Denote this map by $a$.
+\end{definition}
+
+\begin{lemma}[The actions on the coefficients of the full fibre]
+  \label{lem:hw_full_fibre_actions}
+  \lean{BMSZ.Theory.LeviExtension.LocalEvaluation.full_t, BMSZ.Theory.LeviExtension.LocalEvaluation.full_s, BMSZ.Theory.LeviExtension.LocalEvaluation.full_lie, BMSZ.Theory.LeviExtension.LocalEvaluation.full_compact, BMSZ.Theory.LeviExtension.LocalEvaluation.zero_stable, BMSZ.Theory.LeviExtension.LocalEvaluation.full_coords, BMSZ.Theory.LeviExtension.LocalEvaluation.full_onto}
+  \lean{BMSZ.Theory.LeviExtension.LocalEvaluation.full_shift, BMSZ.Theory.LeviExtension.LocalEvaluation.full_zero, BMSZ.Theory.LeviExtension.LocalEvaluation.full_scaled_lie, BMSZ.Theory.LeviExtension.LocalEvaluation.full_scaled_compact}
+  \leanok
+  \uses{def:hw_full_fibre_value,lem:hw_inducing_clear,thm:hw_local_family}
+  Under the column and constant section hypotheses of the local
+  family theorem $a$ is onto, and the unit point coordinates factor
+  through it. On the corresponding Laurent coefficients multiplication
+  by $t$ shifts degree by one and $s$ acts by zero. With the indicated
+  degrees the Lie operators shift degree by one and apply the Lie
+  action of the full fibre. The compact operators preserve degree
+  and apply the compact action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the local column and residue calculations to the zero
+  sublattice. The quotient is the full fibre. Evaluation takes $t$ to
+  one and $s$ to the local parameter. The quotient projection commutes
+  with both actions. Apply the component calculation to these four
+  identities.
+\end{proof}
+
+\begin{lemma}[Clearing and the saturated kernel on the inducing axis]
+  \label{lem:hw_inducing_kernel}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.block_kernel, BMSZ.Theory.LeviExtension.CompactLift.block_clear, BMSZ.Theory.LeviExtension.CompactLift.block_division}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.kernel_inducing_axis, BMSZ.Theory.LeviExtension.CompactLift.inducing_onto}
+  \leanok
+  \uses{lem:hw_inducing_projections,lem:hw_full_fibre_actions,thm:hw_axes}
+  Suppose a lattice $P$ is preserved by all lifted block projections
+  and its projected blocks satisfy both axis tests. Under the preceding
+  unit evaluation and reconstruction hypotheses, the restriction of
+  $a$ to $P$ is surjective. Each $x\in P$ with $e(x)=0$ satisfies
+  $t^n x\in sP$ for some $n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On a block, clear $t$ in the cover modulo $s$ and lift the result
+  into $P$ using preservation by the projection. Evaluation at $(1,0)$
+  leaves the desired value unchanged. Add over the finitely many
+  blocks of a preimage. For a kernel vector divide each row by $s$
+  in the ambient free module. Its quotient lies in the projected
+  lattice after clearing a power of $t$ by the kernel test. Lift that
+  multiple into $P$ and take a common exponent for the finite sum.
+\end{proof}
+
+\begin{theorem}[Specialization of the full fibre from a finite symbol]
+  \label{thm:hw_cycle_of_symbol}
+  \lean{BMSZ.Theory.LeviExtension.LocalEvaluation.cycle_of_symbol}
+  \leanok
+  \uses{lem:hw_inducing_kernel,lem:hw_inducing_clear,thm:hw_symbol_family,thm:ac_rees_compact_cycle_limit}
+  Use the local evaluation, constant sections, split polynomial blocks
+  and translates of the finite symbol theorem. Assume finite
+  reconstruction by blocks and degrees, the shifted row projections,
+  an equivariant polynomial embedding with rational compact action
+  and finite types, and finite types on the full fibre. Impose the
+  scaled bracket, covariance, the compact lowering condition and
+  the degrees of the operators. If the symbol at $(0,1)$ is finite,
+  the full local fibre has finite length. There is a stable graded
+  lattice with both axis tests, Noetherian over the operator algebra,
+  giving the cycle comparison for this fibre.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Rationality gives finite translation spans. The row calculation
+  gives homogeneous spanning. Apply the finite symbol theorem to
+  construct the lattice, which is preserved by the lifted projections
+  by the translate hypothesis. Use the preceding lemma and Laurent
+  clearing for its inducing axis. Apply the compact lattice comparison
+  with the coefficient identities on the full fibre. This leaves
+  the identification of the action with normalized induction and
+  evaluation on the symbol axis for the geometric application.
+\end{proof}
+
 \subsection{Regular functions on the semisimple base}
 
 \begin{lemma}[Exactness on finite vectors]

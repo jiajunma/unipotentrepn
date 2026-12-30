@@ -5582,3 +5582,63 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   one after localization. Index the coordinates by the pairs of
   a branch and a basis index, and count this finite set.
 \end{proof}
+
+
+\begin{lemma}[Lifting through a regular scalar]
+  \label{lem:eigenflag_scalar_basis}
+  \lean{BMSZ.Orbit.Eigenflag.surjective_mod_scalar, BMSZ.Orbit.Eigenflag.injective_mod_scalar, BMSZ.Orbit.Eigenflag.coordinates_multiple}
+  \lean{BMSZ.Orbit.Eigenflag.scalar_basis, BMSZ.Orbit.Eigenflag.scalar_basis_dimension}
+  \leanok
+  Let $M$ be a finite module over a commutative Noetherian ring $R$,
+  and let $s$ belong to an ideal contained in the Jacobson radical.
+  Suppose multiplication by $s$ on $M$ is injective.
+  Let $q:R\to S$ be onto with kernel $(s)$, and let
+  $M\to L$ be $q$-linear with kernel $sM$. Given a finite basis of $L$
+  over $S$ and lifts of all its members, these lifts form an $R$-basis
+  of $M$. For every field $K$ receiving $R$, the dimension of
+  $K\otimes_R M$ is the cardinality of the given basis.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Map a free module on the basis indices to the chosen lifts.
+  Reduce any vector of $M$, expand and lift the coefficients using $q$.
+  This gives generation modulo $s$, so Nakayama gives surjectivity.
+  Every relation reduces to zero in each coordinate by independence.
+  Divide the coordinates by $s$. The result is again a relation by
+  regularity on $M$. The kernel is finite by Noetherianity, hence
+  Nakayama applied to the kernel makes it zero. Transport the
+  coordinate basis and extend scalars. The same proof includes the
+  empty basis.
+\end{proof}
+
+\begin{definition}[Orbit powers over the coordinate ring]
+  \label{def:eigenflag_orbit_power}
+  \lean{BMSZ.Orbit.Eigenflag.orbit_power}
+  \leanok
+  For a commutative $R$-algebra $A$, an ideal $J$ of $A$
+  and an $A$-module $M$, view $J^iM$ as an $R$-submodule by
+  restriction of scalars.
+\end{definition}
+
+\begin{theorem}[A basis from the orbit filtration]
+  \label{thm:eigenflag_orbit_power_basis}
+  \lean{BMSZ.Orbit.Eigenflag.section_basis, BMSZ.Orbit.Eigenflag.extension_basis, BMSZ.Orbit.Eigenflag.inclusion_quotient_exact}
+  \lean{BMSZ.Orbit.Eigenflag.layer_basis, BMSZ.Orbit.Eigenflag.filtered_basis, BMSZ.Orbit.Eigenflag.orbit_power_basis}
+  \leanok
+  \uses{def:eigenflag_orbit_power}
+  Let $J^n M=0$. If each $J^i M/J^{i+1}M$ for $0\le i<n$
+  has an $R$-basis of cardinality $d_i$, then $M$ has an
+  $R$-basis of cardinality $\sum_{i<n}d_i$. The corresponding
+  statement holds for any finite descending filtration ending in zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $U\subset W$, the quotient map by the inverse image
+  of $U$ in $W$ has kernel the image of the inclusion.
+  Lift a basis of the quotient. Its linear extension is a section,
+  as can be checked on that basis. The splitting transports
+  the product basis to $W$. Starting from the empty basis of the
+  last term, apply this calculation at each step and add the ranks.
+  The powers are descending even after restricting scalars,
+  and the zeroth power gives $M$.
+\end{proof}
