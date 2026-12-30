@@ -64,6 +64,7 @@ are three different measures of progress.
 | [#313](https://github.com/jiajunma/unipotentrepn/issues/313) | Proved on all ten groups | [Duflo for the three matrix families](../../CombUnipotent/Theory/JAMSDuflo.lean) holds at every full central character (#353). [The stable ideal and annihilator test](../../CombUnipotent/Theory/JAMSFullKernel.lean) follow when the two kernels coincide. The full group test and the type A central character are proved (#333, #345). The four type A rows now have the annihilator comparison on the original differential (#358). The greatest ideal over any restricted character is proved for the full group (#381). For the six other signatures, the invariant kernels and the stable annihilator comparisons on nonzero modules are proved (#449). The metaplectic half-trace normalization is checked in #522. The [full comparison](../../CombUnipotent/Theory/JAMSAnnihilator.lean) uses the unique derivatives from #535 and #561, both signs from #552 and the paper ideal from #555. [The equivalent statement of Theorem 2.1](../../CombUnipotent/Theory/JAMSTheoremIdeal.lean) retains unitarity as the goal. |
 | [#587](https://github.com/jiajunma/unipotentrepn/issues/587) | Proved | [At zero highest weight](../../CombUnipotent/Theory/JAMSAugmentationGreatest.lean) the greatest proper stable ideal is the augmentation kernel. [Its action test](../../CombUnipotent/Theory/JAMSZeroWeightCriterion.lean) is vanishing of all generators in each of the six classical rows. |
 | [#607](https://github.com/jiajunma/unipotentrepn/issues/607) | Proved | [The augmentation](../../CombUnipotent/Theory/JAMSTrivialPaths.lean) differentiates an action trivial on all one-parameter subgroups. [The unique derivative](../../CombUnipotent/Theory/JAMSTrivialDerived.lean) vanishes on Lie generators. [The scalar line](../../CombUnipotent/Theory/JAMSNativeScalar.lean) satisfies the path and category conditions. |
+| [#632](https://github.com/jiajunma/unipotentrepn/issues/632) | Proved | [The skew projection](../../CombUnipotent/Theory/JAMSMatrixSkewEquivariance.lean) intertwines the whole isometry group and commutators with its Lie algebra. It is twice the identity on Lie elements. |
 | [#321](https://github.com/jiajunma/unipotentrepn/issues/321) | Definite signatures, single rows and odd covered sizes proved | [Theorem 2.1 on the compact groups](../../CombUnipotent/Theory/JAMSCompact.lean) covers every partition for both phases when either index vanishes (#339). The reduction in #370 leaves the signatures with both indices positive and at least two rows. In odd size there is no genuine special action on the cover (#483). The type A ideal comparison is proved in #358. |
 | [#483](https://github.com/jiajunma/unipotentrepn/issues/483) | The lifted scalar circle in every signature | [Normalization and the odd obstruction](../../CombUnipotent/Theory/JAMSOddGenuine.lean) give determinant one and phase one representatives for the operators in positive size. Odd size excludes all genuine special actions on the cover. |
 | [#490](https://github.com/jiajunma/unipotentrepn/issues/490) | Proved in both directions | [The Cayley comparison](../../CombUnipotent/Theory/JAMSCayleyImage.lean) identifies the full determinant one image and checks the height in the signature coordinates. The lift to the two groups is in #492. |
@@ -298,6 +299,14 @@ are unconditional. The representation count requires the hypotheses of C-2.27.
 The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
+
+For #632 the projection in GJCF1 acts on the original defining matrix.
+It works for every orthogonal dimension and every even symplectic
+dimension. Job 4897003 checked the 14 theorem types, all 17 chapter
+declarations, strict coverage and imported axioms at `0a5f660aad4f`.
+The 29 project modules do not import the registration module.
+Job 4897022 matched sources, proof credits and the fresh replay.
+Use the projection for the invariant in #645 and brackets in #646.
 
 For #607, GJZA1 covers the path test and scalar example at `6c72976e25f0`.
 Job 4896869 checked coverage, four expected theorem types, imported axioms,
@@ -808,6 +817,7 @@ kind, statement specification, projection owner, type hash and axioms.
 | GJFN2 | 295613235659 | 5 | 10 | The original test and the invariant ideal on the same action, all ten groups, the adapted basis equivalence and the corresponding unitarity assertion. Fresh job 4896875, request 281602e3efa746f48e4f7da103016440. |
 | GJAG1 | 6a69120affdc | 4 | 8 | Augmentation, the cyclic relations, invariance under the full adjoint group and the scalar-kernel characterization on each classical signature. Fresh job 4896873, request fe57afc2cdd948b8a4a983d64446ff89. |
 | GJZA1 | 6c72976e25f0 | 3 | 4 | One-parameter tests for the augmentation on the smooth space, uniqueness of the canonical derivative and the simple scalar example. Fresh job 4896874, request 3d484aa5168a4775b65362a968d4ffd0. |
+| GJCF1 | 0a5f660aad4f | 5 | 17 | The bilinear transpose and projected matrix units, equivariance under every isometry and the infinitesimal action. Fresh job 4897004, request 06537b6ba78345c3a8c71d5988c9b05a. |
 | AC49 | 577a476be3 | 3 | 21 | [K2a](ac/strictness.md#k2a-local-algebra-for-the-lean-proof), independent source coordinates, the actual quadratic derivative and the flat open at small excess. Fresh job 4894754, request 38d95a2e896e43a288346234db10dd7a. |
 | AC48 | 32af6f34c1 | 5 | 17 | [K2a](ac/strictness.md#k2a-local-algebra-for-the-lean-proof), tensor injectivity and first graph homology on a principal open. Fresh job 4894784, request eecd2074c57649058d055d1bf51fd860. |
 | AC61 | e18e44f8d4 | 11 | 33 | [Exactness on the top](../../CombUnipotent/AC/BalancedKernel.lean), [every layer](../../CombUnipotent/AC/LayerIdentity.lean), [integral equality](../../CombUnipotent/AC/SmallExcessIdentity.lean), [two projections](../../CombUnipotent/AC/FullIdentity.lean) and [all signatures](../../CombUnipotent/AC/GoodSignatures.lean). Fresh job 4896278, request c07faefa37504a53873454daac700c39. |
