@@ -7720,3 +7720,51 @@ vacuum coordinate and its inverse.
   the inverse equivalence. Surjectivity follows by lifting the
   constant term.
 \end{proof}
+
+\begin{lemma}[Laurent coordinates on the actual covariants]
+  \label{lem:levi_laurent_section_identify_single}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.laurent_section_write_all, BMSZ.Theory.LeviExtension.CompactBase.laurent_section_identify, BMSZ.Theory.LeviExtension.CompactBase.laurent_section_identify_single}
+  \leanok
+  For $H$ in the Levi and coefficientwise intertwining as above,
+  let $F$ and $M$ be the covariant modules with values in $U$ and
+  $W$. Every section of $M$ is obtained by writing a finite family
+  in $F$. There is a complex linear equivalence
+  $J:M\longrightarrow\bigoplus_{\mathbb Z}F$ whose inverse is the
+  writing map and which satisfies
+  $J^{-1}([i,f])(g)=e^{-1}([i,f(g)])$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extract the finite family of coefficient sections. Writing it back
+  recovers the function, since all its coefficients at every point
+  are unchanged and $e$ is injective. Restrict the writing map to
+  the covariants in its codomain. It is onto by this recovery and
+  injective by the coefficient formula. Invert it and evaluate on a
+  single term.
+\end{proof}
+
+\begin{lemma}[Single terms after scalar extension]
+  \label{lem:levi_laurent_geometric_induction}
+  \lean{BMSZ.Theory.LeviExtension.Effective.laurent_geometric_induction, BMSZ.Theory.LeviExtension.Effective.laurent_parameter_conjugate, BMSZ.Theory.LeviExtension.Effective.laurent_scalar_conjugate, BMSZ.Theory.LeviExtension.Effective.laurent_symbol_conjugate, BMSZ.Theory.LeviExtension.Effective.laurent_parameter_positive, BMSZ.Theory.LeviExtension.Effective.laurent_parameter_negative}
+  \leanok
+  For any complex equivalence $J$ as above, $\Omega$-linear maps
+  out of $\Omega\otimes M$ agree if they agree on all
+  $z\otimes J^{-1}([i,f])$. For a complex endomorphism of $M$
+  acting on these Laurent terms before extension by a shift, by
+  a coefficient operator $A$, or by $[i,f]\mapsto
+  [i+1,Af]+[i,Bf]$, conjugation by $J_\Omega$ gives the shift,
+  the coefficient operator $A_\Omega$, or the same two-term rule
+  with $A_\Omega,B_\Omega$, respectively. On the Laurent coefficient
+  space multiplication by $T$ and by $T^{-1}$ takes an inverse
+  single term to the inverse term in degree $i+1$ and $i-1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use tensor induction and write the second factor of a pure
+  tensor as $J^{-1}(p)$. Induct on the finite sum $p$ by zero,
+  addition and single terms. For each of the three comparisons
+  apply the criterion to the two composites. On a single term the
+  formula for $J_\Omega$ gives exactly the stated rule. For $T$
+  and its inverse apply the coefficient equivalence and the forward
+  and backward shift identities to a single term.
+\end{proof}
