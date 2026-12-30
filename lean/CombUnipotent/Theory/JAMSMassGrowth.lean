@@ -1,4 +1,4 @@
-import CombUnipotent.Theory.JAMSMassEstimates
+import CombUnipotent.Theory.JAMSMassBlocks
 import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 
 /-! # Moderate growth of the initial diagonal -/
