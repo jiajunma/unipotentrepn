@@ -8019,3 +8019,38 @@ vacuum coordinate and its inverse.
   extend by linearity from pure tensors. For the last formula apply
   Laurent evaluation to a single and move its scalar through $e$.
 \end{proof}
+
+\begin{definition}[Evaluation with values in an extension vector space]
+  \label{def:levi_regular_omega_point}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.regularOmegaPoint}
+  \leanok
+  Let $\chi\colon A\to\Omega$ be a complex algebra map. For an
+  $\Omega$-space $Z$ with compatible complex structure, compose the
+  complex tensor evaluation with $\Omega\otimes_{\mathbf C}Z\to Z$,
+  $u\otimes z\mapsto uz$. We use this map on regular functions.
+\end{definition}
+
+\begin{lemma}[Compatibility of evaluation with scalar and linear maps]
+  \label{lem:levi_regular_omega_evaluation}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.regular_omega_const, BMSZ.Theory.LeviExtension.CompactBase.regular_omega_pure, BMSZ.Theory.LeviExtension.CompactBase.regular_omega_scalar, BMSZ.Theory.LeviExtension.CompactBase.regular_omega_post, BMSZ.Theory.LeviExtension.CompactBase.regular_omega_constant_smul, BMSZ.Theory.LeviExtension.CompactBase.regular_omega_product_mem, BMSZ.Theory.LeviExtension.CompactBase.regular_omega_linear}
+  \leanok
+  Evaluation fixes constant vectors, sends $a z$ to $\chi(a)z$
+  and intertwines multiplication by $a\in A$ with multiplication by
+  $\chi(a)$. It commutes with $\Omega$-linear postcomposition and
+  constant $\Omega$-scalars on regular functions. Pointwise multiplication
+  of a regular $\Omega$-valued scalar by a regular vector is regular.
+  For a complex linear $L\colon M\to Z$ and regular $f$ in $M$, evaluation
+  of $Lf$ equals the scalar extension of $L$ applied to the tensor
+  evaluation of $f$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply tensor evaluation to constants and pure coefficient functions,
+  then multiply out the tensor factor. For a linear map use its
+  compatibility with tensor evaluation and compare the two composites
+  on pure tensors. This also treats multiplication by a fixed scalar.
+  For regularity of the product expand the regular scalar in the span
+  of coefficient functions times constants. Each term acts on the
+  vector function first by a constant map and then by a coefficient,
+  both of which preserve regularity. Add the resulting functions.
+\end{proof}

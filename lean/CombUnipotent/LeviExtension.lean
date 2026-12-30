@@ -683,3 +683,11 @@ import CombUnipotent.LeviExtension.LaurentUnitMiddleValue
 import CombUnipotent.LeviExtension.LaurentUnitGrading
 import CombUnipotent.LeviExtension.LaurentUnitRemainder
 import CombUnipotent.LeviExtension.LaurentEvaluationComposition
+import CombUnipotent.LeviExtension.RegularOmegaPoint
+import CombUnipotent.LeviExtension.RegularOmegaConst
+import CombUnipotent.LeviExtension.RegularOmegaPure
+import CombUnipotent.LeviExtension.RegularOmegaScalar
+import CombUnipotent.LeviExtension.RegularOmegaPost
+import CombUnipotent.LeviExtension.RegularOmegaConstantSmul
+import CombUnipotent.LeviExtension.RegularOmegaProductMem
+import CombUnipotent.LeviExtension.RegularOmegaLinear
