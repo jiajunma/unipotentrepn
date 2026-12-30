@@ -1,0 +1,249 @@
+\chapter{The primitive sums on signed unitary chains}
+\label{chap:unitary_chain_counts}
+
+We isolate the finite calculation in Counting, Lemma~7.6 and
+(2.6)--(2.7), for issue \#676. A signed family is indexed by a
+finite set $I$. Its lengths $d_i$ are positive, and its generator
+signs $\sigma_i$ take values in $\{1,-1\}$. Equal pairs are
+repeated with their full multiplicities. Write $\delta=0$ in the
+ordinary sector and $\delta=1$ in the genuine sector.
+
+\begin{definition}[The two colours and the allowed offsets]
+  \label{def:uj_slots}
+  \lean{BMSZ.Counting.Analytic.slotColour, BMSZ.Counting.Analytic.colourSlots, BMSZ.Counting.Analytic.chainOffsets}
+  \lean{BMSZ.Counting.Analytic.chainExcess, BMSZ.Counting.Analytic.colourProduct}
+  \leanok
+  The colour of slot $k$ on a chain of sign $s$ is $(-1)^k s$,
+  counting from zero at the generator. Let $B_{ds,lt}$ be the
+  number of offsets $k$ of colour $s$ on the target chain $(l,t)$
+  with $k<l$ and $l\leq d+k$. The excess at the source is
+  $E_{ds,lt}=B_{lt,ds}-B_{ds,lt}$. We write $st$ for the product
+  of two signs.
+\end{definition}
+
+\begin{lemma}[Coefficients and reversal of a chain]
+  \label{lem:uj_slots}
+  \lean{BMSZ.Counting.Analytic.uj_colour_increment, BMSZ.Counting.Analytic.uj_colour_monotone, BMSZ.Counting.Analytic.uj_colour_partition}
+  \lean{BMSZ.Counting.Analytic.uj_excess_reversal, BMSZ.Counting.Analytic.uj_generator_bottom, BMSZ.Counting.Analytic.uj_offsets_disjoint}
+  \lean{BMSZ.Counting.Analytic.uj_offsets_mem, BMSZ.Counting.Analytic.uj_offsets_split, BMSZ.Counting.Analytic.uj_reverse_generator}
+  \lean{BMSZ.Counting.Analytic.uj_slot_compose, BMSZ.Counting.Analytic.uj_slot_opposite, BMSZ.Counting.Analytic.uj_colour_symmetric}
+  \lean{BMSZ.Counting.Analytic.uj_bottom_slot_iff, BMSZ.Counting.Analytic.uj_colour_card, BMSZ.Counting.Analytic.uj_equal_length_excess}
+  \lean{BMSZ.Counting.Analytic.uj_full_target, BMSZ.Counting.Analytic.uj_offgrade_disjoint, BMSZ.Counting.Analytic.uj_offgrade_union}
+  \lean{BMSZ.Counting.Analytic.uj_offset_card, BMSZ.Counting.Analytic.uj_offset_upper, BMSZ.Counting.Analytic.uj_reverse_colours}
+  \leanok
+  \uses{def:uj_slots}
+  Put $C(d,s,t)=\lfloor(d+[s=t])/2\rfloor$. Then
+  $B_{ds,lt}=C(l,t,s)-C(\max(0,l-d),t,s)$.
+  The two possible source colours partition the interval of
+  $\min(d,l)$ allowed positions. Reversing a nonempty target
+  replaces $t$ by $(-1)^{l-1}t$ and $k$ by $l-1-k$.
+  The new index is less than $d$, and the colour is unchanged.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Starting at the generator, the slots alternate. Count an extra
+  initial colour precisely when the length is odd. Delete the
+  initial segment of length $\max(0,l-d)$ and use disjointness.
+  The reversed colour has exponent $(l-1)+(l-1-k)$, congruent
+  to $k$ modulo two. The index reversal is an involution.
+\end{proof}
+
+\begin{definition}[The primitive sum and the signature]
+  \label{def:uj_sum}
+  \lean{BMSZ.Counting.Analytic.signedChainSum, BMSZ.Counting.Analytic.IntegralChainWeights, BMSZ.Counting.Analytic.chainSignature}
+  \lean{BMSZ.Counting.Analytic.oddChains}
+  \leanok
+  \uses{def:uj_slots}
+  At the $i$th diagonal unit put
+  $T_i=\sum_j E_{d_i\sigma_i,d_j\sigma_j}$.
+  We ask whether $2w_i+\delta d_i=T_i$ admits integral
+  solutions for every $i$. The signature counts the slots of
+  each colour. Let $o$ be the number of odd chains.
+\end{definition}
+
+\begin{lemma}[Both signed sums]
+  \label{lem:uj_sums}
+  \lean{BMSZ.Counting.Analytic.uj_adjoint_total, BMSZ.Counting.Analytic.uj_coefficient_complement, BMSZ.Counting.Analytic.uj_coefficient_difference}
+  \lean{BMSZ.Counting.Analytic.uj_coefficient_source_flip, BMSZ.Counting.Analytic.uj_excess_of_nested, BMSZ.Counting.Analytic.uj_exchange_signs}
+  \lean{BMSZ.Counting.Analytic.uj_row_trace_reversal, BMSZ.Counting.Analytic.uj_tied_rows_zero, BMSZ.Counting.Analytic.uj_unique_integer_weights}
+  \lean{BMSZ.Counting.Analytic.uj_weights_equal_blocks, BMSZ.Counting.Analytic.uj_integral_reindex, BMSZ.Counting.Analytic.uj_excess_formula}
+  \lean{BMSZ.Counting.Analytic.uj_exponent_total, BMSZ.Counting.Analytic.uj_exponents_exist, BMSZ.Counting.Analytic.uj_opposite_target}
+  \lean{BMSZ.Counting.Analytic.uj_swap_trace, BMSZ.Counting.Analytic.uj_trace_even, BMSZ.Counting.Analytic.uj_trace_mod_two}
+  \lean{BMSZ.Counting.Analytic.uj_trace_odd, BMSZ.Counting.Analytic.uj_bottom_trace, BMSZ.Counting.Analytic.uj_odd_dimension_impossible}
+  \lean{BMSZ.Counting.Analytic.uj_colour_mod_two, BMSZ.Counting.Analytic.uj_colour_signed, BMSZ.Counting.Analytic.uj_integral_empty}
+  \lean{BMSZ.Counting.Analytic.uj_reindexed_weight, BMSZ.Counting.Analytic.uj_signed_dimension_total, BMSZ.Counting.Analytic.uj_trace_block_multiplicities}
+  \lean{BMSZ.Counting.Analytic.uj_trace_length_multiplicities, BMSZ.Counting.Analytic.uj_trace_weight_unique, BMSZ.Counting.Analytic.uj_trace_zero_dimension}
+  \lean{BMSZ.Counting.Analytic.uj_weight_equal_lengths}
+  \lean{BMSZ.Counting.Analytic.uj_even_signed_count, BMSZ.Counting.Analytic.uj_odd_signed_count, BMSZ.Counting.Analytic.uj_even_shorter_test}
+  \lean{BMSZ.Counting.Analytic.uj_odd_longer_test, BMSZ.Counting.Analytic.uj_bottom_exponent}
+  \leanok
+  \uses{lem:uj_slots,def:uj_sum}
+  For even $d_i$ and odd $d_i$, respectively, the sums are
+  \[
+     -\sigma_i\sum_{d_j<d_i,\ d_j\ {\rm odd}}\sigma_j,
+     \qquad
+     \sigma_i\sum_{d_j>d_i,\ d_j\ {\rm even}}\sigma_j.
+  \]
+  Thus the first count of indices must be even, and the second
+  must have parity $\delta$. Replacing all generator labels by
+  the bottom labels negates $T_i$ and replaces $w_i$ by
+  $-w_i-\delta d_i$. A common permutation preserves all
+  equations. The solutions are unique whenever they exist,
+  agree within each block, and satisfy
+  $2\sum_iw_i=-\delta\sum_i d_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute the difference of two slot counts in each direction.
+  For an even minimum the two counts agree. With odd minimum,
+  different starting colours occur precisely when the longer
+  length is even. Reading the direction of the nonzero excess
+  gives the displayed signs. Grouping equal targets gives the
+  multiplicity of each block. Every sign is one modulo two.
+  The bottom label changes on exactly the even chains, hence
+  once in each surviving pair. The sum of the excesses vanishes
+  by interchanging the two indices. Division by two, when
+  integral, determines each exponent.
+\end{proof}
+
+\begin{definition}[Column cuts]
+  \label{def:uj_columns}
+  \lean{BMSZ.Counting.Analytic.ChainColumns, BMSZ.Counting.Analytic.ColumnParity}
+  \leanok
+  Let $c$ be the positive nonincreasing list of rows of the dual
+  partition, hence of columns of the orbit. Use zero padding.
+  The height of column $j$ with indices starting at zero is
+  $\#\{i:d_i>j\}$. Write $N=\sum c_j$, $r=(N+\delta)\bmod 2$,
+  $W_k=\#\{j:c_j>k\}$ and $P_d=\sum_{j<d} c_j$.
+  A cut passes when $P_d\equiv dr\pmod 2$.
+\end{definition}
+
+
+\begin{lemma}[The cuts at occupied lengths]
+  \label{lem:uj_cuts}
+  \lean{BMSZ.Counting.Analytic.uj_column_step, BMSZ.Counting.Analytic.uj_columns_sum, BMSZ.Counting.Analytic.uj_cut_difference}
+  \lean{BMSZ.Counting.Analytic.uj_jump_present, BMSZ.Counting.Analytic.uj_jump_width, BMSZ.Counting.Analytic.uj_length_bound}
+  \lean{BMSZ.Counting.Analytic.uj_minimum_step, BMSZ.Counting.Analytic.uj_parity_default, BMSZ.Counting.Analytic.uj_present_jump}
+  \lean{BMSZ.Counting.Analytic.uj_width_jump, BMSZ.Counting.Analytic.uj_width_prefix, BMSZ.Counting.Analytic.uj_width_zero_above}
+  \lean{BMSZ.Counting.Analytic.uj_canonical_columns, BMSZ.Counting.Analytic.uj_canonical_lengths, BMSZ.Counting.Analytic.uj_columns_first}
+  \lean{BMSZ.Counting.Analytic.uj_columns_unique, BMSZ.Counting.Analytic.uj_length_multiplicity, BMSZ.Counting.Analytic.uj_prefix_min}
+  \lean{BMSZ.Counting.Analytic.uj_top_cut, BMSZ.Counting.Analytic.uj_total_min, BMSZ.Counting.Analytic.uj_width_checkpoint}
+  \lean{BMSZ.Counting.Analytic.uj_width_sum_step, BMSZ.Counting.Analytic.uj_cancel_correction, BMSZ.Counting.Analytic.uj_cut_transfer}
+  \lean{BMSZ.Counting.Analytic.uj_divisible_signature, BMSZ.Counting.Analytic.uj_even_difference, BMSZ.Counting.Analytic.uj_mul_required}
+  \lean{BMSZ.Counting.Analytic.uj_odd_difference, BMSZ.Counting.Analytic.uj_pair_parity, BMSZ.Counting.Analytic.uj_parity_as_divisibility}
+  \lean{BMSZ.Counting.Analytic.uj_column_size, BMSZ.Counting.Analytic.uj_column_weight_iff, BMSZ.Counting.Analytic.uj_columns_reindex}
+  \lean{BMSZ.Counting.Analytic.uj_cut_parity, BMSZ.Counting.Analytic.uj_heights_imply_pairing, BMSZ.Counting.Analytic.uj_parity_at_all_heights}
+  \lean{BMSZ.Counting.Analytic.uj_positive_lengths_card, BMSZ.Counting.Analytic.uj_split_difference, BMSZ.Counting.Analytic.uj_split_dimension_bound}
+  \lean{BMSZ.Counting.Analytic.uj_split_first, BMSZ.Counting.Analytic.uj_split_odd_length, BMSZ.Counting.Analytic.uj_padded_odd_chains}
+  \lean{BMSZ.Counting.Analytic.uj_column_sums_reindex, BMSZ.Counting.Analytic.uj_determinant_even, BMSZ.Counting.Analytic.uj_diagram_row_parity}
+  \lean{BMSZ.Counting.Analytic.uj_dual_split_parity, BMSZ.Counting.Analytic.uj_integral_denominator, BMSZ.Counting.Analytic.uj_pair_character}
+  \lean{BMSZ.Counting.Analytic.uj_pair_parity_as_determinant, BMSZ.Counting.Analytic.uj_paired_checkpoints, BMSZ.Counting.Analytic.uj_trace_at_integer}
+  \lean{BMSZ.Counting.Analytic.uj_weight_from_trace, BMSZ.Counting.Analytic.uj_width_maps}
+  \leanok
+  \uses{def:uj_columns,lem:uj_sums}
+  One has $P_d=\sum_i\min(d,d_i)$. For $d=d_i$,
+  \[
+             T_i \equiv P_d-dN \pmod 2 .
+  \]
+  The cuts at all occupied lengths pass if and only if
+  the cuts at all $W_k$ pass. In turn these cuts pass precisely
+  when every height of parity different from $r$ occurs an even
+  number of times.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Increasing $d$ by one counts the chains longer than $d$.
+  The two signed formulas give the residue
+  $\min(d,l)-dl$ for the contribution from length $l$.
+  Sum and subtract $\delta d$ to obtain the cut test.
+  A positive $W_k$ is the end of a prefix strictly above $k$.
+  Its last column is higher than the next one, which is exactly
+  the occurrence of a chain of that length. Conversely an occupied
+  length $d$ occurs as $W_k$ with $k$ the next column height.
+  For $a$ the multiplicity of $k+1$, the two cut indices
+  $W_k,W_{k+1}$ differ by $a$ and their prefix sums by
+  $(k+1)a$. Both tests have the same truth value exactly when
+  $(k+1-r)a$ is even. Start above the highest column, where
+  the cut is zero, and descend. In the reverse direction compare
+  each pair of passing cuts. Positivity excludes a zero height
+  in the given list.
+\end{proof}
+
+\begin{theorem}[Paired bad heights]
+  \label{thm:uj_paired}
+  \lean{BMSZ.Counting.Analytic.uj_block_exponent_iff, BMSZ.Counting.Analytic.uj_finite_lemma_7_6, BMSZ.Counting.Analytic.uj_finite_split_iff}
+  \lean{BMSZ.Counting.Analytic.uj_integral_by_column_prefix, BMSZ.Counting.Analytic.uj_integral_column_widths, BMSZ.Counting.Analytic.uj_integral_iff_jump}
+  \lean{BMSZ.Counting.Analytic.uj_sign_independent, BMSZ.Counting.Analytic.uj_weight_cut_iff, BMSZ.Counting.Analytic.uj_weights_all_blocks}
+  \lean{BMSZ.Counting.Analytic.unitary_paired_bad_iff}
+  \lean{BMSZ.Counting.Analytic.uj_canonical_block_test, BMSZ.Counting.Analytic.uj_explicit_base_exponent, BMSZ.Counting.Analytic.uj_bottom_signature_integral}
+  \lean{BMSZ.Counting.Analytic.uj_column_total_exponent}
+  \leanok
+  \uses{lem:uj_sums,lem:uj_cuts}
+  For every choice of signs there is a unique family of integral
+  exponents exactly when the bad heights are paired. The test
+  includes the empty family. Equivalently, after retaining the
+  good heights, the diagram on the remaining columns has all
+  row lengths even. The doubled bad list and the good list then
+  give the split of (2.6). Odd $N$ is impossible for $\delta=1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At each occupied length apply the cut criterion to $T_i-\delta d_i$.
+  When the cuts pass the exponent is $(T_i-\delta d_i)/2$.
+  Transposing the list of bad heights and taking successive
+  differences recovers its multiplicities. Apply the type A
+  splitting criterion to halve these multiplicities.
+  For $\delta=1$ the identity $2\sum_i w_i=-N$ forces $N$ even.
+\end{proof}
+
+\begin{theorem}[Prescribed signature and shortening]
+  \label{thm:uj_signature}
+  \lean{BMSZ.Counting.Analytic.uj_chosen_odd_count, BMSZ.Counting.Analytic.uj_odd_length_total, BMSZ.Counting.Analytic.uj_odd_sign_split}
+  \lean{BMSZ.Counting.Analytic.uj_odd_subset, BMSZ.Counting.Analytic.uj_signature_difference, BMSZ.Counting.Analytic.uj_signature_range}
+  \lean{BMSZ.Counting.Analytic.uj_signature_support, BMSZ.Counting.Analytic.uj_slot_negative, BMSZ.Counting.Analytic.uj_slot_positive}
+  \lean{BMSZ.Counting.Analytic.uj_signature_swap, BMSZ.Counting.Analytic.uj_negative_sum, BMSZ.Counting.Analytic.uj_odd_bound}
+  \lean{BMSZ.Counting.Analytic.uj_positive_sum, BMSZ.Counting.Analytic.uj_signature_choose, BMSZ.Counting.Analytic.uj_signature_interval}
+  \lean{BMSZ.Counting.Analytic.uj_signature_reindex, BMSZ.Counting.Analytic.uj_signature_total, BMSZ.Counting.Analytic.uj_sum_equal_blocks}
+  \lean{BMSZ.Counting.Analytic.uj_sum_reindex, BMSZ.Counting.Analytic.uj_chosen_negative, BMSZ.Counting.Analytic.uj_even_rows_balance}
+  \lean{BMSZ.Counting.Analytic.uj_signature_bound_of_first, BMSZ.Counting.Analytic.uj_signature_lower_bound, BMSZ.Counting.Analytic.uj_signature_second}
+  \lean{BMSZ.Counting.Analytic.uj_signed_generator, BMSZ.Counting.Analytic.uj_signed_negative, BMSZ.Counting.Analytic.uj_signed_odd_difference}
+  \lean{BMSZ.Counting.Analytic.uj_signed_positive, BMSZ.Counting.Analytic.uj_signed_reversal, BMSZ.Counting.Analytic.uj_odd_support}
+  \lean{BMSZ.Counting.Analytic.uj_odd_width_total, BMSZ.Counting.Analytic.uj_same_even_generators, BMSZ.Counting.Analytic.uj_signature_coordinate_iff}
+  \lean{BMSZ.Counting.Analytic.uj_signature_descends, BMSZ.Counting.Analytic.uj_signature_swap_exists, BMSZ.Counting.Analytic.uj_signed_odd_selection}
+  \lean{BMSZ.Counting.Analytic.uj_true_odd_count, BMSZ.Counting.Analytic.uj_width_total, BMSZ.Counting.Analytic.unitary_signature_iff}
+  \lean{BMSZ.Counting.Analytic.uj_any_family_signature, BMSZ.Counting.Analytic.uj_odd_zero_iff, BMSZ.Counting.Analytic.uj_selected_chains}
+  \lean{BMSZ.Counting.Analytic.uj_signature_from_diagram, BMSZ.Counting.Analytic.uj_slot_count_width, BMSZ.Counting.Analytic.uj_split_odd_count}
+  \lean{BMSZ.Counting.Analytic.uj_split_same_support, BMSZ.Counting.Analytic.uj_width_signature_bounds, BMSZ.Counting.Analytic.uj_width_signature_iff}
+  \lean{BMSZ.Counting.Analytic.uj_zero_signature}
+  \lean{BMSZ.Counting.Analytic.unitary_signed_chains_iff, BMSZ.Counting.Analytic.unitary_signed_widths_iff, BMSZ.Counting.Analytic.uj_signature_split_integral}
+  \leanok
+  \uses{def:uj_sum,thm:uj_paired}
+  There is a signing of signature $(p,q)$ precisely when
+  $p+q=N$ and $|p-q|\leq o$. To impose the integral equations
+  on that same signing add exactly the paired bad height condition.
+  These criteria apply in particular to the canonical chains of
+  lengths $W_k$ for $0\leq k<c_0$ with $c_0=0$ for the empty list.
+  Given $p+q=N$ and a split into a good list and two copies of a
+  bad list of sum $b$, the joint test is equivalent to $p,q\geq b$
+  and existence of a signing of the good diagram with signature
+  $(p-b,q-b)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each colour occurs at least $a=\sum_i\lfloor d_i/2\rfloor$
+  times. The remaining $o$ slots have their respective generator
+  signs. Since $N=2a+o$, the two inequalities permit a subset
+  of exactly $p-a$ odd chains with positive generator. Reversal
+  does not change either colour count. Integrality is independent
+  of the signing. The canonical chains give the specified
+  columns by counting $k$ with $j<W_k$. Removing the doubled
+  list decreases each length by an even number. After padding by
+  zeros, the number $o$ is unchanged and bounded by $N-2b$.
+  Hence the signature inequalities force $p,q\geq b$, and
+  subtracting $b$ from both leaves their difference unchanged.
+\end{proof}
+
+The connection with the adjoint trace on the graded matrix
+centralizer is issue \#684. The integration of the character
+and detection of a top orbit for a packet member remain
+separate inputs to issue \#562.
