@@ -62,4 +62,20 @@ theorem mass_polynomial_of_majorant {G : Type} [MeasurableSpace G] (μ : Measure
   intro k
   exact ⟨(h k).1, (h k).2.trans (mul_le_mul_of_nonneg_left h0 (by positivity))⟩
 
+theorem mass_growth_integral {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    [MeasurableSpace G] [BorelSpace G] [T2Space G] [SecondCountableTopology G] (μ : Measure G)
+    [IsFiniteMeasureOnCompacts μ] [μ.IsMulLeftInvariant] {w : G → ℝ} (hw : Continuous w) {V : Type}
+    [AddCommGroup V] [Module ℂ V] [TopologicalSpace V] [IsTopologicalAddGroup V] [ContinuousSMul ℂ
+    V] {B : Positive.Form V} (hc : Continuous fun z : V × V ↦ B z.1 z.2) (hb : ∀ x,
+    Positive.Nonnegative (B x x)) {u : G → V} (hu : Continuous u) (H : G → ℝ) (k : ℕ) (c : ℝ) (hi :
+    Integrable (fun g ↦ w g ^ 2 * H g ^ (2*k)) μ) (hm : ∀ g, massDiagonal B u g ≤ H g ^ (2*k) *
+    c^2) :
+    MassFinite μ w B u ∧ massTotal μ w B u ≤ (∫ g, w g ^ 2 * H g ^ (2*k) ∂μ) * c^2 := by
+  have hle (g : G) : w g ^ 2 * massDiagonal B u g ≤ w g ^ 2 * H g ^ (2*k) * c^2 := by
+    rw [mul_assoc]
+    exact mul_le_mul_of_nonneg_left (hm g) (sq_nonneg _)
+  have hh := mass_weighted_dominance μ hw hc hb hu (hi.mul_const (c^2)) hle
+  rw [integral_mul_const] at hh
+  exact hh
+
 end BMSZ.Theory.Paper.JAMS
