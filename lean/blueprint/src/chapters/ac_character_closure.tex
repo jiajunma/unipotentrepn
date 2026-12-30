@@ -1,0 +1,45 @@
+\chapter{From polynomial kernels to the dual closure}
+\label{chap:ac_character_closure}
+
+\begin{lemma}[Nilpotents in the character test]
+  \label{lem:ac_character_closure}
+  \lean{BMSZ.AC.IdealTransfer.character_radical, BMSZ.AC.IdealTransfer.character_polynomial}
+  \lean{BMSZ.AC.IdealTransfer.character_closure}
+  \leanok
+  Let $A$ be a commutative algebra of finite type over $\mathbf C$,
+  $K$ an ideal, $X:L\to A$ linear and $\xi\in L^*$. Suppose
+  $\xi$ kills every polynomial $p$ with $p(X)\in K$. Then $\xi$
+  belongs to the polynomial closure of the functionals
+  $\chi\circ X$ for complex characters $\chi$ killing $K$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every maximal ideal of $A$ is the kernel of a complex character.
+  If $p$ vanishes at the displayed functionals, $p(X)$ belongs to
+  every maximal ideal containing $K$. The Jacobson property gives
+  $p(X)^n\in K$ for some $n$. Thus $p(\xi)^n=0$ and $p(\xi)=0$.
+  This includes the unit ideal and does not require the quotient
+  to be reduced.
+\end{proof}
+
+\begin{theorem}[Image of the common parameter space]
+  \label{thm:ac_character_image}
+  \lean{BMSZ.AC.IdealTransfer.character_image, BMSZ.AC.IdealTransfer.character_variety}
+  \leanok
+  \uses{lem:ac_character_closure}
+  Let $Y:M\to A$ be linear and $S\subset M^*$.
+  Let $x:E\to L^*$ and $y:E\to M^*$ be maps such that every
+  character killing $K$ has $\chi\circ Y\in S$ and admits a
+  single $f\in E$ with
+  $\chi\circ X=x(f)$ and $\chi\circ Y=y(f)$.
+  If each point of a target PBW variety kills the polynomials
+  whose $X$-evaluation lies in $K$, that variety lies in
+  $\overline{x(y^{-1}(S))}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At each target point use the previous lemma. Every functional
+  in its test set lies in the indicated image by the common
+  representative. Vanishing on this image therefore suffices.
+  This step uses no orbit or group hypothesis.
+\end{proof}
