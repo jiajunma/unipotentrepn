@@ -24,4 +24,17 @@ theorem compact_classical_finite (s : Signature) (hr : s.rank = 0) (xs : DualPar
   haveI : CompactSpace (standardGroup s).G := rank_zero_compact s hr
   exact finite_of_compact_group X hs hc.complete (fun v ↦ hc.strong v)
 
+theorem native_zero_finite {s : Signature} {b : BasisAt s} (hb : Adapted b) {X : Action
+    (standardGroup s).G} (h : SmoothModerate (standardGroup s) (operators X)) (hz : ∀ x : (family
+    s.kind).Lie s.dim, classicalDerived hb (X := X) h (ι ℂ x) = 0) (hs : X.Simple) :
+    FiniteDimensional ℂ X.V := by
+  letI : PolynormableSpace ℂ X.V := h.poly
+  letI : FirstCountableTopology X.V := h.count
+  haveI : CompactSpace (standardGroup s).native.K := (standardGroup s).native.compact
+  haveI : SecondCountableTopology (standardGroup s).native.K :=
+    Topology.IsInducing.subtypeVal.secondCountableTopology
+  exact finite_of_compact_operators X (standardGroup s).native.K.subtype hs h.complete
+    (fun v ↦ (h.strong v).comp continuous_subtypeVal)
+    (native_zero_compact_image hb (X := X) h hz)
+
 end BMSZ.Theory.Paper.JAMS.Family
