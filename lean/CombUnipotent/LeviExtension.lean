@@ -916,3 +916,4 @@ import CombUnipotent.LeviExtension.TotalCharacterParameter
 import CombUnipotent.LeviExtension.TotalCharacterCoordinate
 import CombUnipotent.LeviExtension.TotalCharacterCompatibility
 import CombUnipotent.LeviExtension.TotalPunctureRank
+import CombUnipotent.LeviExtension.LaurentGraphRank
