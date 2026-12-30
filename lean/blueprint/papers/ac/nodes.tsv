@@ -1,7 +1,8 @@
 step	proof	needs	issues	paper	kind	output
 C1	compact.md#c1-the-actual-groups	-	335	A-4.1	proof	Recover the classical groups, real parabolic, compact centralizer, trace slice, split element and isotropic dimensions from the forms.
 C8m	compact.md#c8-analytic-and-covering-details	C1	335	A-4.1	proof	Identify the determinant cover on the compact and its restriction to the product of Levi blocks, including rank zero.
-V1	passage.md#v1-an-elementary-compact-approximation	C8m	349	A-4.1	proof	Use powers of a compact polynomial kernel for density and extend finite actions uniquely over both sheets.
+CFM1	compact-fibres.md#cfm1-a-compact-mean-from-finite-dimensional-spaces	-	349,579	A-9.5	proof	Construct a positive normalized compact mean by finite-dimensional convexity and extend it to continuous Fréchet-valued functions.
+V1	passage.md#v1-an-elementary-compact-approximation	C8m,CFM1	349	A-4.1	proof	Use powers of a compact polynomial kernel for density and extend finite actions uniquely over both sheets.
 V2	passage.md#v2-from-the-given-derivatives-to-the-lie-action	V1	348,350	A-4.1	proof	Recover continuous derivatives, the complex Lie action and the same submodule lattice on compact-finite vectors.
 B1	cycles.md#b1-three-actions-and-two-supports	C8m	171	A-8.1	definition	Fix the full and compact actions, the trace variables and the two support tests for pair and polynomial modules.
 B2	cycles.md#b2-good-filtrations-and-the-symbol-module	B1	59	A-8.2	proof	Construct good filtrations and their finite symbols, prove the recurrence and sort words by testing matrix derivatives.
@@ -76,7 +77,7 @@ G6	eigenflags.md#g6-the-parameter-has-order-one-on-each-branch	G5,G4	337,433	A-9
 G7	eigenflags.md#g7-the-union-of-graphs	G6	337,448	A-9.5	alternate	Identify the completed image with the union of separated formal graphs after inverting the parameter.
 D2	signed.md#d2-which-complex-graphs-can-contribute	G7,D1	338,359,380	A-9.5	alternate	Compute the involution on the two graphs and retain exactly the fixed choices of signed plane.
 D3	signed.md#d3-deformations-inside-the-cartan-slice	D2,D3o,C5m	338	A-9.5	alternate	Construct shallow paths in the slice and correct their orbit coordinates by a formal compact conjugation.
-D4	signed.md#d4-why-a-surviving-graph-contributes-its-source-length-once	D3,C7,B5	338,678,682,685,690,710,752	A-9.5	alternate	Compute the completed lattice rank on the slice after summing the reduced source layers.
+D4	signed.md#d4-why-a-surviving-graph-contributes-its-source-length-once	D3,C7,B5,CFM5	338,678,682,685,690,710,752,793	A-9.5	alternate	Compute the completed lattice rank on the slice after summing the reduced source layers.
 D5	signed.md#d5-the-complete-formula	D4,P7,C8	338,17,689	A-9.5	alternate	Assemble the six shallow weak formulas from the branch calculation with the actual annihilator bound.
 R3	stabilizer.md#r3-a-constant-representation-along-each-flag	D3,R2,R3w	347	A-9.5	alternate	Compare the formal branch stabilizer with the source stabilizer using a homogeneous rescaling.
 R4	stabilizer.md#r4-comparing-characters-without-a-flatness-assumption-on-the-original-family	R3,D4	347	A-9.5	alternate	Take traces of the free transverse lattice and recover the strong class for the completed graphs.
@@ -417,10 +418,15 @@ UB3p	unitary-reduction.md#ub3-counting-classes-once	UB2,UJ3p	568	C-2.15,C-2.16,C
 UB3	unitary-reduction.md#ub3-counting-classes-once	UB3p,UB1,LR3	568,321	C-2.15,C-2.16,C-7.7,A-2.1	proof	Prove the smooth reduction bijection, the shifted count and unitarity on both unitary sectors.
 UB4	unitary-reduction.md#ub4-reading-examples	UB3,UJ4	568	C-7.7	check	Check one simple with several top orbits, the covered zero input and the two distinct genuine inductions.
 CF1	compact-generation.md#cf1-the-effective-matrix	C1	569,580	A-9.5	proof	Take one exponent in the effective ring so the semisimple matrix is a polynomial in the total matrix even over nilpotent layers.
-CF2	compact-generation.md#cf2-replacing-the-coefficients-of-a-relation	C8m,C2a	553,569,579	A-9.5	proof	Average only scalar right translates on the full compact Levi and cancel the common covariance operator on the vectors.
+CFM2	compact-fibres.md#cfm2-descent-of-scalar-coefficients	C8m,CFM1	553,569,579	A-9.5	proof	Prove the invariant scalar ring identity on the real compact cover by exact projection of polynomial approximants.
+CF2	compact-generation.md#cf2-replacing-the-coefficients-of-a-relation	C8m,C2a,CFM2	553,569,579	A-9.5	proof	Average only scalar right translates on the full compact Levi and cancel the common covariance operator on the vectors.
 CF3	compact-generation.md#cf3-a-finite-set-of-covariant-generators	CF1,CF2	580	A-9.5	proof	Generate any covariant subspace stable under total coordinates by finitely many of its elements over the target ring.
 CF3r	compact-generation.md#cf3-a-finite-set-of-covariant-generators	CF3,C4	580,335	A-9.5	proof	Specialize the finite generation to the compact symbol both at the unit point and with an invertible parameter.
-CF4	compact-generation.md#cf4-what-happens-to-the-actual-fibres	CF3r,C5m,B4	580,335,791	A-9.5	proof	Identify the invariant coefficient ring, all its effective matrix fibres and the stabilizer classes of the reduced pieces.
+CF4k	compact-generation.md#cf4-what-happens-to-the-actual-fibres	CF2	791	A-9.5	proof	Compute the evaluation kernel by linear combinations of left translates with scalar coefficients vanishing on the compact Levi.
+CFM3	compact-fibres.md#cfm3-lifting-values-on-the-full-cover	CF4k,C8m,CFM1	791,792	A-9.5	proof	Lift each vector from its finite inverse coefficients and identify the quotient over the compact base by evaluation on both sheets.
+CFM4	compact-fibres.md#cfm4-changing-the-field-and-evaluating-the-total-matrix	CFM3,CF3r,C5m	793,580	A-9.5	proof	Evaluate the total matrix after an arbitrary extension and prove the converse support test over an algebraically closed field.
+CFM5	compact-fibres.md#cfm5-recovering-a-complex-rank-on-a-formal-path	CFM4,D3,B4,S2	793,338	A-9.5	proof	Compute each formal graph fibre as the rank of its complex signed source layer.
+CF4	compact-generation.md#cf4-what-happens-to-the-actual-fibres	CF3r,C5m,B4,CFM4	580,335,791,792,793	A-9.5	proof	Identify the invariant coefficient ring, all its effective matrix fibres and the stabilizer classes of the reduced pieces.
 CF5	compact-generation.md#cf5-several-blocks	CF4,AI2,LA5	580,406,511	A-9.5,C-2.16,C-2.20	alternate	Separate several nilpotent primary blocks over a nonreduced source by one polynomial and apply coefficient replacement.
 AM1	type-a-minors.md#am1-a-strict-quotient-in-doubled-word-degree	AQ3	586	C-2.12,C-2.16,A-12.5	proof	Take a square root over a rational function field and pass strictly from the ordered reduction to the greatest quotient.
 AM2	type-a-minors.md#am2-the-symbol-equations	AM1	586	C-2.12,C-2.16,A-12.5	proof	Make every power factor through its tail and obtain the forbidden minors in the graded ideal on the nose.

@@ -6,7 +6,7 @@
 
 This is a natural-language proof companion to the [graded comparison](../AC.md). It treats associated cycles (AC) of Harish-Chandra modules, their weak cycles and the parabolic induction needed in §§9–10. Formal proof status is recorded independently in [entries.tsv](../entries.tsv). A proposed declaration on these pages is a target for future work.
 
-For Proposition 9.5 see the [argument and its exact outstanding comparisons](induction-proof.md). The public Lean theorem still uses both character registrations. The direct argument computes individual weak cycle multiplicities.
+For Proposition 9.5 see the [argument and its exact outstanding comparisons](induction-proof.md). The public Lean theorem still uses both character registrations. The direct argument computes individual weak cycle multiplicities. [CFM1–CFM5](compact-fibres.md) give the compact mean, lifting of all coefficient vectors and geometric evaluation on the formal paths.
 
 ## The question that determines the route
 

@@ -1,6 +1,6 @@
 # Compact-finite vectors, the vacuum and the quotient maps
 
-[AC companion](README.md) · [AC02–AC04](../AC.md#ac02-leading-terms-and-the-full-quotient) · [JAMS 6.1–6.2, 8.4, (10.2)](https://doi.org/10.1090/jams/1082) · [A02](../../../../papers/BMSZ_correction.tex#L25)
+[AC companion](README.md) · [AC02–AC04](../AC.md#ac02-leading-terms-and-the-full-quotient) · [JAMS 6.1–6.2, 8.4, (10.2)](https://doi.org/10.1090/jams/1082) · [A02](../../../../papers/BMSZ_correction.tex#L28)
 
 Here we identify the **maps** into the actual smooth and integral quotients. In particular we do not assume equality of the full algebraic and smooth theta lifts. Throughout $K_0$ is a real compact group in [C1](compact.md#c1-the-actual-groups), $K$ its complexification with the prescribed cover. A prime refers to the source. Write $W$ for the target, $V$ for the source, $X$ for the polarization in [T1](doubling.md#t1-a-point-of-the-joint-space), $Y$ for its opposite. Let $E^\infty$ be the given source and $E$ its $K'_0$-finite subspace. We use the [smooth category](../../../CombUnipotent/Analysis/NativeCategory.lean) of the project. The two chain conditions on submodules of the compact-finite space are part of the Casselman–Wallach hypothesis. The extension to an algebraic compact group and verification of the Lie relations will be proved.
 
@@ -13,7 +13,7 @@ $$
  b(k)=\tfrac12+\tfrac1{2l}\operatorname{Re}\operatorname{tr}U(k),
  \qquad b_m=b^m\Big/\!\int_{K_0} b^m .
 $$
-Use Haar mass one. Then $0\le b\le1$ and $b(k)=1$ exactly at the identity, by the squared distance of $U(k)$ from $1$. The denominator is positive. Outside any neighborhood of $1$ the maximum of $b$ is less than a number $c<1$ attained as a lower bound on a smaller neighborhood. Its mass estimate shows $\int_{\rm outside}b_m\to0$ geometrically. Every $b_m$ is the restriction of a regular function of the matrix, its inverse and the sheet and its inverse, since complex conjugation of a unitary entry uses the inverse transpose. The translates belong to a finite-dimensional space by matrix multiplication.
+Use the normalized mean constructed in [CFM1](compact-fibres.md#cfm1-a-compact-mean-from-finite-dimensional-spaces), which also gives a direct concentration estimate with continuous tests. Then $0\le b\le1$ and $b(k)=1$ exactly at the identity, by the squared distance of $U(k)$ from $1$. The denominator is positive. Outside any neighborhood of $1$ the maximum of $b$ is less than a number $c<1$ attained as a lower bound on a smaller neighborhood. Its mass estimate shows $\int_{\rm outside}b_m\to0$ geometrically. Every $b_m$ is the restriction of a regular function of the matrix, its inverse and the sheet and its inverse, since complex conjugation of a unitary entry uses the inverse transpose. The translates belong to a finite-dimensional space by matrix multiplication.
 
 For any continuous representation $\pi$ on a Fréchet space the vectors
 $$
