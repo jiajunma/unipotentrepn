@@ -1,0 +1,108 @@
+\chapter{The classical quadratic element on the original special action}
+\label{chap:jams_form_scalar}
+
+Issue \#656 uses the full invariant algebra of (2.1) for the orthogonal
+form and for the alternating form in even dimension. Write $r=\lfloor
+n/2\rfloor$, $R_i=2\rho_i$ and $U_{ij}=\iota S_{ij}$.
+
+\begin{definition}[The shifted diagonal and scalar]
+  \label{def:jcq_shift}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.formLeading, BMSZ.Theory.Paper.JAMS.Family.projectedShift, BMSZ.Theory.Paper.JAMS.Family.formEigenvalue}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.formScalar}
+  \leanok
+  \uses{def:jcb_units, def:jn_form}
+  For a doubled parameter list $l$, put $b_i=(l_i-R_i)/2$ for $i<r$
+  and zero elsewhere. Extend a short list by zero. Put
+  $\mu_i=b_i-b_{\bar i}$, and define
+  \[
+    E(\mu)=\sum_i\mu_i^2+\sum_{i<j}a_{ij}(\mu_i-\mu_j),\qquad
+    z(l)=\frac{1}{2}\sum_{i<r}(l_i^2-R_i^2).
+  \]
+\end{definition}
+
+\begin{lemma}[The antidiagonal correction]
+  \label{lem:jcq_pair}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.linear_rho_reflection, BMSZ.Theory.Paper.JAMS.Family.classical_rho_correction, BMSZ.Theory.Paper.JAMS.Family.sum_reflected_halves}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.first_half_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.opposite_row_sum, BMSZ.Theory.Paper.JAMS.Family.reflected_off_split, BMSZ.Theory.Paper.JAMS.Family.reflected_diagonal_squares}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.reflected_linear_sum}
+  \leanok
+  \uses{def:jcq_shift, lem:jcb_entries, lem:jams_casimir_weight}
+  For every $\mu$ with $\mu_{\bar i}=-\mu_i$, the off-diagonal sum is
+  $2\sum_{i<r}R_i\mu_i$, and $\sum_i\mu_i^2=2\sum_{i<r}\mu_i^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The sum with all coefficients one is
+  $\sum_i(n-1-2i)\mu_i$. The correction subtracts
+  $\epsilon\sum_{i<\bar i}(\mu_i-\mu_{\bar i})$.
+  In the first sum the two factors both change sign under reversal.
+  The middle term vanishes. Pair indices on the two halves and use
+  $R_i=n-1-2i-\epsilon$ on the first half. Apply the same pairing to
+  $\mu_i^2$.
+\end{proof}
+
+\begin{lemma}[Completing the square]
+  \label{lem:jcq_square}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.projected_shift_rev, BMSZ.Theory.Paper.JAMS.Family.projected_shift_first, BMSZ.Theory.Paper.JAMS.Family.shifted_double_square}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.projected_square_coordinates}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.form_eigenvalue_shift, BMSZ.Theory.Paper.JAMS.Family.form_scalar_real, BMSZ.Theory.Paper.JAMS.Family.form_scalar_nonnegative_iff}
+  \leanok
+  \uses{lem:jcq_pair}
+  On the shifted diagonal, $E(\mu)=z(l)$. Its real part is
+  nonnegative exactly when $\sum_{i<r}R_i^2\le\sum_{i<r}l_i^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Reversal negates the shifted diagonal. On the first half
+  $\mu_i=(l_i-R_i)/2$, so $2(\mu_i^2+R_i\mu_i)=(l_i^2-R_i^2)/2$.
+  Sum these identities and compare the two integer sums. This includes
+  the empty sum.
+\end{proof}
+
+\begin{lemma}[The upper triangular relations]
+  \label{lem:jcq_verma}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.projected_upper, BMSZ.Theory.Paper.JAMS.Family.projected_diagonal_weight, BMSZ.Theory.Paper.JAMS.Family.projected_raising_weight}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.projected_diagonal_relation, BMSZ.Theory.Paper.JAMS.Family.projected_raising_relation, BMSZ.Theory.Paper.JAMS.Family.left_scaled_relation}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.projected_diagonal_sum, BMSZ.Theory.Paper.JAMS.Family.projected_pair_relation, BMSZ.Theory.Paper.JAMS.Family.ordered_quadratic_expression}
+  \leanok
+  \uses{def:jcq_shift, thm:jcb_enveloping, lem:jams_casimir_weight}
+  If $l$ has length $r$, the projected diagonal units have values
+  $\mu_i$ on the highest line. Strictly upper projected units kill it.
+  Modulo the upper triangular left ideal, the sum of diagonal squares
+  has value $\sum_i\mu_i^2$ and each pair
+  $U_{ij}U_{ji}+U_{ji}U_{ij}$ for $i<j$ has value
+  $a_{ij}(\mu_i-\mu_j)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two entries of $S_{ij}$ are above the diagonal for $i<j$.
+  The diagonal entries of $S_{ii}$ give the difference of the two
+  leading coordinates. Insert these evaluations in the defining
+  relations of the left ideal. Left multiplication gives the squares
+  and removes the product with the raising operator on the right.
+  Use the bracket to evaluate the reverse order. Group the ordered
+  sum into its diagonal and the two orders of each strict pair.
+\end{proof}
+
+\begin{theorem}[The scalar in all six classical rows]
+  \label{thm:jcq_scalar}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.form_difference_fixed, BMSZ.Theory.Paper.JAMS.Family.form_quadratic_kernel, BMSZ.Theory.Paper.JAMS.Family.form_scalar_from_kernel}
+  \lean{BMSZ.Theory.Paper.JAMS.Family.form_quadratic_scalar, BMSZ.Theory.Paper.JAMS.Family.classical_quadratic_scalar, BMSZ.Theory.Paper.JAMS.Family.special_classical_quadratic}
+  \leanok
+  \uses{lem:jcq_verma, lem:jcq_square, thm:jci_fixed, thm:ji_fixed, lem:jn_signature}
+  For a list of length $r$, $Q-z(l)$ lies in the fixed kernel.
+  Thus $d(Q)v=z(l)v$ for every vector of every action satisfying
+  the annihilator condition. On a special classical action this applies
+  to the given derivative with its adapted basis and the half-neutral
+  parameter, in the doubled coordinates of (2.1).
+\end{theorem}
+\begin{proof}
+  \leanok
+  The two calculations place the difference in the upper triangular
+  left ideal. Both terms are fixed by the full isometry group, including
+  on a very even orbit. Their difference therefore lies in the kernel
+  and in the given maximal stable ideal above it. Apply the annihilator
+  condition and the scalar map. The dual orbit and dimension equations
+  give the required list length on every signature.
+\end{proof}
