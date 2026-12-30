@@ -37,4 +37,23 @@ theorem projected_pair_relation {f : Family} {n : ℕ} (hc : classicalSize f n) 
     (left_scaled_relation _ _ (oppositeFactor f i j) _ (projected_diagonal_relation hc hl j)) ?_
   rw [enveloping_opposite hc i j, smul_sub]
 
+theorem form_eigenvalue_shift {f : Family} {n : ℕ} (hc : classicalSize f n) (l : List ℤ) :
+    formEigenvalue f (projectedShift f n l) = formScalar f n l := by
+  have hr : ∀ i : Fin n, projectedShift f n l i.rev = -projectedShift f n l i :=
+    fun i ↦ projected_shift_rev l i
+  rw [← projected_square_coordinates (f := f) (n := n) l, formEigenvalue,
+    reflected_diagonal_squares (projectedShift f n l) hr,
+    reflected_off_split (f := f) (projectedShift f n l),
+    reflected_linear_sum (projectedShift f n l) hr]
+  simp only [Finset.mul_sum]
+  rw [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases h : i.val < n / 2
+  · have hi : i < i.rev := (first_half_iff i).mp h
+    simp only [if_pos h, if_pos hi, projected_shift_rev, ← classical_rho_correction hc i]
+    ring
+  · have hi : ¬ i < i.rev := mt (first_half_iff i).mpr h
+    simp [h, hi]
+
 end BMSZ.Theory.Paper.JAMS.Family
