@@ -90,4 +90,12 @@ theorem half_turn_phase (w : ℂ) (hw : w = Complex.I / 2) :
   push_cast
   ring
 
+theorem coordinate_exists {z : Signs} (hn : 0 < z.1 + z.2) :
+    Nonempty (Signature.Axis (true, z)) := by
+  change Nonempty (Fin z.1 ⊕ Fin z.2)
+  by_cases hp : 0 < z.1
+  · exact ⟨Sum.inl (⟨0, hp⟩ : Fin z.1)⟩
+  · have hq : 0 < z.2 := by omega
+    exact ⟨Sum.inr (⟨0, hq⟩ : Fin z.2)⟩
+
 end BMSZ.Theory.Paper.JAMS.Family
