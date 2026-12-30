@@ -87,4 +87,24 @@ theorem singleton_parameter (m : ℕ) :
   have h : UnitaryLift.row 1 = {(0 : ℤ)} := by decide
   rw [UnitaryLift.parameter, UnitaryLift.parameter, UnitaryLift.parameter, h, add_zero, add_comm]
 
+theorem positions_swap {n : ℕ} (x y : ℤ) (l : List ℤ) :
+    ∃ g : Equiv.Perm (Fin (n + 2)), ∀ i : Fin (n + 2), (x :: y :: l).getD (g i).val 0 = (y :: x
+      :: l).getD i.val 0 := by
+  refine ⟨Equiv.swap (0 : Fin (n + 2)) (Fin.succ (0 : Fin (n + 1))), ?_⟩
+  intro i
+  refine Fin.cases ?_ (fun j => ?_) i
+  · rw [Equiv.swap_apply_left]
+    rfl
+  · refine Fin.cases ?_ (fun k => ?_) j
+    · rw [Equiv.swap_apply_right]
+      rfl
+    · have hk : k.succ.succ ≠ (0 : Fin (n + 1)).succ :=
+        fun e => Fin.succ_ne_zero k (Fin.succ_injective _ e)
+      rw [Equiv.swap_apply_of_ne_of_ne (Fin.succ_ne_zero _) hk]
+      rfl
+
+theorem singleton_multiset (m : ℕ) :
+    (↑(singletonFirst m) : Multiset ℤ) = {0} + UnitaryLift.row m := by
+  rw [singletonFirst, ← Multiset.cons_coe, Multiset.sort_eq, Multiset.singleton_add]
+
 end BMSZ.Theory.Paper.JAMS.Minimal
