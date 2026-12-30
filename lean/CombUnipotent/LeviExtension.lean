@@ -558,3 +558,9 @@ import CombUnipotent.LeviExtension.StableGradingOperator
 import CombUnipotent.LeviExtension.StableGradingMap
 import CombUnipotent.LeviExtension.StableGradingKernel
 import CombUnipotent.LeviExtension.StableResidualRegular
+import CombUnipotent.LeviExtension.LaurentShiftUp
+import CombUnipotent.LeviExtension.LaurentShiftDown
+import CombUnipotent.LeviExtension.LaurentZpowRelation
+import CombUnipotent.LeviExtension.LaurentShiftKernel
+import CombUnipotent.LeviExtension.LaurentShiftRange
+import CombUnipotent.LeviExtension.LaurentParameterKernel

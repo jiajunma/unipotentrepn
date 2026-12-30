@@ -7234,3 +7234,22 @@ vacuum coordinate and its inverse.
   subgroup. The kernel is the sum of the images in question. Containment
   of a sum is equivalent to containment of every summand.
 \end{proof}
+
+\begin{lemma}[The Laurent parameter relation is the whole kernel]
+  \label{lem:levi_laurent_parameter_kernel}
+  \lean{BMSZ.Theory.LeviExtension.Effective.laurent_shift_up, BMSZ.Theory.LeviExtension.Effective.laurent_shift_down, BMSZ.Theory.LeviExtension.Effective.laurent_zpow_relation, BMSZ.Theory.LeviExtension.Effective.laurent_shift_kernel, BMSZ.Theory.LeviExtension.Effective.laurent_shift_range, BMSZ.Theory.LeviExtension.Effective.laurent_parameter_kernel}
+  \leanok
+  On the direct sum of copies of an $\Omega$-vector space $U$
+  indexed by $\mathbb Z$, let $S[i,u]=[i+1,u]$ and let
+  $v_c[i,u]=c^i u$. For $c\ne0$ one has
+  $\ker v_c=\operatorname{im}(S-c)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the quotient by the displayed image, $[i+1,u]=c[i,u]$.
+  Multiplying by the inverse of $c$ gives the backward step.
+  Induction in both directions shows $[i,u]=c^i[0,u]$. By
+  additivity every finite sequence $x$ has the class of
+  $[0,v_c(x)]$. Thus the kernel lies in the image. Conversely,
+  $v_c S=cv_c$ on each single term and hence on every sequence.
+\end{proof}
