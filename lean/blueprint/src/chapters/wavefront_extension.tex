@@ -5917,3 +5917,65 @@ The algebra map used in each tensor product is forced by the
 product comparison. Identifying these fibres with the sections on
 the actual source orbit still requires the comparison with the
 completed module and evaluation of the regular covariants.
+
+\subsection{Evaluation before and after inverting the parameter}
+
+\begin{lemma}[Evaluation through a scalar extension]
+  \label{lem:eigenflag_fibre_via_algebra}
+  \lean{BMSZ.Orbit.Eigenflag.fibre_extension_tensor, BMSZ.Orbit.Eigenflag.fibre_restriction_tensor, BMSZ.Orbit.Eigenflag.fibre_via_algebra}
+  \leanok
+  Let $A\to C\to K$ be maps of commutative rings with $K$ a field,
+  and let $f:M\to N$ induce an isomorphism $C\otimes_A M\simeq N$.
+  Then $K\otimes_A M\simeq K\otimes_C N$ by $c\otimes x\mapsto
+  c\otimes f(x)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Send $c\otimes x$ to $c\otimes(1\otimes x)$ and apply the given
+  isomorphism in the second factor. Apply its inverse and multiply
+  the middle scalar into $c$ to undo this map. Both composites fix
+  generating tensors by the balancing relation.
+\end{proof}
+
+\begin{lemma}[Evaluation of a fraction]
+  \label{lem:eigenflag_fibre_fraction}
+  \lean{BMSZ.Orbit.Eigenflag.fibre_away_character, BMSZ.Orbit.Eigenflag.fibre_away_denominator, BMSZ.Orbit.Eigenflag.fibre_move_coefficient}
+  \lean{BMSZ.Orbit.Eigenflag.fibre_localized_cancel, BMSZ.Orbit.Eigenflag.fibre_fraction_inverse}
+  \leanok
+  Suppose $\chi:A\to K$ sends $s$ to a nonzero element.
+  It extends to $C=A[1/s]$. For $N=M[1/s]$ and a power $u$ of $s$,
+  a $K$-linear map out of $K\otimes_C N$ takes $c\otimes(x/u)$ to
+  $\chi(u)^{-1}$ times its value on $c\otimes f(x)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every power of $\chi(s)$ is a unit, giving the extension by the
+  universal property. In $N$ one has $u(x/u)=f(x)$. Move $u$ across
+  the tensor sign and cancel its value in $K$.
+\end{proof}
+
+\begin{theorem}[Completed and punctured fibres]
+  \label{thm:eigenflag_completed_punctured_fibre}
+  \lean{BMSZ.Orbit.Eigenflag.fibre_completion_tensor, BMSZ.Orbit.Eigenflag.completed_punctured_fibre}
+  \leanok
+  \uses{lem:eigenflag_fibre_via_algebra,lem:eigenflag_fibre_fraction}
+  Let $A\to B\to K$ factor $\chi$, for instance through a completion.
+  With $C,N$ as above there is a $K$-linear isomorphism
+  \[
+     K\otimes_B(B\otimes_A M)\simeq K\otimes_C N
+  \]
+  taking $c\otimes(b\otimes x)$ to $\bar b c\otimes f(x)$.
+  Its inverse takes $c\otimes(x/u)$ to
+  $\chi(u)^{-1}(c\otimes(1\otimes x))$. The two finite ranks agree.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Collapse the middle scalar in the left tensor product. Localization
+  gives the scalar extension of $M$ to $C$, so apply the first lemma.
+  The inverse formula on fractions follows from the second lemma,
+  even when $f$ has a kernel. The isomorphism preserves finite rank.
+\end{proof}
+
+For a graph character one still needs to check the value of the
+parameter and identify the punctured module with the appropriate
+regular covariants of the inducing representation.

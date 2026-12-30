@@ -453,3 +453,12 @@ import CombUnipotent.Orbit.Eigenflag.GraphBalancedExtension
 import CombUnipotent.Orbit.Eigenflag.GraphRecoverTensor
 import CombUnipotent.Orbit.Eigenflag.GraphTensorInverses
 import CombUnipotent.Orbit.Eigenflag.GraphTensorEquiv
+import CombUnipotent.Orbit.Eigenflag.FibreAwayCharacter
+import CombUnipotent.Orbit.Eigenflag.FibreAwayDenominator
+import CombUnipotent.Orbit.Eigenflag.FibreCompletionTensor
+import CombUnipotent.Orbit.Eigenflag.FibreExtensionTensor
+import CombUnipotent.Orbit.Eigenflag.FibreRestrictionTensor
+import CombUnipotent.Orbit.Eigenflag.FibreMoveCoefficient
+import CombUnipotent.Orbit.Eigenflag.FibreFractionInverse
+import CombUnipotent.Orbit.Eigenflag.FibreLocalizedCancel
+import CombUnipotent.Orbit.Eigenflag.CompletedPuncturedFibre
