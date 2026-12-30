@@ -2,6 +2,8 @@
 
 [AC companion](README.md) · [#562](https://github.com/jiajunma/unipotentrepn/issues/562) · [#551](https://github.com/jiajunma/unipotentrepn/issues/551) · [Counting v4 (2.6)–(2.7) and Lemma 7.6](https://arxiv.org/pdf/2205.05266v4#page=51) · [The finite split](../../../CombUnipotent/CountingProof/AParity.lean)
 
+The [finite chain calculation](../../../CombUnipotent/Analytic/UnitarySignedConditions.lean) for [#676](https://github.com/jiajunma/unipotentrepn/issues/676) proves both signed formulas and the parity and signature tests. The [matrix comparison](https://github.com/jiajunma/unipotentrepn/issues/684), integration of the line and detection on a packet are separate steps.
+
 Let $N=p+q$ and let $\delta$ be zero for $\mathrm U(p,q)$ and one for the genuine sector of its determinant cover. Write $c_1\ge\cdots\ge c_s>0$ for the rows of the **dual** partition, hence the columns of the orbit at which we compute the cycle. Pad by zeros. A positive height is good if it equals $N+\delta$ modulo two. Use the generator signs of [A2](linear.md#a2-the-nilpotent-orbits-on-the-slice), identifying $+,-$ with $1,-1$. Write
 $$
      m_j=c_j-c_{j+1}=m_j^++m_j^- .

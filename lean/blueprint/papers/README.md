@@ -61,6 +61,16 @@ Consult the [correction](../../../papers/BMSZ_correction.pdf) and the [integral 
 
 ## Work and priorities
 
+Find the [individual issue for each unfinished result](proof-tasks.md).
+The index also lists separate comparisons for the Counting remarks, example,
+definitions and hypothesis that still have outstanding inputs. The task for
+an application records its full range even if one of its prerequisites has
+a separate proof. The classification of proof status stays in the concordance.
+
+From the repository root run `python3 tools/paper_tasks.py` to check coverage
+and distinct issue numbers. After reviewing changes to the concordance or
+the work table, use `--write` to update the index and review its diff.
+
 The [GitHub issue index](issues.md) covers outstanding entries from both papers. Join the concordance to [work.tsv](work.tsv) on the work code. Follow the dependency order and check off each item against its proof. Issue numbers do not encode priority.
 
 The input codes HC, HOWE and DPS refer to real group structure and Harish-Chandra theory, Howe correspondence and degenerate principal series. CW, OSC, PAR and CLIFF denote the smooth representation category, oscillator representations, parabolic induction and Clifford theory. CELL, PRIM, FILT, BUNDLE, SV and AG refer to cells and counting, primitive ideals, good filtrations, homogeneous bundles, Schmid–Vilonen theory and algebraic geometry. MODEL denotes a concrete model still to construct. TYPEA and RF denote further results for type A and for general real forms. ABV and ROOT refer to parameter classification and root systems.

@@ -1,0 +1,127 @@
+# Evaluation on the punctured family of normalized induction
+
+[Proposition 9.5](induction-proof.md) · [The two parameters](compact.md) · [Effective coefficients](compact-generation.md) · [Evaluation kernel #791](https://github.com/jiajunma/unipotentrepn/issues/791) · [Surjectivity #792](https://github.com/jiajunma/unipotentrepn/issues/792) · [Geometric fibres #793](https://github.com/jiajunma/unipotentrepn/issues/793)
+
+Use the actual groups $K_0\subset K$ and $H_0\subset H=Z_K(a)$ from [C1](compact.md#c1-the-actual-groups). All group actions on coefficients are left actions. A regular map to an arbitrary vector space means a **finite** sum of regular scalar functions times constant vectors. We give a direct proof of the fibre identification in CF4 and D4, including the passage from complex points to formal paths. No choice of an algebraic section of $K\to K/H$ is used.
+
+## CFM1. A compact mean from finite-dimensional spaces
+
+The following construction supplies all the averages in C2, CF2 and the compact approximation in [V1](passage.md#v1-an-elementary-compact-approximation). It applies to a compact matrix group $C$, including a compact group made faithful by adjoining a unitary character distinguishing the two lifts. We use its given topology. For any continuous finite-dimensional complex representation $r$ choose an initial positive Hermitian matrix $Q$. Take the convex hull of the matrices $r(h)^*Qr(h)$. It is compact. In real dimension $d$, any convex combination with more than $d+1$ terms can be shortened by varying its coefficients along a nonzero affine relation until one reaches zero. The hull is therefore a continuous image of a compact set. The matrices have a common positive lower bound by compactness, and so does their hull.
+
+For each $h$ the absolute determinant of $r(h)$ is one, by boundedness of all positive and negative powers. Thus congruence preserves the determinant of the forms in the hull. Its maximum is unique. Indeed, reducing one of two distinct positive matrices to the identity and diagonalizing the other gives strictly larger determinant at their midpoint than the geometric mean, by $(1+t)/2\ge\sqrt t$ on each eigenvalue and strict inequality on at least one. The maximizing form is invariant. Taking orthogonal complements now proves complete reducibility in every finite dimension. The projection to fixed vectors along the span of $v-r(h)v$ is intrinsic, since the orthogonal complement of that span is the fixed space. In particular it is compatible with every intertwiner. For each $v$ this projection lies in the convex hull of its translates. In an invariant norm the vector of least norm in that compact convex hull is unique by the parallelogram identity, hence fixed, and all points in the hull have the same fixed projection.
+
+A continuous scalar function on $C$ whose left translates have finite span belongs to such a representation. Continuity on the span follows by choosing finitely many evaluations that separate a basis. Left projection yields a constant, whose value we denote by $m(f)$. Projections agree on larger spans. Right translation preserves $m$ because it intertwines left translations and fixes constants. Thus $m(1)=1$, $|m(f)|\le\|f\|_\infty$, and $m$ is positive by the convex hull description. Inversion preserves the mean. For finite translation vectors, $f(gh)$ is a finite sum of products of a function of $g$ and a function of $h$ by expansion in a basis of translates. This also shows that $f(h^{-1})$ has finite translate span by using the inverse representation matrices. The inverted mean is left and right invariant, and any two such means agree by applying them in either order to $f(gh)$. If $f\ge0$ is nonzero, finitely many left translates have sum bounded below by a positive constant, so $m(f)>0$.
+
+For clarity, the same mean extends to all continuous scalar functions. In a faithful unitary model let $A$ be the real polynomials in real and imaginary parts of entries. This is an algebra of finite translation vectors containing constants and separating points. Its uniform closure is closed under absolute value. On $[-1,1]$ the polynomials $p_0=0$, $p_{n+1}=p_n+(x^2-p_n^2)/2$ increase to $|x|$, since the error is multiplied by $1-(|x|+p_n)/2$. On $|x|\le\varepsilon$ the error is already at most $\varepsilon$, and elsewhere it decreases geometrically. Rescale for any bounded interval. Hence the closure is closed under finite maxima and minima. Given a real continuous $f$ and $x,y\in C$, an affine function of a separating polynomial agrees with $f$ at $x$ and $y$. For fixed $x$, a finite maximum of such functions equals $f(x)$ at $x$ and exceeds $f-\varepsilon$ everywhere, by a finite cover in $y$. The minimum of finitely many of these maxima approximates $f$ within $\varepsilon$, using a finite cover in $x$. This proves density, also for complex functions by taking both parts. The mean extends by the bound above and retains all the asserted properties, including strict positivity by finite translates. For this model the conjugate entries on the compact form are entries of the inverse transpose.
+
+For a continuous function $f:C\to W$ into a complete Fréchet space, take uniform approximations by finite sums of continuous scalar functions times vectors. To control the first $n$ seminorms within $1/n$, use a finite covering by metric balls on which those oscillations are small. Use weights $\max(0,r_i-d(h,h_i))$ divided by their positive sum, and the values at the centres. For finite sums the scalar mean on coefficients is independent of the expression, by linearity on the finite span. Its value belongs to the closed convex hull of the values. Indeed the positive weights of the same approximations in that span have means summing to one and converge in the averaged sums by the scalar estimate on a basis. The mean therefore has the corresponding supremum bound for every continuous seminorm. Passing to the limit gives a well-defined vector integral by completeness. It commutes with continuous linear maps by construction. The construction on products allows either order of averaging since finite sums of separated approximants, obtained with product weights, suffice. No integration into a bare infinite-dimensional algebraic module is needed.
+
+Here is the concentration estimate for V1 using only continuous functions. Given the continuous polynomial $0\le b\le1$ with unique maximum $b(1)=1$, write $b_n=b^n/m(b^n)$ for positive integers $n$. For a neighbourhood of $1$ choose $0<c<d<1$ with $b\le c$ off that neighbourhood. The nonnegative function $(b-d)_+$ is nonzero, so the denominator is at least $d^n m((b-d)_+)$. If a nonnegative continuous $f$ is at most $\varepsilon$ on the neighbourhood and at most $M$ globally, then $b^n f\le\varepsilon b^n+Mc^n$ everywhere. Hence $m(b_n f)$ has upper limit at most $\varepsilon$. For a seminorm apply this to the seminorm of the difference of orbit values, using positivity and the finite convex sums above. This also handles a one-point group.
+
+## CFM2. Descent of scalar coefficients
+
+Write $A=\mathbf C[K]$, $q(g)=gag^{-1}$ and $T_0=\mathbf C[q_{ij}]\subset A$. For the group in C1 we have
+$$
+                     A^{H_0}=T_0.
+$$
+Here right invariance is tested on the real compact Levi. On $K_0$ the map to its compact orbit $B=q(K_0)$ is a continuous surjection with fibres the right $H_0$-cosets by C1. Thus any such invariant $f$ descends to a continuous scalar function on $B$, since the map is closed by compactness. The image of $q$ commutes with the antilinear real or quaternionic structure $J$. Writing $Jv=J_0\bar v$ gives $\bar q=J_0^{-1}qJ_0$. Consequently the real and imaginary parts of each entry on $B$ are complex linear combinations of the entries. The maximum and minimum argument of CFM1 proves uniform approximation of $f|_{K_0}$ by elements of $T_0$.
+
+We explain why this approximation gives an exact polynomial. Let $U$ be a finite left-translate span containing $f|_{K_0}$ and let $\Sigma$ be its finite set of simple types. Matrix polynomials with a sheet have finite translate span by multiplication in $K$. On scalar functions apply
+$$
+ \mathcal P F(g)=\int_{K_0} b(h) F(h^{-1}g)\,dh,\qquad
+ b(h)=\sum_{\tau\in\Sigma}\dim(\tau)\,\overline{\operatorname{tr}\tau(h)} .
+$$
+This is the mean of CFM1. To verify that it fixes $U$, average the operators $\tau(h)A'\sigma(h)^{-1}$ between unitary simple factors. Every such average intertwines. It is zero for inequivalent factors, and for equal factors the eigenvalue argument and trace give $\operatorname{tr}(A')/\dim(\tau)$ times the identity. Taking matrix units and summing the diagonal entries gives the asserted character formula. The image of $\mathcal P$ on **all** continuous functions is finite dimensional. Substitute $h=gk^{-1}$ and expand $b(gk^{-1})$ into its finitely many matrix coefficients. Its restriction to $T_0$ has image in $T_0$ by stability under left translation and finite spans. The bound $\|\mathcal P F\|_\infty\le\|b\|_\infty\|F\|_\infty$ now puts $f|_{K_0}$ in the closure of this finite-dimensional image, which is closed. For instance, evaluating at a finite separating set makes convergence of basis coefficients immediate. Regular equality on $K$ follows by the translated Cayley charts and the two lifts in [C8](compact.md#c8-analytic-and-covering-details). The reverse inclusion is immediate from $ha=ah$. This includes the kernel of the cover. In particular, the scalar replacement in [CF2](compact-generation.md#cf2-replacing-the-coefficients-of-a-relation) has image in the indicated polynomial ring.
+
+## CFM3. Lifting values on the full cover
+
+Let $U$ be any locally algebraic $H$-module with action $\rho$ and put
+$$
+ F(U)=\{f\in A\otimes U:f(gh)=\rho(h)^{-1} f(g)
+                   \text{ for }h\in H_0\}.
+$$
+The action on each finite span and regular density on $H$ give the same equations for all $h\in H$. The restriction $A\to\mathbf C[H]$ is onto. In the Witt coordinates the subgroup has block diagonal matrix image cut out by $ga=ag$. Every block entry is a restriction of a matrix entry, the inverse of the entire matrix is the bilinear adjoint, and the coordinate of a lift and its inverse restrict to the two corresponding coordinates on $H$. These generate the regular functions in the closed matrix model, since the group is written with inverses as affine coordinates. In particular in type $M$ the restricted coordinate is the **product** of the two root coordinates on the pullback to the product Levi. If one starts with the two roots, reduce their exponents modulo two using their squares and the inverse determinants. Invariance under simultaneous negation leaves just the even-even and odd-odd terms. Each of these descends using the product. This also proves the generation assertion when one of the underlying matrix blocks is empty.
+
+Fix $u\in U$. Choose a finite $H$-stable subspace $U_0$ containing it. The regular map $h\mapsto\rho(h)^{-1}u$ takes values there and extends coordinate by coordinate to some $b\in A\otimes U_0$. Define
+$$
+                  f(g)=\int_{H_0}\rho(h)b(gh)\,dh .
+$$
+In this formula the inverse occurs only inside the prescribed values of $b$. Expand $b(gh)$ by matrix multiplication into a finite sum with scalar functions of $g$ in $A$. Thus the mean uses only finitely many coordinates in $U_0$ and $f$ is regular. For $k\in H_0$ change variables $h'=kh$ to get $f(gk)=\rho(k)^{-1}f(g)$. Evaluation at one gives $u$, since the integrand there is constant. This proves surjectivity even if $U$ has no finite basis. The common kernel of a product Levi acts trivially on this action since it was given on the quotient, so the formula works in the genuine summand.
+
+Let $\mathfrak m_a=\{p\in T_0:p(1)=0\}$. The [left-translate argument of CF4](compact-generation.md#cf4-what-happens-to-the-actual-fibres) applies with $D(h)=\rho(h)^{-1}$, which is injective. It uses only scalar replacement proved in CFM2. [ACPI22](../../../CombUnipotent/LeviExtension/CovariantKernel.lean) proves this kernel calculation even for an arbitrary injective family of right operators on an intermediate subgroup between the real compact and full Levi. It gives $\ker\operatorname{ev}_1=\mathfrak m_aF(U)$. This ideal is generated by the entries of $q-a$, since subtracting the value of a monomial at $a$ is a sum of its successive single-factor changes. We have therefore proved the linear isomorphism
+$$
+         F(U)/(q-a)F(U)\ \xrightarrow{\ \operatorname{ev}_1\ }\ U .
+         \tag{E}
+$$
+The action of $h\in H$ on the left by translation through $h^{-1}$ is $\rho(h)$ on the right, since $f(h^{-1})=\rho(h)f(1)$. All assertions commute with equivariant linear maps of $U$, by evaluation. The lift $b$ need not be natural.
+
+**Averaging without a topology on $U$.** Here are algebraic details for the application of the scalar mean. Define the coordinate ring of the compact subgroup by adjoining the restricted ambient generators. Each of its elements has an ambient lift by induction on sums and products, starting with the specified generators and constants. Inversion preserves the ambient scalar ring by the bilinear adjoint and the two vacuum coordinates. Restriction and inversion therefore also lift vector-valued regular functions by induction on scalar multiples of constants. In particular the orbit map of the inverse action on a fixed vector lifts as asserted above.
+
+For any subgroup $H_0$ and normalized scalar mean $R$ on its functions, there is a linear map $M:(H_0\to U)\to U$ satisfying
+$$
+    l(M y)=R(h\mapsto l(y(h)))
+$$
+for all linear $l$ and all finite-span functions $y$. To see this, the right side is a functional on the algebraic dual of $U$, linear in $y$. Evaluation injects $U$ into its double dual since the linear coordinate on the span of any nonzero vector extends to the whole space. Extend the inverse on its image to a linear retraction of the double dual by extending a basis. Compose with this retraction. For $y=c\,u$ the double-dual element is evaluation at $R(c)u$ and hence fixed by the retraction, and finite sums give the assertion. No value of this extension on an infinite-span function is needed.
+
+Write $Y_g(h)=\rho(h)b(gh)$. For each $g$ this is regular on $H_0$ by writing $b$ as a finite sum and using regularity of the orbit maps. Thus the scalar functions tested by the mean are continuous on the real compact Levi. In $g$ the family $Y$ is regular into the space of all functions of $h$. Indeed use the translating family of CF4 with the translating parameter inverted, then apply the fixed linear map $y\mapsto(h\mapsto\rho(h)y(h))$. Consequently $g\mapsto M(Y_g)$ is regular. For $k\in H_0$,
+$$
+   Y_{gk}(h)=\rho(k^{-1})Y_g(kh).
+$$
+Test by $l$, use left invariance on the continuous coefficient for $l\circ\rho(k^{-1})$, and separate by all $l$. This proves covariance of the averaged lift. The integrand at $1$ is the constant function with the prescribed value. This proves (E) on the real compact Levi before using density or any extension of scalars.
+
+**Why covariance extends to every component.** Here is a direct proof of the density assertion in the first paragraph, also for the product of the two vacuum coordinates. Put $K$ equal to the entire cover and $H=Z_K(a)$ as above. Let $x$ be a regular scalar function on $K$ vanishing on $H_0$. Write $R$ for the normalized mean on $H_0$ used in CFM2. If $z\in H$ and $b$ is a regular function on $H_0$, extend $b$ to $\tilde b$ on $K$ by the preceding generator argument. Apply CFM2 to
+$$
+     y(g)=\tilde b(z^{-1}g)x(g).
+$$
+The function $g\mapsto R_h y(gh)$ is in the orbit algebra. Its values at $z$ and $1$ coincide because $z$ fixes $a$. Its value at $1$ is zero, hence
+$$
+      R_h\, b(h)x(zh)=0.                                      \tag{D}
+$$
+
+Fix $z\in H$. The map $u\mapsto(k\mapsto x(zu^{-1}k))$ from $H_0$ to the space of all functions on $K$ is regular by restriction of the translating family in CF4. Choose a basis among its values, say at $u_i\in H_0$. Its coefficients $b_i$ are regular on $H_0$. Evaluating this expansion at $u=k=h\in H_0$ gives
+$$
+     x(z)=\sum_i b_i(h)x(zu_i^{-1}h).
+$$
+Average over $h$. Each $zu_i^{-1}$ belongs to $H$, so (D) makes every term zero. This proves $x|_H=0$. In particular for fixed $g$ the coefficient of $f(gh)$ under any linear form on $U$ agrees with that of $\rho(h^{-1})f(g)$ on all $H$ if it does on $H_0$. Indeed the two coefficients are restrictions of ambient regular functions by left translation and the inverse lift, respectively. Apply the vanishing result to their difference and separate by linear forms. The same proof works on any subgroup between $H_0$ and $H$ whose coefficients are regular in the restricted generators. Neither the existence of covariant lifts nor an identification of their fibres enters this proof.
+
+## CFM4. Changing the field and evaluating the total matrix
+
+Let $N$ be a finite $H$-equivariant $\mathbf C[\mathfrak p']$-module with nilpotent support, possibly with a thickening. Require local algebraicity of its action. In particular this applies to the symbol and to each reduced layer of [C4](compact.md#c4-computing-the-symbol). Let $y$ be the middle matrix of the coordinate functions acting on $N$. Put $P^\times=F(N)[s,s^{-1}]$, with target entries acting by
+$$
+              x(g)=g(sa+j(y))g^{-1}.
+$$
+Here $j$ is the middle inclusion and the covariance of $y$ makes the entries of $x$ operators on $P^\times$. We also allow $s=1$ with no variable. Denote extension from $\mathbf C$ to a field $\Omega$ by a subscript $\Omega$ in this paragraph.
+
+The coaction of $H$ on $A\otimes N$ uses right translation of the first factor and $\rho(h)$ on the second. It is a linear map to $(A\otimes N)\otimes\mathbf C[H]$, since each coefficient has a finite stable span. Its difference with $v\mapsto v\otimes 1$ has kernel $F(N)$. Indeed regular identities here are detected on $H_0$ by C8, testing each of finitely many components. After extension, its kernel is $F(N)_\Omega$. To check this write a vector as a finite sum with linearly independent scalars in $\Omega$ over $\mathbf C$. The image is zero exactly when each old component has image zero. This proof works with infinitely many possible equations. In particular all identities needed for evaluation hold at every $H(\Omega)$-point. Equivalently one can impose covariance at all those points, since they already include $H(\mathbf C)$. The same argument on the left gives translations by $K(\Omega)$. Equation (E) extends by linearity since quotient and extension commute, as one sees on a vector space basis adapted to the subspace. This uses no mean over $\Omega$.
+
+Fix $s_0\in\Omega^\times$. For a point $x_0=s_0a+j(y_0)$ with $y_0$ nilpotent in the middle slice, we claim
+$$
+ \frac{P^\times_\Omega}{(s-s_0,\,x-x_0)P^\times_\Omega}
+   \ \simeq\
+ \frac{N_\Omega}{(y-y_0)N_\Omega}.
+ \tag{F}
+$$
+For the unit symbol omit $s-s_0$ and set $s_0=1$. Evaluation at $s_0$ first gives $F(N)_\Omega$. The kernel assertion follows by subtracting the value from a Laurent polynomial after clearing its negative powers. Choose a positive odd exponent $l$ killing both $y$ on the whole coefficient module and $y_0$ as a matrix. Such an exponent exists by [CF1](compact-generation.md#cf1-the-effective-matrix) and nilpotence at the point. Since $a^3=a$ and both cross products vanish,
+$$
+      (x/s_0)^l=q,\qquad (x_0/s_0)^l=a .
+$$
+Thus the entries of $q-a$ take the module into $(x-x_0)F(N)_\Omega$, by telescoping the difference of the two powers. These are identities in commuting coefficient operators, even though the two matrices need not commute. All the entries commute with the scalar operators $q_{ij}$. We may first divide by $q-a$ without changing the final quotient. Under (E) the remaining operators become the entries of $j(y-y_0)$ by evaluation at one. They generate exactly $(y-y_0)$ because the middle inclusion has a linear left inverse. This proves (F), including the case $N=0$.
+
+At $x_0=g_0(s_0a+j(y_0))g_0^{-1}$ apply left translation by $g_0^{-1}$. Explicitly the isomorphism evaluates a section at $g_0$ after specialization. The stabilizer equals $g_0 H_{y_0} g_0^{-1}$ since the same polynomial recovers $g_0ag_0^{-1}$ from $x_0/s_0$. Its action is the transported fibre action by (E). The two lifts of a frame differ by a central element acting on the value, so give equal dimensions.
+
+Conversely, let $\Omega$ be algebraically closed and suppose the left side is nonzero at an arbitrary $x_0$ of the target slice. Use the same $l$ large enough to kill $y$. On this quotient $q$ acts by $q_0=(x_0/s_0)^l$ and $v=x-s_0 q$ acts by $v_0=x_0-s_0q_0$. The identities
+$$
+ q^3=q,\qquad\operatorname{tr}(q^2)=2\kappa,\qquad
+ qv=vq=0,\qquad v^l=0
+$$
+hold as operator matrices. Therefore the identical equations hold over $\Omega$, since the scalar action on a nonzero vector space is faithful. Both values lie in the slice by the linear equations on $q$ and $v$. The two opposite eigenspaces of $q_0$ are paired, have dimension $\kappa$ and are exchanged by $L$. On the positive eigenspace the form $B(L-,-)$ has symmetry $\epsilon\eta$ and is perfect. Choosing paired bases or normalizing symmetric lines over $\Omega$ as in C5 identifies this grading with $a$ under a $K(\Omega)$-frame. On the kernel use the residual grading dimensions and the same isometry argument. A required determinant root exists in $\Omega$. Now $q_0v_0=v_0q_0=0$ puts $v_0$ entirely on the middle. Formula (F) applies and forces $y_0$ into the support. This proves both inclusions for the punctured support, including all components.
+
+## CFM5. Recovering a complex rank on a formal path
+
+Take $Y'=\overline{\mathcal O'}\cap\mathfrak p'$ and a finite equivariant module $N$ killed by its reduced ideal, with locally algebraic action of $H$. For a corrected graph of [D3](signed.md#d3-deformations-inside-the-cartan-slice) use $\Omega=\overline{\mathbf C((s))}$, with $s_0$ the image of the formal parameter. The orbit type of the residual $y_0$ is read from the signed dimensions of the bottom spaces. If it is a top type $E$, choose a complex representative $e$ for that type. The chain construction of [G1](eigenflags.md#g1-a-chain-model-and-its-intrinsic-bottom-spaces) and the congruences in [D1](signed.md#d1-the-sign-convention) work over $\Omega$. They give a grading-preserving isometry carrying $e$ to $y_0$. Its lift belongs to $H(\Omega)$ by extending on the outer blocks and choosing a determinant root if necessary. Covariance now identifies the right side of (F) with
+$$
+                   \Omega\otimes_{\mathbf C} (N/\mathfrak m_eN).
+$$
+Indeed translation by this lift sends the ideal of the first point to that of the second, and quotient by the first ideal commutes with extending scalars. A basis remains a basis after extension. The fibre dimension in (F) is therefore exactly the rank on $E$, including rank zero. Extension from $\mathbf C((s))$ to $\Omega$ also preserves that dimension, so the same number is obtained over the transverse field.
+
+Apply the result separately to each $J'^i\operatorname{gr}X/J'^{i+1}\operatorname{gr}X$ with $J'=I(Y')$. The sum is the weak source coefficient by [B4](cycles.md#b4-the-associated-cycle-and-its-additivity). The equality of sums follows from exactness on the finite filtration and [S2](specialization.md#s2-specialization-in-one-parameter). An arbitrary point fibre need not be exact on that filtration. In particular the last argument does not replace the layer sum by the dimension of a single fibre of the unreduced module.

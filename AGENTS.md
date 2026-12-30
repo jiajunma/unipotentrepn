@@ -11,6 +11,13 @@ push it to `main`.** This applies across the repository, including proof
 milestones, code and tooling changes, revisions to project instructions
 and substantial documentation updates such as a README rewrite.
 
+- **Do not use GitHub Actions.** Include `[skip ci]` in the subject of every
+  commit, including merge commits. Before pushing, check the outgoing
+  subjects with `git log --format=%s origin/main..HEAD`. Do not dispatch,
+  rerun, monitor or wait for workflows.
+- Run the relevant checks on XMU. Use Slurm for Lean, Lake, kernel replay
+  and blueprint builds. Report the checked revision, scope, job IDs and
+  results. Confirm publication separately with Git.
 - Check `git status --short --branch` and the relevant diffs first. Preserve
   other sessions' files, staged changes and jobs. Isolate overlapping work
   in a separate worktree when needed. Stage only the intended changes and
@@ -52,6 +59,29 @@ examples, enumerate low ranks or run numerical tests to check the proof
 or locate a gap. A rigorous counterexample can disprove a statement.
 The correction still needs a general proof. For a proof by exhaustion,
 first prove that the cases cover the entire stated domain.
+
+## Choosing and reporting proof work
+
+When asked to continue formalization, check the [work table](lean/blueprint/papers/work.tsv),
+live issues and active claims. Claim the highest-priority available task
+whose prerequisites are met. If the main application is blocked, identify
+the missing implication and work on its first available prerequisite.
+Respect the scope the user has chosen and avoid duplicating another
+session's work.
+
+**Write the complete mathematical proof in words before translating it
+into Lean.** Fix the statement and hypotheses for each step. Use
+[Formal Geyser](tools/formal_geyser/GEYSERKEY.md) to translate independent
+steps in batches. Review each candidate and verify the integrated proof
+on Slurm. If a Lean check fails, distinguish an elaboration error from a
+missing mathematical argument. For a mathematical gap, explain the effect
+on the application, repair the written proof and then resume translation.
+
+Report what is proved, what remains conditional and which open task has
+highest priority. For the Howe correspondence, report the correspondence
+theorem separately from occurrence, nonvanishing and its applications
+to cycles and unitarity. Identify the outstanding hypotheses and issues
+for each application under review.
 
 ## Paper proofs
 
@@ -190,8 +220,9 @@ are relative to the current directory. Local `lean/hpc/` examples may be absent.
 A batch covers only its listed targets. Before **library-wide verification**,
 run `coverage CombUnipotent --strict`. The scan includes untracked sources.
 Investigate missing imports and check extra roots separately. Confirm the
-modules loaded by Lean with [the audit](lean/blueprint/Audit.lean). See the
-[build and blueprint checks](.github/workflows/blueprint.yml).
+modules loaded by Lean with [the audit](lean/blueprint/Audit.lean). Use the
+[build and blueprint commands](.github/workflows/blueprint.yml) only as a
+reference for offline Slurm jobs.
 
 ### Delegated reviews
 
