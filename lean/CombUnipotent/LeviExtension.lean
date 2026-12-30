@@ -982,3 +982,10 @@ import CombUnipotent.LeviExtension.WittCartanSupport
 import CombUnipotent.LeviExtension.WittCartanZero
 import CombUnipotent.LeviExtension.LaurentCartanEntry
 import CombUnipotent.LeviExtension.LaurentCartanZero
+import CombUnipotent.LeviExtension.TotalChartConstantValue
+import CombUnipotent.LeviExtension.TotalChartParameterValue
+import CombUnipotent.LeviExtension.TotalChartMatrixValue
+import CombUnipotent.LeviExtension.TotalChartPointValue
+import CombUnipotent.LeviExtension.TotalChartField
+import CombUnipotent.LeviExtension.TotalChartGenerator
+import CombUnipotent.LeviExtension.TotalChartParameterUnit
