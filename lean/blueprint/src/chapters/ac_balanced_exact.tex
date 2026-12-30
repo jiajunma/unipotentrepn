@@ -1,0 +1,80 @@
+\chapter{Exactness on top rank opens after taking coinvariants}
+\label{chap:ac_balanced_exact}
+
+\begin{lemma}[The functor on source modules]
+  \label{lem:ac_theta_exact}
+  \lean{BMSZ.AC.Commutative.tensorMap, BMSZ.AC.Commutative.tensorMap_tmul}
+  \lean{BMSZ.AC.Commutative.transfer, BMSZ.AC.Commutative.transfer_mk}
+  \lean{BMSZ.AC.Commutative.transfer_tmul, BMSZ.AC.Commutative.transfer_equivariant}
+  \lean{BMSZ.AC.Commutative.transfer_onto}
+  \lean{BMSZ.AC.Commutative.lift_diagonal, BMSZ.AC.Commutative.transfer_exact}
+  \leanok
+  \uses{thm:ac_commutative}
+  Write $C(M)$ for the balanced tensor $A\otimes_R M$ modulo
+  diagonal compact differences, retaining its target $S$-module
+  structure. For an equivariant map $f$, the map $C(f)$ sends
+  $[p\otimes m]$ to $[p\otimes f(m)]$ and intertwines the
+  target action. If $M\to N\to L\to 0$ is exact, so is
+  $C(M)\to C(N)\to C(L)\to 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The tensor map respects diagonal differences on generators.
+  A generator of the differences in the last term lifts to one
+  in the middle term by surjectivity onto $L$. The same holds
+  for their $S$-span. If a class in the middle maps to zero,
+  subtract such a lift from its representative and apply right
+  exactness of tensor product to the remainder. The reverse
+  containment and surjectivity also follow on representatives.
+\end{proof}
+
+\begin{lemma}[The entire source cover]
+  \label{lem:ac_balanced_move}
+  \lean{BMSZ.AC.Commutative.moveAdd, BMSZ.AC.Commutative.moveAdd_tmul}
+  \lean{BMSZ.AC.Commutative.move, BMSZ.AC.Commutative.move_tmul}
+  \lean{BMSZ.AC.Commutative.move_mul, BMSZ.AC.Commutative.move_target}
+  \lean{BMSZ.AC.Commutative.move_coefficients, BMSZ.AC.Commutative.move_strict}
+  \lean{BMSZ.AC.Commutative.move_delta}
+  \leanok
+  \uses{lem:ac_theta_exact,prop:ac_compact_mean,lem:ac_compact_differences}
+  In the polarized chart, the simultaneous action on the two
+  factors descends to the balanced tensor and commutes with $S$.
+  Its complex span of differences agrees with the defining
+  $S$-submodule. For a rational source module these differences
+  are exact on every stable complex subspace.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two source actions transform any balancing scalar by the
+  same conjugation. The target pullbacks are invariant. Hence
+  the span of differences is stable under every target scalar.
+  Pure differences generate, by tensor induction. Compose a
+  linear form with the balancing map. On pure tensors the
+  coefficient is regular by the product calculation for the
+  two actions including their vacuum characters. Add and apply
+  the full compact preimage theorem.
+\end{proof}
+
+\begin{theorem}[Kernel of an injected module]
+  \label{thm:ac_balanced_exact}
+  \lean{BMSZ.AC.Commutative.intertwines, BMSZ.AC.Commutative.target_scalar}
+  \lean{BMSZ.AC.Commutative.exact_at_good_top}
+  \leanok
+  \uses{lem:ac_balanced_move,prop:ac_top_ambient}
+  Let $M\hookrightarrow N$ be equivariant over the source
+  slice, with $M$ supported in the descended orbit closure and
+  $N$ rational. At a top point of a regular descent of excess
+  at most one, let $q$ be any rank product there. Every vector
+  in $\ker(C(M)\to C(N))$ is killed by some power of $q$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take a balanced representative. Its image is a compact
+  difference in the larger balanced tensor. Exactness inside
+  the image lifts that difference to a difference in the
+  smaller tensor. Subtract it to get a genuine tensor kernel
+  vector. Apply the point test on the ambient tensor and
+  descend the resulting power through the compact quotient.
+  Both modules satisfy the equations of the linear slice.
+  Only a support condition was used on the smaller module.
+\end{proof}

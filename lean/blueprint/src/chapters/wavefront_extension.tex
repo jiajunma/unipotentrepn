@@ -4815,3 +4815,131 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   inclusion twice to obtain equality. The fixed space is
   given by $\theta A=-A$.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_cartan_polynomial}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_polynomial, BMSZ.Orbit.Eigenflag.cartan_polynomial_eval, BMSZ.Orbit.Eigenflag.cartan_polynomial_sq, BMSZ.Orbit.Eigenflag.cartan_polynomial_scalar, BMSZ.Orbit.Eigenflag.cartan_polynomial_point, BMSZ.Orbit.Eigenflag.cartan_polynomial_image}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_ordinary}
+  \leanok
+  \uses{thm:eigenflag_cartan_image,lem:eigenflag_linear_model}
+  Pullback by $\iota$ is an involution of the ambient
+  polynomial algebra. It descends to the projected image
+  algebra, preserves the point ideal and fixes any polynomial
+  giving the original scalar.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute the coordinate polynomials of the linear map.
+  Evaluation of the result is evaluation at the transformed
+  point. Thus two substitutions give the original polynomial,
+  by polynomial identity over $\mathbf C$. The scalar and
+  the origin are fixed. Invariance of the full image implies
+  preservation of its vanishing ideal. Taking the quotient
+  gives the assertion.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_complete_involution}
+  \lean{BMSZ.Orbit.Eigenflag.complete_involution}
+  \lean{BMSZ.Orbit.Eigenflag.comap_involutive, BMSZ.Orbit.Eigenflag.comap_minimal, BMSZ.Orbit.Eigenflag.minimal_permutation}
+  \leanok
+  \uses{lem:eigenflag_compare_powers,lem:eigenflag_finite_contraction}
+  An algebra involution preserving an ideal extends to
+  the adic completion. An involution of a commutative ring
+  gives an involutive permutation of its minimal primes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the compatible maps on all residues. Applying the
+  lifted map twice fixes every residue and therefore every
+  completed element. Contraction of ideals along the
+  involution preserves inclusion and primality. It is its
+  own inverse, hence preserves minimality.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_completed_cartan}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_action, BMSZ.Orbit.Eigenflag.cartan_action.scalar, BMSZ.Orbit.Eigenflag.completed_cartan}
+  \leanok
+  \uses{lem:eigenflag_cartan_polynomial,lem:eigenflag_complete_involution}
+  The completed image at $T\in\mathfrak p$ has a complex
+  algebra involution acting by $\iota$ on polynomial classes,
+  fixing the original scalar and permuting the minimal primes
+  by contraction.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the preceding lemma to the point ideal in the
+  projected algebra. The value on ordinary classes follows
+  from the residue construction. In particular the scalar
+  is fixed. Take the permutation on the completed ring.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_unique_branch}
+  \lean{BMSZ.Orbit.Eigenflag.graph_kernel_unique, BMSZ.Orbit.Eigenflag.unique_branch_off_scalar}
+  \leanok
+  \uses{def:eigenflag_graph_family}
+  In a finite union of formal graphs with the denominator
+  bound, any prime avoiding the scalar $s$ contains a
+  unique minimal prime.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each minimal prime is a component kernel. If two kernels
+  for distinct components lie in the given prime, take a
+  preimage $a$ of $s^n$ times the characteristic function of
+  the first component, using the bound. Then $s^n-a$ lies
+  in the first kernel and $a$ lies in the second. Their sum
+  contradicts avoidance of $s$. Existence follows by taking
+  a minimal prime inside the given prime.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_completed_line}
+  \lean{BMSZ.Orbit.Eigenflag.line_polynomial, BMSZ.Orbit.Eigenflag.line_eval, BMSZ.Orbit.Eigenflag.line_eq, BMSZ.Orbit.Eigenflag.line_X, BMSZ.Orbit.Eigenflag.line_zero, BMSZ.Orbit.Eigenflag.line_point}
+  \lean{BMSZ.Orbit.Eigenflag.complete_polynomial_family}
+  \lean{BMSZ.Orbit.Eigenflag.line_map, BMSZ.Orbit.Eigenflag.completed_line, BMSZ.Orbit.Eigenflag.line_map.unique, BMSZ.Orbit.Eigenflag.line_map.cartan, BMSZ.Orbit.Eigenflag.line_map.scalar}
+  \leanok
+  \uses{lem:eigenflag_compare_powers,lem:eigenflag_completed_point_agreement,lem:eigenflag_completion_pointed,thm:eigenflag_completed_cartan}
+  In coordinates centred at $(T,0)$, let the entire line
+  $a\mapsto ay$ lie in the projected image. Restriction
+  extends uniquely to a complex algebra map $F_y$ from its
+  completed local ring to $\mathbf C[[X]]$. When $y=(H,1)$
+  the original scalar maps to $X$. Precomposing with the
+  completed involution gives $F_{\iota y}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute $Xy$ into ambient polynomials. The result
+  vanishes on the defining ideal by polynomial identity on
+  the line. The map on the quotient takes the point ideal
+  into $(X)$ and thus acts on all residues. Pass to the
+  inverse limit and use expansion at zero in one variable.
+  Agreement on ordinary classes implies equality by
+  pointedness and separation. For the scalar and the
+  transformed line compute on ordinary polynomials.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_pencil_branch}
+  \lean{BMSZ.Orbit.Eigenflag.line_on_branch, BMSZ.Orbit.Eigenflag.line_on_branch.cartan, BMSZ.Orbit.Eigenflag.line_map.avoids, BMSZ.Orbit.Eigenflag.line_branch_unique}
+  \lean{BMSZ.Orbit.Eigenflag.pencil_in_image, BMSZ.Orbit.Eigenflag.pencil_branch}
+  \leanok
+  \uses{lem:eigenflag_completed_line,lem:eigenflag_unique_branch,thm:eigenflag_local_branches,lem:eigenflag_pencil}
+  Under the positive insertion hypotheses of the local
+  graph theorem, each pencil $(T+aH,a)$ from an admissible
+  plane lies on a unique completed branch. When
+  $T\in\mathfrak p$, the line with direction
+  $(-\theta H,1)$ lies on the branch obtained by contracting
+  its prime under the completed involution.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The pencil satisfies the incidence equations for every
+  $a$. Its series map has prime kernel, since the series
+  ring is a domain. The image $X$ of $s$ is nonzero.
+  Apply the uniqueness lemma to the kernel. Precomposition
+  carries the kernel containment to the corresponding
+  containment for the contracted prime.
+\end{proof}

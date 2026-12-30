@@ -1,0 +1,63 @@
+\chapter{Equality on every image quotient}
+\label{chap:ac_power_identity}
+
+\begin{proposition}[Identify each kernel before passing to classes]
+  \label{prop:ac_power_kernel}
+  \lean{BMSZ.AC.Commutative.fromPower, BMSZ.AC.Commutative.nextPower}
+  \lean{BMSZ.AC.Commutative.toLayer, BMSZ.AC.Commutative.toLayer_onto}
+  \lean{BMSZ.AC.Commutative.fromPower_mk, BMSZ.AC.Commutative.fromPower_next}
+  \lean{BMSZ.AC.Commutative.toLayer_exact}
+  \lean{BMSZ.AC.Commutative.toImage, BMSZ.AC.Commutative.toImage_reduce}
+  \lean{BMSZ.AC.Commutative.toImage_zero, BMSZ.AC.Commutative.toImage_ker}
+  \lean{BMSZ.AC.Commutative.toImage_power}
+  \leanok
+  \uses{lem:ac_theta_exact}
+  Set $M_i=I^i M$, $u_i:C(M_i)\to C(M)$ and
+  $r_i:C(M_i)\to C(M_i/M_{i+1})$. Write $p_i$ for the
+  canonical map of this last space onto
+  $\operatorname{im}u_i/\operatorname{im}u_{i+1}$. Then
+  $\ker p_i=r_i(\ker u_i)$. In particular an elementwise
+  annihilation test for $\ker u_i$ passes to $\ker p_i$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Use right exactness on $M_{i+1}\to M_i\to M_i/M_{i+1}$.
+  On pure tensors the composite $p_i r_i$ is the quotient
+  of $u_i$ by the next image. Lift a vector in $\ker p_i$
+  to $C(M_i)$. Its image under $u_i$ comes from $C(M_{i+1})$.
+  Subtract that vector through the transition map to $C(M_i)$.
+  The result has the same reduction and belongs to $\ker u_i$.
+  Conversely $p_i r_i$ kills this kernel. Apply linearity of
+  $r_i$ to the annihilation of the chosen lift.
+\end{proof}
+
+\begin{theorem}[The full commutative class at small excess]
+  \label{thm:ac_power_identity}
+  \lean{BMSZ.AC.Commutative.submodule_slice, BMSZ.AC.Commutative.submodule_support}
+  \lean{BMSZ.AC.Commutative.layer_kernel_power, BMSZ.AC.Commutative.layer_kernel_top}
+  \lean{BMSZ.AC.Bundles.layer_loss_zero, BMSZ.AC.Bundles.commutative_identity}
+  \leanok
+  \uses{prop:ac_power_kernel,thm:ac_balanced_exact,thm:ac_top_class,thm:ac_commutative}
+  Assume a polarized regular descent of excess at most one.
+  Let $M$ be a Noetherian rational module on the source slice,
+  killed by a power of the descended rank ideal $I$.
+  Each kernel of the preceding proposition vanishes at the
+  top in the elementwise sense. Each layer loss is zero.
+  The full commutative class is therefore the geometric
+  transfer of the source class, both on the mixed stabilizer
+  groups and on the complex equivariant bundle groups.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The equations of the slice annihilate every submodule. Its
+  support is contained in the support of the original module.
+  Given a top point, descent gives an occurring source shape,
+  so the rank power gives the required support bound.
+  Apply the injection test to $M_i\hookrightarrow M$, then
+  the preceding proposition. The source layer is admissible
+  and reduced, so its lift is admissible by Proposition 8.12.
+  Apply the vanishing theorem to the actual equivariant
+  kernel. Sum the layer formula of Proposition 8.16 and
+  extend the equality by the bundle map. The argument works
+  with exponent zero and with an empty list of fibre labels.
+\end{proof}
