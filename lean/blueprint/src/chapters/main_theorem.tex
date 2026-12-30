@@ -2394,6 +2394,95 @@
   to be supplied in issue 598.
 \end{proof}
 
+\section{Weak derivatives with a truncated Haar weight}
+
+\begin{lemma}[Product rule on a weak orbit]
+  \label{lem:jams_weak_form_derivative}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.conjugate_derivative, BMSZ.Theory.Paper.JAMS.Minimal.diagonal_derivative, BMSZ.Theory.Paper.JAMS.weak_form_derivative}
+  \leanok
+  Let $U$ be a weak flow with generator $H$ and continuous
+  orbits on a complex topological vector space. For a continuous
+  positive semidefinite form $B$, conjugate linear in its first
+  variable, and continuous linear operators $S,T$,
+  \[
+    \frac{d}{dt} B(SU(t)x,TU(t)y)
+      = B(SU(t)Hx,TU(t)y)+B(SU(t)x,TU(t)Hy).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Give the two arguments independent real times. For a fixed first
+  argument use the continuous linear functional on the second.
+  Conjugate by the Hermitian identity to treat a fixed second argument.
+  Continuity of the orbits of $x,y,Hx,Hy$ gives continuous partial
+  derivatives. Differentiate along the diagonal.
+\end{proof}
+
+\begin{definition}[Cutoff by subtraction]
+  \label{def:jams_cut_weight}
+  \lean{BMSZ.Theory.Paper.JAMS.cutWeight}
+  \leanok
+  For a function $w:G\to\mathbb R$ and $\delta>0$ put
+  $s(g)=\max\{w(g)-\delta,0\}$.
+\end{definition}
+
+\begin{lemma}[Variation of the square]
+  \label{lem:jams_cut_square}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.positive_part_difference, BMSZ.Theory.Paper.JAMS.Minimal.cutoff_support, BMSZ.Theory.Paper.JAMS.Minimal.cutoff_square_difference}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.cutoff_slope_bound, BMSZ.Theory.Paper.JAMS.Minimal.cutoff_error_factor, BMSZ.Theory.Paper.JAMS.Minimal.relative_near_zero}
+  \leanok
+  If $w>0$, $C\geq0$, $0<C|t|\leq 1$ and
+  $|w(g')-w(g)|\leq C|t|w(g)$, then
+  \[
+    |s(g')^2-s(g)^2|
+    \leq 2C|t|s(g)w(g)+C^2t^2w(g)^2 .
+  \]
+  The same estimate holds at $C|t|=0$. Both cutoffs
+  vanish when $w(g)<\delta/2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Taking the positive part is $1$-Lipschitz. Factor the
+  difference of the two squares and bound $s(g')$ by
+  $s(g)+C|t|w(g)$. Also $w(g')\leq2w(g)$.
+\end{proof}
+
+\begin{theorem}[Weighted left derivative]
+  \label{thm:jams_weighted_haar_derivative}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.compact_integral_derivative, BMSZ.Theory.Paper.JAMS.Minimal.group_shift_continuous, BMSZ.Theory.Paper.JAMS.cut_continuous}
+  \lean{BMSZ.Theory.Paper.JAMS.cut_zero, BMSZ.Theory.Paper.JAMS.cut_integrable, BMSZ.Theory.Paper.JAMS.cut_left_derivative}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.haar_shift_cutoff, BMSZ.Theory.Paper.JAMS.Minimal.compact_difference_bound, BMSZ.Theory.Paper.JAMS.cut_left_bound}
+  \lean{BMSZ.Theory.Paper.JAMS.Minimal.slope_limit_norm, BMSZ.Theory.Paper.JAMS.weighted_haar_derivative}
+  \leanok
+  Let $G$ be a second countable Hausdorff topological group with
+  a left invariant Borel measure finite on compact sets. Suppose
+  $h:\mathbb R\to G$ is continuous with $h(0)=1$ and
+  $h(-t)=h(t)^{-1}$. Let $u,v$ be continuous real functions
+  satisfying $\frac{d}{dt}u(h(t)g)=v(h(t)g)$ for all $g,t$.
+  Assume $w>0$ is continuous with compact positive superlevel
+  sets and, for some $C\geq0$ and all sufficiently small $|t|$,
+  \[
+    |w(h(t)g)-w(g)|\leq C|t|w(g) \qquad(g\in G).
+  \]
+  Then for each $\delta>0$,
+  \[
+    \left|\int_G s^2v\right|\leq 2C\int_G sw|u| .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Differentiate $F(t)=\int_G s(g)^2u(h(t)g)\,dg$ at zero.
+  The derivative of the integrand is bounded on a compact time
+  interval times $\{w\geq\delta\}$, giving $F'(0)=\int_G s^2v$.
+  Left invariance replaces the integrand by $s(h(-t)g)^2u(g)$.
+  By Lemma~\ref{lem:jams_cut_square} the difference quotient
+  is bounded after integration by
+  $2C\int_G sw|u|+|t|C^2\int_{\{w\geq\delta/2\}}w^2|u|$.
+  The last integral is finite on its compact domain. Pass to
+  the limit. The application to successive trace weights is in
+  issue 624.
+\end{proof}
+
 \section{The conditional packet argument}
 
 The following deduction combines a count with unitarity on packet
