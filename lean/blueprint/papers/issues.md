@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 200 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 451 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 453 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -562,6 +562,8 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | AHKVC | P1 | [#677](https://github.com/jiajunma/unipotentrepn/issues/677) | Compute the compact vacuum character on both determinant covers of a unitary painting | [#663](https://github.com/jiajunma/unipotentrepn/issues/663), [#664](https://github.com/jiajunma/unipotentrepn/issues/664), [#673](https://github.com/jiajunma/unipotentrepn/issues/673) |
 | AHSTP | P1 | [#680](https://github.com/jiajunma/unipotentrepn/issues/680) | Identify the two signed principal symbols on the unitary Hom rectangle | [#663](https://github.com/jiajunma/unipotentrepn/issues/663) |
 | AHNUL | P1 | [#681](https://github.com/jiajunma/unipotentrepn/issues/681) | Rotate the null fibre of the unitary Hom moment map by the small compact group | [#663](https://github.com/jiajunma/unipotentrepn/issues/663) |
+| AHGQ | P1 | [#687](https://github.com/jiajunma/unipotentrepn/issues/687) | Descend the two signed symbols to the graded quotient of the unitary Hom lift | [#673](https://github.com/jiajunma/unipotentrepn/issues/673), [#680](https://github.com/jiajunma/unipotentrepn/issues/680) |
+| AHCG | P1 | [#688](https://github.com/jiajunma/unipotentrepn/issues/688) | Prove finite generation of the signed unitary compact coinvariants by null rotation | [#673](https://github.com/jiajunma/unipotentrepn/issues/673), [#681](https://github.com/jiajunma/unipotentrepn/issues/681) |
 | ACTOD | P1 | [#417](https://github.com/jiajunma/unipotentrepn/issues/417) | Construct the unique simple strongly equivariant Weyl module on each matrix-chain orbit | [#405](https://github.com/jiajunma/unipotentrepn/issues/405) |
 | ACTOF | P1 | [#418](https://github.com/jiajunma/unipotentrepn/issues/418) | Prove the conormal exchange for finite matrix-chain orbits by two filtered Weyl calculations | [#417](https://github.com/jiajunma/unipotentrepn/issues/417) |
 | ACTOR | P1 | [#419](https://github.com/jiajunma/unipotentrepn/issues/419) | Reduce the matrix-chain Weyl algebra and lift a bounded simple pair module with the correct determinant twist | [#405](https://github.com/jiajunma/unipotentrepn/issues/405), [#407](https://github.com/jiajunma/unipotentrepn/issues/407) |
