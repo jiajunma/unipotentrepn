@@ -7966,6 +7966,12 @@ import CombUnipotent.AC.HomParity
 import CombUnipotent.AC.HomRatio
 import CombUnipotent.AC.HomDetSlices
 import CombUnipotent.AC.HomPoints
+import CombUnipotent.AC.HomPointEntries
+import CombUnipotent.AC.HomPolynomialRotation
+import CombUnipotent.AC.HomSourceTop
+import CombUnipotent.AC.HomTargetTop
+import CombUnipotent.AC.HomTraceUnit
+import CombUnipotent.AC.HomVacuum
 import CombUnipotent.AC.NativeSmooth
 import CombUnipotent.AC.TransferRelations
 import CombUnipotent.AC.TensorFiltration
