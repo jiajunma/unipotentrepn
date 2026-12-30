@@ -7548,3 +7548,30 @@ vacuum coordinate and its inverse.
   the chosen degree use covariance, and elsewhere use preservation
   of zero. Then use injectivity of $e$.
 \end{proof}
+
+\begin{definition}[Writing map]
+  \label{def:levi_laurent_section_write}
+  \lean{BMSZ.Theory.LeviExtension.Effective.laurentSectionWrite}
+  \leanok
+  Send a family $(x_i)$ of finite support to the sum of the functions
+  $g\mapsto e^{-1}([i,x_i(g)])$, with $[i,u]$ supported in degree $i$.
+\end{definition}
+
+\begin{lemma}[Writing sections as finite Laurent sums]
+  \label{lem:levi_laurent_section_coefficients}
+  \lean{BMSZ.Theory.LeviExtension.Effective.laurent_section_apply, BMSZ.Theory.LeviExtension.Effective.laurent_section_coefficients, BMSZ.Theory.LeviExtension.Effective.laurent_section_one_to_one}
+  \leanok
+  Let $F$ be a module of functions into $U$ over a complex algebra
+  of scalar functions. Let $e$ identify $W$ with finite Laurent sums
+  in $U$. Writing a finite family of sections gives a function $f$
+  such that $(ef(g))_i=x_i(g)$ for every $g,i$. In particular the
+  writing map is injective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On a single term of degree $k$, evaluation gives
+  $e^{-1}([k,x_k(g)])$. Applying $e$ recovers its value in degree
+  $k$ and zero elsewhere. Extend by additivity to the finite sum.
+  Equality of functions therefore implies equality of every coefficient
+  at every point.
+\end{proof}

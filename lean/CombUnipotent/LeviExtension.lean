@@ -608,3 +608,7 @@ import CombUnipotent.LeviExtension.LaurentSectionSupport
 import CombUnipotent.LeviExtension.LaurentSectionRegular
 import CombUnipotent.LeviExtension.LaurentSectionCovariance
 import CombUnipotent.LeviExtension.LaurentSectionRecover
+import CombUnipotent.LeviExtension.LaurentSectionWrite
+import CombUnipotent.LeviExtension.LaurentSectionApply
+import CombUnipotent.LeviExtension.LaurentSectionCoefficients
+import CombUnipotent.LeviExtension.LaurentSectionOneToOne
