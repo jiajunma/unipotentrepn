@@ -90,4 +90,44 @@ theorem type_a_zero_size {G : Type} [Group G] [TopologicalSpace G] {m : G → Ma
       rw [List.sum_cons] at hs
       omega
 
+theorem definite_finite {cv : Bool} {z : Signs} {xs : DualPart} {X : Action (Unitary cv z)} (h :
+    SpecialUnitary cv z xs X) (hz : z.1 = 0 ∨ z.2 = 0) :
+    FiniteDimensional ℂ X.V := by
+  let g : UnitaryFock.GroupLabel := (cv, z)
+  let I := UnitaryFock.Covariant.Signature.Axis g
+  letI : SecondCountableTopology (Matrix I I ℂ)ˣ :=
+    BMSZ.Theory.MixedParameter.Segment.Reduction.units_count (ι := I) (R := ℂ)
+  letI : SecondCountableTopology (MulOpposite ℂ) :=
+    MulOpposite.opHomeomorph.symm.secondCountableTopology
+  letI : SecondCountableTopology ℂˣ :=
+    Units.isEmbedding_embedProduct.secondCountableTopology
+  letI : SecondCountableTopology (Unitary cv z) :=
+    Topology.IsInducing.subtypeVal.secondCountableTopology
+  letI : CompactSpace (Unitary cv z) :=
+    CompactRow.signature_group_compact (g := (cv, z)) hz
+  exact type_a_compact_finite h.1 (MonoidHom.id (Unitary cv z))
+    continuous_id (fun x ↦ ⟨x, rfl⟩)
+
+theorem unitary_finite_iff {cv : Bool} {z : Signs} {xs : DualPart} {X : Action (Unitary cv z)} (h :
+    SpecialUnitary cv z xs X) :
+    FiniteDimensional ℂ X.V ↔ xs.length ≤ 1 := by
+  refine ⟨type_a_finite_parameter h.1, ?_⟩
+  intro hl
+  obtain ⟨d, hd, hz⟩ := single_row_differential h.1 hl
+  let g : UnitaryFock.GroupLabel := (cv, z)
+  let I := UnitaryFock.Covariant.Signature.Axis g
+  letI : SecondCountableTopology (Matrix I I ℂ)ˣ :=
+    BMSZ.Theory.MixedParameter.Segment.Reduction.units_count (ι := I) (R := ℂ)
+  letI : SecondCountableTopology ℂᵐᵒᵖ :=
+    MulOpposite.opHomeomorph.symm.secondCountableTopology
+  letI : SecondCountableTopology ℂˣ :=
+    Units.isEmbedding_embedProduct.secondCountableTopology
+  letI : SecondCountableTopology ↥(compactPart g) :=
+    Topology.IsInducing.subtypeVal.secondCountableTopology
+  letI : CompactSpace ↥(compactPart g) := compact_part_compact g
+  refine type_a_compact_finite h.1 (includeCompact g) (include_continuous g) ?_
+  intro x
+  obtain ⟨k, hk, _⟩ := unitary_compact_representative h hd hz x
+  exact ⟨k, hk⟩
+
 end BMSZ.Theory.Paper.JAMS.Family
