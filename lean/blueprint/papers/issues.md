@@ -8,7 +8,7 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 173 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 424 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 426 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 2 |
 
 ## Order of work
@@ -100,6 +100,8 @@ The independent statement of Theorem 2.1 is tracked in [#312](https://github.com
 | ACFLC | P1 | [#627](https://github.com/jiajunma/unipotentrepn/issues/627) | Lift a simple module to a coefficient differential module at the unique top parabolic flag | [#538](https://github.com/jiajunma/unipotentrepn/issues/538), [#539](https://github.com/jiajunma/unipotentrepn/issues/539), [#458](https://github.com/jiajunma/unipotentrepn/issues/458), [#602](https://github.com/jiajunma/unipotentrepn/issues/602) |
 | ACFLO | P1 | [#628](https://github.com/jiajunma/unipotentrepn/issues/628) | Exclude the unpaired radical of a bad isotropic flag by its two central characters | [#627](https://github.com/jiajunma/unipotentrepn/issues/627), [#458](https://github.com/jiajunma/unipotentrepn/issues/458), [#539](https://github.com/jiajunma/unipotentrepn/issues/539) |
 | ACFLA | P1 | [#629](https://github.com/jiajunma/unipotentrepn/issues/629) | Derive adjacent rank restrictions on both parts of a mixed isotropic flag | [#628](https://github.com/jiajunma/unipotentrepn/issues/628), [#611](https://github.com/jiajunma/unipotentrepn/issues/611), [#613](https://github.com/jiajunma/unipotentrepn/issues/613) |
+| ACFLP | P1 | [#641](https://github.com/jiajunma/unipotentrepn/issues/641) | Match the type D central projections to the components of the actual parabolic flag | [#627](https://github.com/jiajunma/unipotentrepn/issues/627), [#539](https://github.com/jiajunma/unipotentrepn/issues/539), [#378](https://github.com/jiajunma/unipotentrepn/issues/378), [#381](https://github.com/jiajunma/unipotentrepn/issues/381) |
+| ACFLS | P1 | [#642](https://github.com/jiajunma/unipotentrepn/issues/642) | Prove the mixed induction bijection for one bad pair by exclusion of every boundary flag module | [#641](https://github.com/jiajunma/unipotentrepn/issues/641), [#628](https://github.com/jiajunma/unipotentrepn/issues/628), [#378](https://github.com/jiajunma/unipotentrepn/issues/378), [#615](https://github.com/jiajunma/unipotentrepn/issues/615) |
 | MI | P0 | [#18](https://github.com/jiajunma/unipotentrepn/issues/18) | Pass from the connected packet to the full group in mixed parity | [#15](https://github.com/jiajunma/unipotentrepn/issues/15), [#17](https://github.com/jiajunma/unipotentrepn/issues/17) |
 | PAST | P0 | [#312](https://github.com/jiajunma/unipotentrepn/issues/312) | State JAMS Theorem 2.1 independently of LocalAssumptions on all ten real groups | – |
 | PADF | P0 | [#353](https://github.com/jiajunma/unipotentrepn/issues/353) | Prove the full-center Duflo theorem on the enveloping algebras of all three JAMS matrix families | [#312](https://github.com/jiajunma/unipotentrepn/issues/312) |
