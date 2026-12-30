@@ -4993,3 +4993,55 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   The preceding lemma makes the two directions equal,
   a contradiction.
 \end{proof}
+
+\begin{lemma}
+  \label{lem:eigenflag_power_pairing}
+  \lean{BMSZ.Orbit.Eigenflag.power_variation_sub, BMSZ.Orbit.Eigenflag.orbit_power_pairing, BMSZ.Orbit.Eigenflag.orbit_difference_pairing}
+  \lean{BMSZ.Orbit.Eigenflag.gap_perp, BMSZ.Orbit.Eigenflag.parameter_power, BMSZ.Orbit.Eigenflag.parameter_pairing}
+  \leanok
+  \uses{thm:eigenflag_orbit_velocity,lem:eigenflag_pencil,cor:eigenflag_gap}
+  Write $D_m(A)$ for the variation of $T^m$ in direction
+  $A$. If $x,y\in\ker T^m$, then $A\mapsto B(D_m(A)x,y)$
+  vanishes on orbit tangents. For two gap planes $P,Q$ and
+  $T^j x\in P$, $T^j y\in Q$, its values at parameter
+  directions $H_P,H_Q$ with $m=j+1$ are
+  $B(T^j x,y)$ and $-B(T^j x,y)$, respectively.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a commutator, $D_m([D,T])=[D,T^m]$. Both terms
+  vanish in the pairing by skew adjointness of $T$ and
+  the kernel conditions. The gap form vanishes on lifts of
+  $P$, which gives $x\in P^\perp$. This space is stable
+  under $T$. Since $H_P P^\perp\subset P$ and $TP=0$,
+  all terms of $D_{j+1}(H_P)x$ except $H_PT^jx=T^jx$
+  vanish. The same computation applies to $H_Q$ on $y$.
+  Moving $D_{j+1}(H_Q)$ across the pairing contributes
+  $(-1)^{j+1}$, whereas moving $T^j$ contributes $(-1)^j$.
+  The resulting relative sign is negative.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:eigenflag_distinct_pencil_branches}
+  \lean{BMSZ.Orbit.Eigenflag.second_plane_iff, BMSZ.Orbit.Eigenflag.distinct_gap_lifts}
+  \lean{BMSZ.Orbit.Eigenflag.gap_obstruction, BMSZ.Orbit.Eigenflag.sign_obstruction}
+  \lean{BMSZ.Orbit.Eigenflag.distinct_pencil_branches, BMSZ.Orbit.Eigenflag.opposite_sign_branches}
+  \leanok
+  \uses{lem:eigenflag_power_pairing,thm:eigenflag_same_branch_tangent,thm:eigenflag_pencil_branch}
+  Under the positive insertion hypotheses, pencils from
+  different admissible planes select different completed
+  branches. In an exceptional fibre the lines with directions
+  $(H_P,1)$ and $(-H_P,1)$ also select different branches
+  whenever both factor through the image.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Two distinct planes occur only at an exceptional gap.
+  For $j$ the insertion position, take lifts of the two
+  null lines of the gap with $B(T^jx,y)\ne0$, in the
+  prescribed order. As $TP=TQ=0$ both lifts lie in
+  $\ker T^{j+1}$. The preceding lemma shows that neither
+  $H_P$ nor $H_P-H_Q$ is an orbit tangent. The same
+  holds for $2H_P$. Apply the common branch tangent test
+  to each pair of directions.
+\end{proof}
