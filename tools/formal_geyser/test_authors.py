@@ -65,6 +65,22 @@ class AttributionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Wrong source namespace"):
             authors.audit([row], root=self.root)
 
+    def test_compact_lift_scope(self):
+        path = self.root / "lean/CombUnipotent/LeviExtension/BlockDivision.lean"
+        path.parent.mkdir(parents=True)
+        path.write_text(TEXT.replace("BMSZ.Counting.Analytic", "BMSZ.Theory.LeviExtension.CompactLift"))
+        row = dict(self.row(), module="CombUnipotent.LeviExtension.BlockDivision",
+                   declaration="BMSZ.Theory.LeviExtension.CompactLift.first")
+        self.assertEqual(authors.audit([row], root=self.root)["Kimi"]["theorems"], 1)
+        for wrong in (dict(row, module="CombUnipotent.LeviExtension"),
+                      dict(row, declaration="BMSZ.Theory.LeviExtension.first"),
+                      dict(row, module="CombUnipotent.LeviExtension.Other.BlockDivision")):
+            with self.assertRaisesRegex(ValueError, "Unexpected module"):
+                authors.audit([wrong], root=self.root)
+        path.write_text(TEXT)
+        with self.assertRaisesRegex(ValueError, "Wrong source namespace"):
+            authors.audit([row], root=self.root)
+
     def test_jams_scope(self):
         path = self.root / "lean/CombUnipotent/Theory/JAMSExample.lean"
         path.parent.mkdir()
