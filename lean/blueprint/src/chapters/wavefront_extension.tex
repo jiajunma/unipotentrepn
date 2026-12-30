@@ -8547,3 +8547,18 @@ vacuum coordinate and its inverse.
   \leanok
   Reading each coordinate on a pure tensor commutes with the scalar map. Hence polynomial evaluation extends the complex character, whose kernel is the point ideal. Apply the complex quotient comparison, then the middle entry quotient equivalence.
 \end{proof}
+
+\begin{lemma}[Transport of the middle relation quotient]
+  \label{lem:levi_middle_translate_equiv}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.middle_relation_generator, BMSZ.Theory.LeviExtension.CompactBase.middle_relation_value, BMSZ.Theory.LeviExtension.CompactBase.middle_point_action, BMSZ.Theory.LeviExtension.CompactBase.middle_relation_action, BMSZ.Theory.LeviExtension.CompactBase.middle_relation_kernel, BMSZ.Theory.LeviExtension.CompactBase.middle_relation_inclusion, BMSZ.Theory.LeviExtension.CompactBase.middle_relation_reverse, BMSZ.Theory.LeviExtension.CompactBase.middle_translate_equiv}
+  \leanok
+  Let $D_g$ act on $N$ and $R_g$ on $\operatorname{End}(W)$, with regular orbit maps over the same coefficient algebra. Assume
+  \[
+   D_g(X_b n)=X_{b\circ R_g}D_g n
+  \]
+  for all linear coordinates. Write $T,U$ for the evaluations of $D,R$ at a character and $L_x$ for the span of the entry relations at $x$. Then $T(L_{Ux})\subseteq L_x$. If regular families $D',R'$ satisfy the same rule, $D'$ is a two-sided inverse of $D$ and $R'_gR_g=1$, the induced $\Omega$-linear map from the quotient at $Ux$ to the quotient at $x$ is an equivalence taking $[m]$ to $[Tm]$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  After scalar extension, the action of each generator modulo $L_x$ is its value at $x$. Intertwine before passing to the quotient, then evaluate the resulting identity of regular vector functions at the character. This kills every generator of $L_{Ux}$ in the quotient by $L_x$. The inverse identities persist under evaluation. Apply the inclusion to the inverse pair at $Ux$ and test the two composites on representatives.
+\end{proof}
