@@ -6698,3 +6698,51 @@ vacuum coordinate and its inverse.
   surjectivity and gives exactly the indicated inverse image as
   kernel. Pass to the quotient and use the pure tensor formula.
 \end{proof}
+
+\subsection{Recovering the grading in the fibre}
+
+\begin{definition}[Coordinates in a product algebra]
+  \label{def:levi_paired_coordinates}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pairedCoordinates}
+  \leanok
+  Let $S$ be a commutative complex algebra and let $D$ be a
+  complex subalgebra of $(G\to S)\times\Omega$. For a complex
+  vector space $X$ compare $u:G\to S\otimes X$ with
+  $u_0\in\Omega\otimes X$ by requiring
+  $(l(u),l(u_0))\in D$ for every complex linear form $l$ on $X$.
+  The two evaluations apply $l$ to the vector factor.
+\end{definition}
+
+\begin{lemma}[Operations on the coordinate pairs]
+  \label{lem:levi_paired_coordinates_linear}
+  \lean{BMSZ.Theory.LeviExtension.Effective.paired_coordinates_add, BMSZ.Theory.LeviExtension.Effective.paired_coordinates_sub, BMSZ.Theory.LeviExtension.Effective.paired_coordinates_scalar, BMSZ.Theory.LeviExtension.Effective.paired_coordinates_pure, BMSZ.Theory.LeviExtension.Effective.paired_coordinates_post, BMSZ.Theory.LeviExtension.Effective.paired_coordinates_left}
+  \leanok
+  The comparison holds for a common complex vector. It is
+  preserved by addition, subtraction, multiplication by a scalar
+  pair in $D$ and composition with a complex linear map.
+  An injective complex linear map also reflects the comparison.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A common vector gives a diagonal scalar. For the operations
+  apply the corresponding subalgebra laws to each pair.
+  After a linear map $f$ use the linear forms $l\circ f$.
+  If $f$ is injective, extend a basis to obtain a left inverse $p$.
+  A form $b$ on the source is the restriction of $b\circ p$.
+\end{proof}
+
+\begin{lemma}[Matrix products in both coordinates]
+  \label{lem:levi_paired_coordinates_power}
+  \lean{BMSZ.Theory.LeviExtension.Effective.paired_coordinates_mul, BMSZ.Theory.LeviExtension.Effective.paired_coordinates_pow}
+  \leanok
+  If $X$ is a finite dimensional complex algebra the comparison
+  passes to ordered products and to all natural powers.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In a basis $(e_i)$, with $L_x$ denoting left multiplication by
+  $x$, expand $l(uv)=\sum_i e_i^*(u)(l\circ L_{e_i})(v)$ in each
+  component. Sum the products of the corresponding pairs in $D$.
+  The zeroth power is the common unit. Successive multiplication
+  proves the assertion for all powers.
+\end{proof}
