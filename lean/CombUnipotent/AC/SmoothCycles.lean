@@ -1,3 +1,4 @@
+import CombUnipotent.AC.NativeTransfer
 import CombUnipotent.AC.UniformCycles
 
 /-! # The smooth finite quotient in Lemma 8.5 and the first arrow of (10.2) -/
@@ -45,14 +46,11 @@ variable (he : Z.VacuumMap (Fock.Schrodinger.op P.model.basis) (Analysis.Vacuum.
   (hv : Cycle.Stabilizer.VacuumSquares (ClassicalLift.source S A) (ClassicalLift.target S A)
     A.space.gradingSignature S.space.gradingSignature)
 
-open LocalAssumptions
-
 include he hx hv in
 /-- The last assertion of Lemma 8.5 in the specified finite coordinates.
-Only the annihilator support on the full quotient uses the reverse direction. -/
-theorem smooth_bounded [DenseOrbit (ClassicalLift.target S A)]
+The annihilator bound descends through the actual smooth projection. -/
+theorem smooth_bounded
     (hπ : CasselmanWallach P.source π)
-    (ho : (shape S.space xs).Nonempty)
     (hi : S.space.momentRight A.space ⁻¹' shapeClosure A.space ys ⊆
       S.space.momentLeft A.space ⁻¹' shapeClosure S.space xs)
     (hl : M.FiniteLength) (hb : M.bounded ys) :
@@ -63,7 +61,8 @@ theorem smooth_bounded [DenseOrbit (ClassicalLift.target S A)]
       N.bounded xs ∧ ∃ p : HC.Projection T N, (HC.sub p.respects.ker).bounded xs ∧
         ∀ w x, (p.p (Z.q M w x)).val = Analytic.pure P.ω π (e w).val (j x) := by
   obtain ⟨hs,ht⟩ := actual_sheets P.dual Z.chart.dual
-  obtain ⟨T,⟨hr,hT,hA⟩,_⟩ := Z.lemma_8_5_full hs ht hv ho hi M hl hb
+  obtain ⟨T,hr,hT⟩ := Z.algebraic_length hs ht hv X M hl
+  have hA := IdealTransfer.polynomial_bound P Z e M hi hb he T hr
   obtain ⟨N,hn,hN,f,⟨hf,ho,hf'⟩,_⟩ := smooth_projection he hx hv hr hπ hl
   let p : HC.Projection T N := ⟨f,hf,ho⟩
   obtain ⟨hk,hb'⟩ := p.seq.bounded_iff.mp hA

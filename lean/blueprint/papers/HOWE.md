@@ -1,9 +1,16 @@
 # Real local Howe duality
 
-The [proof issue](https://github.com/jiajunma/unipotentrepn/issues/27)
-concerns the graph, the dimension of the space of maps and the simple head.
-These are different statements from preservation of finite length and from
-nonvanishing of a particular integral.
+Use the [verification ledger](VERIFICATION.md) to distinguish the real correspondence,
+proved in [#27](https://github.com/jiajunma/unipotentrepn/issues/27), from its paper applications.
+The following entries locate the existing proofs and the hypotheses at their use sites.
+
+| Claim | Lean entry and replay | What the application still needs |
+|---|---|---|
+| The graph and multiplicity one | [`SchrödingerPair.howe`](../../CombUnipotent/Howe/RealDuality.lean), HWK1 | A nonzero joint map witnesses occurrence. Both uniqueness directions hold on every normalized pair. |
+| The head and a positive quotient | [`simple_head` and `positive_quotient`](../../CombUnipotent/Howe/Consequences.lean), HWK1 | A simple Casselman–Wallach source, a nonzero lift for the head, and the actual joint quotient with invariant positive form for irreducibility. |
+| Corrected descent in 5.2 | [`classification`](../../CombUnipotent/Howe/SmoothClassification.lean), HWL4 | The row identities, packet identification and size bound in [#315](https://github.com/jiajunma/unipotentrepn/issues/315). |
+| Infinitesimal character in 10.7 | [`lemma_10_7` and `representative_character`](../../CombUnipotent/Howe/HarishPaper.lean), HT107 | The signed history, with no nonvanishing requirement for the scalar identity. |
+| The projection in 10.9 | [`integral_projection`](../../CombUnipotent/Howe/ProjectionIntegral.lean), THAW | The positivity and growth range, the nonzero integral class, the cycle comparison and detection on the specified kernel. See [#316](https://github.com/jiajunma/unipotentrepn/issues/316). |
 
 ## Characters of the ordinary quotient
 
@@ -557,13 +564,13 @@ The remaining geometric comparisons for the lower bound
 ([#16](https://github.com/jiajunma/unipotentrepn/issues/16),
 [#17](https://github.com/jiajunma/unipotentrepn/issues/17),
 [#307](https://github.com/jiajunma/unipotentrepn/issues/307)),
-the compatible central character
-([#173](https://github.com/jiajunma/unipotentrepn/issues/173))
 and the primitive ideal and open-support hypotheses of 10.8
 ([#12](https://github.com/jiajunma/unipotentrepn/issues/12),
 [#151](https://github.com/jiajunma/unipotentrepn/issues/151),
 [#313](https://github.com/jiajunma/unipotentrepn/issues/313))
-remain separate. The full paper assertion stays open in
+remain separate. The [character in 10.7](../../CombUnipotent/Howe/HarishPaper.lean)
+is supplied by [#658](https://github.com/jiajunma/unipotentrepn/issues/658).
+The full paper assertion stays open in
 [#19](https://github.com/jiajunma/unipotentrepn/issues/19).
 
 ### The upper estimate along an entire history
@@ -1489,8 +1496,9 @@ gives the greatest stable ideal for any extension of the invariant
 character. This includes both orthogonal components and dimension
 zero. The [Verma character](../../CombUnipotent/Howe/CentralVerma.lean)
 and [painted row test](../../CombUnipotent/Howe/CentralPaint.lean)
-use the actual half-neutral parameters. The diagonal exponential
-and the general dimension lower bound remain open.
+use the actual half-neutral parameters. For the diagonal exponential
+use the continuation below. The dimension lower bound in
+[#386](https://github.com/jiajunma/unipotentrepn/issues/386) remains open.
 
 ## The regular finite character
 
@@ -1503,7 +1511,29 @@ The [trivial representation](../../CombUnipotent/Howe/WeylUnit.lean)
 determines the denominator. [Power sums](../../CombUnipotent/Howe/WeylConvolution.lean)
 give the [normalized trace](../../CombUnipotent/Howe/WeylCartanMoment.lean)
 on the [dominant integral tests](../../CombUnipotent/Howe/WeylTests.lean).
-The continuation at singular parameters is tracked in [#644](https://github.com/jiajunma/unipotentrepn/issues/644).
+
+## Singular specialization of the diagonal trace
+
+[Z3](ac/trace.md#z3-the-normalized-alternant-identity) is formalized
+in [#644](https://github.com/jiajunma/unipotentrepn/issues/644).
+The [denominator differences](../../CombUnipotent/Howe/WeylDeltaMoment.lean)
+and [inversion on the dual Cartan](../../CombUnipotent/Howe/WeylDualFlip.lean)
+compute the [dimension factor](../../CombUnipotent/Howe/WeylDimension.lean)
+at the dual of $\rho$. [Interpolation](../../CombUnipotent/Howe/WeylDenseTests.lean)
+includes the central directions. First [clear the coroot product](../../CombUnipotent/Howe/WeylContinuation.lean).
+Only then [take the coefficient](../../CombUnipotent/Howe/WeylResidue.lean)
+at the number of vanishing factors on $\lambda+t\rho$.
+The result is the [diagonal trace](../../CombUnipotent/Howe/WeylAlternant.lean)
+in every degree, with the common factorial removed. The
+[linear half sum](../../CombUnipotent/Howe/WeylLinearRoots.lean)
+and [list comparison](../../CombUnipotent/Howe/WeylListTrace.lean)
+use the original Verma relations and the fixed-center kernel of (2.1).
+For the general full character use the same formula together with
+the full trace vanishing theorem. This supplies the trace input of
+[#382](https://github.com/jiajunma/unipotentrepn/issues/382).
+It leaves the shifted operators and the pole estimate in
+[#383](https://github.com/jiajunma/unipotentrepn/issues/383)
+and [#385](https://github.com/jiajunma/unipotentrepn/issues/385).
 
 ## Auxiliary scalar problems on split targets
 

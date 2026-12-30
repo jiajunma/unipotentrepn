@@ -100,6 +100,8 @@ regular block. It avoids the separate sphere argument. The
 and [all its moments](../../../CombUnipotent/Howe/WeylTests.lean)
 are available for the full matrix flags, before interpolation.
 
+The [formal identity](../../../CombUnipotent/Howe/WeylAlternant.lean) holds at every complex weight, without a regularity or finite-dimensionality assumption. In the [list coordinates](../../../CombUnipotent/Howe/WeylListTrace.lean) the proof retains the normalization on one and vanishing on the same proper stable ideal. The coefficient at $t^m$ along $\lambda+t\rho$, where $m$ is the number of vanishing factors of the coroot product, evaluates the quotient even when the numerator vanishes to higher order. The determinant expansion below is a separate way to read its numerator for the pole calculation.
+
 ## Z4. Singular rows and an optional center check
 
 For distinct complex numbers $a_i$ let $\Delta_A(a)=\prod_{i<j}(a_i-a_j)$. In the following formulas fixed nonzero constants and row ordering signs can be recorded from Z3. We need only their nonvanishing and, in the last case, one common multiplier for both determinants.

@@ -16,7 +16,6 @@ open Orbit Orbit.Levi OrbitFibre Bundles
 open Cycle Cayley.KS
 open scoped Fibres
 open Homogeneous hiding Poly
-open LocalAssumptions
 
 variable {S A : ClassicalGroup} (P : ClassicalGroup.SchrödingerPair S A)
 
@@ -40,8 +39,6 @@ theorem good_equality_signatures (s a : Analysis.RootDensity.Signature)
 /-- The extra conclusion here is the target annihilator bound. -/
 theorem good_bounded_signatures (s a : Analysis.RootDensity.Signature)
     (hd : a.kind = s.kind.dual)
-    [DenseOrbit (ClassicalLift.target (ClassicalGroup.standardGroup s)
-      (ClassicalGroup.standardGroup a))]
     (h : Orbit.Good s.kind xs (finrank ℂ (ClassicalGroup.standardGroup a).V))
     (hx : (shape (ClassicalGroup.standardGroup s).space xs).Nonempty) :
     Native.Equality (ClassicalGroup.standardPair s a hd) xs (fun _ _ _ T ↦ T.bounded xs) :=

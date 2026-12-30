@@ -1429,6 +1429,7 @@ import CombUnipotent.Specht.CartanSignD
 import CombUnipotent.Specht.CartanMultiplicityD
 import CombUnipotent.Specht.CartanRestrictionD
 import CombUnipotent.Specht.CartanDiscrepancyD
+import CombUnipotent.Specht.CartanModuleD
 import CombUnipotent.Specht.CartanCoordinates
 import CombUnipotent.Specht.CartanCoordinatesReal
 import CombUnipotent.Specht.CartanCoordinatesConjugation
@@ -6665,6 +6666,7 @@ import CombUnipotent.Howe.PacketZero
 import CombUnipotent.Howe.PacketFirst
 import CombUnipotent.Howe.CentralPaint
 import CombUnipotent.Howe.WeylTests
+import CombUnipotent.Howe.WeylListTrace
 import CombUnipotent.Analysis.NativeRadicals
 import CombUnipotent.Analysis.NativePresentation
 import CombUnipotent.Analysis.NativeClosure

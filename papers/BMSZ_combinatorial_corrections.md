@@ -468,10 +468,14 @@ Write $K$ and $\chi$ for the corrected inducing subgroup and character above.
 For $c>0$ the printed subgroup is $\ker(\epsilon_c|_K)$, where $\epsilon_c$ is the product of the signs on the $c$ coordinates.
 By induction in stages the printed term contains the corrected term plus
 $\left.\operatorname{Ind}_K^{W_n}(\chi\epsilon_c)\right|_{W'_n}$.
-The [Lean proof](../lean/CombUnipotent/Specht/CartanDiscrepancyD.lean) compares the Hom dimensions for every finite-dimensional complex $W'_n$-module.
+The [equivariant maps](../lean/CombUnipotent/Specht/CartanModuleD.lean) give the decomposition before and after restriction.
+For $c>0$ the map on generators is $[g,z]\mapsto([g,z]_\chi,[g,z]_{\chi\epsilon_c})$.
+For $a\in K$ with $\epsilon_c(a)=-1$, its inverse sends $([g,x]_\chi,[g,y]_{\chi\epsilon_c})$ to
+$[g,(x+y)/2]+[ag,\chi(a)(x-y)/2]$. At $c=0$ the two inductions coincide.
+The [multiplicity comparison](../lean/CombUnipotent/Specht/CartanDiscrepancyD.lean) applies to every finite-dimensional complex $W'_n$-module.
 For $c>0$, the restriction of $\epsilon_c$ to the actual stabilizer is trivial exactly when $s+r+d=0$.
 In that case the printed term counts the entire corrected summand twice.
-This moves the horizontal $c$-strip to the right diagram. The [criterion for each signature](BMSZ_counting_D.pdf#page=8)
+Twisting by $\epsilon_c$ moves the horizontal $c$-strip to the right diagram. The [criterion for each signature](BMSZ_counting_D.pdf#page=8)
 determines exactly when this extra term contributes to the count after summing over the Cartans and the retained labels.
 
 For the maximally split Cartan, the orbit sizes are $\binom nc$, totaling $2^n$.
