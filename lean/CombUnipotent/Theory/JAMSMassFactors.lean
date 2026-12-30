@@ -118,4 +118,16 @@ theorem square_linear_remainder {x : ℝ} (hx : 1 ≤ x) {a : ℝ} (ha : 0 ≤ a
   have h := mul_le_mul_of_nonneg_left hx (sq_nonneg a)
   nlinarith only [h]
 
+theorem mass_square_im {V : Type} [AddCommGroup V] [Module ℂ V] (B : Positive.Form V) (hp : ∀ x,
+    Positive.Nonnegative (B x x)) (x y : V) (t s : ℝ) :
+    0 ≤ t ^ 2 * (B x x).re + s ^ 2 * (B y y).re - 2*t*s*(B x y).im := by
+  have h := (hp ((t : ℂ) • x + ((s : ℂ) * Complex.I) • y)).1
+  have hr : -(B y x).im = (B x y).im := by
+    simpa only [Complex.conj_im] using congrArg Complex.im (Positive.hermitian hp x y)
+  simp only [map_add, map_smulₛₗ, RingHom.id_apply, LinearMap.add_apply, LinearMap.smul_apply,
+    smul_eq_mul, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
+    Complex.ofReal_im, Complex.conj_re, Complex.conj_im, Complex.I_re, Complex.I_im] at h
+  have hf := congrArg (fun u : ℝ ↦ t * s * u) hr
+  linarith only [h, hf]
+
 end BMSZ.Theory.Paper.JAMS
