@@ -1109,3 +1109,9 @@ import CombUnipotent.LeviExtension.ImageSeriesLift
 import CombUnipotent.LeviExtension.ImageSeriesGraph
 import CombUnipotent.LeviExtension.ImageSeriesTime
 import CombUnipotent.LeviExtension.ImageSeriesOrbit
+import CombUnipotent.LeviExtension.CartanSeriesRestriction
+import CombUnipotent.LeviExtension.CartanSeriesTime
+import CombUnipotent.LeviExtension.CartanSeriesOrbit
+import CombUnipotent.LeviExtension.CartanSeriesFinite
+import CombUnipotent.LeviExtension.CartanSeriesSection
+import CombUnipotent.LeviExtension.CartanSeriesGraph
