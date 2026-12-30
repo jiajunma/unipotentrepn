@@ -749,3 +749,4 @@ import CombUnipotent.LeviExtension.LaurentShiftedClass
 import CombUnipotent.LeviExtension.LaurentTranslateSingle
 import CombUnipotent.LeviExtension.LaurentTranslatePoint
 import CombUnipotent.LeviExtension.LaurentTranslateEvaluation
+import CombUnipotent.LeviExtension.PuncturedTranslatedQuotient
