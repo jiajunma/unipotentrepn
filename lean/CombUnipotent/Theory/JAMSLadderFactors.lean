@@ -96,4 +96,15 @@ theorem lower_form_continuous {p q : ℕ} {V : Type} [AddCommGroup V] [Module �
   refine continuous_finsetSum _ (fun j _ => ?_)
   exact hB.comp (((hF i j).comp continuous_fst).prodMk ((hF i j).comp continuous_snd))
 
+theorem normalized_form_nonnegative {V : Type} [AddCommGroup V] [Module ℂ V] (B : Positive.Form V)
+    {c : ℝ} (hc : 0 < c) (hp : ∀ x, Positive.Nonnegative (B x x)) (x : V) :
+    Positive.Nonnegative (((c : ℂ)⁻¹ • B) x x) := by
+  change Positive.Nonnegative ((c : ℂ)⁻¹ * B x x)
+  rw [← Complex.ofReal_inv]
+  have h := hp x
+  unfold Positive.Nonnegative at h ⊢
+  simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
+    zero_mul, sub_zero, add_zero, h.2, mul_zero]
+  exact ⟨mul_nonneg (inv_nonneg.mpr hc.le) h.1, True.intro⟩
+
 end BMSZ.Theory.Paper.JAMS.Minimal
