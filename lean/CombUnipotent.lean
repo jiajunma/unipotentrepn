@@ -8349,6 +8349,8 @@ import CombUnipotent.AC.ReesCycleOperators
 import CombUnipotent.AC.ReesCompactCycleLimit
 import CombUnipotent.AC.ReesWeakAffine
 import CombUnipotent.AC.ReesWeakNative
+import CombUnipotent.AC.ReesRankImage
+import CombUnipotent.AC.ReesRankSum
 import CombUnipotent.AC.Open
 import CombUnipotent.AC.Second
 import CombUnipotent.AC.Tangent
