@@ -9061,3 +9061,31 @@ vacuum coordinate and its inverse.
   the point $x$. This includes a zero middle fibre and requires no character
   of the effective coefficient algebra.
 \end{proof}
+
+\begin{definition}[Matrix of a chart character]
+  \label{def:levi_chart_tensor_point}
+  \lean{BMSZ.Theory.LeviExtension.Effective.chartTensorPoint}
+  \leanok
+  If $b^{-1}e_i=(u_i,t_i)$ and $\theta:A\to\Omega$ is a ring homomorphism,
+  put $X_\theta=\sum_i\theta(Z_i)\otimes u_i\in\Omega\otimes_{\mathbf C}X$.
+\end{definition}
+
+\begin{lemma}[Recognizing the matrix of a chart character]
+  \label{lem:levi_chart_tensor_entries}
+  \lean{BMSZ.Theory.LeviExtension.Effective.chart_tensor_evaluation, BMSZ.Theory.LeviExtension.Effective.chart_tensor_read, BMSZ.Theory.LeviExtension.Effective.chart_tensor_parameter, BMSZ.Theory.LeviExtension.Effective.chart_tensor_entries, BMSZ.Theory.LeviExtension.Effective.chart_tensor_identify, BMSZ.Theory.LeviExtension.Effective.chart_tensor_restriction, BMSZ.Theory.LeviExtension.Effective.chart_tensor_inclusion, BMSZ.Theory.LeviExtension.Effective.chart_tensor_ext}
+  \leanok
+  Assume $\theta$ respects complex constants. Its value on the chart polynomial
+  of a linear functional $L$ is $\sum_i L(u_i,t_i)\theta(Z_i)$.
+  In particular the parameter evaluates to $\sum_i t_i\theta(Z_i)$.
+  Each restricted matrix entry has value equal to the reading of $X_\theta$
+  by the corresponding form. The tensor lies in the image from $U$, so
+  forms vanishing on $U$ read zero. For finite-dimensional $X$ the readings
+  determine the point and detect equality of the matrices of two characters.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the coordinate polynomial and use multiplicativity and the scalar
+  condition. The tensor formula follows by linearity and evaluation of a
+  pure tensor. The sum with second factors in $U$ maps to the given tensor.
+  For uniqueness use separation of tensors by all linear functionals on $X$.
+\end{proof}

@@ -1006,3 +1006,12 @@ import CombUnipotent.LeviExtension.LaurentCartanLocalization
 import CombUnipotent.LeviExtension.LaurentCartanAlgebra
 import CombUnipotent.LeviExtension.AmbientLaurentAction
 import CombUnipotent.LeviExtension.AmbientLaurentGraph
+import CombUnipotent.LeviExtension.ChartTensorPoint
+import CombUnipotent.LeviExtension.ChartTensorEvaluation
+import CombUnipotent.LeviExtension.ChartTensorRead
+import CombUnipotent.LeviExtension.ChartTensorParameter
+import CombUnipotent.LeviExtension.ChartTensorEntries
+import CombUnipotent.LeviExtension.ChartTensorIdentify
+import CombUnipotent.LeviExtension.ChartTensorRestriction
+import CombUnipotent.LeviExtension.ChartTensorInclusion
+import CombUnipotent.LeviExtension.ChartTensorExt
