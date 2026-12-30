@@ -55,6 +55,35 @@ $$
 $$
 The action of $h\in H$ on the left by translation through $h^{-1}$ is $\rho(h)$ on the right, since $f(h^{-1})=\rho(h)f(1)$. All assertions commute with equivariant linear maps of $U$, by evaluation. The lift $b$ need not be natural.
 
+**Averaging without a topology on $U$.** Here are algebraic details for the application of the scalar mean. Define the coordinate ring of the compact subgroup by adjoining the restricted ambient generators. Each of its elements has an ambient lift by induction on sums and products, starting with the specified generators and constants. Inversion preserves the ambient scalar ring by the bilinear adjoint and the two vacuum coordinates. Restriction and inversion therefore also lift vector-valued regular functions by induction on scalar multiples of constants. In particular the orbit map of the inverse action on a fixed vector lifts as asserted above.
+
+For any subgroup $H_0$ and normalized scalar mean $R$ on its functions, there is a linear map $M:(H_0\to U)\to U$ satisfying
+$$
+    l(M y)=R(h\mapsto l(y(h)))
+$$
+for all linear $l$ and all finite-span functions $y$. To see this, the right side is a functional on the algebraic dual of $U$, linear in $y$. Evaluation injects $U$ into its double dual since the linear coordinate on the span of any nonzero vector extends to the whole space. Extend the inverse on its image to a linear retraction of the double dual by extending a basis. Compose with this retraction. For $y=c\,u$ the double-dual element is evaluation at $R(c)u$ and hence fixed by the retraction, and finite sums give the assertion. No value of this extension on an infinite-span function is needed.
+
+Write $Y_g(h)=\rho(h)b(gh)$. For each $g$ this is regular on $H_0$ by writing $b$ as a finite sum and using regularity of the orbit maps. Thus the scalar functions tested by the mean are continuous on the real compact Levi. In $g$ the family $Y$ is regular into the space of all functions of $h$. Indeed use the translating family of CF4 with the translating parameter inverted, then apply the fixed linear map $y\mapsto(h\mapsto\rho(h)y(h))$. Consequently $g\mapsto M(Y_g)$ is regular. For $k\in H_0$,
+$$
+   Y_{gk}(h)=\rho(k^{-1})Y_g(kh).
+$$
+Test by $l$, use left invariance on the continuous coefficient for $l\circ\rho(k^{-1})$, and separate by all $l$. This proves covariance of the averaged lift. The integrand at $1$ is the constant function with the prescribed value. This proves (E) on the real compact Levi before using density or any extension of scalars.
+
+**Why covariance extends to every component.** Here is a direct proof of the density assertion in the first paragraph, also for the product of the two vacuum coordinates. Put $K$ equal to the entire cover and $H=Z_K(a)$ as above. Let $x$ be a regular scalar function on $K$ vanishing on $H_0$. Write $R$ for the normalized mean on $H_0$ used in CFM2. If $z\in H$ and $b$ is a regular function on $H_0$, extend $b$ to $\tilde b$ on $K$ by the preceding generator argument. Apply CFM2 to
+$$
+     y(g)=\tilde b(z^{-1}g)x(g).
+$$
+The function $g\mapsto R_h y(gh)$ is in the orbit algebra. Its values at $z$ and $1$ coincide because $z$ fixes $a$. Its value at $1$ is zero, hence
+$$
+      R_h\, b(h)x(zh)=0.                                      \tag{D}
+$$
+
+Fix $z\in H$. The map $u\mapsto(k\mapsto x(zu^{-1}k))$ from $H_0$ to the space of all functions on $K$ is regular by restriction of the translating family in CF4. Choose a basis among its values, say at $u_i\in H_0$. Its coefficients $b_i$ are regular on $H_0$. Evaluating this expansion at $u=k=h\in H_0$ gives
+$$
+     x(z)=\sum_i b_i(h)x(zu_i^{-1}h).
+$$
+Average over $h$. Each $zu_i^{-1}$ belongs to $H$, so (D) makes every term zero. This proves $x|_H=0$. In particular for fixed $g$ the coefficient of $f(gh)$ under any linear form on $U$ agrees with that of $\rho(h^{-1})f(g)$ on all $H$ if it does on $H_0$. Indeed the two coefficients are restrictions of ambient regular functions by left translation and the inverse lift, respectively. Apply the vanishing result to their difference and separate by linear forms. The same proof works on any subgroup between $H_0$ and $H$ whose coefficients are regular in the restricted generators. Neither the existence of covariant lifts nor an identification of their fibres enters this proof.
+
 ## CFM4. Changing the field and evaluating the total matrix
 
 Let $N$ be a finite $H$-equivariant $\mathbf C[\mathfrak p']$-module with nilpotent support, possibly with a thickening. Require local algebraicity of its action. In particular this applies to the symbol and to each reduced layer of [C4](compact.md#c4-computing-the-symbol). Let $y$ be the middle matrix of the coordinate functions acting on $N$. Put $P^\times=F(N)[s,s^{-1}]$, with target entries acting by
