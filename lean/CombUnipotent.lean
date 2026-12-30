@@ -7931,6 +7931,11 @@ import CombUnipotent.AC.IntegralCycles
 import CombUnipotent.AC.HomModel
 import CombUnipotent.AC.HomPainting
 import CombUnipotent.AC.HomPolynomial
+import CombUnipotent.AC.HomCompactPainting
+import CombUnipotent.AC.HomParity
+import CombUnipotent.AC.HomRatio
+import CombUnipotent.AC.HomDetSlices
+import CombUnipotent.AC.HomPoints
 import CombUnipotent.AC.NativeSmooth
 import CombUnipotent.AC.TransferRelations
 import CombUnipotent.AC.TensorFiltration
