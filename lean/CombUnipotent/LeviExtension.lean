@@ -1125,3 +1125,4 @@ import CombUnipotent.LeviExtension.SignedFibreSum
 import CombUnipotent.LeviExtension.SignedFibreSource
 import CombUnipotent.LeviExtension.SignedFibreZero
 import CombUnipotent.LeviExtension.CartanSeriesBranches
+import CombUnipotent.LeviExtension.CartanPathLength

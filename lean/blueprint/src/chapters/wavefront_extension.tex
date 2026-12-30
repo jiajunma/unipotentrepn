@@ -9583,3 +9583,38 @@ vacuum coordinate and its inverse.
   finite. The fixed prime count gives the stated cardinality of
   its fixed subset, including the empty case.
 \end{proof}
+
+\begin{lemma}[Central length on the translated Cartan chart]
+  \label{lem:levi_cartan_path_length}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.cartan_path_length}
+  \leanok
+  In the Laurent graph setup with a classical cover, use an ambient
+  chart centred at a Cartan point $T$. Assume a finite fixed graph
+  product with a common section lifting time and the positive orbit
+  polynomials, both power estimates, the Cartan ideal in the kernel
+  and finiteness of the section on the quotient. Suppose there are
+  as many separating centred paths as factors, satisfying the origin,
+  image and Cartan equations and the prescribed section values.
+  Their absolute matrices must be the geometric conjugates of the
+  time multiple of the grading plus the lifted Levi translates of
+  the specified nilpotent middle points $e_i$. Let a finite polynomial
+  module localize to the Laurent covariants of an equivariant slice
+  module $N$ of nilpotent support as in the graph calculation.
+  After extension by the translated action, assume regular time, an
+  orbit ideal killing the central fibre to order $n$, and free orbit
+  layers with bases of sizes $d_j$. Then
+  \[
+    \sum_{j<n} d_j=\sum_i\dim_{\mathbb C}\operatorname{Fibre}(N,e_i).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift the paths on the completed image, restoring the centre on each
+  matrix entry. They kill the Cartan ideal and read the common
+  coordinates as time and zero. Apply the path length calculation
+  with the translated chart followed by projection to the Cartan
+  quotient. Use the module structure induced by that composite also
+  for regularity and the nilpotence condition. The specified affine
+  layer bases then give exactly the bases on this same central
+  module. This argument still requires the paths and lattice data.
+\end{proof}
