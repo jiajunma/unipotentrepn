@@ -604,3 +604,5 @@ import CombUnipotent.LeviExtension.MiddleEntryValue
 import CombUnipotent.LeviExtension.SectionUnitOperator
 import CombUnipotent.LeviExtension.SectionUnitResidual
 import CombUnipotent.LeviExtension.UnitGradingRelations
+import CombUnipotent.LeviExtension.LaurentSectionSupport
+import CombUnipotent.LeviExtension.LaurentSectionRegular
