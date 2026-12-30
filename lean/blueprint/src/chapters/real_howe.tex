@@ -4815,6 +4815,57 @@ providing the individual powers at the prescribed parameter.
   identities.
 \end{proof}
 
+\begin{lemma}[Clearing and the saturated kernel on the inducing axis]
+  \label{lem:hw_inducing_kernel}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.block_kernel, BMSZ.Theory.LeviExtension.CompactLift.block_clear, BMSZ.Theory.LeviExtension.CompactLift.block_division}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.kernel_inducing_axis, BMSZ.Theory.LeviExtension.CompactLift.inducing_onto}
+  \leanok
+  \uses{lem:hw_inducing_projections,lem:hw_full_fibre_actions,thm:hw_axes}
+  Suppose a lattice $P$ is preserved by all lifted block projections
+  and its projected blocks satisfy both axis tests. Under the preceding
+  unit evaluation and reconstruction hypotheses, the restriction of
+  $a$ to $P$ is surjective. Each $x\in P$ with $e(x)=0$ satisfies
+  $t^n x\in sP$ for some $n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On a block, clear $t$ in the cover modulo $s$ and lift the result
+  into $P$ using preservation by the projection. Evaluation at $(1,0)$
+  leaves the desired value unchanged. Add over the finitely many
+  blocks of a preimage. For a kernel vector divide each row by $s$
+  in the ambient free module. Its quotient lies in the projected
+  lattice after clearing a power of $t$ by the kernel test. Lift that
+  multiple into $P$ and take a common exponent for the finite sum.
+\end{proof}
+
+\begin{theorem}[Specialization of the full fibre from a finite symbol]
+  \label{thm:hw_cycle_of_symbol}
+  \lean{BMSZ.Theory.LeviExtension.LocalEvaluation.cycle_of_symbol}
+  \leanok
+  \uses{lem:hw_inducing_kernel,lem:hw_inducing_clear,thm:hw_symbol_family,thm:ac_rees_compact_cycle_limit}
+  Use the local evaluation, constant sections, split polynomial blocks
+  and translates of the finite symbol theorem. Assume finite
+  reconstruction by blocks and degrees, the shifted row projections,
+  an equivariant polynomial embedding with rational compact action
+  and finite types, and finite types on the full fibre. Impose the
+  scaled bracket, covariance, the compact lowering condition and
+  the degrees of the operators. If the symbol at $(0,1)$ is finite,
+  the full local fibre has finite length. There is a stable graded
+  lattice with both axis tests, Noetherian over the operator algebra,
+  giving the cycle comparison for this fibre.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Rationality gives finite translation spans. The row calculation
+  gives homogeneous spanning. Apply the finite symbol theorem to
+  construct the lattice, which is preserved by the lifted projections
+  by the translate hypothesis. Use the preceding lemma and Laurent
+  clearing for its inducing axis. Apply the compact lattice comparison
+  with the coefficient identities on the full fibre. This leaves
+  the identification of the action with normalized induction and
+  evaluation on the symbol axis for the geometric application.
+\end{proof}
+
 \subsection{Regular functions on the semisimple base}
 
 \begin{lemma}[Exactness on finite vectors]

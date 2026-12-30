@@ -154,6 +154,12 @@ import CombUnipotent.LeviExtension.InducingProjections
 import CombUnipotent.LeviExtension.FullFibreEvaluation
 import CombUnipotent.LeviExtension.FullFibreCoefficients
 import CombUnipotent.LeviExtension.InducingFiniteness
+import CombUnipotent.LeviExtension.BlockKernel
+import CombUnipotent.LeviExtension.BlockDivision
+import CombUnipotent.LeviExtension.BlockClear
+import CombUnipotent.LeviExtension.InducingKernel
+import CombUnipotent.LeviExtension.InducingOnto
+import CombUnipotent.LeviExtension.CycleOfSymbol
 import CombUnipotent.LeviExtension.BaseTranslation
 import CombUnipotent.LeviExtension.BaseConvolution
 import CombUnipotent.LeviExtension.BaseFinite
