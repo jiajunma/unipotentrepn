@@ -71,6 +71,8 @@ are three different measures of progress.
 | [#631](https://github.com/jiajunma/unipotentrepn/issues/631) | Proved | [The sharp norm comparison](../../CombUnipotent/Theory/JAMSClassicalNormRigidity.lean) identifies every equality case for the six classical rows. In positive metaplectic dimension the inequality is strict. |
 | [#655](https://github.com/jiajunma/unipotentrepn/issues/655) | Proved | [The compact operator criterion](../../CombUnipotent/Theory/JAMSClassicalFiniteDimension.lean) gives finite dimension at real rank zero and for simple smooth moderate actions with zero derivative in one adapted basis. |
 | [#605](https://github.com/jiajunma/unipotentrepn/issues/605) | Proved | [The principal packet](../../CombUnipotent/Theory/JAMSPrincipalApplication.lean) is nonempty and unitary in B, D, D*, C and C*. A test on all one-parameter subgroups characterizes membership. The remaining positive real rank cases of #322 are explicit. |
+| [#657](https://github.com/jiajunma/unipotentrepn/issues/657) | Proved | [The highest-weight calculation](../../CombUnipotent/Theory/JAMSReflectedNonnegative.lean) forces the real part of the quadratic scalar to be nonnegative on every nonzero finite Lie subspace, excluding the orthogonal plane. |
+| [#656](https://github.com/jiajunma/unipotentrepn/issues/656) | Proved | [The full invariant kernel](../../CombUnipotent/Theory/JAMSFormAction.lean) gives the scalar of the ordered quadratic contraction for any admissible doubled list, including the six standard groups with their original derivatives. |
 | [#321](https://github.com/jiajunma/unipotentrepn/issues/321) | Definite signatures, single rows and odd covered sizes proved | [Theorem 2.1 on the compact groups](../../CombUnipotent/Theory/JAMSCompact.lean) covers every partition for both phases when either index vanishes (#339). The reduction in #370 leaves the signatures with both indices positive and at least two rows. In odd size there is no genuine special action on the cover (#483). The type A ideal comparison is proved in #358. |
 | [#483](https://github.com/jiajunma/unipotentrepn/issues/483) | The lifted scalar circle in every signature | [Normalization and the odd obstruction](../../CombUnipotent/Theory/JAMSOddGenuine.lean) give determinant one and phase one representatives for the operators in positive size. Odd size excludes all genuine special actions on the cover. |
 | [#490](https://github.com/jiajunma/unipotentrepn/issues/490) | Proved in both directions | [The Cayley comparison](../../CombUnipotent/Theory/JAMSCayleyImage.lean) identifies the full determinant one image and checks the height in the signature coordinates. The lift to the two groups is in #492. |
@@ -323,6 +325,30 @@ are unconditional. The representation count requires the hypotheses of C-2.27.
 The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
+
+### The classical scalar and its sign on finite Lie subspaces
+
+Issues #656 and #657 use the projected generators and the full invariant
+algebra of (2.1). For every list of the prescribed length the ordered
+quadratic element acts on a module satisfying the given annihilator test
+by half the difference of the two squared norms in doubled coordinates.
+The statement on the original six rows retains the adapted basis,
+derivative and annihilator. The sign argument uses only a finite
+Lie-stable subspace of the given action. It excludes the orthogonal
+plane, where the unrestricted sign assertion would fail. The application
+to half-neutral parameters on that plane and the classification of
+finite pieces are tracked in #659. General unitarity remains open in #322.
+
+GJCP1 at `439fba4fa5e2` and GJCQ1 at `456cd09d28d6` cover 57 theorems
+and five definitions in eleven modules. Jobs 4899630 and 4899651 replayed
+each module without replay cache hits. Job 4899717 compared the frozen
+sources with the integrated tree, checked the 1,754 input files and
+matched all proof bodies to the translation records. The only axioms
+were the standard three or a subset. Job 4899716 checked the types and
+defining equations independently, inspected project dependencies and
+checked the two chapters at `d044ded2ad6b`. The compiled import closure
+did not contain `LocalAssumptions`. Strict source coverage reached all
+13,058 library modules at that revision.
 
 For #605, GJPC1 applies to the five nonmetaplectic classical rows,
 including zero ranks. The explicit scalar action is a member, and the
@@ -905,6 +931,8 @@ kind, statement specification, projection owner, type hash and axioms.
 | GJCS1 | 31c7c9f7e487 | 7 | 30 | Paired strings, the sharp even orthogonal bound and the exact principal equality criterion, including the metaplectic defect. Fresh job 4899131, request 4bd0da93e2ed4c758269fc13de186393. |
 | GJCD1 | 21c71da94a05 | 3 | 6 | Finite subspaces, the compact operator criterion and its applications to the native standard groups. Fresh job 4899364, request 7ab5131f212e4a2d81584cc8c3f96c81. |
 | GJPC1 | 0b75c7b97dfa | 5 | 7 | Principal dual orbits, the generator and one-parameter criteria, a scalar example, unitarity and the reduction on the original six rows. Fresh job 4899303, request 088ec359c1a542be98ec20d1b9e4f50a. |
+| GJCP1 | 439fba4fa5e2 | 5 | 28 | Reflected operators, restriction, highest vectors, the normalized root strings and the sign of the quadratic scalar. Fresh job 4899630, request d2cbc1e113774261888765009a2a5605. |
+| GJCQ1 | 456cd09d28d6 | 6 | 34 | The shifted diagonal and the ordered quadratic action modulo the original left ideal, through the full invariant kernel and on the given classical action. Fresh job 4899651, request dae527a8cab04995a31dad9416419e07. |
 | AC49 | 577a476be3 | 3 | 21 | [K2a](ac/strictness.md#k2a-local-algebra-for-the-lean-proof), independent source coordinates, the actual quadratic derivative and the flat open at small excess. Fresh job 4894754, request 38d95a2e896e43a288346234db10dd7a. |
 | AC48 | 32af6f34c1 | 5 | 17 | [K2a](ac/strictness.md#k2a-local-algebra-for-the-lean-proof), tensor injectivity and first graph homology on a principal open. Fresh job 4894784, request eecd2074c57649058d055d1bf51fd860. |
 | AC61 | e18e44f8d4 | 11 | 33 | [Exactness on the top](../../CombUnipotent/AC/BalancedKernel.lean), [every layer](../../CombUnipotent/AC/LayerIdentity.lean), [integral equality](../../CombUnipotent/AC/SmallExcessIdentity.lean), [two projections](../../CombUnipotent/AC/FullIdentity.lean) and [all signatures](../../CombUnipotent/AC/GoodSignatures.lean). Fresh job 4896278, request c07faefa37504a53873454daac700c39. |
