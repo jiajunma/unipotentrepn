@@ -87,4 +87,16 @@ theorem uj_weights_equal_blocks (cv : Bool) {ι : Type} [Fintype ι] (D : ι →
   rw [uj_sum_equal_blocks D σ i j h hs, h] at ha
   omega
 
+theorem uj_integral_reindex (cv : Bool) {ι : Type} [Fintype ι] (D : ι → ℕ) (σ : ι → Bool) {κ :
+    Type} [Fintype κ] (e : κ ≃ ι) :
+    IntegralChainWeights cv (D ∘ e) (σ ∘ e) ↔ IntegralChainWeights cv D σ := by
+  unfold IntegralChainWeights
+  simp only [uj_sum_reindex, Function.comp_apply]
+  constructor
+  · intro h i
+    obtain ⟨k, rfl⟩ := e.surjective i
+    exact h k
+  · intro h i
+    exact h (e i)
+
 end BMSZ.Counting.Analytic
