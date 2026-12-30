@@ -924,3 +924,11 @@ import CombUnipotent.LeviExtension.GraphScalarExtension
 import CombUnipotent.LeviExtension.GraphFieldParameter
 import CombUnipotent.LeviExtension.GraphScalarConstant
 import CombUnipotent.LeviExtension.GraphFieldConstant
+import CombUnipotent.LeviExtension.TransverseSeriesConstant
+import CombUnipotent.LeviExtension.FormalGraphEntry
+import CombUnipotent.LeviExtension.FormalGraphSeries
+import CombUnipotent.LeviExtension.FormalGraphConstant
+import CombUnipotent.LeviExtension.FormalGraphComplex
+import CombUnipotent.LeviExtension.FormalGraphParameter
+import CombUnipotent.LeviExtension.FormalGraphValue
+import CombUnipotent.LeviExtension.FormalGraphCoordinate
