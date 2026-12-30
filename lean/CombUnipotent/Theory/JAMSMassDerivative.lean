@@ -53,4 +53,13 @@ theorem mass_velocity_real {V : Type} [AddCommGroup V] [Module ℂ V] (B : Posit
   simp only [LinearMap.add_apply, map_add, Complex.add_re]
   ring
 
+theorem mass_velocity_imag {V : Type} [AddCommGroup V] [Module ℂ V] (B : Positive.Form V) (R F :
+    Module.End ℂ V) (x : V) :
+    (B ((Complex.I • (R-F)) x) (F x) + B x (F ((Complex.I • (R-F)) x))).im = -(B (R x) (F x)).re
+      + (B (F x) (F x)).re + (B x (F (R x))).re - (B x (F (F x))).re := by
+  simp only [LinearMap.smul_apply, LinearMap.sub_apply, map_smulₛₗ, RingHom.id_apply,
+    smul_eq_mul, map_sub, Complex.add_im, Complex.mul_im, Complex.sub_re,
+    Complex.sub_im, Complex.conj_re, Complex.conj_im, Complex.I_re, Complex.I_im]
+  ring
+
 end BMSZ.Theory.Paper.JAMS
