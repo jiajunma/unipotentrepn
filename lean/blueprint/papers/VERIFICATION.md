@@ -65,6 +65,9 @@ are three different measures of progress.
 | [#587](https://github.com/jiajunma/unipotentrepn/issues/587) | Proved | [At zero highest weight](../../CombUnipotent/Theory/JAMSAugmentationGreatest.lean) the greatest proper stable ideal is the augmentation kernel. [Its action test](../../CombUnipotent/Theory/JAMSZeroWeightCriterion.lean) is vanishing of all generators in each of the six classical rows. |
 | [#607](https://github.com/jiajunma/unipotentrepn/issues/607) | Proved | [The augmentation](../../CombUnipotent/Theory/JAMSTrivialPaths.lean) differentiates an action trivial on all one-parameter subgroups. [The unique derivative](../../CombUnipotent/Theory/JAMSTrivialDerived.lean) vanishes on Lie generators. [The scalar line](../../CombUnipotent/Theory/JAMSNativeScalar.lean) satisfies the path and category conditions. |
 | [#632](https://github.com/jiajunma/unipotentrepn/issues/632) | Proved | [The skew projection](../../CombUnipotent/Theory/JAMSMatrixSkewEquivariance.lean) intertwines the whole isometry group and commutators with its Lie algebra. It is twice the identity on Lie elements. |
+| [#645](https://github.com/jiajunma/unipotentrepn/issues/645) | Proved | [The ordered contraction](../../CombUnipotent/Theory/JAMSFormInvariant.lean) is fixed by the full complex isometry group in every orthogonal and even symplectic dimension. |
+| [#646](https://github.com/jiajunma/unipotentrepn/issues/646) | Proved | [The opposite and diagonal brackets](../../CombUnipotent/Theory/JAMSOppositeGenerators.lean) give the actual reflected weights, antidiagonal multiplicities and positive coroot increment in the Lie and enveloping algebras. |
+| [#631](https://github.com/jiajunma/unipotentrepn/issues/631) | Proved | [The sharp norm comparison](../../CombUnipotent/Theory/JAMSClassicalNormRigidity.lean) identifies every equality case for the six classical rows. In positive metaplectic dimension the inequality is strict. |
 | [#321](https://github.com/jiajunma/unipotentrepn/issues/321) | Definite signatures, single rows and odd covered sizes proved | [Theorem 2.1 on the compact groups](../../CombUnipotent/Theory/JAMSCompact.lean) covers every partition for both phases when either index vanishes (#339). The reduction in #370 leaves the signatures with both indices positive and at least two rows. In odd size there is no genuine special action on the cover (#483). The type A ideal comparison is proved in #358. |
 | [#483](https://github.com/jiajunma/unipotentrepn/issues/483) | The lifted scalar circle in every signature | [Normalization and the odd obstruction](../../CombUnipotent/Theory/JAMSOddGenuine.lean) give determinant one and phase one representatives for the operators in positive size. Odd size excludes all genuine special actions on the cover. |
 | [#490](https://github.com/jiajunma/unipotentrepn/issues/490) | Proved in both directions | [The Cayley comparison](../../CombUnipotent/Theory/JAMSCayleyImage.lean) identifies the full determinant one image and checks the height in the signature coordinates. The lift to the two groups is in #492. |
@@ -314,6 +317,18 @@ are unconditional. The representation count requires the hypotheses of C-2.27.
 The correction to A-12.5 concerns the tensor action and leaves A-12.4 unchanged.
 
 ## Completed kernel replays
+
+For #645, #646 and #631, jobs 4899086, 4899149 and 4899131 replayed the
+18 modules of GJCI1, GJCB1 and GJCS1. Job 4899179 checked independent
+statements for the 66 proofs and the seven definitions, imported axioms,
+chapter references and transitive dependencies. None of these targets
+depends on a registration field. Job 4899408 matched the three fresh
+replays, all 1,813 inputs and proof credits at `c3e76cb1ce4c`.
+The three chapters and their declarations agree with the checked copies.
+Strict coverage reached all 13,039 project modules on that revision.
+The bracket includes its antidiagonal multiplicity. The metaplectic
+defect is strict in positive dimension. Evaluating the contraction
+on a special action and bounding its scalar are left to #656 and #657.
 
 For [#14](https://github.com/jiajunma/unipotentrepn/issues/14), D82 at
 `ad6f4c5f4902` proves the [type D comparison](../src/chapters/branching.tex)
@@ -854,6 +869,9 @@ kind, statement specification, projection owner, type hash and axioms.
 | GJAG1 | 6a69120affdc | 4 | 8 | Augmentation, the cyclic relations, invariance under the full adjoint group and the scalar-kernel characterization on each classical signature. Fresh job 4896873, request fe57afc2cdd948b8a4a983d64446ff89. |
 | GJZA1 | 6c72976e25f0 | 3 | 4 | One-parameter tests for the augmentation on the smooth space, uniqueness of the canonical derivative and the simple scalar example. Fresh job 4896874, request 3d484aa5168a4775b65362a968d4ffd0. |
 | GJCF1 | 0a5f660aad4f | 5 | 17 | The bilinear transpose and projected matrix units, equivariance under every isometry and the infinitesimal action. Fresh job 4897004, request 06537b6ba78345c3a8c71d5988c9b05a. |
+| GJCI1 | fb38c4a60141 | 5 | 13 | Conjugation of the trace dual units, the ordered quadratic element and invariance under the full group. Fresh job 4899086, request dda017341e2d4addb1b51d00bba3334f. |
+| GJCB1 | a87ab1dfde47 | 6 | 30 | Reflected matrix entries, diagonal and opposite brackets, the coroot increments and the enveloping relations. Fresh job 4899149, request 0d14301c29cf46c6bac97474c5307ee8. |
+| GJCS1 | 31c7c9f7e487 | 7 | 30 | Paired strings, the sharp even orthogonal bound and the exact principal equality criterion, including the metaplectic defect. Fresh job 4899131, request 4bd0da93e2ed4c758269fc13de186393. |
 | AC49 | 577a476be3 | 3 | 21 | [K2a](ac/strictness.md#k2a-local-algebra-for-the-lean-proof), independent source coordinates, the actual quadratic derivative and the flat open at small excess. Fresh job 4894754, request 38d95a2e896e43a288346234db10dd7a. |
 | AC48 | 32af6f34c1 | 5 | 17 | [K2a](ac/strictness.md#k2a-local-algebra-for-the-lean-proof), tensor injectivity and first graph homology on a principal open. Fresh job 4894784, request eecd2074c57649058d055d1bf51fd860. |
 | AC61 | e18e44f8d4 | 11 | 33 | [Exactness on the top](../../CombUnipotent/AC/BalancedKernel.lean), [every layer](../../CombUnipotent/AC/LayerIdentity.lean), [integral equality](../../CombUnipotent/AC/SmallExcessIdentity.lean), [two projections](../../CombUnipotent/AC/FullIdentity.lean) and [all signatures](../../CombUnipotent/AC/GoodSignatures.lean). Fresh job 4896278, request c07faefa37504a53873454daac700c39. |
