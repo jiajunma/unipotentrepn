@@ -68,4 +68,10 @@ theorem uj_slot_opposite (s : Bool) (i : ℕ) :
   unfold slotColour
   split <;> simp
 
+theorem uj_colour_symmetric (d : ℕ) (s t : Bool) :
+    colourSlots d s t = colourSlots d t s := by
+  ext k
+  simp only [colourSlots, Finset.mem_filter]
+  by_cases h : k % 2 = 0 <;> cases s <;> cases t <;> simp [slotColour, h]
+
 end BMSZ.Counting.Analytic
