@@ -1,6 +1,6 @@
 import CombUnipotent.Annihilator.DescentAction
 import CombUnipotent.Annihilator.DescentFactor
-import CombUnipotent.Annihilator.Separate
+import CombUnipotent.Annihilator.DescentMinimal
 
 /-! # Negation of the coherent element negates every numerator
 -/
@@ -29,14 +29,15 @@ theorem positive_numerator (w : R.weyl) (a : R.positive) (ha : R.simpleIntegral 
     Z.numerator P c lam w d ((s.val⁻¹).val ν) = -Z.numerator P c lam w d ν :=
   Z.sign_numerator P c lam w s ((Z.lemma_3_13_ii_iii P c lam a ha s hs w).mpr hw) d ν
 
-/-- Compatibility with the original factorization predicate in 3.8. -/
-theorem factor_sign_iff [BMSZ.LocalAssumptions.VermaNumbers Z]
-    (w : R.weyl) (s : R.integralGroup lam)
-    {l : B.h → ℂ} {p : B.Weight → ℂ} (hf : Z.Factors P c lam w l p) :
-    (∀ ν, Z.numerator P c lam w (Z.order P c lam w) ((s.val⁻¹).val ν) =
-      -Z.numerator P c lam w (Z.order P c lam w) ν) ↔
-      ∀ ν, p ((s.val⁻¹).val ν) = -p ν := by
-  obtain ⟨hl,_,_,_,_,_,he⟩ := hf
-  exact Z.factor_sign P c lam w s _ l p hl he
+/-- A single degree works for every factorization with nonzero left
+factor.  This statement also applies if the coset misses the wall. -/
+theorem factor_sign_iff (w : R.weyl) :
+    ∃ d < Nat.card R.weyl, Z.FirstDegree P c lam w d ∧
+      ∀ (s : R.integralGroup lam) (l : B.h → ℂ) (p : B.Weight → ℂ), l ≠ 0 →
+        (∀ x ν, Z.numerator P c lam w d ν x = l x * p ν) →
+        ((∀ ν, Z.numerator P c lam w d ((s.val⁻¹).val ν) =
+          -Z.numerator P c lam w d ν) ↔ ∀ ν, p ((s.val⁻¹).val ν) = -p ν) := by
+  obtain ⟨d,hd,h⟩ := Z.first_degree_full P c lam w
+  exact ⟨d,hd,h,fun s l p hl hf ↦ Z.factor_sign P c lam w s d l p hl hf⟩
 
 end BMSZ.Counting.Continuation.AV.Standards
