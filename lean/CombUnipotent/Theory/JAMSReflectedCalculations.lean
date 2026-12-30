@@ -132,4 +132,32 @@ theorem third_fin_index {n : ℕ} (h : 2 < n) (i j : Fin n) :
     apply hk
     simp [hkj]
 
+theorem normalized_lower {V : Type} [AddCommGroup V] [Module ℂ V] (H F : Module.End ℂ V) (r t m :
+    ℂ) (hm : r * m = 2) (h : H * F - F * H = -m • F) :
+    (r • H) * (t • F) - (t • F) * (r • H) = -(t • F + t • F) := by
+  have he : (r • H) * F - F * (r • H) = -(F + F) := by
+    rw [Algebra.smul_mul_assoc r H F, Algebra.mul_smul_comm r F H,
+      ← smul_sub, h, smul_smul, mul_neg, hm, neg_smul, two_smul ℂ]
+  rw [Algebra.mul_smul_comm t (r • H) F, Algebra.smul_mul_assoc t F (r • H),
+    ← smul_sub, he, smul_neg, smul_add]
+
+theorem normalized_weight_bound (z : ℂ) (m k : ℕ) (hm : 0 < m) (hk : (2 / (m : ℂ)) * z = (k : ℂ)) :
+    z.im = 0 ∧ 0 ≤ z.re := by
+  have hm0 : (m : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hm.ne'
+  have he : z = ((m : ℂ) * (k : ℂ)) / 2 := by
+    rw [← hk]
+    field_simp <;> ring
+  rw [he, Complex.div_ofNat_im, Complex.div_ofNat_re]
+  simp only [Complex.mul_im, Complex.mul_re, Complex.natCast_re, Complex.natCast_im,
+    mul_zero, zero_mul, add_zero, sub_zero, zero_div, eq_self_iff_true]
+  exact ⟨trivial, by positivity⟩
+
+theorem reflected_quadratic_action {f : Family} {n : ℕ} (hc : classicalSize f n) {V : Type}
+    [AddCommGroup V] [Module ℂ V] (d : f.U n →ₐ[ℂ] Module.End ℂ V) (v : V) :
+    (∑ i : Fin n, ∑ j : Fin n, d (ι ℂ (projectedUnit hc i j)) (d (ι ℂ (projectedUnit hc j i))
+      v)) = d (formQuadratic hc) v := by
+  unfold formQuadratic
+  simp only [map_sum, map_mul, LinearMap.sum_apply, Module.End.mul_apply]
+  rfl
+
 end BMSZ.Theory.Paper.JAMS.Family
