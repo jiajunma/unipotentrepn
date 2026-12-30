@@ -7108,3 +7108,35 @@ vacuum coordinate and its inverse.
   value. Reading a pure tensor gives $l_i(gag^{-1})1_S$,
   which acts by its complex scalar. Subtraction gives the result.
 \end{proof}
+
+\begin{definition}[Laurent sums with vector coefficients]
+  \label{def:levi_laurent_section_value}
+  \lean{BMSZ.Theory.LeviExtension.Effective.laurentShift, BMSZ.Theory.LeviExtension.Effective.laurentSectionValue, BMSZ.Theory.LeviExtension.Effective.laurentOperatorMap, BMSZ.Theory.LeviExtension.Effective.laurentTotalOperator}
+  \leanok
+  Let $U$ be any vector space over a field $\Omega$. Write $[i,u]$ for
+  a single term of the direct sum of copies of $U$ indexed by $\mathbb Z$.
+  Let $S$ shift the exponent up by one, $v_c$ evaluate at $c$ by the
+  finite sum of $c^i u_i$, and $L_*$ apply $L$ to every coefficient.
+  Put $T=S A_*+B_*$ for endomorphisms $A,B$ of $U$.
+  At zero use the field convention $0^{-1}=0$.
+\end{definition}
+
+\begin{lemma}[Evaluation of the Laurent operator]
+  \label{lem:levi_laurent_total_reduction}
+  \lean{BMSZ.Theory.LeviExtension.Effective.laurent_shift_single, BMSZ.Theory.LeviExtension.Effective.laurent_section_onto, BMSZ.Theory.LeviExtension.Effective.laurent_shift_value, BMSZ.Theory.LeviExtension.Effective.laurent_operator_value, BMSZ.Theory.LeviExtension.Effective.laurent_total_evaluate, BMSZ.Theory.LeviExtension.Effective.laurent_total_reduction}
+  \leanok
+  The map $v_c$ is onto and $v_c L_*=L v_c$.
+  If $c\ne0$, then $v_c S=c v_c$, $v_c T=(cA+B)v_c$ and
+  \[
+     v_c(Tx-rx)=(cA+B)v_c(x)-r v_c(x)
+  \]
+  for each scalar $r$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On a term $[i,u]$ the shift gives $[i+1,u]$ and evaluation gives
+  $c^i u$. Take $i=0$ for surjectivity. Linearity gives
+  $L(c^i u)=c^i Lu$. When $c\ne0$, the identity $c^{i+1}=c\,c^i$
+  holds also for negative $i$. Add over the finitely many terms, then
+  use the definition of $T$ and subtract the value of $rx$.
+\end{proof}

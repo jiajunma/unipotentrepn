@@ -536,3 +536,13 @@ import CombUnipotent.LeviExtension.OrbitGradingPoint
 import CombUnipotent.LeviExtension.OrbitGradingDifference
 import CombUnipotent.LeviExtension.OrbitGradingPure
 import CombUnipotent.LeviExtension.OrbitGradingOperator
+import CombUnipotent.LeviExtension.LaurentShift
+import CombUnipotent.LeviExtension.LaurentSectionValue
+import CombUnipotent.LeviExtension.LaurentOperatorMap
+import CombUnipotent.LeviExtension.LaurentTotalOperator
+import CombUnipotent.LeviExtension.LaurentShiftSingle
+import CombUnipotent.LeviExtension.LaurentSectionOnto
+import CombUnipotent.LeviExtension.LaurentShiftValue
+import CombUnipotent.LeviExtension.LaurentOperatorValue
+import CombUnipotent.LeviExtension.LaurentTotalEvaluate
+import CombUnipotent.LeviExtension.LaurentTotalReduction
