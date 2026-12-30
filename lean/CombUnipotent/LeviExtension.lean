@@ -889,3 +889,9 @@ import CombUnipotent.LeviExtension.TransverseTensorRestrict
 import CombUnipotent.LeviExtension.TransverseAwayTensor
 import CombUnipotent.LeviExtension.TransverseTensorComparison
 import CombUnipotent.LeviExtension.TransverseAwayRank
+import CombUnipotent.LeviExtension.TransverseGraphEntry
+import CombUnipotent.LeviExtension.TransverseGraphCharacter
+import CombUnipotent.LeviExtension.TransverseRingPoint
+import CombUnipotent.LeviExtension.TransverseTensorCharacter
+import CombUnipotent.LeviExtension.TransversePointAlgebra
+import CombUnipotent.LeviExtension.TransverseFibreRank
