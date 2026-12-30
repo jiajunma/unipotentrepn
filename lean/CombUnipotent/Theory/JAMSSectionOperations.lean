@@ -145,4 +145,28 @@ theorem section_scalar {f : Family} {n : ℕ} {V : Type} [AddCommGroup V] [Modul
   · simp [d.commutes, Algebra.algebraMap_eq_smul_one, map_smul]
   · simp [e.commutes, Algebra.algebraMap_eq_smul_one, map_smul]
 
+theorem section_zero_lie_line {n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] [Nontrivial V] {d :
+    Family.linear.U n →ₐ[ℂ] Module.End ℂ V} (hz : ∀ x : Family.linear.Lie n, d (ι ℂ x) = 0) :
+    FiniteLieSubquotient d := by
+  obtain ⟨v, hv⟩ := exists_ne (0 : V)
+  let S := Submodule.span ℂ ({v} : Set V)
+  have hn : S ≠ ⊥ := by
+    intro h
+    have hm : v ∈ S := Submodule.subset_span (Set.mem_singleton _)
+    rw [h, Submodule.mem_bot] at hm
+    exact hv hm
+  have hnt : Nontrivial S := Submodule.nontrivial_iff_ne_bot.mpr hn
+  have hfd : FiniteDimensional ℂ S :=
+    Module.Finite.span_of_finite ℂ (Set.finite_singleton v)
+  let e := (Algebra.ofId ℂ (Module.End ℂ S)).comp (augmentation n)
+  refine ⟨S, inferInstance, inferInstance, hnt, hfd, e, S, LinearMap.id,
+    fun w ↦ ⟨w, rfl⟩, ?_⟩
+  intro x w
+  refine ⟨0, ?_, ?_⟩
+  · rw [hz x] <;> rfl
+  · have he : e (ι ℂ x) = 0 := by
+      change Algebra.ofId ℂ (Module.End ℂ S) (augmentation n (ι ℂ x)) = 0
+      rw [augmentation_gen, map_zero]
+    rw [he] <;> rfl
+
 end BMSZ.Theory.Paper.JAMS.Family
