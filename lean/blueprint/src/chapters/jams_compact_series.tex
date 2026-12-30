@@ -1,0 +1,246 @@
+\chapter{The invariant form from compact decay}
+\label{chap:jams_compact_series}
+
+In \#626 fix either signed group of (2.2), with its given
+simple action $X$ and the differentiating enveloping action $d$.
+Write $A_g=X(g)$. Let $a,b$ be the two blocks in either order.
+Use $R_{ij}=d(e_{a_i b_j})$, $F_{ij}=d(e_{b_j a_i})$ and the
+forms $B_n$ of Theorem~\ref{thm:jams_successive_forms}.
+Assume the properties at each level, the two cross adjoint
+relations, $B_0(x,R_{ij}y)=0$ and $\operatorname{Re}B_0(v,v)>0$
+for some $v$. We use the rapid bounds of
+Theorem~\ref{thm:jcd_rapid} on each compact group subset for
+left Haar measure. The diagonal bounds are uniform on compact
+vector sets.
+
+\begin{definition}[Averages, partial sums and directions]
+  \label{def:jcs_data}
+  \lean{BMSZ.Theory.Paper.JAMS.meanPair, BMSZ.Theory.Paper.JAMS.seriesPair, BMSZ.Theory.Paper.JAMS.levelSum}
+  \lean{BMSZ.Theory.Paper.JAMS.levelSlope, BMSZ.Theory.Paper.JAMS.FixedOnLines, BMSZ.Theory.Paper.JAMS.SeriesBlocks}
+  \leanok
+  For a compact identity neighborhood $C$ put
+  \[
+    D_n(x,y)=\int_C B_n(A_g x,A_g y)\,d\mu(g),\qquad
+    P(x,y)=\sum_{n\geq 0}D_n(x,y).
+  \]
+  Write $S_n B$ for the sum of the forms $B_0,\ldots,B_n$.
+  For a complex linear operator $H$ set
+  \[
+    L_n(B,H,x)=\operatorname{Re}\bigl(
+    (S_n B)(Hx,x)+(S_n B)(x,Hx)\bigr).
+  \]
+  Invariance on lines means invariance on every continuous
+  one-parameter subgroup. The ordered block condition records
+  the two index sums and the three adjoint equations for a
+  signed skew matrix in those coordinates.
+\end{definition}
+
+\begin{lemma}[Integration on compact sets]
+  \label{lem:jcs_means}
+  \lean{BMSZ.Theory.Paper.JAMS.series_signed_neighborhood, BMSZ.Theory.Paper.JAMS.series_frechet_orbits, BMSZ.Theory.Paper.JAMS.series_compact_joint}
+  \lean{BMSZ.Theory.Paper.JAMS.series_joint_of_compact, BMSZ.Theory.Paper.JAMS.series_unitary_continuous}
+  \lean{BMSZ.Theory.Paper.JAMS.mean_pair_joint_integrand, BMSZ.Theory.Paper.JAMS.compact_parameter_continuous, BMSZ.Theory.Paper.JAMS.orbit_integrand}
+  \lean{BMSZ.Theory.Paper.JAMS.orbit_add_right, BMSZ.Theory.Paper.JAMS.orbit_smul_right, BMSZ.Theory.Paper.JAMS.orbit_conjugate}
+  \lean{BMSZ.Theory.Paper.JAMS.orbit_real_part, BMSZ.Theory.Paper.JAMS.orbit_imaginary_part, BMSZ.Theory.Paper.JAMS.mean_pair_positive}
+  \lean{BMSZ.Theory.Paper.JAMS.mean_pair_form, BMSZ.Theory.Paper.JAMS.mean_pair_integral_bound}
+  \lean{BMSZ.Theory.Paper.JAMS.series_mean_exists, BMSZ.Theory.Paper.JAMS.series_mean_continuous, BMSZ.Theory.Paper.JAMS.series_mean_nonnegative}
+  \lean{BMSZ.Theory.Paper.JAMS.series_mean_strict, BMSZ.Theory.Paper.JAMS.series_mean_diagonal}
+  \lean{BMSZ.Theory.Paper.JAMS.series_integrated_levels, BMSZ.Theory.Paper.JAMS.series_level_regular, BMSZ.Theory.Paper.JAMS.series_level_detects}
+  \leanok
+  The $D_n$ are continuous positive semidefinite forms.
+  Their real diagonals are the compact integrals $I_n$ and
+  $\operatorname{Re}D_0(v,v)>0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On every compact group subset the orbits are bounded.
+  Banach--Steinhaus gives equicontinuity there. Restrict the
+  product to compact sets and use first countability to deduce
+  joint continuity. For each compact parameter set, the product
+  with $C$ gives a common bound on the integrand. Dominated
+  convergence on that set yields continuity of the integral.
+  Integrate addition, scalar multiplication and conjugation,
+  using the conjugate-linear first argument. The real and
+  imaginary parts commute with the integral. The zeroth
+  diagonal is positive on a neighborhood of the identity
+  meeting $C$ in a set of positive Haar measure.
+\end{proof}
+
+\begin{lemma}[The limiting form]
+  \label{lem:jcs_limit}
+  \lean{BMSZ.Theory.Paper.JAMS.positive_mixed_norm, BMSZ.Theory.Paper.JAMS.series_decay_on_means, BMSZ.Theory.Paper.JAMS.series_absolute_majorant}
+  \lean{BMSZ.Theory.Paper.JAMS.series_pointwise_summable, BMSZ.Theory.Paper.JAMS.series_compact_continuous}
+  \lean{BMSZ.Theory.Paper.JAMS.series_right_add, BMSZ.Theory.Paper.JAMS.series_right_scalar, BMSZ.Theory.Paper.JAMS.series_conjugate}
+  \lean{BMSZ.Theory.Paper.JAMS.series_diagonal_nonnegative, BMSZ.Theory.Paper.JAMS.series_diagonal_strict}
+  \lean{BMSZ.Theory.Paper.JAMS.series_metric_exists, BMSZ.Theory.Paper.JAMS.level_sum_value, BMSZ.Theory.Paper.JAMS.level_sum_next}
+  \lean{BMSZ.Theory.Paper.JAMS.level_sum_base, BMSZ.Theory.Paper.JAMS.level_pair_limit, BMSZ.Theory.Paper.JAMS.series_diagonal_limit}
+  \lean{BMSZ.Theory.Paper.JAMS.series_metric_limit, BMSZ.Theory.Paper.JAMS.series_limit_form}
+  \leanok
+  The mixed series converges absolutely and uniformly on
+  compact subsets of $X.V\times X.V$. Its sum is a continuous
+  positive semidefinite form and is positive on the diagonal
+  at $v$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Cauchy--Schwarz bounds $|D_n(x,y)|$ by $I_n(x)+I_n(y)$.
+  Lemma~\ref{lem:jcd_majorant} gives a summable majorant on
+  each compact set of pairs. Pass addition, scalar multiplication
+  and conjugation through the sum. The finite sums through $n$
+  tend to the same coefficients. Apply first countability again
+  and use positivity of the zeroth term.
+\end{proof}
+
+\begin{lemma}[The finite derivative]
+  \label{lem:jcs_deriv}
+  \lean{BMSZ.Theory.Paper.JAMS.series_line_generator, BMSZ.Theory.Paper.JAMS.series_skew_generator, BMSZ.Theory.Paper.JAMS.series_skew_conjugate}
+  \lean{BMSZ.Theory.Paper.JAMS.series_conjugate_bound, BMSZ.Theory.Paper.JAMS.series_signed_control}
+  \lean{BMSZ.Theory.Paper.JAMS.series_conjugate_transport, BMSZ.Theory.Paper.JAMS.series_unitary_weak_continuous, BMSZ.Theory.Paper.JAMS.series_weak_commutes}
+  \lean{BMSZ.Theory.Paper.JAMS.series_weak_diagonal}
+  \lean{BMSZ.Theory.Paper.JAMS.level_form_continuous, BMSZ.Theory.Paper.JAMS.level_diagonal_sign, BMSZ.Theory.Paper.JAMS.level_slope_real}
+  \lean{BMSZ.Theory.Paper.JAMS.series_weak_derivative, BMSZ.Theory.Paper.JAMS.series_weak_initial}
+  \lean{BMSZ.Theory.Paper.JAMS.series_finite_integral, BMSZ.Theory.Paper.JAMS.series_slope_integral, BMSZ.Theory.Paper.JAMS.series_signed_integral}
+  \leanok
+  Let $c$ be a line with projected velocity $A$, and write
+  $H(A)$ for the action of $A$ by the differential. The derivative
+  of the real diagonal of $S_n D$ along $x_t=X(c(t))x$ equals
+  \[
+    L_n(D,H(A),x_t)
+    =\int_C L_n(B,H(A_g'),X(g)x_t)\,d\mu(g),
+    \qquad A_g'=U(g)A U(g^{-1}),
+  \]
+  where $U$ is the signature projection before reindexing.
+  Each $A_g'$ is signed skew and the entries are uniformly
+  bounded on $C$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the projected velocity of the continuous line. The
+  derivative of the conjugated line is the displayed conjugate
+  and lies in the same real Lie algebra. Use compactness and
+  continuity to bound all its entries at once. The weak product
+  rule applies to each finite sum of continuous positive forms.
+  Uniqueness of the scalar derivatives against the separating
+  dual identifies the generator on either side of the flow.
+  Finite sums commute with the integrals by integrability of the
+  continuous coefficients. Apply covariance to transport each
+  occurrence of the generator. Only a finite form has been
+  differentiated.
+\end{proof}
+
+\begin{lemma}[Cancellation on the two blocks]
+  \label{lem:jcs_cancel}
+  \lean{BMSZ.Theory.Paper.JAMS.series_index_sum, BMSZ.Theory.Paper.JAMS.series_skew_first, BMSZ.Theory.Paper.JAMS.series_skew_second}
+  \lean{BMSZ.Theory.Paper.JAMS.series_skew_mixed, BMSZ.Theory.Paper.JAMS.series_standard_blocks, BMSZ.Theory.Paper.JAMS.series_reverse_blocks}
+  \lean{BMSZ.Theory.Paper.JAMS.series_reversed_order}
+  \lean{BMSZ.Theory.Paper.JAMS.level_adjoints, BMSZ.Theory.Paper.JAMS.level_skew_sum, BMSZ.Theory.Paper.JAMS.level_slope_add}
+  \lean{BMSZ.Theory.Paper.JAMS.level_slope_sum, BMSZ.Theory.Paper.JAMS.series_signed_entries, BMSZ.Theory.Paper.JAMS.series_four_sums}
+  \lean{BMSZ.Theory.Paper.JAMS.series_diagonal_slope}
+  \lean{BMSZ.Theory.Paper.JAMS.series_line_adjoint_left, BMSZ.Theory.Paper.JAMS.series_off_diagonal_slope, BMSZ.Theory.Paper.JAMS.series_block_slope}
+  \lean{BMSZ.Theory.Paper.JAMS.level_zero_left, BMSZ.Theory.Paper.JAMS.level_cross_left_sum, BMSZ.Theory.Paper.JAMS.level_cross_right_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.level_cross_endpoint}
+  \leanok
+  The diagonal blocks give zero slope in either index order.
+  For the mixed pair $cR_{ij}+\bar c F_{ij}$ the only contribution
+  to $L_n$ at $x$ is
+  \[
+    \operatorname{Re}\bigl(
+    \bar c B_n(x,F_{ij}x)+cB_n(F_{ij}x,x)\bigr).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the signature equation entrywise to the two blocks
+  of the projected velocity. The diagonal blocks are skew
+  Hermitian. The other two blocks are adjoints. Split both
+  sums of matrix entries by the index equivalence. The compact
+  adjoints on $S_n B$ cancel the diagonal sums on interchanging
+  the two indices. The zeroth form kills $R_{ij}$ in both slots
+  by Hermitian symmetry. At each following level the cross
+  adjoint replaces $R_{ij}$ by $-F_{ij}$ in the opposite slot
+  one level lower. This leaves just the two displayed terms.
+\end{proof}
+
+\begin{lemma}[Vanishing of the boundary]
+  \label{lem:jcs_tail}
+  \lean{BMSZ.Theory.Paper.JAMS.series_factor_upper, BMSZ.Theory.Paper.JAMS.series_factor_combine, BMSZ.Theory.Paper.JAMS.series_pair_boundary}
+  \lean{BMSZ.Theory.Paper.JAMS.series_cross_bound, BMSZ.Theory.Paper.JAMS.series_pair_collect, BMSZ.Theory.Paper.JAMS.series_cross_collect}
+  \lean{BMSZ.Theory.Paper.JAMS.series_mixed_slope, BMSZ.Theory.Paper.JAMS.series_successor_estimate, BMSZ.Theory.Paper.JAMS.series_last_two_levels}
+  \lean{BMSZ.Theory.Paper.JAMS.series_ladder_tail}
+  \lean{BMSZ.Theory.Paper.JAMS.series_integral_estimate, BMSZ.Theory.Paper.JAMS.series_orbit_bound, BMSZ.Theory.Paper.JAMS.series_signed_estimate}
+  \lean{BMSZ.Theory.Paper.JAMS.series_boundary_vanishes, BMSZ.Theory.Paper.JAMS.series_slope_decay, BMSZ.Theory.Paper.JAMS.series_signed_vanishes}
+  \lean{BMSZ.Theory.Paper.JAMS.series_interval_decay}
+  \leanok
+  For a constant $L$ independent of $n,x$,
+  \[
+    |L_n(D,H(A),x)|\leq
+      L(n+1)^2\bigl(I_n(x)+I_{n+1}(x)\bigr).
+  \]
+  This bound tends to zero uniformly for $x$ in any compact
+  vector set, in particular on $x_s$ between times $0$ and $t$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $M$ bound the entries of all $A_g'$ on $C$ and $p,q$
+  be the block sizes. Write $b_n(x)=\operatorname{Re}B_n(x,x)$.
+  Lemma~\ref{lem:jcs_cancel} and Cauchy--Schwarz give a bound
+  by $2M(pq b_n(x)+\sum_{i,j}b_n(F_{ij}x))$ before integration.
+  The sum is the next ladder factor times $b_{n+1}(x)$.
+  Bound the factor by $(\max(p,q)+1)^2(n+1)^2$.
+  Apply this at $X(g)x$ and integrate over $C$. The boundary
+  estimate of Lemma~\ref{lem:jcd_majorant} gives the uniform
+  limit. The image of the closed time interval is compact.
+\end{proof}
+
+\begin{theorem}[Invariance on lines]
+  \label{thm:jcs_lines}
+  \lean{BMSZ.Theory.Paper.JAMS.series_mvt_bound, BMSZ.Theory.Paper.JAMS.series_equal_limits, BMSZ.Theory.Paper.JAMS.series_flow_limit}
+  \lean{BMSZ.Theory.Paper.JAMS.series_signed_constant, BMSZ.Theory.Paper.JAMS.series_polar_real, BMSZ.Theory.Paper.JAMS.series_polar_complex}
+  \lean{BMSZ.Theory.Paper.JAMS.series_line_polarization, BMSZ.Theory.Paper.JAMS.series_invariance_of_tails}
+  \leanok
+  The limiting form $P$ is invariant on every line.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the real mean value theorem on the interval with endpoints
+  $0,t$. Lemma~\ref{lem:jcs_tail} bounds the increment of the
+  finite diagonal by $|t|$ times a quantity tending to zero.
+  Lemma~\ref{lem:jcs_limit} identifies the two limits. Equality
+  on $x+y$ gives equality of the real mixed coefficients. Replace
+  $y$ by $iy$ to recover the imaginary parts.
+\end{proof}
+
+\begin{theorem}[Unitarity from compact decay]
+  \label{thm:jams_compact_unitarity}
+  \lean{BMSZ.Theory.Paper.JAMS.series_compact_orbits, BMSZ.Theory.Paper.JAMS.series_compact_parameter, BMSZ.Theory.Paper.JAMS.series_right_measure}
+  \lean{BMSZ.Theory.Paper.JAMS.series_identity_action}
+  \lean{BMSZ.Theory.Paper.JAMS.series_compact_average, BMSZ.Theory.Paper.JAMS.series_compact_regular, BMSZ.Theory.Paper.JAMS.series_compact_detects}
+  \lean{BMSZ.Theory.Paper.JAMS.series_average_right, BMSZ.Theory.Paper.JAMS.series_average_invariance}
+  \lean{BMSZ.Theory.Paper.JAMS.series_conjugated_pair, BMSZ.Theory.Paper.JAMS.series_mean_fixed, BMSZ.Theory.Paper.JAMS.series_compact_lines}
+  \lean{BMSZ.Theory.Paper.JAMS.series_polar_representative, BMSZ.Theory.Paper.JAMS.series_product_pair, BMSZ.Theory.Paper.JAMS.series_from_polar}
+  \lean{BMSZ.Theory.Paper.JAMS.series_kernel_closed, BMSZ.Theory.Paper.JAMS.series_kernel_stable, BMSZ.Theory.Paper.JAMS.series_positive_simple}
+  \lean{BMSZ.Theory.Paper.JAMS.series_definite_unitary}
+  \lean{BMSZ.Theory.Paper.JAMS.series_unitary_simple, BMSZ.Theory.Paper.JAMS.series_unitary_of_lines, BMSZ.Theory.Paper.JAMS.unitary_of_compact_decay}
+  \leanok
+  Under the hypotheses of this chapter, $X$ admits a continuous
+  positive definite invariant Hermitian form on its given space.
+  The result holds on the ordinary group and the determinant
+  cover in either block order.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Average $P$ over the compact part with a right invariant
+  measure obtained by inversion from Haar measure. The
+  argument of Lemma~\ref{lem:jcs_means} gives continuity,
+  nonnegativity and strict positivity at $v$. Translation
+  gives compact invariance. Conjugating a line by a compact
+  element gives another line, so Theorem~\ref{thm:jcs_lines}
+  still applies inside the average. For each $g$ the lifted
+  polar path supplies a line $c$ with $gc(-1/2)$ in the compact
+  part. Invariance under these two factors gives invariance
+  under $g$. The radical is the zero set of the real diagonal,
+  hence closed, and is stable under every group element.
+  Simplicity and positivity at $v$ force the radical to vanish.
+  Interchange the slots to match the linear-first convention
+  of the desired Hermitian form.
+\end{proof}
