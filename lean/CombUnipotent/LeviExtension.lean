@@ -1093,3 +1093,9 @@ import CombUnipotent.LeviExtension.CompletedPathRestriction
 import CombUnipotent.LeviExtension.CompletedPathFactor
 import CombUnipotent.LeviExtension.CompletedPathIdentity
 import CombUnipotent.LeviExtension.CompletedPathClass
+import CombUnipotent.LeviExtension.ImageSeriesOrigin
+import CombUnipotent.LeviExtension.ImageSeriesBase
+import CombUnipotent.LeviExtension.ImageSeriesExtend
+import CombUnipotent.LeviExtension.ImageSeriesRestriction
+import CombUnipotent.LeviExtension.ImageSeriesClass
+import CombUnipotent.LeviExtension.ImageSeriesInjective
