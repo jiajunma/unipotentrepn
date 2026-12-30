@@ -6645,3 +6645,56 @@ vacuum coordinate and its inverse.
   equality commute $e$ with specialization of the regular family
   of translates and use $(T(g)x)(1)=x(g)$ for all $g$.
 \end{proof}
+
+\begin{theorem}[Translation at a geometric point of the cover]
+  \label{thm:levi_geometric_translation}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.regular_inverse_operators, BMSZ.Theory.LeviExtension.CompactBase.covariant_translate_iso, BMSZ.Theory.LeviExtension.CompactBase.regular_translate_intertwining, BMSZ.Theory.LeviExtension.CompactBase.geometric_translation, BMSZ.Theory.LeviExtension.CompactBase.geometric_evaluation_point, BMSZ.Theory.LeviExtension.CompactBase.geometric_point_scalar}
+  \leanok
+  For every such character, $T_\chi$ is an automorphism of
+  $\Omega\otimes F$. Its inverse is obtained by specializing
+  $g\mapsto T(g^{-1})$, and
+  \[
+         (1\otimes e)T_\chi=e_\chi .
+  \]
+  The value of a regular section at a complex point $g$ becomes
+  $1\otimes x(g)$ after scalar extension. Multiplication by a
+  function of the grading becomes multiplication by its value
+  under $\chi$. These assertions hold on the full cover and
+  use only the right covariance equations.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The two cancellation identities give both inverse identities
+  for the specialized operators by
+  Lemma~\ref{lem:levi_regular_operator_composition}. The equality
+  of evaluation maps holds on pure tensors by
+  Lemma~\ref{lem:levi_regular_translate_at}, hence on every vector.
+  At the complex point expand the section in regular tensors.
+  For $a\otimes u$ transfer the scalar $a(g)$ to the vector
+  factor and add. A function of the grading is regular on the
+  cover, so its action follows from
+  Lemma~\ref{lem:levi_regular_point}.
+\end{proof}
+
+\begin{theorem}[The geometric evaluation quotient]
+  \label{thm:levi_geometric_evaluation_quotient}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.regular_map_surjective, BMSZ.Theory.LeviExtension.CompactBase.geometric_translation_kernel, BMSZ.Theory.LeviExtension.CompactBase.geometric_evaluation_quotient}
+  \leanok
+  Suppose the covariance subgroup lies between the compact
+  stabilizer and the full grading stabilizer. Use the right law
+  $x(gh)=\rho(h^{-1})x(g)$ with every $\rho(-)u$ regular.
+  Write $K$ for the sum of the images of the extended entry
+  differences at the base point. Then $e_\chi$ induces
+  \[
+    (\Omega\otimes F)/T_\chi^{-1}K
+       \ \simeq\ \Omega\otimes U,\qquad
+    [c\otimes x]\longmapsto c E_{\chi,U}(x).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  The extended map at the base point is surjective with kernel
+  $K$. Precomposition by the preceding automorphism preserves
+  surjectivity and gives exactly the indicated inverse image as
+  kernel. Pass to the quotient and use the pure tensor formula.
+\end{proof}
