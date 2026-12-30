@@ -13,6 +13,12 @@ and links to merged proofs when the task is closed.
 
 ## Order of work
 
+[Counting 6.10](cartan-6-10.md) gives the original invariant plane for
+[#753](https://github.com/jiajunma/unipotentrepn/issues/753).
+Use the [prescribed plane](../../CombUnipotent/CountingProof/CartanPlaneProjector.lean)
+in [#755](https://github.com/jiajunma/unipotentrepn/issues/755).
+The existence and uniqueness of the replacement action are separate.
+
 The [individual proof tasks](proof-tasks.md) give one link per unfinished result, grouped by paper, with separate links for other Counting comparisons.
 
 Priority measures the impact on the main theorem. Work through the prerequisites

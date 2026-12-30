@@ -25,6 +25,11 @@ The [associated cycle proof companion](ac/README.md) develops the direct approac
 
 The [geometric comparison](AC.md) follows JAMS 8.1–8.21 and 10.2. Its [step index](ac_steps.tsv) joins each proof paragraph to the paper identifiers, Lean declarations, prerequisites and issues. In (8.1) the increasing filtration uses `Fᵢ/Fᵢ₋₁` and the eventual recurrence `Fᵢ₊₁ = Fᵢ + 𝔤 Fᵢ`. This is an editorial convention, distinct from the corrections listed below.
 
+[Relevant Cartans in Counting 6.10](cartan-6-10.md) gives the
+operator test on the original bad block, its proof for every subgroup
+and the comparison with the numerical split test. The construction on
+the replacement block is [Lemma 6.11](https://github.com/jiajunma/unipotentrepn/issues/755).
+
 ## Reading the evidence
 
 - **P** denotes a proof at the stated scope. For a revised entry only the corrected range counts. **E** denotes a result cited from elsewhere that also has a proof in this library.
