@@ -870,6 +870,27 @@ and categories and the singleton scope have been removed.
 The [generated ambient category](../../CombUnipotent/Theory/GoodIntegralOscillatorCWObjects.lean)
 has separate length questions in [#437](https://github.com/jiajunma/unipotentrepn/issues/437).
 
+For [#560](https://github.com/jiajunma/unipotentrepn/issues/560)
+the [complete catalog](../../CombUnipotent/Howe/FullCatalog.lean)
+chooses one representative of every smooth class on each valid real
+chart. It keeps both original oscillator actions and the given groups.
+Outside that domain it retains the original labels. On the valid
+domain an [old label](../../CombUnipotent/Howe/OriginalLabel.lean)
+has a unique matching class precisely when pullback along the chart
+is Casselman–Wallach. This includes the zero object. The
+[quotient theorem](../../CombUnipotent/Howe/FullTower.lean)
+uses a single tower for closure, the graph in both directions and
+multiplicity one. Identifying the paper's particular packet labels
+still requires the corresponding pullback checks.
+
+For [#500](https://github.com/jiajunma/unipotentrepn/issues/500)
+swap the conjugate factors of the compact kernel and take the adjoint.
+This transports the finite rank bound to the reciprocal character.
+The [two chain conditions](../../CombUnipotent/Howe/ActualScalarChains.lean)
+now hold for both choices on a specified Siegel problem. A plane in
+the scalar constructor of the generated category can still lack the
+additional data of such a problem.
+
 The [joint quotient theorem](../../CombUnipotent/Howe/AdmissibleSource.lean)
 also works for a nonzero topologically simple Fréchet source with
 continuous orbits and finite compact multiplicities. The proof only
@@ -2445,3 +2466,78 @@ are constants in $B$ by HW101. If these and the two parameters
 generate the scalar algebra, [semisimple_symbol_finite](../../CombUnipotent/LeviExtension/EffectiveTheorem.lean)
 proves [CF3](ac/compact-generation.md#cf3-a-finite-set-of-covariant-generators)
 on the whole effective module for [#580](https://github.com/jiajunma/unipotentrepn/issues/580).
+
+### HW106. Effective and Laurent scalars
+
+[The action on the source](../../CombUnipotent/LeviExtension/EffectiveQuotient.lean)
+descends to the quotient by its annihilator.
+[The Laurent extension](../../CombUnipotent/LeviExtension/EffectiveLaurent.lean)
+adjoins two inverse elements. The original module and its scalar
+extension are finite over their respective rings, and the two
+generation tests on the coefficient algebra in HW105 hold.
+
+### HW107. From linear variables to the target algebra
+
+[A stable complex space](../../CombUnipotent/LeviExtension/EffectiveStable.lean)
+inherits the pointwise module structure from stability under the
+individual entries and parameters. [At one](../../CombUnipotent/LeviExtension/EffectiveCoordinates.lean)
+the polynomial action by the linear forms surjects onto this
+algebra. [Pullback](../../CombUnipotent/LeviExtension/EffectivePullback.lean)
+along a surjection preserves finite generation.
+
+### HW108. The unit symbol and the operators at the point
+
+[The actual unit symbol](../../CombUnipotent/LeviExtension/EffectiveUnit.lean)
+acts on the original source with a scalar grading term and a
+linear variable of the middle block. It is finite on every stable
+space of regular covariants. [Comparison at the point](../../CombUnipotent/LeviExtension/EffectivePoint.lean)
+applies HW83 to the polynomial action.
+[operator_finite](../../CombUnipotent/LeviExtension/EffectiveOperator.lean)
+requires an onto section map with the two point relations as kernel
+and the displayed action of the derivatives on values.
+Checking these facts for the specific charts remains in
+[#335](https://github.com/jiajunma/unipotentrepn/issues/335).
+
+### HW109. Inverting the parameter
+
+[laurent_finite](../../CombUnipotent/LeviExtension/EffectivePunctured.lean)
+uses the source extended to the full Laurent ring.
+[The coordinate formula](../../CombUnipotent/LeviExtension/EffectiveLaurentAction.lean)
+on pure tensors puts the parameter on the scalar factor and
+the source variable on the vector factor. This completes the
+two algebraic applications of HW105 in
+[#580](https://github.com/jiajunma/unipotentrepn/issues/580).
+
+### HW110. Restriction on both sheets
+
+[Regular functions](../../CombUnipotent/LeviExtension/RestrictionRegular.lean)
+are determined by their values on the full real compact subgroup.
+The [vacuum](../../CombUnipotent/LeviExtension/RestrictionVacuum.lean)
+has norm one there, including at rank zero.
+
+### HW111. A family separating the lifts
+
+[Matrix pairings](../../CombUnipotent/LeviExtension/RestrictionEntries.lean)
+together with the vacuum and its conjugate distinguish all lifts.
+[The family](../../CombUnipotent/LeviExtension/RestrictionSeparation.lean)
+consists of finite vectors. Complex conjugation and left translation
+preserve the generated algebra.
+
+### HW112. Recovering a regular function
+
+[Exact extension](../../CombUnipotent/LeviExtension/RestrictionRecovery.lean)
+applies the Haar argument of HW88 to continuous left finite functions.
+[The converse](../../CombUnipotent/LeviExtension/RestrictionFinite.lean)
+uses the two polynomial summands and the finite orbit of the vacuum.
+
+### HW113. Inverse restriction and translations
+
+[Inversion](../../CombUnipotent/LeviExtension/RestrictionTurn.lean)
+exchanges left and right finite vectors.
+[Inverse restriction](../../CombUnipotent/LeviExtension/RestrictionComparison.lean)
+is therefore a linear isomorphism onto the scalar coefficient
+space of [C3](ac/compact.md#c3-compact-finite-normalized-sections).
+The statement uses a finite dimensional classical space, the classical
+cover and a compact Hausdorff second countable group topology on
+its real compact subgroup with continuous matrix and vacuum coordinates.
+It requires no connectedness.
