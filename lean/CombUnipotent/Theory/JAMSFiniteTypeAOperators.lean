@@ -107,4 +107,27 @@ theorem unitary_compact_representative {cv : Bool} {z : Signs} {xs : DualPart} {
   refine ⟨k, ?_, hs⟩
   rw [← he, map_mul, specialA_zero_on_direction h.1 hd hz c hc, mul_one]
 
+theorem zero_differential_phase {ι : Type} [Fintype ι] [DecidableEq ι] {R : Type}
+    [NormedDivisionRing R] [NormedAlgebra ℝ R] [StarRing R] {n : ℕ} {m : GL ι R → Mat n} {xs :
+    DualPart} {X : Action (GL ι R)} (h : SpecialA m xs X) (hn : ∀ a : R, ‖a‖ = 1 → a ∈
+    _root_.unitary R) {d : Family.linear.U n →ₐ[ℂ] Module.End ℂ X.V} (hd : Differentiates m X d)
+    (hz : ∀ x : Family.linear.Lie n, d (UniversalEnvelopingAlgebra.ι ℂ x) = 0) (hφ : ∀ (i : ι) (v :
+    ι → R) (hv : v i = 0), X.act (shear i v hv) = 1) (g : GL ι R) :
+    ∃ v : ι → _root_.unitary R, X.act g = X.act (diagonalPhase R v) := by
+  obtain ⟨u, hu⟩ := diagonal_image X.act hφ g
+  obtain ⟨r, v, hv⟩ := diagonal_normalization hn u
+  refine ⟨v, ?_⟩
+  rw [hu, hv, map_mul, specialA_zero_on_direction h hd hz _ (diagonal_direction R r), one_mul]
+
+theorem zero_differential_shear {ι : Type} [Fintype ι] [DecidableEq ι] {R : Type}
+    [NormedDivisionRing R] [NormedAlgebra ℝ R] [StarRing R] {n : ℕ} {m : GL ι R → Mat n} {xs :
+    DualPart} {X : Action (GL ι R)} (h : SpecialA m xs X) {d : Family.linear.U n →ₐ[ℂ] Module.End ℂ
+    X.V} (hd : Differentiates m X d) (hz : ∀ x : Family.linear.Lie n, d
+    (UniversalEnvelopingAlgebra.ι ℂ x) = 0) (i : ι) (v : ι → R) (hv : v i = 0) :
+    X.act (shear i v hv) = 1 := by
+  have hsq := shear_square i v hv
+  have ht := specialA_zero_on_direction h hd hz _ (shear_direction _ hsq) 1
+  rw [shear_time_one] at ht
+  exact ht
+
 end BMSZ.Theory.Paper.JAMS.Family
