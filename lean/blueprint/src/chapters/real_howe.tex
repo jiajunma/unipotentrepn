@@ -5662,6 +5662,143 @@ providing the individual powers at the prescribed parameter.
   Apply Theorem~\ref{thm:hw_total_witt}.
 \end{proof}
 
+\begin{lemma}[The symbol kernel on compact blocks]
+  \label{lem:hw_point_kernel}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.point_polynomial, BMSZ.Theory.LeviExtension.CompactLift.point_rows, BMSZ.Theory.LeviExtension.CompactLift.point_map}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.point_coefficient_zero, BMSZ.Theory.LeviExtension.CompactLift.point_reconstruction, BMSZ.Theory.LeviExtension.CompactLift.point_relations_vanish}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.point_rows_iff, BMSZ.Theory.LeviExtension.CompactLift.point_kernel}
+  \leanok
+  \uses{lem:hw_point_module}
+  Assume the compact blocks reconstruct each vector by a finite sum.
+  A vector belongs to $tY+(s-1)Y$ precisely when every projected
+  coordinate vanishes at $(0,1)$. Hence a linear map which takes
+  the parameter actions to zero and one and from which these values
+  can be read has kernel $tY+(s-1)Y$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A polynomial is its value plus $ta+(s-1)b$, by induction
+  using $ps=p+(s-1)p$. Apply this to each row, lift by the
+  polynomial block maps and sum the finite reconstruction.
+  Conversely both relations vanish in every projected coordinate.
+  The two specified scalar actions kill the relations under the map.
+\end{proof}
+
+\begin{theorem}[Specialization from the scaled derivative on regular functions]
+  \label{thm:hw_cycle_of_entries}
+  \lean{BMSZ.Theory.LeviExtension.Effective.finite_on_image, BMSZ.Theory.LeviExtension.LocalEvaluation.cycle_of_entries}
+  \leanok
+  \uses{lem:hw_point_kernel,thm:hw_unit_operators,thm:hw_cycle_of_symbol}
+  In the full local fibre theorem replace finiteness of the symbol
+  point by the following data. Use a finite source symbol on the
+  middle slice with nilpotent support. Take the preceding evaluation
+  into regular functions on the cover with values in this symbol.
+  Impose right covariance under a subgroup containing the real compact
+  Levi with injective operators. For every linear coordinate assume
+  one scaled Lie operator acts on these values by the sum of the split
+  coordinate and the embedded middle symbol of the unit operator theorem.
+  Then the full fibre has finite length and the same cycle comparison.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For each coordinate the indicated operator carries a preimage to
+  a preimage of the product. This makes the image a module over the
+  unit coordinate ring. Use the map onto this image with the kernel
+  just computed. Apply the unit operator theorem and then the full
+  local fibre theorem. The calculation requires no assertion that the
+  image exhausts the entire space of covariant functions.
+\end{proof}
+
+\begin{lemma}[Detection on the localized chart]
+  \label{lem:hw_line_detect}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.fibre_homogeneous_zero, BMSZ.Theory.LeviExtension.CompactLift.fibre_component_chart}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.fibre_cancel_parameter, BMSZ.Theory.LeviExtension.CompactLift.fibre_equal_of_pieces}
+  \lean{BMSZ.Theory.LeviExtension.LocalEvaluation.line_detect, BMSZ.Theory.LeviExtension.LocalEvaluation.line_ext}
+  \leanok
+  Assume the shifted block rows recover every vector by finite
+  reconstruction. Suppose their values at $(1,z)$ agree with the
+  rows of the line evaluation at the local parameter $z$. Then
+  multiplication by $t$ is injective. The line evaluation is injective
+  in each degree, and equality can be checked degree by degree
+  when the homogeneous sums reconstruct every vector.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Cancel $t$ in each polynomial row. For a row of shift $a$ in
+  degree $n$, multiply the entry by $t^a$ to obtain a homogeneous
+  polynomial of degree $n$. Localization of the polynomial line is
+  injective. A homogeneous polynomial vanishing on $(1,z)$ vanishes
+  wherever $t$ is nonzero by homogeneity. Its product with $t$
+  vanishes everywhere, so it is zero. Cancel the shift and reconstruct.
+\end{proof}
+
+\begin{lemma}[The scaled bracket and covariance]
+  \label{lem:hw_line_actions}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.raising_composite, BMSZ.Theory.LeviExtension.CompactLift.raising_first_two, BMSZ.Theory.LeviExtension.CompactLift.raising_difference}
+  \lean{BMSZ.Theory.LeviExtension.LocalEvaluation.line_bracket, BMSZ.Theory.LeviExtension.LocalEvaluation.line_covariance}
+  \leanok
+  \uses{lem:hw_line_detect}
+  For a local evaluation intertwining both actions, suppose $t$ and
+  $D_a$ raise degree by one and the compact group preserves degrees.
+  Under degreewise detection one has
+  $[D_a,D_b]=tD_{[a,b]}$ and
+  $D_{\operatorname{Ad}(k)a}\rho(k)=\rho(k)D_a$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two sides of the bracket have zero components in degrees
+  zero and one. In degree $n+2$ they depend on the degree $n$
+  input. Evaluate at $t=1$ and apply the bracket on the line.
+  The covariance defect raises degree by one. Its value in each
+  degree vanishes on the line by covariance there. Apply detection.
+\end{proof}
+
+\begin{lemma}[The compact derivative on the polynomial lattice]
+  \label{lem:hw_line_compact}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.simultaneous_dual, BMSZ.Theory.LeviExtension.CompactLift.simultaneous_derivative, BMSZ.Theory.LeviExtension.CompactLift.weak_derivative_mem}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.pieces_truncate, BMSZ.Theory.LeviExtension.CompactLift.pieces_projected_sum}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.fibre_translates_image, BMSZ.Theory.LeviExtension.CompactLift.fibre_translates_fixed, BMSZ.Theory.LeviExtension.CompactLift.fibre_division}
+  \lean{BMSZ.Theory.LeviExtension.LocalEvaluation.translates_truncate, BMSZ.Theory.LeviExtension.LocalEvaluation.simultaneous_compact}
+  \lean{BMSZ.Theory.LeviExtension.LocalEvaluation.compact_translate_divides, BMSZ.Theory.LeviExtension.LocalEvaluation.linear_compact_quotient, BMSZ.Theory.LeviExtension.LocalEvaluation.line_compact}
+  \leanok
+  \uses{lem:hw_line_detect}
+  Under the same grading and reconstruction conditions with orthogonal
+  projections, for each compact Lie direction $c$ there is a
+  $\mathbb C[t,s]$-linear operator $d_c$ with $D_c=t d_c$.
+  For every $y$, the vector $d_c y$ lies in the complex span of
+  the compact translates of $y$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Truncate above the degrees of $y$. The truncation fixes its entire
+  compact span. Evaluate all retained components together on the line.
+  Apply the compact differential to this tuple along a single curve.
+  Every functional on the finite product is a sum of coordinate tests.
+  A weak derivative of a curve in a linear subspace lies in the
+  subspace by testing the quotient against its algebraic dual.
+  Consequently a single linear combination $w$ of translates gives
+  all the desired derivatives. In higher degrees both $y$ and $w$
+  have zero projections. Degreewise detection gives $D_c y=t w$.
+  Cancellation gives uniqueness and linearity over the plane.
+\end{proof}
+
+\begin{theorem}[Cycle comparison from the action on the local line]
+  \label{thm:hw_cycle_of_line_actions}
+  \lean{BMSZ.Theory.LeviExtension.LocalEvaluation.cycle_of_line_actions}
+  \leanok
+  \uses{thm:hw_cycle_of_entries,lem:hw_line_actions,lem:hw_line_compact}
+  In the cycle comparison from the two symbol entries one can omit
+  the scaled bracket, covariance and compact divisibility assumptions.
+  Retain the local family, constant sections, compact embedding, shifted
+  rows, degree laws and symbol data of that comparison.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The shifted rows give orthogonal projections and detection, and the
+  filtration parameter acts injectively. Apply the three operator
+  identities above and then the cycle comparison from the entries.
+\end{proof}
+
 \subsection{Restriction to the real compact subgroup in C3}
 
 \begin{lemma}[Two sheets and the vacuum on the compact subgroup]

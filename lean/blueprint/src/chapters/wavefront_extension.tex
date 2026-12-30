@@ -351,6 +351,52 @@ The parabolic support inclusion remains a separate hypothesis.
 The proof uses no registration that already asserts boundedness
 of the induced representation.
 
+\section{Two proofs with different outstanding inputs}
+
+The theorem above is conditional.  Its target action is a variable.
+Smoothness, genuineness, a good filtration and a support inclusion give
+no identification of that action with the normalized induction.
+The proof in the library uses the two character inputs to compare the
+specified source and target.  The application to doubling below still
+passes both inputs.
+
+For the direct argument start with the compact-finite vectors of the
+actual normalized sections.  Write $X$ for the smaller module, $I$ for
+the induced one, $H$ for the compact Levi and $a$ for the split grading.
+Use $s=tz$ for the varying character and filtration parameters.
+On the two punctured axes of a common graded lattice $L$ one needs
+\[
+ (L/sL)[t^{-1}]\simeq I[t,t^{-1}],\qquad
+ (L/tL)[s^{-1}]\simeq
+   (\mathbb C[K]\otimes\operatorname{gr}X)^H[s,s^{-1}]
+\]
+with the coordinate action given by $\operatorname{Ad}(g)(sa+y)$.
+The second identity is an identity of modules with operators. Its
+set of closed points would lose the multiplicities. After removing
+the torsion on each axis the two specializations have the common class
+\[
+ [L/(s,t)L]-[(sL\cap tL)/stL].
+\]
+Theorem~\ref{thm:hw_cycle_of_line_actions} constructs the comparison
+given the indicated local action, compact blocks and symbol entries.
+The realization of all those data on the prescribed normalized sections
+and the identification of the full punctured symbol remain open.
+
+At a signed point of the top shape take powers of the orbit ideal
+before taking fibres. Theorem~\ref{thm:eigenflag_transverse_layer_rank}
+computes the rank of the transverse module from the free layers of
+the scalar quotient. Theorems~\ref{thm:eigenflag_symmetric_graph_slice}
+and~\ref{thm:eigenflag_graph_slice_rank} separate the quotient
+dimensions on the fixed graphs. It remains to construct the completed
+module from the punctured symbol, prove the required layer properties
+and identify each graph fibre with its signed source fibre.
+For a permitted diagram the desired coefficient is the source
+coefficient times the number of surviving graphs, including two
+in the exceptional cases. An excluded diagram contributes zero.
+The bound for the annihilator requires the additional comparison
+of bounds. None of these open comparisons is supplied by the
+geometric length of the closure ring alone.
+
 \section{Application to the doubling construction}
 
 On page 70, immediately after the decomposition of the doubled
@@ -5641,4 +5687,171 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   last term, apply this calculation at each step and add the ranks.
   The powers are descending even after restricting scalars,
   and the zeroth power gives $M$.
+\end{proof}
+
+\begin{theorem}[The module on the graph factors]
+  \label{thm:eigenflag_graph_fibre_dimension}
+  \lean{BMSZ.Orbit.Eigenflag.graph_projector_mul, BMSZ.Orbit.Eigenflag.graph_projector_sum, BMSZ.Orbit.Eigenflag.graph_coordinate_action}
+  \lean{BMSZ.Orbit.Eigenflag.graph_kernel_difference, BMSZ.Orbit.Eigenflag.graph_projector_tuple, BMSZ.Orbit.Eigenflag.graph_projector_injective}
+  \lean{BMSZ.Orbit.Eigenflag.graph_quotient_dimension, BMSZ.Orbit.Eigenflag.graph_product_dimension}
+  \lean{BMSZ.Orbit.Eigenflag.graph_factor_action, BMSZ.Orbit.Eigenflag.graph_decomposition, BMSZ.Orbit.Eigenflag.graph_fibre_dimension}
+  \leanok
+  Let a finite product of copies of a field $K$ act on a finite
+  dimensional $K$-space $M$ by an algebra homomorphism. Let $p_i$
+  denote the image of the $i$th coordinate idempotent. Then
+  \[
+    \dim_K M=\sum_i\dim_K M/(1-p_i)M.
+  \]
+  On the $i$th quotient the product acts through coordinate $i$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The projections are orthogonal and sum to the identity. The map
+  into the product of their images is injective by the sum relation,
+  and the sum of the inclusions gives a preimage of every tuple.
+  The kernel of $p_i$ equals the image of $1-p_i$. Multiplication
+  by a tuple followed by $p_i$ is multiplication by coordinate $i$
+  after projection. Apply the quotient isomorphism and add dimensions.
+  For the empty product the identity is zero.
+\end{proof}
+
+\begin{definition}[The action on the generic slice]
+  \label{def:eigenflag_graph_base_action}
+  \lean{BMSZ.Orbit.Eigenflag.graph_base_action}
+  \leanok
+  For an $R$-algebra $A$, an $A$-module $M$, a map from $R$
+  to a field $K$ and a $K$-algebra isomorphism
+  $e:K\otimes_R A\to K^I$, extend the multiplication operators
+  on $M$ to $K\otimes_R M$ and compose with $e^{-1}$.
+\end{definition}
+
+\begin{theorem}[Rank and coefficient action on the generic slice]
+  \label{thm:eigenflag_graph_slice_rank}
+  \lean{BMSZ.Orbit.Eigenflag.graph_base_action_tmul, BMSZ.Orbit.Eigenflag.graph_slice_action, BMSZ.Orbit.Eigenflag.graph_slice_rank}
+  \leanok
+  \uses{def:eigenflag_graph_base_action,thm:eigenflag_graph_fibre_dimension}
+  When $M$ is finite over $R$ and $I$ is finite, the dimension of
+  $K\otimes_R M$ is the sum of the dimensions of its graph quotients.
+  Each $a\in A$ acts on quotient $i$ by $e(1\otimes a)_i$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The extended operator of $e(1\otimes a)$ takes $c\otimes x$
+  to $c\otimes ax$. Apply the preceding product calculation and
+  use finite generation after scalar extension.
+\end{proof}
+
+\begin{definition}[Evaluation on the field-valued slice]
+  \label{def:eigenflag_graph_evaluation}
+  \lean{BMSZ.Orbit.Eigenflag.graph_evaluation}
+  \leanok
+  For an $R$-algebra map $v:A\to R^I$ and a field $K$ over $R$,
+  extend the evaluations to $K\otimes_R A\to K^I$ by $K$-linearity.
+\end{definition}
+
+\begin{theorem}[Base change with bounded kernel and cokernel]
+  \label{thm:eigenflag_graph_base_change}
+  \lean{BMSZ.Orbit.Eigenflag.scalar_kernel_vanish, BMSZ.Orbit.Eigenflag.scalar_coordinate_expansion}
+  \lean{BMSZ.Orbit.Eigenflag.scalar_expansion_image, BMSZ.Orbit.Eigenflag.scalar_expansion_cancel}
+  \lean{BMSZ.Orbit.Eigenflag.tensor_projector_expansion, BMSZ.Orbit.Eigenflag.tensor_projector_injective}
+  \lean{BMSZ.Orbit.Eigenflag.tensor_projector_surjective, BMSZ.Orbit.Eigenflag.scaled_single_image}
+  \lean{BMSZ.Orbit.Eigenflag.graph_evaluation_apply, BMSZ.Orbit.Eigenflag.graph_base_change}
+  \leanok
+  \uses{def:eigenflag_graph_evaluation}
+  Suppose $I$ is finite, $s\in R$ has nonzero image in $K$,
+  $\ker v$ is $s$-power torsion and $s^N R^I\subseteq v(A)$.
+  Evaluation is an algebra isomorphism and takes $1\otimes a$ to
+  the images of the coordinates of $v(a)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose $b_i$ over $s^N e_i$ for each coordinate vector $e_i$.
+  Then $s^N a-\sum_i v(a)_i b_i$ belongs to the kernel. Each
+  element of that kernel maps to zero in the tensor product since
+  a power of the invertible scalar annihilates it. Division by $s^N$
+  now expresses $1\otimes a$ in the normalized lifts of the $e_i$.
+  Tensor induction extends the expansion to every element.
+  Evaluation of the lifts recovers the $e_i$, which proves both
+  assertions even for $I$ empty.
+\end{proof}
+
+\begin{theorem}[Transverse slices of the completed Cartan equations]
+  \label{thm:eigenflag_symmetric_graph_slice}
+  \lean{BMSZ.Orbit.Eigenflag.cartan_base_change, BMSZ.Orbit.Eigenflag.symmetric_graph_slice}
+  \leanok
+  \uses{thm:eigenflag_symmetric_branches,thm:eigenflag_graph_base_change}
+  In the signed branch setting with $0<k$ and second column at most
+  $k$, let $J$ be the Cartan ideal of the completed image $A$.
+  Use the positive section of $R=\mathbb C[[s,w_+]]$ in $A$.
+  Over every field $K$ under $R$ in which $s$ survives, the algebra
+  $K\otimes_R(A/J)$ is a product of copies of $K$ indexed by the
+  fixed minimal primes of $A$. On each factor the map from $A$
+  is evaluation on the corresponding restricted graph.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The common section gives an $R$-algebra map from $A/J$ to the
+  product of the positive power series rings. Its kernel is killed by
+  $s^{2N}$ and its image contains the product multiplied by $s^N$
+  by the two integral bounds for the Cartan equations. Apply the
+  base change theorem. In particular the orbit parameters can all
+  be sent to zero without any flatness hypothesis on $K$.
+\end{proof}
+
+\begin{definition}[The two restrictions on the positive section]
+  \label{def:eigenflag_orbit_axes}
+  \lean{BMSZ.Orbit.Eigenflag.orbit_restriction, BMSZ.Orbit.Eigenflag.orbit_section, BMSZ.Orbit.Eigenflag.transverse_series}
+  \leanok
+  Write $R=\mathbb C[[s,w]]$ and $S=\mathbb C[[w]]$, with finitely
+  many orbit variables. Restriction $q:R\to S$ sets $s=0$.
+  Its section $g$ includes series in $w$. The transverse map sets
+  $w=0$ and passes to the fraction field of $\mathbb C[[s]]$.
+\end{definition}
+
+\begin{lemma}[The central kernel and the transverse field]
+  \label{lem:eigenflag_orbit_axes}
+  \lean{BMSZ.Orbit.Eigenflag.orbit_series_section, BMSZ.Orbit.Eigenflag.orbit_series_coordinate, BMSZ.Orbit.Eigenflag.orbit_series_composite}
+  \lean{BMSZ.Orbit.Eigenflag.orbit_series_kernel, BMSZ.Orbit.Eigenflag.series_scalar_jacobson, BMSZ.Orbit.Eigenflag.orbit_restriction_split, BMSZ.Orbit.Eigenflag.transverse_series_values}
+  \leanok
+  \uses{def:eigenflag_orbit_axes,lem:eigenflag_scalar_zero}
+  We have $qg=1$, $\ker q=(s)$ and $s$ is in the Jacobson
+  radical. The transverse map kills the orbit variables and sends
+  $s$ to a nonzero element. This includes the empty list of variables.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Test the composites on each variable. In the complete ring this
+  determines them on every series. The composite $gq$ keeps precisely
+  the terms of scalar degree zero. A variable has zero constant
+  coefficient in the local power series ring. On the transverse axis
+  the coefficient of degree one in the image of $s$ is one before
+  passing to fractions.
+\end{proof}
+
+\begin{theorem}[Rank from the actual central quotient]
+  \label{thm:eigenflag_transverse_layer_rank}
+  \lean{BMSZ.Orbit.Eigenflag.central_quotient_kernel, BMSZ.Orbit.Eigenflag.central_quotient_scalar, BMSZ.Orbit.Eigenflag.central_lift_basis}
+  \lean{BMSZ.Orbit.Eigenflag.central_scalar_action, BMSZ.Orbit.Eigenflag.central_layer_rank, BMSZ.Orbit.Eigenflag.transverse_layer_rank}
+  \leanok
+  \uses{lem:eigenflag_orbit_axes,lem:eigenflag_scalar_basis,thm:eigenflag_orbit_power_basis}
+  Let $M$ be a module over an $R$-algebra $A$, finite over $R$,
+  with the $S$-action given by the section and $s$ regular on $M$.
+  Put $C=M/sM$. For an ideal $J$ of $A$ suppose $J^nC=0$ and
+  the successive $S$-modules $J^iC/J^{i+1}C$ are free of ranks
+  $d_i$ for $0\le i<n$. Then
+  \[
+     \dim_{\mathbb C((s))}(\mathbb C((s))\otimes_R M)
+       =\sum_{i=0}^{n-1}d_i.
+  \]
+  The same formula holds over every field receiving a map from $R$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Since $r-gq(r)$ is divisible by $s$, the actual projection
+  $M\to C$ is semilinear over $q$. Split the exact sequences of
+  the powers successively over $S$ to obtain a basis of $C$.
+  Lift each basis vector through the quotient. The regular scalar
+  basis lemma gives a basis of $M$ whose reductions are the specified
+  vectors. Tensor this basis with the field. The freeness of the
+  individual layers remains a geometric hypothesis at this stage.
 \end{proof}
