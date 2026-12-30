@@ -5081,3 +5081,182 @@ $d(J)=\dim V(\operatorname{gr}J)$ in the PBW filtration.
   hence on the cyclic module. The ordinary trace of a power is
   the sum over that same eigenbasis, giving the stated normalization.
 \end{proof}
+
+\section{The diagonal trace at a singular weight}
+
+\begin{definition}[Differences and coroot product]
+  \label{def:st_weyl_difference}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.rootWord, BMSZ.Counting.Continuation.AV.Flag.Roots.wordMoment}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.corootProduct}
+  \leanok
+  For an ordered list of positive roots apply the differences
+  $[\nu]\mapsto[\nu]-[\nu-\alpha]$ to the point mass at $\nu$.
+  Take the $d$th moment by evaluating each resulting weight on
+  $H$ and raising the value to the power $d$. Write
+  $P(\nu)=\prod_{\alpha>0}\nu(\alpha^\vee)$ and $N=|\Phi^+|$.
+\end{definition}
+
+\begin{lemma}[The first denominator moment]
+  \label{lem:st_first_denominator}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.rootWord_apply, BMSZ.Counting.Continuation.AV.Flag.Roots.wordMoment_cons}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.wordMoment_shift, BMSZ.Counting.Continuation.AV.Flag.Roots.wordMoment_step}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.wordMoment_lower, BMSZ.Counting.Continuation.AV.Flag.Roots.wordMoment_first}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.altMoment_denominator, BMSZ.Counting.Continuation.AV.Flag.Roots.denominator_lower}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.denominator_first}
+  \leanok
+  For $d<N$ one has $A_d(\rho,H)=0$, and
+  $A_N(\rho,H)=N!\prod_{\alpha>0}\alpha(H)$.
+\end{lemma}
+\begin{proof}
+  \uses{def:st_weyl_difference,thm:st_weyl_formula}
+  \leanok
+  Use the trivial character in the finite denominator identity.
+  Removing a difference replaces $x^d$ by $x^d-(x-\alpha(H))^d$.
+  Its degree drops by at least one and the coefficient in degree
+  $d-1$ is $d\alpha(H)$ for $d>0$. Induct on the list, starting
+  with moment zero of a point mass equal to one.
+\end{proof}
+
+\begin{theorem}[Dimension and normalization]
+  \label{thm:st_trace_dimension}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.wsign_inv, BMSZ.Counting.Continuation.AV.Flag.Roots.orbit_dual_flip}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.coroot_cross, BMSZ.Counting.Continuation.AV.Flag.Roots.corootProduct_ne}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.altMoment_dual, BMSZ.Counting.Continuation.AV.Flag.Roots.denominator_regular}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.denominator_ratio, BMSZ.Counting.Continuation.AV.Flag.Roots.convolution_first}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.trace_dimension, BMSZ.Counting.Continuation.AV.Flag.Roots.centralMoment_zero}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.finite_dimension, BMSZ.Counting.Continuation.AV.Flag.Roots.finite_cross}
+  \leanok
+  For any finite-dimensional simple Verma quotient $E$ at a regular
+  shifted weight $\nu$ on the matrix flag,
+  $(\dim E)P(\rho)=P(\nu)$. In particular at all dominant integral
+  tests the normalized convolution multiplied by $P(\nu)$ equals
+  $P(\rho)A_d(\nu,H)$.
+\end{theorem}
+\begin{proof}
+  \uses{lem:st_first_denominator,thm:st_weyl_moment}
+  \leanok
+  Dualize by a nondegenerate invariant form. Inversion in the
+  Weyl group preserves the determinant sign and exchanges the
+  two weights in $A_d(\mu,\nu^\sharp)$. At $H=\rho^\sharp$
+  the first denominator moment is nonzero by regularity of $\rho$.
+  For each root the two functionals
+  $\mu\mapsto\alpha(\mu^\sharp)$ and $\mu\mapsto\mu(\alpha^\vee)$
+  are proportional, so
+  \[
+    A_N(\nu,\rho^\sharp)P(\rho)
+    =A_N(\rho,\rho^\sharp)P(\nu).
+  \]
+  The degree $N$ normalized convolution has just the denominator
+  moment times the value of the trace on one. Use the finite trace
+  formula and cancel that nonzero denominator moment.
+\end{proof}
+
+\begin{definition}[Polynomial restrictions]
+  \label{def:st_weight_lines}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.onWeightLines, BMSZ.Counting.Continuation.AV.Flag.Roots.lineMoment}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.wallOrder, BMSZ.Counting.Continuation.AV.Flag.Roots.residualProduct}
+  \lean{BMSZ.Theory.CentralTrace.weylEnumeration}
+  \leanok
+  A function on weights is polynomial on lines if each restriction
+  to $\eta+ty$ agrees with a polynomial in $t$. Write
+  $p_d(t)=A_d(\eta+t\rho,H)$, using the finite Weyl group
+  of the flag. Let $m$ count the positive coroots killed by $\eta$.
+  In $P(\eta+t\rho)$ replace the factors on these coroots by their
+  evaluations at $\rho$ to obtain $U(t)$.
+\end{definition}
+
+\begin{lemma}[Interpolation including central directions]
+  \label{lem:st_weight_interpolation}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.line_zero_nat, BMSZ.Counting.Continuation.AV.Flag.Roots.subgroup_interpolation}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.sum_integral, BMSZ.Counting.Continuation.AV.Flag.Roots.integral_span_all}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.eventually_dominant, BMSZ.Counting.Continuation.AV.Flag.Roots.dominant_interpolation}
+  \leanok
+  A function polynomial on lines that vanishes on the dominant
+  integral tests shifted by $\rho$ vanishes on the whole dual Cartan.
+\end{lemma}
+\begin{proof}
+  \uses{def:st_weight_lines}
+  \leanok
+  Add large nonnegative multiples of the sum of the positive roots
+  to an integral weight to obtain dominant tests. Infinitely many
+  zeros on that line give the vanishing at the original shift.
+  The sum of the Weyl translates of any weight pairs to zero with
+  every coroot by reflection, hence is integral. Each translate
+  differs from the original weight by an element of the root span.
+  As the roots are integral, integral weights span the dual Cartan.
+  Extend vanishing successively along integral directions by
+  one-variable interpolation. This also handles a torus.
+\end{proof}
+
+\begin{theorem}[The normalized alternant at every complex weight]
+  \label{thm:st_diagonal_alternant}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.product_lines, BMSZ.Counting.Continuation.AV.Flag.Roots.lineMoment_eval}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.central_lines, BMSZ.Counting.Continuation.AV.Flag.Roots.convolution_lines}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.all_cross, BMSZ.Counting.Continuation.AV.Flag.Roots.residual_nonzero}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.factor_product, BMSZ.Counting.Continuation.AV.Flag.Roots.coefficient_quotient}
+  \lean{BMSZ.Theory.CentralTrace.regular_alternant, BMSZ.Theory.CentralTrace.alternant_limit}
+  \lean{BMSZ.Theory.CentralTrace.diagonal_alternant}
+  \leanok
+  For every matrix flag, shifted weight $\eta$, Cartan element $H$
+  and $d\geq 0$ the coefficients of $p_d$ below $m$ vanish,
+  $U(0)\ne0$, and
+  \[
+    \sum_{k=0}^d \binom dk A_{d-k}(\rho,H)\tau_\eta(H^k)
+      =\frac{P(\rho)}{U(0)}[t^m]p_d(t).
+  \]
+\end{theorem}
+\begin{proof}
+  \uses{thm:st_trace_dimension,lem:st_weight_interpolation}
+  \leanok
+  Denote the left side by $C_d(\eta,H)$. A central projection of
+  $H^k$ is independent of the weight and its highest-line scalar is
+  polynomial on lines. The same holds for the other factors by their
+  finite formulas. Interpolation therefore gives
+  $P(\eta)C_d(\eta,H)=P(\rho)A_d(\eta,H)$ everywhere.
+  Substitute $\eta+t\rho$ and factor $P(\eta+t\rho)=t^m U(t)$.
+  Each factor of $U(0)$ is nonzero by construction or regularity
+  of $\rho$. Compare coefficients through degree $m$ and divide
+  by the nonzero constants. This works for $m=0$ and for empty
+  root sets.
+\end{proof}
+
+\begin{definition}[List coordinates for the trace]
+  \label{def:st_list_trace}
+  \lean{BMSZ.Theory.CentralTrace.linearCoordinate, BMSZ.Theory.CentralTrace.linearFunctional}
+  \lean{BMSZ.Theory.CentralTrace.listFormula}
+  \leanok
+  In type A use the diagonal matrix units and evaluate the doubled
+  list divided by two on the corresponding diagonal entries.
+  The list assertion combines normalization on the unit, vanishing
+  on the specified ideal and the diagonal identity in every degree.
+\end{definition}
+
+\begin{theorem}[The two list conventions]
+  \label{thm:st_list_trace}
+  \lean{BMSZ.Theory.CentralTrace.at_coordinate, BMSZ.Theory.CentralTrace.linear_entry_inj}
+  \lean{BMSZ.Theory.CentralTrace.linear_entry_positive, BMSZ.Theory.CentralTrace.linear_positive_entry}
+  \lean{BMSZ.Theory.CentralTrace.linear_entry_sum, BMSZ.Theory.CentralTrace.linear_matrix_rho}
+  \lean{BMSZ.Theory.CentralTrace.linear_relations, BMSZ.Theory.CentralTrace.linear_list_character}
+  \lean{BMSZ.Theory.CentralTrace.classical_list_character, BMSZ.Theory.CentralTrace.list_formula_of_character}
+  \lean{BMSZ.Theory.CentralTrace.linear_list_trace, BMSZ.Theory.CentralTrace.classical_list_trace}
+  \leanok
+  For a linear list of length $n$, or an admissible orthogonal or
+  symplectic size with list of length $\lfloor n/2\rfloor$, the
+  assertion holds for every proper stable ideal over the list kernel.
+  On the latter two families use the neutral functional.
+\end{theorem}
+\begin{proof}
+  \uses{def:st_list_trace,thm:st_diagonal_alternant,thm:st_trace_fixed}
+  \leanok
+  In type A the positive root of the upper entry $i<j$ is the
+  difference of its coordinate functionals. Conversely a nonzero
+  positive root vector has such an entry. Evaluation on the diagonal
+  matrix units recovers $i,j$. Counting both signs gives
+  $2\rho_i=n-1-2i$ with zero-based indices. Thus the shifted
+  relations are exactly the given Verma relations. For the two
+  skew families use uniqueness of the central character system on
+  the actual flag. Apply the preceding identity with these characters
+  and the existing vanishing theorem for the same ideal. In even
+  orthogonal type the stable vanishing theorem applies to either
+  extension of the fixed character.
+\end{proof}

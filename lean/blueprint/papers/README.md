@@ -65,6 +65,14 @@ The [GitHub issue index](issues.md) covers outstanding entries from both papers.
 
 The input codes HC, HOWE and DPS refer to real group structure and Harish-Chandra theory, Howe correspondence and degenerate principal series. CW, OSC, PAR and CLIFF denote the smooth representation category, oscillator representations, parabolic induction and Clifford theory. CELL, PRIM, FILT, BUNDLE, SV and AG refer to cells and counting, primitive ideals, good filtrations, homogeneous bundles, Schmid–Vilonen theory and algebraic geometry. MODEL denotes a concrete model still to construct. TYPEA and RF denote further results for type A and for general real forms. ABV and ROOT refer to parameter classification and root systems.
 
+For HOWE, first consult the [declarations used at each paper call](HOWE.md).
+The real graph and head theorems are proved. Entries about a given integral
+can also require nonvanishing, positivity or an independent cycle comparison.
+The unitary recursion in A-12.5 has its own [one-step inputs](../../CombUnipotent/Unitary/LiftInputs.lean).
+The [current deduction](../../CombUnipotent/Unitary/Construction.lean) still uses registered
+hypotheses. [AS7](ac/smooth.md#as7-applying-this-to-jams-122) gives the proof in prose
+for the corrected tensor action.
+
 ## Rebuilding the page index
 
 Run these commands from the Lean project. On the cluster use a Slurm node with the local toolchain available. Both extraction modes preserve page breaks. Keep only the first occurrence of each number and kind on a page. The program excludes four cross-page citations explicitly and checks agreement on order, kind and page. Review the mathematics entry by entry.
