@@ -77,4 +77,23 @@ theorem normalized_form_continuous {V : Type} [AddCommGroup V] [Module ℂ V] [T
   change Continuous (fun z : V × V ↦ ((c : ℂ)⁻¹) * B z.1 z.2)
   exact continuous_const.mul hB
 
+theorem ladder_factor_pos (p q k : ℕ) :
+    0 < ladderFactor p q (k + 1) := by
+  have hp : (p : ℝ) ≤ ((max p q : ℕ) : ℝ) := by
+    exact_mod_cast le_max_left p q
+  have hq : (q : ℝ) ≤ ((max p q : ℕ) : ℝ) := by
+    exact_mod_cast le_max_right p q
+  have hk : 0 < ((k + 1 : ℕ) : ℝ) := by positivity
+  unfold ladderFactor ladderWeight
+  apply mul_pos <;> linarith
+
+theorem lower_form_continuous {p q : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] [TopologicalSpace
+    V] (F : Fin p → Fin q → Module.End ℂ V) (B : Positive.Form V) (hF : ∀ i j, Continuous (F i j))
+    (hB : Continuous (fun z : V × V ↦ B z.1 z.2)) :
+    Continuous (fun z : V × V ↦ lowerForm F B z.1 z.2) := by
+  simp only [lowerForm, LinearMap.sum_apply, LinearMap.compl₂_apply, LinearMap.comp_apply]
+  refine continuous_finsetSum _ (fun i _ => ?_)
+  refine continuous_finsetSum _ (fun j _ => ?_)
+  exact hB.comp (((hF i j).comp continuous_fst).prodMk ((hF i j).comp continuous_snd))
+
 end BMSZ.Theory.Paper.JAMS.Minimal
