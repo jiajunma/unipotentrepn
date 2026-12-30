@@ -5582,3 +5582,31 @@ allows $r_i(P)\le r'_i$, including the boundary strata.
   one after localization. Index the coordinates by the pairs of
   a branch and a basis index, and count this finite set.
 \end{proof}
+
+
+\begin{lemma}[Lifting through a regular scalar]
+  \label{lem:eigenflag_scalar_basis}
+  \lean{BMSZ.Orbit.Eigenflag.surjective_mod_scalar, BMSZ.Orbit.Eigenflag.injective_mod_scalar, BMSZ.Orbit.Eigenflag.coordinates_multiple}
+  \lean{BMSZ.Orbit.Eigenflag.scalar_basis, BMSZ.Orbit.Eigenflag.scalar_basis_dimension}
+  \leanok
+  Let $M$ be a finite module over a commutative Noetherian ring $R$,
+  and let $s$ belong to an ideal contained in the Jacobson radical.
+  Suppose multiplication by $s$ on $M$ is injective.
+  Let $q:R\to S$ be onto with kernel $(s)$, and let
+  $M\to L$ be $q$-linear with kernel $sM$. Given a finite basis of $L$
+  over $S$ and lifts of all its members, these lifts form an $R$-basis
+  of $M$. For every field $K$ receiving $R$, the dimension of
+  $K\otimes_R M$ is the cardinality of the given basis.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Map a free module on the basis indices to the chosen lifts.
+  Reduce any vector of $M$, expand and lift the coefficients using $q$.
+  This gives generation modulo $s$, so Nakayama gives surjectivity.
+  Every relation reduces to zero in each coordinate by independence.
+  Divide the coordinates by $s$. The result is again a relation by
+  regularity on $M$. The kernel is finite by Noetherianity, hence
+  Nakayama applied to the kernel makes it zero. Transport the
+  coordinate basis and extend scalars. The same proof includes the
+  empty basis.
+\end{proof}

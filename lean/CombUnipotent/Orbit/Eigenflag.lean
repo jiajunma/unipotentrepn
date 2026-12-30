@@ -402,3 +402,8 @@ import CombUnipotent.Orbit.Eigenflag.LatticeProductLength
 import CombUnipotent.Orbit.Eigenflag.WeightedCoordinatesCard
 import CombUnipotent.Orbit.Eigenflag.ConstantCoordinatesCard
 import CombUnipotent.Orbit.Eigenflag.WeightedGraphLength
+import CombUnipotent.Orbit.Eigenflag.SurjectiveModScalar
+import CombUnipotent.Orbit.Eigenflag.InjectiveModScalar
+import CombUnipotent.Orbit.Eigenflag.CoordinatesMultiple
+import CombUnipotent.Orbit.Eigenflag.ScalarBasis
+import CombUnipotent.Orbit.Eigenflag.ScalarBasisDimension
