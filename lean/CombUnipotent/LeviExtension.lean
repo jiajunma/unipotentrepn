@@ -833,3 +833,7 @@ import CombUnipotent.LeviExtension.GeometricConjugationNilpotent
 import CombUnipotent.LeviExtension.GeometricResidualPullback
 import CombUnipotent.LeviExtension.GeometricResidualMiddle
 import CombUnipotent.LeviExtension.GeometricConjugationShape
+import CombUnipotent.LeviExtension.PairedWittShape
+import CombUnipotent.LeviExtension.WittFibreShape
+import CombUnipotent.LeviExtension.WittFibrePoint
+import CombUnipotent.LeviExtension.PuncturedWittPoint
