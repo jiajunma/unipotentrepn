@@ -530,3 +530,9 @@ import CombUnipotent.LeviExtension.StableFunctionGenerated
 import CombUnipotent.LeviExtension.StableFunctionEntry
 import CombUnipotent.LeviExtension.StableUnitParameter
 import CombUnipotent.LeviExtension.StableUnitEntry
+import CombUnipotent.LeviExtension.OrbitGradingLinear
+import CombUnipotent.LeviExtension.OrbitGradingValue
+import CombUnipotent.LeviExtension.OrbitGradingPoint
+import CombUnipotent.LeviExtension.OrbitGradingDifference
+import CombUnipotent.LeviExtension.OrbitGradingPure
+import CombUnipotent.LeviExtension.OrbitGradingOperator

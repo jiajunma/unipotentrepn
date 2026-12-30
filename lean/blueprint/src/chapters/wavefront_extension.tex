@@ -7084,3 +7084,27 @@ vacuum coordinate and its inverse.
   coordinates and the parameters. Both parameters act by the
   identity in the unit family.
 \end{proof}
+\begin{definition}[Orbit linear coordinates]
+  \label{def:levi_orbit_grading_linear}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.orbitGradingLinear}
+  \leanok
+  For $i=(v,w)$ put $l_i(T)=B_V(Tv,w)$, using the defining form.
+\end{definition}
+
+\begin{lemma}[The orbit equation as a coefficient operator]
+  \label{lem:levi_orbit_grading_operator}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.orbit_grading_value, BMSZ.Theory.LeviExtension.CompactBase.orbit_grading_point, BMSZ.Theory.LeviExtension.CompactBase.orbit_grading_difference, BMSZ.Theory.LeviExtension.CompactBase.orbit_grading_pure, BMSZ.Theory.LeviExtension.CompactBase.orbit_grading_operator}
+  \leanok
+  The orbit function for $i$ is $l_i(gag^{-1})$ and its value
+  at the identity is $l_i(a)$. In every complex $S$-module
+  with compatible scalar action, the $i$-coordinate of
+  $1_S\otimes gag^{-1}$ minus the scalar $l_i(a)$ acts by
+  the orbit entry difference.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The isometry identity moves the left $g$ across the pairing,
+  giving $B_V(ag^{-1}v,g^{-1}w)$. Set $g=1$ for the point
+  value. Reading a pure tensor gives $l_i(gag^{-1})1_S$,
+  which acts by its complex scalar. Subtraction gives the result.
+\end{proof}
