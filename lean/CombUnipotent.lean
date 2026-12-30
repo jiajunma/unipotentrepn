@@ -2521,6 +2521,12 @@ import CombUnipotent.Theory.JAMSFormRelations
 import CombUnipotent.Theory.JAMSFormVerma
 import CombUnipotent.Theory.JAMSFormScalar
 import CombUnipotent.Theory.JAMSFormAction
+import CombUnipotent.Theory.JAMSFormPiece
+import CombUnipotent.Theory.JAMSPieceCalculations
+import CombUnipotent.Theory.JAMSPieceCriterion
+import CombUnipotent.Theory.JAMSPieceCharacter
+import CombUnipotent.Theory.JAMSPieceUnitary
+import CombUnipotent.Theory.JAMSPieceReduction
 import CombUnipotent.Theory.JAMSSkewDifference
 import CombUnipotent.Theory.JAMSSlotMatrices
 import CombUnipotent.Theory.JAMSSlotProbes
@@ -2837,6 +2843,12 @@ import CombUnipotent.Theory.JAMSHighestVector
 import CombUnipotent.Theory.JAMSWeightSubspace
 import CombUnipotent.Theory.JAMSSpecialPiece
 import CombUnipotent.Theory.JAMSFiniteCriterion
+import CombUnipotent.Theory.JAMSLieSubquotient
+import CombUnipotent.Theory.JAMSSectionOperations
+import CombUnipotent.Theory.JAMSSectionGenerators
+import CombUnipotent.Theory.JAMSSectionDescent
+import CombUnipotent.Theory.JAMSSectionParameter
+import CombUnipotent.Theory.JAMSSectionSpecial
 import CombUnipotent.Theory.JAMSFiniteTypeAOperators
 import CombUnipotent.Theory.JAMSFiniteTypeACompact
 import CombUnipotent.Theory.JAMSLinearTypeAParameters
