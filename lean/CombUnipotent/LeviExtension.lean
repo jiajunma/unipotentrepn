@@ -325,3 +325,12 @@ import CombUnipotent.LeviExtension.CompactModelAction
 import CombUnipotent.LeviExtension.CompactModelRallis
 import CombUnipotent.LeviExtension.CompactModelFixed
 import CombUnipotent.LeviExtension.CompactModelRows
+import CombUnipotent.LeviExtension.PointPolynomial
+import CombUnipotent.LeviExtension.PointRows
+import CombUnipotent.LeviExtension.PointMap
+import CombUnipotent.LeviExtension.PointCoefficientZero
+import CombUnipotent.LeviExtension.PointReconstruction
+import CombUnipotent.LeviExtension.PointRelationsVanish
+import CombUnipotent.LeviExtension.PointKernel
+import CombUnipotent.LeviExtension.FiniteOnImage
+import CombUnipotent.LeviExtension.CycleOfEntries

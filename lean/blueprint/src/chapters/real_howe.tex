@@ -5662,6 +5662,53 @@ providing the individual powers at the prescribed parameter.
   Apply Theorem~\ref{thm:hw_total_witt}.
 \end{proof}
 
+\begin{lemma}[The symbol kernel on compact blocks]
+  \label{lem:hw_point_kernel}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.point_polynomial, BMSZ.Theory.LeviExtension.CompactLift.point_rows, BMSZ.Theory.LeviExtension.CompactLift.point_map}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.point_coefficient_zero, BMSZ.Theory.LeviExtension.CompactLift.point_reconstruction, BMSZ.Theory.LeviExtension.CompactLift.point_relations_vanish}
+  \lean{BMSZ.Theory.LeviExtension.CompactLift.point_rows_iff, BMSZ.Theory.LeviExtension.CompactLift.point_kernel}
+  \leanok
+  \uses{lem:hw_point_module}
+  Assume the compact blocks reconstruct each vector by a finite sum.
+  A vector belongs to $tY+(s-1)Y$ precisely when every projected
+  coordinate vanishes at $(0,1)$. Hence a linear map which takes
+  the parameter actions to zero and one and from which these values
+  can be read has kernel $tY+(s-1)Y$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A polynomial is its value plus $ta+(s-1)b$, by induction
+  using $ps=p+(s-1)p$. Apply this to each row, lift by the
+  polynomial block maps and sum the finite reconstruction.
+  Conversely both relations vanish in every projected coordinate.
+  The two specified scalar actions kill the relations under the map.
+\end{proof}
+
+\begin{theorem}[Specialization from the scaled derivative on regular functions]
+  \label{thm:hw_cycle_of_entries}
+  \lean{BMSZ.Theory.LeviExtension.Effective.finite_on_image, BMSZ.Theory.LeviExtension.LocalEvaluation.cycle_of_entries}
+  \leanok
+  \uses{lem:hw_point_kernel,thm:hw_unit_operators,thm:hw_cycle_of_symbol}
+  In the full local fibre theorem replace finiteness of the symbol
+  point by the following data. Use a finite source symbol on the
+  middle slice with nilpotent support. Take the preceding evaluation
+  into regular functions on the cover with values in this symbol.
+  Impose right covariance under a subgroup containing the real compact
+  Levi with injective operators. For every linear coordinate assume
+  one scaled Lie operator acts on these values by the sum of the split
+  coordinate and the embedded middle symbol of the unit operator theorem.
+  Then the full fibre has finite length and the same cycle comparison.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For each coordinate the indicated operator carries a preimage to
+  a preimage of the product. This makes the image a module over the
+  unit coordinate ring. Use the map onto this image with the kernel
+  just computed. Apply the unit operator theorem and then the full
+  local fibre theorem. The calculation requires no assertion that the
+  image exhausts the entire space of covariant functions.
+\end{proof}
+
 \subsection{Restriction to the real compact subgroup in C3}
 
 \begin{lemma}[Two sheets and the vacuum on the compact subgroup]
