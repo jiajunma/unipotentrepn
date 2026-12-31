@@ -1428,3 +1428,7 @@ import CombUnipotent.LeviExtension.WindowExactProjection
 import CombUnipotent.LeviExtension.WindowExactInjective
 import CombUnipotent.LeviExtension.WindowExactSurjective
 import CombUnipotent.LeviExtension.WindowExactIntertwine
+import CombUnipotent.LeviExtension.WindowExactRange
+import CombUnipotent.LeviExtension.WindowExactZero
+import CombUnipotent.LeviExtension.WindowExactKernel
+import CombUnipotent.LeviExtension.WindowExactExact

@@ -243,3 +243,14 @@ projections and the trace comparison on the specified standard modules.
   \leanok
   Let $bp$ and $cr$ be projections, with $pb=1$ and $rc=1$. If $i$ intertwines them, the induced map $i'=rib$ satisfies $ci'=ib$ by applying the intertwining to $b$ and $i'p=ri$ by composing with $r$. In particular $i'$ is injective when $i$ is, since $b$ is injective. If $i$ is onto, a preimage of $cy$ projects to a preimage of $y$. For operators with $gi=if$, the two identities give $(rgc)i'=rgib=rifb=i'(pfb)$. The operators need not preserve the projected spaces.
 \end{proof}
+
+\begin{lemma}[Exactness after projection]
+  \label{lem:levi_window_exact_exact}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.window_exact_range, BMSZ.Theory.LeviExtension.CompactBase.window_exact_zero, BMSZ.Theory.LeviExtension.CompactBase.window_exact_kernel, BMSZ.Theory.LeviExtension.CompactBase.window_exact_exact}
+  \leanok
+  Compatible split projections on the three terms of a short exact sequence induce a short exact sequence on their projected spaces.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $U\xrightarrow{i} V\xrightarrow{q} W$ exact at $V$ let $bp,cr,ds$ be compatible projections. If $y$ lies in the kernel of the projected $q'$, then $qcy=dq'y=0$. Write $cy=ix$ by exactness. Projecting gives $y=i'px$. Conversely $q'i'=sqci'=sqib=0$. Thus the kernel and image at the middle term agree. When $i$ is injective and $q$ is onto, their projected maps inherit these properties by the preceding calculation.
+\end{proof}
