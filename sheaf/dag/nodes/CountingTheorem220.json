@@ -1,0 +1,81 @@
+{
+  "id": "CountingTheorem220",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/mixed.md",
+  "statement": "C-2.20. For each of the six series and each relevant parabolic the normalized induction map on the prescribed pairs is a bijection. In every non-relevant case the packet is empty. The fixed-signature counts (a)–(d) follow.",
+  "stmt_deps": [
+    "CountingInducingData"
+  ],
+  "proof_deps": [
+    "CountingProposition95",
+    "CountingMixedSize",
+    "CountingOrdinaryPermutation",
+    "CountingProposition93",
+    "CountingStarInduction",
+    "CountingProposition219",
+    "JAMSTheorem52",
+    "IntegratePositivePair",
+    "CountingLemma92"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero.",
+    "issue": 783,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/mixed.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=11",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/mixed.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Label the inputs by the actual pair classes. The above\npermutation assigns exactly one output to each input and\nhas an inverse on the simple basis. Changing the adapted\nbasis inside a chosen plane acts on the factors by\nconjugation. Compact changes act by the compact action.\nOther inner changes act on the positive Hilbert realization\nand carry compact types to the conjugate compact model.\nIn detail, for an acting element $a$ this is\n$U(a)v$ with Lie action transported by $\\operatorname{Ad}(a)$\nand compact action by $aKa^{-1}$. Returning to the original\ncompact group uses the inverse transport. Thus a change of\ncoordinates introduces no new equivalence. In special even\ndimension with a nonzero remainder, an outer change of\nresidual coordinates also preserves the good class by A-5.2.\nWith zero remainder use the prescribed maximal component.\nFor a different conjugate flag choose a compact transporter\nas in S1. In the function model right translation of the\nargument by the transporter identifies the two covariances\nusing the transported Levi action, commuting with left\ntranslations. The root characters are unchanged under this\ntransport. This proves the same assertion for every relevant\nparabolic. Outside that range S1 proves emptiness.",
+      "uses": [
+        "CountingProposition95",
+        "CountingMixedSize",
+        "CountingOrdinaryPermutation",
+        "CountingProposition93",
+        "CountingStarInduction",
+        "CountingProposition219",
+        "JAMSTheorem52",
+        "IntegratePositivePair",
+        "CountingLemma92"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "This proves C-2.20, including the four counts after it.\nIn $B,D$ the count is the linear count times the good count\nunder the two signature inequalities, zero otherwise. In\n$C,M$ the count is that product without any signature\ninequality. In $C^*$ the linear count is one, leaving the\ngood count precisely under the two inequalities. In $D^*$\none similarly obtains the good count exactly on a relevant\nbranch and zero on the other one.",
+      "uses": [
+        "CountingProposition95",
+        "CountingMixedSize",
+        "CountingOrdinaryPermutation",
+        "CountingProposition93",
+        "CountingStarInduction",
+        "CountingProposition219",
+        "JAMSTheorem52",
+        "IntegratePositivePair",
+        "CountingLemma92"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

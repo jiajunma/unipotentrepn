@@ -1,0 +1,62 @@
+{
+  "id": "CountingNormalOrder",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_overlap.tex",
+  "statement": "For some orbit O and some j≥0 the leading normal term gives a nonzero P-map C_c^∞(O,D)→W continuous on each compact support.",
+  "stmt_deps": [
+    "CountingOverlapTest"
+  ],
+  "proof_deps": [
+    "CountingCommonMap",
+    "CountingDoubleFlag",
+    "PositiveFlagEvaluation"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero. For the split-axis and overlap assertions restrict to B,C,M,D. In D take positive residual dimension. A split-axis calculation requires a nonempty list, with a nonempty ambient split plane. The good factor may be a line or a space of dimension zero. Except in the final implications suppose there is a nonempty bad list and positive residual dimension. The inducing vectors on each good factor are the smooth vectors of the positive Hilbert action with its word seminorms.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_overlap.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_overlap.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Define support of $T$ by vanishing on sections supported\nin open sets, using finite partitions of unity on compact\nsupports. It is nonempty, closed and $P$-stable. Choose\nan orbit open in this support. Indeed the closure of\neach orbit is a union of orbits, and distinct locally\nclosed orbits cannot have the same closure since each\nwould be open dense there. Remove the closures of all\nother orbits of the support after choosing a maximal\none. On the resulting invariant open set $T$ is\nnonzero and supported on the single closed orbit $O$.\n\nIn charts the restriction to compactly supported tests\nhas some uniform finite order in the base variables.\nTo see this apply the continuous positive definite\nnorm on $W$ to $T$, and use continuity on the compact\nflag manifold. Finitely many section seminorms bound\nthis norm. They use a finite derivative bound and\nfinitely many fibre seminorms. Frame changes on smaller\ncharts preserve the derivative bound by the chain rule.\nThe norm separates points. Thus if a test vanishes\nwith all normal derivatives through that order on $O$,\nits image is zero. In local coordinates multiply it by\na cutoff equal to one near the orbit and supported\nwithin normal distance $2a$, with derivatives of order\n$i$ bounded by constants times $a^{-i}$. By Taylor's\nformula the differentiated products tend to zero\nin the controlling seminorms as $a$ tends to zero.\nTangential derivatives of zero normal jets still\nvanish. A finite partition on the test support gives\nthe assertion globally.",
+      "uses": [
+        "CountingCommonMap",
+        "CountingDoubleFlag",
+        "PositiveFlagEvaluation"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Choose the greatest $j$ for which $T$ is nonzero on\ntests vanishing to order at least $j$, meaning all jets\nof orders less than $j$ vanish along $O$. Then $T$\ninduces a nonzero continuous equivariant map from\ncompactly supported smooth sections over $O$ with fibre\n$$\n             D=\\mathcal E_x\\otimes\n                 \\operatorname{Sym}^j(\\mathcal N_x^*) ,\n                  \\qquad x\\in O ,                            \\tag{O4}\n$$\nwhere $\\mathcal N$ is the normal bundle. Indeed taking\nthe degree $j$ normal Taylor term is onto by extending\nhomogeneous polynomials with cutoffs in local coordinates\nand a partition of unity. These extensions are continuous\non tests with prescribed compact support. Their differences\nwith zero leading term are killed. Changing coordinates\nor frames acts by the tensor in (O4), since all terms\ninvolving lower derivatives vanish.\n\nIn the cutoff argument let $r$ bound the order of the controlling seminorms. After $a_0$ derivatives of the normal cutoff and $b$ other derivatives, $a_0+b\\le r$, the section factor in each fibre seminorm is $o(a^{r-b})$ uniformly on the support. This is Taylor with the continuous highest derivative and zero jets on a fixed compact set, also for the mixed tangential derivatives. Hence multiplication by $O(a^{-a_0})$ still gives zero in the limit. Compactly supported tests on the invariant open extend by zero to the original compact base. Thus the argument uses only its one finite order bound.",
+      "uses": [
+        "CountingCommonMap",
+        "CountingDoubleFlag",
+        "PositiveFlagEvaluation"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

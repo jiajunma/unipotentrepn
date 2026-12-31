@@ -1,0 +1,62 @@
+{
+  "id": "CountingJetPairing",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_overlap.tex",
+  "statement": "There is a nonzero continuous bilinear form L on D×W♮ satisfying (O5). Its integrated pairing against tests is (O6).",
+  "stmt_deps": [
+    "CountingOverlapTest"
+  ],
+  "proof_deps": [
+    "CountingVariableTest",
+    "CountingFrameRestriction",
+    "CountingDoubleFlag"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero. For the split-axis and overlap assertions restrict to B,C,M,D. In D take positive residual dimension. A split-axis calculation requires a nonempty list, with a nonempty ambient split plane. The good factor may be a line or a space of dimension zero. Except in the final implications suppose there is a nonempty bad list and positive residual dimension. The inducing vectors on each good factor are the smooth vectors of the positive Hilbert action with its word seminorms.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_overlap.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_overlap.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $H=P_x$ and write\n$\\delta_Q(h)=|\\det(\\operatorname{Ad}(h)|_{\\mathfrak q})|$\nfor $Q=P,H$. We show that (O4) yields a nonzero\ncontinuous bilinear form $L:D\\times W^\\natural\\to\\mathbf C$\nwith\n$$\n            L(hv,hw)=\\delta_H(h)\\delta_P(h)^{-1}L(v,w)\n                      \\quad(h\\in H).                        \\tag{O5}\n$$\nHere $W^\\natural$ uses the conjugate second good smooth\nrepresentation with the inverse scalar and half modulus,\nso the invariant positive form on the good factor\ngives an invariant bilinear pairing with $W$ separating\npoints. Its Hilbert norm below is the norm on the\nconjugate good Hilbert space.\n\nFor left Haar measures send a compactly supported smooth\n$D$-valued test $f$ on $P$ to the covariant function\n$$\n                    p\\longmapsto\\int_H h f(ph)\\,dh .\n$$\nIt has the required inverse covariance. It is onto the\nsection tests by using local sections of $P\\to O$,\na bump of integral one on $H$ and the inverse action of\n$h$ on the chosen fibre value. Compose with the leading\nmap to obtain a nonzero left-equivariant map $U$ on\nthese tests. We claim that\n$$\n           \\langle U(f),w\\rangle\n                =\\int_P L(f(p),p^{-1}w)\\,dp .                \\tag{O6}\n$$",
+      "uses": [
+        "CountingVariableTest",
+        "CountingFrameRestriction",
+        "CountingDoubleFlag"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For fixed $v,w$ the scalar distribution\n$$\n              a\\longmapsto [a v,p\\mapsto p w]\n$$\nis now left invariant. Thus it is a constant $L(v,w)$\ntimes left Haar measure, by the box argument in (S3).\nThis constant is continuous bilinear by using a single\ntest of integral one and smoothness of the orbit maps\non its support. Replacing $w$ by a variable $w_0(p)$\nin the second expression $p w_0(p)$ consequently\ngives the integral of $a(p)L(v,w_0(p))$, first for\nfinite sums by scalar compatibility and then by\nthe same density argument. Use $w_0(p)=p^{-1}w$\nand approximate $f$ by vector-valued finite sums.\nThis proves (O6), and nonvanishing follows since\nthe pairing separates points.\n\nFinally replace $f(p)$ by $h f(ph)$. In the initial\naveraging the change gives the factor $\\delta_H(h)$.\nIn (O6) the substitution $q=ph$ gives $\\delta_P(h)$\nand the integrand $L(h f(q),h q^{-1}w)$. These factors\nfollow by writing the differential of right translation\nin left frames as $\\operatorname{Ad}(h^{-1})$. Equality\non all scalar tests times $v$ gives equality of the\ncontinuous integrands, in particular at identity.\nThis proves (O5).",
+      "uses": [
+        "CountingVariableTest",
+        "CountingFrameRestriction",
+        "CountingDoubleFlag"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

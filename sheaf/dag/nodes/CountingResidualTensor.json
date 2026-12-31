@@ -1,0 +1,87 @@
+{
+  "id": "CountingResidualTensor",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_overlap.tex",
+  "statement": "The common factor gives a nonzero residual pair map N₁⊗Q→N₂ with Q finite dimensional, after transporting to the same compact models.",
+  "stmt_deps": [
+    "CountingOverlapTest"
+  ],
+  "proof_deps": [
+    "CountingNoCrossing",
+    "CountingJetPairing",
+    "CountingPositiveColumn",
+    "ACV1",
+    "ACC8m",
+    "JAMSTheorem52",
+    "IntegratePositivePair"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero. For the split-axis and overlap assertions restrict to B,C,M,D. In D take positive residual dimension. A split-axis calculation requires a nonempty list, with a nonempty ambient split plane. The good factor may be a line or a space of dimension zero. Except in the final implications suppose there is a nonempty bad list and positive residual dimension. The inducing vectors on each good factor are the smooth vectors of the positive Hilbert action with its word seminorms.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_overlap.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_overlap.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "The common summand $Z$ of (O3) is now the entire\nresidual space on both sides. Its isometry group\n(with determinant one if required) acts simultaneously\nin $H$, extended by identity on the other summands.\nIn the metaplectic case use the inverse image of this\ngroup with the common deck action, as in C1 and J5.\nThe two lifted residual actions agree up to transport\nof frames. On the connected symplectic group two\nlifts of a fixed conjugation can differ only by a\ncontinuous sign trivial at identity, and the central\nkernel is prescribed. In the full orthogonal case\na frame change is inner. For determinant one a possible\nouter reflection preserves the sets of signed top orbits\nby the extension in the positive column calculation. In odd dimension multiply a reflecting frame\nby the central negative identity. Thus supports may\nbe compared in one residual model. We can transport\nthe positive compact structure to that model, since\northogonal positive and negative frames, or symplectic\npaired compact frames, are carried to one another by\nisometries, correcting determinant by a compact\nreflection as necessary.",
+      "uses": [
+        "CountingNoCrossing",
+        "CountingJetPairing",
+        "CountingPositiveColumn",
+        "ACV1",
+        "ACC8m",
+        "JAMSTheorem52",
+        "IntegratePositivePair"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Restrict (O5) to this group. Both half moduli are\ntrivial there, and the scalar linear factors may be\ntaken at identity. The determinant ratio is trivial\nas well. Its differential is a trace on an invariant\nsubspace, hence zero on brackets. The skew algebra\nis spanned by brackets except for the orthogonal\nplane and the zero algebras: in orthogonal complex\ncoordinates use a third distinct index to bracket\nthe two skew matrix units, and in symplectic block\ncoordinates bracket with the split grading to get the\ntwo symmetric off-diagonal blocks, then bracket these\nto span the diagonal matrix block. In orthogonal\ndimension two one can instead use the full residual\nreflection, which preserves both flags and normalizes\ntheir stabilizer Lie algebras, negating the dilation\nletter. This also proves trace zero there. A positive\ncharacter trivial on the identity component is trivial\non the remaining finite component group. Equivalently\none can retain any residual character in the finite\ntensor in the following argument.",
+      "uses": [
+        "CountingNoCrossing",
+        "CountingJetPairing",
+        "CountingPositiveColumn",
+        "ACV1",
+        "ACC8m",
+        "JAMSTheorem52",
+        "IntegratePositivePair"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Put $Q=\\operatorname{Sym}^j(\\mathcal N_x^*)$ complexified.\nBy density the form in (O5) is still nonzero on\n$N_1\\otimes Q$ paired against the conjugate of $N_2$.\nIt gives a nonzero pair map\n$$\n                         N_1\\otimes Q\\longrightarrow N_2 .\n                                                               \\tag{O7}\n$$\nIndeed the compact-finite dual of the conjugate is\n$N_2$ by the given positive form, one finite isotypic\nspace at a time. A functional in a finite compact\nspan vanishes on all other types by averaging. The\nderived action agrees by differentiation of the\ninvariant pairing. The jet space is a finite pair\nmodule by the linear action on the normal quotient.\nAll these assertions retain the whole compact group.\n\nIn changing the compact model, a residual group element transports smooth vectors by its actual Hilbert action with its differentiable inverse. In detail, for an inner change by $g$ the pair of finite vectors for $gKg^{-1}$ is $U(g)N$ with its conjugated word action. Identify it with the original pair by $U(g)^{-1}$. A remaining orthogonal outer change can be chosen compact after this identification and acts by the extension of S2. Hence both transported supports are precisely the original sets in common coordinates. Compact-finite vectors are dense also on the smooth Hilbert vectors by V1 in the word topology. The product pairing with the finite-dimensional jet argument therefore restricts nontrivially.",
+      "uses": [
+        "CountingNoCrossing",
+        "CountingJetPairing",
+        "CountingPositiveColumn",
+        "ACV1",
+        "ACC8m",
+        "JAMSTheorem52",
+        "IntegratePositivePair"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

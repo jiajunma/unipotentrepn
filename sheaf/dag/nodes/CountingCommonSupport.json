@@ -1,0 +1,55 @@
+{
+  "id": "CountingCommonSupport",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_overlap.tex",
+  "statement": "The implication (O1) holds. Any two columns sharing a simple factor have equal sets of signed residual top orbits.",
+  "stmt_deps": [
+    "CountingOverlapTest"
+  ],
+  "proof_deps": [
+    "CountingPositiveColumn",
+    "CountingResidualTensor",
+    "CountingColumnSupport",
+    "ACB6"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero. For the split-axis and overlap assertions restrict to B,C,M,D. In D take positive residual dimension. A split-axis calculation requires a nonempty list, with a nonempty ambient split plane. The good factor may be a line or a space of dimension zero.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_overlap.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_overlap.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Write $R_c$ for the set of signed top orbits of the good\nfactor of column $c$. Our assertion in the ordinary cases is\n$$\n        [J_c:S][J_d:S]\\ne0\\quad\\Longrightarrow\\quad\n                            R_c=R_d .                         \\tag{O1}\n$$\n\nIt remains to prove (O1). With a zero residual space\nthere is only one prescribed residual datum, and with\nno bad heights (O1) is immediate.\n\nIn the remaining case apply the common-map, leading-jet and line-weight tests to get the map (O7) from the residual tensor calculation.\n\nBy simplicity the map is onto. By finite dimensional\nduality it also gives an injection\n$N_1\\to N_2\\otimes Q^*$, using the canonical identity\ntensor of $Q$. A finite tensor has exactly its original\nsymbol support when the finite factor is nonzero:\nuse the same good filtration tensored with that\nfactor. The second summand of the diagonal Lie action\nhas degree zero, so each leading letter acts on the\noriginal symbol alone. Use the quotient filtration\nfor the surjection and intersection filtration for\nthe injection. They are good by graded Noetherianity,\nand B6 gives independence of the filtration. The\nfirst map proves inclusion of the second support in\nthe first and the injection proves the reverse.\nIntersect with the signed top to obtain (O1).",
+      "uses": [
+        "CountingPositiveColumn",
+        "CountingResidualTensor",
+        "CountingColumnSupport",
+        "ACB6"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
