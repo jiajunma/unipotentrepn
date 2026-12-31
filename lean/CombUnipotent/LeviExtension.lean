@@ -1370,3 +1370,7 @@ import CombUnipotent.LeviExtension.WindowSimpleZero
 import CombUnipotent.LeviExtension.WindowSimpleEntry
 import CombUnipotent.LeviExtension.WindowSimpleDiagonal
 import CombUnipotent.LeviExtension.WindowSimpleCommutes
+import CombUnipotent.LeviExtension.WindowDensityProjection
+import CombUnipotent.LeviExtension.WindowDensitySingle
+import CombUnipotent.LeviExtension.WindowDensityAction
+import CombUnipotent.LeviExtension.WindowDensityIsolate

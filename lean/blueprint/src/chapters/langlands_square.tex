@@ -155,3 +155,14 @@ projections and the trace comparison on the specified standard modules.
   \leanok
   Let $A$ be a ring and $(V_i)$ a finite family of pairwise nonisomorphic simple left modules. A nonzero map between two simples is bijective, since its kernel is proper and its image nonzero. It therefore cannot connect distinct members. For an endomorphism $u$ of the product, compose with coordinate inclusion $i$ and projection $j$. The result is zero if $i\ne j$. Write a vector as the finite sum of its coordinate vectors and apply $u$ to see that the $j$th output only depends on the $j$th input. Thus projecting before or after $u$ has the same $j$th component and zero components elsewhere.
 \end{proof}
+
+\begin{lemma}[Density on the chosen finite sets]
+  \label{lem:levi_window_density_isolate}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.window_density_projection, BMSZ.Theory.LeviExtension.CompactBase.window_density_single, BMSZ.Theory.LeviExtension.CompactBase.window_density_action, BMSZ.Theory.LeviExtension.CompactBase.window_density_isolate}
+  \leanok
+  Given finite sets $S_i\subset V_i$ and an index $j$, one element of $A$ fixes $S_j$ pointwise and kills all $S_i$ for $i\ne j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each $i$ choose a finite subset $S_i$ of the possibly infinite dimensional module $V_i$. In the product take the union of their images under the coordinate inclusions. The product is semisimple, and the projection onto $j$ is linear over its endomorphism ring by the preceding commutation. Jacobson density gives a single element of $A$ agreeing with this projection on the finite union. Reading coordinate $i$ on the image of $S_i$ shows that it fixes $S_j$ and kills every $S_i$ with $i\ne j$.
+\end{proof}
