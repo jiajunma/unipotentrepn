@@ -1432,3 +1432,4 @@ import CombUnipotent.LeviExtension.WindowExactRange
 import CombUnipotent.LeviExtension.WindowExactZero
 import CombUnipotent.LeviExtension.WindowExactKernel
 import CombUnipotent.LeviExtension.WindowExactExact
+import CombUnipotent.LeviExtension.WindowExactTrace
