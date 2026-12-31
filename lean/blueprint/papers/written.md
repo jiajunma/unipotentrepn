@@ -6,14 +6,15 @@
 
 ## New written arguments
 
-[Read the four chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.
+[Read the five chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.
 
 | Start with | Argument | Remaining dependency |
 |---|---|---|
 | [Polynomial lines](../src/chapters/written_lines.tex) | Projectors, growth, rank one and the intrinsic least-degree type | Comparison with the special and Springer classifications |
 | [Tensor products](../src/chapters/written_cells.tex) | A faithful bimodule test, kernel estimate, cell comparison and weighted count | Passage from the specified pair category to the intended smooth categories and geometric labels |
 | [Moving planes](../src/chapters/written_planes.tex) | Relative plane test, adjacent ranks, repeated heights and entirely bad induction | General mixed induction still needs (P7) with distinct simple images or a direct lower argument |
-| [Marked Cartans](../src/chapters/written_cartans.tex) | Relevance, the revised C-6.11, parameter gluing and its inverse | Standard to simple comparison and induction on standard vectors |
+| [Marked Cartans](../src/chapters/written_cartans.tex) | Relevance, the revised C-6.11, parameter gluing and its inverse | Standard to simple comparison |
+| [Changing parabolics](../src/chapters/written_induction.tex) | Finite trace separation, a triangular change of variables and the induction square | Existence, normalization and spanning of the standard families |
 
 ## Find a proof
 
@@ -69,4 +70,4 @@ Every intervening difference in the second chain is effective and their sum is $
 
 Run `python3 tools/written_proofs.py` at the repository root. Use `--write` to refresh section pages and `--export FILE` for the reader data. The generator checks the chapter list, label destinations, declared dependencies and paper identifiers against [the concordance](entries.tsv), [the companion](ac/nodes.tsv) and [the graded comparison](ac_steps.tsv). Prerequisite issue links describe planned work. They are separate from proof dependencies. An absent dependency annotation gives no assurance of self-containment.
 
-The public snapshot includes 6,411 definition and statement labels from 681 chapter files and 14,131 declared dependency edges. The second graph contains 534 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.
+The public snapshot includes 6,411 definition and statement labels from 682 chapter files and 14,131 declared dependency edges. The second graph contains 534 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.
