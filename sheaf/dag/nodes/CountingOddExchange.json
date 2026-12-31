@@ -1,0 +1,78 @@
+{
+  "id": "CountingOddExchange",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/paintings.md §U9",
+  "statement": "In C,D changing any one primitive pair gives a fixed-signature bijection including the initial and final possible exchanges.",
+  "stmt_deps": [
+    "CountingPairPaintings"
+  ],
+  "proof_deps": [
+    "CountingEvenExchange",
+    "CountingPrimitiveLabels",
+    "CountingInnerExchange"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks.",
+    "issue": 784,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/paintings.md",
+      "papers/BMSZ_JEMS_correction.tex#L305",
+      "papers/BMSZ_JEMS_correction.tex#L361",
+      "papers/BMSZ_counting_D.tex#L426",
+      "lean/blueprint/src/chapters/selection.tex#L93",
+      "lean/blueprint/src/chapters/pair_shift.tex#L201",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=64"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/paintings.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Write $p_i$ for the left column heights. In $D$ put\n$q_i$ equal to the right height in column $i$ and use\n$t_i,u_i,v_i$ on the left as in U7 with $z_i=q_i$.\nIn $C$ put $q_i$ equal to the right height in column\n$i+1$, take $t_i$ to be the actual common dot height\nand use $u_i,v_i$ through $r,c$ on the left. In both\ndescriptions the full tests are\n$$\n q_i\\le t_i\\le u_i\\le v_i\\le p_i,\\qquad\n v_i-u_i,\\ p_i-v_i\\le1,\\qquad\n t_{i+1}\\le q_i,\\quad u_{i+1}\\le t_i,\\quad v_{i+1}\\le v_i .\n$$\nIn $C$ add $t_1\\le c_1(R)$. Indeed the one right strip\nthere requires exactly $q_i\\le t_i$ and $t_i$ bounded\nby the actual right height. In $D$ the right diagram\nconsists entirely of dots. This proves the equivalence\nby U7.",
+      "uses": [
+        "CountingEvenExchange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Except for the initial pair of $C$, the exchange of I3\ntakes $(q_i,p_{i+1})=(X,Y+1)$ to $(Y,X+1)$.\nThe preceding bound on $t_i$ is at least $X$, also at\nthe initial $C$ boundary just described. Moreover\n$n=p_i\\ge X+1$, $p_{i+2}\\le Y+1$, $q_{i+1}\\le Y$.\nThese follow by keeping the two half-row increments of\neach neighboring pair between its own extremes. They\ninclude the unpaired ends by I3. Put\n$$\n(t,u,v)=(t_i,u_i,v_i),\\quad\n(a,b,c)=(t_{i+1},u_{i+1},v_{i+1}),\\quad\n(a_2,d,e)=(t_{i+2},u_{i+2},v_{i+2}).\n$$\nThe inner constraints are precisely U8 with $q=q_i$,\n$p=p_{i+1},q_2=q_{i+1},p_2=p_{i+2}$. In addition we\nhave $q\\le t$ and the two couplings $b\\le t,\\ c\\le v$.\nIn the unselected case $X\\le t$ already implies both\ncouplings because $Y+1\\le X$. Apply U8 to the inner\nletters, leaving the outer ones fixed. The result is\nselected data with $X\\le t$ and the two couplings\ntemporarily omitted.",
+      "uses": [
+        "CountingPrimitiveLabels",
+        "CountingInnerExchange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is the bijection **from valid selected data to these\ntemporary data**. If $t\\ge X$, make no change. Otherwise\n$X-1\\le b\\le t<X$, so $b=t=X-1$ and $c=X$.\nSet $t$ to $X$. If $u\\ge X$, set $b=c=X+1$.\nIf $u<X$, we have $u=X-1$ and $v=X$ from\n$c\\le v\\le u+1$. Set $u=b=X,\\ c=X+1$.\nIn both cases the inner tests hold, since $a\\le Y$\nand $e\\le Y+1$. The outer increments are allowed and\n$v$ stays fixed. Every changed outer comparison with a\nprevious column has a bound at least $X$ as observed\nabove, including the previous $t$ when present. Thus\nall other comparisons survive. In the temporary data\nthe first change is detected by $b>t$, forcing\n$b=c=X+1,\\ t=X$. Failing that, $c>v$ forces\n$c=X+1,\\ v=u=t=b=X$. Restore $b=t=X-1,\\ c=X$ in\neither case, and restore $u=X-1$ only in the second.\nThe bounds $a\\le Y,\\ e\\le Y+1$ again give the inner\ntests, $t\\ge Y$ and both couplings now hold, and the\nrest are unchanged or relaxed. With neither failure the\nidentity applies. This verifies the two-sided correction.",
+      "uses": [
+        "CountingInnerExchange",
+        "CountingEvenExchange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The change preserves $u-2t+q+b+d-2a$ by addition of\nthe displayed increments. U8 preserves it as well.\nIn $D$ this is the whole varying part of\n$\\sum_j(q_j+u_j-2t_j)=\\#r-\\#s$, so the composition with\nthe inverse correction preserves the signature. In $C$\nthe size already fixes the signature, and its initial pair\nuses U8 alone with the actual right heights. This proves\nthe exchange at every position. The proof permits a zero\nfollowing column or a tailed next pair. In particular\nit does not assume the printed special-shape tail test\nfor a nonempty selection.",
+      "uses": [
+        "CountingInnerExchange",
+        "CountingEvenExchange"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

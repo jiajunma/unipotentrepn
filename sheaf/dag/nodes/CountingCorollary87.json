@@ -1,0 +1,73 @@
+{
+  "id": "CountingCorollary87",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/paintings.md §U5",
+  "statement": "C-8.7. The packet size is P_b P_g in the relevant range of the six rows and zero otherwise. The good and relevant entirely bad packets of the actual factor groups have sizes P_g and P_b.",
+  "stmt_deps": [
+    "CountingPairPaintings"
+  ],
+  "proof_deps": [
+    "CountingEquation72",
+    "CountingProposition83",
+    "CountingProposition86",
+    "CountingProposition219",
+    "CountingLemma63",
+    "CountingLemma66",
+    "CountingBadCoefficient",
+    "CountingGoodCoefficient"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks.",
+    "issue": 777,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/paintings.md",
+      "papers/BMSZ_JEMS_correction.tex#L305",
+      "papers/BMSZ_JEMS_correction.tex#L361",
+      "papers/BMSZ_counting_D.tex#L426",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=59"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/paintings.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Use N7–N8 with the primed pair\nspace, the prescribed analytic lattice, and the actual\nhalf-neutral point. In particular the genuine projection\ncommutes with the tensors, and the classical specialization\nhas already imposed multiplicity one for the retained wall\nlines. The maximal-ideal packet has size the sum of the\ncoherent multiplicities in (7.2). By I5 the support is\nexactly the distinct labels used in U4, with no stabilizer\nweight left. Therefore U4 proves\n$$\n \\#\\operatorname{Unip}_{\\check{\\mathcal O}}(G)\n     = P_b\\sum_{S\\subseteq\\operatorname{PP}_\\star(\\check{\\mathcal O}_g)}\n                       P_g(S)                                  \\tag{31}\n$$\nunder (6.17) and (6.18), except for the non-relevant\n$D^*$ case where the count is zero. This is C-8.7.\nWhen the dimension test fails there is no eligible\norientation by C-2.19 and T3 gives the empty packet even\nbefore a residual real form is chosen. Thus the zero\nconclusion applies in all non-relevant cases.",
+      "uses": [
+        "CountingEquation72",
+        "CountingProposition83",
+        "CountingProposition86",
+        "CountingProposition219",
+        "CountingLemma63"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In particular, at a relevant form the good packet size\nis exactly $P_g$ by taking the bad factor empty. The\nentirely bad count is $P_b$ with the appropriate relevant\norientation. To apply this also to the bad **group** of\n(6.19), recall that for $C,C^*$ this group is of type\n$D,D^*$ respectively and the bad diagrams are the same\neven-row diagrams. U2 gives identical letter sets in the\ntwo readings. The good residual of size zero contributes\none, in type $B$ with the sign of the designated line.\nAll these conclusions count simple admissible pairs with\ntheir full compact actions.",
+      "uses": [
+        "CountingLemma66",
+        "CountingBadCoefficient",
+        "CountingGoodCoefficient",
+        "CountingProposition86",
+        "CountingEquation72",
+        "CountingProposition83"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

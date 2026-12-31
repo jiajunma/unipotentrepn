@@ -1,0 +1,56 @@
+{
+  "id": "CountingProposition102",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/paintings.md §U10",
+  "statement": "C-10.2. For each fixed form in B,C,D,M every primitive selection gives the same number of paintings as the empty selection. The sum is 2 to the number of primitive pairs times the special count.",
+  "stmt_deps": [
+    "CountingPairPaintings"
+  ],
+  "proof_deps": [
+    "CountingEvenExchange",
+    "CountingOddExchange",
+    "CountingGoodCoefficient"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks.",
+    "issue": 784,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/paintings.md",
+      "papers/BMSZ_JEMS_correction.tex#L305",
+      "papers/BMSZ_JEMS_correction.tex#L361",
+      "papers/BMSZ_counting_D.tex#L426",
+      "lean/blueprint/src/chapters/selection.tex#L93",
+      "lean/blueprint/src/chapters/pair_shift.tex#L201",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=64"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/paintings.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Change the chosen pairs in increasing index order,\nrecomputing the neighbors in U9 at each step. The shape\nbounds used there hold for every intermediate selection.\nReversing the order and using each inverse gives the\ninverse map on the fixed form. Thus by U7–U9 the counts\nin $B,C,D,M$ are equal at every selection, including\nthe empty one. This proves C-10.2. There are exactly\n$2^{|\\operatorname{PP}_\\star|}$ selections by the independent\ntwo choices at each primitive pair, even in $M$ by the\nordered calculation of U3.",
+      "uses": [
+        "CountingEvenExchange",
+        "CountingOddExchange",
+        "CountingGoodCoefficient"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

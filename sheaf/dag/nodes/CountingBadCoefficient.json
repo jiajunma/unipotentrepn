@@ -1,0 +1,60 @@
+{
+  "id": "CountingBadCoefficient",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/paintings.md §U2",
+  "statement": "The actual bad coefficient of R6 equals P_b for B,M,C,D. For C*,D* it is one for the empty or type I parameter, zero for the opposite half.",
+  "stmt_deps": [
+    "CountingPairPaintings"
+  ],
+  "proof_deps": [
+    "CountingProposition81",
+    "CountingPairedStrips",
+    "CountingPrimitiveLabels",
+    "CountingDiagonalHalf",
+    "SignedPermutationLabels",
+    "JosephFiniteBlocks"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks.",
+    "issue": 776,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/paintings.md",
+      "papers/BMSZ_JEMS_correction.tex#L305",
+      "papers/BMSZ_JEMS_correction.tex#L361",
+      "papers/BMSZ_counting_D.tex#L426",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=58"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/paintings.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For $B,M$ the first line of R6 contributes the common diagram\nfollowed by two left rows of lengths $c,d$. The letter sets\nafter the dots are $(cd,\\varnothing)$. The equation\n$2t+c+d=n_b$ just totals the boxes. This gives\n$[\\tau_b:C_b]=P_b$ by U1.\n\nFor $C,D$ the target is a specified half on equal diagrams\nwhen $n_b>0$. Frobenius reciprocity for the restriction\nin R6 induces that half back to the full ordered diagonal\nby I4 and B3. Indeed restriction contains it once and the\nother half has the same dimension by odd conjugation.\nThus the induced space has exactly the dimension of the\nordered diagonal. The single trivial permutation block\ngives one row on each side, denoted $d$ on the left and\n$c$ on the right. The two rows have total size $a$.\nThis gives $P_b$ with letter sets $(d,c)$ for **either**\nchoice of half.\n\nFor $C^*,D^*$ there are only dots, so $P_b=1$. At positive\nrank I4 gives $[\\tau_b:C_b]=1$ for type I and zero for\ntype II. In particular inducing to the full signed group\nand then restricting here would insert the opposite half.\nAt zero each of the preceding three calculations uses a\nsingle empty diagram, one trivial representation and one\nempty painting.",
+      "uses": [
+        "CountingProposition81",
+        "CountingPairedStrips",
+        "CountingPrimitiveLabels",
+        "CountingDiagonalHalf",
+        "SignedPermutationLabels",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

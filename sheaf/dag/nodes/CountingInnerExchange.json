@@ -1,0 +1,59 @@
+{
+  "id": "CountingInnerExchange",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/paintings.md §U8",
+  "statement": "With heights X>Y≥0 and the following sizes at most Y+1,Y the inner C exchange is a bijection preserving the varying quantity q+b+d−2a.",
+  "stmt_deps": [
+    "CountingPairPaintings"
+  ],
+  "proof_deps": [
+    "CountingEvenExchange"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks.",
+    "issue": 784,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/paintings.md",
+      "papers/BMSZ_JEMS_correction.tex#L305",
+      "papers/BMSZ_JEMS_correction.tex#L361",
+      "papers/BMSZ_counting_D.tex#L426",
+      "lean/blueprint/src/chapters/selection.tex#L93",
+      "lean/blueprint/src/chapters/pair_shift.tex#L201",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=64"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/paintings.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Take integers $X>Y\\ge0$. A column pair with left height\n$p$ and right height $q$ in the $C$ alphabet has left\nheights $a,b,c$ through dots, $r,c$, and dot height $a$\non the right. In the following pair call the corresponding\nheights $a_2,d,e$ and the sizes $p_2,q_2$. Suppose\n$p_2\\le Y+1,\\ q_2\\le Y$. With everything in the following\npair except $d$ fixed, the tests involving these variables are\n$$\n\\begin{gathered}\n \\max(q_2,d)\\le a\\le\\min(q,b),\\qquad b\\le c\\le p,\\quad\n                  c-b,\\ p-c\\le1,\\quad c\\ge e,\\\\\n                  a_2\\le d\\le e,\\quad e-d\\le1 .\n\\end{gathered}\n$$\nThere is no test on $d$ from the next pair to its right,\nsince it is the dots $a_2$ that bound the next height\nthrough $r$. We give a bijection from $(p,q)=(Y+1,X)$\nto $(X+1,Y)$ preserving $q+b+d-2a$.\n\nIf $a\\le Y$, keep $a,d$ and add $X-Y$ to $b,c$.\nThis preserves the two last increments, leaves the\nbounds on $a,d$ valid and increases $c$. Otherwise\n$a=b=c=Y+1$. Use\n$$\n(a',b',c',d')=\n \\begin{cases}\n (Y,X,X,Y)   & d=Y+1,\\\\\n (Y,X-1,X,d) & d\\le Y .\n \\end{cases}\n$$\nIn the first case $e=Y+1$ and $a_2\\le q_2\\le Y$, so\nreducing $d$ is allowed. In both cases $e\\le Y+1\\le X$,\n$X-1\\ge Y$ and the new last increments have the required\nbounds. Direct substitution gives the claimed invariant\nin all three branches.",
+      "uses": [
+        "CountingEvenExchange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Conversely $b'\\ge X-1$, $c'\\ge X$. Subtracting $X-Y$\nfrom $b',c'$ can fail only at $b'-X+Y<a'$ or\n$c'-X+Y<e$. The first means $b'=X-1,\\ a'=Y$,\nforcing $c'=X$, the second exceptional image above.\nThe other failure requires $c'=X,\\ e=Y+1$, hence\n$d'=a'=Y$ and, if the first failure was absent, $b'=X$.\nThis is exactly the first exceptional image. In either\ncase restore $a=b=c=Y+1$, and restore $d=Y+1$ just\nin the first image. All displayed inequalities follow\nfrom $X\\ge Y+1$ and the given bounds on the next pair.\nThis proves mutual inversion including $Y=0$.",
+      "uses": [
+        "CountingEvenExchange"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

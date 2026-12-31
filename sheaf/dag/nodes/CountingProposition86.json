@@ -1,0 +1,78 @@
+{
+  "id": "CountingProposition86",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/paintings.md §U4",
+  "statement": "C-8.6. Under (6.17)–(6.18) the sum of coherent multiplicities of the distinct C-8.3 labels equals P_b P_g, except for non-relevant D* when it vanishes.",
+  "stmt_deps": [
+    "CountingPairPaintings"
+  ],
+  "proof_deps": [
+    "CountingCorollary615",
+    "CountingLemma66",
+    "CountingBadCoefficient",
+    "CountingGoodCoefficient",
+    "CountingDiagonalHalf",
+    "SignedPermutationLabels",
+    "JosephFiniteBlocks",
+    "CountingSplitSpaces",
+    "CountingProposition219",
+    "ACFC3"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks.",
+    "issue": 776,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/paintings.md",
+      "papers/BMSZ_JEMS_correction.tex#L305",
+      "papers/BMSZ_JEMS_correction.tex#L361",
+      "papers/BMSZ_counting_D.tex#L426",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=58"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/paintings.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "By T2 the integral group is $W_b\\times W'_g$. In all\nrows other than $C^*,D^*$, restrict the identity of T5\nto this group. The multiplicity of a tensor product of\nsimples in an external tensor product is the product of\nits two multiplicities, by decomposing the two factors\nover the complex numbers. U2 and U3 give $P_b P_g$ after\nsumming all distinct labels. This includes the metaplectic\nquotient. An extra extension of $U$ inside $W_\\Lambda$\nin the real orthogonal or symplectic calculation supplies\nno further terms, since T5 already identifies the entire\nrestriction to $U$.\n\nFor $C^*,D^*$ the integral group is $U$ itself. If the\nindex is two, decompose the induced module of T5 into\nits two coset spaces on restriction. The subgroup is\nnormal by its index. Thus the two spaces are the original\ntensor product and its conjugate by a representative\noutside $U$. For $C^*$ choose one sign inversion on the\nbad block, and for $D^*$ one on each block. These choices\nare possible respectively for $n_b>0$ and $n_b n_g>0$,\nprecisely the two index cases by T2. On the good label\nconjugation does nothing in $C^*$ and preserves its\nisomorphism class in $D^*$ by U3. On the bad label it\ninterchanges the two halves, exactly one of which occurs\nonce by U2. Thus the sum is again $P_b P_g$, independent\nof any auxiliary orientation. This calculation requires\nthe direct even induction of the bad module.",
+      "uses": [
+        "CountingCorollary615",
+        "CountingLemma66",
+        "CountingBadCoefficient",
+        "CountingGoodCoefficient",
+        "CountingDiagonalHalf",
+        "SignedPermutationLabels",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For index one and $n_b=0$ the result follows from U3\nalone. The only remaining case is $D^*$ with $n_b>0$ and\n$n_g=0$. Here the index is one and only type I contributes\nby U2. We check that this is the relevance test for the\n**specified** orbit. In a compatible half-frame, use the\npositive even bad row sizes $k_i$ with each pair counted\nonce. The shifted list from its plane has strings\n$\\rho_{k_i}$ by P11.\nThere are $n_b/2$ negative coordinates and no zero.\nThe central polynomial detecting the component is their\nproduct. The other component changes its sign while the\nabsolute values agree. Hence (8.4) selects the compatible\ncomponent just for type I. By T1 and C-2.19 only this\ncomponent contains a stable maximal null plane. Therefore\nthe non-relevant branch has coefficient zero. This proves\nC-8.6 in full.",
+      "uses": [
+        "CountingLemma66",
+        "CountingBadCoefficient",
+        "CountingGoodCoefficient",
+        "CountingSplitSpaces",
+        "CountingProposition219",
+        "ACFC3",
+        "CountingDiagonalHalf"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "CountingGoodCoefficient",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/paintings.md §U3",
+  "statement": "The ordered full terms in R7 count exactly P_g(S). At the actual integral group they give this coefficient in each row, adding the complementary ordered term in M precisely when the primitive set is nonempty. In particular the sum on the good side equals P_g.",
+  "stmt_deps": [
+    "CountingPairPaintings"
+  ],
+  "proof_deps": [
+    "CountingProposition82",
+    "CountingPairedStrips",
+    "CountingPrimitiveLabels",
+    "CountingLemma84",
+    "JosephFiniteBlocks"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks.",
+    "issue": 776,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/paintings.md",
+      "papers/BMSZ_JEMS_correction.tex#L305",
+      "papers/BMSZ_JEMS_correction.tex#L361",
+      "papers/BMSZ_counting_D.tex#L426",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=59"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/paintings.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "First work with full ordered labels and ordinary inductions\nto $B_{n_g}$. In $D$ remove the final restriction of R7 for\nthis calculation. In $D^*$ induce $C_g$ up to $B_{n_g}$,\nwhich has the same effect as changing the final target of\nevery induction in R7 by stages. In each row U1 gives the\nfollowing letters after the dots. Counts of letters in this\ntable refer to both diagrams together.\n\n| Row | Left | Right | Sizes from R7 |\n|---|---|---|---|\n| $B$ | $c$ | $s,r,d$ | $s,r$ give the two right columns and $a$ is the total number of $c,d$ |\n| $C$ | $r,c,d$ | $s$ | $a$ is the total number of $r,s$ and $c,d$ give the left rows |\n| $M$ | $s,c$ | $r,d$ | $a$ counts $s,r$ and $a'$ counts $c,d$ |\n| $C^*$ | none | $s,r$ | $s,r$ give the right columns |\n| $D$ | $s,r,c,d$ | none | $\\pi$ gives each of the two left columns and $1$ each of the two left rows |\n| $D^*$ | $s$ | $r$ | $a$ counts $s,r$ |\n\nFor example the two compact factors in $D$ contribute\npermutation signs and hence columns on the left. In\n$B,C^*$ the compact factors have signed determinants,\ngiving columns on the right. In the other three rows\nthe character on the permutation subgroup\n$\\mathfrak S_a$ is the ordinary sign and distributes a\ncolumn between the sides. These observations and the\nordinary trivial blocks exhaust the factors of R7.",
+      "uses": [
+        "CountingProposition82",
+        "CountingPairedStrips"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In $B$ the two residuals in R7 determine respectively the\npositive and negative label bits. Their sum is one.\nIn $B,D,C^*$ there are $2t$ dots and each $r$ contributes\ntwo to the positive index, each $s$ two to the negative\nindex, each $c,d$ one to each. Thus the corresponding R7\nconditions are exactly (2.17), using the doubled quaternionic\nindices in $C^*$. In the other three rows only total size\nis required. This proves that the coefficient of the chosen\nordered endpoint in these full modules is $P_g(S)$.\n\nWe now return to the actual good label. In $B,C,C^*$ this\nrequires no change. For $D$ of positive rank induce the\nlabel up from $D_{n_g}$ in the reciprocity test. By I6 this\nasks for both orders. In every possible chain the right\ndiagram consists of dots and must be contained in the left.\nBy I3 the left first column in the prescribed order is\nstrictly longer than the right. Thus the reverse order\ncontributes zero. In $D^*$ the restriction of the ordered\nlabel is irreducible by the same inequality. Testing this\nrestriction against $C_g$ is exactly the full test against\nits induction used above. This also shows that the good\nlabel of either orthogonal row is unchanged by any odd\nconjugation, because it extends to the full group.",
+      "uses": [
+        "CountingProposition82",
+        "CountingPrimitiveLabels",
+        "CountingLemma84",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In $M$ one must first restrict the module to $D_{n_g}$.\nWhen there is a primitive pair, I6 asks for both orders\nand these correspond to $S$ and its complement. Thus the\ncoefficient of the quotient label is $P_g(S)+P_g(S^c)$.\nWhen there is no such pair the selected half induces to\nthe single ordered diagonal and gives $P_g(\\varnothing)$.\nConsequently the sum over quotient labels is exactly $P_g$\nin each case. In all rows at zero rank the R7 term is\ntrivial and there is just the empty painting at the given\nform, including the required choice of zero line in $B$.",
+      "uses": [
+        "CountingLemma84",
+        "CountingPrimitiveLabels",
+        "CountingProposition82"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

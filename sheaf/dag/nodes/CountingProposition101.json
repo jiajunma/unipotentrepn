@@ -1,0 +1,50 @@
+{
+  "id": "CountingProposition101",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/paintings.md §U6",
+  "statement": "C-10.1. In the two quaternionic rows any painting implies no balanced pair and the empty selection. Thus P_g=P_g(∅).",
+  "stmt_deps": [
+    "CountingPairPaintings"
+  ],
+  "proof_deps": [
+    "CountingPrimitiveLabels"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks.",
+    "issue": 784,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/paintings.md",
+      "papers/BMSZ_JEMS_correction.tex#L305",
+      "papers/BMSZ_JEMS_correction.tex#L361",
+      "papers/BMSZ_counting_D.tex#L426",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/paintings.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For $C^*$ the left diagram is dotted, so every left\nheight is at most the corresponding right height. For\n$D^*$ the only other allowed left letter is $s$, at most\nonce per row. Thus the left height at $i+1$ is at most\nthe dot height at $i$, hence at most the right height\nthere. By I3 in either comparison the two heights on a\nfull unselected pair of rows $2X+1,2Y+1$ are $Y+1,X$,\nand on a selected pair they are $X+1,Y$. Therefore neither\na balanced positive pair nor a selected pair permits a\npainting. Vacant and tailed pairs are neither balanced\nnor selected. This proves C-10.1 and hence $P_g=P_g(\\varnothing)$\nalso when the special count vanishes.",
+      "uses": [
+        "CountingPrimitiveLabels"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

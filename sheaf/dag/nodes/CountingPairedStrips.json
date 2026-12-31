@@ -1,0 +1,74 @@
+{
+  "id": "CountingPairedStrips",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/paintings.md §U1",
+  "statement": "Ordinary signed block induction acts separately on the two colors. The corrected rules of (8.16) give one common dotted diagram followed by the specified horizontal and vertical strips. Chains at an ordered endpoint are counted once per painting.",
+  "stmt_deps": [
+    "CountingPairPaintings"
+  ],
+  "proof_deps": [
+    "SignedPermutationLabels",
+    "JosephFiniteBlocks",
+    "SymmetricSignBlocks",
+    "CountingDiagonalHalf",
+    "SommersOneBox"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks.",
+    "issue": 776,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/paintings.md",
+      "papers/BMSZ_JEMS_correction.tex#L305",
+      "papers/BMSZ_JEMS_correction.tex#L361",
+      "papers/BMSZ_counting_D.tex#L426",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=58"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/paintings.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For representations of signed groups use the product given\nby inducing their external tensor product from disjoint blocks.\nFor ordered labels this is ordinary symmetric group induction\non the left diagrams and on the right diagrams independently.\nTo see it, take the eigenspace of the coordinate signs for\na fixed subset $A$ of negative letters. An inducing coset is\na decomposition into the specified labeled blocks. Only\ndecompositions meeting $A$ in the prescribed right sizes\ncontribute. The stabilizer of $A$ permutes these decompositions\ntransitively. At one of them its intersection with the block\ngroup is exactly the two Young subgroups on $A^c,A$.\nOn this intersection the fiber is the external product of\nthe indicated Specht representations. Translating the fiber\ngives the two claimed induction spaces. Extracting a simple\nby its subset space is valid by B3.\nIn particular there is no coefficient counting the choices\nof actual subsets. This argument applies to any number of\nblocks including empty ones.",
+      "uses": [
+        "SignedPermutationLabels",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The trivial character of $B_h$ places a row of size $h$\non the left, $\\epsilon$ places it on the right. Twisting\nthese by $\\pi$ gives the corresponding columns, so $\\det$\nplaces a column on the right. Induction of the trivial or\nthe sign character from $\\mathfrak S_h$ to $B_h$ instead\ngives all divisions of $h$ into left and right rows or left\nand right columns respectively, once each. Indeed restriction\nof $E(L,R)$ to permutations is the induction from the two\npermutation groups of the Specht factors, by the transitive\nsubset description. Frobenius reciprocity tests the trivial\nor sign character on each factor separately. These are the\nlast two rules of (8.16). The paired rule is\nI4, with the indicated\nembedding for direct even induction.",
+      "uses": [
+        "SignedPermutationLabels",
+        "SymmetricSignBlocks",
+        "JosephFiniteBlocks",
+        "CountingDiagonalHalf"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Induction in stages follows by multiplying group-algebra\nfactors in the tensor product, with inverse inserting the\nidentity. Changing the order of blocks and transporting the\ncharacters gives an isomorphic induction by the block\npermutation. Thus place the paired block first and add the\nother strips in letter order. By the strip rule\neach row gives a horizontal strip, at most one box per\ncolumn, each column a vertical strip, at most one per row.\nEach step has multiplicity one at every permissible endpoint.\nDistributing the direct sums at successive steps counts\nthe chains. The initial ordered diagrams are $(\\sigma,\\sigma)$\nby I4, giving the common dots. Recording the added boxes gives\nexactly C-2.8 on each side. Conversely taking the successive\nletter prefixes of a painting recovers all intermediate\ndiagrams and the two sizes at each divided block. Missing\nletters give empty strips. A block divided between two\ndifferent letters on opposite sides may be processed in\neither relative order there, since the two operations are\nindependent. The inverse thus recovers each **labeled** tuple\nonce even when two block sizes coincide.",
+      "uses": [
+        "SommersOneBox",
+        "CountingDiagonalHalf",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

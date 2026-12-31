@@ -1,0 +1,59 @@
+{
+  "id": "CountingEvenExchange",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/paintings.md §U7",
+  "statement": "The interval tests of U7 are equivalent to the painting conditions. In B for each label and in M the column exchanges give fixed-signature bijections for all primitive selections, including a terminal pair ending in zero.",
+  "stmt_deps": [
+    "CountingPairPaintings"
+  ],
+  "proof_deps": [
+    "CountingPrimitiveLabels"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks.",
+    "issue": 784,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/paintings.md",
+      "papers/BMSZ_JEMS_correction.tex#L305",
+      "papers/BMSZ_JEMS_correction.tex#L361",
+      "papers/BMSZ_counting_D.tex#L426",
+      "lean/blueprint/src/chapters/selection.tex#L93",
+      "lean/blueprint/src/chapters/pair_shift.tex#L201",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=64"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/paintings.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For a column of height $n$ write $z,t,u,v$ for the\ncumulative heights through $\\bullet,s,r,c$. The exact\ntests for a painting are\n$$\n\\begin{gathered}\n 0\\le z\\le t\\le u\\le v\\le n,\\qquad v-u,\\ n-v\\le1,\\\\\n t_{\\rm next}\\le z,\\qquad u_{\\rm next}\\le t,\\qquad\n v_{\\rm next}\\le v .\n\\end{gathered}\n$$\nApply them on each side, with forbidden increments zero\nand common $z$. Indeed in every row a box through $s$\nhas only dots strictly to its left, and a box through $r$\nonly letters through $s$ there, by the order and the two\nuniqueness tests. These adjacent inequalities imply weak\ndecrease of every prefix height and preclude equal $s$ or\nequal $r$ anywhere twice in one row. The last two increments\nexpress exactly column uniqueness for $c,d$. Filling the\nintervals gives the inverse. Pad by zero columns.\n\nHere and below we use the column exchanges\nto compare the counts, so the proof does not need to\niterate a recurrence at a selected first pair.\nFor $M$, exchange the columns of the two diagrams at\neach chosen pair index of I3, interchanging $s,r$ and\n$c,d$ as alphabet names on those columns. The dot heights\nare fixed. The middle cumulative heights on both sides\nlie between the same dot height and the preceding dot\nheight, with no upper constraint from a preceding column\nat the first index. The last increments are at most one.\nTogether with the prescribed decreasing final heights of\nI3 these are exactly the tests above for the alphabets\n$(sc,rd)$ after the dots. The map is an involution between\nthe two shape choices, preserving total size.",
+      "uses": [
+        "CountingPrimitiveLabels"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In $B$ let $p_i,q_i$ be the left and right heights. Write\n$z_i$ for the common dot height and $t_i,u_i$ for the right\nheights through $s,r$. The remaining tests are\n$$\n 0\\le p_i-z_i,\\ q_i-u_i\\le1,\\qquad\n t_{i+1}\\le z_i,u_{i+1}\\le t_i,\\qquad t_1\\le u_1 ,\n$$\nwhere each middle variable lies in the specified interval\nand both differences are between zero and one. All heights\nare nonnegative. At the chosen indices interchange $p_i,q_{i+1}$\nand also $z_i,u_{i+1}$, fixing the $t$'s and $u_1$.\nThese are disjoint interchanges of quantities with identical\nconstraints. They give exactly the shape change of I3 and\npreserve $\\sum_i(z_i+u_i-2t_i)=\\#r-\\#s$ on the right.\nThis proves signature preservation for each label separately,\nsince total size and the label bit are unchanged. In both\neven-row arguments a pair ending in zero works by the\nsame tests with an empty column. Nothing is chosen from\nan infinite zero tail.",
+      "uses": [
+        "CountingPrimitiveLabels"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
