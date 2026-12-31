@@ -1440,3 +1440,4 @@ import CombUnipotent.LeviExtension.WindowAlgebraAction
 import CombUnipotent.LeviExtension.WindowAlgebraMultiply
 import CombUnipotent.LeviExtension.WindowAlgebraOne
 import CombUnipotent.LeviExtension.WindowAlgebraSpan
+import CombUnipotent.LeviExtension.WindowWordSpan
