@@ -1795,3 +1795,6 @@ import CombUnipotent.LeviExtension.PencilFibreGrading
 import CombUnipotent.LeviExtension.PencilFibreSource
 import CombUnipotent.LeviExtension.PencilFibreTarget
 import CombUnipotent.LeviExtension.PencilFibreDimension
+import CombUnipotent.LeviExtension.PencilFibreZero
+import CombUnipotent.LeviExtension.PencilFibreAmbient
+import CombUnipotent.LeviExtension.PencilFibreFormula
