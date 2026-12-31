@@ -1,0 +1,144 @@
+\chapter{A single lattice for the signed coefficients}
+\label{chap:signed_lattice}
+
+We work with the polynomial chart, its time variable $t$ and the module of Laurent
+covariants used in JAMS 9.5 and 10.5. The orbit index, the cover and the middle
+coefficient module are fixed throughout a comparison. The lattice is chosen before
+the signed point.
+
+\begin{lemma}[A stable enlargement of a lattice]
+  \label{lem:sl_hull}
+  \lean{BMSZ.Theory.LeviExtension.Effective.lattice_hull_action, BMSZ.Theory.LeviExtension.Effective.lattice_hull_extend, BMSZ.Theory.LeviExtension.Effective.lattice_hull_finite}
+  \lean{BMSZ.Theory.LeviExtension.Effective.lattice_hull_formula, BMSZ.Theory.LeviExtension.Effective.lattice_hull_point, BMSZ.Theory.LeviExtension.Effective.lattice_hull_power}
+  \lean{BMSZ.Theory.LeviExtension.Effective.lattice_hull_scalar, BMSZ.Theory.LeviExtension.Effective.lattice_hull_sum, BMSZ.Theory.LeviExtension.Effective.lattice_hull_transfer}
+  \leanok
+  Suppose a complex vector space with an $A$-module structure has a right action by
+  complex linear operators, with finite dimensional orbit spans. Assume each complex
+  scalar acts by some element of $A$ and that translation through each $A$-scalar is
+  given by an $A$-scalar independent of the vector. A finite $A$-submodule whose
+  inclusion is localization at the powers of $t$ lies in a finite stable one with
+  the same localization.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose finite module generators. Take the sum of the $A$-spans of their orbit
+  spans. Finite complex bases of the latter suffice as module generators because
+  complex scalars act through $A$. The identity puts the original generators in the
+  sum. Translation through a scalar and composition in the right action preserve it.
+  The denominator property persists on enlargement inside the localized module, and
+  the ambient action of each denominator stays invertible. The inclusion gives the
+  required injectivity test.
+\end{proof}
+
+\begin{proposition}[A common regular lattice for the covariants]
+  \label{prop:sl_regular}
+  \lean{BMSZ.Theory.LeviExtension.Effective.lattice_translate_entry, BMSZ.Theory.LeviExtension.Effective.lattice_translate_equation, BMSZ.Theory.LeviExtension.Effective.lattice_translate_image}
+  \lean{BMSZ.Theory.LeviExtension.Effective.lattice_translate_linear, BMSZ.Theory.LeviExtension.Effective.lattice_translate_transfer, BMSZ.Theory.LeviExtension.Effective.lattice_translate_variable}
+  \lean{BMSZ.Theory.LeviExtension.Effective.lattice_orbit_scalar, BMSZ.Theory.LeviExtension.Effective.lattice_orbit_transfer, BMSZ.Theory.LeviExtension.Effective.lattice_orbit_finite}
+  \lean{BMSZ.Theory.LeviExtension.Effective.lattice_orbit_unit, BMSZ.Theory.LeviExtension.Effective.lattice_orbit_mul, BMSZ.Theory.LeviExtension.Effective.lattice_orbit_value}
+  \lean{BMSZ.Theory.LeviExtension.Effective.lattice_orbit_extend, BMSZ.Theory.LeviExtension.CompactBase.lattice_orbit_regular}
+  \leanok
+  \uses{lem:sl_hull}
+  Assume the finite middle coefficient module satisfies the prescribed annihilator
+  bound, slice condition and nilpotent support. Use the classical cover, a subgroup
+  of the Levi containing its full real compact part, and the stated covariance on
+  linear polynomial generators. There is a finite polynomial lattice in the Laurent
+  covariants, stable under translation, which localizes to the whole module.
+  Multiplication by time remains injective on its extension to each indicated
+  completed fixed chart.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Compute translation on matrix entries and the time coordinate. Extend the
+  resulting linear substitutions to all polynomials. They transport the scalar
+  action on regular functions. Regularity gives finite dimensional spans for
+  translations of individual vectors, and evaluation gives the unit and
+  multiplication laws. Apply the stable enlargement to the finite lattice supplied
+  by the parameter calculation. The regularity comparison for the covariant module
+  applies to this enlarged lattice at every point.
+\end{proof}
+
+\begin{definition}[The reduced support ideal]
+  \label{def:sl_support}
+  \lean{BMSZ.Theory.LeviExtension.Effective.layerSupportIdeal}
+  \leanok
+  For a column list $y$ take the intersection of the evaluation kernels at all
+  points $(A,0)$ of the chart with $A$ in the symmetric space and satisfying the
+  orbit closure bounds for $y$. Denote this ideal by $J_y$.
+\end{definition}
+
+\begin{lemma}[A power bound before choosing generators]
+  \label{lem:sl_kernel}
+  \lean{BMSZ.Theory.LeviExtension.Effective.layer_support_shift, BMSZ.Theory.LeviExtension.Effective.layer_support_parameter, BMSZ.Theory.LeviExtension.Effective.layer_support_point}
+  \lean{BMSZ.Theory.LeviExtension.Effective.layer_support_fixed, BMSZ.Theory.LeviExtension.Effective.layer_support_image, BMSZ.Theory.LeviExtension.Effective.layer_support_bound}
+  \lean{BMSZ.Theory.LeviExtension.Effective.layer_support_kernel, BMSZ.Theory.LeviExtension.Effective.layer_support_reduced, BMSZ.Theory.LeviExtension.Effective.layer_support_nilpotent}
+  \lean{BMSZ.Theory.LeviExtension.Effective.layer_support_power, BMSZ.Theory.LeviExtension.Effective.uniform_image, BMSZ.Theory.LeviExtension.Effective.uniform_fixed}
+  \lean{BMSZ.Theory.LeviExtension.Effective.uniform_kernel, BMSZ.Theory.LeviExtension.Effective.uniform_columns, BMSZ.Theory.LeviExtension.Effective.uniform_double}
+  \lean{BMSZ.Theory.LeviExtension.Effective.uniform_positive, BMSZ.Theory.LeviExtension.Effective.uniform_exponent, BMSZ.Theory.LeviExtension.Effective.uniform_family}
+  \leanok
+  \uses{def:sl_support}
+  At a fitted point assume the translated image equations and the inverse translates
+  of the fixed equations belong to an ideal $H$. Under the partition and form
+  hypotheses for the induced columns $y$, some positive power of $J_y$ lies in
+  $H+(t)$. The Laurent action kernel satisfies these conditions for the indicated
+  doubled rows. For finitely many such containments one can increase the exponents
+  to a common bound.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A complex point annihilating $H+(t)$ has time zero. Undo the centering and use the
+  fixed equations to put the matrix in the symmetric space. The image equations
+  imply the required rank bounds on its powers, so the point kills $J_y$. The
+  radical criterion over the complex numbers gives $J_y\subseteq\sqrt{H+(t)}$.
+  Finite generation supplies a power. For the Laurent action use the chart equations
+  and the identification of the doubled columns, including the exceptional
+  contribution, and the sign of the dual row. Increasing the exponent preserves
+  containment. Take the finite supremum, increasing it to a positive integer if
+  needed.
+\end{proof}
+
+\begin{lemma}[Reduction after extension of scalars]
+  \label{lem:sl_tensor}
+  \lean{BMSZ.Theory.LeviExtension.Effective.lattice_tensor_formula, BMSZ.Theory.LeviExtension.Effective.lattice_tensor_parameter, BMSZ.Theory.LeviExtension.Effective.lattice_tensor_power}
+  \lean{BMSZ.Theory.LeviExtension.Effective.lattice_tensor_quotient, BMSZ.Theory.LeviExtension.Effective.lattice_tensor_scalar, BMSZ.Theory.LeviExtension.Effective.lattice_tensor_transfer}
+  \lean{BMSZ.Theory.LeviExtension.Effective.uniform_submodule, BMSZ.Theory.LeviExtension.Effective.uniform_special, BMSZ.Theory.LeviExtension.Effective.uniform_coordinate}
+  \lean{BMSZ.Theory.LeviExtension.Effective.uniform_layer_power, BMSZ.Theory.LeviExtension.Effective.uniform_completed}
+  \leanok
+  \uses{lem:sl_kernel}
+  If $J^n\subseteq\operatorname{Ann}_A(M)+(t)$, the $n$-th power of the extended
+  ideal kills $(B\otimes_A M)/t(B\otimes_A M)$ for any $A$-algebra $B$. For the
+  Laurent kernel bound one exponent works on every polynomial submodule and for all
+  these extensions, including the completed chart with its specified time parameter.
+\end{lemma}
+\begin{proof}
+  \leanok
+  An element of the original annihilator kills each pure tensor after extension and
+  hence kills their span. The image of $t$ acts by zero on the quotient. Map the
+  ideal containment into the extended algebra, using preservation of products. The
+  Laurent kernel annihilates every polynomial submodule. Finally centering in the
+  matrix direction fixes the time polynomial, so the displayed chart parameter is
+  its image.
+\end{proof}
+
+\begin{theorem}[Reading the signed coefficient from layer bases]
+  \label{thm:sl_signed}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.lattice_orbit_coefficient, BMSZ.Theory.LeviExtension.CompactBase.lattice_signed_coefficient}
+  \leanok
+  \uses{prop:sl_regular,lem:sl_tensor}
+  Under the stable lattice hypotheses and the signed doubling, parity, rank and
+  fitted point conditions, the same lattice gives the coefficient comparison at all
+  the indicated points. In each completed chart the extended reduced support ideal
+  has a positive power killing the special fibre. If the successive layers up to
+  this power admit bases over the stated orbit section with sizes $d_i$, the sum of
+  these sizes equals the value of the induction map applied to the middle pencil
+  rank cycle at the unmarked point.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the pencil rank formula with the lattice inclusion and its localization.
+  Time injectivity comes from the common regular lattice after identifying the chart
+  parameter. Choose the reduced support ideal and use the power bound on the
+  completed lattice. The remaining premise of the length comparison is precisely the
+  family of layer bases. This deduction still needs the construction and rank
+  identification of those bases at the application.
+\end{proof}

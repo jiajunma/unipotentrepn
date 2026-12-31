@@ -1,0 +1,162 @@
+\chapter{Positive quotients and the radical of a lift}
+\label{chap:positive_howe_quotient}
+
+Fix the full algebraic lift and the realization of both target actions. The argument
+at JAMS 10.9 uses the algebraic correspondence for a simple input. Occurrence, the
+nonvanishing of a given full lift, the construction of the invariant form and the
+rank comparison are separate questions.
+
+\begin{definition}[Restriction and pullback of forms]
+  \label{def:pq_slice}
+  \lean{BMSZ.AC.PositiveQuotient.slice, BMSZ.AC.PositiveQuotient.pullForm, BMSZ.AC.PositiveQuotient.radicalMap}
+  \leanok
+  Restrict a sesquilinear form to a subspace by composing in both arguments with its
+  inclusion. More generally pull back along a linear map in both arguments. For an
+  invariant radical use the canonical map onto the quotient with the induced pair
+  action.
+\end{definition}
+
+\begin{lemma}[Orthogonal projection on a finite subspace]
+  \label{lem:pq_finite}
+  \lean{BMSZ.AC.PositiveQuotient.slice_onto, BMSZ.AC.PositiveQuotient.finite_residual, BMSZ.AC.PositiveQuotient.disjoint_orthogonal}
+  \lean{BMSZ.AC.PositiveQuotient.finite_complement, BMSZ.AC.PositiveQuotient.commute_projection, BMSZ.AC.PositiveQuotient.projection_preserved}
+  \lean{BMSZ.AC.PositiveQuotient.mem_of_projection_test, BMSZ.AC.PositiveQuotient.zero_of_diagonal}
+  \leanok
+  \uses{def:pq_slice}
+  For a positive definite Hermitian form, a finite dimensional subspace has an
+  algebraic orthogonal complement. The projection commutes with operators preserving
+  both summands. It preserves any subspace stable under the corresponding
+  endomorphisms, and the resulting finite projection tests detect orthogonality.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The restricted map to the dual is injective by positivity, hence onto by equality
+  of finite dimensions. Represent the functional on the subspace determined by a
+  given vector and subtract its representative. The residual is orthogonal.
+  Positivity forces the intersection to vanish. Compare the two components after
+  applying an operator to see commutation. For the tests evaluate the pairing on the
+  projected vector and use the zero diagonal criterion.
+\end{proof}
+
+\begin{proposition}[Invariant orthogonal splitting on the algebraic pair]
+  \label{prop:pq_split}
+  \lean{BMSZ.AC.PositiveQuotient.saturation, BMSZ.AC.PositiveQuotient.finite_inside, BMSZ.AC.PositiveQuotient.orthogonal_from_slice}
+  \lean{BMSZ.AC.PositiveQuotient.decompose, BMSZ.AC.PositiveQuotient.real_lie, BMSZ.AC.PositiveQuotient.lie_orthogonal}
+  \lean{BMSZ.AC.PositiveQuotient.real_stable, BMSZ.AC.PositiveQuotient.stable_orthogonal, BMSZ.AC.PositiveQuotient.invariant_orthogonal}
+  \lean{BMSZ.AC.PositiveQuotient.invariant_splitting}
+  \leanok
+  \uses{lem:pq_finite}
+  Assume the sheet and finite compact type hypotheses. Let a strictly positive
+  Hermitian form be invariant under the preimage of the real compact group and
+  infinitesimally invariant for the real Lie algebra. Every invariant subspace has
+  an invariant orthogonal complement and the two subspaces sum to the entire module.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Each vector lies in a finite compact space stable under compact intertwiners, by
+  the finite type bound. Take the finite dimensional orthogonal projection for the
+  intersection of this space with the invariant subspace. The finite compact
+  projection test makes the residual orthogonal to the whole invariant subspace.
+  Compact invariance preserves orthogonality on the real compact group, and the
+  sheet comparison extends stability to the full compact action. Move real
+  derivatives to the second argument with a minus sign and use complex linear span
+  to prove Lie stability.
+\end{proof}
+
+\begin{theorem}[Simplicity of a nonzero positive image]
+  \label{thm:pq_simple}
+  \lean{BMSZ.AC.PositiveQuotient.source_nontrivial, BMSZ.AC.PositiveQuotient.proper_comap, BMSZ.AC.PositiveQuotient.comap_sum}
+  \lean{BMSZ.AC.PositiveQuotient.proper_sum, BMSZ.AC.PositiveQuotient.quotient_dichotomy, BMSZ.AC.PositiveQuotient.simple_positive_quotient}
+  \lean{BMSZ.AC.PositiveQuotient.finite_quotient, BMSZ.AC.Model.irreducible_positive_quotient, BMSZ.AC.Model.irreducible_image_of_columns}
+  \lean{BMSZ.AC.Model.simple_positive_projection, BMSZ.AC.Model.simple_normalized_image}
+  \leanok
+  \uses{prop:pq_split}
+  Suppose the classical cover hypotheses hold, the source is simple and the full
+  algebraic lift has the specified pair realization. A nonzero quotient carrying a
+  strictly positive invariant Hermitian form with the indicated compact and real
+  differential equations is simple. The same applies to a surjective normalized
+  image satisfying both intertwining equations.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use finite length of the realized lift and its quotient to obtain finite compact
+  types. The algebraic correspondence gives a proper submodule of the nonzero lift
+  containing every proper submodule. Were both components of the orthogonal
+  splitting proper, their inverse images would be proper and their sum would contain
+  the whole lift by surjectivity. This contradicts the common proper bound. Apply
+  the same argument to the map given by the column equations.
+\end{proof}
+
+\begin{lemma}[Positivity and the kernel of the map]
+  \label{lem:pq_pull}
+  \lean{BMSZ.AC.PositiveQuotient.pull_hermitian, BMSZ.AC.PositiveQuotient.pull_compact, BMSZ.AC.PositiveQuotient.pull_lie}
+  \lean{BMSZ.AC.PositiveQuotient.pull_nonnegative, BMSZ.AC.PositiveQuotient.pull_strict, BMSZ.AC.PositiveQuotient.pull_kernel}
+  \lean{BMSZ.AC.PositiveQuotient.pull_strict_iff, BMSZ.AC.PositiveQuotient.form_of_injective, BMSZ.AC.PositiveQuotient.pull_witness}
+  \lean{BMSZ.AC.PositiveQuotient.quotient_form_test}
+  \leanok
+  \uses{def:pq_slice}
+  Pullback by an intertwiner preserves the Hermitian, nonnegative and invariance
+  identities. For a strictly positive target the pullback is strictly positive
+  exactly for an injective map. In the projection setting the radical is the kernel
+  of the projection.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate on images, using the two intertwining equations to move the actions. A
+  nonzero vector in the kernel has zero diagonal value. Conversely strict positivity
+  on the image separates every vector outside the kernel. Pairing against the vector
+  itself identifies the radical. These identities also give the test with the form
+  on the quotient.
+\end{proof}
+
+\begin{proposition}[The exact role of nonvanishing]
+  \label{prop:pq_radical}
+  \lean{BMSZ.AC.PositiveQuotient.ker_orthogonal, BMSZ.AC.PositiveQuotient.ker_bot_iff_strict, BMSZ.AC.PositiveQuotient.mk_ne_iff_positive}
+  \lean{BMSZ.AC.PositiveQuotient.nontrivial_quotient, BMSZ.AC.PositiveQuotient.nonzero_iff_quotient, BMSZ.AC.PositiveQuotient.positive_of_nontrivial}
+  \lean{BMSZ.AC.PositiveQuotient.invariant_radical, BMSZ.AC.PositiveQuotient.pull_descended, BMSZ.AC.PositiveQuotient.descended_hermitian}
+  \lean{BMSZ.AC.PositiveQuotient.descended_compact, BMSZ.AC.PositiveQuotient.descended_lie, BMSZ.AC.PositiveQuotient.strict_of_radical_injective}
+  \lean{BMSZ.AC.Model.simple_radical_image, BMSZ.AC.Model.radical_simple_iff}
+  \leanok
+  \uses{thm:pq_simple,lem:pq_pull}
+  Assume the form on the full lift has nonnegative diagonal and satisfies the
+  prescribed compact and infinitesimal equations. Its radical is invariant. The form
+  descends to a positive definite form on the quotient. Under the same realization
+  and simplicity hypotheses the quotient is simple exactly when the original form is
+  nonzero.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The nonnegative diagonal gives the Hermitian identity and the zero diagonal test
+  for the radical. Orthogonality and the invariance identities make the radical
+  stable under both actions. Evaluate the descended form on representatives. Its
+  value is independent of the representatives and the projection is surjective, so
+  the identities descend. A nonzero class has strictly positive diagonal value. The
+  quotient is nonzero precisely when the form is nonzero. Apply the positive image
+  result in this case. Simplicity implies nontriviality in the converse direction.
+\end{proof}
+
+\begin{theorem}[Removing the radical by rank comparison]
+  \label{thm:pq_lift}
+  \lean{BMSZ.AC.Model.simple_positive_lift_of_rank, BMSZ.AC.Model.simple_positive_lift_of_core, BMSZ.AC.Model.simple_positive_lift_on_group}
+  \lean{BMSZ.AC.Model.strict_simple_of_equal_ranks, BMSZ.AC.Model.strict_simple_of_core, BMSZ.AC.Model.strict_simple_of_equal_ranks_on_group}
+  \lean{BMSZ.AC.Model.strict_simple_of_cycle_on_group, BMSZ.AC.Model.strict_simple_of_core_on_group}
+  \leanok
+  \uses{prop:pq_radical,thm:sd_inject}
+  Assume the realized full lift is nonzero. Impose the central equations, the lower
+  dimension bound for the core, the upper orbit bound and equality of the ranks of
+  the lift and the radical quotient at the specified nonempty shape. Then the
+  radical quotient map is an isomorphism of pairs, the lift and the quotient are
+  simple, and the original nonnegative invariant form is nonzero and strictly
+  positive. Equality of equivariant cycles suffices in the indicated group version.
+  The alternative core version requires core annihilation and the variety bounds on
+  the core.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the rank injectivity test to the canonical projection. The group formulation
+  uses the Duflo comparison for the specified classical group. An equivariant cycle
+  equality implies the rank equality. Since the lift is nonzero, injectivity yields
+  a nonzero quotient. Its strict form pulls back to the original form and its
+  simplicity transports to the lift. This does not prove occurrence at the chosen
+  row or construct the invariant form there.
+\end{proof}

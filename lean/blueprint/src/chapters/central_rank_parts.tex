@@ -1,0 +1,82 @@
+\chapter{The two central parts of the rank calculation}
+\label{chap:central_rank_parts}
+
+In the induction problem of JAMS 9.5 and 10.5, first separate both central actions.
+Work on the specified representation space with the cover data and the continuity
+assumptions of each statement. Recognition of a genuine action is only applied on
+its own summand.
+
+\begin{definition}[Central subspaces and actions]
+  \label{def:cr_space}
+  \lean{BMSZ.Theory.LeviExtension.centralPart, BMSZ.Theory.LeviExtension.centralAction}
+  \leanok
+  Use the kernel and image of the genuine projector as the positive and negative
+  parts. The action on each part is the restriction of the original action.
+\end{definition}
+
+\begin{lemma}[Splitting with the full compact action]
+  \label{lem:cr_split}
+  \lean{BMSZ.Theory.LeviExtension.kernel_mem_compact, BMSZ.Theory.LeviExtension.unique_central_sign, BMSZ.Theory.LeviExtension.central_part_closed}
+  \lean{BMSZ.Theory.LeviExtension.central_part_stable, BMSZ.Theory.LeviExtension.central_orbit_continuous, BMSZ.Theory.LeviExtension.central_finite}
+  \lean{BMSZ.Theory.LeviExtension.central_part_finite_iff, BMSZ.Theory.LeviExtension.central_sum_equiv, BMSZ.Theory.LeviExtension.central_sum_intertwines}
+  \lean{BMSZ.Theory.LeviExtension.central_positive_kernel, BMSZ.Theory.LeviExtension.factor_through_matrix, BMSZ.Theory.LeviExtension.central_positive_descends}
+  \lean{BMSZ.Theory.LeviExtension.central_negative_genuine, BMSZ.Theory.LeviExtension.central_parts}
+  \leanok
+  \uses{def:cr_space}
+  The sum map from the two parts is a continuous linear equivalence intertwining the
+  original action. The positive part has a unique descent through the defining map
+  and the negative part is genuine. Compact finiteness on either part is equivalent
+  to compact finiteness in the original module. The parts are closed under the
+  stated separation hypotheses, and continuity of orbit maps passes to them.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The covering kernel acts in the compact group. In the metaplectic case the
+  distinguished negative element is unique. Commutation with the central projector
+  preserves both parts. The inverse sum map sends $x$ to its complementary
+  projections, which are continuous and preserve compact finiteness. The inclusions
+  give the converse. On the kernel of the genuine projector the action is constant
+  on fibres of the defining map, so the surjective map gives the asserted descent.
+  On the image the kernel acts by the genuine character.
+\end{proof}
+
+\begin{lemma}[Filtration and differentiation]
+  \label{lem:cr_filtered}
+  \lean{BMSZ.Theory.LeviExtension.central_piece, BMSZ.Theory.LeviExtension.central_filtered, BMSZ.Theory.LeviExtension.central_coordinate}
+  \lean{BMSZ.Theory.LeviExtension.equiv_differential}
+  \leanok
+  \uses{lem:cr_split}
+  Every good filtration level is the sum of its intersections with the two parts.
+  Under the differential and dual separation hypotheses the coordinate operators
+  commute with both projections. A continuous linear intertwining equivalence
+  transports the differential data.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compact invariance keeps each central term, and hence each projection, in the
+  level. Split every vector there. Differentiate the intertwining equation after
+  applying an arbitrary continuous functional. The prescribed paths give the
+  transported directional operators, and linear combination gives the coordinate
+  action. Separation by the dual identifies the vectors.
+\end{proof}
+
+\begin{proposition}[Adding the two ranks and recognizing genuineness]
+  \label{prop:cr_ranked}
+  \lean{BMSZ.Theory.LeviExtension.ranked_equiv, BMSZ.Theory.LeviExtension.central_ranked, BMSZ.Theory.LeviExtension.central_negative_actual}
+  \leanok
+  \uses{lem:cr_filtered}
+  With the stated topological hypotheses, rank readings $w_b$ on the two parts give
+  the reading $\sum_b w_b$ on the original space. With continuous orbit maps, weak
+  covariance and the given rank reading on the negative part, that part has the
+  corresponding actual weak cycle.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Transport a good filtration through the equivalence, using the differential
+  comparison for the coordinate action. Apply additivity of the rank calculation on
+  the finite direct sum and the intertwining sum map. On the negative part
+  closedness supplies completeness and the induced topology supplies first
+  countability. Apply genuine recognition with its covariance and continuity
+  hypotheses. This argument requires a rank computation on each summand appearing in
+  the sum.
+\end{proof}

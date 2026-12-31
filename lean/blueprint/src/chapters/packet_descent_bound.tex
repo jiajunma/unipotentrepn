@@ -1,0 +1,196 @@
+\chapter{Counting the full pair classes}
+\label{chap:packet_descent_bound}
+
+Fix the classical space, its cover, an enveloping ideal $I$ and the prescribed
+action $\chi$ over the identity. The counting step for the good rows in JAMS,
+Sections 10 and 11, takes as input the separation by descent data. It also needs the
+construction of the labelled pairs and a comparison between their labels and the
+descent fibres. We give the deduction with these inputs explicit.
+
+\begin{definition}[Objects and the finite-list bound]
+  \label{def:pd_pairs}
+  \lean{BMSZ.AC.PacketDescent.Pair, BMSZ.AC.PacketDescent.Same, BMSZ.AC.PacketDescent.Admissible}
+  \lean{BMSZ.AC.PacketDescent.Generated, BMSZ.AC.PacketDescent.Sector, BMSZ.AC.PacketDescent.Member}
+  \lean{BMSZ.AC.PacketDescent.ListBound, BMSZ.AC.PacketDescent.transport, BMSZ.AC.PacketDescent.PositiveOn}
+  \lean{BMSZ.AC.PacketDescent.PacketClass, BMSZ.AC.PacketDescent.toClass}
+  \leanok
+  An object is a vector space with the given Lie algebra and compact actions.
+  Isomorphism intertwines both actions. A packet member is simple, finitely
+  generated for the Lie algebra and admissible, is annihilated by $I$, and has the
+  specified kernel action. Admissibility tests the space of intertwiners from every
+  finite dimensional compact representation. Take classes by the full isomorphism
+  relation. A list bound $n$ says that every finite list of pairwise nonisomorphic
+  members has length at most $n$. A positive form is Hermitian, strictly positive on
+  nonzero vectors, invariant under the full preimage of the real compact group and
+  infinitesimally invariant in the stated real directions. Transport a form by
+  applying the inverse isomorphism to both arguments.
+\end{definition}
+
+\begin{lemma}[Changing the representative]
+  \label{lem:pd_iso}
+  \lean{BMSZ.AC.PacketDescent.same_refl, BMSZ.AC.PacketDescent.same_symm, BMSZ.AC.PacketDescent.same_trans}
+  \lean{BMSZ.AC.PacketDescent.admissible_of_same, BMSZ.AC.PacketDescent.generated_of_same, BMSZ.AC.PacketDescent.ann_of_same}
+  \lean{BMSZ.AC.PacketDescent.sector_of_same, BMSZ.AC.PacketDescent.simple_of_same, BMSZ.AC.PacketDescent.member_of_same}
+  \lean{BMSZ.AC.PacketDescent.class_sound, BMSZ.AC.PacketDescent.class_exact, BMSZ.AC.PacketDescent.class_representative}
+  \leanok
+  \uses{def:pd_pairs}
+  Isomorphism is an equivalence relation preserving membership. Two members have the
+  same class precisely when isomorphic, and every class has a representative.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the identity, inverse and composite of the intertwining maps. Invariant
+  subspaces correspond by inverse image. Postcomposition identifies the compact
+  intertwiner spaces. Transport a finite generating set and pull a candidate Lie-
+  stable subspace back along the isomorphism. Commutation with the generators
+  extends to the enveloping algebra and gives preservation of the annihilation
+  condition. The equation over the identity is preserved for every element of the
+  kernel. Project the resulting equivalence relation to the quotient. For the
+  converse, the predicate of being isomorphic to a fixed object descends to classes
+  and holds at its own class.
+\end{proof}
+
+\begin{lemma}[Transport of positive forms]
+  \label{lem:pd_transport}
+  \lean{BMSZ.AC.PacketDescent.transport_apply, BMSZ.AC.PacketDescent.transport_hermitian, BMSZ.AC.PacketDescent.transport_strict}
+  \lean{BMSZ.AC.PacketDescent.transport_real_compact, BMSZ.AC.PacketDescent.transport_lie, BMSZ.AC.PacketDescent.positive_of_same}
+  \leanok
+  \uses{def:pd_pairs}
+  A full pair isomorphism carries a positive form to a positive form for the same
+  real directions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the transported form at the inverse images. The inverse is injective, so
+  a nonzero diagonal entry remains strictly positive. Intertwining moves each
+  compact operator and each of the two infinitesimal terms across the inverse map.
+  Invariance and skew adjointness then follow from the original identities.
+\end{proof}
+
+\begin{proposition}[Attainment of the bound]
+  \label{prop:pd_list}
+  \lean{BMSZ.AC.PacketDescent.finite_family_bound, BMSZ.AC.PacketDescent.adjoin_separated, BMSZ.AC.PacketDescent.label_unique}
+  \lean{BMSZ.AC.PacketDescent.good_packet_exhaustion, BMSZ.AC.PacketDescent.missing_refutes_bound, BMSZ.AC.PacketDescent.class_injective}
+  \lean{BMSZ.AC.PacketDescent.class_surjective, BMSZ.AC.PacketDescent.good_packet_equiv, BMSZ.AC.PacketDescent.good_packet_card}
+  \lean{BMSZ.AC.PacketDescent.good_packet_positive}
+  \leanok
+  \uses{lem:pd_iso,lem:pd_transport}
+  Suppose the constructed pairs indexed by the finite good labels are members and
+  isomorphism among them forces equality of labels. If the number of labels is a
+  list bound, each member is isomorphic to a unique constructed pair. Sending a
+  label to its class is an equivalence and gives the cardinality. Positive forms on
+  the constructed pairs suffice for all members.
+\end{proposition}
+\begin{proof}
+  \leanok
+  A finite family can be renumbered by an initial interval. Adjoin a purported
+  missing member using one extra index. The enlarged family remains separated,
+  contrary to the bound. This also works if there are no labels. Compose one
+  isomorphism with the inverse of another for uniqueness. Apply this assertion to
+  representatives to obtain surjectivity of the map to classes, and use the
+  equivalence relation for injectivity. Transport the forms along the resulting
+  isomorphisms.
+\end{proof}
+
+\section{The two determinant choices and the type D tail}
+\label{sec:pd_tail}
+
+\begin{definition}[Available columns]
+  \label{def:pd_tail}
+  \lean{BMSZ.AC.PacketDescent.classes, BMSZ.AC.PacketDescent.Tails, BMSZ.AC.PacketDescent.choices}
+  \lean{BMSZ.AC.PacketDescent.capacity}
+  \leanok
+  Write $c(a)$ for $0$, $1$ or $2$ according as the integer $a$ is negative, zero or
+  positive. For $r\in\{0,1\}$ take the actual type D columns of prescribed size and
+  tail weight $(a,b)$. If $r=1$, require a letter $s$ or $c$ in the tail. Count each
+  available column with a further Boolean choice. Set the count to zero if either
+  weight is negative.
+\end{definition}
+
+\begin{lemma}[The number of available columns with their twist]
+  \label{lem:pd_capacity}
+  \lean{BMSZ.AC.PacketDescent.mem_classes, BMSZ.AC.PacketDescent.finite_tails, BMSZ.AC.PacketDescent.tail_label_mem}
+  \lean{BMSZ.AC.PacketDescent.tail_label_surjective, BMSZ.AC.PacketDescent.tail_label_injective, BMSZ.AC.PacketDescent.tail_card}
+  \lean{BMSZ.AC.PacketDescent.tail_twists, BMSZ.AC.PacketDescent.classes_ordinary, BMSZ.AC.PacketDescent.classes_restricted}
+  \lean{BMSZ.AC.PacketDescent.tail_capacity_nat, BMSZ.AC.PacketDescent.orthogonal_tail_capacity}
+  \leanok
+  \uses{def:pd_tail}
+  If $a+b=2(j+1)$ with $j\geq 0$, the count with the twist is $c(a)c(b-r)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For nonnegative weights classify the columns by the three tail classes. The range
+  condition and the letter test characterize the image. Existence of a column for
+  each allowed class gives surjectivity. Within one class the weight determines the
+  tail up to permutation, hence the column. Without the letter test there are two
+  classes in the interior and one on the axes. With the test there are none for
+  $b=0$, two for $a>0$ and $b>1$, and one otherwise. Multiply by two for the twist.
+  For negative weights the definition and the product both give zero.
+\end{proof}
+
+\begin{lemma}[An upper bound from two signs]
+  \label{lem:pd_bits}
+  \lean{BMSZ.AC.PacketDescent.column_total_weight, BMSZ.AC.PacketDescent.zero_axis_ranks, BMSZ.AC.PacketDescent.shift_second_excess}
+  \lean{BMSZ.AC.PacketDescent.balanced_axis_bit, BMSZ.AC.PacketDescent.determinant_bit_bound, BMSZ.AC.PacketDescent.bit_card_le}
+  \lean{BMSZ.AC.PacketDescent.two_bit_bound, BMSZ.AC.PacketDescent.bits_separate_fibre, BMSZ.AC.PacketDescent.index_separation_of_gd}
+  \lean{BMSZ.AC.PacketDescent.orthogonal_fibre_bound, BMSZ.AC.PacketDescent.transverse_fibre_bound}
+  \leanok
+  \uses{lem:pd_capacity}
+  Put $a=p-2m+v$ and $b=q-2m+u$. Assume $a+b=2(j+1)$. In a fixed transverse fibre
+  suppose the two signs separate a list of distinct classes. For the first sign let
+  $0\leq p-2m+s_1$, $s_1\leq v$, with $d_1=s_1$ if the two bounds are tight, and
+  require the sign to be trivial when $p-2m+d_1=0$. Impose the corresponding
+  conditions with $q,u-r,s_2,d_2$ on the second sign. Then the fibre has size at
+  most $c(a)c(b-r)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A negative excess excludes a member. A zero excess forces both bounds to be tight.
+  The stated equality of ranks forces the sign to be trivial. This includes the
+  restricted case $b=1$. At positive excess a sign has at most two choices. Encode
+  the signs by the resulting two finite intervals. Equality of the transverse datum
+  and both signs implies isomorphism by hypothesis, hence equality of indices. Bound
+  the cardinality by the product and use the preceding count.
+\end{proof}
+
+\begin{lemma}[Reassembly over the transverse labels]
+  \label{lem:pd_reassembly}
+  \lean{BMSZ.AC.PacketDescent.empty_of_negative_capacity, BMSZ.AC.PacketDescent.column_capacity_le, BMSZ.AC.PacketDescent.reconstruction_bound}
+  \lean{BMSZ.AC.PacketDescent.card_le_from_capacity, BMSZ.AC.PacketDescent.fibre_card_le, BMSZ.AC.PacketDescent.embedding_of_nat_card_le}
+  \lean{BMSZ.AC.PacketDescent.embed_via_columns, BMSZ.AC.PacketDescent.join_fibre_embeddings, BMSZ.AC.PacketDescent.assemble_optional_fibres}
+  \lean{BMSZ.AC.PacketDescent.sum_fibre_card, BMSZ.AC.PacketDescent.orthogonal_label_embedding, BMSZ.AC.PacketDescent.orthogonal_label_bound}
+  \lean{BMSZ.AC.PacketDescent.list_bound_of_label_injections, BMSZ.AC.PacketDescent.orthogonal_packet_inequality}
+  \leanok
+  \uses{lem:pd_bits}
+  Assume the rank and separation conditions of the preceding lemma for every finite
+  separated list. Suppose that for each transverse datum of nonnegative weights the
+  available columns with their twist inject into the corresponding label fibre. Then
+  the total number of labels is a list bound.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The list fibre is empty for negative weights. Otherwise compare cardinalities
+  through the column count. Choose an injection of each finite list fibre into the
+  corresponding label fibre. The latter are disjoint since their transverse values
+  are prescribed, even if some labels have no transverse value. Assemble the
+  injections and compare finite cardinalities. Equivalently the sum of the sizes of
+  the original fibres is the size of the list.
+\end{proof}
+
+\begin{theorem}[Orthogonal exhaustion and positivity]
+  \label{thm:pd_packet}
+  \lean{BMSZ.AC.PacketDescent.orthogonal_packet_exhaustion, BMSZ.AC.PacketDescent.orthogonal_packet_card, BMSZ.AC.PacketDescent.orthogonal_packet_positive}
+  \leanok
+  \uses{prop:pd_list,lem:pd_reassembly}
+  Under these descent and reconstruction hypotheses, any separated construction of
+  members on the good labels realizes every class exactly once and gives the packet
+  count. If its members carry positive forms in the stated real directions, so does
+  every member.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the list bound from the fibre comparison in the attainment result. The third
+  assertion follows from the same result with the forms as additional input. The
+  integration of these forms to unitary representations of the specified group is a
+  separate question.
+\end{proof}

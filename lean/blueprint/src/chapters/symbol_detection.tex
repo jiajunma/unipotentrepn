@@ -1,0 +1,204 @@
+\chapter{Top ranks and kernels in the lift}
+\label{chap:symbol_detection}
+
+Consider a pair module with a good filtration and a bound by the indicated orbit
+closure. Throughout the geometric comparisons use the classical cover, the indicated
+nonempty shape and the comparison between the PBW and trace models in the
+hypotheses. The application at JAMS 10.9 needs a lower dimension bound, even if the
+quotient map is already known to preserve every rank.
+
+\begin{lemma}[Detection by the actual top fibres]
+  \label{lem:sd_fibre}
+  \lean{BMSZ.AC.Bundles.point_spans_of_subsingleton, BMSZ.AC.Bundles.annihilator_of_zero_fibre, BMSZ.AC.Bundles.nontrivial_fibre_of_support}
+  \lean{BMSZ.AC.Bundles.exists_annihilator_off_support, BMSZ.AC.Bundles.exists_nontrivial_representative, BMSZ.AC.Bundles.nontrivial_across}
+  \lean{BMSZ.AC.Bundles.read_ne_zero, BMSZ.AC.Bundles.reduced_ne_zero_of_support, BMSZ.AC.Bundles.value_ne_zero_of_support}
+  \leanok
+  A point of the support of the finite symbol module has nonzero point fibre. On a
+  top orbit this gives a nonzero reading at a representative under the indicated
+  equivariance and validity hypotheses.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A zero fibre says the maximal ideal at the point generates the module from itself.
+  Apply the finite generation form of Nakayama to find an annihilator congruent to
+  one at the point. This contradicts membership in the support. Off the support
+  there is an annihilator with nonzero value. Move along the orbit by the
+  equivariant transport isomorphisms. At a representative a nonzero fibre has
+  strictly positive dimension, and the dimension reading of its actual stabilizer
+  representation records this value.
+\end{proof}
+
+\begin{proposition}[Support and the equivariant cycle]
+  \label{prop:sd_meeting}
+  \lean{BMSZ.AC.Bundles.layer_nonnegative, BMSZ.AC.Bundles.read_nonnegative, BMSZ.AC.Bundles.read_le_reduced}
+  \lean{BMSZ.AC.Bundles.reduced_le_value, BMSZ.AC.Bundles.topZero_of_disjoint, BMSZ.AC.Bundles.cycle_zero_iff_value}
+  \lean{BMSZ.AC.Bundles.cycle_zero_iff_topZero, BMSZ.AC.Bundles.cycle_zero_iff_disjoint, BMSZ.AC.Bundles.cycle_detects_top}
+  \lean{BMSZ.AC.Bundles.cycle_ne_iff_meets}
+  \leanok
+  \uses{lem:sd_fibre}
+  Under the validity conditions on the action, the equivariant cycle is nonzero
+  exactly when the symbol support meets the specified top stratum.
+\end{proposition}
+\begin{proof}
+  \leanok
+  On the reduced support the coefficient of a represented orbit comes from its point
+  fibre. For a general allowed module take the successive ideal layers. Each
+  contributes a nonnegative rank. The degree zero layer retains the point fibre at a
+  top point, hence a positive reading cannot cancel. If the support misses the
+  stratum all top readings vanish, and extension of the effective class is zero.
+  Conversely vanishing of the extended cycle forces every top contribution to
+  vanish.
+\end{proof}
+
+\begin{lemma}[The strict boundary test]
+  \label{lem:sd_bound}
+  \lean{BMSZ.AC.HC.Projection.avoids_stratum, BMSZ.AC.HC.Projection.growth_on_boundary, BMSZ.AC.HC.Projection.growth_lower}
+  \lean{BMSZ.AC.HC.Projection.meets_stratum, BMSZ.AC.HC.Projection.meets_zero, BMSZ.AC.HC.Projection.dimension_drop}
+  \lean{BMSZ.AC.HC.Projection.injective_at_zero}
+  \leanok
+  \uses{prop:sd_meeting}
+  With the indicated orbit bound a nonzero kernel avoiding its top stratum has
+  strictly smaller annihilator variety dimension. Thus the opposite lower dimension
+  bound forces an intersection. In dimension zero no additional lower bound on a
+  nonzero kernel is needed.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use nonemptiness of the good symbol support on a nonzero module. If it avoids the
+  top stratum, the strict boundary comparison bounds its growth below the orbit
+  dimension. Apply the growth comparison with the PBW variety. At dimension zero
+  this would force a negative dimension. The projection version uses detection on
+  its kernel together with the rank comparison.
+\end{proof}
+
+\begin{proposition}[Rank equality for actual projections]
+  \label{prop:sd_projection}
+  \lean{BMSZ.AC.HC.Projection.bounded_terms, BMSZ.AC.HC.Projection.cycle_difference, BMSZ.AC.HC.Projection.kernel_class_of_rank}
+  \lean{BMSZ.AC.HC.Projection.rank_iff_cycle, BMSZ.AC.HC.Projection.two_differences, BMSZ.AC.HC.Projection.both_classes}
+  \lean{BMSZ.AC.HC.Projection.step_ranks, BMSZ.AC.HC.Projection.kernel_subsingleton, BMSZ.AC.HC.Projection.image_cycle_of_injection}
+  \lean{BMSZ.AC.HC.Projection.injective_of_subsingleton, BMSZ.AC.HC.Projection.injective_of_rank, BMSZ.AC.HC.Projection.inverse_respects}
+  \lean{BMSZ.AC.HC.Projection.equivalence_of_injective, BMSZ.AC.HC.Projection.simple_of_image, BMSZ.AC.HC.Projection.simple_source_of_rank}
+  \lean{BMSZ.AC.HC.Projection.injective_of_equal_ranks, BMSZ.AC.HC.Projection.injective_of_equal_ranks_at_zero, BMSZ.AC.HC.Projection.simple_of_equal_ranks}
+  \lean{BMSZ.AC.HC.Projection.both_injective_of_rank, BMSZ.AC.HC.Projection.composite_injective, BMSZ.AC.HC.Projection.tower_of_equal_ranks}
+  \leanok
+  \uses{lem:sd_bound}
+  For an equivariant projection with the stated filtrations and support, equality of
+  top ranks is equivalent to equality of the two top cycles. Given the orbit bound
+  and the dimension lower bound for a nonzero kernel, rank equality implies
+  injectivity. The inverse of the resulting linear equivalence respects both
+  actions. A simple target therefore gives a simple source. For two successive
+  projections, equality at the ends suffices when both kernels satisfy the lower
+  bounds.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Additivity writes the source cycle as the target cycle plus the effective kernel
+  cycle. The kernel term with zero ranks vanishes. For two maps the two effective
+  differences have sum of rank zero, so each vanishes and equality holds at the
+  intermediate object. A nonzero kernel would meet the top stratum by the boundary
+  test and have nonzero cycle by the fibre test. The surjective linear map is now
+  bijective. Apply it to the proposed inverse intertwining equations and use
+  injectivity. Transport invariant subspaces and compose the injections in the two-
+  step case.
+\end{proof}
+
+\section{A lower bound from the two central extensions}
+\label{sec:sd_enveloping}
+
+\begin{lemma}[Passing annihilation equations to both terms]
+  \label{lem:sd_equations}
+  \lean{BMSZ.AC.HC.Projection.ideal_kernel, BMSZ.AC.HC.Projection.scalar_kernel, BMSZ.AC.HC.Projection.scalar_image}
+  \lean{BMSZ.AC.RankBound.equations_of_scalar, BMSZ.AC.RankBound.kernel_equations, BMSZ.AC.RankBound.quotient_equations}
+  \lean{BMSZ.AC.RankBound.equations_of_core, BMSZ.AC.RankBound.proper_ann}
+  \leanok
+  The scalar equations pass to the kernel and the quotient. A nonzero module has
+  proper annihilator. The central equations also follow from annihilation by the
+  prescribed core ideal.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use inclusion and projection, which commute with enveloping operators, to restrict
+  or descend each identity. The identity operator precludes the unit from the
+  annihilator of a nonzero module. The equations for the core hold in both maximal
+  ideals and hence in their intersection.
+\end{proof}
+
+\begin{lemma}[Dimensions at a central character]
+  \label{lem:sd_core}
+  \lean{BMSZ.AC.RankBound.growth_iff_dim, BMSZ.AC.RankBound.companion_growth, BMSZ.AC.RankBound.dim_companion}
+  \lean{BMSZ.AC.RankBound.variety_inf, BMSZ.AC.RankBound.dim_inf, BMSZ.AC.RankBound.variety_core}
+  \lean{BMSZ.AC.RankBound.dim_core, BMSZ.AC.RankBound.lift_lower, BMSZ.AC.RankBound.proper_lower}
+  \lean{BMSZ.AC.RankBound.dim_antitone, BMSZ.AC.RankBound.exclude_smaller, BMSZ.AC.RankBound.stable_eq_core}
+  \leanok
+  \uses{lem:sd_equations}
+  Use the PBW data, the supplied Duflo correspondence and the two character
+  extensions. The core is the intersection of the maximal ideals. Its variety has
+  the common dimension of the two maximal varieties. Any proper ideal satisfying the
+  central equations has variety dimension at least this large. A proper swap-stable
+  ideal containing the core equals it.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transport the growth condition by the swap and use the PBW comparison to get equal
+  dimensions. Products of the two ideals lie in the intersection. The product bound
+  and reversed inclusions of varieties identify the variety of the intersection with
+  the union. Its dimension is the maximum. A proper ideal with the central equations
+  lies in one of the maximal ideals by the central extension result. Apply
+  antitonicity. The last assertion follows from maximality among stable ideals with
+  these equations.
+\end{proof}
+
+\begin{proposition}[Annihilation by a positive power]
+  \label{prop:sd_power}
+  \lean{BMSZ.AC.RankBound.positive_core_power, BMSZ.AC.RankBound.positive_power, BMSZ.AC.RankBound.power_of_bounded}
+  \lean{BMSZ.AC.RankBound.kernel_lower, BMSZ.AC.RankBound.ann_lower, BMSZ.AC.RankBound.ann_dimension}
+  \lean{BMSZ.AC.RankBound.kills_of_power, BMSZ.AC.RankBound.invariant_block, BMSZ.AC.RankBound.block_compact}
+  \lean{BMSZ.AC.RankBound.block_derivative, BMSZ.AC.RankBound.invariant_core, BMSZ.AC.RankBound.kills_core}
+  \leanok
+  \uses{lem:sd_core}
+  Suppose the core variety dimension is at least the specified orbit dimension and
+  the module satisfies the central equations and orbit bound. For a nonzero module a
+  positive power of the core annihilates it. For a simple pair, if the compact
+  action transports the core operators as in the compatibility condition, the core
+  itself annihilates it.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The growth upper bound and the lower bound at the maximal extensions exclude a
+  smaller growth value. The ideal power criterion for the Noetherian filtered
+  algebra therefore gives a power, positive since the annihilator is proper. On a
+  simple pair, the space killed by the core is stable under the Lie operators by the
+  ideal property and under every compact operator by compatibility. The power
+  condition rules out a zero common kernel on a nonzero module, so simplicity gives
+  the full module.
+\end{proof}
+
+\begin{theorem}[Central character and the injectivity test]
+  \label{thm:sd_inject}
+  \lean{BMSZ.AC.RankBound.bounded_of_ideal, BMSZ.AC.RankBound.closure_upper, BMSZ.AC.RankBound.contained_in_both}
+  \lean{BMSZ.AC.RankBound.bounded_of_core, BMSZ.AC.RankBound.dense_of_closure, BMSZ.AC.RankBound.bounded_upper}
+  \lean{BMSZ.AC.RankBound.contained_in_lift, BMSZ.AC.RankBound.meets_of_character, BMSZ.AC.RankBound.rank_of_meeting}
+  \lean{BMSZ.AC.RankBound.rank_of_character, BMSZ.AC.RankBound.nontrivial_of_rank, BMSZ.AC.RankBound.rank_of_core}
+  \lean{BMSZ.AC.RankBound.rank_iff_nontrivial, BMSZ.AC.RankBound.class_iff_nontrivial, BMSZ.AC.RankBound.meeting_iff_nontrivial}
+  \lean{BMSZ.AC.RankBound.rank_iff_injective, BMSZ.AC.RankBound.rank_injective_of_core, BMSZ.AC.RankBound.class_iff_injective}
+  \lean{BMSZ.AC.RankBound.cycle_injective_of_core, BMSZ.AC.RankBound.nontrivial_of_equal_ranks, BMSZ.AC.RankBound.simple_of_character}
+  \lean{BMSZ.AC.RankBound.simple_of_core}
+  \leanok
+  \uses{prop:sd_projection,lem:sd_core}
+  Suppose the pair has the stated central character, the core dimension lower bound
+  and the orbit upper bound. Then nontriviality is equivalent to meeting the top
+  stratum, a nonzero equivariant cycle and nonzero top rank. For a pair projection,
+  equality of ranks or of cycles is equivalent to injectivity. With a simple image
+  this gives simplicity of the source. One may instead require annihilation by the
+  core and the stated containment and dimension bounds on its variety.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The PBW lower bound applies to the module and to any nonzero kernel by the central
+  equations. The orbit bound passes to the kernel and quotient. Apply the boundary
+  and fibre tests, using positivity of the effective reading on a nonzero top
+  contribution. Apply the projection comparison. In the reverse direction an
+  injection has zero kernel and hence zero difference. For the core formulation, the
+  ideal inclusion gives the central equations and the variety containment gives the
+  upper bound by antitonicity and closure.
+\end{proof}

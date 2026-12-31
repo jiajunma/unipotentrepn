@@ -1,0 +1,107 @@
+\chapter{Counting at a wall from one regular basis}
+\label{chap:wall_cutoff}
+
+We work with finite real data, a fixed parameter and a closed associated variety
+bound $L$. The calculation in Counting, Section 4, uses the integral group and the
+stabilizer of the required weight. The real block data, the cell realization and the
+stated tests at a regular parameter are inputs to the comparison.
+
+\begin{definition}[Restriction and selection]
+  \label{def:wc_action}
+  \lean{BMSZ.Counting.Continuation.AV.RealProducts.retainedIntegral, BMSZ.Counting.Continuation.AV.RealProducts.retainedAdd, BMSZ.Counting.Continuation.AV.RealProducts.retainedModule}
+  \lean{BMSZ.Counting.Continuation.AV.selectedIndices, BMSZ.Counting.Continuation.AV.cellSpan}
+  \leanok
+  Retain the integral action on the subspace of coherent families cut out by $L$.
+  For a basis indexed by cells and a selection of cells, take the set of all their
+  basis indices and the span of the corresponding vectors.
+\end{definition}
+
+\begin{lemma}[The weights in the counting formula]
+  \label{lem:wc_fixed}
+  \lean{BMSZ.Counting.Continuation.AV.mem_wall_fixed, BMSZ.Counting.Continuation.AV.wall_weight_fixed, BMSZ.Counting.Continuation.AV.weight_antitone}
+  \lean{BMSZ.Counting.Continuation.AV.weight_trivial_image, BMSZ.Counting.Continuation.AV.weight_conjugate}
+  \leanok
+  For a representation in the resolution, the weight attached to the wall map is the
+  dimension of the space fixed by its image. It decreases weakly under enlargement
+  of the image, equals the representation dimension for trivial image and is
+  unchanged under conjugation with the indicated identification of the wall groups.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Frobenius reciprocity expresses the multiplicity for the trivial character as the
+  dimension of its character space. The defining action equations say that every
+  image element fixes the vector. Enlarging the image adds equations. A trivial
+  action on the subgroup makes all equations identities. The conjugating element and
+  its inverse transport the two solution spaces into one another.
+\end{proof}
+
+\begin{proposition}[The retained multiplicity formula]
+  \label{prop:wc_count}
+  \lean{BMSZ.Counting.Continuation.AV.RealProducts.integral_cutoff_stable, BMSZ.Counting.Continuation.AV.RealProducts.finite_irreducibles, BMSZ.Counting.Continuation.AV.RealProducts.count_integral}
+  \lean{BMSZ.Counting.Continuation.AV.RealProducts.weighted_cutoff, BMSZ.Counting.Continuation.AV.RealProducts.count_at_free_wall, BMSZ.Counting.Continuation.AV.RealProducts.count_antitone_wall}
+  \lean{BMSZ.Counting.Continuation.AV.RealProducts.count_conjugate_walls, BMSZ.Counting.Continuation.AV.RealProducts.irreducibles_empty_iff}
+  \leanok
+  \uses{def:wc_action,lem:wc_fixed}
+  Let $m_L(n)$ be the multiplicity in the retained action and $w(n)$ the wall
+  weight. Under the finite real counting hypotheses the number of simple classes is
+  $\sum_n m_L(n)w(n)$. Emptiness is equivalent to the vanishing of at least one
+  factor in each summand. With the other data fixed the count is antitone for nested
+  wall images, invariant under the stated conjugacies, and given by the dimension
+  weights for trivial image.
+\end{proposition}
+\begin{proof}
+  \leanok
+  The stable cutoff carries the restricted integral representation. Identify the
+  count with the multiplicity of the induced trivial character there and expand in
+  the resolution. Apply the preceding fixed vector calculation term by term. The
+  terms are natural numbers. Finiteness of the set of simple classes makes vanishing
+  of the cardinal equivalent to emptiness.
+\end{proof}
+
+\begin{lemma}[Selecting the retained cells at a regular parameter]
+  \label{lem:wc_cells}
+  \lean{BMSZ.Counting.Continuation.AV.RealProducts.cutoff_iff_simple, BMSZ.Counting.Continuation.AV.RealProducts.cutoff_iff_coordinates, BMSZ.Counting.Continuation.AV.RealProducts.regular_coordinate}
+  \lean{BMSZ.Counting.Continuation.AV.basisIn_coordinates, BMSZ.Counting.Continuation.AV.selected_indices_iff, BMSZ.Counting.Continuation.AV.basis_mem_cellSpan}
+  \lean{BMSZ.Counting.Continuation.AV.eq_cellSpan, BMSZ.Counting.Continuation.AV.RealProducts.mem_cutoff_regular, BMSZ.Counting.Continuation.AV.RealProducts.regular_cutoff_span}
+  \lean{BMSZ.Counting.Continuation.AV.restrict_by_cells, BMSZ.Counting.Continuation.AV.RealProducts.cutoff_by_cells, BMSZ.Counting.Continuation.AV.block_selection_iff}
+  \lean{BMSZ.Counting.Continuation.AV.RealProducts.real_cell_cut, BMSZ.Counting.Continuation.AV.RealProducts.real_compatible_cut}
+  \leanok
+  \uses{def:wc_action}
+  Suppose that at one regular parameter the basal vectors evaluate to distinct
+  simple basis vectors and the variety condition selects precisely the prescribed
+  cells. The retained space has the selected cell basis. If every constituent of a
+  selected cell satisfies the resolution test $A$, this realizes the cutoff in the
+  resolution. If the constituent and cell tests agree on every occurrence, the
+  realization is compatible in both directions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At a regular evaluation, membership in the cutoff is the vanishing of simple
+  coordinates outside $L$. The injected basis indices identify these coordinates
+  with the coefficients of the corresponding basal vectors. Thus the cutoff is
+  exactly the selected span. Restrict the representation and its basis to that span.
+  The assumed constituent implication gives the required support and the equivalence
+  also gives compatibility.
+\end{proof}
+
+\begin{theorem}[The exact deficit and equality test]
+  \label{thm:wc_difference}
+  \lean{BMSZ.Counting.Continuation.AV.RealProducts.count_slice, BMSZ.Counting.Continuation.AV.RealProducts.weighted_cutoff_le, BMSZ.Counting.Continuation.AV.RealProducts.weighted_cutoff_difference}
+  \lean{BMSZ.Counting.Continuation.AV.RealProducts.weighted_cutoff_iff, BMSZ.Counting.Continuation.AV.RealProducts.weighted_cutoff_eq, BMSZ.Counting.Continuation.AV.RealProducts.weighted_of_regular_cells_le}
+  \lean{BMSZ.Counting.Continuation.AV.RealProducts.weighted_of_regular_cells_difference, BMSZ.Counting.Continuation.AV.RealProducts.weighted_of_regular_cells_iff, BMSZ.Counting.Continuation.AV.RealProducts.weighted_of_regular_cells_eq}
+  \leanok
+  \uses{prop:wc_count,lem:wc_cells}
+  Write $m(n)$ for the multiplicity in the entire representation. With the one-sided
+  support test, adding $\sum_{A(n)}(m(n)-m_L(n))w(n)$ to the actual count gives
+  $\sum_{A(n)}m(n)w(n)$. This yields an upper bound. Equality holds precisely when
+  the two multiplicities agree at each allowed index of positive weight. In
+  particular the two-sided compatibility test suffices.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Remove the zero multiplicities outside the allowed set. Selection of cells gives
+  $m_L(n)\leq m(n)$ on this set, so the difference is exact in the natural numbers.
+  Add the differences termwise and factor out the weights. The finite sum of
+  nonnegative deficits vanishes exactly when every active deficit does. With
+  compatible tests every occurrence of an allowed index survives.
+\end{proof}
