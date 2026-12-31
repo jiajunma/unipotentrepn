@@ -1805,3 +1805,6 @@ import CombUnipotent.LeviExtension.PencilFibreCoefficient
 import CombUnipotent.LeviExtension.PencilFibreEntry
 import CombUnipotent.LeviExtension.PencilFibreEquation
 import CombUnipotent.LeviExtension.PencilFibreRealization
+import CombUnipotent.LeviExtension.PencilFibreDiagonal
+import CombUnipotent.LeviExtension.PencilFibreIdentity
+import CombUnipotent.LeviExtension.PencilFibreRestrict

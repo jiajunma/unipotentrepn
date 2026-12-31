@@ -11595,3 +11595,14 @@ vacuum coordinate and its inverse.
   \leanok
   Take arbitrary lengths $w_i$ on the primitive spaces and any graded linear realization of their shifts. Transport the endpoint spaces through the realization. Their dimensions in the product are sums of their dimensions on the strings. On string $i$ the contribution is precisely the $a$-eigenspace dimension in the primitive space if $n<w_i$, and zero otherwise. This gives the endpoint dimension on the actual space without choosing an invariant form on any shortened row.
 \end{proof}
+
+\begin{lemma}[Removing one step of an endpoint filtration]
+  \label{lem:levi_pencil_fibre_restrict}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_fibre_diagonal, BMSZ.Theory.LeviExtension.Effective.pencil_fibre_identity, BMSZ.Theory.LeviExtension.Effective.pencil_fibre_restrict}
+  \leanok
+  If $b+\sum_{w_i>n+1}d_i=\sum_{w_i>n}d_i$, then $b=\sum_{w_i=n+1}d_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each index the condition $n<w_i$ is the disjoint union of $w_i=n+1$ and $n+1<w_i$. This partitions the weighted sum with no restriction on zero lengths or zero weights. Cancelling the common sum above the cutoff recovers the exact-length term from the two successive endpoint ranks.
+\end{proof}
