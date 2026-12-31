@@ -1536,3 +1536,7 @@ import CombUnipotent.LeviExtension.PencilFourZero
 import CombUnipotent.LeviExtension.PencilFourPair
 import CombUnipotent.LeviExtension.PencilFourLeft
 import CombUnipotent.LeviExtension.PencilFourRight
+import CombUnipotent.LeviExtension.PencilShortPair
+import CombUnipotent.LeviExtension.PencilShortZero
+import CombUnipotent.LeviExtension.PencilShortSign
+import CombUnipotent.LeviExtension.PencilShortNormalized
