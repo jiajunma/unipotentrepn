@@ -725,6 +725,57 @@ giving at most $m$ continuations, including one for zero
 remaining slots. This proves the product bound. Other
 inequalities can only reduce it.
 
+Here is an explicit injection suitable for the
+count in (MF1). Record the even entries $t_j$ and
+bits at all positive entries. The numbers at odd
+positions are then determined by the formulas
+above. At a strict drop after an odd position its
+positivity is known even before the next even
+entry is determined. The bit at that position is
+therefore available to the next run. No later
+choice is needed to read a bit forced by an earlier
+one, by the offset calculation after (P6).
+
+Assign the empty run the number zero. For a run
+of length $m$ starting odd and having a positive
+whole pair, let $j$ count the initial zero pairs
+and let $e$ be the first positive bit, as zero or
+one. Record $2j+e$. This is strictly below $2q$.
+If there is no positive whole pair, record $2q$
+for even length and $2q+e$ for odd length with
+$e$ the trailing bit. For a run starting even
+record zero for a positive initial entry, and
+otherwise one plus the code of the remaining
+odd-start run. In all cases the number lies in
+$[0,m]$. Equality of numbers, run by run from
+the left, recovers the even entries and every
+bit. In particular at a positive even start both
+assignments have the same preceding bit, which
+forces the current one and every continuation.
+This also treats a single entry at either parity.
+Now recover the odd entries and the $l_i$. The
+alternating case has the single empty choice of
+bits with all the entries already determined.
+
+To use the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#prop:a_gl}{linear factor count}, take
+the weakly decreasing list of the $k_i$ with
+just one copy from each paired occurrence.
+For a run of height $b$ and number $r$ remove
+one bottom box in its last $r$ columns. This
+gives a strip since a strict drop allows the
+preceding column to shorten by one. The strip
+recovers each number, so its inverse painting
+under the strip equivalence gives the injection.
+The multiplicity of height $b$ in this list
+is $m_b$. Use (7.8) with cutoff $k_1$, or zero
+for the empty list. In the two quaternionic
+rows all heights are even and (7.9) gives the
+single all-dot painting. This identifies the
+bound with the factor $b$ of (MF1) in chapter 37.
+Here the integers encode possible flag data only.
+The argument does not identify a flag module with
+the induction having those integers in (MS1).
+
 By FO4 and FL5 each datum recovers at most one pair simple.
 For the determinant-one group with residual space a
 reflection on it removes orientation ambiguity. Without

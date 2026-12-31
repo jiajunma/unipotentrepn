@@ -208,6 +208,40 @@ forms. Transitivity of these translations on $G$
 determines the constant, including on every component.
 Use this convention also for a point radical.
 
+To apply \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:wf_haar_factor}{the product measure lemma}
+in its own order, start with $P K$. The groups
+are second countable locally compact Hausdorff
+groups with Borel measures, $K$ is compact,
+$P$ is closed, and $P K=G$ by inversion. Use
+the inclusion of $K$, its two-sided probability
+measure, and inversion-invariant Haar measure
+on $G$. On $P$ use the coordinates $mn$ with
+measure $dm\,dn$. This is left invariant. Left
+multiplication by $m_0$ translates the first
+variable and left multiplication by $n_0$
+translates the second by $m^{-1}n_0m$.
+Right multiplication by $m_0$ conjugates the
+second variable by $m_0^{-1}$, so the pushforward
+multiplier is $\Delta(m_0)$. Right translation by
+$N$ preserves the measure, since conjugation by a
+unipotent has determinant one. These statements
+hold for all components of $L$ and for lifts,
+since the adjoint determinant uses absolute value.
+
+The lemma supplies a positive multiple of $dg$
+from $(m,n,k)\mapsto mnk$. Absorb its reciprocal
+in $dn$. Inversion on $G$ preserves $dg$ and
+replaces the three variables by
+\[
+     k'=k^{-1},\quad m'=m^{-1},\qquad
+     n'=mn^{-1}m^{-1},\qquad dn=\Delta(m')\,dn'.
+\]
+This proves exactly (S2a). Properness in the
+lemma follows directly since $pk$ in a compact
+set forces $p$ into the intersection of $P$
+with that set times $K^{-1}$. The same holds
+in the reversed order.
+
 Use left translation and
 $F(gmn)=\Delta(m)^{-1/2}\tau(m)^{-1}F(g)$, the inverse
 argument version of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#C3}{C3}. For compactly supported
@@ -233,13 +267,57 @@ compact coefficients times finite matrices.
 
 Changing either frame by $K_L$ shows
 $A(ku,k'u')=\tau(u)^{-1}A(k,k')\tau(u')$.
-Thus the operator on all compact functions factors
-through the covariance projection and has image in
-the covariant space. Its trace there is the integral
-of its diagonal trace. Expand into rank-one kernels
-$v(k)\ell(k')$, each of trace
-$\int_K\ell(k)v(k)\,dk$. This proves (S2) for those
-finite tests. For arbitrary tests pass to the limit
+Here is the trace calculation on spaces where
+evaluation is defined. Write $E$ for the inducing
+Hilbert space, and let $Y$ be the closed subspace
+of $C(K,E)$ of functions satisfying the covariance
+under $K_L$. Use the uniform norm. This is
+a Banach space. The \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:wf_compact_evaluations}{evaluation maps}
+$Y\to E$ are continuous and jointly continuous
+in the section and the point, by the uniform
+bound and continuity of a fixed section.
+Together they separate sections.
+
+Expand the dependence on the second variable
+$t=k'$ in independent continuous coefficients and
+use a basis in the dual of the common finite
+source space, extending the dual functionals by
+the orthogonal projection. This gives the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#prop:wf_bifinite_kernel}{finite series}
+\[
+ A(k,t)x=\sum_i b_i(t)d_i(x)v_i(k),\qquad
+ b_i\in C(K),\quad d_i\in E^*,\quad v_i\in Y .
+\]
+Indeed take the products of the independent
+scalar functions and the independent functionals
+as the index set. Comparing their coefficients
+under $k\mapsto ku$ gives the required covariance
+for each $v_i$. Only continuity of the vectors
+$v_i$ on the compact group is used.
+
+The \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:wf_bifinite}{two contractions} are
+\[
+  \ell_i(F)=\int_K b_i(t)d_i(F(t))\,dt,\qquad
+  x_i=\int_K b_i(t)v_i(t)\,dt .
+\]
+They give $\sum_i v_i\ell_i$ on $Y$ and
+$\sum_i x_i d_i$ on $E$, the latter by integrating
+$A(k,k)$ and using (S2b). The former formula
+extends to the induced Hilbert space since
+$|\ell_i(F)|\le\|b_i\|_2\|d_i\|\|F\|_2$.
+It agrees there with the integrated representation
+by equality on the dense continuous sections.
+In particular point evaluation on arbitrary
+Hilbert vectors is unnecessary. The trace of
+a finite sum of rank-one operators is the sum
+of the diagonal pairings, by computing on the
+span of the output vectors. Hence
+\[
+    \sum_i\ell_i(v_i)=\sum_i d_i(x_i)
+\]
+gives (S2) for the finite tests. Both sums are
+finite even if the inducing representation has
+infinite dimension. For arbitrary tests pass to the limit
 by the compact approximations above. The transform in
 (S2) is continuous on a fixed support, since derivatives
 may be taken under the integral over the common compact
