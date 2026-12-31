@@ -8441,3 +8441,10 @@ import CombUnipotent.Howe.RadicalGroup
 import CombUnipotent.Howe.RadicalNonzero
 import CombUnipotent.Howe.RadicalPull
 import CombUnipotent.Howe.RadicalRecover
+import CombUnipotent.AC.GeometricClassicalEquiv
+import CombUnipotent.AC.GeometricClassicalExhaustion
+import CombUnipotent.AC.GeometricClassicalInduction
+import CombUnipotent.AC.GeometricClassicalPositive
+import CombUnipotent.AC.MixedIndexClassicalMember
+import CombUnipotent.AC.MixedIndexPacketEquiv
+import CombUnipotent.AC.MixedIndexPacketPositive

@@ -1,0 +1,240 @@
+\chapter{From orbit multiplicities to simple pairs}
+\label{chap:mixed_orbit_packet}
+
+We work in the classical matrix model with its specified cover. The compact group
+acts with all components. Fix a two-sided enveloping ideal $I$, a scalar action
+$\chi$ over the identity and a finite parameter type $L$. The packet consists of
+simple admissible finitely generated pairs satisfying the two conditions. The upper
+bound used below concerns arbitrary finite lists of inequivalent members. Its proof
+remains an input. The Hermitian type A model requires a separate comparison.
+
+\section{Subpairs and the finite-list argument}
+\label{sec:mo_pairs}
+
+\begin{definition}[The subpair and the factor pair]
+  \label{def:mo_part}
+  \lean{BMSZ.AC.PacketDescent.Pair.part, BMSZ.AC.PacketDescent.Pair.factor}
+  \leanok
+  For a pair $M$ and an invariant subspace $U$ use the restricted actions on $U$ and
+  the descended actions on $M/U$. Both are formed from the given pair, retaining the
+  compact action including the covering kernel.
+\end{definition}
+
+\begin{lemma}[Simple factors and the two block conditions]
+  \label{lem:mo_quot}
+  \lean{BMSZ.AC.PacketDescent.mixed_factor, BMSZ.AC.PacketDescent.mixed_kernel_length, BMSZ.AC.PacketDescent.mixed_second_factor}
+  \lean{BMSZ.AC.PacketDescent.mixed_part_ideal, BMSZ.AC.PacketDescent.mixed_factor_ideal, BMSZ.AC.PacketDescent.mixed_part_sector}
+  \lean{BMSZ.AC.PacketDescent.mixed_factor_sector, BMSZ.AC.PacketDescent.mixed_first_member, BMSZ.AC.PacketDescent.mixed_second_member}
+  \leanok
+  \uses{def:mo_part}
+  A nonzero pair of finite length has a simple quotient. Its kernel has finite
+  length and, when nonzero, also has a simple quotient. Both quotients inherit the
+  ideal containment and the action $\chi$. They are packet members whenever
+  admissibility and finite generation have been established for them.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take a simple terminal quotient of a composition series. Apply the submodule
+  length statement to its kernel and repeat the argument if the kernel is nonzero.
+  Restriction commutes with the enveloping algebra and compact actions. On a
+  quotient, lift a vector and apply the intertwining identities to the lift. This
+  proves both conditions for the quotient and for the second quotient taken inside
+  the first kernel.
+\end{proof}
+
+\begin{lemma}[Finite compact multiplicities and generation by a finite set]
+  \label{lem:mo_adm}
+  \lean{BMSZ.AC.PacketDescent.mixed_contain, BMSZ.AC.PacketDescent.mixed_admissible, BMSZ.AC.PacketDescent.mixed_grow}
+  \lean{BMSZ.AC.PacketDescent.mixed_stage, BMSZ.AC.PacketDescent.mixed_hull, BMSZ.AC.PacketDescent.mixed_span}
+  \lean{BMSZ.AC.PacketDescent.mixed_generators, BMSZ.AC.PacketDescent.mixed_classical_simple, BMSZ.AC.PacketDescent.mixed_classical_member}
+  \leanok
+  In the finite-dimensional classical matrix setting, a simple pair for a classical
+  cover is admissible and finitely generated. Thus the ideal and sector tests
+  suffice to place such a simple pair in the packet.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The finite compact type bound for finite length puts the images of all
+  intertwiners from one fixed compact test in a single finite-dimensional space.
+  Postcomposition with its inclusion bounds the dimension of the intertwiner space.
+  For generation choose a nonzero vector and a finite-dimensional compact invariant
+  space containing it. Its pair hull contains that vector and so is the whole simple
+  module. Any Lie invariant subspace containing a finite spanning set of the compact
+  space contains every derivative stage by induction, and hence contains the hull.
+\end{proof}
+
+\begin{lemma}[Separation by a nonempty part of a fibre]
+  \label{lem:mo_count}
+  \lean{BMSZ.AC.PacketDescent.mixed_point_index, BMSZ.AC.PacketDescent.mixed_separated, BMSZ.AC.PacketDescent.mixed_finite_exhaustion}
+  \lean{BMSZ.AC.PacketDescent.mixed_detected_exhaustion, BMSZ.AC.PacketDescent.mixed_finite_equiv}
+  \leanok
+  Let $\pi:\Omega\to L$ and attach to each packet member an isomorphism invariant
+  function $R$ on $\Omega$ with values in the natural numbers. Assume each member
+  has a positive coordinate. If members $S_i$ satisfy $R(S_i)(x)\leq[\pi(x)=i]$,
+  they are pairwise inequivalent. Under the finite-list bound $|L|$, they give all
+  packet classes exactly once.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a positive coordinate of $S_i$. It determines $i$ and must determine the
+  same index on any isomorphic member of the list. If a further class existed,
+  adjoining one representative would give a separated list indexed by $L$ with one
+  added element. This contradicts the bound even for empty $L$. Taking classes
+  therefore gives a bijection.
+\end{proof}
+
+\begin{lemma}[A second simple quotient would repeat a positive coefficient]
+  \label{lem:mo_two}
+  \lean{BMSZ.AC.PacketDescent.mixed_nonzero, BMSZ.AC.PacketDescent.mixed_double_rank, BMSZ.AC.PacketDescent.mixed_no_second}
+  \lean{BMSZ.AC.PacketDescent.mixed_zero, BMSZ.AC.PacketDescent.mixed_zero_kernel, BMSZ.AC.PacketDescent.mixed_simple}
+  \leanok
+  \uses{lem:mo_quot,lem:mo_count}
+  Let $F_i$ be nonzero finite-length pairs. Require membership in the packet for
+  each simple quotient and each simple quotient of its kernel. Suppose the
+  coordinates of $F_i$ are the indicator of the fibre over $i$. Assume additivity
+  for the first quotient and its kernel and that coordinates of a second quotient do
+  not exceed those of that kernel. Under the detection, invariance and list bound
+  above each $F_i$ is itself a packet member. If $\pi$ is onto and zero pairs have
+  zero coordinates, nonvanishing of every $F_i$ follows from the indicator identity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose one simple quotient $S_i$ for each $i$. Additivity gives the required bound
+  on $R(S_i)$, so these quotients exhaust the packet. If the first kernel is
+  nonzero, take a second quotient. Its positive coordinate must belong to the same
+  fibre. Exhaustion and separation now identify its class with that of $S_i$. At
+  that coordinate the two quotients together contribute at least two, contradicting
+  the indicator identity. The zero kernel identifies $F_i$ with $S_i$. To prove the
+  final assertion evaluate the indicator at any preimage of $i$.
+\end{proof}
+
+\begin{theorem}[Classification from the fibre identities]
+  \label{thm:mo_packet}
+  \lean{BMSZ.AC.PacketDescent.mixed_packet_member, BMSZ.AC.PacketDescent.mixed_packet_exhaustion, BMSZ.AC.PacketDescent.mixed_packet_equiv}
+  \lean{BMSZ.AC.PacketDescent.mixed_packet_positive, BMSZ.AC.PacketDescent.mixed_classical_induction, BMSZ.AC.PacketDescent.mixed_classical_exhaustion}
+  \lean{BMSZ.AC.PacketDescent.mixed_classical_equiv, BMSZ.AC.PacketDescent.mixed_classical_positive}
+  \leanok
+  \uses{lem:mo_quot,lem:mo_adm,lem:mo_count,lem:mo_two}
+  Assume the finite length, block and sector conditions on $F_i$, the fibre
+  identities and the rank and list hypotheses just stated. The induced pairs are
+  simple, and $i\mapsto[F_i]$ gives a bijection from $L$ to the packet. In the
+  general reduction supply admissibility and finite generation of the two sorts of
+  simple quotients explicitly. For the classical cover these follow from simplicity.
+  Given positive invariant forms on the $F_i$, every packet member has such a form
+  for the specified real Lie algebra and compact group.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the inherited block conditions and the two quotient tests, discharging the
+  finiteness hypotheses in the classical case. Apply the preceding argument and the
+  finite-list bijection. Pull the form back along the full pair isomorphism. This
+  last deduction requires the input forms and leaves construction of a unitary
+  representation of the group as a separate question.
+\end{proof}
+
+\section{The actual equivariant cycle}
+\label{sec:mo_cycle}
+
+\begin{definition}[Reading a natural orbit coordinate]
+  \label{def:mo_rank}
+  \lean{BMSZ.AC.PacketDescent.pairSymbol, BMSZ.AC.PacketDescent.rankNumber, BMSZ.AC.PacketDescent.geometricRank}
+  \lean{BMSZ.AC.PacketDescent.Pair.drop, BMSZ.AC.PacketDescent.Pair.dropKernel}
+  \leanok
+  On the finite-length locus choose a compatible filtration, take its target class
+  for the dual cover and read the complex orbit coordinate by an inverse on the
+  image of the natural numbers. Extend the class by zero away from that locus. Use
+  the canonical projection to a factor and its actual kernel. All rank identities
+  below are on the stated bounded locus.
+\end{definition}
+
+\begin{lemma}[Nonnegative integers and additivity on actual classes]
+  \label{lem:mo_natural}
+  \lean{BMSZ.AC.PacketDescent.geometric_read, BMSZ.AC.PacketDescent.geometric_coordinate, BMSZ.AC.PacketDescent.geometric_integral}
+  \lean{BMSZ.AC.PacketDescent.geometric_recover, BMSZ.AC.PacketDescent.geometric_vanish, BMSZ.AC.PacketDescent.geometric_some}
+  \lean{BMSZ.AC.PacketDescent.geometric_add}
+  \leanok
+  \uses{def:mo_rank}
+  For an actual class, each complex orbit coordinate is the cast of its natural
+  reading. Natural readings add on actual classes. If the weak cycle is nonzero,
+  some reading is positive.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Represent an actual class by the scalar extension of an effective integral class.
+  Its weak rank at each point is a nonnegative integer. Evaluate the scalar
+  extension on the pure tensor and take the associated natural number. The cast into
+  the complex numbers is injective, so this procedure recovers the value and
+  respects addition. If all readings vanished, injectivity of the integer cast would
+  give zero in every coordinate of the integral weak cycle. Its scalar extension
+  would vanish as well.
+\end{proof}
+
+\begin{lemma}[Independence, transport and exactness of the symbol]
+  \label{lem:mo_transport}
+  \lean{BMSZ.AC.PacketDescent.geometric_symbol, BMSZ.AC.PacketDescent.geometric_actual, BMSZ.AC.PacketDescent.geometric_target}
+  \lean{BMSZ.AC.PacketDescent.geometric_trivial, BMSZ.AC.PacketDescent.geometric_zero, BMSZ.AC.PacketDescent.geometric_equivalent}
+  \lean{BMSZ.AC.PacketDescent.geometric_kernel, BMSZ.AC.PacketDescent.geometric_length, BMSZ.AC.PacketDescent.geometric_bounded}
+  \lean{BMSZ.AC.PacketDescent.geometric_exact, BMSZ.AC.PacketDescent.geometric_split}
+  \leanok
+  \uses{def:mo_rank,lem:mo_natural}
+  On a nonempty orbit shape, finite-length pairs bounded by its closure have actual
+  target classes independent of the compatible filtration. The classes agree under a
+  full pair equivalence and split as the sum of the classes of the quotient and the
+  kernel. Zero pairs have zero class.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compare the chosen filtration with any prescribed one by filtration transport on
+  the supported locus. Transport through an isomorphism gives equality on equivalent
+  pairs. The canonical quotient supplies finite length and the same support bound on
+  both terms. Use its image and kernel filtrations in the exact projection formula
+  and identify the kernel of the quotient map with the given subspace. The target of
+  a filtration on a zero space vanishes.
+\end{proof}
+
+\begin{lemma}[Detection from the stable core and the upper bound]
+  \label{lem:mo_detect}
+  \lean{BMSZ.AC.PacketDescent.geometric_additive, BMSZ.AC.PacketDescent.geometric_monotone, BMSZ.AC.PacketDescent.geometric_second}
+  \lean{BMSZ.AC.PacketDescent.geometric_bound, BMSZ.AC.PacketDescent.geometric_same, BMSZ.AC.PacketDescent.geometric_indicator}
+  \lean{BMSZ.AC.PacketDescent.geometric_fibre, BMSZ.AC.PacketDescent.geometric_core_some}
+  \leanok
+  \uses{lem:mo_natural,lem:mo_transport}
+  The actual natural readings satisfy additivity and quotient monotonicity. An upper
+  bound on the variety of $I$ gives the support bound on every pair annihilated by
+  $I$. Assume the indicated Duflo and central extension data, containment of the
+  stable core in $I$ and the lower bound on the dimension of its variety by the
+  dimension of the orbit. Then every simple packet member has a positive reading.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take natural readings of the exact symbol identity. The kernel contributes a
+  nonnegative term, and the argument applies again inside the kernel. Inclusion of
+  annihilators reverses the variety bound. The stable core containment gives the
+  character equations. With the lower estimate and support bound the rank detection
+  theorem makes the weak cycle nonzero on a nonzero simple member. Actuality now
+  gives a positive coordinate. For a proposed list the prescribed filtration
+  computes the same symbol, so the complex indicator descends by injectivity of the
+  natural cast.
+\end{proof}
+
+\begin{theorem}[Classification using the actual orbit symbols]
+  \label{thm:mo_geometry}
+  \lean{BMSZ.AC.PacketDescent.geometric_classical_induction, BMSZ.AC.PacketDescent.geometric_classical_equiv, BMSZ.AC.PacketDescent.geometric_classical_exhaustion}
+  \lean{BMSZ.AC.PacketDescent.geometric_classical_positive}
+  \leanok
+  \uses{thm:mo_packet,lem:mo_detect}
+  In the classical matrix model, suppose the geometric hypotheses of the preceding
+  lemma hold. Let a finite family $F_i$ of finite-length pairs in the specified
+  block and sector have target symbols whose ranks are one exactly on the fibres of
+  a surjection onto $L$, and zero elsewhere. If the packet satisfies the independent
+  finite-list bound $|L|$, the given pairs are simple and give all classes exactly
+  once. Positive forms on these pairs transfer to all members.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the natural ranks just constructed. Their values on the zero pair, invariance,
+  detection, first quotient equality and second quotient inequality provide the
+  hypotheses of the finite-list classification. Apply it with the given upper bound
+  and symbol identities. The indicator formula for a concrete induction, the
+  geometric estimates and the upper bound remain input theorems at that application.
+\end{proof}

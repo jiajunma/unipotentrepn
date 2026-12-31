@@ -1,0 +1,241 @@
+\chapter{Signed coefficients and the special fibre}
+\label{chap:special_layer_comparison}
+
+We isolate the module calculations used in JAMS Sections 9 and 10. Let $A$ act on
+the polynomial lattice $N$, let $t$ denote time and let $I$ be the support ideal.
+Put $M=N/tN$ and $L_i=I^i M/I^{i+1}M$. There are two different quotients in the
+calculation. The fixed equations will kill the completed lattice. The reduced
+support ideal need only kill the individual layers. These conditions are verified
+separately in any application.
+
+\section{The base change of a special layer}
+\label{sec:sp_base}
+
+\begin{lemma}[Comparing the successive powers]
+  \label{lem:sp_power}
+  \lean{BMSZ.Theory.LeviExtension.Effective.central_top, BMSZ.Theory.LeviExtension.Effective.central_time, BMSZ.Theory.LeviExtension.Effective.central_map_multiple}
+  \lean{BMSZ.Theory.LeviExtension.Effective.central_map_power, BMSZ.Theory.LeviExtension.Effective.central_multiple, BMSZ.Theory.LeviExtension.Effective.central_power}
+  \lean{BMSZ.Theory.LeviExtension.Effective.central_product, BMSZ.Theory.LeviExtension.Effective.central_spans, BMSZ.Theory.LeviExtension.Effective.central_consecutive}
+  \lean{BMSZ.Theory.LeviExtension.Effective.central_point_image, BMSZ.Theory.LeviExtension.Effective.central_special_image}
+  \leanok
+  A surjective linear map carries the powers of the support ideal onto the powers in
+  its target. In particular this holds for the time quotient. Inside $I^iM$, the
+  inverse image of $I^{i+1}M$ is the multiple by $I$ of the whole power module.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use surjectivity to identify the image of the top submodule, and commute the image
+  with scalar multiplication, spans and ideal multiplication. Ideal multiplication
+  identifies the next power with $I$ times the current power. Mapping the internal
+  multiple by the inclusion gives that same submodule, and injectivity identifies
+  its preimage.
+\end{proof}
+
+\begin{lemma}[Transport and flat extension of the layers]
+  \label{lem:sp_flat}
+  \lean{BMSZ.Theory.LeviExtension.Effective.central_transport, BMSZ.Theory.LeviExtension.Effective.central_layer_equiv, BMSZ.Theory.LeviExtension.Effective.central_quotient}
+  \lean{BMSZ.Theory.LeviExtension.Effective.central_special, BMSZ.Theory.LeviExtension.Effective.central_flat_power, BMSZ.Theory.LeviExtension.Effective.central_flat_multiple}
+  \lean{BMSZ.Theory.LeviExtension.Effective.central_flat_subquotient, BMSZ.Theory.LeviExtension.Effective.central_flat_layer, BMSZ.Theory.LeviExtension.Effective.central_orbit_layer}
+  \leanok
+  \uses{lem:sp_power}
+  A linear equivalence transports the time quotient and the successive power
+  quotients. A flat scalar extension transports each $L_i$ to the corresponding
+  layer computed after extension. Restricting scalars from the chart ring to the
+  section ring identifies the layer with the quotient used for the orbit powers.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Carry the powers through the maps of the equivalence in both directions and
+  descend to the quotient. For a flat extension tensor the inclusion of the power
+  into the ambient module. Its image is the extended power and injectivity gives the
+  required identification. Right exactness computes the quotient by the internal
+  multiple. Apply this first to the time quotient and then to each power, and use
+  the preceding identification for the orbit power convention.
+\end{proof}
+
+\begin{lemma}[Passage to a quotient of the scalar ring]
+  \label{lem:sp_surj}
+  \lean{BMSZ.Theory.LeviExtension.Effective.descent_scalar, BMSZ.Theory.LeviExtension.Effective.descent_tensor, BMSZ.Theory.LeviExtension.Effective.descent_time}
+  \lean{BMSZ.Theory.LeviExtension.Effective.descent_reduction, BMSZ.Theory.LeviExtension.Effective.descent_power, BMSZ.Theory.LeviExtension.Effective.descent_orbit}
+  \lean{BMSZ.Theory.LeviExtension.Effective.descent_restriction, BMSZ.Theory.LeviExtension.Effective.descent_algebraic, BMSZ.Theory.LeviExtension.Effective.descent_special}
+  \lean{BMSZ.Theory.LeviExtension.Effective.descent_transport, BMSZ.Theory.LeviExtension.Effective.descent_ker, BMSZ.Theory.LeviExtension.Effective.descent_image}
+  \leanok
+  \uses{lem:sp_power,lem:sp_flat}
+  If $A\to R$ is onto and its kernel annihilates $N$, the layers after base change
+  to $R$ agree over $A$ with the original ones. In the reverse direction the scalar
+  kernel acts trivially on any module equivalent to a module restricted from $R$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Give $N$ the quotient action using lifts of scalars. Its well-definedness follows
+  from the annihilation condition. The tensor comparison has inverse
+  $n\mapsto1\otimes n$ since every scalar can be lifted. A linear map respecting $A$
+  then respects $R$. The time multiples and extended ideal powers agree after
+  restriction by lifting their scalar coefficients. Apply the quotient comparison
+  twice. The converse follows by intertwining the action of each element of the
+  scalar kernel.
+\end{proof}
+
+\begin{theorem}[The completed layer in the fixed quotient]
+  \label{thm:sp_cartan}
+  \lean{BMSZ.Theory.LeviExtension.Effective.descent_ideal, BMSZ.Theory.LeviExtension.Effective.descent_parameter, BMSZ.Theory.LeviExtension.Effective.descent_composite}
+  \lean{BMSZ.Theory.LeviExtension.Effective.descent_cancel, BMSZ.Theory.LeviExtension.Effective.descent_extension, BMSZ.Theory.LeviExtension.Effective.descent_fibre}
+  \lean{BMSZ.Theory.LeviExtension.Effective.descent_completion, BMSZ.Theory.LeviExtension.Effective.descent_comparison, BMSZ.Theory.LeviExtension.Effective.descent_annihilator}
+  \lean{BMSZ.Theory.LeviExtension.Effective.descent_fixed, BMSZ.Theory.LeviExtension.Effective.descent_cartan}
+  \leanok
+  \uses{lem:sp_flat,lem:sp_surj}
+  Suppose $A\to R$ is onto with kernel killing $N$, and $B$ is flat over $R$ in the
+  indicated tower. Let $J\subset B$ be contained in the extension of the annihilator
+  of $N$. There is a $B$-linear equivalence from $B\otimes_A L_i$ to the $i$th
+  special layer computed on $(B/J)\otimes_A N$, with the images of $t$ and $I$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pass to $R$ using the preceding quotient argument. Apply flat extension from $R$
+  to $B$, cancel the intermediate tensor and identify the two successive images of
+  $I$ and $t$ with their direct images. Every element of $J$ already acts by zero on
+  $B\otimes_A N$ by the annihilator inclusion. Apply the surjective scalar argument
+  again to pass from $B$ to $B/J$. The only flatness used in this comparison is over
+  $R$.
+\end{proof}
+
+\begin{theorem}[A basis in orbit coordinates]
+  \label{thm:sp_basis}
+  \lean{BMSZ.Theory.LeviExtension.Effective.fibre_affine, BMSZ.Theory.LeviExtension.Effective.fibre_all, BMSZ.Theory.LeviExtension.Effective.fibre_direct}
+  \lean{BMSZ.Theory.LeviExtension.Effective.fibre_extend, BMSZ.Theory.LeviExtension.Effective.fibre_family, BMSZ.Theory.LeviExtension.Effective.fibre_fixed_ideal}
+  \lean{BMSZ.Theory.LeviExtension.Effective.fibre_fixed_time, BMSZ.Theory.LeviExtension.Effective.fibre_free, BMSZ.Theory.LeviExtension.Effective.fibre_free_section}
+  \lean{BMSZ.Theory.LeviExtension.Effective.fibre_maps, BMSZ.Theory.LeviExtension.Effective.fibre_orbit, BMSZ.Theory.LeviExtension.Effective.fibre_rank}
+  \lean{BMSZ.Theory.LeviExtension.Effective.fibre_section, BMSZ.Theory.LeviExtension.Effective.fibre_time_entry, BMSZ.Theory.LeviExtension.Effective.fibre_transfer}
+  \leanok
+  \uses{thm:sp_cartan}
+  Let the section ring $S$ act through $B$. With the preceding hypotheses, a basis
+  of $B\otimes_A L_i$ over $S$ indexed by $d_i$ elements gives the affine chart
+  basis for the indicated quotient and section maps. This holds simultaneously over
+  any finite initial interval of layers. Over a nontrivial section ring, finite
+  freeness with that rank suffices.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Restrict the completed equivalence to $S$, transport the given basis and apply the
+  orbit power identification. Express the scalar structures through the actual ring
+  maps and identify the time element by its given equality. For finite free modules
+  use a finite basis with the prescribed rank. Apply the construction independently
+  at each index, including rank zero.
+\end{proof}
+
+\section{From a reduced component to the section}
+\label{sec:sp_section}
+
+\begin{lemma}[Generic bases over one open set]
+  \label{lem:sp_generic}
+  \lean{BMSZ.Theory.LeviExtension.Effective.generic_base, BMSZ.Theory.LeviExtension.Effective.generic_chart, BMSZ.Theory.LeviExtension.Effective.generic_dimension}
+  \lean{BMSZ.Theory.LeviExtension.Effective.generic_family, BMSZ.Theory.LeviExtension.Effective.generic_invert, BMSZ.Theory.LeviExtension.Effective.generic_lift}
+  \lean{BMSZ.Theory.LeviExtension.Effective.generic_nonzero, BMSZ.Theory.LeviExtension.Effective.generic_point, BMSZ.Theory.LeviExtension.Effective.generic_ranks}
+  \lean{BMSZ.Theory.LeviExtension.Effective.generic_ring, BMSZ.Theory.LeviExtension.Effective.generic_simultaneous, BMSZ.Theory.LeviExtension.Effective.generic_specialize}
+  \lean{BMSZ.Theory.LeviExtension.Effective.generic_tensor, BMSZ.Theory.LeviExtension.Effective.generic_tower, BMSZ.Theory.LeviExtension.Effective.generic_uniform}
+  \leanok
+  For finitely many finitely presented modules over a domain $D$, one nonzero
+  element $r$ suffices so that every scalar extension inverting $r$ has bases of the
+  respective dimensions over the fraction field. This also covers the empty family.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Identify localization at the nonzero elements with scalar extension to the
+  fraction field. Lift a finite basis there to a basis over a principal localization
+  by finite presentation. Take the product of the finitely many denominators, which
+  is nonzero in the domain. Inverting the product inverts each factor. Extend the
+  individual bases and use the tensor tower equivalence to compute their sizes. The
+  empty product is one.
+\end{proof}
+
+\begin{lemma}[When the reduced section is an isomorphism]
+  \label{lem:sp_retract}
+  \lean{BMSZ.Theory.LeviExtension.Effective.section_scalar, BMSZ.Theory.LeviExtension.Effective.section_range, BMSZ.Theory.LeviExtension.Effective.section_residue}
+  \lean{BMSZ.Theory.LeviExtension.Effective.section_quotient_residue, BMSZ.Theory.LeviExtension.Effective.section_surjective, BMSZ.Theory.LeviExtension.Effective.section_injective}
+  \lean{BMSZ.Theory.LeviExtension.Effective.section_bijective, BMSZ.Theory.LeviExtension.Effective.section_retract}
+  \leanok
+  Let $C=B/K$ be finite over $S$. Suppose a ring retraction $B\to S$ of the section
+  kills $K$. Suppose also that modulo a Jacobson ideal of $S$ every element of $C$
+  is represented by a section value. Then $S\to C$ is bijective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The retraction gives injectivity after quotienting. Write the residue condition as
+  containment of the whole finite module in the sum of the section range and the
+  ideal multiple of the module. Nakayama gives containment in the range. The
+  condition may be checked on lifts from $B$ by surjectivity of the quotient map.
+\end{proof}
+
+\begin{lemma}[Descent of a component basis]
+  \label{lem:sp_component}
+  \lean{BMSZ.Theory.LeviExtension.Effective.section_vector, BMSZ.Theory.LeviExtension.Effective.section_basis, BMSZ.Theory.LeviExtension.Effective.section_quotient}
+  \lean{BMSZ.Theory.LeviExtension.Effective.section_reduced, BMSZ.Theory.LeviExtension.Effective.section_lift, BMSZ.Theory.LeviExtension.Effective.section_annihilator}
+  \lean{BMSZ.Theory.LeviExtension.Effective.section_special, BMSZ.Theory.LeviExtension.Effective.section_component, BMSZ.Theory.LeviExtension.Effective.section_open}
+  \lean{BMSZ.Theory.LeviExtension.Effective.section_family, BMSZ.Theory.LeviExtension.Effective.section_zero}
+  \leanok
+  \uses{lem:sp_retract,lem:sp_surj}
+  Let $K=IB$ and $C=B/K$. Suppose $S\to C$ is bijective and a component ring $D$
+  acts on $C$ compatibly with $A$. A basis over $C$ of $C\otimes_D(D\otimes_A L_i)$
+  gives a basis of the same size over $S$ of $B\otimes_A L_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Cancel the intermediate extension through $D$. Since $I$ kills $L_i$, its
+  extension to $B$ kills $B\otimes_A L_i$. The quotient comparison identifies this
+  tensor with $C\otimes_A L_i$. Restrict the basis isomorphism to $S$ and use the
+  bijection on each coordinate. A subsingleton module also has the empty basis
+  directly.
+\end{proof}
+
+\begin{definition}[The component multiplicities]
+  \label{def:sp_rank}
+  \lean{BMSZ.Theory.LeviExtension.Effective.componentRank}
+  \leanok
+  For a domain $D$ over $A$, write $d_i$ for the dimension of $(D\otimes_A
+  L_i)\otimes_D\operatorname{Frac}(D)$ over the fraction field. The action of $A$ on
+  the chosen component is part of the data.
+\end{definition}
+
+\begin{lemma}[Positive rank forces the image containment]
+  \label{lem:sp_support}
+  \lean{BMSZ.Theory.LeviExtension.Effective.spread_part, BMSZ.Theory.LeviExtension.Effective.spread_quotient, BMSZ.Theory.LeviExtension.Effective.spread_layer}
+  \lean{BMSZ.Theory.LeviExtension.Effective.spread_special, BMSZ.Theory.LeviExtension.Effective.spread_scalar, BMSZ.Theory.LeviExtension.Effective.spread_field}
+  \lean{BMSZ.Theory.LeviExtension.Effective.spread_domain, BMSZ.Theory.LeviExtension.Effective.spread_support, BMSZ.Theory.LeviExtension.Effective.spread_sum}
+  \leanok
+  \uses{def:sp_rank}
+  If $H$ annihilates $N$ and some $d_i$ is positive, then $H$ maps to zero in $D$.
+  Positivity of a finite sum of the $d_i$ also suffices.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The annihilator restricts to every submodule and descends to every quotient. Its
+  image thus annihilates each successive layer and its two scalar extensions. Over a
+  field a nonzero annihilating scalar would force every vector to vanish. The map
+  from the domain to its fraction field is injective, so each element of $H$ maps to
+  zero in $D$. If containment failed, every summand in the finite sum would be zero.
+\end{proof}
+
+\begin{theorem}[The reduced section test on positive components]
+  \label{thm:sp_bridge}
+  \lean{BMSZ.Theory.LeviExtension.Effective.spread_finite, BMSZ.Theory.LeviExtension.Effective.spread_presentation, BMSZ.Theory.LeviExtension.Effective.spread_open}
+  \lean{BMSZ.Theory.LeviExtension.Effective.spread_empty, BMSZ.Theory.LeviExtension.Effective.spread_reduced_zero, BMSZ.Theory.LeviExtension.Effective.spread_zero}
+  \lean{BMSZ.Theory.LeviExtension.Effective.spread_compare, BMSZ.Theory.LeviExtension.Effective.spread_family, BMSZ.Theory.LeviExtension.Effective.spread_bridge}
+  \leanok
+  \uses{lem:sp_generic,lem:sp_component,lem:sp_support}
+  For a finite lattice over Noetherian $A$ and a Noetherian domain $D$ over $A$, fix
+  a finite initial interval of indices. The component bases exist simultaneously on
+  a nonempty principal open. Given these bases on $C$ and $H$ as above, the
+  completed bases over $S$ follow provided $S\to C$ is bijective whenever $H$
+  vanishes on $D$. This last implication and membership of the actual chart in the
+  open remain geometric inputs.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Every special layer is a subquotient of a finite module over a Noetherian ring.
+  Its extension to $D$ is finite and hence finitely presented. Use the common open
+  for this finite family. When one rank is positive the image containment gives the
+  premise of the section test, and the basis comparison applies. When a rank is zero
+  its reduced tensor has an empty basis. The same is true of the completed tensor by
+  the quotient equivalence, without any section test. These arguments include an
+  interval of length zero.
+\end{proof}

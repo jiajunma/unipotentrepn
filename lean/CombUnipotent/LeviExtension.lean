@@ -2047,3 +2047,14 @@ import CombUnipotent.LeviExtension.CovariantLatticeFormula
 import CombUnipotent.LeviExtension.LayerSupportNilpotent
 import CombUnipotent.LeviExtension.UniformFamily
 import CombUnipotent.LeviExtension.UniformSigned
+import CombUnipotent.LeviExtension.CentralLayerSpecialImage
+import CombUnipotent.LeviExtension.FibreLayerAll
+import CombUnipotent.LeviExtension.FibreLayerExtend
+import CombUnipotent.LeviExtension.FibreLayerFamily
+import CombUnipotent.LeviExtension.FibreLayerRank
+import CombUnipotent.LeviExtension.FreeLayerDimension
+import CombUnipotent.LeviExtension.OrbitLayerLift
+import CombUnipotent.LeviExtension.OrbitLayerQuotientResidue
+import CombUnipotent.LeviExtension.SpreadLayerBridge
+import CombUnipotent.LeviExtension.SpreadLayerOpen
+import CombUnipotent.LeviExtension.SpreadLayerSum
