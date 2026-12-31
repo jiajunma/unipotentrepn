@@ -1762,3 +1762,8 @@ import CombUnipotent.LeviExtension.PencilColumnFormula
 import CombUnipotent.LeviExtension.PencilResidualTrace
 import CombUnipotent.LeviExtension.PencilResidualSeparation
 import CombUnipotent.LeviExtension.PencilResidualTangent
+import CombUnipotent.LeviExtension.PencilResidualZero
+import CombUnipotent.LeviExtension.PencilResidualProjection
+import CombUnipotent.LeviExtension.PencilResidualKernel
+import CombUnipotent.LeviExtension.PencilResidualEntry
+import CombUnipotent.LeviExtension.PencilResidualWitness
