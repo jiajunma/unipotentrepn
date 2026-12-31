@@ -1695,3 +1695,6 @@ import CombUnipotent.LeviExtension.PencilOrbitFormula
 import CombUnipotent.LeviExtension.PencilWittProjection
 import CombUnipotent.LeviExtension.PencilWittImage
 import CombUnipotent.LeviExtension.PencilWittEmbedding
+import CombUnipotent.LeviExtension.PencilWittAction
+import CombUnipotent.LeviExtension.PencilWittGrading
+import CombUnipotent.LeviExtension.PencilWittSum
