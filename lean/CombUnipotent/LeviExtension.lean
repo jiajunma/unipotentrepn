@@ -1778,3 +1778,7 @@ import CombUnipotent.LeviExtension.PencilResidualSum
 import CombUnipotent.LeviExtension.PencilResidualCenter
 import CombUnipotent.LeviExtension.PencilResidualDeformation
 import CombUnipotent.LeviExtension.PencilResidualRealization
+import CombUnipotent.LeviExtension.PencilResidualConjugate
+import CombUnipotent.LeviExtension.PencilResidualOrbit
+import CombUnipotent.LeviExtension.PencilResidualModel
+import CombUnipotent.LeviExtension.PencilResidualFixed
