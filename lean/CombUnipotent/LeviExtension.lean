@@ -1409,3 +1409,7 @@ import CombUnipotent.LeviExtension.MarkedPencilPoint
 import CombUnipotent.LeviExtension.MarkedPencilTime
 import CombUnipotent.LeviExtension.MarkedPencilNontrivial
 import CombUnipotent.LeviExtension.MarkedPencilLift
+import CombUnipotent.LeviExtension.CompactMotionPoint
+import CombUnipotent.LeviExtension.CompactMotionLift
+import CombUnipotent.LeviExtension.CompactMotionProduct
+import CombUnipotent.LeviExtension.CompactMotionOpen
