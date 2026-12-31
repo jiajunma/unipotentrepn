@@ -1,0 +1,62 @@
+{
+  "id": "CountingSignedString",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_separation.tex",
+  "statement": "At the greatest exponent the sign monomials for different signed multiplicities have disjoint nonempty supports. All leading terms before the inducing signs have positive coefficients apart from the same nonzero filter scalar.",
+  "stmt_deps": [
+    "CountingAxis"
+  ],
+  "proof_deps": [
+    "CountingScalarAxis",
+    "CountingLemma66",
+    "HalfNeutralStrings"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero. For the split-axis and overlap assertions restrict to B,C,M,D. In D take positive residual dimension. A split-axis calculation requires a nonempty list, with a nonempty ambient split plane. The good factor may be a line or a space of dimension zero. Within a good group the last special hyperbolic plane uses one ordered frame component at a time.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_separation.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "On the indicated chamber (S6) is a finite exponential\npolynomial. In a block of size $k$ and a fixed choice\nof reciprocals order the numbers $\\epsilon_i u_i$\ndecreasingly. Each difference is the larger exponential\nin absolute value times one minus the product of the\ntwo signs times the ratio of the smaller exponential\nto the larger. The largest term has coefficient one\nbefore the inducing sign. Its exponents on this ordered\nlist are\n$$\n                     (k-1)/2,\\ (k-3)/2,\\ldots,(1-k)/2 .\n$$\nEquivalently expand the ordinary Vandermonde determinant\nafter fixing the signs of its factors. Every term\nassigns a permutation of that same string, with its\ncoordinate signs $\\epsilon_i$. Thus the lexicographically\ngreatest possible exponent in the total sum is the\ndecreasing list of \\emph{absolute} string entries\nwith repetitions. It is attained: allocate the entries\nof those strings in order of absolute value to the\nsuccessive $u_i$, choosing the reciprocal for negative\nentries. For a fixed assignment attaining it, the\nterm is the largest term of that assignment. Otherwise\na larger term would exceed the common maximum.\nIts coefficient before the inducing sign is consequently\npositive and independent of all $s_i$. This argument\nalso covers a zero entry and every tie of absolute\nvalues. The differential operators multiply this\ncoefficient by a common nonzero scalar since the good\nand bad coordinates have opposite residues modulo\nintegers, unchanged by negation.",
+      "uses": [
+        "CountingScalarAxis",
+        "CountingLemma66",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At this exponent each sign monomial is indexed by\nthe subset of positions assigned to signed blocks.\nThe absolute entries at those positions give exactly\nthe multiset of absolute strings of the signed blocks.\nRecover their sizes from largest to smallest. For\nlargest remaining size $k>1$ count the occurrences\nof $(k-1)/2$ and divide by two, then subtract the\nentire strings of those copies. For $k=1$ count the\nremaining zeros. Hence distinct allocations of numbers\nof signed copies have disjoint monomial supports.\nEach of the supports is nonempty since its contributions\nare positive before the same common scalar. The sign\nmonomials are independent by summing their pairwise\nproducts over the sign group, each unmatched coordinate\ngiving a zero factor.\n\nIn particular the leading coefficient for a fixed assignment cannot cancel internally. The exponents of $u_i$ in an individual determinant are the distinct entries of its string multiplied by the prescribed signs of the logarithms, so a permutation giving any fixed exponent vector is unique. The greatest term before expanding comes by choosing the larger absolute value in each factor. All other choices lower a positive linear combination of the differences on this entire chamber and the first affected exponent in decreasing $u_i$ order decreases. Neither the argument nor the monomial test assumes the blocks have different sizes.",
+      "uses": [
+        "CountingScalarAxis",
+        "CountingLemma66",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

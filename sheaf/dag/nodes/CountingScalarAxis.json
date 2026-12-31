@@ -1,0 +1,85 @@
+{
+  "id": "CountingScalarAxis",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_separation.tex",
+  "statement": "On m separated axes the product of the good differential operators annihilates all assignments except those entirely in scalar blocks. After the common sheet is removed, each surviving term before differentiation is the residual trace times (S6), with its prescribed signs.",
+  "stmt_deps": [
+    "CountingAxis"
+  ],
+  "proof_deps": [
+    "CountingAxisCoefficient",
+    "CountingFrameRestriction",
+    "CountingMixedSize",
+    "CountingPositiveColumn",
+    "CountingLemma92",
+    "ACC8m"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero. For the split-axis and overlap assertions restrict to B,C,M,D. In D take positive residual dimension. A split-axis calculation requires a nonempty list, with a nonempty ambient split plane. The good factor may be a line or a space of dimension zero. Within a good group the last special hyperbolic plane uses one ordered frame component at a time.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/blueprint/papers/counting/linear.md",
+      "lean/blueprint/papers/ac/linear-pairs.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_separation.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Take $m=\\sum k_i$ separated split axes in the ambient\ngroup. Put $t_i=s_i\\exp u_i$ where $s_i\\in\\{1,-1\\}$\nand $u_1>\\cdots>u_m>0$. The residual matrix $h$ is\narbitrary in a relatively compact open of the good\ngroup. Take the lower bound on $u_m$ large enough\nto separate all these axes from its spectrum and\nreciprocals. These opens exhaust the good group.\nFor the indicated groups allow\na zero-dimensional residual space and in $B$ also\na residual line. In the former case there are no\nremaining eigenvalues, the good representation is\nthe prescribed line and the differential filter\nbelow is the empty product. Use positive residual dimension in even orthogonal type, leaving the maximal end to C-9.3. Use the same lift for all readings of\na metaplectic axis, whose root on the split Levi\nsquares to $s_i$, by J5. Conjugating an axis to\nits reciprocal by the compact quarter turn preserves\nthat chosen root: the compact lift of the sign\nand of the turn commute in the inverse image of\nthe circle, and the positive exponential is inverted.\nProducts and permutations preserve the total root by\nthe compact determinant law. Divide the final reading\nby this common factor. The other readings are ordinary\nreal signs. In a special orthogonal group an odd\nnumber of interchanges may require a reflection on\nthe remainder. In odd dimension take negative identity\nthere, and in even dimension use the invariance of\nthe good class in the positive column calculation. Permutations of hyperbolic\npairs are even on the total space. Thus these frame\nchoices impose no sign on the final good trace.",
+      "uses": [
+        "CountingAxisCoefficient",
+        "CountingFrameRestriction",
+        "CountingMixedSize",
+        "CountingPositiveColumn",
+        "CountingLemma92",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Apply in each $u_i$ the operator in (S5) for the good\nparameter, using one for an empty product. Every\nassignment leaving even one of the designated axes\nin the good factor disappears. Indeed remove that\naxis first. The other assignments are restrictions to\nopen and closed parts of the remaining flag incidence,\nindependent of its variable, so the differential\nequation persists after testing there. The surviving\nassignments partition the axes into ordered subsets\nof sizes $k_j$, with one choice of reciprocal on each\naxis. On a subset $B_j$ write $x_i=s_i\\exp(\\epsilon_i u_i)$,\n$\\epsilon_i=\\pm1$, for the chosen eigenvalues and\n$\\delta_j$ for the inducing sign bit. Before application\nof the differential operators the all-linear contribution\nis the good trace times the sum, over these assignments,\nof the products\n$$\n  \\prod_j\\left[\n    \\left(\\prod_{i\\in B_j}s_i^{\\delta_j}\\right)\n    \\prod_{\\substack{i<l\\\\i,l\\in B_j}}\n          \\frac{|x_i-x_l|}{|x_i x_l|^{1/2}}\\right].           \\tag{S6}\n$$\nIndeed the off-diagonal matrix units in a linear block\nhave eigenvalues $x_i/x_l$ and $x_l/x_i$ in pairs.\nThe square root of the absolute determinant on each\npair is the displayed factor. Deleting one axis at\na time counts it exactly once. The remaining scalar\ncharacter contributes its determinant sign. There\nis one flag for each assignment when all designated\nlines have been used. Equivalently one may sum over\nlabelled orderings within blocks and divide by\n$\\prod_j k_j!$. All constants in this computation\nare positive and independent of $s_i$ and the good\nmodule.",
+      "uses": [
+        "CountingAxisCoefficient",
+        "CountingFrameRestriction",
+        "CountingMixedSize",
+        "CountingPositiveColumn",
+        "CountingLemma92",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The axes are independently variable in the stated chamber, also for special orthogonal signature, since the determinant on a paired slot is always one. A compact reflection of the remaining orthogonal block corrects a frame and has no effect on the residual test after pairing. Thus for fixed assignment all factors except the residual distribution and the displayed functions are independent of every inducing choice. Use the same lift for each local residual chart in every column. This tests all such charts by changing that lift as needed.",
+      "uses": [
+        "CountingAxisCoefficient",
+        "CountingFrameRestriction",
+        "CountingMixedSize",
+        "CountingPositiveColumn",
+        "CountingLemma92",
+        "ACC8m"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

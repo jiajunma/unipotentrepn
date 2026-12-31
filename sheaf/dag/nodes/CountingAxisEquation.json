@@ -1,0 +1,68 @@
+{
+  "id": "CountingAxisEquation",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_separation.tex",
+  "statement": "The normalized restriction of a trace at the invariant half-neutral character satisfies (S5) in each designated axis variable, including in the presence of singularities of the residual trace.",
+  "stmt_deps": [
+    "CountingAxis"
+  ],
+  "proof_deps": [
+    "CountingAxisCenter",
+    "CountingAxisBranch",
+    "CountingFrameRestriction",
+    "PositiveTraceSmoothing",
+    "ACZ4c"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero. For the split-axis and overlap assertions restrict to B,C,M,D. In D take positive residual dimension. A split-axis calculation requires a nonempty list, with a nonempty ambient split plane. The good factor may be a line or a space of dimension zero. Within a good group the last special hyperbolic plane uses one ordered frame component at a time.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_separation.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Apply (S4) to (S3) using $z$ acting by its central\nvalue on $\\Theta$. Differentiation of test functions\ndoes not enlarge support. To justify the test space\nin this inference, both $T$ and its transpose action\nby the invariant Levi word are invariant. For either\ndistribution, evaluating on the branch of $f_1$ is\nthe same as evaluating on the frame test in (S3).\nIndeed the fibre integral following (S3) was compared\nafter pairing with any such invariant distribution.\nFor the transpose this uses invariance of $z_{L_1}$,\nwhich follows from the equivariant projection and\nthe invariant half trace just computed.\nThus the difference vanishes on every local test by\nthe frame bump of (S3).\nLet $z_j$ have shifted polynomials the elementary\nsymmetric functions of squared coordinates, $z_0=1$,\nas in Z4c. If the character parameter is $\\lambda$,\nthe differential operator on the first split direction\n$u=\\log |t|$ satisfies\n$$\n                  \\prod_a(\\partial_u^2-\\lambda_a^2)T=0 .     \\tag{S5}\n$$\nIndeed in the Levi centre the alternating sum of the\nprojected $z_j$ times the even powers of the first\nletter is zero, by evaluation of the characteristic\npolynomial at its first squared root and injectivity\nof shifted evaluation. Apply this identity to $T$.\nOnly even powers occur so the distribution sign for\nthe first derivative is immaterial. This proves (S5)\neven for a distribution singular in all the remaining\nvariables. It works for an invariant orthogonal\ncharacter without choosing the sign of a Pfaffian.\nFor several separated axes repeat the coordinates\nof (S3). The determinant factors multiply by taking\nsuccessive quotients of Lie algebras. Thus any one\naxis can be treated first, without differentiating\nany residual normalization in its variable.",
+      "uses": [
+        "CountingAxisCenter",
+        "CountingAxisBranch",
+        "CountingFrameRestriction",
+        "PositiveTraceSmoothing",
+        "ACZ4c"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the determinant-one hyperbolic plane the invariant polynomial uses the square of its single coordinate. This gives the same equation on either component in the ordered-line description. For several axes the order change is the permutation of paired slots in the matrix, with the same positive density factors by the determinant rule. Equivalently pull the equation back to the remaining frame coordinates, which are independent of $u$. The coefficients of the distribution may then be tested in any of the remaining variables.",
+      "uses": [
+        "CountingAxisCenter",
+        "CountingAxisBranch",
+        "CountingFrameRestriction",
+        "PositiveTraceSmoothing",
+        "ACZ4c"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

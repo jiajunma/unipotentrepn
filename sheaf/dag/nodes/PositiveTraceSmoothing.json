@@ -1,0 +1,53 @@
+{
+  "id": "PositiveTraceSmoothing",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_separation.tex",
+  "statement": "If an invariant central word z acts on the compact-finite pair by ψ(z), the trace distribution satisfies Θ(z∗f)=ψ(z)Θ(f) with the action by differentiated left translation.",
+  "stmt_deps": [
+    "PositiveCharacterTest"
+  ],
+  "proof_deps": [
+    "PositivePacketTrace",
+    "ACV1",
+    "IntegratePositivePair"
+  ],
+  "bmsz": {
+    "scope": "On the six classical isometry groups of Counting and their linear and isometry Levi factors with full compact and kernel actions take unitary realizations of positive pairs of finite length. Use Haar densities with probability compact measure and smooth compactly supported scalar tests.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_separation.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "First use tests finite under both compact translations. Their integrals have compact-finite range since left translation of the operator is induced by left translation of the test. The derivative defining $z*f$ gives $U(z*f)=dU(z)U(f)$ on every Hilbert vector, by differentiating the left translations of the test in $L^1$, successively for each letter. Hence this operator is $\\psi(z)U(f)$. Approximate a general test by the two compact convolutions of V1. The approximations have one common compact support and converge in every derivative there, so also after the fixed differential word. Apply the trace norm bound on this support. This proves the assertion without assigning any point values to the character.",
+      "uses": [
+        "PositivePacketTrace",
+        "ACV1",
+        "IntegratePositivePair"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

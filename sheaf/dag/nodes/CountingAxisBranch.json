@@ -1,0 +1,71 @@
+{
+  "id": "CountingAxisBranch",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_separation.tex",
+  "statement": "On every selected branch the test in (S3) and the selected (S2) transform have equal pairings against every invariant Levi distribution, with compact test support on that branch.",
+  "stmt_deps": [
+    "CountingAxis"
+  ],
+  "proof_deps": [
+    "CountingFrameRestriction",
+    "PositiveInductionHaar",
+    "PositiveInductionTrace"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero. For the split-axis and overlap assertions restrict to B,C,M,D. In D take positive residual dimension. A split-axis calculation requires a nonempty list, with a nonempty ambient split plane. The good factor may be a line or a space of dimension zero. Within a good group the last special hyperbolic plane uses one ordered frame component at a time.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_separation.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Here is a proof of the radial calculation needed in (S3).\nLet $P_1=L_1 N_1$ stabilize the expanding line.\nIn (S2) for this parabolic denote the test transform by\n$f\\mapsto f_1$. When $f$ is supported in the separated\nopen, restrict $f_1$ to the branch where the extreme\neigenvalue is on the specified first line. This\nselection is open and closed on the relevant support\nsince the triangular matrix and its diagonal have\nthe same spectrum. Write $f_1^+$ for this test in\nthe selected open of $L_1$. It has compact support\nthere by separation. We now prove that the right\nside of (S3) is $T(f_1^+)$.",
+      "uses": [
+        "CountingFrameRestriction",
+        "PositiveInductionHaar",
+        "PositiveInductionTrace"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the radical of this parabolic substitute\n$n=m^{-1}xmx^{-1}$ with $x\\in N_1$. Grade the Lie\nalgebra by the dilation of the first line. In\nexponential coordinates each positive grade changes\nby $\\operatorname{Ad}(m^{-1})-1$ on that grade and\na polynomial in earlier grades, since brackets add\ngrades. This follows by expanding the matrix exponential\nand logarithm, finite on the strictly triangular\nmatrices. The same triangular calculation shows that\nLebesgue measure in exponential coordinates is translation\ninvariant. The unipotent subgroup lifts uniquely by\nthese coordinates. All diagonal linear parts are\ninvertible on this separated open. Thus the substitution\nis bijective by successive solution and has Jacobian\n$|\\det(\\operatorname{Ad}(m^{-1})-1|_{\\mathfrak n_1})|$.\nAfter multiplication by $\\Delta(m)^{1/2}$ this is\n$D_{G/L_1}(m)$, by pairing the radical with the dual\nopposite radical using the trace form. Both $m$ and\n$x$ now stay in compact sets on the test support,\nby (S2a) and the continuous triangular inverse on\nthe selected branch.",
+      "uses": [
+        "CountingFrameRestriction",
+        "PositiveInductionHaar",
+        "PositiveInductionTrace"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Changing $kmn$ into $kxm$ in (S2a), this time with\n$x=mnm^{-1}$, shows that $dk\\,dx$ induces the quotient\ndensity on $G/L_1$. More precisely the map\n$(k,x)\\mapsto kxL_1$ has fibres\n$(ku,u^{-1}xu)$ with $u\\in K_{L_1}$. In each local\nsection the density on the fibre is compact probability\nbecause the indicated right compact changes preserve\n$dk\\,dx$. The base density follows by integrating a\ntest on $G$ first over $L_1$ with the fixed $dm$.\nIn the substituted formula for $f_1^+$ the test is\n$D_{G/L_1}(m)f(kxmx^{-1}k^{-1})$. Changing frame in\na fibre conjugates $m$ by $u$. Pairing this test with\n$T$ removes that change by invariance. The pairing\ncommutes with the integrals on compact chart supports\nby convergence of Riemann sums with every derivative.\nPartition the base into such charts. This proves the\nclaim for $T$ and for any other invariant distribution\non the selected Levi open. It proves no identity of\nthe two tests for a fixed, unaveraged $m$.",
+      "uses": [
+        "CountingFrameRestriction",
+        "PositiveInductionHaar",
+        "PositiveInductionTrace"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

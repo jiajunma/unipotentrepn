@@ -1,0 +1,68 @@
+{
+  "id": "CountingAxisCenter",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_separation.tex",
+  "statement": "For every central word invariant under the full matrix action, equality (S4) holds on all tests. The projected word has the same shifted polynomial on the common Cartan.",
+  "stmt_deps": [
+    "CountingAxis"
+  ],
+  "proof_deps": [
+    "ACPB1",
+    "ACZ4c",
+    "PBWFilteredBasis",
+    "CountingNormalizedCenter",
+    "PositiveInductionHaar"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero. For the split-axis and overlap assertions restrict to B,C,M,D. In D take positive residual dimension. A split-axis calculation requires a nonempty list, with a nonempty ambient split plane. The good factor may be a line or a space of dimension zero. Within a good group the last special hyperbolic plane uses one ordered frame component at a time.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_separation.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For an invariant central word $z$, let $z*f$ denote\ndifferentiation of left translations so integration\ngives $d\\pi(z)\\pi(f)$. We claim\n$$\n                     (z*f)_1=z_{L_1}* f_1                   \\tag{S4}\n$$\nfor the full transform, where the shifted central\npolynomial of $z_{L_1}$ is the restriction to the\nsame Cartan. To prove this directly, suppress the\ncompact average first. Put\n$$\n     Rf(m)=\\Delta(m)^{1/2}\\int_{N_1}f(mn)\\,dn,\\qquad\n     L_X f(y)=\\left.\\frac{d}{ds}\\right|_0 f(\\exp(-sX)y).\n$$\nThen\n$$\n  R L_X=0\\quad(X\\in\\mathfrak n_1),\\qquad\n  R L_A=(L_A+\\rho_N(A)) R\\quad(A\\in\\mathfrak l_1),\n$$\nwhere $\\rho_N(A)=\\operatorname{tr}(\\operatorname{ad}(A)\n|_{\\mathfrak n_1})/2$. The first identity is the\nleft translation $n\\mapsto m^{-1}\\exp(-sX)mn$.\nThe second is the derivative of the half modulus\nat $\\exp(-sA)m$. They hold on all tests since the\nintegrations are locally over common compact sets.",
+      "uses": [
+        "ACPB1",
+        "ACZ4c",
+        "PBWFilteredBasis",
+        "CountingNormalizedCenter",
+        "PositiveInductionHaar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Order a central word by the radical on the left,\nthen the Levi and then the opposite radical on the\nright, using the ordered monomial basis of PB1.\nIts dilation weight is zero. Every term with an\nopposite letter therefore also has a radical letter,\nand $R$ discards it. The remaining word in the Levi\ncommutes with the Levi since the discarded spaces\nare Levi-stable. Replacing each $A$ by $A+\\rho_N(A)$\nis an algebra map since a trace of a commutator is\nzero. This gives $z_{L_1}$. To check the shift choose\nthe positive system containing the radical roots.\nOn a formal lowest weight $\\gamma$ the unshifted\nprojection reads the central polynomial of $z$ at\n$\\gamma-\\rho_G$ by PB1 with the opposite positive\nsystem. Indeed all opposite terms kill that generator.\nAdding $\\rho_N$ in the Levi gives the value at\n$\\gamma+\\rho_N-\\rho_G=\\gamma-\\rho_{L_1}$. These\npolynomial evaluations determine the central word\nby Z4c. They apply also in degree zero and with an\nabelian residual factor. Finally average the identity\nover $k$ on the tests $y\\mapsto f(kyk^{-1})$.\nThe original word is invariant under the full compact,\nso this proves (S4). The identity on the selected\nbranch follows by locality.",
+      "uses": [
+        "ACPB1",
+        "ACZ4c",
+        "PBWFilteredBasis",
+        "CountingNormalizedCenter",
+        "PositiveInductionHaar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

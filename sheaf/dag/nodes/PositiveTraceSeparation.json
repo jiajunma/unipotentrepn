@@ -1,0 +1,63 @@
+{
+  "id": "PositiveTraceSeparation",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_separation.tex",
+  "statement": "On a finite set of pairwise nonisomorphic simple positive pairs the invariant trace distributions are linearly independent, retaining all component and kernel actions.",
+  "stmt_deps": [
+    "PositiveCharacterTest"
+  ],
+  "proof_deps": [
+    "PositivePacketTrace",
+    "IntegratePositivePair",
+    "ACV1"
+  ],
+  "bmsz": {
+    "scope": "On the six classical isometry groups of Counting and their linear and isometry Levi factors with full compact and kernel actions take unitary realizations of positive pairs of finite length. Use Haar densities with probability compact measure and smooth compactly supported scalar tests.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/blueprint/papers/ac/projected-traces.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_separation.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Suppose a linear combination vanishes on every test.\n\nHere is a direct separation test\nfor the remaining unitary traces. Fix one finite sum\nof compact projections $e$ meeting every residual\nsimple under consideration. The trace relation can be\ntested after convolution on both sides with $e$, left\ntranslation by $k$ and left differentiation by any\nword $a$. Use a bump of integral one shrinking to the\nidentity before these operations. Its integrated\noperator tends strongly to the identity. On the\nleft, $e\\,dU(a)U(k)$ is bounded of finite rank on\nthe smooth vectors and extends to the Hilbert space\nby moving the adjoint word to the finite smooth\nrange of $e$. Thus one obtains the same relation on\n$\\operatorname{tr}(e\\,dU(a)U(k)e)$ for every $a,k$.\nTake one basis of each $eS$ and put its entries in\nseparate copies of the corresponding pair simple $S$.\nThe tuple generates the sum over all simples. Otherwise\na nonzero map to one simple would annihilate the\ntuple, a scalar row on its copies since a commuting map preserves each finite compact isotype and subtracting an eigenvalue there gives a nonzero kernel, contradicting independence.\nA sum of words times compact operators can therefore\nact by the identity on one of these bases and zero\non the others, since compact letters move past Lie\nletters by covariance. The trace relation forces the\ncoefficient at that simple times $\\dim eS$ to vanish.\nThis proves independence, with the original component\nand kernel actions retained.",
+      "uses": [
+        "PositivePacketTrace",
+        "IntegratePositivePair",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The translates, differential words and compact convolutions of the bump are again admissible scalar tests. With finite projections on the two sides the trace converges by taking the diagonal entries on a fixed finite basis, so this argument uses no uniform bound on unsmoothed Lie words.",
+      "uses": [
+        "PositivePacketTrace",
+        "IntegratePositivePair",
+        "ACV1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

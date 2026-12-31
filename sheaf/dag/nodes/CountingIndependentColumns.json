@@ -1,0 +1,92 @@
+{
+  "id": "CountingIndependentColumns",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_separation.tex",
+  "statement": "In the indicated ordinary cases the classes of the J_c are linearly independent. Their multiplicity map is an isomorphism onto the packet class space. Every simple occurs in some column.",
+  "stmt_deps": [
+    "CountingAxis"
+  ],
+  "proof_deps": [
+    "CountingSignedString",
+    "CountingAxisEquation",
+    "CountingPositiveColumn",
+    "CountingMixedSize",
+    "CountingColumnSupport",
+    "PositivePacketTrace",
+    "PositiveTraceSeparation",
+    "IntegratePositivePair"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero. For the split-axis and overlap assertions restrict to B,C,M,D. In D take positive residual dimension. A split-axis calculation requires a nonempty list, with a nonempty ambient split plane. The good factor may be a line or a space of dimension zero. Within a good group the last special hyperbolic plane uses one ordered frame component at a time.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/blueprint/papers/counting/mixed.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_separation.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Suppose now that a complex linear combination of\nthe induced classes is zero. Apply the preceding\ndistribution test. Distinct exponentials on this\nopen cone are independent, also with distribution\ncoefficients: pair with any residual test and restrict\nto a short segment of generic direction. Successive\nderivatives at an interior point give a Vandermonde\nmatrix with distinct entries. At the greatest exponent\nthe sign test gives separately for each signed list\nthe same linear relation between the residual traces.\nThe residual open was arbitrary.",
+      "uses": [
+        "CountingSignedString",
+        "CountingAxisEquation",
+        "CountingPositiveColumn",
+        "CountingMixedSize",
+        "CountingColumnSupport",
+        "PositivePacketTrace",
+        "PositiveTraceSeparation",
+        "IntegratePositivePair"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For clarity, apply the trace of the proposed relation on the linear span of the positive columns. In finite length, taking the coefficient of a given simple in a composition series is well defined. Indeed two different maximal submodules sum to the whole object, and each modulo their intersection is the simple quotient by the other. Comparing by induction on length gives the same multiset, and splicing series proves additivity. Conversely every class is the sum of those simple classes in the group defined by the exact sequence relations. The columns here decompose as direct sums of simple pairs by UH4. All occurrences of an isomorphic simple have the same distribution by proportionality, so vanishing of the class gives a zero distribution. By the common-coefficient and sign tests above, a sign monomial supported on a fixed list extracts a nonzero multiple of exactly its linear combination of residual traces. This works on every relatively compact residual open by increasing the lower bound on the last logarithm. By the finite projection interpolation test for positive trace distributions every coefficient of that list is zero. Distinct columns with the same list use distinct good simple pairs by definition. With no bad entries use the independence of the good simple classes directly.",
+      "uses": [
+        "CountingSignedString",
+        "CountingAxisEquation",
+        "CountingPositiveColumn",
+        "CountingMixedSize",
+        "CountingColumnSupport",
+        "PositivePacketTrace",
+        "PositiveTraceSeparation",
+        "IntegratePositivePair"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Thus $M$ has independent columns in the target simple basis. By the two counts in S1 of the mixed argument its domain and codomain have the same finite dimension. Its rows are therefore all nonzero and it has a two-sided inverse, including the empty isomorphism on the zero space. By S3 each entry is zero or one. No assertion about the signs of the entries of the inverse is needed.",
+      "uses": [
+        "CountingSignedString",
+        "CountingAxisEquation",
+        "CountingPositiveColumn",
+        "CountingMixedSize",
+        "CountingColumnSupport",
+        "PositivePacketTrace",
+        "PositiveTraceSeparation",
+        "IntegratePositivePair"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

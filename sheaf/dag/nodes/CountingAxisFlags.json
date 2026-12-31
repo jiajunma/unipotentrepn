@@ -1,0 +1,62 @@
+{
+  "id": "CountingAxisFlags",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_separation.tex",
+  "statement": "The real fixed flag incidence over the open decomposes into the specified open and closed assignments. Each assignment leaves exactly a smaller fixed flag incidence on the orthogonal complement, with the required components.",
+  "stmt_deps": [
+    "CountingAxis"
+  ],
+  "proof_deps": [
+    "CountingFrameRestriction",
+    "CountingMixedSize",
+    "ACC1"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero. For the split-axis and overlap assertions restrict to B,C,M,D. In D take positive residual dimension. A split-axis calculation requires a nonempty list, with a nonempty ambient split plane. The good factor may be a line or a space of dimension zero. Within a good group the last special hyperbolic plane uses one ordered frame component at a time.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_separation.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "We detail the restriction of (S2) because taking a value\nof a singular Levi distribution at one matrix would\nnot be justified. Write $P$ for the parabolic of the\nwhole real scalar flag, and $Z=G/P$. Its Levi has the\ngeneral linear blocks and the good factor. On the\nseparated open any invariant flag decomposes along\nthe expanding line, its partner and the complement.\nIndeed the spectral projections are polynomials in\nthe matrix by coprimality of the three characteristic\nfactors. An isotropic flag can use at most one of\nthe two lines. Thus either one specified line first\nenters in a specified block, or the pair stays in\nthe residual group. In the latter case the remaining\nsignature must admit that split pair. The alternatives\nare disjoint open and closed on the incidence, by the\nlocally constant ranks of these projectors. The flag\non the complement is obtained by deleting the line\nif used. Conversely it reconstructs the flag uniquely\ngiven the alternative. When a block becomes empty\nremove it. For special orthogonal flags impose the\ncomponent of the original induction.",
+      "uses": [
+        "CountingFrameRestriction",
+        "CountingMixedSize",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "An assignment with no such flag means an empty summand. A selected component at a maximal orthogonal end is tested after adjoining the specified lines. If the residual split pair uses up the last two good dimensions there can be two components of the smaller maximal flag. Retain each allowed piece with its induced reading of the pair. On each such piece this reading is locally constant up to the action of the connected complex special group, or on the bare hyperbolic plane just the choice of its ordered isotropic lines. This follows since changes of an adapted orthogonal frame preserving the ordered pair have determinant that of their complementary block.",
+      "uses": [
+        "CountingFrameRestriction",
+        "CountingMixedSize",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
