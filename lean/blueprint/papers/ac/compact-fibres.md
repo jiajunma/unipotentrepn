@@ -804,4 +804,50 @@ particular inducing point still requires inversion of the signed row
 change. Passing from the sections to a module multiplicity also needs
 the local length and induction comparisons.
 
+**A common middle representative at a permitted term.** Assume the
+good doubling, the partition and size bounds, the prescribed isotropic
+dimension and the ambient row type. Let $T$ in the Cartan summand
+have the doubled columns and a fitted signed point. Suppose this point
+is a term of a permitted diagram $Y$ with the prescribed first column.
+Put $u=\operatorname{rows}(Y)$ and $k=\dim E$. In this range either
+$u\le k$ or the group is orthogonal and $u=k+1$. The column formula
+gives the width required above. In the split case the fitted point
+has the exceptional pair in degree zero. Indeed the term formula gives
+that pair at the exceptional position, and the good doubling makes
+that position zero. In either order of the two heights, shifting the
+output signed values by two and adding back the ordinary degree-zero
+pair at index zero recovers the signed values of $Y$. In the split
+case there is no addition. This is the inverse of removing the head
+correction, which is bounded by the source head. Hence both punctured
+middle operators fit $Y$ and have its columns, including any zero
+padding. See [the middle calculation](../../../CombUnipotent/LeviExtension/PencilLimitOrbit.lean).
+
+Fix any nilpotent middle representative $x$ in its Cartan summand
+fitting $Y$. The signed classification gives an isometric intertwiner
+preserving the grading from $x$ to each of the middle operators.
+Extend it by the identity on the two outer summands of the Witt
+decomposition. The extension intertwines the pencils since it commutes
+with the flag grading and respects the middle inclusion and projection.
+Lift the compact conjugacy through the full cover and compose at
+each nonzero parameter. This leaves the sections, including their
+velocities, unchanged. Thus their [common inducing representative](../../../CombUnipotent/LeviExtension/PencilLimitLift.lean)
+can be taken to be $x$.
+
+For a module $N$ with the stated Cartan slice, nilpotent support and
+regular Levi covariance, use these sections in the positive length
+calculation. For any finite lattice localizing to that covariant
+module, assume parameter regularity after completion and a nilpotent
+filtration of its special fibre by free layers over the orbit
+coordinates. With layer ranks $d_i$ the result is
+$$
+\sum_i d_i = m \dim_{\mathbf C} \operatorname{Fibre}(N,x).
+$$
+Each label contributes this same fibre dimension. For $u\le k$ the
+number $m$ is $1+((k-u)\bmod 2)$ in the orthogonal case and one
+otherwise. In the remaining case $m=1$. This
+[local theorem](../../../CombUnipotent/LeviExtension/PencilBranchFormula.lean)
+uses no assumed branch count or cycle equality. Applying it to the
+actual induced module still requires the lattice and filtration
+comparisons.
+
 Apply the result separately to each $J'^i\operatorname{gr}X/J'^{i+1}\operatorname{gr}X$ with $J'=I(Y')$. The sum is the weak source coefficient by [B4](cycles.md#b4-the-associated-cycle-and-its-additivity). The equality of sums follows from exactness on the finite filtration and [S2](specialization.md#s2-specialization-in-one-parameter). An arbitrary point fibre need not be exact on that filtration. In particular the last argument does not replace the layer sum by the dimension of a single fibre of the unreduced module.
