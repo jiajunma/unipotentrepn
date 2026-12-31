@@ -1205,3 +1205,9 @@ import CombUnipotent.LeviExtension.SeriesPathParameter
 import CombUnipotent.LeviExtension.SeriesPathOrbit
 import CombUnipotent.LeviExtension.SeriesPathOrigin
 import CombUnipotent.LeviExtension.SeriesPathSection
+import CombUnipotent.LeviExtension.CorrectedPathComposition
+import CombUnipotent.LeviExtension.CorrectedPathOperator
+import CombUnipotent.LeviExtension.CorrectedPathOrigin
+import CombUnipotent.LeviExtension.CorrectedPathEntry
+import CombUnipotent.LeviExtension.CorrectedPathProjection
+import CombUnipotent.LeviExtension.CorrectedPathAbsolute
