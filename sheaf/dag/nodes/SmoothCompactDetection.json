@@ -1,0 +1,84 @@
+{
+  "id": "SmoothCompactDetection",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/embedding.md §B1",
+  "statement": "The compact projections separate on any continuous Fréchet action. On F they have finite rank, the indicated central words satisfy monic relations and some finite sum e gives a continuous norm p for every sufficiently large a.",
+  "stmt_deps": [
+    "SmoothCompactTest"
+  ],
+  "proof_deps": [
+    "ACFA2",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "scope": "JAMS 7.8. A real reductive group with its Cartan decomposition, full maximal compact and component representatives, possible finite sheets. Use the given smooth Fréchet action F of moderate growth and finite length on the compact-finite module, with continuous orbit derivatives. No positivity hypothesis.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/embedding.md",
+      "lean/blueprint/papers/lifts/quotients.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/embedding.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $G$ be real reductive, $K$ a maximal compact group. We use\nthe Cartan splitting $\\mathfrak k+\\mathfrak p$, invariant under\nall of $K$, and a real invariant form $B$ negative on $\\mathfrak k$\nand positive on $\\mathfrak p$, with the summands orthogonal.\nUse the Killing form on the semisimple part. On the centre\nuse the corresponding signed sum of invariant definite metrics\non the two parts. This is allowed since the connected group\nfixes the centre and the compact representatives of components\npreserve that splitting. On the semisimple part $\\operatorname{ad}X$\nhas adjoint $-\\operatorname{ad}\\theta X$ for the positive metric\n$-B(\\cdot,\\theta\\cdot)$, by invariance. The involution $\\theta$\nhas signs $+,-$ on the two parts. Take an orthonormal list $Y_j$\nfor the positive metric and use $K_j$ for the compact sublist.\nFor heights use a continuous bi-compact-invariant symmetric\nsubmultiplicative $H\\ge1$ for moderate growth. One can take the\nmaximum of the two adjoint operator norms, one and the exponential\nof the norm of the split central coordinate, the latter using\npolar decomposition on the abelian quotient. Indeed the latter\ncoordinate adds up to the compact component action, and on\n$\\exp\\mathfrak p$ the largest absolute adjoint eigenvalue of\nits logarithm is a norm on the semisimple summand. This height\nbounds and is bounded by powers of the usual exponential Cartan\nheight up to constants. On the matrix groups we may equivalently\nuse a submultiplicative power bound from the defining matrices\nand their inverses.",
+      "uses": [
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $F$ be a smooth Fréchet action of moderate growth whose\ncompact-finite pair $M$ has finite length. We recall why the\ncompact projections used here suffice. For a compact Lie group\ntake positive symmetric continuous probability bumps about one.\nLeft translates of finite-dimensional coefficient spaces\napproximate these bumps in $L^1$. Here are details of this\napproximation. Right convolution by each bump on $L^2$ is\nself-adjoint, commutes with left translations and is compact.\nApproximate its continuous kernel uniformly by rectangular\nstep kernels from fine finite measurable partitions. Its range\nis contained in the closed span of its finite-dimensional\nnonzero eigenspaces. Indeed a nonzero restriction to the\northogonal complement has a unit eigenvector of absolute\neigenvalue its norm. For a self-adjoint operator the supremum\nof the absolute diagonal values is its norm, by polarizing\non unit pairs with phases chosen to make the cross term real.\nA maximizing sequence, after selecting a sign, differs from\nits image divided by that signed norm by a sequence tending\nto zero, by expanding the squared norm. Compactness supplies\na converging subsequence. Compactness also forces finite\nmultiplicities. The nonzero eigenvectors are continuous by\nconvolution. In a finite-dimensional translation space they\nare matrix coefficients by evaluation at the identity, and\nsmooth by smoothing with smooth bumps, whose images span\nthat space by approximation. Since the convolutions converge\nto the identity on continuous functions, this proves the\nasserted approximation by Cauchy–Schwarz. Integrate the\naction against the approximants. Orbit seminorms on the\ncompact group are bounded, and the images are compact finite.\nThus compact-finite vectors are dense, also in every closed\ncompact subspace. Orthogonal decomposition on finite spans,\nor averaging a linear map between two irreducibles and taking\nits trace, gives the projections\n$e_E=\\dim E\\int_K\\overline{\\chi_E(k)}\\,\\pi(k)\\,dk$.\nThese character tests separate vectors by the same approximation.\nIntegration of continuous compactly supported vector functions\nthroughout uses completeness and the seminorm bounds on Riemann\nsums.",
+      "uses": [
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For each full invariant homogeneous polynomial $P$ on the\ndual Lie algebra, its symmetrization is central and\n$K$-invariant. It satisfies a monic relation on $M$. Indeed\non any simple subquotient it acts by a scalar by the\ncountable-dimensional argument of W1. Every simple factor is countable dimensional. An endomorphism\n$T$ commuting with the pair is scalar. Otherwise every $T-a$ is\ninvertible by simplicity and for $v\\ne0$ the vectors $(T-a)^{-1}v$\nare linearly independent as $a$ ranges over $\\mathbf C$. Indeed clear\nthe finitely many denominators. A nonzero polynomial in $T$ is\ninvertible by factorization, and evaluation of the numerator at each\npole detects its coefficient. This contradicts countable dimension.\n\nThe product over a composition series kills $M$, hence also\n$F$ by continuity. We use the adjoint power traces on the\nsemisimple part through its dimension. On the real central\npart take the positive squared norm extended as a quadratic\npolynomial and, when testing complex zeros, the coefficients\nof the products of $t-\\ell$ over the finite component orbit\nof each basis linear function $\\ell$ on that part. A common\ncomplex zero has zero central coordinate and nilpotent adjoint,\nby the characteristic polynomial and the power traces.",
+      "uses": [
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For clarity, finite multiplicities also follow from these\nrelations. Filter $M$ by words from a finite compact\ngenerating space, obtained by lifting generators of the\nsuccessive simples. Each simple is generated by a nonzero\ncompact span. The associated graded is finite over the\npolynomial algebra on the complex noncompact slice and\npowers of the preceding leading polynomials kill it.\nEvery homogeneous compact invariant of positive degree\nvanishes on the common zero set there. In fact for a point\n$A\\in\\mathfrak p_{\\mathbf C}$ in that set, minimize the norm\nof $\\operatorname{ad} A$ in the closure of the orbit under\n$\\exp(i\\mathfrak k)$ and its products, using the zero central\npart. At a minimizer write $M_0=\\operatorname{ad}A_0$. The\nHermitian commutator $[M_0,M_0^\\dagger]$ lies in\n$\\operatorname{ad}(i\\mathfrak k)$ since $A_0$ is in the\ncomplex noncompact space and $M_0^\\dagger=\\operatorname{ad}\n\\overline{A_0}$. Differentiation along it gives twice its\nsquared norm, hence zero. Normal nilpotence gives $M_0=0$.\nThe polynomial is unchanged along these exponentials by\ncomplexifying the infinitesimal invariance. Thus it takes\nits value at zero. By the polynomial zero test, powers\nof a finite generating set of positive invariants kill\nthe graded module. To see both finiteness assertions, take\nfinite homogeneous generators from the invariants for their\nideal and average the coefficients of an expression to induct\non degree. For a prescribed compact type tensor the graded\nmodule with its dual. The span over the polynomial ring of\nits invariants is finitely generated by invariants. Average\nthe coefficients once more. The result is finite dimensional\nsince only bounded powers of the invariant generators can\nsurvive. Compact splittings on finite levels give the\nmultiplicity assertion for $M$ and hence for the projections\non $F$.",
+      "uses": [
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Choose $e$ a sum of finitely many type projections meeting\neach simple in a composition series of $M$. Any nonzero\nsubpair contains a simple which injects into one of those\nfactors by intersecting with the series. For a Euclidean\ncompact-invariant norm on $eF$ and a sufficiently large $a$\nput\n$$\n             p(v)=\\sup_{g\\in G} H(g)^{-a}\\|e\\pi(g)v\\| .\n$$\nThis is continuous by moderate growth. Its kernel is a\nclosed invariant subspace. If nonzero, its compact-finite\npart is a nonzero subpair, contradicting the choice of $e$.\nThus $p$ is a norm with\n$p(\\pi(g)v)\\le H(g)^a p(v)$. The zero space requires\nno tests.",
+      "uses": [
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

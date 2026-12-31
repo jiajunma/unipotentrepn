@@ -1,0 +1,71 @@
+{
+  "id": "SmoothLocalFrequencies",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/embedding.md §B3",
+  "statement": "The bound L_n(v)≤Rn(v) for R≥1 implies n(v)≤C R^s p(v).",
+  "stmt_deps": [
+    "SmoothCompactTest"
+  ],
+  "proof_deps": [
+    "SmoothCompactDetection"
+  ],
+  "bmsz": {
+    "scope": "JAMS 7.8. A real reductive group with its Cartan decomposition, full maximal compact and component representatives, possible finite sheets. Use the given smooth Fréchet action F of moderate growth and finite length on the compact-finite module, with continuous orbit derivatives. No positivity hypothesis.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/embedding.md",
+      "lean/blueprint/src/chapters/written_givenform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/embedding.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "We prove\n$$\n      L_n(v)\\le Rn(v),\\quad R\\ge1\n       \\quad\\Longrightarrow\\quad n(v)\\le C R^s p(v).\n                                                               \\tag{B3}\n$$\nHere $v$ ranges over $F$. Let $C(R)$ be the best such ratio\nwithout $R^s$, enlarged to at least one. It is finite for\neach fixed $R$. Average on $K$ with a probability bump\nsupported close enough to one to give error at most $n(v)/4$\nby integrating one derivative on each short compact path.\nReplace the bump by a finite coefficient sum within $1/4$\nin $L^1$ using B1. The result has error at most $n(v)/2$,\nhas $p$-norm at most $2p(v)$ and lies in a fixed finite\ndimensional sum of isotypes. Equivalence there proves\nfiniteness.\n\nIf (B3) fails, dyadic iteration shows that $C(2R)/C(R)$\nis unbounded at arbitrarily large $R$. Choose $R_i\\to\\infty$\nand $v_i$ of $n$-norm one with $L_n(v_i)\\le 2R_i$ and\n$C(R_i)p(v_i)\\to0$. Set $h_i=1/R_i$. On all vectors of $F$\nwe have\n$$\n                 n(u)\\le C(R_i)p(u)+h_iL_n(u)\n$$\nby the two alternatives defining $C(R_i)$. With $Y(x)=\n\\sum x_jY_j$ and a smooth cutoff $\\chi$ supported in a small\nexponential box and equal to one near zero, define for a\nSchwartz test\n$$\n B_i(\\phi)=\\int\\phi(x)\\chi(h_i x)\\pi(\\exp(h_iY(x)))v_i\\,dx,\n \\qquad Q_g(\\phi)=\\limsup_i n(\\pi(g) B_i(\\phi)).\n$$\nEach $Q_g$ is a seminorm bounded by $C_g\\|\\phi\\|_1$.\nFor fixed $g$ it is equivalent to $Q_1$ by the bounds on\n$\\pi(g)$ and its inverse in the norm $n$. Also\n$C(R_i)p(\\pi(g)B_i(\\phi))\\to0$ by the translate bound on\n$p$ and compactness of the box.",
+      "uses": [
+        "SmoothCompactDetection"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For each real $Z_0$ integration by parts gives\n$$\n            h_i d\\pi(Z_0) B_i(\\phi) =\n              -B_i(\\partial_{Z_0}\\phi)+o_n(1).\n$$\nThe vector field $b(u)$ of left multiplication in the\nexponential chart has $b(0)=Z_0$. Integrate its divergence\noperator $-\\sum\\partial_j(b^j(h_i x)\\,\\cdot\\,)$ onto the\ntest and cutoff. Derivatives on coefficients or cutoff\nsupply a factor $h_i$, and the difference of undifferentiated\ncoefficients tends pointwise to zero with uniform bounds.\nThe $n$-norm inside the remaining integral is locally bounded.\nThe same argument works for a word after first applying all\nthe divergence operators on tests. It never differentiates\na norm error. Apply the two-alternative bound above to\n$\\pi(g)B_i(\\phi)$ and move the derivatives through $\\pi(g)$.\nThis gives\n$$\n Q_g(\\phi)\\le\\max_j\n             Q_g(\\partial_{\\operatorname{Ad}(g^{-1})Y_j}\\phi).\n                                                               \\tag{B3a}\n$$\nAll iterations of this estimate use the **same** $g$.\nFor each homogeneous invariant $P$ of degree $j$ in B1,\nlet the monic relation of its symmetrization have degree\n$k$. Multiply the relation on $B_i(\\phi)$ by $h_i^{jk}$.\nOnly the leading word symbol survives, so\n$Q_1(P(-\\partial)^k\\phi)=0$.",
+      "uses": [
+        "SmoothCompactDetection"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use inverse Fourier integrals of smooth compact frequency\ntests, with kernel $(2\\pi)^{-\\dim G}e^{i x\\cdot\\xi}$.\nThese tests and their derivatives are rapidly decreasing\nby repeated integration by parts. Where an invariant is\nnonzero, divide the frequency test by the corresponding\npower of its multiplier to get $Q_1(\\phi)=0$. For a remaining\nreal covector use $B$ to identify it with $A$ in the real\nLie algebra. Its centre is zero and its adjoint is nilpotent.\nMinimize the adjoint norm on the real orbit closure as in B1.\nHere $[\\operatorname{ad}A_0,(\\operatorname{ad}A_0)^\\dagger]$\nis an adjoint of a real letter by the Cartan involution,\nso the same minimum argument gives zero. The adjoint is\ninjective on the semisimple summand. There is consequently\na fixed $g$ with all\n$|\\xi(\\operatorname{Ad}(g^{-1})Y_j)|<1/2$, also in a\nneighbourhood of the covector. Iterate (B3a) on a test\nsupported there. A product of $k$ resulting frequency\nfactors times that test has derivatives up to order\n$D=\\dim G+1$ bounded by $C_{g,\\phi}(1+k)^D 2^{-k}$,\nby choosing the differentiated factors. Integration by parts\n$D$ times in a largest coordinate for $|x|\\ge1$ bounds\nthe inverse integral by this constant times a fixed\nintegrable weight. Thus $Q_g(\\phi)=0$ and $Q_1(\\phi)=0$.\nA finite smooth partition of unity on the compact frequency\nsupport, obtained by normalizing bumps by their positive\nsum, gives vanishing for all such inverse integrals.",
+      "uses": [
+        "SmoothCompactDetection"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Choose a frequency test with value one at zero, so that\n$\\int\\phi=1$. To verify the normalization insert\n$e^{-t|x|^2/2}$ in this integral. Integrating first in\n$x$ gives the probability Gaussian of variance $t$ by\nthe one-variable Gaussian integral and integration by\nparts in its frequency derivative. Let $t$ decrease to\nzero. Take $\\phi_\\epsilon(x)=\\epsilon^{-\\dim G}\n\\phi(x/\\epsilon)$, still such an inverse integral.\nOn the support of the cutoff the $n$-distance of the\ntranslated $v_i$ from $v_i$ is bounded by $C\\sum|x_j|$,\nintegrating the derivative along the small exponential\nusing $h_i L_n(v_i)\\le2$ and the uniform operator bound.\nThe cutoff error tends to zero by dominated convergence.\nHence $\\limsup_i n(B_i(\\phi_\\epsilon)-v_i)\\le\nC'\\epsilon$, contradicting $Q_1(\\phi_\\epsilon)=0$.\nThis proves (B3). For dimension zero take the finite\ncompact group itself.",
+      "uses": [
+        "SmoothCompactDetection"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
