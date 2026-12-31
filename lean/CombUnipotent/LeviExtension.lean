@@ -1286,3 +1286,4 @@ import CombUnipotent.LeviExtension.SignedPencilProjection
 import CombUnipotent.LeviExtension.SignedPencilCoordinate
 import CombUnipotent.LeviExtension.SignedPencilOrbit
 import CombUnipotent.LeviExtension.CayleyPathCorrection
+import CombUnipotent.LeviExtension.CayleyPathSection
