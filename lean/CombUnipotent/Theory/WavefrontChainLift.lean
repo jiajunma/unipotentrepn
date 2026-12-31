@@ -21,6 +21,8 @@ open GoodTower
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open GoodDifferential GoodParabolic
 
+attribute [local instance] GoodCharacter.expanded_character
+
 variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
   {D : LocalData} {L : Stages} {x : ℕ} {xs : DualPart}
   {b : GoodTower.Coordinates C L} {d : Components C A} {c : d.ContinuousNeg}
@@ -29,7 +31,10 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
 
 variable {X Y : Smooth (L.obj p.tail)}
 
-variable [LocalAssumptions D] (r : m.problem P ∈ D.siegel)
+variable [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
   (a : (L.obj p.tail).toClassicalGroup.CoverData)
   (e : (L.obj p.tail).cycles = lines a (SquareRoot.orbit p.tail))
   (hv : GoodDirections.Full (L.obj p.tail).toClassicalGroup (L.obj p.tail).dirs)
@@ -41,18 +46,18 @@ def rowLift (X : Smooth (L.obj p.tail)) : Theta (L.obj p) X x :=
   theta (L.labels p) (L.labels p.tail) hd m.Z.family m.same m.Z.tests
     (d.last c (L.labels p) (b.out p)) X m.action
 
-omit [LocalAssumptions D] in
+omit hCharacterAction hPrimitive hSchmidVilonen hWavefrontInduction in
 theorem row_registered (hx : Series p.tail X) : RegisteredRow (W.bind C D) (rowLift m X) := by
   have reg : RegisteredRow D (rowLift m X) :=
     ⟨frame (L.labels p) (L.labels p.tail) hd m.Z.family m.same m.Z.tests
       (d.last c (L.labels p) (b.out p)) X m.action m.tests,m.scope X hx,m.registered⟩
   exact Tensors.bound_iff.mpr ⟨reg,Tensors.assigned _ _ m.oscillator⟩
 
-include r e hv hc ez in
+include e hv hc ez in
 theorem ChartsAt.integrals (g : ChartsAt m P X) (q : Agreement m P X) (hx : Prefix W C L p.tail X) :
     IntegralStep (L.labels p) (L.labels p.tail) hd m.Z.family (rowLift m X) ∧
       Prefix W C L p (rowLift m X).rep := by
-  obtain ⟨w,hw⟩ := g.principal_data m P r a e hv hc q hx.series
+  obtain ⟨w,hw⟩ := g.principal_data m P a e hv hc q hx.series
   let f := m.action.differential _ (incoming (L.labels p) (L.labels p.tail) hd m.Z.family) X
   let last := d.last c (L.labels p) (b.out p)
   have h₁ := make_characters (L.labels p) (L.labels p.tail) hd m.Z.family last X m.Z.tests m.same f

@@ -16,14 +16,14 @@ open UnitaryLift GoodUnitary.Fair Covariant.Signature
 def withFair (D : LocalData) : LocalData := {D with
   unitaryPackets := D.unitaryPackets ∪ {U | Nonempty (GoodUnitary.Fair.Models U)} }
 
-instance withFairAssumptions {D : LocalData} [h : LocalAssumptions D] :
-    LocalAssumptions (withFair D) where
-  __ := h
-  unitaryFair C hc := by
-    rcases hc with h₁|h₂|h₃
-    · exact h.unitaryFair C (Or.inl h₁)
-    · exact h.unitaryFair C (Or.inr h₂)
-    · exact h₃
+theorem liftUnitaryFair {D : LocalData} [h : Fact (LocalData.UnitaryFairOn D)] :
+    Fact (LocalData.UnitaryFairOn (withFair D)) := by
+  constructor
+  intro C hc
+  rcases hc with h₁|h₂|h₃
+  · exact h.out C (Or.inl h₁)
+  · exact h.out C (Or.inr h₂)
+  · exact h₃
 
 theorem genuine_test {G : Type} [Group G] {cv : Bool} {pq : Signs}
     (e : G ≃* group (cv,pq)) (X : Action G) :
@@ -41,7 +41,7 @@ include hv h c hm
 
 /-- The two unitary rows. Only already proved geometric instances are
 added to the original scope. -/
-theorem table (D : LocalData) [LocalAssumptions D] (ht : TypeA.Good cv xs → E.problem.TopCells) :
+theorem table (D : LocalData) (ht : TypeA.Good cv xs → E.problem.TopCells) :
     Table21 (verified (withFair D)) (.unitary C.data xs cv pq) (some (unitaryCount cv xs pq)) :=
   hm.nativeTable (Or.inr (Or.inr ⟨fair hv h⟩)) c ht
 

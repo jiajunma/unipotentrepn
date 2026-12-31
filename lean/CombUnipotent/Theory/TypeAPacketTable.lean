@@ -34,12 +34,18 @@ theorem AllSeries.models (h : E.AllSeries) (c : E.Counting) :
   obtain ⟨S,hS⟩ := h x y t hy hl
   exact ⟨hS.registered c hy (le_trans (Nat.le_add_right _ _) hl)⟩
 
-theorem AllSeries.input [LocalAssumptions D] (h : E.AllSeries)
+theorem AllSeries.input [hATranslation : Fact (LocalData.ATranslationOn D)]
+    [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+    [hAFamilies : Fact (LocalData.AFamiliesOn D)]
+    [hACartans : Fact (LocalData.ACartansOn D)] (h : E.AllSeries)
     (hf : C.data ∈ D.unitaryLifts ∪ D.unitaryPackets)
     (hp : A.Problem.unitary P ∈ D.typeA) : UnitaryInput (verified D) C.data P :=
   ⟨hf,Or.inl hp,⟨E.index (A.Unitary.witness hp).some⟩,h.models (E.counting hp)⟩
 
-theorem AllSeries.table [LocalAssumptions D] (h : E.AllSeries)
+theorem AllSeries.table [hATranslation : Fact (LocalData.ATranslationOn D)]
+    [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+    [hAFamilies : Fact (LocalData.AFamiliesOn D)]
+    [hACartans : Fact (LocalData.ACartansOn D)] (h : E.AllSeries)
     (hf : C.data ∈ D.unitaryLifts ∪ D.unitaryPackets)
     (hp : A.Problem.unitary P ∈ D.typeA) :
     Table21 (verified D) (.unitary C.data xs cv pq) (some (unitaryCount cv xs pq)) :=
@@ -53,20 +59,35 @@ theorem AllSeries.nativeInput (h : E.AllSeries)
     UnitaryInput (verified D) C.data E.problem :=
   ⟨hf,c.register ht,⟨Equiv.refl _⟩,h.models c⟩
 
-theorem AllSeries.nativeTable [LocalAssumptions D] (h : E.AllSeries)
+theorem AllSeries.nativeTable  (h : E.AllSeries)
     (hf : C.data ∈ D.unitaryLifts ∪ D.unitaryPackets)
     (c : E.Counting) (ht : TypeA.Good cv xs → E.problem.TopCells) :
     Table21 (verified D) (.unitary C.data xs cv pq) (some (unitaryCount cv xs pq)) :=
   .unitary (h.nativeInput hf c ht)
 
-theorem AllSeries.count_and_form [LocalAssumptions D] (h : E.AllSeries)
+theorem AllSeries.count_and_form [hUnitaryFair : Fact (LocalData.UnitaryFairOn D)]
+    [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+    [hAFamilies : Fact (LocalData.AFamiliesOn D)]
+    [hACartans : Fact (LocalData.ACartansOn D)] (h : E.AllSeries)
     (hf : C.data ∈ D.unitaryLifts ∪ D.unitaryPackets)
     (hp : A.Problem.unitary P ∈ D.typeA) :
     Nat.card (C.Packet (cv,pq) xs) = unitaryCount cv xs pq ∧
       ∀ x : C.Packet (cv,pq) xs, Unitarizable (C.M.rep (cv,pq) x.val) := by
-  obtain ⟨hc,hu⟩ := (h.table hf hp).count_and_form
-  exact ⟨(Nat.card_congr (C.classes (cv,pq) xs)).trans (Option.some.inj hc).symm,
-    fun x ↦ hu (C.classes (cv,pq) xs x)⟩
+  let c := E.counting hp
+  refine ⟨(Nat.card_congr (C.classes _ _)).trans (E.count c.filtration c.families c.cartans), ?_⟩
+  intro x
+  refine GoodUnitary.direct (UnitaryLift.Data.standard_of_models (hUnitaryFair.out C.data hf))
+    hs P.positive ?_ ?_ (C.classes _ _ x)
+  · intro hn
+    rw [← E.count c.filtration c.families c.cartans]
+    let : Fintype (C.data.Packet (cv,pq) xs) := E.problem.model.irreds
+    exact Nat.card_pos
+  · intro g b s hb hl
+    obtain ⟨S,hS⟩ := h g b s hb hl
+    have fit := le_trans (Nat.le_add_right _ _) hl
+    obtain ⟨a,ha⟩ := hS.classification c fit
+    exact ⟨S.reduction fit,rfl,rfl,rfl,⟨S.mixed fit⟩,fun u ↦
+      ⟨a.symm u,(ha _ _).mpr (a.apply_symm_apply u)⟩⟩
 
 end Place
 end UnitaryFamily

@@ -18,7 +18,8 @@ open Langlands (pull)
 open UnitaryLift (ShortExact)
 
 namespace CharacterSpace
-variable {D : LocalData} [LocalAssumptions D] {G H : Type} [Group G] [Group H]
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)] {G H : Type} [Group G] [Group H]
   {X : CharacterSpace G} {T : Tower} {s : Kind} {z : Signs} {I : Type}
 
 def pullExact (f : G →* H) {A B C : Action H} (u : ShortExact A B C) :
@@ -53,11 +54,11 @@ def coordinates (hx : X ∈ D.characters G) : CharacterCoordinates T s z I where
   cw := r.member _
   read Y := b.expand.leftInverse (r.trace Y)
   zero Y hy hz i := by
-    have h := (LocalAssumptions.characterAdditive X hx).1 (pull r.subgroup Y) hy hz
+    have h := (hCharacterAdditive.out X hx).1 (pull r.subgroup Y) hy hz
     simp [trace,h]
   add {U V a} ha u hv := by
     have hu := r.closed (pullExact r.subgroup u) hv
-    have h := (LocalAssumptions.characterAdditive X hx).2 _ hu _ hv _
+    have h := (hCharacterAdditive.out X hx).2 _ hu _ hv _
       (r.member a ha.1) (pullExact r.subgroup u)
     refine ⟨hu,fun i ↦ ?_⟩
     simp only [trace,h,map_add,add_apply]

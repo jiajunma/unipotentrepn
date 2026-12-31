@@ -16,7 +16,6 @@ namespace OscillatorChoice.Rallis
 attribute [local instance] model_poly polynormable_quotient first_quotient
   StarExact.full_smul StarExact.full_t2 dk_compact dk_count dk_right dk_finite dk_open
 
-
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open StarExact.IntegralTests
 open ClassicalGroup.Family Analysis.OpenCell.Compact Diagonal.Forms
@@ -32,7 +31,7 @@ open SiegelResidual
 variable (a : Object R A) (b : Object R B) (m : LiftMultiplicity R)
     (f : A.V →L[ℂ] B.V) (e : A.Intertwines B f) (hi : Function.Injective f)
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
   (r : characters R ∈ D.characters R.G) {l : ℕ}
 
 include a b m r e in

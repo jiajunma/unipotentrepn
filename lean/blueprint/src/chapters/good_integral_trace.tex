@@ -4,7 +4,7 @@
 \begin{lemma}[The two single-group problems and the kernel]
   \label{lem:gi_trace_list}
   \lean{BMSZ.LocalData.nuclearModels, BMSZ.LocalData.kernelProblems}
-  \lean{BMSZ.LocalAssumptions.nuclearTrace, BMSZ.LocalAssumptions.kernelExpansion}
+  \lean{BMSZ.LocalData.NuclearTraceOn, BMSZ.LocalData.KernelExpansionOn}
   \lean{BMSZ.Theory.GoodIntegral.Actual.tracesAt, BMSZ.Theory.GoodIntegral.Actual.tracesAt_eq, BMSZ.Theory.GoodIntegral.Actual.kernelsAt, BMSZ.Theory.GoodIntegral.Actual.kernelsAt_eq, BMSZ.Theory.GoodIntegral.Actual.smoothList, BMSZ.Theory.GoodIntegral.Actual.smooth_iff, BMSZ.Theory.GoodIntegral.Actual.recoverHC}
   \leanok
   \uses{lem:gi_germs,cor:wf_haar_lists}
@@ -19,10 +19,8 @@
 \end{lemma}
 \begin{proof}
   \leanok
-  Quantify over all proofs of the preliminary hypotheses
-  in forming the lists. Given one such pair of proofs,
-  proof irrelevance identifies the lists with the source
-  and target traces and the kernels on precisely these flags.
+  Use the given tests to form the two lists directly. They
+  contain the traces and the kernels of precisely these flags.
   Restricting a hypothesis to each part of a union, or combining
   two hypotheses by cases on membership, proves exactness.
   For any selected family, Corollary~\ref{cor:wf_haar_lists}
@@ -34,14 +32,14 @@
 \begin{theorem}[Application at a good parameter]
   \label{thm:gi_trace_good}
   \lean{BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_smooth, BMSZ.Theory.GoodIntegral.Actual.smooth_recover}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.smoothInputs, BMSZ.Theory.GoodIntegral.Actual.GoodRows.smooth_domains, BMSZ.Theory.GoodIntegral.Actual.GoodRows.recoverSmooth, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_smooth, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_smooth_transitions}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.smoothInputs, BMSZ.Theory.GoodIntegral.Actual.GoodRows.smooth_domains, BMSZ.Theory.GoodIntegral.Actual.GoodRows.recoverSmooth, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_smooth}
   \leanok
   \uses{lem:gi_trace_list,thm:gi_hc,prop:gi_edges}
   The conclusions of Theorem~\ref{thm:gi_hc} hold under
   the new local hypotheses. For a good parameter the domains
   for normalized induction trace identities, top dimensional
-  induction, general parabolic comparisons, induction frames
-  and Siegel comparisons are all empty. The packet and
+  induction, general parabolic comparisons and induction frames
+  are all empty. The packet and
   restriction domains are the ones determined by the single
   evaluation at the given parameter.
 \end{theorem}

@@ -121,34 +121,34 @@ convex topologies of the indicated complete tensor products.
 
 \begin{theorem}[The local hypotheses for the integral argument]
   \label{thm:gi_single}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.CycleDataAt, BMSZ.Theory.GoodIntegral.Actual.onFlags, BMSZ.Theory.GoodIntegral.Actual.appears, BMSZ.Theory.GoodIntegral.Actual.combinedList, BMSZ.Theory.GoodIntegral.Actual.combined_core, BMSZ.Theory.GoodIntegral.Actual.appears_iff, BMSZ.Theory.GoodIntegral.Actual.combined_eq, BMSZ.Theory.GoodIntegral.Actual.no_comparison}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.without_factors, BMSZ.Theory.GoodIntegral.Actual.at_series, BMSZ.Theory.GoodIntegral.Actual.at_characters, BMSZ.Theory.GoodIntegral.Actual.on_flags_iff, BMSZ.Theory.GoodIntegral.Actual.single_iff, BMSZ.Theory.GoodIntegral.Actual.results_on_flags, BMSZ.Theory.GoodIntegral.Actual.selected_lists, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_local}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.CycleDataAt, BMSZ.Theory.GoodIntegral.Actual.onFlags, BMSZ.Theory.GoodIntegral.Actual.combinedList, BMSZ.Theory.GoodIntegral.Actual.combined_characters}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.onDoubledGroups, BMSZ.Theory.GoodIntegral.Actual.at_series, BMSZ.Theory.GoodIntegral.Actual.on_doubled_groups_iff, BMSZ.Theory.GoodIntegral.Actual.on_flags_iff, BMSZ.Theory.GoodIntegral.Actual.single_iff, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_integrals}
   \leanok
-  \uses{thm:gi_plan_estimates,thm:gi_by_family,thm:hw_scalar_families}
-  Fix the real form catalog, Lie models, weak categories and the
-  real character cycles for the histories of
-  Theorem~\ref{thm:gi_by_family}. One instance of
-  \texttt{LocalAssumptions} suffices for
-  Theorem~\ref{thm:gi_plan_estimates}. It is equivalent to the
-  basic list and the three lists evaluated on the resulting
-  flags. The list of Siegel comparisons is empty.
+  \uses{thm:gi_plan_estimates,thm:gi_by_family,thm:hw_scalar_families,prop:sg_registered_compared}
+  Fix the catalog of real forms, Lie models, weak categories and
+  character cycles on the chosen histories of
+  Theorem~\ref{thm:gi_by_family}. Assume the character action,
+  induction, counting, type A, wavefront, character independence,
+  additivity and trace inputs on the original domains. Supply the
+  primitive ideal and smooth-vector assertions on the chosen stages
+  and the two cycle comparisons on the selected families. Then the
+  estimates, decomposition and conclusions of
+  Theorem~\ref{thm:gi_plan_estimates} hold. The character domain stays
+  that of the catalog.
 \end{theorem}
 \begin{proof}
   \leanok
-  Restrict to the basic list for the catalog, retaining its
-  background entries. Theorem~\ref{thm:hw_scalar_families}
-  supplies the upper models and therefore the flags. It supplies
-  the lower models on those same flags. Define the later domains
-  by existence of a proof of the basic list selecting each entry.
-  Proof irrelevance identifies these domains with those on the
-  selected flags. Restriction gives the remaining three lists
-  for lifts and globalization, the admissible characters on doubled
-  groups and the character identities. Conversely these lists and
-  the basic proof give every required entry by the same
-  identification. The integral recursion uses neither a full parabolic comparison
-  nor a general induction frame. A mixed classification row
-  still registers the separate induction frames for its outer
-  parabolic induction. The Siegel comparison is derived in
-  Proposition~\ref{prop:gi_principal_groups}.
-  Apply Theorem~\ref{thm:gi_plan_estimates} to these lists.
+  Use Theorem~\ref{thm:hw_scalar_families} for the upper and lower
+  models on the same flags. Select the full lifts by a step and a
+  series at its source. Select the two cycle families by a history and
+  a filtration. These selections preserve the catalog's character
+  spaces. Apply Proposition~\ref{prop:sg_registered_compared} on each
+  normalized flag and use Theorem~\ref{thm:gi_plan_estimates} with the
+  given inputs. In the optional argument of
+  Proposition~\ref{prop:gi_principal_groups}, enlarge the character
+  domain by the doubled groups. Restriction gives the two independence
+  assertions there. Conversely, a character space in the enlarged
+  domain belongs to the original domain or comes from a selected
+  group, so these assertions suffice on the union. The mixed
+  classification still requires its outer induction hypotheses.
 \end{proof}

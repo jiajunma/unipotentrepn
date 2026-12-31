@@ -17,7 +17,8 @@ open scoped ComplexConjugate
 open UnitaryLift (ShortExact)
 
 namespace CharacterSpace.Block
-variable {D : LocalData} [LocalAssumptions D] {G I : Type} [Group G]
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)] {G I : Type} [Group G]
     {A : CharacterSpace G} {X : Action G} (b : A.Block I)
     (ha : A ∈ D.characters G) (hc : A.ClosedUnderSubobjects)
 
@@ -49,7 +50,7 @@ def characterChart (ha : A ∈ D.characters G) (hc : A.ClosedUnderSubobjects)
     obtain ⟨n,hn,_⟩ := b.outside_length ha hc hu (hr U hu)
     obtain ⟨m,hm,_⟩ := b.outside_length ha hc hw (hr W hw)
     have H := h.2
-    rw [(LocalAssumptions.characterAdditive _ ha).2 _ hu _ h.1 _ hw e,map_add,hn,hm,
+    rw [(hCharacterAdditive.out _ ha).2 _ hu _ h.1 _ hw e,map_add,hn,hm,
       ← Nat.cast_add,Nat.cast_eq_zero,Nat.add_eq_zero_iff] at H
     exact ⟨⟨hu,hn.trans (by simp [H.1])⟩,hw,hm.trans (by simp [H.2])⟩
   label Y h hs := by

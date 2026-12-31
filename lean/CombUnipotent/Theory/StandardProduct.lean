@@ -17,7 +17,9 @@ open scoped ComplexConjugate
 open Counting.Continuation Module CharacterSpace
 open scoped TensorProduct
 namespace Langlands
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)]
     {P : WallProduct} {q : Standards P}
     {G M J N H : Type} [Group G] [Group M] [Group N] [Group H]
     {r : SmallStandards D q J M G}
@@ -29,7 +31,7 @@ def sourceRow (r : SmallStandards D q J M G) (i : q.I) (j : q.J) :
   ((Finsupp.basisSingleOne (R := ℂ) (ι := J)).tensorProduct P.g.irr).repr
     (r.ev (q.linear i) ⊗ₜ[ℂ] P.g.ev (q.good j))
 
-omit [LocalAssumptions D] in
+omit hCharacterIndependent hCharacterAdditive hNormalizedTrace in
 theorem sourceRow_apply (r : SmallStandards D q J M G)
     (i : q.I) (j : q.J) (x : J) (y : P.R) :
     sourceRow r i j (x,y) =

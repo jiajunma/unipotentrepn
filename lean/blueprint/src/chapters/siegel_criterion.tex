@@ -25,27 +25,25 @@
   image would give one additional step.
 \end{proof}
 
-\begin{theorem}[Removing every comparison from the external ledger]
+\begin{theorem}[Five sufficient model conditions on a single problem]
   \label{thm:sg_criterion_ledger}
   \lean{BMSZ.Theory.SiegelCriterion.Models, BMSZ.Theory.SiegelCriterion.Models.rallis}
-  \lean{BMSZ.Theory.SiegelCriterion.empty, BMSZ.Theory.SiegelCriterion.checked, BMSZ.Theory.SiegelCriterion.no_requests, BMSZ.Theory.SiegelCriterion.checked_mem, BMSZ.Theory.SiegelCriterion.restore, BMSZ.Theory.SiegelCriterion.assumptions}
   \uses{prop:sg_criterion_length,thm:sg_frob_direct,cor:sg_frob_quaternion,thm:sg_fourier_rallis,thm:sg_res_exact}
   \leanok
-  Fix a local ledger $D$. Assume its classical results with an empty
-  set of registered Siegel comparisons. For each requested problem
-  supply the data of any applicable criterion above. Then one recovers
-  the local assumptions for $D$. Equivalently, one can register
-  precisely those problems admitting such data.
+  Fix a Siegel problem. Outside type $C^*$ assume the boundary,
+  closed sum and separation conditions together with either the
+  length bound above or generation of the target. In type $D^*$
+  one can instead use the boundary and closed sum conditions with
+  irreducibility of the target. In type $C^*$ take the Fourier
+  models at size two or the exact sequence data for a specified
+  lower family at any allowed size. Each alternative implies the
+  Rallis comparison for these factors.
 \end{theorem}
 \begin{proof}
   \leanok
-  Keep all entries other than the Siegel comparison. For each problem
-  use Proposition~\ref{prop:sg_criterion_length}, the generation or
-  singleton criterion, the rank-one Fourier calculation, or the exact
-  sequence criterion as applicable. This gives the missing field by an
-  explicit construction. No global typeclass instance is introduced.
+  Apply the length criterion or the generation criterion to the
+  separated images. In the quaternionic singleton case use the
+  irreducible target. The two remaining alternatives give the
+  Fourier calculation and the exact sequence criterion respectively.
+  All maps use the given scalar realization.
 \end{proof}
-
-This implication still needs the indicated oscillator and classical
-principal series inputs for the particular groups. It permits a direct
-choice of models separately on each registered flag.

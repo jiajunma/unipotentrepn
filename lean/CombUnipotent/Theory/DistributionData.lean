@@ -17,12 +17,12 @@ open Counting.Continuation
 open scoped TensorProduct
 
 namespace Langlands
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData}
+    [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)] {xs : DualPart} {s : Kind}
     {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
     {P : WallProduct} {q : Standards P} {e : EvaluationData q}
     {G M R V : Type} [Group G] [Group M]
     {u : AmbientInduction D C h z L}
-    {p : Sheet D (C.Unip xs s z)} {a : p.system.Oriented}
 
 open SmoothInduction CharacterSpace
 open Orthogonal

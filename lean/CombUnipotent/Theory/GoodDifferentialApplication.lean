@@ -18,7 +18,18 @@ open Analysis (CompletedTensor Model pureTensor)
 open scoped ContDiff
 open _root_.ACResult _root_.ILS Orbit.MYD
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)] {M : Models} (b : Catalog D M)
   (r : M.Registered)
 
 /-- Global inputs on the real forms. None depends on a source
@@ -40,9 +51,14 @@ def Families (r : M.Registered) (g : Groups b) : Prop :=
 variable (h : g.Families r) (k : Parameter)
 include h
 
+omit hCharacterAction hPrimitive hNormalizedCenter hInducedSupport hClifford hRegularCharacters
+  hFamilyOrder hGeometricCut hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels
+  in
 theorem rows : GoodPrimitive.Data b r :=
   ⟨g.smooth,g.pairs,g.nonzero,g.constants,fun t ht ↦ Family.exists_iff.mp (h t ht)⟩
 
+omit hNormalizedCenter hInducedSupport hATranslation hAFiltration hAFamilies hACartans hVogan
+  hLinearModels hRegularCharacters hFamilyOrder hGeometricCut in
 theorem row (w : b.Wall r k) : Paper.Row (GoodPrimitive.Data.scope b r) (b.Special r k)
     (Construction.count k.xs k.s k.z) :=
   (g.rows h).row k w

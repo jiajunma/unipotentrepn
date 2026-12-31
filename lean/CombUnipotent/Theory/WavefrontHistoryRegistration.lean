@@ -36,14 +36,15 @@ theorem TargetRegistration.of_matrix (hm : MatrixSupport Z u ρ)
   obtain ⟨n,r⟩ := reg
   exact ⟨n,hm.choose,hm.choose_spec.1,r⟩
 
-theorem TargetRegistration.comparisons [LocalAssumptions D] [T2Space X] [ContinuousSMul ℂ X]
+theorem TargetRegistration.comparisons [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+    [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)] [T2Space X] [ContinuousSMul ℂ X]
     (hv : v ∈ MYD.fibreSpan s.dual (DualPart.momentDescent xs (q.1+q.2)) q)
     (t : TargetRegistration Z u ha D ρ) :
     ∃ p : Pair Z u π ρ, p.source = source_classes u v ∧
       (model Z u p).SchmidVilonen ∧ (model Z u p).Barbasch := by
   obtain ⟨n,M,g,r⟩ := t
-  refine ⟨fromSource Z u ha n M g,rfl,⟨?_,(LocalAssumptions.schmidVilonen _ r).2⟩,
-    LocalAssumptions.wavefrontInduction _ r⟩
+  refine ⟨fromSource Z u ha n M g,rfl,⟨?_,(hSchmidVilonen.out _ r).2⟩,
+    hWavefrontInduction.out _ r⟩
   exact source_comparison Z u ha hv _ rfl
 
 section

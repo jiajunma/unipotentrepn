@@ -16,7 +16,6 @@ namespace OscillatorChoice.Rallis
 attribute [local instance] model_poly polynormable_quotient first_quotient
   StarExact.full_smul StarExact.full_t2 dk_compact dk_count dk_right dk_finite dk_open
 
-
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open StarExact.IntegralTests
 open ClassicalGroup.Family Analysis.OpenCell.Compact Diagonal.Forms
@@ -31,7 +30,8 @@ variable {A B : Theory.Action R.G}
 open WavefrontRow.Incidence.Germs.Column
 variable {φ ψ : R.G → ℂ}
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hRegularTrace : Fact (LocalData.RegularTraceOn D)]
 
 /-- Only the finitely many simple modules occurring in a putative
 linear relation must be covered by a common ordinary test space. -/
@@ -51,8 +51,8 @@ theorem independent_of_families (m : LiftMultiplicity R) (h : finiteFamilies D R
   apply independent_on ψ (fun i ↦ a i) (fun i ↦ s i)
     (fun i j u he ↦ Subtype.ext (e i j u he)) m X
   · exact fun i ↦ ⟨(q _ (Set.mem_range_self i)).1,
-      LocalAssumptions.regularTrace _ (q _ (Set.mem_range_self i)).2⟩
-  exact LocalAssumptions.characterIndependent _ hX
+      hRegularTrace.out _ (q _ (Set.mem_range_self i)).2⟩
+  exact hCharacterIndependent.out _ hX
 
 theorem families (P : SiegelProblem)
     (h : finiteFamilies D P.R) (l : SiegelLength.Bounds P) : P.Rallis :=

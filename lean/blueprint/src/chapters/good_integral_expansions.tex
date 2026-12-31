@@ -11,7 +11,7 @@ The parameter is the original dual orbit with its chosen real form.
   \lean{BMSZ.Theory.GoodIntegral.Actual.SmallerSimple, BMSZ.Theory.GoodIntegral.Actual.smaller_simple}
   \leanok
   \uses{prop:gi_orbital_tests,cor:gi_orbital_rows,prop:gi_pair_list,thm:hw_scalar_families}
-  For every realization of the basic list and every upper
+  For every selected family of flags and every upper
   witness, each selected smaller $C^*$ quotient is simple.
   Its actual Haar average defines a unitary form.
 \end{lemma}
@@ -28,7 +28,7 @@ The parameter is the original dual orbit with its chosen real form.
   \label{lem:gi_expansion_list}
   \lean{BMSZ.Theory.GoodIntegral.Actual.FactorModels, BMSZ.Theory.GoodIntegral.Actual.realizeModels, BMSZ.Theory.GoodIntegral.Actual.factorList, BMSZ.Theory.GoodIntegral.Actual.factor_recover}
   \lean{BMSZ.Theory.GoodIntegral.Actual.flagGerms, BMSZ.Theory.GoodIntegral.Actual.flag_expansions_iff, BMSZ.Theory.GoodIntegral.Actual.expansionList, BMSZ.Theory.GoodIntegral.Actual.expansion_domains, BMSZ.Theory.GoodIntegral.Actual.expansion_iff, BMSZ.Theory.GoodIntegral.Actual.expansion_recover}
-  \lean{BMSZ.LocalData.expansionModels, BMSZ.LocalAssumptions.expansions}
+  \lean{BMSZ.LocalData.expansionModels, BMSZ.LocalData.ExpansionsOn}
   \leanok
   \uses{prop:pt_normalize,thm:gi_groups,cor:wf_germ_shared,lem:gi_simple}
   In Theorem~\ref{thm:gi_groups} use the factorizations and
@@ -49,21 +49,19 @@ The parameter is the original dual orbit with its chosen real form.
   after cutting the amplitude to one compact set. This preserves
   both local formulas. Unfolding the flag indices proves the
   equivalence on the full list. The entries for normalized
-  induction traces, top induction, nuclear traces, kernel
-  expansions and Siegel comparisons are all empty.
+  induction traces, top induction, nuclear traces and kernel
+  expansions are all empty.
 \end{proof}
 
 \begin{theorem}[Measured classification with compact transitions]
   \label{thm:gi_expansions}
   \lean{BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_factors, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_expansions}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.expansion_support, BMSZ.Theory.GoodIntegral.Actual.from_expansions, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_expansion_transitions, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_mixed_expansion_transitions}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.expansion_support, BMSZ.Theory.GoodIntegral.Actual.expansion_recover, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_expansions, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_mixed_expansions}
   \leanok
   \uses{lem:gi_simple,lem:gi_expansion_list,prop:gi_edges,thm:gi_parameter,thm:pt_unitary_trace}
   Keep the catalog, Lie and cycle data of Theorem~\ref{thm:gi_parameter}.
-  Use the list of Lemma~\ref{lem:gi_expansion_list} with the
-  scalar transition entries deleted and supply the compact
-  transitions of
-  Proposition~\ref{prop:gi_edges}. Then the upper and lower Haar
+  Use the regular trace and expansion inputs of
+  Lemma~\ref{lem:gi_expansion_list}. Then the upper and lower Haar
   statements, the Rallis comparisons and the measured integral
   construction hold. Given the parameter data of
   Theorem~\ref{thm:gi_parameter}, the count, classification and
@@ -81,7 +79,7 @@ The parameter is the original dual orbit with its chosen real form.
 
   The argument still uses ordinary characters and expansions
   with their local geometric data, the specified smooth and
-  Howe theory, ambient character independence and the parameter
+  Howe theory and the parameter
   realizations. The mixed row requires the models of the outer
   actions. These inputs remain explicit.
 \end{proof}

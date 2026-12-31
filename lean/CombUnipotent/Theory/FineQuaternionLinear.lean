@@ -13,7 +13,10 @@ open scoped Classical
 
 open GLUnitary (standard parabolic inducing FromCharacter)
 open Matrix
-variable {D : LocalData} [LocalAssumptions D] {L : A.Linear}
+variable {D : LocalData} [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)] {L : A.Linear}
 
 theorem standard_closed (b : DualPart) (K : Type) [DivisionRing K] [TopologicalSpace K] [T2Space K] :
     IsClosed (standard b K : Set (GL (Slots b) K)) := by
@@ -49,8 +52,9 @@ theorem block (hL : A.Problem.linear L ∈ D.typeA) (hq : L.quaternionic = true)
     Nonempty (FromCharacter (parabolic L.quaternionic L.rows) 1 (F.rep x)) := by
   obtain ⟨p,rfl⟩ := (A.Linear.thm_2_12 hL).2 x
   rw [← inducing_eq _ hq p]
-  exact LocalAssumptions.linearModels F hF p
+  exact hLinearModels.out F hF p
 
+omit hVogan hLinearModels in
 theorem singleton (hL : A.Problem.linear L ∈ D.typeA) (hq : L.quaternionic = true) :
     Subsingleton L.model.U := by
   constructor

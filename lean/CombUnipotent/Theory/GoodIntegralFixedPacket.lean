@@ -27,7 +27,27 @@ open GoodIntegral
 namespace GoodIntegral
 open Directional WavefrontRow
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn D)] {M : Models}
   {b : Catalog D M} {r : M.Registered}
 
 open GoodOscillator GoodSiegel
@@ -38,6 +58,8 @@ variable {t : LieModels b} (v : FixedData b r t)
   {q : DualOrbit xs (root s)} (w : GoodSiegel.Row v.siegel q z)
   (hz : Counting.Form xs s z)
 
+omit hNormalizedCenter hInducedSupport hATranslation hAFiltration hAFamilies hACartans hVogan
+  hLinearModels hCharacterIndependent hCharacterAdditive hNormalizedTrace in
 theorem on_plan (i : Induced q z) :
     IntegralAt w v.siegel.parabolic.registered.plan i = w.integral i := by
   funext Y

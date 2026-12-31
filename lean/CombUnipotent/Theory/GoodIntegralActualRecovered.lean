@@ -16,8 +16,7 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-variable [LocalAssumptions (core D)]
-  (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
+variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
 
 /-- A collection of support models for the required characters
@@ -45,6 +44,6 @@ theorem frames_iff :
   apply SupportSources.on_chosen
   intro g j
   let z : Available b hAtlas t h F := ⟨i,g⟩
-  exact (f.realizes z j).use_selected (D := SiegelRegistered.reduced (scope b hAtlas t h F)) (r z j)
+  exact (f.realizes z j).use_selected (D := (scope b hAtlas t h F)) (r z j)
 
 end BMSZ.Theory.GoodIntegral.Actual

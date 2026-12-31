@@ -14,12 +14,10 @@ open DualPart Orbit Orbit.MYD Counting Counting.BlockSigns Construction _root_.I
 open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
-attribute [local instance] SiegelRegistered.assumptions
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 open GoodSiegel _root_.ACResult
-open SiegelRegistered (trim reduced)
 open MixedParameter (Key)
 
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
@@ -27,23 +25,22 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 /-- Test data for the actual flags consist of two ordinary character
 theories and a measure on the radical. -/
 abbrev ClassicalAt :=
-  ∀ [LocalAssumptions (core D)],
-    ClassicalSystems b hAtlas t h (actualChoices b)
+  ClassicalSystems b hAtlas t h (actualChoices b)
 
 variable (c : CycleDataAt b hAtlas t h) (w : ClassicalAt b hAtlas t h)
 
 def ordinaryTests : CharacterTests b hAtlas t h where
-  tests := fun {_} ↦ ClassicalSystems.tests w
-  averages := fun {_} ↦ ClassicalSystems.convention w
+  tests := ClassicalSystems.tests w
+  averages := ClassicalSystems.convention w
 
-def ordinaryList : LocalData := regularList b hAtlas t h c (ordinaryTests b hAtlas t h w)
+abbrev ordinaryList : LocalData := regularList b hAtlas t h c (ordinaryTests b hAtlas t h w)
 
 open CharacterSpace.Parabolic
 variable (r : Realizations (ordinaryList b hAtlas t h c w))
 
 /-- Replace all remaining ambient trace comparisons, including those
 for mixed parabolic induction and standard presentations. -/
-def groupList : LocalData := onGroups (ordinaryList b hAtlas t h c w) r
+abbrev groupList : LocalData := onGroups (ordinaryList b hAtlas t h c w) r
 
 theorem groupList_domains :
     (∀ L G : Type, ∀ [_root_.Group L] [_root_.Group G],
@@ -53,27 +50,61 @@ theorem groupList_domains :
     (groupList b hAtlas t h c w r).kernelProblems = ∅ :=
   ⟨fun _ _ _ _ ↦ rfl,rfl,rfl,rfl⟩
 
-theorem group_recover (z : LocalAssumptions (groupList b hAtlas t h c w r)) :
-    LocalAssumptions (combinedList b hAtlas t h c) :=
-  regular_recover b hAtlas t h c (ordinaryTests b hAtlas t h w)
-    (CharacterSpace.Parabolic.recover (ordinaryList b hAtlas t h c w) r z)
+variable [hr : Fact (LocalData.RegularTraceOn (groupList b hAtlas t h c w r))]
 
-theorem theorem_2_1_mixed_groups [a : LocalAssumptions (groupList b hAtlas t h c w r)] :
-    MixedRows.Conclusion b hAtlas t h c (z := group_recover b hAtlas t h c w r a) :=
-  MixedRows.theorem_2_1_mixed b hAtlas t h c (z := group_recover b hAtlas t h c w r a)
+include c w r in
+theorem group_trace : Fact (LocalData.NormalizedTraceOn D) :=
+  ⟨CharacterSpace.Parabolic.recover (ordinaryList b hAtlas t h c w) r hr.out⟩
+
+variable [ha : Fact (LocalData.AsymptoticsOn (ordinaryList b hAtlas t h c w))]
+
+include w r in
+theorem group_recover :
+    Fact (LocalData.TopWavefrontOn (familyList b hAtlas t h (actualChoices b) c)) :=
+  regular_recover b hAtlas t h c (ordinaryTests b hAtlas t h w)
+    (tr := group_trace b hAtlas t h c w r) (hAsymptotics := ha)
+    (hRegularTrace := ⟨((onGroups_iff (ordinaryList b hAtlas t h c w) r).mp hr.out).1⟩)
+
+variable [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+
+  [hPrimitive : Fact (LocalData.PrimitiveOn (scope b hAtlas t h (actualChoices b)))]
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn (scope b hAtlas t h (actualChoices b)))]
+  [hFamilySchmidVilonen : Fact (LocalData.FamilySchmidVilonenOn (familyList b hAtlas t h (actualChoices b) c))]
+
+theorem theorem_2_1_mixed_groups :
+    let _ := group_trace b hAtlas t h c w r
+    let _ := group_recover b hAtlas t h c w r
+    MixedRows.Conclusion b hAtlas t h c := by
+  let _ := group_trace b hAtlas t h c w r
+  let _ := group_recover b hAtlas t h c w r
+  exact MixedRows.theorem_2_1_mixed b hAtlas t h c
 
 variable {xs : DualPart} {s : Kind} {z : Signs} {q : DualOrbit xs (root s)}
 
-theorem theorem_2_1_at_groups [a : LocalAssumptions (groupList b hAtlas t h c w r)]
+theorem theorem_2_1_at_groups
     (hz : Counting.Form xs s z)
-    (d : AtOrbit b hAtlas t h c q z (localProof := group_recover b hAtlas t h c w r a)) :
-    Application b hAtlas t h c hz d (localProof := group_recover b hAtlas t h c w r a) :=
-  theorem_2_1_at b hAtlas t h c hz d (localProof := group_recover b hAtlas t h c w r a)
-
-theorem theorem_2_1_at_groups_transitions [a : LocalAssumptions (omitLengths (groupList b hAtlas t h c w r))]
-    (g : Edges (combinedList b hAtlas t h c)) (hz : Counting.Form xs s z)
-    (d : AtOrbit b hAtlas t h c q z (localProof := group_recover b hAtlas t h c w r (from_edges a g))) :
-    Application b hAtlas t h c hz d (localProof := group_recover b hAtlas t h c w r (from_edges a g)) :=
-  theorem_2_1_at_groups b hAtlas t h c w r hz d (a := from_edges a g)
+    (d : let _ := group_trace b hAtlas t h c w r
+         let _ := group_recover b hAtlas t h c w r
+         AtOrbit b hAtlas t h c q z) :
+    let _ := group_trace b hAtlas t h c w r
+    let _ := group_recover b hAtlas t h c w r
+    Application b hAtlas t h c hz d := by
+  let _ := group_trace b hAtlas t h c w r
+  let _ := group_recover b hAtlas t h c w r
+  exact theorem_2_1_at b hAtlas t h c hz d
 
 end BMSZ.Theory.GoodIntegral.Actual

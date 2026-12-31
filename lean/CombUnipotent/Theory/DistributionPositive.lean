@@ -17,7 +17,8 @@ open scoped ComplexConjugate
 open UnitaryLift (ShortExact)
 
 namespace CharacterSpace.Block
-variable {D : LocalData} [LocalAssumptions D] {G I : Type} [Group G]
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)] {G I : Type} [Group G]
     {A : CharacterSpace G} {X : Action G} (b : A.Block I)
     (ha : A ∈ D.characters G) (hc : A.ClosedUnderSubobjects)
 
@@ -50,7 +51,7 @@ theorem outside_expand (w : I →₀ ℂ) : b.outside ha hc (b.expand w) = 0 := 
 theorem outside_length {X : Action A.category.G} (hx : X ∈ A.cw) (len : GoodCoinvariant.Length A.category X) :
     ∃ n : ℕ, b.outside ha hc (A.trace X) = n ∧
       (n = 0 → ∃ w, A.Filtration b.π X w) := by
-  have add := LocalAssumptions.characterAdditive _ ha
+  have add := hCharacterAdditive.out _ ha
   induction len with
   | zero hz =>
     exact ⟨0,by rw [add.1 _ hx hz,map_zero,Nat.cast_zero],fun _ ↦ ⟨_,.zero hx hz⟩⟩

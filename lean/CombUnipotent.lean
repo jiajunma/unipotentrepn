@@ -442,7 +442,9 @@ import CombUnipotent.CountingProof.CyclicMetric
 import CombUnipotent.CountingProof.SimpleSummand
 import CombUnipotent.CountingProof.SymmetricTrace
 import CombUnipotent.CountingProof.SymmetricMetric
-import CombUnipotent.LocalAssumptions
+import CombUnipotent.LocalData
+import CombUnipotent.Theory.DufloPullback
+import CombUnipotent.Theory.GoodIntegralOpenOriginal
 import CombUnipotent.Theory.Parameters
 import CombUnipotent.Specht.PieriRestriction
 import CombUnipotent.Specht.Strips
@@ -1296,6 +1298,8 @@ import CombUnipotent.Unitary.Profile
 import CombUnipotent.Unitary.Read
 import CombUnipotent.Unitary.ReadFlag
 import CombUnipotent.Unitary.Saturation
+import CombUnipotent.Theory.SiegelEndpointCriteria
+import CombUnipotent.Theory.StageMatrixIdeals
 import CombUnipotent.Theory.TypeAModel
 import CombUnipotent.Theory.TypeACases
 import CombUnipotent.Theory.TypeAProof
@@ -4633,6 +4637,7 @@ import CombUnipotent.Theory.SiegelRowTheorem
 import CombUnipotent.Theory.WavefrontActual
 import CombUnipotent.Theory.WavefrontAppendix
 import CombUnipotent.Theory.WavefrontClassification
+import CombUnipotent.Theory.WavefrontColumnKernel
 import CombUnipotent.Theory.WavefrontData
 import CombUnipotent.Theory.WavefrontFrame
 import CombUnipotent.Theory.WavefrontGeometry
@@ -4974,7 +4979,6 @@ import CombUnipotent.Theory.GoodIntegralSliceNormalized
 import CombUnipotent.Theory.GoodIntegralSliceOpenCells
 import CombUnipotent.Theory.GoodIntegralSliceQuotient
 import CombUnipotent.Theory.GoodIntegralSliceTransition
-import CombUnipotent.Theory.SiegelCriterionLedger
 import CombUnipotent.Theory.SiegelCriterionLength
 import CombUnipotent.Theory.SiegelCriterionModels
 import CombUnipotent.Theory.SiegelFrobeniusAction
@@ -4992,13 +4996,6 @@ import CombUnipotent.Theory.SiegelFrobeniusSmooth
 import CombUnipotent.Theory.SiegelFrobeniusTests
 import CombUnipotent.Theory.SiegelFrobeniusTypes
 import CombUnipotent.Theory.SiegelFrobeniusUpper
-import CombUnipotent.Theory.SiegelRegisteredCatalog
-import CombUnipotent.Theory.SiegelRegisteredCompared
-import CombUnipotent.Theory.SiegelRegisteredData
-import CombUnipotent.Theory.SiegelRegisteredSameIdeal
-import CombUnipotent.Theory.SiegelRegisteredScope
-import CombUnipotent.Theory.SiegelRegisteredStages
-import CombUnipotent.Theory.SiegelRegisteredTheorem
 import CombUnipotent.Theory.SiegelResidualCount
 import CombUnipotent.Theory.SiegelResidualCut
 import CombUnipotent.Theory.SiegelResidualDual
@@ -5036,7 +5033,6 @@ import CombUnipotent.Theory.WavefrontHistoryTarget
 import CombUnipotent.Theory.WavefrontHistoryUnique
 import CombUnipotent.Theory.GoodIntegralActualAvailable
 import CombUnipotent.Theory.GoodIntegralActualCombine
-import CombUnipotent.Theory.GoodIntegralActualEmpty
 import CombUnipotent.Theory.GoodIntegralActualGenerated
 import CombUnipotent.Theory.GoodIntegralActualMatrices
 import CombUnipotent.Theory.GoodIntegralActualRecovered
@@ -5391,7 +5387,6 @@ import CombUnipotent.Theory.GoodIntegralActualMeasured
 import CombUnipotent.Theory.GoodIntegralActualIntegralPlan
 import CombUnipotent.Theory.GoodIntegralActualRegistry
 import CombUnipotent.Theory.GoodIntegralActualRegistryEquiv
-import CombUnipotent.Theory.GoodIntegralActualSingle
 import CombUnipotent.Theory.GoodIntegralActualGood
 import CombUnipotent.Theory.GoodIntegralActualGoodAt
 import CombUnipotent.Theory.GoodIntegralActualGoodList
@@ -7730,7 +7725,6 @@ import CombUnipotent.Howe.ScalarGraphChains
 import CombUnipotent.Howe.ScalarEvenChains
 import CombUnipotent.Howe.ScalarProblems
 import CombUnipotent.Howe.ScalarFamilyTests
-import CombUnipotent.Howe.ScalarFinite
 import CombUnipotent.Howe.ChartCategory
 import CombUnipotent.Howe.ChartExact
 import CombUnipotent.Howe.RealLength

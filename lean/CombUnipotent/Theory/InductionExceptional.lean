@@ -16,7 +16,15 @@ open scoped ComplexConjugate
 open _root_.ILS FinalTwist MeasureTheory
 open Analysis.StarExact Analysis.QuotientDual Topology
 
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)] {xs : DualPart} {s : Kind}
   {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
 
 /-- For the positive very even quaternionic case allow a separate
@@ -31,20 +39,27 @@ namespace OrientedPair
 variable {C' : Charts T} (p : OrientedPair D C C' xs s z)
 include p
 
-omit [LocalAssumptions D] in
+omit hCharacterAction hPrimitive hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels in
 theorem branch : Relevant xs s z .I ∧ ¬Relevant xs s z .II := by
   have hr (i : Branch) := unique_relevant (i := i) p.first.valid.1 p.first.valid.2 p.exceptional
   constructor
   · exact (hr .I).mpr rfl
   · exact mt (hr .II).mp (by decide)
 
+omit hCharacterAction hPrimitive hClifford hATranslation hAFiltration hAFamilies hACartans hVogan
+  hLinearModels in
 theorem empty : IsEmpty (C'.Unip xs s z) :=
   p.second.empty p.second.valid.1 p.branch.2
 
+omit hCharacterAction hPrimitive hClifford hATranslation hAFiltration hAFamilies hACartans hVogan
+  hLinearModels in
 theorem whole (a : T.A) :
     C.Belongs xs s z a ∨ C'.Belongs xs s z a ↔ C.Belongs xs s z a := by
   exact ⟨fun u ↦ u.elim id (fun v ↦ (p.empty.false ⟨a,v⟩).elim),Or.inl⟩
 
+omit hCharacterAction hPrimitive hClifford hATranslation hAFiltration hAFamilies hACartans hVogan
+  hLinearModels in
 theorem first_identification :
     Connected D {a : T.A // C.Belongs xs s z a ∨ C'.Belongs xs s z a} xs s z .I := by
   obtain ⟨P,hP,⟨e⟩,h₁,h₂,h₃,h₄⟩ := p.first
@@ -56,6 +71,8 @@ def classes (p : OrientedPair D C C' xs s z) :
     C.Unip xs s z ≃ {a : T.A // C.Belongs xs s z a ∨ C'.Belongs xs s z a} :=
   (Equiv.subtypeEquivRight p.whole).symm
 
+omit hCharacterAction hPrimitive hClifford hATranslation hAFiltration hAFamilies hACartans hVogan
+  hLinearModels in
 theorem count :
     Counting.count xs s z .I =
       Nat.card {a : T.A // C.Belongs xs s z a ∨ C'.Belongs xs s z a} ∧

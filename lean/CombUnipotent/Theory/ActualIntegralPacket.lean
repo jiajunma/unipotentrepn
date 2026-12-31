@@ -21,8 +21,12 @@ open _root_.ACResult _root_.ILS Orbit.MYD
 open GoodDifferential
 
 namespace Data
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered} (m : Data b r)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] {M : Models}
+  {b : Catalog D M} {r : M.Registered}
+  (m : Data b r)
 
 /-- This is the construction model used to define the labels of the good packet. -/
 def packetModel : ConstructionModel (GoodPrimitive.Data.scope b r) (b.charts r) :=

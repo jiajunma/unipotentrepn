@@ -36,7 +36,8 @@ theorem pair (z : Section D Z X u ψ L Y) :
   cases z with
   | chart _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ w => exact ⟨w.val,w.prop⟩
 
-variable [LocalAssumptions D]
+variable [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
 
 set_option maxHeartbeats 1600000 in
 theorem geometry (h : Setup s xs q) (z : Section D Z X u ψ L Y) :

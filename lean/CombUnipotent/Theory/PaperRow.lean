@@ -24,7 +24,7 @@ namespace Paper
 operator condition on its smooth irreducible actions and the
 combinatorial count. Each input concerns the ordinary representation
 theory or a specific comparison, before passing to isomorphism classes. -/
-inductive Row (D : LocalData) [LocalAssumptions D] :
+inductive Row (D : LocalData) :
     {G : Type} → [Group G] → (Action G → Prop) → ℕ → Prop where
   | linear {L : A.Linear} {F : Linear.Family L} (B : Linear.Segments F)
       (f : L.model.Filtration) (d : L.model.FamiliesA) (c : L.Cartans) :
@@ -37,7 +37,8 @@ inductive Row (D : LocalData) [LocalAssumptions D] :
       (d : (C.frame (cv,pq)).Differentiated) :
       Row D ((C.frame (cv,pq)).Special (C.deck (cv,pq)) xs)
         (unitaryCount cv xs pq)
-  | other {T : Tower} {S : Stage} {C : Charts T} {s : Kind} {z : Signs}
+  | other [Fact (LocalData.CharacterActionOn D)] [Fact (LocalData.PrimitiveOn D)]
+      [Fact (LocalData.CliffordOn D)] {T : Tower} {S : Stage} {C : Charts T} {s : Kind} {z : Signs}
       {u : Position C S s z} {h : DualOrbit S.rows (root s)}
       {P : Central.Parameters D S} {H : Type} [Group H] {B : P.F.Action H}
       {K : TwoSidedIdeal S.R} {cw : Set (Action (T.G s z))}

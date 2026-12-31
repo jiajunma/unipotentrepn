@@ -9,16 +9,19 @@ open Analysis (Kind)
 open DualPart Orbit Counting Construction
 open scoped Classical
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
   {xs : DualPart} {s : Kind} {z : Signs} {i : Branch} {U : Type}
 
-omit [LocalAssumptions D] in
+omit hClifford hRegularCharacters hFamilyOrder hGeometricCut in
 theorem Connected.valid (hc : Connected D U xs s z i) :
     DualOrbit xs (root s) ∧ Form xs s z := by
   obtain ⟨P,_,_,rfl,rfl,rfl,rfl⟩ := hc
   exact ⟨P.orbit,P.form⟩
 
-omit [LocalAssumptions D] in
+omit hClifford hRegularCharacters hFamilyOrder hGeometricCut in
 theorem Full.valid (a : Full D U xs s z) : DualOrbit xs (root s) ∧ Form xs s z := by
   unfold Full at a
   split at a
@@ -67,7 +70,7 @@ theorem IndexTwo.free {P : IndexTwo} (hP : P ∈ D.restrictions)
     (ht : twists xs s = 2) {f : Construction.Labels xs s z → P.full}
     (hr : Realized h z f) :
     (∀ x, P.det x ≠ x) ∧ (∀ y, P.conj y = y) := by
-  let c := P.constituents (clifford hP)
+  let c := P.constituents (hClifford.out _ hP)
   have hi : Full D P.full xs s z := by
     rw [Full,ite_eq_right (by omega)]
     exact ⟨P,hP,⟨Equiv.refl _⟩,hs⟩

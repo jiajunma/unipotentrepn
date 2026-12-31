@@ -43,7 +43,8 @@ theorem normalize_comparisons (he : p.source = source_classes u v)
   rw [← he]
   exact h F hf
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
 
 include hv in
 /-- Existing registrations imply the comparison on the filtration
@@ -54,9 +55,9 @@ theorem registered_atSource (reg : model Z u p ∈ D.parabolics) :
     (atSource Z u ha p).target = p.target ∧
     (model Z u (atSource Z u ha p)).SchmidVilonen ∧
     (model Z u (atSource Z u ha p)).Barbasch := by
-  have he := (source_comparison_iff Z u ha hv p).mp (LocalAssumptions.schmidVilonen _ reg).1
+  have he := (source_comparison_iff Z u ha hv p).mp (hSchmidVilonen.out _ reg).1
   exact ⟨he.symm,rfl,normalize_comparisons Z u ha hv p he
-    (LocalAssumptions.schmidVilonen _ reg).2 (LocalAssumptions.wavefrontInduction _ reg)⟩
+    (hSchmidVilonen.out _ reg).2 (hWavefrontInduction.out _ reg)⟩
 
 end WavefrontRow
 end BMSZ.Theory

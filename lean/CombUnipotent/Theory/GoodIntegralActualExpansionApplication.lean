@@ -1,7 +1,7 @@
 import CombUnipotent.Theory.GoodIntegralActualExpansion
 import CombUnipotent.Theory.GoodIntegralActualTransitions
 
-/-! # Application at one orbit from group characters and compact transitions -/
+/-! # Application at one orbit from group characters and the two expansions -/
 
 noncomputable section
 
@@ -13,7 +13,6 @@ open DualPart Orbit Orbit.MYD Counting Counting.BlockSigns Construction _root_.I
 open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
-attribute [local instance] SiegelRegistered.assumptions
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
@@ -23,35 +22,52 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 
 variable {xs : DualPart} {s : Kind} {z : Signs} {q : DualOrbit xs (root s)}
 
-theorem theorem_2_1_at_expansions [a : LocalAssumptions (expansionList b hAtlas t h c w r)]
-    (hz : Counting.Form xs s z)
-    (d : AtOrbit b hAtlas t h c q z (localProof := expansion_recover b hAtlas t h c w r a)) :
-    Application b hAtlas t h c hz d (localProof := expansion_recover b hAtlas t h c w r a) :=
-  theorem_2_1_at b hAtlas t h c hz d (localProof := expansion_recover b hAtlas t h c w r a)
-
 theorem expansion_support {P : ClassicalGroup.Family.SiegelProblem}
     (e : P ∈ (expansionList b hAtlas t h c w r).scalarSeries) :
     P.s = .B ∨ (P.s = .D ∧ P.xs.sum ≠ 2) := by
   obtain ⟨_,hp⟩ := e
-  exact orthogonal_only hp.2
+  exact orthogonal_only hp
 
-/-- Only non-elementary orthogonal rows can require compact transitions. -/
-theorem from_expansions (a : LocalAssumptions (omitLengths (expansionList b hAtlas t h c w r)))
-    (g : Edges (expansionList b hAtlas t h c w r)) :
-    LocalAssumptions (combinedList b hAtlas t h c) :=
-  expansion_recover b hAtlas t h c w r (from_edges (E := expansionList b hAtlas t h c w r) a g)
+variable [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
 
-theorem theorem_2_1_at_expansion_transitions
-    [a : LocalAssumptions (omitLengths (expansionList b hAtlas t h c w r))]
-    (g : Edges (expansionList b hAtlas t h c w r)) (hz : Counting.Form xs s z)
-    (d : AtOrbit b hAtlas t h c q z (localProof := from_expansions b hAtlas t h c w r a g)) :
-    Application b hAtlas t h c hz d (localProof := from_expansions b hAtlas t h c w r a g) :=
-  theorem_2_1_at_expansions b hAtlas t h c w r hz d (a := from_edges (E := expansionList b hAtlas t h c w r) a g)
+  [hPrimitive : Fact (LocalData.PrimitiveOn (scope b hAtlas t h (actualChoices b)))]
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn (scope b hAtlas t h (actualChoices b)))]
+  [hFamilySchmidVilonen : Fact (LocalData.FamilySchmidVilonenOn (familyList b hAtlas t h (actualChoices b) c))]
+  [hr : Fact (LocalData.RegularTraceOn (factorList b hAtlas t h c w r))]
+  [hx : Fact (LocalData.ExpansionsOn (expansionList b hAtlas t h c w r))]
 
-theorem theorem_2_1_mixed_expansion_transitions
-    [a : LocalAssumptions (omitLengths (expansionList b hAtlas t h c w r))]
-    (g : Edges (expansionList b hAtlas t h c w r)) :
-    MixedRows.Conclusion b hAtlas t h c (z := from_expansions b hAtlas t h c w r a g) :=
-  MixedRows.theorem_2_1_mixed b hAtlas t h c (z := from_expansions b hAtlas t h c w r a g)
+theorem theorem_2_1_at_expansions
+    (hz : Counting.Form xs s z)
+    (d : let _ := group_trace b hAtlas t h c w (realizeModels r)
+         let _ := expansion_recover b hAtlas t h c w r
+         AtOrbit b hAtlas t h c q z) :
+    let _ := group_trace b hAtlas t h c w (realizeModels r)
+    let _ := expansion_recover b hAtlas t h c w r
+    Application b hAtlas t h c hz d := by
+  let _ := group_trace b hAtlas t h c w (realizeModels r)
+  let _ := expansion_recover b hAtlas t h c w r
+  exact theorem_2_1_at b hAtlas t h c hz d
+
+theorem theorem_2_1_mixed_expansions :
+    let _ := group_trace b hAtlas t h c w (realizeModels r)
+    let _ := expansion_recover b hAtlas t h c w r
+    MixedRows.Conclusion b hAtlas t h c := by
+  let _ := group_trace b hAtlas t h c w (realizeModels r)
+  let _ := expansion_recover b hAtlas t h c w r
+  exact MixedRows.theorem_2_1_mixed b hAtlas t h c
 
 end BMSZ.Theory.GoodIntegral.Actual

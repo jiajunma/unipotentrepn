@@ -12,7 +12,21 @@ open GoodTower GoodCoinvariant GoodParameter
 open scoped Classical ComplexConjugate
 
 namespace Sections
-variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] {M : Models} {b : Catalog D M}
   {r : M.Registered} {f : Key → Bool} {k : Key} {L : A.Linear}
   (q : Sections b r f k L)
   (a : SmoothCategory (M.representatives r.stable) (b.charts r))
@@ -27,6 +41,8 @@ on the full group. -/
 def label (x : Paints k) : M.A :=
   q.ind (q.bad.gl.symm x.1,g.lift k.orbit.good (reduced k.xs k.s k.z) x.2)
 
+omit hNormalizedCenter hInducedSupport hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hLinearModels hCharacterIndependent hCharacterAdditive hNormalizedTrace in
 theorem normalized (x : Paints k) :
     FromLevi k.s q.linear (q.bad.gl.symm x.1)
       (M.rep k.s (reduced k.xs k.s k.z)
@@ -49,6 +65,7 @@ theorem label_injective : Function.Injective (q.label g) := by
   obtain ⟨_,hy⟩ := q.paints_apply a g t m o y
   rw [hx,hy]
   exact congrArg (Quotient.mk (Paper.iso _)) (Subtype.ext (congrArg (M.rep k.s k.z) h))
+
 
 def product :
     L.model.U × Paper.Classes (b.Special r (reducedParameter k (q.fits a g))) ≃

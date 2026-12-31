@@ -18,7 +18,20 @@ open _root_.ACResult _root_.ILS Orbit.MYD
 
 namespace Data
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+attribute [local instance] expanded_character
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)] {M : Models}
   {b : Catalog D M} {r : M.Registered} (m : Data b r) (k : Parameter)
 
 /-- The selected label is a representation of the original group. -/
@@ -26,17 +39,23 @@ def label : Labels k.xs k.s k.z → M.A := m.rows.label k
 
 include m
 
+omit hNormalizedCenter hInducedSupport hClifford hATranslation hAFiltration hAFamilies hACartans
+  hVogan hLinearModels in
 theorem member (t : Labels k.xs k.s k.z) :
     b.Special r k (M.rep k.s k.z (m.label k t)) ∧
     UnitaryLift.Unitarizable (M.rep k.s k.z (m.label k t)) ∧
     (b.charts r).ac k.xs k.s k.z (m.label k t) = GoodPacket.prediction k.orbit k.z t :=
   m.rows.member k t
 
+omit hNormalizedCenter hInducedSupport hATranslation hAFiltration hAFamilies hACartans hVogan
+  hLinearModels hRegularCharacters hFamilyOrder hGeometricCut in
 theorem row (w : b.Wall r k) :
     Paper.Row ((catalog b).scopeData r) (b.Special r k)
       (Construction.count k.xs k.s k.z) :=
   m.rows.row k w
 
+omit hNormalizedCenter hInducedSupport hATranslation hAFiltration hAFamilies hACartans hVogan
+  hLinearModels in
 theorem bijective (w : b.Wall r k) :
     Function.Bijective (fun t : Labels k.xs k.s k.z ↦
       Quotient.mk (Paper.iso (b.Special r k)) ⟨M.rep k.s k.z (m.label k t),(m.member k t).1⟩) :=

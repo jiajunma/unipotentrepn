@@ -10,7 +10,13 @@ open Analysis (Kind)
 open DualPart Orbit Counting Counting.BlockSigns
 open scoped Classical
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)]
     {s : Kind} {xs : DualPart} {h : DualOrbit xs (root s)}
     {L : A.Linear} {B R S : Type}
 

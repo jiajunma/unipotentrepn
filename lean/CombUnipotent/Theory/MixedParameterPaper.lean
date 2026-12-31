@@ -11,30 +11,42 @@ open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open GoodTower GoodCoinvariant GoodParameter
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)] {M : Models} (b : Catalog D M)
   (r : M.Registered) (f : Key → Bool) (k : Key)
 
 abbrev scope := extendScope (b.scopeData r)
-
-theorem registered : (scope b r).enveloping (stage b k (f k)).R :=
-  (model b k).registered
 
 /-- In (2.2) use the stable ideal, also when the first quaternionic
 chart uses one of its two maximal ideals. -/
 def special : Action (M.G k.s k.z) → Prop :=
   Paper.Special (position b r f k) (M.atlas k.s k.z).cw
-    (point b k (f k) (registered b r f k)).ideal
+    (point b k (f k) (E := scope b r)).ideal
 
 variable (a : SmoothCategory (M.representatives r.stable) (b.charts r))
   (g : ConstructionModel (b.scopeData r) (b.charts r))
   (o : Second b r f k (scope b r))
   (m : ParabolicInput (scope b r) (charts b r f) k.orbit k.z)
 
+attribute [local instance] extended_character
+
+omit hNormalizedCenter hInducedSupport hRegularCharacters hFamilyOrder hGeometricCut hATranslation
+  hAFiltration hAFamilies hACartans hVogan hLinearModels in
 include a g o m in
 theorem row : Paper.Row (scope b r) (special b r f k) (Construction.count k.xs k.s k.z) :=
-  .other (chart b r f k (registered b r f k) o)
-    (adjoint b k (f k) (registered b r f k)) ((category b r f a).differentiated (position b r f k))
-    (construction b r f g) m (maximal b k (f k) (registered b r f k))
+  .other (chart b r f k (E := scope b r) o)
+    (adjoint b k (f k) (E := scope b r)) ((category b r f a).differentiated (position b r f k))
+    (construction b r f g) m (maximal b k (f k) (E := scope b r))
     (GoodTower.paper (M.representatives r.stable) k.s k.z)
 
 variable {p : Catalog.Pairs M} {d : Components (b.charts r) (M.representatives r.stable)}

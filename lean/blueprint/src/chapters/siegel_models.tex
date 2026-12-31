@@ -49,17 +49,16 @@ we have compared the scalar models.
   Both restrictions give $\lambda_\psi(p)j(x)(b)$.
 \end{proof}
 
-\begin{definition}[External decomposition in Lemma~7.9(a)--(d)]
+\begin{definition}[The decomposition in Lemma~7.9(a)--(d)]
   \label{def:sg_rallis}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SiegelProblem, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SiegelProblem.Rallis, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SiegelFactors.Decomposition, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SiegelFactors.first}
-  \lean{BMSZ.LocalData.siegel, BMSZ.LocalAssumptions.rallis, BMSZ.LocalAssumptions.decomposition}
   \leanok
   \uses{def:sg_model,def:family_rallis}
   Denote by $V$ the finite sum of the full lifts of the trivial
   representation at the signatures of the row, with the determinant
-  twists of Definition~\ref{def:family_rallis}. The registered
-  input in cases (a)--(c) is a continuous equivariant linear
-  bijection $V\to\bigoplus_i L_i$. In case (d) the input is an
+  twists of Definition~\ref{def:family_rallis}. The decomposition
+  in cases (a)--(c) is a continuous equivariant linear
+  bijection $V\to\bigoplus_i L_i$. Case (d) gives an
   exact sequence of continuous equivariant maps
   \[
       0\longrightarrow V\xrightarrow{f} L
@@ -67,8 +66,7 @@ we have compared the scalar models.
   \]
   where $V_-$ uses all even signatures of total dimension $k-2$.
   Here $k$ is the dimension in (7.19). At $k=2$ this includes the
-  zero signature. The input is restricted to registered problems
-  and concerns only the original representations of $R$.
+  zero signature. Both assertions concern the original representations of $R$.
 \end{definition}
 
 \begin{proposition}[The comparison on a varying source]
@@ -76,8 +74,8 @@ we have compared the scalar models.
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SiegelFactors.open_sum, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SiegelFactors.direct, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SiegelFactors.residual}
   \lean{BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SiegelFactors.Charts, BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Family.SiegelFactors.parabolic, BMSZ.Theory.GoodParabolic.Base, BMSZ.Theory.GoodParabolic.Base.problem, BMSZ.Theory.GoodParabolic.Base.Sections, BMSZ.Theory.GoodParabolic.Base.chart}
   \leanok
-  \uses{lem:sg_model,def:sg_rallis,thm:family_charts_series}
-  Fix one registered decomposition for the row. For each
+  \uses{lem:sg_model,def:sg_rallis,thm:family_charts_series,prop:sg_registered_compared}
+  Fix the scalar factors on the given row of dimension at least two. For each
   preceding representation suppose the geometric charts are
   given at its specified parabolic and characters. They yield
   the two branches of the comparison in
@@ -86,6 +84,7 @@ we have compared the scalar models.
 \end{proposition}
 \begin{proof}
   \leanok
+  Use Proposition~\ref{prop:sg_registered_compared} for these factors.
   The full lifts in $V$ are quotients by closed relation spaces.
   Completeness passes to each quotient and to the finite product.
   In the direct case the open mapping theorem supplies continuity

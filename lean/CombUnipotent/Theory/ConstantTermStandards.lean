@@ -17,7 +17,8 @@ open UnitaryLift (ShortExact)
 namespace CharacterSpace
 
 variable {G M I J : Type} [Group G] [Group M] {X : CharacterSpace G}
-    {Y : CharacterSpace M} {D : LocalData} [LocalAssumptions D]
+    {Y : CharacterSpace M} {D : LocalData} [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)]
     {π : I → Action G} {σ : J → Action M} {w v : I →₀ ℕ} {A : Action G}
     {p : Parabolic M G} {a : J →₀ ℂ} {c : I →₀ ℂ}
 

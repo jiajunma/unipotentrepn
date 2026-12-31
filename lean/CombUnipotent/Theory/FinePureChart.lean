@@ -19,7 +19,9 @@ variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {A : C
 open Analysis (Kind)
 open Construction Analysis.SectionTen.InductionStep
 open Counting.Continuation Langlands CharacterSpace
-variable {D : LocalData} [LocalAssumptions D] {P : WallProduct} {q : Standards P}
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] {P : WallProduct} {q : Standards P}
     {M J : Type} [Group M] {r : SmallStandards D q J M G}
     {t : Setup r.p.target xs s}
 

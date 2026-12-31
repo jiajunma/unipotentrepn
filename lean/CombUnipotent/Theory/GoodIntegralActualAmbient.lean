@@ -18,8 +18,6 @@ open OscillatorChoice OscillatorChoice.SignatureData
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-variable [LocalAssumptions (core D)]
-
 def UpperHaar : Prop :=
   ∀ (i : Index (forms b).stages) (k : Source (program (forms b).stages i.p i.hd)),
     let P := program (forms b).stages i.p i.hd
@@ -40,24 +38,37 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 abbrev ambientList := combined b hAtlas t h (actualChoices b)
   (nativeFrames b hAtlas t h (actualChoices b) C) c
 
-theorem no_rallis :
-    (core D).siegel = ∅ ∧
-    (ambientList b hAtlas t h C c).siegel = ∅ := ⟨rfl,rfl⟩
-
-variable [LocalAssumptions (ambientList b hAtlas t h C c)]
+variable [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn (scope b hAtlas t h (actualChoices b)))]
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn (scope b hAtlas t h (actualChoices b)))]
+  [Fact (LocalData.InducedSupportOn (selected b hAtlas t h (actualChoices b) (nativeFrames b hAtlas t h (actualChoices b) C) c))]
+  [Fact (LocalData.SchmidVilonenOn (selected b hAtlas t h (actualChoices b) (nativeFrames b hAtlas t h (actualChoices b) C) c))]
+  [Fact (LocalData.WavefrontInductionOn (selected b hAtlas t h (actualChoices b) (nativeFrames b hAtlas t h (actualChoices b) C) c))]
 
 /-- Both Haar radicals and the conclusion of Theorem 2.1.
 Neither boundary distributions nor residual families are inputs. -/
-theorem ambient (d : ∀ i, CompactConditions (actualChoices b i).problem) :
+theorem ambient :
     let F := actualChoices b
     let f := nativeFrames b hAtlas t h F C
-    let a := criteria_of_conditions b d
-    let _ := for_scope b hAtlas t h F f c
-    let _ := for_geometry b hAtlas t h F f c
-    let _ := a.assumptions b hAtlas t h F
+
     UpperHaar b ∧ (∀ i, LowerHaar (F i).problem) ∧
-    Result b hAtlas t h F (Comparisons.of_selected b hAtlas t h F f c (a.compact b F)) := by
+    Result b hAtlas t h F (Comparisons.of_selected b hAtlas t h F f c) := by
   exact ⟨upper_haar b,lower_haar b,
-    (tested b hAtlas (upper_models b) t h (nativeFrames b hAtlas t h _ C) c (criteria_of_conditions b d)).2⟩
+    (tested b hAtlas (upper_models b) t h (nativeFrames b hAtlas t h _ C) c).2⟩
 
 end BMSZ.Theory.GoodIntegral.Actual

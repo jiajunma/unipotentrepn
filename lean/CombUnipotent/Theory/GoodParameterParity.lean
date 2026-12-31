@@ -38,7 +38,7 @@ theorem pfaffian_zero : P.χ P.F.w = 0 := by
   have h' := retained h
   rcases hk with e|e <;> rw [e] at h' <;> exact hs (h'.symm.trans hg)
 
-variable [LocalAssumptions D] {H : Type} [Group H] (B : P.F.Action H)
+variable {H : Type} [Group H] (B : P.F.Action H)
 include h
 
 theorem singular : P.ideal = P.left := P.equal (pfaffian_zero P h)

@@ -37,10 +37,12 @@ structure Counting (E : C.Place P) : Prop where
 
 variable {D : LocalData}
 
-theorem counting [LocalAssumptions D] (E : C.Place P) (hP : A.Problem.unitary P ∈ D.typeA) :
+theorem counting [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+    [hAFamilies : Fact (LocalData.AFamiliesOn D)]
+    [hACartans : Fact (LocalData.ACartansOn D)] (E : C.Place P) (hP : A.Problem.unitary P ∈ D.typeA) :
     E.Counting :=
-  ⟨LocalAssumptions.aFiltration _ hP,LocalAssumptions.aFamilies _ hP,
-   LocalAssumptions.aCartans _ hP⟩
+  ⟨hAFiltration.out _ hP,hAFamilies.out _ hP,
+   hACartans.out _ hP⟩
 
 theorem Counting.checked (c : E.Counting) (ht : TypeA.Good cv xs → E.problem.TopCells) :
     Checked (.unitary E.problem) :=
@@ -71,9 +73,11 @@ structure Geometric (S : Series E s) : Prop where
   cells : S.small.problem.TopCells
   support : S.Support
 
-theorem geometric [LocalAssumptions D] (hQ : A.Problem.unitary S.Q ∈ D.typeA)
+theorem geometric [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+    [hAFamilies : Fact (LocalData.AFamiliesOn D)]
+    [hACartans : Fact (LocalData.ACartansOn D)] [hTopCells : Fact (LocalData.TopCellsOn D)] (hQ : A.Problem.unitary S.Q ∈ D.typeA)
     (w : S.Q.model.Witness) (hw : S.small.Aligned w) (h : S.Support) : S.Geometric :=
-  ⟨S.small.counting hQ,S.small.cells w hw (LocalAssumptions.topCells _ hQ s.required_good),h⟩
+  ⟨S.small.counting hQ,S.small.cells w hw (hTopCells.out _ hQ s.required_good),h⟩
 
 theorem Geometric.classification (h : S.Geometric) (c : E.Counting)
     (fit : b.sum ≤ min pq.1 pq.2) :

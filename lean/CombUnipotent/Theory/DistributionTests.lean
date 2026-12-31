@@ -57,7 +57,8 @@ theorem induced (x : e.X) (y : P.R → ℂ) :
   rw [← e.tmul]
   exact LinearMap.congr_fun t.virtual _
 
-theorem actual {D : LocalData} [LocalAssumptions D] (hp : p ∈ D.traceModels M G)
+theorem actual {D : LocalData}
+    [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] (hp : p ∈ D.traceModels M G)
     {V : Action M} {Y : Action G} (model : (V,Y) ∈ p.models)
     {x : e.X} {y : P.R → ℂ} (levi : p.source.trace V = t.levi (x ⊗ₜ[ℂ] y)) :
     p.target.trace Y = b.expand (P.t.irr.repr (P.wall (e.first x ⊗ₜ[ℂ] y))) := by

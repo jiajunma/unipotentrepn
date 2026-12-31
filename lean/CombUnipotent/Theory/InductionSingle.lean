@@ -44,7 +44,7 @@ theorem single (d : CharacterWall b (R := C.Residual xs s z) Eq)
     rw [d.irreducible]
     simp [d.view.injective.eq_iff])]
 
-variable [LocalAssumptions D]
+variable [hClifford : Fact (LocalData.CliffordOn D)]
 
 /-- In the positive very even case the coefficient comparison is
 made only after restriction and projection to the first orientation. -/
@@ -63,7 +63,7 @@ theorem oriented (p : Sheet D (C.Unip xs s z)) (a : p.system.Oriented)
 
 end CharacterWall
 
-variable [LocalAssumptions D]
+variable [hClifford : Fact (LocalData.CliffordOn D)]
 
 /-- Determinant twisting on full characters before restriction.
 Its effect on the composition series is a consequence of additivity. -/

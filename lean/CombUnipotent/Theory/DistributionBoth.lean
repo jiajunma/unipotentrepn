@@ -17,7 +17,8 @@ open scoped ComplexConjugate
 open Langlands (pull)
 open Orthogonal
 namespace CharacterSpace
-variable {D : LocalData} [LocalAssumptions D] {T : Tower} {C : Charts T}
+variable {D : LocalData}
+    [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)] {T : Tower} {C : Charts T}
     {xs : DualPart} {s : Kind} {z : Signs} {A : Stage} {w : Position C A s z}
     {X : CharacterSpace (SpecialGroup A)} {I V : Type}
     {σ : SpecialGroup A →* SpecialGroup A} {t : A.G}
@@ -43,7 +44,7 @@ theorem both (c : Clifford (C.Unip xs s z) V) {y : V} (hy : c.lies x y)
       (e.trans m).intertwines)).symm
   obtain ⟨u⟩ := p.split h odd x.property.irr k hm
   apply pair _ _ _ _ _ _ (c.restriction hy) he
-  rw [(LocalAssumptions.characterAdditive X hx).2 _ (hc u mem) _ mem _ (b.member _) u,
+  rw [(hCharacterAdditive.out X hx).2 _ (hc u mem) _ mem _ (b.member _) u,
     trace_match hx hc (hc u mem) (b.member _) m]
 
 end CharacterSpace

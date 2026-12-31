@@ -3,8 +3,8 @@
 
 \begin{lemma}[Separating the two character comparisons]
   \label{lem:gi_germs}
-  \lean{BMSZ.LocalData.germs, BMSZ.LocalAssumptions.asymptotics}
-  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Realized, BMSZ.Theory.WavefrontRow.Incidence.Germs.Covers, BMSZ.Theory.WavefrontRow.Incidence.Germs.TraceAt, BMSZ.Theory.WavefrontRow.Incidence.Germs.noTop, BMSZ.Theory.WavefrontRow.Incidence.Germs.withGerms, BMSZ.Theory.WavefrontRow.Incidence.Germs.no_induction_formula, BMSZ.Theory.WavefrontRow.Incidence.Germs.retained, BMSZ.Theory.WavefrontRow.Incidence.Germs.separate_iff, BMSZ.Theory.WavefrontRow.Incidence.Germs.restore}
+  \lean{BMSZ.LocalData.germs, BMSZ.LocalData.AsymptoticsOn}
+  \lean{BMSZ.Theory.WavefrontRow.Incidence.Germs.Realized, BMSZ.Theory.WavefrontRow.Incidence.Germs.Covers, BMSZ.Theory.WavefrontRow.Incidence.Germs.TraceAt, BMSZ.Theory.WavefrontRow.Incidence.Germs.noTop, BMSZ.Theory.WavefrontRow.Incidence.Germs.withGerms, BMSZ.Theory.WavefrontRow.Incidence.Germs.no_induction_formula, BMSZ.Theory.WavefrontRow.Incidence.Germs.separate_iff, BMSZ.Theory.WavefrontRow.Incidence.Germs.restore}
   \leanok
   \uses{thm:wf_germ_family,thm:gi_by_family}
   Let $E$ be a list of local hypotheses. Delete the requests
@@ -35,7 +35,7 @@
 \begin{theorem}[Integral classification from ordinary expansions]
   \label{thm:gi_hc}
   \lean{BMSZ.Theory.GoodIntegral.Actual.realized_germ, BMSZ.Theory.GoodIntegral.Actual.TestsAt, BMSZ.Theory.GoodIntegral.Actual.germEntries, BMSZ.Theory.GoodIntegral.Actual.entries_eq, BMSZ.Theory.GoodIntegral.Actual.covered, BMSZ.Theory.GoodIntegral.Actual.hcList, BMSZ.Theory.GoodIntegral.Actual.hc_recover, BMSZ.Theory.GoodIntegral.Actual.hc_iff, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_HC}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.Tests, BMSZ.Theory.GoodIntegral.Actual.GoodRows.hcInputs, BMSZ.Theory.GoodIntegral.Actual.GoodRows.hc_domains, BMSZ.Theory.GoodIntegral.Actual.GoodRows.recover, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_HC, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_HC_transitions}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.Tests, BMSZ.Theory.GoodIntegral.Actual.GoodRows.hcInputs, BMSZ.Theory.GoodIntegral.Actual.GoodRows.hc_domains, BMSZ.Theory.GoodIntegral.Actual.GoodRows.recover, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_HC}
   \leanok
   \uses{lem:gi_germs,thm:wf_germ_actual,thm:gi_single,thm:gi_good_application,prop:gi_edges,cor:gi_independent}
   Supply the test spaces and measures of
@@ -52,10 +52,9 @@
 \end{theorem}
 \begin{proof}
   \leanok
-  Form the list of families using all witnesses of the
-  preliminary local hypotheses, as in Theorem~\ref{thm:gi_single}.
-  Once these hold, proof irrelevance identifies the list
-  with exactly the families on the chosen flags. For each
+  Form the list of families on the given flags as in
+  Theorem~\ref{thm:gi_single}. The list depends only on the
+  chosen Lie models, cycles and test data. For each
   deleted entry take the same flag and the same good
   filtration. The dimensions and model membership follow as
   in Theorem~\ref{thm:wf_germ_actual}. This verifies all four

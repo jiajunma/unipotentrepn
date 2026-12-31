@@ -172,22 +172,22 @@ for each application under review.
    Keep restricted cases, conditional deductions, statements and open
    questions distinct in the [paper index](lean/blueprint/papers/README.md).
 
-### Retiring `LocalAssumptions`
+### Mathematical inputs
 
-- Treat [`LocalAssumptions`](lean/CombUnipotent/LocalAssumptions.lean) as
-  temporary. Add no fields, new dependencies, replacement bundles or blanket
-  instances. Membership in an arbitrary `LocalData` set cannot justify a
-  mathematical hypothesis. Trace each field to the concrete application,
-  reuse proved cases and state the remaining cases separately.
+- Keep the shared assumption class retired. Do not add replacement
+  bundles or blanket instances. [LocalData](lean/CombUnipotent/LocalData.lean)
+  selects objects. Membership alone cannot justify a mathematical hypothesis.
+  Supply a result for the chosen object or state the required hypothesis
+  separately. Trace the [inputs](sheaf/INPUTS.md) to their applications
+  and issues. Reuse proved cases and distinguish the remaining cases.
 - Keep any temporary `by sorry` draft outside verified import paths. Mark
   the draft and all its dependents unfinished. Preserve existing conditional
   proofs while replacing callers incrementally. Remove unused parameters,
   then obsolete fields, registrations and forwarding code after the last use.
-  Delete the class when its last caller has migrated.
 - Before claiming an end-to-end proof, inspect the statement, instances,
   model constructions, comparisons and transitive dependencies. Rule out
   empty registrations and hidden assumptions. Require the full corrected
-  range, no `LocalAssumptions` dependency and only the paper's hypotheses.
+  range and only the paper's hypotheses.
   Require fresh kernel replay evidence and `#print axioms` or its equivalent.
   Only `propext`, `Classical.choice` and `Quot.sound` are allowed. A clean
   axiom list alone cannot discharge hypotheses.

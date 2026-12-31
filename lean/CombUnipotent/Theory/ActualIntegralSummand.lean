@@ -26,7 +26,8 @@ def lift : Theta S X x := make s u hd m.F X m.same m.d m.tests m.last
 
 /-- At the prescribed large row the strict exponent is already known.
 Both bounds and the selected full lift filtration are consequences. -/
-theorem integrals [LocalAssumptions D]
+theorem integrals [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+    [hPrimitive : Fact (LocalData.PrimitiveOn D)]
     (a : A.toClassicalGroup.CoverData) (ea : A.cycles = lines a (SquareRoot.orbit p.tail))
     (b : S.toClassicalGroup.CoverData) (eb : S.cycles = lines b (SquareRoot.orbit p))
     (hs : background S ∈ D.cycleStages) (ha : background A ∈ D.cycleStages)
@@ -41,7 +42,8 @@ theorem integrals [LocalAssumptions D]
 
 end Summand
 
-theorem SummandPlan.integrals [LocalAssumptions D] {domain : LiftDomain}
+theorem SummandPlan.integrals [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+    [hPrimitive : Fact (LocalData.PrimitiveOn D)] {domain : LiftDomain}
     (m : SummandPlan D L domain)
     (p : Paint (x :: xs)) (hd : 2 ≤ (L.obj p).sig.dim) (X : Smooth (L.obj p.tail))
     (prev : domain.Registered D L p.tail X) :

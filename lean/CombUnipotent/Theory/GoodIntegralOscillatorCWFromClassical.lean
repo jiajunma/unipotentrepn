@@ -16,7 +16,6 @@ namespace OscillatorChoice.Rallis
 attribute [local instance] model_poly polynormable_quotient first_quotient
   StarExact.full_smul StarExact.full_t2 dk_compact dk_count dk_right dk_finite dk_open
 
-
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open StarExact.IntegralTests
 open ClassicalGroup.Family Analysis.OpenCell.Compact Diagonal.Forms
@@ -29,36 +28,30 @@ open WavefrontRow.Incidence.Germs (action)
 open Moment
 open SiegelFrobenius SiegelResidual
 open Family.SiegelFactors
-variable {D : LocalData} [LocalAssumptions D] (P : SiegelProblem)
+variable {D : LocalData}
+    [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)] (P : SiegelProblem)
   (m : LiftMultiplicity P.R) (r : characters P.R ∈ D.characters P.R.G)
   (h : SiegelLength.Bounds P)
 
 def withTests (D : LocalData) (R : ClassicalGroup) : LocalData :=
   { D with characters := fun G _ ↦ D.characters G ∪ {X | TestSpaces {R} G X} }
 
+variable [hRegularTrace : Fact (LocalData.RegularTraceOn D)]
+
 theorem from_classical (χ : Distribution R)
     (j : (classical χ).space ∈ D.characters R.G)
-    (g : ∀ A, Object R A → model χ A ∈ D.regularModels) : LocalAssumptions (withTests D R) := by
+    (g : ∀ A, Object R A → model χ A ∈ D.regularModels) : Fact (LocalData.CharacterIndependentOn (withTests D R)) := by
   have t (A) (a : Object R A) : (model χ A).Valid :=
-    LocalAssumptions.regularTrace _ (g A a)
+    hRegularTrace.out _ (g A a)
   have m : LiftMultiplicity R := ambient_multiplicity R
-  refine { (inferInstance : LocalAssumptions D) with
-    characterIndependent := ?_
-    characterAdditive := ?_ }
-  · intro G _ X hx
-    rcases hx with hx|hx
-    · exact LocalAssumptions.characterIndependent _ hx
-    cases hx with
-    | actual S hS =>
-      obtain rfl : S = R := hS
-      exact independent χ t m (LocalAssumptions.characterIndependent _ j)
+  constructor
   intro G _ X hx
   rcases hx with hx|hx
-  · exact LocalAssumptions.characterAdditive _ hx
+  · exact hCharacterIndependent.out _ hx
   cases hx with
   | actual S hS =>
     obtain rfl : S = R := hS
-    exact additive χ t (LocalAssumptions.characterAdditive _ j)
+    exact independent χ t m (hCharacterIndependent.out _ j)
 
 theorem ordinary_rallis (χ : Distribution P.R)
     (j : (classical χ).space ∈ D.characters P.R.G)

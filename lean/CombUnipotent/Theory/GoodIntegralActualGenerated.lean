@@ -15,12 +15,13 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-variable [LocalAssumptions (core D)]
-  (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
+variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
   (f : FrameChoices b hAtlas t h F) (c : CharacterCycles b hAtlas t h F)
 
-variable [LocalAssumptions (selected b hAtlas t h F f c)]
+variable [hInducedSupport : Fact (LocalData.InducedSupportOn (selected b hAtlas t h F f c))]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn (selected b hAtlas t h F f c))]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn (selected b hAtlas t h F f c))]
 
 include f c
 
@@ -45,10 +46,8 @@ theorem selected_inputs (i : Index (forms b).stages) :
     d.registered m.Z (F i).u a j Q.member Q.setup r (v j)⟩
 
 /-- The matrix and wavefront hypotheses only involve the generated
-lists. The compact endpoint is handled by its own local input. -/
-theorem Comparisons.of_selected
-    (x : ∀ i, SiegelRegistered.endpoint (F i).problem →
-      Nonempty (SiegelFourier.HC (F i).problem)) : Comparisons b hAtlas t h F :=
-  ⟨x,selected_inputs b hAtlas t h F f c⟩
+lists. The native decomposition covers the endpoint as well. -/
+theorem Comparisons.of_selected : Comparisons b hAtlas t h F :=
+  ⟨selected_inputs b hAtlas t h F f c⟩
 
 end BMSZ.Theory.GoodIntegral.Actual

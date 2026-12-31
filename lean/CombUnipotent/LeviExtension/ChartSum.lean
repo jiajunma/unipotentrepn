@@ -39,7 +39,8 @@ variable {A U R : ClassicalGroup} {s : Kind} {xs : DualPart} {q : Signs}
   {π : A.G →* (E →L[ℂ] E)} {σ : A.G →* (H →L[ℂ] H)} {B : Pairing E H}
   {v : MarkedCycle}
 
-variable {D : LocalData} [LocalAssumptions D] {μ : ℝ}
+variable {D : LocalData} [hFamilySchmidVilonen : Fact (LocalData.FamilySchmidVilonenOn D)]
+  [hTopWavefront : Fact (LocalData.TopWavefrontOn D)] {μ : ℝ}
   (c : Contragredient Z.block.source π σ B) (hπ : InductionStep.Genuine A.native.defining π)
   (hb : Bounded A.native.geometry A.sig.kind.mult μ A.native.profile π B)
   (hμ : -(kappa s xs.sum (q.1+q.2) : ℝ) - 1 < μ)

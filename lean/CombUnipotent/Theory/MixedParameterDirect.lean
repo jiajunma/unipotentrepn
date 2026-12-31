@@ -12,7 +12,7 @@ open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open GoodTower GoodCoinvariant GoodParameter
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} {M : Models}
   {L : A.Linear} {F : TypeAPacket.Linear.Family L}
 
 namespace Flag
@@ -42,7 +42,7 @@ structure Direct (b : Catalog D M) (r : M.Registered) (f : Key → Bool) (k : Ke
   models : p.direct r f d rows field (Flag.integral (position b r f k) p.iso) action
 
 namespace Direct
-variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
+variable {D : LocalData} {M : Models} {b : Catalog D M}
   {r : M.Registered} {f : Key → Bool} {k : Key} {L : A.Linear}
   {F : TypeAPacket.Linear.Family L} {d : Segment.Data F} {p : Flag b k}
   (H : Direct b r f k d p)

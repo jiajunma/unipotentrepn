@@ -12,8 +12,23 @@ open GoodTower GoodCoinvariant GoodParameter
 open scoped Classical ComplexConjugate
 
 namespace Direct
-variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] {M : Models} {b : Catalog D M}
   {r : M.Registered} {f : Key → Bool} {k : Key} {L : A.Linear}
+
   {F : TypeAPacket.Linear.Family L} {d : Segment.Data F} {p : Flag b k}
   (H : Direct b r f k d p)
   (v : b.Realized r) (o : Second b r f k (scope b r)) (h : OnGroup b k)
@@ -28,6 +43,9 @@ def compare (x : Smaller k) :
       (M.rep k.s (reduced k.xs k.s k.z) (v.label (reducedParameter k p.fits) x)) :=
   Lift.compare (originalModel v).packet k.orbit.good (reduced k.xs k.s k.z) x
 
+omit hNormalizedCenter hInducedSupport hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels hCharacterIndependent
+  hCharacterAdditive hNormalizedTrace in
 theorem from_lift (x : Paints k) :
     induces k.s (d.series.action (H.input v x).1) (lifted v x.2) (H.action (H.input v x)) :=
   (H.induced v x).matching (Lift.same _) (TypeAPacket.inverse (compare (p := p) v x.2))

@@ -517,6 +517,75 @@
   its evaluation on the given list without choosing an orientation.
 \end{proof}
 
+\begin{lemma}[Independence of the matrix presentation]
+  \label{lem:jams_chart_independence}
+  \lean{BMSZ.Theory.TypeAPacket.full_pullback, BMSZ.Theory.TypeAPacket.same_pullback, BMSZ.Theory.TypeAPacket.core_pullback}
+  \uses{lem:jams_duflo_transport,thm:central_core}
+  \leanok
+  Let $e:A\to B$ and $f:A\to C$ be complex algebra isomorphisms.
+  Suppose the maximal ideal above every full central character
+  exists and is unique on $B$ and $C$. For $\chi$ on $Z(A)$,
+  write $J(e,\chi)$ for the inverse image of the maximal ideal
+  above $(e^{-1})^*\chi$. Then $J(e,\chi)=J(f,\chi)$.
+  For an extension with conjugate character $\chi'$, the core is
+  $J(e,\chi)\cap J(e,\chi')$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lemma~\ref{lem:jams_duflo_transport} gives the full central
+  theorem on $A$. Pulling the transported character back by
+  $e$ gives $\chi$, so the same lemma identifies $J(e,\chi)$
+  with the unique maximal ideal over $\chi$. Apply this also
+  to $f$, then to each of the two extensions separately.
+\end{proof}
+
+\begin{definition}[The stage in matrix coordinates]
+  \label{def:jams_stage_chart}
+  \lean{BMSZ.Theory.Central.Parameters.toMatrix, BMSZ.Theory.Central.Parameters.fromMatrix}
+  \lean{BMSZ.Theory.GoodOscillator.AtGroup.presented, BMSZ.Theory.MixedParameter.chartIdeal}
+  \uses{def:central_duflo,lem:jams_group_chart}
+  \leanok
+  Compose the given presentation on the defining space with
+  the matrix coordinates of that space. A realization on the
+  actual oscillator gives another such presentation on the
+  same algebra. For a mixed parameter retain the orientation
+  in the character used to define $J$, keeping the chart fixed.
+\end{definition}
+
+\begin{proposition}[The chosen central ideals in the construction]
+  \label{prop:jams_stage_chart}
+  \lean{BMSZ.Theory.Central.Parameters.left_matrix, BMSZ.Theory.Central.Parameters.right_matrix, BMSZ.Theory.Central.Parameters.core_matrix}
+  \lean{BMSZ.Theory.Central.Parameters.singular_matrix, BMSZ.Theory.Central.Parameters.distinct_matrix}
+  \lean{BMSZ.Theory.GoodOscillator.AtGroup.presented_character, BMSZ.Theory.GoodOscillator.AtGroup.presented_maximal, BMSZ.Theory.GoodOscillator.AtGroup.matrix_comparison}
+  \lean{BMSZ.Theory.GoodParameter.Catalog.stage_matrix, BMSZ.Theory.MixedParameter.full_matrix, BMSZ.Theory.MixedParameter.stage_matrix, BMSZ.Theory.MixedParameter.opposite_matrix}
+  \lean{BMSZ.Theory.TypeAPacket.Frame.ideal_matrix}
+  \uses{prop:jams_chart_duflo,def:jams_stage_chart,lem:jams_chart_independence}
+  \leanok
+  The two ideals of a central chart are the two inverse images
+  for its extensions. Their intersection is the first ideal
+  when the Pfaffian evaluation is zero. Otherwise they are distinct.
+  At a good parameter the chosen ideal is $J(e,\chi)$ for the
+  oscillator chart $e$. For mixed parameters the exceptional
+  oriented branch uses its chosen character alone. Every other
+  branch takes the intersection, unchanged by reversing the labels.
+  A type A frame uses $J$ in its linear matrix presentation of
+  complex size $n$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Replacing the presentation at a real form by the complexified
+  oscillator chart preserves the original Cartan evaluation.
+  Apply Lemma~\ref{lem:jams_chart_independence} to the two maps.
+  This gives equality of the ideals on the original algebra at
+  each character. The two characters agree exactly when their
+  opposite values on the extra generator agree, and distinct
+  characters give distinct ideals by restriction to the full
+  center. In the mixed case the change of label exchanges the
+  two factors of the intersection. On a type A frame apply
+  the same pullback to the linear matrix family at the
+  given size.
+\end{proof}
+
 \begin{proposition}[Application to the stable test]
   \label{prop:jams_full_kernel}
   \lean{BMSZ.Theory.Paper.JAMS.Family.greatest_over, BMSZ.Theory.Paper.JAMS.Family.killed_iff}
@@ -2613,10 +2682,10 @@ representatives. It still requires the specified comparisons.
 
 \begin{lemma}[Separate scope of the type A input]
   \label{lem:main_unitary}
-  \lean{BMSZ.Theory.UnitaryLift.Data.PrimitiveInput, BMSZ.Theory.UnitaryLift.Data.StandardUnitarity, BMSZ.LocalAssumptions.unitaryClassical, BMSZ.Theory.UnitaryInput, BMSZ.Theory.UnitaryInput.cardinal, BMSZ.Theory.UnitaryInput.positive}
+  \lean{BMSZ.Theory.UnitaryLift.Data.PrimitiveInput, BMSZ.Theory.UnitaryLift.Data.StandardUnitarity, BMSZ.Theory.UnitaryLift.Data.classical_of_models, BMSZ.Theory.UnitaryInput, BMSZ.Theory.UnitaryInput.cardinal, BMSZ.Theory.UnitaryInput.positive}
   \leanok
   \uses{thm:gu_independent}
-  For the unitary groups and their covers it suffices to register
+  For the unitary groups and their covers it suffices to supply
   the weakly fair and realization inputs of Definition~\ref{def:fair-data}, the counting
   packet and the reduction data when the nonempty bad part fits.
   The count holds and every member is unitarizable.
@@ -2732,7 +2801,11 @@ specified oscillator quotient. Theorem~\ref{thm:gw_regular}
 derives moderate growth for the successive rows from the
 oscillator estimates. Proposition~\ref{prop:gp_actual}
 transfers membership to the given action under the stated
-geometric hypotheses. This conditional packet argument still takes
-\texttt{LocalAssumptions}. The independent target in
-Definition~\ref{def:jams_target} has no such parameter.
-One must still construct the models and prove their comparisons.
+geometric hypotheses. The conditional packet argument uses the
+weakly fair models, the three counting inputs for the connected
+packets, the four type A comparisons, the Vogan and linear model
+inputs, the top cells and the two reduction assertions. The other
+classical rows also use the character action, primitive ideal and
+Clifford inputs for their construction. The independent target in
+Definition~\ref{def:jams_target} still requires constructing the
+models and proving the comparisons on the indicated groups.

@@ -20,6 +20,8 @@ open scoped ContDiff
 open _root_.ACResult _root_.ILS Orbit.MYD
 open GoodDifferential
 
+attribute [local instance] GoodCharacter.expanded_character
+
 variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
   {D : LocalData} {L : Stages} {x : ℕ} {xs : DualPart}
   {b : GoodTower.Coordinates C L} {d : Components C A} {c : d.ContinuousNeg}
@@ -50,7 +52,8 @@ theorem selected_registered (X : Smooth (L.obj p.tail)) (r : Series p.tail X) :
 include e hv hc ez in
 /-- The witness given by the comparison on the open chart also works
 for the actual two integrals in every signature and determinant test. -/
-theorem integrals [LocalAssumptions D] (X : Smooth (L.obj p.tail))
+theorem integrals [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+    [hPrimitive : Fact (LocalData.PrimitiveOn D)] (X : Smooth (L.obj p.tail))
     (r : W.Admits C L domain p.tail X) :
     IntegralStep (L.labels p) (L.labels p.tail) hd m.Z.family (m.selectedLift X) := by
   obtain ⟨w,hw⟩ := m.data a e hv hc X r

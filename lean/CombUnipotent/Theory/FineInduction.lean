@@ -20,7 +20,12 @@ open Counting.Continuation
 open scoped TensorProduct
 
 namespace Langlands
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] {xs : DualPart} {s : Kind}
     {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
     {P : WallProduct} {q : Standards P} {e : EvaluationData q}
     {b : BadModel D h L} {I : Type} {w : L.model.U → I →₀ ℕ}
@@ -49,14 +54,16 @@ structure PureInduction (b : BadModel D h L) (r : SmallStandards D q J M G) wher
 namespace PureInduction
 variable (a : PureInduction b r)
 
-omit [LocalAssumptions D] in
+omit hRegularCharacters hFamilyOrder hGeometricCut hCharacterIndependent hCharacterAdditive
+  hNormalizedTrace in
 theorem multiplicity (x : L.model.U) :
     a.compact.Admissible (a.ind x) ∧ a.compact.degree (a.ind x) = 1 :=
   (a.pictures x).one
 
 def occ (x : L.model.U) := (a.series x).choose
 
-omit [LocalAssumptions D] in
+omit hRegularCharacters hFamilyOrder hGeometricCut hCharacterIndependent hCharacterAdditive
+  hNormalizedTrace in
 theorem filtration (x : L.model.U) :
     r.p.target.Filtration r.bad.π (a.ind x) (a.occ x) :=
   (a.series x).choose_spec.1
@@ -78,6 +85,7 @@ def detector : FinePacket b a.occ where
     rw [u.unique (u.quotient_carries r.tgt (a.filtration _) hi hd) hj]
     exact he
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem coordinates (x : L.model.U) :
     P.b.irr.repr (r.transfer (Finsupp.single (a.tag x) 1)) = complexify (a.occ x) := by
   apply r.bad.injective r.tgt

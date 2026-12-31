@@ -13,7 +13,7 @@ For page numbers and corrections to both papers, see the [errata](../../../paper
 | JAMS p. 90 | [The weakly fair theorem for ordinary unitary groups and its realization for each diagram](../../blueprint/src/chapters/type_a_columns.tex), [a single signature and the residual group](../../CombUnipotent/Theory/TypeAPacketLocal.lean) |
 | JAMS §7–10 | [Wavefront induction on the same flag](../../blueprint/src/chapters/family_wavefront.tex), [degenerate principal series for each row](../../CombUnipotent/Theory/FamilyNative.lean), [successive lifts and integral estimates](../../blueprint/src/chapters/induction_step.tex) |
 
-The main theorems above still depend on [registered classical results](../../CombUnipotent/LocalAssumptions.lean) and the models and comparisons for each row.
+The main theorems above still depend on [explicit classical hypotheses](../../../sheaf/INPUTS.md) and the models and comparisons for each row.
 For example, mixed parity also requires relating the character of the actual induced representation to its values on the wall.
 
 ## Old Code

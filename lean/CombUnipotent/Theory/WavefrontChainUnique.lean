@@ -41,7 +41,10 @@ theorem Prefix.unique {X Y : Smooth (L.obj p)}
       (wt (b.out p) (b.src p)) (wv (b.out p) (b.src p))
     exact et.trans ((lift_equivalent hi ct cv (ih ht hv)).trans ev.symm)
 
-theorem Prefix.registered_unique {D' : LocalData} [LocalAssumptions D] [LocalAssumptions D']
+theorem Prefix.registered_unique {D' : LocalData}
+    [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+    [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+    [Fact (LocalData.CharacterActionOn D')] [Fact (LocalData.PrimitiveOn D')]
     (r : RegisteredPlan (W.bind C D) L) (r' : RegisteredPlan (W.bind C D') L) :
     Equivalent (r.plan.rep p) (r'.plan.rep p) :=
   Prefix.unique b h (Prefix.registered r p) (Prefix.registered r' p)

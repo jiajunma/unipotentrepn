@@ -28,7 +28,8 @@ structure RealForm (D : LocalData) (M : Models) (s : Kind) (z : Signs) where
   R : Type
   [ring : Ring R]
   [alg : Algebra ℂ R]
-  registered : D.enveloping R
+  /-- Comparison with the enveloping algebra before choosing a partition or a character. -/
+  presentation : R ≃ₐ[ℂ] Paper.JAMS.Family.GroupUEA base
   Z : Type
   dirs : Directions base.G R
   add : ∀ r u v, dirs.curve r (u + v) = dirs.curve r u * dirs.curve r v
@@ -48,6 +49,14 @@ structure RealForm (D : LocalData) (M : Models) (s : Kind) (z : Signs) where
 attribute [instance] RealForm.ring RealForm.alg
 
 variable {D : LocalData} {M : Models} {s : Kind} {z : Signs}
+
+/-- The same defining-space comparison works at every Cartan list. -/
+theorem RealForm.duflo (f : RealForm D M s z) : TypeAPacket.Duflo f.R :=
+  Paper.JAMS.Family.group_duflo f.base f.presentation
+
+/-- Reindex the same coordinates by the domain of the packet comparisons. -/
+def RealForm.reindex (f : RealForm D M s z) (E : LocalData) : RealForm E M s z :=
+  {f with base := f.base}
 
 /-- Only signatures occurring in good parity require a model. -/
 abbrev Catalog (D : LocalData) (M : Models) :=

@@ -35,7 +35,8 @@ def FilteredSections : Prop :=
   ∀ X : Smooth (L.obj p.tail), Series p.tail X →
     ∀ j, ∃ L₀ Y, Section D m.Z X P.chart (P.ψ j) L₀ Y
 
-variable [LocalAssumptions D] (g : FilteredSections m P)
+variable [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)] (g : FilteredSections m P)
 include g
 
 theorem FilteredSections.plane : GoodIntegral.PlaneSections m P := by

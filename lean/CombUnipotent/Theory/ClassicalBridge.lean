@@ -48,18 +48,15 @@ theorem Ordinary.closed (P : ClassicalGroup.Family.SiegelProblem) (h : Ordinary 
 def reduced (E : LocalData) : LocalData :=
   {finiteList E with principalGroups := ∅, scalarSeries := ∅, characters := fun _ _ ↦ ∅}
 
-theorem recover {E : LocalData} (hm : E.matchedModels = ∅)
+theorem recover {E : LocalData}
     (hc : ∀ (G : Type) [_root_.Group G], E.characters G ⊆
       (Images.Ordinary.support E.principalGroups).characters G)
-    (a : LocalAssumptions (reduced E)) (r : ∀ R ∈ E.principalGroups, Ordinary R) :
-    LocalAssumptions E := by
-  apply restore_finite hm
-  apply restore_lengths
+    (r : ∀ R ∈ E.principalGroups, Ordinary R) :
+    LocalData.CharacterIndependentOn E := by
   have u := (Images.Ordinary.support_iff E.principalGroups).mpr
     (fun R h ↦ (r R h).independent)
-  exact {a with
-    characterIndependent := fun X h ↦ u.characterIndependent X (hc _ h)
-    characterAdditive := fun X h ↦ u.characterAdditive X (hc _ h)}
+  intro G _ X h
+  exact u.out X (hc G h)
 
 open Analysis.Positive Analysis.Symplectic Analysis.Heisenberg
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
@@ -67,7 +64,6 @@ open DualPart Orbit Orbit.MYD Counting Counting.BlockSigns Construction _root_.I
 open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
-attribute [local instance] SiegelRegistered.assumptions
 
 open GoodRows
 
@@ -78,34 +74,32 @@ variable (k : Parameter) (w : WallAt b hAtlas k)
 
 variable (c : Cycles b hAtlas k w t h) (v : CharacterTests (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h))
 
-/-- The compact and ordinary trace hypotheses refer only to actual doubled groups. -/
-def requests := reduced (regularInputs b hAtlas k w t h c v)
+/-- Preserve the character domain and use matched limits on the fixed good wall. -/
+def requests := omitLengths (finiteList (regularInputs b hAtlas k w t h c v))
 
 theorem domains :
     let E := requests b hAtlas k w t h c v
     E.scalarSeries = ∅ ∧ E.principalGroups = ∅ ∧
-    E.siegel = ∅ ∧ E.parabolics = ∅ ∧ E.topFamilies = ∅ ∧
+    E.parabolics = ∅ ∧ E.topFamilies = ∅ ∧
     (∀ L G : Type, ∀ [_root_.Group L] [_root_.Group G], E.traceModels L G = ∅) ∧
     (∀ G : Type, ∀ [_root_.Group G], E.characters G = ∅) ∧
     E.packets = (wallList b hAtlas k w).packets ∧ E.restrictions = (wallList b hAtlas k w).restrictions :=
-  ⟨rfl,rfl,rfl,rfl,rfl,fun _ _ _ _ ↦ rfl,fun _ _ ↦ rfl,rfl,rfl⟩
+  ⟨rfl,rfl,rfl,rfl,fun _ _ _ _ ↦ rfl,fun _ _ ↦ rfl,rfl,rfl⟩
 
-variable (a : LocalAssumptions (requests b hAtlas k w t h c v))
-    (r : ∀ R ∈ (regularInputs b hAtlas k w t h c v).principalGroups, Ordinary R)
+variable [hRegularCharacters : Fact (LocalData.RegularCharactersOn (wallList b hAtlas k w))]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn (wallList b hAtlas k w))]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn (wallList b hAtlas k w))]
+  [hClifford : Fact (LocalData.CliffordOn (wallList b hAtlas k w))]
+  [hPrimitive : Fact (LocalData.PrimitiveOn (wallScope b hAtlas k w t h))]
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn (wallScope b hAtlas k w t h))]
+  [hFamilySchmidVilonen : Fact (LocalData.FamilySchmidVilonenOn (wallFamilies b hAtlas k w t h c))]
+  [hAsymptotics : Fact (LocalData.AsymptoticsOn (regularInputs b hAtlas k w t h c v))]
+  [hRegularTrace : Fact (LocalData.RegularTraceOn (regularInputs b hAtlas k w t h c v))]
 
-include a r in
-theorem recover_regular : LocalAssumptions (regularInputs b hAtlas k w t h c v) :=
-  recover (E := regularInputs b hAtlas k w t h c v) rfl (by
-    intro G _ X hX
-    rcases hX with hX | hX
-    · exact False.elim hX
-    · exact hX) a r
-
-/-- The same lift sequence, including both orders of integration on the
-large rows, gives the count, the unique label and the unitary form. -/
 theorem theorem_2_1 :
-    ConclusionAt (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h) c k
-      (z := recoverRegular b hAtlas k w t h c v (recover_regular b hAtlas k w t h c v a r)) :=
-  theorem_2_1_good_regular b hAtlas k w t h c v (z := recover_regular b hAtlas k w t h c v a r)
+    let _ := recoverRegular b hAtlas k w t h c v
+    WallConclusion b hAtlas k w t h c := by
+  let _ := recoverRegular b hAtlas k w t h c v
+  exact theorem_2_1_good_regular b hAtlas k w t h c v
 
 end BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge

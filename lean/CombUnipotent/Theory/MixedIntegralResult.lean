@@ -26,8 +26,17 @@ open GoodIntegral
 
 namespace GoodSiegel.Data
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered} (m : Data b r)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn D)] {M : Models}
+  {b : Catalog D M} {r : M.Registered}
+  (m : Data b r)
 
 open MixedParameter MeasureTheory
 
@@ -48,6 +57,7 @@ def InducedHaar (Y : Action (M.G k.s k.z)) : Prop :=
         let φ := H.integrand m.realized x e (m.residualMetric W) z t
         Integrable φ Measure.haar ∧ Q.form.B z t = ∫ g, φ g ∂Measure.haar
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem induced_iff (hY : Y.Simple) :
     m.InducedHaar H x Y ↔ Nonempty (Action.Match (H.action (H.input m.realized x)) Y) := by
   constructor
@@ -62,6 +72,7 @@ theorem induced_iff (hY : Y.Simple) :
   rw [H.pair_eq]
   exact H.induced m.realized x
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem from_haar (h : m.InducedHaar H x Y) : UnitaryLift.Unitarizable Y := by
   obtain ⟨_,_,_,_,_,Q,_⟩ := h
   exact Q.unitary

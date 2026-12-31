@@ -30,13 +30,13 @@
 
 \begin{proposition}[Simultaneous comparison on the flag]
   \label{prop:gi_native_flag}
-  \lean{BMSZ.Theory.GoodIntegral.Sources.transfer, BMSZ.Theory.GoodIntegral.Sources.registered, BMSZ.Theory.GoodIntegral.Compared.chart, BMSZ.Theory.GoodIntegral.OpenCells, BMSZ.Theory.GoodIntegral.OpenCells.analytic, BMSZ.Theory.GoodIntegral.OpenCells.sources, BMSZ.Theory.GoodIntegral.OpenCells.native}
+  \lean{BMSZ.Theory.GoodIntegral.Sources.transfer, BMSZ.Theory.GoodIntegral.Sources.on_flag, BMSZ.Theory.GoodIntegral.Compared.chart, BMSZ.Theory.GoodIntegral.OpenCells, BMSZ.Theory.GoodIntegral.OpenCells.analytic, BMSZ.Theory.GoodIntegral.OpenCells.sources, BMSZ.Theory.GoodIntegral.OpenCells.native}
   \lean{BMSZ.Theory.GoodIntegral.OnFlag, BMSZ.Theory.GoodIntegral.Compared.on_chart}
   \leanok
-  \uses{lem:gi_small,prop:gi_same_flag,thm:wfv_rows,thm:wfm_chart,thm:gi_quotient_cells}
-  Suppose the Rallis comparison is registered on the chosen
-  flag and the wavefront input is available for one vector
-  section model for each predecessor and natural character.
+  \uses{lem:gi_small,prop:sg_registered_compared,prop:gi_same_flag,thm:wfv_rows,thm:wfm_chart,thm:gi_quotient_cells}
+  Choose a flag on the doubled family. Assume the wavefront
+  input for one vector section model for each predecessor
+  and natural character.
   For the predecessor in the integral plan, the same integral
   comparison holds on the constructed scalar spaces. Every
   permitted small-group realization has the prescribed open
@@ -44,9 +44,10 @@
 \end{proposition}
 \begin{proof}
   \leanok
-  Apply Proposition~\ref{prop:gi_same_flag} to transfer the
-  classical comparison. Each natural character occurs exactly
-  once. Theorem~\ref{thm:gi_quotient_cells} constructs the
+  Use Proposition~\ref{prop:sg_registered_compared} for the
+  normalized factors on this flag. By
+  Proposition~\ref{prop:gi_same_flag} each natural character
+  occurs exactly once. Theorem~\ref{thm:gi_quotient_cells} constructs the
   two small-group models. Lemma~\ref{lem:gi_small} supplies
   their analytic chart. By Theorem~\ref{thm:wfv_rows}
   the vector sections are isomorphic to those of the registered
@@ -62,8 +63,8 @@
   \leanok
   \uses{prop:gi_native_flag,prop:sg_integrals,thm:sr_ideal}
   Assume the group and oscillator models, the choice of flags
-  and the registered classical comparisons on each nontrivial
-  doubled row. Fix one of the good, mixed or empty rows of
+  and the wavefront comparisons on each nontrivial doubled
+  row. Fix one of the good, mixed or empty rows of
   Definition~\ref{def:sr_row} and a valid real form. For the
   same lift plan one obtains all flag comparisons, the integral
   quotients including the terminal steps, and the count of the
@@ -75,7 +76,7 @@
 \end{theorem}
 \begin{proof}
   \leanok
-  Use the registered flag to construct the plan and
+  Use the chosen flags to construct the plan and
   Proposition~\ref{prop:gi_native_flag} to work on its canonical
   spaces. Proposition~\ref{prop:sg_integrals} includes the steps
   of defining dimension below two. Theorem~\ref{thm:sr_ideal}
@@ -83,7 +84,7 @@
   induction and block hypotheses of the row are retained.
 \end{proof}
 
-The Rallis decomposition, smooth globalization,
-wavefront comparisons and Howe inputs are used on their
-registered domains. The classification and counting inputs
+The Rallis comparison follows on each of the given flags.
+The local smooth globalization and wavefront hypotheses remain
+on their specified domains. The classification and counting inputs
 for the chosen row are those of Theorem~\ref{thm:sr_ideal}.

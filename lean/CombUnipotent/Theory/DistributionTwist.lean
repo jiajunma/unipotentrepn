@@ -19,7 +19,8 @@ open UnitaryLift (ShortExact)
 open CharacterSpace
 
 namespace Langlands
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData}
+    [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)] {xs : DualPart} {s : Kind}
     {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
     {G : Type} [Group G] {I : Type}
 
@@ -62,11 +63,11 @@ def twistCoordinates (hx : t.X ∈ D.characters (T.G s z))
   cw := t.member _
   read Y := b.expand.leftInverse (t.X.trace (twist δ Y))
   zero Y hy h i := by
-    rw [(LocalAssumptions.characterAdditive _ hx).1 _ (hc Y hy) h,map_zero]
+    rw [(hCharacterAdditive.out _ hx).1 _ (hc Y hy) h,map_zero]
     rfl
   add {U V a} ha m hv := by
     have hu := t.closed m hv
-    have h := (LocalAssumptions.characterAdditive _ hx).2 _ (hc _ hu) _ (hc _ hv)
+    have h := (hCharacterAdditive.out _ hx).2 _ (hc _ hu) _ (hc _ hv)
       _ (hc _ (t.member a ha.1)) (twistExact δ m)
     exact ⟨hu,fun i ↦ by rw [h,map_add,add_apply]⟩
 

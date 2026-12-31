@@ -12,7 +12,23 @@ open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open GoodTower GoodCoinvariant GoodParameter
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
+attribute [local instance] extended_character
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] {M : Models} (b : Catalog D M)
   (r : M.Registered) (f : Key → Bool) (k : Key)
 
 abbrev residual :=
@@ -22,6 +38,9 @@ def residual_classes :
     (charts b r f).Residual k.xs k.s k.z ≃ residual b r k :=
   classes b r f k.orbit.good (reduced k.xs k.s k.z)
 
+omit hCharacterAction hPrimitive hNormalizedCenter hInducedSupport hRegularCharacters hFamilyOrder
+  hGeometricCut hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels
+  hCharacterIndependent hCharacterAdditive hNormalizedTrace in
 /-- Outside the allowed signatures the counting problem alone suffices.
 No inducing parabolic or parabolic comparison is needed. -/
 theorem outside (hn : ¬Fits k.xs k.s k.z)
@@ -88,6 +107,9 @@ def family : ParabolicFamily (scope b r) (charts b r f) k.orbit k.z L where
   cw x := q.cw (source x)
   sections x := q.sections (source x)
 
+omit hNormalizedCenter hInducedSupport hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels hCharacterIndependent
+  hCharacterAdditive hNormalizedTrace in
 include q a g in
 theorem fits : Fits k.xs k.s k.z := (q.family a g).fits
 
@@ -95,6 +117,7 @@ variable (t : (q.family a g).Registered)
   (m : Langlands.BlockData.Models (q.family a g).ambient)
 include t m
 
+omit hRegularCharacters hFamilyOrder hGeometricCut hLinearModels in
 theorem input : ParabolicInput (scope b r) (charts b r f) k.orbit k.z where
   outside hn := (hn (q.fits a g)).elim
   pure _ h := (k.mixed h).elim

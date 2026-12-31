@@ -8,14 +8,13 @@ open Analysis Analysis.SectionTen Analysis.SectionTen.InductionStep
 open ClassicalSpace Orbit Orbit.Levi Counting DualPart Module MixedBound GoodOscillator
 open scoped Classical
 
-variable {D : LocalData} [LocalAssumptions D] {S : Stage}
+variable {D : LocalData} {S : Stage}
   (P : Central.Parameters D S)
   (h : OrbitInput S.rows (root S.sig.kind))
   (u : OrbitFrame S) (v : Realization S.toClassicalGroup S.dirs)
 
 include h
 
-omit [LocalAssumptions D] in
 theorem zero_pfaffian : P.χ P.F.w = 0 := by
   have he := P.coordinate
   split at he
@@ -34,7 +33,6 @@ theorem zero_pfaffian : P.χ P.F.w = 0 := by
     exact sq_eq_zero_iff.mp he
   exact sq_eq_zero_iff.mp he
 
-omit [LocalAssumptions D] in
 theorem fixed_character : P.F.other P.χ = P.χ :=
   (P.F.fixed_iff _).mpr (zero_pfaffian P h)
 

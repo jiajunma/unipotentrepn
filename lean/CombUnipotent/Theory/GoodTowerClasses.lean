@@ -13,7 +13,11 @@ open Analysis.SectionTen.InductionStep Analysis.Positive Analysis.Symplectic
 open scoped Classical ComplexConjugate
 
 variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
-  {D : LocalData} [LocalAssumptions D] {L : Stages} {b : Coordinates C L}
+  {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)] {L : Stages} {b : Coordinates C L}
   {d : Components C A} (a : SmoothCategory A C)
   {S : Stage} {s : Kind} {z : Signs} {u : Position C S s z} {K : Set S.R}
 
@@ -36,6 +40,7 @@ def classes : Labels S.rows s z → Paper.Classes (Paper.Special u (A s z).cw K)
   let r := a.differentiated u
   (Paper.other (paper A s z) r K).cls ∘ (k.classes r).symm ∘ m.lift a hc ht h₀ o z
 
+omit hClifford in
 /-- Before using the enumeration theorem, the lifted action is genuine,
 satisfies the annihilator test and has the asserted cycle. -/
 theorem entry (t : Labels S.rows s z) :

@@ -16,7 +16,6 @@ namespace OscillatorChoice.Rallis
 attribute [local instance] model_poly polynormable_quotient first_quotient
   StarExact.full_smul StarExact.full_t2 dk_compact dk_count dk_right dk_finite dk_open
 
-
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open StarExact.IntegralTests
 open ClassicalGroup.Family Analysis.OpenCell.Compact Diagonal.Forms
@@ -37,7 +36,7 @@ attribute [local instance] dk_left locally σfinite ClassicalGroup.inv
   NativePlane.locally_small NativePlane.locally_large
 variable (P : SiegelProblem)
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
     (r : characters P.R ∈ D.characters P.R.G)
 
 theorem upper_bound :
@@ -59,9 +58,9 @@ theorem ordinary (hs : P.s ≠ .Cstar) : P.Rallis := by
     (SiegelFrobenius.compatible P.factors e))
 
 theorem of_independent (h : (characters P.R).Independent) (hs : P.s ≠ .Cstar) : P.Rallis := by
-  have : LocalAssumptions {} := by constructor <;> simp
-  have := attach {} h
-  exact ordinary P (D := withTests {} P.R) (.inr (.actual P.R rfl)) hs
+  have : Fact (LocalData.CharacterIndependentOn (support {P.R})) :=
+    (support_iff _).mpr (by rintro R hr; obtain rfl : R = P.R := hr; exact h)
+  exact ordinary P (support_characters (R := P.R) {P.R} rfl) hs
 
 end Exact
 end CW.Images

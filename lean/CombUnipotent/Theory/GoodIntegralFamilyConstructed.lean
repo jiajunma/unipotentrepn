@@ -61,7 +61,8 @@ theorem ConstructedFamily.registered (t : ConstructedFamily m u a e) :
   let d := InducedFamily.of_matrix m.Z u (sectionAt m u hx) hb r n
   exact ⟨X,hx,_,d,g,fun ψ hψ ↦ ⟨⟨ψ,hψ⟩,sectionAt_spec m u hx ⟨ψ,hψ⟩,hb ⟨ψ,hψ⟩⟩⟩
 
-theorem InducedInputs.of_constructed_family [LocalAssumptions D]
+theorem InducedInputs.of_constructed_family [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+    [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
     (t : ConstructedFamily m u a e) : InducedInputs m u :=
   of_family m u a e (t.registered m u a e)
 

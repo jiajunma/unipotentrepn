@@ -43,7 +43,15 @@ theorem Row.localSections (m : Row W b p hd) (P : m.Z.family.SiegelFactors)
 
 end Row
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn D)] {M : Models} (b : Catalog D M)
   (r : M.Registered) (u : LieModels b)
 
 /-- All local tests are stated on the doubled family itself. Only the
@@ -53,31 +61,40 @@ structure Geometric : Prop where
   stages : ∀ {xs : DualPart} (p : Paint xs), b.stages.obj p ∈ D.globalizations
   charts : ∀ {xs : DualPart} {x : ℕ} (p : Paint (x :: xs)) (hd : 2 ≤ (b.stages.obj p).sig.dim),
     ∃ (m : Row (M.tensors r.stable) (b.coordinates r groups.pairs) p hd)
-      (h : m.Scoped (u.model p) (u.model p.tail) (u.hc p.tail) D
+      (_ : m.Scoped (u.model p) (u.model p.tail) (u.hc p.tail) D
         ((Catalog.category r groups.smooth).continuous_neg (Catalog.components r groups.smooth)))
       (P : m.Z.family.SiegelFactors),
-      (m.base (u.model p) (u.model p.tail) (u.hc p.tail) h).problem P ∈ D.siegel ∧ m.Geometry P
+      m.Geometry P
 
 namespace Geometric
 variable {b r u} (v : Geometric b r u)
 include v
 
+omit hCharacterAction hPrimitive hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hSmoothVectors in
 theorem sections : GoodIntegral.SectionData b r := by
   refine ⟨v.groups,u.velocities,v.stages,?_⟩
   intro xs x p hd
-  obtain ⟨m,h,P,e,g⟩ := v.charts p hd
-  exact ⟨m.base (u.model p) (u.model p.tail) (u.hc p.tail) h,P,e,
+  obtain ⟨m,h,P,g⟩ := v.charts p hd
+  exact ⟨m.base (u.model p) (u.model p.tail) (u.hc p.tail) h,P,
     m.localSections P g _ _ _ h⟩
 
+omit hCharacterAction hPrimitive hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hSmoothVectors in
 theorem siegel : GoodSiegel.Data b r := v.sections.siegel
 
+omit hCharacterAction hPrimitive hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hSmoothVectors in
 theorem parabolic : Data b r u := (Data.equivalent u).mpr v.siegel
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem row (k : Parameter) (w : b.Wall r k) : Paper.Row (GoodPrimitive.Data.scope b r)
     (b.Special r k) (Construction.count k.xs k.s k.z) :=
   v.siegel.row k w
 
-theorem integrals : v.siegel.Integrals v.siegel.parabolic.registered.plan :=
+omit hClifford hRegularCharacters hFamilyOrder hGeometricCut in
+theorem integrals :
+    v.siegel.Integrals v.siegel.parabolic.registered.plan :=
   v.siegel.integrals
 
 end Geometric

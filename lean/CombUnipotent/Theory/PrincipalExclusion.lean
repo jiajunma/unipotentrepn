@@ -18,7 +18,8 @@ open scoped ComplexConjugate
 open CharacterSpace
 open Langlands (pull)
 namespace CharacterSpace
-variable {D : LocalData} [LocalAssumptions D] {T : Tower} {s : Kind} {z : Signs}
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)] {T : Tower} {s : Kind} {z : Signs}
     {G : Type} [Group G] {A : CharacterSpace G} {I : Type} {b : A.Block I}
     {X : Action G} {C : Charts T} {S : Stage} {u : Position C S s z}
     {a : T.A} {J : Set I}
@@ -38,7 +39,6 @@ theorem Reading.excludes (r : Reading T s z A) (hA : A ∈ D.characters G)
   have hz : (complexify w) i = 0 :=
     h.symm.trans (Finset.sum_eq_zero fun y _ ↦ by simp only [excluded,mul_zero])
   simpa only [complexify_apply,Nat.cast_eq_zero] using hz
-
 
 theorem Reading.support (r : Reading T s z A) (hA : A ∈ D.characters G)
     (j : u.SmoothBlock) (ha : a ∈ T.cw s z) (hb : u.BoundedClass (j.reg a ha))

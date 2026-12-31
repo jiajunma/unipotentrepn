@@ -16,7 +16,6 @@ namespace OscillatorChoice.Rallis
 attribute [local instance] model_poly polynormable_quotient first_quotient
   StarExact.full_smul StarExact.full_t2 dk_compact dk_count dk_right dk_finite dk_open
 
-
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open StarExact.IntegralTests
 open ClassicalGroup.Family Analysis.OpenCell.Compact Diagonal.Forms
@@ -29,7 +28,7 @@ open WavefrontRow.Incidence.Germs (action)
 open Moment
 variable {A B : Theory.Action R.G}
 open SiegelResidual
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
   (m : LiftMultiplicity R) (r : characters R ∈ D.characters R.G)
 variable {X Y : Type}
   [AddCommGroup X] [Module ℂ X] [TopologicalSpace X] [IsTopologicalAddGroup X]

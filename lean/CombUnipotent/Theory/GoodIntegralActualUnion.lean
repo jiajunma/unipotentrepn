@@ -15,32 +15,37 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-open SiegelRegistered (trim endpoint)
-open SiegelCriterion (empty)
-variable [LocalAssumptions (core D)]
-  (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
+open SiegelEndpoint (endpoint)
+variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
   (f : FrameChoices b hAtlas t h F) (c : CharacterCycles b hAtlas t h F)
 
-theorem combined_iff :
-    LocalAssumptions (combined b hAtlas t h F f c) ↔
-      LocalAssumptions (empty (scope b hAtlas t h F)) ∧ LocalAssumptions (selected b hAtlas t h F f c) := by
+theorem combined_normalized_center_iff :
+    LocalData.NormalizedCenterOn (combined b hAtlas t h F f c) ↔
+      LocalData.NormalizedCenterOn D ∧ LocalData.NormalizedCenterOn (selected b hAtlas t h F f c) := by
   constructor
-  · intro H
-    exact ⟨for_scope b hAtlas t h F f c,for_geometry b hAtlas t h F f c⟩
-  rintro ⟨a,d⟩
-  refine {a with
-    normalizedCenter := ?_
-    inducedSupport := ?_
-    schmidVilonen := ?_
-    wavefrontInduction := ?_}
-  · intro S r u
-    exact Or.elim u (a.normalizedCenter r) (d.normalizedCenter r)
-  · intro S r u
-    exact Or.elim u (a.inducedSupport r) (d.inducedSupport r)
-  · intro J u
-    exact Or.elim u (a.schmidVilonen J) (d.schmidVilonen J)
-  · intro J u
-    exact Or.elim u (a.wavefrontInduction J) (d.wavefrontInduction J)
+  · exact fun w ↦ ⟨fun r a ↦ w r (.inl a), fun r a ↦ w r (.inr a)⟩
+  exact fun ⟨a,d⟩ {_} r e ↦ Or.elim e (a r) (d r)
+
+theorem combined_induced_support_iff :
+    LocalData.InducedSupportOn (combined b hAtlas t h F f c) ↔
+      LocalData.InducedSupportOn D ∧ LocalData.InducedSupportOn (selected b hAtlas t h F f c) := by
+  constructor
+  · exact fun w ↦ ⟨fun r a ↦ w r (.inl a), fun r a ↦ w r (.inr a)⟩
+  exact fun ⟨a,d⟩ {_} r e ↦ Or.elim e (a r) (d r)
+
+theorem combined_schmid_vilonen_iff :
+    LocalData.SchmidVilonenOn (combined b hAtlas t h F f c) ↔
+      LocalData.SchmidVilonenOn D ∧ LocalData.SchmidVilonenOn (selected b hAtlas t h F f c) := by
+  constructor
+  · exact fun w ↦ ⟨fun r a ↦ w r (.inl a), fun r a ↦ w r (.inr a)⟩
+  exact fun ⟨a,d⟩ r e ↦ Or.elim e (a r) (d r)
+
+theorem combined_wavefront_induction_iff :
+    LocalData.WavefrontInductionOn (combined b hAtlas t h F f c) ↔
+      LocalData.WavefrontInductionOn D ∧ LocalData.WavefrontInductionOn (selected b hAtlas t h F f c) := by
+  constructor
+  · exact fun w ↦ ⟨fun r a ↦ w r (.inl a), fun r a ↦ w r (.inr a)⟩
+  exact fun ⟨a,d⟩ r e ↦ Or.elim e (a r) (d r)
 
 end BMSZ.Theory.GoodIntegral.Actual

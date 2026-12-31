@@ -27,7 +27,8 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
   {p : Paint (x :: xs)} {hd : 2 ≤ (L.obj p).sig.dim}
   (m : GoodParabolic.Base D W b c p hd) (P : m.Z.family.SiegelFactors)
 
-variable [LocalAssumptions D]
+variable [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
 
 /-- Here the analytic models only need to exist on the fixed tower.
 There is just one wavefront comparison per row and character. -/
@@ -38,7 +39,7 @@ theorem Once.sections (q : Once m P) (u : Covers L)
   have h := q.at_prefix m P u (Prefix.of_earlier hx)
   exact ((charts X hx).geometries m P h hx.series).charts
 
-omit [LocalAssumptions D] in
+omit hSchmidVilonen hWavefrontInduction in
 theorem Once.full (h : SignedRepresentatives m P) : Once m P := by
   rintro ⟨X,hx⟩
   exact ⟨X,hx,h X hx.series⟩

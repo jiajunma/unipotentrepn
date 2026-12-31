@@ -12,7 +12,9 @@ open scoped Classical
 
 namespace Connected
 
-variable {D : LocalData} [LocalAssumptions D] {U : Type} {s : Kind} {xs : DualPart}
+variable {D : LocalData} [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)] {U : Type} {s : Kind} {xs : DualPart}
   {z : Signs} {i : Branch} (C : Connected D U xs s z i)
 
 include C

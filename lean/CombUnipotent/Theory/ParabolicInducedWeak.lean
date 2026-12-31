@@ -8,7 +8,8 @@ namespace BMSZ.Theory.ParabolicModel
 open Module Orbit Analysis SYD Cayley.KS Analysis.SectionTen _root_.ILS
 
 universe u
-variable {D : LocalData} [LocalAssumptions D] {J : ParabolicModel}
+variable {D : LocalData} [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)] {J : ParabolicModel}
   {G : Type*} {A : WeakAC.{u} G} {X : Type u} [AddCommGroup X] [Module ℂ X]
   [TopologicalSpace X] {t : G → X →L[ℂ] X} {e : J.Levi}
   {s : Kind} {xs : DualPart} {q : Signs} {v : MarkedCycle}

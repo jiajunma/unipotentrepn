@@ -22,7 +22,8 @@ variable {X : Type} [AddCommGroup X] [Module ℂ X] [TopologicalSpace X]
   (ha : (assignment (Z.phase k).source (DualPart.momentDescent xs (q.1+q.2))).has π v)
   (d : InducedFamily Z u ι)
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
   [T2Space X] [ContinuousSMul ℂ X]
   (hv : v ∈ MYD.fibreSpan s.dual (DualPart.momentDescent xs (q.1+q.2)) q)
   (h : Setup s xs q) (reg : d.parabolic Z u ha ∈ D.parabolics)
@@ -53,7 +54,7 @@ theorem InducedFamily.multiplicity (j : ι) (hb : MatrixSupport Z u (d.Y j).τ)
       InducedWeak s xs q v o := by
   have : SeparatingDual ℂ (d.Y j).X := Moment.separating
   have b := bounded_of_matrix Z u h hb (d.good j)
-  have sv := d.at_index Z u ha j (LocalAssumptions.schmidVilonen _ reg)
+  have sv := d.at_index Z u ha j (hSchmidVilonen.out _ reg)
   rw [← d.encoded Z u ha hv h reg j]
   exact (target_coefficients Z u (d.pair Z u ha j) sv b o ho).symm
 

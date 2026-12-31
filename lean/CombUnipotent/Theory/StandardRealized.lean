@@ -16,7 +16,9 @@ open scoped ComplexConjugate
 open Counting.Continuation Module CharacterSpace
 open scoped TensorProduct
 namespace Langlands
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)]
     {P : WallProduct} {q : Standards P}
     {G M J N : Type} [Group G] [Group M] [Group N]
     {r : SmallStandards D q J M G}
@@ -60,6 +62,17 @@ def sections : StandardSections u a (C.Residual xs s z) (C.Unip xs s z) N
 def direct : v.sections.Single where
   simple := v.whole.identifies (v.atlas _ _)
   actual := v.iso
+
+variable [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)]
 
 include v in
 theorem models (len : r.p.target.category.FiniteLength) (ht : twists (good xs s) s = 1)

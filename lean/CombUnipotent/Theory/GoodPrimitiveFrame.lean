@@ -30,7 +30,7 @@ variable {S : Stage} (d : S.toClassicalGroup.CoverData) (hd : S.sig.dim ≤ 1)
 /-- The real group fixes the lifted paths and the points of the dual orbit. -/
 def frame : OrbitFrame S := ⟨d.finite⟩
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData}
 
 include hd e in
 theorem primitive (hc : HasColumns (0 : Module.End ℂ S.V) (frame d).orbit)

@@ -23,7 +23,14 @@ open GoodDifferential GoodParabolic
 
 open GoodCoinvariant GoodParameter GoodOscillator
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (B : Catalog D M)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn D)] {M : Models} (B : Catalog D M)
   (r : M.Registered) (u : LieModels B)
 
 /-- Choose the flags and register the two classical comparisons.
@@ -37,22 +44,25 @@ structure OpenData : Prop where
         ((Catalog.category r groups.smooth).continuous_neg (Catalog.components r groups.smooth)))
       (k : _) (v : m.Z.family.Coordinates k),
       let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) h
-      Compared q v ∧ Representatives q (nativeFactors q v)
+      Representatives q (nativeFactors q v)
 
 namespace OpenData
 variable {B r u} (v : OpenData B r u)
 include v
 
+omit hCharacterAction hPrimitive hSmoothVectors in
 theorem comparison : PlaneData B r u := by
   refine Realizations.catalog B r u v.groups v.stages ?_
   intro xs x p hd
-  obtain ⟨m,h,k,a,e,t⟩ := v.charts p hd
+  obtain ⟨m,h,k,a,t⟩ := v.charts p hd
   let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) h
-  exact ⟨m,h,Sources.registered q a e (OpenCells.native q a (open_cells q a) t)⟩
+  exact ⟨m,h,Sources.on_flag q a (OpenCells.native q a (open_cells q a) t)⟩
 
+omit hCharacterAction hPrimitive hSmoothVectors in
 theorem siegel : GoodSiegel.Data B r := v.comparison.siegel
 
-theorem integrals : v.siegel.Integrals v.siegel.parabolic.registered.plan :=
+theorem integrals :
+    v.siegel.Integrals v.siegel.parabolic.registered.plan :=
   v.siegel.integrals
 
 end OpenData

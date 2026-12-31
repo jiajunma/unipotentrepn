@@ -13,13 +13,11 @@ open DualPart Orbit Orbit.MYD Counting Counting.BlockSigns Construction _root_.I
 open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
-attribute [local instance] SiegelRegistered.assumptions
 
 variable {D : LocalData} {M : Models} (b : Catalog D M)
 
 open OscillatorChoice.Rallis
 open ClassicalGroup.Family ClassicalGroup.Family.SiegelFactors
-variable [LocalAssumptions (core D)]
 
 /-- The constraint involves only irreducibility, independently of any Haar form. -/
 def LowerSimple (u : Tests b) : Prop :=

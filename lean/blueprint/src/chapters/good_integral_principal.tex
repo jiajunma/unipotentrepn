@@ -30,7 +30,7 @@
   smaller family has trivial source, so the list of tests is empty.
 \end{proof}
 
-\begin{proposition}[The characters on the doubled groups]
+\begin{proposition}[An alternative test on the doubled groups]
   \label{prop:gi_principal_groups}
   \lean{BMSZ.Theory.GoodIntegral.Actual.NeedsLength, BMSZ.Theory.GoodIntegral.Actual.no_tube_length}
   \lean{BMSZ.Theory.GoodIntegral.Actual.orthogonal_only, BMSZ.Theory.GoodIntegral.Actual.nonorthogonal_bounds}
@@ -38,7 +38,7 @@
   \lean{BMSZ.LocalData.principalGroups, BMSZ.LocalData.scalarSeries}
   \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.OnGroup, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.onAmbients, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.onAmbients_iff}
   \lean{BMSZ.Theory.GoodIntegral.Actual.doubledDomain, BMSZ.Theory.GoodIntegral.Actual.doubled_eq, BMSZ.Theory.GoodIntegral.Actual.principalIndex, BMSZ.Theory.GoodIntegral.Actual.principal_pair_iff}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.principalList, BMSZ.Theory.GoodIntegral.Actual.principal_iff, BMSZ.Theory.GoodIntegral.Actual.verified_group, BMSZ.Theory.GoodIntegral.Actual.from_group, BMSZ.Theory.GoodIntegral.Actual.endpoint_group, BMSZ.Theory.GoodIntegral.Actual.group_comparison, BMSZ.Theory.GoodIntegral.Actual.by_groups, BMSZ.Theory.GoodIntegral.Actual.empty_comparisons, BMSZ.Theory.GoodIntegral.Actual.no_other_groups}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.principalList, BMSZ.Theory.GoodIntegral.Actual.principal_iff, BMSZ.Theory.GoodIntegral.Actual.verified_group, BMSZ.Theory.GoodIntegral.Actual.from_group, BMSZ.Theory.GoodIntegral.Actual.endpoint_group, BMSZ.Theory.GoodIntegral.Actual.no_other_groups}
   \lean{BMSZ.Theory.GoodIntegral.Actual.no_other_lengths, BMSZ.Theory.GoodIntegral.Actual.no_endpoint_length, BMSZ.Theory.GoodIntegral.Actual.of_groups}
   \leanok
   \uses{prop:gi_pair_list,thm:hw_scalar_families,lem:sg_registered_scope,thm:gi_cw_admitted_comparison,thm:sg_bounds_all,cor:gi_cw_admitted}
@@ -80,13 +80,12 @@
 
 \begin{theorem}[Haar integrals and the packet on the same flags]
   \label{thm:gi_by_group}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.comparison_of_endpoint, BMSZ.Theory.GoodIntegral.Actual.Assembly.of_all_characters, BMSZ.Theory.GoodIntegral.Actual.by_characters}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.Assembly.of_all_characters, BMSZ.Theory.GoodIntegral.Actual.by_characters}
   \leanok
-  \uses{prop:gi_principal_groups,thm:wres_all,thm:gi_ambient,thm:wass_packet}
+  \uses{prop:sg_registered_compared,thm:wres_all,thm:gi_ambient,thm:wass_packet}
   Take a catalog of real forms, its Lie models and weak categories.
-  Use the basic hypotheses, the lift and globalization list
-  on the selected flags and the character tests of
-  Proposition~\ref{prop:gi_principal_groups}.
+  Assume the basic hypotheses and those for the lifts, orbit
+  frames and globalizations on the chosen flags.
   For each flag with an available predecessor, take the character
   data of Theorem~\ref{thm:wres_all}. Both Haar forms have the
   specified radicals and the Siegel comparison holds on every
@@ -103,7 +102,7 @@
   \leanok
   Apply the two Haar radical calculations of
   Theorem~\ref{thm:gi_ambient} to the covering pairs on the
-  chosen flags. Proposition~\ref{prop:gi_principal_groups}
+  chosen flags. Proposition~\ref{prop:sg_registered_compared}
   supplies the comparison on these very flags. For the preceding
   action, the Lie model gives all required directions and smooth
   globalization gives the compact topology. Theorem~\ref{thm:wres_all}

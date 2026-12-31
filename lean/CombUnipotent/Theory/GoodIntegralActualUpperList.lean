@@ -12,7 +12,6 @@ open DualPart Orbit Orbit.MYD Counting Counting.BlockSigns Construction _root_.I
 open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
-attribute [local instance] SiegelRegistered.assumptions
 
 variable {D : LocalData} {M : Models} (b : Catalog D M)
 
@@ -20,10 +19,10 @@ open OscillatorChoice.Rallis
 
 /-- The lower family belongs to the same chosen upper diagram. -/
 def SmallerSimple : Prop :=
-  ∀ [LocalAssumptions (core D)], ∀ u : Tests b, LowerSimple b u
+  ∀ u : Tests b, LowerSimple b u
 
 theorem smaller_simple : SmallerSimple b := by
-  intro _ u i
+  intro u i
   dsimp only
   intro hc
   exact (LowerFamily.tests_iff _ hc).mp (lower_models b u i hc)

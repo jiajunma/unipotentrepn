@@ -67,7 +67,13 @@ theorem split : m.Factor (Set.rangeFactorization b.left) := by
   · exact Or.inl hq
   · exact Or.inr ⟨P,hP,t ∘ Subtype.val,ht⟩
 
-variable [LocalAssumptions D]
+variable [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)]
 
 def diagram : Diagram h b.lower := m.diagram b.split b.onPackets (fun _ _ ↦ rfl)
 

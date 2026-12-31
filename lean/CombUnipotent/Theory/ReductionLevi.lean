@@ -65,7 +65,10 @@ theorem Normalized.pull (m : Normalized X Y Z) (f : Action.Match Z' Z) :
 
 end InducedUnitary
 
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)] {xs : DualPart} {s : Kind}
   {h : DualOrbit xs (root s)} {L : A.Linear}
   {H G : Type} [_root_.Group H] [_root_.Group G] {Y : Action H} {Z Z' : Action G}
 
@@ -78,7 +81,7 @@ def FromLevi (s : Kind) (F : Family L) (x : L.model.U) (Y : Action H) (Z : Actio
 namespace FromLevi
 variable {F : Family L} {x : L.model.U}
 
-omit [LocalAssumptions D] in
+omit hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels in
 theorem pull (b : FromLevi s F x Y Z) (f : Action.Match Z' Z) : FromLevi s F x Y Z' := by
   unfold FromLevi at *
   split at b <;> rename_i ht

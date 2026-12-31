@@ -14,8 +14,7 @@ open Orbit DualPart Counting Module
 
 variable {S : Stage} (u : OrbitFrame S)
 
-
-variable {D : LocalData} [LocalAssumptions D] (P : Central.Parameters D S)
+variable {D : LocalData} (P : Central.Parameters D S)
   (A : P.Action)
   (d : S.toClassicalGroup.CoverData)
   (hcy : S.cycles = lines d u.orbit)

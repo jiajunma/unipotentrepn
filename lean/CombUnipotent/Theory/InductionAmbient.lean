@@ -61,9 +61,7 @@ theorem cycle (a : L.model.U × C.Residual xs s z) :
     C.ac xs s z (b.ind a) = (b.multiplicity e a).sum (fun x n ↦ n • C.ac xs s z x.val) :=
   (b.supported e a).choose_spec.2
 
-variable [LocalAssumptions D]
-
-def mixed (r : ReductionIdentity b.bad z (b.multiplicity e)) : MixedModel D C h z L where
+def mixed [Fact (LocalData.CliffordOn D)] (r : ReductionIdentity b.bad z (b.multiplicity e)) : MixedModel D C h z L where
   bad := b.bad
   linear := b.linear
   registered := b.registered

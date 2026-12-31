@@ -3,20 +3,18 @@
 
 \begin{lemma}[Union of the lists]
   \label{lem:gi_joint}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.vacant, BMSZ.Theory.GoodIntegral.Actual.combined, BMSZ.Theory.GoodIntegral.Actual.no_decompositions, BMSZ.Theory.GoodIntegral.Actual.support_domains, BMSZ.Theory.GoodIntegral.Actual.for_scope, BMSZ.Theory.GoodIntegral.Actual.for_geometry, BMSZ.Theory.GoodIntegral.Actual.combined_iff}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.combined, BMSZ.Theory.GoodIntegral.Actual.support_domains, BMSZ.Theory.GoodIntegral.Actual.combined_normalized_center_iff, BMSZ.Theory.GoodIntegral.Actual.combined_induced_support_iff, BMSZ.Theory.GoodIntegral.Actual.combined_schmid_vilonen_iff, BMSZ.Theory.GoodIntegral.Actual.combined_wavefront_induction_iff}
   \leanok
-  \uses{lem:gi_actual_criteria,prop:wsel_scope}
-  Start with the second list in
-  Lemma~\ref{lem:gi_actual_criteria}, with empty Siegel entry.
+  \uses{lem:gi_actual_scope,prop:wsel_scope}
+  Start with the second list in Lemma~\ref{lem:gi_actual_scope}.
   Adjoin precisely the induction frames and parabolic problems
-  of Proposition~\ref{prop:wsel_scope}. The local theorems on
-  this union are equivalent to the local theorems on the two
-  lists separately. In particular the Siegel entry stays empty.
+  of Proposition~\ref{prop:wsel_scope}. For each of the normalized center, induced support,
+  Schmid--Vilonen and wavefront induction assertions, a proof on
+  this union is equivalent to proofs on the two lists separately.
 \end{lemma}
 \begin{proof}
   \leanok
-  A list with no entries has no obligations. For each added
-  induction frame restrict the center and support theorems.
+  For each added induction frame restrict the center and support theorems.
   For each added parabolic problem restrict the two wavefront
   theorems. Conversely, for each such problem in the union,
   distinguish the two possible witnesses to membership and
@@ -29,7 +27,7 @@
   \lean{BMSZ.Theory.GoodIntegral.Actual.Criteria.on_selected}
   \leanok
   \uses{lem:gi_joint,thm:wsel_plan,thm:gi_distribution}
-  Use the group data and compact and distributional models of
+  Use the group data and the choice of flags of
   Theorem~\ref{thm:gi_distribution}. Assume the local results on
   the initial group list and the union in Lemma~\ref{lem:gi_joint}.
   Then the integral conclusion and the classification for
@@ -40,8 +38,8 @@
   Apply Theorem~\ref{thm:wsel_plan} using the second
   restriction in Lemma~\ref{lem:gi_joint}. This yields
   the target comparisons on the actual strict histories.
-  Use the first restriction and the given compact and
-  distributional data in Theorem~\ref{thm:gi_distribution}.
+  Use the first restriction with these inputs in
+  Theorem~\ref{thm:gi_distribution}.
   In particular the value of the induced cycle does not
   have to be supplied for the result at the new row.
 \end{proof}

@@ -17,7 +17,7 @@ structure UnitaryFamily where
   M : UnitaryFock.System
   A : TypeA.Induction.Family
   coordinates : Covariant.Coordinates M
-  frame : ∀ g, Frame (M.G g)
+  frame : ∀ g, Frame (M.G g) (g.2.1 + g.2.2)
   bound : ∀ g, DualPart → Action (M.G g) → Prop
   cycle : GroupLabel → DualPart → M.R → SYD → ℕ
   test : ∀ g : GroupLabel, Module.End ℂ (A.V g.2) → Test (M.G g)

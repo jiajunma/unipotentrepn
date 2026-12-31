@@ -36,7 +36,9 @@ variable (a : (L.obj p.tail).toClassicalGroup.CoverData)
 /-- The family of comparison identities is assembled from the
 pointwise registrations. Its support frames need only be identified
 on a prefix of the same tower. -/
-theorem InducedInputs.of_points [LocalAssumptions D] (z : Covers L)
+theorem InducedInputs.of_points [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+    [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+    [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)] (z : Covers L)
     (t : RegisteredTargets m u a e) (s : SupportSources m u) : InducedInputs m u := by
   intro h
   obtain ⟨X,hx,d,f,sv,hi⟩ := t.assemble m u a e h

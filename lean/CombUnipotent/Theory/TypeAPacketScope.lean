@@ -10,7 +10,7 @@ open BMSZ.Orbit BMSZ.TypeA BMSZ.UnitaryFock
 open BMSZ.Analysis.SectionTen BMSZ.Analysis.SectionTen.InductionStep
 open scoped ComplexConjugate
 
-/-- The class data already proved for this counting problem. -/
+/-- The data already proved for this counting problem. -/
 def Checked (P : A.Problem) : Prop :=
   P.OnModel A.Model.Translation ∧ P.OnModel A.Model.Filtration ∧
   P.OnModel A.Model.FamiliesA ∧ P.Cartans ∧
@@ -20,24 +20,47 @@ def Checked (P : A.Problem) : Prop :=
 
 /-- Close only the three type A registers under facts with proofs.
 All other registers are unchanged. -/
-def verified (D : LocalData) : LocalData := { D with
+abbrev verified (D : LocalData) : LocalData := { D with
   typeA := D.typeA ∪ {P | Checked P}
   reductions := D.reductions ∪ {J | J.Lands ∧ J.Barbasch}
   linearFamilies := fun L ↦ D.linearFamilies L ∪ {F | F.Models} }
 
 variable {D : LocalData}
 
-/-- This is a theorem on the original local assumptions. -/
-instance verifiedAssumptions [h : LocalAssumptions D] : LocalAssumptions (verified D) where
-  __ := h
-  aTranslation P hp := hp.elim (h.aTranslation P) fun p ↦ p.1
-  aFiltration P hp := hp.elim (h.aFiltration P) fun p ↦ p.2.1
-  aFamilies P hp := hp.elim (h.aFamilies P) fun p ↦ p.2.2.1
-  aCartans P hp := hp.elim (h.aCartans P) fun p ↦ p.2.2.2.1
-  vogan L hl := hl.elim (h.vogan L) fun p ↦ p.2.2.2.2
-  topCells P hp := hp.elim (h.topCells P) fun p ↦ p.2.2.2.2
-  linearModels F hf := hf.elim (h.linearModels F) id
-  lands J hj := hj.elim (h.lands J) fun p ↦ p.1
-  barbasch J hj := hj.elim (h.barbasch J) fun p ↦ p.2
+theorem liftATranslation [h : Fact (LocalData.ATranslationOn D)] :
+    Fact (LocalData.ATranslationOn (verified D)) :=
+  ⟨fun u e ↦ e.elim (h.out u) (fun p ↦ p.1)⟩
+
+theorem liftAFiltration [h : Fact (LocalData.AFiltrationOn D)] :
+    Fact (LocalData.AFiltrationOn (verified D)) :=
+  ⟨fun u e ↦ e.elim (h.out u) (fun p ↦ p.2.1)⟩
+
+theorem liftAFamilies [h : Fact (LocalData.AFamiliesOn D)] :
+    Fact (LocalData.AFamiliesOn (verified D)) :=
+  ⟨fun u e ↦ e.elim (h.out u) (fun p ↦ p.2.2.1)⟩
+
+theorem liftACartans [h : Fact (LocalData.ACartansOn D)] :
+    Fact (LocalData.ACartansOn (verified D)) :=
+  ⟨fun u e ↦ e.elim (h.out u) (fun p ↦ p.2.2.2.1)⟩
+
+theorem liftVogan [h : Fact (LocalData.VoganOn D)] :
+    Fact (LocalData.VoganOn (verified D)) :=
+  ⟨fun u e ↦ e.elim (h.out u) (fun p ↦ p.2.2.2.2)⟩
+
+theorem liftLinearModels [h : Fact (LocalData.LinearModelsOn D)] :
+    Fact (LocalData.LinearModelsOn (verified D)) :=
+  ⟨fun u e ↦ e.elim (h.out u) id⟩
+
+theorem liftTopCells [h : Fact (LocalData.TopCellsOn D)] :
+    Fact (LocalData.TopCellsOn (verified D)) :=
+  ⟨fun u e ↦ e.elim (h.out u) (fun p ↦ p.2.2.2.2)⟩
+
+theorem liftLands [h : Fact (LocalData.LandsOn D)] :
+    Fact (LocalData.LandsOn (verified D)) :=
+  ⟨fun u e ↦ e.elim (h.out u) (fun p ↦ p.1)⟩
+
+theorem liftBarbasch [h : Fact (LocalData.BarbaschOn D)] :
+    Fact (LocalData.BarbaschOn (verified D)) :=
+  ⟨fun u e ↦ e.elim (h.out u) (fun p ↦ p.2)⟩
 
 end BMSZ.Theory.TypeAPacket

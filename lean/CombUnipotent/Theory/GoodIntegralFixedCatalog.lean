@@ -23,7 +23,7 @@ open GoodDifferential GoodParabolic
 
 open GoodCoinvariant GoodParameter GoodOscillator
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (B : Catalog D M)
+variable {D : LocalData} {M : Models} (B : Catalog D M)
   (r : M.Registered) (u : LieModels B)
 
 /-- The chosen geometric realization may differ from every analytic
@@ -38,12 +38,11 @@ theorem FixedData.of_targets (groups : Groups B)
           ((Catalog.category r groups.smooth).continuous_neg (Catalog.components r groups.smooth)))
         (k : _) (v : m.Z.family.Coordinates k),
         let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) h
-        Compared q v ∧
-          RegisteredTargets q v (B.covers p.tail) (B.cycles p.tail)) : FixedData B r u := by
+        RegisteredTargets q v (B.covers p.tail) (B.cycles p.tail)) : FixedData B r u := by
   refine ⟨groups,stages,?_⟩
   intro xs x p hd
-  obtain ⟨m,h,k,v,e,f⟩ := charts p hd
+  obtain ⟨m,h,k,v,f⟩ := charts p hd
   let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) h
-  exact ⟨m,h,k,v,e,f.once q v (B.covers p.tail) (B.cycles p.tail)⟩
+  exact ⟨m,h,k,v,f.once q v (B.covers p.tail) (B.cycles p.tail)⟩
 
 end BMSZ.Theory.GoodIntegral

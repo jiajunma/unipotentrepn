@@ -1,6 +1,5 @@
 import CombUnipotent.Theory.GoodIntegralOscillatorCWAdmittedSupport
 
-
 /-! # Ambient independence using only admissible simple characters -/
 
 noncomputable section
@@ -16,7 +15,6 @@ namespace OscillatorChoice.Rallis
 
 attribute [local instance] model_poly polynormable_quotient first_quotient
   StarExact.full_smul StarExact.full_t2 dk_compact dk_count dk_right dk_finite dk_open
-
 
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open StarExact.IntegralTests
@@ -42,23 +40,14 @@ def onAmbients (D : LocalData) : LocalData :=
   { D with characters := fun G _ ↦ D.characters G ∪ {X | TestSpaces D.principalGroups G X} }
 
 theorem onAmbients_iff (D : LocalData) :
-    LocalAssumptions (onAmbients D) ↔
-      LocalAssumptions D ∧ ∀ R ∈ D.principalGroups, OnGroup R := by
+    LocalData.CharacterIndependentOn (onAmbients D) ↔
+      LocalData.CharacterIndependentOn D ∧ ∀ R ∈ D.principalGroups, OnGroup R := by
   constructor
   · intro a
-    refine ⟨{ a with
-      characterIndependent := fun _ h ↦ a.characterIndependent _ (.inl h)
-      characterAdditive := fun _ h ↦ a.characterAdditive _ (.inl h) },?_⟩
-    intro R r
-    exact ⟨a.characterIndependent _ (.inr (.actual R r)),a.characterAdditive _ (.inr (.actual R r))⟩
-  rintro ⟨a,h⟩
-  refine {a with characterIndependent := ?_, characterAdditive := ?_}
-  · rintro G i X (p | p)
-    · exact a.characterIndependent X p
-    · cases p with | actual R r => exact (h R r).1
-  rintro G i X (p | p)
-  · exact a.characterAdditive X p
-  cases p with | actual R r => exact (h R r).2
+    exact ⟨fun _ h ↦ a _ (.inl h),fun R r ↦ ⟨a _ (.inr (.actual R r)), automatic_additive R⟩⟩
+  rintro ⟨a,h⟩ G i X (p | p)
+  · exact a X p
+  cases p with | actual R r => exact (h R r).1
 
 abbrev Distributions (D : LocalData) := ∀ R ∈ D.principalGroups, Distribution R
 
@@ -77,39 +66,39 @@ def fullList : LocalData :=
       {Q | ∃ (R : ClassicalGroup) (h : R ∈ D.principalGroups) (A : Theory.Action R.G),
         Admitted R A ∧ A.Simple ∧ model (classical (χ R h)) A = Q} }
 
-variable (a : LocalAssumptions (fullList D χ))
-include a
+variable (v : LocalData.RegularTraceOn (fullList D χ))
+  (i : LocalData.CharacterIndependentOn (fullList D χ))
+  (a : LocalData.CharacterAdditiveOn (fullList D χ))
+
+include v in
 
 theorem valid_full (R : ClassicalGroup) (r : R ∈ D.principalGroups)
     (A : Theory.Action R.G) (h : Admitted R A) (hs : A.Simple) :
     (model (classical (χ R r)) A).Valid :=
-  a.regularTrace _ (.inr ⟨R,r,A,h,hs,rfl⟩)
+  v _ (.inr ⟨R,r,A,h,hs,rfl⟩)
 
+include v i in
 theorem full_independent {G : Type} [Group G] (X : CharacterSpace G)
     (h : X ∈ (onAmbients D).characters G) : X.Independent := by
   rcases h with h|h
-  · exact a.characterIndependent X (.inl h)
+  · exact i X (.inl h)
   cases h with
   | actual R r =>
-    exact independent (χ R r) (valid_full D χ a R r)
-      (a.characterIndependent _ (.inr (.actual R r)))
+    exact independent (χ R r) (valid_full D χ v R r)
+      (i _ (.inr (.actual R r)))
 
+include a in
 theorem full_additive {G : Type} [Group G] (X : CharacterSpace G)
     (h : X ∈ (onAmbients D).characters G) : X.Additive := by
   rcases h with h|h
-  · exact a.characterAdditive X (.inl h)
+  · exact a X (.inl h)
   cases h with
   | actual R r =>
     exact automatic_additive R
 
-theorem full_restrict : LocalAssumptions (onAmbients D) :=
-  { a with
-    regularTrace := fun Q h ↦ a.regularTrace Q (.inl h)
-    characterIndependent := full_independent D χ a
-    characterAdditive := full_additive D χ a }
-
-theorem full_restore : LocalAssumptions D :=
-  ((onAmbients_iff D).mp (full_restrict D χ a)).1
+include v i in
+theorem full_restrict : LocalData.CharacterIndependentOn (onAmbients D) :=
+  fun X h ↦ full_independent D χ v i X h
 
 end Ordinary
 end CW.Images

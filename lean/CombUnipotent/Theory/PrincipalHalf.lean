@@ -18,7 +18,13 @@ open scoped ComplexConjugate
 open Counting.Continuation
 
 namespace Langlands
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] {xs : DualPart} {s : Kind}
     {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
     {P : WallProduct} {q : Standards P} {e : EvaluationData q}
     {b : BadModel D h L} {I : Type} {w : L.model.U → I →₀ ℕ}
@@ -62,7 +68,8 @@ structure Half (v : Position C S alt sig) (a : PureSections C b d) where
 namespace Half
 variable (k : Half v a)
 
-omit [LocalAssumptions D] in
+omit hATranslation hAFiltration hAFamilies hACartans hVogan hCharacterIndependent
+  hCharacterAdditive hNormalizedTrace in
 include k in
 theorem lift (i : S.dirs.generators) :
     ∃ f : ℝ → SpecialGroup S, ∀ x, (f x).val = S.dirs.curve i x := by
@@ -70,7 +77,8 @@ theorem lift (i : S.dirs.generators) :
     rw [← add_halves x,k.line,Orthogonal.mul,FinalTwist.square]
   exact ⟨fun x ↦ ⟨_,h x⟩,fun _ ↦ rfl⟩
 
-omit [LocalAssumptions D] in
+omit hATranslation hAFiltration hAFamilies hACartans hVogan hCharacterIndependent
+  hCharacterAdditive hNormalizedTrace in
 theorem disjoint (ht : TwoOrbits brows alt) : d.bad.DisjointPull (outer k.t) :=
   k.pfaffian.separate k.action (OrientedSections.nonzero v k.rows k.F ht)
     k.odd k.lift (outer_apply k.t)
@@ -78,6 +86,7 @@ theorem disjoint (ht : TwoOrbits brows alt) : d.bad.DisjointPull (outer k.t) :=
 def read : Reading T alt sig d.p.target :=
   ⟨specialMap v,k.member,k.closed,projector d.bad d.tgt k.closed⟩
 
+omit hATranslation hAFiltration hAFamilies hACartans hVogan hNormalizedTrace in
 theorem restricts (ht : TwoOrbits brows alt) :
     k.read.Restricts d.bad a.packet C brows := by
   intro x
@@ -88,7 +97,7 @@ theorem restricts (ht : TwoOrbits brows alt) :
   refine ⟨Finsupp.single j 1,?_,fun i hi ↦ Finsupp.single_eq_of_ne (fun e ↦ hi (e ▸ hj))⟩
   change projector d.bad d.tgt k.closed (d.p.target.trace (pull (specialMap v) _)) = _
   rw [d.bad.single,one_smul,
-    (LocalAssumptions.characterAdditive _ d.tgt).2 _ (k.closed u hm) _ hm _ (d.bad.member _) u,
+    (hCharacterAdditive.out _ d.tgt).2 _ (k.closed u hm) _ hm _ (d.bad.member _) u,
     map_add,projector_zero d.tgt k.closed d.bad (k.closed u hm)
       (simplePull (outer k.t) (outer_onto _) (d.bad.simple _))
       (fun i ↦ k.disjoint ht i j),projector_fixed,zero_add]
@@ -99,7 +108,7 @@ theorem compare (len : d.p.target.category.FiniteLength) (ht : TwoOrbits brows a
   obtain ⟨u⟩ := (k.flag x).sequence (k.maximal x)
     ((k.det _).trans k.odd) (outer_position v k.t)
   obtain ⟨w,hw⟩ := a.series len x
-  refine d.bad.select_filtered (LocalAssumptions.characterAdditive _ d.tgt)
+  refine d.bad.select_filtered (hCharacterAdditive.out _ d.tgt)
     (outer k.t) k.stable (projector d.bad d.tgt k.closed)
     (projector_fixed d.tgt k.closed d.bad) ?_ (k.member _ (a.family.cw _)) hw u
   intro i

@@ -1,4 +1,5 @@
 import CombUnipotent.Theory.GoodOscillatorOrdinary
+import CombUnipotent.Theory.GoodOscillatorSections
 
 /-! # JAMS (2.2) tested on the computed differential of the input action -/
 
@@ -27,10 +28,26 @@ open GoodIntegral
 
 namespace Geometric
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn D)] {M : Models} {b : Catalog D M}
   {r : M.Registered} {u : LieModels b} (v : Geometric b r u)
   (k : Parameter) {Y : Action (M.G k.s k.z)} (hy : Y ∈ (M.atlas k.s k.z).cw)
 
+omit hCharacterAction hPrimitive hNormalizedCenter hInducedSupport hClifford hRegularCharacters
+  hFamilyOrder hGeometricCut hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels
+  hSmoothVectors in
 include v in
 theorem ordinary : WeakCategory (b.realForm k) :=
   ((conditions_iff u).mpr v.groups).smooth _ _ k.valid
@@ -40,6 +57,9 @@ def input : (b.stage k).R →ₐ[ℂ] Module.End ℂ Y.V := by
   have : SeparatingDual ℂ Y.V := Moment.separating
   exact (u _ _ k.valid).realization.action ((v.ordinary k).weak Y hy)
 
+omit hCharacterAction hPrimitive hNormalizedCenter hInducedSupport hClifford hRegularCharacters
+  hFamilyOrder hGeometricCut hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels
+  hSmoothVectors in
 theorem compatible : InductionStep.Compatible (b.stage k).dirs ((b.position k r).pull Y)
     (v.input k hy) := by
   have := (v.ordinary k).poly Y hy
@@ -50,6 +70,9 @@ theorem compatible : InductionStep.Compatible (b.stage k).dirs ((b.position k r)
   rw [he]
   exact (u _ _ k.valid).realization.compatible ((v.ordinary k).weak Y hy) (b.realForm k).add
 
+omit hCharacterAction hPrimitive hNormalizedCenter hInducedSupport hClifford hRegularCharacters
+  hFamilyOrder hGeometricCut hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels
+  hSmoothVectors in
 theorem input_unique (δ : (b.stage k).R →ₐ[ℂ] Module.End ℂ Y.V)
     (h : InductionStep.Compatible (b.stage k).dirs ((b.position k r).pull Y) δ) :
     δ = v.input k hy := by

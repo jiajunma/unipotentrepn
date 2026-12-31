@@ -1,5 +1,5 @@
 import CombUnipotent.Theory.GoodIntegralActualAvailable
-import CombUnipotent.Theory.GoodIntegralActualEmpty
+import CombUnipotent.Theory.GoodIntegralActualMain
 import CombUnipotent.Theory.GoodIntegralActualScope
 import CombUnipotent.Theory.GoodIntegralCharacterDirect
 
@@ -18,8 +18,7 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-variable [LocalAssumptions (core D)]
-  (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
+variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
   (c : CharacterCycles b hAtlas t h F)
 
@@ -39,15 +38,16 @@ def familyList : LocalData where
     onSections b hAtlas t h F c z f = J}
 
 theorem family_iff :
-    LocalAssumptions (familyList b hAtlas t h F c) ↔
+    LocalData.FamilySchmidVilonenOn (familyList b hAtlas t h F c) ∧
+    LocalData.TopWavefrontOn (familyList b hAtlas t h F c) ↔
     ∀ (z : Available b hAtlas t h F) (f : GoodAt b hAtlas t h F z),
       let J := onSections b hAtlas t h F c z f
       J.SchmidVilonen ∧ WavefrontEquation J := by
   constructor
   · intro w z f
-    exact ⟨w.familySchmidVilonen _ ⟨z,f,rfl⟩,w.topWavefront _ ⟨z,f,rfl⟩⟩
+    exact ⟨w.1 _ ⟨z,f,rfl⟩,w.2 _ ⟨z,f,rfl⟩⟩
   intro w
-  refine {vacant with familySchmidVilonen := ?_, topWavefront := ?_}
+  constructor
   · rintro _ ⟨z,f,rfl⟩
     exact (w z f).1
   rintro _ ⟨z,f,rfl⟩
@@ -56,8 +56,7 @@ theorem family_iff :
 theorem family_empty :
     (familyList b hAtlas t h F c).parabolics = ∅ ∧
     (∀ S, (familyList b hAtlas t h F c).inductionFrames S = ∅) ∧
-    (familyList b hAtlas t h F c).siegel = ∅ ∧
-    (scope b hAtlas t h F).characterFamilies = ∅ := ⟨rfl,fun _ ↦ rfl,rfl,rfl⟩
+    (scope b hAtlas t h F).characterFamilies = ∅ := ⟨rfl,fun _ ↦ rfl,rfl⟩
 
 theorem family_le (E : LocalData) :
     (familyList b hAtlas t h F c).characterFamilies ⊆ E.characterFamilies ↔
@@ -67,13 +66,15 @@ theorem family_le (E : LocalData) :
   rintro w _ ⟨z,f,rfl⟩
   exact w z f
 
-theorem family_inputs [w : LocalAssumptions (familyList b hAtlas t h F c)]
+theorem family_inputs
+    [sv : Fact (LocalData.FamilySchmidVilonenOn (familyList b hAtlas t h F c))]
+    [wf : Fact (LocalData.TopWavefrontOn (familyList b hAtlas t h F c))]
     (v : ∀ z, GoodAt b hAtlas t h F z) (i : Index (forms b).stages) :
     CharacterInputs (base b hAtlas t h F i) (F i).u ((forms b).covers i.p.tail)
       ((forms b).cycles i.p.tail) := by
   apply CharacterInputs.of_problem
   intro g
   let z : Available b hAtlas t h F := ⟨i,g⟩
-  exact ⟨v z,c.source z,c.target z,(family_iff b hAtlas t h F c).mp w z (v z)⟩
+  exact ⟨v z,c.source z,c.target z,(family_iff b hAtlas t h F c).mp ⟨sv.out,wf.out⟩ z (v z)⟩
 
 end BMSZ.Theory.GoodIntegral.Actual

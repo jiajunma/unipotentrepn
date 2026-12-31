@@ -13,7 +13,7 @@ open scoped Classical ComplexConjugate
 
 open Analysis.SectionTen TypeAPacket
 
-variable {D : LocalData} [LocalAssumptions D] {S : Stage} {s : Kind} {z : Signs}
+variable {D : LocalData} {S : Stage} {s : Kind} {z : Signs}
   {T : Tower} {C : Charts T} {u : Position C S s z}
   {P : Central.Parameters D S} {H : Type} [Group H] {B : P.F.Action H}
 
@@ -33,6 +33,10 @@ theorem single (h : DualOrbit S.rows (root s)) (c : P.Chart B u) (A : P.Action)
   have hs := u.kind.symm.trans ht
   exact (hn ⟨hs,hp,by rw [hs]; exact hb⟩).elim
 
+variable [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+
 /-- For a very even quaternionic parameter, the count for the
 opposite sign suffices. We need neither branch I nor induction. -/
 theorem oriented_empty (o : Connected D (C.Unip S.rows s z) S.rows s z .II)
@@ -47,8 +51,8 @@ theorem determines (h : DualOrbit S.rows (root s)) (c : P.Chart B u) (A : P.Acti
     annihilator q.d = S.ideal := by
   by_cases he : Exceptional S.rows s
   · obtain ⟨⟨I,e,hm⟩,J,C',v,hj,hv,ho⟩ := c.oriented he
-    have ei : I = P.left := (P.duflo _).unique hm (maximal_spec _ _)
-    have ej : J = P.right := (P.duflo _).unique hj (maximal_spec _ _)
+    have ei : I = P.left := (P.duflo _).unique hm (maximal_spec P.duflo _)
+    have ej : J = P.right := (P.duflo _).unique hj (maximal_spec P.duflo _)
     subst I J
     have hn := oriented_empty ho he
     have hk := u.kind.trans he.1

@@ -12,7 +12,18 @@ open Construction Analysis.SectionTen.InductionStep
 open Counting.Continuation CharacterSpace Langlands Orthogonal
 open UnitaryLift (Unitarizable)
 
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] {xs : DualPart} {s : Kind}
   {h : DualOrbit xs (root s)} {T : Tower} {C : Charts T} {L : A.Linear}
   {P : WallProduct} {q : Standards P} {b : BadModel D h L}
   {G M J : Type} [Group G] [Group M] {r : SmallStandards D q J M G}
@@ -22,15 +33,16 @@ local notation "sig" => BadGroup.sign xs s
 local notation "brows" => BadGroup.rows xs s
 local notation "Classes" => C.Unip brows alt sig
 
-
 namespace Hit
 variable (a : PureSections C b r) (len : r.p.target.category.FiniteLength)
 
 def occ (x : L.model.U) := (a.series len x).choose
 
+omit hNormalizedCenter hInducedSupport hRegularCharacters hFamilyOrder hGeometricCut in
 theorem filtration (x : L.model.U) : r.p.target.Filtration r.bad.π (a.ind x) (occ a len x) :=
   (a.series len x).choose_spec
 
+omit hNormalizedCenter hInducedSupport hRegularCharacters hFamilyOrder hGeometricCut in
 theorem find (x : L.model.U) :
     ∃ i ∈ (occ a len x).support, 0 < a.compact.degree (r.bad.π i) := by
   obtain ⟨hu,hd⟩ := (a.pictures x).one
@@ -42,10 +54,12 @@ theorem find (x : L.model.U) :
 
 def index (x : L.model.U) := (find a len x).choose
 
+omit hNormalizedCenter hInducedSupport hRegularCharacters hFamilyOrder hGeometricCut in
 theorem spec (x : L.model.U) :
     index a len x ∈ (occ a len x).support ∧ 0 < a.compact.degree (r.bad.π (index a len x)) :=
   (find a len x).choose_spec
 
+omit hNormalizedCenter hInducedSupport hRegularCharacters hFamilyOrder hGeometricCut in
 /-- The parameter on the full principal series already distinguishes
 the chosen hits. This uses neither packet membership nor simplicity. -/
 theorem factor : b.Factor (index a len) := by
@@ -58,6 +72,7 @@ theorem factor : b.Factor (index a len) := by
     (spec a len _).1 (spec a len _).2) hj]
   exact he
 
+omit hNormalizedCenter hInducedSupport hRegularCharacters hFamilyOrder hGeometricCut in
 theorem injective : Function.Injective (index a len) := (b.first (factor a len)).injective
 
 end Hit
@@ -81,6 +96,7 @@ namespace Partial
 open Hit
 variable {a : PureSections C b r} (k : Partial a) (len : r.p.target.category.FiniteLength)
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem occurs (x : L.model.U) :
     ∃ y, Nonempty (Action.Match (r.bad.π (index a len x)) (k.Y y)) := by
   by_contra hbad
@@ -106,10 +122,12 @@ theorem occurs (x : L.model.U) :
 
 def hit (x : L.model.U) : Classes := ((k.occurs len) x).choose
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem matched (x : L.model.U) :
     Nonempty (Action.Match (r.bad.π (index a len x)) (k.Y ((k.hit len) x))) :=
   ((k.occurs len) x).choose_spec
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem injective : Function.Injective (k.hit len) := by
   intro x y h
   have m := (k.matched len) x

@@ -39,7 +39,8 @@ theorem characters (X : Smooth (L.obj p.tail)) : (m.selectedLift X).Characters p
   make_characters _ _ _ m.Z.family _ X m.Z.tests m.same
     (m.action.differential _ (incoming (L.labels p) (L.labels p.tail) hd m.Z.family) X)
 
-variable [LocalAssumptions D] {D₀ : LocalData} [LocalAssumptions D₀]
+variable [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] {D₀ : LocalData} [Fact (LocalData.CharacterActionOn D₀)] [Fact (LocalData.PrimitiveOn D₀)]
   (r : RegisteredPlan (W.bind C D₀) L)
 
 /-- Even when the plan chooses another oscillator realization, both

@@ -10,13 +10,20 @@ open Analysis (Kind)
 open DualPart Orbit Counting Counting.BlockSigns
 open scoped Classical
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)]
     {s : Kind} {xs : DualPart} {h : DualOrbit xs (root s)}
     {L : A.Linear} {B R S : Type}
     {z : Signs} {i : Branch} {small : L.model.U → B}
     {join : B × R → S} {lower : L.model.U × R → S}
 open Counting.Continuation
 
+omit hATranslation hAFiltration hAFamilies hACartans hVogan in
 theorem Connected.prop_9_1 (h : DualOrbit xs (root s))
     (hb : Connected D B (BadFactor.rows xs s) (BadFactor.kind s) (BadFactor.sign xs s) .I)
     (hr : Connected D R (good xs s) s (reduced xs s z) .I)

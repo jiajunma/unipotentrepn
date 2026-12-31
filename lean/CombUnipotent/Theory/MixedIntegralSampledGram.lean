@@ -28,8 +28,13 @@ open GoodIntegral
 
 namespace GoodSiegel.Data
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered} (m : Data b r)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn D)] {M : Models}
+  {b : Catalog D M} {r : M.Registered}
+  (m : Data b r)
 
 open MixedParameter MeasureTheory
 

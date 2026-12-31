@@ -20,6 +20,8 @@ open GoodTower
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open GoodDifferential GoodParabolic
 
+attribute [local instance] GoodCharacter.expanded_character
+
 variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
   {D : LocalData} {L : Stages} {x : ℕ} {xs : DualPart}
   {b : GoodTower.Coordinates C L} {d : Components C A} {c : d.ContinuousNeg}
@@ -32,7 +34,8 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
   {X : Smooth (L.obj p.tail)} (h : W.Admits C L domain p.tail X)
   (w : Witness X)
 
-variable [LocalAssumptions D] (z : (L.obj p).toClassicalGroup.CoverData)
+variable [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] (z : (L.obj p).toClassicalGroup.CoverData)
   (ez : (L.obj p).cycles = lines z (SquareRoot.orbit p))
 
 include e hv hc ez h in
@@ -48,7 +51,7 @@ theorem prepared :
     (m.characters X) he m.Z.tests m.Z.readings h.series (principal m a e hv hc h w)
 
 include e hv hc ez in
-theorem along {D₀ : LocalData} [LocalAssumptions D₀] (r : RegisteredPlan D₀ L)
+theorem along {D₀ : LocalData} [Fact (LocalData.CharacterActionOn D₀)] [Fact (LocalData.PrimitiveOn D₀)] (r : RegisteredPlan D₀ L)
     (hs : W.Admits C L domain p.tail (r.plan.rep p.tail) := by exact r.plan.series p.tail) :
     Prepared (L.labels p) (L.labels p.tail) hd m.Z.family
       (m.selectedLift (r.plan.rep p.tail)) (chain r.plan p.tail) :=

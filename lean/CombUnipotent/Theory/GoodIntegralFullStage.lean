@@ -32,7 +32,7 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
 variable {k : Cases (L.obj p).sig.kind (p.program (L.labels p) (L.labels p.tail) hd).orbit}
   (u : m.Z.family.Coordinates k)
 
-variable [LocalAssumptions D] {X : Smooth (L.obj p.tail)}
+variable {X : Smooth (L.obj p.tail)}
   {ψ : u.frame.native.large →* ℂ} {Y : ClassicalGroup.Sections m.U}
 
 set_option maxHeartbeats 2400000 in
@@ -40,7 +40,7 @@ theorem stage (a : (L.obj p.tail).toClassicalGroup.CoverData)
     (e : (L.obj p.tail).cycles = lines a (SquareRoot.orbit p.tail))
     (hv : GoodDirections.Full (L.obj p.tail).toClassicalGroup (L.obj p.tail).dirs)
     (hc : GoodGrowth.CompactTopology (L.obj p.tail)) (hx : Series p.tail X)
-    (hr : Compared m u) (hn : (L.obj p).sig.kind ≠ .Cstar)
+    (hn : (L.obj p).sig.kind ≠ .Cstar)
     (hψ : u.frame.native.Natural ψ) (g : SmallSections m.Z X u ψ Y) :
     let Q := p.program (L.labels p) (L.labels p.tail) hd
     let S := L.obj p.tail
@@ -54,6 +54,6 @@ theorem stage (a : (L.obj p.tail).toClassicalGroup.CoverData)
   obtain ⟨hu,hw⟩ := from_result (L.labels p) (L.labels p.tail) a hd e r
   exact natural (Z := m.Z) (nativeFactors m u) Q.setup Q.member a ha r b hb he
     (GoodGrowth.series hx) (margins _ _ _ m.Z.family (L.predecessor p.tail)).2
-    hu hw (hr.standard m u) hn hψ g
+    hu hw (Compared.standard m u) hn hψ g
 
 end BMSZ.Theory.GoodIntegral.FullBound

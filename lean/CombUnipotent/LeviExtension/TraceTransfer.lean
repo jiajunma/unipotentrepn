@@ -39,7 +39,10 @@ variable {A U R : ClassicalGroup} {s : Kind} {xs : DualPart} {q : Signs}
   {π : A.G →* (E →L[ℂ] E)} {σ : A.G →* (H →L[ℂ] H)} {B : Pairing E H}
   {v : MarkedCycle}
 
-variable {D : LocalData} [LocalAssumptions D] {μ : ℝ}
+variable {D : LocalData} [hFamilySchmidVilonen : Fact (LocalData.FamilySchmidVilonenOn D)]
+  [hAsymptotics : Fact (LocalData.AsymptoticsOn D)]
+  [hNuclearTrace : Fact (LocalData.NuclearTraceOn D)]
+  [hKernelExpansion : Fact (LocalData.KernelExpansionOn D)] {μ : ℝ}
   (r : SmoothPair A π σ B)
   (hb : Bounded A.native.geometry A.sig.kind.mult μ A.native.profile π B)
   (hμ : -(kappa s xs.sum (q.1+q.2) : ℝ) - 1 < μ)

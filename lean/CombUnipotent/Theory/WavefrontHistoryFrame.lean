@@ -14,7 +14,7 @@ namespace WavefrontRow
 
 variable {A R : InductionStep.ClassicalGroup} {S : Stage} {s : Kind} {xs : DualPart} {q : Signs}
   {i k : Cases s xs} (Z : Weak.Diagrams A S.toClassicalGroup R s xs q i)
-  (u : Z.family.Coordinates k) {D : LocalData} [LocalAssumptions D]
+  (u : Z.family.Coordinates k) {D : LocalData} [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
   (r : InductionFrame S) (hr : r ∈ D.inductionFrames S)
   (hp : r.P = u.split.flag)
   (hl : r.linear = [finrank ℂ u.split.flag])

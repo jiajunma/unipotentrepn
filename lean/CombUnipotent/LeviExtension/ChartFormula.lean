@@ -34,7 +34,8 @@ variable {A U R : ClassicalGroup} {s : Kind} {xs : DualPart} {q : Orbit.Signs}
 variable {i : Cases s xs} {Z : Weak.Diagrams A U R s xs q i}
   (d : TraceTests u)
 
-variable {D : LocalData} [LocalAssumptions D] (V : VectorSection u ψ π Y)
+variable {D : LocalData} [hNuclearTrace : Fact (LocalData.NuclearTraceOn D)]
+  [hKernelExpansion : Fact (LocalData.KernelExpansionOn D)] (V : VectorSection u ψ π Y)
 
 include a
 
@@ -44,9 +45,9 @@ theorem chart_trace (t : TraceInputs r hψ a d D V) (f : d.target.test) :
     d.target.trace (sectionAction Y) f =
       d.source.trace (inducing u π ψ r.genuine hψ) (d.constant u f) := by
   have : SeparatingDual ℂ E := Moment.separating
-  obtain ⟨D',hD'⟩ := LocalAssumptions.kernelExpansion _ t.2.2 f
+  obtain ⟨D',hD'⟩ := hKernelExpansion.out _ t.2.2 f
   exact compact_formula u d (canonicalMeasure u d) π ψ r.genuine hψ V (a.strong r hψ)
-    (LocalAssumptions.nuclearTrace _ t.2.1) (LocalAssumptions.nuclearTrace _ t.1)
+    (hNuclearTrace.out _ t.2.1) (hNuclearTrace.out _ t.1)
     (weighted_continuous u d (canonicalMeasure u d) π ψ r.genuine hψ r.strong) f D' hD'
 
 /-- The constant term formula for the actual pair. No assumption on

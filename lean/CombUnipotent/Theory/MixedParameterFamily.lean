@@ -13,9 +13,21 @@ open scoped Classical ComplexConjugate
 
 namespace Bundle
 open Verified
-variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
+attribute [local instance] TypeAPacket.liftATranslation TypeAPacket.liftAFiltration
+  TypeAPacket.liftAFamilies TypeAPacket.liftACartans TypeAPacket.liftVogan
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] {M : Models} {b : Catalog D M}
   {r : M.Registered} {f : Key → Bool} {k : Key} {L : A.Linear}
   {F : TypeAPacket.Linear.Family L} {c : TypeAPacket.Linear.Segments F} {p : Flag b k}
+
   (H : Bundle b r f k c p)
   (v : b.Realized r) (o : Second b r f k (scope b r)) (h : OnGroup b k)
 
@@ -24,10 +36,13 @@ def prepared : Sections (catalog b) r f k c.problem :=
 
 abbrev family := (H.prepared o h).family (originalCategory (realized v)) (originalModel (realized v))
 
+omit hATranslation hAFiltration hAFamilies hACartans hVogan in
 theorem flag : (H.family v o h).P = p.P := rfl
 
+omit hATranslation hAFiltration hAFamilies hACartans hVogan in
 theorem frame (x) : ((H.family v o h).frame x).P = p.P := rfl
 
+omit hATranslation hAFiltration hAFamilies hACartans hVogan in
 theorem action_label (x) :
     (H.family v o h).ind x =
       H.label (Sections.source (b := b) (r := r) (f := f) (k := k) (L := c.problem) x) := rfl

@@ -16,29 +16,41 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-open SiegelRegistered (trim endpoint)
-open SiegelCriterion (empty)
-variable [LocalAssumptions (core D)]
-  (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
+open SiegelEndpoint (endpoint)
+variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
-attribute [local instance] SiegelRegistered.assumptions
-variable [LocalAssumptions (empty (scope b hAtlas t h F))]
+variable [hCharacterAction : Fact (LocalData.CharacterActionOn (scope b hAtlas t h F))]
+  [hPrimitive : Fact (LocalData.PrimitiveOn (scope b hAtlas t h F))]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn (scope b hAtlas t h F))]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn (scope b hAtlas t h F))]
+  [hClifford : Fact (LocalData.CliffordOn (scope b hAtlas t h F))]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn (scope b hAtlas t h F))]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn (scope b hAtlas t h F))]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn (scope b hAtlas t h F))]
+  [hATranslation : Fact (LocalData.ATranslationOn (scope b hAtlas t h F))]
+  [hAFiltration : Fact (LocalData.AFiltrationOn (scope b hAtlas t h F))]
+  [hAFamilies : Fact (LocalData.AFamiliesOn (scope b hAtlas t h F))]
+  [hACartans : Fact (LocalData.ACartansOn (scope b hAtlas t h F))]
+  [hVogan : Fact (LocalData.VoganOn (scope b hAtlas t h F))]
+  [hLinearModels : Fact (LocalData.LinearModelsOn (scope b hAtlas t h F))]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn (scope b hAtlas t h F))]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn (scope b hAtlas t h F))]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn (scope b hAtlas t h F))]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn (scope b hAtlas t h F))]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn (scope b hAtlas t h F))]
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn (scope b hAtlas t h F))]
 
-theorem Criteria.from_sources (a : Criteria F)
+theorem Criteria.from_sources
     (l : ∀ i, LeviSources (base b hAtlas t h F i) (F i).u ((forms b).covers i.p.tail)
       ((forms b).cycles i.p.tail))
     (s : ∀ i, SupportSources (base b hAtlas t h F i) (F i).u) :
-    let _ := a.assumptions b hAtlas t h F
-    Result b hAtlas t h F (Comparisons.of_sources b hAtlas t h F (a.compact b F) l s) := by
-  let _ := a.assumptions b hAtlas t h F
+    Result b hAtlas t h F (Comparisons.of_sources b hAtlas t h F l s) := by
   exact result b hAtlas t h F _
 
-theorem Criteria.from_family (a : Criteria F)
+theorem Criteria.from_family
     (l : ∀ i, RegisteredFamily (base b hAtlas t h F i) (F i).u ((forms b).covers i.p.tail)
       ((forms b).cycles i.p.tail)) :
-    let _ := a.assumptions b hAtlas t h F
-    Result b hAtlas t h F (Comparisons.of_family b hAtlas t h F (a.compact b F) l) := by
-  let _ := a.assumptions b hAtlas t h F
+    Result b hAtlas t h F (Comparisons.of_family b hAtlas t h F l) := by
   exact result b hAtlas t h F _
 
 end BMSZ.Theory.GoodIntegral.Actual

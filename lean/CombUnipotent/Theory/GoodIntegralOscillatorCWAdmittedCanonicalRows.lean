@@ -16,7 +16,6 @@ namespace OscillatorChoice.Rallis
 attribute [local instance] model_poly polynormable_quotient first_quotient
   StarExact.full_smul StarExact.full_t2 dk_compact dk_count dk_right dk_finite dk_open
 
-
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open StarExact.IntegralTests
 open ClassicalGroup.Family Analysis.OpenCell.Compact Diagonal.Forms
@@ -69,10 +68,11 @@ theorem TraceBounds.distributions (h : TraceBounds R)
   have q : BoundedCharacter R A := ⟨(hs A ha).1,h A (hs A ha).1 (hs A ha).2⟩
   exact ⟨q,canonical_distribution q⟩
 
-theorem support_of_canonical [LocalAssumptions D] (S : Set ClassicalGroup)
+theorem support_of_canonical
+    [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)] (S : Set ClassicalGroup)
     (h : ∀ R ∈ S, TraceBounds R)
     (r : ∀ R ∈ S, (canonical R).space ∈ D.characters R.G) :
-    LocalAssumptions (support S) :=
+    Fact (LocalData.CharacterIndependentOn (support S)) :=
   support_of_distributions (D := D) S fun R hR ↦ (h R hR).distributions (r R hR)
 
 theorem comparison_of_canonical (h : TraceBounds P.R)

@@ -51,7 +51,7 @@ theorem computed (a : p.Realizes S) (e : S.cycles = lines d (SquareRoot.orbit p)
   have q := GoodOrigin.columns a hd
   exact GoodOrigin.read u d hd (fun n ↦ (q n).le) (reduced d hd q) hu
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} {M : Models}
   (b : Catalog D M)
 
 theorem origin (t : Paint xs) (h : (b.stages.obj t).sig.dim ≤ 1)

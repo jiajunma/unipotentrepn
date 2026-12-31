@@ -3,34 +3,31 @@
 
 \begin{lemma}[Applying the distribution criteria on the selected flags]
   \label{lem:gi_actual_criteria}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.Criteria, BMSZ.Theory.GoodIntegral.Actual.Criteria.compact, BMSZ.Theory.GoodIntegral.Actual.Criteria.comparisons, BMSZ.Theory.GoodIntegral.Actual.Criteria.assumptions, BMSZ.Theory.GoodIntegral.Actual.Criteria.rallis, BMSZ.Theory.GoodIntegral.Actual.empty_lists}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.Criteria, BMSZ.Theory.GoodIntegral.Actual.Criteria.compact, BMSZ.Theory.GoodIntegral.Actual.Criteria.comparisons, BMSZ.Theory.GoodIntegral.Actual.Criteria.rallis}
   \leanok
-  \uses{lem:gi_actual_scope,thm:sg_criterion_ledger}
-  For each chosen flag give the compact-finite models of
-  Theorem~\ref{thm:sg_fourier_rallis} when the kind is $C^*$
-  and the size is two. In every other case give the data of
-  Theorem~\ref{thm:sg_criterion_ledger} for the normalized
-  scalar models on that flag. Both lists of external theories
-  in Lemma~\ref{lem:gi_actual_scope} may then have empty
-  Siegel entries.
+  \uses{lem:gi_actual_scope,thm:sg_criterion_ledger,lem:sg_registered_scope}
+  For each chosen flag one may use the compact-finite models
+  at the $C^*$ endpoint of size two and one of the conditions of
+  Theorem~\ref{thm:sg_criterion_ledger} for the other normalized
+  scalar models. This is a sufficient condition for the Rallis
+  comparison on those flags. Independently, the induced inputs
+  at every flag suffice for the remaining comparisons.
 \end{lemma}
 \begin{proof}
   \leanok
-  Every problem in the second list outside the exceptional case
-  comes from an index of the tower. Substitute this index and
-  use Theorem~\ref{thm:sg_criterion_ledger} to supply the
-  decomposition from the given data. The initial and exceptional
-  cases use no external Siegel problem. The two constructions
-  leave the original parabolic models and frames unchanged.
+  At the endpoint apply Lemma~\ref{lem:sg_registered_scope}.
+  At the other indices apply Theorem~\ref{thm:sg_criterion_ledger}
+  to that problem. For the remaining comparisons take the induced
+  inputs at each given index.
 \end{proof}
 
 \begin{theorem}[One comparison for all the characters]
   \label{thm:gi_distribution}
   \lean{BMSZ.Theory.GoodIntegral.Actual.Result, BMSZ.Theory.GoodIntegral.Actual.result, BMSZ.Theory.GoodIntegral.Actual.Criteria.main, BMSZ.Theory.GoodIntegral.Actual.Criteria.from_sources, BMSZ.Theory.GoodIntegral.Actual.Criteria.from_family}
   \leanok
-  \uses{lem:gi_actual_criteria,thm:wfac_sources,thm:gi_actual_main}
-  With the hypotheses of Lemma~\ref{lem:gi_actual_criteria},
-  use the two lists with empty Siegel entries.
+  \uses{lem:gi_actual_scope,prop:sg_registered_compared,thm:wfac_sources,thm:gi_actual_main}
+  Assume the local results on the two lists of
+  Lemma~\ref{lem:gi_actual_scope}.
   For each flag use either the target data of
   Theorem~\ref{thm:wfh_induced} or the local geometric data of
   Theorem~\ref{thm:wfac_sources}. The fixed plan has all the
@@ -41,7 +38,8 @@
 \end{theorem}
 \begin{proof}
   \leanok
-  Supply the comparisons by Lemma~\ref{lem:gi_actual_criteria}.
+  Take the induced inputs for the chosen flags. The Siegel
+  comparison on each is Proposition~\ref{prop:sg_registered_compared}.
   When using the local geometric data, apply
   Theorem~\ref{thm:wfac_sources} on the same flags. In the
   presence of matrix support, the single family of Levi
@@ -51,7 +49,6 @@
   Theorem~\ref{thm:gi_actual_main} with the resulting plan.
 \end{proof}
 
-This uses the compact and distributional input hypotheses, including
-the separation and length or generation criteria where specified.
-It makes no assertion here that these criteria hold for every
-principal series.
+The separate compact and distributional criteria remain
+sufficient tests for individual scalar realizations. The direct
+application uses the proved decomposition on the given family.

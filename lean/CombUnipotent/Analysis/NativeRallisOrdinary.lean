@@ -22,7 +22,7 @@ open BMSZ.Analysis.SectionTen.Moment Moment.Cycle.Stabilizer
 namespace Rows
 
 variable {s : Kind} {xs : DualPart} {q : Signs} {A U R : ClassicalGroup}
-  (Z : Rows s xs q A U R) [LocalAssumptions Z.support]
+  (Z : Rows s xs q A U R) [Fact (LocalData.CharacterIndependentOn Z.support)]
 
 theorem weak_comparison :
     let P := Z.normalizedProblem

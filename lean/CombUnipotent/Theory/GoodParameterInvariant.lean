@@ -17,7 +17,7 @@ open FamilyBounds
 open Analysis.SectionTen Annihilator
 
 namespace Catalog
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} {M : Models}
   (b : Catalog D M) (r : M.Registered) (k : Parameter)
   (cut : TwoSidedIdeal (b.stage k).R → Prop)
 
@@ -31,8 +31,8 @@ def Invariant (x : M.A) : Prop :=
       cut (Annihilator.ideal q.d)
 
 theorem invariant_iff (x : M.A) : b.Invariant r k cut x ↔ b.AtPoint r k cut x := by
-  let P := b.point k (E := D) (b.realForm k).registered
-  let A := b.adjoint k (E := D) (b.realForm k).registered
+  let P := b.point k (E := D)
+  let A := b.adjoint k (E := D)
   exact and_congr_right fun hi ↦ and_congr_right fun _ ↦ exists_congr fun q ↦
     and_congr (central P A (pfaffian_zero P (b.input k)) q hi) Iff.rfl
 

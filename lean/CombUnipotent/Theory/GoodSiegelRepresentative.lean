@@ -28,9 +28,27 @@ open GoodIntegral
 
 namespace GoodSiegel.Data
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered} (m : Data b r) (k : Parameter)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
 
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn D)] {M : Models}
+  {b : Catalog D M} {r : M.Registered}
+  (m : Data b r) (k : Parameter)
+
+omit hNormalizedCenter hInducedSupport hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels in
 set_option maxHeartbeats 1500000 in
 /-- An isomorphism of representations suffices. The plan, the predicted
 cycle, the row selected by the label and the final determinant exponent

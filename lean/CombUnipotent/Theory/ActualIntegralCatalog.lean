@@ -21,8 +21,15 @@ open _root_.ACResult _root_.ILS Orbit.MYD
 open GoodDifferential
 
 namespace Data
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered} (m : Data b r)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)] {M : Models}
+  {b : Catalog D M} {r : M.Registered}
+  (m : Data b r)
 open IntegralLabel
 attribute [local instance] Two.model_poly Analysis.CompletedTensor.polynormable
   Analysis.QuotientDual.polynormable_quotient
@@ -38,6 +45,7 @@ def ChartCycles (v : MarkedCycle) : Prop :=
         (c := (Catalog.category r m.groups.smooth).continuous_neg (Catalog.components r m.groups.smooth))
         (m.registered.plan.rep p.tail)) v
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem chart_cycles
     (h : GoodIntegral.Matched m.registered.plan (b.charts r) s z y v p e) :
     m.ChartCycles p e hd ((b.charts r).ac (x :: xs) s z y) := by
@@ -62,6 +70,7 @@ def FinalCycles : {ys : DualPart} → Paint ys → Fin 2 → MarkedCycle → Pro
           (IntegralLabel.signed (b.stages.obj p) e ((P.next p).quotient w I)) v)) ∧
     ∀ hd : 2 ≤ (b.stages.obj p).sig.dim, m.ChartCycles p e hd v
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem final_cycles {p : Paint xs} {e : Fin 2}
     (h : GoodIntegral.Matched m.registered.plan (b.charts r) s z y v p e) :
     m.FinalCycles p e ((b.charts r).ac xs s z y) := by
@@ -77,6 +86,7 @@ theorem final_cycles {p : Paint xs} {e : Fin 2}
     exact ⟨fun w ↦ ⟨(m.registered.plan.integral p w).1,
       IntegralLabel.quotient h d (b.covers p) (b.cycles p) w⟩,fun hd ↦ m.chart_cycles p e hd h⟩
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 /-- The very same painting and determinant used in the coefficient
 formula compute the stabilizer cycles, before invoking the count. -/
 theorem label_cycles (k : Parameter) (t : Labels k.xs k.s k.z) :
@@ -85,7 +95,7 @@ theorem label_cycles (k : Parameter) (t : Labels k.xs k.s k.z) :
     v = GoodPacket.prediction k.orbit k.z t ∧
       m.FinalCycles (GoodIntegral.source k.orbit k.z t) (GoodIntegral.twist k.z t) v := by
   have h := GoodIntegral.at_cycle m.packetModel.packet k.orbit k.z t
-  exact ⟨((m.groups.rows m.families).member k t).2.2,
+  exact ⟨(m.packetModel.packet.theorem_3_16_a k.orbit k.z t).cycle,
     m.final_cycles (s := k.s) (z := k.z) (y := GoodIntegral.label k m t)
       (v := (b.charts r).ac k.xs k.s k.z (GoodIntegral.label k m t)) h⟩
 

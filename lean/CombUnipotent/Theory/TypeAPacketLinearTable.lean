@@ -34,7 +34,7 @@ theorem checked : Checked (.linear B.problem) :=
 theorem parameters_of_point : Function.Bijective B.label :=
   B.problem.classification (F.wall.witness (F.geometry.classes F.rep) hf hd).some hc B.injective
 
-theorem table (D : LocalData) [LocalAssumptions D] :
+theorem table (D : LocalData) :
     Table21 (verified D) F.paper (some (Nat.card (Paint L))) :=
   .linear B.family (Or.inr (B.checked hf hd hc)) (Or.inr B.models)
 

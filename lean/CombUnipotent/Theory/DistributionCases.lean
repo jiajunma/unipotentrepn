@@ -19,7 +19,16 @@ open Counting.Continuation
 open scoped TensorProduct
 
 namespace Langlands
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] {xs : DualPart} {s : Kind}
     {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
     {u : AmbientInduction D C h z L}
 
@@ -49,6 +58,7 @@ inductive TraceCases (b : AmbientInduction D C h z L) : Prop where
         (fun x (y : {y // a.first y}) ↦ p.system.lies x y.val) M G)
       (k : ∀ x y, d.Model x y y)
 
+omit hNormalizedCenter hInducedSupport in
 theorem TraceCases.agreement (k : TraceCases u) (test : u.Tested) :
     CharacterAgreement u := by
   cases k with
@@ -61,7 +71,7 @@ theorem TraceCases.agreement (k : TraceCases u) (test : u.Tested) :
 
 /-- Mixed inputs are actual parabolic models on restriction, with
 the ordinary trace rule before any cut of the coherent spaces. -/
-structure Parabolics (D : LocalData) [LocalAssumptions D] (C : Charts T)
+structure Parabolics (D : LocalData) [Fact (LocalData.CliffordOn D)] (C : Charts T)
     (h : DualOrbit xs (root s)) (z : Signs) : Prop where
   outside : ¬Fits xs s z → Whole D (C.Unip xs s z) xs s z
   pure : Fits xs s z → OrbitInput xs (root s) → Full D (C.Unip xs s z) xs s z

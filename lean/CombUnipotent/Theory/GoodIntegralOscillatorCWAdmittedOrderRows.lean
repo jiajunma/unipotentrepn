@@ -16,7 +16,6 @@ namespace OscillatorChoice.Rallis
 attribute [local instance] model_poly polynormable_quotient first_quotient
   StarExact.full_smul StarExact.full_t2 dk_compact dk_count dk_right dk_finite dk_open
 
-
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open StarExact.IntegralTests
 open ClassicalGroup.Family Analysis.OpenCell.Compact Diagonal.Forms
@@ -44,10 +43,10 @@ theorem independent_of_order (χ : Distribution R)
   exact TraceDistribution.independent_on π a s e (classical χ)
     (fun i ↦ ⟨a i,h _ (a i) (s i)⟩) hi
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
 
 theorem support_of_distributions (S : Set ClassicalGroup)
-    (h : ∀ R ∈ S, distributionFamilies D R) : LocalAssumptions (support S) :=
+    (h : ∀ R ∈ S, distributionFamilies D R) : Fact (LocalData.CharacterIndependentOn (support S)) :=
   (support_iff S).mpr fun R hR ↦ independent_of_distributions (h R hR)
 
 theorem comparison_of_distributions (h : distributionFamilies D P.R)

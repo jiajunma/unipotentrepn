@@ -29,7 +29,8 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
 
 variable {X Y : Smooth (L.obj p.tail)}
 
-variable [LocalAssumptions D] (r : m.problem P ∈ D.siegel)
+variable [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
   (a : (L.obj p.tail).toClassicalGroup.CoverData)
   (e : (L.obj p.tail).cycles = lines a (SquareRoot.orbit p.tail))
   (hv : GoodDirections.Full (L.obj p.tail).toClassicalGroup (L.obj p.tail).dirs)
@@ -37,12 +38,12 @@ variable [LocalAssumptions D] (r : m.problem P ∈ D.siegel)
   (z : (L.obj p).toClassicalGroup.CoverData)
   (ez : (L.obj p).cycles = lines z (SquareRoot.orbit p))
 
-include r e hv hc
+include e hv hc
 
 theorem ChartsAt.principal (g : ChartsAt m P X) (q : Agreement m P X) (hx : Series p.tail X) :
     PrincipalAt (L.labels p) (L.labels p.tail) hd m.Z.family X := by
   have he := GoodDirections.exponentials _ a hv
-  have h := P.parabolic m.Z (LocalAssumptions.decomposition (m.problem P) r)
+  have h := P.parabolic m.Z (m.rallis P)
     (g.geometries m P q hx).charts
   exact parabolic_principal _ _ _ m.Z a e hx.theorem_10_9.1 he
     (GoodGrowth.sobolev hx he hc) (GoodGrowth.series hx) h
@@ -50,7 +51,7 @@ theorem ChartsAt.principal (g : ChartsAt m P X) (q : Agreement m P X) (hx : Seri
 theorem ChartsAt.principal_data (g : ChartsAt m P X) (q : Agreement m P X)
     (hx : Series p.tail X) :
     ∃ w : Witness X, m.Z.family.PrincipalData X.π w.pair (L.obj p.tail).cycle :=
-  g.principal m P r a e hv hc q hx
+  g.principal m P a e hv hc q hx
     (FamilyBounds.margins _ _ _ m.Z.family (L.predecessor p.tail)).2
 
 end BMSZ.Theory.WavefrontRow

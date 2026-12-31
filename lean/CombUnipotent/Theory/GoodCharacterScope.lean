@@ -20,29 +20,28 @@ open _root_.ACResult _root_.ILS Orbit.MYD
 def Geometric (S : Stage) : Prop :=
   ∃ (d : S.toClassicalGroup.CoverData) (xs : DualPart), S.cycles = lines d xs
 
-def expanded (D : LocalData) : LocalData := {D with
+abbrev expanded (D : LocalData) : LocalData := {D with
   cycleStages := {S | S ∈ D.cycleStages ∨ Geometric S} }
 
 variable {D : LocalData} {M : Models}
 
-instance expandedAssumptions [a : LocalAssumptions D] : LocalAssumptions (expanded D) where
-  __ := a
-  characterAction S hs := by
-    rcases hs with hs | ⟨d,xs,h⟩
-    · exact a.characterAction S hs
-    · exact law d xs h
+theorem expanded_character [a : Fact (LocalData.CharacterActionOn D)] :
+    Fact (LocalData.CharacterActionOn (expanded D)) := by
+  constructor
+  rintro S (hs | ⟨d,xs,h⟩)
+  · exact a.out S hs
+  exact law d xs h
 
-def catalog (b : Catalog D M) : Catalog (expanded D) M := fun s z h ↦
-  {b s z h with registered := (b s z h).registered}
+abbrev catalog (b : Catalog D M) : Catalog (expanded D) M := fun s z h ↦
+  (b s z h).reindex _
 
-variable [LocalAssumptions D] (b : Catalog D M) (r : M.Registered) (k : Parameter)
+variable (b : Catalog D M) (r : M.Registered) (k : Parameter)
 
 theorem stage : (catalog b).stage k = b.stage k := rfl
 
 theorem covered : (catalog b).stage k ∈ (expanded D).cycleStages :=
   Or.inr ⟨(b.realForm k).cover,bvCols k.xs (root k.s),rfl⟩
 
-omit [LocalAssumptions D] in
 theorem smoothness (h : b.Categories) : (catalog b).Categories := by
   intro s z v
   exact ⟨(h s z v).poly,(h s z v).count,(h s z v).complete,(h s z v).strong,

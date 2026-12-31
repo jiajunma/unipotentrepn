@@ -31,7 +31,8 @@ theorem out (p : Paint xs) : Position C (L.obj p) p.kind p.sign :=
 theorem src (p : Paint (x :: xs)) : Position C (L.obj p.tail) p.kind.dual p.tail.sign :=
   ⟨b.models p.tail,((L.labels p.tail).kind).trans p.dual,(L.labels p.tail).sign⟩
 
-theorem forms [LocalAssumptions D] (r : RegisteredPlan D L) : TowerForms r.plan C :=
+theorem forms [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+    [hPrimitive : Fact (LocalData.PrimitiveOn D)] (r : RegisteredPlan D L) : TowerForms r.plan C :=
   ⟨b.models,b.pairs⟩
 
 end Coordinates

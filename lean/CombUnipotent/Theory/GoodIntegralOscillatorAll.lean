@@ -19,7 +19,7 @@ namespace Actual
 open OscillatorChoice
 
 variable {D : LocalData} {M : Models} (b : Catalog D M)
-  [LocalAssumptions (core D)] (h : OscillatorChoice.Rallis.ClassicalInput)
+   (h : OscillatorChoice.Rallis.ClassicalInput)
   (i : Index (forms b).stages)
 
 open OscillatorChoice.SignatureData

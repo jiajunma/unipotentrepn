@@ -14,7 +14,10 @@ open Construction
 open Analysis.SectionTen.InductionStep Analysis.Positive Analysis.Symplectic
 open scoped ComplexConjugate
 
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)] {xs : DualPart} {s : Kind}
   {h : DualOrbit xs (root s)} {L : A.Linear} {z : Signs} {U V R S : Type}
 
 /-- A restriction model on the given type of full representations. -/
@@ -26,7 +29,7 @@ structure Sheet (D : LocalData) (U : Type) where
 abbrev Sheet.sub (r : Sheet D U) := r.model.sub
 
 def Sheet.system (r : Sheet D U) : Clifford U r.sub :=
-  IndexTwo.reindex r.member r.identify
+  IndexTwo.reindex (hClifford.out _ r.member) r.identify
 
 /-- Exactly the exceptional orthogonal case on pp. 88–89.
 The diagram of size zero is excluded. -/
@@ -38,7 +41,7 @@ theorem twoOrbits_iff :
 
 /-- In the positive very even orthogonal case only one of the two
 connected packets is used in the count. -/
-def Whole (D : LocalData) [LocalAssumptions D] (U : Type)
+def Whole (D : LocalData) [hClifford : Fact (LocalData.CliffordOn D)] (U : Type)
     (xs : DualPart) (s : Kind) (z : Signs) : Prop :=
   if TwoOrbits xs s then
     ∃ (r : Sheet D U) (d : r.system.Oriented), Connected D {y // d.first y} xs s z .I
@@ -51,12 +54,13 @@ theorem Full.empty (a : Full D U xs s z) (hn : ¬Fits xs s z) : IsEmpty U := by
   · exact a.empty a.valid.1 hk
   · obtain ⟨P,hP,⟨e⟩,hc⟩ := a
     have hi := hc.empty hc.valid.1 hk
-    exact ⟨fun x ↦ hi.false ((IndexTwo.reindex hP e).below x).choose⟩
+    exact ⟨fun x ↦ hi.false ((IndexTwo.reindex (hClifford.out _ hP) e).below x).choose⟩
 
 namespace Whole
 variable (a : Whole D U xs s z)
 include a
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem valid : DualOrbit xs (root s) ∧ Form xs s z := by
   unfold Whole at a
   split at a

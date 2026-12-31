@@ -1,4 +1,4 @@
-import CombUnipotent.LocalAssumptions
+import CombUnipotent.LocalData
 
 /-! # Local character expansions in place of the top induction formula -/
 
@@ -32,33 +32,31 @@ def withGerms : LocalData :=
 
 theorem no_induction_formula : (withGerms E S).topFamilies = ∅ := rfl
 
-theorem retained (a : LocalAssumptions (withGerms E S)) : LocalAssumptions (noTop E) where
-  __ := a
-  normalizedTrace p h := a.normalizedTrace p (.inl h)
-  asymptotics R h := a.asymptotics R (.inl h)
-
+/-- Restriction to the old requests and the selected charts is exact. -/
 theorem separate_iff :
-    LocalAssumptions (withGerms E S) ↔ LocalAssumptions (noTop E) ∧
+    LocalData.NormalizedTraceOn (withGerms E S) ∧ LocalData.AsymptoticsOn (withGerms E S) ↔
+    (LocalData.NormalizedTraceOn E ∧ LocalData.AsymptoticsOn E) ∧
       ∀ R ∈ S, R.Ordinary ∧ R.p.Formula := by
   constructor
-  · intro a
-    exact ⟨retained E S a,fun R h ↦ ⟨a.asymptotics R (.inr h),
-      a.normalizedTrace R.p (.inr (.selected R h))⟩⟩
-  rintro ⟨a,b⟩
-  refine {a with normalizedTrace := ?_, asymptotics := ?_}
+  · rintro ⟨ht,ha⟩
+    refine ⟨⟨?_, fun R h ↦ ha R (.inl h)⟩, fun R h ↦
+      ⟨ha R (.inr h), ht R.p (.inr (.selected R h))⟩⟩
+    exact fun p h ↦ ht p (.inl h)
+  rintro ⟨⟨ht,ha⟩,b⟩
+  constructor
   · intro L G _ _ p h
     rcases h with h|h
-    · exact a.normalizedTrace p h
+    · exact ht p h
     cases h with
     | selected R hR => exact (b R hR).2
   rintro R (h|h)
-  · exact a.asymptotics R h
+  · exact ha R h
   exact (b R h).1
 
-theorem restore (a : LocalAssumptions (withGerms E S)) (w : Covers E S) :
-    LocalAssumptions E := by
-  obtain ⟨d,b⟩ := (separate_iff E S).mp a
-  refine {d with topWavefront := ?_}
+theorem restore (t : LocalData.NormalizedTraceOn (withGerms E S))
+    (a : LocalData.AsymptoticsOn (withGerms E S)) (w : Covers E S) :
+    LocalData.TopWavefrontOn E := by
+  have b := ((separate_iff E S).mp ⟨t,a⟩).2
   intro J h
   obtain ⟨R,hR,rfl,g⟩ := w J h
   exact R.equation g.positive g.dimension g.columns (b R hR).2 g.models (b R hR).1

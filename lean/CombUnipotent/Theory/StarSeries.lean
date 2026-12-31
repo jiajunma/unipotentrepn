@@ -69,7 +69,10 @@ theorem diagram (t : Labels xs s z) :
   change forget (C.ac xs s z (m.parameter h hq z t)) = _
   rw [(m.entry h hq z t).cycle,forget_putMarks]
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
 
 theorem theorem_3_16 (a : Full D (C.Unip xs s z) xs s z) :
     C.Classification xs s z (m.lift h hq z) (fun t ↦ putMarks (starEquiv h hq z t).val) ∧

@@ -23,8 +23,12 @@ open GoodDifferential GoodParabolic
 
 open GoodCoinvariant GoodParameter
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered} (m : GoodParabolic.Data b r)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] {M : Models}
+  {b : Catalog D M} {r : M.Registered}
+  (m : GoodParabolic.Data b r)
   {xs : DualPart} {x : ℕ} (p : Paint (x :: xs)) (hd : 2 ≤ (b.stages.obj p).sig.dim)
 
 def PacketComparison (q : m.DoubledChart p hd) : Prop :=

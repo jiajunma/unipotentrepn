@@ -17,7 +17,6 @@ namespace OscillatorChoice.Rallis
 attribute [local instance] model_poly polynormable_quotient first_quotient
   StarExact.full_smul StarExact.full_t2 dk_compact dk_count dk_right dk_finite dk_open
 
-
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open StarExact.IntegralTests
 open ClassicalGroup.Family Analysis.OpenCell.Compact Diagonal.Forms
@@ -30,7 +29,8 @@ open WavefrontRow.Incidence.Germs (action)
 open Moment
 open SiegelFrobenius SiegelResidual
 open Family.SiegelFactors
-variable {D : LocalData} [LocalAssumptions D] (P : SiegelProblem)
+variable {D : LocalData}
+    [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)] (P : SiegelProblem)
   (m : LiftMultiplicity P.R) (r : characters P.R ∈ D.characters P.R.G)
   (h : SiegelLength.Bounds P)
 
@@ -49,6 +49,8 @@ theorem lower_tests (hc : P.s = .Cstar) :
 theorem of_characters (r : characters P.R ∈ D.characters P.R.G)
     (h : SiegelLength.Bounds P) : P.Rallis :=
   rallis P r h (lower_tests P)
+
+variable [hRegularTrace : Fact (LocalData.RegularTraceOn D)]
 
 theorem of_ordinary (χ : Distribution P.R)
     (j : (classical χ).space ∈ D.characters P.R.G)

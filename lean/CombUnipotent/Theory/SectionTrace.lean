@@ -18,7 +18,8 @@ open Counting.Continuation
 open scoped TensorProduct
 
 namespace Langlands
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData}
+    [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)] {xs : DualPart} {s : Kind}
     {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
     {P : WallProduct} {q : Standards P} {e : EvaluationData q}
     {G M R S : Type} [Group G] [Group M]
@@ -45,7 +46,7 @@ theorem by_iso (o : d.Ordinary x y) (proj : d.reading.project = LinearMap.id)
   rw [CharacterSpace.Reading.trace,proj,LinearMap.id_apply]
   exact CharacterSpace.trace_match d.hx d.reading.closed (d.reading.member _ (u.cw _)) o.cw m
 
-omit [LocalAssumptions D] in
+omit hCharacterAdditive in
 theorem direct (o : d.Ordinary x y) (proj : d.reading.project = LinearMap.id)
     (eq : pull d.reading.subgroup (T.rep s z (u.ind (x,v))) = o.Y) :
     d.Model x v y := by

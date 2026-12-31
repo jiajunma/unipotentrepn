@@ -16,7 +16,15 @@ open scoped ComplexConjugate
 open _root_.ILS FinalTwist MeasureTheory
 open Analysis.StarExact Analysis.QuotientDual Topology
 
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)] {xs : DualPart} {s : Kind}
   {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
 open PacketWeight
 open Counting.Continuation
@@ -51,6 +59,7 @@ inductive CharacterAgreement (b : AmbientInduction D C h z L) : Prop where
 namespace CharacterAgreement
 variable (g : ConstructionModel D C) (e : b.Tested) (k : CharacterAgreement b)
 
+omit hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels in
 include g k in
 theorem reduce : ReductionIdentity b.bad z (b.multiplicity e) := by
   cases k with

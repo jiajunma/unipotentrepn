@@ -27,7 +27,16 @@ theorem Representatives.conclusions {U : Type} {π : U → Action G}
   obtain ⟨e,f⟩ := r.count_and_form (congrArg some hc.symm) hu
   exact ⟨Finite.of_equiv U r.equivalence,(Option.some.inj e).symm,f⟩
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData}
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
 
 theorem Row.count_and_form (w : Row D P n) :
     Finite (Classes P) ∧ Nat.card (Classes P) = n ∧ ∀ X, P X → Unitarizable X := by
@@ -41,7 +50,7 @@ theorem Row.count_and_form (w : Row D P n) :
     have : Finite (C.data.Packet (cv,pq) xs) := @Finite.of_fintype _ E.problem.model.irreds
     exact (typeA a d (C.deck (cv,pq)) xs).conclusions
       (Finite.of_equiv _ (C.classes _ _).symm) eq hu
-  | @other T S C s z u h Q H _ B K cw chart A r g m hk a =>
+  | @other _ _ _ T S C s z u h Q H _ B K cw chart A r g m hk a =>
     obtain ⟨⟨e⟩,_,hu⟩ := chart.classification A r g m hk
     exact (Paper.other a r K).conclusions (Finite.of_equiv _ e)
       ((Nat.card_congr e).symm.trans (Construction.count_spec h z).symm) hu

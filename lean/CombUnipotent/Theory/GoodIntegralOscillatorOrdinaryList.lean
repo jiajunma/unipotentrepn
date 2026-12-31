@@ -21,7 +21,6 @@ namespace Actual
 open OscillatorChoice OscillatorChoice.SignatureData OscillatorChoice.Rallis
 open ClassicalGroup.Family ClassicalGroup.Family.SiegelFactors
 variable {D : LocalData} {M : Models} (b : Catalog D M)
-  [LocalAssumptions (core D)]
 
 /-- The smaller list contains only full theta finiteness and Howe
 uniqueness on the original normalized pairs. -/

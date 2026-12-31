@@ -13,12 +13,12 @@ open scoped Classical ComplexConjugate
 
 open Analysis.SectionTen InducedUnitary
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} {M : Models}
   (b : Catalog D M) (k : Key)
 
 /-- There is no sign or system of representatives in the ideal of (2.2). -/
 def core : TwoSidedIdeal (model b k).R :=
-  (model b k).F.core (LocalAssumptions.duflo _ (model b k).registered) (neutral b k)
+  (model b k).F.core (model b k).duflo (neutral b k)
 
 def pull (X : Action (M.G k.s k.z)) :=
   (operators X).comp (model b k).chart.toMonoidHom
@@ -32,7 +32,7 @@ def intrinsic (X : Action (M.G k.s k.z)) : Prop :=
 variable (r : M.Registered) (f : Key → Bool)
 
 theorem stable_eq : stable b r f k = core b k := by
-  let d : TypeAPacket.Duflo (model b k).R := LocalAssumptions.duflo _ (model b k).registered
+  let d : TypeAPacket.Duflo (model b k).R := (model b k).duflo
   change (model b k).F.core d (character b k (f k)) = (model b k).F.core d (neutral b k)
   unfold character
   split

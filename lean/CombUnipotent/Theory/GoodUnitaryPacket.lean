@@ -33,7 +33,17 @@ theorem Registered.blocks (B : Registered D C xs cv pq) :
   rw [B.orbit,B.cover] at h
   exact h
 
-variable [LocalAssumptions D]
+variable [hUnitaryTensors : Fact (LocalData.UnitaryTensorsOn D)]
+  [hUnitaryOrigin : Fact (LocalData.UnitaryOriginOn D)]
+  [hUnitaryPrimitive : Fact (LocalData.UnitaryPrimitiveOn D)]
+  [hUnitaryFair : Fact (LocalData.UnitaryFairOn D)]
+  [hUnitaryDuality : Fact (LocalData.UnitaryDualityOn D)]
+  [hUnitaryTheta : Fact (LocalData.UnitaryThetaOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hTopCells : Fact (LocalData.TopCellsOn D)] [hLands : Fact (LocalData.LandsOn D)]
+  [hBarbasch : Fact (LocalData.BarbaschOn D)]
   (hc : C ∈ D.unitaryLifts) (hm : C.M ∈ D.unitarySystems)
   (hP : A.Problem.unitary P ∈ D.typeA) (same : P.model.U = C.Packet (cv,pq) xs)
 
@@ -48,6 +58,8 @@ theorem Registered.unitary (B : Registered D C xs cv pq) :
 
 include hP same
 
+omit hUnitaryTensors hUnitaryOrigin hUnitaryPrimitive hUnitaryFair hUnitaryDuality hUnitaryTheta
+  hTopCells hLands hBarbasch in
 theorem support :
     Nonempty (C.Packet (cv,pq) xs) ↔ Paired xs (required cv xs) ∧
       (halfOther xs (required cv xs)).sum +
@@ -55,12 +67,16 @@ theorem support :
   rw [← same]
   exact A.Unitary.signature_support hP
 
+omit hUnitaryTensors hUnitaryOrigin hUnitaryPrimitive hUnitaryFair hUnitaryDuality hUnitaryTheta
+  hTopCells hLands hBarbasch in
 theorem eligible (x : C.Packet (cv,pq) xs) :
     ∃ g b, Split xs (required cv xs) g b ∧
       b.sum + DualPart.Iteration.evenRowSum g ≤ min pq.1 pq.2 := by
   obtain ⟨hp,hl⟩ := (support hP same).mp ⟨x⟩
   exact ⟨_,_,hp.split hs,hl⟩
 
+omit hUnitaryTensors hUnitaryOrigin hUnitaryPrimitive hUnitaryFair hUnitaryDuality hUnitaryTheta
+  hTopCells hLands hBarbasch in
 theorem empty_of_invalid
     (h : ∀ g b, Split xs (required cv xs) g b →
       min pq.1 pq.2 < b.sum + DualPart.Iteration.evenRowSum g) :
@@ -70,7 +86,8 @@ theorem empty_of_invalid
   obtain ⟨g,b,s,hl⟩ := eligible hP same x
   exact (h g b s).not_ge hl
 
-omit hP same in
+omit hP same hUnitaryTensors hUnitaryOrigin hUnitaryPrimitive hUnitaryFair hUnitaryDuality
+  hUnitaryTheta hTopCells hLands hBarbasch in
 theorem cover_odd_empty {P' : A.Unitary hs true pq}
     (hP' : A.Problem.unitary P' ∈ D.typeA) (same' : P'.model.U = C.Packet (true,pq) xs)
     (ho : xs.sum % 2 = 1) : IsEmpty (C.Packet (true,pq) xs) :=

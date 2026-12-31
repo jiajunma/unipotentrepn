@@ -17,12 +17,14 @@ open UnitaryLift (ShortExact)
 namespace CharacterSpace
 
 variable {G M I J : Type} [Group G] [Group M] {X : CharacterSpace G}
-    {Y : CharacterSpace M} {D : LocalData} [LocalAssumptions D]
+    {Y : CharacterSpace M} {D : LocalData}
+    [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
     {π : I → Action G} {σ : J → Action M} {w v : I →₀ ℕ} {A : Action G}
 
 namespace Filtration
 
-omit [LocalAssumptions D] in
+omit hCharacterIndependent hCharacterAdditive in
 theorem null_of_zero (h : X.Filtration π A w) (hw : w = 0) : Subsingleton A.V := by
   cases h with
   | zero _ h => exact h
@@ -30,7 +32,7 @@ theorem null_of_zero (h : X.Filtration π A w) (hw : w = 0) : Subsingleton A.V :
     have := DFunLike.congr_fun hw j
     simp at this
 
-omit [LocalAssumptions D] in
+omit hCharacterIndependent hCharacterAdditive in
 theorem matched {i : I} (h : X.Filtration π A w) (hw : w = Finsupp.single i 1) :
     Nonempty (Action.Match (π i) A) := by
   cases h with
@@ -55,7 +57,7 @@ theorem extension {b : X.Block I} {U Y : Action G} {n : I →₀ ℕ}
     rw [map_add]
     change X.record b.π _ = X.record b.π _ + X.record b.π _
     rw [← whole.character hx,← sub.character hx,← quot.character hx]
-    exact (LocalAssumptions.characterAdditive X hx).2 _ sub.member _ whole.member _ quot.member e
+    exact (hCharacterAdditive.out X hx).2 _ sub.member _ whole.member _ quot.member e
   ext i
   have hi := DFunLike.congr_fun (b.injective hx hc) i
   simp only [complexify_apply,add_apply] at hi ⊢

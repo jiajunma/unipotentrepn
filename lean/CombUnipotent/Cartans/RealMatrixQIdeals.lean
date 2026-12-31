@@ -15,7 +15,6 @@ open Theory Theory.Central Analysis.SectionTen
 open Construction
 variable {D : LocalData} {S : InductionStep.Stage} (P : Parameters D S)
 
-variable [LocalAssumptions D]
 
 theorem exchange_left : (exchange P).left = P.right := rfl
 

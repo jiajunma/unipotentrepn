@@ -206,7 +206,7 @@ open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 
 section Application
 
-variable {D : LocalData} {M : Models} [LocalAssumptions D] (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M)
     (r : M.Registered) (k : Parameter)
 
 /-- Only one simple enveloping-algebra submodule in the smooth space is
@@ -216,12 +216,12 @@ def HasSeed : Prop :=
     (M.tower r.stable).Irr k.s k.z x → ∃ v, Seed q.d v
 
 def bound (A : Symbols (b.stage k).R) : TwoSidedIdeal (b.stage k).R → Prop :=
-  A.cut (LocalAssumptions.duflo _ (b.realForm k).registered) (b.character k)
+  A.cut (b.realForm k).duflo (b.character k)
 
 theorem geometry (A : Symbols (b.stage k).R) (h : HasSeed b r k) :
     b.Geometry r k (bound b k A) := by
   intro x q hi _ hc
-  refine A.action_iff (LocalAssumptions.duflo _ (b.realForm k).registered)
+  refine A.action_iff (b.realForm k).duflo
     (b.character k) hi.2 q.continuous ((TypeAPacket.over_iff _ _).mpr hc) ?_ (h x q hi)
   have := q.poly
   have : SeparatingDual ℂ ((M.tower r.stable).rep k.s k.z x).V := Analysis.SectionTen.Moment.separating
@@ -234,17 +234,17 @@ end Application
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b) (k : Parameter)
 
-structure EvaluationData [LocalAssumptions (core (basic b))] where
+structure EvaluationData where
   symbols : Symbols ((forms (plain b)).stage k).R
   seed : HasSeed (forms (plain b)) (registered (plain b) hAtlas) k
   evaluate : BoundaryData k ((forms (plain b)).Point (registered (plain b) hAtlas) k
     (bound (forms (plain b)) k symbols))
 
-abbrev Evaluations := ∀ [LocalAssumptions (core (basic b))], EvaluationData b hAtlas k
+abbrev Evaluations := EvaluationData b hAtlas k
 
-def atWall (g : Evaluations b hAtlas k) : WallAt b hAtlas k := by
-  intro z
-  exact ⟨bound (forms (plain b)) k g.symbols,
-    geometry _ _ _ g.symbols g.seed,g.evaluate⟩
+def atWall (g : Evaluations b hAtlas k) : WallAt b hAtlas k :=
+  ⟨bound (forms (plain b)) k g.symbols,
+    geometry (forms (plain b)) (registered (plain b) hAtlas) k
+      g.symbols g.seed, g.evaluate⟩
 
 end BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge

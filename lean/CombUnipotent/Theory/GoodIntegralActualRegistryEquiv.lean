@@ -1,6 +1,6 @@
 import CombUnipotent.Theory.GoodIntegralActualRegistry
 
-/-! # The combined assumptions are exactly the core and the three lists on the chosen flags -/
+/-! # Independence on the original and doubled groups -/
 
 noncomputable section
 
@@ -18,58 +18,50 @@ variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoi
 open GoodIntegral.OscillatorChoice.Rallis.CW
 
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (c : CycleDataAt b hAtlas t h)
-variable [a : LocalAssumptions (core D)]
 
-theorem without_factors (z : LocalAssumptions (onFlags b hAtlas t h c)) :
-    LocalAssumptions (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b))) where
-  __ := z
-  characterIndependent _ e := z.characterIndependent _ (.inl e)
-  characterAdditive _ e := z.characterAdditive _ (.inl e)
-  familySchmidVilonen := vacant.familySchmidVilonen
-  topWavefront := vacant.topWavefront
+/-- On the chosen flags the two family tests run over exactly the
+histories and filtrations used for the induced sections. -/
+theorem on_flags_iff :
+    LocalData.FamilySchmidVilonenOn (onFlags b hAtlas t h c) ∧
+    LocalData.TopWavefrontOn (onFlags b hAtlas t h c) ↔
+    ∀ (z : Available b hAtlas t h (actualChoices b))
+      (f : GoodAt b hAtlas t h (actualChoices b) z),
+      let J := onSections b hAtlas t h (actualChoices b) c z f
+      J.SchmidVilonen ∧ WavefrontEquation J :=
+  family_iff b hAtlas t h (actualChoices b) c
 
-theorem at_series (z : LocalAssumptions (onFlags b hAtlas t h c)) :
-    LocalAssumptions (principalList b) := by
-  rw [onFlags,Images.Ordinary.onAmbients_iff] at z
+/-- The two stage predicates have exactly their original scope. The
+family predicates use the chosen sections. The catalog hypotheses
+are supplied separately on their original domains. -/
+theorem single_iff :
+    LocalData.PrimitiveOn (combinedList b hAtlas t h c) ∧
+    LocalData.SmoothVectorsOn (combinedList b hAtlas t h c) ∧
+    LocalData.FamilySchmidVilonenOn (combinedList b hAtlas t h c) ∧
+    LocalData.TopWavefrontOn (combinedList b hAtlas t h c) ↔
+    LocalData.PrimitiveOn (scope b hAtlas t h (actualChoices b)) ∧
+    LocalData.SmoothVectorsOn (scope b hAtlas t h (actualChoices b)) ∧
+    LocalData.FamilySchmidVilonenOn (familyList b hAtlas t h (actualChoices b) c) ∧
+    LocalData.TopWavefrontOn (familyList b hAtlas t h (actualChoices b) c) :=
+  Iff.rfl
+
+/-- Extra ambient characters for the optional principal series comparison. -/
+abbrev onDoubledGroups := Images.Ordinary.onAmbients
+  { onFlags b hAtlas t h c with principalGroups := doubledDomain b }
+
+theorem at_series (z : LocalData.CharacterIndependentOn (onDoubledGroups b hAtlas t h c)) :
+    LocalData.CharacterIndependentOn (principalList b) := by
+  rw [onDoubledGroups, Images.Ordinary.onAmbients_iff] at z
   exact (principal_pair_iff b).mpr fun i ↦ z.2 _ ⟨i,rfl⟩
 
-theorem at_characters (z : LocalAssumptions (onFlags b hAtlas t h c)) :
-    LocalAssumptions (familyList b hAtlas t h (actualChoices b) c) where
-  __ := vacant
-  familySchmidVilonen := z.familySchmidVilonen
-  topWavefront := z.topWavefront
-
-theorem on_flags_iff :
-    LocalAssumptions (onFlags b hAtlas t h c) ↔
-    LocalAssumptions (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b))) ∧
-    LocalAssumptions (principalList b) ∧
-    LocalAssumptions (familyList b hAtlas t h (actualChoices b) c) := by
-  refine ⟨fun z ↦ ⟨without_factors b hAtlas t h c z,at_series b hAtlas t h c z,
-    at_characters b hAtlas t h c z⟩,?_⟩
-  rintro ⟨s,p,d⟩
-  rw [onFlags,Images.Ordinary.onAmbients_iff]
-  refine ⟨{ s with
-    familySchmidVilonen := d.familySchmidVilonen
-    topWavefront := d.topWavefront },?_⟩
-  rintro _ ⟨i,rfl⟩
-  exact (principal_pair_iff b).mp p i
-
-omit a in
-theorem single_iff :
-    LocalAssumptions (combinedList b hAtlas t h c) ↔
-      ∃ k : LocalAssumptions (core D),
-      letI := k
-      LocalAssumptions (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b))) ∧
-      LocalAssumptions (principalList b) ∧
-      LocalAssumptions (familyList b hAtlas t h (actualChoices b) c) := by
+theorem on_doubled_groups_iff :
+    LocalData.CharacterIndependentOn (onDoubledGroups b hAtlas t h c) ↔
+      LocalData.CharacterIndependentOn D ∧ LocalData.CharacterIndependentOn (principalList b) := by
+  rw [onDoubledGroups, Images.Ordinary.onAmbients_iff, principal_pair_iff]
   constructor
-  · intro z
-    let k := combined_core b hAtlas t h c z
-    refine ⟨k,(on_flags_iff b hAtlas t h c).mp ?_⟩
-    rwa [← combined_eq]
-  rintro ⟨k,H⟩
-  let _ := k
-  rw [combined_eq]
-  exact (on_flags_iff b hAtlas t h c).mpr H
+  · exact fun z ↦ ⟨z.1, fun i ↦ z.2 _ ⟨i,rfl⟩⟩
+  rintro ⟨a,p⟩
+  refine ⟨a,?_⟩
+  rintro _ ⟨i,rfl⟩
+  exact p i
 
 end BMSZ.Theory.GoodIntegral.Actual

@@ -20,7 +20,8 @@ variable {S A : Stage} {D : LocalData} {L : Stages}
 
 namespace RegisteredPlan
 
-variable [LocalAssumptions D] (m : RegisteredPlan D L) (p : Paint (x :: xs))
+variable [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] (m : RegisteredPlan D L) (p : Paint (x :: xs))
 
 /-- This uses the specific step chosen by LiftPlan.next. A registered
 plan provides the actual input character of its selected entry. -/

@@ -17,7 +17,9 @@ open scoped ComplexConjugate
 namespace Paper
 variable {G U V : Type} [Group G] {P : Action G → Prop} {π : U → Action G}
     {T : Tower} {s : Kind} {z : Signs} {S : Stage} {C : Charts T} {p : Position C S s z}
-    {K : Set S.R} {D : LocalData} [LocalAssumptions D] {cw : Set (Action (T.G s z))}
+    {K : Set S.R} {D : LocalData} [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)] {cw : Set (Action (T.G s z))}
 
 theorem Representatives.reindex (r : Representatives P π) (e : V ≃ U)
     (f : V → Action G) (h : ∀ x, π (e x) = f x) : Representatives P f where
@@ -31,7 +33,7 @@ theorem Representatives.reindex (r : Representatives P π) (e : V ≃ U)
     rw [← h,← h] at m
     exact e.injective (r.separate _ _ m)
 
-omit [LocalAssumptions D] in
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem Atlas.same (q : Atlas T s z cw) {a b : T.A} (ha : T.Irr s z a) (hb : b ∈ T.cw s z)
     (m : Nonempty (Action.Match (T.rep s z a) (T.rep s z b))) : a = b :=
   q.separate _ _ ha ⟨hb,TypeAPacket.matched_simple m.some ha.2⟩ m

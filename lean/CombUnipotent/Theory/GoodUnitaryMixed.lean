@@ -28,7 +28,17 @@ structure Mixed (C : Data) (J : A.Reduction) where
     Normalized linear (C.M.rep (smaller J) (Equiv.cast same v).val)
       (C.M.rep (larger J) (large u).val)
 
-variable {D : LocalData} [LocalAssumptions D] {C : Data} {J : A.Reduction}
+variable {D : LocalData} [hUnitaryTensors : Fact (LocalData.UnitaryTensorsOn D)]
+  [hUnitaryOrigin : Fact (LocalData.UnitaryOriginOn D)]
+  [hUnitaryPrimitive : Fact (LocalData.UnitaryPrimitiveOn D)]
+  [hUnitaryFair : Fact (LocalData.UnitaryFairOn D)]
+  [hUnitaryDuality : Fact (LocalData.UnitaryDualityOn D)]
+  [hUnitaryTheta : Fact (LocalData.UnitaryThetaOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hTopCells : Fact (LocalData.TopCellsOn D)] [hLands : Fact (LocalData.LandsOn D)]
+  [hBarbasch : Fact (LocalData.BarbaschOn D)] {C : Data} {J : A.Reduction}
   (M : Mixed C J) (hc : C ∈ D.unitaryLifts) (hm : C.M ∈ D.unitarySystems)
   (hj : J ∈ D.reductions) (hf : A.Problem.unitary J.full ∈ D.typeA)
   (hg : A.Problem.unitary J.good ∈ D.typeA)

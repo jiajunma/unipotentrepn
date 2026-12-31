@@ -21,7 +21,18 @@ variable {S : Stage} {T : Tower} {C : Charts T} {s : Kind} {z : Signs}
     {u : Position C S s z} {a b c : T.A}
 
 open Central
-variable {D : LocalData} [LocalAssumptions D] {Y : Type}
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)] {Y : Type}
     {h : DualOrbit S.rows (root .D)} {v : Position C S .D z}
     {ρ : Y → Action (SpecialGroup S)} {P : Central.Parameters D S}
 

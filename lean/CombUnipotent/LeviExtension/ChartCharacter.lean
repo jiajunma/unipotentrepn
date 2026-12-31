@@ -33,7 +33,9 @@ variable {A U R : ClassicalGroup} {s : Kind} {xs : DualPart} {q : Orbit.Signs}
 
   (d : TraceTests u) (p : WavefrontRow.Pair Z u π Y.τ)
 
-variable {D : LocalData} [LocalAssumptions D] (V : VectorSection u ψ π Y)
+variable {D : LocalData} [hAsymptotics : Fact (LocalData.AsymptoticsOn D)]
+  [hNuclearTrace : Fact (LocalData.NuclearTraceOn D)]
+  [hKernelExpansion : Fact (LocalData.KernelExpansionOn D)] (V : VectorSection u ψ π Y)
 
 /-- Fix the actions before applying single-group asymptotics. The
 parabolic has just the one normalized model built from this character. -/
@@ -53,6 +55,6 @@ theorem chart_top (h : Setup s xs q) (t : TraceInputs r hψ a d D V)
     WavefrontEquation (WavefrontRow.model Z u p) :=
   (chart_character r hψ d p).equation (ranges u h).1 (middle_dimension u h)
     (ranges u h).2 (chart_formula r hψ a d V t) (fun x ↦ ⟨x,rfl⟩)
-    (LocalAssumptions.asymptotics _ g)
+    (hAsymptotics.out _ g)
 
 end BMSZ.Theory.LeviExtension

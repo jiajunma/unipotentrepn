@@ -21,14 +21,36 @@ def induces (s : Kind) {q : Bool} {xs : DualPart} {G H : Type} [_root_.Group G] 
 
 namespace Bundle
 open Verified
-variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
+attribute [local instance] TypeAPacket.liftATranslation TypeAPacket.liftAFiltration
+  TypeAPacket.liftAFamilies TypeAPacket.liftACartans
+  TypeAPacket.liftVogan TypeAPacket.liftLinearModels
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] {M : Models} {b : Catalog D M}
   {r : M.Registered} {f : Key → Bool} {k : Key} {L : A.Linear}
+
   {F : TypeAPacket.Linear.Family L} {c : TypeAPacket.Linear.Segments F} {p : Flag b k}
   (H : Bundle b r f k c p)
   (v : b.Realized r) (o : Second b r f k (scope b r)) (h : OnGroup b k)
   (t : (H.family v o h).Registered)
   (m : Langlands.BlockData.Models (H.family v o h).ambient)
 
+omit hNormalizedCenter hInducedSupport hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels hCharacterIndependent
+  hCharacterAdditive hNormalizedTrace in
 theorem from_segment (x : Paints k) :
     induces k.s (c.induced (H.paint x))
       (M.rep k.s (reduced k.xs k.s k.z) (v.label (reducedParameter k p.fits) x.2))

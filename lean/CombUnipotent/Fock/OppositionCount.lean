@@ -14,7 +14,15 @@ open BMSZ.TypeA BMSZ.Orbit BMSZ.TypeA.Induction UnitaryLift
 
 namespace Context
 
-variable {D : LocalData} [LocalAssumptions D] {C : Data} (S : Context C)
+variable {D : LocalData} [hUnitaryTensors : Fact (LocalData.UnitaryTensorsOn D)]
+  [hUnitaryOrigin : Fact (LocalData.UnitaryOriginOn D)]
+  [hUnitaryPrimitive : Fact (LocalData.UnitaryPrimitiveOn D)]
+  [hUnitaryFair : Fact (LocalData.UnitaryFairOn D)]
+  [hUnitaryDuality : Fact (LocalData.UnitaryDualityOn D)]
+  [hUnitaryTheta : Fact (LocalData.UnitaryThetaOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)] {C : Data} (S : Context C)
     (h : C ∈ D.unitaryLifts) (hM : C.M ∈ D.unitarySystems)
     {xs : DualPart} {hs : xs.SortedGE} {cv : Bool} {pq : Signs}
     {P : A.Unitary hs cv pq} (hP : A.Problem.unitary P ∈ D.typeA)

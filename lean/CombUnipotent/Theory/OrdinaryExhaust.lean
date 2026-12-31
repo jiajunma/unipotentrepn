@@ -65,7 +65,10 @@ def lift (t : Labels xs s z) : C.Unip xs s z :=
 
 theorem formula (t : Labels xs s z) : (m.lift h hr z t).val = r.parameter h hr z t := rfl
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
 
 theorem theorem_3_16 (hs : T.SourceUnique) (a : Full D (C.Unip xs s z) xs s z) :
     C.Classification xs s z (m.lift h hr z) (prediction h hr z) :=

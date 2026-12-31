@@ -18,7 +18,9 @@ open UnitaryLift (ShortExact)
 namespace CharacterSpace
 
 variable {G M I J : Type} [Group G] [Group M] {X : CharacterSpace G}
-    {Y : CharacterSpace M} {D : LocalData} [LocalAssumptions D]
+    {Y : CharacterSpace M} {D : LocalData}
+    [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
     {π : I → Action G} {σ : J → Action M} {w v : I →₀ ℕ} {A : Action G}
 
 variable {r : X.Block I} {c : FineExterior.Family X}
@@ -39,15 +41,15 @@ namespace Principal
 
 variable (p : Principal c r A)
 
-omit [LocalAssumptions D] in
+omit hCharacterIndependent hCharacterAdditive in
 theorem finite : c.Admissible p.full := p.picture.one.1
 
-omit [LocalAssumptions D] in
+omit hCharacterIndependent hCharacterAdditive in
 theorem one : c.degree p.full = 1 := p.picture.one.2
 
 def carries (j : I) : Prop := j ∈ p.total.support ∧ 0 < c.degree (r.π j)
 
-omit [LocalAssumptions D] in
+omit hCharacterIndependent hCharacterAdditive in
 theorem unique {i j : I} (hi : p.carries i) (hj : p.carries j) : i = j := by
   by_contra h
   let m (l : I) := p.total l * c.degree (r.π l)

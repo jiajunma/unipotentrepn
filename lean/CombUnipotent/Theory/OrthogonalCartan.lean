@@ -59,8 +59,9 @@ theorem vogan (p : Separates v d hs z) (i : J) :
     (z i).series.Vogan (SplitVogan.cartan s (nb xs s)) (FineVogan.geometricLabel z) :=
   FineVogan.geometric_vogan z ((separation_iff v d hs z).mpr p) i
 
-theorem registered [LocalAssumptions D] (hr : geometric z ∈ D.splitModels _ _) :
+theorem registered
+    [hSplitSeparation : Fact (LocalData.SplitSeparationOn D)] (hr : geometric z ∈ D.splitModels _ _) :
     Separates v d hs z :=
-  (separation_iff v d hs z).mp (LocalAssumptions.splitSeparation _ hr)
+  (separation_iff v d hs z).mp (hSplitSeparation.out _ hr)
 
 end BMSZ.Theory.OrthogonalCartan

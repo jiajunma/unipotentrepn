@@ -50,7 +50,7 @@ theorem compare_induction (d : P.Rallis) (a : ∀ hc : P.s = .Cstar, Strict P (L
   let i := SiegelFactors.first P.s
   exact induced_residual P r.strong hb hμ T hc (LowerFamily.Z P hc) (a hc) (Y i) (p i) gen
 
-theorem theorem_7_12 {D : LocalData} [LocalAssumptions D]
+theorem theorem_7_12 {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
     (t : CW.Images.Ordinary.characters P.R ∈ D.characters P.R.G) :
     Nonempty (P.family.Iterates π B μ) ∧
     (∀ (T : P.family.Iterates π B μ) i, P.family.Doubled i (T i)) ∧

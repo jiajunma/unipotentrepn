@@ -14,8 +14,8 @@ open Counting.Continuation CharacterSpace Langlands Orthogonal
 variable {S : Stage} {T : Tower} {C : Charts T} {s : Kind} {z : Signs}
     {v : Position C S s z} {y : T.A} {t : S.G}
 
-
-variable {D : LocalData} [LocalAssumptions D] {F : Central.Parameters D S} {I : Type}
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)] {F : Central.Parameters D S} {I : Type}
     {A : CharacterSpace (SpecialGroup S)} {b : A.Block I}
 open TypeAPacket
 
@@ -23,11 +23,13 @@ open TypeAPacket
 def cut (c : PfaffianBlock F (SpecialGroup S).subtype b) : Set I :=
   {i | F.left ≤ Annihilator.ideal (c.d i).d}
 
+omit hCharacterIndependent hCharacterAdditive in
 theorem cut_iff (c : PfaffianBlock F (SpecialGroup S).subtype b) (i : I) :
     i ∈ cut c ↔ Annihilator.ideal (c.d i).d = F.left := by
   have := (b.simple i).1
   exact Annihilator.maximal F.left_max
 
+omit hCharacterIndependent hCharacterAdditive in
 /-- Acting by the relation for the opposite central character gives
 $2χ(w)$ on the chosen block. Multiplying by elements of the chosen
 ideal brings the calculation into the known intersection. -/
@@ -35,7 +37,7 @@ theorem divide (c : PfaffianBlock F (SpecialGroup S).subtype b) (hn : F.χ F.F.w
     (i : I) (h : F.ideal ≤ Annihilator.ideal (c.d i).d) : i ∈ cut c := by
   let d := (c.d i).d
   let r := Central.relation (F.F.other F.χ) F.F.w
-  have hr : r ∈ F.right := Central.relation_mem (maximal_spec F.duflo _).2 _
+  have hr : r ∈ F.right := Central.relation_mem (maximal_spec F.duflo (F.F.other F.χ)).2 _
   have he (x) : d r x = (2 * F.χ F.F.w) • x := by
     unfold r
     rw [Central.relation,F.F.other_w,map_sub,LinearMap.sub_apply,
@@ -49,6 +51,7 @@ theorem divide (c : PfaffianBlock F (SpecialGroup S).subtype b) (hn : F.χ F.F.w
   rw [he,map_smul] at hz
   exact (smul_eq_zero.mp hz).resolve_left (mul_ne_zero two_ne_zero hn)
 
+omit hCharacterIndependent hCharacterAdditive in
 /-- A single special-group embedding into a full class suffices. -/
 theorem enters (q : v.Regular y) (c : PfaffianBlock F (SpecialGroup S).subtype b)
     (hn : F.χ F.F.w ≠ 0)

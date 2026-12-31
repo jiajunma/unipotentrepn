@@ -26,7 +26,25 @@ open GoodIntegral
 
 namespace GoodSiegel
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn D)] {M : Models}
   {b : Catalog D M} {r : M.Registered} (m : Data b r)
 
 open MixedParameter
@@ -36,14 +54,14 @@ namespace Row
 variable {m} {xs : DualPart} {s : Kind} {z : Signs}
   {q : DualOrbit xs (root s)} (v : Row m q z)
 
-
 set_option maxHeartbeats 1200000 in
 theorem classification : Classifies v.special v.integral := by
   cases v with
   | good k w => exact (m.classify_single k w).change (no_bad _ k.orbit k.z)
   | @mixed k f L F d p H o h t u =>
     exact (m.classify_mixed H o h t u).change (Equiv.cast (induction_labels p.fits))
-  | outside _ hn o w => exact Data.exterior hn o w m.groups.smooth
+  | outside k hn o w =>
+    exact Data.exterior hn o w m.groups.smooth
 
 /-- The counting procedure and the integral formula use the same
 label. The determinant factor is at the good parameter. -/

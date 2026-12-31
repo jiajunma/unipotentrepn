@@ -28,7 +28,7 @@ namespace GoodSiegel
 
 open InducedUnitary (operators)
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} {M : Models}
    (b : Catalog D M) {xs : DualPart} {s : Kind} {z : Signs}
    (q : DualOrbit xs (root s)) (hz : Counting.Form xs s z)
 
@@ -40,7 +40,6 @@ theorem valid : Parameter.Valid s z := by
 
 abbrev group := b s z (valid q hz)
 
-omit [LocalAssumptions D] in
 theorem size : (Center.point (Neutral.values xs)).length =
     (group b q hz).base.sig.dim / 2 := by
   by_cases h : OrbitInput xs (root s)
@@ -51,14 +50,14 @@ def evaluation : TypeAPacket.Character (group b q hz).R :=
   (group b q hz).hc (Center.point (Neutral.values xs)) (size b q hz)
 
 def ideal : TwoSidedIdeal (group b q hz).R :=
-  (group b q hz).F.core (LocalAssumptions.duflo _ (group b q hz).registered) (evaluation b q hz)
+  (group b q hz).F.core (group b q hz).duflo (evaluation b q hz)
 
 /-- It is the unique maximal proper stable ideal over the restriction
 of the half-neutral character to the invariant center. -/
 theorem maximal {H : Type} [_root_.Group H] (A : (group b q hz).F.Action H)
     (I : TwoSidedIdeal (group b q hz).R) :
     Maximal (A.Admissible (evaluation b q hz)) I ↔ I = ideal b q hz :=
-  A.maximal_iff (LocalAssumptions.duflo _ (group b q hz).registered) (evaluation b q hz) I
+  A.maximal_iff (group b q hz).duflo (evaluation b q hz) I
 
 def action (Y : Action (M.G s z)) :=
   (operators Y).comp (group b q hz).chart.toMonoidHom
@@ -73,7 +72,7 @@ def Special (Y : Action (M.G s z)) : Prop :=
 
 theorem good_ideal (k : Parameter) :
     (ideal b k.orbit.dualOrbit k.form : Set (group b k.orbit.dualOrbit k.form).R) = (b.stage k).ideal := by
-  have he := GoodParameter.singular (b.point k (E := D) (b.realForm k).registered) (b.input k)
+  have he := GoodParameter.singular (b.point k (E := D)) (b.input k)
   exact congrArg (fun I : TwoSidedIdeal (b.stage k).R ↦ (I : Set (b.stage k).R)) he
 
 theorem good_special (r : M.Registered) (k : Parameter) :

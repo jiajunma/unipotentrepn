@@ -43,7 +43,8 @@ theorem singleton {s z w} (u : Position C S s z) (v : Position C A s.dual w)
     show ((1 : T.G s z),(1 : T.G s.dual w)) = 1 from rfl,map_one]
   rfl
 
-theorem realize [LocalAssumptions D] (r : RegisteredPlan (W.bind C D) L)
+theorem realize [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+    [hPrimitive : Fact (LocalData.PrimitiveOn D)] (r : RegisteredPlan (W.bind C D) L)
     (b : TowerForms r.plan C) (h : W.ZeroSpace C) (p : Paint (x :: xs)) :
     W.Realization (b.out p) (b.src p) (r.plan.next p).Ω := by
   by_cases hd : (L.obj p).sig.dim ≤ 1

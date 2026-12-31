@@ -18,7 +18,8 @@ open Orbit.SYD
 namespace Langlands.RankOne
 open RealClasses
 
-variable {D : LocalData} [LocalAssumptions D] {J : ParabolicModel} {e : J.Levi}
+variable {D : LocalData} [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)] {J : ParabolicModel} {e : J.Levi}
 
 theorem encode_card {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     {C : ClassicalSpace V} {xs : DualPart} (m : OrbitCycle C xs) :

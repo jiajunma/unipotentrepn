@@ -13,7 +13,6 @@ open DualPart Orbit Orbit.MYD Counting Counting.BlockSigns Construction _root_.I
 open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
-attribute [local instance] SiegelRegistered.assumptions
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
@@ -22,28 +21,20 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 variable (c : CycleDataAt b hAtlas t h) (w : TestsAt b hAtlas t h)
 
 def tracesAt : Set NuclearModel :=
-  {Q | ∃ (a : LocalAssumptions (core D)),
-    letI := a
-    Q ∈ traceSet b hAtlas t h (actualChoices b) w (canonicalHaar b hAtlas t h (actualChoices b) w)}
+  traceSet b hAtlas t h (actualChoices b) w (canonicalHaar b hAtlas t h (actualChoices b) w)
 
-theorem tracesAt_eq [a : LocalAssumptions (core D)] :
-    tracesAt b hAtlas t h w = traceSet b hAtlas t h (actualChoices b) w (canonicalHaar b hAtlas t h (actualChoices b) w) := by
-  ext R
-  exact ⟨fun ⟨_,r⟩ ↦ r,fun r ↦ ⟨a,r⟩⟩
+theorem tracesAt_eq :
+    tracesAt b hAtlas t h w = traceSet b hAtlas t h (actualChoices b) w (canonicalHaar b hAtlas t h (actualChoices b) w) := rfl
 
 def kernelsAt : Set KernelProblem :=
-  {Q | ∃ (a : LocalAssumptions (core D)),
-    letI := a
-    Q ∈ kernelSet b hAtlas t h (actualChoices b) w (canonicalHaar b hAtlas t h (actualChoices b) w)}
+  kernelSet b hAtlas t h (actualChoices b) w (canonicalHaar b hAtlas t h (actualChoices b) w)
 
-theorem kernelsAt_eq [a : LocalAssumptions (core D)] :
-    kernelsAt b hAtlas t h w = kernelSet b hAtlas t h (actualChoices b) w (canonicalHaar b hAtlas t h (actualChoices b) w) := by
-  ext R
-  exact ⟨fun ⟨_,r⟩ ↦ r,fun r ↦ ⟨a,r⟩⟩
+theorem kernelsAt_eq :
+    kernelsAt b hAtlas t h w = kernelSet b hAtlas t h (actualChoices b) w (canonicalHaar b hAtlas t h (actualChoices b) w) := rfl
 
 /-- The Haar measure on the parabolic product is determined by the measures in
 the tests. No normalized induction formula is added to the trace table. -/
-def smoothList : LocalData :=
+abbrev smoothList : LocalData :=
   let E := noTop (combinedList b hAtlas t h c)
   { E with
     germs := E.germs ∪ germEntries b hAtlas t h c w
@@ -51,49 +42,72 @@ def smoothList : LocalData :=
     kernelProblems := E.kernelProblems ∪ kernelsAt b hAtlas t h w }
 
 theorem smooth_iff :
-    LocalAssumptions (smoothList b hAtlas t h c w) ↔
-    LocalAssumptions (noTop (combinedList b hAtlas t h c)) ∧
+    LocalData.AsymptoticsOn (smoothList b hAtlas t h c w) ∧
+    LocalData.NuclearTraceOn (smoothList b hAtlas t h c w) ∧
+    LocalData.KernelExpansionOn (smoothList b hAtlas t h c w) ↔
       (∀ R ∈ germEntries b hAtlas t h c w, R.Ordinary) ∧
       (∀ Q ∈ tracesAt b hAtlas t h w, Q.Valid) ∧
       (∀ Q ∈ kernelsAt b hAtlas t h w, Q.Expanded) := by
   constructor
-  · intro a
-    exact ⟨{a with
-      asymptotics := fun R r ↦ a.asymptotics R (.inl r)
-      nuclearTrace := fun Q q ↦ a.nuclearTrace Q (.inl q)
-      kernelExpansion := fun Q q ↦ a.kernelExpansion Q (.inl q)},
-      fun R r ↦ a.asymptotics R (.inr r),
-      fun Q q ↦ a.nuclearTrace Q (.inr q),
-      fun Q q ↦ a.kernelExpansion Q (.inr q)⟩
-  rintro ⟨a,g,v,e⟩
-  exact {a with
-    asymptotics := fun R r ↦ Or.elim r (a.asymptotics R) (g R)
-    nuclearTrace := fun Q q ↦ Or.elim q (a.nuclearTrace Q) (v Q)
-    kernelExpansion := fun Q q ↦ Or.elim q (a.kernelExpansion Q) (e Q)}
+  · rintro ⟨a,v,e⟩
+    exact ⟨fun Q r ↦ a Q (.inr r),
+      fun Q r ↦ v Q (.inr r),
+      fun Q r ↦ e Q (.inr r)⟩
+  rintro ⟨a,v,e⟩
+  exact ⟨fun Q r ↦ r.elim (fun h ↦ False.elim h) (a Q),
+    fun Q r ↦ r.elim (fun h ↦ False.elim h) (v Q),
+    fun Q r ↦ r.elim (fun h ↦ False.elim h) (e Q)⟩
 
-theorem recoverHC (z : LocalAssumptions (smoothList b hAtlas t h c w)) :
-    LocalAssumptions (hcList b hAtlas t h c w) := by
-  obtain ⟨a,g,v,e⟩ := (smooth_iff b hAtlas t h c w).mp z
-  refine (hc_iff b hAtlas t h c w).mpr ⟨a,fun R r ↦ ⟨g R r,?_⟩⟩
-  obtain ⟨j,r⟩ := r
-  let _ := j
-  exact formula_of_canonical b hAtlas t h (actualChoices b) w
-    (fun Q hQ ↦ v Q ⟨j,hQ⟩) (fun Q hQ ↦ e Q ⟨j,hQ⟩) c R r
+variable [tr : Fact (LocalData.NormalizedTraceOn D)]
+  [hAsymptotics : Fact (LocalData.AsymptoticsOn (smoothList b hAtlas t h c w))]
+  [hNuclearTrace : Fact (LocalData.NuclearTraceOn (smoothList b hAtlas t h c w))]
+  [hKernelExpansion : Fact (LocalData.KernelExpansionOn (smoothList b hAtlas t h c w))]
 
-theorem theorem_2_1_smooth [a : LocalAssumptions (smoothList b hAtlas t h c w)] :
-    let hc := recoverHC b hAtlas t h c w a
-    let z := hc_recover b hAtlas t h c w hc
-    let _ := combined_core b hAtlas t h c z
-    let r := selected_lists b hAtlas t h c
-    let _ := without_factors b hAtlas t h c r
-    let _ := at_series b hAtlas t h c r
-    let _ := at_characters b hAtlas t h c r
+theorem recoverHC :
+    Fact (LocalData.NormalizedTraceOn (hcList b hAtlas t h c w)) := by
+  obtain ⟨a,v,e⟩ := (smooth_iff b hAtlas t h c w).mp
+    ⟨hAsymptotics.out,hNuclearTrace.out,hKernelExpansion.out⟩
+  constructor
+  intro L G _ _ p hp
+  rcases hp with h₀|h₀
+  · exact tr.out _ h₀
+  cases h₀ with
+  | selected R r =>
+    exact formula_of_canonical b hAtlas t h (actualChoices b) w v e c R r
+
+include w in
+theorem smooth_recover :
+    Fact (LocalData.TopWavefrontOn (familyList b hAtlas t h (actualChoices b) c)) := by
+  let _ := recoverHC b hAtlas t h c w
+  exact hc_recover b hAtlas t h c w (asym := hAsymptotics)
+
+variable [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+
+  [hPrimitive : Fact (LocalData.PrimitiveOn (scope b hAtlas t h (actualChoices b)))]
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn (scope b hAtlas t h (actualChoices b)))]
+  [hFamilySchmidVilonen : Fact (LocalData.FamilySchmidVilonenOn (familyList b hAtlas t h (actualChoices b) c))]
+
+theorem theorem_2_1_smooth :
+    let _ := smooth_recover b hAtlas t h c w
     let F := actualChoices b
-    let _ := by_groups b hAtlas t h
-    let e := Assembly.of_all_characters b hAtlas t h F (endpoint_group b) (on_families b hAtlas t h c)
+    let e := Assembly.of_all_characters b hAtlas t h F (on_families b hAtlas t h c)
     UpperHaar b ∧ (∀ i, LowerHaar (F i).problem) ∧ (∀ i, (F i).problem.Rallis) ∧
     e.Measured b hAtlas t h F ∧ e.Conclusion b hAtlas t h F := by
-  let _ := recoverHC b hAtlas t h c w a
-  exact theorem_2_1_HC b hAtlas t h c w
+  let _ := smooth_recover b hAtlas t h c w
+  exact theorem_2_1_integrals b hAtlas t h c
 
 end BMSZ.Theory.GoodIntegral.Actual

@@ -12,17 +12,25 @@ open DualPart Orbit Orbit.MYD Counting Counting.BlockSigns Construction _root_.I
 open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
-attribute [local instance] SiegelRegistered.assumptions
+
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 open GoodSiegel _root_.ACResult
-open SiegelRegistered (trim reduced)
 open MixedParameter (Key)
 
-variable [LocalAssumptions (core D)]
-    (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (F : Choices (forms b).stages)
-    [LocalAssumptions (trim (scope b hAtlas t h F))]
+variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v)) (F : Choices (forms b).stages)
+    [hCharacterAction : Fact (LocalData.CharacterActionOn (scope b hAtlas t h F))]
+  [hPrimitive : Fact (LocalData.PrimitiveOn (scope b hAtlas t h F))]
+  [hClifford : Fact (LocalData.CliffordOn (scope b hAtlas t h F))]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn (scope b hAtlas t h F))]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn (scope b hAtlas t h F))]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn (scope b hAtlas t h F))]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn (scope b hAtlas t h F))]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn (scope b hAtlas t h F))]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn (scope b hAtlas t h F))]
     (e : Assembly b hAtlas t h F)
     {xs : DualPart} {s : Kind} {z : Signs} {q : DualOrbit xs (root s)}
     (hz : Counting.Form xs s z) (d : ParameterData b hAtlas t h F e q z)

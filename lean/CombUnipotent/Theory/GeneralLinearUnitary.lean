@@ -12,8 +12,12 @@ open scoped ComplexConjugate
 open UnitaryLift TypeA
 open GoodUnitary (Slots)
 
-variable {D : LocalData} [LocalAssumptions D] {L : A.Linear}
+variable {D : LocalData} [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)] {L : A.Linear}
 
+omit hVogan hLinearModels in
 /-- A quaternionic packet can occur only with the precise halved blocks
 of Counting §2.4. In that case the packet has just one member. -/
 theorem quaternionic_packet (hL : A.Problem.linear L ∈ D.typeA)
@@ -42,7 +46,7 @@ include hL hF
 
 /-- Counting Theorem 2.12 and the normalized character model imply unitarity. -/
 theorem unitary (x : L.model.U) : Unitarizable (F.rep x) :=
-  F.unitary_of_surjective (LocalAssumptions.linearModels F hF) (A.Linear.thm_2_12 hL).2 x
+  F.unitary_of_surjective (hLinearModels.out F hF) (A.Linear.thm_2_12 hL).2 x
 
 /-- In the metaplectic Levi use the genuine fourth-order twist from (2.6). -/
 theorem covered_unitary (hr : L.quaternionic = false) (x : L.model.U) :

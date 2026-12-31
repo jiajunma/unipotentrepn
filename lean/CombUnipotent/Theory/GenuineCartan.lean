@@ -65,9 +65,10 @@ theorem vogan (hs : Separates v d u z) (i : J) :
 
 /-- Conversely a registration in the existing class already gives
 the formulation on the actual genuine characters. -/
-theorem registered [LocalAssumptions D] (hr : geometric z ∈ D.splitModels _ _) :
+theorem registered
+    [hSplitSeparation : Fact (LocalData.SplitSeparationOn D)] (hr : geometric z ∈ D.splitModels _ _) :
     Separates v d u z :=
-  (separation_iff v d u z).mp (LocalAssumptions.splitSeparation _ hr)
+  (separation_iff v d u z).mp (hSplitSeparation.out _ hr)
 
 /-- The real Weyl orbit of the genuine character determines the painting. -/
 theorem painting (h : DualOrbit xs (root .M)) (a b : Bad.PAP (badDiagram h) .M) :

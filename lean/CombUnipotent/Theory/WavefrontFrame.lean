@@ -40,7 +40,7 @@ end
 
 variable {A R : InductionStep.ClassicalGroup} {S : Stage} {s : Kind} {xs : DualPart} {q : Signs}
   {i k : Cases s xs} (Z : Weak.Diagrams A S.toClassicalGroup R s xs q i)
-  (u : Z.family.Coordinates k) {D : LocalData} [LocalAssumptions D]
+  (u : Z.family.Coordinates k) {D : LocalData} [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
   (r : InductionFrame S) (hr : r ∈ D.inductionFrames S)
   (hp : r.P = u.split.flag)
   (hl : r.linear = [finrank ℂ u.split.flag])
@@ -49,7 +49,7 @@ variable {A R : InductionStep.ClassicalGroup} {S : Stage} {s : Kind} {xs : DualP
 include hr hp hl hm
 
 theorem matrix_of_frame : MatrixSupport Z u r.X.π := by
-  obtain ⟨F,f,hF⟩ := LocalAssumptions.inducedSupport r hr
+  obtain ⟨F,f,hF⟩ := hInducedSupport.out r hr
   rw [hp,hl,hm] at hF
   exact ⟨F,f,hF⟩
 

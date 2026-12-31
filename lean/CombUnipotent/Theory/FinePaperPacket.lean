@@ -12,7 +12,18 @@ open Construction Analysis.SectionTen.InductionStep
 open Counting.Continuation CharacterSpace Langlands Orthogonal
 open UnitaryLift (Unitarizable)
 
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] {xs : DualPart} {s : Kind}
   {h : DualOrbit xs (root s)} {T : Tower} {C : Charts T} {L : A.Linear}
   {P : WallProduct} {q : Standards P} {b : BadModel D h L}
   {G M J : Type} [Group G] [Group M] {r : SmallStandards D q J M G}
@@ -26,7 +37,6 @@ open SmoothInduction
 variable {S : Stage} {d : SmallStandards D q J M (SpecialGroup S)}
     {v : Position C S (BadGroup.kind s) (BadGroup.sign xs s)} {a : PureSections C b d}
 
-
 namespace BranchData
 variable (k : BranchData v a) (ht : TwoOrbits (BadGroup.rows xs s) (BadGroup.kind s))
 
@@ -37,6 +47,8 @@ def Spans : Prop :=
     TypeAPacket.Over k.F.χ (Annihilator.ideal j.d) →
     ∃ w, d.p.target.trace X = d.bad.expand w
 
+omit hNormalizedCenter hInducedSupport hRegularCharacters hFamilyOrder hGeometricCut hATranslation
+  hAFiltration hAFamilies hACartans hVogan hLinearModels hCharacterIndependent hNormalizedTrace in
 /-- In the usual realization the ordinary chart consists of all objects
 at the central character. Only the inclusion on simples is used. -/
 theorem spans_of_chart (chart : d.bad.Chart)
@@ -48,6 +60,9 @@ theorem spans_of_chart (chart : d.bad.Chart)
   rw [d.bad.single,one_smul]
   exact trace_match d.tgt k.closed hm (d.bad.member i) m
 
+omit hNormalizedCenter hInducedSupport hRegularCharacters hFamilyOrder hGeometricCut hATranslation
+  hAFiltration hAFamilies hACartans hVogan hLinearModels hCharacterIndependent hCharacterAdditive
+  hNormalizedTrace in
 theorem stable_plus (y : Classes) (r : S.R)
     (x : (T.rep alt sig y.val).V) (hx : x ∈ (k.skew ht y).plus) :
     (k.reg y).d r x ∈ (k.skew ht y).plus := by
@@ -100,6 +115,9 @@ def diff (y : Classes) :
     simp only [he] at h
     simpa only [hh,ContinuousLinearMap.comp_apply,p.left] using h
 
+omit hNormalizedCenter hInducedSupport hRegularCharacters hFamilyOrder hGeometricCut hATranslation
+  hAFiltration hAFamilies hACartans hVogan hLinearModels hCharacterIndependent hCharacterAdditive
+  hNormalizedTrace in
 theorem central (y : Classes) :
     TypeAPacket.Over k.F.χ (Annihilator.ideal (k.diff ht y).d) := by
   apply k.F.F.over
@@ -115,6 +133,8 @@ theorem central (y : Classes) :
   change (k.F.χ k.F.F.w)⁻¹ • (k.reg y).d k.F.F.w.val x.val = x.val at he
   exact (inv_smul_eq_iff₀ (k.nonzero ht)).mp he
 
+omit hNormalizedCenter hInducedSupport hRegularCharacters hFamilyOrder hGeometricCut hATranslation
+  hAFiltration hAFamilies hACartans hVogan hLinearModels hNormalizedTrace in
 /-- Membership in the ordinary list now follows from spanning the
 infinitesimal block, before comparing cardinalities. -/
 theorem in_block (hc : k.Spans) (y : Classes) :
@@ -145,6 +165,9 @@ variable (k : BranchData v a) (ht : TwoOrbits (BadGroup.rows xs s) (BadGroup.kin
       cut k.pfaffian)
     (hf : ∀ y, Nonempty (Action.Match (d.bad.π (f y).val) (k.skew ht y).positive))
 
+omit hNormalizedCenter hInducedSupport hRegularCharacters hFamilyOrder hGeometricCut hATranslation
+  hAFiltration hAFamilies hACartans hVogan hLinearModels hCharacterIndependent hCharacterAdditive
+  hNormalizedTrace in
 include ht hf in
 theorem unique_above (hd : ∀ x y : Classes, x ≠ y → Separated v x.val y.val) :
     Function.Injective f := by
@@ -175,6 +198,7 @@ theorem unique_above (hd : ∀ x y : Classes, x ≠ y → Separated v x.val y.va
     ⟨Central.Parameters.iso (k.reg y) (k.kill y) (k.nonzero ht),
       Central.Parameters.twisted (k.reg y) k.action⟩
 
+omit hLinearModels in
 include ht hf in
 theorem all_below (len : d.p.target.category.FiniteLength) (hc : Connected D (cut k.pfaffian) brows alt sig .I) :
     Function.Surjective f := by
@@ -202,6 +226,7 @@ theorem all_below (len : d.p.target.category.FiniteLength) (hc : Connected D (cu
   rw [Finsupp.single_eq_same] at hi
   exact one_ne_zero hi
 
+omit hLinearModels in
 include ht in
 /-- The same count on one connected branch gives the full bijection
 if the ordinary infinitesimal block spans and the full parameters

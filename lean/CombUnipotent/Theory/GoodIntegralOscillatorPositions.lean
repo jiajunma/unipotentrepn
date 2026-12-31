@@ -23,8 +23,7 @@ variable {S A U R : ClassicalGroup}
 
 variable {D : LocalData} {M : Models} (b : Catalog D M)
 
-variable [LocalAssumptions D]
-  {s t : Kind} {z w : Signs} {X Y : Stage}
+variable {s t : Kind} {z w : Signs} {X Y : Stage}
 
 /-- Reduce any assertion about a realized group and its coordinates to
 the corresponding assertion for the single catalog entry. -/

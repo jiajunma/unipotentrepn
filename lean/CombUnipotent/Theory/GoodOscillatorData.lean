@@ -1,4 +1,4 @@
-import CombUnipotent.Theory.GoodOscillatorCatalog
+import CombUnipotent.Theory.GoodOscillatorChartDuflo
 import CombUnipotent.Theory.GoodSiegelData
 
 /-! # From group coordinates and actual doubled oscillators to the Siegel comparison -/
@@ -25,7 +25,15 @@ open scoped ContDiff
 open _root_.ACResult _root_.ILS Orbit.MYD
 open GoodDifferential
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn D)] {M : Models} (b : Catalog D M)
   (r : M.Registered) (u : LieModels b)
 
 /-- All representation-theoretic comparisons use the oscillator selected by
@@ -39,11 +47,13 @@ structure Data : Prop where
         ((Catalog.category r groups.smooth).continuous_neg (Catalog.components r groups.smooth)))
       (P : m.Z.family.SiegelFactors),
       let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) h
-      q.problem P ∈ D.siegel ∧ q.Sections P .fixed
+      q.Sections P .fixed
 
 namespace Data
 variable {b r u} (v : Data b r u)
 
+omit hCharacterAction hPrimitive hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hSmoothVectors in
 include v in
 theorem siegel : GoodSiegel.Data b r := by
   refine ⟨v.groups,u.velocities,v.stages,?_⟩
@@ -51,6 +61,8 @@ theorem siegel : GoodSiegel.Data b r := by
   obtain ⟨m,h,P,hp⟩ := v.charts p hd
   exact ⟨m.base (u.model p) (u.model p.tail) (u.hc p.tail) h,P,hp⟩
 
+omit hCharacterAction hPrimitive hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hSmoothVectors in
 theorem equivalent (u : LieModels b) : Data b r u ↔ GoodSiegel.Data b r := by
   refine ⟨fun v ↦ v.siegel,fun h ↦ ⟨h.groups,h.stages,?_⟩⟩
   intro xs x p hd
@@ -61,6 +73,7 @@ theorem equivalent (u : LieModels b) : Data b r u ↔ GoodSiegel.Data b r := by
   rw [Row.recovered]
   exact ⟨P,hq⟩
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 include v in
 theorem row (k : Parameter) (w : b.Wall r k) : Paper.Row (GoodPrimitive.Data.scope b r)
     (b.Special r k) (Construction.count k.xs k.s k.z) :=

@@ -75,7 +75,10 @@ induced representations and recover exhaustivity from their count.
   \uses{def:arp_deck,def:ten_paths,def:main_packets}
   Fix the Casselman--Wallach category, an enveloping algebra $R$,
   paths determining the differentiated action, a Harish-Chandra
-  character map and the Duflo input of Lemma~\ref{lem:arp_center}.
+  character map and an isomorphism from $R$ to the enveloping
+  algebra of the complex linear algebra in the defining dimension.
+  Theorem~\ref{thm:jams_duflo} and Lemma~\ref{lem:jams_duflo_transport}
+  give the uniqueness used in Lemma~\ref{lem:arp_center}.
   The character map takes doubled coordinates. Thus a dual row
   of length $r$ contributes $r-1,r-3,\ldots,1-r$ to the argument
   for the half-neutral element.
@@ -403,10 +406,11 @@ basic segments.
 
 \begin{proposition}[Reusing local theorems]
   \label{prop:arp_scope}
-  \lean{BMSZ.Theory.TypeAPacket.Checked, BMSZ.Theory.TypeAPacket.verified, BMSZ.Theory.TypeAPacket.verifiedAssumptions}
+  \lean{BMSZ.Theory.TypeAPacket.Checked, BMSZ.Theory.TypeAPacket.verified, BMSZ.Theory.TypeAPacket.liftATranslation, BMSZ.Theory.TypeAPacket.liftAFiltration, BMSZ.Theory.TypeAPacket.liftAFamilies, BMSZ.Theory.TypeAPacket.liftACartans, BMSZ.Theory.TypeAPacket.liftVogan, BMSZ.Theory.TypeAPacket.liftTopCells, BMSZ.Theory.TypeAPacket.liftLinearModels, BMSZ.Theory.TypeAPacket.liftLands, BMSZ.Theory.TypeAPacket.liftBarbasch}
   \leanok
   \uses{def:ap_scope,def:ap_reduction,def:glu_model}
-  The local assumptions remain valid on adjoining the following
+  Each of the nine indicated assertions extends independently
+  from its original domain on adjoining the following
   instances to the three type A registers.
   \begin{itemize}
     \item Counting problems with proofs of translation, filtration,
@@ -422,8 +426,8 @@ basic segments.
   \leanok
   In each union apply the given local theorem to the original
   members and the corresponding supplied proof to any added
-  member. Every other field is unchanged. This constructs the
-  local assumptions on the enlarged scope.
+  member. For each assertion we use only its original
+  hypothesis and the proof for the new object.
 \end{proof}
 
 \begin{theorem}[The two linear rows from a single evaluation]

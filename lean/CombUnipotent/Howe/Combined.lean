@@ -29,8 +29,6 @@ variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoi
 theorem combined_joint {S A : Stage} {x : ℕ} {X : Smooth A} {T : Theta S X x}
     (r : RowFrame T) (hr : r ∈ (combinedList b hAtlas t h c).fullLifts T) :
     RowFrame.Quotients T := by
-  obtain ⟨a,e⟩ := hr
-  let := a
-  exact joint_howe b hAtlas t h (actualChoices b) r e
+  exact joint_howe b hAtlas t h (actualChoices b) r hr
 
 end BMSZ.Theory.GoodIntegral.Actual

@@ -13,7 +13,19 @@ open scoped Classical ComplexConjugate
 
 namespace Bundle
 open Verified
-variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
+attribute [local instance] TypeAPacket.liftATranslation TypeAPacket.liftAFiltration
+  TypeAPacket.liftAFamilies TypeAPacket.liftACartans
+  TypeAPacket.liftVogan TypeAPacket.liftLinearModels
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] {M : Models} {b : Catalog D M}
   {r : M.Registered} {f : Key → Bool} {k : Key} {L : A.Linear}
   {F : TypeAPacket.Linear.Family L} {c : TypeAPacket.Linear.Segments F} {p : Flag b k}
   (H : Bundle b r f k c p)
@@ -22,6 +34,7 @@ variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
 def paint (x : Paints k) : TypeAPacket.Linear.Paint L :=
   (Equiv.cast H.linear.source).symm x.1
 
+omit hCharacterAction hPrimitive hRegularCharacters hFamilyOrder hGeometricCut in
 theorem segment (x : Paints k) :
     H.linear.gl.symm x.1 = c.label (H.paint x) := by
   apply H.linear.gl.injective
@@ -32,6 +45,8 @@ theorem segment (x : Paints k) :
 def source (x : Paints k) : c.problem.model.U × residual b r k :=
   (c.label (H.paint x),(originalModel v).lift k.orbit.good (reduced k.xs k.s k.z) x.2)
 
+omit hRegularCharacters hFamilyOrder hGeometricCut hATranslation hAFiltration hAFamilies hACartans
+  hVogan in
 theorem source_label (x : Paints k) :
     (H.source v x).2.val = v.label (reducedParameter k p.fits) x.2 :=
   same_lift v (reducedParameter k p.fits) x.2

@@ -23,9 +23,7 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-variable [LocalAssumptions (core D)]
-
-open SiegelRegistered (endpoint)
+open SiegelEndpoint (endpoint)
 open GoodIntegral.OscillatorChoice.Rallis.CW
 
 /-- At these two size-two rows the transition formulas were evaluated
@@ -50,16 +48,12 @@ theorem nonorthogonal_bounds (P : ClassicalGroup.Family.SiegelProblem)
   apply SiegelGeneration.bounds
   cases e : P.s <;> simp_all
 
-/-- The doubled group is independent of both the oscillator test
-witness and the chosen flag in the induction program. -/
+/-- Doubling depends only on the chosen rows and the specified groups. -/
 def doubledDomain : Set ClassicalGroup :=
-  {R | ∃ a : LocalAssumptions (core D), ∃ i, @Images.doubledGroup D M b a i = R}
+  {R | ∃ i, (actualChoices b i).problem.R = R}
 
 theorem doubled_eq :
-    doubledDomain b = {R | ∃ i, (actualChoices b i).problem.R = R} := by
-  apply Set.ext
-  intro R
-  exact ⟨fun ⟨_,i,e⟩ ↦ ⟨i,e⟩,fun ⟨i,e⟩ ↦ ⟨inferInstance,i,e⟩⟩
+    doubledDomain b = {R | ∃ i, (actualChoices b i).problem.R = R} := rfl
 
 /-- The ordinary character spaces on these groups.
 The scalar rows are retained only as indices for the optional criterion. -/
@@ -81,24 +75,24 @@ theorem no_endpoint_length {P : ClassicalGroup.Family.SiegelProblem} (e : endpoi
     P ∉ (principalList b).scalarSeries := no_linear_length b ⟨.inl e.1,e.2⟩
 
 theorem principal_pair_iff :
-    LocalAssumptions (principalList b) ↔ ∀ i,
+    LocalData.CharacterIndependentOn (principalList b) ↔ ∀ i,
       Images.Ordinary.OnGroup (actualChoices b i).problem.R := by
   rw [principalList,Images.Ordinary.onAmbients_iff]
-  refine ⟨fun a i ↦ a.2 _ ⟨i,rfl⟩,fun h ↦ ⟨{ __ := vacant },?_⟩⟩
+  refine ⟨fun a i ↦ a.2 _ ⟨i,rfl⟩,fun h ↦ ⟨fun _ h ↦ False.elim h,?_⟩⟩
   rintro _ ⟨i,rfl⟩
   exact h i
 
 theorem principal_iff :
-    LocalAssumptions (principalList b) ↔ ∀ i,
+    LocalData.CharacterIndependentOn (principalList b) ↔ ∀ i,
       (Images.Ordinary.characters (actualChoices b i).problem.R).Independent := by
   rw [principal_pair_iff]
   exact ⟨fun h i ↦ (h i).1, fun h i ↦ ⟨h i,Images.Ordinary.automatic_additive _⟩⟩
 
 theorem of_groups (h : ∀ R ∈ doubledDomain b, (Images.Ordinary.characters R).Independent) :
-    LocalAssumptions (principalList b) :=
-  (principal_iff b).mpr fun i ↦ h _ ⟨inferInstance,i,rfl⟩
+    LocalData.CharacterIndependentOn (principalList b) :=
+  (principal_iff b).mpr fun i ↦ h _ ⟨i,rfl⟩
 
-variable [p : LocalAssumptions (principalList b)]
+variable [p : Fact (LocalData.CharacterIndependentOn (principalList b))]
 
 omit p in
 theorem verified_group (i : Index (forms b).stages) :
@@ -114,42 +108,22 @@ theorem from_group (i : Index (forms b).stages) : (actualChoices b i).problem.Ra
 
 theorem endpoint_group (i : Index (forms b).stages) :
     endpoint (actualChoices b i).problem →
-      SiegelRegistered.EndpointData (actualChoices b i).problem :=
+      SiegelEndpoint.EndpointData (actualChoices b i).problem :=
   fun _ ↦ .inr (Images.Ordinary.closed_upper (D := principalList b)
     (actualChoices b i).problem (verified_group b i).1)
 
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 
-theorem group_comparison (i : Index (forms b).stages) :
-    Compared (base b hAtlas t h (actualChoices b) i) (actualChoices b i).u :=
-  comparison_of_endpoint b hAtlas t h _ i (endpoint_group b i)
-
-variable [a : LocalAssumptions (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b)))]
-
-include a in
-theorem by_groups :
-    LocalAssumptions (SiegelRegistered.trim (scope b hAtlas t h (actualChoices b))) := by
-  refine {a with rallis := ?_}
-  intro P hP
-  obtain ⟨⟨i,rfl⟩,_⟩ := (SiegelRegistered.trim_mem _ _).mp hP
-  exact from_group b i
-
-omit p a in
-theorem empty_comparisons :
-    (core D).siegel = ∅ ∧ (principalList b).siegel = ∅ ∧
-    (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b))).siegel = ∅ :=
-  ⟨rfl,rfl,rfl⟩
-
-omit p a in
+omit p in
 theorem no_other_groups :
     (core D).principalGroups = ∅ ∧
-    (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b))).principalGroups = ∅ :=
+    (scope b hAtlas t h (actualChoices b)).principalGroups = ∅ :=
   ⟨rfl,rfl⟩
 
-omit p a in
+omit p in
 theorem no_other_lengths :
     (core D).scalarSeries = ∅ ∧
-    (SiegelCriterion.empty (scope b hAtlas t h (actualChoices b))).scalarSeries = ∅ :=
+    (scope b hAtlas t h (actualChoices b)).scalarSeries = ∅ :=
   ⟨rfl,rfl⟩
 
 end BMSZ.Theory.GoodIntegral.Actual

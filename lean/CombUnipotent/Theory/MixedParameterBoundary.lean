@@ -11,16 +11,20 @@ open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open GoodTower GoodCoinvariant GoodParameter
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} [LocalAssumptions D] {k : Key} {U : Type}
+variable {D : LocalData} [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)] {k : Key} {U : Type}
 
 /-- On an orthogonal group evaluate on the actual restriction
 summands. In positive very even type D use only the first orbit. -/
-def Boundary (D : LocalData) [LocalAssumptions D] (k : Key) (U : Type) : Prop :=
+def Boundary (D : LocalData) [hClifford : Fact (LocalData.CliffordOn D)] (k : Key) (U : Type) : Prop :=
   if TwoOrbits k.xs k.s then
     ∃ (s : Sheet D U) (d : s.system.Oriented), Evaluated D k {y // d.first y} .I
   else if twists k.xs k.s = 1 then Evaluated D k U .I
   else ∃ s : Sheet D U, Evaluated D k s.sub .I
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem Boundary.whole (t : Boundary D k U) : Whole D U k.xs k.s k.z := by
   unfold Boundary at t
   unfold Whole Full
@@ -46,6 +50,7 @@ theorem Boundary.missing (t : Boundary D k U) (hn : ¬Fits k.xs k.s k.z) :
 
 variable {M : Models} (b : Catalog D M) (r : M.Registered) (f : Key → Bool)
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem outside_evaluation (hn : ¬Fits k.xs k.s k.z)
     (t : Boundary (scope b r) k ((charts b r f).Unip k.xs k.s k.z)) :
     ParabolicInput (scope b r) (charts b r f) k.orbit k.z :=

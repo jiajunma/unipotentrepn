@@ -24,7 +24,21 @@ theorem classes_apply (x : c.problem.model.U) :
       classes c x = Quotient.mk (Paper.iso _) ⟨c.family.rep x,h⟩ :=
   ⟨(Paper.typeA c.atlas c.regular (plain _) L.rows).member x,rfl⟩
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] {M : Models} {b : Catalog D M}
   {r : M.Registered} {f : Key → Bool} {k : Key}
   (q : Sections b r f k c.problem)
   (a : SmoothCategory (M.representatives r.stable) (b.charts r))
@@ -32,6 +46,7 @@ variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
   (t : (q.family a g).Registered)
   (m : Langlands.BlockData.Models (q.family a g).ambient)
   (o : Second b r f k (scope b r))
+
 
 include t m o in
 /-- The linear representatives are the actual segment actions.

@@ -12,15 +12,17 @@ open GoodTower GoodCoinvariant GoodParameter
 open scoped Classical ComplexConjugate
 
 /-- Enlarge the list of stages only by character laws already proved. -/
-def extendScope (D : LocalData) : LocalData := { D with
+abbrev extendScope (D : LocalData) : LocalData := { D with
   cycleStages := {S | S ∈ D.cycleStages ∨ CharacterLaw S} }
 
 variable {E : LocalData} {S A : Stage} {x : ℕ} {xs : DualPart}
   {X : Smooth A} {L : Stages}
 
-instance extended [a : LocalAssumptions E] : LocalAssumptions (extendScope E) where
-  __ := a
-  characterAction S h := h.elim (a.characterAction S) id
+theorem extended_character [a : Fact (LocalData.CharacterActionOn E)] :
+    Fact (LocalData.CharacterActionOn (extendScope E)) :=
+  ⟨fun S h ↦ h.elim (a.out S) id⟩
+
+attribute [local instance] extended_character
 
 theorem scalar : Nonempty (ScalarModel (extendScope E) S) ↔ Nonempty (ScalarModel E S) := by
   constructor <;> rintro ⟨t⟩ <;>
@@ -58,7 +60,7 @@ private theorem choice_eq {U : Type*} {P Q : U → Prop}
 
 /-- No quotient, orientation or tensor model in the original recursion
 is reselected when the atlas is enlarged. -/
-theorem same_plan [LocalAssumptions E] (a : RegisteredPlan E L) :
+theorem same_plan [Fact (LocalData.CharacterActionOn E)] [Fact (LocalData.PrimitiveOn E)] (a : RegisteredPlan E L) :
     (rows a).plan = a.plan := by
   unfold RegisteredPlan.plan
   congr 1
@@ -66,10 +68,11 @@ theorem same_plan [LocalAssumptions E] (a : RegisteredPlan E L) :
   apply Subtype.ext
   exact choice_eq (fun _ ↦ same_row) ((rows a).step p Y h) (a.step p Y h)
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] {M : Models} (b : Catalog D M)
   (r : M.Registered) (f : Key → Bool) (k : Key)
 
-def construction [LocalAssumptions E] (g : ConstructionModel E (b.charts r)) :
+def construction [Fact (LocalData.CharacterActionOn E)] [Fact (LocalData.PrimitiveOn E)] (g : ConstructionModel E (b.charts r)) :
     ConstructionModel (extendScope E) (charts b r f) where
   stages := g.stages
   rows := rows g.rows

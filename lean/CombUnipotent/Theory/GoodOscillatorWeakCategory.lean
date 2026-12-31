@@ -1,5 +1,5 @@
 import CombUnipotent.Theory.GoodOscillatorWeakAction
-import CombUnipotent.Theory.GoodOscillatorSections
+import CombUnipotent.Theory.GoodOscillatorCatalog
 
 /-! # The same Lie action on the ordinary smooth category from weak scalar tests -/
 
@@ -63,7 +63,6 @@ theorem category (u : AtGroup f) (a : WeakCategory f) : f.Smoothness where
     exact ⟨_,u.realization.compatible (a.weak Y hY) f.add⟩
 
 end WeakCategory
-
 
 structure Conditions (b : Catalog D M) : Prop where
   smooth : ∀ s z h, WeakCategory (b s z h)

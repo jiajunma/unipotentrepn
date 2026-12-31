@@ -36,7 +36,8 @@ end CycleData
 
 namespace ParabolicModel
 universe u v
-variable {D : LocalData} [LocalAssumptions D] {J : ParabolicModel}
+variable {D : LocalData} [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)] {J : ParabolicModel}
   {G H : Type*} {A : WeakAC.{u} G} {B : WeakAC.{v} H}
   {X : Type u} [AddCommGroup X] [Module ℂ X] [TopologicalSpace X]
   {Y : Type v} [AddCommGroup Y] [Module ℂ Y] [TopologicalSpace Y]

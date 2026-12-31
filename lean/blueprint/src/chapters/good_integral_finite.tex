@@ -27,17 +27,16 @@ images of operators on the ambient group.
   the two character fields. Apply Lemma~\ref{lem:gi_expansion_list}.
 \end{proof}
 
-\begin{theorem}[Measured classification from ordinary character data]
+\begin{theorem}[Measured classification from matched local limits]
   \label{thm:gi_by_characters}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_finite, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_finite_transitions}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_finite}
   \lean{BMSZ.Theory.GoodIntegral.Actual.characterInputs, BMSZ.Theory.GoodIntegral.Actual.character_domains, BMSZ.Theory.GoodIntegral.Actual.character_recover, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_by_characters}
   \leanok
-  \uses{lem:gi_finite_restore,thm:gi_cw_admitted_comparison,thm:gi_parameter,prop:ms_canonical,thm:ml_integral,cor:gi_no_lengths,cor:mi_compact_sample}
-  In the preceding lemma use independence of admissible
-  simple characters on the doubled groups, as in
-  Theorem~\ref{thm:gi_cw_admitted_comparison}. The indices of
-  the groups and the optional scalar transitions may then
-  be erased. Retain the remaining local hypotheses.
+  \uses{lem:gi_finite_restore,prop:sg_registered_compared,thm:gi_parameter,prop:ms_canonical,thm:ml_integral,cor:gi_no_lengths,cor:mi_compact_sample}
+  Use the matched character limits of Lemma~\ref{lem:gi_finite_restore}
+  on the actual flags. Retain the original character spaces and
+  the other local hypotheses. Omit the scalar transition indices.
+  No extra independence hypothesis on doubled groups is needed.
   For a dual orbit and an admissible real form, supply the parameter
   data of Theorem~\ref{thm:gi_parameter}. Then both families of Haar
   identities, the Rallis comparisons and the measured construction hold.
@@ -48,10 +47,9 @@ images of operators on the ambient group.
 \end{theorem}
 \begin{proof}
   \leanok
-  Apply Theorem~\ref{thm:gi_cw_admitted_comparison} to the
-  actual images. The compact model and the lower injections
-  give admissibility on each of the targets in that argument.
-  Corollary~\ref{cor:gi_no_lengths} gives the scalar bounds.
+  Restore the optional indices by Corollary~\ref{cor:gi_no_lengths}.
+  The native decomposition in Proposition~\ref{prop:sg_registered_compared}
+  applies to the two scalar sections of each chosen flag.
   Lemma~\ref{lem:gi_finite_restore} supplies the local list of
   Theorem~\ref{thm:gi_parameter}. Use the same lift plan in the
   measured relation and in that theorem. In the mixed case the
@@ -66,28 +64,27 @@ images of operators on the ambient group.
 
 \begin{corollary}[Ordinary ambient distributions]
   \label{cor:gi_by_distributions}
-  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Distributions, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.FullSpaces, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.fullList, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.valid_full, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.full_independent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.full_additive, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.full_restrict, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.full_restore}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.beforeAmbients, BMSZ.Theory.GoodIntegral.Actual.recover_ambients}
+  \lean{BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.Distributions, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.FullSpaces, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.fullList, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.valid_full, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.full_independent, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.full_additive, BMSZ.Theory.GoodIntegral.OscillatorChoice.Rallis.CW.Images.Ordinary.full_restrict}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.beforeAmbients, BMSZ.Theory.GoodIntegral.Actual.before_ambients_groups, BMSZ.Theory.GoodIntegral.Actual.full_ambients_iff, BMSZ.Theory.GoodIntegral.Actual.principal_ambients_iff, BMSZ.Theory.GoodIntegral.Actual.recover_ambients}
   \lean{BMSZ.Theory.GoodIntegral.Actual.distributionInputs, BMSZ.Theory.GoodIntegral.Actual.distribution_domains, BMSZ.Theory.GoodIntegral.Actual.distribution_recover, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_by_distributions}
   \leanok
   \uses{thm:gi_by_characters,prop:gi_cw_admitted}
-  On each doubled group use ordinary character distributions
-  with additivity and independence on $C_c^\infty$. Require
-  local integrability and the finite rank trace rule only
-  for admissible simple objects there. The local lists for
-  principal groups, scalar transitions and Siegel comparisons
-  are empty.
+  One may also adjoin ordinary character distributions on the
+  actual doubled groups. Use additivity and independence on
+  $C_c^\infty$ and the local integrability and finite rank trace rules
+  for admissible simple objects there. The intermediate group
+  domain is exactly the range of the doubled flags. The resulting
+  list retains the same matched limits and has no further group
+  or scalar transition indices.
 \end{corollary}
 \begin{proof}
   \leanok
   Keep the original character spaces and adjoin the ordinary
-  tests on each doubled group. To recover independence on
-  left compact finite tests, take an arbitrary finite relation.
-  Each member is simple and admissible, so its ordinary
-  character is registered with both trace rules.
-  Proposition~\ref{prop:gi_cw_admitted} proves independence.
-  Additivity on the restricted space follows from the finite
-  rank trace calculation. This restores all the required
-  character spaces on the same groups.
-  Apply Theorem~\ref{thm:gi_by_characters}.
+  tests on each doubled group. A finite relation involves only
+  simple admissible objects. Apply Proposition~\ref{prop:gi_cw_admitted}
+  to the distributions with both trace rules. The finite rank
+  calculation gives additivity on the restricted test space.
+  Restrict the resulting rules to the original component of
+  the extended list. This yields the finite inputs of
+  Theorem~\ref{thm:gi_by_characters} on the same flags.
 \end{proof}

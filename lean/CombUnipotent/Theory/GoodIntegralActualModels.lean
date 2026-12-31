@@ -16,7 +16,6 @@ open scoped Classical ComplexConjugate
 variable {D : LocalData} {M : Models} (b : Catalog D M)
 
 open OscillatorChoice OscillatorChoice.SignatureData
-variable [LocalAssumptions (core D)]
 
 def Problems : Set OscillatorChoice.Rallis.Problem :=
   {r | ∃ i k, (initial b i).problem k = r}

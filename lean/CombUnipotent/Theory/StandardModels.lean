@@ -16,7 +16,21 @@ open scoped ComplexConjugate
 open Counting.Continuation
 
 namespace Langlands
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] {xs : DualPart} {s : Kind}
     {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
     {P : WallProduct} {q : Standards P} {e : EvaluationData q}
     {b : BadModel D h L} {I : Type} {w : L.model.U → I →₀ ℕ}
@@ -62,6 +76,7 @@ inductive Models (u : AmbientInduction D C h z L) : Prop where
       (hr : Connected D (C.Residual xs s z) (good xs s) s (reduced xs s z) .I)
       (len : ∀ x v, GoodCoinvariant.Length b.mixed.p.target.category (b.ind x v))
 
+omit hCharacterAction hPrimitive hLinearModels in
 theorem Models.blocks (d : Models u) : BlockData.Models u := by
   cases d with
   | direct base m ht hc hr => exact .direct (StandardSections.direct _ m base) ht hc hr
@@ -71,6 +86,7 @@ theorem Models.blocks (d : Models u) : BlockData.Models u := by
 namespace Models
 variable {Q : ParabolicFamily D C h z L} (m : Models Q.ambient)
 
+omit hLinearModels hCharacterAction hPrimitive in
 include m in
 theorem comparison (ht : Q.Registered) : CharacterAgreement Q.ambient :=
   m.blocks.comparison ht

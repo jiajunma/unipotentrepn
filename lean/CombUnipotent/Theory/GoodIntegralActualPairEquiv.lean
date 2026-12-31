@@ -18,8 +18,6 @@ variable {D : LocalData} {M : Models} (b : Catalog D M)
 open OscillatorChoice.Rallis
 open ClassicalGroup.Family ClassicalGroup.Family.SiegelFactors
 
-variable [LocalAssumptions (core D)]
-
 theorem test_list_iff :
     (∀ P ∈ testList b, P.Model) ↔
       Tests b ∧ ∀ (u : Tests b) (i : Index (forms b).stages)

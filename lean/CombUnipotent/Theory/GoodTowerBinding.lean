@@ -36,11 +36,8 @@ theorem assigned {s z w} (u : Position C S s z) (v : Position C A s.dual w)
 
 /-- Keep only the selected oscillator normalizations at registered
 positive-dimensional rows. This restricts the scope of local theorems. -/
-def bind (W : Tensors T) (C : Charts T) (D : LocalData) : LocalData := {D with
+abbrev bind (W : Tensors T) (C : Charts T) (D : LocalData) : LocalData := {D with
   fullLifts := fun t ↦ {r | r ∈ D.fullLifts t ∧ W.Assigned C t} }
-
-instance boundAssumptions [h : LocalAssumptions D] : LocalAssumptions (W.bind C D) where
-  __ := h
 
 theorem bound_iff :
     RegisteredRow (W.bind C D) t ↔ RegisteredRow D t ∧ W.Assigned C t := by
@@ -50,7 +47,8 @@ theorem bound_iff :
   · rintro ⟨⟨r,⟨hr,hm⟩,hu⟩,ha⟩
     exact ⟨r,⟨⟨hr,ha⟩,hm⟩,hu⟩
 
-theorem large [LocalAssumptions D] (r : RegisteredPlan (W.bind C D) L)
+theorem large [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+    [hPrimitive : Fact (LocalData.PrimitiveOn D)] (r : RegisteredPlan (W.bind C D) L)
     (p : Paint (x :: xs)) (hd : 2 ≤ (L.obj p).sig.dim) :
     W.Assigned C (r.plan.next p) :=
   (bound_iff.mp (registered r p hd)).2

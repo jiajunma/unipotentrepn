@@ -13,7 +13,7 @@ open Construction
 open Analysis.SectionTen.InductionStep Analysis.Positive Analysis.Symplectic
 open scoped ComplexConjugate
 
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hClifford : Fact (LocalData.CliffordOn D)] {xs : DualPart} {s : Kind}
     {z : Signs} {T : Tower} {C C' : Charts T} {h : DualOrbit xs (root s)}
 
 namespace ParabolicInput

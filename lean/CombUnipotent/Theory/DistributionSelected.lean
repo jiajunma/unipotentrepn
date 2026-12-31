@@ -17,7 +17,9 @@ open Counting.Continuation
 open scoped TensorProduct
 
 namespace Langlands
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hClifford : Fact (LocalData.CliffordOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)] {xs : DualPart} {s : Kind}
     {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
     {P : WallProduct} {q : Standards P} {e : EvaluationData q}
     {G M R V : Type} [Group G] [Group M]
@@ -47,6 +49,7 @@ structure Selected (w : Position C A s z) (p : Sheet D (C.Unip xs s z))
   central : PfaffianBlock F (SpecialGroup A).subtype b.basis
 
 variable (b : BlockData u e R {y // a.first y} M (specialMap w)) (l : Selected w p a b)
+omit hCharacterIndependent hCharacterAdditive in
 include l in
 theorem Selected.lift (i : A.dirs.generators) :
     ∃ f : ℝ → SpecialGroup A, ∀ x, (f x).val = A.dirs.curve i x := by
@@ -54,6 +57,7 @@ theorem Selected.lift (i : A.dirs.generators) :
     rw [← add_halves x,l.line,Orthogonal.mul,FinalTwist.square]
   exact ⟨fun x ↦ ⟨_,h x⟩,fun _ ↦ rfl⟩
 
+omit hCharacterIndependent hCharacterAdditive in
 theorem Selected.disjoint (ht : TwoOrbits xs s) : b.basis.DisjointPull (outer l.t) :=
   l.central.separate l.action (OrientedSections.nonzero w l.rows l.F ht)
     l.odd (l.lift b) (outer_apply l.t)

@@ -78,7 +78,7 @@ theorem canonical : GoodDirections.Canonical b := fun s z h ↦
 include u in
 theorem velocities : GoodDirections.Velocities b := (canonical u).velocities
 
-variable [LocalAssumptions D] {xs : DualPart} (p : Paint xs)
+variable {xs : DualPart} (p : Paint xs)
 
 def model : ModelAt (b.stages.obj p) :=
   (u _ _ (parameter p).valid).realization

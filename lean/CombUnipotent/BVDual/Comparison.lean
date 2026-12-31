@@ -9,7 +9,7 @@ open Analysis Analysis.SectionTen Analysis.SectionTen.InductionStep
 open ClassicalSpace Orbit Orbit.Levi Counting DualPart Module MixedBound GoodOscillator
 open scoped Classical
 
-variable {D : LocalData} [LocalAssumptions D] {S : Stage}
+variable {D : LocalData} {S : Stage}
   (P : Central.Parameters D S)
   (h : OrbitInput S.rows (root S.sig.kind))
   (u : OrbitFrame S) (v : Realization S.toClassicalGroup S.dirs)

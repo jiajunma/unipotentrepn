@@ -26,13 +26,31 @@ open GoodIntegral
 
 namespace GoodSiegel.Data
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered} (m : Data b r)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn D)] {M : Models}
+  {b : Catalog D M} {r : M.Registered}
+  (m : Data b r)
 
 def SingleHaar (k : Parameter) (t : Labels k.xs k.s k.z) (Y : Action (M.G k.s k.z)) : Prop :=
   ∃ W : Actual (b.position k r) k.orbit t (label k m.parabolic t) Y,
     m.IntegralCycles W.plan ∧ m.parabolic.VerifiedCycles k W
 
+omit hNormalizedCenter hInducedSupport hClifford hATranslation hAFiltration hAFamilies hACartans
+  hVogan hLinearModels hRegularCharacters hFamilyOrder hGeometricCut in
 set_option maxHeartbeats 900000 in
 theorem single_iff (k : Parameter) (t : Labels k.xs k.s k.z) (Y : Action (M.G k.s k.z)) :
     m.SingleHaar k t Y ↔ Nonempty (Action.Match (M.rep k.s k.z (label k m.parabolic t)) Y) := by
@@ -44,7 +62,8 @@ theorem single_iff (k : Parameter) (t : Labels k.xs k.s k.z) (Y : Action (M.G k.
   exact ⟨W,h.plan.symm ▸ m.integral_cycles,h⟩
 
 set_option maxHeartbeats 1100000 in
-theorem classify_single (k : Parameter) (w : b.Wall r k) :
+theorem classify_single (k : Parameter)
+    (w : b.Wall r k) :
     Classifies (b.Special r k) (m.SingleHaar k) := by
   refine ⟨⟨Equiv.ofBijective _ (m.parabolic.classification k w).1,?_⟩,?_⟩
   · intro t Y h

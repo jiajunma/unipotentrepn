@@ -59,7 +59,8 @@ theorem agreement_of_sections (hx : Series p.tail X)
   obtain ⟨s⟩ := (analytic z).vector Q.setup Q.member r (GoodGrowth.series hx) (P.natural j)
   exact (Representative.of_model r v hv s).sign
 
-theorem ChartsAt.geometries [LocalAssumptions D] (g : ChartsAt m P X)
+theorem ChartsAt.geometries [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+    [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)] (g : ChartsAt m P X)
     (r : Agreement m P X) (hx : Series p.tail X) :
     GoodIntegral.Directional.Geometries m.Z P X := by
   intro j

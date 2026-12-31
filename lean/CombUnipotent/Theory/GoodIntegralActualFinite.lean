@@ -12,22 +12,17 @@ open DualPart Orbit Orbit.MYD Counting Counting.BlockSigns Construction _root_.I
 open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
-attribute [local instance] SiegelRegistered.assumptions
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
 /-- The comparison only replaces expansion data by matched limits. The scalar
 tests are proved directly on the flags, without enlarging the pair domain. -/
-def finiteList (E : LocalData) : LocalData :=
+abbrev finiteList (E : LocalData) : LocalData :=
   { E with matchedModels := E.expansionModels, expansionModels := ∅ }
 
-theorem restore_finite {E : LocalData} (hm : E.matchedModels = ∅)
-    (a : LocalAssumptions (finiteList E)) : LocalAssumptions E where
-  __ := a
-  matchedLimits := by
-    rw [hm]
-    exact vacant.matchedLimits
-  expansions R e := R.of_matched (a.matchedLimits R e)
+theorem restore_finite {E : LocalData} (a : LocalData.MatchedLimitsOn (finiteList E)) :
+    LocalData.ExpansionsOn E :=
+  fun R hR ↦ R.of_matched (a R hR)
 
 variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
     (c : CycleDataAt b hAtlas t h) (w : ClassicalAt b hAtlas t h)
@@ -35,29 +30,51 @@ variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
 
 variable {xs : DualPart} {s : Kind} {z : Signs} {q : DualOrbit xs (root s)}
 
-def finiteInputs := finiteList (expansionList b hAtlas t h c w r)
+abbrev finiteInputs := finiteList (expansionList b hAtlas t h c w r)
 
 theorem finite_domains :
     (finiteInputs b hAtlas t h c w r).matchedModels = flagGerms b hAtlas t h c w ∧
     (finiteInputs b hAtlas t h c w r).expansionModels = ∅ ∧
-    (finiteInputs b hAtlas t h c w r).germs = ∅ ∧
-    (finiteInputs b hAtlas t h c w r).siegel = ∅ := ⟨rfl,rfl,rfl,rfl⟩
+    (finiteInputs b hAtlas t h c w r).germs = ∅ := ⟨rfl,rfl,rfl⟩
 
-theorem finite_recover (a : LocalAssumptions (finiteInputs b hAtlas t h c w r)) :
-    LocalAssumptions (combinedList b hAtlas t h c) :=
-  expansion_recover b hAtlas t h c w r (restore_finite rfl a)
+variable [hr : Fact (LocalData.RegularTraceOn (factorList b hAtlas t h c w r))]
+  [hm : Fact (LocalData.MatchedLimitsOn (finiteInputs b hAtlas t h c w r))]
 
-theorem theorem_2_1_at_finite [a : LocalAssumptions (finiteInputs b hAtlas t h c w r)]
+include w r in
+theorem finite_recover :
+    Fact (LocalData.TopWavefrontOn (familyList b hAtlas t h (actualChoices b) c)) :=
+  expansion_recover b hAtlas t h c w r (hx := ⟨restore_finite (E := expansionList b hAtlas t h c w r) hm.out⟩)
+
+variable [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+
+  [hPrimitive : Fact (LocalData.PrimitiveOn (scope b hAtlas t h (actualChoices b)))]
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn (scope b hAtlas t h (actualChoices b)))]
+  [hFamilySchmidVilonen : Fact (LocalData.FamilySchmidVilonenOn (familyList b hAtlas t h (actualChoices b) c))]
+
+theorem theorem_2_1_at_finite
     (hz : Counting.Form xs s z)
-    (d : AtOrbit b hAtlas t h c q z (localProof := finite_recover b hAtlas t h c w r a)) :
-    Application b hAtlas t h c hz d (localProof := finite_recover b hAtlas t h c w r a) :=
-  theorem_2_1_at b hAtlas t h c hz d (localProof := finite_recover b hAtlas t h c w r a)
-
-theorem theorem_2_1_at_finite_transitions
-    [a : LocalAssumptions (omitLengths (finiteInputs b hAtlas t h c w r))]
-    (g : Edges (finiteInputs b hAtlas t h c w r)) (hz : Counting.Form xs s z)
-    (d : AtOrbit b hAtlas t h c q z (localProof := finite_recover b hAtlas t h c w r (from_edges a g))) :
-    Application b hAtlas t h c hz d (localProof := finite_recover b hAtlas t h c w r (from_edges a g)) :=
-  theorem_2_1_at_finite b hAtlas t h c w r hz d (a := from_edges a g)
+    (d : let _ := group_trace b hAtlas t h c w (realizeModels r)
+         let _ := finite_recover b hAtlas t h c w r
+         AtOrbit b hAtlas t h c q z) :
+    let _ := group_trace b hAtlas t h c w (realizeModels r)
+    let _ := finite_recover b hAtlas t h c w r
+    Application b hAtlas t h c hz d := by
+  let _ := group_trace b hAtlas t h c w (realizeModels r)
+  let _ := finite_recover b hAtlas t h c w r
+  exact theorem_2_1_at b hAtlas t h c hz d
 
 end BMSZ.Theory.GoodIntegral.Actual

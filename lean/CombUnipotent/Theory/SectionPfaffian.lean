@@ -18,7 +18,10 @@ open Counting.Continuation
 open scoped TensorProduct
 
 namespace Langlands
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hClifford : Fact (LocalData.CliffordOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] {xs : DualPart} {s : Kind}
     {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
     {P : WallProduct} {q : Standards P} {e : EvaluationData q}
     {G M : Type} [Group G] [Group M]
@@ -35,7 +38,7 @@ variable {d : Branch u e (R := C.Residual xs s z)
 
 def inclusion : G →* S.G := v.group.symm.toMonoidHom.comp d.reading.subgroup
 
-omit [LocalAssumptions D] in
+omit hClifford hCharacterIndependent hCharacterAdditive hNormalizedTrace in
 include v r in
 theorem nonzero (ht : TwoOrbits xs s) : F.χ F.F.w ≠ 0 := by
   have he : goodRows S.rows .D = [] := by
@@ -50,6 +53,7 @@ theorem nonzero (ht : TwoOrbits xs s) : F.χ F.F.w ≠ 0 := by
 variable (det : ∀ g, j.δ (v.group g) = Central.det S g)
     (line : ∀ i x y, S.dirs.curve i (x+y) = S.dirs.curve i x * S.dirs.curve i y)
 
+omit hCharacterIndependent hNormalizedTrace in
 include j line in
 theorem lift (x : L.model.U) (y : C.Residual xs s z) (i : S.dirs.generators) :
     ∃ a : ℝ → G, ∀ t, inclusion (d := d) v (a t) = S.dirs.curve i t := by
@@ -63,6 +67,7 @@ theorem lift (x : L.model.U) (y : C.Residual xs s z) (i : S.dirs.generators) :
   change v.group.symm (d.reading.subgroup (a t)) = _
   rw [ha,v.group.symm_apply_apply]
 
+omit hCharacterIndependent hNormalizedTrace in
 include r det line in
 theorem disjoint (A : F.Action) (b : PfaffianBlock F (inclusion (d := d) v) d.basis)
     (ht : TwoOrbits xs s) (x : L.model.U) (y : C.Residual xs s z) :

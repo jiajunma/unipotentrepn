@@ -14,7 +14,21 @@ open Analysis.SectionTen.InductionStep Analysis.Positive Analysis.Symplectic
 open scoped ComplexConjugate
 
 namespace Langlands.StandardSections.Models
-variable {D : LocalData} [LocalAssumptions D] {S : Stage} {s : Kind}
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] {S : Stage} {s : Kind}
     {z : Signs} {T : Tower} {C : Charts T} {u : Position C S s z}
     {L : A.Linear} {h : DualOrbit S.rows (root s)} {Q : ParabolicFamily D C h z L}
     {K : Set S.R} {cw : Set (Action (T.G s z))}

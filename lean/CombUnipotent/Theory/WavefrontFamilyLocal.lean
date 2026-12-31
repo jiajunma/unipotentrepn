@@ -58,13 +58,14 @@ theorem InducedFamily.inputs (hb : MatrixSupport Z u (d.Y j).τ) :
   have e := d.source_eq Z u ha sv hv j
   exact ⟨hb,d.n j,w,e.symm.trans hw,d.witness Z u ha j sv,hw'⟩
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
 
 include h hv in
 theorem InducedFamily.registered (reg : d.parabolic Z u ha ∈ D.parabolics)
     (hb : MatrixSupport Z u (d.Y j).τ) : TargetInputs Z u v (d.Y j).τ :=
-  d.inputs Z u ha j (LocalAssumptions.schmidVilonen _ reg)
-    ((comparisons_iff _).mp (LocalAssumptions.wavefrontInduction _ reg)).2 hv h hb
+  d.inputs Z u ha j (hSchmidVilonen.out _ reg)
+    ((comparisons_iff _).mp (hWavefrontInduction.out _ reg)).2 hv h hb
 
 end WavefrontRow
 end BMSZ.Theory

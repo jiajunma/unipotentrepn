@@ -13,7 +13,6 @@ open DualPart Orbit Orbit.MYD Counting Counting.BlockSigns Construction _root_.I
 open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
-attribute [local instance] SiegelRegistered.assumptions
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
@@ -25,7 +24,7 @@ variable (r : FactorModels (ordinaryList b hAtlas t h c w))
 
 /-- List only the asymptotic formulas for the two fixed families.
 The bound on the source distribution is derived from regularity. -/
-def expansionList : LocalData :=
+abbrev expansionList : LocalData :=
   {factorList b hAtlas t h c w r with
     germs := ∅
     expansionModels := flagGerms b hAtlas t h c w }
@@ -37,27 +36,23 @@ theorem expansion_domains :
     (expansionList b hAtlas t h c w r).topFamilies = ∅ ∧
     (expansionList b hAtlas t h c w r).nuclearModels = ∅ ∧
     (expansionList b hAtlas t h c w r).kernelProblems = ∅ ∧
-    (expansionList b hAtlas t h c w r).siegel = ∅ ∧
     (expansionList b hAtlas t h c w r).expansionModels = flagGerms b hAtlas t h c w :=
-  ⟨fun _ _ _ _ ↦ rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
+  ⟨fun _ _ _ _ ↦ rfl,rfl,rfl,rfl,rfl,rfl⟩
 
-theorem expansion_iff :
-    LocalAssumptions (expansionList b hAtlas t h c w r) ↔
-      LocalAssumptions (factorList b hAtlas t h c w r) := by
+theorem expansion_iff (v : LocalData.RegularTraceOn (factorList b hAtlas t h c w r)) :
+    LocalData.ExpansionsOn (expansionList b hAtlas t h c w r) ↔
+      LocalData.AsymptoticsOn (ordinaryList b hAtlas t h c w) := by
+  have hflag := flag_expansions_iff b hAtlas t h c w
+    (fun Q hQ ↦ v Q (.inl (.inr hQ)))
   constructor
-  · intro a
-    refine {a with expansions := vacant.expansions,asymptotics := ?_}
-    have v := (flag_expansions_iff b hAtlas t h c w
-      (fun Q hQ ↦ a.regularTrace Q (.inl (.inr hQ)))).mpr a.expansions
-    exact fun R e ↦ Or.elim e False.elim (v R)
+  · intro a R e
+    exact Or.elim e False.elim (hflag.mpr a R)
   intro a
-  refine {a with asymptotics := vacant.asymptotics,expansions := ?_}
-  exact (flag_expansions_iff b hAtlas t h c w
-    (fun Q hQ ↦ a.regularTrace Q (.inl (.inr hQ)))).mp
-      (fun R hR ↦ a.asymptotics R (.inr hR))
+  exact hflag.mp (fun R hR ↦ a R (.inr hR))
 
-theorem expansion_recover (a : LocalAssumptions (expansionList b hAtlas t h c w r)) :
-    LocalAssumptions (combinedList b hAtlas t h c) :=
-  factor_recover b hAtlas t h c w r ((expansion_iff b hAtlas t h c w r).mp a)
+theorem expansion_recover [hr : Fact (LocalData.RegularTraceOn (factorList b hAtlas t h c w r))]
+    [hx : Fact (LocalData.ExpansionsOn (expansionList b hAtlas t h c w r))] :
+    Fact (LocalData.TopWavefrontOn (familyList b hAtlas t h (actualChoices b) c)) :=
+  factor_recover b hAtlas t h c w r (ha := ⟨(expansion_iff b hAtlas t h c w r hr.out).mp hx.out⟩)
 
 end BMSZ.Theory.GoodIntegral.Actual

@@ -18,7 +18,16 @@ open Counting.Continuation
 open scoped TensorProduct
 
 namespace Langlands
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] {xs : DualPart} {s : Kind}
     {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
     {P : WallProduct} {q : Standards P} {e : EvaluationData q}
     {G M R V : Type} [Group G] [Group M]
@@ -56,13 +65,14 @@ inductive Models (u : AmbientInduction D C h z L) : Prop where
       (hr : Connected D (C.Residual xs s z) (good xs s) s (reduced xs s z) .I)
       (len : ∀ x v, GoodCoinvariant.Length b.p.target.category (d.ind x v).Y)
 
+omit hNormalizedCenter hInducedSupport hATranslation hAFiltration hAFamilies hACartans hVogan in
 theorem Models.cases (d : Models u) : TraceCases u := by
   cases d with
   | direct m ht hc hr => exact m.cases ht hc hr
   | double m ht hc hr => exact m.cases ht hc hr
   | oriented m ht hc hr len => exact m.cases ht hc hr len
 
-structure Family (D : LocalData) [LocalAssumptions D] (C : Charts T)
+structure Family (D : LocalData) [Fact (LocalData.CliffordOn D)] (C : Charts T)
     (h : DualOrbit xs (root s)) (z : Signs) : Prop where
   outside : ¬Fits xs s z → Whole D (C.Unip xs s z) xs s z
   pure : Fits xs s z → OrbitInput xs (root s) → Full D (C.Unip xs s z) xs s z

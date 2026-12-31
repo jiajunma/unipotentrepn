@@ -20,7 +20,7 @@ attribute [local instance] Two.model_poly polynormable_quotient first_quotient
 variable {s : Kind} {k : ℕ} {xs : DualPart} {q : Signs} {A U R : ClassicalGroup}
 
 namespace Rows
-variable (Z : Rows s xs q A U R) [LocalAssumptions Z.support]
+variable (Z : Rows s xs q A U R) [Fact (LocalData.CharacterIndependentOn Z.support)]
 
 theorem direct_sum (hs : s ≠ .Cstar) :
     let P := Z.normalizedProblem
@@ -55,11 +55,11 @@ end Rows
 independently of the character hypothesis, then apply the comparison at that family. -/
 theorem all_rallis (a : Allowed s k) (r : R.CoverData) (e : Large s k R.sig) :
     ∃ (xs : DualPart) (q : Signs) (A U : ClassicalGroup) (Z : Rows s xs q A U R),
-      xs.sum = k ∧ Z.support.siegel = ∅ ∧
-      ∀ [LocalAssumptions Z.support], Z.normalizedProblem.Rallis ∧
+      xs.sum = k ∧
+      ∀ [Fact (LocalData.CharacterIndependentOn Z.support)], Z.normalizedProblem.Rallis ∧
         ∀ hc : s = .Cstar, Strict Z.normalizedProblem (LowerFamily.Z Z.normalizedProblem hc) := by
   obtain ⟨ys,p,A,U,h,⟨Z⟩⟩ := rows_exist a r e
-  refine ⟨ys,p,A,U,Z,h,Z.no_siegel,?_⟩
+  refine ⟨ys,p,A,U,Z,h,?_⟩
   intro
   exact ⟨Z.decomposition,Z.strict⟩
 

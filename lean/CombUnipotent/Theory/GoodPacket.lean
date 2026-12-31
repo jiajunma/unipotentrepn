@@ -42,7 +42,10 @@ theorem theorem_3_16_a (t : Labels xs s z) :
   · exact g.star.entry h _ z t
   · exact g.ordinary.entry_at h _ z t
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
 
 /-- Part (b) exhausts the specified packet. Part (a) then applies to
 every class, including when the packet is empty. -/

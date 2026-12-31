@@ -32,9 +32,10 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
 
 open IntegralChange
 
-variable [LocalAssumptions D] (z : (L.obj p).toClassicalGroup.CoverData)
+variable [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] (z : (L.obj p).toClassicalGroup.CoverData)
   (ez : (L.obj p).cycles = lines z (SquareRoot.orbit p))
-  {D₀ : LocalData} [LocalAssumptions D₀] (r : RegisteredPlan (W.bind C D₀) L)
+  {D₀ : LocalData} [Fact (LocalData.CharacterActionOn D₀)] [Fact (LocalData.PrimitiveOn D₀)] (r : RegisteredPlan (W.bind C D₀) L)
 
 include e hv hc ez in
 theorem normalized_on_plan :

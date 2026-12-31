@@ -14,7 +14,8 @@ open Analysis.SectionTen.InductionStep Analysis.Positive Analysis.Symplectic
 open scoped Classical ComplexConjugate
 
 variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
-  {D : LocalData} [LocalAssumptions D] {L : Stages}
+  {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] {L : Stages}
   (r : RegisteredPlan (W.bind C D) L) (f : TowerForms r.plan C)
   (d : Components C A) (l : Lines A C) (h : W.ZeroSpace C)
 

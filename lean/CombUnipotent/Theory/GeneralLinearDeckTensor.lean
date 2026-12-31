@@ -77,7 +77,10 @@ theorem action_unitary :
       Unitarizable (tensor (GLUnitary.covered hr (F.rep x)) (T.rep .M z y.val)) :=
   descend_unitarizable _
 
-variable {D : LocalData} [LocalAssumptions D] (hL : A.Problem.linear L ∈ D.typeA)
+variable {D : LocalData} [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)] (hL : A.Problem.linear L ∈ D.typeA)
   (hF : F ∈ D.linearFamilies L)
 
 include hL hF in

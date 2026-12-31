@@ -12,13 +12,21 @@ open DualPart Orbit Orbit.MYD Counting Counting.BlockSigns Construction _root_.I
 open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
-attribute [local instance] SiegelRegistered.assumptions
+
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
 
 variable {D : LocalData} {M : Models} (b : Catalog D M)
 
 open GoodSiegel _root_.ACResult
 
-variable {b} [LocalAssumptions D] {r : M.Registered} (d : GoodSiegel.Data b r)
+variable {b} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn D)] {r : M.Registered}
+  (d : GoodSiegel.Data b r)
     (k : Parameter)
 
 /-- The index set is obtained by the Pieri calculation. -/

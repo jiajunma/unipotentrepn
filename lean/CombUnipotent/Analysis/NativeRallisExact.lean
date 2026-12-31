@@ -21,7 +21,7 @@ attribute [local instance] Two.model_poly QuotientDual.polynormable_quotient
   dk_compact dk_count dk_right dk_finite dk_open dk_inv
 
 variable (P : SiegelProblem) (hc : P.s = .Cstar)
-  {L : LocalData} [LocalAssumptions L]
+  {L : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn L)]
   (r : Ordinary.characters P.R ∈ L.characters P.R.G)
 
 include r in

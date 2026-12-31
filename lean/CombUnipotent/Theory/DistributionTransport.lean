@@ -17,7 +17,8 @@ open Langlands (pull)
 open UnitaryLift (ShortExact)
 
 namespace CharacterSpace
-variable {D : LocalData} [LocalAssumptions D] {G H : Type} [Group G] [Group H]
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)] {G H : Type} [Group G] [Group H]
     {X : CharacterSpace G} {I : Type}
 variable (hx : X ∈ D.characters G) (hc : X.ClosedUnderSubobjects)
 
@@ -54,7 +55,7 @@ theorem transport_simple {U : Action G} (hu : U ∈ X.cw) (su : U.Simple) :
 theorem transport_finite {U : Action X.category.G} (hu : U ∈ X.cw)
     (len : GoodCoinvariant.Length X.category U) :
     transport f hx hc (X.trace U) = X.trace (pull f U) := by
-  have A := LocalAssumptions.characterAdditive X hx
+  have A := hCharacterAdditive.out X hx
   induction len with
   | zero h =>
     rw [A.1 _ hu h,A.1 _ (stable _ hu) h,map_zero]

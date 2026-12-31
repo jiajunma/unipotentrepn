@@ -1,4 +1,4 @@
-import CombUnipotent.Theory.SiegelCriterionLedger
+import CombUnipotent.Theory.SiegelCriterionModels
 import CombUnipotent.Analysis.PositiveCanonical
 
 /-! # Schrödinger operators fixing the momentum subspace -/

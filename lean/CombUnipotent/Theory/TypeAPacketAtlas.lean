@@ -14,7 +14,7 @@ open scoped ComplexConjugate
 open GoodUnitary.Fair (Occurs)
 open UnitaryLift
 
-variable {G α : Type} [Group G] {F : Frame G} {k : Deck G}
+variable {G α : Type} [Group G] {n : ℕ} {F : Frame G n} {k : Deck G}
   {X Y : Action G} {xs : DualPart} {P : α → Action G}
 
 theorem matched_deck (m : Action.Match X Y) (hk : k.Genuine X) : k.Genuine Y := by
@@ -54,14 +54,14 @@ theorem Special.transfer (h : F.Special k xs X) (d : F.Differentiated)
   rw [← matched_ideal m q r]
   exact (q.equal_iff xs h.1.2.2.1).mp h.2
 
-def paper (F : Frame G) (k : Deck G) (xs : DualPart) (P : α → Action G) : UnipotentPacket where
+def paper (F : Frame G n) (k : Deck G) (xs : DualPart) (P : α → Action G) : UnipotentPacket where
   G := G
   U := F.Packet k xs P
   rep x := P x.val
 
 /-- A choice of representatives of ordinary CW irreducibles.
 Neither the group cover condition nor a nilpotent orbit enters here. -/
-structure Atlas (F : Frame G) (P : α → Action G) : Prop where
+structure Atlas (F : Frame G n) (P : α → Action G) : Prop where
   complete : ∀ X ∈ F.cw, X.Simple → ∃ i, P i ∈ F.cw ∧ Nonempty (Action.Match X (P i))
   separate : ∀ i j, P i ∈ F.cw → P j ∈ F.cw → (P i).Simple → (P j).Simple →
     Nonempty (Action.Match (P i) (P j)) → i = j

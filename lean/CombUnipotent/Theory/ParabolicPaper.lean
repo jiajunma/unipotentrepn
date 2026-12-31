@@ -18,13 +18,28 @@ open scoped ComplexConjugate
 open Analysis.SectionTen TypeAPacket
 open UnitaryLift
 namespace Langlands.BlockData
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] {xs : DualPart} {s : Kind}
     {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
     {h : DualOrbit xs (root s)}
 
 namespace Models
 variable {b : ParabolicFamily D C h z L} (m : Models b.ambient)
 
+omit hRegularCharacters hFamilyOrder hGeometricCut hLinearModels hCharacterAction hPrimitive in
 include m in
 theorem comparison (d : b.Registered) : CharacterAgreement b.ambient :=
   m.cases.agreement (b.tested d)
@@ -45,6 +60,7 @@ variable {S : Stage} {w : Position C S s z} {ht : DualOrbit S.rows (root s)}
     (hk : Maximal (B.Admissible F.χ) K) (reps : Paper.Atlas T s z cw)
 
 include a chart adj r g hk reps
+omit hRegularCharacters hFamilyOrder hGeometricCut hLinearModels in
 theorem row : Paper.Row D (Paper.Special w cw K) (Construction.count S.rows s z) :=
   .other chart adj r g a.input hk reps
 

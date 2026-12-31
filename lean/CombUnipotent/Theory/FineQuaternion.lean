@@ -15,7 +15,9 @@ open Analysis (Kind)
 open Construction Analysis.SectionTen.InductionStep
 open Counting.Continuation Langlands CharacterSpace
 open Counting Counting.BlockSigns
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)] {xs : DualPart} {s : Kind}
     {h : DualOrbit xs (root s)} {L : A.Linear} {b : BadModel D h L}
 variable {G M J : Type} [Group G] [Group M] [TopologicalSpace G] [IsTopologicalGroup G]
     {T : Tower} {C : Charts T} {P : WallProduct} {q : Standards P}

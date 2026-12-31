@@ -20,7 +20,13 @@ open Counting.Continuation
 open scoped TensorProduct
 
 namespace Langlands
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] {xs : DualPart} {s : Kind}
     {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
     {P : WallProduct} {q : Standards P} {e : EvaluationData q}
     {G M R S : Type} [Group G] [Group M]
@@ -70,7 +76,8 @@ theorem agrees {x : L.model.U} {v : C.Residual xs s z} {y : R} (m : d.Model x v 
   rw [d.tests.actual d.hp hV hx,d.pure.image] at hy
   exact fun i ↦ (d.reading.coefficient d.basis d.hx hy i).symm
 
-omit [LocalAssumptions D] in
+omit hATranslation hAFiltration hAFamilies hACartans hVogan hCharacterIndependent
+  hCharacterAdditive hNormalizedTrace in
 /-- No projection or separate character calculation is required if
 the restricted action itself is the ordinary induction model. -/
 theorem from_pull {x : L.model.U} {v : C.Residual xs s z} {y : R}

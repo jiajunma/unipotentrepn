@@ -2,6 +2,8 @@ import CombUnipotent.LeviExtension.CompactModelExtension
 import CombUnipotent.LeviExtension.CompactModelIntertwines
 import CombUnipotent.LeviExtension.CompactModelSamples
 import CombUnipotent.Analysis.NativeRallisGeneral
+import CombUnipotent.Theory.GoodIntegralInducedGlobal
+import CombUnipotent.Theory.GoodIntegralInducedFixed
 
 /-! # Compact restriction on the normalized descent rows -/
 

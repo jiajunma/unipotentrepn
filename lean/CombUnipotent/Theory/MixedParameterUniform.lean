@@ -13,7 +13,10 @@ open scoped Classical ComplexConjugate
 
 open Analysis.SectionTen Analysis.QuotientDual
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M) (k : Key)
+variable {D : LocalData} [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)] {M : Models} (b : Catalog D M) (k : Key)
 
 /-- The sign of a central extension does not enter the bounded
 annihilator theorem. The cycle assignment is the same for both signs. -/
@@ -30,6 +33,7 @@ def OnGroup : Prop :=
 variable (r : M.Registered) (f : Key → Bool)
   (a : SmoothCategory (M.representatives r.stable) (b.charts r))
 
+omit hClifford hRegularCharacters hFamilyOrder hGeometricCut in
 theorem in_chart (p : OnGroup b k) : StableBound b r f k := by
   intro x q hb hi
   have e := p x hi.1 hi.2
@@ -37,6 +41,7 @@ theorem in_chart (p : OnGroup b k) : StableBound b r f k := by
   rw [stable_eq]
   exact e hb.genuine hb.bounded q.d q.derived hb.central
 
+omit hClifford hRegularCharacters hFamilyOrder hGeometricCut in
 include a in
 theorem on_group (p : StableBound b r f k) : OnGroup b k := by
   intro x hx

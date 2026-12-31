@@ -16,7 +16,6 @@ namespace OscillatorChoice.Rallis
 attribute [local instance] model_poly polynormable_quotient first_quotient
   StarExact.full_smul StarExact.full_t2 dk_compact dk_count dk_right dk_finite dk_open
 
-
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open StarExact.IntegralTests
 open ClassicalGroup.Family Analysis.OpenCell.Compact Diagonal.Forms
@@ -33,8 +32,10 @@ variable {φ ψ : R.G → ℂ}
 
 variable (S : Set ClassicalGroup)
 
-theorem support_of_families {D : LocalData} [LocalAssumptions D]
-    (h : ∀ R ∈ S, finiteFamilies D R) : LocalAssumptions (support S) :=
+theorem support_of_families {D : LocalData}
+    [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+    [hRegularTrace : Fact (LocalData.RegularTraceOn D)]
+    (h : ∀ R ∈ S, finiteFamilies D R) : Fact (LocalData.CharacterIndependentOn (support S)) :=
   (support_iff S).mpr fun R hR ↦
     independent_of_families (ambient_multiplicity R) (h R hR)
 

@@ -48,7 +48,7 @@ the replacement block is treated in [the marked Cartan chapter](../src/chapters/
 - For cited results, **Y** records partial or conditional coverage, **T** a statement only and **X** a missing statement. A citation across the two papers still requires work on the underlying claim when it belongs to this project.
 - **D** records a definition or equivalent encoding. **R** is a reference for the reader. Examples, conjectures and hypotheses are excluded from the result counts. Update missing entries when more precise evidence becomes available.
 - For example, `thm:paper_2_1@theorem_2_1` selects one declaration under a [blueprint label](https://jiajunma.github.io/unipotentrepn/reader.html#thm:paper_2_1). A bare label refers to the whole group of declarations and their hypotheses. A projection, a statement or a proof parameterized by a model does not establish an unconditional result.
-- [LocalAssumptions](../../CombUnipotent/LocalAssumptions.lean) records mathematical inputs at specified indices. A theorem using only standard kernel axioms may still depend on this class, ordinary arguments, model fields or an empty index. The input column identifies areas to check. It does not establish use of particular fields.
+- [LocalData](../../CombUnipotent/LocalData.lean) selects the objects in each application. A proof needs the corresponding independent [mathematical inputs](../../../sheaf/INPUTS.md). Inspect arguments, instances, model fields and the actual index set even when the kernel reports only standard axioms. The input column identifies areas to check.
 
 ## Correction index
 
@@ -96,8 +96,11 @@ For HOWE, first consult the [declarations used at each paper call](HOWE.md).
 The real graph and head theorems are proved. Entries about a given integral
 can also require nonvanishing, positivity or an independent cycle comparison.
 The unitary recursion in A-12.5 has its own [one-step inputs](../../CombUnipotent/Unitary/LiftInputs.lean).
-The [current deduction](../../CombUnipotent/Unitary/Construction.lean) still uses registered
-hypotheses. [AS7](ac/smooth.md#as7-applying-this-to-jams-122) gives the proof in prose
+The [current deduction](../../CombUnipotent/Unitary/Construction.lean)
+requires completions, both seeds, the primitive comparison, weakly fair
+models, duality, the one-step theta estimates and the type A calculations.
+The [input map](../../../sheaf/INPUTS.md) distinguishes the proof tasks
+for these ingredients from the two oscillator tests. [AS7](ac/smooth.md#as7-applying-this-to-jams-122) gives the proof in prose
 for the corrected tensor action.
 
 ## Rebuilding the page index

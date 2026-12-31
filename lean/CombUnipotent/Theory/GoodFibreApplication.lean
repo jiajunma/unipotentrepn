@@ -19,7 +19,20 @@ open _root_.ACResult _root_.ILS Orbit.MYD
 open GoodOrigin
 open BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+attribute [local instance] GoodCharacter.expanded_character
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)] {M : Models}
   (b : Catalog D M) (r : M.Registered)
 
 /-- Two choices remain at the local rows. At small stages choose
@@ -39,6 +52,9 @@ namespace Data
 variable {b r} (m : Data b r) (k : Parameter)
 include m
 
+omit hCharacterAction hPrimitive hNormalizedCenter hInducedSupport hClifford hRegularCharacters
+  hFamilyOrder hGeometricCut hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels
+  in
 theorem rows : GoodCharacter.Data b r where
   smooth := m.smooth
   pairs := m.pairs
@@ -49,6 +65,8 @@ theorem rows : GoodCharacter.Data b r where
     exact origin b t h u hu
   doubled := m.doubled
 
+omit hNormalizedCenter hInducedSupport hATranslation hAFiltration hAFamilies hACartans hVogan
+  hLinearModels hRegularCharacters hFamilyOrder hGeometricCut in
 theorem row (w : b.Wall r k) :
     Paper.Row ((GoodCharacter.catalog b).scopeData r) (b.Special r k)
       (Construction.count k.xs k.s k.z) :=

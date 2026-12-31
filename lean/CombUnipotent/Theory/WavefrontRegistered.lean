@@ -18,7 +18,8 @@ variable {A U R : InductionStep.ClassicalGroup} {s : Kind} {xs : DualPart} {q : 
   [AddCommGroup Y] [Module ℂ Y] [TopologicalSpace Y]
 variable {π : A.G →* (X →L[ℂ] X)} {ρ : U.G →* (Y →L[ℂ] Y)}
   (p : Pair Z u π ρ)
-  {D : LocalData} [LocalAssumptions D] (reg : model Z u p ∈ D.parabolics)
+  {D : LocalData} [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)] (reg : model Z u p ∈ D.parabolics)
   {v : ILS.MarkedCycle}
   (ha : (assignment (Z.phase k).source (DualPart.momentDescent xs (q.1+q.2))).has π v)
 

@@ -17,12 +17,23 @@ open scoped ComplexConjugate
 open _root_.ILS FinalTwist MeasureTheory
 open Analysis.StarExact Analysis.QuotientDual Topology
 
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hUnitaryFair : Fact (LocalData.UnitaryFairOn D)]
+  [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hTopCells : Fact (LocalData.TopCellsOn D)] [hLands : Fact (LocalData.LandsOn D)]
+  [hBarbasch : Fact (LocalData.BarbaschOn D)] {xs : DualPart} {s : Kind}
   {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
 
 /-- Inputs for a table entry. In mixed parity there are no
 composition factors and no restriction square to specify. -/
-structure AmbientInput (D : LocalData) [LocalAssumptions D] (C : Charts T)
+structure AmbientInput (D : LocalData) [Fact (LocalData.CliffordOn D)] (C : Charts T)
     (h : DualOrbit xs (root s)) (z : Signs) : Prop where
   outside : ¬Fits xs s z → Whole D (C.Unip xs s z) xs s z
   pure : Fits xs s z → OrbitInput xs (root s) → Full D (C.Unip xs s z) xs s z
@@ -33,15 +44,20 @@ namespace AmbientInput
 variable (g : ConstructionModel D C) (m : AmbientInput D C h z)
 include g m
 
+omit hUnitaryFair hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels hTopCells
+  hLands hBarbasch in
 theorem packet : PacketInput D C h z := by
   refine ⟨m.outside,m.pure,?_⟩
   intro hf hn
   obtain ⟨L,b,e,k⟩ := m.mixed hf hn
   exact ⟨L,⟨k.model g e⟩⟩
 
+omit hUnitaryFair hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels hTopCells
+  hLands hBarbasch in
 theorem table : Table21 D (.other C xs s z) (Construction.count? xs s z) :=
   .other g (m.packet g)
 
+omit hUnitaryFair hTopCells hLands hBarbasch in
 theorem classification :
     Nonempty (Induced h z ≃ C.Unip xs s z) ∧
     Construction.count? xs s z = some (Nat.card (C.Unip xs s z)) ∧ C.Unitarity xs s z :=
@@ -61,6 +77,7 @@ namespace CharacterAgreement
 variable {b : AmbientInduction D C h z L} (g : ConstructionModel D C) (k : CharacterAgreement b)
   (e : b.Tested)
 
+omit hUnitaryFair hLinearModels hTopCells hLands hBarbasch in
 include g k e in
 /-- The same bijection computes the actual cycle, not only
 the cardinality of the orbit packet. -/

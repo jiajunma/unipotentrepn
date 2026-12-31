@@ -5,7 +5,7 @@
   \label{lem:gi_regular}
   \lean{BMSZ.Theory.GoodIntegral.Actual.CharacterTests, BMSZ.Theory.GoodIntegral.Actual.charactersAt, BMSZ.Theory.GoodIntegral.Actual.charactersAt_eq, BMSZ.Theory.GoodIntegral.Actual.forget_characters, BMSZ.Theory.GoodIntegral.Actual.regularList, BMSZ.Theory.GoodIntegral.Actual.regular_iff, BMSZ.Theory.GoodIntegral.Actual.regular_to_hc, BMSZ.Theory.GoodIntegral.Actual.regular_recover}
   \lean{BMSZ.Theory.GoodIntegral.Actual.ClassicalAt, BMSZ.Theory.GoodIntegral.Actual.ordinaryTests, BMSZ.Theory.GoodIntegral.Actual.ordinaryList}
-  \lean{BMSZ.LocalData.regularModels, BMSZ.LocalAssumptions.regularTrace}
+  \lean{BMSZ.LocalData.regularModels, BMSZ.LocalData.RegularTraceOn}
   \leanok
   \uses{lem:gi_germs,lem:gi_trace_list,thm:wf_regular_formula,cor:wf_tests_formula}
   Remove the top induction requests from the combined list.
@@ -18,10 +18,9 @@
 \end{lemma}
 \begin{proof}
   \leanok
-  Form both sets of entries by quantifying over the preliminary
-  proofs that make the chosen flags available. Proof irrelevance
-  identifies these sets with the entries on the fixed flags as
-  soon as the preliminary lists hold. Forgetting the topologies
+  Choose the test systems and the compact average convention
+  on the same flags. The character models use the two groups
+  in each test with their given topologies. Forgetting the topologies
   gives exactly the projections of Lemma~\ref{lem:gi_trace_list}.
   Decompose the two unions of requests to see the equivalence.
   Now use Theorem~\ref{thm:wf_regular_formula} with the test
@@ -34,7 +33,7 @@
 \begin{corollary}[Good parity]
   \label{cor:gi_good_regular}
   \lean{BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_regular, BMSZ.Theory.GoodIntegral.Actual.GoodRows.regularInputs, BMSZ.Theory.GoodIntegral.Actual.GoodRows.regular_domains, BMSZ.Theory.GoodIntegral.Actual.GoodRows.recoverRegular}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_regular, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_regular_transitions}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_regular}
   \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.classicalInputs, BMSZ.Theory.GoodIntegral.Actual.GoodRows.emptyOuter, BMSZ.Theory.GoodIntegral.Actual.GoodRows.empty_extra, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_classical}
   \leanok
   \uses{lem:gi_regular,thm:gi_good_application,prop:gi_edges,cor:pt_list}
@@ -42,7 +41,7 @@
   tests. The good integral classification holds with the list
   of Lemma~\ref{lem:gi_regular}. Its requests for nuclear traces,
   kernel expansions, normalized induction traces, top induction
-  formulas, Siegel comparisons and outer parabolic frames are
+  formulas and outer parabolic frames are
   all empty. The wall entries are unchanged.
 \end{corollary}
 \begin{proof}
@@ -56,8 +55,8 @@
 
 \begin{theorem}[Ordinary characters at a fixed parameter]
   \label{thm:gi_groups}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.MixedRows.theorem_2_1_mixed_regular, BMSZ.Theory.GoodIntegral.Actual.MixedRows.theorem_2_1_mixed_regular_transitions, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_regular, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_regular_transitions}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.groupList, BMSZ.Theory.GoodIntegral.Actual.groupList_domains, BMSZ.Theory.GoodIntegral.Actual.group_recover, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_mixed_groups, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_groups, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_groups_transitions}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.MixedRows.theorem_2_1_mixed_regular, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_regular}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.groupList, BMSZ.Theory.GoodIntegral.Actual.groupList_domains, BMSZ.Theory.GoodIntegral.Actual.group_trace, BMSZ.Theory.GoodIntegral.Actual.group_recover, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_mixed_groups, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_at_groups}
   \leanok
   \uses{lem:gi_regular,cor:gi_good_regular,cor:pt_list,thm:gi_parameter,prop:gi_edges}
   In Theorem~\ref{thm:gi_parameter} use the ordinary tests

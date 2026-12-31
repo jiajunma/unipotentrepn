@@ -15,10 +15,9 @@ open GoodOscillator Analysis.Polar.Lie Analysis.OpenCell.Compact
 open ClassicalSpace.PolarOrbit.Infinitesimal
 open MvPolynomial
 
-variable {D : LocalData} [LocalAssumptions D] {S : Stage}
+variable {D : LocalData} {S : Stage}
   (v : Realization S.toClassicalGroup S.dirs) (u : OrbitFrame S)
   (P : Central.Parameters D S) (Y : Smooth S) (L : Layers S.V Y.E)
-
 
 /-- Only the lower half of the maximal-ideal orbit-dimension formula. -/
 def MaximalDimension : Prop :=

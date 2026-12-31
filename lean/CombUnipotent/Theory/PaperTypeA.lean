@@ -13,7 +13,10 @@ open scoped Classical
 namespace A
 open TypeA
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)]
 
 namespace Linear
 variable {L : Linear}
@@ -38,17 +41,21 @@ variable {xs : DualPart} {hs : xs.SortedGE} {cv : Bool} {pq : Signs}
 
 include h
 
+omit hVogan in
 theorem checked : unitaryCount? cv xs pq = some (Nat.card P.model.U) := by
   rw [unitaryCount?_valid ⟨⟨hs,P.positive⟩,P.size⟩,count_eq h]
 
+omit hVogan in
 theorem assignments :
     Nat.card P.model.U = Nat.card (Paper.PAPMixed cv xs hs pq) := by
   obtain ⟨_,he⟩ := Paper.checked_U.mp (checked h)
   exact he.symm
 
+omit hVogan in
 theorem chains : (TypeA.Tower.traces cv xs pq).toFinset.card = Nat.card P.model.U :=
   (TypeA.Tower.traces_card cv xs pq).trans (count_eq h).symm
 
+omit hVogan in
 theorem signature_support :
     Nonempty P.model.U ↔ Paired xs (required cv xs) ∧
       (halfOther xs (required cv xs)).sum + DualPart.Iteration.evenRowSum (parityRows xs (required cv xs)) ≤

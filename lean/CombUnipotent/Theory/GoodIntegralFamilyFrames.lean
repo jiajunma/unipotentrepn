@@ -46,8 +46,11 @@ def FamilyFrames : Prop :=
           (momentDescent (p.program (L.labels p) (L.labels p.tail) hd).orbit
             ((L.obj p.tail).signs.1+(L.obj p.tail).signs.2)) (d.Y j)
 
-variable [LocalAssumptions D]
+variable [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
 
+omit hSchmidVilonen hWavefrontInduction in
 theorem FamilyFrames.registered (t : FamilyFrames m u a e) :
     RegisteredFamily m u a e := by
   intro h

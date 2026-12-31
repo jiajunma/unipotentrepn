@@ -19,7 +19,21 @@ open Analysis.SectionTen Analysis.StarExact Analysis.QuotientDual Topology
 
 variable {T : Tower} {C : Charts T} {S : Stage} {a : T.A} {s : Kind} {z : Signs}
     {u : Position C S s z} {X : Smooth S}
-variable {D : LocalData} [LocalAssumptions D] {K : Set S.R}
+variable {D : LocalData} [hUnitaryFair : Fact (LocalData.UnitaryFairOn D)]
+  [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hTopCells : Fact (LocalData.TopCellsOn D)] [hLands : Fact (LocalData.LandsOn D)]
+  [hBarbasch : Fact (LocalData.BarbaschOn D)] {K : Set S.R}
 
 /-- The fixed representative occurring in the special unipotent set (2.2). -/
 def Position.packet (u : Position C S s z) (K : Set S.R) : UnipotentPacket where
@@ -39,6 +53,9 @@ namespace FullIdeal
 variable (k : FullIdeal D u K) (r : u.Differentiated)
 include k r
 
+omit hUnitaryFair hCharacterAction hPrimitive hNormalizedCenter hInducedSupport hClifford
+  hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels hTopCells hLands hBarbasch
+  in
 theorem identifies (a : T.A) : u.Killed K a ↔ C.Belongs S.rows s z a := by
   cases k with
   | single p => exact Position.killed_belongs r p a
@@ -47,6 +64,9 @@ theorem identifies (a : T.A) : u.Killed K a ↔ C.Belongs S.rows s z a := by
 def classes : (u.packet K).U ≃ C.Unip S.rows s z :=
   Equiv.subtypeEquivRight (k.identifies r)
 
+omit hUnitaryFair hCharacterAction hPrimitive hNormalizedCenter hInducedSupport hClifford
+  hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels hTopCells hLands hBarbasch
+  in
 theorem acts (x : (u.packet K).U) :
     T.rep s z (k.classes r x).val = (u.packet K).rep x := rfl
 
@@ -54,6 +74,7 @@ variable {h : DualOrbit S.rows (root s)} (g : ConstructionModel D C)
     (m : ParabolicInput D C h z)
 include g m
 
+omit hUnitaryFair hTopCells hLands hBarbasch in
 theorem classification :
     Nonempty (Induced h z ≃ (u.packet K).U) ∧
       Construction.count? S.rows s z = some (Nat.card (u.packet K).U) ∧

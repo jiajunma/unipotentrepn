@@ -1,6 +1,7 @@
 import CombUnipotent.Theory.TypeAPacketDuflo
 import CombUnipotent.Theory.TypeAPacketDeck
 import CombUnipotent.Theory.GoodUnitaryFairOccurs
+import CombUnipotent.Theory.DufloMatrix
 
 /-! # The type A packet on differentiated, genuine CW representatives -/
 
@@ -17,19 +18,24 @@ variable {G : Type} [Group G]
 
 /-- A common system of paths for every class in a real form.
 The Harish-Chandra parameter is recorded in doubled coordinates. -/
-structure Frame (G : Type) [Group G] where
+structure Frame (G : Type) [Group G] (n : ℕ) where
   R : Type
   [ring : Ring R]
   [alg : Algebra ℂ R]
   paths : Directions G R
   hc : Multiset ℤ → Character R
-  duflo : Duflo R
+  /-- Complex matrix dimension, fixed before the central character. -/
+  presentation : R ≃ₐ[ℂ] Paper.JAMS.Family.linear.U n
   cw : Set (Action G)
 
 attribute [instance] Frame.ring Frame.alg
 
 namespace Frame
-variable (F : Frame G)
+variable {n : ℕ} (F : Frame G n)
+
+/-- Pull back full central uniqueness from the defining matrix algebra. -/
+theorem duflo : Duflo F.R :=
+  matrix_duflo .linear n F.presentation
 
 structure Regular (X : Action G) where
   d : F.R →ₐ[ℂ] Module.End ℂ X.V

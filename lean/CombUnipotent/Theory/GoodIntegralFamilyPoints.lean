@@ -48,7 +48,8 @@ theorem sectionAt_vector {X : Smooth (L.obj p.tail)} (hx : Prefix W C L p.tail X
   smaller_vector m u hx j (sectionAt_spec m u hx j)
 
 /-- No existence or registration of a joint family is required. -/
-theorem RegisteredTargets.assemble [LocalAssumptions D] (t : RegisteredTargets m u a e)
+theorem RegisteredTargets.assemble [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+    [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)] (t : RegisteredTargets m u a e)
     (h : ∃ X, Prefix W C L p.tail X) :
     ∃ (X : Smooth (L.obj p.tail)) (hx : Prefix W C L p.tail X)
       (d : InducedFamily m.Z u {ψ // u.frame.native.Natural ψ}),

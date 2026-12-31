@@ -13,7 +13,6 @@ open DualPart Orbit Orbit.MYD Counting Counting.BlockSigns Construction _root_.I
 open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
-attribute [local instance] SiegelRegistered.assumptions
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
@@ -34,9 +33,7 @@ theorem flag_expansions_iff
   · intro a R hR
     obtain ⟨D,e⟩ := a R hR
     exact ⟨D,fun i hi ↦ ⟨(e i hi).1.expansion,(e i hi).2⟩⟩
-  rintro a R ⟨u,r⟩
-  let _ := u
-  exact ClassicalSystems.ordinary (w := w) (c := c)
-    (fun Q hQ ↦ hc Q ⟨u,hQ⟩) (fun S hS ↦ a S ⟨u,hS⟩) R r
+  intro a R r
+  exact ClassicalSystems.ordinary (w := w) (c := c) hc a R r
 
 end BMSZ.Theory.GoodIntegral.Actual

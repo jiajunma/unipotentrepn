@@ -16,7 +16,6 @@ namespace OscillatorChoice.Rallis
 attribute [local instance] model_poly polynormable_quotient first_quotient
   StarExact.full_smul StarExact.full_t2 dk_compact dk_count dk_right dk_finite dk_open
 
-
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open StarExact.IntegralTests
 open ClassicalGroup.Family Analysis.OpenCell.Compact Diagonal.Forms
@@ -43,15 +42,10 @@ def replace (D : LocalData) : LocalData :=
 
 /-- This general closed-image argument uses length for the category generated
 by the ambient and scalar modules on this group. See #437. -/
-theorem closed (D : LocalData) (a : LocalAssumptions (replace D))
+theorem closed (D : LocalData) (a : Fact (LocalData.CharacterIndependentOn (replace D)))
     (R : ClassicalGroup) (h : R ∈ D.principalGroups)
     (l : (category R).FiniteLength) : ClosedAt R :=
   derived (D := replace D) (ambient_multiplicity R) (.inr (.actual R h)) l
-
-theorem restore (D : LocalData) (a : LocalAssumptions (replace D)) : LocalAssumptions D :=
-  { a with
-    characterIndependent := fun _ h ↦ a.characterIndependent _ (.inl h)
-    characterAdditive := fun _ h ↦ a.characterAdditive _ (.inl h) }
 
 theorem no_closed (D : LocalData) : (replace D).principalGroups = ∅ := rfl
 

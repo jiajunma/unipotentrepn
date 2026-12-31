@@ -26,8 +26,24 @@ open GoodIntegral
 
 namespace GoodSiegel.Data
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered} (m : Data b r) (k : Parameter)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn D)] {M : Models}
+  {b : Catalog D M} {r : M.Registered}
+  (m : Data b r) (k : Parameter)
 
 section
 variable {x : ℕ} {xs : DualPart} (p : Paint (x :: xs)) (hd : 2 ≤ (b.stages.obj p).sig.dim)
@@ -44,6 +60,8 @@ def OnChart (q : m.parabolic.DoubledChart p hd) : Prop :=
   ∀ i : Aligned (L.next p) t (chain L p.tail) (chain L p) P,
     Joint L p (b.covers p) hd q.Z.family t i
 
+omit hNormalizedCenter hInducedSupport hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels in
 theorem on_chart (q : m.parabolic.DoubledChart p hd) : m.OnChart p hd q := by
   have h := packet_comparison m.parabolic p hd q
   exact ⟨h,fun i ↦ joint m.parabolic.registered.plan p
@@ -54,12 +72,14 @@ def DoubledCycles : Prop :=
   ∃ (z : GoodParabolic.Base D (M.tensors r.stable) (b.coordinates r m.groups.pairs)
     ((Catalog.category r m.groups.smooth).continuous_neg
       (Catalog.components r m.groups.smooth)) p hd)
-    (P : z.Z.family.SiegelFactors) (hr : z.problem P ∈ D.siegel) (h : z.Sections P .fixed),
-    m.OnChart p hd (z.chartAt P hr h)
+    (P : z.Z.family.SiegelFactors) (h : z.Sections P .fixed),
+    m.OnChart p hd (z.chartAt P h)
 
+omit hNormalizedCenter hInducedSupport hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels in
 theorem doubled_cycles : m.DoubledCycles p hd := by
-  obtain ⟨z,P,hr,h⟩ := m.charts p hd
-  exact ⟨z,P,hr,h,m.on_chart p hd (z.chartAt P hr h)⟩
+  obtain ⟨z,P,h⟩ := m.charts p hd
+  exact ⟨z,P,h,m.on_chart p hd (z.chartAt P h)⟩
 
 end
 
@@ -79,6 +99,8 @@ def IntegralCycles (L : LiftPlan) : Prop :=
           (ACResult.linearPre e p.cycle)) ∧
     ∀ hd : 2 ≤ (b.stages.obj p).sig.dim, m.DoubledCycles p hd
 
+omit hNormalizedCenter hInducedSupport hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels in
 theorem integral_cycles : m.IntegralCycles m.parabolic.registered.plan := by
   refine ⟨m.integrals,fun p ↦ ⟨?_,m.doubled_cycles p⟩⟩
   intro e he I
@@ -90,7 +112,8 @@ theorem integral_cycles : m.IntegralCycles m.parabolic.registered.plan := by
 
 /-- In good parity the cycle on the given action, its definite form,
 and both signed integral formulas use the identical recursion. -/
-theorem theorem_2_1_cycles (cut : TwoSidedIdeal (b.stage k).R → Prop)
+theorem theorem_2_1_cycles
+    (cut : TwoSidedIdeal (b.stage k).R → Prop)
     (geo : b.Geometry r k cut) (w : Problems D k {x : M.A // b.Invariant r k cut x})
     {Y : Action (M.G k.s k.z)} (hy : Y ∈ (M.atlas k.s k.z).cw) (hs : Y.Simple)
     (hg : Genuine (b.stage k).native.defining ((b.position k r).pull Y))

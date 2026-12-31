@@ -15,8 +15,7 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-variable [LocalAssumptions (core D)]
-  (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
+variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
   (f : FrameChoices b hAtlas t h F) (c : CharacterCycles b hAtlas t h F)
 
@@ -24,14 +23,14 @@ variable (z : Available b hAtlas t h F)
 
 /-- This calculation only needs the frame list. It can be done in
 any scope containing the selected frames, without any character data. -/
-theorem matrix_of_list {E : LocalData} [LocalAssumptions E]
+theorem matrix_of_list {E : LocalData} [hInducedSupport : Fact (LocalData.InducedSupportOn E)]
     (p : ∀ j, (f.label z j).2 ∈ E.inductionFrames (f.label z j).1) :
     MatrixAt b hAtlas t h F z := by
   intro j
   have v := (f.realizes z j).use_selected (D := E) (p j)
   exact v.matrix (base b hAtlas t h F z.val).Z (F z.val).u
 
-variable [LocalAssumptions (selected b hAtlas t h F f c)]
+variable [hInducedSupport : Fact (LocalData.InducedSupportOn (selected b hAtlas t h F f c))]
 
 include f c in
 theorem selected_matrix : MatrixAt b hAtlas t h F z :=

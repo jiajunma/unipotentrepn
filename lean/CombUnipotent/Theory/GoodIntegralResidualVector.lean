@@ -34,7 +34,7 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
 variable {k : Cases (L.obj p).sig.kind (p.program (L.labels p) (L.labels p.tail) hd).orbit}
   (u : m.Z.family.Coordinates k)
 
-variable [LocalAssumptions D] {X : Smooth (L.obj p.tail)}
+variable {X : Smooth (L.obj p.tail)}
   {ψ : u.frame.native.large →* ℂ} {Y : ClassicalGroup.Sections m.U}
 
 set_option maxHeartbeats 2400000 in
@@ -42,7 +42,7 @@ theorem vector (a : (L.obj p.tail).toClassicalGroup.CoverData)
     (e : (L.obj p.tail).cycles = lines a (SquareRoot.orbit p.tail))
     (hv : GoodDirections.Full (L.obj p.tail).toClassicalGroup (L.obj p.tail).dirs)
     (hc : GoodGrowth.CompactTopology (L.obj p.tail)) (hx : Series p.tail X)
-    (hr : Compared m u) (hn : (L.obj p).sig.kind = .Cstar)
+    (hn : (L.obj p).sig.kind = .Cstar)
     (hψ : u.frame.native.Natural ψ) (g : VectorSection u ψ X.π Y)
     {G : Moment.Layers m.U.V Y.X}
     (hG : Moment.Layers.Good (m.U.native.paths (m.Z.phase (picked (p.program (L.labels p)
@@ -69,7 +69,7 @@ theorem vector (a : (L.obj p.tail).toClassicalGroup.CoverData)
     apply j.injective
     simp [hj]
   obtain ⟨N,n,_⟩ := hG.image hh.strong hh.average j.symm.toContinuousLinearMap j.symm.surjective he
-  have hc' := Residual.stage m u a e hv hc hx hr hn hψ v n
+  have hc' := Residual.stage m u a e hv hc hx hn hψ v n
   exact FullBound.Controlled.move (Y := V) hc' v.weak_action.orbit j.toContinuousLinearMap j.surjective hj
 
 end BMSZ.Theory.GoodIntegral.Residual

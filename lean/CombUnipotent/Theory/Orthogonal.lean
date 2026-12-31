@@ -9,14 +9,18 @@ open Analysis (Kind)
 open DualPart Orbit Counting Construction
 open scoped Classical
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
   {xs : DualPart} {s : Kind} {z : Signs} {i : Branch} {U : Type}
 variable {H R : Type} {h : DualOrbit xs (root s)} {P Q : IndexTwo}
 
 namespace IndexTwo
 
-abbrev system (p : P ∈ D.restrictions) := P.constituents (clifford p)
+abbrev system (p : P ∈ D.restrictions) := P.constituents (hClifford.out _ p)
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem full_finite (p : P ∈ D.restrictions) [Finite P.sub] : Finite P.full :=
   Finite.of_surjective _ (system p).extension_surjective
 
@@ -40,6 +44,7 @@ theorem double (p : P ∈ D.restrictions) (q : Q ∈ D.restrictions)
   obtain ⟨hb,hg,hp,hi,he⟩ := thm_2_3_double (d.factor hc hr) hf ht hn sq hy
   exact ⟨hb,hg,hp,hi,by rw [Construction.count?,ite_eq_left hc.valid,he]⟩
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem sub_finite (p : P ∈ D.restrictions) (a : (system p).Oriented)
     [Finite {y // a.first y}] : Finite P.sub := by
   let f : {y // a.first y} × Bool → P.sub :=

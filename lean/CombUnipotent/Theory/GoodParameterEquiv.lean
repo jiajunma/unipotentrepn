@@ -15,21 +15,22 @@ open GoodCoinvariant Analysis.SectionTen.Moment.Cycle.Stabilizer
 open FamilyBounds
 
 namespace Catalog
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} {M : Models}
   (b : Catalog D M) (r : M.Registered) (k : Parameter)
 
 /-- Duflo alone suffices to carry out the comparison of membership
 tests. The counting problem has not yet been introduced. -/
 theorem ideal : FullIdeal D (b.position k r) (b.stage k).ideal :=
   .single (.maximal _
-    (TypeAPacket.maximal_spec (LocalAssumptions.duflo _ (b.realForm k).registered)
+    (TypeAPacket.maximal_spec (b.realForm k).duflo
       (b.character k)).1 rfl)
 
 variable (a : SmoothCategory (M.representatives r.stable) (b.charts r))
 
 def indices : ((b.position k r).packet (b.stage k).ideal).U ≃
     (b.charts r).Unip k.xs k.s k.z :=
-  (b.ideal r k).classes (a.differentiated (b.position k r))
+  Equiv.subtypeEquivRight (Position.killed_belongs (a.differentiated (b.position k r))
+    (.maximal _ (TypeAPacket.maximal_spec (b.realForm k).duflo (b.character k)).1 rfl))
 
 include a in
 theorem representatives :

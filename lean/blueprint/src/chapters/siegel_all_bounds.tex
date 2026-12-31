@@ -41,7 +41,7 @@
 
 \begin{corollary}[No separate length request]
   \label{cor:gi_no_lengths}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.restore_lengths, BMSZ.Theory.GoodIntegral.Actual.omit_lengths_iff, BMSZ.Theory.GoodIntegral.Actual.principal_bounds, BMSZ.Theory.GoodIntegral.Actual.principal_comparison}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.length_bounds, BMSZ.Theory.GoodIntegral.Actual.principal_bounds, BMSZ.Theory.GoodIntegral.Actual.principal_comparison}
   \leanok
   \uses{thm:sg_bounds_all,prop:gi_principal_groups,prop:gi_pair_list}
   Erasing the set of scalar series leaves the local hypotheses
@@ -51,9 +51,10 @@
 \end{corollary}
 \begin{proof}
   \leanok
-  The index set of scalar series does not occur in any
-  field of the local assumptions, so the fields transfer
-  unchanged in both directions. Apply
+  The scalar bound holds on every member of the selected series.
+  Its proof uses the realization at that member. Erasing the
+  index set preserves the separate hypotheses on the character
+  spaces, flags and group models. Apply
   Theorem~\ref{thm:sg_bounds_all} to the flag problem.
   The covering pairs supply its smaller tests.
 \end{proof}

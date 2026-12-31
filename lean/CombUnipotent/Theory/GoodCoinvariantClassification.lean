@@ -15,7 +15,11 @@ open GoodTower
 
 namespace Models.Registered
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (r : M.Registered)
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)] {M : Models} (r : M.Registered)
   {C : Charts (M.tower r.stable)} {L : Stages} {b : Coordinates C L}
   {d : Components C (M.representatives r.stable)}
   (a : SmoothCategory (M.representatives r.stable) C)
@@ -43,7 +47,7 @@ theorem classification :
       Construction.count? S.rows s z =
         some (Nat.card (Paper.Classes (Paper.Special u (M.atlas s z).cw K))) ∧
       ∀ X, Paper.Special u (M.atlas s z).cw K X → UnitaryLift.Unitarizable X := by
-  have k := GoodTower.ideal o f q j hK
+  have k := GoodTower.ideal f q j hK
   obtain ⟨he,hn,hu⟩ := m.actual a hc (r.tower r.stable) h₀ o k f
   refine ⟨Equiv.ofBijective _ he, fun t ↦ ?_,hn,hu⟩
   obtain ⟨w,h⟩ := m.entry a hc (r.tower r.stable) h₀ o k t

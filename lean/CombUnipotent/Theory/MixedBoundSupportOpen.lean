@@ -15,7 +15,7 @@ open ClassicalSpace.PolarOrbit OrbitFibre OrbitFibre.Polarized
 open _root_.ILS Orbit.MYD
 
 variable {S : Stage} (u : OrbitFrame S)
-  {D : LocalData} [LocalAssumptions D] (P : Central.Parameters D S)
+  {D : LocalData} (P : Central.Parameters D S)
   (A : P.Action) (X : Smooth S)
   (d : S.toClassicalGroup.CoverData)
   (ho : DualOrbit S.rows (root S.sig.kind))

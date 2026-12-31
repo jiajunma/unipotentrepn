@@ -11,7 +11,7 @@ on the histories are as in Theorem~\ref{thm:gi_single}.
 
 \begin{proposition}[Optional compact transitions on the orthogonal rows]
   \label{prop:gi_edges}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.omitLengths, BMSZ.Theory.GoodIntegral.Actual.without_lengths, BMSZ.Theory.GoodIntegral.Actual.lengths_iff, BMSZ.Theory.GoodIntegral.Actual.Edges, BMSZ.Theory.GoodIntegral.Actual.from_edges, BMSZ.Theory.GoodIntegral.Actual.edges_iff, BMSZ.Theory.GoodIntegral.Actual.excludes_linear, BMSZ.Theory.GoodIntegral.Actual.excludes_tube, BMSZ.Theory.GoodIntegral.Actual.no_length_or_comparison, BMSZ.Theory.GoodIntegral.Actual.theorem_2_1_transitions}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.omitLengths, BMSZ.Theory.GoodIntegral.Actual.length_bounds, BMSZ.Theory.GoodIntegral.Actual.Edges, BMSZ.Theory.GoodIntegral.Actual.from_edges, BMSZ.Theory.GoodIntegral.Actual.edges_iff, BMSZ.Theory.GoodIntegral.Actual.excludes_linear, BMSZ.Theory.GoodIntegral.Actual.excludes_tube, BMSZ.Theory.GoodIntegral.Actual.no_length_or_comparison}
   \lean{BMSZ.Theory.GoodIntegral.Actual.scalar_support}
   \leanok
   \uses{thm:gi_single,thm:sg_all_transitions,prop:gi_principal_groups,thm:sg_bounds_all}
@@ -23,20 +23,17 @@ on the histories are as in Theorem~\ref{thm:gi_single}.
 \end{proposition}
 \begin{proof}
   \leanok
-  The scalar index set has no corresponding field in the
-  local assumptions. On each of its members the bound holds for
-  every normalized realization by Theorem~\ref{thm:sg_bounds_all}.
-  This gives the equivalence between the full list and the
-  shortened list together with these bounds. Restrict to the
-  chosen flags as in Theorem~\ref{thm:gi_single}. The definition
-  of the index set leaves just the stated orthogonal cases.
-  Theorem~\ref{thm:sg_all_transitions} supplies another proof
-  of their bounds from the first derivatives.
+  Apply Theorem~\ref{thm:sg_bounds_all} to each normalized realization
+  indexed by the scalar series. Restrict to the flags of
+  Theorem~\ref{thm:gi_single}. The definition of the index set leaves
+  exactly the stated orthogonal cases.
+  Theorem~\ref{thm:sg_all_transitions} gives another proof of these
+  bounds using the first derivatives.
 \end{proof}
 
 \begin{definition}[The counting data on one wall]
   \label{def:gi_one_wall}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.AlgebraAt, BMSZ.Theory.GoodIntegral.Actual.GoodRows.basic, BMSZ.Theory.GoodIntegral.Actual.GoodRows.plain, BMSZ.Theory.GoodIntegral.Actual.GoodRows.BoundaryData, BMSZ.Theory.GoodIntegral.Actual.GoodRows.BoundaryData.packet, BMSZ.Theory.GoodIntegral.Actual.GoodRows.BoundaryData.indexTwo, BMSZ.Theory.GoodIntegral.Actual.GoodRows.WallData, BMSZ.Theory.GoodIntegral.Actual.GoodRows.WallAt, BMSZ.Theory.GoodIntegral.Actual.GoodRows.wallList, BMSZ.Theory.GoodIntegral.Actual.GoodRows.onWall, BMSZ.Theory.GoodIntegral.Actual.GoodRows.WallTheorems}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.plain, BMSZ.Theory.GoodIntegral.Actual.GoodRows.BoundaryData, BMSZ.Theory.GoodIntegral.Actual.GoodRows.BoundaryData.packet, BMSZ.Theory.GoodIntegral.Actual.GoodRows.BoundaryData.indexTwo, BMSZ.Theory.GoodIntegral.Actual.GoodRows.WallData, BMSZ.Theory.GoodIntegral.Actual.GoodRows.WallAt, BMSZ.Theory.GoodIntegral.Actual.GoodRows.wallList, BMSZ.Theory.GoodIntegral.Actual.GoodRows.onWall, BMSZ.Theory.GoodIntegral.Actual.GoodRows.WallTheorems}
   \leanok
   \uses{def:gp_input}
   Take the cutoff on two-sided ideals, its geometric
@@ -53,46 +50,40 @@ on the histories are as in Theorem~\ref{thm:gi_single}.
 
 \begin{lemma}[The local entries for the given wall]
   \label{lem:gi_one_wall}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.BoundaryData.problems, BMSZ.Theory.GoodIntegral.Actual.GoodRows.forget_wall, BMSZ.Theory.GoodIntegral.Actual.GoodRows.packets_eq, BMSZ.Theory.GoodIntegral.Actual.GoodRows.restrictions_eq, BMSZ.Theory.GoodIntegral.Actual.GoodRows.wall_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.at_wall}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.basic_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.differential, BMSZ.Theory.GoodIntegral.Actual.GoodRows.weak, BMSZ.Theory.GoodIntegral.Actual.GoodRows.Cycles, BMSZ.Theory.GoodIntegral.Actual.GoodRows.inputs, BMSZ.Theory.GoodIntegral.Actual.GoodRows.domains, BMSZ.Theory.GoodIntegral.Actual.GoodRows.out_wall}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.BoundaryData.problems, BMSZ.Theory.GoodIntegral.Actual.GoodRows.wallScope, BMSZ.Theory.GoodIntegral.Actual.GoodRows.wallFamilies, BMSZ.Theory.GoodIntegral.Actual.GoodRows.packets_eq, BMSZ.Theory.GoodIntegral.Actual.GoodRows.restrictions_eq, BMSZ.Theory.GoodIntegral.Actual.GoodRows.wall_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.at_wall}
+  \lean{BMSZ.Theory.GoodParameter.RealForm.duflo, BMSZ.Theory.GoodIntegral.Actual.GoodRows.differential, BMSZ.Theory.GoodIntegral.Actual.GoodRows.weak, BMSZ.Theory.GoodIntegral.Actual.GoodRows.Cycles, BMSZ.Theory.GoodIntegral.Actual.GoodRows.inputs, BMSZ.Theory.GoodIntegral.Actual.GoodRows.domains, BMSZ.Theory.GoodIntegral.Actual.GoodRows.out_wall}
   \leanok
-  \uses{def:gi_one_wall,lem:gp_wall,thm:gi_single}
-  Begin with only the enveloping algebras of the catalog.
-  The basic group hypotheses are equivalent to Duflo for
-  these algebras. The tower uses the smooth atlas comparison
-  at valid signatures and the real coordinates on each allowed pair.
-  Adding the wall requires exactly
-  regular characters, the family order and the geometric
-  cut for its evaluation, and Clifford theory for its
-  restriction if present. The resulting local list of
-  Theorem~\ref{thm:gi_single} has empty domains for general
-  parabolic comparisons, induction frames and Siegel comparisons.
+  \uses{def:gi_one_wall,lem:gp_wall,thm:gi_single,prop:jams_stage_chart}
+  The evaluation is fixed on the given real forms. The four counting
+  hypotheses on this wall are equivalent to regular characters, the
+  family order and the geometric cut for its connected packet,
+  together with Clifford theory for each specified restriction. The
+  integral construction preserves that wall. It adds no general
+  parabolic comparisons or induction frames.
 \end{lemma}
 \begin{proof}
   \leanok
-  Index each enveloping algebra by its signature and model.
-  Restrict the basic list to these algebras and the smooth
-  categories. Every other field
-  has empty domain. Given the basic hypotheses the wall
-  adds one packet and at most one restriction. As in
-  Theorem~\ref{thm:gi_single}, proof irrelevance identifies
-  each such entry with the one specified by the data.
-  This proves the two equivalences by restriction and union.
-  The original and enlarged catalogs use the same
-  representations and the same Lie action, so their
-  evaluation and restriction problems agree on the given
-  representatives. Thus the specified cutoff and the two
-  registrations give the wall of Lemma~\ref{lem:gp_wall}
-  also after the passage to the integral plan.
+  Use the presentation of the real form to identify its maximal
+  central ideals as in Proposition~\ref{prop:jams_stage_chart}.
+  Reindex the catalog without changing the groups, Lie actions or
+  representatives. Restrict each of the three packet hypotheses to the
+  unique evaluation. Conversely, equality to this evaluation
+  identifies each member of the singleton with the given packet. The
+  restriction set is empty in the connected case and consists of the
+  prescribed index two problem otherwise. The cutoff and the geometric
+  data now give the wall of Lemma~\ref{lem:gp_wall}. The two empty
+  domains and both preserved domains follow from the construction.
 \end{proof}
 
 \begin{theorem}[Theorem 2.1 at a good parity parameter]
   \label{thm:gi_good_application}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.IndexAt, BMSZ.Theory.GoodIntegral.Actual.GoodRows.painting, BMSZ.Theory.GoodIntegral.Actual.GoodRows.Realizes, BMSZ.Theory.GoodIntegral.Actual.GoodRows.realizes_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.ResultAt, BMSZ.Theory.GoodIntegral.Actual.GoodRows.specialize, BMSZ.Theory.GoodIntegral.Actual.GoodRows.ConclusionAt, BMSZ.Theory.GoodIntegral.Actual.GoodRows.conclusion_at, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good_transitions}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.GoodRows.IndexAt, BMSZ.Theory.GoodIntegral.Actual.GoodRows.painting, BMSZ.Theory.GoodIntegral.Actual.GoodRows.Realizes, BMSZ.Theory.GoodIntegral.Actual.GoodRows.realizes_iff, BMSZ.Theory.GoodIntegral.Actual.GoodRows.ResultAt, BMSZ.Theory.GoodIntegral.Actual.GoodRows.specialize, BMSZ.Theory.GoodIntegral.Actual.GoodRows.ConclusionAt, BMSZ.Theory.GoodIntegral.Actual.GoodRows.conclusion_at, BMSZ.Theory.GoodIntegral.Actual.GoodRows.theorem_2_1_good, BMSZ.Theory.GoodIntegral.Actual.GoodRows.WallConclusion}
   \leanok
   \uses{lem:gi_one_wall,prop:gi_edges,thm:gi_single,thm:gi_plan_estimates,prop:good_integral_action,cor:wfx_pieri,prop:sr_graph}
-  Under the specified data and the local hypotheses of
-  Lemma~\ref{lem:gi_one_wall} and Theorem~\ref{thm:gi_single},
+  Assume the four wall hypotheses of Lemma~\ref{lem:gi_one_wall},
+  the primitive ideal and
+  smooth-vector assertions on the selected stages, and both
+  cycle comparisons on the selected character families. Then
   the packet at $k$ is finite. Its cardinality is the value
   of the construction count. The Pieri parameters with
   the prescribed twists classify the isomorphism classes.
@@ -100,13 +91,16 @@ on the histories are as in Theorem~\ref{thm:gi_single}.
   admits a unique such label and is unitarizable. The
   classification uses the actual positive form, verified
   cycle and convergent integrals of the same lift plan.
-  Proposition~\ref{prop:gi_edges} gives the alternative
-  assumption on the scalar series.
+  Proposition~\ref{prop:gi_edges} also permits a direct check
+  of the scalar bounds on the same series.
 \end{theorem}
 \begin{proof}
   \leanok
   Construct the good classification row by
-  Lemma~\ref{lem:gi_one_wall} and specialize
+  Lemma~\ref{lem:gi_one_wall}. The catalog contains only the
+  given packet and the indicated restrictions. The remaining
+  catalog conditions have empty domains. Supply the stage and
+  family assertions separately and specialize
   Theorem~\ref{thm:gi_single} to this row. For a Pieri
   index pass to its painting by Corollary~\ref{cor:wfx_pieri}.
   A witness in the integral relation gives the continuous

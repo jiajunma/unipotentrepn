@@ -16,7 +16,8 @@ open scoped ComplexConjugate
 
 namespace CharacterSpace.Block
 
-variable {D : LocalData} [LocalAssumptions D] {G I : Type} [Group G]
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)] {G I : Type} [Group G]
     {X : CharacterSpace G} (B : X.Block I) (hx : X ∈ D.characters G)
     (hc : X.ClosedUnderSubobjects)
 

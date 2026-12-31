@@ -51,13 +51,14 @@ def ChartInputs (D : LocalData) (π : A.G →* (E →L[ℂ] E)) (σ : A.G →* (
       WavefrontRow.model Z.diagrams Z.factors.chart p ∈ D.characterFamilies ∧
       WavefrontRow.model Z.diagrams Z.factors.chart p ∈ D.topFamilies
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hFamilySchmidVilonen : Fact (LocalData.FamilySchmidVilonenOn D)]
+  [hTopWavefront : Fact (LocalData.TopWavefrontOn D)]
   (w : (assignment (Z.diagrams.phase Z.factors.k).source
     (DualPart.momentDescent xs (q.1+q.2))).has π v)
 
 include w
 
-omit [LocalAssumptions D] [PolynormableSpace ℂ E] in
+omit hFamilySchmidVilonen hTopWavefront [PolynormableSpace ℂ E] in
 theorem source_readings :
     v ∈ fibreSpan s.dual (DualPart.momentDescent xs (q.1+q.2)) q ∧
       sourceRanks Z.normalizedProblem π v :=

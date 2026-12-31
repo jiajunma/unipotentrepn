@@ -1,98 +1,73 @@
-\chapter{Using the proved endpoint in the local assumptions}
+\chapter{The native decomposition on the chosen flag}
 \label{chap:siegel_registered}
 
-The old ledger can list any set of actual Siegel problems. We now
-remove all the $C^*$ problems of size $k=2$ from its external
-comparison theorem. We work with the same full theta quotients,
-the same group models, and the same choice of flag at each row.
+The comparison is about the full theta quotients on the row.
+The scalar models can vary while the group and both block embeddings
+stay fixed. We first record a separate calculation at the endpoint.
 
-\begin{lemma}[Deleting the exceptional case]
+\begin{lemma}[Two criteria at size two]
   \label{lem:sg_registered_scope}
-  \lean{BMSZ.Theory.SiegelRegistered.endpoint, BMSZ.Theory.SiegelRegistered.EndpointData, BMSZ.Theory.SiegelRegistered.verified, BMSZ.Theory.SiegelRegistered.verified.rallis, BMSZ.Theory.SiegelRegistered.close, BMSZ.Theory.SiegelRegistered.trim, BMSZ.Theory.SiegelRegistered.close_mem, BMSZ.Theory.SiegelRegistered.trim_mem, BMSZ.Theory.SiegelRegistered.extended, BMSZ.Theory.SiegelRegistered.restore}
-  \uses{thm:sg_fourier_rallis}
+  \lean{BMSZ.Theory.SiegelEndpoint.endpoint, BMSZ.Theory.SiegelEndpoint.EndpointData, BMSZ.Theory.SiegelEndpoint.verified, BMSZ.Theory.SiegelEndpoint.verified.rallis}
+  \uses{thm:sg_fourier_rallis,thm:gi_circle_rallis}
   \leanok
-  Let $E$ consist of the $C^*$ problems with $\sum x_i=2$.
-  For a local ledger $D$ with Siegel set $S$, write $D^-$ for
-  the ledger with Siegel set $S\setminus E$.
-  From the local assumptions on $D^-$ one obtains those on $D$
-  provided every member of $S\cap E$ carries the Harish-Chandra
-  models of Theorem~\ref{thm:sg_fourier_rallis}.
+  Suppose $P$ is of type $C^*$ with $\sum x_i=2$. Either
+  Harish-Chandra models for $P$ or closedness of the sum of
+  upper images in its given scalar realization suffices to obtain
+  the Rallis exact sequence for $P$.
 \end{lemma}
 \begin{proof}
   \leanok
-  Preserve all the other entries. On the complement of $E$ invoke
-  the smaller ledger. On $E$ apply Theorem~\ref{thm:sg_fourier_rallis}
-  to the supplied models. Equivalently, any ledger can be extended by
-  all endpoint problems with these models. The same extension also
-  accepts closedness of the given upper sum. In this
-  second case use Theorem~\ref{thm:gi_circle_rallis}. Both
-  constructions are local.
+  In the first case choose the given models and apply
+  Theorem~\ref{thm:sg_fourier_rallis}. In the second use
+  Theorem~\ref{thm:gi_circle_rallis} with the same factors.
+  Both constructions retain the lower term of size zero.
 \end{proof}
 
-\begin{proposition}[Inputs on the actual flag]
+\begin{proposition}[The comparison on each flag]
   \label{prop:sg_registered_compared}
-  \lean{BMSZ.Theory.SiegelRegistered.reduced, BMSZ.Theory.SiegelRegistered.reduced_mem, BMSZ.Theory.SiegelRegistered.assumptions, BMSZ.Theory.SiegelRegistered.catalog, BMSZ.Theory.SiegelRegistered.same_group, BMSZ.Theory.SiegelRegistered.lie}
-  \lean{BMSZ.Theory.SiegelRegistered.Input, BMSZ.Theory.SiegelRegistered.compared, BMSZ.Theory.SiegelRegistered.at_endpoint, BMSZ.Theory.SiegelRegistered.outside, BMSZ.Theory.SiegelRegistered.canonical}
-  \lean{BMSZ.Theory.SiegelRegistered.same_stages, BMSZ.Theory.SiegelRegistered.same_models, BMSZ.Theory.SiegelRegistered.groups, BMSZ.Theory.SiegelRegistered.same_coordinates}
-  \uses{lem:sg_registered_scope,prop:gi_same_flag}
+  \lean{BMSZ.Theory.GoodParabolic.Base.rallis, BMSZ.Theory.GoodParabolic.Base.rallis_direct, BMSZ.Theory.GoodParabolic.Base.rallis_strict, BMSZ.Theory.GoodParabolic.Base.parabolic_series, BMSZ.Theory.GoodIntegral.Actual.Flag.native_rallis, BMSZ.Theory.GoodIntegral.Actual.Flag.rallis_strict}
+  \uses{def:sg_rallis,thm:native_rallis_complete}
   \leanok
-  Extend $D^-$ by all verified endpoint problems, writing $\widehat D$
-  for the result. On a fixed doubled row and flag, the comparison
-  condition of Proposition~\ref{prop:gi_native_flag} over $\widehat D$
-  has precisely the following two cases.
-  \begin{enumerate}
-    \item On $E$, supply either the Harish-Chandra data of
-      Theorem~\ref{thm:sg_fourier_rallis} on a scalar realization
-      or closedness of the image of the given upper sum.
-      The canonical normalized sections can be used.
-    \item Off $E$, one realization on that flag must belong to $S$.
-  \end{enumerate}
-  The group models, real pair comparisons, Lie algebra actions and
-  marked stages over $D^-$ also work over $\widehat D$.
+  Fix a painted row with tail, marked stages and negative
+  continuity data as in the parabolic construction. Suppose the
+  dimension of the new stage is at least two. For any scalar
+  factors of the doubled family of this row, its Siegel problem
+  satisfies Lemma~7.9. This includes the normalized factors
+  of every flag in the integral construction.
 \end{proposition}
 \begin{proof}
   \leanok
-  The group kind and orbit size depend only on the row, hence are
-  independent of the scalar realization. The membership condition
-  for $\widehat D$ reduces to the corresponding alternative.
-  Proposition~\ref{prop:gi_same_flag} supplies the change of models.
-  The two ledgers agree on the enveloping algebras. Use the same
-  Lie models, the smooth atlas comparison and the same real pairs. This preserves the stage, the compact and infinitesimal
-  coordinates, and the tensor data attached to each label.
+  Use the row program at the two given labels. Its support
+  witness and determinant twists, together with the chosen factors,
+  give a Siegel problem on the original ambient group. Apply
+  Theorem~\ref{thm:native_rallis_complete} to this problem and
+  take the decomposition component. In type $C^*$ that theorem
+  also gives strictness for the lower family, including at size two.
+  The normalized flag supplies the same data with its own factors.
+  This application uses no auxiliary list of characters.
 \end{proof}
 
-\begin{theorem}[The reduced comparison in Theorem 2.1]
+\begin{theorem}[The original action at a maximal admissible ideal]
   \label{thm:sg_registered_application}
-  \lean{BMSZ.Theory.SiegelRegistered.Data, BMSZ.Theory.SiegelRegistered.Data.openData, BMSZ.Theory.SiegelRegistered.Data.integrals, BMSZ.Theory.SiegelRegistered.Data.flags_verified}
-  \lean{BMSZ.Theory.SiegelRegistered.Data.theorem_2_1}
-  \lean{BMSZ.Theory.SiegelRegistered.same_ideal, BMSZ.Theory.SiegelRegistered.same_special, BMSZ.Theory.SiegelRegistered.ModelsOnFlags, BMSZ.Theory.SiegelRegistered.original_packet, BMSZ.Theory.SiegelRegistered.original_categories, BMSZ.Theory.SiegelRegistered.original_action}
-  \uses{prop:sg_registered_compared,thm:gi_open_packet}
+  \lean{BMSZ.Theory.GoodIntegral.OpenData.original_categories, BMSZ.Theory.GoodIntegral.OpenData.original_action}
+  \uses{thm:gi_open_packet,prop:sg_registered_compared}
   \leanok
-  In Theorem~\ref{thm:gi_open_packet} assume the external theories
-  over $D^-$ and use Proposition~\ref{prop:sg_registered_compared}
-  on each flag. Then all the integral and classification conclusions
-  of that theorem hold with the original stable ideal of (2.2).
+  Assume the remaining local hypotheses and open-cell data
+  of Theorem~\ref{thm:gi_open_packet}. Use its row, dual orbit
+  and a form of the indicated signature. Let $Y$ be a simple
+  action in the original atlas whose action on the chosen cover
+  is genuine. Suppose a maximal admissible ideal for the indicated
+  family action and evaluation is contained in the annihilator of
+  the differential of $Y$. There is a unique Pieri index with
+  twist giving the integral for $Y$, and $Y$ is unitarizable.
 \end{theorem}
 \begin{proof}
   \leanok
-  Apply Lemma~\ref{lem:sg_registered_scope} locally and supply the
-  resulting comparisons to the open-cell construction for
-  $\widehat D$. This yields the same simultaneous flag comparisons,
-  the integrals on the registered plan, and the conclusions of
-  Theorem~\ref{thm:gi_open_packet}. The half-neutral point, evaluation
-  on the center and full group action are unchanged, so the stable
-  ideal and the special packet agree with those of the original real
-  forms. This also gives the unique label and positive form on the
-  original irreducible action.
+  At each valid signature the smooth comparison in the group
+  data supplies the original category, with its given action
+  and differential. Apply the theorem at the specified ideal to
+  this row. Its genuineness and containment tests are precisely
+  the ones on $Y$. The construction of the row can use
+  Proposition~\ref{prop:sg_registered_compared} on the actual
+  factors, without changing the ideal or the action.
 \end{proof}
-
-The external Rallis theorem is thus confined to $S\setminus E$.
-The Fourier proof at the exceptional point uses the dense compact-finite modules
-with their two root actions, realization of invariant submodules on
-the upper side, globalization of algebraic intertwiners, closed images
-and detection of nonzero closed submodules by compact-finite vectors.
-The alternative in Theorem~\ref{thm:gi_circle_rallis} only needs
-closed images and uses the actual two vacuum vectors.
-The original simplicity hypothesis on the upper full theta quotients
-and the other classical inputs of
-Theorem~\ref{thm:gi_open_packet} remain in force.

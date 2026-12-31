@@ -29,7 +29,8 @@ this position. Each representative carries its own boundedness test. -/
 def PrimitiveCut (u : Position C S s z) : Prop :=
   ∀ {a} (q : u.Regular a), u.BoundedClass q → T.Irr s z a → annihilator q.d = S.ideal
 
-theorem PrimitiveCut.of_frame {D : LocalData} [LocalAssumptions D] {r : OrbitFrame S}
+theorem PrimitiveCut.of_frame {D : LocalData}
+    [hPrimitive : Fact (LocalData.PrimitiveOn D)] {r : OrbitFrame S}
     (hr : r ∈ D.orbitFrames S) : u.PrimitiveCut :=
   fun q h hi ↦ (q.belongs_iff.mp (h.belongs hr hi)).2.2
 
@@ -42,7 +43,7 @@ structure SmoothBlock (u : Position C S s z) where
   tower : T.FromPairs
   valid : GoodParameter.Parameter.Valid s z
 
-variable {D : LocalData} [LocalAssumptions D] (j : SmoothBlock u)
+variable {D : LocalData} [hPrimitive : Fact (LocalData.PrimitiveOn D)] (j : SmoothBlock u)
 
 def SmoothBlock.of_frame (r : OrbitFrame S) (hr : r ∈ D.orbitFrames S)
     (reg : ∀ a, a ∈ T.cw s z → u.Regular a) (tower : T.FromPairs)

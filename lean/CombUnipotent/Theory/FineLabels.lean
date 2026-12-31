@@ -18,7 +18,10 @@ open Counting.Continuation
 open scoped TensorProduct
 
 namespace Langlands
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] {xs : DualPart} {s : Kind}
     {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
     {P : WallProduct} {q : Standards P} {e : EvaluationData q}
     {b : BadModel D h L} {I : Type} {w : L.model.U → I →₀ ℕ}
@@ -40,7 +43,7 @@ structure FinePacket (b : BadModel D h L) (w : L.model.U → I →₀ ℕ) where
 namespace FinePacket
 variable (p : FinePacket b w)
 
-omit [LocalAssumptions D] in
+omit hATranslation hAFiltration hAFamilies hACartans hVogan in
 theorem exists_hit (x : L.model.U) :
     ∃ i ∈ (w x).support, 0 < p.degree i := by
   by_contra! h
@@ -52,12 +55,12 @@ theorem exists_hit (x : L.model.U) :
 def hit (x : L.model.U) : p.packet :=
   ⟨(p.exists_hit x).choose, p.lands _ _ (p.exists_hit x).choose_spec.1⟩
 
-omit [LocalAssumptions D] in
+omit hATranslation hAFiltration hAFamilies hACartans hVogan in
 theorem hit_spec (x : L.model.U) :
     (p.hit x).val ∈ (w x).support ∧ 0 < p.degree (p.hit x).val :=
   (p.exists_hit x).choose_spec
 
-omit [LocalAssumptions D] in
+omit hATranslation hAFiltration hAFamilies hACartans hVogan in
 theorem factors : b.Factor (fun x ↦ (p.hit x).val) := by
   rcases p.fine with hq|⟨M,hr,v,hv⟩
   · exact Or.inl hq

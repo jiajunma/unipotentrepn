@@ -16,7 +16,8 @@ open Orbit Construction Analysis.SectionTen.InductionStep
 open Counting.Continuation Langlands FinePure
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {xs : DualPart} {s : Kind} {h : DualOrbit xs (root s)}
-    {D : LocalData} [LocalAssumptions D] {P : WallProduct} {q : Standards P}
+    {D : LocalData}
+    [hSplitSeparation : Fact (LocalData.SplitSeparationOn D)] {P : WallProduct} {q : Standards P}
     {M J : Type} [Group M] {r : SmallStandards D q J M G}
     {T : Tower} {C : Charts T} {L : A.Linear} {b : BadModel D h L}
 
@@ -26,7 +27,7 @@ theorem Registered.unique (u : Registered C b r) (len : r.p.target.category.Fini
     {x y : A.Paint L.quaternionic (diagram L.rows L.sorted)} {i : P.U}
     (hx : ((u.split x).series.comparison len).carries i)
     (hy : ((u.split y).series.comparison len).carries i) : x = y := by
-  have hs : (geometric u.split).Separates := LocalAssumptions.splitSeparation _ u.triples
+  have hs : (geometric u.split).Separates := hSplitSeparation.out _ u.triples
   rw [← principal_eq u.split] at hs
   apply (Equiv.cast b.source).injective
   exact recover (fun j ↦ (u.split j).series) hs (j := x) (k := y) (i := i)

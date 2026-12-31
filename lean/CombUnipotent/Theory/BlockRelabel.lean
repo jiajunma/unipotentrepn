@@ -17,7 +17,7 @@ open scoped ComplexConjugate
 open UnitaryLift (ShortExact)
 open Langlands (pull)
 namespace CharacterSpace
-variable {D : LocalData} [LocalAssumptions D] {T : Tower} {s : Kind} {z : Signs}
+variable {D : LocalData} {T : Tower} {s : Kind} {z : Signs}
     {G : Type} [Group G] {A : CharacterSpace G} {I : Type} {b : A.Block I}
     {X Y : Action G} {f : G →* T.G s z} {u : Action (T.G s z)} {J : Set I} {a : T.A}
 

@@ -17,7 +17,8 @@ open Langlands (pull)
 open UnitaryLift (ShortExact)
 
 namespace CharacterSpace
-variable {D : LocalData} [LocalAssumptions D] {G H : Type} [Group G] [Group H]
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)] {G H : Type} [Group G] [Group H]
     {X : CharacterSpace G} {I : Type}
 
 def ClosedUnderSubobjects (X : CharacterSpace G) : Prop :=

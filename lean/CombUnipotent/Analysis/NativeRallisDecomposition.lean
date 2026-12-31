@@ -18,7 +18,7 @@ open OscillatorChoice.Rallis Family Family.SiegelFactors
 open scoped Classical
 
 variable {s : Kind} {xs : DualPart} {q : Signs} {A U R : ClassicalGroup}
-  {L : LocalData} [LocalAssumptions L]
+  {L : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn L)]
 
 def lower (P : SiegelProblem) (hc : P.s = .Cstar) (j : Lower P.xs) :=
   let Y := LowerFamily.Z P hc

@@ -13,7 +13,7 @@ open scoped Classical ComplexConjugate
 
 open Analysis.SectionTen
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} {M : Models}
   (b : Catalog D M) (k : Key)
 
 /-- At a fixed key the oriented labels are specified by the

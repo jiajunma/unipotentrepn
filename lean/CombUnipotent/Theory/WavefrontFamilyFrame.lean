@@ -29,7 +29,7 @@ inductive FrameOn (D : LocalData) :
 
 variable {A U R : InductionStep.ClassicalGroup} {s : Kind} {xs : DualPart} {q : Signs}
   {i k : Cases s xs} (Z : Weak.Diagrams A U R s xs q i) (u : Z.family.Coordinates k)
-  {D : LocalData} [LocalAssumptions D] {Y : ClassicalGroup.Sections U}
+  {D : LocalData} [hInducedSupport : Fact (LocalData.InducedSupportOn D)] {Y : ClassicalGroup.Sections U}
 
 theorem FrameOn.matrix
     (r : FrameOn D u.split.flag (DualPart.momentDescent xs (q.1+q.2)) Y) :

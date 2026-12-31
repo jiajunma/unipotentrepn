@@ -39,7 +39,10 @@ variable {A U R : ClassicalGroup} {s : Kind} {xs : DualPart} {q : Signs}
   {π : A.G →* (E →L[ℂ] E)} {σ : A.G →* (H →L[ℂ] H)} {B : Pairing E H}
   {v : MarkedCycle}
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hFamilySchmidVilonen : Fact (LocalData.FamilySchmidVilonenOn D)]
+  [hAsymptotics : Fact (LocalData.AsymptoticsOn D)]
+  [hNuclearTrace : Fact (LocalData.NuclearTraceOn D)]
+  [hKernelExpansion : Fact (LocalData.KernelExpansionOn D)]
   (r : SmoothPair A π σ B)
 
 /-- Neither a comparison of characters nor a predicted cycle is part
@@ -65,7 +68,7 @@ theorem trace_induction (w : sourceClass Z.normalizedProblem π v)
   obtain ⟨Y,a,d,p,hi,sv,tr,g⟩ := t j
   have h := chart_top r (Z.factors.natural j) a d p _ Z.setup tr g
   refine ⟨Y,a,⟨WavefrontRow.of_split Z.diagrams Z.factors.chart p Z.setup w
-    (LocalAssumptions.familySchmidVilonen _ sv) ?_ h⟩⟩
+    (hFamilySchmidVilonen.out _ sv) ?_ h⟩⟩
   exact fun _ _ ↦ section_bound Z.diagrams Z.factors.chart Z.setup w hi p.right
 
 end BMSZ.Theory.LeviExtension

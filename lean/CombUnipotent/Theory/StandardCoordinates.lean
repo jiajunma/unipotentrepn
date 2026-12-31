@@ -15,7 +15,8 @@ open scoped ComplexConjugate
 
 namespace CharacterSpace.Block
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
     {T : Tower} {C : Charts T} {s : Kind} {z : Signs} {xs : DualPart}
     {I : Type} {X : CharacterSpace (T.G s z)} {B : X.Block I}
 

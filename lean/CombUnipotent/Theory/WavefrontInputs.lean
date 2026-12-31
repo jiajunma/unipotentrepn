@@ -25,18 +25,23 @@ variable {π : A.G →* (X →L[ℂ] X)} {ρ : U.G →* (Y →L[ℂ] Y)}
   (ht : Appendix (flag u) w p.target)
   {v : ILS.MarkedCycle}
   (ha : (assignment (Z.phase k).source (DualPart.momentDescent xs (q.1+q.2))).has π v)
-  {D : LocalData} [LocalAssumptions D] (reg : model Z u p ∈ D.parabolics)
+  {D : LocalData} [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)] (reg : model Z u p ∈ D.parabolics)
 
+omit hInducedSupport in
 include ha reg h hs ht in
 theorem same_cycles [SeparatingDual ℂ Y] (hm : MatrixSupport Z u ρ) :
-    of_matrix Z u p h w hs ht ha hm (LocalAssumptions.schmidVilonen _ reg) =
+    of_matrix Z u p h w hs ht ha hm (hSchmidVilonen.out _ reg) =
       realCycles Z u p reg ha h := rfl
 
 end
 
 variable {A R : InductionStep.ClassicalGroup} {S : Stage} {s : Kind} {xs : DualPart} {q : Signs}
   {i k : Cases s xs} (Z : Weak.Diagrams A S.toClassicalGroup R s xs q i)
-  (u : Z.family.Coordinates k) {D : LocalData} [LocalAssumptions D]
+  (u : Z.family.Coordinates k) {D : LocalData} [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
   (r : InductionFrame S) (hr : r ∈ D.inductionFrames S)
   (hp : r.P = u.split.flag)
   (hl : r.linear = [finrank ℂ u.split.flag])
@@ -57,9 +62,9 @@ queried. The graded bound is read from the registered induction frame. -/
 def of_frame : Weak.RealCycles Z u π ρ := by
   haveI : SeparatingDual ℂ Y := Moment.separating
   have hf := matrix_on_sections Z u r hr hp hl hm hc e he hv
-  exact of_split Z u p h ha (LocalAssumptions.schmidVilonen _ reg)
+  exact of_split Z u p h ha (hSchmidVilonen.out _ reg)
     (actual_bound Z u p h hf)
-    ((comparisons_iff _).mp (LocalAssumptions.wavefrontInduction _ reg)).2
+    ((comparisons_iff _).mp (hWavefrontInduction.out _ reg)).2
 
 theorem frame_cycles :
     of_frame Z u r hr hp hl hm p reg h ha hc e he hv = realCycles Z u p reg ha h := rfl

@@ -1,5 +1,5 @@
 import CombUnipotent.LeviExtension.Induced
-import CombUnipotent.LocalAssumptions
+import CombUnipotent.LocalData
 
 /-! # Proposition 9.5 with separate character registrations -/
 
@@ -42,7 +42,8 @@ variable [IsTopologicalAddGroup X] {H L I : Type} [Group H] [Group L] [Fintype I
   (g : Layers.Good (U.native.paths d'.finite) U.native.K.subtype ρ M)
   (m : OrbitCycle hp.adapted.space xs)
   (n : OrbitCycle U.space (induceComplex s (finrank ℂ P) xs))
-  {D : LocalData} [LocalAssumptions D]
+  {D : LocalData} [hFamilySchmidVilonen : Fact (LocalData.FamilySchmidVilonenOn D)]
+  [hTopWavefront : Fact (LocalData.TopWavefrontOn D)]
 
 include he hk hb hx hd w a hg
 
@@ -59,7 +60,7 @@ theorem proposition_9_5 (hi : SupportInclusion hp e b F d' ρ)
     (Weak.actual d' (induceComplex s (finrank ℂ P) xs)).has ρ
       (SYD.inductionMap s (finrank ℂ P) v) :=
   of_comparisons hp hs hS hU hsig z.good g m n hk hb w
-    (LocalAssumptions.familySchmidVilonen _ sv)
-    (LocalAssumptions.topWavefront _ hw) e b hx hd he hi a hg
+    (hFamilySchmidVilonen.out _ sv)
+    (hTopWavefront.out _ hw) e b hx hd he hi a hg
 
 end BMSZ.Theory.LeviExtension

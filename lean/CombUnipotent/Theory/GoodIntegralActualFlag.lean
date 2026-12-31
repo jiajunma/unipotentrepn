@@ -52,6 +52,16 @@ def problem : ClassicalGroup.Family.SiegelProblem where
   twist _ := rfl
   factors := f.normalized
 
+/-- The native decomposition on the normalized factors of each individual flag. -/
+theorem native_rallis :
+  f.problem.Rallis := by
+  exact (ClassicalGroup.RallisRange.decomposition f.problem).1
+
+theorem rallis_strict (hc : f.problem.s = .Cstar) :
+    ClassicalGroup.RallisRange.Strict f.problem
+      (OscillatorChoice.Rallis.LowerFamily.Z f.problem hc) :=
+  (ClassicalGroup.RallisRange.decomposition f.problem).2 hc
+
 end Flag
 
 end BMSZ.Theory.GoodIntegral.Actual

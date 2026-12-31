@@ -13,7 +13,6 @@ open DualPart Orbit Orbit.MYD Counting Counting.BlockSigns Construction _root_.I
 open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
-attribute [local instance] SiegelRegistered.assumptions
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
@@ -22,7 +21,7 @@ variable (k : Parameter) (w : WallAt b hAtlas k)
 
 variable (c : Cycles b hAtlas k w t h) (v : ClassicalAt (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h))
 
-def classicalInputs :=
+abbrev classicalInputs :=
   ordinaryList (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h) c v
 
 /-- All character comparisons here are on the residual flags. -/
@@ -35,9 +34,20 @@ theorem empty_extra :
     (classicalInputs b hAtlas k w t h c v).regularModels :=
   CharacterSpace.Parabolic.unchanged _ _ (fun _ _ _ _ ↦ rfl)
 
-theorem theorem_2_1_good_classical [z : LocalAssumptions (classicalInputs b hAtlas k w t h c v)] :
-    ConclusionAt (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h) c k
-      (z := recoverRegular b hAtlas k w t h c (ordinaryTests (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h) v) z) :=
-  theorem_2_1_good_regular b hAtlas k w t h c (ordinaryTests (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h) v) (z := z)
+variable [hRegularCharacters : Fact (LocalData.RegularCharactersOn (wallList b hAtlas k w))]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn (wallList b hAtlas k w))]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn (wallList b hAtlas k w))]
+  [hClifford : Fact (LocalData.CliffordOn (wallList b hAtlas k w))]
+
+  [hPrimitive : Fact (LocalData.PrimitiveOn (wallScope b hAtlas k w t h))]
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn (wallScope b hAtlas k w t h))]
+  [hFamilySchmidVilonen : Fact (LocalData.FamilySchmidVilonenOn (wallFamilies b hAtlas k w t h c))]
+  [hAsymptotics : Fact (LocalData.AsymptoticsOn (classicalInputs b hAtlas k w t h c v))]
+  [hRegularTrace : Fact (LocalData.RegularTraceOn (classicalInputs b hAtlas k w t h c v))]
+
+theorem theorem_2_1_good_classical :
+    WallConclusion b hAtlas k w t h c (hTopWavefront := recoverRegular b hAtlas k w t h c
+      (ordinaryTests (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h) v)) :=
+  theorem_2_1_good_regular b hAtlas k w t h c (ordinaryTests (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h) v)
 
 end BMSZ.Theory.GoodIntegral.Actual.GoodRows

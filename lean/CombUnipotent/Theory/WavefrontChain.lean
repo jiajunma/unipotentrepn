@@ -38,7 +38,8 @@ theorem Prefix.series {X : Smooth (L.obj p)} (h : Prefix W C L p X) : Series p X
   | nil => rwa [Prefix] at h
   | cons x xs => rw [Prefix] at h; exact h.1
 
-theorem Prefix.registered [LocalAssumptions D] (r : RegisteredPlan (W.bind C D) L) (p : Paint xs) :
+theorem Prefix.registered [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+    [hPrimitive : Fact (LocalData.PrimitiveOn D)] (r : RegisteredPlan (W.bind C D) L) (p : Paint xs) :
     Prefix W C L p (r.plan.rep p) := by
   induction xs with
   | nil => erw [Prefix]; exact r.plan.series p

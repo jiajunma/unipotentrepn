@@ -19,7 +19,20 @@ open scoped ContDiff
 open _root_.ACResult _root_.ILS Orbit.MYD
 open GoodDifferential
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)] {M : Models} (b : Catalog D M)
   (r : M.Registered)
 
 /-- The groups, their analytic category and the local parabolic data.
@@ -36,6 +49,9 @@ structure Data : Prop where
 namespace Data
 variable {b r} (m : Data b r) (k : Parameter)
 
+omit hCharacterAction hPrimitive hNormalizedCenter hInducedSupport hClifford hRegularCharacters
+  hFamilyOrder hGeometricCut hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels
+  in
 theorem families : m.groups.Families r := by
   intro xs x p h
   obtain ⟨c⟩ := m.charts p h
@@ -44,6 +60,8 @@ theorem families : m.groups.Families r := by
 
 include m
 
+omit hNormalizedCenter hInducedSupport hATranslation hAFiltration hAFamilies hACartans hVogan
+  hLinearModels hRegularCharacters hFamilyOrder hGeometricCut in
 theorem row (w : b.Wall r k) : Paper.Row (GoodPrimitive.Data.scope b r)
     (b.Special r k) (Construction.count k.xs k.s k.z) :=
   m.groups.row m.families k w

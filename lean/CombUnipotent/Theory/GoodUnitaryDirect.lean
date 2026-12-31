@@ -69,14 +69,20 @@ theorem direct (hs : xs.SortedGE) (hp : ∀ k ∈ xs, 0 < k)
 omit H in
 /-- Specialization requiring only the packet identification as an
 equivalence. No registration of the oscillator system is needed. -/
-theorem independent {D : LocalData} [LocalAssumptions D] {hs : xs.SortedGE}
+theorem independent {D : LocalData} [hUnitaryPrimitive : Fact (LocalData.UnitaryPrimitiveOn D)]
+    [hUnitaryFair : Fact (LocalData.UnitaryFairOn D)]
+    [hATranslation : Fact (LocalData.ATranslationOn D)]
+    [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+    [hAFamilies : Fact (LocalData.AFamiliesOn D)]
+    [hACartans : Fact (LocalData.ACartansOn D)] [hTopCells : Fact (LocalData.TopCellsOn D)]
+    [hLands : Fact (LocalData.LandsOn D)] [hBarbasch : Fact (LocalData.BarbaschOn D)] {hs : xs.SortedGE}
     {P : A.Unitary hs cv pq} (hc : C ∈ D.unitaryLifts)
     (hP : A.Problem.unitary P ∈ D.typeA) (e : P.model.U ≃ C.Packet (cv,pq) xs)
     (models : ∀ g b, Split xs (required cv xs) g b → b ≠ [] →
       b.sum + DualPart.Iteration.evenRowSum g ≤ min pq.1 pq.2 →
       Nonempty (Registered D C xs cv pq))
     (x : C.Packet (cv,pq) xs) : Unitarizable (C.M.rep (cv,pq) x.val) := by
-  apply direct (LocalAssumptions.unitaryClassical _ hc).goodUnitary hs P.positive _ _ x
+  apply direct (UnitaryLift.Data.classical_of_models (hUnitaryPrimitive.out _ hc) (hUnitaryFair.out _ (Or.inl hc))).goodUnitary hs P.positive _ _ x
   · rintro ⟨y⟩
     rw [← A.Unitary.count_eq hP]
     let : Nonempty P.model.U := ⟨e.symm y⟩

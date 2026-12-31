@@ -13,23 +13,26 @@ open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-open SiegelRegistered (reduced trim)
-attribute [local instance] SiegelRegistered.assumptions
-
-variable [LocalAssumptions (core D)]
-  (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
+variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
-  [LocalAssumptions (trim (scope b hAtlas t h F))]
+  [hCharacterAction : Fact (LocalData.CharacterActionOn (scope b hAtlas t h F))]
+  [hPrimitive : Fact (LocalData.PrimitiveOn (scope b hAtlas t h F))]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn (scope b hAtlas t h F))]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn (scope b hAtlas t h F))]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn (scope b hAtlas t h F))]
   (e : Assembly b hAtlas t h F)
 
 def Assembly.chart (i : Index (forms b).stages) :=
   let m := base b hAtlas t h F i
   let u := (F i).u
-  on_registry (forms b) (listed b hAtlas t h F) (registered b hAtlas) (lie b t) (registered b hAtlas)
+  on_registry (forms b) (scope b hAtlas t h F) (registered b hAtlas) (lie b t) (registered b hAtlas)
     (groups b t h) (e.fixed b hAtlas t h F) i.p i.hd
-    ((comparison_of_endpoint b hAtlas t h F i (e.compact i)).fixed_chart m u
+    (Compared.fixed_chart m u
       (fixed_cells m u) (e.once i) (fun p ↦ (forms b).covers p))
 
 /-- For the exact flags specified by the compact models, the same
@@ -51,7 +54,7 @@ theorem Assembly.measured : e.Measured b hAtlas t h F := by
   let u := (F i).u
   apply FixedCells.readings m u (fixed_cells m u) (e.once i) (fun p ↦ (forms b).covers p)
     ((forms b).cycles i.p.tail)
-  exact on_registry_history (forms b) (listed b hAtlas t h F) (registered b hAtlas) (lie b t)
+  exact on_registry_history (forms b) (scope b hAtlas t h F) (registered b hAtlas) (lie b t)
     (registered b hAtlas) (e.fixed b hAtlas t h F) i.p.tail
 
 end BMSZ.Theory.GoodIntegral.Actual

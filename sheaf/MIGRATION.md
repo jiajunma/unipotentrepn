@@ -2,6 +2,16 @@
 
 [Tracker #811](https://github.com/jiajunma/unipotentrepn/issues/811) · [Dependencies and owners](../lean/blueprint/papers/issues.md#sheaf-migration) · [Work table](../lean/blueprint/papers/work.tsv)
 
+## Active proof work
+
+On 31 December the owner reopened formalization through SHEAF in
+[#841](https://github.com/jiajunma/unipotentrepn/issues/841). Start with the
+key theorems and their first available mathematical prerequisites, followed
+by every theorem with a complete written argument. Use the isolated production
+workspace and Kimi for ordinary statements and all proofs. The historical
+workspaces stay paused throughout reconciliation. Track all attempts by role
+and goal, including those made before migration.
+
 ## Baseline
 
 The owner paused ordinary proof production on 31 December 2026. The frozen
@@ -22,8 +32,15 @@ partial file. Reconcile the request, role, goal and output before any retry.
    the shared assumption class. Preserve each independent result. Keep
    conditional deductions attached to their precise mathematical inputs
    and retain the original identities of historical checks.
+   [#840](https://github.com/jiajunma/unipotentrepn/issues/840) updates
+   Mathlib and Lean together. Recheck the library before recording the new
+   inventory. Historical replay evidence retains its original pins.
 3. M08–M11 join the cycle companion, the JAMS and Counting arguments, and
    their shared inputs. Preserve each independent route and correction.
+   [#839](https://github.com/jiajunma/unipotentrepn/issues/839) gives every
+   corrected assertion its own DAG target. Check the source text, including
+   parts, unnumbered statements and claims in remarks, against the actual
+   roots. Keep superseded statements only as source history.
 4. M12–M14 coordinate claims across drafts, check the statement and definition
    closure and generate views of the remaining work.
 5. M15–M18 exercise three proof chains, compare the inventories, clean only

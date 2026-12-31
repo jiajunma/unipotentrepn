@@ -17,7 +17,9 @@ open UnitaryLift (ShortExact)
 namespace CharacterSpace
 
 variable {G M I J : Type} [Group G] [Group M] {X : CharacterSpace G}
-    {Y : CharacterSpace M} {D : LocalData} [LocalAssumptions D]
+    {Y : CharacterSpace M} {D : LocalData}
+    [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
     {π : I → Action G} {σ : J → Action M} {w v : I →₀ ℕ} {A : Action G}
 
 /-- Filtration by actual closed embeddings with open quotient maps.
@@ -49,15 +51,16 @@ theorem complexify_succ (i : I) :
 
 namespace Filtration
 
-omit [LocalAssumptions D] in
+omit hCharacterIndependent hCharacterAdditive in
 theorem member (u : X.Filtration π A w) : A ∈ X.cw := by
   cases u with
   | zero h _ => exact h
   | step _ _ h _ _ => exact h
 
+omit hCharacterIndependent in
 theorem character (hx : X ∈ D.characters G) (u : X.Filtration π A w) :
     X.trace A = X.record π (complexify w) := by
-  have add := LocalAssumptions.characterAdditive X hx
+  have add := hCharacterAdditive.out X hx
   induction u with
   | zero h e =>
     rw [add.1 _ h e]

@@ -26,7 +26,7 @@ theorem vacant {T : Tower} {C : Charts T} {S : Stage} {s z}
   exact Prod.ext (Nat.add_eq_zero_iff.mp hd).1 (Nat.add_eq_zero_iff.mp hd).2
 
 namespace Catalog
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} {M : Models}
   (b : Catalog D M) (r : M.Registered) (k : Parameter)
 
 theorem zeroSpace (h : Zero M) : (M.tensors r.stable).ZeroSpace (b.charts r) := by

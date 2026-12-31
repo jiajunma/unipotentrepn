@@ -52,7 +52,8 @@ theorem InducedFamily.assemble (r : ∀ j, TargetRegistration Z u ha D (Y j).τ)
 
 /-- The family satisfies both comparisons without a closure
 assumption on the list of parabolic registrations. -/
-theorem InducedFamily.of_points [Nonempty ι] [LocalAssumptions D]
+theorem InducedFamily.of_points [Nonempty ι] [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+    [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
     (r : ∀ j, TargetRegistration Z u ha D (Y j).τ) :
     ∃ d : InducedFamily Z u ι, d.Y = Y ∧
       (d.parabolic Z u ha).SchmidVilonen ∧ (d.parabolic Z u ha).Barbasch := by

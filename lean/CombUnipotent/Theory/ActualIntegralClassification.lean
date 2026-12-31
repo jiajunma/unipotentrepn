@@ -20,8 +20,22 @@ open _root_.ACResult _root_.ILS Orbit.MYD
 open GoodDifferential
 
 namespace Data
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered} (m : Data b r)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)] {M : Models}
+  {b : Catalog D M} {r : M.Registered}
+  (m : Data b r)
 variable (k : Parameter) {Y : Action (M.G k.s k.z)}
 
 /-- The positive form and the two averages use one registered plan,
@@ -35,6 +49,8 @@ structure VerifiedCycles {t : Labels k.xs k.s k.z}
   cycle : FamilyBounds.Realized (b.realForm k).cover (bvCols k.xs (root k.s))
     ((b.position k r).pull Y) (GoodPacket.prediction k.orbit k.z t)
 
+omit hNormalizedCenter hInducedSupport hClifford hATranslation hAFiltration hAFamilies hACartans
+  hVogan hLinearModels hRegularCharacters hFamilyOrder hGeometricCut in
 theorem matched_cycles (t : Labels k.xs k.s k.z)
     (i : Action.Match (M.rep k.s k.z (GoodIntegral.label k m t)) Y) :
     ∃ W : GoodIntegral.Actual (b.position k r) k.orbit t (GoodIntegral.label k m t) Y,
@@ -56,14 +72,16 @@ theorem matched_cycles (t : Labels k.xs k.s k.z)
   rw [← hc.1]
   exact FamilyBounds.realized _ hy
 
-theorem classification_cycles (w : b.Wall r k) (hy : b.Special r k Y) :
+theorem classification_cycles
+    (w : b.Wall r k) (hy : b.Special r k Y) :
     ∃! t : Labels k.xs k.s k.z,
       ∃ W : GoodIntegral.Actual (b.position k r) k.orbit t (GoodIntegral.label k m t) Y,
         m.VerifiedCycles k W := by
   obtain ⟨t,⟨W⟩,hu⟩ := GoodIntegral.special k m w hy
   exact ⟨t,m.matched_cycles k t W.iso,fun a h ↦ hu a ⟨h.choose⟩⟩
 
-theorem theorem_2_1_cycles (cut : TwoSidedIdeal (b.stage k).R → Prop)
+theorem theorem_2_1_cycles
+    (cut : TwoSidedIdeal (b.stage k).R → Prop)
     (geo : b.Geometry r k cut) (w : Problems D k {x : M.A // b.Invariant r k cut x})
     (hy : Y ∈ (M.atlas k.s k.z).cw) (hs : Y.Simple)
     (hg : Genuine (b.stage k).native.defining ((b.position k r).pull Y))

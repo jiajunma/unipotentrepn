@@ -42,8 +42,6 @@ theorem Canonical.velocities (hc : Canonical b) : Velocities b := by
   rw [e]
   exact Generators.full _ _
 
-variable [LocalAssumptions D]
-
 theorem Velocities.painted (hc : Velocities b) {xs : DualPart} (p : Paint xs) :
     Bar.Exponentials (b.stages.obj p) :=
   exponentials _ (b.covers p) (hc _ _ (parameter p).valid)

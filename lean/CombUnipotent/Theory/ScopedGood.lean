@@ -14,9 +14,14 @@ open Construction
 open Analysis.SectionTen.InductionStep Analysis.Positive Analysis.Symplectic
 open scoped ComplexConjugate
 
-variable {D : LocalData} [LocalAssumptions D] {T : Tower} {C : Charts T}
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)] {T : Tower} {C : Charts T}
   {M : LiftPlan} {xs : DualPart} {s : Kind} {z : Signs}
 
+omit hClifford hRegularCharacters hFamilyOrder hGeometricCut in
 /-- The actual row construction gives the realization used on the
 good side of the Clifford-theoretic induction diagram. -/
 theorem GoodPacket.realized (g : GoodPacket M C) (hs : T.SourceUnique)
@@ -34,7 +39,8 @@ theorem GoodPacket.realized (g : GoodPacket M C) (hs : T.SourceUnique)
 /-- Stages, local models of the doubled integrals and the oscillator
 tensor, with the indices of the classical results used at the rows.
 No field prescribes an output class for a nonempty diagram. -/
-structure ConstructionModel (D : LocalData) [LocalAssumptions D] (C : Charts T) where
+structure ConstructionModel (D : LocalData)
+    [Fact (LocalData.CharacterActionOn D)] [Fact (LocalData.PrimitiveOn D)] (C : Charts T) where
   stages : Stages
   rows : RegisteredPlan D stages
   tower : T.FromPairs
@@ -49,6 +55,7 @@ def packet : GoodPacket g.rows.plan C :=
 
 def lift := g.packet.lift h z
 
+omit hClifford hRegularCharacters hFamilyOrder hGeometricCut in
 theorem realized : Realized h z (g.lift h z) :=
   g.packet.realized g.tower.source h z
 

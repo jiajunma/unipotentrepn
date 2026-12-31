@@ -17,7 +17,7 @@ open FamilyBounds
 open Analysis.SectionTen TypeAPacket
 
 namespace Catalog
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} {M : Models}
   (b : Catalog D M) (r : M.Registered) (k : Parameter)
   (cut : TwoSidedIdeal (b.stage k).R → Prop)
 
@@ -48,7 +48,7 @@ include h in
 theorem identifies (x : M.A) :
     b.AtPoint r k cut x ↔ (b.position k r).Killed (b.stage k).ideal x := by
   refine and_congr_right fun hi ↦ and_congr_right fun hg ↦ exists_congr fun q ↦ ?_
-  let u := LocalAssumptions.duflo _ (b.realForm k).registered
+  let u := (b.realForm k).duflo
   have := hi.2.1
   refine Iff.trans ?_ ((annihilator_iff u _ q.d).symm.trans (kernel_iff u _ q.d).symm)
   exact and_congr_right fun hc ↦ (h x q hi hg hc).symm

@@ -28,8 +28,29 @@ open GoodIntegral
 namespace GoodIntegral
 open Directional WavefrontRow
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered} (d : GoodSiegel.Data b r)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn D)] {M : Models}
+  {b : Catalog D M} {r : M.Registered}
+  (d : GoodSiegel.Data b r)
 
 /-- A single flag on each nontrivial doubled row works simultaneously
 for all natural parameters and smaller section realizations. -/
@@ -38,20 +59,23 @@ def AllFlags : Prop :=
     ∃ (m : GoodParabolic.Base D (M.tensors r.stable) (b.coordinates r d.groups.pairs)
           ((Catalog.category r d.groups.smooth).continuous_neg (Catalog.components r d.groups.smooth))
           p hd)
-      (k : _) (u : m.Z.family.Coordinates k) (e : Compared m u)
-      (g : OpenCells m u) (a : Representatives m (nativeFactors m u)), OnFlag d p hd m u e g a
+      (k : _) (u : m.Z.family.Coordinates k)
+      (g : OpenCells m u) (a : Representatives m (nativeFactors m u)), OnFlag d p hd m u g a
 
 open GoodOscillator
 namespace OpenData
 
 variable {t : LieModels b} (v : OpenData b r t)
 
+omit hNormalizedCenter hInducedSupport hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels hCharacterIndependent
+  hCharacterAdditive hNormalizedTrace in
 theorem all_flags : AllFlags v.siegel := by
   intro x xs p hd
-  obtain ⟨m,h,k,u,e,a⟩ := v.charts p hd
+  obtain ⟨m,h,k,u,a⟩ := v.charts p hd
   let w := m.base (t.model p) (t.model p.tail) (t.hc p.tail) h
   have g := open_cells w u
-  exact ⟨w,k,u,e,g,a,Compared.on_chart v.siegel p hd w u e g a⟩
+  exact ⟨w,k,u,g,a,Compared.on_chart v.siegel p hd w u g a⟩
 
 open GoodSiegel
 

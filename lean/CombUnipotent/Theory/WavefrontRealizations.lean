@@ -41,7 +41,8 @@ theorem FilteredSections.realizations (h : FilteredSections m P) : Realizations 
   obtain ⟨L₀,Y,z⟩ := h X hX j
   exact ⟨L₀,Y,analytic z,section_represented hX.theorem_10_9.1 z⟩
 
-variable [LocalAssumptions D] (g : Realizations m P)
+variable [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)] (g : Realizations m P)
 
 include g
 

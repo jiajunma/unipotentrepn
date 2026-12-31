@@ -16,7 +16,6 @@ namespace OscillatorChoice.Rallis
 attribute [local instance] model_poly polynormable_quotient first_quotient
   StarExact.full_smul StarExact.full_t2 dk_compact dk_count dk_right dk_finite dk_open
 
-
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open StarExact.IntegralTests
 open ClassicalGroup.Family Analysis.OpenCell.Compact Diagonal.Forms
@@ -33,7 +32,8 @@ open SiegelResidual
 open WavefrontRow.Incidence.Germs.Column
 namespace LocalImage
 
-variable {D : LocalData} [LocalAssumptions D] (r : characters R ∈ D.characters R.G)
+variable {D : LocalData}
+    [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)] (r : characters R ∈ D.characters R.G)
   (a : Object R A) (b : Object R B) (sa : A.Simple)
   (f : A.V →L[ℂ] B.V) (e : A.Intertwines B f)
 
@@ -41,7 +41,7 @@ include r a sa
 
 theorem test_range :
     ∃ φ : tests R, Nontrivial (evaluation a φ).op.range := by
-  have h := LocalAssumptions.characterIndependent _ r Unit (fun _ ↦ A)
+  have h := hCharacterIndependent.out _ r Unit (fun _ ↦ A)
     (fun _ ↦ a) (fun _ ↦ sa) (fun _ _ _ _ ↦ Subsingleton.elim ..)
   have hn : (characters R).trace A ≠ 0 := h.ne_zero ()
   rw [trace_of a] at hn

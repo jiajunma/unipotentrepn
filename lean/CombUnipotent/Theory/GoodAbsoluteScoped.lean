@@ -22,7 +22,8 @@ variable {S A : Stage} {x : ℕ} {xs : DualPart} {X : Smooth A} {p : Paint (x ::
     (hS : S.cycles = lines a (SquareRoot.orbit p))
     (hA : A.cycles = lines d (SquareRoot.orbit p.tail))
     (prev : Series p.tail X)
-    [LocalAssumptions D] (ha : background A ∈ D.cycleStages)
+    [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] (ha : background A ∈ D.cycleStages)
     (hs : background S ∈ D.cycleStages)
 
 include hA hS ha hs prev in

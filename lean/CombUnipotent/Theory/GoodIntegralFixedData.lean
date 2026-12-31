@@ -24,7 +24,14 @@ open GoodDifferential GoodParabolic
 
 open GoodCoinvariant GoodParameter GoodOscillator
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (B : Catalog D M)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn D)] {M : Models} (B : Catalog D M)
   (r : M.Registered) (u : LieModels B)
 
 /-- The analytic test runs only on the prescribed prefixes. One
@@ -38,31 +45,35 @@ structure FixedData : Prop where
         ((Catalog.category r groups.smooth).continuous_neg (Catalog.components r groups.smooth)))
       (k : _) (v : m.Z.family.Coordinates k),
       let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) h
-      Compared q v ∧ Once q (nativeFactors q v)
+      Once q (nativeFactors q v)
 
+omit hCharacterAction hPrimitive hSchmidVilonen hWavefrontInduction hSmoothVectors in
 theorem OpenData.fixed (v : OpenData B r u) : FixedData B r u := by
   refine ⟨v.groups,v.stages,?_⟩
   intro xs x p hd
-  obtain ⟨m,h,k,a,e,t⟩ := v.charts p hd
+  obtain ⟨m,h,k,a,t⟩ := v.charts p hd
   let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) h
-  exact ⟨m,h,k,a,e,Once.full q (nativeFactors q a)
+  exact ⟨m,h,k,a,Once.full q (nativeFactors q a)
     (Representatives.signed q (nativeFactors q a) t)⟩
 
 namespace FixedData
 variable {B r u} (v : FixedData B r u)
 include v
 
+omit hCharacterAction hPrimitive hSmoothVectors in
 theorem oscillator : GoodOscillator.Data B r u := by
   refine ⟨v.groups,v.stages,?_⟩
   intro xs x p hd
-  obtain ⟨m,h,k,a,e,t⟩ := v.charts p hd
+  obtain ⟨m,h,k,a,t⟩ := v.charts p hd
   let q := m.base (u.model p) (u.model p.tail) (u.hc p.tail) h
-  obtain ⟨P,hr,hP⟩ := Compared.fixed_sections q a e (fixed_cells q a) t (fun p ↦ B.covers p)
-  exact ⟨m,h,P,hr,hP⟩
+  obtain ⟨P,hP⟩ := Compared.fixed_sections q a (fixed_cells q a) t (fun p ↦ B.covers p)
+  exact ⟨m,h,P,hP⟩
 
+omit hCharacterAction hPrimitive hSmoothVectors in
 theorem siegel : GoodSiegel.Data B r := v.oscillator.siegel
 
-theorem integrals : v.siegel.IntegralCycles v.siegel.parabolic.registered.plan :=
+theorem integrals :
+    v.siegel.IntegralCycles v.siegel.parabolic.registered.plan :=
   v.siegel.integral_cycles
 
 end FixedData

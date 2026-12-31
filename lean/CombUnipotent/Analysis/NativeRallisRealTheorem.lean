@@ -34,7 +34,6 @@ variable {A U R : ClassicalGroup} {s : Kind} {xs : DualPart} {q : Signs}
   (hμ : -(kappa s xs.sum (q.1+q.2) : ℝ) - 1 < μ)
   (hv : v ∈ fibreSpan s.dual (DualPart.momentDescent xs (q.1+q.2)) q)
 
-
 include r hb hμ hv
 
 theorem outputs_real_direct (hn : s ≠ .Cstar)
@@ -46,7 +45,7 @@ theorem outputs_real_direct (hn : s ≠ .Cstar)
       ∀ (T : P.family.Iterates π B μ) i, P.family.Doubled i (T i) :=
   Z.marked_real r hb hμ hv a w (fun hc ↦ (hn hc).elim)
 
-theorem lemma_10_6_outputs (hs : s = .Cstar → LocalAssumptions Z.support)
+theorem lemma_10_6_outputs (hs : s = .Cstar → Fact (LocalData.CharacterIndependentOn Z.support))
     (a : markedSource Z.normalizedProblem π v) (w : Z.RealInduction π σ)
 :
     let P := Z.normalizedProblem

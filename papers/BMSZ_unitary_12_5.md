@@ -56,10 +56,11 @@ one can choose a lower-level vector $z$ such that
 $(x,d)\mapsto\langle r_0(Bx\otimes z),d\rangle$ is nonzero on $X\times P^\vee$.
 It is continuous and invariant, so the revised upper quotient is nonzero. This step additionally uses the orthogonal direct sum decomposition of the oscillator representation, the point-separating property of the smooth dual and the extension property of the completed projective tensor product.
 
-The above dependencies are listed in [LocalAssumptions.lean](../lean/CombUnipotent/LocalAssumptions.lean) under the four entries
-`unitaryTensors`, `unitaryDuals`, `unitaryJacobi`, `unitarySum`.
-Among these, `unitaryFock` has already been derived from [Jacobi covariance and differentiation along real curves](../lean/CombUnipotent/Fock/CovariantRealization.lean)
-. The dense polynomial model, the symplectic Lie algebra action and the compatibility of the actual group action with differentiation remain inputs.
+These dependencies are separate hypotheses in [LocalData.lean](../lean/CombUnipotent/LocalData.lean).
+On the chosen systems use `UnitaryTensorsOn`, `UnitaryDualsOn`, `UnitaryJacobiOn`
+and `UnitarySumOn`. The [Jacobi covariance argument](../lean/CombUnipotent/Fock/CovariantRealization.lean)
+derives the standard Fock model by differentiating along real curves.
+The dense polynomial model, the symplectic Lie algebra action and the compatibility of the actual group action with differentiation remain inputs.
 The [comparison of the two recursions](../lean/CombUnipotent/Fock/Scope.lean) does not assume the nonvanishing of any lift.
 
 ## If the “natural homomorphism” uses the conjugate lower-level action

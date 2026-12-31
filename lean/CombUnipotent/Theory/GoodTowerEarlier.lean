@@ -36,7 +36,8 @@ theorem Tensors.admits (h : RegisteredPrefix (W.bind C D) L p X) :
     W.Admits C L domain p X :=
   .of_history (Tensors.earlier h)
 
-theorem Tensors.on_history [LocalAssumptions D] (r : RegisteredPlan (W.bind C D) L)
+theorem Tensors.on_history [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+    [hPrimitive : Fact (LocalData.PrimitiveOn D)] (r : RegisteredPlan (W.bind C D) L)
     (p : Paint xs) : W.Admits C L domain p (r.plan.rep p) :=
   admits (r.plan.history p)
 

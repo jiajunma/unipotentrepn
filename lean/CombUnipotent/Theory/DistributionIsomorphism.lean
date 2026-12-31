@@ -17,7 +17,8 @@ open Langlands (pull)
 open UnitaryLift (ShortExact)
 
 namespace CharacterSpace
-variable {D : LocalData} [LocalAssumptions D] {G H : Type} [Group G] [Group H]
+variable {D : LocalData}
+    [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)] {G H : Type} [Group G] [Group H]
   {X : CharacterSpace G} {T : Tower} {s : Kind} {z : Signs} {I : Type}
 
 def nullAction (G : Type) [Group G] : Action G where
@@ -50,7 +51,7 @@ theorem trace_match (hx : X ∈ D.characters G)
     {U V : Action G} (hu : U ∈ X.cw) (hv : V ∈ X.cw) (m : Action.Match U V) :
     X.trace U = X.trace V := by
   have hz := hc (ofMatch m) hu
-  have h := LocalAssumptions.characterAdditive X hx
+  have h := hCharacterAdditive.out X hx
   rw [h.2 _ hz _ hu _ hv (ofMatch m),h.1 _ hz (null_v G),zero_add]
 
 end CharacterSpace

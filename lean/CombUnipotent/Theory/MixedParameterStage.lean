@@ -11,14 +11,14 @@ open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open GoodTower GoodCoinvariant GoodParameter
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} {M : Models}
   (b : Catalog D M) (k : Key) (flip : Bool)
 
 /-- The first ideal is used in the oriented quaternionic chart.
 Otherwise use the stable ideal on the full complex group. -/
 def ideal : TwoSidedIdeal (model b k).R :=
   let χ := character b k flip
-  let d := LocalAssumptions.duflo _ (model b k).registered
+  let d := (model b k).duflo
   if Exceptional k.xs k.s then TypeAPacket.maximal d χ else (model b k).F.core d χ
 
 def stage : Stage where
@@ -56,37 +56,35 @@ theorem characters : CharacterLaw (stage b k flip) :=
 theorem reads : (frame b k flip).Reads :=
   (frame b k flip).reading_of_assignment (model b k).cover (cycles b k flip)
 
-variable {E : LocalData} (h : E.enveloping (stage b k flip).R)
+variable {E : LocalData}
 
 def point : Central.Parameters E (stage b k flip) where
-  registered := h
+  presentation := (model b k).presentation
   F := (model b k).F
   input := (model b k).input
   χ := character b k flip
   eval := evaluation b k flip
   coordinate := coordinate b k flip
 
-def adjoint : (point b k flip h).Action where
+def adjoint : (point b k flip (E := E)).Action where
   adj := (model b k).adj
   fixed := (model b k).fixed
   pfaffian := (model b k).pfaffian
 
-variable [LocalAssumptions E]
-
 theorem ordinary (hn : ¬Exceptional k.xs k.s) :
-    (stage b k flip).ideal = (point b k flip h).ideal := by
+    (stage b k flip).ideal = (point b k flip (E := E)).ideal := by
   change (ideal b k flip : Set (model b k).R) = _
   rw [ideal,ite_eq_right hn]
   rfl
 
 theorem oriented (he : Exceptional k.xs k.s) :
-    (stage b k flip).ideal = (point b k flip h).left := by
+    (stage b k flip).ideal = (point b k flip (E := E)).left := by
   change (ideal b k flip : Set (model b k).R) = _
   rw [ideal,ite_eq_left he]
   rfl
 
 theorem maximal : Maximal ((action (model b k).F).Admissible (character b k flip))
-    (point b k flip h).ideal :=
-  ((action (model b k).F).maximal_iff (point b k flip h).duflo _ _).mpr rfl
+    (point b k flip (E := E)).ideal :=
+  ((action (model b k).F).maximal_iff (point b k flip (E := E)).duflo _ _).mpr rfl
 
 end BMSZ.Theory.MixedParameter

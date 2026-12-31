@@ -12,7 +12,7 @@ open GoodTower GoodCoinvariant GoodParameter
 open scoped Classical ComplexConjugate
 
 namespace Flag
-variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
+variable {D : LocalData} {M : Models} {b : Catalog D M}
   (r : M.Registered) (f : Key → Bool) (k : Key) (a : b.Categories)
 
 include a in

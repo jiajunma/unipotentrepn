@@ -50,7 +50,9 @@ theorem corrected_three :
   rw [groups.1,show painting.shape.colLens = rows from columns,UnitaryFock.signed] at h
   exact h
 
-variable {D : LocalData} [LocalAssumptions D] {P : A.Unitary sorted false (2,1)}
+variable {D : LocalData} [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)] {P : A.Unitary sorted false (2,1)}
   (hP : A.Problem.unitary P ∈ D.typeA) (same : P.model.U = C.Packet (false,(2,1)) rows)
 
 include hP same

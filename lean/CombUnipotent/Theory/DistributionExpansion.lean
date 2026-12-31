@@ -1,4 +1,4 @@
-import CombUnipotent.LocalAssumptions
+import CombUnipotent.LocalData
 import CombUnipotent.Theory.InductionWallSquare
 
 /-! # Coordinates of a virtual Harish-Chandra character on a fixed infinitesimal block -/
@@ -36,11 +36,13 @@ theorem single (i : I) (t : ℂ) :
     b.expand (Finsupp.single i t) = t • X.trace (b.π i) := by
   simp [expand]
 
-theorem injective {D : LocalData} [LocalAssumptions D] (hx : X ∈ D.characters G) :
+theorem injective {D : LocalData}
+    [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)] (hx : X ∈ D.characters G) :
     Function.Injective b.expand :=
-  LocalAssumptions.characterIndependent X hx I b.π b.member b.simple b.separate
+  hCharacterIndependent.out X hx I b.π b.member b.simple b.separate
 
-theorem uniqueness {D : LocalData} [LocalAssumptions D] (hx : X ∈ D.characters G)
+theorem uniqueness {D : LocalData}
+    [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)] (hx : X ∈ D.characters G)
     {v w : I →₀ ℂ} (h : ∀ f, b.expand v f = b.expand w f) : v = w :=
   b.injective hx (LinearMap.ext h)
 
@@ -53,11 +55,12 @@ def Parabolic.transfer (p : Parabolic M G) :
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-theorem Parabolic.transfer_trace {D : LocalData} [LocalAssumptions D]
+theorem Parabolic.transfer_trace {D : LocalData}
+    [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)]
     {p : Parabolic M G} (hp : p ∈ D.traceModels M G)
     {V : Action M} {Y : Action G} (h : (V,Y) ∈ p.models) :
     p.transfer (p.source.trace V) = p.target.trace Y :=
-  LinearMap.ext fun f ↦ (LocalAssumptions.normalizedTrace p hp V Y h f).symm
+  LinearMap.ext fun f ↦ (hNormalizedTrace.out p hp V Y h f).symm
 
 end CharacterSpace
 

@@ -16,7 +16,6 @@ namespace OscillatorChoice.Rallis
 attribute [local instance] model_poly polynormable_quotient first_quotient
   StarExact.full_smul StarExact.full_t2 dk_compact dk_count dk_right dk_finite dk_open
 
-
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open StarExact.IntegralTests
 open ClassicalGroup.Family Analysis.OpenCell.Compact Diagonal.Forms
@@ -39,7 +38,8 @@ variable (P : SiegelProblem)
 
 open LowerFamily
 
-variable {D : LocalData} [LocalAssumptions D] (r : characters P.R ∈ D.characters P.R.G)
+variable {D : LocalData}
+    [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)] (r : characters P.R ∈ D.characters P.R.G)
   (hc : P.s = .Cstar) (h : LowerFamily.Tests P hc) (j : Lower P.xs)
   {L : Sections P.R} (B : Dual P.factors L)
   (e : SiegelResidual.Image P.factors (Z P hc) B (SiegelResidual.reverse j))

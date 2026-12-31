@@ -16,7 +16,18 @@ open GoodCoinvariant Analysis.SectionTen.Moment.Cycle.Stabilizer
 open FamilyBounds
 
 namespace Catalog
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)] {M : Models}
   (b : Catalog D M) (r : M.Registered) (k : Parameter)
 
 namespace Local
@@ -28,13 +39,15 @@ variable {b r} {p : Pairs M}
 
 include l h₀ f
 
+omit hNormalizedCenter hInducedSupport hRegularCharacters hFamilyOrder hGeometricCut hATranslation
+  hAFiltration hAFamilies hACartans hVogan hLinearModels in
 /-- All references to the chart, its adjoint action, the real form,
 the analytic model and its central ideal are determined. -/
 theorem row : Paper.Row (b.scopeData r) (b.Special r k) (Construction.count k.xs k.s k.z) :=
-  .other (b.chart k (b.registered r k) (b.position k r))
-    (b.adjoint k (b.registered r k)) (a.differentiated (b.position k r))
+  .other (b.chart k (E := b.scopeData r) (b.position k r))
+    (b.adjoint k (E := b.scopeData r)) (a.differentiated (b.position k r))
     (l.model h₀) (GoodTower.parabolic (D := b.scopeData r) (C := b.charts r) k.orbit f)
-    (b.maximal k (b.registered r k)) (GoodTower.paper (M.representatives r.stable) k.s k.z)
+    (b.maximal k (E := b.scopeData r)) (GoodTower.paper (M.representatives r.stable) k.s k.z)
 
 theorem conclusions :
     Finite (Paper.Classes (b.Special r k)) ∧

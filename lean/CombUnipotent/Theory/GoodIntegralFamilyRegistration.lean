@@ -45,7 +45,8 @@ def RegisteredFamily : Prop :=
       ∀ ψ, u.frame.native.Natural ψ → ∃ j, Nonempty (VectorSection u ψ X.π (d.Y j)) ∧
         MatrixSupport m.Z u (d.Y j).τ
 
-theorem InducedInputs.of_family [LocalAssumptions D] (t : RegisteredFamily m u a e) :
+theorem InducedInputs.of_family [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+    [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)] (t : RegisteredFamily m u a e) :
     InducedInputs m u := by
   intro h
   obtain ⟨X,hx,ι,d,r,f⟩ := t h

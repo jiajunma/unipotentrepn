@@ -23,7 +23,7 @@ attribute [local instance] CompletedTensor.polynormable CompletedTensor.first_co
 variable {S A : Stage} {x : ℕ} {X : Smooth A} (T : Theta S X x)
   {b : Witness X} {Λ : T.Integral b}
 
-variable {D : LocalData} [LocalAssumptions D] (u : OrbitFrame S)
+variable {D : LocalData} (u : OrbitFrame S)
   (P : Central.Parameters D S) (d : S.toClassicalGroup.CoverData)
   (hcy : S.cycles = lines d u.orbit) (ho : OrbitInput S.rows (root S.sig.kind))
   (e : Estimates u P) (hp : Predecessor A)

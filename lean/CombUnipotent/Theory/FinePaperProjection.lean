@@ -115,7 +115,8 @@ theorem excludes (q : v.Regular y) (c : PfaffianBlock F (SpecialGroup S).subtype
   have hleft : Function.LeftInverse l.project l.embed := l.left
   exact hx ((hleft.injective.comp m.top.injective) ((he.symm.trans hzero).trans (map_zero f).symm))
 
-variable [LocalAssumptions D]
+variable [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
 
 /-- A full class may initially miss the whole block. Only the positive
 eigenspace can contribute to the projected distribution. -/
@@ -134,7 +135,7 @@ theorem project_positive (q : v.Regular y) (c : PfaffianBlock F (SpecialGroup S)
   obtain ⟨e⟩ := quotient_pair l r (p.sum hy ho)
   obtain ⟨e'⟩ := quotient_pair r l (fun x ↦ (add_comm _ _).trans (p.sum hy ho x))
   refine ⟨hc e' hm,?_⟩
-  rw [(LocalAssumptions.characterAdditive _ hx).2 _ (hc e hm) _ hm _ (hc e' hm) e,map_add,
+  rw [(hCharacterAdditive.out _ hx).2 _ (hc e hm) _ hm _ (hc e' hm) e,map_add,
     projector_zero hx hc b (hc e hm) (simplePull (outer t) (outer_onto _) (p.simple hy))
       (excludes q c a ho hj hn line hy),zero_add]
 

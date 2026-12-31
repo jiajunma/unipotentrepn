@@ -47,7 +47,15 @@ theorem PlaneSections.localSections (g : PlaneSections m P)
 end Row
 
 open GoodCoinvariant GoodParameter GoodOscillator
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (B : Catalog D M)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn D)] {M : Models} (B : Catalog D M)
   (r : M.Registered) (u : LieModels B)
 
 /-- The local multiplication chart and the two tests on the principal
@@ -57,29 +65,36 @@ structure PlaneData : Prop where
   stages : ∀ {xs : DualPart} (p : Paint xs), B.stages.obj p ∈ D.globalizations
   charts : ∀ {xs : DualPart} {x : ℕ} (p : Paint (x :: xs)) (hd : 2 ≤ (B.stages.obj p).sig.dim),
     ∃ (m : GoodOscillator.Row (M.tensors r.stable) (B.coordinates r groups.pairs) p hd)
-      (h : m.Scoped (u.model p) (u.model p.tail) (u.hc p.tail) D
+      (_ : m.Scoped (u.model p) (u.model p.tail) (u.hc p.tail) D
         ((Catalog.category r groups.smooth).continuous_neg (Catalog.components r groups.smooth)))
       (P : m.Z.family.SiegelFactors),
-      (m.base (u.model p) (u.model p.tail) (u.hc p.tail) h).problem P ∈ D.siegel ∧
-        ∀ X : Smooth (B.stages.obj p.tail), Series p.tail X → Directional.Geometries m.Z P X
+      ∀ X : Smooth (B.stages.obj p.tail), Series p.tail X → Directional.Geometries m.Z P X
 
 namespace PlaneData
 variable {B r u} (v : PlaneData B r u)
 include v
 
+omit hCharacterAction hPrimitive hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hSmoothVectors in
 theorem product : ProductData B r u := by
   refine ⟨v.groups,v.stages,?_⟩
   intro xs x p hd
-  obtain ⟨m,h,P,e,g⟩ := v.charts p hd
-  exact ⟨m,h,P,e,Directional.native_multiplication P.chart,g⟩
+  obtain ⟨m,h,P,g⟩ := v.charts p hd
+  exact ⟨m,h,P,Directional.native_multiplication P.chart,g⟩
 
+omit hClifford hRegularCharacters hFamilyOrder hGeometricCut in
 theorem geometric : GoodOscillator.Geometric B r u := v.product.geometric
 
+omit hCharacterAction hPrimitive hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hSmoothVectors in
 theorem siegel : GoodSiegel.Data B r := v.product.siegel
 
-theorem integrals : v.siegel.Integrals v.siegel.parabolic.registered.plan :=
+omit hClifford hRegularCharacters hFamilyOrder hGeometricCut in
+theorem integrals :
+    v.siegel.Integrals v.siegel.parabolic.registered.plan :=
   v.siegel.integrals
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem row (k : Parameter) (w : B.Wall r k) :
     Paper.Row (GoodPrimitive.Data.scope B r) (B.Special r k)
       (Construction.count k.xs k.s k.z) :=

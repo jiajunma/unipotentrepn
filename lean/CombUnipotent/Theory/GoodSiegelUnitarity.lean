@@ -26,8 +26,24 @@ open GoodIntegral
 
 namespace GoodSiegel.Data
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered} (m : Data b r) (k : Parameter)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn D)] {M : Models}
+  {b : Catalog D M} {r : M.Registered}
+  (m : Data b r) (k : Parameter)
 
 /-- All rows, including the terminal low-dimensional lifts, have the
 claimed integral quotient. The comparison via Lemma 7.9 uses the rows
@@ -39,13 +55,16 @@ def Integrals (L : LiftPlan) : Prop :=
       ∀ I : (L.next p).Integral v, (L.next p).Identifies I) ∧
     ∀ hd : 2 ≤ (b.stages.obj p).sig.dim, m.Doubled p hd
 
+omit hNormalizedCenter hInducedSupport hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels in
 theorem integrals : m.Integrals m.parabolic.registered.plan :=
   ⟨rfl,fun p ↦ ⟨m.every_row p,m.doubled p⟩⟩
 
 set_option maxHeartbeats 1500000 in
 /-- JAMS Theorem 2.1 on the good-parity catalog, with the continuous
 positive form computed by the very same sequence of integrals. -/
-theorem theorem_2_1 (cut : TwoSidedIdeal (b.stage k).R → Prop)
+theorem theorem_2_1
+    (cut : TwoSidedIdeal (b.stage k).R → Prop)
     (geo : b.Geometry r k cut) (w : Problems D k {x : M.A // b.Invariant r k cut x})
     {Y : Action (M.G k.s k.z)} (hy : Y ∈ (M.atlas k.s k.z).cw) (hs : Y.Simple)
     (hg : Genuine (b.stage k).native.defining ((b.position k r).pull Y))

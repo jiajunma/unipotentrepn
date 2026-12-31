@@ -11,7 +11,8 @@ open Construction
 open Analysis.SectionTen.InductionStep Analysis.Positive Analysis.Symplectic
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} [LocalAssumptions D] {L : Stages}
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] {L : Stages}
   {xs : DualPart} {x : ℕ} (r : RegisteredPlan D L) (p : Paint (x :: xs))
 
 theorem selected :

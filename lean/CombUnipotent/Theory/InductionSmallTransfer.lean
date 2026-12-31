@@ -18,7 +18,9 @@ open Counting.Continuation Module CharacterSpace
 open scoped TensorProduct
 namespace Langlands
 variable {P : WallProduct} {s : Standards P}
-    {D : LocalData} [LocalAssumptions D]
+    {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)]
     {G M J : Type} [Group G] [Group M]
 
 /-- Singular GL coordinates and normalized induction models on evaluated

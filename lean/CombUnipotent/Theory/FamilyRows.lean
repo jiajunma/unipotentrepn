@@ -56,7 +56,8 @@ theorem FamilyPlan.register (h : FamilyPlan D L domain) : RegisteredPlan D L whe
       r.series.theorem_10_9.1⟩
 
 namespace FamilyPlan
-variable [LocalAssumptions D] (h : FamilyPlan D L domain) {T : Tower} {C : Charts T}
+variable [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] (h : FamilyPlan D L domain) {T : Tower} {C : Charts T}
 
 /-- This plan has all the rows needed by the existing packet construction. -/
 def model (ht : T.FromPairs) (hc : C.models ⊆ D.cycleStages)

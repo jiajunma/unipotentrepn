@@ -2,7 +2,8 @@ import CombUnipotent.Howe.ChartLength
 import CombUnipotent.Howe.RealCatalog
 import CombUnipotent.Theory.GoodIntegralOscillatorRows
 import CombUnipotent.Theory.GoodIntegralFixedInduced
-import CombUnipotent.Theory.SiegelRegisteredSameIdeal
+import CombUnipotent.Theory.GoodIntegralOpenOriginal
+import CombUnipotent.Theory.SiegelEndpointCriteria
 
 /-! # Howe theory only for the oscillator actions of the catalog -/
 
@@ -21,7 +22,7 @@ variable {D : LocalData} {M : Models} (b : Catalog D M)
 
 /-- The group and oscillator comparisons use no registry. Keep the remaining
 tests from the input data, discarding the unrelated induction and lift lists. -/
-def core (D : LocalData) : LocalData :=
+abbrev core (D : LocalData) : LocalData :=
   { D with
     globalizations := ∅
     principalGroups := ∅
@@ -35,8 +36,7 @@ def core (D : LocalData) : LocalData :=
     kernelProblems := ∅
     scalarSeries := ∅
     orbitFrames := fun _ ↦ ∅
-    fullLifts := fun _ ↦ ∅
-    siegel := ∅ }
+    fullLifts := fun _ ↦ ∅ }
 
 /-- On a valid pair the two charts identify the actual smooth categories
 and the normalized oscillator. The core contributes no Howe theorem. -/
@@ -45,8 +45,8 @@ theorem registered (hAtlas : OscillatorChoice.SmoothAtlas b) :
   categories s z v := OscillatorChoice.real_chart b hAtlas s z v
   pairs s z w h := OscillatorChoice.real_model b hAtlas s z w h.1 h.2
 
-/-- The same real form in a different list of local assumptions. -/
+/-- The same real form on the selected domain of the oscillator models. -/
 def forms : Catalog (core D) (OscillatorChoice.models b) :=
-  fun s z h ↦ {OscillatorChoice.catalog b s z h with registered := (b s z h).registered}
+  fun s z h ↦ (OscillatorChoice.catalog b s z h).reindex _
 
 end BMSZ.Theory.GoodIntegral.Actual

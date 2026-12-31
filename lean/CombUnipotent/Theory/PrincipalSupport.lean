@@ -18,7 +18,10 @@ open scoped ComplexConjugate
 open CharacterSpace
 
 namespace CharacterSpace.Reading
-variable {D : LocalData} [LocalAssumptions D] {T : Tower} {s : Kind} {z : Signs}
+variable {D : LocalData} [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)] {T : Tower} {s : Kind} {z : Signs}
     {G : Type} [Group G] {W : CharacterSpace G} {I : Type} {X : Action G}
     {C : Charts T} {xs : DualPart} {h : DualOrbit xs (root s)} {L : A.Linear}
     (r : Reading T s z W) (b : W.Block I) (p : Set I)
@@ -30,7 +33,7 @@ def Restricts (C : Charts T) (xs : DualPart) : Prop :=
   ∀ y : C.Unip xs s z, ∃ w : I →₀ ℂ,
     r.trace (T.rep s z y.val) = b.expand w ∧ ∀ i, i ∉ p → w i = 0
 
-omit [LocalAssumptions D] in
+omit hNormalizedCenter hInducedSupport hCharacterIndependent hCharacterAdditive in
 theorem restricts_of_branching (rel : C.Unip xs s z → p → Prop)
     (branch : ∀ y : C.Unip xs s z, Branching b (Function.Embedding.subtype (· ∈ p))
       rel y (r.trace (T.rep s z y.val))) : r.Restricts b p C xs := by

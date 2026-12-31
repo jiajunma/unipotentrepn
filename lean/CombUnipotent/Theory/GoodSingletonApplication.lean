@@ -17,13 +17,26 @@ open Analysis.Heisenberg Analysis.SectionTen
 
 namespace Data
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)] {M : Models}
   {b : Catalog D M} {r : M.Registered} (m : Data b r) (k : Parameter)
 
 def label : Labels k.xs k.s k.z → M.A := m.rows.label k m.spaces
 
 include m
 
+omit hNormalizedCenter hInducedSupport hClifford hATranslation hAFiltration hAFamilies hACartans
+  hVogan hLinearModels in
 theorem member (t : Labels k.xs k.s k.z) :
     b.Special r k (M.rep k.s k.z (m.label k t)) ∧
     UnitaryLift.Unitarizable (M.rep k.s k.z (m.label k t)) ∧
@@ -33,10 +46,14 @@ theorem member (t : Labels k.xs k.s k.z) :
     (r.tower r.stable) m.spaces k.orbit (b.ideal r k) t
   exact ⟨hy,x.unitary,x.cycle⟩
 
+omit hNormalizedCenter hInducedSupport hATranslation hAFiltration hAFamilies hACartans hVogan
+  hLinearModels hRegularCharacters hFamilyOrder hGeometricCut in
 theorem row (w : b.Wall r k) :
     Paper.Row (b.scopeData r) (b.Special r k) (Construction.count k.xs k.s k.z) :=
   m.rows.evaluated k m.spaces w
 
+omit hNormalizedCenter hInducedSupport hATranslation hAFiltration hAFamilies hACartans hVogan
+  hLinearModels in
 /-- The class map sends a label to the actual computed representation. -/
 theorem bijective (w : b.Wall r k) :
     Function.Bijective (fun t : Labels k.xs k.s k.z ↦

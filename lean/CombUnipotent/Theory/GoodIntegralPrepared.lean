@@ -38,7 +38,8 @@ structure Prepared : Prop where
     ∀ I : t.Integral w, t.Identifies I ∧ Agrees I z.matrix ∧
       Descends I v ∧ Descends z.matrix v
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
     (a : A.toClassicalGroup.CoverData) (ea : A.cycles = lines a (SquareRoot.orbit p.tail))
     (b : S.toClassicalGroup.CoverData) (eb : S.cycles = lines b (SquareRoot.orbit p))
 

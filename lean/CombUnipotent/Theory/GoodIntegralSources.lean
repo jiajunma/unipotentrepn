@@ -50,7 +50,8 @@ theorem Sources.realizations (g : Sources m P.chart) : Realizations m P := by
   obtain ⟨Y,h,e⟩ := normalized m P g hX j
   exact ⟨P.series j,Y,h,e⟩
 
-theorem Sources.sections [LocalAssumptions D] (g : Sources m P.chart) : m.Sections P :=
+theorem Sources.sections [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+    [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)] (g : Sources m P.chart) : m.Sections P :=
   Realizations.sections m P (realizations m P g)
 
 end BMSZ.Theory.GoodIntegral

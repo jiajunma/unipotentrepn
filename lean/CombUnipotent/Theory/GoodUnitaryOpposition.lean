@@ -53,7 +53,15 @@ theorem dual_fixed (H : C.Inputs) (hp : ∀ k ∈ xs, 0 < k) (hg : TypeA.Good cv
   rw [he,hl] at h
   exact h
 
-variable {D : LocalData} [LocalAssumptions D] (h : C ∈ D.unitaryLifts)
+variable {D : LocalData} [hUnitaryTensors : Fact (LocalData.UnitaryTensorsOn D)]
+  [hUnitaryOrigin : Fact (LocalData.UnitaryOriginOn D)]
+  [hUnitaryPrimitive : Fact (LocalData.UnitaryPrimitiveOn D)]
+  [hUnitaryFair : Fact (LocalData.UnitaryFairOn D)]
+  [hUnitaryDuality : Fact (LocalData.UnitaryDualityOn D)]
+  [hUnitaryTheta : Fact (LocalData.UnitaryThetaOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)] (h : C ∈ D.unitaryLifts)
   (hm : C.M ∈ D.unitarySystems) {P : A.Unitary hs cv pq}
   (hP : A.Problem.unitary P ∈ D.typeA) (hg : TypeA.Good cv xs)
   (same : P.model.U = C.Packet (cv,pq) xs)

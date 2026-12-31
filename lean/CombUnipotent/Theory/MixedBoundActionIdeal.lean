@@ -12,11 +12,9 @@ open Analysis.SectionTen.Moment Analysis.SectionTen.Moment.Cycle.Stabilizer Fami
 open GoodTower GoodParameter
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} [LocalAssumptions D] {S : Stage}
+variable {D : LocalData} {S : Stage}
   (P : Central.Parameters D S) (A : P.Action)
 
-
-omit [LocalAssumptions D] in
 theorem allowed (g : S.G) : P.F.Allowed (A.adj g).ad := by
   refine ⟨A.invariant g,?_⟩
   have h : Central.det S g * Central.det S g = 1 := FinalTwist.square S g

@@ -17,7 +17,10 @@ open UnitaryLift (ShortExact)
 namespace CharacterSpace
 
 variable {G M I J : Type} [Group G] [Group M] {X : CharacterSpace G}
-    {Y : CharacterSpace M} {D : LocalData} [LocalAssumptions D]
+    {Y : CharacterSpace M} {D : LocalData}
+    [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)]
     {π : I → Action G} {σ : J → Action M} {w v : I →₀ ℕ} {A : Action G}
     {p : Parabolic M G} {a : J →₀ ℂ} {c : I →₀ ℂ}
 
@@ -45,6 +48,7 @@ variable (hp : p ∈ D.traceModels M G)
 
 include hp hs ht
 
+omit hCharacterIndependent in
 theorem transfer_eq (t : p.Virtual σ π a c) :
     p.transfer (p.source.record σ a) = p.target.record π c := by
   induction t with

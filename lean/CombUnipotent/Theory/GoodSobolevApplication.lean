@@ -20,7 +20,13 @@ open scoped InnerProductSpace
 open GoodTower GoodCoinvariant GoodParameter GoodDifferential
 open _root_.ACResult _root_.ILS Orbit.MYD
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)] {M : Models} (b : Catalog D M)
   (r : M.Registered)
 
 /-- The Harish-Chandra input is now only a statement about the
@@ -38,11 +44,14 @@ namespace Data
 variable {b r} (m : Data b r) (k : Parameter)
 include m
 
+omit hCharacterAction hPrimitive hClifford hRegularCharacters hFamilyOrder hGeometricCut in
 theorem parabolic : GoodParabolic.Data b r :=
   ⟨m.groups,m.velocity,fun p ↦
     topology_of_globalization (m.velocity.painted p) (m.vectors p),m.charts⟩
 
-theorem row (w : b.Wall r k) : Paper.Row (GoodPrimitive.Data.scope b r)
+omit hRegularCharacters hFamilyOrder hGeometricCut in
+theorem row
+    (w : b.Wall r k) : Paper.Row (GoodPrimitive.Data.scope b r)
     (b.Special r k) (Construction.count k.xs k.s k.z) :=
   m.parabolic.row k w
 

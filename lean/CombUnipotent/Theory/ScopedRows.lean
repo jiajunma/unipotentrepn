@@ -30,9 +30,9 @@ structure ScalarModel (D : LocalData) (S : Stage) where
   read : ∀ {Y : Smooth S} (v : Line Y), v.Correct →
     S.cycles.has Y.π (originCycle S.sig.kind S.signs)
 
-def ScalarModel.origin [LocalAssumptions D] (d : ScalarModel D S)
+def ScalarModel.origin [hPrimitive : Fact (LocalData.PrimitiveOn D)] (d : ScalarModel D S)
     (ho : OrbitInput S.rows (root S.sig.kind)) : Origin S :=
-  ⟨d.tests.scopedCategory d.registered ho
+  ⟨d.tests.category (hPrimitive.out _ d.registered) ho
     (d.tests.reading d.assigned.choose d.assigned.choose_spec),
     d.scalar,d.read⟩
 
@@ -46,17 +46,18 @@ is proved from the coordinates of the row. -/
 def RegisteredRow (D : LocalData) (t : Theta S X x) : Prop :=
   ∃ r : RowFrame t, r ∈ D.adaptedLifts t ∧ r.tests ∈ D.orbitFrames S
 
-theorem RegisteredRow.theory [LocalAssumptions D] {t : Theta S X x}
+theorem RegisteredRow.theory [hPrimitive : Fact (LocalData.PrimitiveOn D)] {t : Theta S X x}
     (h : RegisteredRow D t) (ho : OrbitInput S.rows (root S.sig.kind))
     (w : ∀ u : OrbitFrame S, u.Reads)
     (f : ∀ r : RowFrame t, r.Filtered) (q : RowFrame.Quotients t) : Nonempty t.Theory := by
   obtain ⟨r,hr,hu⟩ := h
-  exact ⟨r.theory (LocalAssumptions.primitive _ hu) ho (w r.tests)
+  exact ⟨r.theory (hPrimitive.out _ hu) ho (w r.tests)
     (hr.2.transfer r) (f r) q⟩
 
-theorem characterLaw_reset [LocalAssumptions D] (h : background S ∈ D.cycleStages) :
+theorem characterLaw_reset
+    [hCharacterAction : Fact (LocalData.CharacterActionOn D)] (h : background S ∈ D.cycleStages) :
     CharacterLaw S := by
-  have hc := characterLaw h
+  have hc := hCharacterAction.out _ h
   exact ⟨hc.det,hc.grade⟩
 
 /-- For large rows state the geometric upper bounds and doubled
@@ -72,17 +73,19 @@ section
 attribute [local instance] Two.model_poly Analysis.CompletedTensor.polynormable
   Analysis.QuotientDual.polynormable_quotient
 
-variable [LocalAssumptions D] {p : Paint (x :: xs)} {s : p.Realizes S}
+variable [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] {p : Paint (x :: xs)} {s : p.Realizes S}
   {a : p.tail.Realizes A} {t : Theta S X x} (row : ModelRow D s a t)
   (hn : 2 ≤ S.sig.dim) (hs : background S ∈ D.cycleStages)
   (ha : background A ∈ D.cycleStages) (prev : Series p.tail X)
 
 include row hn hs ha prev
 
+omit hPrimitive in
 /-- The preceding row supplies the witness for the real-form comparison.
 The cycle reading on its selected full lift supplies the filtration
 before applying the induction step at the current row. -/
-theorem _root_.BMSZ.LocalAssumptions.goodFiltration (r : RowFrame t) : r.Filtered := by
+theorem ModelRow.goodFiltration (r : RowFrame t) : r.Filtered := by
   obtain ⟨_,hp,hx⟩ := prev.verified.1.induction
   obtain ⟨b⟩ := hx.unitary
   have c := row.characters.actions s a hn (characterLaw_reset ha) (characterLaw_reset hs)
@@ -93,13 +96,15 @@ theorem _root_.BMSZ.LocalAssumptions.goodFiltration (r : RowFrame t) : r.Filtere
   obtain ⟨_,L,g,_⟩ := h.2
   exact ⟨L,g⟩
 
-theorem _root_.BMSZ.LocalAssumptions.finiteTypes : RowFrame.FiniteTypes t := by
+omit hPrimitive in
+theorem ModelRow.finiteTypes : RowFrame.FiniteTypes t := by
   obtain ⟨⟨r,_⟩,_⟩ := row.large hn
-  exact (LocalAssumptions.goodFiltration row hn hs ha prev r).finiteTypes
+  exact (ModelRow.goodFiltration row hn hs ha prev r).finiteTypes
 
 end
 
-theorem ModelRow.data [LocalAssumptions D] {p : Paint (x :: xs)} {s : p.Realizes S}
+theorem ModelRow.data [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+    [hPrimitive : Fact (LocalData.PrimitiveOn D)] {p : Paint (x :: xs)} {s : p.Realizes S}
     {a : p.tail.Realizes A} {t : Theta S X x} (d : ModelRow D s a t)
     (hs : background S ∈ D.cycleStages) (ha : background A ∈ D.cycleStages)
     (prev : Series p.tail X)
@@ -119,7 +124,7 @@ theorem ModelRow.data [LocalAssumptions D] {p : Paint (x :: xs)} {s : p.Realizes
     have hq := Paper.Howe.actual_row s a hn F he assign prev
     exact ⟨characterLaw_reset ha,characterLaw_reset hs,
       ht.theory (GoodParameter.stageInput s) hw
-        (LocalAssumptions.goodFiltration d hn hs ha prev) hq,hr⟩
+        (ModelRow.goodFiltration d hn hs ha prev) hq,hr⟩
 
 /-- A history all of whose doubled steps have actually been registered. -/
 abbrev RegisteredPrefix (D : LocalData) (L : Stages) {xs : DualPart} (p : Paint xs)
@@ -176,7 +181,8 @@ theorem cycle_assignment {D : LocalData} {L : Stages} (m : RegisteredPlan D L)
 
 end Paper.Howe
 
-def RegisteredPlan.plan [LocalAssumptions D] (h : RegisteredPlan D L) : LiftPlan where
+def RegisteredPlan.plan [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+    [hPrimitive : Fact (LocalData.PrimitiveOn D)] (h : RegisteredPlan D L) : LiftPlan where
   toStages := L
   seed p := by
     obtain ⟨Y,⟨d⟩,hv⟩ := h.seed p

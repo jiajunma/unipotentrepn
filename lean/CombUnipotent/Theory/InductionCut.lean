@@ -77,7 +77,7 @@ theorem simple (h : T.Irr s z a) :
   obtain ⟨k,rfl⟩ := u.group.surjective g
   exact hw k x hx
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hPrimitive : Fact (LocalData.PrimitiveOn D)]
 
 theorem BoundedClass.belongs {q : u.Regular a} (h : u.BoundedClass q)
     {r : OrbitFrame S} (hr : r ∈ D.orbitFrames S) (ha : T.Irr s z a) :
@@ -89,7 +89,7 @@ theorem BoundedClass.belongs {q : u.Regular a} (h : u.BoundedClass q)
     IsInducing.subtypeVal.secondCountableTopology
   have hs : ∀ x, Continuous fun k : S.native.K ↦ u.action a (S.native.K.subtype k)⁻¹ x :=
     fun x ↦ (q.strong x).comp continuous_subtypeVal.inv
-  have hi := (LocalAssumptions.primitive r hr).bk q.smooth q.complete h.genuine
+  have hi := (hPrimitive.out r hr).bk q.smooth q.complete h.genuine
     h.bounded ha.2.1 (simple (u := u) ha) h.central
   change algebraicAnn S.native.K.subtype (u.action a) q.d = S.ideal at hi
   rw [q.derived.derived.smooth (dk := (Measure.haar (G := S.native.K)).inv)

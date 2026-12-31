@@ -21,17 +21,17 @@ open Annihilator
 open BMSZ.ClassicalSpace.PolarOrbit.Infinitesimal
 
 /-- Only enlarge by tests already justified by proof. -/
-def expanded (D : LocalData) : LocalData := {D with
+abbrev expanded (D : LocalData) : LocalData := {D with
   orbitFrames := fun S ↦ {u | u ∈ D.orbitFrames S ∨ u.PrimitiveTheory} }
 
 variable {D : LocalData} {M : Models}
 
-instance expandedAssumptions [a : LocalAssumptions D] : LocalAssumptions (expanded D) where
-  __ := a
-  primitive u h := h.elim (a.primitive u) id
+theorem expanded_primitive [a : Fact (LocalData.PrimitiveOn D)] :
+    Fact (LocalData.PrimitiveOn (expanded D)) :=
+  ⟨fun u h ↦ h.elim (a.out u) id⟩
 
-def catalog (b : Catalog D M) : Catalog (expanded D) M := fun s z h ↦
-  {b s z h with registered := (b s z h).registered}
+abbrev catalog (b : Catalog D M) : Catalog (expanded D) M := fun s z h ↦
+  (b s z h).reindex _
 
 theorem smoothness {b : Catalog D M} (h : b.Categories) : (catalog b).Categories := by
   intro s z v
@@ -49,17 +49,16 @@ def family (m : Doubled D W c η p hd) : Doubled (expanded D) W c η p hd :=
       obtain ⟨r,hr,hu⟩ := m.scope X h
       exact ⟨r,hr,Or.inl hu⟩ }
 
-variable [LocalAssumptions D] (b : Catalog D M)
+variable (b : Catalog D M)
 
 theorem tests (t : Paint xs) (h : (b.stages.obj t).sig.dim ≤ 1) :
     (frame (b.covers t)).PrimitiveTheory := by
   let k := parameter t
-  let q := (b.realForm k).registered
   have hc := GoodOrigin.columns (b.stages.labels t) h
   rw [(frame (b.covers t)).paint (b.stages.labels t)] at hc
   have hP := primitive (S := b.stage k) (b.realForm k).cover h (b.cycles t)
     hc
-    (b.point k (E := D) q) (b.input k) (b.chosen k (E := D) q)
+    (b.point k (E := D)) (b.input k) (b.chosen k (E := D))
   have hA := hP.good (b.input k)
   exact (frame (b.covers t)).of_good (b.input k) ⟨hA.bk,hA.vogan⟩
 

@@ -14,7 +14,14 @@ open Construction
 open Analysis.SectionTen.InductionStep Analysis.Positive Analysis.Symplectic
 open scoped ComplexConjugate
 
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] {xs : DualPart} {s : Kind}
   {h : DualOrbit xs (root s)} {L : A.Linear} {z : Signs} {U V R S : Type}
 open PacketWeight
 open scoped TensorProduct
@@ -26,7 +33,8 @@ def ReductionWall.Coordinates {m : BadModel D h L} (b : ReductionWall m V U)
     (b.model.wall (b.model.b.irr (b.left x) ⊗ₜ[ℂ] b.model.g.irr (b.right y)))
       (b.view u) = (w (x,y) u : ℂ)
 
-omit [LocalAssumptions D] in
+omit hClifford hRegularCharacters hFamilyOrder hGeometricCut hATranslation hAFiltration hAFamilies
+  hACartans hVogan in
 theorem ReductionWall.Coordinates.value {m : BadModel D h L} {b : ReductionWall m V U}
     {w : L.model.U × V → U →₀ ℕ} (e : b.Coordinates w) (a : L.model.U × V) :
     w a = atom (b.lower a) := by
@@ -62,6 +70,8 @@ variable {m : BadModel D h L} {w : L.model.U × V → U →₀ ℕ}
     (e : ReductionIdentity m z w)
 include e
 
+omit hRegularCharacters hFamilyOrder hGeometricCut hATranslation hAFiltration hAFamilies hACartans
+  hVogan in
 theorem residual : Full D V (good xs s) s (reduced xs s z) := by
   cases e with
   | single ht _ hr _ _ => rwa [Full,ite_eq_left ht]

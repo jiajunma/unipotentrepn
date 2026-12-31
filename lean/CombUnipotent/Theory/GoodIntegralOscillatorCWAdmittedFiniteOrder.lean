@@ -17,7 +17,6 @@ namespace OscillatorChoice.Rallis
 attribute [local instance] model_poly polynormable_quotient first_quotient
   StarExact.full_smul StarExact.full_t2 dk_compact dk_count dk_right dk_finite dk_open
 
-
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open StarExact.IntegralTests
 open ClassicalGroup.Family Analysis.OpenCell.Compact Diagonal.Forms
@@ -62,7 +61,8 @@ theorem TraceDistribution.independent_on (hi : X.space.Independent) :
 
 end
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hRegularTrace : Fact (LocalData.RegularTraceOn D)]
 
 /-- Only the finitely many simple modules occurring in a putative
 linear relation must be covered by a common ordinary test space. -/
@@ -71,6 +71,7 @@ def distributionFamilies (D : LocalData) (R : ClassicalGroup) : Prop :=
     ∃ X : ClassicalTests R.G, X.space ∈ D.characters R.G ∧
       ∀ A ∈ S, A ∈ X.cw ∧ TraceDistribution (R := R) X A
 
+omit hRegularTrace in
 theorem independent_of_distributions (h : distributionFamilies D R) :
     (characters R).Independent := by
   intro I π a s e
@@ -82,20 +83,22 @@ theorem independent_of_distributions (h : distributionFamilies D R) :
   apply TraceDistribution.independent_on ψ (fun i ↦ a i) (fun i ↦ s i)
     (fun i j u he ↦ Subtype.ext (e i j u he)) X
   · exact fun i ↦ q _ (Set.mem_range_self i)
-  exact LocalAssumptions.characterIndependent _ hX
+  exact hCharacterIndependent.out _ hX
 
+omit hRegularTrace in
 theorem from_distributions (X : ClassicalTests R.G) (h : X.space ∈ D.characters R.G)
     (g : ∀ A, Admitted R A → A.Simple → A ∈ X.cw ∧ TraceDistribution (R := R) X A) :
     (characters R).Independent :=
   independent_of_distributions (D := D) fun _ _ a ↦
     ⟨X,h,fun A ha ↦ g A (a _ ha).1 (a _ ha).2⟩
 
+omit hCharacterIndependent in
 theorem distributionFamilies_of_regular (h : finiteFamilies D R) :
     distributionFamilies D R := by
   intro S hS hs
   obtain ⟨X,hX,q⟩ := h S hS hs
   exact ⟨X,hX,fun A ha ↦ ⟨(q A ha).1,.of_valid (hs A ha).1
-    (LocalAssumptions.regularTrace _ (q A ha).2)⟩⟩
+    (hRegularTrace.out _ (q A ha).2)⟩⟩
 
 end Ordinary
 end CW.Images

@@ -65,7 +65,10 @@ theorem at_cycle :
   exact at_label g h z t
 
 include g h in
-theorem at_class {D : LocalData} [LocalAssumptions D] (hs : T.SourceUnique)
+theorem at_class {D : LocalData} [hClifford : Fact (LocalData.CliffordOn D)]
+    [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+    [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+    [hGeometricCut : Fact (LocalData.GeometricCutOn D)] (hs : T.SourceUnique)
     (a : Full D (C.Unip xs s z) xs s z) (b : C.Unip xs s z) :
     ∃ t : Labels xs s z, g.lift h z t = b ∧
       ∃ R : Representative M C xs s z b.val (C.ac xs s z b.val),

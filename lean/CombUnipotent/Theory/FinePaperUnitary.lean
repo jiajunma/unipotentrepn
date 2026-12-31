@@ -13,7 +13,19 @@ open Construction Analysis.SectionTen.InductionStep
 open Counting.Continuation CharacterSpace Langlands Orthogonal
 open UnitaryLift (Unitarizable)
 
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] {xs : DualPart} {s : Kind}
   {h : DualOrbit xs (root s)} {T : Tower} {C : Charts T} {L : A.Linear}
   {P : WallProduct} {q : Standards P} {b : BadModel D h L}
   {G M J : Type} [Group G] [Group M] {r : SmallStandards D q J M G}
@@ -26,7 +38,6 @@ local notation "Classes" => C.Unip brows alt sig
 open SmoothInduction
 variable {S : Stage} {d : SmallStandards D q J M (SpecialGroup S)}
     {v : Position C S (BadGroup.kind s) (BadGroup.sign xs s)} {a : PureSections C b d}
-
 
 /-- The initial smooth representation on a trivial group is unitarizable.
 The linear functional is a continuous one on the given Fréchet model. -/
@@ -67,6 +78,9 @@ variable (k : BranchData v a) (ht : TwoOrbits (BadGroup.rows xs s) (BadGroup.kin
     (hw : Whole D (C.Unip (BadGroup.rows xs s) (BadGroup.kind s) (BadGroup.sign xs s))
       (BadGroup.rows xs s) (BadGroup.kind s) (BadGroup.sign xs s))
 
+omit hNormalizedCenter hInducedSupport hRegularCharacters hFamilyOrder hGeometricCut hATranslation
+  hAFiltration hAFamilies hACartans hVogan hLinearModels hCharacterIndependent hCharacterAdditive
+  hNormalizedTrace in
 include ht hw in
 theorem count : Connected D Classes brows alt sig .I := by
   rw [Whole,ite_eq_left ht] at hw
@@ -77,6 +91,8 @@ def skew (y : Classes) : Skew v y.val :=
   FinePaper.pfaffian (k.reg y) k.action (k.det_odd ht)
     (Central.Parameters.twice (k.reg y) (k.kill y) (k.nonzero ht))
 
+omit hNormalizedCenter hInducedSupport hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels hNormalizedTrace in
 theorem projected (y : Classes) :
     (k.skew ht y).positive ∈ d.p.target.cw ∧
     k.read.trace (T.rep alt sig y.val) =
@@ -94,6 +110,7 @@ def comparison (len : d.p.target.category.FiniteLength) : Partial a where
   project y := (k.projected ht y).2
   compare := k.compare ht len
 
+omit hLinearModels in
 include hw in
 /-- No ordinary packet count enters here. Counting the full classes
 via an oriented sheet suffices to get actual block membership. -/
@@ -103,6 +120,7 @@ theorem pieces (len : d.p.target.category.FiniteLength) (y : Classes) :
   let c := k.comparison ht hw len
   exact ⟨Hit.index a len x,c.matched len x,fun i hi ↦ (c.label len x i).mp hi⟩
 
+omit hLinearModels in
 include hw in
 theorem selected (len : d.p.target.category.FiniteLength) (y : Classes) :
     ∃! i, i ∈ cut k.pfaffian ∧ Nonempty (Action.Match (d.bad.π i) (k.skew ht y).positive) := by
@@ -151,6 +169,8 @@ def weight (hx : X ∈ D.characters G) (hc : X.ClosedUnderSubobjects) :
   (Finsupp.linearCombination ℂ (fun _ : X.Spectrum ↦ (2:ℂ)⁻¹)).comp
     (spectrum hc hx).expand.leftInverse
 
+omit hNormalizedCenter hInducedSupport hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels hNormalizedTrace in
 theorem half {U : Action G} (hu : U ∈ X.cw) (su : U.Simple) :
     weight hx hc (X.trace U) = (2:ℂ)⁻¹ := by
   let i : X.Spectrum := ⟨X.trace U,U,hu,su,rfl⟩
@@ -163,10 +183,12 @@ theorem half {U : Action G} (hu : U ∈ X.cw) (su : U.Simple) :
   rw [← h,LinearMap.leftInverse_apply_of_inj
     (LinearMap.ker_eq_bot.mpr (b.injective hx)),Finsupp.linearCombination_single,one_smul]
 
+omit hNormalizedCenter hInducedSupport hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels hNormalizedTrace in
 theorem one {U V W : Action G} (e : ShortExact U V W)
     (hv : V ∈ X.cw) (hw : W ∈ X.cw) (su : U.Simple) (sw : W.Simple) :
     weight hx hc (X.trace V) = 1 := by
-  rw [(LocalAssumptions.characterAdditive _ hx).2 _ (hc e hv) _ hv _ hw e,map_add,
+  rw [(hCharacterAdditive.out _ hx).2 _ (hc e hv) _ hv _ hw e,map_add,
     half hx hc (hc e hv) su,half hx hc hw sw]
   norm_num
 
@@ -181,11 +203,11 @@ def read (hx : X ∈ D.characters G) (hc : X.ClosedUnderSubobjects)
   cw := hm _
   read Y _ := weight hx hc (X.trace (pull f Y))
   zero Y hy hz _ := by
-    rw [(LocalAssumptions.characterAdditive _ hx).1 (pull f Y) hy hz,map_zero]
+    rw [(hCharacterAdditive.out _ hx).1 (pull f Y) hy hz,map_zero]
   add {U V i} hi e hv := by
     have hu := hc (pullExact f e) hv
     exact ⟨hu,fun _ ↦ by
-      rw [(LocalAssumptions.characterAdditive _ hx).2 _ hu _ hv _
+      rw [(hCharacterAdditive.out _ hx).2 _ hu _ hv _
         (hm i hi.1) (pullExact f e),map_add]⟩
 
 theorem simple {w : C.Unip xs s z →₀ ℕ} {X' : Action (T.G s z)}
@@ -227,6 +249,7 @@ end Length
 namespace BranchData
 variable (k : BranchData v a) (ht : TwoOrbits (BadGroup.rows xs s) (BadGroup.kind s))
 
+omit hClifford hRegularCharacters hFamilyOrder hGeometricCut hLinearModels hNormalizedTrace in
 include k ht in
 theorem full_simple (x : L.model.U) (hs : (a.ind x).Simple) :
     (T.rep alt sig (a.family.ind (x,a.unit))).Simple := by
@@ -246,6 +269,7 @@ theorem full_simple (x : L.model.U) (hs : (a.ind x).Simple) :
   exact Length.one d.tgt k.closed e (k.member _ y.property.irr.1)
     (k.projected ht y).1 (simplePull _ (outer_onto _) h) h
 
+omit hClifford hRegularCharacters hFamilyOrder hGeometricCut hNormalizedTrace in
 include ht k in
 theorem unitary_of_simple (hu : Unitarizable (T.rep alt (reduced brows alt sig) a.unit.val))
     (x : L.model.U) (hs : (a.ind x).Simple) :
@@ -256,6 +280,7 @@ theorem unitary_of_simple (hu : Unitarizable (T.rep alt (reduced brows alt sig) 
     ((k.det _).trans (k.det_odd ht)) (outer_position v (k.odd ht))
   exact ⟨Length.unitary (outer_onto _) e hs hf,hf⟩
 
+omit hClifford in
 /-- Unitarizability for the literal single-ideal cut, without a
 classification or count of representations of the full group. -/
 theorem single_ideal (len : d.p.target.category.FiniteLength) [Subsingleton (T.G alt (reduced brows alt sig))]
@@ -272,6 +297,8 @@ end BranchData
 namespace BranchData
 variable (k : BranchData v a) (ht : TwoOrbits (BadGroup.rows xs s) (BadGroup.kind s))
 
+omit hNormalizedCenter hInducedSupport hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels hNormalizedTrace in
 theorem coefficient (y : Classes) (i : P.U) :
     (k.read.coordinates d.bad d.tgt).read (T.rep alt sig y.val) i =
       if Nonempty (Action.Match (d.bad.π i) (k.skew ht y).positive) then 1 else 0 := by
@@ -294,6 +321,8 @@ theorem coefficient (y : Classes) (i : P.U) :
         ((k.skew ht y).simple y.property.irr) (not_exists.mp h),map_zero]
   rw [k.read.coefficient d.bad d.tgt e,if_neg (not_exists.mp h i)] <;> rfl
 
+omit hClifford hRegularCharacters hFamilyOrder hGeometricCut hATranslation hAFiltration hAFamilies
+  hACartans hVogan hLinearModels hNormalizedTrace in
 theorem incidence (x : L.model.U) {m : P.U →₀ ℕ}
     (hm : d.p.target.Filtration d.bad.π (a.ind x) m) (i : P.U) :
     m i = (a.family.ambient.multiplicity (a.family.tested a.registered) (x,a.unit)).sum

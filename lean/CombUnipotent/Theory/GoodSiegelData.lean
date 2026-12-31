@@ -25,7 +25,15 @@ open GoodDifferential
 
 namespace GoodSiegel
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn D)] {M : Models} (b : Catalog D M)
   (r : M.Registered)
 
 /-- Each doubled oscillator family has one registered set of ordinary
@@ -39,22 +47,26 @@ structure Data : Prop where
     ∃ (m : GoodParabolic.Base D (M.tensors r.stable) (b.coordinates r groups.pairs)
       ((Catalog.category r groups.smooth).continuous_neg
         (Catalog.components r groups.smooth)) p hd)
-      (P : m.Z.family.SiegelFactors), m.problem P ∈ D.siegel ∧ m.Sections P .fixed
+      (P : m.Z.family.SiegelFactors), m.Sections P .fixed
 
 namespace Data
 variable {b r} (m : Data b r)
 
 include m
 
+omit hCharacterAction hPrimitive hClifford hRegularCharacters hFamilyOrder hGeometricCut in
 theorem sobolev : GoodSobolev.Data b r := by
-  refine ⟨m.groups,m.velocity,fun p ↦ LocalAssumptions.globalization _ (m.stages p),?_⟩
+  refine ⟨m.groups,m.velocity,fun p ↦ hSmoothVectors.out _ (m.stages p),?_⟩
   intro xs x p hd
-  obtain ⟨z,P,h,g⟩ := m.charts p hd
-  exact ⟨z.chartAt P h g⟩
+  obtain ⟨z,P,g⟩ := m.charts p hd
+  exact ⟨z.chartAt P g⟩
 
+omit hCharacterAction hPrimitive hClifford hRegularCharacters hFamilyOrder hGeometricCut in
 theorem parabolic : GoodParabolic.Data b r := m.sobolev.parabolic
 
-theorem row (k : Parameter) (w : b.Wall r k) : Paper.Row (GoodPrimitive.Data.scope b r)
+omit hRegularCharacters hFamilyOrder hGeometricCut in
+theorem row (k : Parameter)
+    (w : b.Wall r k) : Paper.Row (GoodPrimitive.Data.scope b r)
     (b.Special r k) (Construction.count k.xs k.s k.z) :=
   m.parabolic.row k w
 

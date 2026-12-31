@@ -37,7 +37,8 @@ theorem install (z : GeometryWith Z X k u ψ Γ L Y) (w : Δ Y.τ) :
 theorem analytic (z : GeometryWith Z X k u ψ Γ L Y) : Analytic Z X u ψ L Y :=
   install z ()
 
-theorem with_pair [LocalAssumptions D] (h : Setup s xs q) (z : Analytic Z X u ψ L Y)
+theorem with_pair [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+    [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)] (h : Setup s xs q) (z : Analytic Z X u ψ L Y)
     (reg : Represented Z u D X.π Y.τ) : SectionGeometry Z X k u ψ L Y := by
   obtain ⟨p,sv,ind⟩ := reg.comparisons Z u
   obtain ⟨b,t⟩ := (comparisons_iff _).mp ind

@@ -20,7 +20,7 @@ open BMSZ.Theory.Paper.Howe BMSZ.Howe.CenterTransfer
 open scoped Classical
 
 variable {D : LocalData} {M : Models} (b : Catalog D M)
-  (hAtlas : OscillatorChoice.SmoothAtlas b) [LocalAssumptions (core D)]
+  (hAtlas : OscillatorChoice.SmoothAtlas b)
   (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
 

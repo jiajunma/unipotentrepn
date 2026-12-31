@@ -35,7 +35,9 @@ variable {E F : Type} [AddCommGroup E] [Module ℂ E]
     (basis : Basis F ℂ E) (u : F → A) (c : F → B → Comparison C)
     (read : ∀ i j, (c i j).joinedLabel = m (u i,j))
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)]
     {J B₀ G₁ B₁ G₂ : Type} [Group B₀] [Group G₁] [Group B₁] [Group G₂]
     (e : SmallStandards D (fromRegular ι κ s r q d basis u c read) J B₀ G₁)
     (a : MixedStandards D e.small.extend J B₁ G₂)

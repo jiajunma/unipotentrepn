@@ -60,7 +60,7 @@ end InductionParameter
 open _root_.ILS FinalTwist MeasureTheory
 open Analysis.StarExact Analysis.QuotientDual Topology
 
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} {xs : DualPart} {s : Kind}
   {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
 
 namespace AmbientInduction
@@ -72,7 +72,6 @@ def LeviCharacter : Prop :=
   ∀ a, Infinitesimal (b.block.reg _ (b.cw a)).d b.stage.center.incl
     (b.stage.center.eval (InductionParameter.spectral xs s))
 
-omit [LocalAssumptions D] in
 theorem central (H : b.LeviCharacter) (a : L.model.U × C.Residual xs s z) :
     Infinitesimal (b.block.reg _ (b.cw a)).d b.stage.center.incl
       (b.stage.center.character b.stage.rows) := by

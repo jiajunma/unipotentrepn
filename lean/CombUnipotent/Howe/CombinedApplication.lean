@@ -22,12 +22,18 @@ variable {D : LocalData} {M : Models} (b : Catalog D M)
 variable (a : SmoothAtlas b) (k : Parameter) (w : WallAt b a k) (t : LieModels b)
   (c : Cycles b a k w t (real_weak b a))
 
-/-- The original good-parameter conclusion. Each real row has
-the matrix chart and the two vacuum lines used to prove central transfer. -/
-theorem theorem_2_1_good_real
-    [z : LocalAssumptions (inputs b a k w t (real_weak b a) c)] :
-    ConclusionAt (onWall b a k w) a (differential b a k w t)
-      (weak b a k w (real_weak b a)) c k (z := z) :=
-  theorem_2_1_good b a k w t (real_weak b a) c (z := z)
+variable [hRegularCharacters : Fact (LocalData.RegularCharactersOn (wallList b a k w))]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn (wallList b a k w))]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn (wallList b a k w))]
+  [hClifford : Fact (LocalData.CliffordOn (wallList b a k w))]
+  [p : Fact (LocalData.CharacterIndependentOn (principalList (onWall b a k w)))]
+  [hPrimitive : Fact (LocalData.PrimitiveOn (wallScope b a k w t (real_weak b a)))]
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn (wallScope b a k w t (real_weak b a)))]
+  [hFamilySchmidVilonen : Fact (LocalData.FamilySchmidVilonenOn (wallFamilies b a k w t (real_weak b a) c))]
+  [hTopWavefront : Fact (LocalData.TopWavefrontOn (wallFamilies b a k w t (real_weak b a) c))]
+
+theorem theorem_2_1_good_real :
+    WallConclusion b a k w t (real_weak b a) c :=
+  theorem_2_1_good b a k w t (real_weak b a) c
 
 end BMSZ.Theory.GoodIntegral.Actual.GoodRows

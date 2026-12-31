@@ -13,7 +13,6 @@ open DualPart Orbit Orbit.MYD Counting Counting.BlockSigns Construction _root_.I
 open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
-attribute [local instance] SiegelRegistered.assumptions
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
@@ -24,31 +23,35 @@ abbrev Tests := TestsAt (onWall b hAtlas k w) hAtlas (differential b hAtlas k w 
 
 variable (c : Cycles b hAtlas k w t h) (v : Tests b hAtlas k w t h)
 
-def hcInputs := hcList (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h) c v
+abbrev hcInputs := hcList (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h) c v
 
 theorem hc_domains :
     (hcInputs b hAtlas k w t h c v).topFamilies = ∅ ∧
-    (hcInputs b hAtlas k w t h c v).siegel = ∅ ∧
     (hcInputs b hAtlas k w t h c v).parabolics = ∅ ∧
     (∀ S, (hcInputs b hAtlas k w t h c v).inductionFrames S = ∅) ∧
     (hcInputs b hAtlas k w t h c v).packets = (wallList b hAtlas k w).packets ∧
     (hcInputs b hAtlas k w t h c v).restrictions = (wallList b hAtlas k w).restrictions :=
-  ⟨rfl,rfl,rfl,fun _ ↦ rfl,rfl,rfl⟩
+  ⟨rfl,rfl,fun _ ↦ rfl,rfl,rfl⟩
 
-theorem recover (z : LocalAssumptions (hcInputs b hAtlas k w t h c v)) :
-    LocalAssumptions (inputs b hAtlas k w t h c) :=
-  hc_recover (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h) c v z
+variable [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn (hcInputs b hAtlas k w t h c v))]
+  [hAsymptotics : Fact (LocalData.AsymptoticsOn (hcInputs b hAtlas k w t h c v))]
 
-theorem theorem_2_1_good_HC [z : LocalAssumptions (hcInputs b hAtlas k w t h c v)] :
-    ConclusionAt (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h) c k
-      (z := recover b hAtlas k w t h c v z) :=
-  theorem_2_1_good b hAtlas k w t h c (z := recover b hAtlas k w t h c v z)
+include v in
+theorem recover :
+    Fact (LocalData.TopWavefrontOn (wallFamilies b hAtlas k w t h c)) :=
+  hc_recover (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h) c v
 
-theorem theorem_2_1_good_HC_transitions
-    [z : LocalAssumptions (omitLengths (hcInputs b hAtlas k w t h c v))]
-    (d : Edges (inputs b hAtlas k w t h c)) :
-    ConclusionAt (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h) c k
-      (z := recover b hAtlas k w t h c v (from_edges z d)) :=
-  theorem_2_1_good_HC b hAtlas k w t h c v (z := from_edges z d)
+variable [hRegularCharacters : Fact (LocalData.RegularCharactersOn (wallList b hAtlas k w))]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn (wallList b hAtlas k w))]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn (wallList b hAtlas k w))]
+  [hClifford : Fact (LocalData.CliffordOn (wallList b hAtlas k w))]
+
+  [hPrimitive : Fact (LocalData.PrimitiveOn (wallScope b hAtlas k w t h))]
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn (wallScope b hAtlas k w t h))]
+  [hFamilySchmidVilonen : Fact (LocalData.FamilySchmidVilonenOn (wallFamilies b hAtlas k w t h c))]
+
+theorem theorem_2_1_good_HC :
+    WallConclusion b hAtlas k w t h c (hTopWavefront := recover b hAtlas k w t h c v) :=
+  theorem_2_1_good b hAtlas k w t h c (hTopWavefront := recover b hAtlas k w t h c v)
 
 end BMSZ.Theory.GoodIntegral.Actual.GoodRows

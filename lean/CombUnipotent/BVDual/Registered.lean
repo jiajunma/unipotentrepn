@@ -8,18 +8,21 @@ open Analysis Analysis.SectionTen Analysis.SectionTen.InductionStep
 open ClassicalSpace Orbit Orbit.Levi Counting DualPart Module MixedBound GoodOscillator
 open scoped Classical
 
-variable {D : LocalData} [LocalAssumptions D] {S : Stage}
+variable {D : LocalData} [hBarbaschVogan : Fact (LocalData.BarbaschVoganOn D)]
+  [hMetaplecticDuality : Fact (LocalData.MetaplecticDualityOn D)] {S : Stage}
   (P : Central.Parameters D S)
   (h : OrbitInput S.rows (root S.sig.kind))
   (u : OrbitFrame S) (v : Realization S.toClassicalGroup S.dirs)
 
 variable (A : P.F.Action S.space.isometryGroup)
 
+omit hMetaplecticDuality in
 theorem Datum.ordinary {d : Datum S} (hr : d ∈ D.dualityModels S) : d.Ordinary :=
-  LocalAssumptions.barbaschVogan d hr
+  hBarbaschVogan.out d hr
 
+omit hBarbaschVogan in
 theorem Datum.metaplectic {d : Datum S} (hr : d ∈ D.dualityModels S) : d.Metaplectic :=
-  LocalAssumptions.metaplecticDuality d hr
+  hMetaplecticDuality.out d hr
 
 variable (hr : datum P v A ∈ D.dualityModels S)
 include hr

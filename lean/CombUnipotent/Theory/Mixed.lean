@@ -10,7 +10,9 @@ open Analysis (Kind)
 open DualPart Orbit Counting Construction
 open scoped Classical
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
   {xs : DualPart} {s : Kind} {z : Signs} {i : Branch} {U : Type}
 open Counting.Continuation
 variable {H R S G O : Type} {h : DualOrbit xs (root s)} {lower : H × R → S}

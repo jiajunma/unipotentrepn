@@ -1,7 +1,7 @@
 import CombUnipotent.LeviExtension.ChartVector
 import CombUnipotent.Theory.WavefrontGermCanonical
 import CombUnipotent.Theory.WavefrontGermSectionTrace
-import CombUnipotent.LocalAssumptions
+import CombUnipotent.LocalData
 
 /-! # Separate trace problems for the actual Levi and section actions -/
 

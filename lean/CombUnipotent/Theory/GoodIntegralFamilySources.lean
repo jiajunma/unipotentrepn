@@ -63,7 +63,9 @@ theorem FamilyFrames.of_sources (z : Covers L) (l : LeviSources m u a e)
   obtain ⟨q,hq⟩ := Prefix.unique b z hx' hx
   exact ⟨j,⟨v⟩,g.identify w v q hq⟩
 
-theorem InducedInputs.of_sources [LocalAssumptions D] (z : Covers L)
+theorem InducedInputs.of_sources [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+    [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+    [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)] (z : Covers L)
     (l : LeviSources m u a e) (s : SupportSources m u) : InducedInputs m u :=
   of_family_frames m u a e (FamilyFrames.of_sources m u a e z l s)
 

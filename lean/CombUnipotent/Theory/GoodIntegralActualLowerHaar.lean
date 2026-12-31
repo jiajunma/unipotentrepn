@@ -14,11 +14,9 @@ open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 open OscillatorChoice.Rallis ClassicalGroup.Family ClassicalGroup.Family.SiegelFactors
 open SiegelFrobenius
-open SiegelRegistered (endpoint)
+open SiegelEndpoint (endpoint)
 
 variable {D : LocalData} {M : Models} (b : Catalog D M)
-
-variable [LocalAssumptions (core D)]
 
 /-- The ordinary scalar theorem constructs the upper flags on the given raw data. -/
 abbrev actualChoices := standard b (upper_models b)

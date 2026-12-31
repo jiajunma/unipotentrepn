@@ -41,7 +41,8 @@ theorem section_bound
   exact Weak.induced_support u h (Z.phase k).source (Z.phase i).target w f g
     (Weak.support_of_induction u w f g hi)
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hFamilySchmidVilonen : Fact (LocalData.FamilySchmidVilonenOn D)]
+  [hTopWavefront : Fact (LocalData.TopWavefrontOn D)]
   (r : WavefrontRow.Pair Z u π ρ)
 
 /-- Both inputs concern the same pair. Nothing about induction of signed
@@ -50,7 +51,7 @@ def section_cycles
     (sv : WavefrontRow.model Z u r ∈ D.characterFamilies)
     (hw : WavefrontRow.model Z u r ∈ D.topFamilies) :
     Weak.RealCycles Z u π ρ :=
-  WavefrontRow.of_split Z u r h w (LocalAssumptions.familySchmidVilonen _ sv)
-    (fun _ _ ↦ section_bound Z u h w hi r.right) (LocalAssumptions.topWavefront _ hw)
+  WavefrontRow.of_split Z u r h w (hFamilySchmidVilonen.out _ sv)
+    (fun _ _ ↦ section_bound Z u h w hi r.right) (hTopWavefront.out _ hw)
 
 end BMSZ.Theory.LeviExtension

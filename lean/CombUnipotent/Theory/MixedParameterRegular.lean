@@ -11,7 +11,7 @@ open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open GoodTower GoodCoinvariant GoodParameter
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
+variable {D : LocalData} {M : Models} (b : Catalog D M)
   (r : M.Registered) (f : Key → Bool) (k : Key)
 variable (a : SmoothCategory (M.representatives r.stable) (b.charts r))
 
@@ -38,7 +38,7 @@ theorem category : SmoothCategory (M.representatives r.stable) (charts b r f) wh
       rw [located_group]
       exact a.lines (b.shownAt r i.witness c) χ
 
-variable {E : LocalData} [LocalAssumptions E] (g : ConstructionModel E (b.charts r))
+variable {E : LocalData} [Fact (LocalData.CharacterActionOn E)] [Fact (LocalData.PrimitiveOn E)] (g : ConstructionModel E (b.charts r))
   (h : (position b r f k).PrimitiveCut)
 
 /-- The tests and the differentiated action in the parabolic family

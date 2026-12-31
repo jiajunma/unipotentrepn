@@ -15,10 +15,10 @@ variable {s : Kind} {xs : DualPart} {q : Signs} {A U R : ClassicalGroup}
 
 open Ordinary.Hecke
 
-theorem support_iff_graphs : LocalAssumptions Z.support ↔ FullGraphs R :=
+theorem support_iff_graphs : Fact (LocalData.CharacterIndependentOn Z.support) ↔ FullGraphs R :=
   Z.support_iff.trans independence_iff_fullGraphs
 
-theorem support_iff_simple_onto : LocalAssumptions Z.support ↔ SimpleOnto R :=
+theorem support_iff_simple_onto : Fact (LocalData.CharacterIndependentOn Z.support) ↔ SimpleOnto R :=
   Z.support_iff.trans independence_iff_simple_onto
 
 theorem of_simple_onto (h : SimpleOnto R) :

@@ -16,7 +16,6 @@ namespace OscillatorChoice.Rallis
 attribute [local instance] model_poly polynormable_quotient first_quotient
   StarExact.full_smul StarExact.full_t2 dk_compact dk_count dk_right dk_finite dk_open
 
-
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open StarExact.IntegralTests
 open ClassicalGroup.Family Analysis.OpenCell.Compact Diagonal.Forms
@@ -47,39 +46,40 @@ def fullList : LocalData :=
       {Q | ∃ (R : ClassicalGroup) (h : R ∈ D.principalGroups) (A : Theory.Action R.G),
         Object R A ∧ model (χ R h) A = Q} }
 
-variable (a : LocalAssumptions (fullList D χ))
-include a
+variable (v : LocalData.RegularTraceOn (fullList D χ))
+  (i : LocalData.CharacterIndependentOn (fullList D χ))
+  (a : LocalData.CharacterAdditiveOn (fullList D χ))
+
+include v in
 
 theorem valid_full (R : ClassicalGroup) (r : R ∈ D.principalGroups)
     (A : Theory.Action R.G) (h : Object R A) : (model (χ R r) A).Valid :=
-  a.regularTrace _ (.inr ⟨R,r,A,h,rfl⟩)
+  v _ (.inr ⟨R,r,A,h,rfl⟩)
 
+include v i in
 theorem full_independent {G : Type} [Group G] (X : CharacterSpace G)
     (h : X ∈ (replace D).characters G) : X.Independent := by
   rcases h with h|h
-  · exact a.characterIndependent X (.inl h)
+  · exact i X (.inl h)
   cases h with
   | actual R r =>
     have m : LiftMultiplicity R := ambient_multiplicity R
-    exact independent (χ R r) (valid_full D χ a R r) m
-      (a.characterIndependent _ (.inr (.actual R r)))
+    exact independent (χ R r) (valid_full D χ v R r) m
+      (i _ (.inr (.actual R r)))
 
+include v a in
 theorem full_additive {G : Type} [Group G] (X : CharacterSpace G)
     (h : X ∈ (replace D).characters G) : X.Additive := by
   rcases h with h|h
-  · exact a.characterAdditive X (.inl h)
+  · exact a X (.inl h)
   cases h with
   | actual R r =>
-    exact additive (χ R r) (valid_full D χ a R r)
-      (a.characterAdditive _ (.inr (.actual R r)))
+    exact additive (χ R r) (valid_full D χ v R r)
+      (a _ (.inr (.actual R r)))
 
-theorem full_restrict : LocalAssumptions (replace D) :=
-  { a with
-    regularTrace := fun Q h ↦ a.regularTrace Q (.inl h)
-    characterIndependent := full_independent D χ a
-    characterAdditive := full_additive D χ a }
-
-theorem full_restore : LocalAssumptions D := restore D (full_restrict D χ a)
+include v i in
+theorem full_restrict : LocalData.CharacterIndependentOn (replace D) :=
+  fun X h ↦ full_independent D χ v i X h
 
 end CW.Images
 end OscillatorChoice.Rallis

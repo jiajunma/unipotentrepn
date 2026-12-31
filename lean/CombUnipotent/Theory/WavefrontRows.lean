@@ -35,7 +35,8 @@ def Rows : Prop :=
     ∀ X : Smooth (L.obj p.tail), Series p.tail X →
       ∀ j, ∃ L₀ Y, Section D m.Z X P.chart (P.ψ j) L₀ Y
 
-variable [LocalAssumptions D] (e : Rows m P)
+variable [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)] (e : Rows m P)
 
 include e
 theorem Rows.localSections : GoodIntegral.LocalSections m P := by

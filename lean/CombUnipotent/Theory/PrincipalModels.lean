@@ -18,7 +18,18 @@ open scoped ComplexConjugate
 open Counting.Continuation
 
 namespace Langlands
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] {xs : DualPart} {s : Kind}
     {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
     {P : WallProduct} {q : Standards P} {e : EvaluationData q}
     {b : BadModel D h L} {I : Type} {w : L.model.U → I →₀ ℕ}
@@ -50,12 +61,16 @@ structure PureSections (C : Charts T) (b : BadModel D h L)
 namespace PureSections
 variable (a : PureSections C b r)
 
+omit hNormalizedCenter hInducedSupport hRegularCharacters hFamilyOrder hGeometricCut hATranslation
+  hAFiltration hAFamilies hACartans hVogan in
 theorem expansion (x : L.model.U) :
     r.p.target.trace (a.ind x) = r.bad.expand
       (P.b.irr.repr (r.transfer (Finsupp.single (a.tag x) 1))) := by
   rw [← r.first_eq,r.linear.single,one_smul,
     Parabolic.transfer_trace r.registered (a.ordinary x)]
 
+omit hNormalizedCenter hInducedSupport hRegularCharacters hFamilyOrder hGeometricCut
+  hCharacterIndependent hCharacterAdditive hNormalizedTrace in
 /-- The quotient in induction by stages belongs to the given block,
 independently of the existence of a composition series. -/
 theorem member (x : L.model.U) : a.ind x ∈ r.p.target.cw := by
@@ -66,6 +81,7 @@ theorem member (x : L.model.U) : a.ind x ∈ r.p.target.cw := by
   obtain ⟨_,⟨e⟩⟩ := d.stages.quotient.sequence
   exact d.chart.cw (d.chart.exact e d.inBlock).2
 
+omit hNormalizedCenter hInducedSupport hRegularCharacters hFamilyOrder hGeometricCut in
 theorem series (len : r.p.target.category.FiniteLength) (x : L.model.U) : ∃ w, r.p.target.Filtration r.bad.π (a.ind x) w := by
   rcases a.stages with ⟨_,hc,hx⟩|⟨B,_,v,hv⟩
   · obtain ⟨w,hw,_⟩ := r.bad.of_expansion r.tgt hc (len _ (hx x)) (hx x) (a.expansion x)
@@ -87,6 +103,8 @@ structure PureModels (C : Charts T) (b : BadModel D h L)
 namespace PureModels
 variable (a : PureModels C b r)
 
+omit hRegularCharacters hFamilyOrder hGeometricCut hATranslation hAFiltration hAFamilies hACartans
+  hVogan hNormalizedTrace in
 theorem support (x : L.model.U) {m : P.U →₀ ℕ}
     (hm : r.p.target.Filtration r.bad.π (a.ind x) m) :
     ∀ i ∈ m.support, i ∈ a.packet :=

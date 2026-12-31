@@ -24,7 +24,17 @@ open GoodDifferential GoodParabolic
 
 open GoodCoinvariant GoodParameter
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} (b : Catalog D M)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn D)] {M : Models} (b : Catalog D M)
   (r : M.Registered)
 
 /-- Keep the local geometry and register its actual filtered pair at
@@ -38,21 +48,26 @@ structure Data : Prop where
     ∃ (m : GoodParabolic.Base D (M.tensors r.stable) (b.coordinates r groups.pairs)
       ((Catalog.category r groups.smooth).continuous_neg
         (Catalog.components r groups.smooth)) p hd)
-      (P : m.Z.family.SiegelFactors), m.problem P ∈ D.siegel ∧ Rows m P
+      (P : m.Z.family.SiegelFactors), Rows m P
 
 namespace Data
 variable {b r} (d : Data b r)
 include d
 
+omit hCharacterAction hPrimitive hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hSmoothVectors in
 theorem sections : GoodIntegral.SectionData b r := by
   refine ⟨d.groups,d.velocity,d.stages,?_⟩
   intro xs x p hd
-  obtain ⟨m,P,h,g⟩ := d.charts p hd
-  exact ⟨m,P,h,Rows.localSections m P g⟩
+  obtain ⟨m,P,g⟩ := d.charts p hd
+  exact ⟨m,P,Rows.localSections m P g⟩
 
+omit hCharacterAction hPrimitive hClifford hRegularCharacters hFamilyOrder hGeometricCut
+  hSmoothVectors in
 theorem siegel : GoodSiegel.Data b r := d.sections.siegel
 
-theorem row (k : Parameter) (w : b.Wall r k) :
+theorem row (k : Parameter)
+    (w : b.Wall r k) :
     Paper.Row (GoodPrimitive.Data.scope b r) (b.Special r k)
       (Construction.count k.xs k.s k.z) :=
   d.siegel.row k w

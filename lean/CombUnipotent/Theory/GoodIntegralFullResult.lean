@@ -13,15 +13,34 @@ open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
 
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-open SiegelRegistered (reduced trim)
-variable [LocalAssumptions (core D)]
-  (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
+variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
 
-attribute [local instance] SiegelRegistered.assumptions
-variable [LocalAssumptions (trim (scope b hAtlas t h F))]
+variable [hCharacterAction : Fact (LocalData.CharacterActionOn (scope b hAtlas t h F))]
+  [hPrimitive : Fact (LocalData.PrimitiveOn (scope b hAtlas t h F))]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn (scope b hAtlas t h F))]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn (scope b hAtlas t h F))]
+  [hClifford : Fact (LocalData.CliffordOn (scope b hAtlas t h F))]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn (scope b hAtlas t h F))]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn (scope b hAtlas t h F))]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn (scope b hAtlas t h F))]
+  [hATranslation : Fact (LocalData.ATranslationOn (scope b hAtlas t h F))]
+  [hAFiltration : Fact (LocalData.AFiltrationOn (scope b hAtlas t h F))]
+  [hAFamilies : Fact (LocalData.AFamiliesOn (scope b hAtlas t h F))]
+  [hACartans : Fact (LocalData.ACartansOn (scope b hAtlas t h F))]
+  [hVogan : Fact (LocalData.VoganOn (scope b hAtlas t h F))]
+  [hLinearModels : Fact (LocalData.LinearModelsOn (scope b hAtlas t h F))]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn (scope b hAtlas t h F))]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn (scope b hAtlas t h F))]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn (scope b hAtlas t h F))]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn (scope b hAtlas t h F))]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn (scope b hAtlas t h F))]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn (scope b hAtlas t h F))]
 
 open GoodSiegel _root_.ACResult
 
@@ -47,6 +66,8 @@ def Assembly.Conclusion (e : Assembly b hAtlas t h F) : Prop :=
         InductionStep.Compatible (GoodSiegel.group b q hz).dirs (GoodSiegel.action b q hz Y) δ →
         I ≤ Annihilator.ideal δ → (∃! i, L i Y) ∧ UnitaryLift.Unitarizable Y
 
+omit hNormalizedCenter hInducedSupport hATranslation hAFiltration hAFamilies hACartans hVogan
+  hLinearModels hCharacterIndependent hCharacterAdditive hNormalizedTrace in
 /-- On the earlier domain this is definitionally the same statement. -/
 theorem Assembly.compatible (e : Comparisons b hAtlas t h F) :
     (e.assembly b hAtlas t h F).Conclusion b hAtlas t h F ↔ Result b hAtlas t h F e := Iff.rfl

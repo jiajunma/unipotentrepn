@@ -21,7 +21,9 @@ theorem paintings :
       Nat.card (Bad.Paint (badDiagram h) s) :=
   BadFactor.count h
 
-variable {D : LocalData} [LocalAssumptions D] {U : Type} {j : Branch}
+variable {D : LocalData} [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)] {U : Type} {j : Branch}
 
 theorem upper (hc : Connected D U (rows xs s) (kind s) (sign xs s) j) :
     Nat.card U ≤ Nat.card (Bad.Paint (badDiagram h) s) := by

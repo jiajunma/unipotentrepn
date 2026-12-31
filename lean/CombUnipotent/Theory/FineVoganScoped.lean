@@ -17,7 +17,19 @@ open Orbit Construction Analysis.SectionTen.InductionStep
 open Counting.Continuation Langlands FinePure
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {xs : DualPart} {s : Kind} {h : DualOrbit xs (root s)}
-    {D : LocalData} [LocalAssumptions D] {P : WallProduct} {q : Standards P}
+    {D : LocalData} [hSplitSeparation : Fact (LocalData.SplitSeparationOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] {P : WallProduct} {q : Standards P}
     {M J : Type} [Group M] {r : SmallStandards D q J M G}
     {T : Tower} {C : Charts T} {L : A.Linear} {b : BadModel D h L}
 
@@ -57,7 +69,7 @@ def data : FinePure.Data C b r where
   cartan := cartan s (nb xs s)
   splitCartan := rfl
   view := geometricLabel u.split
-  vogan := geometric_vogan u.split (LocalAssumptions.splitSeparation _ u.triples)
+  vogan := geometric_vogan u.split (hSplitSeparation.out _ u.triples)
 
 def sections : PureSections C b r := u.data.sections
 

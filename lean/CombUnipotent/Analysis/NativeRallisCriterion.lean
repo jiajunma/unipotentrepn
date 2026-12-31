@@ -15,7 +15,7 @@ variable {s : Kind} {xs : DualPart} {q : Signs} {A U R : ClassicalGroup}
 
 /-- Pairwise equivalence is the only remaining character question here. -/
 theorem support_iff_distinct :
-    LocalAssumptions Z.support ↔ Ordinary.Hecke.Distinct R := by
+    Fact (LocalData.CharacterIndependentOn Z.support) ↔ Ordinary.Hecke.Distinct R := by
   rw [Z.support_iff,Ordinary.Hecke.independence_iff_distinct]
 
 theorem of_distinct (hd : Ordinary.Hecke.Distinct R) :

@@ -28,7 +28,8 @@ open MeasureTheory MixedIntegral
 open scoped InnerProductSpace
 namespace MixedParameter.Direct
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] {M : Models} {b : Catalog D M}
   {r : M.Registered} {f : Key → Bool} {k : Key} {L : A.Linear}
   {F : TypeAPacket.Linear.Family L} {d : Segment.Data F} {p : Flag b k}
   (H : Direct b r f k d p) (v : b.Realized r)
@@ -36,7 +37,6 @@ variable {D : LocalData} [LocalAssumptions D] {M : Models} {b : Catalog D M}
 variable (x : Paints k) {Y : Action (M.G k.s k.z)}
   (e : Action.Match Y (H.target v x))
   (D₀ : MixedIntegral.Metric (LeviAction (p := p) v x.2))
-
 
 set_option maxHeartbeats 1000000 in
 theorem paired_gram {J : Type} [Fintype J] (z : J → Y.V) :

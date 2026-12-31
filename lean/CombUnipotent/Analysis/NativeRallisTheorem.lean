@@ -23,11 +23,10 @@ open OscillatorChoice.Rallis Family Family.SiegelFactors Directional
 open Moment.Cycle.Stabilizer.FamilyBounds
 namespace RallisRange
 
-
 namespace Rows
 
 variable {s : Kind} {xs : DualPart} {q : Signs} {A U R : ClassicalGroup}
-    (Z : Rows s xs q A U R) [LocalAssumptions Z.support]
+    (Z : Rows s xs q A U R) [Fact (LocalData.CharacterIndependentOn Z.support)]
 
 theorem doubling :
     let P := Z.normalizedProblem

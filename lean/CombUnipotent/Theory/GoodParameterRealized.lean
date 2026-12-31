@@ -15,7 +15,11 @@ open GoodCoinvariant Analysis.SectionTen.Moment.Cycle.Stabilizer
 open FamilyBounds
 
 namespace Catalog
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)] {M : Models}
   (b : Catalog D M) (r : M.Registered) (k : Parameter)
 
 /-- The group-theoretic data and the remaining geometric rows.
@@ -29,6 +33,7 @@ structure Realized : Prop where
 namespace Realized
 variable {b r} (v : b.Realized r)
 
+omit hCharacterAction hPrimitive hClifford hRegularCharacters hFamilyOrder hGeometricCut in
 /-- Earlier callers can supply a line on all zero pairs. The mixed
 construction only uses pairs with both coordinates present in the catalog. -/
 theorem ofZero (smooth : b.Categories) (pairs : Pairs M) (zero : Zero M)
@@ -41,6 +46,7 @@ def label : Labels k.xs k.s k.z → M.A :=
 
 include v
 
+omit hClifford in
 /-- Membership of each computed label in (2.2), before any use of
 the enumeration theorem or a geometric cutoff at a translation wall. -/
 theorem member (t : Labels k.xs k.s k.z) :
@@ -55,6 +61,7 @@ theorem member (t : Labels k.xs k.s k.z) :
 variable (w : b.Wall r k)
 include w
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem row : Paper.Row (b.scopeData r) (b.Special r k) (Construction.count k.xs k.s k.z) :=
   v.rows.evaluated k v.spaces w
 

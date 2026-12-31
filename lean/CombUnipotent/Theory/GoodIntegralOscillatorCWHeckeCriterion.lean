@@ -17,7 +17,6 @@ namespace OscillatorChoice.Rallis
 attribute [local instance] model_poly polynormable_quotient first_quotient
   StarExact.full_smul StarExact.full_t2 dk_compact dk_count dk_right dk_finite dk_open
 
-
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open StarExact.IntegralTests
 open ClassicalGroup.Family Analysis.OpenCell.Compact Diagonal.Forms
@@ -63,7 +62,7 @@ theorem independent (h : Distinct R) (n : Nonzero R) : (characters R).Independen
   exact hl
 
 theorem distinct_nonzero (h : (characters R).Independent) : Distinct R ∧ Nonzero R := by
-  have : LocalAssumptions (support {R}) :=
+  have : Fact (LocalData.CharacterIndependentOn (support {R})) :=
     (support_iff _).mpr (by rintro R' hR; obtain rfl : R' = R := hR; exact h)
   constructor
   · intro A B a b sa sb e

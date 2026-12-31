@@ -17,7 +17,8 @@ open Counting.Continuation
 open scoped TensorProduct
 
 namespace Langlands
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hClifford : Fact (LocalData.CliffordOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)] {xs : DualPart} {s : Kind}
     {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
     {P : WallProduct} {q : Standards P} {e : EvaluationData q}
     {G M R V : Type} [Group G] [Group M]
@@ -55,6 +56,7 @@ structure Double (p : Sheet D (C.Unip xs s z)) (r : Sheet D (C.Residual xs s z))
 namespace Double
 variable {b : BlockData u e r.sub p.sub M (specialMap w)} (d : Double p r b)
 
+omit hCharacterAdditive in
 theorem residual (free : ∀ v, r.system.det v ≠ v)
     (v : C.Residual xs s z) (y : r.sub) (hy : r.system.lies v y) :
     Nonempty (Action.Match (pull (specialMap d.pos) (T.rep s (reduced xs s z) v.val)) (d.ρ y)) := by

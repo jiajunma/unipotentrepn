@@ -15,7 +15,11 @@ open GoodCoinvariant Analysis.SectionTen.Moment.Cycle.Stabilizer
 open FamilyBounds
 
 namespace Catalog
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)] {M : Models}
   (b : Catalog D M) (r : M.Registered) (k : Parameter)
 
 namespace Local
@@ -43,12 +47,12 @@ theorem classification (f : Full D ((b.charts r).Unip k.xs k.s k.z) k.xs k.s k.z
       ∀ X, b.Special r k X → UnitaryLift.Unitarizable X :=
   r.classification (S := b.stage k) (s := k.s) (z := k.z) (C := b.charts r)
     a l.families l.scope h₀ k.orbit f
-    (P := b.point k (E := D) (b.realForm k).registered)
+    (P := b.point k (E := D))
     (u := b.position k r) (B := action (b.realForm k).F)
-    (K := (b.point k (E := D) (b.realForm k).registered).left)
-    (b.chart k (E := D) (b.realForm k).registered (b.position k r))
-    (b.adjoint k (E := D) (b.realForm k).registered)
-    (b.maximal k (E := D) (b.realForm k).registered)
+    (K := (b.point k (E := D)).left)
+    (b.chart k (E := D) (b.position k r))
+    (b.adjoint k (E := D))
+    (b.maximal k (E := D))
 
 end Local
 

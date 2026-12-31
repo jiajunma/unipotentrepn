@@ -14,7 +14,15 @@ open Analysis.SectionTen.InductionStep Analysis.Positive Analysis.Symplectic
 open scoped ComplexConjugate
 
 open PacketWeight
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)] {xs : DualPart} {s : Kind}
   {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
 
 abbrev Charts.Residual (C : Charts T) (xs : DualPart) (s : Kind) (z : Signs) :=
@@ -24,7 +32,7 @@ abbrev Charts.Residual (C : Charts T) (xs : DualPart) (s : Kind) (z : Signs) :=
 satisfy the packet cut, with multiplicities subject to the linear
 character identities. No induction function into the target packet
 is required. -/
-structure MixedModel (D : LocalData) [LocalAssumptions D] (C : Charts T)
+structure MixedModel (D : LocalData) [Fact (LocalData.CliffordOn D)] (C : Charts T)
     (h : DualOrbit xs (root s)) (z : Signs) (L : A.Linear) where
   bad : BadModel D h L
   linear : GLUnitary.Family L
@@ -39,6 +47,8 @@ structure MixedModel (D : LocalData) [LocalAssumptions D] (C : Charts T)
 namespace MixedModel
 variable (b : MixedModel D C h z L) (g : ConstructionModel D C) (hf : Fits xs s z)
 
+omit hCharacterAction hPrimitive hRegularCharacters hFamilyOrder hGeometricCut hATranslation
+  hAFiltration hAFamilies hACartans hVogan hLinearModels in
 include b in
 theorem residual : Full D (C.Residual xs s z) (good xs s) s (reduced xs s z) :=
   b.comparison.residual

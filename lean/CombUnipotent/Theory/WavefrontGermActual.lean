@@ -16,8 +16,7 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-variable [LocalAssumptions (core D)]
-  (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
+variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
   (c : CharacterCycles b hAtlas t h F)
 open WavefrontRow.Incidence.Germs
@@ -47,7 +46,8 @@ theorem family_of_germs
     (sv : ∀ R ∈ germSet b hAtlas t h F c w, R.J.SchmidVilonen)
     (ordinary : ∀ R ∈ germSet b hAtlas t h F c w, R.Ordinary)
     (formula : ∀ R ∈ germSet b hAtlas t h F c w, R.p.Formula) :
-    LocalAssumptions (familyList b hAtlas t h F c) := by
+    LocalData.FamilySchmidVilonenOn (familyList b hAtlas t h F c) ∧
+    LocalData.TopWavefrontOn (familyList b hAtlas t h F c) := by
   apply (family_iff b hAtlas t h F c).mpr
   intro z f
   have hm : germAt b hAtlas t h F c w z f ∈ germSet b hAtlas t h F c w := ⟨z,f,rfl⟩

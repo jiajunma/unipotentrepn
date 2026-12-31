@@ -18,7 +18,7 @@ open Analysis.SectionTen TypeAPacket
 
 namespace Paper
 
-theorem typeA {G U : Type} [Group G] {F : Frame G} {π : U → Action G}
+theorem typeA {G U : Type} [Group G] {n : ℕ} {F : Frame G n} {π : U → Action G}
     (c : F.Atlas π) (d : F.Differentiated) (k : Deck G) (xs : DualPart) :
     Representatives (F.Special k xs) (F.paper k xs π).rep where
   member x := x.property

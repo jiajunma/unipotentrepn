@@ -259,7 +259,7 @@ and for the two orientations in type $D$.
 
 \begin{theorem}[Counting with named hypotheses]
   \label{thm:packet}
-  \lean{BMSZ.LocalAssumptions.characterInput, BMSZ.LocalAssumptions.fullCellTheory, BMSZ.LocalAssumptions.cellTheory, BMSZ.LocalAssumptions.translation, BMSZ.LocalAssumptions.filtration, BMSZ.LocalAssumptions.weakDuals, BMSZ.LocalAssumptions.standard, BMSZ.Theory.Packet.standard, BMSZ.Theory.Packet.reduce_with_matrices, BMSZ.Theory.Packet.count_eq, BMSZ.Theory.Packet.validated}
+  \lean{BMSZ.Theory.Packet.RegularCharacters.characterInput, BMSZ.Theory.Packet.CharacterInput.fullCellTheory, BMSZ.Theory.Packet.FullCellTheory.cellTheory, BMSZ.Theory.Packet.CellTheory.translation, BMSZ.Theory.Packet.CellTheory.filtration, BMSZ.Theory.Packet.CellTheory.weakDuals, BMSZ.Theory.Packet.CharacterInput.standard, BMSZ.Theory.Packet.reduce_with_matrices, BMSZ.Theory.Packet.count_eq, BMSZ.Theory.Packet.validated}
   \leanok
   \uses{def:packet,thm:matrix_packet_frames,thm:cartan_frame_count,prop:matrix_full_input,prop:matrix_packet_cells,prop:matrix_character_input,prop:matrix_regular_characters}
   Assume the joint cell and regular character data of
@@ -285,12 +285,15 @@ and for the two orientations in type $D$.
 
 \begin{definition}[Scope of the statements]
   \label{def:packet_scope}
-  \lean{BMSZ.LocalData, BMSZ.LocalAssumptions, BMSZ.Theory.Connected, BMSZ.Theory.Full, BMSZ.Theory.IndexTwo.reindex}
+  \lean{BMSZ.LocalData, BMSZ.LocalData.RegularCharactersOn, BMSZ.LocalData.FamilyOrderOn, BMSZ.LocalData.GeometricCutOn, BMSZ.LocalData.CliffordOn, BMSZ.Theory.Connected, BMSZ.Theory.Full, BMSZ.Theory.IndexTwo.reindex}
   \leanok
   \uses{def:packet,def:clifford,def:howe_input}
-  A local list specifies the towers, real groups, index-two
-  restrictions and packets to which the classical statements apply.
-  Membership in the list is required at every use. The connected
+  The list selects the packets and the index-two restrictions.
+  For each selected packet supply the regular character data, family
+  order and geometric cutoff. For a restriction supply the Clifford
+  assertion for that restriction. The three counting inputs suffice
+  directly for a single packet. When applying the family statements,
+  membership specifies which object to evaluate them on. The connected
   case identifies a set with the specified packet, retaining all
   four indices. In the case of two twists the full set is identified
   with the upper set of an index-two restriction, whose lower set is
@@ -416,8 +419,8 @@ and for the two orientations in type $D$.
   \lean{BMSZ.Theory.Connected.paper_count, BMSZ.Theory.Connected.support, BMSZ.Theory.Connected.overcount, BMSZ.Theory.Connected.printed_nonempty, BMSZ.Theory.Connected.no_injection, BMSZ.Theory.Connected.exhaust_cells}
   \leanok
   \uses{def:packet_scope,thm:packet,thm:both_paper_counts,cor:paper_overcount}
-  Let $U$ be a connected packet in the local list, in the specified
-  orientation. The corrected assignments to the boxes in Corollary 8.7
+  Let $U$ be a connected packet in the specified orientation, with
+  the three counting inputs of Theorem~\ref{thm:packet}. The corrected assignments to the boxes in Corollary 8.7
   have cardinality $|U|$. For a map from those assignments to $U$,
   injectivity or surjectivity suffices for bijectivity.
 

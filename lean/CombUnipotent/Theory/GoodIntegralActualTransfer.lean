@@ -15,10 +15,8 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-open SiegelRegistered (trim endpoint)
-open SiegelCriterion (empty)
-variable [LocalAssumptions (core D)]
-  (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
+open SiegelEndpoint (endpoint)
+variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
   (f : FrameChoices b hAtlas t h F) (c : CharacterCycles b hAtlas t h F)
 
@@ -28,18 +26,34 @@ theorem support_domains :
     (combined b hAtlas t h F f c).parabolics =
       D.parabolics ∪ (selected b hAtlas t h F f c).parabolics := ⟨rfl,rfl⟩
 
-variable [LocalAssumptions (combined b hAtlas t h F f c)]
+variable [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn (scope b hAtlas t h F))]
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn (scope b hAtlas t h F))]
+  [Fact (LocalData.InducedSupportOn (selected b hAtlas t h F f c))]
+  [Fact (LocalData.SchmidVilonenOn (selected b hAtlas t h F f c))]
+  [Fact (LocalData.WavefrontInductionOn (selected b hAtlas t h F f c))]
 
 /-- The target cycle value is a conclusion. Only the geometric
 frames of the available histories are added to the lists. -/
-theorem Criteria.on_selected (a : Criteria F) :
-    let _ := for_scope b hAtlas t h F f c
-    let _ := for_geometry b hAtlas t h F f c
-    let _ := a.assumptions b hAtlas t h F
-    Result b hAtlas t h F (Comparisons.of_selected b hAtlas t h F f c (a.compact b F)) := by
-  let _ := for_scope b hAtlas t h F f c
-  let _ := for_geometry b hAtlas t h F f c
-  let _ := a.assumptions b hAtlas t h F
+theorem Criteria.on_selected :
+
+    Result b hAtlas t h F (Comparisons.of_selected b hAtlas t h F f c) := by
+
   exact result b hAtlas t h F _
 
 end BMSZ.Theory.GoodIntegral.Actual

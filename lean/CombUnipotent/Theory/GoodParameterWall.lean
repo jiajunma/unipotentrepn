@@ -15,7 +15,11 @@ open GoodCoinvariant Analysis.SectionTen.Moment.Cycle.Stabilizer
 open FamilyBounds
 
 namespace Catalog
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)] {M : Models}
   (b : Catalog D M) (r : M.Registered) (k : Parameter)
 
 /-- A cutoff is sufficient if the ordinary connected translation
@@ -26,6 +30,7 @@ def Wall : Prop :=
 
 variable {b r}
 
+omit hCharacterAction hPrimitive hClifford hRegularCharacters hFamilyOrder hGeometricCut in
 theorem Wall.full (h : b.Wall r k)
     (a : SmoothCategory (M.representatives r.stable) (b.charts r)) :
     Full D ((b.charts r).Unip k.xs k.s k.z) k.xs k.s k.z := by
@@ -41,6 +46,7 @@ variable {p : Pairs M}
 
 include l h₀ w
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem evaluated : Paper.Row (b.scopeData r) (b.Special r k) (Construction.count k.xs k.s k.z) :=
   l.row k h₀ (w.full k a)
 

@@ -17,7 +17,10 @@ open Counting.Continuation
 open scoped TensorProduct
 
 namespace Langlands
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] {xs : DualPart} {s : Kind}
     {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
     {P : WallProduct} {q : Standards P} {e : EvaluationData q}
 
@@ -47,7 +50,7 @@ theorem image (x : L.model.U) : e.first (p.gl x) = P.b.irr (p.label x) := by
   rw [p.effective,p.multiplicity,Module.Basis.repr_self,PacketWeight.atom]
   simp [Finsupp.single_apply]
 
-omit [LocalAssumptions D] in
+omit hATranslation hAFiltration hAFamilies hACartans hVogan in
 theorem factor : b.Factor p.label := p.detector.factors
 
 theorem injective : Function.Injective p.label := (b.first p.factor).injective

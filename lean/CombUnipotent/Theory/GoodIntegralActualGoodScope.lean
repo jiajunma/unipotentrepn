@@ -12,20 +12,8 @@ open DualPart Orbit Orbit.MYD Counting Counting.BlockSigns Construction _root_.I
 open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
-attribute [local instance] SiegelRegistered.assumptions
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
-
-/-- For the original group list only the enveloping algebra assertion remains. -/
-theorem basic_iff :
-    LocalAssumptions (core (basic b)) ↔ (∀ s z v, TypeAPacket.Duflo (b s z v).R) := by
-  constructor
-  · exact fun a s z v ↦ a.duflo _ (AlgebraAt.group s z v)
-  intro u
-  refine {vacant with duflo := ?_}
-  intro R _ _ hR
-  cases hR with
-  | group s z v => exact u s z v
 
 variable (k : Parameter) (w : WallAt b hAtlas k)
 
@@ -45,14 +33,17 @@ abbrev Cycles := CycleDataAt (onWall b hAtlas k w) hAtlas (differential b hAtlas
 
 variable (c : Cycles b hAtlas k w t h)
 
+abbrev wallScope := scope (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h) (actualChoices (onWall b hAtlas k w))
+
+abbrev wallFamilies := familyList (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h) (actualChoices (onWall b hAtlas k w)) c
+
 def inputs := combinedList (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h) c
 
 theorem domains :
-    (inputs b hAtlas k w t h c).siegel = ∅ ∧
     (inputs b hAtlas k w t h c).parabolics = ∅ ∧
     (∀ S, (inputs b hAtlas k w t h c).inductionFrames S = ∅) ∧
     (inputs b hAtlas k w t h c).packets = (wallList b hAtlas k w).packets ∧
     (inputs b hAtlas k w t h c).restrictions = (wallList b hAtlas k w).restrictions :=
-  ⟨rfl,rfl,fun _ ↦ rfl,rfl,rfl⟩
+  ⟨rfl,fun _ ↦ rfl,rfl,rfl⟩
 
 end BMSZ.Theory.GoodIntegral.Actual.GoodRows

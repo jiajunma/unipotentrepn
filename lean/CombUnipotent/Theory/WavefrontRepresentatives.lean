@@ -27,7 +27,8 @@ inductive Provenance (D : LocalData) (J : ParabolicModel) : Prop where
   | registered (reg : J ∈ D.parabolics)
   | proved (sv : J.SchmidVilonen) (ind : J.Barbasch)
 
-theorem Provenance.comparisons {D : LocalData} [LocalAssumptions D] {J : ParabolicModel}
+theorem Provenance.comparisons {D : LocalData} [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+    [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)] {J : ParabolicModel}
     (t : Provenance D J) : J.SchmidVilonen ∧ J.Barbasch := by
   cases t with
   | registered reg => exact ParabolicModel.comparisons reg
@@ -46,7 +47,8 @@ theorem Represented.self {S : Sections A} {T : Sections U}
     Represented Z u D S.τ T.τ :=
   ⟨S,T,p,.registered reg,.refl _,.refl _⟩
 
-theorem Represented.comparisons [LocalAssumptions D] (q : Represented Z u D π ρ) :
+theorem Represented.comparisons [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+    [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)] (q : Represented Z u D π ρ) :
     ∃ p : Pair Z u π ρ, (model Z u p).SchmidVilonen ∧ (model Z u p).Barbasch := by
   obtain ⟨S,T,p,reg,a,b⟩ := q
   obtain ⟨sv,hi⟩ := reg.comparisons

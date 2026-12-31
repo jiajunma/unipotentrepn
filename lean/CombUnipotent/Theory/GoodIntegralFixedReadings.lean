@@ -52,7 +52,8 @@ def ReadingsAt (X : Smooth (L.obj p.tail)) : Prop :=
       (∃ w, (assignment t ys).has Y.τ w ∧ MYD.forget w = c) ∧ ReadsAll t ys Y.τ c
 
 set_option maxHeartbeats 2600000 in
-theorem FixedCells.readings [LocalAssumptions D] (g : FixedCells m u)
+theorem FixedCells.readings [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+    [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)] (g : FixedCells m u)
     (a : Once m (nativeFactors m u)) (z : Covers L)
     (v : (L.obj p.tail).cycles = lines (z p.tail) (SquareRoot.orbit p.tail))
     {X : Smooth (L.obj p.tail)} (hx : W.Earlier C L p.tail X) :

@@ -13,7 +13,15 @@ open Construction
 open Analysis.SectionTen.InductionStep Analysis.Positive Analysis.Symplectic
 open scoped ComplexConjugate
 
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)] {xs : DualPart} {s : Kind}
   {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T}
 
 theorem bad_nil (o : OrbitInput xs (root s)) : bad xs s = [] := by
@@ -45,7 +53,7 @@ def no_bad (h : DualOrbit xs (root s)) (o : OrbitInput xs (root s)) (z : Signs) 
 
 /-- The alternatives have disjoint hypotheses. In particular one
 does not have to supply an induction model on an excluded signature. -/
-structure PacketInput (D : LocalData) [LocalAssumptions D] (C : Charts T)
+structure PacketInput (D : LocalData) [Fact (LocalData.CliffordOn D)] (C : Charts T)
     (h : DualOrbit xs (root s)) (z : Signs) : Prop where
   outside : ¬Fits xs s z → Whole D (C.Unip xs s z) xs s z
   pure : Fits xs s z → OrbitInput xs (root s) → Full D (C.Unip xs s z) xs s z

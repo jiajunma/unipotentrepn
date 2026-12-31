@@ -10,7 +10,10 @@ open Analysis (Kind)
 open DualPart Orbit Counting Counting.BlockSigns
 open scoped Classical
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)]
     {s : Kind} {xs : DualPart} {h : DualOrbit xs (root s)}
     {L : A.Linear} {B R S : Type}
 
@@ -24,7 +27,7 @@ structure BadModel (D : LocalData) (h : DualOrbit xs (root s)) (L : A.Linear) : 
 namespace BadModel
 variable (m : BadModel D h L)
 
-omit [LocalAssumptions D] in
+omit hATranslation hAFiltration hAFamilies hACartans hVogan in
 include m in
 theorem source :
     A.Paint L.quaternionic (diagram L.rows L.sorted) = Bad.PAP (badDiagram h) s := by
@@ -56,7 +59,7 @@ theorem first {small : L.model.U → B} (hf : m.Factor small) :
   · exact Or.inl hq
   right
   refine ⟨_,M.target,SplitX.parameter h,v,M.X,SplitX.parameter_injective h,
-    LocalAssumptions.splitVogan M hM,?_⟩
+    LocalData.splitVogan M hM,?_⟩
   intro x
   obtain ⟨u,rfl⟩ := (A.Linear.thm_2_12 m.member).2 x
   rw [m.gl_apply,hv u]

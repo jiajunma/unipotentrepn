@@ -19,7 +19,8 @@ open UnitaryLift (ShortExact)
 open CharacterSpace
 
 namespace Langlands
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)] {xs : DualPart} {s : Kind}
     {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
     {G : Type} [Group G] {I : Type}
 
@@ -50,6 +51,7 @@ theorem on_basis (a i : C.Unip xs s z) :
   rw [χ,t.read.coefficient b hx h,Finsupp.single_apply]
   simp only [eq_comm (a := i)]
 
+omit hCharacterIndependent in
 theorem twisted_read (δ : T.G s z →* ℂ) (hc : ∀ Y ∈ t.X.cw, twist δ Y ∈ t.X.cw)
     {a b : T.A} (ha : a ∈ T.cw s z) (hb : b ∈ T.cw s z)
     (m : Action.Match (twist δ (T.rep s z a)) (T.rep s z b)) (i : C.Unip xs s z) :

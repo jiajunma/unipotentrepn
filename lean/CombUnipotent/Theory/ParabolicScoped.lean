@@ -1,4 +1,4 @@
-import CombUnipotent.LocalAssumptions
+import CombUnipotent.LocalData
 
 /-! # Proposition 9.5 for the local models and its specialization to the marked algorithm -/
 
@@ -9,7 +9,8 @@ open Module Orbit ClassicalSpace Analysis SYD Moment.Signed Cayley.KS
 open scoped Classical
 
 namespace ParabolicModel
-variable {D : LocalData} [LocalAssumptions D] {J : ParabolicModel}
+variable {D : LocalData} [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)] {J : ParabolicModel}
   (h : J ∈ D.parabolics) (hk : 0 < finrank ℂ J.P) (hc : second J.xs ≤ finrank ℂ J.P)
   {e : J.Levi} (he : J.restriction e ∈ J.source.bounded)
 

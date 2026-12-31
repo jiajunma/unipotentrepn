@@ -31,7 +31,10 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
 variable {k : Cases (L.obj p).sig.kind (p.program (L.labels p) (L.labels p.tail) hd).orbit}
   (u : m.Z.family.Coordinates k)
 
-variable [LocalAssumptions D]
+variable [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
+
     (a : (L.obj p.tail).toClassicalGroup.CoverData)
     (e : (L.obj p.tail).cycles = lines a (SquareRoot.orbit p.tail))
     (hv : GoodDirections.Full (L.obj p.tail).toClassicalGroup (L.obj p.tail).dirs)
@@ -47,15 +50,17 @@ def CharacterInputs : Prop :=
       WavefrontEquation (d.parabolic m.Z u (prior_reading (k := k) m a hx e)) ∧
       ∀ ψ, u.frame.native.Natural ψ → ∃ j, Nonempty (VectorSection u ψ X.π (d.Y j))
 
+omit hInducedSupport in
 theorem LeviSources.characters (l : LeviSources m u a e) : CharacterInputs m u a e := by
   intro h
   obtain ⟨X,hx,ι,d,reg,v⟩ := l h
-  exact ⟨X,hx,ι,d,LocalAssumptions.schmidVilonen _ reg,
-    ((comparisons_iff _).mp (LocalAssumptions.wavefrontInduction _ reg)).2,v⟩
+  exact ⟨X,hx,ι,d,hSchmidVilonen.out _ reg,
+    ((comparisons_iff _).mp (hWavefrontInduction.out _ reg)).2,v⟩
 
+omit hSchmidVilonen hWavefrontInduction in
 include hv hc in
 set_option maxHeartbeats 1800000 in
-theorem CharacterInputs.once (hr : Compared m u)
+theorem CharacterInputs.once
     (l : CharacterInputs m u a e) (z : Covers L)
     (s : (L.obj p).sig.kind = .Cstar → SupportSources m u) : Once m (nativeFactors m u) := by
   intro h
@@ -71,6 +76,6 @@ theorem CharacterInputs.once (hr : Compared m u)
     let Q := p.program (L.labels p) (L.labels p.tail) hd
     have hb := (g.identify v w q hq).matrix m.Z u
     exact FullBound.of_matrix m.Z u Q.setup hb
-  exact FullBound.vector m u a e hv hc hx.series hr hn (P.natural j) w
+  exact FullBound.vector m u a e hv hc hx.series hn (P.natural j) w
 
 end BMSZ.Theory.GoodIntegral

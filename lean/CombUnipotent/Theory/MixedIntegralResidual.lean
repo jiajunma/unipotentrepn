@@ -27,8 +27,17 @@ open GoodIntegral
 
 namespace GoodSiegel.Data
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered} (m : Data b r)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn D)] {M : Models}
+  {b : Catalog D M} {r : M.Registered}
+  (m : Data b r)
 
 open MixedParameter MeasureTheory
 
@@ -48,6 +57,7 @@ def residualMetric {i : Smaller k} (W : m.ResidualIntegral i p) :
     MixedIntegral.Metric (MixedParameter.Direct.LeviAction (p := p) m.realized i) :=
   ⟨W.form,W.continuous,W.definite,W.invariant⟩
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 set_option maxHeartbeats 800000 in
 theorem residual_integral (i : Smaller k) (p : Flag (enlarged b) k) :
     ∃ W : m.ResidualIntegral i p,
@@ -56,6 +66,7 @@ theorem residual_integral (i : Smaller k) (p : Flag (enlarged b) k) :
     (MixedParameter.Lift.same _)
   exact ⟨W,hW.plan.symm ▸ m.integral_cycles,hW⟩
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 set_option maxHeartbeats 1100000 in
 theorem induced_integral (e : Action.Match Y (H.target m.realized x)) (hY : Y.Simple) :
     ∃ W : m.ResidualIntegral x.2 p,

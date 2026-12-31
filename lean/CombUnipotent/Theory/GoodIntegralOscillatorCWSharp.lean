@@ -17,7 +17,6 @@ namespace OscillatorChoice.Rallis
 attribute [local instance] model_poly polynormable_quotient first_quotient
   StarExact.full_smul StarExact.full_t2 dk_compact dk_count dk_right dk_finite dk_open
 
-
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open StarExact.IntegralTests
 open ClassicalGroup.Family Analysis.OpenCell.Compact Diagonal.Forms
@@ -56,7 +55,8 @@ theorem exact_length (w : P.Rallis) (b : Bounds P) (i : Characters P.s) (r : ℕ
 
 end Sharp
 
-variable {D : LocalData} [LocalAssumptions D] (P : SiegelProblem)
+variable {D : LocalData}
+    [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)] (P : SiegelProblem)
 
 theorem sharp_all (j : characters P.R ∈ D.characters P.R.G)
     (i : Characters P.s) (r : ℕ) :

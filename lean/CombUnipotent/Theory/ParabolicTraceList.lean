@@ -1,4 +1,4 @@
-import CombUnipotent.LocalAssumptions
+import CombUnipotent.LocalData
 import CombUnipotent.Theory.ParabolicTraceRealization
 
 /-! # Removing normalized character identities from an arbitrary local list -/
@@ -33,20 +33,17 @@ def onGroups : LocalData :=
 theorem no_trace (M G : Type) [_root_.Group M] [_root_.Group G] :
     (onGroups E r).traceModels M G = ∅ := rfl
 
-theorem onGroups_iff : LocalAssumptions (onGroups E r) ↔
-    LocalAssumptions (erase E) ∧ ∀ Q, Used E r Q → Q.Valid := by
+theorem onGroups_iff : LocalData.RegularTraceOn (onGroups E r) ↔
+    LocalData.RegularTraceOn E ∧ ∀ Q, Used E r Q → Q.Valid := by
   constructor
   · intro a
-    exact ⟨{a with regularTrace := fun Q h ↦ a.regularTrace Q (.inl h)},
-      fun Q h ↦ a.regularTrace Q (.inr h)⟩
-  rintro ⟨a,h⟩
-  exact {a with regularTrace := fun Q e ↦ Or.elim e (a.regularTrace Q) (h Q)}
+    exact ⟨fun Q h ↦ a Q (.inl h), fun Q h ↦ a Q (.inr h)⟩
+  rintro ⟨a,h⟩ Q e
+  exact Or.elim e (a Q) (h Q)
 
-theorem recover (a : LocalAssumptions (onGroups E r)) : LocalAssumptions E where
-  __ := a
-  regularTrace Q h := a.regularTrace Q (.inl h)
-  normalizedTrace p hp := (r p hp).formula fun Q e ↦
-    a.regularTrace Q (.inr (.model p hp Q e))
+theorem recover (a : LocalData.RegularTraceOn (onGroups E r)) :
+    LocalData.NormalizedTraceOn E :=
+  fun p hp ↦ (r p hp).formula fun Q e ↦ a Q (.inr (.model p hp Q e))
 
 /-- For empty trace domains the replacement adds no assumptions. -/
 theorem unchanged (h : ∀ M G : Type, ∀ [_root_.Group M] [_root_.Group G],

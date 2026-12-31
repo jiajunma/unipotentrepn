@@ -26,7 +26,25 @@ open GoodIntegral
 
 namespace GoodSiegel
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn D)] {M : Models}
   {b : Catalog D M} {r : M.Registered} (m : Data b r)
 
 namespace Row
@@ -35,6 +53,8 @@ variable {m} {xs : DualPart} {s : Kind} {z : Signs}
 
 variable (hz : Counting.Form xs s z)
 
+omit hNormalizedCenter hInducedSupport hATranslation hAFiltration hAFamilies hACartans hVogan
+  hLinearModels hCharacterIndependent hCharacterAdditive hNormalizedTrace in
 theorem same_set : v.special = Special b q hz := by
   cases v with
   | good k _ => exact good_special b r k
@@ -56,12 +76,16 @@ def differential (q : DualOrbit xs (root s)) (hz : Counting.Form xs s z)
     (group b q hz).R →ₐ[ℂ] Module.End ℂ Y.V :=
   ((a s z (valid q hz)).derived Y hY).choose
 
-omit [LocalAssumptions D] in
+omit hCharacterAction hPrimitive hNormalizedCenter hInducedSupport hClifford hRegularCharacters
+  hFamilyOrder hGeometricCut hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels
+  hCharacterIndependent hCharacterAdditive hNormalizedTrace hSmoothVectors in
 theorem compatible (q : DualOrbit xs (root s)) (hz : Counting.Form xs s z) :
     InductionStep.Compatible (group b q hz).dirs (action b q hz Y) (differential q hz a hY) :=
   ((a s z (valid q hz)).derived Y hY).choose_spec
 
-omit [LocalAssumptions D] in
+omit hCharacterAction hPrimitive hNormalizedCenter hInducedSupport hClifford hRegularCharacters
+  hFamilyOrder hGeometricCut hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels
+  hCharacterIndependent hCharacterAdditive hNormalizedTrace hSmoothVectors in
 theorem unique {δ : (group b q hz).R →ₐ[ℂ] Module.End ℂ Y.V}
     (hδ : InductionStep.Compatible (group b q hz).dirs (action b q hz Y) δ) :
     δ = differential q hz a hY := by
@@ -69,6 +93,9 @@ theorem unique {δ : (group b q hz).R →ₐ[ℂ] Module.End ℂ Y.V}
   have : SeparatingDual ℂ Y.V := Moment.separating
   exact hδ.unique (compatible hY a q hz)
 
+omit hCharacterAction hPrimitive hNormalizedCenter hInducedSupport hClifford hRegularCharacters
+  hFamilyOrder hGeometricCut hATranslation hAFiltration hAFamilies hACartans hVogan hLinearModels
+  hCharacterIndependent hCharacterAdditive hNormalizedTrace hSmoothVectors in
 theorem special_iff (q : DualOrbit xs (root s)) (hz : Counting.Form xs s z) :
     Special b q hz Y ↔ Y.Simple ∧
       Genuine (group b q hz).base.native.defining (action b q hz Y) ∧

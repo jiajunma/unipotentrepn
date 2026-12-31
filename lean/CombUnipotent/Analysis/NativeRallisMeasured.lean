@@ -58,7 +58,7 @@ theorem marked_doubling (a : markedSource P π v) (w : ParabolicTransfer P π σ
 namespace Rows
 
 variable {s : Kind} {xs : DualPart} {q : Signs} {A U R : ClassicalGroup}
-  (Z : Rows s xs q A U R) [LocalAssumptions Z.support]
+  (Z : Rows s xs q A U R) [Fact (LocalData.CharacterIndependentOn Z.support)]
 
 theorem doubling_outputs :
     let P := Z.normalizedProblem

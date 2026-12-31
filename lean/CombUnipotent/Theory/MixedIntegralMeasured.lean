@@ -29,8 +29,17 @@ open GoodIntegral
 
 namespace GoodSiegel.Data
 
-variable {D : LocalData} [LocalAssumptions D] {M : Models}
-  {b : Catalog D M} {r : M.Registered} (m : Data b r)
+attribute [local instance] GoodCharacter.expanded_character GoodPrimitive.expanded_primitive
+
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn D)] {M : Models}
+  {b : Catalog D M} {r : M.Registered}
+  (m : Data b r)
 
 open MixedParameter MeasureTheory
 
@@ -55,6 +64,7 @@ def MeasuredInduction (Y : Action (M.G k.s k.z)) : Prop :=
         let φ := H.integrand m.realized x e (m.residualMetric W) z t
         Integrable φ Measure.haar ∧ Q.form.B z t = ∫ g, φ g ∂Measure.haar
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 set_option maxHeartbeats 1200000 in
 theorem measured_iff :
     m.MeasuredInduction H x Y ↔ m.InducedHaar H x Y := by
@@ -66,11 +76,13 @@ theorem measured_iff :
     m.sampled_gram H x e W Q (fun z t ↦ (hq z t).2),
     H.compact_integrals m.realized x e _ Q (fun z t ↦ (hq z t).2),hq⟩
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem measured_induction (hy : Y.Simple) :
     m.MeasuredInduction H x Y ↔
       Nonempty (Action.Match (H.action (H.input m.realized x)) Y) :=
   (m.measured_iff H x).trans (m.induced_iff H x hy)
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem measured_unitary (h : m.MeasuredInduction H x Y) : UnitaryLift.Unitarizable Y :=
   m.from_haar H x ((m.measured_iff H x).mp h)
 

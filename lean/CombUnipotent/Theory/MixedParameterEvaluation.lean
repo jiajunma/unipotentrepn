@@ -50,12 +50,15 @@ theorem Evaluated.connected (h : Evaluated D k U i) : Connected D U k.xs k.s k.z
   exact ⟨_,he,⟨Equiv.refl _⟩,e.partition,e.kind,e.signs,rfl⟩
 
 section
-variable [LocalAssumptions D] {M : Models} (b : Catalog D M)
+variable [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)] {M : Models} (b : Catalog D M)
   (r : M.Registered) (f : Key → Bool)
 
 def Opposite (k : Key) : Prop := Exceptional k.xs k.s →
   Evaluated (scope b r) k ((charts b r (opposite f)).Unip k.xs k.s k.z) .II
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem opposite_second (o : Opposite b r f k) : Second b r f k (scope b r) :=
   fun he ↦ (o he).connected
 

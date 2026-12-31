@@ -17,7 +17,18 @@ open Analysis.SectionTen TypeAPacket
 
 namespace Central.Parameters
 
-variable {D : LocalData} [LocalAssumptions D] {S : Stage} {s : Kind} {z : Signs}
+variable {D : LocalData} [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)] {S : Stage} {s : Kind} {z : Signs}
     {T : Tower} {C : Charts T} {u : Position C S s z} {h : DualOrbit S.rows (root s)}
     {P : Parameters D S} {H : Type} [Group H] {B : P.F.Action H}
     {K : TwoSidedIdeal S.R}
@@ -34,7 +45,7 @@ theorem classification :
     Nonempty (Induced h z ≃ (u.packet K).U) ∧
       Construction.count? S.rows s z = some (Nat.card (u.packet K).U) ∧
         ∀ x : (u.packet K).U, Unitarizable ((u.packet K).rep x) :=
-  (c.full A m hk).classification r g m
+  (c.full A h m.quaternionic hk).classification r g m
 
 theorem action_form {cw : Set (BMSZ.Theory.Action (T.G s z))}
     (atlas : ∀ X ∈ cw, X.Simple → ∃ a ∈ T.cw s z,

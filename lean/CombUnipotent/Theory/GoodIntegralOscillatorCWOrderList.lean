@@ -43,15 +43,13 @@ def orderTraces : Prop :=
   ∀ R (r : R ∈ D.principalGroups) A, Admitted R A → A.Simple →
     TraceDistribution (R := R) (classical (χ R r)) A
 
-theorem order_restrict (a : LocalAssumptions (orderList D χ)) (h : orderTraces D χ) :
-    LocalAssumptions (onAmbients D) := by
+theorem order_restrict (a : LocalData.CharacterIndependentOn (orderList D χ))
+    (h : orderTraces D χ) : LocalData.CharacterIndependentOn (onAmbients D) := by
   apply (onAmbients_iff D).mpr
-  refine ⟨{ a with
-    characterIndependent := fun X e ↦ a.characterIndependent X (.inl e)
-    characterAdditive := fun X e ↦ a.characterAdditive X (.inl e) },?_⟩
+  refine ⟨fun X e ↦ a X (.inl e),?_⟩
   intro R r
   exact ⟨independent_of_order (χ R r) (h R r)
-    (a.characterIndependent _ (.inr (.actual R r))),automatic_additive R⟩
+    (a _ (.inr (.actual R r))),automatic_additive R⟩
 
 end Ordinary
 end CW.Images

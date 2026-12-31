@@ -11,9 +11,8 @@ open Analysis.SectionTen.Moment Analysis.SectionTen.Moment.Cycle.Stabilizer Fami
 open GoodTower GoodParameter
 open scoped Classical ComplexConjugate
 
-variable {D : LocalData} [LocalAssumptions D] {S : Stage}
+variable {D : LocalData} {S : Stage}
   (P : Central.Parameters D S) (A : P.Action)
-
 
 variable (X : Smooth S)
 
@@ -29,7 +28,6 @@ theorem smooth [IsNoetherianRing S.R]
   have := Analysis.OpenCell.frechet_baire X.E
   exact annihilates P A X.compat hi hz hu hl
 
-omit [LocalAssumptions D] in
 theorem dense (hc : @CompleteSpace X.E (IsTopologicalAddGroup.rightUniformSpace _)) :
     algebraicAnn S.native.K.subtype X.π X.d = (Annihilator.ideal X.d : Set S.R) := by
   have : CompactSpace S.native.K := S.native.compact

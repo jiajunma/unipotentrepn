@@ -31,7 +31,9 @@ variable {H L I R : Type} [Group H] [Group L] [Fintype I]
   (r : WavefrontRow.Pair Z u (restriction p τ) ρ)
   (z : ZeroSection (Z.phase k).source r.L B)
 
-variable [IsTopologicalAddGroup Y] {D : LocalData} [LocalAssumptions D]
+variable [IsTopologicalAddGroup Y] {D : LocalData}
+    [hFamilySchmidVilonen : Fact (LocalData.FamilySchmidVilonenOn D)]
+  [hTopWavefront : Fact (LocalData.TopWavefrontOn D)]
   (h : Setup s xs q)
   (w : (assignment (Z.phase k).source (DualPart.momentDescent xs (q.1+q.2))).has
     (restriction p τ) v)

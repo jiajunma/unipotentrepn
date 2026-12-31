@@ -32,7 +32,9 @@ variable {H L I R : Type} [Group H] [Group L] [Fintype I]
   (r : WavefrontRow.Pair Z u (restriction p τ) ρ)
   (z : ZeroSection (Z.phase k).source r.L B)
 
-variable [IsTopologicalAddGroup Y] {D : LocalData} [LocalAssumptions D]
+variable [IsTopologicalAddGroup Y] {D : LocalData}
+    [hFamilySchmidVilonen : Fact (LocalData.FamilySchmidVilonenOn D)]
+  [hTopWavefront : Fact (LocalData.TopWavefrontOn D)]
   (h : Setup s xs q)
   (w : (assignment (Z.phase k).source (DualPart.momentDescent xs (q.1+q.2))).has
     (restriction p τ) v)
@@ -63,8 +65,8 @@ def real_cycles : Weak.RealCycles Z u (restriction p τ) ρ := by
     (ranges u h).1 (h.good.descent h.part).parity (Weak.dimensions u h)
     (fun _ ↦ Weak.middle_skew u) (Weak.forgets _ _ w) z.good hi r.right
   rw [u.split.rank] at hu
-  refine WavefrontRow.of_split Z u r h w (LocalAssumptions.familySchmidVilonen _ sv)
-    ?_ (LocalAssumptions.topWavefront _ hw)
+  refine WavefrontRow.of_split Z u r h w (hFamilySchmidVilonen.out _ sv)
+    ?_ (hTopWavefront.out _ hw)
   intro _ _
   exact hu
 

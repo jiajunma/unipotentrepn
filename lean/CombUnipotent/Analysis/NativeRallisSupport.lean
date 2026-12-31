@@ -37,8 +37,6 @@ def scalarPairs : Set GoodCoinvariant.Pair :=
 def support (_Z : Rows s xs q A U R) : LocalData :=
   Ordinary.support {R}
 
-theorem no_siegel : Z.support.siegel = ∅ := rfl
-
 theorem upper_mem (i : Cases s xs) : Z.upper i ∈ Z.scalarPairs := .inl ⟨i,rfl⟩
 
 theorem lower_mem (hc : s = .Cstar) (j : Lower xs) (h : 0 < (LowerFamily.group j).sig.dim) :
@@ -56,9 +54,9 @@ theorem support_closed (Q : GoodCoinvariant.Pair) (e : Q ∈ Z.scalarPairs) : Q.
 
 /-- The only registered input concerns ordinary characters on the large group. -/
 theorem support_iff :
-    LocalAssumptions Z.support ↔ (Ordinary.characters R).Independent := by
+    Fact (LocalData.CharacterIndependentOn Z.support) ↔ (Ordinary.characters R).Independent := by
   constructor
-  · exact fun a ↦ a.characterIndependent _ Z.characters_mem
+  · exact fun a ↦ a.out _ Z.characters_mem
   intro hi
   exact (Ordinary.support_iff {R}).mpr (by rintro T (rfl : T = R); exact hi)
 
@@ -71,7 +69,7 @@ theorem lower_scope : LowerPairs Z.normalizedProblem ⊆ Z.scalarPairs :=
   Set.subset_union_right
 
 section
-variable [a : LocalAssumptions Z.support]
+variable [a : Fact (LocalData.CharacterIndependentOn Z.support)]
 include a
 
 theorem decomposition : Z.normalizedProblem.Rallis :=

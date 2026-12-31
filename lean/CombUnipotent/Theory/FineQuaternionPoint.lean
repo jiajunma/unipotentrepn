@@ -15,10 +15,14 @@ open Analysis (Kind)
 open Construction Analysis.SectionTen.InductionStep
 open Counting.Continuation Langlands CharacterSpace
 open Counting Counting.BlockSigns
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)] {xs : DualPart} {s : Kind}
     {h : DualOrbit xs (root s)} {L : A.Linear} (b : BadModel D h L)
     (hq : quaternionic s = true)
 
+omit hVogan hLinearModels in
 include b hq in
 theorem count : Nat.card L.model.U = 1 := by
   rw [A.Linear.count_eq b.member,Nat.card_congr (Equiv.cast b.source)]
@@ -28,9 +32,11 @@ theorem count : Nat.card L.model.U = 1 := by
 
 def point : L.model.U := (Nat.card_eq_one_iff_unique.mp (count b hq)).2.some
 
+omit hVogan hLinearModels in
 theorem point_eq (x : L.model.U) : x = point b hq :=
   (singleton b.member (b.field.trans hq)).elim _ _
 
+omit hVogan hLinearModels in
 include b hq in
 theorem blocks : GLUnitary.quaternionBlocks L.rows = (bad xs s).map (· / 2) :=
   ((GLUnitary.quaternionic_packet b.member (b.field.trans hq)).mp

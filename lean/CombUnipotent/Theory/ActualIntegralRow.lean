@@ -34,7 +34,7 @@ theorem actual_uppers (ht : AmbientTests F) (hr : FixedReadings F)
     (fixed_readings F hr) hc hp w.pair A.order
 
 include eb in
-theorem actual_theory [LocalAssumptions D] (reg : RegisteredRow D t)
+theorem actual_theory [hPrimitive : Fact (LocalData.PrimitiveOn D)] (reg : RegisteredRow D t)
     (c : t.Twists (p.program s u hd)) {w : Witness X}
     (m : t.Ambient (p.program s u hd) w) (hq : RowFrame.Quotients t) :
     Nonempty t.Theory := by
@@ -51,7 +51,8 @@ theorem actual_theory [LocalAssumptions D] (reg : RegisteredRow D t)
 include ea eb in
 /-- The initial cycle computation supplies the filtration before
 the induction argument asks for the theory of the selected lift. -/
-theorem actual_row [LocalAssumptions D] (hs : background S ∈ D.cycleStages)
+theorem actual_row [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+    [hPrimitive : Fact (LocalData.PrimitiveOn D)] (hs : background S ∈ D.cycleStages)
     (ha : background A ∈ D.cycleStages) (reg : RegisteredRow D t)
     (c : t.Characters p) (he : t.Selected (p.program s u hd) F)
     (ht : AmbientTests F) (hr : FixedReadings F) (prev : Series p.tail X)

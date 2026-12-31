@@ -8,19 +8,19 @@
   \uses{prop:gi_oscillator_models,thm:gi_oscillator_rows,thm:hw_catalog}
   Fix a catalog $b$ of real groups with Lie algebra coordinates
   and the weak differentiability of the smooth categories.
-  Assume that for every valid signature pullback in its chart
-  identifies the atlas with the Casselman--Wallach category.
+  Supply the chart comparison with the specified smooth actions
+  for each valid signature.
   For each valid pair of signatures use the oscillator of
   Proposition~\ref{prop:gi_oscillator_models}. The comparison of
   Theorem~\ref{thm:hw_catalog} then supplies real coordinates.
   The chart at each valid signature gives the series of its
   representatives by Lemma~\ref{lem:hw_smooth_chart}.
-  Leave the lists of marked globalizations, orbit tests,
-  full lifts and Siegel problems empty. The enveloping algebras
-  and all other entries of the original list are unchanged.
+  Leave marked stages, orbit tests and full lifts for the
+  chosen rows of the second list. Retain the other entries
+  and the same algebra coordinates on the defining space.
 \end{definition}
 
-These models specify the tower and its marked stages. Replacing a membership proof in this construction keeps
+These models specify the tower and its marked stages. Restricting the local list keeps
 the real groups, directions, centers and evaluations fixed.
 In particular the weak differentiability condition and the
 Lie models can be used without further choices.
@@ -29,7 +29,7 @@ Lie models can be used without further choices.
   \label{lem:gi_actual_scope}
   \lean{BMSZ.Theory.GoodIntegral.Actual.Index, BMSZ.Theory.GoodIntegral.Actual.Flag, BMSZ.Theory.GoodIntegral.Actual.Choices, BMSZ.Theory.GoodIntegral.Actual.Flag.positive, BMSZ.Theory.GoodIntegral.Actual.Flag.normalized, BMSZ.Theory.GoodIntegral.Actual.Flag.problem}
   \lean{BMSZ.Theory.GoodIntegral.Actual.placeOnTower, BMSZ.Theory.GoodIntegral.Actual.row, BMSZ.Theory.GoodIntegral.Actual.comp, BMSZ.Theory.GoodIntegral.Actual.continuousNeg, BMSZ.Theory.GoodIntegral.Actual.orbit, BMSZ.Theory.GoodIntegral.Actual.full}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.OrbitAt, BMSZ.Theory.GoodIntegral.Actual.TransferAt, BMSZ.Theory.GoodIntegral.Actual.scope, BMSZ.Theory.GoodIntegral.Actual.siegel_iff, BMSZ.Theory.GoodIntegral.Actual.parabolics, BMSZ.Theory.GoodIntegral.Actual.matrixCenter, BMSZ.Theory.GoodIntegral.Actual.scoped_at, BMSZ.Theory.GoodIntegral.Actual.base, BMSZ.Theory.GoodIntegral.Actual.normalized_problem, BMSZ.Theory.GoodIntegral.Actual.comparison}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.OrbitAt, BMSZ.Theory.GoodIntegral.Actual.TransferAt, BMSZ.Theory.GoodIntegral.Actual.scope, BMSZ.Theory.GoodIntegral.Actual.parabolics, BMSZ.Theory.GoodIntegral.Actual.matrixCenter, BMSZ.Theory.GoodIntegral.Actual.scoped_at, BMSZ.Theory.GoodIntegral.Actual.base, BMSZ.Theory.GoodIntegral.Actual.normalized_problem, BMSZ.Theory.GoodIntegral.Actual.Flag.native_rallis}
   \leanok
   \uses{def:gi_actual,prop:sg_registered_compared,thm:gi_normalized,thm:st_indexed_center,thm:st_matrix_row}
   Assume the local results on the first list. For each nonempty
@@ -38,19 +38,15 @@ Lie models can be used without further choices.
   family. The following additions suffice for the registrations
   of the tower.
   \begin{enumerate}
-    \item Take the marked stages for smooth globalization.
+    \item Supply the required smooth vectors on the marked stages.
     \item For primitive ideals take the orbit frame computed
       from the Lie model at each selected row.
     \item Index each full lift by the series at its source.
       This list records the choice of oscillator.
-    \item For the Rallis decomposition take the normalized
-      scalar sections constructed on each selected flag,
-      deleting the $C^*$ problems of size two.
   \end{enumerate}
-  The list of parabolic comparisons is unchanged. At a deleted
-  problem it suffices to give the compact-finite models with
-  the Harish-Chandra properties of
-  Theorem~\ref{thm:sg_fourier_rallis}.
+  The list of parabolic comparisons is unchanged. The same
+  doubled flag gives the required Siegel comparison in every
+  case.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -65,22 +61,20 @@ Lie models can be used without further choices.
   identifies their indexed centers with the full invariants. The
   selected entry supplies its two vacuum lines, so
   Theorem~\ref{thm:st_matrix_row} applies. The orbit tests in the frame
-  are those in the second list. The normalized Siegel problem
-  obtained from this lift is exactly the one used for the fourth
-  list. Apply Proposition~\ref{prop:sg_registered_compared} on
-  the chosen flag, using the compact-finite models precisely
-  in the exceptional case.
+  are those in the second list. Apply
+  Proposition~\ref{prop:sg_registered_compared} on the chosen
+  flag with its normalized factors. This includes the lower
+  signature of size zero at the $C^*$ endpoint.
 \end{proof}
 
 \begin{proposition}[The fixed tower]
   \label{prop:gi_actual_fixed}
-  \lean{BMSZ.Theory.GoodIntegral.Actual.change, BMSZ.Theory.GoodIntegral.Actual.changed, BMSZ.Theory.GoodIntegral.Actual.rebase, BMSZ.Theory.GoodIntegral.Actual.listed, BMSZ.Theory.GoodIntegral.Actual.output, BMSZ.Theory.GoodIntegral.Actual.model, BMSZ.Theory.GoodIntegral.Actual.stages}
+  \lean{BMSZ.Theory.GoodIntegral.Actual.change, BMSZ.Theory.GoodIntegral.Actual.changed, BMSZ.Theory.GoodIntegral.Actual.rebase, BMSZ.Theory.GoodParameter.Catalog.stage_matrix, BMSZ.Theory.GoodIntegral.Actual.output, BMSZ.Theory.GoodIntegral.Actual.model, BMSZ.Theory.GoodIntegral.Actual.stages}
   \lean{BMSZ.Theory.GoodIntegral.Actual.Comparisons, BMSZ.Theory.GoodIntegral.Actual.fixed, BMSZ.Theory.GoodIntegral.Actual.integrals}
   \leanok
   \uses{lem:gi_actual_scope,thm:wfh_induced,thm:gi_quotient_cells}
   Assume the local results on the two lists of
-  Lemma~\ref{lem:gi_actual_scope}. Supply the compact-finite
-  models in the exceptional case. On one strict predecessor
+  Lemma~\ref{lem:gi_actual_scope}. On one strict predecessor
   per flag, when such a history exists, supply the target
   comparisons of Theorem~\ref{thm:wfh_induced} for every
   natural character. Then the single and doubled integrals

@@ -29,7 +29,10 @@ variable {T : Tower} {C : Charts T} {A : Atlas T} {W : Tensors T}
 
 variable {X Y : Smooth (L.obj p.tail)}
 
-variable [LocalAssumptions D] (r : m.problem P ∈ D.siegel)
+variable [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)]
+  [hSchmidVilonen : Fact (LocalData.SchmidVilonenOn D)]
+  [hWavefrontInduction : Fact (LocalData.WavefrontInductionOn D)]
   (a : (L.obj p.tail).toClassicalGroup.CoverData)
   (e : (L.obj p.tail).cycles = lines a (SquareRoot.orbit p.tail))
   (hv : GoodDirections.Full (L.obj p.tail).toClassicalGroup (L.obj p.tail).dirs)
@@ -42,7 +45,7 @@ No particular result at the current row is required. -/
 def Once : Prop :=
   (∃ X, Prefix W C L p.tail X) → ∃ X, Prefix W C L p.tail X ∧ Agreement m P X
 
-omit [LocalAssumptions D] in
+omit hCharacterAction hPrimitive hSchmidVilonen hWavefrontInduction in
 theorem Once.of_sections (q : (∃ X, Prefix W C L p.tail X) →
     ∃ X, Prefix W C L p.tail X ∧ ∀ j, ∃ L₀ Y, Section D m.Z X P.chart (P.ψ j) L₀ Y) :
     Once m P := by
@@ -50,25 +53,25 @@ theorem Once.of_sections (q : (∃ X, Prefix W C L p.tail X) →
   obtain ⟨X,hX,g⟩ := q h
   exact ⟨X,hX,agreement_of_sections m P hX.series g⟩
 
-omit [LocalAssumptions D] in
+omit hCharacterAction hPrimitive hSchmidVilonen hWavefrontInduction in
 theorem Once.at_prefix (q : Once m P) (u : Covers L) (hx : Prefix W C L p.tail X) :
     Agreement m P X := by
   obtain ⟨Y,hy,g⟩ := q ⟨X,hx⟩
   exact g.aligned m P u hy hx
 
-include r e hv hc ez
+include e hv hc ez
 
 theorem Once.advance (q : Once m P) (u : Covers L) (hx : Prefix W C L p.tail X)
     (g : ChartsAt m P X) :
     IntegralStep (L.labels p) (L.labels p.tail) hd m.Z.family (rowLift m X) ∧
       Prefix W C L p (rowLift m X).rep :=
-  g.integrals m P r a e hv hc z ez (q.at_prefix m P u hx) hx
+  g.integrals m P a e hv hc z ez (q.at_prefix m P u hx) hx
 
 theorem Once.registered (q : Once m P) (u : Covers L)
     (v : RegisteredPlan (W.bind C D) L) (g : ChartsAt m P (v.plan.rep p.tail)) :
     IntegralStep (L.labels p) (L.labels p.tail) hd m.Z.family (rowLift m (v.plan.rep p.tail)) ∧
       Equivalent (rowLift m (v.plan.rep p.tail)).rep (v.plan.rep p) := by
-  obtain ⟨j,hj⟩ := q.advance m P r a e hv hc z ez u (Prefix.registered v p.tail) g
+  obtain ⟨j,hj⟩ := q.advance m P a e hv hc z ez u (Prefix.registered v p.tail) g
   exact ⟨j,Prefix.unique b u hj (Prefix.registered v p)⟩
 
 end BMSZ.Theory.WavefrontRow

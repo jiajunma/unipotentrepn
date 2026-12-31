@@ -17,7 +17,8 @@ open scoped ComplexConjugate
 open _root_.ILS FinalTwist MeasureTheory
 open Analysis.StarExact Analysis.QuotientDual Topology
 
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)] {xs : DualPart} {s : Kind}
   {h : DualOrbit xs (root s)} {z : Signs} {T : Tower} {C : Charts T} {L : A.Linear}
 
 /-- The parabolic and all smooth inductions on it. The linear factor
@@ -81,13 +82,13 @@ theorem size (S : Stage) : Form S.rows S.sig.kind S.signs := by
   cases e : S.sig.kind <;> simp only [e,root,orbitDim,Kind.shift,add_zero] at h ⊢ <;>
     first | exact_mod_cast h | exact neg h
 
-omit [LocalAssumptions D] in
+omit hNormalizedCenter hInducedSupport in
 include b in
 theorem valid : Form xs s z := by
   have h := size b.S
   rwa [b.rows,b.pos.kind,b.pos.sign] at h
 
-omit [LocalAssumptions D] in
+omit hNormalizedCenter hInducedSupport in
 include b in
 theorem fits : Fits xs s z := by
   have hsig : b.S.space.gradingSignature = z := b.S.native.matched.signature.trans b.pos.sign
@@ -95,23 +96,24 @@ theorem fits : Fits xs s z := by
   rw [b.dim,b.bad.rows,hsig] at he
   exact he
 
+omit hInducedSupport in
 theorem center (d : b.Registered) : b.ambient.LeviCharacter := by
   intro a
-  have H := LocalAssumptions.normalizedCenter _ (d a)
+  have H := hNormalizedCenter.out _ (d a)
   change Infinitesimal (b.block.reg _ (b.cw a)).d b.S.center.incl
     (b.S.center.eval (Center.point (L.rows.flatMap Neutral.spectrum) ++
       Center.point (Neutral.values (good xs s)))) at H
   rw [b.bad.rows] at H
   exact H
 
-omit [LocalAssumptions D] in
+omit hNormalizedCenter hInducedSupport in
 theorem residual : b.iso.adapted.space.gradingSignature = reduced xs s z := by
   have hsig : b.S.space.gradingSignature = z := b.S.native.matched.signature.trans b.pos.sign
   rw [b.iso.signature,b.dim,b.bad.rows] at hsig
   refine Eq.trans ?_ (congrArg (reduced xs s) hsig)
   simp [reduced,TypeA.residual,nb]
 
-omit [LocalAssumptions D] in
+omit hNormalizedCenter hInducedSupport in
 theorem cycleDomain (a : L.model.U × C.Residual xs s z) : (b.frame a).CycleDomain :=
   (b.frame a).cycleDomain b.cover b.cycles (b.block.reg _ (b.cw a)).complete
     (b.sections a).realize.2
@@ -120,7 +122,7 @@ theorem tested (d : b.Registered) : b.ambient.Tested := by
   have hz := b.valid
   intro a
   refine ⟨(b.sections a).realize.2,b.ambient.central (b.center d) a,?_⟩
-  refine (b.frame a).bounded ?_ ?_ (LocalAssumptions.inducedSupport _ (d a))
+  refine (b.frame a).bounded ?_ ?_ (hInducedSupport.out _ (d a))
     (b.cycleDomain a) ?_ ?_ ?_
   · rwa [b.rows,b.pos.kind]
   · rwa [b.rows,b.pos.kind,b.pos.sign]

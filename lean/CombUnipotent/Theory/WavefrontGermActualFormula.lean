@@ -15,8 +15,7 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-variable [LocalAssumptions (core D)]
-  (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
+variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
   (c : CharacterCycles b hAtlas t h F)
 open WavefrontRow.Incidence.Germs
@@ -40,7 +39,8 @@ theorem induced_formula (tr : CompactTraces b hAtlas t h F w)
 theorem family_of_traces (tr : CompactTraces b hAtlas t h F w)
     (sv : ∀ R ∈ germSet b hAtlas t h F c w, R.J.SchmidVilonen)
     (ordinary : ∀ R ∈ germSet b hAtlas t h F c w, R.Ordinary) :
-    LocalAssumptions (familyList b hAtlas t h F c) :=
+    LocalData.FamilySchmidVilonenOn (familyList b hAtlas t h F c) ∧
+    LocalData.TopWavefrontOn (familyList b hAtlas t h F c) :=
   family_of_germs b hAtlas t h F c w sv ordinary (induced_formula b hAtlas t h F c w tr)
 
 end BMSZ.Theory.GoodIntegral.Actual

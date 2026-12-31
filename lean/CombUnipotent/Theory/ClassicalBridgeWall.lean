@@ -28,7 +28,6 @@ open DualPart Orbit Orbit.MYD Counting Counting.BlockSigns Construction _root_.I
 open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
-attribute [local instance] SiegelRegistered.assumptions
 
 open GoodRows
 
@@ -44,44 +43,41 @@ def residual :=
 
 theorem residual_domains :
     let E := residual b hAtlas k w t h c v
-    E.packets = ∅ ∧ E.restrictions = ∅ ∧ E.siegel = ∅ ∧ E.parabolics = ∅ ∧
+    E.packets = ∅ ∧ E.restrictions = ∅ ∧ E.parabolics = ∅ ∧
     E.scalarSeries = ∅ ∧ E.principalGroups = ∅ ∧
     (∀ G : Type, ∀ [_root_.Group G], E.characters G = ∅) :=
-  ⟨rfl,rfl,rfl,rfl,rfl,rfl,fun _ _ ↦ rfl⟩
-
-variable (a : LocalAssumptions (residual b hAtlas k w t h c v))
-
-include a in
-/-- Recover the hypotheses needed to form the actual wall before
-asking for any information about its connected translation problem. -/
-theorem initial : LocalAssumptions (core (basic b)) := by
-  exact (basic_iff b).mpr fun s z u ↦ a.duflo _ (AlgebraAt.group s z u)
+  ⟨rfl,rfl,rfl,rfl,rfl,fun _ _ ↦ rfl⟩
 
 def onEvaluation {U : Type} (e : BoundaryData k U) : Prop :=
   WallSource e.packet ∧ ∀ R ∈ e.indexTwo, R.CliffordTheory
 
-variable (j : letI := initial b hAtlas k w t h c v a
-              onEvaluation k w.evaluation)
+variable (j : onEvaluation k w.evaluation)
 
 include j in
-theorem restore_wall : LocalAssumptions (requests b hAtlas k w t h c v) := by
+theorem restore_wall : WallTheorems b hAtlas k w := by
   obtain ⟨hc,hf,hg⟩ := j.1.rules
-  refine {a with clifford := ?_,regularCharacters := ?_,familyOrder := ?_,geometricCut := ?_}
-  · rintro R ⟨_,hR⟩
-    exact j.2 R hR
-  · rintro _ ⟨_,rfl⟩
-    exact hc
-  · rintro _ ⟨_,rfl⟩
-    exact hf
-  · rintro _ ⟨_,rfl⟩
-    exact hg
+  exact ⟨hc,hf,hg,j.2⟩
 
-variable (r : ∀ R ∈ (regularInputs b hAtlas k w t h c v).principalGroups, Ordinary R)
+variable [hPrimitive : Fact (LocalData.PrimitiveOn (wallScope b hAtlas k w t h))]
+  [hSmoothVectors : Fact (LocalData.SmoothVectorsOn (wallScope b hAtlas k w t h))]
+  [hFamilySchmidVilonen : Fact (LocalData.FamilySchmidVilonenOn (wallFamilies b hAtlas k w t h c))]
+  [hAsymptotics : Fact (LocalData.AsymptoticsOn (regularInputs b hAtlas k w t h c v))]
+  [hRegularTrace : Fact (LocalData.RegularTraceOn (regularInputs b hAtlas k w t h c v))]
 
 theorem theorem_2_1_wall :
-    ConclusionAt (onWall b hAtlas k w) hAtlas (differential b hAtlas k w t) (weak b hAtlas k w h) c k
-      (z := recoverRegular b hAtlas k w t h c v (recover_regular b hAtlas k w t h c v
-        (restore_wall b hAtlas k w t h c v a j) r)) :=
-  theorem_2_1 b hAtlas k w t h c v (restore_wall b hAtlas k w t h c v a j) r
+    let rules := (wall_iff b hAtlas k w).mpr (restore_wall b hAtlas k w j)
+    let _ : Fact (LocalData.RegularCharactersOn (wallList b hAtlas k w)) := ⟨rules.1⟩
+    let _ : Fact (LocalData.FamilyOrderOn (wallList b hAtlas k w)) := ⟨rules.2.1⟩
+    let _ : Fact (LocalData.GeometricCutOn (wallList b hAtlas k w)) := ⟨rules.2.2.1⟩
+    let _ : Fact (LocalData.CliffordOn (wallList b hAtlas k w)) := ⟨rules.2.2.2⟩
+    let _ := recoverRegular b hAtlas k w t h c v
+    WallConclusion b hAtlas k w t h c := by
+  let rules := (wall_iff b hAtlas k w).mpr (restore_wall b hAtlas k w j)
+  let _ : Fact (LocalData.RegularCharactersOn (wallList b hAtlas k w)) := ⟨rules.1⟩
+  let _ : Fact (LocalData.FamilyOrderOn (wallList b hAtlas k w)) := ⟨rules.2.1⟩
+  let _ : Fact (LocalData.GeometricCutOn (wallList b hAtlas k w)) := ⟨rules.2.2.1⟩
+  let _ : Fact (LocalData.CliffordOn (wallList b hAtlas k w)) := ⟨rules.2.2.2⟩
+  let _ := recoverRegular b hAtlas k w t h c v
+  exact theorem_2_1 b hAtlas k w t h c v
 
 end BMSZ.Theory.GoodIntegral.Actual.ClassicalBridge

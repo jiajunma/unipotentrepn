@@ -17,7 +17,6 @@ namespace OscillatorChoice.Rallis
 attribute [local instance] model_poly polynormable_quotient first_quotient
   StarExact.full_smul StarExact.full_t2 dk_compact dk_count dk_right dk_finite dk_open
 
-
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open StarExact.IntegralTests
 open ClassicalGroup.Family Analysis.OpenCell.Compact Diagonal.Forms
@@ -47,22 +46,19 @@ theorem support_characters (h : R ∈ S) :
     characters R ∈ (support S).characters R.G := TestSpaces.actual R h
 
 theorem support_iff :
-    LocalAssumptions (support S) ↔ ∀ R ∈ S, (characters R).Independent := by
+    Fact (LocalData.CharacterIndependentOn (support S)) ↔ ∀ R ∈ S, (characters R).Independent := by
   constructor
-  · intro a R h
-    exact a.characterIndependent _ (support_characters S h)
+  · exact fun a R h ↦ a.out _ (support_characters S h)
   intro h
-  have a : LocalAssumptions {} := by constructor <;> simp
-  refine {a with characterIndependent := ?_, characterAdditive := ?_}
-  · intro G _ X hX
-    cases hX with
-    | actual R hR => exact h R hR
+  constructor
   intro G _ X hX
   cases hX with
-  | actual R _ => exact automatic_additive R
+  | actual R hR => exact h R hR
 
-theorem support_of_families {D : LocalData} [LocalAssumptions D]
-    (h : ∀ R ∈ S, finiteFamilies D R) : LocalAssumptions (support S) :=
+theorem support_of_families {D : LocalData}
+    [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+    [hRegularTrace : Fact (LocalData.RegularTraceOn D)]
+    (h : ∀ R ∈ S, finiteFamilies D R) : Fact (LocalData.CharacterIndependentOn (support S)) :=
   (support_iff S).mpr fun R hR ↦ independent_of_families (h R hR)
 
 end Ordinary

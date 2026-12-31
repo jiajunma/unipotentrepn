@@ -17,7 +17,6 @@ namespace OscillatorChoice.Rallis
 attribute [local instance] model_poly polynormable_quotient first_quotient
   StarExact.full_smul StarExact.full_t2 dk_compact dk_count dk_right dk_finite dk_open
 
-
 open Analysis.SectionTen.Moment.Cycle.Stabilizer FamilyBounds
 open StarExact.IntegralTests
 open ClassicalGroup.Family Analysis.OpenCell.Compact Diagonal.Forms
@@ -40,7 +39,8 @@ theorem independent (χ : Distribution R)
   intro I π a s e
   exact independent_on π a s e (classical χ) (fun i ↦ ⟨a i,h _ (a i) (s i)⟩) hi
 
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hRegularTrace : Fact (LocalData.RegularTraceOn D)]
 
 /-- Only the finitely many simple modules occurring in a putative
 linear relation must be covered by a common ordinary test space. -/
@@ -60,8 +60,8 @@ theorem independent_of_families (h : finiteFamilies D R) :
   apply independent_on ψ (fun i ↦ a i) (fun i ↦ s i)
     (fun i j u he ↦ Subtype.ext (e i j u he)) X
   · exact fun i ↦ ⟨(q _ (Set.mem_range_self i)).1,
-      LocalAssumptions.regularTrace _ (q _ (Set.mem_range_self i)).2⟩
-  exact LocalAssumptions.characterIndependent _ hX
+      hRegularTrace.out _ (q _ (Set.mem_range_self i)).2⟩
+  exact hCharacterIndependent.out _ hX
 
 theorem from_ordinary (X : ClassicalTests R.G) (h : X.space ∈ D.characters R.G)
     (g : ∀ A, Admitted R A → A.Simple → A ∈ X.cw ∧ model X A ∈ D.regularModels) :

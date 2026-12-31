@@ -12,7 +12,6 @@ open DualPart Orbit Orbit.MYD Counting Counting.BlockSigns Construction _root_.I
 open GoodTower GoodCoinvariant GoodParameter GoodDifferential GoodOscillator
 open Directional WavefrontRow
 open scoped Classical ComplexConjugate
-attribute [local instance] SiegelRegistered.assumptions
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
@@ -21,67 +20,40 @@ variable (k : Parameter) (w : WallAt b hAtlas k)
 /-- Add one evaluation and, precisely in the disconnected case, a
 single Clifford datum. There are no general induction hypotheses. -/
 def wallList : LocalData :=
-  { basic b with
-    packets := {p | ∃ a : LocalAssumptions (core (basic b)), p = (@w a).evaluation.packet}
-    restrictions := {r | ∃ a : LocalAssumptions (core (basic b)),
-      r ∈ (@w a).evaluation.indexTwo} }
+  { packets := {w.evaluation.packet}
+    restrictions := w.evaluation.indexTwo }
 
 def onWall : Catalog (wallList b hAtlas k w) M :=
-  change b (E := wallList b hAtlas k w) (fun s z v ↦ AlgebraAt.group s z v)
+  change b (wallList b hAtlas k w)
 
-theorem forget_wall (z : LocalAssumptions (core (wallList b hAtlas k w))) :
-    LocalAssumptions (core (basic b)) where
-  __ := z
-  clifford := vacant.clifford
-  regularCharacters := vacant.regularCharacters
-  familyOrder := vacant.familyOrder
-  geometricCut := vacant.geometricCut
+theorem packets_eq :
+    (wallList b hAtlas k w).packets = {w.evaluation.packet} := rfl
 
-theorem packets_eq [a : LocalAssumptions (core (basic b))] :
-    (wallList b hAtlas k w).packets = {w.evaluation.packet} := by
-  ext p
-  exact ⟨fun ⟨_,e⟩ ↦ e,fun e ↦ ⟨a,e⟩⟩
-
-theorem restrictions_eq [a : LocalAssumptions (core (basic b))] :
-    (wallList b hAtlas k w).restrictions = w.evaluation.indexTwo := by
-  ext r
-  exact ⟨fun ⟨_,e⟩ ↦ e,fun e ↦ ⟨a,e⟩⟩
-
-variable [a : LocalAssumptions (core (wallList b hAtlas k w))]
+theorem restrictions_eq :
+    (wallList b hAtlas k w).restrictions = w.evaluation.indexTwo := rfl
 
 /-- The new classical inputs at the wall consist of three results
 on the specified connected problem and the restriction theorem. -/
-def WallTheorems [LocalAssumptions (core (basic b))] : Prop :=
+def WallTheorems : Prop :=
   let P := w.evaluation.packet
   P.RegularCharacters ∧ P.FamilyOrder ∧ P.GeometricCut ∧
     ∀ R ∈ w.evaluation.indexTwo, R.CliffordTheory
 
-omit a in
 theorem wall_iff :
-    LocalAssumptions (core (wallList b hAtlas k w)) ↔
-      ∃ a : LocalAssumptions (core (basic b)), letI := a; WallTheorems b hAtlas k w := by
+    LocalData.RegularCharactersOn (wallList b hAtlas k w) ∧
+    LocalData.FamilyOrderOn (wallList b hAtlas k w) ∧
+    LocalData.GeometricCutOn (wallList b hAtlas k w) ∧
+    LocalData.CliffordOn (wallList b hAtlas k w) ↔ WallTheorems b hAtlas k w := by
   constructor
-  · intro v
-    let z := forget_wall b hAtlas k w v
-    have hp : w.evaluation.packet ∈ (core (wallList b hAtlas k w)).packets := ⟨z,rfl⟩
-    exact ⟨z,v.regularCharacters _ hp,v.familyOrder _ hp,v.geometricCut _ hp,
-      fun R hR ↦ v.clifford R ⟨z,hR⟩⟩
-  rintro ⟨z,u⟩
-  let _ := z
-  refine {z with clifford := ?_,regularCharacters := ?_,familyOrder := ?_,geometricCut := ?_}
-  · rintro R ⟨_,hR⟩
-    exact u.2.2.2 R hR
-  · rintro _ ⟨_,rfl⟩
-    exact u.1
-  · rintro _ ⟨_,rfl⟩
-    exact u.2.1
-  · rintro _ ⟨_,rfl⟩
-    exact u.2.2.1
+  · exact fun v ↦ ⟨v.1 _ rfl, v.2.1 _ rfl, v.2.2.1 _ rfl, v.2.2.2⟩
+  rintro ⟨a,b,c,d⟩
+  exact ⟨fun _ e ↦ (show _ = w.evaluation.packet from e).symm ▸ a,
+         fun _ e ↦ (show _ = w.evaluation.packet from e).symm ▸ b,
+         fun _ e ↦ (show _ = w.evaluation.packet from e).symm ▸ c, d⟩
 
 theorem at_wall :
     (forms (onWall b hAtlas k w)).Wall (registered (onWall b hAtlas k w) hAtlas) k := by
-  let z := forget_wall b hAtlas k w a
-  exact ⟨w.cut,w.geometry,w.evaluation.problems (core (wallList b hAtlas k w)) ⟨z,rfl⟩
-    (fun _ hr ↦ ⟨z,hr⟩)⟩
+  exact ⟨w.cut,w.geometry,w.evaluation.problems (core (wallList b hAtlas k w)) rfl
+    (fun _ hr ↦ hr)⟩
 
 end BMSZ.Theory.GoodIntegral.Actual.GoodRows

@@ -17,9 +17,11 @@ open Langlands (pull)
 open UnitaryLift (ShortExact)
 
 namespace CharacterSpace
-variable {D : LocalData} [LocalAssumptions D] {G H : Type} [Group G] [Group H]
+variable {D : LocalData} [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)] {G H : Type} [Group G] [Group H]
     {X : CharacterSpace G} {I : Type}
 
+omit hCharacterAdditive in
 theorem simple_match (hx : X ∈ D.characters G)
     {U V : Action G} (hu : U ∈ X.cw) (hv : V ∈ X.cw)
     (su : U.Simple) (sv : V.Simple) (h : X.trace U = X.trace V) :
@@ -38,7 +40,7 @@ theorem simple_match (hx : X ∈ D.characters G)
       exact ((show e (V.act g (e.symm v)) = U.act g (e (e.symm v)) from
         he g (e.symm v)).trans (by rw [e.apply_symm_apply])).symm
     · rfl
-  have hi := LocalAssumptions.characterIndependent X hx Bool p
+  have hi := hCharacterIndependent.out X hx Bool p
     (by rintro (_|_);exact hu;exact hv) (by rintro (_|_);exact su;exact sv) sep
   exact Bool.false_ne_true (hi.injective (a₁ := false) (a₂ := true) h)
 

@@ -218,7 +218,7 @@ def command(revision, n, info=None):
         "Offline planning draft only. Do not start workers, edit the source tree or contact GitHub.",
         "Use the published JAMS article and Counting v4 with the project corrections. Preserve all hypotheses.",
         "A conditional deduction, a declaration, a model input and a verified proof have different scopes.",
-        "Check LocalAssumptions, the blueprint and the paper index. Keep each issue open until all claims are covered.",
+        "Check the explicit mathematical inputs, the blueprint and the paper index. Keep each issue open until all claims are covered.",
     ]
     if n:
         base = f"{REPO}/blob/{revision}/lean/blueprint/papers"

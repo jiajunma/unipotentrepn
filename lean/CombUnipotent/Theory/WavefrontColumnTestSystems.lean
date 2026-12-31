@@ -37,7 +37,6 @@ theorem ClassicalSystem.convention (w : ClassicalSystem u) :
 end BMSZ.Theory.WavefrontRow.Incidence.Germs.Column
 end
 
-
 noncomputable section
 
 namespace BMSZ.Theory.GoodIntegral.Actual
@@ -51,8 +50,7 @@ open scoped Classical ComplexConjugate
 
 variable {D : LocalData} {M : Models} (b : Catalog D M) (hAtlas : OscillatorChoice.SmoothAtlas b)
 
-variable [LocalAssumptions (core D)]
-  (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
+variable (t : LieModels b) (h : ∀ s z v, WeakCategory (b s z v))
   (F : Choices (forms b).stages)
 open WavefrontRow.Incidence.Germs
 open WavefrontRow.Incidence.Germs.Column

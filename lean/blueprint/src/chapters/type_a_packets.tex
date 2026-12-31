@@ -7,6 +7,7 @@
   \label{def:ap_scope}
   \lean{BMSZ.Theory.A.Model, BMSZ.Theory.A.Model.Slice, BMSZ.Theory.A.Model.OnTop, BMSZ.Theory.A.Model.Filtration, BMSZ.Theory.A.Model.Translation, BMSZ.Theory.A.Model.FamiliesA, BMSZ.Theory.A.Model.Witness, BMSZ.Theory.A.Model.combine, BMSZ.Theory.A.Model.Witness.cells, BMSZ.Theory.A.Model.Witness.evaluation, BMSZ.Theory.A.Model.Witness.basal, BMSZ.Theory.A.Model.Witness.coefficient}
   \lean{BMSZ.Theory.A.Paint, BMSZ.Theory.A.Linear, BMSZ.Theory.A.Linear.Cartans, BMSZ.Theory.A.Linear.Vogan, BMSZ.Theory.A.Unitary, BMSZ.Theory.A.Unitary.Cartans, BMSZ.Theory.A.Unitary.TopCells, BMSZ.Theory.A.Unitary.wavefront, BMSZ.Theory.A.Problem, BMSZ.Theory.A.Problem.OnModel, BMSZ.Theory.A.Problem.Cartans}
+  \lean{BMSZ.LocalData.ATranslationOn, BMSZ.LocalData.AFiltrationOn, BMSZ.LocalData.AFamiliesOn, BMSZ.LocalData.ACartansOn, BMSZ.LocalData.VoganOn, BMSZ.LocalData.TopCellsOn}
   \leanok
   \uses{def:packet_scope, prop:am_charts, prop:am_unique}
   Fix the real group, partition, irreducible classes, coherent module,
@@ -17,21 +18,22 @@
   closure maps.
 \end{definition}
 
-The following fields of \texttt{LocalAssumptions} apply only to the
-declared problems in \texttt{LocalData.typeA}.
+The following hypotheses apply separately to the problems selected
+by \texttt{LocalData.typeA}. Each hypothesis requires a proof for
+each applicable problem.
 \begin{itemize}
-  \item \texttt{aTranslation} supplies the wall equations and the
+  \item \texttt{ATranslationOn} supplies the wall equations and the
   basis behaviour for this evaluation and lift.
-  \item \texttt{aFiltration} supplies the subquotient matrices in
+  \item \texttt{AFiltrationOn} supplies the subquotient matrices in
   the full module and in the associated variety slice.
-  \item \texttt{aFamilies} supplies classical two-sided family data
+  \item \texttt{AFamiliesOn} supplies classical two-sided family data
   and paired weak dual witnesses.
-  \item \texttt{aCartans} supplies the factor charts, standard
+  \item \texttt{ACartansOn} supplies the factor charts, standard
   characters and gluing data. In the excluded unitary range it
   supplies the empty parameter set.
-  \item \texttt{vogan} gives the injectivity used after Proposition
+  \item \texttt{VoganOn} gives the injectivity used after Proposition
   7.4 for linear groups.
-  \item \texttt{topCells} is the good-parity cell and orbit input
+  \item \texttt{TopCellsOn} is the good-parity cell and orbit input
   of Theorem~\ref{thm:am_wavefront}.
 \end{itemize}
 

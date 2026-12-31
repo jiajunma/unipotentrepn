@@ -17,13 +17,16 @@ open Analysis.SectionTen TypeAPacket GoodUnitary.Fair
 open UnitaryLift TypeA
 
 namespace Paper
-variable {D : LocalData} [LocalAssumptions D]
+variable {D : LocalData} [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hWeaklyFair : Fact (LocalData.WeaklyFairOn D)]
 
+omit hWeaklyFair in
 theorem linear {L : A.Linear} {F : Linear.Family L} (B : Linear.Segments F)
     (c : A.Problem.linear L ∈ D.typeA) :
     Row D (F.frame.Special (plain _) L.rows) (Nat.card (Linear.Paint L)) :=
-  .linear B (LocalAssumptions.aFiltration _ c) (LocalAssumptions.aFamilies _ c)
-    (LocalAssumptions.aCartans _ c)
+  .linear B (hAFiltration.out _ c) (hAFamilies.out _ c)
+    (hACartans.out _ c)
 
 /-- Only the ordinary weakly fair theorem is needed from the unitary
 register. In particular the register used for the recursion in §12.2
@@ -36,7 +39,7 @@ theorem unitary {C : UnitaryFamily} {cv : Bool} {pq : Signs}
     (a : (C.frame (cv,pq)).Atlas (C.M.rep (cv,pq)))
     (d : (C.frame (cv,pq)).Differentiated) :
     Row D ((C.frame (cv,pq)).Special (C.deck (cv,pq)) xs) (unitaryCount cv xs pq) :=
-  .unitary k (LocalAssumptions.weaklyFair _ f) (E.counting c) a d
+  .unitary k (hWeaklyFair.out _ f) (E.counting c) a d
 
 end Paper
 

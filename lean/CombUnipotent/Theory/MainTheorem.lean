@@ -57,16 +57,31 @@ structure UnitaryInput (D : LocalData) (C : Data) {xs : DualPart} {cv : Bool} {p
     Nonempty (GoodUnitary.Registered D C xs cv pq)
 
 namespace UnitaryInput
-variable {D : LocalData} [LocalAssumptions D] {C : Data}
+variable {D : LocalData} [hUnitaryFair : Fact (LocalData.UnitaryFairOn D)]
+  [hCharacterAction : Fact (LocalData.CharacterActionOn D)]
+  [hPrimitive : Fact (LocalData.PrimitiveOn D)] [hClifford : Fact (LocalData.CliffordOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hTopCells : Fact (LocalData.TopCellsOn D)] [hLands : Fact (LocalData.LandsOn D)]
+  [hBarbasch : Fact (LocalData.BarbaschOn D)] {C : Data}
   {xs : DualPart} {cv : Bool} {pq : Signs} {hs : xs.SortedGE}
   {P : A.Unitary hs cv pq} (h : UnitaryInput D C P)
 include h
 
+omit hUnitaryFair hCharacterAction hPrimitive hClifford hRegularCharacters hFamilyOrder
+  hGeometricCut hVogan hLinearModels hTopCells hLands hBarbasch in
 theorem cardinal : Nat.card (C.Packet (cv,pq) xs) = unitaryCount cv xs pq :=
   (Nat.card_congr h.same.some).symm.trans (A.Unitary.count_eq h.connected)
 
+omit hCharacterAction hPrimitive hClifford hRegularCharacters hFamilyOrder hGeometricCut hVogan
+  hLinearModels in
 theorem positive (x : C.Packet (cv,pq) xs) : Unitarizable (C.M.rep (cv,pq) x.val) := by
-  refine GoodUnitary.direct (LocalAssumptions.unitaryStandard C h.family) hs P.positive ?_ ?_ x
+  refine GoodUnitary.direct (UnitaryLift.Data.standard_of_models (hUnitaryFair.out C h.family)) hs P.positive ?_ ?_ x
   · intro hn
     rw [← h.cardinal]
     have := Finite.of_equiv _ h.same.some
@@ -83,7 +98,7 @@ end UnitaryInput
 the two linear and the two unitary groups. The six remaining families
 are distinguished by Kind. Each count expression is indexed by the
 same orbit and real form as the packet. -/
-inductive Table21 (D : LocalData) [LocalAssumptions D] : UnipotentPacket → Option ℕ → Prop where
+inductive Table21 (D : LocalData) : UnipotentPacket → Option ℕ → Prop where
   | linear {L : A.Linear} (F : GLUnitary.Family L)
       (hL : A.Problem.linear L ∈ D.typeA) (hF : F ∈ D.linearFamilies L) :
       Table21 D (.generalLinear F) (some (Nat.card (A.Paint L.quaternionic
@@ -91,17 +106,36 @@ inductive Table21 (D : LocalData) [LocalAssumptions D] : UnipotentPacket → Opt
   | unitary {C : Data} {xs : DualPart} {cv : Bool} {pq : Signs} {hs : xs.SortedGE}
       {P : A.Unitary hs cv pq} (e : UnitaryInput D C P) :
       Table21 D (.unitary C xs cv pq) (some (unitaryCount cv xs pq))
-  | other {T : Tower} {C : Charts T} {xs : DualPart} {s : Kind} {z : Signs}
+  | other [Fact (LocalData.CharacterActionOn D)] [Fact (LocalData.PrimitiveOn D)]
+      [Fact (LocalData.CliffordOn D)] {T : Tower} {C : Charts T} {xs : DualPart} {s : Kind} {z : Signs}
       {h : DualOrbit xs (root s)} (g : ConstructionModel D C) (e : PacketInput D C h z) :
       Table21 D (.other C xs s z) (Construction.count? xs s z)
 
 /-- The verification target, using the definition of unitarizability.
 Keep it separate from the expanded conclusion below. -/
 def Table21.UnitarityStatement : Prop :=
-  ∀ {D : LocalData} [LocalAssumptions D] {P : UnipotentPacket} {n : Option ℕ},
+  ∀ {D : LocalData} [Fact (LocalData.UnitaryFairOn D)]
+  [Fact (LocalData.RegularCharactersOn D)]
+  [Fact (LocalData.FamilyOrderOn D)]
+  [Fact (LocalData.GeometricCutOn D)]
+  [Fact (LocalData.ATranslationOn D)]
+  [Fact (LocalData.AFiltrationOn D)]
+  [Fact (LocalData.AFamiliesOn D)] [Fact (LocalData.ACartansOn D)]
+  [Fact (LocalData.VoganOn D)] [Fact (LocalData.LinearModelsOn D)]
+  [Fact (LocalData.TopCellsOn D)] [Fact (LocalData.LandsOn D)]
+  [Fact (LocalData.BarbaschOn D)] {P : UnipotentPacket} {n : Option ℕ},
     Table21 D P n → ∀ a : P.U, UnitaryLift.Unitarizable (P.rep a)
 
-variable {D : LocalData} [LocalAssumptions D] {P : UnipotentPacket} {n : Option ℕ}
+variable {D : LocalData} [hUnitaryFair : Fact (LocalData.UnitaryFairOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)] [hLinearModels : Fact (LocalData.LinearModelsOn D)]
+  [hTopCells : Fact (LocalData.TopCellsOn D)] [hLands : Fact (LocalData.LandsOn D)]
+  [hBarbasch : Fact (LocalData.BarbaschOn D)] {P : UnipotentPacket} {n : Option ℕ}
   (d : Table21 D P n)
 include d
 
@@ -118,7 +152,6 @@ theorem theorem_2_1 (a : P.U) :
     ∃ Q : Hermitian (P.rep a).V, Continuous (fun u : (P.rep a).V × (P.rep a).V ↦ Q.B u.1 u.2) ∧
       Q.Definite 1 ⊤ ∧ ∀ (g : P.G) x y, Q.B ((P.rep a).act g x) ((P.rep a).act g y) = Q.B x y :=
   d.count_and_form.2 a
-
 
 example : Table21.UnitarityStatement := @theorem_2_1
 

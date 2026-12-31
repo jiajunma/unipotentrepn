@@ -12,7 +12,18 @@ open Construction Analysis.SectionTen.InductionStep
 open Counting.Continuation CharacterSpace Langlands Orthogonal
 open UnitaryLift (Unitarizable)
 
-variable {D : LocalData} [LocalAssumptions D] {xs : DualPart} {s : Kind}
+variable {D : LocalData} [hNormalizedCenter : Fact (LocalData.NormalizedCenterOn D)]
+  [hInducedSupport : Fact (LocalData.InducedSupportOn D)]
+  [hRegularCharacters : Fact (LocalData.RegularCharactersOn D)]
+  [hFamilyOrder : Fact (LocalData.FamilyOrderOn D)]
+  [hGeometricCut : Fact (LocalData.GeometricCutOn D)]
+  [hATranslation : Fact (LocalData.ATranslationOn D)]
+  [hAFiltration : Fact (LocalData.AFiltrationOn D)]
+  [hAFamilies : Fact (LocalData.AFamiliesOn D)] [hACartans : Fact (LocalData.ACartansOn D)]
+  [hVogan : Fact (LocalData.VoganOn D)]
+  [hCharacterIndependent : Fact (LocalData.CharacterIndependentOn D)]
+  [hCharacterAdditive : Fact (LocalData.CharacterAdditiveOn D)]
+  [hNormalizedTrace : Fact (LocalData.NormalizedTraceOn D)] {xs : DualPart} {s : Kind}
   {h : DualOrbit xs (root s)} {T : Tower} {C : Charts T} {L : A.Linear}
   {P : WallProduct} {q : Standards P} {b : BadModel D h L}
   {G M J : Type} [Group G] [Group M] {r : SmallStandards D q J M G}
@@ -22,7 +33,6 @@ local notation "sig" => BadGroup.sign xs s
 local notation "brows" => BadGroup.rows xs s
 local notation "Classes" => C.Unip brows alt sig
 
-
 namespace Partial
 open Hit
 variable {a : PureSections C b r} (k : Partial a) (len : r.p.target.category.FiniteLength)
@@ -31,6 +41,7 @@ variable {a : PureSections C b r} (k : Partial a) (len : r.p.target.category.Fin
 ordinary representatives, independently of principal-series choices. -/
 def packet : Set P.U := {i | ∃ y, Nonempty (Action.Match (r.bad.π i) (k.Y y))}
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem label (x : L.model.U) (j : P.U) :
     Nonempty (Action.Match (r.bad.π j) (k.Y ((k.hit len) x))) ↔ j = index a len x := by
   refine ⟨fun h ↦ ?_,fun e ↦ e.symm ▸ (k.matched len) x⟩
@@ -66,6 +77,7 @@ to assert the membership of a single ordinary constituent. -/
 def sections : PureSections C b r :=
   { a with packet := k.packet, connected := (k.connected len) }
 
+omit hRegularCharacters hFamilyOrder hGeometricCut in
 theorem trace (x : L.model.U) :
     k.read.trace (T.rep alt sig ((k.hit len) x).val) = r.p.target.trace (r.bad.π (index a len x)) := by
   rw [k.project,← trace_match r.tgt k.read.closed (r.bad.member _) (k.cw _) ((k.matched len) x).some,
