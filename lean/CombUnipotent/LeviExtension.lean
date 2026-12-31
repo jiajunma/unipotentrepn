@@ -1628,3 +1628,4 @@ import CombUnipotent.LeviExtension.PencilBlockFixed
 import CombUnipotent.LeviExtension.PencilBlockSwap
 import CombUnipotent.LeviExtension.PencilBlockSign
 import CombUnipotent.LeviExtension.PencilBlockGrading
+import CombUnipotent.LeviExtension.PencilBlockIdentity
