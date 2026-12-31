@@ -1,0 +1,50 @@
+{
+  "id": "JosephProjectives",
+  "kind": "statement",
+  "source": "Annihilator varieties, projectives",
+  "statement": "Finite sums of projected tensor words on a dominant Verma, also at a singular parameter, are projective and determined up to isomorphism by their classes. Indecomposable summands are determined by their simple heads.",
+  "stmt_deps": [
+    "JosephProjectedTensors"
+  ],
+  "proof_deps": [
+    "JosephDominantProjective",
+    "JosephVermaTensor",
+    "JosephCostandard",
+    "JosephExactProjection"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3–4. Arbitrary weight group Q from roots to full weights for the highest weight case. On the real side use Qι and the admissible finitely generated pair category of the given group with all components and covering kernels.",
+    "issue": 86,
+    "mode": "split",
+    "sources": [
+      "papers/BMSZ_annihilator_varieties.tex",
+      "lean/blueprint/papers/joseph/tests.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in papers/BMSZ_annihilator_varieties.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "The objects are projective by Lemma JosephDominantProjective and tensor\nadjunction. They have Verma filtrations since the tensor\nidentity supplies one for a Verma and projection retains or\nkills each layer.\n\nApply JosephCostandard. Taking maps into $\\nabla(t)$ counts its Verma layers of parameter $t$.\n\nEquality of classes gives equal Verma multiplicities by\ntriangularity. Hence the two projectives have equal Hom dimensions\ninto each dual Verma and therefore into every simple, by exactness\nand triangularity again. For completeness a nonzero indecomposable\nfinite length projective has simple head. Otherwise a projection\nonto a nonempty proper part of its semisimple head lifts to an\nendomorphism. Neither that endomorphism nor its complement can\nbe invertible, contrary to the kernel-image decomposition for a\nlarge power on an indecomposable finite length module. Two such\nprojectives with the same head are isomorphic by lifting the\nidentity in both directions. The composites induce the identity\non the head and are invertible by the same argument. Splitting\noff indecomposables by length induction proves that Hom dimensions\nto simples determine the projective. The simple endomorphism\nrings are $\\mathbb C$ by the highest line. Here the head is the largest semisimple quotient. It is obtained by intersecting the kernels of simple quotients, which reduces to a finite intersection by finite length. For the kernel-image decomposition, the kernels and images of powers stabilize, and the stabilized image maps bijectively to itself. It therefore complements the stabilized kernel.",
+      "uses": [
+        "JosephDominantProjective",
+        "JosephVermaTensor",
+        "JosephCostandard",
+        "JosephExactProjection"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

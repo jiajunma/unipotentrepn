@@ -1,0 +1,66 @@
+{
+  "id": "JosephExactProjection",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/tests.md",
+  "statement": "Allowed words in finite tensors and central projections are exact and preserve the highest weight and pair categories. Tensors respect block shifts. On a fixed exact block a word acts by the image of an idempotent matrix on the whole tensor, uniformly also on arbitrary modules killed by that character.",
+  "stmt_deps": [
+    "JosephProjectedTensors"
+  ],
+  "proof_deps": [
+    "CountingAnalyticTensors",
+    "RealPairLength",
+    "JosephPairPrimitive",
+    "JosephVermaAnnihilator",
+    "JosephVermaTensor",
+    "JosephBlockClasses"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3–4. Arbitrary weight group Q from roots to full weights for the highest weight case. On the real side use Qι and the admissible finitely generated pair category of the given group with all components and covering kernels.",
+    "issue": 38,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/tests.md",
+      "papers/BMSZ_annihilator_varieties.tex"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/tests.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Use words of tensors by finite semisimple modules and projections\nonto generalized central blocks. On the pair side use the integrated\nfactors from T1. All these functors preserve the given categories.\nOn the real side the compact multiplicity of $V$ after tensoring\nis bounded by the multiplicity into the original module from\n$F^*\\otimes V$, which is finite. Finite generation follows by\nmoving a derivative from the old generator to the tensor minus\nthe finite factor. The compact group acts on every projected part\nby innerness. Finite length follows from the compact detector.\nThe centre is scalar on each simple by D7, so the product and\nprojection argument in W3 applies also here. On a simple of\ncentral character $\\chi_\\eta$ the product of the central maximal\nideals of the Verma factors of $F\\otimes M(\\eta)$ kills\n$F\\otimes X$. Indeed all its matrix entries kill $M(\\eta)$\nand thus belong to $U\\ker\\chi_\\eta$ by D6. This proves the\ntensor block rule used for coherent families.",
+      "uses": [
+        "CountingAnalyticTensors",
+        "RealPairLength",
+        "JosephPairPrimitive",
+        "JosephVermaAnnihilator",
+        "JosephVermaTensor",
+        "JosephBlockClasses"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We use the following details about projection. For a finite list\nof characters one can choose a central element separating them\nby avoiding finitely many hyperplanes. Chinese remainders for its\npowers give the projections. In $E\\otimes M$ the product of the\ncentral maximal ideals of its Verma factors kills the whole\nmodule, with repetitions. The same product kills every\n$E\\otimes X$ for $\\mathfrak m_\\lambda X=0$, by the kernel\nassertion applied to its matrix on $M$. For\n$\\mathfrak m_\\lambda^bX=0$, filter by $\\mathfrak m_\\lambda^iX$\nand raise the product to the $b$-th power. This also works for\nmodules of infinite length. It proves that tensoring and projecting\ngive exact functors on the categories with a fixed generalized\ncentral character and some uniform power bound for each object.\nFor a fixed word the argument iterates, including all intermediate\nprojections. These projections are natural for intertwiners.\nIn particular on the exact input block a word is given by an\nidempotent matrix on the total tensor, and all its identities\ncan be tested at $M$.",
+      "uses": [
+        "CountingAnalyticTensors",
+        "RealPairLength",
+        "JosephPairPrimitive",
+        "JosephVermaAnnihilator",
+        "JosephVermaTensor",
+        "JosephBlockClasses"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

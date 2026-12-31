@@ -1,0 +1,58 @@
+{
+  "id": "CountingTheorem41",
+  "kind": "statement",
+  "source": "Counting v4, p. 28, lean/blueprint/papers/joseph/tests.md",
+  "statement": "Counting v4 C-4.1 for full pairs. Evaluation of coherent families on Λ is onto the entire generalized block for every ν∈Λ, and bijective when ν is regular.",
+  "stmt_deps": [
+    "CountingPairClasses",
+    "CountingFamilies"
+  ],
+  "proof_deps": [
+    "JosephVermaTest",
+    "JosephIntegralCoset",
+    "JosephVermaBasis",
+    "JosephExactProjection",
+    "CountingAnalyticTensors",
+    "CountingCoherentProjection"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3–4. Arbitrary weight group Q from roots to full weights for the highest weight case. On the real side use Qι and the admissible finitely generated pair category of the given group with all components and covering kernels.",
+    "issue": 733,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/tests.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=28"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/tests.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For any class $x$ of pairs at $\\nu$, choose $t\\in H$ carrying\n$\\nu$ to a dominant point. In the product of the two class spaces\nspan the pairs\n$$\n       (P[M(t\\nu)],P x)\n$$\nover all words $P$, including the empty word. An integral relation\non first coordinates gives, after separating positive and negative\nmultiplicities, isomorphic projectives by T2 and the projective\ndecomposition. The preceding lifts imply the same relation on\nevery simple in the second category by D7. Exactness implies it\non $x$. Every complex relation is a linear combination of integral\nones by elimination on the finite matrix of simple coefficients,\nusing only the finitely many words in that relation. Thus this span\nis the graph of a map on its first projection. Both the domain\nand the graph are stable under every word, by prefixing the word.\nThe domain contains $[M(t\\nu)]$.\n\nThe average of the Verma family $q\\mapsto[M(tq)]$ over $W_\\nu$\nhas all its values in the domain by the distinct-orbit projection\nargument. Apply the graph map pointwise. It commutes with the\nprojections and tensors, so the resulting family is coherent and\ntakes value $x$ at $\\nu$. If $\\nu$ is regular, injectivity follows\nby applying the same projection argument to the zero subspace\nin the pair category. This gives the two assertions of C-4.1.",
+      "uses": [
+        "JosephVermaTest",
+        "JosephIntegralCoset",
+        "JosephVermaBasis",
+        "JosephExactProjection",
+        "CountingAnalyticTensors",
+        "CountingCoherentProjection"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

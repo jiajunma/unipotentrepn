@@ -1,0 +1,70 @@
+{
+  "id": "JosephAdjoints",
+  "kind": "statement",
+  "source": "Annihilator varieties, adjoints",
+  "statement": "Every prescribed decomposition of a finite sum of P_F M(η) into projected images and every isomorphism of the images lift to functors on the generalized blocks. Adjunction gives the same multiplicities on Q_F, by fixed matrices over U on the exact ν block.",
+  "stmt_deps": [
+    "JosephProjectedTensors"
+  ],
+  "proof_deps": [
+    "JosephExactProjection",
+    "JosephLiftMaps",
+    "JosephVermaAnnihilator",
+    "CountingAnalyticTensors"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3–4. Arbitrary weight group Q from roots to full weights for the highest weight case. On the real side use Qι and the admissible finitely generated pair category of the given group with all components and covering kernels.",
+    "issue": 87,
+    "mode": "split",
+    "sources": [
+      "papers/BMSZ_annihilator_varieties.tex",
+      "lean/blueprint/papers/joseph/tests.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in papers/BMSZ_annihilator_varieties.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $P_F$ be tensor by $F^*$ from the $\\eta$ block and projection\nto the $\\nu$ block. Its right adjoint $Q_F$ is tensor by $F$ and\nprojection back. The idempotent lift\nworks on the categories of modules individually killed by a power\nof the indicated central maximal ideal. It is important that errors\nvanishing on $M(\\eta)$ are initially lifted matrices sandwiched by\nprojections. Their vanishing on every exact input follows from D6,\nor by representing the projections on that block by the common\ncentral polynomials of T2. Sums, composites and the objectwise\nlimits of the idempotent corrections have this same implication\non exact inputs, where the correction is stationary. A natural\ntransformation zero on exact inputs lowers the central filtration\non generalized inputs by naturality for inclusions and projections.\nThis proves the required nilpotence even in the absence of a single\nbound valid for all objects.",
+      "uses": [
+        "JosephExactProjection",
+        "JosephLiftMaps",
+        "JosephVermaAnnihilator",
+        "CountingAnalyticTensors"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the category of modules killed by some power of the indicated\ncentral maximal ideal. Both tensor adjunctions restrict to it\nby the projection argument above. A map at $M(\\eta)$ extends\nby zero on the other summands of the ambient tensors, lifts by\nLemma JosephLiftMaps, and can be sandwiched between the natural\nprojections. The lifted map acts on all generalized inputs.\nAny such natural transformation vanishing at $M(\\eta)$ vanishes\non every exact input. On $X$ killed by $\\mathfrak m_\\eta^b$,\nit carries the part from $\\mathfrak m_\\eta^i X$ into the part\nfrom $\\mathfrak m_\\eta^{i+1} X$ by exactness and naturality.\nProducts of $b$ errors vanish on $X$.\n\nFor a lifted idempotent $p$ replace it by $3p^2-2p^3$.\nThe new defect is divisible by $(p^2-p)^2$, and the correction\nby $p^2-p$. Iteration is eventually constant on every object,\ngiving a natural idempotent. Choose one projector per prototype\nsummand and use its image functor. For a prescribed decomposition\nlift the two inverse isomorphisms between the whole object and\nthe sum of the chosen images, using the corrected projectors.\nTheir composites differ from the identities by errors as above,\nso are invertible by finite geometric series on every object.\nThis proves a functor isomorphism. In particular no simultaneous\nchoice of a complete set of orthogonal lifts is necessary.",
+      "uses": [
+        "JosephExactProjection",
+        "JosephLiftMaps",
+        "JosephVermaAnnihilator",
+        "CountingAnalyticTensors"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Under the adjunction bijection an idempotent of $P_F$ acts on\n$\\operatorname{Hom}(P_F X,Y)$ by precomposition and hence on\n$\\operatorname{Hom}(X,Q_F Y)$ by postcomposition with an\nidempotent of $Q_F$. Taking images gives an adjunction on the\nsummands. Isomorphisms carry over by uniqueness of the adjoint.\nThe maps are equivariant for compact actions. Indeed the unit\nand counit use the finite coevaluation and evaluation and\ncentral projections. Composing these with the original\nequivariant transformation gives the adjoint transformation.\nThis verification applies to all compatible compact actions\nwithout admissibility requirements.\n\nFinally take $A_\\nu=U/U\\mathfrak m_\\nu$ as left input and\nextend the adjoint projector by zero to $F\\otimes A_\\nu$.\nNaturality for right multiplications makes its matrix an element\nof $\\operatorname{Mat}_{\\dim F}(A_\\nu)$. For an arbitrary exact input $Y$ use\nthe homomorphisms $A_\\nu\\to Y$, $a\\mapsto ay$, to identify\nthe action of the same matrix on $F\\otimes Y$. Lift its entries\narbitrarily to $U$. The matrix after evaluation is idempotent on\nevery such input. This proves the required uniformity.",
+      "uses": [
+        "JosephExactProjection",
+        "JosephLiftMaps",
+        "JosephVermaAnnihilator",
+        "CountingAnalyticTensors"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

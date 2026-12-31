@@ -1,0 +1,99 @@
+{
+  "id": "CountingAnalyticTensors",
+  "kind": "statement",
+  "source": "Counting v4, p. 28, lean/blueprint/papers/joseph/tests.md",
+  "statement": "For the connected auxiliary complex group the pulled-back analytic weight group Qι satisfies R ⊆ Qι ⊆ P. Differentiation identifies the finite holomorphic tensor ring with the specified Lie tensor ring. Each required distinct-orbit tensor is available, with the full prescribed compact action.",
+  "stmt_deps": [
+    "CountingPairClasses",
+    "CountingWeightCoset"
+  ],
+  "proof_deps": [
+    "JosephFiniteModules",
+    "JosephOrbitSums",
+    "CasianF2",
+    "ReductiveCompactForm",
+    "JosephAdjointDescent",
+    "RealPairPolar",
+    "ACFA5"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3–4. Arbitrary weight group Q from roots to full weights for the highest weight case. On the real side use Qι and the admissible finitely generated pair category of the given group with all components and covering kernels.",
+    "issue": 733,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/tests.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=28"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/tests.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For the real application let $\\iota:G\\to G_{\\mathbb C}$ be as\nin Counting v4 p. 28. Its complexified derivative is onto with\ncentral kernel. Set $Q=Q_\\iota$. It contains $R$, since root\ncharacters occur in the adjoint action, and is Weyl invariant\nby conjugation. For the inclusion in $P$, on a simple root\n$\\mathfrak{sl}_2$ the diagonal coroot has exponential one\nat $2\\pi i$. Indeed the root Lie map integrates on\n$\\mathrm{SL}_2(\\mathbb C)$ by the path construction below.\nThis group retracts by polar decomposition to $\\mathrm{SU}(2)$,\nthe unit three-sphere, whose piecewise smooth loops miss a\npoint and contract in the complementary Euclidean chart.\nThus the coroot pairings of analytic characters are integral.",
+      "uses": [
+        "JosephFiniteModules",
+        "JosephOrbitSums",
+        "CasianF2",
+        "ReductiveCompactForm",
+        "JosephAdjointDescent",
+        "RealPairPolar",
+        "ACFA5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here are details of integration, also covering a connected complex\ngroup with arbitrary central periods. For a Lie map to another\nfinite dimensional Lie algebra use exponential coordinates near one.\nThey give a local homomorphism by the formula for the right\nlogarithmic derivative of $\\exp X$,\n$\\sum_{k\\ge0}(\\operatorname{ad}X)^k dX/(k+1)!$.\nDifferentiate $\\exp(tX)$ first in the parameter and then in $t$.\nThe right logarithmic derivative in the parameter satisfies\n$Y'=dX+[X,Y]$, with $Y(0)=0$, which gives the series. Thus the\nlocal map commutes with right logarithmic derivatives. Compare\nthe value on a product with the product of values by varying the\nfirst factor from one. Equal logarithmic derivatives and equal\ninitial values imply equality by differentiating the ratio.\nAlong any path multiply the local images of successive small\nincrements in order. Subdivision preserves the product. A homotopy\nwith fixed endpoints has the same product by subdividing the square\ninto rectangles small enough that all relative increments on each\nlie in the local chart. The two ways around each rectangle agree.\nThis proves integration on a simply connected source. For a general\nconnected source it suffices to kill the products along based loops.",
+      "uses": [
+        "JosephFiniteModules",
+        "JosephOrbitSums",
+        "CasianF2",
+        "ReductiveCompactForm",
+        "JosephAdjointDescent",
+        "RealPairPolar",
+        "ACFA5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The connected complex group maps onto its connected derived adjoint\ngroup by conjugation. The preimage of the opposite open product\n$\\bar N D N$ there is an open product of the two root groups\nand the preimage of the torus. Each unipotent factor lifts by its\nroot coordinates (or the preceding integration on its affine space).\nThe inverse chart removes those two factors, leaving the torus\npreimage. Every based loop is homotopic to one in this open set.\nFor clarity, subdivide in complex coordinate balls. In each ball\nthe complement of the open set is a proper analytic subset, by\nsubmersion onto the adjoint group and the algebraic open chart.\nMove the subdivision points slightly inside overlaps to avoid it,\nkeeping the endpoints fixed. Join consecutive points in the ball\nby a detoured line segment. The complex line through the endpoints\nis not contained in the subset, hence the compact segment meets it\nat only finitely many points, which can be bypassed within the\nline. The replacements are homotopic in the full balls, using the\nsmall connecting paths in overlaps. Contract the two unipotent\ncoordinates to zero. The remaining loop lies in the identity\ncomponent of the torus preimage, the connected Cartan with the\ngiven Cartan algebra. The same path argument, applied to a path\nfrom one to any element of the torus preimage, shows that this\npreimage is connected. It is abelian since its Lie algebra is\nabelian and it is generated by its exponential neighbourhood.",
+      "uses": [
+        "JosephFiniteModules",
+        "JosephOrbitSums",
+        "CasianF2",
+        "ReductiveCompactForm",
+        "JosephAdjointDescent",
+        "RealPairPolar",
+        "ACFA5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A finite simple of highest weight in $Q$ kills the central kernel\nof the differential and all its weights are analytic characters of\nthis Cartan. On Cartan paths its local product is the direct sum\nof those characters. It therefore integrates holomorphically on\n$G_{\\mathbb C}$. Conversely the joint character of a finite simple\nfor this connected group differentiates to allowed weights. An\ninvariant Lie subspace is preserved by the group because exponentials\ngenerate it. Consequently distinct simple classes correspond under\ndifferentiation and the finite tensor rings agree. One can also\nsee this on arbitrary finite modules by taking a composition series.\nPullback gives precisely the full compact actions, including on\nthe components. In particular the orbit sums for $Q$ in W4 are\navailable. The adjoint tensors constructed in D4 pull back to the\nadjoint action of $G$ even when $\\iota$ has kernel, by differentiating\nconjugation on the derived algebra and using innerness on the centre.",
+      "uses": [
+        "JosephFiniteModules",
+        "JosephOrbitSums",
+        "CasianF2",
+        "ReductiveCompactForm",
+        "JosephAdjointDescent",
+        "RealPairPolar",
+        "ACFA5"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

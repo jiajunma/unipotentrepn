@@ -1,0 +1,74 @@
+{
+  "id": "JosephCorners",
+  "kind": "statement",
+  "source": "Annihilator varieties, corner",
+  "statement": "Between a regular dominant η and a dominant ν, a finite tensor having ν−η once and no other weight giving χν after adding η sends a simple under projection to a simple or zero. This holds on the full pair as well as on ordinary highest weight modules.",
+  "stmt_deps": [
+    "JosephProjectedTensors"
+  ],
+  "proof_deps": [
+    "JosephExactProjection",
+    "JosephFiniteEnd",
+    "JosephVermaAnnihilator",
+    "JosephPairPrimitive",
+    "JosephVermaTensor"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3–4. Arbitrary weight group Q from roots to full weights for the highest weight case. On the real side use Qι and the admissible finitely generated pair category of the given group with all components and covering kernels.",
+    "issue": 716,
+    "mode": "split",
+    "sources": [
+      "papers/BMSZ_annihilator_varieties.tex",
+      "lean/blueprint/papers/joseph/tests.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in papers/BMSZ_annihilator_varieties.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Use the corner calculation\nand the Verma embeddings.\nIn the corner calculation one can choose the polynomial projector\non the target character using the product of the maximal ideals\nof all the other layers. It acts as identity on the unique target\nVerma layer and kills each other primary part. Thus its image on\nthe Verma tensor is exactly that Verma, with $pj=1$. On a simple\ninput the same polynomial still projects by T2. Compression of\nthe full matrix algebra is therefore the action of $U$ on the\nprojected part, by the finite endomorphism calculation and D6.\nThe span of the coordinates of a compact-stable submodule is\ncompact-stable after taking the $U$-span. To check this for\n$k\\in K$, apply the inverse of the finite factor's $k$-matrix\nto the coordinates after acting by $k$, and then use covariance\nof $U$. This is the point that permits the argument on a simple\npair.",
+      "uses": [
+        "JosephExactProjection",
+        "JosephFiniteEnd",
+        "JosephVermaAnnihilator",
+        "JosephPairPrimitive",
+        "JosephVermaTensor"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $U=U(\\mathfrak g)$, $n=\\dim F$ and $\\Delta:U\\to\\operatorname{Mat}_n(U)$ for the\ntensor action. In a Verma filtration of $F\\otimes M(\\eta)$ there\nis one layer $M(\\nu)$ with the given central character.\nMultiplying central elements with value one there and zero on\neach unwanted successive layer gives maps\n\\[\n F\\otimes M(\\eta)\\xrightarrow{p}M(\\nu)\\xrightarrow{j}F\\otimes M(\\eta),\n \\qquad jp=\\Delta(z),\\quad \\chi_\\nu(z)=1 .\n\\]\nIndeed the factors above the layer induce $p$ by projection and\nthose below it induce $j$ by descent. For every $A\\in\\operatorname{Mat}_n(U)$,\n$pAj$ is adjoint finite. The entries lie in a finite dimensional\nadjoint stable subspace of $U$, and the extra commutators from $F$\ntake linear combinations of entries. Write $pAj=r|_{M(\\nu)}$ by Theorem JosephFiniteEnd. It follows that\n\\[\n \\Delta(z)A\\Delta(z)=\\Delta(rz)\n\\]\non the Verma tensor. The difference has entries in $\\operatorname{Ann} M(\\eta)$,\nhence in $\\operatorname{Ann} X$ by the kernel theorem.",
+      "uses": [
+        "JosephExactProjection",
+        "JosephFiniteEnd",
+        "JosephVermaAnnihilator",
+        "JosephPairPrimitive",
+        "JosephVermaTensor"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Put $Y=F\\otimes X$. Let $V\\subset Y$ be a submodule, stable also under $K$\nin the pair case, with $zV\\ne0$.\nEvery component fixes $z$ by innerness. The $U$-span of the\ncoordinates of $zV$ is $K$-stable by the tensor formula applied\nat the inverse compact element. Thus $\\operatorname{Mat}_n(U)zV=Y$, by\nsimplicity in the indicated category. For the highest weight\ncase the coordinate argument only needs $U$-stability. The matrix identity gives $zY\\subset V$.\nA layer with character $\\chi_\\nu$ in a composition series of $Y$\nhas exact central action, so $z$ acts there by one. Taking $V$ at\nthe first such layer rules out a second one, since $zY$ lies in that first submodule.\nCentral projection is exact, so the projection has length at most one.",
+      "uses": [
+        "JosephExactProjection",
+        "JosephFiniteEnd",
+        "JosephVermaAnnihilator",
+        "JosephPairPrimitive",
+        "JosephVermaTensor"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

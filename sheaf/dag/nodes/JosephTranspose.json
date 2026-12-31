@@ -1,0 +1,50 @@
+{
+  "id": "JosephTranspose",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/tests.md",
+  "statement": "For k,y∈H, T_k c_k is nonzero and T_y c_k≠0 implies that k reaches y by the left action. Each dk with d∈D(Λ) is left equivalent to k at the level of the families.",
+  "stmt_deps": [
+    "CountingCells",
+    "JosephLiveLabel"
+  ],
+  "proof_deps": [
+    "CountingLemma35",
+    "CountingLemma36",
+    "CountingCellPaths",
+    "JosephForwardOrder"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3–4. Arbitrary weight group Q from roots to full weights for the highest weight case. On the real side use Qι and the admissible finitely generated pair category of the given group with all components and covering kernels.",
+    "issue": 719,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/tests.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/tests.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For $k\\in H$ expand $c_k$ using only $M_v$, $v\\in H$, by C-3.5.\nThe coefficient of $M_u$ in $T_y c_k$ for $u\\in H$ is the\n$c_y$-coordinate of the **left** translate $u^{-1}c_k$.\nIndeed $v g^{-1}=u$ exactly when $g=u^{-1}v$. The other\nstandard coefficients vanish. In particular $T_kc_k\\ne0$ by\ntaking $u=1$, and $T_yc_k\\ne0$ implies $k\\leadsto y$.\nFor $d\\in D(\\Lambda)$ one has $c_{dk}=d c_k$ by C-3.5–3.6.\nThey are mutually reachable by left translations, hence their\nideals and live status coincide. It suffices to work with $k,y$\nin $H$.",
+      "uses": [
+        "CountingLemma35",
+        "CountingLemma36",
+        "CountingCellPaths",
+        "JosephForwardOrder"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

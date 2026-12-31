@@ -1,0 +1,53 @@
+{
+  "id": "JosephColumns",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/tests.md",
+  "statement": "For a separated target the weight matrix w satisfies w_Fz=∑_y n_Fy d_zy and the columns of n are independent, also with coefficients in any class space.",
+  "stmt_deps": [
+    "JosephProjectedTensors"
+  ],
+  "proof_deps": [
+    "JosephVermaTensor",
+    "JosephDominantProjective",
+    "CountingAnalyticTensors",
+    "JosephOrbitSums",
+    "JosephIntegralCoset",
+    "CountingCoherentProjection"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3–4. Arbitrary weight group Q from roots to full weights for the highest weight case. On the real side use Qι and the admissible finitely generated pair category of the given group with all components and covering kernels.",
+    "issue": 86,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/tests.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/tests.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "At a dominant input $\\nu$ let $S=\\widetilde W\\nu$ be a set of\npoints. Take a regular dominant $\\eta$ in the coset separating\nthe orbits $W(\\eta-z)$ for distinct $z\\in S$, as in W4. Use\n$$\n w_{Fz}=\\dim F_{\\eta-z},\\qquad\n d_{zy}=[M(z):L(y)],\\qquad\n n_{Fy}=[F\\otimes L(y):L(\\eta)] .\n$$\nWeight multiplicities include repetitions. It suffices to let $F$\nrun over simple allowable tensors since the rows are additive.\nOnly $y\\in S$ occurs under $M(z)$ for $z\\in S$ by the root\nlattice criterion. Counting $L(\\eta)$ in $F\\otimes M(z)$ by\nits Verma filtration gives $w_{Fz}$ by the dominant top column.\nCounting by the composition series of $M(z)$ gives\n$$\n w_{Fz}=\\sum_{y\\in S}n_{Fy}d_{zy}.\n$$\nThe rows $w$ span the coordinate space by the distinct-orbit\nvirtual tensors and separation. Since $d$ is a square unitriangular\nmatrix, $n$ has zero column kernel. All cancellations involve only\na finite set of spanning rows, so hold with arbitrary vector\ncoefficients.",
+      "uses": [
+        "JosephVermaTensor",
+        "JosephDominantProjective",
+        "CountingAnalyticTensors",
+        "JosephOrbitSums",
+        "JosephIntegralCoset",
+        "CountingCoherentProjection"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

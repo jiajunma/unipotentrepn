@@ -1,0 +1,53 @@
+{
+  "id": "JosephCoherentDescent",
+  "kind": "statement",
+  "source": "Counting v4, p. 21, lean/blueprint/papers/joseph/tests.md",
+  "statement": "The simple integral reflection s acts on c_w by −1 exactly when wα_s is positive, even for a coset missing this wall.",
+  "stmt_deps": [
+    "JosephLiveLabel"
+  ],
+  "proof_deps": [
+    "CountingLemma34",
+    "JosephIntegralCoset",
+    "JosephWallColumn",
+    "CountingCoherentProjection"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3–4. Arbitrary weight group Q from roots to full weights for the highest weight case. On the real side use Qι and the admissible finitely generated pair category of the given group with all components and covering kernels.",
+    "issue": 715,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/tests.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=21"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/tests.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For every integral simple $s$ one has\n$s c_w=-c_w$ under right continuation exactly when $s\\in\\tau^+(w)$.\nExtend the coset first to $\\lambda+P$, with unchanged coefficients\nby C-3.4 and regular evaluation. There is a dominant point there\nwith stabilizer precisely $\\{1,s\\}$. The coroot of $\\alpha_s$\nis conjugate to an ambient simple coroot. Indeed one can reduce\nthe height of a positive nonsimple root by a simple reflection\npairing positively with it, using the positive squared length.\nThus a full weight shift can make its pairing zero. In that wall\nchoose a vector with rational root coordinates pairing positively\nwith the other simple integral coroots. Solve the independent\nrational equations prescribing zero and ones, and clear denominators.\nAdding large integral multiples preserves the wall and makes all\nthe other simple integral pairings strictly positive. Nonintegral\nroots stay nonintegral. The construction includes the case of\nno other walls by taking the zero vector.\n\nBy the wall evaluation, the value is zero exactly for the positive\nsign of $w\\alpha_s$. A zero value implies $(1+s)c_w=0$ by applying\nthe averaging argument W4 to the zero subspace. The converse\nfollows by evaluation at the fixed point and characteristic zero.\nRestriction carries the equivalence back to the initial coset\nsince it is injective and $H$-equivariant. In particular no\nintersection with this wall inside the initial coset is required.",
+      "uses": [
+        "CountingLemma34",
+        "JosephIntegralCoset",
+        "JosephWallColumn",
+        "CountingCoherentProjection"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

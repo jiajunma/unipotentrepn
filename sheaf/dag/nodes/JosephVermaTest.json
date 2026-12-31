@@ -1,0 +1,60 @@
+{
+  "id": "JosephVermaTest",
+  "kind": "statement",
+  "source": "Annihilator varieties, verma-test",
+  "statement": "Every complex linear relation between projected tensor words on a dominant Verma class holds on every pair class at that central character.",
+  "stmt_deps": [
+    "JosephProjectedTensors"
+  ],
+  "proof_deps": [
+    "JosephProjectives",
+    "JosephLiftMaps",
+    "JosephExactProjection",
+    "JosephPairPrimitive"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3–4. Arbitrary weight group Q from roots to full weights for the highest weight case. On the real side use Qι and the admissible finitely generated pair category of the given group with all components and covering kernels.",
+    "issue": 38,
+    "mode": "split",
+    "sources": [
+      "papers/BMSZ_annihilator_varieties.tex",
+      "lean/blueprint/papers/joseph/tests.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in papers/BMSZ_annihilator_varieties.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For each dominant input $\\eta$ let $M=M(\\eta)$ and use the word\ntest on its actual class. Tensor adjunction carries projectivity\nacross every finite tensor because its dual tensor is exact.\nBlock projection is self-adjoint and exact. The ordinary weight\ncategory, unlike the category with arbitrary Cartan Jordan blocks,\ncontains the dominant projective of D7. On a direct sum of tensor\noutputs an isomorphism between images of projections extends by\nzero on the complementary summands. Apply the invariant matrix\nlift in each direction. Composite identities transfer on every\nmodule killed by $\\ker\\chi_\\eta$. All maps respect the full compact\naction by T1 since the invariant matrix belongs to a finite\nrepresentation of the connected auxiliary group. Likewise the\nproduct annihilator estimate for each projection extends to inputs\nkilled by a power by filtering by central powers. This deals with\nintermediate generalized blocks even for an exact input.",
+      "uses": [
+        "JosephProjectives",
+        "JosephLiftMaps",
+        "JosephExactProjection",
+        "JosephPairPrimitive"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A finite collection of word values is a finite integral matrix\nin the simple basis. Its complex relation space is spanned by\ninteger relations by elimination over $\\mathbb Q$. Separate\npositive and negative terms. Lemma JosephProjectives gives an\nisomorphism between two direct sums of projected tensors at\nthe Verma. Extend it and its inverse by the two summand\nprojections and lift the maps by Lemma JosephLiftMaps. On the\nexact input block the two composite identities with projections\nhold, so this gives isomorphic outputs on each real simple as\nfull pairs. Such a simple has exact central character by the\nprimitivity lemma. Linearity handles virtual inputs, proving precisely\nthe graph condition of Programs.",
+      "uses": [
+        "JosephProjectives",
+        "JosephLiftMaps",
+        "JosephExactProjection",
+        "JosephPairPrimitive"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -189,6 +189,15 @@ characters. The [pair application](../../../sheaf/dag/nodes/JosephPairPrimitive.
 retains all compact components. Equality tests between different
 witnesses use the subsequent projection and polynomial arguments.
 
+[Projected tensor tests](joseph/tests.md) give
+[real evaluation](../../../sheaf/dag/nodes/CountingTheorem41.json)
+on the specified tensor lattice. [The wall columns](../../../sheaf/dag/nodes/JosephWallColumn.json)
+and [the ideal order](../../../sheaf/dag/nodes/CountingLemma319.json)
+use the sign of the transported root first. On the full weight
+coset the one-wall test is available even when the original coset
+misses that wall. The equality of polynomial lines is a separate
+step after the ideal comparison.
+
 [Casian’s map on all pair classes](casian/README.md) proves C-4.11 directly.
 The [polynomial cochains](casian/torsion.md) preserve every annihilating
 ideal. [One Borel per Cartan](casian/borels.md) suffices for the

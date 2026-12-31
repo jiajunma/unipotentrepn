@@ -1,0 +1,52 @@
+{
+  "id": "JosephLiftMaps",
+  "kind": "statement",
+  "source": "Annihilator varieties, lift-maps",
+  "statement": "Maps between finite semisimple tensors with M(λ) lift to invariant matrices over U. Identities at the Verma hold on every module killed by ker χλ and, for integrated factors, the maps respect the full compact action.",
+  "stmt_deps": [
+    "JosephProjectedTensors"
+  ],
+  "proof_deps": [
+    "JosephFiniteEnd",
+    "JosephVermaAnnihilator",
+    "JosephFiniteModules",
+    "CountingAnalyticTensors",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3–4. Arbitrary weight group Q from roots to full weights for the highest weight case. On the real side use Qι and the admissible finitely generated pair category of the given group with all components and covering kernels.",
+    "issue": 38,
+    "mode": "split",
+    "sources": [
+      "papers/BMSZ_annihilator_varieties.tex",
+      "lean/blueprint/papers/joseph/tests.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in papers/BMSZ_annihilator_varieties.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "The matrix entries span an adjoint-stable finite-dimensional space,\nas in the proof of Theorem JosephDuflo. Use\nTheorem JosephFiniteEnd entry by entry. This produces a\n$\\mathfrak g$-invariant tensor in\n$\\operatorname{Hom}_{\\mathbb C}(E,F)\\otimes U/U\\mathfrak m_\\lambda$.\nLift it in a finite PBW step and split the projection onto its\nimage by complete reducibility. The adjoint action of the Lie\nalgebra centre on $U$ is zero, and it acts semisimply on the\nfinite matrix factor. The resulting invariant matrix intertwines\nthe two diagonal actions. All identities on the exact central\nquotient follow from the kernel assertion of\nTheorem JosephFiniteEnd.\n\nFor compact equivariance use the connected complex group through\nwhich the finite factors integrate. It acts on the derived\nalgebra via the isomorphism on derived algebras of the\ncomplexified differential, and trivially on the centre.\nThis is well defined since the kernel is central. Pulled back\nto the real group this is its given adjoint action. On the\nderived algebra this follows by differentiating conjugation,\nand on the centre by the Harish-Chandra class assumption.\nThe finite space of matrix entries with their PBW bound is a\nrepresentation of the connected group. Infinitesimal invariance\ntherefore gives invariance under that group and in particular\nunder the image of every compact component. Tensoring with the\ngiven compact action on the input proves equivariance. This\nargument uses neither connectedness of $K$ nor a simple\nunderlying $U$-module.",
+      "uses": [
+        "JosephFiniteEnd",
+        "JosephVermaAnnihilator",
+        "JosephFiniteModules",
+        "CountingAnalyticTensors",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

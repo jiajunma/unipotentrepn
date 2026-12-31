@@ -1,0 +1,60 @@
+{
+  "id": "JosephEmbeddings",
+  "kind": "statement",
+  "source": "Annihilator varieties, embeddings",
+  "statement": "If β is any ambient positive root and λ(β∨) is a strictly positive integer then M(sβ λ) embeds in M(λ).",
+  "stmt_deps": [
+    "JosephHighestWeights"
+  ],
+  "proof_deps": [
+    "JosephCentralCharacter",
+    "JosephRootTerms",
+    "PBWFilteredBasis",
+    "ReductiveCompactForm"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3–4. Arbitrary weight group Q from roots to full weights for the highest weight case. On the real side use Qι and the admissible finitely generated pair category of the given group with all components and covering kernels.",
+    "issue": 716,
+    "mode": "split",
+    "sources": [
+      "papers/BMSZ_annihilator_varieties.tex",
+      "lean/blueprint/papers/joseph/tests.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in papers/BMSZ_annihilator_varieties.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "We include a proof so that no character formula is needed for\nthe direction of the order. Use induction on root height.\nThe simple case is the root string of Lemma JosephCentralCharacter.\nFor nonsimple $\\beta$ take a simple $\\alpha$ such that\n$\\beta(\\alpha^\\vee)>0$. Such a root exists by pairing the\nsimple expansion of $\\beta$ with $\\beta$. Then $s\\beta$ for\n$s=s_\\alpha$ is still positive and has smaller height.\n\nFix $n$. On the affine hyperplane $\\lambda(\\beta^\\vee)=n$\nthe required statement is Zariski closed. Indeed form the joint\nmatrix of the simple raising operators from the PBW space of\ndegree $n\\beta$ to the sum of the spaces of degrees\n$n\\beta-\\alpha_i$, using zero for a missing degree. Commuting\nthrough the monomials gives polynomial entries. A nonzero kernel\nis a rank condition. The vector in the kernel gives an injective\nVerma map since the negative enveloping algebra is a domain.\nIt therefore suffices to treat\n$m=\\lambda(\\alpha^\\vee)\\in\\mathbb Z$ sufficiently large and positive.\nThese slices are dense, since the two coroots are independent.\nPut $\\lambda'=s_\\beta\\lambda$ and choose $m$ so large that\n$m'=\\lambda'(\\alpha^\\vee)=m-n\\beta(\\alpha^\\vee)>0$.\nBy induction and the simple case there are embeddings\n\\[\n        M(s\\lambda')\\ \\longrightarrow\\\n        M(s\\lambda)\\ \\longrightarrow\\ M(\\lambda).\n\\]\nLet $v$ be the image of the first highest vector. In the\nlocalization of $M(\\lambda)$ put $u=f^{-m'}v$. The rank one\nidentity\n\\[\n e f^j v=f^j e v+j f^{j-1}(\\alpha^\\vee-j+1)v\n \\qquad (j\\in\\mathbb Z)\n\\]\nfollows by induction in both directions from the commutator.\nThe $\\alpha^\\vee$ weight of $v$ is $-m'-1$, so $eu=0$.",
+      "uses": [
+        "JosephCentralCharacter",
+        "JosephRootTerms",
+        "PBWFilteredBasis",
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We check that $u$ is in the original Verma module. The operator\n$e$ is injective on $M(\\lambda)_f/M(\\lambda)$ when $m>0$.\nLet $\\mathfrak a$ be the sum of the negative root spaces other\nthan $\\mathfrak g_{-\\alpha}$. It is a subalgebra stable under the root\n$\\mathfrak{sl}_2$. By PBW with $f$ last the restriction is\n$U(\\mathfrak a)\\otimes M_\\alpha(m)$, where the first action\nis adjoint and the second is the rank one Verma of highest\nweight $m-1$. On each finite PBW piece of the first factor\nits $f$ is nilpotent. After localizing the second factor, the\ndiagonal $f$ is invertible by a finite geometric series and\nlarge powers clear every denominator by the binomial formula.\nThe resulting localization is therefore the tensor with the\nrank one localization. In its quotient, $e$ on the second\nfactor sends the class of $f^{-j}v_\\lambda$ to\n$-j(m+j)$ times the next class for $j\\geq1$, hence is\ninjective. Adding the commuting nilpotent $e$ from the first\nfactor preserves injectivity, as is seen by taking a high\npower on a vector in the kernel. This proves the check.\nFinally all other simple raising operators commute with $f$\nand kill $v$, so they kill $u$. Its weight is $\\lambda'-\\rho$,\nas required.",
+      "uses": [
+        "JosephCentralCharacter",
+        "JosephRootTerms",
+        "PBWFilteredBasis",
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

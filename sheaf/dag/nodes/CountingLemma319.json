@@ -1,0 +1,54 @@
+{
+  "id": "CountingLemma319",
+  "kind": "statement",
+  "source": "Counting v4, p. 22, lean/blueprint/papers/joseph/tests.md",
+  "statement": "C-3.19. For every pair of primitive ideals I₁,I₂ of a dominant character, I₁⊆I₂ exactly when the basal left span of the cell of I₁ contains that of I₂ under the live bijection (3.12).",
+  "stmt_deps": [
+    "CountingCells",
+    "JosephLiveLabel"
+  ],
+  "proof_deps": [
+    "JosephLiveBijection",
+    "JosephForwardOrder",
+    "JosephReverseOrder",
+    "CountingCellPaths"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3–4. Arbitrary weight group Q from roots to full weights for the highest weight case. On the real side use Qι and the admissible finitely generated pair category of the given group with all components and covering kernels.",
+    "issue": 719,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/tests.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=22"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/tests.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Choose a live representative of each primitive ideal using JosephLiveBijection. Both representatives have the specified annihilators. JosephForwardOrder and JosephReverseOrder give the two implications between ideal containment and reachability since the target is live.\n\nFinally $k\\leadsto y$ is equivalent to containment of\nthe entire reachable span of $y$ in that of $k$. This proves\nC-3.19 for every pair of primitive ideals of the character,\nincluding equality. It asserts no converse with a dead target.",
+      "uses": [
+        "JosephLiveBijection",
+        "JosephForwardOrder",
+        "JosephReverseOrder",
+        "CountingCellPaths"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

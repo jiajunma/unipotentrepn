@@ -1,0 +1,66 @@
+{
+  "id": "JosephMatrixSplitting",
+  "kind": "statement",
+  "source": "Annihilator varieties, matrix-splitting",
+  "statement": "There are common summand functors E_y with Q_F isomorphic to the direct sum of n_Fy copies of E_y over y in S, with no separation needed. On simples the vanishing of [E_y X] is equivalent to every entry of its fixed matrix belonging to Ann X.",
+  "stmt_deps": [
+    "JosephProjectedTensors"
+  ],
+  "proof_deps": [
+    "JosephProjectives",
+    "JosephAdjoints",
+    "JosephColumns",
+    "JosephDominantProjective",
+    "JosephVermaTensor",
+    "JosephExactProjection"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3–4. Arbitrary weight group Q from roots to full weights for the highest weight case. On the real side use Qι and the admissible finitely generated pair category of the given group with all components and covering kernels.",
+    "issue": 87,
+    "mode": "split",
+    "sources": [
+      "papers/BMSZ_annihilator_varieties.tex",
+      "lean/blueprint/papers/joseph/tests.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in papers/BMSZ_annihilator_varieties.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Decompose $P_F M(\\eta)$ into indecomposable projectives as\nin Lemma JosephProjectives. The multiplicity of a summand with\nhead $L(y)$ is\n\\[\n \\dim\\operatorname{Hom}(P_F M(\\eta),L(y))\n   =\\dim\\operatorname{Hom}(M(\\eta),Q_F L(y))= n_{Fy}.\n\\]\nThe second equality uses Lemma JosephDominantProjective and projectivity.\nOnly $y\\in S$ can occur. Indeed $y\\in W\\nu$ by projection,\nand all weights in the Verma filtration have parameters in\n$\\eta+Q$. Linkage keeps the simple parameters there.\nFor every head which occurs for some allowed $F$, choose\none realizing summand. Use zero for an absent head.\nThe proof of Lemma JosephProjectives identifies all summands\nwith the same head. Lemma JosephAdjoints lifts each decomposition,\nthen takes adjoints and supplies $E_y$. The output on a simple\nis a summand of a projected tensor of finite length. In the\nreal case this is a summand for the full pair, so a pair\ncomposition series gives the claimed simple coordinates.\nThis proves exactly the simultaneous assertion of\nProjectiveInput.",
+      "uses": [
+        "JosephProjectives",
+        "JosephAdjoints",
+        "JosephColumns",
+        "JosephDominantProjective",
+        "JosephVermaTensor",
+        "JosephExactProjection"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For each occurring head $L(y)$ choose one projective summand\nwith that head in some $P_F M(\\eta)$. The projected tensor\ndecomposition and adjunction now give fixed image functors $E_y$\nwith $Q_F\\simeq\\bigoplus_{y\\in S} E_y^{\\,n_{Fy}}$ on this block.\nHere the matrix for $E_y$ acts on the tensor factor of its chosen\nprototype. Absent heads have image zero. The construction of the\nsummands does not need separation. At a separated output all heads\noccur by the column calculation. On exact inputs the same matrices\nover $U$ work in both categories, by applying naturality on the\nleft regular central quotient and its maps to each input.\nA nonzero image has a nonzero class in the finite length categories\nin use, since a composition series gives nonnegative coordinates.\nThus for either simple $X$ the equality $[E_y X]=0$ is equivalent\nto every entry of this matrix belonging to $\\operatorname{Ann}X$.\nThis criterion compares different modules even if one has extra\ncompact actions.",
+      "uses": [
+        "JosephProjectives",
+        "JosephAdjoints",
+        "JosephColumns",
+        "JosephDominantProjective",
+        "JosephVermaTensor",
+        "JosephExactProjection"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
