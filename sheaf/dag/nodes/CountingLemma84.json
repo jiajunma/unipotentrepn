@@ -1,0 +1,57 @@
+{
+  "id": "CountingLemma84",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/labels.md §I6",
+  "statement": "C-8.4. Induction to the two full signed factors gives the single ordered good term for M with no primitive pair and the two complementary orders otherwise. In D,D* one obtains the lifted bad type, times both orders of the good type when its rank is positive.",
+  "stmt_deps": [
+    "CountingWallLabels"
+  ],
+  "proof_deps": [
+    "CountingProposition83",
+    "CountingPrimitiveLabels",
+    "CountingDiagonalHalf",
+    "SignedPermutationLabels",
+    "JosephFiniteBlocks"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks.",
+    "issue": 775,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/labels.md",
+      "papers/BMSZ_counting_D.tex#L254",
+      "papers/BMSZ_JEMS_correction.tex#L315",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=57"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/labels.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For $D_n\\subset B_n$ of positive rank, induction of the\nrestriction of $E(L,R)$ is its sum with the coordinate-sign\ntwist $E(R,L)$, since the two cosets give the two characters\nof the quotient. When $L=R$ induction of **one half** gives\n$E(L,L)$ once by B3 and reciprocity. For $n=0$ the inclusion\nis equality. Induction on a product is the exterior tensor\nproduct of the two inductions by the coset basis.\n\nFor $M$ the bad factor is unchanged. If the primitive set\nis empty there is one ordered good label after induction,\nalso at zero. Otherwise the two ordered labels are precisely\nthe selections $\\wp,\\wp^c$ by I3. For $D,D^*$ induction\nof the bad half gives $\\widetilde\\tau_b$, and the good factor\ngives the ordered pair and its coordinate-sign twist when\n$n_g>0$. At $n_g=0$ there is just the bad factor. This proves\nboth statements of C-8.4 with the multiplicities shown there.",
+      "uses": [
+        "CountingProposition83",
+        "CountingPrimitiveLabels",
+        "CountingDiagonalHalf",
+        "SignedPermutationLabels",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

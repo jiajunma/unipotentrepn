@@ -1,0 +1,75 @@
+{
+  "id": "CountingIntegralBlocks",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/counts.md §N8",
+  "statement": "At a half-neutral weight for any of the ten types the coset and its integral reflection group are exactly the two residue blocks of N8, including the metaplectic identification, ambient parity in type A and the negative coordinate for a prescribed orientation.",
+  "stmt_deps": [
+    "CountingPrimeSpace"
+  ],
+  "proof_deps": [
+    "CountingAnalyticTensors",
+    "JosephIntegralCoset",
+    "JosephFiniteModules",
+    "HalfNeutralStrings"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions.",
+    "issue": 775,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/counts.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=6",
+      "papers/BMSZ_JEMS_correction.tex#L240",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=43"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/counts.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "In the diagonal Cartans of (6.1), the free diagonal\nentries give a product of multiplicative groups,\nusing inverse pairs and the fixed central entry in\nodd orthogonal dimension. Hence $Q_\\iota=\\mathbf Z^n$\nbecause a holomorphic character lifted under the coordinate\nexponential has the form $z\\mapsto\\exp(\\ell(z))$ for a\ncomplex linear $\\ell$ by differentiation. It descends\nexactly when $\\ell(2\\pi i e_j)$ belongs to $2\\pi i\\mathbf Z$\nfor every coordinate. In the unitary double cover and in\nthe metaplectic group the map to the complex group uses\nthe matrix projection, with no extra square root.\nOn a length $l$ of the dual standard module the\nneutral string after division by two is\n$$\n      (l-1)/2,\\ (l-3)/2,\\ \\ldots,\\ (1-l)/2 .\n$$\nThis follows by lowering a highest vector of weight\n$l-1$. The metaplectic identification by half the trace\npairs two opposite diagonal entries with a factor\n$1/2$, hence gives these same free coordinates.\nThus odd rows give integers and even rows strict\nhalf-integers. In the isometry groups take one from\neach opposite pair, omitting the one forced zero in\nodd orthogonal dimension. The zero coordinates left\nafter pairing are integral. Changing a permitted sign\ndoes not affect either residue class.",
+      "uses": [
+        "CountingAnalyticTensors",
+        "JosephIntegralCoset",
+        "JosephFiniteModules",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Order the coordinates as in (6.16), with the bad\npart first. In $A^{\\mathbf R},A^{\\mathbf H},A$ good\nlengths have the parity of the **original** rank $n$,\nin $\\widetilde A$ the opposite parity. In\n$C,C^*,D,D^*$ good rows are odd, and in $B,\\widetilde C$\nthey are even. In particular for $\\widetilde A$ at\nodd $n$ the bad part is integral and the good part\nstrictly half-integral, as in the correction before\n(6.16). This verifies membership in the specified\ncoset without choosing a new type for a very even\norbit. If an orientation determines a negative\ncoordinate, keep it.",
+      "uses": [
+        "CountingAnalyticTensors",
+        "JosephIntegralCoset",
+        "JosephFiniteModules",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For clarity let $u,v$ count the integral and strictly\nhalf-integral coordinates respectively, and write\n$W_m$ for the signed permutation group and $W'_m$\nfor its even sign subgroup. A difference or sum\ncoroot is integral exactly within one residue block.\nIn $B$ the short root has coroot $2e_i$, integral\non both blocks. In the symplectic rows the long root\nhas coroot $e_i$, integral only on the first residue\nclass. In even orthogonal type only the pair roots\noccur, and in the linear and unitary rows only\ndifferences occur. Generating by these reflections\ngives\n$$\n \\begin{array}{c|c}\n A^{\\mathbf R},A^{\\mathbf H},A,\\widetilde A\n       &\\mathfrak S_u\\times\\mathfrak S_v\\\\\n B     & W_u\\times W_v\\\\\n C,C^*,\\widetilde C & W_u\\times W'_v\\\\\n D,D^* & W'_u\\times W'_v .\n \\end{array}\n$$\nIndeed the product of a difference and sum reflection\non the same two indices changes both signs. This\ngenerates all even changes, and one single-coordinate\nreflection suffices for arbitrary changes in its\nblock. Empty factors and $W'_1$ are trivial.\nIn particular the metaplectic row has\n$H=W_{n_b}\\times W'_{n_g}$ even though its dual\nstandard module is symplectic. These are the integral\ngroups. Using the larger coset stabilizer would change\nthe sign subgroups in several rows.",
+      "uses": [
+        "CountingAnalyticTensors",
+        "JosephIntegralCoset",
+        "JosephFiniteModules",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

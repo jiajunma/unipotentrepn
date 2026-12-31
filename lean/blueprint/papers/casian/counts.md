@@ -272,8 +272,13 @@ In the diagonal Cartans of (6.1), the free diagonal
 entries give a product of multiplicative groups,
 using inverse pairs and the fixed central entry in
 odd orthogonal dimension. Hence $Q_\iota=\mathbf Z^n$
-by the character calculation in N4. In the two covers
-this uses the map of N7, with no extra square root.
+because a holomorphic character lifted under the coordinate
+exponential has the form $z\mapsto\exp(\ell(z))$ for a
+complex linear $\ell$ by differentiation. It descends
+exactly when $\ell(2\pi i e_j)$ belongs to $2\pi i\mathbf Z$
+for every coordinate. In the unitary double cover and in
+the metaplectic group the map to the complex group uses
+the matrix projection, with no extra square root.
 On a length $l$ of the dual standard module the
 neutral string after division by two is
 $$

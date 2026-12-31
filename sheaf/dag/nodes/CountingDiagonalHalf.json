@@ -1,0 +1,87 @@
+{
+  "id": "CountingDiagonalHalf",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/labels.md §I4",
+  "statement": "The corrected type I on an equal pair of size 2f has exchange eigenvalue (−1)^f. For the conjugated H_f embedding induction of η to B_{2f} gives each diagonal once and direct induction to D_{2f} gives just its type I, once. On the retained wall line the eigenvalue is (−1)^ℓ for ℓ negative coordinates. This gives exactly (8.4) and the corrected (8.5).",
+  "stmt_deps": [
+    "CountingWallLabels"
+  ],
+  "proof_deps": [
+    "SignedPermutationLabels",
+    "SymmetricSignBlocks",
+    "ClassicalSignSpecial",
+    "JosephTruncatedInduction",
+    "JosephFiniteBlocks",
+    "CountingWallMinimum",
+    "CountingPrimitiveLabels",
+    "CountingWallStrips"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks.",
+    "issue": 775,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/labels.md",
+      "papers/BMSZ_counting_D.tex#L254",
+      "papers/BMSZ_JEMS_correction.tex#L315",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=59",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=55"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/labels.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $n=2f>0$ and $L=R=\\sigma$ of size $f$. The exchange $J_0$\nin the subset model takes a subset to its complement, interchanging\nthe tensor factors by their underlying sets. It commutes with\n$D_n$, anticommutes with a single sign change, and squares to one.\nThus its two eigenspaces are precisely the constituents of B3.\n\nWe check the convention of C05\ninside the polynomial representation. Let $2\\sigma$ mean doubling\neach row in multiplicity. The permutation type $S^{2\\sigma}$\noccurs first and once in degree\n$$\n        u(2\\sigma)=\\sum_i\\binom{2c_i(\\sigma)}2\n                   =4u(\\sigma)+f=b(E(\\sigma,\\sigma)|_{D_n})\n$$\nby F2 and B2. For uniqueness in the symmetric polynomial space,\nthe multiplicity list at equality in F2 must be exactly the rows,\nplaced on successive exponents from zero in decreasing multiplicity,\nand the row permutation module has this diagonal multiplicity one.\nThe product of Vandermonde determinants in the columns of\n$2\\sigma$ generates that copy. Indeed the monomial having exponent\n$row-1$ at each letter has the row multiplicities and its column\nalternation is nonzero, hence generates the common constituent of\nB2. The same observation applies to $\\sigma$ on either half using\nsquared variables.",
+      "uses": [
+        "SignedPermutationLabels",
+        "SymmetricSignBlocks",
+        "ClassicalSignSpecial",
+        "JosephTruncatedInduction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Expand one column of height $2c$ along the $c$ odd and $c$ even\nexponents. A term chooses the $c$ letters carrying odd exponents.\nIt is the product of those variables times the two Vandermonde\ndeterminants in the squares, with the sign of the row and column\nshuffles. Thus the full vector lies in the polynomial copy of\n$E(\\sigma,\\sigma)$ described by the two colors in F2. Taking\ncomplements interchanges the two $c$-row groups in each column\nand changes that shuffle sign by $(-1)^{c^2}$. Consequently\n$J_0$ acts by $(-1)^f$ on the vector. Since the permutation\ntype occurs once in its first degree, its $D_n$-span is exactly\nthe constituent of that sign. This proves that the corrected\n$j_{\\mathfrak S_n}^{D_n}S^{2\\sigma}$ defining type I has\nexchange sign $(-1)^f$.",
+      "uses": [
+        "SignedPermutationLabels",
+        "SymmetricSignBlocks",
+        "ClassicalSignSpecial"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For use with direct induction let $H_f$ permute $f$ fixed\npairs, interchange their members and invert both signs of any\npair. Take $\\eta$ trivial on pair permutations, negative on\neach simultaneous inversion, and negative on ordinary interchange\nin the embedding with imaginary **differences**. This is the\nconjugated embedding of (8.1), since changing one sign per pair\nchanges ordinary to negative interchange. In any $E(L,R)$\nthe first inversion conditions require one selected coordinate\nper pair. Interchanges act transitively on these choices,\nleaving at one choice the diagonal permutation group on $f$\nletters after imposing the signs of the inversions. Its invariant\nspace has dimension one for $L=R$ and zero otherwise by Schur's\nlemma and self-duality of Specht modules. The invariant tensor\nfor equal shapes is symmetric by the invariant positive real\nform in the permutation construction of B2. Interchanging all\npairs at once therefore has the effect of the exchange on the\nchosen tensor, transported to the complementary subset. The\nprescribed character gives $J_0=(-1)^f$. Thus induction to\n$B_{2f}$ contains each ordered diagonal once and nothing else,\nand induction **directly** to $D_{2f}$ contains only their\ntype I halves, once each. This also proves the paired part of (8.16) in the\ncharacter-induction usage of that formula with the corrected\nembedding. For $f=0$ take one copy of the trivial type.",
+      "uses": [
+        "SignedPermutationLabels",
+        "SymmetricSignBlocks",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the retained diagonal case of I3 the zero count is zero\nand every positive level size is even. The whole restriction\nhas a single fixed line at nonnegative coordinates. To see its\nexchange sign, decompose the subset space into orbits for the\npermutation blocks. Just one orbit supports that line. It is\nstable under complementation since $J_0$ commutes with the\nblocks. Hence each subset there bisects each block. At such a\nsubset the line is the tensor of the two fixed lines under\nthe two products of half blocks. A blockwise exchange\nidentifies these identical factors. Choose a generator in one\nand transport it to the other by that involution. Its tensor\nthen gives the same vector under exchange as under that\npermutation, proving $J_0=+1$ on the fixed line. Conjugating by\n$\\ell$ negative signs gives $(-1)^\\ell$. Thus the selected\nbad type is I precisely for $\\ell\\equiv n_b/2\\pmod2$. For good\n$M$ take the nonnegative representative of the corrected\nLemma 6.6. At equality the type is I precisely for $n_g/2$\neven. Away from equality this distinction is unnecessary.\nAll statements about a choice of half omit rank zero.",
+      "uses": [
+        "CountingWallMinimum",
+        "CountingPrimitiveLabels",
+        "CountingWallStrips"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

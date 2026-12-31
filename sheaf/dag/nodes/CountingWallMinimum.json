@@ -1,0 +1,62 @@
+{
+  "id": "CountingWallMinimum",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/labels.md §I2",
+  "statement": "Within (26) the sign-twisted J-induction retains precisely the chains incrementing the largest entries of (27) at each level. Each ordered endpoint has one such chain. The increment in slot h is the h-th largest row half rounded down.",
+  "stmt_deps": [
+    "CountingWallLabels"
+  ],
+  "proof_deps": [
+    "CountingWallStrips",
+    "SommersGenericOrder",
+    "ClassicalSignSpecial",
+    "HeckeSignTruncation"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks.",
+    "issue": 775,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/labels.md",
+      "papers/BMSZ_counting_D.tex#L254",
+      "papers/BMSZ_JEMS_correction.tex#L315",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=57"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/labels.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "In $H$ put $\\theta=1$ for $B_n$ and $\\theta=0$ for $D_n$.\nUse $N>n$ and form the two decreasing lists\n$$\n         L_i=c_i(L)+N-i,\\qquad\n         R_i=c_i(R)+N+\\theta-i                              \\tag{27}\n$$\nof lengths $N,N+\\theta$. In formulas involving slots these\nletters always mean the entries, not the diagrams. The generic\norder $a_{\\rm L}$ of the **sign twist** of any type in the\nrestriction is the sum of pairwise minima of the union less\nthat of the empty pair. Indeed by F2\nsign transposes the diagrams and exchanges them in $B_n$, and\ntransposes up to exchange in $D_n$. Apply A4\nin decreasing order. This includes both halves when split.\n\nAt initialization raise the first $k$ left slots of the empty\npair by one. Their initial values are distinct. Counting for\neach the number of strictly higher entries counts exactly the\nunit gains in pairwise minima, since no equal pair is raised\non both sides. This gives\n$\\sum_{i=1}^k(2(i-1)+\\theta)=k(k-1)+\\theta k$.\nAt each following step raise $m_j$ distinct entries by one.\nEvery pair among them adds one to the sum of minima. The\nonly other gains are exactly one for each raised entry\nstrictly below an unraised one. Thus the increment is at\nleast $\\binom{m_j}{2}$, with equality precisely when a set\nof the $m_j$ largest entries is raised. This can always be\ndone, since within each color the chosen entries form a\nprefix, which is a horizontal strip. Its result again has\nstrictly decreasing entries in each color.",
+      "uses": [
+        "CountingWallStrips",
+        "SommersGenericOrder",
+        "ClassicalSignSpecial"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The sum of these lower bounds is exactly the number of\npositive roots of $P$, by (26), including $D_1$. It is\n$a_{\\rm L}(\\operatorname{sgn}_P)$ by Y3.\nHence by that section the types in the sign-twisted\n$J$-induction are precisely those obtained by the largest-entry\nrule, retaining actual fixed multiplicities. Orders add on\nproducts, so one must attain the lower bound on each block.\nThis proves necessity as well as sufficiency for the entire\nsupport of C-3.34.\n\nOrder the slots just after initialization. A strict inequality\npersists at every later step, and a tie once broken never\nreturns. Thus in any retained chain we may order the initial\nties by the final values. Every subsequent step then raises\nthe first $m_j$ entries in this one order. Conversely any\norder of initial ties works. The increase at position $h$\nis $\\#\\{j:m_j\\ge h\\}$, exactly the $h$-th largest $a$ in\nthe original row list, padded by zeros. In particular every\nordered endpoint has a unique chain, since a tie still\npresent at the end was never cut. Swapping equal increments\ndoes not distinguish a chain.",
+      "uses": [
+        "HeckeSignTruncation",
+        "CountingWallStrips"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

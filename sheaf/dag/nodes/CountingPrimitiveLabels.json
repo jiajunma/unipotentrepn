@@ -1,0 +1,63 @@
+{
+  "id": "CountingPrimitiveLabels",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/labels.md §I3",
+  "statement": "In all six series the ordered endpoints are (8.6), (8.7), (8.9), counting each bad pair once. They are indexed by the primitive selections, with the only reversal identification being simultaneous complement in M. Equal diagrams still require the choice of half.",
+  "stmt_deps": [
+    "CountingWallLabels"
+  ],
+  "proof_deps": [
+    "CountingWallMinimum",
+    "CountingWallStrips",
+    "CountingIntegralBlocks",
+    "SignedPermutationLabels"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks.",
+    "issue": 775,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/labels.md",
+      "papers/BMSZ_counting_D.tex#L254",
+      "papers/BMSZ_JEMS_correction.tex#L315",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=56"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/labels.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "The following list specifies the order after initialization.\nBraces allow either order of their two entries. In the\ndescriptions with finitely many slots shown, all further\nincrements are zero. This follows in each case from the row\ncount just given, and in the infinite patterns one stops\nafter the padded indices of (27).\n\n* For bad $B,M$ the group is $B_{n_b}$. The rows are\n  $2a_i+1,2a_i+1$ in pairs, and $k$ is the number of\n  pairs. There are $k$ ties $\\{R_i,L_i\\}$ in order.\n  Each receives the same increment $a_i$ on both sides,\n  giving columns $(a_i+1,a_i)$ on left and right.\n* For bad $C,C^*,D,D^*$ the group is $D_{n_b}$. The rows\n  are $2a_i,2a_i$ in pairs and $k=0$. Here all slots come\n  in pairs $\\{L_i,R_i\\}$, with common increments $a_i$.\n  Both columns have height $a_i$.\n* For good $B$ the group is $B_{n_g}$, $k=0$ and the\n  rows are $2a_h$. The slots are $R_1,\\{L_1,R_2\\},\n  \\{L_2,R_3\\},\\ldots$. Thus $R_1$ receives $a_1$.\n  At each brace use $a_{2i},a_{2i+1}$ respectively,\n  exchanging them just for a selected primitive pair.\n* For good $M$ the group is $D_{n_g}$, $k=0$ and the\n  rows are $2a_h$. At the braces $\\{L_i,R_i\\}$ use\n  $a_{2i-1},a_{2i}$ respectively, exchanging them for\n  a selected pair.\n* For good $C,C^*$ the group is $B_{n_g}$ and there\n  are $2k+1$ rows $2a_h+1$. There are $k$ braces\n  $\\{R_i,L_i\\}$ followed by $R_{k+1}$. At each brace\n  use $a_{2i-1},a_{2i}$ respectively, exchanging them\n  for a selected pair. Add the initial one on each\n  such $L_i$. The last $R_{k+1}$ receives $a_{2k+1}$.\n* For good $D,D^*$ the group is $D_{n_g}$ and there\n  are $2k$ rows $2a_h+1$. For $k>0$ the slots are\n  $L_1,\\{R_1,L_2\\},\\ldots,\\{R_{k-1},L_k\\},R_k$.\n  Use the increments in order, exchanging $a_{2i}$\n  and $a_{2i+1}$ at a selected brace. Add the initial\n  one to every $L_i$ through $k$. For $k=0$ the\n  diagram is empty.",
+      "uses": [
+        "CountingWallMinimum",
+        "CountingWallStrips",
+        "CountingIntegralBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "These orders follow by substituting $c_i(L)=\\mathbf1_{i\\le k}$\nand $c_i(R)=0$ in (27). In particular an unpaired odd tail\ndoes not give a choice, whereas a last positive even row can\nbe paired with zero. The braces with unequal increments\nare exactly the primitive pairs of Definition 2.21. Thus\nthe ordered diagrams are (8.6), (8.7) and (8.9), counting\neach bad pair once. For good $D,D^*$ in positive rank\n$c_i(L)>c_i(R)$ through $k$, since the left increment\nprecedes the right one and the left has its initial box.\nNo reversed endpoint can contribute, even in the second\nterm of I1. For good $M$ complementing the subset reverses\nthe colors, and the two orders of a nondiagonal pair\nare exactly the two subsets so related. When no primitive\npair exists the two diagrams coincide. The bad even-length\nblock is always diagonal. These are all identifications by\nB3, subject to the choice of half at a nonempty diagonal.",
+      "uses": [
+        "CountingWallMinimum",
+        "CountingWallStrips",
+        "SignedPermutationLabels"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

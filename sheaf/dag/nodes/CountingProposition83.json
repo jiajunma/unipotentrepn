@@ -1,0 +1,86 @@
+{
+  "id": "CountingProposition83",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/labels.md §I5",
+  "statement": "C-8.3. The map from primitive selections modulo the prescribed subgroup to τ_b ⊗ τ_℘ is a bijection onto the left-cell support with unique special member at the empty selection. Its ambient j corresponds to the connected dBV orbit and the column union is (8.12).",
+  "stmt_deps": [
+    "CountingWallLabels"
+  ],
+  "proof_deps": [
+    "CountingWallMinimum",
+    "CountingPrimitiveLabels",
+    "CountingDiagonalHalf",
+    "ClassicalSignSpecial",
+    "CountingNeutralSimplification",
+    "HeckeSignTruncation",
+    "CountingProposition333",
+    "CountingLemma335",
+    "CountingProposition326",
+    "SommersOrdinaryCorrespondence",
+    "ACFC3",
+    "MixedColumnIdentity"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks.",
+    "issue": 775,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/labels.md",
+      "papers/BMSZ_counting_D.tex#L254",
+      "papers/BMSZ_JEMS_correction.tex#L315",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=6",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=57"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/labels.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Apply I1–I4 in each factor. They prove that the map of 8.3 from\nthe power set of primitive pairs, modulo simultaneous complement\nonly for $M$, is a bijection onto the actual support. Each\nmultiplicity is one. We now identify the special member rather\nthan choosing any member with an invariant line.\n\nBy F2 specialness is preserved by sign. On the retained set the\ngeneric order of the sign twist is constant. Its first polynomial\ndegree, in columns of the **untwisted** label, is\n$$\n       2\\sum_i(i-1)(c_i(L)+c_i(R))+\n       \\begin{cases}\n                    |L|&H=B_n,\\\\\n                    \\min(|L|,|R|)&H=D_n .\n       \\end{cases}                                             \\tag{28}\n$$\nThis is F2 after transposition. By Y3 and F5 the minimum is\nthe generic order and is achieved by the unique special type.\nWe can therefore minimize (28) directly. On a bad factor there\nis only the one selected label. For good $B$, in a tie\n$\\{L_i,R_{i+1}\\}$ the coefficient of the first slot in (28)\nis one smaller. For good $C,C^*$ this is true of the first\nslot of $\\{R_i,L_i\\}$. For good $D,D^*$ the minimum in (28)\nis $|R|$ by the strict inequalities of I3 at positive rank,\nand again the first slot of $\\{R_i,L_{i+1}\\}$ costs one less.\nIn each case all unequal increments minimize independently by\nkeeping the larger one first. For good $M$ the first sum in\n(28) is fixed. The minimum is least when all the smaller\nincrements of unequal pairs go to one color, precisely the\nempty selection and its complement. Thus in the quotient it is\nagain the empty selection. This proves that the special member\nis $\\tau_{\\check{\\mathcal O}}=\\tau_b\\otimes\\tau_\\varnothing$.",
+      "uses": [
+        "CountingWallMinimum",
+        "CountingPrimitiveLabels",
+        "CountingDiagonalHalf",
+        "ClassicalSignSpecial",
+        "CountingNeutralSimplification",
+        "HeckeSignTruncation"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For (8.11) take the **same** parameter, moved to the dominant\nchamber of the integral system as necessary. All labels and\nstabilizers move by conjugation. By the corrected C-3.33 and\nC-3.35, with F5,\nthis special member equals the Goldie rank type of the greatest\nideal $I_\\lambda$. By C-3.26\nits lower-case $j$ to the ambient Weyl group is the ordinary\nSpringer type for the connected dense orbit of that ideal.\nThis is precisely the definition of $d_{\\rm BV}$ on p. 6,\nwith regular orbit trivial. In particular no identification\nfrom equal dimensions is used. The polynomial and flag\nconventions are compared in S9–S12\nand the ordinary two-color label is given by K1–K3\nat trivial character. Thus the same calculation also identifies\nthe usual two-row symbol of the resulting orbit. In a split\neven orthogonal case this last unordered pair alone would\nforget which half occurs. C-3.26 selects the connected orbit,\nand P11\nselects it by the actual Pfaffian value. An odd sign change in\nthat case changes both the branch in I4 and the value of the\nPfaffian. These comparisons keep the two orientations separate.",
+      "uses": [
+        "CountingProposition333",
+        "CountingLemma335",
+        "CountingNeutralSimplification",
+        "CountingProposition326",
+        "SommersOrdinaryCorrespondence",
+        "ACFC3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Finally P9–P11 identify the diagrams\nof these same greatest ideals, including the metaplectic parameter.\nM3\ninserts columns $d,d$ for each pair of bad rows $d,d$, with\nno further correction. Their combined column list is two copies\nof the column list of the transpose of $\\check{\\mathcal O}'_b$.\nTogether with the good dual this is exactly (8.12), the union\nbeing a union of columns. This works for a wholly bad or wholly\ngood list, for an empty insertion and when a good orthogonal\nblock has only the compulsory one-dimensional line.",
+      "uses": [
+        "ACFC3",
+        "MixedColumnIdentity"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
