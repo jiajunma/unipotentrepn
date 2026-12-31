@@ -10944,3 +10944,14 @@ vacuum coordinate and its inverse.
   \leanok
   For every residual vector, apply $X$ under the finite sum. The term at zero dies. The terms indexed by successors become the preceding columns evaluated on the successor entries of the input. The resulting sum is the residual sum for the original lowering operator, because the last entry of the lowered vector is zero. Adding the two outer columns gives the full intertwining relation. When the residual length is zero the finite sums are empty.
 \end{proof}
+
+\begin{lemma}[The grading on the split string]
+  \label{lem:levi_pencil_block_grading}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_block_fixed, BMSZ.Theory.LeviExtension.Effective.pencil_block_swap, BMSZ.Theory.LeviExtension.Effective.pencil_block_sign, BMSZ.Theory.LeviExtension.Effective.pencil_block_grading}
+  \leanok
+  For a homogeneous generator of sign $(-1)^{n+1}D$ and an operator anticommuting with the grading, the grading exchanges the two nonzero root columns via $D$ and preserves the bottom sign of the residual string.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $S$ anticommute with $X$, and let the induced grading on the top generator be $(-1)^{n+1}D$. The sign on its $k$th image is $(-1)^{k+n+1}$. For $k=n+1,n$ these signs are opposite, so the two outer columns are exchanged. For $j<n$ the exponents $n+1-j$ and $n-1-j$ both give $(-1)^j$. The residual string therefore has its original bottom sign.
+\end{proof}

@@ -1624,3 +1624,7 @@ import CombUnipotent.LeviExtension.PencilBlockAction
 import CombUnipotent.LeviExtension.PencilBlockSum
 import CombUnipotent.LeviExtension.PencilBlockConjugate
 import CombUnipotent.LeviExtension.PencilBlockSingular
+import CombUnipotent.LeviExtension.PencilBlockFixed
+import CombUnipotent.LeviExtension.PencilBlockSwap
+import CombUnipotent.LeviExtension.PencilBlockSign
+import CombUnipotent.LeviExtension.PencilBlockGrading
