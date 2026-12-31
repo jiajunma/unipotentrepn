@@ -11061,3 +11061,14 @@ vacuum coordinate and its inverse.
   \leanok
   A graded linear equivalence maps each eigenspace onto the eigenspace of the same eigenvalue. Consequently it preserves both entries of the grading signature. For a product of two graded spaces the signature is the sum of the signatures. Given a graded equivalence of the full spaces and one of the first factors, cancel the first signatures in the nonnegative integer pairs. The remaining involutions are linearly equivalent by separately identifying their positive and negative eigenspaces.
 \end{proof}
+
+\begin{lemma}[Canceling a twisted exchange on the two roots]
+  \label{lem:levi_pencil_orbit_dimension}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_orbit_left, BMSZ.Theory.LeviExtension.Effective.pencil_orbit_right, BMSZ.Theory.LeviExtension.Effective.pencil_orbit_test, BMSZ.Theory.LeviExtension.Effective.pencil_orbit_dimension}
+  \leanok
+  Suppose a graded linear equivalence identifies $(V\oplus V)\oplus W$ with $(U\oplus U)\oplus Z$, with involutions on the last factors. The source grading exchanges the first two factors using an involution $D$ and the target uses the ordinary exchange. If $\dim V=\dim U$, then $W$ and $Z$ are graded isomorphic.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose any vector space isomorphism $g$ on the first root spaces. Apply $g$ to the first coordinate and $gD$ to the second. This conjugates the exchange twisted by $D$ to the ordinary exchange since $D^2=1$. A graded equivalence of the products now identifies the middle gradings by cancellation.
+\end{proof}
