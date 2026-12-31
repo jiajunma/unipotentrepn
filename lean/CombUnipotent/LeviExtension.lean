@@ -2008,3 +2008,6 @@ import CombUnipotent.LeviExtension.ParameterDescentTransfer
 import CombUnipotent.LeviExtension.ParameterCompleteCancel
 import CombUnipotent.LeviExtension.ParameterCompleteTensor
 import CombUnipotent.LeviExtension.ParameterCompleteTransfer
+import CombUnipotent.LeviExtension.ParameterCompleteQuotient
+import CombUnipotent.LeviExtension.ParameterCompleteRegular
+import CombUnipotent.LeviExtension.ParameterCompleteProjection
