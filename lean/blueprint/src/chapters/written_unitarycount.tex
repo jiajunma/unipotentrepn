@@ -79,6 +79,21 @@ This is the pair implication of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt
 excludes odd $N$ in the genuine sector since all
 odd columns would be paired.
 
+In terms of the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:a_split}{parity split} the argument up to
+(UC2) constructs the pairing predicate from a
+simple pair. More explicitly, keep each good
+height with its full run length and each bad one
+with half its run length. This gives two sorted
+positive lists, and merging the former with
+two copies of the latter gives $c$. Conversely
+any such split must keep exactly those runs
+with those multiplicities, so its two lists
+are unique. The size formula gives
+$\sum_i g_i=N-2t$. In particular the residual
+bit stays $\delta$, since the good congruence
+with $N$ is the same as that with $\sum_i g_i$.
+The argument applies to empty lists as well.
+
 The main point is to prove the upper bound
 $|\mathcal D|$ for simple classes. The orbit test
 alone does not count them. Several signed points
@@ -751,6 +766,43 @@ the injection records dimensions of successive
 fibres. It has not been identified with an
 orbit in the original associated cycle.
 
+\paragraph{The exact finite set at (UC10).}
+Take the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:a_count}{finite count} on $c$, with
+the Boolean $\delta$ and signature $(p,q)$.
+The list of heights is weakly decreasing with
+every entry positive. With no split this count
+is zero and (UC2) already excludes a simple.
+For a split, the count enumerates the paintings
+of the shape with column list $g$ whose signature
+$(u,v)$ satisfies
+\[
+                        (u+t,v+t)=(p,q).
+\]
+Indeed the signed lists enumerate the two
+counts at each length once, by letting the first
+count range from zero to their prescribed sum.
+The filter retains exactly this equality.
+In particular $p<t$ or $q<t$ gives zero on
+both sides before taking natural differences.
+
+Otherwise the equality is equivalent to
+$(u,v)=(p-t,q-t)$ and these residual entries sum
+to $\sum_i g_i$. Apply
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:a_signed}{the equivalence at that signature}
+by reading the number of terminal $r$ boxes as
+the plus count at each length, as verified in
+chapter 35. This gives precisely $\mathcal D$.
+Use \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#prop:a_tower}{the tower index theorem} on
+$g$, sorted, positive and good by (UC2). It
+gives distinct signature histories and identifies
+this same cardinal with the count at the residual
+signature for $g$ alone. If $g$ is empty the only
+possibility is $p=q=t$. Its history starts at
+zero with the prescribed bit. These finite
+identifications compute the right hand side of
+(UC10). The injection of simple pairs above is
+needed for its left hand side.
+
 \section{Scalar insertion and the lower bound}
 
 Begin with the actual unitary model of chapter 35
@@ -862,6 +914,15 @@ A repetition would give rank at least two at
 some orbit by additivity. Hence each induction
 is simple and has the required positive form.
 The zero set of diagrams gives no simple by
-(UC10). This completes both unitary rows at
+(UC10). Consequently
+the map taking a painting to the class of its
+induction is a bijection. Its inverse reads any
+top signed diagram of the simple and shortens
+the rows as above. It is independent of which
+nonzero coefficient was chosen since all the
+diagrams in one output shorten to the same $E$.
+Thus the finite count just evaluated equals
+the number of simple pair classes. This completes
+both unitary rows at
 the level required in (U1), including compact
 signatures and both empty residual sectors.

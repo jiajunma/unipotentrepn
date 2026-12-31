@@ -43,6 +43,29 @@ terminal $r$ positions after left column deletion.
 Thus the tail with counts $(F_2,F_3,\ldots)$
 is exactly the descent in Lemma 12.3.
 
+To use the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:a_unitary}{unitary painting} and
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:a_signed}{signed diagram equivalence}, take
+the shape with column list $c$. In positions starting
+at zero the signed list has value $F_{i+1}$ at
+$i$. The number of rows of length $i+1$ is the
+difference of successive column heights, and the
+number ending in $r$ is its plus count. The signature
+adds half the total number of dots to each count
+of terminal $r$ and $s$ boxes respectively. The
+row rules just proved therefore give this particular
+equivalence at fixed signature. Use
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:a_descent}{the deletion lemma} with the
+assumed parity of every height. Its rule requires
+that a surviving $r$ stay $r$ and that a surviving
+dot or $s$ stay in that two-element set. A change
+between the latter symbols is allowed. This is
+why repainting is required. The shape, bit, painting
+and parity proof give the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#prop:a_tower}{tower input}.
+Its descent keeps the actual next label even at
+size zero. Injectivity of the signature history
+concerns these combinatorial data. Separation of
+the modules constructed from them uses (UT3).
+
 For $k=c_1>0$, $n=N-k$, write $W$ for the space
 of the tail and $V$ for the space of $F$. The bits
 at $V,W$ are respectively $n,N\bmod 2$. This follows
@@ -173,18 +196,56 @@ on the connected matrix groups and their covers.
 In the notation of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AH1}{AH1} use Weyl pairs $[d_{ia},z_{jb}]
 =\delta_{ij}\delta_{ab}$. On equal signs $z,d$ are
 multiplication and differentiation. On unequal signs
-$d,-z$ have these roles. Indeed the real directions
-on one positive line act as $\sqrt2\partial_u,
--\sqrt2 i u$, so the holomorphic direction is a
-multiple of the Gaussian creator $\partial_u-u$.
-Changing the sign exchanges the two directions in
-the complex polarization. Symmetrizing the left and
+$d,-z$ have these roles. To fix the coordinates, take
+the real matrix unit $e=E_{ia}$ in $\operatorname{Hom}(W,V)$,
+with $J e=i e$ and $\eta$ the product of its two
+signature signs. In the tensor description this
+matrix unit includes the sign of the $a$th basis
+vector in $W$. We have $\Omega(e,Je)=-\eta$ for the
+imaginary part of the Hermitian form. Use real
+position variables $u$ with
+$\rho(e)=\sqrt2\partial_u$ and
+$\rho(Je)=-\sqrt2 i\eta u$. In the complexification
+the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:ah_hom}{two normalized letters} are the
+operators of $(e-iJe)/2$ and $-\eta(e+iJe)/2$.
+Thus
+\[
+   z=(\partial_u-\eta u)/\sqrt2,\qquad
+   d=-\eta(\partial_u+\eta u)/\sqrt2 .
+\]
+Their commutator in the order $d,z$ is one.
+The creator is $(\partial_u-u)/\sqrt2$ in both
+cases and its paired derivative kills the Gaussian.
+Identify the monomial with that product of creators
+applied to the Gaussian. The leading polynomial
+coefficient in each variable is a nonzero power
+of $-\sqrt2$, so this identifies the polynomial
+spaces bijectively. In the library use the same
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:ah_joint}{two ordered sets of axes} with the
+positive coordinates first in each space.
+The \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:st_joint_letters}{commutator relation}
+is imposed on the changed frame, namely $(e_0,f_0)$
+at equal signs and $(f_0,-e_0)$ at unequal signs
+for the two normalized basis letters $e_0,f_0$.
+Read $z,d$ back on the original frame. These are
+exactly the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:ah_contractions}{signed letter identities}.
+Symmetrizing the left and
 inverse right operators gives
 \[
  L_{ij}=\sum_a z_{ia}d_{ja}+\tfrac n2\delta_{ij},
  \qquad R_{ab}=-\sum_i z_{ib}d_{ia}-\tfrac N2\delta_{ab}.
                                                             \tag{UT1}
 \]
+Here use \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:ah_actions}{the two actions} with
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#prop:ah_transfer}{their formulas on matrix units}.
+In complexified matrix coordinates the holomorphic
+letters transform by the target standard and the
+source dual, and the second family by the paired
+duals. Symmetrizing each $zd$ adds half of $[d,z]$.
+This gives $+n/2$ on the left diagonal and
+$-N/2$ on the right diagonal. In particular the
+right unit $E_{ab}$ has $b$ on the $z$ letter
+and $a$ on the $d$ letter.
 The commutators with the letters give the indicated
 actions and the two cross contractions cancel.
 Any scalar difference from the oscillator derivative
@@ -212,6 +273,44 @@ lies in a discrete kernel and vanishes on the
 compact product meeting every component. At $W=0$
 the formula on $W$ is the sign to the power $N$,
 so the seed cancels it.
+
+Here is the specialization to the actual compact
+groups. Apply the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:ah_phase}{parity and sheet identities}
+to the tower input with nonempty column list.
+In the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:ah_phase}{block cover} use the real
+compact matrices and their given sheets. If the
+bit is zero, the difference of the opposite
+signature entries is even and gives an integer
+power of the corresponding determinant ratio.
+If the bit is one, use the sheet divided by the
+denominator determinant, raised to the entire
+signed difference. Its square agrees since the
+sheet squared is the product of both determinants.
+At a deck element the two determinants are one
+and the exponent in the covered case is odd.
+This proves the claimed characters for negative
+differences too. In \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:ah_vacuum}{the two vacuum factors}
+the source denominator is the positive determinant.
+
+The \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:ah_blocks}{row and column matrices} on
+creators are $g$ and $h^{-t}$ on equal signs and
+$g^{-t}$ and $h$ on unequal signs, by the preceding
+identification of the letters. They commute because
+the two actions preserve signs and act in different
+tensor positions. Their determinants give the square
+of the two vacuum factors by multiplying the slices
+with the other coordinate fixed. In particular
+the full compact action is the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:ah_substitution}{substitution on monomials}
+times the vacuum, including the one-dimensional
+constant space. This proves equality of actions by
+checking the vacuum and moving each creator through
+a compact operator. Use the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:ah_letters}{commuting operators} on these same
+polynomials. The source factor is exactly the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:ah_compact_group}{small compact operator}
+with the twist given by the source vacuum on
+the real compact group.
 
 Here is a direct central check for (UT1). Work first
 on polynomials with all $z$ multiplication. This
@@ -255,6 +354,56 @@ an incoming parameter $\mu$ gives exactly
                             (\mu,\rho_k).                  \tag{UT2}
 \]
 
+\paragraph{The central action on this quotient.}
+Use a good compact-stable filtration on the input
+pair $M$, with level zero the zero space and
+level $j+1$ containing the words through order $j$
+on a finite generating compact span. One may take
+these word spaces themselves. To use the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:moment_layers}{filtered spaces} set the
+ambient vector space equal to $M$, with axis space
+$\mathbf C^n$. A trace test $u$ acts by the word
+\[
+               \sum_{a,b} u(E_{ba})E_{ab}.
+\]
+This is the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:ah_trace_word}{trace convention} since
+$\operatorname{tr}(E_{ab}T)=T_{ba}$. A letter
+raises the filtration by one and two letters
+commuted give one Lie letter, so the bracket
+has the same bound. The union of the levels is
+$M$. Thus the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:fock_weyl}{algebraic quotient}
+uses $M$ itself. Its auxiliary linear projection
+onto this union is the identity on every input
+here. Transport the small action through this
+identification.
+
+The two kinds of relations on a polynomial
+$p$ and a vector $m$ are exactly
+\[
+ R(Y)p\otimes m+p\otimes Ym,\qquad
+ r(h)p\otimes hm-p\otimes m ,
+\]
+with $r$ the twisted small compact operator above.
+In \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:ah_joint}{the joint action} take the identity
+on the small enveloping algebra. The given small
+module appears here with its own action. All
+class maps agree on pure tensors and their spans
+are the whole quotient by
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:ah_painting}{the diagonal and spanning identities}.
+The target Lie generators commute with $r$ by
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:ah_compact}{the compact calculation}.
+Apply the first conclusion of its character theorem.
+The two hypotheses are the nonempty list $c$ and
+the small central character on the tail. The latter
+is the induction hypothesis, with the scalar
+character of the zero Lie algebra at the last step.
+The integer parameter lists use twice the entries
+of (UT2). Indeed a height $l$ contributes
+$l+1-2j$ for $1\le j\le l$, so deleting the first
+height removes exactly one such string with
+multiplicity. This proves (UT2) for the entire
+quotient, even before proving it nonzero.
+
 Let $\mathcal A(M)$ be the polynomial tensor with
 the input pair $M$ modulo the diagonal smaller Lie
 images and compact differences. We need the following
@@ -277,7 +426,29 @@ steps of two and the input filtration added, the
 leading action and leading balancing map are $AB$
 and $BA$. The sign in $R$ is absorbed by imposing
 the diagonal relation. The two parities of polynomial
-degree are separate. Averaging the balanced graded
+degree are separate. More explicitly, at a point
+of the creator dual put the unequal coordinates
+in $A_{ia}$ and the equal ones in $B_{ai}$, with
+all other entries zero, as in the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:ah_points}{two point maps}. For a homogeneous
+polynomial of degree $d$ in the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:fock_tensor}{degree slot}, taking the degree
+$d+2$ part of $L_{ij}$ keeps precisely products
+of two creators. The first site $(i,a)$ must have
+equal signs and the second $(j,a)$ unequal signs.
+Evaluation gives $\sum_a B_{ai}A_{ja}=(AB)_{ji}$.
+For $-R_{ab}$ one obtains
+$\sum_i B_{bi} A_{ia}=(BA)_{ba}$.
+These are the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:ah_evaluation}{two transposed entries}.
+Constants and the terms with a derivative have
+degree at most $d$. Therefore the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:ah_symbols}{two remainder estimates} apply on
+every homogeneous piece, with the minus on the
+smaller operator. Extend by the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:ah_trace_word}{trace expansion} to any linear
+test. Passing to the balancing relation with
+$+R$ on one side thus sets the symbol of the input
+action equal to the pullback by $BA$. Averaging the balanced graded
 tensor with the vacuum character gives a surjection
 to the graded quotient by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AH2}{AH2}. The invariant ring
 is generated by $AB$ through the contractions at
@@ -290,6 +461,67 @@ average the scalar coefficients. This proves goodness
 of the quotient filtration. The identity
 $(AB)^{j+1}=A(BA)^jB$ gives the support bound.
 In particular \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#A3}{A3} applies.
+
+\paragraph{A finiteness proof using the compact action.}
+For formalization one can avoid the full invariant
+generator computation at this step. Only finiteness
+over the entries of $AB$ was needed. Here is how
+the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:fock_hilbert}{graded averaging argument}
+applies. Average the polynomial algebra $P$ over
+the actual smaller compact group acting by pure
+substitution. Keep its scalar vacuum twist in
+the coefficient space. The average $R$ is linear,
+idempotent, takes each homogeneous piece into
+itself and satisfies $R(fg)=fR(g)$ when $Rf=f$,
+by translation of normalized Haar measure. The
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:fock_tensor}{pullback construction} for the
+maps $B$ followed by $A$ sends constants to constants
+and linear entries to homogeneous quadrics. These
+are fixed because substitution on point values
+changes $(A,B)$ into $(Ah,h^{-1}B)$.
+
+At $AB=0$ use \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:ah_rotation}{the null fibre rotation}
+for each integer $l>0$. All the linear tests of
+$AB$ vanish, the small axes are those of the
+tail, and $l$ is positive as required. Indeed
+$\operatorname{im}B\subseteq\ker A$ is graded.
+On this image use the unit scalar $c^{-1}$ and
+on its orthogonal complement for the compact
+metric use $c$, choosing $c^l\ne1$. The operator
+is block unitary and lifts to the prescribed
+compact group by choosing a determinant root
+when needed. Then $Ah=cA$ and $h^{-1}B=cB$.
+Every invariant homogeneous polynomial of degree
+$l$ vanishes there, since its value is multiplied
+by $c^l$.
+
+Thus the ideal of positive-degree invariants lies
+in the radical of the ideal of the quadrics.
+For clarity, take finitely many homogeneous invariant
+generators $f_i$ of the former ideal in $P$ by
+Noetherianity. Induction on degree after averaging
+coefficients expresses every invariant as a polynomial
+in the $f_i$. A positive power of each $f_i$ lies
+in the quadratic ideal by the ideal radical test.
+Taking homogeneous coefficients and averaging gives
+the same relation with invariant coefficients.
+Modulo the quadrics, invariant monomials with each
+exponent below the corresponding power therefore
+span. Lifting this finite list and inducting on
+degree, subtract a combination with the same
+residue and write the remainder as quadrics times
+invariants of smaller degree. This proves finiteness
+over the quadrics. In the library's finite spanning
+statement the spanning polynomials need not be
+fixed. Applying $R$ to each gives invariant
+generators since the quadrics are fixed. This proof
+also works for an empty rectangle, with the single
+generator one. For a finite compact coefficient
+space, use the same polynomial submodule and
+averaging argument as above, now including the
+vacuum twist in its compact action. This gives
+the required good filtration. The rank equality
+still needs the next calculation.
 
 On a nonzero $n$-minor of $AB$ the two corresponding
 maximal minors are units. Write $B=(B_0,B_1)$ with
