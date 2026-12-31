@@ -1,6 +1,8 @@
 # Special unipotent representations of real classical groups
 
 [Read the blueprint](https://jiajunma.github.io/unipotentrepn/reader.html) ·
+[Explore the proof atlas](https://bmsz-proof-atlas-95.hoxide.chatgpt.site) ·
+[Written proof audit](lean/blueprint/papers/written.md) ·
 [Download the blueprint PDF](https://jiajunma.github.io/unipotentrepn/blueprint.pdf) ·
 [Look up a paper result](lean/blueprint/papers/entries.tsv) ·
 [Corrections](papers/BMSZ_correction.pdf)

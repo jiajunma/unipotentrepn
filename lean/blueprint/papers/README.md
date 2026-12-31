@@ -1,5 +1,7 @@
 # Paper concordance and proof status
 
+[Written proofs and unresolved implications](written.md) · [Section index](written.md#find-a-proof)
+
 Start with the [verification ledger](VERIFICATION.md) to find completed work,
 remaining obligations and reusable Lean checks.
 
