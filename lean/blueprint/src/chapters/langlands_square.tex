@@ -136,3 +136,22 @@ counts constituents detected by compact types.
   substitute the unit vector at $i_x$ for the expansion of the
   induced character. This is the label used in (9.5).
 \end{proof}
+
+\section{Multiplicities from projected traces}
+
+We prove the finite interpolation step in (I1) for a common complex
+algebra and arbitrary simple modules. The projections select finite
+dimensional subspaces. They need not commute with the algebra action.
+The comparison with the induction square also needs the compact
+projections and the trace comparison on the specified standard modules.
+
+\begin{lemma}[Endomorphisms and coordinates of simple modules]
+  \label{lem:levi_window_simple_commutes}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.window_simple_zero, BMSZ.Theory.LeviExtension.CompactBase.window_simple_entry, BMSZ.Theory.LeviExtension.CompactBase.window_simple_diagonal, BMSZ.Theory.LeviExtension.CompactBase.window_simple_commutes}
+  \leanok
+  Let $A$ be a ring and $(V_i)$ a finite family of pairwise nonisomorphic simple left $A$-modules. Every endomorphism of $\prod_i V_i$ commutes with its coordinate projections.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $A$ be a ring and $(V_i)$ a finite family of pairwise nonisomorphic simple left modules. A nonzero map between two simples is bijective, since its kernel is proper and its image nonzero. It therefore cannot connect distinct members. For an endomorphism $u$ of the product, compose with coordinate inclusion $i$ and projection $j$. The result is zero if $i\ne j$. Write a vector as the finite sum of its coordinate vectors and apply $u$ to see that the $j$th output only depends on the $j$th input. Thus projecting before or after $u$ has the same $j$th component and zero components elsewhere.
+\end{proof}

@@ -1366,3 +1366,7 @@ import CombUnipotent.LeviExtension.PencilSectionPoint
 import CombUnipotent.LeviExtension.PencilSectionOpen
 import CombUnipotent.LeviExtension.PencilSectionIdentification
 import CombUnipotent.LeviExtension.PencilSectionLift
+import CombUnipotent.LeviExtension.WindowSimpleZero
+import CombUnipotent.LeviExtension.WindowSimpleEntry
+import CombUnipotent.LeviExtension.WindowSimpleDiagonal
+import CombUnipotent.LeviExtension.WindowSimpleCommutes
