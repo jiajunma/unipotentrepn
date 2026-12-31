@@ -1653,3 +1653,7 @@ import CombUnipotent.LeviExtension.PencilOrbitEmbedding
 import CombUnipotent.LeviExtension.PencilOrbitProjection
 import CombUnipotent.LeviExtension.PencilOrbitDiagonal
 import CombUnipotent.LeviExtension.PencilOrbitBasis
+import CombUnipotent.LeviExtension.PencilOrbitImage
+import CombUnipotent.LeviExtension.PencilOrbitTrace
+import CombUnipotent.LeviExtension.PencilOrbitComplement
+import CombUnipotent.LeviExtension.PencilOrbitInverse
