@@ -2023,3 +2023,6 @@ import CombUnipotent.LeviExtension.LatticeParameterRegular
 import CombUnipotent.LeviExtension.LatticeParameterFinite
 import CombUnipotent.LeviExtension.LatticeParameterKernel
 import CombUnipotent.LeviExtension.LatticeParameterFormula
+import CombUnipotent.LeviExtension.CovariantLatticeLeft
+import CombUnipotent.LeviExtension.CovariantLatticeInjective
+import CombUnipotent.LeviExtension.CovariantLatticeFinite
