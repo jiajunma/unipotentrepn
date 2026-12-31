@@ -11,6 +11,22 @@ Each English note follows the page and equation numbers of the linked journal ed
 
 ## Questions on the corrections
 
+### JAMS
+
+The [four-page correction sheet](BMSZ_JAMS_correction.pdf) gives the proposed changes to the published text. The [review](BMSZ_JAMS_review.pdf) ([LaTeX](BMSZ_JAMS_review.tex)) groups the 46 original questions by argument. Select a number on the first page to see why a change is needed or why the printed version stands.
+
+| Journal passage | Decision and supporting argument |
+|---|---|
+| Definition 3.14 and Lemma 4.3 | [Check the whole interval in type $D$. Specify the orthogonal decomposition.](BMSZ_JAMS_review.pdf#page=2) |
+| Sections 4, 6, 8 and 9 | [Keep the adjoint and central character. Track the polarization and the two vacuum characters.](BMSZ_JAMS_review.pdf#page=3) |
+| Lemma 6.8 through Theorem 7.12 | [Correct the joint estimate and separate the two convergence bounds.](BMSZ_JAMS_review.pdf#page=4) [The boundary example leaves the abstract identity (7.7) open outside the corrected range.](BMSZ_JAMS_review.pdf#page=5) |
+| Sections 8 and 9 | [Correct the filtration and define the signed truncation directly.](BMSZ_JAMS_review.pdf#page=6) [Move only $C^*$ after (9.35) and retain the signed lists.](BMSZ_JAMS_review.pdf#page=7) |
+| Lemma 10.4 through Lemma 10.8 | [Keep the equality in 10.4 and specify the summand for injectivity.](BMSZ_JAMS_review.pdf#page=7) [Use (4.18) for general fibers and positivity to separate the determinant choices.](BMSZ_JAMS_review.pdf#page=8) |
+| Section 11 | [Restrict Lemma 11.10. Retain its use in 11.13 and the notation defined on the left of (11.24).](BMSZ_JAMS_review.pdf#page=9) |
+| Theorem 12.5 and Appendix A | [Specify the second tensor action and retain the recursion.](BMSZ_JAMS_review.pdf#page=10) [Only the index of the stabilizer and a nonnegative kernel dimension are needed in the appendix.](BMSZ_JAMS_review.pdf#page=12) |
+
+### JEMS
+
 The [reader's note](BMSZ_review_decisions.pdf) ([LaTeX](BMSZ_review_decisions.tex)) records which formulas stand, which changes correct the text and which additions only supply proof details. The marked pages refer to the JEMS review copy with deletions visible. Use the proposition number to locate a passage in a different edition.
 
 | JEMS reference | Marked pages | Decision |

@@ -1,6 +1,6 @@
 # The geometric application to doubling
 
-[JAMS pp. 69–71](https://doi.org/10.1090/jams/1082) · [correction to 10.5](../../../../papers/BMSZ_JAMS_correction.tex#L416) · [#692](https://github.com/jiajunma/unipotentrepn/issues/692) · [#356](https://github.com/jiajunma/unipotentrepn/issues/356) · [T1–T6](../ac/doubling.md) · [actual induction](one-plane.md)
+[JAMS pp. 69–71](https://doi.org/10.1090/jams/1082) · [fiber calculation for Proposition 10.5](../../../../papers/BMSZ_JAMS_review.tex#L576) · [#692](https://github.com/jiajunma/unipotentrepn/issues/692) · [#356](https://github.com/jiajunma/unipotentrepn/issues/356) · [T1–T6](../ac/doubling.md) · [actual induction](one-plane.md)
 
 ## V8. The orbit and the quotient group
 

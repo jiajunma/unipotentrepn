@@ -6,7 +6,9 @@ $(g,h)(v\otimes w)=gv\otimes hw$. The interpretation of the “natural homomorph
 Page 91 does not give a matrix formula for this homomorphism. If the intention was for the second factor to act by $\bar h$ in a signature basis,
 there is another formulation that preserves the original recursion, as shown in the comparison below.
 
-## Proposed minimal change
+The [JAMS correction sheet](BMSZ_JAMS_correction.pdf#page=4) specifies $g\otimes\bar h$ and retains the printed recursion. The [review](BMSZ_JAMS_review.pdf#page=10) gives the comparison, including the action on the cover.
+
+## Minimal change with the ordinary tensor action
 
 In the recursion preceding Theorem 12.5 on page 92, replace $\pi_{\tau'}$ by the smooth contragredient $\pi_{\tau'}^\vee$ only in the nonempty branch.
 

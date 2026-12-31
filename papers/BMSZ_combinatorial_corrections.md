@@ -17,7 +17,7 @@ The [combined errata](BMSZ_correction.pdf) ([TeX](BMSZ_correction.tex)) can be r
 | JAMS p. 66, before (9.29) | The marked truncation (9.26) on p. 65 | Define truncation directly on nonnegative row counts, return zero for out-of-range values, and delete the assertion that “it generally descends via (9.27)”. Retain both terms in Proposition 10.5(b) on p. 71 |
 | JAMS p. 66, (9.31) | The source signature and first-column signature before truncation for $B,D,C^*$ and $\Lambda_{\delta/2,\delta/2}$ | Add $\delta$ to each of the two entries in the augmentation. The original formula adds $\delta/2$ to each. Good lifts are unchanged |
 | JAMS p. 67, (9.32) | (9.16), augmentation and truncation conditions on pp. 63–64 | Change only the exponent for $B\to M$ to $(p'-q'+1)/2$ |
-| JAMS p. 68, after (9.35) | The grouping of real forms in (9.36), (9.37) | Interchange $C^*,D^*$ only in the two three-column tables of complex orbits |
+| JAMS pp. 67–68, after (9.35) | The grouping of real forms in (9.36), (9.37) | [Move $C^*$ to the second complex table.](BMSZ_JAMS_review.pdf#page=7) Both tables give the same columns for $D^*$ |
 | JAMS p. 68, last line of (9.37) | The coefficient 2, the truncation subscript and $(1,1)$ | Change both numbers in the last pair to $(-1-\delta_0)/2$ |
 | JAMS p. 77, (11.10) | The order of operations in (11.11)–(11.14) | Remove the extra $+1$ in type B, giving $(p_t-q_t)/2$ as in type D |
 | JAMS pp. 80–81, Lemma 11.10 | The derivations for the strict and equal-row branches | If $r_2=r_3>0$, add the hypothesis $r_3>r_5$. Lemma 11.13 on p. 82 already satisfies it |
@@ -728,6 +728,8 @@ See [truncation and determinant twist](../lean/CombUnipotent/Orbit/Truncation.le
 According to (9.34) on page 67 of JAMS,
 $\kappa\ge c_2(\mathcal O')$. After adding two boxes to each of the first $\kappa$ rows, take the partition
 maximal in dominance order subject to the parity conditions of the complex Lie algebra. Thus the orthogonal branch consists of $B,D,D^*$ and the symplectic branch of $C,\widetilde C,C^*$.
+For $D^*$ every even part has even multiplicity. The even total size gives an even number of odd parts, so $c_1(\mathcal O')$ is even.
+Since $\kappa$ is also even, the two formulas agree for every complex input of type $D^*$. Its printed position may therefore stand.
 For example, if the complex orbit of type $C^*$ has row lengths $[2]$, taking $\kappa=2$ directly gives $[4,2]$, which already satisfies the symplectic condition.
 The original grouping gives $[4,1,1]$. This input has no signed diagram of type $C^*$. Whenever a signed diagram of quaternionic type exists,
 both $c_1(\mathcal O')$ and $\kappa$ are even, and the two groupings give the same column lengths.
@@ -839,9 +841,9 @@ and is invertible, so the combinatorial separation argument can be transported a
 unitarity of the representations. The parameters $\pi_\tau$ of the original construction must be defined uniformly using the corrected theta lifting.
 Equalities for individual representations with the original indexing fixed and the specific labels of the associated cycle must use the corrected formulas.
 For the unitary groups in Section 12, see also the [three-box test for Theorem 12.5](BMSZ_unitary_12_5.md).
-If the action of $g\otimes h$ in the paper is adopted, the original recurrence may yield the zero representation. Using the smooth dual is
-the proposed correction under this convention, and the specific representation-theoretic inputs are listed in the [conditional theorem](../lean/CombUnipotent/Unitary/Construction.lean).
-The integral corrections change the general growth exponent in Proposition 6.12 and add a strict inequality to Proposition 7.4.
+Specifying [$g\otimes\bar h$ on p. 91](BMSZ_JAMS_review.pdf#page=10) preserves both initial characters and the printed recurrence.
+With $g\otimes h$ the recurrence may yield zero and needs the smooth dual in the nonempty branch. The [conditional theorem](../lean/CombUnipotent/Unitary/Construction.lean) lists the representation-theoretic inputs.
+The integral corrections change the general growth exponent in Proposition 6.12. The [additional inequality in Proposition 7.4](BMSZ_JAMS_review.pdf#page=4) is needed for the estimates only when both groups are noncompact, the type is quaternionic and $E=2$.
 In the [final induction step of Theorem 10.9](https://jiajunma.github.io/unipotentrepn/reader.html#thm:induction_margin)
 the row lengths satisfy $r_1\ge r_2$, so $D=r_1-r_2+\delta\ge\delta$ and the growth loss is zero.
 For a single row, the source group is compact and the one-variable estimate applies directly. The comparison of actual representations also requires

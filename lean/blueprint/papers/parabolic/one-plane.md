@@ -1,6 +1,6 @@
 # Induction through one isotropic plane
 
-[JAMS pp. 67–69](https://doi.org/10.1090/jams/1082) · [corrections to (9.35) and (9.37)](../../../../papers/BMSZ_JAMS_correction.tex#L390) · [#689](https://github.com/jiajunma/unipotentrepn/issues/689) · [#415](https://github.com/jiajunma/unipotentrepn/issues/415) · [#347](https://github.com/jiajunma/unipotentrepn/issues/347)
+[JAMS pp. 67–69](https://doi.org/10.1090/jams/1082) · [column lengths after (9.35) and the last line of (9.37)](../../../../papers/BMSZ_JAMS_review.tex#L510) · [#689](https://github.com/jiajunma/unipotentrepn/issues/689) · [#415](https://github.com/jiajunma/unipotentrepn/issues/415) · [#347](https://github.com/jiajunma/unipotentrepn/issues/347)
 
 Use [N1–N7](sections.md) for the normalized action and its two
 localized reductions. Use the full complex orbit of the smaller
