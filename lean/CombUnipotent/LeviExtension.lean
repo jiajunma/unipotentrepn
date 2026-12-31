@@ -1920,3 +1920,4 @@ import CombUnipotent.LeviExtension.PencilInducedTrace
 import CombUnipotent.LeviExtension.PencilInducedKernel
 import CombUnipotent.LeviExtension.PencilInducedTest
 import CombUnipotent.LeviExtension.PencilInducedCoefficient
+import CombUnipotent.LeviExtension.PencilInducedClosed
