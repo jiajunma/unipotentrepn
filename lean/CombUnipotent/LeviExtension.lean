@@ -2032,3 +2032,6 @@ import CombUnipotent.LeviExtension.CovariantLatticeModule
 import CombUnipotent.LeviExtension.ChartParameterTower
 import CombUnipotent.LeviExtension.ChartParameterKernel
 import CombUnipotent.LeviExtension.ChartParameterRegular
+import CombUnipotent.LeviExtension.ChartParameterSurjective
+import CombUnipotent.LeviExtension.ChartParameterCompatibility
+import CombUnipotent.LeviExtension.ChartParameterExtend
