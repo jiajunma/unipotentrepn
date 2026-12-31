@@ -2320,6 +2320,39 @@ kind, statement specification, projection owner, type hash and axioms.
 | M438F | 98e3124a5f | 1905 | 11175 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4928083, record check 4928423. |
 | M438G | 98e3124a5f | 1906 | 11175 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4928098, record check 4928423. |
 | M438H | 98e3124a5f | 1905 | 11174 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4928105, record check 4928516. |
+| K841A | 55ccd27695 | 108 | 131 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4930157, record check 4930267. |
+| K841B | 55ccd27695 | 102 | 102 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4930159, record check 4930267. |
+| K841C | 55ccd27695 | 101 | 101 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4930165, record check 4930267. |
+| K841D | 55ccd27695 | 64 | 64 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4930166, record check 4930267. |
+
+K841A through K841D cover the [first SHEAF proof batch](https://github.com/jiajunma/unipotentrepn/issues/841)
+at `55ccd27695bda5ad1decf0670e69bfb0297b5d19`. The Lean sources and pins
+match the full check in 4930088. Job 4930196 checked the same library
+with the six new chapters and the extension of the signed lattice chapter.
+Its import and axiom audit covers 160,993 declarations in 15,625 modules.
+Reader checked 63,988 names in 714 chapters. Jobs 4930307, 4930319 and
+4930338 checked the paper routes, the library export and the integrated
+tooling. The four replay workers used separate frozen projects. Each
+result matched the source after completion. All 375 module replays were
+fresh. The 398 named checks include 364 theorems, two instances and two
+projections. There are no separate statement specifications in this batch.
+The axiom lists use only `propext`, `Classical.choice` and `Quot.sound`.
+The [translation record](../../../sheaf/PRODUCTION.md) separates interface
+and proof work.
+
+* K841A covers orthogonal packet descent and the wall multiplicity calculation.
+  The construction and reconstruction of members and the identification of
+  the actual continuation system remain open.
+* K841B covers regularity of the lattice, the conditional signed coefficient
+  calculation and both central summands. The bases over the orbit section
+  and the comparison with the geometric ranks remain inputs.
+* K841C covers detection of nonzero subquotients and injectivity under the
+  indicated central, dimension, orbit and rank hypotheses.
+* K841D covers the positive radical quotient and transfer to the full lift.
+  The correspondence theorem, occurrence and nonvanishing at the chosen
+  row, the invariant pairing, the cycle comparison and unitary realization
+  are separate questions. The [paper entries](entries.tsv) retain the
+  conditional status of all six applications.
 
 M438A through M438H repeat verification after the toolchain change in
 [#840](https://github.com/jiajunma/unipotentrepn/issues/840). The
