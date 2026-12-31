@@ -1321,3 +1321,10 @@ import CombUnipotent.LeviExtension.GeometricFibreInjective
 import CombUnipotent.LeviExtension.GeometricFibreFinite
 import CombUnipotent.LeviExtension.GeometricFibreRestrict
 import CombUnipotent.LeviExtension.GeometricFibreLift
+import CombUnipotent.LeviExtension.RationalGraphEvaluate
+import CombUnipotent.LeviExtension.RationalGraphEntry
+import CombUnipotent.LeviExtension.RationalGraphUnit
+import CombUnipotent.LeviExtension.RationalGraphEquation
+import CombUnipotent.LeviExtension.RationalGraphLocal
+import CombUnipotent.LeviExtension.RationalGraphValue
+import CombUnipotent.LeviExtension.RationalGraphOpen
