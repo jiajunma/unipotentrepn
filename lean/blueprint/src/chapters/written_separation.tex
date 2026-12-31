@@ -1,6 +1,16 @@
 \chapter{Separating mixed inductions without changing bases}
 \label{chap:written_separation}
-% Paper entries: A-2.3 C-2.20 C-9.3 C-9.5
+% Paper entries: A-2.1 A-2.3 C-2.20 C-9.3 C-9.5
+
+For Theorem 2.1 we need the span of the positive
+induced classes for the full groups. Use the fixed
+flag below, through (S6) and the independence test.
+No comparison between different parabolics is required.
+When $G/L$ occurs in this calculation, a function
+$f(xmx^{-1})$ for fixed $m$ generally depends on the
+frame $x$ above the coset. We give the calculation
+after pairing in the Levi variable and justify the
+change of frame on each separated open set.
 
 Here is a direct route for the packet application in
 \#802. It bypasses the comparison of the standard and
@@ -168,16 +178,73 @@ conjugation invariant by cyclicity, first for finite rank
 operators and then by the norm limit. The compact-finite
 test functions are dense with all derivatives on a
 fixed enlarged compact support, by convolution on both
-sides with the kernels of V1. Consequently (I3) extends
-to these distributions in the form
+sides with the kernels of V1. We claim
 \[
  \Theta_{\rm ind}(f)=\Theta_L\left(
  m\longmapsto\Delta(m)^{1/2}\int_{K,N} f(kmnk^{-1})\,dk\,dn
                                       \right).               \tag{S2}
 \]
-The test on the right depends continuously on $f$ by
-compactness of its integration domain on each prescribed
-support. Pair isomorphisms between unitary simple
+Here $P=LN$ is the actual stabilizer of the given
+flag, $\Delta(m)=|\det(\operatorname{Ad}(m)|_{\mathfrak n})|$
+as a character of $L$, and $\Theta_L$ is the trace of
+the unitary inducing action $\tau$. Pull back to the
+product when a common central kernel is used. Matching
+signs make the resulting operator independent of the
+choice of lift. We take probability on compact groups,
+fix Haar densities on $G,L$ and normalize $dn$ by
+\[
+         dg=dk\,\Delta(m)\,dm\,dn,\qquad g=kmn .              \tag{S2a}
+\]
+This is an integration formula. The multiplication map
+has local sections by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#C1}{C1} and fibres
+$(k,m,n)\mapsto(ku,u^{-1}m,n)$ for $u\in K_L=K\cap L$.
+The density it gives is left $K$-invariant and right
+$P$-invariant, by the conjugation determinant on $N$
+for a right translation by $L$. Haar density on $G$
+has these invariances as well since $G$ and $L$ are
+unimodular by their nondegenerate invariant trace
+forms. Transitivity of these translations on $G$
+determines the constant, including on every component.
+Use this convention also for a point radical.
+
+Use left translation and
+$F(gmn)=\Delta(m)^{-1/2}\tau(m)^{-1}F(g)$, the inverse
+argument version of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#C3}{C3}. For compactly supported
+smooth $f$ with a finite span under both compact
+translations, the kernel from $k'$ to $k$ is
+\[
+     A(k,k')=\int_{L,N} f(kmn{k'}^{-1})
+                \Delta(m)^{1/2}\tau(m)\,dm\,dn .              \tag{S2b}
+\]
+Indeed in $\int f(ky^{-1})F(y)\,dy$ substitute $y=k'mn$
+by (S2a). On inverting the Levi and replacing $n$ by
+$mn^{-1}m^{-1}$ the radical Jacobian is $\Delta(m)$,
+giving (S2b). The integration is over a common compact
+set by closedness of $P$, compactness of $K$ and
+the continuous inverse to $L\times N\to P$. The scalar
+test after integration in $n$ has bounded left and
+right $K_L$ types uniformly in $k,k'$, by moving the
+compact translations to the two flag frames. Thus all
+operators in (S2b) factor on both sides through the
+same finite sum of compact Levi isotypes. As functions
+of $k,k'$ they are finite sums of products of scalar
+compact coefficients times finite matrices.
+
+Changing either frame by $K_L$ shows
+$A(ku,k'u')=\tau(u)^{-1}A(k,k')\tau(u')$.
+Thus the operator on all compact functions factors
+through the covariance projection and has image in
+the covariant space. Its trace there is the integral
+of its diagonal trace. Expand into rank-one kernels
+$v(k)\ell(k')$, each of trace
+$\int_K\ell(k)v(k)\,dk$. This proves (S2) for those
+finite tests. For arbitrary tests pass to the limit
+by the compact approximations above. The transform in
+(S2) is continuous on a fixed support, since derivatives
+may be taken under the integral over the common compact
+set. This argument takes traces only after smoothing.
+
+Pair isomorphisms between unitary simple
 realizations preserve the trace: the two positive
 forms are proportional, since their ratio on the
 finite compact spaces gives a commuting pair operator
@@ -253,14 +320,55 @@ Let $P_1=L_1 N_1$ stabilize the expanding line.
 In (S2) for this parabolic denote the test transform by
 $f\mapsto f_1$. When $f$ is supported in the separated
 open, restrict $f_1$ to the branch where the extreme
-eigenvalue is on the specified first line. Then (I4)
-and its substitution give exactly the test in (S3)
-up to conjugation in $L_1$. The branch can be cut out
-smoothly on the support. Indeed the spectrum of a
-triangular element equals that of its diagonal, and
-the chosen simple eigenvalue stays isolated. This
-argument makes sense before applying any distribution
-on $L_1$.
+eigenvalue is on the specified first line. This
+selection is open and closed on the relevant support
+since the triangular matrix and its diagonal have
+the same spectrum. Write $f_1^+$ for this test in
+the selected open of $L_1$. It has compact support
+there by separation. We now prove that the right
+side of (S3) is $T(f_1^+)$.
+
+In the radical of this parabolic substitute
+$n=m^{-1}xmx^{-1}$ with $x\in N_1$. Grade the Lie
+algebra by the dilation of the first line. In
+exponential coordinates each positive grade changes
+by $\operatorname{Ad}(m^{-1})-1$ on that grade and
+a polynomial in earlier grades, since brackets add
+grades. This follows by expanding the matrix exponential
+and logarithm, finite on the strictly triangular
+matrices. The same triangular calculation shows that
+Lebesgue measure in exponential coordinates is translation
+invariant. The unipotent subgroup lifts uniquely by
+these coordinates. All diagonal linear parts are
+invertible on this separated open. Thus the substitution
+is bijective by successive solution and has Jacobian
+$|\det(\operatorname{Ad}(m^{-1})-1|_{\mathfrak n_1})|$.
+After multiplication by $\Delta(m)^{1/2}$ this is
+$D_{G/L_1}(m)$, by pairing the radical with the dual
+opposite radical using the trace form. Both $m$ and
+$x$ now stay in compact sets on the test support,
+by (S2a) and the continuous triangular inverse on
+the selected branch.
+
+Changing $kmn$ into $kxm$ in (S2a), this time with
+$x=mnm^{-1}$, shows that $dk\,dx$ induces the quotient
+density on $G/L_1$. More precisely the map
+$(k,x)\mapsto kxL_1$ has fibres
+$(ku,u^{-1}xu)$ with $u\in K_{L_1}$. In each local
+section the density on the fibre is compact probability
+because the indicated right compact changes preserve
+$dk\,dx$. The base density follows by integrating a
+test on $G$ first over $L_1$ with the fixed $dm$.
+In the substituted formula for $f_1^+$ the test is
+$D_{G/L_1}(m)f(kxmx^{-1}k^{-1})$. Changing frame in
+a fibre conjugates $m$ by $u$. Pairing this test with
+$T$ removes that change by invariance. The pairing
+commutes with the integrals on compact chart supports
+by convergence of Riemann sums with every derivative.
+Partition the base into such charts. This proves the
+claim for $T$ and for any other invariant distribution
+on the selected Levi open. It proves no identity of
+the two tests for a fixed, unaveraged $m$.
 
 For an invariant central word $z$, let $z*f$ denote
 differentiation of left translations so integration
@@ -270,34 +378,48 @@ gives $d\pi(z)\pi(f)$. We claim
 \]
 for the full transform, where the shifted central
 polynomial of $z_{L_1}$ is the restriction to the
-same Cartan. Here is a way to verify the operator identity
-without assuming any density of irreducible characters.
-In (I3) use left translation on compactly supported smooth
-functions on $L_1$ as coefficient action. Work on test
-sections, with common compact support in this extra
-variable on compact charts. At evaluation at identity,
-the normalized central action on an arbitrary section is
-the projected Levi central word on its value. Indeed
-evaluation kills infinitesimal radical actions and turns
-a Levi letter into its coefficient derivative plus the
-half trace. Order words with radical on the left,
-opposite on the right. Grade zero discards every
-non-Levi term under evaluation. In this order the
-shifted projection is evaluated on a lowest weight
-vector, or apply the antipode to PB1. The outer shift
-is minus the half trace and cancels the added half
-trace, giving the stated $z_{L_1}$. Translation gives
-the same identity at every point since $z$ is invariant.
-Act on the kernel of $f$ with that identity. Differentiating
-under its integrals is legitimate on the fixed compact
-supports. The two kernels agree pointwise: test at any
-output point against local sections supported in arbitrary
-small source charts, using covariance on the compact
-fibre. The scalar convolution functions on $L_1$ therefore
-agree too, since left convolution on test functions
-is faithful by evaluation at identity against inverse
-tests. Integrate the diagonal in $k$ to obtain (S4).
-It restricts to the indicated open branch by locality.
+same Cartan. To prove this directly, suppress the
+compact average first. Put
+\[
+     Rf(m)=\Delta(m)^{1/2}\int_{N_1}f(mn)\,dn,\qquad
+     L_X f(y)=\left.\frac{d}{ds}\right|_0 f(\exp(-sX)y).
+\]
+Then
+\[
+  R L_X=0\quad(X\in\mathfrak n_1),\qquad
+  R L_A=(L_A+\rho_N(A)) R\quad(A\in\mathfrak l_1),
+\]
+where $\rho_N(A)=\operatorname{tr}(\operatorname{ad}(A)
+|_{\mathfrak n_1})/2$. The first identity is the
+left translation $n\mapsto m^{-1}\exp(-sX)mn$.
+The second is the derivative of the half modulus
+at $\exp(-sA)m$. They hold on all tests since the
+integrations are locally over common compact sets.
+
+Order a central word by the radical on the left,
+then the Levi and then the opposite radical on the
+right, using the ordered monomial basis of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#PB1}{PB1}.
+Its dilation weight is zero. Every term with an
+opposite letter therefore also has a radical letter,
+and $R$ discards it. The remaining word in the Levi
+commutes with the Levi since the discarded spaces
+are Levi-stable. Replacing each $A$ by $A+\rho_N(A)$
+is an algebra map since a trace of a commutator is
+zero. This gives $z_{L_1}$. To check the shift choose
+the positive system containing the radical roots.
+On a formal lowest weight $\gamma$ the unshifted
+projection reads the central polynomial of $z$ at
+$\gamma-\rho_G$ by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#PB1}{PB1} with the opposite positive
+system. Indeed all opposite terms kill that generator.
+Adding $\rho_N$ in the Levi gives the value at
+$\gamma+\rho_N-\rho_G=\gamma-\rho_{L_1}$. These
+polynomial evaluations determine the central word
+by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z4}{Z4}. They apply also in degree zero and with an
+abelian residual factor. Finally average the identity
+over $k$ on the tests $y\mapsto f(kyk^{-1})$.
+The original word is invariant under the full compact,
+so this proves (S4). The identity on the selected
+branch follows by locality.
 
 Apply (S4) to (S3) using $z$ acting by its central
 value on $\Theta$. Differentiation of test functions
@@ -306,10 +428,11 @@ in this inference, both $T$ and its transpose action
 by the invariant Levi word are invariant. For either
 distribution, evaluating on the branch of $f_1$ is
 the same as evaluating on the frame test in (S3).
-Indeed the extra integration along compact Levi
-frame changes in $K\times N_1$ just conjugates $m$,
-by (I4) and the quotient density calculation following
-it. This equality is needed only after pairing.
+Indeed the fibre integral following (S3) was compared
+after pairing with any such invariant distribution.
+For the transpose this uses invariance of $z_{L_1}$,
+which follows from the equivariant projection and
+the invariant half trace just computed.
 Thus the difference vanishes on every local test by
 the frame bump of (S3).
 Let $z_j$ have shifted polynomials the elementary
@@ -369,7 +492,7 @@ use the delta function of $gy-y$, with the tangent
 density corresponding to $dy$, and multiply the
 integrand by $\Delta_P(m)^{-1/2}$. In fact at the
 reference flag the delta removes the compact quotient
-coordinate in (I2), leaving $\Delta_P(m)\,dm\,dn$,
+coordinate in (S2a), leaving $\Delta_P(m)\,dm\,dn$,
 so the result is exactly (S2). At another flag use
 its compact representative. This description is
 independent of flag coordinates because the determinants
@@ -492,10 +615,16 @@ arbitrary in a relatively compact open of the good
 group. Take the lower bound on $u_m$ large enough
 to separate all these axes from its spectrum and
 reciprocals. These opens exhaust the good group.
-The entirely bad real cases were already settled
-by the exterior test. Assume here there is a good
-space of positive dimension. In $B$ a good line
-is allowed. Use the same lift for all readings of
+For the full groups of Table 2.1 allow
+a zero-dimensional residual space and in $B$ also
+a residual line. In the former case there are no
+remaining eigenvalues, the good representation is
+the prescribed line and the differential filter
+below is the empty product. Every reversal is
+available in the full orthogonal group. For the
+special even orthogonal version of the present test
+assume positive residual dimension, using the
+exterior test of chapter 3 at a split maximal end. Use the same lift for all readings of
 a metaplectic axis, whose root on the split Levi
 squares to $s_i$, by RL3. Conjugating an axis to
 its reciprocal by the compact quarter turn preserves
@@ -606,9 +735,35 @@ derivatives at an interior point give a Vandermonde
 matrix with distinct entries. At the greatest exponent
 the sign test gives separately for each signed list
 the same linear relation between the residual traces.
-The residual open was arbitrary. These traces are
-independent by (I1) and its approximation by finite
-compact tests. This proves linear independence of all
+The residual open was arbitrary. Here is a direct separation test
+for the remaining unitary traces. Fix one finite sum
+of compact projections $e$ meeting every residual
+simple under consideration. The trace relation can be
+tested after convolution on both sides with $e$, left
+translation by $k$ and left differentiation by any
+word $a$. Use a bump of integral one shrinking to the
+identity before these operations. Its integrated
+operator tends strongly to the identity. On the
+left, $e\,dU(a)U(k)$ is bounded of finite rank on
+the smooth vectors and extends to the Hilbert space
+by moving the adjoint word to the finite smooth
+range of $e$. Thus one obtains the same relation on
+$\operatorname{tr}(e\,dU(a)U(k)e)$ for every $a,k$.
+Take one basis of each $eS$ and put its entries in
+separate copies of the corresponding pair simple $S$.
+The tuple generates the sum over all simples. Otherwise
+a nonzero map to one simple would annihilate the
+tuple, a scalar row on its copies by the eigenvalue
+argument after (JH2), contradicting independence.
+A sum of words times compact operators can therefore
+act by the identity on one of these bases and zero
+on the others, since compact letters move past Lie
+letters by covariance. The trace relation forces the
+coefficient at that simple times $\dim eS$ to vanish.
+This proves independence, with the original component
+and kernel actions retained.
+
+This proves linear independence of all
 the induction classes, including repeated bad heights.
 With no bad entries the assertion is just independence
 of the good simple classes.
