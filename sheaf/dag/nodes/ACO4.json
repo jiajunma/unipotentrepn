@@ -1,0 +1,84 @@
+{
+  "id": "ACO4",
+  "kind": "statement",
+  "source": "AC companion oscillator.md#o4-one-coefficient-with-two-highest-weight-restrictions, O4",
+  "statement": "Leading minors give one nonzero joint highest coefficient on the Weyl algebra with shifted parameters uᵢ+m/2−i on both sides, padding the partition by zero, and both required triangular evaluations.",
+  "stmt_deps": [
+    "RectangularWeylData"
+  ],
+  "proof_deps": [
+    "ACO1",
+    "ACO3",
+    "ACZ2",
+    "ACZ4c",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "scope": "One complex orthogonal and one complex symplectic space, both orders, full groups and invariant centers, trace moment pairing, Weyl relations [u,v]=ω(u,v).",
+    "issue": 327,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/oscillator.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/oscillator.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use the triangular decompositions in GoodOscillatorHarishChandra. Here are explicit choices of the triangles, the evaluations and the joint tests. Use diagonal weights for the first vectors of the paired bases in O2. Take the orthogonal positive roots of Z2. On the symplectic side take\n$$\n e_i-e_j\\quad(i<j),\\qquad -e_i-e_j\\quad(i<j),\\qquad -2e_i.\n$$\nIn this display $e_i$ denotes a weight coordinate. This system is obtained from the usual one by reversing and negating the ordered coordinate list. Thus the two half sums have coordinates\n$$\n \\rho^G_i=m/2-i,\\qquad \\rho^H_i=-i\n \\qquad\\text{with indices starting at }1 .\n$$\nEquivalently count the terms containing the given coordinate. Conjugation by a signed permutation implements the change of positive roots, so for full invariant centers the polynomials of Z4 are unchanged. On either enveloping algebra use the PBW coefficient of the highest line, setting the torus equal to $\\lambda-\\rho$ in lower–diagonal–upper order and killing every word with a strict factor. The opposite evaluation uses upper–diagonal–lower order and $-\\lambda+\\rho$. Reversal with $Y\\mapsto-Y$ interchanges them, by the definition on ordered words. O3 and Z4 therefore give the required two evaluations also for singular parameters. This supplies the two triangles before any polynomial vector is chosen.",
+      "uses": [
+        "ACO1",
+        "ACO3",
+        "ACZ2",
+        "ACZ4c",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $P=\\langle p_1,\\ldots,p_n\\rangle$. Realize $\\mathcal W$ on $\\operatorname{Sym}(V\\otimes P)$. The generator $v\\otimes p_i$ multiplies by $z_{vi}=v\\otimes p_i$, and $v\\otimes q_i$ differentiates by **minus** contraction in column $i$ using $B_V(v,-)$. These formulas give the commutator in O1. The following formulas for the induced Lie action follow directly by substituting these generators in $Q$.\n\n* $\\mathfrak{so}(V)$ acts by the ordinary derivation on the row labels. Its constant correction vanishes because a skew matrix has trace zero.\n* The $\\mathfrak{gl}(P)$ block $E_{ij}$ sends each column $j$ to column $i$ as a derivation, with an additional scalar $(m/2)\\delta_{ij}$. Indeed the action on the creation space of a block $A$ preserving both summands is $\\sum A_{ab}(z_a\\partial_b+\\partial_bz_a)/2$. Apply this also to the preceding block.\n* The remaining positive symplectic root spaces act by second derivatives contracting two columns through $B_V$. Those in the opposite direction act by invariant quadratic multipliers. For example a symmetric block sending $p_i$ to $q_j$ and $p_j$ to $q_i$ gives a nonzero multiple of $\\sum_{a,b}(B_V^{-1})_{ab}\\partial_{ai}\\partial_{bj}$ in the chosen paired basis for $m>0$, with the diagonal block having the corresponding half factor. This follows since the second factor dual to a creation vector is a negative annihilation vector. Only the vanishing of these operators on the test and the adjoint root spaces matter.",
+      "uses": [
+        "ACO1",
+        "ACO3",
+        "ACZ2",
+        "ACZ4c",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the next formula use $e_a$ for the isotropic basis vector of $V$. For a decreasing list $u_1\\ge\\cdots\\ge u_l\\ge0$ of integers, let $u_{l+1}=0$ and put\n$$\n v_u=\\prod_{j=1}^l\n \\det(z_{e_a b})_{1\\le a,b\\le j}^{\\,u_j-u_{j+1}}.\n$$\nThis is nonzero by the diagonal monomials, including the empty product. Every positive root vector for the orthogonal group or for $\\mathfrak{gl}(P)$ kills it. On the first isotropic basis vectors each acts by zero or by replacing a later row or column by an earlier one. A determinant involving the later label already contains the earlier one. Every contracted second derivative kills it because $B_V$ vanishes on $\\langle e_a\\rangle$. The row and column degrees are $u_i$ up to $l$ and zero afterwards. Thus the two **shifted** highest weights have entries\n$$\n \\lambda_i(u)=u_i+m/2-i\n \\tag{O4}\n$$\nto ranks $r$ and $n$ respectively, padding $u$ by zeros. In particular the scalar $m/2$ on the symplectic side is essential even for the test $u=0$.",
+      "uses": [
+        "ACO1",
+        "ACO3",
+        "ACZ2",
+        "ACZ4c",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is a common coefficient that also works on the lower side of both triangles. Give the variables orthonormal linear labels in the paired basis, including the last unit vector when needed. Give distinct monomials zero inner product and the monomial of exponents $a$ squared norm $\\prod a_j!$. A multiplier has adjoint the matching derivative. The matrix of $B_V$ in this basis is real, symmetric and its own inverse. Adjoint on orthogonal derivations therefore takes a root space to the opposite one, as can also be seen by transposing the paired matrix units. The same holds for the column derivations, and the adjoint of a quadratic multiplication lies in the span of the contractions just described. Consequently\n$$\n f_u(D)=\\frac{\\langle v_u,Dv_u\\rangle}{\\langle v_u,v_u\\rangle},\n \\qquad\\text{linear in the second factor},\n$$\nsatisfies $f_u(1)=1$, $f_u(Dw(p))=0$, $f_u(w(b)D)=0$ and\n$f_u(Dw(h))=(\\lambda(u)-\\rho)(h)f_u(D)$ for either action $w$, every positive $p$, negative $b$ and torus element $h$. These are exactly Highest for both pullbacks of **one** functional. In particular evaluating an ordered PBW expansion on it gives the corresponding central character.",
+      "uses": [
+        "ACO1",
+        "ACO3",
+        "ACZ2",
+        "ACZ4c",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "ACSR1",
+  "kind": "statement",
+  "source": "AC companion single-reduction.md#sr1-the-step-and-its-classical-equations, SR1",
+  "statement": "At a good first deletion, given the preceding stable support equality, the doubled-degree symbols give a surjection C→gr Q. The classical joint equations admit lifts of every target top and the derivative is onto there.",
+  "stmt_deps": [
+    "GoodReductionDatum"
+  ],
+  "proof_deps": [
+    "GoodMomentRanks",
+    "ACH2",
+    "ACO1",
+    "ACK1",
+    "StableCentralCore"
+  ],
+  "bmsz": {
+    "scope": "Good dual diagrams of B,C,M,C*,D,D* on the complex full isometry groups in JAMS 4.6. All ranks including zero and balanced first pairs. No real-occurrence condition. Use the stable greatest ideal at each deletion.",
+    "issue": 534,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/single-reduction.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/single-reduction.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "At the empty list the valid types have space of dimension zero or an orthogonal line. Then $U=\\mathbf C$ and both conclusions hold. For starred groups use the same complex forms as in $C,D$ at every step. The induction is over all the resulting complex lists, even if a particular real form admits no painting. A nonempty list starting with $a$ passes to its tail. Write primes for data of the tail and let $W,V$ be the original and smaller defining spaces of dimensions $N,n$. Use the dimension offsets and column check H2. If the target has ranks $r_j$ with $r_0=N$, then\n$$\n    d=n-r_1\\in\\{0,1\\},\\qquad\n    r'_j=r_{j+1}\\quad(j\\ge1),\\qquad\n    d=1\\ \\Longrightarrow\\ N+r_2=2r_1 .\n$$\nFor excess one the first two dual rows agree, the target form is alternating and the source form is symmetric. The equal-pair check in $C$ thus also applies to the **complex** data of $C^*$. A lone $[1]$ of type $C$ has $N=n=0$ and still makes a step. A lone even row of type $M$ has $n=1$ and the source Lie algebra is zero.",
+      "uses": [
+        "GoodMomentRanks",
+        "ACH2",
+        "ACO1",
+        "ACK1",
+        "StableCentralCore"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use all of $E=\\operatorname{Hom}(W,V)$, with alternating form $\\omega(f,b)=\\operatorname{tr}(f^*b)$, and its Weyl algebra with $[f,b]=\\omega(f,b)$. Set\n$$\n \\begin{gathered}\n x=f^*f,\\quad y=ff^*,\\qquad\n A=\\mathcal W(E)\\otimes B',\\quad\n j(Y)=\\mu'(Y)\\otimes1+1\\otimes Y,\\qquad\n Q=A/Aj(\\mathfrak g'),\\\\\n R=\\operatorname{gr}A=\\mathbf C[E]\\otimes\\operatorname{gr}B',\\qquad\n C=R/(z-y/2).\n \\end{gathered}\n \\tag{SR1}\n$$\nThe denominator defining $Q$ is a **left ideal**. Use degree one on $E$ and degree two on PBW letters of $B'$. The variable $z$ of the latter uses trace duality. The commuting quadratic maps $\\mu,\\mu'$ have symbols $x/2,-y/2$ by O1, in either order of the forms. Since the trace form on the skew algebra is nondegenerate, the list in the definition of $C$ consists of the symbols of $j(Y)$ for a basis of $\\mathfrak g'$. There is always a surjection $C\\to\\operatorname{gr}Q$ of $R$-modules.\n\nAssume the support equality of (SR) for $B'$. The closed points of $C$ have $z=y/2\\in\\overline{\\mathcal O'}$. By J1 all have $x/2\\in\\overline{\\mathcal O}$. A nonzero scalar preserves all power ranks. For **each** $e\\in\\mathcal O$, equip $W/\\ker e$ with the form pulled back by $2e$ as in GQ4, embed it isometrically into $V$ and compose with the quotient map. This gives a point with $x/2=e$. At *every* point over $e$ we have $z\\in\\mathcal O'$ and $\\operatorname{im}f$ is nondegenerate of codimension $d$.",
+      "uses": [
+        "GoodMomentRanks",
+        "ACH2",
+        "ACO1",
+        "ACK1",
+        "StableCentralCore"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take the smaller stable maximal quotient $B'$ and assume\nits PBW variety is the smaller prescribed full closure.\nUse the algebra and left ideal SR1, with the source action\n$j(Y)=\\mu'(Y)\\otimes1+1\\otimes Y$ and degrees one in Weyl\nletters and two in PBW letters. Thus its symbol equations\nare $z-ff^*/2$. At any joint point over a target top the\nderivative of $ff^*/2$ is onto by K1.",
+      "uses": [
+        "GoodMomentRanks",
+        "ACH2",
+        "ACO1",
+        "ACK1",
+        "StableCentralCore"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

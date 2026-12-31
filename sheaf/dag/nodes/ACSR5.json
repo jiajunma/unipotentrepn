@@ -1,0 +1,71 @@
+{
+  "id": "ACSR5",
+  "kind": "statement",
+  "source": "AC companion single-reduction.md#sr5-recovering-the-local-ideal, SR5",
+  "statement": "Suppose the smaller stable quotient has the required support and is reduced over its top. At every outside top point the ambient PBW ideal of the new stable maximal quotient is the reduced orbit closure ideal. The same localized ring computes the invariant joint quotient.",
+  "stmt_deps": [
+    "GoodReductionDatum"
+  ],
+  "proof_deps": [
+    "ACSR4",
+    "ACSR2",
+    "ACSR3",
+    "ACU2",
+    "ACY2",
+    "ACG5a",
+    "ACFA3",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "scope": "Good dual diagrams of B,C,M,C*,D,D* on the complex full isometry groups in JAMS 4.6. All ranks including zero and balanced first pairs. No real-occurrence condition. Use the stable greatest ideal at each deletion.",
+    "issue": 534,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/single-reduction.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/single-reduction.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "We now use the **second** line of (SR) for $B'$. At every joint closed point over the top, $T$ in (SR2) is the completion of the reduced orbit ring of $\\mathcal O'$ at $z$. This is a power series ring. Here are details to avoid a general theorem about completions of reduced rings.\n\nChoose a linear complement of the infinitesimal centralizer in $\\mathfrak g'$ and conjugate $z$ by Cayley matrices of parameters in this complement. The derivative on the complement is injective. Project the result onto the same number of ambient coordinates with invertible derivative. Inverting their series shows that these parameters are in the image of the completed orbit ring. Conversely a deformation of $z$ over a finite local algebra satisfying the orbit equations has exactly the split ranks of $z$. The determining minors stay units and larger ones vanish. The ungraded chain argument of Y2 gives a conjugating isometry. Here each square root of a unit exists already over the finite local algebra, by the finite binomial expansion from a square root of its residue. The residue isometry centralizes $z$, so compose on the right with its constant inverse to reduce the transporter to the identity. In Cayley coordinates factor this isometry as a complementary Cayley factor times a centralizing one. The product in those coordinates has linear part addition on the two complementary spaces, so it has a unique inverse by successive degrees. The orbit deformation is therefore in our chart. Apply this to the universal point in each finite truncation of the completed orbit ring. The chart map is injective on functions by separatedness, proving the assertion.",
+      "uses": [
+        "ACSR4",
+        "ACSR2",
+        "ACSR3",
+        "ACU2",
+        "ACY2",
+        "ACG5a",
+        "ACFA3",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Fix $e\\in\\mathcal O$. Multiply one nonvanishing maximal minor of each positive-rank power of $e$, viewed as a polynomial $q$ of the outside matrix. Use $1$ if no power is required. In $C$ evaluate $q$ at $x/2$. At every closed point with $q\\ne0$ all power ranks are exact, so (SR2) is a power series ring also for $\\widehat C$. Its local ring embeds in the completion by G5. Hence $C[1/q]$ is reduced. Indeed a nonzero nilpotent would remain nonzero at a maximal ideal containing its annihilator. Moreover (SR3) is an isomorphism everywhere on this open since its kernel is finite and vanishes at every such maximal ideal.\n\nThe image in $C[1/q]$ of every polynomial vanishing on $\\overline{\\mathcal O}$ is now zero. Since $C^{G'}[1/q]$ embeds there by exact localization, the polynomial dies in both graded quotients of (SR5) after inverting $q$. In the reverse direction the first line of (SR) puts $\\operatorname{gr}I_\\lambda$ inside $I(\\overline{\\mathcal O})$. Together with generation by the outside variables this even gives\n$$\n C^{G'}[1/q]\\ \\simeq\\ (\\operatorname{gr}D)[1/q]\\\n \\simeq\\ (\\operatorname{gr}B)[1/q]\\\n \\simeq\\ \\mathbf C[\\overline{\\mathcal O}][1/q] .\n$$\nLocalize at $e$ to finish the induction. It permits arbitrary extra structure on the boundary before localization.",
+      "uses": [
+        "ACSR4",
+        "ACSR2",
+        "ACSR3",
+        "ACU2",
+        "ACY2",
+        "ACG5a",
+        "ACFA3",
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

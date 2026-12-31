@@ -1,0 +1,63 @@
+{
+  "id": "ACO5",
+  "kind": "statement",
+  "source": "AC companion oscillator.md#o5-the-longer-parameter-and-deletion-of-one-row, O5",
+  "statement": "For every outside full invariant central element there is a unique invariant smaller central element with the same Weyl image. At a good first row deletion their central scalars agree for the actual half-neutral lists.",
+  "stmt_deps": [
+    "RectangularWeylData",
+    "HalfNeutralParameter"
+  ],
+  "proof_deps": [
+    "ACO4",
+    "ACO3",
+    "ACZ4c",
+    "ACH2",
+    "HalfNeutralStrings"
+  ],
+  "bmsz": {
+    "scope": "Good dual diagrams of B,C,M,C*,D,D* on the complex full isometry groups in JAMS 4.6. All ranks including zero and balanced first pairs. No real-occurrence condition. Use the stable greatest ideal at each deletion.",
+    "issue": 327,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/oscillator.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/oscillator.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Suppose the target $s$ has rank $R$ at least the source rank $l$ of $a$. Choose for every target invariant $z$ a source invariant $z'$ with $w_s(z)=w_a(z')$, by O3. The equality of their O4 coefficients reads\n$$\n \\chi^a_{\\lambda(u)}(z')\n =\\chi^s_{\\lambda(u)\\,\\sqcup\\,(m/2-l-j)_{1\\le j\\le R-l}}(z),\n \\tag{O5}\n$$\nwhere $\\lambda(u)$ is truncated to length $l$. This is a polynomial identity in $l$ variables. Substitute $u_i=b_i+\\cdots+b_l$ and let the $b_i$ vary independently over nonnegative integers. A polynomial vanishing on this grid is zero by induction in the number of variables and the univariate root bound. Translation and the triangular substitution are invertible. Thus (O5) holds with **any** $\\lambda$ of length $l$. In particular the operator image is faithful on the smaller invariant center by Z4. This proves uniqueness of the included element $z'$ even if the indexing set for central elements has repetitions. Equality of evaluations for all $\\lambda$ conversely suffices for an operator match, by comparison with the already existing $z'$.\n\nIn the notation $N=|s|$, $M=|a|$ of defining dimensions, the entries to append, **doubled**, are\n$$\n \\begin{cases}\n N-2(l+1+i), & s\\text{ orthogonal},\\\\\n N-M-2i, & s\\text{ symplectic},\n \\end{cases}\n \\qquad 0\\le i<R-l.\n$$\nIn the first case $m=N$. In the second case $m=M$, $N=2R$, and we reversed the order and negated all entries, which leaves the multiset of squares unchanged. This is Neutral.tail, including the metaplectic and quaternionic cases.",
+      "uses": [
+        "ACO4",
+        "ACO3",
+        "ACZ4c",
+        "ACH2",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now write the target dual partition as $(x,\\xi)$ where $x>0$, and the source partition as $\\xi$. Relative to their partition sizes the offsets of the defining dimensions are $+1$ for $B$, $-1$ for $C,C^*$ and zero for $D,D^*,M$. The pairs are $B,M$ and $D,C$ and $D^*,C^*$ in either order. Hence $R=\\lfloor(x+|\\xi|)/2\\rfloor$, $l=\\lfloor|\\xi|/2\\rfloor$. For orthogonal target $M$ is even and $N-M=x+1$. For symplectic target $N-M=x-1$. Thus every added doubled entry equals $x-1-2i$. The number of entries is $\\lfloor x/2\\rfloor$, with one extra zero exactly when $x$ and $|\\xi|$ are both odd. This is exactly the positive half of the row of weights $x-1,x-3,\\ldots,1-x$ together with the new paired zero when applicable. Indeed among the zero weights of all odd rows we keep one per pair, leaving a single zero unused for odd size. It follows that the shorter half-neutral list and this tail give the longer one up to permutation, with all repetitions retained. This is the arithmetic behind `Przebinda.character`.",
+      "uses": [
+        "ACO4",
+        "ACO3",
+        "ACZ4c",
+        "ACH2",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

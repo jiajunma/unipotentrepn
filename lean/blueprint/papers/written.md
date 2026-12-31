@@ -177,6 +177,12 @@ for any proper ideal over the invariant character. The stable
 intersection and a selected central extension have the same
 dimension. A separate upper bound is required to identify the orbit.
 
+For good dual lists [one rectangular reduction](parabolic/reduction.md)
+proves [the stable PBW identity](../../../sheaf/dag/nodes/GoodStablePBW.json)
+and the actual ideal equality at every top. The argument starts with
+a [finite moment formula](../../../sheaf/dag/nodes/FiniteWickMoment.json)
+and proves survival of the unit before using a central character.
+
 [Mixed columns](parabolic/mixed.md) derive the common power-rank
 test for the two collapses and the [relevant plane](../../../sheaf/dag/nodes/MixedRealFlag.json).
 For Counting 9.3 the [four-row table](../../../sheaf/dag/nodes/ACF6.json)

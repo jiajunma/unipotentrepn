@@ -1,0 +1,48 @@
+{
+  "id": "FiniteWickMoment",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/reduction.md",
+  "statement": "For the univariate functional with zero odd moments and L(x²ʰ)=(2h−1)!! the product functional evaluates a product of linear forms by summing their pair contractions. On a fixed degree interval it has a finite nonnegative evaluation formula giving positive weight to any prescribed real point.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "ACFA1"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 444,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/reduction.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/reduction.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "On one real polynomial variable define $L(x^{2h})=(2h-1)!!$\nand $L(x^{2h+1})=0$, with $L(1)=1$. Work with its products\non finitely many coordinates. We need only two facts about\nthis functional, including strict positivity for a polynomial\nwhich is nonnegative everywhere and positive at a prescribed\npoint.\n\nFirst $L(\\exp(tx))=\\exp(t^2/2)$ as formal series. Hence for\nany list of complex linear forms $\\ell_i$ in the coordinates,\nthe moment of $\\prod_i\\ell_i$ is the sum over pairings of\nthe products of $L(\\ell_i\\ell_j)$, zero for odd length.\nTake the square-free coefficient of $\\prod t_i$ in the\nexponential of $\\tfrac12\\sum_{ij}t_it_j L(\\ell_i\\ell_j)$.\nEach pairing occurs once by cancellation of the permutations\nof pairs and their orders. This coefficient calculation can\nbe truncated at the number of forms.",
+      "uses": [
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the second fact, the inner product $L(fg)$ is positive\ndefinite on the real polynomials of degree at most $d$.\nThe coefficients $H_i(x)$ of $t^i/i!$ in\n$\\exp(tx-t^2/2)$ are monic of degree $i$, and multiplying\ntwo such series and applying $L$ gives $\\exp(st)$.\nThus their squared norms are $i!$ and different ones are\northogonal. Fix $a\\in\\mathbf R$. By the finite basis and\nCauchy–Schwarz, $|f(a)|^2\\le C L(f^2)$ for some $C>0$\non this space. Choose $0<\\epsilon<1/C$. Then\n$L'=L-\\epsilon\\,\\operatorname{ev}_a$ remains positive\ndefinite there. Define a self-adjoint matrix $A$ by\n$$\n             \\langle Af,g\\rangle'=L'(xfg).\n$$\nThis uses one extra moment, defined by the same functional.\nFor $\\deg f<d$ it satisfies $Af=xf$. Consequently\n$A^j1=x^j$ for $0\\le j\\le d$ and\n$L'(x^j)=\\langle A^j1,1\\rangle'$ through degree $2d$ by\nsplitting $j$ into two exponents at most $d$. A real\nself-adjoint matrix has an orthonormal eigenbasis. Indeed\na root of its characteristic polynomial is real by the\nadjoint identity on an eigenvector. Take a nonzero real\npart or imaginary part and continue on the perpendicular\ncomplement. The squares of the components of $1$ give\nnonnegative weights on the eigenvalues. Adding back\n$\\epsilon\\,\\operatorname{ev}_a$ represents $L$ through\ndegree $2d$ by a finite sum of nonnegative evaluations\nincluding positive mass at $a$. Take products for several\ncoordinates with $2d$ large enough for every degree. This\nproves strict positivity at any specified point of positivity.\nIt holds also for a complex polynomial taking nonnegative\nreal values, by applying the formula to real and imaginary\nparts.",
+      "uses": [
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

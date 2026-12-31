@@ -1,0 +1,47 @@
+{
+  "id": "ACK1",
+  "kind": "statement",
+  "source": "AC companion strictness.md#k1-why-excess-one-is-allowed, K1",
+  "statement": "At such a top joint point the derivative of ff*/2 on the full Hom space is surjective, including the excess-one symmetric line.",
+  "stmt_deps": [
+    "GoodReductionDatum"
+  ],
+  "proof_deps": [
+    "GoodMomentRanks",
+    "ACH2",
+    "ACFA1"
+  ],
+  "bmsz": {
+    "scope": "Good dual diagrams of B,C,M,C*,D,D* on the complex full isometry groups in JAMS 4.6. All ranks including zero and balanced first pairs. No real-occurrence condition. Use the stable greatest ideal at each deletion.",
+    "issue": 390,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/strictness.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/strictness.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "At a joint point $f$ of J1, put $U=\\operatorname{im}f$, $D=U^\\perp$ in $V$. The derivative of the **source** moment $y$ on full Hom is\n$$\n b\\longmapsto b f^*+f b^*=T-T^*,\\qquad T=b f^* .\n$$\nHere the adjoint of the product uses $(f^*)^*=-f$. Since $\\ker f^*=D$, the operators $T$ are exactly those vanishing on $D$. Indeed factor an arbitrary such map through $f^*$ and extend from its image by a vector-space complement. The image of the derivative comprises all skew block matrices with zero $D,D$ block. For a desired skew matrix take half its $U,U$ block and its entire $D,U$ block as the first block column of $T$, and zero as the second. If $d=0$ this gives everything. If $d=1$ the nondegenerate line is symmetric and has zero skew algebra. Thus again the derivative is onto. The full derivative has no other cokernel.",
+      "uses": [
+        "GoodMomentRanks",
+        "ACH2",
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

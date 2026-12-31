@@ -1,0 +1,50 @@
+{
+  "id": "GoodMomentRanks",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/reduction.md",
+  "statement": "If ff*/2 is in the smaller prescribed closure then f*f/2 is in the larger closure. All outside top points have lifts and every lift over them has nondegenerate image of codimension d, exact smaller ranks and the prescribed kernel.",
+  "stmt_deps": [
+    "GoodReductionDatum"
+  ],
+  "proof_deps": [
+    "ACH2",
+    "ACNC2",
+    "ACG1",
+    "ACFA1"
+  ],
+  "bmsz": {
+    "scope": "Good dual diagrams of B,C,M,C*,D,D* on the complex full isometry groups in JAMS 4.6. All ranks including zero and balanced first pairs. No real-occurrence condition. Use the stable greatest ideal at each deletion.",
+    "issue": 534,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/reduction.md",
+      "lean/blueprint/papers/ac/regular.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/reduction.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For a nonempty good dual list use the deletion in M4,\nwith dimensions $N,n$ and ranks $r_j,r'_j$. Write\n$W,V$ for its two opposite form spaces. At a closed point\nof the smaller bound require $ff^*/2$ to lie in this bound.\nThen $x=f^*f/2$ has ranks at most $r_j$ by J1. More\nexplicitly, its $(j+1)$-st power factors through the\n$j$-th power of $ff^*/2$. For the missing first rank use\n$\\operatorname{rank}f\\le n=r_1$ if $d=0$. If $d=1$,\n$2\\operatorname{rank}f-N\\le\\operatorname{rank}(ff^*)\\le r_2$\nand $N+r_2=2r_1$. These same inequalities at a target top\ngive $\\operatorname{rank} f=r_1$, so\n$\\ker f=\\ker x$ and the image is nondegenerate.\nThe operator $ff^*/2$ on that image is induced by $x$ on\nthe quotient by the kernel, and it is zero on the complement.\nThus all smaller ranks are exact there. For any given top\n$x$ put on $W/\\ker x$ the form $B_W(u,2xv)$, well defined,\nnondegenerate and of the opposite symmetry. An isometric\nembedding into $V$ exists by the dimension and parity\nconditions, using a symmetric line for the possible excess.\nComposition with the quotient gives the required $f$.",
+      "uses": [
+        "ACH2",
+        "ACNC2",
+        "ACG1",
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

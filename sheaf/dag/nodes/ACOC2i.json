@@ -1,0 +1,66 @@
+{
+  "id": "ACOC2i",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/reduction.md",
+  "statement": "For full orthogonal and symplectic groups invariant tensors are spanned by pair tensors. On Hom(W,V), the full V-invariant polynomials are generated in degree two by the entries of f*f.",
+  "stmt_deps": [
+    "ClassicalCompactData"
+  ],
+  "proof_deps": [
+    "FiniteWickMoment",
+    "ACFA1",
+    "ACC1"
+  ],
+  "bmsz": {
+    "scope": "One complex orthogonal and one complex symplectic space, both orders, full groups and invariant centers, trace moment pairing, Weyl relations [u,v]=ω(u,v).",
+    "issue": 444,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/reduction.md",
+      "lean/blueprint/papers/ac/isometry-chain.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/reduction.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Take the full orthogonal or symplectic group of $V$ in unitary\ncoordinates, with the compatible antiunitary $J$ of square\n$1$ or $-1$. For the orthogonal case take a matrix $T$ of\nindependent real coordinate variables. For the symplectic\ncase take a matrix in paired bases of blocks\n$$\n              \\begin{pmatrix}a&b\\\\-\\bar b&\\bar a\\end{pmatrix}\n$$\nwith separate real coordinate variables for the real and\nimaginary parts of each $a,b$. At real values $T$ commutes\nwith $J$. Write $T=UP$ with $P$ the positive semidefinite\nsquare root of $T^\\dagger T$. This root commutes with $J$\nby the real polynomial on its finite spectrum. The isometry\n$Pv\\mapsto Tv$ commutes with $J$ and extends to a unitary\ncommuting with $J$ by matching real or quaternionic bases\non the complements. Thus $U$ lies in the compact form.",
+      "uses": [
+        "FiniteWickMoment",
+        "ACFA1",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If $v\\in V^{\\otimes m}$ is fixed by that compact form, then\n$$\n \\langle v,T^{\\otimes m}v\\rangle\n       =\\langle v,P^{\\otimes m}v\\rangle\\ge0 .\n$$\nFor $v\\ne0$ there is strict positivity at $T=1$. By GQ1\nthe matrix $L(T^{\\otimes m})$ is injective on the invariant\nsubspace. On the other hand its range lies in the span of\nthe pair tensors. With real entries the covariance without\nconjugation is\n$L(T_{ij}T_{kl})=\\delta_{ik}\\delta_{jl}$. In paired\ncoordinates write $J_0$ for the block diagonal matrix with\nblock $\\left(\\begin{smallmatrix}0&1\\\\-1&0\\end{smallmatrix}\\right)$.\nThen this covariance is $2(J_0)_{ik}(J_0)_{jl}$. Indeed\nonly a variable and its conjugate within one block pair\nnontrivially, giving $2$ for $a,\\bar a$ and $-2$ for\n$b,-\\bar b$. Every term of GQ1 thus separates into a\nproduct of pair tensors on the output indices and a scalar\ndepending on the input indices. Each output tensor is\ninvariant under the full complex group, as it is a product\nof inverse forms up to scalars. Comparing dimensions now\nshows that the compact and complex fixed spaces are both\nthis span. The empty tensor gives the unit. For $V=0$\nall positive powers vanish.",
+      "uses": [
+        "FiniteWickMoment",
+        "ACFA1",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the polynomial algebra on $\\operatorname{Hom}(W,V)$\ntake symmetric tensors by averaging permutations. Contraction\nof two $V$ indices gives a matrix entry of the pullback\nform on $W$, equivalently an entry of $x=f^*f$ when a\nnondegenerate form identifies $W$ and its dual. Hence these\nentries generate the invariant algebra in degree two,\nand every odd invariant is zero. This proof includes\northogonal reflections. It uses only moments of polynomials\non finite-dimensional vector spaces.",
+      "uses": [
+        "FiniteWickMoment",
+        "ACFA1",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

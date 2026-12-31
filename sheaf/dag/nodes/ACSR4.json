@@ -1,0 +1,74 @@
+{
+  "id": "ACSR4",
+  "kind": "statement",
+  "source": "AC companion single-reduction.md#sr4-central-action-quotient-and-support, SR4",
+  "statement": "Given the smaller support equality the strict quotient with the actual invariant scalar maps onto the stable maximal quotient. Its PBW support is exactly the prescribed outside full closure.",
+  "stmt_deps": [
+    "GoodReductionDatum"
+  ],
+  "proof_deps": [
+    "ACSR3",
+    "ACSR2",
+    "ACSR1",
+    "ACO5",
+    "ACO3",
+    "ACZ1",
+    "HalfNeutralDimension",
+    "JosephDimension",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "scope": "Good dual diagrams of B,C,M,C*,D,D* on the complex full isometry groups in JAMS 4.6. All ranks including zero and balanced first pairs. No real-occurrence condition. Use the stable greatest ideal at each deletion.",
+    "issue": 534,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/single-reduction.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/single-reduction.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For $c\\in U(\\mathfrak g)^G$ take $c'\\in U(\\mathfrak g')^{G'}$ with $\\mu(c)=\\mu'(c')$ in the Weyl algebra. The existence, evaluation $\\chi_{\\lambda'}(c')=\\chi_\\lambda(c)$ and antipode identity $S(c')=c'$ follow from the purely polynomial O3–O5. In $Q$,\n$$\n        [\\mu'(Y_1)\\cdots\\mu'(Y_j)]\n          =[\\,1\\otimes(-Y_j)\\cdots(-Y_1)\\,] .\n$$\nMove the **rightmost** letter using $j(Y_j)$, commute the replacement through the remaining Weyl operators and iterate. Thus $c$ acts on the unit by $\\chi_\\lambda(c)$. The map in (SR4) is a unital algebra map, so this is its scalar value in $D$. Its kernel is proper by SR2 and is $G$-stable by equivariance. Consequently Z1 puts the kernel inside the stable $I_\\lambda^{\\rm st}$. We obtain the strict maps\n$$\n    U(\\mathfrak g)\\ \\twoheadrightarrow\\ D\\ \\twoheadrightarrow\\ B,\n       \\qquad\n    C^{G'}\\ \\twoheadrightarrow\\ \\operatorname{gr} D\\\n                \\twoheadrightarrow\\ \\operatorname{gr} B .\n \\tag{SR5}\n$$\nUse the ordinary quotient PBW filtration on $B$. For strictness of the second map use (SR4) and this definition. In the graded sequence we double PBW degrees. The outside polynomial variables have image $x/2$ in $C^{G'}$ and give the ordinary PBW symbols after the composite.",
+      "uses": [
+        "ACSR3",
+        "ACSR2",
+        "ACSR1",
+        "ACO5",
+        "ACO3",
+        "ACZ1",
+        "HalfNeutralDimension",
+        "JosephDimension",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Every polynomial vanishing on $\\overline{\\mathcal O}$ maps to a nilpotent in $C$ by SR1 and the polynomial Nullstellensatz. It thus maps to a nilpotent in $\\operatorname{gr} B$. Conversely L5 at the **diagram** in SR1 gives $\\dim V(\\operatorname{gr} I_\\lambda)\\ge\\dim\\mathcal O$. This lower estimate concerns every proper stable quotient over the character. In particular it takes no ideal-to-orbit equality as input. The finite union of the smaller strata has strictly smaller dimension P3. Hence the variety meets $\\mathcal O$. Stability under the full group gives the entire orbit and its closure, including both components in very even type. This proves the first line of (SR).",
+      "uses": [
+        "ACSR3",
+        "ACSR2",
+        "ACSR1",
+        "ACO5",
+        "ACO3",
+        "ACZ1",
+        "HalfNeutralDimension",
+        "JosephDimension",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "ACO1",
+  "kind": "statement",
+  "source": "AC companion oscillator.md#o1-the-algebra-on-which-to-compare-operators, O1",
+  "statement": "The Weyl filtration has symmetric associated graded, the two quadratic maps are commuting enveloping maps equivariant under both full groups, and their leading symbols are f*f/2 and −ff*/2.",
+  "stmt_deps": [
+    "RectangularWeylData"
+  ],
+  "proof_deps": [
+    "ACFA1",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "scope": "One complex orthogonal and one complex symplectic space, both orders, full groups and invariant centers, trace moment pairing, Weyl relations [u,v]=ω(u,v).",
+    "issue": 324,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/oscillator.md",
+      "lean/blueprint/papers/parabolic/reduction.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/oscillator.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $V$ be complex orthogonal of dimension $m$ and $T$ complex symplectic of dimension $2n$. Write $r=\\lfloor m/2\\rfloor$, $l=\\min(r,n)$. Use the full groups $G=\\mathrm O(V)$ and $H=\\mathrm{Sp}(T)$, including zero spaces. Put\n$$\n W=V\\otimes T=\\operatorname{Hom}(V,T),\\qquad\n \\omega(x,y)=\\operatorname{tr}(x^*y),\\qquad\n (g,h)x=h xg^{-1}.\n$$\nHere $v\\otimes u$ sends $w$ to $B_V(v,w)u$ and $B_V(v,x^*t)=B_T(xv,t)$. Thus $\\omega$ is the tensor product form. Passing to the opposite Hom convention uses this tensor identification on both sides. The two alternating forms can differ by a nonzero scalar. A scalar change of the generating vectors by a square root identifies the Heisenberg commutators and the normalized quadratic actions. In particular for V3–V4 with commutator $2i\\Omega$ rescale to $[w,u]=\\omega(w,u)$ after identifying the two spaces. The normalization of a quadratic is multiplied by the reciprocal commutator constant.",
+      "uses": [
+        "ACFA1",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the Weyl algebra $\\mathcal W$ with this last relation. Its filtration by generator degree has graded algebra $\\operatorname{Sym}(W)$. Indeed after choosing complementary Lagrangians the sorted words are products of multiplications and derivatives, up to signs. Swapping two letters removes a pair in the correction. They are independent on a polynomial ring. If $\\sum p_a(z)\\partial^a=0$, take a term of highest derivative order and repeatedly commute with the coordinate multipliers according to its multi-index. This leaves $a!\\,p_a$ and kills the other terms of that order. Apply to $1$ and descend. This also proves faithfulness for each such polarization.\n\nFor an alternating space $E$ take generators satisfying\n$[u,v]=\\omega(u,v)$ and dual vectors\n$\\omega(e^j,e_k)=\\delta^j_k$. Write\n$Q(S)=\\tfrac12\\sum_j(Se_j)e^j$ for an infinitesimal\nsymplectic map $S$. Its commutator with $w$ is $Sw$.\nThe two terms before dividing by two are\n$\\sum_j\\omega(e^j,w)Se_j$ and\n$\\sum_j\\omega(Se_j,w)e^j$, each $Sw$. The tensor\n$\\sum e_j\\otimes e^j$ is invariant since it represents\nthe identity via the form. Applying the commutator as a\nderivation therefore gives $[Q(S),Q(T)]=Q([S,T])$.\nThe same tensor gives equivariance under all isometries.",
+      "uses": [
+        "ACFA1",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use $E=\\operatorname{Hom}(W,V)$ with opposite form types\nand $\\omega(f,b)=\\operatorname{tr}(f^* b)$. The two actions\nare $f\\mapsto-fA$ and $f\\mapsto D f$. They commute.\nThe symbol evaluation $u\\mapsto\\omega(u,f)$ gives\n$\\operatorname{tr}(A f^* f)/2$ and\n$-\\operatorname{tr}(D f f^*)/2$ since the two Lie\nmatrices are skew. This convention works in both directions.\nTo exchange the two spaces use $f\\mapsto f^*$ and multiply\nby a scalar with the required square to preserve the\nalternating form. Indeed $(f^*)^*=-f$, cycling the trace\nand interchanging the two entries of $\\omega$ restores\nthe original pairing. The map intertwines the two group\nactions with the factors exchanged. Rescaling a commutator\nconvention rescales the quadratic coefficient by the\ninverse scalar. Hence O2–O5 give the same central identity\non both ordered Hom spaces.",
+      "uses": [
+        "ACFA1",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
