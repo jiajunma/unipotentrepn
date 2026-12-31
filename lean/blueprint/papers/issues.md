@@ -7,8 +7,8 @@ and links to merged proofs when the task is closed.
 
 | Priority | Scope | Issues |
 |---|---|---:|
-| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 262 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 501 |
+| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 264 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 502 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 7 |
 
 ## Order of work
@@ -913,3 +913,6 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | RPC2N28 | P2 | [#788](https://github.com/jiajunma/unipotentrepn/issues/788) | Counting v4 Example 2.28 — Eight labels for Sp₄(ℝ) | [#784](https://github.com/jiajunma/unipotentrepn/issues/784) |
 | RPC3N25 | P1 | [#789](https://github.com/jiajunma/unipotentrepn/issues/789) | Counting v4 Definition 3.25 — Goldie rank representation of a primitive ideal | [#718](https://github.com/jiajunma/unipotentrepn/issues/718), [#721](https://github.com/jiajunma/unipotentrepn/issues/721) |
 | RPC4N22 | P1 | [#790](https://github.com/jiajunma/unipotentrepn/issues/790) | Counting v4 Hypothesis 4.22 — Weak Vogan duality hypothesis | [#742](https://github.com/jiajunma/unipotentrepn/issues/742) |
+| NLCELL | P1 | [#800](https://github.com/jiajunma/unipotentrepn/issues/800) | Trace the finite cell inputs from spans to individual polynomial lines | [#721](https://github.com/jiajunma/unipotentrepn/issues/721), [#722](https://github.com/jiajunma/unipotentrepn/issues/722) |
+| NLWALL | P0 | [#801](https://github.com/jiajunma/unipotentrepn/issues/801) | Separate the one-ideal bound from the equality at singular real parameters | [#746](https://github.com/jiajunma/unipotentrepn/issues/746), [#749](https://github.com/jiajunma/unipotentrepn/issues/749) |
+| NLMIX | P0 | [#802](https://github.com/jiajunma/unipotentrepn/issues/802) | Account for all fibres when passing from one bad block to several | [#780](https://github.com/jiajunma/unipotentrepn/issues/780), [#782](https://github.com/jiajunma/unipotentrepn/issues/782) |
