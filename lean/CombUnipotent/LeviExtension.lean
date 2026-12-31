@@ -1269,3 +1269,10 @@ import CombUnipotent.LeviExtension.OrbitChartVariables
 import CombUnipotent.LeviExtension.OrbitChartTime
 import CombUnipotent.LeviExtension.OrbitChartOrbit
 import CombUnipotent.LeviExtension.OrbitChartAdd
+import CombUnipotent.LeviExtension.OrbitChartFixed
+import CombUnipotent.LeviExtension.OrbitChartZero
+import CombUnipotent.LeviExtension.OrbitChartVanishing
+import CombUnipotent.LeviExtension.OrbitChartProjection
+import CombUnipotent.LeviExtension.OrbitChartInjective
+import CombUnipotent.LeviExtension.OrbitChartRecover
+import CombUnipotent.LeviExtension.OrbitChartIdentification

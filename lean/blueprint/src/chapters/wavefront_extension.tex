@@ -10046,3 +10046,14 @@ vacuum coordinate and its inverse.
   \leanok
   Take the time coordinate at the extra label and apply $w$ to the first component at all remaining labels. Read time directly in the inverse and use $w^{-1}$ on the remaining entries. Evaluate the affine direction in this chart and use linearity for the added term.
 \end{proof}
+
+\begin{lemma}[Fixed directions in a split orbit chart]
+  \label{lem:levi_orbit_chart_identification}
+  \lean{BMSZ.Theory.LeviExtension.Effective.orbit_chart_fixed, BMSZ.Theory.LeviExtension.Effective.orbit_chart_zero, BMSZ.Theory.LeviExtension.Effective.orbit_chart_vanishing, BMSZ.Theory.LeviExtension.Effective.orbit_chart_projection, BMSZ.Theory.LeviExtension.Effective.orbit_chart_injective, BMSZ.Theory.LeviExtension.Effective.orbit_chart_recover, BMSZ.Theory.LeviExtension.Effective.orbit_chart_identification}
+  \leanok
+  Let $T\in\mathfrak p$. In a split orbit chart the positive entries identify the signed space $U=[\mathfrak g,T]\cap\mathfrak p$ with $\mathbf C^\alpha$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the split orbit chart $u$ in which the Cartan orbit involution acts by $+1$ on $\alpha$ and by $-1$ on $\beta$. An orbit direction belongs to the signed slice exactly when it is fixed, by the fixed bracket criterion. Such a vector has zero negative coordinates since $z=-z$ over $\mathbf C$ implies $z=0$. Conversely, a vector with zero negative coordinates is fixed, by checking the two coordinate families and using injectivity of $u$. The map from signed directions to positive coordinates is linear. It is injective since all negative coordinates already vanish. For a tuple of positive values append zeros in the negative slots and take its inverse under $u$. This inverse lies in the signed space, giving surjectivity. No assumption of positive dimension enters either direction.
+\end{proof}
