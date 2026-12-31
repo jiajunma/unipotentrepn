@@ -6,7 +6,7 @@
 
 ## New written arguments
 
-[Read the twelve chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.
+[Read the thirteen chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.
 
 | Start with | Argument | Remaining dependency |
 |---|---|---|
@@ -21,11 +21,14 @@
 | [Counting at a fixed real form](../src/chapters/written_counts.tex) | Restriction, determinant twists, the good and mixed counts, and the common-dot bijection | The upper bound and the independent classes, plus the corrected finite selections |
 | [Real forms beyond the table](../src/chapters/written_central.tex) | Finite maps, products, scalar characters of SU, and the two parameters of complex SL via equality of symbol supports | Apply chapter 11 for the real fixed group |
 | [Real structures](../src/chapters/written_realforms.tex) | Matrix forms, D₄, integration on covers, real points, maximal compact subgroups and admissibility for [#803](https://github.com/jiajunma/unipotentrepn/issues/803) | Use the next comparison for exchanged factors |
-| [Two central traces](../src/chapters/written_periods.tex) | Equal parameters in the complex matrix case and exclusion of genuine complex spin, including singular rows | Positivity at equal parameters [#804](https://github.com/jiajunma/unipotentrepn/issues/804) and the fixed real and quaternionic spin cases [#805](https://github.com/jiajunma/unipotentrepn/issues/805) |
+| [Two central traces](../src/chapters/written_periods.tex) | Equal parameters in the complex matrix case and exclusion of genuine complex spin, including singular rows | Positivity at equal parameters [#804](https://github.com/jiajunma/unipotentrepn/issues/804) and fixed spin factors [#805](https://github.com/jiajunma/unipotentrepn/issues/805) |
+| [Genuine quaternionic spin](../src/chapters/written_qspin.tex) | Obstruction at odd lengths, exchange of adjacent flag steps, the closed position and a positive induction for every allowed signed top | The fixed real signature case remains separate [#805](https://github.com/jiajunma/unipotentrepn/issues/805) |
 
-**Shortest route for A-2.1.** Start with chapter 8. The representation from (2.2) is the input, and the positive form is pulled back by one nonzero intertwiner. For the mixed cases it suffices to span the space of simple classes by classes of positive representations. Thus one can omit the common-constituent chapter when proving unitarity. The stronger packet bijection in A-2.3 uses it. The links in chapters 8–12 open individual steps in the public reader. The theorem on the broader class of real forms in A-2.2 has additional requirements.
+**Shortest route for A-2.1.** Start with chapter 8. The representation from (2.2) is the input, and the positive form is pulled back by one nonzero intertwiner. For the mixed cases it suffices to span the space of simple classes by classes of positive representations. Thus one can omit the common-constituent chapter when proving unitarity. The stronger packet bijection in A-2.3 uses it. The links in chapters 8–13 open individual steps in the public reader. The theorem on the broader class of real forms in A-2.2 has additional requirements.
 
 **Exchanged factors in A-2.2.** In chapter 12 prove the two directions of (T2) separately, then work over a rational function field in the squared exponential variables. The top polynomial monomials with parity tags in (T3) recover the two row lists by (T4). A genuine spin action would interchange the lists of counts, which is impossible. This gives a proof of the conclusion of [the spin paper, Theorem 7](https://arxiv.org/pdf/2303.03571#page=6) without invoking its assertion. Equality of the ordinary orbit dimensions would lose this information.
+
+**Quaternionic spin in A-2.2.** Chapter 13 uses the same linear module in two orders of a flag cut. For formalization start with the trace parity in (Q1) and the implications of the square-zero matrix in (Q2) for the two position tables. Prove (Q2) by descending the two open frame spaces from one Weyl module. The lower bound compares the two equivariant symbol classes after a compact character twist. The proof never identifies the two real group actions by that twist.
 
 ## Find a proof
 
@@ -81,4 +84,4 @@ Every intervening difference in the second chain is effective and their sum is $
 
 Run `python3 tools/written_proofs.py` at the repository root. Use `--write` to refresh section pages and `--export FILE` for the reader data. The generator checks the chapter list, label destinations, declared dependencies and paper identifiers against [the concordance](entries.tsv), [the companion](ac/nodes.tsv) and [the graded comparison](ac_steps.tsv). Prerequisite issue links describe planned work. They are separate from proof dependencies. An absent dependency annotation gives no assurance of self-containment.
 
-The public snapshot includes 6,411 definition and statement labels from 689 chapter files and 14,131 declared dependency edges. The second graph contains 534 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.
+The public snapshot includes 6,411 definition and statement labels from 690 chapter files and 14,131 declared dependency edges. The second graph contains 534 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.
