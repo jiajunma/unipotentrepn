@@ -712,4 +712,53 @@ at a single $y$ for all $z\ne0$, without any regularity requirement on
 the lifts. The argument uses the whole complex compact group and does
 not select a central character.
 
+**A uniform pencil on each row.** Write $M_i$ for the primitive space
+of rows of length $i+1$. Choose a flag $\delta\in\{0,1\}$ indicating a
+split of the length-one part. When $\delta=1$ and the index $0$ occurs,
+require a symmetric primitive plane with grading signature $(1,1)$ and
+orthogonal grading there. Let $d_i=\dim M_i$. The width of each root
+and the remaining length are
+$$
+  (b_i,w_i)=
+  \begin{cases}
+   (d_i,i-1) & i>0,\\
+   (0,1) & i=0,\ \delta=0,\\
+   (1,0) & i=0,\ \delta=1 .
+  \end{cases}
+$$
+In all three cases $2b_i+w_i d_i=(i+1)d_i$.
+For $i>0$, use the previously constructed long string with zero linear
+term. For an isomorphism $g:\mathbf C^{d_i}\to M_i$, use $g$ on one
+root and $S_i g$ on the other, where $S_i$ is the primitive grading.
+Since $S_i^2=1$, the grading now [exchanges the two sets of coordinates](../../../CombUnipotent/LeviExtension/PencilColumnRealization.lean).
+On the remaining string it acts by $(-1)^j S_i$ in slot $j$ and the
+operator is the shift. The shift vanishes after $w_i$ steps, also when
+the remaining string is empty.
+
+At $i=0$ the ordinary case keeps the whole primitive space with both
+corrections zero. For the split case choose a normalized null pair
+$u,v$ interchanged by the grading, with $B(u,v)=1$. The short plane
+construction supplies this pair by applying the primitive quotient
+calculation to the zero operator. Pairing with $v,u$ recovers both
+coordinates, so these vectors form a basis. The operator $L$ with
+eigenvalues $1,-1$ on $u,v$ is skew by the null pair equations and odd
+by the exchange. Take zero quadratic term. In this basis $zL$ has the
+two prescribed roots, and swapping the basis gives the same ordered
+roots for $-zL$. Thus [the two decompositions](../../../CombUnipotent/LeviExtension/PencilColumnFormula.lean)
+use one choice of coefficients for all $z\ne0$.
+
+**Sum of the graded models.** In a frame preserving the grading and
+the form, take the direct sum of each of the two corrections. The
+skewness equations add and the oddness equation holds on every
+coordinate. Regroup the first root spaces, the second root spaces and
+the middle strings separately. This intertwines the two actions
+coordinate by coordinate. There are finitely many strings, so any
+common upper bound for their nilpotency indices kills the sum by that
+power. For the empty sum the identity on the zero space is zero.
+Once the first root dimension equals $\dim E$, the fixed parabolic
+argument yields [a common middle element](../../../CombUnipotent/LeviExtension/PencilWittFormula.lean)
+for the family. The theorem takes the row decompositions and dimension
+equality as inputs. To apply it one must supply those dimensions at the
+given operator and identify the signed middle point.
+
 Apply the result separately to each $J'^i\operatorname{gr}X/J'^{i+1}\operatorname{gr}X$ with $J'=I(Y')$. The sum is the weak source coefficient by [B4](cycles.md#b4-the-associated-cycle-and-its-additivity). The equality of sums follows from exactness on the finite filtration and [S2](specialization.md#s2-specialization-in-one-parameter). An arbitrary point fibre need not be exact on that filtration. In particular the last argument does not replace the layer sum by the dimension of a single fibre of the unreduced module.
