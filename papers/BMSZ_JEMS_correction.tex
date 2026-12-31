@@ -1,0 +1,593 @@
+% Compile twice with pdflatex. All references are to the JEMS online-first edition.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[margin=25mm,top=26mm,bottom=25mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Corrections to Special unipotent representations of real
+  classical groups: Counting and reduction},pdfsubject={JEMS 10.4171/JEMS/1609}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=9500
+\widowpenalty=9500
+\displaywidowpenalty=9500
+\raggedbottom
+\makeatletter
+\def\ps@corrections{\def\@oddhead{\small\itshape Corrections to Counting and reduction%
+  \hfil\upshape J. Eur. Math. Soc.}\let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{corrections}
+\newcommand{\parthead}[2]{\par\addvspace{11pt}\pdfbookmark[1]{#1}{#2}%
+  \noindent{\large\bfseries #1}\par\nobreak\smallskip}
+\newcommand{\loc}[1]{\par\addvspace{6pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\co}{\check{\mathcal O}}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\AV}{\operatorname{AV}}
+\newcommand{\PBP}{\operatorname{PBP}}
+\newcommand{\lc}{{}^{L}\mathcal C_\nu}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\qa}{\mathcal Q}
+\newcommand{\Mp}{\widetilde C}
+\newcommand{\UA}{\widetilde A}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\atlas}[1]{\href{https://liegroups.org/tables/unipotentOrbits/#1.txt}%
+  {\textup{#1}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\large Corrections to}\\[4pt]
+  {\Large\bfseries Special unipotent representations of real classical groups:\\[4pt]
+  Counting and reduction}\\[7pt]
+  Original article by Dan Barbasch, Jia-Jun Ma, Binyong Sun and Chen-Bo Zhu\\[3pt]
+  \emph{J. Eur. Math. Soc.}, online first, 28 March 2025\quad
+  \href{https://doi.org/10.4171/JEMS/1609}{doi:10.4171/JEMS/1609}
+\end{center}
+\noindent
+Page and equation numbers refer to the published article.
+Theorems 2.1 and 5.3 already include the required multiplicities.
+The formulas for special unipotent
+representations in Theorems 2.12, 2.15, 2.16, 2.20 and 2.27 are unchanged.
+
+\parthead{The introduction and the counting bound}{count}
+\loc{Pages 1 and 3, abstract and \S1.1(c)}
+In both places say \emph{to the case where $\co$ has good parity
+and hence is analytically even}. For $\star=\UA$, analytic evenness
+requires only that the nonzero row lengths have the same parity.
+Good parity prescribes the parity of $n+1$ (Lemma 2.7).
+
+\loc{Pages 4 and 62, endoscopy}
+In the description of the Levi factor on p.~4 allow the diagonal
+central quotient for $\Mp$ as on p.~85. On p.~62 exclude also the
+unitary cases involving auxiliary covers from the endoscopy assertion.
+The product of the covering groups need not be an ordinary endoscopic
+group. The argument uses the matching in \S\S6.4--6.5 and Proposition 6.14.
+
+\loc{Pages 6--7 and 53--54, Corollaries 2.2 and 5.4}
+Put $W_0=W(\Lambda)$, $P=W_\nu$, $A=\Irr_{\overline{\OO_\nu}}(W_0)$
+and $d_\sigma=[1_P:\sigma]=\dim\sigma^P$. In the paragraph before
+Corollary 2.2 and in (3.14) restrict the assertion
+$d_\sigma\leq 1$ for $\sigma\in A$ to
+$\nu=\lambda_{\co}$, represented by $\check h/2$ as in \S2.3, or to the
+case where all factors of $W_0$ are classical. Under either hypothesis
+both corollaries apply verbatim. For arbitrary $\nu$, multiply each
+summand in both corollaries by $d_\sigma$. Thus
+\[
+ \sharp(\Irr_{I_\nu}(G))=\sharp(\Irr_{\nu,\overline{\OO_\nu}}(G))
+ \ \leq\sum_{\sigma\in\lc}d_\sigma
+                  [\sigma:\Coh_\Lambda(\mathcal K(G))].
+\]
+Keep the respective equality hypotheses. In the proof on p.~54 use
+the corrected (3.13) below and Theorem 5.3.
+
+\loc{Pages 17 and 19, \S2.8}
+In the heading following type $\Mp$ read $\star\in\{C,C^*\}$.
+Just before (2.13) replace $\{\alpha\}$ by $\{\gamma\}$.
+
+\parthead{The cell of the maximal ideal}{cell}
+\loc{Page 35, Proposition 3.33}
+Retain the first isomorphism. Replace the second by
+\[
+  (J_P^{W_0}\sgn_P)\otimes\sgn_{W_0}
+   \ \simeq\ \bigoplus_{\substack{\sigma\in A\\ d_\sigma>0}}
+                  \sigma^{\oplus d_\sigma}. \tag{3.13}
+\]
+Definition 3.34 records the support and is unchanged. Put
+$x=j_P^{W_0}\sgn_P$ and let $s$ be the unique special representation in
+the family of $x\otimes\sgn_{W_0}$. In the last assertion read
+$\sigma_{\nu,I_\nu}\simeq s$. It is the unique special constituent of
+(3.13), with multiplicity one.
+
+\loc{Pages 35 and 54, Lemma 3.35 and Proposition 5.5}
+In both statements and proofs replace $(j_P^{W_0}\sgn_P)\otimes\sgn_{W_0}$
+by $s$. Keep the condition that no element of $\tau_\Psi$ fixes $\nu$.
+The sign twist can be nonspecial, even when all multiplicities in (3.13)
+are one (see \href{https://arxiv.org/abs/2104.10821}{Lusztig,
+\emph{Adjacency for special representations of a Weyl group}, \S0.2}).
+At the end of the proof of Lemma 3.35 use [20, Korollar 3.6], as on
+p.~34. Strict inclusion $I\subsetneq I_\nu$ would imply
+$\dim\AV(I)>\dim\AV(I_\nu)$, contrary to Proposition 3.26.
+
+\loc{Proof of the corrected Proposition 3.33}
+Conjugate $\nu$ by $W_0$ to be dominant as in \S3. Then $P$ is
+the standard parabolic generated by the simple integral reflections
+fixing $\nu$. Write $F_\sigma$ for the family of $\sigma$ and
+$a_{\rm L}$ for Lusztig's $a$-function, distinguishing it from the first
+symmetric degree in \S3.6. Let $n$ be the number of positive roots of $P$.
+Every $P$-anti-invariant polynomial is divisible by the parabolic
+discriminant. Hence the first sign space is a line, in degree $n$.
+It follows that $x$ occurs once in $\Ind_P^{W_0}\sgn_P$ and
+$n=a_{\rm L}(\sgn_P)\leq a_{\rm L}(x)\leq b(x)=n$, where $b$ is the
+first symmetric degree. Thus $x$ is special.
+By induction of cells and reversal of their order by sign,
+\[
+  d_\sigma>0\ \Longrightarrow\ F_s\leq F_\sigma,\qquad
+  \lc=\{\sigma\in F_s:d_\sigma>0\}.
+\]
+Indeed, before twisting, all constituents lie below or in $F_x$ and
+equality of $a_{\rm L}$ forces equality of families. Frobenius reciprocity
+gives multiplicity $d_\sigma$ after twisting. Induction of the parabolic
+sign is a sum of left cell characters. Each cell in $F_x$ contains $x$
+once, so precisely one cell survives. Its sign twist is again a cell
+character and contains $s$ once. See
+\href{https://doi.org/10.4171/CMH/273}{Geck, \emph{Comment. Math. Helv.}
+87 (2012), Remark 2.3, Lemmas 2.6, 3.2, 3.3 and Theorems 4.1, 4.6, 4.7}.
+
+For the double cell module $X_F$ of Proposition 3.22(c), take coinvariants
+under the right action of $P$. By Lemmas 3.13 and 3.15 a basal element
+vanishing at $\nu$ is negated by a simple reflection in $P$. The remaining
+elements have distinct nonzero values, since each coset $wP$ has just one
+longest representative relative to the integral roots. Their coordinate
+functionals are $P$-invariant by evaluation, also on the cell subquotient.
+Thus the surviving classes form a basis, of size
+\[
+                \dim (X_F)_P=[W:W_0]\sum_{\sigma\in F}
+                                     (\dim\sigma)d_\sigma .
+\]
+In particular $F_s$ survives, and by Corollary 3.17 so does the family of
+$I_\nu$. By (3.10), Proposition 3.26 and the Springer dimension formula,
+the orbit dimension for $F$ is $2(|\Delta^+|-a_{\rm L}(F))$, nondecreasing
+in the family order. Here $j_{W_0}^{W}$ preserves the first symmetric
+degree of the special member. A surviving value in $F_s$ therefore has
+annihilator contained in $I_\nu$ and associated variety of dimension at
+most $\dim\AV(I_\nu)$. Strict dimension drop gives equality of ideals.
+For every $\sigma\in A$ with $d_\sigma>0$, the same dimension
+inequality follows from Definition 3.31 and the same argument applies.
+By Corollary 3.17 all these values belong to the one left cell of $I_\nu$.
+Consequently $\lc=\{\sigma\in A:d_\sigma>0\}$, and the surviving basis
+of $(X_{F_s})_P$ gives precisely its left cell module. Proposition 3.22(c)
+now gives the first isomorphism as well.
+
+\loc{Page 35, scope of (3.14)}
+The classical left cell characters are multiplicity free by the symbol
+formulas (see \href{https://arxiv.org/abs/math/0208154}{Lusztig,
+\emph{Hecke algebras with unequal parameters}, Chapter 22}). For the
+exceptional factors, in each ordinary parabolic column of
+\href{https://arxiv.org/abs/1810.05556}{Folz-Donahue, Jackson, Milev and
+No\"el, Tables 5--9}, take the unique nonzero row of least first degree
+and retain its family in
+\href{https://doi.org/10.2969/jmsj/05110001}{Gyoja, Nishiyama and Shimura,
+Tables 2--6}. Among the $4,12,17,32,41$ columns of types
+$G_2,F_4,E_6,E_7,E_8$ respectively, the only repeated entries
+in the retained families are
+\[
+ \begin{array}{c|c|c|c|c}
+  W_0&P&\text{column}&x&\text{multiplicity two before twisting}\\ \hline
+  F_4&B_2& L5& \phi_{12,4}&\phi_{16,5}\\
+  E_8&A_5+A_1& L28&\phi_{4480,16}&\phi_{7168,17}.
+ \end{array}
+\]
+For example take complex $F_4$ as a real group at $(\nu,\nu)$,
+$\nu=3(\omega_1+\omega_4)$. The coherent continuation representation is
+the regular bimodule by Theorem 4.5, since the Cartan gives the diagonal
+subgroup of $W\times W$ with trivial character. Each retained diagonal
+summand contributes $d_\sigma^2$ by Theorem 5.3 and the observation
+after Conjecture 4.14. The five single entries and one
+double entry give $5+2^2=9$, whereas the unweighted sum is six.
+Likewise in $E_8$ take three times the sum of the fundamental weights
+off the $A_5+A_1$ subdiagram. One obtains $8+2^2=12$ in place of nine.
+
+\pagebreak[3]
+The sign issue is independent. In Weyl groups the special characters
+whose sign twists are nonspecial have dimension $512$ in $E_7$ or
+$4096$ in $E_8$ by Lusztig, loc.\ cit. The parabolic columns just
+described give such an $x$ only for $P$ of type $A_4+A_1$
+(columns L20 and L18, respectively). In $E_7$, for instance,
+$x=\phi_{512,11}$ and $x\otimes\sgn=\phi_{512,12}$, although both
+retained constituents have multiplicity one.
+
+For $\nu=\check h/2$, the even part of the $\operatorname{ad}\check h$
+grading in the dual Lie algebra is reductive and contains the triple.
+Its roots are precisely the coroots integral at $\nu$, so its Weyl
+group is $W_0$. In each simple factor the projected triple is even
+or zero, with zero nodes giving the factor of $P$. If the factor and its
+zero subsystem have $N$ and $n$ positive roots, the orbit dimension is
+$2(N-n)$, since each irreducible adjoint $\mathfrak{sl}_2$-summand has
+one highest and one zero weight line. In the Atlas tables for
+\atlas{F4} and \atlas{E8} the only even diagrams at dimensions $40$ and
+$208$ are respectively $0200$ and $00002000$. Their zero subsystems
+are $A_2+A_1$ and $A_4+A_3$. This excludes both rows. There are
+no even diagrams at dimension $104$ in \atlas{E7} or $218$ in
+\atlas{E8}, excluding the two sign exceptions as well. Truncation factors
+over products by additivity of $a_{\rm L}$ and its lower bound under
+induction.
+
+For the real metaplectic group the strings of odd and even lengths
+give integral and strictly half-integral coordinates respectively.
+The coroots $e_i$ are integral only on the former block and the
+$e_i\pm e_j$ only within a block. Thus $W_0=W_{n_b}\times W'_{n_g}$
+is classical. Translation preserves the genuine summand, so (7.1)
+follows with equality as before from Corollary 4.24.
+
+\loc{Pages 37, 44 and 53}
+In the proof of Proposition 3.38 call $D(\check\Lambda)$ a set of coset
+representatives, as in (3.6). In \S4.3, in the first condition on
+$(w,\Gamma)$, read
+$\Gamma_{\nu+\beta}=\Gamma_\nu\otimes\xi_{\mathfrak b'}(w\beta)$.
+This is forced by subtraction in the second condition. Use $w\beta$
+also in the explanation of the character immediately below.
+In the first display on p.~53 replace $\Phi$ by $\Psi$.
+
+\parthead{Orientations and Cartan subgroups}{cartans}
+\loc{Pages 56--57, (6.2)--(6.5)}
+In the determinant preceding (6.2) replace $v_j$ by $v_{m+1-j}$,
+where $m=\dim V$. Thus on the top exterior power use
+\[
+ \langle u_1\wedge\cdots\wedge u_m,v_1\wedge\cdots\wedge v_m\rangle
+       =\det\bigl[\langle u_i,v_{m+1-j}\rangle\bigr]_{i,j=1}^m .
+\]
+In dimension $2n$ the reversal contributes $(-1)^n$, the determinant
+of the antidiagonal Gram matrix on p.~57. Keep the factors $\sqrt{-1}$
+in (6.3). On an orthogonal sum the extra sign is $(-1)^{m_1m_2}$,
+which is $1$ in (6.10). Delete the stray $f$ after $D^*$ in
+Remarks 6.1(b). Before (6.5) read \emph{Recall that}. In the
+compatibility condition after (6.5) read $u_1,\ldots,u_{2n}\in V$.
+
+\loc{Page 60, between (6.12) and (6.13)}
+For $A^{\RR}$ measure bad parity with respect to the original rank $n$.
+In the first case of each of the two coset formulas add
+\emph{or $\star=\UA$ and $n$ is odd}. In this case the bad rows are odd
+and the good rows even, giving
+$\Lambda_b=\ZZ^{n_b}$ and $\Lambda_g=(\tfrac12+\ZZ)^{n_g}$.
+This precedes the relevance condition (6.14).
+
+\loc{Page 63, Lemma 6.6}
+In the last sentence of the proof, after \emph{$W_g$-conjugate to},
+read $\lambda'_{\co_g}$. For $\star=\Mp$ choose $\lambda_{\co_g}$
+with nonnegative coordinates throughout, including on p.~76.
+
+\loc{Pages 64--65, Lemma 6.11 and (6.17)}
+In (a) take uniqueness on $V_b^g$ up to an isometry of either determinant.
+Equivalently, for oriented uniqueness fix the identification of the
+trivial line. Indeed the zero weight line in $V_b$ is intrinsic, and
+its orthogonal complement gives $V_b^g$. Reversing both orientations
+preserves their product. A reflection of the complement need not be
+replaceable there by a special isometry, since on a split Cartan every
+commuting isometry acts by reciprocal scalars on paired lines.
+In (6.16) a comparison of determinant $-1$ on $V_b^g$ can be combined
+with $-1$ on the odd-dimensional $V_g$, which commutes with $H_g$.
+Thus the matching is still unique up to $G$-conjugacy.
+
+\pagebreak[2]
+In (b), for $\star=\UA$, require the nontrivial covering element to
+map to the nontrivial covering element. In hyperbolic coordinates the
+eigenvalues on each pair are $z_i,\bar z_i^{-1}$, and
+$\prod_i z_i/|z_i|$ is a square root of the determinant. Two lifts
+with the same kernel action differ by a continuous sign on
+$(\CC^\times)^{n_b/2}$, hence coincide. Multiply the root coordinates
+in (6.17). For ordinary $A$ of odd rank use the matrix projection and
+$H'_b$ as on p.~65. These conventions include an empty block.
+
+\loc{Pages 65--67, \S6.5}
+Read $\Gamma:\Lambda\to\Irr'(H)$. Restrict
+$\Gamma_{b,\nu_b}\otimes\Gamma_{g,\nu_g}$ to $H'_b\times H_g$ and
+descend through $\zeta:H'_b\times H_g\to H$. In either double cover the
+two genuine signs cancel on the diagonal kernel. In the proof of
+Lemma 6.12 identify the Cartan Lie algebras by $d\zeta$. In (6.19) read
+$\Coh_{\Lambda_g}(\mathcal K'(G_g))$ in the second factor.
+In the proof of Proposition 6.14 read [77, Theorems 1.6 and 1.12].
+On p.~67 read \emph{basal} for \emph{basel}.
+
+\loc{Page 69, Proposition 7.4}
+Read $\Coh_\Lambda$ for $\Coh_{[\Lambda]}$ and cite Propositions 7.1
+and 7.2 for the real and quaternionic cases, respectively.
+
+\parthead{Weyl group representations and paintings}{weyl}
+\loc{Pages 72--73, Propositions 8.1 and 8.2}
+In the $D$ row of Proposition 8.2 replace $W'_c$ by $W_c$, keeping
+the final restriction to $W'_{n_g}$. Indeed, the compact planes of
+each sign may be permuted, and the split coordinates may be permuted
+within each of the two character classes. The determinant condition
+on the normalizer imposes one parity condition on the entire product.
+The stabilizer is therefore
+\[
+ W'_{n_g}\cap (H_t\times W_s\times W_r\times W_c\times W_d).
+\]
+If any coordinate is unpaired the product contains an odd sign change.
+Otherwise, in positive rank the restriction accounts for both
+orientations by the two double cosets. At rank zero there is one term.
+
+\loc{Pages 73--74, \S8.2}
+Add the real roots $\pm e_i\pm e_j$ for $2t<i<j\leq 2t+a$.
+In the last set of imaginary roots read $\pm e_k$ for $e_k$.
+In the range of $(c,d)$ add $n_b-c-d\leq 2t$, since
+$t_2=t-(n_b-c-d)/2$ must be nonnegative.
+
+\loc{Pages 72--73, 75--76, 78 and 80--81, the two constituents}
+Keep (8.1) and its character $\eta$. For induction directly into an
+even signed permutation group $W'$ in Propositions 8.1, 8.2, (8.10)
+and the proof of Proposition 8.6, embed $H_t$ on its paired coordinates
+by $h\mapsto v h v^{-1}$, $v=(1,-1,\ldots,1,-1)$, transporting
+$\eta$ with the embedding. In the quaternionic coordinates of \S6.1
+the imaginary roots on these pairs are $e_{2i-1}-e_{2i}$. The character
+in (4.6) is negative on ordinary interchange and positive on negative
+interchange, as this conjugation requires. Induction to $W$ is unchanged.
+
+On p.~75 replace the second bullet by the following rule. If
+$\tau_L=\tau_R=\sigma$ and $t=2r>0$, then $\sigma\in\Irr(\mathsf S_r)$.
+Of the two constituents of $(\sigma,\sigma)|_{W'_{2r}}$, denote by
+$(\sigma,\sigma)_{\rm I}$ the one containing $\eta$ on $H_r$ in the
+preceding embedding. The other is II. At $t=0$ use the trivial
+representation alone.
+
+Indeed simultaneous sign change on a pair forces the subset indexing
+one half of the bipartition to meet that pair exactly once. Interchanges
+act transitively on these choices. At one such choice the multiplicity
+space is $(\sigma\otimes\sigma)^{\mathsf S_r}$, a line. The exchange
+of halves is positive on this line in the original embedding by the
+invariant symmetric form on $\sigma$. Each coordinate sign change
+interchanges the constituents. Hence the conjugated line has exchange
+sign $(-1)^r$. For a nonnegative weight the stabilizer permutes
+equal coordinates. On a retained diagonal term its fixed line has
+positive exchange sign. Indeed the unique contributing orbit of
+subsets must be closed under complementation, hence bisects each
+block. Exchanging the halves then interchanges two identical
+one-dimensional invariant factors. Each negative coordinate reverses
+the sign once, giving (8.3). Use the type I/II rule immediately after
+(8.3) for $\Mp$ only on the diagonal, where $n_g$ is even.
+Off the diagonal the two labels on p.~78 agree.
+
+\pagebreak[3]
+\loc{Pages 79--83, Definition 8.5, Proposition 8.6, Corollary 8.7 and Lemma 9.2}
+Add $\pa^{-1}(\bullet)=\qa^{-1}(\bullet)$ in Definition 8.5, as in
+Definition 2.24(1). Use this condition in every count of
+$\PBP^\star(\co_b)$. The two diagrams start with the same $\sigma$ in
+(8.10). In Lemma 9.2 the location of the final $d$ in each column
+then determines the other letters. For $B,\Mp$ the left column has
+one additional box, filled by $c$ or $d$. For $C,D$ the equal columns
+have either all dots or last letters $d,c$, respectively.
+
+In the $D^*$ case of Proposition 8.6 with $n_g>0$, at the foot of
+p.~80 and on p.~81 respectively, read
+\[
+ \widetilde\tau_b=(\tau_{L,b},\tau_{R,b}),\qquad
+ \mathcal C_b=\Ind_{H_{n_b/2}}^{W'_{n_b}}\eta .
+\]
+Each diagram has size $n_b/2$ by (8.4)--(8.5). Delete the instruction
+to restrict $\mathcal C_b$. For $n_b>0$, inducing first to $W_{n_b}$
+and restricting back adds the other conjugate term.
+
+\parthead{Reduction to good parity}{reduction}
+\loc{Page 82, proof of Proposition 9.1}
+Take $\Psi_g\in\Coh_{\Lambda_g}(\mathcal K'(G_g))$ with
+$\Psi_g(\lambda_{\co_g})=\pi_g$. In the last display read
+$\sigma_{\mathcal C_g}\simeq
+(j_{W'_{g,\lambda_{\co_g}}}^{W'_g}\sgn)\otimes\sgn$.
+Here all factors are classical, so the sign twists in this display
+are special.
+
+\loc{Pages 83--85, proof of Proposition 9.3}
+Delete the assertion that the wavefront cycle is a single real orbit
+of multiplicity one. Several real orbits can have the same
+complexification. Apply the argument on pp.~84--85 first to a
+distinguished simple subquotient.
+
+Put $Y(\pi')=\Ind_{P_b}^{G_b}\pi'$. Its infinitesimal character is
+$\lambda_{\co_b}$. By (2.8), the choice of $P_b$ and [9, Corollary
+5.0.10], the complex associated variety of each simple constituent is
+contained in $\overline{d_{\rm BV}(\co_b)}$. Only the dimension bound
+is needed. For a very even orbit
+use the full infinitesimal character of the special orthogonal group
+specified by the relevant flag in Lemma 2.17. Each primitive
+annihilator is contained in $I_{\lambda_{\co_b}}$ and its variety
+has dimension at most that of the latter. By strict dimension drop
+each constituent belongs to $\operatorname{Unip}_{\co_b}(G_b)$.
+
+For $B,C,D$ the group $G_b$ is split special orthogonal by (6.12).
+Use the types $\lambda_l$ on p.~84, taking exterior powers of the
+first factor for $\mathrm{SO}(n_b,n_b+1)$ as well.
+For $\Mp$ use the exterior powers of the dual of the defining
+$\mathrm U(n_b)$-module times the half determinant restricting to the
+genuine character in (2.11). For $C^*,D^*$ use the trivial compact type.
+In each case the sum of these multiplicities in $Y(\pi')$ is one.
+Indeed, by compact Frobenius reciprocity the independent coordinate
+signs force the wedge to use exactly the coordinates of the sign
+blocks, after cancelling the common genuine character. This line
+transforms by the required determinants on the full compact block
+subgroup. In the quaternionic cases there is just one input, induced
+from trivial block characters. Hence exactly one simple factor,
+counted with multiplicity, contains a tested type.
+
+Refining the real blocks to a complete flag gives the same line in
+the minimal principal series by induction in stages. Thus for the split
+orthogonal groups the selected factor is the value of
+$\mathsf X\circ\mathsf P$ on pp.~84--85, by [75, Theorem 4.4.8].
+A block of size $b$ and sign $\epsilon$ contributes the doubled exponents
+$b-1,b-3,\ldots,1-b$, all with sign label $\epsilon$. These strings
+are symmetric. The multiplicity of $k$ minus that of $k+2$ for a fixed
+label gives the number of its blocks of size $k+1$, for $k\geq0$.
+This proves separation.
+
+Here is a direct check of separation for the cover $\Mp$. Write
+$I$ for the marked coordinates (the sign blocks), $\nu_i$ for the
+exponents and $T$ for the tested exterior type of degree $|I|$.
+On the line of compact maps $f$ from $T$, an invariant tensor
+$\sum u_j\otimes A_j\in(U(\mathfrak g_b)\otimes\operatorname{End}T)^K$
+acts by $f\mapsto\sum\pi(u_j)f A_j$. Exactness on compact types gives
+the same scalar on the selected factor.
+
+\newpage
+To compute it, evaluate at the identity. Ordering the factors as
+$\mathfrak n,\mathfrak a,\mathfrak k$ gives a polynomial in $\nu$.
+Its leading part is the $I,I$ entry of the symbol restricted to
+$\mathfrak a^*$, since brackets and compact letters lower the degree.
+For each $m\geq1$ we can take the leading part to be
+$\sum_{i\in I}\nu_i^{2m}$. Indeed identify the dual by half the trace
+form. In the decomposition $E\oplus E^\vee$ for the compact group,
+use the two off-diagonal blocks $Q,R$ of the noncompact part.
+Symmetrize the polynomial given by summing $(RQ)^m$ on the dual
+exterior slots. On the split Cartan $RQ=\operatorname{diag}(\nu_i^2)$.
+
+Simultaneous permutations of signs and exponents preserve the
+polynomial by the generic adjacent $\mathrm{GL}_2(\RR)$ intertwining
+operators, cancelling the common genuine twist. The identity extends
+to singular exponents by polynomiality. Place the marked coordinates
+first. All lower terms are separately symmetric in the two lists, hence
+polynomials in their power sums of degrees less than $2m$. Odd sums in
+each list vanish and the combined sums are fixed. Induction on $m$
+therefore recovers all marked even sums, hence the marked squares
+with multiplicities. Symmetry recovers the strings as above.
+
+Now use the inequalities on p.~85 with the injection just proved.
+Corollary 8.7 and Lemma 9.2 show that the selected factors exhaust the
+packet. Every constituent thus contains a tested type. Additivity and
+total multiplicity one give length one for each $Y(\pi')$, proving
+(9.3), including the empty flag.
+
+\loc{Page 86, Proposition 9.5}
+Read $\Ind_P^G(\pi'\widehat\otimes\pi_g)$ as in (9.5)--(9.6).
+Membership in the packet also follows directly from Propositions 9.1
+and 9.3 by (9.5).
+
+\parthead{Descent and the generating functions}{descent}
+\loc{Page 87, proof of Proposition 10.1}
+In the two displays following (10.1) and (10.2), respectively, use
+$(j,i)$ in both box sets and both paintings. If $b_i$ is the common
+number of dots in column $i$, the inequalities are
+\[
+ c_i(\iota_\wp)=b_i\leq c_i(\jmath_\wp)\quad(C^*),\qquad
+ c_{i+1}(\iota_\wp)\leq b_i\leq c_i(\jmath_\wp)\quad(D^*).
+\]
+In the second case only a final $s$ can follow the dots in a left row.
+These inequalities exclude a selected pair and also exclude a
+balanced pair by the unexchanged column formulas.
+
+\loc{Pages 91 and 96, labels}
+Use $\gamma$ for $\alpha$ in the definition of $\gamma'$ before
+Lemma 10.4 and in the $B$ rule on p.~96.
+
+\loc{Pages 95--96, \S10.5}
+Keep the descent (10.5). Put $r_i=r_i(\co)$ and retain
+$k=(r_1-r_2)/2+1$ in types $B,D$. In the multiset defining the tail
+use the following cuts both for the column ranges and for the boundary tests.
+\[
+\begin{array}{lll}
+ B & c_1(\iota)\ \longmapsto\
+  h_B=\max\{c_1(\iota),c_2(\jmath)\}=r_2/2,\\
+ D\ (|\co|>0) & c_1(\jmath)\ \longmapsto\
+  h_D=\max\{c_1(\jmath),c_2(\iota)-1\}=(r_2-1)/2.
+\end{array}
+\]
+Only the selection of $(2,3)$ changes these cuts. In $B$ keep the
+additional letter, using $c,s$ for $B^+,B^-$ respectively if
+$h_B=0$ or $\qa(h_B,1)\in\{\bullet,s\}$, and $\qa(h_B,1)$ otherwise.
+In nonempty $D$ take the first left column from row $h_D+1$ down.
+Replace its initial letter by $c$ precisely in case $D$(a) on p.~94,
+that is, when
+\[
+ r_2=r_3>0,\qquad \pa(c_2(\iota),2)=c,\qquad
+ \pa(i,1)\in\{r,d\}\quad(c_2(\iota)\leq i\leq c_1(\iota)).
+\]
+Checking only the endpoints can give two copies of $c$. Keep the
+formal $d$ for empty $D$ and arrange the letters in the order of
+Definition 2.8. Both corrected multisets have length $k$.
+
+\newpage
+\loc{Pages 96--97, Propositions 10.8--10.9 and Corollary 10.10}
+In 10.9(a) read $\tau\in\PBP_\star(\co,\wp)$ after \emph{for every}.
+The $\OO$ in $c_2(\OO)$ is the dual $d_{\rm BV}(\co)$ as printed.
+
+To verify (10.5), let $U$ undo $(2,3)$ on the orthogonal side and
+$V$ undo $(1,2)$ at the next step by Lemma 10.3. Keep later choices
+and do nothing for an absent choice. For the steps $N_1,N_2$ without
+these first choices we claim
+\[
+       \nabla_1=V^{-1}N_1U,\qquad
+       \nabla_2=N_2V,\qquad \nabla^2=N_2N_1U .
+\]
+Here $U$ preserves signature and tail. Heights through a letter
+include all preceding layers in its column.
+
+In $B$ interchange the first left and second right heights, and exchange
+the first common dot height with the second right height through $r$.
+Keep both heights through $s$ on the right. The two exchanged inner
+heights lie between these last two heights, and each differs by at most
+one from its corresponding outer height. This is an involution
+preserving $\#r-\#s$ and the boundary test. For $B^+$, $V^{-1}$
+takes the change to $s$ at the left bottom in (a) to the change to $r$
+at the right bottom in (b).
+
+For a selected pair in $D$ put $X+1=c_2(\iota)$ and $Y=c_1(\jmath)$,
+so $X>Y$. Write $t,u,v$ and $a,b,e$ for the heights through $s,r,c$
+in the first and second left columns respectively. If $t<X$, the
+strip inequalities $X\leq e\leq b+1$ and $b\leq t$ give
+$t=b=X-1$, $e=X$. Replace the final $cd$ of the second column by
+$rr$ or $rc$ according as $\pa(X,1)=r$ or $c$, and put $t=X$,
+$u=\max(u,X)$. This frees the inner $C$ painting obtained by deleting
+the first left column and matching the dots. Apply $V$ to it and
+restore the outer column, matching dots again. Its heights $t,u,v$
+fit since $t\geq X$, $v\geq X$ and the restored second column has
+height $Y+1\leq X$. The tail below row $X$ is unchanged.
+
+To invert, first apply $V^{-1}$ to the inner painting. The only
+constraints still to check are $b\leq t$ and $e\leq v$. If $b=X+1$
+and $t=X$, restore $cd$ and lower $t$ to $X-1$. Otherwise, if $e=X+1$
+and $v=X$, restore $cd$ and lower both $t,u$ to $X-1$. These are
+exactly the two changes above. For the signature put $q=c_1(\jmath)$
+and let $f$ be the third left height through $r$. The varying part of
+$\#r-\#s$ is $u-2t+q+b+f-2a$. The change in $u-2t$ cancels that in
+$b$. The exchange preserves $q+b+f-2a$, the varying part of
+$\#r+\#s$ in the inner $C$ painting. This proves signature preservation.
+After descent $V^{-1}$ cancels $V$, leaving precisely the change in
+$D$(b).
+
+For the inverse with the first choice absent put $\rho=\nabla^2\tau$.
+In $B$ take $c$ if present, otherwise the least tail letter.
+An extra $c$ or $s$ gives the original label $B^+$ or $B^-$. For
+$h_B>0$ the label $B^+$ or $B^-$ of $\rho$ then means a boundary dot
+or $s$, respectively. An extra $r$ or $d$ gives the boundary itself
+and the original label is that of $\rho$. In $D$ the recoloring occurred exactly at a
+positive tie with $\pa_\rho(h_D+1,1)=r$ and no $s$ in the tail.
+Indeed an unchanged $r$ at this position forces an $s$ to its left.
+Undo the recoloring by restoring $c$ in the second column and changing
+the added tail $c$ back to $r$ before sorting. In both types fill the
+remaining dots by matching. At a tie the boundary row fits precisely
+when $x_\rho=d$, or $x_\rho\in\{r,c\}$ and the tail contains $s$ or $c$,
+as in 10.9(b). For a symplectic first step undo $(1,2)$ before
+descending, in particular before determining the $B$ label. At a tie
+the excluded last letter is $s$ as in 10.8(b).
+
+In Corollary 10.10 the bit specifies the number of $d$'s. The parity of
+the first tail signature coordinate then determines the number of $c$'s
+and the two coordinates give the counts of $r,s$. When $B$ has $r_2=0$,
+the tail signature is $(p_\tau,q_\tau+1)$ and the extra letter is $c$
+or $s$ according to the label. Empty $D$ has one input. With $k$ as
+on p.~95 the one-row $C^*$ case has $r_1=2k+1$.
+
+\loc{Pages 98--99, Proposition 10.11 and the proof of Proposition 10.2}
+In both (a) and (b) use the initial factor
+$(\mathbf p\mathbf q)^{r_2(\co)-1}$. Use an equality in (b).
+In fact $c_2(\OO)$ equals $r_2-1$ in the
+strict case and $r_2$ at a positive tie, so the two signature shifts
+in Proposition 10.9 agree. Equivalently the tail has degree $2k$
+and $2(r_2-1)+2k=r_1+r_2$. Keep $h_k^S$ and the other factors.
+The recursions give independence of $\wp$ for the polynomials in
+$B,D$ and for the cardinalities in $C,\Mp$ by Proposition 10.12.
+\end{document}

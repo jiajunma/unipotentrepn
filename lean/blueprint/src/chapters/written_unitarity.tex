@@ -2,11 +2,50 @@
 \label{chap:written_unitarity}
 % Paper entries: A-2.1 A-2.3 A-2.4 A-3.16 A-10.9 A-12.5 C-2.12 C-2.15 C-2.16 C-2.20
 
-We give the pair and unitary argument for Theorem 2.1
-of the published paper. Classify the simple pairs
-first and use the invariant form test below for
-each one. The argument concerns Table 2.1. The next
-theorem enlarges the class of groups.
+\section{Theorem 2.1 and the division of the proof}
+
+For each real group $G$ in Table 2.1 of the published paper,
+let $\check{\mathcal O}$ be any nilpotent orbit of the indicated
+dual. Every member of (2.2) admits a continuous positive
+definite invariant Hermitian form. Its completion is an
+irreducible unitary representation of $G$. We use $M$ for
+the metaplectic row, and write $d$ for the defining complex
+dimension on the real side. In the following table the last
+column is the dual \emph{matrix} group acting by conjugation.
+In the covered unitary row take its quotient by $\{\pm1\}$,
+which has exactly the same action.
+\[
+\begin{array}{c|c|c|c}
+ &G& d & \text{dual matrices}\\ \hline
+ A_{\mathbf R}&{\rm GL}_n(\mathbf R)&n&{\rm GL}_d(\mathbf C)\\
+ A_{\mathbf H}&{\rm GL}_n(\mathbf H)&2n&{\rm GL}_d(\mathbf C)\\
+ A&{\rm U}(p,q)&p+q&{\rm GL}_d(\mathbf C)\\
+ \widetilde A&\widetilde{\rm U}(p,q)&p+q&{\rm GL}_d(\mathbf C)\\
+ B&{\rm O}(p,q)&p+q\text{ odd}&{\rm Sp}_{d-1}(\mathbf C)\\
+ D&{\rm O}(p,q)&p+q\text{ even}&{\rm O}_{d}(\mathbf C)\\
+ C&{\rm Sp}_{2n}(\mathbf R)&2n&{\rm O}_{d+1}(\mathbf C)\\
+ M&\widetilde{\rm Sp}_{2n}(\mathbf R)&2n&{\rm Sp}_{d}(\mathbf C)\\
+ D^*&{\rm O}^*(2n)&2n&{\rm O}_{d}(\mathbf C)\\
+ C^*&{\rm Sp}(p/2,q/2)&p+q,\ p,q\text{ even}&{\rm O}_{d+1}(\mathbf C)
+\end{array}
+\]
+All ranks and both signature coordinates may be zero
+subject to the displayed conditions. On $\widetilde A$
+adjoin a square root of the determinant. On $M$ use the
+metaplectic cover, with its two sheets also in rank zero.
+
+We follow the construction at good parity and reduction
+by the paired bad rows in Sections 2, 3, 10 and 12.
+For the unitarity conclusion it suffices to prove the
+span assertion below. The two linear rows use chapter 34,
+the two unitary rows use chapters 35 and 36, and the
+last six use chapters 29, 31--33 and 39 at good parity,
+then chapters 3, 6, 37 and 38 at mixed parity.
+All counts are on simple admissible pairs. The completion
+on a pair is proved in chapter 28. The last step (UF9)
+in chapter 30 returns to the particular action in (2.2).
+The arguments apply also to an empty packet since the
+corresponding upper bound then excludes a simple pair.
 
 \section{The pair and its packet}
 
@@ -43,6 +82,27 @@ algebras and $x\mapsto -S^{-1}x^\dagger S$ on the
 unitary algebra with signature matrix $S$.
 The finite covers have the same Lie algebras.
 
+Use the partition of the nilpotent on the dual defining
+space. In type A all partitions of its dimension occur.
+For a skew operator with form of symmetry $\epsilon$ the
+multiplicity form at row length $r$ has symmetry
+$\epsilon(-1)^{r-1}$ by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#G1}{G1}. In fact for the longest
+row use the pairing $(v,E^{r-1}w)$ on the quotient by
+$\ker E^{r-1}$. It is perfect by skewness. Lift generators,
+take their chains and remove the nondegenerate chain span
+by orthogonal projection. The finite inverse square root
+of the unipotent Gram correction of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#G1}{G1} fixes the form
+on that span without changing $E$. Repetition proves
+that even multiplicity is required exactly for the
+alternating multiplicity forms and that the resulting
+partition specifies the full orbit. In type A lift a
+basis of the successive quotients of
+$\ker E\cap{\rm im}\,E^{r-1}$ by the next such space
+to chains of length $r$. The chains are independent
+by applying powers of $E$ from the largest remaining
+height down, and their dimensions sum to the defining
+dimension by the rank differences.
+
 For a row of length $r$ take the string
 \[
                    \rho_r=((r+1-2i)/2)_{1\le i\le r}.
@@ -51,15 +111,54 @@ Indeed on a chain with diagonal entries $r+1-2i$
 the raising and lowering matrices with successive
 coefficients $i-1$ and $r-i$ have bracket this
 diagonal. These chain actions preserve the required
-form: on the irreducible chain pair positions $i$
+form. Pair positions $i$
 and $r+1-i$ with values $b_i$ given by
 $(r-i)b_{i+1}=-i b_i$ for $1\le i<r$, starting
 at $b_1=1$. The raising equation is the same after
 shifting the index. This is a perfect pairing of
 symmetry $(-1)^{r-1}$. Tensor by the primitive
 multiplicity form of complementary symmetry, available
-by the dual partition condition. This realizes the
-half-neutral coordinates. Keep all entries for type
+by the dual partition condition. The raising map has
+one Jordan block per chain, since all interior
+coefficients are nonzero. Transport by the preceding
+classification to realize a triple on the \emph{given}
+nilpotent, including the empty space.
+
+Here is independence of its neutral element in the
+sense used by (2.1). Write $E,F,H$ for any such triple.
+In a finite dimensional simple triple module choose
+a highest eigenvector $v$ of $H$ of weight $\lambda$,
+by taking a weight with no successor $\lambda+2$.
+Then $Ev=0$. The relations give
+\[
+    [H,F]=-2F,\qquad EF^j v=jF^{j-1}(H-j+1)v .
+\]
+The distinct weights force termination. If $F^m v$
+is last nonzero, the formula at $m+1$ gives
+$\lambda=m$. The string is a submodule and hence
+the whole simple. On any finite dimensional module
+$H^2+2H+4FE$ commutes with the triple by the same
+relations. Split into its generalized eigenspaces.
+All simple factors of one such space have the same
+$m$, since $m(m+2)$ separates nonnegative integers.
+In it the generalized $H$-weights are
+$m,m-2,\ldots,-m$, each with multiplicity the
+number of factors, by triangularizing along a
+composition series. On the generalized top space
+$E=0$ and $F^{m+1}=0$. The calculation above holds
+there with $H$ left as an operator. In particular
+$E^m F^m=m!\prod_{j=0}^{m-1}(H-j)$ is invertible
+there, so $EF^{m+1}=0$ forces $H=m$. The strings
+from any basis of this space are independent by
+applying $E^j$ in degree $j$, and span by dimension.
+Thus $H/2$ always has the specified strings with
+the block lengths of $E$. In the skew cases its
+opposite eigenspaces are perfectly paired, with
+nondegenerate zero space, so these eigenvalues
+determine its full isometry class as well. See the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:jns_parameters}{local parameter comparison}.
+
+Keep all entries for type
 A and one per opposite pair for skew types, dropping
 the extra zero of an odd dimensional dual orthogonal
 space. In $M$ the half trace pairing counts each
@@ -73,17 +172,90 @@ in symplectic type, from the differences in type A,
 differences and sums in the skew types and the extra
 single or double root in odd orthogonal or symplectic
 type. Thus the Verma relations of \texttt{Family.weight}
-use exactly $\lambda-\rho$. A central word kills the
-cyclic vector precisely when it belongs to its defining
-left ideal. Intersecting this test with invariance
-under the indicated matrix conjugations gives precisely
-the kernel in (2.1). By \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z1}{Z1} the sum of all proper
-stable ideals above this kernel is proper. Indeed their
-central projections have zero character value, whereas
-the unit has value one. A maximal member in
-\texttt{Family.Killed} is therefore the greatest one.
-In particular no choice of a Pfaffian sign has entered
-the test for the full group.
+use exactly $\lambda-\rho$.
+We verify the evaluation convention without requiring
+a classification of primitive ideals. Order the Lie
+basis by negative roots, Cartan and positive roots.
+By the ordered word proof of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#B2}{B2} the quotient by the
+Verma relations has the negative words as a basis.
+Indeed before tensoring with the one-dimensional
+Borel character, $U$ is free on those words as a
+right module over the upper Borel algebra. Hence
+the highest line is one dimensional and cyclic.
+A central element acts by its scalar there on the
+entire module. The scalar is polynomial in $\lambda$,
+with highest part in its filtration degree given
+by restricting its symbol to the Cartan dual.
+
+To see invariance under each simple reflection, let
+$e_i,f_i,h_i$ be its root triple and suppose
+$\lambda(h_i)=m$ is a positive integer. Use the
+positive roots of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z2}{Z2}, so $\rho(h_i)=1$. On the
+Verma generator $v$ the vector $f_i^m v$ is nonzero
+by ordered words and is killed by $e_i$ by the
+string formula. Every other positive root vector
+also kills it. Commuting that vector past the $f_i$'s
+only subtracts copies of the simple root, leaving
+a positive root whenever the bracket is nonzero,
+since some other simple coefficient is positive.
+Thus the new highest weight is $s_i\lambda-\rho$.
+The two scalar evaluations agree on this vector.
+Vary $m$ and the other coordinates to obtain the
+polynomial identity everywhere. The root triples
+here are obtained by pairing opposite root lines
+in the trace form. Invariance puts their bracket
+on the trace-dual line to the root, and scaling one
+vector makes the root value of the bracket two.
+In even orthogonal type the interchange of the
+last paired coordinates preserves the upper Borel
+and $\rho$, adding the last sign reversal on the
+full fixed algebra. This includes the rootless
+two-dimensional orthogonal case.
+
+In particular these are the invariants of permutations
+in type A and signed permutations in the skew types.
+For completeness the evaluation on the full fixed
+algebra is injective. An invariant symbol vanishing
+on the Cartan dual vanishes on its conjugates, which
+contain an open set since the commutator with a
+regular diagonal spans all root spaces. Use the
+trace identification and the inverse function
+argument in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#FA5}{FA5}. Surjectivity follows by symmetrizing
+the invariant trace powers, of even orders in the
+skew cases. Their top restrictions are the power
+sums in the coordinates or their squares up to
+nonzero scalars. These generate the invariant ring
+by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z4c}{Z4c}, so lift the leading homogeneous part and
+induct on degree. This argument also covers the
+empty coordinate list. Evaluation therefore gives
+exactly (2.1), with one value for the entire orbit.
+In particular the Verma left ideal test on fixed
+central elements is its kernel.
+
+Here is a direct version of the last step of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z1}{Z1}.
+Average each finite word space over a compact form
+of the full complex matrix group, including every
+orthogonal component. This gives a linear projection
+onto the full fixed algebra preserving all stable
+ideals. Indeed the compact form is dense for regular
+functions by the polar argument of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V1}{V1}, and the
+average stays in the intersection with the finite
+word space. The fixed algebra is central by
+differentiation. An element of it in a proper ideal
+above the kernel has value zero, since subtracting
+its value puts it in the kernel. Thus the evaluation
+of the average annihilates the sum of all proper
+stable ideals above the kernel but takes value one
+on the unit. This family is nonempty, by intersecting
+the conjugates of the Verma annihilator. Its sum
+is therefore the greatest proper such ideal.
+This identifies \texttt{Family.Killed} even at a
+very even parameter. A transition between adapted
+bases acts by one of the full conjugations preserving
+this ideal. The Lie action is fixed by the derivatives
+on the real form and complex linearity. These are
+exactly the hypotheses in the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:jfn_equivalence}{ten-row comparison of (2.2)}.
 
 All these ideal tests are on the enveloping action
 on the pair. For the classical nilpotent support
@@ -202,7 +374,7 @@ signature. Only that signature contributes, with
 rank at most the first integral rank, itself at
 most one by the algebraic line. Hence the first
 integral rank is one. The norm identity (UT9), the open
-pairing (UT11) and the polynomial projections in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AD7}{AD7} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AD8}{AD8} give a positive
+pairing (UT11) and the compact projections in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#UG1}{UG1} give a positive
 realization of that same line. This argument includes
 $k=c'_1$. Start with the prescribed empty seed.
 The construction supplies the smaller good representation
@@ -249,6 +421,10 @@ row. Good lengths are even in $B,M$ and odd in
 the other four rows. We spell out the join between
 the two different uses of theta lifting in this proof.
 
+Chapter 40 gives the finite induction entirely in
+terms of signatures, cuts and twists. One may use
+(PT1)--(PT2) of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#PT1}{PT1} as the parameters. Their
+identification with the corrected paintings is \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#PT6}{PT6}.
 At a corrected painting take the signature and the
 input and output twists of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#H1}{H1}. Recursively remove
 the first positive dual row. In the orthogonal
@@ -271,24 +447,28 @@ their compact-finite modules. We explain its place
 in the induction.
 
 The first requirement is occurrence on the indicated
-signature. By \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#H4}{H4} the marked prediction has a surviving
+signature. The two tests in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#PT2}{PT2} are proved separately
+for the two signs. At a tie at least the first of them
+survives by (PT3)--(PT4). By \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#H4}{H4} the marked prediction has a surviving
 term, and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#H3}{H3} shows that two histories for a fixed
-painting cannot give the same signed term. In \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#H5}{H5}
+painting cannot give the same signed term. In (PI10)
 the first margin at two or more rows $x\ge y$ is
 $D=x-y+\delta_{\rm est}$, with $\delta_{\rm est}=2$
 in ordinary and $4$ in starred type. Hence the
 first loss $\max(\delta_{\rm est}-D,0)$ is zero,
-also at equality. In the more general doubled
-calculation \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#E2}{E2} subtracts that loss from the second
-margin. In particular the smaller $C^*$ test needs
-$D-2>0$ and the ordinary $C^*$ test here has $D\ge4$.
+also at equality. In $C^*$ we use $D-2>0$
+in (RB10) and the last minor in (RB16).
 At a single row one can take any sufficiently large
 exponent on the finite source.
 
 To see why the lower calculation identifies a
-specific first quotient, keep all intermediate tests
-of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#E1}{E1}, including both determinant terms for $C,M$.
-The two weak sums in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#E5}{E5} agree at each doubled
+specific first quotient, keep all intermediate
+signatures, including both determinant terms for
+$C,M$. Use the scalar comparisons \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#RP1}{RP1} and the
+map of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#RP2}{RP2}. By \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#RP3}{RP3}--\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#RP4}{RP4} the second integral
+sum covers at least the top ranks of the normalized
+inductions. The upper sum equals these same ranks
+by (DC5), so (DC3) is an equality at each doubled
 orbit. Each summand of the difference is effective
 by the intervening surjections and geometric bounds.
 Every individual rank difference is therefore zero.
@@ -296,16 +476,17 @@ An actual class with zero rank everywhere is zero,
 so all the intervening effective differences vanish.
 The first defect lies between zero and its prediction,
 the interval on which \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#T5}{T5} detects vanishing under
-the second lift. Thus \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#E6}{E6} gives the predicted first
+the second lift. Thus \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#RP5}{RP5} gives the predicted first
 cycle. For target size at most one use \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#T7}{T7} directly.
 The integral quotient $I$ is therefore nonzero.
-On the algebraic side \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V5}{V5} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V6}{V6} give the pair
+On the algebraic side use \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V5}{V5} and the compact
+projection of chapter 31 to obtain the pair
 surjection $A(X)\to I_K$ with the input twist already
 included. The good filtration and the support bound
 give finite generation and finite compact multiplicities
 by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#C2}{C2}. Finite length follows from the additive top
 ranks of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#B6}{B6} and detection \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#N2}{N2}, since the scalar
-invariant character of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#O6}{O6} acts on the entire algebraic
+invariant character of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#O6a}{O6a} acts on the entire algebraic
 lift and each subquotient inherits its bound.
 
 For positivity use (PI5), (PI8) and the six
@@ -319,10 +500,13 @@ Orthogonal splitting and the unique simple quotient
 with multiplicity one give simplicity of $I_K$.
 The equal cycles and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#N5}{N5} now give zero kernel in
 $A(X)\to I_K$. All twists have unit modulus.
-The character calculation \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#O6}{O6} and the ideal test
-\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#N4}{N4} give membership. To recover the input use \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#H7}{H7}
+The character calculation \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#O6a}{O6a} and the ideal test
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#N4}{N4} give membership. To recover the input use \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#H7p}{H7p}
 with the full marked cycle, then the reverse implication
-in (JH1) after removing the output twist. The last
+in (JH1) after removing the output twist. In detail
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#PT3}{PT3} uses the minimum first coordinate in (PT5)
+before \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#PT4}{PT4} applies the joint relation. This
+recovers the previous pair even at a repeated tie. The last
 section of chapter 29 gives the induction on labels.
 Neither use of (JH1) supplies occurrence.
 
@@ -341,7 +525,8 @@ used in that argument has strictly shorter list.
 Use \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#PG3}{PG3} for the starred types, including the empty
 packet at a forbidden tie. Adjoining any further
 simple to the constructed list violates the bound.
-This proves the needed good exhaustion and gives
+The same count is (PT6) in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#PT5}{PT5} for the recursive
+parameters. This proves the needed good exhaustion and gives
 (U1) by taking those positive representatives.
 
 \section{Adding every bad pair}
@@ -361,58 +546,35 @@ checks detection after projecting to a prefix.
 \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#MB4}{MB4} counts the runs with their endpoint bits.
 For feasible dimensions (MF1) gives the
 good group. Removing paired bad rows preserves the
-conditions on its dual list. The parabolic exists
-by taking the real paired frames of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#FS2}{FS2} and their
-subflag. For $m=0$ use the previous section.
+conditions on its dual list. For a real flag use
+the paired frames in chapter 38. For $m=0$ use the previous section.
 
-Index the columns by the good simples and one signed
-multiplicity per height in real linear type, and
-only by the good simples in quaternionic linear type.
-By \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#LG4}{LG4} on the metaplectic product each block has
-its root character with square the determinant sign.
-Multiplying these roots gives the single linear sheet,
-and the diagonal kernel acts trivially against the
-genuine good representation. Thus \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#F2}{F2} identifies the
-column with the actual induction, with a positive form
-and the stated sector. The greatest ideal acts by
-zero by the flag operator argument \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#FR1}{FR1} with the good
-quotient retained. All factors are in the packet.
-For the full orthogonal group at an entirely bad
-very even end use the full flag space, retaining both
-orientations, as in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#F4}{F4} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#F5}{F5}.
+Take the $bh$ columns of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#MS1}{MS1} in chapter 38,
+indexed by the good classes and one signed count
+per real block height. The character in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#LG4}{LG4}
+descends against the residual genuine factor,
+including at residual size zero. The calculation
+in (MS2) and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#FL1r}{FL1r} identifies the chart action
+with (MF2), so \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#FR1}{FR1} gives the ideal on every
+column. A finite set of compact projections now
+bounds their lengths by (MF1).
 
-Write $a$ for the number of columns. By (MF1) there
-are at most $a$ simple classes. For the
-starred groups the disjoint signed supports in the
-separation chapter already imply coverage. In the
-ordinary groups with positive residual space, (S2)--(S6)
-give $a$ independent classes by separating real axes.
-Thus they span the class space. At zero residual
-dimension use the same separation calculation
-in $C,M$ with no remaining matrix or differential
-filters, and the common genuine character at rank
-zero in $M$. All choices of reciprocal remain available.
-In full split even orthogonal type the full group
-allows both orientations of the paired frame, so
-the same calculation applies there as well: the
-centralizer of the ordered axes is the split torus,
-all coordinate inversions are realized in the full
-group, and no residual sign remains. Alternatively
-restrict to the two determinant cosets of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#F4}{F4} and
-use the entirely bad argument in each orientation.
-For an empty good list of representations the upper
-bound is zero. Thus in all possible cases (U1) gives
-the form on $V$ and hence its unitary realization.
+In the starred rows \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#MS2}{MS2} recovers the good
+signed orbit from every mixed top term by (MS3),
+also at the maximal $D^*$ plane. In the ordinary
+rows \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#MS3}{MS3} uses (S2)--(S6) of chapter 6. The good
+parameter filter (MS4) leaves the terms (MS5)
+whose sign supports recover the signed counts.
+Residual trace separation includes a line and
+the empty complement. In full split even orthogonal
+type every interchange is possible, with no
+residual determinant condition. Thus \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#MS4}{MS4} supplies
+$bh$ independent classes, the full possible
+dimension by (MF1). If $h=0$ the packet is empty.
+Otherwise (U1) gives the required form.
 
-This gives the pair and unitary conclusion of
-Theorem 2.1 from the local steps. To obtain the stronger bijection
-in Theorem 2.3 use \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#UB3}{UB3} for the two unitary rows
-and the common-constituent argument for the other
-six. With zero residual space all columns there
-have the same residual support, so (O1) is automatic.
-For the ten-row unitarity target one can omit the
-entire normal jet argument (O1)--(O7) and the
-standard-family parts of the induction square.
+\section{Conclusion for the given representation}
+
 For formalization separate the pair test (U1) from
 the analytic estimates (UH2) and the descent (UH4).
 To conclude on an action given in (2.2), take a simple
@@ -422,3 +584,12 @@ above gives it a positive form. By chapter 30,
 into that Hilbert completion. Pullback in (UF9)
 gives the invariant positive definite form on the
 given space, as required in Theorem 2.1.
+
+\paragraph{Separate application.}
+To obtain the stronger bijection in Theorem 2.3
+use \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#UB3}{UB3} for the two unitary rows and the
+common-constituent argument for the other six.
+With zero residual space all columns there
+have the same residual support, so (O1) is
+automatic. The proof of Theorem 2.1 above
+ends at (UF9).
