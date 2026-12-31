@@ -102,8 +102,4 @@ actual rank $k$ and the simultaneous operator equations throughout.
 
 The resulting theorem identifies the relevant Cartans at the input
 to Lemma 6.11. It provides the plane with the action before the
-replacement. Constructing the action on the replacement and
-proving its uniqueness are the separate assertions of
-[#755](https://github.com/jiajunma/unipotentrepn/issues/755).
-The passage from allowed parameters to flags in Lemma 6.3 also
-has its own [proof task](https://github.com/jiajunma/unipotentrepn/issues/754).
+replacement. The [marked Cartan chapter](../src/chapters/written_cartans.tex) constructs the replacement, explains why oriented uniqueness fails in B and proves independence of the ambient matching. See [#755](https://github.com/jiajunma/unipotentrepn/issues/755) for the revised scope and [#754](https://github.com/jiajunma/unipotentrepn/issues/754) for the passage from allowed parameters to flags.

@@ -55,10 +55,26 @@ def steps():
     return ac_index.order(index)
 
 
+def written_chapters(heads):
+    """Index prose separately from environments carrying Lean declaration names."""
+    chapters = P.parent / 'src' / 'chapters'
+    found = defaultdict(list)
+    for path in sorted(chapters.glob('written_*.tex')):
+        source = path.read_text()
+        title = re.search(r'^\\chapter\{([^}]+)\}', source, re.M)[1]
+        row = re.search(r'^% Paper entries: (.+)$', source, re.M)[1].split()
+        assert row and len(set(row)) == len(row), path
+        for item in row:
+            assert item in heads, (path, item)
+            found[item].append(dict(name=path.stem, title=title))
+    return found
+
+
 def build(write, export):
     loc = labels()
     graph = steps()
     heads = paper_tasks.table('headings', 'id')
+    prose = written_chapters(heads)
     tasks = paper_tasks.render()
     assert tasks == (P/'proof-tasks.md').read_text()
     issues = dict(re.findall(r'^\| \[([^]]+)\].*?issues/(\d+)', tasks, re.M))
@@ -88,7 +104,7 @@ def build(write, export):
                 refs[ref] = f'lean/blueprint/src/chapters/{name}.tex#L{num}'
         nodes = related[item]
         records.append(dict(**row, kind=kind, page=heads[item]['page'], issue=issue,
-                            line=line, links=refs, steps=nodes, prerequisites=deps))
+                            line=line, links=refs, steps=nodes, prose=prose[item], prerequisites=deps))
         section = item.split('.')[0]
         lines = pages[section]
         lines.extend([f"### {item}", '', f"**{kind} · {row['title']}** · p. {heads[item]['page']} · "
@@ -96,6 +112,8 @@ def build(write, export):
         if issue:
             lines.extend([f'[Full range #{issue}]({BASE}issues/{issue})'+ (" " if deps else "") +
                           ' '.join(f'[prerequisite #{n}]({BASE}issues/{n})' for n in deps).strip(), ''])
+        for chapter in prose[item]:
+            lines.extend([f"Written argument · [{chapter['title']}](../../src/chapters/{chapter['name']}.tex)", ''])
         if nodes:
             lines.extend(['Written steps · '+' '.join(
                 f"[{k}](../{graph[k]['proof'][3:] if graph[k]['proof'].startswith('../') else 'ac/'+graph[k]['proof']})"
