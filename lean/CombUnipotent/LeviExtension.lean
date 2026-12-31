@@ -1200,3 +1200,8 @@ import CombUnipotent.LeviExtension.SeriesPathTime
 import CombUnipotent.LeviExtension.SeriesPathEntry
 import CombUnipotent.LeviExtension.SeriesPathInjective
 import CombUnipotent.LeviExtension.SeriesPathExistence
+import CombUnipotent.LeviExtension.SeriesPathBase
+import CombUnipotent.LeviExtension.SeriesPathParameter
+import CombUnipotent.LeviExtension.SeriesPathOrbit
+import CombUnipotent.LeviExtension.SeriesPathOrigin
+import CombUnipotent.LeviExtension.SeriesPathSection
