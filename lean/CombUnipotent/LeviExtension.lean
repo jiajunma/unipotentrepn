@@ -1993,3 +1993,6 @@ import CombUnipotent.LeviExtension.PuncturedEquationLift
 import CombUnipotent.LeviExtension.PuncturedEquationKernel
 import CombUnipotent.LeviExtension.PuncturedEquationEval
 import CombUnipotent.LeviExtension.PuncturedEquationZero
+import CombUnipotent.LeviExtension.PuncturedEquationImage
+import CombUnipotent.LeviExtension.PuncturedEquationFixed
+import CombUnipotent.LeviExtension.PuncturedEquationShift
