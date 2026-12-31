@@ -4,8 +4,13 @@ Use the user's language in conversation. Write GitHub issues, checklists,
 progress notes, project documentation and Lean doc comments in English.
 Preserve notation, paper identifiers and links.
 
-## Counting and unitarity scope
+## Representation classification, Counting and unitarity
 
+- Classify representations throughout the project as $(\mathfrak g,K)$-modules,
+  including the classical groups and spin groups in both papers. For each
+  parameter construct the pair, prove simplicity, determine exactly when
+  two parameters give isomorphic pairs and prove exhaustion in this category.
+  Retain the action of the full compact group when testing isomorphism.
 - Work on *Counting and reduction* entirely in the category of admissible,
   finitely generated $(\mathfrak g,K)$-modules. Count isomorphism classes
   of simple pairs. Retain the full compact group, including components and
