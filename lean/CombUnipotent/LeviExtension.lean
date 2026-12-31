@@ -1360,3 +1360,8 @@ import CombUnipotent.LeviExtension.GeometricMotionPoint
 import CombUnipotent.LeviExtension.GeometricMotionRead
 import CombUnipotent.LeviExtension.GeometricMotionCharacter
 import CombUnipotent.LeviExtension.GeometricMotionAgreement
+import CombUnipotent.LeviExtension.PencilSectionTime
+import CombUnipotent.LeviExtension.PencilSectionValue
+import CombUnipotent.LeviExtension.PencilSectionPoint
+import CombUnipotent.LeviExtension.PencilSectionOpen
+import CombUnipotent.LeviExtension.PencilSectionIdentification
