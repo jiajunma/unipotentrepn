@@ -2011,3 +2011,6 @@ import CombUnipotent.LeviExtension.ParameterCompleteTransfer
 import CombUnipotent.LeviExtension.ParameterCompleteQuotient
 import CombUnipotent.LeviExtension.ParameterCompleteRegular
 import CombUnipotent.LeviExtension.ParameterCompleteProjection
+import CombUnipotent.LeviExtension.ParameterCompleteAction
+import CombUnipotent.LeviExtension.ParameterCompleteKernel
+import CombUnipotent.LeviExtension.ParameterCompleteEquation
