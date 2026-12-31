@@ -1401,3 +1401,6 @@ import CombUnipotent.LeviExtension.OperatorPencilPoint
 import CombUnipotent.LeviExtension.OperatorPencilCharacter
 import CombUnipotent.LeviExtension.OperatorPencilEvaluate
 import CombUnipotent.LeviExtension.OperatorPencilLift
+import CombUnipotent.LeviExtension.CompactPencilFinite
+import CombUnipotent.LeviExtension.CompactPencilPoint
+import CombUnipotent.LeviExtension.CompactPencilOpen
