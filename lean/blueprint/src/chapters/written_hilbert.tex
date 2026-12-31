@@ -1,0 +1,399 @@
+\chapter{From a positive pair to a unitary representation}
+\label{chap:written_hilbert}
+% Paper entries: A-2.1 A-2.2 A-2.3 A-3.16 A-10.9 A-12.5 C-2.20 C-9.5
+
+We give the unitarity step for \#707 and \#708, and
+the intertwiner used in \#802. Classification in both
+papers concerns simple $(\mathfrak g,K)$-modules. The
+extra assertion for a class carrying a positive form
+is that it is realized by a unitary representation of
+the specified real group. We prove this by estimates
+on the module itself. Only the last section of this
+chapter needs test sections on a flag.
+
+\section{Data and a uniform radius}
+
+Use a real reductive group $G$ with compact subgroup
+$K$ and a $K$-invariant splitting
+$\mathfrak g_0=\mathfrak k_0\oplus\mathfrak p_0$ for
+which $K\times\mathfrak p_0\to G$, $(k,X)\mapsto k\exp X$
+is a diffeomorphism. Take an invariant real symmetric
+bilinear form negative definite on the first summand,
+positive definite on the second and orthogonal between
+them. In chapter 25 use (PG1) with $B$ on the semisimple
+part and corresponding signed scalar products on the
+centre. The proof below also allows outer components
+preserving these data. In the matrix groups use the
+positive compact frame of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#A1}{A1} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#C1}{C1} and the real
+trace pairing with its two signs. The adjoint of a
+group matrix belongs to the group. Positive powers
+of $g^*g$ stay there by diagonalization, since the
+isometry form pairs reciprocal eigenvalues and real or
+quaternionic structures preserve the positive functional
+calculus. This gives the polar factorization with the
+full compact group, also in the determinant-one subgroup
+by the determinant of a positive power. It lifts to a
+finite cover by taking the exponential of the same
+noncompact logarithm and putting the remaining factor
+in the inverse image of the compact. The same applies
+to the spin preimages and their unions of components.
+
+Take an admissible pair $M$, locally finite and smooth
+on compact spans, with compact differential equal to
+the Lie action there and the usual covariance for all
+$k\in K$. Suppose a positive definite Hermitian form
+on $M$ satisfies
+\[
+  (kv,kw)=(v,w),\qquad (Xv,w)+(v,Xw)=0
+           \quad(k\in K,\ X\in\mathfrak g_0).                 \tag{UH1}
+\]
+Let $\mathcal H$ be its Hilbert completion. The compact
+action extends continuously, first on finite spans and
+then by density and the isometry bound. The projection
+(PG4) has on $\mathcal H$ exactly the same range as
+on $M$, since the latter is finite dimensional and
+dense in the former. In particular the compact-finite
+part remains exactly $M$.
+
+Write $A_i,B_j$ for orthonormal bases in $\mathfrak k_0$
+and $\mathfrak p_0$ with the indicated sign changes.
+The element
+$\Omega=\sum_j B_j^2-\sum_i A_i^2$
+is central and fixed by $K$, by invariance of the
+inverse tensor. Choose a finite sum $E$ of full compact
+isotypes in $M$, and let $E_m$ be the span of words
+of length at most $m$ on $E$. These are finite
+dimensional and stable under $K,\Omega$. On $E_m$
+the norm of $\Omega$ is at most its norm on $E$.
+Indeed it is symmetric by (UH1), diagonalizes on $E$
+and commutes with the letters, so only those same
+eigenvalues occur. Each $A_i$ on $E_m$ has norm at
+most $a_E+c_0m$, since $E_m$ is an image of
+\[
+             \bigoplus_{r=0}^m
+                  \mathfrak g^{\otimes r}\otimes E .
+\]
+On the tensor product use invariant factor norms.
+Take $c_0$ bounding the basis operators on the adjoint
+space and $a_E$ bounding them on $E$. The compact
+operators on the image are skew-Hermitian in its actual
+form, so their norms are bounded by the same spectral
+bound. No comparison of tensor and quotient norms
+is necessary.
+
+For $w\in E_m$ we have
+\[
+   \sum_j\|B_j w\|^2=\sum_i\|A_i w\|^2-(\Omega w,w).
+\]
+Consequently there is a constant $C>0$ depending only
+on the Lie and compact bases and an integer $a\ge1$
+depending on $E$ such that
+$\|Xw\|\le C(m+a)|X|\,\|w\|$
+for every real or complex letter, by Cauchy--Schwarz
+in the basis coefficients. Iteration gives, for $v\in E$,
+\[
+   \|X_1\cdots X_r v\|
+     \le C^r\,a(a+1)\cdots(a+r-1)
+                           |X_1|\cdots|X_r|\,\|v\|.           \tag{UH2}
+\]
+The empty product is one. If all sums in the calculation
+are empty the group is compact and its given action
+already suffices. This argument needs only admissibility,
+even before finite generation has been proved.
+
+\section{Local multiplication on the completion}
+
+For real $X$ with $C|X|<1$ put
+\[
+                       U_Xv=\sum_{r\ge0}X^rv/r!
+                    \qquad(v\in M).
+\]
+The bound after dividing by $r!$ is
+$\binom{a+r-1}{r}(C|X|)^r\|v\|$. Thus convergence holds
+on a \emph{common} ball independent of $v$, although
+$a$ can change. The scalar product
+$(U_{tX}v,U_{tX}w)$ is constant in $t$ on its real
+interval of convergence. Differentiate the absolutely
+converging double series, using (UH1) on each pair of
+terms to cancel consecutive terms. This gives an
+isometry extending to $\mathcal H$. Moving powers
+across the form shows its adjoint is $U_{-X}$ on the
+dense space and hence everywhere. Since both are
+isometries the extension is unitary. Strong continuity
+follows by density.
+
+For small $X,Y$ the series for $U_X U_Y v$ is the
+double series on the ordered words $X^iY^jv$.
+Apply the bounded extension to the successive finite
+sums for $U_Y$ and use (UH2) with $C(|X|+|Y|)<1$.
+Let $Z=\log(\exp X\exp Y)$ in the real local chart.
+After additionally shrinking a common ball we have
+\[
+                            U_X U_Y=U_Z .                     \tag{UH3}
+\]
+Indeed multiply $X,Y$ by one parameter $t$. On
+$|t|\le1$ and a slightly larger disk the analytic
+logarithm in chapter 25 is small enough to substitute
+in the norm-convergent power series on each $v$.
+Use the complex series on vectors for this substitution,
+without claiming bounded operators at nonreal $t$.
+The Taylor series on the two sides agree by the
+formal multiplication identity proved there. Evaluate
+at $t=1$ and use density. The same construction gives
+$kU_Xk^{-1}=U_{\operatorname{Ad}(k)X}$ by pair covariance,
+taking a $K$-invariant norm on the Lie algebra. On small
+compact exponentials $U_X$ agrees with the original
+operator on each finite compact span by ordinary
+matrix exponentiation.
+
+\section{Every loop and every component}
+
+For a path from one in $G^0$, subdivide and multiply
+the operators (UH3) for the successive increments
+$g_i^{-1}g_{i+1}$ in a small identity chart. Use
+subintervals on which \emph{all} relative increments
+are sufficiently small, possible by uniform continuity
+on the parameter interval. Further subdivisions do
+not change the product by (UH3) and a common refinement
+gives independence. A homotopy fixing endpoints does
+not change it either. Subdivide the parameter square
+finely enough that all pairwise relative increments
+inside each little square lie in the chart of (UH3).
+The two products from one corner to its opposite
+equal the diagonal operator. Multiply along rows
+and cancel neighbouring vertical edges. This gives
+equality on the two paths.
+
+The polar deformation $k\exp X\mapsto k\exp(tX)$,
+$1\ge t\ge0$, fixes $K$ pointwise. It pushes every
+loop based at one to a loop in $K^0$. That loop
+has operator one since the small increments there
+already act by the given representation. Thus paths
+with the same endpoint have equal products, by
+concatenating with a reversed path. Left translation
+preserves increments, so concatenating with a left
+translated path proves multiplication on $G^0$.
+This gives a strongly continuous unitary action
+$\pi_0$, agreeing with the given compact action on
+$K\cap G^0=K^0$ by the same deformation. Conjugate
+the increments to see that every $k\in K$ satisfies
+$k\pi_0(g)k^{-1}=\pi_0(kgk^{-1})$.
+
+Every $g\in G$ can be written $k h$ with $k\in K$
+and $h\in G^0$. Define
+\[
+                          \pi(kh)=k\pi_0(h).                  \tag{UH4}
+\]
+Changing the factorization uses only $K\cap G^0$,
+so is harmless. The conjugation rule gives the group
+law, and continuity follows on each open component.
+This keeps \emph{every} compact element and in particular
+each deck operator or component character. The derivative
+is the given Lie action on $M$ by the series. Thus
+the representation is of the specified group itself.
+A common central subgroup acting trivially in a
+construction with products also acts trivially on
+the completion by density, giving descent to the
+specified quotient.
+
+Uniqueness on this Hilbert space needs no uniqueness
+theorem for unbounded differential operators. If an
+action has the stated differential on $M$ then along
+a real one-parameter group the successive derivatives
+on $v$ are its translates of $X^j v$. By unitarity
+and the integral remainder the error after order $r-1$
+at time one is at most $\|X^r v\|/r!$. It tends to
+zero on the common ball. Thus (UH3) and (UH4) are
+forced.
+
+\section{Submodules, isometries and simple classes}
+
+A pair submodule $M_1$ of a positive pair splits
+orthogonally. Split on each finite isotype. Distinct
+isotypes are orthogonal by compact averaging and
+(UH1) makes the algebraic perpendicular stable under
+the real letters, hence under their complex span.
+The series shows that $\overline{M_1}$ is invariant
+under small $U_X$ and therefore under the entire group,
+and (PG4) recovers exactly $M_1$ from it.
+Conversely a closed invariant subspace has dense
+compact-finite vectors by the compact approximations
+of chapter 25. Its intersection with $M$ is stable
+under the Lie letters by taking difference quotients
+inside a closed space. This proves simplicity on
+the pair exactly when the Hilbert representation is
+irreducible.
+
+If one starts with an admissible unitary action having
+finite-dimensional compact isotypes, these isotypes
+consist of differentiable vectors to every order.
+Indeed averaging any vector against a smooth bump
+on the group gives an orbit differentiable in Hilbert
+norm by differentiating the translates of the compactly
+supported bump in $L^1$. A shrinking mass-one bump
+approximates the vector by strong continuity. Apply
+(PG4). The projection preserves such differentiability
+by differentiating under the compact integral, and
+density on a finite-dimensional range gives the assertion
+for every projected vector. Lie letters preserve compact
+finiteness by adjoint covariance. In an irreducible
+admissible unitary representation a nonzero compact
+span therefore generates the pair, by the preceding
+submodule argument. This proves precisely the converse
+on the admissible unitary objects occurring here.
+
+Two positive forms on the same simple pair are proportional
+by a positive scalar. On each isotype form the ratio
+operator using finite-dimensional duality. Their algebraic
+sum commutes with $K$ and with real Lie letters by
+(UH1) for both forms. An eigenvalue on any nonzero
+isotype gives an invariant nonzero kernel for the
+difference with that scalar, hence the entire simple.
+So an isomorphism of such pairs rescales to an isometry
+and extends to a unitary intertwiner by (UH3)--(UH4).
+Between finite-length positive pairs each pair map
+is bounded. Split into finitely many orthogonal simples
+as above, and its component maps are either zero or
+scalar multiples of such isometries. In particular a
+common simple summand gives a partial isometry between
+the completions, zero on the orthogonal complement
+of the chosen copy. This is the map needed in chapter 7.
+
+\section{Evaluating a Hilbert intertwiner on a flag}
+
+Here we verify the exact regularity used in (O4)--(O6).
+Take a positive inducing pair $N$ and use its unitary
+Hilbert action $\tau$ on $\mathcal H_N$. The scalar
+unitary factors and common central kernels are included.
+For $P=LN_P$ use the left compact model of chapter 5
+with the positive half modulus. Its Hilbert space
+consists of square-integrable covariant functions on
+$K$ with values in $\mathcal H_N$,
+\[
+                s(ku)=\tau(u)^{-1}s(k)
+                    \quad (u\in K\cap L),
+\]
+in the sense of equality in $L^2$ for each $u$.
+Extension to $G$ in the formula for left translation
+uses $s(kmn)=\Delta(m)^{-1/2}\tau(m)^{-1}s(k)$.
+The determinant of the tangent action on the quotient
+by the parabolic is $\Delta(m)^{-1}$ as in chapter 6.
+This proves isometry by change of variables, and
+continuity follows first for continuous sections by
+local compact decompositions and then by density.
+Continuous covariant sections are dense by approximating
+on the compact group and averaging over $K\cap L$.
+Compact decomposition is available for either flag
+order by the paired frames of chapter 5.
+
+The compact-finite vectors are precisely finite
+compact coefficient sums with values in $N$ and
+the given covariance. Indeed applying (PG4) in the
+left variable produces a finite sum of scalar matrix
+coefficients times Hilbert vectors by expanding
+the kernel. Its values have finite span, stable under
+$K\cap L$ by covariance and hence in $N$. Conversely
+such sums have finite compact span. Evaluation at one
+identifies maps from a compact type into this space
+with the maps of its restriction into $N$ for the
+compact Levi. The inverse sends a map $a$ to the
+sections $k\mapsto a(k^{-1}v)$. This proves finite
+multiplicities. Differentiation of the compact
+formula gives precisely the induced pair action.
+This also defines the algebraic model used in the
+count, with no topology required on its finite
+coefficient sums.
+
+For this section only, let $\mathcal H_N^\infty$ be
+the vectors whose Levi orbit maps are smooth in Hilbert
+norm, with seminorms the norms of all differentiated
+words including the empty word. This space is complete.
+If a sequence is Cauchy in these seminorms, take each
+Hilbert limit. The identity
+\[
+   \tau(\exp(tY))w-w=\int_0^t\tau(\exp(sY))Yw\,ds
+\]
+passes to the limits for every differentiated word
+$w$ and every basis letter. It identifies the next
+derivative. Products of basis exponentials and conjugation
+give all derivatives in charts and their continuity.
+The same formulas show smooth dependence of a translate
+in every defining seminorm, since its word derivatives
+are finite sums with smooth adjoint coefficients.
+Compact-finite vectors are dense in these seminorms:
+translate by the compact approximants of chapter 25,
+using continuity in each seminorm, finite translation
+span and the uniform $L^1$ bounds. The resulting
+vectors are in $N$.
+
+Use tests consisting of smooth sections with values
+in $\mathcal H_N^\infty$. Concretely on $K$ take uniform
+norms of derivatives in compact directions followed
+by arbitrary Levi word derivatives in the fibre.
+Such tests are differentiable to every order for
+the induced action in Hilbert norm. Indeed on finitely
+many compact decomposition charts, derivatives of
+$s(g^{-1}k)$ use compact derivatives of $s$, fibre
+derivatives from the Levi coordinate and derivatives
+of the scalar density. Their coefficients are smooth
+on smaller compact charts, giving bounds in the
+stated seminorms. These tests contain the compact-finite
+vectors.
+
+Conversely, on compact-finite sections write $d\Pi$
+for the induced Lie action. At a fixed $k$ and
+$Y\in\mathfrak l_0$ we have
+\[
+    (d\Pi(\operatorname{Ad}(k)Y)s)(k)=
+       (d\tau(Y)+\tfrac12 d\log\Delta(Y))s(k).
+                                                               \tag{UH5}
+\]
+This follows by moving $\exp(-t\operatorname{Ad}(k)Y)$
+through $k$. Products of such letters give the iterated
+identity at that same $k$, keeping $k$ fixed in every
+operator. Compact derivatives in the left translation
+frame are $d\Pi$ with the corresponding sign. Apply
+(UH5) after any such derivatives. All resulting
+coefficients in the fixed basis are bounded on $K$.
+For a finite word $D$ the supremum of
+$\|(d\Pi(D)s)(k)\|$ on $K$ is bounded by a finite
+sum of Hilbert norms of its compact derivatives
+through $\dim K$ additional letters. On each smaller
+chart multiply by a cutoff and integrate the mixed
+first derivative in all coordinate directions from
+outside its support, then use Cauchy--Schwarz with
+the bounded chart densities. In dimension zero use
+the finite sum directly. Thus every test seminorm
+is bounded on these sections by a finite sum of
+induced Hilbert derivative norms.
+
+If a vector in the induction has a smooth orbit in
+Hilbert norm, the same compact approximation as for
+$\mathcal H_N^\infty$ approximates it in all these
+induced derivative norms by compact-finite sections.
+By (UH5) the approximants are Cauchy in all test
+seminorms. Completeness of the fibre and integration
+of coordinate derivatives on small segments give a
+smooth section as their limit, agreeing with the
+original vector in $L^2$. It is unique since a
+continuous section zero almost everywhere is zero.
+Evaluation at one flag is therefore continuous in
+these derivative norms. In local bundle frames the
+test seminorms are the same up to finite sums of
+seminorms, by the chain rule for the smooth Levi
+transition functions, on compact subsets of each
+chart.
+
+A bounded Hilbert intertwiner preserves smooth
+orbit maps and commutes with their derivatives
+by applying it to difference quotients. The estimates
+just proved make its restriction to the test sections
+continuous for the test seminorms. A nonzero intertwiner
+on a common summand is nonzero there since it is
+already nonzero on finite compact vectors. Its
+evaluation at any fixed flag is nonzero as a map,
+since otherwise translations would make every value
+zero. The stabilizer acts there by the fibre with
+the indicated positive half modulus. This gives the
+continuous map used in chapter 7 for precisely these
+two unitary inductions.
