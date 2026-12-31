@@ -1,0 +1,99 @@
+{
+  "id": "JosephInvariants",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/cone.md §D1",
+  "statement": "Restriction to the Cartan identifies adjoint invariants with Weyl invariants, a polynomial ring with homogeneous generators, with linear coordinates on the centre.",
+  "stmt_deps": [
+    "JosephCentralReduction"
+  ],
+  "proof_deps": [
+    "JosephIntegralCoset",
+    "JosephOrbitSums",
+    "JosephCentralCharacter",
+    "CasianF2",
+    "ACFA2",
+    "ACFA3",
+    "ACG5a",
+    "ACFA5"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 99,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/cone.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/cone.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Write $r$ for semisimple rank and $N$ for the number of positive\nroots. Restriction of invariant polynomials from $\\mathfrak g$ to\n$\\mathfrak h$ is injective. The map $(g,h)\\mapsto ghg^{-1}$ has\nsurjective derivative at $(1,h)$ for regular $h$ by the root\ndecomposition. A polynomial vanishing on its image therefore vanishes\non an open ball. For surjectivity in degree $d$, powers $\\lambda^d$\nof root lattice directions span the homogeneous polynomials by\npolarization and interpolation in integer coefficients. Average\nover $W$. Each resulting orbit sum with its repetitions extends by\nthe trace of the $d$-th power in a virtual finite module, by the\nfinite character argument of W2–W4. This works also\nin degree zero. Infinitesimal invariance and invariance by $G$ agree\nsince the adjoint root exponentials generate $G$.",
+      "uses": [
+        "JosephIntegralCoset",
+        "JosephOrbitSums",
+        "JosephCentralCharacter",
+        "CasianF2",
+        "ACFA2",
+        "ACFA3",
+        "ACG5a",
+        "ACFA5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We prove polynomiality of the Weyl invariants using the weight lattice\n$P$ of the semisimple algebra here, regardless of the allowed $Q$.\nThe orbit sums of the fundamental weights generate $\\mathbb C[P]^W$\nfreely. A monomial in these sums has highest dominant weight equal\nto the sum of the indicated weights, with coefficient one. Each\nother dominant weight in it is strictly below that sum, since\na dominant weight minus any orbit translate is a sum of simple\nroots with nonnegative integral coefficients. To see this last\nfact, ascend from the translate by reflecting in negative simple\ncoordinates. Pairing with a fixed strictly dominant direction\nincreases at each step and the orbit is finite. Every dominant\nweight has unique nonnegative fundamental coordinates. There are\nonly finitely many smaller dominant weights below any fixed one\nin root order, by the coroot height bound. Triangular elimination\ngives the assertion including algebraic independence.",
+      "uses": [
+        "JosephIntegralCoset",
+        "JosephOrbitSums",
+        "JosephCentralCharacter",
+        "CasianF2",
+        "ACFA2",
+        "ACFA3",
+        "ACG5a",
+        "ACFA5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here are details of the passage to polynomials. Put $B=\\mathbb C[P]$\nand $\\mathfrak a$ the augmentation ideal. Its invariant subring\n$A$ has maximal ideal $\\mathfrak m=A\\cap\\mathfrak a$. Each Laurent\ngenerator and inverse is integral over $A$ by its orbit polynomial,\nso $B$ is finite over $A$. Invariant functions separate distinct\nfinite orbits by interpolation followed by averaging. Thus\n$\\sqrt{\\mathfrak m B}=\\mathfrak a$ and some power of $\\mathfrak a$\nis contained in $\\mathfrak m B$. Averaging is an $A$-linear\nprojection, so $A\\cap\\mathfrak m^k B=\\mathfrak m^k$ and averaging\nlifts invariant residue classes. Consequently the completion\n$\\widehat A_{\\mathfrak m}$ is the invariant part of the formal\npower series ring at the identity. The substitution\n$e^\\lambda\\mapsto\\sum_{d\\ge0}\\lambda^d/d!$ is $W$-equivariant\nand invertible there by the formal logarithm in each fundamental\ncoordinate.",
+      "uses": [
+        "JosephIntegralCoset",
+        "JosephOrbitSums",
+        "JosephCentralCharacter",
+        "CasianF2",
+        "ACFA2",
+        "ACFA3",
+        "ACG5a",
+        "ACFA5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the graded polynomial ring of the Cartan the same orbit\npolynomials give finiteness over its invariant subring $C$.\nThis invariant subring is finitely generated. Generate the ideal of\npositive invariants in the polynomial ring by a finite homogeneous\nlist of such invariants. Average the coefficients of an expression\nin that list and induct on degree. The same completion argument\nat the origin shows that the completion of $C$ at $C_+$ equals\n$\\widehat A_{\\mathfrak m}$. Hence $\\dim C_+/C_+^2=r$, by reduction\nof the two completions modulo the squared maximal ideal and the\npolynomial presentation of $A$. Homogeneous lifts of a basis\ngenerate $C$ by induction on degree. There is no relation among\nthem. Integrality gives transcendence degree $r$, since adjoining\nthe coordinates is algebraic on fraction fields. Denote their\ninvariant lifts by $p_1,\\ldots,p_r$.",
+      "uses": [
+        "JosephIntegralCoset",
+        "JosephOrbitSums",
+        "JosephCentralCharacter",
+        "CasianF2",
+        "ACFA2",
+        "ACFA3",
+        "ACG5a",
+        "ACFA5"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

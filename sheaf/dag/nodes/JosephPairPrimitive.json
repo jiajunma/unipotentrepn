@@ -1,0 +1,50 @@
+{
+  "id": "JosephPairPrimitive",
+  "kind": "statement",
+  "source": "Counting v4, p. 29, lean/blueprint/papers/joseph/cone.md",
+  "statement": "For every simple admissible finitely generated pair in the specified Harish-Chandra class the annihilator is primitive and has scalar central character. At a dominant parameter ν it equals Ann L(uν) for some integral Weyl element u.",
+  "stmt_deps": [
+    "RealPairSetting",
+    "JosephCentralReduction"
+  ],
+  "proof_deps": [
+    "JosephDuflo",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "scope": "Complex reductive Lie algebras and real groups in Harish-Chandra’s class with all compact components.",
+    "issue": 72,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/cone.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=29"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/cone.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "On a simple admissible finitely generated pair choose a simple\n$U$-quotient by the maximal submodule principle. The union of\na chain of proper submodules stays proper since the finite\ngenerating set cannot be covered. The ideal of the quotient is\nstable under every inner automorphism by the adjoint PBW\nfiltration, hence under every compact component in the prescribed\nclass. Its action on the original pair has image in the intersection\nof all compact translates of the kernel. This intersection is a\nproper subpair and so is zero. Therefore the two annihilators\nagree. This last assertion uses the full compact group throughout.\n\nNow use JosephDuflo for the resulting primitive ideal, and the scalar action on the quotient extends to the pair since it has the same annihilator.",
+      "uses": [
+        "JosephDuflo",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

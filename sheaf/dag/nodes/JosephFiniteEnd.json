@@ -1,0 +1,63 @@
+{
+  "id": "JosephFiniteEnd",
+  "kind": "statement",
+  "source": "Annihilator varieties, finite-end",
+  "statement": "For every normalized complex parameter the action map identifies Aχ with the algebra of all adjoint finite endomorphisms of the ordinary Verma.",
+  "stmt_deps": [
+    "JosephCentralReduction"
+  ],
+  "proof_deps": [
+    "JosephVermaAnnihilator",
+    "JosephConeMultiplicity",
+    "JosephVermaTensor",
+    "JosephFiniteModules",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 100,
+    "mode": "split",
+    "sources": [
+      "papers/BMSZ_annihilator_varieties.tex",
+      "lean/blueprint/papers/joseph/cone.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in papers/BMSZ_annihilator_varieties.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "The kernel and graded assertions follow from JosephVermaAnnihilator. The adjoint action on U preserves its finite PBW steps. Thus the action embeds the quotient into the adjoint finite endomorphisms.\n\nHere is a bound in the other direction which avoids specialization\nof singular vectors. Write $M=M(\\nu)$ and choose a simple\nsubmodule $M'$ by finite length. It is itself a Verma module.\nA highest vector in it has the form $b v_\\nu$ for a nonzero\n$b\\in A=U(\\mathfrak n^-)$. The corresponding Verma map is\ninjective since $A$ is a domain by PBW. Every vector in $M/M'$\nis torsion over $A$. Indeed two nonzero principal left ideals\n$Aa,Ab$ meet nontrivially. The two copies $A_{\\le d}a,A_{\\le d}b$\nlie in $A_{\\le d+c}$ for fixed $c$ and their dimensions add up\nto more than $\\dim A_{\\le d+c}$ for large $d$, by the PBW\nbinomial formula. This argument also gives a common nonzero\nleft annihilator of finitely many torsion vectors.",
+      "uses": [
+        "JosephVermaAnnihilator",
+        "JosephConeMultiplicity",
+        "JosephVermaTensor",
+        "JosephFiniteModules",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For finite simple $E$, every homomorphism\n$M\\to E^*\\otimes M$ carries $M'$ into $E^*\\otimes M'$.\nIndeed $E^*\\otimes(M/M')$ is torsion, using a triangular flag\nof $E^*$ for $\\mathfrak n^-$ and closure of torsion under\nextensions. A nonzero map to it from the simple free $M'$\nwould be injective. Restriction is also injective on the space\nof homomorphisms since $E^*\\otimes M$ is free over $A$ by\nthe tensor identity. Now\n\\[\n \\dim\\operatorname{Hom}_{\\mathfrak g}(E\\otimes M,M)\n \\ \\le\\ \\dim\\operatorname{Hom}_{\\mathfrak g}(E\\otimes M',M')\n \\ \\le\\ \\dim E_0 .\n\\]\nThe last inequality uses the Verma filtration. A Verma mapping\nnontrivially to the simple Verma $M'$ must have the same highest\nweight, and the map is then unique up to scalar.\nThe left side is the multiplicity of $E$ in the indicated\nendomorphism space. The centre of $\\mathfrak g$ acts trivially there\nunder the adjoint action. The source of the action map already\nhas at least this many copies by Lemma JosephCone and the\nPBW filtration. Both modules are unions of finite-dimensional\nsemisimple adjoint modules. The injection is therefore onto.\n\nFor the upper bound, if a nonzero $c$ kills a vector\nmodulo a torsion submodule and $b$ kills its image under $c$,\nthen $bc$ kills the original vector and is nonzero by PBW.\nThis justifies the torsion extension step.",
+      "uses": [
+        "JosephVermaAnnihilator",
+        "JosephConeMultiplicity",
+        "JosephVermaTensor",
+        "JosephFiniteModules",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

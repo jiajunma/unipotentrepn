@@ -1,0 +1,60 @@
+{
+  "id": "JosephDuflo",
+  "kind": "statement",
+  "source": "Annihilator varieties, duflo",
+  "statement": "Every primitive ideal has a central character. Over χν it is the annihilator of L(wν) for some w∈W. At dominant ν one may take w in H, including for nonintegral and singular ν.",
+  "stmt_deps": [
+    "JosephCentralReduction"
+  ],
+  "proof_deps": [
+    "JosephVermaAnnihilator",
+    "JosephIdealLift",
+    "JosephVermaTensor",
+    "JosephCentralCharacter",
+    "JosephIntegralCoset",
+    "JosephGallery",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 72,
+    "mode": "split",
+    "sources": [
+      "papers/BMSZ_annihilator_varieties.tex",
+      "lean/blueprint/papers/joseph/cone.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=21"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in papers/BMSZ_annihilator_varieties.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Here is also why the central character restriction accounts\nfor all primitive ideals. A simple is cyclic and has at most\ncountable vector space dimension by PBW. Its commuting endomorphism\ndivision algebra embeds as a vector space by evaluation at a\ngenerator. If one element $T$ were transcendental, all\n$(T-c)^{-1}$ for $c\\in\\mathbb C$ would be linearly independent,\nby clearing finitely many denominators and evaluating the\nresulting polynomial at each pole. This contradicts the dimension\nbound. A split polynomial annihilating $T$ forces one linear\nfactor to vanish in a division algebra. Thus the centre acts by\na character, which occurs by D6.\n\nGiven a primitive ideal $J$ over $\\chi_\\nu$, choose a dominant representative of the orbit. Use JosephIdealLift with its Verma $M$ to obtain $\\operatorname{Ann}(M/JM)=J$.\n\nThe quotient is therefore nonzero. The\nordered product of the annihilators of its simple factors lies\nin $J$. A primitive ideal is prime, since on a faithful simple\nmodule over the quotient every nonzero ideal acts surjectively.\nOne factor has annihilator contained in $J$, hence equal to it.\nThe centre criterion identifies its parameter.\n\nIf $\\nu$ itself is dominant, write $w=du$ in the integral chamber decomposition. JosephGallery gives $\\operatorname{Ann} L(w\\nu)=\\operatorname{Ann}L(u\\nu)$ with $u\\in H$.",
+      "uses": [
+        "JosephVermaAnnihilator",
+        "JosephIdealLift",
+        "JosephVermaTensor",
+        "JosephCentralCharacter",
+        "JosephIntegralCoset",
+        "JosephGallery",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

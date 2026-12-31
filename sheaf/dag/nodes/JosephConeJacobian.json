@@ -1,0 +1,77 @@
+{
+  "id": "JosephConeJacobian",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/cone.md §D2",
+  "statement": "After splitting off the centre the common zero set of homogeneous basic invariants is the irreducible nilpotent cone, of transcendence degree at most twice the number of positive roots. Their differentials are independent at a principal nilpotent.",
+  "stmt_deps": [
+    "JosephCentralReduction"
+  ],
+  "proof_deps": [
+    "JosephInvariants",
+    "JosephIntegralCoset",
+    "CasianF2",
+    "JosephFiniteModules",
+    "ACFA3",
+    "ReductiveCompactForm"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 99,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/cone.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/cone.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Every element lies in a Borel. The incidence condition is closed\nover the projective flag variety and its projection is closed and\ncontains the dense union of regular Cartans. For the closed projection\nassertion, at an empty projective fibre a power of the homogeneous\ncoordinate ideal belongs to the specialized ideal by the affine\nradical test. Surjectivity onto the forms of this degree persists\nwhere the same full size minor is nonzero. The flags, their charts\nand the opposite cell coordinates are constructed in\nthe flag proof.\n\nIn a Borel conjugate by positive torus powers contracting the\nnilradical, using a strictly dominant integral cocharacter. Values\nof invariants agree with those on the diagonal part. The invariant\nequations thus vanish exactly on the union of the nilradicals,\nsince invariants separate finite orbits. This is precisely the\nnilpotent cone. In the triangular adjoint matrix the diagonal entries\nare the roots on the diagonal part and zeros, so nilpotence is\nequivalent to its vanishing in the semisimple Cartan. The cone is\nirreducible, being the image of $G\\times\\mathfrak n$. Its function\nfield has transcendence degree at most $2N$ since the bundle of\nnilradicals has a dense chart with $2N$ coordinates. Indeed $G$\nis irreducible by the open product chart and connectedness, the\nbundle trivializes on flag charts, and a dominant map injects\nfunction fields.",
+      "uses": [
+        "JosephInvariants",
+        "JosephIntegralCoset",
+        "CasianF2",
+        "JosephFiniteModules",
+        "ACFA3",
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the Cartan the Jacobian of the $p_i$ is a nonzero constant\ntimes $\\prod_{\\beta>0}\\beta$. For a point with trivial stabilizer,\nany first jet is the jet of an invariant polynomial there. Prescribe\nits translates at the finite orbit by Chinese remainders for powers\nof the distinct point ideals and average. Hence the differentials\nspan, by D1. At a generic point of one mirror use second jets\ninvariant under its stabilizer of order two. The stabilizer statements\nfollow from chamber freeness, applied to the real part and then to\nthe imaginary part. Prescribe tangential linear coordinates and\nthe square of a normal coordinate. The resulting determinant has\na simple zero in the normal direction. It is a polynomial multiple\nof the Jacobian by D1 and the chain rule. The Jacobian vanishes\non that mirror by invariance and therefore has order exactly one\nthere. No other factor is possible by factorization and the radical\ntest. Empty products are one.",
+      "uses": [
+        "JosephInvariants",
+        "JosephIntegralCoset",
+        "CasianF2",
+        "JosephFiniteModules",
+        "ACFA3",
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $\\pi$ be the linear bivector $\\pi_x(a,b)=(x,[a,b])$ and fix\na volume form on the algebra. The form is invariant since the\nadjoint operators have trace zero. Contract it with $\\pi^N$,\nusing exterior power. On regular Cartan elements this is a nonzero\nconstant times $dp_1\\wedge\\cdots\\wedge dp_r$. Both forms kill\norbit directions and the paired positive and negative root lines\ngive precisely the Jacobian product on the complementary Cartan.\nEquality follows everywhere by conjugation and density. Take\n$e=\\sum_{\\alpha\\ \\mathrm{simple}}e_\\alpha$ and\n$h=2\\rho^\\vee$. Normalize the negative simple vectors by\n$[e_\\alpha,f_\\alpha]=\\alpha^\\vee$ and take the coefficients\nof $f$ to be those of $h$ in the simple coroots.\nThe cross brackets vanish and $e,h,f$ satisfy the three\n$\\mathfrak{sl}_2$ relations. Every weight of $h$ on the algebra\nis even. In each irreducible string exactly one vector has weight\nzero and one is killed by $e$. Thus the centralizer of $e$ has\ndimension $r$ and the rank of $\\pi_e$ is $2N$. The differentials\n$dp_i$ are independent at $e$. For $r=0$ the assertion follows\ndirectly for the one-point cone.",
+      "uses": [
+        "JosephInvariants",
+        "JosephIntegralCoset",
+        "CasianF2",
+        "JosephFiniteModules",
+        "ACFA3",
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

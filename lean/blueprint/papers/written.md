@@ -179,6 +179,16 @@ even at a singular parameter. Block inversion at a regular dominant
 point gives (3.9). The comparison of unrelated Coxeter realizations
 in Remark 3.7 is stronger and is unnecessary for this implication.
 
+[The cone and the Verma quotient](joseph/cone.md) supplies the
+invariant equations, their reducedness and the multiplicity comparison
+for [the finite endomorphism step](../../../sheaf/dag/nodes/JosephFiniteEnd.json).
+[The primitive ideal step](../../../sheaf/dag/nodes/JosephDuflo.json)
+uses the quotient by the action of an arbitrary ideal over the exact
+character. It gives a highest weight witness at singular and nonintegral
+characters. The [pair application](../../../sheaf/dag/nodes/JosephPairPrimitive.json)
+retains all compact components. Equality tests between different
+witnesses use the subsequent projection and polynomial arguments.
+
 [Casian’s map on all pair classes](casian/README.md) proves C-4.11 directly.
 The [polynomial cochains](casian/torsion.md) preserve every annihilating
 ideal. [One Borel per Cartan](casian/borels.md) suffices for the
