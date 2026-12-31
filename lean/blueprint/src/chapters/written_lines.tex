@@ -1,0 +1,464 @@
+\chapter{From a primitive quotient to a polynomial line}
+\label{chap:written_lines}
+
+This is a written argument for Counting v4, Sections 3.3--3.6
+(\#713--\#715, \#722, \#725 and \#800). It makes no new
+Lean claim. In particular we distinguish the construction of the
+unique constituent of least symmetric degree from the identification
+of that constituent in Lusztig's classification.
+
+\section{The data used before taking the leading term}
+
+Use the complex reductive algebra, Cartan, positive system, lattice
+coset $\Lambda$, Weyl group $W$ and integral subgroup $H=W(\Lambda)$
+of Counting (3.7). Put $N=|\Delta^+|$. In the Verma basis $M_g$
+write $c_w=\sum_g a(w,g)M_g$ for the family of simple heads at
+regular dominant points, with highest weights $w\eta-\rho$.
+The left action is $M_g\mapsto M_{ug}$, the commuting action of
+$h\in H$ is $M_g\mapsto M_{gh^{-1}}$.
+We use three earlier arguments in the project's
+\href{https://github.com/jiajunma/unipotentrepn/blob/95cd72e51/papers/BMSZ_annihilator_varieties.tex}{comparison note}.
+Here is their exact scope.
+
+\begin{itemize}
+\item The regular highest weight calculation and the gallery
+argument give constant $a(w,g)$ supported on $wH$ and
+$c_{du}=d c_u$ for $u\in H$ and $d$ taking positive integral
+roots to positive roots. These are the two assertions (3.9)
+and block support. In particular every left cell meets $H$.
+\item The section on the regular comparison, through the transpose
+test, gives the reverse order on left spans and primitive ideals.
+Its forward direction uses the two cohomology terms of a root
+twist. For the reverse direction a projected tensor matrix detecting
+the smaller span's proposed generator must also detect the original
+generator by inclusion of ideals. Its Verma coefficient is a
+coordinate of a left translate. Thus this input uses no equality of
+polynomial lines.
+\item Translation from regular dominant $\eta$ to dominant $\nu$
+in the coset takes $L(w\eta)$ to $L(w\nu)$ or zero, with the
+survival test of the wall-column argument. It is the projection of
+$F\otimes L(w\eta)$ for one finite module $F$ independent of $w$.
+Indeed the extremal weight $\nu-\eta$ occurs once. Every other
+candidate would be $g\nu-\eta$ with $g\in H$ by the root lattice
+test. Its semisimple real norm is strictly greater by dominance
+unless $g\nu=\nu$. The Verma filtration therefore has a single
+selected layer. The corner argument gives length at most one on
+a simple input. The simple-root embedding at a wall kills the
+non-survivors, and the unique surviving representative over each
+wall point must give the head. At regular targets all survive.
+\end{itemize}
+
+The argument below starts with these local inputs. In particular it
+does not take the dimension of a space of maps from a left cell,
+the first occurrence of a special representation, or a description
+of orbital polynomials as an input.
+
+\section{A finite window for a simple highest weight module}
+
+Choose $x$ in the real Cartan with positive integral simple-root
+values. Central directions can be ignored. For a simple highest
+weight module $X$ with highest vector $v$, let $X[n]$ consist of
+weights at $x$-height at most $n$ below the highest weight.
+Use zero for negative bounds. Write $U_j$ for words of length at
+most $j$, $R=U/\operatorname{Ann} X$, with quotient word filtration.
+The following two estimates will be used together:
+\[
+ \dim X[n]=b_x(X)n^d+O((n+1)^{d-1}),\qquad
+ \dim R_n=b(R)n^{2d}+O((n+1)^{2d-1}),
+ \qquad b_x(X),b(R)>0 .
+\]
+For degree zero read the formula as eventual equality.
+
+For the first estimate order negative root monomials by total
+degree and then lexicographically, in a fixed PBW order. Relations
+on $v$ are weight homogeneous after separating their weight parts.
+Leading exponents are upward closed since commuting letters lowers
+word length. Only finitely many minimal exponents occur. Indeed
+every infinite sequence of nonnegative integers has an infinite
+nondecreasing subsequence, and one can apply this successively to
+each coordinate. Reduction therefore leaves a basis of the
+complement. Cut each coordinate at a bound greater than all the
+minimal exponents in it. Subdivide the part below the bound into
+singletons. Each surviving box is a fixed translate of a coordinate
+orthant. For free coordinates of weights $b_1,\ldots,b_j$ the count
+through height $n$ is
+$n^j/(j!\prod_i b_i)+O((n+1)^{j-1})$ by covering the weighted
+simplex with unit cubes and shifting its bounding hyperplane by
+$\sum b_i$. A point contributes one eventually. This proves the
+first estimate, with $d$ independent of $x$. The same argument for
+ordered words on all letters gives a polynomial growth degree for
+$R$ and for finite filtered modules over it. For a free presentation
+use a final tie breaker for the generator index. A submodule with
+the induced filtration has finitely many leading generators by the
+same argument, lifting them gives a good filtration. Any two good
+word filtrations differ by bounded shifts, by comparing generators.
+Thus top coefficients in a fixed degree add on exact sequences
+with smaller degrees contributing zero.
+
+To see the lower bound on the degree of $R$, the image of $U_{3n}$
+on $X[n]$ contains every map $X[n]\to X[n]$. For a positive word
+of weight $\beta$ and height $j\le n$, read its highest-vector
+coefficient on weight $\operatorname{wt}(v)-\beta$. Such
+functionals span the dual of that weight space. Otherwise a
+nonzero weight vector in their common kernel could not generate
+$v$, by putting positive letters first in the action and using
+that no weight is higher than $v$. This contradicts simplicity.
+After the positive word apply the polynomial in $x$ which is one
+on $v$ and zero at the next $n$ lower integral heights. All surviving
+outputs before this polynomial have height between zero and $n$.
+Then apply a negative word of height at most $n$. This realizes
+every rank-one matrix by linear combination. Both words have
+length at most $n$. This construction works for repeated weights
+and does not depend on the highest weight being integral.
+
+Conversely put $b=\max(1,\max_{\alpha>0}\alpha(x))$, taking $1$
+in the absence of roots. The adjoint heights in $U_n$ lie between
+$-bn$ and $bn$. A commutator with more than $2bn$ successive
+negative letters is zero. If a word sum kills $X[2b^2 n]$, all
+shorter such commutators kill $v$ by expansion. Commuting past
+arbitrary negative words shows that it kills $X$. Hence $R_n$
+injects into the maps from $X[2b^2 n]$ to $X[(2b^2+b)n]$.
+Together the estimates prove the asserted exponent $2d$.
+
+\section{Comparing projectors over the same primitive quotient}
+
+Here is the step that makes the leading coefficient independent
+of the choice of simple module over a fixed quotient. We give the
+ring argument since comparison of the total polynomial spans would
+not imply this assertion.
+
+Regard free left modules as rows. For an idempotent $p$ of size $a$
+over $R$ let $P=R^{1\times a}p$. Write $e(P)$ for the coefficient
+in degree $2d$ of its word growth. The ring is prime, since each
+nonzero ideal sends the faithful simple $X$ onto itself. It is
+Noetherian on either side by the leading-word argument.
+
+Call a submodule essential if it meets every nonzero submodule
+nontrivially. An essential left ideal $I$ contains $c$ such that
+$rc=0$ implies $r=0$. Here is the argument with sides specified.
+In any nonzero left ideal take a nonzero $a$ with maximal left
+annihilator. By primeness choose $s$ with $asa\ne0$. The left
+annihilators of $asa$ and $a$ agree. For $b=sa$, $rb^2=0$
+implies $rb=0$ by applying that equality to $rs$. Thus $Rb$
+meets the left annihilator of $b$ trivially. Starting with $K=R$,
+choose such a $b$ in $K\cap I$ while $K\ne0$, replacing $K$ by
+its intersection with the left annihilator of $b$. The $Rb$ form
+a direct sum, since all later summands kill the earlier $b$ on the
+left. Noetherianity forces termination, and the sum of the chosen
+$b$ has zero left annihilator.
+
+Consequently an essential submodule $E$ of any finite module $Q$
+has $e(Q/E)=0$ when $Q$ is a submodule of a finite free module.
+For each generator $v$ of $Q$ the left ideal
+$\{r:rv\in E\}$ is essential: test a nonzero left ideal on $v$
+and distinguish zero image from nonzero image. Modulo $E$ this
+cyclic image is thus a quotient of $R/Rc$. Right multiplication
+by $c$ is injective with bounded degree shift, so the quotient has
+zero coefficient. Sum over generators. Conversely every nonzero
+submodule of a finite free module has positive coefficient. Project
+to a nonzero coordinate containing $r\ne0$. The ideal $RrR$ is
+essential as a left ideal by primeness: for a nonzero left ideal
+$J$ the product $(RrR)J$ is nonzero and lies in their intersection.
+Moreover $RrR$ is a finite sum of $Rr s_i$ by Noetherianity.
+Each is a homomorphic image of $Rr$, proving the assertion.
+
+Take another such summand $Q=R^{1\times b}q$. If $e(P)=e(Q)$
+there exists a left module map $Q\to P$ with cokernel of zero
+coefficient. Choose a map with largest image coefficient. This
+exists since the box argument with all word weights one makes
+these numbers multiples of $1/(2d)!$ bounded by $e(P)$. If the
+coefficient falls short, the kernel $K$ is nonzero and the image
+is disjoint from some nonzero submodule $J$ of $P$. Add a map
+into $J$ nonzero on $K$. To obtain one take a coordinate nonzero
+on $K$, multiply it on the right by a suitable element of $R$ and
+then by a fixed nonzero row in $J$. Primeness supplies the middle
+element. The kernel of the sum is the intersection of the kernels.
+Its loss has positive coefficient by the preceding paragraph.
+Additivity contradicts maximality.
+
+Write the map as right multiplication by $B=qBp$, using the free
+extensions. On columns this gives $B:pX^a\to qX^b$. We claim
+that the kernel on $pX^a\cap X[n]^a$ has dimension $o(n^d)$.
+Denote this finite kernel by $V_n$. Evaluate rows of $P$ on
+$V_n$. The rows of $QB$ vanish, so evaluation followed by
+projection to $X[n]$ factors through $P/QB$. Up to word order
+$3n+O(1)$ it gives \emph{all} linear maps $V_n\to X[n]$.
+Indeed extend such a map to $X[n]^a$, use the finite-window
+construction in each coordinate, and multiply the resulting
+row by $p$, which is the identity on $V_n$. Consequently
+\[
+       \dim V_n\,\dim X[n]\le
+       \dim (P/QB)_{3n+O(1)}=o(n^{2d}).
+\]
+When $d=0$ the quotient vanishes. Every matrix here moves the
+height bound by at most a constant. Applying the argument in both
+directions compares the two column dimensions up to bounded shifts
+and $o(n^d)$ errors.
+
+Take enough copies of $P$ and of $R$ to equalize their coefficients,
+using rationality. This gives, also for $p=0$,
+\[
+ \dim(pX^a\cap X[n]^a)
+   =\frac{e(P)}{e(R)} b_x(X)n^d+o(n^d).
+ \tag{L1}
+\]
+The fraction depends only on the matrix over the quotient.
+No density statement for arbitrary Harish-Chandra modules
+has been used.
+
+\section{The two variables of the numerator}
+
+In the finite tensor for translation choose a weight basis. The
+central projector is a single matrix over $R$ for every simple
+highest weight input with the same annihilator at $\eta$. To see
+this, on one faithful $X$ separate the finitely many generalized
+characters of the tensor by a central element, avoiding finitely
+many hyperplanes. Use polynomial interpolation modulo powers of
+the distinct linear factors large enough for its finite length.
+For several inputs use the union of the characters and the largest
+of the bounds. Idempotence on one faithful input gives idempotence
+over $R$. The tensor heights and the coordinate heights differ by
+bounded shifts because $F$ has finitely many weights. For a surviving
+simple the translated highest weight also gives only a constant
+shift. Thus (L1) says exactly
+\[
+ \frac{b_x(L(w\nu))}{b_x(L(w\eta))}
+       =\frac{e(P_{\eta,\nu})}{e(R)}
+ \tag{L2}
+\]
+with zero numerator for a killed translation. A nonzero projection
+has positive coefficient. Thus a surviving translation preserves
+$d$. At regular targets this ratio is independent both of $x$ and
+of the choice of label in the same left cell. The estimate also
+shows that $d$ is constant on that cell by the common ring $R$.
+
+Evaluate the Verma character numerator at $t x$ and expand at
+$t=0$ along positive real $t$. Up to an exponential with constant
+term one it is
+\[
+                  \sum_g a(w,g)\exp(t\langle x,g\nu\rangle).
+\]
+For a nonzero simple its first coefficient is in degree $m=N-d$
+and equals
+\[
+           d!\, b_x(L(w\nu))\prod_{\alpha>0}\alpha(x).
+ \tag{L3}
+\]
+Indeed the height series is $(1-e^{-t})\sum_{n\ge0}
+\dim X[n]e^{-nt}$ after removing the highest exponential.
+Multiplication by $t^d$ gives limit $d! b_x(X)$ by the Riemann
+sum for $u^d e^{-u}$, whose tail is bounded by a constant times
+$e^{-u/2}$. The $N$ denominator factors contribute the displayed
+product. For zero translation the entire numerator vanishes.
+The formula includes $d=0$ and the empty product.
+
+Positive integral heights are polynomially dense in the
+semisimple Cartan by successive one-variable interpolation.
+Regular dominant parameters in the coset are dense in the
+semisimple directions as well: add arbitrary nonnegative integer
+multiples of sufficiently divisible fundamental weights to a
+strictly dominant translate of the starting real part. These
+increments lie in the root lattice. Fixed imaginary parts cause
+no change. A central coordinate multiplies the original series
+by a common exponential and cannot change its first term. Hence
+the vanishing of lower degrees and nonvanishing at degree $m$
+hold as polynomial assertions, including for an arbitrary
+central parameter.
+
+Write $B_w(x,\nu)$ for (3.10), thus $m!$ times the coefficient.
+For a fixed $x_0$ of positive integral heights, (L2)--(L3) give
+\[
+ B_w(x,\nu) B_w(x_0,\eta)=B_w(x,\eta) B_w(x_0,\nu).
+ \tag{L4}
+\]
+The second factor on the left is nonzero. This proves rank one
+and uniqueness up to reciprocal scalars. Moreover the normalized
+weight factor $B_w(x_0,\nu)/B_w(x_0,\eta)$ is the same for every
+label of the left cell. For harmonicity apply any homogeneous
+invariant differential operator of degree $j>0$ in either
+variable. For $j>m$ the result vanishes by degree. Otherwise its
+symbol takes the same value on the orbit of the relevant linear
+forms by support on $wH$ (use $wHw^{-1}$ on the Cartan side).
+The remaining sum is the zero numerator of degree $m-j$.
+Taking the nonzero opposite factor out gives both harmonicities
+in C-3.8.
+
+\section{Independence and the first symmetric degree}
+
+For $P_m=\operatorname{Sym}^m(\mathfrak h^*)$ represent $z\in
+\mathbf C W$ by $A_z$ on $P_m$. Identify $c_w$ with its Verma
+expansion. The rows of $A_{c_w}$ at its first degree span precisely
+the weight line just obtained, since powers $\nu^m$ span $P_m$
+by polarization. A strict decrease of a left span strictly increases
+the order $m$. Indeed the corresponding proper increase of prime
+ideals gives a proper quotient of $R$ by a nonzero ideal. That
+ideal contains a multiplier in the sense $rc=0
+\Rightarrow r=0$ by the essential-ideal argument. The quotient
+has smaller growth degree, and the finite-window calculation
+identifies the two degrees with twice the respective $d$.
+This also gives the strict dimension drop without identifying
+either orbit.
+
+For a left ideal $J\subset\mathbf C W$ its sum of row spaces
+is the image of
+$P_m^*\otimes_{\mathbf C W}J\to P_m^*$ under multiplication.
+All inclusions split by averaging a projection over the finite
+group. Thus taking rows preserves intersections as well as sums,
+by applying the tensor functor to the exact sequence for a sum
+of two ideals. Distinct left cells of order $m$ give independent
+lines: the basal span of one intersects the sum of the others
+only in strictly smaller labels, all invisible in degree $m$.
+Spans here are based on subsets of the same simple basis.
+Lines of different orders cannot agree by homogeneity.
+This proves C-3.12(iv) in both directions, including comparisons
+across the cosets $dH$. Together with the wall-column result it
+gives the equality test in C-3.16 on surviving labels.
+
+For a simple integral reflection $s$, $s c_w=-c_w$ implies the
+same sign on the weight factor by equivariance. Conversely a
+negative sign makes that factor vanish on the wall. Use a
+dominant point with just this wall in the full weight coset.
+Indeed $\alpha_s^\vee$ is primitive in the coroot lattice,
+being Weyl conjugate to a simple coroot. Subtract an integral
+weight giving the required integral pairing, then add a large
+root lattice multiple of a rational direction zero on this
+coroot and positive on the other simple integral coroots.
+Such a direction exists by independence. Enlarging the lattice
+does not change the integral roots or the regular Verma matrix
+by regular translation for integral displacements. At this point
+(L2)--(L3) force the translation to vanish. The wall-column
+test gives $w\alpha_s>0$, and C-3.13(ii)--(iii), proved by
+the paired-column calculation, gives $s c_w=-c_w$.
+This proves C-3.13, also when the original lattice misses that wall.
+
+We now recover the constituent in C-3.24 intrinsically.
+First work in $A=\mathbf C H$ with basis $c_u$, $u\in H$.
+By (3.9) each left or double span in $\mathbf C W$ consists
+of the translates by $d$ of the corresponding span in $A$.
+Indeed left multiplication permutes the coset summands followed
+by left multiplication in $H$, and the right action preserves
+each summand. Restriction to the identity summand gives the
+converse. Weight lines are unchanged by $d$, which acts invertibly
+on the other variable.
+
+Order cannot decrease along a right edge either. In fact $T_y$
+of the comparison note acts by nonnegative matrices on simples
+at a regular point: the test lemma realizes its value at a
+separated regular output by an actual projected tensor summand.
+Such summands have growth degree at most that of the input by
+the tensor word filtration. Every composition factor has at most
+that growth, by induced good filtrations. Highest weight word
+growth has degree $d$ by comparison with height. The operators
+$T_y$, $y\in H$, form a basis of the acting group algebra by
+invertibility of the Verma transition block. Thus a nonzero
+coordinate for any right translate occurs for some such summand.
+In particular $m$ is constant on a double cell.
+
+Fix a double cell $D$ and its two-sided basal span $J$ in $A$.
+Let $J_0$ be the span strictly below it. We spell out the
+finite algebra used here. Complex representations split by
+averaging. An endomorphism of a simple is scalar by taking an
+eigenvalue and its kernel. A map from the regular module to a
+simple is specified freely by the image of $1$, so the regular
+multiplicity equals its dimension. The action map onto the sum
+of matrix blocks is therefore an isomorphism: it is injective
+by the regular representation and the dimensions agree. A
+two-sided ideal is a sum of whole blocks by multiplication with
+matrix units.
+
+On $P_m$ the row space of a left cell span in $D$ has dimension
+one. In the decomposition into simple $H$-types each matrix block
+acts identically on all copies. Thus that row space is supported
+in a single type occurring once in $P_m$, since any nonzero row
+would contribute at least one dimension on each copy. All labels
+in the left cell give nonzero rows on it. The visible type cannot
+belong to $J_0$. Otherwise the entire block is in $J_0$, so its
+rows occur among those of lower labels, contradicting independence
+of lines of order $m$. More explicitly the rows of $J_0$ are spanned
+by those of its basis elements, of order at least $m$.
+
+All labels in $D$ have the same visible type. For each visible
+block the rows of $J$ span its entire dual, and are the direct
+sum of the lines assigned to that block. Left multiplication
+cannot change the assigned block along a left-cell edge within
+$D$. For a right edge use $T_y$ as above. Evaluate the output
+polynomial at $x_0$ in its first variable. Within each left cell
+of order $m$ all the resulting polynomials are positive multiples
+of one another by (L3) evaluated at $\eta$. Thus no nonzero
+coefficient in the nonnegative expansion can cancel a line.
+But right multiplication preserves the block of the input
+matrix. Independence excludes a transition to another visible
+block. Along a path returning to its starting label no step can
+leave $D$, proving the assertion.
+
+There is therefore a single block of $J$ visible in degree $m$,
+none below $m$, and its occurrence in $P_m$ is simple. Every
+strictly lower double cell has strictly higher order, since a
+visible block there would also be visible in $J_0$. The weight
+lines in $D$ form a basis of the dual of that one type. This is
+the unique right constituent of least symmetric degree in the
+span (use the invariant form identifying the symmetric power
+with its dual and the inverse in the right action). In particular
+the lines span an irreducible module, independently of the name
+given to this type. For precision, the block is self-dual:
+complex conjugation fixes the real matrices of every $c_u$ and
+would produce a second visible block if the type and its conjugate
+were different. An invariant Hermitian form identifies the
+conjugate with the dual.
+
+Returning to $W$, the unique copy in $P_m$ generates a single
+irreducible $W$-module there, with multiplicity one. Indeed
+restriction of the $W$-isotypic decomposition must contain it
+in exactly one summand and one copy, and earlier occurrence of
+that $W$-type would give earlier occurrence on restriction.
+Acting by $\mathbf C W$ on the image matrix block therefore gives
+all maps from that copy to its $W$-span, extended by zero on
+the other $H$-types. This proves the first-degree image formula
+with the intrinsic label. The right module of lines is consequently
+$\sigma_D$ under the least-degree characterization in C-3.22(a).
+This last naming convention does not prove the independent
+identification with Lusztig's special representations in C-3.22(b)
+or with a Springer local system in C-3.26.
+
+\section{The whole cell quotient}
+
+For clarity the matrix argument also determines the quotient,
+including blocks invisible in degree $m$. Order the double cells
+so that strict lower cells come first. Each successive basal
+span is a two-sided ideal in $A$. Its quotient by the preceding
+span is $J/J_0$ for the newly added cell, since the intersection
+is exactly $J_0$ in the given basis. The chain starts at zero
+and ends at $A$, so each simple matrix block occurs at exactly
+one step. Two right types are equivalent in Definition 3.20
+precisely when they occur at the same step: mutual containment
+of the principal spans is equality, and a principal span
+determines its generating cell. A block with right type $S$
+has left type $S^*$ by the inverse in the right action.
+Tensoring on the left with $\mathbf C W$ over $A$ is free by
+the coset decomposition. It gives, over all types at this step,
+\[
+        \bigoplus_S
+        \operatorname{Ind}_H^W(S^*)\otimes S .
+\]
+This uses the equivalence in the paper, independently of a
+classification of families.
+
+For the classical factors and $G_2$ one can drop the dual directly.
+Every signed permutation is a product of disjoint signed cycles.
+In a cycle basis rescale successive vectors by signs so that
+$g e_j=e_{j+1}$ with the convention $e_{j+k}=\delta e_j$ for
+a cycle of length $k$ and sign $\delta$. Reversal
+$e_j\mapsto e_{-j}$ conjugates the cycle to its inverse. For
+ordinary permutations take all signs positive. In type $D$,
+if a negative cycle occurs, composition with that cycle corrects
+an odd sign product of the conjugator while commuting with $g$.
+If all cycles are positive the reversals are ordinary permutations
+in a rescaled basis and hence have even sign product. In the
+dihedral group reflections are involutions and any reflection
+inverts rotations. These constructions multiply over factors
+and cover empty and reducible ranks. Thus the character agrees
+with its dual. To see sufficiency, the dimension of intertwining
+maps is the trace of averaging on the space of all maps, hence
+depends only on the two characters. Comparing with endomorphisms
+gives a nonzero map between the two simples. This proves the
+form of C-3.22(c) used in these families.
