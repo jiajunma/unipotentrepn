@@ -4,15 +4,57 @@
   "source": "https://arxiv.org/pdf/math/0104162 §5, final two paragraphs before §6, following Theorem 6.",
   "statement": "For a nilpotent orbit of the complex symplectic or special orthogonal group with good-parity diagram, select its corners of (length,height) parity (even,even) in type C, (odd,odd) in B and (odd,even) in D. The map summing the component generators indexed by the selected lengths and projecting to Lusztig’s canonical quotient is a group isomorphism from all subsets of these corners in type C and the even-cardinality subsets in types B,D, under symmetric difference. In the orthogonal case only the combined determinant-one product is used.",
   "stmt_deps": [],
-  "proof_deps": [],
+  "proof_deps": [
+    "SommersClassicalSplitValue",
+    "SommersKernelCriterion",
+    "SommersPrefixDefect"
+  ],
   "bmsz": {
     "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra.",
     "issue": 842,
-    "mode": "seed",
+    "mode": "split",
     "sources": [
       "papers/BMSZ_counting_reduction_v4.pdf#page=12"
     ],
     "corrections": [],
     "hypotheses": []
-  }
+  },
+  "proof_origin": "Column summation and triangular inversion using Sommers (3) and Theorem 6.",
+  "mathlib_searches": {
+    "tool": "git grep -inE Mathlib",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "date": "2026-12-31",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "14 matching lines, none mentioning Sommers or Lusztig."
+      }
+    ]
+  },
+  "proof": [
+    {
+      "text": "The kernel criterion applies to the same Sp or SO orbit and tests equality with the identity value. By the nonnegative column count this means every tested column has even marked height.",
+      "uses": [
+        "SommersClassicalSplitValue",
+        "SommersKernelCriterion",
+        "SommersPrefixDefect"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For each distinct positive length d, columns strictly beyond the next smaller length (zero if absent) through d have the same height, the number of rows of length at least d. Each such interval is nonempty. Its marked height modulo two is the sum of the bits of X at lengths at least d. Good parity fixes the length parity, so the tested intervals correspond exactly to the selected corners.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "List selected lengths in decreasing order. Record these prefix sums modulo two. They are additive under symmetric difference. Place a bit at each selected length equal to its recorded sum minus the previous recorded sum, starting with zero. Telescoping reproduces every tested sum. In SO the smallest length is selected whenever the diagram is nonempty, since the number of odd rows has the parity of the dimension. The final sum is then zero by determinant one, so the new subset is even. Sp needs no restriction.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "The old and new elements differ by a kernel element. Conversely the difference rule uniquely recovers a subset supported on the selected lengths from its sums, so two such representatives of the same coset coincide. With no selected lengths all tests are vacuous and the empty representative is unique. This proves bijectivity of the restricted projection and hence the group isomorphism.",
+      "uses": [],
+      "elementary": true
+    }
+  ]
 }

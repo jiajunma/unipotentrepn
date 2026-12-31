@@ -953,8 +953,10 @@ and [the joint assertion for the histories](../../CombUnipotent/Howe/History.lea
 | RPC2N27 | P0 | [#784](https://github.com/jiajunma/unipotentrepn/issues/784) | Counting v4 Theorem 2.27 — Good parity count at each real form in six types | [#777](https://github.com/jiajunma/unipotentrepn/issues/777) |
 | RPC2N3 | P2 | [#785](https://github.com/jiajunma/unipotentrepn/issues/785) | Counting v4 Remark 2.3 — Relation to weak Arthur packets | — |
 | RPC2N5 | P2 | [#786](https://github.com/jiajunma/unipotentrepn/issues/786) | Counting v4 Remarks 2.5 — Independence of analytic evenness and the adjoint case | — |
-| SOMBCD | P2 | [#842](https://github.com/jiajunma/unipotentrepn/issues/842) | Identify the classical corner subgroup with Lusztig’s canonical quotient | — |
-| RPC2N22 | P2 | [#787](https://github.com/jiajunma/unipotentrepn/issues/787) | Counting v4 Remark 2.22 — Primitive pairs and the canonical quotient | SOMBCD |
+| SOMKER | P2 | [#843](https://github.com/jiajunma/unipotentrepn/issues/843) | Prove the Sommers kernel criterion | — |
+| SOMVAL | P2 | [#844](https://github.com/jiajunma/unipotentrepn/issues/844) | Prove the classical split formula | — |
+| SOMBCD | P2 | [#842](https://github.com/jiajunma/unipotentrepn/issues/842) | Identify the classical corner subgroup with Lusztig’s canonical quotient | [#843](https://github.com/jiajunma/unipotentrepn/issues/843), [#844](https://github.com/jiajunma/unipotentrepn/issues/844) |
+| RPC2N22 | P2 | [#787](https://github.com/jiajunma/unipotentrepn/issues/787) | Counting v4 Remark 2.22 — Primitive pairs and the canonical quotient | [#842](https://github.com/jiajunma/unipotentrepn/issues/842) |
 | RPC2N28 | P2 | [#788](https://github.com/jiajunma/unipotentrepn/issues/788) | Counting v4 Example 2.28 — Eight labels for Sp₄(ℝ) | [#784](https://github.com/jiajunma/unipotentrepn/issues/784) |
 | RPC3N25 | P1 | [#789](https://github.com/jiajunma/unipotentrepn/issues/789) | Counting v4 Definition 3.25 — Goldie rank representation of a primitive ideal | [#718](https://github.com/jiajunma/unipotentrepn/issues/718), [#721](https://github.com/jiajunma/unipotentrepn/issues/721) |
 | RPC4N22 | P1 | [#790](https://github.com/jiajunma/unipotentrepn/issues/790) | Counting v4 Hypothesis 4.22 — Weak Vogan duality hypothesis | [#742](https://github.com/jiajunma/unipotentrepn/issues/742) |

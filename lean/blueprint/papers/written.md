@@ -194,5 +194,13 @@ it recovers the input even when the primitive set is empty.
 This proves the comparison in [#787](https://github.com/jiajunma/unipotentrepn/issues/787)
 given the [corner theorem](../../../sheaf/dag/nodes/SommersCornersBCD.json)
 at the end of [Sommers §5](https://arxiv.org/pdf/math/0104162).
-Its local proof remains open in [#842](https://github.com/jiajunma/unipotentrepn/issues/842).
 The Lean status remains X.
+
+For [#842](https://github.com/jiajunma/unipotentrepn/issues/842)
+the [column calculation](../../../sheaf/dag/nodes/SommersPrefixDefect.json)
+reduces equality of Sommers values to vanishing of prefix sums modulo two.
+Taking consecutive differences gives the unique representative on selected
+corners. The remaining inputs are the [split formula](../../../sheaf/dag/nodes/SommersClassicalSplitValue.json)
+([#844](https://github.com/jiajunma/unipotentrepn/issues/844)) and
+[the kernel criterion](../../../sheaf/dag/nodes/SommersKernelCriterion.json)
+([#843](https://github.com/jiajunma/unipotentrepn/issues/843)).

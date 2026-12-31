@@ -1,0 +1,51 @@
+{
+  "id": "SommersPrefixDefect",
+  "kind": "statement",
+  "source": "https://arxiv.org/pdf/math/0104162 §5, final two paragraphs before §6, following Theorem 6.",
+  "statement": "For a good-parity classical orbit and component subset X (even for SO), twice the Sommers value at X minus twice its identity value equals the number of columns of odd height in B or even height in C,D for which an odd number of marked lengths reach that column.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "SommersClassicalSplitValue"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra.",
+    "issue": 842,
+    "mode": "split",
+    "sources": [
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Column summation and triangular inversion using Sommers (3) and Theorem 6.",
+  "mathlib_searches": {
+    "tool": "git grep -inE Mathlib",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "date": "2026-12-31",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "14 matching lines, none mentioning Sommers or Lusztig."
+      }
+    ]
+  },
+  "proof": [
+    {
+      "text": "Apply the split formula. In B the marked rows are even in number and odd in length, so the removed dimension is even and the remaining dimension odd. In D both dimensions are even and in C every part is even. The square sums cancel and the sole B constant cancels against the one for the remainder. What remains is the unsplit selected row sum minus the two split selected row sums.",
+      "uses": [
+        "SommersClassicalSplitValue"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Sum by columns j starting at one. For height h let u be the number of marked lengths at least j and v=h−u. These are precisely the two split heights. A column of height m contributes floor(m/2) boxes in even rows and ceil(m/2) in odd rows.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "In C,D the difference floor(h/2)−floor(u/2)−floor(v/2) equals one if both u and v are odd and zero otherwise, by adding their remainders modulo two. In B the difference ceil(h/2)−floor(u/2)−ceil(v/2) equals zero for even u and for odd u equals ceil((v+1)/2)−ceil(v/2), one exactly for even v. Thus the stated count holds, also for no columns.",
+      "uses": [],
+      "elementary": true
+    }
+  ]
+}
