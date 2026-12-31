@@ -1722,3 +1722,6 @@ import CombUnipotent.LeviExtension.PencilColumnPair
 import CombUnipotent.LeviExtension.PencilColumnAction
 import CombUnipotent.LeviExtension.PencilColumnGrading
 import CombUnipotent.LeviExtension.PencilColumnBasis
+import CombUnipotent.LeviExtension.PencilColumnDimension
+import CombUnipotent.LeviExtension.PencilColumnRight
+import CombUnipotent.LeviExtension.PencilColumnRealization
