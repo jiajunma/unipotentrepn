@@ -6,7 +6,7 @@
 
 ## New written arguments
 
-[Read the 23 chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.
+[Read the 28 chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.
 
 | Start with | Argument | Remaining dependency |
 |---|---|---|
@@ -33,8 +33,13 @@
 | [The complex oscillator on a rectangle](../src/chapters/written_rectangles.tex) | Both annihilator ideals, the full top line, and the algebraic counts (CR7) and (CR8) | Realize the distinct lists by positive nonzero quotients of (CR4) |
 | [The positive integral](../src/chapters/written_complexintegral.tex) | Realization of the Weyl bimodule, absolute convergence in both orders and positivity on distinct complex lists | Nonvanishing in chapter 23 |
 | [Detecting each complex lift](../src/chapters/written_complexdouble.tex) | Gram integration in the two rectangle sizes, the two orthogonal components, the estimate for the open orbit and the length test for each first integral | Review of chapters 10–23, the local steps of the ten-row theorem and their formalization [#708](https://github.com/jiajunma/unipotentrepn/issues/708) |
+| [Compact conjugation](../src/chapters/written_compactform.tex) | A direct construction of the compact form from the radical condition, including compatibility with a prescribed real form | Pass to the actual maximal compact in the real group [#40](https://github.com/jiajunma/unipotentrepn/issues/40) |
+| [The full compact group](../src/chapters/written_polar.tex) | Polar coordinates, comparison with the prescribed compact group, exponential growth, radial directions and simultaneous type projections | Use the compact bounds for the finite detector and the weighted coefficient construction |
+| [Finite length and block finiteness](../src/chapters/written_detector.tex) | The adjoint mixed polynomial, two traces, the common compact detector (FT3), admissibility of (FT4) and labelled series | Review and formalization of general length and block finiteness [#41](https://github.com/jiajunma/unipotentrepn/issues/41) |
+| [Radial matrix coefficients](../src/chapters/written_radial.tex) | Formal series, jet equations, convergence, continuation through intersecting walls and a common exponential bound (RE1)–(RE5) | Take the Fréchet completion, identify every compact type and extend morphisms [#40](https://github.com/jiajunma/unipotentrepn/issues/40) |
+| [Globalization on every component](../src/chapters/written_global.tex) | Weighted completion, recovery of exactly the original pair, closed range, unique extension, exactness and annihilator cutoffs (GW1)–(GW4) | Review and formalization of the smooth equivalence [#40](https://github.com/jiajunma/unipotentrepn/issues/40) |
 
-**Shortest route for A-2.1.** Start with chapter 8. The representation from (2.2) is the input, and the positive form is pulled back by one nonzero intertwiner. For the mixed cases it suffices to span the space of simple classes by classes of positive representations. Thus one can omit the common-constituent chapter when proving unitarity. The stronger packet bijection in A-2.3 uses it. The links in chapters 8–23 open individual steps in the public reader. For A-2.2 use chapters 10–23 for the extra cases.
+**Shortest route for A-2.1.** Start with chapter 8. The representation from (2.2) is the input, and the positive form is pulled back by one nonzero intertwiner. For the mixed cases it suffices to span the space of simple classes by classes of positive representations. Thus one can omit the common-constituent chapter when proving unitarity. The stronger packet bijection in A-2.3 uses it. The links in chapters 8–28 open individual steps in the public reader. For A-2.2 use chapters 10–23 for the extra cases.
 
 **Exchanged factors in A-2.2.** In chapter 12 prove the two directions of (T2) separately, then work over a rational function field in the squared exponential variables. The top polynomial monomials with parity tags in (T3) recover the two row lists by (T4). A genuine spin action would interchange the lists of counts, which is impossible. This gives a proof of the conclusion of [the spin paper, Theorem 7](https://arxiv.org/pdf/2303.03571#page=6) without invoking its assertion. Equality of the ordinary orbit dimensions would lose this information.
 
@@ -59,6 +64,12 @@
 **From the polynomial action to the integral.** In chapter 22 the Gaussian is fixed by the entire compact symplectic group. This checks the component convention in (CR4). Prove (CI4) and (CI6) first, since the estimate for the absolute value is needed at the second integration. Only the first step on a distinct list uses the split (CI8).
 
 **The last nonvanishing test for A-2.2.** Read [chapter 23](../src/chapters/written_complexdouble.tex) with the two open Gram sets in (CD5). Each component has the full Fourier image in closure. On the two components together the two orthogonal graphs give one untwisted term and one determinant term. The Gaussian computes the bound in (CD8). If either image vanished, the total length could not reach (CR8). Thus every required first step is nonzero. This gives the proposed local proof for the complex groups, including positivity for any given action by transfer. It does not establish the separate coherent continuation or wavefront comparisons in the two papers.
+
+**Counting §4.** Start with chapter 24 for the Lie algebra assumptions of the real category. The statements about the full group, the smooth globalizations and the coherent families require separate arguments.
+
+**Length and fixed blocks.** In chapters 24–26 the compact subgroup is the prescribed full subgroup. The common finite list of (FT3) is uniform across the character block, while its detecting subspace depends on the given module. The separate argument (FT4) bounds the number of simples.
+
+**From pairs to smooth representations.** Chapters 27–28 start with the algebraic pair alone. Equations (RE1)–(RE5) construct its scalar functions. The proof with (GW1)–(GW4) recovers the pair in the completion and compares arbitrary realizations. This supplies the smooth-category step in C-4.1, C-4.4 and C-4.8. The action of the analytic weight lattice is an additional step.
 
 ## Find a proof
 
@@ -114,4 +125,4 @@ Every intervening difference in the second chain is effective and their sum is $
 
 Run `python3 tools/written_proofs.py` at the repository root. Use `--write` to refresh section pages and `--export FILE` for the reader data. The generator checks the chapter list, label destinations, declared dependencies and paper identifiers against [the concordance](entries.tsv), [the companion](ac/nodes.tsv) and [the graded comparison](ac_steps.tsv). Prerequisite issue links describe planned work. They are separate from proof dependencies. An absent dependency annotation gives no assurance of self-containment.
 
-The public snapshot includes 6,427 definition and statement labels from 700 chapter files and 14,131 declared dependency edges. The second graph contains 534 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.
+The public snapshot includes 6,427 definition and statement labels from 705 chapter files and 14,131 declared dependency edges. The second graph contains 534 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.
