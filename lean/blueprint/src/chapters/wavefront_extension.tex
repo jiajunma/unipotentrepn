@@ -11617,3 +11617,14 @@ vacuum coordinate and its inverse.
   \leanok
   For a row indexed by $i>0$ the first root takes all $d_i$ primitive coordinates. At $i=0$ it takes one coordinate when split and none otherwise. Therefore the sum is the weight of all rows of length at least two, plus one precisely when split. In the split case the existence of a short row index is required, whereas the ordinary case allows an empty family.
 \end{proof}
+
+\begin{lemma}[Signed weights after shortening]
+  \label{lem:levi_pencil_fibre_action}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_fibre_residual, BMSZ.Theory.LeviExtension.Effective.pencil_fibre_center, BMSZ.Theory.LeviExtension.Effective.pencil_fibre_action}
+  \leanok
+  For arbitrary weights, the weight of residual strings of length $n+1$ is the original weight at length $n+3$ plus the weight at length one if $n=0$ and there is no split.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A positive-index row contributes to residual length $n+1$ precisely when its original length was $n+3$. The row at zero contributes only at $n=0$ in the ordinary case. These contributions are disjoint. Adding the weights gives the shifted multiplicity plus this one possible correction.
+\end{proof}
