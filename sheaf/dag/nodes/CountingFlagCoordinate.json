@@ -1,0 +1,67 @@
+{
+  "id": "CountingFlagCoordinate",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/cross.md §W1",
+  "statement": "The nilradical Euler test has differentials ξ(Wq+ρ). At any regular q take the coefficient of the type of L1 in the ξ(q+ρ) part. This defines the same linear functional bγ for every such q.",
+  "stmt_deps": [
+    "CountingFlagParameters"
+  ],
+  "proof_deps": [
+    "CasianB2",
+    "CasianP5",
+    "JosephCentralCharacter",
+    "CountingFlagLabels",
+    "CountingAnalyticTensors",
+    "JosephOrbitSums",
+    "JosephCoherentDescent"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§4.1–4.2. Harish-Chandra class with specified ι, analytic lattice Qι and coset Λ. Complexified classes of admissible finitely generated pairs. Retain the full compact group and any prescribed central sector on which the tensors are trivial.",
+    "issue": 735,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/cross.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=28",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=30"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/cross.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "At a flag $y$ as in L1 put $B_y(X)=\\sum_i(-1)^i[H_i(\\mathfrak n_y,X)]$.\nFor a pair in the generalized $q$ block its differentials on the\nwhole Cartan belong to\n$$\n                        \\xi(Wq+\\rho).                             \\tag{20}\n$$\nIndeed use the central projection on coinvariants of B2 with the\nwhole nilradical. This is the Harish-Chandra polynomial with\npositive root letters ordered first. Its scalar at $d$ is\n$\\chi_{\\xi^{-1}d-\\rho}$ by the highest weight calculation in\nthe opposite chamber. The same equality on homology was proved\nby free resolutions in B2. Apply the central character criterion\nand use finiteness P5. The compact part of the action on the\nindex is always retained.\n\nFor every coherent family $\\Psi$ and regular $q\\in\\Lambda$, take\nthe coefficient at differential $\\xi(q+\\rho)$ of $B_y(\\Psi(q))$\nand read its $T$-types by L1. Write $b_\\gamma(\\Psi)$ for the\ncoefficient of $\\sigma$ corresponding to $\\gamma=(H,\\xi,\\Gamma)$.\nThis is independent of $q$. To verify this, first note that the\nfamily $B_y\\Psi$ is coherent with respect to restricted tensors.\nUse a Borel weight filtration of the finite tensor and take the\nhomology index. Its weights are actual characters on $H$ through\n$\\iota$, and the filtration is $H$-stable since its image is\nin the diagonal group. Each line twists the index by its\ncharacter.",
+      "uses": [
+        "CasianB2",
+        "CasianP5",
+        "JosephCentralCharacter",
+        "CountingFlagLabels",
+        "CountingAnalyticTensors"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For each $w\\in W$ and each irreducible Cartan type at differential\n$\\xi(wq+\\rho)$ form the single-type family with increments\n$\\xi(w\\beta)$ when the argument increases by $\\beta\\in Q_\\iota$.\nThese families obey the same tensor equations by Weyl invariance\nof the weight multiset. They form a basis for the coherent\nfamilies subject to (20). Indeed at a regular $q$ they give exactly\nthe basis there, with no repetitions. The evaluation injectivity\nargument of W4\nonly uses the equations for distinct-orbit sums of weights and\nthe direct decomposition by infinitesimal characters. These\napply here, grading a differential $d$ by the orbit of\n$\\xi^{-1}d-\\rho$. More explicitly, from zero at a regular $q$\nuse the orbit sum of $\\eta-q$ and project to the orbit of $\\eta$\nfor generic $\\eta$ in the coset. A shift $u(\\eta-q)$ contributing\nwould give $q+u(\\eta-q)=v\\eta$. Outside finitely many proper\naffine subspaces of the semisimple variables this forces $u=v$\nand $u q=q$, hence $u=1$. From such $\\eta$ use the orbit sum\nof $z-\\eta$ for any fixed $z$ and project to $Wz$. The equation\n$\\eta+u(z-\\eta)=v z$ forces $u=1$ for generic $\\eta$, giving\njust the shift $z-\\eta$ once. The root lattice avoids a finite\nunion of proper affine conditions, by the polynomial test on\nits integer grid. This also works in rank zero. The claimed\nbasis and independence follow. This argument gives coefficients\nat other $w$ as well, even when $w$ does not preserve the coset.",
+      "uses": [
+        "JosephOrbitSums",
+        "JosephCoherentDescent",
+        "CountingFlagLabels"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

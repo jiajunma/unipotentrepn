@@ -1,0 +1,78 @@
+{
+  "id": "CountingFlagLower",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/coordinates.md §L6",
+  "statement": "The modules extend to equivariant modules supported on the respective closures. At a common regular antidominant character their classes are independent. The number of parameters is at most the dimension of coherent continuation.",
+  "stmt_deps": [
+    "CountingFlagParameters"
+  ],
+  "proof_deps": [
+    "CasianNormalModule",
+    "CasianExactSections",
+    "CasianLocalization",
+    "CasianD4",
+    "CountingFlagLabels",
+    "CasianP2",
+    "CasianP3",
+    "CasianP4",
+    "CasianP5",
+    "CasianD1",
+    "CasianD2",
+    "CountingTheorem41"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§4.1–4.2. Harish-Chandra class with specified ι, analytic lattice Qι and coset Λ. Complexified classes of admissible finitely generated pairs. Retain the full compact group and any prescribed central sector on which the tensors are trivial.",
+    "issue": 735,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/coordinates.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=28",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=29"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/coordinates.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $j$ be the open embedding used in L5. Its direct image\nof the constructed module is quasi-coherent over functions\nand has the same operator and equivariance laws. Indeed on\nan affine chart use the equalizer of the sections over a finite\nprincipal cover of the open intersection. Localization is exact\non this equalizer and the operators restrict by differentiation\nof inverses. The group formula descends by the same equalizer\non product charts, since tensoring by the group coordinate\nring is exact and the open is invariant. We require only a\nfinitely generated submodule restricting to the original module.\n\nChoose finitely many principal projective opens inside the open\ndomain covering it, with operator generators on each. Apply the\nclearing of denominators in L3 to those generators in the direct\nimage. Take finite $J$-spans in the twisted global sections,\nas in L4, and generate by $\\mathcal D_t$ from the resulting\ncoherent subsheaf. This gives an equivariant module of L4,\nzero off $\\overline O$, restricting to the L5 module on the\nwhole open domain. No assertion about finite generation of the\nentire direct image is needed.",
+      "uses": [
+        "CasianNormalModule",
+        "CasianExactSections",
+        "CasianLocalization",
+        "CasianD4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Do this for each orbit and each label in L1 at the same\nregular antidominant $q$. Their classes are linearly independent.\nThe tests P3–P5 are defined on these modules too, since the\n$J$-stable filtrations of L4 give the same conormal support\nbound as P2. Alternatively, at a maximal orbit among the\nclosures in a relation use only its open domain and (D2).\nThere, its own labels give the independent $T$-types with\nthe common invertible sign $(-1)^c$. All other summands\nvanish there at its points since distinct orbits are open\nin their closures. Remove the vanished coefficients and\ncontinue on the finite list. By L4 the images in the block\nare independent. Evaluation C-4.1\nnow shows\n$$\n         \\dim\\operatorname{Coh}_\\Lambda K(G)\n                        \\ \\geq\\ |\\mathcal P_\\Lambda(G)| .         \\tag{19}\n$$\nThe construction includes a point flag variety and arbitrary\nallowed central differentials. When the type list is empty it\nasserts only the lower bound zero.",
+      "uses": [
+        "CountingFlagLabels",
+        "CasianNormalModule",
+        "CasianP2",
+        "CasianP3",
+        "CasianP4",
+        "CasianP5",
+        "CasianD1",
+        "CasianD2",
+        "CasianLocalization",
+        "CountingTheorem41"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

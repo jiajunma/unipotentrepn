@@ -256,6 +256,17 @@ same injection without a cutoff gives finiteness of every block.
 This argument identifies the simple basis by evaluation, independently
 of any proposed list of standard module parameters.
 
+[Flag coordinates](casian/coordinates.md) and [the cross action](casian/cross.md)
+prove [C-4.5](../../../sheaf/dag/nodes/CountingTheorem45.json)
+for [#735](https://github.com/jiajunma/unipotentrepn/issues/735).
+Sections at a regular antidominant weight give independent classes
+on the actual Cartans. For a real simple root, [a finite window](../../../sheaf/dag/nodes/CasianFiniteWindow.json)
+computes both traces of the real index. Keeping the two exponents
+separate gives (23) even on components reversing the compact circle.
+A single exponent at each flag now suffices, and the filtration by
+split dimension gives the full coset action with stabilizer sign (4.6).
+The proof also restricts to the prescribed central character.
+
 [Individual harmonic lines](joseph/lines.md) prove
 [C-3.8](../../../sheaf/dag/nodes/CountingLemma38.json) and the
 [singular ideal criterion](../../../sheaf/dag/nodes/CountingProposition316.json).

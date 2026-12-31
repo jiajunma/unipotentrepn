@@ -1,0 +1,67 @@
+{
+  "id": "CountingTheorem45",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/cross.md §W7",
+  "statement": "C-4.5. The coherent representation of the full coset stabilizer WΛ is the sum over its cross orbits in PΛ(G) of the inductions of the imaginary signs of their stabilizers. The same calculation restricts to any subgroup and to every prescribed finite central sector trivial on the tensors.",
+  "stmt_deps": [
+    "CountingCrossAction"
+  ],
+  "proof_deps": [
+    "CountingFlagFiltration",
+    "CasianF3",
+    "CasianF2",
+    "CountingFlagBasis",
+    "CountingFlagCoordinate",
+    "CountingFlagLabels",
+    "JosephFiniteBlocks"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§4.1–4.2. Harish-Chandra class with specified ι, analytic lattice Qι and coset Λ. Complexified classes of admissible finitely generated pairs. Retain the full compact group and any prescribed central sector on which the tensors are trivial.",
+    "issue": 735,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/cross.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=28",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=30"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/cross.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "If $w$ stabilizes the class $\\gamma$, its action on the Cartan\nvia $\\xi w\\xi^{-1}$ is a real Weyl element. It has a compact\nrepresentative by F3 and commutes with $\\theta$ on roots.\nFor complex root lines group the lines in two-element\n$\\theta$-orbits. Mark such an orbit when the two positive\nchoices are interchanged up to a negative sign by $\\theta$.\nThe mark switches precisely when the number of changed lines\nin the orbit is odd. A real Weyl element permutes the orbits\nand preserves the total number of marks when transporting the\npositive system. Thus the total number of complex changes is\neven. The remaining sign in (25) counts imaginary changes.\n\nOn the Weyl stabilizer of $\\mathfrak t$ the parity of imaginary\nchanges is a character, since composing signed permutations of\nthe imaginary root lines multiplies their products of signs.\nIt is trivial on the subgroup preserving a positive system\nthere. It is the sign on the imaginary Weyl group, since a\nsimple imaginary reflection for that system reverses one\npositive choice and permutes the others. These determine the\ncharacter, as one can bring any such positive system to the\noriginal one by the imaginary reflection group. Hence (25)\ngives precisely (4.6), independent of the choices and also\nvalid for the empty imaginary system.",
+      "uses": [
+        "CountingFlagFiltration",
+        "CasianF3",
+        "CasianF2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On a cross orbit in $F_d/F_{d+1}$ send the translate of the\ngenerating line of $\\operatorname{Ind}_{W_\\gamma}^{W_\\Lambda}\n\\operatorname{sgn}_\\gamma$ to the same translate of the class\nof $S_\\gamma$. The stabilizer calculation makes this well\ndefined and the distinct cosets give the distinct basis lines\nby (25). The resulting maps together are an isomorphism.\nAveraging a projection over the finite group splits each step\nof the filtration over $\\mathbf C$. We obtain\n$$\n           \\operatorname{Coh}_\\Lambda K(G)\n              \\ \\simeq\\!\n           \\bigoplus_{\\gamma\\in W_\\Lambda\\backslash\\mathcal P_\\Lambda(G)}\n             \\operatorname{Ind}_{W_\\gamma}^{W_\\Lambda}\n                          \\operatorname{sgn}_\\gamma .\n$$\nThis proves C-4.5. A finite central subgroup acting trivially\non the specified tensors acts trivially on flags and their\nroot spaces. Its operators pass unchanged through the point\ntests, the split comparison, and the correction $p_y$.\nConsequently $b$ identifies a prescribed central character\nwith exactly the parameters having that character. This can\nalso be seen directly by applying the central idempotent to\neach exterior chain. Thus the same formula holds on the\nspecified genuine part. For restriction to any subgroup of\n$W_\\Lambda$ simply take its own orbits in (25), with the\nrestricted stabilizer signs.",
+      "uses": [
+        "CountingFlagFiltration",
+        "CountingFlagBasis",
+        "CountingFlagCoordinate",
+        "CountingFlagLabels",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

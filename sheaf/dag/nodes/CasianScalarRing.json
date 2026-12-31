@@ -1,0 +1,64 @@
+{
+  "id": "CasianScalarRing",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/coordinates.md §L2",
+  "statement": "The action identifies U/U ker χq with the global ring of D_t, including singular q.",
+  "stmt_deps": [
+    "CasianScalarOperators"
+  ],
+  "proof_deps": [
+    "CasianP1",
+    "CasianF2",
+    "PBWFilteredBasis",
+    "CasianD4",
+    "JosephFiniteEnd",
+    "JosephVermaAnnihilator"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§4.1–4.2. Harish-Chandra class with specified ι, analytic lattice Qι and coset Λ. Complexified classes of admissible finitely generated pairs. Retain the full compact group and any prescribed central sector on which the tensors are trivial.",
+    "issue": 735,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/coordinates.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=28",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=29"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/coordinates.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Set the central vertical generators in P1 equal to $t$, and\ndenote the resulting sheaf of rings by $\\mathcal D_t$. Write\n$U=U(\\mathfrak g)$. Then\n$$\n           U/U\\ker\\chi_q \\ \\xrightarrow{\\ \\sim\\ }\\\n                       \\Gamma(Y,\\mathcal D_t).                   \\tag{16}\n$$\nHere and below a central kernel on the left generates a two-sided\nideal. The formula also holds for nonregular $q$.\n\nOn the opposite unipotent chart take the module freely spanned\nby $\\partial^b v$, with $x_i v=0$ at the origin and the Weyl\ncommutation law. A vector field vanishing there acts on $v$ by\nminus the trace of its linear action on the coordinate functions.\nThe coordinates have the positive root weights, so $\\mathfrak h$\nacts by $\\xi(t-2\\rho)$. For the positive nilradical the linear\naction has trace zero and the vertical value is zero. The\nopposite root fields have invertible tangent matrix there, so\ntheir ordered products on $v$ have independent top derivative\nmonomials after an invertible linear change and span by descending\ndegree. This is the ordinary Verma module of parameter $q$.\nAll operators on the chart act faithfully as a ring. In the\nderivative variables the actions are multiplication and negative\ndifferentiation, and their normal forms are independent by the\nformal exponential argument of P1. A global operator vanishing\non this chart vanishes everywhere by density and local freeness\nof each order level.",
+      "uses": [
+        "CasianP1",
+        "CasianF2",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The action of global operators on this Verma has finite adjoint\nspans. Each order level is a coherent sheaf of functions with the\nalgebraic adjoint group action, by P1 and the invariance of the\nvertical identification. Its sections are finite dimensional\nby the projective calculation in D4. Differentiating conjugation\ngives commutator with the constant Lie letters, also directly\non functions and Lie generators. Apply the finite endomorphism\ncalculation\nto this very Verma. Every such endomorphism comes from $U$, and\nthe annihilator\nis $U\\ker\\chi_q$. Faithfulness proves (16), including the scalar\naction of the center in the sheaf itself.",
+      "uses": [
+        "CasianD4",
+        "JosephFiniteEnd",
+        "JosephVermaAnnihilator"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
