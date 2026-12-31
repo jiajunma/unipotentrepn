@@ -1171,3 +1171,4 @@ import CombUnipotent.LeviExtension.PencilEntryValue
 import CombUnipotent.LeviExtension.PencilEntryImage
 import CombUnipotent.LeviExtension.PencilEntryVanishing
 import CombUnipotent.LeviExtension.PencilEntryWitt
+import CombUnipotent.LeviExtension.PencilPathEquation
