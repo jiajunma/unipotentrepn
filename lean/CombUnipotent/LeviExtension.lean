@@ -1901,3 +1901,6 @@ import CombUnipotent.LeviExtension.PencilInducedRank
 import CombUnipotent.LeviExtension.PencilInducedModel
 import CombUnipotent.LeviExtension.PencilInducedInverse
 import CombUnipotent.LeviExtension.PencilInducedProjection
+import CombUnipotent.LeviExtension.PencilInducedFixed
+import CombUnipotent.LeviExtension.PencilInducedBasis
+import CombUnipotent.LeviExtension.PencilInducedChart
