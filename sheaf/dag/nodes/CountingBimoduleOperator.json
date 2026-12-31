@@ -1,0 +1,57 @@
+{
+  "id": "CountingBimoduleOperator",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/tensor.md and the tensor chapter",
+  "statement": "The bimodules B_F give the two asserted projections after tensoring with M and with X. Every z in ℂH is realized virtually with the same coefficients on both sides.",
+  "stmt_deps": [
+    "CountingAdjointBimodule"
+  ],
+  "proof_deps": [
+    "CountingSeparateOperators",
+    "JosephFiniteEnd",
+    "JosephVermaTensor",
+    "CountingTensorTop",
+    "CountingFaithfulTest"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§4.1–4.4. Work on admissible finitely generated pairs with the full compact group and all covering actions, any permitted ι and weight group Qι. Use H for the integral Coxeter group, restricting to one root-lattice coset as needed.",
+    "issue": 801,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/tensor.md",
+      "lean/blueprint/src/chapters/written_cells.tex",
+      "papers/BMSZ_annihilator_varieties.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=34"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The fixed-degree tensor argument of written_cells.tex, with its application to the actual simple pairs and the comparisons of tensor.md.",
+  "proof": [
+    {
+      "text": "Form $B_F=\\operatorname{pr}_\\xi(F\\otimes R)$, a bimodule\nof the kind just considered. The generalized projection exists\nalready on this free right module. Indeed the product of the\ncentral ideals of the Verma layers of $F\\otimes M$ kills it.\nIts matrix entries therefore vanish over $A_\\eta$ by the\nfinite-endomorphism calculation, hence over $R$. Chinese\nremainders give the projection. Tensoring an idempotent image\ncommutes with any tensor functor by the direct sum splitting.\nIn particular\n\\[\n   T B_F=P_F(M/IM),\\qquad B_F\\otimes_R X=P_F X .\n\\]\nFor $z\\in\\mathbf C H$ take the same linear combination $B_z$\nof these classes as in (C1).\n\nFor the application put $B_F=\\operatorname{pr}_\\xi(F\\otimes R)$.\nThe one projector works on the free tensor and on both\ntest modules. To see this first take the product of\ncentral maximal ideals with the repetitions of the\nVerma filtration. Each element of this product acts by\na matrix vanishing on $F\\otimes M$. Its entries therefore\nvanish in $A_\\eta$ by D6. The polynomial projectors for\nthese finitely many primary parts work on reduction to\n$R$ and on either balanced tensor. Thus (C1) and the\ntwo exact identities following (C5) use precisely the\nsame list of coefficients at the two regular points.",
+      "uses": [
+        "CountingSeparateOperators",
+        "JosephFiniteEnd",
+        "JosephVermaTensor",
+        "CountingTensorTop",
+        "CountingFaithfulTest"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

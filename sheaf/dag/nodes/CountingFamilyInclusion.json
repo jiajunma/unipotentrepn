@@ -1,0 +1,67 @@
+{
+  "id": "CountingFamilyInclusion",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/tensor.md and the tensor chapter",
+  "statement": "C-4.14 for the stated pairs. Every constituent of V(C) belongs to the family of σ_C.",
+  "stmt_deps": [
+    "CountingFamilyOfCell"
+  ],
+  "proof_deps": [
+    "CountingCellDegree",
+    "CountingTensorTop",
+    "CountingBimoduleOperator",
+    "CountingFaithfulTest",
+    "CountingBimoduleDegree",
+    "JosephReverseOrder",
+    "JosephIntegralCoset",
+    "CountingProposition322",
+    "JosephFiniteBlocks",
+    "CountingCellPaths"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§4.1–4.4. Work on admissible finitely generated pairs with the full compact group and all covering actions, any permitted ι and weight group Qι. Use H for the integral Coxeter group, restricting to one root-lattice coset as needed.",
+    "issue": 801,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/tensor.md",
+      "lean/blueprint/src/chapters/written_cells.tex",
+      "papers/BMSZ_annihilator_varieties.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=34"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The fixed-degree tensor argument of written_cells.tex, with its application to the actual simple pairs and the comparisons of tensor.md.",
+  "proof": [
+    {
+      "text": "Explicitly take a central matrix-block idempotent $z$\nof $\\mathbf C H$ outside the family attached to $C$.\nIt vanishes on the right of the integral quotient\nfor $D$ by X3. In the calculation using (C1)–(C5)\neach simple constituent of $M/IM$ is in the integral\nroot coset, has annihilator containing $I$ and hence\nlies in the left span of $k$ by T7. The output\n$z[M/IM]$ is supported entirely on the strict lower\nspan. V1 bounds all those degrees strictly below $t$.\nExactness, distinctness and (C3) therefore kill the\ncoefficient of each degree-$t$ bimodule simple in\n$B_z$. By (C5), $z b_i$ has zero coordinates of\nannihilator degree $t$ for every $b_i$ in $C$.\nThe reachable span modulo its strict lower span just\nretains the coordinates in $C$, all of degree $t$.\nThus no outside idempotent acts there. The matrix\ndecomposition of the finite group algebra proves\n$$\n        [E:V(C)]>0\\quad\\Longrightarrow\\quad\n                           E\\approx\\sigma_C .                 \\tag{6}\n$$",
+      "uses": [
+        "CountingCellDegree",
+        "CountingTensorTop",
+        "CountingBimoduleOperator",
+        "CountingFaithfulTest",
+        "CountingBimoduleDegree",
+        "JosephReverseOrder",
+        "JosephIntegralCoset",
+        "CountingProposition322",
+        "JosephFiniteBlocks",
+        "CountingCellPaths"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

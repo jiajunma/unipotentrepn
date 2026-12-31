@@ -1,0 +1,74 @@
+{
+  "id": "CountingPairSurvival",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/tensor.md and the tensor chapter",
+  "statement": "At every dominant parameter the nonzero values of the regular real basis remain pairwise distinct and give all simple classes.",
+  "stmt_deps": [
+    "CountingRealCells"
+  ],
+  "proof_deps": [
+    "JosephIsolateWeight",
+    "JosephCorners",
+    "JosephFiniteEnd",
+    "CountingTheorem41",
+    "CountingLemma46",
+    "CountingRegularBasis",
+    "CountingAnalyticTensors"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§4.1–4.4. Work on admissible finitely generated pairs with the full compact group and all covering actions, any permitted ι and weight group Qι. Use H for the integral Coxeter group, restricting to one root-lattice coset as needed.",
+    "issue": 747,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/tensor.md",
+      "lean/blueprint/src/chapters/written_cells.tex",
+      "papers/BMSZ_annihilator_varieties.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=38"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The fixed-degree tensor argument of written_cells.tex, with its application to the actual simple pairs and the comparisons of tensor.md.",
+  "proof": [
+    {
+      "text": "For a dominant wall point $\\nu$ in the permitted coset,\nthe nonzero values of the regular basis are **distinct**.\nChoose a regular dominant $\\eta$ and the isolating tensor\n$F$ from T5, so projection at $\\nu$ acts on the class of\na lifted simple $X$ by evaluation of its family. Put\n$A=\\operatorname{End}(F)\\otimes U$, and use the tensor\naction $\\Delta$ and the common projection $p$ of T5 on\nall such inputs. In the quotient at the right character\n$\\chi_\\eta$, $p$ is idempotent and for every $a\\in A$\n$$\n                         pap=\\Delta(u)p\n$$\nfor some $u$ independent of $X$. This is the corner\nidentity obtained first on the Verma and then modulo\nits annihilator by D6. The diagonal compact action\npreserves $p$ and acts covariantly on $A$.",
+      "uses": [
+        "JosephIsolateWeight",
+        "JosephCorners",
+        "JosephFiniteEnd",
+        "CountingTheorem41",
+        "CountingLemma46",
+        "CountingRegularBasis",
+        "CountingAnalyticTensors"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $Y=F\\otimes X$. If $pY\\ne0$, then $A pY=Y$.\nIn fact any nonzero compact-stable $A$-submodule\nof $Y$ is $F\\otimes X_0$ by matrix units, with\n$X_0$ a nonzero compact-stable submodule of $X$.\nAlso $pAy=0$ implies $y=0$, since the set of such\n$y$ is a compact-stable $A$-submodule missing $pY$.\nIf $f:pY\\to pY'$ is a pair isomorphism for two\nsuch nonzero images, it commutes with $pAp$ by\nthe displayed formula. Therefore\n$$\n           \\sum a_i v_i\\longmapsto\\sum a_i f(v_i)\n                       \\qquad (v_i\\in pY)\n$$\nis well defined. Indeed a zero input gives an output\nkilled by every $pa$, by applying $f$ to the original\nrelation after $pa$ and using $v_i=pv_i$. Use the\ndetection just proved on $Y'$. The inverse extends\nlikewise, and the extensions commute with $A$ and\nwith the whole compact group by covariance. Matrix\nunits now give an isomorphism $1_F\\otimes f_0$\nwith $f_0$ a pair isomorphism. Thus the original\nsimple classes were equal. Surjectivity of evaluation\nand R2 show that the surviving classes give exactly\nthe simple basis at $\\nu$, including at intersections\nof several walls.",
+      "uses": [
+        "JosephIsolateWeight",
+        "JosephCorners",
+        "JosephFiniteEnd",
+        "CountingTheorem41",
+        "CountingLemma46",
+        "CountingRegularBasis",
+        "CountingAnalyticTensors"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

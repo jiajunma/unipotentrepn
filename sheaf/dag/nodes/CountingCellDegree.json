@@ -1,0 +1,98 @@
+{
+  "id": "CountingCellDegree",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/tensor.md and the tensor chapter",
+  "statement": "All the pair and regular comparison hypotheses of the fixed-degree tensor test hold. The annihilator degree is 2(N−m_D) on the real cell at every regular dominant point. Strictly reached double cells have smaller annihilator degree. The integral quotient gives the family of σ_D.",
+  "stmt_deps": [
+    "CountingAdjointBimodule"
+  ],
+  "proof_deps": [
+    "CountingLemma44",
+    "CountingTheorem41",
+    "CountingRegularBasis",
+    "RealPairLength",
+    "CountingAnalyticTensors",
+    "CountingPairBlockFinite",
+    "CountingLemma412",
+    "CountingLemma46",
+    "JosephExactProjection",
+    "JosephWindow",
+    "JosephIntegralCells",
+    "JosephSingleBlock",
+    "CountingProposition322",
+    "CountingProposition326",
+    "JosephColumns"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§4.1–4.4. Work on admissible finitely generated pairs with the full compact group and all covering actions, any permitted ι and weight group Qι. Use H for the integral Coxeter group, restricting to one root-lattice coset as needed.",
+    "issue": 801,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/tensor.md",
+      "lean/blueprint/src/chapters/written_cells.tex",
+      "papers/BMSZ_annihilator_varieties.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=34"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The fixed-degree tensor argument of written_cells.tex, with its application to the actual simple pairs and the comparisons of tensor.md.",
+  "proof": [
+    {
+      "text": "Take the tuple of Counting §4.1 with $U=U(\\mathfrak g)$,\n$K$ the given maximal compact, and $V$ the coherent space\nof admissible finitely generated pairs for the given $Q_\\iota$.\nWrite $H$ for the integral reflection group, denoted $H_0$\nin R1. Work on one root-lattice coset in $\\Lambda$.\nRestriction identifies the coherent representations by T3\nand identifies their bases by R1 at a common regular dominant\npoint. In particular the action used throughout is that of\n$H$, even when the original coset stabilizer is bigger.\nThe pair category is closed under subquotients, finite\ntensors and primary projections. Finite generation on\nsubmodules follows by PBW and admissibility on tensors by\ncompact adjunction. Exactness of projections and finite\nlength are T2 and the pair length argument. T1 gives the\nadjoint action on every component of the finite root-lattice\ntensors. We retain the entire compact action on the pair.\nThe coherent space is finite by the Casian injection and\nthe Cartan finiteness calculation. Its basis consists of the\nlifts $b_i$ of all simple classes by C-4.1 and R1.",
+      "uses": [
+        "CountingLemma44",
+        "CountingTheorem41",
+        "CountingRegularBasis",
+        "RealPairLength",
+        "CountingAnalyticTensors",
+        "CountingPairBlockFinite",
+        "CountingLemma412",
+        "CountingLemma46",
+        "JosephExactProjection",
+        "JosephWindow",
+        "JosephIntegralCells",
+        "JosephSingleBlock",
+        "CountingProposition322",
+        "CountingProposition326",
+        "JosephColumns"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a real cell $C$ let $D$ be the double cell from R4,\nand $\\sigma_C=\\sigma_D$ as in C-4.13. Existence and\nuniqueness of this special type are X3. For every $b_i$\nin $C$ we have a representative $k\\in H$ of the left\ncell in R1–R2. In particular at any regular dominant\n$\\eta$ on this root coset the simple pair $X=b_i(\\eta)$\nand the simple highest weight module $L(k\\eta)$ have\nexactly the same annihilator $I$. The degree of the word\nfiltration of $R=U/I$ is\n$$\n                 t=2(N-m_D),\n$$\nwhere $N$ counts the positive ambient roots and $m_D$ is\nthe first polynomial degree of $\\sigma_D$. Indeed X5 gives\nthe variety and its dimension, and degree of cumulative\nword growth equals dimension of the associated graded\nsupport by L5. Thus $t$ is constant across $C$ and across\nthe regular dominant parameters. Strictly reached double\ncells have strictly smaller $t$ by L9. These assertions\nconcern the annihilator quotient and impose no hypothesis\nabout a strict drop in the dimension of a simple pair\nalong real arrows.\n\nChoose the separated regular output $\\xi$ of (C1) on\nthe same root coset. We may vary both points. The\ncalculation of (C1) applies to every finite tensor used\nbelow by T1–T4. The coordinates on the highest weight\nside are $c_g$ for $g\\in H$ in the integral part of the\nambient space. The integral part of the span and of the\nstrict lower span of $D$ give exactly the integral double\ncell quotient by L9. Its right types are precisely the\nfamily of $\\sigma_D$ by X3. This justifies computing with\n$\\mathbf C H$ in (C1)–(C5).",
+      "uses": [
+        "CountingLemma44",
+        "CountingTheorem41",
+        "CountingRegularBasis",
+        "RealPairLength",
+        "CountingAnalyticTensors",
+        "CountingPairBlockFinite",
+        "CountingLemma412",
+        "CountingLemma46",
+        "JosephExactProjection",
+        "JosephWindow",
+        "JosephIntegralCells",
+        "JosephSingleBlock",
+        "CountingProposition322",
+        "CountingProposition326",
+        "JosephColumns"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
