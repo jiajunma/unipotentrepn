@@ -1,0 +1,48 @@
+{
+  "id": "HoweRestrictedDual",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_polyhowe.tex",
+  "statement": "The restricted dual is simple with the evaluation biduality. Contraction gives the linear isomorphism (JH2) from arrows A(X)→Y to equivariant arrows P→X∨⊗Y for the product pair.",
+  "stmt_deps": [
+    "HowePolynomialActions"
+  ],
+  "proof_deps": [
+    "ACV5",
+    "JAMSLemma84"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§3,5,10, all six isometry types in Table 2.1 with full orthogonal groups and all prescribed sheets. Use (JH3) with the indicated dualities and the same polynomial model for both tests. Zero summands and a zero joint space are allowed.",
+    "issue": 316,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_polyhowe.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_polyhowe.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $X^\\vee$ be the sum of the duals of its compact\nisotypes, extended by zero on the others. Give it the\ninverse transpose compact action and negative transpose\ninfinitesimal action. For each compact type only finitely\nmany other types can map to it by Lie letters, by\ntensoring with the dual of the finite adjoint module.\nThus $X^\\vee$ is a pair. Its restricted bidual is $X$\nby finite multiplicities. A proper submodule misses a\nsubspace in some finite isotype, and hence has a nonzero\nannihilator in the restricted dual. This proves simplicity\nof $X^\\vee$.\n\nThere is a linear identification\n$$\n  \\operatorname{Hom}_{(\\mathfrak y,K_Y)}(A(X),Y)\n   \\simeq\n  \\operatorname{Hom}_{\\rm pairs}(P,X^\\vee\\otimes Y).           \\tag{JH2}\n$$\nContract the first factor with $X$. Conversely the\nmap $x\\mapsto b(p,x)$ coming from a balanced bilinear\nmap vanishes on every compact type of $X$ except the\nduals of the types in the finite source compact span\nof $p$. Indeed on this span the pairing with $X$ is\ninvariant, with trivial source action on $Y$. This\ngives an ordinary finite tensor for each $p$. The\nbalancing identities are exactly equivariance with\nthe two dual actions just specified.",
+      "uses": [
+        "ACV5",
+        "JAMSLemma84"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

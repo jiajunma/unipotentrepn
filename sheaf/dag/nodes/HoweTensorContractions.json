@@ -1,0 +1,53 @@
+{
+  "id": "HoweTensorContractions",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_polyhowe.tex",
+  "statement": "For any number of defining slots or their duals the compact invariant tensors are spanned by complete pairings with the indicated symmetric, alternating and evaluation tensors. The rule passes to products and homogeneous pieces.",
+  "stmt_deps": [
+    "HowePolynomialActions"
+  ],
+  "proof_deps": [
+    "HoweCreationBlocks"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§3,5,10, all six isometry types in Table 2.1 with full orthogonal groups and all prescribed sheets. Use (JH3) with the indicated dualities and the same polynomial model for both tests. Zero summands and a zero joint space are allowed.",
+    "issue": 316,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_polyhowe.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_polyhowe.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "We give a proof of the invariant tensor rule needed\non any number of copies, with no dimension restriction.\nFor a real orthogonal block, a complex unitary block,\nor a quaternionic unitary block take a square random\nmatrix $A$ over the corresponding division algebra\nwith independent centred real Gaussian coordinates\nof common positive variance. Its law is preserved by\nleft multiplication by the compact group, by the\nEuclidean norm of the matrix. Use its complex matrix\non the defining representation, and in complex unitary\nduals use the conjugate matrix via the fixed Hermitian\nmetric. On orthogonal and compact symplectic duals\nfirst identify with the defining space by the bilinear\nform. Write $T(A)$ for any tensor product of the\nresulting matrices. This is multiplicative, including\nfor nonunitary $A$. The expectation $B=\\mathbf E T(A)$\nhas image in the invariants. It has image equal to them.\nIndeed let $e$ be the compact average and write\n$A=uP_0$, $P_0=(A^\\dagger A)^{1/2}$. Singular matrices\nhave measure zero since the absolute square of the\ncomplex determinant is a nonzero real polynomial\n(use one-variable slicing and induction). The positive\nsquare root commutes with the real or quaternionic\nstructure by its eigenspaces. Hence $u$ belongs to the\nspecified compact group and\n$$\n              B=eB=e\\,\\mathbf E T(P_0).\n$$\nThe last expectation is strictly positive definite by\ntesting any nonzero vector. All entries are integrable\nby the polynomial moment bounds of the Gaussian and\n$\\|P_0\\|=\\|A\\|$.",
+      "uses": [
+        "HoweCreationBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Each column of $B$ is a sum over complete pairings\nof the row slots. Integrating the first real Gaussian\ncoordinate times a polynomial by parts pairs it with\neach factor of the product, multiplying by the covariance\nand leaving the other factors. Linear expansion and\ninduction give the assertion and zero for odd length.\nFor two fixed columns the covariance tensor in the row\nindices is invariant. On an orthogonal block it is a\nmultiple of the inverse symmetric form, on a quaternionic\nblock a multiple of the inverse alternating form, and\non a unitary block only a defining and a conjugate slot\ncan be paired, by scalar rotations. Indeed the defining\ncomplex actions are irreducible, by coordinate sign\nchanges and permutations for the full orthogonal group,\nand by transitivity on unit vectors for the other two\ngroups (complete to orthonormal bases over the division\nalgebra). Scalar endomorphisms and the displayed\nidentifications give the stated lists. A zero space\nhas no positive tensor powers to test. For products\naverage each block separately. This proves the tensor\nrule. Symmetrizing input and output separately proves\nit for maps between homogeneous polynomials, since\nthe two symmetrizations split in characteristic zero.",
+      "uses": [
+        "HoweCreationBlocks"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
