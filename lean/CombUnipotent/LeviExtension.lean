@@ -1253,3 +1253,9 @@ import CombUnipotent.LeviExtension.OrbitChartRegular
 import CombUnipotent.LeviExtension.OrbitChartImage
 import CombUnipotent.LeviExtension.OrbitChartDifference
 import CombUnipotent.LeviExtension.OrbitChartEntry
+import CombUnipotent.LeviExtension.SignedPencilTime
+import CombUnipotent.LeviExtension.SignedPencilZero
+import CombUnipotent.LeviExtension.SignedPencilLinear
+import CombUnipotent.LeviExtension.SignedPencilCoefficient
+import CombUnipotent.LeviExtension.SignedPencilValue
+import CombUnipotent.LeviExtension.SignedPencilOrigin
