@@ -1287,3 +1287,9 @@ import CombUnipotent.LeviExtension.SignedPencilCoordinate
 import CombUnipotent.LeviExtension.SignedPencilOrbit
 import CombUnipotent.LeviExtension.CayleyPathCorrection
 import CombUnipotent.LeviExtension.CayleyPathSection
+import CombUnipotent.LeviExtension.SignedPencilSubmodule
+import CombUnipotent.LeviExtension.SignedPencilSlice
+import CombUnipotent.LeviExtension.SignedPencilConstant
+import CombUnipotent.LeviExtension.SignedPencilParameter
+import CombUnipotent.LeviExtension.SignedPencilAdd
+import CombUnipotent.LeviExtension.SignedPencilInvariant
