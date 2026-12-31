@@ -23,6 +23,7 @@ KEY = "A-2.1"
 # Check the final numbered formula as well as the boundaries of each extract.
 ROUTE = {
     "unitarity": "U1",
+    "finitepair": "JP7",
     "hilbert": "UH4",
     "rankclosure": "NR9",
     "linearform": "LF5",
@@ -30,6 +31,7 @@ ROUTE = {
     "unitarycount": "UC10",
     "tailtests": "PT6",
     "polyhowe": "JH4",
+    "spherical": "XI9",
     "paintednorm": "PI10",
     "scalarimage": "RI11",
     "rallisbound": "RB16",
@@ -48,7 +50,7 @@ END = {
     "separation": r"\section{When the class basis is the simple basis}",
 }
 # These numbers also occur in prose references throughout the argument.
-NUMBERS = (8, 28, 41, 34, 35, 36, 40, 29, 31, 42, 39, 32, 33, 3, 37, 6, 38, 30)
+NUMBERS = (8, 43, 28, 41, 34, 35, 36, 40, 29, 44, 31, 42, 39, 32, 33, 3, 37, 6, 38, 30)
 START = {"separation": r"\section{Traces on a separated real axis}"}
 CITE = re.compile(r"\\href\{" + re.escape(ATLAS) + r"\\#([^}]+)\}")
 TAG = re.compile(r"\\tag\{([^}]+)\}")
@@ -164,6 +166,8 @@ def export(folder, chapters, companion, local):
 \hypersetup{pageanchor=true}
 \section*{Reading this proof}
 Chapter 8 states the result and gives the argument for each group.
+Chapter 43 extracts a simple pair quotient from the given action
+and gives the exact smaller ranges left by the Lean reductions.
 Chapter 28 constructs the unitary action used throughout.
 For a general linear group turn to chapter 34. For either unitary
 group read chapters 35 and 36. The remaining six groups use the

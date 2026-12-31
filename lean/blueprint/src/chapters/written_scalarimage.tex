@@ -118,7 +118,7 @@ set
 In this integral $s$ denotes a group element.
 Both integrals are absolutely convergent together.
 On $|\phi|,|\psi|$ the one-sided dilation bound
-of (PI4) and the Haar density of (PI2) leave
+of (PI4) and the Haar density (XI3) in (PI2) leave
 exponential decay with margin $2l-2\nu_s(d)$.
 For detail, bound the waves by multiples of a
 fixed radial $(1+\|z\|^2)^{-L}$ of sufficiently
@@ -885,3 +885,153 @@ In particular the lower bound (RB2) can use
 the scalar maps on this one split space, with
 no claim about closedness of images of a
 completed tensor product.
+
+\section{Restricting the proved maps to these compact types}
+
+For formalization one can use existing maps
+in (RB4) throughout chapter 39. What matters
+is their source with its scalar Haar pairing,
+their equivariance before restriction and the
+assertion about the cokernel. We verify all
+three properties on fixed groups. This argument
+does not identify the normalization of an
+arbitrary intertwining operator with evaluation
+at zero.
+
+First fix the actual intermediate orbit columns
+$z$, of sum $N$, and the source signature $q$ of
+size $n$. For the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:integral_margins}{split data}
+in Lean, (DC2) supplies the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:good_orbit}{good descent condition}.
+Indeed the excess is zero except in $C,M$ where
+it can be one only at a tie. It is zero in both
+starred types and the first column is strictly
+longer than the second for $B,D$. The column
+partition is the orbit shape at this step,
+$N\ge2$, $N$ has the parity in (RI1), and $q$
+is valid for the dual type. The integer $\kappa$
+is $N-n-1$, $N-n+1$ or $N-n$, respectively
+for $B,D$, $C,M$ or the starred types.
+Consequently $n+\kappa=l$ in every row.
+The large signature is $(l,l)$ of the dual
+of the scalar source type, using $C$ as scalar
+source for $M$. Use its given cover and
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:native_rallis_range}{the block existence lemma}
+$\mathtt{blocks}$ at these parameters if the
+blocks have yet to be chosen. Otherwise keep the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#prop:ten_block_integral}{fixed embeddings} of
+$A,U$ into $R$. Their initial and final signatures
+are $q$ and $q+(\kappa,\kappa)$.
+
+These data give \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:native_rallis_nine}{the record of rows}
+$Z$ in $\mathtt{RallisRange.Rows}$. Take
+$P=Z.\mathtt{problem}$, the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:sg_rallis}{Siegel problem} of these very rows.
+Its two block inclusions are the given ones by
+$\mathtt{fixed\_blocks}$. In particular we do not
+make a second existential choice of orbit or
+outer groups when applying the decomposition.
+The auxiliary membership in the span of the
+fibre classes here has witness zero. It supplies
+no nonzero orbit class. Changing only the
+determinant bit keeps the diagram unchanged
+by $\mathtt{same\_pair}$.
+
+For the upper family use the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:ten_native_family}{spaces and actions}
+of $P$. For $C^*$ use also the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#prop:gi_lower_rows}{lower family}
+on these blocks and its
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:ten_native_principal}{residual spaces}.
+Every member before twisting is the space of
+waves divided by the closed span of scalar
+source differences. For the upper group the
+appearance condition is $Z.\mathtt{appears}$.
+For the lower group use
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#cor:sg_vacuum_zero}{the lower appearance condition}
+with the same split and size $N-2$. Every
+diagram carries the prescribed
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#prop:gi_oscillator_phases}{phase data}.
+Use its \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:native_rallis_columns}{isotropic frame}
+and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:native_rallis_simple}{scalar admissibility}
+to apply \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:gi_ladder_metric}{the Haar kernel identity}
+$\mathtt{exact\_kernel}$. The closed difference
+space on the waves equals the radical of their
+scalar Haar pairing. The induced form is positive
+definite. Equivalently, putting a factor $1$ in
+the tensor product with the trivial representation
+gives exactly this average by the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:native_rallis_ten}{scalar integral formula}.
+This fixes (RB5) on the original waves.
+
+Projection to each compact type of $R$ takes the
+dense polynomial waves to a dense subspace of the
+corresponding quotient type. The projected waves
+are still polynomial waves because each compact
+span is finite. The quotient type is finite
+dimensional by scalar admissibility, so the image
+is the whole type. Thus in each summand the
+compact-finite space is precisely $Q_S$ or
+$Q_{S_-}$. The determinant twist does not affect
+this statement. The zero source in the lower
+family at $N=2$ has scalar waves and the trivial
+source action, giving the one-dimensional quotient.
+
+Choose for each upper summand $i$ the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#prop:sg_frob_embedding}{Frobenius map} supplied by
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:sg_bound_upper}{the boundary character calculation}
+on $P$. Each is continuous on the scalar quotient.
+The \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:sg_frob_direct}{joint map} $J$ is the
+sum of these maps to the scalar series, equivariant
+for $R$. Write $J_K$ for its restriction to
+compact-finite vectors. For a compact-finite
+dual test its pullback to one scalar summand is
+therefore a continuous functional with finite
+compact span. As in the argument after (RB14),
+average against the projectors to the finitely
+many corresponding types. The functional is
+unchanged on this sum and vanishes on the other
+types. The positive scalar form represents it
+there by a polynomial class. This supplies the
+test required by (RB15), with the same scalar
+measure, even when the pullback is zero.
+
+If $s\ne C^*$, the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:gi_cw_direct_length}{finite surjectivity lemma}
+$\mathtt{finite\_onto}$ gives a preimage $x$
+under $J$ of every compact-finite vector $y$.
+By \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:gi_cw_joint_injective}{injectivity of the joint map},
+the span of $K_R x$ injects into the span of
+$K_R y$. Thus $x$ itself is compact finite.
+There are finitely many signatures and bits,
+so this is the direct sum of the compact-finite
+subspaces of the summands. It follows that
+$J_K$ is onto $D$.
+
+For $C^*$ there is one scalar series. Use the
+first component of $J$ and apply
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:native_rallis_star_compact}{compact exactness}
+$\mathtt{lemma\_7\_9\_d\_compact}$ to the
+same choice of upper maps. It gives a continuous
+intertwining map $p$ from that series to the lower
+family. Its middle assertion says for $y\in D$
+that $p(y)=0$ precisely when $y$ comes from a
+compact-finite upper vector. Its last assertion
+gives a compact-finite lift of each compact-finite
+lower vector. These maps commute with differentiation
+on the indicated vectors by continuity and group
+equivariance. Hence on pairs
+\[
+             D/\operatorname{im}J_K
+                    \ \simeq\ \bigoplus_{S_-} Q_{S_-}.
+\]
+Take the inverse isomorphism after the scalar
+polynomial projections. They kill the source
+relations by differentiating the invariant
+projection from the waves. This gives exactly
+the surjectivity assertion of (RI2) needed in
+(RB16), with $J_K$ in place of the sum of the
+evaluation maps. Neither the closedness of an
+image after tensoring with $X$ nor a character
+independence hypothesis on $R$ is used in this
+deduction.

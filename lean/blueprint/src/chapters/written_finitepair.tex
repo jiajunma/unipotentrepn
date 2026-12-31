@@ -1,0 +1,501 @@
+\chapter{From the action in (2.2) to a simple pair quotient}
+\label{chap:written_finitepair}
+% Paper entries: A-2.1
+
+The construction in chapter 8 starts with a simple
+$(\mathfrak g,K)$-module. Here we obtain precisely the
+input needed by that construction from the action in
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:jams_target}{Theorem 2.1}. In particular we prove
+the two finiteness assertions used before (UF2).
+Topological irreducibility will be used on the original
+space at (UF9). We do not infer algebraic simplicity by
+taking the closure of a submodule.
+
+\section{What remains after the proved cases}
+
+Here is one way to use the existing proofs when
+formalizing this argument. Put $x=\check{\mathcal O}$
+in partition notation, $l$ equal to its number of
+parts, and $d$ equal to the matrix size on the real
+side of the table in chapter 8. In each line keep
+the full \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:jams_action}{special action test} for
+that line. It suffices to prove the form assertion
+in the following ranges.
+\[
+\begin{array}{c|l}
+ {\rm GL}_n(\mathbf R) & n\ge3,\quad l\ge2\\
+ {\rm GL}_n(\mathbf H) & n\ge2,\quad l\ge2,\quad x\ne[2n-1,1]\\
+ {\rm U}(p,q),\ \widetilde{\rm U}(p,q)
+   & p,q>0,\quad d\ge3,\quad l\ge2,\quad x\ne[d-1,1]\\
+ B,D,C,M,D^*,C^* & {\rm rank}_{\mathbf R}G>0,\quad
+                                      \dim_{\mathbf C}F=\infty .
+\end{array}                                                   \tag{JP1}
+\]
+On the covered unitary line also impose $d$ even.
+In the last line we can replace infinite dimension,
+under the special action hypothesis, by
+\[
+       x\ne x_{\rm pr}\quad\text{or}\quad
+         (G\text{ of type } M\ \text{and}\ d>0).              \tag{JP2}
+\]
+Here $x_{\rm pr}$ is the principal partition in the
+\emph{dual} family, given by the list
+$\mathtt{principalRows}$ at $\lfloor d/2\rfloor$
+and the real row label. The second alternative must
+be retained even when $x=x_{\rm pr}$.
+
+Indeed, apply the reverse direction of the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#cor:jut_reduction}{three-family reduction}.
+Its first component follows by the reverse direction
+of the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#cor:jqh_remaining}{quaternionic exclusion} from
+the first two lines of (JP1). Its second component is
+the third line with the evenness implication above.
+For the third component take any positive rank signature
+and any special action. In finite dimension use the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:jco_finite}{finite-dimensional form}. Otherwise
+apply the last line. The \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#cor:jco_reduction}{infinite-dimensional criterion}
+gives exactly (JP2) by taking the complement of
+$x=x_{\rm pr}$ and $(\text{kind}\ne M\ \text{or}\ d=0)$.
+Conversely the full assertion applies on every restricted
+range. These are reductions on the given action. The
+argument below works uniformly, including the cases
+removed in (JP1). In particular the recursion on a
+smaller group can use a compact or zero base.
+
+\section{The actual compact-finite space}
+
+Write $F=X.V$ and $\pi(g)=X.{\rm act}(g)$ for the
+given action. It is nonzero. Write $K_0$ for the
+full real compact group and $K$ for its complexification.
+Use \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#A1}{A1} on the four type A rows and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#C1}{C1} on the
+remaining six. Put
+\[
+  M=\{v\in F:\dim\langle\pi(k)v:k\in K_0\rangle<\infty\},
+  \qquad j:M\longrightarrow F,\quad v\longmapsto v.          \tag{JP3}
+\]
+The point of using the inclusion $j$ is that all
+differentials, equations of the ideal and compact
+tests can be compared on the same vectors.
+
+On type A, $K_0$ is the inverse image of the unitary
+matrices under the given defining map $m$. This is
+exactly the set $m(k)^*m(k)=1$ in the finite-vector test.
+For the real row this gives the full orthogonal group.
+For the quaternionic row the representation is on
+$\mathbf C^{2n}$ by the two conjugate blocks, with the
+minus sign in the upper right block. It is unitary
+exactly when the quaternionic columns are orthonormal,
+by multiplying the two block matrices. For the unitary
+rows, preserving both the positive form and the given
+signed form is equivalent to commuting with the sign
+matrix and acting unitarily on both blocks. Over this
+product retain the root of the \emph{product} of the two
+determinants on the covered row. At size zero this
+retains both lifts of the identity. For a classical
+group $S$ use the subgroup of $S.G$ above the compact
+matrices of its native model. Its action on $F$ is
+the restriction of the given operators along the
+subgroup inclusion. In each case the vectors in
+(JP3) form a subspace by adding finite spans.
+
+The compact action is continuous on orbits and $F$
+is complete, Hausdorff, metrizable and locally convex
+by the hypotheses on the action. Apply \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V1}{V1} with
+the defining matrix, the sheet where present, and
+a trivial coordinate. For the metaplectic sheet
+the continuity check is given just below. These
+compact polynomial averages lie in $M$ and converge
+to the identity on every vector. Thus $M$ is dense
+and nonzero. To get only a nonzero vector one may
+also use the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:jams_compact_finite}{compact detection lemma}.
+Its compact group is second countable by the matrix
+coordinates and the finite sheets.
+
+On type A take the submodule and the enveloping
+action $D$ in the length hypothesis. The membership
+equivalence there identifies that submodule with (JP3)
+by extensionality. Alternatively use the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:jad_rows}{unique differential} and
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:jfn_comparison}{ideal comparison} to take the
+canonical $D$. Restriction to $M$ is defined on every
+letter by the stated stability. In particular this
+gives a module for the whole complex matrix Lie algebra.
+For $k\in K_0$ conjugate a real one-parameter subgroup
+by $k$ and test with any continuous functional on $F$.
+The two ways of differentiating give covariance on its
+real velocity. The real velocities span the complex
+algebra, since the real form is the fixed space of
+an antilinear involution $\sigma$ and
+$A=(A+\sigma A)/2+i(A-\sigma A)/(2i)$. Here the
+involution is ordinary conjugation, conjugation by the
+quaternionic structure, or negative signed adjoint,
+as appropriate. Each real matrix velocity has an
+exponential in the specified group, lifted through
+the identity in the covered case. On a compact span
+the derivative of the compact action is the same
+operator by scalar differentiation and separation.
+These checks use only the prescribed derivative test.
+
+Extend the compact action on every finite span as
+in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V1}{V1}. For the unitary blocks matrix inverses are
+allowed, and the inverse sheet is the sheet divided by
+the determinant product. To check uniqueness, in the
+polar decomposition $uP$ of a compact-complex matrix
+continue $uP^{it}$ from real $t$ to $t=-i$. In the
+covered unitary row multiply the chosen sheet of $u$
+by $\exp(it\,{\rm tr}(\log P)/2)$, using both initial
+signs. All tested coefficients are finite exponential
+sums, so agreement on the real line gives agreement
+on both sheets. The same argument works on every
+orthogonal component. The action on overlapping spans,
+the group law, covariance and stability of every real
+compact invariant subspace follow by applying this
+uniqueness to finite spans and to their quotients.
+A Lie-stable subspace is stable under every enveloping
+word by induction, and conversely one tests the
+generators. Thus the two chain conditions in the
+given type A length hypothesis are exactly those of
+the pair now constructed.
+
+\section{A classical action without a chosen dual partner}
+
+For the remaining six rows put
+$S=\mathtt{standardGroup}(s)$ and take the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:native_radial}{given cover data} of $S$.
+Write $C$ for its graded space, $b$ for its kind
+and $\delta$ for the determinant on the positive
+grading space. The compact-complex points are
+$(u,r)$ with $u\in C.{\rm complexK}$ and
+\[
+ \begin{array}{c|cc}
+       & \text{equation} &\text{vacuum } \zeta\\ \hline
+ b=M   &r^2=\delta(u)&r^{-1}\\
+ b\ne M&r=1&1 .
+ \end{array}                                                   \tag{JP4}
+\]
+The extra coordinate is a unit. We use the cover
+$\mathtt{dataCover}$ of
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:hom_fixed_cover}{the fixed normalization}.
+In the notation $\mathtt{SquareRoot.cover}$ its
+exponent is $-1$ on $M$ and zero otherwise. Its
+matrix and vacuum distinguish points, its vacuum
+square is a matrix polynomial and it has the required
+sheet. Indeed $\delta^{-1}$ is the determinant on that
+space applied to the inverse isometry, whose entries
+are linear by the bilinear form. The deck element
+$(1,-1)$ is central of order two, with vacuum $-1$,
+also in dimension zero. On the linear rows the
+vacuum is the constant polynomial one. This supplies
+all the fields of the classical cover test.
+
+To apply \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:hw_finite_unique}{the compact-finite coordinates theorem}
+we need the real compact map with its matrix and
+vacuum continuity. The map called
+$\mathtt{compactLift}$ is by definition the compact
+map of the family model on the same canonical line.
+The \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:family_recognition_kernel}{shared cover} has exactly
+the same projection as (JP4). Its vacuum evaluates
+the root on the inverse of the point. By multiplicativity
+this is the inverse root, hence the two vacua agree
+pointwise. Thus the four tests of
+$\mathtt{Weak.real\_shared}$ transfer directly.
+The lifting test and real matrix membership use the
+same projection, the coordinate functions use the
+same matrix entries, and the vacuum functions are equal.
+
+Here are details of the compact comparison. Off $M$
+the real lift is determined by the matrix. On $M$ the
+compact identification in the cover data is over the
+matrix and gives \emph{both} choices of root. Its
+determinant is that of $u$ on the positive grading
+space since the extended operator is the identity
+on the negative space. So the lift is
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:hw_finite_compact}{injective} and
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:hw_vacuum_comparison}{onto the full real compact points}.
+Matrix coordinates are continuous by the defining model.
+For root continuity on $M$ use the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:fock_half_sign}{compact line calculation}. For clarity,
+if $Z$ is the finite kernel, the map
+$(z,k)\mapsto zk^2$ from $Z\times K_0$ onto $K_0$
+is a continuous closed surjection. In the downstairs
+unitary compact group every element has a square
+root by unitary diagonalization. Lift that root and
+the remaining factor is in $Z$. The composite of the
+root character with this surjection is $r(z)\delta(k)$,
+continuous by finiteness and the determinant formula.
+Hence the character and its inverse are continuous.
+This argument does not assume continuity of an
+abstract choice of an isomorphism of the two covers.
+
+We now have every hypothesis of
+$\mathtt{AC.finite\_coordinates}$. The
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:native_category}{two chain conditions} and the
+scalar smoothness and growth tests for this application
+are part of the input on $F$. We obtain the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:ac_module}{algebraic pair} on (JP3), with its
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:hw_real_coordinates}{actual inclusion} $j$.
+In more detail, \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V1}{V1} extends the compact action and
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V2}{V2} identifies the real derivatives with their
+complex-linear extension. The \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:hw_finite_derived}{construction}
+uses the restriction of this extension to the finite
+vectors. A stable subspace for the real compact action
+is stable under its algebraic extension by testing on
+finite spans. It is then stable under the compact Lie
+algebra by differentiation on those spans. The
+noncompact trace directions exhaust the complementary
+summand since the functional $B\mapsto{\rm tr}(AB)$
+on that summand corresponds to $A$ by the
+nondegenerate trace pairing. Thus the stable subspaces
+of the pair correspond by $U\mapsto jU$ to those in
+the native length test. Inclusion and strict inclusion
+are preserved because $j$ is injective. This gives
+finite length in the same lattice.
+
+\paragraph{The enveloping action used in the ideal.}
+Choose an adapted basis $a$ of $C$. Let $D_a$ be
+the differential on $F$ in that basis, and
+$\rho$ the algebraic Lie action on $M$ just constructed.
+For every skew endomorphism $A$ of $C$ one has
+\[
+ j\big(\rho(A)v\big)=D_a\big(\iota(a^{-1} A a)\big)j(v).
+                                                               \tag{JP5}
+\]
+For a real Lie letter lift its exponential through the
+identity of the specified group. The
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:hw_finite_lie}{finite action} on the left restricts
+the weak derivative on $F$ along that direction.
+By the path test for $D_a$, evaluating the right side
+by a continuous functional gives the derivative of
+the same scalar function. The velocity of the matrix
+in the basis $a$ is $a^{-1}Aa$ by differentiating the
+columns. Uniqueness of the scalar derivative and
+separation prove equality. Every complex skew letter
+is a sum of a real one and $i$ times a real one, by
+the real structure on the Lie algebra. This proves
+(JP5). In particular the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:jnd_axes}{native axes}
+of the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:jnd_length}{original length witness} give
+these very operators. Choosing a different adapted
+basis conjugates the matrix argument by the full
+isometry of the coordinate change, as in the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:jnd_change}{change of basis formula}.
+
+The normalizing vacuum in (JP4) does not restrict subsequent
+choices of dual pair. Only the exponent in the auxiliary
+cover changes. For any required vacuum of exponent $e$
+the new vacuum divided by $\zeta$ equals $\delta^e$
+off $M$ and $\delta^{(e+1)/2}$ on $M$, where $e$ is odd.
+On $M$ this follows also from the two deck signs and
+$r^2=\delta$. Both this ratio and its inverse are matrix
+polynomials. If a compact coefficient $f$ satisfies
+$\zeta f=P+\zeta Q$, multiply by the ratio to obtain
+the same condition with the new vacuum. The derivative
+test uses the same matrix curves because the ratio
+is continuous and nonzero there. Thus the same operators
+and the same invariant subspaces work in both charts.
+An actual twist of the action by a character is a
+separate operation in the construction.
+
+\section{Finite compact multiplicities before passage to the quotient}
+
+For every finite-dimensional simple compact test $E$ we claim
+\[
+            \dim {\rm Hom}_{K_0}(E,M)<\infty .               \tag{JP6}
+\]
+On the six classical rows apply the finite multiplicity
+part of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:hw_restricted_dual}{the restricted dual calculation}.
+Its precise inputs are the classical cover just checked and
+the finite length of the pair on (JP3). To see the order,
+take a good filtration using the finite length, use
+nilpotence of its symbols, and apply the finite compact
+test to that filtration. This gives a common
+finite-dimensional range for all intertwiners from any
+one finite-dimensional test on $K$. Now apply the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#prop:hw_sheet_tests}{real compact restriction} to the
+rational action and the sheet of (JP4). Identify $K_0$
+with the real compact points by the bijective lift above.
+Every map in (JP6) lands in the common finite-dimensional
+range, so the Hom space itself is finite dimensional.
+There is no assumption that the compact test factors
+through the matrix image.
+
+Here is a shorter type A argument for this particular
+application of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#C2}{C2}. It uses only invariant polynomials
+on the full vector space $\mathfrak p$. Choose a
+finite-dimensional compact stable generating subspace
+$W\subset M$. Indeed, the ascending chain condition gives
+a maximal submodule among those generated by such spaces.
+If it is proper, adjoin the finite compact span of a
+vector outside it, a contradiction. Put
+$M_j=U_{\le j}(\mathfrak g)W$ and $M_{-1}=0$.
+Every $M_j$ is finite dimensional and compact stable
+by covariance. Compact Lie letters preserve $M_j$
+by differentiation. Commutators lower the total word
+degree, so $N=\bigoplus_{j\ge0} M_j/M_{j-1}$ is a
+finite module over $P={\rm Sym}(\mathfrak p)$ generated
+by $W$. The trace pairing identifies $\mathfrak p$
+with its dual. Indeed $\mathfrak k$ is orthogonal to
+$\mathfrak p$ by the involution, and the trace pairing
+on all matrices is nondegenerate by the matrix units.
+
+For $i\ge1$ the polynomial $p_i(A)={\rm tr}(A^i)$
+on the full matrix space gives an invariant word
+by averaging the orders of multiplication of its
+linear factors, extended linearly from monomials.
+This symmetrization commutes with conjugation since
+each permutation of factors does. The word acts by
+a scalar on $F$ by the full invariant character in
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:jfn_equivalence}{(2.2)}. Its degree $i$ symbol
+on $N$ is multiplication by $p_i|_{\mathfrak p}$,
+since the compact letters give zero symbols and all
+orders give the same symbol. The scalar sends $M_j$
+into $M_j\subseteq M_{j+i-1}$. Thus every such restriction
+kills $N$, including the trace in the general linear
+rows.
+
+We check that these restrictions generate $P^{K_0}$.
+It suffices to compare polynomials on the Hermitian
+real part $\mathfrak p_0$. A real basis there is a
+complex basis of $\mathfrak p$ by the involution
+calculation in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#A1}{A1}, and a polynomial vanishing on all
+real coordinates is zero by induction in one variable.
+The following normal forms use the full compact group.
+\begin{itemize}
+\item A real symmetric matrix has a real orthonormal
+eigenbasis. Maximize its quadratic form on the unit
+sphere. Differentiating in all perpendicular directions
+gives an eigenvector, and the perpendicular is invariant.
+Induct on the dimension.
+\item The quaternionic case is Hermitian in the complex
+realization and commutes with the antiunitary $J$ with
+$J^2=-1$. The same maximization, testing both $v$ and
+$iv$ in the perpendicular, gives a real eigenvalue
+and a unit eigenvector $u$. Then $Ju$ is an orthogonal
+unit eigenvector of the same eigenvalue, since
+$\langle Ju,J^2u\rangle=\overline{\langle u,Ju\rangle}$.
+The perpendicular to the pair is stable under both
+operators. Taking the resulting pairs in the order of
+the defining frame gives a compact quaternionic change
+of basis.
+\item In either unitary row the Hermitian part consists
+of the blocks $Z,Z^*$ off the diagonal. Diagonalize
+$Z^*Z$ by the preceding complex argument. For each
+positive eigenvalue $t_i^2$ send its unit basis vector
+$v_i$ to $Zv_i/t_i$ in the other block. These images
+are orthonormal, and the zero eigenspace maps to zero.
+Complete the two bases to obtain a rectangular diagonal.
+Both compact changes lift to the determinant cover
+as a pair since the determinant product has a square
+root of modulus one.
+\end{itemize}
+
+On the first two diagonals permutation matrices
+permute the entries $t_i$ freely. The power sums
+are respectively $p_j$ and $p_j/2$, because each
+quaternionic entry occurs twice. For the rectangular
+diagonal, simultaneous permutations and independent
+sign changes give a symmetric polynomial in $t_i^2$
+for $1\le i\le\min(p,q)$. Its power sums are
+$p_{2j}/2$. In each homogeneous degree the leading
+lexicographic monomial of a symmetric polynomial
+has nonincreasing exponents $a_1,\ldots,a_h$.
+It is the leading monomial with coefficient one
+of $\prod e_j^{a_j-a_{j+1}}$ in the elementary
+symmetric functions, where $a_{h+1}=0$. Subtract
+the matching multiple and descend through the
+finitely many monomials of this degree. Comparing
+coefficients in the logarithmic derivative of
+$\prod_i(1+t_i z)$ expresses $j e_j$ recursively in
+the preceding elementary functions and the power sums.
+Use $t_i^2$ in place of $t_i$ in the last case.
+This proves the assertion, also for an empty
+diagonal, where there are only constants. In
+particular every invariant polynomial acts on
+$N$ by its value at zero.
+
+Consider $L=N\otimes E^*$. The $P$-submodule generated
+by $L^{K_0}$ is generated by finitely many of those
+invariant vectors. For detail, a finite free polynomial
+module is Noetherian. Order the monomials by degree,
+then lexicographically, then by basis index. In a
+submodule finitely many leading monomials divide
+all leading monomials, allowing division only in
+one basis slot. Otherwise choose successive monomials
+each outside the multiples of its predecessors.
+Pass to a subsequence with constant slot, then to
+a nondecreasing subsequence in each coordinate.
+This is possible for a sequence of natural numbers
+by taking an infinitely repeated value or extracting
+a strictly increasing subsequence. Divisibility
+contradicts the choice. Subtracting multiples of
+the finitely many corresponding elements lowers
+the leading term and terminates. Pass to quotients
+to obtain the assertion for $L$, then collect the
+finitely many invariant vectors used in expressions
+for those generators.
+
+Write any invariant vector as a polynomial combination
+of the chosen invariant vectors and average the
+coefficients over $K_0$. Each average takes place in
+a finite sum of polynomial degrees. The resulting
+invariant polynomials act by constants. Thus
+$L^{K_0}$ is finite dimensional. This is exactly
+$\operatorname{Hom}_{K_0}(E,N)$ via the ordinary tensor
+identification. Averaging a linear lift on each
+finite filtration piece proves exactness of the
+compact test. Hence the dimension for $M_j$ is
+the sum of the dimensions for the first $j+1$
+grades, bounded by the dimension for $N$.
+Every map from $E$ to $M$ is contained in one
+such piece by a finite basis. This proves (JP6).
+No nilpotent orbit closure or equality of associated
+cycles enters this type A argument.
+
+\section{The algebraic quotient and the form on the given action}
+
+Choose a maximal proper invariant submodule $L_0$
+of $M$. The set is nonempty because $M\ne0$, and
+the ascending chain condition provides a maximal
+element. For the classical module this is the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:ac_composition}{simple quotient lemma}. Pullback
+of invariant submodules under the surjection gives
+simplicity of $S_0=M/L_0$. For any $E$, lift a basis
+of the image of a compact map $E\to S_0$ to $M$ and
+take the sum of the compact spans of the lifts.
+It is finite dimensional. Averaging a linear lift
+into this span gives a compact lift of the given
+map. Thus (JP6) passes to $S_0$. A nonzero finite
+compact span generates $S_0$ by simplicity, so
+$S_0$ is admissible and finitely generated.
+
+For the classical rows the linear isomorphism
+$A\mapsto a^{-1}Aa$ preserves brackets and identifies
+the two matrix Lie algebras, since the form in this
+basis is the specified one. It extends to the
+enveloping algebras by respecting the defining
+relations, with inverse given by the inverse change
+of basis. Under this identification (JP5) intertwines
+the actions of all words by induction on length.
+For type A the same assertion follows by restriction.
+Consequently any element of the prescribed ideal
+annihilates $M$ by injectivity of $j$, then annihilates
+$S_0$ by surjectivity of $r:M\to S_0$. The two deck
+tests pass to the quotient by the same argument
+on compact operators. In particular
+\[
+  r:M\twoheadrightarrow S_0,\qquad
+  I_{\check{\mathcal O}}S_0=0,\qquad
+  \epsilon|_{S_0}=-1\quad\text{on a covered row}.             \tag{JP7}
+\]
+The symbol $\epsilon$ denotes the nonidentity element
+over the identity. The ideal here is the one for the
+full group, including either orientation at an even
+orthogonal parameter.
+
+Apply the pair assertion of chapter 8 to $S_0$, use
+(UH1)--(UH4) on that pair, and take exactly $r$ in
+(UF2). Although $r$ is algebraic, the restriction
+to each isotype of $M$ has finite-dimensional domain
+by (JP6), which is the continuity needed there.
+The resulting (UF9) is the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:jams_families}{form assertion}
+on $F$. This completes the passage for every row
+of (JP1) and hence for every row in the table.

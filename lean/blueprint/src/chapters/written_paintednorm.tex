@@ -28,11 +28,11 @@ $\nu'$ and $\nu$. For a size $d$ they are
     \nu_s(d)&d-2&d&d-1&d-3 .
  \end{array}                                                 \tag{PI1}
 \]
-We use the local proofs of the
-\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:cartan_jacobian}{radial density},
-\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:spherical_roots}{spherical bounds},
-\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:spherical_matrix_model}{six matrix models}
-and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:spherical_cover_data}{cover comparison}.
+Use (XI1)--(XI4) and (XI9) of chapter 44.
+The \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:cartan_jacobian}{radial Jacobian}
+and the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:spherical_roots}{bounds in root coordinates}
+apply with the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:spherical_matrix_model}{six matrix models}
+and the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:spherical_cover_data}{given cover}.
 In precisely these coordinates they give, with
 $\rho_s(t)=a\nu T-bI(t)$,
 \[
@@ -205,10 +205,17 @@ Indeed for $w(x)=\Xi_{s'}(x)>0$,
  \int F(xy^{-1}) w(y)\,dy
        =w(x)\int F(g)w(g)\,dg .
 \]
-Change to $g=xy^{-1}$ and use compact averaging
-in $g$ and the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:spherical_product}{spherical
-product identity} on $w(g^{-1}x)$. Use symmetry
-of the kernel for the identity with $x,y$ interchanged.
+Put $g=xy^{-1}$, so $y=g^{-1}x$. This preserves
+Haar measure by the argument after (XI4).
+Replace $g$ by $kg$ using the left compact
+invariance of $F$. Average $w(g^{-1}k^{-1}x)$
+in $k$ by (XI4) on the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:spherical_cover_data}{actual cover}.
+The result is $w(g)w(x)$ by inversion symmetry.
+These changes hold first for nonnegative integrals,
+and the hypothesis makes the result finite.
+Symmetry of the kernel gives the identity with
+$x,y$ interchanged.
 Cauchy--Schwarz in $y$ with factors $\sqrt{w(y)}$
 and its reciprocal, followed by the two identities,
 gives the norm bound.
@@ -407,8 +414,101 @@ it we still need the individual lower bound of the
 doubling argument in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#RP1}{RP1}--\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#RP5}{RP5}. Once this is known, (JH1) and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#N5}{N5}
 apply as in chapter 8.
 
-The local analytic comparisons for this construction
-are \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#prop:native_lift}{the corrected first quotient}
-and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:native_unitary}{positivity for the conjugate
-pairing}. The proof above uses just the paired test
-spaces actually obtained from the seed.
+\section{The same integral in the module argument}
+
+For the Lean construction take the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:family_bar}{conjugate space} $\bar E$ of
+the given test space $E$ and write $f(x)=\bar x$.
+It is an antilinear homeomorphism onto $\bar E$.
+The Lean form is $F(x,y)=(y,x)$ and the bilinear
+pairing is $J(y,\bar x)=F(x,y)$. Thus
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:native_conjugate}{the conjugate pairing}
+is continuous and invariant and
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:positive_real_kernels}{its realization}
+$J(y,f(x))$ is the given positive form in
+the Lean convention. Continuity of the orbit
+maps and (PI3) with $D>0$ give the hypotheses of
+$\mathtt{integral}$ in the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:native_first}{first integral lemma}.
+Indeed (XI9) implies (PI3) is bounded by a
+polynomial times $\Xi_{s'}\Psi_{s'}^\mu$ up
+to the two seminorms. To apply the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#prop:radial_6_5}{polynomial test on the full tangent space},
+majorize $1+R$ by $(1+r')(1+\sum_j r_j^2)$
+for source rank $r'$, using $r_j\le 1+r_j^2$.
+The sum of squares on the self-adjoint tangent
+matrix $H$ is $\operatorname{tr}_{\mathbf C}(H^2)/(2c)$
+by the weights in (XI1). Thus its positive
+polynomial majorant is available also before
+restriction to the chamber. Take its
+matrix integral $I$ on the completed tensors.
+
+Keep $I$ fixed. The existential witness for
+convergence used to construct $I$ can differ
+from the $\mu$ chosen for the next estimate.
+Apply $\mathtt{prescribed\_bound}$ in the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#prop:native_lift}{bound for a prescribed integral}
+with (PI3) and the specific $D$ of (PI10), or
+with the chosen seed order. This gives (PI6)
+on the quotient paired with the quotient on the
+right. The map $f$ times wave conjugation
+interchanges their radicals. Indeed on finite
+tensors the values with the arguments reversed
+are complex conjugates by (PI5), inversion and
+unitarity. The identity extends by continuity,
+and the two antilinear maps in opposite directions
+are inverse also on the completions by density.
+Hence the bound is available with the conjugate
+pairing at the next step.
+
+For positivity use the declaration
+$\mathtt{positive}$ in the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:native_unitary}{native positivity calculation}.
+In source types $B,C^*,D^*$ put $e=1$, and in
+the others put $e=0$. Its extra hypotheses are
+\[
+          N\ge\nu'+e,\qquad \mu>\nu'+e-N .
+\]
+For the six rows of (PI9) in order,
+$N-\nu'-e$ is $x+1,x+1,x+1,x,x+1,x+1$.
+This arithmetic depends only on the sizes, including
+a compact source. Also $D\ge\delta>e$. This checks
+both inequalities. The remaining data are strong
+continuity, density of $f$ and positivity of the
+realized form, already checked. In particular this
+application precedes any assertion of finite length
+of the integral image. The resulting
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:positive_oscillator_quotient}{quotient form}
+on classes $[v\otimes h],[u\otimes f_0]$ is
+$\mathcal B(u\otimes f_0,v\otimes h)$ with (PI5)
+in the order used here. Its kernel before descent
+is precisely the radical of $I$.
+
+Finally use the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:hw_vacuum_comparison}{one polynomial model}
+in chapter 29. The arrow on generators is
+\[
+         [p\otimes x]\longmapsto [x\otimes e_P(p)],
+\]
+where $e_P$ is its vacuum isomorphism. The source
+relations vanish by balance of $I$. The two target
+identities follow by translating and differentiating
+the polynomial vector before passing to the quotient.
+The image is stable under the compact projectors,
+which on each finite span are finite linear
+combinations of translates. Its finite multiplicities
+also follow directly from
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#cor:ac_lift_admissible}{the full quotient bound}
+by projecting any preimage to the desired type.
+The restriction from the compact-complex model to
+the real compact group has finite multiplicities
+by the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#prop:hw_sheet_tests}{sheet tests}.
+The closed finite-dimensional image argument above
+therefore gives a surjection onto exactly the
+compact-finite part. Its kernel is stable also for
+the complex compact action, since on finite spans
+the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:hw_sheet_density}{real compact tests} determine that action.
+Use the algebraic quotient by this kernel to give
+the image its pair structure. This is the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:ac_exact_projection}{projection of pairs}
+used in (DC1). This construction uses no comparison
+between categories of representations.
