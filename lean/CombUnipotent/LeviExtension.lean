@@ -1571,3 +1571,7 @@ import CombUnipotent.LeviExtension.PencilChainDiagonal
 import CombUnipotent.LeviExtension.PencilChainGrading
 import CombUnipotent.LeviExtension.PencilChainSign
 import CombUnipotent.LeviExtension.PencilChainEquation
+import CombUnipotent.LeviExtension.PencilChainSource
+import CombUnipotent.LeviExtension.PencilChainEntry
+import CombUnipotent.LeviExtension.PencilChainZero
+import CombUnipotent.LeviExtension.PencilChainIdentity

@@ -10772,3 +10772,14 @@ vacuum coordinate and its inverse.
   \leanok
   The grading on slot $k$ acts by $(-1)^k$ times the primitive grading. Hence $E_i$ carries slot $i$ to one of the opposite parity and anticommutes with the grading. This is also true of the reflected edge. Taking the half-sum and adding its multiple by $z^2$ to the original shift preserves the relation.
 \end{proof}
+
+\begin{lemma}[Reading the initial part of a chain]
+  \label{lem:levi_pencil_chain_identity}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_chain_source, BMSZ.Theory.LeviExtension.Effective.pencil_chain_entry, BMSZ.Theory.LeviExtension.Effective.pencil_chain_zero, BMSZ.Theory.LeviExtension.Effective.pencil_chain_identity}
+  \leanok
+  The powers of the deformed operator on a top vector agree with the original shift until the first reversed edge can act.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The $m$-th power of the original shift takes the last slot to slot $n-m$ for $m\le n$ by repeated lowering. The reversed edge at $i$ acting on that vector is zero unless $m=n-i$, when it places the vector in slot $i+1$. If the number of steps is less than both $n-i$ and $n-i^*$ neither perturbation contributes to the next step. Induction therefore gives agreement of the original and deformed powers through the first of the two encounters.
+\end{proof}
