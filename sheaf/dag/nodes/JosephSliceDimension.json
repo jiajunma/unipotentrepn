@@ -1,0 +1,79 @@
+{
+  "id": "JosephSliceDimension",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/orbits.md",
+  "statement": "Each connected nilpotent orbit of dimension 2d satisfies d≤N and dim(cl O ∩ n)=dim(O∩n)=d. The full Springer fibre has dimension N−d. Its orbital slices in the sense of Flag.Orbital are exactly the closures of the d-dimensional components of O∩n and are Borel and scaling stable.",
+  "stmt_deps": [
+    "JosephNilpotentOrbit"
+  ],
+  "proof_deps": [
+    "JosephLeviTriple",
+    "JosephOrbitSeparation",
+    "JosephParabolicIncidence",
+    "JosephDimension",
+    "JosephFiniteModules",
+    "CasianF2"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 141,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/orbits.md",
+      "lean/CombUnipotent/Annihilator/OrbitInput.lean",
+      "lean/CombUnipotent/Annihilator/Orbit.lean"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written lower bound via a distinguished Levi in O4. The two-grade argument for evenness is attributed to Jantzen in Invariants and Slices §2.10.4, https://www.wisdom.weizmann.ac.il/~gorelik/agrt_files/slices4.pdf#page=47. All hypotheses and both dimension estimates are proved in the graph.",
+  "proof": [
+    {
+      "text": "We spell out the two-degree argument for distinguished elements,\nfollowing the observation attributed to Jantzen in\nInvariants and Slices, §2.10.4.\nUse the Levi of O2. First work in its derived algebra, now denoted\nby $\\mathfrak s$, where $e$ is distinguished in the sense that\nits centralizer has no nonzero semisimple element. In the triple\ngrading the map\n$[e,-]:\\mathfrak s_0\\to\\mathfrak s_2$ is onto and its kernel\nis the space of trivial strings, the centralizer of the triple.\nThe restriction of the Killing pairing to the trivial strings\nis nondegenerate. They pair to zero with every nontrivial string\nby invariance and the absence of an invariant functional there.\nBut every element of the kernel is nilpotent, so its quadratic\nKilling value is zero. Polarization gives a zero restriction,\nforcing the kernel zero. Hence $\\dim\\mathfrak s_0=\\dim\\mathfrak s_2$.",
+      "uses": [
+        "JosephLeviTriple",
+        "JosephOrbitSeparation",
+        "JosephParabolicIncidence",
+        "JosephDimension",
+        "JosephFiniteModules",
+        "CasianF2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use O3 for the parabolic of nonnegative degrees in $\\mathfrak s$.\nWrite its dense element as $y=y_1+y_2+\\cdots$. If\n$\\mathfrak s_1\\ne0$, surjectivity of brackets to degree one\nforces $y_1\\ne0$. To reach the sum of degrees one and two,\nonly the degree zero and one inputs matter. The map from their\ndirect sum is\n$$\n (a,b)\\longmapsto ([a,y_1],[a,y_2]+[b,y_1]).\n$$\nIts source and target have the same dimension and it kills\n$(0,y_1)$, a contradiction. Thus $\\mathfrak s_1=0$ and all\nodd grades vanish by the strings. The distinguished element is\neven. Then $[e,\\mathfrak s_{\\ge0}]=\\mathfrak s_{>0}$ and\n$\\mathfrak s^e$ is contained in the nonnegative part. Its orbit\nhas dimension $2\\dim\\mathfrak s_{>0}$ by subtraction, and the\nintersection with a compatible positive nilradical contains an\nopen part of $\\mathfrak s_{>0}$. Write the half dimension as\n$d_L$. This includes a zero derived Levi, where $d_L=0$.",
+      "uses": [
+        "JosephLeviTriple",
+        "JosephOrbitSeparation",
+        "JosephParabolicIncidence",
+        "JosephDimension",
+        "JosephFiniteModules",
+        "CasianF2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now restore the full algebra with parabolic decomposition\n$\\mathfrak u^-\\oplus\\mathfrak l\\oplus\\mathfrak u$ from O2.\nChoose the positive system extending that just used on the Levi.\nThe rank $a$ of $\\operatorname{ad}e$ on $\\mathfrak u$ equals\nthat on $\\mathfrak u^-$ by the nondegenerate dual pairing.\nThus $d=d_L+a$. Starting with the open part in the Levi, conjugate\nby the exponential of $\\mathfrak u$. The results lie in\n$O\\cap\\mathfrak n$. At $(1,e)$ the derivative contains the full\n$d_L$-dimensional Levi direction and the independent image\n$[\\mathfrak u,e]$ of dimension $a$, since the open part above\ncan be taken through $e$. By O1 this gives dimension at least\n$d$. Conjugate the Borel to the prescribed one. With O3 this\nproves\n$$\n \\dim(O\\cap\\mathfrak n)=\n \\dim(\\overline O\\cap\\mathfrak n)=d,\\qquad\n \\dim\\mathcal B_e=N-d.\n$$\nIndeed the boundary is a finite union of slices of strictly smaller\ndimension, and the second formula follows from the single-flag\nincidence. Every closed irreducible subset of dimension $d$\nin the closed slice is an irreducible component, necessarily\nmeeting $O$ in a dense open subset. These are precisely the\nclosures of the top-dimensional components of $O\\cap\\mathfrak n$.\nThis proves the required assertion for every orbital in\nthe definition.\nEach such closure is stable by the Borel and by scalars since\nthese groups are connected and permute the finitely many\ncomponents. No connectedness of $G_e$ was used.",
+      "uses": [
+        "JosephLeviTriple",
+        "JosephOrbitSeparation",
+        "JosephParabolicIncidence",
+        "JosephDimension",
+        "JosephFiniteModules",
+        "CasianF2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

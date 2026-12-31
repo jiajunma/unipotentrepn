@@ -1,0 +1,63 @@
+{
+  "id": "JosephDimension",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/orbits.md",
+  "statement": "For finite type complex varieties dimensions by independent linear coordinates and transcendence degree agree on affine pieces. Proper closed subsets drop dimension on an irreducible set. Images are constructible. Fibre dimension adds for constant-dimensional fibres and generic differential rank computes image dimension. Orbits are smooth and open in their closures.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "ACFA2",
+    "ACFA3",
+    "JosephHomogeneousRing"
+  ],
+  "bmsz": {
+    "scope": "Finite modules over finite type complex algebras, with rational actions of the indicated algebraic groups. Retain components.",
+    "issue": 141,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/orbits.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/orbits.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Use the transcendence degree of the reduced function field on\nan irreducible affine set and the maximum on finitely many pieces.\nThis agrees with the maximum dimension of a dense linear projection.\nChoose a maximal algebraically independent subset of the coordinate\ngenerators. The others are algebraic over their field. Conversely\ndense projection means there is no polynomial relation. For a finite\nunion, a nonzero relation on each gives a nonzero product relation.\nAn invertible coordinate change, adjoining redundant linear tests\nor identifying the dual by the given form has no effect.\n\nA proper closed subset of an irreducible set has strictly smaller\ndimension. If a component has independent functions, lift them\nto the coordinate ring and adjoin a nonzero function vanishing on\nthat component. In a proposed relation divide by the least power\nof that last function and reduce on the component. This contradicts\nindependence. Irreducible components are finite by the polynomial\nascending chain condition. Products of irreducible sets are\nirreducible and dimensions add. For irreducibility apply a product\nidentity on each fibre to get two closed alternatives on the\nbase, testing each factor at every point of the other set.\nFor dimension take independent coordinates in each factor\nand then use algebraicity for the rest.",
+      "uses": [
+        "ACFA2",
+        "ACFA3",
+        "JosephHomogeneousRing"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is the image and fibre argument used below, over the complex\nnumbers. For a dominant map of irreducible affine sets with rings\n$A\\subset B$ pass first to the fraction field of $A$. There\n$B\\otimes_A\\operatorname{Frac} A$ is finite over a polynomial\nsubring in $k=\\dim B-\\dim A$ variables. Use the monic elimination\nof D3, in the nonhomogeneous case choosing the last direction\nwhere the top homogeneous part of the relation is nonzero.\nClear finitely many denominators in the coordinates and monic\nequations. Over one nonempty principal open in the base the ring\nextension from $A[z_1,\\ldots,z_k]$ is injective finite. Every\npoint of this polynomial family lifts. Localizing at its maximal\nideal gives a nonzero finite module by injectivity. Reduction there\nis nonzero by the finite generator determinant argument. A residue\npoint exists by the affine radical test. Thus the image contains\nthat open, and over the open the fibres are finite over, and cover,\naffine $k$-space, giving dimension $k$ by the finite-union argument.\nFor a map on a locally closed set use finite affine covers over\naffine pieces and apply this to each component of each chart.\nDelete the proper closed images of the nondominant components\nover a dense open of an irreducible target. This proves the dimension\nsum for a surjection with all fibres of the same dimension, and\nthe upper bound with the maximum fibre dimension. It also shows\nimages are constructible, by repeating on the closed remainder\nin smaller dimension.",
+      "uses": [
+        "ACFA2",
+        "ACFA3",
+        "JosephHomogeneousRing"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For maps on smooth charts the generic differential rank is the\ndimension of the image closure on each irreducible component.\nIndeed the differentials of a transcendence basis of the generated\nfield remain independent after extending that basis to the whole\nfield. The coordinate derivations extend through each algebraic\ngenerator by differentiating its minimal polynomial with nonzero\nderivative in characteristic zero. Conversely all the other image\ndifferentials are combinations by that calculation. Nonzero minors\nremain nonzero on a dense open. The smooth charts needed here\nexist on a dense open of any irreducible variety. To see this on\nan affine set, choose a transcendence basis among its coordinates.\nGive its finite separable function field extension one generator.\nA general linear combination of finitely many field generators\nseparates the finitely many embeddings since equality for any two\nis one proper linear condition. There are as many embeddings as\nthe degree by extending along successive separable minimal\npolynomials. The chosen combination therefore generates.\nClear denominators of the minimal polynomial and of the expressions\nfor the other coordinates and invert its derivative. This gives\nisomorphic open subsets of the variety and of the resulting\nsmooth hypersurface, by the rational inverse identities. Translation\nthen makes a reduced algebraic group smooth everywhere, and the\nidentity component is irreducible. Indeed a smooth point lies on\none component only, and the translates of the component of the\nidentity partition the group into disjoint open and closed sets.\nThe same smoothness argument applies to an orbit, which contains\na nonempty open of its closure by the image argument and hence is\nitself open there by translation. For the linear groups here,\nthe kernel of the infinitesimal stabilizer equation is the actual\ntangent space of the stabilizer. Each such matrix exponentiates\nto a curve fixing the given vectors or subspaces, and the converse\nis differentiation.",
+      "uses": [
+        "ACFA2",
+        "ACFA3",
+        "JosephHomogeneousRing"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
