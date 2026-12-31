@@ -408,3 +408,14 @@ projections and the trace comparison on the specified standard modules.
   \leanok
   Let $W$ be a finite dimensional space of continuous functions on the compact group, stable under left translation. Fix sampling and reconstruction in $W$ and a normalized left invariant mean on continuous functions. Average the sampled reconstruction to obtain $R$. On $W$ it is evaluation at the identity. The change of variables formula and the finite dimensional mean calculation show that $g\mapsto R(t\mapsto f(gt))$ belongs to $W$ for every continuous $f$. The construction is independent of the representation on which the functional will act.
 \end{proof}
+
+\begin{lemma}[A scalar functional acting on compact-finite vectors]
+  \label{lem:levi_window_natural_entry}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.window_natural_orbit, BMSZ.Theory.LeviExtension.CompactBase.window_natural_action, BMSZ.Theory.LeviExtension.CompactBase.window_natural_entry}
+  \leanok
+  For a locally finite compact action $r$ on $V$ and a linear functional $R$ on functions on the group, there exists $P\in\operatorname{End}(V)$ satisfying $\ell(Px)=R(k\mapsto\ell(r(k)x))$ for every vector $x$ and linear form $\ell$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Send a vector to its orbit function. This is linear by pointwise addition and scalar multiplication. Composing with the vector-valued extension of the functional gives a linear operator $P$. The span of every orbit is finite dimensional, so each linear reading of $P x$ equals the functional on that matrix coefficient. Testing with the composite of a linear form and $r(g)$ gives the corresponding formula for $r(g)P x$ using $r(g)r(t)=r(gt)$.
+\end{proof}

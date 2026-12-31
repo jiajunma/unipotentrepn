@@ -1487,3 +1487,6 @@ import CombUnipotent.LeviExtension.WindowKernelMembership
 import CombUnipotent.LeviExtension.WindowKernelMean
 import CombUnipotent.LeviExtension.WindowKernelImage
 import CombUnipotent.LeviExtension.WindowCompactKernel
+import CombUnipotent.LeviExtension.WindowNaturalOrbit
+import CombUnipotent.LeviExtension.WindowNaturalAction
+import CombUnipotent.LeviExtension.WindowNaturalEntry
