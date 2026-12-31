@@ -1,0 +1,323 @@
+\chapter{One finite set of types at a character}
+\label{chap:written_detector}
+% Paper entries: C-4.1 C-4.4 C-4.8
+
+Retain the group of chapters 24--25. A pair module $M$ here
+has a compatible action of $U=U(\mathfrak g)$ and of the
+full $K$, with compact differential equal to the given Lie
+action there. The compact action is locally finite, smooth on
+finite spans and admissible (finite multiplicities). We
+require finite generation over $U$. These are the
+Harish-Chandra modules for Counting, Section 4 and \#41.
+Smoothness on a finite span follows also from the scalar
+formulation by extending its coordinate functionals to $M$.
+An abstract simple compact test mapping nontrivially into
+$M$ embeds in a finite smooth span, so arbitrary abstract
+tests as in the Lean admissibility field give the same
+requirement.
+
+We prove finite length and finiteness of the number of
+simples of each infinitesimal character. The two assertions
+require different uniformities. We obtain a finite list of
+compact types, depending only on the character, meeting every
+nonzero subquotient in that block. To bound the number of
+simples we also need finite multiplicities for a universal
+object.
+
+\section{Three filtered algebra facts}
+
+Use the filtration by number of Lie letters. Ordered
+monomials form a basis of $U$. Indeed swap inverted adjacent
+letters, adding the bracket term. Length and then inversion
+number decrease. Two disjoint swaps commute as expansions.
+At an overlap $x>y>z$ the differences after sorting the
+three original letters are
+\[
+ [y,z]x+y[x,z]+[x,y]z-z[x,y]-[x,z]y-x[y,z].
+\]
+Their reduction in the shorter lengths is Jacobi, also
+inside any surrounding word. Induction on the two decreasing
+indices now makes the reduced linear combination independent
+of the first swap, so reduction kills every defining
+relation with arbitrary surrounding words. This proves
+independence and identifies the associated graded with
+$S(\mathfrak g)$. Symmetrization, averaging over all
+permutations of a monomial, lifts symbols equivariantly
+for derivations from the Lie action and for automorphisms.
+The polynomial ring is Noetherian by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#FA2}{FA2}. A filtered
+submodule of a finite filtered free module is generated
+by lifts of homogeneous generators of its graded submodule,
+by subtracting the top and descending. Thus submodules of
+finite $U$-modules are finite.
+
+If a compact group acts linearly on a polynomial ring $R$
+and on a finite space $E$, then
+$(R\otimes E)^K$ is finite over $R^K$. Choose finitely
+many homogeneous invariant vectors generating the
+$R$-span of all invariant vectors, using Noetherianity
+and homogeneous components. Write an invariant as their
+combination and average the coefficients in their finite
+degree spaces. The same argument on the ideal generated
+by homogeneous positive degree invariants, then induction
+on degree of coefficients, proves finite algebra generation
+of $R^K$. These arguments also work for the adjoint Lie
+action on the polynomial and tensor spaces of chapter 24,
+since the connected compact automorphism group there has
+the same invariants. Invariance under a connected group is
+tested by the differential because exponentials generate it.
+
+Put $Z=Z(U)$, $\mathfrak s=[\mathfrak g,\mathfrak g]$,
+and let $V=\mathfrak s$ with adjoint action. Then
+\[
+ \mathcal D=(U\otimes\operatorname{End}(V^*))^{\mathfrak g}
+                    \quad\text{is finite over }Z.           \tag{FT1}
+\]
+Indeed the graded invariants for $U$ are precisely the
+symbols $S(\mathfrak g)^{\mathfrak g}$, since each has
+a central symmetrized lift. The identical argument lifts
+tensor invariants by symmetrizing the first factor.
+Apply the polynomial argument, lift its module generators
+and descend degree. In particular every $T\in\mathcal D$
+satisfies a monic equation over $Z$. On a generating
+column express multiplication by $T$ by a matrix over
+$Z$ and multiply by the adjugate of the formal difference
+with a scalar variable. Substitution of the commuting
+operator of left multiplication shows its characteristic
+polynomial kills all generators, hence kills $1$.
+No freeness over the centre is required.
+
+\section{The two compact traces}
+
+Take the sum $E_0$ of the full isotypes containing a
+finite list of generators of $M$. It is finite dimensional
+by admissibility. It is $Z$-stable by innerness on every
+component. Thus the action of $Z$ on $M$ has finite
+dimensional image, since any kernel on $E_0$ kills $M$.
+Decompose $E_0$ into simultaneous generalized eigenspaces
+of a basis of this commutative image by successively
+factoring minimal polynomials. The projections are polynomials
+in these operators by relatively prime factors, and act
+on $M$ with the same identities. In each part the operators
+are a character $\chi$ plus commuting strictly triangular
+matrices on the generators (use common eigenvectors on
+successive quotients). Thus a common power of
+$\mathfrak m_\chi=\ker\chi$ kills the entire part, including
+all mixed products. Conversely vector-dependent powers
+as in the generalized character condition become uniform on
+a finite set of generators. On a simple pair exactly one
+character acts, with no nilpotent part by the filtration
+by powers. All these decompositions are exact by the
+same projections on a middle term.
+
+Assume first $n=\dim V>0$. On the semisimple real part
+use the trace form in $V$, which is exactly $B$. Let
+$a_i$ be an orthonormal basis for $-B$ on $\mathfrak k_s$,
+and $b_j$ orthonormal for $B$ on $\mathfrak p_s$. Write
+the same letters for their matrices on $V$ and $D$ for
+the action on the current module. On $\operatorname{Hom}(V,M)$
+with diagonal action put
+\[
+ Tf=\sum_iD(a_i)f a_i-\sum_jD(b_j)f b_j,\qquad
+ Lf=\sum_iD(a_i)f a_i .
+\]
+The first expression represents an element of (FT1).
+The contraction is the inverse tensor of $-B$ and the
+right matrix composition becomes the transposed matrix
+on $V^*$. Invariance follows from the trace identity
+for brackets, as in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#CLF1}{CLF1}. Both operators commute with
+$K$ and $2L=T+RTR$ where $R$ is right composition by
+the complexified $\theta$ of (PG3) on $V$. This
+involution commutes with $K$ and changes the sign of
+the $b_j$ terms.
+
+Take a fixed monic equation in (FT1), evaluate its
+coefficients at $\chi$, and let $b$ bound the moduli of
+the resulting roots. On a generalized $\chi$ module
+the specialized polynomial in $T$ lands in
+$\mathfrak m_\chi M\otimes V^*$, so a power kills the
+tensor. The \emph{same} $b$ works on every such module
+and every subquotient, with arbitrary exponent. This
+is the uniformity needed beyond the argument for a
+single module in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#CLF1}{CLF1}.
+
+Here is the compact estimate of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#CLF2}{CLF2} with all the
+constants in this setting. Work on a nonzero subquotient
+$Y$ at $\chi$. Complete reducibility on finite spans
+gives an algebraic direct sum of simple compact modules
+(take a maximal independent sum and split on a finite
+span if it misses a vector). Choose invariant Hermitian
+metrics there, with the summands mutually orthogonal.
+For each compact representation $D$ write
+$C=-\sum_i D(a_i)^2$. It commutes with $K$ and is
+nonnegative. Write $c$ for the infimum of its scalars
+in $Y$. For the diagonal action on the tensor we have
+\[
+       C_{\rm diag} f=C_Y f+f C_V+2Lf.                       \tag{FT2}
+\]
+Each full isotype there is finite, since evaluation
+identifies its multiplicity space with the maps from
+the type tensored with $V$ into $Y$. On that full space
+the trace of $L$ equals the trace of $T$ by the involution.
+The latter has real part at least minus $b$ times the
+dimension, by triangularization. Hence the scalar of
+$C_{\rm diag}$ on each isotype is at least $c-2b$ by
+(FT2). This yields the operator inequality on the
+algebraic sum with the Hilbert--Schmidt norms.
+
+Select a simple compact summand $U_0\subset Y$ with
+$C_Y$ scalar $\lambda<c+1$. On
+$\operatorname{Hom}(V,U_0)$ the eigenvalues $\mu$ of
+the self-adjoint $L$ satisfy
+\[
+       -B_0\le\mu\le\sqrt{h\lambda},\qquad
+       h=\|C_V\|,\qquad B_0=(1+h+2b)/2 .
+\]
+The lower bound follows from (FT2). For the upper one
+move a skew-adjoint letter to the other argument and
+apply Cauchy--Schwarz to the lists $D(a_i)f$ and $f a_i$,
+whose sums of squared norms are $\lambda\|f\|^2$ and
+at most $h\|f\|^2$. On this smaller space $T$ need
+not act. But $\operatorname{tr}a_i=0$ by perfection
+and $\operatorname{tr}(a_i a_j)=-\delta_{ij}$, so
+tracing the two tensor powers $L,L^2$ by matrix units
+gives
+\[
+          \sum\mu=0,\qquad
+          \sum\mu^2=\lambda\dim U_0 .
+\]
+Sum $(\mu+B_0)(\sqrt{h\lambda}-\mu)\ge0$ to get
+$\lambda\le n B_0\sqrt{h\lambda}$, hence
+$\lambda\le n^2 B_0^2h$, including zero. Thus all
+compact semisimple-part letters $a_i$ have bounded
+norm on this single type. On $\mathfrak z_c$ every
+letter acts there by the specified scalar of $\chi$,
+since it commutes with $K$ and has the indicated
+generalized eigenvalue. If $V=0$ only this last test
+is needed, on any simple compact summand.
+
+The final assertion of chapter 25 gives a finite
+list $\Delta_\chi$ of types with these bounds. Every
+nonzero subquotient has one of them. Compact projections
+are exact on locally finite modules, by lifting finitely
+many vectors to finite spans and splitting. In the
+terminology of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#CLF3}{CLF3} the detector for $M$ is
+\[
+          \bigoplus_{\chi\text{ in }M}
+          \bigoplus_{\delta\in\Delta_\chi} P_\delta M_\chi .
+                                                               \tag{FT3}
+\]
+Here $M_\chi$ is the generalized summand. Every strict
+inclusion of submodules increases the dimension of the
+intersection with (FT3). Refining the pair $0\subset M$
+until there is no proper intermediate pair submodule
+therefore terminates, with the empty series for zero.
+The subquotients satisfy the original module requirements
+by filtered finite generation and compact splitting,
+and the differential condition passes to quotients
+on finite spans.
+
+\section{A finite generator for simple quotients}
+
+Identify $\mathfrak g$ with its dual by $B$ on
+$\mathfrak s$ and a nondegenerate form on the centre
+making its compact and split parts orthogonal. Write
+$\mathfrak p$ for the complexification of $\mathfrak p_0$
+and $\mathfrak a_{\mathbf C}$ for that of $\mathfrak a$.
+Use the homogeneous invariant polynomials $q_i$ given by
+the positive-degree coefficients of
+$\det(t-\operatorname{ad}X|_{\mathfrak s})$ and the
+split linear coordinates. Put $z_i=\operatorname{sym}(q_i)$
+in $Z$. The following two consequences use only (PG3).
+\begin{enumerate}
+\item On $\mathfrak a_{\mathbf C}$ these restrictions
+generate an algebra over which the full polynomial
+ring is finite. Each restricted root is integral by
+the displayed characteristic polynomial. Their span
+annihilates exactly the split central part, by
+faithfulness on $\mathfrak s$ and simultaneous
+diagonalization. Together with the split linear
+coordinates they span all linear polynomials.
+Adjoining each integral generator needs only its
+powers below the degree of its monic equation.
+Consequently, for some $d\ge1$, every homogeneous
+polynomial of degree $d$ there is a sum
+$\sum_i p_i q_i|_{\mathfrak a_{\mathbf C}}$ with
+$p_i$ homogeneous of degree $d-\deg q_i$, omitting
+negative indices. Indeed the quotient by the positive
+generators is finite dimensional and graded.
+\item On $\mathfrak p$ restriction injects the
+$K$-invariant polynomials into those on
+$\mathfrak a_{\mathbf C}$, by compact diagonalization
+of the real points and polynomial density of a real
+form (apply the single-variable root bound successively).
+Hence the invariant algebra is a finite module over
+the restrictions of our $q_i$ by the preceding
+finiteness and Noetherianity. For any finite-dimensional
+compact $E$ the same finiteness holds for
+$(\mathbf C[\mathfrak p]\otimes E)^K$ by the polynomial
+averaging argument.
+\end{enumerate}
+
+For a compact simple $\delta\in\Delta_\chi$ take
+\[
+     P(\delta,\chi)=
+      (U\otimes_{U(\mathfrak k)}\delta)/
+          \mathfrak m_\chi (U\otimes_{U(\mathfrak k)}\delta),
+      \qquad \mathfrak k=\mathbf C\otimes_{\mathbf R}\mathfrak k_0 .
+                                                               \tag{FT4}
+\]
+Use diagonal $K$ with the adjoint action on the first
+factor. Its derivative on $u\otimes v$ is
+$[X,u]\otimes v+u\otimes Xv=Xu\otimes v$ by balancing.
+The central ideal is preserved by every component.
+The finite filtered pieces carry smooth compact actions.
+The graded module is a quotient of
+$\mathbf C[\mathfrak p]\otimes\delta$ by ordering the
+$\mathfrak k$ letters last and using the invariant
+pairing. It is killed by every $q_i|_{\mathfrak p}$,
+the leading actions of $z_i-\chi(z_i)$. For any compact
+test $\gamma$, apply the second consequence with
+$E=\delta\otimes\gamma^*$. The covariants surject onto
+the corresponding graded covariants by averaging lifts
+degree by degree. This quotient is finite dimensional
+because it is finite over the algebra generated by the
+$q_i$ and killed by its positive generators. Splitting
+on each filtered piece and adding the multiplicities
+shows that (FT4) itself is admissible. It has finite
+length by (FT3), including when it is zero.
+
+Any simple at $\chi$ has a compact type in
+$\Delta_\chi$. Its inclusion extends to a surjection
+from (FT4) by $u\otimes v\mapsto uv$, with the full
+compact action. Thus only finitely many simple classes
+are possible. Explicitly, for uniqueness of the
+composition multiplicities induct on the strict-chain
+bound of (FT3). If two maximal penultimate submodules
+coincide, cancel the common last factor. Otherwise
+their sum is the full module and the quotient of each
+by their intersection is the simple quotient by the
+other. Refine through the intersection and apply induction
+to each penultimate submodule. This exchanges precisely
+the two last factors and proves uniqueness. In particular
+a simple quotient of (FT4) belongs to any of its finite
+lists of factors.
+
+For small labels independent of the size of a chosen
+model, take the free associative algebra on the disjoint
+sets of enveloping operators and compact operators.
+Its modules from our pairs have exactly the same
+submodules and intertwiners, by linearity and generation.
+A nonzero vector of a simple pair generates it for this
+algebra, so it is a quotient by a left ideal. Keep the
+set of such ideals whose quotient operators give simple
+pairs, identifying isomorphic pairs and choosing one
+representative in each class. This is exhaustive and
+distinct and agrees with any other such choice by the
+unique matching of isomorphism classes. The series above
+are therefore labelled pair series as required by
+\#41. Their multiplicities identify the complexified
+Grothendieck space with the free space on the labels.
+They are additive by lifting a series from a quotient
+and adjoining a series in the kernel. None of this uses
+globalization, classification of standard representations
+or an assumed list of simple parameters.
