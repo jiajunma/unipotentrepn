@@ -11471,3 +11471,21 @@ vacuum coordinate and its inverse.
   \leanok
   Apply the test to the short-row projection and the vector constructed in that row. This separates the positive linear coefficient from its negative in the tangent quotient. The same projection separates them in reverse order. Negating every row before transport is the negative of the transported sum by linearity.
 \end{proof}
+
+\begin{definition}[Row coordinates for the two parts]
+  \label{def:levi_pencil_residual_coordinates}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencilResidualRoot, BMSZ.Theory.LeviExtension.Effective.pencilResidualRow}
+  \leanok
+  For each row let the first root space have scalar coordinates indexed by its width, and take one copy of the primitive space at each remaining position for the middle.
+\end{definition}
+
+\begin{lemma}[Root and residual dimensions over a family]
+  \label{lem:levi_pencil_residual_center}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_residual_dimension, BMSZ.Theory.LeviExtension.Effective.pencil_residual_rank, BMSZ.Theory.LeviExtension.Effective.pencil_residual_sum, BMSZ.Theory.LeviExtension.Effective.pencil_residual_center}
+  \leanok
+  The dimension of either nonzero root space is the sum of the widths. The middle dimension is the sum of the residual lengths multiplied by the corresponding primitive dimensions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write the root coordinates in row $i$ as a tuple of scalars of the calculated width, and the residual coordinates as a tuple of primitive vectors of the calculated length. Thus their dimensions are respectively the width and the product of the length with the primitive dimension. Dimensions add over the rows even for an empty family.
+\end{proof}

@@ -1770,3 +1770,9 @@ import CombUnipotent.LeviExtension.PencilResidualWitness
 import CombUnipotent.LeviExtension.PencilResidualNegative
 import CombUnipotent.LeviExtension.PencilResidualPositive
 import CombUnipotent.LeviExtension.PencilResidualLeft
+import CombUnipotent.LeviExtension.PencilResidualRoot
+import CombUnipotent.LeviExtension.PencilResidualRow
+import CombUnipotent.LeviExtension.PencilResidualDimension
+import CombUnipotent.LeviExtension.PencilResidualRank
+import CombUnipotent.LeviExtension.PencilResidualSum
+import CombUnipotent.LeviExtension.PencilResidualCenter
