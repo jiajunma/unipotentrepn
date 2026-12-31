@@ -1,0 +1,64 @@
+{
+  "id": "JAMSLemma822",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/marks.md",
+  "statement": "The polarized joint stabilizer has the two exact sequences of M2 and hence the differential top exterior identity (8.14) for all regular descents.",
+  "stmt_deps": [
+    "JAMSMarkedData"
+  ],
+  "proof_deps": [
+    "ACJ3",
+    "JAMSLemma43",
+    "ACV4",
+    "ACC1"
+  ],
+  "bmsz": {
+    "scope": "JAMS 4.2, 8.22–24 and 9.1–4, with A02 and A05. The six isometry signatures and their full classical compact groups or covering preimages. In a lifting assertion use a regular descent and the actual descended shape.",
+    "issue": 160,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/strictness.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/marks.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use $W,V,x,y,X,f,D,H_f$ of T1 at a regular descent. For $k\\in\\mathfrak k_W$ and $h\\in\\mathfrak k_V$ the infinitesimal action on $X$ is $b\\mapsto hb-bk$. Denote the Lie stabilizers of $x,y$ by $\\mathfrak h_x,\\mathfrak h_y$ and the simultaneous Lie stabilizer of $f$ by $\\mathfrak q$. There are two exact sequences of $\\mathfrak q$-modules\n$$\n \\begin{aligned}\n 0&\\to\\mathfrak k_D\\to\\mathfrak q\\to\\mathfrak h_x\\to0,\\\\\n 0&\\to\\mathfrak q\\to\\mathfrak k_W\\oplus\\mathfrak h_y\n     \\xrightarrow{(k,h)\\mapsto hf-fk}X\n     \\xrightarrow{d y_f}\\mathfrak p_V/\\mathfrak p_D\\to0 .\n \\end{aligned}\n$$\nIn the first use the extension by zero on $D$ of the differential on $W/\\ker x$. For the second, the kernel assertion at $X$ follows from J3 with $y$ fixed. For the image, $b f^*$ runs through all maps vanishing on $D$, so $b f^*+f b^*$ fills the skew matrices with zero $D,D$ block. Intersect with $\\mathfrak p_V$ by projecting to the polarization as in K1. Explicitly $T=b f^*$ ranges over the maps killing $D$ by factoring through the image of $f^*$ and extending by a complement. For the desired skew output use the first block column with half the image-image block and the whole $D$-image block, and set the second column zero. Then $T-T^*$ is the output. The involutions $b\\mapsto i\\eta_W L_V b L_W^{-1}$ and $Z\\mapsto -L_V Z L_V^{-1}$ intertwine the quadratic and hence its differential at $f$. Averaging a preimage with its transform gives exactly the polarized image, also for $d>1$. Every $(k,h)\\in\\mathfrak q$ preserves the decomposition on the source into the image and $D$, since $hf=fk$ and $h$ is skew. This makes the block description equivariant. Commutation with $f$ and its adjoint verifies all intertwining identities by multiplication.",
+      "uses": [
+        "ACJ3",
+        "JAMSLemma43",
+        "ACV4",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On $\\mathfrak k_W,\\mathfrak k_D,\\mathfrak p_V,\\mathfrak p_D$ the invariant trace pairing is nondegenerate. Indeed each is a simultaneous eigenspace for two commuting trace isometries on the relevant matrix algebra, negative adjoint and conjugation by $L$. A skew endomorphism of a space with this perfect symmetric pairing has trace zero. Taking traces in the sequences yields (8.14)\n$$\n \\operatorname{tr}_{\\mathfrak h_x}\\operatorname{ad} k\n   +\\operatorname{tr}_X(h\\,\\cdot-\\cdot\\, k)\n =\\operatorname{tr}_{\\mathfrak h_y}\\operatorname{ad}h\n \\quad ((k,h)\\in\\mathfrak q).\n \\tag{M2}\n$$\nIndeed the differential on a top exterior power is trace by expansion of a determinant. Compare the checked trace proof.",
+      "uses": [
+        "ACJ3",
+        "JAMSLemma43",
+        "ACV4",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

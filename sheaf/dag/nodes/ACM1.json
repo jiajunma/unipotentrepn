@@ -1,0 +1,86 @@
+{
+  "id": "ACM1",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/marks.md",
+  "statement": "Every admissible datum is a line. On each signed orbit admitting one, (9.16) gives all marked diagrams over it bijectively, with the stated integral test for existence. Their classes are independent.",
+  "stmt_deps": [
+    "JAMSMarkedData"
+  ],
+  "proof_deps": [
+    "ACD1",
+    "ACG1",
+    "GeometricLiftOnFibres"
+  ],
+  "bmsz": {
+    "scope": "JAMS 4.2, 8.22–24 and 9.1–4, with A02 and A05. The six isometry signatures and their full classical compact groups or covering preimages. In a lifting assertion use a regular descent and the actual descended shape.",
+    "issue": 159,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/marks.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/marks.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use the bottom of a chain and the normalized involution of D1. Write $H$ for the **matrix** stabilizer of $x$, $\\widetilde H$ for its prescribed preimage in the complex compact group, and $\\mathfrak h$ for their common Lie algebra. An irreducible algebraic fibre is admissible if it is genuine in type $M$ and its differential at $u\\in\\mathfrak h$ is\n$$\n \\tfrac12\\operatorname{tr}(\\operatorname{ad}u\\mid\\mathfrak h)\\,1 .\n \\tag{M1}\n$$\nIn type $M$ divide out the genuine character $\\rho=\\det_i^{1/2}$ on the **ambient** cover, including when the matrix group is trivial. In every other type put $\\rho=1$. The resulting representation factors through $H$. Its differential is scalar with value $\\ell(u)$ equal to the half trace in (M1) minus $d\\rho(u)$.",
+      "uses": [
+        "ACD1",
+        "ACG1",
+        "GeometricLiftOnFibres"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The action on the primitive spaces in G1 maps $H$ onto the product of their graded isometry groups. Indeed an isometry of the primitive form on each $M_d$ acts on the entire chain by the same matrix. These actions give a section. To see the kernel, assign weight $2j-d+1$ to $T^jM_d$. A commuting map from length $d$ to length $e$ sends a head to terms of degrees $l\\ge\\max(0,e-d)$. Each has weight increase $2l+d-e\\ge |d-e|$. The only weight-preserving blocks are the primitive maps. Kernel matrices are thus $1+U$ with $U$ strictly increasing weights. For every such kernel matrix, $(1+U)^t$ given by the finite binomial series lies in the kernel for all complex $t$ since the equations hold for all nonnegative integers. Its derivative at zero is nilpotent, hence has zero adjoint trace and zero $d\\rho$. The action is constant on this additive curve by translation of its zero derivative. Thus the kernel acts trivially.\n\nThe primitive factors are explicit.\n\n* For multiplier $-1$ there is one $\\mathrm{GL}$ acting on one sign and by inverse transpose on the other.\n* For multiplier $+1$ there is one isometry group on each nonzero sign. They are orthogonal in $B,D$ at odd lengths and $C,M$ at even lengths. In the starred types they are symplectic.",
+      "uses": [
+        "ACD1",
+        "ACG1",
+        "GeometricLiftOnFibres"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here are details ensuring that (M1) also controls the disconnected groups. On a diagonal torus of $\\mathrm{GL}$ any algebraic action splits into integer powers, by expanding the matrix into Laurent monomials and comparing the coefficients in the group law. Scalar differential forces one weight. Permutations make its exponents equal. On an elementary additive subgroup the differential is nilpotent, as follows by differentiating its polynomial group law repeatedly. Being scalar it vanishes. Elimination thus leaves just an integral determinant power. In a symplectic factor each transvection $a\\mapsto a+tB(v,a)v$ acts trivially for the same reason. These generate the group. Two nonzero vectors of nonzero pairing are matched by the transvection with direction their difference. Otherwise insert a vector pairing nontrivially with each. After matching a first vector, do the same for its companion among vectors pairing to one with that first vector. The differences are now orthogonal to the first vector and the auxiliary companion can avoid the two proper hyperplane conditions. Continue on the orthogonal complement.",
+      "uses": [
+        "ACD1",
+        "ACG1",
+        "GeometricLiftOnFibres"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On an orthogonal factor the skew generators on coordinate planes change sign by a reflection. Conjugation invariance of the scalar differential therefore forces zero. Any two reflections have the same action. Indeed join their nonisotropic defining vectors by an affine line and use the rational reflection formula away from its finitely many poles. Its represented derivative vanishes there by translation to the identity, so the rational matrix is constant. Reflections generate by matching successive orthonormal vectors. At equal norm either their difference or their sum has nonzero norm, and in the latter case one more reflection corrects the sign. Thus each nonzero orthogonal factor contributes one commuting involution. They are simultaneously diagonalizable. Irreducibility gives a line.\n\nThis proof gives an optional existence test. On each $\\mathrm{GL}$ evaluate $\\ell$ at the first diagonal matrix unit, acting also on the paired sign as above. These numbers must be integers. This suffices by using the corresponding determinant powers, arbitrary orthogonal determinant bits and multiplying back by $\\rho$. Indeed the primitive factors and the strictly positive weight Lie subspace exhaust $\\mathfrak h$, and the latter has zero $\\ell$. On the other factors the preceding scalar calculations apply to $\\ell$ itself by conjugation invariance, or by nilpotence of the additive generators.",
+      "uses": [
+        "ACD1",
+        "ACG1",
+        "GeometricLiftOnFibres"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On a nonempty admissible fibre give each count $m>0$ of an orthogonal factor the value $(-1)^b m$, using its determinant bit $b$ after dividing by $\\rho$. Keep zero counts zero and all other counts unchanged. This proves the bijection in (9.16) with exactly the restrictions in D1. Its definition is intrinsic since the factors act on $D_d/D_{d+1}$, and changing the section only changes the lift by the kernel. Distinct marked lines are distinct simple classes, also after complexification by composition multiplicities. Forgetting the marks on this span sums their coefficients on each signed orbit.\n\nTo identify the character test on an orthogonal factor with the sign used here, evaluate at any single reflection of that factor, lifted to the cover if necessary. After dividing by $\\rho$ the choice of lift has no effect. The restriction is either trivial or determinant by the reflection argument. For the independence statement, finite-dimensional algebraic stabilizer modules have composition series by dimension. The multiplicity of each simple is additive. Indeed compare a simple submodule with a given series at the first term it meets, insert it by intersection and passage to quotients, and induct on length. These multiplicities distinguish the indicated lines in the representation group.",
+      "uses": [
+        "ACD1",
+        "ACG1",
+        "GeometricLiftOnFibres"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

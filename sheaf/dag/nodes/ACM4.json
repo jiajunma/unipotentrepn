@@ -1,0 +1,80 @@
+{
+  "id": "ACM4",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/marks.md",
+  "statement": "For each allowed e the cut and the before- or after-shift operation T in the table give the marked output or zero. The two determinant bits act by the stated count at every odd length.",
+  "stmt_deps": [
+    "JAMSMarkedData"
+  ],
+  "proof_deps": [
+    "ACM3",
+    "ACM1",
+    "JAMSLemma823",
+    "ACD1",
+    "GeometricLiftOnFibres",
+    "ACV4"
+  ],
+  "bmsz": {
+    "scope": "JAMS 4.2, 8.22–24 and 9.1–4, with A02 and A05. The six isometry signatures and their full classical compact groups or covering preimages. In a lifting assertion use a regular descent and the actual descended shape.",
+    "issue": 161,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/marks.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/marks.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use the choices of M3. For an entry $m$ of $A_1$ and the corresponding coordinate $a\\ge0$ of $e$ put\n$$\n \\operatorname{cut}(m,a)=\n \\begin{cases}\n m & a=0,\\\\\n m-a & 0<a\\le m,\\\\\n \\text{no term} & \\text{otherwise}.\n \\end{cases}\n$$\nApply the two cuts, leaving higher lengths alone, to obtain $A^e$. The last alternative includes an entry with sufficient absolute value but the wrong mark. Indeed a positive cut on an orthogonal sign includes a reflection from that factor in $H_f$. The source vacuum is trivial on this factor. Its reflection acts on the fibre by the recorded sign and M2 tests precisely whether that sign is positive. A surviving mark restricts to the smaller factor, with the unique zero convention if the factor disappears. For every other type of factor the zero differential on $\\mathfrak k_D$ implies triviality on the matrix part by the elementary generators in M1. For the double cover the product of the two genuine characters on the source descends first. This proves the cut rule for every regular excess.\n\nLet $P_w$ prepend the unmarked pair $w$, shifting all previous lengths by one. Let $T$ negate both entries in lengths $2\\bmod4$ and leave every other length unchanged, an involution on types $C,M$. For each surviving choice take **one** term from the following table, and add all terms.\n\n| Target | Marked output |\n|---|---|\n| $B$ | $P_w T^{(p-q+1)/2} A^e$ |\n| $D$ | $P_w T^{(p-q)/2} A^e$ |\n| $C^*$ | $P_w A^e$ |\n| $C$ | $T^{(p'-q')/2}P_w A^e$ |\n| $M$ | $T^{(p'-q'+1)/2}P_w A^e$ |\n| $D^*$ | $P_w A^e$ |",
+      "uses": [
+        "ACM3",
+        "ACM1",
+        "JAMSLemma823",
+        "ACD1",
+        "GeometricLiftOnFibres",
+        "ACV4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To prove the table, act on one target primitive factor and use the partner in T1. At target length $j>1$ this acts by the same matrix on the shortened length $j-1$ with the same bottom sign. At length one it acts trivially on the source. The partner is the identity on $D$. For an orthogonal primitive factor at length $2h$ in type $C$ or $M$, the full determinant on the $i$-eigenspace of $L$ is the $h$-th power of the primitive determinant. Each of the two possible starting signs contributes exactly $h$ boxes of positive grading. Thus an extra $\\det_i^l$ on this side acts on the marks by $T^l$.\n\n* For $B,D$, normalize the source character as in M1. To undo that normalization and multiply by its vacuum one needs $\\det_i^{(p-q+1)/2}$ on $M$ and $\\det_i^{(p-q)/2}$ on $C$. The target vacuum and normalization are trivial. The involution consequently acts **before** the shift.\n* For $C,M$, multiply by the target vacuum and divide by its normalization. The net power is $-(p'-q')/2$ or $-(p'-q'+1)/2$, respectively. Negating the whole integer exponent does not change $T^l$. Here the involution acts **after** the shift. The $+1$ remains inside the numerator for every $B\\to M$ term.\n* In the starred cases no orthogonal primitive factor occurs. M1 gives a unique admissible line whenever it exists. M2 proves existence for each surviving input.",
+      "uses": [
+        "ACM3",
+        "ACM1",
+        "JAMSLemma823",
+        "ACD1",
+        "GeometricLiftOnFibres",
+        "ACV4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "These calculations are on the actual covers. In $M$ an expression with an odd numerator divided by two before combining characters is evaluated on the same chosen root. Only after combining and removing the genuine correction can one evaluate ordinary determinant bits. This finishes the proof of Proposition 9.4, first on a generator, then by addition, including the possibility of no surviving term. The two corrected operations are recorded in the augmentation proof and the marked transfer.\n\nOn a $B,D$ orbit the additional character $\\det_{+1}^{u}\\det_{-1}^{v}$ changes the two bits at length $2h+1$ by\n$$\n ((h+1)u+hv,\\ hu+(h+1)v)\\pmod2 .\n$$\nCount signs on the two strings. Lengths $2h$ have no orthogonal bit. This proves the sign twist formula and includes the total determinant $(u,v)=(1,1)$. At a zero count ignore the bit.",
+      "uses": [
+        "ACM3",
+        "ACM1",
+        "JAMSLemma823",
+        "ACD1",
+        "GeometricLiftOnFibres",
+        "ACV4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

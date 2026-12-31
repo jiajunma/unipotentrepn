@@ -1,0 +1,54 @@
+{
+  "id": "JAMSProposition94",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/marks.md",
+  "statement": "For any regular descent the geometric homomorphism on the free group on admissible orbit data agrees with the corrected marked homomorphism on the image, including every component and all central actions.",
+  "stmt_deps": [
+    "JAMSMarkedData"
+  ],
+  "proof_deps": [
+    "ACM1",
+    "ACM3",
+    "ACM4",
+    "JAMSLemma823",
+    "GeometricLiftOnFibres"
+  ],
+  "bmsz": {
+    "scope": "JAMS 4.2, 8.22–24 and 9.1–4, with A02 and A05. The six isometry signatures and their full classical compact groups or covering preimages. In a lifting assertion use a regular descent and the actual descended shape.",
+    "issue": 161,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/marks.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/marks.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Fix an admissible generator. The matrix fibres and the actual homogeneous bundles identify by the orbit construction. M3 lists exactly the signed targets with a nonempty joint fibre, once each, since the residual counts are recovered on deleting the first column. By 8.23 its coefficient is zero or a single admissible line. M4 gives exactly its mark by determinant evaluation. By M1 the marks of surviving fibres determine these coefficients uniquely. Therefore applying the marked rule to this generator gives the reading of its geometric lift. Add over generators. In particular no map forgetting the determinant signs is used to define a marked cut. In the unsigned induction formula one subtracts from nonnegative counts independently as specified by A05.",
+      "uses": [
+        "ACM1",
+        "ACM3",
+        "ACM4",
+        "JAMSLemma823",
+        "GeometricLiftOnFibres"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
