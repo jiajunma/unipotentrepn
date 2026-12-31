@@ -1472,3 +1472,4 @@ import CombUnipotent.LeviExtension.PencilSeriesZero
 import CombUnipotent.LeviExtension.PencilSeriesRestrict
 import CombUnipotent.LeviExtension.PencilSeriesMap
 import CombUnipotent.LeviExtension.PencilSeriesVector
+import CombUnipotent.LeviExtension.CartanPositiveLength

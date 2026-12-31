@@ -10589,3 +10589,18 @@ vacuum coordinate and its inverse.
   \leanok
   Represent a regular scalar germ by a fraction whose denominator is nonzero at the origin. Rename both polynomials to the time index. The equality after clearing denominators remains true on the pulled-back principal neighborhood, and evaluation at zero gives the required identity. Applying this to every linear form on the target space proves the assertion for regular vector germs.
 \end{proof}
+
+\begin{lemma}[Signed transverse length for univariate pencils]
+  \label{lem:levi_cartan_positive_length}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.cartan_positive_length}
+  \leanok
+  For an admissible row step and a fitted top point, index the univariate pencil realizations by a set of the fixed signed cardinality. There is a positive orbit chart with its finite common section on which
+    \[
+         \sum_{j<n} d_j = \sum_{i\in\Lambda}\dim_{\mathbf C}\operatorname{Fibre}(N,e_i)
+    \]
+    for a compatible finite lattice satisfying time injectivity, nilpotence and the free layer conditions of the preceding length theorem. The first derivatives must be distinct modulo commutators, and the middle models have the source columns.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the positive chart theorem to the actual row step, using the dimension of the isotropic space as the insertion size. It gives positive coordinates, a complementary projection, the time map and all finite section estimates. The specified cardinality of the signed pencils now agrees with the number of fixed graphs. Pull each univariate remainder back along the marked time coordinate of this chart. Regularity, membership in the signed space and the punctured realization persist by the time substitution lemmas. Apply the compact pencil length theorem to these data. It gives the asserted equality for the chosen transverse coordinates with every source fibre counted, also in the zero-graph case.
+\end{proof}
