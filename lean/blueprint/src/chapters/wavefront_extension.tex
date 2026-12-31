@@ -10816,3 +10816,14 @@ vacuum coordinate and its inverse.
   \leanok
   The difference from the old shift is $z^2/2$ times the sum of the two reversed edges. If the indices differ by at most one, each edge contributes $X^{n-1}e_n v$ to the telescoping sum. Here $e_n v$ denotes placing $v$ in the top slot. Since the old shift kills the string after $n+1$ steps, we obtain $X^{n+1}e_n v=z^2 X^{n-1}e_n v$. This includes coinciding edges, where each half contributes the same amount. For $n>0$ take $i=\lfloor n/2\rfloor$. Its reflection is equal or adjacent, giving a uniform choice.
 \end{proof}
+
+\begin{lemma}[Generation by the last slot]
+  \label{lem:levi_pencil_string_ambient}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_string_lift, BMSZ.Theory.LeviExtension.Effective.pencil_string_image, BMSZ.Theory.LeviExtension.Effective.pencil_string_left, BMSZ.Theory.LeviExtension.Effective.pencil_string_span, BMSZ.Theory.LeviExtension.Effective.pencil_string_ambient}
+  \leanok
+  The last slot of the string generates the entire space under the deformed shift, at every value of the parameter.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $H$ be stable under the deformed shift $X$ and contain every vector in the last slot. If it contains every slot above $j$, the perturbation applied to slot $j$ belongs to $H$ because an individual reversed arrow either vanishes or lands strictly above $j$. When slot $j$ itself belongs to $H$, applying $X$ and subtracting the perturbation therefore gives the preceding slot. Descending induction gives every slot in $H$. Every vector is their finite sum, so $H$ is the full row.
+\end{proof}

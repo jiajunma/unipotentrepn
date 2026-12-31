@@ -1586,3 +1586,8 @@ import CombUnipotent.LeviExtension.PencilChainTrace
 import CombUnipotent.LeviExtension.PencilChainScaling
 import CombUnipotent.LeviExtension.PencilChainFormula
 import CombUnipotent.LeviExtension.PencilChainCenter
+import CombUnipotent.LeviExtension.PencilStringLift
+import CombUnipotent.LeviExtension.PencilStringImage
+import CombUnipotent.LeviExtension.PencilStringLeft
+import CombUnipotent.LeviExtension.PencilStringSpan
+import CombUnipotent.LeviExtension.PencilStringAmbient
