@@ -1636,3 +1636,6 @@ import CombUnipotent.LeviExtension.PencilBlockEquation
 import CombUnipotent.LeviExtension.PencilBlockTrace
 import CombUnipotent.LeviExtension.PencilBlockRealization
 import CombUnipotent.LeviExtension.PencilStringRealization
+import CombUnipotent.LeviExtension.PencilOrbitGrading
+import CombUnipotent.LeviExtension.PencilOrbitNormalized
+import CombUnipotent.LeviExtension.PencilOrbitConjugate
