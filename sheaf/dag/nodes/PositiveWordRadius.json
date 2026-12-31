@@ -1,0 +1,53 @@
+{
+  "id": "PositiveWordRadius",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_hilbert.tex",
+  "statement": "Every finite sum of isotypes has the factorial word bound (UH2), with exponential constant independent of that sum and an integer offset allowed to depend on it.",
+  "stmt_deps": [
+    "PositiveMatrixPair"
+  ],
+  "proof_deps": [
+    "PositiveCompactCompletion"
+  ],
+  "bmsz": {
+    "scope": "JAMS §2.1. The ten Table 2.1 groups on the stated real or quaternionic defining spaces, full compact groups, covering preimages and kernels. Also allow determinant-one subgroups with the stated matrix form. No central character is needed for integration.",
+    "issue": 808,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_hilbert.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_hilbert.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Write $A_i,B_j$ for orthonormal bases in $\\mathfrak k_0$\nand $\\mathfrak p_0$ with the indicated sign changes.\nThe element\n$\\Omega=\\sum_j B_j^2-\\sum_i A_i^2$\nis central and fixed by $K$, by invariance of the\ninverse tensor. Choose a finite sum $E$ of full compact\nisotypes in $M$, and let $E_m$ be the span of words\nof length at most $m$ on $E$. These are finite\ndimensional and stable under $K,\\Omega$. On $E_m$\nthe norm of $\\Omega$ is at most its norm on $E$.\nIndeed it is symmetric by (UH1), diagonalizes on $E$\nand commutes with the letters, so only those same\neigenvalues occur. Each $A_i$ on $E_m$ has norm at\nmost $a_E+c_0m$, since $E_m$ is an image of\n$$\n             \\bigoplus_{r=0}^m\n                  \\mathfrak g^{\\otimes r}\\otimes E .\n$$\nOn the tensor product use invariant factor norms.\nTake $c_0$ bounding the basis operators on the adjoint\nspace and $a_E$ bounding them on $E$. The compact\noperators on the image are skew-Hermitian in its actual\nform, so their norms are bounded by the same spectral\nbound. No comparison of tensor and quotient norms\nis necessary.",
+      "uses": [
+        "PositiveCompactCompletion"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $w\\in E_m$ we have\n$$\n   \\sum_j\\|B_j w\\|^2=\\sum_i\\|A_i w\\|^2-(\\Omega w,w).\n$$\nConsequently there is a constant $C>0$ depending only\non the Lie and compact bases and an integer $a\\ge1$\ndepending on $E$ such that\n$\\|Xw\\|\\le C(m+a)|X|\\,\\|w\\|$\nfor every real or complex letter, by Cauchy--Schwarz\nin the basis coefficients. Iteration gives, for $v\\in E$,\n$$\n   \\|X_1\\cdots X_r v\\|\n     \\le C^r\\,a(a+1)\\cdots(a+r-1)\n                           |X_1|\\cdots|X_r|\\,\\|v\\|.           \\tag{UH2}\n$$\nThe empty product is one. If all sums in the calculation\nare empty the group is compact and its given action\nalready suffices. This argument needs only admissibility,\neven before finite generation has been proved.",
+      "uses": [
+        "PositiveCompactCompletion"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "id": "PositiveFlagEvaluation",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_hilbert.tex",
+  "statement": "For normalized induction with unitary Levi completion of a positive pair, Hilbert smooth vectors are the smooth sections with smooth fibre, with equivalent derivative seminorms. A nonzero bounded intertwiner acts continuously on these sections and has nonzero evaluation at each flag.",
+  "stmt_deps": [
+    "PositiveMatrixPair",
+    "NormalizedCompactSections"
+  ],
+  "proof_deps": [
+    "IntegratePositivePair",
+    "PositiveParabolicInduction",
+    "CompactSectionAction",
+    "ACV1",
+    "ACC1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §2.1. The ten Table 2.1 groups on the stated real or quaternionic defining spaces, full compact groups, covering preimages and kernels. Also allow determinant-one subgroups with the stated matrix form. No central character is needed for integration.",
+    "issue": 802,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/parabolic/sections.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_hilbert.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Take a positive inducing pair $N$ and use its unitary\nHilbert action $\\tau$ on $\\mathcal H_N$. The scalar\nunitary factors and common central kernels are included.\nFor $P=LN_P$ use the left compact model of N1\nwith the positive half modulus. Its Hilbert space\nconsists of square-integrable covariant functions on\n$K$ with values in $\\mathcal H_N$,\n$$\n                s(ku)=\\tau(u)^{-1}s(k)\n                    \\quad (u\\in K\\cap L),\n$$\nin the sense of equality in $L^2$ for each $u$.\nExtension to $G$ in the formula for left translation\nuses $s(kmn)=\\Delta(m)^{-1/2}\\tau(m)^{-1}s(k)$.\nThe determinant of the tangent action on the quotient\nby the parabolic is $\\Delta(m)^{-1}$ by D3.\nThis proves isometry by change of variables, and\ncontinuity follows first for continuous sections by\nlocal compact decompositions and then by density.\nContinuous covariant sections are dense by approximating\non the compact group and averaging over $K\\cap L$.\nCompact decomposition is available for either flag\norder by the paired frames of N1.",
+      "uses": [
+        "IntegratePositivePair",
+        "PositiveParabolicInduction",
+        "CompactSectionAction",
+        "ACV1",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The compact-finite vectors are precisely finite\ncompact coefficient sums with values in $N$ and\nthe given covariance. Indeed applying the compact projector in the\nleft variable produces a finite sum of scalar matrix\ncoefficients times Hilbert vectors by expanding\nthe kernel. Its values have finite span, stable under\n$K\\cap L$ by covariance and hence in $N$. Conversely\nsuch sums have finite compact span. Evaluation at one\nidentifies maps from a compact type into this space\nwith the maps of its restriction into $N$ for the\ncompact Levi. The inverse sends a map $a$ to the\nsections $k\\mapsto a(k^{-1}v)$. This proves finite\nmultiplicities. Differentiation of the compact\nformula gives precisely the induced pair action.\nThis also defines the algebraic model used in the\ncount, with no topology required on its finite\ncoefficient sums.",
+      "uses": [
+        "IntegratePositivePair",
+        "PositiveParabolicInduction",
+        "CompactSectionAction",
+        "ACV1",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For this section only, let $\\mathcal H_N^\\infty$ be\nthe vectors whose Levi orbit maps are smooth in Hilbert\nnorm, with seminorms the norms of all differentiated\nwords including the empty word. This space is complete.\nIf a sequence is Cauchy in these seminorms, take each\nHilbert limit. The identity\n$$\n   \\tau(\\exp(tY))w-w=\\int_0^t\\tau(\\exp(sY))Yw\\,ds\n$$\npasses to the limits for every differentiated word\n$w$ and every basis letter. It identifies the next\nderivative. Products of basis exponentials and conjugation\ngive all derivatives in charts and their continuity.\nThe same formulas show smooth dependence of a translate\nin every defining seminorm, since its word derivatives\nare finite sums with smooth adjoint coefficients.\nCompact-finite vectors are dense in these seminorms:\ntranslate by the compact approximants of V1,\nusing continuity in each seminorm, finite translation\nspan and the uniform $L^1$ bounds. The resulting\nvectors are in $N$.",
+      "uses": [
+        "IntegratePositivePair",
+        "PositiveParabolicInduction",
+        "CompactSectionAction",
+        "ACV1",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use tests consisting of smooth sections with values\nin $\\mathcal H_N^\\infty$. Concretely on $K$ take uniform\nnorms of derivatives in compact directions followed\nby arbitrary Levi word derivatives in the fibre.\nSuch tests are differentiable to every order for\nthe induced action in Hilbert norm. Indeed on finitely\nmany compact decomposition charts, derivatives of\n$s(g^{-1}k)$ use compact derivatives of $s$, fibre\nderivatives from the Levi coordinate and derivatives\nof the scalar density. Their coefficients are smooth\non smaller compact charts, giving bounds in the\nstated seminorms. These tests contain the compact-finite\nvectors.",
+      "uses": [
+        "IntegratePositivePair",
+        "PositiveParabolicInduction",
+        "CompactSectionAction",
+        "ACV1",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Conversely, on compact-finite sections write $d\\Pi$\nfor the induced Lie action. At a fixed $k$ and\n$Y\\in\\mathfrak l_0$ we have\n$$\n    (d\\Pi(\\operatorname{Ad}(k)Y)s)(k)=\n       (d\\tau(Y)+\\tfrac12 d\\log\\Delta(Y))s(k).\n                                                               \\tag{UH5}\n$$\nThis follows by moving $\\exp(-t\\operatorname{Ad}(k)Y)$\nthrough $k$. Products of such letters give the iterated\nidentity at that same $k$, keeping $k$ fixed in every\noperator. Compact derivatives in the left translation\nframe are $d\\Pi$ with the corresponding sign. Apply\n(UH5) after any such derivatives. All resulting\ncoefficients in the fixed basis are bounded on $K$.\nFor a finite word $D$ the supremum of\n$\\|(d\\Pi(D)s)(k)\\|$ on $K$ is bounded by a finite\nsum of Hilbert norms of its compact derivatives\nthrough $\\dim K$ additional letters. On each smaller\nchart multiply by a cutoff and integrate the mixed\nfirst derivative in all coordinate directions from\noutside its support, then use Cauchy--Schwarz with\nthe bounded chart densities. In dimension zero use\nthe finite sum directly. Thus every test seminorm\nis bounded on these sections by a finite sum of\ninduced Hilbert derivative norms.",
+      "uses": [
+        "IntegratePositivePair",
+        "PositiveParabolicInduction",
+        "CompactSectionAction",
+        "ACV1",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If a vector in the induction has a smooth orbit in\nHilbert norm, the same compact approximation as for\n$\\mathcal H_N^\\infty$ approximates it in all these\ninduced derivative norms by compact-finite sections.\nBy (UH5) the approximants are Cauchy in all test\nseminorms. Completeness of the fibre and integration\nof coordinate derivatives on small segments give a\nsmooth section as their limit, agreeing with the\noriginal vector in $L^2$. It is unique since a\ncontinuous section zero almost everywhere is zero.\nEvaluation at one flag is therefore continuous in\nthese derivative norms. In local bundle frames the\ntest seminorms are the same up to finite sums of\nseminorms, by the chain rule for the smooth Levi\ntransition functions, on compact subsets of each\nchart.\n\nA bounded Hilbert intertwiner preserves smooth\norbit maps and commutes with their derivatives\nby applying it to difference quotients. The estimates\njust proved make its restriction to the test sections\ncontinuous for the test seminorms. A nonzero intertwiner\non a common summand is nonzero there since it is\nalready nonzero on finite compact vectors. Its\nevaluation at any fixed flag is nonzero as a map,\nsince otherwise translations would make every value\nzero. The stabilizer acts there by the fibre with\nthe indicated positive half modulus. This gives the\ncontinuous map used in the common constituent argument for precisely these\ntwo unitary inductions.",
+      "uses": [
+        "IntegratePositivePair",
+        "PositiveParabolicInduction",
+        "CompactSectionAction",
+        "ACV1",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

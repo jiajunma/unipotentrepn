@@ -1,0 +1,46 @@
+{
+  "id": "PositiveCompactGrid",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_givenform.tex",
+  "statement": "The sum of squared compact dimensions over d_E ≤ T grows at most polynomially in 1+T.",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "PositiveCompactCompletion"
+  ],
+  "bmsz": {
+    "scope": "JAMS §2.1. The ten Table 2.1 groups on the stated real or quaternionic defining spaces, full compact groups, covering preimages and kernels. Also allow determinant-one subgroups with the stated matrix form. No central character is needed for integration.",
+    "issue": 809,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_givenform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_givenform.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For clarity the sum of $(\\dim E)^2$ over $d_E\\le T$\nis at most polynomial in $1+T$. On the compact group\nuse the span of all matrix coefficients of an arbitrary\nfinite selection of these types, orthogonal across\ntypes by compact averaging. In the regular $L^2$ norm\neach compact derivative has norm at most $\\sqrt T$\nby $D_K$. In finitely many compact charts the\nmixed-derivative bound therefore bounds the\nfirst derivatives of any unit vector uniformly by a\nfixed polynomial in $1+T$. Values on grids of reciprocal\npolynomial mesh determine each such function. Otherwise\na unit vector vanishing there would have supremum\nstrictly below one by the first derivative bound, in\ncontradiction to normalized compact measure. Hence\nthe number of grid points bounds the dimension,\nwhich is the indicated sum by matrix orthogonality.\nUse every point for a finite compact group.\n\nIndeed on a box multiply by a cutoff equal to one on a smaller box and integrate from outside the support once per coordinate, taking the mixed derivative on the integrand. Apply Cauchy–Schwarz on the box, where the volume density has bounded inverse. Coordinate derivatives of a fixed finite order on it are combinations with bounded smooth coefficients of words in the compact frame. Apply this also to first derivatives and cover by finitely many smaller boxes.",
+      "uses": [
+        "PositiveCompactCompletion"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

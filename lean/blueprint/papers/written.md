@@ -12,6 +12,16 @@
 
 The separate reader starts at chapter 8, keeps the original chapter numbers and ends with the form on the given action in chapter 30. The [open verification task](https://github.com/jiajunma/unipotentrepn/issues/707) concerns the formal proof.
 
+[Integrating a positive pair](../../../sheaf/dag/nodes/IntegratePositivePair.json)
+uses the common exponential radius on the specified group. For an
+original action in (2.2), [F1](lifts/forms.md) selects one simple
+quotient. The [polynomial estimate](../../../sheaf/dag/nodes/PositiveFrequencyBound.json)
+and [compact summation](../../../sheaf/dag/nodes/JAMSGivenPositive.json)
+then pull its form back to that action. [F2–F3](lifts/forms.md)
+use the same estimate on each simple unitary summand to compare the
+left radicals for a separately prescribed pairing in 6.15. The latter
+argument needs positivity on finite tensors, proved separately.
+
 ## New written arguments
 
 [Read the 44 chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.

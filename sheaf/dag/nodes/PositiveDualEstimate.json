@@ -1,0 +1,77 @@
+{
+  "id": "PositiveDualEstimate",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/forms.md",
+  "statement": "For every continuous seminorm on the prescribed dual the conjugate-linear identification on compact types satisfies (F2). The constants are uniform in the type.",
+  "stmt_deps": [
+    "PositivePrescribedPair"
+  ],
+  "proof_deps": [
+    "PositiveFrequencyBound",
+    "PositiveCompactCompletion",
+    "IntegratePositivePair",
+    "NilpotentCompactMultiplicity",
+    "ACV1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6 and 8 on the six isometry pairs of C1, with all compact components, including the two sheets in M even in dimension zero. Use A02. Retain both central parts until the action calls for a prescribed character. In a smooth assertion start with the given smooth Fréchet modules with continuous derivatives and finite-length compact-finite pairs. Take Hausdorff quotients. Use an integral quotient only with its continuous invariant pairing. In the positivity argument take a continuous invariant positive definite Hermitian form on the left input. Both source spaces have moderate growth. The smooth contragredient pairing is prescribed separately.",
+    "issue": 76,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/src/chapters/written_givenform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/forms.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "This is a use of (UF3) for a prescribed pairing. Let $F,F'$\nbe the two given smooth spaces of moderate growth and finite\nlength on compact types, paired continuously, invariantly and\nnondegenerately by a bilinear form $B$. Suppose $F$ has a\ncontinuous invariant positive definite Hermitian form linear\nin its first variable. Write $\\mathcal H$ for its unitary\ncompletion. Compact projections show that the finite compact\nspaces of $F$ and $\\mathcal H$ agree, by density and finite\nmultiplicity. On dual compact types $B$ is a perfect pairing.\nIndeed one may project either variable to isolate the conjugate\ntype without changing the pairing against a fixed type. Hence on\nthe finite vectors there is a conjugate-linear bijection $J$\ncharacterized by\n$$\n                   B(x,Jw)=(x,w)_{\\mathcal H},\\qquad x\\in F.\n$$\nThe formula holds for all $x$ by density. Only this map on finite\nvectors will be used. We show that for every continuous seminorm\n$q$ on $F'$ there are $C,b$ with\n$$\n        q(Jw)\\le C d_E^b(\\dim E)^2\\|w\\|\n                   \\quad(w\\in e_E\\mathcal H),\n        \\qquad d_E=(1-\\textstyle\\sum K_j^2)|_E .\n        \\tag{F2}\n$$",
+      "uses": [
+        "PositiveFrequencyBound",
+        "PositiveCompactCompletion",
+        "IntegratePositivePair",
+        "NilpotentCompactMultiplicity",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By (UH1)–(UH4) the completion is a finite orthogonal sum of\nirreducible unitary representations, with dense simple pairs.\nChoose one nonzero compact isotype inside each summand and\nlet $V$ be their finite orthogonal sum. By (UF1) on $F'$ there\nare an exponent $a\\ge0$ and $C_0$ such that\n$$\n       q(e_{\\bar E}\\pi'(g)Jv)\n           \\le C_0(\\dim E)^2 H(g)^a\\|v\\|\\qquad(v\\in V).\n$$\nIndeed insert the compact character integral and bound the\nseminorm of each translate by (UF1) with $kg$ in place of\n$g$, then use equivalence of norms on the fixed finite space.\nThese projected vectors are exactly $J e_E U(g)v$ by the\npairing, where $U$ acts on the completion. This does not\nrequire $U(g)v$ to be compact finite.",
+      "uses": [
+        "PositiveFrequencyBound",
+        "PositiveCompactCompletion",
+        "IntegratePositivePair",
+        "NilpotentCompactMultiplicity",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $w\\in e_E\\mathcal H$ be unit. Its component in some\nsummand has norm at least the reciprocal square root of\nthe number of summands. On this component the first-derivative\nbound from the identity preceding (UF8) is\n$C_1\\sqrt{d_E}$ times its norm. Apply (UF3) for that summand,\nthe chosen compact test and exponent $a$, taking uniform\nconstants over the finite list. By unitarity and symmetry of\n$H$ we obtain\n$$\n \\sup_{g,\\ v\\in V,\\ \\|v\\|\\le1}\n       H(g)^{-a}|(w,e_E U(g)v)|\\ge C_2 d_E^{-b}.\n$$\nIf the space is zero there is nothing to prove. The closed\nconvex hull of the vectors $H(g)^{-a}e_E U(g)v$ in this\nsupremum contains the ball of radius $C_2 d_E^{-b}$.\nIndeed the set is circular and the real directional support\nfunctions satisfy exactly these inequalities. A nearest point\nof the closed convex hull to any excluded point would give a\nstrict separating direction by taking their difference.\nThe upper seminorm bound passes to that convex hull in the\nfinite-dimensional space. Rescale the ball to prove (F2).\n\nHere the identity preceding (UF8) follows by taking inner products with $w$ in $(\\sum P_i^2-\\sum K_j^2)w=c w$ on the simple pair and using (UH1) for both sets of letters. The height inequality (UF1) follows by the same direct comparison as for a single action, since the norm of each matrix entry and inverse entry is at most $H(g)$ and the exponential of the sum of positive polar logarithms is bounded by a fixed power of it.",
+      "uses": [
+        "PositiveFrequencyBound",
+        "PositiveCompactCompletion",
+        "IntegratePositivePair",
+        "NilpotentCompactMultiplicity",
+        "ACV1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

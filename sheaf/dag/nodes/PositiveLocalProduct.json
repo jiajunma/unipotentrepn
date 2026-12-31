@@ -1,0 +1,72 @@
+{
+  "id": "PositiveLocalProduct",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_hilbert.tex",
+  "statement": "For sufficiently small X,Y the exponential series on all vectors of the pair defines unitaries satisfying (UH3) and extending the compact exponentials.",
+  "stmt_deps": [
+    "PositiveMatrixPair"
+  ],
+  "proof_deps": [
+    "PositiveCompactCompletion",
+    "PositiveWordRadius"
+  ],
+  "bmsz": {
+    "scope": "JAMS §2.1. The ten Table 2.1 groups on the stated real or quaternionic defining spaces, full compact groups, covering preimages and kernels. Also allow determinant-one subgroups with the stated matrix form. No central character is needed for integration.",
+    "issue": 808,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_hilbert.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_hilbert.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For real $X$ with $C|X|<1$ put\n$$\n                       U_Xv=\\sum_{r\\ge0}X^rv/r!\n                    \\qquad(v\\in M).\n$$\nThe bound after dividing by $r!$ is\n$\\binom{a+r-1}{r}(C|X|)^r\\|v\\|$. Thus convergence holds\non a \\emph{common} ball independent of $v$, although\n$a$ can change. The scalar product\n$(U_{tX}v,U_{tX}w)$ is constant in $t$ on its real\ninterval of convergence. Differentiate the absolutely\nconverging double series, using (UH1) on each pair of\nterms to cancel consecutive terms. This gives an\nisometry extending to $\\mathcal H$. Moving powers\nacross the form shows its adjoint is $U_{-X}$ on the\ndense space and hence everywhere. Since both are\nisometries the extension is unitary. Strong continuity\nfollows by density.",
+      "uses": [
+        "PositiveCompactCompletion",
+        "PositiveWordRadius"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For small $X,Y$ the series for $U_X U_Y v$ is the\ndouble series on the ordered words $X^iY^jv$.\nApply the bounded extension to the successive finite\nsums for $U_Y$ and use (UH2) with $C(|X|+|Y|)<1$.\nLet $Z=\\log(\\exp X\\exp Y)$ in the real local chart.\nAfter additionally shrinking a common ball we have\n$$\n                            U_X U_Y=U_Z .                     \\tag{UH3}\n$$\nHere is a proof on vectors for all ten rows. It uses\nonly the bracket rule, a real parameter and (UH2).\nPut\n$$\n  Z(t)=\\log(\\exp X\\exp(tY)),\\qquad 0\\le t\\le1.\n$$\nOn a sufficiently small matrix ball the series\nfor $\\log(1+D)$ and its derivative converge uniformly\non smaller closed balls. The scalar power series\nidentities for exponential and logarithm apply to a\nsingle matrix by absolute convergence. In particular\ninversion gives negation under logarithm. Conjugating,\ntaking adjoints and imposing the real or quaternionic\ncondition gives the defining Lie equations for $Z(t)$.\nFor a covering group use a single identity sheet,\nshrinking the balls so that both products lie there.\nThe differential of the matrix projection is injective\neven for a cover. We can require $C|Z(t)|\\le q<1$\non an open interval containing $[0,1]$, with the\nsame $q$ for all $X,Y$ in smaller balls.",
+      "uses": [
+        "PositiveCompactCompletion",
+        "PositiveWordRadius"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $Z=Z(t)$ and $W=Z'(t)$ use the finite-dimensional\nseries\n$$\n     D_Z(W)=\\sum_{m\\ge0}\n        \\frac{(-1)^m}{(m+1)!}(\\operatorname{ad}Z)^m W .\n$$\nIt converges since $|[Z,W]|\\le b|Z||W|$ for a\nfixed $b$. We claim\n$$\n \\frac{d}{dt}U_{Z(t)}v=U_Z\\big(D_Z(W)v\\big),\\qquad\n \\frac{d}{dt}\\exp Z(t)=\\exp Z\\,D_Z(W).\n$$\nThe same finite calculation proves both identities.\nIn differentiating the term of degree $n+1$, the\nnumerator is\n$\\sum_{i=0}^n Z^{n-i}W Z^i$.\nMoving $W$ through $i$ letters by $WZ=ZW-[Z,W]$\ngives\n$$\n WZ^i=\\sum_{m=0}^i(-1)^m \\binom{i}{m}\n          Z^{i-m}(\\operatorname{ad}Z)^m W,\n$$\nwhere the last factor is a single Lie letter.\nThe recursion on $i$ is Pascal's identity. Summing\n$\\binom{i}{m}$ from $m$ to $n$ gives\n$\\binom{n+1}{m+1}$, so after division by $(n+1)!$\nthe coefficient of $Z^{n-m}(\\operatorname{ad}Z)^m W$\nis $(-1)^m/((n-m)!(m+1)!)$.",
+      "uses": [
+        "PositiveCompactCompletion",
+        "PositiveWordRadius"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To justify differentiation, take $v\\in E$ as in (UH2).\nWith $(a)_r=a\\cdots(a+r-1)$, the sum of the norms\nof the $n+1$ differentiated terms after division\nis at most\n$$\n       C |W|\\,\\|v\\|(a)_{n+1}q^n/n!.\n$$\nThis is summable uniformly on $[0,1]$. After moving\nthe letters the majorant for indices $r=n-m,m$\nis\n$$\n C|W|\\,\\|v\\|\\,\n \\frac{(a)_{r+1}q^r}{r!}\\frac{(b|Z|)^m}{(m+1)!}.\n$$\nBoth factors are summable, so the regrouping is\nvalid. The matrix argument uses the same calculation\nwith the ordinary operator norm bound for words.\nSince $\\exp Z(t)=\\exp X\\exp(tY)$ the second identity\ngives $D_Z(W)=Y$ by cancellation. The first now\ngives the $j$-th derivative $U_{Z(t)}Y^j v$ by\ninduction, since every $Y^j v$ is in $M$.\nIntegrate this derivative successively from zero.\nThe remainder after order $j-1$ at time one is\nbounded by $\\|Y^j v\\|/j!$, using the isometry and\nthe volume $1/j!$ of the ordered integration simplex.\nIt tends to zero by (UH2). As $Z(0)=X$, the limit\nis $U_X U_Yv$. Density proves (UH3).\n\nThe same construction gives\n$kU_Xk^{-1}=U_{\\operatorname{Ad}(k)X}$ by pair covariance,\ntaking a $K$-invariant norm on the Lie algebra. On small\ncompact exponentials $U_X$ agrees with the original\noperator on each finite compact span by ordinary\nmatrix exponentiation.",
+      "uses": [
+        "PositiveCompactCompletion",
+        "PositiveWordRadius"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "PositiveRadicalComparison",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/forms.md",
+  "statement": "For a continuous bilinear oscillator integral as specified, nonnegative diagonal after the substitution on finite source types gives a continuous invariant positive definite Hermitian form on the quotient by the original left radical.",
+  "stmt_deps": [
+    "PositivePrescribedPair"
+  ],
+  "proof_deps": [
+    "PositiveDualEstimate",
+    "PositiveCompactGrid",
+    "ACV1",
+    "ACV2",
+    "JAMSOscillator"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6 and 8 on the six isometry pairs of C1, with all compact components, including the two sheets in M even in dimension zero. Use A02. Retain both central parts until the action calls for a prescribed character. In a smooth assertion start with the given smooth Fréchet modules with continuous derivatives and finite-length compact-finite pairs. Take Hausdorff quotients. Use an integral quotient only with its continuous invariant pairing. In the positivity argument take a continuous invariant positive definite Hermitian form on the left input. Both source spaces have moderate growth. The smooth contragredient pairing is prescribed separately.",
+    "issue": 76,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/src/chapters/written_givenform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/forms.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "On finite sums of compact types, (F2) and compact orthogonality\ngive\n$$\n  q(Jw)\\le C'\\|D_K^m w\\|,\\qquad D_K=1-\\textstyle\\sum K_j^2\n$$\nfor a sufficiently large integer $m$. Indeed\n$\\|e_E w\\|\\le d_E^{-m}\\|D_K^m w\\|$ and\n$\\sum_{d_E\\le T}(\\dim E)^2$ has polynomial growth by the grid\nargument following (UF8). The right hand side is continuous in\nthe given topology. Let $\\mathcal B$ be the continuous bilinear\nintegral pairing of the completed tensors of $F,F'$ with the two\nSchwartz spaces, the oscillator pairing being the Hilbert pairing\nwritten bilinearly with the conjugate space. On finite sums of\ntensors with compact-finite first factors substitute $J$ and\nSchwartz conjugation in its second argument. The result extends\nto a continuous sesquilinear form on the entire left completed\ntensor. To check this, dominate $\\mathcal B$ by a product of\nprojective seminorms and use the bound above for the second\nsource seminorm in every finite decomposition. Equivalently,\nfor that seminorm complete $F'$ modulo its null space and\nextend the bounded substitution into that completion first.\nTensoring this map with conjugation is bounded for the indicated\nprojective seminorms. This last argument also avoids any\nassumption on the subspace topology of a tensor product.\nThe finite tensors are dense by V1 and the definition of the\ncompletion.",
+      "uses": [
+        "PositiveDualEstimate",
+        "PositiveCompactGrid",
+        "ACV1",
+        "ACV2",
+        "JAMSOscillator"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Suppose the integral on these finite tensors is nonnegative\non the diagonal. Polarization and continuity give a positive\nsemidefinite Hermitian form. Its left radical agrees with the\noriginal one. For the forward inclusion test against the dense\nset of right tensors obtained by the substitution, using that\n$J$ hits every finite compact type including multiplicities.\nFor the reverse inclusion evaluate on the same set and use\ncontinuity on the left tensor. Nonnegative diagonal zero is\nequivalent to membership in this radical by the two-vector\nquadratic inequality. The form is target invariant by the\nunitary oscillator action, which commutes with the source,\nfirst on those tensors and then by continuity. It gives a\ncontinuous positive definite invariant form on the actual\nleft quotient, since the product of the two quotient maps\nis open. This argument uses only the chosen pairing and\nseminorms. In particular it makes no choice of another\nrealization for the right-hand representation.",
+      "uses": [
+        "PositiveDualEstimate",
+        "PositiveCompactGrid",
+        "ACV1",
+        "ACV2",
+        "JAMSOscillator"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
