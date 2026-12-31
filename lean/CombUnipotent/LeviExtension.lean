@@ -1591,3 +1591,6 @@ import CombUnipotent.LeviExtension.PencilStringImage
 import CombUnipotent.LeviExtension.PencilStringLeft
 import CombUnipotent.LeviExtension.PencilStringSpan
 import CombUnipotent.LeviExtension.PencilStringAmbient
+import CombUnipotent.LeviExtension.PencilChainKernel
+import CombUnipotent.LeviExtension.PencilChainFixed
+import CombUnipotent.LeviExtension.PencilChainClosed

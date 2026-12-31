@@ -10827,3 +10827,14 @@ vacuum coordinate and its inverse.
   \leanok
   Let $H$ be stable under the deformed shift $X$ and contain every vector in the last slot. If it contains every slot above $j$, the perturbation applied to slot $j$ belongs to $H$ because an individual reversed arrow either vanishes or lands strictly above $j$. When slot $j$ itself belongs to $H$, applying $X$ and subtracting the perturbation therefore gives the preceding slot. Descending induction gives every slot in $H$. Every vector is their finite sum, so $H$ is the full row.
 \end{proof}
+
+\begin{lemma}[The polynomial identity on the whole string]
+  \label{lem:levi_pencil_chain_closed}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_chain_kernel, BMSZ.Theory.LeviExtension.Effective.pencil_chain_fixed, BMSZ.Theory.LeviExtension.Effective.pencil_chain_closed}
+  \leanok
+  For the central pair of edges the deformed operator on a row of length $n+1$ satisfies $X^{n+1}=z^2X^{n-1}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The kernel of an endomorphism commuting with $X$ is stable under $X$. If it contains the top slot then it is the entire string by generation. Apply this to $F=X^{n+1}-z^2X^{n-1}$, which commutes with $X$ as a linear combination of its powers. The relation on top vectors yields $F=0$ on the whole string.
+\end{proof}
