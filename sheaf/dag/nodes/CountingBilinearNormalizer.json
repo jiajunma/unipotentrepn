@@ -1,0 +1,71 @@
+{
+  "id": "CountingBilinearNormalizer",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/cartans.md §R4",
+  "statement": "The bilinear Cartan normalizer operations are the paired H_t with the transported η, all permutations and inversions of the split axes, and the compact operations of R4, subject to the real even determinant check of R5. In D* the paired difference embedding occurs in a compatible frame.",
+  "stmt_deps": [
+    "CountingCartanTerm"
+  ],
+  "proof_deps": [
+    "CountingMarkedCartan",
+    "CountingCrossBits",
+    "CountingSplitSpaces"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions.",
+    "issue": 774,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/cartans.md",
+      "papers/BMSZ_JEMS_correction.tex#L289",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=49",
+      "papers/BMSZ_counting_D.tex#L128",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=53"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/cartans.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "In the bilinear rows an exchanged pair of axes uses a stable\nnull half with weights $z,\\bar z$ and its dual. Its two real\nsignature indices when present are $2,2$ in complex dimensions.\nUse ordinary interchange on these two axes and simultaneous\ninversion, together with permutations of the pairs. The first\ninterchange on the half is obtained as in R2, extended by\ninverse transpose. To exchange the half with its dual, use\na real basis with the conjugate eigenvectors in matched order,\nor a quaternionic pair and its dual. More explicitly, take the\nordered null basis $e_1,e_2=je_1$ and its dual $f_1,f_2$,\nso $jf_1=f_2$ and $jf_2=j^2 f_1$. The map $e_i\\mapsto f_i$,\n$f_i\\mapsto\\epsilon_B e_i$ preserves the form of symmetry\n$\\epsilon_B$ and commutes with $j$. These are exactly the\nchoices on the four lines commuting with $j$ and opposition.\nThey preserve determinant one in the symmetric case since\nthey exchange two axes at a time. This gives $H_t$ on $2t$\ncoordinates, with the imaginary roots on these pairs being\nthe differences. If one takes the opposite representative\non every second axis they are sums. For the difference\nembedding the imaginary sign is negative on ordinary interchange,\nnegative on simultaneous inversion, positive on negative\ninterchange and trivial on pair permutations. This is exactly\nthe transported $\\eta$ of I4. In a full signed group either\nembedding gives the same induction by conjugation.",
+      "uses": [
+        "CountingMarkedCartan",
+        "CountingCrossBits",
+        "CountingSplitSpaces"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A split axis has a real hyperbolic basis and may be inverted\nby exchanging the two vectors, with a minus on the return\nin alternating type. Split axes may be permuted. They cost\none of each signature index. There are no such axes when\n$j^2=-1$. On compact axes we have the following exhaustive\npossibilities.\n\n* In symmetric real type the underlying real two-plane is\n  definite. To see this take an eigenvector and its conjugate,\n  which pair to a nonzero real number and individually have\n  zero norm for the bilinear form. Their real and imaginary\n  parts give orthogonal vectors of the same sign. A reflection\n  implements inversion, and axes can be permuted within each\n  sign. In odd dimension the sign of the zero line accounts\n  for the remaining index, and reflection on it compensates\n  for either determinant.\n* In alternating quaternionic type the analogous pair spans\n  a definite quaternionic line by T1, with the two definite\n  signs possible. Inversion is realized by $v\\mapsto jv$,\n  $jv\\mapsto-v$. Any permutation within one sign occurs.\n* In alternating real type the paired eigenvectors $v,jv$\n  have $B(v,jv)$ purely imaginary and nonzero. This is\n  also true in symmetric quaternionic type, since conjugating\n  gives $B(jv,-v)$. Replacing $v$ by $jv$ reverses its sign\n  in units of $i$, whereas a complex rescaling multiplies it\n  by a positive number. Select one fixed sign and normalize\n  on each axis. Then only permutations of those choices\n  preserve both structures. All permutations occur by maps\n  between the normalized pairs. In symmetric quaternionic\n  type take $B(v,jv)=-i$, so the dual is $i jv$ and the\n  ordered pair gives exactly the orientation (6.5). Reversing\n  the second halves on concatenation introduces no sign\n  relative to consecutive paired frames, as each of their\n  second members crosses an even number of letters.",
+      "uses": [
+        "CountingMarkedCartan",
+        "CountingCrossBits",
+        "CountingSplitSpaces"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Together with the stable maximal plane check of T1 for a\nquaternionic exchanged block, this last convention gives a\ncompatible half-frame with all paired imaginary roots\ndifferences in $D^*$. It requires no conjugation of determinant\nminus one in the quaternionic real group. Every tuple of the\nstated dimensions is realizable by orthogonal sum of these\nmodels. For instance for the two compact-axis cases in the\nlast item take a pair $v,jv$ with only the stated cross\npairing, using $j^2=1,-1$ respectively. This constructs each\nnot-yet-prescribed summand with exactly the required reality.\nThe normal forms of T1 then identify the resulting space with\nthe chosen one. Real even orthogonal determinant constraints\nare handled in R5.",
+      "uses": [
+        "CountingSplitSpaces",
+        "CountingMarkedCartan"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

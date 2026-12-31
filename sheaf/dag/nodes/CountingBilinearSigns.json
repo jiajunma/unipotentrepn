@@ -1,0 +1,79 @@
+{
+  "id": "CountingBilinearSigns",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/cartans.md §R5",
+  "statement": "The bilinear stabilizer is computed by the two split bit rules, the imaginary compact signs and the paired sign. In real even orthogonal type restrict the full signed induction, including the two orbits in the all-even stabilizer case at positive rank. In quaternionic orthogonal type induce directly to the even subgroup.",
+  "stmt_deps": [
+    "CountingCartanTerm"
+  ],
+  "proof_deps": [
+    "CountingCartanPeriods",
+    "CountingLemma66",
+    "CountingCrossBits",
+    "CountingBilinearNormalizer",
+    "CountingFlagFiltration",
+    "CountingSplitSpaces",
+    "CountingTheorem45",
+    "JosephFiniteBlocks"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions.",
+    "issue": 774,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/cartans.md",
+      "papers/BMSZ_JEMS_correction.tex#L289",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=49",
+      "papers/BMSZ_counting_D.tex#L128",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=54"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/cartans.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "All roots on the compact axes are imaginary. On an exchanged\npair just the difference in the R4 convention is imaginary.\nThere are no others, since the split directions on distinct\nunits are independent and a split slot has a nonzero split\ncoordinate. The period checks in the marked chapter are also\nsufficient by R1. Thus compact axes can occur only on the\ngood factor. In $B,M$ the good residue is $1/2$, the bad\nresidue zero. In $C,C^*,D,D^*$ the good residue is zero and\nthe bad residue $1/2$. In particular the bad orthogonal group\nof type $D$ occurring in row $C$ is tested at half-integral\nparameters. The circle periods on each exchanged pair are\nintegral in both residues.",
+      "uses": [
+        "CountingCartanPeriods",
+        "CountingLemma66",
+        "CountingCrossBits",
+        "CountingBilinearNormalizer"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On unpaired split slots in an integral block the stabilizer\nin the unrestricted signed group is $B_c\\times B_d$ with\nthe two bit counts $c,d$, since inversions do not change\nthem. In a half-integral block all bits can first be made\nequal by inversions, and the stabilizer is $\\mathfrak S_a$ on\nthe $a$ such slots. There is no imaginary sign on these\ngroups. On a compact system of type $B,C$ the sign is the\nsigned determinant. Indeed a permutation of two adjacent\naxes reverses one simple root and a last inversion the\nsingle-axis simple root. On the full signed normalizer of\nthe compact type $D$ system it is $\\pi$. Each pair of axes\nsupports the two positive choices $e_i\\pm e_j$ for $i<j$.\nInversions alone reverse either zero or two of those choices\nover the pair, whereas exchanging their order gives an odd\nnumber. Multiplying gives the permutation sign. This applies\non the permutation subgroup too and includes an empty\nsystem of pair roots. For reference, in the mixed $B$ row\none must include all real roots $\\pm e_i\\pm e_j$ between\ndistinct split slots as well as their single roots. On a\ncompact slot the two signs of the short root occur. If $t$\nis the total number of exchanged pairs and $c,d$ count the\nbad split slots, the number of bad pairs is\n$(n_b-c-d)/2$, so it is indispensable that\n$0\\le n_b-c-d\\le 2t$ with even difference.",
+      "uses": [
+        "CountingBilinearNormalizer",
+        "CountingCrossBits",
+        "CountingFlagFiltration"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the real even orthogonal group perform the orbit calculation\ntemporarily with all frames and arbitrary real orthogonal\nconjugation. Any such conjugation from a compatible frame to\na compatible frame has determinant one, by T1. Every orbit\nof marked objects for arbitrary conjugation has a compatible\nrepresentative by use of a real reflection when the dimension\nis positive. Therefore restriction to compatible frames and\nspecial conjugation is a bijection on the marked sets, with\nthe action of the even sign subgroup. In the temporary\ndescription allow the same formulas (4.2), (4.5) in the\nother frame component. They give an action since consecutive\nexponent differences telescope and every difference is\nintegral. This computation concerns parameter sets only.\nFor each full orbit with subgroup $K_1\\subset B_n$ and\nsign $\\chi$ calculated above, its even orbits are indexed\nby $D_n\\backslash B_n/K_1$. Their stabilizers and characters\nare the intersections with conjugates of $K_1$ and the\ncorresponding restrictions of the transported sign. The\nsign is unchanged by transporting the positive system since\nit is a product of signs on the permuted root lines.\nDecomposing the coset basis by these double cosets gives\nthe single formula\n$$\n            \\operatorname{Res}_{D_n}^{B_n}\n                    \\operatorname{Ind}_{K_1}^{B_n}\\chi .\n$$\nIt includes two even orbits when $n>0$ and $K_1\\subset D_n$,\none when an odd sign change belongs to $K_1$, and one at zero.\nIn particular one cannot impose a separate evenness condition\non the $c$ slots. In $D^*$ all real conjugations already have\ndeterminant one and the compatible frames were fixed in R4.\nUse induction directly inside $D_n$ there.",
+      "uses": [
+        "CountingBilinearNormalizer",
+        "CountingSplitSpaces",
+        "CountingTheorem45",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
