@@ -1467,3 +1467,6 @@ import CombUnipotent.LeviExtension.PencilSeparationInjective
 import CombUnipotent.LeviExtension.CompactPencilFamily
 import CombUnipotent.LeviExtension.CompactPencilLength
 import CombUnipotent.LeviExtension.CartanPositiveChart
+import CombUnipotent.LeviExtension.PencilSeriesEntry
+import CombUnipotent.LeviExtension.PencilSeriesZero
+import CombUnipotent.LeviExtension.PencilSeriesRestrict
