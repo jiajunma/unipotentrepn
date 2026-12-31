@@ -1544,3 +1544,7 @@ import CombUnipotent.LeviExtension.PencilDoubleEntry
 import CombUnipotent.LeviExtension.PencilDoubleRange
 import CombUnipotent.LeviExtension.PencilDoubleProjection
 import CombUnipotent.LeviExtension.PencilDoubleSeparation
+import CombUnipotent.LeviExtension.PencilDoubleDimension
+import CombUnipotent.LeviExtension.PencilDoubleRank
+import CombUnipotent.LeviExtension.PencilDoubleResidual
+import CombUnipotent.LeviExtension.PencilDoubleFormula
