@@ -1594,3 +1594,5 @@ import CombUnipotent.LeviExtension.PencilStringAmbient
 import CombUnipotent.LeviExtension.PencilChainKernel
 import CombUnipotent.LeviExtension.PencilChainFixed
 import CombUnipotent.LeviExtension.PencilChainClosed
+import CombUnipotent.LeviExtension.PencilDoubleCenter
+import CombUnipotent.LeviExtension.PencilDoubleWitness
