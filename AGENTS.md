@@ -6,6 +6,11 @@ Preserve notation, paper identifiers and links.
 
 ## Representation classification, Counting and unitarity
 
+- For both papers, use $(\mathfrak g,K)$-modules and unitary representations
+  as the primary objects. Avoid Casselman–Wallach theory wherever possible.
+  For induction, oscillator models, pairings and intertwiners, prefer direct
+  arguments on the pair or a concrete unitary Hilbert space. When a step
+  needs smooth vectors, prove the required property in that model.
 - Classify representations throughout the project as $(\mathfrak g,K)$-modules,
   including the classical groups and spin groups in both papers. For each
   parameter construct the pair, prove simplicity, determine exactly when

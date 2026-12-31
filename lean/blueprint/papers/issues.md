@@ -8,10 +8,17 @@ and links to merged proofs when the task is closed.
 | Priority | Scope | Issues |
 |---|---|---:|
 | [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 264 |
-| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 502 |
-| [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 7 |
+| [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 501 |
+| [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 10 |
 
 ## Order of work
+
+Use the [project scope](../../../AGENTS.md#representation-classification-counting-and-unitarity).
+Classify simple pairs with the full compact action in both papers. All
+Counting arguments are in the Harish-Chandra pair category.
+[Historical issue #40](https://github.com/jiajunma/unipotentrepn/issues/40)
+is out of scope and has been removed from the work table. This is a
+scope decision, with no claim of a verified result for that issue.
 
 [Counting 6.10](cartan-6-10.md) gives the original invariant plane for
 [#753](https://github.com/jiajunma/unipotentrepn/issues/753).
@@ -430,7 +437,6 @@ The names refer to the [continuation and annihilator variety modules](../../Comb
 | TRI | P1 | [#35](https://github.com/jiajunma/unipotentrepn/issues/35) | Prove unitriangularity of Verma composition multiplicities in regular blocks | [#34](https://github.com/jiajunma/unipotentrepn/issues/34) |
 | VTF | P1 | [#36](https://github.com/jiajunma/unipotentrepn/issues/36) | Prove the Verma tensor filtration identity on simple classes | [#32](https://github.com/jiajunma/unipotentrepn/issues/32), [#33](https://github.com/jiajunma/unipotentrepn/issues/33) |
 | VTEST | P1 | [#38](https://github.com/jiajunma/unipotentrepn/issues/38) | Transfer identities of tensor and central projection operators from a dominant Verma module | [#29](https://github.com/jiajunma/unipotentrepn/issues/29), [#33](https://github.com/jiajunma/unipotentrepn/issues/33), [#34](https://github.com/jiajunma/unipotentrepn/issues/34) |
-| CWG | P1 | [#40](https://github.com/jiajunma/unipotentrepn/issues/40) | Prove Casselman–Wallach globalization for the real setting of Counting | — |
 | FREAL | P1 | [#41](https://github.com/jiajunma/unipotentrepn/issues/41) | Construct the real simple labels and prove finiteness in each infinitesimal character | — |
 | RTEX | P1 | [#42](https://github.com/jiajunma/unipotentrepn/issues/42) | Realize the analytic character action on real Harish-Chandra classes | [#41](https://github.com/jiajunma/unipotentrepn/issues/41), [#30](https://github.com/jiajunma/unipotentrepn/issues/30) |
 | ATC | P1 | [#122](https://github.com/jiajunma/unipotentrepn/issues/122) | Prove the ambient trace criterion for solvable Lie subalgebras | — |

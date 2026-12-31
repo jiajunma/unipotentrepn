@@ -2,6 +2,15 @@
 
 [Written proofs and unresolved implications](written.md) · [Section index](written.md#find-a-proof)
 
+**Project scope.** For both papers classify simple admissible
+$(\mathfrak g,K)$-modules with the prescribed annihilator and the full
+compact action, including component and deck characters. Counting uses
+this category for standard objects, tensor functors, coherent continuation,
+parabolic induction and all subquotients. Existence, simplicity, the
+isomorphism test and exhaustion must hold for pairs. Unitarity is a
+separate assertion about an invariant positive form and a unitary action
+of the specified group. See [project instructions](../../../AGENTS.md#representation-classification-counting-and-unitarity).
+
 Start with the [verification ledger](VERIFICATION.md) to find completed work,
 remaining obligations and reusable Lean checks.
 
