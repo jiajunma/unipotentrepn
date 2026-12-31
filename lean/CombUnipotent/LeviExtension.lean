@@ -1548,3 +1548,7 @@ import CombUnipotent.LeviExtension.PencilDoubleDimension
 import CombUnipotent.LeviExtension.PencilDoubleRank
 import CombUnipotent.LeviExtension.PencilDoubleResidual
 import CombUnipotent.LeviExtension.PencilDoubleFormula
+import CombUnipotent.LeviExtension.PencilShortWitness
+import CombUnipotent.LeviExtension.PencilShortScaling
+import CombUnipotent.LeviExtension.PencilShortBasis
+import CombUnipotent.LeviExtension.PencilShortSplit
