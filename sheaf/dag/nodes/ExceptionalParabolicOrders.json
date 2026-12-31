@@ -1,0 +1,68 @@
+{
+  "id": "ExceptionalParabolicOrders",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/exceptional.md §E9",
+  "statement": "Among all exceptional standard parabolics, the two obstructions of C01 and C02 occur exactly on the subsets specified in E9, with the indicated weights, dimensions and orders.",
+  "stmt_deps": [
+    "HeckeParabolic"
+  ],
+  "proof_deps": [
+    "ExceptionalGenericOrders",
+    "ExceptionalOrdinary",
+    "ExceptionalDescent",
+    "HeckeSignTruncation",
+    "CountingProposition333"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 728,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/exceptional.md",
+      "lean/blueprint/papers/joseph/exceptional.py",
+      "papers/BMSZ_JEMS_correction.tex#L163",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=25"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local finite proof, with positive power words in the spirit of Geck and Michel, Good elements of finite Coxeter groups and representations of Iwahori-Hecke algebras. The matrices, all word tests, character constructions and equalities are specified in the linked argument and verified by the adjacent integer algorithm.",
+  "proof": [
+    {
+      "text": "For corrections C01 and C02\nuse the same calculation before taking differences in E7.\nFor **each** subset $I$ let $m_i$ be the first term there for\ncharacter $i$, and put $n=\\ell(p_I)$. Retain $i$ with $m_i>0$\nand $a_{\\rm L}(i)=n$. By Y3 these are exactly the constituents\nbefore the final sign twist, with multiplicities $m_i$.\nSelect the unique retained $x$ with $b_x=n$ and form\n$t$ by multiplying its character by the determinant row.\nSet $M=\\max m_i$ on the retained list. Flag the subset if\n$M>1$ or $a_{\\rm L}(t)\\ne b_t$. By Y3–Y5 these are precisely\nthe two obstructions to using the set without weights and\nusing $t$ itself as special label, respectively.\n\nHere are all the flagged subsets among the\n$4+16+64+128+256$ tested. Strings list the vertices of $I$\nin E1 numbering. Each number after a slash is the dimension\n$k$ of the degree-two space in E10, in the same order.\n\n| Type | Subsets and $k$ | Subsystem | $(\\dim x,n)$ | $M$ | $t$ special |\n|---|---|---|---|---:|---|\n| $F_4$ | 12/9 | $B_2$ | $(12,4)$ | 2 | yes |\n| $E_7$ | 01235/20, 01246/22, 01256/12, 02345/15, 02346/25 | $A_4+A_1$ | $(512,11)$ | 1 | no |\n| $E_8$ | 012346/32, 023456/18, 023457/36 | $A_5+A_1$ | $(4480,16)$ | 2 | yes |\n| $E_8$ | 01235/22, 01236/17, 01247/23, 01257/14, 01267/13, 02345/20, 02347/26, 03456/8, 12346/25, 13456/13, 23467/21, 34567/12 | $A_4+A_1$ | $(4096,11)$ | 1 | no |",
+      "uses": [
+        "ExceptionalGenericOrders",
+        "ExceptionalOrdinary",
+        "ExceptionalDescent",
+        "HeckeSignTruncation",
+        "CountingProposition333"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "More precisely, in the $F_4$ row five entries are one and\nthe remaining $(\\dim,b)=(16,5)$ entry is two. In the first\n$E_8$ row eight are one and the remaining $(7168,17)$ entry\nis two. In both $A_4+A_1$ rows the retained constituents have\nfirst degrees $11,12$, each once. After twisting $x$ one\nhas $(a_{\\rm L},b)=(11,12)$ for $E_7$ and $(26,27)$ for $E_8$.\nThese checks use only the ordinary rows, exponents and columns\nof E2, E6 and E7. The two repeated columns have sums of squares\n$9,12$ and support sizes $6,9$ respectively.",
+      "uses": [
+        "ExceptionalGenericOrders",
+        "ExceptionalOrdinary",
+        "ExceptionalDescent",
+        "HeckeSignTruncation",
+        "CountingProposition333"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

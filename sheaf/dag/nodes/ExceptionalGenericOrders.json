@@ -1,0 +1,78 @@
+{
+  "id": "ExceptionalGenericOrders",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/exceptional.md §E6",
+  "statement": "The integer coefficient identities (G) hold for the candidates of E6. These determine every generic degree and its order from the simple Gram matrices.",
+  "stmt_deps": [
+    "LusztigSpecialType"
+  ],
+  "proof_deps": [
+    "ExceptionalParabolicRows",
+    "ExceptionalLiftRow",
+    "HeckeGenericDegree",
+    "HeckeLongestParabolic",
+    "ExceptionalOrdinary"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 731,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/exceptional.md",
+      "lean/blueprint/papers/joseph/exceptional.py",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=27"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local finite proof, with positive power words in the spirit of Geck and Michel, Good elements of finite Coxeter groups and representations of Iwahori-Hecke algebras. The matrices, all word tests, character constructions and equalities are specified in the linked argument and verified by the adjacent integer algorithm.",
+  "proof": [
+    {
+      "text": "Let $A(t)$ have the class rows of E3–E5 and columns\nthe ordinary irreducibles. Its specialization at one\nis the transpose of the ordinary character table.\nThus $A$ is invertible over $\\mathbf C(t)$ by character\northogonality. Put $P(q)=\\sum_{w\\in W}q^{\\ell(w)}$.\nTo form it one may use the largest proper standard\nparabolic by order. Enumerate its shortest right-coset\nrepresentatives, starting at the identity and closing\nunder left simple multiplication whenever the result\nhas all the parabolic right ascents. This reaches\nevery representative: removing a first letter of\na reduced word preserves minimality, since a shorter\nelement in the new coset would give a shorter one\nin the original coset by multiplying the letter back.\nCheck the cardinality times the parabolic order against\n$|W|$. Multiply the length polynomial of this list by\nthose of the parabolic factors using Y1, starting with\none for the empty group.",
+      "uses": [
+        "ExceptionalParabolicRows",
+        "ExceptionalLiftRow",
+        "HeckeGenericDegree",
+        "HeckeLongestParabolic",
+        "ExceptionalOrdinary"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If $D_E$ denotes the generic degree in U5, the trace\nidentity on our lifts gives\n$$\n          A(t)\\big(|W| D_E(t^2)\\big)_E\n                      = |W| P(t^2)\\,\\mathbf e_0 .             \\tag{G}\n$$\nFor the computation, form candidate polynomials $d_E$\nas follows. The method for generating candidates has\nno bearing on their validity. Verify (G) with $d_E$\nin the vector by ordinary **integer** polynomial\nmultiplication, including every Laurent coefficient.\nCheck $d_E(1)=|W|\\dim E$. By invertibility this proves\n$d_E=|W|D_E(t^2)$, including any cancellations of\ndenominators. Thus half the first exponent gives the\ngeneric order $a_{\\rm L}(E)$ of U5.",
+      "uses": [
+        "ExceptionalParabolicRows",
+        "ExceptionalLiftRow",
+        "HeckeGenericDegree",
+        "HeckeLongestParabolic",
+        "ExceptionalOrdinary"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For reproducibility, take $L=2N$, $m=2^{61}-1$ and\nuse arithmetic modulo $m$ only to produce candidates.\nMultiply (G) by $t^N$ and substitute $t=1+u$.\nUse coefficients through degree $L$ in $u$. The\nconstant matrix $A(1)$ has inverse with entries\n$\\chi_E(w_j)/z_j$ by E1–E2. The denominators are\nunits by the checked gcd with $|W|$. Compute the\ncolumn at each power by subtracting the contributions\nof previously obtained columns from the shifted right\nside and applying this constant inverse. Substitute\n$u=t-1$ and take the centered residue at every power\nof $t$. This finishes candidate generation. To speed\nup the subtractions one can store coefficients of the\nnegated positive-degree matrix in nonnegative residues\nas digits in base $2^{144}$ and add their scalar multiples\nto the remaining right side, dropping its lowest digit\nat each step. The bound\n$(1+L\\#\\operatorname{Irr}W)m^2<2^{144}$ is checked\nbefore this packing. Neither a bound on the unknown\nrational coefficients nor a polynomiality theorem\nis needed, since the final check is the full identity\nover the integers.",
+      "uses": [
+        "ExceptionalParabolicRows",
+        "ExceptionalLiftRow",
+        "HeckeGenericDegree",
+        "HeckeLongestParabolic",
+        "ExceptionalOrdinary"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

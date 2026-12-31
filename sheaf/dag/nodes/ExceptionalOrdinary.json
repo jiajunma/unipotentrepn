@@ -1,0 +1,70 @@
+{
+  "id": "ExceptionalOrdinary",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/exceptional.md §E2",
+  "statement": "The reflection sum projections, character operations and ordinary inductions of E2 give complete ordinary character tables for this list, including restrictions to parabolics by the stated coset formula.",
+  "stmt_deps": [
+    "HeckeNormalization"
+  ],
+  "proof_deps": [
+    "ExceptionalClasses",
+    "JosephFiniteBlocks",
+    "JosephInverseConjugacy"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 731,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/exceptional.md",
+      "lean/blueprint/papers/joseph/exceptional.py",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=27"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local finite proof, with positive power words in the spirit of Geck and Michel, Good elements of finite Coxeter groups and representations of Iwahori-Hecke algebras. The matrices, all word tests, character constructions and equalities are specified in the linked argument and verified by the adjacent integer algorithm.",
+  "proof": [
+    {
+      "text": "For a standard parabolic use its connected components. Match\neach component to the smaller diagrams of E1 by its Cartan\nmatrix, permitting the transpose identification of the\nrank-three double-edge chain from $F_4$. In the latter\ncase the normalized simple directions have the same Gram\nmatrix, so this identifies the reflection representations\nand the simple generators. Check the matching entries for\nevery component. The embeddings use the simple words on the\ncorresponding vertices. The class list for a product is the\nproduct of its lists, and sizes, centralizer orders and\ncharacters multiply. The empty parabolic is the unit. These\noperations recurse on strictly smaller ranks.\n\nFor a virtual character $f$ of $P$ the induced character on\nclass $i$ is\n$$\n                  \\sum_{j\\mapsto i} (z_i/z_j^P) f(j).\n$$\nUse the induced space as a sum over cosets. Only fixed cosets\ncontribute to the trace, each with the transported value.\nCounting transporters and dividing by $|P|$ gives the formula.\nEach ratio is integral by inclusion of centralizers. For an\nordinary character $\\chi$ the rows of its exterior powers\nare given by $e_0=1$ and\n$$\n        k e_k(w)=\\sum_{j=1}^k(-1)^{j-1}e_{k-j}(w)\\chi(w^j).\n$$\nDifferentiate the product $\\prod(1+u\\lambda)$ over eigenvalues\nand compare coefficients. These are operations on genuine\ncharacters, as is pointwise product by tensoring.",
+      "uses": [
+        "ExceptionalClasses",
+        "JosephFiniteBlocks",
+        "JosephInverseConjugacy"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We also split by the scalar of the sum of all reflections.\nIt acts on class functions by the matrix $(a_{ij})$ of E1.\nFor an irreducible $\\chi$ the scalar is\n$$\n                        r_\\chi=\\sum_t\\chi(t)/\\chi(1) .\n$$\nThis follows from centrality and taking the trace, also\nafter multiplying by each $w$. It is rational by the two\npossible eigenvalues of a reflection, and an algebraic\ninteger by the integral class matrix, hence an integer in\n$[-N,N]$ for $N$ positive roots. Therefore orthogonal\nprojection to a given eigenspace takes a virtual character\nto a virtual character, keeping exactly its constituents\nwith that scalar. The matrix is self-adjoint with weights\n$c_i$ by E1. One can obtain orthogonal integer directions\nby taking each coordinate vector, removing the directions\nalready taken, and, on a nonzero remainder, applying\n$A-k$ in order from $k=-N$ to $N$ for $A=(a_{ij})$.\nThe last nonzero vector before annihilation is an\neigenvector orthogonal to the earlier ones. Add this\ndirection and repeat on the remainder until zero. Division\nby a common integer factor merely shortens an intermediate\ndirection. All projections onto whole eigenspaces use the\nweighted dot product with division by squared norm.",
+      "uses": [
+        "ExceptionalClasses",
+        "JosephFiniteBlocks",
+        "JosephInverseConjugacy"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the exterior powers through rank of the natural\nrepresentation, then inductions of all irreducibles from\nmaximal proper parabolics. Further available rows are the\npermutation character on roots, products of recovered\ncharacters with the exterior powers of the natural module,\nand exterior powers of the recovered characters through\nrank. The precise finite order is in the function\n**generate**. Split each row as above and subtract its\ninner products with every previously identified irreducible\ntimes that irreducible. Keep unused remainders and reduce\nthem again as new irreducibles are obtained. The character\ninner product uses weights $c_i/|W|$ over the reals by I5.\nIts orthogonality follows by averaging on the space of\nlinear maps between simples and taking trace, as in I5.\n\nA nonzero virtual row of norm squared one is an irreducible\nup to sign by its integral coordinates in the orthonormal\nbasis of irreducibles. Choose the positive dimension sign.\nThe calculation requires the number recovered to equal\nthe number of classes, then checks all pairings, including\nthe diagonal. By the center dimension in L9 this verifies\nthe complete ordinary character table. No unrecognized\nresidual row is used as an irreducible. Finally determinant\ntwist is entrywise multiplication by the parity of the\nword for the representative. It permutes these rows.",
+      "uses": [
+        "ExceptionalClasses",
+        "JosephFiniteBlocks",
+        "JosephInverseConjugacy"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "ExceptionalPositiveWord",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/exceptional.md §E4",
+  "statement": "All remaining classes have representatives whose standard element satisfies (W) with nested subsets. The descending-length moves of E4 certify each identity.",
+  "stmt_deps": [
+    "HeckeNormalization"
+  ],
+  "proof_deps": [
+    "ExceptionalClasses",
+    "ExceptionalParabolicRows",
+    "HeckeMultiplication"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 731,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/exceptional.md",
+      "lean/blueprint/papers/joseph/exceptional.py",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=27"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local finite proof, with positive power words in the spirit of Geck and Michel, Good elements of finite Coxeter groups and representations of Iwahori-Hecke algebras. The matrices, all word tests, character constructions and equalities are specified in the linked argument and verified by the adjacent integer algorithm.",
+  "proof": [
+    {
+      "text": "For each remaining representative $g$ choose a conjugate\n$x$ as follows. Give root $a$ initial value\n$\\sum_{i=0}^{r-1}17^i a_i$ in simple coordinates.\nRepeat the update\n$$\n           v'(a)=3v(a)+v(ga)+v(g^{-1}a)\n$$\n512 times. All these arrays are values of linear\nfunctionals. Check that none of the final entries\nis zero. Reflect into the positive chamber by taking\nthe first negative simple value, conjugating the\nelement by this reflection at the same time. Each\nstep decreases the number of negative values on\npositive roots by one. The only use of these integers\nis to specify a chamber. The following verification\nis required for the resulting word in every case.",
+      "uses": [
+        "ExceptionalClasses",
+        "ExceptionalParabolicRows",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $d$ be the order of $x$. Start with $d$ copies\nof $x$. For adjacent $u,v$ move a letter by\n$$\n                 (u,v)\\longmapsto(us,sv)\n           \\quad\\text{if }us>u,\\ sv<v .\n$$\nUse the first possible letter in vertex order, return\nto the preceding position after each move if there\nis one, and advance when none is possible. Each move\npreserves the product of standard basis elements by\nthe ascent formula, and decreases the sum of position\ntimes length by one. Remove trailing identities and\nrequire the list to consist of equal consecutive\npairs $p_I,p_I$, for weakly decreasing subsets $I$\nunder inclusion. Here $I$ is read from the right\ndescents and $p_I$ is independently formed by taking\nright ascents inside $I$ starting at the identity.\nThe comparisons use the actual root permutations.\nWriting $m_I$ for the number of these pairs, we\nhave now verified the identity\n$$\n                       H_x^d=\\prod_I H_{p_I}^{2m_I}.         \\tag{W}\n$$\nThe number of required certificates appears in E7.\nThere is no existence assumption on such words.",
+      "uses": [
+        "ExceptionalClasses",
+        "ExceptionalParabolicRows",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

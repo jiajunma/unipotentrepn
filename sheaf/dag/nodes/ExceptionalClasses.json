@@ -1,0 +1,70 @@
+{
+  "id": "ExceptionalClasses",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/exceptional.md §E1",
+  "statement": "For the five exceptional diagrams and all their connected standard subdiagrams E1 constructs the classes, their sizes, the powers and the fusion maps exactly from the simple roots.",
+  "stmt_deps": [
+    "HeckeNormalization"
+  ],
+  "proof_deps": [
+    "CountingSignTest",
+    "JosephDiagramExhaustion",
+    "HeckeMultiplication"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 731,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/exceptional.md",
+      "lean/blueprint/papers/joseph/exceptional.py",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=27"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local finite proof, with positive power words in the spirit of Geck and Michel, Good elements of finite Coxeter groups and representations of Iwahori-Hecke algebras. The matrices, all word tests, character constructions and equalities are specified in the linked argument and verified by the adjacent integer algorithm.",
+  "proof": [
+    {
+      "text": "Number vertices from zero. Use the following symmetric Gram matrices.\nUnspecified off-diagonal entries are zero. In simply laced type use\ndiagonal two and edge entry $-1$. Use the chain for $A_r$, and for\n$D_r,E_r$ put the first $r-1$ vertices on a chain and attach the\nlast vertex to vertex 1 or 2 respectively. In $B_r$ use the chain,\ndiagonal $4,\\ldots,4,2$ and all edge entries $-2$. For $F_4$ use\ndiagonal $4,4,2,2$ and consecutive edge entries $-2,-2,-1$.\nFor $G_2$ use diagonal $6,2$ and edge entry $-3$. These data\nrealize the simple directions of I3 with the indicated lengths.\n\nStart at the unit vectors, close under the reflections\n$z\\mapsto z-2(z,a)a/(a,a)$ in the unit vectors $a$, retaining\ndistinct vectors in order of first encounter. This gives all\nroots by height reduction to a simple root. Indeed a nonsimple\npositive root has positive inner product with some simple\nroot in its support by its positive squared length, and the\nsimple reflection lowers height without reversing positivity.\nThe negative roots occur as well since each simple root can be\nnegated. Use the permutations of this list for group elements.\nThis model is faithful since the list spans. A word for the\nreflection in each new root is obtained by conjugating the\nold reflection by the generating letter. Use the positive\nroot representatives for the set of reflections.",
+      "uses": [
+        "CountingSignTest",
+        "JosephDiagramExhaustion",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The class list starts at the identity. For each listed $w$\nand every reflection $t$ classify $wt$, appending a new\nrepresentative when necessary. Continue through the appended\nentries. Here is a decision procedure for conjugacy of $u,v$.\n\n* For each root $a$ form the list $((a,u^i a))_{0\\le i\\le r}$.\n  The multiset of lists is invariant under conjugation.\n  Only compare equal multisets.\n* Assign to each simple root $a_i$ a root $b_i$ with the same\n  list for $v$. On all assigned pairs require\n  $(b_i,b_j)=(a_i,a_j)$ and\n  $(b_i,v b_j)=(a_i,u a_j)$ in both orders. Try the unassigned\n  index with least remaining choices first, exhausting the\n  choices unless one succeeds.\n* A full assignment is an isometry $g$ of the root space,\n  since it preserves the Gram matrix of a basis. It intertwines\n  $u,v$ by the second pairings, and preserves the entire root\n  set by reflection closure and injectivity. To test $g\\in W$,\n  while $b_i$ is negative replace the entire frame by its\n  reflection in $b_i$. This right multiplies $g$ by $s_i$\n  and reduces by one the number of positive roots sent negative,\n  since $s_i$ permutes the other positive roots. At termination\n  all positive roots map to positive roots. Chamber freeness\n  proves membership exactly when the final frame is the\n  original simple frame.",
+      "uses": [
+        "CountingSignTest",
+        "JosephDiagramExhaustion",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "These conditions are also necessary for a conjugator, so they\ntest precisely inner conjugacy, including on diagrams with\nautomorphisms. The class loop terminates by finiteness. Its\nunion of classes is stable under right multiplication by\nevery reflection: for a conjugate input conjugate the\nmultiplier back as well. It contains the identity and hence\nis the entire group. Only after this proof can a unique match\nby a conjugacy invariant suffice. The implementation also\nuses the traces of the first $r$ powers for this lookup.\n\nLet $a_{ij}$ count the reflections taking representative $i$\ninto class $j$ on the right. With $c_i$ the class sizes,\n$$\n                   c_0=1,\\qquad c_i a_{ij}=c_j a_{ji}.\n$$\nIndeed multiplication by a reflection reverses the counted\npairs. The discovery order has an earlier neighbour for every\nnew vertex, so the equations determine all sizes. Check them\non every edge and take $|W|=\\sum c_i$, $z_i=|W|/c_i$.\nPowers of an element and embedded parabolic representatives\ncan now be assigned to the same list.",
+      "uses": [
+        "CountingSignTest",
+        "JosephDiagramExhaustion",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}
