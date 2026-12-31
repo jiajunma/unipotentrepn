@@ -12116,3 +12116,14 @@ vacuum coordinate and its inverse.
   \leanok
   Augmentation adds the sum of the two entries to the first column and preserves the tail. In the inverse diagram start from the tail after two deletions. Its leading height is the third collapsed column. The added pair has size the difference of the first two collapsed columns in the ordinary case. Finally deletion of the three leading target pairs recovers all columns after the first source column. These statements concern functions on all indices and allow an empty list.
 \end{proof}
+
+\begin{lemma}[Produce typed source columns even for an empty source support]
+  \label{lem:levi_pencil_slice_witness}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_slice_entry, BMSZ.Theory.LeviExtension.Effective.pencil_slice_image, BMSZ.Theory.LeviExtension.Effective.pencil_slice_witness}
+  \leanok
+  Under the good doubling and dimension hypotheses one obtains a typed source with the required columns from the fitted target alone.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the collapsed height identity to the height and tail formulas for restoration. It gives equality of columns at zero and the remaining columns agree by the tail calculation. Restoring the pair preserves typing, so adjustment of trailing zeros gives a typed source with precisely the requested column list. No point in the support of a source cycle is needed for this construction.
+\end{proof}
