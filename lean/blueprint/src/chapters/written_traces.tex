@@ -1,0 +1,696 @@
+\chapter{Detecting a character on the regular set}
+\label{chap:written_traces}
+% Paper entries: A-2.2 C-4.5 C-4.10 C-5.4
+
+Here is the analytic input to a direct upper bound for
+\#804 and \#805. It also gives a test on the character
+side of \#801. We need independence on regular elements
+and a transition rule at a single real or imaginary root.
+We give the proofs for the groups used below.
+
+Take the complex symplectic or special orthogonal group
+viewed as real, or take the inverse image of the
+\emph{whole} real $\mathrm{SO}(p,q)$ in complex spin.
+The latter group will be denoted by $\widetilde G$.
+One may use a scalar deck sign of either kind. The real
+fixed spin group is treated by restriction at the end.
+Use the compact preimages of chapter 11. Every component
+has a compact representative, by polar contraction. In
+the real orthogonal case all adjoint actions in this
+group are inner on the complex algebra. Write $U$ for
+the enveloping algebra of the complexified real Lie
+algebra. Use the matrix trace form on the real algebra,
+twice its real part for a complex matrix group viewed
+as real. It is invariant and nondegenerate. We use a
+Haar density on the group and regard distributions as
+generalized functions in these coordinates.
+
+\section{Traces without a prior positive form}
+
+Use smooth moderate Fr\'echet representations with
+admissible compact-finite modules of finite length.
+Finite tensors with an integrated matrix representation
+have the same properties. Indeed a finite Lie generating
+span tensors to a generating span by moving the action
+on the finite factor to the other side of each word.
+Finite multiplicities follow by compact adjunction.
+For finite length apply \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#CLF1}{CLF1} through \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#CLF3}{CLF3}. In that
+proof only the bounded compact types and a faithful
+compact model for approximation are needed. For the
+spin preimage use the Clifford model of chapters 11
+and 15 also on the other component. For
+the contraction in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#CLF1}{CLF1} one may take the real
+adjoint matrices in both cases, with their own
+trace form, separately from the form in the
+radial calculation below. The algebras are
+semisimple in the range used here. Abelian or
+zero factors have already been removed by
+chapter 10. The compact grading is the Cartan
+involution on the algebra. For the positive
+form obtained from minus the matrix trace pairing
+with this involution in the second argument,
+compact adjoint letters are skew and complementary
+letters are symmetric. Thus the trace pairing
+of the adjoint matrices is nondegenerate by
+definiteness on these two perpendicular spaces.
+All their traces vanish by the bracket identity.
+The grading commutes with the first set of letters
+and anticommutes with the second. This gives
+exactly the two contractions and (L1) of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#CLF1}{CLF1}.
+The full contraction on the tensor with the dual
+of the adjoint space commutes with the diagonal
+Lie action by trace invariance. A finite generating
+span in this tensor lies in a finite sum of full
+compact isotypes, preserved by the contraction.
+Its characteristic polynomial there annihilates
+the whole tensor by commutation. This supplies
+the required common polynomial on all subquotients.
+Central projections likewise use ordinary
+polynomials on the finite isotypes containing
+generators.
+
+Write $E$ for a simple compact type and $e_E$ for
+its character projection. Its convolution measure
+has total variation at most $(\dim E)^2$. Put
+$D_K=1-\sum X_i^2$ as in chapter 6 and write $d_E$
+for its positive scalar. We have
+\[
+ \dim e_E V\le C(\dim E)^2,\qquad
+           \sum_{d_E\le R}(\dim E)^2\le C'(1+R)^a.
+                                                               \tag{TR1}
+\]
+For the second inequality use the gradient and grid
+proof preceding (S2). For the first use \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#C2}{C2} on a
+compact-stable good symbol. The leading invariant
+words force nilpotence by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#B2n}{B2n} and the compact
+letters give the perpendicular space. In the
+orthogonal case the signed orbits are finite by
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#D1}{D1} and passage to finite index. In the exchanged
+case the perpendicular is the antidiagonal and
+its nilpotent orbits are the ordinary ones by
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#G1}{G1} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#F4}{F4}. The coefficient extension needed
+in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#C2}{C2} follows for a finite compact module by
+the approximation proof of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#C8}{C8}, using the
+algebraic Clifford cover of chapter 15. In the
+orbit proof, pass to the layers of the ideal of
+the reduced support. On each dense orbit evaluation
+on a fibre bounds the multiplicity by its dimension
+times $\dim E$. The kernel of restriction to
+all dense orbits is supported on the strict
+boundary, so induction applies. Summing these
+bounds proves (TR1), also for finite extensions
+of the compact and the algebraic group.
+
+For $f$ a smooth compactly supported function
+let $T_E=e_E\pi(f)e_E$ on this finite space.
+Choose a continuous seminorm $p$ nonzero on the
+representation, first for a simple smooth action.
+With a submultiplicative height $h\ge1$ equal to
+one on the compact, take
+\[
+                 p(\pi(g)v)\le h(g)^a p_1(v).
+\]
+One can use the maximum of one and the two matrix
+norms in an adapted frame. Suppose $T_Ev=\beta v$
+and $v\ne0$. There is a translate $\pi(g_0)v$
+detected by $p$ by simplicity. Iterate the convolution
+$n$ times and apply this seminorm after $g_0$.
+Integration by parts in the left compact variable
+allows $f$ to be replaced by $d_E^{-j}D_K^j f$ in
+each factor. Thus
+\[
+ |\beta|^n p(\pi(g_0)v)\le h(g_0)^a p_1(v)
+ \left((\dim E)^4d_E^{-j}
+               \int h(g)^a |D_K^j f(g)|\,dg\right)^n .
+                                                               \tag{TR2}
+\]
+Taking $n$-th roots removes all dependence on the
+chosen eigenvector. In a module with finite length
+use a closed series supplied by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AS3}{AS3} and sum the
+traces on the simple quotients. Equivalently for
+the estimate one can choose the maximum of finitely
+many seminorms detecting translates on every nonzero
+closed invariant subspace. Indeed take the sum of
+a finite set of compact projections meeting all
+composition factors with any norms there. Every
+nonzero closed invariant subspace contains a
+nonzero compact-finite vector by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V1}{V1} and meets
+one of the chosen types by compact exactness.
+
+By (TR1), (TR2) and summation over dyadic intervals,
+\[
+                        \Theta(f)=\sum_E\operatorname{tr}T_E
+\]
+converges absolutely for $j$ sufficiently large and
+is a distribution. Its value on two-sided compact-finite
+tests is the ordinary finite-rank trace. These tests
+are dense in the test topology with a fixed compact
+enlargement by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V1}{V1} applied on the two sides. Infinitesimal
+conjugation contributes the trace of a commutator
+and gives zero on these tests. Derivatives preserve
+the finite-span condition by compact covariance of
+the letters. Finite-rank cyclicity here is the
+identity for sums of maps $v\mapsto\ell(v)w$.
+Conjugation by the compact preserves the series.
+Hence $\Theta$ is invariant on the whole group.
+The same argument gives additivity, the differential
+equations from the center, and multiplication by
+the ordinary character on tensoring with a finite
+module. For the last assertion expand the finite
+factor into matrix entries on the test and take
+the diagonal trace. For a central word use the
+left-invariant derivative on functions obtained
+by differentiating $g\exp(tX)$, so its eigenvalue
+on a character is the scalar on the given module.
+
+The independence test (I1) of chapter 5 applies.
+Approximate a delta at one by smooth bumps in
+exponential coordinates and differentiate, translate
+and sandwich by the compact projectors of (I1).
+These tests have the stated finite spans and their
+actions converge on the chosen finite spaces by
+smoothness. Thus a linear combination of the
+characters of distinct simple pair classes is
+zero only for zero coefficients. All these
+arguments apply to given actions and their closed
+subquotients. No construction of an action from
+an arbitrary pair module is required.
+
+\section{Radial equations}
+
+At a regular semisimple element choose a local
+Cartan logarithm $h$ in the complex algebra,
+keeping the lift when present. For an exchanged
+pair use both coordinates. Put
+\[
+         D(h)=e^{\rho(h)}\prod_{\alpha>0}(1-e^{-\alpha(h)}).
+\]
+On the regular set an invariant distribution
+restricts in conjugacy charts to a generalized
+function $\theta$ on the Cartan. The proof by
+lifting and testing zero coordinate derivatives
+in chapter 6 applies to these charts. The
+Jacobian is included in the pullback of test
+densities, so an ordinary function restricts
+by evaluation. For the shifted polynomial $p$
+of a central word $z$ the radial operator is
+\[
+                     D^{-1}p(\partial_h)D .                 \tag{TR3}
+\]
+Here are details proving the formula for all the
+operators needed. Conjugation coordinates have
+invertible differential along the orbit directions
+by regularity. Restriction of the derivative of
+an invariant function of the Cartan variables
+therefore gives a differential operator in those
+variables with analytic coefficients. The same
+calculation works on generalized functions by the
+product rule in the coordinate charts. Test the
+operator on the characters of the finite highest
+weight modules on the simply connected complex
+group. The alternant proof of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z3}{Z3}, using the
+highest line, finite weights and subtraction of
+Verma characters on the same Casimir sphere,
+gives the formula on each such test. It applies
+to a full weight as well as to the tensor tests
+there. For our groups one may also use only
+matrix weights. To see that the necessary highest
+weights are available, take the exterior powers
+on initial isotropic coordinate vectors. Products
+of the highest wedges supply all decreasing
+nonnegative integral weights by successive column
+differences, using also the other maximal wedge
+in type D for a negative last coordinate.
+Take the simple component containing a nonzero
+projection of the product, by compact averaging.
+In type A allow determinant powers in the
+matrix factors. On an exchanged pair take
+products independently.
+
+These characters span invariant Laurent sums
+on the matrix Cartan. Subtract the highest
+orbit and proceed in dominance order within
+the finite weight polytope. At a point with
+free Weyl orbit arbitrary finite jets can be
+realized by those sums. At the other points
+of its finite orbit prescribe zero jets by
+multiplying by powers of separating coordinate
+differences and inverting this product to the
+desired finite order at the chosen point. Then
+average, with the order of the group as correction.
+Complex Cartan coordinates have independent
+differentials on the complexification of the real
+tangent. This proves (TR3) at the free points
+and by continuity of its coefficients at all
+regular points. It works in every logarithm
+chart and on either sheet.
+
+It follows that $D\theta$ at infinitesimal
+character $\lambda$ is a polynomial-exponential
+sum with exponents in $W\lambda$. Indeed the
+invariant equations make the span of its
+derivatives finite dimensional. Each coordinate
+is integral over invariants by its orbit
+polynomial, and the shifted center supplies the
+invariants by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z4}{Z4} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#FC1}{FC1}, with the elementary
+symmetric polynomial argument on a linear
+factor. Invariant polynomials separate the finite
+orbits by the same interpolation. Put the
+commuting derivatives into simultaneous generalized
+eigenspaces and multiply by the inverse matrix
+exponential of the resulting first-order system.
+The new derivatives vanish, hence its solutions
+are constant even for distributions, as proved
+before (S4). At a regular parameter the polynomial
+factors are constant. In fact the derivative
+matrix of invariant generators has full rank
+there, by prescribing first jets on the finite
+Weyl orbit in the linear Cartan. Thus the
+maximal ideal in each local finite algebra is
+its square and vanishes by the finite geometric
+series, or Nakayama. This also proves analyticity
+on the regular semisimple set.
+
+\section{Descent through a semisimple element}
+
+We prove that zero restriction to the regular
+semisimple set forces an invariant central
+eigendistribution to vanish. A finite sum with
+different eigencharacters can first be separated
+by polynomials in the center. We give the
+singular-support argument, since proving (TR3)
+only on the open set would leave a kernel.
+
+Let $s$ be semisimple and $\mathfrak l$ its real
+centralizer algebra. In the matrix eigenspace
+decomposition the nonreciprocal pairings vanish.
+Thus the complexified centralizer is a product
+of linear blocks on reciprocal pairs and
+isometry blocks on the $1,-1$ spaces. For a
+complex group viewed as real use the two
+copies. The trace form is nondegenerate on it,
+and restriction to $\mathfrak m=\mathfrak l^\perp$
+has the same property. Near $s$ take a transversal
+$g$ to the centralizer in the group and use
+\[
+                     (g,X)\longmapsto
+                     g\,s\exp X\,g^{-1},
+                       \qquad X\in\mathfrak l .
+\]
+The differential is invertible for $X$ close
+to zero, by $1-\operatorname{Ad}(s)$ on
+$\mathfrak m$. The generalized function in this
+chart is independent of $g$ by conjugation, and
+its value $F(X)$ is locally invariant under
+the centralizer. Up to a factor of the transversal
+coordinate alone the Haar density is the absolute
+value of
+\[
+ j(X)^2=\det\nolimits_{\mathfrak m}
+      (1-\operatorname{Ad}(s\exp X))\
+        \det\nolimits_{\mathfrak l}
+          \left(\frac{1-e^{-\operatorname{ad}X}}
+                       {\operatorname{ad}X}\right).
+\]
+Use the power series at zero and a local nonzero
+square root, absorbing a constant phase. Indeed
+the logarithmic derivatives of the frame project
+to a basis on $\mathfrak m$, and its
+$\mathfrak l$ components add only combinations
+of the $X$ columns. The determinant for the inverse
+adjoint differs by a constant since the adjoint
+on the complement has determinant one here,
+by opposite eigenpairs.
+
+Let $\square$ be the constant second derivative
+using the inverse trace form on $\mathfrak l$.
+For the group Casimir the descended operator is
+$j^{-2}\operatorname{div}(j^2\operatorname{grad}F)$
+with these flat coordinates. To check this on
+distributions, infinitesimal invariance gives
+$[X,\operatorname{grad}F]=0$. The logarithmic
+differential of the exponential is therefore
+the identity on this gradient, which pairs to
+zero with the frame columns. The group gradient
+has precisely these $X$ components and zero
+frame components. Take divergence using the
+density just computed. The invariant metric
+Laplacian is the Casimir since each invariant
+field has zero divergence. All the identities
+are linear differential identities, including
+at the singular points.
+
+On a regular Cartan of $\mathfrak l$ the product
+of $j$ and $\Delta_{\mathfrak l}(X)$, the product
+of the positive linear roots there, is a constant
+multiple of $D(\log s+X)$ by the two determinants.
+One may compute in complex matrices with $s$ in
+the same torus, since $s$ acts by scalars on the
+indicated eigenspaces. The flat radial Laplacian
+on invariant functions on $\mathfrak l$ is
+$\Delta_{\mathfrak l}^{-1}\square_{\mathfrak h}
+\Delta_{\mathfrak l}$. Indeed the orbit
+Jacobian is a constant times the square of this
+product by the root spaces, and the product is
+harmonic because an alternating polynomial of
+smaller degree is zero. The alternant expression
+for $D$ now gives $\square j=(\rho,\rho)j$,
+first on regular points and everywhere by
+analyticity. Hence if the group Casimir has
+eigenvalue $c$, the generalized function $T=jF$
+satisfies
+\[
+                  \square T=(c+(\rho,\rho))T .              \tag{TR4}
+\]
+
+\section{Why a singular contribution cannot remain}
+
+We first record the nilpotent linear algebra for
+all the real centralizers just obtained. In their
+derived Lie algebras the complex nilpotent orbits
+are finite by chain lengths, forms and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#F4}{F4}.
+Each complex orbit is smooth locally closed by
+the rank charts and conjugators of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#G1}{G1} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#RT2}{RT2}.
+Its real points are locally single real orbits.
+Indeed the tangent of the orbit is the image
+of the bracket, and the real bracket maps onto
+its fixed tangent by averaging with conjugation.
+In coordinates one can take invariant real
+and imaginary parts of local defining equations
+with independent differentials and use the
+implicit function theorem. Equivalently at a
+fixed point choose a real complement to the
+kernel of the bracket. Its complexified exponential
+orbit chart has real fixed points precisely on
+the real coordinate space by local injectivity.
+The use of strata below needs only the finite
+complex list.
+
+For a nilpotent $e$ in such a real derived algebra
+there are real $h,f$ with
+$[h,e]=2e,\ [e,f]=h,\ [h,f]=-2f$.
+For the complex construction use the chains
+$e^i M_d$ of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#G1}{G1}. Give position $i$ weight
+$2i-d+1$ and let $f$ lower it with coefficient
+$i(d-i)$. These preserve the form infinitesimally
+by the opposite position pairings and equal
+lowering coefficients at the paired indices.
+They are traceless on each linear block.
+For descent, the first two equations have a
+real solution by the real part, treating $e$ as
+fixed. Its $h$ differs from the complex one by
+an element of $\ker\operatorname{ad}e\cap
+\operatorname{im}\operatorname{ad}e$.
+In the adjoint chains these are highest vectors
+of strictly positive weights. For the chain
+decomposition, rescale each original chain by
+successive positive norms so the raising and
+lowering matrices are adjoints. The same holds
+for their commutators on endomorphisms, hence
+on the invariant subalgebra. Starting with a
+highest vector of weight $d$, commuting the
+raising operator through $i$ lowerings gives
+$i(d-i+1)$ times the preceding vector. The
+squared norm recursion forces $d$ to be a
+nonnegative integer and termination just after
+$d$ lowerings. Split off by orthogonal complements.
+This proves the chain assertion directly.
+Successive exponentials of highest vectors remove
+the difference in $h$ from smallest weight up,
+since bracketing with $h$ multiplies by a
+nonzero weight and additional brackets raise
+it. This conjugation fixes $e$. Thus the real
+$h$ has the same weight decomposition. Take
+the $-2$ component of the real solution for $f$,
+which still brackets to $h$. This gives the
+real triple, with the zero triple allowed.
+In particular positive dilations are real
+conjugations along every nilpotent ray.
+
+Suppose a nonzero invariant eigendistribution
+vanishes on the regular semisimple set. Choose
+in its support an element whose semisimple
+part has centralizer of least dimension.
+The part $s$ itself is in the support. Indeed
+the matrix decomposition comes from ordinary
+generalized eigenspaces, with scalar eigenvalue
+on each and unipotent remainder. Both parts
+respect the form and real structure by the
+paired spaces. The finite logarithm of the
+unipotent remainder lies in the derived
+centralizer by tracelessness on the blocks.
+On a cover lift this logarithm by the exponential
+and define the lift of $s$ by division. The
+real dilations above contract the logarithm
+to zero by conjugations preserving $s$, also
+upstairs by continuity. Closedness gives the
+assertion.
+
+In the chart at $s$, write
+$\mathfrak l=\mathfrak z\oplus\mathfrak d$
+for center and derived algebra, an orthogonal
+sum. If the semisimple part of $X$ is not
+central in $\mathfrak l$, the centralizer of
+the semisimple part of $s\exp X$ has strictly
+smaller dimension. Indeed the separated
+eigenvalue clusters of $s$ remain separated
+and within each the exponential is injective
+on the small eigenvalues. Minimality therefore
+puts the support of $T$ in
+$\mathfrak z$ times the nilpotent cone of
+$\mathfrak d$. Here $n=\dim_{\mathbf R}\mathfrak d$
+is positive, since otherwise $s$ is regular.
+Write $E$ for the Euler operator on $\mathfrak d$,
+$Q$ for the squared trace form and
+$H=E+n/2$. We claim that a polynomial with
+strictly negative real roots annihilates $T$
+under $H$, locally at zero.
+
+To prove this, restrict first to a largest
+orbit dimension on its support, away from
+all smaller strata. The finite complex orbit
+list and strict dimension drop ensure that
+this is locally support on just one orbit
+times the center. At $e$ on that orbit take
+the slice $e+\ker\operatorname{ad}f$ by the
+real triple. It is transversal by the adjoint
+chains. In conjugation coordinates the
+generalized function is constant in the
+frame directions and has transverse support
+at the origin, with distributions in the
+central variables as coefficients. For a
+distribution of order $\le k$ this means a
+sum of derivatives of delta through order
+$k$. Indeed subtract the Taylor terms through
+order $k$ with a cutoff in the transverse
+variables. The remainder paired with a cutoff
+shrinking to zero tends to zero in derivatives
+through order $k$ by Taylor's formula, and
+the discarded part away from the support
+already pairs to zero. Jets with fixed cutoffs
+give the coefficient distributions.
+
+Compose dilation by $t^2$ with conjugation by
+$\exp(-\log(t)h)$. On invariant generalized
+functions the derivative at $t=1$ is $2E$.
+In the slice its transverse weights are
+$2+d_i$, one for each adjoint chain of highest
+weight $d_i$, and the point $e$ is fixed.
+Indeed this transformation maps that slice
+into itself and transforms the conjugating
+frame by conjugation. Possible changes of
+transversal do not affect the invariant
+pullback. More explicitly pull back along the
+submersion from the full group times the slice,
+where the transformed first coordinate is an
+ordinary group automorphism and the generalized
+function is constant in it. Thus on a delta
+derivative of multi-index $\gamma$ the value
+of $2H$ is
+\[
+ n-\sum_i(2+d_i)(1+\gamma_i)<0,\qquad
+                          n=\sum_i(1+d_i).
+\]
+On a relatively compact neighbourhood there
+is a common finite distribution order. The
+possible eigenvalues listed are finite, since
+the sum of the chain sizes is fixed. Applying
+the product of the corresponding linear factors
+leaves support on smaller strata. Apply the
+same argument to the new invariant distribution,
+shrinking the neighbourhood for a finite order
+bound when necessary. Finite descent gives the
+claimed polynomial $P$.
+
+The relations of the flat derivatives are
+\[
+ [H,Q]=2Q,\qquad [H,\square_{\mathfrak d}]
+                  =-2\square_{\mathfrak d},\qquad
+ [\square_{\mathfrak d},Q]=4H .
+\]
+A sufficiently high power of $Q$ kills $T$ as
+a germ by finite order and support. One elementary
+justification for a smooth function $q$ vanishing
+on the support is to multiply $q^{2k+2}$ by
+a cutoff in $q/\epsilon$ equal to one near
+zero. Its derivatives through order $k$ tend
+uniformly to zero on compact sets as
+$\epsilon\to0$. By (TR4),
+$\square_{\mathfrak d}^jT=(c+(\rho,\rho)-
+\square_{\mathfrak z})^jT$. Hence these germs
+are killed both by $P(H)$ and by $P(H+2j)$.
+For large $j$ the two polynomials are coprime,
+so $\square_{\mathfrak d}^jT=0$.
+
+For clarity, decompose the germ under $H$ into
+generalized eigenvectors. On each nonzero part
+take an ordinary eigenvector by a polynomial in
+$H$. Both $Q$ and $\square_{\mathfrak d}$ still
+act nilpotently on this vector by the commutators.
+The triple $Q/2,-\square_{\mathfrak d}/2,H$
+generates a finite-dimensional space on it.
+Order the raising powers on the right by the
+brackets. There are finitely many such powers,
+and lowering is nilpotent also on each of their
+images by commuting it through them.
+On a finite-dimensional space of this triple
+a negative weight can certainly occur. What is
+needed here is that no negative eigenvector can
+be a \emph{highest} vector. To get one, choose
+the largest $a$ such that $Q^aT\ne0$.
+The distribution $Q^aT$ remains invariant and
+supported on the same cone, so the slice
+argument gives it only strictly negative
+$H$ weights as well. A polynomial in $H$ gives
+a nonzero highest eigenvector there. Lowering
+is nilpotent on it by the preceding commutations.
+The coefficient $i(d-i+1)$ cannot vanish at
+any positive $i$ for a negative highest
+weight $d$. This contradiction proves that
+regular semisimple restriction is injective.
+
+\section{Crossing a single wall}
+
+Work near a generic point of one root wall.
+Its derived centralizer has rank one, with
+real form compact or split. We use this
+assertion for the real orthogonal groups.
+Indeed the two opposite root spaces and their
+bracket give the three-dimensional algebra.
+A real root gives a real split triple. For
+an imaginary root, conjugation exchanges
+opposite vectors, and rescaling leaves the
+compact or noncompact sign according to the
+definiteness of the Killing form. In the
+indefinite case the basis of two positive
+directions and one negative direction has
+the brackets of the real split triple after
+normalizing the common form. The adjoint
+action is locally the connected isometry
+action of the resulting quadratic form by
+the bracket and dimension. Roots not real
+or imaginary have real zero locus of
+codimension at least two and do not make
+these walls.
+
+In the coordinates of (TR4) write the derived
+quadratic form, up to a constant, as
+$x^2+y^2+z^2$ or $q=x^2+y^2-z^2$.
+On each open side use the positive radial
+coordinate $r=\sqrt{|q|}$, taking $q$ positive
+in the compact case. The generalized function
+is an ordinary analytic function there and
+has the form $u(r)/r$. Indeed $D$ on the
+Cartan is a nonzero constant times $rj$ in
+the chosen branch, and (TR3) gives an entire
+polynomial-exponential numerator on each
+regular region. The coefficients are analytic
+also in the central variables. Denote the two
+timelike numerators for $z>0,z<0$ by $v_+,v_-$.
+The equation (TR4) on the radial functions
+becomes an equation for their second ordinary
+derivatives with the same central differential
+operator on the right, with opposite sign
+on the two kinds of radius. This follows by
+differentiating $u/r$ using the three-dimensional
+radial Laplacian. In particular the first
+two Taylor coefficients determine the series.
+
+We give the boundary calculation. Off the
+vertex of the split cone the flat radial
+operator in $q$ is $4q\partial_q^2+6\partial_q$.
+The locally integrable extensions of the
+half-power terms introduce no delta here.
+For instance $q_+^{-1/2}$ satisfies its
+Euler equation by integration and the
+operator is $\partial_q(4q\partial_q+2)$.
+Higher half powers give locally integrable
+terms. A jump of the constant term contributes
+twice that jump times delta. A correction
+supported on the smooth cone would have a
+highest delta derivative of order $k$. Its
+image has term $(-4k-2)\delta^{(k+1)}$
+times the same coefficient, impossible.
+For this calculation use the coordinate $q$
+and local orbit coordinates. Invariance makes
+all coefficients independent of the orbit
+coordinates on the submersion chart, so this
+radial formula holds also on cone-supported
+terms. Thus
+\[
+                        u'(0)=v_+'(0)=v_-'(0).
+\]
+At the vertex there is one more condition,
+\[
+                         v_+(0)+v_-(0)=0 .                  \tag{TR5}
+\]
+Indeed the three inverse-radius terms are
+locally integrable in three dimensions. The
+image of their sum under the wave operator
+is supported at the vertex and homogeneous
+of degree $-3$, hence a multiple of delta.
+To compute it integrate first in the $x,y$
+plane with a radial cutoff equal to one near
+zero. For $|z|$ small the spacelike term gives
+a smooth function of $z$, by the substitution
+$r^2=x^2+y^2-z^2$. Each timelike term contributes
+$2\pi |z|$ on its side. Derivatives of the
+cutoff away from zero give smooth terms here.
+The second $z$ derivative therefore gives
+exactly the sum in (TR5) times a common nonzero
+constant. Terms of order zero or higher in
+the radial expansion cannot add a vertex
+coefficient. Against a fixed test rescaled
+to a ball of radius $\epsilon$, the bounded
+remainder with two derivatives on the test
+is $O(\epsilon)$ and the locally integrable
+terms without those derivatives tend to zero.
+A vertex correction of highest order $k$
+would contribute order $k+2$ by multiplying
+its nonzero top polynomial by the quadratic
+symbol, so is impossible. In compact signature
+the same argument with the ordinary Laplacian
+gives $u(0)=0$ by the flux of $1/r$ through a
+small sphere, equal to $-4\pi$ for outward
+normal. All these tests can first be paired
+with arbitrary central test functions.
+
+It follows that multiplication by the analytic
+Weyl denominator gives analytic continuation
+across an imaginary wall. In the split
+three-dimensional case the two signed timelike
+numerators match because $v_+(t)$ and $-v_-(-t)$
+have identical initial data. In the compact
+case the numerator is odd. If restriction to
+the more compact Cartan is zero, then $u'(0)=0$
+on the split side. Its series is even, so
+multiplication by the denominator and by the
+sign of the real root coordinate extends the
+numerator analytically across the real wall.
+Other factors in these assertions are nonzero
+analytic units, as seen from $D/j$ above.
+The equations apply to linear combinations at
+the same infinitesimal character. In particular
+they can be used on successive kernels of
+restriction, starting with Cartans of greatest
+compact dimension.
