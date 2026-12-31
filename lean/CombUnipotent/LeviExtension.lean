@@ -1477,3 +1477,6 @@ import CombUnipotent.LeviExtension.WindowSampleDual
 import CombUnipotent.LeviExtension.WindowSampleValue
 import CombUnipotent.LeviExtension.WindowSampleEntry
 import CombUnipotent.LeviExtension.WindowSampleBasis
+import CombUnipotent.LeviExtension.WindowKernelLinear
+import CombUnipotent.LeviExtension.WindowKernelEntry
+import CombUnipotent.LeviExtension.WindowKernelIdentity

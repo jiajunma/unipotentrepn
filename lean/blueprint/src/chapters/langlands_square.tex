@@ -364,3 +364,14 @@ projections and the trace comparison on the specified standard modules.
   \leanok
   Evaluation at each point defines a linear form on the finite dimensional space $W$ of functions. Choose a basis of the span of the evaluations from their values and extend each coordinate to the whole dual space. By finite dimensional reflexivity each extended coordinate is evaluation on some $b_i\in W$. Evaluating this expansion on $f\in W$ gives $f(g)=\sum_i f(a_i)b_i(g)$. The empty basis is allowed.
 \end{proof}
+
+\begin{lemma}[Averaging a finite sampling formula]
+  \label{lem:levi_window_kernel_identity}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.window_kernel_linear, BMSZ.Theory.LeviExtension.CompactBase.window_kernel_entry, BMSZ.Theory.LeviExtension.CompactBase.window_kernel_identity}
+  \leanok
+  Suppose $W$ is stable under left translation. For $M$ a linear functional taking constants to their value, define $R(f)=M(t\mapsto\sum_i f(ta_i)b_i(t^{-1}))$. Then $R(f)=f(1)$ for $f\in W$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a left translation invariant space $W$ with sample points $a_i$ and reconstruction vectors $b_i$, set $F(f,t)=\sum_i f(ta_i)b_i(t^{-1})$. This is linear in $f$. If $f\in W$, sample its left translate by $t$ at $t^{-1}$ to see that $F(f,t)=f(1)$. Applying a normalized mean $M$ in the variable $t$ gives a linear functional $R$ on functions which restricts to evaluation at the identity on $W$.
+\end{proof}
