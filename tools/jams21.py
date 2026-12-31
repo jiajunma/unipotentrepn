@@ -31,6 +31,7 @@ ROUTE = {
     "tailtests": "PT6",
     "polyhowe": "JH4",
     "paintednorm": "PI10",
+    "scalarimage": "RI11",
     "rallisbound": "RB16",
     "paintedcycle": "DC5",
     "goodcount": "GE5",
@@ -47,7 +48,7 @@ END = {
     "separation": r"\section{When the class basis is the simple basis}",
 }
 # These numbers also occur in prose references throughout the argument.
-NUMBERS = (8, 28, 41, 34, 35, 36, 40, 29, 31, 39, 32, 33, 3, 37, 6, 38, 30)
+NUMBERS = (8, 28, 41, 34, 35, 36, 40, 29, 31, 42, 39, 32, 33, 3, 37, 6, 38, 30)
 START = {"separation": r"\section{Traces on a separated real axis}"}
 CITE = re.compile(r"\\href\{" + re.escape(ATLAS) + r"\\#([^}]+)\}")
 TAG = re.compile(r"\\tag\{([^}]+)\}")
