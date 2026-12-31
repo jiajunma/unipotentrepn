@@ -405,6 +405,10 @@ The Lean status remains X.
 give the [generic order](../../../sheaf/dag/nodes/SommersGenericOrder.json)
 for every classical signed label and both halves in type D.
 
+[Restriction on complete isotropic flags](sommers/restriction.md)
+tracks [each stabilizer character](../../../sheaf/dag/nodes/SommersBitRestriction.json)
+through the strata of the first line, including the two flag components in even orthogonal type.
+
 For [#842](https://github.com/jiajunma/unipotentrepn/issues/842)
 the [column calculation](../../../sheaf/dag/nodes/SommersPrefixDefect.json)
 reduces equality of Sommers values to vanishing of prefix sums modulo two.
