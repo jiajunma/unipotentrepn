@@ -10343,3 +10343,14 @@ vacuum coordinate and its inverse.
   \leanok
   Over a coefficient algebra $B$, combine the grading element $a$ and the middle tensor $D$ as $t\otimes a+(1\otimes j)D$, where $j$ is the inclusion of the middle endomorphisms. Evaluation at a character $w$ sends the first term to $w(t)(1\otimes a)$ and commutes with the second linear map. On elementary tensors this follows from applying the two maps in different factors, and addition gives the formula for arbitrary tensors. At a complex point with middle value $1\otimes u$ the result is $1\otimes(w(t)a+j(u))$.
 \end{proof}
+
+\begin{lemma}[One tensor for both actions of a pencil]
+  \label{lem:levi_operator_pencil_representation}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.operator_pencil_representation}
+  \leanok
+  Given algebra maps from two complex function algebras $A,C$ to $B$, linear actions $T,S$ on $U,W$, a linear map $j:W\to U$, vectors $a,v$ of $U,W$ respectively and $t\in B$, there is a single tensor in $B\otimes U$ giving the evaluated action of $T$ on the sum of the time term and the lifted action of $S$ on $v$ at every field character.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Given maps $i$ and $p$ from the two function algebras to a common coefficient algebra $B$, first apply the universal operator construction to the second action and $1\otimes v$. Add the grading tensor $t\otimes a$ to the image of that tensor under the inclusion $j$. Apply the universal operator construction to this sum and the first action. At any character the two evaluation formulas compose, since scalar extension commutes with $j$ and carries $t\otimes a$ to the corresponding multiple of $1\otimes a$. Thus the output is the whole geometric pencil and all coordinates use one character.
+\end{proof}
