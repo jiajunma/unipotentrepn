@@ -11940,3 +11940,14 @@ vacuum coordinate and its inverse.
   \leanok
   Retain the signed values of a typed diagram while matching the length of a diagram with the same number of rows of every length. If the latter is empty, all the former's values have two zero components. Otherwise compare tails by the successor identity. Prepend the old signed head after the inductive step. The leading column agrees because the head totals and the tail row counts agree. The new list agrees pointwise even when some final pairs vanish.
 \end{proof}
+
+\begin{lemma}[The inverse signed sequence with its row condition]
+  \label{lem:levi_pencil_induced_pair}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_induced_sign, BMSZ.Theory.LeviExtension.Effective.pencil_induced_entry, BMSZ.Theory.LeviExtension.Effective.pencil_induced_pair}
+  \leanok
+  Delete the first two target pairs and augment the remaining head by the original head in the ordinary case and by zero otherwise. The result is typed whenever the target is typed. Its values are those of the target shifted by two with exactly this correction at index zero. Entry totals depend only on the padded column list.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Start from the target and delete its first two pairs. Restore the original first pair at the new head in the ordinary case, and add zero in the exceptional case. This preserves typing because the row conditions alternate with period two. At degree zero apply the head formula for augmentation. At positive degrees the rest of the list is unchanged. Finally the size of each signed entry is the difference of two consecutive columns, so it depends only on the shape with zeros appended.
+\end{proof}

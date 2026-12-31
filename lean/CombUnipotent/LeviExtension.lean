@@ -1886,3 +1886,6 @@ import CombUnipotent.LeviExtension.PencilBranchFormula
 import CombUnipotent.LeviExtension.PencilInducedZero
 import CombUnipotent.LeviExtension.PencilInducedRight
 import CombUnipotent.LeviExtension.PencilInducedLeft
+import CombUnipotent.LeviExtension.PencilInducedSign
+import CombUnipotent.LeviExtension.PencilInducedEntry
+import CombUnipotent.LeviExtension.PencilInducedPair
