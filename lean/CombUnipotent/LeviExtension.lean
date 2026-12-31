@@ -1704,3 +1704,6 @@ import CombUnipotent.LeviExtension.PencilWittResidual
 import CombUnipotent.LeviExtension.PencilWittSkew
 import CombUnipotent.LeviExtension.PencilWittSign
 import CombUnipotent.LeviExtension.PencilWittLift
+import CombUnipotent.LeviExtension.PencilWittScaling
+import CombUnipotent.LeviExtension.PencilWittEquation
+import CombUnipotent.LeviExtension.PencilWittEvaluation
