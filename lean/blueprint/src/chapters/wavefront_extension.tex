@@ -11782,3 +11782,14 @@ vacuum coordinate and its inverse.
   \leanok
   For an arbitrary row change the value at index two is the old head minus the removed pair. The admissibility inequality permits componentwise addition of that pair without truncation. Every higher index shifts by exactly two, since the remaining tail is copied unchanged. Consequently recovery of all signed values only requires determining the removed pair at zero.
 \end{proof}
+
+\begin{lemma}[Recovery of the source from a doubled term]
+  \label{lem:levi_pencil_limit_normalized}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_limit_diagonal, BMSZ.Theory.LeviExtension.Effective.pencil_limit_projection, BMSZ.Theory.LeviExtension.Effective.pencil_limit_normalized}
+  \leanok
+  At a permitted term with the good doubling alternatives for the height, the signed value at index $n$ in the source equals the target value at $n+2$ plus the target head exactly when $n=0$ and the exception is absent.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Under the doubled gap alternative the removed pair is the initial output pair in the ordinary case and zero in the exceptional case. This follows by separating the two possible orders of the heights. In degree zero add that pair to the third pair of the output. The removed pair is bounded by the input head because the choice is permitted. In positive degrees the input is copied directly at a shift of two. We obtain the original signed values in every degree.
+\end{proof}
