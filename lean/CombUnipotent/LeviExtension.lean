@@ -1840,3 +1840,6 @@ import CombUnipotent.LeviExtension.PencilLimitSign
 import CombUnipotent.LeviExtension.PencilLimitDimension
 import CombUnipotent.LeviExtension.PencilLimitAmbient
 import CombUnipotent.LeviExtension.PencilLimitDeformation
+import CombUnipotent.LeviExtension.PencilLimitZero
+import CombUnipotent.LeviExtension.PencilLimitIdentity
+import CombUnipotent.LeviExtension.PencilLimitRight
