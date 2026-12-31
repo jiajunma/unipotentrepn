@@ -1555,3 +1555,7 @@ import CombUnipotent.LeviExtension.PencilShortSplit
 import CombUnipotent.LeviExtension.PencilShortAmbient
 import CombUnipotent.LeviExtension.PencilShortRank
 import CombUnipotent.LeviExtension.PencilShortModel
+import CombUnipotent.LeviExtension.PencilShortLeft
+import CombUnipotent.LeviExtension.PencilShortRight
+import CombUnipotent.LeviExtension.PencilShortSeparation
+import CombUnipotent.LeviExtension.PencilShortTangent
