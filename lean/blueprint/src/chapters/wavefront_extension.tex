@@ -11628,3 +11628,14 @@ vacuum coordinate and its inverse.
   \leanok
   A positive-index row contributes to residual length $n+1$ precisely when its original length was $n+3$. The row at zero contributes only at $n=0$ in the ordinary case. These contributions are disjoint. Adding the weights gives the shifted multiplicity plus this one possible correction.
 \end{proof}
+
+\begin{lemma}[Primitive multiplicities and columns of the realized operator]
+  \label{lem:levi_pencil_fibre_basis}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_fibre_model, BMSZ.Theory.LeviExtension.Effective.pencil_fibre_sign, BMSZ.Theory.LeviExtension.Effective.pencil_fibre_basis}
+  \leanok
+  In a graded sum of shifted rows the primitive dimension at grade $a$ and degree $n$ equals $\sum_{w_i=n+1}\dim M_i(a)$. For a skew odd realization its column $n$ equals $\sum_{w_i>n}\dim M_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Subtract consecutive endpoint dimensions by the dimension formula for their subquotient. The weight of every length greater than $n+1$ cancels. Precisely the rows of length $n+1$ remain. To count unsigned columns, add the two sign contributions on each surviving row. Their sum is the whole primitive dimension because the grading is an involution. This computes the column using the actual negative Cartan operator.
+\end{proof}
