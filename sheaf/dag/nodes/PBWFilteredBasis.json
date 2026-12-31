@@ -1,0 +1,43 @@
+{
+  "id": "PBWFilteredBasis",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_detector.tex",
+  "statement": "Ordered PBW monomials form a basis for the enveloping algebra, symmetrization lifts equivariant symbols, and finite filtered module presentations have finite kernels.",
+  "stmt_deps": [
+    "ComplexLieModule"
+  ],
+  "proof_deps": [
+    "ACFA2"
+  ],
+  "bmsz": {
+    "scope": "Complex reductive Lie algebras and real groups in Harish-Chandra’s class with all compact components.",
+    "issue": 41,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_detector.tex"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/src/chapters/written_detector.tex, resegmented for the written graph.",
+  "proof": [
+    {
+      "text": "Use the filtration by number of Lie letters. Ordered\nmonomials form a basis of $U$. Indeed swap inverted adjacent\nletters, adding the bracket term. Length and then inversion\nnumber decrease. Two disjoint swaps commute as expansions.\nAt an overlap $x>y>z$ the differences after sorting the\nthree original letters are\n\\[\n [y,z]x+y[x,z]+[x,y]z-z[x,y]-[x,z]y-x[y,z].\n\\]\nTheir reduction in the shorter lengths is Jacobi, also\ninside any surrounding word. Induction on the two decreasing\nindices now makes the reduced linear combination independent\nof the first swap, so reduction kills every defining\nrelation with arbitrary surrounding words. This proves\nindependence and identifies the associated graded with\n$S(\\mathfrak g)$. Symmetrization, averaging over all\npermutations of a monomial, lifts symbols equivariantly\nfor derivations from the Lie action and for automorphisms.\nThe polynomial ring is Noetherian by FA2. A filtered\nsubmodule of a finite filtered free module is generated\nby lifts of homogeneous generators of its graded submodule,\nby subtracting the top and descending. Thus submodules of\nfinite $U$-modules are finite.",
+      "uses": [
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

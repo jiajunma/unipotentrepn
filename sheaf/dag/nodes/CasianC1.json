@@ -1,0 +1,72 @@
+{
+  "id": "CasianC1",
+  "kind": "statement",
+  "source": "Counting v4 pp. 33–34, C-4.11, C1",
+  "statement": "The alternating derived map γ_G of C-4.11 is well defined and linear over R(g,Q). It takes K_I into the sum of the Cartan K_I for every two-sided ideal and preserves generalized central blocks.",
+  "stmt_deps": [
+    "CasianEulerMap"
+  ],
+  "proof_deps": [
+    "CasianF1",
+    "CasianF2",
+    "CasianF3",
+    "CasianF4",
+    "RealPairPolar",
+    "CasianT1",
+    "CasianT2",
+    "CasianT3",
+    "CasianT4"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4, C-4.11, complexified Grothendieck groups. Real group in Harish-Chandra’s class, the given maximal compact and all covering kernels. Use the specified map ι and Qι for tensors.",
+    "issue": 740,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/README.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=33"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct proof via exterior chains, flag charts and polynomial coefficients. lean/blueprint/papers/casian/README.md §C1",
+  "proof": [
+    {
+      "text": "Let $G$ be any real group in Harish-Chandra's class in Counting §4,\nwith the specified $K,\\iota,Q=Q_\\iota$. Use admissible finitely\ngenerated $(\\mathfrak g,K)$-modules, with the whole compact action,\nand complexified Grothendieck groups. Choose representatives\n$H_i$ of the real Cartans and arbitrary Borels $\\mathfrak b_i$\nabove them. In the target use finitely generated\n$(\\mathfrak g,H_i)$-modules that are unions of finite Borel modules.\nFor $I$ any two-sided ideal of $U(\\mathfrak g)$ use the image of\nthe Grothendieck group of objects killed by $I$ on either side.\n\nThere is an injective $R(\\mathfrak g,Q)$-linear map\n$$\n \\gamma_G: K(G)\\longrightarrow\\bigoplus_i K(\\mathfrak g,H_i,\\mathfrak b_i),\n \\quad [X]\\longmapsto\n           \\left(\\sum_q(-1)^q[D_i^q X]\\right)_i ,\n \\qquad\n \\gamma_G K_I(G)\\subseteq\\bigoplus_i K_I(\\mathfrak g,H_i,\\mathfrak b_i).\n$$\nHere $D_i^q$ denotes the right derived functor of\n$\\mathfrak n_i$-power torsion on all Lie modules, where\n$\\mathfrak n_i$ is the nilradical of the derived Borel.\nThis is the Euler map in the proof of 4.11.",
+      "uses": [
+        "CasianF1",
+        "CasianF2",
+        "CasianF3",
+        "CasianF4",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use F1–F4 to move each real Cartan to one stable under\nthe given Cartan involution, carrying its Borel too. The real Cartan\nlist is finite. Indeed there are finitely many complex compact\norbits on the flag variety by F3. Two stable Cartans in the same\nBorel are conjugate by a unique unipotent element in its radical,\nfixed by $\\theta$ when both Cartans are $\\theta$-stable. In fact the element\nalso lies in the transformed radical by the common-Cartan computation\nof F2, applied to the Borel and its transform. This element lifts to\n$J$ by F4. If an element of $J$ carries two real stable Cartans to\none another, its adjoint block and the adjoint of that block carry\nthem in opposite directions, using $\\tau$-stability. Its positive\npolar part therefore fixes the first pointwise by the finite\nnormalizer quotient. The compact part carries one to the other.\nThis proves finiteness and allows a finite direct sum.\n\nUse the polynomial model T1–T4 on each of these\nCartans. Its terms have zero cohomology outside the finite range,\nand the cohomologies lie in the specified target category by T3.\nThe cochain functors are exact and the long sequence is equivariant\nfor the displayed actions, so the alternating sum is additive.\nBy T4 it commutes with every allowed tensor, hence is linear over\nthe representation ring. By T2 every single term on a module killed\nby $I$ is killed by $I$, proving (4.15). This also preserves the\ngeneralized infinitesimal-character subspaces by taking central\npowers for $I$.",
+      "uses": [
+        "CasianT1",
+        "CasianT2",
+        "CasianT3",
+        "CasianT4",
+        "CasianF2",
+        "CasianF4",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

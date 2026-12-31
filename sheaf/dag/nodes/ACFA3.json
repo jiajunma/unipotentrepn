@@ -1,0 +1,67 @@
+{
+  "id": "ACFA3",
+  "kind": "statement",
+  "source": "AC companion FA3",
+  "statement": "For a finite type complex algebra, closed point tests give radical containment, uniform powers on finite generators, finite principal covers and length tests at minimal primes.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "ACFA1",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "scope": "Commutative algebra and finite matrix preliminaries of the AC companion, with the stated base rings.",
+    "issue": 336,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/elementary-steps.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/ac/elementary-steps.md, resegmented for the written graph.",
+  "proof": [
+    {
+      "text": "A field $L$ generated as a complex algebra by finitely many elements is $\\mathbf C$. Indeed, the countable list of monomials spans it. If $x$ were transcendental then the elements $1/(x-a)$ for $a\\in\\mathbf C$ would be linearly independent. Clear a finite list of denominators, regard the result as a polynomial identity and evaluate at each of the distinct $a$. This contradicts countable spanning, since each finite initial span contains only finitely many members of an independent family. Here uncountability follows already by choosing a ternary expansion in the digits $0,2$ differing from the $j$th proposed expansion in place $j$. All elements of $L$ are therefore algebraic, so FA1 gives the assertion.",
+      "uses": [
+        "ACFA1",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Thus any proper ideal of a finitely generated complex algebra has a complex zero by taking a maximal ideal containing it. If $f$ vanishes at all the zeros of $I$, then $(R/I)[u]/(uf-1)$ has no point and is zero. This ring consists of fractions with powers of $f$ as denominators, so $f^d\\in I$ for some $d$. Conversely such a power implies vanishing. If a finite ideal $J=(f_1,\\ldots,f_r)$ vanishes on the support of a finite module $N$, choose positive powers $f_i^{d_i}$ killing $N$. Products of $1+\\sum_i(d_i-1)$ factors from $J$ then kill $N$ by expansion. This is the common power used in CF1, B4 and S1. The argument also proves the closed-image test for a projective incidence in G2. A homogeneous ideal whose affine zeros lie at the origin contains a power of the ideal of the coordinates. In a fixed such degree all monomials therefore lie in the span of homogeneous multiples of the generators.",
+      "uses": [
+        "ACFA1",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Every closed set in affine space is a finite union of irreducible closed sets. Otherwise choose a minimal counterexample by the ascending chain condition on its vanishing ideal. It is reducible and both proper closed parts have finite decompositions. Irreducibility means precisely that the radical ideal is prime, by considering products of functions. Removing redundant pieces gives the minimal primes. Every open cover has a finite subcover by the same descending closed set argument applied to the complements of finite unions. On a reduced affine chart, vanishing at all points means zero by the power test. The same test applies on any principal open by adjoining an inverse. If principal opens $D(f_i)$ cover, then any list of positive powers of their defining functions generates the unit ideal by the point test. This supplies the gluing and denominator arguments on these charts.",
+      "uses": [
+        "ACFA1",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At a minimal prime of a reduced bound, localization of the reduced ring is a field. One can remove the other components by inverting one element outside that prime vanishing on all the others, by multiplying separating elements. The remaining domain localized at zero is its fraction field. For a finite module at that prime supported on the bound, a power of the maximal ideal kills it. Its successive layers are finite-dimensional vector spaces over the residue field. Any two finite filtrations by such layers have the same sum of dimensions by the intersection refinement in B4, so this is the local length and is additive. These statements justify using **one** component in B5 even for a disconnected group.",
+      "uses": [
+        "ACFA1",
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

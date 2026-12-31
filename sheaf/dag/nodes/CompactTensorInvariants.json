@@ -1,0 +1,59 @@
+{
+  "id": "CompactTensorInvariants",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_detector.tex",
+  "statement": "Finite-dimensional covariants of polynomial functions are finite over invariants for compact groups. The algebra of adjoint-invariant operators (FT1) is finite over the enveloping centre.",
+  "stmt_deps": [
+    "RealPairSetting"
+  ],
+  "proof_deps": [
+    "ACFA2",
+    "ReductiveCompactForm",
+    "RealPairPolar",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "scope": "Complex reductive Lie algebras and real groups in Harish-Chandra’s class with all compact components.",
+    "issue": 41,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_detector.tex"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/src/chapters/written_detector.tex, resegmented for the written graph.",
+  "proof": [
+    {
+      "text": "If a compact group acts linearly on a polynomial ring $R$\nand on a finite space $E$, then\n$(R\\otimes E)^K$ is finite over $R^K$. Choose finitely\nmany homogeneous invariant vectors generating the\n$R$-span of all invariant vectors, using Noetherianity\nand homogeneous components. Write an invariant as their\ncombination and average the coefficients in their finite\ndegree spaces. The same argument on the ideal generated\nby homogeneous positive degree invariants, then induction\non degree of coefficients, proves finite algebra generation\nof $R^K$. These arguments also work for the adjoint Lie\naction on the polynomial and tensor spaces of chapter 24,\nsince the connected compact automorphism group there has\nthe same invariants. Invariance under a connected group is\ntested by the differential because exponentials generate it.",
+      "uses": [
+        "ACFA2",
+        "ReductiveCompactForm",
+        "RealPairPolar",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Put $Z=Z(U)$, $\\mathfrak s=[\\mathfrak g,\\mathfrak g]$,\nand let $V=\\mathfrak s$ with adjoint action. Then\n\\[\n \\mathcal D=(U\\otimes\\operatorname{End}(V^*))^{\\mathfrak g}\n                    \\quad\\text{is finite over }Z.           \\tag{FT1}\n\\]\nIndeed the graded invariants for $U$ are precisely the\nsymbols $S(\\mathfrak g)^{\\mathfrak g}$, since each has\na central symmetrized lift. The identical argument lifts\ntensor invariants by symmetrizing the first factor.\nApply the polynomial argument, lift its module generators\nand descend degree. In particular every $T\\in\\mathcal D$\nsatisfies a monic equation over $Z$. On a generating\ncolumn express multiplication by $T$ by a matrix over\n$Z$ and multiply by the adjugate of the formal difference\nwith a scalar variable. Substitution of the commuting\noperator of left multiplication shows its characteristic\npolynomial kills all generators, hence kills $1$.\nNo freeness over the centre is required.",
+      "uses": [
+        "ACFA2",
+        "ReductiveCompactForm",
+        "RealPairPolar",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

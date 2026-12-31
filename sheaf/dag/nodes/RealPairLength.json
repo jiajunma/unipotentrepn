@@ -1,0 +1,92 @@
+{
+  "id": "RealPairLength",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_detector.tex",
+  "statement": "Every admissible finitely generated pair in the setting of Counting §4 has finite length, with finitely many compact types detecting every strict inclusion in a fixed block.",
+  "stmt_deps": [
+    "RealPairSetting"
+  ],
+  "proof_deps": [
+    "RealPairPolar",
+    "CompactTensorInvariants",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "scope": "Complex reductive Lie algebras and real groups in Harish-Chandra’s class with all compact components.",
+    "issue": 41,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_detector.tex"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/src/chapters/written_detector.tex, resegmented for the written graph.",
+  "proof": [
+    {
+      "text": "Retain the group of chapters 24--25. A pair module $M$ here\nhas a compatible action of $U=U(\\mathfrak g)$ and of the\nfull $K$, with compact differential equal to the given Lie\naction there. The compact action is locally finite, smooth on\nfinite spans and admissible (finite multiplicities). We\nrequire finite generation over $U$. These are the\nHarish-Chandra modules for Counting, Section 4 and \\#41.\nSmoothness on a finite span follows also from the scalar\nformulation by extending its coordinate functionals to $M$.\nAn abstract simple compact test mapping nontrivially into\n$M$ embeds in a finite smooth span, so arbitrary abstract\ntests as in the Lean admissibility field give the same\nrequirement.\n\nWe prove finite length and finiteness of the number of\nsimples of each infinitesimal character. The two assertions\nrequire different uniformities. We obtain a finite list of\ncompact types, depending only on the character, meeting every\nnonzero subquotient in that block. To bound the number of\nsimples we also need finite multiplicities for a universal\nobject.",
+      "uses": [
+        "RealPairPolar",
+        "CompactTensorInvariants",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take the sum $E_0$ of the full isotypes containing a\nfinite list of generators of $M$. It is finite dimensional\nby admissibility. It is $Z$-stable by innerness on every\ncomponent. Thus the action of $Z$ on $M$ has finite\ndimensional image, since any kernel on $E_0$ kills $M$.\nDecompose $E_0$ into simultaneous generalized eigenspaces\nof a basis of this commutative image by successively\nfactoring minimal polynomials. The projections are polynomials\nin these operators by relatively prime factors, and act\non $M$ with the same identities. In each part the operators\nare a character $\\chi$ plus commuting strictly triangular\nmatrices on the generators (use common eigenvectors on\nsuccessive quotients). Thus a common power of\n$\\mathfrak m_\\chi=\\ker\\chi$ kills the entire part, including\nall mixed products. Conversely vector-dependent powers\nas in the generalized character condition become uniform on\na finite set of generators. On a simple pair exactly one\ncharacter acts, with no nilpotent part by the filtration\nby powers. All these decompositions are exact by the\nsame projections on a middle term.",
+      "uses": [
+        "RealPairPolar",
+        "CompactTensorInvariants",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Assume first $n=\\dim V>0$. On the semisimple real part\nuse the trace form in $V$, which is exactly $B$. Let\n$a_i$ be an orthonormal basis for $-B$ on $\\mathfrak k_s$,\nand $b_j$ orthonormal for $B$ on $\\mathfrak p_s$. Write\nthe same letters for their matrices on $V$ and $D$ for\nthe action on the current module. On $\\operatorname{Hom}(V,M)$\nwith diagonal action put\n\\[\n Tf=\\sum_iD(a_i)f a_i-\\sum_jD(b_j)f b_j,\\qquad\n Lf=\\sum_iD(a_i)f a_i .\n\\]\nThe first expression represents an element of (FT1).\nThe contraction is the inverse tensor of $-B$ and the\nright matrix composition becomes the transposed matrix\non $V^*$. Invariance follows from the trace identity\nfor brackets, as in CLF1. Both operators commute with\n$K$ and $2L=T+RTR$ where $R$ is right composition by\nthe complexified $\\theta$ of (PG3) on $V$. This\ninvolution commutes with $K$ and changes the sign of\nthe $b_j$ terms.\n\nTake a fixed monic equation in (FT1), evaluate its\ncoefficients at $\\chi$, and let $b$ bound the moduli of\nthe resulting roots. On a generalized $\\chi$ module\nthe specialized polynomial in $T$ lands in\n$\\mathfrak m_\\chi M\\otimes V^*$, so a power kills the\ntensor. The \\emph{same} $b$ works on every such module\nand every subquotient, with arbitrary exponent. This\nis the uniformity needed beyond the argument for a\nsingle module in CLF1.",
+      "uses": [
+        "RealPairPolar",
+        "CompactTensorInvariants",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is the compact estimate of CLF2 with all the\nconstants in this setting. Work on a nonzero subquotient\n$Y$ at $\\chi$. Complete reducibility on finite spans\ngives an algebraic direct sum of simple compact modules\n(take a maximal independent sum and split on a finite\nspan if it misses a vector). Choose invariant Hermitian\nmetrics there, with the summands mutually orthogonal.\nFor each compact representation $D$ write\n$C=-\\sum_i D(a_i)^2$. It commutes with $K$ and is\nnonnegative. Write $c$ for the infimum of its scalars\nin $Y$. For the diagonal action on the tensor we have\n\\[\n       C_{\\rm diag} f=C_Y f+f C_V+2Lf.                       \\tag{FT2}\n\\]\nEach full isotype there is finite, since evaluation\nidentifies its multiplicity space with the maps from\nthe type tensored with $V$ into $Y$. On that full space\nthe trace of $L$ equals the trace of $T$ by the involution.\nThe latter has real part at least minus $b$ times the\ndimension, by triangularization. Hence the scalar of\n$C_{\\rm diag}$ on each isotype is at least $c-2b$ by\n(FT2). This yields the operator inequality on the\nalgebraic sum with the Hilbert--Schmidt norms.",
+      "uses": [
+        "RealPairPolar",
+        "CompactTensorInvariants",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Select a simple compact summand $U_0\\subset Y$ with\n$C_Y$ scalar $\\lambda<c+1$. On\n$\\operatorname{Hom}(V,U_0)$ the eigenvalues $\\mu$ of\nthe self-adjoint $L$ satisfy\n\\[\n       -B_0\\le\\mu\\le\\sqrt{h\\lambda},\\qquad\n       h=\\|C_V\\|,\\qquad B_0=(1+h+2b)/2 .\n\\]\nThe lower bound follows from (FT2). For the upper one\nmove a skew-adjoint letter to the other argument and\napply Cauchy--Schwarz to the lists $D(a_i)f$ and $f a_i$,\nwhose sums of squared norms are $\\lambda\\|f\\|^2$ and\nat most $h\\|f\\|^2$. On this smaller space $T$ need\nnot act. But $\\operatorname{tr}a_i=0$ by perfection\nand $\\operatorname{tr}(a_i a_j)=-\\delta_{ij}$, so\ntracing the two tensor powers $L,L^2$ by matrix units\ngives\n\\[\n          \\sum\\mu=0,\\qquad\n          \\sum\\mu^2=\\lambda\\dim U_0 .\n\\]\nSum $(\\mu+B_0)(\\sqrt{h\\lambda}-\\mu)\\ge0$ to get\n$\\lambda\\le n B_0\\sqrt{h\\lambda}$, hence\n$\\lambda\\le n^2 B_0^2h$, including zero. Thus all\ncompact semisimple-part letters $a_i$ have bounded\nnorm on this single type. On $\\mathfrak z_c$ every\nletter acts there by the specified scalar of $\\chi$,\nsince it commutes with $K$ and has the indicated\ngeneralized eigenvalue. If $V=0$ only this last test\nis needed, on any simple compact summand.",
+      "uses": [
+        "RealPairPolar",
+        "CompactTensorInvariants",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The final assertion of chapter 25 gives a finite\nlist $\\Delta_\\chi$ of types with these bounds. Every\nnonzero subquotient has one of them. Compact projections\nare exact on locally finite modules, by lifting finitely\nmany vectors to finite spans and splitting. In the\nterminology of CLF3 the detector for $M$ is\n\\[\n          \\bigoplus_{\\chi\\text{ in }M}\n          \\bigoplus_{\\delta\\in\\Delta_\\chi} P_\\delta M_\\chi .\n                                                               \\tag{FT3}\n\\]\nHere $M_\\chi$ is the generalized summand. Every strict\ninclusion of submodules increases the dimension of the\nintersection with (FT3). Refining the pair $0\\subset M$\nuntil there is no proper intermediate pair submodule\ntherefore terminates, with the empty series for zero.\nThe subquotients satisfy the original module requirements\nby filtered finite generation and compact splitting,\nand the differential condition passes to quotients\non finite spans.",
+      "uses": [
+        "RealPairPolar",
+        "CompactTensorInvariants",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "CasianD3",
+  "kind": "statement",
+  "source": "Counting v4 pp. 33–34, C-4.11, D3",
+  "statement": "Simultaneous vanishing of all point tests at orbit representatives implies vanishing of a finite complex linear combination of subquotients of finite sums of the M_i(X) in their exact Grothendieck group.",
+  "stmt_deps": [
+    "CasianFlagTest"
+  ],
+  "proof_deps": [
+    "CasianD1",
+    "CasianD2",
+    "CasianP1",
+    "ACFA2",
+    "CasianP5",
+    "CasianF3"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4, C-4.11, complexified Grothendieck groups. Real group in Harish-Chandra’s class, the given maximal compact and all covering kernels. Use the specified map ι and Qι for tensors.",
+    "issue": 740,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/detection.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct proof via exterior chains, flag charts and polynomial coefficients. lean/blueprint/papers/casian/detection.md §D3",
+  "proof": [
+    {
+      "text": "Suppose a finite complex linear combination of the modules under\nconsideration has all tests $e_y$ zero at the representatives of F3.\nChoose an open orbit in the union of their supports and let $U$\nexclude the remaining closed part. Modules missing this orbit already\nhave smaller support. On $U$ the other modules have the filtrations\nof D2. By (D2) their virtual multiplicities at every fibre label are\nzero, since the sign and determinant are common to this orbit.\n\nThese filtrations lift by taking inverse images of subsheaves under\nrestriction. More explicitly, take the kernel of the map from the\noriginal module to the direct image of the quotient on $U$. This\nis a quasi-coherent submodule, as the direct image for this open\nimmersion is computed on an affine chart by the equalizer on a finite\nprincipal cover of its intersection with $U$, and this commutes\nwith localization. It is a coherent $\\mathcal D$-submodule by P1,\nequivariant by construction, and has the required restriction.\nAny initial kernel and final discrepancy are supported in the\nremaining closed part. If two lifted factors are isomorphic on $U$,\nlift the graph of that isomorphism in their direct sum by the same\nconstruction. Projection to each factor has kernel and cokernel on\nthe remaining closed part. Thus their classes differ by classes\nsupported there. This works with complex coefficients by choosing\none lift per occurring label and collecting coefficients. All new\nmodules remain subquotients of finite direct sums with their induced\nfiltrations.",
+      "uses": [
+        "CasianD1",
+        "CasianD2",
+        "CasianP1",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Additivity preserves vanishing of all tests for the remaining sum.\nInduct on the finite number of orbits, using F3. With empty support\nthe modules are zero. This proves that vanishing of all tests implies\nvanishing of the virtual class in the Grothendieck group of this\nsubcategory, with the relations of its short exact sequences.",
+      "uses": [
+        "CasianP5",
+        "CasianF3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

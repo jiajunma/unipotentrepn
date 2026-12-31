@@ -1,0 +1,141 @@
+{
+  "id": "RealPairPolar",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_polar.tex",
+  "statement": "For the whole specified real group the polar decomposition G=K exp p₀ is unique, the involution respects components on the Lie algebra, a maximal real split subspace meets all K-orbits in p₀, and the full compact group admits the finite-type projections and approximations (PG4).",
+  "stmt_deps": [
+    "RealPairSetting"
+  ],
+  "proof_deps": [
+    "ReductiveCompactForm"
+  ],
+  "bmsz": {
+    "scope": "Complex reductive Lie algebras and real groups in Harish-Chandra’s class with all compact components.",
+    "issue": 41,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_polar.tex"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/src/chapters/written_polar.tex, resegmented for the written graph.",
+  "proof": [
+    {
+      "text": "Fix the real group in Counting, Section 4. We use four\nassumptions. Its complexified algebra is reductive, there\nare finitely many connected components, the commutator\nsubgroup of $G^0$ has finite centre, and every adjoint\naction is complex inner. We prove the geometric and compact\napproximation statements used for \\#41 and \\#42. In particular\nwe keep the compact subgroup specified in the question,\nincluding every component of its inverse image on a cover.\n\n\\section{From local coordinates to the semisimple subgroup}\n\nWrite $\\mathfrak g_0=\\mathfrak z_0\\oplus\\mathfrak s_0$ for\nthe real splitting from chapter 24, and $\\mathfrak g$ for\nits complexification. Innerness implies that every component\nacts trivially on $\\mathfrak z_0$ and on the centre of\n$U(\\mathfrak g)$ by differentiating conjugation by each\ninner exponential. In particular $Z=\\exp\\mathfrak z_0$\nis central. We recall a local coordinate argument to make\nclear the Lie group comparisons in use.",
+      "uses": [
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In a chart, a derivation at the identity depends just on\nthe first differential. A function vanishing near the\nidentity can be multiplied by a cutoff equal to one there\nand supported in the vanishing region. Apply the product\nrule. On a smaller ball express a smooth function minus its\nconstant by the sum of coordinate functions times the\nintegrals of its partial derivatives along radial segments,\nthen extend by cutoff. This identifies the derivations\nwith the tangent vectors, and translation identifies them\nwith invariant fields, preserving brackets. Their integral\ncurves through $1$ are the one-parameter groups by local\nuniqueness and translation, and extend by multiplication.\nIn local coordinates existence and uniqueness follow by\niterating the integral equation on a closed ball for time\nsmall enough that the derivative bound times the time is\nless than one, then differentiating the equation in the\ninitial data and parameters. The exponential has differential\nthe identity at zero, so gives a local chart. For clarity,\nlocal inversion here and below follows after normalizing\nthe derivative to one by solving $x=y-(f(x)-x)$ on a\nsmaller ball by the same contraction. Differentiation gives\nsmoothness. For analytic data extend the iteration to a\nsmall complex ball with uniform contraction, giving\nanalyticity by uniform convergence there.",
+      "uses": [
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In left coordinates its differential at $X$ is\n\\[\n          L_X Y=\\int_0^1 e^{-t\\operatorname{ad}X}Y\\,dt .\n\\]\nIndeed the left logarithmic derivative in the variation\ndirection of $\\exp(t(X+sY))$ at $s=0$ satisfies\n$V'=Y-[X,V]$, $V(0)=0$. This follows by differentiating\nthe two parameters in either order in the frame of\ninvariant fields, whose commutators give the bracket.\nThus the logarithm of $\\exp X\\exp(tY)$ satisfies\n$Z'=L_Z^{-1}Y$, $Z(0)=X$. For small $X,Y$ this gives\nanalytic multiplication, preserves any common Lie\nsubalgebra and has Taylor series given by formal exponential\nmultiplication. For the last assertion differentiate the\nexponential series in the completed enveloping algebra\nwith a formal scale on $X,Y$, multiply on the left by its\ninverse and obtain the same $L_Z$ and hence the same\nrecursion degree by degree. The formal series is used\nonly in positive scale degrees. Translation now gives\nan analytic atlas, including the other components.\nA smooth homomorphism respects the exponential by\nthe differential equation. A continuous homomorphism\nbetween Lie groups does as well for some linear\ndifferential. On each one-parameter subgroup take the\nlogarithm near zero and halve the parameter repeatedly.\nUniqueness of the small square root and density of\ndyadic multiples give $\\exp(tA)$, and products of\nexponentials of a basis are local coordinates by their\ndifferential.",
+      "uses": [
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $S$ be generated by $\\exp\\mathfrak s_0$. This is a\nnormal subgroup of $G$ and $G^0=ZS$ since the product\ncontains a neighbourhood and is connected. In particular\n$[G^0,G^0]\\subset S$. For the reverse inclusion the span\nof $(\\operatorname{Ad}(s)-1)X$ for $s\\in S$ and\n$X\\in\\mathfrak s_0$ is $\\mathfrak s_0$ by differentiation\nand perfection. Select a basis of these differences.\nMultiplying the corresponding\n$s\\exp(tX)s^{-1}\\exp(-tX)$ with independent parameters\ngives logarithms in $\\mathfrak s_0$ locally, by the\ncoordinate formula. Its differential is the selected\nbasis, proving that the commutators contain all small\nexponentials needed to generate $S$. Thus $Z(S)$ is\nfinite by hypothesis.",
+      "uses": [
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $A(g)$ for the adjoint action on $\\mathfrak s_0$.\nIn the real automorphism group the logarithm near one\nis a derivation. Indeed consider the action on bracket\ntensors. It maps a matrix exponential to the exponential\nof the differential, and for small operators\n$\\ker(e^D-1)=\\ker D$ by the convergent series. The\nconverse follows by exponentiating derivations. Chapter 24\ntherefore gives local coordinates $\\exp(\\operatorname{ad}X)$.\nHence $A(S)$ is the identity component and $A(G)$ is\na closed union of components. Over a small coordinate\nball at any point of $A(S)$ the inverse image in $S$\nconsists of the translates of the local exponential lift\nby the finite kernel $Z(S)$. This proves compactness over\ncompact sets by finitely many smaller closed balls. It also\nproves closedness of $S$ in $G$, by applying compactness to\nthe images of a convergent sequence with its limit.\n\n\\section{Split directions and polar coordinates}",
+      "uses": [
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The kernel of $\\exp$ on $\\mathfrak z_0$ is discrete and\nspans a subspace $\\mathfrak z_c$ on which the quotient\nis compact. Indeed mod the integral span of a maximal\nindependent subset the remaining lattice classes have\nrepresentatives in a bounded parallelepiped, hence are\nfinite. Choose a complementary $\\mathfrak z_a$. The\nprojection of $\\exp X\\cdot s$ to the $\\mathfrak z_a$\npart of $X$ is well defined because $Z\\cap S\\subset Z(S)$\nis finite. This gives a smooth homomorphism $b$ on $G^0$\nby the local coordinates. It is invariant under conjugation\nby $G$. Extend it to $G$ by choosing representatives $r_i$\nof the components and averaging $b(r_{g i}^{-1}g r_i)$\nover $i$. The permutation $i\\mapsto g i$ gives additivity\nby cancellation on products. On $G^0$ the formula returns\n$b$, and changing representatives cancels in the sum.\nTogether $(b,A)$ is proper on $G$. On $G^0$ bounded split\ncoordinates and compact adjoint image put the inverse\nimage of a compact set in a product of a compact central\nbox, a compact torus and a compact part of $S$. Use\nfinitely many translates on $G$.",
+      "uses": [
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the positive form of (CF1) on the real semisimple\nalgebra. For $a=A(g)$ its transpose is an automorphism,\nas are all real powers of $a^*a$. The logarithm of\n$(a^*a)^{1/2}$ is a self-adjoint derivation by\ndifferentiating the powers. Hence it is\n$\\operatorname{ad}X_s$ for a unique $X_s$ in\n$\\mathfrak p_s$ by chapter 24. Put\n\\[\n \\begin{split}\n K_1&=\\{g:b(g)=0,\\ A(g)^*A(g)=1\\},\\\\\n \\mathfrak k_0&=\\mathfrak z_c\\oplus\\mathfrak k_s,\\qquad\n \\mathfrak p_0=\\mathfrak z_a\\oplus\\mathfrak p_s .\n \\end{split}\n\\]\nThen $K_1$ is compact by properness. Near one its logarithms\nare precisely the small elements of $\\mathfrak k_0$, by\ntaking logarithms of orthogonal matrices. The factorization\n\\[\n        G=K_1\\exp\\mathfrak p_0,\\qquad\n        g=k\\exp X,\\quad X=b(g)+X_s                         \\tag{PG1}\n\\]\nis unique by the formula and its inverse is analytic.\nIndeed matrix logarithm on the positive cone is locally\ngiven by the series about a scalar matrix $c\\,1$ with\n$\\|1-P/c\\|<1$. In particular $K_1$ meets every component.",
+      "uses": [
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is the comparison with the given maximal compact.\nThe set $\\mathcal P$ of positive self-adjoint Lie\nautomorphisms is exactly $\\exp(\\operatorname{ad}\\mathfrak p_s)$\nby the powers argument. A compact subgroup $L$ acts on it\nby congruences $m\\mapsto a^*ma$ for $a\\in A(L)$, viewed\nas a right action. Minimize on $\\mathcal P$ the maximum\nover $a$ of\n\\[\n      \\operatorname{tr}(a^*ma)+\\operatorname{tr}((a^*ma)^{-1}).\n\\]\nSublevels are compact since $a=1$ bounds both $m$ and\n$m^{-1}$. On\n$m_0^{1/2}\\exp(tD)m_0^{1/2}$ joining any two different\npoints, choose $D=\\log(m_0^{-1/2}m_1m_0^{-1/2})$.\nThe path lies in $\\mathcal P$. Each term is strictly\nconvex along it, by diagonalizing $D\\ne0$ and using the\npositive diagonal weights on the exponentials.\nAt an interior point take the $a$ attaining the maximum\nto get strict convexity for the maximum as well. Thus\nthe minimum is unique and fixed. Conjugate by the lift\nof its positive square root to put $L$ in $K_1$, since\nalso $b(L)=0$. Apply this to the specified compact group\nusing its injection. Maximality forces equality. Its\ncompact continuous bijection has continuous inverse,\nsmooth by the local homomorphism argument. Transport\nthe construction to use this exact $K$ throughout.\n\n\\section{Length, weights and volume}",
+      "uses": [
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Set\n\\[\n     l(g)=|b(g)|+\n      \\log\\max(1,\\|A(g)\\|,\\|A(g)^{-1}\\|).\n\\]\nIt is symmetric under inversion, unchanged by either\ncompact translation and subadditive. On (PG1) it equals\n$|b(g)|+\\|\\operatorname{ad}X_s\\|$, comparable to $|X|$\nby injectivity on the semisimple part. Thus it is proper.\nIn particular a continuous submultiplicative weight\n$m\\ge1$ is bounded by $C e^{c l(g)}$. Bound it on\n$K$ and on the compact unit exponential ball, then use\nat most $1+|X|$ equal factors for $\\exp X$. Conversely\n$e^{c l}$ for $c\\ge0$ is such a weight.",
+      "uses": [
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the density obtained by translating a volume at one\nto the left. Right translation also preserves it, since\nthe adjoint determinant has absolute value one by\ninvariance of $B$ and the trivial central action.\nThis provides integration on $G$, and the same\nconstruction on compact groups gives a probability after\nnormalization (a positive real multiplicative character\non a compact group is trivial). For a compact symmetric\nneighbourhood $D$ containing $K$ and the unit exponential\nball, cover $D^2$ by finitely many left translates of\nthe interior of $D$. Iterating covers $D^n$ by at most\n$C^n$ translates of $D$. Subdivision in (PG1) gives\n\\[\n                 {\\rm vol}\\{l\\le R\\}\\le C'e^{c'R}.           \\tag{PG2}\n\\]\nWhere smooth weights are needed take\n\\[\n W=1+\\|A\\|_{\\rm HS}^2+\\|A^{-1}\\|_{\\rm HS}^2+\n                         \\exp\\sqrt{1+|b|^2}.\n\\]\nIt is bi-invariant under $K$. Its logarithm is comparable\nto $1+l$ by the maximum of the summands and equivalence\nof matrix norms. Its first logarithmic derivatives on\nboth sides are bounded in any fixed direction, by the\nproduct rule for matrices and additivity of $b$. The\nclaims include the compact and finite groups.\n\n\\section{Real radial variables}",
+      "uses": [
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take a maximal abelian subspace $\\mathfrak a$ in\n$\\mathfrak p_0$. It contains $\\mathfrak z_a$ and the\noperators $\\operatorname{ad}H$ for $H\\in\\mathfrak a$\nare simultaneously real diagonalizable by (CF1).\nTheir common centralizer is\n$\\mathfrak m\\oplus\\mathfrak a$ with\n$\\mathfrak m\\subset\\mathfrak k_0$, by maximality and\nthe involution $\\theta$ acting as $+1,-1$ on\n$\\mathfrak k_0,\\mathfrak p_0$. This involution preserves\nbrackets and commutes with $K$. It exchanges opposite\neigenspaces. Choose one sign from each nonzero restricted\nweight pair and in each weight space choose a real basis.\nFor a member $E$ of weight $\\alpha$ put\n\\[\n K_\\alpha=E+\\theta E,\\qquad P_\\alpha=E-\\theta E,\\qquad\n [H,K_\\alpha]=\\alpha(H)P_\\alpha,\\quad\n [H,P_\\alpha]=\\alpha(H)K_\\alpha.                             \\tag{PG3}\n\\]\nThe index includes multiplicities. Thus the compact\ndirections have basis from $\\mathfrak m,K_\\alpha$ and\nthe complementary ones from $\\mathfrak a,P_\\alpha$.\nEvery $X\\in\\mathfrak p_0$ is conjugate under $K$ into\n$\\mathfrak a$. Maximize $B(\\operatorname{Ad}(k)X,H)$\non the semisimple parts for $H$ avoiding the finitely\nmany weight hyperplanes. Differentiation pairs the bracket\nwith every compact letter, so it vanishes by definiteness\nthere. The centralizer just computed proves the assertion.\nConsequently $K\\times\\mathfrak a\\times K\\to G$ by\n$(k,H,u)\\mapsto k\\exp H\\,u$ is onto and proper by (PG1).\nOver regular $H$ it is a submersion by (PG3), since\n$\\operatorname{Ad}(\\exp(-H))K_\\alpha$ has complementary\ncoefficient $-\\sinh\\alpha(H)$. Regular points in $G$ form\na dense open set. Its complement is cut out by the\nvanishing of the sum of squares of the maximal rank\nminors of $\\operatorname{ad}X$ for the $X$ in (PG1),\nby diagonalization. This gives a single real analytic\ntest, also for the case of rank zero by the empty minor.",
+      "uses": [
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "\\section{Finite compact approximations}\n\nFor later use we supply the compact argument on all sheets.\nIn a finite dimensional continuous compact representation,\naveraging a positive inner product and taking orthogonal\ncomplements splits every invariant subspace. For two\nsimple unitary types, averaging a linear map over\nconjugate actions projects it onto intertwiners. These\nare zero between distinct types and scalar on a simple\ntype by kernel, image and an eigenvalue. The average\nin the latter case is trace divided by dimension times\nidentity. Applying this calculation to matrix units gives\northogonality of the coefficient spaces and the projection\n\\[\n P_\\delta v=(\\dim\\delta)\\int_K\n                  \\overline{\\operatorname{tr}\\delta(k)}\\,kv\\,dk\n                                                               \\tag{PG4}\n\\]\nonto the full type $\\delta$ on finite spans.",
+      "uses": [
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is enough approximation to use (PG4) on a complete\nmetrizable locally convex space with continuous action.\nSuch integrals are limits of finite Riemann sums. On\n$L^2(K)$ convolve on the right by a smooth, real, symmetric\nnonnegative bump $f$ of mass one supported near one. The\noperator $T$ is self-adjoint by inversion and commutes\nwith left translation. It is compact by uniformly\napproximating its continuous kernel by kernels constant\non finitely many rectangles, using uniform continuity.\nOn the orthogonal complement of its kernel it is spanned\ndensely by finite-dimensional nonzero eigenspaces.\nIndeed for a nonzero compact self-adjoint restriction the\nsupremum of absolute quadratic forms on unit vectors\nequals its norm, by polarizing on each two-dimensional\nspan. A maximizing sequence with fixed limiting sign\nthen satisfies $(T\\mp\\|T\\|)v_j\\to0$ by expanding the\nsquared norm. Compactness gives a convergent subsequence\nand an eigenvector. Each nonzero eigenspace is finite by\ncompactness on its unit ball. Apply the same argument\non the orthogonal complement of all such eigenspaces.",
+      "uses": [
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Their elements are smooth by the kernel, and the finite\nsums have finite translation span on both sides. Indeed\na function with finite left span is a coefficient of that\nspan by evaluating at one, and the left action is smooth\nby using finitely many evaluations as coordinates. The\nfunction $f$ is orthogonal to the kernel, since testing\n$Tv$ at one gives its pairing with $f$. Approximate $f$\nin $L^2$ by these finite sums. This approximates $f*f$\nuniformly by functions of finite translation span by\nCauchy--Schwarz, convolving just one approximant with\n$f$. Shrinking the initial support gives mass-one\napproximations to the identity with uniformly bounded\n$L^1$ norms and vanishing tails, normalizing the finite\nsums after convolution. Acting on any vector gives\ncompact-finite vectors converging in every seminorm by\ncontinuity and compactness. The same argument gives\nuniform density in continuous functions by translating\na continuous function. Formula (PG4) has finite translation\nspan in its kernel, so its values are compact-finite,\nand it is the indicated projection by density. These\nprojections separate points by the same approximation,\nsince all finite coefficient convolutions factor through\nfinitely many of them.",
+      "uses": [
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "One useful consequence is that there are only finitely\nmany simple compact types with a common bound on the\nnorms of their differentials on a basis. On a small\nexponential ball all such unitary matrices differ from\none by at most $1/3$, by integration along each radial\nsegment. A nonnegative unit bump there acts by operators\nwithin $1/3$ of identity on all of them. Approximate it\nuniformly within $1/3$ by a finite coefficient sum.\nOrthogonality forces every one of these types to occur\namong its finitely many dual coefficient types. This\nuses a bound on derivatives at the identity even for\ndisconnected $K$.",
+      "uses": [
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

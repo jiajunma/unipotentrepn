@@ -1,0 +1,77 @@
+{
+  "id": "CasianP2",
+  "kind": "statement",
+  "source": "Counting v4 pp. 33–34, C-4.11, P2",
+  "statement": "For each admissible finitely generated pair X the moving nilradical chain homologies M_i(X) are equivariant finite modules over the operators of P1. Their good symbols on the chart are finite over cotangent functions, supported on the finite union of orbit conormals with zero vertical coordinate. This also holds on filtered subquotients.",
+  "stmt_deps": [
+    "CasianFlagOperators"
+  ],
+  "proof_deps": [
+    "CasianP1",
+    "CasianF1",
+    "ACFA2",
+    "PBWFilteredBasis",
+    "RealPairPolar",
+    "CasianF2",
+    "CasianF3",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4, C-4.11, complexified Grothendieck groups. Real group in Harish-Chandra’s class, the given maximal compact and all covering kernels. Use the specified map ι and Qι for tensors.",
+    "issue": 740,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/points.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct proof via exterior chains, flag charts and polynomial coefficients. lean/blueprint/papers/casian/points.md §P2",
+  "proof": [
+    {
+      "text": "For a finitely generated admissible pair $X$ form the chain complex\n$$\n                 C_i(X)=\\bigwedge^i\\mathfrak n_Y\\otimes_{\\mathbf C} X,\n                 \\qquad 0\\leq i\\leq d .\n                 \\tag{P2}\n$$\nHere the first factor is the sheaf of sections of the indicated\nbundle. Use the Lie homology boundary for the pointwise action on\n$X$. In order $v_1,\\ldots,v_i$ the action term at $j$ has sign\n$(-1)^{j+1}$ and the bracket term for $j<k$, with bracket moved\nto the front, has sign $(-1)^{j+k+1}$ for this left-module convention.\nThe square vanishes by the representation identity and Jacobi.\nThe simultaneous action on the base, the moving exterior factor\nand $X$ commutes with the boundary by differentiation of the bracket\nand action identities. Insertion at the front of an element of\n$\\mathfrak n_Y$ gives an anticommutator with the boundary equal to\nits diagonal action. The anchor of that element is zero. Thus the\nhomology sheaves $M_i(X)$ have the action of P1.",
+      "uses": [
+        "CasianP1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here are the finiteness and support checks. Choose a finite\n$K$-stable generating space $E\\subset X$ and put $F_jX=U_j E$\nwith the PBW filtration and zero negative terms. By F1 all the\nlevels are $J$-stable. Give $C_i$ level $j$ from $F_{j-i}X$.\nThe boundary preserves levels and the leading action of a Lie\nletter is its multiplication on $\\operatorname{gr} X$. Cycles with\nsubspace filtration and homology with quotient filtration have\nassociated gradeds that are subquotients of the corresponding\ngraded chain modules over $\\mathcal O_Y\\otimes S(\\mathfrak g)$.\nThese modules are finite on each chart, with finite levels over\nfunctions. Lifting homogeneous generators downwards in order shows\n$M_i(X)\\in\\mathcal A$. The $\\mathfrak k$ action is the compact\ndifferential since this holds on the complex.",
+      "uses": [
+        "CasianP1",
+        "CasianF1",
+        "ACFA2",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The symbols of $\\mathfrak k$ vanish because its operators preserve\nlevels. The symbols of $\\mathfrak n_Y$ vanish on the homology\nfiltration because the operators themselves vanish there. Moreover\nthe common zeros of the symbol annihilator in $\\mathfrak g^*$ are\nnilpotent with central coordinate zero. To see this take the\npositive-degree coefficients of the characteristic polynomial of\n$\\operatorname{ad}$ on $\\mathfrak s$ and the linear central coordinates\nusing the Killing form and a nondegenerate central pairing.\nTheir symmetrizations are central by invariance and act algebraically\non $X$. Each preserves the finite sum of the full compact isotypes\nmeeting $E$ by admissibility and innerness, so a monic polynomial\nkills it there and then on $X$. Taking highest terms gives the\nclaim for $\\operatorname{gr}X$ and its indicated subquotients.",
+      "uses": [
+        "PBWFilteredBasis",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In a Borel chart a functional vanishing on $\\mathfrak n_y$ corresponds\nto an element of $\\mathfrak b_y$. If nilpotent with zero centre it\nlies in $\\mathfrak n_y$, since the diagonal root values of its adjoint\nmatrix all vanish. Thus the diagonal variables in (P1) vanish on\nthe graded support. By FA3 a common\npower of their ideal kills the graded module, which is consequently\nfinite already over the cotangent coordinates $x,\\xi$ of the chart.\nThe remaining support lies in the annihilator of the tangent to\n$Jy$ at each $y$, since the $\\mathfrak k$ symbols vanish. An orbit of\ndimension $e$ contributes a bundle of dimension $e+(d-e)=d$,\nseen by solving a rank $e$ tangent minor. There are finitely many\norbits by F3.\n\nThe same support bound holds for every module of $\\mathcal A$ whose\ndiagonal operators act through a finite-dimensional quotient of\n$S(\\mathfrak h_{\\rm abs})$. More generally it suffices to have a\n$J$-stable good filtration on which the diagonal symbols are\nnilpotent. For subquotients of the $M_i$ the latter property follows\nby the induced filtration. The bounds below will only require these\nsubquotients and finite direct sums of them.",
+      "uses": [
+        "CasianF2",
+        "CasianF3",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

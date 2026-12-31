@@ -1,0 +1,54 @@
+{
+  "id": "CasianT2",
+  "kind": "statement",
+  "source": "Counting v4 pp. 33–34, C-4.11, T2",
+  "statement": "The derived action of n is by right translations, the compact differential is the given action, and each two-sided ideal annihilating X kills the polynomial cochains and all cohomologies via (T2).",
+  "stmt_deps": [
+    "NilradicalComplex"
+  ],
+  "proof_deps": [
+    "CasianT1",
+    "CasianF4",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4, C-4.11, complexified Grothendieck groups. Real group in Harish-Chandra’s class, the given maximal compact and all covering kernels. Use the specified map ι and Qι for tensors.",
+    "issue": 740,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/torsion.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct proof via exterior chains, flag charts and polynomial coefficients. lean/blueprint/papers/casian/torsion.md §T2",
+  "proof": [
+    {
+      "text": "For a pair $X$ let $T$ act on $f$ by $t f(t^{-1}nt)$ and on arguments\nof a cochain by the inverse adjoint action. This commutes with $d$,\nis locally finite, and gives covariance for (T2). We verify which\ndifferential acts, since $X$ need not have a locally finite action of\nthe split part of $H$.\n\nFor a polynomial map $b:N\\to\\mathfrak n$ insert $b(n)$ as the\nfirst argument of cochains. In $d\\iota_b+\\iota_b d$ the term on\nthe values is pointwise multiplication by $b$ on $X$ minus\n$\\mathcal R_b$, with the coefficients outside the derivatives.\nThe term in an argument $Y$ is minus replacement of $Y$ by\n$[b,Y]+\\mathcal R_Y b$. This follows by expanding in a constant\nbasis and differentiating the scalar coefficients of the insertion.\nFor $b(n)=\\operatorname{Ad}(n)Z$, $Z\\in\\mathfrak n$, the argument\nterms cancel. It follows that $L_Z$ acts on cohomology by the\nderivative of $f(n\\exp(tZ))$. These right translations are polynomial\nand have finite-dimensional translate spans, so their derivatives are\nlocally nilpotent together. For $A\\in\\mathfrak h$ use\n$b(n)=A-\\operatorname{Ad}(n)A$. It lies in $\\mathfrak n$ and now\n$[b,Y]+\\mathcal R_Y b=[A,Y]$. The anticommutator is the difference\nbetween the usual action of $A$ (on $X$, by inverse conjugation\non $N$ and on the arguments) and $L_A$. Thus the differential on\n$T$ is exactly (T2) on cohomology. We will use the usual Cartan\naction to read the weights.",
+      "uses": [
+        "CasianT1",
+        "CasianF4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If a two-sided ideal $I\\subset U(\\mathfrak g)$ kills $X$, it kills\nthe cochains under (T2). Indeed each $\\operatorname{Ad}(n)$ is a\nproduct of exponentials of nilpotent derivations preserving $I$\non finite PBW levels. Hence **every** $D^qX$ is killed by the same\n$I$. No passage to a radical, product of different primitive ideals\nor infinitesimal-character bound occurs here.",
+      "uses": [
+        "CasianT1",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

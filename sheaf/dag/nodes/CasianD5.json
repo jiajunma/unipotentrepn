@@ -1,0 +1,70 @@
+{
+  "id": "CasianD5",
+  "kind": "statement",
+  "source": "Counting v4 pp. 33–34, C-4.11, D5",
+  "statement": "The global Euler class of the moving homologies with alternating signs equals |W| times the class of X. Thus the nilradical homology Euler classes at the flag representatives jointly detect all virtual pair classes.",
+  "stmt_deps": [
+    "CasianFlagTest"
+  ],
+  "proof_deps": [
+    "CasianD4",
+    "CasianP2",
+    "CasianP4",
+    "CasianF2",
+    "CasianD3",
+    "CasianP5",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4, C-4.11, complexified Grothendieck groups. Real group in Harish-Chandra’s class, the given maximal compact and all covering kernels. Use the specified map ι and Qι for tensors.",
+    "issue": 740,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/detection.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct proof via exterior chains, flag charts and polynomial coefficients. lean/blueprint/papers/casian/detection.md §D5",
+  "proof": [
+    {
+      "text": "Use the finite chart complex on (P2). Its Euler class can be read\nafter taking chain homology first, since sections on affine\nintersections are exact. It can also be read after taking chart\ncohomology first. The latter terms are $H^j(Y,\\Omega^i_Y)\\otimes X$\nby the cotangent identification in F2, with the diagonal action.\nThese terms are admissible finitely generated pairs by finite\ntensor adjunction for compact types and the word rule for moving\na Lie letter off the finite factor. Both readings therefore give\n$$\n \\sum_i(-1)^i\\chi(M_i(X)) =\n \\left(\\sum_{i,j}(-1)^{i+j}[H^j(Y,\\Omega_Y^i)]\\right)[X].       \\tag{D3}\n$$\nFor the category of the intermediate pages, the calculation of D4\nover the group and the dual numbers applies also to the filtered\ncomplex. Hence the finite pages and their subquotients have the\nstated pair actions. The two filtrations on total cohomology have\nfinite length and their associated graded classes agree by\nintersection refinement. In particular there is no need to assign\na trace to an infinite-dimensional chain group.",
+      "uses": [
+        "CasianD4",
+        "CasianP2",
+        "CasianP4",
+        "CasianF2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The parenthesis is a virtual finite representation of $L$. Restrict\nto the diagonal torus and replace the zero differential between\nthe forms by contraction with the vector field of a regular diagonal\nelement. This is torus-equivariant, so preserves the alternating\nsum in the torus group. The zeros are precisely the Borels through\nthat Cartan. Indeed a regular semisimple element in a Borel is\nconjugate by its unipotent group into the diagonal by the height\nelimination of F2 (its diagonal is regular, by the adjoint spectrum).\nIts Cartan centralizer therefore lies in that Borel. The Borels\nthrough a fixed Cartan are the positive systems, a finite nonempty\nset of size $|W|$ by F2. At each such point the opposite-root chart\nmakes the field diagonal linear with all coefficients nonzero on\nthe coordinate axes. The Koszul complex of contraction therefore\nresolves a single reduced point there. Elsewhere a nonzero field\ncoordinate gives a contraction of the complex. The finite union\nof these point sheaves has cohomology just the functions on the\npoints in degree zero, with trivial torus action. This proves that\nthe restricted Euler class is $|W|$ trivial copies.",
+      "uses": [
+        "CasianF2",
+        "CasianP4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Restriction of finite $L$-classes to this torus is injective. A\nsimple has a maximal weight, generates from a highest vector and\nis the unique simple head of the corresponding Verma module.\nA Lie submodule is $L$-stable by connectedness, and a Lie map\nintertwines the connected group. Reading a maximal highest weight\ntherefore separates any finite sum of simple characters. Thus\n(D3) equals $|W|[X]$, also with the full $K$ action through the\nspecified map on the finite factor. For the empty root system this\nmultiplier is one.\n\nCombining (P3), D3 and (D3) now shows that the alternating nilradical\nhomologies at the flag representatives of F3 jointly separate\nadmissible finitely generated pair classes. The coefficient field\nin Counting is $\\mathbf C$, so the positive integer is invertible.",
+      "uses": [
+        "CasianD3",
+        "CasianD4",
+        "CasianP5",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

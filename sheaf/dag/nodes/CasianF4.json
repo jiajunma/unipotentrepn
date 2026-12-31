@@ -1,0 +1,66 @@
+{
+  "id": "CasianF4",
+  "kind": "statement",
+  "source": "Counting v4 pp. 33–34, C-4.11, F4",
+  "statement": "At a Borel over a θ-stable real Cartan H one has H=T × exp a₀ for T=H∩K. Its flag stabilizer in J is the complexification of T extended by exp(k∩n), with all component actions retained.",
+  "stmt_deps": [
+    "CountingCartanTarget"
+  ],
+  "proof_deps": [
+    "CasianF2",
+    "CasianF3",
+    "RealPairPolar",
+    "CasianF1",
+    "ReductiveCompactForm"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4, C-4.11, complexified Grothendieck groups. Real group in Harish-Chandra’s class, the given maximal compact and all covering kernels. Use the specified map ι and Qι for tensors.",
+    "issue": 740,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/flags.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct proof via exterior chains, flag charts and polynomial coefficients. lean/blueprint/papers/casian/flags.md §F4",
+  "proof": [
+    {
+      "text": "Fix such a Borel and write $\\mathfrak h$ for the complexified real\nCartan, $H=Z_G(\\mathfrak h)$, $T=H\\cap K$ and\n$\\mathfrak a_0=\\mathfrak h\\cap\\mathfrak p_0$. The same positive\nsquare-root argument in (PG1) gives\n$$\n                         H=T\\times\\exp\\mathfrak a_0 .\n$$\nThe logarithm in the positive part commutes with $\\mathfrak h$,\nhence belongs to it after restoring the split central coordinate.\nThe exponential on this part is injective by (PG1), and $T$ centralizes\nit. No commutativity of the component group of $T$ is needed.",
+      "uses": [
+        "CasianF2",
+        "CasianF3",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At $y$ write $J_y$ for the stabilizer. Its image in $L$ belongs to\n$B_y\\cap\\theta B_y$, where the notation means the intersection\nwith the transformed Borel subgroup. With the common Cartan chosen\nabove it factors uniquely as a torus element and a common unipotent\nelement. Indeed in $DN$ membership in the other Borel forces its\nunipotent part to be there, and unipotents project trivially to a\ntorus. Both factors are fixed by $\\theta$ by uniqueness. The logarithm\nof the second factor lies in $\\mathfrak n_y\\cap\\mathfrak k$, and\nlifts to the exponential of that subalgebra in $J$. This lift is\nunipotent. The weights of $\\mathfrak h\\cap\\mathfrak k$ on the\nintersection are nonzero, since roots zero there are real and sent\nto their negatives by $\\theta$. Triangularize the solvable algebra\n$(\\mathfrak h\\cap\\mathfrak k)+(\\mathfrak n_y\\cap\\mathfrak k)$\non the faithful space of F1. The second summand is in its commutator\nand strictly upper triangular. This also proves injectivity on the\nlift by taking logarithms.",
+      "uses": [
+        "CasianF1",
+        "CasianF2",
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The remaining factor centralizes $\\mathfrak h$ in $J$. This centralizer\nis the complexification of $T$. It is closed under adjoints in the\nfaithful model, since the adjoint block acts on a $\\tau$-stable Cartan\nand fixes it pointwise. Its positive part is the exponential of\n$i\\operatorname{Lie}T$ by polar decomposition and differentiation\nof real powers. Regular maps agreeing on $T$ therefore agree there\nby continuation along each complex one-parameter group. We have\nproved\n$$\n       J_y=T_{\\mathbf C}\\ltimes\\exp(\\mathfrak k\\cap\\mathfrak n_y).\n$$\nConsequently finite-dimensional algebraic $J_y$-representations in\nwhich the second factor acts trivially are recovered on restriction\nto $T$. Even for an arbitrary finite-dimensional representation its\ncomposition factors kill the connected unipotent radical, by the\ncommon fixed vector argument and normality. This is why the compact\npart in a flag fibre must include the full group $T$.",
+      "uses": [
+        "CasianF1",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

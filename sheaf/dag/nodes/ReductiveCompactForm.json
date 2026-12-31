@@ -1,0 +1,89 @@
+{
+  "id": "ReductiveCompactForm",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_compactform.tex",
+  "statement": "For a complex reductive Lie algebra split off the centre, obtain the semisimple root decomposition and simple strings, and construct a positive compact conjugation on the derived algebra commuting with a given real structure.",
+  "stmt_deps": [
+    "ComplexLieModule"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "scope": "Complex reductive Lie algebras and real groups in Harish-Chandra’s class with all compact components.",
+    "issue": 41,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_compactform.tex"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/src/chapters/written_compactform.tex, resegmented for the written graph.",
+  "proof": [
+    {
+      "text": "Counting, Section 4, allows an arbitrary real group in\nHarish-Chandra's class. In particular its semisimple\nalgebra need not have a specified matrix realization\nclosed under adjoint. Here we derive the Lie algebra\ninput to \\#41 and \\#42. Over $\\mathbf C$ let $\\mathfrak g$\nbe finite dimensional with radical its centre $\\mathfrak z$.\nWe will need a direct sum with a semisimple ideal\n$\\mathfrak s$, its nondegenerate Killing form $B$, and a\nconjugate-linear involutive automorphism $\\tau$ on\n$\\mathfrak s$ for which\n\\[\n                  (X,Y)=-B(X,\\tau Y)>0\n                 \\quad\\text{on }X=Y\\ne0.                  \\tag{CF1}\n\\]\nFor a prescribed real form we can require that its conjugation\ncommute with $\\tau$. The arguments below include the zero\nalgebra by taking empty lists.\n\n\\section{The trace calculation}",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Here are two triangularization facts used in the construction.\nIf a linear Lie algebra acts by nilpotents on a nonzero\nfinite dimensional space, it has a common killed vector.\nInduct on the dimension of the algebra. A proper subalgebra\nnormalizes a strictly larger space in the sense that its\nnormalizer strictly contains it. Indeed on the quotient\nby the subalgebra the bracket operators are nilpotent\n(expand the difference of commuting left and right\nmultiplications), so induction gives a killed coset.\nThus a maximal proper subalgebra is an ideal of codimension\none, since otherwise a line in the quotient would give\nan intermediate subalgebra. Its common kernel is nonzero\nby induction and stable under the last generator. Take\na vector killed there by that generator. Passage to successive\nquotients gives strictly upper triangular matrices.\n\nFor a solvable algebra over $\\mathbf C$, take a codimension\none ideal containing the commutator and a common eigenvector\n$v$ for the ideal by induction. Let $X$ be a last generator.\nOn the span of $v,Xv,\\ldots$ the ideal acts triangularly with\nthe same eigenfunctional $\\lambda$ on each diagonal, by\ncommuting a letter to the right. The trace of $[X,Y]$\non this finite span is zero for every ideal letter $Y$.\nHence $\\lambda([X,Y])=0$. The whole common eigenspace\nfor $\\lambda$ is therefore $X$-stable and contains an\n$X$-eigenvector. Again take successive quotients.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "If $\\mathfrak l\\subset\\operatorname{End}(E)$ satisfies\n$\\operatorname{tr}(\\mathfrak l[\\mathfrak l,\\mathfrak l])=0$,\ntake $X$ in its commutator. Define $Y$ to be scalar\n$\\bar\\lambda$ on each generalized $\\lambda$-space of $X$.\nOn a block between two such spaces, $\\operatorname{ad}Y$\nis scalar the conjugate of the eigenvalue difference for\n$\\operatorname{ad}X$. By interpolation modulo sufficiently\nhigh powers of the distinct linear factors,\n$\\operatorname{ad}Y$ is a polynomial in $\\operatorname{ad}X$\nwith zero constant term. Thus $[Y,\\mathfrak l]$ lies in the\ncommutator. Cycling the trace in\n$\\operatorname{tr}(Y[A,D])=\\operatorname{tr}([Y,A]D)$\ngives $\\operatorname{tr}(YX)=0$. This is the sum of squared\neigenvalue moduli with multiplicities. All commutator\nelements are nilpotent, so the first fact proves solvability.\n\nThe quotient $\\mathfrak s_0=\\mathfrak g/\\mathfrak z$\nhas zero radical since an extension of solvable algebras\nis solvable by the derived series. Its adjoint action\nis faithful. The kernel of the Killing form is an ideal\nby trace invariance, solvable by the preceding calculation\non its adjoint matrices on $\\mathfrak s_0$. This proves\nnondegeneracy. Every derivation $D$ is inner. Subtract\n$\\operatorname{ad}X$ so that the difference $D'$ is\ntrace orthogonal to all adjoint matrices. Then\n\\[\n B(D'Y,Z)=\n \\operatorname{tr}\\big(D'\\operatorname{ad}[Y,Z]\\big)=0\n\\]\nby the derivation identity and cyclicity. The same\nnondegeneracy gives $[\\mathfrak s_0,\\mathfrak s_0]=\n\\mathfrak s_0$, since its orthogonal is the centre.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Choose a linear section of the quotient. Its bracket defect,\nactual bracket less the section of the bracket, has scalar\ncomponents $c(X,Y)=B(DX,Y)$ with $D$ skew for $B$.\nJacobi gives $\\sum_{\\rm cyc}c([X,Y],Z)=0$. Moving $D$\nin the last two summands shows $D[X,Y]=[DX,Y]+[X,DY]$.\nHence $c(X,Y)=B(T,[X,Y])$ for some $T$. Adding these\nlinear functionals to the section kills its defect.\nIts image is the intrinsic ideal\n$\\mathfrak s=[\\mathfrak g,\\mathfrak g]$. This proves\nthe asserted splitting, preserved under real conjugation.\n\n\\section{Roots and strings}\n\nThe semisimple and nilpotent parts of a derivation\nare derivations. Generalized eigenspaces bracket into\nthe space for the sum, by the binomial formula. Thus\nthe operator giving the eigenvalue scalar on each such\nspace is a derivation, as is the difference. Both parts\ncome from $\\mathfrak s$ by innerness. Take a maximal\ncommuting subspace $\\mathfrak h$ of adjoint-diagonalizable\nelements there. Its centralizer $\\mathfrak l$ is the joint\nzero space. Invariance pairs opposite weight spaces\nnondegenerately and kills all other pairings.\nIn particular $B|_{\\mathfrak l}$ is nondegenerate.\nFor $X\\in\\mathfrak l$ its diagonalizable part belongs\nto $\\mathfrak h$ by maximality. Thus the adjoint action\non $\\mathfrak l$ is by nilpotents, making $\\mathfrak l$\nsolvable by the first triangularization and the central\nkernel. Triangularize it on $\\mathfrak s$. Any nilpotent\npart then pairs to zero with $\\mathfrak l$ and vanishes.\nSo $\\mathfrak l=\\mathfrak h$.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Call the nonzero weights roots. They span $\\mathfrak h^*$\nby faithfulness. For a root $\\alpha$ let $T_\\alpha$ be\nits $B$-dual in $\\mathfrak h$. We have\n$[E,F]=B(E,F)T_\\alpha$ for opposite vectors of weights\n$\\alpha,-\\alpha$. Choose a pair with nonzero pairing.\nIf $\\alpha(T_\\alpha)=0$, their span with $T_\\alpha$\nis solvable, and the bracket acts nilpotently in a\ntriangular basis. This contradicts diagonalizability\nand $T_\\alpha\\ne0$. Scale the pair to obtain\n\\[\n       [E,F]=H_\\alpha=\\frac{2T_\\alpha}{\\alpha(T_\\alpha)},\n       \\qquad [H_\\alpha,E]=2E,\\qquad [H_\\alpha,F]=-2F .\n                                                               \\tag{CF2}\n\\]\n\nOn any finite module for these three letters with\ndiagonalizable $H_\\alpha$, a weight vector $v$ killed\nby $E$ satisfies\n$EF^jv=j(m-j+1)F^{j-1}v$ at weight $m$ of $v$.\nThe first vanishing power forces $m$ to be a nonnegative\ninteger and gives the entire simple string. Filtering\nby such strings is possible by taking a top weight and\nthen the quotient. In fact the strings split. The central\noperator $H_\\alpha^2+2H_\\alpha+4FE$ commutes with all\nthree letters by (CF2). Its generalized spaces separate\nthe different $m$ by $m(m+2)$. In one space lift a basis\nof the top weight. These vectors are killed by $E$,\nand their strings are independent by raising back.\nTheir dimensions add to the whole dimension by the\nfiltration.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "All root evaluations on $H_\\alpha$ are consequently\nintegral. On the sum of $\\mathfrak h$ and the spaces for\nnonzero integral multiples of $\\alpha$, only even weights\noccur. Their nontrivial strings each use a nonzero image\nof the weight-zero space under $E$. That image is the\nline of $E$, already used by (CF2). Thus the root space\nis one dimensional and no larger integral multiple occurs.\nFor another proportional root $c\\alpha$, both $2c$ and\n$2/c$ are integers. The preceding exclusion in both\ndirections leaves just $c=\\pm1$. For $\\beta$ independent\nof $\\alpha$, the sum along $\\beta+\\mathbf Z\\alpha$\nis one string, since any two strings of the same parity\nwould overlap on a one-dimensional space. In particular\nthe raising and lowering maps are nonzero on every\ninterior edge.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "On the real span of the $H_\\alpha$, the form $B$ is\npositive definite by its trace formula as a sum of products\nof real root values. The span complexifies directly to\n$\\mathfrak h$ by nondegeneracy and spanning. In particular\n$\\alpha(T_\\alpha)>0$. Choose positivity by a real regular\nelement. Each positive root is a sum of indecomposable\npositive ones by decreasing its value. Two distinct\nindecomposables have nonpositive inner product for the\ndual form. Otherwise the string in the first direction\nthrough the second has positive weight there, giving\na difference root, which decomposes one of them. They\nare independent. A relation would equate two positive\nlinear combinations on disjoint supports, so the squared\nnorm of their common sum would be nonpositive, contrary\nto evaluation on the regular element. Consequently\nthe simple roots thus obtained are a basis. Each positive\nnonsimple root $\\beta$ has positive pairing with some\nsimple $\\alpha$ occurring in it by taking its squared\nnorm. Hence $\\beta-\\alpha$ is a positive root and its\nspace brackets with $E_\\alpha$ onto the $\\beta$ space.\nInducting on height on both sides shows that the simple\ntriples generate.\n\n\\section{Constructing the involution}",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Take the Lie algebra on the simple letters $e_i,f_i,h_i$\nwith just the following relations. The $h_i$ commute,\nact with weights $\\alpha_j,-\\alpha_j$ on $e_j,f_j$\nusing the numbers $\\alpha_j(H_i)$, and\n$[e_i,f_j]=\\delta_{ij}h_i$. It maps onto $\\mathfrak s$\nby the simple triples, as the difference of distinct\nsimple roots is absent. The $h_i$ are independent in\nthe image. The source is spanned by the $h_i$, pure\npositive words and pure negative words. To see this,\nbracket a positive generator with a negative word\nand expand by Jacobi, replacing one negative generator\nat a time by a Cartan letter which can then be moved\nthrough. This shortens the negative length by one, with\na Cartan result at length one. Now induct on positive\nlength, writing a word as a sum of brackets of a generator\nwith shorter words by Jacobi. In the two mixed terms\nthe shorter positive word or the single generator acts\nfirst on the negative word, proving the assertion.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "The zero space is therefore exactly the Cartan span.\nEvery ideal is a sum of weight spaces within it and the\nother weights, by polynomial projection on the finitely\nmany weights of each vector. Hence the sum of all ideals\nmissing the Cartan span (having zero intersection)\nstill misses it. The kernel of our surjection is this\nlargest ideal. Indeed a larger such ideal would have\nnonzero image disjoint from $\\mathfrak h$ in $\\mathfrak s$,\nwhere any nonzero root vector brackets back to a nonzero\nCartan letter with an opposite vector. Thus the conjugate-linear\nmap on generators\n\\[\n        e_i\\longmapsto-f_i,\\qquad f_i\\longmapsto-e_i,\\qquad\n                         h_i\\longmapsto-h_i\n\\]\npreserves the relations and the kernel, and descends to\nan involutive automorphism $\\tau$.\n\nThe Hermitian form (CF1) is positive on the Cartan part\nby the real span computation, and on simple lines by\n$B(E_i,F_i)=2/\\alpha_i(T_i)$. Distinct weight spaces\nare orthogonal. For this form the adjoint of\n$\\operatorname{ad}E_i$ is $\\operatorname{ad}F_i$ by\ninvariance. On a positive nonsimple line constructed by\nraising, the squared length of the raised vector is\nthat of the previous vector times the strictly positive\nstring coefficient for lowering after raising. This\nproves positivity inductively. Conjugation gives the\nnegative lines. No compact Lie group was used in obtaining\n(CF1).\n\n\\section{Compatibility with the given real form}",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Let $\\sigma$ be real conjugation on $\\mathfrak s$. For\nlinear or antilinear automorphisms $A$, adjoint relative\nto (CF1), viewed as a real inner product, satisfies\n$A^*=\\tau A^{-1}\\tau$ by the trace formula. If $P$ is a\npositive linear automorphism then $P^t$ is an automorphism\nfor every real $t$. Indeed the brackets of its eigenspaces\nland in the eigenspace for the product.\nWrite $\\sigma=UP$ with $P=(\\sigma^*\\sigma)^{1/2}$.\nThen $U$ is antiunitary, and both factors are Lie\nautomorphisms, the first antilinear. Uniqueness of\nthe positive square root, applied also to the inverse,\ngives $U^2=1$ and $UPU^{-1}=P^{-1}$. The adjoint formula\nimplies $U\\tau=\\tau U$. Conjugating $\\sigma$ by $P^{1/2}$\ngives $U$, so transport $\\tau$ back by this change of\nbasis. This preserves positivity since $B$ is invariant\nunder complex automorphisms.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "On the real semisimple part we obtain the $+1,-1$\ndecomposition $\\mathfrak k_s\\oplus\\mathfrak p_s$ of\nthis new $\\tau$. The adjoint matrices are respectively\nskew and self-adjoint by invariance of $B$. On the\ncomplex algebra, the group of linear automorphisms\nunitary for (CF1) is compact, being closed in a unitary\ngroup. Its Lie algebra consists of the inner derivations\nof the fixed real form of $\\tau$. Indeed the derivation\ncalculation gives innerness and skew-adjointness forces\nthe implementing element to be fixed by $\\tau$.\nExponentiating derivations preserves the bracket by\ndifferentiation. In particular the identity component\nof this compact group suffices for invariant projection\non any tensor space built from the adjoint representation,\nsince its Lie algebra spans $\\mathfrak s$ over $\\mathbf C$.\nThis is the compact averaging needed below, including\nthe case of a noncompact real form.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

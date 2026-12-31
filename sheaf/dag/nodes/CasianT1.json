@@ -1,0 +1,67 @@
+{
+  "id": "CasianT1",
+  "kind": "statement",
+  "source": "Counting v4 pp. 33–34, C-4.11, T1",
+  "statement": "The polynomial complex (T1), with g-action (T2), computes the right derived functors of n-power torsion in all Lie modules, in degrees 0 through dim n only.",
+  "stmt_deps": [
+    "NilradicalComplex"
+  ],
+  "proof_deps": [
+    "CasianF2",
+    "CasianF4",
+    "ReductiveCompactForm",
+    "RealPairPolar",
+    "CasianB2",
+    "CasianP4",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4, C-4.11, complexified Grothendieck groups. Real group in Harish-Chandra’s class, the given maximal compact and all covering kernels. Use the specified map ι and Qι for tensors.",
+    "issue": 740,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/torsion.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct proof via exterior chains, flag charts and polynomial coefficients. lean/blueprint/papers/casian/torsion.md §T1",
+  "proof": [
+    {
+      "text": "Fix one Borel over a $\\theta$-stable real Cartan, with $\\mathfrak n$,\n$H=T\\times\\exp\\mathfrak a_0$ and $N=\\exp\\mathfrak n$ as in\nF2–F4. The group $N$ is in the adjoint group, with\npolynomial exponential and logarithm. Write $R=\\mathbf C[N]$.\nFor **any** left $U(\\mathfrak g)$-module $X$ use\n$$\n     C^q(X)=\\operatorname{Hom}_{\\mathbf C}\n          (\\bigwedge^q\\mathfrak n,R\\otimes X),\\qquad\n     D_Y f(n)=Y f(n)-\\mathcal R_Y f(n),\\quad\n     \\mathcal R_Y f(n)=\\left.\\frac d{dt}\\right|_0 f(\\exp(tY)n).\n     \\tag{T1}\n$$\nUse the Lie cochain differential for $D$, namely the alternating sum of\nthe actions on values and the bracket terms with the bracket inserted\nfirst (sign $(-1)^{i+j}$ for positions $i<j$). The right-invariant\nfields have the opposite bracket, so $D$ is a representation. The\nrepresentation identity and Jacobi give $d^2=0$. A second action is\n$$\n                        (L_u f)(n)=(\\operatorname{Ad}(n)u) f(n),\n                          \\qquad u\\in U(\\mathfrak g).         \\tag{T2}\n$$\nIt commutes with the differential, since\n$\\mathcal R_Y(\\operatorname{Ad}(n)u)=[Y,\\operatorname{Ad}(n)u]$.\nBoth formulas preserve polynomials. Denote the cohomologies by $D^qX$.",
+      "uses": [
+        "CasianF2",
+        "CasianF4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Evaluation at one identifies $D^0 X$ with the vectors killed by all\nproducts from $\\mathfrak n$ of some one length. Indeed $D_Y f=0$\ngives the polynomial ordinary differential equation along each left\nmultiplication. A solution is determined by $f(1)$ by solving the\nTaylor recursion along $\\exp(tY)$ for every $Y$. For such an\ninvariant function the span of its values is finite dimensional and\nstable under $\\mathfrak n$ by differentiation. Each $Y$ acts\nnilpotently there because the solutions along its lines are\npolynomial, so all sufficiently long words vanish by simultaneous\nstrict triangularization. Conversely a vector killed by those words\ngenerates a finite span with nilpotent action. The finite exponential\non that span gives $f(n)=n f(1)$. The product rule for these\nexponentials follows by the terminating nilpotent bracket expansion,\nor by differentiating the product as in the local coordinates of\nPG1. This gives an invariant\npolynomial and evaluation intertwines (T2).",
+      "uses": [
+        "ReductiveCompactForm",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We check the higher terms really derive this left exact functor\nin the category of all Lie modules. To exhibit enough injectives,\nmap $X$ injectively into $\\operatorname{Hom}_{\\mathbf C}(U,X)$\nby $x\\mapsto (u\\mapsto ux)$ with the action by right multiplication\non the argument. Maps to the latter module are exactly linear maps\nto the vector space $X$ by evaluation at one. Thus extension follows\nby extending a vector-space basis. An injective restricts to an\ninjective over $U(\\mathfrak n)$ by exactness of induction, using PBW\nwith the $\\mathfrak n$ letters last. Tensoring an injective with a\nfinite $\\mathfrak n$-module preserves injectivity by adjunction with\ntensor by its dual.\n\nFor the $-\\mathcal R$ action $R$ is a union of finite stable subspaces,\nby expanding the polynomial of multiplication in the first argument.\nThus the cohomology in positive degrees of (T1) on an injective\nvanishes. Indeed Lie cohomology with injective coefficients vanishes\nby applying Hom to the free exterior resolution of the trivial module\n(B2), and cochains here commute with the directed union\nsince the exterior powers are finite. The functors of cochains are\nexact in $X$. Apply them to an injective resolution and compute in the\ntwo orders. The complex has only $\\dim\\mathfrak n+1$ columns and\neach total degree has finite width, so the filtration calculation\nof P4 identifies $D^q$ with the required right derived\nfunctors, compatibly with (T2). In particular they vanish for\n$q>\\dim\\mathfrak n$.",
+      "uses": [
+        "CasianB2",
+        "CasianP4",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

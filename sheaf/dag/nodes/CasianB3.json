@@ -1,0 +1,56 @@
+{
+  "id": "CasianB3",
+  "kind": "statement",
+  "source": "Counting v4 pp. 33–34, C-4.11, B3",
+  "statement": "Vanishing of the alternating H-homologies at one Borel over each real Cartan implies vanishing at all flags and hence of the original virtual pair class.",
+  "stmt_deps": [
+    "NilradicalComplex"
+  ],
+  "proof_deps": [
+    "CasianB1",
+    "CasianP5",
+    "CasianB2",
+    "CasianD5"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4, C-4.11, complexified Grothendieck groups. Real group in Harish-Chandra’s class, the given maximal compact and all covering kernels. Use the specified map ι and Qι for tensors.",
+    "issue": 740,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/borels.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct proof via exterior chains, flag charts and polynomial coefficients. lean/blueprint/papers/casian/borels.md §B3",
+  "proof": [
+    {
+      "text": "For the first nilradical the exterior chain complex has two columns,\nwith and without the extra $E$. Its connecting map on $\\mathfrak u$\nhomology is\n$$\n                A_i:a\\otimes Z_i\\longrightarrow Z_i,\n                   \\qquad e\\otimes v\\longmapsto Ev ,\n$$\nusing a basis $e$ of the root line. Indeed the boundary of a wedge\nstarting with $E$ gives exactly the action on $X$ and the brackets\non the other factors, besides the boundary in the extra column.\nHence $H_i(\\mathfrak n,X)$ is an extension of $\\ker A_{i-1}$ by\n$\\operatorname{coker} A_i$. The kernels and cokernels are finite\nby P5. The other nilradical gives the same statements for\n$F:a^{-1}\\otimes Z_i\\to Z_i$. Twist this last map by $a$ to get\n$B_i:Z_i\\to a\\otimes Z_i$. Use the reciprocal root bases to fix\nthe scalar normalization.\n\nFor such a map $A$ put $d(A)=[\\operatorname{coker}A]-[\\ker A]$.\nFor composable maps the six terms\n$$\n \\ker A\\to\\ker BA\\to\\ker B\\to\n \\operatorname{coker} A\\to\\operatorname{coker} BA\n                 \\to\\operatorname{coker} B\n$$\nwith zeros at the ends are exact. The middle maps are restriction\nof $A$, taking the class modulo the image of $A$, then applying\n$B$ to a representative. This proves finiteness for the composite\nand $d(BA)=d(A)+d(B)$.",
+      "uses": [
+        "CasianB1",
+        "CasianP5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On each input label $B_i A_i$ acts by $FE$ on $Z_i$. This is\nalgebraic there even if the space is infinite dimensional. With\n$H_\\alpha=\\alpha^\\vee$, the operator\n$4FE+H_\\alpha^2+2H_\\alpha$ commutes with the triple by its brackets.\nApply B2 and use that on a fixed label $H_\\alpha$ is the sum of a\nscalar from $\\mathfrak t$ and a uniformly algebraic operator from\n$\\ker\\alpha$. These commuting operators generate a finite-dimensional\nalgebra on the label. Split off the invertible part of $FE$ by\ncoprime polynomial factors. On the rest a power vanishes, so this\npart is finite dimensional since the kernel of that power is finite by\nthe composition sequence. Its kernel and cokernel classes for $FE$\nagree by the two image sequences of a finite endomorphism. Thus\n$d(B_i A_i)=0$ on each label. Only finitely many labels can contribute\nby finiteness of the kernels and cokernels.\n\nConsequently the two Euler classes, read by the two-column calculation,\nsatisfy\n$$\n        B_{\\mathfrak u+\\mathbf C E}(X)=\n                    -a\\, B_{\\mathfrak u+\\mathbf C F}(X).\n                    \\tag{B2}\n$$\nThis comparison used both finite defects and never subtracted two\ninfinite module classes. Twisting by $a$ is invertible. The real\ncase and (B2) now carry vanishing on one Borel per real Cartan to all\nflags in D5. Thus (B1) at just the prescribed Borels\njointly detects every class.",
+      "uses": [
+        "CasianB1",
+        "CasianB2",
+        "CasianD5"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "CasianB1",
+  "kind": "statement",
+  "source": "Counting v4 pp. 33–34, C-4.11, B1",
+  "statement": "For a simple real root the reflection carries the two homology Euler classes to each other by transport. For a non-real simple root the adjacent nilradicals admit the common ideal u and complementary root lines with nonzero compact differential.",
+  "stmt_deps": [
+    "NilradicalComplex"
+  ],
+  "proof_deps": [
+    "CasianF2",
+    "CasianF4",
+    "ReductiveCompactForm"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4, C-4.11, complexified Grothendieck groups. Real group in Harish-Chandra’s class, the given maximal compact and all covering kernels. Use the specified map ι and Qι for tensors.",
+    "issue": 740,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/borels.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct proof via exterior chains, flag charts and polynomial coefficients. lean/blueprint/papers/casian/borels.md §B1",
+  "proof": [
+    {
+      "text": "Fix a $\\theta$-stable real Cartan with the notation of F4.\nUse the full $T=H\\cap K$. All weights on the split part below are\ngeneralized weights. Our purpose is to prove that for a virtual\nfinite sum of admissible finitely generated pair modules, vanishing of\n$$\n             B_{\\mathfrak n}(X)=\\sum_j(-1)^j[H_j(\\mathfrak n,X)]\n             \\quad\\text{in }K_{\\rm fd}(H)                     \\tag{B1}\n$$\nat one positive system implies vanishing at every positive system of\nthis Cartan. In particular there is no condition on the order of the\nreal and imaginary roots in Counting 4.11.\n\nIt suffices to cross a simple root $\\alpha$, by the gallery argument\nof F2. For a real root $\\theta\\alpha=-\\alpha$, choose a real root\nvector $E$. The opposite vector $F=-\\theta E$ can be normalized by\nrescaling $E$ so $[E,F]=\\alpha^\\vee$. Indeed\n$B(E,-\\theta E)>0$ and the squared length of the real root is\npositive. The element $\\exp(\\frac{\\pi}{2}(E-F))$ belongs to $K$ and\nacts on the Cartan by the reflection, by the rank-one bracket formulas.\nIt conjugates the two chain complexes and transports the $H$ actions\nby its normalizer action. This preserves vanishing, including at\ncomponents on which the normalizer acts nontrivially.",
+      "uses": [
+        "CasianF2",
+        "CasianF4",
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now suppose $\\alpha$ is nonzero on $\\mathfrak t=\\mathbf C\\otimes\n\\operatorname{Lie}(T)$, exactly the remaining case. In fact $\\theta$\nacts by $+1$ on $\\mathfrak t$ and $-1$ on its split complement.\nTake root vectors $E,F$ for $\\alpha,-\\alpha$ with\n$[E,F]=\\alpha^\\vee$. The other positive root spaces form an ideal\n$\\mathfrak u$ in the parabolic with Levi\n$\\mathfrak l=\\mathfrak h+\\mathbf C E+\\mathbf C F$. This follows\nby keeping the nonnegative coefficients of the other simple roots\nand requiring some such coefficient positive for the ideal. The two\nnilradicals are $\\mathfrak u+\\mathbf C E$ and\n$\\mathfrak u+\\mathbf C F$. Put $Z_i=H_i(\\mathfrak u,X)$ with the\ndiagonal $\\mathfrak l$ and $T$ actions. These modules can be infinite\ndimensional.",
+      "uses": [
+        "CasianF2",
+        "CasianF4",
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

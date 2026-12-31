@@ -1,0 +1,80 @@
+{
+  "id": "CasianD1",
+  "kind": "statement",
+  "source": "Counting v4 pp. 33–34, C-4.11, D1",
+  "statement": "For a subquotient M as in P2 with O an open orbit of its support, the point homologies along O occur only in codimension c, with value P(y) times the conormal determinant, P the bundle killed by the orbit ideal.",
+  "stmt_deps": [
+    "CasianFlagTest"
+  ],
+  "proof_deps": [
+    "CasianF1",
+    "CasianP1",
+    "CasianP2",
+    "CasianP4",
+    "CasianP5",
+    "CasianF3",
+    "ACG5a",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4, C-4.11, complexified Grothendieck groups. Real group in Harish-Chandra’s class, the given maximal compact and all covering kernels. Use the specified map ι and Qι for tensors.",
+    "issue": 740,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/detection.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct proof via exterior chains, flag charts and polynomial coefficients. lean/blueprint/papers/casian/detection.md §D1",
+  "proof": [
+    {
+      "text": "Use the full $J$ of F1 and the algebra $\\mathcal D$ of\nP1. Work with the subquotients of finite direct sums of\nthe $M_i(X)$ in P2, allowing different admissible finitely generated\npairs $X$. Use the $J$-stable good filtrations induced by intersection\nand image. Their point tests are finite by P2–P5. The ordinary\nsupport of such a module $M$ is closed. In a chart a finite list of\n$\\mathcal D$-generators vanishes on a common neighbourhood whenever\nits germs vanish, and the action restricts there. The support is\n$J$-stable.",
+      "uses": [
+        "CasianF1",
+        "CasianP1",
+        "CasianP2",
+        "CasianP4",
+        "CasianP5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take an orbit $O$ open in that support, and first restrict to the\nopen complement of the rest of the support. There $O$ is closed.\nUse coordinates $u_1,\\ldots,u_e,z_1,\\ldots,z_c$ along and normal to\n$O$ at a point $y$, where $c=d-e$. Choose $c$ functions in the orbit\nideal with independent differentials by smoothness and complete them by\n$e$ functions to a basis of differentials, shrinking to an open where\nthe Jacobian minor is invertible. They generate the respective ideals\nof $O$ and of $y$ locally. For example in completed local coordinates\nthe invertible linear term gives the inverse by solving successively\nin degree. The quotient by the $z_i$ is then a series ring of dimension\n$e$, and the map to the smooth orbit of dimension $e$ has invertible\nlinear term. The same equations hold in the local ring by separation\nof its finite quotients in the maximal-ideal topology. Indeed the\nintersection of all powers on a finite module is a finite submodule.\nBy the Rees calculation in\nG5\nthis intersection equals its maximal-ideal multiple, hence vanishes\nby the local determinant argument.\nThe dual derivations commute, since their brackets vanish on a basis\nof differentials. Use the chart splitting in P1 to lift them.",
+      "uses": [
+        "CasianF3",
+        "ACG5a",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Each local section of $M$ is killed locally by a power of the orbit\nideal, since localization away from each defining equation is zero.\nPut $P=M[\\mathcal I_O]$, the subsheaf killed by the first power.\nThe calculation in P4 iterated in the normal directions gives locally\n$$\n                   M=\\bigoplus_{b\\in\\mathbf N^c}\\partial_z^b P\n                   \\tag{D1}\n$$\nas vector spaces of germs. The summands are independent by applying\nnormal coordinates to the largest multi-indices. Intersect $P$ with\nthe finite filtration levels. The intersections and their consecutive\nquotients are coherent equivariant modules on $O$, hence vector bundles.\nIndeed on a dense open of one component reduce a finite presentation\nby a maximal nonzero minor over the function field, clearing the\ndenominators. Translates of this open cover $O$. Thus passage to\npoint fibres on this increasing union is exact, including injectivity\nof each fibre into the next.",
+      "uses": [
+        "CasianP1",
+        "CasianP4",
+        "CasianF3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the Koszul complex of $z_1,\\ldots,z_c$ only the top homology\nsurvives, by (D1) and the surjectivity of each normal coordinate on\nits derivative strings. This homology is $P$ times the top wedge\nof the normal equations. The remaining $u_i-u_i(y)$ give just\nordinary evaluation on $P$, since on each vector bundle the\ncoordinate sequence on the smooth orbit is regular and directed\nunions preserve exactness. Regularity can be checked in the series\ncoordinates above by successive division and separation of each\nquotient. Consequently\n$$\n          \\operatorname{Tor}_j(\\mathbf C_y,M_y)=0\\ (j\\ne c),\n  \\qquad \\operatorname{Tor}_c(\\mathbf C_y,M_y)\n                =P(y)\\otimes\\det N^*_{O/Y,y}.                 \\tag{D2}\n$$\nThe determinant factor is intrinsic because a change of the first\n$c$ equations acts by its determinant on the top wedge. By P4 this\nis finite dimensional. Hence the ranks of the intersections defining\n$P$ stabilize, so $P$ is itself a vector bundle. Formula (D2) covers\nboth an open orbit of $Y$ and a point orbit.",
+      "uses": [
+        "CasianP4",
+        "ACG5a"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

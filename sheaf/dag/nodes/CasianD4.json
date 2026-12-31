@@ -1,0 +1,80 @@
+{
+  "id": "CasianD4",
+  "kind": "statement",
+  "source": "Counting v4 pp. 33–34, C-4.11, D4",
+  "statement": "The alternating chart cohomology of these subquotients gives an additive class of admissible finitely generated pairs.",
+  "stmt_deps": [
+    "CasianFlagTest"
+  ],
+  "proof_deps": [
+    "CasianP2",
+    "ACPS1",
+    "CasianP1",
+    "CasianF1",
+    "ACPS2",
+    "ACPS3",
+    "ACFA2",
+    "RealPairCovariants",
+    "RealPairLength"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4, C-4.11, complexified Grothendieck groups. Real group in Harish-Chandra’s class, the given maximal compact and all covering kernels. Use the specified map ι and Qι for tensors.",
+    "issue": 740,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/detection.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct proof via exterior chains, flag charts and polynomial coefficients. lean/blueprint/papers/casian/detection.md §D4",
+  "proof": [
+    {
+      "text": "For $M$ as above put\n$$\n                        \\chi(M)=\\sum_j(-1)^j[H^j(Y,M)] .\n$$\nWe check that this expression takes values in the Grothendieck group\nof admissible finitely generated pairs. Take the alternating chart\ncomplex on a finite affine cover with affine intersections. For example\nuse principal projective charts subordinate to F2. On affine opens\nthe corresponding complex for a principal cover is exact after\naugmentation. For each cocycle clear denominators of its finitely\nmany entries in the extra first index by a common power of the\ncorresponding covering function. Increase the power to make the\ncocycle equations hold before that localization. Sum the lifted entries\nagainst coefficients expressing one by those powers. The alternating\ncocycle equations give a primitive, including gluing in degree zero.\nThe double complex for two covers, refined on intersections by\nprincipal opens, proves independence of the cover. Short exact\nsequences give long exact sequences since sections on each affine\nintersection are module sections.",
+      "uses": [
+        "CasianP2",
+        "ACPS1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On sections of each intersection the constant Lie letters act and\ncommute with restriction. To obtain the $J$ action on cohomology,\npull back to $J\\times Y$, apply equivariance and change the cover by\n$(j,y)\\mapsto(j,jy)$. On the product cover the cohomology is\n$\\mathbf C[J]\\otimes H^q(Y,M)$ by exactness over the field. This\ngives a coaction satisfying the product identity by the same\nconstruction over $J\\times J$. Thus every vector has finite translate\nspan (only finitely many coefficients occur in its coaction).\nDifferentiation agrees with $\\mathfrak k$ on cohomology, since over\nthe dual numbers a first-order motion preserves each open and the\nchart action differentiates to the given operators. The same reasoning\ngives covariance for all components.\n\nFilter by the finite sheaves $F_p M$. Each\n$\\operatorname{gr} H^j(Y,M)$, filtered by images on cohomology,\nis a subquotient over $S(\\mathfrak g)$ of\n$H^j(Y,\\operatorname{gr} M)$. Indeed the image of $H^j(Y,F_pM)$\nin $H^j(Y,\\operatorname{gr}_p M)$ surjects onto the level-$p$\nquotient of the cohomology filtration, by exactness at the middle\nof the sequence for $F_{p-1}\\subset F_p$. The maps respect the\nsymbol multiplication as $p$ varies. Every cocycle lies in some\nlevel by the finite cover.",
+      "uses": [
+        "CasianP1",
+        "CasianP2",
+        "CasianF1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The latter graded cohomology is finite over $S(\\mathfrak g)$.\nView $\\operatorname{gr} M$ as a coherent module on the projective\nflag variety over that affine ring by P2. Use\nPS1–PS3, including the local module\npresentations of FL4. In detail, clear homogeneous\ndenominators to extend each local generator after a twist. A further\ncommon power clears the differences on overlaps. This gives a\nsurjection from a finite sum of projective shifts, with coherent\nkernel, and can be repeated for the kernel. For each free shift the\nalternating chart complex splits into Laurent monomials. A proper\nnonempty set of negative coordinates contracts by inserting an\nindex outside that set. Only the all-negative and the all-nonnegative\nparts contribute, both finite in the prescribed degree. Descending\nin cohomological degree in the presentation sequences gives finite\ngeneration for every coherent module. For each single filtration\nlevel use the same argument over $\\mathbf C$ to get finite dimension.\nIt follows by lifting generators downwards that $H^j(Y,M)$ is\nfinitely generated over $U(\\mathfrak g)$.",
+      "uses": [
+        "ACPS1",
+        "ACPS2",
+        "ACPS3",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Finally the graded cohomology is killed by the $\\mathfrak k$\nsymbols and by powers of the invariant polynomials and central\ncoordinates of P2. For each compact type $\\delta$ take its dual\ntensored with the finite compact generating span of the graded\nmodule. By the compact covariant argument before (FT4)\nthe $K$-invariants of the polynomial algebra on $\\mathfrak p$ tensored\nwith this span are finite over the algebra of the indicated invariant\npolynomials. The proof uses restriction to a maximal split space,\nintegrality of the restricted root coordinates and averaging over\nthe full compact group. It applies here with the same inner adjoint\naction and split central coordinates. Taking invariants surjects\nonto the desired graded multiplicity space by averaging lifts.\nThe powers killing it make this space finite dimensional. Summing\nmultiplicities over the filtration proves admissibility. Thus $\\chi$\nis defined and additive, with finite length also following from\n(FT3) there.",
+      "uses": [
+        "RealPairCovariants",
+        "RealPairLength",
+        "CasianP2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

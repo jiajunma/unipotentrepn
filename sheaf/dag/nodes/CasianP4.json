@@ -1,0 +1,58 @@
+{
+  "id": "CasianP4",
+  "kind": "statement",
+  "source": "Counting v4 pp. 33–34, C-4.11, P4",
+  "statement": "For a Weyl module on r variables with exhaustive finite levels of growth O((1+m)^r), multiplication and differentiation of degree at most one, the coordinate kernel and cokernel admit levels of growth O((1+m)^(r−1)). The coordinate Koszul homologies at a point are finite. This applies to the modules in P3.",
+  "stmt_deps": [
+    "CasianFlagOperators"
+  ],
+  "proof_deps": [
+    "CasianP1",
+    "CasianP3"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4, C-4.11, complexified Grothendieck groups. Real group in Harish-Chandra’s class, the given maximal compact and all covering kernels. Use the specified map ι and Qι for tensors.",
+    "issue": 740,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/points.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct proof via exterior chains, flag charts and polynomial coefficients. lean/blueprint/papers/casian/points.md §P4",
+  "proof": [
+    {
+      "text": "Suppose a Weyl module on $r$ variables has exhaustive increasing\nfinite-dimensional levels $V_m$ of size $O((1+m)^r)$, with coordinates\nand derivatives raising the level by at most one. Centre the first\ncoordinate $x$ at the point. Both $\\ker x$ and $V/xV$, filtered by\nintersection and image, have size $O((1+m)^{r-1})$ and inherit the\nsame operator bounds for the other variables.\n\nIndeed if $u_i$ are independent at level $m$ in $\\ker x$, all\n$\\partial_x^j u_i$, $0\\le j\\le m$, are independent at level $2m$.\nApply $x^j$ for the largest exponent in a proposed relation to get\nthe nonzero multiplier $(-1)^j j!$ and descend. For the cokernel put\n$T_x=\\bigcup_j\\ker x^j$. The same calculation, subtracting the\nhighest derivative term of any element killed by a power and\ndescending, gives\n$$\n          T_x=\\bigoplus_{j\\ge0}\\partial_x^j\\ker x,\\qquad xT_x=T_x.\n$$\nThus $V/xV$ is the cokernel in $V/T_x$, where $x$ is injective.\nTake independent classes at level $m$ in the cokernel and lift there\nto representatives in the quotient module at level $m$. Their\nmultiples by $1,x,\\ldots,x^m$ are independent, by reducing modulo\n$x$ and cancelling $x$ in succession. In either calculation divide\nthe bound at $2m$ by $m+1$. This argument requires no finite generation\nof the intermediate modules.",
+      "uses": [
+        "CasianP1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $y$ use the Koszul complex of the $d$ centred coordinates on\nthe module. Adjoining one variable is taking the cone of its\nmultiplication. A bounded double complex computed in either order\ngives successive subquotients of the first homologies and preserves\nthe alternating sum once these are finite. Explicitly, filter the\ntotal complex by one index, first take cycles modulo boundaries\nwithin the columns, then take the differential given by the next\ncolumn. At distance $j$ retain leading terms extendible to cycles\nthrough $j-1$ further columns and divide by incoming boundaries to\nthat distance. The next differential is the leading remaining error.\nChanging an extension changes that error by an incoming boundary.\nIts kernel is precisely extendibility one column further. Beyond\nthe width this gives the graded pieces of total homology. This\nproves the assertion and works in any of the module categories here.\nApplying the one-variable estimate until $r=0$ shows that all\ncoordinate homologies are finite-dimensional, by induction on $r$\nusing first the complex for $x$ and then the remaining variables.\nUse the levels of P3 to start.",
+      "uses": [
+        "CasianP3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The complexes compute $\\operatorname{Tor}^{\\mathcal O_y}_j(\\mathbf C_y,M_y)$.\nThe free coordinate resolution is exact by successively cancelling\neach variable on the quotient by the previous ones. Localization\ndoes not change the answer since the coordinates act by zero on the\nhomologies by exterior insertion. A change of generators of the\npoint ideal gives the same tests. Lift the identity between resolutions\ndegree by degree by freeness and exactness, and lift the difference\nof any two lifts one degree higher to obtain a homotopy.",
+      "uses": [
+        "CasianP3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "CasianF3",
+  "kind": "statement",
+  "source": "Counting v4 pp. 33–34, C-4.11, F3",
+  "statement": "The full J has finitely many orbits on the complex flag variety. Each contains a Borel above a θ-stable real Cartan. Such Cartans up to G-conjugacy can be represented up to K-conjugacy.",
+  "stmt_deps": [
+    "CountingCartanTarget"
+  ],
+  "proof_deps": [
+    "CasianF2",
+    "CasianF1",
+    "ReductiveCompactForm",
+    "RealPairPolar"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4, C-4.11, complexified Grothendieck groups. Real group in Harish-Chandra’s class, the given maximal compact and all covering kernels. Use the specified map ι and Qι for tensors.",
+    "issue": 740,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/flags.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct proof via exterior chains, flag charts and polynomial coefficients. lean/blueprint/papers/casian/flags.md §F3",
+  "proof": [
+    {
+      "text": "For each Borel $\\mathfrak b_y$ choose a common Cartan with\n$\\theta\\mathfrak b_y$ as in F2. It can be chosen $\\theta$-stable.\nIndeed $\\theta$ acts on the torsor of common Cartans through the\ninvolution of the common unipotent group. For a starting point $p$\nwrite $\\theta p=up$. Then $\\theta u=u^{-1}$ by simple transitivity\nand $u^{1/2}p$ is fixed, using the polynomial logarithm.\n\nWe give the two conjugacy arguments needed for this assertion to\nindex the **actual** Cartans. Ignore the centre temporarily. A\n$\\theta$-stable Cartan has an ordered basis $x_i$ of $\\theta$-eigenvectors.\nIts orbit as a tuple under $J^0$ is closed in the ordinary topology.\nHere is a local proof. In any limit $(y_i)$ the brackets are zero,\nthe Killing Gram matrix is the same nonsingular matrix and the\nmatrices $\\operatorname{ad}y_i$ are semisimple, since the same\nsquare-free polynomials annihilate them. One fixed linear combination\n$y$ remains regular semisimple by the same test and the characteristic\npolynomial. Hence the span $\\mathfrak d'$ is its Cartan centralizer.\nFor a nearby tuple in the orbit write the corresponding combination\nuniquely as\n$$\n                 \\exp(\\operatorname{ad} Z)(y+D'),\n \\qquad Z\\in[\\mathfrak s,y],\\quad D'\\in\\mathfrak d'\n$$\nwith both coordinates small. The derivative is invertible by the root\ndecomposition. Each root value of $y+D'$ belongs to the fixed finite\nspectrum and is close to its old value, so $D'=0$. After this conjugation\nthe other entries lie in the same Cartan and are fixed by the same\nargument. Both summands of the coordinate decomposition are\n$\\theta$-stable, the first because it is the sum of all nonzero root\nspaces for the stable Cartan. Applying $\\theta$ to the resulting\ntuple identities and using the fixed eigenvector signs gives another\nsolution with $Z$ replaced by $\\theta Z$. Thus $Z=\\theta Z$, so this\nis a conjugation from $J^0$ and the limit belongs to the orbit.",
+      "uses": [
+        "CasianF2",
+        "CasianF1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Minimize $\\sum_i\\|\\operatorname{ad}x_i\\|_{\\rm HS}^2$ on the closed\norbit using the compact metric. At a minimum put $A_i=\\operatorname{ad}x_i$.\nThe sum $\\sum_i[A_i,A_i^*]$ is a self-adjoint inner derivation fixed\nby $\\theta$, since $A_i^*=-\\operatorname{ad}(\\tau x_i)$ and $\\theta$\ncommutes with $\\tau$. Vary in that very direction. The derivative is\ntwice the trace of its square, so the sum is zero. Commuting complex\nmatrices admit a common invariant flag (take a successive common\neigenvector), hence an upper triangular form in an orthonormal basis.\nThe first diagonal entry of the sum is the sum of squares of the\noff-diagonal first rows. They vanish. Repeat on the remaining block.\nAll the $A_i$ are diagonal together with their adjoints. Therefore\n$\\tau x_i$ centralizes the Cartan and belongs to it. The Cartan is\nnow stable under $\\sigma=\\theta\\tau$ as well. It is the complexification\nof a real Cartan.",
+      "uses": [
+        "CasianF1",
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a real Cartan start instead with a real basis and take the orbit\nunder $G^0$. A real regular combination exists by avoiding finitely\nmany proper real subspaces. The same closedness proof uses $\\sigma$\nin the local uniqueness argument. The self-adjoint variation is real,\nso minimization gives $\\tau$-stability and then $\\theta$-stability.\nLastly, if $g$ carries one $\\theta$-stable real Cartan onto another,\nwrite $g=k\\exp X$ by (PG1). In the adjoint action,\n$\\operatorname{Ad}(g)^*\\operatorname{Ad}(g)=\\exp(2\\operatorname{ad}X)$\nnormalizes the first Cartan, by $\\theta$-stability. Its restriction\nhas finite order by F2 and positive spectrum, so is the identity.\nThe positive square root fixes that Cartan too. Thus $k$ carries\none onto the other. All statements extend by adjoining the centre.",
+      "uses": [
+        "CasianF2",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "There are finitely many $J$-orbits on $Y$. One way to see the\nfiniteness without assuming a Cartan count is to stratify by the\nrelative position of $y$ and $\\theta y$. The diagonal $L$-orbits on\n$Y\\times Y$ are finite in number by F2 and are stable or disjoint\nunder $(y,z)\\mapsto(\\theta z,\\theta y)$. On a stable orbit take\nits fixed locus. It is smooth with tangent the fixed tangent space,\nas is seen by averaging a coordinate chart with its transform by\nthe linearized involution. The orbit tangent is a quotient of\n$\\mathfrak s$, so averaging lifts shows the fixed tangent is the\nimage of $\\mathfrak s^\\theta$. Therefore $J^0$-orbits in the fixed\nlocus are open. Here algebraic group orbits are locally closed and\nsmooth. The image argument in F2 gives an open of the closure and\ntranslations cover the orbit by such opens. Smoothness follows by\ntranslating smooth points, or by the constant-rank orbit charts in\ncharacteristic zero. An orbit of full tangent dimension is Zariski\nopen in its smooth component by local closedness and dimension.\nThere are only finitely many components by Noetherianity. Projection\nto $y$ proves the assertion.",
+      "uses": [
+        "CasianF2",
+        "CasianF1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In particular every orbit has a representative at a Borel over one of\nthe chosen $\\theta$-stable real Cartans. If the original representatives\nwere not stable, transport the target by conjugating **both** the\nCartan and its Borel. The transport preserves all two-sided ideals,\nbecause an ideal is invariant under the adjoint derivations on each\nfinite PBW level and the action is inner. The finite tensors are\ntransported by the given group matrices.",
+      "uses": [
+        "CasianF2",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

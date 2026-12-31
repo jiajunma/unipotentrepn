@@ -1,0 +1,47 @@
+{
+  "id": "RealPairCovariants",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_detector.tex",
+  "statement": "Polynomial compact covariants on the complexified noncompact summand are finite over the algebra of restricted adjoint characteristic coefficients and split linear functions.",
+  "stmt_deps": [
+    "RealPairSetting"
+  ],
+  "proof_deps": [
+    "RealPairPolar",
+    "CompactTensorInvariants",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "scope": "Complex reductive Lie algebras and real groups in Harish-Chandra’s class with all compact components.",
+    "issue": 41,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_detector.tex"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/src/chapters/written_detector.tex, resegmented for the written graph.",
+  "proof": [
+    {
+      "text": "Identify $\\mathfrak g$ with its dual by $B$ on\n$\\mathfrak s$ and a nondegenerate form on the centre\nmaking its compact and split parts orthogonal. Write\n$\\mathfrak p$ for the complexification of $\\mathfrak p_0$\nand $\\mathfrak a_{\\mathbf C}$ for that of $\\mathfrak a$.\nUse the homogeneous invariant polynomials $q_i$ given by\nthe positive-degree coefficients of\n$\\det(t-\\operatorname{ad}X|_{\\mathfrak s})$ and the\nsplit linear coordinates. Put $z_i=\\operatorname{sym}(q_i)$\nin $Z$. The following two consequences use only (PG3).\n\\begin{enumerate}\n\\item On $\\mathfrak a_{\\mathbf C}$ these restrictions\ngenerate an algebra over which the full polynomial\nring is finite. Each restricted root is integral by\nthe displayed characteristic polynomial. Their span\nannihilates exactly the split central part, by\nfaithfulness on $\\mathfrak s$ and simultaneous\ndiagonalization. Together with the split linear\ncoordinates they span all linear polynomials.\nAdjoining each integral generator needs only its\npowers below the degree of its monic equation.\nConsequently, for some $d\\ge1$, every homogeneous\npolynomial of degree $d$ there is a sum\n$\\sum_i p_i q_i|_{\\mathfrak a_{\\mathbf C}}$ with\n$p_i$ homogeneous of degree $d-\\deg q_i$, omitting\nnegative indices. Indeed the quotient by the positive\ngenerators is finite dimensional and graded.\n\\item On $\\mathfrak p$ restriction injects the\n$K$-invariant polynomials into those on\n$\\mathfrak a_{\\mathbf C}$, by compact diagonalization\nof the real points and polynomial density of a real\nform (apply the single-variable root bound successively).\nHence the invariant algebra is a finite module over\nthe restrictions of our $q_i$ by the preceding\nfiniteness and Noetherianity. For any finite-dimensional\ncompact $E$ the same finiteness holds for\n$(\\mathbf C[\\mathfrak p]\\otimes E)^K$ by the polynomial\naveraging argument.\n\\end{enumerate}",
+      "uses": [
+        "RealPairPolar",
+        "CompactTensorInvariants",
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

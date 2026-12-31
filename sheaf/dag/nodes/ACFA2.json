@@ -1,0 +1,42 @@
+{
+  "id": "ACFA2",
+  "kind": "statement",
+  "source": "AC companion FA2",
+  "statement": "Polynomial rings over Noetherian rings are Noetherian. Graded generators lift for bounded below good filtrations. Localization is exact and vanishing of the residue fibre forces local vanishing for finite modules.",
+  "stmt_deps": [],
+  "proof_deps": [],
+  "bmsz": {
+    "scope": "Commutative algebra and finite matrix preliminaries of the AC companion, with the stated base rings.",
+    "issue": 59,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/elementary-steps.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/ac/elementary-steps.md, resegmented for the written graph.",
+  "proof": [
+    {
+      "text": "A submodule of a finite free module over a commutative Noetherian ring is finite. Project to the last coordinate, lift generators of the image ideal, and use induction on the kernel. Taking inverse images proves the assertion for every finite module. In one extra polynomial variable the leading coefficients of the elements of a nonzero ideal, together with zero, form an ideal of the coefficient ring by matching degrees with powers of the variable. Choose finitely many lifts of generators and let $d$ bound their degrees. Cancel the leading term of any polynomial of degree at least $d$ until the degree is less than $d$. The part of the ideal below $d$ is a submodule of a finite free module and is therefore finite. This proves Noetherianity with one extra variable and then any finite number by induction. It passes to quotients by inverse image and to localizations by clearing denominators. In particular it applies to all the affine, Laurent and Rees coefficient rings used here. For filtered associative rings with nonnegative exhaustive filtration and Noetherian associated graded ring, use the leading classes of a submodule of a finite free filtered module. Lift finitely many homogeneous generators and successively subtract leading multiples. The degree strictly decreases and the lifts generate. This proves the left-module assertions in B2 and S3. The power series case needed for completion is proved separately in G5.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Over a local ring $(A,\\mathfrak m)$, if a finite module $N$ equals $\\mathfrak m N$, express a generating column $v$ as $Cv$ with entries of $C$ in $\\mathfrak m$. Multiplication by the adjugate gives $\\det(1-C)v=0$ and that determinant is a unit. Thus $N=0$. Apply this to the quotient by any chosen lifts to see that lifts of fibre generators generate locally. For a finite module over a ring $R$, if its localization at a prime $\\mathfrak p$ vanishes, each generator is killed by an element outside $\\mathfrak p$. Their product kills the whole module. Consequently this vanishing persists on one principal open, and support is precisely the zero set of the annihilator. Localization preserves exact sequences by clearing denominators, including an extra multiplier when a numerator maps to zero only after localization. This proves all local generating and vanishing tests used in B4 and S1–S2.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

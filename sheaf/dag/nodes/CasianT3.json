@@ -1,0 +1,84 @@
+{
+  "id": "CasianT3",
+  "kind": "statement",
+  "source": "Counting v4 pp. 33–34, C-4.11, T3",
+  "statement": "For admissible finitely generated X every D^q X is a finite length object of the Borel category with the full Cartan action. Its alternating Cartan character satisfies the finite numerator formula (T4).",
+  "stmt_deps": [
+    "NilradicalComplex"
+  ],
+  "proof_deps": [
+    "CasianP5",
+    "CasianT1",
+    "CasianF2",
+    "CasianT2",
+    "CasianF4",
+    "CasianP2",
+    "PBWFilteredBasis",
+    "ReductiveCompactForm"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4, C-4.11, complexified Grothendieck groups. Real group in Harish-Chandra’s class, the given maximal compact and all covering kernels. Use the specified map ι and Qι for tensors.",
+    "issue": 740,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/torsion.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct proof via exterior chains, flag charts and polynomial coefficients. lean/blueprint/papers/casian/torsion.md §T3",
+  "proof": [
+    {
+      "text": "Let $X$ be an admissible finitely generated pair. The groups\n$H^q(\\mathfrak n,X)$ for the ordinary action on $X$ are finite.\nIn dimension $d=\\dim\\mathfrak n$ the exterior pairing gives\n$$\n      H^q(\\mathfrak n,X)\\simeq\n          H_{d-q}(\\mathfrak n,X)\\otimes\\det\\mathfrak n^* .\n          \\tag{T3}\n$$\nFor example contract a top covector with the complementary chain,\nkeeping its $X$ coefficient. Wedge by a dual basis vector becomes\ndeletion of that basis vector with the exterior sign. The bracket\nterms on complementary indices become the chain brackets, with\nthe terms on the top covector equal to the trace of the adjoint\naction on $\\mathfrak n$, which is zero by strict triangularity.\nAn overall sign in each degree is removed by changing the signs\nof the consecutive identifications. This proves the comparison\nwith the diagonal Cartan and $T$ actions. Finiteness follows from\nP5.",
+      "uses": [
+        "CasianP5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Filter $R$ by polynomial monomials in logarithm coordinates of\ntotal root height at most $m$, starting at zero. A coordinate\non the line of the positive root $\\beta$ has character $-\\beta$\nfor inverse conjugation, meaning the inverse of the actual root\ncharacter of $H$. Every height level is finite. The operator\n$-\\mathcal R_Y$ for a positive root vector lowers height by the\nheight of its root, by the root weights of the bracket expansion\nfor multiplication. Thus each graded cochain complex for the\nusual Cartan action is the ordinary cochain complex of $X$ tensored\nwith that finite homogeneous polynomial space, with no action of\n$\\mathfrak n$ on the latter. Denote the height truncation of (T1)\nby $C_{\\le m}$. The usual $\\mathfrak h$ action preserves it, even\nthough (T2) need not preserve it.",
+      "uses": [
+        "CasianT1",
+        "CasianF2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By the long exact sequences, the cohomologies of $C_{\\le m}$ are\nfinite-dimensional. Their Cartan spectra lie in the finite ordinary\ncohomology spectra minus sums of positive roots of total height\nat most $m$. Every fixed weight stabilizes in the following strong\nsense. Above a fixed height, the graded piece has no cohomology at\nthat weight in any degree, by evaluating on the element with all\nsimple roots one. The maps on generalized weight spaces of the\ntruncation cohomologies are then isomorphisms by the long exact\nsequence. These statements apply with the full $T$ action, which\ncommutes with $\\mathfrak h$. Passing to the union gives a locally\nfinite Cartan action with finite generalized weight spaces. With\nT2 it integrates to $H$ via F4.",
+      "uses": [
+        "CasianT2",
+        "CasianF4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We now have the finite-length and finite-generation assertions\nneeded in the target category. In any nonzero subquotient of\n$D^qX$ a maximal weight exists by the finite list of upper bounds\nand discreteness in the root cone (one can start at any weight\nand move upwards). Its weight space is killed by $\\mathfrak n$.\nOnly finitely many highest weights can occur. The central coordinates\nand the derived quadratic Casimir satisfy fixed monic polynomials\non $X$ by the finite compact generating space argument of P2, and\nhence on $D^q X$ by T2. On a highest eigenvector of weight $\\mu$\nthe latter scalar is\n$\\langle\\mu+\\rho,\\mu+\\rho\\rangle-\\langle\\rho,\\rho\\rangle$\non the derived part, by ordering the paired root terms of the\ninverse Killing tensor and commuting the positive letters to the\nright. Its real part tends to positive infinity on an unbounded\nsequence within any of the finite translates of the negative root\ncone of lattice points, since the root span has positive definite\nreal form and the imaginary part of the weight is fixed there.\nTogether with the central coordinates this leaves finitely many\nweights. Generalized eigenspaces are exact on locally finite\nmodules by lifting in finite spans. Strict inclusions are therefore\ndetected by the sum of these finitely many finite weight dimensions.\nThus length is finite. Each vector has a finite Borel span by the\nupper weight bound and finite weight dimensions. A finite-length\nmodule for the pair is finitely generated over $U(\\mathfrak g)$\nby taking finite $H$-spans of generators for its simple factors\nand lifting through the filtration. This proves\n$D^q X\\in\\operatorname{Rep}(\\mathfrak g,H,\\mathfrak b)$.",
+      "uses": [
+        "CasianP2",
+        "CasianT2",
+        "PBWFilteredBasis",
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $\\operatorname{ch}_H$ for the list of generalized weights\nwith full compact type classes. In the space of formal sums bounded\nabove by finitely many translates as above, the preceding truncation\nand stabilization argument gives\n$$\n \\operatorname{ch}_H\\left(\\sum_q(-1)^q[D^qX]\\right)\n  = \\prod_{\\beta>0}(1-a_\\beta^{-1})^{-1}\n                     \\sum_q(-1)^q[H^q(\\mathfrak n,X)] .        \\tag{T4}\n$$\nHere $a_\\beta$ is the character on the root line, including its\ncomponent values. Each coefficient is computed by a finite number\nof terms. Indeed the inverse factors count the monomials of $R$\nin logarithm coordinates, and the Euler sum is additive over each\nfinite truncation. Multiplying by the finite product of the\ndenominators is valid in this space. This argument handles singular\nweights and generalized central characters without a regular\ntranslation.",
+      "uses": [
+        "CasianT1",
+        "CasianP5"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

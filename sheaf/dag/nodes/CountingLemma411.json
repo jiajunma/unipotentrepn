@@ -1,0 +1,63 @@
+{
+  "id": "CountingLemma411",
+  "kind": "statement",
+  "source": "Counting v4 pp. 33–34, C-4.11, C2",
+  "statement": "Counting v4 Lemma 4.11. For every G, ι, Q and K of §4, any real Cartan representatives and any Borel above each one, the alternating derived torsion map γ_G on the entire complexified group of admissible finitely generated pair classes is an injective R(g,Q)-linear map to the sum of the Cartan Borel groups and carries K_I into the corresponding sum for every two-sided ideal I.",
+  "stmt_deps": [
+    "CasianEulerMap"
+  ],
+  "proof_deps": [
+    "CasianC1",
+    "CasianT3",
+    "CasianB3",
+    "CasianP2",
+    "CasianP5",
+    "CasianD3",
+    "CasianD4",
+    "CasianD5",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4, C-4.11, complexified Grothendieck groups. Real group in Harish-Chandra’s class, the given maximal compact and all covering kernels. Use the specified map ι and Qι for tensors.",
+    "issue": 740,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/README.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=33"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct proof via exterior chains, flag charts and polynomial coefficients. lean/blueprint/papers/casian/README.md §C2",
+  "proof": [
+    {
+      "text": "Suppose the Euler sum vanishes for a finite complex linear combination\nof input classes. Take the formal Cartan character in each component.\nIt is additive on the target because a finite generating Borel span and PBW\nbound its weights above and give finite generalized weight spaces,\nand exactness on each space follows by finite-dimensional lifting.\nBy (T4), multiplying by the root denominator gives zero ordinary\ncohomology Euler class. By (T3) undo the invertible determinant twist\nand the common sign to get zero nilradical homology Euler class.\nB1–B3 propagate this vanishing from the single chosen\nBorel to every Borel over that Cartan.\n\nUse the homology sheaves of (P2) with alternating signs. By (P3) of\nP1–P5 their virtual class has zero derived point tests\nat every orbit representative. D1–D3 remove these\norbits in succession, proving the class zero. D4–D5\ntake its global Euler class and give $|W|$ times the starting virtual\npair. This proves joint injectivity. In particular no independence\nof real distribution characters or character formula on a regular\nchamber is needed.",
+      "uses": [
+        "CasianC1",
+        "CasianT3",
+        "CasianB3",
+        "CasianP2",
+        "CasianP5",
+        "CasianD3",
+        "CasianD4",
+        "CasianD5",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

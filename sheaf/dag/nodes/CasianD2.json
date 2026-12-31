@@ -1,0 +1,77 @@
+{
+  "id": "CasianD2",
+  "kind": "statement",
+  "source": "Counting v4 pp. 33–34, C-4.11, D2",
+  "statement": "The test at such a representative determines the equivariant class on the open neighbourhood where O is the full support, with its vertical action and stabilizer.",
+  "stmt_deps": [
+    "CasianFlagTest"
+  ],
+  "proof_deps": [
+    "CasianD1",
+    "CasianP1",
+    "CasianP5",
+    "CasianF3",
+    "CasianF4"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4, C-4.11, complexified Grothendieck groups. Real group in Harish-Chandra’s class, the given maximal compact and all covering kernels. Use the specified map ι and Qι for tensors.",
+    "issue": 740,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/detection.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct proof via exterior chains, flag charts and polynomial coefficients. lean/blueprint/papers/casian/detection.md §D2",
+  "proof": [
+    {
+      "text": "Use a representative over a real Cartan as in F3–F4. The $T$ action\nin (D2) is the action on the fibre times the conormal determinant,\nby functoriality of the normal Koszul calculation. The action of\n$\\mathfrak h$ on the test equals the vertical action of\n$\\mathfrak h_{\\rm abs}$ at this flag, using the identification\n$\\mathfrak h\\simeq\\mathfrak b_y/\\mathfrak n_y$.\nHere is the verification, which also fixes the differential shift.\nWrite the constant operator $H\\in\\mathfrak h$ in (P1) as\n$$\n               \\sum_i a_i(x)\\partial_i + D(x)\n$$\nwith $D(x)$ vertical. The $a_i$ vanish at the origin. Write\n$a_i=\\sum_j c_{ij}x_j$. Lift the vector field on the Koszul\nresolution by sending the $i$th exterior generator to\n$\\sum_j c_{ij}\\epsilon_j(1)$, with $\\epsilon_j$ exterior multiplication\nby the $j$th generator. Its action together with the first term on $M$ is the\nanticommutator with the homotopy\n$\\sum_{ij} c_{ij}\\epsilon_j\\partial_i$ on that complex. This follows from\n$[\\partial_i,x_l]=\\delta_{il}$ and contraction against the\ncoordinates. The difference $D(x)-D(0)$ also acts by zero on\nhomology since every $x_i$ acts by zero and the vertical operators\ncommute with the differential. This proves the assertion. In\nparticular the vertical action on the right of (D2) is read on\n$P(y)$ alone. The conormal determinant for $T$ must still be kept.",
+      "uses": [
+        "CasianD1",
+        "CasianP1",
+        "CasianP5",
+        "CasianF3",
+        "CasianF4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On $P(y)$ the action of the connected unipotent subgroup of $J_y$\nis trivial. For $Z\\in\\mathfrak k\\cap\\mathfrak n_y$ the vertical\nvalue is zero. Its vector field vanishes at $y$ and is tangent to\n$O$. On $P(y)$ the tangential terms give zero. Each normal term\n$a_j\\partial_{z_j}$ contributes\n$-\\partial_{z_j}a_j(y)$ by commuting the factor in the orbit ideal\npast the derivative. The sum is minus the trace of the infinitesimal\naction on the normal equations, zero for a unipotent group. The\nexponential and F4 give the assertion. Thus the finite fibre with\nits stabilizer action and commuting diagonal operators is completely\nrecorded by $T$ and the vertical action. The latter commutes with\n$J$ by P1. Filter into generalized diagonal weights, and then by\npowers of the corresponding maximal ideals. On a resulting layer\nthe diagonal acts by scalars and the compact representation splits.\nThe class in (D2) determines exactly these multiplicities, since\nfinite-dimensional representations of $T\\times\\exp\\mathfrak a_0$\nsplit on $T$ and have only generalized weights on the vector group.\nUndo the same invertible $T$ determinant on every fibre.",
+      "uses": [
+        "CasianD1",
+        "CasianP1",
+        "CasianF4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For clarity we justify that fibre subspaces and maps used in this\ncalculation control the modules on the whole orbit. A stabilizer-stable\nsubspace of $P(y)$ transports uniquely to an equivariant subbundle.\nThe assignment is regular. Its graph in the relative Grassmannian\nis the orbit of the subspace and projects bijectively to $O$. Over\na dense open on a component the inverse is rational and regular.\nIndeed a dominant generically one-to-one morphism in characteristic\nzero between these smooth orbits has equal dimensions by the orbit\ntangent calculation (the stabilizers coincide). Its finite extension\nof function fields has degree one. Otherwise a primitive element has\nseveral distinct roots off its discriminant, giving several points\nover an open after clearing the denominators of the affine coordinates\nin that element and of the element in the coordinates. Restrict to\na dominant component first if necessary. Translating the regular\ninverse covers the orbit. The same argument applied to the graph of\na map gives equivariant bundle isomorphisms. These constructions\nretain the commuting diagonal operators.",
+      "uses": [
+        "CasianD1",
+        "CasianF3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A transported subbundle stable under those operators is also stable\nunder the tangential derivatives on $P$. In fact the $\\mathfrak k$\nfields span the tangent space on $O$. Their actions on $P$ are the\ndifferentials of the equivariant action. Subtract the vertical\noperators and the scalar normal terms just computed along $O$,\nand solve for the tangential derivatives by a nonzero tangent minor.\nThe same reasoning shows that transported isomorphisms commute with\nthose derivatives. Now generate by the normal derivatives in (D1).\nProducts by functions on a normal derivative are obtained by commuting\nthe function to the right, terminating after the derivative order.\nThis proves stability under all functions, and the commuting derivative\nbasis and diagonal operators prove stability under $\\mathcal D$.\nIt also extends an isomorphism uniquely by applying the same normal\nderivatives. On overlaps the construction is intrinsic because it is\ngeneration by $\\mathcal D$ and agreement on the generating subbundle.\nHence the multiplicities read by (D2) determine the class on the\nopen neighbourhood, with no additional choice of a local system.",
+      "uses": [
+        "CasianD1",
+        "CasianP1",
+        "CasianF3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

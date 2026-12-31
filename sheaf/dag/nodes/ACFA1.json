@@ -1,0 +1,42 @@
+{
+  "id": "ACFA1",
+  "kind": "statement",
+  "source": "AC companion FA1",
+  "statement": "Complex polynomials split and one can choose the scalar extensions for the finite matrix reductions of the companion.",
+  "stmt_deps": [],
+  "proof_deps": [],
+  "bmsz": {
+    "scope": "Commutative algebra and finite matrix preliminaries of the AC companion, with the stated base rings.",
+    "issue": 335,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/elementary-steps.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/ac/elementary-steps.md, resegmented for the written graph.",
+  "proof": [
+    {
+      "text": "For a nonconstant polynomial $p$ over $\\mathbf C$, $|p|$ tends to infinity at infinity by the leading term. It has a minimum on a sufficiently large closed disk. At a minimum $a$ with $p(a)\\ne0$ write $p(a+z)/p(a)=1+c z^m+O(|z|^{m+1})$ with $c\\ne0$ and $m\\ge1$. Choose a direction for which $cz^m$ is negative real and let $|z|$ decrease. The higher terms are bounded by a constant times $|z|^{m+1}$ and the modulus is then less than one, a contradiction. Division by linear factors proves splitting. A complex matrix thus has an eigenvector. Passing to the quotient by that line gives an upper triangular basis by induction. Along the resulting invariant flag the product of the linear eigenvalue differences kills the matrix, since each successive factor lowers the corresponding step. In particular a characteristic polynomial $t^n$ implies nilpotence. For a Hermitian matrix an eigenvalue is real by pairing with its eigenvector. The orthogonal complement is invariant, so induction gives an orthonormal eigenbasis. This proves the diagonalizations and positive square roots used for compact matrices. For positive powers the eigenvalues stay positive. Continuity in the matrix and in the exponent on bounded intervals follows locally from the uniformly converging binomial series at $1$ applied to a positive scalar rescaling whose eigenvalues lie strictly between $0$ and $2$.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "The algebraic uses after extending scalars in CFM5 require only a field in which the finitely many normalizations can be made. To adjoin a root choose a monic divisor of least positive degree and take the quotient of the polynomial ring by it. Euclidean division and the least-degree property give inverses to all nonzero classes. Repeat finitely often for the finitely many nonzero pivots and determinant roots in one calculation. Equivalently one may work in an algebraic closure. For existence, over a field $k$ put one variable $x_p$ for every nonconstant monic polynomial $p$ and impose $p(x_p)=0$. The ideal is proper since any identity expressing $1$ uses only finitely many equations and they admit a simultaneous extension by the preceding construction. Enlarge to a maximal ideal and take the quotient. The field is algebraic since any finite list of the variables spans a finite extension by reduction of powers. Iterate this construction and take the union. Each polynomial involves only finitely many coefficients, hence gets a root at the next stage. Here and in extending a basis or a functional one may use the ordinary choice principle, well ordering the underlying set and adjoining an element when the condition is preserved. In the ideal construction a union along a chain stays proper since $1$ would already belong to an earlier member.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ACPS2",
+  "kind": "statement",
+  "source": "AC companion PS2",
+  "statement": "The alternating projective chart complexes of finite graded free shifts have finite cohomology in each fixed degree over a Noetherian base.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "ACFA2"
+  ],
+  "bmsz": {
+    "scope": "Noetherian commutative base and finite homogeneous charts.",
+    "issue": 537,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/projective-sections.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/ac/projective-sections.md, resegmented for the written graph.",
+  "proof": [
+    {
+      "text": "For $0\\le p\\le m$ let\n$$\n   C^p(M)_b=\n    \\bigoplus_{\\substack{I\\subseteq\\{0,\\ldots,m\\}\\\\ |I|=p+1}}\n                 (M[1/\\prod_{i\\in I}X_i])_b.\n$$\nTake zero terms outside this range. The differential sends a family to the alternating sum of its restrictions, deleting each index of the ordered target set with sign $(-1)^{\\text{position}}$ counted from zero. Deleting two in opposite orders gives opposite signs, so $d^2=0$. Write $H^p_b(M)$ for kernel modulo image. In particular $H^0_b=\\Gamma_b$. The terms are exact functors on degree-preserving short exact sequences by localization and taking graded pieces.\n\nFirst take $M=S$ or any shift, absorbing the shift into $b$. Split the complex by exponent vectors $\\nu\\in\\mathbf Z^{m+1}$ of sum $b$, including negative entries. Each element has finite support in $\\nu$. A monomial occurs in the term for $I$ precisely if $I$ contains\n$$\n                  T=\\{i:\\nu_i<0\\}.\n$$\nThe restriction maps on its copies of $R$ are identities whenever the source copy occurs. There are just three calculations.",
+      "uses": [
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* When $T$ is nonempty and proper, choose $v\\notin T$. A contracting map at $I$ reads the value at $I\\cup\\{v\\}$ with sign $(-1)^{\\#\\{i\\in I:i<v\\}}$ if $v\\notin I$, and gives zero otherwise. Only allowed nonempty $I$ are output. In $dh+hd$ the insertion and deletion of $v$ give the identity. All other pairs cancel, including omitted terms where a required negative index would be absent.\n* When $T$ is empty, allow also the empty set at degree $-1$ and use the same contraction with any $v$. Removing that term leaves just the constant family in degree zero.\n* When $T$ is the full set, there is only a copy in degree $m$.\n\nThere are finitely many exponent vectors of the specified sum with all entries nonnegative or with all negative. These are the only contributions. This proves finite generation of every $H^p_b$ for a finite sum of graded free shifts, even when $m=0$ and both possible contributions are tested in degree zero.",
+      "uses": [
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

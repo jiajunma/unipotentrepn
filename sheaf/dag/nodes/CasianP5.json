@@ -1,0 +1,62 @@
+{
+  "id": "CasianP5",
+  "kind": "statement",
+  "source": "Counting v4 pp. 33–34, C-4.11, P5",
+  "statement": "All H_i(n_y,X) are finite. Over a θ-stable real Cartan their alternating H-class equals the alternating derived point tests of the M_i(X), with the actual T action.",
+  "stmt_deps": [
+    "CasianFlagTest"
+  ],
+  "proof_deps": [
+    "CasianF2",
+    "CasianF4",
+    "CasianP1",
+    "CasianP4",
+    "CasianP2",
+    "CasianP3",
+    "CasianF3"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4, C-4.11, complexified Grothendieck groups. Real group in Harish-Chandra’s class, the given maximal compact and all covering kernels. Use the specified map ι and Qι for tensors.",
+    "issue": 740,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/points.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct proof via exterior chains, flag charts and polynomial coefficients. lean/blueprint/papers/casian/points.md §P5",
+  "proof": [
+    {
+      "text": "For a flag as in F4 take the opposite-root chart centred at the flag.\nThe action of its Cartan on the chart is linear in logarithm\ncoordinates. On the coordinate resolution let $T=H\\cap K$ and\n$\\mathfrak h$ act also on the exterior generators as on the\ncorresponding linear functions. Use the diagonal action on the\ntensor with $M$. This gives the intrinsic point action. Indeed for\na change of resolutions a group action can be lifted semilinearly\nand a derivation can be lifted by the Leibniz rule on free bases,\nsolving for the discrepancy with the differential by exactness in\neach successive degree. Two lifts differ by a homotopy as in P4,\nusing linearity of the difference for derivations. The same argument\ncompares composites and brackets. The resulting finite-dimensional\n$(\\mathfrak h,T)$-modules are representations of $H$, by taking the\nmatrix exponential on the split factor of F4. Keep generalized split\nweights. Write\n$$\n           e_y(M)=\\sum_j(-1)^j\n             [\\operatorname{Tor}^{\\mathcal O_y}_j(\\mathbf C_y,M_y)]\n             \\quad\\text{in }K_{\\rm fd}(H).\n$$\nHere $K_{\\rm fd}$ is the complexified Grothendieck group of\nfinite-dimensional representations. Short exact sequences give\nadditivity by the kernels and images in the long exact sequence.",
+      "uses": [
+        "CasianF2",
+        "CasianF4",
+        "CasianP1",
+        "CasianP4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Apply the resolution to (P2). Taking coordinate homology first\njust evaluates the chain complex since each term is free on the\nchart, even for infinite-dimensional $X$. Taking the other order\nand applying P4 proves both finiteness of all the individual\n$H_i(\\mathfrak n_y,X)$ and\n$$\n       \\sum_i(-1)^i[H_i(\\mathfrak n_y,X)]\n                       =\\sum_i(-1)^i e_y(M_i(X)).             \\tag{P3}\n$$\nThe action on the left is the usual diagonal action of $T$ and\n$\\mathfrak h$ on the exterior complex after evaluation. Finiteness\nalso holds at flags outside the chosen list by $J$-transport.\nAll estimates allow $d=0$, where the complex is concentrated in\ndegree zero.",
+      "uses": [
+        "CasianP2",
+        "CasianP3",
+        "CasianP4",
+        "CasianF3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
