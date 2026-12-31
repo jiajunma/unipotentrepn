@@ -1907,3 +1907,6 @@ import CombUnipotent.LeviExtension.PencilInducedChart
 import CombUnipotent.LeviExtension.PencilInducedNegative
 import CombUnipotent.LeviExtension.PencilInducedCenter
 import CombUnipotent.LeviExtension.PencilInducedSection
+import CombUnipotent.LeviExtension.PencilInducedResidual
+import CombUnipotent.LeviExtension.PencilInducedNonzero
+import CombUnipotent.LeviExtension.PencilInducedSingular
