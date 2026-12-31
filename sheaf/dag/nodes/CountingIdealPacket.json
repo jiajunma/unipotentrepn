@@ -1,0 +1,57 @@
+{
+  "id": "CountingIdealPacket",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/counts.md §N5",
+  "statement": "Simple pairs killed by the maximal ideal Iν are exactly the simple classes in the ν block with complex variety contained in Z(U/Iν).",
+  "stmt_deps": [
+    "CountingActualCutoff"
+  ],
+  "proof_deps": [
+    "JosephIntegralCoset",
+    "JosephPairPrimitive",
+    "JosephMaximalCell",
+    "CountingLemma329",
+    "CountingRealSupport"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.2, 4 and 5. Real group in Harish-Chandra’s class. Work on isomorphism classes of simple admissible finitely generated pairs with the given full compact, components and covering action. Use the specified ι, Qι and Λ. The set S is a closed invariant subset of the nilpotent cone. E ranges over irreducibles of H=W(Λ).",
+    "issue": 750,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/counts.md",
+      "papers/BMSZ_JEMS_correction.tex#L88",
+      "papers/BMSZ_correction.tex#L192",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=39"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/counts.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Take $\\mathcal S=Z(U/I_\\nu)$ and let $\\mathcal A$\nbe the selected types in Y5. Move $\\nu$ to a dominant\nrepresentative by $H$ if necessary. For any simple at\nthat character its annihilator $I$ is primitive by D7\nand is contained in the unique maximal ideal $I_\\nu$\nby Y2. Thus $Z(U/I_\\nu)\\subseteq Z(U/I)$, with strict\ninclusion if $I\\ne I_\\nu$ by C-3.29. Conversely a\nsimple killed by $I_\\nu$ has this central character\nsince the central maximal ideal is in $I_\\nu$, and\nits annihilator is $I_\\nu$. This identifies the\nselected simple basis exactly with the classes\nannihilated by $I_\\nu$. In particular no inequality\nof dimensions between real subquotients has been\nassumed.",
+      "uses": [
+        "JosephIntegralCoset",
+        "JosephPairPrimitive",
+        "JosephMaximalCell",
+        "CountingLemma329",
+        "CountingRealSupport"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
