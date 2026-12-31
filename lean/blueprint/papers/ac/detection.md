@@ -44,7 +44,7 @@ This implication does not require irreducibility. It also works if a common powe
 
 ## N3. A strict growth argument with a finite group of components
 
-Here is an elementary version convenient for the full orthogonal group. One can also apply the [verified prime-ideal growth drop](../../../CombUnipotent/Theory/MixedBoundGrowthDrop.lean) to individual simple constituents. The following proof handles the stable core at once.
+Here is an elementary version convenient for the full orthogonal group. For the proof of Theorem 2.1 the shorter route in [chapter 41, (NR8a)](../../src/chapters/written_rankclosure.tex) uses the [verified prime-ideal growth drop](../../../CombUnipotent/Theory/MixedBoundGrowthDrop.lean) on ordinary prime ideals above the annihilator and [the power lemma](../../../CombUnipotent/Theory/MixedBoundPower.lean). It requires no choice of a simple constituent on restriction. The following proof handles the stable core at once.
 
 Assume a right Noetherian algebra $R$ has a group of automorphisms acting through finitely many permutations on ideals, and products of nonzero **stable** ideals are nonzero. Then every nonzero stable ideal $I$ contains an element $c$ with $\ker(c:R\to R)=0$, using left multiplication.
 

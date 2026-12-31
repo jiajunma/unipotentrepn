@@ -169,32 +169,37 @@ the order-$d$ word image on $S$ is at most
 since the local operators on all charts
 determine the action. This includes $R=0$.
 
-Let $J=\operatorname{Ann}S$. It is stable under
-the complex general linear group by the
-finite-word adjoint action as in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AM1}{AM1}. Thus
-$J\subseteq I_\lambda$ by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z1}{Z1}. Every nonzero
-two-sided ideal in $U/J$ acts onto $S$ since
-its image is a nonzero pair submodule. In
-particular products of nonzero ideals are
-nonzero. By \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#A4d}{A4d} the order-$d$ dimension of
-$U/I_\lambda$ is at least a positive constant
-times $(d+1)^D$. This lower bound is the
-central trace calculation \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#L4a}{L4a}, \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Q4}{Q4} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#U4}{U4}
-at the list of strings just computed. It does
-not assume membership of any induced module.
+Let $J=\operatorname{Ann}S$. For the filtration
+in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:mixed_bound_growth}{the quotient growth bound}
+take $B=\mathbf C1+\mathfrak{gl}_n(\mathbf C)$.
+The space counted in (LF2) is the image of $B^d$
+on $S$, hence has dimension $H_J(d)$ since its
+kernel on $B^d$ is precisely $B^d\cap J$. The
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:mixed_bound_filtered}{fixed filtration criterion}
+applies also to the quaternionic row. Indeed the
+fixed points of the conjugate-linear matrix
+involution are a real form. Every matrix splits
+into a fixed one plus $i$ times a fixed one by
+taking half the sum with its conjugate and the
+difference divided by $2i$. Thus the complex
+span of the real letters in (LF2) is all of the
+indicated Lie algebra.
 
-For clarity, if $I_\lambda/J$ were nonzero,
-\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#N3}{N3} applies to the right Noetherian ring $U/J$
-with the trivial component action. Right
-Noetherianity follows from the commutative
-graded quotient. A regular left multiplier
-in the ideal of fixed order at most $l\ge1$
-would bound the quotient dimension through
-$d+l$ by the difference of the dimensions
-of $U/J$ through $d+l$ and $d$. Summing for
-$d=0,l,\ldots,(h-1)l$ gives a lower bound
-of order $h^{D+1}$ against the upper bound
-$O((h+1)^D)$ from (LF2). Thus $J=I_\lambda$.
+By \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#A4d}{A4d} the order-$d$ dimension of $U/I_\lambda$
+is at least a positive constant times $(d+1)^D$.
+This is the central trace calculation \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#L4a}{L4a}, \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Q4}{Q4}
+and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#U4}{U4} at the list of strings just computed.
+It assumes no membership of a flag induction.
+The action of the central kernel on $S$ vanishes
+by the evaluation above. Now take $b=D$ in (NR8a)
+and obtain $I_\lambda^m S=0$. Since the ideal
+is stable, $I_\lambda S$ is a pair submodule.
+If it were $S$ every positive power would act
+onto $S$. Hence $I_\lambda S=0$. Conversely
+$J$ is stable by the finite-word adjoint action
+in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AM1}{AM1}, so $J\subseteq I_\lambda$ by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z1}{Z1}.
+This proves equality without first decomposing
+$S$ as a Lie module.
 We have proved the existence assertion \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#LG1}{LG1}
 on the intended pair, independently of the
 top multiplicity of the whole flag induction.
@@ -296,6 +301,32 @@ include at least
 \]
 distinct isomorphism classes, taking the signed
 copies to form a suffix of each equal run.
+
+We specify the correspondence with the existing
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#prop:a_gl}{sign and strip formulas}.
+Take the decreasing list $c$ as the input to the
+diagram construction. The columns of the resulting
+diagram have heights $c_i$, and the difference of
+its row lengths in positions $b-1,b$ with indexing
+from zero is $m_b$. Erasing the final $d$ box in
+each marked column removes either zero or one box.
+The resulting heights are decreasing exactly when
+the removed boxes occupy a suffix in every equal
+run. Indeed across a strict drop even reducing
+the left height by one preserves weak order.
+Conversely restore the painting from the strip
+by filling the even part of each shortened column
+with dots, its possible last odd box with the
+colour $c$ and the removed box with $d$. The
+sign test reads exactly $e_i=1$ on the shortened
+columns. Thus the $m_b+1$ choices are realized by
+the particular characters used in (LF1), and the
+sign map is injective. Use (7.8) with cutoff
+$c_1$ for a nonempty list and zero otherwise.
+Extra heights above the cutoff have factor one.
+This identifies the lower count with the painting
+count, leaving the upper bound for arbitrary
+simple pairs to prove.
 
 \section{Why the exterior tests exhaust the real row}
 
@@ -606,7 +637,13 @@ recorded. After the last mark the continuation
 is forced down to zero and then alternating.
 Thus \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#RW4}{RW4} gives at most $m+1$ choices per run
 and multiplication over both lists gives
-(LF4). This proves \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#LG2}{LG2}. The constructed
+(LF4). In Lean apply the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#cor:a_gl_rep}{two-list product}
+to the same decreasing input with parity bit zero.
+The even and odd sublists are decreasing, each
+height lies in exactly one, and a missing sublist
+has product one. Use only the equality between
+finite counts here. No multiplicity hypothesis on
+a coherent family occurs. This proves \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#LG2}{LG2}. The constructed
 simple submodules exhaust the real row by
 adjoining any proposed extra simple to their
 finite list.
@@ -618,7 +655,7 @@ scope of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#LR1}{LR1} neede
 \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#A1}{A1} consists of self-adjoint matrices for an
 alternating form. Every simple at the given
 ideal meets the orbit with columns $c$ on this
-slice. Indeed (LF2) is only for the constructed
+slice. Indeed (LF2) was only used for the constructed
 submodule, so for an arbitrary member use
 \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AM2}{AM2}, \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AM3}{AM3} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AM4}{AM4} instead. In the symbolic
 chain above, $x=-X_1Y_1$ satisfies
@@ -681,6 +718,12 @@ argument of chapter 33 applies by \href{https://bmsz-proof-atlas-95.hoxide.chatg
 Any two simples are therefore isomorphic.
 The simple generated by the constant type in
 (LF1) gives the required positive representative.
+For \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#prop:a_gl}{equation (7.9)} the diagram on the
+same input has an all-dot painting precisely when
+every column height is even. It is unique then.
+Consequently the exclusion just proved and the
+singleton in the remaining case match the formal
+cardinality, including the empty diagram.
 
 This proves \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#LG3}{LG3} for both groups. In dimension
 zero the flag is a point, the groups are trivial
