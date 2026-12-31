@@ -1382,3 +1382,6 @@ import CombUnipotent.LeviExtension.WindowTraceAddition
 import CombUnipotent.LeviExtension.WindowTraceScalar
 import CombUnipotent.LeviExtension.WindowTraceSpan
 import CombUnipotent.LeviExtension.WindowTraceExtend
+import CombUnipotent.LeviExtension.WindowDensityBasis
+import CombUnipotent.LeviExtension.WindowTraceIsolate
+import CombUnipotent.LeviExtension.WindowTraceWeight

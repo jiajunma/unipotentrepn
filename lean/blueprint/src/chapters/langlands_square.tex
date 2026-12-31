@@ -188,3 +188,14 @@ projections and the trace comparison on the specified standard modules.
   \leanok
   For a fixed window the map $a\mapsto p a b$ preserves addition and complex scalar multiplication by linearity of the action and both window maps. Taking the trace preserves these identities, as does a finite weighted sum. If two such sums agree on a set, the equality extends to its complex span by induction, using zero, addition and scalar multiplication. A spanning set therefore suffices to test the sums on the entire algebra.
 \end{proof}
+
+\begin{lemma}[Reading one coefficient by interpolation]
+  \label{lem:levi_window_trace_weight}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.window_density_basis, BMSZ.Theory.LeviExtension.CompactBase.window_trace_isolate, BMSZ.Theory.LeviExtension.CompactBase.window_trace_weight}
+  \leanok
+  Suppose the $V_i$ are pairwise nonisomorphic simple modules and $p_i b_i=1$. For each $j$ there exists a single $a\in A$ satisfying $F_c(a)=c_j\dim E_j$ for every complex coefficient vector $c$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Put $S_i$ equal to the image of the chosen finite basis of $E_i$ under $b_i$. The simultaneous projection calculation gives an algebra element which fixes each vector in the selected list and kills the lists at all other indices. For a retraction $p_i b_i=1$ the corresponding compressed traces are $\dim E_j$ at the selected index and zero elsewhere. Evaluating a weighted sum on this one element gives the selected coefficient times $\dim E_j$. No condition on the dimension of the ambient simple modules enters the argument.
+\end{proof}
