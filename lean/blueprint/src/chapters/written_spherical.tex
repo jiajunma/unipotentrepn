@@ -1,0 +1,638 @@
+\chapter{Spherical bounds in the integral proof}
+\label{chap:written_spherical}
+% Paper entries: A-2.1 A-6.3 A-6.4 A-6.15 A-6.16 A-7.11 A-10.9
+
+We derive (PI2), the product identity in (PI8)
+and the estimate on the two independent radial
+variables in (RB12). The only groups needed in
+this chapter are the real groups of the last
+six rows of Table 2.1 and their compact subgroups.
+In Lean start from the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:spherical_matrix_model}{native matrix realization},
+with its signature and topology matched, and use
+the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:spherical_cover_data}{extension to the given cover}.
+We give the matrix argument here so that the
+comparison of coordinates and the bounds used at
+each integral are explicit.
+The proof uses ordinary matrix integration. We
+include the estimate at the singular exponent of
+the spherical integral.
+
+\section{The real coordinates and multiplicities}
+
+Use $d$ for the defining complex dimension, and
+$c=1,2$ as in chapter 31. Work over $\mathbf F$
+equal to $\mathbf R$ or $\mathbf H$, respectively.
+Thus the dimension over $\mathbf F$ is $d/c$
+and $\dim_{\mathbf R}\mathbf F=c^2$.
+Use a right space with the indicated form, linear
+in the second variable and conjugate linear in
+the first. With $*$ denoting conjugate transpose,
+the matrix $B$ of the form satisfies $B^*=\sigma B$.
+It can be taken unitary for the compact metric.
+In ordinary types this is the real orthogonal
+or alternating form. In the starred case one
+can recover it directly from \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#C1}{C1}. Let right
+multiplication by $\mathbf j$ act by the given
+antilinear $J$, and write $B_{\mathbf C}$ for
+the complex bilinear form. Then take
+\[
+        B_{\mathbf C}(Jv,w)-\mathbf j B_{\mathbf C}(v,w).
+\]
+The equalities $J^2=-1$ and
+$B_{\mathbf C}(Jv,Jw)=\overline{B_{\mathbf C}(v,w)}$
+verify the two scalar laws by multiplication
+by $\mathbf j$ and complex numbers. The sign
+is the negative of the complex symmetry.
+Its two components recover the original equations.
+In fact if $B_{\mathbf H}$ denotes this form,
+the complex part of $B_{\mathbf H}(Lv,w)$ is
+$\overline{B_{\mathbf C}(Lv,Jw)}$ by the
+conjugation law. Thus it recovers the compact
+metric with the convention linear in $w$.
+The second quaternionic component is determined
+by this first one applied also to $w\mathbf j$.
+Consequently in an orthonormal frame for the
+compact metric the form matrix is $L$, since
+$L^*B=1$ and $L$ is unitary by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#C1}{C1}.
+An overall sign has no effect on the group.
+
+Take $r$ isotropic pairs and an anisotropic
+middle space $V_0$ of $\mathbf F$-dimension $h$,
+in the following ranges. In $C^*$ the signature
+entries count complex dimensions. Write $e_i(t)=t_i$
+for $0\le i<r$. In this table only, columns $b,b_1,b_2$ in the table
+denote real multiplicities of $e_i\pm e_j$ for
+$i<j$, $e_i$, and $2e_i$, respectively.
+\[
+\begin{array}{c|c|c|c|ccc}
+s&\sigma&r&h& b&b_1&b_2\\ \hline
+ B,D&+&\min(p,q)&|p-q|&1&h&0\\
+ C,M&-&d/2&0&1&0&1\\
+ C^*&+&\min(p,q)/2&|p-q|/2&4&4h&3\\
+ D^*&-&\lfloor d/4\rfloor&d/2-2r&4&4h&1
+\end{array}                                                     \tag{XI1}
+\]
+In positive sign pair opposite unit vectors
+by their sum and difference divided by $\sqrt2$.
+In real alternating type use orthonormal
+symplectic pairs. In quaternionic skew type
+an orthonormal quaternionic basis can be taken
+with form matrix $\mathbf i I$. Indeed a unitary
+skew operator squares to $-1$. Choose a unit
+$\mathbf i$-eigenvector over $\mathbf C$, using
+its $\mathbf j$-mate if needed. Its quaternionic
+line and perpendicular are invariant. Iterate.
+Multiplying alternate vectors by $\mathbf j$
+changes the corresponding sign of $\mathbf i$.
+Take the normalized sum and difference on each
+pair, adjusting the mate by a unit scalar to
+make the pairing one. At most a single skew
+quaternionic line remains. It is anisotropic,
+since $|\bar z\mathbf i z|=|z|^2$. These
+constructions give the maximal numbers of
+pairs. Indeed in positive sign an isotropic
+space injects into each definite part. In
+negative sign it has at most half dimension
+by inclusion in its perpendicular.
+
+Order the frame by the first $r$ lines, $V_0$,
+then the mates in reverse order. The matrix
+$a(t)$ acts by $e^{t_i}$, one, and $e^{-t_i}$
+on these blocks respectively. The real Lie
+equation is $X^* B+BX=0$. In a pair of
+off-diagonal positions for $e_i-e_j$ or
+$e_i+e_j$ a single entry of $\mathbf F$ is free
+and prescribes the other by this equation.
+The block against $V_0$ has $h$ free entries
+and prescribes its mate. At $2e_i$ the single
+entry satisfies $\bar z=-\sigma z$. These are
+all positive restricted weights and give the
+last three columns of (XI1). Here $b$ in the first
+multiplicity column agrees with $c^2$ as in (PI1). Negative weights
+are obtained by $\theta X=-X^*$. The zero
+part consists of the real diagonal directions
+$\mathfrak a$ of $a(t)$, the norm-one changes
+on each pair and the compact middle Lie algebra.
+In the zero part only $\mathfrak a$ is noncompact.
+Write $A$ for the positive diagonal subgroup,
+$M_0$ for its centralizer in the real compact
+group $K$ and $N,\bar N$ for the upper and
+lower unipotent groups of the positive and
+negative weights. We use the matrix groups
+first. Put $T=\sum_i t_i$ on the nonnegative
+chamber. The half sum $\rho$ of positive weights
+with multiplicity is
+\[
+ \begin{split}
+ \rho(t)&=\sum_{i=0}^{r-1}
+          \big(b(r-1-i)+b_1/2+b_2\big)t_i\\
+        &=\frac c2\,\nu_s(d)T-c^2\sum_i i t_i .
+ \end{split}                                                \tag{XI2}
+\]
+This remains true in equal orthogonal signature
+where the last coefficient is zero. With no
+pairs the sum is zero, even if $\nu_s(d)<0$.
+
+\section{Polar and triangular integration}
+
+Every element is in $K a(t) K$ with
+$t_0\ge\cdots\ge t_{r-1}\ge0$. To check this
+write it as a compact times a positive element
+by polar decomposition. The adjoint preserves
+the group since the form matrix is unitary with
+square $\sigma$. The adjoint for the form takes
+a positive isometry to its inverse. Thus real
+powers of this positive element preserve the
+form by diagonalization, and its self-adjoint
+logarithm $X$ anticommutes with the form matrix.
+For the quaternionic spectral argument view
+a self-adjoint operator on the complex space.
+Each real eigenspace is stable under $\mathbf j$
+and has a basis in orthonormal pairs by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#C1}{C1}.
+The positive eigenspaces of $X$ form an isotropic
+space and are taken isometrically to the negative
+ones by $B$. Complete frames in the zero space
+using the same constructions as for (XI1).
+This gives the asserted compact change of basis.
+For the real symmetric and Hermitian cases each
+pair has used one unit of each sign. For the
+skew cases the remaining dimension specifies
+the required frame.
+
+For any nonnegative bound $f(t)$ uniform on
+the two compact factors, Haar integration is
+bounded by a positive constant times
+\[
+       \int_{t_0\ge\cdots\ge t_{r-1}\ge0}
+             f(t)\prod_{\alpha>0}(\sinh\alpha(t))^{m_\alpha}
+                                      \,dt
+                \ \le\ \int f(t)e^{2\rho(t)}\,dt ,           \tag{XI3}
+\]
+where $m_\alpha$ denotes the multiplicity.
+Here is the Jacobian argument. Take local frames
+for $K/M_0$ on the left, and the full $K$ on
+the right. This covers all products since
+$M_0$ commutes with $a(t)$. After translation
+the right columns supply $\mathfrak k$,
+the middle columns $\mathfrak a$. For each
+positive-weight vector $Y$, a remaining compact
+column on the left is $Y+\theta Y$ modulo the
+centralizer. Its translate by
+$\operatorname{Ad}(a(t)^{-1})$ modulo $\mathfrak k$
+is $-\sinh\alpha(t)(Y-\theta Y)$. These vectors
+account for the full dimension by (XI1).
+Changing the outer frames preserves the Haar
+density up to the compact chart factors. Take
+finitely many bounded frame pieces by compactness.
+The omitted walls have null image by covering
+bounded pieces of smaller dimension by small
+cubes and using local Lipschitz bounds. Off the
+walls use countably many invertible charts and
+partition their domains disjointly. Change of
+variables counts each image point at least once,
+which gives the upper bound. In rank zero the
+group is compact. The formula also works with
+an empty root product at positive rank.
+This last case occurs for $D(1,1)$, with
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:spherical_line}{one real axis} and two
+choices of sign for its coordinate.
+
+For the other coordinates write
+\[
+                 g=k(g)a(H(g))n(g),\qquad
+            k(g)\in K,\quad n(g)\in N .
+\]
+Indeed the compact group is transitive on the
+flags of isotropic lines successively enlarged
+by one $\mathbf F$-dimension. Choose orthonormal
+frames adapted to the nested spaces, add their
+$B$-mates with the indicated pairing, then
+match the remaining middle spaces. In their
+stabilizer, upper block triangular elimination
+gives the compact diagonal units and middle
+isometry, the positive diagonal, and the
+unipotent. The compact diagonal factors can be
+absorbed into $K$. The remaining decomposition
+is unique since an upper block triangular unitary
+with positive diagonal and identity middle
+block is the identity. It is smooth by taking
+successive orthonormal frames, or using the
+three Lie summands and local inverse charts.
+In particular $H_i(g)$ is the logarithm of
+the length of the $i$th leading column after
+orthogonal projection away from its predecessors.
+Write $P=M_0 A N$.
+
+With probability compact Haar measure define
+\[
+ \Xi(g)=\int_K e^{-\rho(H(gk))}\,dk,\qquad
+              \int_K\Xi(gkh)\,dk=\Xi(g)\Xi(h).               \tag{XI4}
+\]
+For the product identity insert $hu=k' a(H(hu))n$
+in the defining integral of $\Xi(gkh)$. The new
+height is $H(gkk')+H(hu)$, since $A$ normalizes
+$N$. Average first in $k$ and then in $u$.
+Left and right compact invariance follow directly.
+The inverses of $a(t)$ are compact conjugate to
+$a(t)$ by interchanging lines and mates. This
+also proves inversion symmetry. The modular
+homomorphism is trivial on $K$ by compactness
+and on $A$ by this conjugacy, hence trivial
+by the polar decomposition. Thus inversion
+preserves the full Haar measure as well.
+
+For the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:spherical_iwasawa}{other convention}
+factor $x=\beta(x)\kappa(x)$ with $\beta(x)\in AN$
+on the left and $\kappa(x)\in K$. The diagonal
+logarithm of $\beta(x)$ is $-H(x^{-1})$ by
+uniqueness. At $x=kg$ the positive exponent in
+that convention therefore gives the defining
+integral of $\Xi(g^{-1})$, hence exactly $\Xi(g)$.
+The \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:spherical_native}{native integral and product}
+use this convention. Compact inversion preserves
+the probability measure. All integrands in (XI4)
+are continuous by the triangular decomposition,
+so these compact integrations are finite.
+
+\section{One negative moment on the compact group}
+
+Use the inner product
+on the real Lie algebra from the real trace of
+$X^*Y$. It makes the displayed weight decomposition
+orthogonal and the compact adjoint action orthogonal.
+Put $m=\dim_{\mathbf R}\mathfrak n$ and take a unit
+vector $v$ on the top exterior line of $\mathfrak n$.
+Write $D(g)=\bigwedge^m\operatorname{Ad}(g)$ and
+$b(k)=|\langle D(k)v,v\rangle|$. Then
+\[
+       \|D(g)v\|=e^{2\rho(H(g))},\qquad
+       \max\{e^{-2\rho(t)},e^{2\rho(t)} b(k)\}
+       \le \|D(a(t)k)v\|\le e^{2\rho(t)} .                  \tag{XI5}
+\]
+The unipotent adjoint acts on its Lie algebra
+with determinant one, and $A$ there has determinant
+$e^{2\rho}$. The largest product of $m$ singular
+values on the Lie algebra uses all positive
+weights and the smallest product all negative
+ones, with ties allowed at zero. The remaining
+lower bound is projection onto $v$. If $m=0$
+we use the trivial exterior representation.
+The upper bound in (XI5) already gives
+$\Xi(a(t))\ge e^{-\rho(t)}$.
+
+The other bound will follow from
+\[
+       \int_K b(k)^{-(1-\delta)/2}\,dk
+           \le C\delta^{-L},\qquad 0<\delta\le1,             \tag{XI6}
+\]
+for a fixed nonnegative integer $L$.
+On the identity component of $K$ the flags
+$\bar n P$ with $\bar n\in\bar N$ have full
+measure. Indeed on the open cell with all
+successive diagonal block pivots invertible,
+ordinary lower-diagonal-upper elimination is
+unique. It respects $B$, since the involution
+$g\mapsto B^{-1}(g^*)^{-1} B$ preserves each
+of the three factor classes. The diagonal factor
+is in $M_0 A$. Conversely these products have
+the required pivots. The middle block, when
+present, counts as one pivot. In quaternionic
+coordinates invertibility can be tested on the
+complex matrices. All these conditions hold at
+one and their failures are null on each connected
+compact coordinate domain by the argument
+preceding (RB6). Explicitly the product of
+the squared absolute minors is real analytic,
+nonzero at the identity and rational on translated
+Cayley boxes. It cannot vanish identically on
+any box of the identity component by continuation.
+The cell parametrization is injective and has
+smooth inverse by elimination.
+
+There is a minor component issue here. For the
+orthogonal row in unequal signature, reflections
+in a definite middle direction and simultaneous
+negation of both lines of a pair represent the
+compact components modulo its identity component
+when $r>0$. They normalize $\mathfrak n$. In
+equal nonzero signature the last pair may also
+be interchanged. This replaces $e_{r-1}$ by
+$-e_{r-1}$ in the zero-based indexing. It
+permutes the positive roots since neither a last
+single nor its double is a root in this case.
+In a definite sum-and-difference frame the
+interchange reverses one of the two definite
+directions and negating both lines reverses
+both. These choices again meet all components.
+They carry $v$ to $\pm v$, so right translation
+by them preserves $b$. The compact groups in the
+other rows are connected, as seen by moving
+orthonormal frames. For $r=0$ one has $b=1$.
+Thus it suffices to integrate in the identity
+component even for the split group with two
+components of the maximal-plane space.
+
+On this cell, compact probability measure on
+flags has density
+\[
+                 C_0 e^{-2\rho(H(\bar n))}\,d\bar n .
+\]
+Indeed write $\bar n=k a n$ in the triangular
+coordinates. At the identity flag identify the
+tangent with $\mathfrak g/\mathfrak p$, where
+$\mathfrak p=\operatorname{Lie}P$ here. Take
+a left translated basis from $\bar N$ on the
+cell. After translation back by $k^{-1}$ its
+image is the adjoint of $a n$ on this quotient.
+The determinant on the negative weights is
+$e^{-2\rho(H(\bar n))}$ and the unipotent
+determinant is one. The invariant density is
+unique up to a constant, by compact averaging
+of translates. Also $D(\bar n)v$ projects to
+$v$ with coefficient one. Every term other than
+the original one lowers the weight strictly on a
+strictly positive chamber vector. Therefore
+$b(k(\bar n))=e^{-2\rho(H(\bar n))}$.
+Since $M_0$ preserves the exterior line,
+(XI6) reduces to bounding
+\[
+            \int_{\bar N}
+                  e^{-(1+\delta)\rho(H(x))}\,dx .              \tag{XI7}
+\]
+All these measure changes may first be used for
+nonnegative functions, so no convergence of the
+last integral has been assumed. For $\delta=1$
+the power in (XI6) means one also on the zero set.
+
+\section{Factoring the integral into elementary steps}
+
+Count each positive direction only once, taking
+the shorter root $\alpha$ when both $\alpha$ and
+$2\alpha$ occur. The number of directions will
+be $L$. The walls of the positive chamber are
+the adjacent interchanges, and at the end the
+sign reversal when a single-coordinate direction
+occurs. For the even split orthogonal root system
+use the chamber
+$t_0>\cdots>t_{r-2}>|t_{r-1}|$ when $r\ge2$.
+Its additional wall has root $e_{r-2}+e_{r-1}$.
+These descriptions follow by ordering absolute
+values in (XI1). With no roots take the empty
+product. The wall reflections $s_\alpha$ have
+compact representatives $w_\alpha$, by permuting
+pairs, interchanging their lines with the pairing
+sign and composing these operations. They preserve
+the other positive directions with multiplicities,
+and hence
+\[
+  \rho-s_\alpha\rho
+       =(m_\alpha+2m_{2\alpha})\alpha .
+\]
+Missing multiplicities are set to zero. For a
+positive root $\beta$ one has
+$\langle\rho,\beta\rangle>0$ in the Euclidean
+coordinates by (XI2), including roots involving
+the last coordinate in the even split case.
+
+Let $U_\alpha$ be the upper unipotent subgroup
+for just the direction $\alpha$. Use ordinary
+Haar measures in what follows. In a unipotent
+group the exponential coordinates used here are
+global polynomial coordinates, since strict
+triangular logarithm and exponential are inverse
+finite sums and respect the form equations.
+They give Lebesgue measure up to a constant.
+Indeed order root coordinates by their values
+on a fixed regular positive point. A product
+has at a given weight the sum of the corresponding
+coordinates plus products involving only smaller
+weights, by triangular matrix multiplication
+and logarithm. This has unit Jacobian for
+translation. The same argument applies to
+opposite unipotents with the reversed order.
+
+For a real linear form $\lambda$ let
+$F_\lambda(g)=e^{-(\rho+\lambda)(H(g))}$.
+Use the following integral operator
+\[
+   (A_\alpha F)(g)=\int_{U_\alpha}
+                       F(gxw_\alpha)\,dx .
+\]
+It satisfies
+\[
+ \begin{split}
+   A_\alpha F_\lambda
+       &=c_\alpha(\lambda) F_{s_\alpha\lambda},\\
+   c_\alpha(\lambda)
+       &=\int_{\bar U_\alpha} F_\lambda(y)\,dy ,
+ \end{split}                                                   \tag{XI8}
+\]
+using the conjugate measure on the lower group.
+To prove this, left $K$ invariance is immediate.
+On the right the other positive weights form
+a normal subgroup of $N$, since adding positive
+weights to one off a simple wall direction cannot
+land on that direction. This also follows by
+evaluating at an interior point of the wall.
+Conjugation across $w_\alpha$ leaves those
+weights positive. Thus right multiplication
+in this subgroup passes through $xw_\alpha$
+and disappears. The remaining $U_\alpha$
+acts by translation of $x$. For right
+multiplication by $a(t)$, change $x$ to
+$a(t)xa(-t)$. The inverse Jacobian is
+$e^{-(\rho-s_\alpha\rho)(t)}$. The right
+diagonal then contributes
+$e^{-s_\alpha(\rho+\lambda)(t)}$.
+Multiplying gives the claimed transformation.
+By triangular coordinates only the value at
+one remains. Move $w_\alpha$ to the left to
+obtain the second line of (XI8). This proof
+works for nonnegative integrals and shows
+finiteness everywhere once it holds at one.
+
+We describe exactly which sequence of these
+operators gives (XI7). Join an interior point
+of the positive chamber to a point of the
+opposite chamber by a segment crossing no two
+distinct walls at once. This is possible since
+for any two independent defining roots equality
+of crossing times excludes a proper hyperplane
+of the endpoint. Each direction is crossed
+exactly once. The successive chambers are
+obtained by reflections in their common walls,
+since the displayed root list is preserved by
+each such reflection. Thus there is a word
+$w=s_1\cdots s_L$ of the original wall reflections
+with
+\[
+   \beta_i=s_1\cdots s_{i-1}\alpha_i>0,\qquad
+   \gamma_i=s_L\cdots s_{i+1}\alpha_i
+                    =-w^{-1}\beta_i>0 ,
+\]
+where $s_i=s_{\alpha_i}$. The first list uses
+each positive direction once, and the second
+is positive because the final chamber is the
+opposite one. This segment argument does not
+require a length or presentation theorem.
+
+Evaluate $A_{\alpha_1}\cdots A_{\alpha_L}
+F_{\delta\rho}$ at one. In the nonnegative
+multiple integral, the argument of the function
+is $x_1 w_{\alpha_1}\cdots x_L w_{\alpha_L}$.
+Move all representatives to the right. The
+subgroups of the resulting product have directions
+$\beta_1,\ldots,\beta_L$. Their multiplication
+in this order gives $N$ once with constant
+Jacobian by the triangular weight argument,
+since every root space occurs once. Move the
+product of representatives back to the left by
+conjugating the whole of $N$. This gives exactly
+(XI7) up to a positive constant independent
+of $\delta$. On the other hand successive use
+of (XI8), starting on the right, gives the
+product of
+\[
+     c_{\alpha_i}(\lambda_i),\qquad
+     \lambda_i=\delta s_{i+1}\cdots s_L\rho,\qquad
+     \langle\lambda_i,\alpha_i\rangle
+                       =\delta\langle\rho,\gamma_i\rangle>0 .
+\]
+We now check convergence for every one of
+these factors.
+
+\section{The one-wall bound and the closed chamber}
+
+For $y\in\bar U_\alpha$ the vector $H(y)$ is
+parallel to the Euclidean dual of $\alpha$.
+We verify this in the computations below.
+With $Q=m_\alpha+2m_{2\alpha}$, the reflection
+identity gives for one of the factors above
+\[
+    F_{\lambda_i}(y)
+       =\exp\big(-(Q/2+\delta c_i)\alpha(H(y))\big),
+       \qquad c_i=
+      \frac{\langle\rho,\gamma_i\rangle}
+                         {\langle\alpha,\alpha\rangle}>0 .
+\]
+It is enough to show that the region
+$e^{\alpha(H(y))/2}\le R$ has measure at most
+$C R^Q$ for $R\ge1$, with this exponential
+always at least one.
+
+For an adjacent interchange let $z\in\mathbf F$
+be the lower elementary entry. Only the two
+active leading columns affect $H$. Orthogonalizing
+$(1,z)$ and $(0,1)$ gives successive lengths
+$\sqrt{1+|z|^2}$ and its reciprocal, the second
+by direct projection. The reflected block on
+their mates is already prescribed by the form.
+Thus $e^{\alpha(H(y))}=1+|z|^2$ and $Q=c^2$.
+For the additional wall in even split orthogonal
+type conjugate this calculation by the last
+interchange of a line and its mate. This compact
+change preserves $N$ as checked above, so also
+conjugates the height vector by the same last
+sign change.
+
+For a last direction $2e_{r-1}$ alone, the
+entry $u$ from the last initial line into its
+mate satisfies $\bar u=-\sigma u$. The sole
+affected leading length is $\sqrt{1+|u|^2}$.
+Again $e^{\alpha(H(y))}=1+|u|^2$, now in
+$Q=m_\alpha$ real variables. In either case
+Lebesgue measure gives the asserted estimate.
+
+If a last direction $e_{r-1}$ occurs, use the
+three blocks consisting of that line, $V_0$
+and its mate. Normalize the two cross entries
+of $B$ to $1,\sigma$, and use $B_0$ for its
+middle matrix. The first column is
+\[
+          (1,z,-z^*B_0z/2+u)^t,\quad
+       z\in\mathbf F^h,\qquad\bar u=-\sigma u .
+\]
+Pairing with the unchanged middle columns on
+their diagonal gives the remaining bottom
+row $-z^*B_0$. Substitution in the form verifies
+the column equation. The product coordinates
+add the two $z$'s and add the two $u$'s up to
+a bilinear term of the $z$'s. Thus Haar measure
+is constant times $dz\,du$. The first variable
+has $m_\alpha$ real coordinates and the second
+$m_{2\alpha}$. The two summands in the last
+entry are orthogonal over $\mathbf R$ by their
+opposite conjugation signs. In the definite
+case $|z^*B_0 z|=\|z\|^2$, and in the remaining
+skew quaternionic case this holds by the
+single-line calculation at (XI1).
+Only the last height is affected, giving
+\[
+ e^{\alpha(H(y))}=
+    \left(1+\|z\|^2+\tfrac14\|z\|^4+|u|^2\right)^{1/2}.
+\]
+Hence the region in question has
+$\|z\|\le\sqrt2 R$, $|u|\le R^2$.
+This proves the measure bound with the claimed
+$Q$ also for the two-root directions.
+
+Summing the integrals on the dyadic shells
+$2^j\le e^{\alpha(H(y))/2}<2^{j+1}$ gives
+a bound $C\sum_{j\ge0}2^{-2j\delta c_i}\le C'/\delta$
+for $0<\delta\le1$. For the last estimate use
+the chord lower bound for $1-e^{-x}$ on a
+bounded interval. This proves convergence in
+(XI8) and, by the product just proved, (XI6).
+
+Finally, in (XI5) interpolate the two lower
+bounds on the norm with weights $\delta$ and
+$1-\delta$. Taking inverse square roots and
+integrating gives
+\[
+  e^{-\rho(t)}\le\Xi(a(t))
+       \le C\delta^{-L} e^{-\rho(t)+2\delta\rho(t)}
+       \le C'(1+T)^L e^{-\rho(t)},                            \tag{XI9}
+\]
+where the last choice is $\delta=(1+T)^{-1}$,
+since $0\le\rho(t)\le C T$. This includes
+$t=0$ and every wall, even when the last
+coordinate does not contribute to $\rho$.
+With no roots (XI4) gives $\Xi=1$. All three
+calculations (XI3), (XI4) and (XI9) pull back
+to the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:spherical_compact_cover}{indicated covers}. The compact preimage
+has probability Haar measure projecting to
+probability Haar measure by translation invariance,
+and the full Haar measure pushes to a positive
+multiple of Haar measure by the finite covering
+charts. The compact kernel introduces no new
+radial parameters.
+
+This gives both \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:native_radial}{radial estimates}
+of JAMS 6.3 and 6.4. Indeed each pair
+$e^{t_i},e^{-t_i}$ occurs $c$ times in the complex
+spectrum, and the remaining eigenvalues are one.
+Thus the defining product for $\Psi_s$ is
+$\prod_i\cosh(t_i/2)^{-c}$, between
+$e^{-cT/2}$ and $2^{cr}e^{-cT/2}$. By (XI2),
+$e^{-c\nu_s(d)T/2}\le e^{-\rho(t)}$.
+This gives $\Psi_s^{\nu_s(d)}\le C\Xi_s$ by
+(XI9), including rank zero with $\Psi_s=1$.
+For any polynomial radial weight use the absolute
+bound $C(1+T)^m$. Multiplication by
+$\Xi_s^2\Psi_s^\lambda$ with $\lambda>0$ and
+the density in (XI3) leaves at most
+$C'(1+T)^{m+2L}e^{-\lambda c T/2}$. This is
+integrable even on the whole positive orthant
+by expanding the polynomial and integrating
+one variable at a time.
+At the convolution step of chapter 31, (XI4)
+averages one translated $\Xi$ to the product
+of the two individual ones. At (RB12) apply
+the same identity to $\Xi_A(h k s^{-1})$.
+The upper bounds in (XI9) then cost only two
+polynomial factors in the two independent
+integrals. The margin $\kappa+1+\min(0,\mu)>0$
+there absorbs both. For (RI3) only (XI3)
+is needed. This checks all these uses of
+(PI2) with the same compact normalization.
