@@ -10761,3 +10761,14 @@ vacuum coordinate and its inverse.
   \leanok
   Number the slots of a string from $0$ to $n$ with the bottom at $0$. Reverse the arrow $i+1\to i$ by the operator $E_i$ which takes slot $i$ to slot $i+1$ with coefficient one. Write $i^*=n-1-i$. In the antidiagonal form, $B(E_i x,y)$ reads the entries $x_i,y_{i^*}$ with weight $w_{i+1}$, while $B(x,E_{i^*}y)$ reads them with weight $w_i=-w_{i+1}$. The two contributions cancel. Interchanging the edges gives skewness of their sum. Thus $W=(E_i+E_{i^*})/2$ is skew and $X=T+z^2W$ is skew in the fixed form.
 \end{proof}
+
+\begin{lemma}[The grading on a deformed string]
+  \label{lem:levi_pencil_chain_equation}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_chain_diagonal, BMSZ.Theory.LeviExtension.Effective.pencil_chain_grading, BMSZ.Theory.LeviExtension.Effective.pencil_chain_sign, BMSZ.Theory.LeviExtension.Effective.pencil_chain_equation}
+  \leanok
+  The deformed shift anticommutes with the grading for every parameter.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The grading on slot $k$ acts by $(-1)^k$ times the primitive grading. Hence $E_i$ carries slot $i$ to one of the opposite parity and anticommutes with the grading. This is also true of the reflected edge. Taking the half-sum and adding its multiple by $z^2$ to the original shift preserves the relation.
+\end{proof}
