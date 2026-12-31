@@ -1,0 +1,67 @@
+{
+  "id": "CountingLemma46",
+  "kind": "statement",
+  "source": "Counting v4, p. 30, lean/blueprint/papers/casian/families.md",
+  "statement": "C-4.6. For each basal real family there is a unique left cell matching its annihilator at every dominant parameter. A value is simple when k(b) is live and zero otherwise.",
+  "stmt_deps": [
+    "CountingRealCells"
+  ],
+  "proof_deps": [
+    "CountingRegularMatch",
+    "JosephCorners",
+    "JosephIsolateWeight",
+    "CountingAnalyticTensors",
+    "JosephPairPrimitive",
+    "JosephLiveBijection",
+    "JosephWallColumn",
+    "JosephProjectiveTest",
+    "JosephTranspose",
+    "JosephForwardOrder",
+    "JosephIntegralCoset"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4. Use the specified ι, Q, full compact and Cartan actions on pair modules. In this argument H₀ is the integral Weyl group H of §3 and A denotes a real Cartan. Label regular basal families by their actual simple pair values.",
+    "issue": 736,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/families.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=30"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/families.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $\\nu$ be dominant. Apply the isolating tensor from a regular\ndominant point to $\\nu$. By coherence and isolation the projected\nclass is $b(\\nu)$. By the corner calculation it is simple or zero.\nIf it is zero while $k(b)$ is live, T6 applied to that live column\nwould give $T_{k(b)}b=0$, contradicting R1 and detection.\n\nIf the value is simple, choose a live $y\\in H_0$ with the same\nannihilator there. Indeed D7 supplies a representative in $H_0$\nand the live replacement stays in $H_0$ since $W_\\nu\\subseteq H_0$.\nThen $T_yc_y\\ne0$ gives $T_yb\\ne0$ by T6 at $\\nu$. Applying R1\ngives $T_yc_{k(b)}\\ne0$. Thus $k(b)$ reaches $y$ on the left.\nThe forward order forces $k(b)$ live since the unit ideal cannot\nbe contained in a proper ideal. Now $T_{k(b)}b\\ne0$ transfers\nback at $\\nu$ to $T_{k(b)}c_y\\ne0$. Hence $y$ reaches $k(b)$.\nThe cells coincide, so the annihilators agree also at $\\nu$.\n\nWith the convention $\\operatorname{Ann}0=U$, this proves C-4.6\nat every dominant parameter, including the uniqueness already\nforced at a regular point. It proves the evaluation rule of C-4.7\nfor $\\tau^+$, the positive-root set in T5.",
+      "uses": [
+        "CountingRegularMatch",
+        "JosephCorners",
+        "JosephIsolateWeight",
+        "CountingAnalyticTensors",
+        "JosephPairPrimitive",
+        "JosephLiveBijection",
+        "JosephWallColumn",
+        "JosephProjectiveTest",
+        "JosephTranspose",
+        "JosephForwardOrder",
+        "JosephIntegralCoset"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

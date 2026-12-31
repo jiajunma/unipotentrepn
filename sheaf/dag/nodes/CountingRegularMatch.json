@@ -1,0 +1,57 @@
+{
+  "id": "CountingRegularMatch",
+  "kind": "statement",
+  "source": "Counting v4, p. 30, lean/blueprint/papers/casian/families.md",
+  "statement": "A single left cell with integral representative k(b) matches each basal b at every regular dominant point. For y in H₀, T_y has nonnegative integral matrix and kills b exactly when it kills c_{k(b)}.",
+  "stmt_deps": [
+    "CountingRealCells"
+  ],
+  "proof_deps": [
+    "CountingRegularBasis",
+    "JosephPairPrimitive",
+    "JosephProjectiveTest",
+    "JosephTranspose",
+    "JosephForwardOrder",
+    "JosephReverseOrder"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4. Use the specified ι, Q, full compact and Cartan actions on pair modules. In this argument H₀ is the integral Weyl group H of §3 and A denotes a real Cartan. Label regular basal families by their actual simple pair values.",
+    "issue": 736,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/families.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=30"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/families.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "At one such point D7 gives $k\\in H_0$ with\n$\\operatorname{Ann} b(\\nu)=\\operatorname{Ann}c_k(\\nu)$.\nFor every $y\\in H_0$, T6 implies\n$$\n             T_y b=0\\quad\\Longleftrightarrow\\quad T_y c_k=0 .\n$$\nRepeat at another point with $k'$ in place of $k$.\nSince each of $T_k,T_{k'}$ detects its own label, each detects\nboth labels. The transpose calculation T7 gives mutual left\nreachability. By the forward order, $c_k$ and $c_{k'}$ have the\nsame annihilator at every dominant point. Thus the one chosen\n$k=k(b)$ works at every **regular** dominant point. The left\ncell is unique by the reverse order. Each $T_y$ has a nonnegative\nintegral matrix on this basis, by T6 at one regular point and\nthe basis assertion at its separated output.",
+      "uses": [
+        "CountingRegularBasis",
+        "JosephPairPrimitive",
+        "JosephProjectiveTest",
+        "JosephTranspose",
+        "JosephForwardOrder",
+        "JosephReverseOrder"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

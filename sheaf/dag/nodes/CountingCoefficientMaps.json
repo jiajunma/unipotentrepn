@@ -1,0 +1,53 @@
+{
+  "id": "CountingCoefficientMaps",
+  "kind": "statement",
+  "source": "Counting v4, p. 30, lean/blueprint/papers/casian/families.md",
+  "statement": "The coefficient maps Φ_f to the integral Verma block are H₀-intertwiners separating vectors. Their images at b are supported on the matched left span, with some image detecting its chosen representative.",
+  "stmt_deps": [
+    "CountingRealCells"
+  ],
+  "proof_deps": [
+    "CountingRegularMatch",
+    "CountingLemma35",
+    "CountingLemma34",
+    "JosephTranspose"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4. Use the specified ι, Q, full compact and Cartan actions on pair modules. In this argument H₀ is the integral Weyl group H of §3 and A denotes a real Cartan. Label regular basal families by their actual simple pair values.",
+    "issue": 737,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/families.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=30"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/families.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For $f\\in V^*$ put\n$$\n            \\Phi_f(v)=\\sum_{g\\in H_0} f(gv) M_g\\in E .\n$$\nHere $M_g$ is the Verma family. Reindexing shows\n$\\Phi_f(hv)=h\\Phi_f(v)$ for the right continuation action since\n$h M_g=M_{gh^{-1}}$. The coefficient at $M_1$ is $f(v)$, so\nthese maps jointly separate vectors, by extending a nonzero\nvector to a basis. The coefficient at $c_y$ is $f(T_yv)$ for\n$y\\in H_0$ and zero for other $y$ by linkage. For $v=b$ all these\nimages lie in the basal left span of $k(b)$, by R1 and T7.\nThere is a choice of $f$ with nonzero $c_{k(b)}$ coefficient,\nsince $T_{k(b)}b\\ne0$.",
+      "uses": [
+        "CountingRegularMatch",
+        "CountingLemma35",
+        "CountingLemma34",
+        "JosephTranspose"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

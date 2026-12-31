@@ -1,0 +1,55 @@
+{
+  "id": "CountingRegularBasis",
+  "kind": "statement",
+  "source": "Counting v4, p. 30, lean/blueprint/papers/casian/families.md",
+  "statement": "Evaluation identifies the same basal real families with the full set of simple pair classes at every regular dominant parameter in the coset.",
+  "stmt_deps": [
+    "CountingRealCells"
+  ],
+  "proof_deps": [
+    "CountingTheorem41",
+    "JosephDominantProjective",
+    "JosephProjectiveTest",
+    "JosephColumns",
+    "CountingCoherentProjection"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4. Use the specified ι, Q, full compact and Cartan actions on pair modules. In this argument H₀ is the integral Weyl group H of §3 and A denotes a real Cartan. Label regular basal families by their actual simple pair values.",
+    "issue": 736,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/families.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=30"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/families.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "At a regular dominant $\\nu$, let $b$ lift a simple pair $X$.\nChoose a separated regular dominant output $\\eta$ by T4. At the\ninput the multiplicity column for $L(\\nu)$ has just one nonzero\nentry, at $M(\\nu)$ and equal to one, by the dominant projective\ntest. Hence $T_1$ in T6, with subscript the identity of $H_0$,\nis the identity. Thus $b(\\eta)$ is a nonnegative integral\ncombination of simples. Separation of regular points is reciprocal.\nIndeed the orbits of $\\nu-g\\eta$ are those of the negatives of\n$\\eta-g^{-1}\\nu$ after applying $g^{-1}$ to the first expression.\nFor two arbitrary regular dominant points choose one output\nseparated from both. The two evaluation isomorphisms and their\ninverses through this point preserve the free positive monoids.\nThey preserve the indecomposable nonzero elements, exactly the\nsimple classes. This proves the basis assertion without any\nparametrization or finiteness of the set of simple labels.",
+      "uses": [
+        "CountingTheorem41",
+        "JosephDominantProjective",
+        "JosephProjectiveTest",
+        "JosephColumns",
+        "CountingCoherentProjection"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

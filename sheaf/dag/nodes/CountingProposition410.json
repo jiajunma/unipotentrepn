@@ -1,0 +1,65 @@
+{
+  "id": "CountingProposition410",
+  "kind": "statement",
+  "source": "Counting v4, p. 33, lean/blueprint/papers/casian/families.md",
+  "statement": "C-4.10. For every double cell D the real coherent cutoff embeds as an integral Weyl subrepresentation of a finite sum of copies of the ordinary two-sided span, by the Casian map followed by the separate Cartan embeddings.",
+  "stmt_deps": [
+    "CountingRealCells",
+    "CountingCartanFamilies",
+    "CasianEulerMap"
+  ],
+  "proof_deps": [
+    "CountingLemma411",
+    "CountingLemma49",
+    "CountingLemma48",
+    "CountingLemma46",
+    "CountingRegularBasis",
+    "CasianCartanBasis",
+    "CountingLemma319",
+    "CasianC1",
+    "CountingCellPaths"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4. Use the specified ι, Q, full compact and Cartan actions on pair modules. In this argument H₀ is the integral Weyl group H of §3 and A denotes a real Cartan. Label regular basal families by their actual simple pair values.",
+    "issue": 741,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/families.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=33"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/families.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Apply C-4.11 at every parameter of a coherent family.\nThe central power assertion preserves its block, tensor compatibility\npreserves every translation equation and precomposition commutes with\nthe map. It is injective since it is injective on classes at every\npoint. For a real basis element in the cutoff of a double cell\n$D$, evaluate at one regular dominant point. The value is simple\nwith ideal $I$ matching the chosen left cell by R1. Every Cartan\nsimple appearing with nonzero net coefficient has annihilator\ncontaining $I$. Indeed in (4.15) the class belongs to the image\nof the category killed by $I$, all of whose simple factors are\nkilled by $I$. Cancellation can only remove coordinates.\nBy R6 each target coordinate belongs to its own Cartan basal\nfamily at this regular evaluation. Its annihilator is that\nof the corresponding ordinary label. The reverse order C-3.19\nplaces that label in the generating left span, hence in the\ntwo-sided span of $D$. Thus the *family* belongs to the sum of\nthe Cartan cutoffs. Summing the finitely many injections of\nC-4.9 over the finitely many Cartans proves C-4.10, with the\nrequired integral Weyl action.",
+      "uses": [
+        "CountingLemma411",
+        "CountingLemma49",
+        "CountingLemma48",
+        "CountingLemma46",
+        "CountingRegularBasis",
+        "CasianCartanBasis",
+        "CountingLemma319",
+        "CasianC1",
+        "CountingCellPaths"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

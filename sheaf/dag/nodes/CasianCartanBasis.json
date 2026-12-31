@@ -1,0 +1,78 @@
+{
+  "id": "CasianCartanBasis",
+  "kind": "statement",
+  "source": "Counting v4, p. 32, lean/blueprint/papers/casian/families.md",
+  "statement": "The corrected Verma families and the corresponding simple families give the two bases (4.13)–(4.14) in the entire finite-dimensional Cartan coherent space. Their simple or zero values at dominant points have exactly the ordinary annihilators.",
+  "stmt_deps": [
+    "CountingCartanFamilies"
+  ],
+  "proof_deps": [
+    "CasianCartanHeads",
+    "CasianCartanShift",
+    "JosephVermaBasis",
+    "JosephSimpleBasis",
+    "JosephWallColumn",
+    "CountingCoherentProjection",
+    "CountingAnalyticTensors",
+    "CasianF2",
+    "JosephForwardOrder"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4. Use the specified ι, Q, full compact and Cartan actions on pair modules. In this argument H₀ is the integral Weyl group H of §3 and A denotes a real Cartan. Label regular basal families by their actual simple pair values.",
+    "issue": 739,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/families.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=32"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/families.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "In a given $\\Omega$ the Verma classes attached to the corrected\nshifts at R5 give coherent families as in (4.13). After forgetting\nthey give $\\dim\\sigma$ times the corresponding ordinary Verma\nfamily. This factor is constant under twisting. Forgetting commutes\nwith tensor and projection, and is injective on that orbit, so\nthe ordinary equations lift. At a regular dominant point these\nfamilies are a basis in the block. There is one for every possible\nsimple head, and their matrix is unitriangular by the ordinary\ncharacter computation since the top dimensions are constant on\n$\\Omega$. For singular evaluation the same construction starts at\nthat point with any eligible top and a label $w$ for its parameter,\nso gives surjectivity there as well. Regular injectivity follows\nfrom the projection argument of W4, using T1 and the Cartan\nblock decomposition. Across all $\\Omega$ only finitely many\norbits can contribute. Indeed at one regular point there are\nfinitely many highest differentials and finitely many types at\neach by R5. A projected family with zero value there is zero\neverywhere. This also proves finite dimensionality.",
+      "uses": [
+        "CasianCartanHeads",
+        "CasianCartanShift",
+        "JosephVermaBasis",
+        "JosephSimpleBasis",
+        "JosephWallColumn",
+        "CountingCoherentProjection",
+        "CountingAnalyticTensors",
+        "CasianF2",
+        "JosephForwardOrder"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Invert the Verma matrix in each orbit at the regular dominant\npoint. After forgetting, the resulting families go to the same\nconstant positive integer times $c_w$ by regular injectivity.\nAt every other regular dominant point the values are the simple\nheads at the corresponding corrected shifts, since these have\nthe indicated images under forgetting. This proves (4.14).\nAt any dominant point the corresponding head exists by twisting,\nand T5 gives its class or zero, so annihilator matching is\nexactly that of $c_w$. Changing the Borel to the fixed model uses\nan inner conjugation taking the Cartan and positive system to\nthe prescribed ones. The induced map respects shifted parameters,\nboth actions on the ordinary families and every two-sided ideal,\nby the root exponential argument.",
+      "uses": [
+        "CasianCartanHeads",
+        "CasianCartanShift",
+        "JosephVermaBasis",
+        "JosephSimpleBasis",
+        "JosephWallColumn",
+        "CountingCoherentProjection",
+        "CountingAnalyticTensors",
+        "CasianF2",
+        "JosephForwardOrder"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

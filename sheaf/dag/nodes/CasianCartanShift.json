@@ -1,0 +1,66 @@
+{
+  "id": "CasianCartanShift",
+  "kind": "statement",
+  "source": "Counting v4, p. 32, lean/blueprint/papers/casian/families.md",
+  "statement": "For C03 the actual shift character is ξ(wβ). There are only finitely many irreducible Cartan types at fixed differential. Projection to each Q-orbit of types is exact and commutes with all allowed finite tensors.",
+  "stmt_deps": [
+    "CountingCartanFamilies"
+  ],
+  "proof_deps": [
+    "CountingAnalyticTensors",
+    "RealPairPolar",
+    "CasianF4",
+    "JosephBlockClasses",
+    "ReductiveCompactForm"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §4. Use the specified ι, Q, full compact and Cartan actions on pair modules. In this argument H₀ is the integral Weyl group H of §3 and A denotes a real Cartan. Label regular basal families by their actual simple pair values.",
+    "issue": 739,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/families.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=32"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/families.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Fix $A,\\mathfrak b'$ and use $\\xi=\\xi_{\\mathfrak b'}$.\nEvery element of $A$ maps into the Cartan of the auxiliary\nconnected group, since it fixes the Cartan algebra pointwise\nand the torus preimage in T1 is connected. The character on a\nroot line is the actual pullback of the corresponding root,\nby differentiating conjugation. The same description holds for\neach weight in a finite simple tensor. For an irreducible $A$-type\n$\\sigma$ with differential $\\xi(w\\nu-\\rho)$, use the shift\n$$\n    \\Gamma_{\\nu+\\beta}=\\sigma\\otimes\\xi(w\\beta),\\qquad\\beta\\in Q .\n$$\nHere $\\xi(w\\beta)$ denotes the pulled-back **character**. It exists\nbecause $Q$ is Weyl stable. Its differential is precisely the\ndifference of the required two differentials. This verifies C03\nbefore (4.13), including all components.\n\nThere are only finitely many simple Cartan types of any fixed\ndifferential. After real conjugation write $A=T\\exp\\mathfrak a_0$\nas in the polar decomposition of the flag proof. The split\nfactor is central in $A$ and acts by a scalar character fixed by\nthe differential. The restriction to $T^0$ is also fixed and\nscalar, since the identity component is central. The induction\nof this character from $T^0$ to $T$ is finite dimensional by\nfinite index. Every eligible type embeds by the formula\n$v\\mapsto(t\\mapsto\\ell(t v))$ for a nonzero functional $\\ell$,\nusing right translation on functions. The kernel is a proper\nsubrepresentation and therefore zero. This proves finiteness\neven for nonabelian component groups.",
+      "uses": [
+        "CountingAnalyticTensors",
+        "RealPairPolar",
+        "CasianF4",
+        "JosephBlockClasses",
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Split classes by $Q$-orbits $\\Omega$ of such types under character\ntwists. More explicitly take the compact isotypic decomposition\nand the simultaneous generalized split weight spaces. On each\ncompact isotype the split operators commute with the compact\naction. The generalized decomposition can be taken on the finite\nCartan span of each vector and is independent of that span by\nprimary decomposition. Combining terms in the same $\\Omega$\ngives functorial exact projections. Root operators shift them\ninside the same orbit by the character calculation above, and\nall allowed tensors preserve the decomposition. Distinct twists\nin one orbit have distinct differentials by injectivity of $\\xi$\non $Q$. In particular the type at a prescribed differential in\none orbit is unique if present.",
+      "uses": [
+        "CountingAnalyticTensors",
+        "RealPairPolar",
+        "CasianF4",
+        "JosephBlockClasses",
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
