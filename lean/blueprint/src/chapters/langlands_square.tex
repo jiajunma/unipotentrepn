@@ -397,3 +397,14 @@ projections and the trace comparison on the specified standard modules.
   \leanok
   For each $t$, the function $g\mapsto\sum_i f(ta_i)b_i(t^{-1}g)$ is a finite linear combination of left translates of elements of $W$. The mean of any $W$-valued function is an element of $W$ because $W$ is finite dimensional. Testing this mean at each point $g$ identifies its underlying function with the pointwise mean. This step requires no interchange of limits.
 \end{proof}
+
+\begin{lemma}[A common projection functional for the compact group]
+  \label{lem:levi_window_compact_kernel}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.window_compact_kernel}
+  \leanok
+  On a compact group let $W$ be a finite dimensional subspace of continuous functions stable under left translation. There is a linear functional $R$ on all scalar functions restricting to evaluation at $1$ on $W$, such that $g\mapsto R(t\mapsto f(gt))$ belongs to $W$ for every continuous $f$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $W$ be a finite dimensional space of continuous functions on the compact group, stable under left translation. Fix sampling and reconstruction in $W$ and a normalized left invariant mean on continuous functions. Average the sampled reconstruction to obtain $R$. On $W$ it is evaluation at the identity. The change of variables formula and the finite dimensional mean calculation show that $g\mapsto R(t\mapsto f(gt))$ belongs to $W$ for every continuous $f$. The construction is independent of the representation on which the functional will act.
+\end{proof}
