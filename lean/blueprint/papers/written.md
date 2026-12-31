@@ -6,7 +6,7 @@
 
 ## New written arguments
 
-[Read the 21 chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.
+[Read the 22 chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.
 
 | Start with | Argument | Remaining dependency |
 |---|---|---|
@@ -31,8 +31,9 @@
 | [The genuine real signature packet](../src/chapters/written_realpacket.tex) | All real signature counts (RS1)–(RS2), the twist and restriction rule, and positivity of every class | Review and formalization under [#805](https://github.com/jiajunma/unipotentrepn/issues/805) |
 | [Repeated sizes in the complex case](../src/chapters/written_pairremoval.tex) | The one-sided trace degree, a forced linear string and the compact induction map (PR1)–(PR6) for any equal pair | Construct positive models at distinct sizes [#804](https://github.com/jiajunma/unipotentrepn/issues/804) |
 | [The complex oscillator on a rectangle](../src/chapters/written_rectangles.tex) | Both annihilator ideals, the full top line, and the algebraic counts (CR7) and (CR8) | Realize the distinct lists by positive nonzero quotients of (CR4) |
+| [The positive integral](../src/chapters/written_complexintegral.tex) | Realization of the Weyl bimodule, absolute convergence in both orders and positivity on distinct complex lists | Check that the radical does not kill the prescribed step |
 
-**Shortest route for A-2.1.** Start with chapter 8. The representation from (2.2) is the input, and the positive form is pulled back by one nonzero intertwiner. For the mixed cases it suffices to span the space of simple classes by classes of positive representations. Thus one can omit the common-constituent chapter when proving unitarity. The stronger packet bijection in A-2.3 uses it. The links in chapters 8–21 open individual steps in the public reader. The theorem on the broader class of real forms in A-2.2 has additional requirements.
+**Shortest route for A-2.1.** Start with chapter 8. The representation from (2.2) is the input, and the positive form is pulled back by one nonzero intertwiner. For the mixed cases it suffices to span the space of simple classes by classes of positive representations. Thus one can omit the common-constituent chapter when proving unitarity. The stronger packet bijection in A-2.3 uses it. The links in chapters 8–22 open individual steps in the public reader. The theorem on the broader class of real forms in A-2.2 has additional requirements.
 
 **Exchanged factors in A-2.2.** In chapter 12 prove the two directions of (T2) separately, then work over a rational function field in the squared exponential variables. The top polynomial monomials with parity tags in (T3) recover the two row lists by (T4). A genuine spin action would interchange the lists of counts, which is impossible. This gives a proof of the conclusion of [the spin paper, Theorem 7](https://arxiv.org/pdf/2303.03571#page=6) without invoking its assertion. Equality of the ordinary orbit dimensions would lose this information.
 
@@ -53,6 +54,8 @@
 **Removing an equal pair.** Chapter 20 uses a right action of the shortened quotient. The one-sided degree bound (PR4) makes every alternative choice of linear string impossible, even when the deleted size is smaller than other sizes of the same parity. The two opposite radicals in (PR6) give the compact induction map for the original simple. This reduces the remaining complex matrix argument to good lists with distinct positive sizes.
 
 **The full complex rectangle.** Chapter 21 keeps the full orthogonal determinant throughout the algebraic argument. In the symplectic step with distinct sizes, each algebraic input produces one class. Adding the same size again on the orthogonal side also produces its determinant twist. All these classes must occur in the inductions of chapter 20 once the shorter classes have positive smooth models.
+
+**From the polynomial action to the integral.** In chapter 22 the Gaussian is fixed by the entire compact symplectic group. This checks the component convention in (CR4). Prove (CI4) and (CI6) first, since the estimate for the absolute value is needed at the second integration. Only the first step on a distinct list uses the split (CI8).
 
 ## Find a proof
 
@@ -108,4 +111,4 @@ Every intervening difference in the second chain is effective and their sum is $
 
 Run `python3 tools/written_proofs.py` at the repository root. Use `--write` to refresh section pages and `--export FILE` for the reader data. The generator checks the chapter list, label destinations, declared dependencies and paper identifiers against [the concordance](entries.tsv), [the companion](ac/nodes.tsv) and [the graded comparison](ac_steps.tsv). Prerequisite issue links describe planned work. They are separate from proof dependencies. An absent dependency annotation gives no assurance of self-containment.
 
-The public snapshot includes 6,427 definition and statement labels from 698 chapter files and 14,131 declared dependency edges. The second graph contains 534 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.
+The public snapshot includes 6,427 definition and statement labels from 699 chapter files and 14,131 declared dependency edges. The second graph contains 534 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.
