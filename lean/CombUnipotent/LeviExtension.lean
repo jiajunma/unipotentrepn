@@ -1195,3 +1195,8 @@ import CombUnipotent.LeviExtension.FormalPointProjection
 import CombUnipotent.LeviExtension.FormalPointEquation
 import CombUnipotent.LeviExtension.FormalPointSum
 import CombUnipotent.LeviExtension.FormalPointRestriction
+import CombUnipotent.LeviExtension.SeriesPathMap
+import CombUnipotent.LeviExtension.SeriesPathTime
+import CombUnipotent.LeviExtension.SeriesPathEntry
+import CombUnipotent.LeviExtension.SeriesPathInjective
+import CombUnipotent.LeviExtension.SeriesPathExistence
