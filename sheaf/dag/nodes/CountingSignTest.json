@@ -1,0 +1,90 @@
+{
+  "id": "CountingSignTest",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/signatures.md §B1",
+  "statement": "Irreducible factors and the five exceptional diagrams exhaust the cases in B1. Specialness and descent collections factor. Every ordinary module admits a simultaneous coordinate basis for the negative simple spaces. The sign multiplicities and descent counts obey (T), so τ determines all parabolic sign occurrences.",
+  "stmt_deps": [
+    "CountingDescentTest",
+    "LusztigSpecialType"
+  ],
+  "proof_deps": [
+    "JosephDiagramExhaustion",
+    "JosephInverseConjugacy",
+    "JosephFiniteBlocks",
+    "HeckeGenericDegree",
+    "HeckeMultiplication",
+    "CountingProposition322",
+    "JosephCellCoinvariants",
+    "CountingCoordinateTest"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 731,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/signatures.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=27"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Adaptation of the sign recovery principle of Folz-Donahue, Jackson, Milev and Noël, https://arxiv.org/abs/1810.05556 §§2–5, with ordinary matrix bounds and a single forced color in type D.",
+  "proof": [
+    {
+      "text": "A reduced finite crystallographic system is an orthogonal\nsum of irreducible ones. By I3–I4 the complete nonempty\nlist of diagrams consists of $A,B,C,D$ and\n$G_2,F_4,E_6,E_7,E_8$, with the rank-one diagram included\nin $A$. Use $D$ for the branched diagrams of rank at\nleast four. The empty diagram gives one representation\nand the test at the empty subset is nonzero.\n\nEvery irreducible of a direct product is a tensor product\nof irreducibles, uniquely, by the matrix blocks of L9.\nThe identity trace, length polynomial and normalized\nHecke presentation also tensor. Concretely $H_{(x,y)}$\nis the tensor of the two standard elements by the simple\nrule, so the block traces show that the Schur elements\nmultiply with the ordinary specialization labels. Least\nsymmetric degrees add by expanding the symmetric power\nof a direct sum. Thus a product is special exactly when\neach factor is, by the individual inequalities in X3\nand the equality test U5. For any subset of generators\nthe two averages of Y6 tensor over the factors, so\nthe collections $\\tau$ form their Cartesian product.",
+      "uses": [
+        "JosephDiagramExhaustion",
+        "JosephInverseConjugacy",
+        "JosephFiniteBlocks",
+        "HeckeGenericDegree",
+        "HeckeMultiplication",
+        "CountingProposition322",
+        "JosephCellCoinvariants",
+        "CountingCoordinateTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is a general way to read the parabolic sign tests.\nFor a module $V$ let $N_r$ be its negative space for a\nsimple $r$. There is a simultaneous coordinate basis for\nthe $N_r$. First take the regular module, with basis\n$c_u$ by Y4. For a direct summand $V$ of a sum of\nregular modules, choose a commuting projection onto $V$.\nIt preserves each $N_r$ and hence all sums and intersections\nbuilt from them. On $V$ these subspaces are their projected\nimages, because they split under the idempotent and its\ncomplement. In particular the distributive law for the\nlattice of coordinate spans persists. More explicitly,\nset $M_S=\\bigcap_{r\\in S}N_r$ with $M_\\varnothing=V$.\nIn order of decreasing cardinality choose in $M_S$ a\nbasis of a complement to $\\sum_{r\\notin S}M_{S\\cup\\{r\\}}$.\nThese choices give a basis of $V$ in which $M_S$ is spanned\nby the choices indexed by supersets of $S$. Indeed they\nspan by descending induction. At the time $S$ is processed\nits intersection with the sum of all previously processed\n$M_T$ is $\\sum_T M_{S\\cup T}$ by distributivity, exactly\nthe sum being complemented. This proves independence.\nEvery finite module is such a summand by L9.",
+      "uses": [
+        "JosephDiagramExhaustion",
+        "JosephInverseConjugacy",
+        "JosephFiniteBlocks",
+        "HeckeGenericDegree",
+        "HeckeMultiplication",
+        "CountingProposition322",
+        "JosephCellCoinvariants",
+        "CountingCoordinateTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By Y6, $\\tau_V$ consists of the indices of the nonzero\ncomplements. Equivalently, if $n_S$ counts the chosen\nvectors for $S$ then\n$$\n \\dim\\operatorname{Hom}_{H_I}(\\operatorname{sgn},V)\n           =\\dim M_I=\\sum_{S\\supseteq I} n_S,\\qquad\n                         \\tau_V=\\{S:n_S>0\\}.                \\tag{T}\n$$\nThus $\\tau$ determines which parabolic sign multiplicities\nare nonzero. Conversely the full multiplicities determine\n$\\tau$ by subtraction in descending order. Every nonzero\nmodule has nonempty $\\tau$, so projection of a product\ncollection recovers the individual ones. The sign test\nis unchanged on conjugating the subgroup, because the\ndeterminant restricts to its sign.",
+      "uses": [
+        "JosephDiagramExhaustion",
+        "JosephInverseConjugacy",
+        "JosephFiniteBlocks",
+        "HeckeGenericDegree",
+        "HeckeMultiplication",
+        "CountingProposition322",
+        "JosephCellCoinvariants",
+        "CountingCoordinateTest"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

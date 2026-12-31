@@ -1,0 +1,51 @@
+{
+  "id": "SommersComponents",
+  "kind": "statement",
+  "source": "Sommers https://arxiv.org/pdf/math/0104162 §§2–5 and lean/blueprint/papers/sommers/split.md §P2",
+  "statement": "At good parity the primitive determinants identify A_x with subsets of the distinct lengths in Sp and even subsets in SO. The kernel is connected and the scalar −1 when present has bits m_l modulo two.",
+  "stmt_deps": [
+    "SommersGoodPartition"
+  ],
+  "proof_deps": [
+    "SommersStrings"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra. Use the actual Sp or SO component group before killing central elements.",
+    "issue": 844,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/sommers/split.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local proof in lean/blueprint/papers/sommers/split.md §P2 on the full group for the numbering and definition in Sommers, https://arxiv.org/pdf/math/0104162.",
+  "proof": [
+    {
+      "text": "The action of $G_x$ on the $U_l$ is a homomorphism to\nthe product of their isometry groups. The determinant\nof its lift by the tensor decomposition is\n$\\prod_l(\\det g_l)^l$. This already gives a section\non the subgroup satisfying the determinant condition.\nTo see that this describes the whole component group,\na string map from length $l$ to length $k$ commuting\nwith $x$ sends its initial vector to levels\n$j\\ge\\max(0,k-l)$. Its terms under conjugation by $h(t)$\nhave degrees $2j+l-k\\ge0$. Only $k=l,j=0$ survives at\nzero. Hence the limiting map is the indicated lift of\nthe primitive-space action. It is invertible, isometric\nand has the original determinant. In the kernel this\nalgebraic path ends at the identity, so the kernel is\nconnected. It also shows the determinant formula for\nevery centralizing isometry.",
+      "uses": [
+        "SommersStrings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In good parity all nonzero multiplicity spaces are\nsymmetric. Their special orthogonal groups are connected,\nincluding the trivial groups of dimensions zero and one.\nIndeed any isometry is a product of reflections in\nnonisotropic vectors. To fix one nonisotropic vector,\nreflect its image to that vector using their difference\nif nonisotropic. Otherwise use their sum to reach its\nnegative, then reflect once more. Induct on the\northogonal complement. The nonisotropic vectors form\nan irreducible open set, so products of two reflections\nbelong to the identity component by varying both vectors\nand allowing them to coincide. This proves the assertion.\nThe section and the connected kernel now give\n$$\n A_x=\n \\begin{cases}\n   \\mathbf F_2^{\\,\\{l:m_l>0\\}} & C,\\\\\n   \\{(b_l):\\sum b_l=0\\} & B,D,\n \\end{cases}\n \\qquad (-1)^{b_l}=\\det(g_l).\n$$\nHere addition is symmetric difference. A marked subset\n$X$ is represented by minus one on one nonisotropic\nmultiplicity line for each marked length and plus one\nelsewhere. In B,D only the combined even product is\nrequired to lie in $G$. The scalar $-1$ when present\nhas bits $m_l\\bmod 2$. We have kept this element in\nthe actual component calculation.",
+      "uses": [
+        "SommersStrings"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "Only other uses of canonical quotient. No theorem for the nilpotent component group or its Springer kernel was identified."
+      }
+    ]
+  }
+}

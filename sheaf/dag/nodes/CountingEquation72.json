@@ -1,0 +1,85 @@
+{
+  "id": "CountingEquation72",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/counts.md §N8",
+  "statement": "For all ten classical groups including genuine, mixed, zero-rank and oriented cases, equation (7.2) counts the simple packet by the sum of [E:CohΛ(K′)] over the support Lν, with no stabilizer factor left. The integral groups are those of N8.",
+  "stmt_deps": [
+    "CountingPrimeSpace"
+  ],
+  "proof_deps": [
+    "CountingCentralPart",
+    "CountingIdealPacket",
+    "CountingCorollary54",
+    "CountingNeutralSimplification",
+    "CountingTheorem21",
+    "JosephIntegralCoset"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.2, 4 and 5. Real group in Harish-Chandra’s class. Work on isomorphism classes of simple admissible finitely generated pairs with the given full compact, components and covering action. Use the specified ι, Qι and Λ. The set S is a closed invariant subset of the nilpotent cone. E ranges over irreducibles of H=W(Λ).",
+    "issue": 777,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/counts.md",
+      "papers/BMSZ_JEMS_correction.tex#L88",
+      "papers/BMSZ_correction.tex#L192",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=43",
+      "papers/BMSZ_JEMS_correction.tex#L240",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=49"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/counts.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "In the diagonal Cartans of (6.1), the free diagonal\nentries give a product of multiplicative groups,\nusing inverse pairs and the fixed central entry in\nodd orthogonal dimension. Hence $Q_\\iota=\\mathbf Z^n$\nby the character calculation in N4. In the two covers\nthis uses the map of N7, with no extra square root.\nOn a length $l$ of the dual standard module the\nneutral string after division by two is\n$$\n      (l-1)/2,\\ (l-3)/2,\\ \\ldots,\\ (1-l)/2 .\n$$\nThis follows by lowering a highest vector of weight\n$l-1$. The metaplectic identification by half the trace\npairs two opposite diagonal entries with a factor\n$1/2$, hence gives these same free coordinates.\nThus odd rows give integers and even rows strict\nhalf-integers. In the isometry groups take one from\neach opposite pair, omitting the one forced zero in\nodd orthogonal dimension. The zero coordinates left\nafter pairing are integral. Changing a permitted sign\ndoes not affect either residue class.\n\nOrder the coordinates as in (6.16), with the bad\npart first. In $A^{\\mathbf R},A^{\\mathbf H},A$ good\nlengths have the parity of the **original** rank $n$,\nin $\\widetilde A$ the opposite parity. In\n$C,C^*,D,D^*$ good rows are odd, and in $B,\\widetilde C$\nthey are even. In particular for $\\widetilde A$ at\nodd $n$ the bad part is integral and the good part\nstrictly half-integral, as in the correction before\n(6.16). This verifies membership in the specified\ncoset without choosing a new type for a very even\norbit. If an orientation determines a negative\ncoordinate, keep it.",
+      "uses": [
+        "CountingCentralPart",
+        "CountingIdealPacket",
+        "CountingCorollary54",
+        "CountingNeutralSimplification",
+        "CountingTheorem21",
+        "JosephIntegralCoset"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For clarity let $u,v$ count the integral and strictly\nhalf-integral coordinates respectively, and write\n$W_m$ for the signed permutation group and $W'_m$\nfor its even sign subgroup. A difference or sum\ncoroot is integral exactly within one residue block.\nIn $B$ the short root has coroot $2e_i$, integral\non both blocks. In the symplectic rows the long root\nhas coroot $e_i$, integral only on the first residue\nclass. In even orthogonal type only the pair roots\noccur, and in the linear and unitary rows only\ndifferences occur. Generating by these reflections\ngives\n$$\n \\begin{array}{c|c}\n A^{\\mathbf R},A^{\\mathbf H},A,\\widetilde A\n       &\\mathfrak S_u\\times\\mathfrak S_v\\\\\n B     & W_u\\times W_v\\\\\n C,C^*,\\widetilde C & W_u\\times W'_v\\\\\n D,D^* & W'_u\\times W'_v .\n \\end{array}\n$$\nIndeed the product of a difference and sum reflection\non the same two indices changes both signs. This\ngenerates all even changes, and one single-coordinate\nreflection suffices for arbitrary changes in its\nblock. Empty factors and $W'_1$ are trivial.\nIn particular the metaplectic row has\n$H=W_{n_b}\\times W'_{n_g}$ even though its dual\nstandard module is symplectic. These are the integral\ngroups. Using the larger coset stabilizer would change\nthe sign subgroups in several rows.",
+      "uses": [
+        "CountingCentralPart",
+        "CountingIdealPacket",
+        "CountingCorollary54",
+        "CountingNeutralSimplification",
+        "CountingTheorem21",
+        "JosephIntegralCoset"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "All these groups are classical. Apply N5 in the\nsummand of N7 to $\\nu=\\lambda_{\\check{\\mathcal O}}$\nand use F5. By the definition of the special unipotent\npacket the left side is precisely the number of its\nsimple pairs. We obtain\n$$\n   \\#\\operatorname{Unip}_{\\check{\\mathcal O}}(G)\n       =\\sum_{E\\in\\mathcal L_\\nu}\n           [E:\\operatorname{Coh}_\\Lambda(K'(G))].              \\tag{7.2}\n$$\nThe multiplicities refer to restriction to the indicated\nintegral group. This supplies the equality used in\nC-8.7 for every parity mixture and both orientations,\nincluding the non-relevant case. Deciding when the sum\nis zero and identifying the painting sets also require\nthe separate Cartan and branching calculations of\nC-8.3 and C-8.6.",
+      "uses": [
+        "CountingCentralPart",
+        "CountingIdealPacket",
+        "CountingCorollary54",
+        "CountingNeutralSimplification",
+        "CountingTheorem21",
+        "JosephIntegralCoset"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

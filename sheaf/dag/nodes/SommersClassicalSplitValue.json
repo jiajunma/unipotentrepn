@@ -1,18 +1,60 @@
 {
   "id": "SommersClassicalSplitValue",
   "kind": "statement",
-  "source": "https://arxiv.org/pdf/math/0104162 §§2–4, equation (3) and proof of Proposition 3",
+  "source": "Sommers https://arxiv.org/pdf/math/0104162 §§2–5 and lean/blueprint/papers/sommers/split.md §P6",
   "statement": "For a good-parity classical orbit with partition λ, write component elements in Sp as subsets of distinct positive lengths and in SO as even subsets, with symmetric difference. For X such a subset remove one row of each marked length to form ν and let η be the remainder. The Sommers value at X is F(ν)+F(η), where F(μ) is one quarter of the sum of row squares minus half the sum of rows at even indices in C,D or odd indices in B, plus one quarter only in B. Use the ambient type for η and for ν except that ν has type D in ambient B. Empty factors contribute zero.",
-  "stmt_deps": [],
-  "proof_deps": [],
+  "stmt_deps": [
+    "SommersFibreValue"
+  ],
+  "proof_deps": [
+    "SommersComponents",
+    "SommersFactorValue",
+    "SommersFibreDimension",
+    "SommersStrings"
+  ],
   "bmsz": {
-    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra.",
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra. Use the actual Sp or SO component group before killing central elements.",
     "issue": 844,
-    "mode": "seed",
+    "mode": "split",
     "sources": [
+      "lean/blueprint/papers/sommers/split.md",
       "papers/BMSZ_counting_reduction_v4.pdf#page=12"
     ],
     "corrections": [],
     "hypotheses": []
+  },
+  "proof_origin": "Local proof in lean/blueprint/papers/sommers/split.md §P6 on the full group for the numbering and definition in Sommers, https://arxiv.org/pdf/math/0104162.",
+  "proof": [
+    {
+      "text": "Fix a semisimple $s$ representing the marked subset\n$X$ of P2. Its eigenspaces are stable by $x$. Invariance\nof the form pairs the eigenspaces at $z,z^{-1}$ perfectly\nand annihilates all other pairs. The Jordan lists of\n$x$ on a reciprocal pair with $z\\ne\\pm1$ agree since\nthe operators are negative transposes. Their joint\ncentralizer of $s$ in the isometry Lie algebra is one\ngeneral linear algebra, acting on the second eigenspace\nby the negative transpose. On the minus and plus\nspaces the factors are the isometry Lie algebras.\nThere are no further terms since commuting with $s$\npreserves each eigenspace.\n\nLet $\\lambda^-,\\lambda^+$ be the two sign lists and\n$\\gamma_z$ the list on one member of each other pair.\nThe primitive-space construction respects the eigenspace\nsum. Each reciprocal pair contributes determinant one\non it. Hence the multiplicity of $l$ in $\\lambda^-$\nhas parity $b_l$ of P2. In orthogonal type\n$\\lambda^-$ has even size and gives type D when\nnonempty, while $\\lambda^+$ has the parity of the\nambient dimension. In symplectic type both have even\nsize and give type C. Use P3–P5. The total value is\n$$\n        F_-(\\lambda^-)+F_+(\\lambda^+)+\n                           \\sum_{\\{z,z^{-1}\\}}F_A(\\gamma_z)\n$$\nwith the sum over the nonsign pairs. Symbols $F_-,F_+$\nuse the types just determined.",
+      "uses": [
+        "SommersComponents",
+        "SommersFactorValue",
+        "SommersFibreDimension",
+        "SommersStrings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Inserting two copies of length $l$ in either sign list\nchanges its value by $(l^2-l)/2$. Indeed insert adjacent\ncopies in order. All subsequent positions shift by two\nand exactly one inserted row is at a selected index.\nThis identity holds even when the old list is empty\nin C or D. A B list always has odd positive size.\nThe change is also the contribution of one such row\nin $F_A$. Thus move every equal pair from the minus\nlist into the plus list, leaving exactly one row at\neach marked length in the minus list. Insert both\ncopies of every nonsign row into the plus list and\ndrop the general linear summands. None of these\noperations changes the value. The remaining lists\nare precisely $\\nu$ of marked lengths and the\ncomplementary multiset $\\eta=\\lambda\\setminus\\nu$.\nConjugating $x$ simply transports the whole construction.\nWe obtain the well-defined value\n$$\n                     \\widetilde b_X=F_-(\\nu)+F_+(\\eta)\n$$\nwith the types and normalizations of (5). This proves\nthe split formula on the original group, including\nthe identity mark. Replacing $s$ by a central scalar\nmultiple cannot change (S), since its Lie centralizer\nand the element to be dualized stay the same.",
+      "uses": [
+        "SommersComponents",
+        "SommersFactorValue",
+        "SommersFibreDimension",
+        "SommersStrings"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "Only other uses of canonical quotient. No theorem for the nilpotent component group or its Springer kernel was identified."
+      }
+    ]
   }
 }

@@ -1,0 +1,57 @@
+{
+  "id": "SymmetricSignBlocks",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/signatures.md §B2",
+  "statement": "The common constituent S^λ of row induction and signed column induction is unique with multiplicity one, and these exhaust the symmetric group simples. Any successful block sign test is bounded in partial sums by the column list, and that list succeeds once.",
+  "stmt_deps": [
+    "CountingDescentTest"
+  ],
+  "proof_deps": [
+    "JosephFiniteBlocks",
+    "CountingSignTest"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 731,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/signatures.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=27"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Adaptation of the sign recovery principle of Folz-Donahue, Jackson, Milev and Noël, https://arxiv.org/abs/1810.05556 §§2–5, with ordinary matrix bounds and a single forced color in type D.",
+  "proof": [
+    {
+      "text": "For a partition $\\lambda$ of $m$ write $\\lambda'$ for\nthe column lengths. With rows of size $\\lambda_i$ let\n$M_\\lambda$ be the representation on ordered decompositions\nof the letters into sets of those sizes, and $N_\\lambda$\nits sign twist. These are induced from the trivial and\nsign characters of the row subgroup. For partitions\n$\\lambda,\\kappa$,\n$$\n \\dim\\operatorname{Hom}(M_\\lambda,N_\\kappa)\n     =\\#\\{\\text{zero-one matrices with row sums }\\lambda\n                              \\text{ and column sums }\\kappa\\}.\n$$\nIndeed a map is given by a row-subgroup invariant in\nthe signed permutation space. Each orbit contributes\none if its stabilizer has trivial sign and zero otherwise,\nby transporting the coefficient of one basis vector.\nThe orbits are the matrices of intersection sizes:\nbijections of the intersections give the required\nrow permutations. The stabilizer is the product of the\nsymmetric groups on the intersections, giving the claim.",
+      "uses": [
+        "JosephFiniteBlocks",
+        "CountingSignTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For any $j$ columns their sum is at most\n$\\sum_i\\min(j,\\lambda_i)=\\sum_{i\\le j}\\lambda'_i$.\nIn particular for $\\kappa=\\lambda'$ all initial bounds\nare saturated. Each row must have its ones as far left\nas possible and this gives one matrix. Semisimplicity\ngives a unique common constituent $S^\\lambda$ of\n$M_\\lambda,N_{\\lambda'}$, once in both. If the same\nconstituent arose for another partition then the two\ncrossed matrices would imply the opposite partial-sum\nbounds between the column partitions and hence equality.\nThere are as many partitions as cycle types, hence as\nmany as simple modules by the dimension of the center\nin L9 and its basis of class sums. This proves exhaustion.\nSign twist gives $S^{\\lambda'}$ by interchanging the\ntwo permutation modules. The empty partition gives\nthe unit at $m=0$.\n\nIt follows that for $S^\\lambda$ a sign test on disjoint\nblocks of sizes $a_i$ can succeed only if the size sum\nof **any** $j$ blocks is at most $\\sum_{i\\le j}\\lambda'_i$,\nby the cross calculation with $M_\\lambda$. It succeeds\nwith multiplicity one for the list $\\lambda'$ in any\norder, including zero padding. All such lists give\nparabolics up to conjugacy by using consecutive intervals.\nThus $\\lambda'$ is the largest list in lexicographic\norder among successful decreasing lists. This proves\nseparation for $A$ without requiring a formula for\ngeneral tableau multiplicities.",
+      "uses": [
+        "JosephFiniteBlocks",
+        "CountingSignTest"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

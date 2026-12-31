@@ -1,0 +1,92 @@
+{
+  "id": "CountingTwoTests",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/tensor.md and the tensor chapter",
+  "statement": "At successive separated outputs the composition T_z T_y is realized by a common matrix over U on simple inputs. Its vanishing depends only on the initial annihilator.",
+  "stmt_deps": [
+    "CountingRealCells",
+    "JosephLiveLabel"
+  ],
+  "proof_deps": [
+    "CountingSeparateOperators",
+    "JosephProjectiveTest",
+    "JosephMatrixSplitting",
+    "JosephColumns",
+    "JosephAdjoints",
+    "JosephExactProjection",
+    "JosephLiftMaps",
+    "CountingRegularMatch"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§4.1–4.4. Work on admissible finitely generated pairs with the full compact group and all covering actions, any permitted ι and weight group Qι. Use H for the integral Coxeter group, restricting to one root-lattice coset as needed.",
+    "issue": 744,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/tensor.md",
+      "lean/blueprint/src/chapters/written_cells.tex",
+      "papers/BMSZ_annihilator_varieties.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=35"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The fixed-degree tensor argument of written_cells.tex, with its application to the actual simple pairs and the comparisons of tensor.md.",
+  "proof": [
+    {
+      "text": "$T_y=\\sum_g d(g,y)g$, with $g,y\\in H$. At a separated regular\noutput the projected tensor test T6 realizes $T_y$ on each simple input as\nthe image of a common projector in a projected finite tensor.\nOne may take adjoint group tensors here. Indeed the column\nmultiplicity $[F\\otimes L(y\\eta):L(\\xi)]$ is positive for\nsome actual adjoint $F$, by the same weight row argument as\nfor (C2), interchanging the two points. The top Verma at\n$\\xi$ is projective for that argument. The matrix splitting\nand adjunction in the annihilator varieties note then give the required summand\ninside a finite tensor in the forward direction.\n\nTwo details about products of these tests are useful.",
+      "uses": [
+        "CountingSeparateOperators",
+        "JosephProjectiveTest",
+        "JosephMatrixSplitting",
+        "JosephColumns",
+        "JosephAdjoints",
+        "JosephExactProjection",
+        "JosephLiftMaps",
+        "CountingRegularMatch"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a second test on a generalized block, lift its\nequivariant matrix on the exact block to an equivariant\nmatrix $p$ over $U$. To do this take finite PBW bounds on\nlifts of the entries, tensor with the finite matrix factor,\nand split the finite adjoint module onto its image. Acting\non a module killed by the $l$-th power of its central maximal\nideal, $(p^2-p)^l=0$ by filtering by powers of that ideal.\nChoose a polynomial zero modulo $x^l$ and one modulo\n$(x-1)^l$. Its value on $p$ is an equivariant idempotent\nwith the given action on exact layers. Take the output\ncentral projection as well, which commutes with it. The\nimage has the sum of the required classes by applying the\nidempotent to the filtration, since every image vector in\na quotient lifts by applying the same projector to a lift.\nA common exponent suffices on the two modules to be compared.\nAccordingly two successive tests starting on simples\nof the same annihilator vanish together. On the total finite\ntensor space the first projector extended by the identity\ncommutes with the second by equivariance of the first and\nnaturality of the second. Restrict the second to the first\nimage, or equivalently sandwich it by the first. Central\nprojections are polynomials on the finite lists of characters\nwith powers chosen for both inputs. Thus the composite image\nis given by one matrix over $U$ on the initial modules.\nIt is zero exactly when every entry lies in their common\nannihilator. Both tests have nonnegative matrices by their\nrealization on simples.",
+      "uses": [
+        "CountingSeparateOperators",
+        "JosephProjectiveTest",
+        "JosephMatrixSplitting",
+        "JosephColumns",
+        "JosephAdjoints",
+        "JosephExactProjection",
+        "JosephLiftMaps",
+        "CountingRegularMatch"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Apply the argument in the tensor chapter after (C5),\nin the section on reaching all the left cells.\nThe separated points and their successors are on the\nroot coset of V1. The multiplicity and positivity\nstatements for $T_y=\\sum_g d(g,y)g$ are T4–T6 and R1.\nEvery column occurs on some actual adjoint tensor,\nby the full row rank in T4 with the minimal tensor\nlattice. In particular the matrices are common to\nboth simple inputs. In a second projected tensor\nthe first image may have generalized character.\nThe lift of the second idempotent by central filtration\nin that section works simultaneously on both images\nby taking the larger exponent. To see that the\nsandwich is a matrix on the initial simple, extend\nthe second entries in $U$ to the whole first tensor\nby its diagonal action. They commute with the first\nprojector because it is a module endomorphism. The\nsecond output projector is a polynomial on the finite\ncommon list of generalized characters by T2. This\nverifies the two-test comparison for the given\ncompact action without any simultaneous splitting\nassumption on the generalized block.",
+      "uses": [
+        "CountingSeparateOperators",
+        "JosephProjectiveTest",
+        "JosephMatrixSplitting",
+        "JosephColumns",
+        "JosephAdjoints",
+        "JosephExactProjection",
+        "JosephLiftMaps",
+        "CountingRegularMatch"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

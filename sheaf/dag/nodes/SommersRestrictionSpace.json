@@ -1,0 +1,90 @@
+{
+  "id": "SommersRestrictionSpace",
+  "kind": "statement",
+  "source": "Sommers https://arxiv.org/pdf/math/0104162 §§2–5 and lean/blueprint/papers/sommers/restriction.md §G4",
+  "statement": "Each contributing line stratum has top quotient the space (12) for the two stabilizer maps, as a module for the full component group and the lower signed Weyl group. Its character multiplicities are obtained by agreement on the line stabilizer.",
+  "stmt_deps": [
+    "SommersLocalSystem"
+  ],
+  "proof_deps": [
+    "SommersLineStrata",
+    "SommersFullFlags",
+    "SpringerFlatOrbit",
+    "SpringerFibreAction",
+    "SpringerShortFlag",
+    "SpringerSupportOperator",
+    "SpringerSupport",
+    "JosephDimension",
+    "JosephFiniteBlocks"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra. Use the actual Sp or SO component group before killing central elements.",
+    "issue": 843,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/sommers/restriction.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local top-cycle argument for Sommers §5, https://arxiv.org/pdf/math/0104162, with the restriction method and conventions of Shoji §§1,3, https://arxiv.org/abs/math/0611415.",
+  "proof": [
+    {
+      "text": "Write $\\mathcal G$ for the full isometry centralizer\nof $x$ and $J$ for the stabilizer of the chosen line\nin it. Put $A=\\pi_0\\mathcal G$, $A'=\\pi_0\\mathcal G_y$,\nwhere the latter denotes the full isometry centralizer\nin the quotient space. We use both component maps\n$$\n                       J\\longrightarrow A,\\qquad\n                       J\\longrightarrow A'.\n$$\nFor a contributing stratum the space on its top\ncomponents, with the remaining flag operators, is\n$$\n \\{ f:A\\longrightarrow U_y:\n           f(a\\,\\bar j)=j^{-1} f(a)\\quad(j\\in J)\\}.            \\tag{12}\n$$\nHere $\\bar j$ is the first component image and the\naction on the values uses the second. The first group\n$A$ acts by left translation. In particular a character\n$\\xi$ contributes one copy of $U_{y,\\xi'}$ for each\n$\\xi'$ agreeing with it on $J$.",
+      "uses": [
+        "SommersLineStrata",
+        "SommersFullFlags",
+        "SpringerFlatOrbit",
+        "SpringerFibreAction",
+        "SpringerShortFlag",
+        "SpringerSupportOperator",
+        "SpringerSupport",
+        "JosephDimension",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We verify this descent including the action. Order\nthe line strata by closing the higher minimum lengths\nfirst, and for one length putting the isotropic\ncondition first. This is a filtration by closed sets\nbecause zero earlier coefficients are closed and\nthe isotropy equation also holds when the given\ncoefficient vanishes. In the inverse images of\nthese sets take the subspaces on components of\ndimension $f_x$. The successive top quotients are\nthe component spaces on the open differences, as\nin S10. Every generator for the smaller signed\ngroup preserves the filtration. It changes only the\nremaining flag and the common partial flag remembers\nthe line. On fixing the line the operator is exactly\nthe one on the quotient. In a hyperbolic basis\nstarting with a vector of $\\ell$ the stabilizer\nof the line projects onto the isometries of the\nmiddle block $\\ell^\\perp/\\ell$. For a simple root\non that block the two flag refinements, their\nprojective line, the root line of S2 and the component\nof $x$ on that root all project to the corresponding\ndata on the block. The off-block nilradical is\ncontained in both partial nilradicals and gives\nno root component there. Thus the two-term map\nand the line projection of S6 agree. In even\northogonal dimension the switch of the last\nmaximal space descends to the same switch with\nthe same minus sign. Using paired reference bases\nwith the first line removed preserves the order\nof the two fork labels, with transport as in G2.\nFor $n=1$ the smaller group is trivial.",
+      "uses": [
+        "SommersLineStrata",
+        "SommersFullFlags",
+        "SpringerFlatOrbit",
+        "SpringerFibreAction",
+        "SpringerShortFlag",
+        "SpringerSupportOperator",
+        "SpringerSupport",
+        "JosephDimension",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Pull the stratum back by the orbit map\n$\\mathcal G\\to\\mathcal G/J$. This is flat and\npreserves reduced structures under pullback as\nin S9. Indeed the proof there uses only surjectivity\nof the differential, which holds here by O1 in\ncharacteristic zero and translation, and applies\non each component over its open image. The line\nstratum is smooth by G3. The pulled-back flag\nspace is the product of $\\mathcal G$ and the flag\nspace of $y$, by acting by the inverse of the first\ncoordinate. By closed extension, open restriction\nand flat pullback in S6, the operators are the\nconstant product operators just verified. The\ntop components upstairs are pairs of a component\nof $\\mathcal G$ and a top component at $y$. Two\nhave the same image closure precisely when related\nby right translation by $j$ on the first and\naction by $j^{-1}$ on the second. In fact the\ninverse image of an image is exactly the union of\nthese translates. This is closed upstairs, and\nthe dense-open and flatness argument of S9 gives\nthe same conclusion for its closure. By G3 and\nthe dimension formula, the top dimensions match\non the equality strata and there are no other\ntop contributions. Pullback therefore records\none copy of every member of each orbit, giving\n(12). On the $\\xi$ space the function is determined\nby its value at the identity and is $\\xi(a)^{-1}$\ntimes that value. The equation in (12) gives exactly\nthe stated agreement. The filtration splits as a\nrepresentation by averaging over the two finite\ngroups, so the restrictions add with these\nmultiplicities.",
+      "uses": [
+        "SommersLineStrata",
+        "SommersFullFlags",
+        "SpringerFlatOrbit",
+        "SpringerFibreAction",
+        "SpringerShortFlag",
+        "SpringerSupportOperator",
+        "SpringerSupport",
+        "JosephDimension",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "Only other uses of canonical quotient. No theorem for the nilpotent component group or its Springer kernel was identified."
+      }
+    ]
+  }
+}

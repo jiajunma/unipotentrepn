@@ -1,0 +1,65 @@
+{
+  "id": "CountingFlagLabels",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/coordinates.md §L1",
+  "statement": "The parameter set is the finite list of J-orbits of flags with a T-type of differential ξ(q+ρ) on the compact part, using the full character correction p_y of L1. This is a bijection at every q and respects allowed increments.",
+  "stmt_deps": [
+    "CountingFlagParameters"
+  ],
+  "proof_deps": [
+    "CasianF2",
+    "CasianF3",
+    "CasianF4",
+    "CasianC1",
+    "CasianF1",
+    "CountingAnalyticTensors"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§4.1–4.2. Harish-Chandra class with specified ι, analytic lattice Qι and coset Λ. Complexified classes of admissible finitely generated pairs. Retain the full compact group and any prescribed central sector on which the tensors are trivial.",
+    "issue": 735,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/coordinates.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=28",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=29"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/coordinates.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Keep the conventions of F1–F4. A flag $y$ above a stable real\nCartan specifies the map $\\xi$ from the abstract weight space\ntaking the fixed positive system to the roots of its Borel and\nusing the canonical map on the center. Two such choices of\n$(H,\\xi)$ are conjugate by $G$ exactly when the flags are\nconjugate by $J$. Indeed a real conjugator can be replaced by\na compact one by F3. For the converse, after transporting the\nfirst Cartan, the two stable Cartans in the same Borel are\nrelated by a unique element of its unipotent radical. This follows\nby eliminating the positive coefficients of a regular element\nin order of height. They both lie in the intersection with the\ntransformed Borel. In the root decomposition at one of the Cartans\nthe elimination uses only the common positive roots, so the\nunipotent element belongs to both radicals. Uniqueness then makes\nit fixed by $\\theta$. It lifts to $J$ by F4. The resulting\nconjugator of Cartans can be replaced by its compact part as in\nC1, preserving the whole map on the Cartan and hence\nthe Borel. The residual action fixing $H,\\xi$ is inner on $H$.\n\nFix $q\\in\\Lambda$ and put $t=q+\\rho$ in abstract coordinates.\nAt $y$ use irreducible representations $\\sigma$ of $T=H\\cap K$\nwith differential $\\xi t|_{\\mathfrak t}$. Define a character $p_y$\nof **all** of $T$, in additive notation, as follows.\n\n* Add each compact imaginary positive root.\n* For each distinct complex pair $\\{\\beta,\\theta\\beta\\}$ with\n  both roots positive add one of their restrictions to $T$.",
+      "uses": [
+        "CasianF2",
+        "CasianF3",
+        "CasianF4",
+        "CasianC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On $T$ the two restrictions agree, since the adjoint action\ncommutes with $\\theta$. Thus the character is intrinsic. On\n$\\mathfrak t$ its differential is $\\xi\\rho-\\delta(\\xi)$.\nIndeed real roots vanish there, complex pairs with mixed signs\ncancel in the half sum, and (4.2) gives the contribution from\nthe imaginary roots. No half character on the components is used.\n\nThe class $\\Gamma_q$ is recovered by taking $\\sigma\\otimes(-p_y)$\non $T$ and exponentiating $\\xi q+\\delta(\\xi)$ on the split part.\nF4 gives the direct product, so this is a bijection with the\nirreducible $H$-types of the prescribed differential. Extend by\n$\\Gamma_{q+\\beta}=\\Gamma_q\\otimes\\xi\\beta$ using $\\iota$. These\nare exactly the parameters over this orbit in (4.3), in both\ndirections. The set is finite since the identity component has\nfixed scalar action and finite index. For instance every such\nirreducible embeds in the finite induction of its scalar character\nby evaluation adjunction. This description works at any $q$ and\nis compatible with every allowed shift, including at singular\nparameters.",
+      "uses": [
+        "CasianF1",
+        "CasianF4",
+        "CountingAnalyticTensors"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

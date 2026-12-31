@@ -1,0 +1,83 @@
+{
+  "id": "CountingPairCoordinates",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/tensor.md and the tensor chapter",
+  "statement": "For each integral simple reflection the negative space in V is a coordinate span in the regular basis, also if its wall misses the given coset. This passes to each cell. In particular τ_{V(C)}=τ_C.",
+  "stmt_deps": [
+    "CountingFamilyOfCell"
+  ],
+  "proof_deps": [
+    "CountingPairSurvival",
+    "CountingCoordinateTest",
+    "CountingLemma44",
+    "CountingLemma47",
+    "CountingRegularBasis",
+    "JosephFiniteModules",
+    "JosephOrbitSums",
+    "JosephNegativeSpace",
+    "CountingAnalyticTensors",
+    "CountingCellPaths"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§4.1–4.4. Work on admissible finitely generated pairs with the full compact group and all covering actions, any permitted ι and weight group Qι. Use H for the integral Coxeter group, restricting to one root-lattice coset as needed.",
+    "issue": 744,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/tensor.md",
+      "lean/blueprint/src/chapters/written_cells.tex",
+      "papers/BMSZ_annihilator_varieties.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=35"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The fixed-degree tensor argument of written_cells.tex, with its application to the actual simple pairs and the comparisons of tensor.md.",
+  "proof": [
+    {
+      "text": "We need a coordinate statement even for an integral\nsimple reflection $s$ whose wall misses the parameter\ncoset. The following auxiliary finite cover lets us\ntest this without changing the original compact action.\n\nLet $A_0$ be the connected complex adjoint group. For\neach simple vertex of the ambient semisimple root system\ntake a finite simple module $F_i$ of its fundamental\nhighest weight, with action $\\rho_i$, as in W2 and the\norbit-sum construction. Take the identity component\n$A_1$ of the group of tuples\n$$\n (a,(u_i))\\in A_0\\times\\prod_i\\operatorname{SL}(F_i),\n \\qquad u_i\\rho_i(X)u_i^{-1}=\\rho_i(aX)\n$$\nfor all $X$ in the derived Lie algebra. This is a finite\ncover of $A_0$. The graph of the Lie algebra acts by\nexponentials in the component, with determinant one by\nvanishing of trace on brackets. It maps onto $A_0$\nsince exponentials generate the connected group.\nThe kernel consists of scalars of determinant one by\nsimplicity, hence is finite. In particular $A_1$ is\nconnected complex semisimple and all the fundamental\nweights occur as analytic Cartan characters. Pull\n$G$ back over $A_0$ along this finite cover to get\n$G_1$ with maximal compact $K_1$ the full inverse\nimage of $K$. Indeed this preimage is compact and any\ncompact enlargement projects to one of $K$. The\nadjoint action is still inner, components remain finite,\nand the analytic derived subgroup has finite center\nbecause it maps onto the original analytic derived\nsubgroup with finite kernel. Thus this is again a\ngroup in Harish-Chandra's class. The projection to\n$A_1$ has central differential kernel and real-form\nimage at the Lie algebra level. Its weight group\ncontains all semisimple integral weights with zero\ncentral coordinate.",
+      "uses": [
+        "CountingPairSurvival",
+        "CountingCoordinateTest",
+        "CountingLemma44",
+        "CountingLemma47",
+        "CountingRegularBasis",
+        "JosephFiniteModules",
+        "JosephOrbitSums",
+        "JosephNegativeSpace",
+        "CountingAnalyticTensors",
+        "CountingCellPaths"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Pull back the simple pair classes at the fixed regular\n$\\eta$ to $K_1$. These are still simple and distinct\nby surjectivity $K_1\\to K$. On the root coset the\ncoherent lifts pull back as well, since all adjoint\nfinite tensors pull back and primary projection is\nunchanged. By C-4.4 for both groups, this identifies\nthe original integral action with that on the\ncorresponding subset of the enlarged regular basis.\nIn the enlarged coset the construction in T5 gives\na dominant point with stabilizer exactly $\\{1,s\\}$.\nThe initial weight correction and the subsequent\nparabolic-face displacement there can both have zero\ncentral coordinate. At this point the kernel of\nevaluation is the negative space by averaging, and\nit is the span of killed basis elements by V5 and R2.\nTheir indices are exactly the ones with $s b_i=-b_i$\nby R3. Intersect with the indicated subspace to get\nthe coordinate assertion in $V$.\n\nThe assertion passes to a reachable coordinate\nspan and its cell quotient. Indeed $(1-s)/2$\nprojects onto the negative space, so the quotient\nnegative space is precisely the image of that of\nthe span. By Y6 we conclude\n$$\n                   \\tau_{V(C)}=\\{\\tau_{b_i}:b_i\\in C\\}.\n$$",
+      "uses": [
+        "CountingPairSurvival",
+        "CountingCoordinateTest",
+        "CountingLemma44",
+        "CountingLemma47",
+        "CountingRegularBasis",
+        "JosephFiniteModules",
+        "JosephOrbitSums",
+        "JosephNegativeSpace",
+        "CountingAnalyticTensors",
+        "CountingCellPaths"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

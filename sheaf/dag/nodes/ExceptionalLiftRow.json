@@ -1,0 +1,74 @@
+{
+  "id": "ExceptionalLiftRow",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/exceptional.md §E5",
+  "statement": "The generic row on each remaining lift is given by (Q) and the ordinary moment and interpolation formula of E5.",
+  "stmt_deps": [
+    "HeckeNormalization"
+  ],
+  "proof_deps": [
+    "ExceptionalPositiveWord",
+    "ExceptionalParabolicRows",
+    "ExceptionalOrdinary",
+    "HeckeCellCharacter"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 731,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/exceptional.md",
+      "lean/blueprint/papers/joseph/exceptional.py",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=27"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local finite proof, with positive power words in the spirit of Geck and Michel, Good elements of finite Coxeter groups and representations of Iwahori-Hecke algebras. The matrices, all word tests, character constructions and equalities are specified in the linked argument and verified by the adjacent integer algorithm.",
+  "proof": [
+    {
+      "text": "Fix a simple $E$ of $W$ and its generic realization\nfrom U4. The nested parabolic centers in (W) commute.\nFor each parabolic use the sums of its simple central\nidempotents by the scalar $r_F$ of E3. Products along\nthe chain give simultaneous projectors regular at one.\nBy (L), on the joint part with chosen scalars $r_I$,\n$H_x^d$ acts by $t^{2R}$ with $R=\\sum m_I r_I$.\nGroup parts having the same $R$. The resulting projector\ncommutes with $H_x$ because over $\\mathbf C(t)$ it\nis the entire eigenspace projector of the power.\nIt still commutes after specialization.\n\nOn that part the trace of $H_x$ equals\n$$\n                  t^{2R/d}\\operatorname{tr}(x\\mid E_R),     \\tag{Q}\n$$\nwhere $E_R$ is the specialized joint sum. To see this\nset $t=u^d$ and divide the operator on that summand\nby $u^{2R}$. It has $d$-th power one. For each $d$-th\nroot of unity the ordinary cyclic Fourier sum of its\npowers, with the summand projector at power zero,\nis a projector regular at $u=1$. Its trace is constant\nand equal to the multiplicity at one. Adding with\nthe roots of unity as coefficients proves (Q). This\nreasoning does not require distinct exponents to\nstay apart at one.",
+      "uses": [
+        "ExceptionalPositiveWord",
+        "ExceptionalParabolicRows",
+        "ExceptionalOrdinary",
+        "HeckeCellCharacter"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is the finite computation of the specialized\ntraces. The full group contributes $m_\\Pi r_E$ for\n$\\Pi$ the full set. On the proper part form the\nintegral group algebra element\n$$\n           cY=\\sum_{I\\subsetneq\\Pi} m_I\n                         \\sum_{\\text{reflections }s\\in W_I}s ,\n$$\nwhere $c$ is the gcd of the coefficients, set to one\nfor zero. Use $B$ the sum of coefficients of $Y$.\nEach eigenvalue of $Y$ is an integer between $-B$\nand $B$. Indeed the commuting reflection sums give\nrational eigenvalues after division by $c$, which\nare algebraic integers by the integral regular matrix.\nThe bound follows by taking a unitary realization,\nsince every reflection has operator norm one.",
+      "uses": [
+        "ExceptionalPositiveWord",
+        "ExceptionalParabolicRows",
+        "ExceptionalOrdinary",
+        "HeckeCellCharacter"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Compute the group-algebra powers $Y^j$ from $1$ by\nright multiplying by the indicated weighted reflections,\nfor $0\\le j\\le2B$. Only the largest proper parabolic\nappearing is needed, and its elements can be indexed\nby closing the identity under the indicated simple\ngenerators. A parabolic root is exactly a root supported\non those vertices by the height reduction of E1.\nFor each power sum the coefficient at $h$ times\n$\\chi_E(xh)$ to obtain $\\operatorname{tr}_E(xY^j)$.\nFor each $k=-B,\\ldots,B$ use the coefficients of\n$$\n              \\prod_{-B\\le l\\le B,\\ l\\ne k}\n                        \\frac{X-l}{k-l}\n$$\non these moments. The result is the trace of $x$\non the $k$ eigenspace, since the polynomial is the\ncorresponding projector. In (Q) use\n$R=m_\\Pi r_E+ck$. For every nonzero result check that\nthe quotient giving the trace and the exponent $2R/d$\nare integers and that the absolute exponent is at most\n$\\ell(x)$. Indeed different $k$ give distinct powers,\nand (J) and the simple Hecke rule give Laurent\ncharacters. The coefficients computed over the\nrationals must be integral since the specialized\noperators have finite order. The empty proper part\nuses just $k=0$. Finally compare every row at one\nto the original ordinary class.",
+      "uses": [
+        "ExceptionalPositiveWord",
+        "ExceptionalParabolicRows",
+        "ExceptionalOrdinary",
+        "HeckeCellCharacter"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

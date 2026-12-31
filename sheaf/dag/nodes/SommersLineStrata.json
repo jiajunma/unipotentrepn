@@ -1,0 +1,74 @@
+{
+  "id": "SommersLineStrata",
+  "kind": "statement",
+  "source": "Sommers https://arxiv.org/pdf/math/0104162 §§2–5 and lean/blueprint/papers/sommers/restriction.md §G3",
+  "statement": "The lines are exhausted by the minimum length and primitive isotropy strata. They are homogeneous under the full isometry centralizer. Reduction replaces d by d−2 in I and two d by two d−1 in II. Only I with no d−1 and all of II contribute at top dimension.",
+  "stmt_deps": [
+    "SommersLocalSystem"
+  ],
+  "proof_deps": [
+    "SommersStrings",
+    "SommersFullFlags",
+    "SommersFibreDimension",
+    "JosephSliceDimension",
+    "JosephDimension"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra. Use the actual Sp or SO component group before killing central elements.",
+    "issue": 843,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/sommers/restriction.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local top-cycle argument for Sommers §5, https://arxiv.org/pdf/math/0104162, with the restriction method and conventions of Shoji §§1,3, https://arxiv.org/abs/math/0611415.",
+  "proof": [
+    {
+      "text": "Let $n>0$ and project to $\\ell=F_1\\subset\\ker x$.\nIn P1 coordinates write the kernel as the sum of\nthe last vectors of the strings, with coefficients\nin the primitive spaces. Take $d$ minimal with nonzero\ncoefficient and let $h_d$ count the lengths at least\n$d$ with repetitions. On the $d$ coefficient distinguish\na nonisotropic vector for the primitive form, called\ncase I, and an isotropic vector, called case II.\nThe first is possible only for a good length $d>1$.\nIndeed $\\ell$ itself must be isotropic and the form\non the kernel comes entirely from length one.\nCase II for a good length requires multiplicity\nat least two, and for a bad length all lines are\nof case II.",
+      "uses": [
+        "SommersStrings",
+        "SommersFullFlags",
+        "SommersFibreDimension",
+        "JosephSliceDimension",
+        "JosephDimension"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Each indicated stratum is one orbit for the full\nisometry centralizer. First the isometry group of\nthe primitive form acts transitively on the indicated\nprojective lines by orthogonal or hyperbolic\ncompletion, with rescaling on a nonisotropic line.\nNext, for $k>d$ use an intertwiner $L$ sending a\nlength $d$ initial vector to level $k-d$ of length\n$k$, with any matrix on multiplicities. Its adjoint\ncommutes with $x$ since $x$ is skew, and kills the\nlength $k$ last level since $k>d$. The positive\ndegree operator $L-L^\\dagger$ has finite exponential\nand the exponential is an isometry commuting with $x$.\nOn the kernel it adds precisely the prescribed map\nof last vectors from length $d$ to $k$. Thus every\nhigher coefficient can be removed successively.\nThe stratum is an open part of a projective space\nin case I, of dimension $h_d-1$. In II at a good\nlength it has dimension $h_d-2$, since it uses the\nsmooth projective quadric of $d$-coefficients, with\nthe remaining higher coefficients free after scaling.\nAt multiplicity two this quadric consists of two\npoints. For II at a bad length the dimension is\n$h_d-1$.\n\nLet $y$ be induced on $\\ell^\\perp/\\ell$. The rest\nof the flag is a full flag for $y$, by pulling back\nsubspaces. Conversely a lowering flag for $y$ gives\na lowering flag for $x$ since the first line has\nbeen included. This works for the two choices in\neven orthogonal type. Compute $y$ at the representative\nwith only the $d$ coefficient.",
+      "uses": [
+        "SommersStrings",
+        "SommersFullFlags",
+        "SommersFibreDimension",
+        "JosephSliceDimension",
+        "JosephDimension"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* In I the selected nondegenerate string loses both\n  the first and last levels, so replace $d$ by $d-2$,\n  deleting zero.\n* In II choose a hyperbolic pair in the multiplicity\n  space beginning with that vector. Its string loses\n  the last level and the partner loses the first\n  level. Thus replace two $d$ by two $d-1$, deleting\n  zeros. The two new strings pair perfectly and their\n  multiplicity plane is hyperbolic, of the new symmetry.\n  All other strings remain.\n\nWrite $f_x$ for the flag dimension. Formula (D) and\nO4 give\n$$\n             4 f_x=\\sum_j h_j^2-\\epsilon\\,o(\\lambda)-2n,\n                                                               \\tag{11}\n$$\nsince the Lie rank is $n$. In I the two column heights\n$h_d,h_{d-1}$ each decrease by one and the odd row\ncount is unchanged. Thus\n$f_x-f_y=(h_d+h_{d-1})/2-1$. This equals the stratum\ndimension exactly when there is no length $d-1$.\nIn II only $h_d$ decreases, by two. The new odd count\nminus the old one is $-2\\epsilon$ at a good length and\n$2\\epsilon$ at a bad one. Substitution gives $h_d-2$\nand $h_d-1$ respectively, always equal to the stratum\ndimension. By fibre dimension on a homogeneous stratum\nthese and only these equality cases can contribute\ntop components.",
+      "uses": [
+        "SommersStrings",
+        "SommersFullFlags",
+        "SommersFibreDimension",
+        "JosephSliceDimension",
+        "JosephDimension"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "Only other uses of canonical quotient. No theorem for the nilpotent component group or its Springer kernel was identified."
+      }
+    ]
+  }
+}

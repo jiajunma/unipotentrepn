@@ -1,0 +1,64 @@
+{
+  "id": "CasianRealReflection",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/cross.md §W4",
+  "statement": "At a regular block, vanishing of the compact replacement index implies the two real coefficients differ by conjugation by m on the full T, including elements inverting the circle.",
+  "stmt_deps": [
+    "NilradicalComplex"
+  ],
+  "proof_deps": [
+    "CountingFlagCoordinate",
+    "CasianCompactReplacement",
+    "CasianFiniteWindow",
+    "CasianB1",
+    "CasianF1"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§4.1–4.2. Harish-Chandra class with specified ι, analytic lattice Qι and coset Λ. Complexified classes of admissible finitely generated pairs. Retain the full compact group and any prescribed central sector on which the tensors are trivial.",
+    "issue": 735,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/cross.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=28",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=30"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/cross.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Work with the signed sum over $i$ and any virtual finite input\nin a regular block. Fix a primary label as above. If the square\nparameter of $\\Omega$ is zero, the real index for this label\nis already zero by (20), since $h_{\\rm test}$ would have value\none. Otherwise write it $\\lambda^2$ and denote the two real\nindex coefficients as virtual $T$-modules at $h_{\\rm test}$\nvalues $1+\\lambda,1-\\lambda$ by $F_+,F_-$. Take the same\n$\\mathfrak z$ differential on both. We prove\n$$\n       F_-={}^{m}F_+,\\qquad\n       ({}^{m}F)(t)=F(m^{-1}tm),                                 \\tag{23}\n$$\nprovided the compact replacement index is zero. All traces\nbelow are taken with the signs and virtual coefficients just\nspecified. Write $\\tau_j$ for the virtual $T_+$-character on\n$V_j$ and take a common sufficiently large window.\n\nFor $t\\in T_+$ the compact index at weight $j$ is\n$\\tau_j(t)-\\tau_{j-2}(t)$ by taking the finite index of $X$.\nHere $T_+$ acts trivially on the exterior letter. Hence the\n$\\tau_j$ are constant along each progression. Now in (22) the\ndiagonal parts of $H_0-1,H_1-1$ at $j$ are $|j|-1, |j|+1$.\nThe difference of traces with $t$ is zero. Indeed in the\ninterval from bottom $l$ to top $u$ in a progression the\ntwo end contributions sum to $u-l-2$, and the interior\ncontributes $-2$ times $(u-l)/2-1$, all with the same\n$\\tau_j(t)$. Thus $\\lambda(F_+(t)-F_-(t))=0$. Since $m$\ncommutes with $T_+$, this gives (23) there.",
+      "uses": [
+        "CountingFlagCoordinate",
+        "CasianCompactReplacement",
+        "CasianFiniteWindow"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $t$ outside $T_+$, conjugation by $m^{-1}$ replaces $t$\nby $t r$, because $t$ inverts the circle. In the ordinary\ntrace of $t$ on (21) only weight zero contributes, so\n$F_++F_-$ has the same value at $t$ and $t r$. For the\ntrace of $t(h_{\\rm test}-1)$ the two diagonal contributions\nat weight zero cancel. On the target the scalar is $-1$\nand on the source it is $1$ times the exterior sign $-1$.\nThe only remaining traces involve weights $1,-1$, since the\nother terms shift by two and $t$ reverses weights. On both\nthese weights $r$ acts by $-1$, including on the twisted\nsource. Therefore $\\lambda(F_+-F_-)$ has opposite values\nat $t$ and $t r$. Adding and subtracting gives (23) here\nas well. Character orthogonality for the full compact group\ngives equality of classes. No central or component character\nhas been divided out.\n\nThe two exponents are the reflected ones because $\\xi\\rho(h)=1$\nand reflection fixes $\\mathfrak z$. Conjugating the Borel by $m$\ngives the adjacent Borel $y'$ and transports the exterior\ncomplex. On $T$ the induced conjugation has square the identity\non characters, since $m^2\\in T$. Thus (23) compares the index\nat $y$ at a reflected parameter with the index at $y'$ at\nthe unreflected one, with sign $+1$ and no extra twist.",
+      "uses": [
+        "CasianCompactReplacement",
+        "CasianFiniteWindow",
+        "CasianB1",
+        "CasianF1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

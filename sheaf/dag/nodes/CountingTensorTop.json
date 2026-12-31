@@ -1,0 +1,57 @@
+{
+  "id": "CountingTensorTop",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/tensor.md and the tensor chapter",
+  "statement": "The balanced tensors with X are finite length pairs. On retaining simple coordinates of annihilator degree t, tensoring over R with X is additive as in (C5).",
+  "stmt_deps": [
+    "CountingAdjointBimodule"
+  ],
+  "proof_deps": [
+    "CountingTensorKernel",
+    "CountingBimoduleDegree",
+    "RealPairLength",
+    "JosephExactProjection",
+    "CountingAnalyticTensors"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§4.1–4.4. Work on admissible finitely generated pairs with the full compact group and all covering actions, any permitted ι and weight group Qι. Use H for the integral Coxeter group, restricting to one root-lattice coset as needed.",
+    "issue": 801,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/tensor.md",
+      "lean/blueprint/src/chapters/written_cells.tex",
+      "papers/BMSZ_annihilator_varieties.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=34"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The fixed-degree tensor argument of written_cells.tex, with its application to the actual simple pairs and the comparisons of tensor.md.",
+  "proof": [
+    {
+      "text": "For any $B$ under consideration, $B\\otimes_R X$ is a quotient\nof $E\\otimes X$ for a finite adjoint generating space. Give\nthe tensor the diagonal compact action, well defined by\nequivariance of the balancing relations. Its derivative on\nthe compact algebra is the left action, since the right term\nof the commutator cancels under balancing. All bimodule\ninclusions give pair maps, as adjoint intertwiners between\nfinite adjoint group types commute with the connected complex\nadjoint group. Thus kernels and quotients here have finite\nlength in the specified category. For $\\deg S<t$ the entire\ntensor with $S$ already has smaller annihilator degree, since\n$P$ kills it. Apply right exactness to $S\\subset B$ and\ninduct down a composition series. We obtain the following\nadditivity statement, with brackets retaining only simple\ncoordinates of annihilator degree $t$:\n\\[\n       [B\\otimes_R X]_t=\\sum_S [B:S]\\,[S\\otimes_R X]_t .     \\tag{C5}\n\\]\nIn particular virtual cancellation on the bimodule side\nis legitimate at degree $t$. When $t=0$ every smaller-degree\nterm in this proof is zero.",
+      "uses": [
+        "CountingTensorKernel",
+        "CountingBimoduleDegree",
+        "RealPairLength",
+        "JosephExactProjection",
+        "CountingAnalyticTensors"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "CountingCorollary54",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/counts.md §N5",
+  "statement": "Corrected C-5.4. At the maximal orbit cutoff sum d_E times [E:V] over Lν, the support in C-3.34. This gives an upper bound and equality under C-4.14, supplied here on pairs.",
+  "stmt_deps": [
+    "CountingActualCutoff"
+  ],
+  "proof_deps": [
+    "CountingIdealPacket",
+    "CountingTheorem53",
+    "CountingWeightedBound",
+    "CountingProposition333"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.2, 4 and 5. Real group in Harish-Chandra’s class. Work on isomorphism classes of simple admissible finitely generated pairs with the given full compact, components and covering action. Use the specified ι, Qι and Λ. The set S is a closed invariant subset of the nilpotent cone. E ranges over irreducibles of H=W(Λ).",
+    "issue": 750,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/counts.md",
+      "papers/BMSZ_JEMS_correction.tex#L88",
+      "papers/BMSZ_correction.tex#L192",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=39"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/counts.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $\\mathcal L_\\nu$ be the support in C-3.34.\nBy Y3–Y5 it is precisely $\\{E\\in\\mathcal A:d_E>0\\}$,\nand the multiplicity in the twisted $J$-induction\nthere is $d_E$. Applying (3) to this set gives\nthe corrected C-5.4\n$$\n           \\#\\operatorname{Irr}_{I_\\nu}\n              \\ \\le\\ \\sum_{E\\in\\mathcal L_\\nu}d_E[E:V].       \\tag{4}\n$$\nThe same substitution in N4 proves equality under\nthe family assertion and hence for the pair data\nof V4.",
+      "uses": [
+        "CountingIdealPacket",
+        "CountingTheorem53",
+        "CountingWeightedBound",
+        "CountingProposition333"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

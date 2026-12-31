@@ -1,0 +1,62 @@
+{
+  "id": "CountingRegularDenominator",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/tensor.md and the tensor chapter",
+  "statement": "A right linear map from a submodule of a finite right R-module to R extends after left multiplication by a regular element. An essential submodule has quotient of smaller degree.",
+  "stmt_deps": [
+    "CountingAdjointBimodule"
+  ],
+  "proof_deps": [
+    "JosephWindow",
+    "JosephEssential",
+    "CountingCellDegree"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§4.1–4.4. Work on admissible finitely generated pairs with the full compact group and all covering actions, any permitted ι and weight group Qι. Use H for the integral Coxeter group, restricting to one root-lattice coset as needed.",
+    "issue": 801,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/tensor.md",
+      "lean/blueprint/src/chapters/written_cells.tex",
+      "papers/BMSZ_annihilator_varieties.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=34"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The fixed-degree tensor argument of written_cells.tex, with its application to the actual simple pairs and the comparisons of tensor.md.",
+  "proof": [
+    {
+      "text": "Fix $I=\\operatorname{Ann}X=\\operatorname{Ann}L(k\\eta)$,\n$R=U/I$ and $t=\\deg R$, where $X=b_i(\\eta)$ and degree means\nthe degree of word growth. Put $\\deg 0=-\\infty$. Write $e$\nfor the coefficient in degree $t$ of a finite $R$-module.\nThe growth and essential ideal arguments of the chapter on polynomial lines\nwork on either side, since reversing multiplication preserves\nthe word filtration. We detail the extension argument because\ntensoring with $X$ need not preserve injections.\n\nAn element $c$ with $rc=0\\Rightarrow r=0$ is regular on both\nsides. Indeed $R/Rc$ has degree less than $t$, by additivity.\nIf $ca=0$, right multiplication by $a$ factors through this\nquotient onto $Ra$, which has degree $t$ unless $a=0$.\nThe reverse argument uses $R/cR$. Thus every essential ideal\non either side contains a regular element. For any finite\nright module $Q$, if $D$ is essential in $Q$, the quotient\nhas degree less than $t$. The proof for a submodule of a\nfree module given above applies word for word. Each generator\n$v$ has $\\{r:vr\\in D\\}$ essential in $R$, so its cyclic\nimage is a quotient of some $R/cR$. Only this implication\nis needed for general $Q$.",
+      "uses": [
+        "JosephWindow",
+        "JosephEssential",
+        "CountingCellDegree"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Given a right ideal $J$ and a right linear $f:J\\to R$,\nthere are a regular $c$ and $d\\in R$ with $cf(r)=dr$ on $J$.\nChoose a maximal right ideal disjoint from $J$ in the sense\nof zero intersection, maximal among ideals with that property,\nand extend $f$ by zero on it. The direct sum $J'$ is essential,\nsince any nonzero right ideal disjoint from the sum would\nenlarge the chosen complement. Choose regular $a\\in J'$.\nThe left ideal of $u$ with $uf(a)\\in Ra$ is essential, since\nits quotient embeds in the small module $R/Ra$ and every\nnonzero left ideal has degree $t$. Choose regular $c$ in\nit and write $cf(a)=da$. The difference $cf-d$ (with $d$\nacting on the left) vanishes on $aR$, which is essential\nsince $R/aR$ has degree less than $t$. For $r\\in J'$,\n$\\{v:rv\\in aR\\}$ is essential, by testing right ideals\non $r$ as above. Its regular element kills $cf(r)-dr$ on\nthe right, proving the assertion.\n\nIt follows that a right linear map $h:D\\to R$ on a submodule\nof a finite right module $Q$ extends to $Q$ after multiplying\nits values on the left by one regular element. Add one generator\n$b$ at a time. Apply the preceding paragraph to\n$r\\mapsto h(br)$ on $\\{r:br\\in D\\}$ and prescribe $d$ on $b$,\n$ch$ on $D$. Agreement on the intersection is precisely the\nequation just proved. The product of the successive multipliers\nis regular. No commutation of these multipliers is required.",
+      "uses": [
+        "JosephWindow",
+        "JosephEssential",
+        "CountingCellDegree"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

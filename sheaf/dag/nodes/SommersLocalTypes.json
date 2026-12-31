@@ -1,0 +1,75 @@
+{
+  "id": "SommersLocalTypes",
+  "kind": "statement",
+  "source": "Sommers https://arxiv.org/pdf/math/0104162 §§2–5 and lean/blueprint/papers/sommers/restriction.md §G1",
+  "statement": "On actual Sp and SO fibres each nonzero character space is simple and self-dual. Distinct orbit-character pairs give distinct Weyl types. Every type occurs. Central scalars act trivially.",
+  "stmt_deps": [
+    "SommersLocalSystem"
+  ],
+  "proof_deps": [
+    "SommersSimpleGraph",
+    "SommersStrings",
+    "SommersComponents",
+    "SpringerFibreAction",
+    "SpringerRegular",
+    "SpringerInvariantPart",
+    "SpringerPairAction",
+    "JosephFiniteBlocks",
+    "PolynomialSpringer"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra. Use the actual Sp or SO component group before killing central elements.",
+    "issue": 843,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/sommers/restriction.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local top-cycle argument for Sommers §5, https://arxiv.org/pdf/math/0104162, with the restriction method and conventions of Shoji §§1,3, https://arxiv.org/abs/math/0611415.",
+  "proof": [
+    {
+      "text": "The flag and nilpotent varieties are unchanged on\npassing from $\\operatorname{Sp}$ or $\\operatorname{SO}$\nto the connected adjoint action. The stabilizer maps\nonto its adjoint image and the action on the flags\nfactors through it. Therefore simultaneous invariants\non the two-fibre product in S9 can be taken for the\noriginal $A_x$. This also works for a central torus.\nThe group $A_x$ is elementary abelian by P2 with the\nfollowing extension. A bad multiplicity contributes a\nsymplectic group, connected and of determinant one.\nFor connectedness, the choices of a nonzero vector and\na vector pairing to one form an irreducible space, an\naffine bundle over the nonzero vectors. Completing\nthese to a symplectic basis is locally the same problem\non the orthogonal complement. Local bases there are\nobtained by successive paired pivots, giving open charts.\nInduction from the zero space gives irreducibility of\nthe basis space, hence of the group. The top exterior\npower of its alternating form gives determinant one.\nThe contraction of P2 is unchanged. Only good lengths\ngive bits, with the single even-sum restriction in\nspecial orthogonal type.",
+      "uses": [
+        "SommersSimpleGraph",
+        "SommersStrings",
+        "SommersComponents",
+        "SpringerFibreAction",
+        "SpringerRegular",
+        "SpringerInvariantPart",
+        "SpringerPairAction",
+        "JosephFiniteBlocks",
+        "PolynomialSpringer"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $V_x$ for the top-cycle space for a single Borel\nvariety. The product term of S9 splits as\n$$\n             (V_x\\otimes V_x)^{A_x}\n                    =\\bigoplus_\\chi V_{x,\\chi}\\otimes V_{x,\\chi}\n                                                               \\tag{10}\n$$\nsince all characters have order dividing two. The S6\noperators are equivariant for the stabilizer, and on\n(10) they act on the separate factors. By S8–S10\neach square lies in a subquotient of the regular\nbimodule. Taking a nonzero vector in its other factor\nshows that the Weyl relations hold on $V_{x,\\chi}$\nwhenever nonzero. Each square must be a sum of terms\n$E\\boxtimes E^\\vee$ with multiplicity at most one.\nIf the space contained two distinct types their\ncrossed and diagonal products could not all have\nthis form. Two copies of one type would also exceed\nthe multiplicity. Thus each nonzero space is simple\nand self-dual. The same regular bimodule shows that\ndifferent orbit and character pairs give distinct\ntypes. Every type occurs, by the full filtration of\nS10. The trivial character gives exactly S11, including\nthe regular and zero normalizations. Central scalars\nfix all flags, so a character nontrivial on their\nimage gives zero.",
+      "uses": [
+        "SommersSimpleGraph",
+        "SommersStrings",
+        "SommersComponents",
+        "SpringerFibreAction",
+        "SpringerRegular",
+        "SpringerInvariantPart",
+        "SpringerPairAction",
+        "JosephFiniteBlocks",
+        "PolynomialSpringer"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "Only other uses of canonical quotient. No theorem for the nilpotent component group or its Springer kernel was identified."
+      }
+    ]
+  }
+}

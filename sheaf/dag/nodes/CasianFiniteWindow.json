@@ -1,0 +1,64 @@
+{
+  "id": "CasianFiniteWindow",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/cross.md §W3",
+  "statement": "On each such label the compact weight spaces of the u homologies are finite. Truncation (21) computes the real index with all components and the trace of h via (22).",
+  "stmt_deps": [
+    "NilradicalComplex"
+  ],
+  "proof_deps": [
+    "CasianCompactReplacement",
+    "RealPairSetting"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§4.1–4.2. Harish-Chandra class with specified ι, analytic lattice Qι and coset Λ. Complexified classes of admissible finitely generated pairs. Retain the full compact group and any prescribed central sector on which the tensors are trivial.",
+    "issue": 735,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/cross.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=28",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=30"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/cross.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "The circle acts locally finitely on $Z$ because it preserves\n$\\mathfrak u$ and acts on the original exterior chains. It\nis a circle since a full rotation acts centrally in the\nconnected derived group by the root strings and that group\nhas finite center in Harish-Chandra's class. Thus\n$Z=\\bigoplus_j V_j$ for the $D$-weights $j$ in a fixed\n$\\frac1b\\mathbf Z$, with $b$ a positive integer. On $V_j$\nthe operator $4YX$ is $\\Omega-(j+1)^2$ and $4XY$ is\n$\\Omega-(j-1)^2$. Outside finitely many weights $X,Y$\nare isomorphisms between neighboring spaces where they\nact in opposite directions. This follows by inverting the\nscalar plus nilpotent compositions on both spaces.\n\nFor $R$ large truncate the $E$ complex to\n$$\n    a\\otimes\\bigoplus_{|j|\\le R-2}V_j\n         \\ \\xrightarrow{\\ E\\ }\\ \\bigoplus_{|j|\\le R}V_j .        \\tag{21}\n$$\nIt has the same kernel and cokernel as the full complex.\nEliminate the highest term above $R$ by $X$ from two places\nlower, and the lowest below $-R$ by $-Y$ from two places\nhigher. These operations terminate and do not cross the\nopposite cutoff. Conversely any input outside the window\non the left has an extreme image outside the right window,\nby injectivity of the outer steps. This proves both assertions\nwithout assuming finite weight multiplicities.",
+      "uses": [
+        "CasianCompactReplacement",
+        "RealPairSetting"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In fact all $V_j$ are finite. In one arithmetic progression\nmodulo $2$ project the target of (21) away from its bottom\ntwo weights, inserting zero spaces where necessary. Pair\nthe input at weight $j$ with the output at $j+2$. The\nprojected matrix is triangular with diagonal $X$, whose\nindividual kernels and cokernels are finite by W2. Thus its\nkernel is finite by successively solving from the top. Its\nunprojected cokernel is finite by (21), so the two discarded\nspaces are finite. Indeed their sum modulo the image of this\nfinite kernel injects into the unprojected cokernel. Each\nnext space is finite by the finite cokernel of $X$. This\nargument applies to all the finitely many progressions and\narbitrarily large $R$.",
+      "uses": [
+        "CasianCompactReplacement"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The $T$-action respects (21). The $h$ action on its homology\ncan also be computed within the window. Let $C$ on $V_j$\nbe multiplication by $c_j=\\operatorname{sign}(j)$ with\n$c_0=0$, viewed as a map to the twisted source in the full\ncomplex, so it is $T$-equivariant. The endomorphisms\n$$\n            H_0=h+E C,\\qquad H_1=h+2+C E                        \\tag{22}\n$$\non target and source induce the original action since we\nadded a chain homotopy. They preserve their respective\nwindows. At an upper end the coefficient of $X$ is $-1+1=0$\nand at a lower end that of $Y$ is $-1-(-1)=0$. Take the\ncutoff large enough that both the weight and its outward\nneighbor have the indicated sign. The identity\n$H_0 E=E H_1$ gives the claim. In particular the trace of\n$t(h_{\\rm test}-1)$ on the index is the trace difference\nof $t(H_0-1)$ and $t(H_1-1)$ on these two finite spaces.",
+      "uses": [
+        "CasianCompactReplacement"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

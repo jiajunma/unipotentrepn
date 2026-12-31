@@ -1,0 +1,53 @@
+{
+  "id": "CountingProposition337",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/exceptional.md §E7",
+  "statement": "C-3.37. For arbitrary integral Weyl group, equality of the τ collections of two special irreducibles implies equality of those irreducibles.",
+  "stmt_deps": [
+    "CountingDescentTest",
+    "LusztigSpecialType"
+  ],
+  "proof_deps": [
+    "CountingSignTest",
+    "CountingClassicalDescent",
+    "ExceptionalDescent"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 731,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/exceptional.md",
+      "lean/blueprint/papers/joseph/exceptional.py",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=27"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local finite proof, with positive power words in the spirit of Geck and Michel, Good elements of finite Coxeter groups and representations of Iwahori-Hecke algebras. The matrices, all word tests, character constructions and equalities are specified in the linked argument and verified by the adjacent integer algorithm.",
+  "proof": [
+    {
+      "text": "For each row the last two counts agree. This proves\nseparation on the entire exceptional list. Together\nwith B1 and B5 it proves C-3.37, with no restriction\non the number or arrangement of irreducible factors.",
+      "uses": [
+        "CountingSignTest",
+        "CountingClassicalDescent",
+        "ExceptionalDescent"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "CasianNormalModule",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/coordinates.md §L5",
+  "statement": "Each label is the only leading flag type of a J-equivariant operator module supported on its orbit off the boundary. Its only point test degree on that orbit is the codimension.",
+  "stmt_deps": [
+    "CountingFlagParameters",
+    "CasianScalarOperators"
+  ],
+  "proof_deps": [
+    "CountingFlagLabels",
+    "CasianF4",
+    "CasianD2",
+    "CasianP1",
+    "CasianD1"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§4.1–4.2. Harish-Chandra class with specified ι, analytic lattice Qι and coset Λ. Complexified classes of admissible finitely generated pairs. Retain the full compact group and any prescribed central sector on which the tensors are trivial.",
+    "issue": 735,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/coordinates.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=28",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=29"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/coordinates.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For $O=Jy$, take any type $\\sigma$ of L1 and extend it by F4\nto $J_y$, trivially across the unipotent part. On the orbit take\nthe homogeneous vector bundle $P$ with fibre\n$$\n                \\sigma\\otimes(\\det N^*_{O/Y,y})^{-1}.\n$$\nThis algebraic bundle exists even for disconnected stabilizers.\nIn fact any finite algebraic $J_y$-module embeds in finitely many\ncopies of the regular functions on $J_y$ by its matrix coefficients.\nThese functions lift to regular functions on $J$ by closedness.\nThe lifts span under translations a finite $J$-module, by expansion\nof the comultiplication of functions. Taking preimage and kernel\nshows the given representation is a subquotient of a restricted\n$J$-module. Transport both subspaces in the trivial bundle as\nin D2 and take the quotient.",
+      "uses": [
+        "CountingFlagLabels",
+        "CasianF4",
+        "CasianD2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Remove the boundary $\\overline O\\setminus O$ for now. For the\nresulting closed smooth orbit write $I$ for its ideal. We give\nthe normal derivative construction to ensure the existence\ndirection of the point test. On $\\mathcal D_t/\\mathcal D_t I$\none can multiply on the right by functions and operators of\norder one whose vector fields preserve $I$, since these preserve\nthe left ideal under right multiplication. Denote the ring of\nthese right multipliers, with the original order of products,\nby $R$. In the adapted coordinates of D1 and the splitting of P1,\nthis is just the operator ring in the tangential coordinates on\nthe orbit. Indeed move equations to the right. For\n$A=\\sum a_i\\partial_i+b$ tangent, the normal coefficients belong\nto $I$, and the resulting operator on the right is\n$$\n    \\sum_{i\\text{ tangent}} (a_i|_O)\\partial_i+\n          \\left(b-\\sum_{i\\text{ normal}}\\partial_i a_i\\right)|_O. \\tag{18}\n$$\nThe right side has ordinary derivative commutation laws with\nfunctions on $O$. Independence and spanning follow by placing\nnormal derivatives first, then tangent derivatives, then\nfunctions. This gives a unique expression modulo the left ideal\nwith coefficients on $O$ by the order symbols of P1. In\nparticular the quotient is free locally as a right $R$-module\non the normal derivative monomials.",
+      "uses": [
+        "CasianP1",
+        "CasianD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here $P$ is naturally a left $R$-module. The constant\n$\\mathfrak k$ letters in (18) are to act by the differential\nof the homogeneous action. Together with functions they span\nthe order-one operators over functions by transitivity. Check\nevery relation at a point. A linear combination whose field is\nzero there is, with its coefficients evaluated there, an\ninfinitesimal stabilizer element. Its action on $P$ is precisely\nthe scalar in (18), since the first factor in the fibre has\ndifferential given by the vertical weight $t$ on the stabilizer\nand the second contributes minus the trace on the normal\nequations. In computing that trace for a sum with functional\ncoefficients, derivatives of the coefficients multiply normal\ncomponents vanishing along $O$. This proves all linear\nrelations, also for operators with function terms. Commutators\nwith functions and between Lie operators hold by the group action.\nThese suffice since a local choice of tangent derivative basis\nreduces all products to the independent normal forms just proved.\nTransport by $J$ agrees with this action by construction.",
+      "uses": [
+        "CasianD2",
+        "CasianF4",
+        "CasianP1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Form the module\n$$\n         (\\mathcal D_t/\\mathcal D_t I)\\otimes_R P\n$$\nsupported on $O$, using the indicated sheaves along $O$.\nThe right multiplier construction is intrinsic and commutes with\nrestriction, so the local descriptions glue and are equivariant.\nDifferentiation gives the prescribed constant letters, since\nthe right term of the commutator cancels against their action on\n$P$. The normal basis gives (D1), with joint kernel of the\nequations precisely $P$. Thus (D2) gives $\\sigma$ in degree\n$c=\\operatorname{codim}O$.",
+      "uses": [
+        "CasianD1",
+        "CasianD2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

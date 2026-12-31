@@ -1,0 +1,64 @@
+{
+  "id": "ExceptionalParabolicRows",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/exceptional.md §E3",
+  "statement": "Generic restriction uses the ordinary multiplicities. Recursive rows for classes meeting proper parabolics and the action t^(2r_F) of a longest square are as in E3.",
+  "stmt_deps": [
+    "HeckeNormalization"
+  ],
+  "proof_deps": [
+    "ExceptionalOrdinary",
+    "HeckeCellCharacter",
+    "HeckeLongestParabolic",
+    "HeckeMultiplication"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 731,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/exceptional.md",
+      "lean/blueprint/papers/joseph/exceptional.py",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=27"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local finite proof, with positive power words in the spirit of Geck and Michel, Good elements of finite Coxeter groups and representations of Iwahori-Hecke algebras. The matrices, all word tests, character constructions and equalities are specified in the linked argument and verified by the adjacent integer algorithm.",
+  "proof": [
+    {
+      "text": "Use $t=v^{-1}$, so $H_s$ has eigenvalues $t,-t^{-1}$.\nFor each class we compute a row of generic characters\nat a chosen lift of **one** representative using H1.\nDifferent lifts for different classes need not be\ncompatible. What matters is that each is a standard\nelement, has the prescribed specialization and has\nidentity coefficient zero except for the unit.\n\nThe split description (J) in U4 gives matrix realizations\nover $\\mathbf C(t)$ regular at one. Restriction to a\nstandard parabolic has the ordinary multiplicities.\nIndeed apply (J) for that parabolic, also on the factors\nof a product. Its primitive central idempotents are\nregular at one and the traces of their actions in a\ngeneric module are constant ranks, unchanged at one.\nDividing by the corresponding simple dimensions gives\nthe assertion. Thus whenever a class contains a member\nof a standard maximal proper parabolic, take there the\nproduct of the recursively chosen representatives for\nthe components. Its lift is the product of the lifts\nby additivity of parabolic lengths in Y1. Compute its\nrow as the sum of the component products with the\nordinary restriction multiplicities. These multiplicities\nare the scalar products with the inductions of E2 by\nthe coset trace formula. In particular we can take the\nfirst such parabolic in increasing order of group size\nand a fixed preimage in its fusion list. The identity\nalways uses the identity lift, also starting at the\nempty diagram.",
+      "uses": [
+        "ExceptionalOrdinary",
+        "HeckeCellCharacter",
+        "HeckeLongestParabolic",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the remaining classes we need the action of\n$H_{p_I}^2$ for a parabolic longest element. This\nelement is central in the parabolic Hecke algebra:\n$H_{p_I}H_s=H_{p_I s p_I} H_{p_I}$ by the two descent\nrules, since the longest element interchanges the\nsimple directions up to sign. On a parabolic simple\n$F$ the square acts by\n$$\n                              t^{2r_F} .                     \\tag{L}\n$$\nIndeed the multiplicities of the two generator\neigenvalues agree with the ordinary ones by their\nregular projectors at one. The determinant of the\nsquare on $F$ is the product of the squares of\ngenerator determinants along a reduced word for\n$p_I$. The exponent contributed at a letter $s$\nis $2\\chi_F(s)$. Conjugate each letter by its prefix.\nThese reflections are exactly all the parabolic\nreflections, once each, by the gallery in H1.\nThe total exponent is $2\\dim(F)r_F$ by E2.\nThe central scalar divided by $t^{2r_F}$ has finite\norder in the rational function field and hence is a\nconstant root of unity. Its value at one is one.\nThis proves (L) without a choice of a square root.",
+      "uses": [
+        "ExceptionalOrdinary",
+        "HeckeCellCharacter",
+        "HeckeLongestParabolic",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

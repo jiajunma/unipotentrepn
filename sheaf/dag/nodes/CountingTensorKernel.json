@@ -1,0 +1,90 @@
+{
+  "id": "CountingTensorKernel",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/tensor.md and the tensor chapter",
+  "statement": "For an inclusion S into B over the right quotient R with S simple of degree t, the kernel after tensoring with X has annihilator quotient of degree less than t.",
+  "stmt_deps": [
+    "CountingAdjointBimodule"
+  ],
+  "proof_deps": [
+    "CountingBimoduleDegree",
+    "CountingRegularDenominator",
+    "CountingFaithfulTest",
+    "JosephEssential",
+    "JosephWindow"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§4.1–4.4. Work on admissible finitely generated pairs with the full compact group and all covering actions, any permitted ι and weight group Qι. Use H for the integral Coxeter group, restricting to one root-lattice coset as needed.",
+    "issue": 801,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/tensor.md",
+      "lean/blueprint/src/chapters/written_cells.tex",
+      "papers/BMSZ_annihilator_varieties.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=34"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The fixed-degree tensor argument of written_cells.tex, with its application to the actual simple pairs and the comparisons of tensor.md.",
+  "proof": [
+    {
+      "text": "Now consider an injection $S\\subset B$ of bimodules.\nAll Hom spaces in the next display are right linear and carry\nthe left $U$ action on values. Restriction gives\n\\[\n \\operatorname{Hom}_R(B^a,S^a)\\ \\longrightarrow\\\n \\operatorname{End}_R(S^a)\\ \\lhook\\joinrel\\longrightarrow\\\n \\operatorname{Hom}_R(R^b,S^a)=(S^a)^b .                    \\tag{C4}\n\\]\nThe second arrow is injective since a map through the small\ncokernel has zero image. Extend each coordinate of $R^b$\nto $B^a$ by the denominator argument, giving regular left\nmultipliers $c_1,\\ldots,c_b$. Composing with maps\n$r\\mapsto s_j r$ and summing shows that the composite image\ncontains every tuple $(s_1 c_1,\\ldots,s_b c_b)$. Right\nmultiplication by $c_j$ is an injective left module map\non $S^a$. Its cokernel has degree less than $t$. Hence the\ncokernel of the first arrow of (C4) has degree less than\n$t$ as a left module, by embedding in the quotient on the\nfar right. It is finite by left Noetherianity.",
+      "uses": [
+        "CountingBimoduleDegree",
+        "CountingRegularDenominator",
+        "CountingFaithfulTest",
+        "JosephEssential",
+        "JosephWindow"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Map $U$ into that cokernel by diagonal left multiplication\non $S^a$. This map is left linear. Its kernel contains\n$P=\\operatorname{Ann}_{\\rm left} S$ strictly, since $U/P$\nhas degree $t$. Choose $u$ in the difference. On $S^a$\nleft multiplication by $u$ consequently extends to a right\nlinear map $B^a\\to S^a$. Tensor the factorization with $X$.\nIt says that $u$ kills\n\\[\n                 \\ker(S\\otimes_R X\\to B\\otimes_R X).\n\\]\nThe extension did not need to respect the left action. The\nkernel itself is a left submodule, so its two-sided annihilator\ncontains $P$ and $u$. Its annihilator quotient has degree\nless than $t$ by primeness of $U/P$. The same is true for\nevery simple constituent of this kernel.",
+      "uses": [
+        "CountingBimoduleDegree",
+        "CountingRegularDenominator",
+        "CountingFaithfulTest",
+        "JosephEssential",
+        "JosephWindow"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For clarity, the leading coefficient $e$ used in (C4)\nis computed separately on each side in degree $t$.\nFor any finite module over $U$ of degree at most $t$,\nit is zero below that degree and additive in exact\nsequences. Intersect a good word filtration with the\nsubmodule and project it onto the quotient. These are\ngood since the associated graded algebra is Noetherian.\nChanging finite generators shifts inclusions by bounded\namounts both ways and leaves the coefficient unchanged.\nThe Hilbert polynomial gives $t!e$ a nonnegative integer.\nThe same argument works for right modules and the\nessential-ideal calculation in L5 applies on either side\nof a prime quotient. The right module injection used\nin (C4) is constructed solely with right coefficients.\nOnce in the far right term of (C4), right multiplication\nby a regular element is a left linear injection from\na finite left module to **itself**. Its left cokernel\nis small by additivity. No identification of left\nand right leading coefficients of an arbitrary\none-sided submodule is being used.",
+      "uses": [
+        "CountingBimoduleDegree",
+        "CountingRegularDenominator",
+        "CountingFaithfulTest",
+        "JosephEssential",
+        "JosephWindow"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The kernel after tensoring $S\\hookrightarrow B$ with\n$X$ is stable under the left action even though the\nextension of multiplication by $u$ in (C4) is merely\nright linear. Tensoring the composite into $S^a$ gives\nmultiplication by $u$ on every copy. Thus $u$ belongs\nto the two-sided annihilator of the entire kernel,\nas does $\\operatorname{Ann}_{\\rm left} S$. The quotient\nby that larger ideal has smaller word degree. In (C5)\nall module maps before and after tensoring are pair\nmaps except for the auxiliary extension, which is used\nonly to detect this annihilator. Compact admissibility\nand finite length of $B\\otimes_R X$ follow from the\nsurjection of $E\\otimes X$ for finite adjoint generators\n$E$. The diagonal compact action descends by covariance,\nincluding on components acting trivially on the adjoint\nfactor. In particular a covering character of $X$ is\nunchanged.",
+      "uses": [
+        "CountingBimoduleDegree",
+        "CountingRegularDenominator",
+        "CountingFaithfulTest",
+        "JosephEssential",
+        "JosephWindow"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

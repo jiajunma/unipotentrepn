@@ -1,0 +1,46 @@
+{
+  "id": "SommersFactorValue",
+  "kind": "statement",
+  "source": "Sommers https://arxiv.org/pdf/math/0104162 §§2–5 and lean/blueprint/papers/sommers/split.md §P5",
+  "statement": "The same-type dual fibre dimensions for the single factors are given by (5) in B,C,D and by half the squared row sum less half the size in A.",
+  "stmt_deps": [
+    "SommersFibreValue"
+  ],
+  "proof_deps": [
+    "SommersDualCollapse",
+    "SommersFibreDimension"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra. Use the actual Sp or SO component group before killing central elements.",
+    "issue": 844,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/sommers/split.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local proof in lean/blueprint/papers/sommers/split.md §P5 on the full group for the numbering and definition in Sommers, https://arxiv.org/pdf/math/0104162.",
+  "proof": [
+    {
+      "text": "Let $F_X(\\mu)$ denote the dimension (S) on the dual of\nthe input in a single factor. The unreduced general\nlinear calculation gives\n$F_A(\\mu)=\\tfrac12(\\sum\\mu_i^2-m)$ by P3.\nFor C and D the rank is $m/2$. By (D) in C and\n(4) in D the answer is\n$(\\sum\\mu_i^2+o(h)-m)/4$.\nIn B the rank is $(m-1)/2$, giving\n$(\\sum\\mu_i^2-o(h)-m+1)/4$. An individual column\nof height $j$ has $\\lceil j/2\\rceil$ odd-indexed\nboxes and $\\lfloor j/2\\rfloor$ even-indexed boxes.\nThus $o(h)=\\sum_{i\\ {\\rm odd}}\\mu_i-\n\\sum_{i\\ {\\rm even}}\\mu_i$. We have proved\n$$\n \\begin{aligned}\n F_C(\\mu)=F_D(\\mu)\n   &=\\tfrac14\\sum_i\\mu_i^2-\\tfrac12\\sum_{i\\ {\\rm even}}\\mu_i,\\\\\n F_B(\\mu)\n   &=\\tfrac14\\sum_i\\mu_i^2-\\tfrac12\\sum_{i\\ {\\rm odd}}\\mu_i\n                                              +\\tfrac14 .\n \\end{aligned}                                                \\tag{5}\n$$\nThe first line means the same expression on the two\nrespective good-parity domains. It gives zero on the\nempty list, and in D on the two one-dimensional rows\nof a torus. B of size one contributes zero. C of\nrank one is covered by the uncollapsed computation.\nThere is no B constant on an absent factor.",
+      "uses": [
+        "SommersDualCollapse",
+        "SommersFibreDimension"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "Only other uses of canonical quotient. No theorem for the nilpotent component group or its Springer kernel was identified."
+      }
+    ]
+  }
+}

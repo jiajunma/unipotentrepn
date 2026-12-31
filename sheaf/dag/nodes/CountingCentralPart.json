@@ -1,0 +1,73 @@
+{
+  "id": "CountingCentralPart",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/counts.md §N7",
+  "statement": "The weighted equality of C-5.4 restricts to each central character of a finite central subgroup acting trivially on the prescribed tensors. This applies to K′ of (7.2) in all ten rows with the indicated compact groups.",
+  "stmt_deps": [
+    "CountingPrimeSpace"
+  ],
+  "proof_deps": [
+    "CountingCorollary54",
+    "CountingRealSupport",
+    "CountingProposition51",
+    "CountingTheorem41",
+    "CountingTheorem53",
+    "CountingAnalyticTensors"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.2, 4 and 5. Real group in Harish-Chandra’s class. Work on isomorphism classes of simple admissible finitely generated pairs with the given full compact, components and covering action. Use the specified ι, Qι and Λ. The set S is a closed invariant subset of the nilpotent cone. E ranges over irreducibles of H=W(Λ).",
+    "issue": 777,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/counts.md",
+      "papers/BMSZ_JEMS_correction.tex#L88",
+      "papers/BMSZ_correction.tex#L192",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=5",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=39",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=49"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/counts.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Suppose a finite central subgroup of $K$ acts trivially\nby the adjoint action and on every finite tensor used\nfor the chosen lattice. On any pair the character\naverages give complementary pair projectors. They are\nexact since one lifts a vector and applies the same\nprojector to its lift. They commute with primary\nprojections and with the tensor operations. Applying\nthem value by value projects coherent families and\ncommutes with continuation. The image at any point\nis the corresponding summand of the whole block by\nC-4.1 and this commutation. At a regular dominant\npoint each simple belongs to just one character,\nso each summand is a coordinate span and selects\nwhole real cells. The same statements hold with\nthe cutoff by (1). Consequently the proof of N4\non the successive quotients applies in each summand,\nand the isomorphism of N2 restricts there by\nequivariance. This proves (4) with equality in that\nsummand, replacing **both** the simple set and $V$.",
+      "uses": [
+        "CountingCorollary54",
+        "CountingRealSupport",
+        "CountingProposition51",
+        "CountingTheorem41",
+        "CountingTheorem53",
+        "CountingAnalyticTensors"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the ten groups of Counting §2.3 the homomorphisms\nin (6.1) use the complex matrix groups\n$\\operatorname{GL}$, $\\operatorname{SO}$ and\n$\\operatorname{Sp}$. The groups with an extra kernel\nare the determinant double cover of the unitary group\nand the real metaplectic group. On these the map\nfactors through the projection and every pulled-back\ntensor is trivial on the deck group. Its nontrivial\ncharacter gives exactly $K'(G)$ of (7.2). All\nother groups there use the entire space. In particular\n$\\operatorname{SO}(p,q)$ keeps every compact component\nof $\\mathrm S(\\mathrm O(p)\\times\\mathrm O(q))$.\nThese matrix real forms have inner complex adjoint\naction since each maps into the indicated connected\ncomplex group. Their Lie algebras complexify onto\nthe corresponding matrix Lie algebras by the defining\nreal or quaternionic involution. The derived analytic\ngroups have finite center, since centralizing their\ncomplexified Lie algebra inside its semisimple matrix\ngroup gives a finite center. In the linear cases use\nthe derived determinant-one group for this check.\nThe finite covers preserve these properties. The\ncomponent groups are finite by real algebraicity\nand finite covering. This checks the hypotheses of\nthe pair argument, also for compact members, torus\nfactors and zero rank.",
+      "uses": [
+        "CountingCorollary54",
+        "CountingRealSupport",
+        "CountingProposition51",
+        "CountingTheorem41",
+        "CountingTheorem53",
+        "CountingAnalyticTensors"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

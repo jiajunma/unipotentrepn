@@ -1,0 +1,69 @@
+{
+  "id": "CountingFlagBasis",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/cross.md §W5",
+  "statement": "The single-exponent coordinates bγ are an isomorphism onto the full parameter space of functions. If they vanish through any split dimension, all indices there vanish at every regular argument. This constructs the indexed basis Sγ.",
+  "stmt_deps": [
+    "CountingFlagParameters"
+  ],
+  "proof_deps": [
+    "CasianRealReflection",
+    "CasianB3",
+    "CountingFlagCoordinate",
+    "CountingFlagLabels",
+    "CasianF2",
+    "CasianD5",
+    "CountingTheorem41",
+    "CountingFlagLower"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§4.1–4.2. Harish-Chandra class with specified ι, analytic lattice Qι and coset Λ. Complexified classes of admissible finitely generated pairs. Retain the full compact group and any prescribed central sector on which the tensors are trivial.",
+    "issue": 735,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/cross.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=28",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=30"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/cross.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For a real Cartan use its split dimension, including any split\ncenter. Write $B_y[u]$ for the part at differential\n$\\xi(u+\\rho)$, recorded on the actual $T$. For any virtual input\nin a regular block suppose all the full indices for smaller split\ndimension vanish. For a simple abstract reflection $s$, put\n$y'=(H,\\xi s)$ and let $\\alpha$ be the corresponding positive\nroot in $\\mathfrak h^*$. Then\n$$\n      B_y[s u]=\n      \\begin{cases}\n          B_{y'}[u] & \\alpha\\text{ real},\\\\\n          -\\,(\\alpha|_T)\\otimes B_{y'}[u]&\\alpha\\text{ nonreal}.\n      \\end{cases}                                               \\tag{24}\n$$\nHere $u$ may be any point of the Weyl orbit of the parameter.\nIn the first case the compact replacement has smaller split\ndimension and W4 applies. In the second use (B2) of B3, since\n$\\xi s(u+\\rho)=\\xi(su+\\rho)-\\alpha$. This use of (24) imposes\nno lattice restriction on the intermediate orbit points.",
+      "uses": [
+        "CasianRealReflection",
+        "CasianB3",
+        "CountingFlagCoordinate"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If all the $b_\\gamma$ on a family vanish up to and including\na given split dimension, all the $B_y$ there vanish on its\nvalue at any regular $q$. Indeed proceed in increasing split\ndimension. At the current dimension W1 gives $B_y[q]=0$ for\nevery flag, using transport in L1. By induction all the terms\nat smaller split dimension already vanish, so apply (24) along\na word for any $w\\in W$. The value at $w q$ in this notation\nis reduced to the single exponent $q$ at the last flag. This\nproves the assertion by (20), starting with no smaller terms.\nIn particular vanishing of all $b_\\gamma$ gives zero by the\nflag detection proof\nand regular evaluation C-4.1.\n\nTogether with (19) this makes\n$$\n            b:\\operatorname{Coh}_\\Lambda K(G)\\ \\xrightarrow{\\sim}\\\n                   \\mathbf C^{\\mathcal P_\\Lambda(G)}\n$$\nan isomorphism of vector spaces. In particular there is a\nunique basis $S_\\gamma$ with $b_\\delta(S_\\gamma)=\n\\mathbf1_{\\delta=\\gamma}$. This constructs the basis needed\nfor the sign argument on the actual parameter set by inverting\nfinite indices. No identification of $S_\\gamma$ with a\nparticular submodule or a Langlands quotient is required for\nthe representation identity in 4.5.",
+      "uses": [
+        "CountingFlagCoordinate",
+        "CountingFlagLabels",
+        "CasianF2",
+        "CasianD5",
+        "CountingTheorem41",
+        "CountingFlagLower"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

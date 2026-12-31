@@ -256,6 +256,17 @@ same injection without a cutoff gives finiteness of every block.
 This argument identifies the simple basis by evaluation, independently
 of any proposed list of standard module parameters.
 
+[Flag coordinates](casian/coordinates.md) and [the cross action](casian/cross.md)
+prove [C-4.5](../../../sheaf/dag/nodes/CountingTheorem45.json)
+for [#735](https://github.com/jiajunma/unipotentrepn/issues/735).
+Sections at a regular antidominant weight give independent classes
+on the actual Cartans. For a real simple root, [a finite window](../../../sheaf/dag/nodes/CasianFiniteWindow.json)
+computes both traces of the real index. Keeping the two exponents
+separate gives (23) even on components reversing the compact circle.
+A single exponent at each flag now suffices, and the filtration by
+split dimension gives the full coset action with stabilizer sign (4.6).
+The proof also restricts to the prescribed central character.
+
 [Individual harmonic lines](joseph/lines.md) prove
 [C-3.8](../../../sheaf/dag/nodes/CountingLemma38.json) and the
 [singular ideal criterion](../../../sheaf/dag/nodes/CountingProposition316.json).
@@ -325,8 +336,37 @@ the maximal ideal and give [the weighted C-3.33](../../../sheaf/dag/nodes/Counti
 [the corrected maximality test](../../../sheaf/dag/nodes/CountingLemma335.json)
 and [the descent sets](../../../sheaf/dag/nodes/CountingLemma336.json).
 
+[Recovering column partitions](joseph/signatures.md)
+gives [classical separation by descent sets](../../../sheaf/dag/nodes/CountingClassicalDescent.json)
+on all irreducibles. The two chains in type D record which
+half occurs at an equal pair.
+
+[Exact character and generic degree calculations](joseph/exceptional.md)
+finish [C-3.37](../../../sheaf/dag/nodes/CountingProposition337.json)
+and [C-3.38](../../../sheaf/dag/nodes/CountingProposition338.json)
+for arbitrary factors. The [finite verifier](joseph/exceptional.py)
+also treats all exceptional parabolics. A polynomial rank obstruction
+excludes the four exceptional cases of C01 and C02 at
+[half a neutral element](../../../sheaf/dag/nodes/ExceptionalNeutralParabolic.json).
+
+[Classical truncation](joseph/classical.md) gives a uniform
+degree comparison under sign and a strict quadratic inequality
+for a nonextremal coloring. This proves [both simplifications](../../../sheaf/dag/nodes/CountingNeutralSimplification.json)
+for arbitrary classical integral groups and for all groups at
+half a neutral element, including the actual weighted support.
+
+[N1–N8](casian/counts.md) give the actual support, [C-5.1](../../../sheaf/dag/nodes/CountingProposition51.json),
+[the independent upper bound](../../../sheaf/dag/nodes/CountingWeightedBound.json),
+[equality in C-5.3](../../../sheaf/dag/nodes/CountingTheorem53.json)
+and the specializations [C-2.1](../../../sheaf/dag/nodes/CountingTheorem21.json),
+[C-2.2](../../../sheaf/dag/nodes/CountingCorollary22.json) and
+[C-5.5](../../../sheaf/dag/nodes/CountingProposition55.json).
+[Equation (7.2)](../../../sheaf/dag/nodes/CountingEquation72.json)
+uses the actual integral group and the required covering character.
+This supplies the counting input to C-8.7 separately from its painting calculation.
+
 1. For [#800](https://github.com/jiajunma/unipotentrepn/issues/800) the passage from a [whole span](../../../papers/BMSZ_annihilator_varieties.tex#L1523) to [individual lines](../../../papers/BMSZ_annihilator_varieties.tex#L1714) requires a rank and an independence argument. [L5–L8](joseph/lines.md) compare projected growth inside the same primitive quotient, prove strictness and separate the individual lines before identifying their representation. L9–L10 extend across cosets and compute the unique copy in first degree. [X3–X4](joseph/special.md) then give [C-3.24](../../../sheaf/dag/nodes/CountingProposition324.json). This route includes the nonintegral case without using the orbit label to deduce line independence.
-2. [The bound for one ideal](../../../papers/BMSZ_annihilator_varieties.tex#L1444) is enough for some exhaustion arguments. At a singular parameter a constituent contributes the dimension of its stabilizer invariants. A bound on the total leaves room for strict inequality in a fibre. The [tensor chapter](../src/chapters/written_cells.tex) proves additivity at fixed annihilator degree, the family inclusion and the weighted count for the specified pair data. It also gives a two-test proof of the comparison of τ sets. The geometric naming of the types is a separate input. General C-4.14 remains listed as a conjecture. [#801](https://github.com/jiajunma/unipotentrepn/issues/801) separates this route from the good packet argument.
+2. [The bound for one ideal](../../../papers/BMSZ_annihilator_varieties.tex#L1444) is enough for some exhaustion arguments. At a singular parameter a constituent contributes the dimension of its stabilizer invariants. A bound on the total leaves room for strict inequality in a fibre. The [tensor chapter](../src/chapters/written_cells.tex) proves additivity at fixed annihilator degree, the family inclusion and the weighted count for the specified pair data. It also gives a two-test proof of the comparison of τ sets. [V1–V4](casian/tensor.md) check these hypotheses and prove [the family assertion of C-4.14](../../../sheaf/dag/nodes/CountingFamilyInclusion.json) on pairs. [V5–V8](casian/tensor.md) treat simultaneous walls, the [two-test path](../../../sheaf/dag/nodes/CountingProposition417.json) and the [weak-dual implication](../../../sheaf/dag/nodes/CountingTheorem423.json) separately. The direct proof of [C-4.24](../../../sheaf/dag/nodes/CountingCorollary424.json) needs no dual. X3 and X5 supply the special and orbit identifications. [#801](https://github.com/jiajunma/unipotentrepn/issues/801) separates this route from the good packet argument.
 3. [C-6.10](cartan-6-10.md) tests a plane on the original block. The replacement can change dimension or form. The [marked Cartan chapter](../src/chapters/written_cartans.tex) corrects the uniqueness claim in [#755](https://github.com/jiajunma/unipotentrepn/issues/755), constructs the matched parameters and separates the two index cases. For [type D](../../../papers/BMSZ_counting_D.tex) keep the two Weyl groups and the corrected wall calculation. The [painting recursions](../../docs/blueprints/INDEX.md#counting) then count labels. [The direct count](../src/chapters/written_counts.tex) uses the full-group upper bound first. Restriction removes exactly the determinant bit at the good orthogonal end. The common-dot correspondence counts the bad factor. The independent induction classes then give C-8.7 and the fixed-signature exchanges give C-2.27 without using coherent continuation to count packet members. The Cartan modules and cell multiplicities remain necessary for the separate claims of C-8.1–C-8.6. C-9.5 concerns packet membership and irreducibility. A-9.5 concerns weak cycles.
 
 ## Which external results does a route actually use?
@@ -368,15 +408,31 @@ uses that corner to make the product have determinant one. Deleting
 it recovers the input even when the primitive set is empty.
 
 This proves the comparison in [#787](https://github.com/jiajunma/unipotentrepn/issues/787)
-given the [corner theorem](../../../sheaf/dag/nodes/SommersCornersBCD.json)
+using the [corner theorem](../../../sheaf/dag/nodes/SommersCornersBCD.json)
 at the end of [Sommers §5](https://arxiv.org/pdf/math/0104162).
 The Lean status remains X.
+
+[One-box restrictions and the two traces](sommers/degrees.md)
+give the [generic order](../../../sheaf/dag/nodes/SommersGenericOrder.json)
+for every classical signed label and both halves in type D.
+
+[Restriction on complete isotropic flags](sommers/restriction.md)
+tracks [each stabilizer character](../../../sheaf/dag/nodes/SommersBitRestriction.json)
+through the strata of the first line, including the two flag components in even orthogonal type.
 
 For [#842](https://github.com/jiajunma/unipotentrepn/issues/842)
 the [column calculation](../../../sheaf/dag/nodes/SommersPrefixDefect.json)
 reduces equality of Sommers values to vanishing of prefix sums modulo two.
 Taking consecutive differences gives the unique representative on selected
-corners. The remaining inputs are the [split formula](../../../sheaf/dag/nodes/SommersClassicalSplitValue.json)
-([#844](https://github.com/jiajunma/unipotentrepn/issues/844)) and
-[the kernel criterion](../../../sheaf/dag/nodes/SommersKernelCriterion.json)
-([#843](https://github.com/jiajunma/unipotentrepn/issues/843)).
+corners. [P1–P6](sommers/split.md) prove the [split formula](../../../sheaf/dag/nodes/SommersClassicalSplitValue.json)
+for [#844](https://github.com/jiajunma/unipotentrepn/issues/844), including the actual component group, the D-collapse and independence of the semisimple lift.
+
+[K1–K5](sommers/kernel.md) prove the [kernel criterion](../../../sheaf/dag/nodes/SommersKernelCriterion.json)
+for [#843](https://github.com/jiajunma/unipotentrepn/issues/843).
+The [ordinary correspondence](../../../sheaf/dag/nodes/SommersOrdinaryCorrespondence.json)
+is derived for arbitrary admissible partitions during restriction.
+On the good partitions of C-2.22, generic orders coincide precisely for
+the paired colors. Their [characters](../../../sheaf/dag/nodes/SommersPrefixCharacters.json)
+are generated by the selected prefixes on the actual component group.
+This supplies the last implication in the corner theorem, including the
+determinant relation in B and D.

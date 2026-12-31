@@ -1,0 +1,103 @@
+{
+  "id": "SommersOrdinaryCorrespondence",
+  "kind": "statement",
+  "source": "Sommers https://arxiv.org/pdf/math/0104162 §§2–5 and lean/blueprint/papers/sommers/kernel.md §K3",
+  "statement": "For every admissible partition during restriction U_{x,ξ} is nonzero exactly at balance and then has the two row partitions in (14). This identifies the ordinary Springer labels via the full flags, also for ranks zero and one, the fork and the two very even orbits.",
+  "stmt_deps": [
+    "SommersLocalSystem",
+    "SommersSignedRows"
+  ],
+  "proof_deps": [
+    "SommersCornerMoves",
+    "SommersColoredLists",
+    "SommersBitRestriction",
+    "SommersFullFlags",
+    "SommersLocalTypes",
+    "SommersOneBox",
+    "SignedPermutationLabels",
+    "SymmetricSignBlocks",
+    "SommersFibreDimension",
+    "PolynomialSpringer",
+    "JosephOrbitSeparation",
+    "JosephSliceDimension"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra. Use the actual Sp or SO component group before killing central elements.",
+    "issue": 843,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/sommers/kernel.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local proof of the good-parity cases of Sommers §5, https://arxiv.org/pdf/math/0104162, by restriction and comparison of prefix sums. Symbol convention adapted from Shoji §§3.3–3.8, https://arxiv.org/abs/math/0611415.",
+  "proof": [
+    {
+      "text": "We prove by induction that $U_{x,\\xi}$ of G2 is\nnonzero exactly for balanced data, and then its\nordered row partitions are exactly (14). In rank\nzero the empty flag gives the unit. In odd\northogonal dimension one the group of the one\nline acts trivially, and only the trivial bit\nat length one gives balance. In the zero spaces\nthere are no bits. These agree with K1.\n\nAt positive rank restriction to the previous signed\ngroup detects nonzero representations, since it\nkeeps the vector space. G3–G5 and K2 send unbalanced\ndata only to unbalanced data. Thus that space is zero\nby induction. For balanced data the proposed size\n$n$ pair has a corner. The same calculation and\nA1 show the restriction is nonzero and has exactly\nthe list of immediate predecessors of that pair,\neach once. By G1–G2 the full representation is\nsimple.\n\nWe detail when the predecessors determine the\npair. With at least two different predecessors,\ntheir componentwise union recovers the pair, since\nno box is lost in both distinct removals. With\na single predecessor there is a rectangle in one\ncolor only. If both sides exceed one, deleting\nits last corner leaves both original width and\nheight and a nonrectangular shape, so determines\nit. A row or column leaves a row or column, and\nthese are distinct if at least two boxes remain.\nThe only ambiguities are therefore the two colors\nat size one and row versus column in a fixed color\nat size two.",
+      "uses": [
+        "SommersCornerMoves",
+        "SommersColoredLists",
+        "SommersBitRestriction",
+        "SommersFullFlags",
+        "SommersLocalTypes",
+        "SommersOneBox",
+        "SignedPermutationLabels",
+        "SymmetricSignBlocks",
+        "SommersFibreDimension",
+        "PolynomialSpringer",
+        "JosephOrbitSeparation",
+        "JosephSliceDimension"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To settle all of them use the following identifications\nat the two extremal orbits. In B,C the regular partition\nis the single full row. In D of positive rank take\n$(2n-1,1)$. These are regular by (11), which gives\nflag dimension zero and hence dense orbit by O2–O4.\nWith trivial character (14) gives the row of size $n$\nin $A$ in B,C and in $B$ in D. Indeed in B the last\nentry increases by $n$ from its padded base value.\nIn C use two initial zeros before the full row.\nIn D the two entries for the displayed lengths\nare $0,n$. At the zero orbit (14) gives a column of\nsize $n$ in $B$ in all three series. In orthogonal\ntype the unshifted values are the successive indices,\nso the $A$ rows have length zero and the $B$ rows\nlength one. In C the first zero is followed by\ndoubles $2,2,4,4,\\ldots,2n,2n$ giving the same result.\n\nOn the ordinary Borel variety these are exactly\nthe trivial and sign actions by S11. For the signed\ngroup, the trivial type is a row in the first\ncolor and determinant is a column in the second\ncolor by B2–B3. For D, on the trivial full character\nthe extra generator $-\\iota$ acts by $-1$ at\nboth orbits, since the sum of all top components\nspans the invariant line. Thus the row and column\nare in the second color as computed. The other\nextension by determinant gives the opposite color\nby G2, also obtained by flipping every single\nentry in (14). This works even when the two\norbits coincide in dimension two.",
+      "uses": [
+        "SommersCornerMoves",
+        "SommersColoredLists",
+        "SommersBitRestriction",
+        "SommersFullFlags",
+        "SommersLocalTypes",
+        "SommersOneBox",
+        "SignedPermutationLabels",
+        "SymmetricSignBlocks",
+        "SommersFibreDimension",
+        "PolynomialSpringer",
+        "JosephOrbitSeparation",
+        "JosephSliceDimension"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In B,C these computations fix the two types\nat size one. At size two they fix one member\nof each ambiguous pair of shapes, and the\nother cannot be assigned that type by G1.\nIndeed in B the character on the full group\nis uniquely determined by its restriction and\ntriviality on the scalar $-1$. In D they fix\nboth colors of all the ambiguous shapes. The\ninjectivity of K1 ensures that each prescribed\nextremal shape refers to its actual input. This\nsettles the classification of the ambiguities and\nproves the induction for all $n$. Passing to\nthe original special orthogonal action uses\nG2, and the weights of both possible halves\nagree by A2.",
+      "uses": [
+        "SommersCornerMoves",
+        "SommersColoredLists",
+        "SommersBitRestriction",
+        "SommersFullFlags",
+        "SommersLocalTypes",
+        "SommersOneBox",
+        "SignedPermutationLabels",
+        "SymmetricSignBlocks",
+        "SommersFibreDimension",
+        "PolynomialSpringer",
+        "JosephOrbitSeparation",
+        "JosephSliceDimension"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "Only other uses of canonical quotient. No theorem for the nilpotent component group or its Springer kernel was identified."
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "CountingClassicalDescent",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/signatures.md §B5",
+  "statement": "Equality of τ for irreducible representations of any product of classical Weyl groups implies equality of the representations. In particular C-3.37 holds for every product of these factors.",
+  "stmt_deps": [
+    "SignedColumnPartitions",
+    "CountingDescentTest"
+  ],
+  "proof_deps": [
+    "CountingSignTest",
+    "SymmetricSignBlocks",
+    "SignedPermutationLabels",
+    "SignedParabolicTest"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 731,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/signatures.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=27"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Adaptation of the sign recovery principle of Folz-Donahue, Jackson, Milev and Noël, https://arxiv.org/abs/1810.05556 §§2–5, with ordinary matrix bounds and a single forced color in type D.",
+  "proof": [
+    {
+      "text": "For $D_m$ first use only ordinary blocks. For each of\nthe two choices of chain of B4 record the greatest\ndecreasing successful list. If one collection were\nempty, count its maximum as smaller than all lists.\nFor distinct partitions both maxima equal\n$\\alpha=\\lambda+\\mu$ because the entire restriction\nis simple and exchanged chains act by conjugate\nmatrices in the signed group. When the partitions\ncoincide, the test for $\\alpha=2\\lambda$ on the\nwhole restriction has multiplicity one. All prefixes\nforce both colors separately and the stabilizer\ncalculation of B4 has just one orbit of colorings\nwith one-dimensional sign space by B2. Exactly one\nconstituent passes, and on the exchanged chain the\nother passes. No larger list can occur on either\nby the partial-sum bounds. Thus unequal maxima\ndetect the split case, the larger divided by two\nrecovers $\\lambda$, and its chain identifies the\nconstituent.",
+      "uses": [
+        "CountingSignTest",
+        "SymmetricSignBlocks",
+        "SignedPermutationLabels",
+        "SignedParabolicTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Suppose the two maxima agree. As in B4, after fixing\nthe ordinary prefix through $i-1$ at $\\alpha$ the\nlargest possible $D_k$ size is\n$M_i=\\max(\\lambda_i,\\mu_i)$. The upper bound applies\nto either choice of the common color and either\nextraction is attained. Let $s$ be the first index\nwhere $2M_s>\\alpha_s$, which exists because the\npartitions are different. The earlier entries are\nequal, and name the colors so $\\lambda_s=M_s$.\nKeep the ordinary prefix through $s-1$ and the\nsigned size $k=\\lambda_s$ fixed. The signed block\nis forced into the first color by the strict\ninequality. Among the remaining ordinary sizes the\nlargest decreasing list is\n$$\n         \\lambda_{s+1}+\\mu_s,\\quad\n         \\lambda_{s+2}+\\mu_{s+1},\\quad \\ldots .\n$$\nIndeed to bound the first $j$ entries of this tail,\nuse the bound on $s+j$ first-color blocks including\nthe signed one and on $s-1+j$ second-color blocks,\nsubtracting the already saturated entries. The\ndisplayed list attains all bounds by the two column\nlists. With zero padding, $\\mu_s=\\alpha_s-\\lambda_s$\nis known. The displayed entries recover successively\n$\\lambda_{s+1},\\mu_{s+1},\\ldots$ by subtraction using\n$\\alpha$. This determines the unordered pair even\nif the first mismatch is in the last row.\n\nB1–B5 prove separation by $\\tau$ for all ordinary\nirreducibles of any product of the classical factors,\nwithout a specialness assumption.",
+      "uses": [
+        "CountingSignTest",
+        "SymmetricSignBlocks",
+        "SignedPermutationLabels",
+        "SignedParabolicTest"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

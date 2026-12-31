@@ -1,0 +1,63 @@
+{
+  "id": "SommersColoredLists",
+  "kind": "statement",
+  "source": "Sommers https://arxiv.org/pdf/math/0104162 §§2–5 and lean/blueprint/papers/sommers/kernel.md §K1",
+  "statement": "The two lists of K1 have spacing at least two and the indicated initial bounds. Balance gives a well-defined ordered bipartition of the rank by (14), independently of padding, and the encoding of balanced data is injective.",
+  "stmt_deps": [
+    "SommersLocalSystem",
+    "SommersSignedRows"
+  ],
+  "proof_deps": [
+    "SommersFullFlags",
+    "SommersStrings"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra. Use the actual Sp or SO component group before killing central elements.",
+    "issue": 843,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/sommers/kernel.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local proof of the good-parity cases of Sommers §5, https://arxiv.org/pdf/math/0104162, by restriction and comparison of prefix sums. Symbol convention adapted from Shoji §§3.3–3.8, https://arxiv.org/abs/math/0611415.",
+  "proof": [
+    {
+      "text": "Continue with arbitrary admissible partitions as in G2–G5,\nusing the full stabilizer character $\\xi$. Set $e=0$ in C\nand $e=1$ in orthogonal type. Set $\\theta=1$ in B,C and\n$\\theta=0$ in D. List all lengths in **increasing** order,\nwith initial zeros so there are $M=2m+\\theta$ entries.\nUse at least one initial zero in C. In orthogonal type\nthe number of added zeros is even since the number of\nodd parts has the parity of the dimension and even lengths\noccur in pairs. Take enough padding to keep $M$ fixed\nin restriction. Number positions $i$ from zero.\n\n* Each good length $2c+e$ at $i$ gives the single entry\n  $\\nu_i=c+i$. Start in color $A$ for even $i$ and $B$\n  for odd $i$. Swap the color at all occurrences of this\n  length when its character bit is one. In C the zeros\n  have fixed bit zero.\n* A bad length $2c-1+e$ occurs an even number of times.\n  Pair consecutive copies starting with the first.\n  A pair at $i,i+1$ gives two entries $c+i$, one of\n  each color. This includes the added orthogonal zeros.",
+      "uses": [
+        "SommersFullFlags",
+        "SommersStrings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The list of values is weakly increasing. Equalities\noccur just within the double entries. The successive\nsingle entries of one length are consecutive integers,\nwith alternating colors. Between different lengths the\ngap is at least two. Indeed for a single followed by a\ndouble the new $c$ is at least the old one plus one,\nand for a double followed by a single the starting\nposition advances by two and $c$ cannot decrease.\nThe other cases follow with the same bounds. Therefore\neach color has gaps at least two. In C the first\n$B$-entry is at least one because the first position\nis a fixed zero of color $A$.",
+      "uses": [
+        "SommersFullFlags",
+        "SommersStrings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Call the lists balanced if they have $m+\\theta$ entries\nof color $A$ and $m$ of color $B$. When balanced, put\n$$\n R_j=\\nu^A_j-2j,\\qquad S_j=\\nu^B_j-2j-(1-e),                 \\tag{14}\n$$\nwhere the superscript lists only that color, in ascending\norder, with $j$ starting at zero **within** the color.\nThese are nonnegative, weakly increasing lists. They\nare the row lengths of a bipartition of $n$. Indeed\n$$\n     \\sum_i\\nu_i=(\\dim V-eM)/2+M(M-1)/2\n$$\nby adding the contributions, grouping each bad pair.\nSubtracting $(m+\\theta)(m+\\theta-1)+m(m-1)+(1-e)m$\ngives $n$ in the three cases\n$(e,\\theta,\\dim V)=(0,1,2n),(1,1,2n+1),(1,0,2n)$.\nAdding two initial zeros places one new entry first\nin each color and increases the old values by two.\nThus the balance condition is unchanged and (14)\njust adds zero rows. The encoding of balanced data\nis injective. At a common padding recover the two\nlists by adding back the offsets. Sort their union,\nread off doubles and singles and recover $c$ by\nthe starting position of each. On every positive\ngood length the color determines the original bit.",
+      "uses": [
+        "SommersFullFlags",
+        "SommersStrings"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "Only other uses of canonical quotient. No theorem for the nilpotent component group or its Springer kernel was identified."
+      }
+    ]
+  }
+}

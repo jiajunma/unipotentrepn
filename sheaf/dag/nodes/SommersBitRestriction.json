@@ -1,0 +1,63 @@
+{
+  "id": "SommersBitRestriction",
+  "kind": "statement",
+  "source": "Sommers https://arxiv.org/pdf/math/0104162 §§2–5 and lean/blueprint/papers/sommers/restriction.md §G5",
+  "statement": "Restriction from rank n to n−1 uses the four bit rules of G5, one contribution per allowed lower character on each stratum of G3. The only bits on full isometry stabilizers are the determinants at the good lengths.",
+  "stmt_deps": [
+    "SommersLocalSystem"
+  ],
+  "proof_deps": [
+    "SommersRestrictionSpace",
+    "SommersLineStrata",
+    "SommersComponents",
+    "SommersLocalTypes",
+    "SommersStrings"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra. Use the actual Sp or SO component group before killing central elements.",
+    "issue": 843,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/sommers/restriction.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local top-cycle argument for Sommers §5, https://arxiv.org/pdf/math/0104162, with the restriction method and conventions of Shoji §§1,3, https://arxiv.org/abs/math/0611415.",
+  "proof": [
+    {
+      "text": "For each good positive length $l$ use a bit $\\xi_l$\nfor the character which on a reflection of $U_l$\nacts by $(-1)^{\\xi_l}$. Different full-group bits are\nindependent. A nonexistent length has no bit. In\nthe symplectic case use also a fixed bit zero at\nlength zero. Here are the rules in (12).\n\nAt the chosen line the contraction by $h(t)$ in P2\npreserves $J$ since $h(t)$ fixes the line as a\nsubspace. Thus the two component maps can be\ncomputed on the primitive-space factors preserving\nits $d$-line. In I there is an independent sign on\nthe selected nonisotropic line and an orthogonal\ngroup on its complement. The sign acts on the\nshortened string in the quotient, or trivially\nthere when it disappears. In II the stabilizer of\nthe isotropic line in the multiplicity space reduces\nto a scalar on the line, its inverse on the partner\nand an isometry on the perpendicular quotient.\nIn a basis ordered as line, quotient, partner,\nconjugate the upper triangular block matrix by\n$\\operatorname{diag}(t,1,t^{-1})$ to obtain this\ndiagonal part at zero. The scalar acts on the\nshortened pair with determinant one. Only the\ncomplementary primitive isometry can contribute\na determinant bit. All these diagonal actions\nare realized by the indicated tensor isometries\nof P1. This proves both necessity and sufficiency\nof the following rules.",
+      "uses": [
+        "SommersRestrictionSpace",
+        "SommersLineStrata",
+        "SommersComponents",
+        "SommersLocalTypes",
+        "SommersStrings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* At an unchanged good length keep its bit. If\n  there are still rows of length $d$ with a bit,\n  keep that bit too.\n* In I assign the bit at $d$ to the new length\n  $d-2$. If already present it must agree with\n  the old bit there. For $d=2$ in C the deleted\n  string therefore requires bit zero. Recall from\n  G3 that I also requires absence of $d-1$.\n* In II at a good length the shortened pair has\n  bad length or disappears. If no $d$ remains,\n  either original bit has the same restriction.\n  This includes exactly two primitive dimensions,\n  where the two lines of the quadric must both\n  be kept.\n* In II at a bad length the new length $d-1$\n  is good. Keep its previous bit if present.\n  Otherwise both choices contribute, except for\n  zero in C where use the single fixed zero.\n\nThe rules are for full flags and full component\ncharacters. Projection to the original group is\nas in G2. In particular the even-sum constraint\non **elements** in the orthogonal group will be\nimposed by identifying characters differing by\nthe common determinant.",
+      "uses": [
+        "SommersRestrictionSpace",
+        "SommersLineStrata",
+        "SommersComponents",
+        "SommersLocalTypes",
+        "SommersStrings"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "Only other uses of canonical quotient. No theorem for the nilpotent component group or its Springer kernel was identified."
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "SommersTraceRecursion",
+  "kind": "statement",
+  "source": "Sommers https://arxiv.org/pdf/math/0104162 §§2–5 and lean/blueprint/papers/sommers/degrees.md §A3",
+  "statement": "On a path the new sign word has eigenvalue (7). The ratio of consecutive trace weights is the rational product (8), determined by the first moment and the diagonal coefficients for each last removable corner.",
+  "stmt_deps": [
+    "SommersSignedRows"
+  ],
+  "proof_deps": [
+    "SommersOneBox",
+    "SommersSignedHecke",
+    "ClassicalSignSpecial",
+    "HeckeMultiplication"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra. Use the actual Sp or SO component group before killing central elements.",
+    "issue": 843,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/sommers/degrees.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct coefficient and trace recursion for the Springer kernel calculation of Sommers §5, https://arxiv.org/pdf/math/0104162. The proof uses the labels in signatures.md and the generic convention in leading.md.",
+  "proof": [
+    {
+      "text": "In the full tower let $L_1=T_0$ and\n$L_{i+1}=q^{-1}T_i L_i T_i$. Up to its indicated\npower of $q$, $L_i$ is the standard element for\nchanging the sign of coordinate $i$. Its word has\nlength $2i-1$, since it reverses that coordinate\nroot and both positive pair roots against each\nearlier coordinate in this ordering. Their product\nthrough $n$ therefore has length sum $n^2$, the\nlength of $-1$. Thus $L_1\\cdots L_n$ is\n$q^{-n(n-1)/2}$ times the central longest lift,\ncentral by the two descent rules in H1.\nOn the generic simple with row partitions $R,S$,\n$p=|R|$, $d=|S|$, the scalar is\n$$\n                (-1)^d Q^p q^{c(R)+c(S)},                     \\tag{6}\n$$\nwith $c$ as in F2. Indeed the specialization is\n$(-1)^d$ by the coloring. To compute the determinant\nof the longest lift, a letter contributes a power of\nits positive parameter equal to the multiplicity of\nthe positive eigenvalue. The multiplicity is unchanged\nat one by the two spectral projections. Conjugating\nletters by prefixes counts each reflection once.\nAfter division by the dimension, the sum of positive\nmultiplicities over coordinate reflections is\n$(n+p-d)/2=p$, by F2. Over paired reflections it is\n$n(n-1)/2+c(R)+c(S)$. The normalization cancels the\nfirst term. Taking the power equal to the dimension\nand comparing the constant terms proves (6), since a\nunit of finite order with constant term one is one.",
+      "uses": [
+        "SommersOneBox",
+        "SommersSignedHecke",
+        "ClassicalSignSpecial",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A path through the successive labels determines a\nline by multiplicity-free restriction, starting with\nthe empty pair. The corresponding projector is the\nproduct of their central block projectors, which\ncommute by nesting. On a step adding a box of row\n$i$ and column $j$, in ordinary decreasing row order\nstarting at one, the eigenvalue of the new $L$ is\n$$\n             v=Q q^{j-i}\\quad\\text{or}\\quad -q^{j-i}          \\tag{7}\n$$\nin the first or second color, by dividing (6) for\nthe two ranks. Here adding the box changes $c$ by\n$j-i$, by the row and column counts in F2. The same\nnumbers label removable boxes by reversing a step.\nThe addable and removable numbers at a fixed pair\nare all distinct. Within a color the exponents of\nthe removable and addable ends strictly interlace\nwhen scanning the successive runs of equal row\nlengths. Between colors the signs distinguish them.",
+      "uses": [
+        "SommersOneBox",
+        "SommersSignedHecke",
+        "ClassicalSignSpecial",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Fix a pair $\\lambda$ at rank $n$ and write $A,R_0$\nfor its sets of addable and removable numbers.\nFor $v\\in A$ put $p_v=w_{\\lambda+v}/w_\\lambda$,\nwhere $\\lambda+v$ means the indicated extension.\nAll weights are nonzero by the trace pairing.\nThere are two more addable than removable numbers.\nWe claim\n$$\n            p_v=\n       \\frac{\\prod_{w\\in R_0}(1-v/w)}\n            {\\prod_{u\\in A\\setminus\\{v\\}}(1-v/u)}.            \\tag{8}\n$$\nTake a path projector $e$ at rank $n$ ending at\n$\\lambda$. In rank $n+1$ it breaks up as the sum\nof the child projectors. Taking traces gives\n$\\sum p_v=1$. Also $\\tau(eL_{n+1})=0$, since the\nsign change of the new coordinate is outside the\nsmaller group and normalized inverse indices are\ndual. Hence $\\sum p_v v=0$.\n\nFor $w\\in R_0$ choose the path so its last step uses\n$w$. This is always possible by removing that box\nand filling the remaining diagrams in row order.\nThen $L_n$ acts on the path by $w$. The quadratic\nrelation and the definition give\n$$\n             T_n L_{n+1}=L_n T_n+(q-1)L_{n+1}.\n$$\nCompress to a child path projector. The diagonal\ncoefficient of $T_n$ is $(q-1)v/(v-w)$. As\n$\\tau(eT_n)=0$ by the same trace pairing, it follows\nthat $\\sum p_v v/(v-w)=0$. These identities use\nonly the diagonal coefficients since the trace\nvanishes on off-diagonal corners. The ratios $p_v$\ndepend only on the two end shapes by A2, so all\nthese equations hold for one list of unknowns.",
+      "uses": [
+        "SommersOneBox",
+        "SommersSignedHecke",
+        "ClassicalSignSpecial",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Consequently $\\sum_{v\\in A} p_v v/(v-z)$ has value\none at zero, zeros at all $w\\in R_0$ and order at\nleast two at infinity by the first moment. Its\ndenominator divides $\\prod_{u\\in A}(1-z/u)$.\nThe numerator with this denominator has degree at\nmost $|A|-2=|R_0|$. It must therefore be\n$\\prod_{w\\in R_0}(1-z/w)$. Multiplying by $1-z/v$\nand evaluating at $v$ proves (8). At rank zero\nthere are no removable boxes, and the two moment\nidentities suffice. In particular every $w_E$ is\na rational function of $q$ by induction from the\nempty pair of weight one.",
+      "uses": [
+        "SommersOneBox",
+        "SommersSignedHecke",
+        "ClassicalSignSpecial",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "Only other uses of canonical quotient. No theorem for the nilpotent component group or its Springer kernel was identified."
+      }
+    ]
+  }
+}

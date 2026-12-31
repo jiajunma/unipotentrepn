@@ -1,0 +1,45 @@
+{
+  "id": "SommersStrings",
+  "kind": "statement",
+  "source": "Sommers https://arxiv.org/pdf/math/0104162 §§2–5 and lean/blueprint/papers/sommers/split.md §P1",
+  "statement": "The intrinsic primitive spaces U_l have dimension m_l and nondegenerate form of symmetry ε(−1)^(l−1). There are orthogonal string coordinates with exactly antidiagonal pairings and the specified cocharacter, also for the dual partitions.",
+  "stmt_deps": [
+    "SommersGoodPartition"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra. Use the actual Sp or SO component group before killing central elements.",
+    "issue": 844,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/sommers/split.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local proof in lean/blueprint/papers/sommers/split.md §P1 on the full group for the numbering and definition in Sommers, https://arxiv.org/pdf/math/0104162.",
+  "proof": [
+    {
+      "text": "For every positive integer $l$ put\n$$\n U_l=\\ker x^l/(\\ker x^{l-1}+x\\ker x^{l+1}),\\qquad\n        B_l(u,v)=(u,x^{l-1}v).\n$$\nThe denominator pairs to zero by skewness and the kernel\nconditions. The symmetry is $\\epsilon(-1)^{l-1}$. To see\nnondegeneracy, orthogonality to the whole kernel means\n$x^{l-1}u\\in(\\ker x^l)^\\perp=\\operatorname{im}x^l$.\nWriting $x^{l-1}u=x^l w$ gives $x^{l+1}w=0$ and\n$u-xw\\in\\ker x^{l-1}$. A Jordan string contributes\none dimension precisely when it has length $l$. Hence\n$\\dim U_l=m_l$, the multiplicity of $l$.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "For use also on the dual partitions, here is a choice of\northogonal string coordinates without assuming good parity.\nStart with a largest length $l$ and lift $U_l$ to $V$.\nIts strings form a nondegenerate space since the pairing\nof the $i,j$ levels, numbered from zero, is zero for\n$i+j\\ge l$ and is $(-1)^i B_l$ for $i+j=l-1$.\nOne can make all earlier pairings zero. Write\n$(u,x^{l-1-r}v)=B_l(u,D_r v)$ on the chosen lifts, with\n$D_0=1$. Skewness gives $D_r^\\dagger=(-1)^r D_r$ for\nthe $B_l$ adjoint. For $r=1,\\ldots,l-1$ change a lift\n$u$ to $u-\\tfrac12 x^r D_r u$, using the current lifts.\nThis preserves the already normalized entries. In the\nnew $D_r$ the two cross terms subtract\n$\\tfrac12((-1)^rD_r^\\dagger+D_r)$, killing it.\nThe remaining term has too high a power. Continue on\nthe stable orthogonal complement, since skewness\npreserves it. Thus\n$$\n                 V=\\bigoplus_{l} U_l\\otimes L_l,\n$$\nwhere $L_l$ is one string with this antidiagonal form.\nIts level $i$ has degree $2i+1-l$. Multiplying each\nlevel by $t^{2i+1-l}$ gives an isometry $h(t)$ of\ndeterminant one with $h(t)xh(t)^{-1}=t^2 x$.\nThese arguments give the form restrictions on partitions\nin each type. Conversely take the indicated tensor forms,\nusing a nondegenerate alternating multiplicity space\nexactly when that dimension is even and the prescribed\nsymmetry negative. Over $\\mathbf C$ all forms of each\ngiven symmetry and dimension are isometric by splitting\nnondegenerate lines or symplectic planes. This gives a\nsingle orbit for the full isometry group. In orthogonal\ntype an odd length allows an isometry of determinant\n$-1$ commuting with $x$ by reflection on that multiplicity\nspace. Then the special orthogonal orbit is the same.\nNeither a choice between two very even orbits nor a\nchoice of their names changes the dimension formulas.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "Only other uses of canonical quotient. No theorem for the nilpotent component group or its Springer kernel was identified."
+      }
+    ]
+  }
+}

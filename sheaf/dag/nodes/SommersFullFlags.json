@@ -1,0 +1,85 @@
+{
+  "id": "SommersFullFlags",
+  "kind": "statement",
+  "source": "Sommers https://arxiv.org/pdf/math/0104162 §§2–5 and lean/blueprint/papers/sommers/restriction.md §G2",
+  "statement": "For all ranks use the full signed Weyl action on the full flags, with negative switch in even orthogonal type. Each U_{x,ξ} is zero or simple. Restriction to SO is as in G2, with the correct determinant lifts and both very even orbits.",
+  "stmt_deps": [
+    "SommersLocalSystem"
+  ],
+  "proof_deps": [
+    "SommersLocalTypes",
+    "SommersComponents",
+    "SignedPermutationLabels",
+    "SpringerShortFlag",
+    "SpringerSupportOperator"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra. Use the actual Sp or SO component group before killing central elements.",
+    "issue": 843,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/sommers/restriction.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local top-cycle argument for Sommers §5, https://arxiv.org/pdf/math/0104162, with the restriction method and conventions of Shoji §§1,3, https://arxiv.org/abs/math/0611415.",
+  "proof": [
+    {
+      "text": "For the induction replace the group in orthogonal\ntype by the **full** orthogonal group and use all\ncomplete isotropic flags\n$$\n               0\\subset F_1\\subset\\cdots\\subset F_n\n$$\nwith $\\dim F_j=j$ and $xF_j\\subset F_{j-1}$. Denote\nthe space on their top components by $U_x$. For a\ncharacter $\\xi$ of the full stabilizer component\ngroup, write $U_{x,\\xi}$ for its eigenspace. In\nsymplectic type nothing changes. For either full\ngroup the independent signs are now precisely those\nof the good positive lengths by P2 and G1.\n\nHere are the flag identifications. An adapted\nisotropic basis extends to a hyperbolic basis by\nchoosing dual vectors and subtracting half their\nmutual pairings on the opposite side. In odd dimension\nalso choose the remaining unit vector. Thus all flags\nare conjugate by full isometries. Their stabilizers\nin the connected group are Borels, by the upper\ntriangular matrices in such a basis, and the lowering\ncondition is precisely membership in their nilradical.\nIndeed the dual side is forced by skewness and the\nmiddle one-dimensional quotient when present has\nzero skew action. In odd orthogonal dimension $-1$\nchanges determinant while fixing the flags. There\nis one flag variety and $U_{x,\\xi}$ is the special\northogonal multiplicity space for the restricted\ncharacter if $\\xi(-1)=1$, zero otherwise.",
+      "uses": [
+        "SommersLocalTypes",
+        "SommersComponents",
+        "SignedPermutationLabels",
+        "SpringerShortFlag",
+        "SpringerSupportOperator"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In positive even orthogonal dimension every full\nflag stabilizer has determinant one by the paired\ndiagonal entries. There are two copies of the\nBorel variety. They are exchanged by the involution\n$\\iota$ replacing only the last maximal space by\nthe other possibility. Indeed the two extensions\nof $F_{n-1}$ are the two isotropic lines in its\ntwo-dimensional orthogonal quotient. The induced\nnilpotent skew element there is zero, so both\nare allowed. The switch is algebraic, since over\neach partial flag the two-point family has distinct\nroots and exchanging the roots is regular in the\nquadratic algebra. Both choices give the same\nBorel subgroup in the connected group. In dimension\ntwo the two full flags give two copies of a point.",
+      "uses": [
+        "SommersLocalTypes",
+        "SommersComponents",
+        "SignedPermutationLabels",
+        "SpringerShortFlag",
+        "SpringerSupportOperator"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the full signed Weyl group $B_n$ throughout,\nwith coordinates ordered as in A2, so that the\nfirst line of the flag removes coordinate $n$.\nFor even orthogonal type take the ordinary D\noperators on each flag component with labels\ntransported between components by an isometry\nof determinant $-1$. This is independent of the\nisometry, since their ratios are in the connected\ngroup and the incidence operators are equivariant\nunder it on the family of fibres. In reference\ncoordinates this transport interchanges the two\nvectors of the last hyperbolic plane in the flag\norder. On root labels relative to a common Borel\nthis changes the sign of coordinate 1, interchanging\nthe fork roots $e_2-e_1,e_2+e_1$ and fixing the\nother simple roots. Consequently $\\iota$, which\nkeeps the Borel, conjugates the two labeled\noperators by this diagram automorphism. Define\nthe single sign generator of $B_n$ to act by\n$-\\iota$. Its square is one, and the conjugation\njust verified gives the semidirect product action.\nAll operators commute with the full stabilizer of\n$x$. For rank one only $-\\iota$ is needed. The\nminus sign fixes the color convention in the tower\nand disappears upon restriction to D.",
+      "uses": [
+        "SommersLocalTypes",
+        "SommersComponents",
+        "SignedPermutationLabels",
+        "SpringerShortFlag",
+        "SpringerSupportOperator"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Suppose some good length is present in even\northogonal type. Then the stabilizer contains\na determinant-negative element by P2. Projection\nonto one flag component identifies $U_{x,\\xi}$\nas a D-module with the space of G1 for the\nrestriction of $\\xi$. Indeed the second vector\nis determined by the first by transport and\nthe specified sign, and the square of a transporter\nand ratios of transporters have determinant one.\nThus every nonzero $U_{x,\\xi}$ is simple for the\nsigned group as well. The two extensions of the\nsame character exchange colors: changing the\nsign on the second component intertwines the D\naction and anticommutes with $-\\iota$.\nIf there is no good length and the space is\nnonzero, the primitive determinants show that\nthe full isometry orbit has two special orthogonal\norbits. The two flag components at $x$, with\nour labels, then give the two distinct D-modules\nof G1 for these two orbits, interchanged by\n$-\\iota$. Their sum is simple over $B_n$, as\na stable D-sum must contain either both or neither.\nAt dimension zero take one empty flag, with the\ntrivial action. These arguments retain both D\nhalves whenever they arise.",
+      "uses": [
+        "SommersLocalTypes",
+        "SommersComponents",
+        "SignedPermutationLabels",
+        "SpringerShortFlag",
+        "SpringerSupportOperator"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "Only other uses of canonical quotient. No theorem for the nilpotent component group or its Springer kernel was identified."
+      }
+    ]
+  }
+}

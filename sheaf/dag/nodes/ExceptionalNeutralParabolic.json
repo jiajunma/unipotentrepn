@@ -1,0 +1,80 @@
+{
+  "id": "ExceptionalNeutralParabolic",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/exceptional.md §E11",
+  "statement": "Each flagged subset in E9 admits a surjective augmented map (M). At half a neutral element the exceptional factors therefore all have stabilizer weights one on the retained support and t=s, with truncation compatible with products.",
+  "stmt_deps": [
+    "HeckeParabolic",
+    "JosephNilpotentOrbit"
+  ],
+  "proof_deps": [
+    "ExceptionalParabolicOrders",
+    "NeutralEvenReduction",
+    "ExceptionalClasses",
+    "CountingSignTest",
+    "HeckeSignTruncation"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 728,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/exceptional.md",
+      "lean/blueprint/papers/joseph/exceptional.py",
+      "papers/BMSZ_JEMS_correction.tex#L163",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=25"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local finite proof, with positive power words in the spirit of Geck and Michel, Good elements of finite Coxeter groups and representations of Iwahori-Hecke algebras. The matrices, all word tests, character constructions and equalities are specified in the linked argument and verified by the adjacent integer algorithm.",
+  "proof": [
+    {
+      "text": "For $E_7,E_8$ list the roots of E1 by starting with the\nunit vectors in vertex order and scanning the growing list\nonce, adjoining each unseen simple reflection image in vertex\norder. Keep those with coefficient sum one off $I$, in\nthat order. These are precisely the $k$ roots of weight 2.\n\nOn this list the simple lowering and raising operators at\n$i\\in I$ may be taken to have entries one on the moves\n$\\alpha\\mapsto\\alpha-\\alpha_i$ and\n$\\alpha\\mapsto\\alpha+\\alpha_i$ respectively, zero elsewhere.\nIndeed the possible pairings are $0,1,-1$, since the roots\nhave squared length two and none of the listed roots is\n$\\pm\\alpha_i$. The root strings give invertible maps on\nthe indicated edges. Two distinct lowerings possible at\nthe same $\\alpha$ have orthogonal simple roots. If they were\nadjacent the squared length of\n$\\alpha-\\alpha_i-\\alpha_j$ would be zero, contrary to its\nweight 2. For orthogonal lowerings either order remains\npossible and the operators commute by the root brackets.\nEvery lowering decreases height. Induct on height to see\nthat all complete lowering paths from a vertex arrive at\none bottom with identical composite. In comparing different\nfirst steps continue both through their square and apply\nthe induction to its two upper neighbours. Hence the bottom\nis constant along any edge. Choose a vector at each bottom\nand transport by the inverse composites. All lowering\ncoefficients are then one and their raising inverses have\ncoefficient one by the rank-one bracket on weight one\nfor that coroot.",
+      "uses": [
+        "ExceptionalParabolicOrders",
+        "NeutralEvenReduction",
+        "ExceptionalClasses",
+        "CountingSignTest",
+        "HeckeSignTruncation"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Number this basis from 1 to $k$. Take $X$ with coordinates\n$p_j$ equal to the least nonnegative residues of $2^{j^2}$\nmodulo 1009, used as ordinary integers. Use the following\nrows of (M), scaling its last coordinate once by a nonzero\nconstant.\n\n* For every simple coroot take\n  $((p_j(\\alpha^{(j)},\\alpha_i))_j,1_{i\\notin I})$\n  where $\\alpha^{(j)}$ is the listed root. This is the\n  toral action and the common length makes the last entry\n  proportional to the simple value of $h$.\n* Start a list with the simple moves for $I$. Append their\n  commutators with each listed matrix, processing new entries\n  as well. For each matrix $C$ kept take the row $(Cp,0)$.\n  These lie in the image since one uses only brackets in\n  the derived algebra of $\\mathfrak l_0$, orthogonal to $h$.\n  Discard a matrix if in the span so far, testing its entries\n  in row order. This terminates in dimension $k^2$.\n\nIn either span test use increasing pivots. To remove the\npivot $l$ of $v$ from $u$ put $u\\gets v_l u-u_l v$ and\ndivide any nonzero result by the gcd of its entries. Keep\na nonzero final remainder at its first nonzero coordinate.\nThese are rational span operations. With the $k$ listed\nin E9, the counts of pivots for the augmented rows are,\nin the same order,\n$$\n \\begin{array}{c|l}\n E_7,\\ A_4+A_1&21,23,13,16,26\\\\\n E_8,\\ A_5+A_1&33,19,37\\\\\n E_8,\\ A_4+A_1&23,18,24,15,14,21,27,9,26,14,22,13 .\n \\end{array}\n$$\nThis is the finite row reduction in `obstruct` of the adjacent\nverifier. Every count is $k+1$, contradicting E10.",
+      "uses": [
+        "ExceptionalParabolicOrders",
+        "NeutralEvenReduction",
+        "ExceptionalClasses",
+        "CountingSignTest",
+        "HeckeSignTruncation"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $F_4$ take the simple roots in order\n$e_2-e_3,e_3-e_4,e_4,(e_1-e_2-e_3-e_4)/2$ in orthonormal\ncoordinates. Reversing the long and short convention only\nreverses the diagram and fixes the middle pair as a set.\nThe candidate is $h=(6,2,0,0)$. The roots of weight 2 are\n$e_2,e_2\\pm e_3,e_2\\pm e_4$ and the four\n$(e_1-e_2\\pm e_3\\pm e_4)/2$, by substitution in the long,\nshort and half-coordinate roots. Take $X$ to have a nonzero\ncoordinate on $e_2$ and the two half roots with $+e_3$,\nzero elsewhere. The Cartan reaches these three positions\nindependently by linear independence of the weights.\nThe root operators $-e_3\\pm e_4$ reach separately the other\ntwo half positions. The operators $\\pm e_3,\\pm e_4$ now\nreach the other four ordinary positions modulo the half\npositions. Indeed each asserted nonzero entry is on a root\nstring, and the other possible sums are read directly in\nthe list. Thus the first projection is onto. The toral\nvector $(1,0,-1,0)$ kills $X$ and pairs nontrivially with\n$h$. Again (M) is onto.\n\nConsequently every exceptional factor of an integral group\narising from half a neutral element has $M=1$ and $t=s$.\nThis includes factors on which the triple is zero, since\nthen $I$ is full and was included in E9. In a product the\ninvariants tensor and the two degrees add by B1. Since Y3\nbounds each $a_{\\rm L}$ below by its factor's parabolic\nlength on sign induction, equality for the sum requires\nequality separately. Hence this conclusion combines with\nany proved classical factors without mixing degrees across\nthe factors.",
+      "uses": [
+        "ExceptionalParabolicOrders",
+        "NeutralEvenReduction",
+        "ExceptionalClasses",
+        "CountingSignTest",
+        "HeckeSignTruncation"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

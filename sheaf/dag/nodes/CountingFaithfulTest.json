@@ -1,0 +1,83 @@
+{
+  "id": "CountingFaithfulTest",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/tensor.md and the tensor chapter",
+  "statement": "On the generalized ξ block T is exact and fully faithful, takes distinct simples to distinct simples and identifies their left annihilators by (C3). These bimodules have finite length. This restricts to the right quotient R.",
+  "stmt_deps": [
+    "CountingAdjointBimodule"
+  ],
+  "proof_deps": [
+    "CountingFreeTest",
+    "CountingSeparateOperators",
+    "JosephVermaTensor",
+    "JosephDominantProjective",
+    "JosephIntegralCoset",
+    "JosephVermaAnnihilator"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§4.1–4.4. Work on admissible finitely generated pairs with the full compact group and all covering actions, any permitted ι and weight group Qι. Use H for the integral Coxeter group, restricting to one root-lattice coset as needed.",
+    "issue": 801,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/tensor.md",
+      "lean/blueprint/src/chapters/written_cells.tex",
+      "papers/BMSZ_annihilator_varieties.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=34"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The fixed-degree tensor argument of written_cells.tex, with its application to the actual simple pairs and the comparisons of tensor.md.",
+  "proof": [
+    {
+      "text": "For targets in the generalized left block $\\xi$, the\n$E\\otimes M$ detect every nonzero subobject of $TB$.\nHere is the generation check. For $v\\in H$, the multiplicity\nof $L(\\eta)$ in $F\\otimes M(v\\xi)$ is $\\dim F_{\\eta-v\\xi}$.\nThe Verma filtration follows by filtering $F$ over the Borel\nby one-dimensional weight quotients and applying induction,\nwhich is exact by PBW. Only the Verma of highest weight\n$\\eta-\\rho$ contributes the top weight in its block, once.\nThus\n\\[\n \\dim F_{\\eta-v\\xi}\n    =\\sum_w [M(v\\xi):L(w\\xi)]\\,[F\\otimes L(w\\xi):L(\\eta)] .\n\\]\nAll indices belong to $H$ by the coset test. The left vectors\nspan the coordinate space by separation and orbit sums. The\nVerma matrix is unit triangular in an extension of weight\norder. Hence for each $w$ some actual $F$ gives positive last\nmultiplicity. Taking top weight and using adjunction gives a\nsurjection $F^*\\otimes M\\to L(w\\xi)$. Apply this to a simple\nsubmodule of the proposed nonzero subobject.",
+      "uses": [
+        "CountingFreeTest",
+        "CountingSeparateOperators",
+        "JosephVermaTensor",
+        "JosephDominantProjective",
+        "JosephIntegralCoset",
+        "JosephVermaAnnihilator"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Consequently $T$ preserves injections in this block. A map\nfrom $E\\otimes M$ into a nonzero kernel would contradict (C2)\nfor the injection. Also $TB=0$ implies $B=0$ by (C2) and a\ngenerating map. Exactness now implies faithfulness on maps.\nIf $B$ is simple and $TB$ has a nonzero submodule, lift a\nnonzero detecting map into it by (C2). Its bimodule image is\nall of $B$, hence the submodule is all of $TB$. Finally a\nmap between two images lifts by taking the kernel of the two\nHom maps out of the free presentation and using (C2). Therefore\ndistinct simples have distinct simple images. Every strict\nchain is carried to a strict chain, so the bimodules at issue\nhave finite length. For any two-sided ideal $I'$ of $U$,\nthe inclusion $I'B\\subset B$ has image $I'TB$ after applying\n$T$, by the tensor formula. Exactness and detection give\n\\[\n                  \\operatorname{Ann}_U TB\n                      =\\operatorname{Ann}_{\\rm left} B .    \\tag{C3}\n\\]\nThe proof also applies to a right quotient of $A_\\eta$, by\nregarding its modules as $A_\\eta$-modules.",
+      "uses": [
+        "CountingFreeTest",
+        "CountingSeparateOperators",
+        "JosephVermaTensor",
+        "JosephDominantProjective",
+        "JosephIntegralCoset",
+        "JosephVermaAnnihilator"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In (C3) the submodule $I'B$ for a two-sided ideal is\nan object of the same category. Indeed the ideal is\nstable under the adjoint Lie algebra, hence under the\nconnected group on each finite PBW piece. The right\nquotient condition is closed under subobjects and\nquotients, so exactness and detection restrict to\nmodules killed on the right by $I$. Distinct simple\nbimodules there have distinct simple images even if their\nleft annihilators coincide. It is this assertion, stronger\nthan equality of annihilators, that allows virtual\ncancellation coefficient by coefficient.",
+      "uses": [
+        "CountingFreeTest",
+        "CountingSeparateOperators",
+        "JosephVermaTensor",
+        "JosephDominantProjective",
+        "JosephIntegralCoset",
+        "JosephVermaAnnihilator"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

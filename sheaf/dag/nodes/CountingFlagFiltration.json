@@ -1,0 +1,65 @@
+{
+  "id": "CountingFlagFiltration",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/cross.md §W6",
+  "statement": "Vanishing below a fixed split dimension is invariant by WΛ. The action at that dimension is (25), with the cross-action permutation and the parity of the nonreal changes.",
+  "stmt_deps": [
+    "CountingCrossAction"
+  ],
+  "proof_deps": [
+    "CountingFlagBasis",
+    "CountingFlagCoordinate",
+    "CountingFlagLabels",
+    "CasianB3",
+    "CasianRealReflection"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§4.1–4.2. Harish-Chandra class with specified ι, analytic lattice Qι and coset Λ. Complexified classes of admissible finitely generated pairs. Retain the full compact group and any prescribed central sector on which the tensors are trivial.",
+    "issue": 735,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/cross.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=28",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=30"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/casian/cross.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Take the decreasing filtration $F_d$ of families whose coordinates\nof split dimension less than $d$ vanish. Keep a regular $q$\nand let $w\\in W_\\Lambda$, the **full** stabilizer of the coset.\nEvaluate $w\\Psi$ at $q$, so the input is $\\Psi(w^{-1}q)$.\nSince $w^{-1}q$ belongs to the same coset, the induction of W5\nproves first that $F_d$ is invariant. At split dimension $d$\none can apply (24) to compare $B_y[q]$ of this input with\n$B_{(H,\\xi w)}[w^{-1}q]$ of the same input.\n\nHere is the type bookkeeping along the word. Keep the normalized\nargument in $\\mathfrak h^*$ fixed as the chamber changes. For a\nnonreal step, the coefficient wanted on the next flag has type\n$\\sigma'=\\sigma\\otimes(-\\alpha|_T)$, by (24). For a real step\nit has type $\\sigma'=\\sigma$. In L1 the character $p_y$ changes\nby the following amounts.\nFor a complex root it changes by $-\\alpha|_T$. Indeed a positive\npair leaves or a positive pair of negatives enters, and the two\nrestrictions in a pair agree. For a compact imaginary root the\nchange is $-2\\alpha|_T$, and for a noncompact imaginary root it\nis zero. For a real step it is zero. In these cases the changes\nof $\\delta$ in (4.2) are respectively $0,\\alpha,-\\alpha,0$.\nIt follows in all cases that undoing $p_y$ changes the Cartan\ntype by exactly $\\delta(\\xi s)-\\delta(\\xi)$ as an actual root\ncharacter. The split differential also agrees, since the\nnormalized argument is fixed. This calculation does not presume\nan intermediate map of the original coset to itself.",
+      "uses": [
+        "CountingFlagBasis",
+        "CountingFlagCoordinate",
+        "CountingFlagLabels",
+        "CasianB3",
+        "CasianRealReflection"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Consequently after the full word the parameter at $w^{-1}q$ is\n$$\n            \\Gamma_q\\otimes(\\delta(\\xi w)-\\delta(\\xi)).\n$$\nBy the increment rule this is exactly the value there of\n$w^{-1}\\times\\gamma$ in (4.5), whose flag is $(H,\\xi w)$.\nThe remaining scalar is $-1$ for each nonreal crossing. Its\nproduct $\\varepsilon(\\xi,w)$ is the parity sign of the number\nof nonreal root lines on which the positive choice changes\nbetween the two chambers. Indeed each simple step changes just\none line. This shows independence of the word. Thus on $F_d$\nat dimension $d$,\n$$\n         b_\\gamma(w\\Psi)=\n             \\varepsilon(\\xi,w)b_{w^{-1}\\times\\gamma}(\\Psi).\n                                                                    \\tag{25}\n$$\nEquivalently each $w S_\\gamma$ has the specified signed\nleading basis vector, with possible corrections only at strictly\nlarger split dimension. There is no need to express $w$ by\nreflections in $W(\\Lambda)$.",
+      "uses": [
+        "CountingFlagBasis",
+        "CountingFlagLabels",
+        "CountingFlagCoordinate"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

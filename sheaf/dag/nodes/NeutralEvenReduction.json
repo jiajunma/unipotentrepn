@@ -1,0 +1,68 @@
+{
+  "id": "NeutralEvenReduction",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/exceptional.md §E10",
+  "statement": "At half a dual neutral element, each factor of the integral group corresponds to an even triple, possibly zero. Its stabilizer vertices determine the neutral candidate. All augmented minors of size dim l₂+1 in (M) vanish identically.",
+  "stmt_deps": [
+    "HeckeParabolic",
+    "JosephNilpotentOrbit"
+  ],
+  "proof_deps": [
+    "JosephLeviTriple",
+    "JosephIntegralCoset"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 728,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/exceptional.md",
+      "lean/blueprint/papers/joseph/exceptional.py",
+      "papers/BMSZ_JEMS_correction.tex#L163",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=25"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local finite proof, with positive power words in the spirit of Geck and Michel, Good elements of finite Coxeter groups and representations of Iwahori-Hecke algebras. The matrices, all word tests, character constructions and equalities are specified in the linked argument and verified by the adjacent integer algorithm.",
+  "proof": [
+    {
+      "text": "Take the parameter to be half a neutral element $h$ of a triple\n$(e,h,f)$ in the dual Lie algebra. The sum of the even weight\nspaces for $h$ is the Cartan and the root spaces with integral\npairing at $h/2$, by the integral weights of a triple. It is\nreductive. Indeed these roots are closed under negation and\naddition when a sum is a root, and the root brackets and the\ncoroots in their span give its semisimple part. The rest of the\nCartan is their common kernel. The Weyl group is the integral\ngroup and the triple lies in this algebra, with zero central\nprojection by the bracket relations. In each simple factor the\ntriple may be zero. Choose simple roots making $h$ dominant.\nThe zero vertices $I$ give the stabilizer since a positive root\nvanishes just when supported on them, and a stabilizing chamber\nchange crosses only walls through the point.",
+      "uses": [
+        "JosephLeviTriple",
+        "JosephIntegralCoset"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Every nonzero simple value is 2. For if it were at least 4,\nevery root of weight 2 would avoid that vertex. The Cartan\npart of $[e,f]$ would then lie in the span of the other\nsimple coroots. But a nonzero dominant vector in an irreducible\nfactor has strictly positive coordinates on all simple coroots.\nTo see this use the positive definite Gram matrix $G$ of the\nsimple coroots. If $Gc\\ge0$, write $c=c_+-c_-$ with disjoint\nnonnegative parts. The off-diagonal signs give\n$0\\le c_-^t Gc\\le-c_-^t Gc_-$, so $c\\ge0$. A zero coordinate\nforces all adjacent coordinates to be zero, and use connectivity.\nThis proves the assertion. Thus for a given $I$ there is exactly\none candidate, with all complementary simple values 2.",
+      "uses": [
+        "JosephLeviTriple",
+        "JosephIntegralCoset"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $\\mathfrak l_d$ for the weight $d$ space in this factor,\n$k=\\dim\\mathfrak l_2$, and use an invariant nondegenerate form\n$\\kappa$. A necessary condition is that **every** $(k+1)$-minor of\n$$\n       \\mathfrak l_0\\longrightarrow\\mathfrak l_2\\oplus\\mathbf C,\n       \\qquad A\\longmapsto ([A,X],\\kappa(h,A))                 \\tag{M}\n$$\nvanish identically as a polynomial of $X\\in\\mathfrak l_2$.\nIndeed at $X=e$ the first projection is onto by the strings of\nthe adjoint triple, since every weight 2 is raised from weight 0.\nAlso\n$\\kappa(h,A)=\\kappa(f,[A,e])$ by invariance, so the last row\nis dependent. The same statements hold at each translate of $e$\nby the connected group with Lie algebra $\\mathfrak l_0$.\nThese translates contain an open set because the orbit\ndifferential is onto. Equivalently, order $k$ infinitesimal\ndirections mapping to a basis and apply their formal exponentials\nto $e$. The resulting series minus $e$ has invertible linear\npart and hence a composition inverse by successive homogeneous\ndegrees. A polynomial vanishing on this formal orbit is zero.\nThis proves the necessity, including $k=0$.",
+      "uses": [
+        "JosephLeviTriple",
+        "JosephIntegralCoset"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

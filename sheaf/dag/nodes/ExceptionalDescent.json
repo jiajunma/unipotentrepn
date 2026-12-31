@@ -1,0 +1,65 @@
+{
+  "id": "ExceptionalDescent",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/exceptional.md §E7",
+  "statement": "The five exceptional diagrams have 3,11,17,35,46 special irreducibles respectively, with that many distinct descent collections in each case.",
+  "stmt_deps": [
+    "CountingDescentTest",
+    "LusztigSpecialType"
+  ],
+  "proof_deps": [
+    "ExceptionalGenericOrders",
+    "ExceptionalOrdinary",
+    "CountingSignTest",
+    "HeckeGenericDegree"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 731,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/exceptional.md",
+      "lean/blueprint/papers/joseph/exceptional.py",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=27"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local finite proof, with positive power words in the spirit of Geck and Michel, Good elements of finite Coxeter groups and representations of Iwahori-Hecke algebras. The matrices, all word tests, character constructions and equalities are specified in the linked argument and verified by the adjacent integer algorithm.",
+  "proof": [
+    {
+      "text": "Calculate symmetric characters $h_j$ from\n$$\n      h_0=1,\\qquad h_j=\\sum_{i=1}^{\\min(j,r)}\n                             (-1)^{i-1}e_i h_{j-i}\n$$\nwhere $e_i$ are the exterior powers of the reflection\nrepresentation from E2. The generating series is the\ninverse of the alternating exterior series by diagonalizing\neach group element. Take character inner products in\nincreasing order through $N$, requiring a positive\noccurrence for every irreducible. Thus we have the\nactual first degrees $b_E$. Retain precisely $b_E=a_{\\rm L}(E)$\nby U5.\n\nProcess **all** subsets $I$ of simple vertices in\ndecreasing cardinality. For each $E$ form\n$$\n     n_I(E)=\\sum_{j\\ \\text{class of }W_I}\n             \\frac{\\det(w_j)\\chi_E(w_j)}{z_j^{W_I}}\n                         -\\sum_{S\\supsetneq I} n_S(E).\n$$\nUse the class maps of E2 and the integral sizes of E1.\nThe first term is the sign multiplicity by averaging.\nFor the full set it is simply the indicator of the sign\ncharacter. The empty parabolic has one class. Check\nnonnegativity and total $\\dim E$. By B1 the collection\nof indices with $n_I(E)>0$ is exactly $\\tau_E$.\nTake the number of distinct collections among the\nretained rows. The full finite evaluations of E1–E7 are",
+      "uses": [
+        "ExceptionalGenericOrders",
+        "ExceptionalOrdinary",
+        "CountingSignTest",
+        "HeckeGenericDegree"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "| Diagram | Order | $N$ | Classes and recovered rows | Classes using E4 | Special rows | Distinct collections |\n|---|---:|---:|---:|---:|---:|---:|\n| $G_2$ | 12 | 6 | 6 | 3 | 3 | 3 |\n| $F_4$ | 1152 | 24 | 25 | 9 | 11 | 11 |\n| $E_6$ | 51840 | 36 | 25 | 5 | 17 | 17 |\n| $E_7$ | 2903040 | 63 | 60 | 12 | 35 | 35 |\n| $E_8$ | 696729600 | 120 | 112 | 30 | 46 | 46 |",
+      "uses": [
+        "ExceptionalGenericOrders",
+        "ExceptionalOrdinary",
+        "CountingSignTest",
+        "HeckeGenericDegree"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

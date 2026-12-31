@@ -1,0 +1,63 @@
+{
+  "id": "CountingTheorem423",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/tensor.md and the tensor chapter",
+  "statement": "C-4.23. Assuming the weak dual tuple, every constituent of V(C) belongs to the family of σ_C, in particular with the four indicated factors excluded.",
+  "stmt_deps": [
+    "CountingWeakDual"
+  ],
+  "proof_deps": [
+    "CountingProposition410",
+    "CountingProposition417",
+    "CountingLemma421",
+    "CountingProposition338",
+    "CountingProposition321",
+    "CountingProposition322",
+    "JosephFiniteBlocks",
+    "CountingCellPaths"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§4.1–4.4. Work on admissible finitely generated pairs with the full compact group and all covering actions, any permitted ι and weight group Qι. Use H for the integral Coxeter group, restricting to one root-lattice coset as needed.",
+    "issue": 745,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/tensor.md",
+      "lean/blueprint/src/chapters/written_cells.tex",
+      "papers/BMSZ_annihilator_varieties.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=37"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The fixed-degree tensor argument of written_cells.tex, with its application to the actual simple pairs and the comparisons of tensor.md.",
+  "proof": [
+    {
+      "text": "For completeness we derive C-4.23 using this duality\nwithout (6). The real cell module is a subquotient\nof the real cutoff at $D$. By C-4.10 the latter\nembeds in copies of the two-sided span of $D$, so\nevery constituent $E$ belongs to a double cell in\nthat span. Indeed filter it by whole double cells\nand apply X3. In the order of C-3.20 this says\n$\\sigma_D\\le_{LR} E$. Apply the same argument on\nthe dual tuple to obtain\n$\\sigma_{D^*}\\le_{LR}E\\otimes\\varepsilon$.\nThe sign reversal in C-3.21 gives\n$$\n          \\sigma_D\\le_{LR} E\\le_{LR}\n                            \\sigma_{D^*}\\otimes\\varepsilon .\n$$\nBy V7 on both tuples and the preceding complementary\ntests, $D^*$ has exactly the dual collection of $D$.\nC-3.38 therefore identifies the family of the right\nendpoint with that of the left endpoint. The two\nbounds give $E\\approx\\sigma_D$. This proves the\ntheorem with the stated four exclusions, and the\ncalculation itself permits those factors. The only\nhypothesis about a second group here is the actual\nweak-dual datum. For C-4.24 use V4 directly.",
+      "uses": [
+        "CountingProposition410",
+        "CountingProposition417",
+        "CountingLemma421",
+        "CountingProposition338",
+        "CountingProposition321",
+        "CountingProposition322",
+        "JosephFiniteBlocks",
+        "CountingCellPaths"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

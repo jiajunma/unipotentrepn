@@ -1,0 +1,63 @@
+{
+  "id": "SommersPrefixCharacters",
+  "kind": "statement",
+  "source": "Sommers https://arxiv.org/pdf/math/0104162 §§2–5 and lean/blueprint/papers/sommers/kernel.md §K5",
+  "statement": "The characters satisfying (13) on the actual component group are exactly the span of p_d for the selected heights. The common determinant and the center act as specified in K5.",
+  "stmt_deps": [
+    "SommersCanonicalQuotient"
+  ],
+  "proof_deps": [
+    "SommersBalancedPairs",
+    "SommersComponents",
+    "SommersOrdinaryCorrespondence",
+    "SommersFullFlags",
+    "SommersLocalTypes"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra. Use the actual Sp or SO component group before killing central elements.",
+    "issue": 843,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/sommers/kernel.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local proof of the good-parity cases of Sommers §5, https://arxiv.org/pdf/math/0104162, by restriction and comparison of prefix sums. Symbol convention adapted from Shoji §§3.3–3.8, https://arxiv.org/abs/math/0611415.",
+  "proof": [
+    {
+      "text": "For a positive length $d$ write $h_d$ for the number\nof lengths at least $d$, with multiplicities. On the\ncomponent group in P2 define the prefix characters\n$$\n               p_d(X)=(-1)^{\\#\\{l\\in X:l\\ge d\\}} .\n$$\nCall $d$ selected when $h_d$ is odd in B or even\nin C,D. We claim that the characters in (13) are\nexactly the span, under multiplication, of the\n$p_d$ for selected $d$.\n\nOn the full group the character bits are constant\non each run of equal lengths. By K4 they must also\nagree across the two positions in each indicated\npair, since the original colors there are opposite.\nA change at the beginning of a run of length value\n$d$ occurs after $M-h_d$ positions. In orthogonal\ntype the change is therefore permitted only at\nan even cut, precisely the selected heights since\n$M$ has the dimension parity. In C the cut must\nbe odd, again precisely the selected heights since\n$M$ is odd. In C the preceding zero block has bit\nzero. In D start with implicit bit zero before\nthe first position. The initial cut in D is even.\nIn B the first cut is also even, and the very\nlast unpaired position has to have bit zero.\nThese are all the constraints, by the converse\nof K4. A change at such a cut multiplies the\ncharacter by $p_d$, since it affects exactly\nthe subsequent positive lengths. This proves\none inclusion, including a possible change on\nthe first positive row.",
+      "uses": [
+        "SommersBalancedPairs",
+        "SommersComponents",
+        "SommersOrdinaryCorrespondence",
+        "SommersFullFlags",
+        "SommersLocalTypes"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the reverse inclusion take any product of\nthese prefixes. In C and D the resulting bits\ngive the required pairs directly, with the\npinned zero in C. In B, if the last bit is one,\nadd the determinant bit at every positive length.\nThis preserves all the pair conditions and makes\nthe last bit zero. The determinant character\nrestricts trivially on the even subsets of P2.\nThus the same character of the actual group\nhas a balanced representative passing K4, and\nby G2–K3 it occurs. This handles the fact that\nindividual sign changes in orthogonal type need\nnot belong to the special orthogonal group.\nThe trivial component group and the empty\nlist are included. On the scalar $-1$ in C,D\nthe selected exponents are $h_d\\bmod 2=0$ by\nP2. In B this scalar is outside the special\northogonal group. In the torus case every\nscalar in the center acts trivially on flags.\nIn particular the construction requires no\npassage to adjoint components.",
+      "uses": [
+        "SommersBalancedPairs",
+        "SommersComponents",
+        "SommersOrdinaryCorrespondence",
+        "SommersFullFlags",
+        "SommersLocalTypes"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "Only other uses of canonical quotient. No theorem for the nilpotent component group or its Springer kernel was identified."
+      }
+    ]
+  }
+}
