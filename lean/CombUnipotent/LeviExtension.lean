@@ -1878,3 +1878,4 @@ import CombUnipotent.LeviExtension.PencilBranchLift
 import CombUnipotent.LeviExtension.PencilBranchIdentity
 import CombUnipotent.LeviExtension.PencilBranchConjugate
 import CombUnipotent.LeviExtension.PencilBranchFixed
+import CombUnipotent.LeviExtension.PencilLimitLift
