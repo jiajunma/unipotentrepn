@@ -1150,3 +1150,7 @@ import CombUnipotent.LeviExtension.RegularPathTime
 import CombUnipotent.LeviExtension.RegularPathSpecialize
 import CombUnipotent.LeviExtension.RegularPathZero
 import CombUnipotent.LeviExtension.RegularPathTransfer
+import CombUnipotent.LeviExtension.RegularPathEntry
+import CombUnipotent.LeviExtension.RegularPathValue
+import CombUnipotent.LeviExtension.RegularPathAction
+import CombUnipotent.LeviExtension.RegularPathEquation
