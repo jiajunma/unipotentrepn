@@ -1996,3 +1996,6 @@ import CombUnipotent.LeviExtension.PuncturedEquationZero
 import CombUnipotent.LeviExtension.PuncturedEquationImage
 import CombUnipotent.LeviExtension.PuncturedEquationFixed
 import CombUnipotent.LeviExtension.PuncturedEquationShift
+import CombUnipotent.LeviExtension.ParameterRegularInjective
+import CombUnipotent.LeviExtension.ParameterRegularTensor
+import CombUnipotent.LeviExtension.ParameterRegularTransfer
