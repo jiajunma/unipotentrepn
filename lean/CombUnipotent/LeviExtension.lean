@@ -1264,3 +1264,8 @@ import CombUnipotent.LeviExtension.OrbitChartMap
 import CombUnipotent.LeviExtension.OrbitChartEntryMap
 import CombUnipotent.LeviExtension.OrbitChartLift
 import CombUnipotent.LeviExtension.OrbitChartParameter
+import CombUnipotent.LeviExtension.OrbitChartCoordinates
+import CombUnipotent.LeviExtension.OrbitChartVariables
+import CombUnipotent.LeviExtension.OrbitChartTime
+import CombUnipotent.LeviExtension.OrbitChartOrbit
+import CombUnipotent.LeviExtension.OrbitChartAdd
