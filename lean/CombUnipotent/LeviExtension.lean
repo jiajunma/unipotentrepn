@@ -2038,3 +2038,5 @@ import CombUnipotent.LeviExtension.ChartParameterExtend
 import CombUnipotent.LeviExtension.ChartParameterImage
 import CombUnipotent.LeviExtension.ChartParameterShifted
 import CombUnipotent.LeviExtension.ChartParameterEquations
+import CombUnipotent.LeviExtension.ChartParameterEntry
+import CombUnipotent.LeviExtension.ChartParameterFormula
