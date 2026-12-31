@@ -1710,3 +1710,4 @@ import CombUnipotent.LeviExtension.PencilWittEvaluation
 import CombUnipotent.LeviExtension.PencilWittSource
 import CombUnipotent.LeviExtension.PencilWittTarget
 import CombUnipotent.LeviExtension.PencilWittMatrix
+import CombUnipotent.LeviExtension.PencilWittFormula
