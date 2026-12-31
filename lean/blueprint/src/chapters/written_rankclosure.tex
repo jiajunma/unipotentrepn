@@ -450,11 +450,221 @@ stable ideal its sum and product with the other
 conjugate belong to the invariant kernel. Both
 scalar values must be zero.
 
+\paragraph{Applying the proved trace formula on the stable core.}
+Let $n$ be the matrix size here, $l$ the integer
+list of chapter 8 and $J_0$ the core just used.
+The \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:jams_character}{stable ideal predicate}
+requires properness, containment of the invariant
+kernel, and stability under every indicated adjoint
+automorphism. Intersection preserves the first
+two properties since the original ideal is proper
+and each kernel element is fixed by every automorphism
+in question. Left composition permutes all translates,
+giving the third. Use this $J_0$ throughout the
+calculation. In particular in even orthogonal type
+we impose no choice between the two possible
+extensions through the full center on $J_0$.
+
+Use the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:st_trace_full}{normalized trace}
+$\tau$ with $\tau(1)=1$ and $\tau(uv)=\tau(vu)$.
+In type A the list has $n$ entries including the
+central coordinate information. In particular for
+a quaternionic linear group of rank $s$ take $n=2s$.
+In the skew cases the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:jc_sign}{size condition}
+is orthogonal, or symplectic with $n$ even.
+The list has $\lfloor n/2\rfloor$ entries, since
+opposite weights pair and an unpaired zero in odd
+size is omitted. The \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:st_list_trace}{list formulas}
+use $\lambda(H)=\sum_i (l_i/2)H_{ii}$ over the
+listed positions. In the skew case this is the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:jn_form}{neutral functional}. The subtraction
+of $\rho$ takes place in the highest weight of the
+Verma presentation, so the Weyl numerator uses
+$\lambda$ without any further subtraction.
+
+The \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:st_trace_fixed}{vanishing theorem}
+gives $\tau(u)=0$ for $u\in J_0$ with exactly
+these size and list tests. Apply the corresponding
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:st_list_trace}{trace identity for a list}
+with the same $J_0$. We give the conversion of
+its conclusion to the series used below. Set
+\[
+ M_j(\nu,H)=\sum_{w\in W}\det(w)\big((w\nu)(H)\big)^j,
+ \qquad C(\nu)=\prod_{\alpha>0}\nu(\alpha^\vee).
+\]
+These are the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:st_weyl_moment}{alternating moment}
+and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:st_weyl_difference}{coroot product} for
+the diagonal flag. A simple reflection has
+determinant $-1$, so its product sign is the
+one in the moment. Coroot scaling multiplies
+the product in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z3}{Z3} by one fixed nonzero factor,
+which cancels in the quotient.
+
+For an indeterminate $T$, let $a$ count the positive
+coroots on which $\lambda$ vanishes and write
+$C(\lambda+T\rho)=T^a R(T)$. The
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:st_weight_lines}{polynomials on this line}
+have $R(0)\ne0$, since each zero factor was
+replaced by $\rho(\alpha^\vee)\ne0$ and each
+other constant term was nonzero. At every $j\ge0$
+the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:st_diagonal_alternant}{coefficient identity}
+is
+\[
+ \sum_{i=0}^j \binom{j}{i}
+ M_{j-i}(\rho,H)\,\tau(H^i)
+ =\frac{C(\rho)}{R(0)}
+     [T^a] M_j(\lambda+T\rho,H) .                         \tag{NR8t}
+\]
+In $M_j(\lambda+T\rho,H)$ the coefficients below
+order $a$ vanish. Indeed on multiplying
+the identity for a regular variable parameter by
+its coroot product, both sides are polynomial on
+the line by the word filtration. All but finitely
+many points are regular. Comparison of coefficients
+below $a$ and at $a$ gives both assertions, even
+if the coefficient at $a$ also vanishes.
+
+Divide (NR8t) by $j!$ and sum after multiplication
+by $s^j$. The left side is
+$A_\rho(sH)\sum_i\tau(H^i)s^i/i!$, since
+$\binom{j}{i}/j!=1/(i!(j-i)!)$. Coefficients are
+polynomials in $H$, so equality on complex points
+gives the formal identity in all diagonal variables.
+The line limit agrees with polynomial division in
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z3}{Z3}. Each moment as a polynomial in $\nu$ changes
+sign across each reflecting wall, so the distinct
+linear factors of $C$ divide it, and hence their
+product does. On the line the constant term of
+the quotient is exactly the extracted coefficient
+divided by $R(0)$. In particular
+the coefficient at $T^a$ of the numerator is
+taken before any division at the singular point.
+For an empty positive system
+use $a=0$, $C=R=1$ and the one Weyl term. In
+particular the calculation includes the empty
+matrix and the orthogonal plane.
+
+
+\paragraph{Extracting the confluent rows on that very line.}
+We verify why the direction $\rho$ in (NR8t)
+works for the determinants in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z4}{Z4}. Reorder the
+parameters, and, in skew type, change signs to
+make the base magnitudes nonnegative. Apply the
+same signed permutation to the increments $\rho$,
+calling the new increments $v_i$. A sign change
+in even orthogonal type can change the relative
+sign of the two determinants, so retain both
+terms with that sign. All other changes are by
+common nonzero factors. For two equal base entries
+in type A or two equal positive base magnitudes
+in skew type we have $v_i\ne v_j$, by regularity
+of the original direction on the corresponding
+root. At zero in skew type $v_i^2\ne v_j^2$ for
+every distinct pair, by the two roots. Each $v_i$
+there is also nonzero in types $B,C$ by the
+single-coordinate roots.
+
+For a block of $b$ equal values $r$ in type A
+or equal positive magnitudes in skew type, Taylor
+expand the row function at $r$. In the multilinear
+determinant any equal orders in this block give
+identical derivative rows. The minimum possible
+sum of orders is $\binom b2$. At precisely that
+sum the coefficient on the derivative rows in
+increasing order is
+\[
+        \det(v_i^k)_{i,\,0\le k<b}
+                   \bigg/\prod_{k=0}^{b-1}k! .
+\]
+It is nonzero and is the same for the two functions
+in even orthogonal type. There is one vanishing
+positive coroot per pair in this block.
+
+At $z$ zero coordinates in types $B,C$ the
+first possible orders are $1,3,\ldots,2z-1$.
+Their sum $z^2$ counts the two vanishing roots
+per pair and the single one per coordinate.
+The coefficient uses the Vandermonde in $v_i^2$
+times $\prod_i v_i$, divided by the factorials.
+In type $D$ the even orders $0,2,\ldots,2z-2$
+sum to $z(z-1)$, again the number of vanishing
+positive coroots. Only the Vandermonde in the
+squares occurs besides the factorials, so a
+zero increment is harmless. The odd determinant
+has minimum order at least $z^2$ and contributes
+nothing at the required order when $z>0$.
+
+Summing these minima gives exactly $a$.
+All cross-block factors in $R(0)$ are units.
+Consequently extraction in (NR8t) leaves precisely
+the derivative rows in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z4}{Z4} up to nonzero
+constants. This argument holds coefficientwise
+in the diagonal variables. It does not presume
+that a resulting determinant is nonzero at a
+particular diagonal, or that the two terms in
+type $D$ cannot cancel. The phase test in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#L1}{L1}
+establishes the required nonvanishing separately.
+
+\paragraph{The basis used for the finite tests.}
+Here is how to supply the ordinary Verma basis
+in the proof of (NR8t) without making any extra
+assumption on the groups. In the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:st_weyl_supported}{support calculation}
+for a regular parameter $\nu$, the Verma objects
+have a cyclic vector and its exact relation
+ideal. Use the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:av_verma_pbw}{ordered negative words}
+for these two hypotheses. The
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:av_verma_eigen}{weight of a basis vector}
+of exponents $m$ is
+$\nu-\rho-\sum_{\alpha>0}m_\alpha\alpha$.
+A direction strictly positive on the positive
+roots bounds the total of the exponents giving
+a fixed weight. Hence its multiplicity is finite
+and is exactly the corresponding partition count.
+This also holds for the empty word.
+
+Applying each difference $1-e^{-\alpha}$ cancels
+the terms with $m_\alpha>0$ against the translate
+of all terms, as in the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:av_partitions}{partition formula}. Thus
+the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:av_verma_profile}{profile of these words},
+shifted by $\rho$ and multiplied by the denominator
+differences, is the point mass at $\nu$. The
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:av_weight_layer}{weight dimension formula}
+passes this to the sum of the characters in a
+Verma series. Weight projection is exact here
+because any vector has finite weight support and
+a polynomial in a separating diagonal element
+picks out any one of its components.
+
+For a test weight outside $W\nu$, evaluating this
+difference at that weight kills every Verma class
+from the regular block. In the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:av_lift}{triangular elimination} the class
+at each orbit label consists of its own simple
+class once and terms at strictly higher indices
+for the triangular order. Descending induction in
+this finite set shows the same vanishing on all
+the simple classes. For this calculation one may
+apply the basis theorem directly each time a word
+basis is needed. In the existing proof the local
+record for this basis has just that theorem as its
+one field. There is no additional basis hypothesis
+on (NR8t).
+
+\paragraph{From the coefficients to the order bound.}
 Use the finite highest weight tests of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z2}{Z2},
 the interpolated trace identity \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z3}{Z3} and division
 before specialization in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z4}{Z4}. With $N_+$ positive
 roots the denominator vanishes to order $N_+$
-on a general line at a root-trivial phase. By
+on a general line at a root-trivial phase.
+Indeed the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:st_first_denominator}{first nonzero moment}
+at $\rho$ is in degree $N_+$ and equals
+$N_+!\prod_{\alpha>0}\alpha(H)$ there, as follows
+by taking one linear term from each denominator
+factor. At the phase the factor $e^\rho$ acquires
+a nonzero constant, and the arguments of the
+root exponentials have unchanged phase. By
 \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Q1}{Q1}--\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Q3}{Q3} translations of the polynomial variable
 and such phases of the exponential variable
 commute with the word equations in the rational
