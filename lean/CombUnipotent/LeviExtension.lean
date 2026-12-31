@@ -1448,3 +1448,6 @@ import CombUnipotent.LeviExtension.WindowFamilyTrace
 import CombUnipotent.LeviExtension.WindowWordMultiplicity
 import CombUnipotent.LeviExtension.WindowFamilyFormula
 import CombUnipotent.LeviExtension.WindowFamilyMultiplicity
+import CombUnipotent.LeviExtension.PencilTangentProduct
+import CombUnipotent.LeviExtension.PencilTangentMap
+import CombUnipotent.LeviExtension.PencilTangentTime
