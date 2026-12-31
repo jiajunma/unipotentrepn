@@ -1178,3 +1178,9 @@ import CombUnipotent.LeviExtension.PencilPathDescent
 import CombUnipotent.LeviExtension.PencilPathIdeal
 import CombUnipotent.LeviExtension.PencilPathEquations
 import CombUnipotent.LeviExtension.PencilPathLength
+import CombUnipotent.LeviExtension.FormalPointLinear
+import CombUnipotent.LeviExtension.FormalPointChart
+import CombUnipotent.LeviExtension.FormalPointVariables
+import CombUnipotent.LeviExtension.FormalPointRead
+import CombUnipotent.LeviExtension.FormalPointOrigin
+import CombUnipotent.LeviExtension.FormalPointIdentity
