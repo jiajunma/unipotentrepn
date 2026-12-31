@@ -1631,3 +1631,7 @@ import CombUnipotent.LeviExtension.PencilBlockGrading
 import CombUnipotent.LeviExtension.PencilBlockIdentity
 import CombUnipotent.LeviExtension.PencilBlockCenter
 import CombUnipotent.LeviExtension.PencilBlockModel
+import CombUnipotent.LeviExtension.PencilStringResidual
+import CombUnipotent.LeviExtension.PencilBlockEquation
+import CombUnipotent.LeviExtension.PencilBlockTrace
+import CombUnipotent.LeviExtension.PencilBlockRealization

@@ -10977,3 +10977,21 @@ vacuum coordinate and its inverse.
   \leanok
   Specialize the top-slot identity at the last index. It has sign $(-1)^{n+1}$ on an input row of length $n+2$. The two sign changes for the short quotient then cancel. Applying the column calculation gives the grading on every output vector, including the case with no residual vector.
 \end{proof}
+
+\begin{definition}[Residual lowering]
+  \label{def:levi_pencil_string_residual}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencilStringResidual}
+  \leanok
+  At length zero use the zero endomorphism. At length $m+1$ use the original lowering operator on a string with $m$ edges.
+\end{definition}
+
+\begin{lemma}[Action on all residual lengths]
+  \label{lem:levi_pencil_block_realization}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_block_equation, BMSZ.Theory.LeviExtension.Effective.pencil_block_trace, BMSZ.Theory.LeviExtension.Effective.pencil_block_realization}
+  \leanok
+  The block map carries the two-root action and the residual lowering map to $X$, including the empty residual string.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The residual operator is zero on the empty string and the old lowering map at every positive length. The formula for the image under $X$ is therefore uniform. On a zero-length residual vector the two vectors coincide because there is only one, and at a positive length the equality follows from the residual sum calculation.
+\end{proof}
