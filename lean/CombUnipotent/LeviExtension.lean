@@ -1910,3 +1910,6 @@ import CombUnipotent.LeviExtension.PencilInducedSection
 import CombUnipotent.LeviExtension.PencilInducedResidual
 import CombUnipotent.LeviExtension.PencilInducedNonzero
 import CombUnipotent.LeviExtension.PencilInducedSingular
+import CombUnipotent.LeviExtension.PencilInducedIdentity
+import CombUnipotent.LeviExtension.PencilInducedEquation
+import CombUnipotent.LeviExtension.PencilInducedWitness
