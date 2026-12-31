@@ -1249,3 +1249,7 @@ import CombUnipotent.LeviExtension.OrbitChartAction
 import CombUnipotent.LeviExtension.OrbitChartLinear
 import CombUnipotent.LeviExtension.OrbitChartInvariant
 import CombUnipotent.LeviExtension.OrbitChartSlice
+import CombUnipotent.LeviExtension.OrbitChartRegular
+import CombUnipotent.LeviExtension.OrbitChartImage
+import CombUnipotent.LeviExtension.OrbitChartDifference
+import CombUnipotent.LeviExtension.OrbitChartEntry
