@@ -1608,3 +1608,6 @@ import CombUnipotent.LeviExtension.PencilBlockEvaluation
 import CombUnipotent.LeviExtension.PencilBlockSource
 import CombUnipotent.LeviExtension.PencilBlockTarget
 import CombUnipotent.LeviExtension.PencilBlockEntry
+import CombUnipotent.LeviExtension.PencilBlockImage
+import CombUnipotent.LeviExtension.PencilBlockProjection
+import CombUnipotent.LeviExtension.PencilBlockRestrict

@@ -10889,3 +10889,14 @@ vacuum coordinate and its inverse.
   \leanok
   Write $R,L$ for the positive and negative columns and $q_j$ for the residual column in position $j$. The map $F$ adds $R(a)+L(b)$ and the finite sum of $q_j(w_j)$. Setting all inputs except one equal to zero recovers each column. In the residual case the sum reduces to the chosen index since the linear maps take zero to zero.
 \end{proof}
+
+\begin{lemma}[Recovering powers from the columns]
+  \label{lem:levi_pencil_block_restrict}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_block_image, BMSZ.Theory.LeviExtension.Effective.pencil_block_projection, BMSZ.Theory.LeviExtension.Effective.pencil_block_restrict}
+  \leanok
+  At $z\ne0$ the image of the block map contains the two leading powers on the generator. For each lower power the residual column permits descent by two steps.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the range of $F$. The two root columns are in this subspace by evaluating on the two outer factors. With $z\ne0$ we can therefore recover powers $n+1,n$ on every generator by addition and subtraction. If $k<n$, evaluate the residual column in position $n-1-k$. It gives $X^{k+2}e(u)-z^2X^ke(u)$, so membership of the higher power implies that of the lower by division by $z^2$.
+\end{proof}
