@@ -1,0 +1,63 @@
+{
+  "id": "JAMSLemma83",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/quotients.md §W3",
+  "statement": "C(N) is finite over R for every such N with either central sign or both. It is an equivariant right exact functor.",
+  "stmt_deps": [
+    "JAMSCommutativeLift"
+  ],
+  "proof_deps": [
+    "ACV1",
+    "JAMSLemma43",
+    "ACFA2",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6 and 8 on the six isometry pairs of C1, with all compact components, including the two sheets in M even in dimension zero. Use A02. Retain both central parts until the action calls for a prescribed character.",
+    "issue": 693,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/AC.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/quotients.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $R,R'$ be the two coordinate rings of the noncompact slices\nof $W,V$ and $A=\\mathbf C[X]$. The substitutions are $f^*f$\nand $ff^*$. For a finite equivariant $R'$-module $N$ put\n$$\n C(N)=(A\\otimes_{R'}N\\otimes\\zeta)_{K_V}.\n$$\nThis notation takes simultaneous differences. It agrees with\ninvariants by compact averaging on finite spans. A nonmatching\ndeck action gives zero and the matching twisted action descends.\nFiniteness of $C(N)$ over $R$ follows as in\nAC04.\nFor the contraction used there, if $f^* f=0$ the graded image\nis totally isotropic. Choose a homogeneous basis of it, lift\nthe dual basis with the required reciprocal gradings and\nsubtract half the mutual Gram matrix using the original basis.\nThis gives a graded hyperbolic summand. The map scaling the\nimage by $t$, the dual space by $t^{-1}$ and the perpendicular\nby one is in the graded isometry group. Either lift gives the\nsame action on polynomials.",
+      "uses": [
+        "ACV1",
+        "JAMSLemma43",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To spell out the finite generation, choose homogeneous positive\ninvariants generating the ideal of all such invariants in $A$.\nAveraging each expression for a homogeneous invariant and\ninducting on degree gives generation of the invariant algebra.\nAll positive homogeneous invariants vanish on $f^* f=0$ by\nthe contraction. A power of each generator belongs to the ideal\nof the pulled back target coordinates, by the Nullstellensatz.\nAveraging their coefficients puts those powers in the same\nideal in the invariant algebra. Its quotient there is finite\ndimensional by the bounded monomials. Lifting a homogeneous basis\nand inducting on degree proves module finiteness over $R$.\nFinally the $A$-span of the invariant vectors upstairs is a\nsubmodule of a finite $A$-module. Choose finitely many of those\nvectors generating that span. For an invariant vector average\nthe coefficients to obtain generation over the invariant\nalgebra. This proof allows arbitrary nilpotent layers in $N$.\n\nAll the maps respect the remaining action by covariance of the moments. Right exactness follows by tensoring a presentation and taking differences, both cokernel constructions.",
+      "uses": [
+        "ACV1",
+        "JAMSLemma43",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

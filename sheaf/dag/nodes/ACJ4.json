@@ -1,0 +1,81 @@
+{
+  "id": "ACJ4",
+  "kind": "statement",
+  "source": "AC companion regular.md#j4-two-reducedness-statements, J4",
+  "statement": "On the joint top the moving pullback scheme and the fixed target scheme are both reduced and smooth. The criterion of 8.18 holds for any smooth reduced fibre in smooth charts.",
+  "stmt_deps": [
+    "JAMSGoodDescent",
+    "JAMSCommutativeLift"
+  ],
+  "proof_deps": [
+    "ACJ3",
+    "ACJ2",
+    "ACJ1",
+    "ACG5a",
+    "ACFA2",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6 and 8 on the six isometry pairs of C1, with all compact components, including the two sheets in M even in dimension zero. Use A02. Retain both central parts until the action calls for a prescribed character. Use a regular descent, including any excess with the first two columns equal.",
+    "issue": 54,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/regular.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/regular.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use the moving-target scheme $X\\times_{\\mathfrak p_V}(\\overline{\\mathcal O'}\\cap\\mathfrak p_V)$ away from the inverse image of the target boundary. Its ring on a principal chart is a localization of $A/I'A$. For the fixed target $x_0$ use instead\n$$\n B=A/(I'A+\\mathfrak m_{x_0} A).\n$$\nAt a closed point $f_0$ of either scheme consider its local ring $D_\\infty$ with maximal ideal $\\mathfrak m$. Apply J3 to the tautological matrix over each $D_\\infty/\\mathfrak m^j$. The source minors belong to the radical orbit ideal, so their pullbacks vanish. The closed point is joint top by J1. For the fixed-target chart $x=x_0$ holds as an equation.\n\nLet a regular function on the chart vanish at every closed point. On the isometries near $1$ use Cayley parameters of skew matrices, graded when required. Composing the function with $(k,h)\\mapsto hf_0k^{-1}$ gives zero on the open complex parameter set on which the formulas are defined, using only $h$ in the fixed case. After denominators are cleared its numerator is the zero polynomial. This follows by testing along lines or by repeated univariate polynomial identity. Every isometry reducing to $1$ over a truncated ring lies in that Cayley chart, since $k+1$ is invertible and $(k-1)(k+1)^{-1}$ is skew. All the denominators are units at the specified point. By J3 the given function is zero in every truncation.",
+      "uses": [
+        "ACJ3",
+        "ACJ2",
+        "ACJ1",
+        "ACG5a",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For clarity, $\\bigcap_j\\mathfrak m^jD_\\infty=0$. Apply the intersection argument of G5.2 to this intersection as a finite ideal $F$ in the Noetherian local ring. For large $j$, $F=F\\cap\\mathfrak m^j\\subseteq\\mathfrak m F$, so Nakayama gives zero. Thus the function vanishes in every local ring at a closed point and hence everywhere. Otherwise its annihilator would lie in some maximal ideal where its germ survived. If the affine fixed fibre has no closed points, the ring is zero by the weak Nullstellensatz. This proves 8.10 and 8.11 independently of any claim that a quotient of a reduced ring stays reduced. It proves the same local result using the power minors alone.\n\nOne can also read smoothness here without a separate homogeneous-space theorem. By the dual-number case of J3 the differential of the orbit parametrization surjects onto the tangent space of the scheme, with the indicated group variables. Restrict the Cayley parameters to a linear complement of its kernel. Choose ambient linear forms dual to a basis of the tangent space. On this parameter subspace their pullbacks have invertible linear part. They give a formal inverse by solving degrees successively. In the completed local ring those forms generate the maximal ideal by Nakayama, and hence yield a surjection from the corresponding power series ring. Its composite with substitution of the Cayley parameters is an isomorphism, so the surjection is an isomorphism too. This proves smooth coordinates at each point, including on the fixed fibre.",
+      "uses": [
+        "ACJ3",
+        "ACJ2",
+        "ACJ1",
+        "ACG5a",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the general tangent criterion 8.18 one can use AC13 or the following local argument. In a smooth ambient formal chart choose $c$ functions in the fibre ideal with independent differentials, where $c$ is the codimension of the smooth reduced fibre. This choice is possible under exactness at the middle term. Complete them to a coordinate system using $m$ linear functions independent on the reduced tangent, where $m$ is the fibre dimension. By the formal inverse argument the quotient by just the $c$ functions is a series ring in the $m$ remaining variables. Its surjection to the completed reduced fibre is an isomorphism since those variables there are also local coordinates, by smoothness and independent differentials. The intermediate scheme quotient is therefore reduced with the same defining ideal locally, by exactness and separation of completion. Conversely a reduced scheme fibre has this reduced tangent space, and the linearized fibre equations are exactly the kernel of the differential. No surjectivity of that differential is assumed.",
+      "uses": [
+        "ACJ3",
+        "ACJ2",
+        "ACJ1",
+        "ACG5a",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

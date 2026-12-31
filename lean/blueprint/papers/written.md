@@ -171,6 +171,16 @@ For the [selected special group](../../../sheaf/dag/nodes/ACLA7.json)
 read the middle coefficient at the transported oriented point, separately
 on each retained branch.
 
+On the two actual projections [W1–W6](lifts/quotients.md) give
+[8.2](../../../sheaf/dag/nodes/JAMSLemma82.json), the
+[polynomial symbol map](../../../sheaf/dag/nodes/JAMSLemma84.json)
+and the [two compact-finite surjections](../../../sheaf/dag/nodes/ACV6.json).
+For [regular descent](ac/regular.md) use simultaneous lifting over
+the truncated local rings before
+[invariant evaluation](../../../sheaf/dag/nodes/JAMSLemma814.json).
+The [four losses](../../../sheaf/dag/nodes/ACV7.json) are effective in
+the full representation groups. This is the upper estimate in (10.2).
+
 The [half-neutral trace](parabolic/trace.md) proves the
 [dimension lower bound](../../../sheaf/dag/nodes/HalfNeutralDimension.json)
 for any proper ideal over the invariant character. The stable

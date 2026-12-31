@@ -1,0 +1,60 @@
+{
+  "id": "JAMSLemma82",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/quotients.md §W1",
+  "statement": "For any full nilpotent orbit bound a finite-length pair satisfies the PBW annihilator bound exactly when a power of the reduced slice ideal kills its whole symbol, for every good filtration. Its top class then vanishes exactly when its annihilator variety misses the full orbit.",
+  "stmt_deps": [
+    "ACSymbol",
+    "ACOrbitClass"
+  ],
+  "proof_deps": [
+    "NilpotentCompactMultiplicity",
+    "PairSymbolSaturation",
+    "ACB4",
+    "ACB5",
+    "ACB6",
+    "ACFA3",
+    "ACC1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6 and 8 on the six isometry pairs of C1, with all compact components, including the two sheets in M even in dimension zero. Use A02. Retain both central parts until the action calls for a prescribed character.",
+    "issue": 49,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/parabolic/linear.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/quotients.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Now apply L1 to $M$. The group $G^+$ in\nthat argument is contained in the action of the full isometry group\n$G$ and contains its connected inner action. Consequently\n$$\n S(M)\\subseteq X(M)=\\overline{G^+ S(M)},\\qquad\n \\overline{G X(M)}=\\overline{G S(M)} .\n$$\nFor a full orbit bound $\\overline{\\mathcal O}$ let $I$ be the\nideal of its intersection with the slice. The preceding equalities\ngive\n$$\n X(M)\\subseteq\\overline{\\mathcal O}\n \\ \\Longleftrightarrow\\\n S(M)\\subseteq V(I)\n \\ \\Longleftrightarrow\\\n I^b\\operatorname{gr}M=0\\quad\\text{for some }b\\ge1 .\n \\tag{W1}\n$$\nThe last step takes powers of finitely many generators in the\nannihilator and uses $1+\\sum(b_i-1)$ for their common ideal.\nOne may pull this test back to redundant trace coordinates.\nThe relations of linear dependence already kill the symbol and\nthe trace pairing is perfect on the skew algebra and on its\nCartan summands by the two orthogonal involutions. This proves\n8.2 without any regular descent hypothesis. At this bound the\ntop class vanishes just when $X(M)$ misses $\\mathcal O$. Indeed\nthe boundary is closed and full invariant, and on the slice a\nnonzero stalk has a nonzero reduced layer by Nakayama. Its\npositive fibre dimension contributes by B4–B5.",
+      "uses": [
+        "NilpotentCompactMultiplicity",
+        "PairSymbolSaturation",
+        "ACB4",
+        "ACB5",
+        "ACB6",
+        "ACFA3",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

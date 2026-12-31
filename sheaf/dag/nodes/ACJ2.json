@@ -1,0 +1,54 @@
+{
+  "id": "ACJ2",
+  "kind": "statement",
+  "source": "AC companion regular.md#j2-proving-a-rank-bound-over-a-ring-with-nilpotents, J2",
+  "statement": "At each joint top, over a local complex algebra with nilpotent maximal ideal, the source power minor equations force split ranks for f and for all powers of its first moment.",
+  "stmt_deps": [
+    "JAMSGoodDescent",
+    "JAMSCommutativeLift"
+  ],
+  "proof_deps": [
+    "ACJ1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6 and 8 on the six isometry pairs of C1, with all compact components, including the two sheets in M even in dimension zero. Use A02. Retain both central parts until the action calls for a prescribed character. Use a regular descent, including any excess with the first two columns equal.",
+    "issue": 362,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/regular.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/regular.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Fix a joint point $f_0$ over a target top point $x_0$, and $y_0=f_0f_0^*$. Work over a commutative local $\\mathbf C$-algebra $D$ with residue field $\\mathbf C$ and nilpotent maximal ideal $\\mathfrak n$. Suppose $f$ reduces to $f_0$ and the $(r_{j+1}+1)$-minors of $y^j$ vanish in $D$ for **all** $j\\ge1$. These are equations, stronger than the corresponding bounds on the closed point. We will show\n$$\n \\operatorname{rank}_D f=r,\\qquad\n \\operatorname{rank}_D x^j=r_j\\quad(j\\ge1)\n \\tag{J2}\n$$\nin the sense of a split matrix equivalent to $\\operatorname{diag}(1,\\ldots,1,0,\\ldots,0)$.\n\nHere is the matrix rule. If a square block of size $t$ is invertible and all $(t+1)$-minors vanish, row and column elimination leave only this invertible block. Indeed each entry of the complementary Schur block times the invertible determinant is one of the given minors. This includes $t=0$ with determinant one. Kernels and images of such a matrix are free direct summands and commute with reduction. The same argument on grading blocks applies when a homogeneous matrix has split rank. Alternatively take the grading projections on its kernel and image. Each direct summand of a finite free module over $D$ is free, by lifting bases of it and of its complement modulo $\\mathfrak n$ and testing the determinant.",
+      "uses": [
+        "ACJ1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $d=0$ a full-size minor of $f$ is a unit and the first equality of (J2) follows. Suppose $d>0$. Decompose $V=U\\perp D_0$ at the original point, $U=\\operatorname{im} f_0$, and write $f=(u,v)$ in these two rows. Then $u:W_D\\to U_D$ is onto with a right inverse, and $u^*$ is split injective. In the block matrix\n$$\n y=\\begin{pmatrix}u u^*&u v^*\\\\ v u^*&v v^*\\end{pmatrix}\n$$\nthe block $P=u u^*$ has split rank $r_2$. It has such a minor at the closed point and larger minors vanish by hypothesis. Its kernel therefore has rank $r-r_2=N-r$. The restriction\n$$\n u^*:\\ker P\\longrightarrow \\ker u\n$$\nis an isomorphism. It is injective modulo $\\mathfrak n$ between spaces of the same dimension, and both sides are free of the same rank. Next $v u^*$ kills $\\ker P$. Indeed every row of $v u^*$ lies in the row span of $P$ by applying the elimination rule to the **first block column** of $y$ with the pivot minor of $P$. Consequently $v$ kills $\\ker u$. Write $v=\\ell u$ by a right inverse of $u$. Thus $f$ is a split surjection followed by the graph embedding of $\\ell$. This is the missing deduction of the rank of $f$ over a nonreduced base.\n\nIn both cases its image has nondegenerate form since the Gram matrix is invertible modulo $\\mathfrak n$. The identity $x=f^*f$ gives $\\ker f=\\ker x$ and the rank $r$ for $x$. For higher powers use $x^{j+1}=f^*y^j f$. All oversized minors vanish by expansion of minors of a product, and the required lower minors are units by reduction. This proves (J2), with eventual nilpotence as an equation in $D$.",
+      "uses": [
+        "ACJ1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

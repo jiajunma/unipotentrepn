@@ -1,0 +1,60 @@
+{
+  "id": "ACV4",
+  "kind": "statement",
+  "source": "AC companion passage.md#v4-the-two-actions-and-the-principal-symbols, V4",
+  "statement": "The prescribed compact characters and action are as in (V4), and the infinitesimal action on the polynomial image has symbols tr(A f*f) and −tr(Bff*) for target and source, respectively.",
+  "stmt_deps": [
+    "JAMSAlgebraicLift"
+  ],
+  "proof_deps": [
+    "ACV3",
+    "JAMSOscillator",
+    "ACV2"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6 and 8 on the six isometry pairs of C1, with all compact components, including the two sheets in M even in dimension zero. Use A02. Retain both central parts until the action calls for a prescribed character.",
+    "issue": 264,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/quotients.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/passage.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "The compact action on polynomials is\n$$\n  (kP)(z)=\\zeta(k)P(k^{-1}z),\n$$\nwhere $k$ denotes a pair and the argument uses the joint linear action. It transports under V3 by the vacuum equation and the covariance of the creation operators. Write $(p_+,p_-)$ and $(q_+,q_-)$ for the grading dimensions of $W$ and $V$ respectively, and $\\det_+$ for determinant on the positive grading space of the indicated factor. The exact square equations on **all** components are\n$$\n \\zeta(k,1)^2=\\det_+(k)^{q_- -q_+},\\qquad\n \\zeta(1,h)^2=\\det_+(h)^{p_+-p_-}.\n \\tag{V4}\n$$\nUse the characters themselves from the prescribed covers, including triviality on the orthogonal factors and the genuine root on $M$. Equations (V4) determine the derivatives at $1$. They need not determine the character on components. For example a reflection of a positive orthogonal line paired with a symplectic plane acts by $-1$ on the one-dimensional $X$ and fixes the vacuum. Its vacuum square is $1$. Thus identifying that square with $\\det_X^{-1}$ on the whole group would fail.",
+      "uses": [
+        "ACV3",
+        "JAMSOscillator",
+        "ACV2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the pair Lie direction $(A,B)$ take $Tz=Bz-zA$. The actual derived action equals $Q(T)$ on the image in V3. To see this directly, differentiate the joint covariance with the Heisenberg action, using V2 and the smooth representation of Lemma 6.2. The difference $D_{A,B}-Q(T)$ commutes with all Heisenberg operators on the Schwartz space. Hence it maps $v_0$ to a vector killed by $X$, a scalar multiple of $v_0$. On the whole polynomial image it acts by this same scalar, denoted by $\\lambda(A,B)$. This is a linear functional invariant under the compact pair by covariance. On a noncompact direction in either group, conjugation by the lift of its $L$ negates the direction and leaves the other group fixed. Such a lift exists since $L$ commutes with $J$ and preserves the form. Hence $\\lambda=0$ on both noncompact summands.\n\nThe compact derivative has been computed by normal ordering in W2. In polynomial degree the change from $Q(T)$ is $+2,0$ or $-2$. Its degree $+2$ term is multiplication by\n$$\n \\frac{(2c\\eta)^2}{4i}\n       \\sum_j\\Omega(z,T e_j)\\Omega(z,e^j)\n   =-\\eta\\,\\Omega(z,Tz)\n   =\\operatorname{tr}(A z^*z)-\\operatorname{tr}(Bzz^*).\n$$\nHere $\\sum_j\\Omega(z,e^j)e_j=-z$. This verifies **both signs** in the weighted quotient. The source symbol becomes positive on moving it to the other side of the source tensor relation. Using a negative target vacuum exponent and retaining the source exponent in A02 are consistent with this same normalization.",
+      "uses": [
+        "ACV3",
+        "JAMSOscillator",
+        "ACV2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

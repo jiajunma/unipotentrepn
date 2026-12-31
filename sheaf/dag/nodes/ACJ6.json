@@ -1,0 +1,60 @@
+{
+  "id": "ACJ6",
+  "kind": "statement",
+  "source": "AC companion regular.md#j6-the-two-kernels-of-the-upper-bound, J6",
+  "statement": "JAMS 8.8 and 8.17. For every regular descent the lift is bounded and the algebraic cycle lies below the predicted class. Its loss is the sum of the layer kernels in (J6) and the kernel of (W4).",
+  "stmt_deps": [
+    "JAMSGoodDescent",
+    "JAMSCommutativeLift",
+    "JAMSAlgebraicLift"
+  ],
+  "proof_deps": [
+    "ACJ6c",
+    "ACJ1",
+    "JAMSLemma85",
+    "JAMSLemma84",
+    "JAMSLemma82",
+    "ACB4",
+    "ACB6"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6 and 8 on the six isometry pairs of C1, with all compact components, including the two sheets in M even in dimension zero. Use A02. Retain both central parts until the action calls for a prescribed character. Use a regular descent, including any excess with the first two columns equal.",
+    "issue": 362,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/regular.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/regular.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use J1 in W5 and W1 for the bound and apply (J6) to the source symbol.\n\nFor $M=\\operatorname{gr}E$ let $D$ be the kernel of $C(M)\\twoheadrightarrow\\operatorname{gr}A(E)$ in (W4). Replace the first term on the right by\n$\\operatorname{AC}_{\\mathcal O}(A(E))+\\operatorname{AC}_{\\mathcal O}(D)$.\nThis proves the cycle inequality of 8.17 because every kernel contributes an effective class. \n\nThis works with any good source filtration by B6.",
+      "uses": [
+        "ACJ6c",
+        "ACJ1",
+        "JAMSLemma85",
+        "JAMSLemma84",
+        "JAMSLemma82",
+        "ACB4",
+        "ACB6"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

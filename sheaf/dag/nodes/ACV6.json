@@ -1,0 +1,103 @@
+{
+  "id": "ACV6",
+  "kind": "statement",
+  "source": "AC companion passage.md#v6-the-analytic-projections, V6",
+  "statement": "The two pure tensor maps (V6) are pair surjections on the compact-finite vectors of these actual Hausdorff quotients. Thus each pair has finite length.",
+  "stmt_deps": [
+    "JAMSSmoothLifts"
+  ],
+  "proof_deps": [
+    "ACV1",
+    "ACV2",
+    "ACV3",
+    "ACV4",
+    "ACV5",
+    "JAMSLemma84",
+    "JAMSOscillator",
+    "ACCFM1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6 and 8 on the six isometry pairs of C1, with all compact components, including the two sheets in M even in dimension zero. Use A02. Retain both central parts until the action calls for a prescribed character. In a smooth assertion start with the given smooth Fréchet modules with continuous derivatives and finite-length compact-finite pairs. Take Hausdorff quotients. Use an integral quotient only with its continuous invariant pairing.",
+    "issue": 342,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/quotients.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/passage.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Differentiation in a Hausdorff quotient\nhere can also be seen directly. The derivatives on the\nSchwartz and given smooth factors are continuous. The product\nrule extends to the completed projective tensor product since\non compact parameter sets the operators and every prescribed\nfinite list of derivatives are equicontinuous. The integral\nTaylor formula on pure tensors passes by density, hence yields\nthe derivatives there. Closed invariant subspaces are stable\nunder these derivatives by taking difference quotients, and\nthe same Taylor formula passes to the quotient.\n\nLet $\\phi:\\mathcal P\\to\\omega$ be the embedding of V3. Put\n$$\n S=(\\omega\\widehat\\otimes E^\\infty)_{G'_{\\mathbf R}},\n \\qquad I=(\\omega\\widehat\\otimes E^\\infty)/\\ker B_{\\rm int}\n$$\nfor the Hausdorff full quotient and, when defined, the left radical quotient of the matrix integral. Use the completed projective tensor product. The first definition divides by the **closed** span of source differences. Write $S_0,I_0$ for compact-finite vectors. The actual maps in #342 and #343 are\n$$\n A(E)\\longrightarrow S_0\\longrightarrow I_0,\\qquad\n [P,v]\\longmapsto [\\phi(P)\\otimes v]\\longmapsto\n [\\phi(P)\\otimes v]_{\\rm int}.\n \\tag{V6}\n$$",
+      "uses": [
+        "ACV1",
+        "ACV2",
+        "ACV3",
+        "ACV4",
+        "ACV5",
+        "JAMSLemma84",
+        "JAMSOscillator",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "**First map.** The real compact differences vanish by definition. Differentiating the real source differences in the smooth quotient kills the infinitesimal relations by V2–V4. The derivative on a pure tensor follows from the continuous bilinear map into the completion, expanding the difference of the two factors. Thus V5 proves well-definedness. Every image is compact-finite by V4. The map intertwines the real target compact action and all target derivatives on pure tensors by the same computation. It intertwines the algebraic extensions by V1.",
+      "uses": [
+        "ACV1",
+        "ACV2",
+        "ACV3",
+        "ACV4",
+        "ACV5",
+        "JAMSLemma84",
+        "JAMSOscillator",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Its image is dense in $S$ by V1, V3, density of finite sums of pure tensors in the completion and continuity of the quotient. Density alone is not surjectivity. For each irreducible compact type $\\tau$, apply the character projector of C2, a continuous map by compact equicontinuity. Its value on any vector belongs to a finite-dimensional orbit by translation of the character and is of type $\\tau$ by orthogonality on that orbit. To justify the type assertion without presupposing a finite orbit of the original vector, first apply the projector to the dense compact-finite subspace. Orthogonality there proves idempotence on the dense set, hence everywhere. Apply this idempotence on the finite orbit of the projected vector. On the image of $A(E)$ the projection is the algebraic compact projector. Hence the projection of the dense image is finite dimensional by V5, so closed in the Hausdorff space $S$. It equals the whole projected subspace of $S$. Each compact-finite vector lies in a finite sum of these spaces by complete reducibility in its own finite span. This proves surjectivity onto precisely $S_0$.",
+      "uses": [
+        "ACV1",
+        "ACV2",
+        "ACV3",
+        "ACV4",
+        "ACV5",
+        "JAMSLemma84",
+        "JAMSOscillator",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "**Second map.** For pure tensors the integral is\n$$\n B_{\\rm int}(u\\otimes x,u'\\otimes x')\n =\\int_{G'_{\\mathbf R}}\n   \\langle\\omega(1,g)u,u'\\rangle\\,\n   \\langle\\pi'(g)x,x'\\rangle\\,dg .\n$$\nHere $u'$ and $x'$ are vectors of the given smooth duals. Right translation of the integration variable kills every left source difference. Continuity on the completed products kills their closure. Hence the projection $S\\to I$ is well-defined, continuous and onto. Target equivariance follows from the commuting actions and invariance of the oscillator pairing. Restriction to compact-finite vectors stays onto. Given one target type lift its vector arbitrarily and then project to that type in $S$. Add finitely many such lifts. Compatibility with the derived actions follows by differentiation and the compact comparison by V1. The same proof shows exactness on compact-finite vectors for **any** equivariant exact sequence of such continuous actions, including a closed embedding and an open quotient. A zero quotient requires no separate construction.\n\nBoth images consequently have finite length by W4.",
+      "uses": [
+        "ACV1",
+        "ACV2",
+        "ACV3",
+        "ACV4",
+        "ACV5",
+        "JAMSLemma84",
+        "JAMSOscillator",
+        "ACCFM1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
