@@ -1349,3 +1349,8 @@ import CombUnipotent.LeviExtension.MatrixParameterIdentification
 import CombUnipotent.LeviExtension.MatrixParameterValue
 import CombUnipotent.LeviExtension.MatrixParameterOpen
 import CombUnipotent.LeviExtension.MatrixParameterLift
+import CombUnipotent.LeviExtension.GeometricMotionComposition
+import CombUnipotent.LeviExtension.GeometricMotionAction
+import CombUnipotent.LeviExtension.GeometricMotionValue
+import CombUnipotent.LeviExtension.GeometricMotionEntry
+import CombUnipotent.LeviExtension.GeometricMotionRepresentation
