@@ -10288,3 +10288,14 @@ vacuum coordinate and its inverse.
   \leanok
   Let $A$ be a complex function algebra and $i:A\to B$ an algebra map. For any linear operator family $T$ on its underlying set and any input tensor $X$ over $B$, a single output tensor over $B$ represents evaluation of the operator at every character of $B$ into a field. For $X=b\otimes u$, take the tensor attached by the fixed linear retraction to the vector family $g\mapsto T(g)u$, extend its coefficients along $i$ and multiply by $b$. Changing coefficients by $w$ commutes with this multiplication and composes with $i$, giving exactly the definition of the evaluated operator. The result for arbitrary tensors follows by addition and the zero case. The calculation uses the same retraction as evaluation itself. Agreement with actual group values will require regularity.
 \end{proof}
+
+\begin{lemma}[Agreement of character evaluation with a complex point]
+  \label{lem:levi_geometric_motion_agreement}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.geometric_motion_evaluate, BMSZ.Theory.LeviExtension.CompactBase.geometric_motion_vector, BMSZ.Theory.LeviExtension.CompactBase.geometric_motion_point, BMSZ.Theory.LeviExtension.CompactBase.geometric_motion_read, BMSZ.Theory.LeviExtension.CompactBase.geometric_motion_character, BMSZ.Theory.LeviExtension.CompactBase.geometric_motion_agreement}
+  \leanok
+  If the vector family $g\mapsto T(g)u$ is regular over $A$, the operator defined by any complex character agreeing with evaluation at $g$ sends $1\otimes u$ to $1\otimes T(g)u$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluation at $g$ is an algebra character of a function algebra. For a vector function in the span defining regular functions, lift to a tensor of scalar functions and vectors. Character evaluation on that tensor followed by $\mathbf C\otimes U\simeq U$ is exactly its value at $g$, by definition. Thus character evaluation gives $1\otimes F(g)$. Applying this calculation to the regular family $h\mapsto T(h)u$ evaluates the induced operator on $1\otimes u$. A character agreeing with evaluation on every scalar function gives the same result by extensionality.
+\end{proof}
