@@ -2357,6 +2357,35 @@ kind, statement specification, projection owner, type hash and axioms.
 | K843B | b8371c7c7b | 32 | 32 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4930925, record check 4930978. |
 | K843C | b8371c7c7b | 37 | 37 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4930926, record check 4930978. |
 | K843D | b8371c7c7b | 43 | 48 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4930927, record check 4930978. |
+| K844A | 43c01179c7 | 50 | 64 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931207, record check 4931255. |
+| K844B | 43c01179c7 | 24 | 24 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931208, record check 4931255. |
+| K844C | 43c01179c7 | 24 | 24 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931212, record check 4931255. |
+| K844D | 43c01179c7 | 22 | 22 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931217, record check 4931255. |
+
+K844A through K844D cover the [unitary Levi, finite sectors and annihilator comparison](https://github.com/jiajunma/unipotentrepn/issues/841)
+at `43c01179c7809fd21b8acf55d54cd2bcfb93aa76`. Job 4931137 built and audited the root. Job 4931209
+rechecked the same Lean sources with three new chapters. The audit counted
+161,564 declarations, including 118,831 theorems in 16,078 modules.
+Reader checked 64,472 names in 721 chapters. Job 4931258 checked the library
+export. The merged written routes and tests passed in 4931266 and 4931269.
+All four fresh replays matched the project and used only the allowed axioms.
+This batch has no separate statement specifications.
+
+* K844A solves the block isometry and phase equations, including both
+  sheets at zero residual dimension. The concrete parabolic action and
+  normalized induction remain to be compared.
+* K844B proves the power basis and specialization formulas for an individual
+  polynomial row. The geometric comparison for the family is still open.
+* K844C recovers the coatom as the annihilator of every simple factor
+  under central, sector and PBW support conditions and uniqueness over
+  the character. The shifted classification also needs actual series,
+  additive ranks, the indicator calculation, positive detection,
+  invariance under pair isomorphism and the list bound.
+* K844D compares the list bound with finite packet cardinalities and
+  simple labels. An estimate on the actual coherent block is still needed
+  for [#568](https://github.com/jiajunma/unipotentrepn/issues/568).
+* Job 4931279 matched all 118 Kimi proof bodies without edits. Kimi supplied
+  88 ordinary statements and Codex supplied 30 selected statements.
 
 K843A through K843D cover [SHEAF work on the Hermitian packet and graded rows](https://github.com/jiajunma/unipotentrepn/issues/841)
 at `b8371c7c7b7bd46b9b141f267fa435b04e927dea`. Job 4930845 checked the root and coverage. Job 4930921 checked
