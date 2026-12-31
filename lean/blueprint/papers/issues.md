@@ -7,9 +7,39 @@ and links to merged proofs when the task is closed.
 
 | Priority | Scope | Issues |
 |---|---|---:|
-| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | Main theorem, integral estimates, counting, reduction and cycles | 269 |
+| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | SHEAF migration, main theorem, integral estimates, counting, reduction and cycles | 288 |
 | [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 501 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 10 |
+
+## SHEAF migration
+
+[Tracker](https://github.com/jiajunma/unipotentrepn/issues/811) · [Cutover and recovery](../../../sheaf/MIGRATION.md)
+
+The migration takes precedence over all ordinary proof work. Keep existing
+mathematical obligations open while moving their records. The prerequisites
+below specify the order of work. They do not certify mathematical implications.
+
+| Task | Priority | Issue | Goal | Prerequisites |
+|---|---|---|---|---|
+| SHEAF | P0 | [#811](https://github.com/jiajunma/unipotentrepn/issues/811) | Migrate the complete BMSZ formalization project to SHEAF | [#829](https://github.com/jiajunma/unipotentrepn/issues/829) |
+| M01 | P0 | [#812](https://github.com/jiajunma/unipotentrepn/issues/812) | Freeze proof production and archive active workspaces | — |
+| M02 | P0 | [#813](https://github.com/jiajunma/unipotentrepn/issues/813) | Inventory mathematical sources, Lean declarations and evidence | [#812](https://github.com/jiajunma/unipotentrepn/issues/812) |
+| M03 | P0 | [#814](https://github.com/jiajunma/unipotentrepn/issues/814) | Preserve the existing SHEAF graph and contribution history | [#812](https://github.com/jiajunma/unipotentrepn/issues/812) |
+| M04 | P0 | [#815](https://github.com/jiajunma/unipotentrepn/issues/815) | Specify the shared SHEAF data model and checks | [#813](https://github.com/jiajunma/unipotentrepn/issues/813), [#814](https://github.com/jiajunma/unipotentrepn/issues/814) |
+| M05 | P0 | [#816](https://github.com/jiajunma/unipotentrepn/issues/816) | Generalize XMU SHEAF beyond LeviExtension | [#815](https://github.com/jiajunma/unipotentrepn/issues/815) |
+| M06 | P0 | [#817](https://github.com/jiajunma/unipotentrepn/issues/817) | Register all corrected paper targets and other numbered entries | [#815](https://github.com/jiajunma/unipotentrepn/issues/815) |
+| M07 | P0 | [#818](https://github.com/jiajunma/unipotentrepn/issues/818) | Index existing Lean declarations and reconcile replay evidence | [#815](https://github.com/jiajunma/unipotentrepn/issues/815) |
+| M08 | P0 | [#819](https://github.com/jiajunma/unipotentrepn/issues/819) | Migrate the associated-cycle proof graph | [#814](https://github.com/jiajunma/unipotentrepn/issues/814), [#815](https://github.com/jiajunma/unipotentrepn/issues/815) |
+| M09 | P0 | [#820](https://github.com/jiajunma/unipotentrepn/issues/820) | Migrate Construction and unitarity proofs | [#817](https://github.com/jiajunma/unipotentrepn/issues/817), [#818](https://github.com/jiajunma/unipotentrepn/issues/818) |
+| M10 | P0 | [#821](https://github.com/jiajunma/unipotentrepn/issues/821) | Migrate Counting and reduction proofs | [#817](https://github.com/jiajunma/unipotentrepn/issues/817), [#818](https://github.com/jiajunma/unipotentrepn/issues/818) |
+| M11 | P0 | [#822](https://github.com/jiajunma/unipotentrepn/issues/822) | Connect shared definitions and unresolved mathematical inputs | [#819](https://github.com/jiajunma/unipotentrepn/issues/819), [#820](https://github.com/jiajunma/unipotentrepn/issues/820), [#821](https://github.com/jiajunma/unipotentrepn/issues/821) |
+| M12 | P0 | [#823](https://github.com/jiajunma/unipotentrepn/issues/823) | Unify dispatch, claims, retry budgets and attribution | [#816](https://github.com/jiajunma/unipotentrepn/issues/816) |
+| M13 | P0 | [#824](https://github.com/jiajunma/unipotentrepn/issues/824) | Connect target review, Challenge and kernel evidence | [#818](https://github.com/jiajunma/unipotentrepn/issues/818), [#823](https://github.com/jiajunma/unipotentrepn/issues/823) |
+| M14 | P0 | [#825](https://github.com/jiajunma/unipotentrepn/issues/825) | Generate reader links, progress and dependency reports | [#822](https://github.com/jiajunma/unipotentrepn/issues/822), [#824](https://github.com/jiajunma/unipotentrepn/issues/824) |
+| M15 | P0 | [#826](https://github.com/jiajunma/unipotentrepn/issues/826) | Exercise the migration on three proof chains | [#822](https://github.com/jiajunma/unipotentrepn/issues/822), [#823](https://github.com/jiajunma/unipotentrepn/issues/823), [#824](https://github.com/jiajunma/unipotentrepn/issues/824), [#825](https://github.com/jiajunma/unipotentrepn/issues/825) |
+| M16 | P0 | [#827](https://github.com/jiajunma/unipotentrepn/issues/827) | Audit complete coverage and resolve migration discrepancies | [#826](https://github.com/jiajunma/unipotentrepn/issues/826) |
+| M17 | P0 | [#828](https://github.com/jiajunma/unipotentrepn/issues/828) | Retire obsolete paths and clean verified historical workspaces | [#827](https://github.com/jiajunma/unipotentrepn/issues/827) |
+| M18 | P0 | [#829](https://github.com/jiajunma/unipotentrepn/issues/829) | Update project instructions and reopen SHEAF proof production | [#828](https://github.com/jiajunma/unipotentrepn/issues/828) |
 
 ## Order of work
 

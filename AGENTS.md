@@ -4,6 +4,14 @@ Use the user's language in conversation. Write GitHub issues, checklists,
 progress notes, project documentation and Lean doc comments in English.
 Preserve notation, paper identifiers and links.
 
+## SHEAF migration freeze
+
+[Migration #811](https://github.com/jiajunma/unipotentrepn/issues/811) takes precedence
+over all ordinary proof production until the checked cutover. Do not claim,
+submit, retry or publish ordinary proof tasks. Preserve interrupted work.
+Only migration, backup and acceptance checks may run. Follow the
+[migration plan](sheaf/MIGRATION.md).
+
 ## Representation classification, Counting and unitarity
 
 - For both papers, use $(\mathfrak g,K)$-modules and unitary representations
