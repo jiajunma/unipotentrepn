@@ -1866,3 +1866,6 @@ import CombUnipotent.LeviExtension.PencilLimitClosed
 import CombUnipotent.LeviExtension.PencilLimitFixed
 import CombUnipotent.LeviExtension.PencilLimitSection
 import CombUnipotent.LeviExtension.PencilLimitOrbit
+import CombUnipotent.LeviExtension.PencilBranchEmbedding
+import CombUnipotent.LeviExtension.PencilBranchExtension
+import CombUnipotent.LeviExtension.PencilBranchSwap
