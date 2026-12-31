@@ -1,0 +1,76 @@
+{
+  "id": "ClassicalRadialWords",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_spherical.tex",
+  "statement": "The Witt frames, anisotropic remainders, positive multiplicities and half sum are exactly (XI1)–(XI2) in all six rows.",
+  "stmt_deps": [
+    "JAMSRadialParameters"
+  ],
+  "proof_deps": [
+    "ACC1",
+    "ACFA1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6–7, all classical dual signatures of Table 2.1, full compact and both covering actions, any positive normalization of Haar. Use A02–A04. Use the actual paired actions for the smooth conclusions.",
+    "issue": 2,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_spherical.tex",
+      "lean/blueprint/src/chapters/written_paintednorm.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_spherical.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $s$ be the target of size $N$ and $s'$ its partner\nof size $n$. Sizes are complex dimensions even for\nquaternionic matrices. Put $c=1$ in ordinary type,\n$c=2$ in starred type, $a=c/2$, $b=c^2$ and\n$\\delta=b/a=2c$. Use nonnegative decreasing polar\ncoordinates $t_i$ and $r_j$ with indices starting\nat zero, sums $T,R$ and $I(t)=\\sum i t_i$.\nThe source and target constants will be denoted by\n$\\nu'$ and $\\nu$. For a size $d$ they are\n$$\n \\begin{array}{c|cccc}\n        & B,D & C,M & C^* & D^*\\\\ \\hline\n    \\nu_s(d)&d-2&d&d-1&d-3 .\n \\end{array}                                                 \\tag{PI1}\n$$",
+      "uses": [
+        "ACC1",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use $d$ for the defining complex dimension, and\n$c=1,2$ respectively for the ordinary and starred groups. Work over $\\mathbf F$\nequal to $\\mathbf R$ or $\\mathbf H$, respectively.\nThus the dimension over $\\mathbf F$ is $d/c$\nand $\\dim_{\\mathbf R}\\mathbf F=c^2$.\nUse a right space with the indicated form, linear\nin the second variable and conjugate linear in\nthe first. With $*$ denoting conjugate transpose,\nthe matrix $B$ of the form satisfies $B^*=\\sigma B$.\nIt can be taken unitary for the compact metric.\nIn ordinary types this is the real orthogonal\nor alternating form. In the starred case one\ncan recover it directly from C1. Let right\nmultiplication by $\\mathbf j$ act by the given\nantilinear $J$, and write $B_{\\mathbf C}$ for\nthe complex bilinear form. Then take\n$$\n        B_{\\mathbf C}(Jv,w)-\\mathbf j B_{\\mathbf C}(v,w).\n$$\nThe equalities $J^2=-1$ and\n$B_{\\mathbf C}(Jv,Jw)=\\overline{B_{\\mathbf C}(v,w)}$\nverify the two scalar laws by multiplication\nby $\\mathbf j$ and complex numbers. The sign\nis the negative of the complex symmetry.\nIts two components recover the original equations.\nIn fact if $B_{\\mathbf H}$ denotes this form,\nthe complex part of $B_{\\mathbf H}(Lv,w)$ is\n$\\overline{B_{\\mathbf C}(Lv,Jw)}$ by the\nconjugation law. Thus it recovers the compact\nmetric with the convention linear in $w$.\nThe second quaternionic component is determined\nby this first one applied also to $w\\mathbf j$.\nConsequently in an orthonormal frame for the\ncompact metric the form matrix is $L$, since\n$L^*B=1$ and $L$ is unitary by C1.\nAn overall sign has no effect on the group.",
+      "uses": [
+        "ACC1",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take $r$ isotropic pairs and an anisotropic\nmiddle space $V_0$ of $\\mathbf F$-dimension $h$,\nin the following ranges. In $C^*$ the signature\nentries count complex dimensions. Write $e_i(t)=t_i$\nfor $0\\le i<r$. In this table only, columns $b,b_1,b_2$ in the table\ndenote real multiplicities of $e_i\\pm e_j$ for\n$i<j$, $e_i$, and $2e_i$, respectively.\n$$\n\\begin{array}{c|c|c|c|ccc}\ns&\\sigma&r&h& b&b_1&b_2\\\\ \\hline\n B,D&+&\\min(p,q)&|p-q|&1&h&0\\\\\n C,M&-&d/2&0&1&0&1\\\\\n C^*&+&\\min(p,q)/2&|p-q|/2&4&4h&3\\\\\n D^*&-&\\lfloor d/4\\rfloor&d/2-2r&4&4h&1\n\\end{array}                                                     \\tag{XI1}\n$$\nIn positive sign pair opposite unit vectors\nby their sum and difference divided by $\\sqrt2$.\nIn real alternating type use orthonormal\nsymplectic pairs. In quaternionic skew type\nan orthonormal quaternionic basis can be taken\nwith form matrix $\\mathbf i I$. Indeed a unitary\nskew operator squares to $-1$. Choose a unit\n$\\mathbf i$-eigenvector over $\\mathbf C$, using\nits $\\mathbf j$-mate if needed. Its quaternionic\nline and perpendicular are invariant. Iterate.\nMultiplying alternate vectors by $\\mathbf j$\nchanges the corresponding sign of $\\mathbf i$.\nTake the normalized sum and difference on each\npair, adjusting the mate by a unit scalar to\nmake the pairing one. At most a single skew\nquaternionic line remains. It is anisotropic,\nsince $|\\bar z\\mathbf i z|=|z|^2$. These\nconstructions give the maximal numbers of\npairs. Indeed in positive sign an isotropic\nspace injects into each definite part. In\nnegative sign it has at most half dimension\nby inclusion in its perpendicular.",
+      "uses": [
+        "ACC1",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Order the frame by the first $r$ lines, $V_0$,\nthen the mates in reverse order. The matrix\n$a(t)$ acts by $e^{t_i}$, one, and $e^{-t_i}$\non these blocks respectively. The real Lie\nequation is $X^* B+BX=0$. In a pair of\noff-diagonal positions for $e_i-e_j$ or\n$e_i+e_j$ a single entry of $\\mathbf F$ is free\nand prescribes the other by this equation.\nThe block against $V_0$ has $h$ free entries\nand prescribes its mate. At $2e_i$ the single\nentry satisfies $\\bar z=-\\sigma z$. These are\nall positive restricted weights and give the\nlast three columns of (XI1). Here $b$ in the first\nmultiplicity column agrees with $c^2$ as in (PI1). Negative weights\nare obtained by $\\theta X=-X^*$. The zero\npart consists of the real diagonal directions\n$\\mathfrak a$ of $a(t)$, the norm-one changes\non each pair and the compact middle Lie algebra.\nIn the zero part only $\\mathfrak a$ is noncompact.\nWrite $A$ for the positive diagonal subgroup,\n$M_0$ for its centralizer in the real compact\ngroup $K$ and $N,\\bar N$ for the upper and\nlower unipotent groups of the positive and\nnegative weights. We use the matrix groups\nfirst. Put $T=\\sum_i t_i$ on the nonnegative\nchamber. The half sum $\\rho$ of positive weights\nwith multiplicity is\n$$\n \\begin{split}\n \\rho(t)&=\\sum_{i=0}^{r-1}\n          \\big(b(r-1-i)+b_1/2+b_2\\big)t_i\\\\\n        &=\\frac c2\\,\\nu_s(d)T-c^2\\sum_i i t_i .\n \\end{split}                                                \\tag{XI2}\n$$\nThis remains true in equal orthogonal signature\nwhere the last coefficient is zero. With no\npairs the sum is zero, even if $\\nu_s(d)<0$.",
+      "uses": [
+        "ACC1",
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

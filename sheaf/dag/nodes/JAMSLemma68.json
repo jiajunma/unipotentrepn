@@ -1,0 +1,67 @@
+{
+  "id": "JAMSLemma68",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_paintednorm.tex",
+  "statement": "For both groups at once the oscillator coefficient of Schwartz waves has the corrected bound exp(−anT−aNR+b∑ min(tᵢ,rⱼ)) times continuous seminorms.",
+  "stmt_deps": [
+    "JAMSRadialParameters",
+    "SchwartzOscillator"
+  ],
+  "proof_deps": [
+    "ClassicalPolarIntegration",
+    "JAMSOscillator",
+    "ACV3",
+    "SchwartzSymplecticPaths"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6–7, all classical dual signatures of Table 2.1, full compact and both covering actions, any positive normalization of Haar. Use A02–A04. Use the actual paired actions for the smooth conclusions.",
+    "issue": 2,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/papers/lifts/quotients.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_paintednorm.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For the normalized oscillator\n$\\omega$ the bound for a coefficient on two Schwartz\nwaves, up to continuous seminorms, is\n$$\n             \\exp\\left(-a n T-a N R+\n                          b\\sum_{i,j}\\min(t_i,r_j)\\right).\n                                                               \\tag{PI4}\n$$\nIndeed in a real symplectic frame a positive diagonal\nelement with expanding logarithms $w_k$ acts by\nSchrödinger dilations, with coefficient bounded by\n$e^{-\\sum w_k/2}\\|u\\|_\\infty\\|v\\|_1$, reversing the\ntest waves if the polarization is reversed. Compact\ntranslates have common continuous seminorms by\ncompactness. On the tensor of the two defining\nspaces each positive pair contributes\n$c^2(|t_i+r_j|+|t_i-r_j|)$ to $\\sum w_k$. Accounting\nalso for the zero directions gives\n$cnT+cNR-2c^2\\sum\\min(t_i,r_j)$.\nThe joint estimate uses\nthe given sheets. In particular their scalar phases\ndo not change the bound.",
+      "uses": [
+        "ClassicalPolarIntegration",
+        "JAMSOscillator",
+        "ACV3",
+        "SchwartzSymplecticPaths"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the simultaneous choice of dilation coordinates, the two positive factors act by commuting positive self-adjoint transformations for the product metric of W2. In the fixed diagonal Witt frames decompose once into joint real weight spaces. The compatible complex structure takes each space to that of opposite weight since the action is symplectic. Choose an orthonormal basis of one of each pair and the mates under the complex structure, and a symplectic orthonormal basis of weight zero. This gives fixed dilation coordinates. Where a weight is negative interchange its two directions by a quarter turn. There are only finitely many such choices, implemented by fixed unitary Schwartz maps. Normalized substitution for a positive dilation follows from its Heisenberg covariance and its quadratic derivative by W2. The absolute scalar in the dilation formula is its square root Jacobian. This explains the uniform seminorms also where distinct weights agree.",
+      "uses": [
+        "ClassicalPolarIntegration",
+        "JAMSOscillator",
+        "ACV3",
+        "SchwartzSymplecticPaths"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

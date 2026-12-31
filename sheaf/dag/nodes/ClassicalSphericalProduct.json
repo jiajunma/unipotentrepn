@@ -1,0 +1,63 @@
+{
+  "id": "ClassicalSphericalProduct",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_spherical.tex",
+  "statement": "The triangular decomposition has the leading column heights. The two spherical conventions agree, and Ξ is bi-compact, inversion symmetric and satisfies (XI4) with normalized K. Haar measure is invariant under inversion.",
+  "stmt_deps": [
+    "JAMSRadialParameters"
+  ],
+  "proof_deps": [
+    "ClassicalPolarIntegration",
+    "ClassicalRadialWords",
+    "ACC1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6–7, all classical dual signatures of Table 2.1, full compact and both covering actions, any positive normalization of Haar. Use A02–A04. Use the actual paired actions for the smooth conclusions.",
+    "issue": 2,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_spherical.tex",
+      "lean/blueprint/src/chapters/written_paintednorm.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_spherical.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For the other coordinates write\n$$\n                 g=k(g)a(H(g))n(g),\\qquad\n            k(g)\\in K,\\quad n(g)\\in N .\n$$\nIndeed the compact group is transitive on the\nflags of isotropic lines successively enlarged\nby one $\\mathbf F$-dimension. Choose orthonormal\nframes adapted to the nested spaces, add their\n$B$-mates with the indicated pairing, then\nmatch the remaining middle spaces. In their\nstabilizer, upper block triangular elimination\ngives the compact diagonal units and middle\nisometry, the positive diagonal, and the\nunipotent. The compact diagonal factors can be\nabsorbed into $K$. The remaining decomposition\nis unique since an upper block triangular unitary\nwith positive diagonal and identity middle\nblock is the identity. It is smooth by taking\nsuccessive orthonormal frames, or using the\nthree Lie summands and local inverse charts.\nIn particular $H_i(g)$ is the logarithm of\nthe length of the $i$th leading column after\northogonal projection away from its predecessors.\nWrite $P=M_0 A N$.",
+      "uses": [
+        "ClassicalPolarIntegration",
+        "ClassicalRadialWords",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "With probability compact Haar measure define\n$$\n \\Xi(g)=\\int_K e^{-\\rho(H(gk))}\\,dk,\\qquad\n              \\int_K\\Xi(gkh)\\,dk=\\Xi(g)\\Xi(h).               \\tag{XI4}\n$$\nFor the product identity insert $hu=k' a(H(hu))n$\nin the defining integral of $\\Xi(gkh)$. The new\nheight is $H(gkk')+H(hu)$, since $A$ normalizes\n$N$. Average first in $k$ and then in $u$.\nLeft and right compact invariance follow directly.\nThe inverses of $a(t)$ are compact conjugate to\n$a(t)$ by interchanging lines and mates. This\nalso proves inversion symmetry. The modular\nhomomorphism is trivial on $K$ by compactness\nand on $A$ by this conjugacy, hence trivial\nby the polar decomposition. Thus inversion\npreserves the full Haar measure as well.\n\nFor the other convention\nfactor $x=\\beta(x)\\kappa(x)$ with $\\beta(x)\\in AN$\non the left and $\\kappa(x)\\in K$. The diagonal\nlogarithm of $\\beta(x)$ is $-H(x^{-1})$ by\nuniqueness. At $x=kg$ the positive exponent in\nthat convention therefore gives the defining\nintegral of $\\Xi(g^{-1})$, hence exactly $\\Xi(g)$.\nThe native integral and product\nuse this convention. Compact inversion preserves\nthe probability measure. All integrands in (XI4)\nare continuous by the triangular decomposition,\nso these compact integrations are finite.",
+      "uses": [
+        "ClassicalPolarIntegration",
+        "ClassicalRadialWords",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

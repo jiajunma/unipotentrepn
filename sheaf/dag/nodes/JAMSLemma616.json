@@ -1,0 +1,57 @@
+{
+  "id": "JAMSLemma616",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/integrals.md",
+  "statement": "Let σ,τ be continuous unitary actions on the group with τ weakly contained in λ. For finite uᵢ with all σ coefficients against one another absolutely integrable with weight Ξ and any finite compact-finite vᵢ in τ, the integrated diagonal coefficient at ∑ uᵢ⊗vᵢ converges absolutely and is nonnegative.",
+  "stmt_deps": [
+    "WeakRegularMatrix"
+  ],
+  "proof_deps": [
+    "GeneralSphericalWeight"
+  ],
+  "bmsz": {
+    "scope": "JAMS §6.16 on any real reductive group with the stated Cartan and Iwasawa factorizations, compact K with Haar mass one, left Haar measure and continuous unitary actions. The weak containment test applies to any second countable locally compact unimodular group.",
+    "issue": 2,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/integrals.md",
+      "lean/CombUnipotent/Analysis/NativeGram.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/integrals.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $\\sigma,\\tau$ be continuous unitary actions as in\n6.16, with $\\tau$ weakly contained in $\\lambda$.\nUse any finite $u_i$ in $\\sigma$ for which all\n$B_{ij}(g)=(\\sigma(g)u_j,u_i)$ satisfy\n$\\int |B_{ij}(g)|\\Xi(g)\\,dg<\\infty$.\nTake $v_i$ compact finite in $\\tau$.\nUse the sum $P$ of the character projectors of their finitely\nmany types. Here the density for type $E$ is\n$\\dim E$ times its conjugate character with Haar mass one.\nAveraging a map of two simple compact modules gives zero\nfor inequivalent modules and normalized trace times identity\nfor identical ones, by taking an eigenvalue. Applying this\nto matrix entries shows that $P$ fixes all the chosen $v_i$,\nand the density is self-adjoint for convolution. Its absolute\nvalue has a common bound $C$. Apply $P$ to each regular vector in (I2), on both sides.\nThe new matrices still converge uniformly on compact sets by\nfirst using the test on $K C_0 K$ for each compact $C_0$.\nTake an increasing exhaustion and errors tending to zero.\nThe sums of squared norms for each column are bounded by\nevaluation at one. The projected functions are still continuous\nof compact support.",
+      "uses": [
+        "GeneralSphericalWeight"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On $L^2(G)$ one has $\\|P\\lambda(g)P\\|\\le C^2\\Xi(g)$.\nIndeed its absolute value on a vector is bounded pointwise by\n$C^2$ times the average of $|f|$ under left translations by\n$k g l$. Denote this positive averaging operator by $T$.\nFor $w(x)=\\Xi(x)$ one has $Tw=\\Xi(g)w$ and\n$T^*w=\\Xi(g)w$ by I3. These are pointwise integral identities.\nCauchy–Schwarz gives $|Tf|^2\\le Tw\\ T(|f|^2/w)$, which on\nintegration gives the norm bound by the adjoint identity\nand Tonelli. Apply the estimate to the original approximating\ntuples, choosing their errors also small at one to bound\ntheir norms before projection. This bounds each projected\ncoefficient by a constant times $\\Xi(g)$ uniformly, by\nCauchy–Schwarz over $l$. Thus both the limit integral and\nall approximating Gram integrals converge absolutely, and\ndominated convergence applies.\n\nFor a single projected tuple $w_i$ the integral of\n$\\sum B_{ij}(g)(\\lambda(g)w_j,w_i)$ is\n$$\n \\left\\|\\sum_i\\int w_i(x)\\sigma(x^{-1})u_i\\,dx\\right\\|^2 .\n$$\nIndeed set $g=xy^{-1}$ after expanding the coefficients\nand use invariance of Haar under inversion. Compact supports\njustify the double integral. Summing over the finite list\nand passing to the limit proves 6.16, with no compact\nfiniteness on the $u_i$.",
+      "uses": [
+        "GeneralSphericalWeight"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

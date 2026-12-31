@@ -1,0 +1,90 @@
+{
+  "id": "ClassicalSphericalWalls",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_spherical.tex",
+  "statement": "For 0<δ≤1 in (XI6) the integral (XI7) is, up to a fixed constant, a product of the one-direction factors (XI8) with positive parameters as in the displayed formula for λᵢ.",
+  "stmt_deps": [
+    "JAMSRadialParameters"
+  ],
+  "proof_deps": [
+    "ClassicalSphericalCell",
+    "ClassicalSphericalProduct",
+    "ClassicalRadialWords"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6–7, all classical dual signatures of Table 2.1, full compact and both covering actions, any positive normalization of Haar. Use A02–A04. Use the actual paired actions for the smooth conclusions.",
+    "issue": 2,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_spherical.tex",
+      "lean/blueprint/src/chapters/written_paintednorm.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_spherical.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Count each positive direction only once, taking\nthe shorter root $\\alpha$ when both $\\alpha$ and\n$2\\alpha$ occur. The number of directions will\nbe $L$. The walls of the positive chamber are\nthe adjacent interchanges, and at the end the\nsign reversal when a single-coordinate direction\noccurs. For the even split orthogonal root system\nuse the chamber\n$t_0>\\cdots>t_{r-2}>|t_{r-1}|$ when $r\\ge2$.\nIts additional wall has root $e_{r-2}+e_{r-1}$.\nThese descriptions follow by ordering absolute\nvalues in (XI1). With no roots take the empty\nproduct. The wall reflections $s_\\alpha$ have\ncompact representatives $w_\\alpha$, by permuting\npairs, interchanging their lines with the pairing\nsign and composing these operations. They preserve\nthe other positive directions with multiplicities,\nand hence\n$$\n  \\rho-s_\\alpha\\rho\n       =(m_\\alpha+2m_{2\\alpha})\\alpha .\n$$\nMissing multiplicities are set to zero. For a\npositive root $\\beta$ one has\n$\\langle\\rho,\\beta\\rangle>0$ in the Euclidean\ncoordinates by (XI2), including roots involving\nthe last coordinate in the even split case.",
+      "uses": [
+        "ClassicalSphericalCell",
+        "ClassicalSphericalProduct",
+        "ClassicalRadialWords"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $U_\\alpha$ be the upper unipotent subgroup\nfor just the direction $\\alpha$. Use ordinary\nHaar measures in what follows. In a unipotent\ngroup the exponential coordinates used here are\nglobal polynomial coordinates, since strict\ntriangular logarithm and exponential are inverse\nfinite sums and respect the form equations.\nThey give Lebesgue measure up to a constant.\nIndeed order root coordinates by their values\non a fixed regular positive point. A product\nhas at a given weight the sum of the corresponding\ncoordinates plus products involving only smaller\nweights, by triangular matrix multiplication\nand logarithm. This has unit Jacobian for\ntranslation. The same argument applies to\nopposite unipotents with the reversed order.",
+      "uses": [
+        "ClassicalSphericalCell",
+        "ClassicalSphericalProduct",
+        "ClassicalRadialWords"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a real linear form $\\lambda$ let\n$F_\\lambda(g)=e^{-(\\rho+\\lambda)(H(g))}$.\nUse the following integral operator\n$$\n   (A_\\alpha F)(g)=\\int_{U_\\alpha}\n                       F(gxw_\\alpha)\\,dx .\n$$\nIt satisfies\n$$\n \\begin{split}\n   A_\\alpha F_\\lambda\n       &=c_\\alpha(\\lambda) F_{s_\\alpha\\lambda},\\\\\n   c_\\alpha(\\lambda)\n       &=\\int_{\\bar U_\\alpha} F_\\lambda(y)\\,dy ,\n \\end{split}                                                   \\tag{XI8}\n$$\nusing the conjugate measure on the lower group.\nTo prove this, left $K$ invariance is immediate.\nOn the right the other positive weights form\na normal subgroup of $N$, since adding positive\nweights to one off a simple wall direction cannot\nland on that direction. This also follows by\nevaluating at an interior point of the wall.\nConjugation across $w_\\alpha$ leaves those\nweights positive. Thus right multiplication\nin this subgroup passes through $xw_\\alpha$\nand disappears. The remaining $U_\\alpha$\nacts by translation of $x$. For right\nmultiplication by $a(t)$, change $x$ to\n$a(t)xa(-t)$. The inverse Jacobian is\n$e^{-(\\rho-s_\\alpha\\rho)(t)}$. The right\ndiagonal then contributes\n$e^{-s_\\alpha(\\rho+\\lambda)(t)}$.\nMultiplying gives the claimed transformation.\nBy triangular coordinates only the value at\none remains. Move $w_\\alpha$ to the left to\nobtain the second line of (XI8). This proof\nworks for nonnegative integrals and shows\nfiniteness everywhere once it holds at one.",
+      "uses": [
+        "ClassicalSphericalCell",
+        "ClassicalSphericalProduct",
+        "ClassicalRadialWords"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We describe exactly which sequence of these\noperators gives (XI7). Join an interior point\nof the positive chamber to a point of the\nopposite chamber by a segment crossing no two\ndistinct walls at once. This is possible since\nfor any two independent defining roots equality\nof crossing times excludes a proper hyperplane\nof the endpoint. Each direction is crossed\nexactly once. The successive chambers are\nobtained by reflections in their common walls,\nsince the displayed root list is preserved by\neach such reflection. Thus there is a word\n$w=s_1\\cdots s_L$ of the original wall reflections\nwith\n$$\n   \\beta_i=s_1\\cdots s_{i-1}\\alpha_i>0,\\qquad\n   \\gamma_i=s_L\\cdots s_{i+1}\\alpha_i\n                    =-w^{-1}\\beta_i>0 ,\n$$\nwhere $s_i=s_{\\alpha_i}$. The first list uses\neach positive direction once, and the second\nis positive because the final chamber is the\nopposite one. This segment argument does not\nrequire a length or presentation theorem.",
+      "uses": [
+        "ClassicalSphericalCell",
+        "ClassicalSphericalProduct",
+        "ClassicalRadialWords"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Evaluate $A_{\\alpha_1}\\cdots A_{\\alpha_L}\nF_{\\delta\\rho}$ at one. In the nonnegative\nmultiple integral, the argument of the function\nis $x_1 w_{\\alpha_1}\\cdots x_L w_{\\alpha_L}$.\nMove all representatives to the right. The\nsubgroups of the resulting product have directions\n$\\beta_1,\\ldots,\\beta_L$. Their multiplication\nin this order gives $N$ once with constant\nJacobian by the triangular weight argument,\nsince every root space occurs once. Move the\nproduct of representatives back to the left by\nconjugating the whole of $N$. This gives exactly\n(XI7) up to a positive constant independent\nof $\\delta$. On the other hand successive use\nof (XI8), starting on the right, gives the\nproduct of\n$$\n     c_{\\alpha_i}(\\lambda_i),\\qquad\n     \\lambda_i=\\delta s_{i+1}\\cdots s_L\\rho,\\qquad\n     \\langle\\lambda_i,\\alpha_i\\rangle\n                       =\\delta\\langle\\rho,\\gamma_i\\rangle>0 .\n$$\nThe factorization holds for nonnegative integrals. Each factor is positive by integration near one.",
+      "uses": [
+        "ClassicalSphericalCell",
+        "ClassicalSphericalProduct",
+        "ClassicalRadialWords"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

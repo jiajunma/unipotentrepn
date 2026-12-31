@@ -1,0 +1,60 @@
+{
+  "id": "JAMSOrderTest",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/integrals.md",
+  "statement": "The paired order μ is exactly (PI3) up to polynomial and constant factors. Every order works in rank zero. A trivial linear source admits μ=−ν′ and is convergent for N>2ν′.",
+  "stmt_deps": [
+    "JAMSPairedBound"
+  ],
+  "proof_deps": [
+    "ClassicalSphericalBound",
+    "JAMSRadialEstimates"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6–7, all classical dual signatures of Table 2.1, full compact and both covering actions, any positive normalization of Haar. Use A02–A04. Use the actual paired actions for the smooth conclusions.",
+    "issue": 2,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/integrals.md",
+      "lean/blueprint/src/chapters/written_paintednorm.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/integrals.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "The preceding estimates give, with\n$\\rho_s(t)=a\\nu T-bI(t)$,\n$$\n  dg_{\\rm rad}\\le C e^{2\\rho_s(t)}dt,\\qquad\n  e^{-\\rho_s(t)}\\le\\Xi_s(t)\n           \\le C(1+T)^l e^{-\\rho_s(t)} .                      \\tag{PI2}\n$$\nIn rank zero take the point measure up to its Haar\nmass. The factors in the Jacobian are the positive\nrestricted root hyperbolic sines with multiplicities.\nThe first bound follows by replacing each by its\ngrowing exponential. In the even orthogonal split\ncase take the absolute last coordinate by the full\ncompact group, absorbing the finite chamber factor.\nAlso $\\Psi_s$ is comparable to $e^{-aT}$ by the\ndefining singular values. Thus an order $\\mu$ on\nthe preceding space means the following concrete\nbound, allowing a change in polynomial degree,\n$$\n     |(U'(g)v,w)|\\le p(v)q(w)(1+R)^l\n                       e^{-a(\\nu'+\\mu)R+bI(r)} .             \\tag{PI3}\n$$",
+      "uses": [
+        "ClassicalSphericalBound",
+        "JAMSRadialEstimates"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the paired version of (PI3). In the first slot of the matrix\ncoefficient put the given source action, in the second its given\npartner, and evaluate the specified bilinear form. Write $N,n$\nfor target and source complex dimensions, $\\nu,\\nu'$ for their\nconstants in (PI1), $c=1,2$ in ordinary and starred type,\n$a=c/2$, $b=c^2$ and $\\delta=2c$. Use $\\Psi,\\Xi$ of the actual\ngroup and full compact preimage. By (XI2), (XI9) and the product\nof hyperbolic cosines, the bound by a radial polynomial times\n$\\Psi^\\mu\\Xi$ is equivalent to (PI3), with possible changes of\nthe polynomial and constant. For $G_{s'}$ compact the sum of\nradial variables is zero, so every order is available. For a\ntrivial scalar source take order $-\\nu'$ by 6.3. The ordinary\nconvergence condition then holds if $N>2\\nu'$. This scalar\nis in the required sector on a linear source.",
+      "uses": [
+        "ClassicalSphericalBound",
+        "JAMSRadialEstimates"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

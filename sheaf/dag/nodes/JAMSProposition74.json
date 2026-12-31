@@ -1,0 +1,70 @@
+{
+  "id": "JAMSProposition74",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/integrals.md",
+  "statement": "With E=n+m−2ν and D,E>0, imposing D+E>δ when both integrated groups are noncompact, all four convergence tests of corrected 7.4 hold and both reductions give (7.7) on the actual paired modules.",
+  "stmt_deps": [
+    "JAMSDoubleBlocks"
+  ],
+  "proof_deps": [
+    "OscillatorBlockProduct",
+    "JAMSProposition612",
+    "JAMSIntegralMargin",
+    "JAMSOrderTest",
+    "ClassicalSphericalBound"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6–7, all classical dual signatures of Table 2.1, full compact and both covering actions, any positive normalization of Haar. Use A02–A04. Use the actual paired actions for the smooth conclusions.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/integrals.md",
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/src/chapters/written_rallisbound.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/integrals.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use a second target of size $m$ with the common\nintermediate group of size $N$. Set $E=n+m-2\\nu$.\nFor $D,E>0$ and $D+E>\\delta$, the absolute estimate\nafter the first integration is (PI6) multiplied by\n$e^{-amT}$ from the new oscillator and by the\nintermediate Haar bound. Its exponential part is at\nmost\n$$\n              e^{-a(E-L(D))T-bI(t)} .\n$$\nThis is integrable with every radial polynomial.\nThe reverse order uses $D>L(E)$. Equivalently, for the\ndoubled oscillator take the trivial intermediate input\nof order $-\\nu$ and target dimension $n+m$, then\nrestrict the resulting estimate to the first block.\nThe positive logarithms of that block are merely\npadded by zeros in the doubled space. The remaining\nintegrand including Haar density costs at most\na polynomial times $e^{-a(D-L(E))R-bI(r)}$.\nThe same proof allows loss $\\epsilon\\ge0$ for the\nscalar input when $E>\\epsilon$ and $D>L(E-\\epsilon)$.\nIf the original source is compact one can increase\nits order at will. If only the intermediate group is\ncompact its order can be increased in the reverse\ncalculation and the forward outer integral is compact.",
+      "uses": [
+        "OscillatorBlockProduct",
+        "JAMSProposition612",
+        "JAMSIntegralMargin",
+        "JAMSOrderTest",
+        "ClassicalSphericalBound"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the block identifications use (RB13) with the\nreversal on the first block and the vacuum characters\non both. In these coordinates the two pairings of\npure tensors are the same double integral, including\nthe input and output restrictions of any unitary\ntwist of the doubled action. Use compatible Haar\npushforwards for a finite covering quotient. The\nabsolute estimates just proved extend the identity\nto the completed products as in I1. Here is a direct\ncheck on the quotient operations. The completed\nprojective product is associative, since on a finite\ntensor the defining seminorm is the infimum of sums\nof products of the three seminorms, grouping twice.\nFinite tensor approximations give the same completion\nafter completing either inner factor. For an open\nlinear quotient of Fréchet spaces, tensoring by the\nidentity and completing still gives a quotient.\nIndeed on finite tensors the projective seminorm\nmodulo the algebraic kernel equals the projective\nseminorm of the quotient seminorms by lifting each\nfinite decomposition to arbitrary precision. Use\nincreasing defining seminorms and a rapidly convergent\nseries of finite tensors in the target. Lift its\nsuccessive tails with summable bounds in the first\n$j$ seminorms. The sums give surjectivity, with\nkernel the closure of the algebraic kernel by the\nsame infimum equality. The seminorm computation\nalso gives openness. All quotients here therefore\nhave those actual completed tensors as representatives.\nThe common pairing on the representatives descends\nin both orders. Its left radical is the inverse image\nof either final left radical, because the right maps\nare onto. This proves the isomorphism on the reduced\nspaces in (7.7) with their quotient topologies and\ntarget actions. The same argument applies to the\nright radicals.",
+      "uses": [
+        "OscillatorBlockProduct",
+        "JAMSProposition612",
+        "JAMSIntegralMargin",
+        "JAMSOrderTest",
+        "ClassicalSphericalBound"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

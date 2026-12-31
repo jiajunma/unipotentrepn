@@ -1,0 +1,54 @@
+{
+  "id": "JAMSRadialEstimates",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_spherical.tex",
+  "statement": "JAMS 6.3–6.4. Ψ^ν ≤ C Ξ and every radial polynomial times Ξ² Ψ^λ is integrable for λ>0, including rank zero.",
+  "stmt_deps": [
+    "JAMSRadialParameters"
+  ],
+  "proof_deps": [
+    "ClassicalSphericalBound",
+    "ClassicalRadialWords",
+    "ClassicalPolarIntegration"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6–7, all classical dual signatures of Table 2.1, full compact and both covering actions, any positive normalization of Haar. Use A02–A04. Use the actual paired actions for the smooth conclusions.",
+    "issue": 2,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_spherical.tex",
+      "lean/blueprint/src/chapters/written_paintednorm.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_spherical.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "This gives both radial estimates\nof JAMS 6.3 and 6.4. Indeed each pair\n$e^{t_i},e^{-t_i}$ occurs $c$ times in the complex\nspectrum, and the remaining eigenvalues are one.\nThus the defining product for $\\Psi_s$ is\n$\\prod_i\\cosh(t_i/2)^{-c}$, between\n$e^{-cT/2}$ and $2^{cr}e^{-cT/2}$. By (XI2),\n$e^{-c\\nu_s(d)T/2}\\le e^{-\\rho(t)}$.\nThis gives $\\Psi_s^{\\nu_s(d)}\\le C\\Xi_s$ by\n(XI9), including rank zero with $\\Psi_s=1$.\nFor any polynomial radial weight use the absolute\nbound $C(1+T)^m$. Multiplication by\n$\\Xi_s^2\\Psi_s^\\lambda$ with $\\lambda>0$ and\nthe density in (XI3) leaves at most\n$C'(1+T)^{m+2L}e^{-\\lambda c T/2}$. This is\nintegrable even on the whole positive orthant\nby expanding the polynomial and integrating\none variable at a time.",
+      "uses": [
+        "ClassicalSphericalBound",
+        "ClassicalRadialWords",
+        "ClassicalPolarIntegration"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

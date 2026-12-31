@@ -1,0 +1,61 @@
+{
+  "id": "JAMSLemma613",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/integrals.md",
+  "statement": "If N≥ν′, the source restriction of the Hilbert oscillator is weakly contained in its left regular representation, including the zero partner of O(1,1).",
+  "stmt_deps": [
+    "JAMSRadialParameters",
+    "WeakRegularMatrix"
+  ],
+  "proof_deps": [
+    "WeakRegularApproximation",
+    "JAMSLemma68",
+    "ClassicalSphericalBound",
+    "ClassicalRadialWords",
+    "JAMSOscillator",
+    "GaussianPolynomials"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6–7, all classical dual signatures of Table 2.1, full compact and both covering actions, any positive normalization of Haar. Use A02–A04. Use the actual paired actions for the smooth conclusions.",
+    "issue": 2,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/integrals.md",
+      "lean/blueprint/src/chapters/written_paintednorm.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/integrals.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For compact source any finite span of matrix coefficients of a finite-dimensional unitary action has the required regular realization by coefficient orthogonality. More directly the map $v\\mapsto(x\\mapsto\\tau(x^{-1})v)$, with normalized compact measure, intertwines into the vector-valued regular action. Approximate its finite lists by finite sums of scalar continuous functions times fixed vectors. Uniform errors on coefficients follow from Cauchy–Schwarz. The Haar mass is absorbed by rescaling. On a noncompact source, set the other polar variable to zero in (PI4). For $N>0$ this gives $L^{2+\\epsilon}$ on the dense Schwartz subspace since multiplying the power by the Haar bound leaves at most $C\\exp(-a\\epsilon N R)$ for $N\\ge\\nu'$. Use (PI7) and I2. By (XI1) the only noncompact source with $N=0\\ge\\nu'$ is $O(1,1)$.\n\nIn isotropic coordinates that group is the product set of the real diagonal torus $\\operatorname{diag}(u,u^{-1})$ and the two choices of swap. The union $F_T$ of $|\\log |u||\\le T$ in all four pieces has intersection fraction with $gF_T$ tending uniformly to one for $g$ in any compact set, since the translations and reflections have uniformly bounded displacements of the interval ends as a set. The scalar unitary character $\\chi$ on the vacuum line is approximated by the regular coefficient of $|F_T|^{-1/2}1_{F_T}(x)\\chi(x)^{-1}$. Multiply by each scalar vector to obtain the simultaneous approximation. Continuous compact cutoffs approximate the indicator in $L^2$, which suffices uniformly by unitarity.",
+      "uses": [
+        "WeakRegularApproximation",
+        "JAMSLemma68",
+        "ClassicalSphericalBound",
+        "ClassicalRadialWords",
+        "JAMSOscillator",
+        "GaussianPolynomials"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

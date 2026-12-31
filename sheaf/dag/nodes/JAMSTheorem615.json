@@ -1,0 +1,92 @@
+{
+  "id": "JAMSTheorem615",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/integrals.md",
+  "statement": "For N≥ν′⁺ and the strict overconvergence bound on the given pairing, a continuous invariant positive definite form on the source gives such a form on the actual left quotient of (6.8).",
+  "stmt_deps": [
+    "JAMSPairedBound",
+    "PositivePrescribedPair"
+  ],
+  "proof_deps": [
+    "JAMSProposition612",
+    "PositiveRadicalComparison",
+    "PositiveDualEstimate",
+    "JAMSLemma613",
+    "JAMSLemma616",
+    "JAMSLemma68",
+    "JAMSOrderTest",
+    "JAMSOscillator",
+    "ClassicalSphericalProduct",
+    "ClassicalSphericalBound",
+    "ACV4",
+    "GaussianPolynomials"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6–7, all classical dual signatures of Table 2.1, full compact and both covering actions, any positive normalization of Haar. Use A02–A04. Use the actual paired actions for the smooth conclusions.",
+    "issue": 76,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/integrals.md",
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/papers/lifts/forms.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/integrals.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Assume $N\\ge\\nu'{}^+$ and $\\mu+N>\\nu'{}^+$, with the\nincrease over $\\nu'$ equal to one in source types\n$B,C^*,D^*$ and zero otherwise. Suppose the left source\nhas the specified continuous invariant positive definite\nform, and the bound is on the prescribed pairing.\nIf the source is compact, averaging the simultaneous\naction is the orthogonal projection onto invariants\ntimes positive Haar mass. For noncompact source take\n$$\n                          d=\\nu'{}^+.\n$$\nIn source types $M,C,D,B,C^*,D^*$ this is respectively\n$n,n,n-2,n-1,n,n-2$. All are nonnegative and even.\nChoose a nondegenerate summand of the target of that\nsize. In a symmetric or quaternionic Hermitian space use\northonormal coordinates of either sign, in a symplectic\nspace use pairs, and for a quaternionic skew form use\northogonal quaternionic lines. These choices exhaust\nall source types, including the zero summand.\n\nTake product Schrödinger coordinates. On the source\ngroup the oscillator splits into the two summand\noscillators. The commuting Heisenberg actions and the\nquadratic operators split, and the compact vacuum\ncharacter is the product by adding signature\ndifferences. This also checks the case of an odd\northogonal target. Its even summand acts through the\nlinear symplectic group on the source side and the\nremainder retains the deck sign after pullback.\nAt zero summand the same statement uses the scalar\naction. These checks characterize the restriction\non every component by W2.",
+      "uses": [
+        "JAMSProposition612",
+        "PositiveRadicalComparison",
+        "PositiveDualEstimate",
+        "JAMSLemma613",
+        "JAMSLemma616",
+        "JAMSLemma68",
+        "JAMSOrderTest",
+        "JAMSOscillator",
+        "ClassicalSphericalProduct",
+        "ClassicalSphericalBound",
+        "ACV4",
+        "GaussianPolynomials"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the size $d$ oscillator as $\\tau$. It is weakly\ncontained by 6.13, including $O(1,1)$. Use for\n$\\sigma$ the tensor of the unitary source completion\nand the size $N-d$ oscillator. Test on finite source\ntypes and polynomial waves, so the second family\nis compact finite. The pairing bound applies to\n$(U(g)u_j,u_i)$ by inserting $Ju_i$ from F2, since\nonly these finitely many fixed vectors are involved.\nBy (PI3)–(PI4) the resulting $\\sigma$ coefficients\nare bounded by\n$$\n C(1+R)^l e^{-a(\\nu'+\\mu+N-d)R+bI(r)} .\n$$\nMultiplication by the Haar density and $\\Xi$ leaves\na polynomial times $e^{-a(\\mu+N-d)R}$, integrable\nby the strict second inequality. Thus 6.16 gives\na nonnegative diagonal for every finite tensor sum.\nProduct polynomials are dense on the Schwartz factor\nby the creation argument. For finite sums with fixed\nsource vectors use continuity of the integral in\nthese Schwartz variables. Apply F3 to obtain the\ninvariant positive definite continuous form on the\nquotient by the original left radical. Neither the\nsize equality nor a positive input exponent causes\na change of dual. The radical may be the whole space.",
+      "uses": [
+        "JAMSProposition612",
+        "PositiveRadicalComparison",
+        "PositiveDualEstimate",
+        "JAMSLemma613",
+        "JAMSLemma616",
+        "JAMSLemma68",
+        "JAMSOrderTest",
+        "JAMSOscillator",
+        "ClassicalSphericalProduct",
+        "ClassicalSphericalBound",
+        "ACV4",
+        "GaussianPolynomials"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "JAMSProposition612",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/integrals.md",
+  "statement": "JAMS 6.11 and corrected 6.12. At ordinary convergence the pairing extends by the same integral, with its two radical quotients smooth, of moderate growth and finite length on the compact-finite vectors. These are a paired action of order n−ν−L(D). The left quotient is a quotient of the full smooth lift.",
+  "stmt_deps": [
+    "JAMSPairedBound"
+  ],
+  "proof_deps": [
+    "JAMSIntegralMargin",
+    "JAMSOrderTest",
+    "ACV6",
+    "ACV2",
+    "JAMSOscillator",
+    "JAMSLemma84"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6–7, all classical dual signatures of Table 2.1, full compact and both covering actions, any positive normalization of Haar. Use A02–A04. Use the actual paired actions for the smooth conclusions.",
+    "issue": 2,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/integrals.md",
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/papers/lifts/quotients.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/integrals.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Multiply by the oscillator bound (PI4) and use the Haar estimate\nin (PI2). The integration of the minima in (PI6) works for\nbilinear pairings and with unrelated continuous seminorms on\nthe two spaces. With $D=\\mu+N-\\nu'>0$ the answer has order\n$n-\\nu-L(D)$ with $L(D)=\\max(\\delta-D,0)$. The estimate on\ncompleted tensors follows by the defining infima of the\nprojective seminorms. In detail the map of pure tensors into\nintegrable functions has that product bound in $L^1$, so extends\nby completion. For convergent approximations by finite tensors\nthe pointwise integrands converge by continuity at each group\nelement, and an $L^1$ convergent subsequence converges almost\neverywhere. Thus the extended integral is still the stated one.",
+      "uses": [
+        "JAMSIntegralMargin",
+        "JAMSOrderTest",
+        "ACV6",
+        "ACV2",
+        "JAMSOscillator",
+        "JAMSLemma84"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Separate translations on the two source factors preserve the\nintegral by left and right invariance. Consequently it kills\nthe closed spans of source differences in both arguments.\nThe target preserves it by commutation and the oscillator\npairing. Passing to the left and right closed radical quotients\ngives a continuous nondegenerate invariant pairing. Its order\nbound follows by taking infima over representatives separately\nin each variable. Quotients by closed subspaces of these\nFréchet spaces are Fréchet. For completeness one may lift a\nrapidly Cauchy subsequence using the first $j$ defining\nseminorms with successive errors $2^{-j}$ and sum the lifts.\nThe quotient maps are open and the actions smooth as in W5.\nBoth compact-finite modules have finite length by V6 on\nthe two pairings, using the contragredient oscillator on\nthe right. To see the latter statement directly conjugate\nthe right space and its oscillator. The conjugate oscillator\nis then the original unitary model and the same compact and\nLie tests apply.",
+      "uses": [
+        "JAMSIntegralMargin",
+        "JAMSOrderTest",
+        "ACV6",
+        "ACV2",
+        "JAMSOscillator",
+        "JAMSLemma84"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For moderate growth of the action on the quotient only the\noscillator needs testing. Its Schwartz topology is given\nby the $L^2$ norms of Heisenberg words. One direction follows\nby integrating with a sufficiently high polynomial weight.\nFor the other, on every translated unit cube bound a function\nby the sum of the $L^2$ norms of its mixed first derivatives\nincluding order zero on a slightly larger cube. Multiply by a\ntranslated cutoff and integrate once per coordinate. Apply this\nto all polynomial multiples of derivatives. The Heisenberg\nletters generate exactly these words. Unitary covariance\ntransports each letter by the inverse linear change, whose\nentries have polynomial growth in the defining matrices and\ninverses. Tensor with the unchanged source space and pass\nto quotient seminorms. This proves all the assertions needed\nto apply the same argument at the next step.",
+      "uses": [
+        "JAMSIntegralMargin",
+        "JAMSOrderTest",
+        "ACV6",
+        "ACV2",
+        "JAMSOscillator",
+        "JAMSLemma84"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

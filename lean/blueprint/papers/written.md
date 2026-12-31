@@ -181,6 +181,15 @@ For the [selected special group](../../../sheaf/dag/nodes/ACLA7.json)
 read the middle coefficient at the transported oriented point, separately
 on each retained branch.
 
+[I1–I7](lifts/integrals.md) connect the real radial calculation to
+[ordinary convergence](../../../sheaf/dag/nodes/JAMSProposition612.json)
+and [the two orders of integration](../../../sheaf/dag/nodes/JAMSProposition74.json).
+The independent [positivity step](../../../sheaf/dag/nodes/JAMSTheorem615.json)
+uses the stricter threshold. [Simultaneous regular approximation](../../../sheaf/dag/nodes/WeakRegularApproximation.json)
+uses a single multiplicity space for the whole matrix. In
+[6.16](../../../sheaf/dag/nodes/JAMSLemma616.json)
+only the second list of vectors has to be compact finite.
+
 On the two actual projections [W1–W6](lifts/quotients.md) give
 [8.2](../../../sheaf/dag/nodes/JAMSLemma82.json), the
 [polynomial symbol map](../../../sheaf/dag/nodes/JAMSLemma84.json)

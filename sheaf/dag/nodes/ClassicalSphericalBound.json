@@ -1,0 +1,76 @@
+{
+  "id": "ClassicalSphericalBound",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_spherical.tex",
+  "statement": "On the entire closed chamber the spherical upper and lower estimates (XI9) and the Haar bound hold on the group and all given covers.",
+  "stmt_deps": [
+    "JAMSRadialParameters"
+  ],
+  "proof_deps": [
+    "ClassicalSphericalWalls",
+    "ClassicalSphericalCell",
+    "ClassicalSphericalProduct",
+    "ClassicalPolarIntegration"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6–7, all classical dual signatures of Table 2.1, full compact and both covering actions, any positive normalization of Haar. Use A02–A04. Use the actual paired actions for the smooth conclusions.",
+    "issue": 2,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_spherical.tex",
+      "lean/blueprint/src/chapters/written_paintednorm.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_spherical.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For $y\\in\\bar U_\\alpha$ the vector $H(y)$ is\nparallel to the Euclidean dual of $\\alpha$.\nWe verify this in the computations below.\nWith $Q=m_\\alpha+2m_{2\\alpha}$, the reflection\nidentity gives for one of the factors above\n$$\n    F_{\\lambda_i}(y)\n       =\\exp\\big(-(Q/2+\\delta c_i)\\alpha(H(y))\\big),\n       \\qquad c_i=\n      \\frac{\\langle\\rho,\\gamma_i\\rangle}\n                         {\\langle\\alpha,\\alpha\\rangle}>0 .\n$$\nIt is enough to show that the region\n$e^{\\alpha(H(y))/2}\\le R$ has measure at most\n$C R^Q$ for $R\\ge1$, with this exponential\nalways at least one.\n\nFor an adjacent interchange let $z\\in\\mathbf F$\nbe the lower elementary entry. Only the two\nactive leading columns affect $H$. Orthogonalizing\n$(1,z)$ and $(0,1)$ gives successive lengths\n$\\sqrt{1+|z|^2}$ and its reciprocal, the second\nby direct projection. The reflected block on\ntheir mates is already prescribed by the form.\nThus $e^{\\alpha(H(y))}=1+|z|^2$ and $Q=c^2$.\nFor the additional wall in even split orthogonal\ntype conjugate this calculation by the last\ninterchange of a line and its mate. This compact\nchange preserves $N$ as checked above, so also\nconjugates the height vector by the same last\nsign change.\n\nFor a last direction $2e_{r-1}$ alone, the\nentry $u$ from the last initial line into its\nmate satisfies $\\bar u=-\\sigma u$. The sole\naffected leading length is $\\sqrt{1+|u|^2}$.\nAgain $e^{\\alpha(H(y))}=1+|u|^2$, now in\n$Q=m_\\alpha$ real variables. In either case\nLebesgue measure gives the asserted estimate.",
+      "uses": [
+        "ClassicalSphericalWalls",
+        "ClassicalSphericalCell",
+        "ClassicalSphericalProduct",
+        "ClassicalPolarIntegration"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If a last direction $e_{r-1}$ occurs, use the\nthree blocks consisting of that line, $V_0$\nand its mate. Normalize the two cross entries\nof $B$ to $1,\\sigma$, and use $B_0$ for its\nmiddle matrix. The first column is\n$$\n          (1,z,-z^*B_0z/2+u)^t,\\quad\n       z\\in\\mathbf F^h,\\qquad\\bar u=-\\sigma u .\n$$\nPairing with the unchanged middle columns on\ntheir diagonal gives the remaining bottom\nrow $-z^*B_0$. Substitution in the form verifies\nthe column equation. The product coordinates\nadd the two $z$'s and add the two $u$'s up to\na bilinear term of the $z$'s. Thus Haar measure\nis constant times $dz\\,du$. The first variable\nhas $m_\\alpha$ real coordinates and the second\n$m_{2\\alpha}$. The two summands in the last\nentry are orthogonal over $\\mathbf R$ by their\nopposite conjugation signs. In the definite\ncase $|z^*B_0 z|=\\|z\\|^2$, and in the remaining\nskew quaternionic case this holds by the\nsingle-line calculation at (XI1).\nOnly the last height is affected, giving\n$$\n e^{\\alpha(H(y))}=\n    \\left(1+\\|z\\|^2+\\tfrac14\\|z\\|^4+|u|^2\\right)^{1/2}.\n$$\nHence the region in question has\n$\\|z\\|\\le\\sqrt2 R$, $|u|\\le R^2$.\nThis proves the measure bound with the claimed\n$Q$ also for the two-root directions.\n\nSumming the integrals on the dyadic shells\n$2^j\\le e^{\\alpha(H(y))/2}<2^{j+1}$ gives\na bound $C\\sum_{j\\ge0}2^{-2j\\delta c_i}\\le C'/\\delta$\nfor $0<\\delta\\le1$. For the last estimate use\nthe chord lower bound for $1-e^{-x}$ on a\nbounded interval. This proves convergence in\n(XI8) and, by the product just proved, (XI6).",
+      "uses": [
+        "ClassicalSphericalWalls",
+        "ClassicalSphericalCell",
+        "ClassicalSphericalProduct",
+        "ClassicalPolarIntegration"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Finally, in (XI5) interpolate the two lower\nbounds on the norm with weights $\\delta$ and\n$1-\\delta$. Taking inverse square roots and\nintegrating gives\n$$\n  e^{-\\rho(t)}\\le\\Xi(a(t))\n       \\le C\\delta^{-L} e^{-\\rho(t)+2\\delta\\rho(t)}\n       \\le C'(1+T)^L e^{-\\rho(t)},                            \\tag{XI9}\n$$\nwhere the last choice is $\\delta=(1+T)^{-1}$,\nsince $0\\le\\rho(t)\\le C T$. This includes\n$t=0$ and every wall, even when the last\ncoordinate does not contribute to $\\rho$.\nWith no roots (XI4) gives $\\Xi=1$. All three\ncalculations (XI3), (XI4) and (XI9) pull back\nto the indicated covers. The compact preimage\nhas probability Haar measure projecting to\nprobability Haar measure by translation invariance,\nand the full Haar measure pushes to a positive\nmultiple of Haar measure by the finite covering\ncharts. The compact kernel introduces no new\nradial parameters.",
+      "uses": [
+        "ClassicalSphericalWalls",
+        "ClassicalSphericalCell",
+        "ClassicalSphericalProduct",
+        "ClassicalPolarIntegration"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

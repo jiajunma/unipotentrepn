@@ -1,0 +1,76 @@
+{
+  "id": "ClassicalSphericalCell",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_spherical.tex",
+  "statement": "The exterior line gives (XI5) and the spherical lower bound. The negative moment (XI6) reduces to (XI7) on the opposite unipotent including disconnected compact groups.",
+  "stmt_deps": [
+    "JAMSRadialParameters"
+  ],
+  "proof_deps": [
+    "ClassicalSphericalProduct",
+    "ClassicalRadialWords"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6–7, all classical dual signatures of Table 2.1, full compact and both covering actions, any positive normalization of Haar. Use A02–A04. Use the actual paired actions for the smooth conclusions.",
+    "issue": 2,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_spherical.tex",
+      "lean/blueprint/src/chapters/written_paintednorm.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_spherical.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use the inner product\non the real Lie algebra from the real trace of\n$X^*Y$. It makes the displayed weight decomposition\northogonal and the compact adjoint action orthogonal.\nPut $m=\\dim_{\\mathbf R}\\mathfrak n$ and take a unit\nvector $v$ on the top exterior line of $\\mathfrak n$.\nWrite $D(g)=\\bigwedge^m\\operatorname{Ad}(g)$ and\n$b(k)=|\\langle D(k)v,v\\rangle|$. Then\n$$\n       \\|D(g)v\\|=e^{2\\rho(H(g))},\\qquad\n       \\max\\{e^{-2\\rho(t)},e^{2\\rho(t)} b(k)\\}\n       \\le \\|D(a(t)k)v\\|\\le e^{2\\rho(t)} .                  \\tag{XI5}\n$$\nThe unipotent adjoint acts on its Lie algebra\nwith determinant one, and $A$ there has determinant\n$e^{2\\rho}$. The largest product of $m$ singular\nvalues on the Lie algebra uses all positive\nweights and the smallest product all negative\nones, with ties allowed at zero. The remaining\nlower bound is projection onto $v$. If $m=0$\nwe use the trivial exterior representation.\nThe upper bound in (XI5) already gives\n$\\Xi(a(t))\\ge e^{-\\rho(t)}$.",
+      "uses": [
+        "ClassicalSphericalProduct",
+        "ClassicalRadialWords"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The other bound will follow from\n$$\n       \\int_K b(k)^{-(1-\\delta)/2}\\,dk\n           \\le C\\delta^{-L},\\qquad 0<\\delta\\le1,             \\tag{XI6}\n$$\nfor a fixed nonnegative integer $L$.\nOn the identity component of $K$ the flags\n$\\bar n P$ with $\\bar n\\in\\bar N$ have full\nmeasure. Indeed on the open cell with all\nsuccessive diagonal block pivots invertible,\nordinary lower-diagonal-upper elimination is\nunique. It respects $B$, since the involution\n$g\\mapsto B^{-1}(g^*)^{-1} B$ preserves each\nof the three factor classes. The diagonal factor\nis in $M_0 A$. Conversely these products have\nthe required pivots. The middle block, when\npresent, counts as one pivot. In quaternionic\ncoordinates invertibility can be tested on the\ncomplex matrices. All these conditions hold at\none and their failures are null on each connected\ncompact coordinate domain by the polynomial zero set test. Explicitly the product of\nthe squared absolute minors is real analytic,\nnonzero at the identity and rational on translated\nCayley boxes. It cannot vanish identically on\nany box of the identity component by continuation.\nThe cell parametrization is injective and has\nsmooth inverse by elimination.",
+      "uses": [
+        "ClassicalSphericalProduct",
+        "ClassicalRadialWords"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "There is a minor component issue here. For the\northogonal row in unequal signature, reflections\nin a definite middle direction and simultaneous\nnegation of both lines of a pair represent the\ncompact components modulo its identity component\nwhen $r>0$. They normalize $\\mathfrak n$. In\nequal nonzero signature the last pair may also\nbe interchanged. This replaces $e_{r-1}$ by\n$-e_{r-1}$ in the zero-based indexing. It\npermutes the positive roots since neither a last\nsingle nor its double is a root in this case.\nIn a definite sum-and-difference frame the\ninterchange reverses one of the two definite\ndirections and negating both lines reverses\nboth. These choices again meet all components.\nThey carry $v$ to $\\pm v$, so right translation\nby them preserves $b$. The compact groups in the\nother rows are connected, as seen by moving\northonormal frames. For $r=0$ one has $b=1$.\nThus it suffices to integrate in the identity\ncomponent even for the split group with two\ncomponents of the maximal-plane space.",
+      "uses": [
+        "ClassicalSphericalProduct",
+        "ClassicalRadialWords"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On this cell, compact probability measure on\nflags has density\n$$\n                 C_0 e^{-2\\rho(H(\\bar n))}\\,d\\bar n .\n$$\nIndeed write $\\bar n=k a n$ in the triangular\ncoordinates. At the identity flag identify the\ntangent with $\\mathfrak g/\\mathfrak p$, where\n$\\mathfrak p=\\operatorname{Lie}P$ here. Take\na left translated basis from $\\bar N$ on the\ncell. After translation back by $k^{-1}$ its\nimage is the adjoint of $a n$ on this quotient.\nThe determinant on the negative weights is\n$e^{-2\\rho(H(\\bar n))}$ and the unipotent\ndeterminant is one. The invariant density is\nunique up to a constant, by compact averaging\nof translates. Also $D(\\bar n)v$ projects to\n$v$ with coefficient one. Every term other than\nthe original one lowers the weight strictly on a\nstrictly positive chamber vector. Therefore\n$b(k(\\bar n))=e^{-2\\rho(H(\\bar n))}$.\nSince $M_0$ preserves the exterior line,\n(XI6) reduces to bounding\n$$\n            \\int_{\\bar N}\n                  e^{-(1+\\delta)\\rho(H(x))}\\,dx .              \\tag{XI7}\n$$\nAll these measure changes may first be used for\nnonnegative functions, so no convergence of the\nlast integral has been assumed. For $\\delta=1$\nthe power in (XI6) means one also on the zero set.\n\nOn a real coordinate box the zero set of a nonzero polynomial is null by isolating the coefficient polynomials in one coordinate, using induction and the univariate root bound with Fubini. Rational functions with nonzero denominators satisfy the same assertion.",
+      "uses": [
+        "ClassicalSphericalProduct",
+        "ClassicalRadialWords"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
