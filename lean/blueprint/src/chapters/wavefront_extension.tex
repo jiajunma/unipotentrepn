@@ -12419,3 +12419,14 @@ vacuum coordinate and its inverse.
   \leanok
   For a surjective algebra map its linear kernel is the underlying submodule of the ring kernel. Pass to the quotient by the kernel, tensor its linear isomorphism to the codomain with the given module, and use the annihilator to remove that quotient. Under the resulting linear equivalence multiplication by the image scalar becomes multiplication by the original scalar.
 \end{proof}
+
+\begin{lemma}[Regularity after passage through the projected algebra]
+  \label{lem:levi_parameter_complete_transfer}
+  \lean{BMSZ.Theory.LeviExtension.Effective.parameter_complete_cancel, BMSZ.Theory.LeviExtension.Effective.parameter_complete_tensor, BMSZ.Theory.LeviExtension.Effective.parameter_complete_transfer}
+  \leanok
+  Suppose $A\to R$ is surjective with kernel annihilating $M$, and $R\to B$ is flat, with compatible scalar maps. If $a$ acts injectively on $M$, then its image acts injectively on $B\otimes_A M$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pass first to the surjective quotient acting on the lattice and then to a flat algebra over it. Regularity survives each step. The scalar tower identifies the two images of the parameter, and tensor cancellation identifies the iterated tensor with the required base change. The construction applies to completion over the projected image even if its original presentation has a kernel.
+\end{proof}

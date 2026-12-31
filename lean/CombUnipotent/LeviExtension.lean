@@ -2005,3 +2005,6 @@ import CombUnipotent.LeviExtension.ParameterDescentEquiv
 import CombUnipotent.LeviExtension.ParameterDescentSurjective
 import CombUnipotent.LeviExtension.ParameterDescentTensor
 import CombUnipotent.LeviExtension.ParameterDescentTransfer
+import CombUnipotent.LeviExtension.ParameterCompleteCancel
+import CombUnipotent.LeviExtension.ParameterCompleteTensor
+import CombUnipotent.LeviExtension.ParameterCompleteTransfer
