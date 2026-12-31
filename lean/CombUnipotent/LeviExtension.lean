@@ -1496,3 +1496,6 @@ import CombUnipotent.LeviExtension.WindowNaturalFixed
 import CombUnipotent.LeviExtension.WindowNaturalImage
 import CombUnipotent.LeviExtension.WindowNaturalRange
 import CombUnipotent.LeviExtension.WindowNaturalIdentity
+import CombUnipotent.LeviExtension.WindowCompactIdentity
+import CombUnipotent.LeviExtension.WindowCompactFinite
+import CombUnipotent.LeviExtension.WindowCompactPoint
