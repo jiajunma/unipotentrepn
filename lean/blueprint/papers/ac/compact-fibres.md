@@ -761,4 +761,47 @@ for the family. The theorem takes the row decompositions and dimension
 equality as inputs. To apply it one must supply those dimensions at the
 given operator and identify the signed middle point.
 
+**Realization at a specified target.** Let $T$ be a nilpotent
+element of the Cartan summand, with a fitted diagram and grading type
+as in [the signed section theorem](../../../CombUnipotent/LeviExtension/PencilFibreTangent.lean).
+Take an isotropic flag $E$ and choose $\delta=0$ or $1$.
+Suppose $\dim E$ is the second column of $T$ plus $\delta$.
+For $\delta=1$ suppose also that the ambient form is symmetric, the
+grading preserves it and the signed pair at index zero is $(1,1)$.
+Use a graded string frame for this very $T$. A positive split flag
+forces a nonempty length-one part, so the frame gives its two-dimensional
+primitive plane with the required form. On every other row take the
+ordinary model above. In the ordinary case there need not be any rows.
+
+Choose all [row corrections](../../../CombUnipotent/LeviExtension/PencilResidualDeformation.lean)
+before varying $z$. Denote their transported sums by $L,Z$. The sum of
+the positive-index widths counts the rows of length at least two. The
+only other contribution is $\delta$. Thus each root has dimension
+$\dim E$ and the graded sum construction applies to both
+$T+zL+z^2Z$ and $T-zL+z^2Z$. For each orientation one nilpotent middle
+element $y$ works for every $z\ne0$, with a conjugator in the given cover
+that may depend on $z$. For $\delta=0$ one has $L=0$. Otherwise take
+$x$ in the length-one row with $Lx\ne0$ and let $p$ be projection onto
+this row in the same frame. Then $Tx=0$, $pT=0$, and
+$p[W,T]x=0$ for every endomorphism $W$. But $p(2L)x\ne0$.
+This [separates the two velocities](../../../CombUnipotent/LeviExtension/PencilResidualTangent.lean)
+even modulo the full space of commutators.
+
+For an eigenvalue $a$ write $d_a(X,n)$ for the dimension of the
+graded primitive quotient of length $n+1$. A string contributes its
+primitive $a$-space to the graded kernel intersected with the image
+of the $n$-th power exactly when its length is greater than $n$.
+Indeed, evaluation in slot zero and insertion there are inverse on the
+kernel, and insertion in slot $n$ witnesses membership in the image.
+Subtract consecutive dimensions. A surviving long string has lost
+two slots without changing its initial grading. The length-one part
+survives only in the ordinary case. Hence both orientations give
+$$
+ d_a(y,n)=d_a(T,n+2)+\mathbf 1_{n=0,\ \delta=0}\,d_a(T,0).
+$$
+This computes all signed primitive dimensions. Identification with a
+particular inducing point still requires inversion of the signed row
+change. Passing from the sections to a module multiplicity also needs
+the local length and induction comparisons.
+
 Apply the result separately to each $J'^i\operatorname{gr}X/J'^{i+1}\operatorname{gr}X$ with $J'=I(Y')$. The sum is the weak source coefficient by [B4](cycles.md#b4-the-associated-cycle-and-its-additivity). The equality of sums follows from exactness on the finite filtration and [S2](specialization.md#s2-specialization-in-one-parameter). An arbitrary point fibre need not be exact on that filtration. In particular the last argument does not replace the layer sum by the dimension of a single fibre of the unreduced module.
