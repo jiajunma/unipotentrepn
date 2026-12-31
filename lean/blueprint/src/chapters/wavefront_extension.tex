@@ -11584,3 +11584,14 @@ vacuum coordinate and its inverse.
   \leanok
   Split the image of $T^n$ by the grading. On each sign, rank-nullity for $T$ gives the dimension of the corresponding endpoints plus the dimension of the opposite sign in the next image. Add the two equations and cancel the next image dimension using the ordinary column formula. Subtract the result at $n+1$ and use the definition of the primitive quotients to obtain the sum of the two primitive dimensions. No nilpotence bound is needed.
 \end{proof}
+
+\begin{lemma}[The endpoint dimension in an arbitrary graded realization]
+  \label{lem:levi_pencil_fibre_realization}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_fibre_entry, BMSZ.Theory.LeviExtension.Effective.pencil_fibre_equation, BMSZ.Theory.LeviExtension.Effective.pencil_fibre_realization}
+  \leanok
+  Suppose a graded linear equivalence realizes $y$ as the sum of the shifts of lengths $w_i$. For any $a$ and $n$, the dimension of $K_n(S,y,a)$ is $\sum_{w_i>n}\dim M_i(a)$, with $M_i(a)$ the primitive eigenspace on row $i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take arbitrary lengths $w_i$ on the primitive spaces and any graded linear realization of their shifts. Transport the endpoint spaces through the realization. Their dimensions in the product are sums of their dimensions on the strings. On string $i$ the contribution is precisely the $a$-eigenspace dimension in the primitive space if $n<w_i$, and zero otherwise. This gives the endpoint dimension on the actual space without choosing an invariant form on any shortened row.
+\end{proof}
