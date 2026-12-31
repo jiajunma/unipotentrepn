@@ -1933,3 +1933,6 @@ import CombUnipotent.LeviExtension.PencilSliceTarget
 import CombUnipotent.LeviExtension.PencilSliceEntry
 import CombUnipotent.LeviExtension.PencilSliceImage
 import CombUnipotent.LeviExtension.PencilSliceWitness
+import CombUnipotent.LeviExtension.PencilSliceSign
+import CombUnipotent.LeviExtension.PencilSliceRange
+import CombUnipotent.LeviExtension.PencilSliceTest
