@@ -1750,3 +1750,6 @@ import CombUnipotent.LeviExtension.PencilColumnEquation
 import CombUnipotent.LeviExtension.PencilColumnFixed
 import CombUnipotent.LeviExtension.PencilColumnSum
 import CombUnipotent.LeviExtension.PencilColumnOrbit
+import CombUnipotent.LeviExtension.PencilColumnWitness
+import CombUnipotent.LeviExtension.PencilColumnRange
+import CombUnipotent.LeviExtension.PencilColumnCoefficient
