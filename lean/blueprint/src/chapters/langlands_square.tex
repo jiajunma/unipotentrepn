@@ -199,3 +199,14 @@ projections and the trace comparison on the specified standard modules.
   \leanok
   Put $S_i$ equal to the image of the chosen finite basis of $E_i$ under $b_i$. The simultaneous projection calculation gives an algebra element which fixes each vector in the selected list and kills the lists at all other indices. For a retraction $p_i b_i=1$ the corresponding compressed traces are $\dim E_j$ at the selected index and zero elsewhere. Evaluating a weighted sum on this one element gives the selected coefficient times $\dim E_j$. No condition on the dimension of the ambient simple modules enters the argument.
 \end{proof}
+
+\begin{lemma}[Recovery of multiplicities from projected traces]
+  \label{lem:levi_window_trace_multiplicity}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.window_trace_multiplicity}
+  \leanok
+  Suppose in addition that each $E_i$ is nonzero. If $c$ and $d$ take values in the nonnegative integers and $F_c=F_d$ on a spanning set of the algebra, then $c=d$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Suppose the chosen windows are nonzero. Let two nonnegative integral weight functions have equal weighted compressed traces on a spanning set of the complex algebra. Extend the equality linearly to every element. For a fixed index $j$ use the element acting as the identity on its window basis and as zero on the other window bases. The resulting equality is $c_j\dim E_j=d_j\dim E_j$ in $\mathbf C$. A nonzero finite dimensional space has positive dimension, so the image of this integer in $\mathbf C$ is nonzero. Cancel it and use injectivity of the natural number cast to obtain equality at $j$. Extensionality handles the whole family, including an empty family.
+\end{proof}
