@@ -1499,3 +1499,7 @@ import CombUnipotent.LeviExtension.WindowNaturalIdentity
 import CombUnipotent.LeviExtension.WindowCompactIdentity
 import CombUnipotent.LeviExtension.WindowCompactFinite
 import CombUnipotent.LeviExtension.WindowCompactPoint
+import CombUnipotent.LeviExtension.WindowProfileLinear
+import CombUnipotent.LeviExtension.WindowProfileFinite
+import CombUnipotent.LeviExtension.WindowProfileLeft
+import CombUnipotent.LeviExtension.WindowProfileSpace

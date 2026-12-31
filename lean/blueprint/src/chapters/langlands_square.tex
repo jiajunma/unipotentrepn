@@ -452,3 +452,14 @@ projections and the trace comparison on the specified standard modules.
   \leanok
   An idempotent is the identity on every vector in its range, by writing a vector as the image of a preimage. Hence restricting the codomain to that range and taking the natural inclusion gives a split pair. Any finite dimensional subspace containing all the images bounds the dimension of the range. A nonzero fixed vector gives a nonzero image.
 \end{proof}
+
+\begin{lemma}[Coefficients of one compact-finite vector]
+  \label{lem:levi_window_profile_space}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.window_profile_linear, BMSZ.Theory.LeviExtension.CompactBase.window_profile_finite, BMSZ.Theory.LeviExtension.CompactBase.window_profile_left, BMSZ.Theory.LeviExtension.CompactBase.window_profile_space}
+  \leanok
+  For a vector $x$ with finite dimensional $K$-orbit span and continuous matrix coefficients there exists a finite dimensional left translation invariant space of continuous functions containing $k\mapsto\ell(r(k)x)$ for every linear functional $\ell$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a chosen vector $x$, all its matrix coefficients form the range of the linear map $\ell\mapsto(k\mapsto\ell(r(k)x))$. Each such function depends only on the restriction of $\ell$ to the orbit span of $x$. If that span is finite dimensional, the range lies in a linear image of its finite dimensional dual. Translation by $h$ acts by replacing $\ell$ with $\ell\circ r(h)$. Thus the range is finite dimensional, stable under left translations, and consists of continuous functions whenever the given coefficients are continuous.
+\end{proof}
