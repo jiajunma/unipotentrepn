@@ -1,0 +1,68 @@
+{
+  "id": "JAMSLemma115",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/painted.md",
+  "statement": "For the two steps from an inner orthogonal label the maps on complete marked lists are exactly the two formulas of P2, with exponent half the tail difference. They also give 11.6 and the first pairs in the one-column cases.",
+  "stmt_deps": [
+    "JAMSExtendedPainting"
+  ],
+  "proof_deps": [
+    "JAMSPaintedRecords",
+    "JAMSLemma1010",
+    "ACM3",
+    "ACM4",
+    "ACM5"
+  ],
+  "bmsz": {
+    "scope": "JAMS A01, A02, A05, A07 in §§3–5 and 10–11. All good-parity lists for the six isometry rows, fixed ordered signatures and genuine character in M. Use full orthogonal groups, independent selection on the special shapes, and a final bit exactly in B and nonempty D.",
+    "issue": 695,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/painted.md",
+      "lean/blueprint/papers/counting/descent.md",
+      "lean/blueprint/papers/ac/marks.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/painted.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Write $P_w$ for prepending a first pair $w$ and increasing\nevery other length by one, $T$ for the symplectic involution\nof M4, $\\Delta$ for total determinant and $E$ for $\\det_-$.\nThese act on the characters of entire chains. An augmentation\nwith a negative count before twisting contributes zero.\nFor the inner orthogonal class $L$ write $L^+,L^-$ for\ncutting one positive mark in the first or second coordinate\nof its length-one pair, respectively. A nonpositive mark in\nthe tested coordinate gives zero. Keep any other coordinate\nunchanged. This is the character rule of M4.",
+      "uses": [
+        "JAMSPaintedRecords",
+        "JAMSLemma1010",
+        "ACM3",
+        "ACM4",
+        "ACM5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At $x,y>0$ let $a,b$ be as in P1, $j=(a-b)/2$ and\n$h$ half the difference of the first two BV columns of\nthe intermediate orbit. If $y>z$, the class in (4.22)\nbefore the final bit is\n$$\n E^\\epsilon P_{(a,b)} T^j P_{(h,h)}\\Delta^\\delta L .\n$$\nHere $\\delta$ is exactly the first selection bit of the\nintermediate painting, zero if that pair is not primitive.\nAt $y=z>0$ it is instead the sum\n$$\n E^\\epsilon P_{(a,b-1)} T^j P_{(0,0)} L^+\n  \\ +\\ E^\\epsilon P_{(a-1,b)} T^j P_{(0,0)} L^- .\n$$\nIndeed the symplectic step has excess zero in the first\ncase and one in the second, with a balanced augmentation\nby M3. Its two possible positive cuts have no determinant\nbit at a tie. For a cut $(i,l)$ the intermediate head\ncounts are $(m-u+i,m-v+l)$. On the next step the\nopposite of each head is added. The remaining counts\nare $(a-l,b-i)$. The two symplectic powers act on the\nsame intermediate list and add to $j$ modulo two. In\n$D$ their sum minus $j$ is $u-v$, in $B$ it is $u-v+1$.\nBoth are even. This uses the genuine character before the\ncut in the $M$ calculation. Finally a length-one row has\none box, so $E^\\epsilon$ multiplies just the second mark\nthere by $(-1)^\\epsilon$, acting at longer rows by the\nfull M4 formula. This gives 11.5–6 including every branch\nwhose augmentation vanishes. At $y=0$ in $B$ the empty\n$M$ gives the single pair $(P,(-1)^\\epsilon Q)$ directly.\nThe one-column $D$ case also gives this pair since $h=0$\nand $L$ is the empty diagram.",
+      "uses": [
+        "JAMSPaintedRecords",
+        "JAMSLemma1010",
+        "ACM3",
+        "ACM4",
+        "ACM5"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

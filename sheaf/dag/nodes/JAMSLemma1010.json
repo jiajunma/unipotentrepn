@@ -1,0 +1,63 @@
+{
+  "id": "JAMSLemma1010",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/histories.md",
+  "statement": "Every nonempty row of a painted recursion gives a good descent in 10.1, with the precise orbit of the smaller label even at a tied first pair and in dimension zero.",
+  "stmt_deps": [
+    "JAMSExtendedPainting"
+  ],
+  "proof_deps": [
+    "ACH2",
+    "JAMSLemma47",
+    "CountingProposition101",
+    "JAMSLemma37"
+  ],
+  "bmsz": {
+    "scope": "JAMS A01, A02, A05, A07 in §§3–5 and 10–11. All good-parity lists for the six isometry rows, fixed ordered signatures and genuine character in M. Use full orthogonal groups, independent selection on the special shapes, and a final bit exactly in B and nonempty D.",
+    "issue": 695,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/histories.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/histories.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For clarity write $R$ for the sum of the rows, $x=r_1>0$, $y=r_2$ (zero if absent). The $B,M$ rows are even and the other rows odd. In $C,C^*$ the number of rows is odd, in $D,D^*$ even. Let $\\lambda_s$ be $1$ for $B$, $-1$ for $C,C^*$ and $0$ otherwise. Put\n$$\n N=R+\\lambda_s,\\qquad n=R-x+\\lambda_{s'} .\n$$\nThese are the target and source dimensions. To compute the columns of $\\mathcal O$ in $B,D,D^*$ put $x+1$ first and pair the remaining rows. In the other cases pair all rows from the start. A positive equal pair stays unchanged. A strict positive pair $(u,v)$ gives $(u-1,v+1)$. A remaining even row $u$ gives $(u-1,1)$ and a remaining odd row $u$ gives $(u-1)$, with zeros suppressed. Empty $B$ gives the column $(1)$ and the other valid empty cases give the empty shape.\n\nThese columns are decreasing in the weak sense. The gap in a strict pair is at least two, its second entry can only increase and the next first entry can only decrease. Equal parity of the entries of each column pair, with an implicit terminal zero, gives the required parity of the forbidden row multiplicities. The sums give the stated dimensions, including the singleton cases. This is the finite diagram rule, independent of the associated variety of any maximal ideal.\n\nLet $p,q$ be the first two columns, zero where absent. Compute $d=n-N+p$.",
+      "uses": [
+        "ACH2",
+        "JAMSLemma47",
+        "CountingProposition101",
+        "JAMSLemma37"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "| Target case | Columns at the start | $d$ | Reason for goodness |\n|---|---|---:|---|\n| $B,D,D^*$ | $p=x+1,\\ q\\le y$ | $0$ | $p>q$ |\n| $C,M$ with $x=y>0$ | $p=q=x$ | $1$ | no length-one chains |\n| $C,M,C^*$ with $x>y>0$ | $p=x-1,\\ q=y+1$ | $0$ | zero excess |\n| $C,C^*$ with just $x$ | $p=x-1,\\ q=0$ | $0$ | zero excess |\n| $M$ with just $x$ | $p=x-1,\\ q=1$ | $0$ | zero excess |\n\nIn $C^*$ a balanced first pair is excluded by the quaternionic domain using the painting criterion of Counting 10.1, proved in this library. Deleting $p$ and replacing $q$ by $q+d$ gives the columns for $\\tau'$ in each row. In the balanced case it changes $x$ to $x+1$, the unpaired first column after descent. For a lone even row the remaining $1$ gives the empty $B$ seed. This proves 4.7 and 10.10 in the range of the recursion.",
+      "uses": [
+        "ACH2",
+        "JAMSLemma47",
+        "CountingProposition101",
+        "JAMSLemma37"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

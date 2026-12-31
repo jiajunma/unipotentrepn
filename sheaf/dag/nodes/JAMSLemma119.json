@@ -1,0 +1,54 @@
+{
+  "id": "JAMSLemma119",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/painted.md",
+  "statement": "On an orthogonal list with r₁>r₃ the two opposite cuts augmented by zero with exponents differing by one cannot be equal and nonzero.",
+  "stmt_deps": [
+    "JAMSExtendedPainting"
+  ],
+  "proof_deps": [
+    "JAMSProposition118",
+    "JAMSLemma115",
+    "JAMSPaintedRecords",
+    "ACM1"
+  ],
+  "bmsz": {
+    "scope": "JAMS A01, A02, A05, A07 in §§3–5 and 10–11. All good-parity lists for the six isometry rows, fixed ordered signatures and genuine character in M. Use full orthogonal groups, independent selection on the special shapes, and a final bit exactly in B and nonempty D.",
+    "issue": 700,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/painted.md",
+      "lean/blueprint/src/chapters/written_tailtests.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/painted.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use the two existential tests of (PT3), proved by the branch\ncalculation (PT4). The covering hypothesis for this comparison\nis $r_1>r_3$ in the orthogonal list. We claim that whenever\n$L^-\\ne0$ there is a term of $L$ with **both** first marks\npositive. Here $L$ is before any final determinant. By (PT3)\nwe have $\\epsilon=0$. In the one-column case use the two\npositive coordinates required by P1. In a strict middle step\nof P2 every term has positive coordinates $a,b$. At a tied\nmiddle step $x>z=y>0$, hence $a+b=x-y+2\\ge4$. If $b\\ge2$\nthe inner plus branch is available and gives $(a,b-1)$.\nIf $b=1$, then $a\\ge3$ and $\\epsilon=0$ forces $\\beta=0$.\nThe inner minus branch is therefore available and gives\n$(a-1,1)$. Both witnesses have the claimed property.\n\nIt follows that for any $j$ and any inner cycles of this\northogonal list,\n$$\n T^{j+1}P_{(0,0)}L^- = T^j P_{(0,0)}K^+\n \\quad\\Longrightarrow\\quad L^-=0 .\n$$\nOtherwise cancel $T^j$. Cutting the second coordinate of the\nwitness leaves its first positive, so on the left there is a\nterm with strictly negative first mark at length two. The\nright side has no such term since a surviving positive cut\nleaves the first coordinate nonnegative. The coefficients\nare positive and the marked basis is independent. This proves\n11.9.",
+      "uses": [
+        "JAMSProposition118",
+        "JAMSLemma115",
+        "JAMSPaintedRecords",
+        "ACM1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

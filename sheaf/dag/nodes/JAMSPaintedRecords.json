@@ -1,0 +1,83 @@
+{
+  "id": "JAMSPaintedRecords",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/painted.md",
+  "statement": "The signatures and bits (PT1)–(PT2) are in bijection with the extended inner parameters. The two last-letter tests are exactly the indicated inequalities. The compatible correspondence with full labels adds only the allowed determinant bit.",
+  "stmt_deps": [
+    "JAMSExtendedPainting"
+  ],
+  "proof_deps": [
+    "CountingProposition108",
+    "CountingProposition109",
+    "JAMSLemma1010",
+    "JAMSProposition315",
+    "CountingOddOrthogonalInverse",
+    "CountingStarDescent"
+  ],
+  "bmsz": {
+    "scope": "JAMS A01, A02, A05, A07 in §§3–5 and 10–11. All good-parity lists for the six isometry rows, fixed ordered signatures and genuine character in M. Use full orthogonal groups, independent selection on the special shapes, and a final bit exactly in B and nonempty D.",
+    "issue": 695,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/painted.md",
+      "lean/blueprint/papers/counting/descent.md",
+      "lean/blueprint/src/chapters/written_tailtests.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/painted.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use the **special** shapes with the separate selection and the\ncorrected descent G1. Attach the ordered signatures, the input\ndeterminant in $C,M$ and the output $\\det_-$ in $B,D$ of\nH1. For the orthogonal rows also allow\na final determinant $e$ exactly on $B$ and nonempty $D$.\nAn inner orthogonal parameter always has $e=0$. Distinguish\nthe two tests $t_+,t_-$ in (PT1)–(PT3). We show that the\ndomain on these successive signatures and bits is precisely\nthe range of the paintings, with a unique reconstruction.\n\nThe empty seeds are forced, except for the two labels in\n$B$ distinguished by signature. There $\\epsilon=1$ gives the\nrequired sign before $e$, trivial on the positive line and\ndeterminant on the negative line. When $B$ has one row and\nsignature $(P,Q)$, use G5 with $(a,b)=(P,Q+1)$. In the\nabsence of $d$, G8 gives a unique column containing $s$\nor $c$ since $b>0$. With $d$ one needs $a>0$ and $b>1$,\nand these suffice. Indeed after setting aside $d$ the\nremaining coordinates have equal parity. Use $c$ for two\nodd coordinates, and for two even ones the remaining\npositive second coordinate requires at least one $s$.\nThus precisely $\\epsilon=1$ is allowed on either axis,\nand both bits in the interior. In all these cases and\non empty $B$ put $t_+=[P>0]$, $t_-=[\\epsilon=0]$.\nFor empty $D$ both tests are zero.",
+      "uses": [
+        "CountingProposition108",
+        "CountingProposition109",
+        "JAMSLemma1010",
+        "JAMSProposition315",
+        "CountingOddOrthogonalInverse",
+        "CountingStarDescent"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In a nonempty $C,M$ step G3 gives exactly (PT1).\nAt strict inequality the difference from the next row\nis positive even unless it is the single odd row of\n$C$. Thus the first selection supplies a free bit\nexcept on empty $D$ precursor. This includes a lone\neven $M$ row, with both $B$ labels available. At a\npositive tie the first bit is zero and the inner tail\ncannot end in $s$. This is exactly $t_+=1$ by the\northogonal calculation below or the initial rule above.\nAll later choices have their unique shifted positions.\n\nFor $B,D$ with $x,y>0$ let $(u,v)$ be the signature\ntwo steps down and $(m,m)$ the intermediate signature.\nThe dual sizes give $2m-u-v=y-1$. Hence (G4) is\nequivalent to\n$$\n a=P-2m+v,\\qquad b=Q-2m+u,\\qquad a+b=x-y+2 .\n$$\nHere $(a,b)$ is the corrected tail signature. The entire\nintermediate selection is retained. At $y>z$ every tail\nis allowed and at $y=z$ the first middle bit is forced\nzero. The double successor is the descent of the middle\npainting. G3 determines that middle painting uniquely\nfrom this double successor, so the inverse of the two\ndeletions gives exactly the prescribed intermediate one.",
+      "uses": [
+        "CountingProposition108",
+        "CountingProposition109",
+        "JAMSLemma1010",
+        "JAMSProposition315",
+        "CountingOddOrthogonalInverse",
+        "CountingStarDescent"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Without a restriction on the tail, G8 gives one column\nwithout $d$ for all $a,b\\ge0$, and one with $d$ exactly\nfor $a,b>0$. At a tie an inner $s$ is excluded by G3,\nan inner $d$ imposes no further restriction, and an\ninner $r,c$ requires a tail containing $s$ or $c$ by\nG4–G5. This means $b\\ge1$ without $d$ and $b\\ge2$\nwith $d$. Thus for\n$\\beta=[y=z>0\\text{ and }t_-(\\rho)=0]$, where $\\rho$\ndenotes the inner double successor, the range is precisely\n$$\n a\\ge0,\\quad b\\ge\\beta,\\qquad\n \\epsilon=1\\ \\text{allowed},\\qquad\n \\epsilon=0\\ \\text{allowed just if }a>0,\\ b>\\beta .\n$$\nPut $t_+=[a>0]$, $t_-=[\\epsilon=0]$. These test exactly\nlast letter different from $s$, respectively equal to $d$.\nThis proves (PT2) with both implications. Induction on\nthe row length of the list justifies using the preceding\ntests. The same proof gives the one-column $D$ case\n$(x,1)$ with $a=P,b=Q$. The two quaternionic rows have\nthe unique signature reconstruction of G7, since the\nsuccessive signature differences recover all free $u_i$.",
+      "uses": [
+        "CountingProposition108",
+        "CountingProposition109",
+        "JAMSLemma1010",
+        "JAMSProposition315",
+        "CountingOddOrthogonalInverse",
+        "CountingStarDescent"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

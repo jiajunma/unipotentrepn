@@ -1,0 +1,87 @@
+{
+  "id": "JAMSProposition411",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/painted.md",
+  "statement": "On a quasi-distinguished list the map from full labels at any fixed signature to admissible orbit data given by the single geometric term is bijective. This includes 11.1,11.13–15 and 11.17(c).",
+  "stmt_deps": [
+    "JAMSExtendedPainting"
+  ],
+  "proof_deps": [
+    "JAMSProposition410",
+    "JAMSPaintedRecords",
+    "JAMSLemma115",
+    "JAMSLemma1010",
+    "JAMSStarCycles",
+    "CountingProposition108",
+    "ACD1",
+    "ACM1",
+    "ACM3",
+    "ACM4",
+    "ACM5"
+  ],
+  "bmsz": {
+    "scope": "JAMS A01, A02, A05, A07 in §§3–5 and 10–11. All good-parity lists for the six isometry rows, fixed ordered signatures and genuine character in M. Use full orthogonal groups, independent selection on the special shapes, and a final bit exactly in B and nonempty D.",
+    "issue": 700,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/painted.md",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/counting/descent.md",
+      "lean/blueprint/papers/ac/marks.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/painted.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "There is no positive designated tie. This property survives\ndeleting the first row since a designated pair in the successor\nhas a designated preimage. Hence all excesses are zero. We\ninvert (4.22) at the level of arbitrary **typed** marked\ndiagrams of the required shape, with no assumption that a\ngiven mark has already been realized by an admissible line.\n\nFor $B$ and nonempty $D$ the first pair has positive total\nabsolute size. For its absolute counts $a_0,b_0$ the possible\nsigns on nonzero entries are arbitrary. Solve uniquely\n$$\n (A,B)=((-1)^e a_0,(-1)^{e+\\epsilon}b_0).\n$$\nWhen both are nonzero the two signs determine the two bits.\nOn an axis put $\\epsilon=1$ by P1, and the nonzero entry\ndetermines $e$. This is the full one-column inverse by P1–P2,\nincluding empty $B$. Empty $D$ has only the empty diagram and\n$e=0$. Otherwise undo both twists on **all** lengths, delete\nthe first pair and undo the common symplectic involution of\nM4 before continuing on the smaller symplectic diagram. The\nremaining multiplicity tests are those of the successor\nsince the orthogonal factors move from odd to even lengths,\nand the paired counts from even to odd. The size gives the\nrequired balanced signature. By induction recover its full\nparameter. In P1 the recovered intermediate selection and\ndouble successor are now known. Since $y>z$ the inverse permits\nexactly $a=a_0,b=b_0$ with these bits. To check the signature,\nthe intermediate diagram comes by a strict augmentation\nfrom the double successor. Its head counts are therefore\n$(m-u,m-v)$, so adding their opposites and the first pair\ngives exactly the equations for $P,Q$ of P1.",
+      "uses": [
+        "JAMSProposition410",
+        "JAMSPaintedRecords",
+        "JAMSLemma115",
+        "JAMSLemma1010",
+        "JAMSStarCycles",
+        "CountingProposition108",
+        "ACD1",
+        "ACM1",
+        "ACM3",
+        "ACM4",
+        "ACM5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $C,M$ the first pair is the nonnegative forced diagonal.\nDelete it provisionally and read the ordered signature of\nthe shorter list. This determines the exponent in M4. Undo\nthe corresponding $T$ on the original diagram and delete the\ndiagonal. Typing interchanges as before. By induction the\nresult has a unique orthogonal parameter with its final bit.\nUse this bit as $\\delta$ in (PT1), available at every strict\ndrop except at empty $D$, whose bit was fixed zero. Restore\nthe unique painting by G3. Empty $M$ has only the empty\ndiagram and its genuine line. All deletions remove one dual\nrow, even for the size-zero target of $[1]$.\n\nThese operations are mutually inverse by M3–M4 and P1, with\nthe one-column formulas including both axes. For $C^*,D^*$\nuse G9. Every resulting parameter gives a single term since\nthere is no excess. Its geometric fibre is an actual admissible\nline by M5. Conversely any admissible line has a typed mark\nby M1, and this inverse constructs a parameter realizing it.\nEquality of readings identifies the lines on the full\nstabilizer by M1. Signatures are recovered by counting the\nalternating signs along every chain, so both inverse identities\nrestrict to any prescribed form, including empty fibres.\nThis proves 4.11, 11.13–15 and the bijective part of 11.17.",
+      "uses": [
+        "JAMSProposition410",
+        "JAMSPaintedRecords",
+        "JAMSLemma115",
+        "JAMSLemma1010",
+        "JAMSStarCycles",
+        "CountingProposition108",
+        "ACD1",
+        "ACM1",
+        "ACM3",
+        "ACM4",
+        "ACM5"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
