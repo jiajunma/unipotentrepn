@@ -1856,3 +1856,6 @@ import CombUnipotent.LeviExtension.PencilLimitImage
 import CombUnipotent.LeviExtension.PencilLimitPair
 import CombUnipotent.LeviExtension.PencilLimitRealization
 import CombUnipotent.LeviExtension.PencilLimitMatrix
+import CombUnipotent.LeviExtension.PencilLimitRange
+import CombUnipotent.LeviExtension.PencilLimitWitness
+import CombUnipotent.LeviExtension.PencilLimitNonzero
