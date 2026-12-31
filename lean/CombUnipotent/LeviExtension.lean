@@ -2026,3 +2026,6 @@ import CombUnipotent.LeviExtension.LatticeParameterFormula
 import CombUnipotent.LeviExtension.CovariantLatticeLeft
 import CombUnipotent.LeviExtension.CovariantLatticeInjective
 import CombUnipotent.LeviExtension.CovariantLatticeFinite
+import CombUnipotent.LeviExtension.CovariantLatticeParameter
+import CombUnipotent.LeviExtension.CovariantLatticePower
+import CombUnipotent.LeviExtension.CovariantLatticeModule
