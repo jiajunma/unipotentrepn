@@ -11573,3 +11573,14 @@ vacuum coordinate and its inverse.
   \leanok
   On a string of length $m+1\le n$ the $n$-th power vanishes at every coordinate. Only the zero endpoint has a lift. The string of length zero has no coordinates at all, so its space is zero for every $n$. These two cases together with the surviving strings give the same cutoff formula for every length.
 \end{proof}
+
+\begin{lemma}[Ungraded columns and primitive signs]
+  \label{lem:levi_pencil_fibre_coefficient}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_fibre_positive, BMSZ.Theory.LeviExtension.Effective.pencil_fibre_negative, BMSZ.Theory.LeviExtension.Effective.pencil_fibre_pair, BMSZ.Theory.LeviExtension.Effective.pencil_fibre_coefficient}
+  \leanok
+  For every skew odd $T$ and $n\ge0$, column $n$ equals the sum of the two endpoint dimensions, and the drop to the next column is the sum of the two primitive dimensions in degree $n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Split the image of $T^n$ by the grading. On each sign, rank-nullity for $T$ gives the dimension of the corresponding endpoints plus the dimension of the opposite sign in the next image. Add the two equations and cancel the next image dimension using the ordinary column formula. Subtract the result at $n+1$ and use the definition of the primitive quotients to obtain the sum of the two primitive dimensions. No nilpotence bound is needed.
+\end{proof}

@@ -1798,3 +1798,7 @@ import CombUnipotent.LeviExtension.PencilFibreDimension
 import CombUnipotent.LeviExtension.PencilFibreZero
 import CombUnipotent.LeviExtension.PencilFibreAmbient
 import CombUnipotent.LeviExtension.PencilFibreFormula
+import CombUnipotent.LeviExtension.PencilFibrePositive
+import CombUnipotent.LeviExtension.PencilFibreNegative
+import CombUnipotent.LeviExtension.PencilFibrePair
+import CombUnipotent.LeviExtension.PencilFibreCoefficient
