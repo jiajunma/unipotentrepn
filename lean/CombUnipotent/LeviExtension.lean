@@ -1883,3 +1883,6 @@ import CombUnipotent.LeviExtension.PencilBranchTest
 import CombUnipotent.LeviExtension.PencilBranchDimension
 import CombUnipotent.LeviExtension.PencilBranchCoefficient
 import CombUnipotent.LeviExtension.PencilBranchFormula
+import CombUnipotent.LeviExtension.PencilInducedZero
+import CombUnipotent.LeviExtension.PencilInducedRight
+import CombUnipotent.LeviExtension.PencilInducedLeft
