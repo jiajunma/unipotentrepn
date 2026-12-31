@@ -1,0 +1,60 @@
+{
+  "id": "SpringerFlatOrbit",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/springer.md §S9",
+  "statement": "For a connected orbit O the orbit map G→O is flat. Pulling a reduced variety back along this map gives a reduced variety. Top lengths pull back with coefficient one on each component above a reduced top.",
+  "stmt_deps": [
+    "SpringerIncidence",
+    "SpringerCoherentClasses"
+  ],
+  "proof_deps": [
+    "JosephDimension",
+    "ACG5a",
+    "SpringerSupport",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.7, complex reductive Lie algebra, connected adjoint group of the semisimple part. Use coherent classes and top cycles on the indicated supports. Use all components of a stabilizer and take polynomial functions on the whole Cartan.",
+    "issue": 176,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/springer.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/springer.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Here are details of the base change. The orbit map\n$p:G\\to O$, $g\\mapsto gx$, is surjective and has\nsurjective differential by O1 and translation. Its\nfibres have dimension $h=\\dim G_x$. Pullback is exact,\nalso after fibre product with a variety over $O$. At a\nclosed point choose regular parameters on $O$ and\ncomplete their pullbacks to local coordinates on $G$\nby the differential criterion. The completed map is\nthe power series inclusion adding $h$ variables by G5.\nExactness on finite modules follows by extending through\ncompletion on the source ring and then coefficientwise\nin the additional variables. This tests exactness on\nthe target by faithful completion for finite modules.\nIn detail, the completed pullback of a finite presentation\nis obtained by the indicated substitutions. The resulting\nexactness for inclusions of finite modules over the base\nimplies flatness. Any finite tensor relation witnessing\nfailure of injectivity already occurs in a finitely\ngenerated submodule containing all entries of that\nrelation, together with its intersection with the\ngiven submodule, finite by Noetherianity. Affine-local\nexactness is detected at closed points since a nonzero\nfinite module has a maximal ideal in its support. Flatness\nsurvives a change of base by associativity of tensor.",
+      "uses": [
+        "JosephDimension",
+        "ACG5a",
+        "SpringerSupport",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The pullback of a reduced variety over $O$ is reduced.\nOn an affine open of that variety choose a nonzerodivisor\nwhose nonvanishing locus separates its components and\nis smooth. This is possible by taking a function zero\non the intersections and singular loci but in none of\nthe finitely many minimal primes, using O1 and a general\nlinear combination. Over this open the pulled back space\nis smooth. In local series coordinates the equations\nidentifying the two maps to $O$ eliminate the pulled\nback base parameters in $G$ and leave $h$ free variables.\nFaithfulness in G5 implies reducedness there. Localization\nat that function remains injective after flat pullback,\nwhich proves reducedness everywhere. All these assertions\nalso hold on affine pieces of locally closed restrictions.\nInverse images of sets of dimension $\\le b$ have dimension\nat most $b+h$ by O1. By S3 pullback of a top structure\nsheaf therefore gives the sum of the top components\nof its inverse image with coefficient one.",
+      "uses": [
+        "JosephDimension",
+        "ACG5a",
+        "SpringerSupport",
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "SpringerShortFlag",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/flags.md §S2",
+  "statement": "For the partial flag line of a simple s the section x mod u_P cuts the vector subbundle over the partial cotangent bundle. For ℓ(sw)=ℓ(w)+1 the short pair section is unique and regular. The cut there is one independent coordinate, and forgetting the first flag then taking all refinements gives the long open stratum once.",
+  "stmt_deps": [
+    "SpringerIncidence"
+  ],
+  "proof_deps": [
+    "SpringerPairs",
+    "CasianF2",
+    "JosephParabolicIncidence",
+    "JosephDimension"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.7, complex reductive Lie algebra, connected adjoint group of the semisimple part. Use coherent classes and top cycles on the indicated supports. Use all components of a stabilizer and take polynomial functions on the whole Cartan.",
+    "issue": 176,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/flags.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/flags.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For a simple root $\\alpha$ write $s=s_\\alpha$ and let $P_s$\nadjoin the negative simple root subgroup to $B$.\nIts quotient $P_s/B$ is a projective line. Indeed the\nroot $\\mathrm{SL}_2$ and the torus normalize the group\nwith Lie algebra\n$\\mathfrak u_s=\\bigoplus_{\\beta>0,\\beta\\ne\\alpha}\\mathfrak g_\\beta$\nby the simple root strings. Modulo this group the root\n$\\mathrm{SL}_2$ supplies all the flags by the two-cell\ncalculation $P_s=B\\sqcup B\\dot s B$. The rank-one quotient\nflag is the line in the two-dimensional root model, with\nthe two usual affine charts from the two unipotent subgroups.\nTheir maps have regular inverses by the root charts. Thus\n$X\\to X_s=G/P_s$ is locally a product with a projective\nline by the opposite charts of O3. The tangent weight at\nthe original flag in the line is $-\\alpha$, and at $\\dot s B$\nit is $\\alpha$.",
+      "uses": [
+        "SpringerPairs",
+        "CasianF2",
+        "JosephParabolicIncidence",
+        "JosephDimension"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use $\\mathcal L_\\lambda$ for the line bundle associated to\na $B$-character $\\lambda$, with **fibre** character $\\lambda$\nat $B$. For $F$ varying over a fixed partial flag $P$ the\nsubspace $\\mathfrak u_P$ is the same. The quotient\n$\\mathfrak n_F/\\mathfrak u_P$ is $\\mathcal L_\\alpha$.\nConsequently $x\\bmod\\mathfrak u_P$ on $M$ is a section of\nthis line. Its zero scheme $M^0$ is a vector subbundle of\ncodimension one and forgetting $F$ there gives a projective\nline bundle over\n$$\n              M_s=\\{(x,P):x\\in\\mathfrak u_P\\}.\n$$\nAll other flag variables may be retained. In particular on\n$Z$ the vanishing condition in the first variable gives\nthe full line of refinements over\n$x\\in\\mathfrak u_P\\cap\\mathfrak n_{F'}$. On a reduced\nsubvariety the zero scheme of the section may have extra\nstructure. We will take its two Koszul homology modules\nbefore restricting classes to the reduced support.\n\nSuppose $\\ell(sw)=\\ell(w)+1$. Over the partial pair orbit\nof $(P_s,\\dot wB)$ there is exactly one flag in the first\nline giving relative position $w$, and all the others give\n$sw$. Indeed $w^{-1}\\alpha>0$, so the stabilizer of the\nsecond flag contains the positive simple root group. On\nthe line this fixes the short flag and is transitive on\nits complement, which includes $\\dot sB$. The two positions\nare distinct. The short section is regular. The short pair\norbit projects bijectively to the partial orbit and one\ntranslates a generically regular inverse as in S1.",
+      "uses": [
+        "SpringerPairs",
+        "CasianF2",
+        "JosephParabolicIncidence",
+        "JosephDimension"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At the short flag the common root space contains the\n$\\alpha$-direction, so imposing $x\\in\\mathfrak u_P$ there\ncuts one independent linear coordinate with multiplicity\none. At the flag $\\dot s B$ the missing direction would be\n$-\\alpha$, absent from the second nilradical\n$\\operatorname{Ad}(\\dot w)\\mathfrak n$. Thus every long\npair over this partial orbit already satisfies the vanishing.\nIt follows that passing from short pairs to this divisor,\nforgetting the first flag and taking all refinements, gives\nthe long stratum once on its open part. In general changing\none first flag within such a line changes the position\nonly between $w$ and $sw$, by the same argument with the\nshorter of the two.",
+      "uses": [
+        "SpringerPairs",
+        "CasianF2",
+        "JosephParabolicIncidence",
+        "JosephDimension"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "SpringerSupport",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/flags.md §S3",
+  "statement": "On the quasi-projective spaces with torus embeddings under consideration, the coherent group on a closed set maps onto the kernel of restriction to its open complement, which is surjective. Classes with prescribed support can be calculated on the reduced support. The ordinary top quotient is free by generic lengths.",
+  "stmt_deps": [
+    "SpringerCoherentClasses"
+  ],
+  "proof_deps": [
+    "ACFA2",
+    "ACFA3",
+    "JosephDimension"
+  ],
+  "bmsz": {
+    "scope": "Finite modules over finite type complex algebras, with rational actions of the indicated algebraic groups. Retain components.",
+    "issue": 176,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/flags.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/flags.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Use the Grothendieck group $K_T(Y)$ of coherent sheaves\nwith a torus action compatible with the action on $Y$.\nIt has the exact sequence relations and is a module over\n$R=\\mathbf Z[X^*(T)]$ by twisting the coefficients.\nThe same constructions without torus action give $K(Y)$.\nAll spaces below are locally closed in products of projective\nspaces of representations and affine representations.\nFor flags one takes exterior coordinates in the Grassmannian\nof Lie subalgebras. Closed subschemes on a given support\ncan be used too.\n\nHere are the needed presentation facts. For a closed invariant\nsubset $D$ with open complement $U$, extension from $D$ and\nrestriction to $U$ give an exact sequence\n$$\n      K_T(D)\\longrightarrow K_T(Y)\\longrightarrow K_T(U)\n                      \\longrightarrow 0.                        \\tag{S}\n$$\nThe first arrow need not be injective. To justify extension\nfrom an open, embed in the closure in projective space after\nhomogenizing and taking products of homogeneous coordinates.\nFor the spaces with a linear torus action this is equivariant.\nPushforward from a quasi-compact open of a closed subscheme\nis quasi-coherent. On an affine chart take sections as the\nequalizer on a finite principal cover and its overlaps,\nwhich commutes with localization. The same calculation with\nthe torus factor shows that the action is rational on invariant\naffine charts, since the tensor product with the torus\ncoordinate ring is flat. Every section there is a finite\nsum of weights by the Laurent coefficients of the action.",
+      "uses": [
+        "ACFA2",
+        "ACFA3",
+        "JosephDimension"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For precision about finite subsheaves, cover the open in\nquestion by finitely many projective principal opens of\nhomogeneous weight vectors. These exist by separating the\npoint from the invariant closed complement with a homogeneous\nequation and taking one weight component nonzero there.\nTake finite weight generators on these affines. For a section\non the open where the homogeneous polynomial $f$ is nonzero,\nmultiply by $f^r$ to extend to a twisted section of the\nquasi-coherent pushforward on the projective closure.\nIndeed on each standard chart trivialize the twist, clear\nthe powers of the local equation of $f$ and increase the\ncommon exponent to annihilate the differences on the finitely\nmany overlaps. This proves extension even in the presence\nof torsion. Take the indicated weight component of the extended\nsection using the finite invariant affine cover. The images\nof the corresponding finitely many line bundles with character\ntwists generate an equivariant coherent subsheaf agreeing with\nthe original sheaf on the open. Restrict back to $Y$.\nThis proves surjectivity. The identical argument works\nfor a quasi-projective scheme cut out by equations on a\nclosed support, or one can use the following ideal filtration.",
+      "uses": [
+        "ACFA2",
+        "ACFA3",
+        "JosephDimension"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the kernel in (S), two extensions are equal modulo\nclasses supported on the complement. Take the graph of the\nisomorphism on the open and its pullback as a coherent\nsubmodule of the direct sum, by the kernel of restriction\nto the quotient there. Both projections are isomorphisms\non the open. Similarly a short exact sequence extends by\ntaking the submodule in a chosen extension of the middle\nterm, then its quotient. These constructions give an\nadditive inverse modulo classes on the complement. Any\ncoherent module supported on $D$ is killed by a power of\nits reduced ideal on a finite cover. Its successive ideal\nquotients come from $D$. More generally the class of a\nsheaf **with fixed support** may always be calculated\non the reduced support by summing the layers. This is\nindependent of the filtration into modules killed by the\nideal, by refining two filtrations by intersections. In\nan exact sequence use the intersection and quotient\nfiltrations. This proves additivity, and inverse to closed\nextension in the category of sheaves with that support.\nIn particular we may calculate on an ambient scheme and\nkeep the support throughout each operation.",
+      "uses": [
+        "ACFA2",
+        "ACFA3",
+        "JosephDimension"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the ordinary group, classes of sheaves of dimension\n$\\le d$ modulo the exact category of those of dimension\n$<d$ give the free group on $d$-dimensional irreducible\nclosed subsets, by the generic lengths. More explicitly\nuse the Grothendieck groups of these two support categories\nand quotient the former by the image of the latter.\nAfter the ideal filtration, on a dense open of each\ncomponent away from the others a reduced layer is free\nby clearing denominators. Graph comparison therefore\nreduces its class to the asserted multiple of the\nstructure sheaf. Localization at a generic point proves\nindependence by additivity of length. We shall use this\nonly on supports of dimension at most the stated bound,\nin particular at the top of $Z$.",
+      "uses": [
+        "ACFA2",
+        "ACFA3",
+        "JosephDimension"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

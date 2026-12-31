@@ -1,0 +1,51 @@
+{
+  "id": "SpringerPairAction",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/operators.md §S7",
+  "statement": "The two simple operators give commuting Weyl actions on equivariant coherent classes and on ordinary top cycles of Z. In M×X measurement the second is the conjugate of the flag permutation by E(v).",
+  "stmt_deps": [
+    "SpringerOperator"
+  ],
+  "proof_deps": [
+    "SpringerMeasurement",
+    "SpringerSupportOperator",
+    "SpringerSimpleValue",
+    "SpringerPairs",
+    "SpringerAffineResolution"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.7, complex reductive Lie algebra, connected adjoint group of the semisimple part. Use coherent classes and top cycles on the indicated supports. Use all components of a stabilizer and take polynomial functions on the whole Cartan.",
+    "issue": 176,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/operators.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/operators.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For $Z$ write $f^L_{u,v}$ and $f^R_{u,v}$ for measurements\nin $M\\times X$ and $X\\times M$ respectively. Then\n$$\n     E(u)f^L_{u,v}=E(v)f^R_{u,v},\\qquad\n     E(u)=\\prod_{\\beta>0}(1-e^{u\\beta}).\n$$\nTo check the possible zero weights, first use the extra\ntorus of S1 with vector character $z$. Push to\n$\\mathfrak g_{\\rm ss}\\times X\\times X$ in both ways.\nFor the first inclusion the conormal weights give\n$$\n       (1-z^{-1})^{\\mathrm{rank}\\,\\mathfrak g_{\\rm ss}}\n                       \\prod_{\\beta>0}(1-z^{-1}e^{u\\beta}),\n$$\nsince the quotient by the first nilradical has Cartan\nand negative root directions. This is a coordinate\nsubbundle calculation as in S4, using the transported\nLie coordinates. The other inclusion gives the same\nformula with $v$. Cancel the common Laurent factor\nbefore setting $z=1$. S4 supplies enough lifted classes\nto give the desired equality on every class.\n\nThus in the left coordinates the first operator permutes\n$u$ to $us$, and the second sends $f_{u,v}$ to\n$E(v) f_{u,vs}/E(vs)$. These are two commuting Weyl\nactions, since the latter is a diagonal conjugate of a\npermutation in the fraction field. They satisfy the\ngroup laws on $K_T(Z)$ by the injectivity in S4.\nEvery top generator $[Z_w]$ has an equivariant lift\nby its structure sheaf. Forgetting the action and using\nS6 therefore gives the same group laws on top ordinary\ncycles, with complex coefficients henceforth.",
+      "uses": [
+        "SpringerMeasurement",
+        "SpringerSupportOperator",
+        "SpringerSimpleValue",
+        "SpringerPairs",
+        "SpringerAffineResolution"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

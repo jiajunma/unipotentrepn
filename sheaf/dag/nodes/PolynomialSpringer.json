@@ -1,0 +1,103 @@
+{
+  "id": "PolynomialSpringer",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/springer.md §S11",
+  "statement": "For every connected nilpotent coadjoint orbit O the actual span Γ(O) of its orbital moments in functions on the Cartan is nonzero, Weyl stable and simple. These spaces separate the orbits even up to isomorphism. The orbital moments form a basis. Regular gives trivial, zero gives sign.",
+  "stmt_deps": [
+    "JosephOrbitalNumerator",
+    "SpringerIncidence"
+  ],
+  "proof_deps": [
+    "SpringerInvariantPart",
+    "SpringerFibreAction",
+    "SpringerSupportOperator",
+    "SpringerSimpleValue",
+    "SpringerLowerSupport",
+    "SpringerMoment",
+    "JosephSliceDimension",
+    "JosephCyclicTerms",
+    "JosephOrbitSeparation",
+    "JosephDimension",
+    "JosephConeJacobian"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.7, complex reductive Lie algebra, connected adjoint group of the semisimple part. Use coherent classes and top cycles on the indicated supports. Use all components of a stabilizer and take polynomial functions on the whole Cartan.",
+    "issue": 176,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/springer.md",
+      "lean/CombUnipotent/Annihilator/SpringerSpace.lean",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=24"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/springer.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "The top components of $M_O$ correspond to the orbitals\nin the definition of gamma.\nIndeed $M_O=G\\times^B(O\\cap\\mathfrak n)$, and by O4 the\n$d$-dimensional components of the slice have closures\nexactly the orbitals $Y$. They are individually preserved\nby $B$ since it is connected. Their bundles are irreducible\nby the surjection from the product, have the indicated\ndimensions by the flag charts and cover the top. In\n$M_{\\overline O}$ all remaining orbits have inverse image\nof dimension strictly less than $N+d$ by O1–O4. Thus\nrestriction identifies its top cycles with those of\n$M_O$, carries the action of S6 and has basis the\nclasses of $G\\times^B Y$.",
+      "uses": [
+        "SpringerInvariantPart",
+        "SpringerFibreAction",
+        "SpringerSupportOperator",
+        "SpringerSimpleValue",
+        "SpringerLowerSupport",
+        "SpringerMoment",
+        "JosephSliceDimension",
+        "JosephCyclicTerms",
+        "JosephOrbitSeparation",
+        "JosephDimension",
+        "JosephConeJacobian"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On this basis send the class to $q_Y$. By S5 this map\nis computed on any equivariant lift by taking the\ndegree $N-d$ moment at $(0,B)$ in $M$. Use the natural\n$G$-equivariant lift of the chosen structure sheaf.\nFormula (P) sends the value at the first flag to that\nat $\\dot s B$, which is the reflection of the value\nat $B$ by S5. Exponential expansion commutes with the\nCartan action $p(h)\\mapsto p(s^{-1}h)$. The output of\n(T) has the prescribed support and the lower dimensional\npart makes zero contribution by S5. This proves\nequivariance of the ordinary top map, including on\nlinear combinations. Its image is precisely $\\Gamma(O)$\nby definition, and is nonzero by O8. By S9–S10 the\ndomain is simple, so this map is an isomorphism.\nIn particular the individual orbital polynomials are\nindependent, the subspace is stable and simple, and\neven isomorphism of these Weyl modules implies equality\nof their orbits. This proves both assertions of\nPolynomialSpringer.",
+      "uses": [
+        "SpringerInvariantPart",
+        "SpringerFibreAction",
+        "SpringerSupportOperator",
+        "SpringerSimpleValue",
+        "SpringerLowerSupport",
+        "SpringerMoment",
+        "JosephSliceDimension",
+        "JosephCyclicTerms",
+        "JosephOrbitSeparation",
+        "JosephDimension",
+        "JosephConeJacobian"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the regular orbit $d=N$ by the dense orbit and\ndimension of the cone in D2–D3 and O2. Its polynomial\nis constant and has trivial action. At zero $Y$ is a\npoint and the moment is $N!$ times the product of the\npositive roots, with the sign action. A central summand\nhas zero coordinate on the cone and contributes no\nfunction weights or flag directions, so the polynomials\nextend by projection off it. For products the slices,\ncomponents of maximum dimension and denominators are\nproducts, as follows from O1, O4 and the definition\nof the coordinates. The first moments multiply with\nthe multinomial coefficient of their orders, nonzero\nalso for zero orders. The argument includes a torus\nand the empty root system, when there is a single point\nand the polynomial is one.",
+      "uses": [
+        "SpringerInvariantPart",
+        "SpringerFibreAction",
+        "SpringerSupportOperator",
+        "SpringerSimpleValue",
+        "SpringerLowerSupport",
+        "SpringerMoment",
+        "JosephSliceDimension",
+        "JosephCyclicTerms",
+        "JosephOrbitSeparation",
+        "JosephDimension",
+        "JosephConeJacobian"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

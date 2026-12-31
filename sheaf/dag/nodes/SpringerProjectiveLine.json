@@ -1,0 +1,65 @@
+{
+  "id": "SpringerProjectiveLine",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/operators.md §S6",
+  "statement": "The two-chart Euler operation q_! on a projective line bundle is well defined on coherent classes, also equivariantly. It respects flat base change and extension from a closed base and has closed image of the support as a support bound.",
+  "stmt_deps": [
+    "SpringerCoherentClasses"
+  ],
+  "proof_deps": [
+    "ACPS1",
+    "ACPS2",
+    "ACPS3",
+    "ACFA2",
+    "ACFA3",
+    "SpringerSupport"
+  ],
+  "bmsz": {
+    "scope": "Finite modules over finite type complex algebras, with rational actions of the indicated algebraic groups. Retain components.",
+    "issue": 176,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/operators.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/operators.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Define $q_!$ by the class of the kernel minus the class of\nthe cokernel of the two-chart difference on each product\nchart of the projective line bundle. We detail the facts\nabout this definition. Over an affine base with ring $A$\na coherent sheaf on $\\mathbf P^1_A$ is a quotient of a\nfinite sum of twists of its structure sheaf. Clear the\npowers of the two projective coordinates on finite sets\nof generators by S3. Do this once more on the kernel.\nThe entries of the resulting map between sums of twists\nare homogeneous forms, since compatible sections of\n$\\mathcal O(b)$ have precisely the monomials of degree\n$b$ with both exponents nonnegative by the two Laurent\nexpansions. Thus this is the sheaf of a finite graded\nmodule. PS1–PS3 give finite cohomologies and compatibility\nwith localization. In particular this also proves the\nclaim for sections supported on a closed subscheme.",
+      "uses": [
+        "ACPS1",
+        "ACPS2",
+        "ACPS3",
+        "ACFA2",
+        "ACFA3",
+        "SpringerSupport"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For changes of charts, compare two standard covers using\nthe double alternating complex of their intersections.\nIn each chart and each overlap the other cover is\nprincipal after trivializing the degree-one twist.\nThe augmented complex on a principal cover is exact in\nall degrees. For a given cocycle clear a common power\n$f_i^b$ of each denominator in the terms with first\nindex $i$, choose $\\sum a_i f_i^b=1$ and insert that\nindex with coefficient $a_i f_i^b$, summing in $i$.\nChoose the powers large enough to kill any discrepancies\nof cleared expressions on the finitely many overlaps.\nThe alternating identity gives a preimage in positive\ndegree and gives gluing in degree zero. This proves the\ncomparison by eliminating the augmented rows and columns.\nTriple covers prove compatibility of comparisons. The\ncomparisons are functorial and commute with flat pullback\nby exactness, so in particular carry the actions over\nthe torus and satisfy their multiplication identity.\nKernels and cokernels glue and the long exact sequence\ngives additivity on classes. This proves the same claims\nfor the pullback of the bundle to any base. Extension\nalong a closed inclusion of the base commutes with\n$q_!$, by the same affine difference map. The support\nis contained in the image of the original support,\nwhich is closed locally on the base. Indeed a fibre\nof homogeneous equations is empty exactly when the\nhomogeneous quotient vanishes in some degree and hence\nall larger degrees, an open condition by the finite\ncoefficient matrices and the radical test of FA3.\nUse a finite presentation of the closed support on\nprojective space as above.",
+      "uses": [
+        "ACPS1",
+        "ACPS2",
+        "ACPS3",
+        "ACFA2",
+        "ACFA3",
+        "SpringerSupport"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

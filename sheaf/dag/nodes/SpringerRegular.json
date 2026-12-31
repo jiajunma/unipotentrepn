@@ -1,0 +1,68 @@
+{
+  "id": "SpringerRegular",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/operators.md §S8",
+  "statement": "With the two actions the ordinary top cycles of Z form the regular bimodule. The diagonal gives the identity basis element and the left translates form a unitriangular basis in the relative positions.",
+  "stmt_deps": [
+    "SpringerOperator"
+  ],
+  "proof_deps": [
+    "SpringerPairAction",
+    "SpringerPairs",
+    "SpringerSupport",
+    "SpringerSupportOperator",
+    "SpringerShortFlag",
+    "SpringerMeasurement",
+    "SpringerAffineResolution"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.7, complex reductive Lie algebra, connected adjoint group of the semisimple part. Use coherent classes and top cycles on the indicated supports. Use all components of a stabilizer and take polynomial functions on the whole Cartan.",
+    "issue": 176,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/operators.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/operators.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $\\delta$ be the class of the diagonal $M$ in $Z$.\nIn the first ambient space its values are\n$\\mathbf 1_{u=v}E(v)$ by the conormal of the flag\ndiagonal. The two formulas of S7 give identical values\non $\\delta$ for the left and right operator of the\nsame simple root. Thus $T_s^L\\delta=T_s^R\\delta$ on\nthe top quotient too.\n\nFor $\\ell(sw)=\\ell(w)+1$, $T_s^L[Z_w]$ equals\n$[Z_{sw}]$ plus terms of pair length at most $\\ell(w)$.\nTo prove this, recall the boundary statement of S1.\nChanging the first flag over its partial flag raises\nthe possible length by at most one by S2. A contribution\nat length $\\ell(w)+1$ therefore requires the short\nopen stratum, and only the position $sw$ is possible.\nOn that stratum $\\sigma$ is one independent coordinate\nby S2, so the Koszul class is the divisor structure\nsheaf. Over the partial orbit the short flag is its\nunique regular section, and forgetting the flag on\nthe divisor is an isomorphism onto the incidence over\nthat partial orbit. There is no boundary contribution\nthere, since either possible position over it has\nlength at least $\\ell(w)$. Thus near the generic point\nthe direct image is its structure sheaf in degree zero\nonly. One may restrict to the open excluding images of\nthe boundary, which are closed by S6. Pulling back gives\nmultiplicity one over the long stratum by the product\ncharts. The line twist term keeps the original position.\nThis proves the formula with coefficient and sign.",
+      "uses": [
+        "SpringerPairAction",
+        "SpringerPairs",
+        "SpringerSupport",
+        "SpringerSupportOperator",
+        "SpringerShortFlag",
+        "SpringerMeasurement",
+        "SpringerAffineResolution"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Applying the formula from the right end of any reduced\nword shows that $T_w^L\\delta$ is $[Z_w]$ plus terms of\nsmaller length. These vectors form a basis by S1 and\nS3. Commutation together with the equality on $\\delta$\nnow gives\n$$\n      (a,b)T_w^L\\delta=T_{awb^{-1}}^L\\delta .\n$$\nThis identifies the ordinary top of $Z$ with the regular\nbimodule, including the side of the inverse and the\nnormalization of the simple reflections.",
+      "uses": [
+        "SpringerPairAction",
+        "SpringerPairs",
+        "SpringerSupport",
+        "SpringerSupportOperator",
+        "SpringerShortFlag",
+        "SpringerMeasurement",
+        "SpringerAffineResolution"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

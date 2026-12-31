@@ -1,0 +1,69 @@
+{
+  "id": "SpringerPairs",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/flags.md §S1",
+  "statement": "The Z_w are the components of Z, each of dimension 2N for N the positive root count. It has an affine cell filtration adapted to pairs of Weyl elements, with linear nonzero torus weights and one fixed point in each cell.",
+  "stmt_deps": [
+    "SpringerIncidence"
+  ],
+  "proof_deps": [
+    "CasianF2",
+    "JosephParabolicIncidence",
+    "JosephDimension",
+    "JosephIntegralCoset"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.7, complex reductive Lie algebra, connected adjoint group of the semisimple part. Use coherent classes and top cycles on the indicated supports. Use all components of a stabilizer and take polynomial functions on the whole Cartan.",
+    "issue": 176,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/flags.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/flags.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Use the connected adjoint group $G$ of the semisimple part of a\ncomplex reductive Lie algebra $\\mathfrak g$. Write $B=T U$ for a\npositive Borel, $\\mathfrak n=\\operatorname{Lie}U$,\n$X=G/B$, $N=\\dim\\mathfrak n$, and $W$ for the Weyl group.\nUse the invariant form of O1 on the Lie coordinates. A central\ncoordinate vanishes identically on all nilpotent points. The\ncharacter lattice of the adjoint torus contains every root.\nWrite $F$ for a Borel flag, $\\mathfrak n_F$ for its nilradical.\nLet\n$$\n M=\\{(x,F):x\\in\\mathfrak n_F\\},\\qquad\n Z=\\{(x,F,F'):x\\in\\mathfrak n_F\\cap\\mathfrak n_{F'}\\}.\n$$\nTake the reduced varieties. $M$ is the vector bundle\n$G\\times^B\\mathfrak n$ of dimension $2N$. Regard $Z$ inside\n$M\\times X$ or $X\\times M$, with the same $x$ in both pictures.\nThe diagonal torus acts on all these varieties.\nAn additional torus can multiply $x$ by a scalar.",
+      "uses": [
+        "CasianF2",
+        "JosephParabolicIncidence",
+        "JosephDimension",
+        "JosephIntegralCoset"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the root charts and double-coset calculation of Casian F2.\nHere is the fine structure needed. The orbits in $X\\times X$\nhave representatives $(B,\\dot w B)$ with $w\\in W$ exactly once.\nIndeed in $B\\dot wB/B$ the first entries of the positive\nroot product can be taken from the set\n$$\n   D_w=\\{\\beta>0:w^{-1}\\beta<0\\}.\n$$\nThe complement and this set are separately closed under root\naddition when the sum is a root. The subgroup on the complement\nis the unipotent part of $B\\cap{}^w B$, by taking the logarithm\non the unipotent group and intersecting the positive root spaces.\nThe complement factors at the right and the torus are absorbed\nby the stabilizer. Thus the product on $D_w$ gives a unique\nrepresentative. Its inverse coordinates are regular. The orbit\nmap is a bijection from this unipotent subgroup onto the cell\nand is generically invertible by the characteristic-zero\nfunction field argument of O3. Translate the inverse on its\nregular open by the same subgroup. Conjugating the product by\n$T$ multiplies its parameters by the respective roots. Hence\nthis cell has a single fixed flag, $\\dot wB$. These fixed flags\nare distinct since a Weyl element stabilizing the positive\nsystem is the identity by F2. The number of parameters is\n$\\ell(w)$ by counting the separating root hyperplanes in a\nshortest gallery.",
+      "uses": [
+        "CasianF2",
+        "JosephParabolicIncidence",
+        "JosephDimension",
+        "JosephIntegralCoset"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The part $Z_w^\\circ$ over that pair orbit is a vector bundle of\nrank $N-\\ell(w)$ by the common roots. It is irreducible of\ndimension $2N$ and its closure $Z_w$ is an irreducible component.\nIndeed the strata are locally closed, disjoint and of this same\ndimension. Two dense locally closed subsets of the same irreducible\nvariety would meet. These are all components.\nThe boundary of a pair orbit in $X\\times X$ contains only pair\norbits of strictly smaller length by dimension.\n\nFor use with the torus, refine each stratum by putting the first\nflag in the cell of $u\\in W$. It has a representative\n$a\\dot u$ with $a$ in the ordered product on $D_u$. The second\nflag then has representative $a\\dot u b\\dot w$ with $b$ in\nthe product on $D_w$. Write\n$x=\\operatorname{Ad}(a\\dot u b)y$ with\n$y\\in\\mathfrak n\\cap{}^w\\mathfrak n$. These are affine\ncoordinates with regular inverse by the preceding charts.\nAll are linear weight coordinates for $T$. The weights on\nthe parameters of $a$ are the roots themselves, those on $b,y$\nare transported by $u$. The extra scalar acts just on $y$.\nThe unique fixed point is $(0,\\dot u B,\\dot u\\dot w B)$.\nThese cells give a filtration by closed sets. Order first by\nincreasing pair length, then by increasing first-flag cell\ndimension within a fixed pair orbit. Its frontier meets only\nearlier cells, since the first-flag projection is continuous\nand a cell boundary has smaller dimension. Ties between distinct\norbits of the same dimension can be ordered arbitrarily.",
+      "uses": [
+        "CasianF2",
+        "JosephParabolicIncidence",
+        "JosephDimension",
+        "JosephIntegralCoset"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

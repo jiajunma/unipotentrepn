@@ -1,0 +1,73 @@
+{
+  "id": "SpringerSimpleValue",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/operators.md §S7",
+  "statement": "In the first ambient space on M or M×X the simple operator sends the value at u to the value at us.",
+  "stmt_deps": [
+    "SpringerOperator"
+  ],
+  "proof_deps": [
+    "SpringerAffineResolution",
+    "SpringerSupport",
+    "SpringerSupportOperator",
+    "SpringerProjectiveLine",
+    "SpringerShortFlag"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.7, complex reductive Lie algebra, connected adjoint group of the semisimple part. Use coherent classes and top cycles on the indicated supports. Use all components of a stabilizer and take polynomial functions on the whole Cartan.",
+    "issue": 176,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/operators.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/operators.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For the first variable work on $M$ or on $M\\times X$,\nincluding sheaves supported on $Z$. Write $f_u$ for\n$\\chi$ at $x=0$ and first flag $\\dot u B$, suppressing\nthe unchanged flag. Let $\\eta=u\\alpha$. The value on\n$M^0$ of $i^!$ is $f_u$. Indeed use local weight\ncoordinates, first the section coordinate of function\nweight $-\\eta$, then the other coordinates. The first\nKoszul homologies are exactly the two modules defining\n$i^!$, and the alternating character after the remaining\nKoszul complex gives the equality. Conversely the value\nof $i_*$ multiplies by $1-e^{-\\eta}$, by S4.",
+      "uses": [
+        "SpringerAffineResolution",
+        "SpringerSupport",
+        "SpringerSupportOperator",
+        "SpringerProjectiveLine",
+        "SpringerShortFlag"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On $M_s$ at the partial flag let $h$ denote the\nalternating character test of $q_!i^!$. It is the Euler\ncharacter of the alternating restriction to the projective\nline computed by the Koszul complex of the base variables.\nIn detail use the affine weight chart at that partial\nflag, including the other flag and vector coordinates,\nand use the two invariant line charts. The partial flag\nrepresentative from the opposite root product makes the\ntorus action on the line the rank-one action conjugated\nby $\\dot u$. Tensor the chart complex with the base\nKoszul complex of finite free modules. Computing chart\ncohomology first gives the test on the base. Computing\nKoszul homology first gives sheaves on the line over\nthe point and their Euler character. The two alternating\nsums agree. Filter the finite double complex by rows or\ncolumns and successively take the induced differentials\non homology. From the first page with both operations\ntaken the spaces are finite dimensional, each further\ndifferential cancels equal characters of opposite parity,\nand the last terms are the graded pieces of the same\ntotal homology. Equivalently one lifts a cycle through\none further row at each stage and takes its next\nboundary, with the process finite by the two bounds.\nThe two endpoint values of this alternating restriction\nare $f_u,f_{us}$ by adjoining the line coordinate to\nthe base Koszul complex. The value on pullback from the\nbase is $h$ at both endpoints by the free line direction.",
+      "uses": [
+        "SpringerAffineResolution",
+        "SpringerSupport",
+        "SpringerSupportOperator",
+        "SpringerProjectiveLine",
+        "SpringerShortFlag"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On that projective line with tangent weight $-\\eta$\nat the first endpoint, the Euler character of a class\nof values $a,b$ is\n$$\n                         \\frac{a-e^\\eta b}{1-e^\\eta}.\n$$\nIndeed the structure sheaf and the sheaf of the first\nendpoint generate over $R$ by S3–S4 applied to the\naffine complement. For the former the pair is $(1,1)$\nand the Euler character is $1$ by the two-chart Laurent\ncalculation. For the latter it is $(1-e^\\eta,0)$ and\nthe Euler character is again $1$. This proves the\nidentity after clearing the nonzero denominator in $R$.\nConsequently the value of (T) is\n$$\n     e^{-\\eta} f_u+\n       (1-e^{-\\eta})\\frac{f_u-e^\\eta f_{us}}{1-e^\\eta}\n                       = f_{us}.                               \\tag{P}\n$$",
+      "uses": [
+        "SpringerAffineResolution",
+        "SpringerSupport",
+        "SpringerSupportOperator",
+        "SpringerProjectiveLine",
+        "SpringerShortFlag"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

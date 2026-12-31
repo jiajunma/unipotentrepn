@@ -1,0 +1,51 @@
+{
+  "id": "SpringerMoment",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/flags.md §S5",
+  "statement": "The moment of order N−d at (0,B) of the bundle of an orbital Y of a 2d-dimensional orbit is q_Y. The value of a G-equivariant class at (0,uB) is u times that at (0,B).",
+  "stmt_deps": [
+    "SpringerIncidence",
+    "SpringerCoherentClasses",
+    "JosephOrbitalNumerator"
+  ],
+  "proof_deps": [
+    "SpringerLowerSupport",
+    "SpringerPairs",
+    "JosephSliceDimension",
+    "JosephCyclicTerms"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.7, complex reductive Lie algebra, connected adjoint group of the semisimple part. Use coherent classes and top cycles on the indicated supports. Use all components of a stabilizer and take polynomial functions on the whole Cartan.",
+    "issue": 176,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/flags.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/flags.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For $M$ at $(0,B)$ the inverse image of the opposite flag\nchart is the product of that chart with $\\mathfrak n$.\nFor any orbital closure $Y$ of $O$ with $\\dim O=2d$,\nthe bundle $G\\times^B Y$ has the same product description\nby Borel stability in O4. The flag coordinates are free\nand can first be killed by their Koszul complex. The\nremaining character at the origin is\n$$\n       \\prod_{\\alpha>0}(1-e^{-\\alpha})\\,\n                                  \\operatorname{ch}\\mathbf C[Y]\n$$\nby the Koszul complex of the negative function weights,\ntaking finite sums in each root weight. Thus for $m=2N$,\n$a=N+d$ the first moment, meaning $(N-d)!$ times the\ncoefficient at that degree, is precisely $q_Y$ of O8.\nFor a $G$-equivariant sheaf the value at $(0,\\dot uB)$ is\n$u$ times the value at $(0,B)$, by transporting the\nKoszul complex and conjugating the torus by $\\dot u$.",
+      "uses": [
+        "SpringerLowerSupport",
+        "SpringerPairs",
+        "JosephSliceDimension",
+        "JosephCyclicTerms"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "SpringerSupportOperator",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/operators.md §S6",
+  "statement": "The two-term simple operator preserves the supported groups over each orbit or set of orbits, on Z and M and on their fibres. It commutes with flat base change in x and closed extension and preserves ordinary support dimension bounds.",
+  "stmt_deps": [
+    "SpringerOperator"
+  ],
+  "proof_deps": [
+    "SpringerProjectiveLine",
+    "SpringerSupport",
+    "SpringerShortFlag",
+    "JosephDimension"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.7, complex reductive Lie algebra, connected adjoint group of the semisimple part. Use coherent classes and top cycles on the indicated supports. Use all components of a stabilizer and take polynomial functions on the whole Cartan.",
+    "issue": 176,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/operators.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/operators.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Use $M^0\\xrightarrow{i}M$ and $M^0\\xrightarrow{q}M_s$\nof S2 and allow unchanged auxiliary flags. Use also their\nrestrictions with $x$ constrained to a fixed locally closed\nset, in particular a single point. If there are additional\nconditions on the auxiliary flags they must be independent\nof the flag being changed. These give the same projective\nline bundle for $q$. The section $\\sigma=x\\bmod\\mathfrak u_P$\nof $\\mathcal L_\\alpha$ still makes sense. On a coherent\nmodule $D$ use the map\n$$\n                D\\otimes\\mathcal L_{-\\alpha}\n                       \\xrightarrow{\\ \\sigma\\ } D .\n$$\nDefine $i^![D]$ to be the class of its cokernel minus\nthat of its kernel. Both modules live on the zero scheme\nby the local scalar equation. Retain just the reduced\nsupport in the sense of S3. The homology sequence proves\nadditivity. In particular this operation makes sense even\nwhen $\\sigma$ vanishes identically. For a module on a\nclosed support in a larger space one obtains the same\nclass before and after closed extension, since the map\nis literally the same map of modules. The operation\ncommutes with restriction to opens and flat base change\nby exactness.",
+      "uses": [
+        "SpringerProjectiveLine",
+        "SpringerSupport",
+        "SpringerShortFlag",
+        "JosephDimension"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The pullback $q^*$ is exact, being locally polynomial\nextension, and $i_*$ is closed extension. Set\n$$\n       T_s[D]=[D\\otimes\\mathcal L_{-\\alpha}]\n                         +i_*q^*q_!i^![D].                   \\tag{T}\n$$\nBy S2 this preserves the prescribed supports of $M,Z$\nand their parts defined by the unchanged variables,\nincluding $x$. All operations here can be performed on\nsheaves with these supports in the ambient space. For\na sheaf on the reduced support this agrees with applying\nthe two-term map there, then pushing and pulling on the\nprojective line over the reduced image, by the closed\nextension calculation and S3. In particular no flatness\nof the given support over the $x$-space is required.\nThese definitions also give (T) without torus action\nand commute with forgetting the action.",
+      "uses": [
+        "SpringerProjectiveLine",
+        "SpringerSupport",
+        "SpringerShortFlag",
+        "JosephDimension"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On ordinary classes (T) preserves the filtration by\ndimension of support, in the sense of the support\ncategories of S3. Indeed $i^!$ lowers the bound by\none. To check this, use ordinary structure sheaves\nof irreducible sets up to smaller terms by S3 and\ninduct on the bound. Outside the identically vanishing\ncase the equation cuts a proper closed subset, with\nzero kernel by integrality. In the identically vanishing\ncase the difference of the two line classes drops by\none by trivialization on a dense open and graph\ncomparison. Here even the graph comparison takes\nplace inside the zero set. The direct image does not\nincrease dimension by O1, and $q^*$ adds at most one\nby the product charts. Thus there is a well-defined\noperator on the ordinary top quotient of every preserved\nsupport. If $T_s$ is calculated on an arbitrary smaller\nsubset, its output support is allowed to include the\nrefinements above its cut. The same dimension bound holds.",
+      "uses": [
+        "SpringerProjectiveLine",
+        "SpringerSupport",
+        "SpringerShortFlag",
+        "JosephDimension"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

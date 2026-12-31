@@ -1,0 +1,73 @@
+{
+  "id": "SpringerFibreAction",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/springer.md §S9",
+  "statement": "For a point x of O let A denote its stabilizer component group and V the permutation space of top fibre components. Over O the ordinary top cycles for M and Z are V^A and (V⊗V)^A with the diagonal A. Each simple operator acts on the corresponding fibre factor.",
+  "stmt_deps": [
+    "SpringerOperator"
+  ],
+  "proof_deps": [
+    "SpringerFlatOrbit",
+    "SpringerSupportOperator",
+    "SpringerSupport",
+    "JosephSliceDimension",
+    "JosephDimension"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.7, complex reductive Lie algebra, connected adjoint group of the semisimple part. Use coherent classes and top cycles on the indicated supports. Use all components of a stabilizer and take polynomial functions on the whole Cartan.",
+    "issue": 176,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/springer.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/springer.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $O$ have dimension $2d$, $x\\in O$, $X_x$ the reduced\nfibre of $M$ at $x$ and $A=G_x/G_x^\\circ$. Let $V$ be the\ncomplex vector space freely spanned by the irreducible\ncomponents of $X_x$ of dimension $N-d$. Such components\nexist by O4. Translation acts by permutations through\nthe finite group $A$. Indeed the image of the connected\nstabilizer times a component has irreducible closure\ncontaining that component, hence cannot leave it. The\nsame argument applies to any connected acting group.\nWrite $M_O,Z_O$ for the reduced restrictions over $O$.\nTheir dimensions are $N+d,2N$ respectively by O1 and\nO4. We claim their ordinary top cycles identify with\n$$\n                    V^A,\\qquad (V\\otimes V)^A,               \\tag{F}\n$$\nwhere the second invariant space uses the diagonal action.\nUnder these identifications the simple operators of S6\nare the operators on $X_x$ and the corresponding operators\non the separate factors of the product.",
+      "uses": [
+        "SpringerFlatOrbit",
+        "SpringerSupportOperator",
+        "SpringerSupport",
+        "JosephSliceDimension",
+        "JosephDimension"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "After pulling back $M_O$ the change $(g,F)\\mapsto\n(g,g^{-1}F)$ gives $G\\times X_x$, and for $Z_O$ it\ngives $G\\times X_x\\times X_x$. We spell out descent\nof the components. With $Y=X_x$ or $X_x\\times X_x$\ntake a top component $C$ of $Y$ and the closure $D_C$\nin the given space over $O$ of the image of $G\\times C$.\nIts inverse image is exactly $G\\times\\bigcup_{a\\in A}aC$.\nFor this, the inverse image of the image itself has\nthat description, by comparing two elements carrying\n$x$ to the same point. This union is closed in the\npullback. A dense constructible subset of an irreducible\nset contains a dense open, and its inverse image is\ndense in the inverse image of the closure. Indeed a\nnonzero equation cutting away the complement on an\naffine piece stays a nonzerodivisor by the flatness just\nproved. Thus taking the closure introduces no further\ncomponents upstairs. It follows by dimension that $D_C$\nis a top component. All top components occur, since\ncomponents of $Y$ of smaller dimension give smaller\ndimensional images by the same argument. Two top\ncomponents give the same $D_C$ exactly when in the\nsame $A$-orbit. Products of components give all product\ncomponents by O1. Pullback is now exactly the orbit-sum\nmap in the indicated bases, proving (F).",
+      "uses": [
+        "SpringerFlatOrbit",
+        "SpringerSupportOperator",
+        "SpringerSupport",
+        "JosephSliceDimension",
+        "JosephDimension"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "S6 commutes with this flat pullback. After the change\nby $g^{-1}$ its section, its line bundles and the line\nof refinements are the constant family obtained from\n$x$, since they are defined by transport of the\nnilradical quotient. On a product of two component\nstructure sheaves the first operator acts on the first\nfactor alone. The unused factor tensors all local\ncomplexes over the ground field, hence exactly, and\nthe same holds with factors exchanged. On top cycles\nproducts multiply the coefficients by S3, since a\nproduct of smaller dimension cannot reach the bound.\nThe operators commute with $G_x$ by transport. This\nproves the assertion about actions in (F) without\nassuming any Weyl relations on a fibre in advance.",
+      "uses": [
+        "SpringerFlatOrbit",
+        "SpringerSupportOperator",
+        "SpringerSupport",
+        "JosephSliceDimension",
+        "JosephDimension"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
