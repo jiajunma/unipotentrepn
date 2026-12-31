@@ -1736,3 +1736,6 @@ import CombUnipotent.LeviExtension.PencilColumnInverse
 import CombUnipotent.LeviExtension.PencilColumnDiagonal
 import CombUnipotent.LeviExtension.PencilColumnSwap
 import CombUnipotent.LeviExtension.PencilColumnSplit
+import CombUnipotent.LeviExtension.PencilColumnAmbient
+import CombUnipotent.LeviExtension.PencilColumnSkew
+import CombUnipotent.LeviExtension.PencilColumnNegative
