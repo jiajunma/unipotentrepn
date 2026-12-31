@@ -1,0 +1,62 @@
+{
+  "id": "ACAP3",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_unitarylift.tex and lean/blueprint/papers/counting/positive.md, AP3",
+  "statement": "The integral is absolutely convergent, is balanced in both variables and satisfies (UT6) before taking the radical. It propagates (UT4) on the quotient. The two successive absolute integrals are finite, also at k=k′.",
+  "stmt_deps": [
+    "UnitaryTestQuotient"
+  ],
+  "proof_deps": [
+    "ACAP1",
+    "ACAP2",
+    "UnitaryOscillator"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups.",
+    "issue": 409,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/papers/counting/unitary.md",
+      "lean/blueprint/papers/ac/unitary-integral.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Write $k'$ for the preceding width, $0$ at the\nseed. Suppose $0\\le k'\\le k$ and assume the\nfollowing bound on coefficients of $w,w'\\in T$,\nup to a product of continuous seminorms,\n$$\n (1+u_1)^D e^{-\\sum_i(n-2i+2-k')u_i}.                       \\tag{UT4}\n$$\nThere is no tail condition on a compact seed.\n\nOn the next tensor define\n$$\n B_g(\\phi\\otimes w,\\phi'\\otimes w')=\n \\int_{G_W}(\\omega_{V,W}(g,h)\\phi,\\phi')\\,\n                         (\\sigma(h)w,w')\\,dh .              \\tag{UT5}\n$$\nThe inner products are linear in the first variable.\nIncluding Haar measure leaves, besides $-n\\sum_jv_j$,\nthe exponent\n$$\n        \\sum_i\\left(-(k-k'+2i)u_i+\n                           2\\sum_j\\min(u_i,v_j)\\right).\n$$\nPut $R=v_1$. The inner sum is at most\n$i\\min(u_i,R)+\\sum_{j>i}v_j$. Integrate the remaining\ntails $e^{-2i(u_i-R)_+}$ over the entire positive\northant with the polynomial from (UT4), at cost\npolynomial in $1+R$. The sum over $i$ of the last\nterms is at most $\\sum_j(j-1)v_j$. Thus even with\nabsolute values inside (UT5) the bound is\n$$\n        C(1+v_1)^{D'} e^{-\\sum_j(N-2j+2-k)v_j}.             \\tag{UT6}\n$$\nIt holds on finite sums with products of projective\nseminorms by taking infima over decompositions. The\nabsolute bound on representatives can be multiplied\nby the next oscillator estimate with width $k$ and\nintegrated again by this very calculation. This\njustifies Fubini for the two original oscillator\nintegrals even when $k=k'$.",
+      "uses": [
+        "ACAP1",
+        "ACAP2",
+        "UnitaryOscillator"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The form $B_1$ is Hermitian by inversion. Haar\ntranslation on the left and the right gives\ninvariance in each variable under the diagonal\nsmaller action. It kills its Lie images by continuity\nand differentiation. The larger action preserves the\nform simultaneously, and $B_g(x,y)=B_1(gx,y)$.\nThus all $B_g$ descend in both variables to the\nquotient by the radical. The coefficient bound\n(UT6) there follows by taking infima for the\nquotient seminorms. This proves (UT4) for the next\nstep once positivity is proved. This use of the\nabsolute estimate before the radical is the\none in AP3.",
+      "uses": [
+        "ACAP1",
+        "ACAP2",
+        "UnitaryOscillator"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

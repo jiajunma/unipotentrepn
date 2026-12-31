@@ -1,0 +1,77 @@
+{
+  "id": "ACAD8",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_unitarylift.tex and lean/blueprint/papers/counting/positive.md, AD8",
+  "statement": "For any allowed step over a prescribed single signed orbit E with a unitary input as above of top rank one, the first integral is nonzero with rank one at the desired F. On a simple rectangular history its pair image is the whole algebraic lift.",
+  "stmt_deps": [
+    "UnitaryDoubleSpace"
+  ],
+  "proof_deps": [
+    "ACAD7",
+    "UnitaryTestImage",
+    "UnitaryRectangleLine",
+    "UnitaryRectangleBound",
+    "TypeACharacterInduction",
+    "ACAI5",
+    "ACB6",
+    "CountingGoodUnitaryPairs"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups.",
+    "issue": 410,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/papers/counting/unitary.md",
+      "lean/blueprint/papers/ac/unitary-double.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Fix any permitted $F$ above the incoming $E$.\nThe final diagram $D_F$ has counts\n$((0,0),F_1,F_2,\\ldots)$ and columns $(k,k,c')$.\nIt has signature that of $W$ plus $(k,k)$ since\ntwo letters were added on $k$ rows, allowing empty\nrows. The right side of (UT7) has rank one at\n$D_F$ by AI5. In its formula (12) take $q=0$,\nand assign the $k-c'_1$ new rows of length two\nthe signs $F_1$. All longer rows are forced.\nThe input rank is one. On the left, the top formula of H4 at\nthe second step gives zero for every intermediate\nsignature except that of $F$. Indeed the graded\nquotient by the kernel at $D_F$ has precisely the\nsignature of $F$. For this summand the same\ncalculation and the two polynomial surjections give\n$$\n              1\\le m_F((H_V)_{K_V})\n                    \\le m_E(M)=1.                          \\tag{UT12}\n$$\nHere the subscript means compact-finite vectors.\nAll ranks are computed on the common support\nbound and are additive at its top. This proves\nnonvanishing in the prescribed signature. The\nsimple algebraic lift maps isomorphically onto\nthe compact-finite pair of the positive model.\nThus one specified doubled diagram suffices\nfor detection in (UT12).",
+      "uses": [
+        "ACAD7",
+        "UnitaryTestImage",
+        "UnitaryRectangleLine",
+        "UnitaryRectangleBound",
+        "TypeACharacterInduction",
+        "ACAI5",
+        "ACB6",
+        "CountingGoodUnitaryPairs"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $k=c'_1$ the new length-one count is empty\nand (UT12) still selects a unique signature. When\n$W=0$ both signed seeds were accounted for at\nH1 and D2, and $k$ new rows of length two are allowed\nin the final comparison. The arguments with empty\nradial lists include compact signatures. Induction\nnow gives one positive simple pair per signed\ndiagram, distinguished by its sole top orbit.\nThe argument used the first-step rank after\ndoubling, independently of any classification of\nthe other simple pairs at the same character.",
+      "uses": [
+        "ACAD7",
+        "UnitaryTestImage",
+        "UnitaryRectangleLine",
+        "UnitaryRectangleBound",
+        "TypeACharacterInduction",
+        "ACAI5",
+        "ACB6",
+        "CountingGoodUnitaryPairs"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

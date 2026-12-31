@@ -1,0 +1,74 @@
+{
+  "id": "ACAD7",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_unitarylift.tex and lean/blueprint/papers/counting/positive.md, AD7",
+  "statement": "The sum of successive unitary lifts over all intermediate signatures equals the normalized induction (UT7) as a unitary representation. With the compact-finite hypotheses and bound of H3 this identifies the actual pairs.",
+  "stmt_deps": [
+    "UnitaryDoubleSpace"
+  ],
+  "proof_deps": [
+    "ACAD1",
+    "ACAD3",
+    "ACAD6",
+    "ACAP3",
+    "ACAP5",
+    "UnitaryTestImage",
+    "PositiveParabolicInduction"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups.",
+    "issue": 410,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/papers/counting/unitary.md",
+      "lean/blueprint/papers/ac/unitary-double.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Before the two radical quotients, the final inner\nproduct on elementary tensors\n$\\psi\\otimes\\phi\\otimes w$ and their primed partners\nis the integral over $v\\in G_V,h\\in G_W$ of\n$$\n (\\omega_{Z,V}(1,v)\\psi,\\psi')\n (\\omega_{V,W}(v,h)\\phi,\\phi')\n (\\sigma(h)w,w').\n$$\nIntegrate in $v$ first by (UT6). For the transported\ntensor $\\Phi$ of the two oscillators, (UT9) turns\nthe answer into $c_V$ times (UT10). Thus\n$\\sqrt{c_V}\\mathcal T(F_\\Phi,w)$ preserves exactly\nthe seminorm before passage to the two radicals.\nAn input in the first radical maps to zero already\nin every coefficient of the second integral.\nConsequently the map descends isometrically through\nboth quotients. Different $V$ images remain orthogonal\nsince for every $h$ the action $\\Pi(h)$ preserves\nthe corresponding signature image in (UT9).\nTheir sum is dense by (UT11). The map intertwines\n$G_Z$ by the oscillator action on $\\psi$ and the\nopen equivariance. Taking completions proves (UT7).",
+      "uses": [
+        "ACAD1",
+        "ACAD3",
+        "ACAD6",
+        "ACAP3",
+        "ACAP5",
+        "UnitaryTestImage",
+        "PositiveParabolicInduction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the right of (UT7) a compact coefficient\nprojection has values in a finite compact Levi\nmodule. Indeed its kernel is a finite sum of\nproducts of matrix entries, and covariance then\nmakes the finite span of the values Levi compact\nstable. Thus all values lie in the preceding pair\n$M$. They give precisely the compact pictures\nof normalized pair induction by C3. Their Lie\naction follows by differentiation in the parabolic\ncharts, since the finitely many values are test\nvectors. On the left we proved the same identification\nwith the polynomial images. The unitary comparison\ntherefore identifies the pair actions. This is\nthe compact projection in UG1 used here.",
+      "uses": [
+        "ACAD1",
+        "ACAD3",
+        "ACAD6",
+        "ACAP3",
+        "ACAP5",
+        "UnitaryTestImage",
+        "PositiveParabolicInduction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

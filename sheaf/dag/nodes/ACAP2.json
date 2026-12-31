@@ -1,0 +1,51 @@
+{
+  "id": "ACAP2",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_unitarylift.tex and lean/blueprint/papers/counting/positive.md, AP2",
+  "statement": "The joint Hom coefficient has a Schwartz bound with exponent −N∑u−n∑v+2∑min(uᵢ,vⱼ), where v are the large Cartan coordinates.",
+  "stmt_deps": [
+    "UnitaryTestQuotient"
+  ],
+  "proof_deps": [
+    "UnitaryOscillator",
+    "SchwartzSymplecticPaths"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups.",
+    "issue": 409,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/papers/counting/unitary.md",
+      "lean/blueprint/papers/ac/unitary-integral.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "In a symplectic polar decomposition of the real action\non the tensor space, the positive part can be diagonalized\nby an orthogonal symplectic matrix. Indeed paired\neigenvalues $\\lambda,\\lambda^{-1}$ have orthonormal\neigenspaces exchanged by the compatible orthogonal\ncomplex structure. Choose paired bases, using complex\northonormal bases at one. On the diagonal squeeze use\nthe expanding singular directions as positions, which\ngives the supremum factor $\\prod_{\\lambda>1}\\lambda^{-1/2}$.\nThis justifies the real singular-value estimate in\n(UT5). \n\nFor $\\phi,\\phi'$ Schwartz, the oscillator coefficient\nat $(g,h)$ of parameters $(v,u)$ is bounded up to\nSchwartz seminorms by\n$$\n    \\exp\\bigl(-N\\sum_i u_i-n\\sum_j v_j+\n                      2\\sum_{i,j}\\min(u_i,v_j)\\bigr).\n$$\nIn fact the singular logarithms on complex Hom\nare all differences $s-t$ of the two lists with\nboth signs and zeros. Real doubling and the\nsymplectic pairing of opposite logarithms give\n$\\sum |s-t|$ for the sum of positive real logarithms.\nThe diagonal squeeze contributes its negative half\nin the exponent by pairing the dilated supremum with\nthe other $L^1$ norm. Compact factors are uniformly\nbounded for these two seminorms by the Schwartz\ncovariance in AP2. Four terms for one positive pair\ngive $4\\max(u_i,v_j)$, proving the formula.",
+      "uses": [
+        "UnitaryOscillator",
+        "SchwartzSymplecticPaths"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

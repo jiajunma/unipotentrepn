@@ -1,0 +1,62 @@
+{
+  "id": "GaussianPolynomials",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/positive.md",
+  "statement": "Products of creators on the vacuum give the polynomial model with its normalized derivatives. Their span is dense in the Schwartz topology, also for separate products on orthogonal summands.",
+  "stmt_deps": [
+    "SchwartzOscillator"
+  ],
+  "proof_deps": [
+    "SchwartzFourier"
+  ],
+  "bmsz": {
+    "scope": "Real finite-dimensional symplectic spaces. On the symplectic group work on paths with fixed endpoints before imposing any compact phase prescriptions.",
+    "issue": 409,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/papers/ac/passage.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "In canonical position coordinates the operators\n$\\partial_j+x_j$ annihilate the Gaussian. Their common\nkernel is the Gaussian line by multiplying by the\ninverse Gaussian and differentiating. Opposite letters\n$x_j-\\partial_j$ commute. Their products on the Gaussian\ngive the monomials times the Gaussian up to nonzero\nleading coefficients and lower degrees, by differentiation.\nThis proves linear independence and identifies the\ncreation model by the commutators. These Gaussian\npolynomials are dense in Schwartz space by\nV3.\nIn particular on a direct sum of position spaces,\nfinite sums of separate Schwartz products are dense\nas well.",
+      "uses": [
+        "SchwartzFourier"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The image is dense in the Schwartz topology. Here are details of a short proof, also clarifying the topology needed in V6. The image contains $v_0$ times all polynomials by the momentum operators. A continuous linear functional vanishing on these polynomials vanishes on $v_0(t)\\exp(i b\\cdot t)$ for every real $b$. Indeed expand the exponential in the Schwartz seminorms. For $|b|$ bounded and any fixed number of derivatives and polynomial weights, bound each seminorm of the $m$th term by the corresponding supremum with one larger fixed exponential majorant, times a summable geometric factor. Explicitly for a complex scalar $z$ on $|z|\\le r$ use the power series in $z$ for $\\exp(i z b\\cdot t)$. At radius $R>r$ the sum of the absolute values of each differentiated series at each $t$ is bounded by a fixed polynomial in $1+|t|$ times $\\exp(R|b||t|-\\|t\\|^2/2)$ after multiplying by the Gaussian and weights. This has finite supremum. Each term on $|z|\\le r$ therefore costs at most a constant times $(r/R)^m$.",
+      "uses": [
+        "SchwartzFourier"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $\\varphi$ smooth of compact support, $\\varphi/v_0$ is a Schwartz function. Fourier inversion writes $\\varphi$ as an integral of these modulated Gaussians against a rapidly decreasing coefficient. Each Schwartz seminorm of the Gaussian packet grows at most polynomially in $b$ by the product rule, so truncations converge in every seminorm and the functional vanishes on $\\varphi$. Compactly supported smooth functions are dense by multiplying by a fixed smooth cutoff equal to one near zero at scale $R\\to\\infty$, using one extra power of decay on the tails. Hahn–Banach now proves density. The project has an alternative Gaussian packet proof. At zero joint dimension the whole statement is an isomorphism of lines.",
+      "uses": [
+        "SchwartzFourier"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

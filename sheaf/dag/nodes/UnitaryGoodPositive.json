@@ -1,0 +1,64 @@
+{
+  "id": "UnitaryGoodPositive",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/positive.md",
+  "statement": "Corrected A-12.5. The two good unitary rows have the full bijection by the rectangular histories with the specified ordinary or genuine groups. Their actual compact-finite pairs have one admissible line and a positive invariant form, and ordinary tensor with the restricted dual gives the same recursion.",
+  "stmt_deps": [
+    "UnitaryRectangle"
+  ],
+  "proof_deps": [
+    "JAMSLemma123",
+    "ACAD8",
+    "UnitaryTestImage",
+    "ACAP3",
+    "ACAP5",
+    "CountingGoodUnitaryPairs",
+    "CountingConjugateHistory",
+    "CountingTensorTranspose",
+    "PositiveParabolicInduction"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups.",
+    "issue": 410,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/papers/counting/unitary.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For an allowed history the simple algebraic lift\nmaps onto the compact-finite image of the positive\nintegral by the density and projection argument after\n(UT6). At the doubled diagram (UT12) proves that\nthe image is nonzero, so the pair map is an\nisomorphism. In particular the positive form pulls\nback to an invariant positive **definite** form on\nthis very algebraic pair. The completion has the\nstated group and deck action. Exhaustion and separation\nnow follow from H5. By H6 the same induction of\nhistories works for ordinary tensor with the restricted\ndual, at each step using the preceding positive\nform to identify the dual. This proves the corrected\nA-12.5 on pairs, with the actual unitary realization.",
+      "uses": [
+        "JAMSLemma123",
+        "ACAD8",
+        "UnitaryTestImage",
+        "ACAP3",
+        "ACAP5",
+        "CountingGoodUnitaryPairs",
+        "CountingConjugateHistory",
+        "CountingTensorTranspose",
+        "PositiveParabolicInduction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

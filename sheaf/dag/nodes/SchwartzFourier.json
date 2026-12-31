@@ -1,0 +1,44 @@
+{
+  "id": "SchwartzFourier",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/positive.md",
+  "statement": "The stated Fourier transform is a continuous Schwartz automorphism and an isometry onto L² after extension. The extension agrees with the integral on L¹ ∩ L².",
+  "stmt_deps": [
+    "SchwartzOscillator"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "scope": "Real finite-dimensional symplectic spaces. On the symplectic group work on paths with fixed endpoints before imposing any compact phase prescriptions.",
+    "issue": 409,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/papers/ac/passage.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use Lebesgue measures and the unitary Fourier kernel\n$(2\\pi)^{-d/2} e^{-i x\\cdot y}$. This sends Schwartz functions\ncontinuously to Schwartz functions by differentiation\nand integration by parts. For inversion multiply under\nthe inverse integral by $\\exp(-\\epsilon |y|^2/2)$.\nFubini gives convolution by the Gaussian of covariance\n$\\epsilon I$. For the Gaussian transform differentiate the\none-dimensional integral, integrate by parts to obtain\n$f'(t)=-tf(t)$ at variance one, and square the integral at\nzero using polar coordinates. Dilation and products give\nthe stated covariance and total mass one. Splitting at\na small ball proves convergence to the original function\nby uniform continuity. Dominated convergence removes\nthe multiplier and proves inversion. Applying it inside\nthe pairing of two Schwartz functions gives the norm\nidentity. Compact truncation, approximation by step functions\non boxes and convolution with smooth compact bumps of\nmass one give density in $L^1$ and $L^2$, simultaneously\nfor their intersection. In detail, truncate also the\nvalues to bound the simple function approximation and\ncover its finite-measure level sets up to small measure\nby finite unions of boxes, by regularity. The convolution\nchanges the resulting bounded approximation only near\nbox boundaries. Thus the transform is unitary and agrees\nwith the absolutely convergent transform on $L^1\\cap L^2$\nby uniform convergence and $L^2$ convergence to the same\nlimit. A nondegenerate linear pairing and arbitrary\npositive coordinate measures only change the norm by a\nfixed positive factor.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

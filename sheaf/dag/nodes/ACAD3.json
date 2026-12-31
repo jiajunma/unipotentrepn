@@ -1,0 +1,79 @@
+{
+  "id": "ACAD3",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_unitarylift.tex and lean/blueprint/papers/counting/positive.md, AD3",
+  "statement": "Averaging the two oscillator coefficients in V gives exactly a positive multiple of the Siegel inner product (UT9). Signature images are mutually orthogonal and their sum is dense also for the compact supremum norm on continuous sections.",
+  "stmt_deps": [
+    "UnitaryDoubleSpace"
+  ],
+  "proof_deps": [
+    "ACAD2",
+    "SchwartzFourier",
+    "ACAP1",
+    "ACV1",
+    "GaussianPolynomials"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups.",
+    "issue": 431,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/papers/counting/unitary.md",
+      "lean/blueprint/papers/ac/unitary-double.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Over the invertible matrices $T$, the fibres of\n$H$ are free left orbits of $\\mathrm U(V)$.\nSigned orthogonalization gives local sections at\nevery nonsingular form of signature $V$. In these\ncharts\n$$\n dT=C_V\\,dH\\,dv,\\qquad\n G_\\Phi(H)=\\int\\Phi(vT_H)\\,dv,\\qquad C_V>0.\n$$\nIndeed the density is independent of $v$ by left\ninvariance and independent of the local frame by\nunimodularity. Right multiplication by $a$ changes\n$dT$ and $dH$ by the same $|\\det a|^{2N}$ and acts\ntransitively on forms of the fixed signature.\nUse zero extension to the other signatures. The\nsingular loci are null.",
+      "uses": [
+        "ACAD2",
+        "SchwartzFourier",
+        "ACAP1",
+        "ACV1",
+        "GaussianPolynomials"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here $G_\\Phi$ belongs to $L^1\\cap L^2$. For the\nsquare, bound each of two Schwartz functions by\n$C(1+\\|T\\|^2)^{-b}$ for large $b$. In the first\nat $v^{-1}T$ retain only the expanding singular\ncoordinates, and in the second at $T$ retain\nthe rest. Integration gives a bound\n$C'e^{-2N\\sum_i s_i}$ for Cartan parameters $s_i$\nof $v$, since there are $N$ complex columns.\nThis integrates by the radial upper measure in\ndimension $N$. Apply the product chart formula\nto the absolute values first, translating the\ngroup coordinate in the other integral. This\ngives square integrability and then\n$$\n \\int_{G_V}(\\Omega(v)\\Phi,\\Psi)\\,dv\n   = C'_V\\int G_\\Phi(H)\\overline{G_\\Psi(H)}\\,dH\n   = c_V(F_\\Phi,F_\\Psi),\\qquad c_V>0 .                      \\tag{UT9}\n$$\nThe last equality uses (UT8) and Fourier evaluation\nat zero. In the $wn(Y)$ chart the section is a\nfixed nonzero multiple of the Fourier transform of\n$G_\\Phi$. The norm identity follows by inserting\nGaussian cutoffs and using the $L^2$ approximate\nidentity as in AD3. All changes of measure and\nsquared constants are positive.",
+      "uses": [
+        "ACAD2",
+        "SchwartzFourier",
+        "ACAP1",
+        "ACV1",
+        "GaussianPolynomials"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The different signature images are orthogonal\nby disjoint inverse Fourier supports. Their sum\nis Hilbert dense since every smooth bump within\na signature set lifts by local sections, a finite\npartition of unity and group bumps of mass one.\nIt is also uniformly dense in continuous compact\nsections. Each compact projection of the Hilbert\nspace has finite rank by the compact coefficient\nkernel and the scalar covariance. It preserves\neach image by averaging the Schwartz functions\nbefore evaluation. Thus the sum contains all\ncompact-finite sections. Apply the uniform kernels\nof V1. The same density holds for the linear\nspan from the original two Schwartz tensors\nby continuity of evaluation on the compact group.",
+      "uses": [
+        "ACAD2",
+        "SchwartzFourier",
+        "ACAP1",
+        "ACV1",
+        "GaussianPolynomials"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

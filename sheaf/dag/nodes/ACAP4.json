@@ -1,0 +1,48 @@
+{
+  "id": "ACAP4",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_unitarylift.tex",
+  "statement": "For two strongly continuous unitary representations π and τ of a unimodular Lie group take any equal finite lists xᵢ,yᵢ whose two coefficient matrices are entrywise square integrable. Then the Haar integral of the sum over i,j of (π(h)xᵢ,xⱼ)(τ(h)yᵢ,yⱼ) is nonnegative.",
+  "stmt_deps": [
+    "SchwartzOscillator"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "scope": "A unimodular second countable Lie group, with Haar measure and complex Hilbert forms linear in the first argument.",
+    "issue": 409,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/papers/counting/positive.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_unitarylift.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For clarity the positivity argument of AP4 uses\nthe following Hilbert calculation. Given such a\nlist $x_i$ for $\\pi$, work in the closed span of\nits translates and put $Tv(h)_i=(v,\\pi(h)x_i)$\nwith its natural $L^2$ domain. This domain contains\nthe translate span. The map is closed by pointwise\ncoefficient convergence and the almost everywhere\nsubsequence test, injective by continuity, and\nintertwines left translation. Solve\n$$\n (A_\\epsilon v,w)+\\epsilon(TA_\\epsilon v,Tw)=(v,w)\n$$\nin the complete graph norm, by orthogonal projection\nor Hilbert representation of the functional.\nTesting on solutions gives injective self-adjoint\ncontractions commuting with the action and\n$\\|TA_\\epsilon\\|\\le\\epsilon^{-1/2}$. Minimization\nof $\\|u-v\\|^2+\\epsilon\\|Tu\\|^2$ gives contraction in\nthe graph norm as well. The range of $A_1$ is graph\ndense since graph orthogonality to it implies ordinary\northogonality to every $v$. On $u=A_1v$ one has\n$u-A_\\epsilon u=\\epsilon A_\\epsilon(v-u)$, proving\ngraph convergence there and then on the domain.\nReplacing every $x_i$ by $A_\\epsilon x_i$ therefore\ngives $L^2$ convergence of the coefficients by\nmoving the two operators to one side. The new analysis\nmap is bounded, so its adjoint integrates translates\nagainst $L^2$ lists. Do this on both sides. The\nintegrals of products converge by Cauchy--Schwarz.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Each cyclic space embeds isometrically into finitely\nmany regular representations. Indeed $B=TA_1$\nis bounded and injective. Extend the isometry\n$(B^*B)^{1/2}v\\mapsto Bv$ from its dense domain.\nThe square root commutes with the group by the\nabsolutely convergent binomial series in $1-B^*B$.\nPut the second regularized list $y_i$ in this\nregular model. For compactly supported functions\nin one component, substitution $s=h^{-1}t$ gives\n$$\n \\int\\sum_{i,j}(\\pi(h)x_i,x_j)(\\lambda(h)y_i,y_j)\\,dh\n   =\\left\\|\\sum_i\\int y_i(s)\\pi(s^{-1})x_i\\,ds\\right\\|^2 .\n$$\nSum over components. To pass to the actual lists,\npolarize with $z_j$ in place of the second $y_j$.\nFirst approximate the first list in $L^2$ with $z_j$\ncompactly supported, using the bound\n$\\|y_i\\|_2\\|z_j\\|_1$ for the coefficient $L^2$ norm\nin a single component. Then approximate $z_j$ with\nthe actual first list fixed, using its bounded\nanalysis map on the full coefficient. The right\nside is continuous by the bounded integration map\nfor $x_i$. Take $z=y$ and then remove the\nregularizations.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
