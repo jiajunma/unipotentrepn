@@ -1,0 +1,217 @@
+\chapter{Filtrations and real blocks in the counting argument}
+\label{chap:pair_layer_tests}
+
+We use actual simultaneous filtrations of admissible finitely generated pairs. In
+the application to C-2.16, C-2.20, C-7.7 and C-9.5 the ambient pair is an induction.
+Fix a two-sided ideal $I$ and a character $\chi$ of a subgroup $Z$ of the full
+compact group. The sector consists of simple pairs killed by $I$ on which $Z$ acts
+by $\chi$. Each index in a filtration is an occurrence, so repetitions count.
+
+\begin{lemma}[A single factor recovers the ambient pair]
+  \label{lem:plt_short}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.layer_nil, BMSZ.Counting.Continuation.AV.Packet.layer_injective, BMSZ.Counting.Continuation.AV.Packet.layer_equivalence}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.layer_short, BMSZ.Counting.Continuation.AV.Packet.layer_singleton}
+  \leanok
+  An empty simultaneous series ends at zero. For a quotient with lower subspace zero
+  the quotient map is injective. If the upper subspace is the entire pair and the
+  quotient map intertwines the full compact action, it gives an isomorphism of
+  pairs. In particular a one-term series up to the whole module gives such an
+  isomorphism.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Read the empty case from the constructors of the filtration. With zero kernel,
+  equality of images implies equality by subtraction. Use surjectivity of the
+  quotient map and identify the top subspace with the ambient space. The quotient
+  intertwines the enveloping algebra and every compact operator. For a single
+  occurrence its preceding series is empty.
+\end{proof}
+
+\begin{lemma}[Descent of the annihilator and the compact scalars]
+  \label{lem:plt_inherit}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.layer_ideal, BMSZ.Counting.Continuation.AV.Packet.layer_restriction, BMSZ.Counting.Continuation.AV.Packet.layer_scalar}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.layer_sector, BMSZ.Counting.Continuation.AV.Packet.layer_contained, BMSZ.Counting.Continuation.AV.Packet.layer_members}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.layer_images, BMSZ.Counting.Continuation.AV.Packet.layer_block}
+  \leanok
+  The annihilator of the ambient module kills each factor, the associated variety of
+  each annihilator is contained in that of the ambient annihilator, and the
+  specified scalar actions descend. Thus simple factors in a filtration of an object
+  in the block lie in the sector, also after replacing their labels by their actual
+  objects in the list.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict each operator to the stable upper subspace and lift a vector of the
+  quotient to it. Apply equivariance to push both zero action and scalar action to
+  the image. Iterate over the filtration. The PBW zero locus reverses the resulting
+  inclusion of ideals. Transfer membership along list mapping and retain the same
+  series and additive rank identities.
+\end{proof}
+
+\begin{lemma}[The support test for the individual layers]
+  \label{lem:plt_exact}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.layer_exact, BMSZ.Counting.Continuation.AV.Packet.layer_packet, BMSZ.Counting.Continuation.AV.Packet.layer_support}
+  \leanok
+  \uses{lem:plt_inherit}
+  Assume $I$ is maximal and is the only maximal ideal over the specified central
+  character. Suppose the original pairs have this central character, their
+  annihilator varieties lie inside the variety of $I$, and their simultaneous
+  factors are simple. Each occurrence has annihilator exactly $I$. With the compact
+  scalar rule the same series can therefore be used in the sector.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The ambient central equations and the upper PBW bound descend to every layer. The
+  recovery theorem for the primitive annihilator of a simple pair now identifies it
+  with $I$. Use the descended compact equations at every occurrence.
+\end{proof}
+
+\begin{theorem}[Indicator columns of a surjection]
+  \label{thm:plt_equiv}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.layer_representatives, BMSZ.Counting.Continuation.AV.Packet.layer_single, BMSZ.Counting.Continuation.AV.Packet.layer_simple}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.layer_separate, BMSZ.Counting.Continuation.AV.Packet.layer_once, BMSZ.Counting.Continuation.AV.Packet.layer_equiv}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.layer_simplicity, BMSZ.Counting.Continuation.AV.Packet.layer_classification}
+  \leanok
+  \uses{lem:plt_short,lem:plt_exact}
+  Let $L$ be finite and $\pi:\Omega\to L$ surjective. Assume each pair $X_i$ has a
+  full simultaneous series with terms in the sector. The nonnegative integer ranks
+  sum along these series to the indicator of $\pi^{-1}(i)$. Assume they detect every
+  sector simple somewhere and are invariant under pair isomorphisms in the sector.
+  If lists of pairwise inequivalent sector simples have length at most $|L|$, then
+  the $X_i$ are simple and represent every class exactly once. This applies also
+  with the preceding ambient support test.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In each column choose an occurrence, possible by surjectivity and additivity. Its
+  support is contained in that column. These choices are pairwise inequivalent by
+  detection and invariance. A second occurrence in any column would either be
+  inequivalent and exceed the count, or equivalent and force a sum of at least two
+  somewhere. Thus the series in each column has length one. The resulting pair
+  isomorphisms give simplicity. Distinct columns separate the pairs, and any further
+  class would again violate the list bound.
+\end{proof}
+
+\section{Generalized central character and the wall count}
+\label{sec:plt_wall}
+
+\begin{lemma}[Generalized character on each simultaneous factor]
+  \label{lem:plt_quot}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.central_quotient, BMSZ.Counting.Continuation.AV.Packet.central_entry, BMSZ.Counting.Continuation.AV.Packet.central_over}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.central_ideal, BMSZ.Counting.Continuation.AV.Packet.central_closing, BMSZ.Counting.Continuation.AV.Packet.central_packet}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.central_selection}
+  \leanok
+  \uses{lem:plt_inherit,lem:plt_exact}
+  The preceding layer test still works with a generalized central character on the
+  ambient modules. The simple terms have that character on the nose and the same
+  upper PBW bound, so the maximal ideal and compact sector tests still apply.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For an arbitrary quotient vector choose an upper-subspace lift. Take the length
+  which kills this lift by every product of that many elements in the central
+  kernel. The same length works for the quotient vector by equivariance. Repeat on
+  each layer. The primitive annihilator theorem for simple pairs turns this
+  generalized condition into central annihilation. Use ideal recovery and compact
+  scalar descent as before.
+\end{proof}
+
+\begin{lemma}[The geometric cutoff and the specified sector]
+  \label{lem:plt_cut}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.central_character, BMSZ.Counting.Continuation.AV.Packet.central_member, BMSZ.Counting.Continuation.AV.Packet.central_cut}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.central_geometric, BMSZ.Counting.Continuation.AV.Packet.central_sector, BMSZ.Counting.Continuation.AV.Packet.central_inclusion}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.central_all, BMSZ.Counting.Continuation.AV.Packet.central_equality, BMSZ.Counting.Continuation.AV.Packet.central_count}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.central_cut_bound}
+  \leanok
+  \uses{lem:plt_quot}
+  For a simple pair, if $I$ is the unique maximal ideal over the character,
+  containment of $I$ in its annihilator is equivalent to the generalized character
+  together with the upper PBW bound. For real labels at the shifted weight, the
+  label set in the sector is the geometric cutoff intersected with the scalar test
+  on $Z$. Its inclusion in the finite cutoff gives a list bound. When the scalar
+  rule holds throughout the cutoff, the cardinalities agree.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Containment passes central annihilation to the simple module and reverses the
+  inclusion of varieties. Conversely apply recovery to the simple annihilator.
+  Unfold the cutoff on the simple real labels and retain precisely the compact
+  scalar equations. Restrict the inclusion of labels and use the enumeration of
+  simple classes. If every label passes these equations, the two predicates
+  coincide.
+\end{proof}
+
+\begin{theorem}[The real wall bound for indicator columns]
+  \label{thm:plt_real}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.central_simple, BMSZ.Counting.Continuation.AV.Packet.central_equiv, BMSZ.Counting.Continuation.AV.Packet.central_series}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.central_classify, BMSZ.Counting.Continuation.AV.Packet.central_irreducible, BMSZ.Counting.Continuation.AV.Packet.central_geometric_equiv}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.central_geometric_simple}
+  \leanok
+  \uses{thm:plt_equiv,lem:plt_cut}
+  Assume the filtration, indicator, detection and invariance hypotheses above, with
+  the generalized central character, unique maximal ideal, upper variety and
+  prescribed compact character on the ambient pairs. The same classification follows
+  with the sector list bound. For a real label family satisfying the finite series
+  and block conditions, additivity on every such series and a bound of $|L|$ on the
+  shifted geometric cutoff suffice. The conclusion includes simplicity of each
+  induction.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For each ambient pair take a real-label series and use its given additivity. The
+  label objects are simple. Apply the generalized character result to obtain sector
+  membership for each occurrence. The geometric count implies the list bound by
+  inclusion, and the indicator result identifies the pairs and their classes.
+\end{proof}
+
+\section{Separate supports without a fixed projection}
+\label{sec:plt_disjoint}
+
+\begin{lemma}[Ranks of separate occurrences]
+  \label{lem:plt_occ}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.column_total, BMSZ.Counting.Continuation.AV.Packet.column_lower, BMSZ.Counting.Continuation.AV.Packet.column_one}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.column_pairs, BMSZ.Counting.Continuation.AV.Packet.column_disjoint, BMSZ.Counting.Continuation.AV.Packet.column_overlap}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.column_inequivalent, BMSZ.Counting.Continuation.AV.Packet.column_nodup, BMSZ.Counting.Continuation.AV.Packet.column_partition}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.column_multiplicity, BMSZ.Counting.Continuation.AV.Packet.column_occurs, BMSZ.Counting.Continuation.AV.Packet.column_nonempty}
+  \leanok
+  Take a nonnegative integral rank on pairs which is positive somewhere on each
+  sector simple and invariant there under isomorphism. Suppose a series in the
+  sector has sum equal to its ambient rank, bounded by one. Every occurrence is
+  bounded by the total. Its support is disjoint from that of every other occurrence
+  and there are no repetitions even up to pair isomorphism. The positive support of
+  the pair is the union of these supports. A nonempty support forces a nonempty
+  list.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At a fixed point each single term and the sum of any two distinct positions are
+  bounded by the full sum. If one is positive, every other is zero there. Equivalent
+  terms would be positive together at a detecting point. Equal labels in particular
+  cannot recur. A finite sum of natural numbers is positive precisely when a summand
+  is positive, including for an empty list.
+\end{proof}
+
+\begin{theorem}[Classification by disjoint nonempty columns]
+  \label{thm:plt_disjoint}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.column_first, BMSZ.Counting.Continuation.AV.Packet.column_index, BMSZ.Counting.Continuation.AV.Packet.column_representatives}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.column_distinct, BMSZ.Counting.Continuation.AV.Packet.column_located, BMSZ.Counting.Continuation.AV.Packet.column_unique}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.column_double, BMSZ.Counting.Continuation.AV.Packet.column_single, BMSZ.Counting.Continuation.AV.Packet.column_simple}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.column_separate, BMSZ.Counting.Continuation.AV.Packet.column_once, BMSZ.Counting.Continuation.AV.Packet.column_equiv}
+  \leanok
+  \uses{lem:plt_short,lem:plt_occ}
+  Suppose a finite family of pairs has full simultaneous series with sector factors
+  as above, nonempty column supports, pointwise rank at most one and disjoint
+  supports for different columns. If the sector has the same list bound by the
+  number of columns, then the family consists of simple pairs and enumerates their
+  classes bijectively.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose one constituent in each column. Its support lies inside that column, so
+  representatives from different columns are inequivalent. The list bound forces
+  every constituent to agree up to equivalence with a chosen representative, and
+  overlap puts that representative in the same column. Two occurrences within one
+  column would therefore be equivalent, contrary to the preceding result. The
+  singleton series give pair isomorphisms. Separation and the same bound now give
+  uniqueness and exhaustion.
+\end{proof}

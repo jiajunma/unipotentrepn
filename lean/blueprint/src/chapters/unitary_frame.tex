@@ -1,0 +1,90 @@
+\chapter{The full signature and the Witt decomposition}
+\label{chap:unitary_frame}
+
+We compare the block calculation for the Levi of C-2.16 and C-7.7 with the original
+Hermitian space. Write the residual signature as $(p,q)$ and keep the same covering
+convention in signature $(m+p,m+q)$. All three dimensions may be zero.
+
+\begin{definition}[The coordinate change]
+  \label{def:uf_frame}
+  \lean{BMSZ.TypeA.Induction.Hermitian.enlarged, BMSZ.TypeA.Induction.Hermitian.inSignature, BMSZ.TypeA.Induction.Hermitian.framePlus}
+  \lean{BMSZ.TypeA.Induction.Hermitian.frameMinus, BMSZ.TypeA.Induction.Hermitian.frameMap, BMSZ.TypeA.Induction.Hermitian.readFrame}
+  \leanok
+  On the two outer copies of $\mathbb C^m$ put $a=u/2+w$ and $b=u/2-w$. The frame
+  map inserts $a$ before the residual positive coordinates and $b$ before the
+  negative ones. Reading the frame takes $u=a+b$ and $w=(a-b)/2$ and keeps the
+  residual coordinates in their original order.
+\end{definition}
+
+\begin{lemma}[Two-sided inverse in every signature]
+  \label{lem:uf_inverse}
+  \lean{BMSZ.TypeA.Induction.Hermitian.frame_first, BMSZ.TypeA.Induction.Hermitian.frame_last, BMSZ.TypeA.Induction.Hermitian.frame_positive}
+  \lean{BMSZ.TypeA.Induction.Hermitian.frame_negative, BMSZ.TypeA.Induction.Hermitian.frame_left, BMSZ.TypeA.Induction.Hermitian.frame_left_rest}
+  \lean{BMSZ.TypeA.Induction.Hermitian.frame_right, BMSZ.TypeA.Induction.Hermitian.frame_right_rest, BMSZ.TypeA.Induction.Hermitian.frame_inverse}
+  \lean{BMSZ.TypeA.Induction.Hermitian.frame_reconstruct, BMSZ.TypeA.Induction.Hermitian.frame_bijective}
+  \leanok
+  \uses{def:uf_frame}
+  Reading and inserting the frame are mutually inverse. In particular the frame map
+  is bijective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On a positive or negative axis use the first $m$ positions and the remaining
+  positions separately. A residual coordinate is unchanged. On an outer coordinate
+  adding the two values recovers $u$ and taking half the difference recovers $w$. In
+  the reverse direction substituting these expressions gives $a$ and $b$. Function
+  extensionality proves both identities, even if one of the index sets is empty.
+\end{proof}
+
+\begin{lemma}[Complex linear coordinates]
+  \label{lem:uf_linear}
+  \lean{BMSZ.TypeA.Induction.Hermitian.frame_add, BMSZ.TypeA.Induction.Hermitian.frame_scale, BMSZ.TypeA.Induction.Hermitian.frame_linear}
+  \leanok
+  \uses{lem:uf_inverse}
+  The bijection gives a complex linear equivalence onto the ambient signature space.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Check addition and scaling on each of the four ranges of indices. The outer
+  coordinates are linear combinations with fixed scalar coefficients. Restriction on
+  the residual coordinates is linear. Use the two inverse identities to obtain the
+  equivalence.
+\end{proof}
+
+\begin{theorem}[Isometry for the full Hermitian form]
+  \label{thm:uf_form}
+  \lean{BMSZ.TypeA.Induction.Hermitian.frame_signs, BMSZ.TypeA.Induction.Hermitian.frame_pairing, BMSZ.TypeA.Induction.Hermitian.frame_cross}
+  \lean{BMSZ.TypeA.Induction.Hermitian.frame_addends, BMSZ.TypeA.Induction.Hermitian.frame_join, BMSZ.TypeA.Induction.Hermitian.frame_isometry}
+  \lean{BMSZ.TypeA.Induction.Hermitian.frame_read}
+  \leanok
+  \uses{lem:uf_linear}
+  The Hermitian form in the enlarged signature pulls back to the Witt form.
+  Conversely the inverse map pulls the Witt form back to the enlarged form.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Expand the positive sum and subtract the negative sum. Split off the two initial
+  segments. For each pair of corresponding outer coordinates the terms in
+  $u\overline{u'}$ and $w\overline{w'}$ cancel. The surviving terms are
+  $u\overline{w'}+w\overline{u'}$. The remaining two sums give the residual form.
+  Apply the inverse identities to recover the reverse formula.
+\end{proof}
+
+\begin{theorem}[Isometry in the original signature]
+  \label{thm:uf_criterion}
+  \lean{BMSZ.TypeA.Induction.Hermitian.frame_test, BMSZ.TypeA.Induction.Hermitian.frame_unique, BMSZ.TypeA.Induction.Hermitian.frame_lift}
+  \leanok
+  \uses{thm:uf_form}
+  Transporting a triple of matrices by the frame gives an ambient isometry precisely
+  when they preserve the Witt form. With invertible first action $h$, this is
+  equivalent to unitarity of the middle action and last action $(h^{-1})^*$. Every
+  residual group point supplies such a middle action.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The form comparison applies to all input vectors since the frame is surjective.
+  Test the transported identity on images of arbitrary Witt vectors, and conversely
+  apply the Witt identity to the two readings. The middle and opposite tests give
+  the asserted characterization. The residual membership equation includes the
+  middle isometry, including for the covered group.
+\end{proof}

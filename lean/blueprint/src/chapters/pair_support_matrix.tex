@@ -1,0 +1,220 @@
+\chapter{Overlapping supports and the multiplicity matrix}
+\label{chap:pair_support_matrix}
+
+We give the finite argument in S5 of the mixed induction proof for C-2.20, C-9.5 and
+A-2.3. Keep the compact action on every factor. The positive supports of different
+inductions may agree. To handle this situation we use linear independence of the
+induction classes and equality of supports whenever two lists have a common
+constituent. The proof does not require a rank test to be constant on a whole
+packet.
+
+\begin{definition}[Column span and restricted rank tests]
+  \label{def:psm_forms}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.columnSpan, BMSZ.Counting.Continuation.AV.Packet.rowTest, BMSZ.Counting.Continuation.AV.Packet.rowPart}
+  \leanok
+  For lists $k_i$ in the global simple basis $(e_a)_{a\in\Gamma}$ take the complex
+  span of the columns $C_i=\sum_{a\in k_i}e_a$, summing over occurrences. A test
+  $u:\Gamma\to\mathbb N$ extends linearly by $e_a\mapsto u(a)$. Given column rank
+  functions $r_i$, the restriction attached to $i$ keeps $u(a)$ if $a$ occurs in
+  some $k_j$ with $r_j=r_i$ and assigns zero otherwise.
+\end{definition}
+
+\begin{lemma}[An independent family fills the bounded sector]
+  \label{lem:psm_span}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.span_dimension, BMSZ.Counting.Continuation.AV.Packet.span_basal, BMSZ.Counting.Continuation.AV.Packet.span_size}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.span_inside, BMSZ.Counting.Continuation.AV.Packet.span_full}
+  \leanok
+  \uses{def:psm_forms}
+  Let the finite family be indexed by $L$ with all labels in a finite set $s$ of
+  size at most $|L|$. If its columns are independent, they span the simple subspace
+  on $s$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each column belongs to the simple subspace by addition. The column span has
+  dimension $|L|$ by independence. The indicated simple subspace has basis indexed
+  by $s$, hence dimension $|s|$. The dimension inequality forces equality of the
+  nested spaces, also if $L$ is empty.
+\end{proof}
+
+\begin{lemma}[Recovering entries from totals]
+  \label{lem:psm_read}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.span_simple, BMSZ.Counting.Continuation.AV.Packet.span_evaluate, BMSZ.Counting.Continuation.AV.Packet.span_generators}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.span_agreement, BMSZ.Counting.Continuation.AV.Packet.span_compare, BMSZ.Counting.Continuation.AV.Packet.span_recover}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.span_identify}
+  \leanok
+  \uses{lem:psm_span}
+  Under these assumptions two tests having equal sums on each list agree on every
+  label of $s$ and hence at every occurrence.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the linear maps on basis elements. Additivity gives the sum formula on
+  lists with multiplicity. The two maps agree on generators, thus on their span,
+  which contains every indicated basis element. Injectivity of the natural number
+  cast to the complex numbers recovers equality of integer values.
+\end{proof}
+
+\begin{lemma}[Restrict to the columns with one rank function]
+  \label{lem:psm_part}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.span_bound, BMSZ.Counting.Continuation.AV.Packet.span_occurs, BMSZ.Counting.Continuation.AV.Packet.span_support}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.span_group, BMSZ.Counting.Continuation.AV.Packet.span_keep, BMSZ.Counting.Continuation.AV.Packet.span_discard}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.span_retain_list, BMSZ.Counting.Continuation.AV.Packet.span_total, BMSZ.Counting.Continuation.AV.Packet.span_zeros}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.span_restrict, BMSZ.Counting.Continuation.AV.Packet.span_match, BMSZ.Counting.Continuation.AV.Packet.span_constant}
+  \leanok
+  \uses{def:psm_forms,lem:psm_read}
+  Write $r_i(x)=\sum_{a\in k_i}p_a(x)$ with nonnegative integer tests and
+  $r_i\leq1$. Suppose any two columns sharing a label have equal positive supports.
+  For $a\in k_i$, if $r_i(x)=r_i(y)$ then $p_a(x)=p_a(y)$, provided equality of
+  column totals determines the entries.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each occurrence is bounded by its column. Two functions with values zero or one
+  and equal positive supports coincide. Restrict the tests at $x$ and $y$ to the
+  labels of the columns whose rank function equals $r_i$. Every label of such a
+  column survives. Any label of another column would, if retained, give a shared
+  label and force its rank function to equal $r_i$. Thus each restricted total is
+  either the original total on this group or zero outside. They agree at $x$ and $y$
+  for every column, so comparison gives equality on the original list $k_i$.
+\end{proof}
+
+\begin{theorem}[Every column has length one with multiplicity]
+  \label{thm:psm_single}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.matrix_unit, BMSZ.Counting.Continuation.AV.Packet.matrix_positive, BMSZ.Counting.Continuation.AV.Packet.matrix_off}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.matrix_equal, BMSZ.Counting.Continuation.AV.Packet.matrix_all, BMSZ.Counting.Continuation.AV.Packet.matrix_length}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.matrix_length_one, BMSZ.Counting.Continuation.AV.Packet.matrix_single, BMSZ.Counting.Continuation.AV.Packet.matrix_permutation}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.matrix_row, BMSZ.Counting.Continuation.AV.Packet.matrix_row_once, BMSZ.Counting.Continuation.AV.Packet.matrix_distinct}
+  \leanok
+  \uses{lem:psm_part}
+  Assume the preceding finite sector bound, independence, additive ranks, unit upper
+  bounds and common-label condition. If every column and every occurring row has
+  positive value somewhere, then each column has precisely one occurrence. Its label
+  has the full rank function of the column and cannot occur in another column.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Fix an occurrence and a point where its rank is positive. At this point both its
+  rank and the total must be one. By comparing restricted tests it contributes one
+  at every point of positive total. It vanishes at every other point since it is
+  bounded by the total. Now choose a point of positive total for the column. The sum
+  counts its length, forcing length one. Columns with the same single label would be
+  equal, contradicting independence at distinct indices.
+\end{proof}
+
+\begin{theorem}[Pass from the matrix to the actual inductions]
+  \label{thm:psm_equiv}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.matrix_witness, BMSZ.Counting.Continuation.AV.Packet.matrix_labels, BMSZ.Counting.Continuation.AV.Packet.matrix_factor}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.matrix_represent, BMSZ.Counting.Continuation.AV.Packet.matrix_simple, BMSZ.Counting.Continuation.AV.Packet.matrix_sector}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.matrix_transport, BMSZ.Counting.Continuation.AV.Packet.matrix_disjoint, BMSZ.Counting.Continuation.AV.Packet.matrix_separate}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.matrix_once, BMSZ.Counting.Continuation.AV.Packet.matrix_equiv, BMSZ.Counting.Continuation.AV.Packet.matrix_card}
+  \leanok
+  \uses{thm:psm_single,lem:plt_short}
+  Use real simple labels and actual simultaneous series in a fixed sector. Given a
+  sector list bound by $|L|$, additive ranks with nonempty supports and unit upper
+  bounds on the columns, detection on every sector simple, the common-label
+  condition and independence, the induced pairs form a bijection with the simple
+  classes in this sector. In particular the bound is attained.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the list bound to the inequivalent sector labels. Detection supplies the row
+  witnesses, so the preceding result applies to the actual series. The quotient maps
+  give pair isomorphisms to the unique factors. Equivalent induced pairs would
+  therefore give equivalent real labels and hence equal columns, forcing equal
+  indices. A further class would extend the list beyond its bound. This gives the
+  bijection and the cardinality equality.
+\end{proof}
+
+\section{Removing choices of composition series}
+\label{sec:psm_choice}
+
+\begin{definition}[Class and occurrence predicate]
+  \label{def:psm_own}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.reductionList, BMSZ.Counting.Continuation.AV.Packet.reductionColumn, BMSZ.Counting.Continuation.AV.Packet.reductionOccurs}
+  \leanok
+  Given real simple labels with the finite series property, choose a simultaneous
+  series of a pair and record its list of labels. Its column is the sum of the
+  corresponding simple basis elements. An occurrence means that the label belongs to
+  some full simultaneous series for that pair.
+\end{definition}
+
+\begin{lemma}[Independence of the filtration]
+  \label{lem:psm_intrinsic}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.reduction_filtration, BMSZ.Counting.Continuation.AV.Packet.reduction_perm, BMSZ.Counting.Continuation.AV.Packet.reduction_class}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.reduction_test, BMSZ.Counting.Continuation.AV.Packet.reduction_read, BMSZ.Counting.Continuation.AV.Packet.reduction_occurs}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.reduction_any, BMSZ.Counting.Continuation.AV.Packet.reduction_independent}
+  \leanok
+  \uses{def:psm_own}
+  All complete lists for a fixed pair agree up to permutation. They give identical
+  classes, sums of tests, and occurrence predicates. The chosen list computes any
+  additive rank, and independence of the family of columns can be checked using any
+  full lists.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The chosen list comes with a simultaneous filtration by construction. Apply
+  uniqueness up to permutation for composition series on the joint action and use
+  the distinctness of the simple labels. Mapping a permutation preserves sums in a
+  commutative monoid and membership is unchanged. Apply the rank formula to the
+  chosen series and substitute the class equalities in the family.
+\end{proof}
+
+\begin{lemma}[The intrinsic columns satisfy the sector and support tests]
+  \label{lem:psm_layer}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.reduction_geometric, BMSZ.Counting.Continuation.AV.Packet.reduction_labels, BMSZ.Counting.Continuation.AV.Packet.reduction_sector}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.reduction_values, BMSZ.Counting.Continuation.AV.Packet.reduction_shared, BMSZ.Counting.Continuation.AV.Packet.reduction_size}
+  \leanok
+  \uses{lem:psm_intrinsic,lem:plt_quot}
+  For the generalized central character, unique maximal ideal, compact scalars and
+  upper PBW hypotheses on the ambient pairs, the chosen lists have sector labels.
+  Rank additivity on all full series gives their sums. The occurrence condition on
+  shared constituents gives the common-label condition for these lists. A unit bound
+  on a column also bounds every factor in any such series.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the character and support test on the actual series and restrict to each
+  individual occurrence. Apply the sum formula and replace occurrences by membership
+  in the chosen list. For a different series use that same membership criterion and
+  bound one nonnegative summand by the total.
+\end{proof}
+
+\begin{theorem}[Intrinsic reduction with the geometric count]
+  \label{thm:psm_fibre}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.reduction_simple, BMSZ.Counting.Continuation.AV.Packet.reduction_separate, BMSZ.Counting.Continuation.AV.Packet.reduction_once}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.reduction_equiv, BMSZ.Counting.Continuation.AV.Packet.reduction_card, BMSZ.Counting.Continuation.AV.Packet.reduction_fibre}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.reduction_fibre_simple}
+  \leanok
+  \uses{lem:psm_layer,thm:psm_equiv,lem:plt_cut}
+  Under the preceding ambient assumptions and finite real block hypotheses, assume
+  additivity, nonempty column supports, the unit bound, detection and equality of
+  supports for shared constituents. If the intrinsic columns are independent and the
+  sector list bound holds, the pairs are simple and represent every class exactly
+  once. For the shifted character with its specified maximal ideal it suffices to
+  bound the real geometric cutoff by the number of parameters.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Read the actual series using the intrinsic class and occurrence predicates, then
+  apply the matrix classification. The bijection gives the count. At the shifted
+  character apply the sector inclusion into the geometric cutoff to obtain the
+  required list bound. This step uses the indicated inequality as a hypothesis.
+\end{proof}
+
+\begin{theorem}[Intrinsic reduction for separate supports]
+  \label{thm:psm_disjoint}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.reduction_disjoint_simple, BMSZ.Counting.Continuation.AV.Packet.reduction_disjoint_once, BMSZ.Counting.Continuation.AV.Packet.reduction_disjoint}
+  \leanok
+  \uses{lem:psm_layer,thm:plt_disjoint}
+  Alternatively take disjoint nonempty column supports, the unit bound, detection
+  and isomorphism invariance of the ranks in the sector. Under the same ambient and
+  list hypotheses, this gives simplicity, separation and exhaustion without the
+  independence or shared-constituent hypotheses.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Supply the chosen series in the sector with their additive sums. The disjoint
+  support classification applies directly and identifies the map of parameters to
+  the classes of the actual inductions.
+\end{proof}

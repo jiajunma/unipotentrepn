@@ -1,0 +1,91 @@
+\chapter{Reading the signed coefficient from the global special layers}
+\label{chap:chart_special_layers}
+
+For A-9.5 take the polynomial chart with time coordinate $t$ and a centered
+translation at $(T,0)$. Write $B$ for the completion of the image ring, $J$ for its
+Cartan equations and $S$ for the power series ring on the chosen orbit axes. The
+distinction between the image completion and its Cartan quotient matters when
+comparing bases.
+
+\begin{definition}[Bases over the orbit axes]
+  \label{def:csl_basis}
+  \lean{BMSZ.Theory.LeviExtension.Effective.completedLayerBases}
+  \leanok
+  For a polynomial module $M$, an ideal $I$, a chart $g$ with time and $r$ orbit
+  parameters, and $i<n$, first take the layer $I^i(M/tM)/I^{i+1}(M/tM)$. Extend
+  scalars from the polynomial ring to $B$ by the centered map. The basis condition
+  asks for an $S$-basis indexed by $\operatorname{Fin}(d_i)$ on each of these
+  extensions, with $S$ acting through the orbit section of $g$.
+\end{definition}
+
+\begin{lemma}[Transport through the two quotients]
+  \label{lem:csl_transport}
+  \lean{BMSZ.Theory.LeviExtension.Effective.chart_layer_complete, BMSZ.Theory.LeviExtension.Effective.chart_layer_axes}
+  \leanok
+  \uses{def:csl_basis}
+  Assume the inverse image of the image equations under the centered map kills $M$,
+  as do the inversely translated differences between each variable and its Cartan
+  projection. Given any ring of parameters mapping to $B$, bases over this ring on
+  the extended special layers give bases of the same sizes on the corresponding
+  affine layers over $B/J$, using the image of $t$ and the extended ideal. In
+  particular this holds for the indicated orbit axes when $g$ sends its time
+  variable to the chart time.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Factor the polynomial action through the surjection onto the projected ring by the
+  first annihilation condition. The extension from there to $B$ is flat, so scalar
+  extension preserves the special quotient and consecutive powers and their
+  quotients. The second condition kills the Cartan equations on the extension. Thus
+  passage to $B/J$ preserves these modules with their parameter actions. Apply the
+  fibre comparison in each degree and use the chart identity for $t$. Restriction
+  along the orbit section gives the special case.
+\end{proof}
+
+\begin{lemma}[The two annihilators on a covariant lattice]
+  \label{lem:csl_lattice}
+  \lean{BMSZ.Theory.LeviExtension.Effective.chart_layer_lattice, BMSZ.Theory.LeviExtension.Effective.chart_layer_coefficient}
+  \leanok
+  \uses{lem:csl_transport}
+  Let $T$ be in the noncompact summand. For a polynomial submodule of a Laurent
+  module with the given Cartan polynomial action, suppose the output ideal kills the
+  coefficient module. Then the basis transport holds. Any rule giving an integer $c$
+  as the sum of ranks of such affine layers also gives $c$ as the sum of the ranks
+  of the completed global layers.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The output annihilator implies that the translated image equations act by zero.
+  The Cartan action kills the translated variable differences at this point.
+  Restrict both identities to the submodule and apply the preceding transport. Feed
+  the resulting affine bases with the same ranks to the coefficient rule.
+\end{proof}
+
+\begin{theorem}[One lattice for all fitted signed points]
+  \label{thm:csl_signed}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.chart_layer_signed}
+  \leanok
+  \uses{lem:csl_lattice}
+  Assume the good partition and row hypotheses, total size at least two, the even
+  size and even index conditions in the quaternionic case, and the prescribed
+  dimension $\kappa$ of the isotropic subspace. Take a finite polynomial module on
+  the slice with nilpotent support and the stated output annihilation. Use a
+  classical cover and a subgroup of the Levi containing its compact intersection
+  with the required regular action compatible with the coordinate generators. There
+  is a single finite stable lattice in the covariant module. At every fitted point
+  of the doubled shape in the noncompact summand it admits orbit and time
+  coordinates finite after the Cartan quotient, regular time on the extended
+  lattice, and a positive support cutoff $n$ on the special fibre. If the completed
+  global layers have the indicated bases up to that cutoff, $\sum_{i<n}d_i$ is the
+  value of the induced pencil rank cycle at the unmarked signed point.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the uniform lattice and signed coefficient theorem before choosing the
+  fitted point. It supplies the coordinates, finiteness, regularity, cutoff and the
+  coefficient rule for affine layer bases on the Cartan quotient. The support ideal
+  is the one for the induced shape. Apply the lattice comparison with the chosen
+  chart and time equation. Each family of bases in the hypothesis supplies the ranks
+  for this rule. This leaves existence of the completed bases and their
+  identification for the intended representation as separate inputs.
+\end{proof}
