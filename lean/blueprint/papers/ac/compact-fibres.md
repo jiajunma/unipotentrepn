@@ -887,4 +887,45 @@ Identifying the *target* side of this sum with the actual induced
 module still requires the lattice, parameter, layer and specialization
 comparisons.
 
+**From the reduced middle layer to equations on the module.**
+For a middle module $N$ killed by the orbit ideal, a scalar coordinate
+on the middle factors through its effective quotient. Fix a compact
+element and work first in the redundant presentation with time and
+all ambient linear forms as generators. A variable for a linear form
+has a lift to a polynomial over the middle coordinate ring. It is the
+time variable times the translated grading entry plus the corresponding
+linear middle entry. The time generator lifts to itself. These
+[simultaneous lifts](../../../CombUnipotent/LeviExtension/PuncturedPolynomialLift.lean)
+are closed under sums and products.
+
+For each admissible middle point, the corresponding pencil satisfies
+incidence at every scalar time. The plane has eigenvalue equal to time
+and the residual ranks are the ranks of the middle operator. Transport
+by the compact element preserves these properties. Subtract the chosen
+centre. Every image equation and every difference with its Cartan
+transform vanishes at the resulting points. Specialize the coefficients
+of its lifted polynomial at a middle point. A complex polynomial
+vanishing at all times is zero, so every coefficient belongs to the
+middle orbit ideal. These coefficients act by zero on $N$, hence their
+effective Laurent evaluations vanish. Surjectivity of the presentation
+and cancellation of the two translations give the
+[image kernel](../../../CombUnipotent/LeviExtension/PuncturedEquationShift.lean)
+and [fixed equations](../../../CombUnipotent/LeviExtension/PuncturedEquationFixed.lean)
+without supposing that a target algebra is reduced.
+
+**Regularity across the three ring maps.** If an $A$-module $P$ is
+killed by the kernel of a surjection $A\to R$, the tensor product
+$R\otimes_A P$ identifies with $P$ as an $A$-module. Multiplication by
+a regular scalar is an injection. A flat extension $R\to B$ preserves
+the injection and tensor associativity identifies the result with
+multiplication on $B\otimes_A P$. Finally, if $J\subset B$ annihilates
+this tensor product, the further quotient by $J$ leaves it unchanged
+as a $B$-module. This proves [regularity through the final
+quotient](../../../CombUnipotent/LeviExtension/ParameterCompleteProjection.lean)
+without requiring flatness of $B\to B/J$. For a proposed lattice the
+[power clearing criterion](../../../CombUnipotent/LeviExtension/LatticeParameterModule.lean)
+uses invertibility of time on its ambient module, a power clearing each
+element and injectivity of the inclusion. The next comparison must use
+these properties on the same polynomial submodule.
+
 Apply the result separately to each $J'^i\operatorname{gr}X/J'^{i+1}\operatorname{gr}X$ with $J'=I(Y')$. The sum is the weak source coefficient by [B4](cycles.md#b4-the-associated-cycle-and-its-additivity). The equality of sums follows from exactness on the finite filtration and [S2](specialization.md#s2-specialization-in-one-parameter). An arbitrary point fibre need not be exact on that filtration. In particular the last argument does not replace the layer sum by the dimension of a single fibre of the unreduced module.
