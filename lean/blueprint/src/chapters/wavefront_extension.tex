@@ -10783,3 +10783,14 @@ vacuum coordinate and its inverse.
   \leanok
   The $m$-th power of the original shift takes the last slot to slot $n-m$ for $m\le n$ by repeated lowering. The reversed edge at $i$ acting on that vector is zero unless $m=n-i$, when it places the vector in slot $i+1$. If the number of steps is less than both $n-i$ and $n-i^*$ neither perturbation contributes to the next step. Induction therefore gives agreement of the original and deformed powers through the first of the two encounters.
 \end{proof}
+
+\begin{lemma}[A finite telescoping identity for endomorphisms]
+  \label{lem:levi_pencil_string_split}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_string_entry, BMSZ.Theory.LeviExtension.Effective.pencil_string_sum, BMSZ.Theory.LeviExtension.Effective.pencil_string_split}
+  \leanok
+  Subtracting the $(n+1)$st powers of two endomorphisms on a vector gives the sum with one insertion of their difference. If the $(n+1)$st power of the second map kills the vector and the insertion is a scaled sum of two maps, one obtains the corresponding two sums.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $b_m=X^{n+1-m}Y^m v$. For $m\le n$ its successive difference is $b_m-b_{m+1}=X^{n-m}(X-Y)Y^m v$ by factoring the leftmost powers of $X$. Summing cancels the intermediate terms and leaves $X^{n+1}v-Y^{n+1}v$. If $Y^{n+1}v=0$ and $X-Y=c(A+B)$, linearity splits the sum into the two edge contributions times $c$.
+\end{proof}
