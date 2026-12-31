@@ -1914,3 +1914,6 @@ import CombUnipotent.LeviExtension.PencilInducedIdentity
 import CombUnipotent.LeviExtension.PencilInducedEquation
 import CombUnipotent.LeviExtension.PencilInducedWitness
 import CombUnipotent.LeviExtension.PencilInducedFormula
+import CombUnipotent.LeviExtension.PencilInducedEvaluation
+import CombUnipotent.LeviExtension.PencilInducedMatrix
+import CombUnipotent.LeviExtension.PencilInducedTrace
