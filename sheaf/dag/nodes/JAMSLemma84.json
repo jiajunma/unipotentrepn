@@ -1,0 +1,76 @@
+{
+  "id": "JAMSLemma84",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/quotients.md §W4",
+  "statement": "For any compatible good source filtration the polynomial image filtration is good, with the surjection (W4) of equivariant symbols. A finite-length source gives a finite-length algebraic lift.",
+  "stmt_deps": [
+    "JAMSAlgebraicLift",
+    "JAMSCommutativeLift"
+  ],
+  "proof_deps": [
+    "ACV4",
+    "ACV5",
+    "JAMSLemma83",
+    "ACB2",
+    "ACFA3",
+    "NilpotentCompactMultiplicity",
+    "ACCLF3",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6 and 8 on the six isometry pairs of C1, with all compact components, including the two sheets in M even in dimension zero. Use A02. Retain both central parts until the action calls for a prescribed character.",
+    "issue": 693,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/ac/passage.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/quotients.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use the polynomial image identified in V3–V5. Give a class of\n$P\\otimes v$, with $\\deg P=j$ homogeneous and $v\\in F_m M$,\nweight $\\lfloor j/2\\rfloor+m$ for the image filtration on the\nalgebraic lift $A(M)$. For the source relation the raising term\nof the oscillator is $-\\operatorname{tr}(Bff^*)P$. Hence in the\nnext grade\n$$\n [\\operatorname{tr}(Bff^*)P,v]=[P,Bv] .\n$$\nTarget symbols are multiplication by\n$\\operatorname{tr}(Af^*f)$ for a target letter $A$. Compact\ndifferences are homogeneous for the polynomial degree and\npreserve the source filtration. Sending a pure class to this\ngrade therefore gives\n$$\n C(\\operatorname{gr}_F M)\\twoheadrightarrow\\operatorname{gr} A(M).\n \\tag{W4}\n$$\nSurjectivity follows from the definition of each image level.\nBoth parities use exactly the same formula. Each level is finite\ndimensional and W3 and B2 prove goodness. A graded generating set\nlifts to a finite generating set by induction on the level.",
+      "uses": [
+        "ACV4",
+        "ACV5",
+        "JAMSLemma83",
+        "ACB2",
+        "ACFA3",
+        "NilpotentCompactMultiplicity",
+        "ACCLF3",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If $M$ has finite length, W1 makes the source symbol nilpotent.\nThe identity $(f^*f)^{j+1}=f^*(ff^*)^j f$ transports nilpotence\nto the left side of (W4). More precisely, take a power killing\nthe source symbol of the ideal of the reduced source support.\nEvery pullback of a target nilpotence equation lies in the\nradical of its extension to $A$, and a common power suffices by\nthe finite generator calculation in W1. It kills the tensor\nand its quotient. The finite multiplicity argument in W1 now\napplies to the right side. By PBW, $U$ is Noetherian by lifting\nleading generators, and CLF3 gives\nfinite length. This proves 8.3–8.4 for the actual polynomial\nlift, even when no descent has been fixed.",
+      "uses": [
+        "ACV4",
+        "ACV5",
+        "JAMSLemma83",
+        "ACB2",
+        "ACFA3",
+        "NilpotentCompactMultiplicity",
+        "ACCLF3",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

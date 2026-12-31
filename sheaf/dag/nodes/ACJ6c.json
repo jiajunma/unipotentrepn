@@ -1,0 +1,54 @@
+{
+  "id": "ACJ6c",
+  "kind": "statement",
+  "source": "AC companion regular.md#j6-the-two-kernels-of-the-upper-bound, J6c",
+  "statement": "For every module killed by a power of the source bound the loss from geometric transfer to the commutative lift is the sum of the classes of the kernels Dᵢ on the reduced layers.",
+  "stmt_deps": [
+    "JAMSGoodDescent",
+    "JAMSCommutativeLift",
+    "JAMSGeometricLift"
+  ],
+  "proof_deps": [
+    "ACJ5",
+    "ACJ1",
+    "JAMSLemma85",
+    "ACB4"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6 and 8 on the six isometry pairs of C1, with all compact components, including the two sheets in M even in dimension zero. Use A02. Retain both central parts until the action calls for a prescribed character. Use a regular descent, including any excess with the first two columns equal.",
+    "issue": 56,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/regular.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/regular.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Now suppose $(I')^cM=0$ and put $M_i=(I')^i M/(I')^{i+1}M$. Right exactness of $C$ gives surjections\n$$\n C(M_i)\\twoheadrightarrow U_i/U_{i+1},\\qquad\n U_i=\\operatorname{im}\\big(C((I')^i M)\\longrightarrow C(M)\\big).\n$$\nIndeed the canonical map from $C((I')^i M)$ onto the indicated quotient kills the image from the next submodule. Call their kernels $D_i$. The endpoint submodules are $C(M)$ and zero. By additivity of the cycle within the common bound, J5 yields\n$$\n \\vartheta\\,\\operatorname{AC}_{\\mathcal O'}(M)\n =\\operatorname{AC}_{\\mathcal O}(C(M))\n   +\\sum_{i<c}\\operatorname{AC}_{\\mathcal O}(D_i).\n \\tag{J6}\n$$\nThis proves 8.16.",
+      "uses": [
+        "ACJ5",
+        "ACJ1",
+        "JAMSLemma85",
+        "ACB4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

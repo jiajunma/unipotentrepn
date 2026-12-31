@@ -1,0 +1,80 @@
+{
+  "id": "CountingEdgeFiltration",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/edges.md §E2",
+  "statement": "A parabolic lower span extends to exactly the coordinates (41), both on the C and on the c basis. Every full left label projects to a unique local left label. On a local double layer the local left-label projections commute with the full left action.",
+  "stmt_deps": [
+    "CountingEdgeData"
+  ],
+  "proof_deps": [
+    "HeckeLongestParabolic",
+    "HeckeMultiplication",
+    "HeckeLeadingAlgebra",
+    "CountingProposition321",
+    "CountingEdgeSigns"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3.4–3.6 and 4.5, pp. 35–36. Use the integral Weyl group H inside the ambient highest weight module, the c basis, the right action on its argument and the actual left labels. The connectivity conclusion excludes simple factors F4, E6, E7 and E8.",
+    "issue": 743,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/edges.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=35",
+      "lean/blueprint/papers/joseph/leading.md",
+      "lean/blueprint/papers/joseph/maximal.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=36"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Parabolic coordinate and trace proof for C-4.18. The definitions of the type-eight positions use the two figures of Garfinkle–Vogan 2.15. No classification by tableaux is assumed.",
+  "proof": [
+    {
+      "text": "Let $J$ be a subset of the simple letters and write\n$H_J$ for its parabolic. In a right coset write\n$w=du$ with $d$ shortest and $u\\in H_J$ as in Y1.\nFor a lower set of left labels on the $C$ basis of\n$H_J$, i.e. closed under left arrows there, take the\nspan $L$ of its basis vectors. Then\n$$\n      \\mathcal H L=\\langle C_{du}:C_u\\in L\\rangle ,            \\tag{41}\n$$\nwhere $\\mathcal H$ is the ambient Hecke algebra.\nThis includes lower sets of double cells. To prove\n(41) use $H_d C_u$ as a free basis of the extended\nspace by length addition. The bar of such an element\nis itself plus terms of shorter representative length,\nsince every lower term in the bar of $H_d$ has\nstrictly smaller length and the remaining factor\nin the parabolic multiplies $C_u$ on the left.\nThe coefficients there are integral Laurent polynomials.\nFor clarity, the lower left spans over that ring\nare ideals by (H), and the arrows agree with those\nat one by U2.",
+      "uses": [
+        "HeckeLongestParabolic",
+        "HeckeMultiplication",
+        "HeckeLeadingAlgebra",
+        "CountingProposition321",
+        "CountingEdgeSigns"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Correct $H_d C_u$ to a bar-invariant element by\nsuccessive shorter lengths. At the current highest\nerror in bar minus identity, the coefficients are\nanti-invariant under $v\\leftrightarrow v^{-1}$ since\nbar squares to one and is triangular. Add the positive\npowers of those coefficients on the corresponding\n$H_e C_t$. Their bar minus themselves cancels the\nerror there. All additions have coefficients in\n$v\\mathbf Z[v]$. Thus the result in the ordinary\nHecke basis agrees with $H_{du}$ modulo that ideal\nin polynomial coefficients. It is $C_{du}$ by the\nuniqueness argument in H1. In fact for a difference\nthe coefficients at maximal length would be both\nbar-invariant and strictly positive in power.\nThe triangular change proves (41).",
+      "uses": [
+        "HeckeLongestParabolic",
+        "HeckeMultiplication",
+        "HeckeLeadingAlgebra",
+        "CountingProposition321",
+        "CountingEdgeSigns"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At one, take annihilators for the dot product in H10.\nThe complementary sets are exactly lower sets for\nthe $c$ arrows, by transposition. Thus (41) holds\nalso with $c$ on both sides for any such lower set.\nIn particular every full left cell projects to **one**\nparabolic left label, the label of $u$ in $H_J$.\nIndeed lower sets separate distinct labels and a\ncoordinate lower span cannot split a full left cell.\nA full double quotient has a filtration by these\nparabolic double labels. Intersect the induced\ncoordinate ideals with its principal span and pass\nto the quotient. These operations simply select\nindices. For a fixed parabolic double label $F$,\nthe summands on the individual parabolic left\nlabels are preserved by the full left action on\nthis layer. To see this, take the principal span\nfor each parabolic left label in (41). Every other\nleft label reached by it belongs to a lower double\ncell by U3 and H11, hence vanishes here.",
+      "uses": [
+        "HeckeLongestParabolic",
+        "HeckeMultiplication",
+        "HeckeLeadingAlgebra",
+        "CountingProposition321",
+        "CountingEdgeSigns"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

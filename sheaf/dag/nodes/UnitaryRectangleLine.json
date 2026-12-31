@@ -1,0 +1,57 @@
+{
+  "id": "UnitaryRectangleLine",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/unitary.md §H4",
+  "statement": "When the input bound has columns c′ with c′₁≤k, the coefficient at a large signed top F of columns (k,c′) is the small coefficient at F⁻ transported as in (19). Shortening keeps generator signs. The admissible line propagates.",
+  "stmt_deps": [
+    "UnitaryRectangle"
+  ],
+  "proof_deps": [
+    "ACAH3",
+    "ACAH4",
+    "UnitaryRectangleBound",
+    "ACK3",
+    "UnitaryRectangleAction"
+  ],
+  "bmsz": {
+    "scope": "JAMS §12 and A08, Counting §§2.5 and 7.3. Ordinary and determinant-covered unitary groups with prescribed genuine sectors. Use full compact pair modules, generator signs in the graded slice, and the Hom polarization. Include zero-dimensional inputs.",
+    "issue": 407,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/unitary.md",
+      "papers/BMSZ_correction.tex#L83",
+      "lean/blueprint/papers/ac/hom.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/unitary.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Apply AH3\nto (33). For clarity, at $x$ of rank $n$ every pair over\nit has $A$ injective and $B$ surjective. On the minor\nwhere $B_0$ is invertible use $A_0=B_0^{-1}(y-B_1 A_1)$.\nWith independent small symbols $u$ the entries of $u-y$\nare then free difference variables before localization.\nTheir Koszul complex is exact in positive degrees even\non an arbitrary input layer. For strictness only degrees\n$2,1,0$ with the diagonal Lie action are used. Their\ngraded differentials are the two Koszul arrows just\ndescribed. The bracket error in their composite is a\ncompact image. K3 and exact averaging give equality\nin (33) on this open, including any lower-order relations.\n\nThe graded quotient $V/\\ker x$ with its induced operator\nis the small space, via $B$. Thus the signed diagram\nthere is obtained by dropping the kernel end of each\nrow and retaining the initial sign of each nonempty\nshortened row. Denote it by $F^{-}$ for the large\ndiagram $F$. On these graded frames evaluation gives\nthe small fibre at $y$ twisted by $\\chi$, with descent\nthrough the small deck kernel. In particular the rank\non $F$ is precisely the rank on $F^{-}$, or zero for\na mismatch of signatures. This uses the layer and\nminor argument of AH3, so holds also when the small\nsymbol is thickened. For a small admissible line use\nAH4\nwith differential one half the adjoint trace on the\nstabilizer. It gives the required admissible line on\n$F$, unique in that sector. H1 gives its kernel action\nalso when a compact factor has rank zero.",
+      "uses": [
+        "ACAH3",
+        "ACAH4",
+        "UnitaryRectangleBound",
+        "ACK3",
+        "UnitaryRectangleAction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

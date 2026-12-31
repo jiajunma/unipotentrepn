@@ -1,0 +1,59 @@
+{
+  "id": "ACAP1",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_unitarylift.tex and lean/blueprint/papers/counting/positive.md, AP1",
+  "statement": "In nonnegative decreasing coordinates u the radial upper measure is C exp(2∑(n−2i+1)uᵢ) du. The iterated test seminorms are compatible with the outer action.",
+  "stmt_deps": [
+    "UnitaryTestQuotient"
+  ],
+  "proof_deps": [
+    "UnitaryOscillator",
+    "ACCFM1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups.",
+    "issue": 409,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/papers/counting/unitary.md",
+      "lean/blueprint/papers/ac/unitary-integral.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Write $G_W,G_V$ for the groups with their stated\nbits and $u_i,v_j$ for their decreasing nonnegative\nCartan parameters. Their lengths are the smaller\nsignature entries. Set an empty maximum to zero.\nUse positive Haar measures. On $G_W$ the radial\nupper measure for bounds uniform in compact factors\nis a constant times\n$$\n                    e^{2\\sum_i(n-2i+1)u_i}\\,du .\n$$\nIndeed polar decomposition and singular value\ndecomposition of the off-diagonal logarithm give\nsingular logarithms $\\pm u_i$ and zeros. The positive\ndifferences are $u_i\\pm u_l$ for $i<l$ twice,\n$2u_i$ once, and $u_i$ twice per zero slot.\nModulo the compact centralizer the differential of\nthe two compact factors gives a factor $\\sinh\\alpha$\nfor each positive difference $\\alpha$, by projection\nof $\\operatorname{Ad}(e^{-u})(X+\\theta X)$ to the\nnoncompact directions. Bound each by $e^\\alpha$.\nThe walls have null image in the equal-dimensional\ncharts and counting regular preimages gives the upper\nbound (AP1). The group is unimodular since conjugation\non the full complex matrix algebra has determinant one.",
+      "uses": [
+        "UnitaryOscillator",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $\\sigma$ be the preceding unitary representation\nwith its dense invariant test space $T$ and continuous\ninclusion. We use iterated algebraic tensors of\nSchwartz spaces and take the quotient by each\nintegral radical. A test vector at any level is\nrepresented by a finite sum of tensors. One may\nuse the corresponding projective seminorms, taking\ninfima on each quotient. Orbit derivatives exist\nthere by differentiating the outer Schwartz factor.\nThis follows inductively since that factor alone\ncarries the new group, the quotient is invariant,\nand the estimates below give continuity. We give the\ncompact projections directly on these tensors.\n\nUse (UT4)–(UT7) with $k=N-n$ at least the preceding\nwidth, adding $k$ hyperbolic planes to $W$ for the final\nspace $Z$. The two-step estimate uses only the absolute\nbound on representatives. At each stage take finite sums of\nSchwartz tensors with the preceding test vectors, modulo\nthe kernel of the positive semidefinite form. The estimates\nbound the norm by the corresponding projective seminorms,\nso the test inclusion is continuous and differentiation\non the outer factor passes to the Hilbert completion.\nCompact averaging on a test tensor acts on just this\none factor. Thus every projection used to compare\ntwo quotients can be performed before completing the\ntest space.",
+      "uses": [
+        "UnitaryOscillator",
+        "ACCFM1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

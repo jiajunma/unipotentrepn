@@ -1,0 +1,58 @@
+{
+  "id": "ACV7",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/quotients.md §W5 and JAMS (10.2)",
+  "statement": "For the given analytic lifts in a regular descent the cycles satisfy I ≤ S ≤ A ≤ P in the full representation group, and P−I is exactly the sum of the four effective losses of W5.",
+  "stmt_deps": [
+    "JAMSGoodDescent",
+    "JAMSCommutativeLift",
+    "JAMSSmoothLifts"
+  ],
+  "proof_deps": [
+    "ACV6",
+    "ACJ6",
+    "JAMSLemma85",
+    "ACB4",
+    "ACB6"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6 and 8 on the six isometry pairs of C1, with all compact components, including the two sheets in M even in dimension zero. Use A02. Retain both central parts until the action calls for a prescribed character. In a smooth assertion start with the given smooth Fréchet modules with continuous derivatives and finite-length compact-finite pairs. Take Hausdorff quotients. Use an integral quotient only with its continuous invariant pairing. Assume regular descent.",
+    "issue": 329,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/ac/regular.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/quotients.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For the two compact-finite projections use image filtrations.\nIn each grade subtract a lift of the lower order term to\nrepresent an element in a graded kernel by a vector in the\nactual kernel. Intersection filtrations there are good by\ngraded Noetherianity. Apply B4–B6.\nThe two losses are the classes of actual modules, independent\nof filtrations. For regular descent there are also the two\nlosses of J6. In the order from prediction\nto integral they come from taking the images of source layers,\npassing to the algebraic symbol, projecting onto the full\nsmooth lift and projecting onto the integral lift. Their\nsum is the difference between the prediction and the integral\ncycle in the full stabilizer representation group. All four\nstatements include the zero module.",
+      "uses": [
+        "ACV6",
+        "ACJ6",
+        "JAMSLemma85",
+        "ACB4",
+        "ACB6"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

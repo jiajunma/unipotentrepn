@@ -1,0 +1,89 @@
+{
+  "id": "CountingProposition418",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/branching.md §E14",
+  "statement": "C-4.18. When H has no simple factor F4,E6,E7,E8, the class of each highest weight left label under exactly the operations of §4.5 consists of all left labels of its double cell.",
+  "stmt_deps": [
+    "CountingEdgeData"
+  ],
+  "proof_deps": [
+    "CountingEdgeColor",
+    "CountingEdgeMix",
+    "CountingEdgeSize",
+    "CountingEdgePermutation",
+    "CountingEdgeFork",
+    "CountingEdgeSigns",
+    "CountingEdgeTransport",
+    "CountingEdgeFiltration",
+    "HeckeMultiplication",
+    "JosephDiagramExhaustion",
+    "JosephIntegralCells"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3.4–3.6 and 4.5, pp. 35–36. Use the integral Weyl group H inside the ambient highest weight module, the c basis, the right action on its argument and the actual left labels. The connectivity conclusion excludes simple factors F4, E6, E7 and E8.",
+    "issue": 743,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/branching.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=35",
+      "lean/blueprint/papers/joseph/leading.md",
+      "lean/blueprint/papers/joseph/maximal.md",
+      "lean/blueprint/papers/joseph/edges.md",
+      "lean/blueprint/papers/sommers/degrees.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=36"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Parabolic coordinate and trace proof for C-4.18. The definitions of the type-eight positions use the two figures of Garfinkle–Vogan 2.15. No classification by tableaux is assumed.",
+  "proof": [
+    {
+      "text": "All ordered deletions have the same value by\nE12–E13, also when only one color is present.\nFor an equal D parent the common half-value\nis half the actual common choice on the selected\nparent. For an unequal D parent at least one\nchoice is unsplit. Indeed if a split child\noccurs, the two sizes differ by one and the\nlarger shape lost a box to give the smaller.\nThe smaller size is positive in the ranks now\nunder consideration, and deleting from it gives\nan unsplit child. Thus the common value is zero\nor one. If a split pair of choices has this\nmean, both choices equal it. This proves the\nsame all-or-none assertion as in B and C.\nEvery coordinate occurs in one prefix layer.\nTaking $P$ for any nonempty component proves\nthat it is the entire left-label set of the\ndouble cell. This closes the induction without\nassuming the signed cell or tableau classification.",
+      "uses": [
+        "CountingEdgeColor",
+        "CountingEdgeMix",
+        "CountingEdgeSize",
+        "CountingEdgePermutation",
+        "CountingEdgeFork",
+        "CountingEdgeSigns",
+        "CountingEdgeTransport",
+        "CountingEdgeFiltration",
+        "HeckeMultiplication",
+        "JosephDiagramExhaustion",
+        "JosephIntegralCells"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For an arbitrary product the simple generators,\nlengths and Hecke multiplication separate over\nthe factors. The $C$ basis tensors by bar\ntriangularity, hence so does $c$ by duality.\nArrows, left cells and double cells consequently\ngive the individual moves and product classes.\nEach allowed subdiagram is connected and acts\ninside one factor. Use E4 for the dihedral factors\nincluding $G_2$, E9 for the permutation factors,\nand the induction above for all signed types.\nThe even group at two coordinates is the product\nof the two orthogonal reflection lines and at\nthree has the three-node chain, by its simple\nroots. The empty product has a single label.\nThese cases cover exactly the root systems in\nC-4.18 by the finite diagram classification.\n\nAll operations used are available in both\ndirections as incidences by E4 and E6.\nThus reachability agrees with the iterated\nunions starting with the singleton, including\nisolated labels. E1 returns this equality to\nthe ambient left cells on $\\Lambda$, which\nproves C-4.18.",
+      "uses": [
+        "CountingEdgeColor",
+        "CountingEdgeMix",
+        "CountingEdgeSize",
+        "CountingEdgePermutation",
+        "CountingEdgeFork",
+        "CountingEdgeSigns",
+        "CountingEdgeTransport",
+        "CountingEdgeFiltration",
+        "HeckeMultiplication",
+        "JosephDiagramExhaustion",
+        "JosephIntegralCells"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

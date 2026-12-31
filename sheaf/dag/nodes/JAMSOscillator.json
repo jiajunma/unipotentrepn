@@ -1,0 +1,95 @@
+{
+  "id": "JAMSOscillator",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/quotients.md",
+  "statement": "The implemented action on the actual product of real isometry groups and prescribed covers has compact action ζ times pullback by the inverse on the polynomial model and the symmetrized derivative Q. It is unitary and smooth on Schwartz vectors.",
+  "stmt_deps": [
+    "JAMSAlgebraicLift"
+  ],
+  "proof_deps": [
+    "ACV3",
+    "SchwartzSymplecticPaths",
+    "ACC1",
+    "ACV1",
+    "GaussianPolynomials",
+    "RealPairPolar"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6 and 8 on the six isometry pairs of C1, with all compact components, including the two sheets in M even in dimension zero. Use A02. Retain both central parts until the action calls for a prescribed character.",
+    "issue": 693,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/ac/doubling.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/quotients.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use the coordinates of V3 and the characters of the geometric lift. To verify that the path action has the required compact derivative, compute Q for each compact direction. The two prescribed squares are the target positive determinant to the power $q_- -q_+$ and the source positive determinant to the power $p_+-p_-$. Here $(p_+,p_-),(q_+,q_-)$ are the respective grading dimensions and $Q$ uses $\\Omega$ of W2.\n\nFor a skew operator $T$ of $\\Omega$, let $e_j$ be any basis and $e^j$ its mates defined by $\\Omega(e^j,e_k)=\\delta^j_k$. In either model define\n$$\n Q(T)=\\frac1{4i}\\sum_j \\rho(T e_j)\\rho(e^j).\n$$\nThe tensor $\\sum e_j\\otimes e^j$ is invariant by the defining duality. Thus the expression is basis independent and equivariant. Commuting it past $\\rho(w)$ gives two copies of $2i\\rho(Tw)$ before division by $4i$, by skewness of $T$. Commuting it past another quadratic and using the invariance of the tensor gives $[Q(T),Q(R)]=Q([T,R])$. The checked contractions fix the order of the two factors.",
+      "uses": [
+        "ACV3",
+        "SchwartzSymplecticPaths",
+        "ACC1",
+        "ACV1",
+        "GaussianPolynomials",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a compact direction $T$ preserving $X,Y$, evaluate $Q(T)$ on the vacuum using a basis adapted to $X,Y$. The terms with right annihilator vanish. In the remaining terms commute that annihilator on the left to the right. The contribution is $-\\operatorname{tr}_X(T)/2$ because the mate of a basis vector of $X$ is the negative of its $\\Omega(X,Y)$-dual. On\n$$\n X=\\operatorname{Hom}(W_+,V_-)\\oplus\\operatorname{Hom}(W_-,V_+)\n$$\nthe traces of $A,B$ on their negative spaces are minus the traces on their positive spaces. This follows from perfect duality for multiplier $-1$, and for multiplier $1$ the skew traces on each space vanish individually. Thus\n$$\n -\\tfrac12\\operatorname{tr}_X T\n =\\tfrac12(q_- - q_+)\\operatorname{tr}A_+\n  +\\tfrac12(p_+-p_-)\\operatorname{tr} B_+ .\n$$\nThis is exactly the differential of the two squares divided by two for $\\zeta$ itself. Consequently $\\lambda=0$ everywhere. The argument proves the compact derivative on the source as well as on the target. It tolerates a low-dimensional skew algebra having nonzero center.",
+      "uses": [
+        "ACV3",
+        "SchwartzSymplecticPaths",
+        "ACC1",
+        "ACV1",
+        "GaussianPolynomials",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the Schwartz path operators of D1–D2\non this real symplectic space. The compact factors act preserving\n$D$. A path in the full unitary centralizer of $D$ implements\nany one such transformation. Its action on the vacuum is scalar\nof absolute value one by the annihilation equations and unitarity.\nRescale to the character $\\zeta$ of the lifted pair in\nT2, with the negative exponent on the target\nas in A02. This prescription is independent of path and\nmultiplicative by covariance on products of creators and density.\nIt is continuous and smooth on Schwartz vectors, by choosing\nlocal paths on the unitary group and computing the rescaling\nscalar against the normalized vacuum. On the compact identity\ncomponent the local path derivative on the vacuum is\n$-\\operatorname{tr}_X(T)/2$ for $T f=B f-f A$, by normal\nordering in V4. It equals $d\\zeta(T)$ by\nthe two traces in that calculation. This computes the derivative\nof the quadratic itself, before identifying either group action.\nThe two actions therefore agree along compact paths by solving\nthe scalar differential equation on the vacuum.",
+      "uses": [
+        "ACV3",
+        "SchwartzSymplecticPaths",
+        "ACC1",
+        "ACV1",
+        "GaussianPolynomials",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the real groups the positive polar contractions of C1\npreserve the defining structures and lift to the covers.\nIn detail the adjoint of an isometry commuting with $J$ is\nits inverse conjugated by $L$, so is again such an isometry.\nReal powers of the positive square preserve the form by pairing\nreciprocal eigenvalues, and commute with $J$. Thus all based\nloops retract into the compact and each component has a compact\nrepresentative. The path formula of D2 now descends. Conjugation\nby the specified compact operators preserves the local quadratic\naction by covariance, so multiplying the actions on the compact\nand on the identity component gives a representation on all\ncomponents. On a zero real joint space the same construction gives\nonly the prescribed character. This also proves that a change of\nadapted real coordinates gives an isomorphic action. The unitary\nimplementer matches the vacuum lines and can be normalized on\nthem. All the comparisons above then agree on the compact factors\nand on the local generators.",
+      "uses": [
+        "ACV3",
+        "SchwartzSymplecticPaths",
+        "ACC1",
+        "ACV1",
+        "GaussianPolynomials",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

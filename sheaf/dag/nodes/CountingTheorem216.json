@@ -1,0 +1,54 @@
+{
+  "id": "CountingTheorem216",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/unitary.md §H8",
+  "statement": "C-2.16. On the two unitary rows (2.8) is a bijection under (2.6) and (2.7).",
+  "stmt_deps": [
+    "UnitaryRectangle"
+  ],
+  "proof_deps": [
+    "CountingTheorem77",
+    "CountingComplexLinearInput",
+    "CountingGoodUnitaryPairs"
+  ],
+  "bmsz": {
+    "scope": "JAMS §12 and A08, Counting §§2.5 and 7.3. Ordinary and determinant-covered unitary groups with prescribed genuine sectors. Use full compact pair modules, generator signs in the graded slice, and the Hom polarization. Include zero-dimensional inputs.",
+    "issue": 772,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/unitary.md",
+      "papers/BMSZ_correction.tex#L83",
+      "lean/blueprint/papers/ac/hom.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=52",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=9"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/unitary.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Assume (2.6) and (2.7), write $b_i$ for the rows of\n$\\gamma=\\check{\\mathcal O}'_b$, and $m=\\sum_i b_i$.\nThey have one parity, so H7 applies. Each good residual\npair is one of H5 at signature $(p-m,q-m)$ with the\nprescribed ordinary or genuine convention. The real\nparabolic is the stabilizer of a complex isotropic\n$m$-plane, unique up to conjugation by extending dual\nframes. Its Levi has action $h,g_0,(h^*)^{-1}$ on\nthe three blocks. On the determinant cover take\n$$\n                 z=z_0\\,\\det(h)/|\\det(h)|,\\qquad z_0^2=\\det g_0.\n$$\nSquaring gives exactly the determinant of the three\nblocks. This is a homomorphism and dividing by the\nsame phase gives its inverse. In particular the deck\nsign is on the residual factor even if that factor\nhas rank zero. On compact blocks the phase is $\\det h$.\nThere is no added linear character on the input in\nthese coordinates.\n\nThe same flag, the same Levi character and the same residual signature occur in (7.16). Hence the two pair maps coincide by this Levi identification. C-7.7 proves the assertion, including the empty case and either zero block.",
+      "uses": [
+        "CountingTheorem77",
+        "CountingComplexLinearInput",
+        "CountingGoodUnitaryPairs"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

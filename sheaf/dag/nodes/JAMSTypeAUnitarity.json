@@ -1,0 +1,59 @@
+{
+  "id": "JAMSTypeAUnitarity",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/positive.md",
+  "statement": "For every parameter and all four type A rows in A-2.1 every member of the specified packet of pairs has a positive invariant form giving an irreducible unitary realization on the actual group.",
+  "stmt_deps": [
+    "CountingAPaintings"
+  ],
+  "proof_deps": [
+    "JAMSTheorem125",
+    "PositiveParabolicInduction",
+    "CountingTheorem212",
+    "CountingTheorem215",
+    "CountingTheorem216",
+    "CountingComplexLinearInput"
+  ],
+  "bmsz": {
+    "scope": "The linear, unitary and six isometry rows of the two papers. Real classical flags with their actual compact groups, prescribed orientations and covering characters. A Hilbert realization here has exactly the given admissible compact-finite pair, consisting of smooth vectors.",
+    "issue": 707,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/papers/counting/unitary.md",
+      "lean/blueprint/papers/counting/linear.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For mixed unitary parameters first apply the empty\nand signature tests of C-2.15. In the nonempty range\nuse H7 and H8. The trivial character flag for complex\nGL gives a unitary realization of its unique member\nby D3. Apply D3 again to it and the positive good\npair, with the phase splitting of H8. This realizes\nthe normalized pair of C-2.16 with its positive form,\nand all simple pairs occur. For the real and\nquaternionic linear rows of C-2.12 apply D3 directly\nto the one-dimensional unitary flag characters.\nAll these actions are irreducible by D3. This proves\nthe four type A rows of A-2.1.",
+      "uses": [
+        "JAMSTheorem125",
+        "PositiveParabolicInduction",
+        "CountingTheorem212",
+        "CountingTheorem215",
+        "CountingTheorem216",
+        "CountingComplexLinearInput"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

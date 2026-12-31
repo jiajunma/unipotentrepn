@@ -1,0 +1,79 @@
+{
+  "id": "ACAH4",
+  "kind": "statement",
+  "source": "AC companion hom.md#ah4-the-stabilizer-and-admissibility, AH4",
+  "statement": "Each top class obeys (19), retaining the two compact actions and the full stabilizer. An admissible input line gives the unique admissible line in the prescribed output sector.",
+  "stmt_deps": [
+    "UnitaryRectangle"
+  ],
+  "proof_deps": [
+    "ACAH3",
+    "UnitaryRectangleAction",
+    "ACY2",
+    "ACB3"
+  ],
+  "bmsz": {
+    "scope": "JAMS §12 and A08, Counting §§2.5 and 7.3. Ordinary and determinant-covered unitary groups with prescribed genuine sectors. Use full compact pair modules, generator signs in the graded slice, and the Hom polarization. Include zero-dimensional inputs.",
+    "issue": 407,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/hom.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/hom.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $\\alpha$ denote the top input class at the induced $y$. Choose a frame as above and set\n$$\n \\mathcal H=\\{(g,h)\\in K_V\\times K_W:gA=Ah,\\ hB=Bg\\}.\n$$\nHere and below the equations use the matrix images. The projection $\\mathcal H\\to (K_V)_x$ is onto, since $g$ induces the required graded automorphism on $V/\\ker x$, with any lift on $W$. The kernel is the small deck kernel. The other projection has image in $(K_W)_y$. Evaluation in AH3 therefore gives the formula\n$$\n C^{{K_V}}_x(\\mathcal A(M))\n    = \\operatorname{desc}_{\\mathcal H\\to(K_V)_x}\n          \\left((\\chi_V\\chi_W)|_{\\mathcal H}\n                       \\otimes \\operatorname{pr}_W^*\\alpha\\right).\n \\tag{19}\n$$\nTake zero if the frame is impossible. Descent removes the kernel on which the tensor product is already trivial. The compact equivariance in this formula follows by taking the pair $(g,h)$ fixing the frame. Its small action alone on an invariant section is trivial. Thus (19) computes the **full** class. In particular the rank is exactly the input rank at $F.tail$.",
+      "uses": [
+        "ACAH3",
+        "UnitaryRectangleAction",
+        "ACY2",
+        "ACB3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Suppose $\\alpha$ is an admissible line in the prescribed sector, with differential one half the adjoint trace on the stabilizer. Let $\\mathfrak h_x,\\mathfrak h_y,\\mathfrak h$ denote the Lie stabilizers at $x,y,(A,B)$. There are identifications and an exact sequence\n$$\n \\mathfrak h\\simeq\\mathfrak h_x,\\qquad\n 0\\to\\mathfrak h\\to \\mathfrak k_V\\oplus\\mathfrak h_y\n   \\longrightarrow X \\xrightarrow{dy}\\mathfrak p_W\\to0 .\n \\tag{20}\n$$\nThe middle map is the derivative of the action on the pair. We justify exactness. Surjectivity of $dy$ follows from AH3. If an infinitesimal pair variation has $\\delta y=0$, work over the dual numbers. Its $x$ satisfies all upper equations by $(AB)^{j+1}=A(BA)^jB$ and has split power images by the lower minors. The graded chain lifts in Y2, with the given basis modulo the infinitesimal, give a conjugation to the original $x$ reducing to the identity. The remaining variation of the frame with $x$ fixed comes from a unique small matrix reducing to the identity. Since $y$ stayed fixed this matrix centralizes $y$. This proves the missing inclusion. The kernel assertion follows from the frame action itself.",
+      "uses": [
+        "ACAH3",
+        "UnitaryRectangleAction",
+        "ACY2",
+        "ACB3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take traces of the action of $\\mathfrak h$ in (20). The adjoint trace on $\\mathfrak k_V$ is zero by the trace pairing, and the trace on $\\mathfrak p_W$ is zero since its two off-diagonal blocks are dual. Thus\n$$\n       \\operatorname{tr}_{\\mathfrak h_x}\n          =\\operatorname{tr}_{\\mathfrak h_y}\n                  -\\operatorname{tr}_{X}\n \\quad\\text{on }\\mathfrak h .\n$$\nThe differential of the vacuum character in H1 is $-\\operatorname{tr}_X/2$. This proves that differential prescription for (19). Its target deck action is the one specified in H1.",
+      "uses": [
+        "ACAH3",
+        "UnitaryRectangleAction",
+        "ACY2",
+        "ACB3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "There is at most one irreducible admissible fibre in this sector. The matrix stabilizer is the group of invertible elements of the vector space of grade-preserving endomorphisms commuting with $x$. It is a principal open in an affine space. On a cover first divide by the ambient determinant root to descend to this group. Any matrix of the resulting representation has scalar logarithmic derivative along the line from $1$ to a given group element outside finitely many singular parameters, by the differential condition. On the open where a fixed diagonal entry is nonzero, all ratios to that entry are constant by differentiation, since rational functions of zero derivative are constant. At parameter zero the matrix is the identity. Hence it is scalar everywhere on the line where defined. This forces a line by irreducibility. The ratio of any two such lines has zero derivative and is trivial by the same argument. Existence for every good diagram follows by iterating (19), starting with the seed. In particular this argument handles a disconnected **preimage** of a stabilizer in the cover.",
+      "uses": [
+        "ACAH3",
+        "UnitaryRectangleAction",
+        "ACY2",
+        "ACB3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

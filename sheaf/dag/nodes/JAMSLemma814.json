@@ -1,0 +1,65 @@
+{
+  "id": "JAMSLemma814",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/quotients.md §W6",
+  "statement": "For every transitive affine variety of a complex linear algebraic group and finite equivariant module, evaluation identifies invariant sections with stabilizer invariants in the fibre.",
+  "stmt_deps": [
+    "ACOrbitClass"
+  ],
+  "proof_deps": [
+    "ACFA2",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "scope": "Reduced affine algebraic varieties over ℂ with rational actions and their coherent equivariant modules.",
+    "issue": 53,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/AC.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/quotients.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Here is also the full form of 8.14. Let $Z$ be a reduced affine\nvariety with a transitive action of a complex linear algebraic group\n$K$, let $z\\in Z$, and write $B=\\mathbf C[Z]$. Let $N$ be a finite\nequivariant module and $q:N\\to E=N/\\mathfrak m_zN$. Write\n$p_g(b)=(gb)(z)$ and $V_g(y)=q(gy)$. We prove that evaluation\ninduces\n$$\n N^K\\simeq E^{K_z}.\n$$\nLocal freeness follows by lifting bases near each point, since\nfibre dimensions are constant and the base is reduced. Hence\n$V_g(y)=0$ for all $g$ implies $y=0$.\n\nGiven $v\\in E^{K_z}$, lift a basis of $E$ to $n_i$ in $N$.\nOn a principal open containing $z$ where these lifts generate,\nthe vectors $V_g(n_i)$ are a basis whenever $g^{-1}z$ belongs\nto the open. The coordinates of $v$ in this basis are regular\nfunctions upstairs by Cramer's rule. They are constant on each\nfibre of $g\\mapsto g^{-1}z$, since $hg^{-1}\\in K_z$ for two\npoints in that fibre and this element carries the first basis\nto the second and fixes $v$.",
+      "uses": [
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We justify descent on a nonempty open, which suffices. Shrink\nto a nonempty principal open on a single irreducible component\navoiding all the others. Such an open exists by prime avoidance,\nor by multiplying functions that vanish on the other components\nand are nonzero on the chosen one. Denote its ring by $D$, the\nring upstairs by $C$, and the fraction field of $D$ by $F$.\nTransitivity and reducedness give an injection $D\\to C$.\nFor a coordinate $t\\in C$ the difference $t\\otimes1-1\\otimes t$\nin $C\\otimes_D C$ is nilpotent by its vanishing on all closed\npoints. After passing to $F$ it vanishes. Indeed $C_F$ embeds\nin a finite product of its component fields, by reducedness.\nTheir pairwise tensor products over $F$ are reduced. To see\nthis for $L\\otimes_F H$, write $H$ as a finite separable\nextension of a rational function field over $F$. Tensoring\nthe rational field with $L$ gives a localization of a polynomial\ndomain. The finite free extension embeds after passing to the\nfraction field, where separability gives a product of fields\nby factoring the separable minimal polynomial of a primitive\nelement. An element with distinct conjugates is obtained by\na linear combination of generators avoiding the finitely many\nequalities of conjugates. Tensoring the component injections\nover a field is injective, proving the assertion. Applying an\n$F$-linear functional taking $1$ to $1$ on one factor now gives\n$t\\in F$ in $C_F$. Clear denominators and shrink once more to\nobtain the regular ratios on the base, simultaneously for all\ncoordinates. In particular on some nonempty $D(c)\\subset Z$\nthe coordinates are $p_g(u_i)/p_g(c)$ with $u_i,c\\in B$,\nabsorbing powers of a common denominator into $c$.",
+      "uses": [
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Then $y=c\\sum_i u_i n_i$ has $V_g(y)=p_g(c^2)v$ everywhere,\nincluding over $c=0$. The elements $b$ admitting some $y$ with\n$V_g(y)=p_g(b)v$ for every $g$ form an ideal stable by translation,\nsince $V_g(hy)=V_{gh}(y)$. Its nonzero element $c^2$ and its\ntranslates have no common zero. The ideal therefore contains $1$.\nThe vector supplied for $1$ is invariant by uniqueness and has\nvalue $v$ at $z$. This proves evaluation also for disconnected\ngroups. No averaging over a possibly nonreductive stabilizer\nhas been used.",
+      "uses": [
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

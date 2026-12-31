@@ -1,0 +1,122 @@
+{
+  "id": "CountingEdgeTrace",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/edges.md §E7",
+  "statement": "On E the filtration is triangular towards higher generic order. Assuming local connectivity, (43) forces a whole layer to be selected or omitted. On any ordinary permutation chain with connectivity the induced projection commutes with that chain on the graded pieces and gives (44) for every commuting operator.",
+  "stmt_deps": [
+    "CountingEdgeProjection"
+  ],
+  "proof_deps": [
+    "CountingEdgeSigns",
+    "CountingEdgeFiltration",
+    "CountingEdgeLayer",
+    "CountingEdgeTransport",
+    "CountingEdgeFork",
+    "CountingEdgeLabels",
+    "JosephCellCoinvariants",
+    "CountingProposition322",
+    "HeckeLeadingAlgebra",
+    "CountingProposition321",
+    "JosephFiniteBlocks"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3.4–3.6 and 4.5, pp. 35–36. Use the integral Weyl group H inside the ambient highest weight module, the c basis, the right action on its argument and the actual left labels. The connectivity conclusion excludes simple factors F4, E6, E7 and E8.",
+    "issue": 743,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/edges.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=35",
+      "lean/blueprint/papers/joseph/leading.md",
+      "lean/blueprint/papers/joseph/maximal.md",
+      "lean/blueprint/papers/sommers/degrees.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=36"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Parabolic coordinate and trace proof for C-4.18. The definitions of the type-eight positions use the two figures of Garfinkle–Vogan 2.15. No classification by tableaux is assumed.",
+  "proof": [
+    {
+      "text": "Fix a double cell with ordinary special type $E$.\nLet $P$ be the coordinate projection onto a union\nof connected components of the specified left-label\nmoves, acting on the right multiplicity space\nof E6. We also write $P$ for this projection on\nthe full double quotient. The left action preserves\neach left label, so restriction to the multiplicity\nspace is legitimate. It preserves every sum of\nlabel spaces, hence every negative space of (40).\n\nFor $J$ as above let $F$ be a local double label.\nIts layer on the multiplicity space is precisely\nthe $F$ part of $\\operatorname{Res}_{H_J} E$\nup to the filtration identification. Indeed in the\nregular algebra the lower two-sided spans for $c$\nare sums of entire matrix ideals. The extended\nspans are therefore given by right multiplication\nby the sums of the corresponding central idempotents.\nPassing through the double quotient and taking\nleft multiplicities gives these same images.\nIt follows also that in the ordinary decomposition\nof the restriction $P$ is triangular towards\nstrictly lower local cells, with no cross terms\nbetween distinct incomparable cells. The latter\nassertion follows by preserving **each** principal\nlower span, not just one total ordering. The\ndirection of a strict term is towards **larger**\n$a_{\\rm L}$ by (D) of X3, U3 and H11.",
+      "uses": [
+        "CountingEdgeSigns",
+        "CountingEdgeFiltration",
+        "CountingEdgeLayer",
+        "CountingEdgeTransport",
+        "CountingEdgeFork",
+        "CountingEdgeLabels",
+        "JosephCellCoinvariants",
+        "CountingProposition322",
+        "HeckeLeadingAlgebra",
+        "CountingProposition321",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Suppose C-4.18 has been proved on $J$. If a component\nmeets this layer it meets every local left label\nof $F$ by E4. Distinct local labels give distinct\nfull labels by E2. Thus the component uses at least\n$\\dim E_F$ coordinates here, where $E_F$ is the\nlocal special type. In particular if\n$$\n         0<\\dim(\\operatorname{Res}_{H_J}E)_F<2\\dim E_F,        \\tag{43}\n$$\nthen $P$ acts on this layer as a single zero or\nidentity, with no choice of a partial summand.",
+      "uses": [
+        "CountingEdgeSigns",
+        "CountingEdgeFiltration",
+        "CountingEdgeLayer",
+        "CountingEdgeTransport",
+        "CountingEdgeFork",
+        "CountingEdgeLabels",
+        "JosephCellCoinvariants",
+        "CountingProposition322",
+        "HeckeLeadingAlgebra",
+        "CountingProposition321",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A second consequence concerns any ordinary permutation\nchain $I$ on which the assertion holds. On its local\nlayers the induced $P$ commutes with the chain\ngroup, **even at multiplicities greater than one**.\nThere is just one ordinary type $U$ per local double\ncell by E5. Its local left-label projections on\nthat layer are the right matrix idempotents onto\none line each in $U$. Indeed this holds in the\nlocal regular double quotient by Y4 and (40),\nusing the direct sum of the left ideals for the\nlabels, and then on each coset by E3. Each adjacent\nmove between two such lines is a nonzero elementary\nmatrix up to a scalar: project right $1+s$ between\nthe corresponding idempotents. On the local double\nquotient the matrix algebra acts faithfully and\nthe transition is nonzero by E4. These projections\nand arrows pass to the filtered full quotient by\ntheir coordinate descriptions and by E3. They\ncommute with $P$ there, since the projections are\ndiagonal and every indicated transition stays in\none selected or one omitted component. Connectedness\nand the reverse arrows generate all the matrix\nunits by multiplication. This proves commutation\non the layer and on its left multiplicity space.",
+      "uses": [
+        "CountingEdgeSigns",
+        "CountingEdgeFiltration",
+        "CountingEdgeLayer",
+        "CountingEdgeTransport",
+        "CountingEdgeFork",
+        "CountingEdgeLabels",
+        "JosephCellCoinvariants",
+        "CountingProposition322",
+        "HeckeLeadingAlgebra",
+        "CountingProposition321",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Consequently for **any** operator $A$ commuting with\nthe chain on $E$,\n$$\n        w\\longmapsto\\operatorname{Tr}_E(P A w)\n                      \\quad(w\\in H_I)                         \\tag{44}\n$$\nis a class function. In fact $A$ preserves all\nthe chain isotypic summands. Take the trace on\nthe successive layers and use commutation there.\nMoreover only types present on the image of $A$\ncan contribute when $A$ is an equivariant projection.\nIf the image is just copies of one type, (44) is\na scalar times that character, by the matrix units\nor Schur's lemma on each summand. No commutation\nof $P$ and $A$ is assumed.",
+      "uses": [
+        "CountingEdgeSigns",
+        "CountingEdgeFiltration",
+        "CountingEdgeLayer",
+        "CountingEdgeTransport",
+        "CountingEdgeFork",
+        "CountingEdgeLabels",
+        "JosephCellCoinvariants",
+        "CountingProposition322",
+        "HeckeLeadingAlgebra",
+        "CountingProposition321",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

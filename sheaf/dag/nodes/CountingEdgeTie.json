@@ -1,0 +1,114 @@
+{
+  "id": "CountingEdgeTie",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/branching.md §E10",
+  "statement": "From an alternating signed parent different shifted contents lead to different orders. Two deletions at the same shifted content with distinct children give one family, by the leading coefficient and an integral Hecke action at two.",
+  "stmt_deps": [
+    "CountingEdgeData",
+    "SommersSignedRows"
+  ],
+  "proof_deps": [
+    "CountingEdgeLabels",
+    "SommersGenericOrder",
+    "CountingProposition322",
+    "HeckeCellCharacter",
+    "HeckeLeadingAlgebra",
+    "HeckeCyclicCoefficient",
+    "SommersSignedHecke",
+    "SommersTraceRecursion",
+    "CountingProposition321"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3.4–3.6 and 4.5, pp. 35–36. Use the integral Weyl group H inside the ambient highest weight module, the c basis, the right action on its argument and the actual left labels. The connectivity conclusion excludes simple factors F4, E6, E7 and E8.",
+    "issue": 743,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/branching.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=35",
+      "lean/blueprint/papers/joseph/leading.md",
+      "lean/blueprint/papers/joseph/maximal.md",
+      "lean/blueprint/papers/joseph/edges.md",
+      "lean/blueprint/papers/sommers/degrees.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=36"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Parabolic coordinate and trace proof for C-4.18. The definitions of the type-eight positions use the two figures of Garfinkle–Vogan 2.15. No classification by tableaux is assumed.",
+  "proof": [
+    {
+      "text": "Use E5 with $n$ coordinates. For a box in row $i$,\ncolumn $j$, call\n$$\n        j-i+\\delta\\quad\\text{in }R,\\qquad j-i\\quad\\text{in }S\n$$\nits shifted content. For a removable box this is\nthe entry of (42) minus $m$. Deletion decreases\nthat entry by one. The decrease of $a_{\\rm L}$\nis exactly the number of **other** entries at\nleast as large as its old value, by (9).\nChildren from distinct values therefore have\nstrictly different orders, larger order for the\nlarger value. They have different families by X3.\n\nStart with a special parent. If the value occurs\nonce, any allowed deletion preserves the weak\ndecrease in (42). If it occurs twice, the two\npositions are consecutive and have opposite\ncolors. If just one deletion is possible, it\nis the later position. Indeed a blocking next\nvalue one smaller must occur first in the color\nof the earlier position. If both deletions are\npossible, no entry is one smaller. Deleting the\nlater one gives a special child $U$. The earlier\ndeletion gives the arrangement $V$ with just\nthose two new singleton values exchanged.\nUse sufficiently many padded zeros to include\nall the blocking tests.",
+      "uses": [
+        "CountingEdgeLabels",
+        "SommersGenericOrder",
+        "CountingProposition322",
+        "HeckeCellCharacter",
+        "HeckeLeadingAlgebra",
+        "HeckeCyclicCoefficient",
+        "SommersSignedHecke",
+        "SommersTraceRecursion",
+        "CountingProposition321"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In type D, if an unequal parent had a child with\nthe opposite ordering of the two sizes, it would\nhave lost more than one box from the larger\nshape. At equality, specialness with equal sizes\nrequires the same shapes. In the two-deletion\ncase neither child has equal shapes since\nthe value still occurs once. A reversal of\nthe two colors that made $V$ alternating would\nhave to preserve all other singleton positions,\nwhich is impossible unless there were no other\nsingletons. That would mean an equal parent.\nFor an equal parent use the two ordered deletions\nas one unordered child as in E5. Thus the case\nstill to be treated has distinct $U,V$, no split\nchild and at least one other singleton. The last\ncondition in B follows already from the odd\nnumber of entries.",
+      "uses": [
+        "CountingEdgeLabels",
+        "SommersGenericOrder",
+        "CountingProposition322",
+        "HeckeCellCharacter",
+        "HeckeLeadingAlgebra",
+        "HeckeCyclicCoefficient",
+        "SommersSignedHecke",
+        "SommersTraceRecursion",
+        "CountingProposition321"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We prove that $U,V$ are in **one** parabolic\nfamily. Write $q=v^{-2}$, using the unnormalized\ntower of A2–A3. In the equal-parameter Hecke algebra\nof the smaller group the central projector to any\none family is defined over\n$$\n                         \\mathbf Z[v,v^{-1}]_{(2)}.           \\tag{46}\n$$\nIndeed take the inverse under (J) of U4 of the\nsum of distinguished idempotents of that cell.\nThe matrix of (J) is integral Laurent. Multiply\nits row $z$ by $v^{-A(z)}$. The constant matrix\nat $v^{-1}=0$ is the identity: the leading\nproduct with the sum of distinguished terms\nis multiplication by the unit of U3, and every\npossible leading term with a distinguished input\nis included in (J). Thus the determinant is a\nunit in (46), by its leading coefficient.\nThis proves the assertion by the adjugate. The\nordinary labels agree by specialization at one\nas in U4–U5, with the same index sets on $c$ and\n$C$ by H11. The replacement of a normalized\ngenerator by the unnormalized one uses only\na Laurent monomial. For D use the even subalgebra\nof the full signed tower with $Q=1$ as in A2.\nIts normalized generators are the ordinary swaps\nand the conjugate swap at the fork, with the\nsame equal-parameter rules. Thus (46) still\nholds in the containing tower.",
+      "uses": [
+        "CountingEdgeLabels",
+        "SommersGenericOrder",
+        "CountingProposition322",
+        "HeckeCellCharacter",
+        "HeckeLeadingAlgebra",
+        "HeckeCyclicCoefficient",
+        "SommersSignedHecke",
+        "SommersTraceRecursion",
+        "CountingProposition321"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If the children were separated, take the central\nprojector $p$ of the smaller family of $U$. It\nselects exactly that child on the ordered parent\nmodule of the generic tower, by the preceding\nstrict-order test. In the D case no other ordered\ndeletion gives that same unordered child: equality\nafter exchanging colors for the two different\ndeletions would force the original colors equal.\nWork in the splitting field of A2. Choose a path\nending in the two tied boxes with the prescribed\nfinal deletion. The swap $T_{n-1}$ commutes with\nthe earlier tower. On the two-path space over the\nprefix the projection retains just one path.\nThus $pT_{n-1}p$ has eigenvalue\n$$\n                       (q-1)\\frac{u}{u-w}=\\frac{q-1}{2},\n$$\nby A3, since the two path eigenvalues $u,w$\nare opposite monomials of the same exponent.\nThat is impossible. Left multiplication by this\nalgebra element has a matrix over (46), so its\nmonic characteristic polynomial annihilates the\nelement by applying the matrix equation to the\nunit. The displayed scalar cannot satisfy a monic\nequation over (46): multiply one of degree $d$\nby $2^d$ and reduce modulo two. Only $(q-1)^d$\nsurvives and is nonzero in $\\mathbf F_2(v)$.\nThis proves the family assertion without any\nblock classification in characteristic two.",
+      "uses": [
+        "CountingEdgeLabels",
+        "SommersGenericOrder",
+        "CountingProposition322",
+        "HeckeCellCharacter",
+        "HeckeLeadingAlgebra",
+        "HeckeCyclicCoefficient",
+        "SommersSignedHecke",
+        "SommersTraceRecursion",
+        "CountingProposition321"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

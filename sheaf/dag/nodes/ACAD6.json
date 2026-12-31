@@ -1,0 +1,65 @@
+{
+  "id": "ACAD6",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_unitarylift.tex and lean/blueprint/papers/counting/positive.md, AD6",
+  "statement": "The transform (UT11) extends from open tests, pairs by (UT10) and has dense image on inputs from the finite sum of tensor spans.",
+  "stmt_deps": [
+    "UnitaryDoubleSpace"
+  ],
+  "proof_deps": [
+    "ACAD3",
+    "ACAD4",
+    "ACAD5",
+    "PositiveParabolicInduction"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups.",
+    "issue": 432,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/papers/counting/unitary.md",
+      "lean/blueprint/papers/ac/unitary-double.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For a section of compact support in this open\nwrite its fibre function at base frame $l$ as\n$f_l$. Map it, together with the input vector, to\n$$\n  \\mathcal T(F,w)(l)=\n          \\int_{G_W} f_l(\\eta)\\sigma(\\eta^{-1})w\\,d\\eta .\n                                                            \\tag{UT11}\n$$\nThe signs cancel. The small diagonal action is\ntrivial after integration and the residual\ntranslation gives $\\sigma(p_0)$. This proves\nthe indicated normalized equivariance. The inner\nproduct of two such images equals (UT10) by\n$s=h^{-1}\\eta$ and\n$$\n  (\\sigma(\\eta s^{-1})w,w')\n       =(\\sigma(s^{-1})w,\\sigma(\\eta^{-1})w').\n$$\nFor continuous compact-picture sections cut off\nwithin the open by functions between zero and one\ntending pointwise to one there. The squared norm\nof a difference of outputs is (UT10) with the two\ndifferences inserted. The preceding absolute\nintegral dominates it up to a factor four. Dominated\nconvergence proves the Cauchy criterion, independence\nof the cutoffs, equivariance by transport of cutoffs,\nand the same pairing identity. The extended map is\ncontinuous for the supremum norm at fixed $w$.",
+      "uses": [
+        "ACAD3",
+        "ACAD4",
+        "ACAD5",
+        "PositiveParabolicInduction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Its image spans a dense space. In a local compact\nframe multiply a base bump by a fibre bump of mass\none tending to the identity, projected to the\nrequired parity. Projection leaves (UT11) unchanged.\nStrong continuity gives the base bump times $w$\nin the limit. Such sections with $w$ in the dense\ntest space span a dense subspace by finite charts\nand scalar $L^2$ approximation. The uniform density\nafter (UT9) therefore suffices even for the original\ntensor span (AD6).",
+      "uses": [
+        "ACAD3",
+        "ACAD4",
+        "ACAD5",
+        "PositiveParabolicInduction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

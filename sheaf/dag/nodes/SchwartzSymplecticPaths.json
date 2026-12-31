@@ -1,0 +1,82 @@
+{
+  "id": "SchwartzSymplecticPaths",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/positive.md",
+  "statement": "The symmetrized quadratic action integrates to unitary operators on symplectic paths modulo homotopy. They implement every symplectic change, preserving Schwartz space continuously in both directions and smoothly in local parameters.",
+  "stmt_deps": [
+    "SchwartzOscillator"
+  ],
+  "proof_deps": [
+    "SchwartzFourier",
+    "GaussianPolynomials"
+  ],
+  "bmsz": {
+    "scope": "Real finite-dimensional symplectic spaces. On the symplectic group work on paths with fixed endpoints before imposing any compact phase prescriptions.",
+    "issue": 409,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/papers/ac/passage.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "We include the construction so that the use of a\nSchwartz model in V3 and V4 requires no extension\ntheorem for this pair. On real position space use\ntranslations and multipliers with infinitesimal\nletters $\\rho(q,p)=\\sqrt2(\\partial_q+i p\\cdot x)$.\nTheir exponentials multiply with the phase\n$\\exp(i(p'\\cdot q-p\\cdot q'))$, by translating\none multiplier through the other and including the\nhalf translation in each exponential. The positive\nGaussian is the vacuum. For a real symplectic\ninfinitesimal $S$ use the symmetrized quadratic\n$Q(S)$ of V4. In the normalization\n$[\\rho(e),\\rho(f)]=2i\\Omega(e,f)$ it is\n$$\n               Q(S)=\\frac1{4i}\\sum_j\\rho(S e_j)\\rho(e^j),\n           \\qquad \\Omega(e^j,e_l)=\\delta^j_l.\n$$\nBracketing with a letter gives $\\rho(Se)$ by the\ntwo contractions. Bracketing with a second quadratic\ngives the quadratic of the bracket by invariance\nof the dual tensor. In particular conjugating the\nletters conjugates this formula exactly.",
+      "uses": [
+        "SchwartzFourier",
+        "GaussianPolynomials"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is a local construction with no phase\nambiguity at the differential level. In blocks for\npositions and momenta every real symplectic matrix\nnear one factors uniquely as a lower shear, a\ndiagonal $(a,a^{-t})$ and an upper shear. Block\nelimination with invertible upper left block gives\nthe factors and the symplectic equations make both\nshears symmetric. A lower shear $(q,p)\\mapsto\n(q,p+Cq)$ is implemented by multiplication by\n$\\exp(-i x^t Cx/2)$. The diagonal is implemented\nby $|\\det a|^{-1/2}f(a^{-1}x)$, and the upper\nshear by conjugating a lower one by Fourier\ninterchange, with the shear sign reversed.\nTranslation and differentiation verify covariance.\nThe operators are unitary and preserve the Schwartz\nspace continuously with smooth parameter dependence.\nFor Fourier interchange, inversion and the norm\nidentity on Schwartz functions follow by Gaussian\nregularization as in AD3. The shear derivative\nis quadratic multiplication, the diagonal derivative\nis the linear vector field minus half the trace\nof the matrix generator. These agree with $Q$ by\nsymmetrizing the two letters, and the Fourier\nconjugate does as well.",
+      "uses": [
+        "SchwartzFourier",
+        "GaussianPolynomials"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $U(s)$ be the product in these local coordinates.\nFor any path there,\n$\\dot U U^{-1}=Q(\\dot s s^{-1})$ on Schwartz\nfunctions, by the product rule and covariance.\nHence $U(s)U(t)=U(st)$ when sufficiently close to\none. Vary $t$ along a small path from one with $s$\nfixed and differentiate the inverse of one product\ntimes the other. The derivative vanishes and the\ninitial products agree. Products along paths now\ndepend only on homotopy with fixed endpoints by\nthe subdivision proof of D2. This also\nprovides a unitary change of polarization for any\nsymplectic change of basis. The symplectic group is\npath connected by positive polar contraction to its\nunitary compact group. Any two operators implementing\none change differ by a scalar, since their quotient\ncommutes with the letters, preserves the vacuum\nline and is scalar on the dense polynomial span.\nEach such operator used here preserves Schwartz\nspace in both directions.",
+      "uses": [
+        "SchwartzFourier",
+        "GaussianPolynomials"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To use the local symplectic operators of the positive\nsignature lift along a continuous path, multiply values\non successive increments $s_{i+1}s_i^{-1}$, with the\nlast factor on the left. On a sufficiently fine mesh all\nincrements inside each subinterval lie in the multiplication\nneighborhood, by compactness. Inserting points has no effect\nby the local law, so common refinement proves independence.\nIn a homotopy with endpoints fixed subdivide the parameter\nsquare until the same assertion holds on every small\nrectangle. The two products along its short paths between\nopposite corners are both the single diagonal value. Move\nthe path one rectangle at a time. This proves the homotopy\nassertion. Concatenating with a right translate proves\nmultiplication of lifted paths. A compact operator with the\ngiven covariance conjugates every small increment into\nthe prescribed one by differentiating along small paths.",
+      "uses": [
+        "SchwartzFourier",
+        "GaussianPolynomials"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In a symmetry-adapted basis the adjoint of a symplectic\nor indefinite unitary isometry is again an isometry.\nFor $s^\\dagger s$ the isometry equation carries eigenvalues\nto their reciprocals under the form. Thus every real power\nis an isometry, and $s(s^\\dagger s)^{-t/2}$ retracts the\ngroup to its compact subgroup while fixing compact\nelements. Positive powers vary continuously, for example\nby uniform polynomial approximation on compact positive\nspectral intervals. On a covering group this deformation\nlifts from the identity map, by local lifting on products\nof short subintervals and uniqueness on intersections.\nThe compact symplectic isometries in the real model\nform a unitary group, connected by diagonalizing and\nvarying the eigenphases. Each component of the product\nof the two covering groups meets the compact subgroup.\nPath operators on its identity component and the prescribed\ncompact operators therefore combine to a group action.\nTwo such factorizations differ in the compact part of\nthe identity component, which is connected by the\nretraction. Conjugation compatibility proves the group\nlaw and the local construction proves strong continuity.",
+      "uses": [
+        "SchwartzFourier",
+        "GaussianPolynomials"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

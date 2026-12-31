@@ -1,0 +1,58 @@
+{
+  "id": "UnitaryTestImage",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/positive.md",
+  "statement": "For input with compact-finite pair M in the test space and the column bound of H3, the compact-finite part of H_V is a quotient of 𝒜(M), contained in the test space. This comparison can be iterated.",
+  "stmt_deps": [
+    "UnitaryTestQuotient"
+  ],
+  "proof_deps": [
+    "ACAP3",
+    "ACAP5",
+    "GaussianPolynomials",
+    "ACV1",
+    "UnitaryRectangleBound",
+    "UnitaryRectangleAction"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups.",
+    "issue": 410,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/papers/counting/unitary.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Its compact-finite pair is a quotient of\n$\\mathcal A(M)$ where $M$ is the compact-finite part\nat the preceding step. Indeed polynomial Gaussians\nare Schwartz dense by V3. The preceding compact\ntypes are dense on the test space by applying\ncompact polynomial kernels (V1) on each outer\nSchwartz factor before taking the quotient.\nThus their algebraic tensor has dense image in\n$H_V$. Projection to any specified large compact\ntype preserves that image since the polynomial\nGaussians are compact finite. It has finite rank\nthere by the top formula of H4 and A3. Its Hilbert range is\ntherefore already the polynomial image. All those\nvectors have the indicated Lie derivatives by\n(UT5). The same reasoning applies at the second\nstep, since the first output is zero or a quotient\nof the first algebraic pair. This proves the\ncompact comparison for the actual test spaces at\nboth stages, without a choice of globalization.",
+      "uses": [
+        "ACAP3",
+        "ACAP5",
+        "GaussianPolynomials",
+        "ACV1",
+        "UnitaryRectangleBound",
+        "UnitaryRectangleAction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

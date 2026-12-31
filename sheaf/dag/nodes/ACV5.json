@@ -1,0 +1,62 @@
+{
+  "id": "ACV5",
+  "kind": "statement",
+  "source": "AC companion passage.md#v5-the-common-relation-space, V5",
+  "statement": "The actual polynomial quotient agrees with the compact difference and trace-direction presentation, including compact derivatives and either sheet. The two image filtrations coincide level by level.",
+  "stmt_deps": [
+    "JAMSAlgebraicLift"
+  ],
+  "proof_deps": [
+    "ACV3",
+    "ACV4",
+    "ACV2",
+    "ACV1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6 and 8 on the six isometry pairs of C1, with all compact components, including the two sheets in M even in dimension zero. Use A02. Retain both central parts until the action calls for a prescribed character.",
+    "issue": 264,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/passage.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/passage.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $\\mathcal P=\\mathbf C[X]$. Use the action of V4 on $\\mathcal P$, including the vacuum. For #346 and #264 the full relation subspace of $\\mathcal P\\otimes E$ is the span of\n$$\n \\begin{aligned}\n  &\\omega(h)P\\otimes h v-P\\otimes v && (h\\in K'),\\\\\n  &Q(T_{0,B})P\\otimes v+P\\otimes D_B v && (B\\in\\mathfrak g').\n \\end{aligned}\n$$\nThe first line gives the same span using just $K'_0$ by V1. Explicitly any functional annihilating the real differences annihilates the complex differences by density on the finite spans. Algebraic functionals separate a vector-space quotient by extending a basis. For $B$ compact real the second line is the derivative of the first along an exponential. It belongs to the same span because that curve lies in a fixed finite-dimensional space and subspaces there are closed. The complex compact directions follow by linearity. This argument is algebraic on each finite span, including for a source given abstractly by `HC`. The compact action there is regular on a finite-dimensional span of each orbit by its polynomial expressions. Its derivative is fixed by the curve condition, since differentiating a regular function on a lifted curve depends only on its matrix velocity and the sheet at the identity. For the sheet derivative differentiate the square equation. Thus the proof also works with distinct lifts of curves in the two factors.",
+      "uses": [
+        "ACV3",
+        "ACV4",
+        "ACV2",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The trace directions $\\mathfrak p'$ span all remaining terms. For the direction $B$ take the linear function $Z\\mapsto\\operatorname{tr}(BZ)$ and apply duality on $\\mathfrak p'$. Nondegeneracy follows from the trace pairing on matrices by the two commuting isometric involutions, negative bilinear adjoint and conjugation by $L$. Their simultaneous eigenspaces are mutually orthogonal. This proves equality with the presentation by `traceJoint` on the union of the source levels. The identification on pure tensors preserves polynomial degree and each source filtration level, so the two **image** filtrations agree at every index. There is no need to calculate a filtration on the relations.\n\nThe target actions descend since they commute with the source actions. Denote the quotient by $A(E)$ and its pure class by $[P,v]$. V3–V5 identify it as a module, with the prescribed covers, with the full algebraic lift on JAMS p. 49. In particular the weighted comparison of AC03 holds for this object.",
+      "uses": [
+        "ACV3",
+        "ACV4",
+        "ACV2",
+        "ACV1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

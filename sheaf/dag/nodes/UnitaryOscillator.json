@@ -1,0 +1,80 @@
+{
+  "id": "UnitaryOscillator",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/positive.md",
+  "statement": "The Hom oscillator acts on the actual two groups, with the two vacuum characters, polynomial pair and integral normalizations of H1 and A08.",
+  "stmt_deps": [
+    "UnitaryRectangle",
+    "SchwartzOscillator"
+  ],
+  "proof_deps": [
+    "SchwartzSymplecticPaths",
+    "GaussianPolynomials",
+    "UnitaryRectangleAction"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups.",
+    "issue": 409,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/papers/counting/unitary.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "We use the corrected Hom convention of A08 throughout,\n$$\n X_{\\mathbf R}=\\operatorname{Hom}_{\\mathbf C}(W,V)\n     =V\\otimes\\overline W,\\qquad (g,h)T=gTh^{-1}.\n$$\nThe identification sends $\\bar w$ to $(\\,\\cdot\\,,w)_W$\nfor a form linear in the first variable. In signed\nbases this is the action $g\\otimes\\bar h$.\nThe central character is $t\\mapsto e^t$ on $i\\mathbf R$.\nWe pair the resulting oscillator with the given\nsmaller representation.",
+      "uses": [
+        "SchwartzSymplecticPaths",
+        "GaussianPolynomials",
+        "UnitaryRectangleAction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the ambient compact group preserving the\npolarization the infinitesimal action on the vacuum\nis half the trace on creators. This follows by moving\nannihilators to the right in the symmetrized products.\nThe other Gaussian monomials transform by the\ncorresponding symmetric powers times this character.\nFor the product of unitary groups take the character\ncalculated below in H1 and D2 on the full compact group.\nIt is a square root of the creation determinant\nand has the indicated derivative. On a compact\npath the two prescriptions agree by differentiation\non each finite polynomial degree. Every loop of\nthe product of the covered groups deforms into\nthe compact by positive powers as in D2. Its image therefore\nacts trivially. On any extra compact components\nuse the specified character and symmetric powers,\nwhich agree with the path action on their identity\ncomponent. They implement the given compact changes\nof variables since those changes act on the letters\nand fix the vacuum up to phase. Covariance of $Q$\nthen gives compatibility with conjugation of all\npaths. This proves the group law as in D2 also\non the empty factors. In particular the formulas\nyield the required actual unitary representation\nand a continuous action on Schwartz vectors.\nProducts and changes of polarization having the\nsame Lie action and the same kernel signs agree\non the connected matrix groups and their covers.",
+      "uses": [
+        "SchwartzSymplecticPaths",
+        "GaussianPolynomials",
+        "UnitaryRectangleAction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the notation of AH1 use Weyl pairs $[d_{ia},z_{jb}]\n=\\delta_{ij}\\delta_{ab}$. On equal signs $z,d$ are\nmultiplication and differentiation. On unequal signs\n$d,-z$ have these roles. To fix the coordinates, take\nthe real matrix unit $e=E_{ia}$ in $\\operatorname{Hom}(W,V)$,\nwith $J e=i e$ and $\\eta$ the product of its two\nsignature signs. In the tensor description this\nmatrix unit includes the sign of the $a$th basis\nvector in $W$. We have $\\Omega(e,Je)=-\\eta$ for the\nimaginary part of the Hermitian form. Use real\nposition variables $u$ with\n$\\rho(e)=\\sqrt2\\partial_u$ and\n$\\rho(Je)=-\\sqrt2 i\\eta u$. In the complexification\nthe two normalized letters are the\noperators of $(e-iJe)/2$ and $-\\eta(e+iJe)/2$.\nThus\n$$\n   z=(\\partial_u-\\eta u)/\\sqrt2,\\qquad\n   d=-\\eta(\\partial_u+\\eta u)/\\sqrt2 .\n$$\nTheir commutator in the order $d,z$ is one.\nThe creator is $(\\partial_u-u)/\\sqrt2$ in both\ncases and its paired derivative kills the Gaussian.",
+      "uses": [
+        "SchwartzSymplecticPaths",
+        "GaussianPolynomials",
+        "UnitaryRectangleAction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the Hom model, on a positive complex coordinate with\nreal directions $1,i$, the latter has letter $-\\sqrt2\\,i x$\nwhen $1$ has letter $\\sqrt2\\,\\partial_x$. The bracket\nis $-2i$ for the imaginary part of the form linear in\nits first variable. Their combination with coefficients\n$1,-i$ is proportional to creation. At a negative\ncoordinate the second letter changes sign, giving\nannihilation. Taking dual letters with bracket\n$[d,z]=1$ gives exactly the choice in H1 up to rescaling\neach dual basis pair. Symmetrization changes the row\nproduct by $n/2$ and the negative column product by\n$-N/2$. Thus the polynomial identification respects\nboth Lie actions. On all components the vacuum character\nof H1 squares to the determinant on creators. Its\ndifferential and the prescribed values on deck elements\ngive the specified actual compact lift. This verifies\nthe matching of (UT1), including the empty factors.",
+      "uses": [
+        "SchwartzSymplecticPaths",
+        "GaussianPolynomials",
+        "UnitaryRectangleAction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

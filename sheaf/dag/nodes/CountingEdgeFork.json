@@ -1,0 +1,142 @@
+{
+  "id": "CountingEdgeFork",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/edges.md §E6",
+  "statement": "In a four-node fork the type-eight tests hold precisely in the double cell with colors (21,1), with one left label at each of the eight patterns. The prescribed moves connect these labels and C-4.18 holds in the entire fork. Their incidences descend to left labels and lift through parabolics.",
+  "stmt_deps": [
+    "CountingEdgeData"
+  ],
+  "proof_deps": [
+    "CountingEdgeSigns",
+    "CountingEdgeLabels",
+    "CountingEdgeTransport",
+    "CountingEdgeLayer",
+    "JosephCellCoinvariants",
+    "CountingProposition322",
+    "HeckeLeadingAlgebra",
+    "ClassicalSignSpecial",
+    "SignedPermutationLabels"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3.4–3.6 and 4.5, pp. 35–36. Use the integral Weyl group H inside the ambient highest weight module, the c basis, the right action on its argument and the actual left labels. The connectivity conclusion excludes simple factors F4, E6, E7 and E8.",
+    "issue": 743,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/edges.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=35",
+      "lean/blueprint/papers/joseph/leading.md",
+      "lean/blueprint/papers/joseph/maximal.md",
+      "lean/blueprint/papers/sommers/degrees.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=36"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Parabolic coordinate and trace proof for C-4.18. The definitions of the type-eight positions use the two figures of Garfinkle–Vogan 2.15. No classification by tableaux is assumed.",
+  "proof": [
+    {
+      "text": "We verify the local fork test on the entire four-node\nsubsystem. Order its two colors as in E5. For total\nsize four the smaller size is $0,1$ or $2$. In the\nfirst case (42) forces all but the first row to be\nat most one, giving the four hooks. For size one the\nlarger shape has size three and all three partitions\nare allowed. For size two only equal pairs occur,\nboth shapes of size two and both choices of half.\nThis exhausts the special labels, hence **all** double\ncells by X3. Their dimensions by B2–B3 and one-box\nbranching are the two characters of degree one,\nthree of degree three and their sign mates, the\nreflection representation of degree four and its\nsign mate, and a single type of degree eight with\ncolors $(21,1)$. For the identification, deleting\nthe diagonal signs gives the permutation quotient\non four letters, containing the two degree-one\ntypes and the two three-dimensional hooks. The\nsigned coordinate representation has one negative\ncoordinate per weight and trivial stabilizer type,\nhence label $(3,1)$, and F2 gives its sign mate.\nThe three quotients identifying two of the tips\nare obtained by the diagram permutations. Their\nthree-dimensional reflection types and their sign\nmates are distinct. In the reflection action of\nthe resulting three-node chain the simple matrices\nare distinct and no two are negatives, and the\ntrace distinguishes the sign twist. Diagram\npermutations preserve specialness by preserving\nboth the Hecke rules and the reflection space.\nThis accounts for all six degree-three types.",
+      "uses": [
+        "CountingEdgeSigns",
+        "CountingEdgeLabels",
+        "CountingEdgeTransport",
+        "CountingEdgeLayer",
+        "JosephCellCoinvariants",
+        "CountingProposition322",
+        "HeckeLeadingAlgebra",
+        "ClassicalSignSpecial",
+        "SignedPermutationLabels"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In using these representations to read marks, take\nthe right multiplicity space of the special type\nfor the left action on the double quotient. By\nY4 it is one line per left label and by X3 and\nself-duality it is the ordinary special representation.\nAll coordinate negative spaces in (40) descend\nto these lines. Thus intersections, sums and\nrestriction of the marks can be read in that\nordinary module. The line counts with any exact\nset of marks follow by inclusion and exclusion\nfrom intersections of the negative spaces.",
+      "uses": [
+        "CountingEdgeSigns",
+        "CountingEdgeLabels",
+        "CountingEdgeTransport",
+        "CountingEdgeLayer",
+        "JosephCellCoinvariants",
+        "CountingProposition322",
+        "HeckeLeadingAlgebra",
+        "ClassicalSignSpecial",
+        "SignedPermutationLabels"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the one-dimensional cases there are no adjacent\nmoves. In the four-dimensional cases the marks are\nsingletons or their complements. For the reflection\nrepresentation this follows from independence of\nthe simple roots, and for its sign mate from the\nindependent dual hyperplanes. The adjacent moves\nexchange the two singletons, or their complements,\nby E4. In particular the three central moves are\ndistinct. For the three-dimensional types the\nsingleton calculation on the short chain repeats\nthe coordinate of the two identified tips. From\nthe central singleton the two repeated-tip moves\nhave the same target label and the remaining one\nis different. The same applies to complements.\nAt the repeated pair the two images agree even on\nelements. Both moves must change **both** repeated\ntips, hence are multiplication by the center letter:\nmultiplying by one tip would leave the other mark\nunchanged. Here E4 says each move multiplies by\none of its two letters on the right. This rules\nout all type-eight positions in these families.",
+      "uses": [
+        "CountingEdgeSigns",
+        "CountingEdgeLabels",
+        "CountingEdgeTransport",
+        "CountingEdgeLayer",
+        "JosephCellCoinvariants",
+        "CountingProposition322",
+        "HeckeLeadingAlgebra",
+        "ClassicalSignSpecial",
+        "SignedPermutationLabels"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In degree eight the restriction to a three-node\nchain deleting one tip has the three permutation\ntypes $(31),(22),(211)$, each once. For deletion\nof the standard last coordinate this follows from\nE5 since the dimensions are $3,2,3$ and the types\nare distinct. All three deletions agree by diagram\nsymmetry of the unique special type of dimension\neight. On the chain the two three-dimensional types\ngive singletons and their complements. The type\n$(22)$ gives the central singleton and the pair of\nends. Indeed the action of the permutations on the\nthree pairings of four letters gives the two-dimensional\nsimple after removing constants, with the two ends\nidentified. Thus neither an empty nor a full\nthree-node restriction is possible. This rules out\na single marked tip and its complement as well as\nthe two constant patterns. The remaining possibilities\nare the eight sets in E1. On the chain containing\ntips $i,j$, the pair $a,i$ occurs once, necessarily\nfrom $A_i$'s set. The one marked tip $j$ on that\nchain occurs once, necessarily from $B_i$'s set.\nThis leaves one line each for the two central\npatterns, by the same chain counts.",
+      "uses": [
+        "CountingEdgeSigns",
+        "CountingEdgeLabels",
+        "CountingEdgeTransport",
+        "CountingEdgeLayer",
+        "JosephCellCoinvariants",
+        "CountingProposition322",
+        "HeckeLeadingAlgebra",
+        "ClassicalSignSpecial",
+        "SignedPermutationLabels"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The move from $D$ using tip $i$ must end at $C$.\nIt is fixed on labels by exchange of the other\ntwo tips and has $i$ but not $a$ marked. The two\nother possible targets are interchanged. The\nequality of the three images holds on elements\nbecause only multiplication by $a$ can change all\nthree tips. The inverse assertion holds at $C$.\nThe move from $A_i$ using $j$ goes to $B_k$:\nthe target has $j$ and retains $i$ by the restriction\nto the chain with $i,j$, where a pair containing\nthe center belongs to the sign-twisted reflection\ntype, all of whose patterns have size two.\nHere transitions in the local chain stay in one\nchain double cell by E3–E4. The target cannot be\n$C$ since the move to it already has inverse to\n$D$. Thus the $A,B$ positions form a connected\nhexagon, and the two images at each are different\neven as labels. This proves all the type tests.",
+      "uses": [
+        "CountingEdgeSigns",
+        "CountingEdgeLabels",
+        "CountingEdgeTransport",
+        "CountingEdgeLayer",
+        "JosephCellCoinvariants",
+        "CountingProposition322",
+        "HeckeLeadingAlgebra",
+        "ClassicalSignSpecial",
+        "SignedPermutationLabels"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "There must be simple arrows in both directions\nbetween the hexagon and the central pair. Otherwise\none part would give a nonzero proper right invariant\nsubspace in the special multiplicity space, since\nthe right action comes from the simple arrows.\nEvery incomparable arrow is already one of the\nadjacent moves. Among the comparable sets the only\npossibilities for crossing are $D\\to A_i$ and\n$B_i\\to C$, since an arrow must gain a mark.\nBoth therefore occur, and for every $i$ by diagram\nsymmetry. These are exactly the two additional\nincidences of E1 and their reverses. This proves\nconnectivity for the eight labels. The other\nfamilies were already connected along the indicated\nchain or fork. As every type-eight position belongs\nto this one local double cell, E3–E4 now prove all\nthe lift and well-definedness assertions for the\nfour-node operations too.",
+      "uses": [
+        "CountingEdgeSigns",
+        "CountingEdgeLabels",
+        "CountingEdgeTransport",
+        "CountingEdgeLayer",
+        "JosephCellCoinvariants",
+        "CountingProposition322",
+        "HeckeLeadingAlgebra",
+        "ClassicalSignSpecial",
+        "SignedPermutationLabels"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

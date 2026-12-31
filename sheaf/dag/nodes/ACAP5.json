@@ -1,0 +1,59 @@
+{
+  "id": "ACAP5",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_unitarylift.tex and lean/blueprint/papers/counting/positive.md, AP5",
+  "statement": "The diagonal integral gives a positive semidefinite form on the test tensors with the stated sheets and hence a unitary representation on the completed quotient. This allows the zero quotient.",
+  "stmt_deps": [
+    "UnitaryTestQuotient"
+  ],
+  "proof_deps": [
+    "ACAP1",
+    "ACAP2",
+    "ACAP3",
+    "ACAP4",
+    "UnitaryOscillator",
+    "GaussianPolynomials"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups.",
+    "issue": 409,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/papers/counting/unitary.md",
+      "lean/blueprint/papers/ac/unitary-integral.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Split $V$ orthogonally into nondegenerate spaces\nof dimensions $n,k$. Over the common determinant\ncover of $W$ the oscillator restricts to a product\nby the direct sums of the Heisenberg operators,\nthe symmetrized derivatives and the vacuum formula.\nInflate ordinary factors and normalize measures by\npushforward. The signs multiply to the required\none. Pair the first oscillator against the product\nof the second with $\\sigma$. On finite lists of\nsplit tensors both coefficient matrices belong\nentrywise to $L^2(G_W)$. Indeed the two margins\nafter squaring and including Haar are\n$2(2i-1)$ and $2(k-k'+1)$ in each $u_i$, by (UT4)\nand the oscillator bound. Both are strictly positive.\n\nThis proves $B_1\\ge0$ on split\ntensors and hence everywhere by Gaussian polynomial\ndensity and (UT6), as in AP5.\n\nCall the resulting positive test quotient $T_V$,\nand write $H_V$ for its Hilbert completion. This is\na strongly continuous unitary action by density.",
+      "uses": [
+        "ACAP1",
+        "ACAP2",
+        "ACAP3",
+        "ACAP4",
+        "UnitaryOscillator",
+        "GaussianPolynomials"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

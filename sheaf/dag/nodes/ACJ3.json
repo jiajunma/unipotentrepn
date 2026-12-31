@@ -1,0 +1,63 @@
+{
+  "id": "ACJ3",
+  "kind": "statement",
+  "source": "AC companion regular.md#j3-simultaneous-conjugation, J3",
+  "statement": "Under J2 the moving joint point admits (J3) over the same local ring, graded in the polarization. With fixed first moment one can leave the target unchanged. The ungraded and graded tangent sequences of 8.19–8.21 are exact at the middle term.",
+  "stmt_deps": [
+    "JAMSGoodDescent",
+    "JAMSCommutativeLift"
+  ],
+  "proof_deps": [
+    "ACJ2",
+    "ACJ1",
+    "JAMSLemma43",
+    "ACV3"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6 and 8 on the six isometry pairs of C1, with all compact components, including the two sheets in M even in dimension zero. Use A02. Retain both central parts until the action calls for a prescribed character. Use a regular descent, including any excess with the first two columns equal.",
+    "issue": 362,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/regular.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/regular.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "**Lifting assertion.** Under J2 there exist isometries $k,h$ of $W_D,V_D$ reducing to the identity such that\n$$\n x=k x_0 k^{-1},\\qquad f=h f_0 k^{-1},\\qquad\n y=h y_0 h^{-1}.\n \\tag{J3}\n$$\nIf $f$ is polarized choose graded isometries. If $x=x_0$ take $k=1$. If $y=y_0$ the last equation gives $h$ in the centralizer. All statements have the obvious interpretation with size zero.\n\nFor each chain of $x_0$ of length $j$ lift its head to $\\ker x^j$ using (J2). In the polarized case choose the grading of the original head by projection. These vectors and their strings under $x$ form a basis since they do after reduction. The resulting change of basis $a$ satisfies $a x_0=x a$ and is graded where required. By skewness $a^*a$ commutes with $x_0$. The matrix $a^*a-1$ has entries in $\\mathfrak n$, so the binomial series with exponent $-1/2$ is finite here. Then $k=a(a^*a)^{-1/2}$ is an isometry with the same intertwining equation, reducing to one. If $x$ was fixed, skip this construction.",
+      "uses": [
+        "ACJ2",
+        "ACJ1",
+        "JAMSLemma43",
+        "ACV3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now $f k$ and $f_0$ have common kernel $\\ker x_0$ and induce the same form on the quotient. Hence $f_0w\\mapsto fkw$ is an isometric embedding $U_D\\to V_D$. It is graded when both $f_0$ and $f$ reverse the grading. To extend it, project $D_0$ onto the orthogonal complement of the new image. This projection is an isomorphism onto that complement by reduction. Normalize it by the same inverse square root of its adjoint times itself. The two maps together give $h$ in (J3). The grading commutes with the required Gram endomorphisms because each compared form has the same grading multiplier on its two spaces.\n\nTwo useful consequences are immediate.\n\n1. Take $D=\\mathbf C[\\varepsilon]/(\\varepsilon^2)$ and hold $y$ fixed. The equation on a variation $b$ is $bf_0^*+f_0b^*=0$. Writing $k=1+\\varepsilon a$, $h=1+\\varepsilon a'$ yields $b=a'f_0-f_0a$, with $a,a'$ skew and $[a',y_0]=0$. Every such expression satisfies the equation by multiplication. This proves exactness in 8.19 and 8.20. When $d=0$, $f_0^*$ is injective so $bf_0^*$ is arbitrary and the skew projection is onto. With grading the same proof gives 8.21. The fixed-middle equation is $b=i\\eta_W L_V b L_W^{-1}$ as in A02.\n2. The **scheme** defined locally by the pulled back source rank minors has a single orbit as its formal neighborhood at $f_0$, in the precise sense that every solution over such a $D$ is given by (J3). With fixed $x_0$ only the source action is needed. This is more than a statement about tangent vectors.",
+      "uses": [
+        "ACJ2",
+        "ACJ1",
+        "JAMSLemma43",
+        "ACV3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

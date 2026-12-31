@@ -1,0 +1,77 @@
+{
+  "id": "ACJ1",
+  "kind": "statement",
+  "source": "AC companion regular.md#j1-rank-transport-on-points, J1",
+  "statement": "For all regular descents the full image of the inverse source bound equals the target bound. Over a target top all points in that inverse image already have nondegenerate image and top source moment. There is one full joint orbit, and over a matching signed orbit one joint compact-complex orbit.",
+  "stmt_deps": [
+    "JAMSGoodDescent",
+    "JAMSCommutativeLift"
+  ],
+  "proof_deps": [
+    "JAMSLemma43",
+    "JAMSLemma44",
+    "JAMSLemma92",
+    "ACNC2",
+    "ACD1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6 and 8 on the six isometry pairs of C1, with all compact components, including the two sheets in M even in dimension zero. Use A02. Retain both central parts until the action calls for a prescribed character. Use a regular descent, including any excess with the first two columns equal.",
+    "issue": 362,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/regular.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/regular.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use $W,V,f,x=f^*f,y=ff^*$ of T1. Write $\\mathcal O$ for the full target orbit, $N=\\dim W$, $n=\\dim V$, $r_j$ for its power ranks with $r_0=N$, and $r=r_1$. Set $d=n-r$. The regular cases are\n$$\n d=0 \\qquad\\text{or}\\qquad d>0,\\quad N+r_2=2r .\n$$\nIndeed $r_{j-1}-r_j$ is column $j$. The second condition says there is no length-one chain. The full descended orbit $\\mathcal O'$ has ranks $r'_0=n$ and $r'_j=r_{j+1}$ for $j\\ge1$ by T2. A bar below means reduced Zariski closure. We use the proved full classical closure order of #39, with the five elementary changes. In particular all the rank bounds, including eventual zero, characterize the full closure. Both special orthogonal components of a very even shape are included.",
+      "uses": [
+        "JAMSLemma43",
+        "JAMSLemma44",
+        "JAMSLemma92",
+        "ACNC2",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the full Hom space $x^{j+1}=f^*y^j f$ gives the bounds for $j\\ge1$ if $y\\in\\overline{\\mathcal O'}$. For $d=0$ use $\\operatorname{rank}x\\le n=r$. For $d>0$ the rank of $y$ is at least $2\\operatorname{rank} f-N$ since $f^*$ has the rank of $f$ and at most $\\dim\\ker f$ is lost. Hence\n$$\n \\operatorname{rank}x\\le\\operatorname{rank} f\n \\le (N+r_2)/2=r .\n$$\nConversely embed $W/\\ker x$ with the form of T1 into $V$, possible whenever $x\\in\\overline{\\mathcal O}$ since $\\operatorname{rank}x\\le r\\le n$. The resulting $f$ has nondegenerate image and $y$ acts there by the quotient of $x$. Thus $\\operatorname{rank}y^j=\\operatorname{rank}x^{j+1}$ for $j\\ge1$. This proves the equality of images in 8.7. On the polarization only the inclusion is needed. The source signature test of T2 decides existence for a specified signed target.",
+      "uses": [
+        "JAMSLemma43",
+        "JAMSLemma44",
+        "JAMSLemma92",
+        "ACNC2",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At a top $x\\in\\mathcal O$ the inequalities force $\\operatorname{rank} f=r$ for every $f$ satisfying the source bounds. Since $\\ker f\\subseteq\\ker x$ they coincide. Thus the image is nondegenerate, and $y$ has exactly its top type. Conversely nondegenerate representatives exist by T1 on the full space. They form one full joint orbit by identifying the two images and matching orthogonal complementary bases. On the polarized space the corresponding statement holds separately over each nonempty signed target. Excluding the target boundary leaves just this joint locus on the inverse image of the closed source bound. This is 8.9. It also shows that the inverse image over a target top point is already the same **set** if the source bound is restricted to its open top.",
+      "uses": [
+        "JAMSLemma43",
+        "JAMSLemma44",
+        "JAMSLemma92",
+        "ACNC2",
+        "ACD1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

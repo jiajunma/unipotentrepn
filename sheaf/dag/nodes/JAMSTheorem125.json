@@ -1,0 +1,95 @@
+{
+  "id": "JAMSTheorem125",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/positive.md",
+  "statement": "Corrected A-12.5. The prescribed good unitary histories give all simple pairs exactly once, with one admissible line and an actual unitary realization. The iterated completed Schwartz coinvariants have the same compact-finite pairs and cycles and inject densely into the integral completions with their invariant positive forms.",
+  "stmt_deps": [
+    "UnitaryRectangle",
+    "UnitaryTestQuotient"
+  ],
+  "proof_deps": [
+    "UnitaryGoodPositive",
+    "UnitaryTestImage",
+    "UnitaryOscillator",
+    "SchwartzFourier",
+    "GaussianPolynomials",
+    "ACV1",
+    "ACAP3",
+    "ACAP5",
+    "CountingGoodUnitaryPairs"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups.",
+    "issue": 410,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/papers/counting/unitary.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For this comparison use exactly the Schwartz models.\nDefine $S$ at zero to be the seed. Recursively put\n$$\n S_V=\\big(\\mathscr S_{V,W}\\widehat\\otimes_\\pi S_W\\big)\n          /\\overline{\\operatorname{span}\\{ht-t:h\\in G_W\\}} ,\n$$\nwhere the subscript $\\pi$ here means the projective tensor\ntopology and $h$ acts diagonally. Use the Fréchet quotient.\nIn a countable increasing list of defining seminorms it\nis complete. Indeed extract a Cauchy subsequence whose\nsuccessive differences lift with errors bounded by\n$2^{-j}$ in the first $j$ seminorms, sum the lifted\ndifferences and recover convergence of the full sequence.\nHausdorffness follows by taking closed differences.\nThe outer group acts continuously and smoothly, with\nthe indicated compact and kernel actions. To see this\non the completed tensor, differentiate the explicit\nlocal shear, linear and Fourier formulas on its first\nfactor. Each derivative on a compact coordinate box\nis bounded in each Schwartz seminorm by a fixed larger\none, by differentiating polynomial phases, matrix\nsubstitution and Fourier kernels. Tensor these bounds\nwith any second seminorm and take infima in the\nprojective norm. Taylor's formula with the next\nderivative gives the asserted differentiability on\nthe completion. Passage through the invariant closed\nsubspace is then legitimate since differentiation is\na limit of differences. On the dense finite tensors\nthe previous stage already has this property.",
+      "uses": [
+        "UnitaryGoodPositive",
+        "UnitaryTestImage",
+        "UnitaryOscillator",
+        "SchwartzFourier",
+        "GaussianPolynomials",
+        "ACV1",
+        "ACAP3",
+        "ACAP5",
+        "CountingGoodUnitaryPairs"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The iterated test tensors map continuously with dense\nimage into these spaces and into the integral Hilbert\nmodels in the following sense. Start with the raw\nfinite tensor of all the Schwartz factors and the seed,\nwithout dividing by integral radicals. Its projective\nseminorms bound the maps to the successive Hilbert\ncompletions by (UT6). At a stage assume $S_W$ carries\nthe continuous map to the previous Hilbert model with\ncoefficient bound (UT4) for continuous seminorms of\n$S_W$. The proof of (UT6) then bounds the new norm on\n$\\mathscr S_{V,W}\\otimes S_W$, for vectors in the\ndense raw span first. The bound in quotient seminorms\nfollows directly from (UT4) on $S_W$, so the map on\nthis span factors through the indicated algebraic\ntensor and extends continuously to its completion.\nMore explicitly, the square of the norm is the\nintegral (UT5) there on finite tensors in the dense\nspan. The integrand depends only on their actual\nimages, and the bound is by a square of a projective\nseminorm, obtained by the triangle inequality on\nall finite tensor decompositions in the span. These\nuse the induced seminorms from $S_W$. One can also\nextend the bounded bilinear map one argument at a\ntime before forming the projective tensor. Its range\nis dense. It kills diagonal differences by (UT5),\nfirst on the raw span by translation, then everywhere\nby continuity. Invariance of the raw span here follows\nfrom the outer Schwartz action. It therefore gives\na continuous equivariant map $S_V\\to H_V$.\nThe estimate on each coefficient of (UT6) extends\nby continuity, and taking infima over the two lifts\ngives (UT4) for the next stage on $S_V$. This proves\nthe induction without a surjectivity assumption on\nany Hilbert comparison.",
+      "uses": [
+        "UnitaryGoodPositive",
+        "UnitaryTestImage",
+        "UnitaryOscillator",
+        "SchwartzFourier",
+        "GaussianPolynomials",
+        "ACV1",
+        "ACAP3",
+        "ACAP5",
+        "CountingGoodUnitaryPairs"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Project in $S_V$ to a fixed large compact type.\nThe polynomial Gaussians tensored with the preceding\ncompact-finite space have dense image before projection\nby D1, V1 and the defining completion. Their image is\npreserved by projection because the polynomials are\ncompact finite. It factors through the algebraic\nquotient of H2 by differentiation of the small\ndifferences. Inductively that quotient is simple and\nhas finite compact multiplicities by H5, so its\nprojected image is finite dimensional and closed.\nIt is the entire projection. The same polynomial\nmap followed by $S_V\\to H_V$ gives the isomorphism\non compact-finite parts proved in D5. Thus the two\nmaps are isomorphisms on those parts, and the\ncontinuous Hilbert map has zero kernel by V1.\nThis proves all three cycle identifications on the\ngiven histories and positive definiteness on $S_V$\nitself. Its completion for this norm is exactly $H_V$.",
+      "uses": [
+        "UnitaryGoodPositive",
+        "UnitaryTestImage",
+        "UnitaryOscillator",
+        "SchwartzFourier",
+        "GaussianPolynomials",
+        "ACV1",
+        "ACAP3",
+        "ACAP5",
+        "CountingGoodUnitaryPairs"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

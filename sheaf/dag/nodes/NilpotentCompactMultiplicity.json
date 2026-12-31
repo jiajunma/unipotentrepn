@@ -1,0 +1,65 @@
+{
+  "id": "NilpotentCompactMultiplicity",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/quotients.md §W1",
+  "statement": "For every finite-length pair the annihilator and symbol are nilpotent. Every finite equivariant module supported on the nilpotent slice has finite compact multiplicities, as does each pair with a good filtration with such support.",
+  "stmt_deps": [
+    "ACSymbol"
+  ],
+  "proof_deps": [
+    "ACB2",
+    "ACB3",
+    "ACD1",
+    "ACFA3",
+    "ACV1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6 and 8 on the six isometry pairs of C1, with all compact components, including the two sheets in M even in dimension zero. Use A02. Retain both central parts until the action calls for a prescribed character.",
+    "issue": 49,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/quotients.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/quotients.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Take either member of a classical dual pair in C1.\nUse the compact complexification $K$ with every component and sheet.\nLet $M$ have finite length for the pair. In particular it is generated\nover $U$ by a finite compact space, by B2. We\nexplain the finiteness argument even if admissibility is yet to be\nproved. Every simple factor is countable dimensional. An endomorphism\n$T$ commuting with the pair is scalar. Otherwise every $T-a$ is\ninvertible by simplicity and for $v\\ne0$ the vectors $(T-a)^{-1}v$\nare linearly independent as $a$ ranges over $\\mathbf C$. Indeed clear\nthe finitely many denominators. A nonzero polynomial in $T$ is\ninvertible by factorization, and evaluation of the numerator at each\npole detects its coefficient. This contradicts countable dimension.\n\nApply this to each symmetrized characteristic coefficient of the\ndefining matrix, using trace to identify the dual. It is central by\ninfinitesimal invariance of symmetrization and is fixed even by\nreflections. The product of its scalar differences on the successive\nsimple factors kills $M$. Hence the full PBW zero set $X(M)$, and\nalso the support $S(M)$ of any good symbol, are nilpotent. Here a\ncoefficient identically zero is simply omitted. The zero set is\nempty for $M=0$.",
+      "uses": [
+        "ACB2",
+        "ACB3",
+        "ACD1",
+        "ACFA3",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For later use any finite equivariant module on the slice supported\non the nilpotent cone has finite multiplicities. Filter by powers\nof its reduced support ideal using FA3.\nOn a reduced layer choose any open orbit. It exists by finiteness\nand local closedness of the signed orbits. The module there is a\nbundle by the constant fibre dimension argument of B3. A map from a\nfixed finite compact type is determined there by its evaluations at\none point. The kernel of evaluation on such maps takes values in\nthe submodule restricting to zero on that orbit, finite by\nNoetherianity and supported on fewer orbits. Induct on the number\nof orbits, reapplying the power filtration to this smaller support.\nAveraging on finite spans gives exactness on compact types. Lifting\nthrough the filtration of $M$, every finite collection of independent\ncopies lies in a sufficiently high level, so the finite bound for\nthe whole symbol also bounds the multiplicity in $M$.",
+      "uses": [
+        "ACB2",
+        "ACB3",
+        "ACD1",
+        "ACFA3",
+        "ACV1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "CountingEdgeSigns",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/edges.md §E1",
+  "statement": "The ambient highest weight moves are read on the integral c basis with (40), nonnegative 1+s matrices and constant left marks. Every simple arrow between incomparable mark sets is an allowed adjacent move.",
+  "stmt_deps": [
+    "CountingEdgeData"
+  ],
+  "proof_deps": [
+    "JosephIntegralCells",
+    "CountingProposition321",
+    "HeckeMultiplication",
+    "JosephCellCoinvariants"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3.4–3.6 and 4.5, pp. 35–36. Use the integral Weyl group H inside the ambient highest weight module, the c basis, the right action on its argument and the actual left labels. The connectivity conclusion excludes simple factors F4, E6, E7 and E8.",
+    "issue": 743,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/edges.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=35",
+      "lean/blueprint/papers/joseph/leading.md",
+      "lean/blueprint/papers/joseph/maximal.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=36"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Parabolic coordinate and trace proof for C-4.18. The definitions of the type-eight positions use the two figures of Garfinkle–Vogan 2.15. No classification by tableaux is assumed.",
+  "proof": [
+    {
+      "text": "Write $H=W(\\Lambda)$. Use the integral index set of L9.\nPassing to the ambient left translates changes neither\nthe left and double cell labels nor the right action in\neach translate. On the group algebra of $H$ use $c_w$,\nthe simple basis of H10 dual to $C_w(1)$, with $C$ as\nin H1. Right multiplication gives the action on the\nfamily argument. One may take the inverse for an ordinary\nleft action. The simple letters are unchanged. By Y4\n$$\n        \\tau(w)=\\{s:ws>w\\},\\qquad\n        \\ker(1+s)=\\langle c_w:s\\in\\tau(w)\\rangle .             \\tag{40}\n$$\nThe matrix of $1+s$ is nonnegative on both sides by\n(H), (M) and transposition. For a different output to\noccur on the right one must gain $s$ in (40). Indeed\nif the input lacks $s$, its own coefficient in $1+s$\nis two by (H), and applying $1+s$ a second time\nmultiplies the result by two. Equivalently read the\ntranspose of the two cases of (H). Left actions preserve\neach right negative space. This gives the common\n$\\tau$ on a left cell.\n\nFor adjacent letters $s,t$ use the off-diagonal transitions\nof $s$ from $t$ alone to $s$ alone in this pair of\ncoordinates. These are the maps in C-4.18. A transition\nexchanging two commuting coordinates is impossible,\nsince right $s$ would preserve the negative space for\n$t$. Thus every simple transition between incomparable\nsets uses one of these maps.",
+      "uses": [
+        "JosephIntegralCells",
+        "CountingProposition321",
+        "HeckeMultiplication",
+        "JosephCellCoinvariants"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here are the additional four-node conventions of\nGarfinkle–Vogan, §§2.8–2.15, Figs. 1–2.\nRestrict the marks to a fork with center $a$ and\ntips $i,j,k$. Use the type-eight positions below,\nwith comparisons referring to the adjacent maps just\nspecified, exchanging the center and a tip.\n\n| Position | Marked coordinates | Adjacent images |\n|---|---|---|\n| $D$ | $a$ | all three equal |\n| $C$ | $i,j,k$ | all three equal |\n| $A_i$ | $a,i$ | the two images using $j,k$ differ |\n| $B_i$ | $j,k$ | the two images using $j,k$ differ |\n\nUse the incidence between $D$ and $A_i$, and between\n$B_i$ and $C$. In the direction gaining $i$ take the\nnonzero coefficient of $s_i$ between these positions.\nIn the reverse direction take the reverse incidence.\nThese are the extra edges in the type-eight graphs,\nwith the central pair and the outer hexagon already\njoined internally by the adjacent maps. In applying\nthis description one tests **both** endpoint types.\nKeeping all coefficients that merely increase a set\nof marks would give a different problem. We verify\nthe types and incidences needed here below. No\nconnectivity result on tableaux is used.",
+      "uses": [
+        "JosephIntegralCells",
+        "CountingProposition321",
+        "HeckeMultiplication",
+        "JosephCellCoinvariants"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "UnitaryRectangleBound",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/unitary.md §H3",
+  "statement": "For a finite length M bounded by columns c′ with c′₁≤k, (33) surjects onto a good symbol of 𝒜(M). It is bounded by columns (k,c′), and 𝒜(M) is admissible and of finite length.",
+  "stmt_deps": [
+    "UnitaryRectangle"
+  ],
+  "proof_deps": [
+    "UnitaryRectangleAction",
+    "ACCFM1",
+    "ACAH2i",
+    "ACFA2",
+    "ACFA3",
+    "ACA2",
+    "ACA3",
+    "ACB2"
+  ],
+  "bmsz": {
+    "scope": "JAMS §12 and A08, Counting §§2.5 and 7.3. Ordinary and determinant-covered unitary groups with prescribed genuine sectors. Use full compact pair modules, generator signs in the graded slice, and the Hom polarization. Include zero-dimensional inputs.",
+    "issue": 407,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/unitary.md",
+      "papers/BMSZ_correction.tex#L83",
+      "lean/blueprint/papers/ac/hom.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/unitary.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Use a good filtration on $M$, with symbol $P$, and\nadd the level $\\lfloor l/2\\rfloor$ for polynomial\ndegree $l$ in the rectangle, keeping the two parities\nseparate. H1 gives a quotient\n$$\n \\left(\\chi\\otimes\\mathbf C[X]\n           \\otimes_{\\mathbf C[\\mathfrak p_W]}P\\right)^{K_W}\n                   \\twoheadrightarrow\\operatorname{gr}\\mathcal A(M).\n                                                               \\tag{33}\n$$\nHere $\\mathfrak p$ is the grade-reversing endomorphism\nspace, paired by trace, and the maps use $y$ and $x$.\nCompact differences give the averaging quotient on each\nfinite span and the compact Lie images vanish there.\nLeading diagonal relations for the remaining letters are\nthe symbols on $P$ minus the entries of $BA$, giving\nthe balancing. Exactness of averaging commutes with passage\nto the graded pieces. The required kernel character cancels\nthe small vacuum sign. A wrong kernel character would already\nmake this quotient zero.",
+      "uses": [
+        "UnitaryRectangleAction",
+        "ACCFM1",
+        "ACAH2i",
+        "ACFA2",
+        "ACFA3",
+        "ACA2",
+        "ACA3",
+        "ACB2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The invariant calculation AH2i shows that (33) is finite\nover the entries of $x$. Indeed take a finite compact\ngenerating span of $P$ and use exactness on the resulting\npolynomial presentation. Thus the filtration is good,\nby lifting homogeneous generators and induction on the\nlevel. Suppose the input bound has decreasing column\nlengths $c'$ with $k\\ge c'_1$, where the first height\nof the empty list is zero. The identity\n$$\n                      x^{j+1}=A y^j B,\\quad j\\ge0\n$$\nbounds the rank of the first power by $n$ and of the\nnext powers by the corresponding ranks on the smaller\nspace. These bounds are exactly those for columns\n$(k,c')$. Powers of the required upper minors kill\nthe pullback by the radical test and hence kill the\ninvariant space. This bounds the symbol by the claimed\norbit closure by the linear rank criterion.",
+      "uses": [
+        "UnitaryRectangleAction",
+        "ACCFM1",
+        "ACAH2i",
+        "ACFA2",
+        "ACFA3",
+        "ACA2",
+        "ACA3",
+        "ACB2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For completeness, a finite equivariant module supported\non finitely many compact-complex orbits has finite\nmultiplicity on every compact test. Filter by powers\nof the reduced support ideal. For a reduced layer choose\nan open orbit on which the coherent module is locally\nfree, by translating a free open. Evaluation of maps from\na fixed test at one point there has finite-dimensional\nimage. Maps in the kernel vanish on the whole orbit by\nequivariance and take values in the submodule of sections\nvanishing on it. This submodule is finite by Noetherianity\nand supported on fewer orbits since the layer is locally\nfree there. Induction gives the bound. Our support has\nthis finiteness by the graded Jordan classification.\nCompact splitting on every finite step bounds multiplicities\nin the original module by those in the whole symbol.\nA3 of the linear companion now gives finite length.",
+      "uses": [
+        "UnitaryRectangleAction",
+        "ACCFM1",
+        "ACAH2i",
+        "ACFA2",
+        "ACFA3",
+        "ACA2",
+        "ACA3",
+        "ACB2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

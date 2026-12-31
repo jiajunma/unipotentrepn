@@ -1,0 +1,71 @@
+{
+  "id": "ACAD4",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_unitarylift.tex and lean/blueprint/papers/counting/positive.md, AD4",
+  "statement": "The absolute integral (UT10), with absolute values inside the flag integral, is bounded by compact sup norms and input seminorms with exponential margin k−k′+2.",
+  "stmt_deps": [
+    "UnitaryDoubleSpace"
+  ],
+  "proof_deps": [
+    "ACAD2",
+    "ACAP1",
+    "ACAP3"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups.",
+    "issue": 432,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/papers/counting/unitary.md",
+      "lean/blueprint/papers/ac/unitary-double.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "The pairing to descend from (UT9) is\n$$\n     \\int_{G_W}(\\Pi(h)F,F')(\\sigma(h)w,w')\\,dh ,            \\tag{UT10}\n$$\nwhere $\\Pi$ acts on the plane sections. We need\nabsolute integrability inside the flag integral\nuniformly for bounded compact supremum norms of\n$F,F'$. For an element of blocks $A,B,C,D_1$ on\nthe positive and negative parts of $D$, the new\ngraph is $U'=(C+D_1 U)(A+BU)^{-1}$. On the skew\ntangent coordinate of $\\delta U=UX$ the derivative\nis $X\\mapsto(A+BU)^{-\\dagger}X(A+BU)^{-1}$ by the\nblock isometry equations. Thus the half-density\nJacobian is $|\\det(A+BU)|^{-N}$. Absorb the compact\nfactors of $h^{\\pm1}$ in Haar measure. Up to the\nsupremum norms the absolute flag integral is bounded\nby\n$$\n  \\prod_i(\\cosh u_i)^{-N}\n       \\int_{\\mathrm U(N)}|\\det(1-RU)|^{-N}dU,\\qquad\n       R=\\operatorname{diag}(\\tanh u_i,0,\\ldots,0).\n$$\nThe zeros fill the unused positions.",
+      "uses": [
+        "ACAD2",
+        "ACAP1",
+        "ACAP3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At stage $i$ of the estimate of AD4 the remaining\nsize is $l=N-i+1$, the exponent stays $N$ and\n$r=\\tanh u_i$. With $U=\\left(\\begin{smallmatrix}\nz&b\\\\ c&D_2\\end{smallmatrix}\\right)$ split off\n$1-rz$. The remaining determinant is $\\det(1-R'M)$\nwith $M=D_2+cr(1-rz)^{-1}b$ and $R'$ the tail.\nThis $M$ is a contraction. Impose $t=rt'$ on the\nfirst input and output coordinates of $U$. The\nremaining output is $M$ times the remaining input\nand unitarity proves the inequality. Average over\nindependent left and right unitary matrices on\nthe lower block. This keeps $z$ fixed. After\nsingular value decomposition insert independent\nphases on the diagonal of singular values. The\ninverse determinant to power $N$ is holomorphic\non each closed unit disk since $\\|R'\\|<1$.\nThe circular mean of its modulus increases weakly\nwith the radius by the positive Poisson kernel\napplied to the power series. Thus we may increase\nall singular values to one for an upper bound,\nleaving the same Haar integral in size $l-1$.",
+      "uses": [
+        "ACAD2",
+        "ACAP1",
+        "ACAP3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The first coordinate $z$ has density\n$(l-1)(1-|z|^2)^{l-2}/\\pi$ on the disk by normalizing\na complex Gaussian column. Its squared coordinates\nbefore normalization are independent exponentials,\nso the sum of the last $l-1$ has density\n$s^{l-2}e^{-s}/(l-2)!$ by convolution, giving this\nratio law. Here $l\\ge2$ since $i\\le n/2$. For\n$r\\le1/2$ the scalar integral is bounded, and\notherwise $|1-rz|\\gg 1-r+|1-z|$ by the nonnegative\nreal part of $1-z$. Since $1-|z|^2\\le2|1-z|$ the\nbound is a constant times\n$$\n \\int_0^2 \\frac{t^{l-1}}{(1-r+t)^N}\\,dt\n       \\ \\ll\\ (1+u_i)e^{2(i-1)u_i},\n$$\nby splitting at $1-r=2/(1+e^{2u_i})$. The logarithm\noccurs in the first position. The last remaining\nmatrix $R'$ is zero. Including the hyperbolic cosines\ngives decay exponents $N-2i+2$ up to a polynomial.\nWith (UT4) and Haar the net margin is\n$$\n         (N-2i+2)+(n-2i+2-k')-2(n-2i+1)=k-k'+2 .\n$$\nThis proves the asserted strength of (UT10),\nalso for an empty radial list.",
+      "uses": [
+        "ACAD2",
+        "ACAP1",
+        "ACAP3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
