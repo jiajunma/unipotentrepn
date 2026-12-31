@@ -386,3 +386,14 @@ projections and the trace comparison on the specified standard modules.
   \leanok
   Let $f$ and the $b_i$ be continuous. For fixed $g$ the function $t\mapsto\sum_i f(ta_i)b_i(t^{-1}g)$ is continuous by continuity of multiplication and inversion. Its left translate by $g$ has value $\sum_i f(gta_i)b_i(t^{-1})$ at $t$. Invariance of the mean identifies its mean with $R$ evaluated on the left translate of $f$ by $g$.
 \end{proof}
+
+\begin{lemma}[Taking means in the selected coefficient space]
+  \label{lem:levi_window_kernel_image}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.window_kernel_membership, BMSZ.Theory.LeviExtension.CompactBase.window_kernel_mean, BMSZ.Theory.LeviExtension.CompactBase.window_kernel_image}
+  \leanok
+  For finite dimensional $W$ stable under left translation and vectors $b_i\in W$, the function $g\mapsto M(t\mapsto\sum_i f(ta_i)b_i(t^{-1}g))$ also belongs to $W$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each $t$, the function $g\mapsto\sum_i f(ta_i)b_i(t^{-1}g)$ is a finite linear combination of left translates of elements of $W$. The mean of any $W$-valued function is an element of $W$ because $W$ is finite dimensional. Testing this mean at each point $g$ identifies its underlying function with the pointwise mean. This step requires no interchange of limits.
+\end{proof}
