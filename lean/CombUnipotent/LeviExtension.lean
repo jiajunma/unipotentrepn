@@ -1397,3 +1397,6 @@ import CombUnipotent.LeviExtension.PencilEvaluationFormula
 import CombUnipotent.LeviExtension.PencilEvaluationBase
 import CombUnipotent.LeviExtension.PencilEvaluationAbsolute
 import CombUnipotent.LeviExtension.OperatorPencilRepresentation
+import CombUnipotent.LeviExtension.OperatorPencilPoint
+import CombUnipotent.LeviExtension.OperatorPencilCharacter
+import CombUnipotent.LeviExtension.OperatorPencilEvaluate
