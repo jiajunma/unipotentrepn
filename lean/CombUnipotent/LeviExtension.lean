@@ -1895,3 +1895,6 @@ import CombUnipotent.LeviExtension.PencilInducedRange
 import CombUnipotent.LeviExtension.PencilInducedPositive
 import CombUnipotent.LeviExtension.PencilInducedSource
 import CombUnipotent.LeviExtension.PencilInducedTarget
+import CombUnipotent.LeviExtension.PencilInducedSum
+import CombUnipotent.LeviExtension.PencilInducedImage
+import CombUnipotent.LeviExtension.PencilInducedRank
