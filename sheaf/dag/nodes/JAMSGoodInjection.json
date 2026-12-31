@@ -1,0 +1,84 @@
+{
+  "id": "JAMSGoodInjection",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/classification.md",
+  "statement": "At fixed dual parameter and ordered form two full labels have isomorphic pairs if and only if they agree. Include both orthogonal bits with their respective domains.",
+  "stmt_deps": [
+    "JAMSPaintedTower"
+  ],
+  "proof_deps": [
+    "JAMSTheorem51",
+    "JAMSTheorem25",
+    "ACB6",
+    "JAMSStarCycles",
+    "JAMSProposition412",
+    "JAMSProposition413",
+    "JAMSTowerInduction",
+    "JAMSTowerTwists",
+    "JAMSLemma41",
+    "JAMSOscillator",
+    "HoweCorrespondence",
+    "JAMSProposition315",
+    "JAMSPaintedRecords"
+  ],
+  "bmsz": {
+    "scope": "JAMS A01, A02, A05, A07 in §§3–5 and 10–11. All good-parity lists for the six isometry rows, fixed ordered signatures and genuine character in M. Use full orthogonal groups, independent selection on the special shapes, and a final bit exactly in B and nonempty D. Use the actual polynomial pairs, the displayed projective Schwartz quotients and the specified invariant integral. The labels are isomorphism classes of pairs. The real group completion carries the full compact action.",
+    "issue": 698,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/classification.md",
+      "lean/blueprint/papers/lifts/painted.md",
+      "lean/blueprint/papers/lifts/tower.md",
+      "lean/blueprint/papers/counting/descent.md",
+      "lean/blueprint/src/chapters/written_polyhowe.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/classification.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Take two full labels for the same ordered form and good\ndual list. By R3–R4 each defines a simple pair in the packet.\nIsomorphism identifies the equivariant cycles because the\nfiltration may be transported by the isomorphism and the\ncycle is filtration independent. Thus the marks compared\nbelow include the actual action of every stabilizer component.\n\nInduct on the number of positive dual rows, simultaneously\nfor all signatures. At an empty list the ordered signature\nfixes the seed. For $B$ the two values of the last bit\ngive distinct characters on the one reflection. At other\nempty seeds there is no last bit. In $C^*,D^*$ any painting\nforces quasi-distinction by G7 and G9 recovers the whole\nparameter from the signed term. At positive ordinary depth,\nfor $B,D$ recover $e$ and $\\epsilon$ by 4.12. The smaller\nbalanced signature is fixed by its size. For $C,M$ recover\nthe ordered smaller signature and the input bit by 4.13.\nThus **both** groups and **both** twisting characters agree\nat the present step, even when several consecutive pairs tie.",
+      "uses": [
+        "JAMSTheorem51",
+        "JAMSTheorem25",
+        "ACB6",
+        "JAMSStarCycles",
+        "JAMSProposition412",
+        "JAMSProposition413"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Cancel the common output signs. By R3 each polynomial lift\nof the pre-twisted smaller pair has the same nonzero simple\nquotient. These are the arrows in the Howe relation for the\nsame oscillator of Table 2.1. Identifying equal signatures\nby a graded isometry preserves the alternating form, the\nvacuum and the two compact actions, hence also the polynomial\nquotient. The reverse projection of the relation (JH1)\nidentifies the pre-twisted simple inputs. Cancel the common\ninput sign. Both inputs are now smaller labels with final\nbit zero, so induction identifies the smaller extended\npainting. In $C,M$ G3 and the recovered first bit restore\nthe original selection and painting. In $B,D$ use 3.15(b)\nwith the common descent, signature and $\\epsilon$, and the\nunique inverse position shift. In particular a middle\nprimitive choice is retained. Conversely identical labels\ngive isomorphic pairs by the same recursion and the\nisometry comparison. This proves the full isomorphism test.\nIt uses the geometric tests only up to the bits they recover.",
+      "uses": [
+        "JAMSTowerInduction",
+        "JAMSTowerTwists",
+        "JAMSLemma41",
+        "JAMSOscillator",
+        "HoweCorrespondence",
+        "JAMSProposition315",
+        "JAMSPaintedRecords"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

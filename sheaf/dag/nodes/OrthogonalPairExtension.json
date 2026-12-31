@@ -1,0 +1,57 @@
+{
+  "id": "OrthogonalPairExtension",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/classification.md",
+  "statement": "For positive dimension and the same stable ideal the fixed special classes have precisely two full extensions interchanged by determinant. Each orbit of two special classes has precisely one full class, determinant-fixed, restricting to their sum. These exhaust both sets. At dimension zero both actions coincide.",
+  "stmt_deps": [
+    "OrthogonalPairRestriction"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "scope": "Orthogonal real groups in either paper with full compact K=O(p)×O(q) or its determinant-one subgroup, on admissible finitely generated pairs. In an ideal test the same reflection-stable two-sided ideal is imposed on both. Include zero dimensions.",
+    "issue": 697,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/classification.md",
+      "lean/blueprint/src/chapters/written_counts.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/classification.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "In positive orthogonal dimension put\n$K=\\mathrm O(p)\\times\\mathrm O(q)$ and\n$K^+=\\ker(\\det:K\\to\\{\\pm1\\})$. Choose a reflection $c$\nin any nonzero block. This works on either axis and $c^2=1$.\nTransport of a special pair $T$ by $c$ means precomposing\nboth actions by conjugation and is denoted by $T^c$.\nUse the same Lie algebra for both groups.\n\nRestriction preserves finite generation and admissibility.\nFor the latter, copies of a fixed irreducible compact\n$K^+$-type are tested by maps from its two-coset induction\nto $K$. Indeed a map on the first copy extends on the\nsecond by $c$, and restricting back is inverse. This finite\ndimensional test contains only finitely many $K$-types.\nConversely finite multiplicities for $K^+$ imply them\nfor $K$ by restricting the type. For a simple full pair\n$S$ choose a simple quotient $T$ of the restriction.\nA maximal proper subpair exists since an increasing chain\nof proper subpairs cannot cover a finite generating set.\nIntersect the kernel with its $c$-translate. The intersection\nis full invariant and proper and hence zero. Thus the two\nquotients together embed the restriction in $T\\oplus T^c$,\nsurjecting to each summand. If the first projection is\ninjective the restriction is simple. Otherwise its kernel\nmaps onto the second simple summand and the image is the\nwhole sum.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Let $\\mathcal I(T)$ be that sum with $c$ interchanging the\ncopies. It carries the full pair relations since $c$ transports\nboth actions and the differential condition is unchanged.\nIf $T$ and $T^c$ are inequivalent, any special submodule\nof the sum is zero, one of the two summands or the whole.\nIndeed a submodule projecting onto both factors and having\nzero intersections with each would be the graph of an\nisomorphism. Interchange now gives full simplicity. The pair\n$\\mathcal I(T)$ is isomorphic to its determinant twist by\nchanging sign on the second summand.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "If $T\\simeq T^c$, a nonzero implementing operator has\nscalar square. A commuting endomorphism is scalar since on\na nonzero finite compact isotypic space it has an eigenvalue\nand the corresponding eigenspace in the pair is invariant.\nRescale the implementing operator to $J^2=1$. The two\nextensions by $c\\mapsto J,-J$ are simple and inequivalent\nby the same scalar test and differ by determinant. The maps\n$(v,w)\\mapsto v\\pm Jw$ give an isomorphism from\n$\\mathcal I(T)$ to their direct sum. Thus $S$, embedded\nas above by $v\\mapsto(f(v),f(cv))$ for the special quotient\n$f$, is one of those two extensions. This also proves\nexhaustion over every special class. For any stable ideal\nacting by zero on $T$ it acts by zero on $T^c$ and the sum.\nIn particular when the special packet is closed under $c$\nand is defined by this same ideal, each fixed class contributes\ntwo full classes, and a two-element orbit contributes one.\nThe full count is at most twice the special count, with\nequality precisely when every class is fixed. These conclusions\ninclude the empty packet. At defining dimension zero the two\ngroups are identical and there is only the trivial pair.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
