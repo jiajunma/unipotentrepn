@@ -6,9 +6,15 @@
 
 **Classification and Counting.** In both papers, representation labels are isomorphism classes of simple admissible $(\mathfrak g,K)$-modules. Keep the given full compact group, component and deck actions. Use submodules, ordinary quotients and algebraic tensor products. Prove existence, simplicity, the isomorphism test and exhaustion for pairs. The unitarity argument separately produces representations on Hilbert space. See the [project instructions](../../../AGENTS.md#representation-classification-counting-and-unitarity).
 
+## JAMS Theorem 2.1
+
+[Proof and scope](THEOREM21.md) · [Read the ten rows](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/jams21.html) · [Theorem 2.1 PDF](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/jams21.pdf)
+
+The separate reader starts at chapter 8, keeps the original chapter numbers and ends with the form on the given action in chapter 30. The [open verification task](https://github.com/jiajunma/unipotentrepn/issues/707) concerns the formal proof.
+
 ## New written arguments
 
-[Read the 40 chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.
+[Read the 41 chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.
 
 | Start with | Argument | Remaining dependency |
 |---|---|---|
@@ -52,8 +58,9 @@
 | [Positive columns span the mixed packets](../src/chapters/written_mixedspan.tex) | On the six full groups compare the real compact section action with (MF2), prove finite length from the upper bound, and separate the classes by signed recovery or restricted traces. | Port the chart comparison, trace restriction and independence on the actual pairs. |
 | [The Rallis lower bound on pairs](../src/chapters/written_rallisbound.tex) | Use the scalar comparison, a convergent graph integral and compact projection. Only the image on the doubled top is needed. | Port (RB8)–(RB16) for the actual compact-finite spaces and compare the two bounds in (DC3). |
 | [The two cuts at every good step](../src/chapters/written_tailtests.tex) | Choose the signatures and twists in (PT1)–(PT2). Check nonvanishing, read exactly the bits in (PT3)–(PT5), and compare the upper count with (PT6). | Port the recognition test at the application of (JH1) to the nonzero quotients. |
+| [Power ranks and the ideal](../src/chapters/written_rankclosure.tex) | The closure, strict drop, bad cut and ideal tests (NR1)–(NR9) for the ten rows | Formal proof of the remaining ideal comparisons [#386](https://github.com/jiajunma/unipotentrepn/issues/386) |
 
-**Shortest route for A-2.1.** In [chapter 8](../src/chapters/written_unitarity.tex) use the table and the parameter of the given nilpotent to obtain the [packet ideal and sector](../src/chapters/jams_paper_criterion.tex). The highest line and the invariant average give the same test as (2.1)–(2.2). Pull back its positive form by a pair injection and use chapter 28 to realize the unitary action of the specified group. For the mixed cases it suffices to span the space of simple classes by classes of positive representations. Thus one can omit the common-constituent chapter when proving unitarity. The stronger packet bijection in A-2.3 uses it. For the fixed flag, chapter 6 proves (S2)–(S6) by compact kernels and radial differentiation under the integral. It changes the frame only after pairing with an invariant distribution on a separated open set. This avoids the change of parabolic of chapter 5, whose general argument after (I4) needs a separate justification in [#781](https://github.com/jiajunma/unipotentrepn/issues/781). The links in chapters 8–40 open individual steps in the public reader. For A-2.2 use chapters 10–23 for the extra cases.
+**Shortest route for A-2.1.** In [chapter 8](../src/chapters/written_unitarity.tex) use the table and the parameter of the given nilpotent to obtain the [packet ideal and sector](../src/chapters/jams_paper_criterion.tex). The highest line and the invariant average give the same test as (2.1)–(2.2). Pull back its positive form by a pair injection and use chapter 28 to realize the unitary action of the specified group. For the mixed cases it suffices to span the space of simple classes by classes of positive representations. Thus one can omit the common-constituent chapter when proving unitarity. The stronger packet bijection in A-2.3 uses it. For the fixed flag, chapter 6 proves (S2)–(S6) by compact kernels and radial differentiation under the integral. It changes the frame only after pairing with an invariant distribution on a separated open set. This avoids the change of parabolic of chapter 5, whose general argument after (I4) needs a separate justification in [#781](https://github.com/jiajunma/unipotentrepn/issues/781). The links in chapters 8–41 open individual steps in the public reader. For A-2.2 use chapters 10–23 for the extra cases.
 
 **Exchanged factors in A-2.2.** In chapter 12 prove the two directions of (T2) separately, then work over a rational function field in the squared exponential variables. The top polynomial monomials with parity tags in (T3) recover the two row lists by (T4). A genuine spin action would interchange the lists of counts, which is impossible. This gives a proof of the conclusion of [the spin paper, Theorem 7](https://arxiv.org/pdf/2303.03571#page=6) without invoking its assertion. Equality of the ordinary orbit dimensions would lose this information.
 
@@ -109,6 +116,8 @@
 
 **The two cuts in A-2.1.** [PT1–PT6](ac/tail-tests.md) give a finite version of the good induction with ordered signatures and twists. At a repeated tie apply (PT5) to the symplectic output and (JH1) to the two occurrences. The general orthogonal tail inference excluded in the [published-edition corrections](../../../papers/BMSZ_JAMS_correction.tex) is never used.
 
+**Ranks and the ideal.** [NC1–NC5](ac/rank-closure.md) give the constructive closure proof and the two directions of the symbol test used by chapter 8. The central lower estimate uses only the prescribed column list. The proof of the support and local ideal is separate.
+
 ## Find a proof
 
 The 285 entries include 203 results and 82 other items. Use the [edition guide](../../../papers/README.md), [corrections](README.md#correction-index) and [status key](README.md#reading-the-evidence). Letters describe formal coverage. They do not grade the prose.
@@ -163,4 +172,4 @@ Every intervening difference in the second chain is effective and their sum is $
 
 Run `python3 tools/written_proofs.py` at the repository root. Use `--write` to refresh section pages and `--export FILE` for the reader data. The generator checks the chapter list, label destinations, declared dependencies and paper identifiers against [the concordance](entries.tsv), [the companion](ac/nodes.tsv) and [the graded comparison](ac_steps.tsv). Prerequisite issue links describe planned work. They are separate from proof dependencies. An absent dependency annotation gives no assurance of self-containment.
 
-The public snapshot includes 6,521 definition and statement labels from 717 chapter files and 14,131 declared dependency edges. The second graph contains 565 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.
+The public snapshot includes 6,537 definition and statement labels from 718 chapter files and 14,131 declared dependency edges. The second graph contains 570 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.

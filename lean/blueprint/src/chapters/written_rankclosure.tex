@@ -1,0 +1,614 @@
+\chapter{Power ranks and the ideal in Table 2.1}
+\label{chap:written_rankclosure}
+% Paper entries: A-2.1 A-4.6 A-8.7 A-8.9 A-10.8
+
+The packet in (2.2) is specified by a proper stable
+ideal. We must show why the shape used to construct
+the positive modules detects every nonzero module
+in that packet. We first prove the rank and dimension
+tests on the full matrix group. Then we derive the
+support bound and the implication back to the ideal.
+In this order the dimension lower bound never assumes
+the variety of the maximal ideal. The signed orbits
+will only enter when we use the symbol of a pair.
+
+\section{Power ranks without a covering theorem}
+
+Write $d$ for the dimension of the complex matrix
+representation. Use a nondegenerate bilinear form of symmetry
+$\epsilon=1$ or $-1$ in the two skew cases. All
+conjugations below use the full group. By \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#G1}{G1} a
+nilpotent skew operator has a partition of $d$ with
+one restriction. Positive rows $l$ for which
+$\epsilon(-1)^{l-1}=-1$ have even multiplicity.
+Call these lengths restricted. We include every
+partition in the linear case. For a decreasing
+row list $a$ padded by zeros, put
+\[
+ R_j(a)=\sum_i(a_i-j)_+,\qquad
+ A_h=\sum_{i\le h}a_i .
+\]
+The first integer is the rank of the $j$th power
+of the chain operator, including $R_0=d$. The
+two inversion formulas are
+\[
+ A_h=\min_{j\ge0}(hj+R_j(a)),\qquad
+ R_j(a)=\max_{h\ge0}(A_h-hj).                                \tag{NR1}
+\]
+In the first formula cut each row at width $j$.
+The uncounted initial pieces of the first $h$
+rows have total at most $hj$. For equality take
+$j=a_h$ if $h>0$, and $j$ at least the longest
+length if $h=0$. In the second formula keep just
+the rows longer than $j$. Consequently the
+inequalities $R_j(a)\ge R_j(b)$ for all $j$
+are equivalent to $A_h\ge B_h$ for all $h$.
+We say $a$ dominates $b$.
+
+Here is a construction of a chain in the skew
+case, proving the generation step in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#NC1}{NC1}.
+We start at $b$ and increase towards $a$, keeping
+all intermediate rows admissible. If $a=b$ there
+is nothing to do. Otherwise put
+\[
+ H_i=A_i-B_i,\quad H_0=0,\qquad
+ p=\min\{i:H_i>0\},\qquad q=\min\{i>p:H_i=0\}.
+\]
+The two totals agree, so $q$ exists.
+The rows before $p$ agree individually.
+In particular $b_{p-1}\ge a_p>b_p$ when $p>1$.
+Also $b_q>a_q\ge a_{q+1}\ge b_{q+1}$, since
+$H_{q+1}\ge0$. Thus the interval $[p,q]$ consists
+of entire constant runs of positive rows of $b$.
+
+If a restricted length $n$ occurs there, replace
+the first and last occurrences of that run by
+$n+1,n-1$. There are at least two occurrences.
+Order and admissibility hold, and the increase of
+prefix sums is one between the two positions, zero
+elsewhere. This stays under $A_i$.
+
+Suppose now that every $b_i$ in this interval
+has the unrestricted parity. For $p\le i<q$ we have
+\[
+ H_i\ \text{odd}\quad\Longrightarrow\quad
+   a_i=a_{i+1}\ \text{of restricted parity}.                 \tag{NR2}
+\]
+For the symmetric form, an odd number of even
+lengths must occur in $a_1,\ldots,a_i$ by subtracting
+the two prefix sums modulo two. Here the earlier
+complete runs of restricted lengths in $b$ have
+even total count, and the rest of this prefix of
+$b$ consists of odd rows. A prefix can have an
+odd count only by cutting a run of even lengths.
+Include zeros by padding both lists to the same
+length at least $d$ congruent to $d$ modulo two.
+Then the count of padded zeros in each admissible
+orthogonal list is even, since the number of positive
+rows is congruent to $d$. The same argument for
+the alternating form counts the odd lengths.
+This proves (NR2).
+
+Put $\Delta_i=a_i-b_i$. We choose the receiving
+rows as follows. Let $l$ be the last receiving
+position.
+\begin{itemize}
+\item If $H_p\ge2$, add two to $b_p$ and put
+$l=p$. There is room since $a_p\ge b_p+2$.
+\item If $H_p=1$, (NR2) gives $a_{p+1}=a_p=b_p+1$.
+Thus $\Delta_{p+1}\ge1$ and $H_{p+1}\ge2$.
+Put $l=p+1$. If $b_p=b_{p+1}$ add one to both.
+Otherwise add two to $b_{p+1}$, using the gap of
+at least two between the unrestricted lengths.
+\end{itemize}
+In either case $H_l\ge2$. Let $h$ be the first
+index after $l$ with $H_h<2$. It occurs by $q$.
+Choose the donating rows starting at $h$.
+\begin{itemize}
+\item If $H_h=0$, then $h=q$, $\Delta_h\le-2$
+and $b_h-2\ge a_h\ge b_{h+1}$. Remove two from
+$b_h$.
+\item If $H_h=1$, then $h<q$ and $\Delta_h\le-1$.
+If $b_h>b_{h+1}$, remove two from $b_h$, again
+using the gap of at least two. If $b_h=b_{h+1}$,
+(NR2) gives $\Delta_{h+1}=\Delta_h$. Consequently
+$\Delta_h=-1$ and $h+1=q$, by nonnegativity of
+$H_{h+1}$. Remove one from each of the two equal
+rows. The next row is at most $a_q=b_q-1$.
+\end{itemize}
+The two groups of indices are disjoint since $l<h$.
+A change by two at one position keeps the parity.
+A change by one on an equal pair creates two equal
+rows of the other parity. Drop zeros. The order
+checks above also allow the two groups to lie in a
+single run. The rise in prefixes is two from $l$
+through $h-1$, with one additional rise of one
+at $l-1$ or $h$ if the corresponding end was a
+pair. These increases are bounded by the original
+$H_i$. In all cases $\sum_i H_i$ decreases strictly.
+This proves termination, without any classification
+of the covers in the dominance order.
+
+For the two changes by a total of two at each
+end, read $n$ for the old receiving length and
+$m$ for the old donating length. The complete list
+of changes from special to generic rows is therefore
+\[
+\begin{array}{c|l|l}
+ &\text{special}&\text{generic}\\ \hline
+ 1&(n,n)&(n+1,n-1)\\
+ 2&(n,m)&(n+2,m-2)\\
+ 3&(n,m,m)&(n+2,m-1,m-1)\\
+ 4&(n,n,m)&(n+1,n+1,m-2)\\
+ 5&(n,n,m,m)&(n+1,n+1,m-1,m-1)
+\end{array}                                                   \tag{NR3}
+\]
+Line 1 uses a restricted pair. In lines 2--5,
+$n\ge m>0$, with $m\ge2$ for a single donor.
+Each singleton is unrestricted. Every designated
+pair can be given the hyperbolic multiplicity form,
+and removing the designated rows leaves admissible
+common rows.
+
+\section{Realizing the changes on the given form}
+
+Reverse the chain just constructed by specializing a
+matrix line at each step. Keep the unaltered summand
+fixed. In the changed part use a downward shift
+$D$ with $De_i=e_{i-1}$, $e_0=0$. For a length
+$n$ pair use the two chains $e,f$ and set
+\[
+ B(e_i,f_j)=(-1)^{i-1}[i+j=n+1],
+\]
+with the reverse pairing determined by $\epsilon$
+and both individual chains isotropic. For a single
+chain put $f=e$ in this formula. This works precisely
+because its length is unrestricted. The antidiagonal
+pairing is nonsingular and makes $D$ skew by
+cancellation on the next antidiagonal.
+
+In lines 2--5 of (NR3) denote the short chain or
+pair by $b,c$ with $b=c$ in the single case.
+Use the same convention on it, orthogonally to
+the long part. For $z\in\mathbf C$ put
+\[
+ T_z w=Dw+z\{B(c_1,w)e_n-\epsilon B(e_n,w)c_1\}.
+                                                               \tag{NR4}
+\]
+The two extra terms are skew together by symmetry.
+They add just the arrows $b_m\mapsto t e_n$
+and $f_1\mapsto u c_1$ to the shift, where $t,u$
+are nonzero multiples of $z$. Use $z\ne0$.
+The following test computes the entire type,
+including possible zero lengths.
+
+For any matrix $T$ the dimension of
+$\ker T\cap\operatorname{im}T^j$ is the difference
+of the ranks of $T^j,T^{j+1}$. Suppose we exhibit
+independent ends killed by $T$, one per proposed
+positive length $r$, each in $\operatorname{im}T^{r-1}$.
+Then the difference is at least the number of
+these lengths exceeding $j$. Sum over $j$ starting
+at zero. If the proposed lengths have sum the space
+dimension, telescoping forces equality throughout
+and eventual rank zero. Thus $T$ is nilpotent with
+exactly those lengths.
+
+For (NR4) we have $T_z^n b_m=t e_1$ since $n\ge m$.
+With a single long chain the next image is $tu c_1$,
+which is killed. With two long chains $e_1$ is
+killed and $T_z^n f_n=u c_1$ gives the other end.
+Put $r=m-2$ in the single short case and $r=m-1$
+in the paired short case. If $r>0$ the vectors
+\[
+                  u c_{i+1}-f_i,\qquad 1\le i\le r
+\]
+are a chain in order from the bottom. Indeed the
+two arrows on the first vector cancel, and at later
+indices no altered top of the single short chain
+occurs. In the paired case $b_1,\ldots,b_{m-1}$
+also give a chain, omitted at $m=1$. The end
+$u c_2-f_1$ is distinguished by its $f_1$
+coordinate. The remaining ends are distinct
+members of the coordinate basis among $b_1,c_1,e_1$.
+This proves the required independence and the
+four claims by the test.
+
+In line 1 there is just the pair $e,f$. Set $c_1=e_1$
+in (NR4). Now $\epsilon=-(-1)^{n-1}$, so the extra
+arrows from $f_n$ to $e_n$ and from $f_1$ to $e_1$
+have identical coefficient $z$. Thus $T_z^n f_n=2ze_1$,
+also for $n=1$ when the arrows coincide. For $n>1$
+the other chain has vectors $f_i-ze_{i+1}$ for
+$1\le i<n$. Its end and $e_1$ are independent.
+This proves line 1.
+
+On a line every polynomial vanishing at all nonzero
+parameters vanishes at zero. By isometry classification
+the general member has the required full orbit and
+every member of the smaller orbit can be obtained by
+conjugating the whole line. Closure is transitive.
+Conversely the rank bounds are closed by minors and
+include a zero bound at a finite power. We have proved
+\[
+  \overline{\mathcal O_a}=
+   \{x\in\mathfrak g:\operatorname{rank}(x^j)
+                      \le R_j(a)\text{ for every }j\}.
+                                                               \tag{NR5}
+\]
+In the linear case take $p,q$ from (NR1) and move one
+box from $b_q$ to $b_p$. The endpoint inequalities
+used there preserve order and the prefix condition.
+On chains $e,b$ of lengths $n\ge m$ add the single
+arrow $b_m\mapsto z e_n$ to $D$. For $z\ne0$ the
+end $T_z^n b_m=z e_1$ gives length $n+1$. When
+$m>1$ the end $b_1$ gives length $m-1$ and is
+independent. This proves (NR5) there as well. For a zero space there are no changes.
+In the orthogonal case the full group is essential
+to (NR5), since it transports the two orientations
+in a very even shape. This proves \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#NC2}{NC2} and gives the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:ac_reduction}{closure comparison} directly.
+The \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:ac_degenerations}{five local specializations}
+can be reused independently of the prefix argument.
+
+\section{Strict dimension drop directly from the ranks}
+
+The following shorter numerical implication of (NR5)
+is useful when only detection is at issue. For a
+partition $a$ write $o(a)$ for its number of odd
+rows and $C(a)$ for the sum of its squared column
+heights. By \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#L2}{L2} the dimension of the centralizer
+Lie algebra is $(C(a)-\epsilon o(a))/2$ for skew
+operators and $C(a)$ for the linear ones. Indeed
+the coefficients of a commuting block between lengths
+$r,s$ number $\min(r,s)$. The trace of the adjoint
+on the entire space of commuting matrices is
+$\epsilon o(a)$ by the paired primitive spaces and
+the alternating signs on powers of the shift.
+
+If $a$ strictly dominates $b$, summing the identity
+$c^2=\sum_{i=1}^c(2i-1)$ for the individual heights
+gives
+\[
+ \begin{split}
+ C(b)-C(a)&=\sum_i(2i-1)(b_i-a_i)=2\sum_i H_i>0,\\
+ |o(b)-o(a)|&\le \sum_i|b_i-a_i|
+          =\sum_i |H_i-H_{i-1}|\le 2\sum_i H_i .
+ \end{split}                                                   \tag{NR6}
+\]
+Equality throughout the second line would require
+each changed row to change by one and adjacent
+$H_i$ never to be positive together. Hence all
+changes would be disjoint adjacent transfers,
+from $a_i,a_{i+1}$ to $a_i-1,a_{i+1}+1$.
+If the centralizer dimensions were equal in skew
+type, both changed rows of every transfer would
+have to go from restricted parity to unrestricted
+parity. Indeed for $\epsilon=1$ the number of odd
+rows would have to rise by the full amount, and for
+$\epsilon=-1$ it would have to fall by that amount.
+Take the first transfer. Necessarily $a_i\ge a_{i+1}+2$.
+Thus $a_i>0$ is the last row of its run. The earlier
+rows are unchanged and $b_i<a_i$, so the multiplicity
+of this restricted length has dropped by exactly one.
+This contradicts admissibility. In all cases the
+centralizer at $b$ is strictly larger. By \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#P3d}{P3d} the
+orbit dimension drops strictly, and in fact by at
+least two by the alternating form on its tangent space.
+
+Thus within any of these rank bounds the largest
+possible dimension forces every rank to be exact.
+This gives \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#NC3}{NC3} at arbitrary rank and avoids an
+extra classification when implementing the
+last implication of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#N2}{N2}.
+
+\section{The columns to test before knowing the ideal}
+
+In the two general linear and two unitary rows
+take all the dual row lengths as columns, including
+repetitions. This defines $c$ also when the diagram
+will have no real representative. In the remaining
+rows put $M$ for metaplectic type, and use complex
+orthogonal or symplectic dimensions also in the
+starred cases.
+
+Start with the good part of the dual list. Its
+lengths are even in $B,M$ and odd otherwise.
+For the orthogonal targets remove the first row
+of length $x$ and put the column $x+1$ first.
+For the other targets keep the whole list at
+this stage. In pairs from the beginning of the
+remaining list leave an equal pair unchanged and
+replace a strict pair $(u,v)$ by $(u-1,v+1)$.
+For a last single even $u$ put $(u-1,1)$, and
+for a last single odd $u$ put $(u-1,0)$.
+Drop terminal zeros. The empty list gives the
+line in $B$ and dimension zero in the other
+allowable empty cases.
+
+By \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#H2}{H2} these are decreasing columns. In fact each
+strict gap is at least two, and between pairs the
+left height on the next pair never increases.
+In each output pair the two entries have equal
+parity, which is precisely even row multiplicity
+at each restricted length. Sizes are correct,
+since $B$ gains one, $M$ stays unchanged, $C$
+loses one by the single odd tail, and $D$ gains
+and loses one. Use these same complex rules for
+both starred forms, including the equal pair
+at a symplectic deletion for the complex support
+calculation. Whether a real signed diagram exists
+is a later test.
+
+For the rest of the dual list take one copy of
+each pair of bad rows. A bad length $k$ is odd
+in $B,M$ and even in the other four cases.
+The multiplicities were even by the primitive forms
+of chapter 8. Insert two columns of height $k$
+in decreasing order, once per pair, with no
+prescribed order of insertions. We show that
+each step is the \emph{ordinary} insertion of
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#I1}{I1}, with no exceptional adjustment. If $c'$ is
+the list before that step, let
+\[
+ q=\#\{i:c'_i>k\},\qquad b=k-c'_{q+1}.
+ \qquad
+ \epsilon=(-1)^q\quad\Longrightarrow\quad b\text{ even}.
+                                                               \tag{NR7}
+\]
+To verify the implication remove all previously
+inserted pairs and denote the remaining good
+columns by $g$. The corresponding $q_0$ has the
+same parity as $q$. If $c'_{q+1}$ is from a
+previous insertion, its parity already agrees
+with $k$. Otherwise it is $g_{q_0+1}$ with the
+usual zero padding. For $q_0>0$, the indices
+$q_0,q_0+1$ are one of the paired slots in the
+rule above, since the orthogonal list begins
+with one unpaired column and the symplectic list
+does not. They straddle the cut at $k$ and so
+are unequal. They come from a strict pair or a
+last single row, in which case both heights have
+the parity of $k$. For $q_0=0$ the implication
+only concerns orthogonal type. Its first good
+column has this same parity, including height one
+in empty $B$ and zero in empty $D$. This proves
+(NR7) and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#NC4}{NC4}. Consequently the multiplicities at the
+two cut ends are admissible by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#I1}{I1}, and the
+middle quotient at a top point is on its top by
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#I2}{I2}. There is one plane, $\ker x\cap x^q V$, by
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#I3}{I3}.
+
+We use $c$ for the resulting sorted list.
+For the unitarity argument we may define this test
+purely on lists. The following two inequalities
+will themselves force the orbit of the ideal
+to be the orbit specified by $c$. In particular a
+separate identification theorem for the duality
+map is unnecessary.
+
+\section{Two inequalities in the correct order}
+
+Fix the half-neutral parameter of chapter 8.
+Let $\mathcal O$ denote the full complex orbit with
+columns $c$ and write $b=\dim\mathcal O$. Let $U$
+have its ordinary word filtration, $\chi$ the
+invariant central evaluation and $I$ the greatest
+proper full stable ideal over it. We need
+\[
+\begin{array}{ll}
+ \dim V(\operatorname{gr}J)\ge b
+    &\text{for each proper two-sided }J\supseteq\ker\chi,\\[2pt]
+ V(\operatorname{gr}I)\subseteq\overline{\mathcal O},
+ \quad
+ (\operatorname{gr}I)_x=I(\overline{\mathcal O})_x
+    &\text{for }x\in\mathcal O .
+\end{array}                                                    \tag{NR8}
+\]
+The local ideals refer to the polynomial ring of
+the Lie dual.
+
+For the first line start with the stable core.
+There are at most two conjugates, by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#U1g}{U1g} and
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#N1c}{N1c}, since commutators preserve a two-sided
+ideal on all finite word spaces. In particular
+the graded variety of the intersection has the
+same dimension. It contains the two varieties by
+inclusion of ideals and lies in their union by
+taking leading terms of products. On the core
+the normalized trace of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z1}{Z1} vanishes. Here it
+suffices to choose one extension of the character
+if there are two. For a central element in the
+stable ideal its sum and product with the other
+conjugate belong to the invariant kernel. Both
+scalar values must be zero.
+
+Use the finite highest weight tests of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z2}{Z2},
+the interpolated trace identity \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z3}{Z3} and division
+before specialization in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z4}{Z4}. With $N_+$ positive
+roots the denominator vanishes to order $N_+$
+on a general line at a root-trivial phase. By
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Q1}{Q1}--\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Q3}{Q3} translations of the polynomial variable
+and such phases of the exponential variable
+commute with the word equations in the rational
+Cartan chart. For clarity, the coefficient in
+a root direction after the change of frame is
+a rational function of the frame divided by
+$e^{-\alpha(h)}-1$. It stays fixed, even for the
+simultaneous choices $\pm i$ on the half-exponential
+coordinates in $M$, because the roots are sums
+and differences of two coordinates or twice one.
+By \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#L1}{L1} the numerator has a nonvanishing coefficient
+at order at most
+\[
+           D_*=(\dim\mathfrak g_x-\operatorname{rank}
+                        \mathfrak g)/2 .
+\]
+Indeed use the sign projection to allocate columns
+between the integer and half-odd-integer strings.
+At the largest total translation degree separate
+the rows by derivative order. Each remaining
+minor has its first coefficient a product of two
+Vandermondes as in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#L1}{L1}. Their orders add to $D_*$
+by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#L2}{L2}--\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#L4}{L4}, using the sorted test of (NR7).
+An inserted pair $k,k$ adds $2k^2$ to the sum of
+squared heights, zero to their alternating sum,
+and $k$ to the Lie rank. Thus its contribution is
+$k(k-1)/2$, exactly the shifted determinant count.
+In type A all the entries of each dual string
+contribute and the same count is summed once per
+row.
+
+The leading rational vector of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Q4}{Q4} has Euler
+degree $-d_0$ with $d_0\ge N_+-D_*$ and is
+annihilated by all constant-coefficient operators
+of the initial ideal of the core. Nilpotence
+follows from the scalar power traces by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#B2n}{B2n}.
+After exchanging coordinates with derivatives,
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#U1}{U1}--\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#U4}{U4} compare the two actions on the last
+nonzero layer over the open orbit of the cyclic
+polynomial support. Its dimension is at least
+$2d_0$. This gives the first line of (NR8)
+because $2(N_+-D_*)=b$. Notice that the calculation
+of $D_*$ used a matrix with the prescribed chains,
+without assuming that its point belongs to a
+PBW variety.
+
+For the second line in type A take the transpose
+minor equations of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AM1}{AM1}--\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AM2}{AM2}. These give the
+upper inclusion, and the pivot bases of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AM3}{AM3}
+give the local ideal on the top after the
+dimension comparison. In the six other types,
+first make the good deletion of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#SR1}{SR1}. The
+power bounds transport by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#J1}{J1} and (NR5).
+Over a top point the image of the rectangular
+map is nondegenerate with complement zero or
+a symmetric line. Hence the smaller moment
+is submersive there by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#K1}{K1}. The two Koszul
+arrows of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#SR2}{SR2} prove the unit survives, and the
+pairing invariants of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#SR3}{SR3} give strict surjectivity
+in paired degrees. Use \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#SR4}{SR4}, including the
+central calculation of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#O3}{O3}--\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#O5}{O5}, to get a
+quotient onto $U/I$. Its symbols satisfy the
+required upper bound. The previously proved lower
+bound and (NR6) now give equality of supports.
+Since the argument takes place over the open
+orbit, \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#SR5}{SR5} transfers reducedness there by the
+same submersion and the preceding local ideal.
+This is induction on strictly fewer positive
+dual rows. The empty space and the orthogonal
+line have scalar enveloping algebra.
+
+Finally adjoin the bad pairs. The negative half
+modulus on each linear block gives exactly its
+new string by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#PB1}{PB1}. By \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#HF4}{HF4}, \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#I2}{I2} and (NR7)
+the induced ideal gives the upper bound. The
+unique plane of (NR7) and the preceding reduced
+ideal give length one by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#HF6}{HF6} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#PB2}{PB2}.
+The greatest quotient still contains the full
+top in support by the first line and (NR6).
+Thus it retains the same reduced ideal there.
+This proves (NR8) on all components. In all three
+calculations a full-group-stable closed support
+containing one top point contains every top point,
+including both orientations in very even shape.
+
+\section{From the pair to the ideal and back}
+
+Write $S(V)$ for the support of a good symbol
+module of a finitely generated pair, using the
+full compact action. Use \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#B1}{B1} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#B2}{B2} to form it
+on the complexified noncompact space, identified
+with the corresponding annihilator of the compact
+Lie algebra by trace. We claim
+\[
+\begin{array}{rl}
+ IV=0 &\Longrightarrow S(V)\subseteq\overline{\mathcal O},\\
+ (\ker\chi)V=0,\quad 0\ne V,\quad
+ S(V)\subseteq\overline{\mathcal O}
+     &\Longrightarrow S(V)\cap\mathcal O\ne\varnothing,\\
+ \text{the same three hypotheses and simplicity}
+     &\Longrightarrow IV=0 .
+\end{array}                                                    \tag{NR9}
+\]
+All hypotheses in the second line concern the same
+module, as in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#N1}{N1}--\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#N4}{N4} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AM4}{AM4}. The first line
+follows by taking leading terms in the action of
+$I$ and applying \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#P1}{P1} and (NR8).
+
+For the second put $J=\operatorname{Ann}V$.
+The cumulative dimension of $U/J$ in order at
+most $j$ is at least $c_0(j+1)^b$ for some
+$c_0>0$, by taking monomials in $b$ independent
+coordinates on one component of the first line
+of (NR8). For an upper bound take $a=\dim S(V)$.
+The cumulative dimension of $V$ is $O((j+1)^a)$
+by the leading monomial argument of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#P6}{P6}.
+For clarity the Lie spanning list there in type A
+can use the identity, the off-diagonal matrix units,
+and the square-zero matrices
+$(e_i+e_j)(e_i^*-e_j^*)$ for $i\ne j$.
+Subtracting off-diagonal terms gives all diagonal
+differences. In all cases take a list of length
+$h$ with adjoints of fifth power zero. On words
+of order at most $j$ each adjoint has power
+$4j+1$ zero. Reordering the adjoints, with
+bracket terms shorter, reduces every iterated
+commutator to ones of length at most $4hj$.
+Consequently a word combination in this order
+is detected modulo $J$ by its action on level
+$4hj+t$ of $V$, where level $t$ generates. Its
+values lie in level $(4h+1)j+t$. The two level
+bounds give the upper estimate $O((j+1)^{2a})$.
+Both estimates hold for the stable core, since
+its quotient embeds in the sum of the conjugate
+quotients.
+
+There are finitely many compact-complex orbits
+in the support by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#A2}{A2} or \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#G1}{G1} with the signed
+chains of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#D1}{D1}. On the largest of these, the
+full orbit has dimension $2a$ by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#P3d}{P3d}. Thus
+$b\le2a\le b$. The strict drop in (NR6) forces
+all the prescribed ranks. The orbit just detected
+has positive coefficient by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#B5}{B5}. This proves the
+second line.
+
+For the last line set $R=U/J^{\rm st}$. It is
+right Noetherian by the polynomial filtration.
+Each nonzero stable ideal of $R$ acts onto $V$,
+since its preimage acts nontrivially by definition
+of the core, and its image span is a submodule of
+the pair. Hence products of nonzero stable ideals
+are nonzero. Also $J^{\rm st}\subseteq I$. If
+$I/J^{\rm st}$ were nonzero, \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#N3}{N3} gives in it an
+element of order at most $l$, $l\ge1$, acting
+injectively by left multiplication on $R$.
+Writing $H$ for cumulative dimensions, this gives
+\[
+     H_{U/I}(j+l)\le H_R(j+l)-H_R(j).
+\]
+Sum on $j=0,l,\ldots,(m-1)l$. The right side
+is $O((m+1)^b)$, while the left side is at least
+a positive constant times $m^{b+1}$ by (NR8).
+This contradiction gives $J^{\rm st}=I$ even for
+a disconnected compact group. Thus $IV=0$.
+No simplicity on restriction to the Lie algebra
+is needed.
+
+These implications also explain the zero-kernel
+test of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#N5}{N5}. A surjection of bounded pairs with
+equal top ranks has kernel of zero top ranks by
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#B6}{B6}. If the source has the indicated central
+action, the kernel inherits it. A submodule has
+a good induced filtration by the polynomial
+ascending chain condition, so the second line
+excludes a nonzero kernel. For finite length it
+suffices to check the scalar hypothesis on the
+simple kernel factors with this same test orbit.
+Add their nonnegative coefficients. In particular
+one must establish the scalar hypothesis on the
+source or those factors before using this test
+in chapter 32. At $b=0$ the lower bound is a
+positive constant, the strict growth contradiction
+is linear against bounded, and the zero orbit is
+itself the top. This completes \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#NC5}{NC5}.
