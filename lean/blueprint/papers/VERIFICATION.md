@@ -2350,6 +2350,37 @@ kind, statement specification, projection owner, type hash and axioms.
 | K842B | b5ac790100 | 31 | 35 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4930666, record check 4930698. |
 | K842C | b5ac790100 | 58 | 58 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4930669, record check 4930698. |
 | K842D | b5ac790100 | 53 | 53 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4930670, record check 4930698. |
+| K843A | b8371c7c7b | 41 | 50 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4930918, record check 4930978. |
+| K843B | b8371c7c7b | 32 | 32 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4930925, record check 4930978. |
+| K843C | b8371c7c7b | 37 | 37 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4930926, record check 4930978. |
+| K843D | b8371c7c7b | 43 | 48 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4930927, record check 4930978. |
+
+K843A through K843D cover [SHEAF work on the Hermitian packet and graded rows](https://github.com/jiajunma/unipotentrepn/issues/841)
+at `b8371c7c7b7bd46b9b141f267fa435b04e927dea`. Job 4930845 checked the root and coverage. Job 4930921 checked
+the same Lean files with the two new chapters. The audit counted 161,401
+declarations in 15,958 modules. Reader checked 64,338 names in 718 chapters.
+Job 4931021 verified the library export. The merged routes and tests passed
+in 4931041 and 4931042. All four fresh replays matched the project, with
+only the three allowed axioms. The batch has no separate statement
+specifications.
+
+* K843A and K843B use actual finite composition series of pairs, including
+  the full compact action. Coefficients count repeated factors. The
+  finite list bound controls the quotient by pair isomorphism.
+* K843C counts the shifted paintings and proves the support partition on
+  the signed orbits. Its classification requires actual induced pairs,
+  packet membership of the constituents, the stated formula for the sum
+  of their ranks, positive detection, invariance under pair equivalence
+  and the list bound. The packet and positive form applications remain
+  open in [#568](https://github.com/jiajunma/unipotentrepn/issues/568).
+* K843D treats a single graded row. The polynomial family recovers the
+  residual length and sign, including length zero. It does not establish
+  the comparison for an arbitrary collection of rows.
+* Job 4931070 checked 151 Kimi proofs, 114 ordinary Kimi statements and
+  37 selected Codex statements. One reply to the statement request for
+  `mixed_source` supplied no translation and counts as invalid. Integration
+  added a missing import for `SeriesPairSingleton`. All proof bodies
+  match the recorded candidates.
 
 K842A through K842D cover the [next SHEAF proof batch](https://github.com/jiajunma/unipotentrepn/issues/841)
 at \`b5ac790100b99d909398741d45ba6052e3fe08f5\`. Job 4930582 built the root,
