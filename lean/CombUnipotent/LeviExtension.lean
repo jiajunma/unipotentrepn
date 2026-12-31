@@ -1225,3 +1225,9 @@ import CombUnipotent.LeviExtension.CayleyPathRead
 import CombUnipotent.LeviExtension.CayleyPathPolynomial
 import CombUnipotent.LeviExtension.CayleyPathTensor
 import CombUnipotent.LeviExtension.CayleyPathExistence
+import CombUnipotent.LeviExtension.CayleyPathConstant
+import CombUnipotent.LeviExtension.CayleyPathOrigin
+import CombUnipotent.LeviExtension.CayleyPathPoint
+import CombUnipotent.LeviExtension.CayleyPathZero
+import CombUnipotent.LeviExtension.CayleyPathValue
+import CombUnipotent.LeviExtension.CayleyPathProjection
