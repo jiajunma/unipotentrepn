@@ -32,10 +32,26 @@ cancelling each positive dimension proves
 [uniqueness of the full multiplicity function](../../../CombUnipotent/LeviExtension/WindowTraceMultiplicity.lean).
 The proof also covers the empty family by extensionality.
 
+## Exact sequences and ordered products
+
+ACPI307317 proves that [compatible split projections preserve exactness](../../../CombUnipotent/LeviExtension/WindowExactExact.lean).
+The ambient operators may carry a projected vector outside the projected space.
+Their compressions still intertwine the two induced maps. Consequently
+[the final trace along a filtration](../../../CombUnipotent/LeviExtension/WindowFamilyTrace.lean)
+is the sum of the compressed traces on all successive quotients when
+the initial projected space is zero.
+
+Suppose $U$ is a unital complex subalgebra and $r$ represents $K$
+in the units of $A$. If $r(k)$ normalizes $U$, then
+$(u r(k))(v r(l))=u(r(k)v r(k)^{-1})r(kl)$. Thus the products $u r(k)$
+span $A$ when the two sets of operators generate $A$ as an algebra.
+The [test on ordered products](../../../CombUnipotent/LeviExtension/WindowWordMultiplicity.lean)
+therefore suffices in the separation argument above.
+
 ## Scope
 
-ACPI301306 proves this algebraic test. The application still needs
-compatible projections along actual composition series, generation
-by the test operators and the comparison with traces on the induced
+ACPI301306 and ACPI307317 give these algebraic steps. The application
+still needs the actual compatible projections, generation by the
+specified operators and the comparison with traces on the induced
 modules. The comparison must use the entire compact group, including
 components and the prescribed cover. This batch leaves C-9.4 open.

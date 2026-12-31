@@ -558,7 +558,18 @@ the time element to their prescribed values. See
 [the simultaneous lift](../../../CombUnipotent/LeviExtension/PencilSectionLift.lean).
 The identification of a complex character with the original action uses
 [regularity of the vector function](../../../CombUnipotent/LeviExtension/GeometricMotionAgreement.lean).
-The argument still requires a realization on a punctured neighborhood
-for the actual signed deformations.
+For a signed pencil $N=T+tA+t^2R$ with a regular remainder,
+assume the punctured realization of D3 at the original complex points.
+A [Cayley correction through the compact cover](../../../CombUnipotent/LeviExtension/CompactMotionOpen.lean)
+keeps this property. Locally the motion preserves the form and commutes
+with the sign involution. Lift it pointwise through the covering map
+and multiply the original outer conjugating element on the left.
+No choice of regular lifts through the cover enters this argument.
+The formal section fixes time and kills the positive orbit readings.
+[The resulting displacement](../../../CombUnipotent/LeviExtension/CompactPencilPath.lean)
+has constant coefficient zero and, after translation by $T$, agrees
+with the action of the two geometric characters on the scaled grading
+element and the lifted middle element. The realization on a punctured
+neighborhood for the actual signed blocks remains to be supplied.
 
 Apply the result separately to each $J'^i\operatorname{gr}X/J'^{i+1}\operatorname{gr}X$ with $J'=I(Y')$. The sum is the weak source coefficient by [B4](cycles.md#b4-the-associated-cycle-and-its-additivity). The equality of sums follows from exactness on the finite filtration and [S2](specialization.md#s2-specialization-in-one-parameter). An arbitrary point fibre need not be exact on that filtration. In particular the last argument does not replace the layer sum by the dimension of a single fibre of the unreduced module.
