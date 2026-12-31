@@ -1473,3 +1473,7 @@ import CombUnipotent.LeviExtension.PencilSeriesRestrict
 import CombUnipotent.LeviExtension.PencilSeriesMap
 import CombUnipotent.LeviExtension.PencilSeriesVector
 import CombUnipotent.LeviExtension.CartanPositiveLength
+import CombUnipotent.LeviExtension.WindowSampleDual
+import CombUnipotent.LeviExtension.WindowSampleValue
+import CombUnipotent.LeviExtension.WindowSampleEntry
+import CombUnipotent.LeviExtension.WindowSampleBasis
