@@ -1190,3 +1190,8 @@ import CombUnipotent.LeviExtension.FormalPointEntry
 import CombUnipotent.LeviExtension.FormalPointLift
 import CombUnipotent.LeviExtension.FormalPointSubmodule
 import CombUnipotent.LeviExtension.FormalPointCentral
+import CombUnipotent.LeviExtension.FormalPointPolynomial
+import CombUnipotent.LeviExtension.FormalPointProjection
+import CombUnipotent.LeviExtension.FormalPointEquation
+import CombUnipotent.LeviExtension.FormalPointSum
+import CombUnipotent.LeviExtension.FormalPointRestriction
