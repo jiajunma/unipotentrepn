@@ -1698,3 +1698,6 @@ import CombUnipotent.LeviExtension.PencilWittEmbedding
 import CombUnipotent.LeviExtension.PencilWittAction
 import CombUnipotent.LeviExtension.PencilWittGrading
 import CombUnipotent.LeviExtension.PencilWittSum
+import CombUnipotent.LeviExtension.PencilWittEntry
+import CombUnipotent.LeviExtension.PencilWittZero
+import CombUnipotent.LeviExtension.PencilWittResidual
