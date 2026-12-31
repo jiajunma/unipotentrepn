@@ -1237,3 +1237,9 @@ import CombUnipotent.LeviExtension.CayleyPathDifference
 import CombUnipotent.LeviExtension.CayleyPathRegular
 import CombUnipotent.LeviExtension.CayleyPathImage
 import CombUnipotent.LeviExtension.CayleyPathBase
+import CombUnipotent.LeviExtension.CayleyPathLift
+import CombUnipotent.LeviExtension.CayleyPathSubmodule
+import CombUnipotent.LeviExtension.CayleyPathRestriction
+import CombUnipotent.LeviExtension.CayleyPathEntry
+import CombUnipotent.LeviExtension.CayleyPathSpecialize
+import CombUnipotent.LeviExtension.CayleyPathIdentity
