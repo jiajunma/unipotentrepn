@@ -1776,3 +1776,4 @@ import CombUnipotent.LeviExtension.PencilResidualDimension
 import CombUnipotent.LeviExtension.PencilResidualRank
 import CombUnipotent.LeviExtension.PencilResidualSum
 import CombUnipotent.LeviExtension.PencilResidualCenter
+import CombUnipotent.LeviExtension.PencilResidualDeformation
