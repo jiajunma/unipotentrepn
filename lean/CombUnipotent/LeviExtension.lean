@@ -1374,3 +1374,7 @@ import CombUnipotent.LeviExtension.WindowDensityProjection
 import CombUnipotent.LeviExtension.WindowDensitySingle
 import CombUnipotent.LeviExtension.WindowDensityAction
 import CombUnipotent.LeviExtension.WindowDensityIsolate
+import CombUnipotent.LeviExtension.WindowTraceZero
+import CombUnipotent.LeviExtension.WindowTraceUnit
+import CombUnipotent.LeviExtension.WindowTraceValue
+import CombUnipotent.LeviExtension.WindowTraceKernel

@@ -166,3 +166,14 @@ projections and the trace comparison on the specified standard modules.
   \leanok
   For each $i$ choose a finite subset $S_i$ of the possibly infinite dimensional module $V_i$. In the product take the union of their images under the coordinate inclusions. The product is semisimple, and the projection onto $j$ is linear over its endomorphism ring by the preceding commutation. Jacobson density gives a single element of $A$ agreeing with this projection on the finite union. Reading coordinate $i$ on the image of $S_i$ shows that it fixes $S_j$ and kills every $S_i$ with $i\ne j$.
 \end{proof}
+
+\begin{lemma}[Trace of a finite compression]
+  \label{lem:levi_window_trace_kernel}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.window_trace_zero, BMSZ.Theory.LeviExtension.CompactBase.window_trace_unit, BMSZ.Theory.LeviExtension.CompactBase.window_trace_value, BMSZ.Theory.LeviExtension.CompactBase.window_trace_kernel}
+  \leanok
+  Let $V$ be a module over a complex algebra $A$, let $E$ be finite dimensional over $\mathbf C$, and let $b:E\to V$ and $p:V\to E$ be linear. If $a\in A$ kills the images under $b$ of the basis vectors, then $\operatorname{tr}(pab)=0$. If it fixes all those images and $pb=1$, the trace is $\dim E$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $b:E\to V$ and $p:V\to E$ be linear over $\mathbf C$ with $E$ finite dimensional. If $a$ kills the images of a basis of $E$, then $p a b$ vanishes on the basis and hence everywhere. If it fixes them and $p b=1$, then $p a b$ is the identity by the same basis argument. Their traces are respectively zero and $\dim E$. The vanishing case needs no retraction condition.
+\end{proof}
