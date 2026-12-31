@@ -1,0 +1,54 @@
+{
+  "id": "CountingRemark222",
+  "kind": "statement",
+  "source": "Counting v4 p. 12, Definition 2.21 and Remark 2.22",
+  "statement": "For each good-parity dual orbit of label B, C, C*, D or D*, the power set of its primitive pairs under symmetric difference is isomorphic to Lusztig’s canonical quotient of that dual orbit.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "SommersCornersBCD",
+    "CountingPrimitiveCorners"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra.",
+    "issue": 787,
+    "mode": "split",
+    "sources": [
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct comparison of Counting v4 Definition 2.21 with the corner description following Sommers Theorem 6.",
+  "proof": [
+    {
+      "text": "Use the symplectic group for dual C (label B) and the special orthogonal group for dual B (C,C*) or D (D,D*). Good parity supplies exactly the length parity of the corner theorem. Thus the quotient is represented by all selected subsets in the symplectic case and the even selected subsets in the orthogonal case.",
+      "uses": [
+        "SommersCornersBCD"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Transport the pairs to corners by height. In the symplectic case this already gives all subsets and respects symmetric difference by bijectivity. In the nonempty orthogonal case the transported subsets range over precisely the subsets omitting the bottom corner b.",
+      "uses": [
+        "CountingPrimitiveCorners"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Send each such subset S to S if its size is even and to S union {b} otherwise. This is the unique even extension, with inverse deletion of b. Deletion commutes with symmetric difference, so its inverse does too. Compose with the component product and projection above. If only b is selected, both groups are trivial. For an empty diagram the ambient group is trivial and the empty subset represents the identity directly.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE Mathlib",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "date": "2026-12-31",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "14 matching lines, none mentioning Sommers or Lusztig."
+      }
+    ]
+  }
+}

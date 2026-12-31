@@ -1,0 +1,47 @@
+{
+  "id": "CountingPrimitiveCorners",
+  "kind": "statement",
+  "source": "Counting v4 p. 12, Definition 2.21 and Remark 2.22",
+  "statement": "For a good-parity dual diagram of label B, C, C*, D or D*, sending a primitive pair (i,i+1) to the corner (r_i,i) identifies the pairs with all corners of even height for B, odd height for C,C*, even height for D,D*, except that for C,C*,D,D* the bottom corner must be deleted when present.",
+  "stmt_deps": [],
+  "proof_deps": [],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra.",
+    "issue": 787,
+    "mode": "split",
+    "sources": [
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct comparison of Counting v4 Definition 2.21 with the corner description following Sommers Theorem 6.",
+  "proof": [
+    {
+      "text": "Write r_i for the nonincreasing row lengths padded by zeros and h for the number of positive rows. A corner is exactly a strict drop r_i > r_{i+1}, with height i and length r_i. Distinct drops have distinct lengths. The required height parity is precisely the allowed starting parity in Definition 2.21.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "For B the dual is symplectic and every positive length is even. Every allowed strict drop is therefore positive even, including a drop to zero. For C,C* and D,D* the dual is orthogonal and every positive length is odd. All internal drops are even, whereas the final drop is odd. In odd orthogonal dimension h is odd and in even dimension h is even, by summing the odd rows. Hence for h positive this last corner always has the selected height parity and is tailed, never primitive.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "The inverse reads off the height i and returns (i,i+1). Equal rows and the padded zero tail contribute no drops. For h zero there are no corners and no pairs.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE Mathlib",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "date": "2026-12-31",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "14 matching lines, none mentioning Sommers or Lusztig."
+      }
+    ]
+  }
+}

@@ -178,3 +178,21 @@ Every intervening difference in the second chain is effective and their sum is $
 Run `python3 tools/written_proofs.py` at the repository root. Use `--write` to refresh section pages and `--export FILE` for the reader data. The generator checks the chapter list, label destinations, declared dependencies and paper identifiers against [the concordance](entries.tsv), [the companion](ac/nodes.tsv) and [the graded comparison](ac_steps.tsv). Prerequisite issue links describe planned work. They are separate from proof dependencies. An absent dependency annotation gives no assurance of self-containment.
 
 The public snapshot includes 6,588 definition and statement labels from 721 chapter files and 14,131 declared dependency edges. The second graph contains 576 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.
+
+## Counting v4 Remark 2.22
+
+In [Definition 2.21 and Remark 2.22](../../../papers/BMSZ_counting_reduction_v4.pdf#page=12)
+use the good parity of §2.8 and omit the metaplectic label.
+The [corner calculation](../../../sheaf/dag/nodes/CountingPrimitiveCorners.json)
+compares the starting index with the height of a strict drop.
+For dual C all selected corners occur. For dual B and D the bottom
+corner of a nonempty diagram is missing because the last drop is odd.
+The [isomorphism](../../../sheaf/dag/nodes/CountingRemark222.json)
+uses that corner to make the product have determinant one. Deleting
+it recovers the input even when the primitive set is empty.
+
+This proves the comparison in [#787](https://github.com/jiajunma/unipotentrepn/issues/787)
+given the [corner theorem](../../../sheaf/dag/nodes/SommersCornersBCD.json)
+at the end of [Sommers §5](https://arxiv.org/pdf/math/0104162).
+Its local proof remains open in [#842](https://github.com/jiajunma/unipotentrepn/issues/842).
+The Lean status remains X.
