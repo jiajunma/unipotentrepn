@@ -1941,3 +1941,6 @@ import CombUnipotent.LeviExtension.PencilRankModel
 import CombUnipotent.LeviExtension.PencilRankEvaluation
 import CombUnipotent.LeviExtension.PencilRankZero
 import CombUnipotent.LeviExtension.PencilRankSum
+import CombUnipotent.LeviExtension.PencilRankSign
+import CombUnipotent.LeviExtension.PencilRankEntry
+import CombUnipotent.LeviExtension.PencilRankOrbit
