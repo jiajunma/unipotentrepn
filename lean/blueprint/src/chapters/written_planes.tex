@@ -1,0 +1,799 @@
+\chapter{Moving the second plane and counting the possible flags}
+\label{chap:written_planes}
+
+We work in the setting of the
+\href{https://github.com/jiajunma/unipotentrepn/tree/9fd6e2c2e/lean/blueprint/papers/ac}{AC companion},
+using its step numbers. This is a written argument for
+\#629, \#653 and the upper bound in \#802. The parameter and
+component conventions are those of FO1--FO4 and FC3.
+In particular the bad heights $k_1\ge\cdots\ge k_s>0$ count
+only one row of each bad pair. We will use the order displayed
+here throughout. All the $k_i$ have the same parity. Put
+$m_b=\#\{i:k_i=b\}$. The proposed upper bound per fixed good
+datum is $\prod_{b:m_b>0}(m_b+1)$ in the real linear cases,
+and one in the quaternionic linear cases. We work with the
+simple flag module attached by FL5, throughout retaining its
+nonzero global generators. A bound on all possible equivariant
+local systems on all flag orbits would be too large.
+
+\section{A line test on the largest remaining plane}
+
+In this section $V$ is the current residual space with form $B$,
+$k$ the largest remaining bad height, $X$ its isotropic
+$k$-plane variety and $\mathcal A$ the algebra of FL1 with
+coefficient quotient for all the remaining rows after removing
+this pair. Use the full space before selecting components.
+Let $\ell=\mathbf C f$ be an isotropic line and $N$ the
+unipotent radical of its stabilizer. Suppose a coherent
+equivariantly simple module $\mathcal S$ for $\mathcal A$
+has symbols meeting the mixed top. Suppose the stabilizer
+group acting on the module supplies the action of $N$ with
+differential the operators $\alpha$ of FL1. A lift of $N$
+with this action suffices. We claim that on its position support
+\[
+                          B(E,\ell)=0.                       \tag{P1}
+\]
+We give the details of the projection argument, in particular
+which differential operators act during projection.
+
+Set $Y=\{F\in X:\ell\subset F\}$ and
+$U_\ell=\{E\in X:B(E,\ell)\ne0\}$. If the latter is empty
+there is nothing to prove. On it the locus of pairs with
+$\dim(E\cap F)=k-1$ is the graph of
+\[
+            q(E)=\ell+(E\cap\ell^\perp).
+\]
+Indeed $F\subset\ell^\perp$, so the common hyperplane is
+forced, and the displayed sum is isotropic. The map is
+regular by constant rank. Choose an isotropic $e$ paired to
+$f$ by $B(f,e)=1$ and set $V_1=(\mathbf C e+\ell)^\perp$.
+Then $Y$ is the space of isotropic $(k-1)$-planes $A$ in
+$V_1$, with $F=\ell+A$. The section $E_0(A)=\mathbf C e+A$
+of $q$ gives local product coordinates along the graph.
+Indeed every $E$ contains a normalized vector
+$e+z+tf$, $z\in V_1$. Its other vectors in $\ell^\perp$
+are the lifts of $A$ by the unique $f$-corrections making
+them perpendicular to this vector. The norm determines $t$
+in symmetric type and leaves it free in alternating type.
+Changing the normalized vector by a lifted member of $A$
+gives the same plane. Choose $z$ in a pivot complement of
+$A$. These coordinates and their inverses are regular.
+The transformations in $N$ moving $e$ to $e+z+tf$ are
+the skew exponentials of FK1, with the free central corner
+in alternating type. They fix $F$ and act trivially on
+$F^\perp/F$. The stabilizer of the section in $N$ has
+$z\in A$ and zero free corner, is connected and unipotent,
+and acts trivially on $E_0^\perp/E_0$ by (FK2). This proves
+transitivity on each fibre, including $k=1$.
+
+Transport the single extension $\mathcal H_F$ of FK4 over
+$Y$. More explicitly fix one reference plane and choose
+isometric frames taking it to the variable $F$. Such frames
+exist on pivot charts by completing a paired frame as in
+FO1, using opposite graph charts and constant changes at
+their centres. Use the full isometry group for the possible
+two components. Frame changes are in the reference parabolic.
+Use its algebraic action on $\mathcal H_F$ for the transition,
+so the cocycle is the group law. Write $\mathcal H$ on
+$X\times Y$ for the result. The left operators are those of
+$\mathcal A$ in the $X$ direction. Functions on $Y$ commute
+with them. The right residual algebra is the family for
+$F^\perp/F$ with transitions by conjugation. Frame derivatives
+in $Y$ are never applied. On each trivialization the good
+filtration is the transported parabolic-stable filtration in
+FK4. Coordinate changes in $X$ and the compensators of FL2
+preserve order. The associated graded support misses the
+inverse image of the mixed top, since this is true in every
+transported copy and the full top is invariant.
+
+For any line twist $L$ from $Y$ put
+\[
+       \mathcal P_L=\operatorname{pr}_{X*}(\mathcal H\otimes L).
+\]
+On an affine operator chart of $X$ filter its sections by
+the sections of the levels. A finite cover of $Y$ makes
+this exhaustive. Leading terms embed the resulting graded
+module in the sections of $\operatorname{gr}\mathcal H\otimes L$
+over that chart times $Y$. The latter is finite over the
+graded chart algebra by PS1--PS3 applied over that commutative
+Noetherian algebra, since $Y$ is projective. Localization
+commutes with the finite kernel diagram also for these
+filtered modules. Thus the filtration is good and
+$\mathcal P_L$ is coherent. Its symbols miss the top. Indeed
+at a prime over the top, localization of the graded family
+on each projective chart has zero support. Here one can first
+restrict the symbol base to the complement of the closed
+boundary of the mixed closure, since all symbols map into
+that closure by FL2. This proves the assertion also for all
+subquotients and finite sums of such projections by the
+induced filtrations and B6.
+
+\section{Producing a map on the graph}
+
+Suppose $\mathcal S$ meets $U_\ell$. We construct for some
+$L$ a nonzero $\mathcal A$-map
+\[
+         \mathcal P_L|_{U_\ell}\longrightarrow
+                                   \mathcal S|_{U_\ell}.     \tag{P2}
+\]
+This is a map on the open, without any assertion about
+extension across its complement. On $U_\ell\times Y$ the
+family is supported on the graph just described. Indeed each
+$\mathcal H_F$ is a submodule of the direct image from
+$B(E,F)\ne0$, and on this product that condition always holds.
+Its restriction is exactly FK2. In a product chart with
+$y=q(E)$ and fibre coordinates $v$, use $y'$ for the second
+variable in $Y$. The normal equations are $y-y'=0$ locally
+at the graph. The coordinate description of FK1 gives the
+same reduced orbit, and $q$ is smooth in the product charts.
+The relative normal expansion of DL2 over the $y'$ variables
+therefore gives free derivatives in $y$ at fixed $y'$, based
+on the normal kernel $J$. As a module of functions on the
+graph, $J$ is (FK3), free of rank one over the left residual
+algebra in a frame. The two regular coefficient actions there
+are left and right multiplication under (FK2).
+
+After projection to $U_\ell$ this description is still valid.
+To check it, each finite normal order is supported on a finite
+thickening of the graph. Over an affine product chart in
+$U_\ell$ with $q$ landing in a pivot chart it suffices to use
+just this second chart. Sections extend uniquely by zero off
+the graph, by gluing on its open complement. In the coordinates
+above every coefficient in $y'$ is evaluated by its finite
+Taylor expansion at $y$ on that order. Conversely the
+normal derivative expansion is unique by commuting with
+$y-y'$ before projecting. In particular a presentation over
+the left operators on $U_\ell$ consists of the generators
+$J\otimes q^*L$, their function and left coefficient relations
+and their tangent equations along the $v$ directions. There
+are no additional equations in the $y$ derivatives. To see
+this, move these derivatives to the left in a proposed relation
+using the product rule, and reduce all tangential derivatives
+on the generators. In highest normal order the remaining
+coefficients must vanish by freeness before projection,
+since left functions on the generators evaluate on the graph.
+Descend in order. This argument works on restrictions and
+is independent of the adapted coordinates.
+
+On $J$ the tangential equations say exactly that the $N$
+action differentiates to $\alpha$. In fact $N$ fixes $F$,
+has zero trace on it and acts trivially on its residual
+quotient, so both correction terms in (FK1) vanish.
+The stabilizer in $N$ of the section acts trivially on
+the normal-kernel generator. Its conjugation on $B'$ is
+trivial and the determinant characters in (FK3) are one.
+Here $B'$ denotes the residual quotient at a chosen $F$.
+Consequently the generator line on the section transports
+along the fibres. The target restricted as a module of
+functions to the section transports as well, by its
+equivariance. More explicitly pull the action isomorphism
+back along the regular maps $(v,y)\mapsto(n(v,y),E_0(y))$
+given by the preceding exponentials. This identifies the
+target, as a module of functions, with the pullback of its
+restriction to the section. This restriction can have
+torsion over $Y$, which is harmless. The stabilizer acts
+trivially on it. At the section its vertical fields vanish,
+the compensator acts by zero on the residual space and has
+trace zero on the plane. For a varying stabilizer letter
+take a combination with functions of $y$ on the left.
+Thus its derivative on the restriction is zero, and
+exponentiating the additive stabilizer coordinates proves
+triviality also over the base ring. This verifies that
+transport does not depend on a lift. In particular the
+restriction is nonzero.
+
+On the section take the module of homomorphisms over the
+left coefficient algebra from $J$ to that restriction.
+Locally it is the target tensored with the inverse generator
+line, since $J$ is regular on the left. It is a nonzero
+module of compatible fractions on $Y$. Pick a nonzero local
+element and extend it after a sufficiently positive projective
+twist by the denominator and overlap argument of FL4. No
+finiteness is needed for this operation on one element.
+This gives a nonzero coefficient map with the inverse twist
+$L$ on the source. Transport it by $N$ to the graph. The
+map respects functions and the left coefficients, using
+(FK2) for transport. Differentiating equivariance gives
+precisely the tangent equations, since the fields of $N$
+span the fibre tangent bundle and on both modules its
+differential is $\alpha$. The presentation now gives (P2).
+
+Let $j$ denote the open inclusion. Map $\mathcal P_L$ to
+$j_*(\mathcal S|_{U_\ell})$ by (P2) and intersect its image
+with the image of $\mathcal S$ there. If the latter restriction
+map has a kernel one must take care. On an arbitrary open
+it need not be injective for an equivariantly simple module.
+Here is a way to handle this point. A coherent differential
+module with the given algebraic equivariance is a finite
+sum of ordinary simples permuted up to isomorphism by
+the components in the following sense. Take a maximal proper
+ordinary submodule by the ascending chain condition. It is
+stable under the identity component since its local sections
+are stable under the infinitesimal operators. For detail,
+on the projective variety generate it by sections after
+twisting by a linearized ample bundle as in FR4. The subspace
+of global twisted sections belonging to it is Lie stable,
+by the product rule and the scalar term from the twist.
+Global twisted sections are locally finite under the group
+by the finite chart kernel diagram. On a finite span Lie
+stability implies stability under the connected group by
+the exponential near the identity and generation by that
+neighbourhood. Untwist the generators. The finitely many
+translates of the maximal submodule have intersection zero
+by equivariant simplicity. Thus the module embeds into a
+finite sum of ordinary simple quotients. A submodule of a
+finite direct sum of simples is semisimple, by extending a
+maximal independent collection of simple summands to a
+complement, or induction on the length. This argument
+also applies to the finite covers and algebraic stabilizers
+of FO4.
+
+Project (P2) to a simple summand on which it is nonzero.
+That summand embeds in the direct image of its restriction
+by simplicity. Its intersection with the image of
+$\mathcal P_L$ is nonzero on the open, hence equals the
+summand. It therefore misses the top by the projection
+argument. Its translates also miss the full top, yet their
+sum is $\mathcal S$ by equivariant simplicity. A finite
+subsum suffices by Noetherianity. This contradiction proves
+(P1). The reasoning permits a disconnected group and does
+not require the open set to be invariant under that group.
+
+\section{The relative two-block test}
+
+Return to the full flag and the dense position data $(u,a)$
+of FO4. Write $t_i=a_{ii}$. We explain the two rank tests
+when the cut between $i$ and $i+1$ is removed. Put $p=k_i$,
+$r=k_{i+1}$, $n=p+r$, and let $T$ be the merged quotient.
+Use the Grassmannian of $p$-planes in $T$, equivalently
+$r$-planes in $T^*$ by annihilator. The fibre in FR4 is
+equivariantly simple with nonzero sections and dense orbit
+the given refinement. The linear algebra acting there is
+the normalized one in FR2. We give details about its symmetry
+group, its untouched coefficients and the full derivative rank.
+
+For the merged index $I_0$ use the splitting of FO1. On
+$T$ the blocks, in upper triangular order, are
+\[
+ U_{I_0,1},\ldots,U_{I_0,I_0},\ldots,U_{I_0,s},
+ \qquad
+ C_{I_0,s},\ldots,C_{I_0,I_0},\ldots,C_{I_0,1}.              \tag{P3}
+\]
+Read each merged index just once, omitting zero blocks.
+The first central block has two eigenspaces of dimension
+$u_{i,i+1}$ each. Its diagonal group is the product of the
+two general linear groups. The second central block carries
+the group of the nondegenerate form of symmetry $\epsilon\eta$
+of FO1. All other diagonal groups are general linear.
+There are all strict upper shears. Indeed on $U$ a shear
+towards a smaller second index goes with its involution
+translate towards a smaller first index. If one index is
+central the translated shear either starts outside the
+merged quotient or ends outside it. Extend by inverse duality
+on the opposite space. On $C$ use the shear towards a larger
+second index minus its adjoint, which goes towards a smaller
+first index, as in RO5 with the order reversed. Exponentiate
+these nilpotent letters. A map $C\to U$ extends by its
+$L$-translate on $LC$ and by the negative adjoint on
+$U^\vee$ in the ambient skew algebra. Exponentiation
+induces just the specified shear. Conversely $U$, its two
+flags and the perpendicular flag on $C$ force these
+triangular conditions. The diagonal lifts were described in
+FO1 and FO4. In particular the orthogonal group on the
+central $C$-block is full even for the special ambient
+group. The determinant restriction concerns only $Z$.
+
+Here are details for separating the untouched coefficient.
+In a fixed coarse frame this is the algebra on $Z$, with
+its compact group, acting constantly over the relative
+Grassmannian. On the dense refined orbit the normal kernel
+is a line of the prescribed characters times the good simple
+$M_g$ by FO4. The group on $Z$ commutes with the indicated
+lifts on the other summands. For the sheet pull back to
+the product of covers of FO4. The two deck characters
+multiply trivially on the simultaneous sign. Thus one can
+retain the genuine $Z$ factor throughout. The orbit transport
+and the free normal derivatives give the same constant
+factor over the orbit open. The module embeds in the direct
+image of this restriction, since its kernel is equivariant
+and it is simple. The direct image still has that constant
+factor, by the finite localization kernel on each chart
+and tensoring over the field.
+
+Any submodule there stable under the $Z$ operators and
+group has the form $D_1\otimes M_g$, for a subspace $D_1$
+of the other factor. To see this, endomorphisms of $M_g$
+are scalars. Restrict one to a nonzero finite compact
+isotypic space and use an eigenvalue, then simplicity.
+For independent $m_1,\ldots,m_d$ the tuples
+$(A m_1,\ldots,A m_d)$ for the algebra generated by the
+group and operators fill $M_g^d$. Otherwise this submodule
+of the finite semisimple sum is killed by a nonzero map
+to $M_g$, contradicting independence by the scalar assertion.
+Apply this to a finite sum of elementary tensors. The
+resulting factorization respects localizations and the other
+operators. In particular the scalar differential module
+$\mathcal D_1$ is equivariantly simple and has nonzero
+sections by FR4. Extra remote determinant characters act
+by scalars as on the dense orbit. All these assertions
+are made in the fixed coarse frame, with no global choice
+of a frame on the base.
+
+Write $Q$ for the matrix group (P3). It has finitely many
+orbits on every Grassmannian in $T$ or $T^*$. Eliminate the
+off-diagonal entries by shears as in RC1. An isometry block
+requires only the dimension and Gram rank. For two general
+linear factors on a sum, record the dimensions of the two
+intersections and the remaining graph dimension. Modulo the
+intersections the two projections of the remaining space
+are injective and changes of basis standardize the graph.
+All choices use pivot charts, with isometric frames as in
+FO2. This proves the assertion also for the identity
+component, of finite index.
+
+On the sections of $\mathcal D_1$ the linear image algebra
+is the two-block quotient of FR1. The sections are finite
+over that algebra by FL4 and have locally finite action
+of the Lie algebra of $Q$ by FR4. The possible trace
+shift is scalar. For the support calculation choose a
+finite generating span stable under this Lie algebra.
+Its symbols lie in the perpendicular of the Lie algebra
+by commuting its letters through words. They are square
+zero matrices of rank at most $r$ by the Grassmannian
+incidence. Matrices of rank $d$ there have image a $d$-plane
+$A$ and factor as $T/A\to A$. The trace pairing identifies
+this last space with the cotangent fibre at $A$ on
+$\operatorname{Gr}_d(T)$. Perpendicularity says precisely
+that the covector kills the tangent to the $Q$-orbit.
+Over each orbit the dimension of this family is
+$d(n-d)$, since the orbit dimension cancels its tangent
+rank. Use the finite orbits just proved. The union with
+$d<r$ has dimension strictly less than $r(n-r)$, even
+when $p=r$. But a nonzero section module has annihilator
+variety of dimension at least $2r(n-r)$ by A4 for
+$\rho_p\amalg\rho_r$ (the transpose has $r$ rows of
+length two and $p-r$ of length one). The inequality of P6
+in its general linear form in A4 excludes support of this
+smaller dimension. Therefore the sections attain rank $r$.
+By the leading-term injection of FL4 the symbol of
+$\mathcal D_1$ attains that rank as well.
+
+\section{Frames and adjacent inequalities}
+
+Use injection frames $X_1:R\to T^*$, $\dim R=r$, of the
+annihilator of the first plane, with right inverse action
+of $\mathrm{GL}(R)$. In these frames the differential module
+can be untwisted to an ordinary differential module. Here
+are the shift and rank details. For the stabilizer of the
+first plane $A$ the scalar differential on the two slots is
+\[
+       h_i\operatorname{tr}_T
+                - (n/2)\operatorname{tr}_{T/A}.
+\]
+This follows by subtraction in (FO2). The first character
+is an outer Lie shift, constant on the Grassmannian. The
+second integrates on changes of quotient frame because
+$n$ is even. Equivalently use the line
+$(\det (T/A)^*)^{n/2}$, trivialized by the frame volume
+to this power. Differentiating changes of this line cancels
+the compensator in (FL2). On a pivot chart this construction
+is pullback in the base coordinates and ordinary differentiation
+on the free frame coordinates. On the domain group one
+removes the integral determinant power to obtain the pullback
+field. On $T$ a half determinant shift may require the
+determinant cover. One can always pull back by this cover
+and the given sheet, then remove the indicated character.
+On the strict shears the action is already ordinary. On
+the central isometry block the shift has zero differential.
+In particular on the outside general linear blocks the
+function of any determinant cover in this argument is to
+remove a scalar shift. It is important that a local character
+on the central two-eigenspace graph need not become trivial.
+
+In the frame variables the cotangent map of a covector
+$Y_1:T^*\to R$ with $Y_1 X_1=0$ is, up to transpose and
+sign, $X_1Y_1$. This follows by pairing with the infinitesimal
+matrix action. Pullback replaces the symbol by its inverse
+image with zero covector on the free frame coordinates,
+by the product filtration. Thus $Y_1$ attains rank $r$.
+The ordinary derivative matrix also has maximum rank $r$
+in the sense of Fourier exchange. To justify use of the
+affine Weyl algebra, take a coherent extension to all
+matrices generated inside the open direct image by finitely
+many sections and their group spans. Such generators exist
+by clearing the frame minors on a finite cover as in FK3.
+They have finite spans by algebraic transport. Take a simple
+equivariant extension with this restriction. In detail, one
+can localize first to ordinary simple summands on the open
+by the maximal-submodule argument of (P2), now using global
+generators on a quasi-affine set. For a simple open summand
+choose a nonzero section and its cyclic extension inside
+the direct image. Every nonzero submodule restricts onto
+the summand. For the rank argument one can use this cyclic
+module directly, as follows.
+
+On the full frame locus an ordinary submodule is stable
+under the connected domain group by its differential and
+local finiteness. The product with the free frame group on
+each pivot descends such a submodule to the base by transport
+(DL3). Thus with all component actions the pullback is
+equivariantly simple. Each of its ordinary simple summands
+attains the same symbol rank by translation. In the cyclic
+extension of one summand any nonzero vector generates on
+the open. If all maximal derivative minors act locally
+nilpotently on this vector, their powers kill it. Their
+leading symbols then vanish on the support of the cyclic
+order filtration restricted to the open, a contradiction.
+More generally every nonzero submodule of this extension
+has the same full rank test. For using ordinary simplicity
+in RC2 one may also take a simple submodule of the extension.
+Here are details ensuring existence.
+
+The extension has a good Bernstein filtration (positions
+and derivatives of degree one) with support in the zero
+moment equations for the triangular group and domain group.
+Use a finite stable generating span, possible also for the
+connected symmetry of the chosen summand. These equations
+say the covector kills the orbit tangent. There are finitely
+many matrix orbits by the same argument as for subspaces,
+adding the dimension of the kernel. The support dimension
+is thus at most the dimension $a$ of the matrix space.
+Every nonzero Weyl subquotient has growth degree at least
+$a$. Indeed a nonzero operator of degree at most $j$ can
+be reduced to a nonzero constant by at most $j$ commutators
+with coordinates and derivatives, by taking the partials
+of a highest PBW monomial. Hence its action on words of
+length at most $j$ on a nonzero generator cannot vanish.
+The space of operators through degree $j$ of growth degree
+$2a$ injects into maps from this window to the window of
+size $2j$. This gives the bound. The additive coefficients
+in degree $a$ are positive multiples of $1/a!$ by the
+leading monomial argument of the polynomial chapter.
+Length is therefore finite. The sum of the translates of
+an ordinary simple submodule gives the needed equivariant
+extension, retaining both full ranks. No section supported
+on the complement occurs inside the open direct image.
+
+In the dual frame the upper triangular order is the reverse
+of (P3). The position counts in a block are those of the
+second slot, because the split annihilator is dual to the
+quotient. Put $a_0$ equal to the number of its columns
+in blocks \emph{before} the chosen one in (P3), and $a'_0$
+equal to the corresponding size in the first slot.
+For an outside general linear block of second count $b_0$
+we need
+\[
+                       a_0+b_0\le a'_0 .                    \tag{P4}
+\]
+For the central isometry block we will only need the case
+when the indicated image is nondegenerate, of dimension
+$b_0$. Then
+\[
+                  a_0+b_0\le a'_0+\delta,\qquad
+ \delta=0\ \text{in alternating type},\quad
+ \delta=1\ \text{in symmetric type}.                         \tag{P5}
+\]
+Equality with the extra one requires both nondegenerate
+parts to be nonzero and prescribes the sum of their two
+determinant bits modulo two.
+
+We spell out the use of RC2--RC5 with the extra block in
+(P3). In dual order let $F$ consist of the blocks after
+the tested block and $P$ of the rest. The ranks of
+$\operatorname{pr}_F X_1$ and $Y_1|_P$ are $a_0$ and $d$.
+The commuting tests in RC2 give $r-d\le a'_0$. Indeed
+after exchanging the $P$ variables the shear fields become
+the product of these two matrices, zero on support by
+local nilpotence. The two rank opens meet on an ordinary
+simple support. Freeze the second matrix by its orbit
+transport and take the normal kernel in the columns killed
+by the product. On the remaining $r-d$ columns the two
+ranks are $a_0$ and $r-d$ by the full reverse test modulo
+the frozen image. MR1 gives their sum at most
+$\dim F=a_0+a'_0$. The only strong general linear action
+required for MR1 is on those free columns, with the
+integral normal determinant removed. The extra graph
+block has finite orbits on images and frames as above.
+Its stabilizers have connected linear factors (including
+the common group on the graph), a unitriangular kernel
+and at most the already indicated covers. Frames are
+obtained by choosing bases of the two intersections, the
+graph and their complements on minors. These are the
+transport and finite component properties used by RC2.
+A sheet or determinant shift on the row group changes no
+shear and no free column action. One may work on an
+ordinary summand in these transports. The omitted connected
+shears preserve submodules by their integrated Lie actions,
+as in RC3.
+
+To bound $d$ above, freeze the position in $F$ instead.
+RC3 removes its $a_0$ lifted columns by translations.
+In the remaining $r-a_0$ columns, RC4 writes the dependent
+columns as combinations of a $b_0$-frame plus earlier rows.
+Modulo the auxiliary normal derivatives its column shear
+leaves at most $r-a_0-b_0$ unrestricted derivative columns.
+The other columns test just derivatives on the chosen frame.
+This is the calculation before taking the derivative quotient
+in RC5. The earlier rows may have an arbitrary transported
+coefficient vector and the free shear variables use the
+constant vector. Hence it uses no rank assertion for the
+two-eigenspace graph. For an outside block the frame orbit
+has connected stabilizer and the local vector is constant
+after the shifts. In detail its independent frame group
+is the domain $\mathrm{GL}_{b_0}$ with ordinary action,
+and the row stabilizer on the unused complement acts
+trivially after normal division and removal of the outer
+character. The row group cover here splits after the
+shift: a paired outside $U$ factor acts on the two
+$L$ eigenspaces in paired slots with cancelling determinants
+in the sheet, and the two slots together contribute twice
+the outer trace when the partner is included. For a
+$C$ pair the two determinants are inverse. Equivalently
+the lifted outside frame and its matching domain changes
+have the ordinary character fixed by their differential,
+since the full paired factors in FO4 are connected and
+their powers integral. Thus the constant vector on the
+frame is available. For an alternating nondegenerate block
+the frame orbit is open with connected symplectic stabilizer,
+giving the same zero derivative bound. In the symmetric
+case RG4 on the open nondegenerate frame gives at most
+one derivative column, and zero when the two bits agree
+or either part is absent. These statements use local
+vectors with the prescribed equations on the pivot, so
+clearing denominators and RG1 suffice. It follows that
+$d\le r-a_0-b_0+\delta$, as required.
+
+For the bit assertion use the two orthogonal factors on
+the nondegenerate image and complement in the split
+refinement. Their lifts act on the same two slots as in
+FO4. The normal determinants for successive cuts multiply
+by the tangent exact sequence. The frame variables are
+free, and the linearizing character of the quotient frame
+is a fixed determinant power. The common sheet on $C$
+is removed in both readings by the same total square
+root of FO4. Thus restriction to a reflection in either
+positive slot reads its original bit plus a fixed offset
+depending on the dimensions and the chosen frame twist,
+independent of both bits. More explicitly, in comparing
+two assignments on the same table all the indicated
+determinants and root factors cancel, and the ratios on
+the two reflections are precisely the changes of the
+two separate signs. The test of opposite frame bits
+therefore determines the second original sign given the
+first. This ratio form suffices for a count and avoids
+any convention for choosing a square root on a reflection.
+
+\section{Eliminating the unwanted slots}
+
+For $j<i$, (P4) says
+\[
+                  \sum_{v\le j} u_{i+1,v}
+                        \le\sum_{v<j}u_{iv}.
+\]
+Induction on $j$ makes $u_{i+1,j}=0$ whenever $j<i$.
+Indeed the right side starts empty, and for each earlier
+$v$ the distance $i-v$ is at least two. Symmetry now leaves
+only $l_i=u_{i,i+1}$ and its transpose. Put $l_0=l_s=0$.
+For $i+2\le s$ apply (P4) to the outside block $i+2$.
+This gives $l_i+l_{i+1}\le l_{i-1}+l_i$, so all the even
+$l_i$ are zero. The inequalities also hold for a missing
+outside block. For such a block the two counts are zero
+and one uses just $r-d\le a'_0$ with $d\le r-a_0$ from
+the removed translation columns of RC3. In particular no
+claim about the derivative of the central graph was used.
+
+We next show $a_{ij}=0$ for $i<j$. If not, choose the first
+row $i$ with such a slot and then the first such $j$ in it.
+Project the dense flag to the prefix ending just before $j$.
+In the prefix plane $E_{j-1}$ the excess radical of FO1
+has a first nonzero slot at $i$. To see this use the split
+model for the full flag. A $U$ slot whose partner has entered
+is common to the plane and its translate. An unpaired one
+can occur only at $j-1$ by the preceding paragraph. A $C$
+slot contributes to the excess exactly when its mate has
+not yet entered. These assertions follow by pairing the split
+basis with the translates of the prefix, and the summands
+are independent. Choose a vector $v$ from the specified
+$a_{ij}$ slot. The line $\ell$ of $Lv$ in
+$E_{j-1}^\perp/E_{j-1}$ is thus the line of a first excess
+vector. It is isotropic. The next plane $E_j/E_{j-1}$
+pairs nontrivially with it.
+
+Forget first everything after $j$, putting the remaining
+quotient in the coefficient algebra, then forget the $j$-th
+step. By FR2--FR3 these projections carry the dense orbit
+to the corresponding dense orbits. By FR4 the resulting
+relative simple on the $k_j$-plane space has nonzero sections.
+Its sections meet the relative mixed top by PH3, since
+the prefix stabilizer supplies the triangular algebra on
+the excess and the compact algebra on the remaining space.
+By FL4 its symbols meet that top. The line radical of (P1)
+acts by the lifts in FO3. More explicitly the maps into
+the full translated excess and its skew corner lift by
+adding their $L$-conjugates, and the maps from the other
+excess vectors into $\ell$ lift by the matching change
+on their original vectors. For the subgroup preserving
+$\ell$ and acting trivially on the subsequent line
+quotient these formulas give a lift of the line radical:
+in the larger radical take the blocks with image in
+$\ell$ or corner with one leg in $\ell$, and take the
+strict maps into $\ell$ in the linear block. Their lifted
+brackets have the prescribed residual blocks. Any extra
+kernel acts trivially since it is unipotent, has zero
+traces and zero residual derivative after base normal
+division. Equivalently take the subgroup generated by
+these upper unipotent matrices. In the split basis they
+are unitriangular in an order putting the selected pair
+first in the isotropic part and last in its dual. Its
+kernel has the same property, and the finite exponential
+and logarithm give descent of the action. All traces in
+FO2 vanish on these lifts. Use root one along the unipotent
+group in the genuine case. Thus (P1) applies since $k_j$
+is the largest remaining height, ties allowed. It contradicts
+the nonzero pairing at the specified point. This proves the
+diagonality of $a$.
+
+\section{Counting runs including their endpoints}
+
+The remaining data obey
+\[
+   k_i=l_{i-1}+t_i+l_i,\qquad
+   k_{i+1}\le l_{i-1}+l_i+\delta .                           \tag{P6}
+\]
+For the inequality apply (P5) to the central isometry
+block. The preceding counts in (P3) are now precisely
+the $U$ counts, and the second frame there is nondegenerate
+since $a_{i,i+1}=0$. If the central block is empty use
+the cut inequality as for (P4). In symmetric type equality
+with $\delta=1$ requires $t_i,t_{i+1}>0$ and fixes the
+relative bit. This test can be used during a left-to-right
+count. The offset from the quotient-frame determinant
+on a reflection depends only on which of the two slots
+contains it and on $n/2$. Indeed the normal factors already
+cancelled in the frame comparison, outer characters on
+$T$ see only the determinant of the reflection and the
+same total sheet was removed. In particular it does not
+use any later bit or any later table entry.
+
+In alternating type (P6) at odd $i$ forces $l_i=k_{i+1}$
+and $t_{i+1}=0$. This determines every entry, with no
+bits. The $k_i$ are even so every $l_i$ is even. Thus
+in $D^*$ at zero residual dimension the intersection
+dimension in FO4 is even. Only the real flag component
+can occur.
+
+In symmetric type every even position $j$ has $t_j=0$
+or $1$, by (P6) for $j-1$. This choice determines
+$l_{j-1}=k_j-t_j$. At an odd position $i$ with a successor
+one has $t_i=k_i-k_{i+1}+t_{i+1}$, and at a final odd
+position $t_i=k_i$. A positive even position has its
+bit forced by its preceding odd bit. If its height equals
+the next odd height it also forces that next odd position
+to be positive with a determined bit, by (P6) at the
+even cut. In particular, in a run of equal heights each
+whole odd-even pair has both positions zero or both positive.
+After the first positive pair every subsequent pair in
+that run is positive with determined signs.
+
+For a run of length $m$ starting odd, write $m=2q$ or
+$2q+1$. The first positive pair can be any of $q$,
+giving at most two choices of its first bit and no
+further choices in the run. A trailing odd slot after
+these pairs, if present, is positive since the next
+height drops or the list ends. If no pair was positive,
+there is one possibility for an even run and at most two
+for an odd run. This gives $m+1$ in either case. For a
+run starting even, the preceding height was strictly
+larger. The preceding odd bit exists and has already
+been chosen, independently of the value to be assigned
+to this even slot. If this even slot is positive there
+is at most one continuation of the run. If zero, apply
+the odd-start calculation to the remaining $m-1$ slots,
+giving at most $m$ continuations, including one for zero
+remaining slots. This proves the product bound. Other
+inequalities can only reduce it.
+
+By FO4 and FL5 each datum recovers at most one pair simple.
+For the determinant-one group with residual space a
+reflection on it removes orientation ambiguity. Without
+residual space fix the flag component by FC3, or take both
+together for the full orthogonal action. In the starred
+case the preceding parity test applies. The eigen dimensions
+must allow removal of $\sum_i k_i$ from both sides in the
+signature cases, and the remaining alternating dimensions
+must be even. Conversely the real plane construction in
+FS2 on the total dimension with a real subflag of the
+given sizes gives exactly those relevance conditions.
+Use a quaternionic subflag of sizes $k_i/2$ where required.
+At a split maximal plane use the orientation specified by
+the central character, available by reflection in type $D$.
+This proves emptiness for an impossible signature or
+component. The empty list has one table and induction
+is the identity. For any relevant list, summing the
+upper bound over the actual good simples gives at most
+the number of linear inputs times the number of good
+simples by RL1--RL3 and LR2. This count places no
+irreducibility assumption on an induction.
+
+\section{Entirely bad induction and the remaining mixed implication}
+
+We apply the bound to C-9.3. In the four cases of F6 the
+good datum is unique. This includes the special negative
+line in type $B$, the trivial group at zero and the
+specified genuine character at metaplectic rank zero.
+For each linear input take the scalar flag induction of
+F2. Its pair module is killed by the required greatest
+ideal. Indeed the compact picture is the restriction of
+the differential action of FL1 to the open real flag
+orbit in compact frames, as in FS2. The kernel of the
+global operator map therefore kills the induction. That
+kernel is the greatest ideal by FR1, selecting the required
+central summand by FC2--FC3. The compact model and F4 give
+finite length and the specified orientation. This checks
+membership for every factor, including possible additional
+factors of the induction.
+
+Use the collection of exterior compact types of F6,
+including the common twist in type $M$, and the singleton
+trivial test in $D^*$. In the orthogonal cases use the
+projection onto the first factor. The other factor has
+positive dimension for positive rank and realizes either
+determinant, so this projection is onto. Sign changes
+separate the coordinate wedges and permutations are
+transitive at fixed degree, proving irreducibility.
+The same restriction proves it for the unitary factor
+before the sheet twist. For any input exactly one type
+in this entire collection occurs, once. Indeed on the
+compact block subgroup each signed block must contribute
+all its coordinates and each unsigned block none, by the
+independent diagonal sign changes. The resulting wedge
+transforms by the required characters, and compact
+reciprocity gives the assertion. In the starred case the
+constant line gives the same multiplicity by transitivity.
+
+Exactness on compact types now selects a simple factor
+for each input. These selected factors are distinct.
+Different exterior degrees cannot give the same factor,
+by the total multiplicity just proved. At a fixed degree
+FT1--FT4 recover every signed row multiplicity from the
+marked even moments. In particular equal heights give a
+count of signed copies, with no ordering ambiguity by RL1.
+For the singleton there is nothing to separate. Thus the
+upper bound is attained and every simple has one of the
+tested types. Any additional factor in any induction,
+including a repeated copy, would contribute at least one
+more to its total tested multiplicity, a contradiction.
+This proves simplicity and bijectivity on pairs. The
+smooth modules of F2 and C8 give the smooth conclusion
+by AS3 and AS6, since a smooth target has one of these
+simple pair modules. All signed terms of F6 remain in the
+one representation for that input, as required by C07.
+No single-orbit wavefront assertion was used.
+
+For clarity, one sufficient remaining comparison for general
+mixed induction can now be stated just on classes. Write
+$\lambda=(\lambda_b,\lambda_g)$ and choose the relevant
+parabolics and sectors in (9.5). Suppose a map on these
+classes sends the products of the just obtained bad simples
+and the good simples to distinct simple classes, and on
+each such product satisfies
+\[
+  \phi_\lambda\bigl([\operatorname{Ind}_{P_b}^{G_b}\pi']
+                      \otimes[\pi_g]\bigr)
+       =[\operatorname{Ind}_{P}^{G}(\pi'\otimes\pi_g)] .     \tag{P7}
+\]
+Then every induction on the right has length one, because
+simple classes freely generate the finite length group and
+composition multiplicities are nonnegative. Its ideal is
+the required one by the same operator argument with the
+good quotient retained in FL1, using F2 for stages.
+Injectivity on products and the upper bound now force
+surjectivity. This uses only the indicated part of
+C-6.16 and C-9.4. It does not require C-8.7. In passing
+to smooth realizations use FS3 for the special residual
+group and C8, AS3 and AS6 for the induction. The formula
+for the strong and weak cycles is then F5 and LA6--LA7
+on the actual input. The upper count alone does not
+supply (P7) or the distinct simple images. For a single
+bad pair the open-orbit argument FS1--FS3 proves the
+bijection independently of this comparison.
