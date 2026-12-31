@@ -12061,3 +12061,14 @@ vacuum coordinate and its inverse.
   \leanok
   Expand the induction map on the basis of signed points. A nonzero coefficient has a nonzero summand at a point in the support. Represent that point by a permitted source using the width bound, evenness and the common columns. The basis coefficient is nonzero, so a permitted choice has the required output point. This argument applies to integer coefficients of either sign.
 \end{proof}
+
+\begin{lemma}[Vanishing of the table coefficient at a failed split test]
+  \label{lem:levi_pencil_induced_coefficient}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_induced_kernel, BMSZ.Theory.LeviExtension.Effective.pencil_induced_test, BMSZ.Theory.LeviExtension.Effective.pencil_induced_coefficient}
+  \leanok
+  When the exceptional split implication fails, the label count is zero. Every cycle supported over the given permitted source columns and signature has induced coefficient zero at this point.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If the split implication fails, the indicator must be true and the target pair is different from the split pair. The scalar graph cardinality in the positive length theorem is thus zero. A nonzero coefficient in the combinatorial induction map would give a permitted term with the same input columns. Any such term satisfies the split implication. Equality of columns transports the position and exceptional test, giving a contradiction.
+\end{proof}
