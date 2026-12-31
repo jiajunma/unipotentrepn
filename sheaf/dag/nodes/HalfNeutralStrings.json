@@ -1,0 +1,62 @@
+{
+  "id": "HalfNeutralStrings",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/trace.md",
+  "statement": "Each dual row of size l contributes the string (l−1)/2 through (1−l)/2 with step −1. In the skew Cartans keep the positive values and half the zeros rounded down, retaining the possible final sign.",
+  "stmt_deps": [
+    "HalfNeutralParameter"
+  ],
+  "proof_deps": [
+    "ACZ2",
+    "ACG1",
+    "JosephFiniteModules",
+    "ClassicalIdentityGroup",
+    "ACFA1"
+  ],
+  "bmsz": {
+    "scope": "All classical half-neutral parameters of JAMS 4.6, 10.8 and Counting v4 §§2.3–2.6. Ordinary and metaplectic, mixed and linear, arbitrary ties, both extensions in type D, empty cases.",
+    "issue": 385,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/trace.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/trace.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "On a length $l$ chain with nilpotent $T$ set\n$H T^j v=(2j-l+1)T^jv$ and\n$F T^jv=j(l-j)T^{j-1}v$, using zero at $j=0$.\nSubtraction gives $[T,F]=H$, $[H,T]=2T$ and\n$[H,F]=-2F$, including the endpoints. In a skew model\nopposite indices for $H$ pair with opposite weights. For\n$F$ the only possible nonzero sum in the skew identity\noccurs at indices adding to $l$ and the coefficients agree\nwhile the chain signs are opposite. Hence these operators\nbelong to the indicated algebra. This is the neutral element\non the actual dual defining module. Any other triple with this\nnilpotent gives the same strings by decomposition into\nfinite-dimensional $\\mathfrak{sl}_2$-modules. Indeed in a\nsimple module start with a highest vector of weight $a$.\nThe relation $T F^jv=j(a-j+1)F^{j-1}v$ forces $a$ to\nbe the last nonzero exponent, yielding one chain. Finite\ncomplete reducibility gives the multiset on the whole module.",
+      "uses": [
+        "ACZ2",
+        "ACG1",
+        "JosephFiniteModules",
+        "ClassicalIdentityGroup",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Read $H/2$ in the coordinates of Z2. On a linear group use\nthe entire string. On the skew groups take the positives\nand half of the remaining zeros rounded down. A basis for\nopposite nonzero eigenspaces can be chosen in dual pairs by\nnondegeneracy, with a Witt basis on the zero space. In even\northogonal type a basis change in the other component acts\nby an odd sign reversal. Both choices in the absence of\nzeros must be kept. Thus the interpolation parameter on the\nactual Cartan is exactly the list in L3. This explains the\ntwo kinds of exponents (integral or half-odd-integral) and the\nuse of the genuine phase on the symplectic representation\nalgebra for $M$.",
+      "uses": [
+        "ACZ2",
+        "ACG1",
+        "JosephFiniteModules",
+        "ClassicalIdentityGroup",
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

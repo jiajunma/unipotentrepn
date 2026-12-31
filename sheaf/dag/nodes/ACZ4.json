@@ -1,0 +1,56 @@
+{
+  "id": "ACZ4",
+  "kind": "statement",
+  "source": "AC companion trace.md#z4-singular-rows-and-an-optional-center-check, Z4",
+  "statement": "The quotient alternant specializes to the stated confluent determinant formulas for half-neutral lists, with distinct derivative orders for repeats, the required zero rows and both relative signs in type D.",
+  "stmt_deps": [
+    "ClassicalCentralData"
+  ],
+  "proof_deps": [
+    "ACZ3",
+    "ACZ2",
+    "ACFA1"
+  ],
+  "bmsz": {
+    "scope": "Complex matrix Lie algebras gl, so and sp with trace coordinates, indicated covers acting through their matrices. Use χλ on the Verma highest line λ−ρ.",
+    "issue": 382,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/trace.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/trace.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For distinct complex numbers $a_i$ let $\\Delta_A(a)=\\prod_{i<j}(a_i-a_j)$. In the following formulas fixed nonzero constants and row ordering signs can be recorded from Z3. We need only their nonvanishing and, in the last case, one common multiplier for both determinants.\n\n| Type | Numerator $A_\\nu$ up to a fixed nonzero factor | $\\Delta(\\nu)$ up to a fixed nonzero factor |\n|---|---|---|\n| $A$ | $\\det(e^{\\nu_i h_j})$ | $\\Delta_A(\\nu)$ |\n| $B,C$ | $\\det(\\sinh(\\nu_i h_j))$ | $\\Delta_A(\\nu^2)\\prod_i\\nu_i$ |\n| $D$, $r>0$ | $\\det(\\cosh(\\nu_i h_j))+\\det(\\sinh(\\nu_i h_j))$ | $\\Delta_A(\\nu^2)$ |\n\nHere $\\nu^2$ means the list of squares. Expand independent signs in the alternating sum. In $D$ the even-sign projector is half the sum of the trivial and the product-of-signs characters, giving the plus sign. An odd reversal of a parameter sign changes the relative sign in $D$. The rank-zero numerator is one.",
+      "uses": [
+        "ACZ3",
+        "ACZ2",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take the nonnegative half-neutral list in the skew cases, using a single parameter sign reversal as needed in $D$. For a repeated positive value $r_0$ of multiplicity $b$ replace its rows by the derivatives of orders $k=0,\\ldots,b-1$ in the parameter. They are of the form $h_j^k$ times the original function or its parity switch. The same rule applies at every distinct value in type A. At $z$ zero entries in $B,C$ use rows $h_j^{2k+1}$, $0\\le k<z$. At $z>0$ zeros in $D$ only the cosh determinant remains, with rows $h_j^{2k}$. To prove this, expand each row at its common value. The first possible nonzero alternating coefficient uses distinct successive Taylor orders. Their coefficient determinant is a Vandermonde in the parameter differences, which cancels the within-block factor of the denominator, up to a nonzero factor at a nonzero common magnitude. At zero expand in $\\nu_i^2$, first dividing the odd rows by $\\nu_i$ in $B,C$. For the odd determinant in $D$ this last factor remains in the numerator and vanishes at any zero. Cross-block denominators are units. Equivalently one can approach each block along distinct linear increments multiplied by a common indeterminate and take the constant term of the divided identity. The factorials and the extra powers of $2r_0$ at nonzero entries only rescale by nonzero constants. These calculations turn the right side of (Z3) into an actual exponential polynomial with polynomial coefficients in $h$.",
+      "uses": [
+        "ACZ3",
+        "ACZ2",
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

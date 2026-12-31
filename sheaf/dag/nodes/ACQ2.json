@@ -1,0 +1,59 @@
+{
+  "id": "ACQ2",
+  "kind": "statement",
+  "source": "AC companion shift.md#q2-a-chart-with-no-logarithms-in-the-operators, Q2",
+  "statement": "The conjugation chart at regular h has invertible differential. The pulled right-letter equations on Φ₁ use only rational frame coefficients and exponential variables, with no free h in the vector fields.",
+  "stmt_deps": [
+    "ClassicalCentralData"
+  ],
+  "proof_deps": [
+    "ACQ1",
+    "ACZ2",
+    "ACZ3",
+    "ACZ4"
+  ],
+  "bmsz": {
+    "scope": "Complex matrix Lie algebras gl, so and sp with trace coordinates, indicated covers acting through their matrices. Use χλ on the Verma highest line λ−ρ. Work with either a proper ideal over the full character or a proper matrix-stable ideal over its invariant restriction. Half-integral λ for the exponential shifts.",
+    "issue": 383,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/shift.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/shift.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $\\mathfrak q$ be the sum of all the root spaces from Z2. For $b\\in\\mathfrak q$ set\n$$\n k=(1+b/2)(1-b/2)^{-1},\\qquad z=k h k^{-1}.\n$$\nUse open conditions on $b$ for which $k$ is defined and invertible and\n$$\n B_b:\\dot b\\longmapsto\n       \\operatorname{pr}_{\\mathfrak q}(k^{-1}\\dot k)\n$$\nis invertible. This holds at $b=0$ since $B_0=1$. For the general linear algebra impose both matrix invertibilities. All coefficients are rational in $b$. At regular $h$ this map $(b,h)\\mapsto z$ has invertible differential, since in the diagonal frame\n$$\n k^{-1}\\dot z k=\\dot h+[k^{-1}\\dot k,h].\n$$\n\nThe pullback of $\\Phi_1$ to this chart is independent of $b$ by invariance of each homogeneous coefficient, hence is the series of Z3. In that formula use the singular determinant convention. The pullback of the field $R_Y$ has the following simple coefficients. Put $Y'=k^{-1}Yk$, write its diagonal part as $Y'_0$ and use subscripts $\\alpha$ for root components. Then\n$$\n \\dot h=Y'_0,\\qquad\n (B_b\\dot b)_\\alpha=\\frac{Y'_\\alpha}{e^{-\\alpha(h)}-1}.\n \\tag{Q}\n$$\nIndeed applying $T_z$ to the preceding tangent formula gives $\\dot h$ on the diagonal and $(e^{-\\alpha(h)}-1)(k^{-1}\\dot k)_\\alpha$ in each root space. In (Q) no free occurrence of the coordinate $h$ remains in the vector coefficients. This matters for the next step.",
+      "uses": [
+        "ACQ1",
+        "ACZ2",
+        "ACZ3",
+        "ACZ4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "These computations are valid over $\\mathbf C(b)[[h]]$ with the nonzero root denominators inverted after taking the indicated series. Substituting $k h k^{-1}$ for $z$ is defined in every homogeneous degree. Differentiate first for a polynomial in $z$, then apply the chain rule to each degree and multiply by common denominators. Only finitely many coefficients affect any fixed degree of a word of fixed length. Thus each differential equation of Q1 holds in this localization.",
+      "uses": [
+        "ACQ1",
+        "ACZ2",
+        "ACZ3",
+        "ACZ4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "ACQ1",
+  "kind": "statement",
+  "source": "AC companion shift.md#q1-right-multiplication-in-exponential-coordinates, Q1",
+  "statement": "The right-letter equations for Φ₁=τλ(exp z) are the ordered differential equations given by T_z⁻¹. Every word expression of a member of J kills it.",
+  "stmt_deps": [
+    "ClassicalCentralData"
+  ],
+  "proof_deps": [
+    "ACZ1",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "scope": "Complex matrix Lie algebras gl, so and sp with trace coordinates, indicated covers acting through their matrices. Use χλ on the Verma highest line λ−ρ. Work with either a proper ideal over the full character or a proper matrix-stable ideal over its invariant restriction. Half-integral λ for the exponential shifts.",
+    "issue": 383,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/shift.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/shift.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For $a\\in U$ define\n$$\n \\Phi_a(z)=\\tau_\\lambda(\\exp(z)a).\n$$\nHere $z=\\sum z_i Y_i$ uses a fixed basis in the enveloping algebra, and each coefficient involves just a finite word sum. Put\n$$\n T_z=\\frac{1-\\exp(-\\operatorname{ad}z)}{\\operatorname{ad}z}\n   =\\sum_{j\\ge0}\\frac{(-\\operatorname{ad}z)^j}{(j+1)!}.\n$$\nThe constant term is the identity. Differentiating the exponential in direction $H$ gives $\\exp(z)T_z H$. To check this, use the formal parameter $u$ and differentiate $\\exp(-uz)\\partial_H\\exp(uz)$ with respect to $u$. The result is $\\exp(-uz)H\\exp(uz)=\\exp(-u\\operatorname{ad}z)H$, by the commutator recurrence. Integrating the polynomial coefficient of each $z$-degree from zero to one proves the formula, with $\\partial_H$ differentiating in $z$.\n\nLet $R_Y$ be the vector field with coefficient vector $T_z^{-1}Y$. Thus\n$$\n R_Y\\Phi_a=\\Phi_{Ya}.\n$$\nFor an ordered word use the product of the fields in the displayed order, with the rightmost acting first. Then $R_{Y_1}\\cdots R_{Y_l}\\Phi_1=\\Phi_{Y_1\\cdots Y_l}$. A linear combination representing an element of $J$ gives zero by (Z), because the ideal is two-sided. It suffices to work with any chosen word expressions for elements of $J$.",
+      "uses": [
+        "ACZ1",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

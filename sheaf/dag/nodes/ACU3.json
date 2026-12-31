@@ -1,0 +1,47 @@
+{
+  "id": "ACU3",
+  "kind": "statement",
+  "source": "AC companion euler.md#u3-two-actions-on-the-last-layer, U3",
+  "statement": "For the invariant vector of U1, d≤dim O/2. Equality forces a reduced cyclic polynomial module along this open orbit.",
+  "stmt_deps": [
+    "AffineEulerData"
+  ],
+  "proof_deps": [
+    "ACU1",
+    "ACU2",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "scope": "Complex classical matrix algebras with an invariant nondegenerate trace, affine Weyl algebra with coefficients on the left, and nilpotent polynomial support.",
+    "issue": 384,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/euler.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/euler.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "The field $D$ preserves $\\mathfrak m$ and acts on $T/\\mathfrak mT$. This last space is a quotient of the $k$-fold tensor power of $J/\\mathfrak mJ$ by multiplication on $v$, with the zeroth power interpreted as $\\mathbf C$. By the product rule its possible eigenvalues are\n$$\n d-m+\\mu,\\qquad\n \\mu\\text{ a sum of }k\\text{ conormal weights}.\n$$\nIn particular $\\mu\\ge0$, strictly so when $k>0$.\n\nCompute the same action in a local frame. Choose conjugation fields $L_{B_i}$ giving a basis of the tangent space at $x$ and constant fields $N_j$ in complementary directions. The determinant at $x$ is a unit, so locally\n$$\n D=\\sum_i a_i L_{B_i}+\\sum_j b_j N_j\n$$\nwith all coefficients in $\\mathfrak m$. On the orbit $D$ is tangent and the $L_{B_i}$ still span its tangent on this chart, so $b_j\\in J$. For $u\\in T$, $a_i L_{B_i}u\\in\\mathfrak m T$, while\n$$\n b_j N_j u=N_j(b_j u)-(N_j b_j)u=-(N_j b_j)u\n$$\nbecause $JT=0$. Thus the endomorphism on the nonzero fibre is scalar, with value $-\\sum_j (N_j b_j)(x)$. Differentiating the frame expression at $x$ shows this is minus the trace of $A$ on the normal space. The derivatives of the frame vectors have zero coefficients there, and terms in the tangent directions vanish in the normal quotient. U2 gives\n$$\n d-m+\\mu=-m+\\tfrac12\\dim\\mathcal O .\n$$\nThis proves (U), also at $x=0$. In the equality case $k=0$, so the cyclic polynomial module is reduced along this orbit.",
+      "uses": [
+        "ACU1",
+        "ACU2",
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

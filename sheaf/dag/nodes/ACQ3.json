@@ -1,0 +1,53 @@
+{
+  "id": "ACQ3",
+  "kind": "statement",
+  "source": "AC companion shift.md#q3-algebraic-shifts-and-phases, Q3",
+  "statement": "The half-integral exponential coefficient field embeds differentially in the formal fraction field. Independent translations of the polynomial variables and root-trivial phases preserve every pulled equation.",
+  "stmt_deps": [
+    "ClassicalCentralData"
+  ],
+  "proof_deps": [
+    "ACQ2",
+    "ACZ4"
+  ],
+  "bmsz": {
+    "scope": "Complex matrix Lie algebras gl, so and sp with trace coordinates, indicated covers acting through their matrices. Use χλ on the Verma highest line λ−ρ. Work with either a proper ideal over the full character or a proper matrix-stable ideal over its invariant restriction. Half-integral λ for the exponential shifts.",
+    "issue": 383,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/shift.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/shift.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Introduce independent invertible variables $q_i$ in place of $e^{h_i/2}$. For a vector $\\beta$ with half-integral entries write $q^{2\\beta}=\\prod_i q_i^{2\\beta_i}$. Use $\\partial_{h_i}q_j=\\delta_{ij}q_j/2$. The fraction field of the Laurent polynomial algebra in $q$ and polynomial algebra in $h$ over $\\mathbf C(b)$ embeds in the fraction field of the formal series by the exponential substitution. Indeed distinct exponentials $e^{\\langle\\beta,h\\rangle}$ are independent over polynomials in $h$. For a finite relation choose a constant direction $u$ with distinct $\\beta(u)$ by avoiding finitely many hyperplanes. To isolate one frequency, apply\n$$\n \\prod_{\\gamma\\ne\\beta}(\\partial_u-\\gamma(u))^{L+1}\n$$\nwhere $L$ bounds the polynomial degrees. All other terms vanish. On the remaining polynomial each factor acts, after removing its exponential, by a nonzero constant plus a nilpotent derivative, hence invertibly. This proves the injection as well as compatibility with the derivations. The same proof works with no roots or no variables.",
+      "uses": [
+        "ACQ2",
+        "ACZ4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By Z4 the pulled back $\\Phi_1$ is an element $F(h,q)$ of this fraction field. Equations (Q) and their word consequences belong to the field too. By the injection they hold there as identities. For any constants $a_i\\in\\mathbf C$ and $\\xi_i\\ne0$ satisfying\n$$\n \\xi^{2\\alpha}=1\\qquad(\\text{every root }\\alpha),\n$$\nthe substitution\n$$\n h_i\\mapsto h_i+a_i,\\qquad q_i\\mapsto \\xi_i q_i\n \\tag{Q'}\n$$\nis an automorphism commuting with the derivations and fixing all coefficients of (Q). Consequently $F(h+a,\\xi q)$ satisfies exactly the same equations. The translations $a_i$ and phases $\\xi_i$ are **independent**. This is why no contour choice is needed. The allowed phases include arbitrary signs in all types. In type $C$ they also include arbitrary choices $\\xi_i=\\pm i$ simultaneously, since the roots are $e_i\\pm e_j,2e_i$ and their negatives.",
+      "uses": [
+        "ACQ2",
+        "ACZ4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

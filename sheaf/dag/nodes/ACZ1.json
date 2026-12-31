@@ -1,0 +1,79 @@
+{
+  "id": "ACZ1",
+  "kind": "statement",
+  "source": "AC companion trace.md#z1-central-projection-and-the-correct-ideal, Z1",
+  "statement": "Projection to the center along the linear commutator span preserves every two-sided ideal. Its evaluation τλ is a normalized polynomial trace vanishing under (Z) and both greatest ideals exist.",
+  "stmt_deps": [
+    "ClassicalCentralData"
+  ],
+  "proof_deps": [
+    "ACZ2",
+    "PBWFilteredBasis",
+    "ClassicalIdentityGroup",
+    "JosephVermaBasis"
+  ],
+  "bmsz": {
+    "scope": "Complex matrix Lie algebras gl, so and sp with trace coordinates, indicated covers acting through their matrices. Use χλ on the Verma highest line λ−ρ.",
+    "issue": 382,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/trace.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/trace.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $\\mathfrak g$ be $\\mathfrak{gl}_m$, $\\mathfrak{so}_m$ or $\\mathfrak{sp}_{2n}$ over $\\mathbf C$. Write $G$ for the full complex matrix group, $U$ for the enveloping algebra and $U_j$ for words of length at most $j$. Covers in the paper act on these algebras through the same matrices. We use the PBW identification of B2, which applies to the general linear algebra by the same matrix argument. For an infinitesimal parameter $\\lambda$ let $\\chi_\\lambda$ be the character of $Z(U)$ on the Verma highest line of weight $\\lambda-\\rho$. The upper triangular Borel and the coordinates of Z2 give the specified left ideal and kernel. The central action is scalar on that line by commutation with the Cartan and on the generated module by centrality.",
+      "uses": [
+        "ACZ2",
+        "PBWFilteredBasis",
+        "ClassicalIdentityGroup",
+        "JosephVermaBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "There is a canonical projection\n$$\n \\operatorname{pr}:U\\longrightarrow Z(U),\\qquad\n U=Z(U)\\oplus[\\mathfrak g,U],\n$$\nwhere the second summand is a **linear span**. In standard coordinates the matrix Lie algebra is closed under Hermitian adjoint. On tensor powers of its Hilbert–Schmidt space the adjoint of the diagonal commutator action of $Y$ is the action of $Y^\\dagger$. Transfer the inner product to $U_j$ by the orthogonal complement of the kernel of the word map from the finite direct sum of those powers. The same adjoint identity holds. Thus the orthogonal complement of the sum of images of all commutators is their common kernel, exactly $Z(U)\\cap U_j$. The two summands lie in the same respective summands at the next step. This proves the assertion and its compatibility with inclusions. Moreover the projection preserves **every two-sided ideal**, by applying the same calculation inside its invariant intersection with each $U_j$. It commutes with all group conjugations by uniqueness of the decomposition, and with multiplication by a central element since both summands are preserved. These arguments are also used in the project proof of the full-center assertion.",
+      "uses": [
+        "ACZ2",
+        "PBWFilteredBasis",
+        "ClassicalIdentityGroup",
+        "JosephVermaBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Set\n$$\n \\tau_\\lambda(u)=\\chi_\\lambda(\\operatorname{pr} u).\n$$\nIt is a trace with $\\tau_\\lambda(1)=1$. A letter can be moved from left to right modulo the commutator span and cyclically moving all letters gives $\\tau_\\lambda(ab)=\\tau_\\lambda(ba)$. Each value on a fixed word is polynomial in $\\lambda$. In PBW order discard all positive-root letters acting first on the highest vector and then all terms of lower weight. For a central word sum the result is substitution of $\\lambda-\\rho$ in its pure Cartan part. In particular the degree on $U_j$ is at most $j$.\n\nLet $Z_0=U^G$. Differentiation along the Lie algebra shows $Z_0\\subseteq Z(U)$. Every central element is fixed by the connected matrix group, by the path argument of U1 or P2. In the orthogonal case the remaining conjugation has order at most two on the center. For $J$ a proper two-sided ideal we have\n$$\n \\tau_\\lambda(J)=0\n \\quad\\text{if}\\quad\n \\begin{cases}\n J\\supseteq\\ker\\chi_\\lambda,\\quad\\text{or}\\\\\n J\\text{ is }G\\text{-stable and }J\\supseteq\\ker(\\chi_\\lambda|_{Z_0}).\n \\end{cases}\n \\tag{Z}\n$$\nIn the first case each $z\\in J\\cap Z(U)$ has value zero, since otherwise $1\\in J$. In the second, the same holds first on $Z_0$. If $\\gamma$ is the remaining involution, both $z+\\gamma z$ and $z\\gamma z$ are in $J\\cap Z_0$ for $z\\in J\\cap Z(U)$. Their values make $\\chi_\\lambda(z)$ and $\\chi_\\lambda(\\gamma z)$ two numbers of sum and product zero. Apply the ideal-preserving projection.",
+      "uses": [
+        "ACZ2",
+        "PBWFilteredBasis",
+        "ClassicalIdentityGroup",
+        "JosephVermaBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For completeness the sum of **all** ideals in either one of these classes is proper by (Z) and has the stated invariance when required. The first family is nonempty since the Verma annihilator is proper. Taking the intersection of its group translates supplies an ideal of the second family. Thus the sum gives the greatest proper ideal in either convention. This is the stable ideal of (2.2) for the second convention and the full-center maximal ideal for the first. It also explains why a trace made with just one extension of the invariant character can be used on the stable quotient, including a very even parameter. See #381 for the separate implementation.",
+      "uses": [
+        "ACZ2",
+        "PBWFilteredBasis",
+        "ClassicalIdentityGroup",
+        "JosephVermaBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

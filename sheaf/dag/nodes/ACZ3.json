@@ -1,0 +1,79 @@
+{
+  "id": "ACZ3",
+  "kind": "statement",
+  "source": "AC companion trace.md#z3-the-normalized-alternant-identity, Z3",
+  "statement": "At every complex λ the formal diagonal series of τλ times Aρ equals Δ(ρ) times the coefficientwise polynomial quotient Aν/Δ(ν) evaluated at λ, including singular and rootless parameters.",
+  "stmt_deps": [
+    "ClassicalCentralData"
+  ],
+  "proof_deps": [
+    "ACZ1",
+    "ACZ2",
+    "PBWFilteredBasis",
+    "JosephVermaBasis"
+  ],
+  "bmsz": {
+    "scope": "Complex matrix Lie algebras gl, so and sp with trace coordinates, indicated covers acting through their matrices. Use χλ on the Verma highest line λ−ρ.",
+    "issue": 382,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/trace.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/trace.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "We use the following notation for $h$ in the Cartan and $N$ the number of positive roots.\n$$\n A_\\nu(h)=\\sum_{w\\in W}\\det(w)e^{\\langle w\\nu,h\\rangle},\\qquad\n \\Delta(\\nu)=\\prod_{\\alpha>0}(\\alpha,\\nu).\n$$\nUse the usual coordinate inner product on the real parameter space, extended bilinearly. It is induced by the trace form in type A and by half the defining trace in the skew cases. Factors of $\\Delta$ are fixed only up to a common normalization which cancels in the quotient.\n\n**Finite character calculation.** Let $L$ be a test of Z2, and $M_\\nu$ the Verma of highest weight $\\nu-\\rho$. In formal weights the PBW character of $M_\\nu$ is $e^{\\nu-\\rho}\\prod_{\\alpha>0}(1-e^{-\\alpha})^{-1}$. The quadratic Casimir $\\sum Y_iY^i$ for dual bases of the Lie algebra is central by invariance. On a highest line it has scalar $(\\nu,\\nu)-(\\rho,\\rho)$. Indeed the Cartan part gives the square of $\\nu-\\rho$. Each pair of opposite roots contributes the bracket of dual vectors, giving in total $2(\\rho,\\nu-\\rho)$.",
+      "uses": [
+        "ACZ1",
+        "ACZ2",
+        "PBWFilteredBasis",
+        "JosephVermaBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the real parameters used in a finite test there are only finitely many possible highest parameters in subquotients of $M_\\lambda$. Each is in $\\lambda$ minus nonnegative sums of positive roots, on the sphere $(\\nu,\\nu)=(\\lambda,\\lambda)$ by the scalar action. This is a finite set since the roots have integer coordinates. Every nonzero subquotient has a highest vector. Select a weight of maximum value against an integral direction strictly positive on all positive roots. This maximum exists by the weight bound and discreteness of the values. Submodules and quotients split into weight spaces by interpolation on the finitely many weights in a vector. The sum of dimensions of the weight spaces at the finitely many candidate highest weights is finite by PBW and decreases for a strict passage to a submodule with nonzero quotient. It is additive, hence gives finite length. A simple highest weight factor is the unique simple quotient of its Verma, by the highest line argument. Its coefficient in that Verma is one and other highest parameters lie strictly lower. Triangular subtraction over the same finite set thus writes the test character as a finite linear combination of Verma characters with parameters on that sphere.",
+      "uses": [
+        "ACZ1",
+        "ACZ2",
+        "PBWFilteredBasis",
+        "JosephVermaBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Multiply the test character by $D(h)=e^{\\langle\\rho,h\\rangle}\\prod_{\\alpha>0}(1-e^{-\\alpha(h)})$. The result is a finite alternating exponential sum. Alternation follows from the reflection computation and the list in Z2, since $D$ is a product of the corresponding differences of half-exponentials. Each exponent is $\\lambda$ minus a nonnegative sum of positive roots, of squared norm $(\\lambda,\\lambda)$. A nonzero coefficient can be moved into the closed dominant chamber by the reflections. For example maximize against a strictly dominant vector in the finite orbit and apply each simple reflection. If the resulting exponent $\\nu$ differs from $\\lambda$, then\n$$\n (\\lambda-\\nu,\\lambda+\\nu)>0\n$$\nby strict dominance of $\\lambda$ and dominance of $\\nu$. This contradicts equality of norms. Hence the result is $A_\\lambda$ by its highest coefficient, which is one. The trivial test gives $D=A_\\rho$. This argument also covers rootless Cartans by the one-term formula.",
+      "uses": [
+        "ACZ1",
+        "ACZ2",
+        "PBWFilteredBasis",
+        "JosephVermaBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In any degree $j$ the homogeneous term of $A_\\nu$ is alternating separately in $\\nu$ and $h$. It vanishes identically on every reflection hyperplane in either variable, so is divisible by the product of the corresponding distinct linear factors. Thus the terms below $N$ are zero and the term in degree $N$ is a constant times $\\Delta(\\nu)\\prod_{\\alpha>0}\\alpha(h)$. Evaluating at $\\nu=\\rho$ using $D$ determines the nonzero constant $1/\\Delta(\\rho)$. Taking the constant value of the quotient by $D$ gives\n$$\n \\dim L=\\Delta(\\lambda)/\\Delta(\\rho).\n$$\nFor a finite test the normalized ordinary trace on $L$ equals $\\tau_\\lambda$. It kills commutators and takes the prescribed scalar on the center. Consequently for **every** complex $\\lambda$ we have the formal identity\n$$\n A_\\rho(h)\\,\\tau_\\lambda(\\exp h)\n    =\\Delta(\\rho)\\,\\left.\\frac{A_\\nu(h)}{\\Delta(\\nu)}\\right|_{\\nu=\\lambda}.\n \\tag{Z3}\n$$\nFirst divide coefficientwise in polynomials, then specialize. Both sides have polynomial coefficients in $\\lambda$, so equality for the dense tests proves the result including singular $\\lambda$. The series on the left means $\\sum_{j\\ge0}\\tau_\\lambda(h^j)/j!$ multiplied by $A_\\rho$. Its initial constant before multiplication is one.",
+      "uses": [
+        "ACZ1",
+        "ACZ2",
+        "PBWFilteredBasis",
+        "JosephVermaBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

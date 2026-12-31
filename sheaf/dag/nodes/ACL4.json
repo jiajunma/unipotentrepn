@@ -1,0 +1,82 @@
+{
+  "id": "ACL4",
+  "kind": "statement",
+  "source": "AC companion order.md#l4-all-mixed-rows-and-the-general-linear-algebra, L4",
+  "statement": "Each bad pair of size b adds exactly b choose two to both orders, and in GL the order is the sum of l choose two over all rows. Hence every half-neutral list admits the pole estimate d≥N−D_*.",
+  "stmt_deps": [
+    "HalfNeutralParameter"
+  ],
+  "proof_deps": [
+    "MixedColumnIdentity",
+    "ACL3",
+    "ACL1",
+    "ACL2",
+    "ACQ3",
+    "ACZ4",
+    "HalfNeutralStrings"
+  ],
+  "bmsz": {
+    "scope": "All classical half-neutral parameters of JAMS 4.6, 10.8 and Counting v4 §§2.3–2.6. Ordinary and metaplectic, mixed and linear, arbitrary ties, both extensions in type D, empty cases.",
+    "issue": 385,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/order.md",
+      "lean/blueprint/papers/parabolic/trace.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/order.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "In the skew cases each bad row occurs in a pair. Write $b_i$ for the half bad list in decreasing order, so a row of size $b_i$ is used twice. By the mixed column identity the columns for the whole dual are obtained by adjoining $b_i,b_i$ to the good columns and sorting. The adjacent identical columns add $2b_i^2$ to the quadratic sum, leave the alternating sum unchanged and increase $n$ by $b_i$. Thus each pair adds $\\binom{b_i}{2}$ to $D_*$.\n\nThe bad parameters are of the other kind in L1. They can therefore be counted independently.\n\n* In $C,D$ the bad rows are $b_i=2a_i$. The positive lists with half-odd-integral entries occur twice and have no zeros. In this kind $d_{2i-2}=d_{2i-1}=a_i$. The two parities in (L) are opposite, giving $a_i^2+a_i(a_i-1)=\\binom{2a_i}{2}$.\n* In $B,M$ the bad rows are $b_i=2a_i+1$. The positive integral lists occur twice, and each pair adds one zero to the Cartan. Both types have $\\sigma=1$ on integers, including $M$ after the chosen phase. Thus $d_{2i-2}=a_i$, $d_{2i-1}=a_i+1$, and the contribution is $a_i^2+a_i(a_i+1)=\\binom{2a_i+1}{2}$.\n\nThe argument for $D$ also covers an empty good part with only even dual rows. There the two determinants have different column parities as in L1. The proof retains both possible extensions through the ordinary center.",
+      "uses": [
+        "MixedColumnIdentity",
+        "ACL3",
+        "ACL1",
+        "ACL2",
+        "ACQ3",
+        "ACZ4",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the general linear algebra take **all** entries of the row lists, with their signs. Again separate integers and half-odd-integers by the sign cube. Within each kind the lists are nested. For order $k$ the number of distinct entries with multiplicity greater than $k$ is the length of row $k+1$ of that kind. The highest translation monomial leaves a determinant of $\\exp(t r u_j)$ for those distinct signed $r$. Its first distinct orders are $0,\\ldots,d_k-1$ and the same Vandermonde computation uses the entries themselves, giving order $\\binom{d_k}{2}$. Summing gives $\\sum_i\\binom{l_i}{2}$ for the original dual row lengths $l_i$. The prescribed transpose has columns $l_i$, so this is $(\\dim\\mathfrak g_x-n)/2$ by L2. This calculation permits arbitrary linear partitions without a parity condition.",
+      "uses": [
+        "MixedColumnIdentity",
+        "ACL3",
+        "ACL1",
+        "ACL2",
+        "ACQ3",
+        "ACZ4",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $N$ be the positive root count and $D_*=\nN-\\tfrac12\\dim\\mathcal O$, using the orbit of the diagram\noperation (M), or the transpose in the linear case.\nThe formula for $D_*$ is the centralizer computation L2.\nUse one fixed choice of phase and translation from L1,\nL3 and L4 of the order calculation. The denominator has\norder $N$ and the numerator has a nonzero coefficient in\ndegree $D_*$. In the linear calculation this last assertion\nuses the determinant of $e^{t r_i u_j}$ with distinct signed\n$r_i$ within each fixed derivative order and kind. At size\n$d$ its first coefficient is\n$$\n t^{d(d-1)/2}\\,\n \\frac{\\det(r_i^k)_{i,k}\\det(u_j^k)_{k,j}}{\\prod_{k=0}^{d-1}k!}\n \\qquad (0\\le k<d)\n$$\nby multilinearity and the vanishing with repeated powers.\nBoth determinants are nonzero. This remains true with an\nentry zero and in the empty block. For the two kinds the\nindependent signs select the prescribed allocation by summing\nagainst its sign monomial. A nonzero coefficient for this\nsum is nonzero for at least one choice of signs. The\ntranslation monomial in L1 is extracted before assigning\nvalues to the translations. A nonzero polynomial in those\nvariables has a nonzero specialization by interpolation,\nusing any nonzero coefficient in the other independent\ncoordinates. Do this simultaneously in separate variables\nfor product factors.",
+      "uses": [
+        "MixedColumnIdentity",
+        "ACL3",
+        "ACL1",
+        "ACL2",
+        "ACQ3",
+        "ACZ4",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

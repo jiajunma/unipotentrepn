@@ -1,0 +1,59 @@
+{
+  "id": "ACL3",
+  "kind": "statement",
+  "source": "AC companion order.md#l3-good-parity, L3",
+  "statement": "On good diagrams the confluent determinant order D equals the prescribed D_* by the row pairs, including single rows and the possible zero block.",
+  "stmt_deps": [
+    "HalfNeutralParameter"
+  ],
+  "proof_deps": [
+    "HalfNeutralStrings",
+    "ACL1",
+    "ACL2",
+    "ACH2"
+  ],
+  "bmsz": {
+    "scope": "All classical half-neutral parameters of JAMS 4.6, 10.8 and Counting v4 §§2.3–2.6. Ordinary and metaplectic, mixed and linear, arbitrary ties, both extensions in type D, empty cases.",
+    "issue": 385,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/order.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/order.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Every dual row of length $l$ contributes the list\n$$\n (l-1)/2,\\ (l-3)/2,\\ \\ldots,\\ (1-l)/2\n$$\non the defining space. This is the half-neutral weight calculation of #82. It can also be read from a single chain by the symmetric power model in D1. In the skew Cartan take all the positive entries and half the zero multiplicity rounded down. In the next table $B,M$ have dual rows $2a_i$, while $C,D$ have dual rows $2a_i+1$. Indices $i$ start at one, in decreasing row order. The starred cases use the same **complex** table as their unstarred counterparts. The $B$ target is odd orthogonal, including the single line when the list is empty. There are $2z+1$ rows in $C$ and $2z$ in $D$.\n\nFor nonzero magnitudes the number having multiplicity at least $i$ is precisely $a_i$, since the positive lists are nested in this order. Add the zero row of the appropriate order in L1. This gives the full calculation of (L) with $k=i-1$. Values outside the list contribute zero.\n\n| Type | $\\sigma$ | $d_{i-1}$ | Contribution for odd $i$ | Contribution for even $i$ |\n|---|---:|---|---|---|\n| $B$ | $1$ | $a_i$ | $a_i^2$ | $a_i(a_i-1)$ |\n| $M$ | $0$ | $a_i$ | $a_i(a_i-1)$ | $a_i^2$ |\n| $C$ | $1$ | $a_i+[i\\text{ even}]$ | $a_i^2$ | $a_i(a_i+1)$ |\n| $D$ | $0$ | $a_i+[i\\text{ odd}]$ | $a_i(a_i+1)$ | $a_i^2$ |\n\nHere and below the zero count for $C,D$ refers to the good part. The bad half adds zeros in the other two types in L4.",
+      "uses": [
+        "HalfNeutralStrings",
+        "ACL1",
+        "ACL2",
+        "ACH2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To check the table against the column algorithm, use the first-column and pair rules of H2. The following subtraction verifies (L2) without any representation-theoretic dimension input. Each pair starts with the positive linear sign in the alternating sum in (L2), since in orthogonal type the first column was removed. Put $R(c,d)=c^2+c+d^2-d$.\n\n* For a pair $(2a,2b)$ the output $(c,d)$ is $(2a,2a)$ if $a=b$, or $(2a-1,2b+1)$ if $a>b$. Direct expansion gives\n  $$\n   R(c,d)-2(a+b)=4(a(a-1)+b^2).\n  $$\n  This also covers a last positive even row against zero. These pairs start at an even index in $B$ and an odd index in $M$.\n* For a pair $(2a+1,2b+1)$ the output is $(2a+1,2a+1)$ if $a=b$, or $(2a,2b+2)$ if $a>b$. In both cases\n  $$\n   R(c,d)-2(a+b+1)=4(a^2+b(b+1)).\n  $$\n  These pairs start at an odd index in $C$ and an even index in $D$.\n* A final single odd row gives $2a$ in the positive linear slot, including zero, hence $(2a)^2+2a-2a=4a^2$. In type $B$ the initial unpaired column is $2a+1$, giving $(2a+1)^2-(2a+1)-2a=4a^2$ in the negative slot. Use $a=0$ for the empty list. In nonempty $D$ it is $2a+2$, contributing $(2a+2)^2-(2a+2)-2(a+1)=4a(a+1)$. Empty $D$ contributes zero.\n\nThe subtractions consume exactly $2n$. Indeed $n=\\sum a_i$ in $B,M$ and $n=\\sum a_i+z$ in $C,D$. This proves $D=D_*$ in good parity.",
+      "uses": [
+        "HalfNeutralStrings",
+        "ACL1",
+        "ACL2",
+        "ACH2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

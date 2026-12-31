@@ -1,0 +1,49 @@
+{
+  "id": "ACL2",
+  "kind": "statement",
+  "source": "AC companion order.md#l2-column-dimensions-with-the-papers-normalization, L2",
+  "statement": "The classical centralizer dimension for columns c is (∑cⱼ²−ε·o)/2, where o is the number of odd rows. In GL use ∑cⱼ². Thus D_*=(dim gₓ−rank g)/2.",
+  "stmt_deps": [
+    "HalfNeutralParameter"
+  ],
+  "proof_deps": [
+    "ACZ2",
+    "ACG1",
+    "JosephDimension",
+    "ACOrbitHalves"
+  ],
+  "bmsz": {
+    "scope": "All classical half-neutral parameters of JAMS 4.6, 10.8 and Counting v4 §§2.3–2.6. Ordinary and metaplectic, mixed and linear, arbitrary ties, both extensions in type D, empty cases.",
+    "issue": 385,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/order.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/order.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For a nilpotent skew matrix with columns $c_j$ set $o=\\sum_j(-1)^{j+1}c_j$, the number of odd rows. Then\n$$\n 2\\dim\\mathfrak g_x=\\sum_j c_j^2-\\epsilon o,\\qquad\n 4D_*=\\sum_j c_j^2-\\epsilon o-2n ,\n \\tag{L2}\n$$\nwhere $n$ is the Lie rank, $\\epsilon=1$ for orthogonal and $-1$ for symplectic. To prove this count all commuting endomorphisms by G1. From a chain of length $l$ to one of length $b$ there are $\\min(l,b)$ choices of free coefficients. Summing over pairs gives $\\sum c_j^2$. The bilinear adjoint is an involution on that space. Blocks between distinct lengths are exchanged, of trace zero. On length $l$ the basis of chain powers $x^i$, $0\\le i<l$, gives adjoint $(-1)^i$ times the adjoint for $\\beta_l$ on multiplicity matrices. That last adjoint has trace $\\epsilon(-1)^{l-1}\\dim M_l$, as one sees on identifying matrices by the form with tensors and taking the signed factor swap. The sum over $i$ vanishes for even $l$ and leaves $\\epsilon\\dim M_l$ for odd $l$. The negative eigenspace is $\\mathfrak g_x$, proving (L2). The alternating signs agree with `MixedBound.cost`. For $\\mathfrak{gl}_n$ just retain $\\dim\\mathfrak g_x=\\sum c_j^2$.",
+      "uses": [
+        "ACZ2",
+        "ACG1",
+        "JosephDimension",
+        "ACOrbitHalves"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

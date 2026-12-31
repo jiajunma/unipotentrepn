@@ -1,0 +1,73 @@
+{
+  "id": "ACL1",
+  "kind": "statement",
+  "source": "AC companion order.md#l1-phase-choice-and-a-nonzero-coefficient, L1",
+  "statement": "At half-neutral skew parameters there is a root-trivial phase and translation with denominator order N and nonzero numerator coefficient at D=∑dₖ(dₖ−1+pₖ) over the two kinds and derivative orders, including both D signs.",
+  "stmt_deps": [
+    "HalfNeutralParameter"
+  ],
+  "proof_deps": [
+    "HalfNeutralStrings",
+    "ACZ4",
+    "ACZ3",
+    "ACQ3",
+    "ACFA1"
+  ],
+  "bmsz": {
+    "scope": "All classical half-neutral parameters of JAMS 4.6, 10.8 and Counting v4 §§2.3–2.6. Ordinary and metaplectic, mixed and linear, arbitrary ties, both extensions in type D, empty cases.",
+    "issue": 385,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/order.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/order.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "The Weyl denominator in Z3 has order exactly $N$ after **every** root-trivial phase and arbitrary translation. Each factor $1-e^{-\\alpha(h)}$ gives $t\\alpha(u)$ at first order and $e^\\rho$ contributes a nonzero constant. We therefore need a nonzero coefficient of degree at most $D_*$ in $t$ on the numerator side of the divided identity. Use the determinants in Z4 and their confluent rows.\n\nChoose $\\xi_j=s_j$ for the ordinary groups, including the linear group. Choose $\\xi_j=i s_j$ for $M$, the metaplectic convention on a symplectic Lie algebra. Here $s_j$ are independent signs. In the skew cases proceed as follows.",
+      "uses": [
+        "HalfNeutralStrings",
+        "ACZ4",
+        "ACZ3",
+        "ACQ3",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "1. Group the positive magnitudes $r$ by whether $r$ is an integer or a half-odd-integer. Include the zero rows with the integers. Changing the sign $s_j$ multiplies the entry in column $j$ by $s_j$ exactly for a half-odd-integral row, since $2r$ is odd. In the determinant the coefficient of $\\prod_{j\\in T}s_j$ with $|T|$ the number of such rows is, up to a sign, the product of the corresponding minor on $T$ and the complementary integer minor. This follows by expanding in permutations. Different subsets give independent functions on the sign cube by averaging products of signs. We may therefore work with **one fixed** allocation of columns to the two kinds. The same reasoning applies to a sum of two determinants.\n2. Within either kind write $\\sigma=1$ for a base sinh row, $\\sigma=0$ for a base cosh row. On the ordinary side use $\\sigma=1$ for $B,C$ and $\\sigma=0$ for the cosh determinant in $D$. For $M$ use $\\sigma=1$ on integers and $\\sigma=0$ on half-odd-integers. Indeed multiplying the positive and negative exponentials by $i^{2r}$ and $i^{-2r}$ keeps their relative sign for integer $r$ and reverses it for the other kind. A common nonzero scalar per row has no effect. Write $g_0=\\cosh$ and $g_1=\\sinh$.\n3. For a nonzero magnitude $r$ of multiplicity $m_r$ the row with derivative order $k=0,\\ldots,m_r-1$ has entries\n   $$\n     (a_j+t u_j)^k g_{p_k}(t r u_j),\\qquad\n     p_k=(\\sigma+k)\\bmod 2 .\n   $$\n   A zero row has $k=\\sigma+2i$ for $0\\le i<z$, where $z$ is the number of zero parameters in the skew Cartan. Its entries are $(a_j+t u_j)^k$, so it fits the expression with $r=0$ and $p_k=0$. Only the cosh determinant survives in type $D$ when $z>0$.\n4. Take the highest possible total degree in the independent translations $a_j$, namely the sum of all the row orders $k$. Partition the allocated columns into sets $T_k$ of sizes\n   $$\n    d_k=\\#\\{r>0:m_r>k\\}\n          +[\\,\\text{there is a zero row of order }k\\,].\n   $$\n   The first count is **within the current kind**. Extract the monomial $\\prod_k\\prod_{j\\in T_k}a_j^k$. The remaining coefficient is, up to nonzero scalars and permutation signs, the product over $k$ of determinants with entries $g_{p_k}(t r u_j)$, one distinct magnitude per row, $j\\in T_k$. Indeed a permutation contributes to that monomial exactly when it assigns each row to a column of the same order. The prescribed total degree forces the highest translation term in every row.",
+      "uses": [
+        "HalfNeutralStrings",
+        "ACZ4",
+        "ACZ3",
+        "ACQ3",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In a group of size $d_k$ abbreviate $p=p_k$ and $d=d_k$. Expand the rows in powers $p,p+2,\\ldots$ of $t$. Repetition of an exponent gives proportional rows. For the first distinct orders the determinant coefficient is\n$$\n \\frac{\\det(r_i^{p+2l})_{i,l}\\ \\det(u_j^{p+2l})_{l,j}}\n      {\\prod_{l=0}^{d-1}(p+2l)!},\n \\qquad 0\\le l<d.\n$$\nEach is a Vandermonde in squares times the product of the entries to the power $p$. They are nonzero because magnitudes are distinct, zero occurs only for $p=0$, and the $u_j$ are independent. The order is $d(d-1+p)$. Consequently a nonzero coefficient occurs at\n$$\n D=\\sum_{\\text{two kinds}}\\sum_{k\\ge0}d_k(d_k-1+p_k).\n \\tag{L}\n$$\n\nWhen $D$ denotes the Lie type and $z=0$, the other determinant uses the opposite parity at **every** $k$. For the same monomial and sign allocation its coefficient as a series has opposite parity in every $u_j$ from the first determinant. Thus it cannot cancel the exhibited coefficient, for either sign of the last parameter. At rank zero take one empty determinant. The independent signs now give a choice with a nonzero polynomial coefficient in the translations, and over $\\mathbf C$ one can choose actual translations keeping that coefficient nonzero. This proves the required existence once we identify (L) with $D_*$.",
+      "uses": [
+        "HalfNeutralStrings",
+        "ACZ4",
+        "ACZ3",
+        "ACQ3",
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

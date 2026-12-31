@@ -171,6 +171,12 @@ For the [selected special group](../../../sheaf/dag/nodes/ACLA7.json)
 read the middle coefficient at the transported oriented point, separately
 on each retained branch.
 
+The [half-neutral trace](parabolic/trace.md) proves the
+[dimension lower bound](../../../sheaf/dag/nodes/HalfNeutralDimension.json)
+for any proper ideal over the invariant character. The stable
+intersection and a selected central extension have the same
+dimension. A separate upper bound is required to identify the orbit.
+
 [Mixed columns](parabolic/mixed.md) derive the common power-rank
 test for the two collapses and the [relevant plane](../../../sheaf/dag/nodes/MixedRealFlag.json).
 For Counting 9.3 the [four-row table](../../../sheaf/dag/nodes/ACF6.json)

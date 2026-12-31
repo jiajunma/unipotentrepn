@@ -1,0 +1,65 @@
+{
+  "id": "ACZ4c",
+  "kind": "statement",
+  "source": "AC companion trace.md#z4-singular-rows-and-an-optional-center-check, Z4c",
+  "statement": "Central evaluation is injective. On the matrix invariant center it gives precisely the symmetric polynomials in the entries, or in their squares for the skew families.",
+  "stmt_deps": [
+    "ClassicalCentralData"
+  ],
+  "proof_deps": [
+    "ACZ1",
+    "ACZ2",
+    "ACZ3",
+    "PBWFilteredBasis",
+    "ACG5a",
+    "ClassicalIdentityGroup"
+  ],
+  "bmsz": {
+    "scope": "Complex matrix Lie algebras gl, so and sp with trace coordinates, indicated covers acting through their matrices. Use χλ on the Verma highest line λ−ρ.",
+    "issue": 382,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/trace.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/trace.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For reference the central polynomial map used above is injective and its image on $U^G$ is the full ring of polynomials symmetric in the coordinates in type A, or symmetric in their **squares** in the skew families. Here is a proof useful for the transfer of the parameter. If $z\\in Z(U)$ has order $j$, its degree-$j$ evaluation symbol is the restriction of its PBW symbol to the Cartan dual, by the ordered-word calculation of Z1. A nonzero adjoint-invariant symbol has nonzero restriction. The conjugates of a Cartan contain a dense set. Indeed the differential of $(k,h)\\mapsto khk^{-1}$ at a diagonal with all roots nonzero is onto by the root decomposition in Z2. Restrict to complementary Cayley directions and use the invertible linear part to test polynomial identities as in G5. This proves injectivity.",
+      "uses": [
+        "ACZ1",
+        "ACZ2",
+        "ACZ3",
+        "PBWFilteredBasis",
+        "ACG5a",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For any central $z$, Z3 is invariant under replacing $\\lambda$ by $w\\lambda$. The formal series of $\\tau_\\lambda$ on the whole Lie algebra has invariant polynomial homogeneous terms, by the trace property. Restriction determines them as just proved. Equality on the diagonal therefore implies equality on powers of arbitrary Lie elements. Polarization gives equality on all symmetrized words, which span $U$ by PBW. Applying it to $z$ proves $W$-invariance of $\\chi_\\lambda(z)$. In even orthogonal type interchange the last two dual basis vectors. This preserves the positive root set, negates the last coordinate and fixes $\\rho$. Transport of the Verma highest line gives invariance under this additional sign for $z\\in U^G$. Conversely the leading evaluations of symmetrized invariant traces of powers, with the appropriate scalar normalization of trace duality, give every power sum in the entries or their squares. The power sums generate the symmetric polynomials in characteristic zero. For example subtract multiples of monomials in the elementary symmetric functions to remove the largest decreasing exponent tuple in lexicographic order and use the logarithmic derivative of $\\prod(1+t x_i)$ to express those functions through power sums. Induction on degree now lifts every invariant polynomial. This proves the assertion with both the invariant center and the exact half-neutral normalization.",
+      "uses": [
+        "ACZ1",
+        "ACZ2",
+        "ACZ3",
+        "PBWFilteredBasis",
+        "ACG5a",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
