@@ -1,0 +1,137 @@
+\chapter{The residual generator on a graded row}
+\label{chap:graded_row_family}
+
+The signed induction argument in type A shortens rows. The sign on a residual row is
+read at its generator. We compute it in a polynomial family, retaining the two
+primary factors at opposite eigenvalues. This chapter proves the row calculation.
+The coefficient of a geometric induction also requires comparison of the resulting
+families with the filtered pair on each orbit.
+
+\begin{definition}[A relative row, the two residue maps and reflection]
+  \label{def:gr_row}
+  \lean{BMSZ.AC.TypeA.Row.primary, BMSZ.AC.TypeA.Row.opposite, BMSZ.AC.TypeA.Row.wings}
+  \lean{BMSZ.AC.TypeA.Row.equation, BMSZ.AC.TypeA.Row.splitRow, BMSZ.AC.TypeA.Row.reflectRow}
+  \leanok
+  Fix a commutative ring $R$, a parameter $s$, a finite set $U$, labels $\alpha_i$,
+  and lengths $a,b_i\geq0$. Write $T$ for the polynomial variable and put
+  $W_s=\prod_{i\in U}(T-s\alpha_i)^{b_i}(T+s\alpha_i)^{b_i}$ and $P_s=T^a W_s$. The
+  row algebra of a polynomial $p$ is $R[T]/(p)$. For $p q$ we take the two residue
+  maps to the row algebras of $p$ and $q$. Reflection sends $T$ to $-T$ whenever
+  this respects the indicated equation.
+\end{definition}
+
+\begin{lemma}[Residues of a product of coprime polynomials]
+  \label{lem:gr_split}
+  \lean{BMSZ.AC.TypeA.Row.row_map, BMSZ.AC.TypeA.Row.row_root, BMSZ.AC.TypeA.Row.row_pair}
+  \lean{BMSZ.AC.TypeA.Row.row_detect, BMSZ.AC.TypeA.Row.row_injective, BMSZ.AC.TypeA.Row.row_bezout}
+  \lean{BMSZ.AC.TypeA.Row.row_left, BMSZ.AC.TypeA.Row.row_right, BMSZ.AC.TypeA.Row.row_surjective}
+  \lean{BMSZ.AC.TypeA.Row.row_split}
+  \leanok
+  \uses{def:gr_row}
+  If $p$ and $q$ are comaximal, the two residue maps together are a bijection of the
+  row algebra of $p q$ onto the product of the two row algebras. Each map evaluates
+  the same polynomial in the corresponding generator.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each quotient map sends the generator to the generator. Equality of two images
+  says that $p$ and $q$ both divide the difference of the two polynomial
+  representatives. Their product then divides that difference. For surjectivity use
+  a relation $u p+v q=1$. Multiplying arbitrary lifts by $v q$ and by $1-v q$ gives
+  the required two independent lifts. Add them.
+\end{proof}
+
+\begin{lemma}[Separation of the zero primary]
+  \label{lem:gr_primary}
+  \lean{BMSZ.AC.TypeA.Row.row_primary, BMSZ.AC.TypeA.Row.row_central, BMSZ.AC.TypeA.Row.row_away}
+  \lean{BMSZ.AC.TypeA.Row.row_wing}
+  \leanok
+  \uses{def:gr_row}
+  Powers of $T-c$ and $T-d$ are comaximal when $c-d$ is a unit. If all the
+  $s\alpha_i$ are units then $T^a$ is comaximal with $W_s$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The difference of the linear polynomials generates the unit ideal. Taking powers
+  preserves comaximality. Apply this to zero and to each of the two opposite labels,
+  and multiply the resulting relations. The proof includes zero exponents and the
+  empty product.
+\end{proof}
+
+\begin{lemma}[Reflection respects both residue maps]
+  \label{lem:gr_axes}
+  \lean{BMSZ.AC.TypeA.Row.row_reflect, BMSZ.AC.TypeA.Row.row_power, BMSZ.AC.TypeA.Row.row_square}
+  \lean{BMSZ.AC.TypeA.Row.row_involution, BMSZ.AC.TypeA.Row.row_odd, BMSZ.AC.TypeA.Row.row_natural}
+  \lean{BMSZ.AC.TypeA.Row.row_graded}
+  \leanok
+  \uses{def:gr_row}
+  When the defining equations are respected, two reflections in opposite directions
+  compose to the identity. In one algebra reflection anticommutes with
+  multiplication by $T$. For stable equations $p,q,p q$ it acts separately on the
+  two residue coordinates.
+\end{lemma}
+\begin{proof}
+  \leanok
+  An algebra map out of a row algebra is determined by its value on $T$. Two
+  substitutions by the negative generator therefore cancel. Multiplicativity gives
+  the factor $(-1)^j$ on $T^j$. Projection and reflection commute because both
+  composites send the generator to the negative generator of the quotient.
+\end{proof}
+
+\begin{lemma}[The grading extends to the collision]
+  \label{lem:gr_family}
+  \lean{BMSZ.AC.TypeA.Row.row_quadratic, BMSZ.AC.TypeA.Row.row_even, BMSZ.AC.TypeA.Row.row_reflection}
+  \lean{BMSZ.AC.TypeA.Row.grade_power, BMSZ.AC.TypeA.Row.grade_even, BMSZ.AC.TypeA.Row.grade_stable}
+  \lean{BMSZ.AC.TypeA.Row.grade_parity, BMSZ.AC.TypeA.Row.grade_family, BMSZ.AC.TypeA.Row.grade_relative}
+  \lean{BMSZ.AC.TypeA.Row.grade_special}
+  \leanok
+  \uses{lem:gr_axes}
+  Reflection on the family $P_s$ is an involution, and multiplication by $T$ is odd.
+  At $s=0$ the equation becomes $T^{a+\sum_{i\in U}(b_i+b_i)}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each opposite pair is a power of $T^2-(s\alpha_i)^2$, so $W_s(-T)=W_s(T)$. Thus
+  $P_s(-T)=(-1)^a P_s(T)$. Evaluate this equation in the quotient to define
+  reflection. At zero both factors in each pair are powers of $T$. Multiply them and
+  add the exponents.
+\end{proof}
+
+\begin{lemma}[The generator of the central summand]
+  \label{lem:gr_project}
+  \lean{BMSZ.AC.TypeA.Row.grade_lift, BMSZ.AC.TypeA.Row.grade_idempotent, BMSZ.AC.TypeA.Row.grade_even_lift}
+  \lean{BMSZ.AC.TypeA.Row.grade_cyclic, BMSZ.AC.TypeA.Row.grade_eigen, BMSZ.AC.TypeA.Row.grade_alternating}
+  \lean{BMSZ.AC.TypeA.Row.grade_roots}
+  \leanok
+  \uses{lem:gr_split,lem:gr_family}
+  When the two residue coordinates for $T^a$ and $W_s$ split, the element $e$ with
+  residues $(1,0)$ is a reflection-invariant idempotent. It generates the submodule
+  of elements whose second residue is zero. The residues of $T^j e$ are $(T^j,0)$
+  and reflection acts on this vector by $(-1)^j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the bijection to lift $(1,0)$. Test $e^2=e$ and invariance after projecting to
+  both coordinates. If $z$ has second coordinate zero, the same test gives $z e=z$.
+  Express $z$ by a polynomial in the generator. Multiplying its powers by $e$ gives
+  the stated residues and signs.
+\end{proof}
+
+\begin{theorem}[The residual length and sign]
+  \label{thm:gr_recover}
+  \lean{BMSZ.AC.TypeA.Row.grade_nil, BMSZ.AC.TypeA.Row.grade_strict, BMSZ.AC.TypeA.Row.grade_nil_generator}
+  \lean{BMSZ.AC.TypeA.Row.grade_main}
+  \leanok
+  \uses{lem:gr_primary,lem:gr_project}
+  Assume $R$ is nonzero and every $s\alpha_i$ is a unit. Then $T^a e=0$ and $T^j
+  e\ne0$ for $0\leq j<a$. If the original grading is reflection multiplied by a sign
+  $\epsilon$, the surviving generator has sign $\epsilon$ and the successive signs
+  alternate. When $a=0$ the projection is zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Separate the zero primary and use its idempotent. The two residues of $T^a e$
+  vanish. For $j<a$ the nonzero monic polynomial $T^j$ has degree smaller than that
+  of $T^a$ and hence has nonzero residue there. The sign follows from reflection on
+  $e$ and each power. Taking $a=0$ gives $e=0$ directly.
+\end{proof}

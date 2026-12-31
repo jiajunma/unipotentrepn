@@ -1,0 +1,276 @@
+\chapter{Unitary induction and finite series of pairs}
+\label{chap:hermitian_series}
+
+The input to the counting step of the unitary reduction is a family of actual
+admissible finitely generated $(\mathfrak g,K)$-modules. We keep the action of every
+element of $K$. Our assumptions on the orbit coefficients are explicit. The final
+comparison with normalized induction requires the geometric calculation for that
+family and a bound on the number of simple classes.
+
+\section{The signed partition}
+\label{sec:uh_signed}
+
+Let $\nu$ be the residual shape and let $b$ be the list of linear block sizes. Write
+$m=\sum b_j$. The final column list is the decreasing merge of the columns of $\nu$
+with two copies of $b$. Fix the target signature $(p,q)$. A shifted diagram has
+signature $(r,t)$ with $(r+m,t+m)=(p,q)$. This condition makes sense even if $p$ or
+$q$ is smaller than $m$.
+
+\begin{lemma}[The parent of a signed diagram]
+  \label{lem:uh_erase}
+  \lean{BMSZ.TypeA.Induction.mixed_columns, BMSZ.TypeA.Induction.mixed_erase, BMSZ.TypeA.Induction.mixed_signature}
+  \lean{BMSZ.TypeA.Induction.mixed_residual, BMSZ.TypeA.Induction.mixed_source, BMSZ.TypeA.Induction.mixed_lift}
+  \lean{BMSZ.TypeA.Induction.mixed_membership, BMSZ.TypeA.Induction.mixed_unique, BMSZ.TypeA.Induction.mixed_exists_unique}
+  \leanok
+  Each target diagram has a unique shifted parent and each shifted parent extends to
+  at least one target. A target lies in the signed support of a parent exactly when
+  shortening recovers that parent.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The inverse rule for the merged column list both recovers the columns of $\nu$ and
+  puts the target in the support of the shortened diagram. Extension adds $m$ signs
+  of each kind, so shortening gives the required signature. The extension rule has
+  nonempty support. Apply its column and signature formulas to any element of this
+  support. Shortening undoes every extension, which proves uniqueness.
+\end{proof}
+
+\begin{lemma}[The map to shifted paintings]
+  \label{lem:uh_labels}
+  \lean{BMSZ.TypeA.Induction.mixed_recovered, BMSZ.TypeA.Induction.mixed_exact, BMSZ.TypeA.Induction.mixed_onto}
+  \lean{BMSZ.TypeA.Induction.mixed_signed_map, BMSZ.TypeA.Induction.mixed_labels, BMSZ.TypeA.Induction.mixed_paintings}
+  \lean{BMSZ.TypeA.Induction.mixed_shift_count, BMSZ.TypeA.Induction.mixed_finite}
+  \leanok
+  \uses{lem:uh_erase}
+  There is a surjection from target signed diagrams to the finite set $L$ of shifted
+  unitary paintings. Its fibres are precisely the signed supports. The cardinality
+  of $L$ is the length of the shifted list for $\nu$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose the unique parent of each target. Uniqueness identifies every fibre and
+  existence of an extension proves surjectivity. Apply the painting equivalence at
+  the shifted signature. The enumeration has no repetitions and lists precisely the
+  shifted paintings, which gives both assertions about size.
+\end{proof}
+
+\begin{theorem}[The Hermitian orbit partition]
+  \label{thm:uh_orbits}
+  \lean{BMSZ.TypeA.Induction.mixed_orbit_criterion, BMSZ.TypeA.Induction.mixed_orbit_lift, BMSZ.TypeA.Induction.mixed_orbit_parents}
+  \lean{BMSZ.TypeA.Induction.mixed_orbits, BMSZ.TypeA.Induction.mixed_orbit_finite, BMSZ.TypeA.Induction.mixed_correspondence}
+  \lean{BMSZ.TypeA.Induction.mixed_empty}
+  \leanok
+  \uses{lem:uh_labels}
+  For a Hermitian family of the prescribed signature the top orbit set $\Omega$
+  admits a surjection $\pi:\Omega\to L$. The fibre at $i$ is exactly the set of
+  orbits whose signed diagram lies in the support prescribed by $i$. In particular
+  the two sets are empty together.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Send a top orbit to its signed diagram by the Hermitian orbit equivalence and then
+  apply the preceding map. Lift an extension of each parent through the inverse
+  equivalence. This gives a preimage for each $i$. The same equivalence transports
+  the membership test and uniqueness of the parent.
+\end{proof}
+
+\section{Counting with the full compact group}
+\label{sec:uh_classes}
+
+\begin{definition}[Pairs, their composition series and the packet]
+  \label{def:uh_series}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.Respects, BMSZ.Counting.Continuation.AV.Packet.Short, BMSZ.Counting.Continuation.AV.Packet.Series}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.InBlock, BMSZ.Counting.Continuation.AV.Packet.Member, BMSZ.Counting.Continuation.AV.Packet.ListBound}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.Classes, BMSZ.Counting.Continuation.AV.Packet.toClass}
+  \leanok
+  An arrow commutes with the enveloping algebra and with $K$. A short exact sequence
+  has injective first arrow, surjective second arrow and image equal to kernel. A
+  series for $X$ is empty for a zero module, or starts with a simple quotient $Y$
+  and continues with a series for the kernel. Fix an ideal $I$, a subgroup $Z$ of
+  the compact group and scalars $\chi(z)$. A block object is killed by $I$ and has
+  this $Z$-action. Let $\mathcal P$ consist of the simple block objects. We use the
+  quotient by pair isomorphisms and the bound that a finite list of pairwise
+  inequivalent members has at most $n$ terms.
+\end{definition}
+
+\begin{lemma}[Submodules, quotients and isomorphisms]
+  \label{lem:uh_pair}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.series_refl, BMSZ.Counting.Continuation.AV.Packet.series_symm, BMSZ.Counting.Continuation.AV.Packet.series_trans}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.series_kernel, BMSZ.Counting.Continuation.AV.Packet.series_image, BMSZ.Counting.Continuation.AV.Packet.series_subsector}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.series_quotsector, BMSZ.Counting.Continuation.AV.Packet.series_restriction, BMSZ.Counting.Continuation.AV.Packet.series_quotient}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.series_blocks, BMSZ.Counting.Continuation.AV.Packet.series_block_equiv, BMSZ.Counting.Continuation.AV.Packet.series_nontrivial}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.series_simple, BMSZ.Counting.Continuation.AV.Packet.series_member}
+  \leanok
+  \uses{def:uh_series}
+  The block conditions pass to both ends of a short exact sequence with middle term
+  in the block. Pair equivalence is an equivalence relation and preserves membership
+  in $\mathcal P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use injectivity to test the two actions on a submodule and lift vectors to test
+  them on a quotient. Inverses and composites of intertwining equivalences
+  intertwine both actions. A stable subspace maps to a stable subspace under an
+  equivalence. Pull back the alternatives zero and whole space, and use surjectivity
+  to preserve nontriviality.
+\end{proof}
+
+\begin{lemma}[A series with a single term]
+  \label{lem:uh_one}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.series_bottom, BMSZ.Counting.Continuation.AV.Packet.series_head, BMSZ.Counting.Continuation.AV.Packet.series_projected}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.series_one_step, BMSZ.Counting.Continuation.AV.Packet.series_singleton, BMSZ.Counting.Continuation.AV.Packet.series_constituents}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.series_top_member, BMSZ.Counting.Continuation.AV.Packet.series_kernel_member, BMSZ.Counting.Continuation.AV.Packet.series_terminal}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.series_empty_iff}
+  \leanok
+  \uses{lem:uh_pair}
+  An empty series characterizes zero. A one-term series gives a pair equivalence to
+  that term. Every term of a series for a block object belongs to $\mathcal P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Read off the first exact sequence in a nonempty series. For a singleton the kernel
+  has the empty series, so projection is a bijective intertwiner. Apply the block
+  conditions first to this quotient and then inductively along the kernels.
+\end{proof}
+
+\begin{lemma}[Saturation of the list bound]
+  \label{lem:uh_count}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.count_finite, BMSZ.Counting.Continuation.AV.Packet.count_adjoin, BMSZ.Counting.Continuation.AV.Packet.count_exhaust}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.count_unique, BMSZ.Counting.Continuation.AV.Packet.count_once, BMSZ.Counting.Continuation.AV.Packet.count_class_sound}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.count_class_exact, BMSZ.Counting.Continuation.AV.Packet.count_representative, BMSZ.Counting.Continuation.AV.Packet.count_injective}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.count_surjective, BMSZ.Counting.Continuation.AV.Packet.count_equiv}
+  \leanok
+  \uses{lem:uh_pair}
+  If the list bound is $|L|$ and $S_i$, for $i\in L$, are pairwise inequivalent
+  packet members, then $i\mapsto[S_i]$ is a bijection onto the simple classes. Every
+  member is isomorphic to exactly one $S_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Identify any finite index set with a finite interval of the same size. A missing
+  member would extend the list to one indexed by $L$ with a single new point, in
+  contradiction with the bound. Equivalence is transitive and symmetric, so each
+  index is unique. These properties also show that equality in the quotient is
+  exactly equivalence of the indicated representatives.
+\end{proof}
+
+\section{Multiplicities in a fixed series}
+\label{sec:uh_mass}
+
+Let $R(X,x)$ be a natural number for each pair $X$ and $x\in\Omega$. Assume that
+every packet member has a positive coordinate and that the coordinates agree on
+isomorphic packet members. Fix a surjection $\pi:\Omega\to L$ with $L$ finite and
+assume the list bound $|L|$. Write $e_i(x)$ for the indicator of $\pi(x)=i$.
+
+\begin{lemma}[Two occurrences cannot share a unit of multiplicity]
+  \label{lem:uh_double}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.count_point, BMSZ.Counting.Continuation.AV.Packet.count_separate, BMSZ.Counting.Continuation.AV.Packet.count_located}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.count_unit, BMSZ.Counting.Continuation.AV.Packet.count_double}
+  \leanok
+  \uses{lem:uh_count}
+  Suppose $S_i\in\mathcal P$ satisfy $R(S_i,x)\le e_i(x)$. They are pairwise
+  inequivalent. Every member with this bound at index $i$ is equivalent to $S_i$.
+  There cannot be two members, even equal ones, whose sum of coordinates is bounded
+  by the same $e_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a positive coordinate. It determines the only possible fibre, so two
+  equivalent representatives have the same index. Saturation now gives the asserted
+  class for any member bounded by $e_i$. A bound on a sum bounds both summands. They
+  must therefore be equivalent. At a positive coordinate of the first, the sum is at
+  least two.
+\end{proof}
+
+\begin{lemma}[Additivity along short exact sequences]
+  \label{lem:uh_global}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.count_nonzero, BMSZ.Counting.Continuation.AV.Packet.count_head, BMSZ.Counting.Continuation.AV.Packet.count_two}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.count_first, BMSZ.Counting.Continuation.AV.Packet.count_representatives, BMSZ.Counting.Continuation.AV.Packet.count_factors}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.count_single, BMSZ.Counting.Continuation.AV.Packet.count_simple, BMSZ.Counting.Continuation.AV.Packet.count_classify}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.count_exhaustion, BMSZ.Counting.Continuation.AV.Packet.count_block_simple, BMSZ.Counting.Continuation.AV.Packet.count_block_equiv}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.count_block_card, BMSZ.Counting.Continuation.AV.Packet.count_block_distinct, BMSZ.Counting.Continuation.AV.Packet.count_block_exhaustion}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.count_block_transfer}
+  \leanok
+  \uses{lem:uh_one,lem:uh_double}
+  Assume zero has zero coordinates and the coordinates add in short exact sequences
+  with simple quotient. Suppose each $F_i$ has a series of members and
+  $R(F_i,x)=e_i(x)$. Then each $F_i$ belongs to $\mathcal P$ and $i\mapsto[F_i]$ is
+  a bijection. The condition on the factors follows in particular from finite series
+  and the block conditions on $F_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluating at a preimage of $i$ rules out an empty series. Take the first quotient
+  of each series. Additivity bounds its coordinates by $e_i$. Two terms of one
+  series would already violate the two-occurrence bound. Hence every projection to
+  the first quotient is an isomorphism. Apply separation and saturation. An
+  invariant property of the representatives therefore passes to all packet members.
+\end{proof}
+
+\begin{lemma}[A rank identity along the chosen series]
+  \label{lem:uh_series_sum}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.mass_cons, BMSZ.Counting.Continuation.AV.Packet.mass_empty, BMSZ.Counting.Continuation.AV.Packet.mass_head}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.mass_two, BMSZ.Counting.Continuation.AV.Packet.mass_zero, BMSZ.Counting.Continuation.AV.Packet.mass_restrict}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.mass_from_series, BMSZ.Counting.Continuation.AV.Packet.mass_from_block}
+  \leanok
+  \uses{lem:uh_one}
+  For a list $\ell$ let $r_x(\ell)=\sum_{Y\in\ell} R(Y,x)$, counting every
+  occurrence. This bounds each initial partial sum. The identity $r_x(\ell)=R(X,x)$
+  for a series of members follows from vanishing on zero and additivity for the
+  exact sequences with simple quotient in the packet and kernel admitting a series
+  of members.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The empty list has sum zero. Prepending a term adds its coordinate. Induct on the
+  series and apply the stated additivity to the head quotient and the tail kernel.
+  All terms in the tail are still members of the packet. The unrestricted additivity
+  hypothesis gives this special case.
+\end{proof}
+
+\begin{theorem}[Classification from the factors alone]
+  \label{thm:uh_factor}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.mass_nonempty, BMSZ.Counting.Continuation.AV.Packet.mass_first, BMSZ.Counting.Continuation.AV.Packet.mass_representatives}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.mass_single, BMSZ.Counting.Continuation.AV.Packet.mass_simple, BMSZ.Counting.Continuation.AV.Packet.mass_separate}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.mass_equiv, BMSZ.Counting.Continuation.AV.Packet.mass_once}
+  \leanok
+  \uses{lem:uh_series_sum,lem:uh_double}
+  Assume for each $i$ a series $\ell_i$ of $F_i$ whose terms belong to $\mathcal P$,
+  with $r_x(\ell_i)=R(F_i,x)=e_i(x)$. Then the $F_i$ are simple packet members,
+  distinct up to pair isomorphism, and give all classes exactly once. Only the
+  chosen series need satisfy these equalities.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each series is nonempty by evaluating the sum at a preimage of $i$. Choose the
+  first member for each index. The partial sum bound gives all the hypotheses of the
+  two-occurrence argument. If a second term were present, its sum with the first
+  would violate that argument. Each $F_i$ is therefore equivalent to its only
+  constituent. Apply separation and saturation to the actual $F_i$.
+\end{proof}
+
+\begin{theorem}[The counting step on the specified real form]
+  \label{thm:uh_induction}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.unitary_card, BMSZ.Counting.Continuation.AV.Packet.unitary_distinct, BMSZ.Counting.Continuation.AV.Packet.unitary_equiv}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.unitary_exhaustion, BMSZ.Counting.Continuation.AV.Packet.unitary_partition, BMSZ.Counting.Continuation.AV.Packet.unitary_simple}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.unitary_upper, BMSZ.Counting.Continuation.AV.Packet.unitary_factor_card, BMSZ.Counting.Continuation.AV.Packet.unitary_factor_equiv}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.unitary_factor_once, BMSZ.Counting.Continuation.AV.Packet.unitary_factor_separate, BMSZ.Counting.Continuation.AV.Packet.unitary_factor_simple}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.unitary_factor_transfer}
+  \leanok
+  \uses{thm:uh_orbits,thm:uh_factor,lem:uh_global}
+  Take $\Omega$ and $L$ as in the Hermitian partition. Let $F_i$ be a family of
+  pairs for the chosen real setting. Assume the factor and sum hypotheses above with
+  the indicator given by the signed support of $i$. Assume positive detection,
+  invariance and the bound by the length of the shifted list. Then $F_i$ are simple,
+  their classes give a bijection from $L$, and the number of simple classes is
+  exactly the length of the list.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the Hermitian orbit partition to replace the support condition by the fibre
+  indicator. The list length is $|L|$. Apply classification from the factors and
+  take cardinalities. The same conclusion follows under the sufficient conditions of
+  global additivity and block membership of the whole pairs. If $L$ is empty the
+  list bound rules out every member. In either case all class comparisons retain the
+  entire compact action.
+\end{proof}
