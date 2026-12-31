@@ -6,7 +6,7 @@
 
 ## New written arguments
 
-[Read the sixteen chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.
+[Read the seventeen chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.
 
 | Start with | Argument | Remaining dependency |
 |---|---|---|
@@ -26,8 +26,9 @@
 | [Complex flag models](../src/chapters/written_complexflags.tex) | Component group bound (J1) for all common parameters and positivity for the scalar flag families listed at the end | Realization or exclusion of the remaining lines [#804](https://github.com/jiajunma/unipotentrepn/issues/804) |
 | [Real signature spin](../src/chapters/written_sigspin.tex) | Odd length obstruction for every parameter and the complete single bad pair argument for B and D | Several pairs and the nonempty good part [#805](https://github.com/jiajunma/unipotentrepn/issues/805) |
 | [Regular character detection](../src/chapters/written_traces.tex) | Distribution trace without positivity, radial equations, singular support and the single root transition | Apply the projected tensor tests at singular parameters [#805](https://github.com/jiajunma/unipotentrepn/issues/805) |
+| [Singular numerators](../src/chapters/written_numerators.tex) | Reduced central fibre, common tensor projectors and the full symmetric power test (NT2) | Compute the permitted coefficients on each real Cartan |
 
-**Shortest route for A-2.1.** Start with chapter 8. The representation from (2.2) is the input, and the positive form is pulled back by one nonzero intertwiner. For the mixed cases it suffices to span the space of simple classes by classes of positive representations. Thus one can omit the common-constituent chapter when proving unitarity. The stronger packet bijection in A-2.3 uses it. The links in chapters 8–16 open individual steps in the public reader. The theorem on the broader class of real forms in A-2.2 has additional requirements.
+**Shortest route for A-2.1.** Start with chapter 8. The representation from (2.2) is the input, and the positive form is pulled back by one nonzero intertwiner. For the mixed cases it suffices to span the space of simple classes by classes of positive representations. Thus one can omit the common-constituent chapter when proving unitarity. The stronger packet bijection in A-2.3 uses it. The links in chapters 8–17 open individual steps in the public reader. The theorem on the broader class of real forms in A-2.2 has additional requirements.
 
 **Exchanged factors in A-2.2.** In chapter 12 prove the two directions of (T2) separately, then work over a rational function field in the squared exponential variables. The top polynomial monomials with parity tags in (T3) recover the two row lists by (T4). A genuine spin action would interchange the lists of counts, which is impossible. This gives a proof of the conclusion of [the spin paper, Theorem 7](https://arxiv.org/pdf/2303.03571#page=6) without invoking its assertion. Equality of the ordinary orbit dimensions would lose this information.
 
@@ -38,6 +39,8 @@
 **Real signature spin in A-2.2.** Chapter 15 uses a rotation in a primitive two-plane to exclude repetitions of one bottom sign at an odd length. With a single bad pair and empty good part, the odd chart is a square matrix space. In B the middle line supplies the extra row. Invertibility of the dual matrix forces the dense position onto a graded orbit. Compact conjugation by a simultaneous orientation reversal supplies the second class. For more steps the residual flag requires a separate argument.
 
 **An analytic test for the upper bound.** Chapter 16 constructs the distribution on each given smooth action. The estimate in (TR2) removes the need for an invariant norm. For the singular locus use the flat Casimir equation (TR4), the transverse Euler weights and the two nilpotent operators. The wall test checks a possible delta at the vertex separately. These steps can be reused without assuming that every pair module has been globalized.
+
+**Testing a singular character.** For a given simple killed by the greatest ideal, use (NT3) on the module and on a highest weight witness. The weight rows isolate each exponential coefficient, even on a singular wall. Test every symmetric power of degree below the required order after a uniform lift on the wall cosets. Testing one vector in each degree would be insufficient.
 
 ## Find a proof
 
@@ -93,4 +96,4 @@ Every intervening difference in the second chain is effective and their sum is $
 
 Run `python3 tools/written_proofs.py` at the repository root. Use `--write` to refresh section pages and `--export FILE` for the reader data. The generator checks the chapter list, label destinations, declared dependencies and paper identifiers against [the concordance](entries.tsv), [the companion](ac/nodes.tsv) and [the graded comparison](ac_steps.tsv). Prerequisite issue links describe planned work. They are separate from proof dependencies. An absent dependency annotation gives no assurance of self-containment.
 
-The public snapshot includes 6,411 definition and statement labels from 693 chapter files and 14,131 declared dependency edges. The second graph contains 534 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.
+The public snapshot includes 6,411 definition and statement labels from 694 chapter files and 14,131 declared dependency edges. The second graph contains 534 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.
