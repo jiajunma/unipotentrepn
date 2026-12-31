@@ -1532,3 +1532,7 @@ import CombUnipotent.LeviExtension.PencilFourGrading
 import CombUnipotent.LeviExtension.PencilFourSign
 import CombUnipotent.LeviExtension.PencilFourAmbient
 import CombUnipotent.LeviExtension.PencilFourDeformation
+import CombUnipotent.LeviExtension.PencilFourZero
+import CombUnipotent.LeviExtension.PencilFourPair
+import CombUnipotent.LeviExtension.PencilFourLeft
+import CombUnipotent.LeviExtension.PencilFourRight
