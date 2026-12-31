@@ -1456,3 +1456,4 @@ import CombUnipotent.LeviExtension.PencilTangentOrigin
 import CombUnipotent.LeviExtension.PencilTangentValue
 import CombUnipotent.LeviExtension.PencilTangentVector
 import CombUnipotent.LeviExtension.PencilTangentImage
+import CombUnipotent.LeviExtension.PencilTangentEntry
