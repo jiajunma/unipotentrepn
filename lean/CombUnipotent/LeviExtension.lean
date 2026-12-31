@@ -1715,3 +1715,6 @@ import CombUnipotent.LeviExtension.PencilColumnSign
 import CombUnipotent.LeviExtension.PencilColumnEntry
 import CombUnipotent.LeviExtension.PencilColumnIdentity
 import CombUnipotent.LeviExtension.PencilColumnResidual
+import CombUnipotent.LeviExtension.PencilColumnLimit
+import CombUnipotent.LeviExtension.PencilColumnZero
+import CombUnipotent.LeviExtension.PencilColumnNonzero
