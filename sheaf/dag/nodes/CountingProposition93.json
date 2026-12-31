@@ -1,0 +1,60 @@
+{
+  "id": "CountingProposition93",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/bad.md §B3",
+  "statement": "Corrected C-9.3. Normalized induction for the relevant entirely bad group is simple, belongs to the specified packet and defines a bijection of (9.3) with full compact and genuine actions.",
+  "stmt_deps": [
+    "CountingExteriorTest",
+    "CountingMarkedBlocks",
+    "CountingPairPaintings"
+  ],
+  "proof_deps": [
+    "CountingBadConstituents",
+    "CountingFineConstituent",
+    "CountingLemma92",
+    "CountingCorollary87",
+    "CountingProposition86"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks.",
+    "issue": 780,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/bad.md",
+      "papers/BMSZ_JEMS_correction.tex#L389",
+      "lean/blueprint/papers/ac/fine-types.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=62",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=61"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/bad.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "By C-9.2 the number of inputs equals the corrected\nbad painting count. By C-8.7 applied to the actual\nrelevant entirely bad group this equals the number\nof simple classes in its primed packet. In the split\neven case either chosen orientation gives that count.\nIn quaternionic orthogonal type the relevant component\nis the type I component of U4. Thus the injection\n$\\pi'\\mapsto F(Y(\\pi'))$ is onto. Every simple factor\nof every $Y$ belongs to this packet by B1, so every\nsuch factor has total test multiplicity one. Additivity\ngives\n$$\n       \\operatorname{length}(Y)\n        =\\sum_T\\dim\\operatorname{Hom}_{K_0}(T,Y)=1 .\n$$\nThis also proves nonvanishing. Hence $Y=F(Y)$ up to\nisomorphism, and the normalized induction of (9.3)\nitself is the required bijection. No uniqueness of a\nreal orbit over the complex orbit enters the proof.",
+      "uses": [
+        "CountingBadConstituents",
+        "CountingFineConstituent",
+        "CountingLemma92",
+        "CountingCorollary87",
+        "CountingProposition86"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

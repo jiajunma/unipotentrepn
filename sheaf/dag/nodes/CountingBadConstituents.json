@@ -1,0 +1,80 @@
+{
+  "id": "CountingBadConstituents",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/bad.md §B1",
+  "statement": "For each relevant entirely bad factor and every linear packet input the normalized induction in (9.3) has the indicated exact central character and finite length, and every simple factor belongs to that factor packet.",
+  "stmt_deps": [
+    "CountingExteriorTest",
+    "CountingMarkedBlocks",
+    "CountingPairPaintings"
+  ],
+  "proof_deps": [
+    "CountingTheorem212",
+    "CountingLemma92",
+    "CompactSectionStages",
+    "CountingLemma66",
+    "ACC8m",
+    "CountingNormalizedCenter",
+    "HalfNeutralStrings",
+    "ACFC3",
+    "CountingLemma217",
+    "NormalizedInductionSpecialization",
+    "CountingBadInductionCycle",
+    "CountingTopSimplicity"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks.",
+    "issue": 780,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/bad.md",
+      "papers/BMSZ_JEMS_correction.tex#L389",
+      "lean/blueprint/papers/ac/fine-types.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=62",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=61"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/bad.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Use the bad group $G_b$ of (6.19), the chosen relevant\norbit on it, and its parabolic $P_b$. In the two symplectic\nrows $C,C^*$ this is the split or quaternionic **even\northogonal** group on the bad part. Write $h_i$ for the\nrow lengths of $\\check{\\mathcal O}'_b$ in decreasing order.\nBy J3–J5 every linear input is induction from these\nblocks with precisely the signs specified by its painting.\nIn quaternionic type the actual sizes are $h_i/2$.\nThe real linear inputs on the metaplectic Levi have the\nextra single sheet of J5. Refining the maximal null plane\nby this linear flag and using N2 identifies the normalized\ninduction $Y$ with induction from the corresponding scalar\ncharacters in the same order. The orthogonal residual is\nzero or the single negative line, with trivial special group.\nThe metaplectic residual on the zero space has its prescribed\ngenuine character. In the Levi multiplication the two deck\nsigns agree, so the joint product descends through the\ndiagonal kernel. In compact coordinates the root on the\nproduct is the product of the roots. Thus the quotient\nacts by the prescribed single genuine sign.",
+      "uses": [
+        "CountingTheorem212",
+        "CountingLemma92",
+        "CompactSectionStages",
+        "CountingLemma66",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "J1 places the strings $\\rho_{h_i}$ on the marked half.\nThey are exactly the half-neutral coordinates of the\npaired diagram. Indeed a pair of equal rows has its two\nstrings opposite in the self-dual space, and the string\non a single member is stable as a multiset under negation.\nIn positive very even rank the product of these coordinates\nin a half-frame of the actual plane selects the correct\nfull central value by P11–P12 and relevance of that plane.\nAny determinant change on identifying this frame with\nthe marked frame acts on the parameter by the corresponding\nsign change, exactly as on that polynomial. In the other\ncases there is no additional component choice. At rank zero\nuse the empty list and the stipulated kernel action.\n\nThe normalized flag module is admissible and has finite\nlength by N6. By the mixed calculation\nwith the good part empty, the symbol of every subquotient\nlies in the connected closure for this central character.\nBy J2 every simple factor of $Y$ belongs to the required\nprimed packet. At this stage no length-one conclusion\nfollows from the individual top coefficients. There can\nbe more than one top orbit.",
+      "uses": [
+        "CountingNormalizedCenter",
+        "HalfNeutralStrings",
+        "ACFC3",
+        "CountingLemma217",
+        "NormalizedInductionSpecialization",
+        "CountingBadInductionCycle",
+        "CountingTopSimplicity"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

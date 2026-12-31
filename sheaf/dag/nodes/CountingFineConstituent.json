@@ -1,0 +1,75 @@
+{
+  "id": "CountingFineConstituent",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/bad.md §B2",
+  "statement": "In each induction of B1 exactly one factor counted with multiplicity carries a tested compact type. Its isomorphism class determines the input, using exterior powers of the dual defining unitary representation with the common sheet in M.",
+  "stmt_deps": [
+    "CountingExteriorTest",
+    "CountingMarkedBlocks",
+    "CountingPairPaintings"
+  ],
+  "proof_deps": [
+    "CountingBadConstituents",
+    "ACFT1",
+    "ACF6",
+    "CountingLemma92",
+    "ACFT2",
+    "ACFT3",
+    "ACFT4m",
+    "CountingTheorem212",
+    "CountingProposition74"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks.",
+    "issue": 780,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/bad.md",
+      "papers/BMSZ_JEMS_correction.tex#L389",
+      "lean/blueprint/papers/ac/fine-types.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=62",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=61"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/bad.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Test all exterior powers of the first orthogonal factor\nof size $n_b$ in the split orthogonal cases, including\nthe odd group. In $M$ test all exterior powers of the\ndual of the defining unitary space, multiplied by the\nhalf determinant restricting to the character chosen in\n(2.15). In the quaternionic orthogonal case test just\nthe trivial type. Count compact homomorphisms from\nthese tests and add the dimensions.\n\nBy FT1 the sum is one for the split orthogonal cases.\nIn $M$ the compact block projection is to the orthogonal\nsubgroups on the blocks. After canceling the half determinant\neach dual block restricts to the self-dual defining\northogonal representation. Hence the independent signs\nforce the basis covector wedge of exactly the marked\ncoordinates, in just the sum of their sizes as degree.\nThe full block group acts on that line by the required\nproduct of determinants. This proves the same assertion\nfor the dual convention. In quaternionic orthogonal\ntype the inducing character is trivial. The constant\nfunction spans the only compact invariant line by\ncompact transitivity. For the empty flag take just\nthe zeroth power or trivial type with the indicated\nkernel action. Exactness of compact projection in\nfinite-length sequences gives just one simple factor\n$F(Y)$ of total test multiplicity one, occurring once.",
+      "uses": [
+        "CountingBadConstituents",
+        "ACFT1",
+        "ACF6",
+        "CountingLemma92"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We check separation on that factor. The operator proof\nFT2–FT4 applies verbatim in the orthogonal cases. For\n$M$ replace the polynomial $(QR)^m$ of FT2 on $E$\nby $(RQ)^m$ on $E^\\vee$, where $Q:E^\\vee\\to E$ and\n$R:E\\to E^\\vee$. It transforms by conjugation on\n$E^\\vee$. On the split torus it has the same diagonal\n$\\nu_i^{2m}$, so the derivation on the exterior slots\ngives the same leading sum on the covector wedge. The\ntwisting line carries the identity. The minimal-series\nembedding uses exactly the repeated sign strings with\nexponents $-\\rho_{h_i}$, since all linear half moduli\nare unchanged and the common cover character cancels\nin the adjacent intertwiner. The FT3 computation is an\nisomorphism of the generic pair modules, so it preserves\nthe operator scalar on the dual test too. Polynomial\nextension and the degree induction of FT4 now recover\nthe same marked power sums. Exactness and naturality\non the line in FT2 allow all these scalars to be read\non $F(Y)$.\n\nConsequently isomorphic distinguished factors give the\nsame marked multiplicities at every height, hence the\nsame linear painting by A3 and the same input by C-2.12\nand J5. The quaternionic row has only one input, so\nseparation holds there as well. This proves injectivity\nbefore any assumption of simplicity of $Y$.",
+      "uses": [
+        "ACFT2",
+        "ACFT3",
+        "ACFT4m",
+        "CountingTheorem212",
+        "CountingProposition74",
+        "CountingLemma92"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
