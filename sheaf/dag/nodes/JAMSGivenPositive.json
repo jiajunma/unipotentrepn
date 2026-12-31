@@ -1,0 +1,65 @@
+{
+  "id": "JAMSGivenPositive",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_givenform.tex",
+  "statement": "If one simple quotient of M has a positive pair form, the given representation has a continuous positive definite invariant form on its own space, the pair quotient is injective, and the unitary completion realizes that simple pair.",
+  "stmt_deps": [
+    "JAMSGivenAction"
+  ],
+  "proof_deps": [
+    "PositiveCompactProjection",
+    "PositiveFrequencyBound",
+    "PositiveCompactGrid",
+    "JAMSGivenQuotient",
+    "IntegratePositivePair"
+  ],
+  "bmsz": {
+    "scope": "JAMS §2.1. The ten Table 2.1 groups on the stated real or quaternionic defining spaces, full compact groups, covering preimages and kernels. Also allow determinant-one subgroups with the stated matrix form. No central character is needed for integration. On a given original space in (2.2) assume the paper hypotheses, retaining moderate growth for every seminorm. All positive Hilbert forms below are linear in the first variable.",
+    "issue": 810,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_givenform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_givenform.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Fix one $e=e_E$ with $eS\\ne0$. Take $a$ in (UF1)\nfor $q=\\|T_E(\\cdot)\\|$ and set\n$$\n       p(w)=\\sup_{g\\in G} H(g)^{-a}\\|eU(g)w\\|,\n       \\qquad\n       L(w)=\\max_j\\|dU(Y_j)w\\|.\n$$\nHere $Y_1,\\ldots,Y_d$ lists both real bases and\n$L$ is used on smooth Hilbert vectors. The empty\nmaximum is zero. The seminorm $p$ is bounded by the\nHilbert norm and $p(U(g)w)\\le H(g)^a p(w)$. Its\nkernel is a closed invariant subspace missing $eS$,\nso it is a norm. By (UF2),\n$p(r(v))\\le q_1(v)$ on $M$.\n\nUse the compact word $D_K=1-\\sum K_j^2$ and write\n$d_E\\ge1$ for its scalar on type $E$. For $w\\in e_E S$\nthe identity for $Z$ gives\n$$\n       \\sum_j\\|dU(Y_j)w\\|^2\n                    =(2(d_E-1)-c)\\|w\\|^2 .\n$$\nUse (UF3) with $R=C'(1+d_E)^{1/2}$, choosing $C'$\nto cover all the types, and enlarge the exponent\nto an integer $b$. For $v\\in M$ and integer $m\\ge0$,\nusing compact invariance of $p$ and the character\nprojection of variation at most $(\\dim E)^2$ gives\n$$\n  \\|e_E r(v)\\|\n     \\le C'' d_E^{b-m}(\\dim E)^2\\,q_1(d\\pi(D_K^m)v).        \\tag{UF8}\n$$\nHere $q_1$ is still the single seminorm from the one\nfixed projection in (UF2). The type $E$ in (UF8)\nis arbitrary.",
+      "uses": [
+        "PositiveCompactProjection",
+        "PositiveFrequencyBound",
+        "PositiveCompactGrid",
+        "JAMSGivenQuotient",
+        "IntegratePositivePair"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Choose $m$ so the sum of (UF8) converges by dyadic\ngrouping. This bounds $\\|r(v)\\|$ on $M$ by a continuous\nseminorm on $F$. Completeness of $\\mathcal H$ and\ndensity give a continuous linear map $J:F\\to\\mathcal H$\nextending $r$. On $F$, $e_E J=T_E$ by continuity\nfor each $E$. Thus (UF2) proves $J\\pi(g)=U(g)J$,\nfirst on $M$ by separation by all compact projections,\nthen everywhere. The kernel is closed invariant and\n$J$ is nonzero, so the kernel is zero by irreducibility.\nIts image contains $S$ and is dense. Consequently\n$$\n                         (Jv,Jw)_{\\mathcal H}                \\tag{UF9}\n$$\nis the required continuous invariant positive definite\nHermitian form on $F$. Its unitary completion is $U$.\nThe initial simple quotient was used only to obtain\nthis form. In particular its map on $M$ is now injective.",
+      "uses": [
+        "PositiveCompactProjection",
+        "PositiveFrequencyBound",
+        "PositiveCompactGrid",
+        "JAMSGivenQuotient",
+        "IntegratePositivePair"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

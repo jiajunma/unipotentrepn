@@ -1,0 +1,99 @@
+{
+  "id": "JAMSGivenQuotient",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/forms.md",
+  "statement": "M is a nonzero dense admissible finite-length pair and has a simple admissible quotient inheriting the ideal and sector. The original action has the height bounds (UF1), and its invariant trace Casimir acts by a scalar.",
+  "stmt_deps": [
+    "JAMSGivenAction"
+  ],
+  "proof_deps": [
+    "ACC1",
+    "ACA1",
+    "ACA2",
+    "ACV1",
+    "ACV2",
+    "NilpotentCompactMultiplicity",
+    "ACB2"
+  ],
+  "bmsz": {
+    "scope": "JAMS §2.1. The ten Table 2.1 groups on the stated real or quaternionic defining spaces, full compact groups, covering preimages and kernels. Also allow determinant-one subgroups with the stated matrix form. No central character is needed for integration. On a given original space in (2.2) assume the paper hypotheses, retaining moderate growth for every seminorm. All positive Hilbert forms below are linear in the first variable.",
+    "issue": 810,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/src/chapters/written_finitepair.tex",
+      "lean/blueprint/src/chapters/written_givenform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/forms.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Write $F=X.V$ and $\\pi(g)=X.{\\rm act}(g)$ for the\ngiven action. It is nonzero. Write $K_0$ for the\nfull real compact group and $K$ for its complexification.\nUse A1 on the four type A rows and C1 on the\nremaining six. Put\n$$\n  M=\\{v\\in F:\\dim\\langle\\pi(k)v:k\\in K_0\\rangle<\\infty\\},\n  \\qquad j:M\\longrightarrow F,\\quad v\\longmapsto v.          \\tag{JP3}\n$$\nThe point of using the inclusion $j$ is that all\ndifferentials, equations of the ideal and compact\ntests can be compared on the same vectors.\n\nOn type A, $K_0$ is the inverse image of the unitary\nmatrices under the given defining map $m$. This is\nexactly the set $m(k)^*m(k)=1$ in the finite-vector test.\nFor the real row this gives the full orthogonal group.\nFor the quaternionic row the representation is on\n$\\mathbf C^{2n}$ by the two conjugate blocks, with the\nminus sign in the upper right block. It is unitary\nexactly when the quaternionic columns are orthonormal,\nby multiplying the two block matrices. For the unitary\nrows, preserving both the positive form and the given\nsigned form is equivalent to commuting with the sign\nmatrix and acting unitarily on both blocks. Over this\nproduct retain the root of the \\emph{product} of the two\ndeterminants on the covered row. At size zero this\nretains both lifts of the identity. For a classical\ngroup $S$ use the subgroup of $S.G$ above the compact\nmatrices of its native model. Its action on $F$ is\nthe restriction of the given operators along the\nsubgroup inclusion. In each case the vectors in\n(JP3) form a subspace by adding finite spans.",
+      "uses": [
+        "ACC1",
+        "ACA1",
+        "ACA2",
+        "ACV1",
+        "ACV2",
+        "NilpotentCompactMultiplicity",
+        "ACB2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the given smooth Fréchet representation $F$ of moderate growth\nin one of the ten matrix rows, irreducible, with finite length on\nthe compact-finite space, the specified ideal and the given sector.\nUse the full compact preimage, including the lifts at size zero.\nThe compact space here means the algebraic sum $M$ of all the\nfinite-dimensional compact submodules. It is dense by V1.\nThe derivatives in V2 preserve it, since the\ncompact span of a derivative lies in the image of the old compact\nspan tensored with the adjoint representation. Compact and Lie\nstability for the operators in the length hypothesis therefore\ngive precisely the submodules of this pair. In matrix coordinates\nthe real velocities span the complexification by splitting at the\nreal structure, and testing the derivative in a cover uses the\nidentity lift. The prescribed Lie action agrees on these letters\nby the given orbit derivative, then on all words. A change of\nadapted basis conjugates those matrices and the form relations,\nso gives inverse enveloping algebra maps. In particular the ideal\nannihilation test uses the original operators.",
+      "uses": [
+        "ACC1",
+        "ACA1",
+        "ACA2",
+        "ACV1",
+        "ACV2",
+        "NilpotentCompactMultiplicity",
+        "ACB2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take a simple pair quotient of $M$ by the ascending chain condition.\nThe annihilation and sheet conditions pass to this quotient.\nEach compact multiplicity is finite already on $M$. For the six\nisometry groups use W1. For the other four use the\nsame argument with characteristic coefficients on the matrix\nalgebra of A1 and finite nilpotent orbit lists\nof A2. The full invariant coefficients are central after\nsymmetrization and the countable-dimensional argument applies\nunchanged. Compact projection is exact, so the quotient is\nadmissible as well. Any nonzero compact span generates it.\n\nThe word $Z$ in (UF2) for the real trace acts by a scalar.\nIts symbol is the inverse trace tensor and the word is\nsymmetrized and invariant under the full group by invariance\nof the trace. The packet ideal contains the differences of all\nsuch invariant central words from their specified scalars.\nThis remains true with only the square of the Pfaffian fixed.\nThe same argument applies to the trace powers needed in (UF7).\nIn the applications below on an arbitrary simple pair, scalar\naction also follows from the countable-dimensional argument.",
+      "uses": [
+        "ACC1",
+        "ACA1",
+        "ACA2",
+        "ACV1",
+        "ACV2",
+        "NilpotentCompactMultiplicity",
+        "ACB2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Set $H(g)=1+\\|g\\|_{\\rm HS}^2+\\|g^{-1}\\|_{\\rm HS}^2$\nin the compact frame. It is symmetric under inversion,\nbi-$K$-invariant and submultiplicative. The defining\nheight using absolute entries is bounded by a constant\ntimes $H$. On a polar diagonal every positive radial\ncoordinate is at most the logarithm of the larger of\nthe two operator norms and one. Thus the exponential\nof their sum is bounded by a fixed power of $H$ too.\nModerate growth gives for each continuous seminorm $q$\nan exponent $a\\ge0$ and a continuous seminorm $q_1$\nsuch that\n$$\n                 q(\\pi(g)v)\\le H(g)^a q_1(v).              \\tag{UF1}\n$$\nThe compact projections $e_E$ for simple types $E$\nare continuous on $F$ by compact integration. They\ntake values in $M$ by the finite translate span of\na matrix coefficient.",
+      "uses": [
+        "ACC1",
+        "ACA1",
+        "ACA2",
+        "ACV1",
+        "ACV2",
+        "NilpotentCompactMultiplicity",
+        "ACB2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

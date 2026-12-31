@@ -1,0 +1,82 @@
+{
+  "id": "PositiveCompactProjection",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_givenform.tex",
+  "statement": "For any simple positive quotient r:M→S of the given M and its unitary completion U, T_E=r e_E is continuous and T_E π(g)v=e_E U(g) r(v) on M for every g,E.",
+  "stmt_deps": [
+    "JAMSGivenAction"
+  ],
+  "proof_deps": [
+    "JAMSGivenQuotient",
+    "IntegratePositivePair",
+    "PositiveWordRadius",
+    "ACV2"
+  ],
+  "bmsz": {
+    "scope": "JAMS §2.1. The ten Table 2.1 groups on the stated real or quaternionic defining spaces, full compact groups, covering preimages and kernels. Also allow determinant-one subgroups with the stated matrix form. No central character is needed for integration. On a given original space in (2.2) assume the paper hypotheses, retaining moderate growth for every seminorm. All positive Hilbert forms below are linear in the first variable.",
+    "issue": 810,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_givenform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_givenform.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use (UF1), the Casimir scalar on the given space and the chosen simple positive quotient.\n\nBy the pair assertion and (UH1)--(UH4) let $U$ on\n$\\mathcal H$ be its irreducible unitary completion.\nWe identify $S$ with its compact-finite vectors. For\nevery type $E$ the map\n$$\n                     T_E=r e_E:F\\to e_E S\n$$\nis continuous, since $e_E M$ is finite dimensional.\nWe first verify the identity\n$$\n            T_E\\pi(g)v=e_E U(g)r(v)\n                   \\qquad (v\\in M,\\ g\\in G).                \\tag{UF2}\n$$\nNo continuity of $r$ on $M$ is used here.\n\nUse the trace form $B(X,Y)=\\operatorname{Re}\\operatorname{tr}(XY)$\non the real Lie algebra in this frame. It is\nnondegenerate since adjoints preserve the real algebra.\nUse orthonormal bases for $-B$ on the compact letters\n$K_j$ and $B$ on the perpendicular letters $P_i$.\nThe word $Z=\\sum_i P_i^2-\\sum_j K_j^2$ is central and\ninvariant under every component, by invariance of\nthe inverse tensor of $B$. It acts by a scalar $c$\non $F$ by the packet character. The adjoint determinant\nhas absolute value one by the same form, so Haar\ndensity is right and left invariant.",
+      "uses": [
+        "JAMSGivenQuotient",
+        "IntegratePositivePair",
+        "PositiveWordRadius",
+        "ACV2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a scalar coordinate $\\ell$ of $T_E$ and $v\\in M$\nwe give the following short analyticity check. Put\n$f(g)=\\ell(\\pi(g)v)$ and differentiate by $g\\exp(tX)$,\nwriting $D_X$ for this derivative. All words in $f$\nbelong to the same weighted Hilbert space\n$L^2(G,H^{-b}dg)$ for large fixed $b$. Indeed apply\n(UF1) with $q=|\\ell|$ to each differentiated vector.\nThe volume of $H\\le R$ grows at most polynomially.\nDivide the matrix ball of radius $\\sqrt R$ into\nboxes of side $(1+R)^{-1}$. Any two elements in the\nsame box have ratio and inverse ratio bounded in\nmatrix norm, hence belong to one translate of a fixed\ncompact set, also on a finite cover. There are only\npolynomially many boxes. Finite covers here are proper,\nas seen from finitely many relatively compact lifted\ncharts above a compact set.\n\nFor $u$ any word derivative of $f$, integration by\nparts gives\n$$\n \\left| (D_X^2 u,u)+\\|D_Xu\\|^2\\right|\n                \\le C_X\\|D_Xu\\|\\,\\|u\\| .\n$$\nIndeed the logarithmic derivative of $H$ is bounded\nby differentiating the two matrices and using the\noperator norm of $X$. Insert a smooth cutoff in\n$H/R$, one up to $1$ and zero past $2$. Its derivative\nis bounded on the tail, whose contribution tends to\nzero by the two square integrals. For compact $X$\nthe error is zero.",
+      "uses": [
+        "JAMSGivenQuotient",
+        "IntegratePositivePair",
+        "PositiveWordRadius",
+        "ACV2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $a_j^2$ be the sum of the squared norms over words\nof length $j$ in the two bases. On their right compact\nspan each $D_{K_i}$ has norm at most $C(j+1)$. This\nspan is contained in the image of the compact span\nof $v$ tensored with $j$ adjoint factors, by conjugating\nthe derivatives. In the invariant tensor norm the\nbound follows by acting on one factor at a time. It\npasses to the image in the weighted norm since the\ncompact action is unitary there, and each skew adjoint\nmatrix has norm its maximum absolute eigenvalue.\nUse $D_Z u=c u$ in the integration by parts identities.\nSumming and using Cauchy--Schwarz gives\n$$\n       a_{j+1}^2\\le C(j+1)^2 a_j^2+C a_{j+1}a_j,\n       \\qquad a_j\\le C_0 C_1^j j! .\n$$\nFor pointwise bounds on a compact chart insert a cutoff\nand integrate once in each coordinate from outside the\nbox. This bounds the supremum by the $L^1$ norm of\na mixed derivative of order the chart dimension $d$.\nExpanding coordinate derivatives and using Cauchy--Schwarz\ncosts only a fixed sum of $a_{j+h}$, $0\\le h\\le d$,\nsince the coordinate derivatives act on the word\nalready formed. The fixed polynomial in $j$ is absorbed\nin another exponential. Taylor's remainder on\n$g\\exp(tX)$ now tends to zero on sufficiently short\nintervals, also for arbitrary $X$ by expanding its\npowers. This proves analyticity along the whole line.",
+      "uses": [
+        "JAMSGivenQuotient",
+        "IntegratePositivePair",
+        "PositiveWordRadius",
+        "ACV2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $U$ on $r(v)$ the same conclusion follows from\n(UH2). The two sides of (UF2) have the same derivatives\nof every order at $t=0$ on $k\\exp(tX)$, since $r$\nis a pair map. Equality propagates on the line by\noverlapping Taylor intervals. Polar decomposition in\n(UH4) proves (UF2) including components.",
+      "uses": [
+        "JAMSGivenQuotient",
+        "IntegratePositivePair",
+        "PositiveWordRadius",
+        "ACV2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

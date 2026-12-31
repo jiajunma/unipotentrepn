@@ -1,0 +1,72 @@
+{
+  "id": "PositiveCompactCompletion",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_hilbert.tex",
+  "statement": "The full matrix polar factorization holds on each specified group, the compact action extends unitarily and precisely M consists of the compact-finite vectors of its completion.",
+  "stmt_deps": [
+    "PositiveMatrixPair"
+  ],
+  "proof_deps": [
+    "ACA1",
+    "ACC1",
+    "ACV1",
+    "RealPairPolar"
+  ],
+  "bmsz": {
+    "scope": "JAMS §2.1. The ten Table 2.1 groups on the stated real or quaternionic defining spaces, full compact groups, covering preimages and kernels. Also allow determinant-one subgroups with the stated matrix form. No central character is needed for integration.",
+    "issue": 808,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_hilbert.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_hilbert.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use a real reductive group $G$ with compact subgroup\n$K$ and a $K$-invariant splitting\n$\\mathfrak g_0=\\mathfrak k_0\\oplus\\mathfrak p_0$ for\nwhich $K\\times\\mathfrak p_0\\to G$, $(k,X)\\mapsto k\\exp X$\nis a diffeomorphism. Take an invariant real symmetric\nbilinear form negative definite on the first summand,\npositive definite on the second and orthogonal between\nthem.\n\nThe proof below also allows outer components\npreserving these data. In the matrix groups use the\npositive compact frame of A1 and C1 and the real\ntrace pairing with its two signs. The adjoint of a\ngroup matrix belongs to the group. Positive powers\nof $g^*g$ stay there by diagonalization, since the\nisometry form pairs reciprocal eigenvalues and real or\nquaternionic structures preserve the positive functional\ncalculus. This gives the polar factorization with the\nfull compact group, also in the determinant-one subgroup\nby the determinant of a positive power. It lifts to a\nfinite cover by taking the exponential of the same\nnoncompact logarithm and putting the remaining factor\nin the inverse image of the compact. The same applies\nto the spin preimages and their unions of components.\n\nTake an admissible pair $M$, locally finite and smooth\non compact spans, with compact differential equal to\nthe Lie action there and the usual covariance for all\n$k\\in K$. Suppose a positive definite Hermitian form\non $M$ satisfies\n$$\n  (kv,kw)=(v,w),\\qquad (Xv,w)+(v,Xw)=0\n           \\quad(k\\in K,\\ X\\in\\mathfrak g_0).                 \\tag{UH1}\n$$",
+      "uses": [
+        "ACA1",
+        "ACC1",
+        "ACV1",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Complete in the indicated norm. Each compact operator extends by isometry and so does its inverse. The group law holds by density and strong continuity follows on approximating any vector by its dense finite spans since the operators all have norm one.\n\nFor a simple compact type $E$\nof dimension $d_E$ set\n$$\n       e_E v=d_E\\int_K\\overline{{\\rm tr}\\,E(k)}\\,k v\\,dk .\n$$\nTo check the projection, average a linear map between\ntwo simple types under both actions. Its average\nintertwines, hence vanishes for unlike types and\nequals trace divided by dimension times the identity\nfor a single type. This uses just the kernel and image\ntest and an eigenvalue. Applied to matrix units it gives\ncoefficient orthogonality and this projection formula\non each finite compact span, split by an averaged inner\nproduct. The operator is bounded on $\\mathcal H$\nby $d_E^2$ and has the same range there as on $M$,\nsince the latter range is finite dimensional and dense\nin the former. This also proves that the compact-finite\npart remains exactly $M$. Such integrals use normalized\nHaar density, obtained by translating a volume density\nat the identity to each point. Right translation\npreserves it by compactness, since it can change it\nonly by a constant and preserves total volume.",
+      "uses": [
+        "ACA1",
+        "ACC1",
+        "ACV1",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the ten rows the approximation of V1 works\non every closed compact-invariant subspace. Embed\nthe compact group in a unitary group, using the\ndefining representation with the compact sheet\ncoordinate on a cover, and adjoin a trivial coordinate.\nWrite $D$ for the resulting dimension. The function\n$\\tfrac12+(2D)^{-1}\\operatorname{Re}{\\rm tr}(k)$\nis between zero and one and equals one only at\nidentity. Normalize its positive integer powers to\nhave integral one. The mass off any identity\nneighbourhood tends to zero by comparing the strict\nmaximum there with a larger lower bound on a smaller\nopen neighbourhood of positive measure. The averages\ntherefore converge on every vector. Their images\nare compact-finite because a polynomial in matrix\nentries and their conjugates has finite translate\nspan. This also gives separation by the projections\n$e_E$.",
+      "uses": [
+        "ACA1",
+        "ACC1",
+        "ACV1",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

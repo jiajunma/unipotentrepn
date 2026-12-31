@@ -1,0 +1,92 @@
+{
+  "id": "IntegratePositivePair",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_hilbert.tex",
+  "statement": "Every positive matrix pair has a unique strongly continuous unitary action on its completion with the given compact action and derivative. Compact-finite vectors are smooth. Simplicity is equivalent to irreducibility. Between finite-length positive pairs every pair map is bounded, and common simple factors give partial isometries.",
+  "stmt_deps": [
+    "PositiveMatrixPair"
+  ],
+  "proof_deps": [
+    "PositiveCompactCompletion",
+    "PositiveLocalProduct",
+    "PositiveWordRadius",
+    "ACV1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §2.1. The ten Table 2.1 groups on the stated real or quaternionic defining spaces, full compact groups, covering preimages and kernels. Also allow determinant-one subgroups with the stated matrix form. No central character is needed for integration.",
+    "issue": 808,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_hilbert.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_hilbert.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For a path from one in $G^0$, subdivide and multiply\nthe operators (UH3) for the successive increments\n$g_i^{-1}g_{i+1}$ in a small identity chart. Use\nsubintervals on which \\emph{all} relative increments\nare sufficiently small, possible by uniform continuity\non the parameter interval. Further subdivisions do\nnot change the product by (UH3) and a common refinement\ngives independence. A homotopy fixing endpoints does\nnot change it either. Subdivide the parameter square\nfinely enough that all pairwise relative increments\ninside each little square lie in the chart of (UH3).\nThe two products from one corner to its opposite\nequal the diagonal operator. Multiply along rows\nand cancel neighbouring vertical edges. This gives\nequality on the two paths.\n\nThe polar deformation $k\\exp X\\mapsto k\\exp(tX)$,\n$1\\ge t\\ge0$, fixes $K$ pointwise. It pushes every\nloop based at one to a loop in $K^0$. That loop\nhas operator one since the small increments there\nalready act by the given representation. Thus paths\nwith the same endpoint have equal products, by\nconcatenating with a reversed path. Left translation\npreserves increments, so concatenating with a left\ntranslated path proves multiplication on $G^0$.\nThis gives a strongly continuous unitary action\n$\\pi_0$, agreeing with the given compact action on\n$K\\cap G^0=K^0$ by the same deformation. Conjugate\nthe increments to see that every $k\\in K$ satisfies\n$k\\pi_0(g)k^{-1}=\\pi_0(kgk^{-1})$.",
+      "uses": [
+        "PositiveCompactCompletion",
+        "PositiveLocalProduct",
+        "PositiveWordRadius",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Every $g\\in G$ can be written $k h$ with $k\\in K$\nand $h\\in G^0$. Define\n$$\n                          \\pi(kh)=k\\pi_0(h).                  \\tag{UH4}\n$$\nChanging the factorization uses only $K\\cap G^0$,\nso is harmless. The conjugation rule gives the group\nlaw, and continuity follows on each open component.\nThis keeps \\emph{every} compact element and in particular\neach deck operator or component character. The derivative\nis the given Lie action on $M$ by the series. Thus\nthe representation is of the specified group itself.\nA common central subgroup acting trivially in a\nconstruction with products also acts trivially on\nthe completion by density, giving descent to the\nspecified quotient.\n\nUniqueness on this Hilbert space needs no uniqueness\ntheorem for unbounded differential operators. If an\naction has the stated differential on $M$ then along\na real one-parameter group the successive derivatives\non $v$ are its translates of $X^j v$. By unitarity\nand the integral remainder the error after order $r-1$\nat time one is at most $\\|X^r v\\|/r!$. It tends to\nzero on the common ball. Thus (UH3) and (UH4) are\nforced.",
+      "uses": [
+        "PositiveCompactCompletion",
+        "PositiveLocalProduct",
+        "PositiveWordRadius",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A pair submodule $M_1$ of a positive pair splits\northogonally. Split on each finite isotype. Distinct\nisotypes are orthogonal by compact averaging and\n(UH1) makes the algebraic perpendicular stable under\nthe real letters, hence under their complex span.\nThe series shows that $\\overline{M_1}$ is invariant\nunder small $U_X$ and therefore under the entire group,\nand the projections $e_E$ recover exactly $M_1$ from it.\nConversely a closed invariant subspace has dense\ncompact-finite vectors by the compact approximations\nabove. Its intersection with $M$ is stable\nunder the Lie letters by taking difference quotients\ninside a closed space. This proves simplicity on\nthe pair exactly when the Hilbert representation is\nirreducible.",
+      "uses": [
+        "PositiveCompactCompletion",
+        "PositiveLocalProduct",
+        "PositiveWordRadius",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If one starts with an admissible unitary action having\nfinite-dimensional compact isotypes, these isotypes\nconsist of differentiable vectors to every order.\nIndeed averaging any vector against a smooth bump\non the group gives an orbit differentiable in Hilbert\nnorm by differentiating the translates of the compactly\nsupported bump in $L^1$. A shrinking mass-one bump\napproximates the vector by strong continuity. Apply\n$e_E$. The projection preserves such differentiability\nby differentiating under the compact integral, and\ndensity on a finite-dimensional range gives the assertion\nfor every projected vector. Lie letters preserve compact\nfiniteness by adjoint covariance. In an irreducible\nadmissible unitary representation a nonzero compact\nspan therefore generates the pair, by the preceding\nsubmodule argument. This proves precisely the converse\non the admissible unitary objects occurring here.",
+      "uses": [
+        "PositiveCompactCompletion",
+        "PositiveLocalProduct",
+        "PositiveWordRadius",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Two positive forms on the same simple pair are proportional\nby a positive scalar. On each isotype form the ratio\noperator using finite-dimensional duality. Their algebraic\nsum commutes with $K$ and with real Lie letters by\n(UH1) for both forms. An eigenvalue on any nonzero\nisotype gives an invariant nonzero kernel for the\ndifference with that scalar, hence the entire simple.\nSo an isomorphism of such pairs rescales to an isometry\nand extends to a unitary intertwiner by (UH3)--(UH4).\nBetween finite-length positive pairs each pair map\nis bounded. Split into finitely many orthogonal simples\nas above, and its component maps are either zero or\nscalar multiples of such isometries. In particular a\ncommon simple summand gives a partial isometry between\nthe completions, zero on the orthogonal complement\nof the chosen copy.",
+      "uses": [
+        "PositiveCompactCompletion",
+        "PositiveLocalProduct",
+        "PositiveWordRadius",
+        "ACV1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "id": "PositiveFrequencyBound",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_givenform.tex",
+  "statement": "For any fixed a and e of this definition there are C,b so ‖w‖ ≤ C Rᵇ p(w) whenever L(w) ≤ R‖w‖, R ≥ 1, uniformly on smooth Hilbert vectors.",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "IntegratePositivePair",
+    "PositiveCompactCompletion",
+    "NilpotentCompactMultiplicity",
+    "ACV1",
+    "SchwartzFourier"
+  ],
+  "bmsz": {
+    "scope": "JAMS §2.1. The ten Table 2.1 groups on the stated real or quaternionic defining spaces, full compact groups, covering preimages and kernels. Also allow determinant-one subgroups with the stated matrix form. No central character is needed for integration.",
+    "issue": 809,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/papers/lifts/forms.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_givenform.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Set $H(g)=1+\\|g\\|_{\\rm HS}^2+\\|g^{-1}\\|_{\\rm HS}^2$\nin the compact frame. It is symmetric under inversion,\nbi-$K$-invariant and submultiplicative. The defining\nheight using absolute entries is bounded by a constant\ntimes $H$. On a polar diagonal every positive radial\ncoordinate is at most the logarithm of the larger of\nthe two operator norms and one. Thus the exponential\nof their sum is bounded by a fixed power of $H$ too.\n\n$$\n       p(w)=\\sup_{g\\in G} H(g)^{-a}\\|eU(g)w\\|,\n       \\qquad\n       L(w)=\\max_j\\|dU(Y_j)w\\|.\n$$\nHere $Y_1,\\ldots,Y_d$ lists both real bases and\n$L$ is used on smooth Hilbert vectors. The empty\nmaximum is zero. The seminorm $p$ is bounded by the\nHilbert norm and $p(U(g)w)\\le H(g)^a p(w)$. Its\nkernel is a closed invariant subspace missing $eS$,\nso it is a norm.",
+      "uses": [
+        "IntegratePositivePair",
+        "PositiveCompactCompletion",
+        "NilpotentCompactMultiplicity",
+        "ACV1",
+        "SchwartzFourier"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We prove that there are constants $C,b_0$ such that\n$$\n L(w)\\le R\\|w\\|,\\quad R\\ge1\n   \\quad\\Longrightarrow\\quad\n             \\|w\\|\\le C R^{b_0}p(w).                        \\tag{UF3}\n$$\nThe estimate only uses the unitary group operators,\nthe invariant character and elementary frequency tests.\nFor fixed $R$ let $C(R)$ be the supremum of the\nratios $\\|w\\|/p(w)$ over nonzero smooth vectors in\nthis inequality, enlarged to at least one. It is\nfinite. Use a compact polynomial approximate identity\nas in V1. In a small compact exponential ball the\nerror of translation is bounded by a constant times\nthe radius times $L(w)$ by unitarity and one integration.\nOff that ball it is at most $2\\|w\\|$. Choose one\naverage with total error at most $\\|w\\|/2$ for the\ngiven $R$. Its image is in a fixed finite sum of\nfinite isotypes, on which the two norms are equivalent.\nThe average does not increase $p$ by compact invariance.\nThis proves the claim. If $d=0$, $R=1$ suffices.\n\nIf (UF3) failed, $C(2R)/C(R)$ would be unbounded\nat arbitrarily large $R$, since otherwise dyadic\niteration and monotonicity give a polynomial bound.\nChoose $R_i\\to\\infty$ and smooth unit vectors $w_i$\nsuch that $L(w_i)\\le2R_i$ and $C(R_i)p(w_i)\\to0$\nby taking ratios at least half of $C(2R_i)$.\nPut $h_i=1/R_i$. For all smooth $u$ we have\n$$\n           \\|u\\|\\le C(R_i)p(u)+h_i L(u),                    \\tag{UF4}\n$$\nby the two alternatives defining $C(R_i)$.",
+      "uses": [
+        "IntegratePositivePair",
+        "PositiveCompactCompletion",
+        "NilpotentCompactMultiplicity",
+        "ACV1",
+        "SchwartzFourier"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $Y(x)=\\sum x_jY_j$ and choose a smooth cutoff\n$0\\le\\chi\\le1$ supported in an exponential chart\nin these coordinates, equal to one near zero. For\nrapidly decreasing smooth tests $\\phi$ with all\nderivatives rapidly decreasing put\n$$\n \\begin{split}\n   B_i(\\phi)&=\\int_{\\mathbf R^d}\\phi(x)\\chi(h_i x)\n               U(\\exp(h_iY(x)))w_i\\,dx,\\\\\n   Q(\\phi)&=\\limsup_i\\|B_i(\\phi)\\|\\le\\|\\phi\\|_1 .\n \\end{split}\n$$\nThis is a seminorm in $\\phi$. For fixed $g$ we have\n$C(R_i)p(U(g)B_i(\\phi))\\to0$ by the compact support\nin group coordinates and the translate bound for $p$.\nAll vector integrals here are over compact sets for\neach $i$ and can be differentiated under the integral\nby smoothness of the chosen vector.",
+      "uses": [
+        "IntegratePositivePair",
+        "PositiveCompactCompletion",
+        "NilpotentCompactMultiplicity",
+        "ACV1",
+        "SchwartzFourier"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For each fixed real letter $Z_0$ we have\n$$\n    h_i dU(Z_0)B_i(\\phi)=-B_i(\\partial_{Z_0}\\phi)+o(1)\n                                                         \\tag{UF5}\n$$\nin Hilbert norm. In coordinates $u$ write $b(u)$ for\nthe vector field of left multiplication by $\\exp(tZ_0)$.\nIt has value $Z_0$ in coordinates at zero. Integration\nby parts in $x$ applies the operator\n$-\\sum_j\\partial_j(b^j(h_i x)\\,\\cdot\\,)$ to the product\nof cutoff and test. Derivatives on coefficients or\ncutoff give a factor $h_i$, and the other coefficients\ntend to their values at zero, uniformly bounded on\nthe chart support. Dominated convergence of the\nabsolute integrals proves (UF5). For a fixed word\niterate the integration by parts on the tests before\ntaking the limit. The same product rule gives the\nproduct of the negative constant derivatives, with\nerror tending to zero. This avoids differentiating\nan unspecified error.",
+      "uses": [
+        "IntegratePositivePair",
+        "PositiveCompactCompletion",
+        "NilpotentCompactMultiplicity",
+        "ACV1",
+        "SchwartzFourier"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Apply (UF4) to $U(g)B_i(\\phi)$ and move the derivatives\nthrough $U(g)$. Unitarity gives the same $Q$ for all\n$g$. We obtain\n$$\n          Q(\\phi)\\le\\max_j\n               Q(\\partial_{\\operatorname{Ad}(g^{-1})Y_j}\\phi).\n                                                               \\tag{UF6}\n$$\nAlso, for $1\\le j\\le$ the complex matrix size, let\n$P_j(\\xi)=\\operatorname{tr}(A_\\xi^j)$, where\n$\\xi(Y)=B(A_\\xi,Y)$. Symmetrization in the enveloping\nalgebra gives the central word with this leading\npolynomial, since differentiation of the adjoint\naction commutes with symmetrization. In these real\nforms the complexified trace pairing is the matrix\ntrace pairing, and the polynomials are invariant\nunder the full complex group. Thus each word acts\nby a scalar on the simple pair $S$ by the countable dimension argument of W1. It has that action\non every smooth vector in $\\mathcal H$ too. Test\nagainst $S$ and move the letters with their skew\nadjoints, using density and the scalar identity on\n$S$ for the adjoint word, which follows by pairing\ntwo vectors of $S$. Apply this identity to $B_i(\\phi)$,\nmultiply by $h_i^j$ and use the word version of (UF5).\nIt gives\n$$\n                       Q(P_j(-\\partial)\\phi)=0.             \\tag{UF7}\n$$",
+      "uses": [
+        "IntegratePositivePair",
+        "PositiveCompactCompletion",
+        "NilpotentCompactMultiplicity",
+        "ACV1",
+        "SchwartzFourier"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take frequency tests $\\eta$ smooth of compact support\nand write\n$\\phi(x)=(2\\pi)^{-d}\\int e^{i x\\cdot\\xi}\\eta(\\xi)\\,d\\xi$.\nRepeated integration by parts gives the required rapid\ndecay, including after differentiating. Where one\n$P_j$ is nonzero, divide a test supported there by\n$(-i)^jP_j$ and apply (UF7). This gives $Q(\\phi)=0$.\nAll remaining real covectors have nilpotent $A_\\xi$,\nsince the first power traces through the matrix size\ngive the characteristic polynomial by comparing\ncoefficients of the logarithmic derivative of\n$\\det(1-t A_\\xi)$, and the characteristic polynomial\nannihilates the matrix by the adjugate identity.\n\nFor every such covector there is one $g$ with\n$|\\xi(\\operatorname{Ad}(g^{-1})Y_j)|<1/2$ for all $j$.\nMinimize the matrix norm on the closure of the real\nadjoint orbit of $A_\\xi$, restricting to a closed\nbounded ball containing a point of the orbit.\nA minimizer $A$ is nilpotent. Its commutator\n$Z_0=[A,A^\\dagger]$ is Hermitian in the real Lie\nalgebra. Differentiating the squared norm of\n$\\operatorname{Ad}(\\exp(tZ_0))A$ at zero gives\n$2\\operatorname{Re}\\operatorname{tr}(Z_0[A,A^\\dagger])\n=2\\|Z_0\\|_{\\rm HS}^2$. Thus $A$ is normal and\nnilpotent, hence zero. Approximate it by the orbit\nand use invariance of $B$. The same conjugations\nlift to both covers.",
+      "uses": [
+        "IntegratePositivePair",
+        "PositiveCompactCompletion",
+        "NilpotentCompactMultiplicity",
+        "ACV1",
+        "SchwartzFourier"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "These strict inequalities hold on a neighbourhood\nwith that fixed $g$. For a test supported there,\niterate (UF6) $m$ times. The multiplier for any\nresulting word is a product of $m$ linear factors\nof absolute value at most $1/2$ on the support.\nIts product with $\\eta$ has derivatives through\norder $d+1$ bounded by\n$C_{g,\\eta}(1+m)^{d+1}2^{-m}$, by choosing the\ndifferentiated factors. Integrating by parts $d+1$\ntimes in a largest coordinate of $x$ for $\\|x\\|\\ge1$,\nand using the undifferentiated estimate otherwise,\nbounds the inverse integral by this same expression\ntimes $C(1+\\|x\\|)^{-d-1}$. Its $L^1$ norm tends\nuniformly to zero. Hence $Q(\\phi)=0$ here too.\nPartition any compact frequency support into these\ntwo kinds of open sets with finitely many bump\nfunctions divided by their sum. Subadditivity gives\n$Q(\\phi)=0$ for every such inverse integral.",
+      "uses": [
+        "IntegratePositivePair",
+        "PositiveCompactCompletion",
+        "NilpotentCompactMultiplicity",
+        "ACV1",
+        "SchwartzFourier"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Finally choose $\\eta(0)=1$. Then $\\int\\phi=1$,\nas follows by inserting $e^{-t\\|x\\|^2/2}$ in the\nintegral and letting $t$ decrease to zero. The inner\nGaussian integral gives the probability kernel\n$(2\\pi t)^{-d/2}e^{-\\|\\xi\\|^2/(2t)}$ by the one-variable\nGaussian formula (differentiate in frequency, integrate\nby parts and normalize at zero). Replace $\\phi$ by\n$\\phi_\\epsilon(x)=\\epsilon^{-d}\\phi(x/\\epsilon)$,\nstill an inverse integral of a compact test. By\nintegrating the infinitesimal action along one\nexponential,\n$$\n     \\|U(\\exp(h_iY(x)))w_i-w_i\\|\\le 2\\sum_j|x_j|.\n$$\nIt follows that $\\limsup_i\\|B_i(\\phi_\\epsilon)-w_i\\|$\nis at most $2\\epsilon\\int\\sum_j |x_j|\\,|\\phi(x)|\\,dx$.\nThe cutoff error tends to zero by dominated convergence.\nFor small $\\epsilon$ this contradicts $Q(\\phi_\\epsilon)=0$.\nThis proves (UF3).",
+      "uses": [
+        "IntegratePositivePair",
+        "PositiveCompactCompletion",
+        "NilpotentCompactMultiplicity",
+        "ACV1",
+        "SchwartzFourier"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
