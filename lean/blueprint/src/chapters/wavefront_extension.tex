@@ -10637,3 +10637,21 @@ vacuum coordinate and its inverse.
   \leanok
   For two isotropic vectors $u,v$ paired to one and interchanged by the normalized grading, take $A x=B(v,x)u-B(u,x)v$. Symmetry of the form makes this operator skew: after expanding both pairings the two products cancel in pairs. The grading interchanges the two terms since it is isometric and involutive, so $A$ lies in the negative Cartan summand. Direct evaluation gives $Au=u$ and $Av=-v$. It kills the common perpendicular by its formula.
 \end{proof}
+
+\begin{definition}[Coefficients of the alternating four-space pencil]
+  \label{def:levi_pencil_dyad}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencilDyad, BMSZ.Theory.LeviExtension.Effective.pencilFourSlope, BMSZ.Theory.LeviExtension.Effective.pencilFourTail}
+  \leanok
+  Put $D(u,v)x=B(v,x)u+B(u,x)v$. The two coefficients are $(D(u,Tv)-D(v,Tu))/2$ and $-D(u,v)/4$.
+\end{definition}
+
+\begin{lemma}[Symmetric tensors on an alternating space]
+  \label{lem:levi_pencil_dyad_grading}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_dyad_action, BMSZ.Theory.LeviExtension.Effective.pencil_dyad_swap, BMSZ.Theory.LeviExtension.Effective.pencil_dyad_negative, BMSZ.Theory.LeviExtension.Effective.pencil_dyad_skew, BMSZ.Theory.LeviExtension.Effective.pencil_dyad_grading}
+  \leanok
+  For $\epsilon=-1$, the endomorphism $D(u,v)$ is skew. It is symmetric and linear in the indicated arguments by the defining formula. For $d=-1$ it satisfies $S D(u,v)x=-D(Su,Sv)Sx$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $D(u,v)x=B(v,x)u+B(u,x)v$. Interchanging the arguments leaves $D$ fixed and changing one sign negates it. The four products in the skewness equation cancel in pairs because the form is alternating. For the normalized grading $S$ with $B(Su,Sv)=-B(u,v)$, moving $S$ through the pairings gives $S D(u,v)x=-D(Su,Sv)Sx$.
+\end{proof}

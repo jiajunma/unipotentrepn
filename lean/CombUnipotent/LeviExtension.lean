@@ -1520,3 +1520,11 @@ import CombUnipotent.LeviExtension.PencilPlaneAmbient
 import CombUnipotent.LeviExtension.PencilPlaneSign
 import CombUnipotent.LeviExtension.PencilPlaneDiagonal
 import CombUnipotent.LeviExtension.PencilPlaneKernel
+import CombUnipotent.LeviExtension.PencilDyad
+import CombUnipotent.LeviExtension.PencilFourSlope
+import CombUnipotent.LeviExtension.PencilFourTail
+import CombUnipotent.LeviExtension.PencilDyadAction
+import CombUnipotent.LeviExtension.PencilDyadSwap
+import CombUnipotent.LeviExtension.PencilDyadNegative
+import CombUnipotent.LeviExtension.PencilDyadSkew
+import CombUnipotent.LeviExtension.PencilDyadGrading
