@@ -1727,3 +1727,6 @@ import CombUnipotent.LeviExtension.PencilColumnRight
 import CombUnipotent.LeviExtension.PencilColumnRealization
 import CombUnipotent.LeviExtension.PencilColumnProjection
 import CombUnipotent.LeviExtension.PencilColumnClosed
+import CombUnipotent.LeviExtension.PencilColumnKernel
+import CombUnipotent.LeviExtension.PencilColumnRank
+import CombUnipotent.LeviExtension.PencilColumnNormalized
