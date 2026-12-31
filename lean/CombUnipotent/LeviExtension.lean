@@ -1316,3 +1316,7 @@ import CombUnipotent.LeviExtension.ClosedPointUnit
 import CombUnipotent.LeviExtension.ClosedPointExistence
 import CombUnipotent.LeviExtension.ClosedPointKernel
 import CombUnipotent.LeviExtension.ClosedPointOpen
+import CombUnipotent.LeviExtension.GeometricFibreQuotient
+import CombUnipotent.LeviExtension.GeometricFibreInjective
+import CombUnipotent.LeviExtension.GeometricFibreFinite
+import CombUnipotent.LeviExtension.GeometricFibreRestrict
