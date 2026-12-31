@@ -342,3 +342,14 @@ projections and the trace comparison on the specified standard modules.
   \leanok
   Express the compressed trace on the last space by successive additivity. The summand in position $j$ depends only on the label $\sigma(j)$ of the quotient. Grouping by that label gives the compressed trace of each quotient model times the integer number of its occurrences. This gives zero for an empty filtration.
 \end{proof}
+
+\begin{lemma}[The finite multiplicity test for filtrations]
+  \label{lem:levi_window_family_multiplicity}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.window_family_multiplicity}
+  \leanok
+  Let $U,r(K)$ generate $A$ with the covariance relation. Take two filtrations with quotients in the fixed finite family of pairwise nonisomorphic simples. Assume the arrows of all their short exact sequences intertwine the algebra action and the split projections. Suppose all projected spaces are finite dimensional, the initial ones are zero, and each projected simple is nonzero. Equality of the final compressed traces on all $u r(k)$ forces equality of the multiplicity of every label.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Fix a finite family of pairwise inequivalent simple modules, each with a nonzero finite dimensional projected space. Compare two filtrations by those modules, with the projected spaces initially zero and both arrows of every quotient sequence respecting the projections and the algebra action. For each ordered product $a=u r(k)$ on either side, apply the filtration trace formula to multiplication by $a$. Its hypotheses hold since each arrow is equivariant for all algebra elements. The trace on the last projected space is the weighted sum of the simple traces, with each weight the number of occurrences on that side. Equality of the two final traces for all products therefore gives the hypotheses of the multiplicity test on ordered products. All counts coincide, including zero counts. The two lengths may differ a priori and unused labels outside the finite ranges have no effect.
+\end{proof}
