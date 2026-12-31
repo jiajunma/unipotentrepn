@@ -1,0 +1,59 @@
+{
+  "id": "SoergelMultiplicityForm",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/relative.md §V1",
+  "statement": "The scalar blocks are functorial, read off the C-coefficients, kill positive degree multiplication on the outside, and preserve perfect invariant forms and adjoints. The grading on V_z has parity n−ℓ(z) for a product of total length n.",
+  "stmt_deps": [
+    "SoergelMultiplicity"
+  ],
+  "proof_deps": [
+    "SoergelSummands",
+    "SoergelGraphFlag",
+    "SoergelHom",
+    "SoergelAdjoint"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/relative.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Adaptation of B. Elias and G. Williamson, Relative hard Lefschetz for Soergel bimodules, https://arxiv.org/abs/1607.03271, with explicit initial cancellations and the descent rescaling.",
+  "proof": [
+    {
+      "text": "For a finite graded sum $M$ of shifted summands let\n$V_z^i M$ record the real multiplicities of $B_z(-i)$.\nFor a homogeneous map of degree $r$ keep the scalar blocks\n$$\n             V_z^i M\\longrightarrow V_z^{i+r}N .\n$$\nIndeed a component into $B_t(-j)$ has underlying degree\n$r+i-j$, hence vanishes for $j>i+r$ by H9. Equality\nrequires $t=z$ and a scalar on $B_z$. Consequently keeping\nthese blocks respects compositions, sums and identities.\nChanging a splitting gives the unique comparison from the\nidentity map with its two splittings. Outside multiplication\non either side by any homogeneous polynomial of positive\ndegree acts by zero, since it preserves the actual summands.\nThe upper character of $M$ in the $C_z$ basis has coefficient\n$\\sum_i v^{-i}\\dim V_z^i M$, by H2, H3 and H9.",
+      "uses": [
+        "SoergelSummands",
+        "SoergelGraphFlag",
+        "SoergelHom",
+        "SoergelAdjoint"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A perfect symmetric invariant form as in H4 identifies $M$\nwith its graded right dual, with left action by transpose.\nThe dual of $B_z(-i)$ is $B_z(i)$ by its fixed form.\nApplying the scalar blocks to the identification and its\ninverse gives perfect symmetric real pairings between\n$V_z^i$ and $V_z^{-i}$. In detail, transpose reverses\neach matrix of components using the individual forms,\nand transposes its degree-zero blocks over the reals.\nThus adjoints descend, also for maps of nonzero degree.\nMultiplication by a linear form between two tensor factors\nis self-adjoint by the tensor formula of H4 and has degree\ntwo. The spaces of a product with factor lengths summing\nto $n$ have the parity of $n-\\ell(z)$, since the entire\nword has parity $n$ and $B_z$ has parity $\\ell(z)$.\nThese facts also apply to the polarized sums of H6 with\nthe indicated additional signs.",
+      "uses": [
+        "SoergelSummands",
+        "SoergelGraphFlag",
+        "SoergelHom",
+        "SoergelAdjoint"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

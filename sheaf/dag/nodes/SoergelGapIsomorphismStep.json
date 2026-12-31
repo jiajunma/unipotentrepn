@@ -1,0 +1,62 @@
+{
+  "id": "SoergelGapIsomorphismStep",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/relative.md §V4",
+  "statement": "Assuming the pair and triple relative sign rules for smaller total lengths, both relative Lefschetz isomorphisms hold at the current length, with all positive coefficients on the two gaps.",
+  "stmt_deps": [
+    "SoergelMultiplicity"
+  ],
+  "proof_deps": [
+    "SoergelInitialInjection",
+    "SoergelMultiplicityForm",
+    "SoergelSummands",
+    "SoergelAdjoint",
+    "LefschetzSigns"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/relative.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Adaptation of B. Elias and G. Williamson, Relative hard Lefschetz for Soergel bimodules, https://arxiv.org/abs/1607.03271, with explicit initial cancellations and the descent rescaling.",
+  "proof": [
+    {
+      "text": "On $V_z(B_x B_y)$ take $L$ to be multiplication by\n$\\rho$ in the gap. On $V_z(B_x B_s B_y)$ take\n$L=aL_1+bL_2$ for $a,b>0$, where $L_1,L_2$ use $\\rho$\nin the first and second gaps respectively. For either\nproduct let $n$ be the sum of the lengths. We prove\nthe sign rule of H5 with index $n-\\ell(z)$ in both\ncases. Empty multiplicity spaces are allowed.\n\nInduct on $n$. First establish the Lefschetz isomorphisms\nat this $n$, assuming both sign rules at smaller $n$.\nFor a pair use (W). The two components commute with the\ngap operator, using the same gap on their targets.\nTheir adjoint squares on the product before taking $V_z$\nare respectively\n$$\n                L-L_{x\\rho}^{\\rm out},\\qquad\n                L-R_{y^{-1}\\rho}^{\\rm out}\n$$\nby (A') and (A), where the outside terms are at the\ntwo ends. These outside terms vanish by V1. Thus the\nadjoint square on multiplicities is $2L$. For a triple\nmultiply the first component by $\\sqrt a$ and the second\nby $\\sqrt b$. They intertwine the operators at both\ngaps, and their joint adjoint square is $aL_1+bL_2$\non multiplicities by the same calculation.",
+      "uses": [
+        "SoergelInitialInjection",
+        "SoergelMultiplicityForm",
+        "SoergelSummands",
+        "SoergelAdjoint",
+        "LefschetzSigns"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In each case the targets have the sign rule of index\n$n-1-\\ell(z)$. Indeed for a shorter factor $B_t$ in\n$F'_x$ the new total is $n'=n-\\ell(x)+\\ell(t)<n$.\nThe form multiplier has sign\n$(-1)^{(n-1-n')/2}$ by H9, precisely changing the\ninductive index to the stated one. The verification\nfor $F_y$ uses $y$ in the same calculation. Consequently\n(W) and the weak test in H5 give all required\nisomorphisms. This applies also when one or both outer\nfactors are the unit, including $n=0$.",
+      "uses": [
+        "SoergelInitialInjection",
+        "SoergelMultiplicityForm",
+        "SoergelSummands",
+        "SoergelAdjoint",
+        "LefschetzSigns"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "SoergelGapDescent",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/relative.md §V5",
+  "statement": "For xs<x the sign rule on the pair B_x B_y and the triple isomorphisms imply the sign rule on B_x B_s B_y, with index increased by one.",
+  "stmt_deps": [
+    "SoergelMultiplicity"
+  ],
+  "proof_deps": [
+    "SoergelMultiplicityForm",
+    "SoergelLastLetter",
+    "SoergelOrthogonalStep",
+    "SoergelAdjoint",
+    "LefschetzSigns"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/relative.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Adaptation of B. Elias and G. Williamson, Relative hard Lefschetz for Soergel bimodules, https://arxiv.org/abs/1607.03271, with explicit initial cancellations and the descent rescaling.",
+  "proof": [
+    {
+      "text": "We record the form and operator in the descent case\n$xs<x$. By H6 write $B_x=M\\otimes_{R^s}R$ as the\nsummand of $B_{xs}B_s$ cut out on restriction, absorbing\nthe shift in $M$. Choose the form via that summand,\nwhich allows a positive scalar adjustment by H8.\nOn $m\\otimes f,m'\\otimes g$ it has the form\n$$\n                      fg\\,q(m,m'),\\qquad q(m,m')\\in R^s .\n$$\nIndeed on the larger extension the middle coefficient\nis $\\partial_s$ of the $B_{xs}$ pairing, by H4. This\nproves the assertion on restriction. In $B_x B_s$\nthe middle polynomial has basis $1,h=\\alpha_s/2$ over\n$R^s$. In this order the summands in (D) have both\ndiagonal pairings zero and cross pairing the original\nform of $B_x$. This follows by applying $\\partial_s$\nto $q$ times the two middle entries, since\n$\\partial_s(1)=\\partial_s(h^2)=0$ and $\\partial_s(h)=1$.\nThe same is true after tensoring by $B_y$ and applying\nV1. Thus for $P=V_z(B_x B_y)$ the resulting space is\n$P(1)\\oplus P(-1)$ with this cross pairing.",
+      "uses": [
+        "SoergelMultiplicityForm",
+        "SoergelLastLetter",
+        "SoergelOrthogonalStep",
+        "SoergelAdjoint",
+        "LefschetzSigns"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On these copies $L_2$ is diagonal, acting by the pair\noperator. The first gap multiplies the middle polynomial\nby $\\rho=\\rho_0+c h$, with $\\rho_0$ invariant and\n$c=\\rho(\\alpha_s^\\vee)>0$. Its lower left block is\n$c$ times the identity, and the other blocks arise\nfrom $\\rho_0$ and $c h^2$ acting as invariant\npolynomials. In particular for $a=t>0,b=1$ change\nbases by $t^{-1/2}$ on the first and $t^{1/2}$ on\nthe second. The cross pairing is unchanged, and in\nthe limit $t\\downarrow0$ the operator is the pair\noperator on both diagonals with lower left $c$ and\nupper right zero. This is the tensor operator with\na two-place string of index one and positive bottom\ntest. If the pair has the sign rule, H5 gives the\ntriple rule at this limit and hence for small positive\n$t$ by openness and continuity. When the isomorphisms\nof V4 hold, continuity along the positive ratios and\npositive scaling give the rule for every $a,b>0$.",
+      "uses": [
+        "SoergelMultiplicityForm",
+        "SoergelLastLetter",
+        "SoergelOrthogonalStep",
+        "SoergelAdjoint",
+        "LefschetzSigns"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

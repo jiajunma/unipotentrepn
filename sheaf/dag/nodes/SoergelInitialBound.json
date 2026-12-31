@@ -1,0 +1,56 @@
+{
+  "id": "SoergelInitialBound",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/relative.md §V2",
+  "statement": "Products of the two-term complexes on either side of any unshifted sum have zero cohomology in cochain degree j after V_z^i when i<−j. This persists after deleting contractible pairs.",
+  "stmt_deps": [
+    "SoergelMultiplicity"
+  ],
+  "proof_deps": [
+    "SoergelMultiplicityForm",
+    "SoergelSummands",
+    "SoergelLastLetter"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/relative.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Adaptation of B. Elias and G. Williamson, Relative hard Lefschetz for Soergel bimodules, https://arxiv.org/abs/1607.03271, with explicit initial cancellations and the descent rescaling.",
+  "proof": [
+    {
+      "text": "Take bounded cochain complexes of the sums in V1,\nwith differentials of internal degree zero. Write\n$$\n                     T_s=[B_s\\xrightarrow{m_s}R(1)]\n$$\nin cochain degrees zero and one. Tensor products use the\nusual sign $(-1)^j$ for a differential to the right of\na term of cochain degree $j$, so the two cross terms\nin the square cancel. We need the property\n$$\n                 H^j(V_z^i C)=0\\qquad (i<-j) .             \\tag{V}\n$$\nIt holds for an unshifted sum in degree zero.\n\nHere are details about cancellations used below. If a\ndifferential between two decomposed terms has an isomorphism\n$A$ as one block, invertible row and column operations turn\nthe matrix with rows $(A,B),(C,D)$ into the direct sum of\n$A$ and $D-CA^{-1}B$. The adjacent differentials are zero\non the isolated pair by the square-zero relation. Deleting\nthis contractible pair preserves the cohomology of any\nadditive functor on the complex. The incoming differential\nkeeps its projections to the remaining source summands.\nTensoring the pair with a complex still gives a contractible\ncomplex, by tensoring the inverse homotopy with the identity\nand using the cochain signs.",
+      "uses": [
+        "SoergelMultiplicityForm",
+        "SoergelSummands",
+        "SoergelLastLetter"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Cancel scalar pivots between identical shifts and labels\nuntil none remain, which terminates by the finite number\nof summands. The $V_z^i$ differentials are then zero.\nConsequently (V) gives a representative with each term in\ndegree $j$ a sum of $B_z(l)$ for $l\\le j$. Tensor it on\nthe right with $T_s$. In a single row from $B_z(l)$, an\nascent gives only shift $l$ at $j$ and $l+1$ at $j+1$,\nby H8. For a descent the $B_z(l+1)$ in degree $j$ maps\nisomorphically to $B_z(l+1)$ at $j+1$ by (D), up to\nthe cochain sign. After cancellation only $B_z(l-1)$\nremains. Thus every row satisfies (V), taking account of\nthe old cochain degree. The rows in decreasing old degree\ngive a finite filtration split on terms. On applying\n$V_z^i$ the short exact sequences of complexes yield (V)\nby their cohomology sequences. The left version follows\nby reversal, since $m_s$ is unchanged. We have proved (V)\nfor a product of any number of the $T_s$ on either side\nof an unshifted sum, also with just the unit in the middle.\nIt persists under all the cancellations above. In particular\nin a nonnegative such complex the initial differential\ninduces injections on $V_z^i$ for $i<0$.",
+      "uses": [
+        "SoergelMultiplicityForm",
+        "SoergelSummands",
+        "SoergelLastLetter"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

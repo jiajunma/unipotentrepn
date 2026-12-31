@@ -1,0 +1,65 @@
+{
+  "id": "SoergelRelativeHodge",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/relative.md §V6",
+  "statement": "The multiplicities V_z of every pair B_x B_y and triple B_x B_s B_y of total length n have the sign rule of index n−ℓ(z) for the indicated gap operators. In particular ρ^i in the gap of a pair identifies the two opposite multiplicity spaces at i≥0.",
+  "stmt_deps": [
+    "SoergelMultiplicity"
+  ],
+  "proof_deps": [
+    "SoergelGapIsomorphismStep",
+    "SoergelGapDescent",
+    "SoergelMultiplicityForm",
+    "SoergelOrthogonalStep",
+    "SoergelSummands",
+    "LefschetzSigns"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/relative.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Adaptation of B. Elias and G. Williamson, Relative hard Lefschetz for Soergel bimodules, https://arxiv.org/abs/1607.03271, with explicit initial cancellations and the descent rescaling.",
+  "proof": [
+    {
+      "text": "Continue the induction of V4. At fixed total $n$ prove\nthe signs for pairs, then triples, in increasing order\nof the length of the last factor. For a pair ending\nin the unit, only $z=x$ occurs, in degree zero with\npositive form and index zero. For a triple whose final\nlength has been reached, suppose first $xs>x$. At\n$a=0,b=1$ use the orthogonal decomposition of $B_x B_s$\nin H8. The operator preserves that decomposition after\ntensor with $B_y$, since only the second gap acts.\nFor the factor $B_{xs}$ the pair is known at this same\nfinal length and total. All lower factors give pairs\nof smaller total with the signs adjusted by H8 as\nin V4. Thus the rule holds at this endpoint, hence\nthroughout $a,b>0$ by V4 and H5. For $xs<x$ use V5\nand the pair of total $n-1$.\n\nTo obtain a pair ending in $B_{sy}$ with $sy>y$, take\nthe triple ending in $B_y$ with this middle letter $s$.\nAt $a=1,b=0$ decompose $B_s B_y$ by the reversed H8.\nThe isomorphisms hold at the endpoint because all\nthe resulting pairs have them by V4 or by smaller\ntotal. Therefore H5 supplies the endpoint signs by\ncontinuity from positive $b$. Restrict to the orthogonal\ntop summand. Its form agrees up to positive multiplication\nwith the pair form, so it has the required signs. Every\nnonempty last word is reached this way. This completes\nthe inner induction and then the induction on $n$.",
+      "uses": [
+        "SoergelGapIsomorphismStep",
+        "SoergelGapDescent",
+        "SoergelMultiplicityForm",
+        "SoergelOrthogonalStep",
+        "SoergelSummands",
+        "LefschetzSigns"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In particular multiplication by $\\rho^i$ between the\nfactors of $B_x B_y$ induces an isomorphism from the\ncopies of $B_z(i)$ to the copies of $B_z(-i)$ on\nscalar blocks for every $i\\ge0$. No condition on the\ntwo-sided cells of these three labels has been used.",
+      "uses": [
+        "SoergelGapIsomorphismStep",
+        "SoergelGapDescent",
+        "SoergelMultiplicityForm",
+        "SoergelOrthogonalStep",
+        "SoergelSummands",
+        "LefschetzSigns"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "SoergelInitialInjection",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/relative.md §V3",
+  "statement": "The initial maps D′_x and D_y on the two outside factors of B_x M B_y, for M the unit or a simple letter, give a joint injection from V_z^i to the target V_z^{i+1} for i<0.",
+  "stmt_deps": [
+    "SoergelMultiplicity"
+  ],
+  "proof_deps": [
+    "SoergelInitialBound",
+    "SoergelMultiplicityForm",
+    "SoergelGraphFlag",
+    "HeckeMultiplication",
+    "SoergelSummands",
+    "SoergelOrthogonalStep",
+    "SoergelAscent",
+    "SoergelLastLetter"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/relative.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Adaptation of B. Elias and G. Williamson, Relative hard Lefschetz for Soergel bimodules, https://arxiv.org/abs/1607.03271, with explicit initial cancellations and the descent rescaling.",
+  "proof": [
+    {
+      "text": "We first compute the upper layers of a reduced product\n$T_{s_1}\\cdots T_{s_m}$ for $x=s_1\\cdots s_m$. Take the\nfunctorial upper layer of H2 at $u$ term by term, then\nreduce on the left at zero. Its cohomology is zero except\nat $u=x$ in cochain degree zero, where it is the single\ngenerator of $\\Delta_x$. Here and below all layer\ncomparisons respect the internal grading.\n\nFor the proof start with the unit and append $T_s$ to\na product for $x$ with $xs>x$. In H2 group an adjacent\npair $a<b=as$. On this subquotient the old layer $b$ is\na submodule with quotient the old layer $a$. This is an\nexact sequence of complexes since the upper filtration\nis functorial. Tensor with the two columns of $T_s$ and\ntake either new upper layer inside the pair. For the\nfirst column this still gives a short exact sequence on\nterms because the old sequence splits upon restriction\nto $R^s$ on the right, as shown in H2. For the second\nit is just the old layer or zero. Both remain exact\non left reduction by graded freeness of the quotients.\nMultiplication preserves these sequences by naturality.\nOther pairs do not contribute since each grouped layer\nstays on its own pair and the ordering is the grouped\none of H2.",
+      "uses": [
+        "SoergelInitialBound",
+        "SoergelMultiplicityForm",
+        "SoergelGraphFlag",
+        "HeckeMultiplication",
+        "SoergelSummands",
+        "SoergelOrthogonalStep",
+        "SoergelAscent",
+        "SoergelLastLetter"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On each pure old layer this calculation is the reduced\nold multiplicity complex tensored over the reals with the\ntwo-column calculation for one copy of that graph. Indeed\nmaps between sums on one graph are matrices of left\npolynomials, and extend in the first column by precisely\nthe same matrices. Thus an acyclic old layer contributes\nnothing, by splitting the finite exact complex of real\nspaces into pairs. The only surviving old index is $x$,\nthe shorter in its pair. For $\\Delta_x B_s$ the projection\nto the shorter graph by $m_s$ identifies that layer with\n$\\Delta_x(1)$. The larger layer is its kernel, a single\n$\\Delta_{xs}$ by H2. This proves the assertion by induction.\nIt applies unchanged after deleting contractible pairs.\n\nNow choose a strictly dominant $\\rho$ and take the nested\nconstruction of (A) for it. We claim that by changes of\ncoordinates and such cancellations a reduced product\ncan be taken to have initial term $B_x$, with initial\ndifferential\n$$\n                B_x\\longrightarrow F_x(1)\\oplus U,\n                        \\qquad (D_x,0).                     \\tag{I}\n$$\nHere $U$ is allowed to contain unused terms. The assertion\nfor the empty word is immediate. Given it for $x$, append\n$T_s$ in an ascent. In cochain degree zero one has $B_x B_s$.\nIn degree one the active terms are $F_x B_s(1)$ and\n$B_x(1)$. Rescale the latter coordinate so that the\ncoefficient of $m_s$ is $\\sqrt{\\gamma}$ of H7 with $t=0$.\nAll components into $U B_s$ are zero.",
+      "uses": [
+        "SoergelInitialBound",
+        "SoergelMultiplicityForm",
+        "SoergelGraphFlag",
+        "HeckeMultiplication",
+        "SoergelSummands",
+        "SoergelOrthogonalStep",
+        "SoergelAscent",
+        "SoergelLastLetter"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For each descending $B_y$ in $F_x$ cancel the $B_y(2)$\nin $B_y B_s(1)$ by the isomorphism to the corresponding\n$B_y(2)$ in $F_x(2)$ in cochain degree two. These pivots\nform one invertible block by (D) and the tensor\ndifferential. The projections of the first differential\nto the remaining terms are unchanged. Its active targets\nare now unshifted copies $B_y$ from the descents and\ncopies $B_t(1)$ from the ascents and $B_x(1)$.\nThe initial term is a sum of unshifted copies, one\n$B_{xs}$ and lower terms by H8.\n\nFor each $z<xs$ take the upper layer at $z$ and reduce\nas above. Its differential out of degree zero is\ninjective by the layer computation. On the copies\n$B_z$ of the initial term take their top generators of\ninternal degree $\\ell(z)$. In $B_t(1)$ every reduced\ngenerator on this layer has degree at most $\\ell(z)-1$\nby triangularity of $C_t$. In unshifted targets only\n$B_z$ itself has such a degree $\\ell(z)$ generator.\nThe unused targets have zero component. Thus on these\nsource copies the ordinary scalar matrix to the unshifted\ncopies with the same label is injective. Choose an\ninvertible square minor and cancel all these lower sources.\nThe top source has zero components to the pivot targets\nby H9, so its components to the shifted terms are unchanged.\nThey are exactly the restriction in H9 after dropping\nthe descents. This gives (I), including the zero components\nto any unused terms. It also proves the reversed version\nfor (A') using a reversed reduced word for $x^{-1}$ and\nthe positive form comparison in H8.",
+      "uses": [
+        "SoergelInitialBound",
+        "SoergelMultiplicityForm",
+        "SoergelGraphFlag",
+        "HeckeMultiplication",
+        "SoergelSummands",
+        "SoergelOrthogonalStep",
+        "SoergelAscent",
+        "SoergelLastLetter"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Denote the map in (A') by $D'_x$ with target $F'_x$.\nApply V2 to the two reduced products with the reversed\nchoice for $x$ and the forward choice for $y$, with\nmiddle term either $M=R$ or $M=B_s$. Make the above\ncancellations in the two factors. The complexes stay\nnonnegative, and (V) persists by the tensor homotopies.\nIgnoring zero components of their first differential\nproves that\n$$\n        (D'_x M B_y,\\ B_x M D_y)\\ \\text{on } B_x M B_y          \\tag{W}\n$$\nis injective on every $V_z^i$ with $i<0$, raising $i$\nby one. Rescaling either component by a nonzero scalar\nkeeps the injection. This argument needs no comparison\nbetween complexes of different reduced words.",
+      "uses": [
+        "SoergelInitialBound",
+        "SoergelMultiplicityForm",
+        "SoergelGraphFlag",
+        "HeckeMultiplication",
+        "SoergelSummands",
+        "SoergelOrthogonalStep",
+        "SoergelAscent",
+        "SoergelLastLetter"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}
