@@ -1957,3 +1957,6 @@ import CombUnipotent.LeviExtension.PencilRankFormula
 import CombUnipotent.LeviExtension.PencilSpecialAmbient
 import CombUnipotent.LeviExtension.PencilSpecialRange
 import CombUnipotent.LeviExtension.PencilSpecialZero
+import CombUnipotent.LeviExtension.PencilSpecialSum
+import CombUnipotent.LeviExtension.PencilSpecialEvaluation
+import CombUnipotent.LeviExtension.PencilSpecialRank
