@@ -6,6 +6,8 @@
 
 **Status.** This is the written proof for mathematical review. The formal theorem remains conditional, state H in the [concordance](entries.tsv#L2). The declaration index and the [verification ledger](VERIFICATION.md) have separate scopes. In particular, a proof that compares two formulations of the target leaves the actual positivity assertion to prove.
 
+[Start the Lean comparison](THEOREM21_LEAN.md) with the residual quantifiers of the existing reductions. The [declaration table](jams21-calls.tsv) selects the particular names used at each direct local reference. The comparison records which neighboring proofs still depend on additional assumptions.
+
 ## Start at chapter 8
 
 Read [the statement, parameter and proof by families](../src/chapters/written_unitarity.tex) through the conclusion on (2.2). The separate application at the end can be skipped. Section 8.2 constructs the strings of the given neutral element and checks the shift by the half-sum of positive roots. The ideal is defined using the full matrix group. Averaging on finite word spaces shows that the sum of the proper stable ideals over the character is proper. This argument also works when the orthogonal group permutes central characters. The dual complex groups supply parameters only.
@@ -61,6 +63,8 @@ python3 tools/jams21.py --output /tmp/jams21
 ```
 
 [The extractor](../../../tools/jams21.py) creates a standalone TeX entry point with the shared macros and a JSON index. Run it without `--output` for the index checks alone. The 20 chapters and extracts retain the original chapter numbers. The PDF contains the central argument. Its links lead to the proofs of subsidiary results. In particular a numbered equation in parentheses and a companion step with the same letters are separate targets.
+
+The JSON field `lean.calls` groups the selections by chapter. Each row records the equation or section, the local label, the chosen declarations and their use. The check fails if a direct chapter and label pair is missing, repeated or stale, if the place no longer exists, or if the name is absent from that very statement. The field `lean.history` locates previous replay records by name only.
 
 The scoped check takes the union of the written links and follows the declared prerequisites, keeping two separate graphs. It also checks the companion selection against the paper tag. A step indexes the assertion in its `output` column. A shared source section can include other assertions, variants or later applications. The source of a local blueprint label contains its statement, hypotheses and proof. Reachability checks that these texts can be found. It cannot decide whether every appeal is justified.
 
