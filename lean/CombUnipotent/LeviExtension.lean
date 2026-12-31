@@ -1413,3 +1413,4 @@ import CombUnipotent.LeviExtension.CompactMotionPoint
 import CombUnipotent.LeviExtension.CompactMotionLift
 import CombUnipotent.LeviExtension.CompactMotionProduct
 import CombUnipotent.LeviExtension.CompactMotionOpen
+import CombUnipotent.LeviExtension.CompactPencilPath
