@@ -1,0 +1,62 @@
+{
+  "id": "CountingWallStrips",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/labels.md §I1",
+  "statement": "At a half-neutral block the stabilizer after sign changes is (26). Its fixed multiplicities are the horizontal-strip chain counts of I1, counting both halves together at equality and adding the reversed order precisely as specified for D.",
+  "stmt_deps": [
+    "CountingWallLabels"
+  ],
+  "proof_deps": [
+    "SignedPermutationLabels",
+    "CountingIntegralBlocks",
+    "SommersOneBox",
+    "JosephFiniteBlocks"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks.",
+    "issue": 775,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/labels.md",
+      "papers/BMSZ_counting_D.tex#L254",
+      "papers/BMSZ_JEMS_correction.tex#L315",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=55"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/labels.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Write $B_n=W_n$ for the signed group and $D_n=W'_n$ for the even\nsubgroup. Use $E(L,R)$ with diagrams in ordinary row notation,\nthe first color trivial on coordinate signs. Thus $c_i(L)$ and\n$c_i(R)$ are column heights. The subset model in\nB3\nattaches to a subset $A$ of the second color the space\n$S^L(A^c)\\otimes S^R(A)$ with coordinate character the product\non $A$. Here $S^\\lambda$ has shape $\\lambda$ in rows.\n\nBy N8 the integral group is a product on\nbad and good slots, in this order. At half a dual neutral element\na row $2a+1$ supplies positive levels $1,\\ldots,a$ and a zero.\nA row $2a$ supplies levels $1/2,\\ldots,a-1/2$ in steps of one.\nThe levels count positive weights in the full standard space\nbefore choosing one coordinate per opposite pair. Two zeros\ngive one zero coordinate, with one unpaired zero discarded in\nodd orthogonal dimension. Thus on either block the stabilizer\nat a nonnegative list is\n$$\n     \\widehat P=B_k\\times\\prod_{j\\ge1}\\mathfrak S_{m_j},\n     \\qquad P=\\widehat P\\cap H,\\quad H=B_n\\ \\text{or}\\ D_n, \\tag{26}\n$$\nwhere $k$ counts zero coordinates and $m_j$ counts rows with\n$a\\ge j$ in that block. Keep the conjugation used to change\nnegative entries, since it can exchange two $D_n$ types.\nThe stabilizer formula follows by permuting equal values and\nchanging signs only at zeros. Product decomposition holds also\nin mixed even orthogonal type, since the integral group already\nrequires evenness separately. A positive level never mixes the\ntwo residues. Use the trivial group at zero.",
+      "uses": [
+        "SignedPermutationLabels",
+        "CountingIntegralBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the full group, $\\dim E(L,R)^{\\widehat P}$ counts chains\nstarting with the row of length $k$ on the left and the empty\nright. At step $j$ add a horizontal strip to each diagram, of\ntotal size $m_j$. Indeed first induce the trivial representation\nof $\\mathfrak S_m$ to $B_m$. Its sign-subgroup model is the\nregular space of the coordinate signs with permutations acting\non them. Each sign weight occurs once, with trivial action of\nits permutation stabilizer. These are just the two single-row\ndiagrams of all splits of $m$. Induce the blocks in stages.\nFor two signed blocks, after fixing a weight $A$ on their union,\nthe distributions of that weight among the blocks with the\nprescribed sizes are permuted transitively by the permutations\nof each color. On one distribution the stabilizer acts by the\ntwo separate products of the Specht modules. Thus signed\ninduction is ordinary induction separately in each color.\nThe strip calculation A1\ngives the claimed rule by reciprocity.\n\nIn $D_n$ apply the rule first to the whole restriction. If\n$k=0$ the subgroup in (26) is unchanged. If $k>0$ the fixed\ndimension for $P$ is the sum of the chain counts for $(L,R)$\nand $(R,L)$, by splitting the $P$-fixed space by the two\ncharacters of $\\widehat P/P$. The nontrivial character is\nthe restriction of the product of coordinate signs, which\nexchanges the diagrams. By B3 a nondiagonal restriction is\nsimple, with just the two orders above it. On the nonempty\ndiagonal this calculation still counts both halves together.",
+      "uses": [
+        "SignedPermutationLabels",
+        "SommersOneBox",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
