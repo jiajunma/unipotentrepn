@@ -1507,3 +1507,7 @@ import CombUnipotent.LeviExtension.WindowProfileTranslate
 import CombUnipotent.LeviExtension.WindowProfileContinuous
 import CombUnipotent.LeviExtension.WindowProfileSum
 import CombUnipotent.LeviExtension.WindowProfileFamily
+import CombUnipotent.LeviExtension.PencilCommutatorZero
+import CombUnipotent.LeviExtension.PencilCommutatorPair
+import CombUnipotent.LeviExtension.PencilCommutatorSeparation
+import CombUnipotent.LeviExtension.PencilCommutatorSplit
