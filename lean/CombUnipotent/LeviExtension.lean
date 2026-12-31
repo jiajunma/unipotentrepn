@@ -1639,3 +1639,7 @@ import CombUnipotent.LeviExtension.PencilStringRealization
 import CombUnipotent.LeviExtension.PencilOrbitGrading
 import CombUnipotent.LeviExtension.PencilOrbitNormalized
 import CombUnipotent.LeviExtension.PencilOrbitConjugate
+import CombUnipotent.LeviExtension.PencilOrbitSign
+import CombUnipotent.LeviExtension.PencilOrbitSkew
+import CombUnipotent.LeviExtension.PencilOrbitAction
+import CombUnipotent.LeviExtension.PencilOrbitZero
