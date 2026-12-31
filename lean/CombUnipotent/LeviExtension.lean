@@ -1306,3 +1306,7 @@ import CombUnipotent.LeviExtension.GeometricFibreContraction
 import CombUnipotent.LeviExtension.GeometricFibreIdeal
 import CombUnipotent.LeviExtension.GeometricFibrePrime
 import CombUnipotent.LeviExtension.GeometricFibreImage
+import CombUnipotent.LeviExtension.GeometricFibreAlgebra
+import CombUnipotent.LeviExtension.GeometricFibreTensor
+import CombUnipotent.LeviExtension.GeometricFibreCharacter
+import CombUnipotent.LeviExtension.GeometricFibreExtend

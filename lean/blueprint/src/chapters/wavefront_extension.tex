@@ -10156,3 +10156,14 @@ vacuum coordinate and its inverse.
   \leanok
   For $f:A\to B$ and $x:A\to\Omega$, let $P=\ker x$. Suppose each $a\notin P$ admits a complex point of $B$ annihilating $f(P)$ and nonzero on $f(a)$. A lift of a complex point vanishing on $P$ automatically kills $PB$, by the ideal extension-contraction adjunction. Thus $PB$ contracts to exactly $P$. The image of the multiplicative complement of $P$ avoids $PB$. A maximal ideal among those containing $PB$ and disjoint from that image is prime, since if two larger ideals both meet the image then their product also meets it. The contraction of this prime equals $P$ by the two inclusions. This applies even when the closed points form only a dense part of the supporting variety.
 \end{proof}
+
+\begin{lemma}[Lifting an embedding across a domain]
+  \label{lem:levi_geometric_fibre_extend}
+  \lean{BMSZ.Theory.LeviExtension.Effective.geometric_fibre_algebra, BMSZ.Theory.LeviExtension.Effective.geometric_fibre_tensor, BMSZ.Theory.LeviExtension.Effective.geometric_fibre_character, BMSZ.Theory.LeviExtension.Effective.geometric_fibre_extend}
+  \leanok
+  Let $B$ be a complex domain of finite type, $\Omega$ an algebraically closed extension of $\mathbf C$ and $A$ a complex algebra embedded in both. There is a complex algebra character of $B$ in $\Omega$ agreeing on $A$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $A$ embed both in the domain $B$ of finite type over $\mathbf C$ and in the algebraically closed extension $\Omega$. Their tensor product over $A$ is nonzero: map to the tensor product of the fraction fields over $\operatorname{Frac} A$, which is nonzero by extending bases over a field. It is a finite type $\Omega$-algebra because the complex generators of $B$ still generate. A maximal quotient gives an $\Omega$-valued character by the finite type field lemma. Its restriction to $B$ agrees with the given point on $A$ by balancing. In particular this argument does not require a retraction or a flatness hypothesis on $B$ over $A$.
+\end{proof}
