@@ -1391,3 +1391,8 @@ import CombUnipotent.LeviExtension.PencilEvaluationRestriction
 import CombUnipotent.LeviExtension.PencilEvaluationTime
 import CombUnipotent.LeviExtension.PencilEvaluationPoint
 import CombUnipotent.LeviExtension.PencilEvaluationFinite
+import CombUnipotent.LeviExtension.PencilEvaluationMap
+import CombUnipotent.LeviExtension.PencilEvaluationVector
+import CombUnipotent.LeviExtension.PencilEvaluationFormula
+import CombUnipotent.LeviExtension.PencilEvaluationBase
+import CombUnipotent.LeviExtension.PencilEvaluationAbsolute

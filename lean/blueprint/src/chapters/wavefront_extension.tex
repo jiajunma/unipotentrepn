@@ -10332,3 +10332,14 @@ vacuum coordinate and its inverse.
   \leanok
   For complex algebras $A,C$ take $B=\mathbf C[t]\otimes(A\otimes C)$. It is of finite type whenever both factors are finitely generated. Take their finite generating sets in the two factors and adjoin $t$. Two complex characters give a character on $A\otimes C$ by multiplying their values on pure tensors. Its restrictions to the two inclusions are the given characters, since both preserve one. Tensoring again with evaluation at a given scalar provides one point of $B$ with all three prescribed restrictions.
 \end{proof}
+
+\begin{lemma}[Combining the grading with a middle operator]
+  \label{lem:levi_pencil_evaluation_absolute}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.pencil_evaluation_map, BMSZ.Theory.LeviExtension.CompactBase.pencil_evaluation_vector, BMSZ.Theory.LeviExtension.CompactBase.pencil_evaluation_formula, BMSZ.Theory.LeviExtension.CompactBase.pencil_evaluation_base, BMSZ.Theory.LeviExtension.CompactBase.pencil_evaluation_absolute}
+  \leanok
+  Given $D\in B\otimes W$, $a\in U$, $t\in B$ and $j:W\to U$ linear, evaluation at $w$ sends $t\otimes a+(1\otimes j)D$ to $w(t)(1\otimes a)$ plus the image of the evaluated middle tensor under the scalar extension of $j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Over a coefficient algebra $B$, combine the grading element $a$ and the middle tensor $D$ as $t\otimes a+(1\otimes j)D$, where $j$ is the inclusion of the middle endomorphisms. Evaluation at a character $w$ sends the first term to $w(t)(1\otimes a)$ and commutes with the second linear map. On elementary tensors this follows from applying the two maps in different factors, and addition gives the formula for arbitrary tensors. At a complex point with middle value $1\otimes u$ the result is $1\otimes(w(t)a+j(u))$.
+\end{proof}
