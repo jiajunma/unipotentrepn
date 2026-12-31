@@ -658,8 +658,58 @@ when present and sends $q_{j+1}$ to $q_j$. The sign of $X^k e$
 is $(-1)^{k+m}$ times the primitive grading, so the two roots are
 exchanged via that grading and $q_j$ has sign $(-1)^j$ times it.
 This proves the [graded splitting](../../../CombUnipotent/LeviExtension/PencilStringRealization.lean)
-also for $n=0$. To use it in the length theorem one still has to
-assemble all strings, realize the prescribed compact conjugations,
-and read the signed middle orbit on the actual lattice.
+also for $n=0$. The next comparison supplies the compact conjugations once the
+strings and their dimensions have been assembled. Identifying the
+middle signed point and the lattice ranks is a further step.
+
+**The same middle point for every parameter.** Suppose each $T(z)$,
+$z\ne0$, is skew and odd, and that the action and the Cartan grading
+in a frame $F_z$ on $(U\oplus U)\oplus W$ are
+$$
+ (a,b,w)\longmapsto(za,-zb,Nw),\qquad
+ (a,b,w)\longmapsto(Db,Da,Rw).
+$$
+The maps $D,R,N$ are independent of $z$, $N$ is nilpotent and
+$\dim U=\dim E$ for the fixed isotropic flag $E$.
+
+First, any graded linear equivalence $L$ intertwining two such skew
+operators can be [corrected to an isometry](../../../CombUnipotent/LeviExtension/PencilOrbitConjugate.lean).
+Write $B(Lv,Lw)=B(Av,w)$ in the original form. Nondegeneracy makes
+$A$ invertible and symmetry or skew symmetry makes it self-adjoint.
+Moving the grading through both forms shows that $A$ commutes with
+the grading. Moving the skew operators across shows that $A$ commutes
+with the source operator. Choose a polynomial square root $P(A)$.
+Indeed, on each primary factor at a nonzero eigenvalue $\lambda$,
+choose a square root of $\lambda$ and lift it one order at a time.
+At order $j$ the new coefficient changes the error by twice that
+nonzero square root times the coefficient of $(t-\lambda)^j$.
+Thus the error can be killed through the multiplicity in the
+annihilating polynomial. Combine these residues by the coprime
+factor identity. The resulting $P(A)$ is self-adjoint and commutes
+with the two source maps, so $L P(A)^{-1}$ has all the required properties.
+
+Take $N^n=0$ and set $J=T(1)^{2n+1}$. This odd power is skew and odd
+and has blocks $(1,-1,0)$. Squaring the grading gives $D^2=R^2=1$.
+Choose an isomorphism $g:U\to E$. Using $g,gD$ on the two roots
+converts the twisted exchange to the usual exchange in Witt coordinates.
+The full graded spaces agree, and the two outer terms agree as a graded
+pair. Subtract their positive and negative dimensions to get equal
+dimensions in each grade on the middle terms. Choosing isomorphisms on
+the two grades therefore matches the middle gradings. The correction
+above gives [a compact isometry](../../../CombUnipotent/LeviExtension/PencilOrbitMatrix.lean)
+$l$ taking $J$ to the prescribed split grading.
+
+Both products of $T(1)-J$ with $J$ vanish, so after conjugation by $l$
+the difference kills both outer spaces and has image in the middle.
+Its restriction $y$ is skew and odd and the map $w\mapsto l F_1(0,0,w)$
+[intertwines both residual maps](../../../CombUnipotent/LeviExtension/PencilOrbitCoefficient.lean)
+with the middle operators. In particular $y$ is nilpotent.
+Now $F_z F_1^{-1}$ intertwines $zJ+T(1)-J$ with $T(z)$ and preserves
+the grading. Correct it to a compact isometry $i_z$ as above.
+Lift $i_z l^{-1}$ to the given compact cover by surjectivity. This
+[realizes the family](../../../CombUnipotent/LeviExtension/PencilOrbitFormula.lean)
+at a single $y$ for all $z\ne0$, without any regularity requirement on
+the lifts. The argument uses the whole complex compact group and does
+not select a central character.
 
 Apply the result separately to each $J'^i\operatorname{gr}X/J'^{i+1}\operatorname{gr}X$ with $J'=I(Y')$. The sum is the weak source coefficient by [B4](cycles.md#b4-the-associated-cycle-and-its-additivity). The equality of sums follows from exactness on the finite filtration and [S2](specialization.md#s2-specialization-in-one-parameter). An arbitrary point fibre need not be exact on that filtration. In particular the last argument does not replace the layer sum by the dimension of a single fibre of the unreduced module.
