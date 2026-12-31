@@ -12,6 +12,11 @@ workspace and Kimi for ordinary statements and all proofs. The historical
 workspaces stay paused throughout reconciliation. Track all attempts by role
 and goal, including those made before migration.
 
+Use the [Lean library index and history check](LIBRARY.md) to find a
+declaration, its owner, its dependencies and the replay records to review.
+A complete paper argument still requires a comparison of the statements
+and all remaining inputs.
+
 ## Baseline
 
 The owner paused ordinary proof production on 31 December 2026. The frozen
