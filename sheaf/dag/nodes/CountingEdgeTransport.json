@@ -1,0 +1,84 @@
+{
+  "id": "CountingEdgeTransport",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/edges.md §E4",
+  "statement": "The adjacent maps in E1 give two-way incidences on left labels in one double cell, realized from every representative. They lift within each parabolic coset. The same transport argument applies to a fork incidence between local left labels in one local double cell, once verified there. It proves C-4.18 for each dihedral system.",
+  "stmt_deps": [
+    "CountingEdgeData"
+  ],
+  "proof_deps": [
+    "HeckeMultiplication",
+    "CountingEdgeSigns",
+    "CountingEdgeFiltration",
+    "CountingEdgeLayer",
+    "HeckeLeadingAlgebra",
+    "CountingProposition321"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3.4–3.6 and 4.5, pp. 35–36. Use the integral Weyl group H inside the ambient highest weight module, the c basis, the right action on its argument and the actual left labels. The connectivity conclusion excludes simple factors F4, E6, E7 and E8.",
+    "issue": 743,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/edges.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=35",
+      "lean/blueprint/papers/joseph/leading.md",
+      "lean/blueprint/papers/joseph/maximal.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=36"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Parabolic coordinate and trace proof for C-4.18. The definitions of the type-eight positions use the two figures of Garfinkle–Vogan 2.15. No classification by tableaux is assumed.",
+  "proof": [
+    {
+      "text": "For the two-letter case write $m$ for the order of\n$st$. In the dihedral group the empty and full words\ngive the two singleton cells. The elements of lengths\n$1,\\ldots,m-1$ are the alternating words with either\nfirst letter. For a fixed first letter the adjacent\nmoves form the path of these lengths in both directions.\nHere is a verification of the coefficient rule.\nBefore the longest word, $C_w$ has coefficient\n$v^{\\ell(w)-\\ell(z)}$ at each shorter $z$, and the\nsame formula holds at the longest word. In fact for\nan alternating extension of length $l$ to $l+1$,\napply (H). For $l\\ge2$ the only subtraction is the\nprefix of length $l-1$, since it is the unique word\nof that length ending in the appended letter.\nAt length $h<l-1$ the coefficient before subtraction\ncomes from the word with the last simple toggled\nand the multiple of the unchanged word. These give\n$v^{l+1-h}+v^{l-1-h}$ in either ascent case.\nAt length $l-1$ the same expression holds for the\nprefix. For the other word of length $l-1$ the\ntoggled word of length $l$ is absent, leaving $v^2$.\nAt length $l$ the two coefficients are $v$, and\nthe extended word has coefficient one. For $l=1$\nmultiply the two simple expressions directly.\nThis proves the induction, including both expressions\nfor the longest word. Now (H) gives the asserted paths\nafter transposition, with the singleton endpoints\nexcluded by the two tests. Reversing words gives\nthe left paths. Thus the middle is one double cell.",
+      "uses": [
+        "HeckeMultiplication",
+        "CountingEdgeSigns",
+        "CountingEdgeFiltration",
+        "CountingEdgeLayer",
+        "HeckeLeadingAlgebra",
+        "CountingProposition321"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the full group the two endpoints of an adjacent\nmove must lie in this middle layer. E3 proves that\nthe moves occur within a single coset with exactly\nthe local incidences. In particular for $m=3$ there\nis just one image, and for $m=4,6$ the adjacent\nincidence is read in both directions.\n\nFor these operations all the indicated endpoints are in the same\nlocal right cell, by U3. Paths within that right\ncell lift in the coset by E3, so the two endpoints\nare in the same full right cell as well.\n\nWe explain precisely why this gives operations on\n**left labels**. In the layer for the indicated\nparabolic double cell project onto the local source\nand target left labels on the two sides of right\n$1+s$. Such a matrix commutes with the full left\naction by E2. All its entries are nonnegative.\nIf a full left label reaches a second one by this\nmatrix from one representative, it does so from\nevery representative of that label. Indeed take\nan arbitrary representative and transport it to\nthe first by a product of left $1+t$ with positive\ncoefficient there. The path remains on the layer,\nby E2. Apply the matrix and commute that product\nback. Positivity gives an output from the arbitrary\nrepresentative from which the second label is reached\non the left. Both outputs are in the same full double\ncell as the source by the right-cell assertion.\nThus they are in the same left cell by U3 and\nduality. The transpose argument, commuting with\nthe transposed left arrows, proves the assertion for\nreverse incidence too.",
+      "uses": [
+        "HeckeMultiplication",
+        "CountingEdgeSigns",
+        "CountingEdgeFiltration",
+        "CountingEdgeLayer",
+        "HeckeLeadingAlgebra",
+        "CountingProposition321"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In particular for any larger standard parabolic\none can lift each step on its left labels starting\nat a prescribed representative in a right coset.\nTake the local output representative given by the\nprevious paragraph and prefix the shortest coset\nrepresentative. Shortest decompositions nest by\nlength addition, so the rank-two test on\nthese two indices is unchanged. Conversely the label\nof each output is within the original full double\ncell. These assertions apply to the operations of\nthe paper, not to arbitrary one-way arrows.\n\nFor a fork whose endpoint conditions are constant on local left labels in a common local double cell, the same argument applies to each indicated block of right 1+s and to its reverse. This last assertion is conditional on the local tests.",
+      "uses": [
+        "HeckeMultiplication",
+        "CountingEdgeSigns",
+        "CountingEdgeFiltration",
+        "CountingEdgeLayer",
+        "HeckeLeadingAlgebra",
+        "CountingProposition321"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

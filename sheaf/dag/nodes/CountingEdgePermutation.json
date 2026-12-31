@@ -1,0 +1,71 @@
+{
+  "id": "CountingEdgePermutation",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/branching.md §E9",
+  "statement": "C-4.18 holds for every permutation group. In particular the trace identity (44) holds on every permutation chain in E7.",
+  "stmt_deps": [
+    "CountingEdgeProjection"
+  ],
+  "proof_deps": [
+    "CountingEdgeLabels",
+    "CountingEdgeTransport",
+    "CountingEdgeTrace",
+    "CountingEdgeLastPair",
+    "ClassicalSignSpecial"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3.4–3.6 and 4.5, pp. 35–36. Use the integral Weyl group H inside the ambient highest weight module, the c basis, the right action on its argument and the actual left labels. The connectivity conclusion excludes simple factors F4, E6, E7 and E8.",
+    "issue": 743,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/branching.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=35",
+      "lean/blueprint/papers/joseph/leading.md",
+      "lean/blueprint/papers/joseph/maximal.md",
+      "lean/blueprint/papers/joseph/edges.md",
+      "lean/blueprint/papers/sommers/degrees.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=36"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Parabolic coordinate and trace proof for C-4.18. The definitions of the type-eight positions use the two figures of Garfinkle–Vogan 2.15. No classification by tableaux is assumed.",
+  "proof": [
+    {
+      "text": "We prove the assertion for permutation groups\nby induction. Groups of at most two letters have\nonly singleton families of labels. For three letters\nuse E4. For $n\\ge4$ use a projection $P$ from E7\non the special type $S^R$. By the induction\nhypothesis and (43) for the first $n-1$ letters,\neach deletion is selected in its entirety or\nomitted. These local families are distinct by\nE5. For a pair of corners $x$ above $y$ the only\npossible triangular term is towards $x$ because\ndeletion at row $i$ decreases $u(R)$ by $i-1$.\nThe compression of E8 therefore applies.\n\nIf the choices differ, take consecutive removable\ncorners with different choices in order of their\nrows. Replace $P$ by $1-P$ if needed, so $x$ is\nselected and $y$ omitted. After deleting both,\nremove a third box $e$ as follows. Use the left\nneighbor of $x$ if the two row lengths differ by\nat least two or if the two rows are adjacent.\nOtherwise take the upper neighbor of $y$. The\nrow containing $x$ is the last of its length,\nand all intervening rows have the length of\nthe row containing $y$. Thus in the first case\nthe left neighbor is exposed after the two\ndeletions, and in the second the upper neighbor\nis exposed by deleting $y$. The box $e$ has\ncontent strictly between the two original\ncontents and was not originally removable.",
+      "uses": [
+        "CountingEdgeLabels",
+        "CountingEdgeTransport",
+        "CountingEdgeTrace",
+        "CountingEdgeLastPair",
+        "ClassicalSignSpecial"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In (44) use the last three letters and the\nisotypic projector for the first $n-3$ at this\nsmaller shape. Divide traces by its irreducible\ndimension. Among the paths ending at $x$, in\n**deletion order** there is $x,y,e$ and possibly\n$x,e,y$. The trace for interchange of the final\ntwo letters is one on the two paths interchanging\n$x,y$ by (45), and one more if $x,e,y$ occurs\nsince $x,e$ must then be horizontal. The remaining\npaths ending at $y$ have no other contribution:\na last pair involving $y,e$ has only one order\nif present, since $e$ was not removable.\nFor interchange of the preceding two letters\none can first take the diagonal blocks at $n-1$.\nIf both orders after $x$ occur, the trace there\nis zero. If only $x,y,e$ occurs, $e$ is directly\nabove $y$ **after** deleting $x$, so the trace\nis $-1$. In the adjacent case with one unit\nof length difference the left neighbor of $x$\nis also directly above $y$. Thus the two traces\nare different. This contradicts (44). All choices\nagree, proving connectivity and hence also (44)\nfor every permutation chain.",
+      "uses": [
+        "CountingEdgeLabels",
+        "CountingEdgeTransport",
+        "CountingEdgeTrace",
+        "CountingEdgeLastPair",
+        "ClassicalSignSpecial"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

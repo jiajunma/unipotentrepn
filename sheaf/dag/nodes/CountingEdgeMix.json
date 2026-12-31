@@ -1,0 +1,98 @@
+{
+  "id": "CountingEdgeMix",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/branching.md §E13",
+  "statement": "In the signed induction step the values on the two colors coincide whenever both are present. The transposition identity gives (49) and leaves only initial cases already covered.",
+  "stmt_deps": [
+    "CountingEdgeProjection"
+  ],
+  "proof_deps": [
+    "CountingEdgeColor",
+    "CountingEdgeLastPair",
+    "CountingEdgeTie",
+    "CountingEdgeLabels",
+    "CountingEdgeFork",
+    "CountingEdgeTransport"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3.4–3.6 and 4.5, pp. 35–36. Use the integral Weyl group H inside the ambient highest weight module, the c basis, the right action on its argument and the actual left labels. The connectivity conclusion excludes simple factors F4, E6, E7 and E8.",
+    "issue": 743,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/branching.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=35",
+      "lean/blueprint/papers/joseph/leading.md",
+      "lean/blueprint/papers/joseph/maximal.md",
+      "lean/blueprint/papers/joseph/edges.md",
+      "lean/blueprint/papers/sommers/degrees.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=36"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Parabolic coordinate and trace proof for C-4.18. The definitions of the type-eight positions use the two figures of Garfinkle–Vogan 2.15. No classification by tableaux is assumed.",
+  "proof": [
+    {
+      "text": "Suppose both colors are present and $u\\ne v$.\nNo removable boxes in opposite colors have equal\nshifted content by E12. Use $c(x)$ for this\ncontent. Fix a two-box difference $R/R_0$ and\na removable $y$ of $S$. In (44) take the last\nthree letters, and take $A$ to project to\n$(R_0,S-y)$ on the signed prefix of length\n$n-3$. Use the **full** signed prefix as allowed\nin E12. Divide traces by the dimension of that\nprefix type. Denote by $\\sigma$ the value $1,-1,0$\naccording as the two first-color boxes are\nhorizontal, vertical or in distinct rows and\ncolumns. The last three boxes over this prefix\nare exactly these two boxes and $y$, in all\norders compatible with their shapes.\n\nFor interchange of positions $n-2,n-1$ the\ntrace is $v\\sigma$. Indeed it is in the prefix\nof length $n-1$. If the last color is the second,\nE8 gives $\\sigma$ with coefficient $v$. Otherwise\nthe interchanged colors differ and the interchange\nhas zero trace.",
+      "uses": [
+        "CountingEdgeColor",
+        "CountingEdgeLastPair",
+        "CountingEdgeTie",
+        "CountingEdgeLabels",
+        "CountingEdgeFork",
+        "CountingEdgeTransport"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For interchange of $n-1,n$ group by the ordered\nprefix shape through $n-2$. These projections\ncommute with the interchange, and the earlier\nprojection to the specified shape through $n-3$\ncommutes with them and with that interchange.\nOn the two-copy spaces one may therefore compress\nas in E8. With $y$ in position $n-2$ one gets\n$u\\sigma$, including zero by (45) in the two-order\ncase. Otherwise one first-color box $x$ is in\nthe last pair and must have been removable in\n$R$. Conversely each removable box of $R$\nin this difference gives one such pair of\norders. The two diagonal weights are $u,v$\nwith a possible off-diagonal only towards\nthe box of higher shifted content by E10\nand E12. Its contribution by (45) is\n$(u-v)\\operatorname{sgn}(c(x)-c(y))$.\nThere is no missing path factor here. The shape\nafter the first of the three additions fixes\nthat addition, and on the last two positions\none gets either one path or the indicated two.\nEquality of the two transposition traces gives\n$$\n            \\sum_{\\substack{x\\in R/R_0\\\\x\\ {\\rm removable\\ in}\\ R}}\n                   \\operatorname{sgn}(c(x)-c(y))=-\\sigma .    \\tag{49}\n$$\nThe same assertion holds after interchanging\nthe colors, with the original shifts attached\nto their respective colors.",
+      "uses": [
+        "CountingEdgeColor",
+        "CountingEdgeLastPair",
+        "CountingEdgeTie",
+        "CountingEdgeLabels",
+        "CountingEdgeFork",
+        "CountingEdgeTransport"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In particular the contents of **any two**\nremovable boxes in one color strictly straddle\nevery removable content of the other. A horizontal\nterminal deletion of two boxes requires its\nremovable corner to be below every opposite\ncontent in numerical value. A vertical one\nrequires it to be above every opposite content.\nThese assertions use all three cases of (49).\nThus there are at most two corners per color.\nIndeed three different numbers cannot straddle\none fixed number in every pair. If one color has\ntwo corners the other has just one by the mutual\nstraddling requirement. That other shape must be\none box. A one-corner diagram is a rectangle,\nand any horizontal or vertical terminal pair\nthere would contradict straddling by the first\nshape.\n\nIf both colors have one corner, a rectangle\nadmitting both directions of deletion is\nimpossible. The color with higher content has\nto be a column, the lower one a row. For sizes\n$l,h$ respectively the inequality becomes\n$$\n         1-l+\\delta_{\\rm high}>h-1+\\delta_{\\rm low},\n$$\nwhere the two shifts are $\\delta,0$ in the\ncorresponding order. This is possible only\nfor two singletons with the higher shift one,\nalready a dihedral case.",
+      "uses": [
+        "CountingEdgeColor",
+        "CountingEdgeLastPair",
+        "CountingEdgeTie",
+        "CountingEdgeLabels",
+        "CountingEdgeFork",
+        "CountingEdgeTransport"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "It remains to have two corners in one shape\nand a single box in the other. The top corner\ncannot allow horizontal deletion and the lower\none cannot allow vertical deletion by (49).\nConsequently the shape is $(m^h,m-1)$ with\n$m\\ge2,h\\ge1$: the length difference must\nbe one, and only one row can have the smaller\nlength. Its two removable contents are two\napart, so the opposite singleton content must\nbe exactly between them. Thus\n$$\n            h=m+\\delta_{\\rm shape}-\\delta_{\\rm other}-1 .\n$$\nFor B and C a two-corner $R$ would give $h=m$,\nhence $R_2=m>S_1=1$. A two-corner $S$ would\ngive $h=m-2\\ge1$, hence $S_1=m>R_1+1$.\nBoth contradict (42). For D it must be $R$\nby sizes. Here $h=m-1$ so $m\\ge3$ contradicts\n$S_1\\ge R_2-1$, leaving only $(21,1)$ in rank\nfour. That case is exactly the fork of E6.\nThis exhausts the alternatives and proves\n$u=v$ whenever both are defined.",
+      "uses": [
+        "CountingEdgeColor",
+        "CountingEdgeLastPair",
+        "CountingEdgeTie",
+        "CountingEdgeLabels",
+        "CountingEdgeFork",
+        "CountingEdgeTransport"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

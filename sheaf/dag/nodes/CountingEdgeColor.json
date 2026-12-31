@@ -1,0 +1,113 @@
+{
+  "id": "CountingEdgeColor",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/branching.md §E12",
+  "statement": "In the induction step of E12 the projection, averaged as in (47) in D, is triangular on the ordered prefix and has a constant diagonal value for deletions in each color. Equal contents give equal values. The trace identity holds even when testing by an odd change on a disjoint prefix.",
+  "stmt_deps": [
+    "CountingEdgeProjection"
+  ],
+  "proof_deps": [
+    "CountingEdgeSize",
+    "CountingEdgeLabels",
+    "CountingEdgeTie",
+    "CountingEdgeTrace",
+    "CountingEdgePermutation",
+    "SignedPermutationLabels",
+    "SommersOneBox",
+    "JosephFiniteBlocks",
+    "CountingEdgeFork"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3.4–3.6 and 4.5, pp. 35–36. Use the integral Weyl group H inside the ambient highest weight module, the c basis, the right action on its argument and the actual left labels. The connectivity conclusion excludes simple factors F4, E6, E7 and E8.",
+    "issue": 743,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/branching.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=35",
+      "lean/blueprint/papers/joseph/leading.md",
+      "lean/blueprint/papers/joseph/maximal.md",
+      "lean/blueprint/papers/joseph/edges.md",
+      "lean/blueprint/papers/sommers/degrees.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=36"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Parabolic coordinate and trace proof for C-4.18. The definitions of the type-eight positions use the two figures of Garfinkle–Vogan 2.15. No classification by tableaux is assumed.",
+  "proof": [
+    {
+      "text": "Proceed by induction in signed rank. In B and C\nuse the singleton and dihedral cases as bases.\nFor D use the permutation and product identifications\nthrough rank three and E6 at rank four. We are now\nin rank $n\\ge3$ for the full signed group or\n$n\\ge5$ for the even one. Fix a component and take\nits projection $P$ on the special multiplicity\nspace of E7. We use an ordered full signed module\n$L(R,S)$ to compute traces. In B and C put $Q=P$.\n\nIn D with unequal colors extend the action to\n$L(R,S)$ by B3. For equal colors view the chosen\nhalf as a summand of $L(R,R)$ and extend $P$ by\nzero on the other half. In both cases let $d$\nbe change of sign on the first coordinate and put\n$$\n                           Q=(P+dPd)/2 .                      \\tag{47}\n$$\nIt preserves the negative space for every ordinary\nsimple swap, since $d$ permutes the fork letters.\nFor every ordinary suffix chain including the whole\npermutation chain, (44) holds with $Q$ on the full\nmodule. Indeed apply E7 and E9 to the chain and\nits conjugate by $d$, both standard parabolics.\nFor the zero extension take the diagonal block of\nthe commuting operator on the chosen half. This\nblock still commutes with the chain. Equivalently\non each chain layer of the extended module both\nterms of (47) commute with the chain. In particular\nthe assertion applies even to an operator on the\nfirst few signed coordinates lying outside the\neven group.",
+      "uses": [
+        "CountingEdgeSize",
+        "CountingEdgeLabels",
+        "CountingEdgeTie",
+        "CountingEdgeTrace",
+        "CountingEdgePermutation",
+        "SignedPermutationLabels",
+        "SommersOneBox",
+        "JosephFiniteBlocks",
+        "CountingEdgeFork"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the ordinary decomposition on the signed prefix\nof length $n-1$, $Q$ is triangular by increasing\n$a_{\\rm L}$ and scalar on each ordered child on\nthe diagonal. For a nonsplit unequal parent this\nfollows from E7 and E11: a split child has two\nordinary halves in different local families of\nthe same order, so no off-diagonal between them.\nAveraging interchanges the halves, giving the\nmean of their two choices. For an equal parent\n$P$ selects the child in one half or omits it,\nwith value zero in the other. On that isotypic\nblock the two half subspaces are exchanged by $d$.\nThus the average there is half the choice times\nthe identity on the entire block, giving that\nsame value on both ordered deletions. Terms between\ndifferent orders remain triangular, since the\norders are preserved by $d$. This proves the claim\nwith diagonal entries $p_x$ in $\\{0,1/2,1\\}$\non the paths ending at box $x$. In the full\nsigned case the entries are zero or one. Two\nremovable boxes with equal shifted content have\nequal entries by E10–E11 and the half calculation.",
+      "uses": [
+        "CountingEdgeSize",
+        "CountingEdgeLabels",
+        "CountingEdgeTie",
+        "CountingEdgeTrace",
+        "CountingEdgePermutation",
+        "SignedPermutationLabels",
+        "SommersOneBox",
+        "JosephFiniteBlocks",
+        "CountingEdgeFork"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Put $a=|R|,\\ b=|S|$. When $a>0$, project on the\nfirst $b$ coordinates to the full signed type\nwith colors $(\\varnothing,S)$, calling this\noperator $A$. Use just identity for $b=0$.\nIts image consists exactly of the diagonal\nweight having all those first $b$ coordinates\nin the second color. Indeed diagonal weights\nhave exactly $b$ letters of that color, and on\nthis one weight the two permutation factors are\nthe two prescribed ordinary types. It follows\nthat the image on the final $a$ ordinary letters\nis $\\dim S^S$ copies of $S^R$. By (44) the trace\nof $Q A w$ there is a scalar multiple of the\ncharacter of $S^R$. This also follows by taking\nthe trace on the chain layers, since the image\nof $A$ there has exactly these same types.",
+      "uses": [
+        "CountingEdgeSize",
+        "CountingEdgeLabels",
+        "CountingEdgeTie",
+        "CountingEdgeTrace",
+        "CountingEdgePermutation",
+        "SignedPermutationLabels",
+        "SommersOneBox",
+        "JosephFiniteBlocks",
+        "CountingEdgeFork"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now let $w$ permute just the first $a-1$ of these\nfinal letters. Take the trace in the signed prefix\ndecomposition instead. Only children deleting a\nfirst-color box $x$ can contribute, since the\nfirst $b$ positions already have their second\ncolor prescribed. The result is\n$$\n                 (\\dim S^S)\\sum_{x\\in R}\n                           p_x\\,\\chi^{R-x}(w)                 \\tag{48}\n$$\nwhere the sum is over removable corners. Indeed\n$A,w$ preserve all the prefix blocks so that the\nstrict triangular part of $Q$ gives zero trace.\nBy one-box restriction and character independence,\n(48) forces **all** these $p_x$ equal, say to $u$.\nUsing the type $(R,\\varnothing)$ on the first\n$a$ letters gives one value $v$ for the corners\nof $S$ whenever $b>0$. This includes a one-box\ncolor, with restriction to zero letters. Notice\nthat we did not need any assertion that a restriction\nto an arbitrary signed subgroup was multiplicity-free.",
+      "uses": [
+        "CountingEdgeSize",
+        "CountingEdgeLabels",
+        "CountingEdgeTie",
+        "CountingEdgeTrace",
+        "CountingEdgePermutation",
+        "SignedPermutationLabels",
+        "SommersOneBox",
+        "JosephFiniteBlocks",
+        "CountingEdgeFork"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "CountingEdgeLabels",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/edges.md §E5",
+  "statement": "For permutation groups the families are singleton types. In B,C,D the special signed types are exactly the alternating symbols (42), with the stated one-box branching on both full and even sign groups and on either half at equality.",
+  "stmt_deps": [
+    "CountingEdgeData",
+    "SommersSignedRows"
+  ],
+  "proof_deps": [
+    "HeckeSignTruncation",
+    "CountingProposition322",
+    "ClassicalSignSpecial",
+    "SymmetricSignBlocks",
+    "SignedPermutationLabels",
+    "SommersGenericOrder",
+    "SommersOneBox",
+    "SommersSignedHecke"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3.4–3.6 and 4.5, pp. 35–36. Use the integral Weyl group H inside the ambient highest weight module, the c basis, the right action on its argument and the actual left labels. The connectivity conclusion excludes simple factors F4, E6, E7 and E8.",
+    "issue": 743,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/edges.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=35",
+      "lean/blueprint/papers/joseph/leading.md",
+      "lean/blueprint/papers/joseph/maximal.md",
+      "lean/blueprint/papers/sommers/degrees.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=36"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Parabolic coordinate and trace proof for C-4.18. The definitions of the type-eight positions use the two figures of Garfinkle–Vogan 2.15. No classification by tableaux is assumed.",
+  "proof": [
+    {
+      "text": "For a permutation group every ordinary simple $S^R$\nis special. To see the generic order directly, let\n$d=|R|$ and use the Hecke convention H1. Use (2)\nof F2\nin its permutation version, so $b_R=u(R)$.\nAlternatively to a formula for the generic degree,\nuse the sign test for columns $R'$ in B2. Its\nparabolic sign degree is $\\sum\\binom{R'_j}{2}=u(R)$.\nY3 gives $a_{\\rm L}(S^R)\\ge u(R)$ and X3 gives the\nreverse bound. Thus each family has just one type.\nA sign on a two-letter interval is the negative\neigenvalue of its transposition. The one-box rule\nof A1 gives multiplicity-free\nrestriction by deleting any removable box.",
+      "uses": [
+        "HeckeSignTruncation",
+        "CountingProposition322",
+        "ClassicalSignSpecial",
+        "SymmetricSignBlocks",
+        "SignedPermutationLabels",
+        "SommersGenericOrder",
+        "SommersOneBox",
+        "SommersSignedHecke"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In signed type write $R,S$ for the rows of the two\nordinary shapes in B3. In type D order the pair\nwith $|R|\\ge |S|$. Put $\\delta=1$ for B and C\nand zero for D. Pad with zeros and form\n$$\n       x_i=R_i+m+\\delta-i,\\qquad y_i=S_i+m-i,\\qquad\n       1\\le i\\le m+\\delta,\\quad 1\\le i\\le m\n$$\nrespectively. A type is special exactly when\n$$\n                  x_1\\ge y_1\\ge x_2\\ge y_2\\ge\\cdots .        \\tag{42}\n$$\nIndeed place entries in this alternating order and\nsum each times its zero-based position. Subtract\nthe same sum on the empty lists. The result is\n$2u(R)+2u(S)+|S|=b$ by F2, for either half of an\nequal D pair. Sorting in decreasing order minimizes\nthe weighted sum, strictly improving it at any\ninversion, and the minimum after subtraction is\n(9) of A4.\nThis proves (42) by X3. In D with equal sizes, (42)\nrequires equality of the shapes regardless of the\nordering. In particular the inequalities are\n$R_i+\\delta\\ge S_i\\ge R_{i+1}+\\delta-1$.\nFor even sign changes we use this calculation also\nat ranks two and three via the even subalgebra in A2.\nAll statements about the corresponding Weyl groups\nthen agree with their product or permutation models\nby the Coxeter presentations.",
+      "uses": [
+        "HeckeSignTruncation",
+        "CountingProposition322",
+        "ClassicalSignSpecial",
+        "SymmetricSignBlocks",
+        "SignedPermutationLabels",
+        "SommersGenericOrder",
+        "SommersOneBox",
+        "SommersSignedHecke"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For later use, restriction of a full signed type to\none fewer coordinate deletes one box in either color.\nIndeed partition the diagonal weights of B3 by the\ncolor at the last coordinate and use ordinary one-box\nrestriction in its stabilizer. This proves the branching\nrule on the actual subspaces. On even sign changes\nrestrict the result by B3. At a split parent $R=S$,\nthe two ordered deletions at a given corner become\none copy in **each** half. The odd change on the\nfirst coordinate exchanges the halves and preserves\nthe unordered isomorphism class of the child with\nunequal colors. There are two copies before splitting,\nhence one per half. Deletions at different corners\ngive different unordered pairs. These proofs require\na nonempty smaller signed group when using that odd\nchange, as will be the case in the D induction.",
+      "uses": [
+        "HeckeSignTruncation",
+        "CountingProposition322",
+        "ClassicalSignSpecial",
+        "SymmetricSignBlocks",
+        "SignedPermutationLabels",
+        "SommersGenericOrder",
+        "SommersOneBox",
+        "SommersSignedHecke"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

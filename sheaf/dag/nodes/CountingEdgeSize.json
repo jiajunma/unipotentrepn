@@ -1,0 +1,74 @@
+{
+  "id": "CountingEdgeSize",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/branching.md §E11",
+  "statement": "In the distinct two-deletion case the companion dimension is strictly smaller than the special dimension. Thus (43) holds on every occurring signed prefix layer, and under the induction hypothesis P makes one choice on each such layer.",
+  "stmt_deps": [
+    "CountingEdgeProjection"
+  ],
+  "proof_deps": [
+    "CountingEdgeTie",
+    "CountingEdgeLabels",
+    "SommersOneBox",
+    "SignedPermutationLabels",
+    "CountingEdgeTrace",
+    "CountingProposition322"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3.4–3.6 and 4.5, pp. 35–36. Use the integral Weyl group H inside the ambient highest weight module, the c basis, the right action on its argument and the actual left labels. The connectivity conclusion excludes simple factors F4, E6, E7 and E8.",
+    "issue": 743,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/branching.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=35",
+      "lean/blueprint/papers/joseph/leading.md",
+      "lean/blueprint/papers/joseph/maximal.md",
+      "lean/blueprint/papers/joseph/edges.md",
+      "lean/blueprint/papers/sommers/degrees.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=36"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Parabolic coordinate and trace proof for C-4.18. The definitions of the type-eight positions use the two figures of Garfinkle–Vogan 2.15. No classification by tableaux is assumed.",
+  "proof": [
+    {
+      "text": "We give the strict dimension comparison required\nby (43). For a partition $\\lambda$ of size $b$\nwith padded entries $z_i=\\lambda_i+l-i$, the\nordinary dimension is\n$$\n            b!\\,\\frac{\\prod_{i<j}(z_i-z_j)}{\\prod_i z_i!}.\n$$\nThis follows by one-box restriction. For the empty\npartition the value is one by multiplying consecutive\ndifferences. The ratios of proposed child dimensions\nto the parent sum to one because\n$$\n             \\sum_i z_i\\prod_{j\\ne i}\n                      \\frac{z_i-1-z_j}{z_i-z_j}=b .\n$$\nTerms for impossible decrements are zero. To\nverify the identity, put $f(t)=\\prod(t-z_i)$.\nThe residues of $t f(t-1)/f(t)$ at $z_i$ are\nthe negatives of the summands. The coefficient\nof $1/t$ at infinity is $\\binom l2-\\sum z_i=-b$\nby expanding the factors. Partial fractions give\nthe equality, proving the induction.",
+      "uses": [
+        "CountingEdgeTie",
+        "CountingEdgeLabels",
+        "SommersOneBox",
+        "SignedPermutationLabels",
+        "CountingEdgeTrace",
+        "CountingProposition322"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The dimension in B3 therefore has the factorial\nof the total size, the two Vandermonde products\nwithin colors and the factorial denominators over\nall positions. At the two children in E10 only\nthe Vandermonde products can differ. In decreasing\norder the two neighboring singleton entries have\nvalues $h,h-1$. In $U$ the colors alternate.\nA double entry elsewhere contributes equally to\nthe ratio. To the left, the nearest other singleton\nhas the opposite color to $h$ and so gives a\nfactor $(z-h+1)/(z-h)>1$ to $\\dim U/\\dim V$.\nMoving left, the factors alternate with reciprocals\nof that expression, since intervening doubles\ndo not change the alternation. The ratios greater\nthan one decrease strictly with distance. Pair\nsuccessive factors starting with the nearest.\nEach pair has product greater than one and any\nunpaired factor is also greater than one.\nTo the right the nearest singleton has the color\nof $h$ and contributes $(h-z)/(h-1-z)>1$,\nwith the identical pairing proof. At least one\nside has a singleton. Neither child is split,\nso $\\dim V<\\dim U$ also in D.\n\nApply (43) at rank $n-1$ assuming connectivity\nthere. Every untied child of E10 is special. At\na split child both halves are special and lie in\ndistinct families by X3. Each half of an equal\nparent has the single-copy branching of E5.\nThe remaining layer has just $U,V$ and dimension\nless than $2\\dim U$. Thus in every case each\nfamily on restriction to the signed prefix\nis selected or omitted in its entirety.",
+      "uses": [
+        "CountingEdgeTie",
+        "CountingEdgeLabels",
+        "SommersOneBox",
+        "SignedPermutationLabels",
+        "CountingEdgeTrace",
+        "CountingProposition322"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

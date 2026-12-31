@@ -1,0 +1,68 @@
+{
+  "id": "CountingEdgeLastPair",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/branching.md §E8",
+  "statement": "The last two letters have the indicated one- and two-path traces in the ordinary and ordered signed models. For a triangular compression preserving the negative space with the higher coordinate first, the normalized interchange trace is (45).",
+  "stmt_deps": [
+    "CountingEdgeProjection"
+  ],
+  "proof_deps": [
+    "CountingEdgeLabels",
+    "ClassicalSignSpecial",
+    "SignedPermutationLabels",
+    "JosephFiniteBlocks"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3.4–3.6 and 4.5, pp. 35–36. Use the integral Weyl group H inside the ambient highest weight module, the c basis, the right action on its argument and the actual left labels. The connectivity conclusion excludes simple factors F4, E6, E7 and E8.",
+    "issue": 743,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/branching.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=35",
+      "lean/blueprint/papers/joseph/leading.md",
+      "lean/blueprint/papers/joseph/maximal.md",
+      "lean/blueprint/papers/joseph/edges.md",
+      "lean/blueprint/papers/sommers/degrees.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=36"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Parabolic coordinate and trace proof for C-4.18. The definitions of the type-eight positions use the two figures of Garfinkle–Vogan 2.15. No classification by tableaux is assumed.",
+  "proof": [
+    {
+      "text": "Let $L$ be an ordinary irreducible of a permutation\ngroup, restricted down the chain fixing successive\nlast coordinates. The space over a prescribed earlier\nshape is the direct sum over box paths to that shape,\nby E5. Each copy at this stage has the dimension of\nthe earlier irreducible. Use invariant orthogonal\ndecompositions. In a path the sum $J_i$ of the\ntranspositions joining $i$ to earlier letters acts\nby the content (column minus row) of box $i$, by\nsubtracting the two central transposition sums of\nF2. For $s=(i,i+1)$ one has\n$$\n                  sJ_{i+1}=J_i s+1 .\n$$\nThis follows by conjugating every summand except\n$s$. Hence for the last two letters the diagonal\ncoefficient of their interchange on a path is\n$1/(c_{i+1}-c_i)$ for the two contents. If there\nis only one order, those two boxes are adjacent\nin one row or one column and the coefficient is\nrespectively $+1$ or $-1$. Indeed a two-box\ndifference of partitions can impose an order\nonly in a common row or column. For two distinct\nremovable corners, the higher one has content\ngreater by at least two. The two diagonal entries\nare opposite and strictly between $-1$ and $1$.\nSince $s$ is a self-adjoint involution commuting\nwith the earlier letters, this multiplicity matrix\nhas nonzero off-diagonal entries and its negative\nline has both coordinates nonzero.",
+      "uses": [
+        "CountingEdgeLabels",
+        "ClassicalSignSpecial",
+        "SignedPermutationLabels",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is the corresponding calculation in signed\nletters. Use the full signed model of B3, with the\ntwo ordered colors. For a terminal pair of one color\nthe same ordinary result applies on its two-box\nspace, by fixing the diagonal weights and the shape\nin the other color. For opposite colors, the two\npaths are exchanged by $s$, since the two different\nweights at the last coordinates are exchanged and\nthe earlier module is the same. Again the opposite\neigenlines have both coordinates nonzero.\n\nWe will compress an operator $P$ to one of these\ntwo-copy spaces, over a fixed earlier irreducible.\nSuppose $P$ preserves the negative space of $s$,\nis triangular there with scalar diagonal $p_x,p_y$\nand possible off-diagonal only **towards** the\ncopy with last letter $x$. This applies to a compression\nby the earlier isotypic projector since it commutes\nwith $s$. On the negative graph the induced operator\nhas trace $p_y$ times the earlier dimension, by\nusing the second coordinate, an isomorphism there.\nThe whole compressed operator has trace $(p_x+p_y)$\ntimes that dimension. Consequently the trace after\nmultiplication by $s$, divided by the earlier\ndimension, is\n$$\n                             p_x-p_y.                         \\tag{45}\n$$\nIndeed take the diagonal blocks in the two\neigenspaces. This argument needs no scalar\nhypothesis on the off-diagonal block. In particular\ntwo equal diagonal values give zero.",
+      "uses": [
+        "CountingEdgeLabels",
+        "ClassicalSignSpecial",
+        "SignedPermutationLabels",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
