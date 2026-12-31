@@ -1,0 +1,134 @@
+{
+  "id": "ACLA4",
+  "kind": "statement",
+  "source": "AC companion levi.md#la4-lifting-a-linear-coefficient-by-exterior-powers, LA4",
+  "statement": "Every virtual algebraic stabilizer class on a feasible self-adjoint top is an integral sum of top classes of actual normalized inductions from finite-dimensional column inputs, with the prescribed deck sign. Equality holds on the symbol group modulo smaller supports.",
+  "stmt_deps": [
+    "TypeAFlag"
+  ],
+  "proof_deps": [
+    "ACAI4",
+    "TypeADiagonal",
+    "ACA2",
+    "ACB3",
+    "ACB4",
+    "ACB5",
+    "ACS1",
+    "ACCFM1",
+    "ACR2"
+  ],
+  "bmsz": {
+    "scope": "Any of GL over the real, quaternionic or complex division algebra or a unitary group, as a real group. Include the specified determinant covers. Algebraic normalized pairs, finite length and admissible, arbitrary inducing parameters.",
+    "issue": 509,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/levi.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/levi.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Work first on one ordinary linear factor without a cover. The primitive spaces of the self-adjoint matrix of A2 are $M_i$ of dimension $c_i-c_{i+1}$. Its compact-complex stabilizer has the retraction of R2, with diagonal product of the isometry groups of $M_i$. Use $R$ for the integral representation group with tensor product. The following fact supplies the needed surjection integrally.\n\n**Isometry groups.** For the full orthogonal or symplectic group of a space $V$ over $\\mathbf C$, every class is an integral polynomial in $[\\bigwedge^a V]$. Here are elementary character details. Restriction to compact matrices detects equality by C2 and polar density. A compact orthogonal matrix is an orthogonal sum of real rotation planes and real lines of signs $1,-1$, by the unitary spectral theorem and conjugation. Pair equal real signs, reserving a single prescribed line in odd dimension and the pair $1,-1$ in determinant minus and even dimension. In compact symplectic type pair each unit eigenvector with its quaternionic mate at the reciprocal eigenvalue and repeat on the invariant complement. This gives the following lists with variable pairs $t_i,t_i^{-1}$.\n\n* For symplectic and even orthogonal determinant plus there are just pairs. In odd orthogonal determinant plus add one $1$.\n* In even orthogonal determinant minus reserve $1,-1$ and use one fewer pair. In odd orthogonal determinant minus reserve $-1$.",
+      "uses": [
+        "ACAI4",
+        "TypeADiagonal",
+        "ACA2",
+        "ACB3",
+        "ACB4",
+        "ACB5",
+        "ACS1",
+        "ACCFM1",
+        "ACR2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "These lists test all compact conjugacy classes. Permuting the pairs or interchanging members is allowed in the full group, with a sign adjustment on a symplectic mate. A character on either list is an integral Laurent polynomial in the $t_i$. Indeed decompose into the monomial weights of the diagonal torus, by comparing Laurent coefficients in the representation law. A commuting fixed reflection acts on each weight by an involution and thus has integral trace. Invariance under each inversion makes the polynomial a polynomial in $u_i=t_i+t_i^{-1}$ over $\\mathbf Z$, by the recurrence for $t^j+t^{-j}$. Permutations give symmetry. Symmetric integral polynomials are integral polynomials in the elementary symmetric functions. Subtract the product of elementary functions having the given largest lexicographic monomial, with its coefficient, in each homogeneous degree. Its exponents are the successive differences of that decreasing monomial's exponents, and iteration terminates in the finite degree list.",
+      "uses": [
+        "ACAI4",
+        "TypeADiagonal",
+        "ACA2",
+        "ACB3",
+        "ACB4",
+        "ACB5",
+        "ACS1",
+        "ACCFM1",
+        "ACR2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On any one list the exterior characters generate this symmetric ring. Divide the exterior series by the known factors $1\\pm z$ of the reserved lines, recursively on coefficients with constant term one. What remains is\n$$\n \\prod_{i=1}^r(1+u_i z+z^2)\n    =\\sum_{b=0}^{r} e_b(u) z^b(1+z^2)^{r-b}.\n$$\nSuccessive coefficients through $r$ recover $e_b$ by integral subtraction. This proves the symplectic assertion. In the orthogonal case first match the character on determinant plus by such a polynomial. On determinant minus the difference has **even Laurent coefficients**. Use the same moving pairs there with the reserved lines all positive for the identity test. This is a subtorus of determinant plus. The difference has virtual multiplicity zero on every weight of this torus. The trace of the reflection on such a virtual weight is even, since the trace and dimension of any involution agree modulo two. Thus half the difference on determinant minus is itself a symmetric integral Laurent polynomial invariant under inversions. Express it by the same exterior procedure on that list and multiply by $1-\\det$. This corrects the difference on both components, and $\\det=\\bigwedge^{\\dim V}V$. The trivial group in dimension zero has only the unit class and needs no correction. Dimensions one and two permit the empty list of moving pairs.",
+      "uses": [
+        "ACAI4",
+        "TypeADiagonal",
+        "ACA2",
+        "ACB3",
+        "ACB4",
+        "ACB5",
+        "ACS1",
+        "ACCFM1",
+        "ACR2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "**Column blocks.** On the compact groups of the column factors take restrictions of finite-dimensional polynomial representations of $\\mathrm{GL}_{c_j}(\\mathbf C)$, realized on the actual real or quaternionic linear groups. The complex defining module is available also for the quaternionic group by its matrix embedding. Induce along the linear flag of sizes $c_j$. Formula (7) and AI4 give its top class by restriction to the primitive groups. On the defining module of column $j$ that restriction is\n$$\n          W_j=\\bigoplus_{i\\ge j} M_i .\n          \\tag{2}\n$$\nIndeed the length-$i$ row has one primary vector from exactly the first $i$ blocks. The constant factors in the primary forms do not change the action. Given the exterior classes of $W_j$ and $W_{j+1}$, the identity\n$$\n \\sum_{a\\ge0}[\\bigwedge^a W_j]z^a\n   =\\left(\\sum_{a\\ge0}[\\bigwedge^a M_j]z^a\\right)\n       \\left(\\sum_{a\\ge0}[\\bigwedge^a W_{j+1}]z^a\\right)\n$$\nrecovers all exterior classes of $M_j$ integrally, coefficient by coefficient. The isometry group calculation proves the required generation. Finite-dimensional classes on a product of reductive factors are sums of external products. Decompose on one compact form and let the commuting group act on each multiplicity space, then use density. The unipotent kernels may first be removed by R2. This also proves generation with commuting residual coefficients.",
+      "uses": [
+        "ACAI4",
+        "TypeADiagonal",
+        "ACA2",
+        "ACB3",
+        "ACB4",
+        "ACB5",
+        "ACS1",
+        "ACCFM1",
+        "ACR2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In type $M$ use the product description in W3 on every linear block and the residual factor. On a genuine block tensor off the one-dimensional character $w$, $w^2=\\det$ on the compact orthogonal group and $w^2=\\operatorname{sgn}\\det$ on the real linear group. It has zero Lie derivative and trivializes the deck action after untwisting. An even regular coefficient descends since the coordinate ring in $w$ has basis $1,w$ over the matrix ring. Compute as above and restore $w$ on every column factor. Their product is the original sheet under the compact block map. The common deck kernels now act trivially. No division by the degree of the cover occurs.",
+      "uses": [
+        "ACAI4",
+        "TypeADiagonal",
+        "ACA2",
+        "ACB3",
+        "ACB4",
+        "ACB5",
+        "ACS1",
+        "ACCFM1",
+        "ACR2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "**The symbol group.** For the bound on this linear factor, two virtual equivariant symbols giving the same top class differ in the group of S1 by a class represented on the strict boundary. To see this, filter by powers of the reduced ideal and split the resulting restrictions on the open orbit into simple bundle factors by finite composition series of the fibres. Use B3 to pass between fibres and bundles and the principal-open pullback of S1 to lift the filtrations. Equal classes give equal simple multiplicities by intersection refinement. For each matched pair pull back the graph of an isomorphism on the orbit. Both projections have kernels and cokernels supported off that orbit, proving the assertion by subtraction. The argument works on a union of open orbits as well, peeling one at a time. Thus any linear symbol may be replaced modulo the boundary by a virtual sum of symbols of the actual induced modules just constructed. Only the column **inputs** to that induction are finite dimensional. Their symbols are their compact classes at zero by the constant good filtration.",
+      "uses": [
+        "ACAI4",
+        "TypeADiagonal",
+        "ACA2",
+        "ACB3",
+        "ACB4",
+        "ACB5",
+        "ACS1",
+        "ACCFM1",
+        "ACR2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

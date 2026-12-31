@@ -1,0 +1,65 @@
+{
+  "id": "ACAI5",
+  "kind": "statement",
+  "source": "AC companion type-induction.md#ai5-column-insertion-and-the-signed-tests, AI5",
+  "statement": "For a unitary group the signed row rule, the repeated scalar insertions (12) and the two signed power inequalities (13) give the same possible diagrams over a fixed input. The inverse is unique and an output always exists.",
+  "stmt_deps": [
+    "TypeAFlag"
+  ],
+  "proof_deps": [
+    "ACAI4",
+    "ACA2",
+    "TypeAPrimaryPath"
+  ],
+  "bmsz": {
+    "scope": "Any of GL over the real, quaternionic or complex division algebra or a unitary group, as a real group. Include the specified determinant covers. Algebraic normalized pairs, finite length and admissible, arbitrary inducing parameters.",
+    "issue": 406,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/type-induction.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/type-induction.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "First take one complex linear block of size $\\kappa>0$ with zero symbol and a residual unitary diagram $E$. Its linear rows are $\\kappa$ ones. Thus (6) lengthens the $\\kappa$ longest rows by two, padding by zeros. In columns this inserts $\\kappa,\\kappa$. Let $c'$ be the residual columns. Put $q=\\#\\{j:c'_j>\\kappa\\}$ and $b=\\kappa-c'_{q+1}$, with missing heights zero. For the sign counts $F_j$ at length $j$ the possible outputs are\n$$\n \\begin{aligned}\n F_j&=E_j &&(j<q),&\n F_q&=E_q-W &&(q>0),\\\\\n F_{q+1}&=0,&\n F_{q+2}&=W,&\n F_{j+2}&=E_j &&(j>q).\n \\end{aligned}\n \\tag{12}\n$$\nUse positive input lengths only. Choose $W=(u,v)$ of total $b$ and $W\\le E_q$ componentwise if $q>0$. For $q=0$ take all such pairs without the upper constraint. Indeed all rows longer than $q$ must be selected, and one may distribute the remaining selections among the equal rows of length $q$. At zero length the two choices of generator impose no signature cost beyond one of each sign. This proves (12), including $b=0$. These are exactly the constructors `new`, `split` and successive `strip` of Extends. The same counts work on kernel ends since all changes of length are even.",
+      "uses": [
+        "ACAI4",
+        "ACA2",
+        "TypeAPrimaryPath"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For an arbitrary complex linear block with columns $b=(b_1,\\ldots,b_l)$, read the heights from last to first and apply (12). Indeed each step adds two to precisely the first $b_i$ rows in a nonincreasing list. The final addition at row $j$ is twice the number of these heights at least $j$, as in (6). A tie at a later step permits an ordering of the tied rows because all preceding summands agree on them. Conversely start with a signed final list, retain the ordering within each tied segment and subtract from the first $b_i$ rows in reverse order of construction. After sorting equal rows this exactly recovers the previous signed diagram by (12). Thus each output has a **unique** path of signed diagrams. In particular the outputs of different residual signed diagrams with the same columns are disjoint. At least one output exists for each given residual diagram by the choice in (12).",
+      "uses": [
+        "ACAI4",
+        "ACA2",
+        "TypeAPrimaryPath"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is also a direct check against the signed power criterion. Write $P_j(F)$ for the two ranks of $x^j$ restricted to the two **domain** signs. In a length-$d$ chain these count the first $(d-j)_+$ vectors from its generator, so they equal `sig (F.drop j)`. Let $r_i(b)=\\sum_{h>i} b_h$. The support over $E$ consists exactly of the diagrams with (6) and\n$$\n          P_{2i+j}(F)\\ \\le\\ P_j(E)+(r_i(b),r_i(b))\\qquad(i,j\\ge0).\n \\tag{13}\n$$\nFor the forward inequality in row $t$ of linear length $l_t$ use\n$$\n (a_t+2l_t-2i-j)_+\\le (a_t-j)_++2(l_t-i)_+ .\n$$\nCount alternating signs on initial segments. If $a_t=0$ the even extra segment contributes equally. Summing gives (13). Conversely fix $j$. Choose $i$ so that the first $j$ residual columns and the first $i$ linear columns twice form a largest initial segment of the merged list. For instance select all linear heights strictly larger than the next residual height, allowing the equality ties to come later. This works also for $j=0$ and beyond the last column. The sums of the two entries in (13) are now equal, so both inequalities are equalities. This uniquely recovers each $P_j(E)$. Their successive differences count the sign at distance $j$ from the **kernel** on all rows of length $>j$. Subtracting the swapped next difference leaves precisely the generator signs at length $j+1$. Hence $E$ is the residual list read from $F$ by AI1. This gives the inverse and the separation without a wavefront comparison.",
+      "uses": [
+        "ACAI4",
+        "ACA2",
+        "TypeAPrimaryPath"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

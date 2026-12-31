@@ -1,0 +1,59 @@
+{
+  "id": "ACAI3",
+  "kind": "statement",
+  "source": "AC companion type-induction.md#ai3-all-the-required-equations-at-zero, AI3",
+  "statement": "The merged columns are the sorted primary columns, the power ranks at zero on the reduced punctured closure obey all upper-minor equations, and the actual induced symbol has the stated bound.",
+  "stmt_deps": [
+    "TypeAFlag"
+  ],
+  "proof_deps": [
+    "ACAI2",
+    "ACA2",
+    "ACS1",
+    "ACS2"
+  ],
+  "bmsz": {
+    "scope": "Any of GL over the real, quaternionic or complex division algebra or a unitary group, as a real group. Include the specified determinant covers. Algebraic normalized pairs, finite length and admissible, arbitrary inducing parameters.",
+    "issue": 406,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/type-induction.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/type-induction.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Index the primary spaces by $\\beta$ as in AI2. Their prescribed decreasing rows $l_i^\\beta$ are the $b_i^h$ on a linear block, and in the unitary case also $b_i^h$ on the opposite block and $a_i$ at zero. Omit empty spaces. Put $c_j^\\beta=\\#\\{i:l_i^\\beta\\ge j\\}$. Then\n$$\n d_i=\\sum_\\beta l_i^\\beta,\\qquad\n      c(d)=\\operatorname{sort}\\left(\\coprod_\\beta c^\\beta\\right)\n$$\nwhere $c(d)$ denotes the column list. Indeed the number of columns at least $i$ is $d_i$.\n\nTake the reduced closure of the family (9) with the entire reduced Levi bound for $y$. On its dense open, for every family of nonnegative integers $t_\\beta$,\n$$\n \\operatorname{rank}\\left(\\prod_\\beta (X-s\\beta)^{t_\\beta}\\right)\n        \\le\\sum_\\beta\\sum_i (l_i^\\beta-t_\\beta)_+ .\n \\tag{10}\n$$\nOn a primary space all the other factors are invertible. Thus (10) holds by the input rank tests and the resulting upper minors vanish on the closure as ring identities. For each $j$ select the first $j$ columns in the sorted union, using an order preserving successive indices within each original list. Take $t_\\beta$ to be the number selected there. The right side is the sum of the unselected columns, exactly $\\operatorname{rank}x^j$ on the target shape. The last test gives nilpotence, including all larger powers. At zero the polynomial on the left becomes $X^j$. This proves the shape bound on the special algebra itself and thus the symbol bound by C7 and A2. This is sufficient for AI4.\n\nEven in the graded case the individual polynomials used for odd $j$ need not preserve either sign.",
+      "uses": [
+        "ACAI2",
+        "ACA2",
+        "ACS1",
+        "ACS2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a quaternionic group a block with odd column height has no point at its top. The same odd height occurs in the merged list so there is no target top. In all other cases where a target top is available the next calculation gives a point of the prescribed shape on every primary space.",
+      "uses": [
+        "ACAI2",
+        "ACA2",
+        "ACS1",
+        "ACS2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

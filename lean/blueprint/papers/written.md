@@ -156,6 +156,14 @@ uses U3, which needs only the dimension over a path field. The
 uses U5 to retain the action on each summand. Both allow arbitrary
 insertion depth before specializing to the six corrected rows.
 
+[The four type A pairs](parabolic/linear.md) use the
+[full joint flag](../../../sheaf/dag/nodes/ACAI4.json) and its
+[unitary sign test](../../../sheaf/dag/nodes/ACAI5.json).
+The [integral column lifts](../../../sheaf/dag/nodes/ACLA4.json)
+recover linear stabilizer classes on both orthogonal components.
+The [support comparison](../../../sheaf/dag/nodes/PairSymbolSaturation.json)
+uses the inner and compact images, including for a selected orientation.
+
 [The doubling argument](parabolic/doubling.md) applies the same
 [9.5 proof](../../../sheaf/dag/nodes/JAMSProposition95.json) to
 [10.5(a)–(d)](../../../sheaf/dag/nodes/JAMSProposition105.json).

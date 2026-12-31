@@ -1,0 +1,69 @@
+{
+  "id": "TypeACharacterInduction",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/linear.md",
+  "statement": "For linear induction of scalar lines the target columns are the sorted complex sizes, with one transported line on the unique compact-complex top. For a unitary flag and a single residual signed top all outputs in (13) occur with its rank and the indicated pullback class. Different residual single diagrams give nonisomorphic induced pairs.",
+  "stmt_deps": [
+    "TypeAFlag"
+  ],
+  "proof_deps": [
+    "ACAI4",
+    "ACAI5",
+    "ACB6",
+    "ACB4",
+    "CompactSectionStages",
+    "ACA2",
+    "TypeAFlagSplitting"
+  ],
+  "bmsz": {
+    "scope": "Any of GL over the real, quaternionic or complex division algebra or a unitary group, as a real group. Include the specified determinant covers. Algebraic normalized pairs, finite length and admissible, arbitrary inducing parameters.",
+    "issue": 406,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/linear.md",
+      "lean/blueprint/papers/ac/type-induction.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/linear.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For a product of scalar characters each finite-dimensional\nfactor has constant good filtration and contributes its compact\ncharacter at zero with rank one. A line on a determinant cover\nis used as a line on the actual inverse image. For any scalar\ninfinitesimal twists the symbol is still zero there. The\nlinear induction of these factors has columns their sizes\nsorted into decreasing order, unique compact-complex top, and\nthe transported tensor of these lines by L3. The same assertions\nhold for an empty list in dimension zero, using the prescribed\ncentral action. The compact factors at zero are never replaced\nby their dimensions when computing the strong class.",
+      "uses": [
+        "ACAI4",
+        "ACAI5",
+        "ACB6",
+        "ACB4",
+        "CompactSectionStages",
+        "ACA2",
+        "TypeAFlagSplitting"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the unitary case take complex linear factors so obtained,\nand a residual bounded pair with a single nonzero signed top\ncoefficient. Formula (N2) identifies the two orders of normalized\ninduction, since the compact flags and the sums of half traces\nare precisely those of AI2. AI5 gives the inverse at every\ncandidate output. For each positive column height in reverse\norder select the required number among the tied rows of length\n$q$, allowing new zero rows at $q=0$. This always succeeds,\nsince at $q>0$ the number of rows of length at least $q$ is\nstrictly bigger than that height. Thus at least one output\nexists. Each surviving diagram carries the same rank as the\nresidual coefficient and the pullback of the full joint class.\nFor two different residual single diagrams with the same\nunsigned shape the inverse is unique, so the two supports are\nnonempty and disjoint on the top. Isomorphic pairs have the\nsame support and the same classes by B6. This proves separation\nat every parameter without assumptions on the simplicity of\nthe induced pairs.",
+      "uses": [
+        "ACAI4",
+        "ACAI5",
+        "ACB6",
+        "ACB4",
+        "CompactSectionStages",
+        "ACA2",
+        "TypeAFlagSplitting"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

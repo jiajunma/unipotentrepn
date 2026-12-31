@@ -1,0 +1,65 @@
+{
+  "id": "ACA1",
+  "kind": "statement",
+  "source": "AC companion linear.md#a1-the-four-matrix-pairs, A1",
+  "statement": "The four type A pairs have exactly the compact and noncompact matrix spaces in the table, with the stated trace restrictions and lifts.",
+  "stmt_deps": [
+    "TypeAMatrixPair"
+  ],
+  "proof_deps": [
+    "ACV1",
+    "ACCFM1",
+    "RealPairPolar"
+  ],
+  "bmsz": {
+    "scope": "Any of GL over the real, quaternionic or complex division algebra or a unitary group, as a real group. Include the specified determinant covers. Algebraic normalized pairs, finite length and admissible, arbitrary inducing parameters.",
+    "issue": 405,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/linear.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/linear.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Write $G$ for the complexification acting on the Lie algebra and $K$ for the complexification of the maximal compact, initially through their matrix images. Put $\\mathfrak g=\\mathfrak k\\oplus\\mathfrak p$, the positive and negative eigenspaces of the differential of the Cartan involution. In a unitary space denote the two signed spaces by $V_+,V_-$ and set $S=1\\oplus(-1)$. Use matrix trace, with the sum of the traces in the last row.\n\n| Real group | $G$ | $K$ | $\\mathfrak p$ |\n|---|---|---|---|\n| $\\mathrm{GL}_a(\\mathbf R)$ | $\\mathrm{GL}_a$ | $\\mathrm O_a$ | self-adjoint for the symmetric bilinear form |\n| $\\mathrm{GL}_a(\\mathbf H)$ | $\\mathrm{GL}_{2a}$ | $\\mathrm{Sp}_{2a}$ | self-adjoint for the alternating bilinear form |\n| $\\mathrm U(p,q)$ and its specified double cover | $\\mathrm{GL}_{p+q}$ | $\\mathrm{GL}_p\\times\\mathrm{GL}_q$ | $Sx=-xS$ |\n| $\\mathrm{GL}_a(\\mathbf C)$ regarded as real | $\\mathrm{GL}_a\\times\\mathrm{GL}_a$ | diagonal $\\mathrm{GL}_a$ | $(x,-x)$ |",
+      "uses": [
+        "ACV1",
+        "ACCFM1",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the first two rows take the ordinary complexification of the matrices commuting with a real or quaternionic structure. Its fixed real space complexifies to all matrices, by decomposing under the antilinear involution on endomorphisms. Negative Hermitian adjoint complexifies to the negative adjoint for the indicated bilinear form. For the third row the same real form argument uses negative adjoint for the signature form. The Cartan involution is conjugation by $S$. For the last row use the real embedding $g\\mapsto(g,(g^\\dagger)^{-1})$, so that the Cartan involution interchanges the two factors. These descriptions give the table and the orthogonal splitting for trace. Polar decomposition in each real form follows from the positive square root of $g^\\dagger g$, since functional calculus preserves the indicated commutation relations, or takes the signature conjugate to the inverse in the unitary case. In particular the real compact groups meet all components.",
+      "uses": [
+        "ACV1",
+        "ACCFM1",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the covered unitary row retain $z^2=\\det(g_+)\\det(g_-)$ over $K$, and $z^2=\\det g$ on the full group. This is also equivalent over the compact group to the square root of the ratio by dividing $z$ by $\\det(g_-)$. Keep both points over the zero-dimensional space. All statements in B1–B6 use these groups and their compact finite modules, with the following orbit calculations. The approximation and averaging of V1 and C2 work with the matrices, inverse entries and the square root. Density of the compact real form follows by polar decomposition, or by exponential charts on each component. For the square-root extension use both sheets. An algebraic character factor of exponent $1/2$ is evaluated on the specified root.",
+      "uses": [
+        "ACV1",
+        "ACCFM1",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

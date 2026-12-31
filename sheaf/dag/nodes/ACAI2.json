@@ -1,0 +1,138 @@
+{
+  "id": "ACAI2",
+  "kind": "statement",
+  "source": "AC companion type-induction.md#ai2-the-parabolic-its-differential-and-the-family, AI2",
+  "statement": "The normalized induced pair has finite length. Its symbol class equals (L2) with all primary nilpotent symbols, the transported fibre on each reduced layer and the specified lifts.",
+  "stmt_deps": [
+    "TypeAFlag"
+  ],
+  "proof_deps": [
+    "TypeAFlagSplitting",
+    "ACA3",
+    "ACA2",
+    "ACC6",
+    "ACC7",
+    "ACS3",
+    "ACS4",
+    "ACB3",
+    "ACCFM1",
+    "LeviPuncturedGenerators",
+    "CompactSectionAction",
+    "ACS2"
+  ],
+  "bmsz": {
+    "scope": "Any of GL over the real, quaternionic or complex division algebra or a unitary group, as a real group. Include the specified determinant covers. Algebraic normalized pairs, finite length and admissible, arbitrary inducing parameters.",
+    "issue": 406,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/type-induction.md",
+      "lean/blueprint/papers/parabolic/linear.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/type-induction.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For $s\\ne0$ this family has the finiteness and fibre description of C5. To verify it, on the first matrix in (9) let the distinct scalar entries of $A$ be $\\beta$. Use a polynomial in $X/s$ congruent to $\\beta$ modulo $(T-\\beta)^m$ for each entry, where $m$ is at least the total matrix size and positive. Such a polynomial is obtained by the Euclidean algorithm. It gives the semisimple matrix $Q=\\operatorname{Ad}(k)A$ even for nonzero nilpotent $y$. For the symmetric list with grading use the odd part, which satisfies the same congruences. The orbit of $A$ is closed. Its equations are the square-free polynomial with those roots and the multiplicities by traces of the corresponding projectors. In the graded case the opposite eigenspaces are interchanged by $S$ and the zero space has the forced two dimensions. In the self-adjoint case the eigenspaces are mutually perpendicular and nondegenerate. These observations give transport by $K$ and identify the stabilizer on matrices over rings with $H$. They also give local sections by bases on projector minors, using the Gram and root procedure of A2 when needed.",
+      "uses": [
+        "TypeAFlagSplitting",
+        "ACA3",
+        "ACA2",
+        "ACC6",
+        "ACC7",
+        "ACS3",
+        "ACS4",
+        "ACB3",
+        "ACCFM1",
+        "LeviPuncturedGenerators",
+        "CompactSectionAction",
+        "ACS2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The inverse over $Q$ subtracts $sQ$ and transports back by these sections. Over each chart the conditions that the transported matrix lie in the reduced Levi bound are closed and agree under $H$. Regular sections and their fibres descend by the same equalizer as C5. More explicitly, after the finite free root extension the module is the ordinary pullback of the Levi module tensored with the chart ring. Freeness makes equality of the two pullbacks sufficient for descent. Evaluation at a point gives the Levi fibre with its transported action. This proves the assertions on each reduced layer and on the whole module by exact averaging and a finite ideal filtration.\n\nUse the four rows of A1. In the real linear row one can also use\nthe cover $w^2=\\operatorname{sgn}\\det$ with compact\ncomplexification $w^2=\\det$. Split by deck sign. On the odd\npart tensor off $w$ to descend to the linear group. This does\nnot change Lie letters. Under the flag Levi the character\nrestricts to the product of the column characters, so tensoring\nback commutes with normalized induction by multiplying a section\nby the corresponding character of the compact argument, with\nthe inverse for right covariance. More explicitly, for a\ncharacter $\\chi$ of the target the map\n$f(k)\\otimes1\\mapsto\\chi(k)^{-1}f(k)$ from $I(X)\\otimes\\chi$\nto $I(X\\otimes\\chi|_H)$ intertwines left translation and all\nLie letters by (N1). Use (8) of AI2 on the unitary cover. Its\nresidual sheet can be nontrivial even in dimension zero.",
+      "uses": [
+        "TypeAFlagSplitting",
+        "ACA3",
+        "ACA2",
+        "ACC6",
+        "ACC7",
+        "ACS3",
+        "ACS4",
+        "ACB3",
+        "ACCFM1",
+        "LeviPuncturedGenerators",
+        "CompactSectionAction",
+        "ACS2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the joint symbol keep independent left and right entries\nin a complex block until taking the noncompact subspace. On\nthat subspace the second entry is the negative of the first\nin the transported basis. The restriction of trace on the\nambient Lie algebra is exactly the sum pairing. Thus the twist\nand inclusions in AI2 have no half factor. The scalar trace\ncalculation and the compact splitting there give (N1) and\nthe localized axis of N4 verbatim with $\\iota$ this inclusion.\nCovariance uses the full centralizer of the split matrix.",
+      "uses": [
+        "TypeAFlagSplitting",
+        "ACA3",
+        "ACA2",
+        "ACC6",
+        "ACC7",
+        "ACS3",
+        "ACS4",
+        "ACB3",
+        "ACCFM1",
+        "LeviPuncturedGenerators",
+        "CompactSectionAction",
+        "ACS2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For precision about finite generation in this substitution, let\n$N$ be any finite equivariant module on the Levi slice supported\nin the stated nilpotent product. Filter it by powers of the\nreduced support ideal, which terminate by Noetherianity. On a\nreduced layer the polynomial projectors of AI2 recover the\ntransported split matrix on $s\\ne0$. Over the projector charts\nthe inverse of (9) is subtraction of this split term and transport\nback to the blocks. The Gram choices there and the determinant\nroot, when needed, require only finite free covers with invertible\ndiscriminants. Thus after these extensions the section module\nis a pullback of a finite module, with the fibre at a matrix\nequal to the transported fibre. Indeed right covariance identifies\nsections by evaluation at the chosen transporter, two choices\ndiffering by the given $H$-action. For descent use the equalizer\nof the two transporters as in B3. Equivalently, taking invariants\nis a coaction kernel and commutes with flat extension. A finite\ngenerating list upstairs involves finitely many coefficients\ndownstairs and faithful flatness kills the quotient by these.\nThe projector equations, the transported closed support conditions\nand $s^{-1}$ define a closed set over the punctured matrix space.\nA finite affine cover by the projector minors therefore suffices.\nFinite generation extends from the layers by exact compact\naveraging. For arbitrary nilpotent thickness the fibre assertion\nis used on each reduced layer separately.",
+      "uses": [
+        "TypeAFlagSplitting",
+        "ACA3",
+        "ACA2",
+        "ACC6",
+        "ACC7",
+        "ACS3",
+        "ACS4",
+        "ACB3",
+        "ACCFM1",
+        "LeviPuncturedGenerators",
+        "CompactSectionAction",
+        "ACS2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the two-parameter comparison, (N1) gives finite free isotypes\nover the parameters by the finite-dimensional test\n$\\operatorname{Hom}_H(T,M)$. Replace the finite-length detector\nin C6 by A3 on the four targets, valid also with all sheets by\nusing a faithful compact representation in the approximation.\nThe auxiliary module is finitely generated by the chosen lifts\nmodulo a compact-stable kernel and has finite multiplicities since\neach isotype comes from the full lattice. C6 therefore supplies\nfinite generation at the original parameter. C7, S3 and S4 apply\nwith the same two regular parameters, giving finite length and\n$$\n [\\operatorname{gr}I(M)]\n   =\\partial_s[(\\mathbf C[K]\\otimes\\operatorname{gr}M)^H[s^{\\pm1}]]\n                                                               \\tag{L2}\n$$\nwith the action (9). For no proper parabolic the identification\nis evaluation and a constant or translated family. This proof\nuses the compact-finite pair of the given smooth sections by\nrestriction and differentiation whenever such sections are given.",
+      "uses": [
+        "TypeAFlagSplitting",
+        "ACA3",
+        "ACA2",
+        "ACC6",
+        "ACC7",
+        "ACS3",
+        "ACS4",
+        "ACB3",
+        "ACCFM1",
+        "LeviPuncturedGenerators",
+        "CompactSectionAction",
+        "ACS2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

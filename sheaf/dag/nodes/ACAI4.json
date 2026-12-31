@@ -1,0 +1,98 @@
+{
+  "id": "ACAI4",
+  "kind": "statement",
+  "source": "AC companion type-induction.md#ai4-one-path-and-its-diagonal-action, AI4",
+  "statement": "For the arbitrary bounded joint type A input, symbol and annihilator are bounded by d and the strong class at every target top equals πₓ* hₓ* Cᵧ, with the full input layer sum at its unique ancestral point. In particular the weak rank is unchanged.",
+  "stmt_deps": [
+    "TypeAFlag"
+  ],
+  "proof_deps": [
+    "ACAI2",
+    "ACAI3",
+    "ACA2",
+    "TypeAPrimaryPath",
+    "TypeADiagonal",
+    "ACY2",
+    "ACB4",
+    "ACS2",
+    "ACS1",
+    "PairSymbolSaturation",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "scope": "Any of GL over the real, quaternionic or complex division algebra or a unitary group, as a real group. Include the specified determinant covers. Algebraic normalized pairs, finite length and admissible, arbitrary inducing parameters.",
+    "issue": 406,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/linear.md",
+      "lean/blueprint/papers/ac/type-induction.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/linear.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use the row sums, signs and primary paths of AI1 and AI4. The\nminor tests in AI3 are equations on the reduced family of the\n**entire** input bound. At a top $x$ invert one rank minor of\neach required power, interpreting a minor of size zero as one.\nThe special algebra there is a quotient of the reduced orbit\nalgebra by Y2. Every top point is reached by AI4 and its\ntranslates. A quotient of a reduced finite type algebra\ncontaining all its closed points has zero kernel. This identifies\nthe special algebra even in the presence of coincident row sizes.",
+      "uses": [
+        "ACAI2",
+        "ACAI3",
+        "ACA2",
+        "TypeAPrimaryPath",
+        "TypeADiagonal",
+        "ACY2",
+        "ACB4",
+        "ACS2",
+        "ACS1",
+        "PairSymbolSaturation",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On each homogeneous reduced input layer choose a finite\nequivariant lattice inside the punctured module by S2. It is a\nmodule over this reduced family before specializing, because\nthe homogeneous layer is killed by the entire reduced bound\nideal and hence, on the punctured space, by pullback of every\nfamily equation. Multiplication by $s$ is injective. Modulo\n$s$ the restriction to the top is locally free. One can find\na free open by clearing denominators on one component away\nfrom all others and translate it over the orbit. Lift a basis\nat the local ring of $x$. It generates by Nakayama and every\nrelation is divisible by $s$. Division gives another relation\nby injectivity. The relation module is finite and equal to its\nmultiple by $s$, hence zero. The lattice is thus free locally\nbefore pulling back along a path. Its special fibre already\ncomputes the total class there since the reduced orbit ideal\nannihilates the restriction. This proves the assertion even\nif the lattice is zero near $x$.",
+      "uses": [
+        "ACAI2",
+        "ACAI3",
+        "ACA2",
+        "TypeAPrimaryPath",
+        "TypeADiagonal",
+        "ACY2",
+        "ACB4",
+        "ACS2",
+        "ACS1",
+        "PairSymbolSaturation",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Pull the lattice back to the path over $\\mathbf C[s]_{(s)}$.\nEvery $r\\in R_x$ fixes the path and acts linearly over this\nring. In the generic fibre adjoin a square root $z$ of $s$\nand, if needed, one more for the cover. Transport by\n$\\lambda(z)k_1$, where $X(1)=\\operatorname{Ad}(k_1)(A+y)$.\nThe transported Levi point is $s y$ and the transported\nelement is $h_x(r)=k_1^{-1}r k_1$ since the lift commutes\nwith $r$. On a graded layer the operator multiplying degree\n$j$ by $s^{-j}$ identifies the fibre at $y$ with that at\n$s y$ and commutes with $H_y$. Indeed a degree-one coordinate\nacts there by $s$ times its value at $y$. Thus the generic\ntrace is the **constant** trace of $h_x(r)$ on the transported\ninput fibre. The trace on a free lattice has this same value\nat zero. Summing over the reduced ideal layers and using\n(L2), S1 and B4 gives exactly\n$$\n       C^K_x(I(M))=\\pi_x^* h_x^* C^H_y(M).\n$$\nThere are no multiplicity factors from ties, auxiliary field\nextensions or sheets. The symbol bound follows from AI3 and\n(L2), and the annihilator bound follows from (L1). In the\nquaternionic case an odd input column also occurs in the\nmerged list, so there is no requested top on either side.",
+      "uses": [
+        "ACAI2",
+        "ACAI3",
+        "ACA2",
+        "TypeAPrimaryPath",
+        "TypeADiagonal",
+        "ACY2",
+        "ACB4",
+        "ACS2",
+        "ACS1",
+        "PairSymbolSaturation",
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

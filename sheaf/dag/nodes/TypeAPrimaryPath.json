@@ -1,0 +1,84 @@
+{
+  "id": "TypeAPrimaryPath",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/type-induction.md",
+  "statement": "At every signed top the sign retention rule is independent of ties and a single polynomial path realizes the prescribed primary point. Its scaling cocharacter centralizes Rₓ, which acts via the transported joint map hₓ.",
+  "stmt_deps": [
+    "TypeAFlag"
+  ],
+  "proof_deps": [
+    "ACA2",
+    "ACAI3",
+    "ACA1",
+    "TypeAFlagSplitting",
+    "ACFA1"
+  ],
+  "bmsz": {
+    "scope": "Any of GL over the real, quaternionic or complex division algebra or a unitary group, as a real group. Include the specified determinant covers. Algebraic normalized pairs, finite length and admissible, arbitrary inducing parameters.",
+    "issue": 406,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/type-induction.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/type-induction.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For a target point $x$ use a chain basis as in A2. In the unitary case read the sign of each **generator**, so the label in the graded chain model is used throughout this chapter. Keep that sign on the residual row $a_i$ if positive and discard a zero row. Call the resulting diagram $E$. The rule is independent of the ordering of equal target rows. Indeed if $d_i=d_{i+1}$ then *every* summand agrees at $i,i+1$ by monotonicity. The discarded part has equal numbers of both signs, so $E$ has the prescribed residual signature. In the other groups there are no signs to read. Use the unique top point up to conjugation on each linear factor. If there is no such point in any required factor, the answer is zero.\n\nAt a fixed compact-complex top $x$, replace a chain of length $d_i$ by the free module in the power basis of\n$$\n   \\mathbf C[s,T]\\big/\\left(\\prod_\\beta (T-s\\beta)^{l_i^\\beta}\\right),\n \\tag{11}\n$$\nwith operator multiplication by $T$. At zero this is the chosen chain. In the unitary case the polynomial is $T^{a_i}\\prod_h(T^2-s^2\\alpha_h^2)^{b_i^h}$, so the generator grading extends by parity of powers and the operator is odd. At a nonzero value the Chinese remainder isomorphism gives one chain of length $l_i^\\beta$ for $T-s\\beta$ at each nonempty primary. Opposite blocks are exchanged by the grading. The generator projected to the zero primary keeps its sign, since the projector commutes with the grading. These are precisely the rows of $E$.",
+      "uses": [
+        "ACA2",
+        "ACAI3",
+        "ACA1",
+        "TypeAFlagSplitting",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In a self-adjoint slice use the coefficient of $T^{d_i-1}$ in the reduced product $f(T)g(T)$ as the form on (11), multiplied by the fixed primitive form on the multiplicity space. This works simultaneously on all equal-length chains because all the exponents in (11) agree for those chains. The reverse diagonal is one on the chain part and the entries preceding it are zero, so the form is perfect. Multiplication by $T$ is self-adjoint. Its Gram operator $C_s$ relative to the constant model satisfies $(C_s-1)T^j\\in\\langle 1,\\ldots,T^{j-1}\\rangle$ in the fixed power basis. Conjugate multiplication by $C_s^{1/2}$ to return to the constant form, using the finite binomial polynomial. This is correct since $C_s$ is self-adjoint for the model and the deformed pairing is the model applied after $C_s^{1/2}$ on both sides. On a real group of complex matrices just adjoin the negative of the path in the second matrix factor.",
+      "uses": [
+        "ACA2",
+        "ACAI3",
+        "ACA1",
+        "TypeAFlagSplitting",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The resulting polynomial path $X(s)$ lies in the slice and is centralized by $R_x$. For $s\\ne0$ its description by primary spaces and the compact transports in AI2 give (9) with the prescribed joint top. Choose $k_1\\in K$ so that $X(1)=\\operatorname{Ad}(k_1)(A+y)$. Then set\n$$\n h_x(r)=k_1^{-1}r k_1.\n$$\nIt lies in $H_y$ by uniqueness of the semisimple part. This describes (7) without any basis choice inside the multiplicity spaces. Concretely on each nonempty primary it acts on that chain's primitive vectors by the original multiplicity action. If several target lengths give the same primary length their actions are combined by direct sum. For self-adjoint blocks the primitive pairings acquire nonzero constant factors. For example the orthogonal primary summands are perfect by self-adjointness and coprimality, and their primitive forms are nonzero multiples of the original one by the tensor formula. Changing basis by a scalar square root on each summand makes these identifications isometric without changing the action. In the unitary cover keep the same **total** sheet. The residual sheet is computed by (8), so on the compact complexification it is divided by the determinants on the positive primary spaces.",
+      "uses": [
+        "ACA2",
+        "ACAI3",
+        "ACA1",
+        "TypeAFlagSplitting",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $\\lambda(z)$ act by $z^{d_i-1-2j}$ on power $j$ in the fixed chains. The Gram corrections respect this scaling. Indeed a coefficient in (11) sending $T^{d_i}$ to $T^j$ is a constant times $s^{d_i-j}$, and the coefficient at $T^{d_i-1}$ on reducing $T^{d_i-1+k}$ is a constant times $s^k$. It follows that $C_{z^2}=\\operatorname{Ad}(\\lambda(z))C_1$ and\n$$\n      X(z^2)=z^2\\operatorname{Ad}(\\lambda(z))X(1).\n$$\nThe cocharacter commutes with $R_x$, also after a lifted square in the cover. This verifies the comparison over the generic field used in Y7.",
+      "uses": [
+        "ACA2",
+        "ACAI3",
+        "ACA1",
+        "TypeAFlagSplitting",
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
