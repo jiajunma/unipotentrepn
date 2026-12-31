@@ -1295,3 +1295,8 @@ import CombUnipotent.LeviExtension.SignedPencilAdd
 import CombUnipotent.LeviExtension.SignedPencilInvariant
 import CombUnipotent.LeviExtension.SignedPencilPath
 import CombUnipotent.LeviExtension.OrbitChartSection
+import CombUnipotent.LeviExtension.SignedPencilRead
+import CombUnipotent.LeviExtension.SignedPencilEntryMap
+import CombUnipotent.LeviExtension.SignedPencilAbsolute
+import CombUnipotent.LeviExtension.SignedPencilIdentification
+import CombUnipotent.LeviExtension.SignedPencilPoint

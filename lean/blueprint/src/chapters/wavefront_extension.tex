@@ -10134,3 +10134,14 @@ vacuum coordinate and its inverse.
   \leanok
   Start with a retraction $q$ on the full orbit tangent and a split chart $u$ on it. Restriction to the fixed subspace and deletion of the negative coordinates give the signed chart $w$. Add time as the missing coordinate to get $e$. Use $w^{-1}$ on the positive coordinates of $u(qX)$ to define $p(X,t)$. This projection fixes every signed orbit direction by the retraction property, kills pure time, and has the specified polynomial readings by restriction of the full linear model. This uses exactly the coordinates of the common section, also in dimension zero.
 \end{proof}
+
+\begin{lemma}[Recovering the absolute readings]
+  \label{lem:levi_signed_pencil_point}
+  \lean{BMSZ.Theory.LeviExtension.Effective.signed_pencil_read, BMSZ.Theory.LeviExtension.Effective.signed_pencil_entry_map, BMSZ.Theory.LeviExtension.Effective.signed_pencil_absolute, BMSZ.Theory.LeviExtension.Effective.signed_pencil_identification, BMSZ.Theory.LeviExtension.Effective.signed_pencil_point}
+  \leanok
+  A coefficient map $u:S\to R$ transports a tensor $D$ reading $F-T$ at $x$ to $uD+1\otimes T$ reading $F$ at $ux$. At a local point it is unique. Substitution of series variables gives a local point.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Suppose $D$ reads the centred family $F-T$ at a tuple $x$ of coefficients in $S$. For a coefficient map $u:S\to R$, apply it to each rational reading. The reading of $1\otimes T$ is the image of $\ell(T)$, which is constant as a rational value. Add this to the changed reading. Since $\ell(F-T)+\ell(T)=\ell(F)$, the restored tensor is now a value of the absolute family at $ux$. At a local point any tensor with those readings agrees with it, by uniqueness and separation by the dual. If the tuple was obtained by the transverse substitution then applying $u$ preserves the images of all units, so the required local point is automatic.
+\end{proof}
