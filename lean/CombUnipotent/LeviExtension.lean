@@ -1583,3 +1583,6 @@ import CombUnipotent.LeviExtension.PencilChainLimit
 import CombUnipotent.LeviExtension.PencilChainSum
 import CombUnipotent.LeviExtension.PencilChainSwap
 import CombUnipotent.LeviExtension.PencilChainTrace
+import CombUnipotent.LeviExtension.PencilChainScaling
+import CombUnipotent.LeviExtension.PencilChainFormula
+import CombUnipotent.LeviExtension.PencilChainCenter

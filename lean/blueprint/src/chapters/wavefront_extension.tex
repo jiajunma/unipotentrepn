@@ -10805,3 +10805,14 @@ vacuum coordinate and its inverse.
   \leanok
   If $i^*\le i+1$, moving down $n-1-i$ times from the top reaches slot $i+1$ before either reversed edge has acted. Thus $X^i$ applied to slot $i+1$ agrees with $X^{n-1}$ on the top vector. The edge insertion sum has only the term $m=n-i$, by the original shift calculation. That term is the common vector just computed.
 \end{proof}
+
+\begin{lemma}[The polynomial relation at the generator]
+  \label{lem:levi_pencil_chain_center}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_chain_scaling, BMSZ.Theory.LeviExtension.Effective.pencil_chain_formula, BMSZ.Theory.LeviExtension.Effective.pencil_chain_center}
+  \leanok
+  A pair of central edges, always available for $n>0$, gives $X^{n+1}e=z^2 X^{n-1}e$ on the last slot of a string of length $n+1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The difference from the old shift is $z^2/2$ times the sum of the two reversed edges. If the indices differ by at most one, each edge contributes $X^{n-1}e_n v$ to the telescoping sum. Here $e_n v$ denotes placing $v$ in the top slot. Since the old shift kills the string after $n+1$ steps, we obtain $X^{n+1}e_n v=z^2 X^{n-1}e_n v$. This includes coinciding edges, where each half contributes the same amount. For $n>0$ take $i=\lfloor n/2\rfloor$. Its reflection is equal or adjacent, giving a uniform choice.
+\end{proof}
