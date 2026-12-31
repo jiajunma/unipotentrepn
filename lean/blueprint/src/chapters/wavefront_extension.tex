@@ -10871,3 +10871,21 @@ vacuum coordinate and its inverse.
   \leanok
   Write $n+2$ for the full length. Suppose $X^{n+2}v=z^2X^n v$. Put $a=X^{n+1}v$, $b=X^n v$. Then $Xb=a$ and $Xa=z^2b$, so $a+zb$ and $a-zb$ have respective eigenvalues $z$ and $-z$. For $z\ne0$ their half-sum recovers $a$ and their difference divided by $2z$ recovers $b$. These equalities work in an arbitrary ambient space.
 \end{proof}
+
+\begin{definition}[The columns of a deformed string]
+  \label{def:levi_pencil_block_matrix}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencilBlockRight, BMSZ.Theory.LeviExtension.Effective.pencilBlockLeft, BMSZ.Theory.LeviExtension.Effective.pencilBlockResidual, BMSZ.Theory.LeviExtension.Effective.pencilBlockMatrix}
+  \leanok
+  For a generator map $e$, endomorphism $X$ and residual length $n$, use root columns $(X^{n+1}\pm z X^n)e$ and residual columns $(X^{n+1-j}-z^2X^{n-1-j})e$ for $0\le j<n$. The block map sums these columns with independent inputs.
+\end{definition}
+
+\begin{lemma}[Evaluation of the string decomposition map]
+  \label{lem:levi_pencil_block_entry}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_block_evaluation, BMSZ.Theory.LeviExtension.Effective.pencil_block_source, BMSZ.Theory.LeviExtension.Effective.pencil_block_target, BMSZ.Theory.LeviExtension.Effective.pencil_block_entry}
+  \leanok
+  Evaluating the block map gives the sum of the root columns and the residual vectors. Each individual column is in the image by placing its input at a single coordinate.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $R,L$ for the positive and negative columns and $q_j$ for the residual column in position $j$. The map $F$ adds $R(a)+L(b)$ and the finite sum of $q_j(w_j)$. Setting all inputs except one equal to zero recovers each column. In the residual case the sum reduces to the chosen index since the linear maps take zero to zero.
+\end{proof}

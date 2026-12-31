@@ -1600,3 +1600,11 @@ import CombUnipotent.LeviExtension.PencilDoubleDeformation
 import CombUnipotent.LeviExtension.PencilBlockPositive
 import CombUnipotent.LeviExtension.PencilBlockNegative
 import CombUnipotent.LeviExtension.PencilBlockPair
+import CombUnipotent.LeviExtension.PencilBlockRight
+import CombUnipotent.LeviExtension.PencilBlockLeft
+import CombUnipotent.LeviExtension.PencilBlockResidual
+import CombUnipotent.LeviExtension.PencilBlockMatrix
+import CombUnipotent.LeviExtension.PencilBlockEvaluation
+import CombUnipotent.LeviExtension.PencilBlockSource
+import CombUnipotent.LeviExtension.PencilBlockTarget
+import CombUnipotent.LeviExtension.PencilBlockEntry
