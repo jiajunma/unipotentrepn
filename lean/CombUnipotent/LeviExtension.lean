@@ -1470,3 +1470,5 @@ import CombUnipotent.LeviExtension.CartanPositiveChart
 import CombUnipotent.LeviExtension.PencilSeriesEntry
 import CombUnipotent.LeviExtension.PencilSeriesZero
 import CombUnipotent.LeviExtension.PencilSeriesRestrict
+import CombUnipotent.LeviExtension.PencilSeriesMap
+import CombUnipotent.LeviExtension.PencilSeriesVector
