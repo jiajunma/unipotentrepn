@@ -10794,3 +10794,14 @@ vacuum coordinate and its inverse.
   \leanok
   Write $b_m=X^{n+1-m}Y^m v$. For $m\le n$ its successive difference is $b_m-b_{m+1}=X^{n-m}(X-Y)Y^m v$ by factoring the leftmost powers of $X$. Summing cancels the intermediate terms and leaves $X^{n+1}v-Y^{n+1}v$. If $Y^{n+1}v=0$ and $X-Y=c(A+B)$, linearity splits the sum into the two edge contributions times $c$.
 \end{proof}
+
+\begin{lemma}[The contribution of either central arrow]
+  \label{lem:levi_pencil_chain_trace}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_chain_target, BMSZ.Theory.LeviExtension.Effective.pencil_chain_limit, BMSZ.Theory.LeviExtension.Effective.pencil_chain_sum, BMSZ.Theory.LeviExtension.Effective.pencil_chain_swap, BMSZ.Theory.LeviExtension.Effective.pencil_chain_trace}
+  \leanok
+  When the reflected edge is no more than one slot higher, a single insertion at the designated edge in the telescoping sum gives the $(n-1)$st deformed power on the last slot. Exchange the two edges for the analogous reversed inequality.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $i^*\le i+1$, moving down $n-1-i$ times from the top reaches slot $i+1$ before either reversed edge has acted. Thus $X^i$ applied to slot $i+1$ agrees with $X^{n-1}$ on the top vector. The edge insertion sum has only the term $m=n-i$, by the original shift calculation. That term is the common vector just computed.
+\end{proof}

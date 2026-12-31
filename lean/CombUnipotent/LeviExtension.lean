@@ -1578,3 +1578,8 @@ import CombUnipotent.LeviExtension.PencilChainIdentity
 import CombUnipotent.LeviExtension.PencilStringEntry
 import CombUnipotent.LeviExtension.PencilStringSum
 import CombUnipotent.LeviExtension.PencilStringSplit
+import CombUnipotent.LeviExtension.PencilChainTarget
+import CombUnipotent.LeviExtension.PencilChainLimit
+import CombUnipotent.LeviExtension.PencilChainSum
+import CombUnipotent.LeviExtension.PencilChainSwap
+import CombUnipotent.LeviExtension.PencilChainTrace
