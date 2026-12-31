@@ -22,6 +22,7 @@ variable {p : Paint (x :: xs)} (s : p.Realizes S) (u : p.tail.Realizes A)
   (hd : 2 ≤ S.sig.dim) {U R : ClassicalGroup}
   (F : A.Family U R S.sig.kind (p.program s u hd).orbit A.signs)
 
+set_option maxHeartbeats 2400000 in
 /-- Every test, including the optional determinant translate, uses the
 actual two integrals and their weighted presentation in the doubled group. -/
 structure IntegralReadings (X : Smooth A) (w : Witness X) : Prop where

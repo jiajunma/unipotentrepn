@@ -69,7 +69,7 @@ theorem character_ext (h : ∀ z, χ (F.inv z) = ψ (F.inv z)) (hw : χ F.w = ψ
     χ = ψ := by
   ext x
   have hx : x ∈ Algebra.adjoin ℂ (insert F.w (Set.range F.inv)) := by rw [F.generates]; trivial
-  refine Algebra.adjoin_induction (p := fun y _ ↦ χ y = ψ y) ?_ ?_ ?_ ?_ hx
+  refine Algebra.adjoin_induction (motive := fun y _ ↦ χ y = ψ y) ?_ ?_ ?_ ?_ hx
   · rintro y (rfl|⟨z,rfl⟩)
     · exact hw
     · exact h z

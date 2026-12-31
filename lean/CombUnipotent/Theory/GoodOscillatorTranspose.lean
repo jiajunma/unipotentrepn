@@ -23,7 +23,7 @@ theorem op_unique (P Q : Antipode D) : P = Q := by
   have he : P.op = Q.op := by
     ext x
     have hx : x ∈ Algebra.adjoin ℂ D.generators := by rw [D.span]; trivial
-    refine Algebra.adjoin_induction (p := fun y _ ↦ P.op y = Q.op y) ?_ ?_ ?_ ?_ hx
+    refine Algebra.adjoin_induction (motive := fun y _ ↦ P.op y = Q.op y) ?_ ?_ ?_ ?_ hx
     · intro r hr
       exact (P.negative ⟨r,hr⟩).trans (Q.negative ⟨r,hr⟩).symm
     · intro c
@@ -40,7 +40,7 @@ theorem op_unique (P Q : Antipode D) : P = Q := by
 theorem involutive (P : Antipode D) : Function.Involutive P.op := by
   intro x
   have hx : x ∈ Algebra.adjoin ℂ D.generators := by rw [D.span]; trivial
-  refine Algebra.adjoin_induction (p := fun y _ ↦ P.op (P.op y) = y) ?_ ?_ ?_ ?_ hx
+  refine Algebra.adjoin_induction (motive := fun y _ ↦ P.op (P.op y) = y) ?_ ?_ ?_ ?_ hx
   · intro r hr
     rw [P.negative ⟨r,hr⟩,map_neg,P.negative ⟨r,hr⟩,neg_neg]
   · intro c
@@ -55,7 +55,7 @@ namespace Realization
 theorem commute (σ : B ≃ₐ[ℂ] B) (hσ : ∀ x ∈ v.tangent, σ x ∈ v.tangent) (x : B) :
     σ (v.antipode.op x) = v.antipode.op (σ x) := by
   have hx : x ∈ Algebra.adjoin ℂ D.generators := by rw [D.span]; trivial
-  refine Algebra.adjoin_induction (p := fun y _ ↦ σ (v.antipode.op y) = v.antipode.op (σ y))
+  refine Algebra.adjoin_induction (motive := fun y _ ↦ σ (v.antipode.op y) = v.antipode.op (σ y))
     ?_ ?_ ?_ ?_ hx
   · intro r hr
     have h := v.generator_mem ⟨r,hr⟩

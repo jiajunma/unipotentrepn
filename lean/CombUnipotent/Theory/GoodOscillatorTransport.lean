@@ -38,7 +38,7 @@ def mapped : GoodDirections.Generators S B where
       rw [(generators a).span]
       trivial
     suffices e.symm (e x) ∈ H by rwa [AlgEquiv.symm_apply_apply] at this
-    refine Algebra.adjoin_induction (p := fun r _ ↦ e.symm r ∈ H) ?_ ?_ ?_ ?_ hx
+    refine Algebra.adjoin_induction (motive := fun r _ ↦ e.symm r ∈ H) ?_ ?_ ?_ ?_ hx
     · rintro _ ⟨y,rfl⟩
       exact Algebra.subset_adjoin ⟨y,rfl⟩
     · intro c

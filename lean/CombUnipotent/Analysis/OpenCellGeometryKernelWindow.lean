@@ -29,11 +29,11 @@ def modulate (ξ : V) (f : 𝓢(V,ℂ)) : 𝓢(V,ℂ) := 𝓕⁻ (shift ξ (𝓕
 theorem modulate_apply (ξ : V) (f : 𝓢(V,ℂ)) (x : V) :
     modulate ξ f x = phase ξ x * f x := by
   unfold modulate
-  rw [SchwartzMap.fourierInv_coe,Real.fourierInv_eq]
+  rw [← SchwartzMap.fourierInv_coe,Real.fourierInv_eq]
   rw [← integral_add_right_eq_self
     (fun t : V ↦ Real.fourierChar ⟪t,x⟫_ℝ • (shift ξ (𝓕 f)) t) ξ]
   have he : f x = ∫ t, Real.fourierChar ⟪t,x⟫_ℝ • (𝓕 f) t := by
-    rw [← Real.fourierInv_eq,← SchwartzMap.fourierInv_coe,fourierInv_fourier_eq]
+    rw [← Real.fourierInv_eq,SchwartzMap.fourierInv_coe,fourierInv_fourier_eq]
   rw [he,← integral_const_mul]
   apply integral_congr_ae
   filter_upwards with y

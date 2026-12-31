@@ -76,6 +76,6 @@ theorem matrixAlgebra_induction {V : Type} [AddCommGroup V] [Module ℂ V]
     (hf : f ∈ matrixAlgebra V) :
     P f := by
   unfold matrixAlgebra at hf
-  exact Algebra.adjoin_induction (p := fun x _ ↦ P x) he (fun c ↦ hc c) (fun x y _ _ h k ↦ ha x y h k) (fun x y _ _ h k ↦ hm x y h k) hf
+  exact Algebra.adjoin_induction (motive := fun x _ ↦ P x) he (fun c ↦ hc c) (fun x y _ _ h k ↦ ha x y h k) (fun x y _ _ h k ↦ hm x y h k) hf
 
 end BMSZ.Counting.Symmetric.Marked.Cartan

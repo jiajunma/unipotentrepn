@@ -493,7 +493,8 @@ instance : Finite (EndpointFibre dp w z e υ) :=
 
 theorem endpoint_fibre_le_two (dp : DualPart) (w : PPSet) (z : ℕ × ℕ) (e : Fin 2) (υ : PBP) :
     Nat.card (EndpointFibre dp w z e υ) ≤ 2 := by
-  simpa using Nat.card_le_card_of_injective _ (endpointFibreEmbedding dp w z e υ).injective
+  simpa only [Nat.card_eq_fintype_card, Fintype.card_bool] using
+    Nat.card_le_card_of_injective _ (endpointFibreEmbedding dp w z e υ).injective
 
 theorem endpoint_fibre_two_iff (dp : DualPart) (w : PPSet) (z : ℕ × ℕ) (e : Fin 2) (υ : PBP) :
     Nat.card (EndpointFibre dp w z e υ) = 2 ↔

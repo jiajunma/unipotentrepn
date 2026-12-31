@@ -27,7 +27,7 @@ theorem matrix_continuous_of_span {G : Type} [Group G] [TopologicalSpace G] {n :
   have ha : A ∈ Submodule.span ℂ (Family.directions m) := by
     rw [htop]
     exact Submodule.mem_top
-  refine Submodule.span_induction (p := fun x _ ↦ Continuous (matrixAction X d x)) ?_ ?_ ?_ ?_ ha
+  refine Submodule.span_induction (motive := fun x _ ↦ Continuous (matrixAction X d x)) ?_ ?_ ?_ ?_ ha
   · intro a hA
     exact h a hA
   · rw [map_zero]

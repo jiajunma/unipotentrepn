@@ -18,7 +18,7 @@ theorem wsign_inv {D : LieData} {B : Flag D} (R : B.Roots) (w : R.weyl) :
   have hw : w ∈ Subgroup.closure (Set.range fun a : R.simples ↦ R.reflection a.val) := by
     rw [hg]
     trivial
-  refine Subgroup.closure_induction (p := fun v _ ↦ R.wsign v⁻¹ = R.wsign v) ?_ ?_ ?_ ?_ hw
+  refine Subgroup.closure_induction (motive := fun v _ ↦ R.wsign v⁻¹ = R.wsign v) ?_ ?_ ?_ ?_ hw
   · intro v hv
     obtain ⟨a, rfl⟩ := hv
     have h : R.wsign (R.reflection a.val)⁻¹ * R.wsign (R.reflection a.val) = 1 := by

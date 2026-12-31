@@ -21,7 +21,7 @@ theorem entry_tensor_balanced (b : ι → B) (hb : Algebra.adjoin ℂ (Set.range
     rw [hb]
     simp
   refine (Algebra.adjoin_induction
-    (p := fun s _ => ∀ u : Ω ⊗[ℂ] M,
+    (motive := fun s _ => ∀ u : Ω ⊗[ℂ] M,
       actionExtension Ω B M s u - algebraMap B Ω s • u ∈
         entryTensorRelations Ω B M b)
     ?_ ?_ ?_ ?_ hr) w

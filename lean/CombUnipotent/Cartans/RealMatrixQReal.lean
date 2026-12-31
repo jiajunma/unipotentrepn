@@ -30,7 +30,7 @@ theorem j_second (j : Fin t) :
 theorem real_flag : Isotropic C (lagrangian p 1) := by
   refine ⟨?_,lagrangian_null p _⟩
   intro x hx
-  refine Submodule.span_induction (p := fun y _ ↦ C.J y ∈ lagrangian p 1)
+  refine Submodule.span_induction (motive := fun y _ ↦ C.J y ∈ lagrangian p 1)
     ?_ (by simp) ?_ ?_ hx
   · rintro _ ⟨⟨j,_|_⟩|((j|j)|j),rfl⟩
     · rw [j_first]

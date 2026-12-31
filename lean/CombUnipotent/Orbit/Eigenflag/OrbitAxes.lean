@@ -45,8 +45,8 @@ theorem transverse_series_values :
     transverse_series α (X none) ≠ 0 ∧
     ∀ i : α, transverse_series α (X (some i)) = 0 := by
   constructor
-  · simp only [transverse_series,RingHom.comp_apply,AlgHom.toRingHom_eq_coe,
-      AlgHom.coe_toRingHom,centered_subst_X,Option.elim_none]
+  · simp only [transverse_series,RingHom.comp_apply,AlgHom.coe_toRingHom,
+      centered_subst_X,Option.elim_none]
     have : IsDomain (MvPowerSeries Unit ℂ) := NoZeroDivisors.to_isDomain _
     have hn : (X () : MvPowerSeries Unit ℂ) ≠ 0 := by
       intro h

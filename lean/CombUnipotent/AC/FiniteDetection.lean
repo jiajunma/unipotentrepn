@@ -16,7 +16,7 @@ theorem detect {B : Type} [Ring B] {ι : Type} (x : ι → B) (y : B) (hy : y �
     intro a b hab
     have hspan : ∀ z, z ∈ Submodule.span Bᵐᵒᵖ (Set.range x) → (a - b) * z = 0 := by
       intro z hz
-      refine Submodule.span_induction (p := fun z _ ↦ (a - b) * z = 0) ?_ ?_ ?_ ?_ hz
+      refine Submodule.span_induction (motive := fun z _ ↦ (a - b) * z = 0) ?_ ?_ ?_ ?_ hz
       · intro w hw
         rcases hw with ⟨i, rfl⟩
         have hi : a * x i = b * x i := congrFun hab i

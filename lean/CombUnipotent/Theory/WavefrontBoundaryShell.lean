@@ -42,7 +42,7 @@ theorem normalShell_cover (hr₀ : 0 ≤ r) (hr : r < 1) (hA : ∀ x, ‖A x‖ 
         by_contra hp'
         exact h (Set.mem_iUnion.mpr ⟨n,y,⟨hy,hp'⟩,he⟩)
       obtain ⟨z,hz,rfl⟩ := hp
-      exact ⟨z,Metric.ball_subset_closedBall hz,he⟩
+      exact ⟨z,Metric.ball_subset_closedBall hz,by simpa only [Function.iterate_succ_apply] using he⟩
   have hb (n : ℕ) (y : N) : ‖A^[n] y‖ ≤ r ^ n * ‖y‖ := by
     induction n with
     | zero => simp

@@ -80,7 +80,7 @@ theorem op_orth' (i) : p.datum.a i * adjoint (p.datum.a i) = 1 := by
   rw [p.op_adjoint]
   have h := p.op_orth (MatrixCoordinates.inverse i)
   rw [p.op_adjoint] at h
-  simpa [MatrixCoordinates.inverse] using h
+  simpa only [MatrixCoordinates.inverse, Bool.not_not] using h
 
 end NativePlane
 end ClassicalGroup

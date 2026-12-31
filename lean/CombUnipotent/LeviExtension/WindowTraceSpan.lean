@@ -31,7 +31,7 @@ theorem window_trace_span (c d : ι → ℂ) (S : Set A)
     simpa only [zero_smul, zero_mul] using hs
   intro a ha
   change F c a = F d a
-  refine Submodule.span_induction (p := fun x _ => F c x = F d x) ?_ ?_ ?_ ?_ ha
+  refine Submodule.span_induction (motive := fun x _ => F c x = F d x) ?_ ?_ ?_ ?_ ha
   · intro x hx
     exact h x hx
   · rw [hFzero c, hFzero d]

@@ -29,7 +29,7 @@ theorem Compatible.intertwine [SeparatingDual ℂ U]
     q (d a x) = e a (q x) := by
   have ha : a ∈ Algebra.adjoin ℂ D.generators := by rw [D.span]; trivial
   revert x
-  refine Algebra.adjoin_induction (p := fun a _ ↦ ∀ x, q (d a x) = e a (q x))
+  refine Algebra.adjoin_induction (motive := fun a _ ↦ ∀ x, q (d a x) = e a (q x))
     ?_ ?_ ?_ ?_ ha
   · intro s hs x
     apply (SeparatingDual.eq_iff_forall_dual_eq (R := ℂ)).mpr
@@ -62,7 +62,7 @@ theorem Compatible.balance [SeparatingDual ℂ Y]
     (a : R) (x : X) (y : U) : B (d a x) y = B x (e (S.op a) y) := by
   have ha : a ∈ Algebra.adjoin ℂ D.generators := by rw [D.span]; trivial
   revert x y
-  refine Algebra.adjoin_induction (p := fun a _ ↦ ∀ x y, B (d a x) y = B x (e (S.op a) y))
+  refine Algebra.adjoin_induction (motive := fun a _ ↦ ∀ x y, B (d a x) y = B x (e (S.op a) y))
     ?_ ?_ ?_ ?_ ha
   · intro s hs x y
     let j : D.generators := ⟨s,hs⟩

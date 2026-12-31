@@ -35,7 +35,7 @@ theorem split_center (x : Subalgebra.center ℂ B) :
     rw [F.generates]
     trivial
   let H := invariant F
-  refine Algebra.adjoin_induction (p := fun y _ ↦ ∃ a ∈ H, ∃ b ∈ H, y = a + b * F.w)
+  refine Algebra.adjoin_induction (motive := fun y _ ↦ ∃ a ∈ H, ∃ b ∈ H, y = a + b * F.w)
     ?_ ?_ ?_ ?_ hx
   · rintro y (rfl|⟨z,rfl⟩)
     · exact ⟨0,H.zero_mem,1,H.one_mem,by simp⟩
@@ -50,7 +50,7 @@ theorem split_center (x : Subalgebra.center ℂ B) :
 
 theorem invariant_fixed {x : Subalgebra.center ℂ B} (hx : x ∈ invariant F) :
     F.swap x.val = x.val := by
-  refine Algebra.adjoin_induction (p := fun y _ ↦ F.swap y.val = y.val) ?_ ?_ ?_ ?_ hx
+  refine Algebra.adjoin_induction (motive := fun y _ ↦ F.swap y.val = y.val) ?_ ?_ ?_ ?_ hx
   · rintro _ ⟨z,rfl⟩
     exact F.fixed z
   · intro c

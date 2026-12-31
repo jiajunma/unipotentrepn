@@ -17,7 +17,7 @@ theorem weyl_difference (w : R.weyl) (μ : B.Weight) :
   let p := fun u : B.Weight ≃ₗ[ℂ] B.Weight ↦
     ∀ ν : B.Weight, u ν - ν ∈ S
   have hw : p w.val := by
-    refine Subgroup.closure_induction (p := fun u _ ↦ p u) ?_ ?_ ?_ ?_ w.prop
+    refine Subgroup.closure_induction (motive := fun u _ ↦ p u) ?_ ?_ ?_ ?_ w.prop
     · rintro _ ⟨a, rfl⟩ ν
       rw [R.reflect_apply, show ν - ν (R.coroot a.val) • a.val - ν =
         -(ν (R.coroot a.val) • a.val) by abel]
@@ -41,7 +41,7 @@ theorem weyl_difference (w : R.weyl) (μ : B.Weight) :
 theorem fixed_of_zero_pairing (μ : B.Weight)
     (h : ∀ a : R.positive, μ (R.coroot a.val) = 0) (w : R.weyl) :
     w.val μ = μ := by
-  refine Subgroup.closure_induction (p := fun u _ ↦ u μ = μ) ?_ ?_ ?_ ?_ w.prop
+  refine Subgroup.closure_induction (motive := fun u _ ↦ u μ = μ) ?_ ?_ ?_ ?_ w.prop
   · rintro _ ⟨a, rfl⟩
     rw [R.reflect_apply, h a, zero_smul, sub_zero]
   · rfl

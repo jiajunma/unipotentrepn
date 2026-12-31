@@ -16,7 +16,7 @@ variable {J : Type} (r : J → G) (ρ : Representation ℂ G V)
 
 theorem fix_vector (h : ∀ j ∈ S, ρ (r j) x = x) {g : G} (hg : g ∈ parabolic r S) :
     ρ g x = x := by
-  refine Subgroup.closure_induction (p := fun g _ ↦ ρ g x = x) ?_ ?_ ?_ ?_ hg
+  refine Subgroup.closure_induction (motive := fun g _ ↦ ρ g x = x) ?_ ?_ ?_ ?_ hg
   · rintro _ ⟨j,hj,rfl⟩
     exact h j hj
   · simp
@@ -28,7 +28,7 @@ theorem fix_vector (h : ∀ j ∈ S, ρ (r j) x = x) {g : G} (hg : g ∈ parabol
 
 theorem fix_form (f : V →ₗ[ℂ] ℂ) (h : ∀ j ∈ S, ∀ y, f (ρ (r j) y) = f y)
     {g : G} (hg : g ∈ parabolic r S) : ∀ y, f (ρ g y) = f y := by
-  refine Subgroup.closure_induction (p := fun g _ ↦ ∀ y, f (ρ g y) = f y) ?_ ?_ ?_ ?_ hg
+  refine Subgroup.closure_induction (motive := fun g _ ↦ ∀ y, f (ρ g y) = f y) ?_ ?_ ?_ ?_ hg
   · rintro _ ⟨j,hj,rfl⟩
     exact h j hj
   · simp

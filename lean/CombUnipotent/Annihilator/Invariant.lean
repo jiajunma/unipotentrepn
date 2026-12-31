@@ -111,7 +111,7 @@ theorem weyl_weights {s : Multiset Q.Q} (h : WeightsOf (B := B) Q.Q M s) (g : R.
     rw [Multiset.map_map] at e
     exact e
   have hg : p g.val ∧ p g.val⁻¹ := by
-    refine Subgroup.closure_induction (p := fun u _ ↦ p u ∧ p u⁻¹)
+    refine Subgroup.closure_induction (motive := fun u _ ↦ p u ∧ p u⁻¹)
       ?_ ?_ ?_ ?_ g.prop
     · rintro _ ⟨α,rfl⟩
       exact ⟨reflect_weights (Q := Q) h α,reflect_weights (Q := Q) h α⟩

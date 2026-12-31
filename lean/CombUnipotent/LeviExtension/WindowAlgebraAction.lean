@@ -15,7 +15,7 @@ variable {A : Type} [Ring A] [Algebra ℂ A] (P : Set A)
 /-- Left multiplication by a preserves the span of P. -/
 theorem window_algebra_action (hm : ∀ a b : A, a ∈ P → b ∈ P → a * b ∈ P) (a : A) (ha : a ∈ P) : ∀ b ∈ Submodule.span ℂ P, a * b ∈ Submodule.span ℂ P := by
   intro b hb
-  refine Submodule.span_induction (p := fun x _ ↦ a * x ∈ Submodule.span ℂ P) ?_ ?_ ?_ ?_ hb
+  refine Submodule.span_induction (motive := fun x _ ↦ a * x ∈ Submodule.span ℂ P) ?_ ?_ ?_ ?_ hb
   · intro x hx
     exact Submodule.subset_span (hm a x ha hx)
   · rw [mul_zero]

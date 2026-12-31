@@ -37,7 +37,7 @@ theorem frequency_integral (φ : 𝓢(E,ℂ)) :
   let Φ : 𝓢(E,ℂ) := 𝓕⁻ φ
   have he : (∫ t, 𝓕⁻ φ t) = φ 0 := by
     have h : 𝓕 (Φ : E → ℂ) 0 = φ 0 := by
-      rw [← SchwartzMap.fourier_coe,show Φ = 𝓕⁻ φ from rfl,FourierTransform.fourier_fourierInv_eq]
+      rw [SchwartzMap.fourier_coe,show Φ = 𝓕⁻ φ from rfl,FourierTransform.fourier_fourierInv_eq]
     simpa only [Real.fourier_eq',inner_zero_right,mul_zero,Complex.ofReal_zero,zero_mul,
       Complex.exp_zero,one_smul] using h
   rw [integral_const_mul]

@@ -21,7 +21,7 @@ theorem preserves_cutoff {A : Type} [Ring A] [Algebra k A] [Module A M] [IsScala
     (a : A) (ha : a ∈ Algebra.adjoin k S) :
   ∀ x : M, (∀ i ≤ b, j x i = 0) → ∀ i ≤ b, j (a • x) i = 0 := by
   refine Algebra.adjoin_induction
-    (p := fun v _ ↦ ∀ x : M, (∀ i ≤ b, j x i = 0) → ∀ i ≤ b, j (v • x) i = 0)
+    (motive := fun v _ ↦ ∀ x : M, (∀ i ≤ b, j x i = 0) → ∀ i ≤ b, j (v • x) i = 0)
     ?_ ?_ ?_ ?_ ha
   · intro y hy
     exact hs y hy

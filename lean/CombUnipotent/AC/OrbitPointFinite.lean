@@ -26,7 +26,7 @@ theorem point_finite [Module.Finite B M]
   have hm : m ∈ Submodule.span B (↑s : Set M) := by
     rw [hs]
     simp
-  refine Submodule.span_induction (p := fun y _ => f y ∈ Submodule.span k (↑(s.image f) : Set N))
+  refine Submodule.span_induction (motive := fun y _ => f y ∈ Submodule.span k (↑(s.image f) : Set N))
     ?_ ?_ ?_ ?_ hm
   · intro y hy
     apply Submodule.subset_span

@@ -67,7 +67,7 @@ theorem tiny_envelope (b : B) : ∃ c : ℂ, b = c • (1 : B) := by
     rintro _ ⟨X,rfl⟩
     simp [Realization.element,tiny_lie hd v.cover X]
   have h : b ∈ Algebra.adjoin ℂ (v.tangent : Set B) := by rw [v.tangent_generates];trivial
-  refine Algebra.adjoin_induction (p := fun z _ ↦ ∃ c : ℂ, z = c • (1 : B)) ?_ ?_ ?_ ?_ h
+  refine Algebra.adjoin_induction (motive := fun z _ ↦ ∃ c : ℂ, z = c • (1 : B)) ?_ ?_ ?_ ?_ h
   · intro z hz
     exact ⟨0,by rw [zero_smul];exact hs hz⟩
   · intro c

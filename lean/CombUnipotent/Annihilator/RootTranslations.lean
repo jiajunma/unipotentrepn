@@ -18,7 +18,7 @@ theorem mirror_mem (a : R.positive × ℤ) : R.mirror a ∈ R.mirrorGroup :=
 
 theorem linear_mem (w : R.weyl) : w.val.toEquiv ∈ R.mirrorGroup := by
   refine Subgroup.closure_induction
-    (p := fun (u : B.Weight ≃ₗ[ℂ] B.Weight) _ ↦ u.toEquiv ∈ R.mirrorGroup)
+    (motive := fun (u : B.Weight ≃ₗ[ℂ] B.Weight) _ ↦ u.toEquiv ∈ R.mirrorGroup)
     ?_ R.mirrorGroup.one_mem (fun _ _ _ _ hu hv ↦ R.mirrorGroup.mul_mem hu hv)
     (fun _ _ hu ↦ R.mirrorGroup.inv_mem hu) w.prop
   rintro _ ⟨a, rfl⟩
@@ -31,7 +31,7 @@ theorem linear_mem (w : R.weyl) : w.val.toEquiv ∈ R.mirrorGroup := by
 
 theorem translate_mem {q : B.Weight} (hq : q ∈ R.rootLattice) :
     Equiv.addRight q ∈ R.mirrorGroup := by
-  refine AddSubgroup.closure_induction (p := fun x _ ↦ Equiv.addRight x ∈ R.mirrorGroup)
+  refine AddSubgroup.closure_induction (motive := fun x _ ↦ Equiv.addRight x ∈ R.mirrorGroup)
     ?_ ?_ ?_ ?_ hq
   · intro x hx
     let a : R.positive := ⟨x, hx⟩

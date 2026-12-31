@@ -21,7 +21,7 @@ theorem recover_frequency (g f : 𝓢(V,ℂ)) (x z : V) :
     (∫ ξ, amplitude g f (z,ξ) * packet g (z,ξ) x) =
       f x * (g (x-z) * g (x-z)) := by
   have he : (𝓕⁻ (𝓕 (window g f z))) x = window g f z x := by rw [fourierInv_fourier_eq]
-  rw [SchwartzMap.fourierInv_coe,Real.fourierInv_eq] at he
+  rw [← SchwartzMap.fourierInv_coe,Real.fourierInv_eq] at he
   simp only [Circle.smul_def,smul_eq_mul] at he
   rw [← mul_assoc,← window_apply,← he,← integral_mul_const]
   refine integral_congr_ae (Eventually.of_forall fun ξ ↦ ?_)

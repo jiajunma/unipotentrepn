@@ -11,7 +11,7 @@ open scoped Classical
 theorem sum_delta {L : Type} [DecidableEq L] (m : Multiset L) (a : L) :
     (m.map fun x ↦ if x = a then (1 : ℂ) else 0).sum = (m.count a : ℂ) := by
   induction m using Multiset.induction_on with
-  | empty => simp
+  | zero => simp
   | @cons x m ih =>
     rw [Multiset.map_cons,Multiset.sum_cons,ih]
     by_cases h : x = a
@@ -29,7 +29,7 @@ theorem sum_hits {L G V : Type} [DecidableEq L] [Fintype G] [AddCommGroup V] [Mo
     (v : L → V) (hz : ∀ x, (∀ g, x ≠ a g) → v x = 0) :
     (m.map v).sum = ∑ g, (m.count (a g) : ℂ) • v (a g) := by
   induction m using Multiset.induction_on with
-  | empty => simp
+  | zero => simp
   | @cons x m ih =>
     have b : v x = ∑ g, if x = a g then v (a g) else 0 := by
       by_cases h : ∃ g, x = a g

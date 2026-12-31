@@ -48,7 +48,7 @@ theorem weyl_coroot (w : R.weyl) (a : R.positive) :
     rw [hc]
     cases s <;> cases t <;> simp [hd]
   have both : p w.val ∧ p w.val⁻¹ := by
-    refine Subgroup.closure_induction (p := fun u _ ↦ p u ∧ p u⁻¹)
+    refine Subgroup.closure_induction (motive := fun u _ ↦ p u ∧ p u⁻¹)
       ?_ ⟨one, by rw [inv_one]; exact one⟩ ?_ ?_ w.prop
     · rintro _ ⟨α, rfl⟩
       exact ⟨base α, base α⟩

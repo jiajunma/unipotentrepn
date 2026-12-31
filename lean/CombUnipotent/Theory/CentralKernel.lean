@@ -26,7 +26,7 @@ theorem over_of_generators {A : Set (Subalgebra.center ℂ R)}
   intro z hz
   have hm : z ∈ Algebra.adjoin ℂ A := by rw [hA]; trivial
   suffices h : relation χ z ∈ I by simpa [relation,hz] using h
-  refine Algebra.adjoin_induction (p := fun x _ ↦ relation χ x ∈ I)
+  refine Algebra.adjoin_induction (motive := fun x _ ↦ relation χ x ∈ I)
     hr ?_ ?_ ?_ hm
   · intro c
     simp only [relation,AlgHom.commutes,Subalgebra.coe_algebraMap,show (algebraMap ℂ ℂ) c = c from rfl,sub_self]

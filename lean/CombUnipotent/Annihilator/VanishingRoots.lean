@@ -44,7 +44,7 @@ theorem vanishing_image (w : R.weyl) (z : B.Weight) (a : R.positive)
     exact hf.elim (fun e ↦ Or.inr (congrArg Neg.neg e))
       (fun e ↦ Or.inl ((congrArg Neg.neg e).trans (neg_neg _)))
   have both : p w.val ∧ p w.val⁻¹ := by
-    refine Subgroup.closure_induction (p := fun u _ ↦ p u ∧ p u⁻¹)
+    refine Subgroup.closure_induction (motive := fun u _ ↦ p u ∧ p u⁻¹)
       ?_ ⟨one, by rw [inv_one]; exact one⟩ ?_ ?_ w.prop
     · rintro _ ⟨r, rfl⟩
       exact ⟨base r, base r⟩

@@ -58,9 +58,9 @@ theorem full : 2 * finrank ℂ (lagrangian p q) = finrank ℂ V := by
 
 theorem lagrangian_null : C.Null (lagrangian p q) := by
   intro x hx y hy
-  refine Submodule.span_induction (p := fun x _ ↦ C.B x y = 0) ?_ (by simp) ?_ ?_ hx
+  refine Submodule.span_induction (motive := fun x _ ↦ C.B x y = 0) ?_ (by simp) ?_ ?_ hx
   · rintro _ ⟨i,rfl⟩
-    refine Submodule.span_induction (p := fun y _ ↦ C.B (first p q i) y = 0)
+    refine Submodule.span_induction (motive := fun y _ ↦ C.B (first p q i) y = 0)
       ?_ (by simp) ?_ ?_ hy
     · rintro _ ⟨j,rfl⟩
       exact first_orthogonal p q i j

@@ -40,7 +40,7 @@ theorem shifts_sum (s : Multiset Q.Q) (g : B.Weight → ℂ) (μ : B.Weight) :
     shifts Q ((s.map fun β ↦ AddMonoidAlgebra.single β (1 : ℂ)).sum) g μ =
       (s.map fun β ↦ g (μ-β.val)).sum := by
   induction s using Multiset.induction_on with
-  | empty => simp
+  | zero => simp
   | @cons a s ih =>
     rw [Multiset.map_cons,Multiset.sum_cons,Multiset.map_cons,Multiset.sum_cons,
       map_add,LinearMap.add_apply,Pi.add_apply,shifts_single,ih]

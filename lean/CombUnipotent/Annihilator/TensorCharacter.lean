@@ -22,7 +22,7 @@ theorem normalized_shifts (s : Multiset Q.Q) (M : Fibre D.U) (μ : B.Weight) :
     (((s.map fun β ↦ finrank ℂ (B.spaceAt M (μ-R.rho-β.val))).sum : ℕ) : ℂ) =
       (s.map fun β ↦ R.profile M (μ-β.val)).sum := by
   induction s using Multiset.induction_on with
-  | empty => simp
+  | zero => simp
   | @cons a s ih =>
     rw [Multiset.map_cons,Multiset.sum_cons,Nat.cast_add,Multiset.map_cons,
       Multiset.sum_cons,ih,show μ-R.rho-a.val = μ-a.val-R.rho by abel]
@@ -50,7 +50,7 @@ theorem shifted_profile (s : Multiset Q.Q) (ν μ : B.Weight) :
       (s.map fun β ↦ R.partitionFunction ν (μ-β.val)).sum := by
   have : AV.OrdinaryBasis R := ⟨R.verma_pbw⟩
   induction s using Multiset.induction_on with
-  | empty => simp
+  | zero => simp
   | @cons a s ih =>
     rw [Multiset.map_cons,Multiset.sum_cons,Multiset.map_cons,Multiset.sum_cons,
       map_add,Pi.add_apply,ih,Z.verma_profile R.positive_cartan]

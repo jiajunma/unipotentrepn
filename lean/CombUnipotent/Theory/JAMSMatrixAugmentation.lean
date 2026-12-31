@@ -46,7 +46,7 @@ theorem verma_augmentation_zero {f : Family} {n : ℕ} {l : List ℤ} (hw : ∀ 
   unfold Family.verma at hu
   let ε : f.U n →ₐ[ℂ] ℂ := (matrixData f n).augmentation
   have he : ∀ x : f.Lie n, ε (ι ℂ x) = 0 := (matrixData f n).augment_gen
-  refine Submodule.span_induction (p := fun u _ ↦ ε u = 0) ?_ ?_ ?_ ?_ hu
+  refine Submodule.span_induction (motive := fun u _ ↦ ε u = 0) ?_ ?_ ?_ ?_ hu
   · rintro a ⟨x, _, rfl⟩
     rw [hw x, map_zero, sub_zero, he x]
   · exact map_zero ε

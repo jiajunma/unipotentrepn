@@ -21,7 +21,7 @@ theorem window_algebra_span (hm : ∀ a b : A, a ∈ P → b ∈ P → a * b ∈
   have ha' : a ∈ Algebra.adjoin ℂ S := by
     rw [hg]
     simp
-  refine Algebra.adjoin_induction (p := fun x _ ↦ x ∈ Submodule.span ℂ P)
+  refine Algebra.adjoin_induction (motive := fun x _ ↦ x ∈ Submodule.span ℂ P)
     ?_ ?_ ?_ ?_ ha'
   · intro x hx
     exact Submodule.subset_span (hs hx)

@@ -38,7 +38,7 @@ theorem combined_induction {p : (G → S) → Prop} {b : G → S} (h : b ∈ com
     (hadd : ∀ x y, p x → p y → p (x+y)) (hmul : ∀ x y, p x → p y → p (x*y)) : p b := by
   rw [combined,← Algebra.adjoin_eq (A.map (promote G S)),← Algebra.adjoin_eq T,
     ← Algebra.adjoin_union] at h
-  refine Algebra.adjoin_induction (p := fun x _ ↦ p x) ?_
+  refine Algebra.adjoin_induction (motive := fun x _ ↦ p x) ?_
     (fun r ↦ ht _ (T.algebraMap_mem r)) (fun x y _ _ ↦ hadd x y) (fun x y _ _ ↦ hmul x y) h
   rintro x (hx|hx)
   · obtain ⟨a,ha',rfl⟩ := Subalgebra.mem_map.mp hx

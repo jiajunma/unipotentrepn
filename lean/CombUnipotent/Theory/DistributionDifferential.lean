@@ -57,7 +57,7 @@ theorem intertwine (r : S.R) (v : X.V) :
   have hr : r ∈ Algebra.adjoin ℂ S.dirs.generators := by rw [S.dirs.span]; trivial
   revert v
   refine Algebra.adjoin_induction
-    (p := fun r _ ↦ ∀ v, m.f (x.d r v) = y.d (A.ad r) (m.f v)) ?_ ?_ ?_ ?_ hr
+    (motive := fun r _ ↦ ∀ v, m.f (x.d r v) = y.d (A.ad r) (m.f v)) ?_ ?_ ?_ ?_ hr
   · exact fun a ha ↦ x.generators y A lift conjugates m ⟨a,ha⟩
   · intro c w
     rw [AlgEquiv.commutes]

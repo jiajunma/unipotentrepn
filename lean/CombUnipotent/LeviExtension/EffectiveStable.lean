@@ -18,7 +18,7 @@ theorem target_stable
     (hu : ∀ l : Dual ℂ X, ∀ y ∈ W, (fun g ↦ read l (u g)) • y ∈ W)
     (b : G → S) (hb : b ∈ target u c d) :
     ∀ y ∈ W, b • y ∈ W := by
-  refine Algebra.adjoin_induction (p := fun z _ ↦ ∀ y ∈ W, z • y ∈ W) ?_ ?_ ?_ ?_ hb
+  refine Algebra.adjoin_induction (motive := fun z _ ↦ ∀ y ∈ W, z • y ∈ W) ?_ ?_ ?_ ?_ hb
   · rintro _ ⟨i,rfl⟩
     rcases i with i|b
     · exact hu _

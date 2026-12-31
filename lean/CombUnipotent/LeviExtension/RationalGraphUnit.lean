@@ -18,10 +18,10 @@ theorem rational_graph_unit (hx : local_point (fun j ↦ r (k j))) (q : MvPolyno
   have h_alg : r.comp (aeval k) = aeval (fun j ↦ r (k j)) := by
     apply MvPolynomial.algHom_ext
     intro j
-    simp [AlgHom.comp]
+    simp only [AlgHom.comp_apply, aeval_X]
   have h_eval : r (aeval k q) = aeval (fun j ↦ r (k j)) q := by
     have h := congrArg (fun f : MvPolynomial σ ℂ →ₐ[ℂ] Ω ↦ f q) h_alg
-    simpa [AlgHom.comp] using h
+    simpa only [AlgHom.comp_apply] using h
   have h_unit_source : IsUnit (aeval (fun j ↦ r (k j)) q) := hx q hq
   have h_unit : IsUnit (r (aeval k q)) := by
     rw [h_eval]

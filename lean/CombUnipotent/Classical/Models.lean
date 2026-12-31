@@ -277,7 +277,7 @@ private theorem diagonal_signature (C : ClassicalSpace (V × W))
     rw [LinearMap.range_inl]
     apply Submodule.ext
     intro x
-    rw [Module.End.mem_eigenspace_iff, LinearMap.mem_ker, LinearMap.snd_apply, one_smul, hs]
+    rw [Module.End.mem_eigenspace_iff, Submodule.mem_fst, one_smul, hs]
     refine ⟨fun h ↦ eq_zero_of_neg_fixed (congrArg Prod.snd h), fun h ↦ ?_⟩
     refine Prod.ext rfl ?_
     change -x.2 = x.2
@@ -286,7 +286,7 @@ private theorem diagonal_signature (C : ClassicalSpace (V × W))
     rw [LinearMap.range_inr]
     apply Submodule.ext
     intro x
-    rw [Module.End.mem_eigenspace_iff, LinearMap.mem_ker, LinearMap.fst_apply, neg_one_smul, hs]
+    rw [Module.End.mem_eigenspace_iff, Submodule.mem_snd, neg_one_smul, hs]
     refine ⟨fun h ↦ eq_zero_of_neg_fixed (congrArg Prod.fst h.symm), fun h ↦ ?_⟩
     refine Prod.ext ?_ rfl
     change x.1 = -x.1

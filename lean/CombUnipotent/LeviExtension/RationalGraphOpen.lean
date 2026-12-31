@@ -34,8 +34,8 @@ theorem rational_graph_open (hx : local_point (fun j ↦ r (k j))) (F : E → �
       have h : z.comp (aeval k) = aeval (fun j ↦ z (k j)) := by
         apply MvPolynomial.algHom_ext
         intro j
-        simp [AlgHom.comp]
-      simpa [AlgHom.comp] using
+        simp only [AlgHom.comp_apply, aeval_X]
+      simpa only [AlgHom.comp_apply] using
         congrArg (fun f : MvPolynomial σ ℂ →ₐ[ℂ] ℂ => f t) h
     have heq : e (e.symm (fun j ↦ z (k j))) = (fun j ↦ z (k j)) :=
       e.apply_symm_apply (fun j ↦ z (k j))

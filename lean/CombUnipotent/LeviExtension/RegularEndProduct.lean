@@ -31,7 +31,7 @@ theorem regular_end_product (χ : A →ₐ[ℂ] Ω) {u v : G → End ℂ W}
       u ∈ regular A (End ℂ W) ∧ u * v ∈ regular A (End ℂ W) ∧
         P (u * v) = P u * P v := by
     refine Submodule.span_induction
-      (p := fun f _ =>
+      (motive := fun f _ =>
         f ∈ regular A (End ℂ W) ∧ f * v ∈ regular A (End ℂ W) ∧
           P (f * v) = P f * P v)
       ?mem ?zero ?add ?smul hu'

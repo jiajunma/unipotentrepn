@@ -39,7 +39,7 @@ def raw (l : ℕ) : Model l ≃L[ℂ] Model l :=
 theorem raw_apply (u : Model l) (x : Coord l) :
     raw l u x = ∫ y, chi (-2 * π * dot y x) * u y := by
   change 𝓕 (lift l u) ((forget l).symm x) = _
-  rw [SchwartzMap.fourier_coe, Real.fourier_eq',
+  rw [← SchwartzMap.fourier_coe, Real.fourier_eq',
     ← change_measure (fun y ↦ chi (-2 * π * dot y x) * u y)]
   refine integral_congr_ae (Filter.Eventually.of_forall fun y ↦ ?_)
   have hd : ⟪y,(forget l).symm x⟫_ℝ = dot (forget l y) x := by

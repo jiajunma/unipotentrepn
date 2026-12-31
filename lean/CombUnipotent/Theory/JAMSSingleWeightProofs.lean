@@ -55,7 +55,7 @@ theorem verma_le_augmentation {n : ℕ} {l : List ℤ}
     ∀ u ∈ Family.linear.verma n l, ε u = 0 := by
   intro u hu
   unfold Family.verma at hu
-  refine Submodule.span_induction (p := fun u _ ↦ ε u = 0) ?_ ?_ ?_ ?_ hu
+  refine Submodule.span_induction (motive := fun u _ ↦ ε u = 0) ?_ ?_ ?_ ?_ hu
   · rintro a ⟨x, _, rfl⟩
     rw [hl, map_zero, sub_zero, he]
   · exact map_zero ε

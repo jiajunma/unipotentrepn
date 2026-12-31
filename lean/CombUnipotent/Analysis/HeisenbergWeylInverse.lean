@@ -21,7 +21,7 @@ theorem amplitude_eq (u : Model l) (x : Plane l) :
     pairing u (rho (displacement x) (Vacuum.vector l)) =
       amplitude (gaussian l) (lift l u) x := by
   rw [pairing,← change_measure (fun t ↦ u t * star (rho (displacement x) (Vacuum.vector l) t))]
-  rw [amplitude,SchwartzMap.fourier_coe,Real.fourier_eq]
+  rw [amplitude,← SchwartzMap.fourier_coe,Real.fourier_eq]
   refine integral_congr_ae (Eventually.of_forall fun y ↦ ?_)
   change lift l u y * star (lift l (rho (displacement x) (Vacuum.vector l)) y) = _
   have he (z : E l) : star (lift l (Vacuum.vector l) z) = lift l (Vacuum.vector l) z := by

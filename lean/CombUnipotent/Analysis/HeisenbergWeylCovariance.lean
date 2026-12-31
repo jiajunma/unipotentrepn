@@ -11,7 +11,7 @@ variable {l : ℕ}
 
 theorem amplitude_packet (g f : 𝓢(E l,ℂ)) (x y : Plane l) :
     amplitude g (packet f x) (x+y) = factor x y * amplitude g f y := by
-  simp only [amplitude,SchwartzMap.fourier_coe,Real.fourier_eq,Prod.fst_add,Prod.snd_add]
+  simp only [amplitude,← SchwartzMap.fourier_coe,Real.fourier_eq,Prod.fst_add,Prod.snd_add]
   rw [← integral_add_left_eq_self _ x.1,← integral_const_mul]
   refine integral_congr_ae (Eventually.of_forall fun t ↦ ?_)
   have e : -⟪x.1+t,x.2+y.2⟫_ℝ + ⟪x.2,x.1+t⟫_ℝ =

@@ -31,7 +31,7 @@ theorem transform_in_coordinates {E : Type} [NormedAddCommGroup E] [InnerProduct
   let G := SchwartzMap.compCLMOfContinuousLinearEquiv ℂ u (𝓕⁻ F)
   refine ⟨((c : ℝ) : ℂ) • G,fun t ↦ ?_⟩
   change ((c : ℝ) : ℂ) * 𝓕⁻ F (u t) = _
-  rw [hm,integral_smul_nnreal_measure,SchwartzMap.fourierInv_coe,Real.fourierInv_eq']
+  rw [hm,integral_smul_nnreal_measure,← SchwartzMap.fourierInv_coe,Real.fourierInv_eq']
   apply congrArg (fun a : ℂ ↦ ((c : ℝ) : ℂ) * a)
   apply integral_congr_ae
   refine Eventually.of_forall fun z ↦ ?_

@@ -23,7 +23,7 @@ theorem total_denominator_target (hcd : c * d = 1) (z : G → S)
         (MvPolynomial.aeval (totalCoefficient u c d) p).val := by
   change z ∈ Algebra.adjoin ℂ (Set.range (generators u c d)) at hz
   refine Algebra.adjoin_induction
-    (p := fun x _ ↦ ∃ n : ℕ, ∃ p : MvPolynomial (Option (Dual ℂ X)) ℂ,
+    (motive := fun x _ ↦ ∃ n : ℕ, ∃ p : MvPolynomial (Option (Dual ℂ X)) ℂ,
       x * (fun _ : G ↦ c) ^ n =
         (MvPolynomial.aeval (totalCoefficient u c d) p).val)
     ?_ ?_ ?_ ?_ hz

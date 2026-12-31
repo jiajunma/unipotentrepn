@@ -36,7 +36,7 @@ theorem paired_sum {V W L : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup 
     (G : Submodule ℂ (V × W)) (f : L → V) (g : L → W) (s : Multiset L)
     (h : ∀ i, (f i,g i) ∈ G) : ((s.map f).sum,(s.map g).sum) ∈ G := by
   induction s using Multiset.induction_on with
-  | empty => rw [Multiset.map_zero,Multiset.map_zero,Multiset.sum_zero,Multiset.sum_zero]; exact G.zero_mem
+  | zero => rw [Multiset.map_zero,Multiset.map_zero,Multiset.sum_zero,Multiset.sum_zero]; exact G.zero_mem
   | cons i s ih => simpa using G.add_mem (h i) ih
 
 namespace Programs

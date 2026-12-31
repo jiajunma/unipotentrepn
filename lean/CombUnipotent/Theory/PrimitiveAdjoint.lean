@@ -41,7 +41,7 @@ theorem intertwine [SeparatingDual ℂ E] (h : Compatible P t d) (r : R) (x : E)
     t g (d r x) = d (a.ad r) (t g x) := by
   have hv : r ∈ Algebra.adjoin ℂ P.generators := by rw [P.span]; trivial
   revert x
-  refine Algebra.adjoin_induction (p := fun r _ ↦ ∀ x, t g (d r x) = d (a.ad r) (t g x))
+  refine Algebra.adjoin_induction (motive := fun r _ ↦ ∀ x, t g (d r x) = d (a.ad r) (t g x))
     ?_ ?_ ?_ ?_ hv
   · intro r hr x
     let i : P.generators := ⟨r,hr⟩

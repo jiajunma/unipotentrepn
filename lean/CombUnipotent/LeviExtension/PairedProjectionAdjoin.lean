@@ -17,7 +17,7 @@ theorem paired_projection_adjoin (D : Subalgebra ℂ (R × Ω)) (j : A →ₐ[�
     (hb : ∀ i : ι, ∃ z : Ω, (j (b i), z) ∈ D) (x : A)
     (hx : x ∈ Algebra.adjoin ℂ (Set.range b)) : ∃ z : Ω, (j x, z) ∈ D := by
   refine Algebra.adjoin_induction
-    (p := fun a _ => ∃ z : Ω, (j a, z) ∈ D) ?_ ?_ ?_ ?_ hx
+    (motive := fun a _ => ∃ z : Ω, (j a, z) ∈ D) ?_ ?_ ?_ ?_ hx
   · rintro a ⟨i, rfl⟩
     exact hb i
   · intro c

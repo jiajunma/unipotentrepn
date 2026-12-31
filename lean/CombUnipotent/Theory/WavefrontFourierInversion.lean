@@ -22,7 +22,7 @@ theorem phase_inversion (B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ)
   refine ⟨φ,fun y ↦ ?_⟩
   have h : 𝓕⁻ φ = g := FourierTransform.fourierInv_fourier_eq g
   have he : 𝓕⁻ (φ : E → ℂ) (u y) = f y := by
-    rw [← SchwartzMap.fourierInv_coe,h]
+    rw [SchwartzMap.fourierInv_coe,h]
     change f (u.symm (u y)) = _
     rw [u.symm_apply_apply]
   rw [Real.fourierInv_eq'] at he

@@ -67,7 +67,7 @@ theorem packet_box (u : 𝓢(X,ℂ)) (v : 𝓢(Y,ℂ)) (p : SumSpace X Y × SumS
 
 theorem fourier_box (u : 𝓢(X,ℂ)) (v : 𝓢(Y,ℂ)) (p : SumSpace X Y) :
     𝓕 (box u v) p = 𝓕 u p.ofLp.1 * 𝓕 v p.ofLp.2 := by
-  simp only [SchwartzMap.fourier_coe,Real.fourier_eq,box_apply,Circle.smul_def,smul_eq_mul]
+  simp only [← SchwartzMap.fourier_coe,Real.fourier_eq,box_apply,Circle.smul_def,smul_eq_mul]
   rw [← split_integral]
   apply integral_congr_ae
   filter_upwards with x

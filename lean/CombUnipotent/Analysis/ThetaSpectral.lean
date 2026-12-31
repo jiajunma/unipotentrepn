@@ -36,7 +36,7 @@ theorem trace_nonneg (h : ∀ z : ℂ, T.HasEigenvalue z → 0 ≤ z.re) :
   rw [Module.End.trace_eq_sum_roots_charpoly_of_splits (IsAlgClosed.splits T.charpoly)]
   have aux (s : Multiset ℂ) (hs : ∀ z ∈ s, 0 ≤ z.re) : 0 ≤ s.sum.re := by
     induction s using Multiset.induction_on with
-    | empty => simp
+    | zero => simp
     | cons z s ih =>
       rw [Multiset.sum_cons, Complex.add_re]
       exact add_nonneg (hs _ (Multiset.mem_cons_self _ _))

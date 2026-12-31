@@ -21,7 +21,7 @@ theorem regular_operator_action (χ : A →ₐ[ℂ] Ω) (T : G → U →ₗ[ℂ]
     regularPointMap χ W (fun g ↦ T g (y g)) =
       regularOperator (regularPointMap χ W) T (regularPointMap χ U y) := by
   refine Submodule.span_induction
-    (p := fun z _ ↦
+    (motive := fun z _ ↦
       regularPointMap χ W (fun g ↦ T g (z g)) =
         regularOperator (regularPointMap χ W) T (regularPointMap χ U z))
     ?_ ?_ ?_ ?_ hy

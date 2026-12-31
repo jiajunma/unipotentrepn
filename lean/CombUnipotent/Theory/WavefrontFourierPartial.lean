@@ -29,7 +29,7 @@ theorem partial_transform (φ : 𝓢(E × P,ℂ)) {g : P → ℝ} (hg : Continuo
     (∫ p, φ p * phase (g p.2 + 2 * Real.pi * ⟪p.1,v⟫) ∂volume.prod μ) = 𝓕⁻ G v := by
   have hi := schwartz_phase (volume.prod μ) φ
     (g := fun p : E × P ↦ g p.2 + 2 * Real.pi * ⟪p.1,v⟫) (by fun_prop)
-  rw [integral_prod _ hi,SchwartzMap.fourierInv_coe,Real.fourierInv_eq']
+  rw [integral_prod _ hi,← SchwartzMap.fourierInv_coe,Real.fourierInv_eq']
   apply integral_congr_ae
   refine Eventually.of_forall fun z ↦ ?_
   simp only [phase_add,← mul_assoc,integral_mul_const,hG,smul_eq_mul]

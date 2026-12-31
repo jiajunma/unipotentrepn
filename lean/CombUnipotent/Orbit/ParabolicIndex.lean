@@ -22,7 +22,7 @@ def axis (U V W : Type*) [AddCommGroup U] [Module ℂ U] [AddCommGroup V] [Modul
     [AddCommGroup W] [Module ℂ W] : Submodule ℂ (U × V × W) := range (inl ℂ U (V × W))
 
 theorem mem_axis {x : U × V × W} : x ∈ axis U V W ↔ x.2 = 0 := by
-  rw [axis,range_inl,mem_ker]; rfl
+  rw [axis,range_inl,Submodule.mem_fst]
 
 theorem dim_axis [FiniteDimensional ℂ U] :
     finrank ℂ (axis U V W) = finrank ℂ U := by

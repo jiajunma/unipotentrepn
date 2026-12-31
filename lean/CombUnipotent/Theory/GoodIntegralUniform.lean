@@ -28,7 +28,7 @@ def matrices (U : Set H) : Submodule ℂ (G → ℂ) :=
 
 theorem finite {U : Set H} {x y : H} (hx : x ∈ Submodule.span ℂ U)
     (hy : y ∈ Submodule.span ℂ U) : coeff π x y ∈ matrices π U := by
-  refine Submodule.span_induction₂ (p := fun x y _ _ ↦ coeff π x y ∈ matrices π U)
+  refine Submodule.span_induction₂ (motive := fun x y _ _ ↦ coeff π x y ∈ matrices π U)
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ hx hy
   · exact fun x y h k ↦ Submodule.subset_span ⟨x,h,y,k,rfl⟩
   · intro y _

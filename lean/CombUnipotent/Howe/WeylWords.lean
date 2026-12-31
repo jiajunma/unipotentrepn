@@ -78,7 +78,7 @@ theorem subalgebra (hu : u ∈ a.piece n) : u ∈ a.algebra := by
     exact fun _ _ ↦ a.algebra.add_mem
 
 theorem finite_degree (hu : u ∈ a.algebra) : ∃ k : ℕ, u ∈ a.piece k := by
-  refine Algebra.adjoin_induction (p := fun x _ ↦ ∃ k : ℕ, x ∈ a.piece k) ?_ ?_ ?_ ?_ hu
+  refine Algebra.adjoin_induction (motive := fun x _ ↦ ∃ k : ℕ, x ∈ a.piece k) ?_ ?_ ?_ ?_ hu
   · rintro _ ⟨y,rfl⟩;exact ⟨1,a.letter y⟩
   · intro c
     rw [Algebra.algebraMap_eq_smul_one]

@@ -14,7 +14,7 @@ variable {A B M : Type} [CommRing A] [CommRing B] [AddCommGroup M]
 
 /-- Induct on span membership to obtain the required power. -/
 theorem lattice_parameter_induction (h : ∀ (a : A) (x : M), a • x = γ a • x) (hS : S ⊆ (P : Set M)) (hd : ∀ b : B, ∃ k : ℕ, ∃ a : A, b * (γ t) ^ k = γ a) (hx : x ∈ Submodule.span B S) : ∃ n : ℕ, t ^ n • x ∈ P := by
-  refine Submodule.span_induction (p := fun y _ => ∃ n : ℕ, t ^ n • y ∈ P)
+  refine Submodule.span_induction (motive := fun y _ => ∃ n : ℕ, t ^ n • y ∈ P)
     (fun y hy => ⟨0, by simpa using hS hy⟩) ⟨0, by simp⟩ ?_ ?_ hx
   · intro y z _ _ hy hz
     exact lattice_parameter_add hy hz

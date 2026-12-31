@@ -403,8 +403,8 @@ visible in its statement and record accepted checks in the verification ledger.
    already takes the unique maximal kernel as a separate hypothesis.
 
 The [source review](https://github.com/jiajunma/realreductivegroups/blob/main/docs/HOWE-DUALITY-SOURCES.md)
-distinguishes a manuscript proof from a checked Lean result. The source
-project uses Lean 4.38.0-rc2 and this project uses 4.37.1. The checked arguments use this project's definitions of the actions,
+distinguishes a manuscript proof from a checked Lean result. Both projects
+now use [Lean 4.38.0-rc2](../../lean-toolchain). The checked arguments use this project's definitions of the actions,
 compact subgroups, quotient topology and Schwartz space.
 
 ## First degree and the graph

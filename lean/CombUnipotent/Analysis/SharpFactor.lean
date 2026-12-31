@@ -50,6 +50,8 @@ theorem axis_factor (A : Standard X) (g : G) :
   · rwa [he]
   · rw [he]
     exact ⟨d⟩
-  rw [show w*(u*u)*w⁻¹ = w*u*w⁻¹ * (w*u*w⁻¹) by group, square_fibre A hw',mul_inv_rev]
+  rw [show w*(u*u)*w⁻¹ = w*u*w⁻¹ * (w*u*w⁻¹) by
+    simp only [mul_assoc, inv_mul_cancel_left],
+    square_fibre A hw',mul_inv_rev]
 
 end BMSZ.Analysis.Sharp

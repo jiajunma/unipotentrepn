@@ -41,7 +41,7 @@ theorem pair_bijective :
     rw [hv]
   · intro l
     induction l using Multiset.induction_on with
-    | empty => exact ⟨(0,0),by simp [pair_coeff]⟩
+    | zero => exact ⟨(0,0),by simp [pair_coeff]⟩
     | cons a l ih =>
       obtain ⟨⟨s,t⟩,rfl⟩ := ih
       cases a with

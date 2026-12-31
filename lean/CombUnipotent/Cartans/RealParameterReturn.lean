@@ -22,7 +22,7 @@ variable {H : Type} [Group H] {φ : H →* G} {P : Chart A ρ} {ν : L}
 theorem constant_sum {M : Type} (s : Multiset M) (f : M → ℂ) (z : ℂ)
     (h : ∀ m ∈ s, f m = 0 ∨ f m = z) : ∃ n : ℕ, (s.map f).sum = n * z := by
   induction s using Multiset.induction_on with
-  | empty => exact ⟨0,by simp⟩
+  | zero => exact ⟨0,by simp⟩
   | cons m s ih =>
     obtain ⟨n,hn⟩ := ih fun i hi ↦ h i (Multiset.mem_cons_of_mem hi)
     rw [Multiset.map_cons,Multiset.sum_cons,hn]

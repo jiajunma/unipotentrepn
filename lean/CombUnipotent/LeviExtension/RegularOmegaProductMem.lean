@@ -17,7 +17,7 @@ theorem regular_omega_product_mem {r : G → Ω} {f : G → Z}
     (hr : r ∈ regular A Ω) (hf : f ∈ regular A Z) :
     (fun g ↦ r g • f g) ∈ regular A Z := by
   change r ∈ Submodule.span A (Set.range (Function.const G : Ω → G → Ω)) at hr
-  refine Submodule.span_induction (p := fun r _ ↦
+  refine Submodule.span_induction (motive := fun r _ ↦
     (fun g ↦ r g • f g) ∈ regular A Z) (hx := hr) ?_ ?_ ?_ ?_
   · intro y hy
     rcases hy with ⟨c, rfl⟩

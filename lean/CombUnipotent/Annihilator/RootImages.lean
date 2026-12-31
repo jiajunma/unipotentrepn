@@ -29,7 +29,7 @@ theorem weyl_hasRoot (w : R.weyl) {β : B.Weight} {x : D.L}
     obtain ⟨t, ht⟩ := hv _ z hγ
     exact hu _ t ht
   have both : p w.val ∧ p w.val⁻¹ := by
-    refine Subgroup.closure_induction (p := fun u _ ↦ p u ∧ p u⁻¹)
+    refine Subgroup.closure_induction (motive := fun u _ ↦ p u ∧ p u⁻¹)
       ?_ ⟨one, by rw [inv_one]; exact one⟩ ?_ ?_ w.prop
     · rintro _ ⟨α, rfl⟩
       exact ⟨base α, base α⟩

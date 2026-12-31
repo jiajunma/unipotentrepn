@@ -46,7 +46,7 @@ theorem zero_of_integrals {f : Plane l → ℂ} (hc : Continuous f) (hi : Integr
   simp
 
 theorem gaussian_origin (l : ℕ) : amplitude (gaussian l) (gaussian l) 0 = 1 := by
-  rw [amplitude,SchwartzMap.fourier_coe,Real.fourier_eq]
+  rw [amplitude,← SchwartzMap.fourier_coe,Real.fourier_eq]
   simpa [window_apply] using gaussian_unit l
 
 variable {F : Type*} [AddCommGroup F] [Module ℂ F] [UniformSpace F]

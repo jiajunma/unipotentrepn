@@ -20,7 +20,8 @@ def move (m : Pairing n) (g : Perm (Fin n)) : Pairing n :=
   ⟨g⁻¹ * m.val * g,by
     constructor
     · calc
-        _ = g⁻¹ * (m.val * m.val) * g := by group
+        _ = g⁻¹ * (m.val * m.val) * g := by
+            simp only [mul_assoc, mul_inv_cancel_left]
         _ = 1 := by rw [m.prop.1]; group
     · intro k h
       apply m.prop.2 (g k)

@@ -69,7 +69,7 @@ theorem multiset_tests {L : Type} (s t : Multiset L)
   have count (l : Multiset L) (i : L) (f : L → ℂ)
       (h : ∀ j ∈ l, f j = if j = i then 1 else 0) : (l.map f).sum = (l.count i : ℂ) := by
     induction l using Multiset.induction_on with
-    | empty => simp
+    | zero => simp
     | @cons a l ih =>
       rw [Multiset.map_cons,Multiset.sum_cons,h a (by simp),ih (fun j hj ↦ h j (by simp [hj]))]
       by_cases he : a = i

@@ -31,7 +31,7 @@ theorem Derived.stable [IsTopologicalAddGroup X] [PolynormableSpace ℂ X]
   unfold Derived at h
   have hr := SetLike.ext_iff.mp h r |>.mpr (by trivial)
   refine Algebra.adjoin_induction
-    (p := fun r _ ↦ ∀ x, x ∈ M.val → d r x ∈ M.val) ?_ ?_ ?_ ?_ hr
+    (motive := fun r _ ↦ ∀ x, x ∈ M.val → d r x ∈ M.val) ?_ ?_ ?_ ?_ hr
   · rintro r ⟨a,ha⟩ x hx
     have := separating_quotient M.prop.1
     apply (Submodule.Quotient.mk_eq_zero M.val).mp

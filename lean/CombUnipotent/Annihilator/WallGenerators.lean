@@ -78,7 +78,7 @@ theorem simple_word {g : Equiv.Perm X} (hg : g ∈ S.group) :
 theorem fixed_by_zero (z : X) (h : ∀ a, S.val a z = 0 → S.act a z = z)
     {g : Equiv.Perm X} (hg : g ∈ Subgroup.closure (S.act '' {a | S.val a z = 0})) :
   g z = z := by
-  refine Subgroup.closure_induction (p := fun f _ => f z = z) ?_ ?_ ?_ ?_ hg
+  refine Subgroup.closure_induction (motive := fun f _ => f z = z) ?_ ?_ ?_ ?_ hg
   · rintro _ ⟨a, ha, rfl⟩
     exact h a ha
   · rfl

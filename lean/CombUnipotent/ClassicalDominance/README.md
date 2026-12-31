@@ -9,7 +9,7 @@ This directory ports the needed proofs from [sun123zxy, *Formalization of Domina
 | [CoverC/Forward](CoverC/Forward.lean) | `Nat.Partition.CPartition.isCMove_of_covBy` for even size and paired odd rows |
 | [CoverBD/Forward](CoverBD/Forward.lean) | `Nat.Partition.BDPartition.isBDMove_of_covBy` for all sizes and paired positive even rows |
 
-The upstream development targets Lean and Mathlib `v4.30.0-rc2`. This tree uses the [project pin](../../lakefile.toml) `v4.37.1`. [Young](Young.lean) reuses Mathlib's equivalence between Young diagrams and partitions in place of the older local implementation. The port narrows tactic imports, scopes the dominance order to `Nat.Partition` with instance reducibility, uses `Set.mem_sdiff` for set difference, rewrites diagram membership via the underlying cells, uses the current strong induction case name and updates conditional rewrites. The two forward cover theorems retain their original names and mathematical content.
+The upstream development targets Lean and Mathlib `v4.30.0-rc2`. This tree uses [Lean 4.38.0-rc2](../../lean-toolchain) and the [Mathlib revision pinned by Lake](../../lakefile.toml). [Young](Young.lean) reuses Mathlib's equivalence between Young diagrams and partitions in place of the older local implementation. The port narrows tactic imports, scopes the dominance order to `Nat.Partition` with instance reducibility, uses `Set.mem_sdiff` for set difference, rewrites diagram membership via the underlying cells, uses the current strong induction case name and updates conditional rewrites. The two forward cover theorems retain their original names and mathematical content.
 
 The following steps are local to this repository.
 

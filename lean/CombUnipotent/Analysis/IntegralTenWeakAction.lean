@@ -45,7 +45,7 @@ theorem Derived.weak (h : Derived t d) (r : R) (L : X →L[ℂ] ℂ) :
   have hr := SetLike.ext_iff.mp h r |>.mpr (by trivial)
   revert L
   refine Algebra.adjoin_induction
-    (p := fun r _ ↦ ∀ L : X →L[ℂ] ℂ, Continuous fun x ↦ L (d r x)) ?_ ?_ ?_ ?_ hr
+    (motive := fun r _ ↦ ∀ L : X →L[ℂ] ℂ, Continuous fun x ↦ L (d r x)) ?_ ?_ ?_ ?_ hr
   · rintro r ⟨a,ha⟩ L
     let T := fun n ↦ (step n : ℂ)⁻¹ • (L.comp (t (a (step n))) - L.comp (t (a 0)))
     refine scalar_limit T (L.toLinearMap.comp (d r)) fun x ↦ ?_

@@ -50,7 +50,7 @@ theorem zero_of_words (h : Algebra.adjoin ℂ (g : Set B) = ⊤) (F : Module.Dua
   let P (y : B) := ∀ xs : List g, F (prod xs * y) = 0
   have hx : x ∈ Algebra.adjoin ℂ (g : Set B) := by rw [h]; trivial
   have ht : ∀ y, P y → P (x*y) := by
-    refine Algebra.adjoin_induction (p := fun a _ ↦ ∀ y, P y → P (a*y)) ?_ ?_ ?_ ?_ hx
+    refine Algebra.adjoin_induction (motive := fun a _ ↦ ∀ y, P y → P (a*y)) ?_ ?_ ?_ ?_ hx
     · intro r hr y hy xs
       have he := hy (xs ++ [⟨r,hr⟩])
       rwa [prod_append,prod_cons,prod_nil,mul_one,mul_assoc] at he

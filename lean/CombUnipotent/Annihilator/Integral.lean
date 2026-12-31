@@ -27,7 +27,7 @@ theorem rootStable (w : R.weyl) (x : B.Weight) (hx : x ∈ R.rootLattice) :
     exact R.rootLattice.sub_mem hy
       (R.rootLattice.zsmul_mem (AddSubgroup.subset_closure α.prop) _)
   have both : p w.val ∧ p w.val⁻¹ := by
-    refine Subgroup.closure_induction (p := fun u _ ↦ p u ∧ p u⁻¹)
+    refine Subgroup.closure_induction (motive := fun u _ ↦ p u ∧ p u⁻¹)
       ?_ ⟨fun _ h ↦ h,fun _ h ↦ h⟩ ?_ ?_ w.prop
     · rintro _ ⟨α,rfl⟩
       exact ⟨base α,base α⟩

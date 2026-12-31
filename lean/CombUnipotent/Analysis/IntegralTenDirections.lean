@@ -54,7 +54,7 @@ theorem Compatible.unique [SeparatingDual ℂ X] {e : R →ₐ[ℂ] Module.End �
   apply AlgHom.ext
   intro a
   have ha : a ∈ Algebra.adjoin ℂ D.generators := by rw [D.span]; trivial
-  refine Algebra.adjoin_induction (p := fun a _ ↦ d a = e a) ?_ ?_ ?_ ?_ ha
+  refine Algebra.adjoin_induction (motive := fun a _ ↦ d a = e a) ?_ ?_ ?_ ?_ ha
   · intro r hr
     ext x
     exact (SeparatingDual.eq_iff_forall_dual_eq (R := ℂ)).mpr

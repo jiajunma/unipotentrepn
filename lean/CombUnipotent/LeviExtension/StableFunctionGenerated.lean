@@ -14,7 +14,7 @@ variable {G S U : Type} [CommRing S] [Algebra ℂ S] [AddCommGroup U] [Module �
 /-- Stability for generators implies stability for every coefficient. -/
 theorem stable_function_generated (J : Set (G → S)) (hs : ∀ b ∈ J, ∀ x ∈ F, b • x ∈ F) (b : G → S) (hb : b ∈ Algebra.adjoin ℂ J) : ∀ x ∈ F, b • x ∈ F := by
   refine Algebra.adjoin_induction
-    (p := fun (b' : G → S) (_ : b' ∈ Algebra.adjoin ℂ J) => ∀ x ∈ F, b' • x ∈ F)
+    (motive := fun (b' : G → S) (_ : b' ∈ Algebra.adjoin ℂ J) => ∀ x ∈ F, b' • x ∈ F)
     ?_ ?_ ?_ ?_ hb
   · intro b' hb' x hx
     exact hs b' hb' x hx

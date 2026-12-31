@@ -37,7 +37,7 @@ def transform (h : Rapid u) : V → E := h.fourier_data.average
 theorem transform_apply (h : Rapid u) (L : E →L[ℂ] ℂ)
     {f : 𝓢(V,ℂ)} (hf : ∀ x, L (u x) = f x) (ξ : V) :
     L (h.transform ξ) = 𝓕 f ξ := by
-  rw [SchwartzMap.fourier_coe,Real.fourier_eq]
+  rw [← SchwartzMap.fourier_coe,Real.fourier_eq]
   refine (((h.fourier_data.summable ξ).represents L).2).trans ?_
   apply integral_congr_ae
   filter_upwards with x
@@ -55,7 +55,7 @@ theorem inversion (h : Rapid u) (L : E →L[ℂ] ℂ) (x : V) :
     (∫ ξ, phase ξ x * L (h.transform ξ)) = L (u x) := by
   obtain ⟨f,hf⟩ := h.test L
   have he : (𝓕⁻ (𝓕 f)) x = f x := by rw [fourierInv_fourier_eq]
-  rw [SchwartzMap.fourierInv_coe,Real.fourierInv_eq] at he
+  rw [← SchwartzMap.fourierInv_coe,Real.fourierInv_eq] at he
   simp only [Circle.smul_def,smul_eq_mul] at he
   simp only [h.transform_apply L hf,hf,phase]
   exact he

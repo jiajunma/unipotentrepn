@@ -14,7 +14,7 @@ theorem difference (w : R.weyl) (ν : B.Weight) :
     ν - w.val ν ∈ Submodule.span ℂ (Q.Q : Set B.Weight) := by
   let U := Submodule.span ℂ (Q.Q : Set B.Weight)
   suffices ∀ x : B.Weight, x - w.val x ∈ U from this ν
-  refine Subgroup.closure_induction (p := fun u _ ↦ ∀ x : B.Weight, x - u x ∈ U)
+  refine Subgroup.closure_induction (motive := fun u _ ↦ ∀ x : B.Weight, x - u x ∈ U)
     ?_ ?_ ?_ ?_ w.prop
   · rintro _ ⟨α,rfl⟩ x
     rw [R.reflect_apply,sub_sub_cancel]

@@ -55,7 +55,7 @@ theorem integral_system (hr : R.RegularWeight μ) (hd : R.DominantWeight μ) :
 theorem integral_mem (S : WallSystem B.Weight (R.integralRoots μ))
     (h : ∀ a, S.act a = (R.reflect a.val).toEquiv)
     (w : R.weyl) (hw : w ∈ R.integralGroup μ) : w.val.toEquiv ∈ S.group := by
-  refine Subgroup.closure_induction (p := fun (g : R.weyl) _ ↦ g.val.toEquiv ∈ S.group)
+  refine Subgroup.closure_induction (motive := fun (g : R.weyl) _ ↦ g.val.toEquiv ∈ S.group)
     ?_ S.group.one_mem (fun _ _ _ _ hu hv ↦ S.group.mul_mem hu hv)
       (fun _ _ hu ↦ S.group.inv_mem hu) hw
   rintro _ ⟨a,ha,rfl⟩

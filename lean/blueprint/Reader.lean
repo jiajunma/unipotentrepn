@@ -112,7 +112,7 @@ def mathlibRevision : IO String := do
       return ← IO.ofExcept <| pkg.getObjValAs? String "rev"
   throw <| IO.userError "Missing mathlib in lake-manifest.json"
 
-def checkedSource (rev s : String) : CommandElabM (String × Json) := do
+private def sourceWithAxioms (rev s : String) (axs : Array Name) : CommandElabM (String × Json) := do
   let env ← getEnv
   let n := s.toName
   let some idx := env.getModuleIdxFor? n | throwError "Unknown Lean declaration {s}"
@@ -120,7 +120,7 @@ def checkedSource (rev s : String) : CommandElabM (String × Json) := do
   let path := env.header.moduleNames[idx.toNat]!.toString.replace "." "/"
   let base := if path.startsWith "Mathlib/" then
     s!"https://github.com/leanprover-community/mathlib4/blob/{rev}/" else repo
-  for ax in ← collectAxioms n do
+  for ax in axs do
     unless ["propext", "Quot.sound", "Classical.choice"].contains ax.toString do
       throwError "{s} depends on {ax}"
   let line := range.selectionRange.pos.line
@@ -130,6 +130,9 @@ def checkedSource (rev s : String) : CommandElabM (String × Json) := do
   let row := Json.mkObj [("name", toJson s), ("file", toJson file), ("line", toJson line)]
   let row := if base == repo then row else row.setObjVal! "url" (toJson url)
   return (s!"<a href=\"{url}\">{html s}</a>", row)
+
+def checkedSource (rev s : String) : CommandElabM (String × Json) := do
+  sourceWithAxioms rev s (← collectAxioms s.toName)
 
 def checkedLink (rev s : String) : CommandElabM String := do
   return (← checkedSource rev s).1
@@ -194,6 +197,21 @@ def reader (all : Array Item) : CommandElabM Unit := do
   let tags := all.toList.map (·.tag) |>.filter (· != "")
   unless tags.eraseDups.length == tags.length do throwError "Duplicate tag"
   checkDependencies all
+  -- Share Lean's axiom traversal while retaining private proofs and checking every link.
+  let env ← getEnv
+  let mut names : Std.HashSet Name := {}
+  for i in all do
+    for s in i.decls do
+      let n := s.toName
+      unless (env.getModuleIdxFor? n).isSome do throwError "Unknown Lean declaration {s}"
+      names := names.insert n
+  let consts := names.toArray
+  let results ← CollectAxioms.handleRequest
+    { imports := env.header.imports, searchPath := (← searchPathRef.get).toArray, consts } {}
+  unless consts.size == results.size do throwError "Incomplete axiom report"
+  let mut entries : Std.HashMap Name (Array Name) := {}
+  for n in consts, axs in results do
+    entries := entries.insert n axs
   let mut links : Std.HashMap String String := {}
   let mut sources : List (String × Json) := []
   let mut toc := ""
@@ -208,7 +226,8 @@ def reader (all : Array Item) : CommandElabM Unit := do
     for s in i.decls do
       if !links.contains s then
         try
-          let (anchor, row) ← checkedSource rev s
+          let some axs := entries[s.toName]? | throwError "Missing axiom report for {s}"
+          let (anchor, row) ← sourceWithAxioms rev s axs
           links := links.insert s anchor
           sources := (s, row) :: sources
         catch e => logError (check (← e.toMessageData.toString))

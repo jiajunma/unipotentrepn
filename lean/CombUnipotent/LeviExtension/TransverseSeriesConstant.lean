@@ -18,8 +18,7 @@ theorem transverse_series_constant (z : ℂ) :
     transverse_series α (algebraMap ℂ (MvPowerSeries (Option α) ℂ) z) =
       algebraMap ℂ (FractionRing (MvPowerSeries Unit ℂ)) z := by
   unfold transverse_series
-  simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
-    AlgHom.commutes]
+  simp only [RingHom.comp_apply, AlgHom.coe_toRingHom, AlgHom.commutes]
   exact (IsScalarTower.algebraMap_apply ℂ (MvPowerSeries Unit ℂ)
     (FractionRing (MvPowerSeries Unit ℂ)) z).symm
 

@@ -17,8 +17,8 @@ variable {α Ω : Type} [Finite α] [Field Ω] [Algebra ℂ Ω]
 theorem marked_pencil_time (hq : q (MvPowerSeries.X none) = MvPowerSeries.X ()) :
     ((IsScalarTower.toAlgHom ℂ (FractionRing (MvPowerSeries Unit ℂ)) Ω).comp (IsScalarTower.toAlgHom ℂ (MvPowerSeries Unit ℂ) (FractionRing (MvPowerSeries Unit ℂ)))) (q (MvPowerSeries.X none)) = algebraMap (FractionRing (MvPowerSeries Unit ℂ)) Ω (transverse_series α (MvPowerSeries.X none)) := by
   rw [hq]
-  simp only [transverse_series, RingHom.comp_apply, AlgHom.toRingHom_eq_coe,
-    AlgHom.coe_toRingHom, centered_subst_X, Option.elim_none]
+  simp only [transverse_series, RingHom.comp_apply, AlgHom.coe_toRingHom,
+    centered_subst_X, Option.elim_none]
   rfl
 
 end BMSZ.Theory.LeviExtension.CompactBase

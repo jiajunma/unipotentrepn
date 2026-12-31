@@ -47,7 +47,7 @@ theorem rank_shift (h : B.Alternates) (p : B.Axes → Prop) (n : ℕ) :
     rw [Matrix.one_apply,Matrix.submatrix_apply,restrictInput,Matrix.of_apply,
       ite_eq_left (Finset.mem_filter.mp j.property).2.2,hf]
     simp only [Subtype.val_inj,eq_comm]
-  have ht := (B.restrictInput (B.shift^n) p).rank_submatrix_le f
+  have ht := (B.restrictInput (B.shift^n) p).rank_submatrix_le_of_finite_width f
     (Subtype.val : ↥(B.live p n) → B.Axes)
   rwa [e,Matrix.rank_one,Fintype.card_coe] at ht
 

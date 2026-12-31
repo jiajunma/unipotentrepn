@@ -4,7 +4,7 @@ The eight files below are adapted from [OpenAI's Lean library for the Saxl probl
 at commit `25d68c071b4859f800ddbe07a3d51f37830104d2`. They retain
 the upstream namespace `OAI.Saxl` and the [Apache 2.0 license](LICENSE).
 The original version targets Lean 4.34.1. This selection builds on
-4.37.1 with explicit mathlib imports and the updated lemma for
+[4.38.0-rc2](../../lean-toolchain) with explicit Mathlib imports and the updated lemma for
 evaluating a product of endomorphisms.
 
 | File | Upstream sources and scope |

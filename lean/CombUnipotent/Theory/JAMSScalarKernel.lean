@@ -18,7 +18,7 @@ theorem neutral_sum (xs : DualPart) :
   have hneg : ∀ s : Multiset ℤ, (s.map Neg.neg).sum = -s.sum := by
     intro s
     induction s using Multiset.induction_on with
-    | empty => simp
+    | zero => simp
     | cons a s ih => simp [ih, add_comm]
   have h := hneg (UnitaryLift.parameter xs)
   rw [UnitaryLift.dual_parameter xs] at h
