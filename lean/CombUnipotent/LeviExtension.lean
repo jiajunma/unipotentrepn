@@ -1365,3 +1365,4 @@ import CombUnipotent.LeviExtension.PencilSectionValue
 import CombUnipotent.LeviExtension.PencilSectionPoint
 import CombUnipotent.LeviExtension.PencilSectionOpen
 import CombUnipotent.LeviExtension.PencilSectionIdentification
+import CombUnipotent.LeviExtension.PencilSectionLift
