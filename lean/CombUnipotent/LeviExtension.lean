@@ -1730,3 +1730,6 @@ import CombUnipotent.LeviExtension.PencilColumnClosed
 import CombUnipotent.LeviExtension.PencilColumnKernel
 import CombUnipotent.LeviExtension.PencilColumnRank
 import CombUnipotent.LeviExtension.PencilColumnNormalized
+import CombUnipotent.LeviExtension.PencilColumnLeft
+import CombUnipotent.LeviExtension.PencilColumnEmbedding
+import CombUnipotent.LeviExtension.PencilColumnInverse
