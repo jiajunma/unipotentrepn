@@ -1,0 +1,65 @@
+{
+  "id": "SoergelAdjoint",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/hecke.md §H4",
+  "statement": "Word forms are perfect, j and m are adjoints, and multiplication by a linear form satisfies (L). Reversal carries each orthogonal summand to an orthogonal summand with graph forms (R) and preserves adjunction. The top graph normalization is independent of the reduced expression.",
+  "stmt_deps": [
+    "SoergelFlag"
+  ],
+  "proof_deps": [
+    "SoergelHom",
+    "SoergelGraphFlag",
+    "HeckeMultiplication"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/hecke.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Based on B. Elias and G. Williamson, The Hodge theory of Soergel bimodules, https://arxiv.org/abs/1212.0791. Written proof in the project with a direct induction on the single map to shorter modules.",
+  "proof": [
+    {
+      "text": "An invariant form is a homogeneous degree-zero right\n$R$-bilinear pairing for which the left polynomials\nare self-adjoint. Use symmetric perfect forms. On the\nunit use multiplication and on $B_s$ take\n$$\n             (a\\otimes b,c\\otimes d)=b\\partial_s(ac)d .\n$$\nOn a tensor product use\n$(u\\otimes w,u'\\otimes w')=(w,(u,u')w')$.\nThe stated properties are immediate in the two-element\ndual bases of H3 and by iterating dual bases on tensors.\nIn particular tensoring maps tensors their adjoints.\nThe two maps $j,m$ are adjoint by the same two-element\npairing. Reduction on the right at zero thus gives\nordinary nondegenerate real forms pairing opposite\ndegrees. For any linear $\\lambda$ one has on $B_s$\n$$\n        \\lambda_{\\rm left}-(s\\lambda)_{\\rm right}\n                      =\\lambda(\\alpha_s^\\vee) j m             \\tag{L}\n$$\nby evaluating on $1\\otimes1$ and extending on both\nsides. Exchanging the two outside variables gives\nthe reverse formula. Left multiplication on an object\nwill be denoted by $L_\\lambda$ and right multiplication\nby $R_\\lambda$.",
+      "uses": [
+        "SoergelHom",
+        "SoergelGraphFlag",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is a check for reversing a tensor word with its\nform. It also fixes the sign in the polynomial calculation\nbelow. After generic splitting write the right form as\nthe orthogonal sum of its restrictions $q_x$ to the\ngraphs, using right coordinates. Orthogonality follows\nby moving a linear polynomial with distinct eigenvalues.\nThe corresponding left-valued form on the reversed\nword is given on graph $x$ by\n$$\n                         (-1)^{\\ell(x)} x(q_x).               \\tag{R}\n$$\nTo verify it, a single factor has generic traces\n$1/\\alpha_s,-1/\\alpha_s$ in right coordinates by\nthe formula for $\\partial_s$. In left coordinates\nthe same two coefficients occur. Formula (R) holds\nbecause $s\\alpha_s=-\\alpha_s$. For a tensor of two\ngraphs $x,y$, the right value on a pair of simple\ntensors is $y^{-1}(q_x)q_y$ and the left value is\n$q_x^{\\rm left}\\,x(q_y^{\\rm left})$. Multiplication\nof signs proves the formula for $xy$ and sums give\nit on a word. Thus a bimodule map and its adjoint\nremain adjoint after reversal. In particular the\nreversed form on any orthogonal summand of a word\nis integral and perfect. The same computation applies\nto orthogonal sums and scalar changes.",
+      "uses": [
+        "SoergelHom",
+        "SoergelGraphFlag",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a reduced word for $x$ the generic top graph is\na line. Left projection identifies it by ordinary\nmultiplication with the successive prefixes acting\non the factors, sending the all-ones tensor to one.\nIts left form in these coordinates has coefficient\n$$\n              \\frac{(-1)^{\\ell(x)}}\n                          {\\prod_{\\gamma>0,\\,x^{-1}\\gamma<0}\\gamma}.\n$$\nIndeed use the left coefficient of the reflected\ngraph in each factor and the rule above. The prefix\nroots are exactly the separating mirrors, each crossed\nonce with the positive orientation. This proves that\nthe normalization on the top graph agrees among all\nreduced expressions. On a summand containing that\ngraph the entire line is retained.",
+      "uses": [
+        "SoergelHom",
+        "SoergelGraphFlag",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

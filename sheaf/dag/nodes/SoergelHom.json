@@ -1,0 +1,61 @@
+{
+  "id": "SoergelHom",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/hecke.md §H3",
+  "statement": "A word target and an upper-flag source have graded free right bimodule Hom with generator polynomial (F). Reduction injects the reduced Hom into the left module maps, in particular on single graph supports. The formula persists for the constructed summands.",
+  "stmt_deps": [
+    "SoergelFlag"
+  ],
+  "proof_deps": [
+    "HeckeMultiplication",
+    "SoergelGraphFlag"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/hecke.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Based on B. Elias and G. Williamson, The Hodge theory of Soergel bimodules, https://arxiv.org/abs/1212.0791. Written proof in the project with a direct induction on the single map to shorter modules.",
+  "proof": [
+    {
+      "text": "On $B_s$ use the bimodule maps of degree one\n$$\n      m(a\\otimes b)=ab,\\qquad\n      j(1)=(\\alpha_s\\otimes1+1\\otimes\\alpha_s)/2 .\n$$\nPut $\\partial_s(f)=(f-sf)/\\alpha_s$.\nTensoring by $B_s$ is its own adjoint in each position,\nwith maps of degree zero\n$$\n  1\\longmapsto(\\alpha_s\\otimes1\\otimes1+\n                       1\\otimes1\\otimes\\alpha_s)/2,\\qquad\n  a\\otimes b\\otimes c\\longmapsto a\\partial_s(b)c .\n$$\nThe two composition identities are the expansions in\nthe basis $1,\\alpha_s/2$ with dual basis\n$\\alpha_s/2,1$ for $\\partial_s$. The maps commute with\nboth outside actions because $\\partial_s$ is linear\nover the invariants and the element defining the first\nmap has equal outside actions, checked on\n$\\alpha_s$ and the invariants.",
+      "uses": [
+        "HeckeMultiplication",
+        "SoergelGraphFlag"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $D$ have an upper flag of the kind just considered,\nand $B$ be a tensor word. Then the space of all graded\nbimodule maps is free on the right with generating\npolynomial\n$$\n  \\sum_i v^i\\#\\{\\text{generators in degree }i\\}\n                =(\\operatorname{ch}_\\Delta D,\n                              \\operatorname{ch}_\\nabla B).    \\tag{F}\n$$\nMove the **leftmost** factors of $B$ one at a time\nonto $D$ by adjunction. The right module structure is\nunchanged. H1–H2 transfer the same factors in the\npairing. At the unit target every map factors through\nthe last, identity-graph quotient since distinct generic\ngraphs admit no maps. This quotient is free with\nthe indicated shifts, and maps from $R(j)$ to $R$\nare generated in degree $j$. This proves (F).\nIt proves more: after reduction on the right modulo\npositive polynomials, these maps modulo the same ideal\ninject into left module maps between the reduced objects.\nIndeed at the last step the projection to the free\nidentity quotient stays surjective, and each adjunction\nremains an adjunction for left modules after right\nreduction by the same composition identities. In\nparticular the inclusion of the single graph support\n$\\Gamma_x B$ into $B$ is injective on right reduction:\ntake $D=R_x$ and evaluate at one. Here $\\Gamma_x$\nmeans support **only** at $x$. Both freeness and this\ninjection persist on direct summands.",
+      "uses": [
+        "HeckeMultiplication",
+        "SoergelGraphFlag"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the rest of the proof call a module constructed\nif obtained by finite sums, shifts and tensor products\nof words and subtraction of known direct summands,\nthat is, taking an actual complementary summand when\nthe other terms have already been accounted for.\nFor such a target (F) follows by additivity, including\nthe shifts according to H2. To justify tensor products\nin this statement, expand the expression for each factor\nadditively and use distributivity. Equivalently its class\nfor split sums is an integral Laurent combination of\nword classes, and (F) and the character calculations\nare additive on those classes. The characters on a\nword agree and are the products of the $C_s$. In\ngeneral they are exchanged by bar, since a shift\nmultiplies them by opposite powers and bar fixes $C_s$.\nProducts have the corresponding product characters.\nThis argument will not infer the character of an\narbitrary idempotent from its underlying word.",
+      "uses": [
+        "HeckeMultiplication",
+        "SoergelGraphFlag"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

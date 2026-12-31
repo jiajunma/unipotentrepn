@@ -1,0 +1,84 @@
+{
+  "id": "SoergelLastLetter",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/lefschetz.md §H6",
+  "statement": "For an established summand B_x with the H6 data, the reduced B_x B_s has the sign rule for large t. If it is a descent and B_x has been constructed also from the corresponding ascent, (D) holds, the first summand is isotropic, multiplication identifies it with B_x(1), and the sign rule holds for t positive.",
+  "stmt_deps": [
+    "SoergelSignRule"
+  ],
+  "proof_deps": [
+    "LefschetzSigns",
+    "SoergelHom",
+    "SoergelAdjoint",
+    "SoergelGraphFlag",
+    "HeckeMultiplication"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/lefschetz.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Based on B. Elias and G. Williamson, The Hodge theory of Soergel bimodules, https://arxiv.org/abs/1212.0791. Written proof in the project with a direct induction on the single map to shorter modules.",
+  "proof": [
+    {
+      "text": "We shall construct for each $x$ a real summand $B_x$\nof a reduced word, with both characters $C_x$. The\nnotations $B_s$ and $B_1=R$ have their previous meanings.\nThe form is the orthogonal summand form, with the\nnormalization on the top graph of H4. The bottom in\ndegree $-\\ell(x)$ is one-dimensional and there is\nnothing below it. On $\\bar B_x$ require the sign rule\nof H5 for $L_\\rho$ with index $\\ell(x)$. In particular\nthe top degree is $\\ell(x)$ with dimension one. A sum\nof unshifted such modules of one parity will be called\npolarized with index $n$ if the copies of $B_z$ are\northogonal with forms positive multiples of their\ngiven forms times $(-1)^{(n-\\ell(z))/2}$.\nIt then has the sign rule of index $n$ after reduction.\nConversely, on an unshifted sum a perfect invariant\nform giving that sign rule on reduction has such an\northogonal presentation. By (F) the maps of degree zero\nbetween these modules are scalars on each type and zero\nbetween different types. Thus diagonalize the ordinary\nsymmetric forms on the multiplicity spaces and check\neach sign on its bottom primitive vector. Here (F)\napplies to the constructed summands as in H3. It also\nexcludes negative degree maps between them, by the\ntriangular formula for $C_x$ and the dot product of H1.",
+      "uses": [
+        "LefschetzSigns",
+        "SoergelHom",
+        "SoergelAdjoint",
+        "SoergelGraphFlag",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In addition construct, for any linear $\\lambda$ with\n$\\lambda(\\gamma^\\vee)>0$ on\n$I_x=\\{\\gamma>0:x^{-1}\\gamma<0\\}$, a bimodule map of\ndegree one\n$$\n D_x:B_x\\longrightarrow F_x,\\qquad\n D_x^*D_x=L_\\lambda-R_{x^{-1}\\lambda},                        \\tag{A}\n$$\nwhere $F_x$ is polarized with index $\\ell(x)-1$\nand only uses $B_z$ for $z<x$. Require that on right\nreduction the kernel be confined to degree $\\ell(x)$.\nFor the unit the zero map to zero suffices. Throughout,\n$*$ on maps denotes the adjoint of H4.",
+      "uses": [
+        "LefschetzSigns",
+        "SoergelHom",
+        "SoergelAdjoint",
+        "SoergelGraphFlag",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the step put $E=B_x B_s$, writing juxtaposition\nfor tensor over $R$. Consider on $\\bar E$\n$$\n                L(t)=L_\\rho+t\\,(B_x\\rho B_s),\\qquad t\\ge0,\n$$\nwhere the second term multiplies in the gap. For\n$t$ sufficiently large the sign rule holds with\nindex $\\ell(x)+1$. Indeed lift a homogeneous right\nbasis of $\\bar B_x$ to $B_x$. The two sets $u\\otimes\n(1\\otimes1)$ and $u\\otimes j(1)$ form a basis on\nreduction, in degrees respectively one lower and\none higher. In these coordinates the matrix of $L(t)$\nhas diagonal $L_\\rho,L_\\rho$, top right zero and lower\nleft $P+t\\,\\rho(\\alpha_s^\\vee)\\operatorname{id}$,\nfor a fixed degree-prescribed correction $P$. This\nfollows by moving a polynomial through the last\nletter by (L). The lower subspace pairs to zero with\nitself since $j^*j$ is multiplication by $\\alpha_s$.\nThe cross pairing is the original reduced form since\n$m(1\\otimes1)=1$. Rescale the two bases by\n$t^{-1/2}$ and $t^{1/2}$ respectively. The limiting\nform and operator are the tensor with a two-place\nstring, cross pairing one and raising coefficient\n$\\rho(\\alpha_s^\\vee)>0$. The claim follows from H5\nand openness of the isomorphisms.",
+      "uses": [
+        "LefschetzSigns",
+        "SoergelHom",
+        "SoergelAdjoint",
+        "SoergelGraphFlag",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a descent $xs<x$, we use also the following\nconsequence of having constructed $B_x$ from a word\nending in $s$. It is a summand of $B_{xs}B_s$,\na sum of unshifted modules by the ascent construction\nbelow. Thus $B_x=M\\otimes_{R^s}R$ for a graded\n$(R,R^s)$-bimodule $M$, absorbing the shift. To see\nthis, endomorphisms of the extension of $B_{xs}(1)$\nfrom the right invariant ring are the extension of\nthe endomorphisms over that ring. This follows by\nadjunction and the right basis $1,\\alpha_s/2$. In\ndegree zero the component with $\\alpha_s/2$ would\nuse a negative endomorphism, impossible by (F) on\nthe unshifted sum. Thus the idempotent comes from\ndownstairs. It follows that\n$$\n                    B_xB_s=B_x(1)\\oplus B_x(-1)               \\tag{D}\n$$\nby expanding the middle $R$ in that basis. The\nlast-letter multiplication $m$ is the identity from\nthe first summand to $B_x(1)$ in shifted notation.\nAfter right reduction $L(t)$ is now exactly the\ntwo-string matrix above with $P=0$. The diagonal\ninvariant part of the middle $\\rho$ and the term\ninvolving $\\alpha_s^2$ vanish at zero. For $t>0$\nH5 gives the isomorphisms by the tensor strings,\nand the sign rule follows throughout $t>0$ by\ncontinuity from the limit. In (D) the first summand\nis isotropic for the invariant form even before\nreduction, since its pairing with itself would\ngive a map $B_x(1)\\to B_x(-1)$ of degree zero,\nexcluded by the negative-degree bound.",
+      "uses": [
+        "LefschetzSigns",
+        "SoergelHom",
+        "SoergelAdjoint",
+        "SoergelGraphFlag",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

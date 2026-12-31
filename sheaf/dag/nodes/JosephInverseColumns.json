@@ -1,0 +1,46 @@
+{
+  "id": "JosephInverseColumns",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/lefschetz.md §H11",
+  "statement": "Writing b for longest in H and ε for sign on group elements, one has c_u=(−1)^ℓ(u) ε(b T_{bu}) for every integral u.",
+  "stmt_deps": [
+    "JosephMovingProjective",
+    "HeckeNormalization"
+  ],
+  "proof_deps": [
+    "HeckeMultiplication",
+    "JosephGradedColumn"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 720,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/lefschetz.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct use of the longest coefficient on the dual bases in H11.",
+  "proof": [
+    {
+      "text": "Let $\\epsilon$ be the linear automorphism of the Hecke\nalgebra with $\\epsilon(H_s)=-H_s^{-1}$. It sends\n$H_z$ to $(-1)^{\\ell z}\\overline{H_z}$, as follows\neither from the inverse rule of H1 or by checking the\ntwo length cases directly. It commutes with bar.\nFor all $x,z$,\n$$\n [H_b](H_x H_z^{-1})=\\tau(H_z^{-1}H_b H_x)\n                    =\\tau(H_{z^{-1}b} H_x)=\\delta_{x,bz}.\n$$\nHere $b$ is longest, so $H_b=H_z H_{z^{-1}b}$.\nThe top coefficient of a bar-fixed element is fixed\nby $v\\leftrightarrow v^{-1}$ by triangularity.\nConsequently\n$$\n [H_b]\\big(C_y\\,\\epsilon(C_t^*)\\big)\n   =\\sum_z(-1)^{\\ell z} h_{bz,y} h_{z,t}\n   =(-1)^{\\ell t}\\delta_{y,bt}.\n$$\nIndeed the sum lies in $\\mathbf Z[v]$ so is constant,\nand its constant term uses both leading entries.\nSetting $v=1$ and taking $t=bu$ proves\n$$\n          c_u=\\sum_x(-1)^{\\ell u+\\ell x}h_{b x,b u}(1)x\n                  =(-1)^{\\ell u}\\epsilon(b\\,T_{bu}),          \\tag{I}\n$$\nsince its dot product with $T_y$ is $\\delta_{uy}$.\nNow $\\epsilon$ acts on group elements by the sign.",
+      "uses": [
+        "HeckeMultiplication",
+        "JosephGradedColumn"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

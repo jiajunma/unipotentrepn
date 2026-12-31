@@ -1,0 +1,59 @@
+{
+  "id": "SoergelAscent",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/lefschetz.md §H7",
+  "statement": "Given the inductive data through length m and established splittings up to that length, every ascent from length m has the sign rule of index m+1 on B_x B_s for L(t) and every t≥0.",
+  "stmt_deps": [
+    "SoergelSignRule"
+  ],
+  "proof_deps": [
+    "SoergelLastLetter",
+    "SoergelAdjoint",
+    "LefschetzSigns",
+    "HeckeMultiplication"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/lefschetz.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Based on B. Elias and G. Williamson, The Hodge theory of Soergel bimodules, https://arxiv.org/abs/1212.0791. Written proof in the project with a direct induction on the single map to shorter modules.",
+  "proof": [
+    {
+      "text": "Assume the data of H6 through length $m=\\ell(x)$,\nincluding the ascents used to construct these modules\nand their sign rules for all $t\\ge0$, and the descent\nstatements there. Suppose $xs>x$. Use (A) for\n$\\lambda=\\rho$ and form the degree one map on $E$\n$$\n d=\\left(D_x B_s,\\sqrt{\\gamma}\\,(B_x m_s)\\right)\n          :E\\to F_x B_s\\oplus B_x,\\qquad\n \\gamma=(x^{-1}\\rho)(\\alpha_s^\\vee)+t\\rho(\\alpha_s^\\vee).\n$$\nHere $m_s$ is multiplication on the last letter.\nThe constant is strictly positive since $x\\alpha_s>0$.\nBy H4 and (A),\n$$\n     d^*d=L_\\rho+t(B_x\\rho B_s)\n                          -R_{s x^{-1}\\rho+t s\\rho}.          \\tag{B}\n$$\nIndeed (L) with the linear form $x^{-1}\\rho+t\\rho$\nreplaces the right term from (A) by the two new\nterms. The last right multiplication is zero on\nreduction. The map intertwines $L(t)$ on reduction\nwith the analogous operator on the first target and\n$L_\\rho$ on the second, since the gap becomes a\nright multiplication on applying $m_s$.\n\nThe reduced map is injective below $m+1$.\nThe kernel of $m_s$ on a single letter is the twisted\ngraph $R_s(-1)$, generated in degree one by\n$(\\alpha_s\\otimes1-1\\otimes\\alpha_s)/2$.\nThe multiplication sequence splits on the right\nand on the left separately. Thus after tensoring\nand reducing on the right its kernel is precisely\n$\\bar B_x$ with degrees raised by one, since the\ntwist fixes the positive ideal. The first component\nof $d$ on this kernel is just the reduced $D_x$\ninto the analogous kernel for $F_x$. This proves\nthe claimed injectivity.",
+      "uses": [
+        "SoergelLastLetter",
+        "SoergelAdjoint",
+        "LefschetzSigns",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $t>0$ each summand of $F_x B_s$ has the sign\nrule of index $m$ by the previously constructed\nascents and the descent result of H6. Its scalar\nsign is exactly that required by the index of\n$F_x$. The last $B_x$ has the same rule. The\nweak test of H5 applied to (B) gives the Lefschetz\nisomorphisms.\n\nFor $t=0$ separate the downward summands $B_z$\nof $F_x$, those with $zs<z$. If $u$ in degree\n$-i<0$ satisfies $L(0)^iu=0$, the component of\n$du$ in $B_z(-1)$ of (D) is zero: it has underlying\ndegree $-i$ in $B_z$, and the left Lefschetz\nisomorphism there is known. The components in\n$B_z(1)$ are isotropic and stay there under the\nleft action. Thus in $(du,L(0)^{i-1}du)$ only the\nupward summands and $B_x$ contribute. They have\nthe common sign rule of index $m$, and these\ncomponents are primitive. By (B) the sum is zero,\nso all these components vanish. In particular\n$(B_xm_s)u=0$. But\n$$\n          (F_x m_s)(D_x B_s)=(D_x)(B_x m_s)\n$$\nin the evident tensor notation. On the only remaining\nsummands $B_z(1)$ multiplication is an isomorphism\nto its own copy by (D), so also those components\nvanish. This gives $du=0$ and hence $u=0$. We have\nproved the isomorphisms at zero as well. By H5 and\nthe large-$t$ calculation the sign rule holds for\nevery $t\\ge0$.",
+      "uses": [
+        "SoergelLastLetter",
+        "SoergelAdjoint",
+        "LefschetzSigns",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

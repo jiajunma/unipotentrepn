@@ -1,0 +1,49 @@
+{
+  "id": "LefschetzSigns",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/lefschetz.md §H5",
+  "statement": "The sign rule is inherited by orthogonal stable summands and persists along a continuous interval of Lefschetz isomorphisms. On tensors the sum operator gives the sign rule with the sum of the indices. The specified degree-one weak test implies the Lefschetz isomorphisms.",
+  "stmt_deps": [
+    "SoergelSignRule"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/lefschetz.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Based on B. Elias and G. Williamson, The Hodge theory of Soergel bimodules, https://arxiv.org/abs/1212.0791. Written proof in the project with a direct induction on the single map to shorter modules.",
+  "proof": [
+    {
+      "text": "A real graded finite space has a symmetric nondegenerate\nform pairing opposite degrees and a self-adjoint operator\n$L$ of degree two. Use one parity of degrees, that of $n$.\nThe Lefschetz isomorphisms are $L^i:V^{-i}\\to V^i$\nfor $i\\ge0$. The sign rule with index $n$ requires these\nisomorphisms and definiteness of\n$$\n        (u,L^i u')\\quad\\text{on}\\quad\n        \\ker(L^{i+1}:V^{-i}\\to V^{i+2})\n               \\quad\\text{of sign }(-1)^{(n-i)/2}\n$$\nfor $i\\equiv n\\bmod2$. The kernel is the primitive\nspace. An orthogonal direct summand stable under $L$\ninherits the rule with the same index, since the maps\nand kernels split. In a continuous one-parameter family\nof perfect forms and Lefschetz operators the rule persists\non any interval on which the isomorphisms persist.\nIndeed $V^{-i}$ is the orthogonal direct sum for this\ntest of the primitive space and $LV^{-i-2}$, since the\nlatter is nondegenerate by the next isomorphism and\nits orthogonal is exactly the kernel. Thus take the\ndifference of the two signatures, each locally constant\nby diagonalization and continuity. This decomposition\nalso splits $V$ into mutually orthogonal strings of\nprimitive vectors and their successive powers of $L$.\nTo see orthogonality for strings of different lengths,\nmove all powers to the shorter vector when degrees\nare opposite. For equal lengths diagonalize the primitive\nform. Completeness follows by the decomposition in\nnonpositive degrees and the isomorphisms.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "For later use the tensor product of two such spaces,\nwith the sum operator, has the rule with the sum\nindex. Reduce to strings of lengths $c,d$, with bases\n$e_j=L^je_0/j!$, $0\\le j\\le c$, and similarly on the\nsecond factor. On the first define the lowering\noperator $Fe_j=(c-j+1)e_{j-1}$, zero at $j=0$.\nThen $[L,F]$ is the grading and $F$ is adjoint to\n$L$ in the positive metric with squared norms\n$\\binom cj$. The original form pairs $e_j,e_{c-j}$\nby $\\binom cj(e_0,L^ce_0)/c!$. Use sums of the two\noperators on the tensor space. It decomposes into\nstrings by choosing a vector of lowest degree killed\nby $F$, and passing to the positive-metric orthogonal\ncomplement of its string. For weight $-i$ the identities\n$FL^j u=j(i-j+1)L^{j-1}u$ and the norm recurrence\nforce $i\\ge0$ and give exactly the powers through $i$.\nThus also the primitive spaces are the lowest vectors\nof these strings. The operator\n$w=\\exp L\\exp(-F)\\exp L$ sends $e_j$ to\n$(-1)^j e_{c-j}$, by multiplying the two by two\nunipotent matrices on the degree $c$ binary forms with\n$e_j=\\binom cj X^j Y^{c-j}$ and $L=X\\partial_Y$.\nIt acts diagonally on tensors and sends a lowest\nvector $u$ of weight $-i$ to $L^i u/i!$. On all tensors\nof that weight the form $(u,wu)$ is diagonal in the\nproduct basis with sign\n$(-1)^{(c+d-i)/2}$ times the two bottom signs. This\ngives exactly the asserted rule.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Here is the weak test. Suppose $d:V\\to U$ is a degree\none map intertwining the two operators and injective\nin negative degrees. Suppose $U$ satisfies the sign\nrule, and $(du,dv)_U=(u,cLv)_V$ with $c>0$.\nIf $L^i u=0$ in degree $-i<0$, then $du$ is primitive\nand its test against itself is\n$c(u,L^iu)=0$. Hence $du=0$, so $u=0$. Opposite\ndimensions agree by the form. This proves the\nisomorphisms for $V$. A zero auxiliary space and\ndegree zero cause no exception.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

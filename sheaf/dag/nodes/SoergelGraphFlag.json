@@ -1,0 +1,61 @@
+{
+  "id": "SoergelGraphFlag",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/hecke.md §H2",
+  "statement": "On the indicated generically split modules, ordered graph flags are independent of compatible linear extension, are inherited by graded summands and are preserved by simple tensor on either side with character action by C_s.",
+  "stmt_deps": [
+    "SoergelFlag"
+  ],
+  "proof_deps": [
+    "HeckeMultiplication",
+    "JosephIntegralCoset"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/hecke.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Based on B. Elias and G. Williamson, The Hodge theory of Soergel bimodules, https://arxiv.org/abs/1212.0791. Written proof in the project with a direct induction on the single map to shorter modules.",
+  "proof": [
+    {
+      "text": "Use $R$ over $\\mathbf R$ with linear forms of degree\ntwo and let $R_x$ be $R$ with ordinary left multiplication\nand right multiplication by $xf$. It is equally free on\nthe right. A shift $(j)$ lowers degrees by $j$. An upper\nflag is a filtration starting with the larger indices\nin H1, with successive quotients direct sums of shifts\nof $\\Delta_x=R_x(-\\ell(x))$. Its character is\n$\\sum h_x H_x$ counting a copy of $\\Delta_x(j)$ by $v^j$.\nA lower flag starts with smaller indices and counts\n$\\nabla_x(j)=R_x(\\ell(x)+j)$ by $v^{-j}$. A support\nsubmodule for a subset of graphs means the intersection\nwith the corresponding direct sum over the fraction\nfield. For the modules in use this is well defined:\nthey are free on either side and the generic right\naction splits as the distinct graph actions with\nmultiplicities. This holds on $R$, and on tensoring by\n$B_s=R\\otimes_{R^s}R(1)$ because a graph $x$ splits\ninto $x,xs$ generically by interpolation in the two\ndifferent linear values. It persists on summands.",
+      "uses": [
+        "HeckeMultiplication",
+        "JosephIntegralCoset"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "An ordered initial segment of a flag is its support\nsubmodule because the quotient is torsion free. The\nchoice of linear extension of the index order is\nimmaterial. To see this, in an extension between two\nincomparable graph indices $x,y$ choose left homogeneous\nlifts of the quotient generators. After subtracting\nthe expected right eigenvalue, their right multiplication\nby a linear $f$ has an off-diagonal matrix $A_f$ in\nthe submodule. Commutativity gives\n$$\n       (xf-yf)A_g=(xg-yg)A_f .\n$$\nTwo of the linear differences are independent. Otherwise\n$xy^{-1}$ would be a reflection, hence one of the\nroot reflections by chamber freeness at a generic point\nof its mirror, making the indices comparable. Coprimality\nin the displayed equation gives $A_f=(xf-yf)A$ with\none polynomial matrix for all $f$. Adjusting the lifts\nby the corresponding matrix splits the extension in\nthe given degrees. Thus these adjacent indices can be\nexchanged. Any two linear extensions are connected by\nsuch swaps, successively moving the desired first\nremaining element into place. The layer at $x$ can\ntherefore be read as the support at indices $\\ge x$\nmodulo those $>x$ in an upper flag, and analogously in\na lower flag. It is functorial. A graded summand inherits\nthe flag. Its multiplicity modules on each graph are\ngraded free, since a graded summand of finitely many\nfree shifts is free by lifting a homogeneous basis at\nthe origin, splitting, then applying boundedness below\nto the kernel modulo the positive ideal.",
+      "uses": [
+        "HeckeMultiplication",
+        "JosephIntegralCoset"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Both flags are preserved by tensoring on the right by\n$B_s$. Choose an order grouping each pair $x,xs$,\n$x<xs$, in consecutive positions. This is possible by\nmonotonicity of the shorter representative, then ordering\nthe two elements inside a pair. Inside this two-index\nsubquotient the actions of $R^s$ from the right are\nthe common left scalars given by $x$, first generically\nand hence integrally. Restriction on the right to\n$R^s$ thus splits the flag on this pair by any homogeneous\nleft splitting. Extend to $R$ on the right and shift\nby one. Each original graph copy now gives the two-graph\nmodule $R_x\\otimes_{R^s}R(1)$ with the same original\ngrading shift. In left coordinates it consists of pairs\nof values congruent modulo $x\\alpha_s$, with the shift\n$(1)$. Indeed $1,\\alpha_s/2$ form a basis of $R$ over\n$R^s$ by even and odd powers. Projection to either graph\nis surjective, and the kernel is the other graph times\nits linear equation of degree two. This gives either\ndesired order inside the pair. For the upper flag a\ncopy of $\\Delta_u$ gives the larger graph first, with\ngenerator in degree $\\ell(u)+1$, then the smaller in\ndegree $\\ell(u)-1$. For the lower flag the degrees are\n$1-\\ell(u),-1-\\ell(u)$ with the smaller graph first.\nThus for **either** character the result is multiplication\non the right by $C_s$ by H1. Interchanging sides gives\nleft multiplication by $C_s$ with the same proof.",
+      "uses": [
+        "HeckeMultiplication",
+        "JosephIntegralCoset"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

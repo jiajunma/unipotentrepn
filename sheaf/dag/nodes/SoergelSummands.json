@@ -1,0 +1,85 @@
+{
+  "id": "SoergelSummands",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/lefschetz.md §H9",
+  "statement": "Every word splits into shifts of B_x with both characters C_x, no negative maps between unshifted summands, only scalar degree-zero maps on equal labels and zero otherwise. The reduced B_x have the absolute sign rule, the ascent and descent descriptions of H6–H8 and the two factorizations (A),(A′) by maps to shorter modules.",
+  "stmt_deps": [
+    "SoergelSignRule"
+  ],
+  "proof_deps": [
+    "SoergelOrthogonalStep",
+    "SoergelAscent",
+    "SoergelLastLetter",
+    "LefschetzSigns",
+    "SoergelHom",
+    "SoergelAdjoint",
+    "SoergelGraphFlag",
+    "HeckeMultiplication"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/lefschetz.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Based on B. Elias and G. Williamson, The Hodge theory of Soergel bimodules, https://arxiv.org/abs/1212.0791. Written proof in the project with a direct induction on the single map to shorter modules.",
+  "proof": [
+    {
+      "text": "For $w=xs>x$ and $\\lambda$ positive on $I_w$ use\n(A) at $x$, since $I_w=I_x\\sqcup\\{x\\alpha_s\\}$.\nUse $d$ from H7 before reduction with $\\rho$ replaced\nby $\\lambda$ and $t=0$. It still has positive\n$\\gamma$, satisfies (B) with the new linear form\nand is injective on reduction below degree $\\ell(w)$\nby the same kernel proof. Restrict the source to\nthe orthogonal summand $B_w$. In a downward\n$B_z B_s$ of the target the projection of this\nmap onto $B_z(-1)$ is zero as a bimodule map.\nIndeed the original degree one gives degree zero\non the unshifted $B_z$, impossible for $z\\ne w$.\nThe remaining $B_z(1)$ is isotropic. Omit all the\ndownward terms. This does not change the adjoint\nsquare, even before reduction. It also preserves\nthe kernel bound on reduction by the commuting\nmultiplication square of H7. The remaining target\nis polarized with index $\\ell(w)-1$ by the ascent\nsplittings of H8 and the signs on $F_x$. All labels\nare strictly below $w$: for $z<x$, both $z,zs$\nare below $xs$ by H1 and length, and $x<xs$.\nThis gives (A) for $w$.",
+      "uses": [
+        "SoergelOrthogonalStep",
+        "SoergelAscent",
+        "SoergelLastLetter",
+        "LefschetzSigns",
+        "SoergelHom",
+        "SoergelAdjoint",
+        "SoergelGraphFlag",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Starting from $R$ and its zero map first do H7 and\nH8 for all ascents from the current length. Supply\nH9 for the resulting modules, then the descent case\nof H6 at this length, and repeat. This proves the\ninduction for the entire finite group. In particular\nno degree statement about an as yet unconstructed\nsummand enters (F) or the splitting. Reversing (A)\nusing H4 provides also a degree-one map on $B_x$\nwith adjoint square\n$$\n                       R_\\lambda-L_{x\\lambda}                \\tag{A'}\n$$\nfor $\\lambda$ positive on $I_{x^{-1}}$, with shorter\nindices and the same polarization of the target.\nOne can use isometries after the positive rescalings\nin H8. Both constructions may use prescribed nested\nreduced words, adding one letter at a time at the\nappropriate end.",
+      "uses": [
+        "SoergelOrthogonalStep",
+        "SoergelAscent",
+        "SoergelLastLetter",
+        "LefschetzSigns",
+        "SoergelHom",
+        "SoergelAdjoint",
+        "SoergelGraphFlag",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Every word now splits into shifts of the $B_x$\nby the ascents and descents. These are all the\nindecomposable graded summands up to shift. In fact\nendomorphisms of degree zero of a finite graded\nsum preserve the increasing filtration by the\ndegrees of its shifted generators in the following\nsense: a map $B_z(i)\\to B_y(j)$ of degree zero\nrequires $j\\ge i$, with equality only for equal\nlabels. Thus the strictly triangular part is\nnilpotent, and the diagonal blocks at each shift\nand label are ordinary matrices. An idempotent\nis conjugate to its diagonal part $p$ after this\nordering. For an idempotent $e$ with that diagonal,\n$ep+(1-e)(1-p)$ is congruent to one modulo the\nstrictly triangular ideal and intertwines them.\nThis proves the assertion by diagonalizing the\nordinary idempotents.",
+      "uses": [
+        "SoergelOrthogonalStep",
+        "SoergelAscent",
+        "SoergelLastLetter",
+        "LefschetzSigns",
+        "SoergelHom",
+        "SoergelAdjoint",
+        "SoergelGraphFlag",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "CountingProposition321",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/lefschetz.md §H11",
+  "statement": "Tensoring right types with integral sign reverses the two-sided preorder of C-3.20 in both directions. On the integral simple indices the cell map is D↦bD.",
+  "stmt_deps": [
+    "JosephIntegralBlock",
+    "HeckeNormalization"
+  ],
+  "proof_deps": [
+    "JosephInverseColumns",
+    "JosephGradedColumn",
+    "JosephWeylSelfDual",
+    "JosephIntegralCells",
+    "CountingDoubleOrder",
+    "CountingCellPaths",
+    "HeckeMultiplication"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 720,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/lefschetz.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=23"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct order comparison by dual bases and the sign involution in H11.",
+  "proof": [
+    {
+      "text": "Inside $\\mathbf C H$ draw the basal edges for $c$\nand for $T$ with the two multiplication actions.\nIn the dual bases a group matrix is inverse transpose\nsince the dot product is invariant. Thus the $T$\narrows reverse the $c$ arrows, with the same index\nsets for the strongly connected components. The\ncorresponding quotient spaces have dual actions:\nin the matrices retain the rows and columns of the\ncomponent. This gives the correct matrices since\nevery path leaving the component in its principal\nspan stays out, also when taking an inverse group\nelement. Hence the right types on the same index\nset are dual, which is the same list by I5.\nOn the other hand (I) takes the $T$ basis to the\n$c$ basis by left multiplication of the indices\nby $b$ and individual nonzero scalars, while twisting\nby sign and conjugating the left action by $b$.\nConsequently $D\\mapsto bD$ reverses the reachability\norder on the $c$ double cells and takes the right\ntypes exactly to their sign twists. This is an\ninvolution since $b^2=1$. Passing to the ambient\ngroup preserves the principal-span inclusions by\nL9, so in the notation of C-3.20\n$$\n        S\\le_{LR} T\\quad\\Longleftrightarrow\\quad\n        T\\otimes\\mathrm{sgn}\\le_{LR}S\\otimes\\mathrm{sgn}.\n$$\nThis proves C-3.21 with the integral sign, for products\nand the trivial system as well. All orders can equally\nbe read from the graded $C$ basis with the indicated\nsign convention. Indeed $C_s$ multiplication has the\nsame off-diagonal edges on specialization by (H),\nand the simple factors generate.",
+      "uses": [
+        "JosephInverseColumns",
+        "JosephGradedColumn",
+        "JosephWeylSelfDual",
+        "JosephIntegralCells",
+        "CountingDoubleOrder",
+        "CountingCellPaths",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}
