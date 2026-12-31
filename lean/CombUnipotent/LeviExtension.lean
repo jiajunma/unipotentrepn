@@ -1898,3 +1898,6 @@ import CombUnipotent.LeviExtension.PencilInducedTarget
 import CombUnipotent.LeviExtension.PencilInducedSum
 import CombUnipotent.LeviExtension.PencilInducedImage
 import CombUnipotent.LeviExtension.PencilInducedRank
+import CombUnipotent.LeviExtension.PencilInducedModel
+import CombUnipotent.LeviExtension.PencilInducedInverse
+import CombUnipotent.LeviExtension.PencilInducedProjection
