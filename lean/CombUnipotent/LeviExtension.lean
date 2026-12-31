@@ -1419,3 +1419,7 @@ import CombUnipotent.LeviExtension.WindowSeriesProjection
 import CombUnipotent.LeviExtension.WindowSeriesSection
 import CombUnipotent.LeviExtension.WindowSeriesSum
 import CombUnipotent.LeviExtension.WindowSeriesSplitting
+import CombUnipotent.LeviExtension.WindowSeriesInclusion
+import CombUnipotent.LeviExtension.WindowSeriesQuotient
+import CombUnipotent.LeviExtension.WindowSeriesFormula
+import CombUnipotent.LeviExtension.WindowSeriesTrace

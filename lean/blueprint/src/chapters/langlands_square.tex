@@ -221,3 +221,14 @@ projections and the trace comparison on the specified standard modules.
   \leanok
   Let $0\to U\xrightarrow{i}V\xrightarrow{q}W\to0$ be an exact sequence of complex vector spaces. Choose a linear retraction $p$ of $i$ and a linear section $s$ of $q$. Since $qi=0$, the map $r=p(1-sq)$ is still a retraction. For every $v$ the vector $v-sqv$ belongs to $\ker q=\operatorname{im}i$, on which $ip$ is the identity. Hence $ir+sq=1$. No equivariance of either splitting is required.
 \end{proof}
+
+\begin{lemma}[Trace in an exact sequence]
+  \label{lem:levi_window_series_trace}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.window_series_inclusion, BMSZ.Theory.LeviExtension.CompactBase.window_series_quotient, BMSZ.Theory.LeviExtension.CompactBase.window_series_formula, BMSZ.Theory.LeviExtension.CompactBase.window_series_trace}
+  \leanok
+  Let $0\to U\to V\to W\to0$ be a short exact sequence of finite dimensional complex spaces with compatible operators $f,g,k$. Then $\operatorname{tr}(g)=\operatorname{tr}(f)+\operatorname{tr}(k)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Suppose the maps $f,g,k$ of the three finite dimensional spaces satisfy $gi=if$ and $qg=kq$. Write $1=ip+sq$ with $pi=1$ and $qs=1$ using compatible splittings. Then $g=ipg+sqg$. Cyclicity of the trace between different spaces gives $\operatorname{tr}(ipg)=\operatorname{tr}(pgi)=\operatorname{tr}(f)$ and $\operatorname{tr}(sqg)=\operatorname{tr}(qgs)=\operatorname{tr}(k)$. Add the two equalities. This includes a zero subspace or quotient.
+\end{proof}
