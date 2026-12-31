@@ -2361,6 +2361,44 @@ kind, statement specification, projection owner, type hash and axioms.
 | K844B | 43c01179c7 | 24 | 24 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931208, record check 4931255. |
 | K844C | 43c01179c7 | 24 | 24 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931212, record check 4931255. |
 | K844D | 43c01179c7 | 22 | 22 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931217, record check 4931255. |
+| K845A | c89b0079a7 | 31 | 36 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931384, record check 4931419. |
+| K845B | c89b0079a7 | 48 | 48 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931387, record check 4931419. |
+| K845C | c89b0079a7 | 49 | 51 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931390, record check 4931419. |
+| K845D | c89b0079a7 | 49 | 51 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931395, record check 4931419. |
+
+K845A through K845D cover the [signed chart and induction matrix](https://github.com/jiajunma/unipotentrepn/issues/841)
+at `c89b0079a75033b6dee059afec8eb4ea44064e5b`. Job 4931296 built and audited the root. Job 4931382
+checked the same Lean sources with the revised blueprint. The audit counted
+161,781 declarations, including 119,035 theorems in 16,255 modules. Reader
+checked 64,658 distinct names in 725 chapters. Job 4931417 checked the
+library export. Job 4931422 checked the written routes, tools and links.
+All four fresh replays matched the project and used only the allowed
+axioms. This batch has no separate statement specifications.
+
+* K845A compares the Witt frame with the original unitary signature and
+  transports bases on global special layers to the signed coefficient rule
+  in the specified good range of A-9.5. The comparison to the actual
+  induced pair and existence of the indicated bases remain open.
+* K845B descends a generalized central character and the compact scalars
+  through actual simultaneous filtrations. The geometric classification
+  uses a unique maximal ideal, the ambient PBW bound, a finite real label
+  family, additive detecting ranks with the specified indicator formula,
+  invariance on simple pairs and the wall count.
+* K845C proves the multiplicity matrix criterion for overlapping columns.
+  Independence and the sector count imply spanning. Shared constituents
+  must have equal column supports, and the nonnegative integral ranks
+  must detect each simple and give nonempty columns bounded by one.
+* K845D treats disjoint supports and passes to intrinsic columns, retaining
+  the full compact action. The hypotheses of these criteria still have
+  to be proved on the actual inductions. The written trace argument also
+  tracks the two flag components when the last good plane is retained.
+* Job 4931427 matched all 173 Kimi proofs, with one elaboration edit in
+  `chart_layer_signed` splitting the same application into two local steps.
+  The chart statements use explicit scalar instances and a named basis
+  condition. Kimi supplied 105 ordinary statements and Codex supplied
+  68 selected statements. The corrected `column_index` statement has a
+  separate proof goal from the rejected version. Both remain in the
+  role history.
 
 K844A through K844D cover the [unitary Levi, finite sectors and annihilator comparison](https://github.com/jiajunma/unipotentrepn/issues/841)
 at `43c01179c7809fd21b8acf55d54cd2bcfb93aa76`. Job 4931137 built and audited the root. Job 4931209
