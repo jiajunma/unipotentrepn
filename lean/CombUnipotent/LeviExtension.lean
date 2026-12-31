@@ -1759,3 +1759,6 @@ import CombUnipotent.LeviExtension.PencilColumnSource
 import CombUnipotent.LeviExtension.PencilColumnTarget
 import CombUnipotent.LeviExtension.PencilColumnTrace
 import CombUnipotent.LeviExtension.PencilColumnFormula
+import CombUnipotent.LeviExtension.PencilResidualTrace
+import CombUnipotent.LeviExtension.PencilResidualSeparation
+import CombUnipotent.LeviExtension.PencilResidualTangent
