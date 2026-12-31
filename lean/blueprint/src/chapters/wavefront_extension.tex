@@ -12408,3 +12408,14 @@ vacuum coordinate and its inverse.
   \leanok
   An ideal in the annihilator has zero product with the whole module. The usual tensor quotient identification therefore identifies extension of scalars to this quotient with the original module. A scalar with zero kernel keeps this property across any linear equivalence, including when the module itself is zero.
 \end{proof}
+
+\begin{lemma}[Preserve scalar regularity over a surjective ring map]
+  \label{lem:levi_parameter_descent_transfer}
+  \lean{BMSZ.Theory.LeviExtension.Effective.parameter_descent_surjective, BMSZ.Theory.LeviExtension.Effective.parameter_descent_tensor, BMSZ.Theory.LeviExtension.Effective.parameter_descent_transfer}
+  \leanok
+  If $A\to R$ is onto with kernel annihilating $M$, then $R\otimes_A M\simeq M$ over $A$. A scalar regular on $M$ remains regular on the tensor product.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a surjective algebra map its linear kernel is the underlying submodule of the ring kernel. Pass to the quotient by the kernel, tensor its linear isomorphism to the codomain with the given module, and use the annihilator to remove that quotient. Under the resulting linear equivalence multiplication by the image scalar becomes multiplication by the original scalar.
+\end{proof}
