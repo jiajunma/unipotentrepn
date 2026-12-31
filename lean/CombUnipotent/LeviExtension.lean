@@ -1300,3 +1300,9 @@ import CombUnipotent.LeviExtension.SignedPencilEntryMap
 import CombUnipotent.LeviExtension.SignedPencilAbsolute
 import CombUnipotent.LeviExtension.SignedPencilIdentification
 import CombUnipotent.LeviExtension.SignedPencilPoint
+import CombUnipotent.LeviExtension.GeometricFibreKernel
+import CombUnipotent.LeviExtension.GeometricFibreZero
+import CombUnipotent.LeviExtension.GeometricFibreContraction
+import CombUnipotent.LeviExtension.GeometricFibreIdeal
+import CombUnipotent.LeviExtension.GeometricFibrePrime
+import CombUnipotent.LeviExtension.GeometricFibreImage

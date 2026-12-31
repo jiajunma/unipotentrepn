@@ -10145,3 +10145,14 @@ vacuum coordinate and its inverse.
   \leanok
   Suppose $D$ reads the centred family $F-T$ at a tuple $x$ of coefficients in $S$. For a coefficient map $u:S\to R$, apply it to each rational reading. The reading of $1\otimes T$ is the image of $\ell(T)$, which is constant as a rational value. Add this to the changed reading. Since $\ell(F-T)+\ell(T)=\ell(F)$, the restored tensor is now a value of the absolute family at $ux$. At a local point any tensor with those readings agrees with it, by uniqueness and separation by the dual. If the tuple was obtained by the transverse substitution then applying $u$ preserves the images of all units, so the required local point is automatic.
 \end{proof}
+
+\begin{lemma}[A prime over the field kernel]
+  \label{lem:levi_geometric_fibre_image}
+  \lean{BMSZ.Theory.LeviExtension.Effective.geometric_fibre_kernel, BMSZ.Theory.LeviExtension.Effective.geometric_fibre_zero, BMSZ.Theory.LeviExtension.Effective.geometric_fibre_contraction, BMSZ.Theory.LeviExtension.Effective.geometric_fibre_ideal, BMSZ.Theory.LeviExtension.Effective.geometric_fibre_prime, BMSZ.Theory.LeviExtension.Effective.geometric_fibre_image}
+  \leanok
+  For a map $f:A\to B$ of complex algebras and a geometric point $x:A\to\Omega$, let $P=\ker x$. If every $a\notin P$ admits a complex point of $B$ killing $f(P)$ and nonzero on $f(a)$, there is a prime $Q$ of $B$ contracting to $P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $f:A\to B$ and $x:A\to\Omega$, let $P=\ker x$. Suppose each $a\notin P$ admits a complex point of $B$ annihilating $f(P)$ and nonzero on $f(a)$. A lift of a complex point vanishing on $P$ automatically kills $PB$, by the ideal extension-contraction adjunction. Thus $PB$ contracts to exactly $P$. The image of the multiplicative complement of $P$ avoids $PB$. A maximal ideal among those containing $PB$ and disjoint from that image is prime, since if two larger ideals both meet the image then their product also meets it. The contraction of this prime equals $P$ by the two inclusions. This applies even when the closed points form only a dense part of the supporting variety.
+\end{proof}
