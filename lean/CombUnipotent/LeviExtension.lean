@@ -1480,3 +1480,6 @@ import CombUnipotent.LeviExtension.WindowSampleBasis
 import CombUnipotent.LeviExtension.WindowKernelLinear
 import CombUnipotent.LeviExtension.WindowKernelEntry
 import CombUnipotent.LeviExtension.WindowKernelIdentity
+import CombUnipotent.LeviExtension.WindowTranslateContinuous
+import CombUnipotent.LeviExtension.WindowTranslateEntry
+import CombUnipotent.LeviExtension.WindowTranslateMean

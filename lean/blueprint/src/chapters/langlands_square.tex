@@ -375,3 +375,14 @@ projections and the trace comparison on the specified standard modules.
   \leanok
   For a left translation invariant space $W$ with sample points $a_i$ and reconstruction vectors $b_i$, set $F(f,t)=\sum_i f(ta_i)b_i(t^{-1})$. This is linear in $f$. If $f\in W$, sample its left translate by $t$ at $t^{-1}$ to see that $F(f,t)=f(1)$. Applying a normalized mean $M$ in the variable $t$ gives a linear functional $R$ on functions which restricts to evaluation at the identity on $W$.
 \end{proof}
+
+\begin{lemma}[Changing variables in a translated reading]
+  \label{lem:levi_window_translate_mean}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.window_translate_continuous, BMSZ.Theory.LeviExtension.CompactBase.window_translate_entry, BMSZ.Theory.LeviExtension.CompactBase.window_translate_mean}
+  \leanok
+  For continuous $f$ and $b_i$, the mean $M$ in the sampled reconstruction satisfies $R(t\mapsto f(gt))=M(t\mapsto\sum_i f(ta_i)b_i(t^{-1}g))$ if it is invariant under left translation of continuous functions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $f$ and the $b_i$ be continuous. For fixed $g$ the function $t\mapsto\sum_i f(ta_i)b_i(t^{-1}g)$ is continuous by continuity of multiplication and inversion. Its left translate by $g$ has value $\sum_i f(gta_i)b_i(t^{-1})$ at $t$. Invariance of the mean identifies its mean with $R$ evaluated on the left translate of $f$ by $g$.
+\end{proof}
