@@ -1707,3 +1707,6 @@ import CombUnipotent.LeviExtension.PencilWittLift
 import CombUnipotent.LeviExtension.PencilWittScaling
 import CombUnipotent.LeviExtension.PencilWittEquation
 import CombUnipotent.LeviExtension.PencilWittEvaluation
+import CombUnipotent.LeviExtension.PencilWittSource
+import CombUnipotent.LeviExtension.PencilWittTarget
+import CombUnipotent.LeviExtension.PencilWittMatrix
