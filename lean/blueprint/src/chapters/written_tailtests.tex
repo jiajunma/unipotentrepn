@@ -1,0 +1,439 @@
+\chapter{The two cuts in the proof of Theorem 2.1}
+\label{chap:written_tailtests}
+% Paper entries: A-2.1 A-3.16 A-4.12 A-4.13 A-5.2 A-10.9
+
+This chapter gives a short way of implementing the finite
+part of the induction in chapters 29, 32 and 33. We keep
+the steps of (3.16), the twists and the marked operations
+of (4.22). We first specify the parameters by their successive
+signatures and bits. These data suffice for the construction,
+its injectivity and the count for Theorem 2.1. At the end
+we compare them with corrected painting descent. In particular
+a long run of ties will never require the inference about
+tail signatures in the original Lemma 11.10.
+
+\section{Recursion on a fixed good list}
+
+Use the target groups of the last six rows of the table in
+chapter 8 and the dimensions of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#H2}{H2}. In an ordinary orthogonal
+row write $(P,Q)$ for the ordered signature. Before a possible
+final determinant let $\epsilon$ denote the exponent of the
+post-twist $\det_-^\epsilon$ on the compact group. Here
+$\det_-$ is the determinant of the negative orthogonal block.
+It extends to a unitary sign of the real group. Indeed polar
+decomposition identifies the component groups, and the
+determinants distinguish the components of each compact
+orthogonal factor, by reducing an oriented orthonormal basis
+by plane rotations. On a zero block the sign is one.
+To form a complete orthogonal parameter at the end one may
+multiply by the total determinant with exponent $e=0,1$,
+except on empty $D$, where only $e=0$ is used. An
+\emph{inner} orthogonal parameter always has $e=0$.
+The two tests below refer to this inner parameter.
+
+At fixed signature the positive dual rows are in decreasing
+order. Each nonempty step deletes the first row. Every
+signature one step down must have the prescribed size.
+The dual types alternate between $B,M$ or $D,C$ in the
+ordinary cases. An unmentioned twist has exponent zero.
+
+\begin{enumerate}
+\item Empty $D$ gives the trivial line and empty $M$ the
+genuine line. On empty $B$ take the trivial character at
+$(1,0)$ and the determinant at $(0,1)$ before the final bit.
+Regard this as $\epsilon=1$. In $B$ with a single positive
+row lift from empty $M$. Allow $\epsilon=1$ in every
+signature and $\epsilon=0$ also when $P,Q>0$.
+Set $t_+=[P>0]$, $t_-=[\epsilon=0]$ on these $B$ parameters.
+Here and below $[\,\cdot\,]$ is the truth value in $\{0,1\}$.
+On empty $D$ put both tests zero.
+
+\item In $C,M$ take an inner orthogonal parameter $\rho$
+one step down, with its ordered signature $(u,v)$.
+Write $x,y$ for the first two rows, using $y=0$ when
+absent. The input determinant exponent $\delta$ has the
+following choices.
+\[
+\begin{array}{c|c|c}
+  &\text{condition on }\rho&\delta\\ \hline
+ x>y,\ \rho\text{ on empty }D &\text{none}&0\\
+ x>y,\ \text{otherwise}&\text{none}&0,1\\
+ x=y>0 &t_+(\rho)=1&0
+\end{array}                                                    \tag{PT1}
+\]
+Thus even for a lone positive row of $M$ the orthogonal
+line has both choices. For a lone row of $C$ there is
+no choice, including the list $[1]$ of target size zero.
+A tie can never have empty orthogonal precursor.
+
+\item In $B,D$ with at least two rows $x,y$, use a
+symplectic or metaplectic parameter of size $2m$ for
+the tail, with inner orthogonal parameter $\rho$ at
+$(u,v)$. Put $z$ equal to the next row, or zero.
+Set
+\[
+ \begin{gathered}
+    a=P-2m+v,\quad b=Q-2m+u,\quad
+    \beta=[\,y=z>0\ \text{and}\ t_-(\rho)=0\,],\\
+    a\ge0,\qquad b\ge\beta,\qquad
+    \epsilon=1\ \text{always allowed in this range},\\
+    \epsilon=0\ \text{also allowed if }a>0,\ b>\beta,
+    \qquad t_+=[a>0],\qquad t_-=[\epsilon=0].
+ \end{gathered}                                                 \tag{PT2}
+\]
+Take no parameters outside the range. These rules
+are finite since the positive list shortens and the
+allowed dimensions bound both signature coordinates.
+In fact $2m-u-v=y-1$ and $a+b=x-y+2\ge2$ by the
+sizes of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#H2}{H2}.
+\end{enumerate}
+
+The recursive operations used with these parameters are
+as follows. Start with the indicated line. At a positive
+step apply the input twist, take the actual integral
+quotient of chapter 31, then apply the post-twist.
+Use the final determinant only at the end. On the
+predicted classes start with the corresponding marked
+line, apply the same twists to the fibres and use
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#M3}{M3} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#M4}{M4} in place of the integral. The next two
+sections are entirely about this finite prediction.
+
+\section{The signs before taking absolute values}
+
+At an orthogonal step write $(A,B)$ for the marked
+pair in length one. A sign is recorded only at
+positive multiplicity. We prove by induction that
+the cycle is nonempty, that its terms have distinct
+underlying signed diagrams, and that before the
+final determinant
+\[
+ \begin{aligned}
+       &A\ge0,\qquad A+|B|=c_1-c_2>0,\\
+       &(\exists A>0)\ \Longleftrightarrow\ t_+=1,\qquad
+        (\exists B>0)\ \Longleftrightarrow\ t_-=1 .
+ \end{aligned}                                                 \tag{PT3}
+\]
+The two existentials range over the terms separately.
+Use (PT3) only for $B$ or nonempty $D$. It says exactly
+when each of the two positive cuts can be made.
+A cut on a negative mark vanishes even when the
+absolute multiplicity would permit subtraction.
+Indeed the unused orthogonal line acts by reflection
+on that factor and one takes the trivial eigenspace
+as in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#M4}{M4}. The unsigned operation of (9.29) has
+a different domain.
+
+For the empty seeds the test follows from their
+indicated characters. For $B$ of positive depth
+one the single term is $(P,(-1)^\epsilon Q)$
+in length one, proving (PT3). For $C,M$ the
+strict alternative in (PT1) keeps every term,
+including after the input determinant. The balanced
+augmentation at length one is
+$((c_1-c_2)/2,(c_1-c_2)/2)$. At a positive tie
+$c_1=c_2$ and the complementary line must be cut.
+The first cut survives on at least one term by
+$t_+=1$. The second survives on some term precisely
+when $t_-=1$. Both yield valid diagrams. Removing
+one length-one chain shortens the input signature
+accordingly and leaves all longer rows unchanged.
+Lengthening the remaining chains by one gives a
+balanced total signature since the odd input lengths
+become even and the even input lengths occur with
+paired signs. The residual first column and prescribed
+sizes therefore agree with the target. The same
+argument gives the stated augmentation in the strict
+case. A twist on the target changes no absolute
+counts.
+
+Now take two steps to the orthogonal target in
+(PT2). Denote the cut on $\rho$ by $(i,j)$, either
+$(0,0)$ in a strict middle step or $(1,0),(0,1)$
+at a tie. The part of the intermediate diagram
+before lengthening has signature $(u-i,v-j)$.
+Each new head is exactly one added box, including
+the heads of the new one-chains. Thus the intermediate
+head counts are $(m-u+i,m-v+j)$. In the outer step
+one adds the opposite of each such head. The required
+length-one pair before and after twisting is
+\[
+    (a-j,b-i)\ \longmapsto\
+                (a-j,(-1)^\epsilon(b-i)).                   \tag{PT4}
+\]
+Take this contribution precisely for nonnegative
+counts before twisting. The old even paired counts
+give allowed signs on the enlarged chains by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#D1}{D1}
+and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#M3}{M3}. The total of the new pair is $c_1-c_2$,
+positive by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#H2}{H2}.
+
+Here are all boundary tests.
+\begin{itemize}
+\item In a strict middle step there is no subtraction.
+Thus the first coordinate is positive exactly when
+$a>0$. An allowed $\epsilon=0$ has $b>0$.
+\item At a tie with $t_-(\rho)=0$ the sole possible
+cut is $(1,0)$. It is available by (PT1).
+It needs $b\ge1$ and leaves $b-1$, positive for
+$\epsilon=0$ by (PT2).
+\item At a tie with $t_-(\rho)=1$ both cuts are
+available. If $b>0$ the first cut gives a term
+and retains $a$. If $b=0$ the second gives a term
+with $a-1>0$, since $a+b\ge2$. If $\epsilon=0$
+then $a,b>0$ and the second cut retains $b$.
+In particular at $a=b=1$ the two positive tests
+can be witnessed by different terms.
+\end{itemize}
+No term can have positive first coordinate for
+$a=0$, or positive second mark for $\epsilon=1$.
+This gives exactly (PT3), including both axes.
+
+To see distinctness in the induction, let $F$
+be an output and remove its length-one pair,
+shifting every higher pair down. The difference
+of the specified source signature and this new
+signature is the cut, since the shifted diagram
+is the source with just the cut boxes removed.
+Adding them back recovers the source signed
+diagram. By induction that diagram has just
+one term. At each step and fixed cut there is
+one output and its coefficient is one, by the
+line and reflection calculations of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#M1}{M1}--\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#M4}{M4}.
+This proves the assertions about distinct terms.
+In particular (PT3) proves nonvanishing of the
+prediction without a separate occurrence theorem.
+
+We record the normalization for recovering the
+\emph{marks}. In $C,M$ apply $T$ of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#M4}{M4} after
+augmentation with exponent $(u-v)/2,(u-v+1)/2$
+respectively, computed before the cut. In $D,B$
+apply $T$ before augmentation with exponent
+$(P-Q)/2,(P-Q+1)/2$ respectively. Indeed the
+determinant on the positive compact eigenspace
+of a chain of length $2j$ restricts to the $j$th
+power of the primitive determinant on either
+sign. The genuine normalization contributes its
+additional half power in $M$, giving $+1$ in the
+numerator after combining roots and using $T^2=1$.
+The two exponents on the intermediate diagram
+therefore sum to $(a-b)/2$ modulo two. Subtracting
+this expression leaves $u-v$ in $D$ and $u-v+1$
+in $B$, both even. The formula uses the original
+ordered source signature in both branches of a tie.
+
+\section{The precise recovery test}
+
+Suppose two constructed pairs for the same group
+and list are isomorphic. By chapter 32 they have
+the predicted classes. By \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#B6}{B6} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#M1}{M1} these
+give identical marked terms with multiplicities.
+We use the full stabilizer character on each orbit.
+An unsigned rank would lose the following test.
+
+For $B$ or nonempty $D$, the total determinant
+negates both coordinates of the marked first
+pair. If there is any $A>0$ before the twist,
+that reversal is impossible between two inner
+cycles by (PT3). If all $A=0$, then $t_+=0$,
+so $t_-=0$ by the ranges and $B<0$ on every
+term. A reversal cannot identify two such
+nonempty cycles either. This determines the
+final bit $e$. Cancel it. A term with positive
+second mark now exists exactly for $\epsilon=0$.
+This determines the post-twist even if the two
+tests require distinct terms. See also
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:det_cancel}{Proposition 11.12}.
+
+For $C,M$ delete the first pair on each term
+as in the distinctness argument. Forget the
+marks and compute the signature on what remains.
+In the strict case the sole result is $(u,v)$.
+In the tied case the set of results satisfies
+\[
+ \{(u-1,v)\}\ \subseteq\ \mathcal S\
+                \subseteq\ \{(u-1,v),(u,v-1)\}.               \tag{PT5}
+\]
+The first inclusion uses the required positive
+cut of (PT1), proved in (PT3). Thus adding one
+to the first coordinate at its minimum recovers
+the ordered pair, including when the set is a
+singleton. At a tie $\delta=0$. In the strict
+case undo the common $T$ and augmentation.
+This recovers the orthogonal class with its
+input determinant. The preceding test gives
+$\delta$, which is fixed at zero for empty $D$.
+This is the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:cm_recover}{recovery in Proposition 11.17(b)}.
+
+In an orthogonal target the smaller symplectic
+signature is fixed by size. We now have the
+same two groups and the same twists in both
+constructions. Cancel the outer characters.
+The nonzero polynomial maps of chapter 32 give
+the two occurrences with the same target, so the
+reverse direction of (JH1) identifies the two
+input pairs. Cancel the equal input characters
+and apply induction on the shorter list, with
+its final exponent zero. It recovers the entire
+earlier parameter. Equations (PT1)--(PT2)
+therefore recover the present one. At the empty
+seeds use the specified lines. This proves the
+injection of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#PG1}{PG1} without assuming that equality
+of cycles determines the full painting. The
+isomorphism of pairs is used a second time in
+(JH1), after extracting exactly these bits.
+For the passage from equality of geometric
+classes to the required data see also the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#cor:hom_label_recovery}{local fibre comparison}.
+
+\section{Why these ranges suffice for exhaustion}
+
+Use the upper bound argument of chapter 33 with
+these parameters. Its base cases can be checked
+directly. On a zero orbit of $B$ the allowed
+$\epsilon,e$ give all component characters,
+including on an axis and on the line. For
+$D$ with list $(x,1)$ the intermediate $C$
+has size zero with empty $D$ precursor. Then
+$a=P,b=Q,\beta=0$, giving the same conclusion.
+The zero cases in $C$ have one choice by (PT1).
+Use the empty rules for $D,M$.
+
+At positive size the geometric recovery of
+chapter 33 gives a smaller simple $T$. In a
+strict symplectic step take its final determinant
+bit as $\delta$. At a tie the positive-position
+test and the two-polarization argument there
+force the shorter final bit zero. When the
+rank sum is $n-1$ the unused positive line
+exhibits $t_+=1$ by (PT3). When it is $n$,
+the exclusion by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#GR5}{GR5} gives $\epsilon_\rho=0$,
+so $t_-=t_+=1$. In particular (GE4) reads
+\[
+   K_+=v,\qquad K_-\le
+     u-[\,\text{positive tie and }t_-(\rho)=0\,].
+\]
+This uses only the shorter orthogonal classification.
+For an orthogonal step take the counting parameter
+of its smaller symplectic $T$. The bound in (GE5)
+over that $T$ is attained in number by (PT2).
+Indeed there are no choices outside its range,
+two after adjoining $e$ on either permitted axis
+and four in the interior. The two axes cannot
+meet since $a+b\ge2$ and $\beta\le1$. This gives
+\[
+     2^{[a>0]+[b>\beta]}\qquad (a\ge0,\ b\ge\beta).
+                                                               \tag{PT6}
+\]
+Different counting parameters give disjoint sets
+by recording the whole precursor in (PT2).
+No identification of the counting injection
+with the constructed injection is needed.
+This closes the same simultaneous induction as
+(GE1) on these records.
+
+For $C^*,D^*$ a positive designated tie would
+give odd columns, hence no signed top point in
+the quaternionic slice. Otherwise all the steps
+have zero excess and all columns are even.
+Take the signed diagrams themselves as parameters.
+Deletion of the first column means deleting the
+one-chains and shortening all the other rows by
+one, retaining the bottom signs. The alternating
+and even multiplicity tests of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#D1}{D1} interchange
+as required between the two types. Explicitly
+the even-coordinate rule for the two signs at
+an odd length in $C^*$ becomes that at even
+length in $D^*$, and the equal-count rule becomes
+the equal-count rule at the opposite parity.
+The shortened signature is allowed by these
+same tests. Its size is the size of the next list
+by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#H2}{H2}. Thus \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#M3}{M3} restores the given diagram and
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#M2}{M2} supplies its line, starting at the empty
+space. There is only one possible output at each
+fixed signature. This proves occurrence on each
+signed top, and the orbit distinguishes the
+constructed classes. The codimension argument
+of chapter 33 proves exhaustion. This also
+handles the rank-zero $C^*$ list $[1]$.
+
+\section{Comparison with the corrected descent}
+
+For (PT1) use \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:cm_inverse}{the two one-step inverses}
+on the unselected shapes and
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:cm_primitive}{the primitive-pair test}. The choices
+in the selection of (3.8) are independent of the
+painting of those shapes. The first pair is primitive
+at strict inequality with even difference, including
+a positive even row followed by the missing row of
+size zero. The remaining selection shifts back one
+designated position. At a positive tie the inverse
+requires exactly that the orthogonal tail not end
+in $s$, equivalent to $t_+=1$ by the tail calculation
+below.
+
+At depth zero in $B$ the two labels are distinguished
+by signature. At depth one the type $B$ output
+has first pair $(P,(-1)^\epsilon Q)$ and has $t_+=1$
+exactly when $P>0$ by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#H4}{H4}. Its shape has only
+one column, so the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:fixed_form}{fixed-signature bijection} for no
+balanced designated pair gives all signed lines at
+this point exactly once after the final determinant.
+A final determinant bit is free here. At two positive
+coordinates the four lines require both choices of
+$\epsilon$. On an axis the two lines allow just one
+choice before the final bit. It must be $\epsilon=1$
+because a tail ending in $d$ requires both coordinates
+positive. These are the first rules above.
+
+For (PT2) apply \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:bd_map}{the two-step image}
+with the same orthogonal precursor. Keep the full
+intermediate selection. The tail is sorted and has
+no dots. The letters $r,s$ cost $(2,0),(0,2)$ and
+$c,d$ cost $(1,1)$ each, with the last two occurring
+at most once each. For prescribed $(a,b)$, require
+$d$ exactly when $\epsilon=0$. Parity of $a$ then
+specifies the presence of $c$. The remaining halves
+determine the numbers of $r,s$. This gives exactly
+one choice without $d$ on the two axes and one of
+each kind in the interior. The last letter is $s$
+exactly for $a=0$, and otherwise $d$ or one of
+$r,c$ according as $d$ occurs or not. At $y=z>0$
+an inner last letter in $\{r,c\}$ requires $s$ or
+$c$ in the new tail. This means $b\ge1$ without
+$d$ and $b\ge2$ with $d$. An inner $d$ imposes no
+further test. An inner $s$ is already excluded
+by (PT1). Thus the conditions and the two bits
+of information agree with (PT2) in all cases.
+
+In the type $D$ inverse the correction at
+$r_2=r_3>0$ requires the bottom $c$ in the second
+left column and \emph{all} letters of the first
+left column from that height through its bottom
+in $\{r,d\}$. Change the bottom of the corresponding
+first column after descent to $r$ and replace the
+boundary excess $r$ by $c$ in the sorted tail.
+To detect the change from the inner painting at the
+tie, the last first-column $r$ there must occur
+with no $s$ in the tail. Indeed without a change
+that $r$ in the second left column would need a left
+neighbour $s$ at a height beyond the right diagram.
+Restore the old $c$ and undo the replacement before
+sorting. In $B$ keep the extra boundary letter and
+both labels, as in
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:bd_inverse}{the corrected orthogonal inverse}.
+The inner painting and the tail used here are
+already available from descent. The proof of (PT5)
+does not try to read an orthogonal tail signature
+from an arbitrary marked cycle. Thus it needs no
+restriction on $r_5$ when $r_2=r_3>0$.
+
+For the starred types the comparison is exactly
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:qfull}{the signed diagram bijection} restricted
+by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#cor:qreal}{the prescribed real signature}.
+At empty $D^*$ the formal descent to $[1]$
+introduces no extra step in the construction.
+Consequently the finite operations here give the
+same records as the corrected recursion in all
+six good rows. For Theorem 2.1 the proof through
+(PT6) can use the records directly.
