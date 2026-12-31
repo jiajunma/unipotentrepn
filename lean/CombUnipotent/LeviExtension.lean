@@ -2020,3 +2020,6 @@ import CombUnipotent.LeviExtension.LatticeParameterInduction
 import CombUnipotent.LeviExtension.LatticeParameterUnit
 import CombUnipotent.LeviExtension.LatticeParameterModule
 import CombUnipotent.LeviExtension.LatticeParameterRegular
+import CombUnipotent.LeviExtension.LatticeParameterFinite
+import CombUnipotent.LeviExtension.LatticeParameterKernel
+import CombUnipotent.LeviExtension.LatticeParameterFormula
