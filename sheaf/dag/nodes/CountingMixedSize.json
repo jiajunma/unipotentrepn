@@ -1,0 +1,84 @@
+{
+  "id": "CountingMixedSize",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/mixed.md",
+  "statement": "At a relevant plane there are P_bP_g columns and exactly as many simple classes in the target packet. Outside the relevant range the packet is empty. The ordered scalar flags recover exactly the specified linear inputs.",
+  "stmt_deps": [
+    "CountingInducingData"
+  ],
+  "proof_deps": [
+    "MixedColumnIdentity",
+    "CountingLemma66",
+    "CountingProposition219",
+    "MixedRealFlag",
+    "CompactSectionAction",
+    "ACC1",
+    "CountingLemma92",
+    "CountingTheorem212",
+    "CountingCorollary87",
+    "CountingProposition86"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero.",
+    "issue": 783,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/mixed.md",
+      "lean/blueprint/papers/counting/linear.md",
+      "lean/blueprint/papers/counting/paintings.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/mixed.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Here first use the six groups of **Counting**. In particular\nin $B,D$ keep the whole determinant-one compact subgroup.\nSplit the dual rows into $g,b,b$ as in M2.\nWrite $b=(k_1,\\ldots,k_l)$ in decreasing order and $m=\\sum k_i$.\nIn the relevant case fix the stabilizer of the prescribed real\nplane of size $m$. Take the residual group on the hyperbolic\nquotient, subtracting $m$ from each ordered signature index\nin the paper's doubled units. Thus in $B$ an empty good dual\ndiagram leaves a line. Include both possibilities for which\nindex of this line is positive, at their respective signatures.\nAt zero metaplectic size the group is still the kernel.",
+      "uses": [
+        "MixedColumnIdentity",
+        "CountingLemma66"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By P12 the parabolic exists exactly\nunder the test of 2.19 and is unique up to conjugacy. This\nis also transitivity under the compact group on the indicated\nflags by the compact sections of N1. Its Levi acts on a\npaired decomposition by the chosen linear map, the residual\nisometry and the inverse adjoint. Hence for the special group\nthe residual isometry has determinant one. In the real and\nquaternionic rows use the linear group of size $m$ and $m/2$\nrespectively, the latter integral since all $k_i$ are even.\nIn $M$ the quotient of the two covering factors by the common\ndiagonal kernel has the genuine product because both kernels\nact by $-1$. On the linear inverse image the coordinate is\n$w^2=\\operatorname{sgn}\\det$ and its character is $w$. It\nhas zero derivative and restricts on products as the product\nof coordinates. These are the compact Levi identifications\nof J5 and the lift in C1.",
+      "uses": [
+        "CountingProposition219",
+        "MixedRealFlag",
+        "CompactSectionAction",
+        "ACC1",
+        "CountingLemma92",
+        "CountingLemma66"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use all columns $c$ consisting of a linear packet member\nand a good packet member $N_c$. By C-2.12 and C-9.2 the\nlinear choices are determinant sign bits on the real\n$k_i$ blocks, one suffix of signed copies in each run of\nequal heights, with the common character just described\nin $M$. In the two starred types there is exactly the\ntrivial character on each quaternionic scalar block. The\nempty product denotes the prescribed scalar. There are\n$P_b$ choices. By C-8.7 the good choices\nnumber $P_g$, with the given ordered signature and with\nall primitive selections. The target contains exactly\n$P_bP_g$ simple classes by the same corollary. In a\nnon-relevant case the target is empty, including the\nother positive very even $D^*$ branch. The count uses\ncoherent multiplicities computed from the Cartan action.\nIt needs neither simplicity of an induced pair nor a\ncomparison of the standard and simple bases.",
+      "uses": [
+        "CountingTheorem212",
+        "CountingLemma92",
+        "CountingCorollary87",
+        "CountingProposition86"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

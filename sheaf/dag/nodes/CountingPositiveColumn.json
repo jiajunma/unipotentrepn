@@ -1,0 +1,71 @@
+{
+  "id": "CountingPositiveColumn",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/mixed.md",
+  "statement": "Each J_c is nonzero, admissible and of finite length with the normalized unitary flag realization and the specified compact action. Good special orthogonal inputs have invariant isomorphism class and trace under reflection.",
+  "stmt_deps": [
+    "CountingInducingData"
+  ],
+  "proof_deps": [
+    "CountingMixedSize",
+    "CompactSectionStages",
+    "JAMSTheorem24",
+    "JAMSTheorem52",
+    "OrthogonalPairExtension",
+    "ACFC1",
+    "PositiveParabolicInduction",
+    "PositiveFlagEvaluation",
+    "NormalizedInductionSpecialization",
+    "IntegratePositivePair",
+    "ACV1"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/mixed.md",
+      "lean/blueprint/papers/lifts/classification.md",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/mixed.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For each $c$ form the normalized induction $J_c$ from\nthe two actual pairs. By N2 it is also the flag induction\nwith successive sizes $k_1,\\ldots,k_l$ inside the plane.\nThe modulus on the refined stabilizer is the product\nof the two moduli because the two radicals give\nsuccessive invariant quotients. On the good factor\nuse A-2.4 and 5.2. In\npositive orthogonal dimension every special simple\nextends, and a full simple restricts simply, so carry\nits positive form to the special simple. Restricting\nthat full unitary action realizes this pair since\ncompact finiteness is unchanged at finite index.\nIts trace and its top support are invariant under the\nouter reflection by the extension. On the other good\ngroups the indicated actions already give these positive\nforms. The full and exact ideals agree on a nonempty\ngood $D$ or $D^*$ list by P11, since two odd rows\nsupply a zero coordinate. On the empty good space\nread the prescribed scalar directly.\n\nAll scalar blocks are unitary. Thus normalized Hilbert\ninduction on the flag realizes $J_c$, by the compact\ncalculation of UH5. The same applies in two stages,\nand the evaluation of N2 on compact-finite vectors\ngives the same pair in either realization. A local\nsection with a nonzero fibre and a scalar bump has\npositive norm, and compact-finite convolution detects\nit by V1. Hence $J_c\\ne0$. N6 gives admissibility\nand finite length. By UH1–UH4 every subpair splits\northogonally, its Hilbert closure is invariant and\nthe orthogonal projection intertwines the full group.",
+      "uses": [
+        "CountingMixedSize",
+        "CompactSectionStages",
+        "JAMSTheorem24",
+        "JAMSTheorem52",
+        "OrthogonalPairExtension",
+        "ACFC1",
+        "PositiveParabolicInduction",
+        "PositiveFlagEvaluation",
+        "NormalizedInductionSpecialization",
+        "IntegratePositivePair",
+        "ACV1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

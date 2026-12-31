@@ -1,0 +1,78 @@
+{
+  "id": "CountingColumnSupport",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/mixed.md",
+  "statement": "Each simple factor belongs to the target packet, contributes positive rank somewhere and occurs once. Different factors of a column have disjoint signed supports. Every coefficient of J_c is zero or one and the top support is determined by R_c for fixed heights and orientation. Each supported output has a unique signed ancestor.",
+  "stmt_deps": [
+    "CountingInducingData"
+  ],
+  "proof_deps": [
+    "CountingPositiveColumn",
+    "CountingNormalizedCenter",
+    "CountingLemma66",
+    "HalfNeutralStrings",
+    "ACFC3",
+    "JAMSTheorem53",
+    "CountingBadInductionCycle",
+    "CountingTopSimplicity",
+    "MixedColumnIdentity",
+    "ACB6"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/mixed.md",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/blueprint/papers/parabolic/mixed.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/mixed.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "J1 for the refined flag gives the union of the strings\n$\\rho_{k_i}$ with the residual parameter. These are\nexactly the target coordinates by half-neutrality,\nwith the correct Pfaffian value by P11 at a positive\nvery even end. All compact elements of the Counting\ngroups act by complex inner automorphisms and fix this\ncharacter. The hypotheses of M6\nhold. The good factor is in its packet with nonempty\ntop by A-5.2 and A-5.3, and rank one at each point\nin that support. On restriction to a special group\nthe same filtration gives the same fibre at each\npoint, so this assertion holds on every special piece.\nAt a scalar seed the assertion follows from dimension\none.\n\nBy P12 the corresponding induced pair and every\nsubquotient have the connected bound at this exact\ncentral character. By J2 every simple\nfactor belongs to the target packet and has a nonempty\nsigned top. In the successive insertions M3 gives\nzero excess. M6 says that a signed output in the\npermitted orientation occurs exactly for a feasible\ninsertion from a supported signed predecessor, with\nthe same rank. Its predecessor is unique, since the\ntwo added levels and their primitive pair can be\nread at the cut length plus two. Iteration uses\n$k_l,\\ldots,k_1$ and does not distinguish two flags\nby relabeling equal heights. In particular every\nsigned coefficient in $J_c$ is zero or one. Its set\nof nonzero coefficients depends only on the residual\nsigned support and the common heights and orientation.",
+      "uses": [
+        "CountingPositiveColumn",
+        "CountingNormalizedCenter",
+        "CountingLemma66",
+        "HalfNeutralStrings",
+        "ACFC3",
+        "JAMSTheorem53",
+        "CountingBadInductionCycle",
+        "CountingTopSimplicity",
+        "MixedColumnIdentity"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use additivity of ranks under a composition series.\nA repeated simple factor would give coefficient at\nleast two at any one of its top points. Two distinct\nfactors sharing a top point would do the same. This\nproves (S1) including the disjointness assertion.\nIt does not yet bound the number of different factors\nof the column by one.",
+      "uses": [
+        "CountingTopSimplicity",
+        "CountingBadInductionCycle",
+        "ACB6"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
