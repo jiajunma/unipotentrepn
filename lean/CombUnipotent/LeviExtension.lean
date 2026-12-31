@@ -1835,3 +1835,4 @@ import CombUnipotent.LeviExtension.PencilFibreClosed
 import CombUnipotent.LeviExtension.PencilFibreSeparation
 import CombUnipotent.LeviExtension.PencilFibreSection
 import CombUnipotent.LeviExtension.PencilFibreDeformation
+import CombUnipotent.LeviExtension.PencilFibreTangent
