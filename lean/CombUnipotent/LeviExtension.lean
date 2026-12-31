@@ -1211,3 +1211,4 @@ import CombUnipotent.LeviExtension.CorrectedPathOrigin
 import CombUnipotent.LeviExtension.CorrectedPathEntry
 import CombUnipotent.LeviExtension.CorrectedPathProjection
 import CombUnipotent.LeviExtension.CorrectedPathAbsolute
+import CombUnipotent.LeviExtension.FormalPointConditions
