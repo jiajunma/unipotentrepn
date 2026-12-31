@@ -6,17 +6,20 @@
 
 ## New written arguments
 
-[Read the seven chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.
+[Read the eight chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.
 
 | Start with | Argument | Remaining dependency |
 |---|---|---|
 | [Polynomial lines](../src/chapters/written_lines.tex) | Projectors, growth, rank one and the intrinsic least-degree type | Comparison with the special and Springer classifications |
 | [Tensor products](../src/chapters/written_cells.tex) | A faithful bimodule test, kernel estimate, cell comparison and weighted count | Passage from the specified pair category to the intended smooth categories and geometric labels |
-| [Moving planes](../src/chapters/written_planes.tex) | Relative plane test, adjacent ranks, repeated heights and entirely bad induction | For mixed induction continue with the last two chapters |
+| [Moving planes](../src/chapters/written_planes.tex) | Relative plane test, adjacent ranks, repeated heights and entirely bad induction | For mixed induction continue with separation and the common-constituent test |
 | [Marked Cartans](../src/chapters/written_cartans.tex) | Relevance, the revised C-6.11, parameter gluing and its inverse | Standard to simple comparison |
 | [Changing parabolics](../src/chapters/written_induction.tex) | Finite trace separation, a triangular change of variables and the induction square | Existence, normalization and spanning of the standard families |
 | [Separating inductions](../src/chapters/written_separation.tex) | Real split axes, a radial differential equation and signed string recovery | Local packet and upper count arguments, then the common-constituent test |
 | [A common constituent](../src/chapters/written_overlap.tex) | A normal jet, the opposite residue obstruction, and both symbol inclusions | Pair and smooth comparisons, support detection and the independent columns above |
+| [Unitarity on the given action](../src/chapters/written_unitarity.tex) | All ten rows of A-2.1, with the reductions to local arguments and an independent test (U1) for the original action | Review of the underlying arguments, especially the moving-plane bound and the separated trace |
+
+**Shortest route for A-2.1.** Start with the last chapter. The representation from (2.2) is the input, and the positive form is pulled back by one nonzero intertwiner. For the mixed cases it suffices to span the space of simple classes by classes of positive representations. Thus one can omit the common-constituent chapter when proving unitarity. The stronger packet bijection in A-2.3 uses it. The links in the last chapter open individual steps in the public reader. The theorem on the broader class of real forms in A-2.2 has additional requirements.
 
 ## Find a proof
 
@@ -72,4 +75,4 @@ Every intervening difference in the second chain is effective and their sum is $
 
 Run `python3 tools/written_proofs.py` at the repository root. Use `--write` to refresh section pages and `--export FILE` for the reader data. The generator checks the chapter list, label destinations, declared dependencies and paper identifiers against [the concordance](entries.tsv), [the companion](ac/nodes.tsv) and [the graded comparison](ac_steps.tsv). Prerequisite issue links describe planned work. They are separate from proof dependencies. An absent dependency annotation gives no assurance of self-containment.
 
-The public snapshot includes 6,411 definition and statement labels from 684 chapter files and 14,131 declared dependency edges. The second graph contains 534 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.
+The public snapshot includes 6,411 definition and statement labels from 685 chapter files and 14,131 declared dependency edges. The second graph contains 534 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.

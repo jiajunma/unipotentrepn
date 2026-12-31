@@ -55,7 +55,7 @@ def steps():
     return ac_index.order(index)
 
 
-def written_chapters(heads):
+def written_chapters(heads, graph):
     """Index prose separately from environments carrying Lean declaration names."""
     chapters = P.parent / 'src' / 'chapters'
     found = defaultdict(list)
@@ -64,9 +64,14 @@ def written_chapters(heads):
         title = re.search(r'^\\chapter\{([^}]+)\}', source, re.M)[1]
         row = re.search(r'^% Paper entries: (.+)$', source, re.M)[1].split()
         assert row and len(set(row)) == len(row), path
+        citations = re.findall(r'\\href\{https://bmsz-proof-atlas-95\.hoxide\.chatgpt\.site/\\#([^}]+)\}\{([^}]+)\}', source)
+        for key, display in citations:
+            if key not in graph or key != display:
+                raise ValueError(f'Invalid proof link in {path}: {key} displayed as {display}')
+        cited_steps = list(dict.fromkeys(k for k, _ in citations))
         for item in row:
             assert item in heads, (path, item)
-            found[item].append(dict(name=path.stem, title=title))
+            found[item].append(dict(name=path.stem, title=title, cited_steps=cited_steps))
     return found
 
 
@@ -74,7 +79,7 @@ def build(write, export):
     loc = labels()
     graph = steps()
     heads = paper_tasks.table('headings', 'id')
-    prose = written_chapters(heads)
+    prose = written_chapters(heads, graph)
     tasks = paper_tasks.render()
     assert tasks == (P/'proof-tasks.md').read_text()
     issues = dict(re.findall(r'^\| \[([^]]+)\].*?issues/(\d+)', tasks, re.M))
