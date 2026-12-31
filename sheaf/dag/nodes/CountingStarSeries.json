@@ -1,0 +1,54 @@
+{
+  "id": "CountingStarSeries",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/descent.md §G8",
+  "statement": "C-10.13 and 10.14. The polynomial on C* is given by the ordered free splits, with the stated initial value. D* counts all successor signatures at (1,1).",
+  "stmt_deps": [
+    "CountingPaintedDescent"
+  ],
+  "proof_deps": [
+    "CountingStarDescent",
+    "CountingProposition101"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §10 and JAMS §§3,11, using C08, C09 and A01. Good lists, both B labels, M for the metaplectic row. All primitive selections on the shapes in Counting. In a quaternionic product reduce to the empty selection by 10.1. In JAMS use unselected shapes with separate transported selection bits.",
+    "issue": 784,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/descent.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=73",
+      "papers/BMSZ_JEMS_correction.tex#L485",
+      "lean/blueprint/src/chapters/descent.tex",
+      "lean/blueprint/src/chapters/selected_descent.tex",
+      "lean/blueprint/src/chapters/quaternionic.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/descent.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Sum $p^{2u}q^{2(k-u)}$ for $0\\le u\\le k$ to obtain $\\nu_k$, with zero for a negative upper bound. For $C^*$ use G7. The one-row polynomial is $\\nu_{b_0}$.\nWith two or more rows the product with the double successor\npolynomial has factor $(pq)^{y+1}\\nu_{(x-y)/2-1}$. At equality\nthis is zero as required. Later obstructions are retained by\ndouble descent. For $D^*$ evaluate the single successor\npolynomial at $(1,1)$, since the signature in $D^*$ is fixed by\nsize. This gives 10.13 and 10.14.",
+      "uses": [
+        "CountingStarDescent",
+        "CountingProposition101"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "CountingEvenOrthogonalInverse",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/descent.md §G4",
+  "statement": "At an unselected initial orthogonal position in nonempty D the pair (double descent, sorted tail) has signature shift y−1, is injective and has precisely the image of 10.9 for every choice of later positions.",
+  "stmt_deps": [
+    "CountingPaintedDescent"
+  ],
+  "proof_deps": [
+    "JAMSRecolor",
+    "CountingPrimitiveLabels",
+    "JAMSLemma37"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §10 and JAMS §§3,11, using C08, C09 and A01. Good lists, both B labels, M for the metaplectic row. All primitive selections on the shapes in Counting. In a quaternionic product reduce to the empty selection by 10.1. In JAMS use unselected shapes with separate transported selection bits.",
+    "issue": 784,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/descent.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=71",
+      "papers/BMSZ_JEMS_correction.tex#L485",
+      "lean/blueprint/src/chapters/descent.tex",
+      "lean/blueprint/src/chapters/selected_descent.tex",
+      "lean/blueprint/src/chapters/quaternionic.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/descent.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Assume $y>0$, put $J=(y-1)/2$ and $L=(x+1)/2$ and first suppose\n$(2,3)$ unselected. Leave all later choices in place. In the first\nleft column take the excess below $J$ dots. In the exceptional\ncase of G1 replace its first $r$ by $c$, then sort. Write $t$ for\nthis column. It has $k=L-J$ letters, no dots and at most one each\nof $c,d$, the former by the interval test. Let $\\rho$ be the\ndouble descent. Its right diagram is the old dotted one shifted\none column. In the left diagram, every higher letter of the shifted\ncolumns is retained except the possible change from $c$ to $r$.\nThis follows from G1 at each deletion. The right lengths fix all\ndots and hence every remaining $s$. Thus the old shifted painting\nreturns exactly, up to that change. The first $J$ paired dots give\n$(2J,2J)$ and the two opposite changes have weights $(1,-1)$ and\n$(-1,1)$. Hence\n$$\n \\operatorname{Sign}(\\tau)=(y-1,y-1)+\n            \\operatorname{Sign}(\\rho)+\\operatorname{Sign}(t).\n \\tag{G4}\n$$\n\nIn the strict case $y>z$ the first left height in $\\rho$ is at\nmost $J$. Prepend $J$ dots and then $t$ on the left and $J$\ndots on the right. Every overlapping row has a dot as its new\nfirst cell. This is a valid inverse for every pair, including\nan empty $\\rho$.",
+      "uses": [
+        "JAMSRecolor",
+        "CountingPrimitiveLabels",
+        "JAMSLemma37"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At $y=z>0$ there is one more overlapping row, $J+1$ on the left,\noutside the right diagram. Let $\\alpha$ be its first letter in\n$\\rho$. It is one of $s,r,c,d$. Its last-tail class is $s$ if\n$\\alpha=s$, $d$ if $\\alpha=d$, and $\\{r,c\\}$ otherwise. Indeed\n$\\alpha$ ends the excess and the sole possible replacement\nexchanges one $r$ for a $c$ without a second $c$. The following\ncases give precisely the inverse.\n\n* At $\\alpha=s$ no preceding letter is possible in that row.\n* At $\\alpha=d$ all remaining letters there are $d$, so prepend\n  the unchanged excess for every $t$.\n* At $\\alpha=c$ a first $s$ or $c$ in the raw excess works.\n  More generally whenever $t$ contains $s$ or $c$, prepend it\n  unchanged. Its least letter is allowed and the correction\n  cannot fire. Without either, a least $d$ violates order and\n  a least $r$ forces the correction, so cannot give $\\alpha=c$.\n* At $\\alpha=r$ a direct preimage must have a preceding $s$,\n  and this works whenever $t$ contains $s$. Otherwise a change\n  is necessary and requires a $c$ in $t$. Change it back to $r$,\n  sort, and restore the inner $r$ to $c$. The inner column ends\n  there and all letters above it were at most $r$. The rest of\n  this row is $c,d$ since it followed $r$. Thus the new painting\n  is valid and the entire excess consists of $r,d$ with first\n  letter $r$, giving exactly the required change.",
+      "uses": [
+        "JAMSRecolor",
+        "CountingPrimitiveLabels",
+        "JAMSLemma37"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "All reconstructions use the same dotted prefix as in the strict\ncase. No second inverse occurs, since a change leaves no $s$ in\n$t$ and gives $\\alpha=r$. This proves the image and both inverse\nidentities.",
+      "uses": [
+        "JAMSRecolor",
+        "CountingPrimitiveLabels",
+        "JAMSLemma37"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

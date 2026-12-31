@@ -1,0 +1,74 @@
+{
+  "id": "CountingOddOrthogonalInverse",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/descent.md §G5",
+  "statement": "In B the two labels together have the same double-descent result as D for y positive with (2,3) unselected. When y is zero the tail alone determines the input by the stated virtual boundary rule.",
+  "stmt_deps": [
+    "CountingPaintedDescent"
+  ],
+  "proof_deps": [
+    "JAMSRecolor",
+    "CountingPrimitiveLabels",
+    "JAMSLemma37"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §10 and JAMS §§3,11, using C08, C09 and A01. Good lists, both B labels, M for the metaplectic row. All primitive selections on the shapes in Counting. In a quaternionic product reduce to the empty selection by 10.1. In JAMS use unselected shapes with separate transported selection bits.",
+    "issue": 784,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/descent.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=71",
+      "papers/BMSZ_JEMS_correction.tex#L485",
+      "lean/blueprint/src/chapters/descent.tex",
+      "lean/blueprint/src/chapters/selected_descent.tex",
+      "lean/blueprint/src/chapters/quaternionic.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/descent.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "First suppose $y>0$ and $(2,3)$ unselected. Put $H=y/2$, $L=x/2$.\nIn the first left column there are $H$ cells and only a final $c$\ncan be undotted. The first $H-1$ right cells are therefore dots.\nLet $w$ be the right boundary letter in row $H$. Take the right\nexcess below $H$ together with an extra letter $e$. For low $w$\ntake $e=c$ or $s$ according as the original label is positive or\nnegative. Otherwise take $e=w$. Sorting gives a legal column $t$\nof length $L-H+1$, since only the extra letter can be $c$, and\nany extra $d$ precludes another $d$.\n\nThe double descent $\\rho$ retains the shifted two diagrams with\ntheir paints. Indeed the higher letters except in the deleted\ncolumns are unchanged, left $c$'s determine the dots and every\nremaining right low cell is forced. The label of $\\rho$ is positive\nat $w=\\bullet$, negative at $w=s$ and the original label at\n$w=r,d$, exactly by the change in G1. Each left first-column\ncell has weight $(1,1)$. With $v(+)=(1,0), v(-)=(0,1)$ and\n$\\omega$ the letter weight, the cases give\n$$\n \\omega(w)+v(\\tau)=\\omega(e)+v(\\rho).\n$$\nHence (G4) holds with $y-1=2H-1$.",
+      "uses": [
+        "JAMSRecolor",
+        "CountingPrimitiveLabels",
+        "JAMSLemma37"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To invert, take $e=c$ if present and otherwise the least letter\nof $t$. For $e=c,s$ take the original label positive, negative\nrespectively, and use $w=\\bullet,s$ for the positive, negative\nlabel of $\\rho$. At $e=r,d$ take $w=e$ and the original label\nof $\\rho$. In both cases the remaining sorted column is exactly\nthe right excess and is weakly above $w$ in layer order. Take a\nleft boundary dot exactly for $w=\\bullet$ and $c$ otherwise.\nAll rows above use a paired dot. These choices are forced, since\nan extra $s,r,d$ is a least letter and the right alphabet excludes\n$c$.\n\nFor $y>z$ both diagrams of $\\rho$ end above row $H$, so the\ninverse always works. At $y=z>0$ write $\\alpha$ for the first\nright letter of $\\rho$ in row $H$. It is the bottom of that\nfirst column. At $\\alpha=\\bullet,s$ the new right neighbor to\nits left must be a dot, by order and row uniqueness. This\nrequires the positive label of $\\rho$ and an $s$ or $c$ in $t$.\nAt $\\alpha=r$ the allowed preceding letters are precisely\n$\\bullet,s$, requiring $s$ or $c$ in $t$ for either label.\nAt $\\alpha=d$ every $t$ works. These tests suffice also for\nthe left row. A dot on the right of $\\rho$ requires a dot on\nits left, already handled. In all other cases the old left row\nhas at most $c$'s. No other row overlaps the excess. By the\nextra-letter definition the last-tail class of $\\rho$ is $d$\nat $\\alpha=d$, $s$ exactly for a negative label with low $\\alpha$,\nand $\\{r,c\\}$ otherwise. This proves the same image condition\nas G4.",
+      "uses": [
+        "JAMSRecolor",
+        "CountingPrimitiveLabels",
+        "JAMSLemma37"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "When $y=0$ take a virtual boundary dot. Then the first column\non the right has length $x/2$, has no dots and is the entire\npainting apart from the label. Add $c$ or $s$ for the label.\nThis gives precisely the columns containing $s$ or $c$ and\n$$\n \\operatorname{Sign}(t)=(P,Q+1),\\qquad\n (P,Q)=\\operatorname{Sign}(\\tau).\n$$\nIndeed remove $c$ when present, otherwise one $s$, and restore\nthe corresponding label. The virtual second successor is the\nempty $B^+$ for either label. This includes $x=0$.",
+      "uses": [
+        "JAMSRecolor",
+        "CountingPrimitiveLabels",
+        "JAMSLemma37"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

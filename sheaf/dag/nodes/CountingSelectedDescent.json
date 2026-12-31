@@ -1,0 +1,72 @@
+{
+  "id": "CountingSelectedDescent",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/descent.md §G6",
+  "statement": "Undoing (2,3) preserves the two signature indices and the entire sorted tail. It commutes with the two actual selected steps as in G6, including at the even terminal drop.",
+  "stmt_deps": [
+    "CountingPaintedDescent"
+  ],
+  "proof_deps": [
+    "CountingEvenExchange",
+    "CountingOddExchange",
+    "CountingLemma103",
+    "JAMSLemma37",
+    "JAMSRecolor"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §10 and JAMS §§3,11, using C08, C09 and A01. Good lists, both B labels, M for the metaplectic row. All primitive selections on the shapes in Counting. In a quaternionic product reduce to the empty selection by 10.1. In JAMS use unselected shapes with separate transported selection bits.",
+    "issue": 784,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/descent.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=69",
+      "papers/BMSZ_JEMS_correction.tex#L485",
+      "lean/blueprint/src/chapters/descent.tex",
+      "lean/blueprint/src/chapters/selected_descent.tex",
+      "lean/blueprint/src/chapters/quaternionic.tex",
+      "lean/blueprint/papers/counting/paintings.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/descent.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Assume $(2,3)$ selected. Thus $y>z$ and the step after the\northogonal step has selected first pair. Write $U$ for undoing\nthe orthogonal choice, $V$ for undoing that next choice by G2,\nand $N_1,N_2$ for the two descents when these choices are\nabsent. The precise assertions to prove on the selected shapes are\n$$\n D_1=V^{-1}N_1U,\\qquad D_2=N_2V,\\qquad\n D_2D_1=N_2N_1U.\n$$\nThe second is the definition. We verify the first and that $U$\npreserves both signature and the complete corrected tail. This\nalso proves existence of each selected preimage.\n\nIn $B$ use U7 at the first index. Its exchange fixes the right\nheights through $s$, including in the first column, and fixes\nthe first right heights through $r,d$. From row $H=y/2$ down,\nentries are therefore unchanged except possibly dot versus\n$s$ at $H$. A dot there is impossible below $H$ since both\nfirst left heights are at most $H$. Thus the whole tail, read\nat $H$, is unchanged. The label is fixed. On naive deletion\nthe first common dot height becomes the old second right\nheight through $s$. The first left low height becomes the old\nfirst dot height and the first right height through $r$ becomes\nthe old second right one. The exchange interchanges these\nlast two heights and the corresponding full heights, exactly\nthe first $M$ exchange. Other columns are unchanged. If the\nboundary is high and the label positive, the unselected left\nbottom $c$ changes to $s$ and this becomes precisely the\nselected right bottom change $d$ to $r$ in §10.4(b).\nThis proves the identity also when $z=0$.",
+      "uses": [
+        "CountingEvenExchange",
+        "CountingOddExchange",
+        "CountingLemma103",
+        "JAMSLemma37",
+        "JAMSRecolor"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In $D$ put $X=(y-1)/2$, $Y=(z-1)/2$ so $X>Y\\ge0$.\nUse U9 at the first index from selected to\nunselected, including its correction. Denote the left heights\nthrough $s,r,c$ in the first two columns by $(t,u,v),(a,b,e)$.\nHere $t$ is a height, not the tail. The selected first right\nheight is $Y$ and the second left size is $X+1$. After naive\ndeletion the inner $C$ dot height is $a$ and the heights through\n$r,c$ are $b,e$. Thus the inner variable in U9 is precisely\nthis painting. When $t\\ge X$ the inner variable is unchanged\nuntil applying $V$. When $t<X$, U9 forces\n$t=b=X-1,e=X$. Row $X$ of the first left column is $r$ if\n$u\\ge X$, otherwise $c$ since $v\\ge X$. Conversely a letter\n$r,c$ there requires $t<X$. The correction sets $t=X$,\n$u=\\max(u,X)$ and replaces the inner final $cd$ by $rr,rc$\nrespectively. These two entries are exactly the prescribed\n$r$ followed by the old letter at row $X$ in §10.4(b).\nNo other inner height changes before applying $V$. After the\nexchange, deletion of the restored outer column yields this\ninner painting acted on by $V$, proving the first identity.\nAll changes to the first column stop at $X$ and the tail cut\nis at $X$, so the tail is identical. U7 and U9 already proved\nthe respective two-sided inverses and signature identities.\nThe two equations now imply the third, establishing G4 and\nG5 also for the selected first position.",
+      "uses": [
+        "CountingEvenExchange",
+        "CountingOddExchange",
+        "CountingLemma103",
+        "JAMSLemma37",
+        "JAMSRecolor"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

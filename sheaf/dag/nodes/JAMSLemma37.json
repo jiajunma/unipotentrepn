@@ -1,0 +1,52 @@
+{
+  "id": "JAMSLemma37",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/descent.md §G1",
+  "statement": "A-3.7 and C-10.4–5. In each of the six types the prescribed naive deletion exists uniquely and yields the successor shapes in the absence of an initial exchange. Deletion with shifted choices gives the prescribed smaller list.",
+  "stmt_deps": [
+    "CountingPaintedDescent"
+  ],
+  "proof_deps": [
+    "CountingPrimitiveLabels"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §10 and JAMS §§3,11, using C08, C09 and A01. Good lists, both B labels, M for the metaplectic row. All primitive selections on the shapes in Counting. In a quaternionic product reduce to the empty selection by 10.1. In JAMS use unselected shapes with separate transported selection bits.",
+    "issue": 784,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/descent.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=67",
+      "papers/BMSZ_JEMS_correction.tex#L485",
+      "lean/blueprint/src/chapters/descent.tex",
+      "lean/blueprint/src/chapters/selected_descent.tex",
+      "lean/blueprint/src/chapters/quaternionic.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/descent.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "In each of the six alphabets exactly one side allows $s$. Delete its\nfirst column. The other side stays in place. For the higher letters $r,c,d$ copy the entries without\nchanging them. If the old row had $m$ dots per side and $n$ letters\n$s$, the low lengths on the shortened and stationary sides now are\n$(m+n-1)_+$ and $m$, with $n=0,1$. The former side now forbids\n$s$, so these lengths force precisely $(m+n-1)_+$ common dots and\n$m-(m+n-1)_+\\in\\{0,1\\}$ copies of $s$ on the latter. Each low\nlength decreases weakly down the rows, as do the lengths through\nany higher letter. Thus all prefix sets are Young diagrams. The\nretained letters satisfy the individual strip tests by deletion.\nThis proves existence and uniqueness on arbitrary allowable shapes.\nOn deleting the left column of $M$, use label $B^-$ exactly when\nit contained $c$. Both $B$ labels have successor $M$.\n\nFor the special shapes substitute the ordered half-rows of I3.\nThe deleted first column is the slot of the deleted dual row,\nwith the offset one on left odd slots unchanged. The other slots\nbecome exactly those for the next type, also when the last row of\nlength one contributes no box. This remains true with later choices\nretained, as long as a chosen first pair in $C,M$ is undone before\ndeletion.",
+      "uses": [
+        "CountingPrimitiveLabels"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "JAMSProposition315",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/descent.md §G8",
+  "statement": "A-3.15,11.3 and C-10.10. In C,M,D* one deletion is injective. In B,D,C* one deletion with signature and ε is injective. In B,D the two truncation tests are read from the sorted tail.",
+  "stmt_deps": [
+    "CountingPaintedDescent"
+  ],
+  "proof_deps": [
+    "CountingProposition108",
+    "CountingProposition109",
+    "CountingOddOrthogonalInverse",
+    "CountingSelectedDescent",
+    "CountingStarDescent"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §10 and JAMS §§3,11, using C08, C09 and A01. Good lists, both B labels, M for the metaplectic row. All primitive selections on the shapes in Counting. In a quaternionic product reduce to the empty selection by 10.1. In JAMS use unselected shapes with separate transported selection bits.",
+    "issue": 784,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/descent.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=71",
+      "papers/BMSZ_JEMS_correction.tex#L485",
+      "lean/blueprint/src/chapters/descent.tex",
+      "lean/blueprint/src/chapters/selected_descent.tex",
+      "lean/blueprint/src/chapters/quaternionic.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/descent.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For $D$ with positive depth and for $B$ let $x_\\tau$ denote the\nlargest letter of the corrected sorted column, using the virtual\ncase of G5 where necessary. This column contains a $d$ precisely\nwhen the original first columns contain $d$. Indeed it is confined\nto the excess or its boundary by monotonicity and matching. In\nthe selected $D$ case, $v\\ge X$ in G6 ensures this directly.\nThe $B$ right height through $r$ is at least $H-1$ even after\nan exchange. Set $\\epsilon=0$ for $d$ present and $1$ otherwise.\nFor column signature $(a,b)$ its four counts are forced by\n$$\n n_d=1-\\epsilon,\\qquad n_c=(a-n_d)\\bmod 2,\\qquad\n n_r=(a-n_d-n_c)/2,\\qquad n_s=(b-n_d-n_c)/2 .\n$$\nThe moduli for $n_c$ give 0 or 1. Conversely nonnegative counts\ngive a unique sorted column of the prescribed length if the\ntotal weight is twice that length and both halves are integral.\nIn particular $x_\\tau=s$ exactly when $a=0$ and $x_\\tau=d$\nexactly when $\\epsilon=0$. At $b=0$ the last letter is $r$.\nG4–G6 give $(a,b)$ from the outer signature and the double\ndescent. Thus one descent, signature and $\\epsilon$ recover the\npainting including the original label. At empty $D$ there is\nonly one input. In $C^*$ the first coordinate alone in addition\nto the descent gives $u$ by G7. This proves 10.10 and, on the\nspecial shapes with G3 and G7, Proposition 3.15.",
+      "uses": [
+        "CountingProposition108",
+        "CountingProposition109",
+        "CountingOddOrthogonalInverse",
+        "CountingSelectedDescent",
+        "CountingStarDescent"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

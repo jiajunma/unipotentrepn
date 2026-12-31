@@ -1,0 +1,74 @@
+{
+  "id": "CountingSymplecticImage",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/descent.md §G3",
+  "statement": "A-11.16 and the C,M cases of C-10.8. Undoing the selection before reading the label gives the whole successor set at a strict drop and excludes exactly a final s at equality, including the vacant case. The map is injective.",
+  "stmt_deps": [
+    "CountingPaintedDescent"
+  ],
+  "proof_deps": [
+    "CountingLemma103",
+    "JAMSLemma37",
+    "CountingPrimitiveLabels"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §10 and JAMS §§3,11, using C08, C09 and A01. Good lists, both B labels, M for the metaplectic row. All primitive selections on the shapes in Counting. In a quaternionic product reduce to the empty selection by 10.1. In JAMS use unselected shapes with separate transported selection bits.",
+    "issue": 784,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/descent.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=71",
+      "papers/BMSZ_JEMS_correction.tex#L485",
+      "lean/blueprint/src/chapters/descent.tex",
+      "lean/blueprint/src/chapters/selected_descent.tex",
+      "lean/blueprint/src/chapters/quaternionic.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/descent.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "First assume a nonempty input, after undoing any first exchange.\nFor $C$ the successor is $D$. In a successor row write $m$ for\nthe common dot count and $n$ for the number of $s$ on the left.\nRestore the left low letters as dots. Prepend a right column of\nheight $w=(x-1)/2$ and fill the right side with $m+n$ dots and\nthen $[i\\le w]-n$ letters $s$ in row $i$. This is forced by\nG1. The right shape is a partition and the new dot partition is the\nold left low partition. The only possible failure is $n=1$ below\nrow $w$. The first left height is $(y+1)/2$ for $y>0$ and zero\notherwise. Thus failure occurs just at $x=y>0$ with bottom first\nleft letter $s$ in the successor. The new right side has no other\nletters. All higher tests on the left are unchanged.",
+      "uses": [
+        "CountingLemma103",
+        "JAMSLemma37",
+        "CountingPrimitiveLabels"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $M$ the successor is $B^\\pm$. Let $m,n$ count dots and right\n$s$ in a successor row. Restore the right low letters as dots and\nprepend a left column of height $w=x/2$ with a $c$ at row $w$\nprecisely for $B^-$. Denote that single exception by $\\eta_i=1$\nand put $\\eta_i=0$ elsewhere. The left low length is now\n$m+[i\\le w]-\\eta_i$. Fill it with $m+n$ dots and the remaining\nzero or one $s$. The old $c$'s stay in their shifted columns.\nAt row $w$ with $\\eta_w=1$ the entire row must be $c$, so the\ntest there is $m+n=0$. Conversely this suffices. The low lengths\nform a partition since the last row has no low cells in that\nexception and the other rows just add a first cell. The dot\npartition is the old right low partition. All remaining tests\nare preserved. The successor right height is $y/2\\le w$.\nThus the only obstruction is $x=y>0$ with label $B^-$ and\na bottom right dot or $s$. At empty $M$ the unique painting\nhas successor the empty $B^+$, by the deleted-column test.\nIn each case apply $T$ of G2 to the unique restoration if\nthe first pair was selected.",
+      "uses": [
+        "CountingLemma103",
+        "JAMSLemma37",
+        "CountingPrimitiveLabels"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The excluded condition in either positive tie says exactly that\nthe successor tail ends in $s$. Indeed for a nonempty $D$ the\nlast first-column letter is $s$ precisely when all excess letters\nare $s$, and a replacement of $r$ by $c$ never changes that\ntest. In $B$ the tail rule in G5 adds $s$ for the negative label\nat a low boundary, $c$ for the positive one. Consequently a tail\nentirely of $s$ is equivalent to a negative label and a low\nbottom right letter, with a virtual dot on the empty input.\nThese tests use the unselected cut heights even on selected\nshapes. They also follow directly from the tail definitions\nin G4 and G5 since entries below each cut contain no dots.",
+      "uses": [
+        "CountingLemma103",
+        "JAMSLemma37",
+        "CountingPrimitiveLabels"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
