@@ -1,0 +1,336 @@
+\chapter{Signed permutations and the equality case}
+\label{chap:written_signeddegree}
+% Paper entries: A-2.2 C-8.1
+
+We prove the finite estimate used for genuine real
+spin in \#805. This part only needs permutations,
+averaging and homogeneous polynomials. In particular
+we can implement the equality test without a table
+of irreducible characters.
+
+\section{Two grids}
+
+On $d$ ordered places prescribe distinct positive
+magnitudes with counts $c_j$, in order of decreasing
+count, and $z$ zeros. Use the vector space on
+\emph{all} distinct arrangements, with either
+sign at every nonzero place. Write $B_d$ for
+all signed permutations and $D_d$ for the subgroup
+with evenly many sign changes. Use the identity
+group on the empty set. Put
+\[
+ r_i=\#\{j:c_j\ge i\},\qquad
+ F=\sum_{i\ge1}r_i(r_i-1),\qquad
+ R_o=\sum_{i\ {\rm odd}} r_i,\qquad
+ R_e=\sum_{i\ {\rm even}} r_i,\qquad C=R_o+R_e .
+\]
+A vector has cutoff $m$ if each of its nonzero
+isotypic projections for the group in use has
+first occurrence in the polynomial algebra of
+the coordinate space at degree at least $m$.
+We bound possible cutoffs of a nonzero vector.
+
+Mark some places in disjoint pairs. Exchange of
+the two places in any pair and simultaneous
+inversion of its two signs each act by $-1$ on
+our vector. Permuting whole ordered pairs acts
+trivially. All other places are singles.
+
+\begin{itemize}
+\item In the first test $z=0$. For $B_d$ require
+invariance by every single sign change at a
+single. For $D_d$ require invariance under every
+even set of such changes. Then
+\[
+                         m\le F+R_o .                     \tag{SD1}
+\]
+Equality requires no singles and $r_{2i-1}=r_{2i}$
+for every $i$.
+\item In the second test $c_j\le2z$ for all $j$.
+Give each single the label $+$ or $-$. Require
+invariance under permutations of $+$ singles,
+and in the $D_d$ test also of $-$ singles.
+A permitted set of sign changes on singles
+acts by the product of their labels. Here all
+sets are permitted for $B_d$, even sets for
+$D_d$. Then
+\[
+                        m\le F+2R_o+R_e .                 \tag{SD2}
+\]
+Equality requires $r_{2i-1}=r_{2i}$ for every $i$
+and exactly $z$ singles of one label, necessarily
+$+$ in $B_d$. The empty set of singles carries
+no label condition.
+\end{itemize}
+
+In either test at the displayed cutoff the space
+of solutions for these fixed markings has
+dimension at most one, even for $D_d$ on the
+whole grid. In particular two disjoint sign
+parities cannot both carry nonzero solutions.
+The tests give upper bounds, without asserting
+existence.
+
+\section{An elementary permutation calculation}
+
+For a partition $\alpha$ of $k$, pad by zeros
+and put
+\[
+ b(\alpha)=\sum_{j\ge1}(j-1)\alpha_j
+           =\sum_{i\ge1}(k-\alpha_1-\cdots-\alpha_i).
+\]
+Write $\alpha\unrhd a$ when the initial sums
+dominate those of the decreasing rearrangement
+$a^\downarrow$ of a list $a$ of the same total.
+Then $b(\alpha)\le b(a^\downarrow)$, with equality
+only at that partition.
+
+Here are all facts on the symmetric group we
+need. Number the boxes of $\alpha$ bijectively,
+and write $p_\alpha$ for row averaging and
+$q_\alpha$ for signed column averaging in
+$A=\mathbf C[\mathfrak S_k]$. In $q_\alpha A p_\beta$
+a permutation gives zero if two members of a
+row of $\beta$ are sent to one column of
+$\alpha$, by the corresponding transposition.
+Otherwise the first $i$ rows occupy at most
+$\sum_j\min(i,\alpha'_j)$ boxes with $\alpha'_j$
+the column lengths, hence $\alpha\unrhd\beta$.
+At $\beta=\alpha$ all these capacities must
+be filled. The first row uses every column,
+the next uses every remaining nonempty column,
+and so on. The permutation is therefore a
+column permutation times a row permutation.
+The corner is one dimensional, since the identity
+coefficient of $q_\alpha p_\alpha$ is nonzero
+by trivial intersection.
+
+In the matrix decomposition of $A$ proved in
+chapter 1 the dimension of this corner is the
+sum of products of the two ranks. Thus there
+is a unique common simple $V_\alpha$ at equal
+shape and both ranks on it are one. Different
+shapes give different simples by the two
+directions of the dominance test. They exhaust,
+since the centre has the class sums as a basis
+and conjugacy is exactly equality of the cycle
+partition. Each $V_\alpha$ is self-dual by the
+same rank test on duals. The module on words
+with letter counts $a$ is $A p_{a^\downarrow}$
+by the stabilizer of one word. Any constituent
+$V_\alpha$ must satisfy $\alpha\unrhd a$ and
+occurs just once at $\alpha=a^\downarrow$.
+In particular invariance under a symmetric
+group on $s$ places forces $\alpha_1\ge s$
+by using singleton rows elsewhere.
+
+The first polynomial degree of $V_\alpha$
+is $b(\alpha)$. Indeed the orbit of a monomial
+is such a word module, with counts of exponents.
+For given counts its least possible total
+degree is obtained by assigning successive
+exponents from zero in decreasing order of
+counts, by exchanging any inverted pair.
+This proves both the bound and attainment
+using counts $\alpha$. All these arguments
+include $k=0$ with the empty partition.
+
+\section{Sign projections}
+
+For $D_d$ the sum of the allowed isotypic
+subspaces is stable by $B_d$, since conjugation
+preserves the polynomial spaces. A $B_d$-simple
+inside it cannot occur at any smaller degree
+for $B_d$, by restriction. We may consequently
+use $B_d$ polynomial lower cutoffs in both tests.
+
+Average the sign subgroup against a character,
+specified by a set $I$ of odd places. A coordinate
+change of sign acts there by $-1$ at members
+of $I$ and by $+1$ elsewhere. The projected
+module has a basis on arrangements of the
+magnitudes with zeros forbidden on $I$.
+For each such arrangement take the signed sum
+over its distinct signs, weighted by their
+product on $I$. Indeed a zero at an odd place
+would give a stabilizer acting by $-1$, and
+otherwise the sum spans the eigenspace on
+this orbit. Permutations preserving $I$ simply
+permute this basis.
+
+In a simple signed permutation module the nonzero
+sign projections form one permutation orbit
+and each is simple under the two permutation
+groups off and on $I$. Otherwise the direct
+sum of translates of a proper submodule gives
+a proper signed submodule. Conversely a copy
+of the same two-group simple in the same
+projection of any other module generates a
+copy of the signed simple. Extend an isomorphism
+by permutation translates. This is independent
+of representatives by the two-group equivariance
+and the specified signs. The two-group simples
+are $V_\alpha\otimes V_\beta$ in that order,
+by tensoring the matrix decompositions. The
+first degree for such a signed simple is
+\[
+                 2b(\alpha)+2b(\beta)+|I|.                \tag{SD3}
+\]
+In fact the polynomial projection consists
+of the product of the variables on $I$ times
+polynomials in the squares. In $D_d$ the same
+upper test is available with $|I|$ replaced by
+$d-|I|$. Tensor the signed simple by the product
+of all signs, which restricts trivially, and
+use the complementary set and exchanged shapes.
+
+Take a nonzero projection of our vector for
+one $I$, and then a nonzero two-group isotypic
+projection at some $\alpha,\beta$. In each
+marked pair precisely one place belongs to $I$,
+by double inversion. In the first test the
+singles are all even for $B_d$, and either
+all even or all odd for $D_d$. In the second
+test their signs on this projection are the
+specified labels or, for $D_d$, possibly their
+simultaneous negatives. This follows by testing
+every pair of singles, and includes one or zero
+singles. In particular in the second test all
+even singles can be permuted trivially.
+
+Let $t$ be the number of pairs and write
+$o_j$ for the counts on $I$ and $e_j=c_j-o_j$
+for those off $I$, excluding zeros. Choose
+one distribution with nonzero projection.
+Put $o=\sum o_j=|I|$ and $e=C-o$.
+The two-group module on that distribution
+gives
+\[
+           \alpha\unrhd (z,e_1,e_2,\ldots),\qquad
+           \beta\unrhd(o_1,o_2,\ldots).
+\]
+Projecting to this distribution commutes with
+the two permutation groups, so the invariance
+under permutations of even singles, when
+required, still holds. For any list $a$ put
+$B(a)=b(a^\downarrow)$. We have
+\[
+  B(e_\bullet)+B(o_\bullet)
+  =\sum_{j<k}\big(\min(e_j,e_k)+\min(o_j,o_k)\big)
+  \le\sum_{j<k}\min(c_j,c_k)=F/2 .                         \tag{SD4}
+\]
+Here a decreasing list counts every entry once
+for each earlier entry. The last sum counts
+pairs in columns. Equality requires the two
+lists to be weakly ordered in the same direction
+on each pair of indices, since opposite strict
+inequalities give a strict loss.
+
+For (SD1) we have $b(\alpha)\le B(e_\bullet)$,
+$b(\beta)\le B(o_\bullet)$, and the last degree
+in (SD3) can be taken at most $C/2$, since in
+$B_d$ there are only $t$ odd places and in
+$D_d$ we can take the smaller size. But
+$C/2\le R_o$, with equality precisely for
+equal successive pairs of $r_i$. To attain
+(SD1) all steps must be equalities. In
+particular $o=e=C/2$ even in $D_d$ and there
+are no singles, since any singles are all of
+one parity. Also
+$\alpha=e_\bullet^\downarrow$ and
+$\beta=o_\bullet^\downarrow$.
+
+For (SD2) the first tail $|\alpha|-\alpha_1$
+is at most $t$ since the other even places
+are singles. It is at most $e$ by dominance
+at $z$. In the tail after $i\ge2$ entries,
+use dominance against $z$ and the largest
+$i-1$ of the $e_j$. Summing gives
+\[
+ b(\alpha)\le\min(t,e)+B(e_\bullet),\qquad
+ b(\beta)\le B(o_\bullet).
+\]
+In particular, since $t\le o$,
+\[
+ m\le F+2\min(t,e)+o
+   \le F+2\min(o,e)+o
+   \le F+\tfrac32 C\le F+2R_o+R_e .
+\]
+The function $2\min(o,C-o)+o$ has slopes
+$3,-1$ on the two sides of $C/2$. Thus
+equality requires $e=o=t=C/2$ and the same
+pairing of the $r_i$. There are $z$ even
+singles and no odd ones, giving the label
+condition. All tail bounds are equalities,
+so $\alpha=(z,e_\bullet^\downarrow)$ and
+$\beta=o_\bullet^\downarrow$. In particular
+$z$ really is at least each $e_j$.
+
+\section{One line on the whole grid}
+
+At equality in either calculation $I$ is fixed
+up to exchanges within marked pairs. Those
+exchanges determine all its other components
+with the given minus signs. Use the convention
+that the second member of each pair lies in
+$I$. The even permutation group now has $z+t$
+places, the odd one $t$, allowing $z=0$ in
+the first test. Each possible distribution
+has a unique copy of its required tensor of
+simples by the row calculation. The projection
+is invariant under the diagonal permutation
+group of the $t$ pairs and under the permutation
+group of the $z$ singles. Write $\gamma$ for
+$e_\bullet^\downarrow$, so
+$\alpha=(z,\gamma)$ in the second test and
+$\alpha=\gamma$ in the first.
+
+The required invariance gives a nonzero map
+\[
+               V_\beta \longrightarrow
+                 (V_\alpha)^{\mathfrak S_z}
+\]
+for $\mathfrak S_t$, by self-duality. A vector
+fixed by the row groups of $\beta$ then gives
+a vector fixed by the row groups of $(z,\beta)$.
+For $z>0$, dominance implies
+$\gamma\unrhd\beta$ when $z\ge\beta_1$.
+If $\beta_1>z$ dominance already fails in
+the first row. For $z=0$ the same comparison
+holds by omitting that row.
+
+For the reverse comparison realize $V_\alpha$
+inside the word module for $\alpha$. If $z>0$,
+restrict a vector fixed by $\mathfrak S_z$
+to words having the first letter on all
+$z$ designated singles. This map into the
+word module of shape $\gamma$ on the remaining
+places is injective. Indeed, changing one
+occurrence of letter $j>1$ to letter one
+and summing over choices annihilates
+$V_\alpha$. This equivariant map has target
+with a count $z+1$, excluded by dominance.
+Suppose the restriction is zero. In a word
+with $s>0$ incorrect letters on the singles
+change one such $j$ to one. At the resulting
+word the coefficient of the zero image is
+the sum over reverse changes. The $z-s+1$
+changes on singles give equal copies of the
+original coefficient by invariance, the rest
+give zero by induction on $s$. This proves
+injectivity. For $z=0$ use the word inclusion
+itself. Hence $\beta\unrhd\gamma$, and
+$\beta=\gamma$ occurs at most once.
+
+Finally (SD4) at equality permits a common
+decreasing ordering of $e_j,o_j$. Their
+sorted lists agree, so
+$e_j=o_j=c_j/2$ for every $j$. This is a
+unique distribution, including any ties.
+The single possible map above is unique up
+to scalar by the multiplicity bound and the
+scalar endomorphism test. This proves the
+one-dimensional upper bound. No arbitrary
+choice of a sign at a zero, or of a separate
+line on the second parity, has entered the
+proof.
