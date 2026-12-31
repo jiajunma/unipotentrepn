@@ -1130,3 +1130,9 @@ import CombUnipotent.LeviExtension.SignedLayerTotal
 import CombUnipotent.LeviExtension.SignedLayerRank
 import CombUnipotent.LeviExtension.SignedLayerCycle
 import CombUnipotent.LeviExtension.SignedLayerTransport
+import CombUnipotent.LeviExtension.IncidencePathBase
+import CombUnipotent.LeviExtension.IncidencePathMap
+import CombUnipotent.LeviExtension.IncidencePathRank
+import CombUnipotent.LeviExtension.IncidencePathClass
+import CombUnipotent.LeviExtension.IncidencePathTime
+import CombUnipotent.LeviExtension.IncidencePathLift
