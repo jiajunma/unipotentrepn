@@ -1,0 +1,85 @@
+{
+  "id": "OscillatorBlockProduct",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/integrals.md",
+  "statement": "For these actual blocks the ordinary and reversed Hom models agree symplectically with their polarizations. The Schwartz space and polynomial image are the corresponding completed projective and algebraic products respectively. The compact and Lie actions on the blocks and both pairings agree.",
+  "stmt_deps": [
+    "JAMSDoubleBlocks"
+  ],
+  "proof_deps": [
+    "ACV3",
+    "ACV4",
+    "JAMSOscillator",
+    "JAMSLemma43",
+    "JAMSProposition612",
+    "GaussianPolynomials"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6–7, all classical dual signatures of Table 2.1, full compact and both covering actions, any positive normalization of Haar. Use A02–A04. Use the actual paired actions for the smooth conclusions.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/integrals.md",
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/blueprint/papers/lifts/quotients.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/integrals.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For each intermediate signature use the\nSchwartz oscillator of V3 and its polynomial\nGaussian subspace $P_{S,A}$ or $P_{U,S}$.\nUse the indicated block embeddings.\nOn the two Hom spaces take the adjoint of the\nfirst map, regarding the resulting source as\n$V_A^-$, and retain the second map. This\nidentifies their sum with the maps from\n$V_A^-\\oplus V_U$ to $V_S$. On the first\nsummand the adjoint is bilinear. The old\ndouble adjoint is negative, since the two\nsymmetries are opposite. With the sign change\non $V_A^-$ the adjoint of the new map is\nthe old map itself. In the trace convention\n$\\eta_W\\operatorname{tr}(f^*g)$ of V3\none has $\\operatorname{tr}(fg^*)=\n-\\operatorname{tr}(f^*g)$ and\n$\\eta_{A^-}=-\\eta_S$, giving the same alternating\nform. The adjoint commutes with the real\nstructures by the defining equation for $B$.\nIn the polarization equation of T1 the\nadjoint preserves the normalized sign of a\nmap that reversed it. Reversing $L_A$ makes\nit reversing on the new block. Thus the\npositive polarizations agree, also on the\nconjugate halves.",
+      "uses": [
+        "ACV3",
+        "ACV4",
+        "JAMSOscillator",
+        "JAMSLemma43",
+        "JAMSProposition612",
+        "GaussianPolynomials"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use product orthonormal symplectic coordinates\nunder this identification. The Heisenberg\noperators and vacuum are products. Acting by\nall creation operators now identifies precisely\n$$\n     P_{R,S}=P_{S,A}\\otimes P_{U,S} .                        \\tag{RB13}\n$$\nPure product waves are Schwartz dense by V3.\nThe group actions on the product agree with\nthe normalized ambient action on the blocks.\nFor the infinitesimal action this follows from\nthe sum of the two symmetrized quadratics of\nV4. For the group check first the vacuum\ncharacters on the compact factors. On $S$\nthe two powers add, with the $A$ grading\nreversed in $R$. On $A$ the determinant on\nthe positive grading changes to its reciprocal\nfor an oppositely graded paired block and the power changes\nsign as well. On a metaplectic $A$ this uses\nthe inverse root, including the prescribed\ndeck value. Ordinary orthogonal and quaternionic Hermitian factors have trivial\nvacuum action on every component. The $U$\nfactor is unchanged. Thus the vacuum equations\nthemselves agree. For another way to extend\nthe check, the quotient of the two implementers\ncommutes with Heisenberg translations and\nmodulations. It is scalar by the rank-one\nkernel argument after (PI9). Its derivative\nis zero by the quadratic formula, and the\ncompact check and polar paths give scalar one.\nThis also identifies the unitary oscillator\npairings up to the positive vacuum normalization.\nThe same calculation applies to the smaller\nsignatures in (RB4). In the $M$ case the\ntwo $S$ deck signs cancel. Haar pushforward\nto the matrix group only changes a positive\nconstant.",
+      "uses": [
+        "ACV3",
+        "ACV4",
+        "JAMSOscillator",
+        "JAMSLemma43",
+        "JAMSProposition612",
+        "GaussianPolynomials"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For an orthogonal direct sum of real symplectic frames the\nproduct identifies the completed projective product of the\ntwo Schwartz spaces with the Schwartz space on the product\nof position spaces. Indeed use the real Gaussian and the\nnormalized products $h_\\alpha$ of creators divided by the\nsquare roots of the multi-factorials. Normalize the one-letter\noperators to $a_j=(x_j+\\partial_j)/\\sqrt2$ and\n$a_j^*=(x_j-\\partial_j)/\\sqrt2$. They are formal adjoints,\ntheir only nonzero mutual brackets are\n$[a_j,a_j^*]=1$, and the $a_j$ kill the vacuum. Moving\none annihilator through the product gives the lowering\ncoefficient $\\sqrt{\\alpha_j}$, and creation gives\n$\\sqrt{\\alpha_j+1}$. This proves orthonormality by induction\nand polynomial Gaussian density gives completeness.\nEach Schwartz seminorm of $h_\\alpha$ grows at most polynomially\nin $1+|\\alpha|$ by the word norm comparison in I1. Conversely\nthe coefficients of a Schwartz function decay faster than any\npower, using the arbitrarily high powers of\n$1+\\sum a_j^* a_j$ and integration by parts.\nThe same holds for the double indices on a product.\nHence\n$$\n           f\\longmapsto\n              \\sum_{\\alpha,\\beta}\n                 (f,h_\\alpha h_\\beta)\\,\n                    h_\\alpha\\otimes h_\\beta\n$$\nconverges absolutely for every projective seminorm and is\ncontinuous, since a sufficiently high weighted $\\ell^1$\nsum is bounded by one of those word norms times a convergent\nscalar sum. The product is continuous by direct differentiation.\nThe compositions are identities on Gaussian polynomials and\nthen by density. This also covers an empty frame.",
+      "uses": [
+        "ACV3",
+        "ACV4",
+        "JAMSOscillator",
+        "JAMSLemma43",
+        "JAMSProposition612",
+        "GaussianPolynomials"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

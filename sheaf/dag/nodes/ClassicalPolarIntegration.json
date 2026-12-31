@@ -1,0 +1,63 @@
+{
+  "id": "ClassicalPolarIntegration",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_spherical.tex",
+  "statement": "The full group has the stated polar coordinates and radial upper estimate (XI3), including the equal split signature and empty root systems.",
+  "stmt_deps": [
+    "JAMSRadialParameters"
+  ],
+  "proof_deps": [
+    "ClassicalRadialWords",
+    "ACC1",
+    "RealPairPolar"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6–7, all classical dual signatures of Table 2.1, full compact and both covering actions, any positive normalization of Haar. Use A02–A04. Use the actual paired actions for the smooth conclusions.",
+    "issue": 2,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_spherical.tex",
+      "lean/blueprint/src/chapters/written_paintednorm.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_spherical.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Every element is in $K a(t) K$ with\n$t_0\\ge\\cdots\\ge t_{r-1}\\ge0$. To check this\nwrite it as a compact times a positive element\nby polar decomposition. The adjoint preserves\nthe group since the form matrix is unitary with\nsquare $\\sigma$. The adjoint for the form takes\na positive isometry to its inverse. Thus real\npowers of this positive element preserve the\nform by diagonalization, and its self-adjoint\nlogarithm $X$ anticommutes with the form matrix.\nFor the quaternionic spectral argument view\na self-adjoint operator on the complex space.\nEach real eigenspace is stable under $\\mathbf j$\nand has a basis in orthonormal pairs by C1.\nThe positive eigenspaces of $X$ form an isotropic\nspace and are taken isometrically to the negative\nones by $B$. Complete frames in the zero space\nusing the same constructions as for (XI1).\nThis gives the asserted compact change of basis.\nFor the real symmetric and Hermitian cases each\npair has used one unit of each sign. For the\nskew cases the remaining dimension specifies\nthe required frame.",
+      "uses": [
+        "ClassicalRadialWords",
+        "ACC1",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For any nonnegative bound $f(t)$ uniform on\nthe two compact factors, Haar integration is\nbounded by a positive constant times\n$$\n       \\int_{t_0\\ge\\cdots\\ge t_{r-1}\\ge0}\n             f(t)\\prod_{\\alpha>0}(\\sinh\\alpha(t))^{m_\\alpha}\n                                      \\,dt\n                \\ \\le\\ \\int f(t)e^{2\\rho(t)}\\,dt ,           \\tag{XI3}\n$$\nwhere $m_\\alpha$ denotes the multiplicity.\nHere is the Jacobian argument. Take local frames\nfor $K/M_0$ on the left, and the full $K$ on\nthe right. This covers all products since\n$M_0$ commutes with $a(t)$. After translation\nthe right columns supply $\\mathfrak k$,\nthe middle columns $\\mathfrak a$. For each\npositive-weight vector $Y$, a remaining compact\ncolumn on the left is $Y+\\theta Y$ modulo the\ncentralizer. Its translate by\n$\\operatorname{Ad}(a(t)^{-1})$ modulo $\\mathfrak k$\nis $-\\sinh\\alpha(t)(Y-\\theta Y)$. These vectors\naccount for the full dimension by (XI1).\nChanging the outer frames preserves the Haar\ndensity up to the compact chart factors. Take\nfinitely many bounded frame pieces by compactness.\nThe omitted walls have null image by covering\nbounded pieces of smaller dimension by small\ncubes and using local Lipschitz bounds. Off the\nwalls use countably many invertible charts and\npartition their domains disjointly. Change of\nvariables counts each image point at least once,\nwhich gives the upper bound. In rank zero the\ngroup is compact. The formula also works with\nan empty root product at positive rank.\nThis last case occurs for $D(1,1)$, with\none real axis and two\nchoices of sign for its coordinate.",
+      "uses": [
+        "ClassicalRadialWords",
+        "ACC1",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

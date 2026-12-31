@@ -1,0 +1,50 @@
+{
+  "id": "GeneralSphericalWeight",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/integrals.md",
+  "statement": "For every such group Ξ is positive, bi-compact and symmetric under inversion and has the spherical product identity. The group is unimodular.",
+  "stmt_deps": [
+    "WeakRegularMatrix"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "scope": "JAMS §6.16 on any real reductive group with the stated Cartan and Iwasawa factorizations, compact K with Haar mass one, left Haar measure and continuous unitary actions. The weak containment test applies to any second countable locally compact unimodular group.",
+    "issue": 2,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/integrals.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/integrals.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For 6.16 use the given real reductive group with maximal\ncompact $K$, Cartan involution and Iwasawa factorization\n$G=BK$, $B=AN$ closed. The modular character is trivial\non $K$. Since it is unchanged by every continuous\nautomorphism, the Cartan involution shows that it is\ntrivial on the noncompact factor too, which the involution\ninverts. This proves unimodularity. Write $x=\\beta(x)\\kappa(x)$\nin the unique product $BK$. This is a homeomorphism since\nthe inverse image of a compact set $C$ lies in the compact\n$(CK\\cap B)\\times K$ and is closed. With $dk$ of mass one,\nHaar measure is a constant times $db\\,dk$ in these coordinates.\nIndeed it is invariant under the transitive action of\n$B\\times K$ by left and inverse right translation, so pulls\nback to a Haar measure on that product.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Write $m(b)$ for the factor in\n$\\int f(yb)\\,dy=m(b)\\int f(y)\\,dy$ on left Haar measure\nof $B$. In $an$ coordinates this is $e^{2\\rho(\\log a)}$\nby conjugation on the positive root spaces. By right\ninvariance on $G$ the operators\n$$\n (U(x)F)(k)=m(\\beta(kx))^{1/2} F(\\kappa(kx))\n$$\nare unitary on $L^2(K)$. To check the norm apply the product\nmeasure formula to $u(b)|F(k)|^2$ for $u$ of integral one.\nThe product law follows by uniqueness of the two factors.\nThe spherical integral is $(U(x)1,1)$, since\n$\\log a(\\beta(kx))=-H(x^{-1}k^{-1})$ in $KAN$ notation\nand this real coefficient is unchanged by inversion.\nConsequently $\\Xi$ is positive, bi-compact, inversion\ninvariant and satisfies\n$$\n                \\int_K\\Xi(xky)\\,dk=\\Xi(x)\\Xi(y)\n$$\nby the projection onto constants. This uses the defining\nfactorizations only and includes compact components.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
