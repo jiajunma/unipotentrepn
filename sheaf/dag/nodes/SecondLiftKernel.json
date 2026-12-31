@@ -1,0 +1,54 @@
+{
+  "id": "SecondLiftKernel",
+  "kind": "statement",
+  "source": "JAMS, DOI 10.1090/jams/1082, Lemma 10.4 and Proposition 10.5, first part of T5",
+  "statement": "On every matching pair of successive joint points in good doubling the second kernel acts trivially on the first lifted fibre after the second vacuum twist, so the second quotient preserves this rank.",
+  "stmt_deps": [
+    "JAMSGeometricLift",
+    "JAMSGoodDescent"
+  ],
+  "proof_deps": [
+    "GeometricLiftKernels",
+    "JAMSLemma103",
+    "GeometricLiftOnFibres",
+    "JAMSLemma43"
+  ],
+  "bmsz": {
+    "scope": "JAMS Definitions 8.6, 10.1 and pp. 70–71. A good descent with intermediate dimension at least two. For fibre identities use the matching central sector of (4.9) without a dimension or admissibility condition. For Proposition 10.5 use genuineness when the source is metaplectic.",
+    "issue": 356,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/doubling.md",
+      "lean/blueprint/papers/parabolic/doubling.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The corrected geometric comparison in T1–T6, V8–V9. The kernel computation precedes the rank count.",
+  "proof": [
+    {
+      "text": "Write $g:W''\\to W$ for a joint point of the second step, with $gg^*=x=f^*f$ by conjugating the intermediate representative. The matrices underlying elements of $H_g$ fix $\\operatorname{im}g$ pointwise. If $g$ is onto they are the identity. Otherwise $f$ is onto by T3, and\n$$\n \\operatorname{im} f^*=\\operatorname{im}(f^*f)\n                  =\\operatorname{im}(gg^*)\\subseteq \\operatorname{im}g .\n$$\nFor every such matrix $h$, pairing $hu$ with $f^*v$ gives $fh=f$. Thus any element of $H_g$ admits the **identity** on $V$ as partner in the first joint stabilizer, including its choice of sheet. Its only action on T1 is the first target vacuum. Multiplying by the second source vacuum cancels it by T2. There are no further relations on this fibre. Thus taking this quotient preserves the full rank.",
+      "uses": [
+        "GeometricLiftKernels",
+        "JAMSLemma103",
+        "GeometricLiftOnFibres",
+        "JAMSLemma43"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

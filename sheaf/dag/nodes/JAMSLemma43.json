@@ -1,0 +1,83 @@
+{
+  "id": "JAMSLemma43",
+  "kind": "statement",
+  "source": "JAMS, DOI 10.1090/jams/1082, Lemma 4.3, T1 and V8",
+  "statement": "For every target slice orbit meeting the polarized moment image the solutions of nondegenerate image over this orbit form one joint orbit. The stabilizer sequence of 4.3 is exact as algebraic groups. The ungraded full-group assertion for (4.17) holds as well.",
+  "stmt_deps": [
+    "JAMSPolarizedMoments"
+  ],
+  "proof_deps": [
+    "ACC1",
+    "ACC8m",
+    "ACD1",
+    "ACFA1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§4.2–4.3 and 9.2, complex algebraic compact groups and the specified covers. Use (4.12) and the vacuum with correction A02.",
+    "issue": 356,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/doubling.md",
+      "lean/blueprint/papers/parabolic/doubling.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The corrected geometric comparison in T1–T6, V8–V9. The kernel computation precedes the rank count.",
+  "proof": [
+    {
+      "text": "For a first lift from $s'$ to $s$, write $V,W$ for the source and target defining spaces. Use the bilinear adjoint $B_W(u,f^*v)=B_V(fu,v)$. For $f:W\\to V$ put\n$$\n x=f^*f,\\qquad y=ff^*,\\qquad fS_W=-S_V f .\n$$\nThe last equality defines the corrected polarization. Indeed $fL_W=i\\eta_W L_Vf$, $\\eta_V=-\\eta_W$ and $i\\eta_W\\alpha_V/\\alpha_W=-1$ in D1. The adjoint **preserves** the normalized sign, by the opposite multipliers of the two forms. Thus both products reverse sign. They are skew for the corresponding bilinear forms, since $(f^*)^*=-f$. The target moment is $x$, although the arrow $f$ starts at the target.\n\nFix $x\\in\\mathfrak p_W$. On $U_x=W/\\ker x$ put\n$$\n B_x([u],[v])=B_W(u,xv),\\qquad S_x[u]=[-S_W u].\n$$\nThe form has radical zero, symmetry $-\\epsilon_W$ and grading multiplier $-\\eta_W$. The map induced by $x$ is skew and reverses the grading. For every $f$ with first moment $x$ and nondegenerate image, $\\ker f=\\ker x$ and $f$ factors through a graded isometry of $U_x$ onto its image. Conversely any graded isometric embedding $j:U_x\\to V$ gives $f=j\\circ\\mathrm{quot}$ with $f^*f=x$. The second moment on $jU_x$ is the induced $x$ because $yf=fx$. On $D=(jU_x)^\\perp$ it vanishes.",
+      "uses": [
+        "ACC1",
+        "ACC8m",
+        "ACD1",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Allow initially an arbitrary $f$ over $x$. The radical of its image is graded. Choose a graded linear complement in the image and project to it along the radical. The form pulled back to $W$ is unchanged. This produces a nondegenerate representative, also without a grading for the complex moment maps. All graded embeddings differ by an isometry of $V$ preserving the grading. In fact the complements have the same two dimensions and the same symmetry and multiplier. Match bases on the two summands when the multiplier is positive and dual bases when it is negative, as in D1. This proves the transitivity in Lemma 4.3. Forgetting the grading, existence is equivalent to $\\dim V\\ge\\operatorname{rank} x$. If the complement must be alternating its dimension is automatically even, by the same assertion for $V,U_x$. This gives the existence test of Lemma 4.4.\n\nUse $K_W,K_V$ for the **complex** compact groups including the indicated covers. Every $k\\in (K_W)_x$ acts isometrically on $U_x$. Transport this action to $jU_x$, extend by the identity on $D$ and lift to $K_V$. We have proved the exact sequence\n$$\n 1\\longrightarrow H_f\\longrightarrow\n (K_W\\times K_V)_f\\longrightarrow (K_W)_x\\longrightarrow1 .\n$$\nThe group $H_f$ is the preimage of the graded isometry group of $D$ acting trivially on $jU_x$. It includes the entire source deck group.",
+      "uses": [
+        "ACC1",
+        "ACC8m",
+        "ACD1",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the corrected (4.12), (4.13), (4.16) and (4.18). In T1\nthe quotient $U_x=W/\\ker x$, with form $B_W(u,xv)$ and the negative\ngrading, works for **every** $x$ in the target slice. Nilpotence\nfirst matters when we ask for a partition. Projection off the\nradical of the image preserves the pulled-back form, so leaves\nthe first product unchanged. All resulting nondegenerate\nrepresentatives over a fixed $x$ differ by a source isometry.\nTransport between two points of the orbit uses the target group.\nThis proves the single orbit claim with all components. The\nungraded argument gives the same statement for (4.17).",
+      "uses": [
+        "ACC1",
+        "ACC8m",
+        "ACD1",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "This gives a well-defined descent (4.15). We verify the exact\nsequence in Lemma 4.3 on algebraic groups. The action of\n$(K_W)_x$ on $U_x$ is regular. Choose a fixed linear section\nof $W\\to U_x$ and compose with the given matrix and projection.\nOn the matrix groups the joint stabilizer consists of $k$ on the\ntarget and the direct sum of its transported operation on $jU_x$\nwith any graded isometry on $D=(jU_x)^\\perp$. This parametrization\nand its inverse use only restriction to fixed subspaces and matrix\nproducts. It works over every complex algebra, using the fixed\nsplitting, since a matrix preserving the form and fixing one\nnondegenerate summand preserves its complement. Thus projection\nis onto with kernel precisely the entire group on $D$. On the\nspecified covers first include the target sheet in $k$. The\nsource lift, when needed, adds one equation $z^2=u$ for the\ndeterminant unit of the source block. It is finite free of rank\ntwo with invertible derivative. Hence the projection remains\nsurjective and faithfully flat, with kernel the full preimage\nof the group on $D$. This verifies the quotient used to descend\nthe coinvariants, also when $U_x$ or $D$ has dimension zero.",
+      "uses": [
+        "ACC1",
+        "ACC8m",
+        "ACD1",
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

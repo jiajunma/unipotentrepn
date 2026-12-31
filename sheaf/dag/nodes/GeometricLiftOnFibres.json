@@ -1,0 +1,53 @@
+{
+  "id": "GeometricLiftOnFibres",
+  "kind": "statement",
+  "source": "JAMS, DOI 10.1090/jams/1082, (4.18), T1",
+  "statement": "The fibre prescription (4.18) is algebraic, independent of the joint representative, exact and positive on actual classes, including all components and the source kernel.",
+  "stmt_deps": [
+    "JAMSGeometricLift"
+  ],
+  "proof_deps": [
+    "JAMSLemma43",
+    "ACB3",
+    "ACV1",
+    "ACCFM1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§4.2–4.3 and 9.2, complex algebraic compact groups and the specified covers. Use (4.12) and the vacuum with correction A02.",
+    "issue": 356,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/doubling.md",
+      "lean/blueprint/papers/parabolic/doubling.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The corrected geometric comparison in T1–T6, V8–V9. The kernel computation precedes the rank count.",
+  "proof": [
+    {
+      "text": "Use the joint stabilizer sequence just proved, writing $H_f$ for the full source kernel over the nondegenerate representative. On a bundle with fibre $F_y$ the lifted fibre is\n$$\n  \\big(F_y\\otimes\\zeta_{s,s'}\\big)_{H_f}.\n  \\tag{T1}\n$$\nThe joint stabilizer acts on $F_y$ by its source projection. The result is independent of the lift of $k$ by the quotient relation. It is algebraic. On the matrix groups, the chosen extension of the action on $U_x$ is algebraic in $k$. On the square-root cover the two lifts differ by the deck involution. A coefficient invariant under that change is regular downstairs by writing it in the basis $1,z$ where $z^2=\\det$. Exactness follows by compact averaging, since $H_f$ is a product of classical graded isometry groups up to the finite central cover. These claims also follow from the actual bundle comparison. In particular T1 defines an additive map on the complex Grothendieck group and preserves the cone of actual classes.\n\nFor a different representative with the same $x$ use the source transporter of 4.3. It carries the two kernels to one another by conjugation. Acting on the original fibre and the vacuum line therefore transports the coinvariants equivariantly. Different choices differ by the kernel, which acts trivially there. For a change of target representative transport by the target group and use the stabilizer action. The bundle equivalence of B3 applies to the resulting finite-dimensional algebraic representation.",
+      "uses": [
+        "JAMSLemma43",
+        "ACB3",
+        "ACV1",
+        "ACCFM1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

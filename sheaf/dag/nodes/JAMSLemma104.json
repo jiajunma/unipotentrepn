@@ -1,0 +1,57 @@
+{
+  "id": "JAMSLemma104",
+  "kind": "statement",
+  "source": "JAMS, DOI 10.1090/jams/1082, Lemma 10.4, second part of T5",
+  "statement": "For every actual source class and a fixed first intermediate signature, any nonzero effective class below its first lift remains nonzero under the second lift.",
+  "stmt_deps": [
+    "JAMSDoubledMembers"
+  ],
+  "proof_deps": [
+    "SecondLiftKernel",
+    "DoubledFibreTable",
+    "GeometricLiftKernels",
+    "JAMSLemma92",
+    "GeometricLiftOnFibres",
+    "ACB3"
+  ],
+  "bmsz": {
+    "scope": "JAMS Definitions 8.6, 10.1 and pp. 70–71. A good descent with intermediate dimension at least two. For fibre identities use the matching central sector of (4.9) without a dimension or admissibility condition. For Proposition 10.5 use genuineness when the source is metaplectic.",
+    "issue": 164,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/doubling.md",
+      "lean/blueprint/papers/parabolic/doubling.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The corrected geometric comparison in T1–T6, V8–V9. The kernel computation precedes the rank count.",
+  "proof": [
+    {
+      "text": "Split any source sheet involution by the central idempotents $(1\\pm\\zeta)/2$, here $\\zeta$ denoting the involution itself. The first lift kills the nonmatching part. For any fixed intermediate signature each orbit sees at most one source orbit by the signed descent. This permits the following test on the whole positive cone.\n\nFor Lemma 10.4, let $P$ be the first prediction for an actual source class and $0\\preceq E\\preceq P$. For each orbit $F$ with positive rank in $P$, T4 supplies a $Z$ above it. In the $B,D$ case remove one unit from any positive coordinate of $F_1$ to form $Q$. This is possible because $a>0$. In the excess-one first step use the actual complement $e$ specified by $\\sigma(s')$. For every **fixed** intermediate signature, T2 gives a unique $F$ over that $Z$.\n\nLet $L$ denote the second lifting map. For an effective class $Y$, $\\operatorname{rk}_Z LY\\le\\operatorname{rk}_F Y$ by the quotient in T1. There is equality on $P$ by the kernel calculation. Apply the inequality to $E$ and $P-E$ and add. Equality follows for $E$. Any nonzero effective $E$ has a positive rank at some $F$, since it is represented by actual finite-dimensional fibres and every zero-dimensional space is zero. Hence $LE\\ne0$. This proof works in the complexified group using only the effective cone of (4.9), even if the inequalities have been obtained from different filtrations.",
+      "uses": [
+        "SecondLiftKernel",
+        "DoubledFibreTable",
+        "GeometricLiftKernels",
+        "JAMSLemma92",
+        "GeometricLiftOnFibres",
+        "ACB3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

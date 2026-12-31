@@ -1,0 +1,64 @@
+{
+  "id": "JAMSLemma103",
+  "kind": "statement",
+  "source": "JAMS, DOI 10.1090/jams/1082, Lemma 10.3, T3",
+  "statement": "For a good descent with N≥2 the doubled size κ satisfies all plane conditions of Proposition 9.5. The induced orbit has the stated first three columns, is good for the second descent and descends to the prescribed intermediate orbit.",
+  "stmt_deps": [
+    "JAMSGoodDescent"
+  ],
+  "proof_deps": [
+    "ACI1",
+    "ACI2",
+    "JAMSLemma44",
+    "ACD1"
+  ],
+  "bmsz": {
+    "scope": "JAMS Definitions 8.6, 10.1 and pp. 70–71. A good descent with intermediate dimension at least two. For fibre identities use the matching central sector of (4.9) without a dimension or admissibility condition. For Proposition 10.5 use genuineness when the source is metaplectic.",
+    "issue": 356,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/doubling.md",
+      "lean/blueprint/papers/parabolic/doubling.md",
+      "lean/blueprint/papers/parabolic/one-plane.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The corrected geometric comparison in T1–T6, V8–V9. The kernel computation precedes the rank count.",
+  "proof": [
+    {
+      "text": "Fix the intermediate orbit $\\mathcal O$ in Definition 10.1 and put\n$$\n N=\\dim W,\\quad n=\\dim V,\\quad p=c_1(\\mathcal O),\\quad q=c_2(\\mathcal O),\n \\quad a=p-q,\\quad d=n-(N-p).\n$$\nHere $p,q$ are column lengths. The symbols $p',q'$ and $p'',q''$ retain their signature meanings. Missing columns are zero. First assume $N\\ge2$. Regularity means $d=0$ or $d>0$ with $p=q$. Goodness additionally requires $a>0$ for $B,D$, $d\\le1$ for $C,M$ and $d=0$ for the quaternionic types. Hence $d=0$ for $B,D$. The source orbit $\\mathcal O'$ has first column $u=q+d$. Set $\\delta=\\kappa-u$ as in §9.6. The doubled target $s''$ has the source type and dimensions $(p'+\\kappa,q'+\\kappa)$. Its complex orbit $\\mathcal O''$ is induced from $\\mathcal O'$.\n\n| Intermediate type | $d$ | $\\kappa$ | $\\delta$ | First three doubled columns | Second excess |\n|---|---:|---:|---:|---|---:|\n| $B,D$ | $0$ | $p-1$ | $a-1$ | $(p-1,p-1,q)$ | $1$ |\n| $C,M$ | $0$ | $p+1$ | $a+1$ | $(p+2,p,q)$ | $0$ |\n| $C,M$ | $1$ | $p$ | $-1$ | $(p+1,p,p)$ | $0$ |\n| $D^*,C^*$ | $0$ | $p$ | $a$ | $(p,p,q)$ | $0$ |",
+      "uses": [
+        "ACI1",
+        "ACI2",
+        "JAMSLemma44",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The later columns are $c_3(\\mathcal O),c_4(\\mathcal O),\\ldots$. To derive the table, substitute $n=N-p+d$ into the three formulas of Definition 10.1. In the first row $p\\ge2$ since $p>q$ and $N\\ge2$. In all rows $\\kappa>0$ and $\\kappa\\ge c_3(\\mathcal O)=c_2(\\mathcal O')$. In $C,M$, $a$ is even because one-chains pair. In quaternionic type all chain multiplicities and thus $p,q,\\kappa$ are even whenever a signed intermediate orbit exists. Even without such an orbit, the signature dimensions $N,n$ imply even $\\kappa=p=N-n$. The insertion rule of I1–I2 at the **source** type now gives the displayed columns. In particular for intermediate $C^*$ the doubled type is orthogonal $D^*$, and $a$ is even by the symplectic parity of the intermediate shape. For intermediate $D^*$ the doubled type is symplectic $C^*$, so the complex column rule needs no parity on $a$.\n\nThe last column is $N-(n+2\\kappa-c_1(\\mathcal O''))$. In the first row the two leading columns are equal, allowing excess one. In the next two the first column is strictly larger than the second, as required in doubled type $B,D$. The last row has excess zero. Deleting the first column and adding the stated excess to the new first column recovers $\\mathcal O$ throughout. This proves Lemma 10.3 also for trailing zeros.",
+      "uses": [
+        "ACI1",
+        "ACI2",
+        "JAMSLemma44",
+        "ACD1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

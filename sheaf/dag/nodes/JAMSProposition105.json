@@ -1,0 +1,96 @@
+{
+  "id": "JAMSProposition105",
+  "kind": "statement",
+  "source": "JAMS, DOI 10.1090/jams/1082, Proposition 10.5(a)–(d), V9",
+  "statement": "For a good descent with |s|≥2 let π′ be the bounded source representation for O′ with any continuous Levi extension, trivial radical and genuine in type M. Let A be its full source cycle and B the weak cycle of its actual normalized induction at O″. For intermediate B,D the full sum of P_u(A) is 2B. For C,M one has P_s(A)+P_s(A⊗det)=B. For D* one has P_s(A)=B. For C* the full sum of P_u(A) is B. All identities hold on each final signed orbit.",
+  "stmt_deps": [
+    "JAMSDoubledMembers",
+    "NormalizedCompactSections"
+  ],
+  "proof_deps": [
+    "GeometricDoubleWeak",
+    "JAMSProposition95",
+    "JAMSLemma103",
+    "ACB2",
+    "ACB5",
+    "ACB6",
+    "SmallerLeviFiltration",
+    "SmallerLeviAction",
+    "DoubledFibreTable"
+  ],
+  "bmsz": {
+    "scope": "JAMS Definitions 8.6, 10.1 and pp. 70–71. A good descent with intermediate dimension at least two. For fibre identities use the matching central sector of (4.9) without a dimension or admissibility condition. For Proposition 10.5 use genuineness when the source is metaplectic.",
+    "issue": 692,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/doubling.md",
+      "lean/blueprint/papers/parabolic/doubling.md",
+      "lean/blueprint/papers/parabolic/one-plane.md",
+      "lean/blueprint/papers/parabolic/sections.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The corrected geometric comparison in T1–T6, V8–V9. The kernel computation precedes the rank count.",
+  "proof": [
+    {
+      "text": "Take a good descent in Definition 10.1 with $N=|s|\\ge2$ as on\np. 70. Fix $s'$ and the bounded input $\\pi'$ with its specified\nLevi extension, genuine for $s'$ of type $\\widetilde C$.\nFor an intermediate signature $u$ of the given type and size\nlet $D_u$ denote the first geometric lift and $L_u$ the second.\nWrite $P_u(A)=\\operatorname{wk}(L_uD_u A)$ on the source group\nof (4.9), and take\n$$\n A=\\operatorname{AC}_{\\mathcal O'}(\\pi'),\\qquad\n B=\\operatorname{wk}\\bigl(\\operatorname{AC}_{\\mathcal O''}\n                  (\\operatorname{Ind}^{\\rm norm}\\pi')\\bigr).\n$$\nWith $S_{\\star,N}$ the full list (7.19), the four conclusions are\n$$\n\\begin{array}{c|l}\n \\star &\\text{equality}\\\\ \\hline\n B,D&\\displaystyle\\sum_{u\\in S_{\\star,N}}P_u(A)=2B\\\\\n C,\\widetilde C&P_s(A)+P_s(A\\otimes\\det)=B\\\\\n D^*&P_s(A)=B\\\\\n C^*&\\displaystyle\\sum_{u\\in S_{\\star,N}}P_u(A)=B .\n\\end{array}\n$$",
+      "uses": [
+        "GeometricDoubleWeak",
+        "JAMSProposition95",
+        "JAMSLemma103",
+        "ACB2",
+        "ACB5",
+        "ACB6",
+        "SmallerLeviFiltration",
+        "SmallerLeviAction",
+        "DoubledFibreTable"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By B2 and N3 the compact-finite source has the same symbol as\nthe zero linear section of its joint module. Restriction from\nthe full compact Levi stabilizer gives precisely the source\nstabilizer action, since the smaller group embeds and the\nvariables of the other block kill the symbol. On a finite\ncentral splitting the same comparison is valid on each\nsummand. Every layer therefore has the central sign of the\ngiven action on that summand. In the metaplectic source case\nthe prescribed sign cancels the source deck sign of the first\nvacuum. If the intermediate is metaplectic, the first vacuum\nsupplies its sign, which cancels in the second step. Thus all\ninputs lie in the matching sector used in T6.\n\nTwisting by the orthogonal determinant in the second row\npreserves the same good filtration, since the determinant\nhas zero derivative and acts by scalars. It tensors each\nfibre by its stabilizer restriction. In particular it is the\nsecond input in T4 even when the two pair modules happen to\nbe isomorphic. The extension used on the right is the given\nextension of $\\pi'$ in every row.",
+      "uses": [
+        "GeometricDoubleWeak",
+        "JAMSProposition95",
+        "JAMSLemma103",
+        "ACB2",
+        "ACB5",
+        "ACB6",
+        "SmallerLeviFiltration",
+        "SmallerLeviAction",
+        "DoubledFibreTable"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For each source orbit take each actual layer fibre. T1–T3\ngive all possible two-step incidences. Compute the second\nkernel first by $gg^*=f^*f$ as in T5. T4 then counts the\nincidences and the ranks on **each final orbit**. For $B,D$\nit gives both intermediate signatures there. For $C,\\widetilde C$\nthe two determinant terms give twice the rank in excess zero\nand the complementary eigenspaces in excess one. For $D^*$\nthe unique split is equal and for $C^*$ every even split is\nread separately. This gives T6 by the signed induction table.\nAll maps are additive because the kernel coinvariants are\nexact. T3 proves the full dimension and parity conditions of\n9.5. Its corrected (9.38) identifies the signed induction of\n$\\operatorname{wk} A$ with $B$ for this very representation.\nSubstitution gives the displayed four equalities, with zero\nterms for missing source or target orbits. No condition on the\ndimension or admissibility of a stabilizer fibre was used.",
+      "uses": [
+        "GeometricDoubleWeak",
+        "JAMSProposition95",
+        "JAMSLemma103",
+        "ACB2",
+        "ACB5",
+        "ACB6",
+        "SmallerLeviFiltration",
+        "SmallerLeviAction",
+        "DoubledFibreTable"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

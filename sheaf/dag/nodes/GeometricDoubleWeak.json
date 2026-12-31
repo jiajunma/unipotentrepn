@@ -1,0 +1,54 @@
+{
+  "id": "GeometricDoubleWeak",
+  "kind": "statement",
+  "source": "JAMS, DOI 10.1090/jams/1082, Proposition 10.5, (T6) on arbitrary stabilizer fibres",
+  "statement": "As maps on the matching sector of (4.9), the prescribed sum of the weak geometric double lifts equals signed induction of the weak source multiplied by two for B,D and by one in the other four types. The determinant input is included for C,M.",
+  "stmt_deps": [
+    "JAMSDoubledMembers"
+  ],
+  "proof_deps": [
+    "DoubledFibreTable",
+    "JAMSLemma103",
+    "GeometricLiftOnFibres",
+    "GeometricLiftKernels"
+  ],
+  "bmsz": {
+    "scope": "JAMS Definitions 8.6, 10.1 and pp. 70–71. A good descent with intermediate dimension at least two. For fibre identities use the matching central sector of (4.9) without a dimension or admissibility condition. For Proposition 10.5 use genuineness when the source is metaplectic.",
+    "issue": 356,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/doubling.md",
+      "lean/blueprint/papers/parabolic/doubling.md",
+      "lean/blueprint/papers/parabolic/one-plane.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The corrected geometric comparison in T1–T6, V8–V9. The kernel computation precedes the rank count.",
+  "proof": [
+    {
+      "text": "For each prescribed member $i$, let $D_i$ denote the first lifting map, $L_i$ the second and $A_i$ the input class. Use a common $A_0$ except for the second $C,M$ member, which uses $A_0\\otimes\\det$. Let $r$ be $2$ for $B,D$ and $1$ otherwise. On the matching sector we have\n$$\n \\sum_i \\operatorname{wk}\\big(L_i D_i A_i\\big)\n   = r\\,\\operatorname{Ind}^{s''}_{s'}\\big(\\operatorname{wk} A_0\\big).\n \\tag{T6}\n$$\nThe map on the right is the signed orbit map. Indeed apply D5 in the **doubled type**, in the order of T4.\n\n* $M,C$ with $\\delta=a-1\\ge0$ allows every $Q$ of that size once. The multiplier $r=2$ gives the two contributions.\n* $D,B$ with $\\delta=a+1$ positive odd gives a split pair of ones and multiplicity two.\n* $D,B$ with $\\delta=-1$ moves exactly one available signed unit and has coefficient one for each sign.\n* $C^*$ with $\\delta=a\\ge0$ even gives the equal pair once.\n* $D^*$ with $\\delta=a\\ge0$ even gives each even split once.\n\nThese are precisely T4. Exactness of T1 makes each output rank additive under short exact sequences. Linear extension proves T6 on the whole matching sector without selecting a basis of irreducibles. On the other central sector the geometric side vanishes by T2. No assertion equating that zero with the induction of a nonmatching class is needed.",
+      "uses": [
+        "DoubledFibreTable",
+        "JAMSLemma103",
+        "GeometricLiftOnFibres",
+        "GeometricLiftKernels"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

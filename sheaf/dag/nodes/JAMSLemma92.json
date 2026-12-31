@@ -1,0 +1,60 @@
+{
+  "id": "JAMSLemma92",
+  "kind": "statement",
+  "source": "JAMS, DOI 10.1090/jams/1082, Lemma 9.2, T2 and V8",
+  "statement": "For a signed nilpotent orbit the moment test is nonnegativity of both differences of the source signature and the signature of the tail. On descent add precisely these differences at length one and retain the shifted longer entries.",
+  "stmt_deps": [
+    "JAMSPolarizedMoments"
+  ],
+  "proof_deps": [
+    "JAMSLemma43",
+    "JAMSLemma44",
+    "ACD1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§4.2–4.3 and 9.2, complex algebraic compact groups and the specified covers. Use (4.12) and the vacuum with correction A02.",
+    "issue": 356,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/doubling.md",
+      "lean/blueprint/papers/parabolic/doubling.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The corrected geometric comparison in T1–T6, V8–V9. The kernel computation precedes the rank count.",
+  "proof": [
+    {
+      "text": "Write $F=(F_1,F_2,\\ldots)$ for the sign pairs at the bottoms of the chains of $x$ in D1. Write $\\operatorname{tail}F=(F_2,F_3,\\ldots)$ and $\\sigma(F)$ for the sum of signs over **all boxes**, alternating along each chain. A pair $e$ added to a sequence below is added at length one only. Passing to $U_x$ deletes the bottom of each chain. Its new bottom originally had the opposite sign. The minus in $S_x$ restores precisely the old bottom sign. Thus the sequence of $y$ is\n$$\n A=\\operatorname{tail}F+e,\\qquad\n e=\\sigma(s')-\\sigma(\\operatorname{tail}F).\n \\tag{T2}\n$$\nHere $\\sigma(s')$ denotes the two dimensions of the chosen signature. Both coordinates must be nonnegative and must be the sign pair of a nondegenerate graded complement. The multiplicity tests of D1 are sufficient by T1. In particular for the full complex group the columns of the descent are $(c_2+d,c_3,c_4,\\ldots)$ where $d=\\dim V-\\operatorname{rank}x$. This proves the shape assertion of Lemma 4.4.",
+      "uses": [
+        "JAMSLemma43",
+        "JAMSLemma44",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For nilpotent $x$, T2 deletes the bottom of every chain before\nadding the complement in length one. In the ungraded problem\nthe remaining dimension is $d=\\dim V-\\operatorname{rank}x$,\nwhich proves both directions of 4.4. In the graded problem it\nsuffices to check that **both** remaining dimensions in (9.14)\nare nonnegative. If the multiplier of the source form is negative,\nthe two ambient dimensions are equal and so are the two used\ndimensions by perfect pairing. The two remainders are therefore\nequal. For positive multiplier and alternating form each used\nand each ambient dimension is even, giving even remainders.\nIn the symmetric case there is no further constraint. In each\ncase one can choose the required complementary form and transport\nto $V$ by graded congruence. This proves the sufficiency in 9.2\nwithout assuming the existence of a compatible lift.",
+      "uses": [
+        "JAMSLemma43",
+        "JAMSLemma44",
+        "ACD1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

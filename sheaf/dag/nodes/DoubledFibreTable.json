@@ -1,0 +1,77 @@
+{
+  "id": "DoubledFibreTable",
+  "kind": "statement",
+  "source": "JAMS, DOI 10.1090/jams/1082, T4, all five cases of Proposition 10.5",
+  "statement": "For every source orbit of the prescribed shape and each matching stabilizer representation of dimension m the table T4 lists all surviving candidate paths, their intermediate signatures and the total ranks per final signed orbit, with separate determinant inputs.",
+  "stmt_deps": [
+    "JAMSDoubledMembers"
+  ],
+  "proof_deps": [
+    "SecondLiftKernel",
+    "GeometricLiftKernels",
+    "JAMSLemma103",
+    "JAMSLemma92",
+    "ACD1"
+  ],
+  "bmsz": {
+    "scope": "JAMS Definitions 8.6, 10.1 and pp. 70–71. A good descent with intermediate dimension at least two. For fibre identities use the matching central sector of (4.9) without a dimension or admissibility condition. For Proposition 10.5 use genuineness when the source is metaplectic.",
+    "issue": 356,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/doubling.md",
+      "lean/blueprint/papers/parabolic/doubling.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The corrected geometric comparison in T1–T6, V8–V9. The kernel computation precedes the rank count.",
+  "proof": [
+    {
+      "text": "Let $A$ be the signed source of shape $\\mathcal O'$. If no such orbit exists, the source group is zero. Write $F$ for the intermediate signed shape of $\\mathcal O$ and $Z$ for the doubled signed shape of $\\mathcal O''$. Let $0$ in a pair slot mean $(0,0)$, put $b_t=(t,t)$ and use $e_+=(1,0),e_-=(0,1)$. Concatenation is denoted by commas. For example $(P,Q,A)$ starts with the two pairs $P,Q$ and continues with all of $A$. Write $A-e$ for subtraction at length one, possible only if $e\\le A_1$.\n\nThe table lists every nonzero **candidate** over a fixed $A$. The last column is the total rank at that $Z$ for a fibre of dimension $m$ in the matching sector. In the $C,M$ rows this includes both the given fibre and its determinant translate. In $B,D$ and $C^*$ the sum ranges over all allowed intermediate signatures of size $N$.\n\n| Intermediate | Conditions | $Z$ | $F$ giving this $Z$ | Total |\n|---|---|---|---|---:|\n| $B,D$ | $Q=(v,w)$, $v+w=a-1$ | $(0,Q,A)$ | $(Q+e_+,A)$ and $(Q+e_-,A)$ | $2m$ |\n| $C,M$ | $d=0$ | $(b_1,b_{a/2},A)$ | $(b_{a/2},A)$ | $2m$ |\n| $C,M$ | $d=1$, $e=e_\\pm\\le A_1$ | $(e,0,A-e)$ | $(0,A-e)$ | $m$ |\n| $D^*$ | $d=0$ | $(0,b_{a/2},A)$ | $(b_{a/2},A)$ | $m$ |\n| $C^*$ | $Q=(v,w)$, $v+w=a$, both even | $(0,Q,A)$ | $(Q,A)$ | $m$ |\n\nAll free coordinates are nonnegative integers. Each row records the coefficient **per choice** of $Q$ or $e$. Verify it as follows.",
+      "uses": [
+        "SecondLiftKernel",
+        "GeometricLiftKernels",
+        "JAMSLemma103",
+        "JAMSLemma92",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "1. For $B,D$, T2 gives $A=\\operatorname{tail}F$ and $F=\\operatorname{tail}Z+e$ since the second excess is one. T3 gives $Z_1=0$, and $Z_2$ is unrestricted with total $a-1$. Thus the two options for $F$ differ in their total signatures. Both occur in (7.19). The second reflection preserves the whole first fibre by the kernel calculation in T5. Hence both contribute $m$.\n2. For $C,M$ with $d=0$, both steps are onto. The intermediate one-pair has to be $b_{a/2}$ by D1. Write $Z=(P,b_{a/2},A)$. The part from $A$ adds $(q,q)$ to $\\sigma(A)$ because each of its $q$ chains gains two boxes. The two-chains from $b_{a/2}$ add $(a,a)$. The prescribed increase $(p+1,p+1)$ forces $P=b_1$. Each of the two inputs has rank $m$. If the two representations happen to be isomorphic the sum still has two terms.\n3. For $C,M$ with $d=1$, $a=0$ forces $F_1=0$. The first step supplies $e$ to $A$ and the second step supplies no excess. The two-box increase on the remaining $q=p$ chains leaves exactly $e$ to be restored at $Z_1$. Thus $Z=(e,0,A-e)$. The first reflection splits the two input ranks as in T2 and the second step preserves these ranks. For a fixed $Z$ only its displayed $e$ is possible. In particular choosing one of several indistinguishable one-chains produces no extra factor.\n4. In the quaternionic types both steps are onto and $Z_1=0$. The only choice is $F_1=Z_2$. For $D^*$ the counts are equal, and for $C^*$ both are even. Here $q$ is even because the source is signed and quaternionic, so $a=p-q$ is even. In $C^*$ the allowed $F_1$ specify the intermediate signatures, while $D^*$ has just the balanced signature. Each displayed doubled orbit receives one copy of rank $m$.",
+      "uses": [
+        "SecondLiftKernel",
+        "GeometricLiftKernels",
+        "JAMSLemma103",
+        "JAMSLemma92",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In each row the remaining pairs have the required parity by D1, since moving one length changes the type to its dual. The sum over all boxes of $F$ has the intermediate signature condition by that same table. For $Z$ each chain of $A$ moved by two adds $(1,1)$, each new two-chain adds $(1,1)$ and the one-chains have been accounted for explicitly. Hence $\\sigma(Z)=\\sigma(A)+(\\kappa,\\kappa)$. Conversely every entry gives an embedding at both steps by T1 and T2. The first two columns of T3 and T2 exclude all other entries, so the rank is zero there. In particular these arguments also handle a type with no signed orbit over a specified complex bound.",
+      "uses": [
+        "SecondLiftKernel",
+        "GeometricLiftKernels",
+        "JAMSLemma103",
+        "JAMSLemma92",
+        "ACD1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
