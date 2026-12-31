@@ -265,3 +265,14 @@ projections and the trace comparison on the specified standard modules.
   \leanok
   In a short exact sequence let the two arrows intertwine the three projections onto finite windows and the three ambient endomorphisms. They induce an exact sequence on these windows. The compressed operators intertwine both induced maps by compatibility of the projection pairs. Apply finite dimensional trace additivity to that sequence, reversing the quotient intertwining identity if needed. This proves additivity of the three compressed traces even when the ambient modules are infinite dimensional.
 \end{proof}
+
+\begin{lemma}[Products in covariant order]
+  \label{lem:levi_window_word_multiply}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.window_word_inclusion, BMSZ.Theory.LeviExtension.CompactBase.window_word_product, BMSZ.Theory.LeviExtension.CompactBase.window_word_multiply}
+  \leanok
+  For $U\subseteq A$ a unital complex subalgebra and $r:K\to A$ a group action normalizing $U$, the products $u r(k)$ contain $U$ and $r(K)$ and are closed under multiplication.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $U$ be a subalgebra of a complex algebra $A$, and let $r$ be a group action by units, written as a monoid homomorphism into $A$. Assume $r(k)u r(k^{-1})$ belongs to $U$ for $u\in U$. The set $P$ of products $u r(k)$ contains every element of $U$ by taking $k=1$ and every $r(k)$ by taking $u=1$. For the product of two such elements use $u(r(k)v r(k^{-1}))r(kl)$. Its first factor belongs to $U$ and the expression equals $u r(k)v r(l)$ because the group factors cancel.
+\end{proof}

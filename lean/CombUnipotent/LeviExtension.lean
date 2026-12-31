@@ -1433,3 +1433,6 @@ import CombUnipotent.LeviExtension.WindowExactZero
 import CombUnipotent.LeviExtension.WindowExactKernel
 import CombUnipotent.LeviExtension.WindowExactExact
 import CombUnipotent.LeviExtension.WindowExactTrace
+import CombUnipotent.LeviExtension.WindowWordInclusion
+import CombUnipotent.LeviExtension.WindowWordProduct
+import CombUnipotent.LeviExtension.WindowWordMultiply
