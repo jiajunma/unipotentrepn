@@ -1164,3 +1164,7 @@ import CombUnipotent.LeviExtension.AmbientPathTime
 import CombUnipotent.LeviExtension.AmbientPathPolynomial
 import CombUnipotent.LeviExtension.AmbientPathModel
 import CombUnipotent.LeviExtension.AmbientPathEval
+import CombUnipotent.LeviExtension.PencilEntryZero
+import CombUnipotent.LeviExtension.PencilEntryVariable
+import CombUnipotent.LeviExtension.PencilEntryPolynomial
+import CombUnipotent.LeviExtension.PencilEntryValue
