@@ -1146,3 +1146,7 @@ import CombUnipotent.LeviExtension.RegularPathProduct
 import CombUnipotent.LeviExtension.RegularPathPolynomial
 import CombUnipotent.LeviExtension.RegularPathVanishing
 import CombUnipotent.LeviExtension.RegularPathEval
+import CombUnipotent.LeviExtension.RegularPathTime
+import CombUnipotent.LeviExtension.RegularPathSpecialize
+import CombUnipotent.LeviExtension.RegularPathZero
+import CombUnipotent.LeviExtension.RegularPathTransfer
