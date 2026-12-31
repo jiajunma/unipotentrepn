@@ -12306,3 +12306,21 @@ vacuum coordinate and its inverse.
   \leanok
   Fix a point in the prescribed rank bound and specialize the coefficients there. A univariate polynomial vanishing at all complex parameters is zero. Each of its coefficients consequently vanishes at every such point, hence belongs to the rank ideal. Any coefficient homomorphism killing that ideal therefore kills the polynomial on substitution of any parameter. There is no reducedness requirement on its codomain.
 \end{proof}
+
+\begin{definition}[Simultaneous polynomial representative]
+  \label{def:levi_punctured_polynomial_lift}
+  \lean{BMSZ.Theory.LeviExtension.Effective.polynomialLift}
+  \leanok
+  A lift of $f$ is a polynomial in the time variable with coefficients in the middle coordinate ring whose evaluation in the given algebra is $\alpha(f)$ and whose evaluations at all middle points $y$ and times $a$ agree with $\beta_{y,a}(f)$. The predicate asserts existence.
+\end{definition}
+
+\begin{lemma}[Closure of simultaneous polynomial lifts]
+  \label{lem:levi_punctured_polynomial_mul}
+  \lean{BMSZ.Theory.LeviExtension.Effective.punctured_polynomial_constant, BMSZ.Theory.LeviExtension.Effective.punctured_polynomial_add, BMSZ.Theory.LeviExtension.Effective.punctured_polynomial_mul}
+  \leanok
+  The simultaneous lifting property contains the constants and is closed under addition and multiplication.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The constant lift uses the constant polynomial with the same scalar coefficient in the ambient coordinate algebra. Sums and products lift by the respective operations because substitution preserves addition and multiplication, both on the symbol and at every middle value.
+\end{proof}

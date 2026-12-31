@@ -1975,3 +1975,7 @@ import CombUnipotent.LeviExtension.PencilSpecialFixed
 import CombUnipotent.LeviExtension.PuncturedPolynomialPoint
 import CombUnipotent.LeviExtension.PuncturedPolynomialCoefficient
 import CombUnipotent.LeviExtension.PuncturedPolynomialZero
+import CombUnipotent.LeviExtension.PuncturedPolynomialLift
+import CombUnipotent.LeviExtension.PuncturedPolynomialConstant
+import CombUnipotent.LeviExtension.PuncturedPolynomialAdd
+import CombUnipotent.LeviExtension.PuncturedPolynomialMul
