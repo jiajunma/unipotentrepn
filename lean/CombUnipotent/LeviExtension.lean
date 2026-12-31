@@ -1540,3 +1540,7 @@ import CombUnipotent.LeviExtension.PencilShortPair
 import CombUnipotent.LeviExtension.PencilShortZero
 import CombUnipotent.LeviExtension.PencilShortSign
 import CombUnipotent.LeviExtension.PencilShortNormalized
+import CombUnipotent.LeviExtension.PencilDoubleEntry
+import CombUnipotent.LeviExtension.PencilDoubleRange
+import CombUnipotent.LeviExtension.PencilDoubleProjection
+import CombUnipotent.LeviExtension.PencilDoubleSeparation
