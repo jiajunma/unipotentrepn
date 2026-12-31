@@ -1979,3 +1979,6 @@ import CombUnipotent.LeviExtension.PuncturedPolynomialLift
 import CombUnipotent.LeviExtension.PuncturedPolynomialConstant
 import CombUnipotent.LeviExtension.PuncturedPolynomialAdd
 import CombUnipotent.LeviExtension.PuncturedPolynomialMul
+import CombUnipotent.LeviExtension.PuncturedPolynomialInduction
+import CombUnipotent.LeviExtension.PuncturedPolynomialKernel
+import CombUnipotent.LeviExtension.PuncturedPolynomialFormula
