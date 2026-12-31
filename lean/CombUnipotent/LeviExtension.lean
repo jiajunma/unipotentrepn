@@ -1960,3 +1960,6 @@ import CombUnipotent.LeviExtension.PencilSpecialZero
 import CombUnipotent.LeviExtension.PencilSpecialSum
 import CombUnipotent.LeviExtension.PencilSpecialEvaluation
 import CombUnipotent.LeviExtension.PencilSpecialRank
+import CombUnipotent.LeviExtension.PencilSpecialEntry
+import CombUnipotent.LeviExtension.PencilSpecialImage
+import CombUnipotent.LeviExtension.PencilSpecialNegative
