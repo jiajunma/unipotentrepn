@@ -1,0 +1,90 @@
+{
+  "id": "PositiveInductionTrace",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_separation.tex",
+  "statement": "On all smooth compact tests the character of normalized unitary induction is (S2), the Levi distribution applied to the half-modulus transform.",
+  "stmt_deps": [
+    "PositiveCharacterTest"
+  ],
+  "proof_deps": [
+    "PositiveInductionHaar",
+    "PositiveParabolicInduction",
+    "PositivePacketTrace",
+    "ACV1",
+    "CompactSectionAction"
+  ],
+  "bmsz": {
+    "scope": "On the six classical isometry groups of Counting and their linear and isometry Levi factors with full compact and kernel actions take unitary realizations of positive pairs of finite length. Use Haar densities with probability compact measure and smooth compactly supported scalar tests.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_separation.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "We claim\n$$\n \\Theta_{\\rm ind}(f)=\\Theta_L\\left(\n m\\longmapsto\\Delta(m)^{1/2}\\int_{K,N} f(kmnk^{-1})\\,dk\\,dn\n                                      \\right).               \\tag{S2}\n$$\nHere $P=LN$ is the actual stabilizer of the given\nflag, $\\Delta(m)=|\\det(\\operatorname{Ad}(m)|_{\\mathfrak n})|$\nas a character of $L$, and $\\Theta_L$ is the trace of\nthe unitary inducing action $\\tau$. Pull back to the\nproduct when a common central kernel is used. Matching\nsigns make the resulting operator independent of the\nchoice of lift. We take probability on compact groups,\nfix Haar densities on $G,L$ and normalize $dn$ by\n$$\n         dg=dk\\,\\Delta(m)\\,dm\\,dn,\\qquad g=kmn .              \\tag{S2a}\n$$",
+      "uses": [
+        "PositiveInductionHaar",
+        "PositiveParabolicInduction",
+        "PositivePacketTrace",
+        "ACV1",
+        "CompactSectionAction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use left translation and\n$F(gmn)=\\Delta(m)^{-1/2}\\tau(m)^{-1}F(g)$, the inverse\nargument version of C3. For compactly supported\nsmooth $f$ with a finite span under both compact\ntranslations, the kernel from $k'$ to $k$ is\n$$\n     A(k,k')=\\int_{L,N} f(kmn{k'}^{-1})\n                \\Delta(m)^{1/2}\\tau(m)\\,dm\\,dn .              \\tag{S2b}\n$$\nIndeed in $\\int f(ky^{-1})F(y)\\,dy$ substitute $y=k'mn$\nby (S2a). On inverting the Levi and replacing $n$ by\n$mn^{-1}m^{-1}$ the radical Jacobian is $\\Delta(m)$,\ngiving (S2b). The integration is over a common compact\nset by closedness of $P$, compactness of $K$ and\nthe continuous inverse to $L\\times N\\to P$. The scalar\ntest after integration in $n$ has bounded left and\nright $K_L$ types uniformly in $k,k'$, by moving the\ncompact translations to the two flag frames. Thus all\noperators in (S2b) factor on both sides through the\nsame finite sum of compact Levi isotypes. As functions\nof $k,k'$ they are finite sums of products of scalar\ncompact coefficients times finite matrices.\n\nChanging either frame by $K_L$ shows\n$A(ku,k'u')=\\tau(u)^{-1}A(k,k')\\tau(u')$.\nHere is the trace calculation on spaces where\nevaluation is defined. Write $E$ for the inducing\nHilbert space, and let $Y$ be the closed subspace\nof $C(K,E)$ of functions satisfying the covariance\nunder $K_L$. Use the uniform norm. This is\na Banach space. The evaluation maps\n$Y\\to E$ are continuous and jointly continuous\nin the section and the point, by the uniform\nbound and continuity of a fixed section.\nTogether they separate sections.",
+      "uses": [
+        "PositiveInductionHaar",
+        "PositiveParabolicInduction",
+        "PositivePacketTrace",
+        "ACV1",
+        "CompactSectionAction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Expand the dependence on the second variable\n$t=k'$ in independent continuous coefficients and\nuse a basis in the dual of the common finite\nsource space, extending the dual functionals by\nthe orthogonal projection. This gives the\nfinite series\n$$\n A(k,t)x=\\sum_i b_i(t)d_i(x)v_i(k),\\qquad\n b_i\\in C(K),\\quad d_i\\in E^*,\\quad v_i\\in Y .\n$$\nIndeed take the products of the independent\nscalar functions and the independent functionals\nas the index set. Comparing their coefficients\nunder $k\\mapsto ku$ gives the required covariance\nfor each $v_i$. Only continuity of the vectors\n$v_i$ on the compact group is used.",
+      "uses": [
+        "PositiveInductionHaar",
+        "PositiveParabolicInduction",
+        "PositivePacketTrace",
+        "ACV1",
+        "CompactSectionAction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The two contractions are\n$$\n  \\ell_i(F)=\\int_K b_i(t)d_i(F(t))\\,dt,\\qquad\n  x_i=\\int_K b_i(t)v_i(t)\\,dt .\n$$\nThey give $\\sum_i v_i\\ell_i$ on $Y$ and\n$\\sum_i x_i d_i$ on $E$, the latter by integrating\n$A(k,k)$ and using (S2b). The former formula\nextends to the induced Hilbert space since\n$|\\ell_i(F)|\\le\\|b_i\\|_2\\|d_i\\|\\|F\\|_2$.\nIt agrees there with the integrated representation\nby equality on the dense continuous sections.\nIn particular point evaluation on arbitrary\nHilbert vectors is unnecessary. The trace of\na finite sum of rank-one operators is the sum\nof the diagonal pairings, by computing on the\nspan of the output vectors. Hence\n$$\n    \\sum_i\\ell_i(v_i)=\\sum_i d_i(x_i)\n$$\ngives (S2) for the finite tests. Both sums are\nfinite even if the inducing representation has\ninfinite dimension. For arbitrary tests pass to the limit\nby the compact approximations above. The transform in\n(S2) is continuous on a fixed support, since derivatives\nmay be taken under the integral over the common compact\nset. This argument takes traces only after smoothing.",
+      "uses": [
+        "PositiveInductionHaar",
+        "PositiveParabolicInduction",
+        "PositivePacketTrace",
+        "ACV1",
+        "CompactSectionAction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

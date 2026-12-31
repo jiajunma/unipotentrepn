@@ -1,0 +1,79 @@
+{
+  "id": "CountingAxisDensity",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_separation.tex",
+  "statement": "For a smooth Levi coefficient the extra factor in normalized restriction on one assignment of the induction integral is the discriminant factor inside the Levi alone.",
+  "stmt_deps": [
+    "CountingAxis"
+  ],
+  "proof_deps": [
+    "CountingAxisFlags",
+    "CountingFrameRestriction",
+    "PositiveInductionHaar",
+    "PositiveInductionTrace",
+    "ACC1"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero. For the split-axis and overlap assertions restrict to B,C,M,D. In D take positive residual dimension. A split-axis calculation requires a nonempty list, with a nonempty ambient split plane. The good factor may be a line or a space of dimension zero. Within a good group the last special hyperbolic plane uses one ordered frame component at a time.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_separation.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Here is the density computation for one alternative.\nFor the moment take smooth coefficient functions on\nthe Levi, working in local frames. The integration\nin (S2) can be written as integration in $g$ and a\nflag $y$, subject to $gy=y$. In local flag coordinates\nuse the delta function of $gy-y$, with the tangent\ndensity corresponding to $dy$, and multiply the\nintegrand by $\\Delta_P(m)^{-1/2}$. In fact at the\nreference flag the delta removes the compact quotient\ncoordinate in (S2a), leaving $\\Delta_P(m)\\,dm\\,dn$,\nso the result is exactly (S2). At another flag use\nits compact representative. This description is\nindependent of flag coordinates because the determinants\nin the delta and the coordinate density cancel.",
+      "uses": [
+        "CountingAxisFlags",
+        "CountingFrameRestriction",
+        "PositiveInductionHaar",
+        "PositiveInductionTrace",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the split slice put $g=(t,h,t^{-1})$. Flags of the\ngiven pattern form a copy of a smaller flag space in\n$Z$. Its tangent is the zero weight space of the split\ndilation, by taking the quotient of the ambient Lie\nalgebra by the flag stabilizer in a frame adapted to\nthe two lines. The nonzero weights give the normal\nspace. Write $A$ for the induced action on this\nnormal space at a fixed flag. It has no eigenvalue\none, since the off-block eigenvalues are ratios of\nseparated eigenvalues, or $t^{\\pm 2}$. The equations\nin the normal coordinates therefore integrate out\nwith factor $|\\det(1-A)|^{-1}$. Explicitly their\ndifferential in those variables is $A-1$, and\ntheir zero solution is the smaller flag locus locally\nby the inverse function theorem. The remaining\nequations are exactly the smaller fixed flag equations.\nThey are submersive in the remaining group variable\nby transitivity on that flag space. The ratio of the\ntwo inverse half moduli is $|\\det A|^{1/2}$, since\nthe tangent determinant on a flag is the inverse\nparabolic modulus. The total extra factor before\nnormalizing the restriction is therefore\n$$\n          |\\det(1-A)\\det(1-A^{-1})|^{-1/2}.\n$$\nThe normal space and its dual account for all the\nnonzero split weights of the ambient Lie algebra\nexcept those in the flag Levi. Indeed take the flag\nfiltration, with quotients the tangent, the Levi\nand the radical dual to the tangent, and retain\nthe nonzero dilation weights. The determinant is\nmultiplicative in this filtration since the dilation\ncommutes with $g$. Consequently multiplying by\n$D_{G/L_1}$ as in (S3) leaves exactly the corresponding\nnormalized restriction factor \\emph{inside the Levi}.",
+      "uses": [
+        "CountingAxisFlags",
+        "CountingFrameRestriction",
+        "PositiveInductionHaar",
+        "PositiveInductionTrace",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The computation uses quotient Haar density consistently. At the fixed flag use as tangent density the image of compact Haar probability on that flag space. At the identity coset the tangent derivative of the compact variable in (S2a) is exactly this quotient map. For the smaller space use the analogous normalized density. The auxiliary tangent density cancels against the fixed-point delta in both computations. Thus changing the probabilities separately introduces no assignment-dependent constant. The duality assertion follows by the perfect opposite block trace pairing. It includes a point flag with determinant one.",
+      "uses": [
+        "CountingAxisFlags",
+        "CountingFrameRestriction",
+        "PositiveInductionHaar",
+        "PositiveInductionTrace",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

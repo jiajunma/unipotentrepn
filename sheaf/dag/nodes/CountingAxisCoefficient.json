@@ -1,0 +1,95 @@
+{
+  "id": "CountingAxisCoefficient",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_separation.tex",
+  "statement": "For the actual induction an axis entering a scalar block gives the internal normalized linear restriction. An axis staying in the good block gives its normalized restriction followed by the smaller incidence, annihilated by the corresponding good polynomial in ∂ᵤ².",
+  "stmt_deps": [
+    "CountingAxis"
+  ],
+  "proof_deps": [
+    "CountingAxisDensity",
+    "CountingAxisBranch",
+    "CountingAxisEquation",
+    "CountingPositiveColumn",
+    "PositiveInductionTrace",
+    "CountingFrameRestriction"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero. For the split-axis and overlap assertions restrict to B,C,M,D. In D take positive residual dimension. A split-axis calculation requires a nonempty list, with a nonempty ambient split plane. The good factor may be a line or a space of dimension zero. Within a good group the last special hyperbolic plane uses one ordered frame component at a time.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_separation.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "We explain extension of this calculation to the\ncoefficient distribution. The formula before taking\na split slice is integration on the smooth incidence\n$(g,y)$ with $gy=y$. In a flag frame its map to the\nLevi is projection from the local product of the\nflag chart, Levi and radical, hence submersive.\nWe use a distribution as a generalized function\nrelative to Haar density. Pullback by a submersion\nmeans integration of test densities in the remaining\nfree coordinates. In product charts it is continuous\non distributions, and successive submersions compose\nby successive integration. All these rules follow\nalso by approximating locally with smooth functions\nby convolution after a cutoff.",
+      "uses": [
+        "CountingAxisDensity",
+        "CountingAxisBranch",
+        "CountingAxisEquation",
+        "CountingPositiveColumn",
+        "PositiveInductionTrace",
+        "CountingFrameRestriction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is the frame change in detail. Retain the ambient\nconjugating coordinates of (S3) on the incidence.\nWrite $q$ for the preceding submersion to the Levi.\nAdjoin an independent Levi frame $l$, using a test\nbump of Haar integral one in that variable. Replacing\n$q$ by $l q l^{-1}$ leaves the pulled back coefficient\nunchanged. In coordinates $(l,q,\\ldots)$ this follows\nby invariance for each fixed $l$ and integration of\nthe test in $l$. One may now replace $l$ by $l a$\nwhere $a$ is a smooth Levi frame change depending\non the incidence point. This is an invertible change\nof the extra variable, preserving its Haar density.\nThe original pulled back coefficient was constant in\nthat variable. This justifies choosing a basis adapted\nto the prescribed spectral lines before removing the\nextra variable, even if the adapted diagonal block\nalone would no longer be a submersion to the whole Levi.",
+      "uses": [
+        "CountingAxisDensity",
+        "CountingAxisBranch",
+        "CountingAxisEquation",
+        "CountingPositiveColumn",
+        "PositiveInductionTrace",
+        "CountingFrameRestriction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the adapted basis complete a smaller flag frame by\nadjoining the specified lines in their slots and then\nthe dual basis. If the pair remains in the good block,\nthe free $l$ supplies its conjugating coordinates in\n(S3). The other variables of that block are $t$ and\nthe residual diagonal block of the smaller incidence.\nThey are free coordinates there, by the same product\nof a flag chart, Levi and radical. In these coordinates\n(S3) says that the generalized function pulled back\nfrom the good group is its normalized restriction\ndivided by its own $D$ factor, constant along the\nfree frames. This follows by dividing the test-density\nfactor $D$ by the Jacobian $D^2$. If the line enters\na scalar block, its coefficient is already smooth\nand the good coefficient uses the free smaller\ndiagonal block unchanged. Thus in either case the\nremaining coefficient is pulled back by a submersion.\nApproximate it in those variables, keeping the frame\nvariables free. The smooth density computation passes\nto the limit, with the extra bump integrating to one.\nA finite partition on the test support suffices.\nThis proves the restriction formula without evaluating\na distribution on a possibly singular conjugacy class.",
+      "uses": [
+        "CountingAxisDensity",
+        "CountingAxisBranch",
+        "CountingAxisEquation",
+        "CountingPositiveColumn",
+        "PositiveInductionTrace",
+        "CountingFrameRestriction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "It follows that deletion of an axis assigned to a\nlinear block contributes the normalized restriction\nof that block's character, with the chosen line read\nas $t$ or $t^{-1}$. An axis assigned to the good\ngroup contributes its normalized restriction there,\nfollowed by the smaller flag integral, which is\nindependent of the deleted variable. In particular\nthis second contribution is killed by (S5) for the\ngood parameter. For an isolated pair in disjoint\nspectral intervals the same proof works without\nthe largest-modulus condition. The only requirements\nare separation from the complementary spectrum and\nfrom the partner. This permits any specified axis\nto be deleted first.\n\nIn the two-dimensional orthogonal endpoint use the equation in either ordered frame separately. If a complementary frame is changed by reflection on a nonzero orthogonal good block, use the conjugate coefficient, which here agrees with the original one by S2 of the mixed calculation. The invariant centre gives the same differential equation in both frames. Restrictions to the other assignments have locally constant incidence indicators, so differentiation on the separated open creates no boundary term.",
+      "uses": [
+        "CountingAxisDensity",
+        "CountingAxisBranch",
+        "CountingAxisEquation",
+        "CountingPositiveColumn",
+        "PositiveInductionTrace",
+        "CountingFrameRestriction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
