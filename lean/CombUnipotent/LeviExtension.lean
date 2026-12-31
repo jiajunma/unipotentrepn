@@ -1830,3 +1830,6 @@ import CombUnipotent.LeviExtension.PencilFibreEvaluation
 import CombUnipotent.LeviExtension.PencilFibreWitness
 import CombUnipotent.LeviExtension.PencilFibreRange
 import CombUnipotent.LeviExtension.PencilFibreExtension
+import CombUnipotent.LeviExtension.PencilFibreInverse
+import CombUnipotent.LeviExtension.PencilFibreClosed
+import CombUnipotent.LeviExtension.PencilFibreSeparation
