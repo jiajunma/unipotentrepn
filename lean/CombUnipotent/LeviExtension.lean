@@ -1953,3 +1953,4 @@ import CombUnipotent.LeviExtension.PencilRankMatrix
 import CombUnipotent.LeviExtension.PencilRankCoefficient
 import CombUnipotent.LeviExtension.PencilRankPositive
 import CombUnipotent.LeviExtension.PencilRankNegative
+import CombUnipotent.LeviExtension.PencilRankFormula
