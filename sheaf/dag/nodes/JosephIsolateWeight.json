@@ -1,0 +1,62 @@
+{
+  "id": "JosephIsolateWeight",
+  "kind": "statement",
+  "source": "Annihilator varieties, isolate",
+  "statement": "Given regular dominant η and dominant ν with ν−η integral, a simple finite tensor with that extremal weight once isolates ν after projecting η. It is allowed for Q if ν−η is in Q. It sends every Verma of parameter wη to that of wν after projection.",
+  "stmt_deps": [
+    "JosephHighestWeights"
+  ],
+  "proof_deps": [
+    "JosephIntegralCoset",
+    "JosephOrbitSums",
+    "JosephVermaTensor",
+    "JosephBlockClasses",
+    "JosephCentralCharacter"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 711,
+    "mode": "split",
+    "sources": [
+      "papers/BMSZ_annihilator_varieties.tex"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in papers/BMSZ_annihilator_varieties.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Choose the tensor whose extremal weights are $W(\\nu-\\eta)$.\nIf $\\eta+\\beta=w\\nu$, then $w\\nu-\\nu$ is in the root lattice,\nso $w$ lies in the integral reflection subgroup at $\\nu$. This\nis the root lattice stabilizer theorem, applied on the semisimple\npart. The integral subgroups at $\\eta$ and $\\nu$ agree. On real\nparts of semisimple weights take the Weyl average of the sum of\nproducts of the coroot coordinates, denoted by $(\\, ,\\,)$.\nEvery weight of $F$ has norm at most $\\|\\nu-\\eta\\|$ by the polytope\nbound. For $w$ in the integral subgroup,\n\\[\n (\\eta,\\nu)-(\\eta,w\\nu)=(\\eta-w^{-1}\\eta,\\nu)\\geq 0 .\n\\]\nTo see also the equality case, ascend from $w^{-1}\\eta$ to\n$\\eta$ by reflecting at simple integral walls with negative pairing.\nEach step adds a strictly positive integer multiple of a positive\nintegral root. It increases the pairing with a strictly dominant\npoint, hence the finite procedure terminates. Each step weakly\nincreases the pairing with $\\nu$. Equality throughout forces\nevery such reflection to fix $\\nu$ since the relevant coordinates\nof $\\nu$ are integers. The product taking $w^{-1}\\eta$ back to\n$\\eta$ is $w$ by regularity. Consequently $w\\nu\\ne\\nu$ would\ngive $\\|w\\nu-\\eta\\|>\\|\\nu-\\eta\\|$, a contradiction. The central\npart is fixed and no imaginary part was discarded in an integral\ncoordinate. The extremal multiplicity is one.",
+      "uses": [
+        "JosephIntegralCoset",
+        "JosephOrbitSums",
+        "JosephVermaTensor",
+        "JosephBlockClasses",
+        "JosephCentralCharacter"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The same tensor from\nLemma JosephIsolateWeight sends $M(w\\eta)$, after projection, to\n$M(w\\nu)$ for \\emph{every} $w$. Its Verma filtration has exactly\none surviving term, by applying $w^{-1}$ to the weights.",
+      "uses": [
+        "JosephIntegralCoset",
+        "JosephOrbitSums",
+        "JosephVermaTensor",
+        "JosephBlockClasses",
+        "JosephCentralCharacter"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

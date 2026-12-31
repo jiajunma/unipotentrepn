@@ -1,0 +1,57 @@
+{
+  "id": "CountingCoherentProjection",
+  "kind": "statement",
+  "source": "Annihilator varieties, avg",
+  "statement": "For a coherent family in disjoint blocks admitting the distinct-orbit tensors, a tensor- and block-stable subspace containing one regular value contains all values. If it contains the value at q, it contains every value of the W_q-average, which agrees there. Regular evaluation is injective.",
+  "stmt_deps": [
+    "CountingFamilies"
+  ],
+  "proof_deps": [
+    "JosephIntegralCoset",
+    "JosephOrbitSums",
+    "JosephFiniteModules"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 711,
+    "mode": "split",
+    "sources": [
+      "papers/BMSZ_annihilator_varieties.tex",
+      "lean/blueprint/papers/joseph/weights.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in papers/BMSZ_annihilator_varieties.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Define a coherent family on $\\Lambda$ by requiring the value at $q$\nto be in its block and $F\\Psi(q)=\\sum_\\beta m_F(\\beta)\\Psi(q+\\beta)$.\nFor a block-preserving tensor map apply it term by term. For\n$t\\in\\widetilde W$ replace $q$ by $t^{-1}q$ and reindex the weights\nby $t$. These operations commute and give C-3.2.\n\nChoose regular $\\eta$ in the coset such that $W(z-\\eta)$ are\ndistinct for distinct $z\\in\\widetilde Wq$, and impose the same\ncondition separately for $\\widetilde W\\mu$. Add large integer\nmultiples of $2\\rho$ to a fixed point. A nonidentity $w$ moves\n$2\\rho$, so an equation $w(z-\\eta)=z'-\\eta$ excludes at most\none multiple. The regularity conditions also exclude finitely many.\nThe centre criterion and coherence give\n\\[\n \\operatorname{pr}_{\\eta}[W(\\eta-q)]\\Psi(q)\n       =\\sum_{u\\in W_q}\\Psi(u^{-1}\\eta),\\qquad\n \\operatorname{pr}_{\\mu}[W(\\mu-\\eta)]\\Psi(\\eta)=\\Psi(\\mu).\n\\]\nIndeed a point of $W\\eta$ or $W\\mu$ lying in the coset lies in\nthe corresponding $\\widetilde W$-orbit. In the first formula\n$u^{-1}\\eta-q\\in W(\\eta-q)$ is equivalent to $uq=q$, by\nseparation. Regularity of $\\eta$ makes the resulting weights\ndistinct. In the second formula only $\\mu-\\eta$ contributes,\neven if $\\mu$ is singular. These equations prove the first assertion\nsince $W_q=1$ at a regular point. For general $q$, the first\nidentity puts the regular value of the average in $A$. Apply\nthe first assertion to this new family and evaluate at $q$.",
+      "uses": [
+        "JosephIntegralCoset",
+        "JosephOrbitSums",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the second projection of that proof, $z-\\eta$ and\n$\\mu-\\eta$ must be in the same orbit for $z\\in\\widetilde W\\mu$,\nhence $z=\\mu$. Each distinct shift occurs once. For the first,\nif $u^{-1}\\eta-q$ is in $W(\\eta-q)$ then $uq-\\eta$ and $q-\\eta$\nare in one orbit, so $uq=q$. This accounts for exactly $|W_q|$\nshifts because $\\eta$ is regular. The separation argument is vacuous\nfor the trivial Weyl group.\n\nTaking the subspace zero gives regular injectivity.",
+      "uses": [
+        "JosephIntegralCoset",
+        "JosephOrbitSums",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

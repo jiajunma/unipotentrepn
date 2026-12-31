@@ -171,6 +171,14 @@ uses the equality of ranks for a fixed intermediate signature.
 
 ## Counting and reduction
 
+[Highest weight matrices](joseph/weights.md) treats the integral
+root subsystem, the two stabilizers and generalized blocks. In
+[SHEAF, C-3.6](../../../sheaf/dag/nodes/CountingLemma36.json) the
+root calculation gives the direct matrix and equality of annihilators
+even at a singular parameter. Block inversion at a regular dominant
+point gives (3.9). The comparison of unrelated Coxeter realizations
+in Remark 3.7 is stronger and is unnecessary for this implication.
+
 [Casian’s map on all pair classes](casian/README.md) proves C-4.11 directly.
 The [polynomial cochains](casian/torsion.md) preserve every annihilating
 ideal. [One Borel per Cartan](casian/borels.md) suffices for the

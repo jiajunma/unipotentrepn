@@ -1,0 +1,53 @@
+{
+  "id": "CountingLemma35",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/weights.md §W5",
+  "statement": "C-3.5. Both actual Verma multiplicities and aΛ(u,v) vanish if uH and vH differ.",
+  "stmt_deps": [
+    "JosephMatrixData"
+  ],
+  "proof_deps": [
+    "JosephSimpleBasis",
+    "JosephIntegralCoset",
+    "JosephVermaTensor",
+    "CountingLemma34"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 711,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/weights.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=19"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/weights.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Write $B(u,v)=[M(u\\eta):L(v\\eta)]$ at a regular dominant $\\eta$.\nThen the row $a_\\Lambda(u,-)$ expressing a simple family in the\nVerma family basis is the row of $B^{-1}$. If $B(u,v)\\ne0$, PBW\ngives $v\\eta-u\\eta\\in R$, hence $v\\in uH$. Sorting by these cosets\nmakes $B$ block diagonal. Each diagonal block is triangular with\nones on the diagonal in root order, so its inverse exists integrally\nby terminating back substitution. This proves C-3.5 without using a\nformula for the nonzero entries.",
+      "uses": [
+        "JosephSimpleBasis",
+        "JosephIntegralCoset",
+        "JosephVermaTensor",
+        "CountingLemma34"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

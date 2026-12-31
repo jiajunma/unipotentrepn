@@ -1,0 +1,49 @@
+{
+  "id": "JosephRootDifference",
+  "kind": "statement",
+  "source": "Annihilator varieties, one-root",
+  "statement": "The Euler operator [C]−[K] respects the Verma composition series and takes each Verma of parameter μ to the Verma class of sμ. It is an involution on classes, for all complex parameters.",
+  "stmt_deps": [
+    "JosephRootLocalization"
+  ],
+  "proof_deps": [
+    "JosephRootTerms",
+    "JosephVermaTensor",
+    "JosephBlockClasses",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 46,
+    "mode": "split",
+    "sources": [
+      "papers/BMSZ_annihilator_varieties.tex"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in papers/BMSZ_annihilator_varieties.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Use the shifted character $m_X(\\mu)=\\dim X_{\\mu-\\rho}$.\nAll modules in this section are ordinary weight modules. Their\nsimple constituents give the same Grothendieck group as in the\ncategory allowing generalized weights. A finite linear combination of\nsimple characters determines its class. Evaluate at a maximal highest\nweight among the nonzero coordinates. Only that simple contributes,\nwith multiplicity one.\n\nWrite $D_\\alpha m(\\mu)=m(\\mu)-m(\\mu+\\alpha)$. The map\n$D_\\alpha$ is injective on finite sums of simple characters.\nA function in its kernel is constant on $\\mu+\\mathbb N\\alpha$\nand such a character vanishes sufficiently far up each string.\nThe localized module is a weight module since clearing and then\ninverting a power of $f$ shifts each weight separately. The two\nouter terms of the four-term sequence after untwisting have\nfinite weight multiplicities. The same holds for $X$ and hence\nfor $N$ by exactness. For exactness on one weight space project\na preimage using the Cartan polynomial for its finite support.\nRank-nullity gives\n\\[\n m_{\\mathcal T_s X}(s\\mu+\\alpha)=m_N(\\mu)-m_X(\\mu).\n\\]\nHere $s\\rho=\\rho-\\alpha$. Since $f$ acts bijectively on $N$,\nsubtract the equation at $\\mu$ from the one at $\\mu+\\alpha$ to get\n$$\n      (D_\\alpha m_{\\mathcal T_s X})(s\\mu)\n                    =(D_\\alpha m_X)(\\mu).\n$$\nUse additivity on the right for a Verma composition series,\nthen injectivity on the left. This proves independence of all\nchoices. For a Verma character the difference counts partitions\nof $\\nu-\\mu$ omitting the part $\\alpha$. Reflection permutes\nthe remaining parts, so the same equation holds with $M(s\\nu)$\non the left. Apply injectivity again. This proof of #70\nand #71 uses only the defining properties of a supplied\ncomplex. It proves that on simple classes $\\mathcal T_s$ extends\nlinearly to an involution since the standards span each block.",
+      "uses": [
+        "JosephRootTerms",
+        "JosephVermaTensor",
+        "JosephBlockClasses",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

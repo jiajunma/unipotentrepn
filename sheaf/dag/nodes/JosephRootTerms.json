@@ -1,0 +1,75 @@
+{
+  "id": "JosephRootTerms",
+  "kind": "statement",
+  "source": "Annihilator varieties, localized",
+  "statement": "The power localization exists. For X simple or Verma the reflected kernel K and cokernel C belong to the Borel category, have finite length and are killed by Ann X. This holds also for any model with the same fraction properties.",
+  "stmt_deps": [
+    "JosephRootLocalization"
+  ],
+  "proof_deps": [
+    "PBWFilteredBasis",
+    "JosephVermaTensor",
+    "ReductiveCompactForm"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 46,
+    "mode": "split",
+    "sources": [
+      "papers/BMSZ_annihilator_varieties.tex",
+      "lean/blueprint/papers/joseph/weights.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in papers/BMSZ_annihilator_varieties.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Here is an explicit model for the fractions in the root difference\nargument. Take the direct limit of vector spaces\n$X\\xrightarrow{f}X\\xrightarrow{f}\\cdots$ with classes $[x,j]$.\nFor $a\\in U$ and $N$ sufficiently large put\n$a[x,j]=[b x,N]$ where $f^N a=b f^j$.\nThe commutator expansion\n$f^N a=\\sum_i\\binom Ni(\\operatorname{ad} f)^i(a)f^{N-i}$\ngives such a $b$. It is unique for fixed $N$ since $U$ is a domain\nby the polynomial graded ring. Increasing $N$ multiplies $b$ on\nthe left by $f$ to the corresponding power. Replacing $(x,j)$ by\n$(fx,j+1)$ gives the same class, by cancelling $f^j$ on the right.\nCommon exponents prove linearity. To compose two actions use the\noutput denominator of the first as the input denominator of the\nsecond and multiply the two cleared equalities. This proves the\nmodule axioms. The shift in the index inverts $f$, and level zero\nhas kernel exactly the vectors killed by some power. The construction\nis exact by lifting and clearing a common denominator. It applies to\nthe zero module and to the case where all vectors are torsion.",
+      "uses": [
+        "PBWFilteredBasis",
+        "JosephVermaTensor",
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $d(x)=fx-xf$. The derivation $d$ is locally nilpotent on\n$U$ by its action on the generators and the product rule.\nIf $d^k(x)=0$, then $f^{k+n}x\\in Uf^n$. If also $xf^n=0$,\nthen $f^{k+n}x=0$. Both assertions follow by induction on $k$\nand then on $n$, using $fx=xf+d(x)$, $d(xf)=d(x)f$ and\n$d(xf^n)=d(x)f^n$. Thus the powers form a left denominator\nset, including the cancellation axiom applied to differences.\nThe fraction relations give the asserted kernel, denominator\nclearing and bijectivity. A presentation with these properties\nis unique up to isomorphism. Send $f^{-j}x$ to the same fraction\nin it. Clearing a common power checks well-definedness and\ninjectivity, and $f^b u=v f^j$ checks $U$-linearity on\n$u f^{-j}x$. A quotient of $X$ induces a quotient of $N$\nand of its cokernel by taking fractions of preimages.\n\nPut $J=\\operatorname{Ann} X$. If $a\\in J$ and $d(a)$ kills $N$ then $a$\ncommutes there with $f$, so it kills $N$ by denominator clearing.\nDescend from the last nonzero iterated commutator, all belonging\nto $J$. Thus $J$ kills $N$ and both subquotients. The inner lift\npreserves $J$, proving the claim after twisting as well.",
+      "uses": [
+        "PBWFilteredBasis",
+        "JosephVermaTensor",
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is a finite-generation proof for both terms. Write\n$\\mathfrak n_0$ for the sum of the positive root spaces other\nthan $\\mathfrak g_\\alpha$. The reflected Borel is\n$\\mathfrak h+\\mathfrak n_0+\\mathbb C f$. Root strings give\n$[f,\\mathfrak n_0]\\subseteq\\mathfrak n_0$. Indeed a nonzero\nbracket subtracts $\\alpha$ from a different positive root,\nwhich leaves a positive root different from $\\alpha$ by\nsimplicity and reducedness. It is enough to include a set\nof generators in a finite-dimensional reflected-Borel-stable\nspace $W$. Each vector is then in $A W$ for some finite\nadjoint-stable space $A\\subset U$, by the PBW filtration.\nThe identity $baw=[b,a]w+a(bw)$ makes this space stable too.\nThus after twisting we have objects of the highest weight\ncategory, to which its finite-length proof applies.\n\nBefore twisting the kernel is a submodule of the finite length\nmodule $X$. Take finitely many generators and enclose them\nin a finite-dimensional Borel-stable space $U_0$ in the kernel,\nby intersecting with it. The sum of the $f^jU_0$ for $j\\ge0$\nis finite dimensional by power torsion on a basis. Commuting\nthe Cartan and $\\mathfrak n_0$ past $f$ shows that the sum is\nstable under the reflected Borel.",
+      "uses": [
+        "PBWFilteredBasis",
+        "JosephVermaTensor",
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the cokernel let $v$ generate $X$ at weight $\\nu-\\rho$.\nPut $x_n=f^{-n}\\operatorname{loc}(v)$ in $N$ and\n$h=(\\nu-\\rho)(\\alpha^\\vee)$. These vectors generate $N$.\nIndeed write an arbitrary fraction as $f^{-j}u x_0$.\nFor $k$ large, $uf^k=f^j u'$ by local nilpotence of\n$\\operatorname{ad}f$ (use the same induction with right and\nleft exchanged), and the fraction is $u'x_k$.\nNow $f x_{n+1}=x_n$ and $x_n$ has weight $\\nu-\\rho+n\\alpha$.\nAlso $\\mathfrak n_0x_n=0$. Induct on $n$ and, for $y\\in\n\\mathfrak n_0$, on the exponent killing $y$ under\n$\\operatorname{ad}f$, using\n$f y x_{n+1}=y x_n+[f,y]x_{n+1}$ and injectivity.\nFinally\n\\[\n e x_n=-n(h+n+1)x_{n+1}.\n\\]\nThe formula starts at zero. Use $ef-fe=\\alpha^\\vee$ on\n$x_{n+1}$ and cancel $f$ to obtain the next coefficient by\nsubtracting $h+2(n+1)$ from the old one. Choose $m\\ge1$\nabove the possible positive integral zero of the coefficient.\nThen $x_m$ generates every $x_n$ by applying $e$ or $f$.\nModulo $\\operatorname{loc}(X)$ the span of\n$x_1,\\ldots,x_m$ is stable under the reflected Borel since\n$x_0$ maps to zero. This proves the required finiteness\neven for a zero localization.",
+      "uses": [
+        "PBWFilteredBasis",
+        "JosephVermaTensor",
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

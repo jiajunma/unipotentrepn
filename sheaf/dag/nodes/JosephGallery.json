@@ -1,0 +1,65 @@
+{
+  "id": "JosephGallery",
+  "kind": "statement",
+  "source": "Annihilator varieties, gallery",
+  "statement": "For λ nonintegral on an ambient simple coroot the root operator takes [L(λ)] to [L(sλ)] with equal annihilators. For d in D(Λ) and u,v in H one has [M(duλ):L(dvλ)]=[M(uλ):L(vλ)] and Ann L(duλ)=Ann L(uλ). Every w has a unique expression du. Singular parameters are allowed.",
+  "stmt_deps": [
+    "JosephRootLocalization"
+  ],
+  "proof_deps": [
+    "JosephRootDifference",
+    "JosephRootTerms",
+    "JosephVermaTensor",
+    "JosephIntegralCoset",
+    "JosephCentralCharacter",
+    "JosephFiniteModules"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 46,
+    "mode": "split",
+    "sources": [
+      "papers/BMSZ_annihilator_varieties.tex"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in papers/BMSZ_annihilator_varieties.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Work on the full root lattice coset of $\\lambda$ in the block.\nThe $\\alpha$ coordinate is nonintegral throughout. The kernel\nfor a simple module must vanish. Otherwise the highest vector\nlies in a finite-dimensional root $\\mathfrak{sl}_2$ module,\nforcing an integer coordinate. Hence $\\mathcal T_s$ is positive.\nIt maps this coset into the reflected coset by the standard formula\nand triangularity. Its inverse there is positive for the same\nreason. It therefore sends $[L(\\lambda)]$ to a single simple\n$[L(\\xi)]$. Positivity applied to a standard and its reflected\nstandard gives\n\\[\n                  \\xi\\le s\\lambda,\\qquad \\lambda\\le s\\xi\n\\]\nin root order. Put $\\delta=s\\lambda-\\xi$. Both $\\delta$ and\n$-s\\delta$ are sums of positive roots. An $s$-invariant height,\nobtained by adding a strictly positive height to its reflection,\nis positive on every positive root except $\\alpha$ and zero on\n$\\alpha$. Thus $\\delta=n\\alpha$ for some integer $n\\geq0$.\nSince $\\xi\\in W\\lambda$, the invariant \\emph{complex bilinear}\nform gives $n(n-(s\\lambda)(\\alpha^\\vee))=0$. Consequently\n$n=0$. Lemma JosephRootTerms gives the ideal inclusion and the\nreflected calculation gives its reverse.",
+      "uses": [
+        "JosephRootDifference",
+        "JosephRootTerms",
+        "JosephVermaTensor",
+        "JosephIntegralCoset",
+        "JosephCentralCharacter",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $d\\ne1$ choose an ambient simple $\\alpha$ with\n$d^{-1}\\alpha<0$. Otherwise $d^{-1}$ preserves the positive\nsystem and fixes its chamber, hence is the identity. The root\n$-d^{-1}\\alpha$ cannot be integral by the positivity hypothesis.\nThus the step $d\\mapsto s_\\alpha d$ is nonintegral at every\n$du\\lambda$ with $u\\in H$. It still takes all positive integral\nroots to positive roots, since only the image $\\alpha$ could\nchange to a negative root. The number of positive roots taken\nto positive roots increases by one. Iterate until reaching the\nidentity. At each step standards and simples transform with\nthe same labels and simple ideals stay fixed. This proves\nthe direct comparison of JosephGallery.\n\nFor any $w$ choose $u\\in H$ so that $d=wu^{-1}$ takes the\npositive integral system to positive roots. Indeed the roots\nof the integral subsystem sent to positive roots by $w$ form\nanother positive system for that subsystem. The two are conjugate\nunder $H$. Thus every highest weight annihilator in the orbit\nhas an integral representative, even when the parameter is\nsingular.\n\nThe choice is unique because H acts freely on its chambers by the integral arrangement argument.",
+      "uses": [
+        "JosephRootDifference",
+        "JosephRootTerms",
+        "JosephVermaTensor",
+        "JosephIntegralCoset",
+        "JosephCentralCharacter",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

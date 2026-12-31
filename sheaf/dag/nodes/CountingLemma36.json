@@ -1,0 +1,52 @@
+{
+  "id": "CountingLemma36",
+  "kind": "statement",
+  "source": "Counting v4, p. 19, papers/BMSZ_annihilator_varieties.tex",
+  "statement": "C-3.6, (3.9). For all d in D(Λ) and u,v in H one has aΛ(du,dv)=aΛ(u,v).",
+  "stmt_deps": [
+    "JosephMatrixData"
+  ],
+  "proof_deps": [
+    "JosephGallery",
+    "CountingLemma35",
+    "JosephSimpleBasis"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 712,
+    "mode": "split",
+    "sources": [
+      "papers/BMSZ_annihilator_varieties.tex",
+      "lean/blueprint/papers/joseph/weights.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=19"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in papers/BMSZ_annihilator_varieties.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Use the reflected kernel and cokernel in the order cokernel minus\nkernel. In a nonintegral string the kernel on a simple is zero\nbecause its highest vector cannot be $f$-torsion. The character\ncalculation and the gallery then apply equally at singular points.\nIn particular the inclusion of annihilators from the reflected terms\nuses stability of every two-sided ideal under the finite exponential\nof the locally nilpotent adjoint action. It does not require a chosen\nintertwiner on the simple module. On the regular orbit use W5 before\ninverting the repeated direct blocks. This yields the inverse\ncoefficients in (3.9) with the order of both indices unchanged.\n\nAt a regular parameter the root lattice cosets are\nexactly the right $H$-cosets of the indices. The direct transition\nmatrix splits into these blocks by linkage. In each block its\nentries are the same by the direct comparison of JosephGallery. Its inverse is obtained\nby inverting the single integral matrix separately on each block.\nThis gives $Counting$ (3.9), without a character formula for the\nnonintegral blocks.",
+      "uses": [
+        "JosephGallery",
+        "CountingLemma35",
+        "JosephSimpleBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

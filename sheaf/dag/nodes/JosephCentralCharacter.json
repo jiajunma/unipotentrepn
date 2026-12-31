@@ -1,0 +1,74 @@
+{
+  "id": "JosephCentralCharacter",
+  "kind": "statement",
+  "source": "Annihilator varieties, central",
+  "statement": "For all complex parameters, the Verma central character χμ equals χν exactly on a common W-orbit. All dominant integral weights have finite simple highest weight modules. The finite traces lift the power sums of any virtual orbit.",
+  "stmt_deps": [
+    "JosephHighestWeights"
+  ],
+  "proof_deps": [
+    "JosephFiniteModules",
+    "PBWFilteredBasis",
+    "ReductiveCompactForm"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 711,
+    "mode": "split",
+    "sources": [
+      "papers/BMSZ_annihilator_varieties.tex"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in papers/BMSZ_annihilator_varieties.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "A central element acts by a scalar on the highest line, which\ngenerates. Order the PBW monomials with negative root vectors\nfirst, then Cartan elements, then positive root vectors. The\nscalar for $z\\in U_j$ is a polynomial $p_z(\\mu)$ of degree at most\n$j$. Keep only pure Cartan monomials and substitute $\\mu-\\rho$.\nIts degree $j$ part is the Cartan restriction of the degree $j$\nsymbol. For a simple root $\\alpha$ and\n$n=\\mu(\\alpha^\\vee)\\in\\mathbb Z_{>0}$, $f_\\alpha^n v_\\mu$ is a nonzero\nhighest vector of parameter $s_\\alpha\\mu$. Indeed\n$e_\\alpha f_\\alpha^n v_\\mu=n(\\mu(\\alpha^\\vee)-n) f_\\alpha^{n-1}v_\\mu$,\nand the other simple raising operators commute with $f_\\alpha$.\nThe two scalar polynomials agree on infinitely many parallel\nhyperplanes. Interpolation gives $W$-invariance.",
+      "uses": [
+        "JosephFiniteModules",
+        "PBWFilteredBasis",
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We recall why one has enough finite dimensional characters at\nthis stage. For a dominant integral $\\delta$ use the simple head\nof $M(\\delta+\\rho)$. It exists since every proper submodule misses\nthe highest line and this remains true of their sum by weight\ndecomposition. The simple singular vectors just constructed die\nin the head. Each $f_\\alpha$ for $\\alpha$ simple therefore acts\nlocally nilpotently on it, by commuting it through a word in $U$.\nEach $e_\\alpha$ acts locally nilpotently by the highest weight bound.\nFinite $\\mathfrak{sl}_2$ strings make weight multiplicities\nreflection invariant. Every weight can now be moved into the\ndominant chamber below $\\delta$. There are only finitely many\nsuch weights. Indeed the difference is a sum of positive roots\nwhose height is bounded by evaluating at the sum of the positive\ncoroots. The centre coordinate is fixed. PBW gives finite individual\nmultiplicities. This proves finite dimensionality before the orbit\ncriterion is used. Removing the highest orbit, of multiplicity one,\nand descending over the same finite set gives every distinct orbit\nsum as a virtual character. All weights in this argument stay in\nthe lattice containing $\\delta$ and the roots.",
+      "uses": [
+        "JosephFiniteModules",
+        "PBWFilteredBasis",
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Fix a nondegenerate invariant symmetric form on $\\mathfrak g$, taking the\nKilling form on the derived algebra and any nonsingular symmetric form\non the centre. Write $\\beta^\\sharp\\in\\mathfrak h$ for the dual of $\\beta$.\nFor dual bases $X_i,X^i$ of $\\mathfrak g$ and a finite module $F$ put\n\\[\n B_F=\\sum_i dF(X_i)\\otimes X^i,\\qquad\n z_{F,j}=\\operatorname{tr}_F B_F^j\\in U_j.\n\\]\nThe tensor commutes with the diagonal Lie action by invariance\nof the form. Taking the trace against a scalar matrix commutator\nshows $z_{F,j}$ is central. Its top polynomial is\n$\\sum_{\\beta\\in\\operatorname{wt} F}\\mu(\\beta^\\sharp)^j$ by restriction of the\nsymbol to the Cartan.",
+      "uses": [
+        "JosephFiniteModules",
+        "PBWFilteredBasis",
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Suppose $\\chi_\\mu=\\chi_\\nu$ and let $T$ be the difference of\nthe two sums of evaluation functionals over $W$, retaining\nrepetitions. We prove $T$ kills every monomial in Cartan linear\ncoordinates by induction on its degree $j$. Constants cancel.\nSince $T(p_{z_{F,j}})=0$, induction gives vanishing on the sum\nof the corresponding $j$-th powers. Apply this to the virtual\norbit sums on the root lattice. All terms of one orbit have the\nsame $T$-value, so every single power in those directions has\nzero value. The coefficient of $t_1\\cdots t_j$ in the power of\n$\\sum_i t_i\\beta_i^\\sharp$ gives the mixed product, by\ninterpolation on nonnegative integers. These directions span the\ncoroot space. The two parameters agree on the centre by applying\nthe scalar formula to linear central elements. A central factor can\ntherefore be pulled out of $T$, reducing the degree. This proves\nthe induction for the whole Cartan. Finally, on the union of the\ntwo finite orbits a product of affine linear functions interpolates\nthe indicator of any one point. Equality of the two sums forces\nequality of the orbits.",
+      "uses": [
+        "JosephFiniteModules",
+        "PBWFilteredBasis",
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
