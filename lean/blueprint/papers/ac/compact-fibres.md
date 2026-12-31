@@ -592,4 +592,36 @@ specified ranks. The construction of these data on the normalized
 induction lattice and the comparison of the middle signed points with
 the source orbit are still needed.
 
+**The exceptional part needed by Theorem 2.1.** In a good doubling put
+$k=\kappa(s,|\lambda|,n)$ and let $u$ be the first column after the first
+descent. Use the good-descent partition, with $|\lambda|\ge 2$. Write
+$c_1,c_2$ for its original first two heights. A naive quaternionic
+descent has $k=c_1$ and $u=c_2$, while the nonquaternionic orthogonal
+case has $k=c_1-1\ge c_2=u$ by strictness. In the remaining case
+$u>k$ forces $c_1=c_2$ and $u=k+1$, in orthogonal target type.
+This is ordinary. Hence a correction must have $u\le k$, the target
+is orthogonal, and [the exceptional position is zero](../../../CombUnipotent/LeviExtension/PencilDoubleSeparation.lean).
+The [first two target heights](../../../CombUnipotent/LeviExtension/PencilDoubleFormula.lean)
+are then $(k+1,k-1)$. The two ordinary possibilities are $(k,k)$
+and $(k+1,k)$. Thus there are $k-1$ long strings with a correction
+and $k$ otherwise. The latter count includes the case of a single
+untouched one-chain.
+
+In the split case the two primitive signs give positive dimensions in
+the two eigenspaces of $\ker T/(\ker T\cap\operatorname{im}T)$. Each
+primitive form is symmetric and nondegenerate. A nonzero symmetric
+form has a vector with nonzero square by polarization. Lift and scale
+one vector of each sign, making their squares $1/2$ and $-1/2$. They are
+orthogonal since the grading is an isometry. Their sum $u_0$ and
+difference $v_0$ are [isotropic kernel vectors](../../../CombUnipotent/LeviExtension/PencilShortModel.lean)
+exchanged by the grading, with $B(u_0,v_0)=1$. Set
+$A x=B(v_0,x)u_0-B(u_0,x)v_0$. Then $A$ is skew, anticommutes with
+the grading, and $TA=AT=0$. For every $Z$ we have
+$B([Z,T]u_0,v_0)=0$, whereas $B((A-(-A))u_0,v_0)=2$.
+This [separates the two orientations](../../../CombUnipotent/LeviExtension/PencilShortTangent.lean)
+in the ambient tangent quotient. A pure pair has no split orientation.
+One still needs the punctured decomposition on the other strings and
+its identification with the specified compact Levi, followed by the
+completed module comparisons above.
+
 Apply the result separately to each $J'^i\operatorname{gr}X/J'^{i+1}\operatorname{gr}X$ with $J'=I(Y')$. The sum is the weak source coefficient by [B4](cycles.md#b4-the-associated-cycle-and-its-additivity). The equality of sums follows from exactness on the finite filtration and [S2](specialization.md#s2-specialization-in-one-parameter). An arbitrary point fibre need not be exact on that filtration. In particular the last argument does not replace the layer sum by the dimension of a single fibre of the unreduced module.
