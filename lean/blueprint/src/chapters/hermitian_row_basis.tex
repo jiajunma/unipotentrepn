@@ -1,0 +1,80 @@
+\chapter{Relative bases in the unitary row model}
+\label{chap:hermitian_row_basis}
+
+The polynomial rows used for C-2.16 and C-7.7 carry both an operator and a grading.
+We calculate their matrices through specialization. The comparison with the full
+geometric family, including its support and multiplicity, is still required.
+
+\begin{lemma}[A fixed length over the coefficient ring]
+  \label{lem:urb_size}
+  \lean{BMSZ.AC.TypeA.Row.basis_primary, BMSZ.AC.TypeA.Row.basis_opposite, BMSZ.AC.TypeA.Row.basis_wings}
+  \lean{BMSZ.AC.TypeA.Row.basis_monic, BMSZ.AC.TypeA.Row.basis_primary_degree, BMSZ.AC.TypeA.Row.basis_opposite_degree}
+  \lean{BMSZ.AC.TypeA.Row.basis_wings_degree, BMSZ.AC.TypeA.Row.basis_degree}
+  \leanok
+  Over a commutative ring take the product of $X^a$ with one pair
+  $(X-s\alpha_i)^{b_i}(X+s\alpha_i)^{b_i}$ for each $i$ in a finite set. The product
+  is monic. Over a nonzero ring its degree is $d=a+\sum_i(b_i+b_i)$, also when the
+  parameter vanishes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The powers of the monic linear polynomials are monic, including exponent zero.
+  Multiply their leading coefficients and add their degrees, first within each pair
+  and then over the finite set. The central factor adds $a$. An empty product
+  contributes degree zero.
+\end{proof}
+
+\begin{lemma}[Power basis and the shift operator]
+  \label{lem:urb_power}
+  \lean{BMSZ.AC.TypeA.Row.basis_powers, BMSZ.AC.TypeA.Row.basis_independent, BMSZ.AC.TypeA.Row.basis_read}
+  \lean{BMSZ.AC.TypeA.Row.basis_entry, BMSZ.AC.TypeA.Row.basis_advance}
+  \leanok
+  For any monic $p$ of degree $d$, the powers $1,t,\ldots,t^{d-1}$ of the residue of
+  $X$ are a basis of the quotient, empty when $d=0$. Coordinates are coefficients of
+  the monic remainder. Multiplication by $t$ advances each basis vector below the
+  last position. Its entry in row $i$, column $j$ is the coefficient of $X^i$ in the
+  remainder of $X^{j+1}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the power basis of the monic quotient and the representative of degree less
+  than $d$ supplied by division. This gives linear independence and the formula for
+  reading each coordinate. Multiplying a power by $t$ adds one to its exponent. Read
+  its reduced representative for the general entry.
+\end{proof}
+
+\begin{lemma}[Exact change of coefficients]
+  \label{lem:urb_special}
+  \lean{BMSZ.AC.TypeA.Row.basis_map_primary, BMSZ.AC.TypeA.Row.basis_map_opposite, BMSZ.AC.TypeA.Row.basis_map_wings}
+  \lean{BMSZ.AC.TypeA.Row.basis_specialize, BMSZ.AC.TypeA.Row.basis_collision, BMSZ.AC.TypeA.Row.basis_power_image}
+  \lean{BMSZ.AC.TypeA.Row.basis_remainder, BMSZ.AC.TypeA.Row.basis_coordinates, BMSZ.AC.TypeA.Row.basis_matrix}
+  \leanok
+  \uses{lem:urb_size,lem:urb_power}
+  A unital ring map carries the equation to the same product at the images of the
+  parameter and the labels. It carries all power representatives, monic remainders,
+  their coefficients and the matrix formulas to the corresponding ones over the new
+  ring. A zero image of the parameter gives exactly $X^d$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Map the constants, $X$, products and powers factor by factor. Division by a monic
+  polynomial commutes with coefficient maps, as does extracting any coefficient.
+  Apply this first to an arbitrary polynomial and then to $X^{j+1}$. If the
+  parameter maps to zero, every factor becomes a power of $X$ and their exponents
+  sum to $d$.
+\end{proof}
+
+\begin{theorem}[The alternating basis over the parameter ring]
+  \label{thm:urb_grade}
+  \lean{BMSZ.AC.TypeA.Row.basis_graded, BMSZ.AC.TypeA.Row.basis_generic}
+  \leanok
+  \uses{lem:urb_size,lem:urb_power}
+  Over a nonzero coefficient ring, if the equation vanishes at $-t$, the basis
+  indexed by $0\leq i<d$ consists of $t^i$ with reflection eigenvalue $(-1)^i$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The evaluation condition defines reflection on the quotient. It sends $t$ to $-t$,
+  hence $t^i$ to $(-1)^it^i$. Reindex the monic power basis along the proved
+  equality of degrees. The conclusion includes the empty basis.
+\end{proof}

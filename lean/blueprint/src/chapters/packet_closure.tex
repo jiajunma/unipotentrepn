@@ -1,0 +1,168 @@
+\chapter{Recovering the packet from a variety bound}
+\label{chap:packet_closure}
+
+The induction argument needs the annihilator and the full compact action on each
+simple constituent. We give the deduction from a central character and an upper
+bound on the PBW variety of the parent. Separately we compare the numerical bound on
+the packet with finite blocks of simple labels. These statements apply in the
+category of admissible finitely generated $(\mathfrak g,K)$-modules.
+
+\section{Simple annihilators}
+\label{sec:pcl_ann}
+
+Fix a central character $\psi$ for the enveloping algebra. An ideal lies over $\psi$
+when it contains the central kernel. Let $I$ be a maximal proper two-sided ideal and
+suppose every maximal proper ideal over $\psi$ equals $I$. Write $V(J)$ for the PBW
+variety of $J$.
+
+\begin{lemma}[Largest proper ideal over the character]
+  \label{lem:pcl_max}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.packet_inherit, BMSZ.Counting.Continuation.AV.Packet.packet_extend, BMSZ.Counting.Continuation.AV.Packet.packet_largest}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.packet_duflo, BMSZ.Counting.Continuation.AV.Packet.packet_prime, BMSZ.Counting.Continuation.AV.Packet.packet_proper}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.packet_included, BMSZ.Counting.Continuation.AV.Packet.packet_lower}
+  \leanok
+  A proper ideal over $\psi$ lies in $I$. In particular, for a simple pair with
+  annihilator $J$ over $\psi$ the ideal $J$ is prime, $J\subseteq I$ and
+  $V(I)\subseteq V(J)$. A Duflo uniqueness theorem on the algebra supplies the
+  required uniqueness hypothesis.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The central kernel stays in any larger ideal. Extend the proper ideal to a maximal
+  proper one and apply uniqueness. If Duflo uniqueness is given, compare both
+  maximal ideals with the one selected there. For a simple pair the primitivity
+  theorem uses innerness on all components. Primitivity gives primality and
+  properness. Apply antitonicity of the PBW variety.
+\end{proof}
+
+\begin{theorem}[Recovery by dimension or variety]
+  \label{thm:pcl_test}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.packet_dimension, BMSZ.Counting.Continuation.AV.Packet.packet_equality, BMSZ.Counting.Continuation.AV.Packet.packet_recovery}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.packet_exact, BMSZ.Counting.Continuation.AV.Packet.packet_member, BMSZ.Counting.Continuation.AV.Packet.packet_test}
+  \leanok
+  \uses{lem:pcl_max}
+  A simple pair with annihilator $J$ over $\psi$ has $J=I$ if $\dim V(J)\leq\dim
+  V(I)$, in particular if $V(J)\subseteq V(I)$. When $I$ lies over $\psi$,
+  membership in the simple packet with prescribed $Z$-action $\chi$ is equivalent,
+  on simple pairs, to the central condition, this $Z$-action and the variety
+  inclusion.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A strict inclusion of the prime ideal $J$ into the proper ideal $I$ would strictly
+  decrease the PBW dimension, contrary to the bound. Variety inclusion implies the
+  dimension inequality by monotonicity. Conversely a member is killed by $I$ and its
+  annihilator is proper, so maximality forces equality. This identifies both the
+  variety and the central condition. Retain the scalar equation on each element of
+  $Z$ throughout.
+\end{proof}
+
+\begin{theorem}[The constituent calculation]
+  \label{thm:pcl_series}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.packet_factors, BMSZ.Counting.Continuation.AV.Packet.packet_factor_character, BMSZ.Counting.Continuation.AV.Packet.packet_factor_variety}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.packet_factor_equality, BMSZ.Counting.Continuation.AV.Packet.packet_constituents, BMSZ.Counting.Continuation.AV.Packet.packet_sums}
+  \leanok
+  \uses{thm:pcl_test}
+  Let $X$ have a finite series of simple pair quotients. Suppose its annihilator
+  lies over $\psi$, its PBW variety is contained in $V(I)$ and $Z$ acts by $\chi$.
+  Every occurrence in the series is in the packet and has annihilator exactly $I$. A
+  coefficient sum along such a series therefore has only packet terms.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Every subquotient is killed by the annihilator of $X$ and inherits the full scalar
+  action. Its central kernel contains the required one. Its variety is contained in
+  that of $X$, hence in $V(I)$. Apply the simple calculation to each occurrence,
+  retaining the original list, with repetitions, in any sum.
+\end{proof}
+
+\begin{theorem}[Shifted unitary classification under the variety bound]
+  \label{thm:pcl_shift}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.packet_shifted_simple, BMSZ.Counting.Continuation.AV.Packet.packet_shifted_equiv, BMSZ.Counting.Continuation.AV.Packet.packet_shifted_once}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.packet_shifted_card}
+  \leanok
+  \uses{thm:pcl_series}
+  For the shifted unitary parameters assume the column-length identity, the
+  character, sector and PBW bounds above and finite series with additive ranks.
+  Suppose the ranks on each parent are the indicators of the prescribed signed
+  supports, detect every packet member and are invariant on isomorphic members. If
+  every list of inequivalent members is bounded by the length of the fixed painting
+  list, the parents are simple and give a bijection from the shifted parameters to
+  the packet. Each member occurs up to isomorphism for exactly one parameter and the
+  count is sharp.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The constituent calculation supplies the membership hypothesis of the shifted
+  series argument. The disjoint nonempty support fibres distinguish chosen
+  constituents. The bound exhausts the packet by these representatives. A second
+  occurrence would contribute together with the first at a detected orbit and
+  violate the unit coefficient. A singleton series identifies the parent with its
+  one constituent. Pass to isomorphism classes for the count and unique parameter.
+\end{proof}
+
+\section{The numerical hypothesis}
+\label{sec:pcl_num}
+
+\begin{lemma}[From finite lists to the cardinal of the packet]
+  \label{lem:pcl_card}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.bound_raise, BMSZ.Counting.Continuation.AV.Packet.bound_choose, BMSZ.Counting.Continuation.AV.Packet.bound_length}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.bound_finite, BMSZ.Counting.Continuation.AV.Packet.bound_card, BMSZ.Counting.Continuation.AV.Packet.bound_lists}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.bound_criterion, BMSZ.Counting.Continuation.AV.Packet.bound_empty}
+  \leanok
+  The bound by $n$ on lists of pairwise inequivalent packet members holds exactly
+  when the space of packet classes is finite of cardinal at most $n$. It increases
+  with the allowed bound. For $n=0$ it says there are no members.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift a finite sequence of classes to representatives. An injection of a finite
+  ordinal gives inequivalent representatives, so its length is bounded. An infinite
+  space of classes would contain an embedded copy of the natural numbers, yielding a
+  list of length $n+1$. Enumerate the resulting finite space to bound its cardinal.
+  Conversely each list gives an injection into that space. Transitivity gives
+  monotonicity, and a one-term list detects any member in the zero case.
+\end{proof}
+
+\begin{lemma}[Comparison with arbitrary and canonical labels]
+  \label{lem:pcl_enum}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.bound_cover, BMSZ.Counting.Continuation.AV.Packet.bound_exact, BMSZ.Counting.Continuation.AV.Packet.bound_labels}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.bound_finite_labels, BMSZ.Counting.Continuation.AV.Packet.bound_size, BMSZ.Counting.Continuation.AV.Packet.bound_by_labels}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.bound_canonical}
+  \leanok
+  \uses{lem:pcl_card}
+  For any exhaustive enumeration of simple pairs without repetition, restrict the
+  labels by the annihilator and compact scalar equations. The resulting subtype is
+  equivalent to the packet classes. Its finiteness and cardinal give the same bound.
+  This also applies to the enumeration by cyclic relation sets.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Map a label to its class. Distinctness gives injectivity. Represent any class by a
+  pair and use exhaustion. Transfer its two block conditions across the pair
+  isomorphism to get a label in the subtype. The equivalence transfers finiteness
+  and cardinality, so the finite list criterion applies.
+\end{proof}
+
+\begin{lemma}[The coherent block and its sector]
+  \label{lem:pcl_block}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.bound_character, BMSZ.Counting.Continuation.AV.Packet.bound_over, BMSZ.Counting.Continuation.AV.Packet.bound_select}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.bound_embed, BMSZ.Counting.Continuation.AV.Packet.bound_restricted, BMSZ.Counting.Continuation.AV.Packet.bound_block}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.bound_coherent}
+  \leanok
+  \uses{lem:pcl_enum}
+  Let $I$ lie over the indicated shifted character. Inside the simple labels above
+  $I$ with this generalized character, the packet labels are exactly those
+  satisfying the prescribed compact scalars. Finiteness of the larger set and a
+  cardinal bound on it imply the list bound. Finiteness follows in particular from
+  the finite real block hypothesis.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Annihilation by $I$ includes the central kernel, so the central action already has
+  the specified character and thus its generalized character. In the reverse
+  direction retain annihilation and the scalar equations. The inclusion of label
+  subtypes is injective, which transfers finiteness and gives the cardinal
+  inequality. Apply the label comparison. The finite real block hypothesis supplies
+  finiteness at the chosen character before restriction by the ideal.
+\end{proof}

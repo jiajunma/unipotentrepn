@@ -1,0 +1,146 @@
+\chapter{The Levi subgroup in unitary Witt coordinates}
+\label{chap:hermitian_blocks}
+
+For the mixed induction in Counting C-2.16 and C-7.7, fix the outer dimension $m$
+and the residual signature $(p,q)$. We allow any of these three dimensions to
+vanish. We determine the block equations and the central coordinate on both group
+conventions. Identifying the parabolic action on sections and calculating the
+induced cycle remain separate tasks.
+
+\section{The central coordinate}
+\label{sec:uhr_phase}
+
+\begin{definition}[Coordinates for the outer and residual groups]
+  \label{def:uhr_levi}
+  \lean{BMSZ.TypeA.Induction.Hermitian.Outer, BMSZ.TypeA.Induction.Hermitian.Blocks, BMSZ.TypeA.Induction.Hermitian.diagonal}
+  \lean{BMSZ.TypeA.Induction.Hermitian.unitPhase, BMSZ.TypeA.Induction.Hermitian.correction, BMSZ.TypeA.Induction.Hermitian.InLevi}
+  \lean{BMSZ.TypeA.Induction.Hermitian.assemble}
+  \leanok
+  For $h\in\mathrm{GL}_m(\mathbb C)$ and an invertible residual matrix $v$, put
+  $D(h,v)=\operatorname{diag}(h,v,(h^{-1})^*)$. Require $v$ to preserve the residual
+  form. The central coordinate $z$ satisfies $z^2=\det D(h,v)$ for the cover and
+  $z=1$ for the ordinary group. Write $c(h)=\det h/|\det h|$ on the cover and
+  $c(h)=1$ otherwise. Assembly takes $(h,(v,w))$ to $(h,v,wc(h))$, where $(v,w)$
+  belongs to the residual group in the same convention.
+\end{definition}
+
+\begin{lemma}[The phase and the full determinant]
+  \label{lem:uhr_phase}
+  \lean{BMSZ.TypeA.Induction.Hermitian.levi_value, BMSZ.TypeA.Induction.Hermitian.levi_phase_norm, BMSZ.TypeA.Induction.Hermitian.levi_phase_square}
+  \lean{BMSZ.TypeA.Induction.Hermitian.levi_phase_unit, BMSZ.TypeA.Induction.Hermitian.levi_ordinary, BMSZ.TypeA.Induction.Hermitian.levi_covered}
+  \lean{BMSZ.TypeA.Induction.Hermitian.levi_compact, BMSZ.TypeA.Induction.Hermitian.levi_identity, BMSZ.TypeA.Induction.Hermitian.levi_inv_det}
+  \lean{BMSZ.TypeA.Induction.Hermitian.levi_diagonal, BMSZ.TypeA.Induction.Hermitian.levi_ratio, BMSZ.TypeA.Induction.Hermitian.levi_total}
+  \lean{BMSZ.TypeA.Induction.Hermitian.levi_cancelled}
+  \leanok
+  \uses{def:uhr_levi}
+  The correction is multiplicative, has norm one and is trivial at the identity. On
+  the cover it agrees with the determinant on a compact outer block. There $\det
+  D(h,v)=\det(v)c(h)^2$ holds for arbitrary $h$. The covered equation for $wc(h)$ is
+  equivalent to the residual equation $w^2=\det v$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $a\ne0$ the square of $a/|a|$ is $a/\bar a$, by $a\bar a=|a|^2$. The norm and
+  the determinant are multiplicative. Multiply the diagonal determinants and use
+  $\det((h^{-1})^*)=\overline{\det h}^{-1}$. This gives the square of the phase as
+  the extra factor in the determinant, which can be cancelled since it is a unit.
+\end{proof}
+
+\begin{theorem}[Unique recovery of the residual sheet]
+  \label{thm:uhr_levi}
+  \lean{BMSZ.TypeA.Induction.Hermitian.levi_coordinates, BMSZ.TypeA.Induction.Hermitian.levi_undo, BMSZ.TypeA.Induction.Hermitian.levi_image}
+  \lean{BMSZ.TypeA.Induction.Hermitian.levi_onto, BMSZ.TypeA.Induction.Hermitian.levi_injective, BMSZ.TypeA.Induction.Hermitian.levi_exact}
+  \lean{BMSZ.TypeA.Induction.Hermitian.levi_multiply, BMSZ.TypeA.Induction.Hermitian.levi_one, BMSZ.TypeA.Induction.Hermitian.levi_deck}
+  \lean{BMSZ.TypeA.Induction.Hermitian.levi_kernel, BMSZ.TypeA.Induction.Hermitian.levi_sheets}
+  \leanok
+  \uses{lem:uhr_phase}
+  Assembly preserves products and the identity. Its image is exactly the set of
+  permitted triples, each with a unique preimage. At $h=1$ assembly retains the
+  entire residual coordinate. Over two identity matrices the cover has precisely the
+  two sheets $1$ and $-1$, including at $p=q=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Divide the central coordinate by $c(h)$. The resulting pair satisfies the residual
+  membership test by cancellation in the covered case and by the trivial correction
+  otherwise. Multiplication by $c(h)$ inverts this operation. The two matrix
+  components already determine $h$ and $v$. Multiplicativity of the correction gives
+  compatibility with products. Over the identity the equation for the cover is
+  $z^2=1$, which factors over $\mathbb C$.
+\end{proof}
+
+\section{The form determines the opposite action}
+\label{sec:uhr_form}
+
+\begin{definition}[Three blocks in the ambient space]
+  \label{def:uhr_form}
+  \lean{BMSZ.TypeA.Induction.Hermitian.OuterVec, BMSZ.TypeA.Induction.Hermitian.WittVec, BMSZ.TypeA.Induction.Hermitian.dualValue}
+  \lean{BMSZ.TypeA.Induction.Hermitian.wittValue, BMSZ.TypeA.Induction.Hermitian.wittAction, BMSZ.TypeA.Induction.Hermitian.pack}
+  \lean{BMSZ.TypeA.Induction.Hermitian.triple, BMSZ.TypeA.Induction.Hermitian.Preserves, BMSZ.TypeA.Induction.Hermitian.BlockPoint}
+  \leanok
+  Write vectors as $(u,x,w)$ with first and last coordinates in $\mathbb C^m$ and
+  middle coordinate in the residual Hermitian space. Pair them with $(u',x',w')$ by
+  $\langle u,w'\rangle+Q(x,x')+\langle w,u'\rangle$, linear in the first variable.
+  Let $(A,B,C)$ act on these components separately. A block point preserves this
+  pairing and satisfies the prescribed central equation for the determinant of the
+  three-block matrix.
+\end{definition}
+
+\begin{lemma}[Coordinates and matrix multiplication]
+  \label{lem:uhr_pack}
+  \lean{BMSZ.TypeA.Induction.Hermitian.witt_pack, BMSZ.TypeA.Induction.Hermitian.witt_injective, BMSZ.TypeA.Induction.Hermitian.witt_onto}
+  \lean{BMSZ.TypeA.Induction.Hermitian.witt_multiply}
+  \leanok
+  \uses{def:uhr_form}
+  Joining the three lists of coordinates gives a bijection onto the vectors indexed
+  by the disjoint union. This operation intertwines the triple action with the block
+  diagonal matrix. Such matrices multiply componentwise.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Read the three restrictions along the sum injections. Each coordinate is recovered
+  on its own summand. Block matrix multiplication against a joined vector then
+  reduces to the three component actions. Compose two actions on arbitrary joined
+  vectors and use separation by vectors.
+\end{proof}
+
+\begin{lemma}[Two tests for the ambient isometry]
+  \label{lem:uhr_tests}
+  \lean{BMSZ.TypeA.Induction.Hermitian.witt_left_zero, BMSZ.TypeA.Induction.Hermitian.witt_right_zero, BMSZ.TypeA.Induction.Hermitian.witt_move}
+  \lean{BMSZ.TypeA.Induction.Hermitian.witt_compose, BMSZ.TypeA.Induction.Hermitian.witt_separate, BMSZ.TypeA.Induction.Hermitian.witt_product}
+  \lean{BMSZ.TypeA.Induction.Hermitian.witt_cross, BMSZ.TypeA.Induction.Hermitian.witt_reciprocal, BMSZ.TypeA.Induction.Hermitian.witt_extreme}
+  \lean{BMSZ.TypeA.Induction.Hermitian.witt_middle, BMSZ.TypeA.Induction.Hermitian.witt_sufficient, BMSZ.TypeA.Induction.Hermitian.witt_tests}
+  \lean{BMSZ.TypeA.Induction.Hermitian.witt_dual, BMSZ.TypeA.Induction.Hermitian.witt_unique, BMSZ.TypeA.Induction.Hermitian.witt_form}
+  \leanok
+  \uses{def:uhr_form}
+  Isometry on all pairs of vectors is equivalent to $B$ preserving $Q$ and $A^*C=1$.
+  In particular $A=h$ invertible forces $C=(h^{-1})^*$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Test two middle vectors and then opposite extreme vectors, setting every unused
+  entry to zero. In the latter identity move $A$ across the pairing. Testing against
+  all first vectors, in particular the coordinate vectors, forces $A^*C$ to act as
+  the identity. The adjoint gives the reverse identity. These equations preserve
+  both cross terms and the middle test preserves the remaining term. When $A$ is
+  invertible, multiply by its inverse adjoint to solve uniquely for $C$.
+\end{proof}
+
+\begin{theorem}[All block points and their central coordinates]
+  \label{thm:uhr_block}
+  \lean{BMSZ.TypeA.Induction.Hermitian.witt_identification, BMSZ.TypeA.Induction.Hermitian.witt_exact, BMSZ.TypeA.Induction.Hermitian.witt_image}
+  \lean{BMSZ.TypeA.Induction.Hermitian.witt_identity, BMSZ.TypeA.Induction.Hermitian.witt_ordinary}
+  \leanok
+  \uses{lem:uhr_tests,thm:uhr_levi}
+  For invertible $h,v$ the block point condition on $(h,v,C,z)$ is equivalent to
+  $C=(h^{-1})^*$ and a unique outer and residual pair assembling to $(h,v,z)$. This
+  retains the covered fibre over the identity. In the ordinary group the central
+  coordinate is uniquely $1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The form test fixes the opposite matrix and the residual isometry. Substitution in
+  the determinant reduces the central equation to the one for $D(h,v)$. Apply unique
+  recovery of the residual sheet in both directions and specialize the two central
+  equations at the identity.
+\end{proof}
