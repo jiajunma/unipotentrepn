@@ -2290,6 +2290,30 @@ kind, statement specification, projection owner, type hash and axioms.
 | RS44 | 24f28a46a9 | 1 | 1 | The class comparison on cone and support, concrete punctured support criterion and both stabilizer conventions for every good filtration, assuming the finite embedded family and Laurent identification. The normalized model is separate. Fresh worker 4897253, paired sources 4897273, ledger 4897293. |
 | RS45 | 4c45b9bd32 | 89 | 125 | [S5–S6](ac/specialization.md#s5-the-weak-reading-on-the-two-axes) add three definitions and seventeen theorems. The full stabilizer classes on the two reductions determine the same sum of layer ranks. The affine comparison uses the same lattice. Its transfer to a genuine continuous model requires the specified differential and injection. Refresh 105 prior declarations whose imported sources changed. XMU 4909736, request `07ec8200a14a48dba525e5277ee5299f`, checked 106 theorems and 19 definitions with no replay hits or source changes and only the three standard axioms. Receipt 4909832. |
 | ACRK1 | 7f778257ac | 12 | 12 | [CR1–CR4](ac/central-ranks.md) prove the image rank comparison and finite-sum additivity without genuineness for [#794](https://github.com/jiajunma/unipotentrepn/issues/794). Fresh replay 4910222, request `59306a9a5d7a492d9788694e2f891e2d`. |
+| M830C | 9da5f5ddc6 | 702 | 4851 | Matrix and flag proofs, scoped hypotheses and direct callers. Fresh worker 4926983, record check 4927664. |
+| M830U | 9da5f5ddc6 | 4494 | 20504 | Downstream declarations after changing the hypothesis domains and the imports. Fresh worker 4926989, record check 4928055. |
+
+M830C and M830U cover the retirement of the aggregate input class in
+[#830](https://github.com/jiajunma/unipotentrepn/issues/830). The
+[register](../../../sheaf/migration/inputs.tsv) follows all 49 former
+fields. The Duflo and Rallis deductions now use the specified matrix
+presentations and actual flags. Three unused projections disappeared.
+The other 44 entries are conditional. The [domains](../../CombUnipotent/LocalData.lean)
+separate the hypotheses for the chosen applications. In particular the
+unitarity and counting statements still need mathematical inputs. The
+absence of a field path does not establish a statement on the paper objects.
+
+On Lean 4.37.1 job 4926327 built all 15,250 modules, audited the declarations
+and checked the reader and the root test. Job 4926869 checked the pending
+list, the registrations and the independent specifications. Jobs 4926958
+and 4926959 checked the application probes and prepared the frozen sources,
+respectively. Both final receipts match the sources. None of the 5,196
+replayed modules used a replay cache hit. The 25,355 distinct targets
+include 25 statement comparisons, 2,605 projection checks and 116 instance
+checks. The axiom lists use only `propext`, `Classical.choice` and
+`Quot.sound`. The subsequent paper and DAG integration changed no Lean
+inputs. Job 4928017 repeated the project and blueprint index checks on the
+integrated tree. This batch does not certify later toolchain revisions.
 
 ACRK1 checks all twelve new declarations. Jobs 4910073 and 4910209
 checked the pending list before and after integrating the independent
