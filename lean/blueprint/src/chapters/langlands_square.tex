@@ -177,3 +177,14 @@ projections and the trace comparison on the specified standard modules.
   \leanok
   Let $b:E\to V$ and $p:V\to E$ be linear over $\mathbf C$ with $E$ finite dimensional. If $a$ kills the images of a basis of $E$, then $p a b$ vanishes on the basis and hence everywhere. If it fixes them and $p b=1$, then $p a b$ is the identity by the same basis argument. Their traces are respectively zero and $\dim E$. The vanishing case needs no retraction condition.
 \end{proof}
+
+\begin{lemma}[Testing linear combinations of traces on a spanning set]
+  \label{lem:levi_window_trace_extend}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.window_trace_addition, BMSZ.Theory.LeviExtension.CompactBase.window_trace_scalar, BMSZ.Theory.LeviExtension.CompactBase.window_trace_span, BMSZ.Theory.LeviExtension.CompactBase.window_trace_extend}
+  \leanok
+  In a finite family of such windows let $F_c(a)=\sum_i c_i\operatorname{tr}(p_i a b_i)$. Equality of $F_c$ and $F_d$ on a set extends to its complex span.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a fixed window the map $a\mapsto p a b$ preserves addition and complex scalar multiplication by linearity of the action and both window maps. Taking the trace preserves these identities, as does a finite weighted sum. If two such sums agree on a set, the equality extends to its complex span by induction, using zero, addition and scalar multiplication. A spanning set therefore suffices to test the sums on the entire algebra.
+\end{proof}
