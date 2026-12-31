@@ -6,6 +6,12 @@
 
 **Classification and Counting.** In both papers, representation labels are isomorphism classes of simple admissible $(\mathfrak g,K)$-modules. Keep the given full compact group, component and deck actions. Use submodules, ordinary quotients and algebraic tensor products. Prove existence, simplicity, the isomorphism test and exhaustion for pairs. The unitarity argument separately produces representations on Hilbert space. See the [project instructions](../../../AGENTS.md#representation-classification-counting-and-unitarity).
 
+## JAMS Theorem 2.1
+
+[Proof and scope](THEOREM21.md) · [Read the ten rows](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/jams21.html) · [Theorem 2.1 PDF](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/jams21.pdf)
+
+The separate reader starts at chapter 8, keeps the original chapter numbers and ends with the form on the given action in chapter 30. The [open verification task](https://github.com/jiajunma/unipotentrepn/issues/707) concerns the formal proof.
+
 ## New written arguments
 
 [Read the 40 chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.
@@ -163,4 +169,4 @@ Every intervening difference in the second chain is effective and their sum is $
 
 Run `python3 tools/written_proofs.py` at the repository root. Use `--write` to refresh section pages and `--export FILE` for the reader data. The generator checks the chapter list, label destinations, declared dependencies and paper identifiers against [the concordance](entries.tsv), [the companion](ac/nodes.tsv) and [the graded comparison](ac_steps.tsv). Prerequisite issue links describe planned work. They are separate from proof dependencies. An absent dependency annotation gives no assurance of self-containment.
 
-The public snapshot includes 6,521 definition and statement labels from 717 chapter files and 14,131 declared dependency edges. The second graph contains 565 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.
+The public snapshot includes 6,537 definition and statement labels from 717 chapter files and 14,131 declared dependency edges. The second graph contains 565 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.
