@@ -1675,3 +1675,6 @@ import CombUnipotent.LeviExtension.PencilOrbitWitness
 import CombUnipotent.LeviExtension.PencilOrbitEquation
 import CombUnipotent.LeviExtension.PencilOrbitClosed
 import CombUnipotent.LeviExtension.PencilOrbitSingular
+import CombUnipotent.LeviExtension.PencilOrbitSum
+import CombUnipotent.LeviExtension.PencilOrbitExtension
+import CombUnipotent.LeviExtension.PencilOrbitEvaluation
