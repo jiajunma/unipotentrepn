@@ -1154,3 +1154,6 @@ import CombUnipotent.LeviExtension.RegularPathEntry
 import CombUnipotent.LeviExtension.RegularPathValue
 import CombUnipotent.LeviExtension.RegularPathAction
 import CombUnipotent.LeviExtension.RegularPathEquation
+import CombUnipotent.LeviExtension.RegularPathPair
+import CombUnipotent.LeviExtension.RegularPathRepresentative
+import CombUnipotent.LeviExtension.RegularPathModel
