@@ -1746,3 +1746,7 @@ import CombUnipotent.LeviExtension.PencilColumnSingular
 import CombUnipotent.LeviExtension.PencilColumnScaling
 import CombUnipotent.LeviExtension.PencilColumnPositive
 import CombUnipotent.LeviExtension.PencilColumnChart
+import CombUnipotent.LeviExtension.PencilColumnEquation
+import CombUnipotent.LeviExtension.PencilColumnFixed
+import CombUnipotent.LeviExtension.PencilColumnSum
+import CombUnipotent.LeviExtension.PencilColumnOrbit
