@@ -1,0 +1,65 @@
+{
+  "id": "JAMSSpecialPositive",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/full.md §U1",
+  "statement": "For the six isometry groups in the Counting convention each simple pair in its exact packet is positive. Occurrence as a factor of a column suffices.",
+  "stmt_deps": [
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "CountingMixedSize",
+    "CountingPositiveColumn",
+    "CountingStarInduction",
+    "CountingProposition93",
+    "CountingIndependentColumns",
+    "JAMSTheorem24",
+    "JAMSTheorem52",
+    "IntegratePositivePair"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero.",
+    "issue": 707,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/full.md",
+      "lean/blueprint/papers/counting/mixed.md",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/full.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use the six isometry groups of **Counting** first. Take\na simple admissible pair in the specified packet. In good\nparity use A-2.4. For positive orthogonal dimension A-5.2\nalso realizes each special simple as the restriction of a\nfull good pair, so it inherits the form. In the mixed case\nuse S1–S4. Existence of the pair\nforces relevance by S1. In the two starred rows S4 supplies\nan induction containing the pair. In positive entirely\nbad $D$ use C-9.3 for its orientation. Its plane has\nthe full half-dimension and the good input is the\nprescribed scalar. In all other ordinary cases the\nindependence proof through (S6) and the two counts of\nS1 give a square matrix with every row nonzero. Thus\nsome column contains the given simple. This includes a\nresidual group on a line in $B$, a zero residual in $C,M$\nand either covering kernel as appropriate.\n\nEvery column has the actual positive form of S2. A\nsubmodule splits on each finite compact isotypic space\nby orthogonal complement. For a real Lie letter $X$,\n$\\langle Xv,w\\rangle=-\\langle v,Xw\\rangle$ keeps the\nalgebraic orthogonal complement stable, and the compact\naction preserves it. Applying this to consecutive terms\nof a composition series realizes the chosen factor with\na positive invariant form. This proves positivity before\nthe common-constituent test.",
+      "uses": [
+        "CountingMixedSize",
+        "CountingPositiveColumn",
+        "CountingStarInduction",
+        "CountingProposition93",
+        "CountingIndependentColumns",
+        "JAMSTheorem24",
+        "JAMSTheorem52",
+        "IntegratePositivePair"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "JAMSPacketPositive",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/full.md §U3",
+  "statement": "On every pair of Table 2.1 each simple in the prescribed packet carries a positive definite invariant Hermitian form. Its completion realizes that pair as an irreducible unitary representation of the specified group.",
+  "stmt_deps": [
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "JAMSSpecialPositive",
+    "JAMSFullRestriction",
+    "JAMSTypeAUnitarity",
+    "IntegratePositivePair",
+    "ACV1"
+  ],
+  "bmsz": {
+    "scope": "Table 2.1, JAMS §§2,12. On the full pairs including the orthogonal components, ordinary or genuine as prescribed. For D* use the invariant centre of the full complex isometry group in JAMS and the actual connected central characters in Counting. Include all zero ranks.",
+    "issue": 707,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/full.md",
+      "lean/blueprint/src/chapters/written_unitarity.tex",
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/counting/unitary.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/full.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "In $C,C^*,M$ use U1 unchanged, and in $D^*$ use U2 first.\nFor a simple full orthogonal pair of positive dimension,\nthe special restriction in U2 is a finite direct sum of\npairs covered by U1. Use the sum of their positive forms\n$B$. Let $c$ be the fixed compact reflection of order two.\nThen\n$$\n                     B(v,w)+B(cv,cw)\n$$\nis positive definite and invariant under the full compact\ngroup. In fact $c$ normalizes the special compact subgroup\nand interchanges the two terms. Invariance for a real Lie\nletter on the second term uses that $\\operatorname{Ad}(c)$\npreserves the real Lie algebra. Therefore this is a positive\npair form without choosing either extension sign. At zero\ndimension take the scalar form.\n\nFor the four remaining rows use the positive linear and\nunitary constructions in D5\nwith H8. In the quaternionic\nlinear row a forbidden odd length has empty packet. In\nthe unitary rows the signature and pairing tests in A4\nare necessary. All nonempty cases keep the given ordinary\nor genuine action, even on a zero space. The form on\neach classified representative transfers to the specified\npair by its pair isomorphism.\n\nFor any row integrate the positive pair by UH1–UH4 on the\nspecified group, keeping the actual compact action. The\ncompact-finite vectors of the completion are precisely\nthe original vectors. A proper invariant closed subspace\nwould have a nonzero proper compact-finite subpair, by\ncompact projection on that subspace and its orthogonal\ncomplement. Thus the completion is irreducible.",
+      "uses": [
+        "JAMSSpecialPositive",
+        "JAMSFullRestriction",
+        "JAMSTypeAUnitarity",
+        "IntegratePositivePair",
+        "ACV1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
