@@ -2333,6 +2333,37 @@ kind, statement specification, projection owner, type hash and axioms.
 | K841B | 55ccd27695 | 102 | 102 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4930159, record check 4930267. |
 | K841C | 55ccd27695 | 101 | 101 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4930165, record check 4930267. |
 | K841D | 55ccd27695 | 64 | 64 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4930166, record check 4930267. |
+| K842A | b5ac790100 | 38 | 39 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4930660, record check 4930698. |
+| K842B | b5ac790100 | 31 | 35 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4930666, record check 4930698. |
+| K842C | b5ac790100 | 58 | 58 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4930669, record check 4930698. |
+| K842D | b5ac790100 | 53 | 53 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4930670, record check 4930698. |
+
+K842A through K842D cover the [next SHEAF proof batch](https://github.com/jiajunma/unipotentrepn/issues/841)
+at \`b5ac790100b99d909398741d45ba6052e3fe08f5\`. Job 4930582 built the root,
+checked coverage and audited 161,202 declarations in 15,805 modules.
+The same Lean sources and pins passed the audit with both new chapters
+in 4930658. Reader checked 64,173 names in 716 chapters. Jobs 4930659
+and 4930716 checked the paper routes and the library export. The four
+fresh results matched the project after replay. All 185 targets use only
+the allowed axioms. No independent statement specifications were supplied.
+
+* K842A gives the finite-list argument on actual subpairs and quotients
+  with the full compact action. K842B uses the orbit ranks of filtered
+  modules on the classical matrix spaces. Its classification still needs
+  the core containment and geometric estimates, finite length, the ideal
+  and sector actions, the indicator identities and a list bound. This
+  does not provide the Hermitian unitary cycle comparison in
+  [#568](https://github.com/jiajunma/unipotentrepn/issues/568).
+* K842C compares the two specializations through the translated image.
+  K842D computes ranks on a common open, including zero ranks. The
+  application in [#793](https://github.com/jiajunma/unipotentrepn/issues/793)
+  still needs the chosen chart to meet the open and the reduced section
+  comparison in the positive case.
+* Job 4930726 checked the author records. Kimi supplied all 177 proofs
+  and 144 ordinary statements. Codex supplied the definitions and 33
+  selected statements. Integration added a basis import, trimmed trailing
+  whitespace and specified identity homomorphisms in two linear map
+  applications. The attribution hashes refer to the integrated sources.
 
 K841A through K841D cover the [first SHEAF proof batch](https://github.com/jiajunma/unipotentrepn/issues/841)
 at `55ccd27695bda5ad1decf0670e69bfb0297b5d19`. The Lean sources and pins
