@@ -1,0 +1,414 @@
+\chapter{The positive integral at each painted row}
+\label{chap:written_paintednorm}
+% Paper entries: A-2.1 A-2.4 A-6.8 A-6.12 A-6.13 A-6.15 A-6.16 A-7.4 A-7.11 A-10.2 A-10.9
+
+We prove the estimates and positivity required in
+JAMS 10.9 for the six series of (3.16). A row uses
+two different constructions, the polynomial quotient
+$A(X)$ of chapter 29 and a Hermitian integral on
+oscillator vectors with values in the preceding unitary
+space. We identify the latter on compact types. Its
+nonvanishing is a separate step. We use the corrections
+to 6.8, 6.12, 7.4 and 7.11 throughout.
+
+\section{A bound that can be used again}
+
+Let $s$ be the target of size $N$ and $s'$ its partner
+of size $n$. Sizes are complex dimensions even for
+quaternionic matrices. Put $c=1$ in ordinary type,
+$c=2$ in starred type, $a=c/2$, $b=c^2$ and
+$\delta=b/a=2c$. Use nonnegative decreasing polar
+coordinates $t_i$ and $r_j$ with indices starting
+at zero, sums $T,R$ and $I(t)=\sum i t_i$.
+The source and target constants will be denoted by
+$\nu'$ and $\nu$. For a size $d$ they are
+\[
+ \begin{array}{c|cccc}
+        & B,D & C,M & C^* & D^*\\ \hline
+    \nu_s(d)&d-2&d&d-1&d-3 .
+ \end{array}                                                 \tag{PI1}
+\]
+We use the local proofs of the
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:cartan_jacobian}{radial density},
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:spherical_roots}{spherical bounds},
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:spherical_matrix_model}{six matrix models}
+and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:spherical_cover_data}{cover comparison}.
+In precisely these coordinates they give, with
+$\rho_s(t)=a\nu T-bI(t)$,
+\[
+  dg_{\rm rad}\le C e^{2\rho_s(t)}dt,\qquad
+  e^{-\rho_s(t)}\le\Xi_s(t)
+           \le C(1+T)^l e^{-\rho_s(t)} .                      \tag{PI2}
+\]
+In rank zero take the point measure up to its Haar
+mass. The factors in the Jacobian are the positive
+restricted root hyperbolic sines with multiplicities.
+The first bound follows by replacing each by its
+growing exponential. In the even orthogonal split
+case take the absolute last coordinate by the full
+compact group, absorbing the finite chamber factor.
+Also $\Psi_s$ is comparable to $e^{-aT}$ by the
+defining singular values. Thus an order $\mu$ on
+the preceding space means the following concrete
+bound, allowing a change in polynomial degree,
+\[
+     |(U'(g)v,w)|\le p(v)q(w)(1+R)^l
+                       e^{-a(\nu'+\mu)R+bI(r)} .             \tag{PI3}
+\]
+Here the inner product is linear in its first
+variable. Use vectors in the test space of the
+preceding construction and continuous seminorms
+on that space. At the seed use the given line.
+All twists in (3.16) preserve this estimate.
+The test space at the next step will be a quotient
+of the completed projective tensor of this space
+with the Schwartz oscillator. Completion here serves
+only to take absolutely convergent integrals and
+to apply the concrete block calculation in 7.12.
+
+For the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:gi_oscillator_choice}{normalized oscillator}
+$\omega$ the bound for a coefficient on two Schwartz
+waves, up to continuous seminorms, is
+\[
+             \exp\left(-a n T-a N R+
+                          b\sum_{i,j}\min(t_i,r_j)\right).
+                                                               \tag{PI4}
+\]
+Indeed in a real symplectic frame a positive diagonal
+element with expanding logarithms $w_k$ acts by
+Schrödinger dilations, with coefficient bounded by
+$e^{-\sum w_k/2}\|u\|_\infty\|v\|_1$, reversing the
+test waves if the polarization is reversed. Compact
+translates have common continuous seminorms by
+compactness. On the tensor of the two defining
+spaces each positive pair contributes
+$c^2(|t_i+r_j|+|t_i-r_j|)$ to $\sum w_k$. Accounting
+also for the zero directions gives
+$cnT+cNR-2c^2\sum\min(t_i,r_j)$.
+The \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:native_oscillator}{joint estimate} uses
+the given sheets. In particular their scalar phases
+do not change the bound.
+
+For vectors $u,v$ in the preceding test space and
+Schwartz waves $f,h$ form the sesquilinear integral
+\[
+ \mathcal B(u\otimes f,v\otimes h)=
+    \int_{G_{s'}}(U'(g)u,v)(\omega(1,g)f,h)\,dg .            \tag{PI5}
+\]
+Start with the absolute estimate, including a target
+translation on the first wave. Set
+\[
+      D=\mu+N-\nu',\qquad L(D)=\max(\delta-D,0).
+\]
+For $D>0$ the exponent from (PI2)--(PI4) is bounded by
+\[
+\begin{split}
+ -a nT-aDR-bI(r)+b\sum_{i,j}\min(t_i,r_j)
+ \ \le\ &-a(n-L(D))T+bI(t)\\
+        &-aD\sum_j\max(r_j-T,0).
+\end{split}
+\]
+Terms with $i>j$ cost at most $I(t)$ before multiplying
+by $b$, and those with $i<j$ cost at most $I(r)$.
+On the diagonal use
+$b\min(t_i,r_i)\le a L(D)t_i+aD\min(r_i,T)$,
+which follows by separating $D\le\delta$ and
+$D\ge\delta$. Extend to the nonnegative orthant
+and split each integral at $T$. Each remaining
+moment of $(1+R)^l$ is bounded by a polynomial in
+$1+T$, since beyond $T$ there is exponential decay
+in the excess. The new order is therefore
+\[
+                            n-\nu-L(D).                     \tag{PI6}
+\]
+If a second target has dimension $m$, its one-sided
+factor costs $-amT$ and Haar density adds $2\rho_s(t)$.
+This leaves exponential decay whenever
+$E=n+m-2\nu>L(D)$, including for the absolute
+double integral. Thus reversing integrations in
+this range is justified. The reversed order uses
+$E>0$ and $D>L(E)$, equivalent together with
+$D>0$ to $E>0$, $D>0$, $D+E>\delta$.
+
+By summing the product seminorm bounds over finite
+tensor decompositions and then taking infima, the
+form extends continuously to the completed tensors.
+This is the extension in the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:native_first}{first
+integral calculation}. Haar invariance on the two
+sides makes it balanced for the simultaneous source
+action, and inversion makes it Hermitian. The target
+action preserves it by commutation and unitarity.
+Its left and right radicals correspond by conjugation.
+Divide by the closed radical. The translated bound
+descends with the two quotient seminorms by taking
+infima in the two variables separately, since the
+radical is invariant. This proves (PI6) for the form
+on the resulting vectors before any nonzero assertion.
+
+\section{The positivity test, including the endpoint}
+
+We supply an operator proof on the unitary spaces.
+The point of the endpoint argument is that square
+integrability of both factors can fail at equality.
+On the source group $H=G_{s'}$ use the left regular
+representation $\lambda$ and a unitary representation
+$\tau$ having a dense linear space of vectors whose
+coefficients are in $L^{2+\epsilon}(H)$ for every
+$\epsilon>0$. We claim that for a Hermitian convolution
+matrix $h$ of continuous compactly supported functions
+and real scalar $z$,
+\[
+   \|zI+\tau(h)\|\le
+             \max(|z|,\|zI+\lambda(h)\|).                    \tag{PI7}
+\]
+Here $h_{ij}(g)=\overline{h_{ji}(g^{-1})}$ and use
+the same matrix size in both direct sums. The group
+is unimodular by its invariant trace pairing. Write
+$(zI+h)^k=z^k I+h_k$ using a formal convolution unit.
+For $M=\max(|z|,\|zI+\lambda(h)\|)$ the sum of squared
+$L^2$ norms of entries, followed by a square root,
+satisfies
+\[
+                      \|h_k\|_2\le k M^{k-1}\|h\|_2.
+\]
+Indeed use the difference of powers with one factor
+$h$ on the right and act by the regular operators on
+its columns. The sum of $L^1$ norms is bounded by
+$(|z|+\sum\|h_{ij}\|_1)^k$ by expansion. For
+$p=2+\epsilon$ and $1/q+1/p=1$, interpolate these
+two bounds by Hölder, with $1/q=\theta+(1-\theta)/2$.
+For a unit tuple from the dense space,
+$|(\tau(h_k)v,v)|\le C_{p,v}\|h_k\|_q$ by Hölder
+on its finitely many coefficients. For $k$ a power
+of two, repeated Cauchy--Schwarz bounds
+$|((zI+\tau(h))v,v)|^k$ by the absolute value of
+the $k$-th power paired with $v$. Take $k$-th roots,
+let $k$ tend to infinity, and then $p$ decrease to
+two, so $\theta$ tends to zero. This proves (PI7)
+by density and the norm formula for a self-adjoint
+operator. In the estimate one can replace $M$ by
+$M+\eta$ and let $\eta$ decrease to zero to include
+$M=0$. The norm formula follows by compression to
+the span of a vector and its image and diagonalization
+on that finite space.
+
+Let $\sigma$ be another unitary action and
+$B_{ij}(g)=(\sigma(g)u_j,u_i)$. Suppose all these
+entries are dominated in absolute value by a common
+nonnegative bi-compact function $F$ with
+$\int F\Xi_{s'}<\infty$. We can make $F$ invariant
+under inversion by adding its inverse translate
+$F(g^{-1})$. Convolution on $L^2(H)$ by any kernel
+bounded by $F$ has norm at most $\int F\Xi_{s'}$.
+Indeed for $w(x)=\Xi_{s'}(x)>0$,
+\[
+ \int F(xy^{-1}) w(y)\,dy
+       =w(x)\int F(g)w(g)\,dg .
+\]
+Change to $g=xy^{-1}$ and use compact averaging
+in $g$ and the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:spherical_product}{spherical
+product identity} on $w(g^{-1}x)$. Use symmetry
+of the kernel for the identity with $x,y$ interchanged.
+Cauchy--Schwarz in $y$ with factors $\sqrt{w(y)}$
+and its reciprocal, followed by the two identities,
+gives the norm bound.
+
+Take compactly supported continuous bi-compact cutoffs
+between zero and one, symmetric and increasing to one,
+for example from the matrix height in chapter 30.
+The cutoffs times $B$ define self-adjoint matrices
+$h_j$ whose regular operators converge in norm to
+a bounded positive operator $A$. Norm convergence
+follows from the same bound applied to tails and
+a finite sum of entries. Positivity follows by
+testing on compactly supported vectors $\phi_i$.
+The limiting form is
+\[
+        \left\|\sum_i\int \phi_i(x)\,
+                       \sigma(x^{-1})u_i\,dx\right\|^2,
+\]
+by the kernel $B_{ij}(xy^{-1})$. Put $z=\|A\|$.
+Applying (PI7) to $-h_j$ gives
+$\limsup\|zI-\tau(h_j)\|\le z$, since
+$0\le A\le zI$. Consequently
+\[
+            \int_H\sum_{i,j}
+                B_{ij}(g)(\tau(g)v_j,v_i)\,dg\ge0           \tag{PI8}
+\]
+whenever the entries of this last integral are absolutely
+integrable. Indeed take the limit of the quadratic
+forms for $\tau(h_j)$ on the tuple of $v_i$.
+This proves the matrix assertion directly and does
+not infer positivity from pointwise bounds alone.
+
+\section{Which split is available}
+
+At the step being constructed $H$ carries the preceding
+positive representation, with the input twist included.
+Use its unitary completion, which exists already by
+continuity of the previous inner product and invariance.
+The rank zero case of $H$ gives (PI5) by averaging
+onto fixed vectors in the unitary tensor product and
+multiplying by positive Haar mass.
+
+For noncompact $H$ choose a nondegenerate summand of
+the target of size $d$ from the following table. The
+symbol $x$ denotes the first dual row. The last two
+columns show the slack in size and the excess above the decay threshold.
+\[
+\begin{array}{cc|c|c|c|c}
+ s &s' &\nu'& d & N-d& d-\nu'\\ \hline
+ B&M& n& n& x+1&0\\
+ D&C& n& n& x+1&0\\
+ C&D& n-2& n-2& x+1&0\\
+ M&B& n-2& n-1& x&1\\
+ D^*&C^*& n-1& n& x+1&1\\
+ C^*&D^*& n-3& n-2& x+1&1
+\end{array}                                                  \tag{PI9}
+\]
+Use an orthonormal selection in the symmetric or
+quaternionic Hermitian case, paired symplectic
+coordinates in the alternating case and quaternionic
+orthogonal coordinates in the skew Hermitian case.
+The allowed sizes follow since $n$ is even in $D$
+and in the starred groups, and odd in $B$. For
+$C,M$ the chosen $d$ is even. The noncompact cases
+have $n\ge2$ when two is subtracted. In the first
+two rows $d=n$ is even, so that the split-off action
+on the symplectic source factors through the linear
+group. The other summand retains exactly the prescribed
+sheet. At zero size its action is the scalar action
+required by this product rule.
+
+More explicitly, choose Schrödinger coordinates
+respecting the orthogonal sum. Lebesgue measure and
+the Heisenberg translations and modulations factor.
+On restriction to $H$ the oscillator is the tensor
+of the two oscillators, up to a unitary character
+which can be put on either factor. Indeed the two
+operators for each $g$ implement the same Heisenberg
+action. Their ratio commutes with translations and
+modulations, hence is scalar. For one direct check,
+integrate these translations and modulations against
+Schwartz functions of the two parameters. Fourier
+inversion in the modulation parameter gives every
+rank-one kernel $f(x)\overline{h(y)}$ for Schwartz
+$f,h$, by taking the translation parameter to be
+$x-y$. Commuting with those kernels forces a common
+scalar on a dense space. The group law makes this
+scalar a character. The compact vacuum rule in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V4}{V4}
+fixes the product sign. Products of Schwartz waves
+span a dense subspace of the waves in the joint
+Schwartz topology by the polynomial Gaussian density
+in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V3}{V3}, taking a product Gaussian.
+
+Use as $\tau$ in (PI7) the size $d$ oscillator on
+$H$. Its Schwartz coefficients are bounded by a
+constant times $\exp(-adR)$ by the one-sided (PI4).
+For $\nu'>0$ and $d\ge\nu'$ this gives the required
+$L^{2+\epsilon}$ bounds for every $\epsilon>0$ by
+(PI2). Use as $\sigma$ the tensor of the source and
+the size $N-d$ oscillator. On any finite list of
+products (PI3)--(PI4) give the common majorant
+\[
+              C(1+R)^l
+                    e^{-a(\nu'+\mu+N-d)R+bI(r)} .
+\]
+Multiplication by $\Xi_{s'}$ and the radial density
+leaves polynomial growth times
+$\exp(-a(\mu+N-d)R)$. The exponent is strictly
+negative in each direction because
+$\mu+N-d=D-(d-\nu')>0$ as verified below.
+The individual products for (PI8) are absolutely
+integrable by $D>0$. Thus (PI8) proves (PI5)
+nonnegative on all finite sums.
+
+For noncompact $H$ the only exception to $\nu'>0$
+is $O(1,1)$ with $d=0$. In the two isotropic
+coordinates this group consists of $\operatorname{diag}
+(u,u^{-1})$ and its products with the swap, where
+$u\in\mathbf R^\times$. Haar measure is a constant
+multiple of the sum of Lebesgue measures in $\log|u|$
+on the four pieces. The sets $F_T$ given by
+$|\log|u||\le T$ on all pieces satisfy
+$|F_T\cap F_T g|/|F_T|\to1$ for fixed $g$, by
+translation and reflection of the interval. For any
+integrable diagonal coefficient of a unitary action
+$W$ on this group its integral is
+\[
+           \lim_{T\to\infty}|F_T|^{-1}
+                  \left\|\int_{F_T}W(h)v\,dh\right\|^2
+               \ \ge\ 0
+\]
+by expanding the square and dominated convergence.
+Apply this to the entire tensor in (PI5). This
+covers the endpoint without a decay assertion for
+the zero-size oscillator.
+
+\section{Iteration on the specified quotient}
+
+For two or more rows let $y$ be the second row and
+$t_0$ the size after two removals. If $R_0$ is the
+sum of the rows, the two sizes are
+$N=R_0+\lambda_s$ and $n=R_0-x+\lambda_{s'}$,
+where $\lambda_B=1$, $\lambda_C=\lambda_{C^*}=-1$
+and the others are zero. Then
+$t_0=R_0-x-y+\lambda_s$. By induction in (PI6),
+$\mu=t_0-\nu'$. Substitute (PI1) to get
+\[
+              D=t_0+N-2\nu'=x-y+\delta\ge\delta .            \tag{PI10}
+\]
+Indeed writing $\nu'=n-e_{s'}$ gives
+$2(\lambda_s-\lambda_{s'}+e_{s'})=2$ in ordinary
+type and $4$ in starred type. This also checks every
+positive tie. The last column of (PI9) is at most
+one and $N-d\ge0$. For a single row the source is
+a finite seed, so all orders are available. Take
+one with $D\ge\delta$ without using $t_0$. Hence
+$L(D)=0$ at every step, and (PI6) gives exactly
+$n-\nu$ for the next application.
+
+Continuity now gives nonnegativity on the completed
+tensor. Its null vectors are its radical, by the
+two-vector quadratic inequality. The quotient test
+space has a continuous invariant positive definite
+form, and its completion in this form carries a
+strongly continuous unitary action. To see continuity,
+first use continuity of the original quotient orbit
+in the test topology and then approximate a Hilbert
+vector by such vectors, uniformly under translation
+in norm. The conjugate space has the conjugate
+quotient topology and the same growth bound. Take it
+as the other input of the next pairing. The two
+radicals in the bilinear formulation correspond
+under conjugation by (PI5). No independent choice
+of a dual realization is required.
+
+Here are the details of the compact projection used
+at every step. With $X$ the preceding compact-finite
+module, the image of $P\otimes X$ in the quotient is
+dense by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V1}{V1}, \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V3}{V3} and the definition of the projective
+tensor topology. It factors through $A(X)$ by
+invariance under simultaneous changes of the two
+source vectors and by differentiation. The target
+acts as in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V4}{V4}. At each compact target type its
+projection is still dense and is finite dimensional
+by the symbol estimate \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#J6}{J6} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#C2}{C2}. Indeed the
+highest-symbol quotient is finite over the target
+polynomial ring by the invariant generators, and
+the nilpotent support has finitely many compact
+orbits after complexification. A finite dimensional
+subspace is closed in a Hausdorff locally convex
+space, so this projection is onto. The identical
+projection argument in the Hilbert completion gives
+exactly the same finite spaces. In particular a zero
+integral would give zero compact types. To exclude
+it we still need the individual lower bound of the
+doubling argument in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#E3}{E3}--\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#E6}{E6}. Once this is known, (JH1) and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#N5}{N5}
+apply as in chapter 8.
+
+The local analytic comparisons for this construction
+are \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#prop:native_lift}{the corrected first quotient}
+and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:native_unitary}{positivity for the conjugate
+pairing}. The proof above uses just the paired test
+spaces actually obtained from the seed.
