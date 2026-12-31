@@ -1464,3 +1464,4 @@ import CombUnipotent.LeviExtension.PencilSeparationVector
 import CombUnipotent.LeviExtension.CompactPencilDerivative
 import CombUnipotent.LeviExtension.PencilSeparationTensor
 import CombUnipotent.LeviExtension.PencilSeparationInjective
+import CombUnipotent.LeviExtension.CompactPencilFamily
