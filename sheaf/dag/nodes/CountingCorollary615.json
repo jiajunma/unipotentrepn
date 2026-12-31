@@ -1,0 +1,65 @@
+{
+  "id": "CountingCorollary615",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/blocks.md §T1–T5",
+  "statement": "C-6.15. Coherent continuation of the primed pair classes is induction of the two factor tensor product from U to WΛ in C* and D*, including index one. In the other cases it restricts to that tensor product on U.",
+  "stmt_deps": [
+    "CountingMarkedBlocks"
+  ],
+  "proof_deps": [
+    "CountingProposition613",
+    "CountingLemma612",
+    "CountingTheorem45",
+    "CountingLemma66",
+    "JosephFiniteBlocks"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions.",
+    "issue": 759,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/blocks.md",
+      "lean/blueprint/src/chapters/written_cartans.tex",
+      "papers/BMSZ_JEMS_correction.tex#L226",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/blocks.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "By C-6.13 the primed parameter sets identify under the block\ngroup $U$, either with the full set or with one of two disjoint\ntranslates. Use W7\non the two factors and on the ambient group. In particular one\nmay apply it to $U$ on restriction even if the ambient group\nhas additional sign changes. On a glued orbit, a block element\nstabilizes the parameter exactly when both components stabilize\ntheirs, by the injectivity and equivariance of the gluing.\nThe sign on this stabilizer is the product sign. Indeed the\npositive imaginary systems are disjoint and exhaust the full\nimaginary system by C-6.12, and the block actions preserve the\nseparation. The number of reversals adds. This uses the actual\ncharacter descent, since the stabilizers refer to characters\nas well as markings.",
+      "uses": [
+        "CountingProposition613",
+        "CountingLemma612",
+        "CountingTheorem45",
+        "CountingLemma66"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Thus for the single image the tensor of two orbit modules\nmaps isomorphically to the orbit module in the ambient\nrestriction. Send $(u_b\\otimes1)\\otimes(u_g\\otimes1)$ to\n$(u_b,u_g)\\otimes1$. The stabilizer relations agree by\nthe sign comparison and the coset bases agree by C-6.13.\nSum over the two lists of orbits. In the two index cases\nno element outside $U$ can stabilize a point of the image\nbecause it sends it into the disjoint complement. Each\nfull orbit meets the image in exactly one $U$-orbit.\nInducing the preceding isomorphism to $W_\\Lambda$ therefore\ngives the full orbit module by multiplication of the coset\nrepresentatives. This also works when there are no parameters.\nFor $C^*,D^*$ of index one the induction is the identity.\nWe have proved C-6.15 for the full range of (6.19).\nThe proof uses no comparison of the separate standard and\nsimple bases in C-6.14.",
+      "uses": [
+        "CountingTheorem45",
+        "CountingProposition613",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

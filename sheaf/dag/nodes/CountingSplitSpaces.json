@@ -1,0 +1,77 @@
+{
+  "id": "CountingSplitSpaces",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/blocks.md §T1–T5",
+  "statement": "The standard forms have the specified normal frames, orientations and split criteria including rank zero. A stable maximal plane in D* is compatible. With the ranks in (6.19) this proves the space isomorphism (6.23).",
+  "stmt_deps": [
+    "CountingMarkedBlocks"
+  ],
+  "proof_deps": [
+    "ComplexLieModule"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions.",
+    "issue": 755,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/blocks.md",
+      "lean/blueprint/src/chapters/written_cartans.tex",
+      "papers/BMSZ_JEMS_correction.tex#L226",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=41"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/blocks.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Use the standard spaces of (6.1)–(6.8). Here are the normal\nforms needed when recovering a factor of a marked triple.\nReal and quaternionic vector spaces have bases of fixed real\nvectors or pairs $u,ju$, by taking the fixed real part or\nsuccessively choosing a quaternionic pair and continuing\non the quotient. The latter lifts stay independent by\nindependence in the quotient. Real bilinear forms with\nconjugation $j$ are the complexifications of their fixed\nforms. Orthogonal diagonalization by removing nonisotropic\nlines and alternating reduction by removing paired planes\ngive their usual bases. For a Hermitian form remove a\nnonisotropic line at a time. These inductions start because\npolarization would otherwise give zero. The inertia indices\nare intrinsic by projection of a definite subspace to the\ncorresponding coordinate summand.",
+      "uses": [
+        "ComplexLieModule"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For an alternating form $B$ real under $j$ with $j^2=-1$,\n$B(x,jy)$ is Hermitian, $j$ is antiunitary for it and\n$x,jx$ are orthogonal of the same norm. Removing definite\npairs gives both even indices and the full isometry test.\nFor a symmetric form real under the same $j$, take $u$\nwith $B(u,u)\\ne0$ and adjust its phase to make this number\n$a>0$. In $(u,ju)$ the matrix is\n$\\left(\\begin{smallmatrix}a&ib\\\\ib&a\\end{smallmatrix}\\right)$\nwith $b$ real. Indeed conjugating the off-diagonal entry\nnegates it. Replace $u$ by $\\cos(t)u+i\\sin(t)ju$. The new\ndiagonal and off-diagonal coefficients in the same convention\nare $a\\cos(2t)-b\\sin(2t)$ and $a\\sin(2t)+b\\cos(2t)$.\nMake the second zero and the first positive, then scale\nby a positive real. The orthogonal complement is again\n$j$-stable. This gives an orthonormal quaternionic frame\nin every even complex dimension.",
+      "uses": [
+        "ComplexLieModule"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the reversed top pairing of C04. In a frame of $n$\nquaternionic pairs as just constructed the wedge multiplied\nby $i^n$ has square norm one for this bilinear pairing,\nsince reversing $2n$ entries contributes $(-1)^n$.\nA change commuting with $j$ has positive real determinant\nby conjugate generalized eigenspaces, real eigenspaces of\nthe generalized decomposition having even complex dimension.\nThus (6.5) specifies exactly this orientation. A real orthogonal\nspace of positive dimension instead admits a real reflection\nof determinant minus one. In dimension zero take $1$.\nFor a maximal isotropic frame in a complex symmetric space\nof dimension $2n$, take a dual frame in reverse order. Given\ninitial dual lifts in ordinary order, subtract from each the\nlinear combination of the first frame with coefficients\nhalf its Gram column. This kills the second Gram matrix.\nThe determinant of the final antidiagonal Gram matrix is\n$(-1)^n$, so the top wedge in the reversed pairing has\nsquare norm one. Changing the basis on the first half\nchanges the second determinant reciprocally, and changing\ndual lifts by the first half has determinant one on the\ntotal frame. Thus the compatibility of the first half is\nunambiguous. On a sum the additional top pairing sign\nis $(-1)^{m_1m_2}$ in dimensions $m_1,m_2$. It is one\nfor the products in (6.10), (6.13) and (6.23) with\norientations.",
+      "uses": [
+        "ComplexLieModule"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A real or Hermitian null space projects injectively to both\ndefinite signs, and the diagonal of equally many positive\nand negative coordinates attains the smaller index. For\nquaternionic Hermitian spaces take diagonal quaternionic\npairs. A $j$-stable space is null for $B$ exactly when\nit is null for $B(-,j-)$ in the alternating quaternionic\ncase. In the symmetric quaternionic case any stable null\nspace has even dimension at most half the ambient dimension.\nFor each two orthonormal pairs $u,ju,v,jv$ take\n$u+iv,ju-i jv$. These span a stable null plane. This\nrealizes all allowed dimensions. In particular the split\ncondition there is divisibility by four. If a stable half\nexists, its ordered basis of quaternionic pairs has a\ndual basis of quaternionic pairs, made null by the same\nGram correction, which commutes with $j$. The wedge with\nthe duals reversed is the orientation in (6.5). In fact\nthe ordinary dual order has to be multiplied by\n$(-1)^{n(n-1)/2}=i^n$ since $n$ is even, and the result\nalready has square norm one. Thus in $D^*$ every stable\nmaximal null plane lies in the compatible component.",
+      "uses": [
+        "ComplexLieModule"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "These tests give uniqueness up to isomorphism of the split\nspaces of C-6.7 at fixed dimension, including C-6.8. For\nthe linear rows and $C,M$ use the unrestricted normal forms.\nFor the other rows use equal indices or the quaternionic\northogonal test above, with the just proved orientation\nconventions. In particular, once the relevance conditions\nbelow hold, the split replacement has dimension as in\nC-6.9, and its sum with $V_g$ is the original space.\nIn $A,\\widetilde A$ it removes $n_b/2$ of either index,\nin $B,C^*,D$ it removes $n_b$ of either index in complex\ndimensions. In $B$ this uses the split complement after\nremoving the negative trivial line. In $C,C^*$ the split\nform on the replaced symmetric block is alternating.\nThe remaining cases follow by adding dimensions in the\nunrestricted forms and in $D^*$, where $n_b$ is even.\nThe ordered products of top wedges agree by the sign\ncalculation above.",
+      "uses": [
+        "ComplexLieModule"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

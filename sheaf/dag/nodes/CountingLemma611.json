@@ -1,0 +1,95 @@
+{
+  "id": "CountingLemma611",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/blocks.md §T1–T5",
+  "statement": "For every relevant bad Cartan, the corrected replacement of C-6.11 exists with the indicated uniqueness. Matching with a good Cartan gives the full Cartan, uniquely up to conjugation, with the prescribed kernel after restriction to the indicated subgroup.",
+  "stmt_deps": [
+    "CountingMarkedBlocks"
+  ],
+  "proof_deps": [
+    "CountingReplacementAmbiguity",
+    "CountingPlaneCriterion",
+    "CountingMarkedCartan",
+    "CountingSplitSpaces",
+    "ACC8m",
+    "CasianF4"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions.",
+    "issue": 755,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/blocks.md",
+      "lean/blueprint/src/chapters/written_cartans.tex",
+      "papers/BMSZ_JEMS_correction.tex#L226",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=47"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/blocks.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Apply the line description to a relevant $H_b$ directly.\nA stable maximal null space is a sum of weight lines,\nsince it is stable under the Cartan algebra. It takes\none of each opposite pair in the bilinear case, one\nline of each Hermitian pair in the unitary case, and\ncannot use a compact single axis or the nondegenerate\nzero line. Thus its complementary half is also stable.\nIn $B$ there remains the fixed negative line. The\nhyperbolic part has signature $(n_b,n_b)$, giving the\nclaimed sign of the line by subtraction. The two\noriented possibilities for the complement when its\ndimension is positive are interchanged by reflection,\nas explained above. In rank zero the complement with\norientation $1$ is unique.",
+      "uses": [
+        "CountingReplacementAmbiguity",
+        "CountingPlaneCriterion",
+        "CountingMarkedCartan",
+        "CountingSplitSpaces",
+        "ACC8m",
+        "CasianF4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $C$ and $C^*$ write the original symmetric hyperbolic\npart as $P\\oplus P^\\vee$ with both halves $j$-stable.\nKeep the old pairing from $P$ to $P^\\vee$, take its\nnegative transpose in the other direction, and keep\nzero on each half. This is a nondegenerate alternating\nform, real for $j$ by (6.3), with a stable null half.\nIt gives the split space in Definition 6.9. For uniqueness\non an isomorphic complex representation transport the\nforms and structures to the same line model. The\npermutation of lines under $j$ is forced by conjugating\ntheir characters. On fixed real lines choose real basis\nvectors, and on exchanged lines choose a vector and its\n$j$-mate with the prescribed square. Use the pairing to\nchoose dual vectors on the other half. These have the\nforced $j$ action by reality of the pairing. The two\nresulting bases are related by an intertwining isometry.\nThis argument also constructs the inverse replacement\nwith the positive transpose. In unitary type normalize\nthe Hermitian pairings of the two distinct lines to one.\nThe same basis comparison gives uniqueness on the\nunderlying Hermitian space. On its determinant cover\ntwo lifts over the same matrix action differ by a\ncontinuous sign. It is trivial on the connected base\ntorus after the deck actions agree, proving uniqueness\nwith the specified convention. In (c) simply transport\nall the given structures and the homomorphism by the\nisomorphism in that clause. There is no change of form.",
+      "uses": [
+        "CountingReplacementAmbiguity",
+        "CountingPlaneCriterion",
+        "CountingMarkedCartan",
+        "CountingSplitSpaces",
+        "ACC8m",
+        "CasianF4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the direct sum with the good space in (6.23), taking\nthe ordered product orientation in the even orthogonal\ncase. In $B$ the negative line used in constructing the\nbad group has been removed. The good space has odd\ndimension, so its negative identity has determinant\nminus one and commutes with $H_g$. Compose any\norientation-reversing comparison on the auxiliary space\nwith this map on the good space. It now gives an ambient\nspecial conjugacy of the two matchings, including when\nthe good space is a line. This is exactly the independence\nneeded in (6.24).",
+      "uses": [
+        "CountingReplacementAmbiguity",
+        "CountingPlaneCriterion",
+        "CountingMarkedCartan",
+        "CountingSplitSpaces",
+        "ACC8m",
+        "CasianF4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The scalar description shows that the image is the full\nCartan. All nonzero lines have their independent allowed\nscalars and there is at most one zero line. We spell out\nthe covers. In ordinary odd unitary rank the bad Cartan\ncover splits by the square root above, so the identity\ncomponent maps isomorphically to the matrix Cartan and\na genuine character extends uniquely from it. For the\ncovering unitary row multiply the two root coordinates.\nFor the metaplectic row use the same product on the\ncompact inverse images. Indeed the compact unitary\ndeterminant on a direct sum is the product. The positive\nsplit directions lift uniquely by exponentiating their\ncommuting Lie algebra and commute with all the compact\nlifts, since any commutator sign is continuous and one\nat the identity. Every scalar in the line description is\na compact scalar times its positive part. Thus the\nCartesian product of the two covering Cartans maps\nonto the required inverse image with kernel the simultaneous\ndeck sign. These descriptions hold with the two-point\ncover at a zero factor. All remaining maps from\n$H'_b\\times H_g$ are isomorphisms, by reading the\nindependent scalars. A conjugating matrix transports\nthese maps: on the compact inverse images one uses\nthe determinant root in the transported compact frame,\nand on positive directions uniqueness of the exponential\nlift. An ambient conjugation in a covered group can be\nperformed by either lift.",
+      "uses": [
+        "CountingReplacementAmbiguity",
+        "CountingPlaneCriterion",
+        "CountingMarkedCartan",
+        "CountingSplitSpaces",
+        "ACC8m",
+        "CasianF4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

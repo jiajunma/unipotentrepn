@@ -1,0 +1,87 @@
+{
+  "id": "CountingLemma612",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/blocks.md §T1–T5",
+  "statement": "C-6.12. The concatenation of markings and descent of the product characters give a well-defined triple and an equivariant map (6.25) for U. The imaginary systems and compact parts separate.",
+  "stmt_deps": [
+    "CountingMarkedBlocks"
+  ],
+  "proof_deps": [
+    "CountingLemma611",
+    "CountingMarkedPlanes",
+    "CountingLemma66",
+    "CountingCartanPeriods",
+    "CountingMarkedCartan",
+    "CountingSplitSpaces",
+    "CountingFlagLabels"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions.",
+    "issue": 756,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/blocks.md",
+      "lean/blueprint/src/chapters/written_cartans.tex",
+      "papers/BMSZ_JEMS_correction.tex#L226",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=47"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/blocks.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Under this matching concatenate the two markings. The\npositive systems restrict in the order of (6.20)--(6.22).\nIn even orthogonal type the permitted half-frame has the\nchosen orientation. Concatenating the two first halves\nand placing their duals in reverse block order introduces\nno extra sign: the first block of duals crosses twice\nthe size of the second half. This is the reversed top\npairing convention of C04. In type $C$ the ambient\nWeyl group allows either sign parity. In $B$ no\norientation condition on the half-frame is imposed.",
+      "uses": [
+        "CountingLemma611",
+        "CountingMarkedPlanes",
+        "CountingLemma66",
+        "CountingCartanPeriods",
+        "CountingMarkedCartan",
+        "CountingSplitSpaces",
+        "CountingFlagLabels"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "There are no mixed imaginary roots. Each bad coordinate\nhas a nonzero split part independent of the other block.\nThe only changes in the single-axis roots are on this\nsame bad part, so these cannot change the imaginary list.\nThe compact status of a surviving imaginary root is\nunchanged. For a complex pair in the bad block the\ndifference root space acts inside the null half with\nthe forced dual action on its partner. The rank-one\nreal algebra on these two lines is the trace-zero\nalgebra of real two-by-two matrices for $j^2=1$\nand the trace-zero quaternionic scalar algebra for\n$j^2=-1$. Indeed commuting with conjugation gives\nreal matrices in a real basis, and commuting with\n$(v,w)\\mapsto(-\\bar w,\\bar v)$ gives matrices\n$\\left(\\begin{smallmatrix}z&w\\\\-\\bar w&\\bar z\\end{smallmatrix}\\right)$\nin the second case. The latter trace-zero algebra is\nskew Hermitian, the former has real split dilations.\nThis computation is independent of the symmetry of\nthe pairing with the dual. Root spaces wholly on the\ngood part retain their original real matrices, including\nthe short roots on the unique zero line in $B$.\nThe unitary hyperbolic bad pairs have no imaginary roots.\nThus both sums of (4.2) add blockwise.",
+      "uses": [
+        "CountingLemma611",
+        "CountingMarkedPlanes",
+        "CountingLemma66",
+        "CountingCartanPeriods",
+        "CountingMarkedCartan",
+        "CountingSplitSpaces",
+        "CountingFlagLabels"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The exterior tensor character descends, since the two\ngenuine signs multiply to one on the kernel. The Cartans\nhere are abelian by the scalar and covering descriptions,\nso their finite dimensional irreducibles are characters\nby simultaneous eigenspaces. The differential of the\ndescended character is $\\xi\\nu+\\delta(\\xi)$ by the\npreceding calculation. Translation by an integral\ncoordinate character restricts to the product of the\ntwo coordinate characters. Evaluate it on the ordered\nlines and note that the projection kills deck signs.\nThis proves both parts of Definition 4.2, with the\ngenuine value on the remaining deck generator. It gives\nC-6.12 and independence of matching and representatives\nby the conjugacies above. Substitution in (4.5) gives\nequivariance under the block Weyl group since the exponent\ndifference splits into these same two differences.",
+      "uses": [
+        "CountingLemma611",
+        "CountingMarkedPlanes",
+        "CountingLemma66",
+        "CountingCartanPeriods",
+        "CountingMarkedCartan",
+        "CountingSplitSpaces",
+        "CountingFlagLabels"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

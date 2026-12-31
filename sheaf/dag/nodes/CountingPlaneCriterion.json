@@ -1,0 +1,57 @@
+{
+  "id": "CountingPlaneCriterion",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/blocks.md §T1–T5",
+  "statement": "A Cartan in the original bad space is relevant exactly by the projector equations of C-6.10, including both covers and each prescribed plane.",
+  "stmt_deps": [
+    "CountingMarkedBlocks"
+  ],
+  "proof_deps": [
+    "CountingSplitSpaces"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions.",
+    "issue": 754,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/blocks.md",
+      "lean/blueprint/src/chapters/written_cartans.tex",
+      "papers/BMSZ_JEMS_correction.tex#L226",
+      "lean/blueprint/papers/cartan-6-10.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=46"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/blocks.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Use the original block $V_b$ in (6.19) and Definition 6.5. Its\nreplacement in (6.23) need not have the same form or even the same\ndimension. Write $k=n_b$ and let $\\pi$ be the action of $G_b$ on\n$V_b$, including the covering projection when necessary. We can\nprove the comparison for every subgroup $H$ of the acting group.\nApply it to the prescribed Cartan $H_b$. No classification of Cartans,\nconnectedness, choice of a faithful lift or invariant complement enters\nthis assertion.\n\nIn the real and quaternionic general linear cases declare every\nsubgroup relevant. In the two unitary cases use the given Hermitian\nform $B$. For the remaining cases use the original complex bilinear\nform $B$ and the specified conjugate-linear operator $J=j_{V_b}$.\nIn the latter cases the bad label is D for C and $D^*$ for $C^*$.\nFor B retain the extra negative direction. The unitary covering label\nof the bad block can change in odd ambient rank, but both unitary\nlabels use exactly the same test.\n\nIn each case requiring a plane ask for a complex linear endomorphism\n$P$ of $V_b$ such that\n$$\nP^2=P,\\qquad P\\pi(h)P=\\pi(h)P\\quad(h\\in H),\\qquad\n B(Px,Py)=0\\quad(x,y\\in V_b).\n$$\nIn the two unitary cases require $2\\operatorname{rank}P=k$.\nIn the remaining cases require $\\operatorname{rank}P=k$ and\n$PJP=JP$. This last equality means equality on vectors. In particular\nit makes sense even though $J$ is conjugate linear. Using twice the\nrank in the unitary test avoids rounding an odd $k$.",
+      "uses": [
+        "CountingSplitSpaces"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For an idempotent $P$, a vector lies in $X=\\operatorname{im}P$\nexactly when $Px=x$. Thus for any map $T$ on vectors the identity\n$PTP=TP$ says precisely $T(X)\\subseteq X$. For each $h\\in H$,\napply the inclusion also to $h^{-1}$ to get equality. This is\nequivalent to containment of the entire image subgroup in the\nstabilizer of $X$. The equation with $J$ gives the stipulated\nstability. Since every vector of $X$ has the form $Px$, the last\nequation on the form is exactly total isotropy. For a Hermitian\nform it says $X\\subseteq X^\\perp$. The rank equation gives the\nrequired dimension.\n\nConversely, suppose the subgroup stabilizes a plane $X$ as in\nDefinition 6.10. Choose an arbitrary complex linear complement $Y$\nand let $P$ be the projection onto $X$ along $Y$. It is idempotent\nwith image $X$. Subgroup stability and, in the bilinear case,\n$J$-stability give the two operator equations by the fixed-vector\ncriterion. Isotropy gives the form equation on all vectors and\nthe dimension gives the rank equation. More precisely, every\nadmissible plane is the image of one of these projectors. This\nkeeps each prescribed plane, including the two possible orientations\nin even orthogonal type, available separately. It does not assert\nconjugacy by a determinant-one element.",
+      "uses": [
+        "CountingSplitSpaces"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

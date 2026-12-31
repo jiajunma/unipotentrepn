@@ -1,0 +1,80 @@
+{
+  "id": "CountingLemma66",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/blocks.md §T1–T5",
+  "statement": "The bad and good summands of the dual triple give (6.12) and the indicated ranks. The concatenated weight of C-6.6 is dominant and represents the prescribed full character. The three groups are exactly W(Λ) ⊆ U ⊆ WΛ in T2.",
+  "stmt_deps": [
+    "CountingMarkedBlocks"
+  ],
+  "proof_deps": [
+    "JosephFiniteModules",
+    "HalfNeutralStrings",
+    "SommersStrings",
+    "CountingIntegralBlocks",
+    "CountingSplitSpaces",
+    "JosephIntegralCoset"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions.",
+    "issue": 754,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/blocks.md",
+      "lean/blueprint/src/chapters/written_cartans.tex",
+      "papers/BMSZ_JEMS_correction.tex#L226",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=46"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/blocks.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "The dual standard representation decomposes into the\nisotypic spaces of the triple. The description\nneeded here is just the string of a highest weight $l-1$\nfor each Jordan row of length $l$. Complete reducibility\nfollows by the Casimir splitting in W2 of\nhighest weights, and lowering gives\nthe string and the single block. Each simple string is\nself-dual, with a pairing on successive opposite weights\ndetermined by the raising and lowering identities. Hence\ndifferent isotypic spaces are orthogonal for the invariant\nbilinear form by Schur's lemma, and each restriction is\nnondegenerate. On even and odd lengths the splitting gives\n(6.12). A restricted length occurs with even multiplicity,\nsince its multiplicity space has alternating form by\nP1. Thus in $B,M$ the bad odd rows\ncome in pairs. In $C,C^*,D,D^*$ the bad even rows come\nin pairs, so $n_b$ there is even. In $C,C^*$ the good\nspace has odd dimension. In linear and unitary type take\nthe sums of the row lengths in each block. For\n$A^{\\mathbf H}$ the even good rows have even total, so\nthe other total is even too. This checks the ranks used\nin (6.12) and C-6.5.",
+      "uses": [
+        "JosephFiniteModules",
+        "HalfNeutralStrings",
+        "SommersStrings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By N8\nthe two marked residues are opposite. They are computed\nat the original rank. In particular for $\\widetilde A$\nof odd rank $n_b$ is odd, since the good rows are even.\nThe unitary relevance test then fails. In the feasible\nunitary cases $n_b$ is even and the block groups are\nexactly (6.19). In ordinary odd unitary rank the bad group\nis the determinant cover of the split unitary group, and\nin feasible covering unitary rank both factors are covered.\nFor $C,C^*$ the bad group is split real even orthogonal\nor quaternionic orthogonal, respectively. For $B$ use\n$\\operatorname{SO}(n_b,n_b+1)$. For $M$ use the two\nmetaplectic groups. For $D,D^*$ and the two linear rows\ntake the respective groups of the same kind at the block\nsizes of (6.19).",
+      "uses": [
+        "CountingIntegralBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The half-neutral coordinates of the factors concatenate\nto a representative in the ambient Weyl orbit. Indeed take\nadapted diagonalizations in the two dual spaces before\nordering each, respecting (6.13) by T1. The ordered first\nhalves concatenate, and moving the first block of duals\nto the end crosses twice the other half size in even\northogonal type. In odd orthogonal dimension the central\nunpaired line may absorb a determinant change. In the\nremaining types there is no orthogonal frame restriction.\nOrdering by the two factor Weyl groups uses elements of\nthe ambient group. For $M$ take all good coordinates\nnonnegative, as in C04. A pair root involving the two\nresidues cannot have integral pairing. A single-coordinate\nroot with integral pairing belongs to the corresponding\nfactor. The induced positive roots keep their signs\nunder concatenation. Hence dominance in the two factors\nimplies dominance for the integral system, proving C-6.6\nincluding either permitted full orientation.",
+      "uses": [
+        "CountingSplitSpaces",
+        "CountingIntegralBlocks",
+        "JosephIntegralCoset"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The full stabilizer $W_\\Lambda$ permutes only within each\nresidue and allows every coordinate sign available in the\nambient group. This follows by testing the residues of\nindividual coordinates. In even orthogonal type the parity\ncondition on signs is on the **whole** list. Write\n$U=W_b\\times W_g$. For $C,C^*$ it imposes even signs\non the bad factor, and for $D,D^*$ even signs on both\nfactors separately. Thus in $C,C^*$ it has index two if\n$n_b>0$, and in $D,D^*$ if $n_bn_g>0$. Otherwise in\nthese rows the index is one. In every other row $U=W_\\Lambda$.\nFinally $W(\\Lambda)=W_b\\times W'_g$ by N8, with $W'_g=W_g$\nexcept in $M$, where it is the even sign subgroup. This\nlast subgroup can be trivial in rank one. All formulas\nuse a trivial factor at rank zero.",
+      "uses": [
+        "CountingIntegralBlocks",
+        "JosephIntegralCoset"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

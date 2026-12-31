@@ -1,0 +1,119 @@
+{
+  "id": "CountingGluingInverse",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/blocks.md §T1–T5",
+  "statement": "The two recovered parameter classes are well defined whenever the component checks pass. The determinant, deck and choice-of-half tests of T4 give inverse maps on that image.",
+  "stmt_deps": [
+    "CountingMarkedBlocks"
+  ],
+  "proof_deps": [
+    "CountingLemma612",
+    "CountingCartanPeriods",
+    "CountingMarkedCartan",
+    "CountingSplitSpaces",
+    "CountingLemma611",
+    "CountingReplacementAmbiguity"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions.",
+    "issue": 757,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/blocks.md",
+      "lean/blueprint/src/chapters/written_cartans.tex",
+      "papers/BMSZ_JEMS_correction.tex#L226",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=47"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/blocks.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For the inverse use the marked lines of an ambient\ntriple. The period test makes the union of each color\nstable under the real structure and the pairing. Take\nthe good summand including the zero line in $B$. On\nthe other summand undo the form change above when\nnecessary. In $B$ add a negative trivial line, choosing\nits orientation to make the identification special.\nThe scalar assignment on the recovered factors is\nexactly the indicated Cartan by the full centralizer\ncalculation. The recovered markings are the restrictions\nof the original ordered lines subject to the following\norientation check.\n\n* On a positive-dimensional real even orthogonal\nfactor either real isometry determinant is available\nwhen identifying the recovered space with the fixed\nmodel. Choose the sign carrying the marked half-frame\nto the allowed component. This works also on the\nreconstructed symmetric bad block in $C$. In ambient\n$D$ the two signs required have product one by the\nordered orientation calculation. A zero factor needs\nno choice. The remaining ambiguity is exactly conjugation\nby special isometries. In $B$ adjust the added line\ninstead.",
+      "uses": [
+        "CountingLemma612",
+        "CountingCartanPeriods",
+        "CountingMarkedCartan",
+        "CountingSplitSpaces",
+        "CountingLemma611",
+        "CountingReplacementAmbiguity"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* On a quaternionic orthogonal factor every isometry\npreserves the chosen orientation. Indeed the determinant\nof an invertible matrix commuting with $j$ is positive\nreal, by conjugate generalized eigenspaces and the even\ndimensions at real eigenvalues. For an isometry it is\ntherefore one. Each reversal of a single chosen weight\nline with its opposite changes the component sign,\nby the corresponding hyperbolic interchange. Permuting\naxes changes both halves with the same sign. The sign\nof the reconstructed bad half in $C^*$ is accordingly\nfixed by the triple, even if the hyperbolic half used\nto reconstruct the symmetric form was changed. To see\nthe latter assertion, a new $j$-stable half swaps both\naxes of some conjugate pairs. Changing the symmetric\npairing back amounts to rescaling one full conjugate\npair by minus one for each such swap, preserving the\nmarked lines and commuting with $j$. The same\ndescription works in the real case with real rescaling\non an individual split axis. In $D^*$ the two component\nsigns agree by ambient compatibility.",
+      "uses": [
+        "CountingLemma612",
+        "CountingCartanPeriods",
+        "CountingMarkedCartan",
+        "CountingSplitSpaces",
+        "CountingLemma611",
+        "CountingReplacementAmbiguity"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If the orientation checks succeed, pull the character\nback to the product. Its restrictions to the two\nfactors determine it uniquely, including both genuine\nsigns, using the unique extension in odd ordinary unitary\nrank. The bad restriction depends only on the bad\nparameter since translation on the good block restricts\ntrivially, and conversely. Subtract the two imaginary\nshifts to check the two differentials. This constructs\ninverse triples up to conjugation, since a conjugacy\npreserving the marking transports every ordered line\nand the preceding basis comparisons then give the\nfactor conjugacies. Conversely gluing them recovers\nthe given triple.",
+      "uses": [
+        "CountingLemma612",
+        "CountingCartanPeriods",
+        "CountingMarkedCartan",
+        "CountingSplitSpaces",
+        "CountingLemma611",
+        "CountingReplacementAmbiguity"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the replacement and gluing use\nthe corrected construction\nand its inverse.\nHere are further checks on the inverse. The bad block in\nordinary odd unitary rank is covered. The restriction of a\ngenuine character to the identity component of that hyperbolic\nCartan determines the extension because the deck sign is prescribed\nand the two components are precisely that component and its\ntranslate, by the continuous determinant root. On the two\nproduct covers the two genuine signs give a trivial product on\nthe kernel and a negative value on the residual generator.\nThis holds also at an empty factor where the entire covering\ngroup of that factor is the specified two points. In every\ncase translating only the other block leaves the restricted\ncharacter unchanged since the integral coordinate character\nof that block is trivial on the first one. Thus this procedure\nreally recovers two functions on the two cosets.",
+      "uses": [
+        "CountingLemma612",
+        "CountingCartanPeriods",
+        "CountingMarkedCartan",
+        "CountingSplitSpaces",
+        "CountingLemma611",
+        "CountingReplacementAmbiguity"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In $C,C^*$ the changed form is imposed only on a pair of stable\nhalves. Such a half for a relevant Cartan is a sum of weight\nlines. For the inverse, on a split real axis one may choose\neither line. On an exchanged pair one must take a line and\nits conjugate. In either case the opposite choice negates\nthe symmetric pairing on this summand after undoing the\nchange to the alternating form. Scaling one half by minus\none corrects the pairing and commutes with the scalar action\nand $j$. In the quaternionic case this scales two lines at\nonce and preserves the component of any marked half-frame.\nIn the real case use a comparison by either real determinant\nas in the marked chapter. More explicitly, the marked\nhalf-frame is a complex maximal null half in the recovered\nsymmetric form. For any initial real identification with\nthe model, it lies in one of the two components. Postcompose\nwith a real reflection if needed to put it in the prescribed\none. Any two such identifications differ by a special\nisometry, since they send the same marked half to compatible\nhalves by T1. This comparison is made on the recovered\nsymmetric space, where the determinant is tested.",
+      "uses": [
+        "CountingLemma612",
+        "CountingCartanPeriods",
+        "CountingMarkedCartan",
+        "CountingSplitSpaces",
+        "CountingLemma611",
+        "CountingReplacementAmbiguity"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In $B$ the omitted line has negative sign in the bad group,\nregardless of the sign of the single zero-weight line of the\nambient Cartan. That latter line stays in the good block.\nThus the determinant adjustment on the good odd space\ncommutes with the whole good Cartan. The uniqueness needed\nfor gluing is independent of the orientation on the\nauxiliary even space. The two failures of a literal\nuniqueness assertion and the corrections are detailed in\nthe opening section.\nThese checks give the same inverse on every allowed choice\nof auxiliary halves, lifts and representatives.",
+      "uses": [
+        "CountingLemma612",
+        "CountingCartanPeriods",
+        "CountingMarkedCartan",
+        "CountingSplitSpaces",
+        "CountingLemma611",
+        "CountingReplacementAmbiguity"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

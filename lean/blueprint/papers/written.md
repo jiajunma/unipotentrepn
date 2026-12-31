@@ -365,6 +365,16 @@ and the specializations [C-2.1](../../../sheaf/dag/nodes/CountingTheorem21.json)
 uses the actual integral group and the required covering character.
 This supplies the counting input to C-8.7 separately from its painting calculation.
 
+[Parity blocks and markings](counting/blocks.md) complete
+[the relevant-plane test](../../../sheaf/dag/nodes/CountingLemma63.json)
+and the [inverse on parameters](../../../sheaf/dag/nodes/CountingProposition613.json)
+in the marked Cartan chapter. Apply the sign formula at each factor
+and at the ambient group. This proves [C-6.15](../../../sheaf/dag/nodes/CountingCorollary615.json)
+directly for [#759](https://github.com/jiajunma/unipotentrepn/issues/759),
+including the two translates when the quaternionic index is two.
+The proof of this representation identity needs no identification
+of individual standard vectors.
+
 [The left-cell labels](counting/labels.md) prove [C-8.3](../../../sheaf/dag/nodes/CountingProposition83.json)
 and [C-8.4](../../../sheaf/dag/nodes/CountingLemma84.json) for
 [#775](https://github.com/jiajunma/unipotentrepn/issues/775).

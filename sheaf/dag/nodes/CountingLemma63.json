@@ -1,0 +1,71 @@
+{
+  "id": "CountingLemma63",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/blocks.md §T1–T5",
+  "statement": "C-6.3 and C-6.4. Every allowed marked parameter is contained in the requisite parabolic for one dual orbit of that diagram, with ambiguity only at a positive very even diagram. If no orientation qualifies then the primed block and packet are empty.",
+  "stmt_deps": [
+    "CountingMarkedBlocks"
+  ],
+  "proof_deps": [
+    "CountingMarkedPlanes",
+    "CountingLemma217",
+    "CountingProposition219",
+    "CountingSplitSpaces",
+    "CountingTheorem45",
+    "CountingTheorem41"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions.",
+    "issue": 754,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/blocks.md",
+      "lean/blueprint/src/chapters/written_cartans.tex",
+      "papers/BMSZ_JEMS_correction.tex#L226",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=44"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/blocks.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "This proves the\ncontainment in the relevant parabolic of C-6.3, allowing\nthe corresponding choice of dual orbit of the same\ndiagram for a maximal even orthogonal plane. In particular\nan impossible signature or an odd required number of\npaired lines gives no parameter. No compact single line\ncan be used to remedy a parity failure.\n\nThe period calculation\nthen makes every two-line unit a unit of one residue, and all\nsingle compact axes good. In particular the null planes in that\ncalculation are stable under the **given group**, as in\nC-6.10. By T1, (6.17)–(6.18) are necessary\nand sufficient for an appropriate flag for some orientation.\nFor the two linear groups take a subspace over the defining\ndivision algebra, using the even sizes in the quaternionic case.\nIn ordinary unitary rank the bad size is always even. Indeed if\n$n$ is odd the bad rows are even, and if $n$ is even the good\nrows are even and the total is even. In the covered unitary row\n$n_b$ must be even. In both unitary rows use $p,q\\ge n_b/2$.\nIn the six isometry rows use M5\nand C-2.19.\nFor an even orthogonal maximal plane the two available choices\nof dual orbit of a positive very even diagram give the two\ncomplex components by C-2.17. Thus a plane produced by the\nperiod test always gives one of the allowed choices. In this\nstep failure of one orientation alone does not eliminate\nthe diagram.",
+      "uses": [
+        "CountingMarkedPlanes",
+        "CountingLemma217",
+        "CountingProposition219",
+        "CountingSplitSpaces",
+        "CountingTheorem45",
+        "CountingTheorem41"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If no orientation satisfies the conditions, C-6.3 makes\nthe primed parameter set empty. C-4.5 then gives zero coherent\nspace on that summand and C-4.1 gives zero block by projecting\nonto the central character, also at a singular\nparameter. Indeed the finite central projector commutes with\nall prescribed tensors, so projecting each value of an\nevaluating family yields the required family in the summand.\nEvery simple in the packet would give a nonzero\nbasis vector there. This proves the claimed empty case before\ndefining the factors in (6.19).",
+      "uses": [
+        "CountingMarkedPlanes",
+        "CountingLemma217",
+        "CountingProposition219",
+        "CountingSplitSpaces",
+        "CountingTheorem45",
+        "CountingTheorem41"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

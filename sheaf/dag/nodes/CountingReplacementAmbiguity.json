@@ -1,0 +1,59 @@
+{
+  "id": "CountingReplacementAmbiguity",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/blocks.md §T1–T5",
+  "statement": "Without the orientation qualification in B or deck qualification in the covered unitary case the printed uniqueness in C-6.11 fails. The changes of C04 address the exhibited ambiguities.",
+  "stmt_deps": [
+    "CountingMarkedBlocks"
+  ],
+  "proof_deps": [
+    "CountingMarkedCartan",
+    "CountingSplitSpaces"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions.",
+    "issue": 755,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/blocks.md",
+      "lean/blueprint/src/chapters/written_cartans.tex",
+      "papers/BMSZ_JEMS_correction.tex#L226",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=47"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/blocks.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "In type $B$, C-6.11(a) as printed does not determine a\nunique oriented representation on the split block.\nTake any $k=n_b>0$ and let the bad group be\n$\\operatorname{SO}(k,k+1)$ on a split space $S$ of\ndimension $2k$ and a negative real line $D$. In a real\nhyperbolic basis $e_i,f_i$ of $S$ the split Cartan acts by\n$$\n        e_i\\mapsto t_i e_i,\\qquad f_i\\mapsto t_i^{-1}f_i,\n        \\qquad (t_1,\\ldots,t_k)\\in(\\mathbf R^\\times)^k ,\n$$\nand acts trivially on $D$. This is the full centralizer\nof the diagonal Cartan algebra, by the distinct weights,\nthe pairings and determinant one. The span of the $e_i$\nwitnesses relevance. Choose orientations so the displayed\ndecomposition is oriented. Conjugate the action on $S$\nby the isometry $r$ interchanging $e_1,f_1$ and fixing the\nother vectors. This gives another homomorphism into the\nspecial group satisfying (a), since $(-1)_D\\oplus r$\nis an oriented isometry of the sum. But every commuting\nisometry of $S$ preserves each distinct weight line and\nhas reciprocal entries on each pair. Its determinant is\none. Every intertwiner between the two actions on $S$\ntherefore has determinant minus one. This proves failure\nof the claimed uniqueness even with the same oriented\ntrivial line.",
+      "uses": [
+        "CountingMarkedCartan",
+        "CountingSplitSpaces"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "There is a second distinction in (b). In the row\n$\\widetilde A$ use both determinant covers of (6.19).\nA hyperbolic unitary Cartan in the bad block has coordinates\n$(z_i,\\bar z_i^{-1})$ on its paired lines. Its determinant\nhas the continuous multiplicative square root\n$\\prod_i z_i/|z_i|$. Thus on the covering Cartan the given\nroot coordinate and this root pulled back from the base\ngive two homomorphisms to the same covering unitary group\nwith exactly the same standard representation. They differ\non the deck element, which is central. They cannot be\nconjugate. The argument includes the empty product for\nthe determinant cover at zero. A lift which kills the\ndeck element would also give the wrong kernel in (6.24).\n\nThe required corrected statements are as follows.\n\n* In $B$ take uniqueness up to arbitrary real isometry\non the auxiliary even space. Equivalently fix an actual\nisometric identification of the oriented trivial line\nin the source when asking for oriented uniqueness of its\ncomplement. The matching in the ambient odd space\nis unique up to its special group without this choice.\n\n* In $\\widetilde A$ require the lift carrying the\nnontrivial deck element to the nontrivial deck element.\nIn ordinary $A$ with odd total dimension take the matrix\nprojection as in the definition of $H'_b$.",
+      "uses": [
+        "CountingMarkedCartan",
+        "CountingSplitSpaces"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

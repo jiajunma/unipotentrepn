@@ -1,0 +1,75 @@
+{
+  "id": "CountingCartanPeriods",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/blocks.md §T1–T5",
+  "statement": "The periods of the actual parameter force every two-line unit to have a common residue and every single compact axis to have good residue.",
+  "stmt_deps": [
+    "CountingMarkedBlocks"
+  ],
+  "proof_deps": [
+    "CountingMarkedCartan",
+    "CountingIntegralBlocks",
+    "CountingFlagLabels",
+    "ACC8m"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions.",
+    "issue": 754,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/blocks.md",
+      "lean/blueprint/src/chapters/written_cartans.tex",
+      "papers/BMSZ_JEMS_correction.tex#L226",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=44"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/blocks.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Call a marked coordinate bad or good according to its\nplace in (6.16). The two residues are opposite modulo\n$\\mathbf Z$. In real linear type retain the ambient parity\nin the two factors. For the covering unitary group in\nodd total dimension the bad residue is integral, by C04.\nWe use the differential\n$d\\Gamma_\\nu=\\xi\\nu+\\delta(\\xi)$, where the shift is\nhalf the positive imaginary sum less the compact positive\nimaginary sum. To test its periods use a circle parameter\nwith derivative $i$ in the indicated coordinate, dividing\nthe character derivative by $i$. On a split factor there\nis no period condition. On an ordinary circle the value\nis integral, and on a circle whose lift ends at the deck\nelement it is half-integral for a genuine character.\nThis follows by exponentiating the derivative for one turn.\n\nHere are the period checks including the contributions of\nthe imaginary roots.",
+      "uses": [
+        "CountingMarkedCartan",
+        "CountingIntegralBlocks",
+        "CountingFlagLabels",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* On a complex pair in linear type the circle has\ncoordinates $(1,-1)$ in these units. There is one\nimaginary root up to sign inside it, the difference.\nIts half contributes an integer. No root involving another\nindependent factor is imaginary on that pair. The same\nargument applies to two exchanged bilinear axes, after\nchoosing conjugate representatives. In that case the sum\nhas a nonzero split part, and single-axis roots on those\naxes have a nonzero split part as well. Changing either\naxis sign only changes the signed reading. In unitary\ntype a hyperbolic pair has circle $(1,1)$ and its\ndifference root is real. No imaginary root meets it.\nThe determinant loop of this pair winds twice. On an\nexchanged pair of symplectic axes the circle is the\nrotation of a real two-plane in the general linear Levi\nwith determinant one. Its lift closes by the compact determinant\nof ACC8m. Thus in every case the sum or difference\nof the two marked coordinates is integral. The two\npositions have the same residue.\n\n* In the unitary group let $c$ be the number of\nsingle circle lines. Imaginary roots are the differences\namong these lines, so the shift on each is congruent\nto $(c-1)/2$ modulo integers. Since $n-c$ is even this\nis $(n-1)/2$ modulo integers. The required total period\nis integral in $A$ and half-integral in $\\widetilde A$,\nby the determinant cover on one line. Hence only the\ngood residue can occur on such a line.",
+      "uses": [
+        "CountingMarkedCartan",
+        "CountingIntegralBlocks",
+        "CountingFlagLabels",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* On a single compact bilinear axis the two roots\ninvolving any other compact axis, up to sign, have\ncoefficients $\\pm1$ there. Their half sum is integral.\nThere is no contribution from a split axis or a complex\npair. The short root in $B$ adds one half, the long\nroot in symplectic type adds an integer, and there is\nno single-axis root in even orthogonal type. Subtracting\nthe compact sum changes these results by integers only.\nA turn in the metaplectic compact coordinate lifts to\nthe other sheet by the square-root determinant description\non the compact group in ACC8m. Thus the marked weight is\nhalf-integral in $B,\\widetilde C$ and integral in\n$C,C^*,D,D^*$. These are precisely the good residues.",
+      "uses": [
+        "CountingMarkedCartan",
+        "CountingIntegralBlocks",
+        "CountingFlagLabels",
+        "ACC8m"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
