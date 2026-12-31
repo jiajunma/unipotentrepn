@@ -1882,3 +1882,4 @@ import CombUnipotent.LeviExtension.PencilLimitLift
 import CombUnipotent.LeviExtension.PencilBranchTest
 import CombUnipotent.LeviExtension.PencilBranchDimension
 import CombUnipotent.LeviExtension.PencilBranchCoefficient
+import CombUnipotent.LeviExtension.PencilBranchFormula
