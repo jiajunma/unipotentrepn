@@ -2,7 +2,7 @@
 
 [AC companion](README.md) · [#498](https://github.com/jiajunma/unipotentrepn/issues/498) · [#19](https://github.com/jiajunma/unipotentrepn/issues/19) · [JAMS 3.6, 3.16 and 5.2](https://doi.org/10.1090/jams/1082) · [Corrected tail convention](../../../../papers/BMSZ_correction.tex) · [All simple cycles](ordinary.md)
 
-The upper bound needed in [HC5](identification.md#hc5-what-remains-of-a-counting-argument) can be proved for **all** good parameters by using the information retained in the associated cycle calculation. We give the finite injection. Its values are counting labels. We need no claim that it inverts the construction on the nose. In particular the proof never assumes that equal marked cycles distinguish arbitrary paintings.
+The upper bound for [the good part of JAMS 2.1](good-pairs.md) can be proved for **all** good parameters by using the information retained in the associated cycle calculation. We give the finite injection. Its values are counting labels. We need no claim that it inverts the construction on the nose. In particular the proof never assumes that equal marked cycles distinguish arbitrary paintings.
 
 Fix a classical signature and a good-parity dual list $\delta$. A module in the count is a simple pair module killed by $I_\lambda$ in the prescribed sector. All ordered orthogonal signatures use full groups. Write $L_s(\delta)$ for the set of extended paintings at this signature, using both $B$ labels, with an additional bit precisely for $B$ and for nonempty $D$. The two conclusions are
 $$
@@ -10,17 +10,17 @@ $$
     M_1,\ldots,M_t\ \text{pairwise nonisomorphic modules in the count}
                    \quad\Longrightarrow\quad t\le |L_s(\delta)|,\\
     \text{the constructed map on } L_s(\delta)
-         \text{ exhausts both the pair and smooth classes.}
+         \text{ exhausts the simple pair classes.}
  \end{gathered}
  \tag{PC}
 $$
-For the quaternionic groups these conclusions already follow by OS3 and HC4. We prove (PC) in the four ordinary types, without the character or cell bound in Counting.
+For the quaternionic groups these conclusions follow by [PG2–PG3](good-pairs.md#pg3-coverage-of-the-two-starred-rows). We prove (PC) in the four ordinary types, without the character or cell bound in Counting.
 
 ## PC1. Induction data
 
-Induct on the number of positive dual rows, simultaneously in all ordered signatures of the relevant type. By [HC2–HC3](identification.md#hc3-membership-and-separation) every constructed class is simple in the required sector and the constructed map is injective. In particular the same holds for its compact-finite modules by AS3 and AS6. This part of the prior proof only used nonvanishing, the actual cycle, the elementary recovery bits, corrected painting descent and the joint uniqueness theorem. It did not use (PC).
+Induct on the number of positive dual rows, simultaneously in all ordered signatures of the relevant type. By [PG1](good-pairs.md#pg1-the-input-from-the-painted-construction) every constructed pair is simple in the required sector and the constructed map is injective. This part of the prior proof only used nonvanishing, the actual cycle, the elementary recovery bits, corrected painting descent and the joint uniqueness theorem. It did not use (PC).
 
-Once the inequality in (PC) is available in a given size, any omitted pair class adjoined to the constructed list gives a contradiction. Every such module is then identified with an actual compact-finite module of the construction. Thus we have the polynomial presentation of [GR2](rotation.md#gr2-the-preceding-oscillator-on-the-two-row-blocks) at every **smaller nonempty orthogonal** list before using it on the current step. At zero orbits, including the empty seeds, [HC4](identification.md#hc4-unconditional-tests-for-arbitrary-members) and [OD2–OD3](ordinary.md#od2-a-finite-upper-bound-at-a-single-signed-orbit) give (PC) directly.
+Once the inequality in (PC) is available in a given size, any omitted pair class adjoined to the constructed list gives a contradiction. Every such module is then identified with an actual compact-finite module of the construction. Thus we have the polynomial presentation of [GR2](rotation.md#gr2-the-preceding-oscillator-on-the-two-row-blocks) at every **smaller nonempty orthogonal** list before using it on the current step. At zero orbits, including the empty seeds, [PG2](good-pairs.md#pg2-the-two-base-tests-on-arbitrary-pairs) proves (PC) directly.
 
 Maintain one extra assertion on the symplectic and metaplectic steps. For a nonempty list assign a counting label to each simple. This assignment is injective, and the ranks $K_+,K_-$ of its two rectangular positions from SC1 satisfy the bounds in PC2–PC3 below. At a single odd row of $C$ the smaller orthogonal space is empty, there is a unique label with empty $D$ precursor and both bounds are zero. The same assertion is then immediate, including the row $[1]$. In this induction the counting label of a symplectic simple and the label of its actual realization need not have been compared.
 
@@ -135,7 +135,7 @@ The comparison uses no numerical formula for the number of all simple modules. I
 
 ## PC6. The packet statements
 
-The inequality on arbitrary finite lists implies the same inequality on smooth classes by AS3 and AS6. In the notation of the paper the bound is twice the number of extended paintings for $B$ and nonempty $D$, and exactly the number of extended paintings for all other cases. This proves Proposition 3.6 in its entire good-parity range. Applying the filling argument of PC1 gives Theorem 5.2. Together with HC2–HC3 this gives Theorem 3.16. In every case the actual cycle of the resulting class is the table in H3–H5 with the stated final twist. This is another proof of 5.3 using exhaustion, while [OD1–OD3](ordinary.md) give a shorter proof if only that theorem is required.
+The inequality on arbitrary finite lists applies to all simple admissible pairs of the given parameter and central sector. In the notation of the paper the bound is twice the number of extended paintings for $B$ and nonempty $D$, and exactly the number of extended paintings for all other cases. These are the pair versions of Proposition 3.6 and, by adjoining any omitted simple to the constructed list, Theorem 5.2. The polynomial presentations of PG1 give the pair assertion used from Theorem 3.16. In every case the actual cycle of the resulting class is the table in H3–H5 with the stated final twist. For Theorem 2.1 transport the positive form of PG1 along the resulting pair isomorphism. See the [complete fixed-signature argument](../../src/chapters/written_goodcount.tex) for the uses of the auxiliary rank bound.
 
 **Checks on the edges.**
 
