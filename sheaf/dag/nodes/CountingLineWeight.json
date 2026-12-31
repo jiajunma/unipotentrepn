@@ -1,0 +1,63 @@
+{
+  "id": "CountingLineWeight",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_overlap.tex",
+  "statement": "In the second flag the half trace on a coordinate dilation in quotient j is h_j in (O2)–(O5). On any vector in a residual module of the specified invariant character, killed by the line radical and of line weight γ, relation (FO4) holds.",
+  "stmt_deps": [
+    "CountingOverlapTest"
+  ],
+  "proof_deps": [
+    "ACPB1",
+    "ACZ4c",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero. For the split-axis and overlap assertions restrict to B,C,M,D. In D take positive residual dimension. A split-axis calculation requires a nonempty list, with a nonempty ambient split plane. The good factor may be a line or a space of dimension zero. Except in the final implications suppose there is a nonempty bad list and positive residual dimension. The inducing vectors on each good factor are the smooth vectors of the positive Hilbert action with its word seminorms.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_overlap.tex",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_overlap.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "At step $j$ put $D_j=D_{\\rm amb}-2\\sum_{i<j}k_i$. The current Levi letter $Y$ contributes $(D_j-2k_j)\\operatorname{tr}Y$ from the maps of the remaining middle into the new plane. It contributes $(k_j-\\epsilon)\\operatorname{tr}Y$ from the corner, since each coordinate occurs $k_j-1$ times in the alternating square and $k_j+1$ times in the symmetric square. Here $\\epsilon=1$ for an orthogonal group and $-1$ for a symplectic group. The letter has trace zero on each preceding middle since it is accompanied there by its negative transpose. Later quotients use disjoint blocks. Thus half the radical trace on a unit coordinate is $h_j=(D_j-k_j-\\epsilon)/2$. The same calculation on a residual line gives $(D_0-1-\\epsilon)/2$, with $D_0=D_{\\rm amb}-2m$.\n\nUse a vector of residual line weight $\\gamma$ killed by the positive line radical. Order PBW monomials with the radical on the right. A term involving the opposite radical also involves the positive one by total dilation degree zero. Thus on this vector only the Levi projection of each central word contributes.",
+      "uses": [
+        "ACPB1",
+        "ACZ4c",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On any such primitive vector one must have\n$$\n             \\gamma+\\frac{D_0-1-\\epsilon}{2}\n                    \\ \\in\\ \\{\\pm(\\lambda_g)_a\\}_a .\n \\tag{FO4}\n$$\nHere the line itself ensures positive residual rank. For an elementary proof, use Z4 to choose central words $z_r$ with shifted polynomials the elementary symmetric functions of the squares, $0\\le r\\le l=\\operatorname{rank}\\mathfrak g(V_0)$, with $z_0=1$. Their projections $p_r$ to the line Levi, ordered as in PB1, act on the primitive vector as the original central words. In the center of the line Levi one has the identity\n$$\n   \\sum_{r=0}^l(-1)^r p_r\n       \\left(H_\\ell+\\tfrac{D_0-1-\\epsilon}{2}\\right)^{2(l-r)}=0 .\n$$\nIts central evaluation is a characteristic polynomial in the squared Cartan coordinates evaluated at its first root, by (PB1) with the radical half trace for one line. The shifted evaluation is injective by Z4, also on the product of the line and the remaining skew algebra by taking tensor products. Evaluating this identity on the chosen vector gives (FO4). This proof uses only full invariant words even in even orthogonal type. In the abelian two-dimensional orthogonal case the same identity is just the square relation on the line letter.",
+      "uses": [
+        "ACPB1",
+        "ACZ4c",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -164,3 +164,144 @@ uses the empty partition of the empty set when there
 is no good choice. At positive very even $D^*$ this
 argument applies to the unique relevant component.
 At zero dimension it uses just the trivial group.
+
+## S5. Length one and the actual inducing pair
+
+Use [separation](../../src/chapters/written_separation.tex)
+on the selected ordinary groups with a split axis. In $D$
+use it only for positive residual dimension. The proof of (S2)
+tests the actual compact kernel by finite matrices before
+passing to arbitrary tests. In (S3) integrate the local
+frame only after pairing against the invariant distribution.
+On the separated open the equation (S5) holds in any one
+of the specified axes, by the projected central word on the
+line and the test pullback. In the flag incidence a pair of
+eigenlines either stays inside the good factor or supplies
+one linear line. In the former case differentiation eliminates
+the term. Even when staying inside consumes the last
+hyperbolic plane of a special good group, one can work on
+each ordered-line component there. The invariant word is
+the square of the single line coordinate. For a scalar
+assignment the leftover determinant is just the internal
+one of (S6). The leading absolute exponent and the sign
+monomial recover every signed multiplicity. Finite compact
+interpolation then separates the good trace. Thus distinct
+columns are independent.
+
+The dimension comparison S1 makes the column map an
+isomorphism, so every target row is nonzero. For the
+[common-constituent test](../../src/chapters/written_overlap.tex)
+take a partial isometry between the two copies of a
+shared constituent and zero on its orthogonal complement.
+An intertwiner between the smooth Hilbert sections can be
+tested at one flag. Its leading normal term gives (O5).
+A residual line crossing a scalar block forces
+$\gamma+h_j$ integral by the jets but strictly half-integral
+by the squared central words. The remaining finite tensor
+gives a surjection in one direction and an injection into
+the dual tensor in the other. Thus sharing a simple implies
+equality of the sets $R_c$ of residual signed top orbits.
+This is immediate if the residual is zero or the flag is
+empty.
+
+Group columns by $R_c$ and rows by the group in which they
+occur. Independence in each group and equality of the totals
+give a square invertible matrix on each group. By S3 all
+its columns have the same nonempty signed support. Each
+supported orbit gives the all-ones row on the columns.
+Therefore all these orbits have the same rank row on the
+simples of the group. Each simple contributes on at least
+one of the orbits, with coefficient one, so the common row
+has all entries one. Every column consequently has sum
+one. The matrix permutes the two bases.
+
+If $D$ has zero residual and positive size, the real form
+must be split by 2.19. Every dual row is even, the chosen
+maximal plane gives the prescribed Pfaffian, and the flag
+is exactly [C-9.3](bad.md) for the selected orientation.
+The good factor is the scalar on the zero space. Thus its
+length and multiplicity matrix are already known, separately
+on each branch. For the starred groups use S4. For no
+bad rows use the identity functor. In the metaplectic
+case at $m=0$ the quotient of the product with the linear
+kernel acts on the indicated genuine line times $N_c$
+as the original genuine representation. This covers all
+possibilities.
+
+The module throughout is the actual normalized induction
+of C-9.5 by S2. It is simple by the unit column and belongs
+to the target by S3. Its strong class is still the one
+calculated by [M6](../parabolic/mixed.md). Every term is
+kept, even when more than one orbit occurs. The proof does
+not need the separate assertion (9.4) about coherent families.
+
+## S6. Classification on the specified group
+
+Label the inputs by the actual pair classes. The above
+permutation assigns exactly one output to each input and
+has an inverse on the simple basis. Changing the adapted
+basis inside a chosen plane acts on the factors by
+conjugation. Compact changes act by the compact action.
+Other inner changes act on the positive Hilbert realization
+and carry compact types to the conjugate compact model.
+In detail, for an acting element $a$ this is
+$U(a)v$ with Lie action transported by $\operatorname{Ad}(a)$
+and compact action by $aKa^{-1}$. Returning to the original
+compact group uses the inverse transport. Thus a change of
+coordinates introduces no new equivalence. In special even
+dimension with a nonzero remainder, an outer change of
+residual coordinates also preserves the good class by A-5.2.
+With zero remainder use the prescribed maximal component.
+For a different conjugate flag choose a compact transporter
+as in S1. In the function model right translation of the
+argument by the transporter identifies the two covariances
+using the transported Levi action, commuting with left
+translations. The root characters are unchanged under this
+transport. This proves the same assertion for every relevant
+parabolic. Outside that range S1 proves emptiness.
+
+This proves C-2.20, including the four counts after it.
+In $B,D$ the count is the linear count times the good count
+under the two signature inequalities, zero otherwise. In
+$C,M$ the count is that product without any signature
+inequality. In $C^*$ the linear count is one, leaving the
+good count precisely under the two inequalities. In $D^*$
+one similarly obtains the good count exactly on a relevant
+branch and zero on the other one.
+
+## S7. Reading the normalized smooth action
+
+For the comparison with a given smooth normalized induction
+use the compact picture. Suppose the given smooth Levi action
+has exactly the admitted pair on its compact-finite vectors.
+This includes the smooth vectors of the completions in S2.
+The compact-finite vectors of the smooth sections are exactly
+the regular covariants of N1. Indeed a finite compact span
+is evaluated at the identity in the given fibre. This
+evaluation intertwines the compact Levi and therefore has
+compact-finite image there. Translating recovers every
+section as a finite sum of compact coefficients with values
+in this image. Conversely such covariants extend by the
+local compact and parabolic sections to smooth sections
+since their finitely many fibre values have smooth orbit
+maps. The same substitution differentiates to N1. In a
+completed tensor of given smooth actions the compact-finite
+fibre is the algebraic product on the finite types. Each
+product projection has finite-dimensional range on the dense
+algebraic tensor, closed in the completion, so retains
+exactly that range. Central quotients keep just the matching
+kernel types.
+
+Compact-finite convolution converges in the smooth section
+topology by V1. Any nonzero closed invariant subspace has
+nonzero compact-finite vectors by the same convolution in
+that subspace. They are Lie stable by differentiation and
+closedness, since the compact span of a derivative is
+contained in the image of the adjoint span times the old
+compact span. For a simple induced pair this forces all
+finite vectors, hence the whole representation. Each word
+in the ideal kills all sections by continuity and density.
+The unitary compact picture realizes the same pair with
+the indicated sheet. These comparisons concern the actual
+induced actions on hand. They require no globalization
+theorem.

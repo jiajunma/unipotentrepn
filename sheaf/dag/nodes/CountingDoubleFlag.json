@@ -1,0 +1,75 @@
+{
+  "id": "CountingDoubleFlag",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_overlap.tex",
+  "statement": "There are finitely many P-orbits in X. Each is a locally closed smooth submanifold with the simultaneous splittings (O2)–(O3) in bases adapted to both ordered flags.",
+  "stmt_deps": [
+    "CountingOverlapTest"
+  ],
+  "proof_deps": [
+    "ACC1",
+    "MixedRealFlag"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero. For the split-axis and overlap assertions restrict to B,C,M,D. In D take positive residual dimension. A split-axis calculation requires a nonempty list, with a nonempty ambient split plane. The good factor may be a line or a space of dimension zero. Except in the final implications suppose there is a nonempty bad list and positive residual dimension. The inducing vectors on each good factor are the smooth vectors of the positive Hilbert action with its word seminorms.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_overlap.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_overlap.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "We record the real orbit facts used below. Call the two\nfinal isotropic spaces $E,F$, both of dimension $m$.\nPut $U=E\\cap F$ and let $r$ be the rank of $B:E\\times F\n\\to\\mathbf R$. There are simultaneous splittings\n$$\n \\begin{split}\n E&=U\\oplus A\\oplus C,\\qquad F=U\\oplus A'\\oplus C',\\\\\n E\\cap F^\\perp&=U\\oplus A,\\qquad\n F\\cap E^\\perp=U\\oplus A',\n \\end{split}                                                   \\tag{O2}\n$$\nwhere $C,C'$ pair perfectly, and $U+A+A'$ is a direct\ntotally isotropic sum perpendicular to $C+C'$. In\nparticular $\\dim A=\\dim A'=m-r-\\dim U$.",
+      "uses": [
+        "ACC1",
+        "MixedRealFlag"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take bases of $U$ simultaneously adapted to the two\nintersection flags, by successively lifting bases of the\nsuccessive double quotients of intersections modulo the\ntwo earlier intersections. Take bases on the two radical\nquotients adapted to their individual flags. On the\npaired quotient choose dual bases adapted to both flags\nby the same double quotient operation on one space and\nthe annihilator flag of the other. Lift in the first\nflag step where each vector occurs, first in the radicals,\nthen in the spaces themselves. This gives (O2) with\nboth flags coordinate flags. Complete $U+A+A'$ by a\ndual isotropic space in the perpendicular of $C+C'$.\nChoose paired lifts, then subtract half the matrix of\ntheir mutual pairings in the original isotropic space\nto make them isotropic. Denote the remaining nondegenerate\nsummand by $Z$. In these coordinates the two residual\nspaces are respectively\n$$\n              A'\\oplus Z\\oplus (A')^\\vee,\\qquad\n              A \\oplus Z\\oplus A^\\vee .                    \\tag{O3}\n$$\nThe superscript denotes the matching dual slots.",
+      "uses": [
+        "ACC1",
+        "MixedRealFlag"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "These discrete dimensions, including the flag slots of\nthe bases, give finitely many orbits under the full group.\nIndeed the remaining symmetric signature is determined by\nthe number of removed hyperbolic pairs, and alternating\nspaces of a fixed dimension are isometric. The same holds\nfor the action of $P$ on $X$ by fixing the second flag.\nFor determinant one there are at most two pieces of each\nfull orbit, by the two cosets. Use the required components\nof the flag spaces. A common central cover has no effect\non the base. The orbits are locally closed smooth\nsubmanifolds. For detail, the data are fixed ranks of\nintersections, pairings and induced flags, imposed\nsuccessively on constant-rank bundles. All the basis\nchoices just made can be made smoothly in a relative\nneighbourhood by retaining invertible pivots, including\nan orthogonal or symplectic frame of $Z$ by paired\nelimination with prescribed signs. This gives local\ntransporters. The pivot formulas extend smoothly near\nthe point in the ambient chart as matrix formulas,\nand near the identity one can project a matrix to the\nisometry group by multiplying by the inverse square root\nof its adjoint times itself, by the convergent power\nseries there. In particular the orbit near that point\nlies in the local orbit chart from the constant rank\nof the group action map. The special pieces are open\nin the full orbit since close transporters through\nidentity have determinant one. This proves the stated\nsubmanifold assertion also for these pieces.",
+      "uses": [
+        "ACC1",
+        "MixedRealFlag"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the double quotients of two filtrations $U_i,U'_j$, the two predecessors intersect in $U_{i-1}\\cap U'_{j-1}$. Thus the chosen lifted summands with indices at most $(i,j)$ span the entire intersection and have total dimension equal to its dimension, by induction on $i+j$. On the paired quotient use the second flag in reversed annihilator order. The dual basis then gives the prescribed increasing flag in the other factor. This verifies the simultaneous choice also at zero jumps.",
+      "uses": [
+        "ACC1",
+        "MixedRealFlag"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "id": "CountingNoCrossing",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_overlap.tex",
+  "statement": "In the simultaneous splitting attached to the nonzero leading term one has A=A′=0. In particular all residual coordinates are common even when several bad heights coincide.",
+  "stmt_deps": [
+    "CountingOverlapTest"
+  ],
+  "proof_deps": [
+    "CountingJetPairing",
+    "CountingDoubleFlag",
+    "CountingLineWeight",
+    "CountingPositiveColumn",
+    "ACC8m",
+    "ACZ4c",
+    "ACV1",
+    "HalfNeutralStrings",
+    "CountingLemma66"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero. For the split-axis and overlap assertions restrict to B,C,M,D. In D take positive residual dimension. A split-axis calculation requires a nonempty list, with a nonempty ambient split plane. The good factor may be a line or a space of dimension zero. Except in the final implications suppose there is a nonempty bad list and positive residual dimension. The inducing vectors on each good factor are the smooth vectors of the positive Hilbert action with its word seminorms.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_overlap.tex",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_overlap.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Suppose $A'\\ne0$ in (O2). Pick a coordinate line\n$\\ell$ of $A'$ in its first nonempty flag step $j$\non the second side. In the first residual group of\n(O3) take the dilation $t$ on $\\ell$, $t^{-1}$ on its\ndual, identity elsewhere, with $t>0$. It belongs to\n$H$ and so does the radical of this residual line\nparabolic. Indeed the latter fixes $\\ell$, maps vectors\nperpendicular to it to themselves modulo $\\ell$, and\nacts trivially outside the first residual space.\nIt preserves all second steps since no other $A'$\nvector enters strictly earlier. It acts trivially\non the second residual quotient, with determinant\none on every linear quotient. The dilation also acts\ntrivially on the second residual quotient. Use the\ncontinuous lifts through identity, with the radical\nlift given by exponential coordinates.",
+      "uses": [
+        "CountingJetPairing",
+        "CountingDoubleFlag",
+        "CountingLineWeight",
+        "CountingPositiveColumn",
+        "ACC8m",
+        "ACZ4c",
+        "ACV1",
+        "HalfNeutralStrings",
+        "CountingLemma66"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $H_\\ell$ be the dilation letter. On the first\nfactor the above group acts on $N_1^\\infty$ by the\nactual residual representation. The first half\nmodulus and its scalar signs are trivial here.\nOn $W^\\natural$ its only infinitesimal contribution\nis the negative half trace on the second linear\nquotient, of dilation weight $-h_j$ with\n$$\n         h_j=\\frac{D_{\\rm amb}-2\\sum_{i<j}k_i-k_j-\\epsilon}{2}.\n$$\nHere $D_{\\rm amb}$ is the defining dimension and\n$\\epsilon=1$ for symmetric form, $-1$ for alternating\nform. This is the preceding half-trace calculation. The positive dilation has trivial\nsign and constant sheet character. The jet factor in\n(O4) has integral dilation weights as a tensor of\nsubquotients of matrix tangent spaces. The determinant\nratio in (O5) has integral weight too, since both\nLie algebras are invariant subspaces of the same\nmatrix representation. Neither factor introduces a\nfractional shift.\n\nFix a second vector giving a nonzero form and let\nthe jet argument vary. The resulting finite dimensional\nspan of functionals on $N_1^\\infty$ is stable under\nthe line dilation and its residual radical by (O5).\nIn the dual action the dilation weights $\\gamma$\nsatisfy $\\gamma+h_j\\in\\mathbf Z$: indeed moving the\nfirst argument by $t^{-1}$ gives on the other slots\nthe jet action of $t$, the weight $-h_j$ and the\ninverse determinant ratio. Take a nonzero vector\nof greatest weight in this span. All radical letters\nkill it since their dilation degrees are positive.",
+      "uses": [
+        "CountingJetPairing",
+        "CountingDoubleFlag",
+        "CountingLineWeight",
+        "CountingPositiveColumn",
+        "ACC8m",
+        "ACZ4c",
+        "ACV1",
+        "HalfNeutralStrings",
+        "CountingLemma66"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The central words of (FO4) act on this dual by the\nsame scalars as on the first representation. To\ncheck this one may use the symmetrized even trace\npowers, fixed by the antipode, then the polynomial\ncombinations of Z4c. Their equalities on smooth\nvectors follow by density of compact-finite vectors\nand continuity of the differentiated action. Therefore\n(FO4), a PBW computation on any vector killed by\nthe line radical, gives\n$$\n        \\gamma+\\frac{D_0-1-\\epsilon}{2}\n                      \\in\\{\\pm(\\lambda_g)_a\\}_a,\\qquad\n                 D_0=D_{\\rm amb}-2m .\n$$\nThe line and its dual guarantee positive rank.\nEvery good coordinate is congruent to $(b-1)/2$\nmodulo integers for the common good height parity\n$b$, also after negation. Substitution gives\n$\\gamma+h_j\\equiv (b-k_j)/2$ modulo integers.\nThe parities are opposite, a contradiction. This\nargument includes the abelian orthogonal plane via\nits squared line letter. Hence $A'=A=0$.",
+      "uses": [
+        "CountingJetPairing",
+        "CountingDoubleFlag",
+        "CountingLineWeight",
+        "CountingPositiveColumn",
+        "ACC8m",
+        "ACZ4c",
+        "ACV1",
+        "HalfNeutralStrings",
+        "CountingLemma66"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To justify the dual differentiations take the infinitesimal action on each functional by precomposition with the negative derivative. The pairing identity for the actual one-parameter dilations and radical groups can be differentiated on every smooth vector, so the finite span is stable for those operators and a quotient of the indicated jet module with character. In particular the dilation is diagonalizable there. A vector of greatest dilation weight is killed by the whole complexified radical. No differentiability assertion for all vectors in a strong dual is necessary. In the residue calculation $m-\\sum_{i<j}k_i$ is an integer, and the parity $b$ is that of the good dual rows. A residual split plane guarantees at least one coordinate. If none exists the geometric premise $A'\\ne0$ already fails.",
+      "uses": [
+        "CountingJetPairing",
+        "CountingDoubleFlag",
+        "CountingLineWeight",
+        "CountingPositiveColumn",
+        "ACC8m",
+        "ACZ4c",
+        "ACV1",
+        "HalfNeutralStrings",
+        "CountingLemma66"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

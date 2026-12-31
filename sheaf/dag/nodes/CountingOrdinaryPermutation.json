@@ -1,0 +1,68 @@
+{
+  "id": "CountingOrdinaryPermutation",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_overlap.tex",
+  "statement": "The ordinary multiplicity matrix is a permutation matrix. No disjointness between different residual supports is needed.",
+  "stmt_deps": [
+    "CountingInducingData"
+  ],
+  "proof_deps": [
+    "CountingCommonSupport",
+    "CountingIndependentColumns",
+    "CountingColumnSupport",
+    "CountingMixedSize",
+    "ACB6"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero. For the split-axis and overlap assertions restrict to B,C,M,D. In D take positive residual dimension. A split-axis calculation requires a nonempty list, with a nonempty ambient split plane. The good factor may be a line or a space of dimension zero.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_overlap.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_overlap.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Write $R_c$ for the set of signed top orbits of the good\nfactor of column $c$. Our assertion in the ordinary cases is\n$$\n        [J_c:S][J_d:S]\\ne0\\quad\\Longrightarrow\\quad\n                            R_c=R_d .                         \\tag{O1}\n$$\nApply (O1). For each distinct\nset $R$ group the columns with $R_c=R$. Every row of\nthe multiplicity matrix $M$ is nonempty by the full\nrank calculation of the separation chapter. By (O1)\nit belongs to exactly one group, in the sense that all\nits ones are there. Every group has at least as many\nrows as columns by independence. The sums are equal,\nso each submatrix $M_R$ on these rows and columns is\nsquare and invertible.\n\nAll columns in this submatrix have exactly the same\nnonempty signed top support, by the insertion formula\nwith the common bad heights. Choose one of its signed\norbits $F$. On this group $v_F M_R$ is the all-ones\nrow by (S1) and insertion. Thus the restricted $v_F$\nis independent of the chosen orbit. Every constituent\ncontributes on at least one such orbit by detection.\nIt follows that $v_F$ is the all-ones row too. Hence\nevery column has sum one and the square independent\ncolumns are distinct unit vectors. This proves the\npermutation assertion. The proof permits different\ngroups to have overlapping signed supports.",
+      "uses": [
+        "CountingCommonSupport",
+        "CountingIndependentColumns",
+        "CountingColumnSupport",
+        "CountingMixedSize",
+        "ACB6"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Indeed on the rows of this group all the rank vectors used in the comparison have the same product with $M_R$. Right multiplication is injective there. For any row choose a column where it occurs, then a nonzero coefficient for the simple in that row. Its rank is exactly one by nonnegative additivity and the unit rank of the column at this orbit. The equality of the restricted vectors just proved puts a one at this row for every orbit in the common support. These arguments require only the injectivity and dimensions of the column maps. When there are no rows the conclusion is the empty permutation.",
+      "uses": [
+        "CountingCommonSupport",
+        "CountingIndependentColumns",
+        "CountingColumnSupport",
+        "CountingMixedSize",
+        "ACB6"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

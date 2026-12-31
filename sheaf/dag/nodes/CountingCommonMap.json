@@ -1,0 +1,66 @@
+{
+  "id": "CountingCommonMap",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_overlap.tex",
+  "statement": "A common simple factor gives a continuous nonzero P-map T from the smooth sections on X to W.",
+  "stmt_deps": [
+    "CountingOverlapTest"
+  ],
+  "proof_deps": [
+    "CountingPositiveColumn",
+    "IntegratePositivePair",
+    "PositiveFlagEvaluation",
+    "CompactSectionAction"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero. For the split-axis and overlap assertions restrict to B,C,M,D. In D take positive residual dimension. A split-axis calculation requires a nonempty list, with a nonempty ambient split plane. The good factor may be a line or a space of dimension zero. Except in the final implications suppose there is a nonempty bad list and positive residual dimension. The inducing vectors on each good factor are the smooth vectors of the positive Hilbert action with its word seminorms.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_overlap.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_overlap.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Take a positive\nresidual dimension and a nonempty bad list. Write\n$N_1,N_2$ for the good simple pairs. Realize their\npositive forms on Hilbert spaces by (UH1)--(UH4)\nof the positive action calculation. Write $N_i^\\infty$ for the vectors\nwhose orbit maps are smooth in those Hilbert norms,\nwith the differentiated word seminorms. The flags\nof S2 in the mixed calculation with these last factors have the normalized\nHilbert action at the end of the positive action calculation. Their\ncompact-finite modules are exactly the corresponding\ninduced pairs. A common simple therefore supplies a\npartial isometry between the two Hilbert inductions.\nIdentify its two copies after rescaling the positive\nforms, and take zero on the orthogonal complement\nof the first. By (UH4) this intertwines the whole\ngroup. By (UH5) it acts continuously on the test\nsections with fibre $N_i^\\infty$ and has nonzero\nevaluation at the specified flag. This proves the\nrequired implication directly for these inductions.",
+      "uses": [
+        "CountingPositiveColumn",
+        "IntegratePositivePair",
+        "PositiveFlagEvaluation",
+        "CompactSectionAction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the left action and normalized bundles of N1.\nLet $X$ be the first real flag manifold and fix a flag\nof the second kind with stabilizer $P$. Evaluation of\nthe intertwiner there is a continuous $P$-map\n$$\n       T:C^\\infty(X,\\mathcal E)\\longrightarrow W .\n$$\nHere $\\mathcal E$ has fibre the first inducing space\nwith its positive half modulus, and $W$ is the second\ninducing space with its positive half modulus. Both\ninclude their scalar and covering characters. Indeed\n$f(gp)=\\Delta(p)^{-1/2}\\tau(p)^{-1}f(g)$ gives action\n$\\Delta(p)^{1/2}\\tau(p)$ at the base flag. The map is\nnonzero by transitivity on the second flag space.",
+      "uses": [
+        "CountingPositiveColumn",
+        "IntegratePositivePair",
+        "PositiveFlagEvaluation",
+        "CompactSectionAction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

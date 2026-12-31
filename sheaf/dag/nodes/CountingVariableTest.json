@@ -1,0 +1,71 @@
+{
+  "id": "CountingVariableTest",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_overlap.tex",
+  "statement": "For U obtained by pulling back the leading map to P there is a continuous pairing [f,w(·)] with smooth varying second argument, satisfying scalar balance and covariance under left translation.",
+  "stmt_deps": [
+    "CountingOverlapTest"
+  ],
+  "proof_deps": [
+    "CountingNormalOrder",
+    "CountingDoubleFlag",
+    "PositiveFlagEvaluation"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero. For the split-axis and overlap assertions restrict to B,C,M,D. In D take positive residual dimension. A split-axis calculation requires a nonempty list, with a nonempty ambient split plane. The good factor may be a line or a space of dimension zero. Except in the final implications suppose there is a nonempty bad list and positive residual dimension. The inducing vectors on each good factor are the smooth vectors of the positive Hilbert action with its word seminorms.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_overlap.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_overlap.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $H=P_x$ and write\n$\\delta_Q(h)=|\\det(\\operatorname{Ad}(h)|_{\\mathfrak q})|$\nfor $Q=P,H$. The object to be extracted from (O4) in the next step is a nonzero\ncontinuous bilinear form $L:D\\times W^\\natural\\to\\mathbf C$\nwith\n$$\n            L(hv,hw)=\\delta_H(h)\\delta_P(h)^{-1}L(v,w)\n                      \\quad(h\\in H).                        \\tag{O5}\n$$\nHere $W^\\natural$ uses the conjugate second good smooth\nrepresentation with the inverse scalar and half modulus,\nso the invariant positive form on the good factor\ngives an invariant bilinear pairing with $W$ separating\npoints. Its Hilbert norm below is the norm on the\nconjugate good Hilbert space.\n\nFor left Haar measures send a compactly supported smooth\n$D$-valued test $f$ on $P$ to the covariant function\n$$\n                    p\\longmapsto\\int_H h f(ph)\\,dh .\n$$\nIt has the required inverse covariance. It is onto the\nsection tests by using local sections of $P\\to O$,\na bump of integral one on $H$ and the inverse action of\n$h$ on the chosen fibre value. Compose with the leading\nmap to obtain a nonzero left-equivariant map $U$ on\nthese tests.",
+      "uses": [
+        "CountingNormalOrder",
+        "CountingDoubleFlag",
+        "PositiveFlagEvaluation"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here are details avoiding any point evaluation of a\ndistribution. On a compact test support we have\n$|\\langle U(f),w\\rangle|\\le b(f)\\|w\\|$ by continuity\ninto the Hilbert norm, for some finite order test\nseminorm $b$. Thus we can pair against a variable\nsmooth second vector $w(p)$ by the rule\n$$\n         [f,a(p)w]=\\langle U(af),w\\rangle .\n$$\nIn a coordinate box use a cutoff equal to one near\nthe test support and Fourier expansion on a larger\ntorus. The second-vector Fourier coefficients decay\nin Hilbert norm faster than every power, by repeated\nintegration by parts on each box. Multiplication of the\ntest by a Fourier monomial costs at most the fixed\norder of $b$ in frequency. Hence this defines a\ncontinuous pairing with variable second vector. The\nrule on finite sums and their density in all derivatives\nas follows show independence of cutoffs and charts, compatibility\nwith moving a scalar factor between arguments, and\ninvariance under simultaneous left translation of\nthe first test and translation with fibre action\non the second. One can apply the density argument\nin the topology of Hilbert derivative norms, since\nit implies the norm bounds just used.",
+      "uses": [
+        "CountingNormalOrder",
+        "CountingDoubleFlag",
+        "PositiveFlagEvaluation"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For detail on density, complete the spaces in their smooth word seminorms. They are already complete. A Cauchy sequence in these seminorms has uniformly Cauchy orbit maps with all derivatives on compact sets, since derivatives in right multiplication coordinates are translates of the corresponding word vectors. Their limits are the orbit map of the Hilbert limit and its derivatives, by integration on coordinate segments. The scalar characters and the finite tensor cause no change on compact sets. In each seminorm $q$ of the fibre, the Fourier coefficients of a periodic smooth vector function on a box satisfy $q(v_n)\\le C_{q,L}(1+|n|)^{-L}$ by integrating $L$ times in a largest frequency coordinate. The constant uses finitely many sup seminorms. Thus the series and all differentiated series converge by choosing $L$ larger than dimension plus derivative order plus one. They have the required value, since the products of the one-variable kernels $r^{-1}|\\sum_{j=0}^{r-1}e^{ijx}|^2$ have integral one in probability measure and mass tending to zero off every neighborhood of zero, by the geometric sum. Their convolutions converge uniformly and are the finite weighted partial sums of the same series. Use cutoffs on both the larger and smaller boxes. This proves density by finite separated sums in all indicated seminorms. On compact supports the group action with a varying argument is continuous on these smooth tests, by commuting each word with the action using the adjoint matrices and applying the ordinary product rule.",
+      "uses": [
+        "CountingNormalOrder",
+        "CountingDoubleFlag",
+        "PositiveFlagEvaluation"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

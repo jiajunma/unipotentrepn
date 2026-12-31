@@ -1,0 +1,103 @@
+{
+  "id": "CountingSimpleInduction",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/mixed.md",
+  "statement": "For every relevant choice of the two packet inputs the actual normalized pair induction is simple with the required central character and ideal. Its strong class retains every orbit term in the mixed rule.",
+  "stmt_deps": [
+    "CountingInducingData"
+  ],
+  "proof_deps": [
+    "CountingMixedSize",
+    "CountingPositiveColumn",
+    "CountingColumnSupport",
+    "CountingIndependentColumns",
+    "CountingCommonSupport",
+    "CountingOrdinaryPermutation",
+    "CountingProposition219",
+    "CountingProposition93",
+    "CountingStarInduction",
+    "CountingBadInductionCycle"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Work on the given pair with the full compact subgroup of the Counting group, in particular S(O(p)×O(q)) in B,D. The real plane must be relevant where used. The linear size is the complex dimension of the plane. Include the prescribed scalar at size zero.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/mixed.md",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/blueprint/src/chapters/written_overlap.tex",
+      "lean/blueprint/papers/counting/bad.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=62",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/mixed.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use separation\non the selected ordinary groups with a split axis. In $D$\nuse it only for positive residual dimension. The proof of (S2)\ntests the actual compact kernel by finite matrices before\npassing to arbitrary tests. In (S3) integrate the local\nframe only after pairing against the invariant distribution.\nOn the separated open the equation (S5) holds in any one\nof the specified axes, by the projected central word on the\nline and the test pullback. In the flag incidence a pair of\neigenlines either stays inside the good factor or supplies\none linear line. In the former case differentiation eliminates\nthe term. Even when staying inside consumes the last\nhyperbolic plane of a special good group, one can work on\neach ordered-line component there. The invariant word is\nthe square of the single line coordinate. For a scalar\nassignment the leftover determinant is just the internal\none of (S6). The leading absolute exponent and the sign\nmonomial recover every signed multiplicity. Finite compact\ninterpolation then separates the good trace. Thus distinct\ncolumns are independent.",
+      "uses": [
+        "CountingMixedSize",
+        "CountingPositiveColumn",
+        "CountingColumnSupport",
+        "CountingIndependentColumns",
+        "CountingCommonSupport",
+        "CountingOrdinaryPermutation",
+        "CountingProposition219",
+        "CountingProposition93",
+        "CountingStarInduction",
+        "CountingBadInductionCycle"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The dimension comparison S1 makes the column map an\nisomorphism, so every target row is nonzero. For the\ncommon-constituent test\ntake a partial isometry between the two copies of a\nshared constituent and zero on its orthogonal complement.\nAn intertwiner between the smooth Hilbert sections can be\ntested at one flag. Its leading normal term gives (O5).\nA residual line crossing a scalar block forces\n$\\gamma+h_j$ integral by the jets but strictly half-integral\nby the squared central words. The remaining finite tensor\ngives a surjection in one direction and an injection into\nthe dual tensor in the other. Thus sharing a simple implies\nequality of the sets $R_c$ of residual signed top orbits.\nThis is immediate if the residual is zero or the flag is\nempty.\n\nGroup columns by $R_c$ and rows by the group in which they\noccur. Independence in each group and equality of the totals\ngive a square invertible matrix on each group. By S3 all\nits columns have the same nonempty signed support. Each\nsupported orbit gives the all-ones row on the columns.\nTherefore all these orbits have the same rank row on the\nsimples of the group. Each simple contributes on at least\none of the orbits, with coefficient one, so the common row\nhas all entries one. Every column consequently has sum\none. The matrix permutes the two bases.",
+      "uses": [
+        "CountingMixedSize",
+        "CountingPositiveColumn",
+        "CountingColumnSupport",
+        "CountingIndependentColumns",
+        "CountingCommonSupport",
+        "CountingOrdinaryPermutation",
+        "CountingProposition219",
+        "CountingProposition93",
+        "CountingStarInduction",
+        "CountingBadInductionCycle"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If $D$ has zero residual and positive size, the real form\nmust be split by 2.19. Every dual row is even, the chosen\nmaximal plane gives the prescribed Pfaffian, and the flag\nis exactly C-9.3 for the selected orientation.\nThe good factor is the scalar on the zero space. Thus its\nlength and multiplicity matrix are already known, separately\non each branch. For the starred groups use S4. For no\nbad rows use the identity functor. In the metaplectic\ncase at $m=0$ the quotient of the product with the linear\nkernel acts on the indicated genuine line times $N_c$\nas the original genuine representation. This covers all\npossibilities.\n\nThe module throughout is the actual normalized induction\nof C-9.5 by S2. It is simple by the unit column and belongs\nto the target by S3. Its strong class is still the one\ncalculated by M6. Every term is\nkept, even when more than one orbit occurs. The proof does\nnot need the separate assertion (9.4) about coherent families.",
+      "uses": [
+        "CountingMixedSize",
+        "CountingPositiveColumn",
+        "CountingColumnSupport",
+        "CountingIndependentColumns",
+        "CountingCommonSupport",
+        "CountingOrdinaryPermutation",
+        "CountingProposition219",
+        "CountingProposition93",
+        "CountingStarInduction",
+        "CountingBadInductionCycle"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
