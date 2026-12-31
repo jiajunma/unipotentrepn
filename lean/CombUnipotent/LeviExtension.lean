@@ -1243,3 +1243,9 @@ import CombUnipotent.LeviExtension.CayleyPathRestriction
 import CombUnipotent.LeviExtension.CayleyPathEntry
 import CombUnipotent.LeviExtension.CayleyPathSpecialize
 import CombUnipotent.LeviExtension.CayleyPathIdentity
+import CombUnipotent.LeviExtension.OrbitChartOperator
+import CombUnipotent.LeviExtension.OrbitChartCommutation
+import CombUnipotent.LeviExtension.OrbitChartAction
+import CombUnipotent.LeviExtension.OrbitChartLinear
+import CombUnipotent.LeviExtension.OrbitChartInvariant
+import CombUnipotent.LeviExtension.OrbitChartSlice
