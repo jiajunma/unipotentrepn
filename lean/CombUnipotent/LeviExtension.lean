@@ -1414,3 +1414,8 @@ import CombUnipotent.LeviExtension.CompactMotionLift
 import CombUnipotent.LeviExtension.CompactMotionProduct
 import CombUnipotent.LeviExtension.CompactMotionOpen
 import CombUnipotent.LeviExtension.CompactPencilPath
+import CombUnipotent.LeviExtension.WindowSeriesKernel
+import CombUnipotent.LeviExtension.WindowSeriesProjection
+import CombUnipotent.LeviExtension.WindowSeriesSection
+import CombUnipotent.LeviExtension.WindowSeriesSum
+import CombUnipotent.LeviExtension.WindowSeriesSplitting
