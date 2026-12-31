@@ -1,0 +1,23 @@
+# The linear pairs for JAMS Theorem 2.1
+
+[Chapter 34](../../src/chapters/written_linearform.tex) · [#320](https://github.com/jiajunma/unipotentrepn/issues/320) · [#615](https://github.com/jiajunma/unipotentrepn/issues/615) · [#571](https://github.com/jiajunma/unipotentrepn/issues/571)
+
+## LG1. The simple submodule on a scalar flag
+
+Take the dual rows $c_i$ in decreasing order and the normalized compact picture (LF1). In the real case take a sign on any set of whole blocks, and the exterior power with degree their total size. On the full compact group the diagonal signs distinguish the basis wedges. Thus the wedge on these blocks gives the only equivariant evaluation functional, and no other degree occurs. In the quaternionic case take all $c_i$ even and use the compact invariant line. In both cases the type occurs once. Its pair span is simple since a proper submodule is perpendicular to the type, hence to its span by moving real Lie letters across the positive form.
+
+In [the word estimate (LF2)](../../src/chapters/written_linearform.tex), upper triangular letters first in PBW give the opposite diagonal extraction at the derivative of the positive half modulus. Subtracting the full half-sum of positive roots leaves minus the list of Levi half-sums, equal to the required list after reversing each string. On each translated opposite chart every letter is a polynomial vector field plus a polynomial scalar. Its word image through order $d$ has dimension $O((1+d)^{2R})$ for $R=\sum_{i<j} c_i c_j$ by counting polynomial coefficients and derivatives separately. Compactness gives a finite chart cover. The central lower bound A4d has the same exponent, including $R=0$. The annihilator quotient of the simple span is prime by two-sided stability under the full complex linear group. A proper further quotient by the specified greatest ideal would contradict N3. This proves membership.
+
+## LG2. Matching the two real counts
+
+For varying signs the scalar tests [FT1–FT4](fine-types.md) restrict to the selected type by naturality. The argument through recovery of the sign multiplicities uses no assertion of simplicity for the ambient induction. The adjacent two-line recurrence proves the polynomial permutation identity on all parameters. The marked moments and the exterior degree then recover the number of signed blocks of each height. Suffixes in equal-height runs give $\prod_b(m_b+1)$ distinct simple submodules up to isomorphism.
+
+For the upper bound start at the given ideal. [RO1–RO3](real-flags.md) give the two parity tables and the bits on their diagonal slots. The commuting tests in [RC2](derivative-columns.md#rc2-a-lower-bound-on-an-initial-segment-of-the-dual), the symmetric Schur shift of [RG3](symmetric-derivative.md#rg3-the-schur-derivative) and the free normal derivatives of RC4 give the one-unit inequalities of RO6 including the parity of the two bits in case of equality. [RW1–RW4](marked-walks.md) give exactly $m+1$ choices in the enlarged walk set per equal run of size $m$, independent of entering height. Chapter 34 gives both counts in the same conventions. Thus no further real simple can occur.
+
+## LG3. Both positive representatives
+
+Use LG2 in the real row. For the quaternionic row [AM2–AM4](type-a-minors.md) force a top coefficient at columns $c$ on the self-adjoint slice for the alternating form. Each generator multiplicity $c_j-c_{j+1}$ is even. If this fails the packet is empty. Otherwise the only possible stabilizer line is trivial by RT3a. The column squares increase by at least eight on the boundary since both lists of columns are even. The resulting codimension is at least four on the slice. Thus [LR1](linear-rigidity.md#lr1-the-boundary-test) and the diagonal lifting argument RT4a give at most one simple. LG1 supplies it. At size zero both groups are trivial. Transporting the invariant form along the pair isomorphism proves the result in either row.
+
+## LG4. The common sheet on a real linear block
+
+On the cover $z^2=\operatorname{sgn}\det(g)$ the character $z$ is genuine and has zero differential. Its inverse removes the deck action on a genuine pair. Its restriction to the compact complexification is the same root on $z^2=\det(k)$. On a refined flag the product of all block roots is the pullback of the total root and is trivial on the kernel of multiplication. Tensoring with the genuine good factor cancels the common order-two kernel. At size zero keep the nontrivial character of the two sheets. These are the only cover identities needed from [the linear Levi](real-linear.md#rl3-the-actual-sheet-on-a-metaplectic-levi).
