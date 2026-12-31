@@ -1,0 +1,64 @@
+# Reviewed SHEAF nodes
+
+[Migration #815](https://github.com/jiajunma/unipotentrepn/issues/815) ·
+[Validator](../tools/sheaf/graph.py) · [Examples and negative tests](../tools/sheaf/test_graph.py)
+
+## Identities and edges
+
+Keep numbered paper IDs, companion and comparison IDs, blueprint labels,
+historical workspace IDs and fully qualified Lean names in separate indexes.
+A reading link locates a passage. Work prerequisites order issues. A route
+identifies one argument for a claim. None of these relations adds a proof
+edge. A mathematical DAG selects one route and lists the hypotheses that
+remain in force along it. Keep other routes in the source index. Share a
+definition only after comparing conventions, actions and parameters.
+
+Use one reviewed JSON object per file in `sheaf/dag/nodes/ID.json`.
+Keep IDs stable across corrections. Use Git history for revisions. Retain
+superseded nodes outside active closures. The immutable
+[imports](migration/README.md) supply source material and a link via
+`bmsz.origin_id`. They cannot silently authorize another attempt.
+
+| Field | Meaning |
+|---|---|
+| id, kind | A unique short ASCII ID and either definition or statement |
+| source, statement | The document and location, then the mathematical claim in words with objects, ranges and hypotheses |
+| stmt_deps | Distinct IDs needed to express the claim |
+| proof_deps | Union of the uses in the selected proof |
+| proof, proof_origin | Ordered steps with text, uses and an elementary boolean, plus the source or author of the argument |
+| mathlib_searches | Tool, ISO date, pinned revision and a result list of queries with counts or outcomes |
+| mathlib_match | Only for a Mathlib leaf, the declaration and a comparison on the correct objects |
+| lean | For a reused interface, its module, fully qualified declaration and exact statement |
+| bmsz | Scope, issue number, mode, hypotheses, local sources and corrections, optional route and context |
+
+A step with no uses explains its elementary argument in the text. A step
+with uses lists every dependency and sets elementary to false. An empty
+hypothesis list means the reviewer found no additional premises. A local
+source or correction is a repository-relative path, optionally followed by
+a fragment. Each draft pins the containing files. Use the edition specified
+in the [paper guide](../papers/README.md). The checker validates structure.
+A reviewer checks the mathematics, including every cited hypothesis.
+
+## Modes and bounded drafts
+
+* **seed** opens stage 1 only. It has no proof. A definition without any
+  named notions remains a seed until the definition itself is written or
+  its dependencies are identified.
+* **split** records the searches and the complete written argument or the
+  notions defining an object. The usual SHEAF statement checks still apply.
+* **mathlib** records a reviewed exact match or specialization. Document
+  that specialization and use no project dependency.
+* **reuse** identifies a checked declaration with explicit evidence and a
+  review of its scope. A boundary with no steps refers to the existing Lean
+  proof. A re-expanded proof must satisfy the same step checks. Reusing a
+  declaration preserves its assumptions and does not certify any paper result.
+
+To rebuild, start at a checked revision. Load the reviewed files with
+`graph.load()`, call `graph.project(nodes, targets)` with the bounded target IDs
+and keep the returned source hashes. Use a fresh private copy of the pinned
+Lean project with a separate Lake build directory. Initialize an XMU draft
+and use `graph.write_dag(draft / 'dag/nodes', projected)` in its empty node
+directory. Run SHEAF sync on a CPU allocation. Inspect the generated tasks
+and review the exact target statements and definition closure before any
+confirmation. Discard a failed draft only after preserving work and receipts.
+A new draft never resets attribution or retries.
