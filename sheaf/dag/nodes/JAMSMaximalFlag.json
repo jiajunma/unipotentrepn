@@ -1,0 +1,63 @@
+{
+  "id": "JAMSMaximalFlag",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/full.md §U6",
+  "statement": "In D with zero remainder the full induction is simple and gives a bijection when feasible and the target is empty otherwise. In positive split dimension it restricts to the two conjugate special inductions on the two orientations.",
+  "stmt_deps": [
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "CountingTheorem220",
+    "JAMSFullRestriction",
+    "ACC1",
+    "ACFC2",
+    "ACFC3",
+    "MixedRealFlag",
+    "CompactSectionAction"
+  ],
+  "bmsz": {
+    "scope": "Table 2.1, JAMS §§2,12. On the full pairs including the orthogonal components, ordinary or genuine as prescribed. For D* use the invariant centre of the full complex isometry group in JAMS and the actual connected central characters in Counting. Include all zero ranks.",
+    "issue": 706,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/full.md",
+      "lean/blueprint/papers/counting/mixed.md",
+      "lean/blueprint/src/chapters/written_counts.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/full.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Take $D$ of positive dimension with no good row. The\nplane is maximal and $p,q\\ge m$ forces $p=q=m$.\nIf this fails neither special plane is real and U2\nexcludes the packet. In the split case choose either\nmaximal plane of one prescribed orientation. The\nfull group is transitive on both orientations together\nby extending paired bases. Its stabilizer $Q$ has\ndeterminant one, since the unipotent radical and\nthe two paired diagonal actions do. The compact flag\nmodel on $K$ therefore restricts to the direct sum of\nthe spaces of sections supported on the two cosets of\n$K^+$. Both are stable under the Lie action by locality,\nand compact reflection swaps them.\n\nThe identity coset contributes exactly the C-2.20\ninduction with the chosen plane and scalar remainder.\nThe other is its reflected module. By P11 the two\noutputs have opposite nonzero Pfaffian values. Thus\nU2 identifies the sum with one full simple. C-2.20\ngives each special simple of the fixed orientation\nonce, so U2 proves full exhaustion with no repetitions.\nChoosing the other plane amounts to transporting the\npaired frame by a reflection, which identifies the two\nconstructions and interchanges the special summands.\nThere is no residual determinant label. At dimension\nzero induction is the identity on the one trivial pair.",
+      "uses": [
+        "CountingTheorem220",
+        "JAMSFullRestriction",
+        "ACC1",
+        "ACFC2",
+        "ACFC3",
+        "MixedRealFlag",
+        "CompactSectionAction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "JAMSProposition121",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/full.md §U7",
+  "statement": "A-12.1. In even real orthogonal type a packet member is determinant-fixed if and only if all dual rows have even length. This includes the zero space, the pair, the given action in (2.2) and its unitary completion.",
+  "stmt_deps": [
+    "JAMSFullPacket",
+    "JAMSGivenAction"
+  ],
+  "proof_deps": [
+    "JAMSFullRestriction",
+    "JAMSPositiveRemainder",
+    "JAMSMaximalFlag",
+    "OrthogonalPairExtension",
+    "ACFC1",
+    "JAMSTheorem21",
+    "JAMSGivenPositive",
+    "ACV2"
+  ],
+  "bmsz": {
+    "scope": "Table 2.1, JAMS §§2,12. On the full pairs including the orthogonal components, ordinary or genuine as prescribed. For D* use the invariant centre of the full complex isometry group in JAMS and the actual connected central characters in Counting. Include all zero ranks. In a given realization use (2.2).",
+    "issue": 704,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/full.md",
+      "lean/blueprint/src/chapters/written_counts.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/full.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $D$ be the full even real orthogonal group and\ntake any packet member. If a dual row is odd, the\nremainder is positive. By U5 the member restricts\nsimply and is inequivalent to its determinant twist,\nsince the two choices of the action of a reflection\nare opposite on an irreducible special pair. If all\ndual rows are even and the dimension is positive,\n$p/a$ from U2 is an involution on the module. Its\ncentrality gives Lie equivariance. Its conjugation law\nis $\\operatorname{Ad}(k)p=(\\det k)p$, giving an\ninvertible intertwiner to the determinant twist. This\nalso explains the two special summands of U6. In\ndimension zero the condition on all rows is vacuous\nand the determinant is trivial.\n\nFor an actual action in (2.2) the compact-finite\nspace is simple by U4. Thus a forbidden twist is\nstill excluded. In the allowed positive-dimensional\ncase the operator $d\\pi(p)/a$ is continuous,\nhas square one, and obeys the conjugation law for all\ngroup elements since the matrix adjoint action on\nthe central word does. Equivalently extend the\nsquare identity from the dense finite vectors.\nOn the unitary realization the intertwiner is\nunitary, acting by opposite signs on the orthogonal\nsummands of different special type. They are\northogonal because the projection to one commutes\nwith the special pair action by the invariant form,\nand a nonzero projection of the other would give\nan isomorphism between the different central\ncharacters. This proves\nboth directions of A-12.1.",
+      "uses": [
+        "JAMSFullRestriction",
+        "JAMSPositiveRemainder",
+        "JAMSMaximalFlag",
+        "OrthogonalPairExtension",
+        "ACFC1",
+        "JAMSTheorem21",
+        "JAMSGivenPositive",
+        "ACV2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

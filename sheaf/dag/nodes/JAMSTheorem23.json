@@ -1,0 +1,99 @@
+{
+  "id": "JAMSTheorem23",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/full.md §U8",
+  "statement": "A-2.3. For all eight indicated series under (2.4) and (2.7) the actual normalized parabolic induction Q gives a well-defined bijection of the two source packets with the full target. If a condition fails the target is empty. The pair isomorphism test also holds on the corresponding unitary realizations.",
+  "stmt_deps": [
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "CountingTheorem215",
+    "CountingTheorem216",
+    "CountingComplexLinearInput",
+    "CountingTheorem77",
+    "CountingTheorem220",
+    "MixedColumnIdentity",
+    "CountingStarInduction",
+    "CountingProposition219",
+    "JAMSFullRestriction",
+    "JAMSPositiveRemainder",
+    "JAMSMaximalFlag",
+    "CountingLemma92",
+    "ACC8m",
+    "CountingGivenFlagAction",
+    "CountingPositiveColumn",
+    "IntegratePositivePair",
+    "JAMSPacketPositive",
+    "CompactSectionStages"
+  ],
+  "bmsz": {
+    "scope": "Table 2.1, JAMS §§2,12. On the full pairs including the orthogonal components, ordinary or genuine as prescribed. For D* use the invariant centre of the full complex isometry group in JAMS and the actual connected central characters in Counting. Include all zero ranks.",
+    "issue": 706,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/full.md",
+      "lean/blueprint/papers/counting/mixed.md",
+      "lean/blueprint/src/chapters/written_unitarity.tex",
+      "lean/blueprint/papers/counting/unitary.md",
+      "lean/blueprint/papers/counting/type-a.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/full.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "In the two unitary rows put $\\delta=0,1$ for the\nordinary and genuine sectors respectively. The\ngood row parity is $d+\\delta$ modulo two. By A4 a\nnonempty packet requires the other row lengths\nto occur in pairs and their half-list to have\nsize $m\\le\\min(p,q)$. These are (2.4) and (2.7).\nConversely under these conditions the residual\nsignature is $(p-m,q-m)$ and the same sector is\nused. The one-parity complex linear input is H7.\nThe phase\n$z=z_0\\det(h)/|\\det(h)|$ of H8 on the determinant\ncover identifies the product Levi with the actual\none, also at zero residual rank. Thus C-2.16 is\nprecisely the required bijection.",
+      "uses": [
+        "CountingTheorem215",
+        "CountingTheorem216",
+        "CountingComplexLinearInput",
+        "CountingTheorem77"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the other six rows pairing of the bad heights\nis automatic by the dual orbit conditions. Use the\nsame $m$ in the units of S1. In $C,M$ a plane of\nthat size always exists and C-2.20 applies directly\nwith the same ideal by U2. The two kernels on the\nmetaplectic Levi are identified diagonally, including\nwhen one of the two spaces is zero. In $C^*$ the\nheights are even and both signature inequalities are\nrequired. Use the actual quaternionic dimensions\n$m/2,(p-m)/2,(q-m)/2$ in S4. In $D^*$ with an\nodd row the same argument uses that the available\nquaternionic Witt index is at least $m/2$ by\nC-2.19. With all rows even and positive size use\nthe unique real component and U2. There is only\none real parabolic class. At size zero use the one\ntrivial pair. In $B,D$ use U5 and U6 with the two\ninequalities. Thus failure of the conditions always\nexcludes the target. Under the conditions, an empty\ngood packet gives the empty bijection.",
+      "uses": [
+        "CountingTheorem220",
+        "MixedColumnIdentity",
+        "CountingStarInduction",
+        "CountingProposition219",
+        "JAMSFullRestriction",
+        "JAMSPositiveRemainder",
+        "JAMSMaximalFlag",
+        "CountingLemma92",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For all eight rows the inducing linear and good\npairs are the actual classes in the two source\npackets. The order and characters on finer flags\nwere used to prove the result on this maximal\ninduction via induction in stages. The normalized\naction has the indicated compact-finite pair and\nis irreducible also on the smooth flag realization\nby S7. Applying a pair isomorphism or completing\nwith the invariant form preserves the classification.\nIndeed the ratio of two invariant positive forms\non a simple pair is scalar by the finite compact\nisotype argument of F1. After rescaling, a pair\nisomorphism extends by density to a unitary\nintertwiner by UH4. The reverse implication follows\nby restriction to compact-finite vectors. This proves\nA-2.3 with the full compact action retained.",
+      "uses": [
+        "CountingGivenFlagAction",
+        "CountingPositiveColumn",
+        "IntegratePositivePair",
+        "JAMSPacketPositive",
+        "CompactSectionStages"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

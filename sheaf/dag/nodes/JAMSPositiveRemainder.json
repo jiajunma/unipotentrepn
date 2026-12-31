@@ -1,0 +1,69 @@
+{
+  "id": "JAMSPositiveRemainder",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/full.md §U5",
+  "statement": "In B and D with positive remainder the full induction restricts to the actual special induction. The full packet is classified by the two full input extensions over each special parameter with determinant acting freely. Failure of either signature inequality gives emptiness.",
+  "stmt_deps": [
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "ACC1",
+    "CountingMixedSize",
+    "CompactSectionAction",
+    "JAMSTheorem52",
+    "CountingTheorem220",
+    "JAMSFullRestriction",
+    "OrthogonalPairExtension"
+  ],
+  "bmsz": {
+    "scope": "Table 2.1, JAMS §§2,12. On the full pairs including the orthogonal components, ordinary or genuine as prescribed. For D* use the invariant centre of the full complex isometry group in JAMS and the actual connected central characters in Counting. Include all zero ranks.",
+    "issue": 706,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/full.md",
+      "lean/blueprint/papers/counting/mixed.md",
+      "lean/blueprint/papers/lifts/classification.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/full.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use $B$ or $D$ with positive remainder of real dimension\n$d-2m$. This always includes $B$, even with no good dual\nrows. Assume first the two signature inequalities. Choose\na paired real frame for the plane as in S1. A reflection\nin the residual orthogonal group can be chosen compact,\nsince at least one signature space of the remainder is\nnonzero. Its extension by the identity on the paired\nblocks has determinant minus one and lies in the compact\nflag stabilizer. Therefore $K=K^+ K_Q$, with $K_Q$ the\nfull compact stabilizer and $Q$ the real parabolic.\n\nRestriction of compact sections to $K^+$ now identifies\nthe restriction of the full induction with the special\ninduction of the restricted input. In fact for $k\\in K^+$\nand $h\\in K_Q$ the inverse sends a section $f$ to\n$$\n                       kh\\longmapsto \\tau(h)^{-1}f(k).\n$$\nIndependence of the factorization is exactly covariance\nfor $K^+\\cap K_Q$. One may use the two fixed coset\nrepresentatives, so regularity on each component and\ncompact finiteness hold in both directions. The Lie\nletters agree by the same local decomposition at each\nspecial compact frame, with identical half modulus and\ndifferential. The residual determinant is the full one\non $Q$, since on the two outer blocks the determinants\ncancel. This identifies the special Levi with the\nunchanged linear factor times the special residual.",
+      "uses": [
+        "ACC1",
+        "CountingMixedSize",
+        "CompactSectionAction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By A-5.2 the residual good restriction is simple and\nevery good special input has exactly two full extensions.\nTheir inductions therefore restrict to the same simple\nspecial output by C-2.20, making both full inductions\nsimple. They lie in the required packet by U2, since the\nideal in this case is unchanged. The two inductions differ\nby determinant. Indeed twisting a full section by the\nfunction $k\\mapsto\\det k$ changes the covariance by the\ndeterminant on $K_Q$ and intertwines the twisted action.\nIt adds no Lie derivative. The two extensions are\ninequivalent by F1 since their special restriction is\nsimple.\n\nConversely every target special class occurs by C-2.20,\nso the preceding construction extends it. It is therefore\nfixed by reflection. Any simple full target restricts to\nclasses in that packet by U2. Since all special classes\nare fixed, F1 gives exactly the two constructed extensions\nabove each and no other full simple. This proves the\nbijection on full pairs and recovers both the inducing\npair downstairs and its last bit. If either inequality\nfails, C-2.20 excludes all special classes and U2 excludes\nevery full class.",
+      "uses": [
+        "JAMSTheorem52",
+        "CountingTheorem220",
+        "JAMSFullRestriction",
+        "OrthogonalPairExtension"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
