@@ -1219,3 +1219,4 @@ import CombUnipotent.LeviExtension.CorrectedPathInjective
 import CombUnipotent.LeviExtension.CorrectedPathImage
 import CombUnipotent.LeviExtension.CorrectedPathFamily
 import CombUnipotent.LeviExtension.CorrectedPathCoordinate
+import CombUnipotent.LeviExtension.CorrectedPathLength
