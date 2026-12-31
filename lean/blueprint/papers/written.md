@@ -191,6 +191,13 @@ inherits the orbit bound. The test at these diagram bounds is
 separate from identifying the dual by its maximal ideal or proving
 exhaustion.
 
+[The ideal comparison](parabolic/ideals.md) identifies the preceding
+diagrams with the exact central labels of Counting §2.3.
+[2.17](../../../sheaf/dag/nodes/CountingLemma217.json),
+[2.19](../../../sheaf/dag/nodes/CountingProposition219.json)
+and the [cycle at those labels](../../../sheaf/dag/nodes/CountingBadInductionCycle.json)
+use the two Pfaffian values before imposing real relevance.
+
 [The doubling argument](parabolic/doubling.md) applies the same
 [9.5 proof](../../../sheaf/dag/nodes/JAMSProposition95.json) to
 [10.5(a)–(d)](../../../sheaf/dag/nodes/JAMSProposition105.json).

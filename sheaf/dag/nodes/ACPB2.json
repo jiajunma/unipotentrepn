@@ -1,0 +1,87 @@
+{
+  "id": "ACPB2",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/ideals.md",
+  "statement": "For every mixed classical diagram, the greatest matrix-stable ideal over the invariant half-neutral character has variety the full orbit closure of (M) and the actual graded ideal is reduced locally along that top.",
+  "stmt_deps": [
+    "HalfNeutralParameter",
+    "ACParabolicCore"
+  ],
+  "proof_deps": [
+    "ACPB1",
+    "SingleFlagIdeal",
+    "GoodStablePBW",
+    "MixedColumnIdentity",
+    "ACI2",
+    "ACI3",
+    "ACZ4c",
+    "HalfNeutralStrings",
+    "HalfNeutralDimension",
+    "StableCentralCore",
+    "ACPJ1"
+  ],
+  "bmsz": {
+    "scope": "JAMS 4.6 and Counting v4 (2.1), (2.11) and (2.12). All good and mixed dual diagrams and GL rows. Use full matrix invariants for the stable greatest ideal and the actual exact center in Counting, including both type D signs.",
+    "issue": 539,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "papers/BMSZ_counting_reduction_v4.pdf",
+      "lean/blueprint/papers/parabolic/mixed.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/ideals.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Start from the residual good stable quotient of GQ4.\nAdjoin one bad pair of length $k$ by the isotropic $k$-plane\nparabolic. On its Levi take the quotient given by the\nresidual algebra and the scalar $-\\rho_{\\mathfrak n}$ on\nthe linear factor. Its kernel is a proper stable ideal.\nIts PBW symbol is exactly the residual one with the linear\nsymbol set equal to zero, since scalar substitution does\nnot increase degree and every residual word lifts without\nchanging degree. PB1 gives the outside invariant central\ncharacter by adjoining\n$\\rho_k=((k+1)/2-i)_{1\\le i\\le k}$.\nThis is the new half-neutral list up to permutation and\nsigns. Two identical rows provide two copies of each positive\nweight and a single paired zero for odd length. This is\nexactly the list of absolute values in $\\rho_k$. The\ninvariant center reads the squares by Z4. The core quotient\ntherefore surjects strictly onto the new stable maximal\nquotient by E1 and PB1.",
+      "uses": [
+        "ACPB1",
+        "SingleFlagIdeal",
+        "GoodStablePBW",
+        "MixedColumnIdentity",
+        "ACI2",
+        "ACI3",
+        "ACZ4c",
+        "HalfNeutralStrings",
+        "HalfNeutralDimension",
+        "StableCentralCore",
+        "ACPJ1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By M3 and I2 the complex incidence has the required image\nand every lift of a top point lies over the preceding top.\nThere is no exceptional step. Thus the unique plane is\n$\\ker x\\cap\\operatorname{im}x^q$ for the insertion depth\n$q$ of (I), by I3. This plane is regular in $x$ by constant\nranks of the powers. For instance solve for a basis of the\nimage by a unit minor and take the kernel of the restriction\nof $x$ there, whose rank is that of the next power. The\nLevi equations are reduced over that locus by induction.\nApply P8. Containment of the new maximal variety in the\ngiven closure follows. E3 gives the opposite dimension\ninequality. Stability puts every top component in the\nvariety, so the whole closure occurs. P8 now gives equality\nof the local graded ideals for that maximal quotient as\nwell. This is induction on the number of bad pairs, valid\nin any order, with the empty case proved in GQ4. It proves\nboth assertions at every mixed parameter.",
+      "uses": [
+        "ACPB1",
+        "SingleFlagIdeal",
+        "GoodStablePBW",
+        "MixedColumnIdentity",
+        "ACI2",
+        "ACI3",
+        "ACZ4c",
+        "HalfNeutralStrings",
+        "HalfNeutralDimension",
+        "StableCentralCore",
+        "ACPJ1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

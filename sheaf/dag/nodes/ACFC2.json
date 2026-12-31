@@ -1,0 +1,62 @@
+{
+  "id": "ACFC2",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/ideals.md",
+  "statement": "Each positive very even flag component gives central evaluation on the block strings in an adapted paired basis, with the two distinct Pfaffian values. The component parabolic core lies in the corresponding exact greatest ideal.",
+  "stmt_deps": [
+    "HalfNeutralParameter",
+    "ACParabolicCore"
+  ],
+  "proof_deps": [
+    "ACPB1",
+    "ACPJ1",
+    "ACFC1",
+    "ACZ4c",
+    "StableCentralCore",
+    "ClassicalIdentityGroup",
+    "HalfNeutralStrings"
+  ],
+  "bmsz": {
+    "scope": "JAMS 4.6 and Counting v4 (2.1), (2.11) and (2.12). All good and mixed dual diagrams and GL rows. Use full matrix invariants for the stable greatest ideal and the actual exact center in Counting, including both type D signs.",
+    "issue": 641,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "papers/BMSZ_counting_reduction_v4.pdf",
+      "lean/blueprint/papers/parabolic/mixed.md",
+      "lean/blueprint/papers/ac/flag-center.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/ideals.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For even orthogonal size $2n>0$ use the element $p$ of FC1\nwith evaluation $\\prod_i\\lambda_i$. A zero coordinate makes\nthe two extensions coincide. Otherwise the elementary\nidempotents of (FC2) split the stable quotient into the two\ngreatest exact central quotients. For our half-neutral lists\nthe second case occurs exactly when every dual row is even.\nIn the first case the stable and exact ideals are identical.\nThe other isometry types also have equality of ideals.\nThe odd orthogonal reflection acts as a special matrix\ntimes the central negative identity. The symplectic and\nlinear matrix groups are connected. Use E1 in each case.\n\nIn the nonzero very even case take the refined bad flag of\nsizes $k_j$ ending in the chosen maximal plane. All $k_j$\nare even. In a paired basis for this plane PB1 applies to\n**every central word**, since only the special component\nis used, and on the connected Levi the projected word is\ncentral. The shifted coordinate list in this basis is\n$\\coprod_j \\rho_{k_j}$. Its product is nonzero. Changing\nthe component negates the value of $p$ by FC1. The\nprincipal antipode, if used in the flag action, preserves\nthe evaluation. It fixes the symmetrized even trace words\nand sends $p$ to $(-1)^np=p$ since $n=\\sum k_j$ is even.\nHence the chosen component gives a proper parabolic core\nat the indicated **full** character. It lies in that\ngreatest exact ideal.",
+      "uses": [
+        "ACPB1",
+        "ACPJ1",
+        "ACFC1",
+        "ACZ4c",
+        "StableCentralCore",
+        "ClassicalIdentityGroup",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

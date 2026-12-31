@@ -1,0 +1,74 @@
+{
+  "id": "ACPB1",
+  "kind": "statement",
+  "source": "AC companion mixed-pbw.md#pb1-the-central-scalar-on-a-parabolic-quotient, PB1",
+  "statement": "For the left parabolic ideal projection of central words shifts evaluations by the positive half trace ρₙ. With scalar −ρₙ on linear blocks the full stable core is proper over the invariant evaluation obtained by appending ρₖ on every block of size k.",
+  "stmt_deps": [
+    "HalfNeutralParameter",
+    "ACParabolicCore"
+  ],
+  "proof_deps": [
+    "ACPJ1",
+    "ACZ1",
+    "ACZ2",
+    "PBWFilteredBasis",
+    "StableCentralCore"
+  ],
+  "bmsz": {
+    "scope": "JAMS 4.6 and Counting v4 (2.1), (2.11) and (2.12). All good and mixed dual diagrams and GL rows. Use full matrix invariants for the stable greatest ideal and the actual exact center in Counting, including both type D signs.",
+    "issue": 539,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/mixed-pbw.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/mixed-pbw.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use the left ideal of PJ1 with a block Cartan, positive roots including the radical roots and the shifted convention of Z2. The Cartan is unchanged on passing to the Levi. Write\n$$\n \\rho_{\\mathfrak g}=\\rho_{\\mathfrak l}+\\rho_{\\mathfrak n},\\qquad\n \\rho_{\\mathfrak n}(A)=\\tfrac12\\operatorname{tr}_{\\mathfrak n}\n                                                     (\\operatorname{ad}A).\n$$\nIndeed each radical root contributes half its value. Choose a block scalar grading positive on the radical, negative on the opposite and zero on the Levi. For a full invariant $c\\in U(\\mathfrak g)^G$ order the words as in PJ1 and denote the pure Levi term by $c_{\\mathfrak l}$. The other terms have a radical letter at the right end, by total grading zero. The projection intertwines Levi conjugation since the three spaces are Levi-stable and the multiplication decomposition is equivariant. Thus $c_{\\mathfrak l}\\in U(\\mathfrak l)^L$.",
+      "uses": [
+        "ACPJ1",
+        "ACZ1",
+        "ACZ2",
+        "PBWFilteredBasis",
+        "StableCentralCore"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For every Levi parameter $\\nu$ the two shifted evaluations satisfy\n$$\n \\chi^{\\mathfrak l}_{\\nu}(c_{\\mathfrak l})\n       =\\chi^{\\mathfrak g}_{\\nu+\\rho_{\\mathfrak n}}(c).\n \\tag{PB1}\n$$\nIn both evaluations discard the positive letters at the right and use the common highest weight $\\nu-\\rho_{\\mathfrak l}$. The Levi highest weight calculation is the restriction of the ambient PBW evaluation to words in the Levi. If the Levi quotient has this invariant character, then $c-\\chi^{\\mathfrak g}_{\\nu+\\rho_{\\mathfrak n}}(c)$ belongs to $L_0$ of (PJ1). It belongs to every conjugate by invariance. Consequently\n$$\n        K(J)\\subseteq I_{\\nu+\\rho_{\\mathfrak n}} .\n \\tag{PB2}\n$$\nThis uses properness from the free parabolic expansion and maximality in Z1, with the relevant full-group action.",
+      "uses": [
+        "ACPJ1",
+        "ACZ1",
+        "ACZ2",
+        "PBWFilteredBasis",
+        "StableCentralCore"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We will use the **negative** scalar $-\\rho_{\\mathfrak n}$ on each linear block. The trace character on a residual skew block is zero, even in orthogonal dimension two. In the radical its matrix action is on the cross blocks and has trace a multiple of its original matrix trace, which vanishes. On the other radical blocks it acts trivially. For a full linear flag the character is scalar on each block by its trace definition. Hence if the linear blocks have sizes $h$, this choice contributes the strings\n$$\n     \\rho_h=((h+1)/2-i)_{1\\le i\\le h}\n$$\nin the ambient parameter. In (PB1) their original Levi parameters are $\\rho_h-\\rho_{\\mathfrak n}|_{\\mathfrak{gl}_h}$. This is the normalization in (PJ9) for trivial linear input, where the antipode acts **before** taking the parabolic left ideal. The computation here only uses the left ideal and works without a group character integrating the scalar. For products of Levi factors one can evaluate the invariant tensor factorwise. Taking simultaneous invariants of two tensor factors for their separate groups gives the tensor of their invariants, by expanding a finite sum in linearly independent coefficients.",
+      "uses": [
+        "ACPJ1",
+        "ACZ1",
+        "ACZ2",
+        "PBWFilteredBasis",
+        "StableCentralCore"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

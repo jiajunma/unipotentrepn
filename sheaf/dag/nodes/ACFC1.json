@@ -1,0 +1,69 @@
+{
+  "id": "ACFC1",
+  "kind": "statement",
+  "source": "AC companion flag-center.md#fc1-splitting-the-ideal, FC1",
+  "statement": "In even orthogonal type the center splits into the invariant center and its multiple by p with χλ(p)=∏λᵢ. At zero product the stable and exact ideals agree. At nonzero product the stable quotient is the product of the two exact greatest quotients.",
+  "stmt_deps": [
+    "ClassicalCentralData",
+    "HalfNeutralParameter"
+  ],
+  "proof_deps": [
+    "ACZ1",
+    "ACZ3",
+    "ACZ4c",
+    "StableCentralCore",
+    "SpecialOrthogonalOrientation",
+    "HalfNeutralStrings",
+    "ClassicalIdentityGroup"
+  ],
+  "bmsz": {
+    "scope": "JAMS 4.6 and Counting v4 (2.1), (2.11) and (2.12). All good and mixed dual diagrams and GL rows. Use full matrix invariants for the stable greatest ideal and the actual exact center in Counting, including both type D signs.",
+    "issue": 641,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/flag-center.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/flag-center.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $\\dim V=2n>0$ with symmetric form $B$. Write $Z$ for the center of $U=U(\\mathfrak{so}(V))$ and $Z_0$ for the full orthogonal invariants there. In shifted Cartan coordinates choose the central word $p$ evaluated by $\\prod_i\\lambda_i$. Then\n$$\n                       Z=Z_0\\oplus p Z_0 .\n \\tag{FC1}\n$$\nHere is the construction. By Z4 the central polynomial map is injective and its image is invariant under all even sign changes and permutations. Splitting a polynomial into monomials, the exponents have all the same parity when it is invariant under even sign changes. In the odd part factor out the coordinate product. In both parts what remains is symmetric in the squares, hence lies in the image of $Z_0$. For the missing product itself use the coefficient of a fixed volume form in the $n$th exterior power of the alternating form $B(x-,-)$ for a skew matrix $x$. The polynomial is special orthogonal invariant and changes sign under a reflection. Its restriction to the trace-dual Cartan is a nonzero multiple of the coordinate product by expansion in the paired basis. Normalize this multiple to one. Symmetrizing gives a central word since Lie commutators differentiate the invariant polynomial. Its leading evaluation is the required product, by Z4. The lower terms are anti-invariant under the last coordinate change by transport of the Cartan and positive roots. Such a term has degree at least $n$ unless it is zero. This gives $p$ and (FC1), including $n=1$. All connected inner changes preserve ideals by P2, using determinant-one matrices as in F4.",
+      "uses": [
+        "ACZ1",
+        "ACZ3",
+        "ACZ4c",
+        "StableCentralCore",
+        "SpecialOrthogonalOrientation",
+        "HalfNeutralStrings",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $c=\\prod_i\\lambda_i$ for a chosen parameter with the specified invariant evaluation. Let $I$ be the greatest proper full-group stable ideal at this evaluation, as in Z1. Let $I_+$ be the greatest proper ideal for the center with $p=c$, and $I_-$ the one with $p=-c$.\n\n* If $c=0$, then $I_+=I_-$ is stable under the entire group by uniqueness and (FC1). Thus it lies in $I$, and maximality as a proper two-sided ideal gives equality.\n* If $c\\ne0$, then\n$$\n                       I=I_+\\cap I_-,\\qquad\n               U/I\\simeq U/I_+\\ \\times\\ U/I_- .\n \\tag{FC2}\n$$\nIndeed $p^2-c^2$ is an invariant character relation. In the quotient by all such relations $(1\\pm p/c)/2$ are complementary central idempotents interchanged by a reflection. A proper stable ideal is proper in both factors because the reflection exchanges them. Its projection in each is contained in the corresponding greatest proper ideal. Conversely their intersection is stable and proper. This proves the first equality, and the idempotents give surjectivity in the second. In particular $I$ is the ideal of both central components together, without identifying the two in a determinant-one representation.\n\nWhen a good part occurs in $D$ or $D^*$, its dual rows are odd and there are an even positive number of them since their sum is even. The neutral element then has a zero Cartan coordinate. Without a good part the positive dual size consists of paired even rows and $c\\ne0$. This is exactly the very even distinction. Use just the scalar algebra in dimension zero.",
+      "uses": [
+        "ACZ1",
+        "ACZ3",
+        "ACZ4c",
+        "StableCentralCore",
+        "SpecialOrthogonalOrientation",
+        "HalfNeutralStrings",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "id": "SingleFlagIdeal",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/ideals.md",
+  "statement": "For a parabolic core with image one closure, assume the chosen power minors cut out opens of its top covering that orbit, each Levi symbol scheme there is reduced locally, and one flag is recovered regularly at each top. The ordinary quotient PBW support is this closure and its graded ideal agrees locally at each top with the reduced ideal. The conclusion persists for invariant filtered quotients of the same support.",
+  "stmt_deps": [
+    "ACParabolicCore"
+  ],
+  "proof_deps": [
+    "ACPJ1",
+    "ACPJ2u",
+    "ACPS1",
+    "ACPS2",
+    "ACPS3",
+    "ACB6",
+    "ACFA2",
+    "ACFA3",
+    "SpecialOrthogonalOrientation",
+    "ACG2a",
+    "JosephDimension"
+  ],
+  "bmsz": {
+    "scope": "JAMS 4.6 and Counting v4 (2.1), (2.11) and (2.12). All good and mixed dual diagrams and GL rows. Use full matrix invariants for the stable greatest ideal and the actual exact center in Counting, including both type D signs.",
+    "issue": 539,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "papers/BMSZ_counting_reduction_v4.pdf",
+      "lean/blueprint/papers/parabolic/mixed.md",
+      "lean/blueprint/papers/ac/parabolic-core.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/ideals.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $J$ be the actual stable Levi ideal of PJ1. Write\n$D=U(\\mathfrak g)/K(J)$ for the quotient by the intersection\nof the conjugates of the parabolic left ideal. Use all flags\nfor the full group. For a selected special flag orbit use\nonly that orbit and determinant-one conjugates. In the latter\ncase the proof of PJ1 and PJ2 is unchanged. The selected\ncomponent of a maximal orthogonal flag is open and closed\nby F4. On each chart through the reference flag one can use\nthe opposite triangular frames of determinant one. Transport\nthe chart by the special group. Changes of such frames\npreserve the Levi equations, by their stability. These\ncharts give the same projective presentation and the\nsame good filtration $F$ by testing every flag. In either\ncase the associated symbol injects in compatible functions\non the incidence, taking the unit to one by (PJ3).\n\nSuppose the image is a prescribed orbit closure. Over its\nopen orbit assume each occurring Levi symbol algebra is\nreduced locally, and that a unique flag is recovered by a\nregular function of the matrix there. Then the ordinary\nquotient PBW equations are the reduced equations near\n**every** point of that orbit.",
+      "uses": [
+        "ACPJ1",
+        "ACPJ2u",
+        "ACPS1",
+        "ACPS2",
+        "ACPS3",
+        "ACB6",
+        "ACFA2",
+        "ACFA3",
+        "SpecialOrthogonalOrientation",
+        "ACG2a",
+        "JosephDimension"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Indeed take the product $a$ of a nonvanishing maximal rank\nminor for each positive-rank power at the specified point\nand use $1$ for the empty product. On the closure, nonvanishing\ncuts out an open subset of the top in the applications here.\nIn a selected special closure the other orientation is absent\nat these ranks. Above this open the incidence is reduced.\nIts flag charts are products of reduced opens of the flag,\nthe Levi symbol algebra and free upper blocks by PJ1. At all\nclosed points in question the latter algebra is reduced\nlocally. A finite type complex algebra reduced at all closed\npoints is reduced, since a nonzero nilpotent survives at a\nmaximal ideal containing its annihilator. For products this\ntest applies on the reduced opens since evaluations separate\nthe tensor product of reduced finite type complex algebras.\nExpand a finite sum with independent second coefficients\nand evaluate first in the other variables to see this.",
+      "uses": [
+        "ACPJ1",
+        "ACPJ2u",
+        "ACPS1",
+        "ACPS2",
+        "ACPS3",
+        "ACB6",
+        "ACFA2",
+        "ACFA3",
+        "SpecialOrthogonalOrientation",
+        "ACG2a",
+        "JosephDimension"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The map sending a top point to itself with its recovered\nflag is inverse to projection on this open. Both inverse\nidentities and factorization through the incidence equations\ncan be checked on closed points since both rings are reduced.\nAfter localizing by $a$ the compatible functions are therefore\nthe ordinary reduced coordinate ring of this principal open.\nLocalization commutes with the kernel of the difference of\nthe two restrictions on overlaps of the finite affine charts.\nThe injection of (PJ3) is onto on this open since its image is\na module over the ambient localized polynomial ring containing\none. Thus $\\operatorname{gr}_F D$ has length one at each\ngeneric prime of the top. It is supported in the given\nclosure by PJ2 and meets every component there.",
+      "uses": [
+        "ACPJ1",
+        "ACPJ2u",
+        "ACPS1",
+        "ACPS2",
+        "ACPS3",
+        "ACB6",
+        "ACFA2",
+        "ACFA3",
+        "SpecialOrthogonalOrientation",
+        "ACG2a",
+        "JosephDimension"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For clarity, passage from $F$ to the ordinary quotient\nfiltration preserves these lengths. For good filtrations\n$F,G$ use the finite double pieces\n$$\n \\frac{F_i\\cap G_j}\n {(F_{i-1}\\cap G_j)+(F_i\\cap G_{j-1})}.\n$$\nEvery Lie letter raises both indices by one. The filtrations\nby the differences $j-i$ on $\\operatorname{gr}_F$ and\n$i-j$ on $\\operatorname{gr}_G$ are module filtrations\nwith these same factors after forgetting the gradings. They\nare finite because the levels are within bounded shifts of\neach other by finite generation. Thus supports and local\nlengths agree by exact sequences. The ordinary graded ring\nis cyclic. A local quotient of length one at a minimal prime\nis the residue field there. Its nilradical, a finite module,\ntherefore misses every generic prime of this top. If its\nclosed invariant support met the open orbit, it would contain\nthat orbit and hence the generic primes, a contradiction.\nThis proves the assertion in the ambient coordinate ring.\nIt also proves the same assertion for any invariant ordinary\nfiltered quotient with the same support, by strictness of\nthe quotient filtration.",
+      "uses": [
+        "ACPJ1",
+        "ACPJ2u",
+        "ACPS1",
+        "ACPS2",
+        "ACPS3",
+        "ACB6",
+        "ACFA2",
+        "ACFA3",
+        "SpecialOrthogonalOrientation",
+        "ACG2a",
+        "JosephDimension"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

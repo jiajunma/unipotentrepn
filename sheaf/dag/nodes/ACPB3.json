@@ -1,0 +1,64 @@
+{
+  "id": "ACPB3",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/ideals.md",
+  "statement": "In the general linear algebra the greatest ideal has exactly the transpose closure and its actual reduced equations at every top. This holds also for products at the respective characters.",
+  "stmt_deps": [
+    "HalfNeutralParameter",
+    "ACParabolicCore"
+  ],
+  "proof_deps": [
+    "ACPB1",
+    "SingleFlagIdeal",
+    "ACA2",
+    "ACLA2",
+    "HalfNeutralStrings",
+    "HalfNeutralDimension",
+    "StableCentralCore",
+    "ACPJ1"
+  ],
+  "bmsz": {
+    "scope": "JAMS 4.6 and Counting v4 (2.1), (2.11) and (2.12). All good and mixed dual diagrams and GL rows. Use full matrix invariants for the stable greatest ideal and the actual exact center in Counting, including both type D signs.",
+    "issue": 542,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "papers/BMSZ_counting_reduction_v4.pdf",
+      "lean/blueprint/papers/parabolic/mixed.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/ideals.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For a linear algebra take an arbitrary positive dual row\nlist $c_1\\ge\\cdots\\ge c_s$ and the scalar of PB1 on the\nlinear flag of those sizes. The outside shifted character\nis the multiset of the strings $\\rho_{c_j}$, precisely\nthe half-neutral character in E2. The entire Levi symbol\nis the reduced point zero. LA2 and A2 identify the image\nwith the closure of the orbit of columns $c$. At a top\nthe unique flag consists of $\\ker x^j$, regular by\nconstant ranks. Thus P8, PB1 and E3 give the transpose\nvariety and the local ideal equality, with the zero\nalgebra covered by the empty flag. Products use the tensor\nof these scalar quotients and the product flag. The PBW\nproduct basis gives the tensor of the symbols. All flags\nare still recovered by the same kernel formulas and the\nopen product is one orbit. The lower bound E3 applies\nto the full ideal of the product. This proves the assertion\nin particular for two linear factors before passing to the\ndiagonal compact action.",
+      "uses": [
+        "ACPB1",
+        "SingleFlagIdeal",
+        "ACA2",
+        "ACLA2",
+        "HalfNeutralStrings",
+        "HalfNeutralDimension",
+        "StableCentralCore",
+        "ACPJ1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
