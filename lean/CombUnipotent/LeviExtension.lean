@@ -1889,3 +1889,6 @@ import CombUnipotent.LeviExtension.PencilInducedLeft
 import CombUnipotent.LeviExtension.PencilInducedSign
 import CombUnipotent.LeviExtension.PencilInducedEntry
 import CombUnipotent.LeviExtension.PencilInducedPair
+import CombUnipotent.LeviExtension.PencilInducedDiagonal
+import CombUnipotent.LeviExtension.PencilInducedSplit
+import CombUnipotent.LeviExtension.PencilInducedRange

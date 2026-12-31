@@ -11951,3 +11951,14 @@ vacuum coordinate and its inverse.
   \leanok
   Start from the target and delete its first two pairs. Restore the original first pair at the new head in the ordinary case, and add zero in the exceptional case. This preserves typing because the row conditions alternate with period two. At degree zero apply the head formula for augmentation. At positive degrees the rest of the list is unchanged. Finally the size of each signed entry is the difference of two consecutive columns, so it depends only on the shape with zeros appended.
 \end{proof}
+
+\begin{lemma}[Recover the free choice below the flag dimension]
+  \label{lem:levi_pencil_induced_range}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_induced_diagonal, BMSZ.Theory.LeviExtension.Effective.pencil_induced_split, BMSZ.Theory.LeviExtension.Effective.pencil_induced_range}
+  \leanok
+  For a source with height at most the flag dimension, a row pair of the dual type whose sum equals the difference between flag dimension and source height is an admissible choice.
+\end{lemma}
+\begin{proof}
+  \leanok
+  When the height does not exceed the flag dimension, the second target pair is the choice. If the odd rows are free then the two entries of this pair must be equal. Their common value is fixed by the sum. Otherwise the two entries can vary, subject to their sum and the parity imposed in the quaternionic case. The bound by the constant pair of that sum holds componentwise. This recovers a valid choice from any pair of the correct size and type.
+\end{proof}
