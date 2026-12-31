@@ -1,0 +1,81 @@
+{
+  "id": "JosephProjectiveLifts",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/deformation.md §K2",
+  "statement": "The indicated projected tensor projectives lift with their flags over A. Their Hom into such objects and the indicated Verma layers is finite free and commutes with the specified base changes. They split into their labelled Verma layers over the generic field.",
+  "stmt_deps": [
+    "JosephMovingProjective"
+  ],
+  "proof_deps": [
+    "JosephAllOnes",
+    "JosephDominantProjective",
+    "JosephVermaTensor",
+    "JosephCentralCharacter",
+    "JosephIntegralCoset",
+    "JosephExactProjection",
+    "ACG5a"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/deformation.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written finite-block argument in lean/blueprint/papers/joseph/deformation.md using the Soergel functor and deformation method of Fiebig, https://arxiv.org/abs/math/0305378. The rank-one local calculation and return from the formal tests are included.",
+  "proof": [
+    {
+      "text": "Write $R=\\mathbf C[\\mathfrak h^*]$, $A=\\widehat R_0$,\n$\\mathfrak m$ its maximal ideal, $K$ its fraction field\nand $\\xi$ the variable point. Use weights\n$\\mu-\\rho+\\xi$ for the old label $\\mu$. The Verma\n$\\Delta_\\mu$ over $A$ is free in the same PBW basis.\nForm the finite tensor words used above, taking projections\nby their **constant** central characters. These are genuine\nprojections over $A$. On a Verma flag use a central element\nseparating the finitely many distinct characters at zero.\nA product of the linear annihilators for its values on\nthe flags kills the word, with one factor for each layer.\nBlocks of factors with different constants are relatively\nprime by unit differences, giving the projectors by the\nChinese remainder identity. Each original layer survives\nor disappears as prescribed, and the projections are\ncanonical by the same argument on a common larger list.\nPBW and the finite weight flag prove the tensor identity\nover $A$ just as over the field. Thus these objects have\nfinite free weight spaces and Verma flags. Throughout we\ncan keep a fixed coset of the root lattice by the weight\ndecomposition.",
+      "uses": [
+        "JosephAllOnes",
+        "JosephDominantProjective",
+        "JosephVermaTensor",
+        "JosephCentralCharacter",
+        "JosephIntegralCoset",
+        "JosephExactProjection",
+        "ACG5a"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We record the base change assertion for maps. For a word\n$P$ starting at a dominant deformed Verma and a word $Q$\nor a deformed Verma in the output block,\n$\\operatorname{Hom}(P,Q)$ is finite free over $A$. Its\nformation commutes with reduction, localization and\npassage to the residue fields used below, including\nthe subsequent completion at a linear prime. To see\nthis, move the tensor factors to the other side as duals\nin reverse order. Each source projection becomes the\nconstraint that the corresponding part on the other\nside be retained. Indeed distinct constant characters\nhave unit separation even after the specified base\nchanges. On returning to the initial dominant block\nthe desired Hom is just the weight space of the\ninitial highest weight. All its vectors are highest\nby the top bound of D7 on the constant Verma labels\nin that root coset. Taking that weight space commutes\nwith the indicated operations and gives a finite free\nmodule. The same argument works for several starting\nparameters using comparisons in their common output,\nand at a single wall.",
+      "uses": [
+        "JosephAllOnes",
+        "JosephDominantProjective",
+        "JosephVermaTensor",
+        "JosephCentralCharacter",
+        "JosephIntegralCoset",
+        "JosephExactProjection",
+        "ACG5a"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The endomorphism algebras are consequently complete.\nAn idempotent modulo $\\mathfrak m$ lifts. Replace a\nlift $e$ by $3e^2-2e^3$ repeatedly, squaring the order\nof the error, and take the limit. Lift orthogonal\nsystems by taking complements successively. Hom between\nsummands is the corresponding image of a projector on\nHom between words. It retains base change and freeness,\nas a finite projective over a local ring is free by\nlifting a residue basis and splitting off the kernel.\nIsomorphisms lift by lifting both maps and inverting\nthe composites by geometric series. A nonzero summand\nhas nonzero reduction by the same completeness. Thus\n$P_y$ and the wall projectives have unique lifts up to\nisomorphism, (K) persists, and ordered flags persist\nby the weight-space argument of K1. We keep the same\nnames for the lifts. After passage to $K$ all Verma\nlabels with distinct constants as weights have different\ncentral characters. Otherwise some ambient Weyl element\nwould identify the two moving parameters, forcing it\nto fix the full variable and hence be the identity.\nEach generic object here therefore splits into the\nindicated Vermas, with multiplicities its flag ranks.\nExtensions at a repeated highest label split by lifting\nthe highest lines.",
+      "uses": [
+        "JosephAllOnes",
+        "JosephDominantProjective",
+        "JosephVermaTensor",
+        "JosephCentralCharacter",
+        "JosephIntegralCoset",
+        "JosephExactProjection",
+        "ACG5a"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

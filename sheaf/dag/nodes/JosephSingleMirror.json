@@ -1,0 +1,104 @@
+{
+  "id": "JosephSingleMirror",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/deformation.md §K4",
+  "statement": "At the completed generic point of each integral mirror the regular labels are paired. The local part Q₀ of P_b is indecomposable with endomorphisms the pairs congruent modulo the first power of the mirror. On the projective summands V is fully faithful there.",
+  "stmt_deps": [
+    "JosephMovingProjective"
+  ],
+  "proof_deps": [
+    "JosephGraphCoordinates",
+    "JosephProjectiveLifts",
+    "JosephAllOnes",
+    "JosephEmbeddings",
+    "JosephVermaLength",
+    "JosephDominantProjective",
+    "JosephCostandard",
+    "JosephProjectives",
+    "JosephCentralCharacter"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/deformation.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written finite-block argument in lean/blueprint/papers/joseph/deformation.md using the Soergel functor and deformation method of Fiebig, https://arxiv.org/abs/math/0305378. The rank-one local calculation and return from the formal tests are included.",
+  "proof": [
+    {
+      "text": "For an integral positive root $\\beta$ localize $A$ at\nthe linear prime $(l)$ for $l=\\xi(\\beta^\\vee)$ and\ncomplete, obtaining a discrete valuation ring $D$.\nIndeed in coordinates starting with $l$ each nonzero\nseries has a least power of $l$ with nonzero coefficient\nin the remaining variables, which becomes a unit there.\nUse $k$ for the residue field. It has characteristic zero.\nOn the regular block the reduced central characters\nare now grouped in pairs $x,s_\\beta x$. If two agree,\nthe identifying Weyl element fixes the generic point\nof this hyperplane, hence fixes the hyperplane pointwise.\nIt is either the identity or $s_\\beta$, and comparison\nof constants gives the asserted pairs. This comparison\nuses only finite-orbit separation over fields of\ncharacteristic zero. One can pass to an algebraic closure\nfor interpolation, since the invariant polynomial\nidentities persist by averaging. Different pairs split\nover $D$ by the separating centre and Chinese remainder\nargument. Within a pair call the larger weight $+$,\nthe smaller $-$. They differ by a strictly positive\ninteger multiple of $\\beta$. These are also the only\npossible weights of highest vectors in this residue\nblock, by the same central and root-lattice tests.",
+      "uses": [
+        "JosephGraphCoordinates",
+        "JosephProjectiveLifts",
+        "JosephAllOnes",
+        "JosephEmbeddings",
+        "JosephVermaLength",
+        "JosephDominantProjective",
+        "JosephCostandard",
+        "JosephProjectives",
+        "JosephCentralCharacter"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The reductions of the regular projectives are projective\non these blocks. In fact the initial dominant Verma is\nstill projective over $k$ in its block. The only possible\ndifferent highest label linked to its parameter by a\nroot-lattice difference is the reflection in $\\beta$,\nwhich is lower or coincides by dominance of the constant\nlabel. Thus the highest weight space again tests maps\nexactly. Tensoring and taking primary summands preserves\nprojectivity. This reasoning works at every initial\nshift used in K1. The residue objects have finite length\nby the weight proof of W2–W4 with the finite candidate\nlabels above. The top-space and restricted-dual proofs\nof K1 are valid over $k$ as well.",
+      "uses": [
+        "JosephGraphCoordinates",
+        "JosephProjectiveLifts",
+        "JosephAllOnes",
+        "JosephEmbeddings",
+        "JosephVermaLength",
+        "JosephDominantProjective",
+        "JosephCostandard",
+        "JosephProjectives",
+        "JosephCentralCharacter"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The upper Verma is projective. The lower one is simple,\nand embeds properly in the upper by the positive integer\nroot embedding. The PBW minors in that proof vanish\nidentically on the specified hyperplane, so the proof\nworks over $k$. Thus the multiplicity $r$ of the lower\nsimple in the upper Verma is at least one. The local\npart of $P_b$ reduces to a projective with one layer\nof each kind. A projective with upper head has just\nthe upper Verma as its indecomposable cover. A projective\ncover of the lower head, if present, must have one\nlower and $r$ upper layers by the dual Verma calculation.\nThese claims follow by decomposing the finite length\nprojective into indecomposables and applying Hom into\nthe two dual Vermas as in K1. Consequently such a lower\ncover is present, $r=1$, and the reduced part of $P_b$\nis precisely that one indecomposable. Every reduced\nprojective under consideration is a sum of it and the\nupper Verma. K2 over the completed local ring lifts\nthis decomposition. The upper Verma itself lifts as\nthe corresponding $\\Delta_+$, since a lift with just\nthat layer is this Verma. Hom with source this upper\nVerma on the pair is computed by the highest weight\nspace and has the same base change property.",
+      "uses": [
+        "JosephGraphCoordinates",
+        "JosephProjectiveLifts",
+        "JosephAllOnes",
+        "JosephEmbeddings",
+        "JosephVermaLength",
+        "JosephDominantProjective",
+        "JosephCostandard",
+        "JosephProjectives",
+        "JosephCentralCharacter"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $Q_0$ for the lifted part of $P_b$ in this pair.\nThen\n$$\n    \\operatorname{End}(Q_0)\n     =\\{(a,c)\\in D^2:a\\equiv c\\bmod l\\}=D_0 .\n$$\nThe operators of K3 give the scalars and a difference\nequal to a nonzero constant times $l$. A pair with\nunit difference would give a nontrivial idempotent by\nsubtraction and division, contradicting the indecomposable\nreduction. Thus $V$ on the two lifts gives $D_0$ and\na free rank one $D$ on the upper coordinate respectively.\nThe latter rank follows by the generic flag and K2.\nBimodule maps here are precisely $D_0$-module maps\nby the same separating operator. For source $D_0$,\n(H) is evaluation at one. For two upper modules it\nis the scalar identity. From upper to $D_0$ the\nmodule of maps has image ideal $(l,0)$. The lifted\ninclusion $\\Delta_+\\to Q_0$ attains a generator when\ncomposed with a generator $Q_0\\to\\Delta_+$. Indeed\nin the residue field the former is the inclusion in\nthe flag and the latter is a nonzero map by base\nchange. Their composite in that order as an endomorphism\nof $Q_0$ is nonzero. Hence the resulting element of\n$(l,0)$ does not lie in $lD_0$ and generates $(l,0)$.\nThis proves (H) over every such completion.",
+      "uses": [
+        "JosephGraphCoordinates",
+        "JosephProjectiveLifts",
+        "JosephAllOnes",
+        "JosephEmbeddings",
+        "JosephVermaLength",
+        "JosephDominantProjective",
+        "JosephCostandard",
+        "JosephProjectives",
+        "JosephCentralCharacter"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}
