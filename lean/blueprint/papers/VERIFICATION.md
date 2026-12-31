@@ -2298,6 +2298,30 @@ kind, statement specification, projection owner, type hash and axioms.
 | ACRK1 | 7f778257ac | 12 | 12 | [CR1–CR4](ac/central-ranks.md) prove the image rank comparison and finite-sum additivity without genuineness for [#794](https://github.com/jiajunma/unipotentrepn/issues/794). Fresh replay 4910222, request `59306a9a5d7a492d9788694e2f891e2d`. |
 | M830C | 9da5f5ddc6 | 702 | 4851 | Matrix and flag proofs, scoped hypotheses and direct callers. Fresh worker 4926983, record check 4927664. |
 | M830U | 9da5f5ddc6 | 4494 | 20504 | Downstream declarations after changing the hypothesis domains and the imports. Fresh worker 4926989, record check 4928055. |
+| M438A | 98e3124a5f | 1903 | 11224 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4928031, record check 4928330. |
+| M438B | 98e3124a5f | 1905 | 11175 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4928045, record check 4928390. |
+| M438C | 98e3124a5f | 1905 | 11175 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4928056, record check 4928390. |
+| M438D | 98e3124a5f | 1905 | 11175 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4928165, record check 4928879. |
+| M438E | 98e3124a5f | 1905 | 11175 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4928182, record check 4928879. |
+| M438F | 98e3124a5f | 1905 | 11175 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4928083, record check 4928423. |
+| M438G | 98e3124a5f | 1906 | 11175 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4928098, record check 4928423. |
+| M438H | 98e3124a5f | 1905 | 11174 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4928105, record check 4928516. |
+
+M438A through M438H repeat verification after the toolchain change in
+[#840](https://github.com/jiajunma/unipotentrepn/issues/840). The
+[scope and compatibility notes](../../../sheaf/migration/mathlib438.md)
+give the exact pin, the comparison with the frozen inventory, and the
+separate checks for names outside the replay tool's syntax. Each new
+row follows the checked source commit `98e3124a5fa7dae42418ee20f98d6c86c72425f8`.
+The 89,448 distinct targets in 15,239 owner modules include
+47 independent statement specifications,
+8,956 projection checks and 675
+registered instances. The worker receipts match the checked inputs.
+Every module replay was fresh. The allowed axioms are `propext`,
+`Classical.choice` and `Quot.sound`. The full import and axiom audit
+covers a larger set than these named replay targets. Neither operation
+discharges hypotheses or changes the status of a paper claim. Earlier
+batches retain their historical revisions and pins.
 
 M830C and M830U cover the retirement of the aggregate input class in
 [#830](https://github.com/jiajunma/unipotentrepn/issues/830). The
