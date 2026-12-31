@@ -10,6 +10,8 @@
 
 Read [the statement, parameter and proof by families](../src/chapters/written_unitarity.tex) through the conclusion on (2.2). The separate application at the end can be skipped. Section 8.2 constructs the strings of the given neutral element and checks the shift by the half-sum of positive roots. The ideal is defined using the full matrix group. Averaging on finite word spaces shows that the sum of the proper stable ideals over the character is proper. This argument also works when the orthogonal group permutes central characters. The dual complex groups supply parameters only.
 
+[Chapter 41](../src/chapters/written_rankclosure.tex) proves the bridge between (2.2) and the rank tests on the symbols. [NC1–NC3](ac/rank-closure.md) construct the five skew specializations from an arbitrary rank inequality and prove strict dimension drop. Use (NR7) before inserting any bad pair. The central dimension lower bound in (NR8) only uses the column list. The opposite bound comes from the actual ideals. Thus (NR9) applies to every competitor in the packet. In the reverse direction it proves ideal annihilation for each constructed simple from the scalar action and the symbol bound. The two implications cover both orientations in a very even shape.
+
 The central reduction for **unitarity** is (U1). Suppose the classes of positive, finite-length pair modules span the simple classes in the packet. In a linear combination giving one simple class, its coordinate is one. It occurs in some column. In each compact type orthogonal complements split submodules, and the skew adjointness of every real Lie letter preserves the perpendicular. The class therefore has a positive representative. This argument only needs spanning. In particular the proof can stop before the assertion in Theorem 2.3 that individual mixed columns are simple.
 
 | Family | Construct the positive columns | Bound all competitors and check the join |
@@ -43,7 +45,7 @@ From the project root use a new output directory.
 python3 tools/jams21.py --output /tmp/jams21
 ```
 
-[The extractor](../../../tools/jams21.py) creates a standalone TeX entry point with the shared macros and a JSON index. Run it without `--output` for the index checks alone. The 16 chapters and extracts retain the original chapter numbers. The PDF contains the central argument. Its links lead to the proofs of subsidiary results. In particular a numbered equation in parentheses and a companion step with the same letters are separate targets.
+[The extractor](../../../tools/jams21.py) creates a standalone TeX entry point with the shared macros and a JSON index. Run it without `--output` for the index checks alone. The 17 chapters and extracts retain the original chapter numbers. The PDF contains the central argument. Its links lead to the proofs of subsidiary results. In particular a numbered equation in parentheses and a companion step with the same letters are separate targets.
 
 The scoped check takes the union of the written links and follows the declared prerequisites, keeping two separate graphs. It also checks the companion selection against the paper tag. A step indexes the assertion in its `output` column. A shared source section can include other assertions, variants or later applications. The source of a local blueprint label contains its statement, hypotheses and proof. Reachability checks that these texts can be found. It cannot decide whether every appeal is justified.
 

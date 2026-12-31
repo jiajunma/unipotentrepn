@@ -24,6 +24,7 @@ KEY = "A-2.1"
 ROUTE = {
     "unitarity": "U1",
     "hilbert": "UH4",
+    "rankclosure": "NR9",
     "linearform": "LF5",
     "unitarylift": "UT12",
     "unitarycount": "UC10",
@@ -46,7 +47,7 @@ END = {
     "separation": r"\section{When the class basis is the simple basis}",
 }
 # These numbers also occur in prose references throughout the argument.
-NUMBERS = (8, 28, 34, 35, 36, 40, 29, 31, 39, 32, 33, 3, 37, 6, 38, 30)
+NUMBERS = (8, 28, 41, 34, 35, 36, 40, 29, 31, 39, 32, 33, 3, 37, 6, 38, 30)
 START = {"separation": r"\section{Traces on a separated real axis}"}
 CITE = re.compile(r"\\href\{" + re.escape(ATLAS) + r"\\#([^}]+)\}")
 TAG = re.compile(r"\\tag\{([^}]+)\}")
