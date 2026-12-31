@@ -1320,3 +1320,4 @@ import CombUnipotent.LeviExtension.GeometricFibreQuotient
 import CombUnipotent.LeviExtension.GeometricFibreInjective
 import CombUnipotent.LeviExtension.GeometricFibreFinite
 import CombUnipotent.LeviExtension.GeometricFibreRestrict
+import CombUnipotent.LeviExtension.GeometricFibreLift

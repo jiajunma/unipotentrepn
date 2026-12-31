@@ -10189,3 +10189,14 @@ vacuum coordinate and its inverse.
   \leanok
   A class mapping to zero has representative in $P$ in each case, which proves injectivity. Restrict the character along the quotient map and check the resulting equation on representatives. The quotient preserves finite type by surjectivity.
 \end{proof}
+
+\begin{lemma}[Lifting from specializations on a principal open]
+  \label{lem:levi_geometric_fibre_lift}
+  \lean{BMSZ.Theory.LeviExtension.Effective.geometric_fibre_lift}
+  \leanok
+  Let $x:A\to\Omega$ factor as $r\circ i$ through a finite type complex algebra $R$, with $\Omega$ algebraically closed. For $f:A\to B$ with $B$ of finite type, suppose every complex specialization of $r$ on a fixed principal open containing $r$ restricts along $i$ to a point lifting through $f$. Then $x$ lifts through $f$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $f:A\to B$ be a complex algebra map with $B$ of finite type and $x:A\to\Omega$ a point over an algebraically closed extension. Write $x=r\circ i$ through a finite type complex algebra $R$. Suppose the restriction along $i$ of each complex specialization of $r$ in a principal open containing $r$ lifts through $f$. For each $a$ with $x(a)\ne0$, separate $i(a)$ on this open and take a lift. It annihilates $f(\ker x)$ and separates $f(a)$. The prime construction gives $Q$ over $P=\ker x$. Pass to the two quotients, so that $A/P$ embeds in $B/Q$ and in $\Omega$. The domain extension argument extends the latter embedding to a character on $B/Q$ agreeing on $A/P$. Pull back along the quotient. Only the prescribed open on the support of $r$ was used.
+\end{proof}
