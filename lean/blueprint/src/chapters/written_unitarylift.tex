@@ -1,0 +1,932 @@
+\chapter{One positive lift for each prescribed unitary signature}
+\label{chap:written_unitarylift}
+% Paper entries: A-2.1 A-12.5
+
+We prove the existence and separation needed from
+JAMS, \S12.2, in the two unitary rows of Theorem 2.1.
+The input throughout the recursion is a concrete
+unitary action with a specified dense test space.
+We compute its compact-finite pair. Exhaustion among
+arbitrary simple pairs requires a separate upper bound.
+
+\section{The two bits and the signed tail}
+
+Use generator signs on the alternating chains of
+an odd nilpotent endomorphism. Write $F_j$ for the
+two counts at length $j$, with $+$ first. Let $c$
+be the list of column heights, i.e.\ the dual rows.
+Write $N=\sum_i c_i$, and let $\delta$ specify the
+matrix group ($0$) or the genuine sector of
+$z^2=\det g$ ($1$). Assume $c_i\equiv N+\delta\bmod 2$
+for every positive column. The compact-finite targets
+have central parameter $\coprod_i\rho_{c_i}$ as in
+chapter 34 and the greatest ideal at this parameter.
+
+An odd row ends in $r$ for $+$ and $s$ for $-$,
+all other boxes being dots. An even row ends in
+$sr$ for $+$ with dots preceding it, and consists
+entirely of dots for $-$. Indeed the even number
+of dots and the two unrepeated terminal letters
+force these options. Put the minus rows first in
+each tie. Then every initial segment in the alphabet
+$\bullet,s,r$ gives a Young diagram. For unequal
+lengths the only possible overlap of terminal
+strings has an $s$ of the longer row over either
+$s$ or $r$. The same order forces the arrangement
+in ties. An even row contributes half its length
+to each signature, an odd row one extra in the
+generator sign. This gives (12.3). Remove one
+box at the kernel end of every nonempty chain.
+Every surviving generator keeps its sign. Repainting
+by the rule just given preserves precisely the
+terminal $r$ positions after left column deletion.
+Thus the tail with counts $(F_2,F_3,\ldots)$
+is exactly the descent in Lemma 12.3.
+
+For $k=c_1>0$, $n=N-k$, write $W$ for the space
+of the tail and $V$ for the space of $F$. The bits
+at $V,W$ are respectively $n,N\bmod 2$. This follows
+by adding the common parity of the heights to
+the dimensions. In particular the smaller bit is
+one only if the larger dimension is odd, which
+forces the larger bit to be zero since a sum of
+even columns is even. For the empty tail take this
+same smaller bit and use the one-dimensional seed,
+with the sign on the two-point group when covered.
+For an empty initial problem use the bit given in
+the problem.
+
+We use the corrected Hom convention of A08 throughout,
+\[
+ X_{\mathbf R}=\operatorname{Hom}_{\mathbf C}(W,V)
+     =V\otimes\overline W,\qquad (g,h)T=gTh^{-1}.
+\]
+The identification sends $\bar w$ to $(\,\cdot\,,w)_W$
+for a form linear in the first variable. In signed
+bases this is the action $g\otimes\bar h$.
+The central character is $t\mapsto e^t$ on $i\mathbf R$.
+We pair the resulting oscillator with the given
+smaller representation.
+
+\section{The unitary oscillator used in this calculation}
+
+We include the construction so that the use of a
+Schwartz model in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V3}{V3} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V4}{V4} requires no extension
+theorem for this pair. On real position space use
+translations and multipliers with infinitesimal
+letters $\rho(q,p)=\sqrt2(\partial_q+i p\cdot x)$.
+Their exponentials multiply with the phase
+$\exp(i(p'\cdot q-p\cdot q'))$, by translating
+one multiplier through the other and including the
+half translation in each exponential. The positive
+Gaussian is the vacuum. For a real symplectic
+infinitesimal $S$ use the symmetrized quadratic
+$Q(S)$ of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V4}{V4}. In the normalization
+$[\rho(e),\rho(f)]=2i\Omega(e,f)$ it is
+\[
+               Q(S)=\frac1{4i}\sum_j\rho(S e_j)\rho(e^j),
+           \qquad \Omega(e^j,e_l)=\delta^j_l.
+\]
+Bracketing with a letter gives $\rho(Se)$ by the
+two contractions. Bracketing with a second quadratic
+gives the quadratic of the bracket by invariance
+of the dual tensor. In particular conjugating the
+letters conjugates this formula exactly.
+
+Here is a local construction with no phase
+ambiguity at the differential level. In blocks for
+positions and momenta every real symplectic matrix
+near one factors uniquely as a lower shear, a
+diagonal $(a,a^{-t})$ and an upper shear. Block
+elimination with invertible upper left block gives
+the factors and the symplectic equations make both
+shears symmetric. A lower shear $(q,p)\mapsto
+(q,p+Cq)$ is implemented by multiplication by
+$\exp(-i x^t Cx/2)$. The diagonal is implemented
+by $|\det a|^{-1/2}f(a^{-1}x)$, and the upper
+shear by conjugating a lower one by Fourier
+interchange, with the shear sign reversed.
+Translation and differentiation verify covariance.
+The operators are unitary and preserve the Schwartz
+space continuously with smooth parameter dependence.
+For Fourier interchange, inversion and the norm
+identity on Schwartz functions follow by Gaussian
+regularization as in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AD3}{AD3}. The shear derivative
+is quadratic multiplication, the diagonal derivative
+is the linear vector field minus half the trace
+of the matrix generator. These agree with $Q$ by
+symmetrizing the two letters, and the Fourier
+conjugate does as well.
+
+Let $U(s)$ be the product in these local coordinates.
+For any path there,
+$\dot U U^{-1}=Q(\dot s s^{-1})$ on Schwartz
+functions, by the product rule and covariance.
+Hence $U(s)U(t)=U(st)$ when sufficiently close to
+one. Vary $t$ along a small path from one with $s$
+fixed and differentiate the inverse of one product
+times the other. The derivative vanishes and the
+initial products agree. Products along paths now
+depend only on homotopy with fixed endpoints by
+the subdivision proof of (UH3)--(UH4). This also
+provides a unitary change of polarization for any
+symplectic change of basis. The symplectic group is
+path connected by positive polar contraction to its
+unitary compact group. Any two operators implementing
+one change differ by a scalar, since their quotient
+commutes with the letters, preserves the vacuum
+line and is scalar on the dense polynomial span.
+Each such operator used here preserves Schwartz
+space in both directions.
+
+On the ambient compact group preserving the
+polarization the infinitesimal action on the vacuum
+is half the trace on creators. This follows by moving
+annihilators to the right in the symmetrized products.
+The other Gaussian monomials transform by the
+corresponding symmetric powers times this character.
+For the product of unitary groups take the character
+calculated below in (UT1) on the full compact group.
+It is a square root of the creation determinant
+and has the indicated derivative. On a compact
+path the two prescriptions agree by differentiation
+on each finite polynomial degree. Every loop of
+the product of the covered groups deforms into
+the compact as in chapter 28. Its image therefore
+acts trivially. On any extra compact components
+use the specified character and symmetric powers,
+which agree with the path action on their identity
+component. They implement the given compact changes
+of variables since those changes act on the letters
+and fix the vacuum up to phase. Covariance of $Q$
+then gives compatibility with conjugation of all
+paths. This proves the group law as in (UH4) also
+on the empty factors. In particular the formulas
+yield the required actual unitary representation
+and a continuous action on Schwartz vectors.
+Products and changes of polarization having the
+same Lie action and the same kernel signs agree
+on the connected matrix groups and their covers.
+
+\section{The rank test on polynomial vectors}
+
+In the notation of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AH1}{AH1} use Weyl pairs $[d_{ia},z_{jb}]
+=\delta_{ij}\delta_{ab}$. On equal signs $z,d$ are
+multiplication and differentiation. On unequal signs
+$d,-z$ have these roles. Indeed the real directions
+on one positive line act as $\sqrt2\partial_u,
+-\sqrt2 i u$, so the holomorphic direction is a
+multiple of the Gaussian creator $\partial_u-u$.
+Changing the sign exchanges the two directions in
+the complex polarization. Symmetrizing the left and
+inverse right operators gives
+\[
+ L_{ij}=\sum_a z_{ia}d_{ja}+\tfrac n2\delta_{ij},
+ \qquad R_{ab}=-\sum_i z_{ib}d_{ia}-\tfrac N2\delta_{ab}.
+                                                            \tag{UT1}
+\]
+The commutators with the letters give the indicated
+actions and the two cross contractions cancel.
+Any scalar difference from the oscillator derivative
+on the ambient symplectic algebra would commute with
+all letters, hence be scalar by the vacuum equation.
+It vanishes on brackets, which span that algebra
+by the opposite-root brackets and diagonal actions.
+This fixes even the two trace directions. At dimension
+zero use zero differentials.
+
+Write $(p,q),(r,t)$ for the signatures of $V,W$.
+The vacuum character on the two compacts is
+\[
+ (\det g_+/\det g_-)^{(r-t)/2}
+       (\det h_-/\det h_+)^{(p-q)/2}.
+\]
+In fact $zd$ on the vacuum gives $0$ or $-1$.
+Integration gives the displayed powers by the
+compact path calculation above. The square roots used
+when needed are $z_V/\det g_-$ and $z_W/\det h_+$.
+These realize the square root of the creation
+determinant. The compact lift extends by lifting
+the positive polar paths. The multiplication defect
+lies in a discrete kernel and vanishes on the
+compact product meeting every component. At $W=0$
+the formula on $W$ is the sign to the power $N$,
+so the seed cancels it.
+
+Here is a direct central check for (UT1). Work first
+on polynomials with all $z$ multiplication. This
+tests equality in the Weyl algebra because repeated
+commutators with the $z$'s extract the coefficients
+of highest derivative order times nonzero factorials.
+On each homogeneous piece decompose under the two
+compact matrix groups, using the root covers for
+the shifts. The diagonal weight decomposition and
+a maximal weight in each simple summand give a joint
+highest vector for upper triangular $L$ and lower
+triangular $R$. Such a polynomial is determined
+by restriction to the first $n$ diagonal positions.
+On the dense set where every leading square minor is
+nonzero, the raising operations on the variables
+allow earlier rows to be added to later rows and
+earlier columns to later columns. Successive pivot
+elimination leaves precisely these positions. Each
+operation fixes the polynomial by exponentiating
+its zero derivative. Hence a nonzero weight vector
+there restricts to a nonzero monomial up to scalar,
+say with exponents $v$. Its two shifted weights are
+\[
+ ((v,0)+\tfrac n2{\bf1}+\rho_N,\,
+                  -v-\tfrac N2{\bf1}-\rho_n)
+       = ((u,\rho_k),-u),\qquad
+        u=v+\tfrac N2{\bf1}+\rho_n .
+\]
+Thus a central word with evaluation $f$ on the left
+agrees with the right word of evaluation
+$s\mapsto f(-s,\rho_k)$ by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z4c}{Z4c} and highest-vector
+evaluation. The two sides commute with both algebras
+so the test proves equality. The empty rectangle
+has just its constant polynomial. Return to the
+mixed Weyl realization. On diagonal coinvariants
+moving the small word onto the input reverses order
+and negates each letter. The antipode negates the
+shifted parameter up to permutation by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#A5a}{A5a}. Thus
+an incoming parameter $\mu$ gives exactly
+\[
+                            (\mu,\rho_k).                  \tag{UT2}
+\]
+
+Let $\mathcal A(M)$ be the polynomial tensor with
+the input pair $M$ modulo the diagonal smaller Lie
+images and compact differences. We need the following
+rank statement for any good filtration of $M$ bounded
+by columns $c'$ with $k\ge c'_1$, interpreting missing
+columns as zero. Its support here and below means
+the support of the associated graded on the odd
+matrices. The new bound is $(k,c')$ and
+\[
+       m_F(\mathcal A(M))=m_{F.\mathrm{tail}}(M)           \tag{UT3}
+\]
+at each orbit of that shape. The right side is zero
+for an incompatible signature. The number is the
+sum of the ranks of the layers by the reduced orbit
+ideal, so it counts nilpotent thickness.
+
+Indeed on the dual of the creators write $A:W\to V$
+odd and $B:V\to W$ even. With polynomial degree in
+steps of two and the input filtration added, the
+leading action and leading balancing map are $AB$
+and $BA$. The sign in $R$ is absorbed by imposing
+the diagonal relation. The two parities of polynomial
+degree are separate. Averaging the balanced graded
+tensor with the vacuum character gives a surjection
+to the graded quotient by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AH2}{AH2}. The invariant ring
+is generated by $AB$ through the contractions at
+each small sign in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AH2i}{AH2i}. For a finite generating
+compact space of the input symbols tensored with
+the vacuum, the invariant covariants are finite over
+this ring. Choose finitely many invariant generators
+for their polynomial span by Noetherianity, then
+average the scalar coefficients. This proves goodness
+of the quotient filtration. The identity
+$(AB)^{j+1}=A(BA)^jB$ gives the support bound.
+In particular \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#A3}{A3} applies.
+
+On a nonzero $n$-minor of $AB$ the two corresponding
+maximal minors are units. Write $B=(B_0,B_1)$ with
+$B_0$ invertible on the selected graded complement.
+In the matching row blocks of $A$ substitute
+$A_0=B_0^{-1}(y-B_1 A_1)$, $y=BA$. Before balancing,
+the entries of $y$ minus the input variables are
+independent polynomial variables over the input
+symbols up to localization. Their first relations
+are generated by the alternating pair relations,
+by reduction modulo preceding variables and
+induction. Compact averaging is exact and commutes
+with localization at the invariant minor. The bracket
+of two small odd directions is compact, so the
+two filtered arrows compose to zero on compact
+coinvariants. The first symbol homology just computed
+is zero there. Hence \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#K3}{K3} gives equality in the
+graded surjection on this open. This argument
+includes the unit minor in size zero.
+
+The substitution is flat, so perform it on every
+reduced input layer. At the stated top all power
+images are split by the appropriate minors, with
+the upper equations holding by expansion of minors
+of $A(BA)^jB$. The split chain construction \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Y2}{Y2}
+works over the localized rings. Thus the large matrix
+lies on its reduced orbit locally. Over it $B$ is
+precisely a graded frame of $V/\ker(AB)$ with values
+in $W$. The matrix $A$ is then forced and $BA$ is
+the induced odd matrix on the quotient. Conversely
+these formulas on a frame chart give the pair with
+the required ranks, and the smaller reduced equations
+hold since the chart is a product of a reduced orbit
+chart with the frame group. Evaluation of equivariant
+sections on one frame gives exactly the small fibre
+tensored with the vacuum line. Its small deck action
+cancels before descent. This proves (UT3) on adding
+the layers, as in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AH3}{AH3} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AH4}{AH4}.
+
+With the tail diagram fixed, the longer rows are
+fixed after extension. The two counts of new
+length-one rows are forced by the signature.
+Consequently a rank-one single-orbit input at the
+stated parameter produces a single rank-one orbit
+for every permitted signature. By (UT2), \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AM4}{AM4} and
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#A6}{A6} each nonzero subquotient contributes on the top
+and each simple has the required ideal. Thus the
+algebraic lift is simple in this case. At an
+impossible signature it is zero. This proves the
+algebraic assertion of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AH6}{AH6} by induction. We next
+check that its positive quotient survives.
+
+\section{The test space and both absolute integrals}
+
+Write $G_W,G_V$ for the groups with their stated
+bits and $u_i,v_j$ for their decreasing nonnegative
+Cartan parameters. Their lengths are the smaller
+signature entries. Set an empty maximum to zero.
+Use positive Haar measures. On $G_W$ the radial
+upper measure for bounds uniform in compact factors
+is a constant times
+\[
+                    e^{2\sum_i(n-2i+1)u_i}\,du .
+\]
+Indeed polar decomposition and singular value
+decomposition of the off-diagonal logarithm give
+singular logarithms $\pm u_i$ and zeros. The positive
+differences are $u_i\pm u_l$ for $i<l$ twice,
+$2u_i$ once, and $u_i$ twice per zero slot.
+Modulo the compact centralizer the differential of
+the two compact factors gives a factor $\sinh\alpha$
+for each positive difference $\alpha$, by projection
+of $\operatorname{Ad}(e^{-u})(X+\theta X)$ to the
+noncompact directions. Bound each by $e^\alpha$.
+The walls have null image in the equal-dimensional
+charts and counting regular preimages gives the upper
+bound (\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AP1}{AP1}). The group is unimodular since conjugation
+on the full complex matrix algebra has determinant one.
+
+Let $\sigma$ be the preceding unitary representation
+with its dense invariant test space $T$ and continuous
+inclusion. We use iterated algebraic tensors of
+Schwartz spaces and take the quotient by each
+integral radical. A test vector at any level is
+represented by a finite sum of tensors. One may
+use the corresponding projective seminorms, taking
+infima on each quotient. Orbit derivatives exist
+there by differentiating the outer Schwartz factor.
+This follows inductively since that factor alone
+carries the new group, the quotient is invariant,
+and the estimates below give continuity. We give the
+compact projections directly on these tensors.
+
+Write $k'$ for the preceding width, $0$ at the
+seed. Suppose $0\le k'\le k$ and assume the
+following bound on coefficients of $w,w'\in T$,
+up to a product of continuous seminorms,
+\[
+ (1+u_1)^D e^{-\sum_i(n-2i+2-k')u_i}.                       \tag{UT4}
+\]
+There is no tail condition on a compact seed.
+For $\phi,\phi'$ Schwartz, the oscillator coefficient
+at $(g,h)$ of parameters $(v,u)$ is bounded up to
+Schwartz seminorms by
+\[
+    \exp\bigl(-N\sum_i u_i-n\sum_j v_j+
+                      2\sum_{i,j}\min(u_i,v_j)\bigr).
+\]
+In fact the singular logarithms on complex Hom
+are all differences $s-t$ of the two lists with
+both signs and zeros. Real doubling and the
+symplectic pairing of opposite logarithms give
+$\sum |s-t|$ for the sum of positive real logarithms.
+The diagonal squeeze contributes its negative half
+in the exponent by pairing the dilated supremum with
+the other $L^1$ norm. Compact factors are uniformly
+bounded for these two seminorms by the Schwartz
+covariance in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AP2}{AP2}. Four terms for one positive pair
+give $4\max(u_i,v_j)$, proving the formula.
+
+On the next tensor define
+\[
+ B_g(\phi\otimes w,\phi'\otimes w')=
+ \int_{G_W}(\omega_{V,W}(g,h)\phi,\phi')\,
+                         (\sigma(h)w,w')\,dh .              \tag{UT5}
+\]
+The inner products are linear in the first variable.
+Including Haar measure leaves, besides $-n\sum_jv_j$,
+the exponent
+\[
+        \sum_i\left(-(k-k'+2i)u_i+
+                           2\sum_j\min(u_i,v_j)\right).
+\]
+Put $R=v_1$. The inner sum is at most
+$i\min(u_i,R)+\sum_{j>i}v_j$. Integrate the remaining
+tails $e^{-2i(u_i-R)_+}$ over the entire positive
+orthant with the polynomial from (UT4), at cost
+polynomial in $1+R$. The sum over $i$ of the last
+terms is at most $\sum_j(j-1)v_j$. Thus even with
+absolute values inside (UT5) the bound is
+\[
+        C(1+v_1)^{D'} e^{-\sum_j(N-2j+2-k)v_j}.             \tag{UT6}
+\]
+It holds on finite sums with products of projective
+seminorms by taking infima over decompositions. The
+absolute bound on representatives can be multiplied
+by the next oscillator estimate with width $k$ and
+integrated again by this very calculation. This
+justifies Fubini for the two original oscillator
+integrals even when $k=k'$.
+
+The form $B_1$ is Hermitian by inversion. Haar
+translation on the left and the right gives
+invariance in each variable under the diagonal
+smaller action. It kills its Lie images by continuity
+and differentiation. The larger action preserves the
+form simultaneously, and $B_g(x,y)=B_1(gx,y)$.
+Thus all $B_g$ descend in both variables to the
+quotient by the radical. The coefficient bound
+(UT6) there follows by taking infima for the
+quotient seminorms. This proves (UT4) for the next
+step once positivity is proved. This use of the
+absolute estimate before the radical is the
+one in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AP3}{AP3}.
+
+\section{Positivity and the compact-finite image}
+
+Split $V$ orthogonally into nondegenerate spaces
+of dimensions $n,k$. Over the common determinant
+cover of $W$ the oscillator restricts to a product
+by the direct sums of the Heisenberg operators,
+the symmetrized derivatives and the vacuum formula.
+Inflate ordinary factors and normalize measures by
+pushforward. The signs multiply to the required
+one. Pair the first oscillator against the product
+of the second with $\sigma$. On finite lists of
+split tensors both coefficient matrices belong
+entrywise to $L^2(G_W)$. Indeed the two margins
+after squaring and including Haar are
+$2(2i-1)$ and $2(k-k'+1)$ in each $u_i$, by (UT4)
+and the oscillator bound. Both are strictly positive.
+
+For clarity the positivity argument of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AP4}{AP4} uses
+the following Hilbert calculation. Given such a
+list $x_i$ for $\pi$, work in the closed span of
+its translates and put $Tv(h)_i=(v,\pi(h)x_i)$
+with its natural $L^2$ domain. This domain contains
+the translate span. The map is closed by pointwise
+coefficient convergence and the almost everywhere
+subsequence test, injective by continuity, and
+intertwines left translation. Solve
+\[
+ (A_\epsilon v,w)+\epsilon(TA_\epsilon v,Tw)=(v,w)
+\]
+in the complete graph norm, by orthogonal projection
+or Hilbert representation of the functional.
+Testing on solutions gives injective self-adjoint
+contractions commuting with the action and
+$\|TA_\epsilon\|\le\epsilon^{-1/2}$. Minimization
+of $\|u-v\|^2+\epsilon\|Tu\|^2$ gives contraction in
+the graph norm as well. The range of $A_1$ is graph
+dense since graph orthogonality to it implies ordinary
+orthogonality to every $v$. On $u=A_1v$ one has
+$u-A_\epsilon u=\epsilon A_\epsilon(v-u)$, proving
+graph convergence there and then on the domain.
+Replacing every $x_i$ by $A_\epsilon x_i$ therefore
+gives $L^2$ convergence of the coefficients by
+moving the two operators to one side. The new analysis
+map is bounded, so its adjoint integrates translates
+against $L^2$ lists. Do this on both sides. The
+integrals of products converge by Cauchy--Schwarz.
+
+Each cyclic space embeds isometrically into finitely
+many regular representations. Indeed $B=TA_1$
+is bounded and injective. Extend the isometry
+$(B^*B)^{1/2}v\mapsto Bv$ from its dense domain.
+The square root commutes with the group by the
+absolutely convergent binomial series in $1-B^*B$.
+Put the second regularized list $y_i$ in this
+regular model. For compactly supported functions
+in one component, substitution $s=h^{-1}t$ gives
+\[
+ \int\sum_{i,j}(\pi(h)x_i,x_j)(\lambda(h)y_i,y_j)\,dh
+   =\left\|\sum_i\int y_i(s)\pi(s^{-1})x_i\,ds\right\|^2 .
+\]
+Sum over components. To pass to the actual lists,
+polarize with $z_j$ in place of the second $y_j$.
+First approximate the first list in $L^2$ with $z_j$
+compactly supported, using the bound
+$\|y_i\|_2\|z_j\|_1$ for the coefficient $L^2$ norm
+in a single component. Then approximate $z_j$ with
+the actual first list fixed, using its bounded
+analysis map on the full coefficient. The right
+side is continuous by the bounded integration map
+for $x_i$. Take $z=y$ and then remove the
+regularizations. This proves $B_1\ge0$ on split
+tensors and hence everywhere by Gaussian polynomial
+density and (UT6), as in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AP5}{AP5}.
+
+Call the resulting positive test quotient $T_V$,
+and write $H_V$ for its Hilbert completion. This is
+a strongly continuous unitary action by density.
+Its compact-finite pair is a quotient of
+$\mathcal A(M)$ where $M$ is the compact-finite part
+at the preceding step. Indeed polynomial Gaussians
+are Schwartz dense by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V3}{V3}. The preceding compact
+types are dense on the test space by applying
+compact polynomial kernels (\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V1}{V1}) on each outer
+Schwartz factor before taking the quotient.
+Thus their algebraic tensor has dense image in
+$H_V$. Projection to any specified large compact
+type preserves that image since the polynomial
+Gaussians are compact finite. It has finite rank
+there by (UT3) and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#A3}{A3}. Its Hilbert range is
+therefore already the polynomial image. All those
+vectors have the indicated Lie derivatives by
+(UT5). The same reasoning applies at the second
+step, since the first output is zero or a quotient
+of the first algebraic pair. This proves the
+compact comparison for the actual test spaces at
+both stages, without a choice of globalization.
+
+\section{Gram integration in the doubled space}
+
+Adjoin $k$ hyperbolic planes to $W$ to obtain $Z$.
+Then $D=W\oplus(-Z)$ has signature $(N,N)$.
+Use bit $N\bmod 2$ on $W,Z,D$ and $n\bmod 2$ on
+each signature of $V$ of dimension $N$. Both
+successive steps thus have the correct bits.
+We prove a unitary isomorphism
+\[
+ \bigoplus_{\dim V=N} H_Z(H_V)
+     \simeq \operatorname{Ind}_{P_Z}^{G_Z}
+                          ({\bf1}\otimes H_W)               \tag{UT7}
+\]
+with the iterated test spaces just defined. The
+sum has one summand per signature. Here $P_Z$
+stabilizes an isotropic $k$-plane and the induction
+is normalized. Neither occurrence at a particular
+signature nor simplicity of this induction is
+assumed.
+
+Under $(A,B)\mapsto(A,B^*)$ the two Hom spaces
+combine into $\operatorname{Hom}(D,V)$. Taking
+the adjoint with the original forms reverses
+the imaginary trace pairing and the minus on $Z$
+cancels this reversal. The $V$ actions combine to
+left multiplication, the other two to inverse
+right multiplication. The two $V$ signs cancel,
+while $z_D=z_W z_Z$ on the other side. The
+Heisenberg formulas and (UT1) identify the two
+oscillators in these coordinates by the symplectic
+change of polarization just constructed. The
+derivatives and kernel signs determine the lifts
+by compact contraction, including $W=0$.
+The tensor span is Schwartz dense by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V3}{V3}.
+
+Take complementary maximal isotropics $L,L'$ in
+$D$, with cross pairing the identity. In the
+Schwartz model on the square complex matrix $T$
+of the first restriction put $H(T)=T^\dagger J_VT$
+where $J_V$ is the signature matrix. The momentum
+$U$ pairs by $\operatorname{Im}_{\mathbf R}
+\operatorname{tr}(U^\dagger J_V T)$. Write $w$ for
+interchange and $n(Y)$ for the upper shear $iY$,
+$Y=Y^\dagger$. Then
+\[
+\begin{aligned}
+ \Omega(v)\Phi(T)&=\Phi(v^{-1}T),\\
+ \Omega(\operatorname{diag}(a,a^{-\dagger}))\Phi(T)
+        &=|\det a|^N\Phi(Ta),\\
+ \Omega(n(Y))\Phi(T)&=e^{-i\operatorname{tr}(YH(T))}\Phi(T).
+\end{aligned}                                               \tag{UT8}
+\]
+Use the splitting $\det a/|\det a|$ on the diagonal
+Levi. Indeed the real determinant of right
+multiplication is $|\det a|^{2N}$. The shear sends
+$(T,U)$ to $(T,U-TiY)$, giving the indicated phase
+by conjugating translations with the quadratic
+multiplier, as in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AD2}{AD2}. The scalar derivative of a
+linear change is half its divergence by (UT1),
+and a shear has only its quadratic multiplication.
+The other sheet acts by the prescribed sign.
+Interchange acts by the Fourier transform up to
+a nonzero constant by the translation and modulation
+laws proved above.
+
+The section $F_\Phi(d)=(\Omega(d)\Phi)(0)$ has
+the normalized left covariance for the stabilizer
+of $L$. Its half modulus is $|\det a|^N$ by the
+Jacobian of $Y\mapsto aYa^\dagger$. Thus its squared
+norm integrates as a density on the maximal
+isotropic planes. In the chart $wn(Y)$ this is
+a fixed multiple of Lebesgue measure by translation.
+In compact coordinates every plane is the graph
+of $U\in\mathrm U(N)$ from the positive to the
+negative space and the measure in compact frames
+is Haar. Missing transversality is null. In fact
+a nontrivial determinant condition gives a
+nonzero polynomial after clearing denominators
+in Cayley coordinates. It cannot vanish on a
+whole translated chart since the group is
+connected by exponential paths and the determinant
+is analytic along them. A nonzero real polynomial
+has null zero set by induction and Fubini.
+We use this argument also for rank failures below.
+
+Over the invertible matrices $T$, the fibres of
+$H$ are free left orbits of $\mathrm U(V)$.
+Signed orthogonalization gives local sections at
+every nonsingular form of signature $V$. In these
+charts
+\[
+ dT=C_V\,dH\,dv,\qquad
+ G_\Phi(H)=\int\Phi(vT_H)\,dv,\qquad C_V>0.
+\]
+Indeed the density is independent of $v$ by left
+invariance and independent of the local frame by
+unimodularity. Right multiplication by $a$ changes
+$dT$ and $dH$ by the same $|\det a|^{2N}$ and acts
+transitively on forms of the fixed signature.
+Use zero extension to the other signatures. The
+singular loci are null.
+
+Here $G_\Phi$ belongs to $L^1\cap L^2$. For the
+square, bound each of two Schwartz functions by
+$C(1+\|T\|^2)^{-b}$ for large $b$. In the first
+at $v^{-1}T$ retain only the expanding singular
+coordinates, and in the second at $T$ retain
+the rest. Integration gives a bound
+$C'e^{-2N\sum_i s_i}$ for Cartan parameters $s_i$
+of $v$, since there are $N$ complex columns.
+This integrates by the radial upper measure in
+dimension $N$. Apply the product chart formula
+to the absolute values first, translating the
+group coordinate in the other integral. This
+gives square integrability and then
+\[
+ \int_{G_V}(\Omega(v)\Phi,\Psi)\,dv
+   = C'_V\int G_\Phi(H)\overline{G_\Psi(H)}\,dH
+   = c_V(F_\Phi,F_\Psi),\qquad c_V>0 .                      \tag{UT9}
+\]
+The last equality uses (UT8) and Fourier evaluation
+at zero. In the $wn(Y)$ chart the section is a
+fixed nonzero multiple of the Fourier transform of
+$G_\Phi$. The norm identity follows by inserting
+Gaussian cutoffs and using the $L^2$ approximate
+identity as in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AD3}{AD3}. All changes of measure and
+squared constants are positive.
+
+The different signature images are orthogonal
+by disjoint inverse Fourier supports. Their sum
+is Hilbert dense since every smooth bump within
+a signature set lifts by local sections, a finite
+partition of unity and group bumps of mass one.
+It is also uniformly dense in continuous compact
+sections. Each compact projection of the Hilbert
+space has finite rank by the compact coefficient
+kernel and the scalar covariance. It preserves
+each image by averaging the Schwartz functions
+before evaluation. Thus the sum contains all
+compact-finite sections. Apply the uniform kernels
+of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V1}{V1}. The same density holds for the linear
+span from the original two Schwartz tensors
+by continuity of evaluation on the compact group.
+
+\section{An absolute bound for the open integral}
+
+The pairing to descend from (UT9) is
+\[
+     \int_{G_W}(\Pi(h)F,F')(\sigma(h)w,w')\,dh ,            \tag{UT10}
+\]
+where $\Pi$ acts on the plane sections. We need
+absolute integrability inside the flag integral
+uniformly for bounded compact supremum norms of
+$F,F'$. For an element of blocks $A,B,C,D_1$ on
+the positive and negative parts of $D$, the new
+graph is $U'=(C+D_1 U)(A+BU)^{-1}$. On the skew
+tangent coordinate of $\delta U=UX$ the derivative
+is $X\mapsto(A+BU)^{-\dagger}X(A+BU)^{-1}$ by the
+block isometry equations. Thus the half-density
+Jacobian is $|\det(A+BU)|^{-N}$. Absorb the compact
+factors of $h^{\pm1}$ in Haar measure. Up to the
+supremum norms the absolute flag integral is bounded
+by
+\[
+  \prod_i(\cosh u_i)^{-N}
+       \int_{\mathrm U(N)}|\det(1-RU)|^{-N}dU,\qquad
+       R=\operatorname{diag}(\tanh u_i,0,\ldots,0).
+\]
+The zeros fill the unused positions.
+
+At stage $i$ of the estimate of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AD4}{AD4} the remaining
+size is $l=N-i+1$, the exponent stays $N$ and
+$r=\tanh u_i$. With $U=\left(\begin{smallmatrix}
+z&b\\ c&D_2\end{smallmatrix}\right)$ split off
+$1-rz$. The remaining determinant is $\det(1-R'M)$
+with $M=D_2+cr(1-rz)^{-1}b$ and $R'$ the tail.
+This $M$ is a contraction. Impose $t=rt'$ on the
+first input and output coordinates of $U$. The
+remaining output is $M$ times the remaining input
+and unitarity proves the inequality. Average over
+independent left and right unitary matrices on
+the lower block. This keeps $z$ fixed. After
+singular value decomposition insert independent
+phases on the diagonal of singular values. The
+inverse determinant to power $N$ is holomorphic
+on each closed unit disk since $\|R'\|<1$.
+The circular mean of its modulus increases weakly
+with the radius by the positive Poisson kernel
+applied to the power series. Thus we may increase
+all singular values to one for an upper bound,
+leaving the same Haar integral in size $l-1$.
+
+The first coordinate $z$ has density
+$(l-1)(1-|z|^2)^{l-2}/\pi$ on the disk by normalizing
+a complex Gaussian column. Its squared coordinates
+before normalization are independent exponentials,
+so the sum of the last $l-1$ has density
+$s^{l-2}e^{-s}/(l-2)!$ by convolution, giving this
+ratio law. Here $l\ge2$ since $i\le n/2$. For
+$r\le1/2$ the scalar integral is bounded, and
+otherwise $|1-rz|\gg 1-r+|1-z|$ by the nonnegative
+real part of $1-z$. Since $1-|z|^2\le2|1-z|$ the
+bound is a constant times
+\[
+ \int_0^2 \frac{t^{l-1}}{(1-r+t)^N}\,dt
+       \ \ll\ (1+u_i)e^{2(i-1)u_i},
+\]
+by splitting at $1-r=2/(1+e^{2u_i})$. The logarithm
+occurs in the first position. The last remaining
+matrix $R'$ is zero. Including the hyperbolic cosines
+gives decay exponents $N-2i+2$ up to a polynomial.
+With (UT4) and Haar the net margin is
+\[
+         (N-2i+2)+(n-2i+2-k')-2(n-2i+1)=k-k'+2 .
+\]
+This proves the asserted strength of (UT10),
+also for an empty radial list.
+
+\section{The open orbit and the second radical}
+
+A plane projecting onto $W$ intersects $Z$ in a
+totally isotropic $k$-plane $E$ and induces an
+isometry $W\to E^\perp/E$. Conversely take the
+inverse image of its graph. These are inverse
+coordinates in local frames. Such planes exist
+by the choice of $Z$ and form a conull open by the
+minor argument above. Use a fixed plane $E_0$,
+a Witt splitting with middle inclusion $j:W\to Z$,
+and the point $L_0=\{(w,jw+e):e\in E_0\}$.
+For $p\in P_Z$ write $a$ for its linear component
+and $p_0$ for its residual action on $W$, using
+$z_p=z_{p_0}\det a/|\det a|$ in the covered case.
+Then $(p_0,p)$ stabilizes $L_0$. Its determinant
+there is $\det(p_0)\det a$ on matrix parts. Its
+root in the doubled group is
+\[
+             z_{p_0}z_p=\det(p_0)\det a/|\det a|,
+\]
+the specified splitting at that plane. Hence the
+unitary scalar on the stabilizer is one. The half
+modulus $|\det a|^N$ also equals the base half
+modulus since the middle complex maps and the
+skew Hermitian corner give powers $2n$ and $2k$
+in the real determinant. This proves the trivial
+linear character in (UT7).
+
+On the fibre over $E_0$ take the frame
+$(\eta,1)L_0$ with $\eta\in G_W$ and transport
+the line in that frame. The fibre function has
+the required parity. The small group translates
+by $\eta\mapsto h^{-1}\eta$ and the normalized
+residual action by $\eta\mapsto\eta p_0$, since
+$(\eta,p)L_0=(\eta p_0^{-1},1)(p_0,p)L_0$.
+The tangent determinant factors into its base
+and fibre determinants. The fibre density is
+Haar, so scale the frame to give product integration
+in compact base coordinates. This is the open
+orbit formula of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AD5}{AD5}.
+
+For a section of compact support in this open
+write its fibre function at base frame $l$ as
+$f_l$. Map it, together with the input vector, to
+\[
+  \mathcal T(F,w)(l)=
+          \int_{G_W} f_l(\eta)\sigma(\eta^{-1})w\,d\eta .
+                                                            \tag{UT11}
+\]
+The signs cancel. The small diagonal action is
+trivial after integration and the residual
+translation gives $\sigma(p_0)$. This proves
+the indicated normalized equivariance. The inner
+product of two such images equals (UT10) by
+$s=h^{-1}\eta$ and
+\[
+  (\sigma(\eta s^{-1})w,w')
+       =(\sigma(s^{-1})w,\sigma(\eta^{-1})w').
+\]
+For continuous compact-picture sections cut off
+within the open by functions between zero and one
+tending pointwise to one there. The squared norm
+of a difference of outputs is (UT10) with the two
+differences inserted. The preceding absolute
+integral dominates it up to a factor four. Dominated
+convergence proves the Cauchy criterion, independence
+of the cutoffs, equivariance by transport of cutoffs,
+and the same pairing identity. The extended map is
+continuous for the supremum norm at fixed $w$.
+
+Its image spans a dense space. In a local compact
+frame multiply a base bump by a fibre bump of mass
+one tending to the identity, projected to the
+required parity. Projection leaves (UT11) unchanged.
+Strong continuity gives the base bump times $w$
+in the limit. Such sections with $w$ in the dense
+test space span a dense subspace by finite charts
+and scalar $L^2$ approximation. The uniform density
+after (UT9) therefore suffices even for the original
+tensor span (\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AD6}{AD6}).
+
+Before the two radical quotients, the final inner
+product on elementary tensors
+$\psi\otimes\phi\otimes w$ and their primed partners
+is the integral over $v\in G_V,h\in G_W$ of
+\[
+ (\omega_{Z,V}(1,v)\psi,\psi')
+ (\omega_{V,W}(v,h)\phi,\phi')
+ (\sigma(h)w,w').
+\]
+Integrate in $v$ first by (UT6). For the transported
+tensor $\Phi$ of the two oscillators, (UT9) turns
+the answer into $c_V$ times (UT10). Thus
+$\sqrt{c_V}\mathcal T(F_\Phi,w)$ preserves exactly
+the seminorm before passage to the two radicals.
+An input in the first radical maps to zero already
+in every coefficient of the second integral.
+Consequently the map descends isometrically through
+both quotients. Different $V$ images remain orthogonal
+since for every $h$ the action $\Pi(h)$ preserves
+the corresponding signature image in (UT9).
+Their sum is dense by (UT11). The map intertwines
+$G_Z$ by the oscillator action on $\psi$ and the
+open equivariance. Taking completions proves (UT7).
+
+On the right of (UT7) a compact coefficient
+projection has values in a finite compact Levi
+module. Indeed its kernel is a finite sum of
+products of matrix entries, and covariance then
+makes the finite span of the values Levi compact
+stable. Thus all values lie in the preceding pair
+$M$. They give precisely the compact pictures
+of normalized pair induction by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#C3}{C3}. Their Lie
+action follows by differentiation in the parabolic
+charts, since the finitely many values are test
+vectors. On the left we proved the same identification
+with the polynomial images. The unitary comparison
+therefore identifies the pair actions. This is
+the part of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AD7}{AD7} used here.
+
+\section{Reading a single summand}
+
+Fix any permitted $F$ above the incoming $E$.
+The final diagram $D_F$ has counts
+$((0,0),F_1,F_2,\ldots)$ and columns $(k,k,c')$.
+It has signature that of $W$ plus $(k,k)$ since
+two letters were added on $k$ rows, allowing empty
+rows. The right side of (UT7) has rank one at
+$D_F$ by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AI5}{AI5}. In its formula (12) take $q=0$,
+and assign the $k-c'_1$ new rows of length two
+the signs $F_1$. All longer rows are forced.
+The input rank is one. On the left, (UT3) at
+the second step gives zero for every intermediate
+signature except that of $F$. Indeed the graded
+quotient by the kernel at $D_F$ has precisely the
+signature of $F$. For this summand the same
+calculation and the two polynomial surjections give
+\[
+              1\le m_F((H_V)_{K_V})
+                    \le m_E(M)=1.                          \tag{UT12}
+\]
+Here the subscript means compact-finite vectors.
+All ranks are computed on the common support
+bound and are additive at its top. This proves
+nonvanishing in the prescribed signature. The
+simple algebraic lift maps isomorphically onto
+the compact-finite pair of the positive model.
+This is the detection in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AD8}{AD8}.
+
+For $k=c'_1$ the new length-one count is empty
+and (UT12) still selects a unique signature. When
+$W=0$ both signed seeds were accounted for at
+(UT1), and $k$ new rows of length two are allowed
+in the final comparison. The arguments with empty
+radial lists include compact signatures. Induction
+now gives one positive simple pair per signed
+diagram, distinguished by its sole top orbit.
+The argument used the first-step rank after
+doubling, independently of any classification of
+the other simple pairs at the same character.
