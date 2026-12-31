@@ -12105,3 +12105,14 @@ vacuum coordinate and its inverse.
   \leanok
   Read the first height of the inverse from the collapsed triple. If the height is at most the width, the third column is already the desired height. Either the first two columns agree or the indicator suppresses their difference. If the height is larger and the ambient type is orthogonal, there is no exceptional collapse. The third column is the width, and the difference between the first two columns restores the excess.
 \end{proof}
+
+\begin{lemma}[Height and tail after the inverse row operation]
+  \label{lem:levi_pencil_slice_target}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_slice_sum, BMSZ.Theory.LeviExtension.Effective.pencil_slice_source, BMSZ.Theory.LeviExtension.Effective.pencil_slice_target}
+  \leanok
+  For a target of the induced shape, deleting the first two pairs and adding the ordinary head correction gives the third collapsed column plus the correction size as the height. The remaining columns agree pointwise with the original tail.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Augmentation adds the sum of the two entries to the first column and preserves the tail. In the inverse diagram start from the tail after two deletions. Its leading height is the third collapsed column. The added pair has size the difference of the first two collapsed columns in the ordinary case. Finally deletion of the three leading target pairs recovers all columns after the first source column. These statements concern functions on all indices and allow an empty list.
+\end{proof}

@@ -1927,3 +1927,6 @@ import CombUnipotent.LeviExtension.PencilSliceLeft
 import CombUnipotent.LeviExtension.PencilSlicePositive
 import CombUnipotent.LeviExtension.PencilSliceNegative
 import CombUnipotent.LeviExtension.PencilSliceDimension
+import CombUnipotent.LeviExtension.PencilSliceSum
+import CombUnipotent.LeviExtension.PencilSliceSource
+import CombUnipotent.LeviExtension.PencilSliceTarget
