@@ -1787,3 +1787,7 @@ import CombUnipotent.LeviExtension.PencilFibreTest
 import CombUnipotent.LeviExtension.PencilFibreScaling
 import CombUnipotent.LeviExtension.PencilFibreImage
 import CombUnipotent.LeviExtension.PencilFibreRank
+import CombUnipotent.LeviExtension.PencilFibreProjection
+import CombUnipotent.LeviExtension.PencilFibreLift
+import CombUnipotent.LeviExtension.PencilFibreSplit
+import CombUnipotent.LeviExtension.PencilFibreSum
