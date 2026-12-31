@@ -1405,3 +1405,6 @@ import CombUnipotent.LeviExtension.CompactPencilFinite
 import CombUnipotent.LeviExtension.CompactPencilPoint
 import CombUnipotent.LeviExtension.CompactPencilOpen
 import CombUnipotent.LeviExtension.CompactPencilLift
+import CombUnipotent.LeviExtension.MarkedPencilPoint
+import CombUnipotent.LeviExtension.MarkedPencilTime
+import CombUnipotent.LeviExtension.MarkedPencilNontrivial
