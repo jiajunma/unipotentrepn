@@ -1,0 +1,55 @@
+{
+  "id": "CountingSerreCutoff",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/cutoff.md §Z1",
+  "statement": "The selected simple subspace in the Borel or admissible pair category is stable under all prescribed virtual tensors and central projections.",
+  "stmt_deps": [
+    "CountingClosedBound"
+  ],
+  "proof_deps": [
+    "AnnihilatorTensorSupport",
+    "JosephVermaTensor",
+    "RealPairLength",
+    "JosephExactProjection",
+    "CountingPairClasses"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§3–4. Arbitrary weight group Q from roots to full weights for the highest weight case. On the real side use Qι and the admissible finitely generated pair category of the given group with all components and covering kernels.",
+    "issue": 724,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/cutoff.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=24"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/cutoff.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "These arguments apply to both the highest weight and the\nfull pair categories of T2. The allowed finite tensors stay\nin the categories by W3 and T2, and a central projection\nis a summand. Thus the indicated class subspaces are stable\nunder every allowed tensor, including virtual sums, and\nevery generalized central projection. This is the support\nproperty needed for C-3.27 and for real pair cutoffs.",
+      "uses": [
+        "AnnihilatorTensorSupport",
+        "JosephVermaTensor",
+        "RealPairLength",
+        "JosephExactProjection",
+        "CountingPairClasses"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
