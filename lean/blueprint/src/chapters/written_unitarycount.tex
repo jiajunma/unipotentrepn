@@ -1,0 +1,867 @@
+\chapter{Counting simple unitary pairs and inserting the bad rows}
+\label{chap:written_unitarycount}
+% Paper entries: A-2.1 C-2.15 C-7.6 C-7.7
+
+Let $G$ be $\mathrm U(p,q)$ or its determinant
+cover in the prescribed genuine sector. Use
+$N=p+q$, bit $\delta$ and dual rows $c$ as in
+chapter 35, now without the common-parity hypothesis.
+We count isomorphism classes of simple
+$(\mathfrak{gl}_N,K)$-modules killed by the ideal
+$I_\lambda$ of (2.2), where $\lambda=\coprod_i
+\rho_{c_i}$. Keep the two compact factors with their
+actual sheet action throughout. At $N=0$ the indicated
+character of the finite kernel is the only possibility.
+
+\section{The hypotheses forced by an arbitrary simple}
+
+By \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AM4}{AM4} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#A6}{A6} a nonzero such simple has a
+nonzero coefficient on an alternating diagram of
+columns $c$. Here these columns are sorted.
+At a chain of length $d$ and generator sign $\sigma$
+the primitive matrix unit has stabilizer adjoint
+trace
+\[
+ T_d^\sigma=
+ \begin{cases}
+  -\sigma\displaystyle\sum_{l<d,\ l\ {\rm odd}}(m_l^+-m_l^-)
+                                                &d\ {\rm even},\\
+  \phantom{-}\sigma\displaystyle\sum_{l>d,\ l\ {\rm even}}(m_l^+-m_l^-)
+                                                &d\ {\rm odd}.
+ \end{cases}                                                 \tag{UC1}
+\]
+Here $m_l^\pm$ count generators. In fact maps from
+$(d,\sigma)$ to $(l,\tau)$ have possible powers
+$\max(0,l-d)\le j<l$, $(-1)^j=\sigma\tau$.
+Subtract their number from the reverse number
+for each other chain, including the cancelling
+self terms. Even minima cancel and for odd minima
+the excess is given by the two starting parities.
+This gives (UC1). By the half-trace argument
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#RT2a}{RT2a} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#RT3a}{RT3a} the primitive action has that half
+trace. The determinant on the chain contributes $d$
+times the generator weight. After dividing by
+$z^\delta$ a primitive determinant exponent must
+therefore be $(T_d^\sigma-\delta d)/2$, integral
+at every nonempty block.
+
+To spell out \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#UJ1}{UJ1} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#UJ2}{UJ2}, put $m_l=m_l^++m_l^-$
+and work modulo two with
+\[
+  u_j=\sum_{l\le j,\ l\ {\rm odd}}m_l,\qquad
+  v_j=\delta+\sum_{l>j,\ l\ {\rm even}}m_l .
+\]
+At each jump $m_d>0$ the integral test gives
+$u_d=0$ for even $d$ and $v_d=0$ for odd $d$.
+Start with $u_0=0$. Between consecutive checkpoints
+$j<d$ the constant run from column $j+1$ to $d$ has
+parity defect $c_{j+1}+N+\delta=u_j+v_j$.
+If its length is odd, the opposite components
+vanish at the two endpoints and the component
+tested at $d$ did not change there. Thus this
+run is good. Every bad height occurs in pairs,
+and we have the unique multiset decomposition
+\[
+    c=g\sqcup b\sqcup b,\qquad t=\sum_i b_i,\qquad
+    g_i\equiv N+\delta,\quad b_i\equiv N+\delta+1\pmod2 .
+                                                               \tag{UC2}
+\]
+A row of index $i$ loses $2\#\{j:b_j\ge i\}$
+letters on deleting the bad columns. Each two
+letters contain both signs, and tied lengths
+before deletion have equal lengths in the two
+summands since both lists of lengths are
+nonincreasing. Hence $p,q\ge t$ and the residual
+diagram belongs to
+$\mathcal D=\operatorname{Diag}(g;p-t,q-t)$, the generator
+diagrams of those columns and that signature.
+This is the pair implication of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#UJ3p}{UJ3p}. It also
+excludes odd $N$ in the genuine sector since all
+odd columns would be paired.
+
+The main point is to prove the upper bound
+$|\mathcal D|$ for simple classes. The orbit test
+alone does not count them. Several signed points
+can belong to one class.
+
+\section{An injection into simple Weyl modules}
+
+For this upper bound reorder the list with the
+good heights first, decreasing weakly within
+each parity. Call this new list $d_1,\ldots,d_s$
+and put $n_i=\sum_{j>i}d_j$. Take $V_i$ of
+dimension $n_i$ with $V_0=P_+\oplus P_-$ of
+dimensions $(p,q)$ and $V_s=0$. Use the Weyl
+algebra $\mathcal W$ on the arrows
+$X_i:V_i\to V_{i-1}$, with derivative matrices
+$Y_i$ in the reverse direction by trace. Call
+the position space $E$ and the internal matrix
+group $L=\prod_{0<i<s}\mathrm{GL}(V_i)$. The
+symmetrized infinitesimal operator is
+$\mu(A)=v(A)-\operatorname{tr}_E(A)/2$ where
+$v(A)f(x)=df_x(-Ax)$. Put
+\[
+       Q=\mathcal W/\mathcal W\mu(\mathfrak l),\qquad
+       D=Q^L .
+\]
+Invariants lift by compact averaging and commute
+with $\mu(\mathfrak l)$, giving right multiplication
+on $Q$ and an algebra structure on $D$.
+
+We verify the needed part of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AQ2}{AQ2}, \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AQ3}{AQ3} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#UR1}{UR1}
+for this order. For $0<i<s$ choose a nonzero maximal
+minor $p_i$ of the composite down to $V_0$. The
+first $n_i$ rows work on nested coordinate inclusions.
+Under pullback its internal weight is $\det h_i$.
+In the rational function field adjoin a unit $w$ by
+\[
+                    w^2=\prod_i p_i^{n_{i+1}-n_{i-1}} .
+\]
+The algebra is free on $1,w$ even if this polynomial
+splits. Extend derivatives by logarithmic
+differentiation. They commute since their commutator
+kills the field and hence the unit root. The trace
+on the arrows at $i$ is $(n_{i+1}-n_{i-1})
+\operatorname{tr}$, so $\mu(\mathfrak l)$ kills
+$w$. This proves $[1]\ne0$. On each arrow put
+$z=\partial$ and $d=-x$ in (UT1). The incoming
+right action and the next left action commute and
+their sum kills $[1]$. Moving words across $[1]$
+therefore uses exactly the antipode of (UT2).
+This gives the scalar character $\lambda$ at
+the outside, in any order. For the last arrow
+use the empty rectangle.
+
+In the symbols the relation at each internal
+vertex gives $Y_iX_i=X_{i+1}Y_{i+1}$. Polynomial
+invariants are spanned by products of paths from
+the outside to itself and traces of internal
+cycles, by contracting every internal index as
+in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AH2i}{AH2i}. Replace every return towards the
+outside followed by a step back inside by the
+deeper excursion given by that relation. The
+sum of visited depths increases at each replacement
+with bounded path length. A closed internal trip
+vanishes by rotating its trace and repeating until
+it meets the zero arrow. An outside trip of length
+$2j$ reduces to
+$X_1\cdots X_jY_j\cdots Y_1=(X_1Y_1)^j$ by
+applying the same replacements to $j$ short trips.
+Invariants lift at each filtered degree. Thus
+the outside letters generate $D$ by subtraction
+of leading terms. Their kernel is proper over
+$\lambda$, hence contained in $I_\lambda$ by
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Z1}{Z1}. It follows that every pair $M$ being counted
+is a $D$-module.
+
+Apply \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AQ4}{AQ4} to $Q\otimes_D M$. The original $L$
+action is conjugation on representatives in $Q$,
+the compact action also uses $M$. Averaging on
+$Q$ is right $D$-linear, so the original
+$L$-invariants are precisely $[1]\otimes M\simeq M$.
+The actions have differential $\mu$, by the
+defining left ideal and the balancing on $M$.
+Every Weyl submodule is group stable. On each
+finite rational span this follows from Lie
+stability by the elementary curves and diagonal
+tori. For a determinant cover lift the curves
+and square the torus parameter to obtain the
+roots. Any remaining deck elements have fixed
+scalar actions. This also shows that $M$ is
+simple for the Lie algebra alone. A proper
+Weyl submodule has zero original invariants
+since $M$ is simple and generates. The sum of
+all proper submodules still has zero invariants
+by averaging each finite sum. The quotient
+$W$ is ordinary simple and $W^L=M$. Recovering
+these original invariants proves injectivity
+on isomorphism classes.
+
+On each positive-dimensional vertex take the
+determinant root, using the product of the two
+outside roots for the original compact cover.
+Twist by root exponents $n_1$ at each outside
+block and $n_{i+1}-n_{i-1}$ at an internal
+vertex. This adds the half trace and gives
+the actual vector field $v$ as differential,
+called strong equivariance. Its deck bits are
+\[
+       e_0=n_1+\delta\quad\hbox{on both signs},\qquad
+       e_i=d_i+d_{i+1}\pmod2\quad(0<i<s).                     \tag{UC3}
+\]
+Twists can be removed uniquely. At a missing
+vertex retain the fixed scalar if needed.
+Exchanging a summand of positions with its
+derivatives, $x\mapsto\partial',\
+\partial\mapsto-x'$, adds the trace in the
+pullback operators. Twist by the inverse
+determinant of that position summand as in
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#X7c}{X7c}. This preserves the bits and transports
+the symmetrized operators exactly.
+
+\section{Both open tests on the ordered chain}
+
+We prove that the position support meets the
+open where every $X_i$ is injective, and that
+after total exchange the support meets the open
+where every $Y_i$ is surjective. These are
+separate tests. Here support refers to localization
+in the indicated commuting positions. For an
+ordinary simple Weyl module a nonzero vector
+generates, and killing it by localization kills
+all its derivatives there. Its position annihilator
+therefore cuts out the support. This support is
+irreducible. Otherwise a power of a product of
+the two proper closed-set ideals kills the generator.
+Apply the power of one ideal to give a nonzero
+vector supported in the other closed set, a
+contradiction. In particular local nilpotence
+of a minor on every vector is equivalent to its
+vanishing on the support. Localization to a
+nonempty principal open of the support is
+injective by simplicity (\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#DL1}{DL1}).
+
+The split position orbits are finite by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#X1}{X1}.
+Recall the elimination. Split each internal
+space into lifts of its image $F_i$ under the
+composite to $V_0$ and its kernel. Choose the
+lifts compatibly from the deepest space towards
+the outside, extending bases of the nested images.
+What remains is a chain with zero outside, split
+by the same procedure starting at the next vertex.
+The resulting summands away from $V_0$ are intervals
+$[i,j]$ with identity arrows on one-dimensional
+slots. For the outside flag in $P_+\oplus P_-$,
+refine to a complete flag. At the first line a
+vector is either in a single sign or has one
+nonzero component in each. In the first case
+factor out that line and continue. In the second,
+mark the first later space containing both
+components, allowing the final whole space.
+Between the two stages project along their
+two-dimensional sum and straighten the lifts by
+adding multiples of the two components in the
+respective sign spaces. More explicitly, modulo
+the first line the ambiguity of a lift is a
+single functional on the projected intermediate
+space with values in the one remaining line.
+Extend that functional to the full complement
+and write it as the sum of its restrictions to
+the two signs. The two corresponding shears
+remove the ambiguity. From the marked stage on
+both components are already present. Delete
+these two steps and continue on the complement.
+This gives finitely many flag forms.
+
+At a dense orbit point any stabilizing torus
+scaling $r_i$ lines at each vertex must satisfy
+$\sum r_i e_i=0$ modulo two, counting both
+outside signs. Indeed use the kernel of the
+normal coordinates before taking the fibre as
+in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#DL2}{DL2} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#DL3}{DL3}. In coordinates $(u,t)$ along
+and across the orbit the normal kernel $J$ is
+killed by all $t_i$ and the free normal derivatives
+recover the localization. For a stabilizer vector
+field its tangential value vanishes and commuting
+$t_i$ past $\partial_{t_i}$ gives the trace on
+the normal space for the fibre action. This trace
+is integral on a matrix torus. Pull back along
+the square of the parameter and lift by the
+roots $z^{r_i}$. Its weights are even, so $z=-1$
+acts trivially, proving the assertion of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#UR2}{UR2}.
+
+Apply it to each unused interval at a dense point.
+Then $\sum_{a=i}^j e_a=d_i+d_{j+1}=0\bmod2$,
+hence $d_i\ge d_{j+1}$ by the chosen order.
+Set $F_0=V_0$, $F_s=0$,
+$\eta_i=\dim F_{i-1}-\dim F_i$. Counting the
+unused slots gives
+\[
+ \eta-d=\sum_{[i,j]}({\bf e}_i-{\bf e}_{j+1}),\qquad
+ \sum\eta_i^2-\sum d_i^2=
+        2\sum_{[i,j]}(d_i-d_{j+1})+\|\eta-d\|^2 .           \tag{UC4}
+\]
+The first nonempty start contributes a strictly
+positive coordinate. Thus any unused interval
+makes (UC4) strictly positive.
+
+Here are the details of the opposite inequality
+from \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#UR3}{UR3} through \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#UR6}{UR6}. Enlarge the orbit of this
+point $x$ to $S$ under $\mathrm{GL}(V_0)\times L$
+and work in an orbit chart through $x$ of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#X2}{X2}.
+The support lies in $\overline S$. More explicitly,
+the smaller dense orbit lies in $S$, so after
+removing the boundary the support lies in $S$
+on the chart. We use no group action of the
+unsplit outside group on $W$. Its symmetrized
+Lie letters preserve the filtration by normal
+order since they preserve the ideal of $S$.
+Every vector has finite order by the position
+support test. At the first order $m$ meeting $M$
+nontrivially, Lie simplicity embeds all of $M$
+in that layer. The layer is
+$\operatorname{Sym}^m\mathcal N\otimes J$, with
+$\mathcal N$ the normal bundle of $S$. Indeed
+the monomials in normal derivatives applied to
+$J$ have this transformation law modulo smaller
+orders. Commuting normal functions through them
+recovers their coefficients times signed factorials.
+
+For a stabilizer letter $A$ the local action of
+$\mu(A)$ on this layer is
+\[
+ d\operatorname{Sym}^m(A|_{\mathcal N})+
+       \left(\operatorname{tr}_{\mathcal N}A
+                  -\tfrac12\operatorname{tr}_E A\right)1 .  \tag{UC5}
+\]
+This holds as a multiplication rule for a regular
+field of stabilizer letters with all coefficients
+placed on the left. The tangential value cancels
+identically on the chart. For a normal coefficient
+$b_j\partial_{t_j}$ one obtains $-\partial_{t_j}b_j$
+on $J$ and a further
+$-\sum_j(\partial_{t_i}b_j)\partial_{t_j}$
+on each derivative slot $i$ by commutation.
+The normal linearization is the negative of the
+position action. This proves (UC5) even if $J$
+has smaller support.
+
+Let $r=\sum_{i<j}\eta_i\eta_j$. Take the opposite
+unipotent chart of the flag, of dimension $r$,
+with polynomial frame $g(z)$ and polynomial inverse.
+A transporter of $x$ on the orbit chart can be
+chosen with this outside component. Indeed every
+element preserving the flag lifts to the stabilizer
+by its restrictions to $F_i$ and the identity on
+unused intervals. Correct any transporter by this
+lift. For $A$ in the outside parabolic use the
+lifted letter and conjugate by the transporter.
+Its internal part kills $M$ with coefficients
+on the left. In the transported normal frame (UC5)
+is therefore a constant matrix $C_A$ for the
+outside letter $\operatorname{Ad}g(z)A$ on $M$.
+
+To count words of length at most $a$, first treat
+$z$ as indeterminates. Conjugate a word by
+$g(z)^{-1}$ and put the parabolic letters first
+in PBW order. Conjugate back, expanding the
+opposite letters again in an ordered opposite
+basis, possible since $g(z)$ normalizes that
+subalgebra. Scalar coefficients have degree at
+most $C a$ by the two polynomial conjugations.
+Expand into constant words before evaluating
+$z$ at the flag coordinates and applying each
+coefficient after its word. For a leftmost
+changed parabolic letter use $C_A$ on the image
+of each constant right subword, which is in $M$.
+Commute that matrix with the remaining scalar
+coefficients and repeat. Thus all images in the
+layer are spanned by boundedly many matrix
+directions times scalar monomials of degree
+$\le C a$ in $r$ variables times opposite PBW
+monomials of degree $\le a$ in $r$ letters.
+There is no differentiation of the moving frame.
+The injection gives a word image bound
+$O((1+a)^{2r})$ on $M$.
+
+The central lower bound \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#A4d}{A4d} has exponent
+$N^2-\sum d_i^2$ and $2r=N^2-\sum\eta_i^2$.
+This excludes the strict increase in (UC4).
+All arrows are injective at the dense point.
+Now exchange all arrows and use the dual vertex
+spaces by transposition. The matrix changes become
+inverse transposes and roots are inverted, preserving
+the bits. The symmetrized internal operators still
+kill $M$, and negative transpose at the outside
+preserves word length and simplicity. The argument
+just given thus proves the reverse surjectivity
+test as well.
+
+\section{Removing a split vertex}
+
+We recall the rectangular inequality used in the
+next two steps. For one matrix $X:R\to V$ with
+ordinary strong action of $\mathrm{GL}(R)$, trivial
+on any coefficient algebra, let $k,l$ be the maximal
+position and reverse ranks of an ordinary simple.
+Then
+\[
+                           k+l\le\dim V.                     \tag{UC6}
+\]
+To see the direction of the bound, assume
+$k\ge a,l\ge b$ with $a+b=\dim V$. Choose a
+splitting $V=P\oplus Q'$ of these dimensions
+such that $A=\operatorname{pr}_P X$ can be onto
+and $D=Y|_{Q'}$ can be injective. Both are
+nonempty open conditions on the splitting since
+one can use two separate rank witnesses. Exchange
+only the $Q'$ rows as in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#MR2}{MR2}. The two witnessing
+minors are now commuting positions, each still
+acting without local nilpotence. The mixed support
+is irreducible, so the two opens intersect.
+
+In an $A$ pivot frame $Ag=(1,0)$ write
+$D=g(C,Z)^t$ in block-column notation, where
+$C=AD$. At maximal rank of $C$ use a fixed pivot
+and the complementary Schur block as normal
+coordinates. Over a fixed product the remaining
+injection condition is that $Z|_{\ker C}$ be
+injective. The stabilizer with $A$ fixed acts
+by $Z\mapsto LZ+HC$, transitive on this open by
+matching the frame on $\ker C$ and then correcting
+the other columns by $H$. The stabilizer of a
+frame is connected by its block equations. The
+product coordinates are fixed, so the normal
+trace on that stabilizer vanishes. Hence the
+normal kernel is pulled back from the product
+coordinates with trivial vertical derivatives
+by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#DL3}{DL3} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#MR3}{MR3}. Extend through the missing
+injection minor using all polynomials in $Z$.
+This is the actual simple localization at the
+$A,C$ pivots by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#MR4}{MR4}. Indeed in this product
+the normal derivatives are free, and recovering
+highest polynomial coefficients by derivatives
+reduces submodules to those of the base.
+Simplicity on the injection chart forces that
+base simple by restriction with a pivot section.
+Two simple extensions agreeing on the chart
+coincide by clearing a denominator. In this
+extension the lower right block of the original
+$Xg$ is $\pm\partial_Z^t$, its first block row
+is $(1,0)$, and the remaining derivatives
+preserve $Z$-degree. All $(a+1)$-minors therefore
+act locally nilpotently, also on the injected
+original module. This proves $k\le a$. Exchanging
+the rectangle gives $l\le b$, hence (UC6) by
+taking $a=k$ whenever $k+l\ge\dim V$.
+
+Assume the two outside bits in (UC3) are zero.
+Let $a_\epsilon,l_\epsilon$ be the two ranks of
+the $\epsilon$ block of the first arrow and its
+reverse. Use (UC6) on its transpose with the
+outside change of basis and all other letters
+as coefficients. Then $a_\epsilon+l_\epsilon
+\le n_1$. Each of the two rank sums over signs
+is at least $n_1$ by the two open tests, so
+\[
+           a_++a_-=n_1,\qquad l_\epsilon=a_{-\epsilon}.
+                                                               \tag{UC7}
+\]
+The first arrow at maximum ranks is an injection
+with image the direct sum of the two projections
+$U_\epsilon\subset P_\epsilon$ of dimensions
+$a_\epsilon$. This is one orbit.
+
+Here and below passage to the fibre means taking
+the kernel of the normal coordinates, then its
+fibre in an orbit frame. For this orbit identify
+$V_1=U_+\oplus U_-$. The stabilizer acts by
+upper block matrices on $P_\epsilon=
+U_\epsilon\oplus C_\epsilon$, with the same two
+$U_\epsilon$ actions on $V_1$. The normal space
+is $\bigoplus_\epsilon\operatorname{Hom}
+(U_{-\epsilon},C_\epsilon)$ by differentiating the
+two rank equations. Divide the fibre action by
+the determinant of this normal space to cancel
+the trace in the commuting rule of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#DL3}{DL3}. Then
+the remaining arrows have their strong action.
+The complement and shear blocks act trivially
+by their zero differential and connectedness.
+The two new outside determinant roots multiply
+to the root on $V_1$, giving bit $e_1$ on each.
+The product kernel acts trivially. This also
+describes how to restore all the actions from
+these data.
+
+The resulting tail is ordinary simple and
+determines the original simple for fixed ranks.
+For precision, on a rank chart the normal
+derivatives are freely generated over the kernel.
+Transport the latter by a frame, using the
+stabilizer action to identify two choices.
+The differential of transport gives the
+tangential derivatives, since orbit fields
+span the tangent space. Thus submodules of the
+coefficient fibre stable under the stabilizer
+give submodules on the open and every isomorphism
+of such fibres gives an isomorphism there.
+All Weyl submodules of the fibre are stable by
+the strong derivative and fixed deck action.
+The module on this open recovers a unique
+simple by intersection after clearing denominators
+as in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#DL1}{DL1} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#DL3}{DL3}. This proves the recovery
+claim of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#UD2}{UD2}.
+
+Both tail tests survive. A stable list of minors
+in the remaining positions, or in their derivatives,
+commutes with the chosen base and normal derivatives.
+In a frame it changes by an invertible matrix of
+regular coefficients. For a finite commuting
+list, local nilpotence of every member implies
+joint vanishing above some total degree on each
+vector by the pigeonhole principle. Thus the
+test passes both ways in the frame. For joint
+position conditions the localized support is
+obtained from the transported kernel. A nonzero
+localization has a nonzero vector of smallest
+normal order, killed by the normal functions.
+Localization commutes with their common kernel.
+After the frame change its position support is
+the product with the remaining support, by
+extending the equations of a cyclic generator.
+These are the two assertions of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#UD1}{UD1} used below.
+
+\section{Comparing two successive drops}
+
+Suppose two heights can be removed with zero
+outside bits. Write $a'_\epsilon$ for the two
+dimensions after the second removal. Set
+\[
+     f_1^\epsilon=p_\epsilon-a_\epsilon,\qquad
+     f_2^\epsilon=a_\epsilon-a'_\epsilon,\qquad
+     (p_+,p_-)=(p,q).
+\]
+We claim
+\[
+                    0\le f_2^\epsilon\le f_1^{-\epsilon}.   \tag{UC8}
+\]
+By the position transport just proved, at a
+dense position both $X_1$ and $X_1X_2$ have
+split images with the indicated dimensions.
+This gives nonnegativity. Now take the fibres
+in the other order as in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#UD3}{UD3}. Fix the second
+injection with $D_2=\operatorname{im}X_2$ and
+$V_1=D_2\oplus R$, $\dim R=r=d_2$. This is
+an open orbit with zero normal. Write
+$X_1=(J,C)$ on this decomposition. In this
+fibre the reverse first arrow still has its
+full test by the preceding commuting-minor rule.
+Projection to $R$ gives rank $r$ for the dual
+of $C$, which commutes with $J$. Next fix $J$
+on its split injection orbit with images
+$D_\epsilon\subset P_\epsilon$ of dimensions
+$a'_\epsilon$. Take the normal correction there.
+The same rank $r$ survives and, writing
+$P_\epsilon=D_\epsilon\oplus\bar P_\epsilon$,
+the projections $Z_\epsilon:R\to\bar P_\epsilon$
+of $C$ have ranks $f_2^\epsilon$ with stacked
+matrix injective. This follows from the split
+images just computed. The case $V_2=0$ uses
+the unique empty $J$.
+
+The upper off-diagonal matrices $H:R\to D_2$
+of the first stabilizer act on $C$ by
+$C\mapsto C-JH$. They fix the whole $J$ base.
+Thus the derivatives in all coordinates $S$
+from $R$ to $D_+\oplus D_-$ act locally nilpotently
+on this fibre, by the polynomial additive action.
+It is $\mathbf C[S]\otimes T_0$ with $T_0$ the
+kernel of these derivatives. Indeed subtract
+$S_i^a\partial_{S_i}^a v/a!$ at the largest surviving
+order $a$, and repeat for every variable. The same
+highest-derivative test gives independence.
+Consequently $T_0$ is ordinary simple with remaining
+matrices $Z_\epsilon$ and the later arrows. The
+outside groups of $\bar P_\epsilon$ and the group
+of $R$ act strongly there with zero bits. They
+fix the later arrows. Any full dual minor involving
+an $S$ derivative lowers $S$-degree. Therefore the
+stacked dual of $Z$ on $T_0$ still attains rank
+$r$ by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#UD4}{UD4}.
+
+We give a rectangular proof of the final inequality.
+Put $k_\epsilon=f_2^\epsilon$. Then $k_++k_-=r$.
+The dense orbit on $Z$ is open in the product of
+the two individual rank-$k_\epsilon$ loci. The
+additional condition is injectivity of the stack.
+It makes the two kernels complementary, so one
+change of basis on $R$ and the two outside bases
+suffice for transitivity. Its stabilizer is connected,
+being the invertible locus in the linear space of
+intertwining triples. Its normal bundle is the sum
+of the two normal bundles restricted to this open.
+The later Weyl algebra acts as coefficients.
+
+For each individual rectangle take the ordinary
+strong Weyl simple $L_\epsilon$ on its rank orbit
+by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#X5}{X5}. Recall that this construction uses the
+normal determinant generated by constant exterior
+vectors, with the relations equating orbit fields
+to their action on sections. On the rank chart,
+commuting the normal coordinates cancels the
+normal trace and leaves just ordinary tangent
+derivatives on the frame. The local module has
+free normal derivatives. It is simple by extracting
+their leading coefficients and differentiating
+polynomials after clearing denominators. Thus
+one simple factor of the finite-length construction
+in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#X3}{X3} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#X5}{X5} has precisely that local module.
+
+On the common open the normal kernel of $T_0$ is
+the same product determinant line tensored with
+a nonzero coefficient space $T$. Indeed after
+removing the determinant the stabilizer has
+zero derivative on $T$, hence acts trivially
+by connectedness. The orbit fields and free
+normal derivatives now identify the two local
+modules, on a common principal chart,
+\[
+                       T_0\quad\hbox{and}\quad
+                       L_+\otimes L_-\otimes T .
+\]
+All three simple modules on the two sides inject
+under the relevant localizations. For the tensor
+on the right this follows first by separate pivot
+localization and tensoring over the field. The
+additional injection minor is a nonzero function
+on the product rank chart, so it is injective on
+the ordinary polynomial line there, and then on
+all finite normal orders by taking the highest
+order. Thus the two global images in the common
+localization intersect nontrivially by multiplying
+a nonzero element of the first by a power of a
+denominator. Simplicity of $T_0$ gives an embedding
+into the right side. This requires no assertion
+that the tensor with $T$ is simple.
+
+On $L_\epsilon$ use (UC6) twice, once for its
+own domain group and once for its target after
+transposition. If $l_\epsilon'$ is its dual rank,
+\[
+ l_\epsilon'\le \min(\dim\bar P_\epsilon,r)-k_\epsilon .
+\]
+The same upper bounds apply on the embedded
+module by local nilpotence of the larger minors.
+Since the combined dual attains $r$,
+\[
+   r\le l_+'+l_-'\le
+       (r-k_+)+(r-k_-)=r .
+\]
+Thus $l_\epsilon'=r-k_\epsilon=k_{-\epsilon}$,
+and $k_{-\epsilon}\le\dim\bar P_\epsilon-k_\epsilon
+=p_\epsilon-a_\epsilon$. This proves (UC8),
+including a zero endpoint. This is the two-rectangle comparison
+of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#UG2}{UG2}.
+
+\section{The residual even number of bad heights}
+
+As long as the outside bits are zero, apply the
+split step and write $f_i^\pm$ for its successive
+drops. Stop after $m$ such steps. By (UC8)
+\[
+      h_i^\sigma=f_i^{\,(-1)^{i-1}\sigma}
+          \quad(1\le i\le m)
+\]
+is weakly decreasing for each $\sigma$. Set
+$h_{m+1}^\sigma=0$. Use $h_i^\sigma-h_{i+1}^\sigma$
+generators of length $i$ and sign $\sigma$.
+Their $i$th positions counted across all surviving
+rows give exactly the $i$th drops. This constructs
+a diagram with columns $d_1,\ldots,d_m$ whose
+signature is the total drop. It recovers all the
+dimensions and hence determines the starting
+module given the ending one. In particular a
+chain with all bits zero is bounded by this
+diagram count, since at zero the scalar module
+is unique.
+
+For the order in (UC2), formula (UC3) permits
+exactly the good prefix followed, if $b$ is
+nonempty, by outside bits one and all remaining
+internal bits zero. In this last case take the
+paired list $(b_1,b_1,\ldots,b_l,b_l)$ of
+total $2t$, with outside spaces $P,Q'$ and
+next space $V$ of dimension $2t-b_1$.
+Exchange just the first-arrow component with
+target $Q'$, obtaining positions
+\[
+             Q'\xrightarrow{D} V\xrightarrow{A}P
+\]
+along with the tail into $V$. This is the
+calculation of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#UE2}{UE2}. The positions still have
+finitely many orbits. At fixed rank $D$ is
+specified up to changes at $Q'$ by its image.
+Use the quotient map from $V$ by that image to
+reduce to the split orientation above. The tail
+injections still occur at the dense orbit by
+the unchanged minors, so they identify the
+internal spaces with a decreasing flag on $V$.
+The torus test of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#UR2}{UR2} forbids a line of
+cokernel of $A$ or kernel of $D$ by scaling
+that line only. Thus $A$ is onto and $D$ injective.
+In fact
+\[
+                    V=\ker A\oplus\operatorname{im}D.        \tag{UC9}
+\]
+If a nonzero $w$ belongs to the intersection,
+take the last flag space containing it. A
+projection onto its line killing the next
+space preserves the flag and $\operatorname{im}D$.
+Scaling this summand lifts to a one-line scaling
+on $Q'$ with identity on $P$. The internal
+bits vanish, contradicting the two outside bits.
+If the sum $B$ is proper, take the last flag
+space $F$ not contained in $B$ and $w\in F\setminus B$.
+There is a projection onto $\mathbf Cw$ killing
+$B$, by extending a basis of $B$ together with $w$.
+This kills the next flag space, so the projection
+again preserves the flag. The scaling now acts
+on one line in $P$ and trivially on $Q'$, the
+same contradiction. This proves (UC9) also when
+one outside block was allowed to be zero.
+In particular $AD$ is an isomorphism and both
+outside dimensions must equal $t$.
+
+On the open of invertible $AD$ take just $A,D$
+as positions and the later arrows as coefficients.
+There is one orbit by the splitting (UC9) and
+its normal is zero. In the order $\operatorname{im}D,
+\ker A$ the stabilizer on $P,Q',V$ is
+$(h,h,h\oplus k)$ with blocks of dimensions
+$t,t-b_1$. Lift $h$ using the same root in its
+two occurrences. The two odd signs then cancel,
+and every other lift is determined by their
+ratio. The fibre is an ordinary strong simple
+on the tail with all bits zero. Both tests on
+the later arrows survive by the commuting rule.
+It recovers the original module by the same
+transport and inverse exchange. The remaining
+column list is
+$(b_1,b_2,b_2,\ldots,b_l,b_l)$, with signature
+$(t,t-b_1)$. Every positive row length is odd
+since a height can drop only after an odd
+number of columns. There are $b_1$ rows and
+the signature difference is $b_1$. Thus all
+generator signs must be positive. The all-zero
+bit bound gives at most one such tail.
+
+The prefix diagram has signature $(p-t,q-t)$
+and determines the starting simple. If there
+are no bad heights, use the unique zero terminal
+module. If there are no good heights, use the
+empty prefix. We have obtained the bound
+\[
+          \#\{\hbox{simple pair classes at }I_\lambda
+                 \hbox{ in the stated sector}\}
+                       \le |\mathcal D| .                    \tag{UC10}
+\]
+This proves \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#UG3}{UG3} with (UC8) as the adjacent
+comparison. The diagram used for
+the injection records dimensions of successive
+fibres. It has not been identified with an
+orbit in the original associated cycle.
+
+\section{Scalar insertion and the lower bound}
+
+Begin with the actual unitary model of chapter 35
+for each $E\in\mathcal D$. Insert the individual
+$b_j$ one at a time, in reverse order. At an
+insertion of size $a=b_j$ enlarge by $a$ hyperbolic
+planes and take normalized induction at the
+stabilizer of their isotropic $a$-plane. Use only
+the trivial character of the $\mathrm{GL}_a(\mathbf C)$
+block. In the covered case use
+\[
+          z=z_0\det h/|\det h|,\qquad z_0^2=\det g_0
+\]
+with residual matrix $g_0$ and linear block $h$.
+Its square is the product of the three matrix
+determinants since the opposite block is
+$h^{-\dagger}$. The deck operator is the original
+residual sign also when the middle space is empty.
+The normalized compact integral in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#LR3}{LR3} is
+positive and invariant. In $kg=pk'$ the change
+of compact flag has tangent determinant equal to
+the radical modulus at $p$, cancelling the two
+half factors. Compact projection gives precisely
+the induced pair as at (UT7). Its infinitesimal
+character adjoins two copies of $\rho_a$ by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AI6}{AI6}.
+Indeed the two trivial factors have that parameter,
+the opposite string is a reversed negative, and
+the Levi projection shift is cancelled by the
+half modulus.
+
+We recall why the ranks for one such insertion
+are exactly the ones in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AI5}{AI5}. In the symbol family
+of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AI2}{AI2} the two scalar primary values are $s,-s$
+with multiplicities $a$ and the residual part has
+primary value zero. For any $j$ select the largest
+$j$ columns of the merged list, respecting the
+order in each primary list. The product of the
+corresponding $j$ factors $X-\beta s$ with
+$\beta=1,-1,0$ has rank bounded by the sum of the
+unselected columns. On each primary the other
+factors are invertible. Its upper minors therefore
+vanish on the closure on each reduced input
+layer. At zero these are precisely the upper power
+equations. The two-parameter filtration comparison
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#C6}{C6} and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#C7}{C7} gives the support bound on the actual
+induced pair.
+
+At a top point, insert two letters on the $a$
+longest chains, padding with length zero if
+necessary. For the inverse calculation write
+$u_i$ for a residual row length and
+$\epsilon_i=1$ for $i\le a$, zero otherwise.
+On the $i$th row take multiplication by $T$ on
+\[
+              \mathbf C[s,T]\big/
+                  \big(T^{u_i}(T^2-s^2)^{\epsilon_i}\big).
+\]
+Use the generator sign and alternating grading.
+At $s\ne0$ the zero primary keeps that sign
+because its projector is even. At $s=0$ we have
+the required longer chain. Ties in the resulting
+length force ties in each summand. Thus the
+shortening is intrinsic. Conversely every
+permitted choice of tied rows for lengthening
+and of signs for the rows created from zero
+gives such a path.
+
+For the rank comparison use the top lower minors
+on this path. The split power bases of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Y2}{Y2} make
+the special equations a quotient of the reduced
+orbit ring locally, and the translated paths meet
+every point, so it is the whole orbit ring there.
+Take the finite lattice of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AI4}{AI4} for a reduced
+input layer. Its central quotient is locally free
+by translation on this orbit. Lifting a local
+basis gives generators at the path origin by
+Nakayama. Every relation is divisible by $s$,
+and $s$ is regular on the lattice, so the kernel
+of the presentation is zero by Nakayama again.
+Hence the rank is the rank on the generic path,
+which is the residual rank times the two scalar
+ranks one. Summing the layers by the filtration
+comparison proves the asserted rule, including
+rank zero when the residual diagram is absent.
+In particular each insertion with a positive
+incoming rank gives some positive outgoing rank.
+This verifies the test used for (UT12) as well.
+
+After all insertions a final row $i$ has acquired
+$2\#\{j:b_j\ge i\}$ letters. At every removal
+a tie in the longer list forces equality in
+both summands. Thus each final signed diagram
+has a unique sequence of predecessors, up to
+permutations of identical rows. No multiplicity
+from ordering such rows is present in the rank
+calculation. The resulting induction for $E$
+has rank one precisely on the signed extensions
+of $E$, and those sets are disjoint and nonempty
+for different $E$.
+
+The resulting pair has finite length and all its
+simple factors have ideal $I_\lambda$ by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#A3}{A3} and
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#A6}{A6}. Each contributes some positive rank on the
+top. Selecting one factor per induction therefore
+gives $|\mathcal D|$ distinct classes. Bound
+(UC10) forces exhaustion and leaves no second
+distinct factor within any one induction.
+A repetition would give rank at least two at
+some orbit by additivity. Hence each induction
+is simple and has the required positive form.
+The zero set of diagrams gives no simple by
+(UC10). This completes both unitary rows at
+the level required in (U1), including compact
+signatures and both empty residual sectors.
