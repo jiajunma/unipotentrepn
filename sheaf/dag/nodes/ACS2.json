@@ -1,0 +1,53 @@
+{
+  "id": "ACS2",
+  "kind": "statement",
+  "source": "AC companion specialization.md#s2-specialization-in-one-parameter, S2",
+  "statement": "The support of a specialized lattice is the closed fibre of the closure of its generic support. Specialization is independent of lattice and additive, with the kernel correction for an unsaturated first reduction.",
+  "stmt_deps": [
+    "ACReesSpecialization"
+  ],
+  "proof_deps": [
+    "ACFA2",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "scope": "Finite modules over finite type complex algebras, with rational actions of the indicated algebraic groups. Retain components.",
+    "issue": 336,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/specialization.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/specialization.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $P^\\times$ be a finite equivariant $R[s,s^{-1}]$-module, $s$ fixed by $K$. A lattice is a finite equivariant $R[s]$-submodule $P$ which becomes $P^\\times$ on inverting $s$. Take the $R[s]$-span of the finite-dimensional $K$-span of any finite set of generators. Multiplication by $s$ is injective. Its special support is **exactly**\n$$\n\\overline{\\operatorname{Supp} P^\\times}\\cap\\{s=0\\}.\n$$\nThe annihilator of $P$ is the contraction of the localized one by injectivity. The vanishing set of this contraction is the closure, by localizing the radical or applying the Nullstellensatz with an inverse variable. At a point over zero Nakayama gives the assertion for $P/sP$.",
+      "uses": [
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Suppose this special support lies in $D$. The class $\\partial_s[P^\\times]=[P/sP]\\in G(D)$ is independent of the lattice and additive. Here is the full torsion calculation. For a finite module $T$ supported over $s=0$ define\n$$\n\\chi_s(T)=[T/sT]-[T[s]],\\qquad T[s]=\\ker(s:T\\to T).\n$$\nAssume its support at zero is in $D$. The kernel and cokernel sequence gives additivity. A power of $s$ kills $T$, so the filtration by powers of $s$ gives $\\chi_s(T)=0$, since the two terms agree for a factor killed by $s$. For two nested lattices the quotient is such a $T$. Its special support lies in that of the larger lattice. Apply the kernel and cokernel sequence again. For arbitrary lattices compare both with their sum. In a short exact sequence over $s\\ne0$ intersect a middle lattice with the submodule and take its image in the quotient. These are finite by Noetherianity and are lattices by localization. The last is $s$-torsion-free, giving exactness modulo $s$.\n\nFor a finite $R[s]$-module $P_0$ with special support in $D$ the same argument gives\n$$\n[P_0/sP_0]-[P_0[s]]=[(P_0/T)/s(P_0/T)],\n\\qquad T=\\bigcup_n P_0[s^n].\n$$\nThe union stabilizes and the quotient is the image in the localization. The torsion has support in the special support of $P_0$ by Nakayama. Every class used here belongs to $G(D)$.",
+      "uses": [
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

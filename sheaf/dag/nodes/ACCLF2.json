@@ -1,0 +1,65 @@
+{
+  "id": "ACCLF2",
+  "kind": "statement",
+  "source": "AC companion compact-length.md#clf2-two-traces-bound-one-compact-type-in-every-nonzero-subquotient, CLF2",
+  "statement": "For positive defining dimension and the pair of CLF1, each nonzero pair subquotient contains a compact type of uniformly bounded compact Casimir eigenvalue.",
+  "stmt_deps": [
+    "ClassicalPairModule"
+  ],
+  "proof_deps": [
+    "ACCLF1",
+    "ACFA1",
+    "ACCFM1"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 60,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/compact-length.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/compact-length.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Fix a nonzero $Y$ as in CLF1. In this section use $D,Z,T,M$ for the operators with $Y$ as coefficient space. On any locally finite compact module $U$ let $C_U=-\\sum_i d_U(a_i)^2$. This commutes with $K_0$ by invariance of the compact trace form. It is nonnegative on each finite compact span in an invariant inner product and scalar on every simple type by the eigenvalue argument. Use the algebraic direct sum of invariant inner products on simple summands in $Y$. Such a splitting follows by choosing a maximal independent sum of simple submodules, since every vector lies in a finite completely reducible space. Give $\\operatorname{Hom}(V,Y)$ the corresponding Hilbert–Schmidt form on each finite span. All inequalities below are finite-dimensional.",
+      "uses": [
+        "ACCLF1",
+        "ACFA1",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Put $c=\\inf\\{\\lambda:C_Y=\\lambda\\text{ on a simple type occurring in }Y\\}$. Let $b\\ge0$ bound the absolute values of the roots of the one polynomial of CLF1. On a full simple isotype $Z_\\sigma$ with compact scalar $\\gamma$, expansion of the square of $D(a_i)f-fa_i$ gives\n$$\n          C_Z f=C_Y f+ f C_V+2M f .\n          \\tag{L2}\n$$\nEach summand commutes with $K_0$. This isotype is finite dimensional, stable under $T$ and $R_S$. The trace of $M$ there equals that of $T$ by (L1) and is real by (L2). The real part of the trace of $T$ is bounded below by $-b\\dim Z_\\sigma$ by triangularization, even if $T$ has a nilpotent part. Taking traces in (L2) gives $\\gamma\\ge c-2b$. The bound on each isotype gives $C_Z\\ge(c-2b)1$ as an operator inequality. One can check this last assertion on any finite compact span by diagonalizing its self-adjoint compact operator.\n\nChoose a simple summand $U\\subset Y$ on which $C_Y=\\lambda$ with $c\\le\\lambda<c+1$. Put $h=\\|C_V\\|$ and $B=(1+h+2b)/2$. Restrict (L2) to the stable space $\\operatorname{Hom}(V,U)$. The eigenvalues $\\mu$ of $M$ there satisfy\n$$\n          -B\\le\\mu\\le\\sqrt{h\\lambda}.\n$$\nFor the second inequality, pair $M f$ with $f$. The sum of the squared norms of $D(a_i)f$ equals $\\lambda\\|f\\|^2$, and the sum for $f a_i$ is at most $h\\|f\\|^2$. Moving one skew-adjoint operator across the inner product and applying Cauchy–Schwarz proves the bound. The first inequality follows directly from (L2).",
+      "uses": [
+        "ACCLF1",
+        "ACFA1",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The trace of $f\\mapsto P f Q$ on this space is $\\operatorname{tr}(P)\\operatorname{tr}(Q)$ by matrix units. Using $\\operatorname{tr}a_i=0$ and $\\operatorname{tr}(a_j a_i)=-\\delta_{ij}$ gives\n$$\n        \\sum \\mu=0,\\qquad\n        \\sum \\mu^2=-\\sum_i\\operatorname{tr}_U(D(a_i)^2)\n                    =\\lambda\\dim U.\n$$\nSum $(\\mu+B)(\\sqrt{h\\lambda}-\\mu)\\ge0$ over the $n\\dim U$ eigenvalues. The linear term disappears, so\n$$\n          \\lambda\\le nB\\sqrt{h\\lambda},\\qquad\n          \\lambda\\le n^2B^2h .\n          \\tag{L3}\n$$\nIf $h=0$ or $\\lambda=0$ the first inequality already gives the conclusion without division. This proves a uniform bound depending on $W,V$ for a type of **every** nonzero subquotient. The calculation uses the trace of $T$ on the full isotype and the two moments of $M$ on the smaller tensor with $U$. The latter space need not be stable under $T$.",
+      "uses": [
+        "ACCLF1",
+        "ACFA1",
+        "ACCFM1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

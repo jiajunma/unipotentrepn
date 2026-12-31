@@ -1,0 +1,72 @@
+{
+  "id": "BoundedPairAdmissible",
+  "kind": "statement",
+  "source": "JAMS, DOI 10.1090/jams/1082, p. 5 and Proposition 9.5, N7",
+  "statement": "For the bounded smooth input of JAMS 9.5 the given chain conditions on the compact-finite space imply finite generation and admissibility there. Its annihilator equals that on the given space.",
+  "stmt_deps": [
+    "ACSymbol"
+  ],
+  "proof_deps": [
+    "ACV1",
+    "ACV2",
+    "ACB2",
+    "ACB4",
+    "ACD1",
+    "ACCFM1",
+    "ACFA2",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "scope": "JAMS 9.5 and 10.5, algebraic normalized induction and its comparison with the given ordinary normalized sections. Keep the full compact group and every central part unless a genuine part is specified.",
+    "issue": 335,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/CombUnipotent/Analysis/NativeCategory.lean"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/sections.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "In the smooth application the smaller action has the two chain\nconditions on the compact-finite pair. Local finiteness lets us\ntake the compact span of any finite list. If no such span generates,\nadding one more vector at a time gives an infinite strictly increasing\nchain of pair submodules. Thus the pair is finitely generated. B2\ngives a good symbol supported in the assumed nilpotent bound.\nBy V1–V2 the same annihilator can be used on the given space.\nThe compact-finite vectors are dense and each differentiated word\nis continuous. Equality of the infinitesimal operators from the\nscalar definition follows by separation.",
+      "uses": [
+        "ACV1",
+        "ACV2",
+        "ACB2",
+        "ACB4",
+        "ACD1",
+        "ACCFM1",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here are details of admissibility in this argument. For an equivariant\nfinite module on a finite union of orbits and a finite compact test\n$T$, induct on the number of orbits in the support. Empty support gives\nzero by finite generation. Filter by powers of the ideal of the reduced\nsupport as in B4. On a reduced layer, restrict to an open orbit of that\nsupport. The layer there is locally free by translating a free open on\na component. Evaluation of intertwiners from $T$ in one fibre has\nfinite-dimensional image. Its kernel consists of maps with image\nvanishing along the entire orbit by equivariance. That vanishing\nsubmodule is finite by Noetherianity. It has smaller support, since\non the orbit a section of a free module vanishing in every fibre is\nzero by reducedness. Apply induction to it and use additivity of\nmultiplicities on finite filtrations by compact projection. D1\nsupplies the finite orbit condition here. Finally every finite list\nof intertwiners into the original pair lands in one filtration piece,\nwhere its multiplicity is bounded by that of the whole symbol by\ncompact splitting. This proves the required finiteness even if\nadmissibility was not included separately in the definition.",
+      "uses": [
+        "ACV1",
+        "ACV2",
+        "ACB2",
+        "ACB4",
+        "ACD1",
+        "ACCFM1",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "ACCFM1",
+  "kind": "statement",
+  "source": "AC companion compact-fibres.md#cfm1-a-compact-mean-from-finite-dimensional-spaces, CFM1",
+  "statement": "Each compact matrix group with faithful unitary coordinates has complete reducibility on finite spans, a normalized two-sided positive mean, compact averaging on complete coefficient spaces and the concentration estimate for powers of a test with unique maximum at one.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "ACFA1"
+  ],
+  "bmsz": {
+    "scope": "Compact matrix groups on all components and sheets, finite or continuous complete Fréchet coefficients.",
+    "issue": 349,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/compact-fibres.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/compact-fibres.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "The following construction supplies all the averages in C2, CF2 and the compact approximation in V1. It applies to a compact matrix group $C$, including a compact group made faithful by adjoining a unitary character distinguishing the two lifts. We use its given topology. For any continuous finite-dimensional complex representation $r$ choose an initial positive Hermitian matrix $Q$. Take the convex hull of the matrices $r(h)^*Qr(h)$. It is compact. In real dimension $d$, any convex combination with more than $d+1$ terms can be shortened by varying its coefficients along a nonzero affine relation until one reaches zero. The hull is therefore a continuous image of a compact set. The matrices have a common positive lower bound by compactness, and so does their hull.",
+      "uses": [
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For each $h$ the absolute determinant of $r(h)$ is one, by boundedness of all positive and negative powers. Thus congruence preserves the determinant of the forms in the hull. Its maximum is unique. Indeed, reducing one of two distinct positive matrices to the identity and diagonalizing the other gives strictly larger determinant at their midpoint than the geometric mean, by $(1+t)/2\\ge\\sqrt t$ on each eigenvalue and strict inequality on at least one. The maximizing form is invariant. Taking orthogonal complements now proves complete reducibility in every finite dimension. The projection to fixed vectors along the span of $v-r(h)v$ is intrinsic, since the orthogonal complement of that span is the fixed space. In particular it is compatible with every intertwiner. For each $v$ this projection lies in the convex hull of its translates. In an invariant norm the vector of least norm in that compact convex hull is unique by the parallelogram identity, hence fixed, and all points in the hull have the same fixed projection.",
+      "uses": [
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A continuous scalar function on $C$ whose left translates have finite span belongs to such a representation. Continuity on the span follows by choosing finitely many evaluations that separate a basis. Left projection yields a constant, whose value we denote by $m(f)$. Projections agree on larger spans. Right translation preserves $m$ because it intertwines left translations and fixes constants. Thus $m(1)=1$, $|m(f)|\\le\\|f\\|_\\infty$, and $m$ is positive by the convex hull description. Inversion preserves the mean. For finite translation vectors, $f(gh)$ is a finite sum of products of a function of $g$ and a function of $h$ by expansion in a basis of translates. This also shows that $f(h^{-1})$ has finite translate span by using the inverse representation matrices. The inverted mean is left and right invariant, and any two such means agree by applying them in either order to $f(gh)$. If $f\\ge0$ is nonzero, finitely many left translates have sum bounded below by a positive constant, so $m(f)>0$.",
+      "uses": [
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For clarity, the same mean extends to all continuous scalar functions. In a faithful unitary model let $A$ be the real polynomials in real and imaginary parts of entries. This is an algebra of finite translation vectors containing constants and separating points. Its uniform closure is closed under absolute value. On $[-1,1]$ the polynomials $p_0=0$, $p_{n+1}=p_n+(x^2-p_n^2)/2$ increase to $|x|$, since the error is multiplied by $1-(|x|+p_n)/2$. On $|x|\\le\\varepsilon$ the error is already at most $\\varepsilon$, and elsewhere it decreases geometrically. Rescale for any bounded interval. Hence the closure is closed under finite maxima and minima. Given a real continuous $f$ and $x,y\\in C$, an affine function of a separating polynomial agrees with $f$ at $x$ and $y$. For fixed $x$, a finite maximum of such functions equals $f(x)$ at $x$ and exceeds $f-\\varepsilon$ everywhere, by a finite cover in $y$. The minimum of finitely many of these maxima approximates $f$ within $\\varepsilon$, using a finite cover in $x$. This proves density, also for complex functions by taking both parts. The mean extends by the bound above and retains all the asserted properties, including strict positivity by finite translates. For this model the conjugate entries on the compact form are entries of the inverse transpose.",
+      "uses": [
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a continuous function $f:C\\to W$ into a complete Fréchet space, take uniform approximations by finite sums of continuous scalar functions times vectors. To control the first $n$ seminorms within $1/n$, use a finite covering by metric balls on which those oscillations are small. Use weights $\\max(0,r_i-d(h,h_i))$ divided by their positive sum, and the values at the centres. For finite sums the scalar mean on coefficients is independent of the expression, by linearity on the finite span. Its value belongs to the closed convex hull of the values. Indeed the positive weights of the same approximations in that span have means summing to one and converge in the averaged sums by the scalar estimate on a basis. The mean therefore has the corresponding supremum bound for every continuous seminorm. Passing to the limit gives a well-defined vector integral by completeness. It commutes with continuous linear maps by construction. The construction on products allows either order of averaging since finite sums of separated approximants, obtained with product weights, suffice. No integration into a bare infinite-dimensional algebraic module is needed.",
+      "uses": [
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is the concentration estimate for V1 using only continuous functions. Given the continuous polynomial $0\\le b\\le1$ with unique maximum $b(1)=1$, write $b_n=b^n/m(b^n)$ for positive integers $n$. For a neighbourhood of $1$ choose $0<c<d<1$ with $b\\le c$ off that neighbourhood. The nonnegative function $(b-d)_+$ is nonzero, so the denominator is at least $d^n m((b-d)_+)$. If a nonnegative continuous $f$ is at most $\\varepsilon$ on the neighbourhood and at most $M$ globally, then $b^n f\\le\\varepsilon b^n+Mc^n$ everywhere. Hence $m(b_n f)$ has upper limit at most $\\varepsilon$. For a seminorm apply this to the seminorm of the difference of orbit values, using positivity and the finite convex sums above. This also handles a one-point group.",
+      "uses": [
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "ACS1",
+  "kind": "statement",
+  "source": "AC companion specialization.md#s1-what-a-class-remembers, S1",
+  "statement": "For a stable closed inclusion within a finite union of locally closed orbits, extension by support is injective on the equivariant module groups. Equality of actual classes implies equality of supports and all open-orbit classes in any common bound.",
+  "stmt_deps": [
+    "ACOrbitClass"
+  ],
+  "proof_deps": [
+    "ACFA2",
+    "ACFA3",
+    "ACB4"
+  ],
+  "bmsz": {
+    "scope": "Finite modules over finite type complex algebras, with rational actions of the indicated algebraic groups. Retain components.",
+    "issue": 336,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/specialization.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/specialization.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use a polynomial ring $R=\\mathbf C[V]$ with a linear action of a complex algebraic group $K$. Write $D$ for an invariant closed set which is a **finite union of orbits**. In the application $V=\\mathfrak p$, $D$ is its nilpotent cone and $K$ is the complexified compact group, with its finite cover. Finiteness follows by the signed kernel array. Orbits are locally closed, by the rank equalities for this array. The argument also works for a general finite orbit stratification by locally closed orbits. No connectedness assumption occurs.\n\nLet $G(D)$ be the abelian group on isomorphism classes of finitely generated rational $K$-equivariant $R$-modules with set-theoretic support in $D$, modulo $[B]=[A]+[C]$ for each equivariant short exact sequence $0\\to A\\to B\\to C\\to0$. The supports of subquotients stay in $D$ and support takes unions on extensions, by localization. In particular a high power of the ideal of $D$ kills each module. A common exponent follows by applying the radical criterion to finitely many generators of the ideal. We forget the integer grading when taking classes. Retain the group action, even on the kernel of a covering map.\n\n**Closed inclusion lemma.** If $D'\\subset D$ is closed and invariant, $G(D')\\to G(D)$ is injective. In consequence\n\n* equal classes of **actual** modules have equal support,\n* after any common closed support bound, their top cycle classes agree at every open orbit of the bound.",
+      "uses": [
+        "ACFA2",
+        "ACFA3",
+        "ACB4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is a proof by modules and relations. It is useful when a computation passes through terms of larger support than either answer.\n\n### Removing one open orbit\n\nChoose a maximal orbit $O$ outside $D'$ for the closure order. It is open in $D$, since the other finitely many orbit closures miss it. Put $B=D\\setminus O$. Call a module small when supported in $B$. Call a map an isomorphism along $O$ if its kernel and cokernel are small. We use three elementary facts.",
+      "uses": [
+        "ACFA2",
+        "ACFA3",
+        "ACB4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "1. There is a nonnegative additive integer $l(M)$ which vanishes exactly on small modules. Sum the lengths of $M_{\\mathfrak q}$ for the generic primes of the components of $\\overline O$. These are minimal primes of $D$. At each such prime a power of the maximal ideal kills the localization, giving finite length by its power filtration. If a support meets $O$ it contains $\\overline O$ by equivariance. Conversely a small support misses each generic prime. One can instead use any one of the primes because $K$ acts transitively on $O$.\n2. Call $M$ elementary when $l(M)>0$ and every equivariant submodule or its quotient is small. Every module has a finite filtration with factors small or elementary. Split at a submodule for which both lengths are positive and recurse on the two smaller integers. The ideal $J$ of $\\overline O$ kills an elementary module along $O$. Indeed $J^aM$ is small for some $a$, and already $JM$ is small since $M/JM$ has positive length by the local Nakayama lemma.\n3. An elementary module along $O$ is a nonzero vector bundle there. Reduce by $JM$. On a component away from the others choose a basis over the fraction field. Clearing the denominators of generators and relations gives freeness on a nonempty principal open. Translate over $O$. As the orbit is open in its reduced closure, we may shrink away from $B$ in making these computations. More explicitly one localizes on finitely many principal opens covering $O$ in $V\\setminus B$. A finite equivariant module supported on $D$ vanishes along $O$ exactly when it vanishes on this cover.",
+      "uses": [
+        "ACFA2",
+        "ACFA3",
+        "ACB4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A submodule given compatibly along $O$ can be pulled back to a submodule of $M$ by requiring membership on every open of that cover. Localizing recovers it. Indeed an element belonging on one open belongs on each overlap, so multiplication of its numerator by a high enough power of the first denominator gives membership on the finitely many other opens. Equivariance of the condition implies equivariance of the pullback. This applies also to graphs inside a direct sum. In particular every equivariant endomorphism of the bundle of an elementary module is scalar. Choose an eigenvalue on one complex fibre. The kernel after subtracting that scalar is a nonzero subbundle by transitivity and constant rank. A proper such kernel would pull back to a submodule with both lengths positive. Vanishing of the resulting difference follows on the reduced orbit from vanishing on every fibre.\n\n### The index of a map",
+      "uses": [
+        "ACFA2",
+        "ACFA3",
+        "ACB4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For an isomorphism $f:M\\to N$ along $O$ define\n$$\ni(f)=[\\operatorname{coker} f]-[\\ker f]\\in G(B).\n$$\nThe kernel and cokernel sequence for two composable maps gives $i(gf)=i(g)+i(f)$. All six terms are small. For an isomorphism $\\phi$ of the restrictions of two elementary modules take the inverse image $Q\\subset M\\oplus N$ of its graph as above. With projections $p,q$ define\n$$\nd(M,N;\\phi)=i(q)-i(p).\n$$\nReplacing $Q$ by any module mapping to that graph by an isomorphism along $O$ gives the same difference by composition. A pair of maps with the same restricted graph factors through the inverse image. For a composition take the fibre product of the two graphs over the intermediate module. Localization is exact, so the two new projections to the graphs are isomorphisms along $O$. Subtracting their indices proves additivity of $d$ under composition. Any two choices of $\\phi$ differ by a nonzero scalar on the target. Scalar multiplication lifts to a global automorphism of index zero. We can consequently write $d(M,N)$ when the restrictions are isomorphic. For an actual map $f:M\\to N$ which is an isomorphism along $O$, its graph gives $d(M,N)=i(f)$.\n\n### A retraction by finite filtrations\n\nChoose one representative $E$ for each isomorphism type of restriction of an elementary module that occurs. Give a small factor value $[M]\\in G(B)$ and an elementary factor value $d(E,M)$. These choices extend additively to any filtration of the indicated kind.",
+      "uses": [
+        "ACFA2",
+        "ACFA3",
+        "ACB4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To check independence first refine a factor. In the small case this is a relation of $G(B)$. For an elementary factor $M$ and $L\\subset M$ there are two possibilities. If $L$ is small, the projection has index $-[L]$. If $M/L$ is small, the inclusion has index $[M/L]$. In either case the two new values sum to the old one. To compare arbitrary filtrations $M_i,N_j$ in increasing order, insert $M_{i-1}+(M_i\\cap N_j)$ and the symmetric terms. The corresponding quotients on both sides are\n$$\n\\frac{M_i\\cap N_j}{(M_{i-1}\\cap N_j)+(M_i\\cap N_{j-1})}.\n$$\nThe isomorphisms follow by taking kernels of the two quotient maps. Refinements have the same total, so the value is independent. Concatenate a filtration of a submodule with the inverse images of a filtration of its quotient to prove additivity. This constructs a homomorphism $G(D)\\to G(B)$ restricting to the identity on $G(B)$. Remove the remaining open orbits one at a time to prove the injection.\n\n### Detecting support and top fibres",
+      "uses": [
+        "ACFA2",
+        "ACFA3",
+        "ACB4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If $[M]=[N]$, first shrink to $\\operatorname{Supp}M\\cup\\operatorname{Supp}N$ by the injection just proved. Any orbit in one support missing from the other lies below a maximal orbit with the same property. At that open orbit the integer $l$ contradicts equality. Thus the supports agree. For a common bound $D'$ use the injection again to move the equality to $G(D')$. For each open orbit take the fibres of the successive quotients by powers of $I(D')$ and add their classes in the representation group of the full stabilizer. This is additive. On the reduced pieces restriction is locally free by the basis argument above and exact on fibres by local splitting of the quotient. For a general exact sequence restrict the middle filtration to the submodule and project it to the quotient. The intersection refinement just displayed gives independence of the choice of filtration with reduced pieces. This is precisely AC06. Its dimension at a point of an open orbit is the length at the generic prime of **one** component there, since every reduced piece has that constant rank. Summing lengths over all components as in the test $l$ would introduce an unwanted component factor in the cycle.",
+      "uses": [
+        "ACFA2",
+        "ACFA3",
+        "ACB4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "ACC6",
+  "kind": "statement",
+  "source": "AC companion compact.md#c6-finite-generation-at-a-possibly-singular-parameter, C6",
+  "statement": "For a joint Levi pair the localized symbol admits finite homogeneous lifts giving a full lattice in each isotype at (1,z). At the original parameter the entire normalized induced pair is finitely generated and has finite length, even at reducibility.",
+  "stmt_deps": [
+    "NormalizedSymbolFamily"
+  ],
+  "proof_deps": [
+    "LeviPuncturedGenerators",
+    "JointSymbolAction",
+    "CompactSectionAction",
+    "ACCFM1",
+    "ACCLF3",
+    "ACFA2",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "scope": "Real isotropic flags for the JAMS isometry groups. Positive strictly decreasing split entries, complex block sizes, even on quaternionic spaces. Use the full compact preimages.",
+    "issue": 335,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/compact.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/compact.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "We now pass from the large space $\\mathcal M$ to a finite $A=U_t[s]$-submodule. There is a small difficulty here. Generation for generic twisting parameter need not give generation after evaluating at a reducibility point. The following argument uses finite length only for an auxiliary module where it is already available.\n\nChoose finitely many homogeneous compact-finite lifts in $\\mathcal M$ whose symbols generate $P^\\times$ after inverting $s$. Clear powers of $s$ and include all homogeneous components and their finite $K$-spans. Let $L^0$ be the $A$-module they generate. For **each** compact type $\\tau$ the quotient $\\mathcal M_\\tau/L^0_\\tau$ is finite over $\\mathbf C[t,s]$. After inverting $s$, multiplication by $t$ on this quotient is surjective by construction. It is injective as well. For a surjective endomorphism of a Noetherian module the kernels of its powers stabilize, and lifting an element of the kernel through a sufficiently high power proves it is zero. The kernel and cokernel sequence now gives\n$$\n (L^0/tL^0)[s^{-1}]\\ \\simeq\\ P^\\times .\n$$\nThis continues to hold for every intermediate submodule of $\\mathcal M$ containing $L^0$.",
+      "uses": [
+        "LeviPuncturedGenerators",
+        "JointSymbolAction",
+        "CompactSectionAction",
+        "ACCFM1",
+        "ACCLF3",
+        "ACFA2",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In a homogeneous free basis of $\\mathcal M_\\tau$ from N4 choose finitely many homogeneous columns of $L^0_\\tau$ spanning at $(t,s)=(0,1)$. A square minor of full size is nonzero there and homogeneous, with degree the sum of the column degrees minus the sum of the basis degrees. Thus it remains a nonzero polynomial at $(1,z)$. This proves full rank over $\\mathbf C(z)$ for **each** type, allowing different minors.\n\nLet $\\mathcal O=\\mathbf C[z]_{(z)}$ and let $A_1$ be the image at $(1,z)$ of $L^0$ extended to $\\mathcal O$ inside $B_1=\\mathcal I\\otimes\\mathcal O$. The action is $\\pi_z$. The ring $U(\\mathfrak g)\\otimes\\mathcal O$ is left Noetherian by the Lie-letter filtration. The module $A_1$ is finitely generated over it and each isotype is a full lattice in the corresponding finite free isotype of $B_1$. In particular $W=A_1/zA_1$ is\n\n* finitely generated over $U(\\mathfrak g)$, hence Noetherian,\n* locally algebraic for $K$, with the prescribed covariance and compact differential by passage to the quotient,\n* of finite compact multiplicities, since each sublattice is finite free over the discrete valuation ring $\\mathcal O$.",
+      "uses": [
+        "LeviPuncturedGenerators",
+        "JointSymbolAction",
+        "CompactSectionAction",
+        "ACCFM1",
+        "ACCLF3",
+        "ACFA2",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the lattice assertion over the discrete valuation ring project to the first coordinate and lift an element of least nonzero valuation if the image is nonzero. Its span splits off, and induction on the coordinate count gives freeness for the kernel. Projection onto each compact type preserves the image lattice by complete reducibility on finite translates. Thus CLF1–CLF3 apply to $W$ for the target isometry pair. In particular $W$ has the descending chain condition independently of finite generation of $I$.\n\nThe submodules\n$$\n W_n=\\big((A_1\\cap z^n B_1)+zA_1\\big)/zA_1\n$$\ndecrease and have zero intersection. For each $\\tau$, clearing denominators in a full-rank minor gives $z^{b_\\tau}(B_1)_\\tau\\subset (A_1)_\\tau$. Hence $(W_n)_\\tau=0$ for $n>b_\\tau$. Every vector in $W$ involves finitely many types. The descending chain condition gives **one** $n\\ge1$ with $W_n=0$. Every $b\\in B_1$ has $z^m b\\in A_1$ for some $m$ by the same finite-type argument. If $m\\ge n$, then $z^m b\\in zA_1$, so $z^{m-1}b\\in A_1$ by cancellation. Therefore\n$$\n z^{n-1}B_1\\subset A_1.\n$$\nBy Noetherianity $B_1$ is finitely generated. Its fibre at zero is the actual induced module $I$. It is admissible by N1 and now has finite length by the same criterion. This proof works if $I=0$ and uses no uniform rank-minor bound in advance.",
+      "uses": [
+        "LeviPuncturedGenerators",
+        "JointSymbolAction",
+        "CompactSectionAction",
+        "ACCFM1",
+        "ACCLF3",
+        "ACFA2",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

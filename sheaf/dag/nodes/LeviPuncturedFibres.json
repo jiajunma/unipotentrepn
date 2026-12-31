@@ -1,0 +1,70 @@
+{
+  "id": "LeviPuncturedFibres",
+  "kind": "statement",
+  "source": "AC companion CF4 and LA5, N5",
+  "statement": "For all N as in the generator assertion the punctured support consists precisely of the translates of sA+ι(Supp N). The fibre at Ad(k)(sA+ι(y)) is the actual fibre of N at y with full stabilizer transported via k. This calculation commutes with field extension, including for nonreduced coefficients.",
+  "stmt_deps": [
+    "NormalizedSymbolFamily"
+  ],
+  "proof_deps": [
+    "LeviPuncturedGenerators",
+    "LeviEffectiveCoordinates",
+    "ACC1",
+    "ACC8m",
+    "ACFA1",
+    "ACFA3",
+    "ACCFM1"
+  ],
+  "bmsz": {
+    "scope": "Real isotropic flags for the JAMS isometry groups. Positive strictly decreasing split entries, complex block sizes, even on quaternionic spaces. Use the full compact preimages.",
+    "issue": 793,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/compact-generation.md",
+      "lean/blueprint/papers/ac/levi.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/sections.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "The possible values of $q$ at closed points of $T$ are in $KA$.\nIndeed the equation $\\prod_\\beta(q-\\beta)=0$ and the traces of the\npolynomial spectral projectors give semisimplicity and exactly the\nfixed multiplicities. The slice conditions hold. The opposite\neigenspaces pair perfectly for $B$ and are interchanged by $L$. Isometries for\n$B(L-,-)$ on the positive spaces extend by $L$ to the negative\nones and an isometry of the remaining graded space completes\nthe transporter. It lifts to $K$. These polynomial tests also show\nthat the base orbit is closed.\n\nReduce first by $q=A$ and $s=s_0\\ne0$. Taking invariants commutes\nwith this quotient for the algebra and the module. Average a lift\nfor surjectivity and average coefficients of the invariant\ngenerators of the ideal for the kernel. In $\\mathbf C[K]$ the\nequations of $q=A$ give exactly $\\mathbf C[H]$. Multiplying by\n$k$ turns them into the linear off-block equations of $kA=Ak$.\nThe remaining equations are precisely the block group equations,\nincluding the sheet relation. Their algebra is reduced. Indeed\nCayley or general linear charts and their translates give reduced\nlocalizations at every complex point. A square root of a unit is\nmonic with invertible derivative, and the finite free extension\nembeds over the chart into its extension over the fraction field,\nwhere the quadratic algebra is reduced. The open charts cover by\nthe maximal ideal test.",
+      "uses": [
+        "LeviPuncturedGenerators",
+        "LeviEffectiveCoordinates",
+        "ACC1",
+        "ACC8m",
+        "ACFA1",
+        "ACFA3",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Evaluation at one now identifies the two quotients with $R$ and\n$N$, with inverse $v\\mapsto(h\\mapsto h^{-1}v)$. The remaining\nentries act by $s_0 A+\\iota(y)$, so the fibre at $s_0 A+\\iota(y_0)$\nis exactly $N/\\mathfrak m_{y_0}N$ with the full $H_{y_0}$ action.\nConversely imposing this matrix and parameter already imposes\n$q=A$ by interpolation, also when the fibre vanishes. Translation\ngives all points and their stabilizers, since a stabilizer centralizes\nthe recovered $q$. In particular the punctured support consists\nexactly of the translates of $sA+\\iota(\\operatorname{Supp}N)$.\nThese equalities of modules commute with extension of the base\nfield. For invariants use the kernel of the difference of the\ncoaction and the trivial coaction, which commutes with flat scalar\nextension. This justifies evaluation after extending a path field,\nincluding its extra square roots.",
+      "uses": [
+        "LeviPuncturedGenerators",
+        "LeviEffectiveCoordinates",
+        "ACC1",
+        "ACC8m",
+        "ACFA1",
+        "ACFA3",
+        "ACCFM1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

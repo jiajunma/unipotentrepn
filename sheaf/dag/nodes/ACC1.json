@@ -1,0 +1,69 @@
+{
+  "id": "ACC1",
+  "kind": "statement",
+  "source": "AC companion compact.md#c1-the-actual-groups, C1",
+  "statement": "The indicated matrix groups and their full compact factors have the table of C1. A real isotropic plane gives the block decomposition, κ even for quaternionic forms, compact transitivity, stabilizer H₀, centralizer H, tangent sum and smooth local products.",
+  "stmt_deps": [
+    "ClassicalParabolicData"
+  ],
+  "proof_deps": [
+    "ACFA1",
+    "ACFA5"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 335,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/compact.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/compact.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use the classical space $(V,B,J,L)$ of JAMS (4.1)–(4.4). Put $B(v,u)=\\epsilon B(u,v)$, $L^2=\\eta$, $J^2=\\epsilon\\eta$. The map $J$ is antilinear, commutes with $L$ and conjugates the values of $B$. Both $B(Lu,Lv)=B(u,v)$ and positive definiteness of $B(Lu,Jv)$ will be used. Symbols use the ordinary complex trace on $V$. Write $\\mathfrak g$ for the skew algebra and $\\mathfrak k,\\mathfrak p$ for the $+1,-1$ spaces of conjugation by $L$. The matrix image of $K$ is the full centralizer of $L$ in the isometry group. Write $M$ for $\\widetilde C$ in tables.\n\n| Type | $\\epsilon$ | $\\eta$ | Matrix image of $K$ | Real linear factor before a cover |\n|---|---:|---:|---|---|\n| $B,D$ | $+$ | $+$ | $\\mathrm O_p\\times\\mathrm O_q$ | $\\mathrm{GL}_\\kappa(\\mathbf R)$ |\n| $C,M$ | $-$ | $-$ | $\\mathrm{GL}_p$ on $V_i$, dual on $V_{-i}$ | $\\mathrm{GL}_\\kappa(\\mathbf R)$ |\n| $C^*$ | $-$ | $+$ | $\\mathrm{Sp}(V_+)\\times\\mathrm{Sp}(V_-)$ | $\\mathrm{GL}_{\\kappa/2}(\\mathbf H)$ |\n| $D^*$ | $+$ | $-$ | $\\mathrm{GL}_p$ on $V_i$, dual on $V_{-i}$ | $\\mathrm{GL}_{\\kappa/2}(\\mathbf H)$ |",
+      "uses": [
+        "ACFA1",
+        "ACFA5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $\\eta=1$ the two eigenspaces are nondegenerate and orthogonal. For $\\eta=-1$ they are isotropic and in perfect duality. This proves the compact-complex column. The real form consists of matrices commuting with $J$. On the compact column this is the unitary real form for $B(L-,J-)$. In type $M$ the compact group is the inverse image in the metaplectic cover. In complex coordinates retain $(k,w)$ with $w^2=\\det(k|_{V_i})$, using the reciprocal coordinate if the opposite half-character is chosen. This is the square-root model of (4.6)–(4.7). The two projections together are faithful. In particular at rank zero the two points remain distinct. The cover can equivalently be constructed on the compact group by adjoining this square root.  Here use the compact square-root model. The identification with the prescribed connected covering is proved in C8m.",
+      "uses": [
+        "ACFA1",
+        "ACFA5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $E$ be the $J$-stable totally isotropic space of dimension $\\kappa>0$ defining the real parabolic $P$. Then\n$$\n V=E\\oplus V'\\oplus LE,\\qquad V'=(E+LE)^\\perp,\\qquad a=(1,0,-1)\n$$\nin these three blocks. The pairing between $E$ and $LE$ is perfect by positivity. The bilinear form $b(u,v)=B(Lu,v)$ on $E$ has symmetry $\\epsilon\\eta$, and $b(u,Jv)$ is positive Hermitian. Thus $E$ has a real orthonormal basis for $J^2=1$ or an orthonormal basis in pairs $u,Ju$ for $J^2=-1$. In the second case $b$ is alternating and $\\kappa$ is even. Any complex automorphism of $E$ commuting with $J$ extends to the dual inverse on $LE$. This gives the last column. The remaining space has the smaller signature. The matrix $a$ is real, skew for $B$, and anticommutes with $L$. The centralizer of $a$ in $K$ is $H$, with matrix image the product of the compact-complex group $K'$ on $V'$ and the isometry group of $b$ on $E$. The unipotent radical acts trivially on the three successive quotients of the flag $E\\subset E^\\perp$.",
+      "uses": [
+        "ACFA1",
+        "ACFA5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For clarity, the elementary classification used here works as follows. In a positive Hermitian space with an antiunitary $J$ of square $1$, real and imaginary parts give a real form to which one applies Gram–Schmidt. For square $-1$, a unit $u$ is perpendicular to $Ju$ by antiunitarity. Remove this invariant plane and iterate. When $L^2=1$, do this on both eigenspaces. When $L^2=-1$, take a unitary basis on $V_i$ and its $J$-image on $V_{-i}$. The inner product, $L$ and $J$ recover $B$. These arguments prove the required isometries of the complements, including empty ones. They also show that $K_0$ acts transitively on the real isotropic spaces under consideration. Map adapted bases of $E$ to one another, extend by $L$ on $LE$, then by the isometry of the complements. Its stabilizer is $H_0=K_0\\cap P$, the compact Levi. Thus $G_{\\mathbf R}=K_0P=PK_0$. The inverse image in a finite cover has the same homogeneous space.\n\nBlock upper triangular skew matrices form $\\mathfrak l+\\mathfrak n$, the zero and positive eigenspaces of $\\operatorname{ad}a$. Conjugation by $L$ interchanges opposite eigenspaces, so $\\mathfrak g=\\mathfrak k+(\\mathfrak l+\\mathfrak n)$ by adding the image under this conjugation to each negative component. The intersection is $\\mathfrak h$. This holds over the real form and gives smooth local product sections by the inverse function theorem on a complement to the intersection. One may use Cayley charts $(1+u)(1-u)^{-1}$ for the matrix groups and the same charts lifted on each sheet.",
+      "uses": [
+        "ACFA1",
+        "ACFA5"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

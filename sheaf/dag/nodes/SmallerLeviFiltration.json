@@ -1,0 +1,57 @@
+{
+  "id": "SmallerLeviFiltration",
+  "kind": "statement",
+  "source": "JAMS, DOI 10.1090/jams/1082, Proposition 9.5, N3",
+  "statement": "For the specified extension of the smaller admissible finitely generated pair, full smaller isotypes give a joint good filtration with zero linear symbol. Both central signs are allowed, and ideal layers of the smaller bound agree on the zero section.",
+  "stmt_deps": [
+    "NormalizedCompactSections",
+    "ACSymbol"
+  ],
+  "proof_deps": [
+    "ACC8m",
+    "ACB2",
+    "ACCFM1"
+  ],
+  "bmsz": {
+    "scope": "JAMS 9.5 and 10.5, algebraic normalized induction and its comparison with the given ordinary normalized sections. Keep the full compact group and every central part unless a genuine part is specified.",
+    "issue": 241,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/sections.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/sections.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For JAMS 9.5 write $K'_0$ for the smaller compact and take an\nadmissible finitely generated smaller pair $X$ with the specified\nextension. The commuting linear part of the Levi preserves each\nfull $K'_0$-isotype. This follows on a product first. On the\nmetaplectic cover the lifted factors commute as well, since the\ncommutator of lifts is locally constant in the discrete kernel,\nand the smaller metaplectic group in positive rank is connected.\nIn rank zero the smaller lift is central. The compact square-root\ndescription gives the kernel on the product. The differentiated\nlinear action commutes with the smaller Lie action.\n\nTake all the full $K'_0$-isotypes met by a finite generating set.\nTheir sum $D$ is finite dimensional by admissibility. If\n$U'_j$ denotes the smaller word filtration, $F_jX=U'_jD$ is\ntherefore stable under the linear action and its Lie operators.\nIt is a good filtration for the joint pair, with the linear symbols\nidentically zero. Thus the joint graded module is the smaller one\non the zero linear section, including the actual action on each\nmultiplicity space. Each ideal layer for the product bound restricts\nto the identical layer for the smaller bound, since the variables of\nthe zero factor act by zero. Each joint compact multiplicity is\nfinite by restriction of a finite test to $K'_0$.",
+      "uses": [
+        "ACC8m",
+        "ACB2",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On each central part take the product of lifts. Its diagonal kernel\nacts trivially, so the two deck signs coincide. The projectors\n$(1\\pm\\zeta)/2$ for the central involution $\\zeta$ split sections,\nfiltrations and all their quotients. Every power of an ideal and\nevery point fibre is computed separately in a finite direct sum\nby applying its projections and inclusions. The two weak readings\ntherefore add. If the original action is genuine only the negative\npart occurs. The rank-zero cover still has these projectors.",
+      "uses": [
+        "ACC8m",
+        "ACB2",
+        "ACCFM1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

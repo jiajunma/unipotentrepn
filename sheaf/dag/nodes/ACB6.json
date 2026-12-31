@@ -1,0 +1,56 @@
+{
+  "id": "ACB6",
+  "kind": "statement",
+  "source": "AC companion cycles.md#b6-independence-and-exact-sequences-for-pair-modules, B6",
+  "statement": "For two good filtrations both supports of the symbols agree and the classes agree on their common support. Under a short exact sequence use intersection and quotient filtrations to get additivity of cycles. The filtered comparison of support also holds without compact actions.",
+  "stmt_deps": [
+    "ACOrbitClass"
+  ],
+  "proof_deps": [
+    "ACB2",
+    "ACB4",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 59,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/cycles.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/cycles.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For two good filtrations $F,G$ on $M$ there is a common integer $a\\ge0$ such that $F_i\\subseteq G_{i+a}$ and $G_i\\subseteq F_{i+a}$ for every $i$. Choose the shifts on finitely many initial spaces by exhaustivity and propagate by the recurrence. In $\\operatorname{gr}_F M$ form the increasing filtration in $l$ having degree-$i$ term\n$$\n U_l(i)=((F_i\\cap G_{i+l})+F_{i-1})/F_{i-1}.\n$$\nIt is zero for $l<-a$ and full for $l\\ge a$. The compact action preserves both indices and Lie symbols raise both by one. The successive piece at $l$ in degree $i$ is\n$$\n \\frac{F_i\\cap G_{i+l}}\n {(F_{i-1}\\cap G_{i+l})+(F_i\\cap G_{i+l-1})}.\n$$\nExchange the two filtrations. The same module occurs at $-l$ in degree $i+l$ with the same maps by the original operators. This proves equality of the two symbol classes on their common closed support after forgetting degrees. Indeed each support is the union of the supports of these finite families of common pieces. In particular their supports coincide and their cycles agree by B4. The same calculation is the opposite filtration proof and its mixed extension.",
+      "uses": [
+        "ACB2",
+        "ACB4",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In an exact sequence of pair modules of finite length, choose a good filtration on the middle, restrict by intersection and project by image. Each graded sequence is exact as in B4. The submodule and quotient have finite symbols by Noetherianity of $R$, hence good filtrations by B2. It follows that $S$ takes unions and that\n$$\n \\operatorname{AC}_{\\mathcal O}(M)\n =\\operatorname{AC}_{\\mathcal O}(M_1)+\\operatorname{AC}_{\\mathcal O}(M_2),\n \\qquad\n \\operatorname{AC}_{\\mathcal O}(M):=\n       \\operatorname{AC}_{\\mathcal O}(\\operatorname{gr}_F M)\n$$\nwhenever the supports are bounded by $Y$. In this formula the modules on the right can use any good filtrations. See `exact_cycles` and `Sequence.bounded_cycles`. On a strict short exact sequence of Casselman–Wallach representations the compact-finite vectors form an exact sequence by averaging a lift over finitely many types in V6. Thus the same formula holds on those representations.\n\nThe double filtration argument through the common quotients uses only the bounded shifts, stability under operators of order at most one, and finite generation for the good filtrations. Without a compact action one retains exactly the same comparison in the whole Lie dual. In particular it applies to cyclic enveloping-algebra quotients with any auxiliary good left module filtration.",
+      "uses": [
+        "ACB2",
+        "ACB4",
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

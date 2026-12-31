@@ -1,0 +1,55 @@
+{
+  "id": "ACFA5",
+  "kind": "statement",
+  "source": "AC companion elementary-steps.md#fa5-local-products-and-smooth-compact-coordinates, FA5",
+  "statement": "Invert a smooth finite-dimensional map with invertible derivative locally, apply this in a Cayley chart to a specified tangent sum, and obtain mixed derivatives for ordered products acting by continuous generators.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "ACFA4"
+  ],
+  "bmsz": {
+    "scope": "Local matrix coordinates on the finite covers, including dimension zero.",
+    "issue": 335,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/elementary-steps.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/elementary-steps.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Suppose a smooth map of finite-dimensional real spaces has invertible derivative at the chosen point. Translate the point and its image to zero and compose with the inverse derivative. Write the result as $F(x)=x+u(x)$ with $u(0)=du(0)=0$. On a sufficiently small closed radius-$r$ ball the derivative of $u$ has norm at most $1/2$, hence $u$ is $1/2$-Lipschitz by integrating on segments. For $\\|y\\|<r/2$, iteration of $x\\mapsto y-u(x)$ stays in the ball, and successive distances decrease geometrically. Its limit is the unique solution of $F(x)=y$ in the ball. The solution is $2$-Lipschitz in $y$. Substitution in the differentiability estimate for $F$ then gives derivative $dF(x)^{-1}$ for the inverse, with the argument $x$ equal to that solution. Matrix inversion is smooth by the adjugate formula. Repeating this derivative identity proves smoothness of all orders.",
+      "uses": [
+        "ACFA4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In particular the tangent sum in C1 gives local factorizations. Take a real linear complement of $\\mathfrak h_0$ in $\\mathfrak k_0$, multiply its Cayley chart by the chart on the parabolic, and apply the preceding calculation. For these charts $(1+X/2)(1-X/2)^{-1}$ is an isometry for a bilinear-skew $X$. Its inverse coordinate is $2(g-1)(g+1)^{-1}$, which is skew by taking the bilinear adjoint. Commutations with a structure and preservation of the isotropic subspace pass through both formulas. The derivative is the identity. Lifting through a local sheet does not change these assertions. At any other frame use translations. For a product of exponentials in a basis the same derivative computation at zero uses the convergent matrix exponential series. Thus the local product and ordered coordinate changes in C1 and V2 are justified on the real forms including the zero-dimensional case.",
+      "uses": [
+        "ACFA4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Finally if the ordered action is differentiated in one coordinate at a time, the derivative in that coordinate inserts its continuous linear generator, by the one-parameter group law. Compact parameter boxes act equicontinuously for every fixed continuous seminorm by FA4. Hence each inserted product depends continuously on the parameters and the vector. An increment in several coordinates is the sum of increments changing a single coordinate. Integrating the corresponding derivatives along these segments gives the total derivative and the chain rule, with the remainder estimated in every seminorm by continuity. Iterating gives the mixed derivatives used in the actual compact section model. Scalar testing therefore loses no derivative or covariance equation in this passage.",
+      "uses": [
+        "ACFA4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

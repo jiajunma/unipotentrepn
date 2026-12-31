@@ -1,0 +1,49 @@
+{
+  "id": "ACS4",
+  "kind": "statement",
+  "source": "AC companion specialization.md#s4-how-to-recognize-the-two-answers, S4",
+  "statement": "If the two localized reductions of the module of S3 give the prescribed commutative family and the homogenized action on the desired pair, its arbitrary symbol class equals the specialization of that family.",
+  "stmt_deps": [
+    "ACReesSpecialization"
+  ],
+  "proof_deps": [
+    "ACS3",
+    "ACS2",
+    "ACB6",
+    "ACB2"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 336,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/specialization.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/specialization.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Suppose $L_t[s^{-1}]$ is the prescribed commutative family $P^\\times$, and $L_s[t^{-1}]$ is $I[t,t^{-1}]$ for the actual module $I$, with $\\widetilde X$ acting by $tX$. Give $I$ degree zero in this localization. Then $P$ is a lattice as in S2. The graded image $Q$ in $I[t,t^{-1}]$ is of the form $\\bigoplus G_jI\\,t^j$. Multiplication by $t$ gives inclusions of the $G_jI$, finite generation gives a lower bound and finite-dimensional pieces, and localization gives exhaustivity. The action raises order by at most one and the compact group preserves the pieces. The symbol module $Q/tQ$ is finite over $S(\\mathfrak p)$, hence this is a good filtration by AC01. Consequently\n$$\n[\\operatorname{gr} I]=\\partial_s[P^\\times]\\quad\\text{in }G(D).\n$$\nThe same class holds for any other good filtration. Indeed two Rees lattices after a shift are nested with quotient killed by a power of $t$. Use the torsion argument in S3. Equivalently for the cycle one can use AC07. No set of generators uniform over all lines $s=zt$ enters S3 or S4.",
+      "uses": [
+        "ACS3",
+        "ACS2",
+        "ACB6",
+        "ACB2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

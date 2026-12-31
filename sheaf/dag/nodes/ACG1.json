@@ -1,0 +1,53 @@
+{
+  "id": "ACG1",
+  "kind": "statement",
+  "source": "AC companion eigenflags.md#g1-a-chain-model-and-its-intrinsic-bottom-spaces, G1",
+  "statement": "For the full complex skew algebra nilpotent elements admit the primitive chain form (G1) and are classified by row counts with the indicated even multiplicities. The decomposition can respect the grading.",
+  "stmt_deps": [
+    "ACSignedDiagrams"
+  ],
+  "proof_deps": [
+    "ACC1",
+    "ACFA1"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 337,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/eigenflags.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/eigenflags.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For nilpotent $x$ skew for $B$ put\n$$\n D_d=\\ker x\\cap x^{d-1}V,\\quad c_d=\\dim D_d,\\quad\n m_d=c_d-c_{d+1},\\quad r_j=\\operatorname{rank}x^j=\\sum_{d>j}c_d .\n$$\nHere $c_d$ is a column height and $m_d$ is a row count. Indeed the difference $\\operatorname{rank}x^{d-1}-\\operatorname{rank}x^d$ is the dimension of $D_d$ by restriction of $x$. Use the orthogonal sum of the following chain blocks, with $x=T$.\n$$\n V_d=\\mathbf C[T]/(T^d)\\otimes M_d,\\qquad\n B(T^i u,T^j v)=(-1)^i [i+j=d-1]\\,\\beta_d(u,v).\n \\tag{G1}\n$$\nThe form $\\beta_d$ has symmetry $\\epsilon(-1)^{d-1}$, and the bottoms $T^{d-1}M_d$ give $D_d/D_{d+1}$. In particular the rows of even length occur with even multiplicity for $\\epsilon=+1$, and the rows of odd length do so for $\\epsilon=-1$.",
+      "uses": [
+        "ACC1",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is a construction which also works with $Lx=-xL$. Take $d$ maximal. On $V/\\ker x^{d-1}$ the form $B(u,x^{d-1}v)$ is well defined and perfect by skewness. Take lifts of a basis, respecting $L$ when present by splitting eigenspaces. Their chains are independent, by successively applying powers of $x$ starting at $d-1$. Their Gram matrix is zero past the anti-diagonal and invertible on it. Hence their span is nondegenerate. On this span let $B_0$ be (G1) using the anti-diagonal just obtained. Write $B(u,v)=B_0(Cu,v)$. The operator $C$ is self-adjoint for $B_0$, commutes with $x$ and with $L$ when present, and is the identity modulo terms increasing the chain index. The last assertion follows by pairing with the opposite anti-diagonal, or from the two triangular Gram matrices. The finite binomial polynomial for $C^{-1/2}$ changes the basis to (G1). Remove this summand and repeat on its invariant orthogonal complement. This proves existence and also classification by the row counts over the full isometry group, using ordinary congruence of nondegenerate forms. It includes the two connected pieces that can occur for an even orthogonal space. See also the project classification.",
+      "uses": [
+        "ACC1",
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

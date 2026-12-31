@@ -1,0 +1,59 @@
+{
+  "id": "ACCLF3",
+  "kind": "statement",
+  "source": "AC companion compact-length.md#clf3-a-finite-dimensional-subspace-detects-strict-inclusions, CLF3",
+  "statement": "Every admissible isometry pair with the ascending chain condition has finite length, with a single finite-dimensional subspace detecting strict inclusions.",
+  "stmt_deps": [
+    "ClassicalPairModule"
+  ],
+  "proof_deps": [
+    "ACCLF1",
+    "ACCLF2",
+    "ACV1",
+    "ACCFM1"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 60,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/compact-length.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/compact-length.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $R=n^2 B^2 h$ as in CLF2. On any unitary simple type with compact scalar $\\lambda\\le R$, a real compact direction $X=\\sum_i x_i a_i$ has differential of norm at most $\\sqrt R\\|x\\|_2$. Indeed the sum of the squares of the norms of the $d_U(a_i)v$ is $\\lambda\\|v\\|^2$. Integrate along the one-parameter group through the identity to get\n$$\n              \\|\\rho_U(\\exp X)-1\\|\\le\\sqrt R\\|x\\|_2 .\n$$\nThis gives a common neighbourhood of the identity on which that difference is at most $1/3$. The matrix logarithm near $1$ is given by the convergent power series in $g-1$. It commutes with the real and compact structures, and the bilinear adjoint gives $\\log(g^*)=\\log(g^{-1})=-\\log g$ there, so the logarithm belongs to the compact Lie algebra. The local sheet through $1$ lifts this description unchanged. This works if the identity component consists of one point.\n\nTake a normalized compact polynomial $b_m$ as in V1 with $m$ large enough that the average of $\\rho_U(g)$ against $b_m$ differs from the identity by less than $1$ for every such $U$. To see uniformity, use $1/3$ on the common neighbourhood and $2$ globally in the last estimate of CFM1. Thus one convolution is invertible on each of these types.",
+      "uses": [
+        "ACCLF1",
+        "ACCLF2",
+        "ACV1",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On $W$ its image lies in a finite-dimensional subspace $D_0$. Indeed take the finite left-translate span $E$ of $b_m$. For fixed $w$ the map $E\\to W$ sending $f$ to $\\int f(g)\\rho(g)w\\,dg$ intertwines left translation with $\\rho$. Every image is in the sum of the full isotypes of $W$ associated to the finitely many types of $E$. This sum is finite dimensional by the multiplicity hypothesis and serves as $D_0$. The integral exists in the finite span of $w$ and commutes with passing to invariant subspaces and quotients.\n\nIf $W_1\\subsetneq W_2$ are pair submodules, apply CLF2 to $W_2/W_1$. Lift a nonzero vector of the detected simple type to $W_2$ and apply the common convolution. Its image belongs to $D_0\\cap W_2$ and has nonzero image modulo $W_1$. Hence\n$$\n          \\dim(D_0\\cap W_1)<\\dim(D_0\\cap W_2).\n$$\nStrict inclusions in any chain are bounded in number by $\\dim D_0$. This proves the claimed finite length. The argument in HC.finiteLength_of_acc allows a uniform positive rescaling of the compact axes. The normalization here uses $-\\operatorname{tr}$ on the given defining matrix space.",
+      "uses": [
+        "ACCLF1",
+        "ACCLF2",
+        "ACV1",
+        "ACCFM1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

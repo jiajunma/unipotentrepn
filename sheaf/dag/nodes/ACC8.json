@@ -1,0 +1,74 @@
+{
+  "id": "ACC8",
+  "kind": "statement",
+  "source": "AC companion compact.md#c8-analytic-and-covering-details, C8",
+  "statement": "For the actual extension in JAMS 9.5 the compact smooth model has the required growth, smoothness and completeness, and its admissible compact-finite pair is exactly the normalized induction used for the symbol computation.",
+  "stmt_deps": [
+    "NormalizedCompactSections"
+  ],
+  "proof_deps": [
+    "ACC3",
+    "ACV2",
+    "ACFA4",
+    "ACFA5",
+    "CompactGrowthWeights",
+    "SmallerLeviAction",
+    "SmallerLeviFiltration",
+    "ACC6",
+    "JointSymbolAction"
+  ],
+  "bmsz": {
+    "scope": "JAMS 9.5 and 10.5, algebraic normalized induction and its comparison with the given ordinary normalized sections. Keep the full compact group and every central part unless a genuine part is specified.",
+    "issue": 335,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/compact.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/compact.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "**Moderate growth.** The extra linear factor acts through a finite-dimensional algebra of continuous operators commuting with the smaller group. Indeed restriction to the generating space in N3 embeds this algebra in its finite-dimensional endomorphism space. Vanishing there implies vanishing on $X$ by commutation with all Lie operators and then on $X^\\infty$ by density. Coordinates of the restriction are continuous by evaluating at finitely many vectors. A continuous homomorphism to the units of this algebra is smooth by the matrix one-parameter argument. Its growth is polynomial in a matrix norm and the norm of the inverse. In a polar decomposition, the compact factor is bounded and the positive factor is $\\exp T$ with $\\|T\\|$ bounded by the logarithm of the larger of these two norms. Exponentiate the bounded linear differential on $T$. This works over $\\mathbf H$ in the complex realization since adjoint and positive powers preserve the quaternionic structure. Compact central sheets affect only the constant. For each seminorm on $X^\\infty$ a finite operator basis gives the corresponding bound with a finite sum of continuous seminorms. Thus the full Levi action has moderate growth.",
+      "uses": [
+        "ACC3",
+        "ACV2",
+        "ACFA4",
+        "ACFA5",
+        "CompactGrowthWeights",
+        "SmallerLeviAction",
+        "SmallerLeviFiltration",
+        "ACC6",
+        "JointSymbolAction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The space of equivariant smooth functions on $K_0$ with values in $X^\\infty$ is a closed subspace of the Fréchet space with uniform derivative seminorms. For completeness, in finitely many relatively compact charts a Cauchy sequence has uniform limits for every derivative on compact subsets. Integrating along short coordinate segments identifies these limits as the derivatives of the zeroth limit. Use a countable family of seminorms and an exhaustion of each chart by compact subsets. The local products of C1 extend the functions smoothly to $G_{\\mathbf R}$ and give continuity and smoothness of translation on compact sets by the chain rule. In right translation convention, derivatives along $k\\exp(uZ)$ of $f(kg)$ use the right derivative at $kg$ in direction $\\operatorname{Ad}(g^{-1})Z$. This applies to every word. Write $kg=pk_1$. Right derivatives there are $D(p)\\sigma(p)$ times derivatives at $k_1$. On $K_0$ the latter are bounded by finitely many compact derivatives and source seminorms, using (N1) repeatedly, or differentiating the smooth local products on a finite compact cover. The matrix norms of $p,p^{-1}$ and the norms on its diagonal blocks are bounded by a constant times those of $g,g^{-1}$. The modulus and the adjoint coefficients obey polynomial bounds by determinants and matrix multiplication. This proves the required uniform moderate estimates, and with C6 proves the Casselman–Wallach assertion for ordinary normalized sections. The compact-finite comparison in C3 suffices for cycle computations in the given charts.",
+      "uses": [
+        "ACC3",
+        "ACV2",
+        "ACFA4",
+        "ACFA5",
+        "CompactGrowthWeights",
+        "SmallerLeviAction",
+        "SmallerLeviFiltration",
+        "ACC6",
+        "JointSymbolAction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

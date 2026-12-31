@@ -1,0 +1,69 @@
+{
+  "id": "ACB2",
+  "kind": "statement",
+  "source": "AC companion cycles.md#b2-good-filtrations-and-the-symbol-module, B2",
+  "statement": "A finitely generated pair has a good filtration. For any compatible filtration the recurrence is equivalent to finite generation of the symbol, on which the compact linear forms vanish. Its support lies in the annihilator variety. For an admissible pair both supports are nilpotent.",
+  "stmt_deps": [
+    "ACSymbol"
+  ],
+  "proof_deps": [
+    "ACFA1",
+    "ACFA2",
+    "PBWFilteredBasis",
+    "ACC1"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 59,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/cycles.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/cycles.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use increasing, exhaustive, bounded-below filtrations $F_j$ by finite-dimensional $K$-stable spaces indexed by integers. Require\n$$\n D(\\mathfrak g)F_j\\subseteq F_{j+1},\\qquad\n F_{j+1}=F_j+D(\\mathfrak g)F_j\\quad\\text{for all large }j .\n$$\nUse $F_j/F_{j-1}$ in degree $j$ of $\\operatorname{gr}_F M$. These are the increasing conventions for (8.1). Including $F_j$ in the recurrence accommodates the stationary filtration of a trivial representation.\n\nFor existence choose a finite set of generators. Take its finite compact span $H$. Then $U H$ is compact-stable by covariance and is all of $M$. Put $F_j=U_j H$ for $j\\ge0$ and zero below. The finite-dimensionality of Lie words of bounded length gives all requirements. Compact stability includes the compact differential by applying any quotient functional to the action along a curve through the identity. Thus $D(\\mathfrak k)$ has zero symbol of degree one. The symbols of the remaining directions commute since the commutator of two Lie operators has order at most one. This gives an $(R,K)$-action on $\\operatorname{gr}_F M$, with degree-one symbol $u:[v]\\mapsto[D(u)v]$.",
+      "uses": [
+        "ACFA1",
+        "ACFA2",
+        "PBWFilteredBasis",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The eventual recurrence is equivalent to finite generation of this graded module. In one direction the first finitely many layers generate by induction. Conversely decompose finitely many generators into homogeneous pieces. Beyond the last such degree every homogeneous term is a degree-one multiple or a sum of these, giving the recurrence modulo $F_j$. This is `finite_iff_recurrence`. A finite set of homogeneous generators for the module need not be a basis.\n\nThe trace pairing on the matrix algebra is perfect by the matrix units. Adjoint for the form and conjugation by $L$ are commuting involutions preserving this pairing. Opposite eigenspaces are orthogonal, hence the joint summands inherit perfect pairings. PBW and the compact differential now identify the symbol algebra with the coordinate algebra of the slice after killing compact letters. A leading symbol of an annihilating word vanishes as operator on every graded quotient, by lifting a vector and taking its top term. This proves $S(M)\\subset X(M)$.",
+      "uses": [
+        "ACFA1",
+        "ACFA2",
+        "PBWFilteredBasis",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For an admissible finitely generated pair take all the compact isotypes meeting its generating space. Their sum is finite dimensional. The symmetrization of each positive characteristic coefficient on the matrix algebra restricted to the Lie algebra is central by infinitesimal conjugation invariance and commutes with the full compact group by matrix conjugation invariance. Its characteristic polynomial on that sum kills the generators and by centrality the module. Its top symbol gives a power of the original homogeneous coefficient. Hence the common zero set is nilpotent by the characteristic equation. For the zero module the varieties are empty. For a product Levi take ordinary matrix characteristic coefficients on each independent block with its own trace pairing, also on the full matrix blocks. This argument uses admissibility and finite generation only.",
+      "uses": [
+        "ACFA1",
+        "ACFA2",
+        "PBWFilteredBasis",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

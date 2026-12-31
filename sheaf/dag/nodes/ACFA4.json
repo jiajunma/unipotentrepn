@@ -1,0 +1,47 @@
+{
+  "id": "ACFA4",
+  "kind": "statement",
+  "source": "AC companion elementary-steps.md#fa4-norm-estimates-and-uniform-boundedness, FA4",
+  "statement": "Continuous seminorms are recovered by bounded functionals. Use uniform boundedness for complete metrizable inputs and integrate continuous vector curves in complete Fréchet spaces.",
+  "stmt_deps": [],
+  "proof_deps": [],
+  "bmsz": {
+    "scope": "Real and complex normed spaces and the complete metrizable spaces specified in FA4.",
+    "issue": 350,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/elementary-steps.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/elementary-steps.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Here are details for V2 and C8. A continuous seminorm $p$ gives a norm on the quotient by its kernel. At a nonzero vector $v$ of this quotient the norm is attained by a linear functional of norm one. On the real span take the functional sending $v$ to $\\|v\\|$. If $f$ is real linear dominated by the norm on a subspace $D$ and $w$ lies outside $D$, choose its value at $w$ between\n$$\n \\sup_{z\\in D}(f(z)-\\|z-w\\|),\\qquad\n \\inf_{u\\in D}(\\|u+w\\|-f(u)).\n$$\nThe first bound is no larger than the second by the triangle inequality at $z+u$. Rescaling by the coefficient of $w$ gives domination on the enlarged space. Extend through a well ordering, taking unions at limits. In a complex space the functional $F(x)=f(x)-i f(ix)$ is complex linear and has absolute value at most $\\|x\\|$ by rotating $x$ to make $F(x)$ real nonnegative. Its real part at $v$ already attains the norm. This proves the dual formula and separation by testing all seminorms. The normed dual used in V2 is complete since a norm-Cauchy sequence converges on each vector and the uniform bound on differences passes to the limit.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "For a complete metrizable vector space covered by countably many closed sets, one has nonempty interior. Otherwise start in a nonempty open ball for a complete metric. Successively choose a smaller closed ball with positive radius less than $2^{-j}$ inside the previous interior and missing the $j$th closed set. The centres are Cauchy and their limit belongs to all the balls, contrary to the cover. In the application, for any pointwise bounded family of continuous linear maps to a seminormed target, take the closed sets where every seminorm value for the fixed output seminorm is bounded by the integer $j$. Subtract points in an interior neighbourhood of one such set. The resulting bound $2j$ holds on a neighbourhood of zero and scaling gives equicontinuity. In particular pointwise limits in V2 are continuous. Applied on the normed dual to the second differences of a scalar-smooth orbit it gives precisely the common bound on the second derivatives there.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "On a real interval, integration of continuous functions with values in a complete Fréchet space is given by the limit of Riemann sums. On each seminorm the difference of two sums is bounded by twice the interval length times the oscillation on intervals of the larger mesh, by using a common refinement. Uniform continuity and completeness suffice. Integrating a continuous derivative gives the endpoint difference, since the scalar assertion holds on every continuous linear test. Scalar differentiation and integration here follow from the fundamental estimate on each small interval by subtracting the linear term and bounding the residual increment by the supremum of its derivative times the length. For real functions the estimate follows by subtracting a line and taking an interior extremum for equal endpoint values. For complex functions rotate the endpoint difference and take the real part. Summing gives the integral identity and integrating twice gives the Taylor bound of V2. This proves the vector operations used there as well as differentiation of the uniform limits in C8.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

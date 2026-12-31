@@ -1,0 +1,53 @@
+{
+  "id": "ACC8m",
+  "kind": "statement",
+  "source": "AC companion compact.md#c8-analytic-and-covering-details, C8m",
+  "statement": "The polar contraction meets each component, and in type M the compact preimage has the square-root determinant equation with the product kernel on the Levi, including the specified zero-rank case.",
+  "stmt_deps": [
+    "ClassicalParabolicData"
+  ],
+  "proof_deps": [
+    "ACC1",
+    "ACFA1"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 335,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/compact.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/compact.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "**Polar contraction.** Use the positive form of C1. On the real isometry group the Hermitian adjoint is $L g^{-1}L^{-1}$. On the complex compact column it is $J^{-1}g^{-1}J$. These formulas follow by moving the arguments in $B(L-,J-)$ across the isometry. In either case $g^*g$ belongs to the same matrix group. Its positive real powers preserve $B$ because positive eigenvalues pair only with their reciprocals. They commute with the required $J$ or $L$ by the real functional calculus. Thus $g(g^*g)^{-u/2}$ for $0\\le u\\le1$ retracts the corresponding group onto its compact form. This proves that the real compact meets every component. For the density assertion, a regular function vanishing on compact points vanishes on a complex open chart at each such point by the real-form calculation. Vanishing continues through overlapping translated Cayley charts along the contraction path by polynomial identity. Adjoining the sheet variable gives the same result by taking sums and differences over the two lifts.",
+      "uses": [
+        "ACC1",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "**Compact double cover.** For positive rank in type $M$ the base retracts onto $\\mathrm U(p)$. The determinant on $\\mathrm U(p)$ induces an isomorphism of fundamental groups with the circle. Here are details to specify the amount of topology needed. The section $\\operatorname{diag}(z,1,\\ldots,1)$ gives a product of spaces of the circle and $\\mathrm{SU}(p)$. Projection of $\\mathrm{SU}(j)$ to its first column has fibre $\\mathrm{SU}(j-1)$ and local sections by unitary Gram–Schmidt, adjusting the last column by a phase. For $j\\ge2$ a loop in the sphere of first columns contracts. Approximate it by finitely many short great-circle arcs, deform by normalized linear interpolation, omit a point outside the arcs and use stereographic projection. One can lift this contraction starting with the original loop by subdividing the time interval uniformly. In each short step transport the previous frame by replacing its first column by the new vector, applying Gram–Schmidt to the remaining old columns and correcting the determinant. Linear independence holds whenever the two first columns have nonzero inner product. The transport is continuous and fixes unchanged frames. This reduces contraction of the original loop to the previous rank, starting at $\\mathrm{SU}(1)=1$. The same transport gives path connectedness. On the circle a lifted argument gives integer winding and contracts all loops of winding zero by interpolation. A connected double cover must interchange the sheets on a loop of winding one. Otherwise lifting paths from the identity gives a global section on its component and disconnects the cover. Lifting a path in the compact form to two such covers now identifies their endpoints independently of path. This identification is a group homomorphism by multiplying lifted paths. The square-root determinant cover has the required monodromy. The rank-zero cover is the specified two-element kernel. On the Levi the pullback along the product of the two blocks identifies the deck elements, since the roots multiply. Equivalently the compact determinant on the $i$-space factors over $V'_i$ and the $i$-space in $E+LE$. The latter is the determinant on the orthogonal compact linear block via $u\\mapsto u-iLu$. This gives the kernel in (7.11). Lifting paths and homotopies here only uses local inverses on evenly covered sets and subdivision of a compact interval or square.",
+      "uses": [
+        "ACC1",
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

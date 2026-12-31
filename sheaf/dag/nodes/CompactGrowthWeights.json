@@ -1,0 +1,49 @@
+{
+  "id": "CompactGrowthWeights",
+  "kind": "statement",
+  "source": "Classical growth normalizations, N7",
+  "statement": "The positive defining matrix growth and the prescribed exponential Cartan weight bound powers of each other, up to constants, for both source and induced group. Finite probe bounds give the seminorm bounds for compact smooth sections.",
+  "stmt_deps": [
+    "ClassicalCompactData"
+  ],
+  "proof_deps": [
+    "ACC1",
+    "ACC8m",
+    "ACFA1"
+  ],
+  "bmsz": {
+    "scope": "JAMS 9.5 and 10.5, algebraic normalized induction and its comparison with the given ordinary normalized sections. Keep the full compact group and every central part unless a genuine part is specified.",
+    "issue": 335,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/CombUnipotent/Analysis/NativeCategory.lean",
+      "lean/CombUnipotent/Analysis/SymplecticGrowthOscillator.lean"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/sections.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For the growth conventions the defining Cartan blocks have singular\nvalues $e^{t_i}, e^{-t_i}$ with their prescribed repetitions and\npossibly ones. Indeed conjugating the compact-orthogonal split\ntwo-plane by its sum and difference basis gives the two exponentials.\nOrthogonal quaternionic partners repeat the same values, and compact\nmultiplication preserves them. Thus\n$w=\\max(1,\\|g\\|,\\|g^{-1}\\|)$ in the positive defining metric and\n$v=\\exp\\sum_i|t_i|$ obey $w\\le v\\le w^{\\max(1,r)}$ for $r$ coordinates.\nFor $r=0$ both weights are one. Changing the fixed matrix norm\nonly changes constants. This proves both required changes of\npolynomial bound for C8, allowing an exponent for each seminorm.\nA continuous seminorm of the smooth section topology is bounded\nby a constant times a finite sum of defining seminorms by\nhomogeneity and continuity at zero. This also handles the\nrestriction to the closed subspace of equivariant sections.",
+      "uses": [
+        "ACC1",
+        "ACC8m",
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

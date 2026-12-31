@@ -1,0 +1,51 @@
+{
+  "id": "SmallerLeviAction",
+  "kind": "statement",
+  "source": "JAMS, DOI 10.1090/jams/1082, Proposition 9.5, N3",
+  "statement": "A continuous commuting linear extension on the given smooth smaller representation acts through a finite-dimensional algebra, is smooth and has the joint compact-finite space of the smaller representation.",
+  "stmt_deps": [
+    "NormalizedCompactSections"
+  ],
+  "proof_deps": [
+    "SmallerLeviFiltration",
+    "ACV1",
+    "ACV2",
+    "ACFA5",
+    "BoundedPairAdmissible"
+  ],
+  "bmsz": {
+    "scope": "JAMS 9.5 and 10.5, algebraic normalized induction and its comparison with the given ordinary normalized sections. Keep the full compact group and every central part unless a genuine part is specified.",
+    "issue": 335,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/sections.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/sections.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Suppose the extension is given on the representation in Proposition\n9.5. Use compact approximation and differentiation in V1–V2 for\nthe given smaller action. A continuous operator commuting with it\npreserves the compact-finite space and commutes with every Lie\noperator by taking derivatives there. The algebra of such operators\nembeds by restriction in $\\operatorname{End}D$, since $D$ generates\nand the compact-finite vectors are dense. In particular the span of\nthe actual operators of the commuting linear group is a\nfinite-dimensional algebra. Coordinates of each one in a fixed\nbasis are continuous by evaluation on $D$. The representation into\nits units is smooth. On one-parameter groups this follows by taking\nlogarithms of commuting matrices near one, solving the continuous\nadditive equation and subdividing, then using products of\nexponentials for local coordinates. Consequently the joint action\nis smooth with this differential. The joint compact-finite vectors\ncoincide with the smaller ones. The inclusion from the smaller side\nuses precisely the finite full isotypes, and restriction gives the\nother inclusion.",
+      "uses": [
+        "SmallerLeviFiltration",
+        "ACV1",
+        "ACV2",
+        "ACFA5",
+        "BoundedPairAdmissible"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

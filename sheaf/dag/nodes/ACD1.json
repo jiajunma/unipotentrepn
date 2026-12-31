@@ -1,0 +1,61 @@
+{
+  "id": "ACD1",
+  "kind": "statement",
+  "source": "AC companion signed.md#d1-the-sign-convention, D1",
+  "statement": "The bottom counts classify the compact-complex nilpotent orbits in the six types with exactly the table of D1, and agree with JAMS (9.8). There are finitely many orbits. Each is locally closed and open in the bound at its full shape.",
+  "stmt_deps": [
+    "ACSignedDiagrams"
+  ],
+  "proof_deps": [
+    "ACG1",
+    "ACC1"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 338,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/signed.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/signed.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Put $\\alpha=1$ for $\\eta=1$, $\\alpha=i$ for $\\eta=-1$, and $S=L/\\alpha$. Thus $S$ is the normalized grading. At $x\\in\\mathfrak p$ the sign pair $A_d$ records the dimensions of the $+1,-1$ spaces on the **bottom** $D_d/D_{d+1}$ of G1. Equivalently these are the two `kernelEndPiece` dimensions with index $d-1$. If $S_d$ is the action on that bottom, its action on $T^jM_d$ is $(-1)^{d-1-j}S_d$. The primitive form satisfies\n$$\n \\beta_d(v,u)=\\epsilon(-1)^{d-1}\\beta_d(u,v),\\qquad\n \\beta_d(S_d u,S_d v)=\\eta(-1)^{d-1}\\beta_d(u,v).\n$$\nFor multiplier $-1$ the two eigenspaces are in perfect duality, so the signs have equal counts. For multiplier $+1$ the restrictions are nondegenerate, and alternating restrictions require both counts even. Conversely choose the stated primitive forms on these spaces (or a perfect dual pairing), and use G1 to construct every permitted block. This proves the following table and uniqueness by graded isometry.\n\n| Types | Odd lengths | Even lengths |\n|---|---|---|\n| $B,D$ | unrestricted | equal counts |\n| $C,M$ | equal counts | unrestricted |\n| $C^*$ | both counts even | equal counts |\n| $D^*$ | equal counts | both counts even |",
+      "uses": [
+        "ACG1",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The matching with (9.8) is important. The kernel line of the matrix $\\mathring X$ in (9.2) is spanned by $(1,i)$. The matrix with rows $(0,1),(-1,0)$ has eigenvalue $i$ there. The bottom of the length-$d$ symmetric power thus has $L_{\\mathrm{St}_d}$ eigenvalue $(-1)^{\\lfloor(d-1)/2\\rfloor}i^{d-1}$, equal to $1$ for odd $d$ and $i$ for even $d$. Whenever signs are free, division by $\\alpha$ recovers exactly the two signs on the multiplicity space. In the other cases their counts are equal. One can also construct the model of (9.6) directly from these data. Use the invariant form on the standard two-space, normalized to give a positive Hermitian form with the chosen compact operator. On the symmetric power restrict its tensor power and multiply by $(-1)^{\\lfloor(d-1)/2\\rfloor}$ to match the operator sign. The Hermitian form is then positive by the tensor inner product. On each multiplicity space take the classical space of the indicated type and signature as in C1. The direct sum of tensor products has the required $B,J,L$ and signature by counting alternating signs in the chains. It is isometric to the given classical space by C1. Its nilpotent has exactly these bottom counts and hence represents the required $K$-orbit. This realizes the labels without needing a choice of real nilpotent orbit.\n\nTwo consequences will be used.",
+      "uses": [
+        "ACG1",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* On the set of a fixed complex shape in $\\mathfrak p$, the two ranks of every power on the two grading spaces sum to a constant. As both can only drop on specialization, they are locally constant there. The two bottom dimensions for $D_d$ are the differences of the ranks of $x^{d-1}$ and $x^d$ on the same input grading, using input sign $(-1)^{d-1}$ times the bottom sign. Thus each signed orbit over the top shape is open in the bounded slice. This also works on the source.\n\nFor a quaternionic signed source each multiplicity and hence each column is even. Finitely many arrays are possible. Specifying the ranks, including each graded rank, is locally closed by minors.",
+      "uses": [
+        "ACG1",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

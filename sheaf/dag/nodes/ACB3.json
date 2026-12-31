@@ -1,0 +1,84 @@
+{
+  "id": "ACB3",
+  "kind": "statement",
+  "source": "AC companion cycles.md#b3-orbits-and-their-equivariant-bundles, B3",
+  "statement": "On every open signed orbit the stabilizer representation group computes the equivariant bundle classes and is free on the simple classes. Evaluation is exact, retains covering kernels and is independent of transport up to isomorphism.",
+  "stmt_deps": [
+    "ACOrbitClass"
+  ],
+  "proof_deps": [
+    "ACD1",
+    "ACG1",
+    "ACC8m",
+    "ACFA2",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 39,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/cycles.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/cycles.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Fix a full complex nilpotent orbit $\\mathcal O$ that occurs in $\\mathfrak g$. Put\n$$\n Y=\\overline{\\mathcal O}\\cap\\mathfrak p,\\qquad\n U_{\\rm top}=\\mathcal O\\cap\\mathfrak p,\\qquad I=I(Y).\n$$\nUse the radical ideal throughout. If the projection is computed from power ranks, the closure is the **full** classical orbit closure of #39, intersected with the slice. The open stratum imposes equality of all power ranks. Each signed orbit there is open in $Y$. Indeed, by D1, it is determined by the two graded ranks of each power whose sum is fixed on this stratum. Lower bounds at a point are open conditions and force equality. There are only finitely many possibilities. No assertion that the entire slice is the closure of the selected signed orbits is required.",
+      "uses": [
+        "ACD1",
+        "ACG1",
+        "ACC8m",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For each such orbit choose a representative $e$, and put $H_e=K_e$. Let $\\mathcal R(H_e)$ denote the **integral** Grothendieck group of all finite-dimensional algebraic representations of the group $H_e$. Its positive classes are actual representations. A representation has a finite composition series by dimension. The intersection refinement in B4 below proves uniqueness of the multiset of simple factors by refining any two series. Consequently $\\mathcal R(H_e)$ is free on the simple classes. In particular restriction to dimension detects zero on its positive cone, even for nonreductive $H_e$. Passing to complex coefficients embeds the integral group, with the same monoid of actual classes. We use\n$$\n \\mathcal C_{\\mathcal O}=\\bigoplus_{[e]\\subset U_{\\rm top}}\\mathcal R(H_e),\n \\qquad\n \\mathcal K(\\mathcal O)=\\mathbf C\\otimes_{\\mathbf Z}\\mathcal C_{\\mathcal O}.\n$$\nChanging the representative transports the group by conjugation. Different choices of transporter differ by an inner conjugation and hence give isomorphic fibres.\n\n**Why this computes (4.9).** Evaluation at $e$ is an exact equivalence from $K$-equivariant algebraic vector bundles on its orbit to the representations just described. This is the proved comparison of #131. Here is a matrix construction to see its scope. On an orbit patch, choose a point $z$ and localize so the ranks of powers used in G1 have fixed unit minors. The orbit admits local transporters $g$ with $geg^{-1}=z$ over a finite free extension of the patch ring.",
+      "uses": [
+        "ACD1",
+        "ACG1",
+        "ACC8m",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "1. Construct the chain decomposition with $z$ variable. Use the same graded head vectors as at the chosen point for the longest remaining chains. Invert a nonzero primitive Gram determinant and split off these chains orthogonally. The inverse of that Gram matrix gives regular projection to the complement. Normalize the lower pairings by the finite inverse square root of the Gram correction in G1. Repeat on the complement. Every elimination uses a pivot nonzero at the specified point, and a rank identity holding at all points holds over the reduced patch ring.\n2. For each primitive form choose dual bases for paired signs, symplectic bases for alternating restrictions and orthonormal bases for symmetric restrictions by elimination. The only extensions needed for the last choice are square roots of units. Start with a basis adapted at the chosen point to ensure the selected pivots stay units after shrinking. Equivalently first perform elimination without the square roots, retaining diagonal units, and normalize the columns at the end. This gives the required graded isometry from the fixed model of $e$. Adjoin a root of the determinant as well for the metaplectic lift. Every such extension is finite free by the monic equation and splits into distinct complex choices in each closed fibre.\n3. For the descent calculation write $A\\to B$ for the extension, $m$ its rank and $\\rho$ a representation on $F$ of $H_e$. A section is represented by $v\\in B\\otimes F$ with $v_1=\\rho(g_1^{-1}g_2)v_2$ over $B\\otimes_A B$, where subscripts indicate the two pullbacks. Project onto these sections by taking the trace in the second copy divided by $m$ of $\\rho(g_1^{-1}g_2)v_2$. In a closed fibre this averages over the transporter choices. The cocycle equation makes it a projector with image one copy of $F$. These equalities on fibres are identities, since finite free modules over reduced patches detect equality on all closed fibres. Its image is locally free, by inverting a full-rank minor of the projector and using its constant rank. On overlaps use the same formula with one transporter from each patch. The compositions and the group action using $\\rho(g_{kz}^{-1}k g_z)$ satisfy their identities by the same fibre calculation. Regularity follows from multiplication and the finite free traces. On products with $K$ one can test regular identities on closed points by the matrix charts of C1, or by expansion of a finite sum of independent regular functions of the two sets of variables.",
+      "uses": [
+        "ACD1",
+        "ACG1",
+        "ACC8m",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "An original equivariant bundle is recovered in these coordinates by transporting its fibre, with inverse given by transport back. Equivariant maps are exactly the ones induced by intertwiners on $F$. Exactness is fibrewise because kernel, image and cokernel have constant ranks on the orbit. This gives the claimed equivalence without assuming an algebraic choice of a single transporter on the orbit.",
+      "uses": [
+        "ACD1",
+        "ACG1",
+        "ACC8m",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "ACCLF1",
+  "kind": "statement",
+  "source": "AC companion compact-length.md#clf1-one-polynomial-on-the-tensor-with-the-defining-space, CLF1",
+  "statement": "For an admissible isometry pair with the ascending chain condition one polynomial kills the invariant contraction on the tensor with the dual defining module and on that tensor for every subquotient. If the defining space is zero the pair is finite dimensional.",
+  "stmt_deps": [
+    "ClassicalPairModule"
+  ],
+  "proof_deps": [
+    "ACC1",
+    "ACC8m",
+    "ACCFM1"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 60,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/compact-length.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/compact-length.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use the real compact group $K_0$ with all sheets from C1, its classical matrix space $V$, and an algebraic pair module $W$ as in B1. Suppose $W$ has finite multiplicities for $K_0$ and the ascending chain condition on pair submodules. We shall prove the descending chain condition. The case $W=0$ is immediate. When $V=0$ the compact group is finite, including the rank-zero cover. The finite regular representation contains every simple type by mapping a group basis to the translates of a nonzero vector, then splitting by CFM1. Thus $W$ is finite dimensional. Assume $n=\\dim V>0$.\n\nEquip $V$ with the positive Hermitian form in C1. Write $\\mathfrak k_0$ for the compact Lie algebra in the defining matrices. Choose a real basis $a_1,\\ldots,a_r$ orthonormal for $-\\operatorname{tr}(ab)$. These are skew Hermitian and trace zero, the latter by the bilinear isometry condition. On the complementary real directions choose a basis $b_j$ orthonormal for $\\operatorname{tr}(ab)$. Those directions are Hermitian by differentiating the adjoint formula in C8, and the two spaces are orthogonal by conjugating by $L$. Trace is real on the real form since the elements commute with $J$. The union is a real basis, hence gives a complex basis after complexification. Put $D$ for the Lie action on $W$.",
+      "uses": [
+        "ACC1",
+        "ACC8m",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On $Z=\\operatorname{Hom}_{\\mathbf C}(V,W)$ take the diagonal action $g f=\\rho(g)f g^{-1}$ and its differentiated version $X\\cdot f=D(X)f-fX$. Consider\n$$\n T f=\\sum_i D(a_i) f a_i-\\sum_j D(b_j) f b_j,\\qquad\n M f=\\sum_i D(a_i) f a_i .\n$$\nThe first formula contracts against the inverse tensor of $-\\operatorname{tr}(XY)$ on the whole Lie algebra. The tensor is independent of the dual basis used. Indeed under the pairing it represents the identity, and cyclicity of trace makes the identification equivariant. Thus $T$ commutes with the full diagonal compact action, including disconnected elements. It commutes with the Lie action as well. In a dual basis $u_\\nu,u^\\nu$ the commutator uses the tensor\n$$\n \\sum_\\nu [X,u_\\nu]\\otimes u^\\nu +u_\\nu\\otimes [X,u^\\nu],\n$$\nwhich corresponds to the commutator of $\\operatorname{ad} X$ with the identity. For the grading $S=L/\\alpha$, where $\\alpha=1$ for $L^2=1$ and $\\alpha=i$ for $L^2=-1$, right composition $R_S$ is an involution commuting with the diagonal compact group. Since $S$ commutes with the $a_i$ and anticommutes with the $b_j$,\n$$\n                        2M=T+R_S T R_S .\n                        \\tag{L1}\n$$",
+      "uses": [
+        "ACC1",
+        "ACC8m",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The space $Z$ has finite compact multiplicities. In fact\n$\\operatorname{Hom}_{K_0}(\\tau,Z)=\\operatorname{Hom}_{K_0}(\\tau\\otimes V,W)$ by evaluation, and the finite test splits as a finite sum of simple types by CFM1. Hence on each full isotype of $Z$, the operator $T$ satisfies a nonzero polynomial by linear dependence of its powers. For $w\\in W$ the rank-one maps $\\ell\\otimes w$ lie in finitely many such isotypes since $w$ has finite compact span. A product of their polynomials kills every one of these maps.\n\nFor a nonzero polynomial $p$ set $W_p=\\{w:p(T)(\\ell\\otimes w)=0\\text{ for every }\\ell\\in V^*\\}$. These are pair submodules. The compact statement follows by translating $\\ell$, and the Lie statement by writing\n$$\n \\ell\\otimes D(X)w=X\\cdot(\\ell\\otimes w)+(\\ell\\circ X)\\otimes w .\n$$\nThe family is directed since $W_p+W_q\\subset W_{pq}$. By the ascending chain condition choose a maximal member. It contains every other member and their union is $W$, so **one** nonzero polynomial $p$ satisfies $p(T)=0$ on $Z$. Every expression defining $T$ preserves maps with values in any pair submodule. Consequently the same polynomial kills the analogous operator on $\\operatorname{Hom}(V,Y)$ for each pair subquotient $Y$ of $W$, by lifting maps on the finite-dimensional source. Finite compact multiplicities and local finiteness pass to $Y$ by complete reducibility on finite spans. No norm on $W$ as a whole has been used.",
+      "uses": [
+        "ACC1",
+        "ACC8m",
+        "ACCFM1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

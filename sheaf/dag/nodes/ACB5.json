@@ -1,0 +1,53 @@
+{
+  "id": "ACB5",
+  "kind": "statement",
+  "source": "AC companion cycles.md#b5-length-and-detection, B5",
+  "statement": "One generic component gives the weak length. Nonvanishing on an actual module detects intersection with the tested orbit, and tensor by a finite-dimensional pair restricts its compact class to the stabilizer.",
+  "stmt_deps": [
+    "ACOrbitClass"
+  ],
+  "proof_deps": [
+    "ACB4",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "scope": "Finite modules over finite type complex algebras, with rational actions of the indicated algebraic groups. Retain components.",
+    "issue": 149,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/cycles.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/cycles.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For an irreducible component of the closure of an open orbit let $\\mathfrak q$ be its generic prime. It is a minimal prime of $Y$, since the orbit is open there. The ring $(R/I)_{\\mathfrak q}$ is a field by reducedness and minimality. Each piece in B4 is free of its orbit rank near the generic point, using a trivialization meeting that component. Thus\n$$\n \\dim\\operatorname{AC}_{\\mathcal O}(N)_e\n =\\operatorname{length}_{R_{\\mathfrak q}}N_{\\mathfrak q}.\n \\tag{B5}\n$$\nThe right side is finite by the power filtration. Use one component, since every component meeting the orbit has the same fibre rank. This is the weak multiplicity used in D4. Passing from a sum of lengths to a stabilizer representation requires further information, supplied for induction by R1–R5.\n\nThe following tests hold for an actual bounded $N$.",
+      "uses": [
+        "ACB4",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* Its component at $e$ is nonzero exactly when $e$ belongs to its support. Indeed the zeroth layer there surjects onto $N/\\mathfrak m_eN$, in fact with the same fibre since $I\\subseteq\\mathfrak m_e$. Apply Nakayama at $e$. Conversely all layers vanish locally outside the support.\n* Vanishing of all the weak coordinates is equivalent to zero full class and to support disjoint from $U_{\\rm top}$. This includes the empty top slice. In a short exact sequence with middle term bounded, the cycles of the injection source and the quotient are bounded above by its cycle in the actual-class order. Equality for either implies vanishing of the other at the top.\n* Tensoring by a finite-dimensional algebraic compact representation tensors all fibre classes by its restriction. The same conclusion holds on pair modules with a finite-dimensional pair factor using the tensor filtration, since its Lie action preserves the level and hence contributes no principal symbol. In particular a sign twist preserves the weak class.\n\nIn each test the group acting on fibres includes the central kernel. A difference of virtual classes of dimension zero need not be zero. For example two distinct signs of a reflection have difference of dimension zero.",
+      "uses": [
+        "ACB4",
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

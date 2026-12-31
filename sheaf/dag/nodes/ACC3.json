@@ -1,0 +1,62 @@
+{
+  "id": "ACC3",
+  "kind": "statement",
+  "source": "AC companion compact.md#c3-compact-finite-normalized-sections, C3",
+  "statement": "On a given smooth Levi representation with admissible compact-finite pair, restriction realizes all compact-finite normalized smooth sections as regular compact sections. On the Levi extension of 9.5 this applies to the full extension.",
+  "stmt_deps": [
+    "NormalizedCompactSections"
+  ],
+  "proof_deps": [
+    "ACC1",
+    "ACV1",
+    "ACV2",
+    "SmallerLeviAction",
+    "CompactSectionAction"
+  ],
+  "bmsz": {
+    "scope": "JAMS 9.5 and 10.5, algebraic normalized induction and its comparison with the given ordinary normalized sections. Keep the full compact group and every central part unless a genuine part is specified.",
+    "issue": 335,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/compact.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/compact.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Write $D(p)$ for the positive square root of the absolute determinant of $\\operatorname{Ad}(p)$ on the real nilradical. We use right translations on functions satisfying $f(pg)=D(p)\\sigma(p)f(g)$, where $\\sigma$ is the given extension, trivial on the radical. Equivalently $F(g)=f(g^{-1})$ has left translations and\n$$\n F(gp)=D(p)^{-1}\\sigma(p)^{-1}F(g).\n$$\nThis is the change from the chart action to the convention in (C). For the scalar factor use the normalized scalar on the small block. In the dual chart invert the inducing character and retain the same positive square root. One can compute the modulus by writing left Haar measure on $N\\rtimes L$ as $|\\det\\operatorname{Ad}(l)|_{\\mathfrak n}^{-1}\\,dn\\,dl$. In exponential coordinates on the strictly upper blocks, multiplication is triangular with unit diagonal. The Levi is unimodular by the perfect invariant trace form on its Lie algebra. Its right-translation factor is $D^2$ since substituting $l\\mapsto lp$ multiplies the left integral by $|\\det\\operatorname{Ad}(p)|_{\\mathfrak n}$. The absolute value of the real determinant is unchanged by complexification. Only the order-zero term below depends on the differential of $D$.",
+      "uses": [
+        "ACC1",
+        "ACV1",
+        "ACV2",
+        "SmallerLeviAction",
+        "CompactSectionAction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Restriction to $K_0$ identifies the compact-finite sections with\n$$\n \\mathcal I=(\\mathbf C[K]\\otimes X)^H,\\qquad F(kh)=\\sigma(h)^{-1}F(k).\n$$\nFor injectivity use $K_0P=G_{\\mathbf R}$. A compact-finite section is a matrix coefficient of its compact span with values obtained by evaluation at one. Those values are $H_0$-finite by covariance. Conversely a regular function of this kind extends by the displayed transformation law. It is well defined on the overlap $H_0$, smooth by the local products of C1, and compact-finite by regularity. In particular for each simple compact type $T$ we have\n$$\n \\operatorname{Hom}_K(T,\\mathcal I)=\\operatorname{Hom}_H(T,X)\n$$\nby evaluation at one, with inverse $A\\mapsto[v\\mapsto(k\\mapsto A(k^{-1}v))]$. The right side is finite by joint admissibility. This also gives the finite multiplicities for every twist trivial on $H_0$.\n\nUsing the derivative of a product chart, the first-order factorization of $\\exp(-uY)k$ is $k\\exp(-uZ)\\exp(-uU)$ for $v_Y=Z+U$ as in (N1). The inverse right covariance contributes $+\\tau_0(U)$ and the compact factor gives $-dF_k(kZ)$. Thus the derivative on the ordinary smooth sections is exactly (N1).",
+      "uses": [
+        "ACC1",
+        "ACV1",
+        "ACV2",
+        "SmallerLeviAction",
+        "CompactSectionAction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "CompactSectionStages",
+  "kind": "statement",
+  "source": "Counting v4 §§2.4, 2.6, JAMS §9.6, N2",
+  "statement": "For a real parabolic and a parabolic inside its Levi the normalized regular section pair agrees by evaluation with induction from the refined parabolic, including on the covering kernels.",
+  "stmt_deps": [
+    "NormalizedCompactSections"
+  ],
+  "proof_deps": [
+    "CompactSectionAction",
+    "ACC1",
+    "ACC8m"
+  ],
+  "bmsz": {
+    "scope": "Real isotropic flags for the JAMS isometry groups. Positive strictly decreasing split entries, complex block sizes, even on quaternionic spaces. Use the full compact preimages.",
+    "issue": 511,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/sections.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/sections.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Take a second real parabolic in the Levi with compact Levi $H_1$.\nUse its preimage in $P_0$ for the finer flag. A section with values in\nthe inner section space is carried to $F(k)(1)$, and the inverse sends\n$f$ to $F(k)(h)=f(kh)$ for $h\\in H$. These are regular finite sums,\nby the coproduct of matrix entries, and inverse by covariance. All\ngroups here are the actual inverse images on the cover. A pair of\nlifts acting through a common central kernel is divided out once.\n\nFor a Lie letter take $v=Z+U+N$ in the compact, outer Levi and\nradical spaces. Inside the Levi take $U=Z'+U'+N'$ in its compact,\nnew Levi and radical spaces. The inner compact derivative at one\nacts as $-d f_k(k Z')$. Together with the outer derivative it is\nthe term for $Z+Z'$. The remaining action is the given action at\n$U'$ plus both scalar normalizations. The outer trace is a\ncharacter, zero on the compact and on $N'$ (strict triangularity\non the outer radical by ordering the finer blocks). The finer\nradical has the original radical as an ideal and the inner radical\nas quotient. The trace on a preserved subspace plus the trace on\nthe quotient is the trace on the whole. This identifies both\nnormalizations. An inducing character can be included in $X$\nbefore this computation. We have proved the identity on the\nnormalized pairs at every parameter, irrespective of reducibility.",
+      "uses": [
+        "CompactSectionAction",
+        "ACC1",
+        "ACC8m"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

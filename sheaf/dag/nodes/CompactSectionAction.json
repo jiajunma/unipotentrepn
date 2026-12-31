@@ -1,0 +1,65 @@
+{
+  "id": "CompactSectionAction",
+  "kind": "statement",
+  "source": "JAMS, DOI 10.1090/jams/1082, §9.6, N1",
+  "statement": "For the matrix decomposition and compact stabilizer of N1, (N1) gives a well-defined normalized pair at every parameter. Its regular section functor is exact and preserves admissibility.",
+  "stmt_deps": [
+    "NormalizedCompactSections"
+  ],
+  "proof_deps": [
+    "ACC1",
+    "ACV1",
+    "ACCFM1"
+  ],
+  "bmsz": {
+    "scope": "Real isotropic flags for the JAMS isometry groups. Positive strictly decreasing split entries, complex block sizes, even on quaternionic spaces. Use the full compact preimages.",
+    "issue": 335,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/sections.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/sections.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use a real parabolic $P_0$ with Levi and nilpotent radical of\ncomplexified Lie algebras $\\mathfrak l$ and $\\mathfrak n$. Write\n$\\mathfrak q=\\mathfrak l+\\mathfrak n$, $K_0$ for the full maximal\ncompact, $H_0=K_0\\cap P_0$ for the compact Levi, $K,H$ for their\nalgebraic complexifications. Keep all lifts. We use the matrix\ndecompositions\n$$\n G_0=K_0P_0,\\qquad\n \\mathfrak g=\\mathfrak k+\\mathfrak q,\\qquad\n \\mathfrak k\\cap\\mathfrak q=\\mathfrak h .\n$$\nLet $X$ be a module for $(\\mathfrak l,H)$ with compatible, locally\nalgebraic compact action. Inflate it by zero on $\\mathfrak n$. Use\n$\\tau_z=d\\sigma+\\rho_{\\mathfrak n}+z\\chi$ where $d\\sigma$ is the\nLie action of $X$, $\\rho_{\\mathfrak n}(U)=\\tfrac12\n\\operatorname{tr}(\\operatorname{ad}(U)|_{\\mathfrak n})$, and $\\chi$\nis an $H$-invariant scalar Lie character vanishing on\n$\\mathfrak h+\\mathfrak n$. The trace vanishes on brackets, on\nstrictly upper blocks and on the compact real Lie algebra by\nunimodularity of a compact group (the positive determinant absolute\nvalue is a homomorphism with compact image). It is invariant under\nall of $H$, first on $H_0$ and then by density. Thus $\\tau_z$ is an\n$H$-covariant Lie action with the original compact differential.",
+      "uses": [
+        "ACC1",
+        "ACV1",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use regular sections\n$$\n  I=(\\mathbf C[K]\\otimes X)^H,\\qquad F(kh)=h^{-1}F(k).\n$$\nA section is a finite sum of scalar regular functions times vectors.\nFor $Y\\in\\mathfrak g$ split $v_Y(k)=\\operatorname{Ad}(k^{-1})Y$\nlinearly as $Z_Y+U_Y$ in $\\mathfrak k+\\mathfrak q$. Define\n$$\n  \\xi_YF(k)=-dF_k(kZ_Y),\\qquad\n  D_YF=\\xi_YF+\\tau_z(U_Y)F.                                   \\tag{N1}\n$$\nThe entry derivatives are regular, including on the local sheets\nwhere twice the sheet coordinate is invertible. The formula does\nnot depend on the splitting. Adding $B\\in\\mathfrak h$ to $Z_Y$\nand subtracting it from $U_Y$ gives canceling contributions\n$d\\sigma(B)$ and $-d\\sigma(B)$. At $kh$ use\n$\\operatorname{Ad}(h^{-1})(Z_Y,U_Y)$ and right covariance to\nget $D_YF(kh)=h^{-1}D_YF(k)$. The corresponding substitution at\n$g^{-1}k$ for left translation by $g\\in K$ proves covariance\nwith $\\operatorname{Ad}(g)Y$. For $Y\\in\\mathfrak k$ choose\n$Z_Y=v_Y$ to recover the compact differential.",
+      "uses": [
+        "ACC1",
+        "ACV1",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the bracket first fix a linear splitting on all of $K$.\nThen $\\xi_X v_Y=[Z_X,v_Y]$, where in this calculation $X,Y$ are\nLie letters. Differentiate the coefficient $-kZ_Y$ in the direction\n$-kZ_X$ and subtract in reverse order. The vector-field part of\nthe commutator uses the compact term\n$\\xi_XZ_Y-\\xi_YZ_X-[Z_X,Z_Y]$ with the minus sign of (N1).\nThe multiplication part is $\\tau_z$ applied to\n$\\xi_X U_Y-\\xi_Y U_X+[U_X,U_Y]$. The sum of these two Lie terms is\n$$\n [Z_X,v_Y]-[Z_Y,v_X]-[Z_X,Z_Y]+[U_X,U_Y]=[v_X,v_Y].\n$$\nSplitting independence now gives $[D_X,D_Y]=D_{[X,Y]}$.\nThe calculation takes place on finite spans of coefficient vectors\nfor the letters used. It works over $\\mathbf C[z]$ and at every\nspecialization.\n\nEvaluation at one on a compact test $T$ gives\n$\\operatorname{Hom}_K(T,I)=\\operatorname{Hom}_H(T,X)$ with inverse\n$A\\mapsto(v\\mapsto(k\\mapsto A(k^{-1}v)))$. For admissible $X$ the\nright hand side is finite since $T|_H$ is a finite sum of simple\ntypes. The section functor is exact. Tensoring over the field is\nexact and a lift of an invariant may be averaged inside its finite\ntranslate span. This also proves exactness after imposing a given\ncentral character.",
+      "uses": [
+        "ACC1",
+        "ACV1",
+        "ACCFM1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

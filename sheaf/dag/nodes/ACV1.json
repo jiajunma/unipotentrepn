@@ -1,0 +1,65 @@
+{
+  "id": "ACV1",
+  "kind": "statement",
+  "source": "AC companion passage.md#v1-an-elementary-compact-approximation, V1",
+  "statement": "Compact-finite vectors are dense for continuous Fréchet actions. Their compact action extends uniquely to the algebraic matrix complexification, including the sheet. Every locally finite continuous action extends span by span, and its intertwiners extend.",
+  "stmt_deps": [
+    "ClassicalCompactData"
+  ],
+  "proof_deps": [
+    "ACC8m",
+    "ACCFM1",
+    "ACFA1"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 349,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/passage.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/passage.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Embed $K_0$ faithfully in a finite-dimensional unitary group using the defining matrix and, in type $M$, the scalar sheet coordinate. Add a trivial coordinate so that the total dimension $l$ is positive. Write $U(k)$ for this matrix and put\n$$\n b(k)=\\tfrac12+\\tfrac1{2l}\\operatorname{Re}\\operatorname{tr}U(k),\n \\qquad b_m=b^m\\Big/\\!\\int_{K_0} b^m .\n$$\nUse the normalized mean constructed in CFM1, which also gives a direct concentration estimate with continuous tests. Then $0\\le b\\le1$ and $b(k)=1$ exactly at the identity, by the squared distance of $U(k)$ from $1$. The denominator is positive. Outside any neighborhood of $1$ the maximum of $b$ is less than a number $c<1$ attained as a lower bound on a smaller neighborhood. Its mass estimate shows $\\int_{\\rm outside}b_m\\to0$ geometrically. Every $b_m$ is the restriction of a regular function of the matrix, its inverse and the sheet and its inverse, since complex conjugation of a unitary entry uses the inverse transpose. The translates belong to a finite-dimensional space by matrix multiplication.",
+      "uses": [
+        "ACC8m",
+        "ACCFM1",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For any continuous representation $\\pi$ on a Fréchet space the vectors\n$$\n T_m v=\\int b_m(k)\\pi(k)v\\,dk\n$$\nare compact-finite by translation of the test and converge to $v$. Apply the neighborhood argument to each continuous seminorm of $\\pi(k)v-v$, bounded on this compact set. The integrals exist by finite sums on partitions of small oscillation in the first $j$ seminorms, letting $j$ grow. Refinement bounds the difference by the oscillation and completeness gives existence and commutation with continuous linear maps.\n\nIf $v$ lies in a finite-dimensional invariant subspace $D$ then $T_m|_D$ tends to the identity in matrices and is invertible there for large $m$. Write $v=T_m u$ with $u\\in D$. The formula\n$$\n \\pi(h)v=\\int b_m(h^{-1}k)\\pi(k)u\\,dk\n$$\nis a finite sum of regular coefficients of $h$ times fixed vectors. The same argument applies to a locally finite abstract representation with continuous coefficients, integrating only in $D$. Inverse matrices are linear in the entries on the full bilinear isometry group. The square of the sheet and its reciprocal are matrix polynomials, by the determinants on the dual grading spaces. An odd power of the sheet times a matrix polynomial can be written using the vacuum $\\zeta$, whose sheet exponent is odd in type $M$. Thus even after multiplication by $\\zeta$ every coefficient has precisely the form $a+\\zeta b$ of `AC.Rational`. This includes both central characters.",
+      "uses": [
+        "ACC8m",
+        "ACCFM1",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For uniqueness on the matrix group, a compact-complex matrix $g$ has its positive polar factor $P=(g^\\dagger g)^{1/2}$ in that group. In an orthonormal basis adapted as in C1 the Hermitian adjoint preserves the group, by the real or quaternionic equations or by the pair of dual blocks. For a positive isometry the bilinear form pairs only reciprocal eigenvalues, so all real powers preserve the form and commute with $L$. The unitary part $u=gP^{-1}$ is in $K_0$, as is $uP^{it}$ for real $t$. A polynomial in entries and inverses on this path is a finite sum of exponentials in $t$. Vanishing for all real $t$ forces each coefficient grouped by frequency to vanish, by differentiation at zero and the Vandermonde determinant. At $t=-i$ this gives vanishing at $g$. On a double cover evaluate on both lifts over every compact point and separate $a+\\zeta b$ into its two terms. This is the sheet density argument. It holds also on a product of groups by fixing all but one variable successively.\n\nConsequently all extensions agree on overlaps, preserve invariant subspaces and obey the group law. For the last assertion compare the coefficients of $\\pi(gh)$ and $\\pi(g)\\pi(h)$ on finite spans and use product density. We have proved existence and uniqueness of the algebraic extension, including on disconnected components. A linear map commuting on the real compact group commutes with the extension by testing each vector and algebraic functional on finite spans.",
+      "uses": [
+        "ACC8m",
+        "ACCFM1",
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

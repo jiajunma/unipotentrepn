@@ -1,0 +1,80 @@
+{
+  "id": "NormalizedInductionSpecialization",
+  "kind": "statement",
+  "source": "AC companion C7, S4 and LA5, equation (N6)",
+  "statement": "For every admissible finitely generated joint Levi pair X of a real isotropic flag, normalized induction has finite length and its symbol class equals ∂_s[P^×(gr X)] for every good filtration. Its support is the central fibre of the closure of the punctured support and every open-orbit class in a common bound is recovered by this equality.",
+  "stmt_deps": [
+    "NormalizedSymbolFamily"
+  ],
+  "proof_deps": [
+    "ACB2",
+    "JointSymbolAction",
+    "LeviPuncturedFibres",
+    "ACC6",
+    "ACC7",
+    "ACS3",
+    "ACS4",
+    "ACS2",
+    "ACS1",
+    "ACD1"
+  ],
+  "bmsz": {
+    "scope": "Real isotropic flags for the JAMS isometry groups. Positive strictly decreasing split entries, complex block sizes, even on quaternionic spaces. Use the full compact preimages.",
+    "issue": 335,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/levi.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/specialization.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/sections.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For a finitely generated admissible joint Levi pair $X$ with its\njoint good filtration the comparison is\n$$\n [\\operatorname{gr} I]=\n    \\partial_s [P^\\times(\\operatorname{gr} X)]                 \\tag{N6}\n$$\nin the equivariant group on the nilpotent slice. This holds with\nany good filtration on the left. Use N4 at the given parameter\nand N5 for finite generation after setting $t=0$ and inverting\n$s$. The nilpotence needed there follows from B2 on the joint pair.",
+      "uses": [
+        "ACB2",
+        "JointSymbolAction",
+        "LeviPuncturedFibres",
+        "ACC6",
+        "ACC7",
+        "ACS3",
+        "ACS4",
+        "ACS2",
+        "ACS1",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Apply C6 to these precise covariants. Its proof uses finite free\ncompact isotypes, generation of the localized reduction by\nhomogeneous columns and the isometry pair detector of CLF1–CLF3\non the auxiliary quotient. The last quotient is a pair for the\n**target**, so the same detector applies for any number of Levi\nblocks. This supplies a finite generating space at $(t,s)=(1,0)$\neven if the first columns do not span at that point. Adjoin its\nhomogeneous lifts as in C7. The resulting finite lattice gives\nboth localized reductions. The two parameters act injectively\nseparately by the inclusion in the original covariants.\nConsequently S3–S4 give (N6). By D1 the target cone consists\nof finitely many locally closed orbits. S1–S2 give equality of\nsupports with the special fibre of the closure in N5 and equality\nof every stabilizer class on the open orbits of a common bound.\nIf there is no flag the parabolic is the group itself. Take\n$A=0$ and $\\iota$ the identity. The section identifies by\nevaluation with the original pair and the family is constant,\nso (N6) holds also in this case.",
+      "uses": [
+        "ACB2",
+        "JointSymbolAction",
+        "LeviPuncturedFibres",
+        "ACC6",
+        "ACC7",
+        "ACS3",
+        "ACS4",
+        "ACS2",
+        "ACS1",
+        "ACD1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

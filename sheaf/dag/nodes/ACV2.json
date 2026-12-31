@@ -1,0 +1,74 @@
+{
+  "id": "ACV2",
+  "kind": "statement",
+  "source": "AC companion passage.md#v2-from-the-given-derivatives-to-the-lie-action, V2",
+  "statement": "On the given weakly smooth Fréchet action one obtains continuous Lie derivatives and the same compact-finite pair and lattice of submodules in the real and algebraic presentations.",
+  "stmt_deps": [
+    "ClassicalPairModule"
+  ],
+  "proof_deps": [
+    "ACFA4",
+    "ACFA5",
+    "ACV1"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 348,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/passage.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/passage.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For #350 start with a continuous Fréchet representation whose scalar coefficients along real one-parameter groups are smooth, as in `SmoothModerate`. We give details since an arbitrary weak derivative need not be supplied as a vector by its definition.\n\nFor a real direction $A$, write $v(t)=\\pi(\\exp(tA))v$. All exponentials here lift on the sheet through the identity. For a continuous seminorm $p$ on the representation space take the Banach dual $D_p$ of its normed quotient by $\\ker p$. The map $\\ell\\mapsto(\\ell v)''(t)$ on $D_p$ is a pointwise limit of continuous linear maps by second differences. It is continuous by uniform boundedness. The family for $|t|\\le1$ is again pointwise bounded by scalar smoothness and hence bounded in norm by $C_{p,v}$. Taylor's estimate and the dual norm formula give, for $0<|t|,|s|\\le1$,\n$$\n p\\left(\\frac{v(t)-v(0)}{t}-\\frac{v(s)-v(0)}{s}\\right)\n \\le \\tfrac12 C_{p,v}(|t|+|s|).\n$$\nFor the dual norm formula, uniform boundedness and the local coordinate step below see FA4–FA5. Completeness gives a derivative vector $D_Av$. The difference quotients as operators are pointwise bounded for $0<|t|\\le1$, hence equicontinuous and their limit $D_A$ is continuous. For both uses of uniform boundedness the argument is the same. For a fixed output seminorm the closed sets where all its values are at most $m$, $m=1,2,\\ldots$, cover the complete metrizable input. By Baire one has interior. Subtract two points in that set and rescale to obtain a uniform bound on a neighborhood of zero.",
+      "uses": [
+        "ACFA4",
+        "ACFA5",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now $\\frac d{dt}v(t)=\\pi(\\exp(tA))D_Av$. Take ordered products of the exponentials of a real basis. These are local coordinates since the differential at zero is the identity in that basis. In finite matrix groups use the Cayley chart and the ordinary inverse function theorem. A covering chart is identical on each sheet. The products act jointly continuously by equicontinuity on compact parameter sets, proved by the preceding Baire argument. All successive partial derivatives are obtained by inserting the continuous $D_A$ at the corresponding positions, so scalar tests give smooth functions of these coordinates. The ordinary chain rule at zero shows that the derivative depends real-linearly on the velocity and is the sum of the corresponding basis operators. This last step can be implemented with `coordinate_derivative`. All scalar identities are vector identities by separation.",
+      "uses": [
+        "ACFA4",
+        "ACFA5",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Conjugating one-parameter subgroups gives\n$$\n \\pi(g)D_A\\pi(g)^{-1}=D_{\\operatorname{Ad}(g)A}.\n$$\nDifferentiating at $g=\\exp(tB)$ gives $[D_B,D_A]=D_{[B,A]}$ by matrix multiplication. Complexify by writing each skew matrix as a real part plus $i$ times a real part under the conjugation by $J$. For a compact-finite $v$, the compact translates of $D_Av$ lie in the image under $(B,w)\\mapsto D_Bw$ of the tensor product of the Lie algebra and the finite compact span of $v$. Thus the result is compact-finite. The real compact covariance extends to $K$ by V1. On the compact Lie algebra the algebraic action differentiates to the same operators, first in real directions and then by complex linearity. To realize a complex direction $B$ use $(1+zB/2)(1-zB/2)^{-1}$ near zero and choose the square root through $1$. Its derivative on coefficients is that of the regular action. Only a germ is required, so extend the curve by the identity outside the chart.",
+      "uses": [
+        "ACFA4",
+        "ACFA5",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For #348 the submodule lattices in the two presentations now agree. A subspace stable under $K_0$ is stable under $K$ by the finite-span argument, hence under $\\mathfrak k$ by differentiation in finite-dimensional intersections. The specified real noncompact axes span $\\mathfrak p$ over $\\mathbf C$ by trace duality. Conversely every submodule of the constructed pair is stable under the given axes and the real compact action. The original chain conditions transfer, and all actions are forced by these same generators. This proves `AC.source_coordinates` and `AC.target_coordinates` in the proposed terminology for any source or target in the smooth category. A continuous equivariant map respects these structures on compact-finite vectors by V1 and differentiation.",
+      "uses": [
+        "ACFA4",
+        "ACFA5",
+        "ACV1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

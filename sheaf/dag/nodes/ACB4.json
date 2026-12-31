@@ -1,0 +1,56 @@
+{
+  "id": "ACB4",
+  "kind": "statement",
+  "source": "AC companion cycles.md#b4-the-associated-cycle-and-its-additivity, B4",
+  "statement": "The layer sum is finite and additive. Every equivariant filtration with reduced pieces gives the same stabilizer class at an open orbit of the bound.",
+  "stmt_deps": [
+    "ACOrbitClass"
+  ],
+  "proof_deps": [
+    "ACB3",
+    "ACFA2",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "scope": "Finite modules over finite type complex algebras, with rational actions of the indicated algebraic groups. Retain components.",
+    "issue": 137,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/cycles.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/cycles.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $N$ be finite over $R$. Then $\\operatorname{Supp}N\\subseteq Y$ if and only if $I^mN=0$ for some $m$. Indeed each member of a finite generating list of $I$ has a power annihilating $N$ by the Nullstellensatz. Take $m$ larger than the sum of those exponents minus the number of generators. The converse follows by localization at a point where an element of $I$ is a unit. Use $m=0$ only on the zero module.\n\nFor a bounded equivariant module define\n$$\n \\operatorname{AC}_{\\mathcal O}(N)_e=\n \\sum_{0\\le j<m}\n \\left[\\mathbf C_e\\otimes_R(I^jN/I^{j+1}N)\\right]\n \\quad\\text{in }\\mathcal R(H_e).\n \\tag{B4}\n$$\nThe weak cycle has coordinates the dimensions of these classes. For a module killed by $I$, its restriction to an open orbit is a vector bundle. Lift a basis of a fibre, shrink so the vectors generate by Nakayama, and use transitivity to know the fibre dimension is constant on this orbit. On this open, coefficients of any relation vanish at every closed point, hence are zero by reducedness. Thus the vectors are a local basis. Equivariance is the action on fibres induced by semilinearity. This verifies that (B4) computes the actual bundle class under B3, as in `Bundles.cycle`.",
+      "uses": [
+        "ACB3",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On pieces killed by $I$, exact sequences stay exact on top fibres. The quotient bundle is locally free, so the sequence there splits locally as modules. Now any finite equivariant filtration with pieces killed by $I$ gives the same sum. For increasing filtrations $(L_i),(P_j)$ starting at zero and ending at $N$, insert $L_{i-1}+(L_i\\cap P_j)$ into the first filtration and use the symmetric insertion into the second. The common pieces are\n$$\n (L_i\\cap P_j)\\big/\n \\big((L_{i-1}\\cap P_j)+(L_i\\cap P_{j-1})\\big).\n$$\nIndeed map the numerator onto both subquotients by the two inclusion maps and compute the kernels by subtraction. Every refinement stays within the reduced pieces. This proves independence by reduced additivity. In an exact sequence intersect the middle filtration with the first module and take images in the last. The resulting sequences of corresponding pieces are exact by lifting a representative and subtracting one from the preceding term. This proves additivity of (B4) without exactness of the $I$-adic graded functor.",
+      "uses": [
+        "ACB3",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
