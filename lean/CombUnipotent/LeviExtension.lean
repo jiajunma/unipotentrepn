@@ -1682,3 +1682,7 @@ import CombUnipotent.LeviExtension.PencilOrbitCenter
 import CombUnipotent.LeviExtension.PencilOrbitAmbient
 import CombUnipotent.LeviExtension.PencilOrbitSpan
 import CombUnipotent.LeviExtension.PencilOrbitModel
+import CombUnipotent.LeviExtension.PencilOrbitPositive
+import CombUnipotent.LeviExtension.PencilOrbitNegative
+import CombUnipotent.LeviExtension.PencilOrbitNonzero
+import CombUnipotent.LeviExtension.PencilOrbitRank
