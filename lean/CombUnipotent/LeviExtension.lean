@@ -1184,3 +1184,9 @@ import CombUnipotent.LeviExtension.FormalPointVariables
 import CombUnipotent.LeviExtension.FormalPointRead
 import CombUnipotent.LeviExtension.FormalPointOrigin
 import CombUnipotent.LeviExtension.FormalPointIdentity
+import CombUnipotent.LeviExtension.FormalPointPair
+import CombUnipotent.LeviExtension.FormalPointTime
+import CombUnipotent.LeviExtension.FormalPointEntry
+import CombUnipotent.LeviExtension.FormalPointLift
+import CombUnipotent.LeviExtension.FormalPointSubmodule
+import CombUnipotent.LeviExtension.FormalPointCentral
