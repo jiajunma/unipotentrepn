@@ -48,10 +48,59 @@ span $A$ when the two sets of operators generate $A$ as an algebra.
 The [test on ordered products](../../../CombUnipotent/LeviExtension/WindowWordMultiplicity.lean)
 therefore suffices in the separation argument above.
 
+## Filtering the tests by compact coefficients
+
+[ACPI318319](../../../CombUnipotent/LeviExtension/WindowFamilyMultiplicity.lean)
+combines the trace formula and separation. Use the same finite list of
+pairwise inequivalent simples for both series. Apply the projected trace
+formula to each ordered product $u r(k)$ on both series. Grouping equal
+terms by their simple labels gives the sum of the simple traces weighted
+by the respective occurrence counts. Equality for all products implies
+equality of every count by the preceding test. The two lengths can differ
+in the input. The argument uses a nonzero test on every listed simple.
+
+ACPI320331 constructs the compact test itself. Choose a compact-finite
+vector in each of finitely many modules, with continuous coefficients.
+All coefficients of one such vector factor through the dual of its finite
+orbit span. Left translation replaces the testing functional by its
+composition with a group action. Thus the [sum of the coefficient spaces](../../../CombUnipotent/LeviExtension/WindowProfileFamily.lean)
+is finite dimensional, consists of continuous functions and is stable
+under left translation.
+
+For this sum $W$, choose a basis of the span of evaluations from the
+evaluations at points $a_i$. Extend the coordinates of that basis to
+$W^*$ and use finite dimensional reflexivity to get $b_i\in W$.
+Then $f(g)=\sum_i f(a_i)b_i(g)$ on $W$. Write $M_t$ for the normalized
+left invariant mean on continuous functions, extended linearly to all
+functions. Put
+$$
+ R(f)=M_t\left(\sum_i f(ta_i)b_i(t^{-1})\right).
+$$
+If $f\in W$, the integrand is the reconstruction of its left translate
+at $t^{-1}$, hence is constant $f(1)$. For continuous $f$,
+$g\mapsto R(t\mapsto f(gt))$ equals the mean of
+$g\mapsto \sum_i f(ta_i)b_i(t^{-1}g)$ by left invariance.
+Each of these functions of $g$ belongs to $W$. Apply the finite
+dimensional mean to their coordinates to see that the resulting
+function lies in $W$. This gives [one functional](../../../CombUnipotent/LeviExtension/WindowCompactKernel.lean)
+for the whole family.
+
+On any locally finite compact action with continuous coefficients,
+read the finite dimensional orbit span of $x$ by this functional.
+The resulting vector $Px$ satisfies
+$\ell(Px)=R(k\mapsto\ell(r(k)x))$ for every linear functional $\ell$.
+Separation by linear forms gives linearity and
+[naturality for intertwiners](../../../CombUnipotent/LeviExtension/WindowNaturalIntertwine.lean).
+Every coefficient of $Px$ is in $W$ by the translated reading above.
+Conversely, if all coefficients of $x$ are in $W$, evaluation at the
+identity gives $Px=x$. This proves [idempotence](../../../CombUnipotent/LeviExtension/WindowNaturalIdentity.lean)
+and identifies the image. A nonzero selected vector gives a nonzero
+image. An admissibility bound on the image gives finite dimension.
+
 ## Scope
 
-ACPI301306 and ACPI307317 give these algebraic steps. The application
-still needs the actual compatible projections, generation by the
+These results require the corresponding compact actions and their
+coefficient properties on the actual pairs, generation by the
 specified operators and the comparison with traces on the induced
 modules. The comparison must use the entire compact group, including
 components and the prescribed cover. This batch leaves C-9.4 open.

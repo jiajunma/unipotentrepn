@@ -569,7 +569,27 @@ The formal section fixes time and kills the positive orbit readings.
 [The resulting displacement](../../../CombUnipotent/LeviExtension/CompactPencilPath.lean)
 has constant coefficient zero and, after translation by $T$, agrees
 with the action of the two geometric characters on the scaled grading
-element and the lifted middle element. The realization on a punctured
-neighborhood for the actual signed blocks remains to be supplied.
+element and the lifted middle element.
+**Testing the corrected graphs and adding their ranks.** For a regular
+pencil $T+tA_i+t^2R_i(t)$ use the same positive orbit coordinates and
+time section on every branch. Take the time variable to a square-zero
+element $e$. The remainder vanishes there. Conjugation by a matrix
+$I+eZ_i$ with inverse $I-eZ_i$ leaves
+$T+e(A_i+[Z_i,T])$. This [first derivative](../../../CombUnipotent/LeviExtension/CompactPencilDerivative.lean)
+is a test on the corrected displacement since its base point is fixed.
+If two displacements coincide then $A_i-A_j=[Z_j-Z_i,T]$.
+Thus distinct classes modulo commutators give [distinct graphs](../../../CombUnipotent/LeviExtension/CompactPencilFamily.lean).
+With the signed graph count of D2 this exhausts the fixed graphs,
+including the empty family.
+
+[The transverse rank sum](../../../CombUnipotent/LeviExtension/CartanPositiveLength.lean)
+in ACPI230243 now follows from the length calculation above. For one
+reduced module $N$, each graph contributes the dimension of the fibre
+at its specified middle element. This requires the punctured conjugations
+in the compact cover, the regular parameter on the completed module,
+a nilpotent filtration of the reduction and free orbit layers with the
+specified ranks. The construction of these data on the normalized
+induction lattice and the comparison of the middle signed points with
+the source orbit are still needed.
 
 Apply the result separately to each $J'^i\operatorname{gr}X/J'^{i+1}\operatorname{gr}X$ with $J'=I(Y')$. The sum is the weak source coefficient by [B4](cycles.md#b4-the-associated-cycle-and-its-additivity). The equality of sums follows from exactness on the finite filtration and [S2](specialization.md#s2-specialization-in-one-parameter). An arbitrary point fibre need not be exact on that filtration. In particular the last argument does not replace the layer sum by the dimension of a single fibre of the unreduced module.
