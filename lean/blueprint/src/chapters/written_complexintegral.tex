@@ -1,0 +1,553 @@
+\chapter{A positive integral for the complex step}
+\label{chap:written_complexintegral}
+% Paper entries: A-2.2
+
+We now use (CR1) on the actual complex groups
+viewed as real groups. We identify the polynomial
+module in the oscillator, prove the two estimates
+needed before changing the order of integration,
+and prove positivity for the first integral.
+We allow the first quotient to be zero until the
+comparison in the next chapter.
+
+\section{The real symplectic form and the action}
+
+Equip the complex symplectic rectangle $E$ of
+chapter 21 with the real symplectic form
+$\operatorname{Re}\omega$. We use the restriction
+of the oscillator to the \emph{complex}
+symplectic group of $E$. We give the normalization
+in detail, in particular at a disconnected
+orthogonal factor. Write
+$E=L\oplus L^*$ in complex symplectic coordinates,
+so
+$\omega((q,p),(q',p'))=p'(q)-p(q')$.
+The Schwartz realization uses real Lebesgue
+measure on $L$ and the Heisenberg operators
+\[
+  (T(q,p)\phi)(s)=
+     \exp\big(\mathrm i\operatorname{Re}
+             (p(s)+p(q)/2)\big)\,\phi(s+q).
+\]
+The product phase is one half the real symplectic
+form times $\mathrm i$. We need the following
+two exact symplectic actions, with complex
+determinants and $B:L\to L^*$ symmetric:
+\[
+\begin{split}
+  (q,p)\mapsto(Aq,A^{-t}p)&:\quad
+       \phi(s)\mapsto|\det A|^{-1}\phi(A^{-1}s),\\
+  (q,p)\mapsto(q,p+Bq)&:\quad
+       \phi(s)\mapsto
+            e^{-\mathrm i\operatorname{Re}((Bs)(s))/2}\phi(s).
+\end{split}                                                  \tag{CI1}
+\]
+Direct substitution gives covariance on $T$.
+The normalized Fourier transform for the real
+pairing $\operatorname{Re}p(s)$ exchanges these
+two coordinate spaces with a sign and supplies
+the opposite shear by conjugation. The modulus
+of the Fourier scalar is fixed by the Hilbert
+norm. One can obtain inversion and the isometry
+on Schwartz functions by inserting the Gaussian
+$e^{-\epsilon|\xi|^2}$ in the dual integral.
+The resulting convolution kernel has integral
+one and concentrates at zero by dilation.
+Inversion follows by dominated convergence
+using integration by parts for Schwartz decay.
+Pairing with a second Schwartz function gives
+the isometry, then density gives the unitary
+extension.
+
+For clarity we justify using a genuine group
+action here. The opposite triangular, diagonal
+and triangular factorizations on an invertible
+block give a smooth local choice of unitary
+operators by (CI1). Two operators implementing
+the same linear map on the Heisenberg operators
+differ by a unit scalar, by the commutant
+calculation of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V3}{V3}. Indeed a bounded operator
+commuting with all modulations commutes with
+multiplication by compactly supported smooth
+functions by Fourier inversion. Approximating
+box projections and restricting to nested
+boxes shows it is multiplication by a bounded
+function. Commutation with translations makes
+this function constant, for instance by
+convolution with an approximate identity.
+
+The infinitesimal choice is the symmetrized
+quadratic with the prescribed commutator on
+linear operators. For a shear this is the
+quadratic in (CI1), for the opposite shear
+its Fourier conjugate. For the diagonal
+$\operatorname{diag}(A,-A^t)$ at Lie level
+it is the derivative along $-As$ minus
+$\operatorname{Re}\operatorname{tr}A$.
+The latter is half the real divergence,
+exactly the symmetrization correction.
+These span all symplectic letters. The
+quadratic is unique in the symmetric
+degree-two space by the nondegenerate
+commutator form. Conjugating by any
+implementing operator carries this choice
+to that of the conjugated letter, by
+symmetrization. Thus along a curve in the
+block chart the logarithmic derivative of
+the chosen operators is precisely this
+quadratic on the logarithmic derivative
+of the curve. This follows from the
+product rule on the three factors and
+their exact subgroup formulas. The
+local multiplication scalar is consequently
+constant near identity, by differentiating
+the two products on Schwartz vectors.
+It is one there.
+
+The complex symplectic group is connected
+and simply connected by polar contraction
+and the compact symplectic frame argument
+in chapter 11. Continue the local products
+by paths from one, subdividing into small
+increments. Further subdivision does not
+change a product by the local law. Subdivide
+a path homotopy into rectangles with small
+increments throughout each rectangle.
+The two routes around each have equal
+products by that law, proving independence
+of the path. This gives the action $\Omega$
+on Schwartz space, unitary on the Hilbert
+completion. In particular (CI1) holds on
+the whole indicated subgroups, which are
+connected. This construction commutes with
+orthogonal sums of symplectic spaces, by
+the formulas near one and connectedness.
+It also commutes with transport by a
+complex symplectic isomorphism. One may
+choose compatible coordinates first, then
+use covariance and the same local law.
+It applies to the restrictions from the
+whole symplectic group, including operators
+of determinant minus one in an orthogonal
+factor of the dual pair. There is no choice
+of a component sign left in this restriction.
+For $E=0$ take the trivial action.
+
+
+\section{The polynomial image is the Weyl bimodule}
+
+Take the standard compact Hermitian metric
+on the rectangle. There is an antilinear
+isometry $J_E$ with
+$\omega(u,J_Ev)=(u,v)$, where the Hermitian
+product is linear in the first variable.
+Indeed the matrix of $\omega$ in orthonormal
+bases is unitary and skew, the tensor of the
+two form matrices with the indicated inverse
+in the trace rule. Hence $J_E^2=-1$ and
+$\omega(J_Eu,J_Ev)=\overline{\omega(u,v)}$.
+The two compact groups commute with $J_E$.
+Use successive orthonormal pairs $e,J_Ee$
+and their orthogonal complements. In the
+resulting coordinates
+$J_E(q,p)=(-\bar p,\bar q)$.
+Complexification of the underlying real
+space uses the two slots $u\mapsto(u,J_Eu)$.
+For the Lie algebra the corresponding
+slots are $(X,J_EXJ_E^{-1})$. On the
+factors of the dual pair this is precisely
+compact conjugation in the second slot,
+since it agrees on their compact Lie
+algebras and is antilinear.
+
+Write $T_*(v,w)$ for the complexified
+infinitesimal Heisenberg operator.
+Its commutator form is
+$\mathrm i(\omega\oplus\omega)/2$, by
+restriction to the real vectors above.
+Choose $c^2=-2\mathrm i$ and put
+\[
+         l(v)=c T_*(v,0),\qquad
+         r(v)=-\mathrm i c T_*(0,v).
+\]
+The two sets commute with each other.
+Their commutators are $\omega,-\omega$
+respectively, so they give left and
+right actions of the Weyl algebra $A$.
+On the Gaussian $\phi_0(s)=e^{-|s|^2/2}$
+we have $l(v)\phi_0=r(v)\phi_0$.
+In fact $T_*(u,J_Eu)-\mathrm i
+T_*(J_Eu,-u)$ is a real-direction
+annihilator, since on a real position
+direction this is differentiation plus
+the corresponding real coordinate and
+on momentum directions the identity
+follows by applying $J_E$. The resulting
+pair is $(v,\mathrm i v)$ with
+$v=u-\mathrm i J_Eu$. Such $v$ span $E$
+over the complex numbers, as is seen by
+also using $\mathrm i u$.
+
+Consequently
+\[
+                A\longrightarrow{\cal S}(L),\qquad
+                  b\longmapsto l(b)\phi_0                 \tag{CI2}
+\]
+intertwines right multiplication too.
+Its image consists of all polynomials
+in the real variables times the Gaussian.
+Indeed every position and derivative
+is a linear combination of the two
+sets of operators, and the right
+letters can be moved to the Gaussian
+and replaced by left letters in reverse
+order. The map is injective since it is
+nonzero and a bimodule map out of the
+simple Weyl algebra. To check simplicity,
+take repeated commutators with letters
+in a symplectic basis. On ordered words
+these differentiate the monomials in
+the paired variables up to signs. A
+nonzero element of minimal degree in a
+two-sided ideal is therefore scalar.
+
+By the quadratic computation above, the
+first complexified Lie action is left
+multiplication by the quadratic of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#O1}{O1},
+and the second is minus right multiplication
+by that quadratic. Indeed these give
+the required commutators on the respective
+letters, and the scalings of $l,r$
+preserve symmetrized quadratic spaces.
+On the diagonal the action is thus the
+commutator. This verifies the signs of
+(CR4). The full compact symplectic group
+of $E$ fixes the Gaussian, since its
+infinitesimal action kills one in the
+bimodule and it is connected. In particular
+both compact factors act on (CI2) by
+their natural action on letters, also at
+the disconnected elements.
+
+The image is dense in the Schwartz topology.
+One proof is to apply a continuous linear
+functional zero on that image to
+$\phi_0(s)e^{\zeta\cdot s}$, with the
+independent real coordinates of $s$ used
+in the dot product. The power series
+converges in every Schwartz seminorm
+locally uniformly in $\zeta$, by the
+Gaussian with an additional bounded
+exponential in $|s|$ and polynomial factors.
+All coefficients vanish. At imaginary
+$\zeta$ Fourier inversion then kills
+$\phi_0$ times any compactly supported
+smooth function. The integral is legitimate
+in Schwartz seminorms by rapid Fourier
+decay. Dividing by $\phi_0$ on compact
+supports and using expanding smooth cutoffs
+proves the assertion by separation.
+
+\section{Polar weights}
+
+For either space $U$ of dimension $s$ put
+$\nu_U=s-1+\eta_U$. For the full complex
+isometry group use compact factors and
+nonnegative decreasing logarithms of the
+large singular values $t_i$, $1\le i\le
+\lfloor s/2\rfloor$. The other logarithms
+are their negatives and one more zero in
+odd dimension. In the empty case sums and
+maxima here are zero. For compact-uniform
+upper bounds the radial measure is bounded
+by a constant times
+\[
+          \exp\left(2\sum_i(\nu_U-2i+2)t_i\right)\,dt .
+                                                               \tag{CI3}
+\]
+In fact the positive polar part still
+preserves the form, by functional calculus
+or by pairing reciprocal singular spaces.
+Its logarithm is Hermitian and skew for
+the bilinear form. Opposite eigenspaces are
+paired, with orthonormal paired bases by
+the unitary form matrix. Complete on the
+zero space using the compact real or
+quaternionic structure. This gives the
+compact reduction. In D the full orthogonal
+group permits the last sign change.
+
+At a regular diagonal logarithm each
+positive root gives a complex root line,
+thus two real directions on the compact
+side paired with two on the noncompact
+side. In the two root spaces take the
+compact combinations $e+\sigma e$
+and $\mathrm i(e-\sigma e)$ and the
+complementary differences, with $\sigma$
+compact conjugation. Translating the
+compact directions through the diagonal
+element and projecting off the other
+compact factor gives one $\sinh\alpha(t)$
+on each of the two directions. Dividing
+the first compact variable by the diagonal
+centralizer therefore gives the Jacobian
+$\prod_{\alpha>0}|\sinh\alpha(t)|^2$
+up to constant. As in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AP1}{AP1} compact charts
+on that quotient suffice, the walls have
+measure zero by the lower-dimensional
+parametrization, and integration counting
+preimages is an upper bound. The paired
+roots $t_i\pm t_j$ give $2(\lfloor
+s/2\rfloor-i)t_i$ in the positive sum.
+Add $t_i$ for an odd symmetric space
+and $2t_i$ for an alternating space.
+This gives (CI3), including the empty
+root system. The density is two-sided
+invariant by the nondegenerate trace
+pairing and the component representatives.
+
+For $g\in G$, $v\in H$ write $u_i,v_j$
+for the respective nonnegative logarithms.
+For a continuous Schwartz seminorm $P$,
+chosen independently of the group elements,
+we have
+\[
+ |(\Omega(v,g)\phi,\psi)|
+ \le P(\phi)P(\psi)\exp\left(
+ -N\sum_i u_i-n\sum_j v_j+
+                   2\sum_{i,j}\min(u_i,v_j)\right).          \tag{CI4}
+\]
+To check this, the singular logarithms of
+the action on the complex rectangle are the
+differences of all the signed logarithms.
+Group them in opposite pairs $w,-w$ with
+$w\ge0$. The squeeze by these factors is
+compact-conjugate in the polar decomposition
+to a diagonal action on the chosen position
+and dual spaces. By (CI1) its coefficient
+is bounded by the supremum norm of one
+function times the integral norm of the
+other times $e^{-\sum w}$, by choosing the
+expanding positions. The two compact
+transports are absorbed in a continuous
+Schwartz seminorm by compactness and joint
+continuity. Each pair of signed nonnegative
+entries $u_i,v_j$ contributes
+$|u_i-v_j|+u_i+v_j=2\max(u_i,v_j)$ to
+$\sum w$. Each extra zero against a signed
+pair gives its single nonnegative entry.
+This proves (CI4).
+
+The action is smooth moderate on Schwartz
+space. Smoothness follows from the local
+factors (CI1) and Fourier conjugation.
+For growth apply words in the Heisenberg
+letters and take Hilbert norms. Covariance
+bounds each such seminorm after translation
+by polynomial matrix height times finitely
+many seminorms of the same order. These
+generate the topology by applying the
+Fourier supremum estimate to weighted
+derivatives, as in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AP2}{AP2}. Explicitly use
+Cauchy--Schwarz with a sufficiently high
+inverse power of $1+|\xi|^2$ in Fourier
+inversion. The converse follows by
+integrating with an inverse polynomial
+weight.
+
+
+\section{Propagation and the first radical}
+
+Use a positive smooth moderate input
+$\pi$ with compact-finite module $X$
+as in (CR4). All inner products are
+linear in the first variable. Suppose
+the input satisfies
+\[
+ |(\pi(g)w,w')|
+   \le P_0(w)P_0(w')(1+u_1)^b
+         \exp\left(-\sum_i(s-2i+2)u_i\right) ,              \tag{CI5}
+\]
+where $P_0$ is a continuous seminorm,
+$b\ge0$ and $s$ is the defining dimension
+one step before $W$. For a seed with
+no noncompact coordinates take $s=0$.
+A determinant twist does not change this
+estimate. We require, when $W$ has
+noncompact coordinates,
+\[
+                        D=s+N-2\nu_W\ \ge 2 .               \tag{CI6}
+\]
+For a preceding size $a'$ we have
+$s=n-a'+\eta_W$ by (CR2), whence
+$D=a-a'+2$. Thus distinct successive
+sizes give $D\ge4$ since the parity is
+fixed throughout (CR1).
+
+On the tensor product of Schwartz space
+and the input define
+\[
+ B_v(\phi\otimes w,\psi\otimes w')
+          =\int_G(\Omega(v,g)\phi,\psi)
+                              (\pi(g)w,w')\,dg .             \tag{CI7}
+\]
+This integral is absolutely convergent,
+with the bound (CI5) on the new group
+using $s_{\rm new}=n$ and a possibly
+larger polynomial exponent. Indeed by
+(CI3)--(CI5), after taking out
+$e^{-n\sum v_j}$ the exponent is
+\[
+                  -\sum_i(D+2i-2)u_i+
+                              2\sum_{i,j}\min(u_i,v_j).
+\]
+For each $i$ bound its sum of minima by
+$i\min(u_i,v_1)+\sum_{j>i}v_j$. Integration
+in $u_i$ is then bounded by a polynomial
+in $1+v_1$ times the exponential from
+the latter sum. In detail enlarge to the
+positive orthant, dominate the polynomial
+by a product of the individual weights,
+split at $v_1$, and use the remaining
+tail $e^{-2i(u_i-v_1)}$ beyond that point.
+Summing over $i$ the latter sums are at
+most $\sum_j(j-1)v_j$. The same estimate
+applies to the integral of absolute values
+before performing any quotient. If there
+is no $u_i$ just use (CI4) and compactness.
+
+Extend (CI7) by the projective seminorms
+of $P\otimes P_0$ in each argument to the
+completed projective tensor product.
+The integral of the absolute value for
+finite sums has that bound by taking the
+infima over presentations. In the completion
+the $L^1$ limit represents the pointwise
+pairing by continuity and an almost
+everywhere converging subsequence. The
+smooth moderate tensor actions extend
+also. For example on finite tensors their
+derivatives on compact parameter sets
+are bounded in each projective seminorm
+by a fixed continuous seminorm of the
+tensor. Integrating first derivatives in
+charts gives differentiability of the
+limits, and iteration gives smoothness.
+The same estimates with polynomial height
+give moderate growth.
+
+Inversion of Haar measure makes $B_1$
+Hermitian. The form kills diagonal
+source differences separately in both
+variables by translation, and $B_v$
+is obtained from it by acting by $v$
+on the first argument. The target
+preserves $B_1$. Divide by its closed
+radical to obtain a smooth moderate
+Fr\'echet quotient. The target estimate
+descends by the quotient seminorm as in
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AP3}{AP3}. In particular it can be used for
+a second integration with outside space
+$Z$ of dimension
+\[
+                      m=n+2a=2(N+\eta_V)-n .
+\]
+The margin is $n+m-2\nu_V=2$ exactly.
+The two absolute estimates just given
+prove absolute integrability on $G\times H$
+for pure vectors in the two oscillators
+and the input. Finite sums and the
+completed tensors follow by the same
+projective bounds. The exchange of the
+two integrals is valid before any
+nonvanishing assertion.
+
+The compact-finite module of the first
+quotient receives a surjection from (CR4).
+Indeed (CI2) and the compact-finite input
+give a dense tensor span by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#V1}{V1}. This
+span consists of target compact-finite
+vectors. All its source Lie and compact
+relations vanish by (CI7). Projection
+to any target compact type preserves
+that span and is continuous on the
+quotient. The type in (CR4) has finite
+multiplicity by the finite generation
+and compact multiplicity argument of
+chapter 11. In the auxiliary row the same
+argument uses only the nilpotent graph
+symbol bound. Equivalently all compact
+invariant polynomials on that graph
+are constant, by dilation on each nilpotent
+orbit and closure at zero, so averaging
+the finite symbol generators as in
+chapter 11 gives finite multiplicities.
+Thus the projected dense image is finite
+dimensional and closed. This proves the
+surjection on every type. In particular
+the radical quotient at a strict step
+is zero or simple by (CR7), compact density
+and \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AS3}{AS3}.
+
+\section{Positivity on the distinct list}
+
+We prove $B_1\ge0$ for a distinct list.
+At a compact source this follows by
+orthogonal averaging. Otherwise $D\ge4$.
+Split the target $V$ as the orthogonal
+sum of two spaces of its own kind of
+dimensions $l,N-l$. Choose
+\[
+ l=\begin{cases}
+       n+1 & W\text{ alternating},\\
+       \text{the smallest even integer strictly above }n-2
+                                     & W\text{ symmetric}.
+    \end{cases}
+\]
+In the first line $V$ is symmetric and
+$N=n+a+1$. In the second it is alternating
+and $N=n+a-1$, even and at least $n$.
+Thus the split exists, and
+\[
+        0<l-\nu_W\le2,\qquad
+                 N-l+s-\nu_W=D-(l-\nu_W)>0 .              \tag{CI8}
+\]
+The restriction of the oscillator to $G$
+is the product of the two oscillator
+actions by the direct sum construction.
+By (CI3) and (CI4) the first oscillator
+coefficients on Schwartz vectors belong
+to $L^2(G)$ because $l>\nu_W$. Those of
+the second oscillator tensored with
+$\pi$ also belong to $L^2(G)$ by (CI5)
+and the second inequality of (CI8).
+In the latter calculation the index
+corrections $-2i+2$ in the polar and
+input weights cancel after squaring.
+Both representations on their Hilbert
+completions are unitary with strongly
+continuous action, by density of the
+smooth vectors and preservation of norms.
+
+Apply the matrix coefficient inequality
+proved in \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AP4}{AP4} to finite lists of vectors
+in these two spaces, the input included
+with the second. It gives nonnegativity
+of the sum of the integrals of the products
+of corresponding coefficient entries.
+That sum is exactly the diagonal value
+of (CI7) for a finite sum of split tensors.
+Such tensors are dense, for instance by
+(CI2) on the orthogonal sum, since
+polynomials times the product Gaussian
+are finite sums of products. This proves
+the inequality on the full tensor and
+positivity after dividing by the radical.
+
+We used a strictly larger first size
+only for this positivity argument. The
+second integration at equality of sizes
+needs just absolute convergence. The
+next chapter determines its rank by
+another model.
