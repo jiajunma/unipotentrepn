@@ -10497,3 +10497,14 @@ vacuum coordinate and its inverse.
   \leanok
   Compose the substitution with the time derivative map and take the affine direction $v$ of the resulting local dual point. Its origin and time derivative are the specified ones. Thus the variation of the centered, corrected pencil equals $[d(v),T]+A$. The rational-value identities for the path now identify the derivative of every series reading with the corresponding linear form on that vector.
 \end{proof}
+
+\begin{lemma}[Separation modulo commutators]
+  \label{lem:levi_pencil_separation_vector}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_separation_entry, BMSZ.Theory.LeviExtension.Effective.pencil_separation_base, BMSZ.Theory.LeviExtension.Effective.pencil_separation_vector}
+  \leanok
+  If $A-B$ is not a commutator with $T$, then for every $X,Y$ some linear form distinguishes $[X,T]+A$ from $[Y,T]+B$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Suppose all linear readings of $[X,T]+A$ and $[Y,T]+B$ coincide. Linear forms separate endomorphisms, so these vectors are equal. Subtracting and using bilinearity gives $A-B=[Y-X,T]$. Thus if $A-B$ is not an ambient commutator with $T$, there must be a linear reading on which the corrected tangent vectors disagree.
+\end{proof}

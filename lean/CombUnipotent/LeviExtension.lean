@@ -1458,3 +1458,6 @@ import CombUnipotent.LeviExtension.PencilTangentVector
 import CombUnipotent.LeviExtension.PencilTangentImage
 import CombUnipotent.LeviExtension.PencilTangentEntry
 import CombUnipotent.LeviExtension.PencilTangentPath
+import CombUnipotent.LeviExtension.PencilSeparationEntry
+import CombUnipotent.LeviExtension.PencilSeparationBase
+import CombUnipotent.LeviExtension.PencilSeparationVector
