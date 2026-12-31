@@ -1,0 +1,79 @@
+{
+  "id": "ClassicalSignExtremum",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/classical.md §F3",
+  "statement": "If E occurs on parabolic sign in a classical group and its generic order equals the parabolic length, each contributing color list is exactly the corresponding column list up to permutation. Each coloring orbit contributes a line. In type D this bound holds on the whole restriction of its signed group lift.",
+  "stmt_deps": [
+    "HeckeParabolic",
+    "SignedColumnPartitions"
+  ],
+  "proof_deps": [
+    "SignedParabolicTest",
+    "SignedPermutationLabels",
+    "CountingSignTest",
+    "SymmetricSignBlocks",
+    "HeckeSignTruncation"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 728,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/classical.md",
+      "papers/BMSZ_JEMS_correction.tex#L163",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=25"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/classical.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Fix a standard parabolic $P$ of a classical factor, and let\n$E$ occur in its sign induction with $a_{\\rm L}(E)=n_P$,\nthe number of its positive roots. We shall use the following\nconsequence of Y3 repeatedly. If any other parabolic $Q$\nhas sign on restriction of $E$ then $n_Q\\le n_P$. When\nworking in type $D$ with an equal pair, it suffices for\nthis test to find sign on the **whole** restriction from\nthe larger group. If it occurs only in the other half,\nconjugate $Q$ by a sign change normalizing the simple\nsystem and exchanging the two tips. This exchanges the\nhalves and preserves $n_Q$. In particular we may first\nwork on the whole restriction.\n\nEvery standard parabolic is of the form in B4. In a chain\nbreak at the omitted edges between coordinates, leaving\nthe terminal segment signed if its sign generator is\npresent. In type $D$ with both tips present take the\nconnected tail through the fork as the signed block,\nof size two if isolated from its preceding chain.\nWith at most one tip present choose the corresponding\nordinary chain, conjugating by a last sign change if\nnecessary. Missing generators separate consecutive\nblocks, including singletons. The resulting sizes\nmay be permuted together with their coordinates by\nconjugation. For a pure symmetric group just use the\nordinary blocks.",
+      "uses": [
+        "SignedParabolicTest",
+        "SignedPermutationLabels",
+        "CountingSignTest",
+        "SymmetricSignBlocks",
+        "HeckeSignTruncation"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a coloring with nonzero sign space take the ordinary\nsizes $l_i+r_i$ of B4. Include one extra position $*$ of\nsize $k$ for a signed block, with all its letters of the\nrequired color, choosing this color if there are two\npossibilities. For $k=0$ leave it empty. In the symmetric\ncase there is just one color and no extra position.\nThe number of positive roots is\n$$\n       f=\\sum_i\\binom{l_i+r_i}{2}+\n       \\begin{cases}\n       k^2 & B,C,\\\\\n       k(k-1) & D,\\\\\n       0 & A .\n       \\end{cases}                                            \\tag{3}\n$$\nCount the pairs in ordinary blocks, two roots per pair\nin a signed block and an extra root per coordinate in\n$B,C$. Padding with zero ordinary sizes is allowed.",
+      "uses": [
+        "SignedParabolicTest",
+        "SignedPermutationLabels",
+        "CountingSignTest",
+        "SymmetricSignBlocks",
+        "HeckeSignTruncation"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For either color consider its list $z$ including $*$ if\nassigned to it. By B2 and B4 its decreasing rearrangement\nhas partial sums bounded by the column partition $\\gamma$\nof that color and equal total. Pad both with zeros using\nadditional ordinary positions. Keep the other color\nfixed for the moment. There is a permutation $y$ of\n$\\gamma$ such that\n$$\n                    \\nabla_z f\\cdot (y-z)\\ \\ge\\ 0 .\n$$\nIndeed order positions by decreasing derivative, and\nplace the largest column lengths first. Every prefix\nsum of $y-z$ in this order is nonnegative by the bound\non arbitrary subsets, and the total is zero. Multiply\nthe prefix sums by consecutive derivative differences\nand add. Expanding (3) now gives\n$$\n f(y)-f(z)=\\nabla_z f\\cdot(y-z)\n       +\\tfrac12\\sum_{i\\ne *}(y_i-z_i)^2\n       +(y_*-z_*)^2 ,\n$$\nomitting the last term where absent. This is strictly\npositive if $z$ was not a permutation of $\\gamma$.\n\nMake this replacement successively on the colors,\nrecomputing the derivatives. At the end the two lists\nare precisely the column lists in some orders. The new\nsizes define a parabolic by B4, allowing a missing\nsigned tail and $D_1$ as a singleton. Its sign occurs\nby the equality construction of B2 and B4. If either\noriginal list failed to be its column list up to\npermutation, (3) has strictly increased, contrary to\nY3. Thus **each** contributing coloring has exactly\nthe column lists and contributes one dimension for\nits coloring orbit. This already proves the symmetric\ngroup case.",
+      "uses": [
+        "SignedParabolicTest",
+        "SignedPermutationLabels",
+        "CountingSignTest",
+        "SymmetricSignBlocks",
+        "HeckeSignTruncation"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}
