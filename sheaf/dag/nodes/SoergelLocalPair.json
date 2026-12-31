@@ -1,0 +1,69 @@
+{
+  "id": "SoergelLocalPair",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/local.md §J2",
+  "statement": "On two adjacent graphs with x<xs, common projected sections contain both lower steps and give the graph of a surjection of the new steps from shorter to longer. Appending s realizes this pair filtration on each endpoint with the shifted degrees and opposite forms of (P).",
+  "stmt_deps": [
+    "SoergelLocalTest"
+  ],
+  "proof_deps": [
+    "SoergelLocalProjection",
+    "SoergelGraphFlag",
+    "SoergelAdjoint",
+    "HeckeMultiplication"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/local.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Adaptation of Williamson, Local Hodge theory of Soergel bimodules, https://arxiv.org/abs/1410.2028, to filtrations at one fixed ordinary point and the explicit two-graph tests of J1–J5.",
+  "proof": [
+    {
+      "text": "Fix $x<u=xs$ and write $\\beta=x\\alpha_s$, a positive\nlinear form. For an object $B$ as in J1 let $W^k$\nbe the image in $V_x\\oplus V_u$ using the **same**\nsections of $B$ of degree $\\le k$ at both positions.\nThen\n$$\n       V_x^{k-2}\\oplus V_u^{k-2}\n                  \\subset W^k\\subset V_x^k\\oplus V_u^k .\n$$\nThe projections to each factor are onto its indicated\nfiltered space. The first inclusion follows by acting\non a section by a right linear form minus the left linear\nform agreeing with it on the unwanted graph. On the\nother graph the resulting scalar is nonzero at $p$\nfor a suitable choice, for instance the simple equation.\nIn the quotient by the left side, $W^k$ is the graph\nof a surjection from the new part at $x$ onto the new\npart at $u$.",
+      "uses": [
+        "SoergelLocalProjection",
+        "SoergelGraphFlag",
+        "SoergelAdjoint",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is the last, directional assertion. A section\nprojecting to zero on $x$ has projection at $u$ divisible\nby $\\beta$ **in** $P_u B$. It suffices to check this\nat the prime of $\\beta$ by freeness. Over this local\nring $D$ a word decomposes as a sum of single graphs\n$D_a$ and pairs of graphs $a,t_\\beta a$ with coordinates\ncongruent modulo $\\beta$. Single graphs occur only for\n$a^{-1}\\beta>0$. To prove this start at the unit and\nappend a simple letter $r$. For a single graph the two\npossible coordinates split when $a\\alpha_r$ is a unit,\nby the two evaluations of H2. The sign condition then\npersists because $r$ reverses only its own positive\nroot. When $a\\alpha_r$ defines this mirror we get the\ncongruent pair. For a pair where $a\\alpha_r$ defines the\nmirror, restricting to $R^r$ gives two copies of the\nsame action on a free module, so extension gives two\npairs. In the remaining case the two values of the\nlast root on the pair form a unit in the congruent\npair ring. The extension adjoining the last coordinate\nsplits there into two copies by evaluation at that unit\nand its negative. Their right actions give the original\npair and the pair translated by $r$. This proves the\ndecomposition. Since $u^{-1}\\beta<0$ there is no\nunpaired $u$, proving divisibility for words. It passes\nto a summand by applying its projector, which acts on\neach projected lattice separately.",
+      "uses": [
+        "SoergelLocalProjection",
+        "SoergelGraphFlag",
+        "SoergelAdjoint",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If the $x$ value of a section of degree at most $k$\nlies in $V_x^{k-2}$, write its projection in the\nhomogeneous free basis. The coefficients of generators\nof degree $k$ are constants and vanish, working in the\nindicated parity. Lift all the remaining generators by\nhomogeneous sections of degrees $\\le k-2$ and subtract\nthe same polynomial combination. Such subtraction\nchanges the $u$ value only in $V_u^{k-2}$. The remaining\nprojection at $x$ is identically zero, so divisibility\nshows the $u$ value lies in $V_u^{k-2}$ too. This\nproves the graph assertion.\n\nThe graph $x$ of $BB_s$ at $p$ is the above direct\nsum, with filtration at degree $d$ equal to $W^{d+1}$\nand form\n$$\n                          (q_x\\oplus q_u)/\\beta(p).             \\tag{P}\n$$\nIndeed write $BB_s=B\\otimes_{R^s}R(1)$ and evaluate\nthe last variable at the $x$ graph. The only input\ngraphs are $x,u$, and every last polynomial contributes\nthe common left scalar $xf$. This gives the filtration\nby absorbing that polynomial on the left, including\nthe degree shift. The two coefficients in the last\nletter of the left form are $1/(x\\alpha_s)$ and\n$-1/(u\\alpha_s)$ by H4, which agree. At the output\n$u$ one gets the identical filtered space with negative\nform. All these formulas are natural for bimodule\nmaps on $B$.",
+      "uses": [
+        "SoergelLocalProjection",
+        "SoergelGraphFlag",
+        "SoergelAdjoint",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

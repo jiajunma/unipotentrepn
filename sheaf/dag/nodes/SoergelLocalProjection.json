@@ -1,0 +1,62 @@
+{
+  "id": "SoergelLocalProjection",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/local.md §J1",
+  "statement": "The single graph inclusion splits on the left. Projection is its dual in the left form. For B_y the projected generators on x have degrees −ℓ(x)−i with multiplicities [v^i]h_{x,y}. For nonidentity y all are strictly negative.",
+  "stmt_deps": [
+    "SoergelLocalTest"
+  ],
+  "proof_deps": [
+    "SoergelHom",
+    "SoergelAdjoint",
+    "SoergelSummands",
+    "SoergelGraphFlag",
+    "HeckeMultiplication"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/local.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Adaptation of Williamson, Local Hodge theory of Soergel bimodules, https://arxiv.org/abs/1410.2028, to filtrations at one fixed ordinary point and the explicit two-graph tests of J1–J5.",
+  "proof": [
+    {
+      "text": "Use the **left** forms of H4 and the modules of H9. Fix\n$p$ strictly inside the positive chamber of the space on\nwhich $R$ consists of polynomial functions. For $B$ a\nword or a summand write $\\Gamma_x B$ for the module\nsupported only at graph $x$, and $P_x B$ for the image\nof $B$ under projection to $x$ in the generic splitting.\nThese are different lattices in the same generic space.\n\nThe single-graph inclusion splits as a map of graded left\nmodules. Indeed by H3 applied on the reversed side, the\nsource is free and injects on reduction. Lift a homogeneous\nbasis of its reduction to the source and complete its image\nto a basis of the reduced target. Homogeneous lifts give\na basis upstairs, since boundedness below gives generation\nand the ranks, or the graded dimensions, give independence.\nBy perfection of the whole form, restriction identifies\n$P_x B$ with the left dual of $\\Gamma_x B$. Every linear\nfunctional extends by the splitting, and after generic\nextension only its $x$ coordinate pairs with this graph.\nFor $B_y$, a generator of the costalk $\\Gamma_x B_y$\nhas degree $\\ell(x)+i$ with multiplicity $[v^i]h_{x,y}$\nby (F) for $\\Delta_x$. Left and right generator degrees\non a single graph agree since the actions differ by $x$.\nConsequently the projection $P_x B_y$ is free with\ngenerator degrees $-\\ell(x)-i$. It is zero unless\n$x\\le y$, and for $y\\ne1$ all its generators have strictly\nnegative degree. All degrees have the parity of $\\ell(y)$\nas for the original word.",
+      "uses": [
+        "SoergelHom",
+        "SoergelAdjoint",
+        "SoergelSummands",
+        "SoergelGraphFlag",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the local ring at $p$ choose a linear form $f$ for\nwhich $(xf)(p)$ are distinct for the different $x$.\nThis avoids a finite union of proper hyperplanes since\nthe open chamber point has trivial stabilizer. Lagrange\ninterpolation in right multiplication by $f$, with left\ncoefficients and unit denominators $xf-yf$, projects\nonto each graph there. Thus the two lattices agree\nlocally and the orthogonal splitting can be evaluated\nat $p$.\nLet $V_x$ be the resulting graph space with real\nnondegenerate form $q_x$ and let $V_x^k$ be its increasing\nfiltration spanned by values of homogeneous sections of\n$P_x B$ of degrees $\\le k$. In a homogeneous basis it is\nexactly the span of basis values up to $k$. Set $V_x^k=0$\nbelow the first degree. We will prove for $B_y$ that\n$q_x$ on every $V_x^k$ is nondegenerate and that the\nnew orthogonal part for $k\\equiv n=\\ell(y)\\bmod 2$\nhas definite sign\n$$\n                         (-1)^{\\ell(x)+(n+k)/2}.               \\tag{S}\n$$\nFor a polarized sum of index $n$ this follows from the\nindividual assertions by the sign factors in H6. Empty\nspaces always satisfy the prescribed sign. Orthogonal\nsummands with their induced forms inherit nondegeneracy\nand the sign on the new piece, since all the projections\nand filtrations split.",
+      "uses": [
+        "SoergelHom",
+        "SoergelAdjoint",
+        "SoergelSummands",
+        "SoergelGraphFlag",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "SoergelFirstPairing",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/local.md §J5",
+  "statement": "For B_y having an identity graph, every nonzero minimal-degree bimodule map g:R→B_y satisfies g* g≠0 as a polynomial. In a one-dimensional minimal space the same holds for any two nonzero minimal maps in opposite directions.",
+  "stmt_deps": [
+    "SoergelLocalTest"
+  ],
+  "proof_deps": [
+    "SoergelLocalHodge",
+    "SoergelLocalProjection",
+    "SoergelAdjoint",
+    "SoergelHom"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/local.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Adaptation of Williamson, Local Hodge theory of Soergel bimodules, https://arxiv.org/abs/1410.2028, to filtrations at one fixed ordinary point and the explicit two-graph tests of J1–J5.",
+  "proof": [
+    {
+      "text": "Let $B_y$ have a nonzero identity-graph projection.\nTake a nonzero homogeneous bimodule map $g:R\\to B_y$\nof the **smallest** possible degree $a$. Its value\nat one belongs to $\\Gamma_1 B_y$. This is a free\nmodule with smallest generator degree $a$ by J1.\nIn homogeneous bases the value is a nonzero constant\ncombination of precisely those generators, so it is\nstill nonzero at $p$. Under the perfect duality with\n$P_1 B_y$ it vanishes on every generator of degree\nless than $-a$ because the polynomial degree of\nthat pairing would be negative. All projection\ngenerators have degree at most $-a$. Thus at $p$\nthe vector lies in the last new orthogonal part\nof the projection flag, using nondegeneracy at\neach step. By (S) it has nonzero square. At the\nidentity graph the right and left pairings agree\nby (R) of H4. Consequently the polynomial\n$$\n                            g^*g\\in R_a^{\\rm pol}\n$$\nis nonzero, where the subscript counts ordinary\npolynomial degree and hence twice that number\nin the grading of H2. In particular if the minimal\nHom space in that degree is a line, composition of\nany nonzero maps in the two minimal directions\nthrough $B_y$ is nonzero. This is the case needed\nfor the degree comparison.",
+      "uses": [
+        "SoergelLocalHodge",
+        "SoergelLocalProjection",
+        "SoergelAdjoint",
+        "SoergelHom"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

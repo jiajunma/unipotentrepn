@@ -1,0 +1,89 @@
+{
+  "id": "SoergelLocalHodge",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/local.md §J4",
+  "statement": "The single and pair sign rules hold for all graded summands B_y and all indicated graphs and rays. In particular every new orthogonal part of V_x^k has sign (−1)^(ℓ(x)+(ℓ(y)+k)/2).",
+  "stmt_deps": [
+    "SoergelLocalTest"
+  ],
+  "proof_deps": [
+    "SoergelSummands",
+    "SoergelLocalSigns",
+    "SoergelLocalPair",
+    "SoergelLocalProjection",
+    "SoergelAdjoint",
+    "HeckeMultiplication"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/local.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Adaptation of Williamson, Local Hodge theory of Soergel bimodules, https://arxiv.org/abs/1410.2028, to filtrations at one fixed ordinary point and the explicit two-graph tests of J1–J5.",
+  "proof": [
+    {
+      "text": "First prove nondegeneracy of all single-space tests\nfor $B_y$ assuming the single-space signs below $y$.\nThe top graph $y$ has dimension one by H8 and (P)\nis not needed there. On any graph $x<y$ use (A')\nof H9 with strictly dominant $\\lambda$. At $p$ the\nadjoint square is the positive number\n$(x\\lambda-y\\lambda)(p)$, since each edge in H1\nsubtracts a positive multiple of a positive root\nfrom the moving weight. A map and its adjoint\npreserve each graph and take the value filtration\ninto the filtration one step higher by homogeneity.\nThe shorter targets have the sign rule by induction\nand the polarization. The single version of the\nlast argument of J3 proves the assertion.\n\nNext suppose (S) holds for $B_y$, $n=\\ell(y)$.\nProve (T) for it, assuming the two-space assertions\nfor all shorter modules. The spaces $F^d$ are full\nby degree zero. In even $n>0$ this holds at $d=-1$\nbecause the projection generators have degrees\nat most $-2$ by J1, and J2 applies at\n$k=0$. At $n=0$ only the identity graph occurs.\nFor odd $n$ use $k=1$ and the bound $-1$ of J1.",
+      "uses": [
+        "SoergelSummands",
+        "SoergelLocalSigns",
+        "SoergelLocalPair",
+        "SoergelLocalProjection",
+        "SoergelAdjoint",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If $ys<y$, first take $B_{ys}B_s$. It is an\northogonal sum with index $n$ by H8, with (S) on\nall the summands known. At $x,u$ its individual\nspaces and flags identify with opposite forms by\n(P). In the new quotients of each degree $k$ the\ntwo values of a common section agree under this\nidentification. In fact on $b'\\otimes f$ they use\nthe same two input projections times $xf$ or $uf$.\nOnly a constant last factor can contribute to a\nnew quotient, since a positive degree factor means\nthe values already occur at least two degrees\nearlier. Thus J3 gives (T) for the product, and\nrestriction to the orthogonal summand gives it\nfor $B_y$.",
+      "uses": [
+        "SoergelSummands",
+        "SoergelLocalSigns",
+        "SoergelLocalPair",
+        "SoergelLocalProjection",
+        "SoergelAdjoint",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Suppose $ys>y$ and $x<u=xs$. A nonzero pair\nrequires $x\\le y$ by J1. For $x=y$ only the first\ncoordinate is present, so (S) suffices with the\nshift of J2. For $x<y$ use any strictly dominant\n$\\lambda$. Then $s\\lambda$ is positive on\n$I_{y^{-1}}$, since the only positive direction\nreversed by $s$ is absent by $ys>y$. Apply (A')\nto $B_y$ with $s\\lambda$, obtaining a map $D'$\nto a polarized sum $B'$ of shorter modules of\nindex $n-1$. Define a map from the pair for\n$B_y$ into the single graph $x$ for $B_y$ plus\nthe pair for $B'$ by\n$$\n              (v,w)\\longmapsto\n            \\big(c v,\\,(D'_x v,D'_u w)\\big),\\qquad c>0.\n$$\nOn the single summand use $q_x$ and the original\nfiltration $V_x^k$, on the pairs use J3 including\ndivision by $\\beta(p)$. The adjoint of the first\ncomponent is $v\\mapsto(c\\beta(p)v,0)$. Both this\nmap and the projection times $c$ raise the allowed\nfiltration bound by one by J2. The other components\nand their adjoints do so by homogeneity on common\nsections. The adjoint square on the source is\ndiagonal with entries\n$$\n       a=c^2\\beta(p)+(xs\\lambda-ys\\lambda)(p),\\qquad\n       b=(x\\lambda-ys\\lambda)(p).\n$$\nHere $b>0$ and $(xs\\lambda-ys\\lambda)(p)<b$ because\n$x<xs$. Thus **every** ratio $a/b>1$ is obtained\nby choosing $c$, with no movement of $p$. Put the\nweight $a$ on the single target and the same pair\nof weights on the other target. The map and its\nadjoint intertwine these weights. At degree $d+1$\nthe target primitive signs agree since the pair\nhas index $(n-1)+1=n$ after the shift. Nondegeneracy\nfollows by J3, and its sign criterion proves (T).",
+      "uses": [
+        "SoergelSummands",
+        "SoergelLocalSigns",
+        "SoergelLocalPair",
+        "SoergelLocalProjection",
+        "SoergelAdjoint",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Finally to give (S) at the next length, take an\nascent $ys>y$ and the product $B_y B_s$. Single-space\nnondegeneracy at that length is already established\nby the first step, hence also holds on the product\nby its orthogonal decomposition in H8. By (P) this\ngives exactly the missing nondegeneracy in (T) for\n$B_y$ at equal weights. J3 supplies the sign there.\nAt the second endpoint the form changes sign and\nthe length parity changes, as required. Thus the\nproduct has (S) with index $n+1$ and its top summand\n$B_{ys}$ inherits (S). Starting at the unit with\nthe positive multiplication form, these steps prove\nthe two assertions for every length. The argument\nuses only positive real scalars together with the\ntwo finite filtrations at $p$.",
+      "uses": [
+        "SoergelSummands",
+        "SoergelLocalSigns",
+        "SoergelLocalPair",
+        "SoergelLocalProjection",
+        "SoergelAdjoint",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

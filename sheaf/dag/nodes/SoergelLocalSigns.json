@@ -1,0 +1,65 @@
+{
+  "id": "SoergelLocalSigns",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/local.md §J3",
+  "statement": "Under (S), nondegeneracy for all positive ratios a/b>1 implies (T), extending to equality if nondegeneracy persists there. The two-graph weak test and its single-graph version imply the required nondegeneracy.",
+  "stmt_deps": [
+    "SoergelLocalTest"
+  ],
+  "proof_deps": [
+    "SoergelLocalPair",
+    "SoergelLocalProjection",
+    "LefschetzSigns"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/local.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Adaptation of Williamson, Local Hodge theory of Soergel bimodules, https://arxiv.org/abs/1410.2028, to filtrations at one fixed ordinary point and the explicit two-graph tests of J1–J5.",
+  "proof": [
+    {
+      "text": "For a pair as in J2 put $F^d=W^{d+1}$. Use\n$q=(q_x\\oplus q_u)/\\beta(p)$ and let $\\gamma$ multiply\nthe two spaces by $a,b$ with $a>b>0$. Then\n$\\gamma F^{d-2}\\subset F^d$ by J2. Our two-space\nassertion is that for $d\\le0$ of parity $n+1$, where\n$B$ has index $n$, the form\n$$\n                        q(v,\\gamma^{-d}w)                      \\tag{T}\n$$\non $F^d$ is nondegenerate, with new part orthogonal\nto $\\gamma F^{d-2}$ of sign\n$(-1)^{\\ell(x)+(n+1+d)/2}$. The restriction on the\nold part is exactly the previous test by self-adjointness.\nAgain polarized sums preserve the rule. A single space\nwith no second coordinate and its own filtration has\nthe same tests with positive scalar $\\gamma$, so the\nsingle-space rule is the corresponding statement without\nthe shift of index and filtration.",
+      "uses": [
+        "SoergelLocalPair",
+        "SoergelLocalProjection",
+        "LefschetzSigns"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Suppose the two individual rules (S) hold. To establish\n(T) for all $a>b>0$ it suffices to show **nondegeneracy**\nof these tests. We prove this sign criterion in detail.\nAt each $k$ of the parity of $n$, identify the new\nquotients with the orthogonal new parts $A_k,B_k$ for\n$V_x,V_u$. Their signs are opposite. By J2\n$$\n W^k=(V_x^{k-2}\\oplus V_u^{k-2})\\ \\perp\\\n                           \\operatorname{graph}(T_k:A_k\\twoheadrightarrow B_k).\n$$\nThis is orthogonal also for all positive diagonal weights.\nFor $k=d+1$ and $d<0$, when $a/b$ is large the graph\nhas the sign of $A_k$, since its projection there is\ninjective and the weight ratio in (T) tends to infinity.\nAt $d=0$ both new spaces at $k=1$ are zero by J1,\nincluding the unit by parity. Thus at large ratio the\northogonal complement of $\\gamma F^{d-2}$ in $F^d$\nhas the prescribed sign. Indeed besides the current\ngraph it consists of the complement of the weighted\nprevious graph in $A_{k-2}\\oplus B_{k-2}$. That graph\nis definite of the previous first sign and has dimension\n$\\dim A_{k-2}$, so its complement is definite of the\nopposite sign, the current first sign. There is no\ncontribution at earlier levels. There are only finitely\nmany nontrivial tests. Constancy of signatures proves\nthe criterion on the entire ratio interval and also\nat ratio one whenever nondegeneracy is known there.\nIt proves the rule directly if the two spaces are\nidentified in every degree with opposite forms and\n$T_k$ is this isometric identification up to the minus\nsign: the graph test is a positive factor $a^{-d}-b^{-d}$\ntimes the first form for every $d<0$.",
+      "uses": [
+        "SoergelLocalPair",
+        "SoergelLocalProjection",
+        "LefschetzSigns"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We give the linear algebra used for nondegeneracy.\nFor a filtered space with nondegenerate full form and\nweights $\\gamma$ as above assume the filtration reaches\nthe whole space by degree zero (in odd parity by $-1$).\nSuppose $D$ and its adjoint carry each filtration step\ninto the one with index raised by one on the other\nspace. Suppose both intertwine the respective weights,\n$D^*D=\\gamma$ on the source, and the target has the\nsign rule for (T). The target may be a sum with a single\nspace, with the same primitive signs. For $d=-i<0$,\nif $v\\in F^{-i}$ is in the radical of (T), then $Dv$\nis orthogonal in the test of degree $-i+1$ to\n$\\gamma F_{\\rm target}^{-i-1}$. Indeed pairing against\n$\\gamma w$ gives $q(v,\\gamma^i D^* w)=0$.\nIts own test is $q(v,\\gamma^i v)=0$. Definiteness on\nthe new part gives $Dv=0$, hence $v=0$ by invertibility\nof $\\gamma$. Degree zero is automatic on the whole\nspace. The proof works unchanged for one graph with\npositive scalar in place of the weight pair.",
+      "uses": [
+        "SoergelLocalPair",
+        "SoergelLocalProjection",
+        "LefschetzSigns"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "Two bibliographic lines in NumberTheory/FLT and NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}
