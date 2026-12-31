@@ -10057,3 +10057,14 @@ vacuum coordinate and its inverse.
   \leanok
   Use the split orbit chart $u$ in which the Cartan orbit involution acts by $+1$ on $\alpha$ and by $-1$ on $\beta$. An orbit direction belongs to the signed slice exactly when it is fixed, by the fixed bracket criterion. Such a vector has zero negative coordinates since $z=-z$ over $\mathbf C$ implies $z=0$. Conversely, a vector with zero negative coordinates is fixed, by checking the two coordinate families and using injectivity of $u$. The map from signed directions to positive coordinates is linear. It is injective since all negative coordinates already vanish. For a tuple of positive values append zeros in the negative slots and take its inverse under $u$. This inverse lies in the signed space, giving surjectivity. No assumption of positive dimension enters either direction.
 \end{proof}
+
+\begin{lemma}[Projection to the positive orbit entries]
+  \label{lem:levi_orbit_chart_restriction}
+  \lean{BMSZ.Theory.LeviExtension.Effective.orbit_chart_representation, BMSZ.Theory.LeviExtension.Effective.orbit_chart_time_value, BMSZ.Theory.LeviExtension.Effective.orbit_chart_point, BMSZ.Theory.LeviExtension.Effective.orbit_chart_model, BMSZ.Theory.LeviExtension.Effective.orbit_chart_restriction}
+  \leanok
+  With a retraction onto the orbit tangent, the projection to the signed directions fixes $U$ at time zero, kills pure time and has polynomial readings given by the positive entries of the full linear model.
+\end{lemma}
+\begin{proof}
+  \leanok
+  With the full orbit retraction $q$ and split orbit chart $u$, define $p$ by taking the positive components of $u(qX)$ and then the inverse of the signed chart $w$. It is linear and kills pure time. On a signed orbit direction this recovers the original direction, since $q$ is a retraction and $w$ agrees there with the positive coordinates. If $W$ is the full linear model of time and orbit coordinates, its entries with labels $\mathrm{some}(\mathrm{inl}\,i)$ therefore give exactly the linear model for $p$ in the chart $w$. This identifies the polynomials used for correction with the ones read by the common section. Passing through a linear retraction $j$ of the ambient Lie algebra also fixes these signed directions.
+\end{proof}

@@ -1276,3 +1276,8 @@ import CombUnipotent.LeviExtension.OrbitChartProjection
 import CombUnipotent.LeviExtension.OrbitChartInjective
 import CombUnipotent.LeviExtension.OrbitChartRecover
 import CombUnipotent.LeviExtension.OrbitChartIdentification
+import CombUnipotent.LeviExtension.OrbitChartRepresentation
+import CombUnipotent.LeviExtension.OrbitChartTimeValue
+import CombUnipotent.LeviExtension.OrbitChartPoint
+import CombUnipotent.LeviExtension.OrbitChartModel
+import CombUnipotent.LeviExtension.OrbitChartRestriction
