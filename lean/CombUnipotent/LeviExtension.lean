@@ -1492,3 +1492,7 @@ import CombUnipotent.LeviExtension.WindowNaturalAction
 import CombUnipotent.LeviExtension.WindowNaturalEntry
 import CombUnipotent.LeviExtension.WindowNaturalPairing
 import CombUnipotent.LeviExtension.WindowNaturalIntertwine
+import CombUnipotent.LeviExtension.WindowNaturalFixed
+import CombUnipotent.LeviExtension.WindowNaturalImage
+import CombUnipotent.LeviExtension.WindowNaturalRange
+import CombUnipotent.LeviExtension.WindowNaturalIdentity
