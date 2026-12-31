@@ -1,0 +1,64 @@
+{
+  "id": "SoergelPolynomialTrace",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/special.md §X1",
+  "statement": "The identity tensor and the reversed evaluation on B_x close multiplication by f in the gap into exactly the polynomial action of the signed element ε(C_x(1)).",
+  "stmt_deps": [
+    "HeckeLeadingData",
+    "SoergelMultiplicity"
+  ],
+  "proof_deps": [
+    "SoergelAdjoint",
+    "SoergelSummands",
+    "SoergelOrthogonalStep",
+    "SoergelGraphFlag",
+    "HeckeMultiplication"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/special.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=23"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/special.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Use the notation of H4 over the reals.\nLet $B=B_x$ and write $B^{\\rm op}$ for the same graded\nspace with the two polynomial actions exchanged, so this\nis a summand for $x^{-1}$ by H8. Let $q^r,q^l$ be the\nperfect right and left forms, related by (R).\nThere are homogeneous bimodule maps of degree zero\n$$\n R\\xrightarrow{\\eta}B\\otimes_R B^{\\rm op}\n                      \\xrightarrow{\\epsilon}R .\n$$\nFor a homogeneous right basis $b_i$ of $B$ let $b_i^*$\nbe the right dual basis for $q^r$. Use\n$\\eta(1)=\\sum_i b_i\\otimes b_i^*$ and\n$\\epsilon(b\\otimes c)=q^l(b,c)$. The right-module\ntensor with its dual identifies the middle space with\nright endomorphisms by $b\\otimes c\\mapsto\n(u\\mapsto b\\,q^r(c,u))$. The displayed tensor represents\nthe identity. The two outer actions correspond to\ncomposition with left polynomial multiplication on the\ntwo sides by self-adjointness, so the tensor is central.\nThe other map is balanced because right polynomials are\nself-adjoint for the left form. Both maps are nonzero by\nthe basis description and perfection.",
+      "uses": [
+        "SoergelAdjoint",
+        "SoergelSummands",
+        "SoergelOrthogonalStep"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $f\\in R$ let $M_f$ multiply in the middle. Put\n$T_x=C_x(1)$ in the ordinary group algebra and write\n$\\varepsilon(w)=(-1)^{\\ell(w)}w$ for the sign automorphism.\nThen\n$$\n                      \\epsilon M_f\\eta(1)=\\varepsilon(T_x)f. \\tag{P}\n$$\nTo see this, extend to rational functions. Different\ngraphs are orthogonal for both forms. On graph $u$,\nconvert the right pairing matrix $Q$ to left scalars\nby $u$. The tensor for the identity has inverse matrix\n$u(Q)^{-1}$ in these coordinates. The evaluation matrix\nis $(-1)^{\\ell(u)}u(Q)$ by (R), and the middle multiplier\nis $uf$. Contraction gives the trace of the identity on\nthis graph times $(-1)^{\\ell(u)}uf$. Its dimension is\n$h_{u,x}(1)$ by H2 and H9. This proves (P) in the\nfraction field and therefore over $R$. In particular\nno common normalization of the left and right forms\non the different graphs can be dropped from this step.",
+      "uses": [
+        "SoergelAdjoint",
+        "SoergelGraphFlag",
+        "SoergelSummands",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

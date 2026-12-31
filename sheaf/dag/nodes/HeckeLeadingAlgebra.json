@@ -1,0 +1,56 @@
+{
+  "id": "HeckeLeadingAlgebra",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/leading.md §U3",
+  "statement": "Equal-A arrows lie within cells of the corresponding side. Every left cell contains exactly one distinguished element, inversion fixes the double cells, and the leading algebra is associative with unit the sum of the distinguished basis elements, splitting by double cells.",
+  "stmt_deps": [
+    "HeckeLeadingData"
+  ],
+  "proof_deps": [
+    "HeckeCyclicCoefficient",
+    "HeckeTracePosition",
+    "HeckeMultiplication"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/leading.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Equal-parameter argument following G. Lusztig, https://arxiv.org/abs/math/0208154 §§13–15, 18 and https://arxiv.org/abs/1602.02106 §3.1, including the independent-parameter and trace calculations here.",
+  "proof": [
+    {
+      "text": "A nonzero $\\gamma(x,y,z)$ implies that $y$ and $z^{-1}$\nbelong to the same left cell. Indeed $C_x C_y$ reaches\n$z^{-1}$ on the left, and the cyclic product $C_z C_x$\nreaches $y^{-1}$ on the right from $z$. Invert the latter\npath. The cyclic variants hold too. In particular $y$\nand $d(y)$ are left equivalent. Since $d(y)$ is an\ninvolution, $y$ and $y^{-1}$ are in one double cell.\n\nEvery left arrow of equal $A$ stays in one left cell.\nFor $z\\to z'$ choose a maximizing product $C_x C_y$\nat $z$ and apply U2 with $k=A(z)$. This gives a\nmaximizing product at $z'$ with the same second factor\n$y$, so both outputs are left equivalent to $y$. Moreover\n$d(z)=d(z')$. Indeed one can start with the product\n$C_z C_{d(z)}$ maximizing at $z$ by cyclicity in (C).\nThe new maximizing product $C_{x'} C_{d(z)}$ at $z'$\ngives $\\gamma(z'^{-1},x',d(z))>0$ by cyclicity. Thus\n$x'=z'$ and $d(z)=d(z')$ by U1. As $A$ is constant\non a cell, $d$ is constant on each left cell. Every\ndistinguished element is $d(y)$ for some $y$, hence\nthere is exactly one per left cell. Reversal gives\nthe arrow assertion for right cells. Therefore any\ntwo-sided path at constant $A$ stays within one double\ncell.",
+      "uses": [
+        "HeckeCyclicCoefficient",
+        "HeckeTracePosition",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use a complex basis $t_z$ with multiplication\n$$\n            t_x t_y=\\sum_z\\gamma(x,y,z^{-1})t_z .\n$$\nA nonzero term has all three indices in the same\ndouble cell by the preceding paragraph. On a cell of\nvalue $n$ this multiplication is the coefficient of\n$v^{2n}$ in the following associativity test, one\ndegree $n$ from each product. More precisely in the\ncoefficient at an output of this cell of either\nassociation of three factors in the cell, every\nintermediate index must still have $A=n$, by monotonicity\nat both steps. Thus comparing $v^{2n}$ gives associativity\nof the displayed multiplication there. Products between\ndifferent cells vanish. The sum of the distinguished\n$t_d$ is the unit. For $t_y t_d$ a nonzero output $t_z$\nrequires $\\gamma(z^{-1},y,d)>0$ by (C), forcing\n$z=y,d=d(y)$ with coefficient one. Inversion gives\nthe left version. Write $J$ for this algebra and\n$J_{\\mathcal C}$ for each cell summand, with unit\n$e_{\\mathcal C}$.",
+      "uses": [
+        "HeckeCyclicCoefficient",
+        "HeckeTracePosition",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

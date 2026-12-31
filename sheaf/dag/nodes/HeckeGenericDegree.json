@@ -1,0 +1,71 @@
+{
+  "id": "HeckeGenericDegree",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/leading.md §U5",
+  "statement": "The order at zero of the generic degree of E is A(bu)=A(ub) for every u in the C cell of E, b longest. Thus the generic and longest-element tests for specialness agree.",
+  "stmt_deps": [
+    "LusztigSpecialType"
+  ],
+  "proof_deps": [
+    "HeckeCellCharacter",
+    "HeckeMultiplication",
+    "HeckeLeadingAlgebra",
+    "HeckeTracePosition",
+    "JosephTruncatedInduction",
+    "CountingProposition321",
+    "JosephInverseColumns"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/leading.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Equal-parameter argument following G. Lusztig, https://arxiv.org/abs/math/0208154 §§13–15, 18 and https://arxiv.org/abs/1602.02106 §3.1, including the independent-parameter and trace calculations here.",
+  "proof": [
+    {
+      "text": "For an ordinary irreducible $E$ let $\\mathcal C_E$\nbe the cell just computed. Use the character $\\chi_E(v)$\nobtained by $\\psi_v$ from the $J$-module for $E$. This\nlabels every generic simple with its actual specialization\nat one. There is no choice of permutation: the\nprimitive central idempotents pulled back from $J$\nare regular at one and act on each generic simple\nas zero or one. Specialization to a given irreducible\nfixes these values uniquely.\n\nThe generator with eigenvalues $q,-1$ in the usual\ngeneric degree convention is $T_s=v^{-1}H_s$ with\n$q=v^{-2}$. Thus $C_s=v(T_s+1)$, as in the primed\nbasis with square-root parameter $v^{-1}$. For the\ntrace $\\tau$ of H1 let $s_E$ be the Schur element,\nso that the trace on the block is $s_E^{-1}$ times\nordinary matrix trace. A trace is of this form by\ntesting matrix units, with nonzero scalar by\nnondegeneracy. The dual bases $H_w,H_{w^{-1}}$ give\n$$\n              s_E(v)=\\frac1{\\dim E}\n                   \\sum_w\\chi_E(v)(H_w)\\chi_E(v)(H_{w^{-1}}).\n$$\nIndeed the element representing the character under\n$\\tau$ is $s_E$ times the block identity. Expand it\nin the dual bases and take its character. The generic\ndegree is $\\sum_w q^{\\ell(w)}/s_E(v)$, with the sum\nas numerator. Only its order at $q=0$ will be used.",
+      "uses": [
+        "HeckeCellCharacter",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Put $n=A(\\mathcal C_E)$. By (J) all the character\nvalues on $C_x$ have no power below $-n$. Some value\nattains this bound. In fact for $x$ in the cell the\ncoefficient of $v^{-n}$ of (J) in that summand is\n$t_x e_{\\mathcal C_E}=t_x$ by symmetry and U3.\nTheir sum over distinguished $x$ in the cell therefore\nhas trace coefficient $\\dim E$. Since the change from\n$C_x$ to $H_x$ is unitriangular and the off-diagonal\nentries vanish at zero, these bounds and leading\ncoefficients are the same on $H_x$. For real $v>0$\naway from the finitely many bad specializations the\ntwo values on $H_w,H_{w^{-1}}$ are conjugates. Indeed\nthe real left regular simple-generator matrices are\nsymmetric in the orthonormal $H$ basis by H1. An\nirreducible occurs as an invariant subspace and the\nadjoint of every word preserves it. Thus there is\nno cancellation of the leading sum of squares and\n$s_E(v)$ has order $-2n$ at $v=0$.",
+      "uses": [
+        "HeckeCellCharacter",
+        "HeckeLeadingAlgebra",
+        "HeckeTracePosition",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Finally $H_w(v)\\mapsto(-1)^{\\ell(w)}H_w(v^{-1})$\nidentifies the two algebras by the simple multiplication\nrule and preserves the trace. It specializes to the\nsign twist, so by the central idempotent argument\n$s_E(v)=s_{E\\otimes{\\rm sgn}}(v^{-1})$. The numerator\nof the generic degree has constant term one in $q$.\nConsequently its order at $q=0$, measured in $q$\neven if computations use its square root, is\n$$\n              A(\\mathcal C_{E\\otimes{\\rm sgn}}).             \\tag{G}\n$$\nFor $u\\in\\mathcal C_E$ the cell on the right is that\nof $bu$, $b$ longest, by H11 and the identification\nof dual cell actions there. It also contains $ub$,\nsince inversion preserves each double cell and\n$u^{-1}$ lies in the same cell. This verifies the\nlongest-element convention in the independent test.\nExplicitly, special means the least symmetric degree\nof $E$ equals the order (G). This definition makes\nsense before one knows whether a cell contains any\nsuch representation. The argument covers products,\nempty sets of simple generators and fixed directions,\nthe latter having no effect on least degree by L10.",
+      "uses": [
+        "HeckeMultiplication",
+        "HeckeLeadingAlgebra",
+        "JosephTruncatedInduction",
+        "CountingProposition321",
+        "JosephInverseColumns"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

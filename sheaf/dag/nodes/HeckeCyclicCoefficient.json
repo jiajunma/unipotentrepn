@@ -1,0 +1,52 @@
+{
+  "id": "HeckeCyclicCoefficient",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/leading.md §U2",
+  "statement": "A is nondecreasing along both arrow systems. Along a left arrow a strictly positive coefficient at a fixed exponent persists for some product with fixed second factor, and reversely on the right. One has A(d(y))=A(y) and γ is cyclic.",
+  "stmt_deps": [
+    "HeckeLeadingData"
+  ],
+  "proof_deps": [
+    "HeckeTracePosition",
+    "HeckeMultiplication"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/leading.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Equal-parameter argument following G. Lusztig, https://arxiv.org/abs/math/0208154 §§13–15, 18 and https://arxiv.org/abs/1602.02106 §3.1, including the independent-parameter and trace calculations here.",
+  "proof": [
+    {
+      "text": "Use the left and right arrows on the $C$ basis given by\na nonzero output of multiplication by a simple $C_s$ on\nthe indicated side. Products with general elements only\ngive reachable outputs, since the simple generators\ngenerate. The same arrows between different labels\narise after setting $v=1$, by (H). An element $z$ has\nleft descent $s$ if and only if $C_s C_z=(v+v^{-1})C_z$.\nIn fact the image of left multiplication by $C_s$ over\nthe fraction field is precisely the span of the labels\nwith that descent by (H). Hence right multiplication\npreserves each such span. The reversed assertion also\nholds.\n\nSuppose $z\\to z'$ is a left arrow with $z'\\ne z$\nand $[v^k] f_{xy}^z>0$. If $s$ gives this arrow then\n$sz>z$, so $sx>x$ by descent preservation in $C_x C_y$.\nIn $C_s(C_x C_y)$ the coefficient at $C_{z'}$ retains\na positive coefficient in degree $k$, since the arrow\nhas a positive constant coefficient and no cancellation\nis possible. In $(C_s C_x)C_y$ the first factor is\na sum with nonnegative **constant** coefficients, as\n$sx>x$. Therefore for some $x'$ one has\n$[v^k]f_{x'y}^{z'}>0$. This proves in particular that\n$A$ cannot decrease along a left arrow, by using a\nmaximizing product. Inversion gives the right version.",
+      "uses": [
+        "HeckeTracePosition",
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Next we prove\n$$\n          A(d(z))=A(z),\\qquad\n          \\gamma(x,y,z)=\\gamma(y,z,x).                       \\tag{C}\n$$\nFirst suppose the first equality holds at $z$, put\n$d=d(z)$ and $n=A(z)$, and suppose $\\gamma(x,y,z)>0$.\nThe output $z^{-1}$ is reachable from $x$, so $A(x)\\le n$.\nCompare coefficients of $v^{2n}C_d$ in the two\nassociations of $C_x C_y C_z$. Every contributing\nintermediate label $u$ has $A(u)\\le n$ by monotonicity,\nso both factors must contribute their degree $n$ terms.\nWith the first two multiplied first, U1 forces\n$u=z^{-1}$ and gives $\\gamma(x,y,z)$. With the last\ntwo first, U1 forces $u=x^{-1}$ and yields\n$[v^n] f_{yz}^{x^{-1}}$ times zero or one. Since this\nis nonzero, $A(x)=n$ and the two cyclic coefficients\nagree.\n\nProve the first equality by descending induction on\n$A(z)$. We have $A(d(z))\\ge A(z)$ since $d(z)$ occurs\nin $C_{z^{-1}} C_z$. In case of strict inequality the\nfirst equality already holds at $d=d(z)$. Apply the\npreceding paragraph to $\\gamma(z^{-1},z,d)=1$.\nIt gives $A(z^{-1})=A(d)$, a contradiction. This proves\nthe equality everywhere. Cycling the nonzero coefficients\nthen gives (C) also for the zero coefficients.",
+      "uses": [
+        "HeckeTracePosition"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

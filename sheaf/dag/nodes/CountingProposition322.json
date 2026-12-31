@@ -1,0 +1,82 @@
+{
+  "id": "CountingProposition322",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/special.md §X3",
+  "statement": "C-3.22(a)–(c). The only special type σ_D in the double quotient is the unique type of first symmetric degree m_D in its entire span, and D↦σ_D is bijective. The image of (3.19) is j_H^W σ_D ⊗ σ_D. The entire quotient is ⊕_{S≈σ_D} Ind_H^W S ⊗ S, with strict degree separation on the span.",
+  "stmt_deps": [
+    "JosephIntegralBlock",
+    "LusztigSpecialType"
+  ],
+  "proof_deps": [
+    "SoergelLeastPolynomial",
+    "JosephInverseColumns",
+    "JosephTruncatedInduction",
+    "JosephIntegralCells",
+    "JosephRightOrder",
+    "JosephFirstDegreeImage",
+    "HeckeGenericDegree",
+    "HeckeCellCharacter",
+    "CountingProposition321",
+    "JosephGradedColumn",
+    "JosephSingleBlock",
+    "JosephCellBimodule",
+    "CountingDoubleOrder",
+    "JosephWeylSelfDual"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/special.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=23"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/special.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $D$ be any double cell in the paper. Intersect with\nthe integral group algebra as in L9 and choose $c_u$\nin the intersection. By H11 this element is\n$(-1)^{\\ell(u)}\\varepsilon(b T_{bu})$ with $b$ longest\nin $H$. The extra left group element and scalar are\ninvertible. The symmetric powers in (3.17) agree with\nthe polynomial action of X2 via the invariant form of\nL10, including fixed directions. Pure powers span\neach such power by comparing coefficients in the\npower of a linear combination in characteristic zero.\nThus the first nonzero moment, equivalently the first\nnonzero matrix of $c_u$, has degree\n$$\n                             m_D=A(bu).                       \\tag{D}\n$$\nThe equality holds throughout the ambient cell by L9.",
+      "uses": [
+        "SoergelLeastPolynomial",
+        "JosephInverseColumns",
+        "JosephTruncatedInduction",
+        "JosephIntegralCells",
+        "JosephRightOrder",
+        "JosephFirstDegreeImage"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The right types in the quotient for $D$ are exactly\nthe ordinary types of the $C$ cell of $u$ in U4.\nIndeed H10 and H11 give the dual quotient with the\nsame index set, all the integral types are self-dual\nby I5, and L9 extends the left action to the ambient\ngroup without changing this list. Therefore (G) says\nthat the order of the generic degree of **each** such\ntype is $A(bu)=m_D$. On the other hand, by L9–L10\nexactly one type $S_D$ of the entire principal span\nhas least symmetric degree $m_D$, it occurs in the\nquotient, and every other type of that span has\nstrictly larger least symmetric degree. The independent\ndegree test of U5 gives exactly one special type in\nthe quotient, namely $\\sigma_D=S_D$. Each ordinary\ntype lies in exactly one quotient by I5, so $D\\mapsto\n\\sigma_D$ is a bijection onto the special types.\n\nNow (3.19) has image $j_H^W\\sigma_D\\otimes\\sigma_D$\nby L10, with the stated strict inequality on the whole\nspan. The bimodule, with inverse right multiplication,\nis\n$$\n \\bigoplus_{S\\approx\\sigma_D}\n                      \\operatorname{Ind}_H^W S\\otimes S\n$$\nby I5, including all other types. This proves C-3.22(a)–(c)\nand gives the label of C-3.23 without defining special\nrepresentations by (3.19). No distinction between\nclassical and exceptional integral systems is required.",
+      "uses": [
+        "HeckeGenericDegree",
+        "HeckeCellCharacter",
+        "CountingProposition321",
+        "JosephGradedColumn",
+        "JosephIntegralCells",
+        "JosephSingleBlock",
+        "JosephFirstDegreeImage",
+        "JosephCellBimodule",
+        "CountingDoubleOrder",
+        "JosephWeylSelfDual"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

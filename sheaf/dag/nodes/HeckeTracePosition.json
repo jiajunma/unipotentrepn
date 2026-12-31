@@ -1,0 +1,59 @@
+{
+  "id": "HeckeTracePosition",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/leading.md §U1",
+  "statement": "A(z)≤Δ(z). Each C_{y⁻¹}C_y has exactly one output d(y) contributing to the constant term of the trace. This is a distinguished involution with both leading coefficients one. Distinguished outputs can occur at top degree only for inverse inputs.",
+  "stmt_deps": [
+    "HeckeLeadingData"
+  ],
+  "proof_deps": [
+    "HeckeMultiplication",
+    "SoergelGraphFlag",
+    "SoergelHom",
+    "SoergelSummands"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/leading.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Equal-parameter argument following G. Lusztig, https://arxiv.org/abs/math/0208154 §§13–15, 18 and https://arxiv.org/abs/1602.02106 §3.1, including the independent-parameter and trace calculations here.",
+  "proof": [
+    {
+      "text": "In the conventions of H1 write\n$$\n C_x C_y=\\sum_z f_{xy}^z C_z,\\qquad\n A(z)=\\max_{x,y}\\deg_v f_{xy}^z,\\qquad\n \\gamma(x,y,z)=[v^{A(z)}]f_{xy}^{z^{-1}} .\n$$\nThe first two quantities are invariant under reversing\nthe product and inverting all labels, by H1. Every\n$f_{xy}^z$ is symmetric in $v,v^{-1}$ by bar invariance.\nThe coefficients of $f_{xy}^z$ and of all $h_{u,z}$\nin the expansion of $C_z$ are nonnegative integers by\nH2, H3 and H9, using respectively the decompositions of\n$B_x B_y$ and the upper graph layers of $B_z$.\nIn particular $A(z)$ is finite and nonnegative, using\nthe product with the unit. Set\n$$\n       \\Delta(z)=\\min\\{j:[v^j]h_{1,z}\\ne0\\}.\n$$\nThis exists. Indeed $\\deg h_{u,z}\\le\\ell(z)-\\ell(u)$\nwhen nonzero, with coefficient one in degree $\\ell(z)$\nfor $u=1$. Induct using (H) for $z=xs>x$. The coefficient\nat $H_u$ before subtraction is $h_{us,x}$ plus either\n$v h_{u,x}$ for $us>u$ or $v^{-1} h_{u,x}$ otherwise.\nThese meet the bound, and for $u=1$ only $v h_{1,x}$\nattains it. The subtractions have strictly smaller upper\nbounds. Also $\\Delta(z^{-1})=\\Delta(z)$ by inversion.",
+      "uses": [
+        "HeckeMultiplication",
+        "SoergelGraphFlag",
+        "SoergelHom",
+        "SoergelSummands"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The coefficient of the unit gives\n$$\n       \\sum_z f_{xy}^z h_{1,z}\n         =\\tau(C_x C_y)=\\sum_t h_{t,x^{-1}}h_{t,y}\n         \\in \\delta_{x^{-1},y}+v\\mathbf Z[v] .\n$$\nBy positivity there can be no negative power on the\nleft in any individual term. By symmetry of $f$ this gives\n$A(z)\\le\\Delta(z)$. Call $d$ distinguished if equality\nholds. For each $y$ the product $C_{y^{-1}}C_y$ has\na unique label $d=d(y)$ supplying the constant term.\nIt is distinguished, with\n$$\n [v^{A(d)}] f_{y^{-1},y}^d=[v^{\\Delta(d)}]h_{1,d}=1 .\n$$\nConversely for any distinguished output $d$ the top\ncoefficient can be nonzero only for inverse inputs,\nsince it supplies a constant term. A maximizing product\nexists, so every distinguished output occurs in this\nway. Inverting the product preserves it, hence $d=d^{-1}$\nby uniqueness.",
+      "uses": [
+        "HeckeMultiplication",
+        "SoergelGraphFlag",
+        "SoergelHom",
+        "SoergelSummands"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}

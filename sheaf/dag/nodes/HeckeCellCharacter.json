@@ -1,0 +1,68 @@
+{
+  "id": "HeckeCellCharacter",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/leading.md §U4",
+  "statement": "The ordinary character labeling by the leading algebra is precisely that of the double cell subquotients. Formula (J) defines an isomorphism at one and generically with the indicated specializations.",
+  "stmt_deps": [
+    "HeckeLeadingData"
+  ],
+  "proof_deps": [
+    "HeckeLeadingAlgebra",
+    "HeckeCyclicCoefficient",
+    "HeckeMultiplication",
+    "CountingCellPaths",
+    "JosephFiniteBlocks",
+    "JosephWeylSelfDual"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3.6. Finite crystallographic reflection system H with its real reflection representation, permitting fixed complementary directions. Use equal parameters. Extend to complex coefficients for ordinary characters.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/leading.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Equal-parameter argument following G. Lusztig, https://arxiv.org/abs/math/0208154 §§13–15, 18 and https://arxiv.org/abs/1602.02106 §3.1, including the independent-parameter and trace calculations here.",
+  "proof": [
+    {
+      "text": "On the span of a cell $\\mathcal C$ take the matrices\nof left and right multiplication in the $C$ basis with\nrows and columns restricted to this cell. These are\ncommuting Hecke actions with one parameter. Indeed this\nis the principal span modulo strictly reached terms,\nsince a path leaving the cell cannot return. This also\ndefines the bimodule at any nonzero parameter.\n\nThe two actions still commute with **independent**\nparameters. For left multiplication by $C_s$ the matrix\nis $N_s+(v+v^{-1})E_s$ for a constant matrix $N_s$\nand the diagonal projector $E_s$ onto left descents\nby (H). Along a right cell the left descents are constant\nby preservation in both directions in U2. By U3 every\nright arrow in this matrix space stays in a right cell.\nConsequently $E_s$ commutes with every right matrix\nat any parameter. Changing just the left parameter\ntherefore preserves commutation, and the generators\nsuffice.",
+      "uses": [
+        "HeckeLeadingAlgebra",
+        "HeckeCyclicCoefficient",
+        "HeckeMultiplication",
+        "CountingCellPaths"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Identify the cell space with $J_{\\mathcal C}$ by the\nindices. If the right parameter is $u$ and the cell has\nvalue $n$, taking $[u^n]$ in right multiplication by\n$C_y$ for $y\\in\\mathcal C$ gives right multiplication\nby $t_y$. The left action therefore commutes with\nthe right regular action of $J_{\\mathcal C}$ and is\nleft multiplication by its value at $e_{\\mathcal C}$.\nCombining cells gives a unital algebra map\n$$\n \\psi_v(C_x)=\n       \\sum_{d\\ {\\rm distinguished},\\, z\\sim_L d}\n                                  f_{xd}^z(v)t_z .           \\tag{J}\n$$\nIndeed outputs on the same double cell as $d$ in\nthis left product are in its left cell by U3. The\ncorresponding right calculation uses left multiplication\nby $t_y$. Inversion identifies the two regular actions\nwith the appropriate reversed indices.",
+      "uses": [
+        "HeckeLeadingAlgebra",
+        "HeckeCyclicCoefficient"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At $v=1$ the map is injective. A kernel element acts\nby zero on every cell subquotient of the regular\nrepresentation. Order the double cells with targets\nbefore sources and filter by initial segments.\nMultiplication by any element of the kernel lowers\nthis finite filtration. The kernel is therefore a\nnilpotent two-sided ideal, zero by the matrix blocks\nof L9. Dimensions agree, so $\\psi_1$ is an isomorphism.\nIts determinant also proves that $\\psi_v$ is an\nisomorphism over $\\mathbf C(v)$, regular with regular\ninverse at one. Under $\\psi_1$ the ordinary left types\nof $\\mathcal C$ are precisely the simples on which\n$e_{\\mathcal C}$ acts as one, since the left action\nis the left regular action of that summand. For the\nright types with inverse right group action the same\nlist follows by duality in the matrix blocks of the\noriginal group algebra and I5. Thus (J) is exactly the\ncell assignment by the specialized leading algebra.",
+      "uses": [
+        "JosephFiniteBlocks",
+        "JosephWeylSelfDual",
+        "CountingCellPaths"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}
