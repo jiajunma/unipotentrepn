@@ -620,8 +620,46 @@ the grading, and $TA=AT=0$. For every $Z$ we have
 $B([Z,T]u_0,v_0)=0$, whereas $B((A-(-A))u_0,v_0)=2$.
 This [separates the two orientations](../../../CombUnipotent/LeviExtension/PencilShortTangent.lean)
 in the ambient tangent quotient. A pure pair has no split orientation.
-One still needs the punctured decomposition on the other strings and
-its identification with the specified compact Levi, followed by the
-completed module comparisons above.
+
+**Long strings on the puncture.** The [signed velocity family](../../../CombUnipotent/LeviExtension/PencilDoubleDeformation.lean)
+has the exact count above, including the empty family. This only
+specifies the constant and first-order terms. On a string of length
+$m+1\ge2$ let $T$ lower the index by one, killing slot zero. Reverse
+the edge from $i+1$ to $i$ by $E_i$, which sends slot $i$ to $i+1$
+and kills the others. Take $i=\lfloor m/2\rfloor$, $j=m-1-i$,
+$W=(E_i+E_j)/2$, and $X=T+z^2 W$. In the alternating antidiagonal
+form the adjoint of $E_i$ is $-E_j$. Both maps change the grading
+sign, so $W$ is skew and odd.
+
+Let $e$ place a vector in slot $m$. The difference of powers
+$X^{m+1}-T^{m+1}$ is the sum of $X^{m-k}(X-T)T^k$ for $0\le k\le m$,
+by cancellation of consecutive mixed products. On the last slot
+$E_i$ contributes only for $k=m-i$. The vector in slot $i+1$
+then equals $X^{m-i-1}e$ since $j\le i+1$. This contributes
+$X^{m-1}e$ before the scalar factor, as does the reflected edge
+since $i\le j+1$. Coincident edges contribute the same vector twice
+with weight $1/2$. Every slot is generated from the last one under
+$X$ by successively subtracting terms landing in higher slots. Thus
+the [polynomial relation](../../../CombUnipotent/LeviExtension/PencilChainClosed.lean)
+$X^{m+1}=z^2X^{m-1}$ holds everywhere.
+
+Put $n=m-1$. At $z\ne0$ take the two outer columns and $n$ residual
+columns
+$$
+ p_\pm=(X^{n+1}\pm zX^n)e,\qquad
+ q_j=(X^{n+1-j}-z^2X^{n-1-j})e,\quad 0\le j<n.
+$$
+Addition and subtraction recover $X^{n+1}e$ and $X^ne$.
+Each $q_j$ recovers the next lower power by division by $z^2$.
+The higher powers reduce by the relation, so these columns span.
+Their domains together have the dimension of the original string.
+Multiplication by $X$ acts by $\pm z$ on $p_\pm$, kills $q_0$
+when present and sends $q_{j+1}$ to $q_j$. The sign of $X^k e$
+is $(-1)^{k+m}$ times the primitive grading, so the two roots are
+exchanged via that grading and $q_j$ has sign $(-1)^j$ times it.
+This proves the [graded splitting](../../../CombUnipotent/LeviExtension/PencilStringRealization.lean)
+also for $n=0$. To use it in the length theorem one still has to
+assemble all strings, realize the prescribed compact conjugations,
+and read the signed middle orbit on the actual lattice.
 
 Apply the result separately to each $J'^i\operatorname{gr}X/J'^{i+1}\operatorname{gr}X$ with $J'=I(Y')$. The sum is the weak source coefficient by [B4](cycles.md#b4-the-associated-cycle-and-its-additivity). The equality of sums follows from exactness on the finite filtration and [S2](specialization.md#s2-specialization-in-one-parameter). An arbitrary point fibre need not be exact on that filtration. In particular the last argument does not replace the layer sum by the dimension of a single fibre of the unreduced module.
