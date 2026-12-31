@@ -1,0 +1,67 @@
+{
+  "id": "SommersCornerMoves",
+  "kind": "statement",
+  "source": "Sommers https://arxiv.org/pdf/math/0104162 §§2–5 and lean/blueprint/papers/sommers/kernel.md §K2",
+  "statement": "The bit transfers for the top strata are in bijection with legal decreases by one in either list. They preserve the color counts and at balance are precisely the one-box steps on (14).",
+  "stmt_deps": [
+    "SommersLocalSystem",
+    "SommersSignedRows"
+  ],
+  "proof_deps": [
+    "SommersColoredLists",
+    "SommersBitRestriction",
+    "SommersLineStrata"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra. Use the actual Sp or SO component group before killing central elements.",
+    "issue": 843,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/sommers/kernel.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local proof of the good-parity cases of Sommers §5, https://arxiv.org/pdf/math/0104162, by restriction and comparison of prefix sums. Symbol convention adapted from Shoji §§3.3–3.8, https://arxiv.org/abs/math/0611415.",
+  "proof": [
+    {
+      "text": "The restriction choices in G3–G5 preserve both\ncolor counts. More precisely each one decreases\none entry of one color by one, preserving all\ngap and lower bounds. Conversely every such legal\ndecrease is obtained once. In the balanced case\nthese are exactly corner removals in (14), since\na decrease must respect nonnegativity and weak\nincrease. We verify the statement before any\nassumption of balance.\n\nFor a positive good length $d=2c+e$ first consider\nits initial entry $a=c+i$. If $d-1$ is present,\nthe final double of that length has value $a-2$\nin both colors. Neither color could be lowered\nat $a$. If $d=1$ in orthogonal type, the same\nobstruction comes from padded zeros, or the entry\nis zero at the beginning. Otherwise, in the\nabsence of $d-1$, the only possible obstruction\nfrom earlier values is a final $d-2$ single at\n$a-2$ in the same color. This is precisely the\ncondition that the two bits differ, since the\npositions are consecutive. For $d=2$ in C the\nearlier zero is present with fixed bit, giving\nthe required zero-bit condition. When there is\nneither adjacent length the earlier gap is at\nleast three by K1. The new value satisfies the\nfirst-entry bound, since in C a positive length\nstarts after the fixed zero, and in orthogonal\ntype $d\\ge3$ in this case. Thus a legal decrease\nperforms exactly I of G3, merging into the\n$d-2$ run when present and keeping the bit.",
+      "uses": [
+        "SommersColoredLists",
+        "SommersBitRestriction",
+        "SommersLineStrata"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The second copy of a good length gives $a+1$\nin the opposite color. Its decrease to $a$\nmakes a double at $i,i+1$, exactly II of G3.\nThe previous value of that color before the\nrun is at most $a-2$. The decrease respects\nthe initial bound and works also when the\northogonal pair of ones becomes a pair of zeros.\nThe remaining $d$ entries keep their values and\ncolors, since the two new entries still occupy\ntwo positions. No later single in the run can\ndecrease because two positions earlier there\nis a value smaller by two in the same color.\nThe pinned C zeros cannot decrease, by their\nlower bounds and spacing.\n\nFor a bad length $d=2c-1+e>0$, the first double\n$a,a$ at $i,i+1$ can become $a-1,a$ by decreasing\none of the colors. These are exactly the single\nvalues for two copies of $d-1$. If that good\nlength already occurs, its last value is $a-2$,\nso the lower of the new entries must have the\nopposite color. This forces exactly the old bit,\nincluding the pinned C zero when $d=1$. If the\ngood length is absent the previous gap is at\nleast three, and either choice works. Here $c\\ge1$\nand in C the positive double starts after at least\none zero, so the lower bounds hold. This gives\nprecisely the two possible new bits of G5 in the\nfree case. All later doubles of the length have\na preceding double at gap two, so cannot decrease.\nPadded orthogonal zero pairs are blocked either\nat zero or by that same gap. Bad pairs added to\na run in the preceding paragraph are appended\nafter an even number of copies, so no other\npairing is changed.",
+      "uses": [
+        "SommersColoredLists",
+        "SommersBitRestriction",
+        "SommersLineStrata"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "These cases exhaust single and double entries,\ninclude all the agreement conditions of G5 and\ndistinguish a choice of the lowered color when\ntwo are possible. They prove the assertion.",
+      "uses": [
+        "SommersColoredLists",
+        "SommersBitRestriction",
+        "SommersLineStrata"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "Only other uses of canonical quotient. No theorem for the nilpotent component group or its Springer kernel was identified."
+      }
+    ]
+  }
+}

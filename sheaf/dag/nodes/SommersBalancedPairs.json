@@ -1,0 +1,60 @@
+{
+  "id": "SommersBalancedPairs",
+  "kind": "statement",
+  "source": "Sommers https://arxiv.org/pdf/math/0104162 §§2–5 and lean/blueprint/papers/sommers/kernel.md §K4",
+  "statement": "On a good partition the nonzero labels with generic order equal to that of the trivial local system are exactly those with the paired-color conditions of K4.",
+  "stmt_deps": [
+    "SommersCanonicalQuotient"
+  ],
+  "proof_deps": [
+    "SommersOrdinaryCorrespondence",
+    "SommersColoredLists",
+    "SommersGenericOrder",
+    "SommersFullFlags"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra. Use the actual Sp or SO component group before killing central elements.",
+    "issue": 843,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/sommers/kernel.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local proof of the good-parity cases of Sommers §5, https://arxiv.org/pdf/math/0104162, by restriction and comparison of prefix sums. Symbol convention adapted from Shoji §§3.3–3.8, https://arxiv.org/abs/math/0611415.",
+  "proof": [
+    {
+      "text": "Now return to good parity. In orthogonal type use\nthe actual positive lengths without initial zeros.\nIn C retain the initial zeros in K1. Thus all\nentries are singles. In particular $\\nu_i$ increases\nby at least one at each step, independently of the\nchosen character. The trivial character is balanced.\nFor a balanced input the entries of (9) in the\noriginal order are\n$$\n       z_i=\\nu_i-j_i-(1-e)\\mathbf1_{\\{B\\}}(i)\n$$\nwhere $j_i$ counts earlier positions of the same\ncolor. For any prefix of length $l$ with $a$ entries\nof color $A$ and $b$ of color $B$ this gives\n$$\n         \\sum_{i<l} z_i=\\sum_{i<l}\\nu_i-\n                   \\binom a2-\\binom b2-(1-e)b .              \\tag{15}\n$$\nFor fixed $l=a+b$ the expression subtracted is\nminimal at the following differences $a-b$.\nIn orthogonal type they are zero for even $l$\nand $\\pm1$ for odd $l$. In C they are one for\nodd $l$ and zero or two for even $l$. Indeed,\nup to an additive constant, four times the\nsubtracted expression is $(a-b-(1-e))^2$.\nThese bounds are attained simultaneously by\nthe original alternating colors.",
+      "uses": [
+        "SommersOrdinaryCorrespondence",
+        "SommersColoredLists",
+        "SommersGenericOrder",
+        "SommersFullFlags"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On those original colors $z$ is weakly increasing.\nIn orthogonal type the subtractions from $\\nu$\nare $0,0,1,1,2,2,\\ldots$, truncated at $M$.\nIn C they are $0,1,1,2,2,3,3,\\ldots$.\nFor any other balanced choice, sorting $z$ into\nincreasing order can only decrease each prefix\nsum. For a sorted list the sum of all proper\nnonempty prefixes equals the sum of pairwise\nminima, since entry $i$ is used once for each\nlater entry. Comparing (15) with the original\ncolors therefore gives\n$$\n                a_{\\rm L}(E_{x,\\chi})\\le a_{\\rm L}(E_{x,1})\n$$\nfor the nonzero types, using K3 and A4 and\nthe common empty term. For D the order is\nunchanged on switching the two colors. Equality\nrequires optimality in (15) for every prefix,\nsince every loss is nonnegative. At the full\nprefix this is automatic by balance.\n\nIn orthogonal type optimality forces one of each\ncolor on every pair of positions\n$(0,1),(2,3),\\ldots$, by subtracting the consecutive\neven-prefix counts. Any last unpaired position must be\n$A$ by balance in B. In C optimality forces the\nfirst entry to be $A$ and one of each color on\n$(1,2),(3,4),\\ldots$ by the odd-prefix counts.\nConversely these conditions give the required\ncounts and exactly the same subtractions from $\\nu$\nat every position as in the original colors. Indeed\nthe two entries of each indicated pair receive the\nsame subtraction in either order. Hence there is\nno sorting loss and equality holds. This proves\n(13) exactly, including nonoccurrence via balance.",
+      "uses": [
+        "SommersOrdinaryCorrespondence",
+        "SommersColoredLists",
+        "SommersGenericOrder",
+        "SommersFullFlags"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "Only other uses of canonical quotient. No theorem for the nilpotent component group or its Springer kernel was identified."
+      }
+    ]
+  }
+}
