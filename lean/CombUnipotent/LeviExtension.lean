@@ -1990,3 +1990,6 @@ import CombUnipotent.LeviExtension.PuncturedEquationCoordinates
 import CombUnipotent.LeviExtension.PuncturedEquationVariable
 import CombUnipotent.LeviExtension.PuncturedEquationLinear
 import CombUnipotent.LeviExtension.PuncturedEquationLift
+import CombUnipotent.LeviExtension.PuncturedEquationKernel
+import CombUnipotent.LeviExtension.PuncturedEquationEval
+import CombUnipotent.LeviExtension.PuncturedEquationZero
