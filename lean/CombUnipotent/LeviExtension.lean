@@ -1511,3 +1511,7 @@ import CombUnipotent.LeviExtension.PencilCommutatorZero
 import CombUnipotent.LeviExtension.PencilCommutatorPair
 import CombUnipotent.LeviExtension.PencilCommutatorSeparation
 import CombUnipotent.LeviExtension.PencilCommutatorSplit
+import CombUnipotent.LeviExtension.PencilExceptionalLeft
+import CombUnipotent.LeviExtension.PencilExceptionalRight
+import CombUnipotent.LeviExtension.PencilExceptionalDiagonal
+import CombUnipotent.LeviExtension.PencilExceptionalKernel
