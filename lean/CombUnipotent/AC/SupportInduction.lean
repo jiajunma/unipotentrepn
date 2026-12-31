@@ -50,10 +50,4 @@ theorem comparison_of_witness (h : DenseWitness s) (xs : DualPart) :
   intro hs hx X _ _ M hl F hF ha
   exact ⟨power_of_bounded hF ha,fun ⟨n,hn⟩ ↦ bounded_of_power h hs hx hl F hF ha n hn⟩
 
-/-- The only external input is the irreducible statement of issue 151.
-The forward implication is proved without any input in PBWPower. -/
-theorem vogan_comparison [LocalAssumptions.DenseOrbit s] (xs : DualPart) :
-    VoganComparison s xs :=
-  comparison_of_witness LocalAssumptions.DenseOrbit.witness xs
-
 end BMSZ.AC.HC

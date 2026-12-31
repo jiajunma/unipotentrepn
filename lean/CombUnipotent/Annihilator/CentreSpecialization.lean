@@ -23,7 +23,7 @@ theorem controlled_value {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice
     (z : Coh (P.system c.χ lam)) (S : Set (Dual ℂ D.L)) :
   classAV Y.obj (z.val q) ⊆ S ↔ ∃ x ∈ Y.CohS S P c lam, x.val q = z.val q :=
   by
-    letI : BMSZ.LocalAssumptions.RootAndCentre R := R.centre_input
+    letI : AV.RootAndCentre R := R.centre_input
     constructor
     · exact Y.lift_AV P c lam q z S
     · rintro ⟨x, hx, he⟩

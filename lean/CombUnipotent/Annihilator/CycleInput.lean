@@ -43,12 +43,11 @@ def CyclicTerms : Prop :=
 end Flag.Roots
 end BMSZ.Counting.Continuation.AV
 
-namespace BMSZ.LocalAssumptions
-open Counting.Continuation.AV
+namespace BMSZ.Counting.Continuation.AV
 
 variable {D : LieData} {B : Flag D}
 
 class GradedTerms (R : B.Roots) : Prop where
   leading : R.CyclicTerms
 
-end BMSZ.LocalAssumptions
+end BMSZ.Counting.Continuation.AV

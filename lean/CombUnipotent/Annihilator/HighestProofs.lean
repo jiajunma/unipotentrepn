@@ -20,9 +20,9 @@ variable (R : B.Roots)
 theorem full_existence : HighestExistence R :=
   R.highest_existence R.centre_orbits
 
-theorem centre_input : BMSZ.LocalAssumptions.RootAndCentre R := ⟨R.centre_theorem⟩
+theorem centre_input : AV.RootAndCentre R := ⟨R.centre_theorem⟩
 
-theorem category_input : BMSZ.LocalAssumptions.HighestCategory R :=
+theorem category_input : AV.HighestCategory R :=
   R.highest_category R.centre_orbits
 
 /-- One label set and one set of Verma presentations for all admissible
@@ -43,7 +43,7 @@ variable (Z : Standards R Y)
 theorem triangular : Z.Triangular :=
   Z.triangular_centre R.centre_theorem
 
-theorem highest_input : BMSZ.LocalAssumptions.HighestCharacters Z :=
+theorem highest_input : AV.HighestCharacters Z :=
   Z.highest_characters R.centre_theorem
 
 variable (P : Products T Y.obj) (c : Central R) (lam : B.Weight)

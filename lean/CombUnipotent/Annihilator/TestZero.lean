@@ -29,7 +29,7 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice} {T : Tensors Q
 
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-    [A : BMSZ.LocalAssumptions.RootAndCentre R]
+    [A : AV.RootAndCentre R]
     (U : Products T M) (live : ∀ j, Nontrivial (M j).V)
 
 include live in
@@ -48,8 +48,8 @@ theorem full_zero [Fintype (Q.stabilizer lam)] {q : Q.Q} {s : Finset Q.Q}
   rw [hx,map_zero,map_zero] at he
   exact he.symm
 
-variable [H : BMSZ.LocalAssumptions.HighestCharacters Z]
-    [N : BMSZ.LocalAssumptions.VermaNumbers Z]
+variable [H : AV.HighestCharacters Z]
+    [N : AV.VermaNumbers Z]
     [Fintype (R.integralGroup lam)]
 
 include live H N in

@@ -66,7 +66,7 @@ end Basal
 namespace RealProducts
 variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
   (L : Set (Dual ℂ D.L)) (μ : Q.Q)
-  [H : BMSZ.LocalAssumptions.RootAndCentre R]
+  [H : AV.RootAndCentre R]
 
 abbrev data := U.product.coefficients c lam (U.product.invariant c lam H.centre.2 T.invariantCharacters)
 
@@ -98,13 +98,13 @@ theorem finite (h : FiniteReal X) :
       (fun i ↦ (X.simple i).1) q hr)
 
 variable (Z : Standards R Y) (P : Products T Y.obj)
-  [V : BMSZ.LocalAssumptions.HighestCharacters Z]
-  [E : BMSZ.LocalAssumptions.FunctorTest Z P U c]
+  [V : AV.HighestCharacters Z]
+  [E : AV.FunctorTest Z P U c]
 
 /-- The isomorphism including the singular parameters, for any cutoff. -/
 def prop_5_1 (Z : Standards R Y) (P : Products T Y.obj)
-    [V : BMSZ.LocalAssumptions.HighestCharacters Z]
-    [E : BMSZ.LocalAssumptions.FunctorTest Z P U c] :
+    [V : AV.HighestCharacters Z]
+    [E : AV.FunctorTest Z P U c] :
     (U.data c lam).quotient L (Q.wallIn lam μ) ≃ₗ[ℂ]
       (U.data c lam).fibre L μ := by
   have := R.root_geometry.finite

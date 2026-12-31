@@ -44,9 +44,9 @@ theorem surjective (hg : RootGeometry R) (ho : CentreOrbits R) (ht : InvariantCh
     (fun i ↦ (Y.simple i).1) μ (Z.family P c lam ho ht hf w) rfl
   exact ⟨Φ,Subtype.ext hΦ⟩
 
-variable [H : BMSZ.LocalAssumptions.RootAndCentre R]
-  [V : BMSZ.LocalAssumptions.HighestCharacters Z]
-  [E : BMSZ.LocalAssumptions.FunctorTest Z P U c]
+variable [H : AV.RootAndCentre R]
+  [V : AV.HighestCharacters Z]
+  [E : AV.FunctorTest Z P U c]
 include Z P H V E
 
 theorem theorem_4_1 (μ : Q.Q) :

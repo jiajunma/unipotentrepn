@@ -22,7 +22,7 @@ theorem tensor_existence (Q : R.Lattice) : TensorExistence Q :=
   ⟨finiteFactors Q,fun _ _ h ↦ (finiteFactors Q).products_law h⟩
 
 theorem Flag.Roots.highest_category (R : B.Roots) (ho : CentreOrbits R) :
-    BMSZ.LocalAssumptions.HighestCategory R where
+    AV.HighestCategory R where
   existence := R.highest_existence ho
   tensors := tensor_existence
 

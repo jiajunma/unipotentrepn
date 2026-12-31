@@ -34,7 +34,7 @@ variable {P : SchrödingerPair S A} {ι : Type} [Fintype ι]
 open Orbit Orbit.Levi OrbitFibre Bundles Cycle Cayley.KS
 open Homogeneous hiding Poly
 open scoped Fibres
-open Analysis MeasureTheory Analysis.RootDensity Topology LocalAssumptions
+open Analysis MeasureTheory Analysis.RootDensity Topology
 
 set_option maxHeartbeats 1200000
 

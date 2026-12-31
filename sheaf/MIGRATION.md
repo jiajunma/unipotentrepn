@@ -17,7 +17,11 @@ partial file. Reconcile the request, role, goal and output before any retry.
    corpus and reconcile the existing graph. Keep original contributions and
    all prior attempts, including those without a published declaration.
 2. M04–M07 specify node identities, extend SHEAF to the whole library and
-   register paper scopes, declarations and kernel records.
+   register paper scopes, declarations and kernel records. Before M07,
+   [#830](https://github.com/jiajunma/unipotentrepn/issues/830) removes
+   the shared assumption class. Preserve each independent result. Keep
+   conditional deductions attached to their precise mathematical inputs
+   and retain the original identities of historical checks.
 3. M08–M11 join the cycle companion, the JAMS and Counting arguments, and
    their shared inputs. Preserve each independent route and correction.
 4. M12–M14 coordinate claims across drafts, check the statement and definition

@@ -120,8 +120,8 @@ theorem eq_3_4 : Nonempty (StandardBasis (R := R) (Q := Q) (P.system c.χ lam) l
   obtain ⟨a,he⟩ := basis_of_span b (Z.family P c lam ho ht hf) hp
   exact ⟨⟨a,fun u p ↦ by rw [he]; rfl⟩⟩
 
-variable [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [H : BMSZ.LocalAssumptions.HighestCharacters Z]
+variable [A : AV.RootAndCentre R]
+  [H : AV.HighestCharacters Z]
 
 /-- The actual Verma basis obtained by applying the separately stated inputs. -/
 def basis : StandardBasis (R := R) (Q := Q) (P.system c.χ lam) lam Z.verma :=

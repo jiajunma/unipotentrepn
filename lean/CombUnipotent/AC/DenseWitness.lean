@@ -23,8 +23,4 @@ def AC.DenseWitness (s : Cover G Q) : Prop :=
     ∃ x ∈ AC.Symbols.support Q F.Gr, ∃ ys : DualPart, x ∈ shape Q ys ∧
       (AV.enveloping (AC.matrixLie Q)).av M.fibre ⊆ AC.tracePoint Q '' shapeClosure Q ys
 
-/-- Registered only for the fixed compact cover. -/
-class LocalAssumptions.DenseOrbit (s : Cover G Q) : Prop where
-  witness : AC.DenseWitness s
-
 end BMSZ

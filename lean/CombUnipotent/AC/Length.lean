@@ -11,7 +11,7 @@ noncomputable section
 
 namespace BMSZ.AC
 open Module Orbit Orbit.Levi Analysis.SectionTen.Moment Fock OrbitFibre.Polarized
-open ClassicalSpace ClassicalSpace.PolarOrbit LocalAssumptions
+open ClassicalSpace ClassicalSpace.PolarOrbit
 
 variable {V W X G H ι : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
   [AddCommGroup X] [Module ℂ X] [Group G] [Group H] [Fintype ι]
@@ -38,7 +38,7 @@ variable [SMulCommClass (Poly V) (Poly W) (Pol ι)] [IsScalarTower ℂ (Poly V) 
   [IsScalarTower ℂ (Poly W) (Pol ι)] [SMulCommClass (Poly V) ℂ (Pol ι)]
 
 /-- Lemma 8.5 for any realization with the proved finite length property. -/
-theorem Model.bounded_of_realizes [DenseOrbit t]
+theorem Model.bounded_of_realizes (hdense : DenseWitness t)
     (hs : ClassicalCover s) (ht : ClassicalCover t)
     (hx : (shape P xs).Nonempty)
     (hi : P.momentRight Q ⁻¹' shapeClosure Q ys ⊆ P.momentLeft Q ⁻¹' shapeClosure P xs)
@@ -50,7 +50,7 @@ theorem Model.bounded_of_realizes [DenseOrbit t]
   obtain ⟨U,hU,he,hb⟩ := Z.graded_bounded hi M hs.sheets hF ha hp
   have hk : (T.K : H → Module.End ℂ (Z.Full M)) = Z.K M := funext hr.1
   rw [← hk] at hU
-  exact (HC.vogan_comparison (s := t) xs ht hx _ T hT U hU
+  exact (HC.comparison_of_witness hdense (s := t) xs ht hx _ T hT U hU
     (fun v ↦ (he v).trans (hr.2 _).symm)).mpr hb
 
 end BMSZ.AC

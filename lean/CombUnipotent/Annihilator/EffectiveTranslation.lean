@@ -42,8 +42,8 @@ end Products
 
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-  [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [H : BMSZ.LocalAssumptions.HighestCharacters Z]
+  [A : AV.RootAndCentre R]
+  [H : AV.HighestCharacters Z]
 
 /-- The cone of genuine classes at a dominant regular evaluation does not
 depend on the point. Here we prove one inclusion. -/

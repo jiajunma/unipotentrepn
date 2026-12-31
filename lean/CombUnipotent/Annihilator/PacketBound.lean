@@ -21,11 +21,11 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice} {T : Tensors Q
 namespace RealProducts
 variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     (Z : Standards R Y) (P : Products T Y.obj)
-    [H : BMSZ.LocalAssumptions.RootAndCentre R]
-    [V : BMSZ.LocalAssumptions.HighestCharacters Z]
-    [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-    [BG : BMSZ.LocalAssumptions.ProjectiveReal Z P U c]
-    [B₀ : BMSZ.LocalAssumptions.FunctorTest Z P U c]
+    [H : AV.RootAndCentre R]
+    [V : AV.HighestCharacters Z]
+    [N : AV.VermaNumbers Z]
+    [BG : AV.ProjectiveReal Z P U c]
+    [B₀ : AV.FunctorTest Z P U c]
     (q : Q.Q) (hd : R.DominantWeight (lam+q.val))
     (u : R.integralGroup lam) (hu : Disjoint (R.descents lam u.val) (Q.wall lam q : Set _))
 
@@ -84,8 +84,8 @@ theorem weighted_upper (f : FiniteReal X) (L : TwoSidedIdeal D.U)
 include BG B₀ hd in
 /-- A version quantified over primitive ideals. This last corollary uses Duflo
 and the transport of left cells. They can be avoided for a specified representative. -/
-theorem primitive_upper [D₀ : BMSZ.LocalAssumptions.Duflo Z]
-    [Tw : BMSZ.LocalAssumptions.Twisting Z]
+theorem primitive_upper [D₀ : AV.Duflo Z]
+    [Tw : AV.Twisting Z]
     (f : FiniteReal X) (L : TwoSidedIdeal D.U) (h : PrimitiveAt (c.χ (lam+q.val)) L) :
     ∃ k : R.integralGroup lam, Disjoint (R.descents lam k.val) (Q.wall lam q : Set _) ∧
       Z.ideal (lam+q.val) k.val = L ∧ Nat.card (over c lam q X L) ≤

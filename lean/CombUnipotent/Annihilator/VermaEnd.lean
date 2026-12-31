@@ -67,8 +67,7 @@ def Isolating : Prop :=
 end Tensors
 end BMSZ.Counting.Continuation.AV
 
-namespace BMSZ.LocalAssumptions
-open Counting.Continuation.AV
+namespace BMSZ.Counting.Continuation.AV
 
 variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
     {I : Type} {Y : HighestLabels B I}
@@ -85,4 +84,4 @@ class VermaFiltration (Z : Standards R Y) (T : Tensors Q) : Prop where
 class ExtremalWeights (T : Tensors Q) (c : Central R) : Prop where
   isolating : T.Isolating c
 
-end BMSZ.LocalAssumptions
+end BMSZ.Counting.Continuation.AV

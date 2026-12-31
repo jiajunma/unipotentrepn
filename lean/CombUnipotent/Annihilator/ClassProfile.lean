@@ -33,7 +33,7 @@ theorem character_class (l : List I) (μ : B.Weight) :
 end Flag.Roots
 
 namespace Standards
-variable {R : B.Roots} (Z : Standards R Y) [A : BMSZ.LocalAssumptions.OrdinaryBasis R]
+variable {R : B.Roots} (Z : Standards R Y) [A : AV.OrdinaryBasis R]
 
 theorem verma_profile (d : R.PositiveDirection) (ν : B.Weight) :
     R.character Y (Z.verma ν) = R.partitionFunction ν := by

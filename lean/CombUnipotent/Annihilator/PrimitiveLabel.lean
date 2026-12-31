@@ -20,16 +20,16 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-  [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [H : BMSZ.LocalAssumptions.HighestCharacters Z]
-  [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-  [Pr : BMSZ.LocalAssumptions.PrimitiveOrbit D]
+  [A : AV.RootAndCentre R]
+  [H : AV.HighestCharacters Z]
+  [N : AV.VermaNumbers Z]
+  [Pr : AV.PrimitiveOrbit D]
 
-  [Sl : BMSZ.LocalAssumptions.OrbitalSlices R]
-  [PB : BMSZ.LocalAssumptions.OrdinaryBasis R]
-  [Gr : BMSZ.LocalAssumptions.GradedTerms R]
-  [Tw : BMSZ.LocalAssumptions.Twisting Z]
-  [Ht : BMSZ.LocalAssumptions.OrbitalPolynomials R]
+  [Sl : AV.OrbitalSlices R]
+  [PB : AV.OrdinaryBasis R]
+  [Gr : AV.GradedTerms R]
+  [Tw : AV.Twisting Z]
+  [Ht : AV.OrbitalPolynomials R]
 
 open Flag.Roots
 
@@ -56,7 +56,7 @@ theorem unique_label (q : Q.Q) (hd : R.DominantWeight (lam+q.val))
   exact Sl.separation B.reductive O O' he.le (congrArg DualSpace.dim he)
 
 include Tw Sl PB Gr Pr Ht in
-theorem primitive_label [Du : BMSZ.LocalAssumptions.Duflo Z]
+theorem primitive_label [Du : AV.Duflo Z]
     (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (J : TwoSidedIdeal D.U)
     (h : PrimitiveAt (c.χ (lam+q.val)) J) : ∃! O, Z.LabelAt P c lam q J O := by
   obtain ⟨u,hu,he⟩ := (Z.primitive_iff_live c lam q hd J).mp h
@@ -67,7 +67,7 @@ theorem primitive_label [Du : BMSZ.LocalAssumptions.Duflo Z]
 include Tw Sl PB Gr Pr Ht in
 /-- The primitive ideal formula with the least-degree description
 of the label. It applies to arbitrary dominant points in the coset. -/
-theorem primitive_formula [Du : BMSZ.LocalAssumptions.Duflo Z]
+theorem primitive_formula [Du : AV.Duflo Z]
     (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (J : TwoSidedIdeal D.U)
     (h : PrimitiveAt (c.χ (lam+q.val)) J) :
     ∃! O, Z.LabelAt P c lam q J O ∧ D.pbw.variety J = O.variety := by

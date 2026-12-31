@@ -37,8 +37,7 @@ def HeightBound : Prop :=
 end Flag.Roots
 end BMSZ.Counting.Continuation.AV
 
-namespace BMSZ.LocalAssumptions
-open Counting.Continuation.AV
+namespace BMSZ.Counting.Continuation.AV
 
 class Lowering {D : LieData} {B : Flag D} (R : B.Roots) : Prop where
   words : R.Lowered
@@ -46,4 +45,4 @@ class Lowering {D : LieData} {B : Flag D} (R : B.Roots) : Prop where
 class NegativeHeight {D : LieData} {B : Flag D} (R : B.Roots) : Prop where
   height : R.HeightBound
 
-end BMSZ.LocalAssumptions
+end BMSZ.Counting.Continuation.AV

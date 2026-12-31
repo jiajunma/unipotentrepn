@@ -16,7 +16,7 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice} {T : Tensors Q
 
 theorem Products.regular_zero {L : Type} {M : L → Fibre D.U}
     (U : Products T M) (c : Central R) (lam : B.Weight)
-    [H : BMSZ.LocalAssumptions.RootAndCentre R]
+    [H : AV.RootAndCentre R]
     (live : ∀ i, Nontrivial (M i).V) {p : Q.Q} (hp : R.RegularWeight (lam+p.val))
     (x : Coh (U.system c.χ lam)) :
     x = 0 ↔ x.val p = 0 := by
@@ -27,10 +27,10 @@ theorem Products.regular_zero {L : Type} {M : L → Fibre D.U}
 namespace RealProducts
 variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     (Z : Standards R Y) (P : Products T Y.obj)
-    [H : BMSZ.LocalAssumptions.RootAndCentre R]
-    [V : BMSZ.LocalAssumptions.HighestCharacters Z]
-    [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-    [BG : BMSZ.LocalAssumptions.ProjectiveReal Z P U c]
+    [H : AV.RootAndCentre R]
+    [V : AV.HighestCharacters Z]
+    [N : AV.VermaNumbers Z]
+    [BG : AV.ProjectiveReal Z P U c]
     [Fintype (R.integralGroup lam)] {q : Q.Q}
 
 include N BG in
@@ -69,7 +69,7 @@ theorem regular_transfer (hr : R.RegularWeight (lam+q.val))
   rw [Z.off_block P c lam U.product y h,Z.off_block P c lam P y h]
   simp
 
-variable [B₀ : BMSZ.LocalAssumptions.FunctorTest Z P U c]
+variable [B₀ : AV.FunctorTest Z P U c]
 
 include N BG in
 /-- Positivity of a test in the real regular basis follows from

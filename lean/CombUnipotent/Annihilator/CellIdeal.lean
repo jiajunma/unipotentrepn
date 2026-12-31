@@ -13,11 +13,11 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-  [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [H : BMSZ.LocalAssumptions.HighestCharacters Z]
-  [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-  [Tw : BMSZ.LocalAssumptions.Twisting Z]
-  [BG : BMSZ.LocalAssumptions.ProjectiveHigh Z P c]
+  [A : AV.RootAndCentre R]
+  [H : AV.HighestCharacters Z]
+  [N : AV.VermaNumbers Z]
+  [Tw : AV.Twisting Z]
+  [BG : AV.ProjectiveHigh Z P c]
 
 variable (q : Q.Q) (hd : R.DominantWeight (lam+q.val))
 
@@ -69,7 +69,7 @@ theorem cellIdeal_injective : Function.Injective (Z.cellIdeal P c lam q) := by
   exact Subtype.ext (a.trans ((Z.left_eq P c lam
     ((Z.ideal_cell P c lam q hd _ _ ha hb).mp (congrArg Subtype.val he))).trans b.symm))
 
-variable [D₀ : BMSZ.LocalAssumptions.Duflo Z]
+variable [D₀ : AV.Duflo Z]
 
 omit N BG in
 include D₀ H Tw hd in

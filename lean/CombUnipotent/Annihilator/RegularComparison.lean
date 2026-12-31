@@ -13,8 +13,8 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-  [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [H : BMSZ.LocalAssumptions.HighestCharacters Z]
+  [A : AV.RootAndCentre R]
+  [H : AV.HighestCharacters Z]
 
 theorem same_of_isolating (iso : T.Isolating c) (p q : Q.Q)
     (hr : R.RegularWeight (lam+p.val)) (hd : R.DominantWeight (lam+p.val))

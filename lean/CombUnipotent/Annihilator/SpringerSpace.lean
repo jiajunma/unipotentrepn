@@ -53,12 +53,11 @@ def PolynomialSpringer : Prop :=
 end Flag.Roots
 end BMSZ.Counting.Continuation.AV
 
-namespace BMSZ.LocalAssumptions
-open Counting.Continuation.AV
+namespace BMSZ.Counting.Continuation.AV
 
 variable {D : LieData} {B : Flag D}
 
 class OrbitalPolynomials (R : B.Roots) : Prop where
   springer : R.PolynomialSpringer
 
-end BMSZ.LocalAssumptions
+end BMSZ.Counting.Continuation.AV

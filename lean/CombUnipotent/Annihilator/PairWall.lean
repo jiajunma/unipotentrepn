@@ -17,18 +17,18 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice} {T : Tensors Q
 namespace RealProducts
 variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     (Z : Standards R Y) (P : Products T Y.obj)
-    [H : BMSZ.LocalAssumptions.RootAndCentre R]
-    [V : BMSZ.LocalAssumptions.HighestCharacters Z]
-    [B₀ : BMSZ.LocalAssumptions.FunctorTest Z P U c]
-    [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-    [BG : BMSZ.LocalAssumptions.ProjectiveReal Z P U c]
-    [D₀ : BMSZ.LocalAssumptions.Duflo Z]
-    [Tw : BMSZ.LocalAssumptions.Twisting Z]
+    [H : AV.RootAndCentre R]
+    [V : AV.HighestCharacters Z]
+    [B₀ : AV.FunctorTest Z P U c]
+    [N : AV.VermaNumbers Z]
+    [BG : AV.ProjectiveReal Z P U c]
+    [D₀ : AV.Duflo Z]
+    [Tw : AV.Twisting Z]
     (q : Q.Q) (hr : R.RegularWeight (lam+q.val)) (hd : R.DominantWeight (lam+q.val))
-    [HV : BMSZ.LocalAssumptions.VermaFiltration Z T]
-    [E : BMSZ.LocalAssumptions.VermaEndomorphisms Z]
-    [K : BMSZ.LocalAssumptions.VermaKernel Z c]
-    [A₀ : BMSZ.LocalAssumptions.ExtremalWeights T c]
+    [HV : AV.VermaFiltration Z T]
+    [E : AV.VermaEndomorphisms Z]
+    [K : AV.VermaKernel Z c]
+    [A₀ : AV.ExtremalWeights T c]
 
 include BG HV E K A₀ in
 /-- A dichotomy with the actual pair label and its annihilator. -/
@@ -79,7 +79,7 @@ Restrict the simultaneous splitting to its highest weight half. -/
 theorem match_unique (i : labels X c lam q) (v : R.weyl)
     (he : (X.obj i.val).M.ann = Z.ideal (lam+q.val) v) :
     Z.leftCell P c lam v = matchedCell c lam Z P q hr hd i := by
-  letI : BMSZ.LocalAssumptions.ProjectiveHigh Z P c := ⟨by
+  letI : AV.ProjectiveHigh Z P c := ⟨by
     intro l q p s hs hd hp hd'
     obtain ⟨u,h,_⟩ := BG.simultaneous l q p s hs hd hp hd'
     exact ⟨u,h⟩⟩

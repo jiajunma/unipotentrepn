@@ -31,16 +31,16 @@ theorem integral_span {G L : Type} [Group G] [AddCommGroup L] [Module ℂ L]
 /-- The integral action on either class space. -/
 def Products.integralAction {J : Type} {M : J → Fibre D.U}
     (U : Products T M) (c : Central R) (lam : B.Weight)
-    [A : BMSZ.LocalAssumptions.RootAndCentre R] :
+    [A : AV.RootAndCentre R] :
     Representation ℂ (R.integralGroup lam) (Coh (U.system c.χ lam)) :=
   (RealTorus.Coherent.System.continuation
     (U.invariant c lam A.centre.2 T.invariantCharacters)).comp (Q.integralIn lam)
 
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-  [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [H : BMSZ.LocalAssumptions.HighestCharacters Z]
-  [N : BMSZ.LocalAssumptions.VermaNumbers Z]
+  [A : AV.RootAndCentre R]
+  [H : AV.HighestCharacters Z]
+  [N : AV.VermaNumbers Z]
 
 /-- The integral Verma vectors inside the actual coherent module. -/
 def integralBlock :

@@ -30,7 +30,7 @@ end Flag.Roots
 namespace Standards
 variable {R : B.Roots} {I : Type} {Y : HighestLabels B I} (Z : Standards R Y)
 
-theorem eigenbasis [A : BMSZ.LocalAssumptions.OrdinaryBasis R] (ν : B.Weight) :
+theorem eigenbasis [A : AV.OrdinaryBasis R] (ν : B.Weight) :
     ∃ e : Basis R.Exponents ℂ (Z.obj ν).V,
       B.EigenBasis (M := Z.obj ν) e (fun m ↦ ν-R.rho-R.total m) :=
   R.of_words (Z.kernel ν).symm.le (A.monomials ν _ _ (Z.kernel ν) (Z.cyclic ν))

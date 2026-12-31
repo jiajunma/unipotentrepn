@@ -50,13 +50,11 @@ theorem full_equality (hm : M.FiniteLength)
   rw [e]
   exact algebraic_equality Z hs ht hv hL h he hx hb T hr F U
 
-open LocalAssumptions
-
 include hv h he hx in
 /-- The class equality and the target annihilator bound required for an
 iteration of algebraic lifts. The target comparison is used only in the
 second conjunct of the result on the quotient. -/
-theorem algebraic_good_equality [DenseOrbit t] :
+theorem algebraic_good_equality (hdense : DenseWitness t) :
     let ys := DualPart.momentDescent xs (finrank ℂ V)
     ∃ u : GroupOf s ys →ₗ[ℂ] GroupOf (dualCover t) xs, Geometric s t ys xs u hs ht ∧
       ∀ (X : Type) [AddCommGroup X] [Module ℂ X] (M : HC s X), M.FiniteLength → M.bounded ys →
@@ -70,6 +68,6 @@ theorem algebraic_good_equality [DenseOrbit t] :
   refine ⟨T,⟨hr,?_,hl,eq⟩,fun T' hT ↦ (Z.realization ht hv X M).unique hT.1 hr⟩
   obtain ⟨U⟩ := HC.filtration_nonempty hl
   obtain ⟨F⟩ := HC.filtration_nonempty hm
-  exact (HC.vogan_comparison xs ht hx _ T hl U.levels U.good U.agrees).mpr (eq F U).1
+  exact (HC.comparison_of_witness hdense xs ht hx _ T hl U.levels U.good U.agrees).mpr (eq F U).1
 
 end BMSZ.AC.Model

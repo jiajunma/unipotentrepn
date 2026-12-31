@@ -18,9 +18,9 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-  [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [H : BMSZ.LocalAssumptions.HighestCharacters Z]
-  [N : BMSZ.LocalAssumptions.VermaNumbers Z]
+  [A : AV.RootAndCentre R]
+  [H : AV.HighestCharacters Z]
+  [N : AV.VermaNumbers Z]
   [Fintype (R.integralGroup lam)]
   {q p : Q.Q} {s : Finset Q.Q} {E : s → MatrixLift D.U}
 
@@ -82,7 +82,7 @@ theorem vanish_integral (u : R.integralGroup lam) (v : R.weyl)
 include H N in
 /-- An inclusion of ideals forces the second integral label to be
 in the left span of the first. No real group hypothesis is used. -/
-theorem integral_converse [BG : BMSZ.LocalAssumptions.ProjectiveHigh Z P c]
+theorem integral_converse [BG : AV.ProjectiveHigh Z P c]
     (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.integralGroup lam)
     (hu : Disjoint (R.descents lam u.val) (Q.wall lam q : Set _))
     (hv : Disjoint (R.descents lam v.val) (Q.wall lam q : Set _))

@@ -15,11 +15,11 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice} {T : Tensors Q
 namespace RealProducts
 variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     (Z : Standards R Y) (P : Products T Y.obj)
-    [H : BMSZ.LocalAssumptions.RootAndCentre R]
-    [V : BMSZ.LocalAssumptions.HighestCharacters Z]
-    [B₀ : BMSZ.LocalAssumptions.FunctorTest Z P U c]
-    [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-    [BG : BMSZ.LocalAssumptions.ProjectiveReal Z P U c]
+    [H : AV.RootAndCentre R]
+    [V : AV.HighestCharacters Z]
+    [B₀ : AV.FunctorTest Z P U c]
+    [N : AV.VermaNumbers Z]
+    [BG : AV.ProjectiveReal Z P U c]
     {q p : Q.Q}
 
 omit B₀ in
@@ -45,8 +45,8 @@ theorem match_reach (hr : R.RegularWeight (lam+q.val))
   exact (Z.integralBlock P c lam).detects (Z.irreducible P c lam)
     (Z.integral_member P c lam v) h₂
 
-variable [D₀ : BMSZ.LocalAssumptions.Duflo Z]
-  [Tw : BMSZ.LocalAssumptions.Twisting Z]
+variable [D₀ : AV.Duflo Z]
+  [Tw : AV.Twisting Z]
 
 omit B₀ in
 include N BG D₀ Tw in

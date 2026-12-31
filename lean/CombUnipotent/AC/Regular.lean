@@ -13,7 +13,7 @@ the bound with the witness on the target.
 noncomputable section
 namespace BMSZ
 open Module Orbit Orbit.Levi Analysis.SectionTen.Moment Fock OrbitFibre OrbitFibre.Polarized
-open ClassicalSpace ClassicalSpace.PolarOrbit LocalAssumptions
+open ClassicalSpace ClassicalSpace.PolarOrbit
 open scoped Cayley.KS.Fibres
 
 variable {V W X G H ι : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]

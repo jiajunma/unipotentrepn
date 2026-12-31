@@ -16,7 +16,7 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 /-- A lift all of whose values are supported on the variety of the
 specified evaluation. The initial vector need not be a basis vector. -/
 theorem HighestLabels.lift_AV (Y : HighestLabels B I) (P : Products T Y.obj)
-    (c : Central R) (lam : B.Weight) [A : BMSZ.LocalAssumptions.RootAndCentre R]
+    (c : Central R) (lam : B.Weight) [A : AV.RootAndCentre R]
     (q : Q.Q)
     (z : Coh (P.system c.χ lam)) (S : Set (Dual ℂ D.L)) (h : classAV Y.obj (z.val q) ⊆ S) :
     ∃ x ∈ Y.CohS S P c lam, x.val q = z.val q := by
@@ -37,8 +37,8 @@ theorem HighestLabels.lift_AV (Y : HighestLabels B I) (P : Products T Y.obj)
 
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-  [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [H : BMSZ.LocalAssumptions.HighestCharacters Z]
+  [A : AV.RootAndCentre R]
+  [H : AV.HighestCharacters Z]
 
 /-- If the simple coordinate survives, it is read at the singular
 point without contributions from any other regular label. -/
@@ -52,7 +52,7 @@ theorem live_coord (q : Q.Q) (hd : R.DominantWeight (lam+q.val))
   rw [hx,simple]
   simp
 
-variable [N : BMSZ.LocalAssumptions.VermaNumbers Z]
+variable [N : AV.VermaNumbers Z]
 
 include N in
 theorem support_coord (p : Q.Q) (hr : R.RegularWeight (lam+p.val))

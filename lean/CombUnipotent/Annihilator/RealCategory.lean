@@ -84,8 +84,7 @@ theorem HCModule.series_iff {X : I → HCModule S} {V : HCModule S} {l : List I}
 
 end BMSZ.Counting.Continuation.AV
 
-namespace BMSZ.LocalAssumptions
-open Counting.Continuation.AV
+namespace BMSZ.Counting.Continuation.AV
 
 variable {D : LieData} {A : SmoothGroup} {F : RealFormData A D}
   {B : Flag D} {R : B.Roots} {Q : R.Lattice}
@@ -96,4 +95,4 @@ class RealCategory (S : RealSetting F) : Prop where
   tensors {B : Flag D} {R : B.Roots} {Q : R.Lattice} (T : Tensors Q) :
     RealTensorExistence S T
 
-end BMSZ.LocalAssumptions
+end BMSZ.Counting.Continuation.AV

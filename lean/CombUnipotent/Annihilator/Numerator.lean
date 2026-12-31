@@ -20,9 +20,9 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-  [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [H : BMSZ.LocalAssumptions.HighestCharacters Z]
-  [N : BMSZ.LocalAssumptions.VermaNumbers Z]
+  [A : AV.RootAndCentre R]
+  [H : AV.HighestCharacters Z]
+  [N : AV.VermaNumbers Z]
 
 /-- Evaluate the group algebra element attached to the Verma coefficients. -/
 def matrix : Coh (P.system c.χ lam) →ₗ[ℂ] Module.End ℂ (B.h → ℂ) :=

@@ -58,10 +58,9 @@ theorem presented_cyclic (ν : B.Weight) (x : (R.presented ν).V) :
 end Flag.Roots
 end BMSZ.Counting.Continuation.AV
 
-namespace BMSZ.LocalAssumptions
-open Counting.Continuation.AV
+namespace BMSZ.Counting.Continuation.AV
 
 class OrdinaryBasis {D : LieData} {B : Flag D} (R : B.Roots) : Prop where
   monomials : R.VermaPBW
 
-end BMSZ.LocalAssumptions
+end BMSZ.Counting.Continuation.AV

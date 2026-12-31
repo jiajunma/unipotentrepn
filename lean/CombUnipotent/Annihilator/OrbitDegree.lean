@@ -16,14 +16,14 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-  [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [H : BMSZ.LocalAssumptions.HighestCharacters Z]
-  [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-  [Pr : BMSZ.LocalAssumptions.PrimitiveOrbit D]
+  [A : AV.RootAndCentre R]
+  [H : AV.HighestCharacters Z]
+  [N : AV.VermaNumbers Z]
+  [Pr : AV.PrimitiveOrbit D]
 
-  [Sl : BMSZ.LocalAssumptions.OrbitalSlices R]
-  [PB : BMSZ.LocalAssumptions.OrdinaryBasis R]
-  [Gr : BMSZ.LocalAssumptions.GradedTerms R]
+  [Sl : AV.OrbitalSlices R]
+  [PB : AV.OrdinaryBasis R]
+  [Gr : AV.GradedTerms R]
 
 /-- Codimension in the negative root coordinates of any orbital closure for the family. -/
 def codimension (u : R.weyl) : ℕ := R.degreeOf (Z.supportOrbit P c lam u)

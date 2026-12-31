@@ -28,9 +28,9 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-  [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [H : BMSZ.LocalAssumptions.HighestCharacters Z]
-  [U : BMSZ.LocalAssumptions.Twisting Z]
+  [A : AV.RootAndCentre R]
+  [H : AV.HighestCharacters Z]
+  [U : AV.Twisting Z]
 
 /-- Counting 3.18 on a representative, using the root test of 3.13. -/
 def wallIdeal (q : Q.Q) (u : R.weyl) : TwoSidedIdeal D.U :=
@@ -117,7 +117,7 @@ theorem survives_cell (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (u v : R.wey
 
 include H U P in
 theorem integral_live
-    [D₀ : BMSZ.LocalAssumptions.Duflo Z] [N : BMSZ.LocalAssumptions.VermaNumbers Z]
+    [D₀ : AV.Duflo Z] [N : AV.VermaNumbers Z]
     (q : Q.Q) (hd : R.DominantWeight (lam+q.val)) (J : TwoSidedIdeal D.U)
     (h : PrimitiveAt (c.χ (lam+q.val)) J) :
     ∃ u : R.integralGroup lam, Disjoint (R.descents lam u.val) (Q.wall lam q : Set _) ∧

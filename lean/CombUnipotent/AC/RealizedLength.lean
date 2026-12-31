@@ -21,8 +21,6 @@ variable {V W X G H ι : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] 
   {a : G → Pol ι → Pol ι} {b : TargetMove (Poly V) (Poly W) H a}
   (Z : Model s t α β b)
 
-open LocalAssumptions
-
 namespace Model
 
 /-- No assumption on a target module, the orbit or the stable range. -/
@@ -40,7 +38,7 @@ variable {xs ys : DualPart}
 
 /-- The representation assertion of Lemma 8.5, for the given moment
 inclusion. Scalar compatibility follows from the two substitutions. -/
-theorem lemma_8_5_full [DenseOrbit t]
+theorem lemma_8_5_full (hdense : DenseWitness t)
     (hs : ClassicalCover s) (ht : ClassicalCover t)
     (hv : Cycle.Stabilizer.VacuumSquares s t Q.gradingSignature P.gradingSignature)
     (hx : (shape P xs).Nonempty)
@@ -52,18 +50,18 @@ theorem lemma_8_5_full [DenseOrbit t]
   let := moment_comm (V := V) (W := W) (ι := ι)
   let := moment_scalar (V := V) (ι := ι)
   obtain ⟨T,hr,hT⟩ := Z.algebraic_length hs ht hv X M hl
-  refine ⟨T,⟨hr,hT,Z.bounded_of_realizes hs ht hx hi M hl hm T hr hT⟩,?_⟩
+  refine ⟨T,⟨hr,hT,Z.bounded_of_realizes hdense hs ht hx hi M hl hm T hr hT⟩,?_⟩
   exact fun A hA ↦ (Z.realization ht hv X M).unique hA.1 hr
 
 variable [SMulCommClass (Poly V) (Poly W) (Pol ι)] [IsScalarTower ℂ (Poly V) (Pol ι)]
   [IsScalarTower ℂ (Poly W) (Pol ι)] [SMulCommClass (Poly V) ℂ (Pol ι)]
 
 /-- The matching-sheet inequality. Only the target needs the witness. -/
-theorem regular_bound [DenseOrbit t] : RegularBound Z xs := by
+theorem regular_bound (hdense : DenseWitness t) : RegularBound Z xs := by
   intro hs ht hv h hx X _ _ M hl hm
   have hy := descent_nonempty Z.chart.dual h hx
   constructor
-  · exact (Z.lemma_8_5_full hs ht hv hx (regular_inclusion Z.chart.dual h hx) M hl hm).exists
+  · exact (Z.lemma_8_5_full hdense hs ht hv hx (regular_inclusion Z.chart.dual h hx) M hl hm).exists
   intro hk F hF ha
   obtain ⟨m,hp⟩ := HC.power_of_bounded hF ha hm
   rw [slice_rank hy] at hp

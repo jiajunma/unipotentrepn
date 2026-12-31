@@ -13,8 +13,8 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-  [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [H : BMSZ.LocalAssumptions.HighestCharacters Z]
+  [A : AV.RootAndCentre R]
+  [H : AV.HighestCharacters Z]
 
 /-- Take the coefficient of L(vν) after evaluation, at any parameter. -/
 def read (q : Q.Q) (v : R.weyl) : Coh (P.system c.χ lam) →ₗ[ℂ] ℂ :=
@@ -72,7 +72,7 @@ theorem read_equal (p q : Q.Q) (v : R.weyl)
   intro u
   rw [Z.read_verma,Z.read_verma,h]
 
-variable [N : BMSZ.LocalAssumptions.VermaNumbers Z]
+variable [N : AV.VermaNumbers Z]
 
 /-- The direct matrix determines all regular dominant lifts simultaneously. -/
 theorem same (p q : Q.Q) (hr : R.RegularWeight (lam+p.val))

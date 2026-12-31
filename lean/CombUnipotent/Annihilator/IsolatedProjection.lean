@@ -16,7 +16,7 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 namespace Tensors
 variable (T : Tensors Q) (c : Central R)
 
-theorem extremal_input : BMSZ.LocalAssumptions.ExtremalWeights T c :=
+theorem extremal_input : AV.ExtremalWeights T c :=
   ⟨T.isolating c⟩
 
 /-- A common tensor works for every coefficient category at once.
@@ -42,9 +42,9 @@ variable {J : Type} {A : SmoothGroup} {F : RealFormData A D}
 namespace RealProducts
 variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     (Z : Standards R Y)
-    [HV : BMSZ.LocalAssumptions.VermaFiltration Z T]
-    [E : BMSZ.LocalAssumptions.VermaEndomorphisms Z]
-    [K : BMSZ.LocalAssumptions.VermaKernel Z c]
+    [HV : AV.VermaFiltration Z T]
+    [E : AV.VermaEndomorphisms Z]
+    [K : AV.VermaKernel Z c]
     {p q : Q.Q}
 
 include Z HV E K in

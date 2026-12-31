@@ -44,7 +44,7 @@ variable (P : Products T M) (c : Central R) (lam : B.Weight)
 /-- Union of the supports of all values. -/
 def familyAV : Set (Dual ℂ D.L) := ⋃ q, classAV M (x.val q)
 
-variable [A : BMSZ.LocalAssumptions.RootAndCentre R]
+variable [A : AV.RootAndCentre R]
 
 /-- No positivity assumption on x and no condition on the other points. -/
 theorem cutoff_iff (live : ∀ i, Nontrivial (M i).V) (q : Q.Q)
@@ -77,9 +77,9 @@ end Products
 
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-  [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [H : BMSZ.LocalAssumptions.HighestCharacters Z]
-  [N : BMSZ.LocalAssumptions.VermaNumbers Z]
+  [A : AV.RootAndCentre R]
+  [H : AV.HighestCharacters Z]
+  [N : AV.VermaNumbers Z]
 
 /-- The whole support of a highest weight family is one annihilator variety. -/
 theorem family_AV (u : R.weyl) (q : Q.Q) (hr : R.RegularWeight (lam+q.val))

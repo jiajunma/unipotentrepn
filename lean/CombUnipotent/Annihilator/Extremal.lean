@@ -64,9 +64,9 @@ end Tensors.Isolates
 
 namespace Standards
 variable (Z : Standards R Y)
-    [H : BMSZ.LocalAssumptions.VermaFiltration Z T]
-    [E : BMSZ.LocalAssumptions.VermaEndomorphisms Z]
-    [K : BMSZ.LocalAssumptions.VermaKernel Z c]
+    [H : AV.VermaFiltration Z T]
+    [E : AV.VermaEndomorphisms Z]
+    [K : AV.VermaKernel Z c]
 
 omit E K in
 include H in

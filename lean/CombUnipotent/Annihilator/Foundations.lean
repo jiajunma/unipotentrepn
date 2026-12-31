@@ -37,8 +37,7 @@ theorem Products.av_factor (P : Products T M) (f : T.F) (i j : I)
 
 end BMSZ.Counting.Continuation.AV
 
-namespace BMSZ.LocalAssumptions
-open Counting.Continuation.AV
+namespace BMSZ.Counting.Continuation.AV
 
 theorem Enveloping.symbols (D : LieData) : D.pbw.TensorSymbols := D.pbw.tensorSymbols
 
@@ -51,4 +50,4 @@ theorem Enveloping.inner (D : LieData) : InnerStability D :=
 theorem Pair.primitive {D : LieData} {A : SmoothGroup} {F : RealFormData A D}
     (S : RealSetting F) : HCPrimitive S := hcPrimitive S
 
-end BMSZ.LocalAssumptions
+end BMSZ.Counting.Continuation.AV

@@ -37,7 +37,7 @@ theorem twist_additivity : Z.TwistAdditivity := by
     (C.onVerma ν).euler_difference Z hs,R.series_character hs (Z.series ν)]
 
 theorem twist_verma : Z.TwistVerma := by
-  have : BMSZ.LocalAssumptions.OrdinaryBasis R := ⟨R.verma_pbw⟩
+  have : AV.OrdinaryBasis R := ⟨R.verma_pbw⟩
   intro a C ν
   apply Z.faithful_step a.val
   funext ξ
@@ -51,7 +51,7 @@ theorem twist_verma : Z.TwistVerma := by
     R.reflect_difference]
 
 /-- Only existence of the complexes remains in the twisting input. -/
-theorem twisting_of_existence (h : Z.TwistExistence) : BMSZ.LocalAssumptions.Twisting Z :=
+theorem twisting_of_existence (h : Z.TwistExistence) : AV.Twisting Z :=
   ⟨h,Z.twist_additivity,Z.twist_verma⟩
 
 end Standards

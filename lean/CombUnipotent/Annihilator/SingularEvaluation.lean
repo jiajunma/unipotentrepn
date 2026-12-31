@@ -15,8 +15,8 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-  [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [H : BMSZ.LocalAssumptions.HighestCharacters Z]
+  [A : AV.RootAndCentre R]
+  [H : AV.HighestCharacters Z]
 
 include H in
 /-- A live coordinate at the wall is a single regular coordinate. -/

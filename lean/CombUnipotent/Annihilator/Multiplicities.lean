@@ -105,8 +105,7 @@ end Standards
 
 end BMSZ.Counting.Continuation.AV
 
-namespace BMSZ.LocalAssumptions
-open Counting.Continuation.AV
+namespace BMSZ.Counting.Continuation.AV
 
 variable {D : LieData} {B : Flag D} {R : B.Roots} {I : Type} {Y : HighestLabels B I}
 
@@ -114,4 +113,4 @@ class VermaNumbers (Z : Standards R Y) : Prop where
   translation : Z.RegularTranslation
   comparison : Z.BlockComparison
 
-end BMSZ.LocalAssumptions
+end BMSZ.Counting.Continuation.AV

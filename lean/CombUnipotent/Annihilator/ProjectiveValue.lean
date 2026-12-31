@@ -27,7 +27,7 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-    [A : BMSZ.LocalAssumptions.RootAndCentre R] [Fintype (Q.stabilizer lam)]
+    [A : AV.RootAndCentre R] [Fintype (Q.stabilizer lam)]
     {q p : Q.Q} {s : Finset Q.Q} (hs : Points lam q s) (U : Products T M)
 
 /-- Use the full stabilizer for continuation, with one column indexed
@@ -50,8 +50,8 @@ theorem testAt_val (y : s) (x : Coh (U.system c.χ lam)) (p : Q.Q) :
   simp_rw [map_smul]
   rfl
 
-variable [H : BMSZ.LocalAssumptions.HighestCharacters Z]
-    [N : BMSZ.LocalAssumptions.VermaNumbers Z]
+variable [H : AV.HighestCharacters Z]
+    [N : AV.VermaNumbers Z]
 
 include H N hs in
 /-- The same test on any compatible family computes the class of the

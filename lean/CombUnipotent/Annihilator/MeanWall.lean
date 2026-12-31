@@ -33,7 +33,7 @@ end Average
 
 variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice} {T : Tensors Q}
     {I : Type} {M : I → Fibre D.U}
-    [A : BMSZ.LocalAssumptions.RootAndCentre R]
+    [A : AV.RootAndCentre R]
 
 namespace Products
 variable (P : Products T M) (c : Central R) (lam : B.Weight) (q : Q.Q)

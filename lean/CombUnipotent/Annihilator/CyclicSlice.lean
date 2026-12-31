@@ -20,20 +20,20 @@ variable {M : Fibre D.U} {ν : B.Weight} {v : M.V}
 
 theorem estimate (d : R.PositiveDirection) (h : R.Generates ν M v) :
     DualSpace.dim (D.pbw.av M) ≤ 2 * DualSpace.dim (D.pbw.cyclic M v) := by
-  have : BMSZ.LocalAssumptions.Lowering R := ⟨R.lowered⟩
-  have : BMSZ.LocalAssumptions.NegativeHeight R := ⟨R.height_of_positive d⟩
-  have : BMSZ.LocalAssumptions.CyclicEstimate D.pbw := ⟨D.pbw.cyclic_growth⟩
+  have : AV.Lowering R := ⟨R.lowered⟩
+  have : AV.NegativeHeight R := ⟨R.height_of_positive d⟩
+  have : AV.CyclicEstimate D.pbw := ⟨D.pbw.cyclic_growth⟩
   exact R.lower_dimension h
 
-theorem top_from_slices [A : BMSZ.LocalAssumptions.OrbitalSlices R]
+theorem top_from_slices [A : AV.OrbitalSlices R]
     (d : R.PositiveDirection) (h : R.Generates ν M v)
     (O : D.Orbit) (e : D.pbw.av M = O.variety)
     (X : Set (Dual ℂ D.L)) (hx : X ⊆ D.pbw.cyclic M v)
     (hc : closure X = X) (hi : DualSpace.Irreducible X)
     (he : DualSpace.dim X = DualSpace.dim (D.pbw.cyclic M v)) : B.Orbital O X := by
-  have : BMSZ.LocalAssumptions.Lowering R := ⟨R.lowered⟩
-  have : BMSZ.LocalAssumptions.NegativeHeight R := ⟨R.height_of_positive d⟩
-  have : BMSZ.LocalAssumptions.CyclicEstimate D.pbw := ⟨D.pbw.cyclic_growth⟩
+  have : AV.Lowering R := ⟨R.lowered⟩
+  have : AV.NegativeHeight R := ⟨R.height_of_positive d⟩
+  have : AV.CyclicEstimate D.pbw := ⟨D.pbw.cyclic_growth⟩
   exact R.orbital_piece h O e X hx hc hi he
 
 end Flag.Roots

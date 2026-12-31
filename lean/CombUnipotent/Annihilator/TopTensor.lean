@@ -26,7 +26,7 @@ variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R)
 def pointLabel (z : s) := Z.label (lam + z.val.val)
 
 include c in
-theorem point_injective [H : BMSZ.LocalAssumptions.HighestCharacters Z] :
+theorem point_injective [H : AV.HighestCharacters Z] :
     Function.Injective (Z.pointLabel lam (s := s)) := by
   intro x y e
   exact Subtype.ext (Subtype.ext (add_left_cancel ((H.classification c).1.1 e)))
@@ -45,8 +45,8 @@ theorem factor_label (link : Z.Linkage) (hc : CentreOrbits R) (he : Z.Classifica
   rw [← Q.shift_iff lam c hc,hx]
   exact ((Q.shift_iff lam c hc q z.val).mpr ((hs _).mp z.prop)).trans eq
 
-variable [A : BMSZ.LocalAssumptions.RootAndCentre R]
-    [H : BMSZ.LocalAssumptions.HighestCharacters Z]
+variable [A : AV.RootAndCentre R]
+    [H : AV.HighestCharacters Z]
 
 include c in
 /-- All the constituents are indexed by the distinct points of the orbit. -/

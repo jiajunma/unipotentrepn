@@ -18,9 +18,9 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-  [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [H : BMSZ.LocalAssumptions.HighestCharacters Z]
-  [D₀ : BMSZ.LocalAssumptions.Duflo Z]
+  [A : AV.RootAndCentre R]
+  [H : AV.HighestCharacters Z]
+  [D₀ : AV.Duflo Z]
 
 omit H in
 include A D₀ in
@@ -37,8 +37,8 @@ theorem primitive_iff_live (q : Q.Q)
   · rintro ⟨w,_,rfl⟩
     exact Z.primitive c A.centre.2 _ w
 
-variable [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-  [U : BMSZ.LocalAssumptions.Twisting Z]
+variable [N : AV.VermaNumbers Z]
+  [U : AV.Twisting Z]
 
 include P D₀ N U in
 /-- At a regular dominant point it suffices to use the integral summand.

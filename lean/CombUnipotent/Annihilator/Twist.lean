@@ -86,8 +86,7 @@ def DufloAt (c : Central R) : Prop :=
 end Standards
 end BMSZ.Counting.Continuation.AV
 
-namespace BMSZ.LocalAssumptions
-open Counting.Continuation.AV
+namespace BMSZ.Counting.Continuation.AV
 
 variable {D : LieData} {B : Flag D} {R : B.Roots} {I : Type} {Y : HighestLabels B I}
 
@@ -99,4 +98,4 @@ class Twisting (Z : Standards R Y) : Prop where
 class Duflo (Z : Standards R Y) : Prop where
   primitive (c : Central R) : Z.DufloAt c
 
-end BMSZ.LocalAssumptions
+end BMSZ.Counting.Continuation.AV

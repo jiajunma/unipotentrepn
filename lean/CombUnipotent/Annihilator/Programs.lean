@@ -76,8 +76,7 @@ def HasDominant (R : B.Roots) : Prop :=
 
 end BMSZ.Counting.Continuation.AV
 
-namespace BMSZ.LocalAssumptions
-open Counting.Continuation.AV
+namespace BMSZ.Counting.Continuation.AV
 
 variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice} {T : Tensors Q}
   {I J : Type} {Y : HighestLabels B I} {A : SmoothGroup} {F : RealFormData A D}
@@ -87,4 +86,4 @@ class FunctorTest (Z : Standards R Y) (P : Products T Y.obj) (U : RealProducts T
     (c : Central R) : Prop where
   faithful : VermaTest Z P U c
 
-end BMSZ.LocalAssumptions
+end BMSZ.Counting.Continuation.AV

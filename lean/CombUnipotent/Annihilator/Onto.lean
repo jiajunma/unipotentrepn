@@ -17,10 +17,10 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice} {T : Tensors Q
 namespace RealProducts
 variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     (Z : Standards R Y)
-    [HV : BMSZ.LocalAssumptions.VermaFiltration Z T]
-    [E : BMSZ.LocalAssumptions.VermaEndomorphisms Z]
-    [K : BMSZ.LocalAssumptions.VermaKernel Z c]
-    [A₀ : BMSZ.LocalAssumptions.ExtremalWeights T c]
+    [HV : AV.VermaFiltration Z T]
+    [E : AV.VermaEndomorphisms Z]
+    [K : AV.VermaKernel Z c]
+    [A₀ : AV.ExtremalWeights T c]
     {p q : Q.Q}
 
 omit HV E K A₀ in

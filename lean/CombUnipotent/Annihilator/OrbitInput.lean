@@ -49,8 +49,7 @@ def CyclicGrowth [FiniteDimensional ℂ E] : Prop :=
 end PBW
 end BMSZ.Counting.Continuation.AV
 
-namespace BMSZ.LocalAssumptions
-open Counting.Continuation.AV
+namespace BMSZ.Counting.Continuation.AV
 
 class PrimitiveOrbit (D : LieData) : Prop where
   irreducible : D.SingleOrbit
@@ -63,4 +62,4 @@ class CyclicEstimate {A E : Type} [Ring A] [Algebra ℂ A] [AddCommGroup E] [Mod
     [FiniteDimensional ℂ E] (P : PBW E A) : Prop where
   upper : P.CyclicGrowth
 
-end BMSZ.LocalAssumptions
+end BMSZ.Counting.Continuation.AV

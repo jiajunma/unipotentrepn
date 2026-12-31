@@ -13,10 +13,10 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-  [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [H : BMSZ.LocalAssumptions.HighestCharacters Z]
-  [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-  [Pr : BMSZ.LocalAssumptions.PrimitiveOrbit D]
+  [A : AV.RootAndCentre R]
+  [H : AV.HighestCharacters Z]
+  [N : AV.VermaNumbers Z]
+  [Pr : AV.PrimitiveOrbit D]
 
 
 /-- Separation is the only geometric input beyond the existence of
@@ -28,7 +28,7 @@ theorem orbit_of_closure (sep : D.OrbitSeparation) (u v : R.weyl)
   apply sep B.reductive _ _ h.symm.le
   exact congrArg DualSpace.dim h.symm
 
-theorem orbit_of_cell [Tw : BMSZ.LocalAssumptions.Twisting Z]
+theorem orbit_of_cell [Tw : AV.Twisting Z]
     (sep : D.OrbitSeparation) (u v : R.weyl)
     (h : v ∈ Z.doubleCell P c lam u) :
     Z.supportOrbit P c lam v = Z.supportOrbit P c lam u :=

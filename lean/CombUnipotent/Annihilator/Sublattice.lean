@@ -101,9 +101,9 @@ variable {Y : HighestLabels B I} {A : SmoothGroup} {F : RealFormData A D}
   {S : RealSetting F} {X : RealLabels S J} (U : RealProducts T X)
   (c : Central R) (lam : B.Weight) (h : Q'.Q ≤ Q.Q)
   (Z : Standards R Y) (P : Products T Y.obj)
-  [H : BMSZ.LocalAssumptions.RootAndCentre R]
-  [V : BMSZ.LocalAssumptions.HighestCharacters Z]
-  [E : BMSZ.LocalAssumptions.FunctorTest Z P U c]
+  [H : AV.RootAndCentre R]
+  [V : AV.HighestCharacters Z]
+  [E : AV.FunctorTest Z P U c]
 
 include Z P H V E in
 theorem lemma_4_4 : Function.Bijective

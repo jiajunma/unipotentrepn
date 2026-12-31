@@ -22,7 +22,7 @@ theorem numerator_support {ν μ : B.Weight} (hr : R.RegularWeight ν)
     (hm : ∀ w : R.weyl, μ ≠ w.val ν) :
     R.denominator (R.profile (Y.obj (Z.label ν))) μ = 0 := by
   let : Finite R.weyl := R.finite_weyl
-  let : BMSZ.LocalAssumptions.OrdinaryBasis R := ⟨R.verma_pbw⟩
+  let : BMSZ.Counting.Continuation.AV.OrdinaryBasis R := ⟨R.verma_pbw⟩
   let f := (LinearMap.proj μ).comp (R.denominator.comp (R.character Y))
   obtain ⟨r,h⟩ := Z.triangular ν hr
   have hspan := triangular_span (LinearMap.ker f) (fun w : R.weyl ↦ Z.label (w.val ν)) r

@@ -44,8 +44,6 @@ theorem arbitrary_upper (hs : ClassicalCover s) (ht : ClassicalCover t) (hL : On
   obtain ⟨hv,hw,hq,le⟩ := Z.arbitrary_upper hs ht hL h hx M T hr hF ha hU hb hp
   exact ⟨hv,hw,hq,transfer_le hs ht L le⟩
 
-open LocalAssumptions
-
 /-- The order in this assertion uses actual classes inside the complex
 Grothendieck group. One geometric map serves for every source and filtration. -/
 def FullBound (xs : DualPart) : Prop :=
@@ -69,10 +67,10 @@ def FullBound (xs : DualPart) : Prop :=
               (classOrder (orbitBundles (dualCover t) xs)).le
                 (cycle (dual_classical ht) xs hU.graded) (L (cycle hs ys hF.graded))
 
-theorem theorem_8_17 [DenseOrbit t] :
+theorem theorem_8_17 (hdense : DenseWitness t) :
     FullBound Z xs := by
   intro hs ht hv h hx
-  obtain ⟨L,hl,hL,up⟩ := Z.full_bound hs ht hv h hx
+  obtain ⟨L,hl,hL,up⟩ := Z.full_bound hdense hs ht hv h hx
   refine ⟨_,geometric hs ht L hl hL,?_⟩
   intro X _ _ M hm hp
   obtain ⟨T,hr,hT,hb,bound⟩ := up X M hm hp

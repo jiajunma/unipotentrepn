@@ -34,16 +34,15 @@ theorem AC.dense_of_bounds (ho : TopStratum s) (hg : SymbolGrowth s)
   exact ⟨x,hx,ys,he,hm⟩
 
 /-- Only the primitive orbit theorem for the skew algebra remains. -/
-theorem LocalAssumptions.DenseOrbit.of_bounds
-    [LocalAssumptions.PrimitiveOrbit (ClassicalOrbit.data Q)] :
-    LocalAssumptions.DenseOrbit s :=
-  ⟨dense_of_bounds (ClassicalOrbit.top_stratum s)
-    (Growth.symbol_growth s) (Boundary.strict_boundary Q)⟩
+theorem AC.witness_of_bounds
+    [BMSZ.Counting.Continuation.AV.PrimitiveOrbit (ClassicalOrbit.data Q)] :
+    AC.DenseWitness s :=
+  dense_of_bounds (ClassicalOrbit.top_stratum s)
+    (Growth.symbol_growth s) (Boundary.strict_boundary Q)
 
 theorem AC.comparison_of_bounds
-    [LocalAssumptions.PrimitiveOrbit (ClassicalOrbit.data Q)]
-    (ys : DualPart) : VoganComparison s ys := by
-  let : LocalAssumptions.DenseOrbit s := LocalAssumptions.DenseOrbit.of_bounds
-  exact HC.vogan_comparison ys
+    [BMSZ.Counting.Continuation.AV.PrimitiveOrbit (ClassicalOrbit.data Q)]
+    (ys : DualPart) : VoganComparison s ys :=
+  HC.comparison_of_witness AC.witness_of_bounds ys
 
 end BMSZ

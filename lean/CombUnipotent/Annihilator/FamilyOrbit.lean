@@ -20,10 +20,10 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-  [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [H : BMSZ.LocalAssumptions.HighestCharacters Z]
-  [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-  [Pr : BMSZ.LocalAssumptions.PrimitiveOrbit D]
+  [A : AV.RootAndCentre R]
+  [H : AV.HighestCharacters Z]
+  [N : AV.VermaNumbers Z]
+  [Pr : AV.PrimitiveOrbit D]
 
 theorem hasOrbit (u : R.weyl) :
     ∃ O : D.Orbit, Z.support P c lam u = O.variety := by
@@ -48,7 +48,7 @@ theorem singular_support
     D.pbw.variety (Z.ideal (lam+q.val) u) = (Z.supportOrbit P c lam u).variety :=
   (Z.singular_AV P c lam q hd u hu).symm.trans (Z.orbit_spec P c lam u)
 
-variable [Tw : BMSZ.LocalAssumptions.Twisting Z]
+variable [Tw : AV.Twisting Z]
 
 include Tw in
 theorem orbit_below (u v : R.weyl) (h : Z.below P c lam u v) :
@@ -61,7 +61,7 @@ theorem half_mono (u v : R.weyl) (h : Z.below P c lam u v) :
     (Z.supportOrbit P c lam v).half ≤ (Z.supportOrbit P c lam u).half :=
   Nat.div_le_div_right (LieData.Orbit.mono _ _ (Z.orbit_below P c lam u v h))
 
-variable [Sl : BMSZ.LocalAssumptions.OrbitalSlices R]
+variable [Sl : AV.OrbitalSlices R]
 
 include Tw Sl in
 theorem orbit_of_half (u v : R.weyl) (h : Z.below P c lam u v)
@@ -78,7 +78,7 @@ theorem orbit_equal (u v : R.weyl) (h : v ∈ Z.doubleCell P c lam u) :
 
 include Tw Sl in
 theorem strict_half
-    [BG : BMSZ.LocalAssumptions.ProjectiveHigh Z P c]
+    [BG : AV.ProjectiveHigh Z P c]
     (u v : R.weyl) (h : Z.leftSpan P c lam v < Z.leftSpan P c lam u) :
     (Z.supportOrbit P c lam v).half < (Z.supportOrbit P c lam u).half := by
   have he : (Z.supportOrbit P c lam v).variety ⊂ (Z.supportOrbit P c lam u).variety := by

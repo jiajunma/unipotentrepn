@@ -32,7 +32,7 @@ theorem triangular_centre (h : CentreTheorem R) : Z.Triangular := by
   exact Z.triangular_of_centre h
 
 theorem highest_characters (h : CentreTheorem R) :
-    BMSZ.LocalAssumptions.HighestCharacters Z where
+    AV.HighestCharacters Z where
   classification := Z.classification_all
   triangular := Z.triangular_centre h
   tensor := fun P ↦ Z.tensor_identity P

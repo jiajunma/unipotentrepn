@@ -7,7 +7,7 @@ and links to merged proofs when the task is closed.
 
 | Priority | Scope | Issues |
 |---|---|---:|
-| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | SHEAF migration, main theorem, integral estimates, counting, reduction and cycles | 288 |
+| [P0](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP0) | SHEAF migration, main theorem, integral estimates, counting, reduction and cycles | 289 |
 | [P1](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP1) | Prerequisites in combinatorics, geometry and representation theory | 501 |
 | [P2](https://github.com/jiajunma/unipotentrepn/issues?q=is%3Aissue%20label%3AP2) | Independent background results and worked examples | 10 |
 
@@ -28,7 +28,8 @@ below specify the order of work. They do not certify mathematical implications.
 | M04 | P0 | [#815](https://github.com/jiajunma/unipotentrepn/issues/815) | Specify the shared SHEAF data model and checks | [#813](https://github.com/jiajunma/unipotentrepn/issues/813), [#814](https://github.com/jiajunma/unipotentrepn/issues/814) |
 | M05 | P0 | [#816](https://github.com/jiajunma/unipotentrepn/issues/816) | Generalize XMU SHEAF beyond LeviExtension | [#815](https://github.com/jiajunma/unipotentrepn/issues/815) |
 | M06 | P0 | [#817](https://github.com/jiajunma/unipotentrepn/issues/817) | Register all corrected paper targets and other numbered entries | [#815](https://github.com/jiajunma/unipotentrepn/issues/815) |
-| M07 | P0 | [#818](https://github.com/jiajunma/unipotentrepn/issues/818) | Index existing Lean declarations and reconcile replay evidence | [#815](https://github.com/jiajunma/unipotentrepn/issues/815) |
+| LARET | P0 | [#830](https://github.com/jiajunma/unipotentrepn/issues/830) | Remove LocalAssumptions from the entire verified library before SHEAF cutover | [#815](https://github.com/jiajunma/unipotentrepn/issues/815) |
+| M07 | P0 | [#818](https://github.com/jiajunma/unipotentrepn/issues/818) | Index existing Lean declarations and reconcile replay evidence | [#815](https://github.com/jiajunma/unipotentrepn/issues/815), [#830](https://github.com/jiajunma/unipotentrepn/issues/830) |
 | M08 | P0 | [#819](https://github.com/jiajunma/unipotentrepn/issues/819) | Migrate the associated-cycle proof graph | [#814](https://github.com/jiajunma/unipotentrepn/issues/814), [#815](https://github.com/jiajunma/unipotentrepn/issues/815) |
 | M09 | P0 | [#820](https://github.com/jiajunma/unipotentrepn/issues/820) | Migrate Construction and unitarity proofs | [#817](https://github.com/jiajunma/unipotentrepn/issues/817), [#818](https://github.com/jiajunma/unipotentrepn/issues/818) |
 | M10 | P0 | [#821](https://github.com/jiajunma/unipotentrepn/issues/821) | Migrate Counting and reduction proofs | [#817](https://github.com/jiajunma/unipotentrepn/issues/817), [#818](https://github.com/jiajunma/unipotentrepn/issues/818) |

@@ -86,8 +86,7 @@ def TensorExistence (Q : R.Lattice) : Prop :=
 
 end BMSZ.Counting.Continuation.AV
 
-namespace BMSZ.LocalAssumptions
-open Counting.Continuation.AV
+namespace BMSZ.Counting.Continuation.AV
 
 variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 
@@ -104,4 +103,4 @@ class HighestCharacters {I : Type} {Y : HighestLabels B I} (S : Standards R Y) :
   triangular : S.Triangular
   tensor {Q : R.Lattice} {T : Tensors Q} (P : Products T Y.obj) : S.TensorIdentity P
 
-end BMSZ.LocalAssumptions
+end BMSZ.Counting.Continuation.AV

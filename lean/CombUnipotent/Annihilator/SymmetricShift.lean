@@ -48,7 +48,7 @@ theorem Flag.Roots.Lattice.auxiliary_two (Q : R.Lattice) (lam : B.Weight)
 
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-    [A : BMSZ.LocalAssumptions.RootAndCentre R]
+    [A : AV.RootAndCentre R]
     {M : J → Fibre D.U} (U : Products T M)
     {q p : Q.Q} {s : Finset Q.Q}
 
@@ -70,8 +70,8 @@ theorem dominant_test [Fintype (Q.stabilizer lam)] (hs : Points lam q s)
       ite_eq_right hn,Nat.cast_zero,zero_smul]
   · simp
 
-variable [H : BMSZ.LocalAssumptions.HighestCharacters Z]
-    [N : BMSZ.LocalAssumptions.VermaNumbers Z]
+variable [H : AV.HighestCharacters Z]
+    [N : AV.VermaNumbers Z]
 
 include H N in
 theorem dominant_value (hs : Points lam q s) (hr : R.RegularWeight (lam+q.val))

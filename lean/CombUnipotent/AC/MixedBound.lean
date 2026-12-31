@@ -25,8 +25,6 @@ variable
 
 variable (Z : Model s t α β b)
 
-open LocalAssumptions
-
 /-- The target witness is needed to read the output of the graded
 comparison on the annihilator variety. -/
 def FullBound (xs : DualPart) : Prop :=
@@ -48,13 +46,13 @@ def FullBound (xs : DualPart) : Prop :=
               D.valid hF.graded ∧ E.valid hU.graded ∧
               E.value hU.graded ≤ L (D.value hF.graded)
 
-theorem full_bound [DenseOrbit t] :
+theorem full_bound (hdense : DenseWitness t) :
     Z.FullBound xs := by
   intro hs ht hv h hx
   obtain ⟨L,⟨hl,hL⟩,_⟩ := Joint.positive_map hs ht (Z.polar h hx) Z.actions
   refine ⟨L,hl,hL,?_⟩
   intro X _ _ M hm hp
-  obtain ⟨T,⟨hr,hT,hb⟩,_⟩ := Z.lemma_8_5_full hs ht hv hx
+  obtain ⟨T,⟨hr,hT,hb⟩,_⟩ := Z.lemma_8_5_full hdense hs ht hv hx
     (regular_inclusion Z.chart.dual h hx) M hm hp
   refine ⟨T,hr,hT,hb,?_⟩
   intro F hF ha U hU hu

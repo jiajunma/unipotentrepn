@@ -14,9 +14,9 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-  [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [H : BMSZ.LocalAssumptions.HighestCharacters Z]
-  [N : BMSZ.LocalAssumptions.VermaNumbers Z]
+  [A : AV.RootAndCentre R]
+  [H : AV.HighestCharacters Z]
+  [N : AV.VermaNumbers Z]
 
 
 section
@@ -39,7 +39,7 @@ theorem simple_expansion (u : R.weyl) (q : Q.Q) (hr : R.RegularWeight (lam+q.val
 def coefficients (u : R.weyl) (ν : B.Weight) : KGroup B.Weight :=
   ∑ v, (Z.jantzen P c lam u v : ℂ) • irrBasis B.Weight (v.val ν)
 
-theorem denominator_simple [L : BMSZ.LocalAssumptions.OrdinaryBasis R]
+theorem denominator_simple [L : AV.OrdinaryBasis R]
     (u : R.weyl) (q : Q.Q) (hr : R.RegularWeight (lam+q.val)) (hd : R.DominantWeight (lam+q.val)) :
     R.denominator (R.profile (Y.obj (Z.label (u.val (lam+q.val))))) =
       ⇑(Z.coefficients P c lam u (lam+q.val)) := by
@@ -60,7 +60,7 @@ theorem terms (u : R.weyl) (ν : B.Weight) (d : ℕ) :
 end
 
 /-- Character interpretation of (3.10) at every regular dominant specialization. -/
-theorem moment_simple [L : BMSZ.LocalAssumptions.OrdinaryBasis R]
+theorem moment_simple [L : AV.OrdinaryBasis R]
     (u : R.weyl) (q : Q.Q) (hr : R.RegularWeight (lam+q.val))
     (hd : R.DominantWeight (lam+q.val)) (d : ℕ) :
     B.moment (R.denominator (R.profile (Y.obj (Z.label (u.val (lam+q.val)))))) d =

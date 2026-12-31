@@ -81,9 +81,9 @@ theorem Twisting.stable {Z : Standards R Y} {a : R.simples} (C : Z.Twisting a)
   exact (show J ≤ (Y.obj i).ann from hi).trans ((C.onSimple i).euler_support j hj)
 
 variable (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-  [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [H : BMSZ.LocalAssumptions.HighestCharacters Z]
-  [D₁ : BMSZ.LocalAssumptions.Twisting Z]
+  [A : AV.RootAndCentre R]
+  [H : AV.HighestCharacters Z]
+  [D₁ : AV.Twisting Z]
 
 include D₁ in
 /-- On evaluation the ambient simple reflection acts by the Euler operator.
@@ -123,7 +123,7 @@ theorem ideal_stable (q : Q.Q) (J : TwoSidedIdeal D.U) (g : R.weyl) :
     rw [map_mul]
     exact hu _ (hv x hx)
 
-variable [N : BMSZ.LocalAssumptions.VermaNumbers Z]
+variable [N : AV.VermaNumbers Z]
 
 include D₁ N in
 theorem left_edge (q : Q.Q) (hr : R.RegularWeight (lam+q.val))

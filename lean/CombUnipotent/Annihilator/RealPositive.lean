@@ -21,11 +21,11 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice} {T : Tensors Q
 namespace RealProducts
 variable (U : RealProducts T X) (c : Central R) (lam : B.Weight)
     (Z : Standards R Y) (P : Products T Y.obj)
-    [H : BMSZ.LocalAssumptions.RootAndCentre R]
-    [V : BMSZ.LocalAssumptions.HighestCharacters Z]
-    [B₀ : BMSZ.LocalAssumptions.FunctorTest Z P U c]
-    [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-    [BG : BMSZ.LocalAssumptions.ProjectiveReal Z P U c]
+    [H : AV.RootAndCentre R]
+    [V : AV.HighestCharacters Z]
+    [B₀ : AV.FunctorTest Z P U c]
+    [N : AV.VermaNumbers Z]
+    [BG : AV.ProjectiveReal Z P U c]
 
 variable {q p : Q.Q}
 

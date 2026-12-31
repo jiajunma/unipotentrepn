@@ -53,7 +53,7 @@ namespace Standards
 open RealTorus.Coherent
 variable (Z : Standards R Y)
 
-theorem from_orbits (ho : CentreOrbits R) : BMSZ.LocalAssumptions.HighestCharacters Z :=
+theorem from_orbits (ho : CentreOrbits R) : AV.HighestCharacters Z :=
   Z.highest_characters (R.centre_iff.mpr ho)
 
 theorem basis_from_orbits (P : Products T Y.obj) (lam : B.Weight)

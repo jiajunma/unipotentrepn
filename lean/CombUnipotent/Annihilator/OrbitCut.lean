@@ -13,16 +13,16 @@ variable {D : LieData} {B : Flag D} {R : B.Roots} {Q : R.Lattice}
 
 namespace Standards
 variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Weight)
-  [A : BMSZ.LocalAssumptions.RootAndCentre R]
-  [H : BMSZ.LocalAssumptions.HighestCharacters Z]
-  [N : BMSZ.LocalAssumptions.VermaNumbers Z]
-  [Pr : BMSZ.LocalAssumptions.PrimitiveOrbit D]
+  [A : AV.RootAndCentre R]
+  [H : AV.HighestCharacters Z]
+  [N : AV.VermaNumbers Z]
+  [Pr : AV.PrimitiveOrbit D]
 
-  [Sl : BMSZ.LocalAssumptions.OrbitalSlices R]
-  [PB : BMSZ.LocalAssumptions.OrdinaryBasis R]
-  [Gr : BMSZ.LocalAssumptions.GradedTerms R]
-  [Tw : BMSZ.LocalAssumptions.Twisting Z]
-  [Ht : BMSZ.LocalAssumptions.OrbitalPolynomials R]
+  [Sl : AV.OrbitalSlices R]
+  [PB : AV.OrdinaryBasis R]
+  [Gr : AV.GradedTerms R]
+  [Tw : AV.Twisting Z]
+  [Ht : AV.OrbitalPolynomials R]
 
 open Flag.Roots
 
@@ -50,7 +50,7 @@ theorem lemma_3_28 (S : Set (Dual ℂ D.L)) (u : R.weyl)
 
 include Tw Sl PB Gr Pr Ht in
 theorem lemma_3_29
-    [BG : BMSZ.LocalAssumptions.ProjectiveHigh Z P c]
+    [BG : AV.ProjectiveHigh Z P c]
     (u v : R.weyl) (h : Z.leftSpan P c lam v < Z.leftSpan P c lam u)
     (O T' : D.Orbit) (hu : Z.Corresponds P c lam u O) (hv : Z.Corresponds P c lam v T') :
     T'.variety ⊂ O.variety := by

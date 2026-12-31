@@ -48,7 +48,7 @@ theorem tensor_character (f : T.F) (g : KGroup I) :
 theorem shifted_profile (s : Multiset Q.Q) (ν μ : B.Weight) :
     R.character Y ((s.map fun β ↦ Z.verma (ν+β.val)).sum) μ =
       (s.map fun β ↦ R.partitionFunction ν (μ-β.val)).sum := by
-  have : BMSZ.LocalAssumptions.OrdinaryBasis R := ⟨R.verma_pbw⟩
+  have : AV.OrdinaryBasis R := ⟨R.verma_pbw⟩
   induction s using Multiset.induction_on with
   | empty => simp
   | @cons a s ih =>
@@ -58,7 +58,7 @@ theorem shifted_profile (s : Multiset Q.Q) (ν μ : B.Weight) :
 
 /-- All normalized weights and arbitrary admissible lattices. -/
 theorem tensor_identity : Z.TensorIdentity P := by
-  have : BMSZ.LocalAssumptions.OrdinaryBasis R := ⟨R.verma_pbw⟩
+  have : AV.OrdinaryBasis R := ⟨R.verma_pbw⟩
   intro f ν
   apply Z.faithful_character
   funext μ

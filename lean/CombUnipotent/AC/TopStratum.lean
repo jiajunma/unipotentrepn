@@ -47,8 +47,8 @@ theorem maximal (h : (data Q).SingleOrbit) (s : Cover G Q) : TopStratum s := by
   exact Set.iUnion_subset fun k ↦ hc (image s k)
 
 /-- Issue 190, conditional on Issue 140 on the actual skew Lie algebra. -/
-theorem top_stratum [LocalAssumptions.PrimitiveOrbit (data Q)] (s : Cover G Q) :
+theorem top_stratum [BMSZ.Counting.Continuation.AV.PrimitiveOrbit (data Q)] (s : Cover G Q) :
     TopStratum s :=
-  maximal LocalAssumptions.PrimitiveOrbit.irreducible s
+  maximal BMSZ.Counting.Continuation.AV.PrimitiveOrbit.irreducible s
 
 end BMSZ.AC.ClassicalOrbit
