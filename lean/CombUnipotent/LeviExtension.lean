@@ -1348,3 +1348,4 @@ import CombUnipotent.LeviExtension.MatrixParameterEntry
 import CombUnipotent.LeviExtension.MatrixParameterIdentification
 import CombUnipotent.LeviExtension.MatrixParameterValue
 import CombUnipotent.LeviExtension.MatrixParameterOpen
+import CombUnipotent.LeviExtension.MatrixParameterLift
