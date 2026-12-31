@@ -1615,3 +1615,6 @@ import CombUnipotent.LeviExtension.PencilBlockRange
 import CombUnipotent.LeviExtension.PencilBlockLimit
 import CombUnipotent.LeviExtension.PencilBlockClosed
 import CombUnipotent.LeviExtension.PencilBlockSpan
+import CombUnipotent.LeviExtension.PencilBlockDimension
+import CombUnipotent.LeviExtension.PencilBlockAmbient
+import CombUnipotent.LeviExtension.PencilBlockInverse
