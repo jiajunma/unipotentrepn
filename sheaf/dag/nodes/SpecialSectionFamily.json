@@ -1,0 +1,89 @@
+{
+  "id": "SpecialSectionFamily",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/joint.md",
+  "statement": "The actual normalized special pair has finite length and the same specialization identity on the selected orbit of the split matrix. The asserted annihilator and boundary bounds hold in the selected special closure.",
+  "stmt_deps": [
+    "JointParabolicBound"
+  ],
+  "proof_deps": [
+    "SpecialFlagClosure",
+    "ACLA5",
+    "SpecialOrthogonalOrientation",
+    "ACC6",
+    "ACC7",
+    "CompactSectionAction",
+    "ACC3",
+    "LeviPuncturedFibres",
+    "ACS1",
+    "ACS2",
+    "ACS3",
+    "ACS4",
+    "ACCFM1",
+    "PairSymbolSaturation"
+  ],
+  "bmsz": {
+    "scope": "Orthogonal real flags with the prescribed determinant-one groups, component of the flag and middle complex orbit. Include empty middle, odd lengths, very even shape and D*.",
+    "issue": 511,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/joint.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/joint.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For ordinary orthogonal groups in positive dimension write\n$K^+,H^+$ for the determinant-one compact complexifications.\nWith nonzero residual dimension, extend the special residual\npair to the full residual group by finite-index induction,\nleaving any other factors in place. On restriction there are\ntwo summands, the original action and its conjugate by a\ncompact residual reflection. Restrict the full target sections\nto $K^+$. This identifies them with sections for the restricted\ninput, since $K=K^+H$ and covariance extends a section uniquely.\nWhen the residual dimension is zero, $H\\subset K^+$ and the\ntwo determinant cosets instead give the direct sum. The action\non each summand is (N1), since the cosets are open and closed\nand the covariance is the given one. In both descriptions the\nspecified special induction is a direct summand of the\nrestriction of a full induction.\n\nFinite length persists on restriction here. On a full simple\npair take a simple quotient for the special pair by finite\ngeneration over $U$. Intersect its kernel with the reflection\ntranslate. The intersection is full-stable and proper, hence\nzero. The restriction embeds in the sum of the two simple\nquotients with their respective actions. Pass to extensions.\nCompact multiplicities are finite by finite-index induction\nof a compact test. In $D^*$ the real and compact groups\nalready have determinant one. Indeed conjugate eigenvalues\npair and real generalized eigenspaces in the quaternionic\nspace have even dimension. Dimension zero uses evaluation.",
+      "uses": [
+        "SpecialFlagClosure",
+        "ACLA5",
+        "SpecialOrthogonalOrientation",
+        "ACC6",
+        "ACC7",
+        "CompactSectionAction",
+        "ACC3",
+        "LeviPuncturedFibres",
+        "ACS1",
+        "ACS2",
+        "ACS3",
+        "ACS4",
+        "ACCFM1",
+        "PairSymbolSaturation"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the special induction N4–N6 now use the actual compact\norbit of the split matrix $A$. With a residual reflection\nthis orbit is unchanged. Otherwise the two compact components\nare distinguished by the orientation of the sum of the positive\nprimary spaces, recovered regularly by the projectors. They\nare open and closed on the punctured family. The transporter\ncharts restrict, using the residual reflection to correct\nthe determinant when available. Thus N5 and the punctured\nlift in C6 still hold. In C7 one can add the finite generators\nalready obtained for the actual special pair. The same\ntwo-parameter comparison applies. Q4 gives the required support\nbound and Q2 still applies since determinant one constrains\nonly the residual action.",
+      "uses": [
+        "SpecialFlagClosure",
+        "ACLA5",
+        "SpecialOrthogonalOrientation",
+        "ACC6",
+        "ACC7",
+        "CompactSectionAction",
+        "ACC3",
+        "LeviPuncturedFibres",
+        "ACS1",
+        "ACS2",
+        "ACS3",
+        "ACS4",
+        "ACCFM1",
+        "PairSymbolSaturation"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

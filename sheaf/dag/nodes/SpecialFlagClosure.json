@@ -1,0 +1,85 @@
+{
+  "id": "SpecialFlagClosure",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/joint.md",
+  "statement": "The selected complex incidence is bounded by the indicated special closure, with F(x) the inverse image of the shortened middle bottom half in every positive very even step. Strict joint boundary contributions miss its top.",
+  "stmt_deps": [
+    "JointParabolicBound"
+  ],
+  "proof_deps": [
+    "SpecialOrthogonalOrientation",
+    "ACLA3",
+    "ACLA2",
+    "ACG2a",
+    "ACI2",
+    "ACI3",
+    "ACI1",
+    "PairSymbolSaturation"
+  ],
+  "bmsz": {
+    "scope": "Orthogonal real flags with the prescribed determinant-one groups, component of the flag and middle complex orbit. Include empty middle, odd lengths, very even shape and D*.",
+    "issue": 511,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/joint.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/joint.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use the actual determinant-one subgroups in orthogonal type,\nwith a chosen real flag orbit and a selected residual complex\norbit. For the rule on orientations use F4. An odd row keeps\nthe full complex orbit single. In ordinary signature type the\nfull compact-complex orbit also stays single by the reflection\non a nonisotropic sign vector. When all rows are even on a\npositive space record the orientation of\n$F(x)=\\sum_j(\\ker x^j\\cap\\operatorname{im}x^j)$.\nUse one orientation in dimension zero.\n\nA very even target forces $e=0$ at the last step. An exception\nwould have $q$ even in orthogonal type and create two odd\nlengths. An ordinary step preserves the parity of each\npre-existing row, so all preceding stages are very even or\nempty. The unique plane is $E=D_{q+1}$ by I3. In a selected\nchain of length $2d$ the bottom vector is in $E$ and the next\n$d-1$ vectors project to the bottom half of the quotient chain.\nUnselected chains stay unchanged. Hence\n$$\n              F(x)=\\pi_E^{-1}F(\\bar x)\\subset E^\\perp .\n$$\nHere $\\pi_E:E^\\perp\\to E^\\perp/E$. This determines the\norientation over the given plane, dual plane and middle\norientation. At zero residual dimension the first maximal\nplane itself determines it.",
+      "uses": [
+        "SpecialOrthogonalOrientation",
+        "ACLA3",
+        "ACLA2",
+        "ACG2a",
+        "ACI2",
+        "ACI3",
+        "ACI1",
+        "PairSymbolSaturation"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To see the bound on **all** points of the incidence, first\nfix the plane, a Witt decomposition and an actual middle top\npoint. The affine fibre of allowed upper blocks attains the\ncomplex top by I2. Its top is open by the lower minors and\ndense by irreducibility. Every top point has the indicated\norientation, so the whole fibre lies in this special closure.\nThe affine coordinates can be held fixed on moving the middle\nmatrix to a boundary point. Taking closure now proves the\nassertion over the middle closure. Transport the decompositions\nby determinant-one isometries. Over a nonzero middle space\na residual reflection adjusts the determinant of the initial\nframe, and thereafter only the prescribed middle orientation\nis used. In zero middle dimension keep the selected plane\ncomponent. Iteration proves the assertion for the refined flag.\nLinear changes of frame contribute determinant one on the\nlinear block and its dual. Forgetting the refinements by LA2\ntherefore gives the bound on the original flag too. When the\ntarget has an odd row the full complex bound already suffices.",
+      "uses": [
+        "SpecialOrthogonalOrientation",
+        "ACLA3",
+        "ACLA2",
+        "ACG2a",
+        "ACI2",
+        "ACI3",
+        "ACI1",
+        "PairSymbolSaturation"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the joint boundary argument, keep the selected flag\ncomponent in the closed incidence of LA3. Indeed frames over\na plane chart with a fixed complement can be chosen in the\ndeterminant-one group by the triangular Witt formulas of G2.\nThe remaining transition maps belong to the special Levi.\nThus the selected middle closure defines a closed condition\nin these charts. A maximal plane component is closed by F4.\nThe equality case for the refinements is unchanged, and\nanother orientation cannot occur in a selected closure on\nthe same shape since they are relatively open and closed.\nThis proves Q1 with the selected bound, once specialization\nfor the special pair is justified. Formula (L1) uses exactly\nthe required inner group in this case.",
+      "uses": [
+        "SpecialOrthogonalOrientation",
+        "ACLA3",
+        "ACLA2",
+        "ACG2a",
+        "ACI2",
+        "ACI3",
+        "ACI1",
+        "PairSymbolSaturation"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

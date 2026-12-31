@@ -1,0 +1,62 @@
+{
+  "id": "ACI3",
+  "kind": "statement",
+  "source": "AC companion insertion.md#i3-one-power-forces-all-flags-and-kills-their-vertical-tangent, I3",
+  "statement": "At an inserted complex top the only possible planes, even over local Artin rings at fixed matrix with the upper minor equations, are the full bottom space in the ordinary case or the two isotropic line choices in the exceptional primitive plane.",
+  "stmt_deps": [
+    "ACColumnInsertion"
+  ],
+  "proof_deps": [
+    "ACI2",
+    "ACI1",
+    "ACG1",
+    "ACG2a",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "scope": "Real isotropic flags of B, C, M, C*, D and D*, with complex sizes, even quaternionic columns, joint bounded Levi symbols, matched central actions and arbitrary inducing parameters. Full orthogonal action until the orientation step.",
+    "issue": 377,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/insertion.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/insertion.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Fix a top $x$. The following proof works over $\\mathbf C$ and over $\\mathbf C[h]/(h^2)$ for a first-order flag with the matrix fixed at $x$ and the parameter fixed at zero. In the second case the middle power $\\bar x^q$ has split image of rank $r'_q$. Its upper minors vanish by the middle incidence condition, and a unit minor exists by I2 on reduction. The identical argument works for any local Artin complex algebra with the same reduction.\n\nLet $F$ be the inverse image of $\\operatorname{im}\\bar x^q$ in $E^\\perp$. It is free of rank $r'_q+\\kappa$ and contains $x^qE^\\perp$. Split $V=E^\\perp\\oplus H_1$ over the local ring. Consider the map\n$$\n F\\oplus H_1\\longrightarrow V,\\qquad (v,u)\\longmapsto v+x^q u .\n$$\nIts source has rank $r'_q+2\\kappa=r_q$. On reduction its image contains $x^q V$ of this dimension. Hence it has a left inverse by a unit minor. The map $x^q$ factors through it. The factor onto $F\\oplus H_1$ is surjective on reduction, hence surjective, again by a unit minor. Its component into $H_1$ is just the projection along $E^\\perp$. Consequently\n$$\n E\\subseteq F=x^qE^\\perp,\\qquad E\\subseteq D_{q+1}=\\ker x\\cap x^q V.\n \\tag{I3}\n$$\nAll bottom spaces here are constant, by the original chain basis.",
+      "uses": [
+        "ACI2",
+        "ACI1",
+        "ACG1",
+        "ACG2a",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On $D_{q+1}$ use the pairing $\\gamma(a,b)=B(u,b)$ where $x^q u=a$. It is well defined since $\\ker x^q$ is perpendicular to $x^qV$. Formula (G1) identifies the radical with $D_{q+2}$ and the quotient pairing with $\\beta_{q+1}$. The first inclusion of (I3) makes $E$ isotropic for $\\gamma$, since the lifts can be chosen in $E^\\perp$. This includes $q=0$.\n\n* For $e=0$, $D_{q+1}$ has rank $\\kappa$. The plane is that entire space by reduction and a unit minor.\n* For $e=1$, $D_{q+1}$ has rank $\\kappa+1$ and the radical has rank $\\kappa-1$. Pick in $E$ a vector projecting to a primitive vector of the symmetric plane. Such a vector exists by reduction. Its projected line is isotropic and equals its perpendicular in that plane. Thus $E$ is contained in the inverse image of the line and equals it by equality of ranks on reduction. In hyperbolic coordinates a primitive isotropic vector satisfies $2uv=0$ with one coordinate a unit. The other is zero, even over the local ring. So there are precisely the two constant possibilities in I2.\n\nThese arguments prove both the classification and zero vertical tangent at once. They give the stronger inclusion $D_{q+2}\\subseteq E$.",
+      "uses": [
+        "ACI2",
+        "ACI1",
+        "ACG1",
+        "ACG2a",
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

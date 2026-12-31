@@ -164,6 +164,13 @@ recover linear stabilizer classes on both orthogonal components.
 The [support comparison](../../../sheaf/dag/nodes/PairSymbolSaturation.json)
 uses the inner and compact images, including for a selected orientation.
 
+For [arbitrary joint Levi symbols](parabolic/joint.md), real or
+quaternionic, follow the [strong formula](../../../sheaf/dag/nodes/ACLA6.json)
+and [ancestral ranks](../../../sheaf/dag/nodes/JointParabolicRanks.json).
+For the [selected special group](../../../sheaf/dag/nodes/ACLA7.json)
+read the middle coefficient at the transported oriented point, separately
+on each retained branch.
+
 [The doubling argument](parabolic/doubling.md) applies the same
 [9.5 proof](../../../sheaf/dag/nodes/JAMSProposition95.json) to
 [10.5(a)–(d)](../../../sheaf/dag/nodes/JAMSProposition105.json).

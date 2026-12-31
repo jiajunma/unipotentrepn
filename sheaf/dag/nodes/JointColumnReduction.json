@@ -1,0 +1,80 @@
+{
+  "id": "JointColumnReduction",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/joint.md",
+  "statement": "For the desired top classes one may replace the linear symbols by integral sums of actual inductions from finite column inputs, keeping an actual residual module in every term and carrying unused factors through the normalized stages.",
+  "stmt_deps": [
+    "JointParabolicBound"
+  ],
+  "proof_deps": [
+    "JointSimpleFactors",
+    "ACLA5",
+    "ACLA4",
+    "ACAI4",
+    "ACB4",
+    "ACB5",
+    "ACB6",
+    "CompactSectionStages",
+    "CompactSectionAction",
+    "ACC3",
+    "ACS1"
+  ],
+  "bmsz": {
+    "scope": "Real isotropic flags of B, C, M, C*, D and D*, with complex sizes, even quaternionic columns, joint bounded Levi symbols, matched central actions and arbitrary inducing parameters. Full orthogonal action until the orientation step.",
+    "issue": 511,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/joint.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/joint.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "It suffices to treat simple joint factors by exactness of\nnormalized compact sections, B4–B6 and Q1. Work on the product\nbefore the finite central quotient. LA6 gives a decomposition of\neach simple joint factor into an external product of actual simple\nlinear pairs and an actual residual pair. For the central signs\nthe eigenspace splitting is invariant and simplicity selects\none choice. Triviality on the common kernel is precisely the\nmatching rule. The product bounds apply to each factor. Indeed\nintersection and image filtrations preserve the support bound\nunder subquotients, all good symbols have the same support,\nand a product filtration has support the Cartesian product.\nFor the latter assertion the associated graded is the tensor\nproduct by splitting the filtered vector spaces, and each point\nfibre is the tensor of the point fibres over $\\mathbf C$.\nA nonzero module has nonempty support.",
+      "uses": [
+        "JointSimpleFactors",
+        "ACLA5",
+        "ACLA4",
+        "ACAI4",
+        "ACB4",
+        "ACB5",
+        "ACB6",
+        "CompactSectionStages",
+        "CompactSectionAction",
+        "ACC3",
+        "ACS1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Replace **each linear symbol** by the virtual sum from LA4.\nEvery term is the symbol of a normalized linear induction\nfrom finite-dimensional column factors. The difference has\nzero class on its top. Tensoring the identity with the other\nsymbols preserves equality modulo the joint boundary, by\nexactness over $\\mathbf C$. Equivalently filter by the\nseparate radical ideals in succession. B4 identifies the\nresulting classes with those from powers of the joint ideal.\nThe residual factor has stayed an actual pair throughout.\nQ1 allows these replacements before computing any output\ncoefficient. This justifies the use of a formula on actual\ninductions at the next step, including for negative integral\nmultiplicities.\n\nApply N2 first to the finer parabolic inside each linear\nblock and then to the flags above the residual space. The\nfirst evaluation of the finer induction gives the linear\ninductions just constructed. The second adjoins the successive\ncolumns, innermost first. Unused external factors pass through\nthe section construction since regular functions use finite\nsums of coefficients, and the inner compact and Lie actions\non those factors are trivial. For the quotient use exactly\nthe matched central actions. The determinant character $w$\nof a linear cover factors as the product of the column sheets\nand has zero infinitesimal action. The normalized half traces\nagree on the finer Levi by the invariant radical sequence of\nN2. Thus the comparison is on the given normalized modules,\nat the given parameters, including singular ones.",
+      "uses": [
+        "JointSimpleFactors",
+        "ACLA5",
+        "ACLA4",
+        "ACAI4",
+        "ACB4",
+        "ACB5",
+        "ACB6",
+        "CompactSectionStages",
+        "CompactSectionAction",
+        "ACC3",
+        "ACS1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

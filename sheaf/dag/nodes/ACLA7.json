@@ -1,0 +1,89 @@
+{
+  "id": "ACLA7",
+  "kind": "statement",
+  "source": "AC companion levi.md#la7-determinant-one-and-tests, LA7",
+  "statement": "For the selected special group and flag the full stabilizer class is (Q) on the actual determinant-one subgroups, retaining precisely the roots in the chosen semisimple component with nonzero transported input class. Its weak rank sums these oriented contributions. The procedure iterates on the original joint classes.",
+  "stmt_deps": [
+    "JointParabolicBound",
+    "ACDiagonalStabilizer"
+  ],
+  "proof_deps": [
+    "ACLA6",
+    "SpecialSectionFamily",
+    "SpecialFlagClosure",
+    "JointColumnReduction",
+    "ACY5",
+    "ACY6",
+    "ACY4",
+    "ACR2",
+    "EquivariantPlanePaths",
+    "PlaneFreeFibre",
+    "ParabolicPlaneCycle",
+    "ACS2",
+    "CompactSectionStages"
+  ],
+  "bmsz": {
+    "scope": "Orthogonal real flags with the prescribed determinant-one groups, component of the flag and middle complex orbit. Include empty middle, odd lengths, very even shape and D*.",
+    "issue": 511,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/joint.md",
+      "lean/blueprint/papers/ac/levi.md",
+      "lean/blueprint/papers/parabolic/one-plane.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/joint.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Here is a way to use **the same local algebra** for the\noriented answer. Regard the special punctured module on each\nreduced input layer as a module over the full family algebra\nof U3. Every equation there annihilates it. If the semisimple\nbase has two components, extend by zero on the unused component.\nChoose a finite $K^+$-equivariant lattice and enlarge it by\nthe same divided minors of Y6. The algebra statement Y5 is\nunchanged, since the ambient algebra has been kept full. The\nmodule modulo $s$ is locally free on each special top orbit\nby translation under $K^+$, and these orbits are open and\nclosed on the full top. The quadratic splitting and the\nNakayama argument in Y6 therefore give freeness at every\nroot, allowing rank zero. In particular we can test a root\nby the original paths, without proving an independent\nreducedness theorem for a selected component.",
+      "uses": [
+        "ACLA6",
+        "SpecialSectionFamily",
+        "SpecialFlagClosure",
+        "JointColumnReduction",
+        "ACY5",
+        "ACY6",
+        "ACY4",
+        "ACR2",
+        "EquivariantPlanePaths",
+        "PlaneFreeFibre",
+        "ParabolicPlaneCycle",
+        "ACS2",
+        "CompactSectionStages"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Keep a root $i$ exactly when the semisimple coordinate of\n$x_i(1)$ is in the chosen $K^+$-orbit of $A$. Use a transporter\n$k_i\\in K^+$ and read the actual oriented middle point there.\nSet the coefficient equal to zero off the chosen input\nsupport. These tests compute the generic fibre. The cocharacter\nof U5 has determinant one, and nonzero scaling on the middle\npreserves orientation by the same chain weights. Two choices\nof transporter differ by $H^+$. A discarded root has zero\ngeneric rank, hence zero special rank by freeness. For a\nretained root the trace argument in U5 uses only its special\ndiagonal stabilizer. The retraction of R2 preserves determinant\nby its limit. Thus (Q) holds with $R^+=R\\cap K^+$ and its\norbits on the retained roots. Iterate with the integral\ncolumn lifts. The weak answer is the sum of the actual\noriented input ranks over retained roots at every step.\nNo inference about a special character is drawn from its\nsum with a conjugate.",
+      "uses": [
+        "ACLA6",
+        "SpecialSectionFamily",
+        "SpecialFlagClosure",
+        "JointColumnReduction",
+        "ACY5",
+        "ACY6",
+        "ACY4",
+        "ACR2",
+        "EquivariantPlanePaths",
+        "PlaneFreeFibre",
+        "ParabolicPlaneCycle",
+        "ACS2",
+        "CompactSectionStages"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

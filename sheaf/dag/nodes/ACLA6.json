@@ -1,0 +1,61 @@
+{
+  "id": "ACLA6",
+  "kind": "statement",
+  "source": "AC companion levi.md#la6-reduction-to-actual-finite-dimensional-column-inputs, LA6",
+  "statement": "For an arbitrary bounded joint Levi pair the strong class of actual normalized induction is the iterated pullback, finite-index induction and inflation (Q) on any integral column lifts. It is independent of lifts, with zero for a failed inverse. The annihilator bound holds on every subquotient.",
+  "stmt_deps": [
+    "JointParabolicBound",
+    "ACDiagonalStabilizer"
+  ],
+  "proof_deps": [
+    "JointColumnReduction",
+    "ACLA5",
+    "ACLA4",
+    "ParabolicPlaneCycle",
+    "ACI1",
+    "ACR2",
+    "ACY4",
+    "ACY5",
+    "CompactSectionStages"
+  ],
+  "bmsz": {
+    "scope": "Real isotropic flags of B, C, M, C*, D and D*, with complex sizes, even quaternionic columns, joint bounded Levi symbols, matched central actions and arbitrary inducing parameters. Full orthogonal action until the orientation step.",
+    "issue": 511,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/joint.md",
+      "lean/blueprint/papers/ac/levi.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/joint.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "On the full groups test a signed orbit $F$ of shape $D$.\nInvert (I') one column at a time in reverse construction\norder. At a step read the two counts $W$ at length $q+2$.\nRequire $(e,e)$ at length $q+1$. At positive $q$ restore\nthe length-$q$ counts by adding $W+(e,e)$ to the current\nones. Shift the longer rows back by two, discard length zero\nand keep the shorter rows. Check the required intermediate\nshape, signs, signature and the forward rule. Failure gives\nzero. At $q=0$ only the positive lengths are tested, with\nno artificial sign bound on a length-zero row. This is a\npartial function, so there is at most one residual signed\nancestor $F'$.\n\nFor the strong class on each lifted summand use the actual\nlinear action of the column tensor factor at zero. At every\nstep with diagonal subgroup $R$, take representatives $i$ for\nthe $R$-orbits of the roots over the tested point. With the\ntransporters of U5, root stabilizers $R_i$ and retraction\n$\\pi$, use the operator\n$$\n      C\\longmapsto\\pi^*\\!\n        \\sum_{[i]}\\operatorname{Ind}_{R_i}^{R} h_i^* C_i .\n                                                               \\tag{Q}\n$$\nHere $C_i$ is the joint coefficient at the transported Levi\npoint. The unused actions are carried along. This is U5\nat each stage, justified by Q2. Extend by integral linearity.\nIndependence of the lifts follows from Q1 applied to the\ndifference at the original Levi, including if the entire\noriginal coefficient is zero. Thus (Q) uses only the input\nclass on the specified product of orbits.",
+      "uses": [
+        "JointColumnReduction",
+        "ACLA5",
+        "ACLA4",
+        "ParabolicPlaneCycle",
+        "ACI1",
+        "ACR2",
+        "ACY4",
+        "ACY5",
+        "CompactSectionStages"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "SpecialOrthogonalOrientation",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/blocks.md",
+  "statement": "With any odd length the relevant full orbit remains single under determinant one. Otherwise at positive size the complex orbit, and the ordinary full signed orbit, split into the two orientations of the bottom half space F(x). Their pieces are open and closed on the fixed shape. In D* the compact action already has determinant one.",
+  "stmt_deps": [
+    "ACSignedDiagrams"
+  ],
+  "proof_deps": [
+    "ACG1",
+    "ACG2a",
+    "ACD1",
+    "ACC1"
+  ],
+  "bmsz": {
+    "scope": "Orthogonal real flags with the prescribed determinant-one groups, component of the flag and middle complex orbit. Include empty middle, odd lengths, very even shape and D*.",
+    "issue": 378,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/blocks.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/blocks.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "We give the details for the special groups, since replacing a very even special orbit by the union of its two orientations would weaken the support estimate in F1. Write $G^+$ for the complex determinant-one isometries in orthogonal type, $K^+$ for the corresponding compact complex group and $H^+=K^+\\cap H$. On the linear block a matrix and its inverse transpose contribute determinant one in total. Thus the determinant on the Levi is the determinant on its residual factor.\n\n**Orbit conventions.** In the presence of an odd chain length, an orthogonal reflection on its symmetric multiplicity space gives a determinant-minus-one element of the centralizer. Hence the full complex orbit is one special orbit. In real split or nonsplit signature type $B,D$, the reflection can be taken on a nonisotropic vector in one graded summand of that space, by D1. Thus the signed orbit is also one $K^+$-orbit. In type $D^*$ all compact-complex matrices already have determinant one.",
+      "uses": [
+        "ACG1",
+        "ACG2a",
+        "ACD1",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a nonzero very even space put\n$$\n F(x)=\\sum_{j\\ge1}(\\ker x^j\\cap\\operatorname{im}x^j).\n$$\nOn every length $2d$ it consists of the bottom $d$ positions. It is a maximal isotropic plane and depends regularly on the fixed shape by constant-rank minors. Two maximal isotropic planes have the same orientation when a determinant-one isometry sends one to the other. The full stabilizer of either has determinant one by its triangular blocks. There are two classes. Each is open and closed in the maximal isotropic Grassmannian. In each graph chart of G2 the transporting triangular isometry has determinant one. Equivalently, if the planes have dimension $n$ and intersection dimension $r$, the relative determinant is $(-1)^{n-r}$. Choose a basis on the intersection, then complementary bases on the two planes in perfect duality modulo the intersection, and complete the remaining hyperbolic pairs by lifting the dual basis as in G2. Interchanging the $n-r$ complementary pairs sends the first plane to the second. By equivariance of $F(x)$ the stabilizer of $x$ has determinant one. The full orbit therefore splits according to the two orientations of $F(x)$, each open and closed on that fixed shape. The same applies on a full signed orbit in split type $D$, since the determinant map on $K$ is onto. In dimension zero there is one orientation.",
+      "uses": [
+        "ACG1",
+        "ACG2a",
+        "ACD1",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ACLA2",
+  "kind": "statement",
+  "source": "AC companion levi.md#la2-a-linear-flag-with-a-specified-list-of-dimensions, LA2",
+  "statement": "A decreasing positive column list c admits a strictly lowered flag of those layer dimensions for T if and only if every power rank is bounded by its tail sum. At equality the flag is unique and at any strict drop there is a projective line of choices.",
+  "stmt_deps": [
+    "ClassicalOrbitRanks"
+  ],
+  "proof_deps": [
+    "ACA2",
+    "ACNC1"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 508,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/levi.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/levi.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $T$ be nilpotent of size $n$ and $c$ a decreasing list of positive column heights with sum $n$, for a shape $\\mu$. Consider flags\n$$\n  0=U_0\\subset U_1\\subset\\cdots\\subset U_b=\\mathbf C^n,\n  \\qquad\\dim(U_j/U_{j-1})=c_j,\\qquad T U_j\\subset U_{j-1}.\n  \\tag{1}\n$$\nThey exist precisely for the power bounds $\\operatorname{rank}T^j\\le\\sum_{i>j}c_i$. Indeed $U_j\\subset\\ker T^j$, which proves necessity and uniqueness when the ranks are exact. Conversely prepare a zero-one array with column sums $c_j$ and row sums the Jordan lengths of $T$. Begin with left-justified rows of $\\mu$. Perform the one-box transfers of A2 down to the required row list. For each transfer from a longer to a shorter row, move a one in a column where the shorter row has zero. Such a column exists by the strict inequality of lengths. This proves existence, including transfers into empty rows. In each Jordan row, from the kernel end upwards, put the vectors in the successive columns carrying a one. Span $U_j$ by the vectors assigned to the first $j$ columns. Moving one step by $T$ moves to a strictly earlier column or to zero.",
+      "uses": [
+        "ACA2",
+        "ACNC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If a rank drops there is a **projective line** of flags. Let $S_j$ consist of the rows used in column $j$. If $S_j\\supset S_{j+1}$ for every $j$, all rows are left justified, giving exactly $\\mu$. Thus there are adjacent columns and rows $u\\in S_j\\setminus S_{j+1}$ and $v\\in S_{j+1}\\setminus S_j$, since $|S_j|\\ge |S_{j+1}|$. Write $a,b$ for their assigned vectors at these two columns. In $U_j$ omit $a$ and adjoin any line in $\\langle a,b\\rangle$. Both images under $T$ already lie in $U_{j-1}$. Also $T U_{j+1}$ has no $a$ component, since the row $u$ misses column $j+1$. So every line works, and the choices give different flags. This proof uses no restriction on equal heights.",
+      "uses": [
+        "ACA2",
+        "ACNC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "JointParabolicRanks",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/joint.md",
+  "statement": "On any signed top F the weak rank is the unique ancestral joint rank times the product ∏ⱼ(1+eⱼ) or zero for a failed inverse. This holds for nonzero linear symbols, singular parameters, strict bounds, the empty flag and zero input, and agrees with normalized induction on a given smooth model.",
+  "stmt_deps": [
+    "JointParabolicBound"
+  ],
+  "proof_deps": [
+    "ACLA6",
+    "ACLA4",
+    "ParabolicPlaneWeak",
+    "ACI1",
+    "ACLA5",
+    "CompactSectionAction",
+    "JointSymbolAction"
+  ],
+  "bmsz": {
+    "scope": "Real isotropic flags of B, C, M, C*, D and D*, with complex sizes, even quaternionic columns, joint bounded Levi symbols, matched central actions and arbitrary inducing parameters. Full orthogonal action until the orientation step.",
+    "issue": 511,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/joint.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/joint.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For dimensions, finite-index induction contributes the orbit\nsize and the pullbacks preserve dimension. All $1+e_j$ roots\nat a surviving step give the same input rank. The dimensions\nof the virtual lifted terms sum to the joint dimension by\nLA4. Consequently\n$$\n m_F(I(X))=\n \\begin{cases}\n  \\displaystyle\\prod_j(1+e_j)\\,\n        m_{(\\mu^1,\\ldots,\\mu^l,F')}(X)&\\text{on success},\\\\\n  0&\\text{on failure}.\n \\end{cases}\n$$\nHere $\\mu^h$ is the unique linear compact orbit of the\nspecified shape. This proves the product rule without\nmultiplying the scalar rank by the number of virtual terms.\nIt allows repeated exceptional steps. For no steps take the\nidentity and the empty product one. An empty top, strict\nsupport, or the zero module gives zero there by Q1.\nRestriction and differentiation of any given smooth model\ngive the very same comparison by N1 and N4.",
+      "uses": [
+        "ACLA6",
+        "ACLA4",
+        "ParabolicPlaneWeak",
+        "ACI1",
+        "ACLA5",
+        "CompactSectionAction",
+        "JointSymbolAction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

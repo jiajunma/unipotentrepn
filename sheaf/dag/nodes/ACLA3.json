@@ -1,0 +1,81 @@
+{
+  "id": "ACLA3",
+  "kind": "statement",
+  "source": "AC companion levi.md#la3-refinement-and-exclusion-of-the-boundary, LA3",
+  "statement": "The complex flag incidence is closed under projection, its central image is the closure induced from the entire prescribed product and its shape is D. A lift of a top point forces all input shapes exact. It exists over each flag and each choice of top input points.",
+  "stmt_deps": [
+    "JointParabolicBound"
+  ],
+  "proof_deps": [
+    "ACG2a",
+    "ACG2",
+    "ACLA2",
+    "ACI2",
+    "ACI3",
+    "ACA2",
+    "ACNC2"
+  ],
+  "bmsz": {
+    "scope": "Real isotropic flags of B, C, M, C*, D and D*, with complex sizes, even quaternionic columns, joint bounded Levi symbols, matched central actions and arbitrary inducing parameters. Full orthogonal action until the orientation step.",
+    "issue": 508,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/levi.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/levi.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Consider the complex flag incidence. At the central parameter require the skew matrix $x$ to stabilize the flag, its transformations on the successive isotropic quotients to satisfy the linear bounds, and its transformation on the middle orthogonal quotient to lie in the prescribed residual closure. At parameter $s$ subtract $s\\alpha_h$ on quotient $h$ before imposing its bound, with $\\alpha_1>\\cdots>\\alpha_l>0$ fixed. The conditions on the opposite quotients follow by skewness. The incidence projects to a closed set in $(x,s)$ by G2, applying the projective elimination there to one plane at a time. In particular the flags are retained at a limit, with all the input bounds. Finite unions of stricter product bounds can be used in this assertion.",
+      "uses": [
+        "ACG2a",
+        "ACG2",
+        "ACLA2",
+        "ACI2",
+        "ACI3",
+        "ACA2",
+        "ACNC2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At $s=0$ refine each successive quotient by (1) and take inverse images in the flag. All these new planes are isotropic since the original planes were. Conversely forgetting the refinements gives the required bounds by LA2. Hence the central projection equals that of the refined flag with zero transformations on each linear layer. In the order of construction in LA1, I2 applies successively. More explicitly, at the first outer plane the remaining flag is a flag of its orthogonal quotient. Its possible transformations on that quotient form the preceding induced closure, by induction. All upper blocks of the outer step are free. This gives exactly $\\overline{\\mathcal O_D}$. This closure is also the closure of all conjugates of the original input orbits plus the original radical. For fixed flags use the block diagonal plus arbitrary strictly upper part, with the input orbits dense in their closures, then translate by the group. A simultaneous maximal rank locus is open, and attained over the original input orbits by the next paragraph. This proves the complex induction claim.",
+      "uses": [
+        "ACG2a",
+        "ACG2",
+        "ACLA2",
+        "ACI2",
+        "ACI3",
+        "ACA2",
+        "ACNC2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Over a top $x$, I2 forces equality of the preceding ranks at every step. By I3 there are just $1+e_j$ possible outer planes at that step. Repetition gives finitely many refined flags and exact residual shape. Any linear rank drop in the unrefined flag would give infinitely many refinements by LA2, holding the other flags fixed. This proves equality of **all** the input shapes. In particular the special projection for every strictly smaller product misses the top. The same proof applies to any bounded input supported off the joint top. There are only finitely many smaller shapes, and a point of smaller shape on a factor belongs to its own complex orbit closure inside the given bound.\n\nFor the complex top over a prescribed unrefined flag and prescribed input points, begin with any top lift from I2 and forget its refinements. The equality just proved puts all its input points on the specified orbits. Transitivity on flags and the action of the Levi now give the assertion. This argument separates the finite complex flag test from any count of signed branches.",
+      "uses": [
+        "ACG2a",
+        "ACG2",
+        "ACLA2",
+        "ACI2",
+        "ACI3",
+        "ACA2",
+        "ACNC2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

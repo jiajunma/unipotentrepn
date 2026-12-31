@@ -1,0 +1,99 @@
+{
+  "id": "ACLA5",
+  "kind": "statement",
+  "source": "AC companion levi.md#la5-the-full-levi-symbol-and-its-specialization, LA5",
+  "statement": "The joint normalized induced module and its subquotients have the induced annihilator bound. The induced top class factors through the joint open input classes, and specialization Φ kills every strict boundary contribution on that top.",
+  "stmt_deps": [
+    "JointParabolicBound"
+  ],
+  "proof_deps": [
+    "NormalizedInductionSpecialization",
+    "JointSymbolAction",
+    "LeviPuncturedFibres",
+    "LeviPuncturedGenerators",
+    "ACS2",
+    "ACS1",
+    "ACB3",
+    "ACB4",
+    "ACLA3",
+    "ACCFM1",
+    "PairSymbolSaturation"
+  ],
+  "bmsz": {
+    "scope": "Real isotropic flags of B, C, M, C*, D and D*, with complex sizes, even quaternionic columns, joint bounded Levi symbols, matched central actions and arbitrary inducing parameters. Full orthogonal action until the orientation step.",
+    "issue": 511,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/joint.md",
+      "lean/blueprint/papers/ac/levi.md",
+      "lean/blueprint/papers/parabolic/sections.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/joint.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Fix a real isotropic flag for $B,C,M,C^*,D,D^*$. Take the\npositive planes from the outside in, of successive complex\nsizes $n_h$. Let $X$ be an admissible finite-length pair for\nthe whole Levi, including the central identifications. Bound\nits good symbol by the product of the linear closures with\ncolumns $c^h$ and the residual closure of shape $\\nu$.\nUse positive columns, even for quaternionic blocks. Start\nwith $\\nu$ and apply (I) to the entries of the concatenation\nof the $c^h$, **from the end**. Call the result $D$.\n\nFor a finite equivariant symbol $N$ supported on this bound\ndefine $\\Phi(N)$ to be the class obtained by the punctured\ncovariants of N5 and specialization in $s$. It is defined on\nthe integral group of symbols, without requiring a realization\nof $N$ by a pair. Indeed N5 applies to any such finite module\nusing powers of the ideal of the bound. Compact averaging and\nS2 give exactness on classes. For the symbol of $X$ this is\nthe class of the actual normalized induction by N6.",
+      "uses": [
+        "NormalizedInductionSpecialization",
+        "JointSymbolAction",
+        "LeviPuncturedFibres",
+        "LeviPuncturedGenerators",
+        "ACS2",
+        "ACS1",
+        "ACB3",
+        "ACB4",
+        "ACLA3",
+        "ACCFM1",
+        "PairSymbolSaturation"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the punctured image the positive primary space of size\n$n_h$ carries\n$s\\alpha_h+Z_h/2$, the opposite carries the negative\ntranspose, and the residual block carries $y'$. The factor\n$1/2$ is from the trace pairing in N4. Scaling by it preserves\nall rank bounds, equality loci and homogeneous symbol fibres\nup to the degree isomorphism. The cumulative primary spaces\ngive the entire prescribed complex flag of LA3. Retain this\nflag on taking closure. Projectivity, applied to the closed\nincidence, puts the special support inside its central image.\nThe central incidence is exactly the image after refining each\nlinear quotient by the strictly descending layers of LA2.\nThus the support is bounded by the induced closure of $D$.\nIf any input rank drops identically on a component of the\nsupport, every lift of this component misses the target top\nby LA3. For arbitrary support off the joint top use the\nfinite union of all strict product closures. This proves\nboundary vanishing. In particular, (L1) gives the same bound\nfor the annihilator of $I(X)$ and of every subquotient.",
+      "uses": [
+        "NormalizedInductionSpecialization",
+        "JointSymbolAction",
+        "LeviPuncturedFibres",
+        "LeviPuncturedGenerators",
+        "ACS2",
+        "ACS1",
+        "ACB3",
+        "ACB4",
+        "ACLA3",
+        "ACCFM1",
+        "PairSymbolSaturation"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is the descent to **joint** top classes. Restrict the\nreduced ideal layers of two virtual symbols to the open union\nof the joint tops. The simple factors of the resulting\nequivariant bundles on each orbit are the simple factors of\ntheir stabilizer representations by B3. For each subbundle\npull it back to a submodule by taking the kernel of restriction\nto the quotient on the open set. Its restriction is the given\nsubbundle by clearing denominators on principal opens, as in\nS1. Equal classes mean equal simple multiplicities after\nmoving the negative terms to the other side. For two matched\nfactors use the graph of a bundle isomorphism and pull it back\nin the direct sum. Both projections have kernel and cokernel\non the strict boundary, so the difference of the two classes\nis represented there. This works one orbit at a time since the\ntop orbits are disjoint and open in their union. Applying the\nprevious paragraph shows that the output class on every top\ndepends only on the joint input classes.",
+      "uses": [
+        "NormalizedInductionSpecialization",
+        "JointSymbolAction",
+        "LeviPuncturedFibres",
+        "LeviPuncturedGenerators",
+        "ACS2",
+        "ACS1",
+        "ACB3",
+        "ACB4",
+        "ACLA3",
+        "ACCFM1",
+        "PairSymbolSaturation"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
