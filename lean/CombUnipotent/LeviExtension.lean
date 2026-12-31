@@ -1846,3 +1846,6 @@ import CombUnipotent.LeviExtension.PencilLimitRight
 import CombUnipotent.LeviExtension.PencilLimitLeft
 import CombUnipotent.LeviExtension.PencilLimitGrading
 import CombUnipotent.LeviExtension.PencilLimitEntry
+import CombUnipotent.LeviExtension.PencilLimitSource
+import CombUnipotent.LeviExtension.PencilLimitTarget
+import CombUnipotent.LeviExtension.PencilLimitSum
