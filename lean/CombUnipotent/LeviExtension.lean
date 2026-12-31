@@ -1310,3 +1310,9 @@ import CombUnipotent.LeviExtension.GeometricFibreAlgebra
 import CombUnipotent.LeviExtension.GeometricFibreTensor
 import CombUnipotent.LeviExtension.GeometricFibreCharacter
 import CombUnipotent.LeviExtension.GeometricFibreExtend
+import CombUnipotent.LeviExtension.ClosedPointNontrivial
+import CombUnipotent.LeviExtension.ClosedPointFinite
+import CombUnipotent.LeviExtension.ClosedPointUnit
+import CombUnipotent.LeviExtension.ClosedPointExistence
+import CombUnipotent.LeviExtension.ClosedPointKernel
+import CombUnipotent.LeviExtension.ClosedPointOpen
