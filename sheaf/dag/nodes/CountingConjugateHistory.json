@@ -1,0 +1,65 @@
+{
+  "id": "CountingConjugateHistory",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/unitary.md §H6",
+  "statement": "On the rectangular histories the σ twist is the conjugate. Whenever the pair has a positive invariant form it also equals its restricted dual.",
+  "stmt_deps": [
+    "UnitaryRectangle"
+  ],
+  "proof_deps": [
+    "CountingTensorTranspose",
+    "CountingGoodUnitaryPairs",
+    "UnitaryRectangleAction",
+    "ACCFM1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §12 and A08, Counting §§2.5 and 7.3. Ordinary and determinant-covered unitary groups with prescribed genuine sectors. Use full compact pair modules, generator signs in the graded slice, and the Hom polarization. Include zero-dimensional inputs.",
+    "issue": 407,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/unitary.md",
+      "papers/BMSZ_correction.tex#L83",
+      "lean/blueprint/papers/ac/hom.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/unitary.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "We record the comparison of twists needed for the\nalternate correction by restricted duality. The compact\nfinite dual of an admissible pair means the direct sum\nof the duals of its compact isotypic spaces with the\nantipode action. Each Lie letter preserves this sum\nby tensor adjunction. This dual is exact, separates\npoints and has double dual the original by finite\nmultiplicities. A simple has simple dual by annihilators\non the compact isotypic spaces, hence a finitely\ngenerated dual. We compare the conjugate and the twist first.\nThe last comparison to the restricted dual uses the\npositive form only when it has been constructed.",
+      "uses": [
+        "CountingTensorTranspose",
+        "CountingGoodUnitaryPairs",
+        "UnitaryRectangleAction",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the rectangle define a conjugate-linear map by\nconjugating all coefficients in the creation monomial\nbasis, with the compact line generator fixed. It\nintertwines the simultaneous twists by $\\sigma$.\nIndeed on compact substitutions and both roots this is\nentrywise conjugation. On Lie letters it is conjugation\nwith respect to the **real matrix entries** in the\ncomplexified Lie algebra, since the Weyl formulas have\nreal coefficients. On the real unitary Lie algebras\nthis is exactly the above involution. Tensor with the\ncorresponding conjugation on the seed and repeat.\nEach time the real Lie relations and compact differences\nare permuted, giving $M^\\sigma\\simeq\\overline M$ on\nthese histories. In particular on obtaining an invariant\npositive form on a history, the map\n$\\bar v\\mapsto(w\\mapsto (w,v))$, with the form linear\nin the first argument, identifies this twist with the\nrestricted dual, one compact type at a time.\nFor the induction and counting below we use the Hom\naction throughout.",
+      "uses": [
+        "CountingTensorTranspose",
+        "CountingGoodUnitaryPairs",
+        "UnitaryRectangleAction",
+        "ACCFM1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "UnitaryRectangleAction",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/unitary.md §H1",
+  "statement": "The two rectangular Lie actions commute and give the stated polynomial pair actions with compact line χ and symbols x,−y.",
+  "stmt_deps": [
+    "UnitaryRectangle"
+  ],
+  "proof_deps": [
+    "ACA1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §12 and A08, Counting §§2.5 and 7.3. Ordinary and determinant-covered unitary groups with prescribed genuine sectors. Use full compact pair modules, generator signs in the graded slice, and the Hom polarization. Include zero-dimensional inputs.",
+    "issue": 407,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/unitary.md",
+      "papers/BMSZ_correction.tex#L83",
+      "lean/blueprint/papers/ac/hom.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/unitary.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $V,W$ have signatures $(p,q),(r,t)$ and dimensions\n$N,n$, with $k=N-n\\ge0$. Use the complexified compact\ngroups $K_V,K_W$, retaining the determinant covers when\n$n,N$ respectively are odd. The underlying graded spaces\nhave positive and negative summands. Put\n$$\n X=\\{(A:W\\to V,\\ B:V\\to W): A\\text{ reverses grades},\n                                  \\ B\\text{ preserves grades}\\}.\n$$\nOn points the action is $(gAh^{-1},hBg^{-1})$.\nOn polynomials in these entries put Weyl pairs $z_{ia},d_{ia}$\nindexed by the two bases. For equal signs use multiplication\nby $B_{ai}$ and its derivative. For unequal signs use\nminus the derivative in $A_{ia}$ and multiplication by\n$A_{ia}$, respectively. The only nonzero basic brackets,\nup to order, are $[d_{ia},z_{jb}]=\\delta_{ij}\\delta_{ab}$.\nRepresent the two matrix Lie algebras by\n$$\n L_{ij}=\\sum_a z_{ia}d_{ja}+\\tfrac n2\\delta_{ij},\\qquad\n R_{ab}=-\\sum_i z_{ib}d_{ia}-\\tfrac N2\\delta_{ab}.\n$$\nFor verification, the bracket of $z_u d_v,z_w d_x$\nis $\\delta_{vw}z_u d_x-\\delta_{xu}z_w d_v$.\nIn the two separate brackets this gives the matrix-unit\nrelations (negative transposes on the right), with scalar\ncorrections canceling. In the mixed bracket the two terms\nare opposite copies of $z_{ib}d_{ja}$.",
+      "uses": [
+        "ACA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Tensor the polynomial action on functions with the line\n$\\chi=\\chi_V\\chi_W$, where\n$$\n \\chi_V=(\\det g_+/\\det g_-)^{(r-t)/2},\\qquad\n \\chi_W=(\\det h_-/\\det h_+)^{(p-q)/2}.\n$$\nThe unit half powers when needed are the determinant root\ndivided by $\\det g_-$ and by $\\det h_+$ respectively.\nFor the compact directions the displayed Lie operators\ngive the differentiated action. Indeed at an unequal\nsite $zd=-A\\partial_A-1$. On the vacuum a row of sign\nplus thus has weight $n/2-t=(r-t)/2$, a row of sign\nminus the opposite, and analogously a positive column\nhas weight $q-N/2=-(p-q)/2$. Off-diagonal compact\nletters kill the vacuum and the commutators with the variables give the\nindicated substitutions. More explicitly the $z$ letters\ntransform as $V\\otimes W^*$ and the $d$ letters dually,\nso contraction gives covariance on every matrix unit.\nThis includes the kernel and zero-dimensional cases.\nFor off-diagonal grade-changing matrix units the\ndegree-raising terms are multiplication by the trace\ncoordinates of\n$$\n                         x=AB,\\qquad -y=-BA ,\n$$\nrespectively, since the only two-creation terms pair\nan equal-sign $z$ with an unequal-sign $d$. All remaining\nterms increase polynomial degree by at most zero.",
+      "uses": [
+        "ACA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

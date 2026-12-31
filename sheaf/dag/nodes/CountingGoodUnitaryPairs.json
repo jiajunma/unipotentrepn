@@ -1,0 +1,80 @@
+{
+  "id": "CountingGoodUnitaryPairs",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/unitary.md §H5",
+  "statement": "At every good unitary parameter the rectangular histories are simple pairs with the prescribed character, ideal and one signed top with its admissible line. They give a bijection of the packet with the signed orbits, equivalently the paintings of the given signature.",
+  "stmt_deps": [
+    "UnitaryRectangle"
+  ],
+  "proof_deps": [
+    "CountingEquation711",
+    "CountingTheorem215",
+    "UnitaryRectangleLine",
+    "UnitaryRectangleBound",
+    "UnitaryRectangleCenter",
+    "ACPB3",
+    "CountingTopSimplicity",
+    "ACB6",
+    "HalfNeutralStrings"
+  ],
+  "bmsz": {
+    "scope": "JAMS §12 and A08, Counting §§2.5 and 7.3. Ordinary and determinant-covered unitary groups with prescribed genuine sectors. Use full compact pair modules, generator signs in the graded slice, and the Hom polarization. Include zero-dimensional inputs.",
+    "issue": 407,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/unitary.md",
+      "papers/BMSZ_correction.tex#L83",
+      "lean/blueprint/papers/ac/hom.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/unitary.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Use generator signs on the graded chains. For a row\nof odd length put $r$ at the end for plus and $s$ for\nminus, otherwise dots. For an even length use a terminal\n$sr$ for plus and just dots for minus. These are the only\nchoices by the prefix, repetition and even-dot tests.\nAmong equal rows minus precedes plus. Across distinct\nlengths the same prefix inequalities as in\nA5\napply. The even sign here records a **graded generator**.\nThe labels for Hermitian primitive forms used just to\ncount real orbits in A5 need not be used as graded\ngenerators. Both counts use (2.5), since odd rows\ncontribute one extra index and even rows are balanced.\nWe have obtained a bijection with the possible signed\ntop orbits in the graded slice of the transpose diagram.\n\nLet the dual rows $c_1,\\ldots,c_l$ all have good parity.\nFor a prescribed signed top remove its kernel ends and\nrepeat, discarding empty rows. The first removal leaves\ncolumns $c_2,\\ldots,c_l$ and dimension $n=N-c_1$.\nThe large group is covered just when $n$ is odd.\nThe smaller group's bit for this same parity of columns\nis $n+c_1=N\\bmod 2$, as required in H1. At zero choose\nthe one-dimensional trivial or genuine representation\nin the indicated sector. This gives the seed also when\nthe last nonempty column has odd size.",
+      "uses": [
+        "CountingEquation711",
+        "CountingTheorem215",
+        "UnitaryRectangleLine",
+        "UnitaryRectangleBound",
+        "UnitaryRectangleCenter",
+        "ACPB3",
+        "CountingTopSimplicity",
+        "ACB6",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now build up in reverse by H1–H4. Inductively the small\nsymbol has just the one admissible line over its prescribed\ntop and the small character is the union of the remaining\nstrings. The large bound follows by H3 and its character\nby H2. By H4 any contributing top must have the prescribed\nshortening. All rows of length at least two and their\ngenerator signs are therefore fixed by the small diagram.\nThe remaining positive and negative indices of the given\nsignature force exactly the numbers of the two kinds of\nlength-one rows. Such a diagram exists by construction.\nHence there is only that top and its coefficient is a\nline. P10 gives the required ideal bound. The argument\nof J2 applies to\nthis finite-length pair, since it used only the central\ncharacter and the symbol. Thus the constructed pair is\nnonzero, simple and in the prescribed packet. An impossible\nshortening would give zero by that same test. Distinct\nhistories have distinct final orbits and hence distinct\npairs by B6. By (7.11) the number constructed is the\nentire good packet size. This proves the signed-cycle\nbijection without any assertion about real wavefront\nsets.",
+      "uses": [
+        "CountingEquation711",
+        "CountingTheorem215",
+        "UnitaryRectangleLine",
+        "UnitaryRectangleBound",
+        "UnitaryRectangleCenter",
+        "ACPB3",
+        "CountingTopSimplicity",
+        "ACB6",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

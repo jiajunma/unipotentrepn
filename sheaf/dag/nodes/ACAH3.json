@@ -1,0 +1,141 @@
+{
+  "id": "ACAH3",
+  "kind": "statement",
+  "source": "AC companion hom.md#ah3-the-two-local-computations-on-symbols, AH3",
+  "statement": "At the top with columns (k,c′), (17)=(33) is an isomorphism and gives exactly the twisted input fibres on each reduced layer, with no contribution from impossible signatures.",
+  "stmt_deps": [
+    "UnitaryRectangle"
+  ],
+  "proof_deps": [
+    "UnitaryRectangleAction",
+    "UnitaryRectangleBound",
+    "ACK3",
+    "ACY2",
+    "ACB4",
+    "ACB6",
+    "ACCFM1",
+    "ACA2"
+  ],
+  "bmsz": {
+    "scope": "JAMS §12 and A08, Counting §§2.5 and 7.3. Ordinary and determinant-covered unitary groups with prescribed genuine sectors. Use full compact pair modules, generator signs in the graded slice, and the Hom polarization. Include zero-dimensional inputs.",
+    "issue": 407,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/hom.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/hom.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Work near a point $x$ of the large top. At any point above it $(AB)^{j+1}=A(BA)^jB$ forces $A$ injective and $B$ surjective since $\\operatorname{rank}x=n$. Then $B$ identifies the graded quotient $V/\\ker x$ with $W$, and $A$ is determined by $AB=x$. Conversely any graded isomorphism from that quotient gives such a pair. The smaller $y$ is the induced endomorphism of the quotient. Its ranks are the required ones by $(AB)^{j+1}=A(BA)^jB$. On generator labels its signed diagram is exactly **the tail** $F.tail$ of the diagram $F$ of $x$. Indeed remove the kernel end of every row, keeping the generator of each surviving row. Equivalently restrict $(AB)^{j+1}=A(BA)^jB$ to each domain sign as in the graded rank calculation. The fibre is empty if the quotient has the wrong signature. Otherwise all frames form one free transitive $K_W^m$-space. We now check that this point calculation gives the actual class.",
+      "uses": [
+        "UnitaryRectangleAction",
+        "UnitaryRectangleBound",
+        "ACK3",
+        "ACY2",
+        "ACB4",
+        "ACB6",
+        "ACCFM1",
+        "ACA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "**Smaller coordinates.** Invert an $n$-minor of $x=AB$ nonzero at the point, using all nonzero signs of the required ranks. On $X$ this minor is the product of corresponding maximal minors of $A$ and $B$. In particular choose coordinate vectors spanning a graded $W_0\\subset V$ on which $B$ is an isomorphism, and take a graded complement $V_1$. Write $B=(B_0,B_1)$ and $A=(A_0,A_1)^t$ in these two blocks, where the superscript indicates a column of blocks. On the $B_0$ chart replace $A_0$ by $y=BA$. The inverse is\n$$\n         A_0=B_0^{-1}(y-B_1 A_1).\n$$\nThis respects the grading and is a polynomial after the determinant is inverted. Thus the pullback in (33) before averaging is scalar extension by freely adjoining the remaining coordinates and inverting polynomials. It preserves injections, first coefficientwise and then by clearing denominators. This includes further localization by all desired target minors.",
+      "uses": [
+        "UnitaryRectangleAction",
+        "UnitaryRectangleBound",
+        "ACK3",
+        "ACY2",
+        "ACB4",
+        "ACB6",
+        "ACCFM1",
+        "ACA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the graph before balancing, keep the independent small variables $u$ acting on $P$. The entries of $u-y$ can replace $y$, after which the module is a polynomial extension of $P$ in these differences and the remaining coordinates, followed by localization. The first Koszul homology of the differences vanishes. Indeed in any polynomial module each successive variable acts injectively after setting the preceding ones to zero. In a relation reduce modulo all but the last variable, subtract pair relations to remove its coefficient, and induct on the number of variables. Localization preserves this argument by clearing denominators. This also works on the zero module and for an empty variable list.",
+      "uses": [
+        "UnitaryRectangleAction",
+        "UnitaryRectangleBound",
+        "ACK3",
+        "ACY2",
+        "ACB4",
+        "ACB6",
+        "ACCFM1",
+        "ACA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "**Lifting the relations for this Hom space.** Here is the application of the compact quotient calculation K4p. Put $T=(\\chi\\otimes\\mathbf C[X])\\otimes M$ with the filtration of H3, and write $D_Y$ for the diagonal small Lie action. In exterior degree $j=0,1,2$ use\n$$\n C_j=(\\textstyle\\bigwedge^j\\mathfrak p_W\\otimes T)_{K_W},\n \\qquad\n F_i C_j=\\operatorname{im}(\\textstyle\\bigwedge^j\\mathfrak p_W\\otimes F_{i-j}T).\n$$\nThe subscript takes diagonal coinvariants, with the adjoint action on the exterior power. Before passing to coinvariants the two arrows are\n$$\n (Y\\wedge Z)\\otimes v\\longmapsto\n     Y\\otimes D_Zv-Z\\otimes D_Yv,\\qquad\n Y\\otimes w\\longmapsto D_Yw .\n$$\nThey preserve the indicated levels since $D$ raises the tensor level by at most one. They commute with the large Lie action by H1 and are compact equivariant by covariance. Their composite $D_{[Y,Z]}$ dies in $C_0$ since $[\\mathfrak p_W,\\mathfrak p_W]\\subseteq\\mathfrak k_W$. Indeed a vector lies in a finite compact span, where differentiation of the differences stays in their linear span. The cokernel kills precisely the remaining Lie images, with the quotient filtration of (33).",
+      "uses": [
+        "UnitaryRectangleAction",
+        "UnitaryRectangleBound",
+        "ACK3",
+        "ACY2",
+        "ACB4",
+        "ACB6",
+        "ACCFM1",
+        "ACA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Average on each finite compact span. The average fixes invariants and its kernel is the span of compact differences, by integrating $v-kv$ in this span. Hence the operation is exact and commutes with passage from one level to the next quotient. On the cover the deck character of $\\chi_W$ cancels that on $M$ and the exterior powers factor through the matrix group. A mismatched character would give zero already here. By H1 the two graded arrows are the Koszul arrows for the entries of $u-y$, using the trace dual bases on $\\mathfrak p_W$, followed by this exact operation. Inverting the target minor commutes with the average because its denominator is small-invariant. In particular the homology of the localized coinvariants is the coinvariant space of the localized homology. Thus the graded first homology vanishes on the large top. By the filtered cokernel lemma K3, (33) is an isomorphism there. This is the step which prevents additional leading relations in the filtered quotient. It only uses division by minors in the commutative symbol modules.",
+      "uses": [
+        "UnitaryRectangleAction",
+        "UnitaryRectangleBound",
+        "ACK3",
+        "ACY2",
+        "ACB4",
+        "ACB6",
+        "ACCFM1",
+        "ACA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "**Large coordinates.** Filter $P$ by the ideal of the reduced small bound. The preceding exact pullback and averaging allow us to add the classes for the reduced layers at the top. For one such layer the upper power minors of $y$ vanish as equations. By $(AB)^{j+1}=A(BA)^jB$ the required upper power minors of $x$ vanish too, by expansion of minors of a product. In the open under consideration the lower ranks are fixed by nonzero minors. Localize further to test all target ranks. By Y2 the matrix $x$ belongs to its reduced graded orbit locally on these equations. On that orbit choose graded bases of the quotient by the split kernel using a unit minor. This identifies the joint locus with the product of the orbit chart and $K_W^m$ when the signature matches. The inverse sends a frame $B$ to the unique $A$ with $AB=x$. These are inverse regular formulas over the chart rings because all the images and kernels are split. In particular they do not just biject closed points. To check the smaller equations in the inverse direction, $y$ has the required ranks and signs at every closed point, and the product chart is reduced. This proves both directions.",
+      "uses": [
+        "UnitaryRectangleAction",
+        "UnitaryRectangleBound",
+        "ACK3",
+        "ACY2",
+        "ACB4",
+        "ACB6",
+        "ACCFM1",
+        "ACA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The small layer restricted to its top is a vector bundle by translation. Pull it back by $y$, tensor with $\\chi$ and take compact invariants along the frame factor. Evaluation at one frame now gives the whole twisted layer fibre. Indeed any value determines the function of the frame by equivariance. Its regularity follows from the group action and the inverse chart formulas. On the sheet cover the product of the small vacuum sign and the input sign is one, so this transport descends to the matrix frame. Equivalently take the invariant part under the deck kernel first, which kills any mismatched summand. No cardinality of a cover multiplies the rank.",
+      "uses": [
+        "UnitaryRectangleAction",
+        "UnitaryRectangleBound",
+        "ACK3",
+        "ACY2",
+        "ACB4",
+        "ACB6",
+        "ACCFM1",
+        "ACA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

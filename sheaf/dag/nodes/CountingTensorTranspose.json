@@ -1,0 +1,59 @@
+{
+  "id": "CountingTensorTranspose",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/unitary.md §H6",
+  "statement": "Correcting the second action by σ gives the Hom step. Without the twist the ordinary tensor tests the transpose of F⁻, reversing every even generator sign. It fails on all the indicated odd single rows.",
+  "stmt_deps": [
+    "UnitaryRectangle"
+  ],
+  "proof_deps": [
+    "UnitaryRectangleAction",
+    "UnitaryRectangleCenter",
+    "UnitaryRectangleBound",
+    "UnitaryRectangleLine",
+    "CountingGoodUnitaryPairs",
+    "CountingTopSimplicity"
+  ],
+  "bmsz": {
+    "scope": "JAMS §12 and A08, Counting §§2.5 and 7.3. Ordinary and determinant-covered unitary groups with prescribed genuine sectors. Use full compact pair modules, generator signs in the graded slice, and the Hom polarization. Include zero-dimensional inputs.",
+    "issue": 407,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/unitary.md",
+      "papers/BMSZ_correction.tex#L83",
+      "lean/blueprint/papers/ac/hom.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/unitary.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "On $W$ let $\\sigma(h,z)=(\\bar h,\\bar z)$ in signature\ncoordinates, omitting the root on the ordinary group.\nThe ordinary tensor action with this substitution on\nthe second group is the Hom action by the form identifying\n$\\overline W$ with $W^*$. On compact matrices the root\nand vacuum character transform by the same substitution\nin H1. On Lie matrices the substitution is\n$Y\\mapsto-S_W Y^t S_W$ with $S_W$ the signature matrix,\nby differentiating the isometry equation. Reindexing the\nsmall relations accordingly shows that ordinary tensor\ncoinvariants with input $M$ give the Hom construction\non $M^\\sigma$. This involution preserves the trace\npairing and gives transpose on the grade-changing space.\nOn chains transpose reverses their order and hence\nreverses precisely the even generator signs. Thus the\nunmodified ordinary tensor test is at the sign reversal\nof $F^{-}$ on all even lengths. It can lose the required\norbit. The full obstruction holds already on the family\nof single rows of odd length at least three. Their\nshortening is an even row with prescribed sign, and the\nonly odd output row at that signature has the original\ngenerator sign. Starting with the small module for the\nprescribed shortening, H4 excludes that only output.\nIts character is unchanged by negation of the strings,\nso H3 and J2 force zero.",
+      "uses": [
+        "UnitaryRectangleAction",
+        "UnitaryRectangleCenter",
+        "UnitaryRectangleBound",
+        "UnitaryRectangleLine",
+        "CountingGoodUnitaryPairs",
+        "CountingTopSimplicity"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "UnitaryRectangleCenter",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/unitary.md §H2",
+  "statement": "At an exact shifted input character μ, the exact larger shifted character on the quotient is (μ,ρ_k). The operator identity before balancing uses f(−u,ρ_k).",
+  "stmt_deps": [
+    "UnitaryRectangle"
+  ],
+  "proof_deps": [
+    "UnitaryRectangleAction",
+    "ACZ4c",
+    "JosephFiniteModules",
+    "JosephCentralCharacter",
+    "ACCFM1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §12 and A08, Counting §§2.5 and 7.3. Ordinary and determinant-covered unitary groups with prescribed genuine sectors. Use full compact pair modules, generator signs in the graded slice, and the Hom polarization. Include zero-dimensional inputs.",
+    "issue": 407,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/unitary.md",
+      "papers/BMSZ_correction.tex#L83",
+      "lean/blueprint/papers/ac/hom.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/unitary.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For a central element on $V$ with shifted polynomial $f$,\nlet the smaller central element have shifted polynomial\n$u\\mapsto f(-u,\\rho_k)$. It exists uniquely by Z4c.\nTheir operators under $L,R$ coincide. To see this, work\nfirst with every $z$ a variable and every $d$ its derivative.\nThis realization is faithful. Commuting with the variables\nas many times as the largest derivative order and applying\nto one recovers each top derivative coefficient times\nthe corresponding nonzero factorial. Induct downward\nin the normal ordering.",
+      "uses": [
+        "UnitaryRectangleAction",
+        "ACZ4c",
+        "JosephFiniteModules",
+        "JosephCentralCharacter",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On each finite homogeneous space omit the diagonal\nconstants for a moment and use ordinary row and column\noperations, the latter given by the negative transposes\nof the right operators without constants. These integrate\nto the two general linear actions on the variables,\nso complete reducibility follows by averaging over\nunitary matrices and differentiating. In every simple\nsummand take a simultaneous diagonal weight vector\nkilled by all upper raising operators of both actions.\nIt exists by maximizing the sum of row and column\nweights against strictly decreasing diagonals. Choose\na monomial in it with maximal total number of diagonal\nletters. This monomial is diagonal. Otherwise a letter\n$z_{ia}$ with $i>a$ could be replaced by $z_{aa}$ by\nthe row raising operator $E_{a i}$, or one with $i<a$\nby $z_{ii}$ by the column raising operator $E_{i a}$.\nAny contribution to that new monomial must increase the\ndiagonal count and hence make exactly the same substitution\nfrom the very same monomial. Its coefficient cannot cancel.\nThus the two weights before the constants are $(v,0),v$\nfor the same list of length $n$.",
+      "uses": [
+        "UnitaryRectangleAction",
+        "ACZ4c",
+        "JosephFiniteModules",
+        "JosephCentralCharacter",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the upper positive system on the left and the lower\none for $R$. Putting back the constants, the shifted\nweights are\n$$\n ((v,0)+\\tfrac n2\\mathbf1+\\rho_N)\n     =(v+\\tfrac N2\\mathbf1+\\rho_n,\\ \\rho_k),\n \\qquad -v-\\tfrac N2\\mathbf1-\\rho_n .\n$$\nThe evaluations therefore coincide. Both operators commute\nwith the two actions, so equality on the highest vectors\ngives equality everywhere, and faithfulness gives the\nWeyl algebra identity also in H1.\n\nFor an input pair $M$ take the tensor of H1 with $M$\nmodulo the joint small group differences and diagonal\nsmall Lie images. Denote this quotient by $\\mathcal A(M)$.\nMoving a word of $R$ to the input introduces the antipode,\nsince one letter moves with a minus and successive\nmoves reverse the order. On a central polynomial the\nantipode acts by negating the shifted variables. Indeed\non finite highest weight representations the dual has\nopposite reversed highest weight, as seen by taking a\nlowest weight line in the dual calculation. This gives\nthe polynomial identity on a dense set of shifted\ndominant integral weights by the independent gaps\nand common central translate. Thus at input parameter\n$\\mu$ the exact output parameter is $(\\mu,\\rho_k)$.\nThis calculation also holds if the quotient is zero.",
+      "uses": [
+        "UnitaryRectangleAction",
+        "ACZ4c",
+        "JosephFiniteModules",
+        "JosephCentralCharacter",
+        "ACCFM1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

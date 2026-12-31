@@ -1,0 +1,71 @@
+{
+  "id": "CountingComplexLinearInput",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/unitary.md §H7",
+  "statement": "For every one-parity complex linear input, the two-factor packet at equal strings is a singleton represented by the trivial scalar flag.",
+  "stmt_deps": [
+    "CountingAPaintings"
+  ],
+  "proof_deps": [
+    "CountingTheorem45",
+    "CountingEquation77",
+    "SymmetricSignBlocks",
+    "CountingNeutralSimplification",
+    "CountingCorollary54",
+    "CountingScalarLinear"
+  ],
+  "bmsz": {
+    "scope": "JAMS §12 and A08, Counting §§2.5 and 7.3. Ordinary and determinant-covered unitary groups with prescribed genuine sectors. Use full compact pair modules, generator signs in the graded slice, and the Hom polarization. Include zero-dimensional inputs.",
+    "issue": 767,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/unitary.md",
+      "papers/BMSZ_correction.tex#L83",
+      "lean/blueprint/papers/ac/hom.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=52"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/unitary.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For $\\mathrm{GL}_m(\\mathbf C)$ as a real group use\nthe two Lie factors and the integral permutation lattice\nin both. In the application all dual rows have one parity,\nso the integral group and the coset group are both\n$\\mathfrak S_m\\times\\mathfrak S_m$. There is one real\nCartan up to conjugacy. Indeed a real Cartan in this\ncomplex group is complex, since its complex scalar\nmultiples centralize it and the full Cartan algebra is\nits own centralizer. Simultaneous diagonalization gives\nthe coordinate torus. Its real structure exchanges the\ntwo Lie factors, so no root is imaginary and the real\nnormalizer permutes corresponding axes simultaneously.\nUse matrix and conjugate matrix as the two coordinates.\nIf inverse transpose is used on the second instead,\nchange the ordering and negate the weights there, which\npreserves the string multiset.",
+      "uses": [
+        "CountingTheorem45",
+        "CountingEquation77",
+        "SymmetricSignBlocks",
+        "CountingNeutralSimplification",
+        "CountingCorollary54",
+        "CountingScalarLinear"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For each marking the character on $(\\mathbf C^\\times)^m$\nexists and is unique. On each circle the differential\nuses the difference of two coordinates with the same\nresidue, hence is integral, and the torus is connected.\nThe real Weyl group is the diagonal permutation group\nup to conjugation from the marking. Thus C-4.5 gives\nthe induction of its trivial character. By the same\nreasoning as A1 the support at the two equal strings\nis the single pair $S^\\beta\\boxtimes S^\\beta$, where\n$\\beta$ is the transpose of the dual linear list. Its\nmultiplicity is one by reciprocity and self-duality\nof the Specht representation. The classical specialized\ncount of C-5.4 and F5 applies to this linear group with\nthe indicated two permutation factors, and gives a\nsingleton packet. J3 constructs that member by the\ntrivial scalar flag. This also covers $m=0$.",
+      "uses": [
+        "CountingTheorem45",
+        "CountingEquation77",
+        "SymmetricSignBlocks",
+        "CountingNeutralSimplification",
+        "CountingCorollary54",
+        "CountingScalarLinear"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
