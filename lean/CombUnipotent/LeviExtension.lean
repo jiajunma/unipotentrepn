@@ -1875,3 +1875,6 @@ import CombUnipotent.LeviExtension.PencilBranchEquation
 import CombUnipotent.LeviExtension.PencilBranchOrbit
 import CombUnipotent.LeviExtension.PencilBranchAmbient
 import CombUnipotent.LeviExtension.PencilBranchLift
+import CombUnipotent.LeviExtension.PencilBranchIdentity
+import CombUnipotent.LeviExtension.PencilBranchConjugate
+import CombUnipotent.LeviExtension.PencilBranchFixed
