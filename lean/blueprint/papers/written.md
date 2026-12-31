@@ -6,7 +6,7 @@
 
 ## New written arguments
 
-[Read the 26 chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.
+[Read the 27 chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.
 
 | Start with | Argument | Remaining dependency |
 |---|---|---|
@@ -36,8 +36,9 @@
 | [Compact conjugation](../src/chapters/written_compactform.tex) | A direct construction of the compact form from the radical condition, including compatibility with a prescribed real form | Pass to the actual maximal compact in the real group [#40](https://github.com/jiajunma/unipotentrepn/issues/40) |
 | [The full compact group](../src/chapters/written_polar.tex) | Polar coordinates, comparison with the prescribed compact group, exponential growth, radial directions and simultaneous type projections | Use the compact bounds for the finite detector and the weighted coefficient construction |
 | [Finite length and block finiteness](../src/chapters/written_detector.tex) | The adjoint mixed polynomial, two traces, the common compact detector (FT3), admissibility of (FT4) and labelled series | Review and formalization of general length and block finiteness [#41](https://github.com/jiajunma/unipotentrepn/issues/41) |
+| [Radial matrix coefficients](../src/chapters/written_radial.tex) | Formal series, jet equations, convergence, continuation through intersecting walls and a common exponential bound (RE1)–(RE5) | Take the Fréchet completion, identify every compact type and extend morphisms [#40](https://github.com/jiajunma/unipotentrepn/issues/40) |
 
-**Shortest route for A-2.1.** Start with chapter 8. The representation from (2.2) is the input, and the positive form is pulled back by one nonzero intertwiner. For the mixed cases it suffices to span the space of simple classes by classes of positive representations. Thus one can omit the common-constituent chapter when proving unitarity. The stronger packet bijection in A-2.3 uses it. The links in chapters 8–26 open individual steps in the public reader. For A-2.2 use chapters 10–23 for the extra cases.
+**Shortest route for A-2.1.** Start with chapter 8. The representation from (2.2) is the input, and the positive form is pulled back by one nonzero intertwiner. For the mixed cases it suffices to span the space of simple classes by classes of positive representations. Thus one can omit the common-constituent chapter when proving unitarity. The stronger packet bijection in A-2.3 uses it. The links in chapters 8–27 open individual steps in the public reader. For A-2.2 use chapters 10–23 for the extra cases.
 
 **Exchanged factors in A-2.2.** In chapter 12 prove the two directions of (T2) separately, then work over a rational function field in the squared exponential variables. The top polynomial monomials with parity tags in (T3) recover the two row lists by (T4). A genuine spin action would interchange the lists of counts, which is impossible. This gives a proof of the conclusion of [the spin paper, Theorem 7](https://arxiv.org/pdf/2303.03571#page=6) without invoking its assertion. Equality of the ordinary orbit dimensions would lose this information.
 
@@ -121,4 +122,4 @@ Every intervening difference in the second chain is effective and their sum is $
 
 Run `python3 tools/written_proofs.py` at the repository root. Use `--write` to refresh section pages and `--export FILE` for the reader data. The generator checks the chapter list, label destinations, declared dependencies and paper identifiers against [the concordance](entries.tsv), [the companion](ac/nodes.tsv) and [the graded comparison](ac_steps.tsv). Prerequisite issue links describe planned work. They are separate from proof dependencies. An absent dependency annotation gives no assurance of self-containment.
 
-The public snapshot includes 6,427 definition and statement labels from 703 chapter files and 14,131 declared dependency edges. The second graph contains 534 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.
+The public snapshot includes 6,427 definition and statement labels from 704 chapter files and 14,131 declared dependency edges. The second graph contains 534 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.

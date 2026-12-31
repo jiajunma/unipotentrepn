@@ -1,0 +1,329 @@
+\chapter{From pair actions to analytic coefficients}
+\label{chap:written_radial}
+% Paper entries: C-4.1 C-4.4
+
+This is the existence step for \#40, prior to taking a
+topological completion. The point is to integrate a pair
+module $M$ without assuming it already occurs on a smooth
+space. We use the method of radial equations for
+matrix coefficients, as in
+\href{https://doi.org/10.4153/CJM-1989-019-5}{Casselman's
+work on extensions}. The proof here derives the differential
+system, constructs its solution from the formal module
+and treats its singular directions.
+
+Use the notation of chapters 24--26 and the restricted
+dual $M^\vee$, the direct sum of the duals of the
+compact isotypes extended by zero on other isotypes.
+It is stable under precomposition by $K$ and the Lie
+letters. Indeed for a finite list of target types only
+finitely many source types can contribute to a Lie
+letter followed by these projections, by adjoint
+equivariance and the finite tensor of the dual adjoint
+module with the targets. For $\lambda\in M^\vee$ and
+$v\in M$ we construct functions $F_{\lambda,v}$ with
+\[
+ \begin{split}
+ F_{\lambda,v}(1)&=\lambda(v),\\
+ F_{\lambda,v}(kgu)&=F_{\lambda\circ k,uv}(g),\\
+ D_X F_{\lambda,v}&=F_{\lambda,Xv},\qquad
+ D_Xf(g)=\left.\frac{d}{dt}\right|_0 f(g\exp tX).
+ \end{split}                                                   \tag{RE1}
+\]
+For any fixed finite compact span of tests there will
+be a \emph{single} $c$ such that for all its tests,
+all $v$ and all words $U_1$ in right differentiation,
+\[
+           |D_{U_1}F_{\lambda,v}(g)|
+                \le C_{\lambda,v,U_1}\exp(c\,l(g)).            \tag{RE2}
+\]
+Here the exponent is fixed before varying the vector
+or derivative. We only require existence with a finite
+exponent.
+
+\section{Eliminating the nonradial letters}
+
+Take finite compact spans $L\subset M^\vee$ of tests and
+$E\subset M$ of generators, enlarging $E$ to a sum of
+full isotypes so it is stable under the centre of
+$U(\mathfrak g)$. For now work with the formal power
+series, on $\mathfrak a_{\mathbf C}$,
+\[
+      f_{\lambda,v}(H)=\lambda(e^H v)
+            :=\sum_{m\ge0}\lambda(H^m v)/m!
+             \qquad (\lambda\in L,\ v\in E).
+\]
+The notation denotes coefficientwise application only.
+Fix bases of these spaces and of $\mathfrak a$.
+For a word $u$ consider $\lambda(e^H u v)$, first as
+a formal series on any ray with regular direction. We
+can work over Laurent series of the ray parameter.
+A letter of $\mathfrak k_0$ at the right end acts on
+$E$. A letter of $\mathfrak a$ immediately next to
+$e^H$ differentiates the exponential. At every regular
+point with $\sinh\alpha(H)\ne0$, (PG3) gives
+\[
+ P_\alpha=\coth\alpha(H)\,K_\alpha
+            -\frac{\operatorname{Ad}(e^{-H})K_\alpha}
+                   {\sinh\alpha(H)} .                         \tag{RE3}
+\]
+The transported compact letter at the left end of
+the word after $e^H$ moves through $e^H$ to act
+by precomposition on $L$, by the formal conjugation
+identity. Thus a word of length $m$ reduces to a
+linear combination of the fixed functions and their
+ordinary radial partial derivatives of orders $j\le m$.
+
+Here are the order and pole bounds. If all letters
+are radial no reduction is needed. Otherwise choose
+one nonradial basis letter, using (RE3) if necessary.
+Move an ordinary compact letter right or a transported
+letter left by interchanging it with successive letters.
+Each commutator term has one fewer letter. In such
+a term expand the transported letter with its prefactor
+in the fixed basis before bracket evaluation, by (PG3).
+It costs at most a constant times
+\[
+             B(H)=1+\max_\alpha
+                   (|\coth\alpha(H)|+|1/\sinh\alpha(H)|)
+\]
+with maximum zero for the empty set. Removing the
+letter at the boundary has the same cost. In all
+subsequent reductions the scalar coefficients already
+obtained stay outside the words. In particular no
+radial derivative is taken on those coefficients.
+Induction gives bounds $C_m B(H)^{m-j}$ at order $j$,
+with poles at the origin of a regular ray of order at
+most $m-j$. For fixed basis words of length $m$ the
+top order is the product of the projections to
+$\mathfrak a$ along the compact and $P_\alpha$
+directions. This projection is orthogonal for the
+pairing of chapter 26, since the nonzero weight spaces
+pair trivially with the centralizer.
+
+Apply this to each central $z_i$ from chapter 26
+multiplied on the left by a radial monomial $p$ of
+degree $d-\deg q_i$. The top radial operator is
+$p(\partial)q_i|_{\mathfrak a_{\mathbf C}}(\partial)$
+under that pairing. But $\lambda(e^H p z_i v)$ is
+just the lower derivative for $p$ with $z_i v\in E$.
+By the degree $d$ identity before (FT4), every order
+$d$ derivative of our finite column $f$ is thus a
+combination of orders $j<d$ with bounds
+$C B(H)^{d-j}$. The coefficients are holomorphic
+where the denominators do not vanish. For every
+order $m>d$ use the same polynomial identities
+multiplied by monomials of degree $m-d$ and repeat
+the word argument. Induction eliminates all derivatives
+of order $\ge d$ with bounds $C_m B(H)^{m-j}$. This
+also reduces $\lambda(e^H u v)$ for \emph{any} word
+to the one fixed column of orders below $d$.
+
+\section{Convergence from formal data}
+
+If $\mathfrak a=0$, (PG1) gives $G=K$ and the given
+compact coefficients suffice. Otherwise, take a closed
+real box of regular directions $H$ with nonempty interior.
+On the ray $tH$ assemble the column
+\[
+     y(t,H)=\big(t^{|\beta|}\partial^\beta f(tH)\big)_
+                     {|\beta|<d}.
+\]
+The preceding order $d$ relations give
+\[
+                    t\partial_t y=A(t,H)y .                   \tag{RE4}
+\]
+Indeed differentiating a component gives its degree
+times itself and the directional combination at the
+next order with the next power of $t$. At the last
+order the pole bound cancels against $t^{d-j}$.
+Consequently $A$ is analytic in $t$ at zero, uniformly
+on the box and even in a small complex neighbourhood
+of it. This follows also by writing
+$t/\sinh(t\alpha(H))$ using the unit series at zero
+and $1/\alpha(H)$.
+
+Write $A=\sum A_jt^j$ with
+$\|A_j\|\le C R^j$ uniformly, from a smaller common
+convergence disk. For the formal solution coefficients
+$y_m$ we have
+\[
+            (m-A_0)y_m=\sum_{j=1}^m A_j y_{m-j}.
+\]
+For $m>2\sup\|A_0\|$ the inverse is bounded by $2/m$
+by the geometric series. Choose $S>R$. Once
+$2C\sum_{j\ge1}(R/S)^j\le m$, a bound $\|y_j\|\le D S^j$
+at all smaller indices gives the same at $m$.
+The finite earlier coefficients are continuous
+polynomials on the box and determine $D$. This proves
+convergence even in the presence of resonant initial
+indices. We used the actual formal solution, with no
+prescription of arbitrary initial values.
+
+We detail how this gives an ordinary analytic germ.
+The homogeneous polynomials
+$\lambda(H^m v)/m!$ are exponentially bounded in $m$
+on the box. Such a bound persists, with changed constants,
+on any fixed bounded complex box in the same coordinates.
+In one real coordinate take $m+1$ equally spaced points
+in the interval of length $b>0$. The sum of moduli of
+the Lagrange basis polynomials on a bounded box is at
+most
+\[
+       (C m/b)^m\sum_{j=0}^m\frac1{j!(m-j)!}
+                  \le (2Ce/b)^m
+\]
+for $m\ge1$, by bounding each numerator factor and
+$\log m!\ge\int_1^m\log t\,dt$. Apply this successively
+in all coordinates. By (PG3) and compact conjugation
+of $\mathfrak p_0$ the same polynomials on
+$\mathfrak p_0$ are exponentially bounded on a real
+unit box, since the two compact actions preserve
+$L,E$ with bounded matrices. Interpolation again
+extends the bound to the complex box in $\mathfrak p$.
+Homogeneity now gives absolute locally uniform convergence
+on a smaller ball with all derivatives, by applying the
+one-variable power series estimate in each coordinate.
+The resulting germ at one in the coordinates $k\exp X$
+of (PG1) is
+$\lambda(k e^X v)$ for $X\in\mathfrak p_0$ small.
+
+Repeat with enlarged finite spans for any required finite
+number of vectors. The local germ always has the prescribed
+Taylor expansion. Compact letters exponentiate on the
+given finite spaces, and the formal multiplication identity
+of chapter 25 shows that in local exponential coordinates
+all products have the formal enveloping-algebra expansions.
+Thus the right derivative identity in (RE1) holds near
+one by equal Taylor series for the two analytic germs.
+Likewise we have the compact transformation rules near
+$K$, by the formula in (PG1) and compact equivariance
+of the Lie action. For large compact elements this uses
+$\exp X\,u=u\exp(\operatorname{Ad}(u^{-1})X)$, so requires
+no path joining $u$ to one.
+
+\section{All real directions, including intersections of walls}
+
+On $\mathfrak a_{\mathbf C}$ use the open tube
+$|\operatorname{Im}\alpha(H)|<\pi/2$ for every restricted
+root. Call a direction regular here if every $\alpha(H)$
+is nonzero. On any such ray the analytic germ continues
+uniquely to $t=1$ by (RE4). For every $t>0$ up to one,
+the coefficients are regular, and the continuation is
+holomorphic locally in $H$. Indeed use the convergent germ
+at a small positive $t$ and successive integration of
+the linear equation on compact intervals. If a coefficient
+matrix is bounded by $M_0$ along a segment of length $r$,
+the $j$th iterated integral is bounded by
+$(M_0 r)^j/j!$ times the initial norm by integrating over
+the ordered simplex. This gives local holomorphic dependence
+and uniqueness by the same bound on iterated differences.
+Overlapping continuations agree by the initial germ.
+The remaining partial equations, the jet identifications
+and all word reductions hold on this regular set. They
+are identities of holomorphic functions there which hold
+near zero, and every direction connects to that region
+by positive scaling.
+
+Fix now any $H_*$ in the tube, possibly on several walls.
+Choose a real regular $H_0$ and a small radius $r>0$
+such that $H_*+zH_0$ stays in the tube on the disk
+and is regular on $|z|=r$. Only finitely many radii
+are excluded. Both properties persist near $H_*$.
+Define there the holomorphic function
+\[
+         \frac1{2\pi}\int_0^{2\pi}
+              f(H+r e^{i\phi}H_0)\,d\phi .                   \tag{RE5}
+\]
+For regular $H$ this equals $f(H)$. Indeed scale both
+$H$ and $r$ by the same $t>0$. Near zero the identity
+is the constant term of the convergent series on the
+disk. The two sides are real analytic in $t$ along
+$0<t\le1$ by the regular ray construction, uniformly
+on the compact circle locally in $t$. Hence the identity
+persists. Regular points are dense, so these extensions
+agree on overlaps. The same proof applies to all the
+enlarged finite spans and all words. In particular
+no choice of a branch is made on any real chamber.
+
+Define on $G$
+\[
+             F_{\lambda,v}(k\exp H\,u)=
+                         f_{\lambda\circ k,uv}(H)
+             \qquad (k,u\in K,\ H\in\mathfrak a).
+\]
+Two such expressions for the same point remain expressions
+for the same point on replacing their radial variables
+by $t$ times themselves, by uniqueness in (PG1).
+The definitions agree for small $t$ by the germ and
+hence for all real $t$ by analyticity there. Properness
+of the parameterization now gives continuity (use converging
+subsequences of lifts of any convergent sequence).
+The compact identities and linearity follow from the
+same construction. On regular real points the functions
+are analytic by a local section of the submersion in
+chapter 25, obtained by choosing independent directions.
+The derivative identity holds there by continuing the
+two analytic sides along $tH$ from small positive $t$.
+
+To pass the derivative identity through singularities,
+start at any regular $g$. On a bounded closed interval
+the curve $g\exp(tX)$ has only finitely many singular
+parameters, since the real analytic minor test of
+chapter 25 is nonzero at zero. Integrate the derivative
+identity on the complementary intervals and use
+continuity at the endpoints. The resulting integral
+formula extends to all starting points by density and
+continuity uniformly on compact intervals. It gives
+the continuous derivative in every direction at every
+point. In product coordinates of basis exponentials
+each coordinate derivative is such a derivative with
+a smoothly varying conjugated direction. This gives
+ordinary continuous partials. Repeating for the vectors
+$Xv$ proves smoothness to all orders and (RE1).
+
+\section{A common growth exponent}
+
+Shrink the tube to $|\operatorname{Im}\alpha(H)|\le\pi/4$.
+Where all $|\alpha(H)|\ge\epsilon>0$,
+$B(H)$ is bounded uniformly, by the formula for
+$\sinh(x+iy)$ and compactness on bounded root values.
+There the unscaled column of jets below $d$ has
+first derivatives given by bounded linear combinations
+of itself. We claim an exponential bound
+$C\exp(C'\|H\|)$ on this part, with constants depending
+on $\epsilon,L,E$ and the chosen bases.
+
+Write $H=X+iY$ and take one of the finitely many real
+sign chambers whose closure contains $X$. Choose a fixed
+interior point $X_0$ of that chamber scaled to have
+every root modulus at least $\epsilon$. Move first
+to $H+X_0$, then to $X+X_0$, then to $X_0$ along
+segments. Root moduli on the first segment do not
+decrease, and thereafter the real parts suffice.
+Length is $O(1+\|H\|)$ uniformly. With no roots take
+$X_0=0$. Integrating the first-order system from the
+finite set of endpoints, the ordered simplex estimate
+gives the claim. All higher words satisfy bounds with
+the \emph{same exponent}, since their reductions use
+only this jet column and powers of bounded $B(H)$.
+These reductions agree with the analytic extensions
+for $uv$ by equality near zero and continuation.
+
+For arbitrary real $H$ choose a fixed regular real
+$H_0$ and a fixed $\delta>0$ so small that
+$H+zH_0$ lies in the shrunken tube for $|z|\le2\delta$.
+There is a radius $r\in[\delta,2\delta]$ for which
+$|\alpha(H+zH_0)|\ge\epsilon$ on $|z|=r$ for one
+\emph{uniform} $\epsilon>0$. Indeed delete the intervals
+of radius $\epsilon/|\alpha(H_0)|$ about the finitely
+many numbers $|\alpha(H)/\alpha(H_0)|$, choosing the
+total deleted length less than $\delta$. Apply (RE5)
+for every word with this radius. This gives the same
+exponential bound at all real $H$. Compact conjugation
+of each fixed word acts in a finite filtered space with
+bounded matrices, and $E,L$ are compact-stable. Thus
+passing to $k\exp H\,u$, using comparability in (PG1)
+and generation of $M$ by $E$, proves (RE2) with a
+single exponent. No assumption on a norm of the
+algebraic module was needed.
