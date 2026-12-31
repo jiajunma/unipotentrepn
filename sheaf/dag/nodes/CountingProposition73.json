@@ -1,0 +1,65 @@
+{
+  "id": "CountingProposition73",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/cartans.md §R3",
+  "statement": "C-7.3. In ordinary and covered unitary type the bad module is the paired induction of the trivial character. The good one is (30), signed on the two permutation factors and trivial on the pairs.",
+  "stmt_deps": [
+    "CountingCartanTerm"
+  ],
+  "proof_deps": [
+    "CountingCrossBits",
+    "CountingLemma66",
+    "CountingCartanPeriods",
+    "CountingSplitSpaces",
+    "CountingTheorem45"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions.",
+    "issue": 763,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/cartans.md",
+      "papers/BMSZ_JEMS_correction.tex#L289",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=49",
+      "papers/BMSZ_counting_D.tex#L128",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=50"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/cartans.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "A hyperbolic pair contributes one of each sign. Its\ncoordinate swap is a Hermitian isometry in the basis\nwith off-diagonal pairing one. It acts by inversion and\nconjugation on the complex scalar. Permutations of such\npairs and of the definite lines within each sign give\nthe rest of the real Weyl group, since no other line\npermutations preserve the Hermitian pairing and signatures.\nFor $t$ hyperbolic pairs and $r,s$ positive and negative\nsingle lines one has $t+r=p_0,\\ t+s=q_0$ for the signature\nof the factor. All such decompositions exist by T1.\n\nThe determinant winds twice on a hyperbolic circle, and\nthe two entries there add to an integer. The imaginary\nroots are the differences among **all** the single lines.\nTheir shift on any one line is $(r+s-1)/2$ modulo integers.\nThus the single lines require integral total derivative in\nthe ordinary group, half-integral in the cover. In the good\nfactor this holds for the prescribed residue since its\nrank has the ambient parity. In the bad factor it fails\non every single line. Indeed that rank is even. The bad\nresidue is integral in ordinary even ambient rank, giving\na half-integral total. In ordinary odd ambient rank the\nbad group is covered and the bad residue is half-integral,\ngiving integral total. In the feasible covered ambient row\nthe bad group is covered and the bad residue is again\nhalf-integral. This exhausts the unitary cases by T2–T3.\nEvery surviving marking has one character with the required\ndeck value, since these Cartans have no split sign choices.",
+      "uses": [
+        "CountingCrossBits",
+        "CountingLemma66",
+        "CountingCartanPeriods",
+        "CountingSplitSpaces"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The imaginary sign of (4.6) is the permutation sign on the\nsingle lines, trivial on all hyperbolic operations. Apply\nC-4.5. On the bad block the result is\n$\\operatorname{Ind}_{B_{n_b/2}}^{\\mathfrak S_{n_b}}1$,\nand on the good block it is\n$$\n     \\bigoplus_{t+r=p_g,\\ t+s=q_g}\n        \\operatorname{Ind}^{\\mathfrak S_{n_g}}_{B_t\\times\n             \\mathfrak S_s\\times\\mathfrak S_r}\n        (1\\boxtimes\\operatorname{sgn}\\boxtimes\\operatorname{sgn}).\n                                                                  \\tag{30}\n$$\nThis proves C-7.3 including the two points over the empty\ncovered factor, where the genuine character is still unique.",
+      "uses": [
+        "CountingCrossBits",
+        "CountingTheorem45"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

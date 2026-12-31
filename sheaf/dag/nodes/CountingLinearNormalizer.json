@@ -1,0 +1,54 @@
+{
+  "id": "CountingLinearNormalizer",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/cartans.md §R2",
+  "statement": "For A real and quaternionic the real Weyl group permutes each set of like units and allows conjugation within each pair. The only imaginary sign is ε on the paired component and no split sign bit is toggled.",
+  "stmt_deps": [
+    "CountingCartanTerm"
+  ],
+  "proof_deps": [
+    "CountingCrossBits",
+    "CountingCartanPeriods",
+    "CountingMarkedCartan"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions.",
+    "issue": 761,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/cartans.md",
+      "papers/BMSZ_JEMS_correction.tex#L289",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=49",
+      "papers/BMSZ_counting_D.tex#L128",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=50"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/cartans.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For a real general linear Cartan there are $t$ pairs\n$(z,\\bar z)$ and $c+d$ real lines. For a quaternionic\none there are only pairs, by $j^2=-1$. For either square\none may interchange two conjugate lines. Send $v$ to\n$jv$ and $jv$ to $j^2v$ on the normalized pair. Permute\nwhole pairs arbitrarily. On the real lines all permutations\nare possible, and no single line can be sent to a paired\nline. These exhaust the real Weyl action. The only imaginary\nroots are the differences within conjugate pairs. The\nperiod test there is integral for either uniform residue,\nsince the two entries are subtracted and the imaginary\nhalf contributes an integer. Each such imaginary root\nis reversed by the interchange. Pair permutations preserve\nthe chosen differences, giving the product of interchange\nsigns, denoted $\\epsilon$ on the copy of $B_t$ in\n$\\mathfrak S_{2t}$. There are no independent sign\ninversions of real weights in the permutation Weyl group.",
+      "uses": [
+        "CountingCrossBits",
+        "CountingCartanPeriods",
+        "CountingMarkedCartan"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

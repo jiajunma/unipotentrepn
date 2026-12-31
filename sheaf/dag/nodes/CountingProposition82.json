@@ -1,0 +1,72 @@
+{
+  "id": "CountingProposition82",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/cartans.md §R7",
+  "statement": "Corrected C-8.2 on the actual good groups. The primed coherent module is the sum in R7. In D use B_c and restrict the whole term to D_n. In D* use paired differences for direct induction. For M the answer is on B_n before restriction to the integral group.",
+  "stmt_deps": [
+    "CountingCartanTerm"
+  ],
+  "proof_deps": [
+    "CountingBilinearSigns",
+    "CountingBilinearNormalizer",
+    "CountingCrossBits",
+    "CountingCartanPeriods",
+    "CountingTheorem45",
+    "CountingLemma66"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions.",
+    "issue": 774,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/cartans.md",
+      "papers/BMSZ_JEMS_correction.tex#L289",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=49",
+      "papers/BMSZ_counting_D.tex#L128",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=53"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/cartans.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "In the next table $n=n_g$ and operations with the same\nsubgroup and character conventions as R6 are understood.\nThe compact counts are $r,s$ by definite sign when both\nare present and $a$ in the permutation-only case. In $B$\nwrite $u=2t+a+2r,\\ v=2t+a+2s$, where $a$ counts split\naxes. In $D$ write $u'=2t+c+d+2r,\\ v'=2t+c+d+2s$.\n\n| Row | Range | Subgroup | Characters | Operation |\n|---|---|---|---|---|\n| $B$ | $p_g-u,q_g-v\\in\\{0,1\\}$ | $H_t\\times\\mathfrak S_a\\times B_s\\times B_r$ | $\\eta,1,\\det,\\det$ | Induce to $B_n$ |\n| $C$ | $2t+a+c+d=n$ | $H_t\\times\\mathfrak S_a\\times B_c\\times B_d$ | $\\eta,\\operatorname{sgn},1,1$ | Induce to $B_n$ |\n| $M$ | $2t+a+a'=n$ | $H_t\\times\\mathfrak S_a\\times\\mathfrak S_{a'}$ | $\\eta,\\operatorname{sgn},1$ | Induce to $B_n$ |\n| $C^*$ | $t+r=p_g/2,\\ t+s=q_g/2$ | $H_t\\times B_s\\times B_r$ | $\\eta,\\det,\\det$ | Induce to $B_n$ |\n| $D$ | $u'=p_g,\\ v'=q_g$ | $H_t\\times B_s\\times B_r\\times B_c\\times B_d$ | $\\eta,\\pi,\\pi,1,1$ | Induce to $B_n$ and restrict to $D_n$ |\n| $D^*$ | $2t+a=n$ | $H_t\\times\\mathfrak S_a$ | $\\eta,\\operatorname{sgn}$ | Induce directly to $D_n$ |",
+      "uses": [
+        "CountingBilinearSigns",
+        "CountingBilinearNormalizer",
+        "CountingCrossBits",
+        "CountingCartanPeriods",
+        "CountingTheorem45",
+        "CountingLemma66"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $B$ the two residual numbers must sum to one by the\nodd dimension and the displayed bounds, giving the unique\nsign of the zero line. In $D$ there is no zero line.\nIn $C^*$ each compact quaternionic line uses two complex\ndimensions of its sign. Thus the signature equations\nare both necessary and sufficient by R4. In $C,M,D^*$\nthe compatible space depends only on the rank. For $M$\nthe $a'$ split slots have a single bit orbit, while in\n$C$ they have the two counts $c,d$. There are no split\nslots in $D^*$. This accounts for every dimension and\nevery stabilizer in R5. C-4.5 now gives C-8.2. In\nparticular it is the whole term with $B_c$ that is\nrestricted in $D$, and the direct induction in $D^*$\nuses the compatible paired embedding even when $a=0$.\nAt zero all ranges in both tables give just the one\ntrivial module.",
+      "uses": [
+        "CountingBilinearSigns",
+        "CountingBilinearNormalizer",
+        "CountingCrossBits",
+        "CountingCartanPeriods",
+        "CountingTheorem45",
+        "CountingLemma66"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

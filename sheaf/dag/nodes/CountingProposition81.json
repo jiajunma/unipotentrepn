@@ -1,0 +1,60 @@
+{
+  "id": "CountingProposition81",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/cartans.md §R6",
+  "statement": "Corrected C-8.1 on the actual bad groups. The primed coherent module is the sum in R6 with restriction of the whole induction for C,D and direct induction using paired differences for C*,D*.",
+  "stmt_deps": [
+    "CountingCartanTerm"
+  ],
+  "proof_deps": [
+    "CountingBilinearSigns",
+    "CountingBilinearNormalizer",
+    "CountingCrossBits",
+    "CountingCartanPeriods",
+    "CountingTheorem45",
+    "CountingLemma66"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions.",
+    "issue": 773,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/cartans.md",
+      "papers/BMSZ_JEMS_correction.tex#L289",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=49",
+      "papers/BMSZ_counting_D.tex#L128",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=53"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/cartans.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "By C-4.5, R1 and R4–R5, the bad module on $W_b$ is the\nfollowing sum. In a row write $n=n_b$. Use $\\eta$ in the\ndifference embedding for direct even induction. Characters\nin the same order as the factors are multiplied externally.\n\n| Row | Range | Subgroup | Characters | Operation |\n|---|---|---|---|---|\n| $B,M$ | $2t+c+d=n$ | $H_t\\times B_c\\times B_d$ | $\\eta,1,1$ | Induce to $B_n$ |\n| $C,D$ | $2t+a=n$ | $H_t\\times\\mathfrak S_a$ | $\\eta,1$ | Induce to $B_n$ and restrict to $D_n$ |\n| $C^*,D^*$ | $2t=n$ | $H_t$ | $\\eta$ | Induce directly to $D_n$ |\n\nIndeed there are no compact axes. In $B$ the zero line in\nthe prescribed bad space must then be negative. In the\nreal even orthogonal bad space the split signature allows\nall the displayed tuples. In the two quaternionic bad\nspaces the absence of split axes forces every coordinate\ninto an exchanged pair, and $n_b$ is even. Conversely each\ntuple gives the full prescribed dimensions on its factor.\nThe bit computations in R1 and R5 give one term per tuple\nbefore the indicated restrictions. This proves C-8.1.",
+      "uses": [
+        "CountingBilinearSigns",
+        "CountingBilinearNormalizer",
+        "CountingCrossBits",
+        "CountingCartanPeriods",
+        "CountingTheorem45",
+        "CountingLemma66"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
