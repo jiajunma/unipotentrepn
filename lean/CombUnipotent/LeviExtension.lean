@@ -1643,3 +1643,8 @@ import CombUnipotent.LeviExtension.PencilOrbitSign
 import CombUnipotent.LeviExtension.PencilOrbitSkew
 import CombUnipotent.LeviExtension.PencilOrbitAction
 import CombUnipotent.LeviExtension.PencilOrbitZero
+import CombUnipotent.LeviExtension.PencilOrbitResidual
+import CombUnipotent.LeviExtension.PencilOrbitScaling
+import CombUnipotent.LeviExtension.PencilOrbitSwap
+import CombUnipotent.LeviExtension.PencilOrbitIdentity
+import CombUnipotent.LeviExtension.PencilOrbitRealization
