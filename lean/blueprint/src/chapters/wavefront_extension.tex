@@ -10933,3 +10933,14 @@ vacuum coordinate and its inverse.
   \leanok
   The defining polynomial on the generator gives eigenvalues $z,-z$ on the two outer columns. For a residual string of length $n+1$, multiply the bottom column $X^{n+2}e-z^2X^n e$ by $X$. It vanishes by the relation of degree $n+3$. Multiplication of every higher column adds one to its two exponents and gives the preceding column.
 \end{proof}
+
+\begin{lemma}[Intertwining the deformed shift]
+  \label{lem:levi_pencil_block_singular}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_block_sum, BMSZ.Theory.LeviExtension.Effective.pencil_block_conjugate, BMSZ.Theory.LeviExtension.Effective.pencil_block_singular}
+  \leanok
+  The block map carries the diagonal action on the two outer summands and the lowering action on the residual string to the given endomorphism. This includes the case in which the residual string is empty.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For every residual vector, apply $X$ under the finite sum. The term at zero dies. The terms indexed by successors become the preceding columns evaluated on the successor entries of the input. The resulting sum is the residual sum for the original lowering operator, because the last entry of the lowered vector is zero. Adding the two outer columns gives the full intertwining relation. When the residual length is zero the finite sums are empty.
+\end{proof}
