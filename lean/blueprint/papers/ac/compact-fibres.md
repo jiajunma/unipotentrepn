@@ -535,4 +535,30 @@ Together with time this is triangular with identity diagonal. Apply the formal i
 
 This constructs the correction for a given preliminary family. The Lean application to [D3](signed.md#d3-deformations-inside-the-cartan-slice) still has to supply the actual families, their geometric orbit realizations and separation before applying the indexed length calculation.
 
+**From a complex family to a prescribed geometric point.** The
+[geometric fibre lemma](../../../CombUnipotent/LeviExtension/GeometricFibreLift.lean)
+uses the prime kernel of the specified field point. The exceptional
+closed set must miss that point. This matters when the parameter
+satisfies relations. Take the finite polynomial algebra on the
+parameters and the required values and specialize modulo the kernel.
+For each rational reading, the denominator and the polynomial defining
+its agreement neighborhood are nonzero at the local parameter point.
+Their product with the time coordinate stays nonzero there. Every
+complex specialization off the resulting closed set satisfies all
+the prescribed readings with nonzero time. The hypothesis on complex
+lifts then makes the image of the coefficient algebra dense on this
+support. The geometric fibre lemma yields a common lift over the
+algebraically closed field. See
+[the rational graph theorem](../../../CombUnipotent/LeviExtension/RationalGraphLift.lean).
+
+For a family of operators, choose a basis and use every coordinate.
+Include time as one more coordinate of the graph, even if the operator
+space is zero. A single character then takes the universal tensor and
+the time element to their prescribed values. See
+[the simultaneous lift](../../../CombUnipotent/LeviExtension/PencilSectionLift.lean).
+The identification of a complex character with the original action uses
+[regularity of the vector function](../../../CombUnipotent/LeviExtension/GeometricMotionAgreement.lean).
+The argument still requires a realization on a punctured neighborhood
+for the actual signed deformations.
+
 Apply the result separately to each $J'^i\operatorname{gr}X/J'^{i+1}\operatorname{gr}X$ with $J'=I(Y')$. The sum is the weak source coefficient by [B4](cycles.md#b4-the-associated-cycle-and-its-additivity). The equality of sums follows from exactness on the finite filtration and [S2](specialization.md#s2-specialization-in-one-parameter). An arbitrary point fibre need not be exact on that filtration. In particular the last argument does not replace the layer sum by the dimension of a single fibre of the unreduced module.
