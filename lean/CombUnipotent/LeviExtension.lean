@@ -1445,3 +1445,4 @@ import CombUnipotent.LeviExtension.WindowFactorCount
 import CombUnipotent.LeviExtension.WindowFactorDelta
 import CombUnipotent.LeviExtension.WindowFactorSum
 import CombUnipotent.LeviExtension.WindowFamilyTrace
+import CombUnipotent.LeviExtension.WindowWordMultiplicity
