@@ -1,0 +1,57 @@
+{
+  "id": "SommersGenericOrder",
+  "kind": "statement",
+  "source": "Sommers https://arxiv.org/pdf/math/0104162 §§2–5 and lean/blueprint/papers/sommers/degrees.md §A4",
+  "statement": "For all B,C,D labels the generic order is the pairwise-minimum formula (9) on the two shifted row lists minus its value for the empty pair. This is independent of padding, also for both D halves.",
+  "stmt_deps": [
+    "SommersSignedRows"
+  ],
+  "proof_deps": [
+    "SommersTraceRecursion",
+    "SommersSignedHecke",
+    "HeckeGenericDegree"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra. Use the actual Sp or SO component group before killing central elements.",
+    "issue": 843,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/sommers/degrees.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct coefficient and trace recursion for the Springer kernel calculation of Sommers §5, https://arxiv.org/pdf/math/0104162. The proof uses the labels in signatures.md and the generic convention in leading.md.",
+  "proof": [
+    {
+      "text": "Write $\\theta=1$ for the equal-parameter signed group\nand $\\theta=0$ for the D calculation. Pad the row\npartitions to lengths $m+\\theta,m$ and list them\nin **increasing** order. In each color form the numbers\n$$\n                   z_j=\\rho_j+j,\n                         \\qquad j=0,1,\\ldots ,\n$$\nwhere $\\rho_j$ is the row length at zero-based position $j$.\nIn the following sum combine the two lists, keeping\npositions distinct. If $z^0$ denotes the lists for\nempty diagrams with the same padding, then\n$$\n       a_{\\rm L}(E)=\n       \\sum_{i<j}\\min(z_i,z_j)-\n       \\sum_{i<j}\\min(z_i^0,z_j^0).                           \\tag{9}\n$$\nHere $i,j$ in the sums range over all positions in\nany fixed enumeration. Adding one initial zero to\neach list shifts all old entries up by one, with\nthe same change in the empty sum. Thus sufficient\npadding for every step can be assumed.",
+      "uses": [
+        "SommersTraceRecursion",
+        "SommersSignedHecke",
+        "HeckeGenericDegree"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $c_v$ be the exponent of $q$ in the signed monomial\n$v$ of (7). The order of $1-v/u$ is\n$-(c_u-c_v)_+$, where $x_+=\\max(x,0)$. At equal\nexponents distinct monomials have opposite signs.\nFor $g(a)=(a-c_v)_+$, (8) gives\n$$\n \\operatorname{ord}_0 p_v=\n      \\sum_{u\\in A}g(c_u)-\\sum_{w\\in R_0}g(c_w)\n   =\\sum_i\\big(g(z_i+1-m)-g(z_i-m)\\big)+2g(-m).\n$$\nIndeed a potential addition in row $j$ gives exponent\n$z_j+1-m$, a removal $z_j-m$, using $Q=q^\\theta$.\nBetween equal adjacent lengths the inadmissible addition\nto the earlier row cancels the inadmissible removal from\nthe next. The two formal removals at the initial zero\nof each list account for the correction. This proves\nthe identity also for an empty color.\n\nFor the chosen addition at position $l$ we have\n$c_v=z_l+1-m$. Hence $g(-m)=0$ and the increment\nis the number of entries strictly greater than $z_l$.\nThis is exactly the increase in the first sum of\n(9) when $z_l$ increases by one. Start at the empty\npair and induct. By A2 and U5 the order of the trace\nweight equals the order of the generic degree, since\nthe length polynomial has constant term one. For D\nthe order is unchanged by the trace factor in A2,\nfor either half at equality. This proves (9).",
+      "uses": [
+        "SommersTraceRecursion",
+        "SommersSignedHecke",
+        "HeckeGenericDegree"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "Only other uses of canonical quotient. No theorem for the nilpotent component group or its Springer kernel was identified."
+      }
+    ]
+  }
+}

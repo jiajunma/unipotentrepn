@@ -1,0 +1,75 @@
+{
+  "id": "SommersOneBox",
+  "kind": "statement",
+  "source": "Sommers https://arxiv.org/pdf/math/0104162 §§2–5 and lean/blueprint/papers/sommers/degrees.md §A1",
+  "statement": "Symmetric induction by sign adds a vertical strip once and by the trivial module adds a horizontal strip once. Signed restriction by one coordinate removes one corner in either row partition with multiplicity one.",
+  "stmt_deps": [
+    "SommersSignedRows"
+  ],
+  "proof_deps": [
+    "SymmetricSignBlocks",
+    "SignedPermutationLabels",
+    "JosephFiniteBlocks"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra. Use the actual Sp or SO component group before killing central elements.",
+    "issue": 843,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/sommers/degrees.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct coefficient and trace recursion for the Springer kernel calculation of Sommers §5, https://arxiv.org/pdf/math/0104162. The proof uses the labels in signatures.md and the generic convention in leading.md.",
+  "proof": [
+    {
+      "text": "Write $M_\\alpha$ for induction of the trivial character\nfrom permutation blocks with sizes $\\alpha_i$, zeros\nallowed. Work with real characters and the ordinary\ninner product. For two lists of equal total the inner\nproduct of the two permutation characters counts all\nnonnegative integral matrices with these margins. Indeed\nit counts orbits on pairs of decompositions by averaging,\nand the intersections determine each orbit. For different\ntotals set the inner product to zero.\n\nUse $k$ variables each on the two sides. Put\n$M(X)=\\sum_{\\alpha\\ge0}M_\\alpha X^\\alpha$ and\n$\\Delta(X)=\\det(X_i^{k-j})=\\prod_{i<j}(X_i-X_j)$.\nThe orbit calculation gives\n$$\n \\langle\\Delta(X)M(X),\\Delta(Y)M(Y)\\rangle\n =\\Delta(X)\\Delta(Y)\\prod_{i,j}(1-X_iY_j)^{-1}\n =\\det((1-X_iY_j)^{-1}).\n$$\nFor the last identity clear the denominators on the\nright. The numerator is alternating in each list and of\ndegree at most $k-1$ in each variable, so is a constant\ntimes the two Vandermondes. The first nonzero degree\nof the determinant before clearing uses the distinct\nexponents $0,\\ldots,k-1$ from the geometric series,\ngiving the two Vandermondes with constant one by\nexpanding in permutations. These manipulations are\ncoefficientwise finite.",
+      "uses": [
+        "SymmetricSignBlocks",
+        "SignedPermutationLabels",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $\\delta=(k-1,\\ldots,0)$, the coefficients at\n$X^{\\rho+\\delta}$ for row partitions $\\rho$ of a\nfixed size at most $k$ now form an orthonormal list.\nIndeed in the determinant a strictly decreasing\n$X$-list paired with a strictly decreasing $Y$-list\nrequires the same list and the identity permutation.\nEach coefficient is $M_\\rho$ plus a sum of signed\n$M_\\alpha$ whose decreasing rearrangements strictly\ndominate $\\rho$. In fact\n$\\alpha_i=\\rho_i+\\delta_i-\\delta_{w(i)}$ and all\nprefix sums are at least those of $\\rho$, strictly\nsomewhere for nonidentity $w$. Omit negative indices.\nBy B2 and the crossed zero-one bounds, $M_\\alpha$\ncontains only types with row partitions dominating\nthe rearranged list, and $M_\\rho$ contains $S^\\rho$\nonce. Therefore the coefficient contains $S^\\rho$\nwith coefficient one. Norm one proves it equals\n$S^\\rho$.",
+      "uses": [
+        "SymmetricSignBlocks",
+        "SignedPermutationLabels",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Inducting $S^\\rho$ with permutation sign on $j$ more\nletters adds a vertical strip of size $j$, once for\neach possibility. Here is the coefficient argument,\nwith $k$ at least the final total. The inner product of\n$M_\\alpha$ with the induction of $M_\\beta$ and sign\ncounts nonnegative matrices of intersections as before,\nwith an extra column having $j$ ones and the other\nentries zero. On this column the stabilizer sign is\ntrivial exactly for entries at most one. Hence\n$$\n \\langle\\Delta(X)M(X),\n     \\operatorname{Ind}(\\Delta(Y)M(Y)\\boxtimes\\operatorname{sgn}_j)\n   \\rangle=e_j(X)\\det((1-X_iY_l)^{-1}),\n$$\nwhere $e_j$ sums the square-free monomials of degree\n$j$. Take the coefficient of $Y^{\\rho+\\delta}$ and\na strictly decreasing $X$ exponent. Adding zero or\none to each entry of a permutation of $\\rho+\\delta$\ncannot reverse an inversion to a strict decrease.\nThus only the original order works, giving exactly\nthe claimed strips. Transposing by sign gives the\nhorizontal strip rule for trivial induction. For $j=1$\nthe adjoint restriction removes one corner once. This\nadjunction follows by mapping the summand at the base\ncoset and transporting to all cosets.",
+      "uses": [
+        "SymmetricSignBlocks",
+        "SignedPermutationLabels",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the full signed group $B_n$, B3 now gives\nmultiplicity-free restriction to $B_{n-1}$ by removing\none corner of either row partition $(R,S)$. Indeed\npartition the coloring spaces according to the color\nof the forgotten letter. In each case the remaining\ncoloring stabilizer restricts just that symmetric\nfactor by one letter. This includes empty colors and\nthe restriction to the trivial group at rank zero.",
+      "uses": [
+        "SymmetricSignBlocks",
+        "SignedPermutationLabels",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "Only other uses of canonical quotient. No theorem for the nilpotent component group or its Springer kernel was identified."
+      }
+    ]
+  }
+}

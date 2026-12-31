@@ -1,0 +1,90 @@
+{
+  "id": "SommersSignedHecke",
+  "kind": "statement",
+  "source": "Sommers https://arxiv.org/pdf/math/0104162 §§2–5 and lean/blueprint/papers/sommers/degrees.md §A2",
+  "statement": "The Hecke tower on signed permutations with parameters (q^θ,q) splits over the complete ring at one with the ordinary branching. At θ=0 it extends the Hecke algebra of D with the same restricted trace. The reciprocal Schur weights on D differ from the extended weights by the stated constant factors only.",
+  "stmt_deps": [
+    "SommersSignedRows"
+  ],
+  "proof_deps": [
+    "SommersOneBox",
+    "HeckeMultiplication",
+    "HeckeGenericDegree",
+    "HeckeCellCharacter",
+    "SignedPermutationLabels",
+    "JosephFiniteBlocks"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra. Use the actual Sp or SO component group before killing central elements.",
+    "issue": 843,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/sommers/degrees.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct coefficient and trace recursion for the Springer kernel calculation of Sommers §5, https://arxiv.org/pdf/math/0104162. The proof uses the labels in signatures.md and the generic convention in leading.md.",
+  "proof": [
+    {
+      "text": "Order coordinates so that the first one has the\nsingle sign generator and the remaining generators\nare adjacent swaps. Let $q$ be an indeterminate.\nUse $T_0$ with eigenvalues $Q,-1$ and $T_i$ for\n$i>0$ with $q,-1$. For types B,C take $Q=q$.\nFor type D use the extended signed algebra with\n$Q=1$. In all cases write $\\tau$ for the coefficient\nat the identity in the standard basis. Work first\nover $\\mathbf C[[q-1]]$ with square roots having\nconstant term one. Dividing a generator by the square\nroot of its positive parameter gives the normalized\nbasis of H1. Its construction by commuting left and\nright rules works here as well. On a collapsed square\nthe two simple generators are conjugate, hence have\nthe same parameter. Along a shortest word the counts\nby parameter are intrinsic since it crosses each\nseparating mirror once. Thus the unnormalized product\non a reduced word gives the corresponding standard\nbasis element. The normalized inverse-index basis is\ntrace-dual as in H1, so the trace is nondegenerate.",
+      "uses": [
+        "SommersOneBox",
+        "HeckeMultiplication",
+        "HeckeGenericDegree",
+        "HeckeCellCharacter",
+        "SignedPermutationLabels",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $Q=1$ the even sign subgroup gives the ordinary\ntype D Hecke algebra. In fact $T_0^2=1$, and the\ntype D generators are the adjacent swaps and\n$T_0T_1T_0$ when $n\\ge2$. The sign generator\npreserves the positive pair roots and exchanges\nthe two fork tips. To verify the basis claim, count\nonly the separating pair mirrors for D length.\nFor an adjacent swap the sign test for its simple\nroot is the same in both systems. The extra generator\nis obtained by conjugation by $T_0$, which permutes\nbasis elements by multiplication on either side.\nThus the normalized multiplication rules on the span\nof the even elements are exactly H1 for D. This proves\nthe claim including the trace. Adjoining $T_0$ gives\nthe other coset. For $n=1$ the even algebra is just\nthe scalars. At zero both algebras are scalars.",
+      "uses": [
+        "SommersOneBox",
+        "HeckeMultiplication",
+        "HeckeGenericDegree",
+        "HeckeCellCharacter",
+        "SignedPermutationLabels",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here are details of specialization used in the tower.\nAny of these finite free algebras reduces at one to\nthe split group algebra of B3 or L9. Lift a complete\nset of diagonal matrix units to orthogonal idempotents.\nFor one lift $p$ replace it successively by\n$3p^2-2p^3$, squaring the precision because the\nidempotence error of this polynomial is divisible\nby $(p^2-p)^2$. Take the limit and continue in the\ncomplementary corner, taking the final complement.\nEach corner between two lifts is free of rank zero\nor one according to its reduction. Indeed the corner\nprojection splits the underlying free module. Lifts\nof bases of its reduction and of the complementary\nreduction together give a basis by the determinant\ntest. In each matrix block lift arrows to and from\none fixed diagonal position. Normalize their composite\nat that position to one by dividing by a unit.\nThe opposite composite is an idempotent reducing\nto the identity in a rank-one corner, hence the\nidentity. Products of the arrows give all matrix\nunits. This proves splitting over the stated ring.",
+      "uses": [
+        "SommersOneBox",
+        "HeckeMultiplication",
+        "HeckeGenericDegree",
+        "HeckeCellCharacter",
+        "SignedPermutationLabels",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The multiplicities on restriction are unchanged by\nspecialization, since each smaller diagonal unit\nacts by a projector whose rank is unchanged by the\nsame basis test. Over the fraction field let $w_E$\nbe the coefficient of the matrix trace on the block\nlabeled by $E$ in $\\tau$. Thus it is the trace of\neach diagonal unit. In equal parameters this is\nthe reciprocal Schur element of U5 by the matrix\ntrace definition. The labels agree since the split\nrealization there is regular at one and each central\nblock projector has the prescribed specialization.\nFor $Q=1$ compare the two traces by restriction to D.\nBy B3 the two ordered lifts of an unequal pair have\nequal $w_E$, since changing the sign of $T_0$ is a\ntrace-preserving automorphism interchanging them\nat one. It acts on the basis by the parity of the\nsingle sign letters. Thus the D weight for the\nunordered pair is twice this weight. For an equal\npair each of the two D weights is the one extended\nweight, by the two distinct constituents in B3.\nThe factor two has order zero. These facts let us\nwork throughout with the full tower.",
+      "uses": [
+        "SommersOneBox",
+        "HeckeMultiplication",
+        "HeckeGenericDegree",
+        "HeckeCellCharacter",
+        "SignedPermutationLabels",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "Only other uses of canonical quotient. No theorem for the nilpotent component group or its Springer kernel was identified."
+      }
+    ]
+  }
+}

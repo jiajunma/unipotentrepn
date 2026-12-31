@@ -401,6 +401,10 @@ given the [corner theorem](../../../sheaf/dag/nodes/SommersCornersBCD.json)
 at the end of [Sommers §5](https://arxiv.org/pdf/math/0104162).
 The Lean status remains X.
 
+[One-box restrictions and the two traces](sommers/degrees.md)
+give the [generic order](../../../sheaf/dag/nodes/SommersGenericOrder.json)
+for every classical signed label and both halves in type D.
+
 For [#842](https://github.com/jiajunma/unipotentrepn/issues/842)
 the [column calculation](../../../sheaf/dag/nodes/SommersPrefixDefect.json)
 reduces equality of Sommers values to vanishing of prefix sums modulo two.
