@@ -1,0 +1,45 @@
+{
+  "id": "SommersDualCollapse",
+  "kind": "statement",
+  "source": "Sommers https://arxiv.org/pdf/math/0104162 §§2–5 and lean/blueprint/papers/sommers/split.md §P4",
+  "statement": "On the transpose of a good input the B and C collapses do nothing. In D the pairing with a terminal zero gives exactly the greatest dominated admissible partition. Its squared column sum less the odd row count is the original squared row sum plus the odd height count.",
+  "stmt_deps": [
+    "SommersFibreValue"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra. Use the actual Sp or SO component group before killing central elements.",
+    "issue": 844,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/sommers/split.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local proof in lean/blueprint/papers/sommers/split.md §P4 on the full group for the numbering and definition in Sommers, https://arxiv.org/pdf/math/0104162.",
+  "proof": [
+    {
+      "text": "Write $\\mu=(\\mu_1,\\ldots)$ for a good input partition of\nsize $m$, and $h=\\mu^t$ for the heights, in decreasing\norder. The multiplicity of height $i$ is\n$\\mu_i-\\mu_{i+1}$ with zero padding. In C all these\nmultiplicities are even. In B they are even except at\nthe number of rows, an odd height. Thus $h$ is already\nadmissible in the respective type.\n\nIn D handle the empty partition separately by leaving\nit empty. Otherwise the number of rows is even. Hence\nthe largest height is even and occurs an odd number\nof times. All other heights occur an even number of\ntimes. List the positions of even heights from left\nto right, adjoining one final position with height\nzero. Pair successive positions, first with second\nand so on. For a pair $p<q$ with $a=h_p,b=h_q$ leave\nit if $a=b$, and otherwise replace\n$$\n                         a,b\\ \\longmapsto\\ a-1,b+1 .\n$$\nAll intervening heights are odd and between these\nnew bounds. At the boundary between pairs an earlier\nchange only increases the earlier end or decreases\nthe later start. Thus the new list $\\rho$ is decreasing\nin the weak sense and all its remaining even parts\nare paired. It is dominated by $h$, losing one on the\nprefixes ending at $p,\\ldots,q-1$ for each changed\npair.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Suppose an admissible list $\\theta$ dominated by $h$\nhas equality with $h$ at such a prefix of length $i$.\nThen $\\theta_i\\ge h_i$ and\n$\\theta_{i+1}\\le h_{i+1}$ by the neighbouring bounds.\nAn equal even value on both sides of the cut would\nforce $h_i=h_{i+1}$ equal to that even value, impossible\nwithin this changed interval. Hence positive even\nparts in the prefix of $\\theta$ occur in pairs. Zeros\ndo not occur there since $h_i>0$. The parity of its\nsum is $i$ modulo two. But the prefix of $h$ has an\nodd number of even parts, a contradiction. Every such\nbound must therefore be strict, proving $\\theta\\le\\rho$\nin dominance. This proves precisely the D-collapse.\n\nFor any list $\\rho$ the sum of the squared column\nlengths equals $\\sum_i(2i-1)\\rho_i$ by summing successive\nodd numbers within each column. Each changed pair adds\n$2(q-p)$ to this sum and adds two to $o(\\rho)$.\nEvery odd height of $h$ lies strictly between the\npositions of one changed pair. Indeed the number of\neven heights preceding it is odd by the multiplicities\nabove, and an equal pair could have no odd height in\nbetween. Thus $\\sum(q-p-1)=o(h)$ over the changed\npairs. Consequently for the D-collapse\n$$\n          \\sum_j (\\rho^t_j)^2-o(\\rho)\n                =\\sum_i\\mu_i^2-o(h)+2o(h)\n                =\\sum_i\\mu_i^2+o(h).\n                                                               \\tag{4}\n$$\nThis also holds for the empty list.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "Only other uses of canonical quotient. No theorem for the nilpotent component group or its Springer kernel was identified."
+      }
+    ]
+  }
+}

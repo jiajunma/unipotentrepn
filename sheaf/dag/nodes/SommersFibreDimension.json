@@ -1,0 +1,60 @@
+{
+  "id": "SommersFibreDimension",
+  "kind": "statement",
+  "source": "Sommers https://arxiv.org/pdf/math/0104162 §§2–5 and lean/blueprint/papers/sommers/split.md §P3",
+  "statement": "The prescribed half-difference equals the Springer fibre dimension and adds over factors. The ordinary and skew centralizer dimensions are given by column squares and the odd row correction (D).",
+  "stmt_deps": [
+    "SommersFibreValue"
+  ],
+  "proof_deps": [
+    "SommersStrings",
+    "JosephSliceDimension",
+    "JosephOrbitSeparation",
+    "JosephDimension"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §2.8, good parity, labels B, C, C*, D, D*. Types of corners always refer to the dual Lie algebra. Use the actual Sp or SO component group before killing central elements.",
+    "issue": 844,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/sommers/split.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=12"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local proof in lean/blueprint/papers/sommers/split.md §P3 on the full group for the numbering and definition in Sommers, https://arxiv.org/pdf/math/0104162.",
+  "proof": [
+    {
+      "text": "Use the classical prescription for the dual in Sommers\n§3, **within the same Lie algebra**. In a general linear\nfactor transpose the input partition. In a factor of\ntype $X=B,C,D$ transpose and take the $X$-collapse,\nthe greatest admissible partition dominated by that\ntranspose. General linear centers contribute no roots.\nThis specifies the dual used in §4 before any calculation\nof its flag dimension. For a semisimple $s\\in G_x$,\nlet $\\mathfrak l$ be its Lie centralizer, apply this\nprescription to $x$ in its factors, and call the result\n$y$. The value to calculate is\n$$\n       \\frac{\\dim\\mathfrak l^y-\\operatorname{rank}\\mathfrak l}{2}.\n                                                               \\tag{S}\n$$\nEvery such $s$ belongs to a Cartan torus. Concretely\npair its reciprocal eigenvalues and split the $1,-1$\nspaces into hyperbolic planes and at most one remaining\nline. The minus space has even dimension by symplectic\nnondegeneracy or the orthogonal determinant, so only\nthe plus space may have a remaining line. This gives a\ntorus of the original rank inside the centralizer.\nThus (S) equals the expression in Sommers §4 by orbit\ndimension. It is exactly the dimension of the Springer\nfibre by O4 since $2N=\\dim\\mathfrak l-\\operatorname{rank}\n\\mathfrak l$ and the orbit has dimension\n$\\dim\\mathfrak l-\\dim\\mathfrak l^y$. The formula adds\nover factors. A central torus contributes zero.",
+      "uses": [
+        "SommersStrings",
+        "JosephSliceDimension",
+        "JosephOrbitSeparation",
+        "JosephDimension"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If $y$ has row partition $\\rho$ and column lengths $q_j$,\nthe centralizer dimension on the general linear algebra\nis $\\sum q_j^2$, since the two strings of lengths $i,j$\nhave intertwiner dimension $\\min(i,j)$, counting a unit\nfor each common column. In an isometry algebra it is\n$$\n       \\tfrac12\\left(\\sum q_j^2-\\epsilon\\,o(\\rho)\\right),\n       \\qquad o(\\rho)=\\#\\{\\text{odd rows of }\\rho\\}.\n                                                               \\tag{D}\n$$\nIndeed the skew subspace is the negative eigenspace of\nadjoint on all intertwiners. Off-diagonal lengths pair\noff, giving trace zero. In a length $l$ block the space\nis $\\operatorname{End}(U_l)\\otimes\n\\langle 1,y,\\ldots,y^{l-1}\\rangle$. The trace of taking\nadjoints on the first factor is $\\epsilon(-1)^{l-1}m_l$,\nidentifying endomorphisms with two tensors and using\nthe symmetry sign times the flip. Here $m_l$ refers\nto $\\rho$. The second trace is the alternating sum of\n$l$ terms beginning with one. Thus only odd lengths\ncontribute and their total trace is $\\epsilon o(\\rho)$.",
+      "uses": [
+        "SommersStrings",
+        "JosephSliceDimension",
+        "JosephOrbitSeparation",
+        "JosephDimension"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "canonical quotient|Sommers|Lusztig",
+        "result": "Only other uses of canonical quotient. No theorem for the nilpotent component group or its Springer kernel was identified."
+      }
+    ]
+  }
+}

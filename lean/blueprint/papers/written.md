@@ -405,7 +405,7 @@ For [#842](https://github.com/jiajunma/unipotentrepn/issues/842)
 the [column calculation](../../../sheaf/dag/nodes/SommersPrefixDefect.json)
 reduces equality of Sommers values to vanishing of prefix sums modulo two.
 Taking consecutive differences gives the unique representative on selected
-corners. The remaining inputs are the [split formula](../../../sheaf/dag/nodes/SommersClassicalSplitValue.json)
-([#844](https://github.com/jiajunma/unipotentrepn/issues/844)) and
+corners. [P1–P6](sommers/split.md) prove the [split formula](../../../sheaf/dag/nodes/SommersClassicalSplitValue.json)
+for [#844](https://github.com/jiajunma/unipotentrepn/issues/844), including the actual component group, the D-collapse and independence of the semisimple lift. The remaining input is
 [the kernel criterion](../../../sheaf/dag/nodes/SommersKernelCriterion.json)
 ([#843](https://github.com/jiajunma/unipotentrepn/issues/843)).
