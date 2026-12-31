@@ -1490,3 +1490,5 @@ import CombUnipotent.LeviExtension.WindowCompactKernel
 import CombUnipotent.LeviExtension.WindowNaturalOrbit
 import CombUnipotent.LeviExtension.WindowNaturalAction
 import CombUnipotent.LeviExtension.WindowNaturalEntry
+import CombUnipotent.LeviExtension.WindowNaturalPairing
+import CombUnipotent.LeviExtension.WindowNaturalIntertwine
