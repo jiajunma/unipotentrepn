@@ -8,7 +8,7 @@
 
 ## New written arguments
 
-[Read the 38 chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.
+[Read the 39 chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.
 
 | Start with | Argument | Remaining dependency |
 |---|---|---|
@@ -50,8 +50,9 @@
 | [Counting the unitary pairs](../src/chapters/written_unitarycount.tex) | The jump test, open ranks in both orientations, the two rectangular comparisons and exhaustion by positive scalar inductions | The local ideal, support and normalized induction proofs linked from UG1–UG4 |
 | [The bound for the six mixed rows](../src/chapters/written_mixedbound.tex) | Pass from an arbitrary pair to the flag, detect the top on the two relative fibres, and count tables and bits for each good pair | Realizing the bound by a span of positive induced classes |
 | [Positive columns span the mixed packets](../src/chapters/written_mixedspan.tex) | On the six full groups compare the real compact section action with (MF2), prove finite length from the upper bound, and separate the classes by signed recovery or restricted traces. | Port the chart comparison, trace restriction and independence on the actual pairs. |
+| [The Rallis lower bound on pairs](../src/chapters/written_rallisbound.tex) | Use the scalar comparison, a convergent graph integral and compact projection. Only the image on the doubled top is needed. | Port (RB8)–(RB16) for the actual compact-finite spaces and compare the two bounds in (DC3). |
 
-**Shortest route for A-2.1.** In chapter 8 start from the simple pair with the packet ideal and sector. Pull back its positive form by a pair injection and use chapter 28 to realize the unitary action of the specified group. For the mixed cases it suffices to span the space of simple classes by classes of positive representations. Thus one can omit the common-constituent chapter when proving unitarity. The stronger packet bijection in A-2.3 uses it. For the fixed flag, chapter 6 proves (S2)–(S6) by compact kernels and radial differentiation under the integral. It changes the frame only after pairing with an invariant distribution on a separated open set. This avoids the change of parabolic of chapter 5, whose general argument after (I4) needs a separate justification in [#781](https://github.com/jiajunma/unipotentrepn/issues/781). The links in chapters 8–38 open individual steps in the public reader. For A-2.2 use chapters 10–23 for the extra cases.
+**Shortest route for A-2.1.** In chapter 8 start from the simple pair with the packet ideal and sector. Pull back its positive form by a pair injection and use chapter 28 to realize the unitary action of the specified group. For the mixed cases it suffices to span the space of simple classes by classes of positive representations. Thus one can omit the common-constituent chapter when proving unitarity. The stronger packet bijection in A-2.3 uses it. For the fixed flag, chapter 6 proves (S2)–(S6) by compact kernels and radial differentiation under the integral. It changes the frame only after pairing with an invariant distribution on a separated open set. This avoids the change of parabolic of chapter 5, whose general argument after (I4) needs a separate justification in [#781](https://github.com/jiajunma/unipotentrepn/issues/781). The links in chapters 8–39 open individual steps in the public reader. For A-2.2 use chapters 10–23 for the extra cases.
 
 **Exchanged factors in A-2.2.** In chapter 12 prove the two directions of (T2) separately, then work over a rational function field in the squared exponential variables. The top polynomial monomials with parity tags in (T3) recover the two row lists by (T4). A genuine spin action would interchange the lists of counts, which is impossible. This gives a proof of the conclusion of [the spin paper, Theorem 7](https://arxiv.org/pdf/2303.03571#page=6) without invoking its assertion. Equality of the ordinary orbit dimensions would lose this information.
 
@@ -89,19 +90,21 @@
 
 **Theorem 2.1, the positivity step.** [Chapter 31](../src/chapters/written_paintednorm.tex) proves positivity on the actual integral quotient, with a matrix convolution proof at the square-integrability boundary. The estimate propagates because the margin in (PI10) is at least two in ordinary type and four in starred type. Neither a positive semidefinite integral nor its propagated estimate suffices for nonvanishing.
 
-**Occurrence for A-2.1.** Read chapters 31 and 32 before the application of chapter 29. The positive form on a radical quotient does not show the quotient is nonzero. The two weak sums, detection of effective differences and a surviving painted path prove that separate assertion. The correspondence is used for simplicity and recovery of the source only.
+**Occurrence for A-2.1.** Read chapters 31, 39 and 32 before the application of chapter 29. The positive form on a radical quotient does not show the quotient is nonzero. The two weak sums, detection of effective differences and a surviving painted path prove that separate assertion. The correspondence is used for simplicity and recovery of the source only.
 
 **Good packets in A-2.1.** The pair argument in chapter 33 uses [PG1–PG3](ac/good-pairs.md) and [PC1–PC6](ac/exhaustion.md). [OD1](ac/ordinary.md#od1-multiplicities-including-repeated-pairs) and [GR2](ac/rotation.md#gr2-the-preceding-oscillator-on-the-two-row-blocks) now start at the pair results. This avoids importing any assertion on equivalence of representation categories into the finite-list induction.
 
 **Linear rows of A-2.1.** [LG1–LG4](ac/linear-pairs.md) and chapter 34 only need one cyclic submodule in each scalar flag. The sign separation works on that submodule, and (LF2) compares its word growth directly with the lower bound at the given character. The quaternionic upper bound uses only the alternating self-adjoint case of LR1.
 
-**Positive unitary lifts in A-2.1.** Chapter 35 uses [AH1–AH6](ac/hom.md), [AP1–AP5](ac/unitary-integral.md) and [AD1–AD8](ac/unitary-double.md) on test vectors. The open integral is bounded with absolute values inside the flag integral. This permits cutoff in (UT11). The two norms in (UT7) agree after the signature constants from (UT9), and the signed test (UT12) forces each prescribed first lift to survive. The argument concerns the compact-finite pair of this explicit unitary model.
+**Positive unitary lifts in A-2.1.** Chapter 35 uses [AH1–AH6](ac/hom.md), [AP1–AP5](ac/unitary-integral.md), [AD1–AD6](ac/unitary-double.md) and [UG1](ac/unitary-pairs.md) on test vectors. The open integral is bounded with absolute values inside the flag integral. This permits cutoff in (UT11). The two norms in (UT7) agree after the signature constants from (UT9), and the signed test (UT12) forces each prescribed first lift to survive. The argument concerns the compact-finite pair of this explicit unitary model.
 
 **Counting the two unitary rows of A-2.1.** [UG1–UG4](ac/unitary-pairs.md) and chapters 35–36 give a pair proof for the two sectors. At (UC8) the injection open is open in a product of two fixed-rank loci. Comparing the differential modules there reduces the adjacent inequality to two individual rectangular bounds. The resulting diagram injection gives (UC10). The lower bound uses only trivial linear characters on the individual Levi blocks.
 
 **The mixed upper bound in A-2.1.** [MB1–MB4](ac/mixed-bound.md) and chapter 37 apply the moving-plane proof through (P6) to the full groups. A nonzero section over the fibre is detected before using either rank estimate. Reflection bits are compared at a fixed table and its cost is charged at the first position of each connected string. This treats runs starting even and the absence of a final cut.
 
 **Positive columns in Theorem 2.1.** After the arbitrary-pair bound in (MF1), [chapter 38](../src/chapters/written_mixedspan.tex) proves the lower bound for precisely the same groups. [MS1–MS4](ac/mixed-pairs.md) link compact induction, recovery of the starred good orbits and the trace computation of chapter 6. Only (S2)–(S6) and residual trace separation are needed there. Taking a composition factor of a positive column suffices for (U1).
+
+**The scalar Rallis calculation in A-2.1.** [RP1–RP5](ac/rallis-pairs.md) give the deduction from the local scalar decompositions in 7.9–7.10. The map in [chapter 39](../src/chapters/written_rallisbound.tex) goes from the second integral modules to the induced sum. Its cokernel misses the doubled top by (RB16). In [chapter 32](../src/chapters/written_paintedcycle.tex), (DC3) first gives a lower bound. It becomes equality only after comparison with (DC1) and (DC5). This route uses the two actual radical pairings and avoids the full smooth comparison after the product.
 
 ## Find a proof
 
@@ -114,10 +117,10 @@ The 285 entries include 203 results and 82 other items. Use the [edition guide](
 
 | Paper | Results | With a blueprint label | With a tagged step in the AC or graded index | Formal scope P or E |
 |---|---:|---:|---:|---:|
-| JAMS | 111 | 110 | 59 | 89 |
+| JAMS | 111 | 110 | 61 | 89 |
 | Counting | 92 | 92 | 11 | 20 |
 
-These columns overlap. The 70 results with tagged steps may use only a subsidiary calculation. For the others consult the chapter text and the companion sources below. The four items without labels are [A-2.2](https://github.com/jiajunma/unipotentrepn/issues/708), [C-2.3](https://github.com/jiajunma/unipotentrepn/issues/785), [C-2.22](https://github.com/jiajunma/unipotentrepn/issues/787) and C-3.7, a bibliographical remark on Soergel. The [task list](proof-tasks.md) covers 94 unfinished formal results and six comparisons. An open task may already have a written solution.
+These columns overlap. The 72 results with tagged steps may use only a subsidiary calculation. For the others consult the chapter text and the companion sources below. The four items without labels are [A-2.2](https://github.com/jiajunma/unipotentrepn/issues/708), [C-2.3](https://github.com/jiajunma/unipotentrepn/issues/785), [C-2.22](https://github.com/jiajunma/unipotentrepn/issues/787) and C-3.7, a bibliographical remark on Soergel. The [task list](proof-tasks.md) covers 94 unfinished formal results and six comparisons. An open task may already have a written solution.
 
 ## Construction, exhaustion and unitarity
 
@@ -157,4 +160,4 @@ Every intervening difference in the second chain is effective and their sum is $
 
 Run `python3 tools/written_proofs.py` at the repository root. Use `--write` to refresh section pages and `--export FILE` for the reader data. The generator checks the chapter list, label destinations, declared dependencies and paper identifiers against [the concordance](entries.tsv), [the companion](ac/nodes.tsv) and [the graded comparison](ac_steps.tsv). Prerequisite issue links describe planned work. They are separate from proof dependencies. An absent dependency annotation gives no assurance of self-containment.
 
-The public snapshot includes 6,521 definition and statement labels from 715 chapter files and 14,131 declared dependency edges. The second graph contains 553 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.
+The public snapshot includes 6,521 definition and statement labels from 716 chapter files and 14,131 declared dependency edges. The second graph contains 559 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.
