@@ -1,0 +1,69 @@
+{
+  "id": "SignedParabolicTest",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/signatures.md §B4",
+  "statement": "A sign test on ordinary blocks with one terminal signed block has the stated color conditions, the partial-sum bounds and the equality constructions of B4. In full signed type it determines the ordered column pair.",
+  "stmt_deps": [
+    "SignedColumnPartitions"
+  ],
+  "proof_deps": [
+    "SignedPermutationLabels",
+    "SymmetricSignBlocks",
+    "CountingSignTest"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 731,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/signatures.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=27"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Adaptation of the sign recovery principle of Folz-Donahue, Jackson, Milev and Noël, https://arxiv.org/abs/1810.05556 §§2–5, with ordinary matrix bounds and a single forced color in type D.",
+  "proof": [
+    {
+      "text": "Consider disjoint ordinary permutation blocks of sizes\n$a_i$ with a last signed block of size $k$, summing\nto $m$. The signed block can be $B_k$ in type $B,C$\nor $D_k$ in type $D$. They give standard parabolics:\norder the ordinary blocks first and take the terminal\nchain or fork on the last $k$ letters. Size zero means\nomission, and $D_1$ means an unused singleton. For\n$D_2$ use the two fork tips and for $D_3$ the last\nthree vertices. When there is no signed block use\nthe ordinary chain in $D_m$ and also its conjugate\nby a sign change on the last coordinate, obtained\nby exchanging the two tips. Zero ordinary blocks have\nno effect. These conventions allow ordered lists,\nnot necessarily decreasing.",
+      "uses": [
+        "SignedPermutationLabels",
+        "SymmetricSignBlocks",
+        "CountingSignTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $B_m$ restrict the module of B3 to these blocks.\nTo see a sign on the $B_k$ block its letters must all\nbe of the second color by diagonal weights. On a\n$D_k$ block all letters must have one common color\nbecause the character must be trivial on every pair\nof sign changes there. Both choices are possible at\nthis stage, including for $k=1$. For a chosen orbit\nof colorings, with $a_i=l_i+r_i$ letters of the two\ncolors in each ordinary block, the sign space is the\ncorresponding sign space at one coloring for its\nstabilizer. Indeed determine a vector by that component,\ntransporting it to every other component with the\npermutation signs. The consistency condition is\nexactly the sign condition at the stabilizer. Its\npermutation factors are the blocks of sizes $l_i$ and\n$r_i$ on the respective colors, with $k$ added to\nthe appropriate list as one more block. B2 applies\nseparately to these lists. In particular every subset\nof $j$ entries on either color has sum bounded by the\nfirst $j$ parts of $\\lambda$ or $\\mu$. Conversely\nany such splitting giving the two column lists exactly,\nin any order, succeeds. This also computes the test\non a nonsplit $D_m$ restriction.",
+      "uses": [
+        "SignedPermutationLabels",
+        "SymmetricSignBlocks",
+        "CountingSignTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In type $B,C$ first take $k=0$. The maximum decreasing\nordinary list is $\\alpha=\\lambda+\\mu$ componentwise.\nThe summed bounds of B2 give this upper bound on every\ninitial sum and the column lists attain it. Fix the first\n$i-1$ ordinary sizes to be $\\alpha_1,\\ldots,\\alpha_{i-1}$.\nTheir sums force both colors to saturate their bounds\nseparately at every prefix. The largest possible last\nsigned size $k$ is now precisely $\\mu_i$: apply the\nsecond-color bound to these $i-1$ blocks and the signed\none. It is attained by extracting the part $\\mu_i$ as\nthe signed block, leaving $\\lambda_i$ as one ordinary\nsize and the subsequent $\\alpha_j$ intact. Recover\n$\\lambda_i=\\alpha_i-\\mu_i$. This works for zeros,\nsingletons and one empty partition.",
+      "uses": [
+        "SignedPermutationLabels",
+        "SymmetricSignBlocks",
+        "CountingSignTest"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  }
+}
