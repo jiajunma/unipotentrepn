@@ -1828,3 +1828,5 @@ import CombUnipotent.LeviExtension.PencilFibreNonzero
 import CombUnipotent.LeviExtension.PencilFibreOrthogonal
 import CombUnipotent.LeviExtension.PencilFibreEvaluation
 import CombUnipotent.LeviExtension.PencilFibreWitness
+import CombUnipotent.LeviExtension.PencilFibreRange
+import CombUnipotent.LeviExtension.PencilFibreExtension
