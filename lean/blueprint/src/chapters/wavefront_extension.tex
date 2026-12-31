@@ -11522,3 +11522,21 @@ vacuum coordinate and its inverse.
   \leanok
   Let the given nilpotent have signed diagram $D$. Its primitive signs satisfy the row rules, since the fitted ranks are exactly the eigenspace ranks on the primitive quotients. Choose multiplicity spaces of these signatures, including zero spaces. The total signatures agree by summing the graded layers. A graded isometry therefore gives a frame, whose nilpotent has diagram $D$. Classification in the full graded isometry group conjugates it to the given nilpotent. Postcompose the frame with this conjugation. This preserves both grading and form, and conjugation by the composite gives the original operator, even for an empty diagram.
 \end{proof}
+
+\begin{definition}[Graded endpoints]
+  \label{def:levi_pencil_fibre_kernel}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencilFibreKernel}
+  \leanok
+  For endomorphisms $D,N$ let $K_n(D,N,a)=\ker N\cap\ker(D-a)\cap\operatorname{im}N^n$.
+\end{definition}
+
+\begin{lemma}[Transport of graded endpoints]
+  \label{lem:levi_pencil_fibre_rank}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_fibre_test, BMSZ.Theory.LeviExtension.Effective.pencil_fibre_scaling, BMSZ.Theory.LeviExtension.Effective.pencil_fibre_image, BMSZ.Theory.LeviExtension.Effective.pencil_fibre_rank}
+  \leanok
+  A linear equivalence intertwining the grading and the shift identifies the endpoint spaces at every grade and power. In particular their dimensions agree.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For two operators $D,N$ take the intersection of the kernel of $N$, the $a$-eigenspace of $D$ and the image of $N^n$. An isomorphism intertwining the two operators intertwines every power by induction. A lift through a power pushes forward, and a lift on the target pulls back by surjectivity and injectivity. Thus the isomorphism restricts to a bijective linear map on the intersections. It preserves their dimensions, including at $n=0$.
+\end{proof}

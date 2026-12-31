@@ -1782,3 +1782,8 @@ import CombUnipotent.LeviExtension.PencilResidualConjugate
 import CombUnipotent.LeviExtension.PencilResidualOrbit
 import CombUnipotent.LeviExtension.PencilResidualModel
 import CombUnipotent.LeviExtension.PencilResidualFixed
+import CombUnipotent.LeviExtension.PencilFibreKernel
+import CombUnipotent.LeviExtension.PencilFibreTest
+import CombUnipotent.LeviExtension.PencilFibreScaling
+import CombUnipotent.LeviExtension.PencilFibreImage
+import CombUnipotent.LeviExtension.PencilFibreRank
