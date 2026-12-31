@@ -1,0 +1,175 @@
+"""Materialize a bounded BMSZ project with the pinned native SHEAF XMU tools."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+import graph
+from records import (DATA, ROOT, decode, encode, read, require, rows, safe_child, sha)
+
+PROFILE = DATA / "runtime.json"
+DEFAULT_TEMPLATE = Path.home() / "codex/mycode/SHEAF/template"
+PINS = ("lakefile.toml", "lake-manifest.json", "lean-toolchain")
+OPERATIONS = {"init", "sync", "ready", "doctor", "status", "stats", "history"}
+QUALIFIED = re.compile(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*")
+
+
+def change(text, original, replacement):
+    require(text.count(original) == 1, f"Unexpected SHEAF interface {original!r}")
+    return text.replace(original, replacement)
+
+
+def adapt(rel, data):
+    """Treat audited existing declarations as local boundaries, never Mathlib."""
+    if rel == "tools/dag_queue.py":
+        text = data.decode()
+        text = change(text, "    if is_def(d):\n        return has_decl(d)",
+                      '    if d.get("bmsz", {}).get("mode") == "reuse" and has_decl(d):\n'
+                      '        return True\n'
+                      '    if is_def(d):\n        return has_decl(d)')
+        return text.encode()
+    return data
+
+
+def install(template, draft):
+    """Copy only reviewed source files. Never import credentials or coordination state."""
+    installed = {}
+    for rel, digest in read(PROFILE)["files"].items():
+        source = safe_child(template, rel)
+        data = source.read_bytes()
+        require(sha(data) == digest, f"SHEAF installation changed at {rel}")
+        dest = safe_child(draft, rel)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        result = adapt(rel, data)
+        with dest.open("xb") as f:
+            f.write(result)
+        dest.chmod(0o700 if dest.suffix in (".sh", ".py") else 0o600)
+        installed[rel] = sha(result)
+    return installed
+
+
+def native(draft, action, *args):
+    require(action in OPERATIONS, f"Restricted SHEAF action {action}")
+    info = read(draft / "coord/bmsz.json")
+    require(info["draft"] == str(draft.resolve()), "Draft root changed")
+    for rel, digest in info["tools"].items():
+        require(sha(safe_child(draft, rel).read_bytes()) == digest, f"Changed tool {rel}")
+    env = dict(os.environ, SHEAF_SITE="xmu")
+    for var in list(env):
+        if var.lower().endswith("_proxy") or var in ("SHEAF_CONTROL_RATE", "SHEAF_TREE"):
+            del env[var]
+    proc = subprocess.run([sys.executable, "-I", "-B", "tools/xmu.py", action, *args],
+                          cwd=draft, env=env, capture_output=True, text=True)
+    require(proc.returncode == 0, f"SHEAF {action} failed: {proc.stderr[:1000]}")
+    return [decode(s) for s in proc.stdout.splitlines() if s.strip()]
+
+
+def check_context(c, root):
+    require(isinstance(c, dict) and set(c) == {"module", "namespace", "declaration",
+            "imports", "objects"}, "Supply the module, namespace, name, imports and objects")
+    space, name = c["namespace"], c["declaration"]
+    require(isinstance(space, str) and QUALIFIED.fullmatch(space) and
+            isinstance(name, str) and graph.NAME.fullmatch(name) and
+            name.rpartition(".")[0] == space and graph.text(c["objects"]),
+            "Invalid namespace, declaration or mathematical context")
+    require(not graph.module_file(c["module"], root).exists(), f"Module already exists {c['module']}")
+    require(graph.texts(c["imports"]), "List distinct required imports")
+    for m in c["imports"]:
+        if m == "Mathlib" or (m.startswith("Mathlib.") and QUALIFIED.fullmatch(m)):
+            continue
+        require(graph.module_file(m, root).is_file(), f"Missing project import {m}")
+
+
+def owners(nodes, root=ROOT):
+    """Several read-only declarations can share an owner. Writers may never do so."""
+    bindings, writers, names = {}, {}, {}
+    for i, node in nodes.items():
+        if "lean" in node:
+            b = node["lean"]
+            require("context" not in node["bmsz"], f"{i} cannot edit an existing declaration")
+            path = graph.module_file(b["module"], root)
+            require(b["statement"].strip() in path.read_text(), f"{i} stale Lean signature")
+            bindings[i] = (b["module"], b["declaration"])
+        elif "context" in node["bmsz"]:
+            b = node["bmsz"]["context"]
+            check_context(b, root)
+            require(b["module"] not in writers, f"Competing writers for {b['module']}")
+            writers[b["module"]] = i
+        else:
+            continue
+        require(b["declaration"] not in names, f"Duplicate declaration {b['declaration']}")
+        names[b["declaration"]] = i
+    if bindings:
+        unresolved = {(*pair, nodes[i]["bmsz"]["evidence"]) for i, pair in bindings.items()}
+        for r in rows(root / "lean/blueprint/papers/replays.tsv"):
+            unresolved.discard((r["module"], r["declaration"], r["batch"]))
+        require(not unresolved, f"No matching replay identity {sorted(unresolved)[:1]}")
+    return {"read": bindings, "write": writers}
+
+
+def copy_library(root, draft):
+    """Copy only project sources. No symlink, shared build tree, private draft or cache."""
+    base = root / "lean"
+    files = sorted((base / "CombUnipotent").rglob("*.lean"))
+    files += [base / p for p in (*PINS, "CombUnipotent.lean")]
+    hashes = {}
+    for path in files:
+        rel = path.relative_to(root).as_posix()
+        data = safe_child(root, rel).read_bytes()
+        hashes[rel] = sha(data)
+        dest = draft / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with dest.open("xb") as f:
+            f.write(data)
+    return hashes
+
+
+def prepare(draft, nodes, targets, *, template=DEFAULT_TEMPLATE, root=ROOT, keys=()):
+    """Run on a CPU node. Failed preparations remain isolated for diagnosis."""
+    os.umask(0o077)
+    root, draft = root.resolve(), draft.absolute()
+    require(draft.resolve() == draft and not draft.exists() and root not in draft.parents,
+            "Choose a new private draft outside the source checkout")
+    require(template.resolve() not in draft.parents, "Keep the template unchanged")
+    projected, sources = graph.project(nodes, targets, root)
+    mapping = owners(projected, root)
+    require(graph.texts(list(keys)) and all(i in projected and i not in targets
+            and projected[i]["kind"] == "statement" and "lean" not in projected[i]
+            for i in keys), "Choose reachable new non-target key statements explicitly")
+    draft.mkdir(mode=0o700)
+    tools = install(template, draft)
+    config = draft / "coord/dispatch.json"
+    config.write_text(encode(dict(read(config), key_theorems=sorted(keys))) + "\n")
+    tools["coord/dispatch.json"] = sha(config.read_bytes())
+    library = copy_library(root, draft)
+    require(all(library[p] == v for p, v in sources.items() if p in library),
+            "Source changed during preparation")
+    manifest = dict(draft=str(draft), tools=tools, sources=sources, targets=targets,
+                    keys=sorted(keys), owners=mapping, nodes=sha(encode(projected).encode()),
+                    library=library, profile=sha(PROFILE.read_bytes()))
+    with (draft / "coord/bmsz.json").open("x") as f:
+        print(encode(manifest), file=f)
+    native(draft, "init", "CombUnipotent", "--draft")
+    graph.write_dag(draft / "dag/nodes", projected)
+    result, = native(draft, "sync")
+    require(result["targets"] == sorted(targets) and not result["confirmed"],
+            "Unexpected SHEAF targets or existing approval")
+    return {"sync": result, "ready": native(draft, "ready"), "bindings": mapping,
+            "source_count": len(library)}
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("draft", type=Path)
+    p.add_argument("targets", nargs="+")
+    p.add_argument("--nodes", type=Path, default=graph.DAG)
+    p.add_argument("--template", type=Path, default=DEFAULT_TEMPLATE)
+    p.add_argument("--key", action="append", default=[])
+    args = p.parse_args()
+    print(json.dumps(prepare(args.draft, graph.load(args.nodes), args.targets,
+                             template=args.template, keys=args.key), indent=2))
