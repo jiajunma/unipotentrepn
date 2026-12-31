@@ -850,4 +850,41 @@ uses no assumed branch count or cycle equality. Applying it to the
 actual induced module still requires the lattice and filtration
 comparisons.
 
+**All signed target points.** Fix a good doubling with the partition,
+size, parity, row type and flag dimension of
+[the rank formula](../../../CombUnipotent/LeviExtension/PencilRankFormula.lean).
+The input $N$ is a finite middle module on the Cartan slice with
+nilpotent support and the specified regular Levi action. Give its
+source orbit the coefficient $\dim_{\mathbf C}\operatorname{Fibre}(N,x)$
+using the orbit representative $x$. Denote this cycle by $c_N$.
+
+At a fitted target $D$ the
+[signed alternative](../../../CombUnipotent/LeviExtension/PencilSliceOrbit.lean)
+first recovers a reference diagram from the column data, even if $N$
+has zero fibre there. If the exceptional plane cannot split, the
+geometric label set is empty and the signed induction has no term at
+$D$. Both values are zero. Otherwise the split test gives the necessary
+initial pair. Restore the middle pairs from the later pairs of $D$,
+adjusting terminal zero pairs to match the required column list.
+The [inverse rule](../../../CombUnipotent/LeviExtension/PencilInducedFormula.lean)
+recovers an admissible signed term giving $D$. Use its middle
+representative in the local length computation above. The multiplicity
+rule for signed induction gives the same product. Thus for every
+localized lattice with the regular parameter and finite filtration by
+free layers in that theorem,
+$$
+  \sum_i d_i=(\operatorname{inductionMap}_{\xi^\vee,k} c_N)(D).
+$$
+This argument uses no assumption that a supported middle point exists.
+For the actual source layers, the orbit ideal annihilates each layer,
+so its support lies on the Cartan slice and satisfies the rank bounds.
+The bound at the end of the column list gives nilpotence. The
+[weak cycle expansion](../../../CombUnipotent/LeviExtension/PencilSpecialRank.lean)
+and linearity give the corresponding sum of induced coefficients.
+The signature computation and realization of signed points give
+[zero outside the ambient list](../../../CombUnipotent/LeviExtension/PencilSpecialClosed.lean).
+Identifying the *target* side of this sum with the actual induced
+module still requires the lattice, parameter, layer and specialization
+comparisons.
+
 Apply the result separately to each $J'^i\operatorname{gr}X/J'^{i+1}\operatorname{gr}X$ with $J'=I(Y')$. The sum is the weak source coefficient by [B4](cycles.md#b4-the-associated-cycle-and-its-additivity). The equality of sums follows from exactness on the finite filtration and [S2](specialization.md#s2-specialization-in-one-parameter). An arbitrary point fibre need not be exact on that filtration. In particular the last argument does not replace the layer sum by the dimension of a single fibre of the unreduced module.
