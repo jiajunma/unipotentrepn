@@ -12335,3 +12335,21 @@ vacuum coordinate and its inverse.
   \leanok
   Induct on the ambient polynomial using the constants, addition and multiplication by a variable. Take the simultaneous lift and use its value identity on the entire middle rank bound at every parameter. The preceding coefficient test kills its effective evaluation.
 \end{proof}
+
+\begin{definition}[Two chart evaluations]
+  \label{def:levi_punctured_equation_pair}
+  \lean{BMSZ.Theory.LeviExtension.Effective.symbolChartAt, BMSZ.Theory.LeviExtension.Effective.pencilChartAt}
+  \leanok
+  Use the matrix presentation to read the symbol at a fixed compact point. At the same point evaluate the geometric pencil with a variable middle point and time.
+\end{definition}
+
+\begin{lemma}[Compare generators of the effective and geometric charts]
+  \label{lem:levi_punctured_equation_coordinates}
+  \lean{BMSZ.Theory.LeviExtension.Effective.punctured_equation_parameter, BMSZ.Theory.LeviExtension.Effective.punctured_equation_entry, BMSZ.Theory.LeviExtension.Effective.punctured_equation_coordinates}
+  \leanok
+  The symbol sends the time variable to the Laurent parameter. Its matrix coordinate at $g$ is that parameter times the grading entry plus the effective middle coordinate. Evaluation on the geometric pencil sends these generators to the same expressions at time $a$ and the chosen middle point.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At a compact point the effective chart action evaluates the parameter at the invertible Laurent monomial. On a linear coordinate the defining symbol is this monomial times the scalar grading entry plus the projected middle coordinate. The geometric point has precisely the same entries with the scalar parameter and middle value substituted. These are identities on the full input polynomial presentation.
+\end{proof}
