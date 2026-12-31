@@ -4,6 +4,32 @@ Use the user's language in conversation. Write GitHub issues, checklists,
 progress notes, project documentation and Lean doc comments in English.
 Preserve notation, paper identifiers and links.
 
+## Representation classification, Counting and unitarity
+
+- For both papers, use $(\mathfrak g,K)$-modules and unitary representations
+  as the primary objects. Avoid Casselman–Wallach theory wherever possible.
+  For induction, oscillator models, pairings and intertwiners, prefer direct
+  arguments on the pair or a concrete unitary Hilbert space. When a step
+  needs smooth vectors, prove the required property in that model.
+- Classify representations throughout the project as $(\mathfrak g,K)$-modules,
+  including the classical groups and spin groups in both papers. For each
+  parameter construct the pair, prove simplicity, determine exactly when
+  two parameters give isomorphic pairs and prove exhaustion in this category.
+  Retain the action of the full compact group when testing isomorphism.
+- Work on *Counting and reduction* entirely in the category of admissible,
+  finitely generated $(\mathfrak g,K)$-modules. Count isomorphism classes
+  of simple pairs. Retain the full compact group, including components and
+  covering kernels. Form blocks, tensor actions, coherent families, induction
+  and subquotients in this category.
+- Do not work on the equivalence between the $(\mathfrak g,K)$-module
+  category and the Casselman–Wallach (CW) category. Do not prove,
+  formalize, assume or schedule this equivalence or general smooth
+  globalization as a project prerequisite. This applies to the blueprint,
+  Lean, issues and task selection, including historical issue #40.
+- Treat unitarity separately. Construct the invariant positive form on the
+  pair module and obtain the unitary representation of the specified group.
+  Check the compact action, components and covering kernel.
+
 ## Publish all results to `main`
 
 **Merge every completed result into `main` after the relevant checks.**

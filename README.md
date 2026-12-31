@@ -16,6 +16,13 @@ construct them and prove their unitarity.
 of these arguments. You can [count parameters in Lean](#count-parameters-in-lean)
 or [explore diagrams, local systems and theta lifts in Python](#python-experiments).
 
+We classify simple admissible $(\mathfrak g,K)$-modules and count their
+isomorphism classes with the full compact action, including components and
+covering kernels. All of *Counting and reduction* uses this category.
+Unitarity is a separate step that produces a unitary representation of the
+specified group from an invariant positive form on the module.
+See the [project scope](AGENTS.md#representation-classification-counting-and-unitarity).
+
 ## What has been proved?
 
 The [paper index](lean/blueprint/papers/README.md) uses **A** for the
