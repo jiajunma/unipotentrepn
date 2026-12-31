@@ -1,0 +1,62 @@
+{
+  "id": "JosephParabolicIncidence",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/orbits.md",
+  "statement": "For every parabolic P with nilradical u and m=dim G/P, flags above a member of a nilpotent orbit of dimension 2d meeting u have dimension at most m−d and dim(O∩u)≤d. There is y in u with [p,y]=u. The two-flag incidence Z_P has dimension 2m, with a vector bundle of that dimension over each diagonal pair orbit.",
+  "stmt_deps": [
+    "JosephNilpotentOrbit"
+  ],
+  "proof_deps": [
+    "JosephOrbitSeparation",
+    "JosephDimension",
+    "CasianF2",
+    "ReductiveCompactForm",
+    "JosephLeviTriple"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 141,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/orbits.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/orbits.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For a parabolic $P$ with nilradical $\\mathfrak u$ put\n$m=\\dim G/P=\\dim\\mathfrak u$. The equality follows by counting\nthe opposite root spaces. This includes $P=B$, with $m=N$.\nThe partial flags have the usual affine opposite charts. For\nexample take the orbit of the grading flag of the adjoint\nrepresentation. Its infinitesimal stabilizer is the nonnegative\npart (apply a negative component to the grading element),\nand the group stabilizer contains $B$. The product with the\nopposite strictly negative root group is open by the tangent\ncalculation in O1, and the latter meets the stabilizer trivially\nby the triangular grading. The multiplication has a regular\ninverse there. It is generically invertible. Indeed O1 gives a finite field\nextension in dimension zero over the generic point. Use the\nprimitive generator there and clear denominators on the base,\nalso in the expressions for the source coordinates in that generator.\nOff the discriminant each fibre of that open presentation has as\nmany points as the degree. Injectivity therefore gives degree one.\nNow translations by\nthe opposite group and by the stabilizer carry an inverse chart\nto all points of the product. The flag orbit is projective since\nit is the image of the projective full flags. The nilradical\nbundle is the cotangent bundle by the invariant pairing,\n$\\mathfrak p^\\perp=\\mathfrak u$.",
+      "uses": [
+        "JosephOrbitSeparation",
+        "JosephDimension",
+        "CasianF2",
+        "ReductiveCompactForm",
+        "JosephLeviTriple"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The diagonal group has finitely many orbits on flag pairs by\nthe full flag calculation F2 and passage to partial flags.\nOver each pair the space of common nilradical elements is\n$\\mathfrak p_1^\\perp\\cap\\mathfrak p_2^\\perp$. Its dimension is\nthe codimension of the pair orbit in the product. Indeed the\nkernel of the dual to the orbit derivative consists of pairs\n$(x,-x)$ of just this kind. Consequently the variety $Z_P$ of\ntwo flags and a common element has dimension $2m$, with each\npair stratum a vector bundle of that dimension by the constant\nrank minor charts. For a nilpotent orbit $O$ of dimension $2d$\nmeeting $\\mathfrak u$, let $b$ be the dimension of the partial\nflags above a member of $O$. O1 on the projection of $Z_P$ gives\n$2d+2b\\le2m$. The single-flag incidence over $O$ has dimension\n$2d+b=m+\\dim(O\\cap\\mathfrak u)$ by its two projections. Thus\n$$\n          \\dim(O\\cap\\mathfrak u)\\le d,\\qquad b\\le m-d .\n$$\n\nBy O2 some orbit meets $\\mathfrak u$ in a dense open subset,\nsince there are finitely many locally closed pieces. Here $m\\le d$\nand $d\\le m$, so $b=0$. For $y$ in this intersection the connected\ncentralizer $G_y^0$ fixes the flag since its orbit in the finite\nfibre is a point. The differential stabilizer of $y$ in the\nparabolic is therefore all of $\\mathfrak g^y$. Subtract\ndimensions to obtain $\\dim[\\mathfrak p,y]=2d-m=m$. This subspace\nis contained in $\\mathfrak u$, hence is all of it. This gives\nthe dense parabolic orbit used next without assuming a dimension\nformula for Springer fibres.",
+      "uses": [
+        "JosephOrbitSeparation",
+        "JosephDimension",
+        "CasianF2",
+        "ReductiveCompactForm",
+        "JosephLeviTriple"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

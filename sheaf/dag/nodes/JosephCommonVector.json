@@ -1,0 +1,69 @@
+{
+  "id": "JosephCommonVector",
+  "kind": "statement",
+  "source": "Counting v4, p. 24, lean/blueprint/papers/joseph/orbits.md",
+  "statement": "For J primitive at dominant ν choose any live w giving J. Let D be its double cell and O the orbit of X(J). The nonzero first Cartan factor p′_w belongs both to Γ(O) and to the ambient irreducible j_H^W S_D. The order equals N−dim O/2.",
+  "stmt_deps": [
+    "JosephOrbitalNumerator",
+    "JosephIntegralBlock",
+    "JosephLiveLabel"
+  ],
+  "proof_deps": [
+    "CountingProposition316",
+    "JosephSingleOrbit",
+    "JosephWindow",
+    "JosephSymbolGrowth",
+    "JosephSliceDimension",
+    "JosephCyclicTerms",
+    "CountingLemma38",
+    "CountingLemma315",
+    "JosephFirstDegreeImage",
+    "JosephLeadingMoment",
+    "JosephSimpleBasis"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 723,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/orbits.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=24"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/orbits.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $J$ be primitive at a dominant $\\nu$. Choose a live $w$ by\nC-3.16, and put $X=L(w\\nu)$. By O5–O6 the PBW variety of $J$\nis $\\overline O$ for one connected orbit. Its dimension is $2d$\nwhere $d$ is the word exponent of $X$ by the finite window and\nO7. The symbol support of $X$ is contained in\n$\\overline O\\cap\\mathfrak n$ by the Borel relations and the\nannihilator symbols. It has dimension $d$ by O7. Thus all of\nits top components are orbital closures of $O$ by O4.\n\nWrite $\\Gamma(O)$ for the span of the $q_Z$ over **all** the\norbital closures of dimension $d$. By O8 the first moment of\n$X$ is nonzero in $\\Gamma(O)$. The translated Verma expansion\nand the live rule identify it with $B_w(-,\\nu)$ of order\n$m=N-d$ by L6, since the shifted Verma numerator is just\n$e^{g\\nu}$ for label $g$. Rank one and the nonzero coefficient\ntherefore give\n$$\n           0\\ne p'_w\\in\\Gamma(O).\n$$\nThis proof uses the actual singular evaluation. It does not\nrequire an assertion of constancy of the orbit on a parameter\ngrid. In the first-degree image of L10 the vector $p'_w$ belongs\nto the irreducible ambient type $j_H^W S_D$, where $D$ is the\ndouble cell of $w$. Indeed it is the value of its matrix on\nthe regular reference power, with the same polynomial used for\n$\\nu$. Hence any proof that $\\Gamma(O)$ is simple for $W$\nidentifies it with this very subspace by the common nonzero\nvector. The geometric identification of $\\Gamma(O)$ is the\nremaining step in that argument.",
+      "uses": [
+        "CountingProposition316",
+        "JosephSingleOrbit",
+        "JosephWindow",
+        "JosephSymbolGrowth",
+        "JosephSliceDimension",
+        "JosephCyclicTerms",
+        "CountingLemma38",
+        "CountingLemma315",
+        "JosephFirstDegreeImage",
+        "JosephLeadingMoment",
+        "JosephSimpleBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
