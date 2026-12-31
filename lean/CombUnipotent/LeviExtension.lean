@@ -2043,3 +2043,4 @@ import CombUnipotent.LeviExtension.ChartParameterFormula
 import CombUnipotent.LeviExtension.CovariantLatticeImage
 import CombUnipotent.LeviExtension.CovariantLatticeFixed
 import CombUnipotent.LeviExtension.CovariantLatticeRegular
+import CombUnipotent.LeviExtension.CovariantLatticeFormula
