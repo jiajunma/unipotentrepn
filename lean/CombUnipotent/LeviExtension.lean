@@ -2017,3 +2017,6 @@ import CombUnipotent.LeviExtension.ParameterCompleteEquation
 import CombUnipotent.LeviExtension.LatticeParameterAdd
 import CombUnipotent.LeviExtension.LatticeParameterScalar
 import CombUnipotent.LeviExtension.LatticeParameterInduction
+import CombUnipotent.LeviExtension.LatticeParameterUnit
+import CombUnipotent.LeviExtension.LatticeParameterModule
+import CombUnipotent.LeviExtension.LatticeParameterRegular
