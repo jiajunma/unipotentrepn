@@ -1596,3 +1596,4 @@ import CombUnipotent.LeviExtension.PencilChainFixed
 import CombUnipotent.LeviExtension.PencilChainClosed
 import CombUnipotent.LeviExtension.PencilDoubleCenter
 import CombUnipotent.LeviExtension.PencilDoubleWitness
+import CombUnipotent.LeviExtension.PencilDoubleDeformation
