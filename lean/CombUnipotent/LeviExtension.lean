@@ -1947,3 +1947,6 @@ import CombUnipotent.LeviExtension.PencilRankOrbit
 import CombUnipotent.LeviExtension.PencilRankSource
 import CombUnipotent.LeviExtension.PencilRankTarget
 import CombUnipotent.LeviExtension.PencilRankRank
+import CombUnipotent.LeviExtension.PencilRankWitness
+import CombUnipotent.LeviExtension.PencilRankImage
+import CombUnipotent.LeviExtension.PencilRankMatrix
