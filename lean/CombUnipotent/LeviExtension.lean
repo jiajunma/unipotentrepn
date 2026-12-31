@@ -1753,3 +1753,8 @@ import CombUnipotent.LeviExtension.PencilColumnOrbit
 import CombUnipotent.LeviExtension.PencilColumnWitness
 import CombUnipotent.LeviExtension.PencilColumnRange
 import CombUnipotent.LeviExtension.PencilColumnCoefficient
+import CombUnipotent.LeviExtension.PencilColumnWidth
+import CombUnipotent.LeviExtension.PencilColumnLength
+import CombUnipotent.LeviExtension.PencilColumnSource
+import CombUnipotent.LeviExtension.PencilColumnTarget
+import CombUnipotent.LeviExtension.PencilColumnTrace

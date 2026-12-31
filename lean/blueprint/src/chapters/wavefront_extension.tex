@@ -11409,3 +11409,21 @@ vacuum coordinate and its inverse.
   \leanok
   The vector on the first axis with coordinate one is fixed by the operator and is nonzero, since the plane frame is injective. The constant row with that value witnesses nonvanishing after transport. Hence the two signs give opposite nonzero velocities on the same primitive row, and the two exchange frames yield the required decompositions for every parameter.
 \end{proof}
+
+\begin{definition}[Two counts for a row]
+  \label{def:levi_pencil_column_counts}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencilColumnWidth, BMSZ.Theory.LeviExtension.Effective.pencilColumnLength}
+  \leanok
+  For a row of length $m+1$ with primitive dimension $r$ and split flag $\delta$, define the root multiplicity and remaining length as $(r,m-1)$ when $m>0$, $(1,0)$ at zero with the flag set, and $(0,1)$ otherwise.
+\end{definition}
+
+\begin{lemma}[Root and middle dimensions for one row]
+  \label{lem:levi_pencil_column_trace}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_column_source, BMSZ.Theory.LeviExtension.Effective.pencil_column_target, BMSZ.Theory.LeviExtension.Effective.pencil_column_trace}
+  \leanok
+  If the primitive dimension is two whenever the split flag is active at $m=0$, twice the root multiplicity plus the length of the residual times the primitive dimension is the dimension of the original row.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On a row of length $m+1$ with primitive dimension $r$ take one root of each sign per primitive coordinate when $m>0$. This leaves $m-1$ slots. For $m=0$ there are no roots and one remaining slot, except in the split plane of dimension two where a pair of roots leaves none. In all three cases twice the root dimension plus the residual dimension is $(m+1)r$.
+\end{proof}
