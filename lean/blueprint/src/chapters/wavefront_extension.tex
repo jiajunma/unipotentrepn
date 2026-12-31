@@ -10519,3 +10519,14 @@ vacuum coordinate and its inverse.
   \leanok
   Apply the compact pencil construction. It gives a substitution preserving time and origin, a correcting linear map, a centered displacement satisfying the transverse equations, and a pair of geometric characters. Use the reading identities for this very displacement in the derivative calculation. Taking $X=d(v)$ for the resulting direction $v$ gives its prescribed linear readings modulo a commutator. The characters and the transverse equations remain unchanged.
 \end{proof}
+
+\begin{lemma}[Separation of the formal displacements]
+  \label{lem:levi_pencil_separation_injective}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_separation_tensor, BMSZ.Theory.LeviExtension.Effective.pencil_separation_injective}
+  \leanok
+  Let $D_i$ have first derivatives of the form $[X_i,T]+A_i$ under a common evaluation into the dual numbers. If $A_i-A_j$ is never a commutator with $T$ for $i\ne j$, then $i\mapsto D_i$ is injective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each displacement use the same dual evaluation in the time parameter. If two displacements agree, their linear readings agree before and after this evaluation. Choosing the correcting endomorphisms for the two indices therefore equates all readings of the corrected tangent vectors. For distinct indices this contradicts separation modulo commutators. This works equally for an empty or singleton index set.
+\end{proof}
