@@ -1808,3 +1808,6 @@ import CombUnipotent.LeviExtension.PencilFibreRealization
 import CombUnipotent.LeviExtension.PencilFibreDiagonal
 import CombUnipotent.LeviExtension.PencilFibreIdentity
 import CombUnipotent.LeviExtension.PencilFibreRestrict
+import CombUnipotent.LeviExtension.PencilFibreTrace
+import CombUnipotent.LeviExtension.PencilFibreSingular
+import CombUnipotent.LeviExtension.PencilFibreLimit
